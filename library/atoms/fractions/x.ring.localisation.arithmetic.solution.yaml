@@ -1,0 +1,57 @@
+id: x.ring.localisation.arithmetic.solution
+kind: solution
+cluster: fractions
+status: draft
+title: A simultaneous multiplier for sums and products
+gist: The product of the two witnesses gives independence, and ring identities follow by putting classes over
+  common denominators.
+body: |-
+  *The answer*
+
+  Both rules are well defined and give a commutative ring with $0/1$, $1/1$ and negative $(-a)/m$. The harder operation is addition because each changed denominator also alters the other term in the numerator. The product witness keeps both changes under control.
+
+  *The argument*
+
+  *Step 1.* The new names give the original sum and product. Take $s,t$ witnessing $a/m=a'/m'$ and $b/n=b'/n'$. Thus $sam'=sa'm$ and $tbn'=tb'n$. Multiplying these equations gives $stabm'n'=sta'b'mn$. For the sum, multiply the first equation by $tnn'$ and the second by $smm'$, then add:
+  $$st(an+mb)m'n'=st(a'n'+m'b')mn.$$
+  All denominators and $st$ are in $M$, so [[ring.localisation.relation]] gives both comparisons.
+
+  *Step 2.* The operations have every commutative ring law. Symmetry of $an+mb$, $ab$ and $mn$ under exchanging the pairs gives commutativity. Adding a third class $c/p$ in either grouping gives $(anp+mbp+mnc)/(mnp)$, and the two products give $abc/(mnp)$. Distributing $a/m$ over $b/n+c/p$ multiplies both entries of $a(bp+nc)/(mnp)$ by $m$. Equal cross products give the same class without cancellation. Commutativity supplies the other distributive law.
+
+    The formulas leave $a/m$ unchanged upon addition of $0/1$ or multiplication by $1/1$. Its sum with $(-a)/m$ is $0/m^2=0/1$ by the class test. This gives the ring described in [[ring.localisation.arithmetic]]. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Compare both pairs of outputs and justify removal of a common denominator factor.
+- atom: ring.localisation.arithmetic
+  capability: recognise
+  reason: Recognise the commutative ring so obtained as the localisation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: check
+  title: Keep both changes
+  output: The new names give the original sum and product.
+- id: ring
+  title: Verify the laws
+  output: The operations have every commutative ring law.
+  after:
+  - check
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationClasses.lean
+  declaration: Arche.Rings.LocalisationClasses.arithmetic
+  scope: compatible uses s*t for both changes, and arithmetic checks the ring laws and the constants on fraction
+    names.
+solves: x.ring.localisation.arithmetic
+techniques:
+- atom: tech.check-well-definedness
+  span:
+  - check
+  citation: Compare representatives after multiplying by both witnesses.

@@ -1,0 +1,25 @@
+id: x.grp.finite-linear.generic
+kind: problem
+cluster: grp-finite-linear
+status: draft
+title: Every large representation once
+gist: Find a single induced representation that contains every irreducible representation of degree greater than
+  one exactly once.
+body: |-
+  Let $F$ be a finite field with $q\ge3$ elements, $G=GL_2(F)$, and let $U$ be the group of the matrices $u(x)=\begin{pmatrix}1&x\\0&1\end{pmatrix}$ with $x\in F$. Let $\psi$ be a character of the additive group $F$ that is not trivial, regarded as a character of $U$ by $\psi(u(x))=\psi(x)$.
+
+  (a) Show that $\operatorname{Ind}_U^G\psi$ contains every irreducible representation of $G$ of a degree greater than $1$ exactly once, and none of degree $1$.
+
+  (b) What changes for $q=2$?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+exercises:
+- atom: grp.finite-linear.table
+  capability: apply
+- atom: grp.chars.frobenius
+  capability: apply
+cue: hinted
+difficulty:
+- idea

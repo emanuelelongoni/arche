@@ -1,0 +1,23 @@
+id: logic.nonstandard.hyperreals
+kind: statement
+cluster: logic-nonstandard
+status: draft
+title: Numbers with infinitesimals
+gist: Sequences of real numbers, compared along an ultrafilter, form an ordered field with infinitely large and
+  infinitely small numbers in which every statement of a certain kind about real numbers remains true.
+body: |-
+  Fix an ultrafilter $\mathcal U$ on $\mathbb N$ that contains no finite set. Let ${}^*\mathbb R$ be the ultraproduct of countably many copies of $\mathbb R$ along $\mathcal U$. A real number $r$ is identified with the class $[r,r,r,\ldots]$. A set $A\subseteq\mathbb R^k$ has the *extension* ${}^*A$, the set of the $([a^1],\ldots,[a^k])$ with $\{n:(a^1_n,\ldots,a^k_n)\in A\}\in\mathcal U$. A function $f:A\to\mathbb R$ has the extension ${}^*f([a])=[f(a_n)]$ on ${}^*A$. We often write $f$ for ${}^*f$.
+
+  (a) (Transfer) A formula that is built from real numbers, sets $A\subseteq\mathbb R^k$ and functions, with $\forall$ and $\exists$ running over real numbers, is true for real numbers if and only if it is true for ${}^*\mathbb R$ with the extensions. In particular ${}^*\mathbb R$ is an ordered field.
+
+  (b) The class $\omega=[1,2,3,\ldots]$ is larger than every real number. So $\frac1\omega>0$ is smaller than every positive real number.
+
+  (c) Call $x\in{}^*\mathbb R$ *finite* if $|x|\le r$ for some $r\in\mathbb R$, and *infinitesimal* if $|x|\le r$ for all real $r>0$. We write $x\approx y$ if $x-y$ is infinitesimal. For each finite $x$ there is exactly one real number $\operatorname{st}(x)\approx x$, its *standard part*. The finite numbers form a ring, and $\operatorname{st}$ is a homomorphism of rings to $\mathbb R$ that preserves $\le$. Its kernel consists of the infinitesimals.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.models.los
+  capability: read
+  reason: Know ultraproducts and the theorem of Łoś.

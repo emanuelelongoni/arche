@@ -1,0 +1,81 @@
+id: x.ring.ideals.subring-sum.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Separate the subring term in a product
+gist: The sum is a unital subring and is an ideal exactly when it fills the ring.
+body: |-
+  *Answer*
+
+  The sum $S+I$ is always a unital subring. The sum is an ideal exactly when $S+I=R$, because it contains the ambient identity. For example, inside $\mathbb Q$ the sum $\mathbb Z+\{0\}=\mathbb Z$ is not an ideal.
+
+  *The argument*
+
+  *Step 1.* $S+I$ is an additive subgroup. We can choose zero from both sets. Given $s,t\in S$ and $i,j\in I$, commutativity of addition lets us put the two subring terms together.
+  $$(s+i)+(t+j)=(s+t)+(i+j),\qquad -(s+i)=(-s)+(-i).$$
+  In each expression the first term lies in $S$ and the second in $I$.
+
+  *Step 2.* $S+I$ contains $1$ and is closed under products. The only term that need not have an ideal factor is the product of the two subring terms. Separate it without interchanging factors.
+  $$(s+i)(t+j)=st+(it+sj+ij).$$
+  Here $st\in S$. Right absorption gives $it,ij\in I$, left absorption gives $sj\in I$, and their sum belongs to $I$. Finally $1_R=1_R+0$ lies in $S+I$, completing the subring test.
+
+  *Step 3.* $S+I$ is an ideal precisely if $S+I=R$. An ideal containing $1$ fills the ring by [[ring.ideals.unit]]. Conversely, $R$ itself absorbs products and is an additive subgroup of itself.
+
+  *Step 4.* The ideal property can fail. Take $S=\mathbb Z$ and $I=\{0\}$ in $\mathbb Q$. The integers contain $1$ and are closed under sums, negatives and products. Adding zero changes nothing. Yet
+  $$1\in\mathbb Z,\qquad \tfrac12\cdot1=\tfrac12\notin\mathbb Z,$$
+  since twice an integer cannot equal $1$. $\blacksquare$
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Absorb the three mixed or ideal terms in the expansion.
+- atom: ring.seq.roman
+  capability: apply
+  reason: Use the ambient identity as the subring contribution to the sum.
+- atom: ring.ideals.unit
+  capability: apply
+  reason: Rule out every proper sum as an ideal.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+solves: x.ring.ideals.subring-sum
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Group like summands
+  output: $S+I$ is an additive subgroup.
+- id: s2
+  title: Isolate the pure product
+  output: $S+I$ contains $1$ and is closed under products.
+  after:
+  - s1
+- id: s3
+  title: Apply the identity test
+  output: $S+I$ is an ideal precisely if $S+I=R$.
+  after:
+  - s2
+- id: s4
+  title: Test a rational multiplier
+  output: The ideal property can fail.
+hypotheses:
+- hypothesis: S is a subring containing the ambient identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: I is a two-sided ideal.
+  used_in:
+  - s1
+  - s2
+- hypothesis: R has an identity.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/BasicIdeals.lean
+  declaration: Arche.BasicIdeals.sumExercise
+  scope: Combines the general subring construction and ideal criterion with the integer image in the rationals and
+    its failure under multiplication by one half.

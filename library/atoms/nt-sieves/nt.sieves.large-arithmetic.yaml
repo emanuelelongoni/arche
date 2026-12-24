@@ -1,0 +1,21 @@
+id: nt.sieves.large-arithmetic
+kind: statement
+cluster: nt-sieves
+status: draft
+title: The large sieve for sets
+gist: A set of integers that avoids many classes modulo many primes is small.
+body: |-
+  (Linnik, Montgomery) Let $Z$ be a set of integers in an interval with $N$ integers, and let $Q\ge1$. For each prime $p\le Q$ let $Z$ avoid $\nu(p)$ of the classes modulo $p$, where $0\le\nu(p)<p$. Then
+  $$|Z|\le\frac{\pi N+Q^2}L,\qquad L=\sum_{\substack{q\le Q\\q\text{ squarefree}}}\ \prod_{p\mid q}\frac{\nu(p)}{p-\nu(p)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.sieves.large
+  capability: read
+  reason: Know the inequality for separated points.
+relations:
+- relation: contrasts-with
+  target: nt.sieves.selberg
+  reason: Here the number of forbidden classes may grow with the prime.

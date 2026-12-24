@@ -1,0 +1,61 @@
+id: lin.forms.orthogonal-split.proof
+kind: proof
+cluster: lin-forms
+status: draft
+title: Finding the component in the subspace
+gist: The component is determined by its products with the subspace, and nondegeneracy says that all such products
+  occur.
+body: |-
+  *The idea*
+
+  For $v\in V$ look for $u\in U$ with $b(v-u,u')=0$ for all $u'\in U$. This prescribes the linear function $b(u,\cdot)$ on $U$.
+
+  *The argument*
+
+  *Step 1.* We have $U\cap U^\perp=\{0\}$. A vector in the intersection is orthogonal to all of $U$ and lies in $U$, so it is $0$.
+
+  *Step 2.* We have $U+U^\perp=V$. The map from $U$ to the space of linear functions on $U$ that sends $u$ to $b(u,\cdot)$ is injective, because $b$ is nondegenerate on $U$. Both spaces have the same finite dimension, so the map is onto [[grp.linear.rank-nullity]]. For $v\in V$ there is therefore $u\in U$ with $b(u,u')=b(v,u')$ for all $u'\in U$, and $v-u\in U^\perp$.
+
+  *Step 3.* If $b$ is nondegenerate on $V$, it is nondegenerate on $U^\perp$. Let $w\in U^\perp$ be orthogonal to all of $U^\perp$. It is also orthogonal to $U$, so by the second step to all of $V$, and $w=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.forms.orthogonal-split
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Show that an injective map between spaces of equal dimension is onto.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $U\cap U^\perp=\{0\}$.
+  title: The two subspaces meet in zero
+- id: s2
+  output: We have $U+U^\perp=V$.
+  title: They fill the space
+- id: s3
+  output: If $b$ is nondegenerate on $V$, it is nondegenerate on $U^\perp$.
+  title: The rest is nondegenerate
+  after:
+  - s2
+hypotheses:
+- hypothesis: $b$ is nondegenerate on $U$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $U$ has finite dimension.
+  used_in:
+  - s2
+- hypothesis: $b$ is nondegenerate on $V$, for the last claim.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Forms/Basics.lean
+  declaration: Arche.Lessons.Forms.Basics.splitSpace
+  scope: Proves disjointness, surjectivity onto the finite-dimensional dual and nondegeneracy of the complement
+    under ambient nondegeneracy. Using the left orthogonal complement also works without symmetry or alternation.

@@ -1,0 +1,26 @@
+id: ring.artinian.two-sided-powers
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Powers of maximal two-sided ideals
+gist: Powers of distinct maximal two-sided ideals sum to the whole ring even when multiplication does
+  not commute.
+body: |-
+  In a ring $R$ with identity, let $M,N$ be maximal two-sided ideals [[ring.maximal.definition]] and let $k,l\ge1$ be integers. For powers [[ring.crt.ordered]] and sums [[ring.ideals.sum]] of these ideals,
+  $$M^k\subseteq N\ \Longrightarrow\ M=N,\qquad M\ne N\ \Longrightarrow\ M^k+N^l=R.$$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 28
+  last: 28
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Require maximality among proper two-sided ideals.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Read powers without reordering factors.
+- atom: ring.ideals.sum
+  capability: read
+  reason: Interpret the sum even for a noncommutative ring.

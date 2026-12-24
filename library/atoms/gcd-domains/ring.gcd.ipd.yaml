@@ -1,0 +1,21 @@
+id: ring.gcd.ipd
+kind: definition
+cluster: gcd-domains
+status: draft
+title: The term IPD
+gist: An IPD is a domain whose irreducibles and prime elements coincide.
+body: |-
+  Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. Roman calls $R$ an **IPD** if for every $p\in R$,
+  $$p\text{ is irreducible}\quad\Longleftrightarrow\quad p\text{ is prime}.$$
+  Both tests in [[ring.content.criteria]] exclude zero and units. The initials abbreviate the book’s phrase for equivalence of irreducibility and primality. They say nothing about whether every nonzero nonunit factors.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Specify the class of rings to which the abbreviation applies.
+- atom: ring.content.criteria
+  capability: read
+  reason: Use the two element tests with zero excluded from each.

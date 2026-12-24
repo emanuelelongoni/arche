@@ -1,0 +1,20 @@
+id: ring.euclid.scales
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Scaling and translating a Euclidean norm
+gist: Every positive integral multiple and every upward integral shift of a Euclidean pair’s norm again
+  gives a pair. The shifts give infinitely many distinct norms.
+body: Let $(R,\delta)$ be a Euclidean pair [[ring.euclid.norm]]. For each positive integer $k$ both $a\mapsto
+  k\delta(a)$ and $a\mapsto\delta(a)+k$ give Euclidean pairs on $R$. The shifts for different $k$ are
+  distinct, so there are infinitely many such norms.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 37
+  last: 37
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Keep division tied to each changed norm.

@@ -22,3 +22,24 @@ task:
   marking: rule
   form: order-lines
 references: []
+title: Ordering the coprime argument
+gist: Reconstruct the implication from coprimality to factorisation.
+cue: named
+difficulty:
+- coordination
+exercises:
+- atom: grp.cosets.coprime-indices
+  capability: reconstruct
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The statement to be proved starts from two finite coprime indices.
+- atom: grp.cosets.poincare
+  capability: read
+  reason: Lines A and E cite Poincaré's inequality.
+- atom: grp.cosets.index-multiplicative
+  capability: read
+  reason: Line A uses the tower law for $H\cap K\le H\le G$, and line B uses it for $H\cap K\le K\le G$.
+- atom: grp.cosets.index-of-intersection-equality
+  capability: read
+  reason: Line F cites the equality criterion.

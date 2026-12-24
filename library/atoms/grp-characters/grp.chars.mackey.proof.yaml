@@ -1,0 +1,68 @@
+id: grp.chars.mackey.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: One contribution for each element
+gist: The norm of the induced character is a sum of numbers that are not negative, and the subgroup itself already
+  contributes one.
+body: |-
+  *The idea*
+
+  A character is irreducible if its inner product with itself is $1$. Compute it, and see which elements of $G$ contribute.
+
+  *The argument*
+
+  *Step 1.* We have
+  $$\langle\operatorname{Ind}\psi,\operatorname{Ind}\psi\rangle_G=\frac1{|H|^2}\sum_{g\in G}\ \sum_{y\in H_g}\psi^g(y)\overline{\psi(y)}.$$
+  By [[grp.chars.frobenius]] the left side is $\frac1{|H|}\sum_{y\in H}(\operatorname{Ind}\psi)(y)\overline{\psi(y)}$. Insert [[grp.chars.induced-formula]] and sum over $g$ first. The condition $gyg^{-1}\in H$ with $y\in H$ says that $y\in H_g$.
+
+  *Step 2.* The criterion holds. The map $y\mapsto gyg^{-1}$ is a homomorphism from $H_g$ to $H$, so $\psi^g$ is a character of $H_g$. The inner sum is $|H_g|$ times the inner product of two characters of $H_g$, so it is not negative. For $g\in H$ we have $H_g=H$ and $\psi^g=\psi$, and the inner sum is $|H|$, because $\psi$ is irreducible. So the elements of $H$ contribute $1$ in total. The sum is $1$ if and only if all other contributions are $0$. By [[grp.extensions.character-determines-representation]] this means that $\operatorname{Ind}\psi$ is irreducible.
+
+  *Step 3.* If $H$ is normal, then $H_g=H$, and $\psi^g$ is an irreducible character of $H$, because $y\mapsto gyg^{-1}$ is an automorphism of $H$. Two irreducible characters are orthogonal exactly if they are different. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.mackey
+requires:
+- atom: grp.chars.frobenius
+  capability: apply
+  reason: Move one of the two induced characters to the subgroup.
+- atom: grp.chars.induced-formula
+  capability: apply
+  reason: Write out the other one.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Recognise irreducible characters by their norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\langle\operatorname{Ind}\psi,\operatorname{Ind}\psi\rangle_G=\frac1{|H|^2}\sum_{g\in G}\ \sum_{y\in
+    H_g}\psi^g(y)\overline{\psi(y)}$.
+  title: The norm as a sum
+- id: s2
+  output: The criterion holds.
+  title: The contributions
+  after:
+  - s1
+- id: s3
+  output: If $H$ is normal, then $H_g=H$, and $\psi^g$ is an irreducible character of $H$, because $y\mapsto gyg^{-1}$
+    is an automorphism of $H$.
+  title: Normal subgroups
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\psi$ is irreducible.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Characters/Mackey.lean
+  declaration: Arche.Lessons.Characters.Mackey.criterion
+  scope: Expands the norm by reciprocity and induction, identifies each intersection contribution with its order
+    times a Hom dimension, and removes the subgroup contribution. The normal case is proved in normal using the
+    conjugation automorphism and orthogonality.

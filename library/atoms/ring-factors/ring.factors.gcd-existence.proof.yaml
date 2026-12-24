@@ -1,0 +1,54 @@
+id: ring.factors.gcd-existence.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Extending the minimum formula to all pairs
+gist: Nonzero pairs have a common base, and the gcd condition for $(a,0)$ is met by $a$.
+body: |-
+  *The idea*
+
+  Exponent lists cannot describe zero. Fortunately zero imposes no restriction on a common divisor, since every element divides it. The nonzero case is exactly where the minimum formula applies.
+
+  *The argument*
+
+  *Step 1.* If $a,b\ne0$ they have a gcd. By [[ring.factors.common-base]], the two elements can be expressed on a common base, even if an input is a unit. The product of minimum powers is then a gcd by [[ring.factors.exponent-gcd]].
+
+  *Step 2.* Every remaining pair has a gcd, so the domain is a gcd domain. Interchange the entries if necessary to write the pair as $(a,0)$. By [[ring.content.criteria]], $a$ divides itself and $0=a\cdot0$. A divisor of both entries already divides $a$, so $a$ is a gcd. This includes $(0,0)$ and completes the cases. $\blacksquare$
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.common-base
+  capability: apply
+  reason: Place every nonzero pair on a single base.
+- atom: ring.factors.exponent-gcd
+  capability: apply
+  reason: Obtain a gcd from the smaller exponents.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Check the two divisibilities for the pair containing zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Handle nonzero inputs
+  output: If $a,b\ne0$ they have a gcd.
+- id: s2
+  title: Allow zero
+  output: Every remaining pair has a gcd, so the domain is a gcd domain.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The domain has unique factorisation.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/FactorPowers.lean
+  declaration: Arche.FactorPowers.gcds
+  scope: Supplies the universal gcd property for every pair, using lower after choosing a normalization for
+    nonzero pairs.
+proves: ring.factors.gcd-existence

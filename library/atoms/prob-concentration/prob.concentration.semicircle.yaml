@@ -1,0 +1,17 @@
+id: prob.concentration.semicircle
+kind: statement
+cluster: prob-concentration
+status: draft
+title: Wigner's semicircle law
+gist: The eigenvalues of large random symmetric matrices are distributed like the points under a half circle.
+body: |-
+  Let $W_n$ be as in [[prob.concentration.wigner-moments]]. Almost surely, for all real $a<b$ the proportion of the eigenvalues of $W_n$ in $[a,b]$ tends to
+  $$\frac1{2\pi}\int_{[a,b]\cap[-2,2]}\sqrt{4-x^2}\,dx.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.concentration.wigner-moments
+  capability: read
+  reason: Know the limits of the moments.

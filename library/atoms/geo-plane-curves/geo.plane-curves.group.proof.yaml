@@ -1,0 +1,55 @@
+id: geo.plane-curves.group.proof
+kind: proof
+cluster: geo-plane-curves
+status: draft
+title: Six lines
+gist: The two ways to add three points lead to two triples of lines, which meet the cubic in the same eight points.
+body: |-
+  *The idea*
+
+  $P*Q$ is symmetric in $P,Q$, and $P*(P*Q)=Q$.
+
+  *The argument*
+
+  *Step 1.* The addition is commutative, $O$ is neutral, and the inverse of $P$ is $P*(O*O)$. We have $P+O=O*(P*O)=P$. Let $N=P*(O*O)$. Then $P*N=O*O$ and $P+N=O*(O*O)=O$.
+
+  *Step 2.* The addition is associative. Write a line by the three points in which it meets $C$. Consider
+  $$\{P,Q,P*Q\},\ \{O,Q*R,Q+R\},\ \{P+Q,R,(P+Q)*R\}\quad\text{and}$$
+  $$\{Q,R,Q*R\},\ \{O,P*Q,P+Q\},\ \{P,Q+R,P*(Q+R)\}.$$
+  The product of the first three lines is a cubic form, and so is that of the other three. $C$ is irreducible, so they are not multiples of $C$. Their lists of common points with $C$ agree in the eight points $P,Q,R,O,P*Q,Q*R,P+Q,Q+R$. By (b) of [[geo.plane-curves.nine-points]] $(P+Q)*R=P*(Q+R)$. Apply $O*$.
+
+  *Step 3.* Part (b) holds. Let $O*O=O$. Then by the first step $-R=R*O$. So $P+Q=-R$ means $O*(P*Q)=O*R$, that is, $P*Q=R$.
+
+  *Step 4.* Part (c) holds. Let $\oplus$ be the addition with the zero $O'$. Then $P\oplus Q=P+Q-O'$: the lines through $P,Q$ and $P*Q$, and through $O'$, $P*Q$ and $P\oplus Q$, show that $O*(P*Q)=O*(O'*(P\oplus Q))$, that is, $P+Q=O'+(P\oplus Q)$. So $P\mapsto P+O'$ is an isomorphism from the first group to the second one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.plane-curves.group
+requires:
+- atom: geo.plane-curves.nine-points
+  capability: apply
+  reason: Conclude that the ninth points agree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The addition is commutative, $O$ is neutral, and the inverse of $P$ is $P*(O*O)$.
+  title: Neutral element and inverses
+- id: s2
+  output: The addition is associative.
+  title: The associative law
+- id: s3
+  output: Part (b) holds.
+  title: Collinear points
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Another zero
+  after:
+  - s2

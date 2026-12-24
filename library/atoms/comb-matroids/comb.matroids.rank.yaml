@@ -1,0 +1,26 @@
+id: comb.matroids.rank
+kind: statement
+cluster: comb-matroids
+status: draft
+title: Rank functions
+gist: A matroid is the same as a counting function that grows less the more one already has.
+body: |-
+  (a) The rank function of a matroid on $E$ satisfies for all $X,Y\subseteq E$
+
+  (1) $0\le r(X)\le|X|$;
+
+  (2) if $X\subseteq Y$, then $r(X)\le r(Y)$;
+
+  (3) $r(X\cup Y)+r(X\cap Y)\le r(X)+r(Y)$.
+
+  (b) If $E$ is a finite set and $r$ a function from the subsets of $E$ to the integers with (1), (2) and (3), then $r$ is the rank function of exactly one matroid on $E$. Its independent sets are the $A\subseteq E$ with $r(A)=|A|$.
+
+  (c) If $r$ is such a function and $r(A+x)=r(A)$ for all $x\in X$, then $r(A\cup X)=r(A)$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.matroid
+  capability: read
+  reason: Know the rank of a set.

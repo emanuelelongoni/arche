@@ -1,0 +1,41 @@
+id: grp.products.multiplication-homomorphism-iff-commute
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Proposition (when multiplication of two subgroups is a homomorphism).** Let $H$ and $K$ be subgroups of a group $G$, and let
+  $$\mu : H \times K \to G, \qquad \mu(h, k) = hk ,$$
+  where $H \times K$ is the direct product. Then $\mu$ is a homomorphism if and only if every element of $H$ commutes with every element of $K$.
+
+  When it is, its image is $HK$, which is therefore a subgroup of $G$, and its kernel is
+  $$\lbrace (x, x^{-1}) : x \in H \cap K \rbrace ,$$
+  which is isomorphic to $H \cap K$ through $x \mapsto (x, x^{-1})$.
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.products.direct-product
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The domain is the direct product, multiplied coordinatewise.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The statement asks when the multiplication map preserves products.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The image is the set HK of products.
+relations:
+- relation: illuminates
+  target: grp.products.internal-direct-product
+  reason: Part 1 there uses the if-direction, for normal subgroups that meet in e and so commute.
+- relation: illuminates
+  target: grp.pgroups.central-product
+  reason: In an internal central product the factors commute elementwise, and the multiplication homomorphism
+    with kernel {(a, a^-1)} is the case of this statement with image the whole group.
+lean:
+  declaration: Arche.Lessons.Products.MultiplicationHomomorphism.directByComparing
+  path: lean/Arche/Lessons/Products/MultiplicationHomomorphism.lean
+  scope: 'Arbitrary group and subgroups: the multiplication map from the direct product preserves products
+    iff H and K commute elementwise; then its image is HK and its kernel is {(x, x^-1)}, isomorphic to
+    H n K.'

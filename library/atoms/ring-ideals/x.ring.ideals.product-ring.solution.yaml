@@ -1,0 +1,82 @@
+id: x.ring.ideals.product-ring.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Separating two coordinates in an ideal
+gist: The two-sided ideals in $R\times S$ are exactly $I\times J$ for ideals in the factors. Additive subgroups
+  need not split.
+body: |-
+  *Answer*
+
+  The factors are the two projections of the ideal. Multiplication by $(1_R,0)$ and $(0,1_S)$ lets us keep one coordinate and discard its partner. The two identities are needed for exactly these products. Without the ideal condition the diagonal in $\mathbb Z^2$ gives a counterexample.
+
+  *The argument*
+
+  *Step 1.* The projections $I\subseteq R$ and $J\subseteq S$ of an ideal $K$ are two-sided ideals. For $I$ we take the first entries of pairs in $K$, and for $J$ the second. Both contain zero, and differences of pairs give differences of their entries. For $(x,y)\in K$ the absorption laws [[ring.split.ideals]] place
+  $$(r,0)(x,y)=(rx,0),\qquad (x,y)(r,0)=(xr,0)$$
+  in $K$ for every $r\in R$. Thus $I$ absorbs multiplication on both sides. Using $(0,s)$ instead gives $sy,ys\in J$ for all $s\in S$.
+
+  *Step 2.* $K=I\times J$. Every member of $K$ belongs to the product by definition. Conversely take $x\in I$ and $y\in J$. They may come from different pairs $(x,b),(a,y)\in K$. Since $K$ absorbs multiplication and is closed under addition, it contains
+  $$(1_R,0)(x,b)+(0,1_S)(a,y)=(x,0)+(0,y)=(x,y).$$
+
+  *Step 3.* Every product of two-sided ideals $I,J$ is an ideal. It contains zero and is closed under differences coordinate by coordinate. For $(x,y)\in I\times J$ the products on the two sides by $(r,s)$ are $(rx,sy)$ and $(xr,ys)$. Both belong to $I\times J$ by absorption in each factor.
+
+  *Step 4.* The additive subgroup $D=\{(a,a):a\in\mathbb Z\}$ is not a product. Equal coordinates stay equal under subtraction, and $D$ contains zero. If $D$ were a product, the first coordinate of $(1,1)$ could be paired with the second coordinate of $(0,0)$. Yet $(1,0)\notin D$. $\blacksquare$
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Use left and right absorption to project and then separate coordinates.
+- atom: tech.project-onto-a-factor
+  capability: apply
+  reason: Identify the two candidate factors as the coordinate projections of the ideal.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []
+solves: x.ring.ideals.product-ring
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: project
+  title: Project the ideal
+  output: The projections $I\subseteq R$ and $J\subseteq S$ of an ideal $K$ are two-sided ideals.
+- id: recombine
+  title: Recombine the projections
+  output: $K=I\times J$.
+  after:
+  - project
+- id: s1
+  title: Construct an ideal
+  output: Every product of two-sided ideals $I,J$ is an ideal.
+- id: diagonal
+  title: Test the diagonal
+  output: The additive subgroup $D=\{(a,a):a\in\mathbb Z\}$ is not a product.
+hypotheses:
+- hypothesis: $K$ is a two-sided ideal in the forward direction.
+  used_in:
+  - project
+  - recombine
+- hypothesis: Both rings have identities.
+  used_in:
+  - recombine
+- hypothesis: $I$ and $J$ are two-sided ideals in the converse.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/MatrixIdeals.lean
+  declaration: Arche.MatrixIdeals.productCase
+  scope: Constructs the projection ideals, isolates two independently chosen coordinates, constructs the converse
+    product and proves the diagonal subgroup cannot be a product.
+relations:
+- relation: illuminates
+  target: ring.ideals.product-ring
+  reason: The two projections give the general classification of ideals in a product.
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: Project the ideal and multiply by the coordinate identities to isolate each coordinate.
+  span:
+  - project
+  - recombine

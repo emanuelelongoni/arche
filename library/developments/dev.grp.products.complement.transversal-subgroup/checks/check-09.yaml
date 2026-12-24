@@ -1,0 +1,30 @@
+id: dev.grp.products.complement.transversal-subgroup.check-09
+development: dev.grp.products.complement.transversal-subgroup
+about:
+  atom: grp.products.complement
+capability: recognise
+form: table
+question: |-
+  In each row $N$ is a normal subgroup of a finite group $G$ and $H$ is a subgroup. Give the number of elements of $N \cap H$ and the number of elements of the product set $NH$ (in the last row, of $N + H$), and say whether $H$ is a complement of $N$ in $G$: enter $1$ for yes and $0$ for no.
+table:
+  columns: ['Elements of $N \cap H$', 'Elements of $NH$', 'Complement? ($1$ yes, $0$ no)']
+  rows:
+  - label: '$G = S_3$, $N = A_3$, $H = \langle (1\,2) \rangle$'
+    answers: [1, 6, 1]
+  - label: '$G = \lbrace e, a, a^2, a^3 \rbrace$ cyclic of order $4$, $N = \lbrace e, a^2 \rbrace$, $H = \lbrace e, a^2 \rbrace$'
+    answers: [2, 2, 0]
+  - label: '$G = Q_8$, $N = \lbrace 1, i, -1, -i \rbrace$, $H = \lbrace 1, j, -1, -j \rbrace$'
+    answers: [2, 8, 0]
+  - label: '$G = \mathbb{Z}/12$, $N = \lbrace 0, 4, 8 \rbrace$, $H = \lbrace 0, 6 \rbrace$'
+    answers: [1, 6, 0]
+explanation: |-
+  The intersections are $\lbrace e \rbrace$, $\lbrace e, a^2 \rbrace$, $\lbrace 1, -1 \rbrace$ and $\lbrace 0 \rbrace$. By the product formula $|NH| = |N| \cdot |H| / |N \cap H|$, which gives $3 \cdot 2 / 1 = 6$, $2 \cdot 2 / 2 = 2$, $4 \cdot 4 / 2 = 8$ and $3 \cdot 2 / 1 = 6$.
+
+  Only in the first row is $H$ a complement of $N$: the intersection is trivial and $NH$ has $6 = |G|$ elements. In the second row $H$ is isomorphic to $G/N$, both having two elements, but it is $N$. In the third row $NH$ is all of $G$, and the intersection is not trivial. In the fourth row the intersection is trivial, and $N + H$ has $6$ of the $12$ elements.
+lean:
+  path: lean/Arche/Developments/ProductsComplementTransversalSubgroup/Check09.lean
+  declaration: Arche.Developments.ProductsComplementTransversalSubgroup.Check09.certificate
+  scope: "Computes intersection and product sizes and tests both defining conditions in all four rows. Uses the named subgroups and normality as given, with C₄ written additively and i = a 1, j = xa 0 in QuaternionGroup 2."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

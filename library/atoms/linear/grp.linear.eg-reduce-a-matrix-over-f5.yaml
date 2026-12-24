@@ -7,7 +7,7 @@ body: |-
 
   $$g = \begin{pmatrix} 4 & 3 & 4 \\ 1 & 2 & 0 \\ 0 & 4 & 2 \end{pmatrix} \in GL_3(\mathbb{F}_5).$$
 
-  *By the algorithm.* Column $1$: the lowest non-zero entry is in row $2$, so $w(1) = 2$, with pivot $1$. Clear above it: add $1$ times row $2$ to row $1$, that is, multiply on the left by $E_{12}(1)$; row $1$ becomes $(5, 5, 4) = (0, 0, 4)$. Clear to the right of the pivot: add $3$ times column $1$ to column $2$ (multiply on the right by $E_{12}(3)$), which turns the entry $2$ of row $2$ into $2 + 3 = 0$ and changes nothing else, column $1$ being zero outside row $2$. Now
+  *By the algorithm of [[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]].* Column $1$: the lowest non-zero entry is in row $2$, so $w(1) = 2$, with pivot $1$. Clear above it: add $1$ times row $2$ to row $1$, that is, multiply on the left by $E_{12}(1)$; row $1$ becomes $(5, 5, 4) = (0, 0, 4)$. Clear to the right of the pivot: add $3$ times column $1$ to column $2$ (multiply on the right by $E_{12}(3)$), which turns the entry $2$ of row $2$ into $2 + 3 = 0$ and changes nothing else, column $1$ being zero outside row $2$. Now
 
   $$m = \begin{pmatrix} 0 & 0 & 4 \\ 1 & 0 & 0 \\ 0 & 4 & 2 \end{pmatrix}.$$
 
@@ -21,7 +21,7 @@ body: |-
 
   Here $\ell(w) = 2$, and $U_w$ consists of the unitriangular matrices with zero in place $(2, 3)$: the value $1$ stands to the right of $2$ and of $3$ in the list $231$, so the places $(1, 2)$ and $(1, 3)$ are free, while $2$ stands to the left of $3$. The left factor $E_{12}(4)$ is in $U_w$, as [[grp.linear.bruhat-normal-form]] says it must be.
 
-  *By ranks, without reducing.* The numbers $r_g(i, j)$, with $i$ indexing the rows of the table and $j$ the columns, are
+  *By ranks, without reducing ([[grp.linear.bruhat.proof-ranks-of-corner-submatrices]]).* The numbers $r_g(i, j)$, with $i$ indexing the rows of the table and $j$ the columns, are
 
   | | $j = 1$ | $j = 2$ | $j = 3$ |
   |---|---|---|---|
@@ -36,3 +36,5 @@ source:
   last: 687
 references:
 - grp.linear.bruhat-normal-form
+- grp.linear.bruhat.proof-ranks-of-corner-submatrices
+- grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots

@@ -1,0 +1,23 @@
+id: comb.ramsey.happy-ending
+kind: statement
+cluster: comb-ramsey
+status: draft
+title: Points in convex position
+gist: Among enough points in the plane there are always the corners of a convex polygon.
+body: |-
+  Points in the plane are in *convex position* if none of them lies in the convex hull of the others.
+
+  (a) Among any five points in the plane, no three on a line, there are four in convex position.
+
+  (b) For every $n\ge1$ there is $N$ such that among any $N$ points in the plane, no three on a line, there are $n$ in convex position.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.hypergraph
+  capability: read
+  reason: Know the theorem for sets of four elements.
+- atom: geo.convex.caratheodory
+  capability: read
+  reason: Know how points of a convex hull are combined.

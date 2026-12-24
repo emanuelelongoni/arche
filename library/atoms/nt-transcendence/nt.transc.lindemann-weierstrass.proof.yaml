@@ -1,0 +1,75 @@
+id: nt.transc.lindemann-weierstrass.proof
+kind: proof
+cluster: nt-transcendence
+status: draft
+title: Make the equation symmetric
+gist: Multiplying all conjugate equations gives integer coefficients and a symmetric set of exponents, and then
+  Hermite's method works.
+body: |-
+  *The idea*
+
+  In the proof for $e$ the values of the derivatives are integers. Here they are *algebraic integers*, that is, integral over $\mathbb Z$. These form a ring by [[ring.comm.integral-closure]], and a rational algebraic integer is an integer. Their product over all conjugates is an integer.
+
+  *The argument*
+
+  Suppose that $\sum\beta_ie^{\alpha_i}=0$. Leave out members with $\beta_i=0$. Let $N\subseteq\mathbb C$ be a finite Galois extension of $\mathbb Q$ that contains all $\alpha_i,\beta_i$, with the group $G$. We compute with formal sums $\sum_ab_aX^a$ with exponents $a\in N$ and coefficients $b_a\in N$, of which only finitely many are not $0$, and with $X^aX^{a'}=X^{a+a'}$. A product of two such sums different from $0$ is not $0$. To see this, order the complex numbers by the real part, and by the imaginary part if the real parts are equal. The product of the members with the largest exponents does not cancel. If $H=\sum b_aX^a$, let $H(e)=\sum b_ae^a$. This is compatible with products.
+
+  *Step 1.* There is a formal sum $H\ne0$ with rational coefficients and $H(e)=0$. Take $H=\prod_{\sigma\in G}\sum_i\sigma(\beta_i)X^{\alpha_i}$. An element of $G$, used on the coefficients, only permutes the factors. So the coefficients are rational by [[fld.galois.correspondence]]. The factor for the identity gives $H(e)=0$.
+
+  *Step 2.* There are different $\gamma_1,\ldots,\gamma_m\in N$ that are permuted by $G$, and integers $b_1,\ldots,b_m\ne0$ with $b_i=b_k$ if $\gamma_k=\sigma(\gamma_i)$ for some $\sigma\in G$, such that $\sum b_ie^{\gamma_i}=0$. If $H=\sum b_aX^a$ is as in the first step, take $\prod_{\sigma\in G}\sum_ab_aX^{\sigma(a)}$ and multiply by a common denominator. This sum does not change if some $\tau\in G$ is applied to all exponents.
+
+  *Step 3.* Let $l\ge1$ be an integer such that all $l\gamma_i$ are algebraic integers. For a prime $p$ and $1\le i\le m$ let
+  $$f_i(x)=\frac{l^{mp}\,(x-\gamma_1)^p\cdots(x-\gamma_m)^p}{(p-1)!\,(x-\gamma_i)},\qquad J_i=\sum_kb_k\int_0^{\gamma_k}e^{\gamma_k-u}f_i(u)\,du,$$
+  where the integrals are along segments. For large $p$ all $J_i$ are algebraic integers different from $0$. As in the proof for $e$ we get $J_i=-\sum_kb_kF_i(\gamma_k)$ with $F_i=f_i+f_i'+\cdots$, because $\sum b_ke^{\gamma_k}=0$. The polynomial $(p-1)!f_i$ has the degree $mp-1$. So, expanded in powers of $x-\gamma_k$, its coefficients are algebraic integers. For $k\ne i$ the powers begin with $p$, and for $k=i$ with $p-1$. So all $f_i^{(j)}(\gamma_k)$ are $p$ times algebraic integers, except for $f_i^{(p-1)}(\gamma_i)=l^{mp}\prod_{k\ne i}(\gamma_i-\gamma_k)^p$. Let $A=\prod_ib_i\cdot l^m\prod_i\prod_{k\ne i}(l\gamma_i-l\gamma_k)$. This is a rational number and an algebraic integer, so it is an integer, and $A\ne0$. If $J_i=0$, then $b_if_i^{(p-1)}(\gamma_i)$ would be $p$ times an algebraic integer. Then $\frac{A^p}p$ would be an algebraic integer, since $A^p$ is a multiple of $b_if_i^{(p-1)}(\gamma_i)$ by an algebraic integer. So $p$ would divide the integer $A^p$. This is false for $p>|A|$.
+
+  *Step 4.* This is impossible, so (a) holds. If $\sigma\in G$ and $\sigma(\gamma_i)=\gamma_k$, then $\sigma(J_i)=J_k$, by the formula $J_i=-\sum_kb_kF_i(\gamma_k)$ and since $\sigma$ permutes the $\gamma$ without changing the $b$. So $J_1\cdots J_m$ is rational. It is an algebraic integer different from $0$, so it is an integer, and $|J_1\cdots J_m|\ge1$. But there is a number $c$ that does not depend on $p$ with $|J_i|\le\frac{c^p}{(p-1)!}$ for all $i$. For large $p$ the product is less than $1$, a contradiction.
+
+  *Step 5.* Part (b) holds. Let $P$ be a sum of members $\beta_rx_1^{r_1}\cdots x_n^{r_n}$ with different $r=(r_1,\ldots,r_n)$. Then $P(e^{\alpha_1},\ldots,e^{\alpha_n})=\sum_r\beta_re^{r_1\alpha_1+\cdots+r_n\alpha_n}$. The exponents are different, because the $\alpha_i$ are linearly independent over $\mathbb Q$. Use (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.transc.lindemann-weierstrass
+requires:
+- atom: ring.comm.integral-closure
+  capability: apply
+  reason: Know that algebraic integers form a ring.
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: Know that numbers fixed by all automorphisms are rational.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a formal sum $H\ne0$ with rational coefficients and $H(e)=0$.
+  title: Rational coefficients
+- id: s2
+  output: There are different $\gamma_1,\ldots,\gamma_m\in N$ that are permuted by $G$, and integers $b_1,\ldots,b_m\ne0$
+    with $b_i=b_k$ if $\gamma_k=\sigma(\gamma_i)$ for some $\sigma\in G$, such that $\sum b_ie^{\gamma_i}=0$.
+  title: A symmetric set of exponents
+  after:
+  - s1
+- id: s3
+  output: Let $l\ge1$ be an integer such that all $l\gamma_i$ are algebraic integers.
+  title: Hermite's integrals
+  after:
+  - s2
+- id: s4
+  output: This is impossible, so (a) holds.
+  title: The contradiction
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Polynomials
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Transcendence/LindemannWeierstrass.lean
+  declaration: Arche.Lessons.Transcendence.LindemannWeierstrass.both
+  scope: The two Galois products give a symmetric integer relation, and Taylor expansion over the algebraic integers,
+    divisibility and segment integral bounds contradict the nonzero integer product. The polynomial assertion follows
+    by separating the monomial exponents.

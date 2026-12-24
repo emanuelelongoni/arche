@@ -1,0 +1,47 @@
+id: comb.tilings.flips.proof
+kind: proof
+cluster: comb-tilings
+status: draft
+title: Lower the highest peak
+gist: Where two landscapes differ, the higher one has a peak, and a flip lowers it.
+body: |-
+  *The idea*
+
+  Let $T\ne T'$ with heights $h$ and $h'$. After exchanging the names there is a corner $v$ with $h(v)>h'(v)$. Among all these corners choose one with $h(v)$ as large as possible.
+
+  *The argument*
+
+  *Step 1.* $h(w)<h(v)$ for the four neighbours $w$ of $v$. The corner $v$ is not on the border, since there the heights agree. Suppose that $h(w)>h(v)$. The difference is $1$ or $3$. If it is $1$, the difference $h'(w)-h'(v)$ is $1$ or $-3$. If it is $3$, the other one is $3$ or $-1$. In both cases $h(w)-h'(w)\ge h(v)-h'(v)>0$. This contradicts the choice of $v$.
+
+  *Step 2.* The four squares at $v$ are covered by two dominoes of $T$, and the flip of these two lowers $h(v)$ by $4$ and changes no other height. The colours of the four squares alternate. So two opposite sides at $v$, seen from $v$, have a black square to the left. Along these the height goes down by the first step, so they are covered. The two dominoes that lie across them cover the four squares. After the flip the other two sides at $v$ are covered. Along the first two the change is now $1$ in place of $-3$, and along the other two it is $3$ in place of $-1$. So $h(v)$ is smaller by $4$. The other sides of the block are not covered before and after.
+
+  *Step 3.* Finitely many flips lead from $T$ to $T'$. As $h(v)-h'(v)$ is positive and divisible by $4$, the sum of all $|h-h'|$ becomes smaller by $4$ through the flip. Repeat this until the heights agree. Flips of $T'$ can be undone by flips. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.tilings.flips
+requires:
+- atom: comb.tilings.heights
+  capability: apply
+  reason: Compare two tilings by their heights.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $h(w)<h(v)$ for the four neighbours $w$ of $v$.
+  title: A peak
+- id: s2
+  output: The four squares at $v$ are covered by two dominoes of $T$, and the flip of these two lowers $h(v)$ by
+    $4$ and changes no other height.
+  title: A flip at the peak
+  after:
+  - s1
+- id: s3
+  output: Finitely many flips lead from $T$ to $T'$.
+  title: Conclusion
+  after:
+  - s2

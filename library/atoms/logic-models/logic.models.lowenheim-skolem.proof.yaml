@@ -1,0 +1,61 @@
+id: logic.models.lowenheim-skolem.proof
+kind: proof
+cluster: logic-models
+status: draft
+title: Collect witnesses, or add new names
+gist: Going down, close a set under witnesses for all existence statements, and going up, ask for many new elements.
+body: |-
+  *The idea*
+
+  A substructure fails to be elementary only if some existence statement has a witness in $M$ but none in the substructure. So one adds witnesses.
+
+  *The argument*
+
+  *Step 1.* Let $N\subseteq M$ be nonempty such that for every formula $\varphi(x,y_1,\ldots,y_k)$ and all $b_1,\ldots,b_k\in N$ with $M\models\exists x\,\varphi(x,b_1,\ldots,b_k)$ there is $a\in N$ with $M\models\varphi(a,b_1,\ldots,b_k)$; then $N$ is an elementary substructure. The formulas $x=f(y_1,\ldots,y_k)$ show that $N$ is closed under all functions. By induction on the length every formula has the same truth value in $N$ and $M$ for values in $N$. This is clear for atomic formulas, for $\neg$ and for $\wedge$. For $\exists x\,\varphi$ it follows from the assumption.
+
+  *Step 2.* Part (a) holds. We may enlarge $A$ to a subset $N_0$ of $M$ with $|N_0|=\kappa$. There are at most $\kappa$ formulas, and at most $\kappa$ finite sequences in a set of size $\kappa$, by [[set.size.square]]. For each formula $\varphi$ and all $b_1,\ldots,b_k\in N_0$ with $M\models\exists x\,\varphi(x,b_1,\ldots,b_k)$ choose one witness in $M$. Let $N_1$ be $N_0$ with all these witnesses. In the same way get $N_2$ from $N_1$, and so on. Let $N=\bigcup N_n$. It has $\kappa$ elements. Finitely many $b_i\in N$ are all in some $N_n$, and the witness is in $N_{n+1}$. Use the first step.
+
+  *Step 3.* Part (b) holds. Add to $L$ a constant for each element of $M$ and $\kappa$ further constants $c_\alpha$. Let $T$ consist of all sentences that are true in $M$, where the constants for its elements may be used, and all sentences $\neg(c_\alpha=c_\beta)$ with $\alpha\ne\beta$. A finite subset of $T$ contains only finitely many $c_\alpha$. As $M$ is infinite, they can be given different values in $M$, and $M$ becomes a model. By [[logic.models.compactness]] $T$ has a model $N'$. It has at least $\kappa$ elements, and $M$ can be regarded as an elementary substructure, because each formula with values in $M$ is one of the sentences decided by $T$. By (a) there is an elementary substructure $N$ of $N'$ with $\kappa$ elements that contains $M$. As both are elementary in $N'$, $M$ is elementary in $N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.lowenheim-skolem
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: Find an extension with many elements.
+- atom: set.size.square
+  capability: apply
+  reason: Count formulas and finite sequences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $N\subseteq M$ be nonempty such that for every formula $\varphi(x,y_1,\ldots,y_k)$ and all $b_1,\ldots,b_k\in
+    N$ with $M\models\exists x\,\varphi(x,b_1,\ldots,b_k)$ there is $a\in N$ with $M\models\varphi(a,b_1,\ldots,b_k)$;
+    then $N$ is an elementary substructure.
+  title: Closing under witnesses
+- id: s2
+  output: Part (a) holds.
+  title: Going down
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Going up
+  after:
+  - s2
+hypotheses:
+- hypothesis: $M$ is infinite.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/LowenheimSkolem.lean
+  declaration: Arche.Lessons.TruthInStructures.LowenheimSkolem.down
+  scope: The witness test and countable stages give the prescribed elementary substructure, with size bounded by
+    Skolem closure. The companion theorems up and spectrum use the elementary diagram, distinct constants and downward
+    reduction for extensions and the countable-language consequence.

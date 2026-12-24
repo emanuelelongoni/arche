@@ -1,0 +1,18 @@
+id: ana.sobolev.sobolev.comparison
+kind: comparison
+cluster: ana-sobolev
+status: draft
+title: Lines or all directions
+gist: One proof uses only the coordinate axes and reaches the exponent one, the other one uses all directions and
+  carries over to other kernels.
+body: |-
+  [[ana.sobolev.sobolev.proof-by-lines]] needs only Hölder's inequality and gives an explicit constant. It begins with $p=1$, and the other exponents follow by taking a power of the function. For the function that is $1$ on a body and $0$ elsewhere, slightly smoothed, the case $p=1$ says that a body with small surface has small volume. So this proof also contains an isoperimetric inequality, with a constant that is not the best one.
+
+  [[ana.sobolev.sobolev.proof-by-potentials]] does not work for $p=1$, since the maximal function of an integrable function need not be integrable. But it uses about the gradient only the bound by $\int g(y)|x-y|^{1-n}dy$. The same argument with $|x-y|^{a-n}$ for $0<a<n$ gives inequalities for derivatives of any order, even of fractional order. The exponent $p^*$ appears there as the result of balancing two terms.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+compares:
+- ana.sobolev.sobolev.proof-by-lines
+- ana.sobolev.sobolev.proof-by-potentials

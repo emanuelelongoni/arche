@@ -1,0 +1,23 @@
+id: cat.adjunction.equivalence
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Equivalences of categories
+gist: A functor can be inverted up to isomorphism exactly if it is bijective on arrows and reaches every object
+  up to isomorphism.
+body: |-
+  A functor $F:\mathcal C\to\mathcal D$ is *full* if all maps $\mathcal C(A,A')\to\mathcal D(FA,FA')$ are surjective, *faithful* if they are injective, and *essentially surjective* if every object of $\mathcal D$ is isomorphic to some $FA$. The following are equivalent. In this case $F$ is called an *equivalence*.
+
+  (a) There is a functor $G:\mathcal D\to\mathcal C$ such that $GF$ and $FG$ are isomorphic to the identity functors.
+
+  (b) $F$ is full, faithful and essentially surjective.
+
+  (c) $F$ has a right adjoint $G$ for which the unit and the counit are isomorphisms.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.four-forms
+  capability: read
+  reason: Know adjunctions given by a unit and a counit.

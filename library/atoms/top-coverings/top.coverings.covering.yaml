@@ -1,0 +1,20 @@
+id: top.coverings.covering
+kind: definition
+cluster: top-coverings
+status: draft
+title: Coverings
+gist: A covering is a map that looks near every point of the target like a stack of copies of a neighbourhood.
+body: |-
+  Let $p:E\to X$ be continuous. An open set $U\subseteq X$ is *evenly covered* if $p^{-1}(U)$ is a union of disjoint open sets $V_i$, the *sheets* over $U$, such that $p$ maps each $V_i$ homeomorphically onto $U$. The map $p$ is a *covering* of $X$ if $X$ is a union of evenly covered open sets. The set $p^{-1}(x)$ is the *fibre* over $x$.
+
+  A *lift* of a continuous map $f:Y\to X$ is a continuous map $\widetilde f:Y\to E$ with $p\circ\widetilde f=f$. Two coverings $p:E\to X$ and $p':E'\to X$ are *isomorphic* if there is a homeomorphism $\varphi:E\to E'$ with $p'\circ\varphi=p$.
+
+  A space is *path connected* if any two of its points are joined by a path. It is *locally path connected* if every neighbourhood of a point contains a path connected open neighbourhood of this point.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.gear.lifting
+  capability: read
+  reason: Know the first example, multiplication on a circle.

@@ -1,0 +1,60 @@
+id: ana.measure.mean-ergodic.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Fixed vectors and differences
+gist: On fixed vectors the averages do nothing, on differences they telescope, and these two kinds of vectors generate
+  everything.
+body: |-
+  *The idea*
+
+  For $x=y-Uy$ the sum $x+Ux+\cdots+U^{n-1}x$ is $y-U^ny$. It stays bounded, so the averages tend to $0$.
+
+  *The argument*
+
+  Let $D$ be the closure of the subspace $\{y-Uy:y\in H\}$.
+
+  *Step 1.* We have $D^\perp=F$. By [[ana.measure.riesz]] for each $x$ there is a vector $U^*x$ with $\langle Uy,x\rangle=\langle y,U^*x\rangle$ for all $y$. A vector $x$ is orthogonal to all $y-Uy$ if and only if $U^*x=x$. If $U^*x=x$, then
+  $$\|Ux-x\|^2=\|Ux\|^2+\|x\|^2-2\operatorname{Re}\langle Ux,x\rangle=2\|x\|^2-2\operatorname{Re}\langle x,U^*x\rangle=0.$$
+  Conversely let $Ux=x$. As $U$ preserves norms, it preserves scalar products. So $\langle y,U^*x\rangle=\langle Uy,x\rangle=\langle Uy,Ux\rangle=\langle y,x\rangle$ for all $y$, and $U^*x=x$.
+
+  *Step 2.* The averages $A_nx=\frac1n(x+\cdots+U^{n-1}x)$ tend to $Px$. By [[ana.measure.projection]] $x=Px+d$ with $d\in F^\perp=D$; here $D^{\perp\perp}=D$, because $D$ is closed. We have $A_nPx=Px$. For $\varepsilon>0$ choose $y$ with $\|d-(y-Uy)\|<\varepsilon$. As $\|A_nz\|\le\|z\|$ for all $z$,
+  $$\|A_nd\|\le\varepsilon+\|A_n(y-Uy)\|=\varepsilon+\frac1n\|y-U^ny\|\le\varepsilon+\frac2n\|y\|.$$
+  So $A_nd\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.mean-ergodic
+requires:
+- atom: ana.measure.projection
+  capability: apply
+  reason: Decompose the space.
+- atom: ana.measure.riesz
+  capability: apply
+  reason: Obtain the adjoint map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $D^\perp=F$.
+  title: The decomposition
+- id: s2
+  output: The averages $A_nx=\frac1n(x+\cdots+U^{n-1}x)$ tend to $Px$.
+  title: The averages
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\|Ux\|=\|x\|$ for all $x$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/MeanErgodic.lean
+  declaration: Arche.Lessons.MeasureTheory.MeanErgodic.convergence
+  scope: The adjoint identifies the orthogonal complement of the closed difference space with the fixed vectors,
+    and contraction and telescoping give norm convergence to the projection. The companion theorem meanSquare specializes
+    this to composition by a measure-preserving transformation on L² of a finite measure.

@@ -1,0 +1,18 @@
+id: ring.dimension.going-down
+kind: statement
+cluster: ring-dimension
+status: draft
+title: Going down
+gist: Over an integrally closed domain a chain of prime ideals can be lifted from the top.
+body: |-
+  (Cohen and Seidenberg) Let $A\subseteq B$ be domains, let $B$ be integral over $A$, and let $A$ be integrally closed. Let $P\subseteq P'$ be prime ideals of $A$, and let $Q'$ be a prime ideal of $B$ with $Q'\cap A=P'$. Then there is a prime ideal $Q\subseteq Q'$ of $B$ with $Q\cap A=P$.
+
+  In particular $\operatorname{ht}Q'=\operatorname{ht}(Q'\cap A)$ for all prime ideals $Q'$ of $B$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.going-up
+  capability: read
+  reason: Know how chains are lifted from the bottom.

@@ -1,0 +1,62 @@
+id: ana.ineq.young.proof
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: A tangent line to the exponential, with weights
+gist: The product is a weighted geometric mean of the two powers.
+body: |-
+  *The idea*
+
+  Write $x^p=e^s$ and $y^q=e^t$. Then $xy=e^{s/p+t/q}$, and the claim says that the exponential of a weighted mean is at most the weighted mean of the exponentials.
+
+  *The argument*
+
+  *Step 1.* If $x=0$ or $y=0$, the left side is $0$ and the right side is not negative.
+
+  *Step 2.* For all real $s$ and $t$ we have $e^{s/p+t/q}\le\frac1pe^s+\frac1qe^t$. Put $m=\frac sp+\frac tq$. By [[ana.ineq.exponential-tangent]], $e^{s-m}\ge1+s-m$ and $e^{t-m}\ge1+t-m$. Hence
+  $$\frac1pe^{s-m}+\frac1qe^{t-m}\ge\frac1p+\frac1q+\frac sp+\frac tq-\Bigl(\frac1p+\frac1q\Bigr)m=1+m-m=1.$$
+  Multiply by $e^m>0$.
+
+  *Step 3.* If $x,y>0$, then $xy\le\frac1px^p+\frac1qy^q$. Take $s=p\ln x$ and $t=q\ln y$ in the second step. Then $e^{s/p+t/q}=xy$, $e^s=x^p$ and $e^t=y^q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.young
+requires:
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Bound two exponentials from below by the same exponential.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x=0$ or $y=0$, the left side is $0$ and the right side is not negative.
+  title: A zero factor
+- id: s2
+  output: For all real $s$ and $t$ we have $e^{s/p+t/q}\le\frac1pe^s+\frac1qe^t$.
+  title: Weighted means of exponentials
+- id: s3
+  output: If $x,y>0$, then $xy\le\frac1px^p+\frac1qy^q$.
+  title: Choose the exponents
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\frac1p+\frac1q=1$ and $p,q>1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $x,y\ge0$.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Inequalities/Holder.lean
+  declaration: Arche.Lessons.Inequalities.Holder.young
+  scope: For nonnegative factors and conjugate real exponents greater than one, handles zeros and averages two translated
+    exponential tangents before substituting logarithms. The local derivative argument proves the weak tangent bound
+    and youngTwo records the quadratic specialization.

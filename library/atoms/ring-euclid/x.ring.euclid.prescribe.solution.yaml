@@ -1,0 +1,46 @@
+id: x.ring.euclid.prescribe.solution
+kind: solution
+cluster: ring-euclid
+status: draft
+title: Translating the level of the units
+gist: Subtracting the minimum and adding the prescribed value preserves division and singles out the units.
+body: |-
+  *Answer*
+
+  Take $\epsilon(a)=\delta(a)-\delta(1)+n$ for $a\ne0$. This gives a Euclidean pair whose level $n$ consists exactly of the units.
+
+  *The argument*
+
+  *Step 1.* The translated function gives a Euclidean pair with precisely the units at level $n$, even for $n=0$. By [[ring.euclid.prescribe]], the translation from the least attained value $\delta(1)$ gives a natural-valued pair for every natural $n$. In particular the strict comparisons needed for division survive, and the same result gives $\epsilon(a)=n$ if and only if $a$ is a unit. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 40
+  last: 40
+references: []
+requires:
+- atom: ring.euclid.prescribe
+  capability: apply
+  reason: Specialize the translation formula and its unit characterization to n.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The required translation
+  output: The new function gives a Euclidean pair and exactly the units take the value $n$.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.prescribe
+  scope: Shifted function, both pair properties and the exact level set at n.
+solves: x.ring.euclid.prescribe
+hypotheses:
+- hypothesis: The given function forms a Euclidean pair.
+  used_in:
+  - s1
+- hypothesis: The target n is natural.
+  used_in:
+  - s1

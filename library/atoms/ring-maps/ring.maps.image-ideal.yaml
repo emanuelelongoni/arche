@@ -1,0 +1,22 @@
+id: ring.maps.image-ideal
+kind: statement
+cluster: ring-maps
+status: draft
+title: Ideals under a surjection
+gist: A surjective ring map sends every two-sided ideal to a two-sided ideal.
+body: Let $f:R\to S$ be a unital map of rings with identity. If $f$ is onto and $I$ is a two-sided ideal of $R$,
+  then $f(I)$ is a two-sided ideal of $S$.
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Transport the ambient multiplier through the unital map.
+- atom: ring.split.ideals
+  capability: read
+  reason: Specify two-sided absorption for the source ideal.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Interpret membership in the image of $I$.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []

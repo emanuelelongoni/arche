@@ -1,0 +1,21 @@
+id: cat.adjunction.cocompletion
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Presheaves add colimits freely
+gist: A functor to a category with colimits extends to presheaves in essentially one way that preserves colimits.
+body: Let $\mathcal C$ be a small category, $\mathcal E$ a category with all small colimits, in which the arrows
+  between two objects form a set, and $F:\mathcal C\to\mathcal E$ a functor. There is a functor $L$ from the presheaves
+  on $\mathcal C$ to $\mathcal E$ that preserves small colimits, with $Ly\cong F$. It is unique up to isomorphism.
+  It has the right adjoint $N$ with $N(E)(c)=\mathcal E(Fc,E)$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.density
+  capability: read
+  reason: Know that presheaves are colimits of representable ones.
+- atom: cat.cocomplete.cocomplete
+  capability: read
+  reason: Know categories with all small colimits.

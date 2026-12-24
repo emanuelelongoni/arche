@@ -1,0 +1,70 @@
+id: ana.fractals.self-similar.proof
+kind: proof
+cluster: ana-fractals
+status: draft
+title: Cut every branch at the same scale
+gist: Words in the maps give coverings with a constant sum, and the open set shows that a small set meets only few
+  pieces of its own size.
+body: |-
+  *The idea*
+
+  For a word $w=i_1\cdots i_k$ let $S_w=S_{i_1}\circ\cdots\circ S_{i_k}$ and $r_w=r_{i_1}\cdots r_{i_k}$. The piece $S_w(K)$ gets the mass $r_w^s$.
+
+  *The argument*
+
+  *Step 1.* There is exactly one such $K$, and $K\subseteq\overline V$. For compact $A$ let $S(A)=\bigcup S_i(A)$. As $S_i(\overline V)\subseteq\overline V$, the sets $S^k(\overline V)$ decrease. Let $K$ be their intersection, which is compact and not empty. If $x\in K$, then for each $k$ there is $i$ with $x\in S_i(S^k(\overline V))$. One $i$ occurs infinitely often, so $x\in S_i(K)$. The other inclusion is clear. Let $K'$ be another such set and $\rho$ the largest distance of a point of one of the two sets from the other set. As both are invariant, $\rho\le\max r_i\cdot\rho$. So $\rho=0$.
+
+  *Step 2.* We have $H^s(K)\le|K|^s$. $K$ is the union of the $S_w(K)$ over all words of length $k$. Their diameters are $r_w|K|$, and $\sum_wr_w^s=(\sum r_i^s)^k=1$.
+
+  *Step 3.* There is a measure $\mu$ with $\mu(K)=1$ and the following property: if $W$ is a finite set of words such that each infinite word begins with exactly one word in $W$, then $\mu(U)\le\sum r_w^s$ for every Borel set $U$, where the sum is over the $w\in W$ with $S_w(\overline V)\cap U\ne\varnothing$. Choose letters independently, $i$ with the probability $r_i^s$, and let $\mu$ be the distribution of the point $x$ that lies in $S_{i_1}\cdots S_{i_k}(\overline V)$ for all $k$. If the infinite word begins with $w\in W$, then $x\in S_w(\overline V)$, and this happens with the probability $r_w^s$.
+
+  *Step 4.* Let $r=\min r_i$, and let $V$ contain a ball with the radius $a$ and be contained in one with the radius $b$. For $0<\rho<1$ let $W$ be the set of the words $w$ with $r_w\le\rho$ such that the word without its last letter has a ratio greater than $\rho$. Then a set $U$ with $|U|\le\rho$ meets at most $q=\bigl(\frac{1+2b}{ar}\bigr)^d$ of the sets $S_w(\overline V)$ with $w\in W$. For $w\in W$ we have $r\rho<r_w\le\rho$. No word in $W$ is the beginning of another one, so the sets $S_w(V)$ are disjoint. Each contains a ball with the radius $ar\rho$ and has a diameter of at most $2b\rho$. Those whose closure meets $U$ lie in a ball with the radius $(1+2b)\rho$. Compare volumes.
+
+  *Step 5.* We have $H^s(K)>0$. For a closed set $U$ with $0<|U|=\rho<1$ the third and fourth step give $\mu(U)\le q\rho^s=q|U|^s$. If $U$ is a point, use this bound for all $\rho>0$, which gives $\mu(U)=0$. By [[ana.fractals.mass]] $H^s(K)\ge\frac1q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.fractals.self-similar
+requires:
+- atom: ana.fractals.mass
+  capability: apply
+  reason: Bound the measure from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is exactly one such $K$, and $K\subseteq\overline V$.
+  title: The compact set
+- id: s2
+  output: We have $H^s(K)\le|K|^s$.
+  title: The bound from above
+  after:
+  - s1
+- id: s3
+  output: 'There is a measure $\mu$ with $\mu(K)=1$ and the following property: if $W$ is a finite set of words
+    such that each infinite word begins with exactly one word in $W$, then $\mu(U)\le\sum r_w^s$ for every Borel
+    set $U$, where the sum is over the $w\in W$ with $S_w(\overline V)\cap U\ne\varnothing$.'
+  title: A measure
+  after:
+  - s1
+- id: s4
+  output: Let $r=\min r_i$, and let $V$ contain a ball with the radius $a$ and be contained in one with the radius
+    $b$.
+  title: Few pieces of the same size
+- id: s5
+  output: We have $H^s(K)>0$.
+  title: The bound from below
+  after:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Fractals/SelfSimilar.lean
+  declaration: Arche.Lessons.Fractals.SelfSimilar.selfSimilar
+  scope: 'Existence and uniqueness of K, 0 < H^s(K) < ∞ and dim K = s, in any finite-dimensional real inner product
+    space; that exactly one s exists is proved too. The five steps are those of the prose: nested compact sets,
+    words of one length, the measure of a random word, the volume comparison for words cut at the size ρ, and the
+    mass distribution principle.'

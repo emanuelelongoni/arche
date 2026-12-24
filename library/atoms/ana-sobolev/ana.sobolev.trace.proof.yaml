@@ -1,0 +1,53 @@
+id: ana.sobolev.trace.proof
+kind: proof
+cluster: ana-sobolev
+status: draft
+title: Push the function across the boundary
+gist: After a small shift the function can be smoothed near the boundary, and its boundary values are integrals
+  of its derivative.
+body: |-
+  *The idea*
+
+  $|f(x',0)|^p=-\int_0^\infty\partial_n|f(x',t)|^p\,dt$ for smooth $f$ that vanish far away.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $s>0$ let $f_s(x)=f(x',x_n+s)$, which is defined for $x_n>-s$. Translations are continuous in $L^p$. So $f_s\to f$ in $W^{1,p}(H)$ for $s\to0$. For $\varepsilon<\frac s2$ the local means of $f_s$ with the radius $\varepsilon$ are smooth for $x_n>-\frac s2$, and they tend to $f_s$ in $W^{1,p}(H)$ for $\varepsilon\to0$. This is shown as for (b) of [[ana.sobolev.weak]]. Multiply by a smooth function that is $1$ for $x_n\ge0$ and $0$ for $x_n\le-\frac s4$, and then by $\chi(x/R)$ with large $R$.
+
+  *Step 2.* Part (b) holds. For $f\in\mathcal D(\mathbb R^n)$ and $p>1$ the function $|f|^p$ is continuously differentiable with $|\partial_n|f|^p|\le p|f|^{p-1}|\partial_nf|$. So by Hölder's inequality
+  $$\int|f(x',0)|^p\,dx'\le p\int_H|f|^{p-1}|\partial_nf|\le p\,\|f\|_{L^p(H)}^{p-1}\|\partial_nf\|_{L^p(H)}\le p\,\|f\|_{1,p}^p.$$
+  For $p=1$ use $|f(x',0)|\le\int_0^\infty|\partial_nf(x',t)|\,dt$. So $f\mapsto f(\cdot,0)$ is continuous in the norm of $W^{1,p}(H)$, and it extends in exactly one way to the closure.
+
+  *Step 3.* Part (c) holds. For all $f\in W^{1,p}(H)$ and $\varphi\in\mathcal D(\mathbb R^n)$ we have
+  $$\int_Hf\,\partial_i\varphi=-\int_H\partial_if\,\varphi\quad(i<n),\qquad\int_Hf\,\partial_n\varphi=-\int_H\partial_nf\,\varphi-\int_{\mathbb R^{n-1}}\tau f\,\varphi(\cdot,0).$$
+  For $f\in\mathcal D(\mathbb R^n)$ this is integration by parts, and both sides are continuous in $f$. If $\tau f=0$, the functions $\partial_if$, extended by $0$, are the weak derivatives of $\tilde f$. Conversely let $\tilde f\in W^{1,p}(\mathbb R^n)$. With test functions on $H$ and on $\{x_n<0\}$ one sees that $\partial_n\tilde f$ is $\partial_nf$ on $H$ and $0$ below. So $\int\tau f\,\varphi(\cdot,0)=0$ for all $\varphi$. As every test function on $\mathbb R^{n-1}$ has the form $\varphi(\cdot,0)$, $\tau f=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.sobolev.trace
+requires:
+- atom: ana.sobolev.weak
+  capability: apply
+  reason: Smooth and cut off.
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Bound the integral of a product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Smooth functions are dense
+- id: s2
+  output: Part (b) holds.
+  title: A bound for boundary values
+- id: s3
+  output: Part (c) holds.
+  title: Extension by zero
+  after:
+  - s1
+  - s2

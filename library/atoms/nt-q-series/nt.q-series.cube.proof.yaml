@@ -1,0 +1,52 @@
+id: nt.q-series.cube.proof
+kind: proof
+cluster: nt-q-series
+status: draft
+title: Divide by a factor that vanishes
+gist: In the triple product one factor is zero at a special point, and both sides are divided by it before the point
+  is inserted.
+body: |-
+  *The idea*
+
+  A suitable substitution turns the three factors of the triple product into $1-q^m$ for $z=1$, except for one factor that becomes $0$.
+
+  *The argument*
+
+  *Step 1.* We have $\prod_{m\ge1}(1-q^m)(1-zq^m)(1-z^{-1}q^{m-1})=\sum_{n\in\mathbb Z}(-1)^nz^nq^{n(n+1)/2}$. In the triple product [[comb.partitions.triple-product]] we want to replace $q$ by $q^{1/2}$ and then $z$ by $-zq^{1/2}$. As $z^{-1}$ becomes $-z^{-1}q^{-1/2}$, we do this in the finite form, in which both sides are finite sums. By Step 1 of [[comb.partitions.triple-product.proof-by-a-finite-product]] it becomes
+  $$\prod_{m=1}^M(1-zq^m)(1-z^{-1}q^{m-1})=\sum_{n=-M}^M(-1)^nz^nq^{n(n+1)/2}\genfrac[]{0pt}{}{2M}{M+n}_q.$$
+  Let $M\to\infty$. On the left the exponents of $q$ in the factors tend to infinity. On the right the exponents $\frac{n(n+1)}2$ tend to infinity for $n\to\infty$ and for $n\to-\infty$, so only finitely many $n$ contribute to a given power of $q$. For fixed $n$ the last factor converges to $\prod_{m\ge1}\frac1{1-q^m}$, by Step 2 of the same proof. Multiply by $\prod_{m\ge1}(1-q^m)$.
+
+  *Step 2.* The formula holds. The terms for $n$ and for $-n-1$ have the same power of $q$ and opposite signs. So the right side is $\sum_{n\ge0}(-1)^nq^{n(n+1)/2}(z^n-z^{-n-1})$. The left side has the factor $1-z^{-1}$ for $m=1$, and $z^n-z^{-n-1}=(1-z^{-1})(z^n+z^{n-1}+\cdots+z^{-n})$. Divide by $1-z^{-1}$; this is allowed, since the coefficients are polynomials in $z$ and $z^{-1}$. Then let $z=1$. The left side becomes $\prod(1-q^m)^3$, and the sum of $2n+1$ powers becomes $2n+1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.q-series.cube
+requires:
+- atom: comb.partitions.triple-product
+  capability: apply
+  reason: Insert a special value of the variable.
+- atom: comb.partitions.triple-product.proof-by-a-finite-product
+  capability: apply
+  reason: Substitute in the finite form and let the number of factors grow.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\prod_{m\ge1}(1-q^m)(1-zq^m)(1-z^{-1}q^{m-1})=\sum_{n\in\mathbb Z}(-1)^nz^nq^{n(n+1)/2}$.
+  title: A special form
+- id: s2
+  output: The formula holds.
+  title: Pairs of terms
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/QSeries/Cube.lean
+  declaration: Arche.Lessons.QSeries.Cube.cube
+  scope: The product of the cubes converges in the ring of integral power series and equals the series over the
+    triangular numbers; the displayed coefficients are checked below degree 15. The triple product is taken with
+    coefficients in ℤ[z, 1/z] after q → q^(1/2), z → -z q^(1/2) (the half powers are removed at the level of its
+    finite form), the terms n and -n-1 are paired, 1 - 1/z is cancelled, and then z = 1.

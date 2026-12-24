@@ -1,0 +1,26 @@
+id: x.ring.spec.preimage
+kind: problem
+cluster: ring-spectrum
+status: draft
+title: Pulling a prime ideal back along a map
+gist: Investigate the inverse image of a prime under a unital ring homomorphism.
+body: Let $f:R\to S$ be a unital homomorphism of commutative rings with identity and $P$ a prime ideal of $S$.
+  Prove that $f^{-1}(P)$ is a prime ideal of $R$.
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 47
+  last: 47
+references: []
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Distinguish preservation of the identity from multiplication alone.
+exercises:
+- atom: ring.spec.prime
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,45 @@
+id: comb.designs.product-squares.proof
+kind: proof
+cluster: comb-designs
+status: draft
+title: Multiply two pairs
+gist: Pairs of symbols at pairs of places give a square whose order is the product.
+body: |-
+  *The idea*
+
+  An $n$ as in the claim is a product of powers of different primes, and all these powers are at least $3$.
+
+  *The argument*
+
+  *Step 1.* If there are two orthogonal squares of the order $m$ and two of the order $n$, there are two of the order $mn$. Let $A,B$ and $A',B'$ be the pairs. Let the rows, the columns and the symbols be pairs, with the entry $(A_{ij},A'_{i'j'})$ in the row $(i,i')$ and the column $(j,j')$, and in the same way for $B$. These are Latin squares. The entries of both squares at one place determine $(A_{ij},B_{ij})$ and $(A'_{i'j'},B'_{i'j'})$, so they determine the place.
+
+  *Step 2.* The claim holds. For each prime power $q\ge3$ there are $q-1\ge2$ orthogonal squares by [[comb.designs.latin]]. Multiply. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: comb.designs.product-squares
+requires:
+- atom: comb.designs.latin
+  capability: apply
+  reason: Use the squares for powers of primes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there are two orthogonal squares of the order $m$ and two of the order $n$, there are two of the order
+    $mn$.
+  title: Products
+- id: s2
+  output: The claim holds.
+  title: All these orders
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Designs/ProductSquares.lean
+  declaration: Arche.Lessons.Designs.ProductSquares.productSquares
+  scope: Forms paired entries on the Cartesian product and recurses on coprime factors to combine the prime-power
+    constructions for every order at least three that is odd or divisible by four.

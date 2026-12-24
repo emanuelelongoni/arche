@@ -2,9 +2,12 @@ id: ring.forced.arithmetic
 kind: explanation
 cluster: forced-maps
 status: draft
-body: Take the fraction field K of D as given. Write j(a) = a/1 for its specified embedding. Each x
-  in K is some a/b with b ≠ 0. Two names a/b and c/d agree exactly when ad = cb. Add by (ad + bc)/(bd),
-  multiply by ac/(bd) and use ordinary field arithmetic.
+title: Arithmetic with fraction names
+gist: Addition, multiplication and the domain inclusion can all be computed on pairs.
+body: |-
+  Let $D$ be an integral domain. Take the fraction field $K$ of $D$ constructed in [[ring.fractions.field]]. Write $j(a)=a/1$ for its specified embedding, justified in [[ring.fractions.inclusion]]. Each $x$ in $K$ is some $a/b$ with $b\ne0$. Two names $a/b$ and $c/d$ agree exactly when $ad=cb$.
+
+  Add by $(ad+bc)/(bd)$, multiply by $ac/(bd)$ and use ordinary field arithmetic. For instance, over the integers, $2/3+1/6=15/18=5/6$ and $(2/3)(1/6)=2/18=1/9$.
 source:
   path: library/sources/R.p105-108.names.json
   part: arithmetic
@@ -25,3 +28,9 @@ requires:
 - atom: ring.witt.field
   capability: read
   reason: Take inverses of nonzero elements in K.
+- atom: ring.fractions.field
+  capability: apply
+  reason: Use the operations on classes and their field laws.
+- atom: ring.fractions.inclusion
+  capability: apply
+  reason: Regard each numerator as its image under the injective map with denominator $1$.

@@ -3,11 +3,17 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (right cosets need the inverse).** Let $H \le G$ and let $H \backslash G$ be the set of right cosets.
+  *1. The action on right cosets*
 
-  1. The rule $g \cdot Ha = Hag^{-1}$ is a well-defined action of $G$ on $H \backslash G$. It is transitive, the stabiliser of $Ha$ is $a^{-1}Ha$, and the kernel is $\operatorname{core}_G(H)$.
-  2. The map $\iota \colon G/H \to H \backslash G$, $\iota(aH) = Ha^{-1}$, is a well-defined bijection, and $\iota(g \cdot aH) = g \cdot \iota(aH)$ for all $g, a$, the left side computed with the action on left cosets and the right side with the action of part 1.
-  3. The rule $Ha \mapsto Hga$ is well defined for every $g \in G$ (that is, $Ha = Hb$ implies $Hga = Hgb$) exactly when $H$ is normal in $G$. In that case $Ha = aH$ for every $a$, and the rule is the action on left cosets.
+  Let $H \le G$ and let $H \backslash G$ be the set of right cosets. The rule $g \cdot Ha = Hag^{-1}$ is a well-defined action of $G$ on $H \backslash G$. It is transitive, the stabiliser of $Ha$ is $a^{-1}Ha$, and the kernel is $\operatorname{core}_G(H)$.
+
+  *2. Inversion carries left cosets to right cosets*
+
+  Let $H \le G$, let $G/H$ be the set of left cosets and $H \backslash G$ the set of right cosets. The map $\iota \colon G/H \to H \backslash G$, $\iota(aH) = Ha^{-1}$, is a well-defined bijection, and $\iota(g \cdot aH) = g \cdot \iota(aH)$ for all $g, a$, the left side computed with the action on left cosets and the right side with the action of part 1.
+
+  *3. Left multiplication on right cosets*
+
+  Let $H \le G$. The rule $Ha \mapsto Hga$ is well defined for every $g \in G$ (that is, $Ha = Hb$ implies $Hga = Hgb$) exactly when $H$ is normal in $G$. In that case $Ha = aH$ for every $a$, and the rule is the action on left cosets.
 
   So "left multiplication on right cosets" is not an action unless $H$ is normal; the correct action on right cosets multiplies on the right by the inverse, and it is the action on left cosets in disguise.
 source:
@@ -15,3 +21,32 @@ source:
   first: 167
   last: 175
 references: []
+title: Right cosets need the inverse
+gist: On right cosets the group acts by right multiplication with the inverse, which is the action on left
+  cosets carried across inversion; multiplying the representative on the left works only for a normal subgroup.
+parts:
+- id: action
+  title: 1. The action on right cosets
+  reason: The rule that does give an action, with its stabilisers and kernel.
+- id: transport
+  title: 2. Inversion carries left cosets to right cosets
+  reason: The action of part 1 is identified with the one on left cosets.
+- id: left-multiplication
+  title: 3. Left multiplication on right cosets
+  reason: The rule one writes first is a rule on cosets exactly for normal subgroups.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The points are the right cosets of a subgroup, named by representatives.
+- atom: grp.actions.left-coset-action-transitive
+  capability: read
+  reason: Parts 2 and 3 compare the rules on right cosets with the action on left cosets.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Part 2 says that inversion is an equivariant bijection.
+- atom: grp.cosets.core
+  capability: read
+  reason: The kernel in part 1 is the core of the subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 3 is a criterion for normality.

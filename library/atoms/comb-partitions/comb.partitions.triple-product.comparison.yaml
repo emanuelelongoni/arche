@@ -1,0 +1,23 @@
+id: comb.partitions.triple-product.comparison
+kind: comparison
+cluster: comb-partitions
+status: draft
+title: A limit or a picture from physics
+gist: One proof extends a finite identity, and the other counts the same states in two ways.
+body: |-
+  The proof by a finite product [[comb.partitions.triple-product.proof-by-a-finite-product]] goes back to Cauchy and Gauss. It gives a stronger statement, with finitely many factors.
+
+  The proof by electrons and holes [[comb.partitions.triple-product.proof-by-electrons-and-holes]] follows Borcherds. It explains why squares appear: $n^2$ is the least energy of a state with the charge $n$. The factor $\prod\frac1{1-q^{2m}}$ counts the excitations.
+
+  A frequent third proof shows that both sides satisfy the same functional equation under $z\mapsto zq^2$. It determines them only up to a factor that depends on $q$, and one has to find this factor by an extra argument.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.partitions.triple-product.proof-by-a-finite-product
+- comb.partitions.triple-product.proof-by-electrons-and-holes
+requires:
+- atom: comb.partitions.triple-product
+  capability: read
+  reason: Know the identity in two variables.

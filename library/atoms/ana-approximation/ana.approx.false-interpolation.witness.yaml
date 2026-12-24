@@ -1,0 +1,46 @@
+id: ana.approx.false-interpolation.witness
+kind: witness
+cluster: ana-approximation
+status: draft
+title: Faber's theorem
+gist: Every projection onto the polynomials of degree at most n is large, and averaging over shifts shows this by
+  comparison with Fourier series.
+body: |-
+  Let nodes be chosen. The map $f\mapsto g$ with $g(t)=f(\cos2\pi t)$ identifies the continuous functions on $[-1,1]$ with the continuous even functions of period $1$, and the polynomials of degree at most $n$ with the even trigonometric polynomials of degree at most $n$. It preserves $\|\cdot\|=\max|\cdot|$. Let $P$ be the linear map that corresponds to $L_n$. It is continuous, and $Pg=g$ for even trigonometric polynomials of degree at most $n$.
+
+  Let $(T_sg)(t)=g(t+s)$ and
+  $$Ag=\int_0^1(T_s+T_{-s})\,P\,(T_s+T_{-s})g\;ds.$$
+  Let $c_k(t)=\cos2\pi kt$. Then $(T_s+T_{-s})c_k=2\cos(2\pi ks)\,c_k$. If $1\le k\le n$, then $Ac_k=\int_0^14\cos^2(2\pi ks)\,ds\;c_k=2c_k$, and $Ac_0=4c_0$. If $k>n$, then $Pc_k=\sum_{j\le n}d_jc_j$ and $Ac_k=\sum_j\int_0^14\cos(2\pi ks)\cos(2\pi js)\,ds\;d_jc_j=0$. So $Ag=2S_ng+2\hat g(0)$ for all even trigonometric polynomials, and for all even continuous $g$, because both sides are continuous in $g$.
+
+  On the other hand $\|Ag\|\le4\|P\|\|g\|$. So $|S_ng(0)|\le2\|P\|+1$ for all even $g$ with $\|g\|\le1$. By the proof of [[ana.fourier.divergence]] there are even $g$ with $\|g\|\le1$ for which $S_ng(0)$ is as near as one likes to a number that is at least $\frac4{\pi^2}\sum_{k=1}^n\frac1k$. So $\|L_n\|=\|P\|\to\infty$.
+
+  If $L_nf$ converged uniformly for every $f$, the numbers $\|L_nf\|$ would be bounded for every $f$. By [[ana.fourier.uniform-boundedness]] the norms $\|L_n\|$ would be bounded. So the claim is false for every choice of nodes.
+
+  *What is true*
+
+  For each single continuous $f$ one can choose nodes for which $L_nf$ converges uniformly to $f$: take points at which the best approximation is equal to $f$. And for the nodes $\cos\frac{(2k+1)\pi}{2n+2}$ the polynomials converge for all $f$ that satisfy $|f(x)-f(y)|\le K|x-y|$ with some $K$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: ana.approx.false-interpolation
+requires:
+- atom: ana.approx.false-interpolation
+  capability: read
+  reason: Test the claim for an arbitrary choice of nodes.
+- atom: ana.fourier.divergence
+  capability: apply
+  reason: Know that the partial sums of Fourier series have large norms.
+- atom: ana.fourier.uniform-boundedness
+  capability: apply
+  reason: Find one function for all large norms.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Approximation/FalseInterpolation.lean
+  declaration: Arche.Lessons.Approximation.FalseInterpolation.witness
+  scope: For every triangular array of distinct nodes the interpolation norms tend to infinity and one continuous
+    function has unbounded interpolants. The averaged operator is evaluated at zero on cosine polynomials, with
+    polynomial approximation of the continuous Dirichlet test before uniform boundedness, leaving the two supplementary
+    convergence remarks outside the certificate.

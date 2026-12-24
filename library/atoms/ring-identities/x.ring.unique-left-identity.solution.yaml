@@ -2,20 +2,33 @@ id: x.ring.unique-left-identity.solution
 kind: solution
 cluster: ring-identities
 status: draft
+title: Adding the difference to a left identity
+gist: A unique left identity is a right identity because adding the difference between an element and its right product gives another left identity.
 solves: x.ring.unique-left-identity
 body: |-
+  *Answer*
+
+  The unique left identity $e$ is a two-sided identity.
+
+  *Argument*
+
   **Idea.** To use uniqueness we need a second candidate for left identity.
   Can we change e by exactly the amount we want to prove is zero?
 
-  **Find the difference.** Fix b and put d = b − be. For arbitrary a,
+  *Step 1.* For fixed $b$, the difference $d=b-be$ kills every element on its right. Fix b and put d = b − be. For arbitrary a,
   da = ba − (be)a = ba − b(ea) = ba − ba = 0 by distributivity,
   associativity and the given left identity law.
 
-  **Try adding it.** Hence (e + d)a = ea + da = a + 0 = a. This works
+  *Step 2.* The element $e+d$ is a left identity. Hence (e + d)a = ea + da = a + 0 = a. This works
   for every a with the same d, so e + d is a left identity.
 
-  **Use uniqueness.** Now e + d = e. Additive cancellation gives d = 0,
-  so b = be. As b was arbitrary and eb = b already, e is two-sided.
+  *Step 3.* Uniqueness forces $be=b$. Now e + d = e. Additive cancellation gives d = 0,
+  so b = be. As b was arbitrary and eb = b already, e is two-sided. $\blacksquare$
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
 steps:
 - id: difference
   output: For fixed b the difference d = b − be satisfies da = 0 for every a.

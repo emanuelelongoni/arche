@@ -1,0 +1,23 @@
+id: ring.maps.quotient-identities
+kind: statement
+cluster: ring-maps
+status: draft
+title: Ambient and internal identities of a quotient ideal
+gist: A proper quotient ideal misses the ambient identity, while the existence of an internal identity depends
+  on the ideal.
+body: |-
+  Let $I\subseteq J$ be two-sided ideals in a ring $R$ with identity. Put $J/I=\{j+I:j\in J\}$. Suppose $J\ne R$. The ideal $J/I$ does not contain $1_R+I$, so it is never a subring of $R/I$ under the convention in [[ring.seq.roman]]. It is a ring with its inherited operations exactly when it has its own two-sided identity. Both possibilities occur. If $J=I$ it is the zero ring.
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.quotient-ideal
+  capability: read
+  reason: Identify the operations on the quotient ideal.
+- atom: ring.seq.roman
+  capability: read
+  reason: Require a subring to retain the ambient identity.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Allow the identity of a ring to equal its zero.

@@ -3,13 +3,31 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (conjugation of subgroups).** Let $\mathrm{Sub}(G)$ be the set of all subgroups of $G$.
+  *The setting*
 
-  1. For $a \in G$ and $H \in \mathrm{Sub}(G)$ the set $aHa^{-1}$ is a subgroup of $G$, and $h \mapsto aha^{-1}$ is an isomorphism from $H$ onto it. In particular $|aHa^{-1}| = |H|$.
-  2. The rule $a \cdot H = aHa^{-1}$ is an action of $G$ on $\mathrm{Sub}(G)$. It restricts to an action on the set of subgroups of any one order.
-  3. The orbit of $H$ is the set of its conjugates $aHa^{-1}$, called its *conjugacy class* of subgroups. The stabiliser of $H$ is the normaliser $N_G(H)$, and $H \le N_G(H)$.
-  4. For every $a \in G$, $N_G(aHa^{-1}) = a\, N_G(H)\, a^{-1}$.
-  5. $H$ is a fixed point of the action, that is $aHa^{-1} = H$ for all $a$, exactly when $H$ is normal in $G$.
+  Let $\mathrm{Sub}(G)$ be the set of all subgroups of $G$.
+
+  *1. A conjugate is a subgroup*
+
+  For $a \in G$ and $H \in \mathrm{Sub}(G)$ the set $aHa^{-1}$ is a subgroup of $G$, and $h \mapsto aha^{-1}$ is an isomorphism from $H$ onto it. In particular $|aHa^{-1}| = |H|$.
+
+  *2. The action*
+
+  The rule $a \cdot H = aHa^{-1}$ is an action of $G$ on $\mathrm{Sub}(G)$. It restricts to an action on the set of subgroups of any one order.
+
+  *3. Orbits and stabilisers*
+
+  The orbit of $H$ is the set of its conjugates $aHa^{-1}$, called its *conjugacy class* of subgroups. The stabiliser of $H$ is the normaliser $N_G(H)$, and $H \le N_G(H)$.
+
+  *4. The normaliser of a conjugate*
+
+  For every $a \in G$, $N_G(aHa^{-1}) = a\, N_G(H)\, a^{-1}$.
+
+  *5. Fixed points*
+
+  $H$ is a fixed point of the action, that is $aHa^{-1} = H$ for all $a$, exactly when $H$ is normal in $G$.
+
+  *Generality*
 
   Nothing is assumed about $G$ or $H$: both may be infinite.
 source:
@@ -29,3 +47,23 @@ requires:
 - atom: grp.cosets.conjugate-subgroup
   capability: read
   reason: Conjugation supplies the permutation attached to each element.
+title: Conjugation of subgroups
+gist: A group acts on the set of its subgroups by conjugation; the orbit of a subgroup is its conjugates
+  and the stabiliser is its normaliser.
+parts:
+- id: setting
+  title: The setting
+  reason: It names the set of all subgroups, on which the five numbered parts act.
+- id: conjugate
+  title: 1. A conjugate is a subgroup
+- id: action
+  title: 2. The action
+- id: orbits
+  title: 3. Orbits and stabilisers
+- id: normaliser-of-conjugate
+  title: 4. The normaliser of a conjugate
+- id: fixed
+  title: 5. Fixed points
+- id: generality
+  title: Generality
+  reason: No part needs the group or the subgroup to be finite.

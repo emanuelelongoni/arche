@@ -1,0 +1,28 @@
+id: x.ana.fractals.triangle
+kind: problem
+cluster: ana-fractals
+status: draft
+title: Three famous sets
+gist: Compute the dimensions of three sets that consist of smaller copies of themselves.
+body: |-
+  Compute the Hausdorff dimension of the following sets.
+
+  (a) The Sierpiński triangle: divide a triangle into four equal triangles, remove the open middle one, and repeat this in the three others for ever.
+
+  (b) The set of the numbers in $[0,1]$ that have a decimal expansion without the digit $9$.
+
+  (c) The set $C\times C$, where $C$ is the Cantor set.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fractals.self-similar
+  capability: read
+  reason: Know the formula for the dimension.
+exercises:
+- atom: ana.fractals.self-similar
+  capability: apply
+cue: named
+difficulty:
+- notation

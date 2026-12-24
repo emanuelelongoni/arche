@@ -1,0 +1,35 @@
+id: x.ana.sobolev.bubbles.solution
+kind: solution
+cluster: ana-sobolev
+status: draft
+title: Shrink one function
+gist: Scaling with the right factor preserves both norms of the inequality, but the support shrinks to a point.
+body: |-
+  *The answer*
+
+  Let $B(a,r)\subseteq U$, let $f\in\mathcal D(B(0,r))$ be not $0$, and let $f_j(x)=j^{\frac np-1}f(j(x-a))$ for $j\ge1$. The sequence tends to $0$ in $L^p(U)$.
+
+  *The argument*
+
+  *Step 1.* $\|\nabla f_j\|_p$ and $\|f_j\|_{p^*}$ do not depend on $j$, and $\|f_j\|_p=\frac1j\|f\|_p$. The substitution $y=j(x-a)$ gives $\|f_j\|_q=j^{\frac np-1-\frac nq}\|f\|_q$. For $q=p$ the exponent is $-1$. For $q=p^*$ it is $0$, as $\frac n{p^*}=\frac np-1$. The gradient has one more factor $j$, so its norm is $j^{\frac np-\frac np}\|\nabla f\|_p$. As $f_j\in\mathcal D(U)$, the sequence is bounded in $W^{1,p}_0(U)$.
+
+  *Step 2.* No subsequence converges in $L^{p^*}(U)$. Its limit would be a limit almost everywhere of a further subsequence. As $f_j$ is $0$ outside of the ball $B(a,\frac rj)$, this limit is $0$. But the norms $\|f_j\|_{p^*}=\|f\|_{p^*}$ do not tend to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.ana.sobolev.bubbles
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\|\nabla f_j\|_p$ and $\|f_j\|_{p^*}$ do not depend on $j$, and $\|f_j\|_p=\frac1j\|f\|_p$.
+  title: The sequence
+- id: s2
+  output: No subsequence converges in $L^{p^*}(U)$.
+  title: No convergent subsequence
+  after:
+  - s1

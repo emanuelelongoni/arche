@@ -1,0 +1,18 @@
+id: ring.spec.chain
+kind: statement
+cluster: ring-spectrum
+status: draft
+title: Intersections of chains of primes
+gist: The intersection of any nonempty chain of prime ideals is prime.
+body: Let $R$ be a commutative ring with identity and $\mathcal C$ a nonempty family of prime ideals linearly
+  ordered by inclusion. Then $\bigcap_{P\in\mathcal C}P$ is prime.
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 11
+  last: 11
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Compare factor choices across nested prime ideals.

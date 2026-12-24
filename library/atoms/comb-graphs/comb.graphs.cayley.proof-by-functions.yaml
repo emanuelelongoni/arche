@@ -1,0 +1,45 @@
+id: comb.graphs.cayley.proof-by-functions
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Trees with a head and a tail
+gist: A tree with two marked vertices is the same as a map from the set to itself.
+body: |-
+  *The idea*
+
+  There are $n^n$ maps from $\{1,\ldots,n\}$ to itself. If there are $T_n$ trees, there are $n^2T_n$ trees with a marked head and a marked tail, which may be equal. Joyal's bijection shows that these numbers are equal.
+
+  *The argument*
+
+  *Step 1.* Every map $f:\{1,\ldots,n\}\to\{1,\ldots,n\}$ gives a tree with a head and a tail. Let $M$ be the set of all $x$ with $f^k(x)=x$ for some $k\ge1$. It is not empty, and $f$ permutes $M$. Let $M=\{m_1<\cdots<m_k\}$. Join $f(m_1),f(m_2),\ldots,f(m_k)$ to a path in this order, with the head $f(m_1)$ and the tail $f(m_k)$. For each $x\notin M$ add the edge from $x$ to $f(x)$. The graph is connected, because every $x$ reaches $M$ when $f$ is repeated. It has $(k-1)+(n-k)=n-1$ edges. By [[comb.graphs.tree]] it is a tree.
+
+  *Step 2.* Every tree with a head and a tail comes from exactly one map. The path from the head to the tail has a set $M$ of vertices. If $m_1<\cdots<m_k$ are its elements, the path must be $f(m_1),\ldots,f(m_k)$, and this determines $f$ on $M$. For $x\notin M$ the value $f(x)$ must be the next vertex on the path from $x$ to $M$. This map permutes $M$, and all other vertices move towards $M$. So $M$ is the set of the first step for $f$, and the first step returns the given tree. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.cayley
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Recognise a tree by its number of edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every map $f:\{1,\ldots,n\}\to\{1,\ldots,n\}$ gives a tree with a head and a tail.
+  title: From a map to a tree
+- id: s2
+  output: Every tree with a head and a tail comes from exactly one map.
+  title: From a tree to a map
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Graphs/Joyal.lean
+  declaration: Arche.Lessons.Graphs.Joyal.cayley
+  scope: The images of the sorted periodic points form the marked path, allowing coincident endpoints, and all other
+    vertices follow their original arrows. The inverse uses parents toward the tail and the path order to recover
+    the map, giving the count for N ≥ 2.

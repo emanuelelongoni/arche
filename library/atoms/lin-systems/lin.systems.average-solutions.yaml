@@ -1,0 +1,23 @@
+id: lin.systems.average-solutions
+kind: statement
+cluster: lin-systems
+status: draft
+title: The average number of solutions
+gist: Averaged over all right sides, the number of solutions does not depend on the matrix at all.
+body: |-
+  Let $K$ be a field with $q$ elements and let $A$ be any $m$ by $n$ matrix over $K$. The average of the number of solutions of $Av=b$, taken over all $q^m$ columns $b\in K^m$, is
+  $$\frac1{q^m}\sum_{b\in K^m}\bigl|\{v\in K^n:Av=b\}\bigr|=q^{n-m}.$$
+
+  So a system with as many equations as unknowns has one solution on average. Each single system may still have none, or many.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.system
+  capability: read
+  reason: Know when a column is a solution, so that averages can be tested.
+relations:
+- relation: illuminates
+  target: lin.systems.count
+  reason: It is the average of the two numbers found there, and needs neither of them.

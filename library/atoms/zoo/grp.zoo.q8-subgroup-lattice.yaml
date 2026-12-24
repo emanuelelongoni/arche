@@ -2,8 +2,10 @@ id: grp.zoo.q8-subgroup-lattice
 kind: statement
 cluster: zoo
 status: draft
+title: The subgroups of the quaternion group
+gist: The quaternion group has six subgroups, and its one element of order two lies in every one of them except the trivial subgroup.
 body: |-
-  **Theorem (the subgroups of $Q_8$).** $Q_8$ has exactly six subgroups:
+  Let $Q_8 = \lbrace \pm I, \pm A, \pm B, \pm C \rbrace$ be the quaternion group ([[grp.zoo.q8]]). $Q_8$ has exactly six subgroups:
 
   $$\lbrace I \rbrace, \quad \lbrace \pm I \rbrace, \quad \lbrace \pm I, \pm A \rbrace = \langle A \rangle, \quad \lbrace \pm I, \pm B \rbrace = \langle B \rangle, \quad \lbrace \pm I, \pm C \rbrace = \langle C \rangle, \quad Q_8 .$$
 
@@ -12,4 +14,9 @@ source:
   path: lessons/groups/zoo/07-quaternion-group.md
   first: 164
   last: 170
-references: []
+references:
+- grp.zoo.q8
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The matrices $I$, $A$, $B$, $C$ and the eight elements of the group are defined there.

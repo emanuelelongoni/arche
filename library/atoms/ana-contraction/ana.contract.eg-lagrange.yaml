@@ -1,0 +1,33 @@
+id: ana.contract.eg-lagrange
+kind: example
+cluster: ana-contraction
+status: draft
+title: A line touching a circle, and a cusp
+gist: The multiplier finds the highest point on a circle, but it can miss a point where the curve has a cusp.
+body: |-
+  *The circle*
+
+  Where on the circle $x^2+y^2=5$ is $f(x,y)=x+2y$ largest? A largest value exists, because the circle is compact. Let $g(x,y)=x^2+y^2-5$. Its derivative $(2x,2y)$ is not $0$ on the circle. The condition is $(1,2)=\lambda(2x,2y)$, so $y=2x$, and $5x^2=5$. The candidates are $(1,2)$ and $(-1,-2)$ with the values $5$ and $-5$. So the largest value is $5$. At $(1,2)$ the line $x+2y=5$ touches the circle.
+
+  *The cusp*
+
+  Let $g(x,y)=y^2-x^3$ and $f(x,y)=x$. On the curve $g=0$ we have $x^3=y^2\ge0$. So the least value of $f$ is $0$, at $(0,0)$. There $Df=(1,0)$ and $Dg=(0,0)$. No $\lambda$ satisfies $Df=\lambda Dg$. The condition $Dg(a)\ne0$ in [[ana.contract.lagrange]] cannot be left out.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.lagrange
+  capability: read
+  reason: Know the condition with a multiplier.
+parts:
+- id: the-circle
+  title: The circle
+- id: the-cusp
+  title: The cusp
+lean:
+  path: lean/Arche/Lessons/Contractions/Lagrange.lean
+  declaration: Arche.Lessons.Contractions.Lagrange.examples
+  scope: Compactness and the multiplier equation give the two circle candidates and the maximum, with tangency expressed
+    by a supporting line meeting the circle only at the maximizer. The cusp constraint gives a minimum at the origin
+    where the computed derivatives rule out every multiplier.

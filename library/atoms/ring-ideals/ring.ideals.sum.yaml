@@ -1,0 +1,18 @@
+id: ring.ideals.sum
+kind: definition
+cluster: ring-ideals
+status: draft
+title: Sum of a family of ideals
+gist: An ideal sum consists of finite sums drawn from the union and includes the empty sum.
+body: |-
+  Let $\mathcal F$ be a family of two-sided ideals in a ring $R$ with identity. Its **sum** is
+  $$\sum\mathcal F=\{x_1+\cdots+x_n:n\ge0,\ x_i\in\bigcup\mathcal F\}.$$
+  The sum with no terms means $0$. Terms may come from the same ideal. For a finite list write $I_1+\cdots+I_m$. For example, $8+(-6)=2$ puts $2$ in $4\mathbb Z+6\mathbb Z$ although neither summand ideal contains $2$.
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Read each term as belonging to some ideal in the family.

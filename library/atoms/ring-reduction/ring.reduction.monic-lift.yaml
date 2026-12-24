@@ -1,0 +1,35 @@
+id: ring.reduction.monic-lift
+kind: statement
+cluster: ring-reduction
+status: draft
+title: A monic polynomial with an irreducible reduction
+gist: One irreducible prime reduction of a monic nonconstant integer polynomial proves irreducibility over
+  both the integers and the rationals.
+body: Let $f\in\mathbb Z[X]$ have positive degree and be monic [[ring.poly.degree]], meaning its leading coefficient is $1$ [[ring.content.polynomials]].
+  For a positive prime $p$, let $\bar f$ denote its reduction [[ring.forced.reduction]] in $\mathbb F_p[X]$.
+  If $\bar f$ is irreducible [[ring.content.criteria]], then $f$ is degreewise irreducible [[ring.reduction.map-degree]]
+  and irreducible in $\mathbb Z[X]$, and its rational image [[ring.forced.rationals]] is irreducible in $\mathbb
+  Q[X]$.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Read the leading coefficient condition that prevents a degree drop modulo the prime.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Distinguish the nonconstant monic input.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Choose the prime field used for the test.
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify ordinary irreducibility in all three rings.
+- atom: ring.reduction.map-degree
+  capability: read
+  reason: Distinguish the degreewise conclusion from ordinary irreducibility.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Identify the field containing the integer coefficients.

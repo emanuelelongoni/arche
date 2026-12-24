@@ -1,0 +1,45 @@
+id: ring.quivers.dynkin.proof
+kind: proof
+cluster: ring-quivers
+status: draft
+title: Forbidden parts and completed squares
+gist: A few graphs have a vector on which the form is zero, and what does not contain them is on the list.
+body: |-
+  *The idea*
+
+  If $q(x)\le0$ for some $x\ne0$ on a part of the graph, then the form of the whole graph is not positive.
+
+  *The argument*
+
+  *Step 1.* If $\Gamma'$ is obtained from $\Gamma$ by removing vertices or edges and $q_{\Gamma'}(x)\le0$ for some $x\ne0$, then $q_\Gamma$ is not positive. Replace $x$ by the vector of the absolute values, and put $0$ at the missing vertices. Neither step makes the values larger, and additional edges subtract $x_ix_j\ge0$.
+
+  *Step 2.* If $q$ is positive, $\Gamma$ is a path or consists of three paths with a common end. A closed path with $k\ge1$ vertices, including a loop and a double edge, has $q(1,\ldots,1)=k-k=0$. So $\Gamma$ is a tree. A vertex with the value $2$ and four neighbours with the value $1$ give $4+4-8=0$. So each vertex has at most three neighbours. Two vertices with three neighbours: put $2$ at these and at all vertices on the path between them, and $1$ at two further neighbours of each. With $k$ values $2$ this is $4k+4-4(k-1)-8=0$. So there is at most one vertex with three neighbours.
+
+  *Step 3.* For three paths with $p\le q\le r$ vertices and a common end the form is positive exactly if $\frac1p+\frac1q+\frac1r>1$. For a path with $p$ vertices with the values $x_1,\ldots,x_p$, where $x_p=z$ is the value at the common vertex, we have
+  $$\sum_{i=1}^{p-1}x_i^2-\sum_{i=1}^{p-1}x_ix_{i+1}=\sum_{i=1}^{p-1}\frac{i+1}{2i}\Bigl(x_i-\frac i{i+1}x_{i+1}\Bigr)^2-\frac{p-1}{2p}z^2.$$
+  Compare the coefficients of $x_i^2$ to see this: $\frac{i+1}{2i}+\frac{i-1}{2i}=1$. So the whole form is a sum of squares plus $\bigl(1-\frac{p-1}{2p}-\frac{q-1}{2q}-\frac{r-1}{2r}\bigr)z^2=\frac12\bigl(\frac1p+\frac1q+\frac1r-1\bigr)z^2$. If the last factor is positive, the form is. Otherwise choose $z=1$ and the other values such that the squares are $0$. With $p\ge2$ the inequality gives $p=2$, and then $q=2$, or $q=3$ and $r\in\{3,4,5\}$. A path is the case $p=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.quivers.dynkin
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\Gamma'$ is obtained from $\Gamma$ by removing vertices or edges and $q_{\Gamma'}(x)\le0$ for some
+    $x\ne0$, then $q_\Gamma$ is not positive.
+  title: Parts of a graph
+- id: s2
+  output: If $q$ is positive, $\Gamma$ is a path or consists of three paths with a common end.
+  title: Forbidden graphs
+  after:
+  - s1
+- id: s3
+  output: For three paths with $p\le q\le r$ vertices and a common end the form is positive exactly if $\frac1p+\frac1q+\frac1r>1$.
+  title: The remaining graphs
+  after:
+  - s2

@@ -1,0 +1,26 @@
+id: x.nt.modular.three-primes
+kind: problem
+cluster: nt-modular
+status: draft
+title: How many prime factors a false prime needs
+gist: The size of a number that passes Fermat's test for every base without being prime.
+body: |-
+  Let $n>1$ be a composite number with $a^n\equiv a\pmod n$ for every integer $a$. Prove the following.
+
+  (a) $n$ is odd.
+
+  (b) $n$ has at least three different prime factors.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.modular.korselt
+  capability: read
+  reason: Translate the congruence into conditions on prime factors.
+exercises:
+- atom: nt.modular.korselt
+  capability: apply
+cue: hinted
+difficulty:
+- idea

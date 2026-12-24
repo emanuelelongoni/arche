@@ -1,0 +1,37 @@
+id: x.comb.topological.tetrahedron.solution
+kind: solution
+cluster: comb-topological
+status: draft
+title: Two ways to divide four corners
+gist: Four corners can be divided into one and three or into two and two, and both occur for straight maps.
+body: |-
+  *The answer*
+
+  Use the theorem for $d=2$ and enlarge the two faces until they contain all four corners.
+
+  *The argument*
+
+  *Step 1.* One of the two cases occurs. By [[comb.topological.radon]] there are disjoint faces whose images meet. They stay disjoint and their images still meet if we add the other corners to one of them. So together they contain all four corners, and they have one and three or two and two corners.
+
+  *Step 2.* Both cases are needed. Take affine maps, which are given by the images of the corners. If these are the corners of a triangle and its centre, then only the images of the centre's corner and of the opposite side meet: two opposite edges are mapped to a side of the triangle and to the segment from the centre to the third corner, which are disjoint. If the images are the corners of a square, no corner lies in the triangle of the three others, and the two diagonals meet. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.comb.topological.tetrahedron
+requires:
+- atom: comb.topological.radon
+  capability: apply
+  reason: Find two disjoint faces whose images meet.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: One of the two cases occurs.
+  title: The two cases
+- id: s2
+  output: Both cases are needed.
+  title: Examples

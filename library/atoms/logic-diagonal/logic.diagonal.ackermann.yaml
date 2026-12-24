@@ -1,0 +1,21 @@
+id: logic.diagonal.ackermann
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Ackermann's function
+gist: A function that is easy to compute can grow faster than everything that loops of fixed length produce.
+body: |-
+  Let $A:\mathbb N^2\to\mathbb N$ be given by
+  $$A(0,n)=n+1,\qquad A(m+1,0)=A(m,1),\qquad A(m+1,n+1)=A(m,A(m+1,n)).$$
+
+  (a) For every primitive recursive $f:\mathbb N^k\to\mathbb N$ there is $m$ with $f(x_1,\ldots,x_k)<A(m,\max(x_1,\ldots,x_k))$ for all $x_1,\ldots,x_k$.
+
+  (b) $A$ is computable but not primitive recursive.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Know primitive recursive functions.

@@ -2,8 +2,12 @@ id: ring.forced.embedding
 kind: statement
 cluster: forced-maps
 status: draft
-body: For any ring map f from a domain D to a field F, any ring map H from the fraction field of D to
-  F extending f satisfies H(a/b) = f(a)/f(b) for b ≠ 0 and is injective.
+title: Images of fractions under an extension
+gist: Every extension to a field sends a fraction to the quotient of the two images and is injective.
+body: |-
+  For any unital ring map $f$ from an integral domain $D$ to a field $F$, any unital ring map $H$ from the fraction field of $D$ to $F$ extending $f$ satisfies
+  $$H(a/b)=f(a)/f(b)\qquad(a,b\in D,\ b\ne0)$$
+  and is injective. Here extending means $H(a/1)=f(a)$ for every $a\in D$.
 source:
   path: library/sources/R.p109-112.maps.json
   part: embedding

@@ -1,0 +1,55 @@
+id: fld.galois.normal-subgroups.proof
+kind: proof
+cluster: fld-galois
+status: draft
+title: Move the field around
+gist: The field is mapped to itself by all automorphisms exactly if its subgroup is normal, and then one can restrict.
+body: |-
+  *The idea*
+
+  To restrict an automorphism of $L$ to $M$, one needs that it maps $M$ to $M$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. An automorphism $\tau$ fixes $\sigma(M)$ exactly if $\sigma^{-1}\tau\sigma$ fixes $M$, so if $\sigma^{-1}\tau\sigma\in H$.
+
+  *Step 2.* If $H$ is normal, then $M/K$ is Galois with the group $G/H$. By (a) $\sigma(M)=M$ for all $\sigma\in G$. The restriction $G\to\operatorname{Aut}(M/K)$ is a homomorphism with the kernel $H$. So $\operatorname{Aut}(M/K)$ has at least $[G:H]=[M:K]$ elements. By [[fld.galois.equivalent]] there are not more, the extension is Galois, and the restriction is surjective.
+
+  *Step 3.* If $M/K$ is Galois, then $H$ is normal. Let $\alpha\in M$ and $\sigma\in G$. Then $\sigma(\alpha)$ is a root of the minimal polynomial of $\alpha$ over $K$. By [[fld.galois.equivalent]] all of these roots are in $M$. So $\sigma(M)\subseteq M$, and the degrees are equal, so $\sigma(M)=M$. By (a) $\sigma H\sigma^{-1}=H$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.normal-subgroups
+requires:
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: Translate fields into subgroups.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: Recognise a Galois extension by its minimal polynomials and by its order.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Conjugate fields
+- id: s2
+  output: If $H$ is normal, then $M/K$ is Galois with the group $G/H$.
+  title: Normal subgroups
+  after:
+  - s1
+- id: s3
+  output: If $M/K$ is Galois, then $H$ is normal.
+  title: Galois extensions
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Galois/NormalSubgroups.lean
+  declaration: Arche.Lessons.Galois.NormalSubgroups.normalCriterion
+  scope: The companion theorem conjugate computes the fixing subgroup of the image field. The restriction kernel
+    and image order give the quotient isomorphism with its action on elements, and splitting of minimal polynomials
+    and equality of degrees give the converse.

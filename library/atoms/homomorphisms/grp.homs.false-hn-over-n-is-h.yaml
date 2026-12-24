@@ -3,12 +3,41 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "for $H \le G$ and $N \trianglelefteq G$, $\ HN/N \cong H$."**
+  *The false claim*
 
-  *Why it is tempting.* It is the corollary [[grp.homs.complement-copies-quotient]] with its hypothesis forgotten, and it is the fraction rule "cancel $N$".
+  For $H \le G$ and $N \trianglelefteq G$, $\ HN/N \cong H$.
+
+  *Why it is tempting*
+
+  It is the corollary [[grp.homs.complement-copies-quotient]] with its hypothesis forgotten, and it is the fraction rule "cancel $N$".
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 370
   last: 378
 references:
 - grp.homs.complement-copies-quotient
+title: Dividing a product by its normal factor need not return the other factor
+gist: The quotient $HN/N$ is $H/(H \cap N)$, which is a copy of $H$ when $H \cap N$ is trivial and need not be one
+  otherwise.
+parts:
+- id: claim
+  title: The false claim
+  reason: It is the second isomorphism theorem with the intersection left out.
+- id: temptation
+  title: Why it is tempting
+  reason: The rule is a theorem when the two subgroups meet only in the identity.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim compares a quotient group with a subgroup.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The numerator is the product of the two subgroups.
+relations:
+- relation: contrasts-with
+  target: grp.homs.complement-copies-quotient
+  reason: That corollary proves the isomorphism under the hypothesis that H and the normal subgroup meet only in
+    the identity, which the claim omits.
+- relation: contrasts-with
+  target: grp.homs.second-isomorphism
+  reason: The theorem gives H/(H ∩ N) where the claim puts H.

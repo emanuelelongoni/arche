@@ -1,0 +1,18 @@
+id: lin.exterior.vandermonde
+kind: statement
+cluster: lin-exterior
+status: draft
+title: The Vandermonde determinant
+gist: The powers of different numbers form a matrix whose determinant is the product of all differences.
+body: |-
+  Let $x_1,\ldots,x_n$ be elements of a commutative ring, and let $V$ be the $n$ by $n$ matrix with the entry $x_i^{\,j-1}$ in row $i$ and column $j$. Then
+  $$\det V=\prod_{i<j}(x_j-x_i).$$
+  So over a field $V$ is invertible exactly when the $x_i$ are different.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant whose entries are to be powers.

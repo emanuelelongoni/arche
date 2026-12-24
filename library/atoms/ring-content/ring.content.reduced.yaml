@@ -1,0 +1,27 @@
+id: ring.content.reduced
+kind: statement
+cluster: ring-content
+status: draft
+title: A reduced pair and the exponents of every name
+gist: Every representation of a nonzero fraction scales a single relatively prime pair and gives the same prime
+  counts after subtraction.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. Every $x\in K\setminus\{0\}$ has a name $a/b$ with $a,b\ne0$ relatively prime, meaning their common divisors are units [[ring.content.criteria]]. If $x=c/d$ with $d\ne0$, then $c=am$ and $d=bm$ for some nonzero $m\in R$. For each prime $p$ the exponent [[ring.content.exponent]] satisfies
+  $$v_p(x)=m_p(c)-m_p(d).$$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Allow removal of the shared prime factors.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Compare pairs representing a common fraction.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret relative primality by the common divisors.
+- atom: ring.content.exponent
+  capability: read
+  reason: Read the count difference from any representation.

@@ -1,0 +1,21 @@
+id: prob.entropy.gibbs
+kind: statement
+cluster: prob-entropy
+status: draft
+title: The most uncertain distribution with a given mean
+gist: Among all distributions with a prescribed mean energy the one with exponential weights has the greatest entropy.
+body: |-
+  Let $S$ be a finite set and $u:S\to\mathbb R$ a function that is not constant. For $\beta\in\mathbb R$ let
+  $$p_\beta(x)=\frac{e^{-\beta u(x)}}{Z(\beta)},\qquad Z(\beta)=\sum_{x\in S}e^{-\beta u(x)}.$$
+
+  (a) For each $U$ with $\min u<U<\max u$ there is exactly one $\beta$ for which the mean of $u$ under $p_\beta$ is $U$.
+
+  (b) (Gibbs) For this $\beta$ and every distribution $p$ on $S$ under which $u$ has the mean $U$ we have $H(p)\le H(p_\beta)$, with equality only for $p=p_\beta$. Here $H(p)=\sum_{p(x)>0}p(x)\ln\frac1{p(x)}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.codes.divergence
+  capability: read
+  reason: Know that relative entropy is not negative.

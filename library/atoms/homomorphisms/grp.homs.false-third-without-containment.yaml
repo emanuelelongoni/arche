@@ -3,11 +3,37 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "for normal subgroups $N$ and $M$ of $G$, $\ (G/N)/(MN/N) \cong G/M$"** (the hypothesis $N \le M$ of the third theorem, dropped; $M/N$ has been replaced by the nearest thing that makes sense, $MN/N$).
+  *The false claim*
 
-  *Why it is tempting.* $MN$ is a normal subgroup containing $N$, so the left side is defined, and when $N \le M$ it is the third theorem.
+  For normal subgroups $N$ and $M$ of $G$, $\ (G/N)/(MN/N) \cong G/M$. This is [[grp.homs.third-isomorphism]] with its hypothesis $N \le M$ dropped; $M/N$ has been replaced by the nearest thing that makes sense, $MN/N$.
+
+  *Why it is tempting*
+
+  $MN$ is a normal subgroup containing $N$, so the left side is defined, and when $N \le M$ it is the third theorem.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 483
   last: 491
-references: []
+references:
+- grp.homs.third-isomorphism
+title: Without containment the quotient of a quotient need not be the quotient by the second subgroup
+gist: For two normal subgroups neither of which need contain the other, $(G/N)/(MN/N)$ is $G/MN$, which
+  need not be isomorphic to $G/M$.
+parts:
+- id: claim
+  title: The false claim
+  reason: The containment is the hypothesis dropped.
+- id: temptation
+  title: Why it is tempting
+  reason: The left side still makes sense, which hides the loss.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both sides of the claim are quotient groups.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The subgroup divided out on the left is the image of the product $MN$.
+relations:
+- relation: contrasts-with
+  target: grp.homs.third-isomorphism
+  reason: The theorem has the hypothesis N ≤ M that the claim drops; applied to N ≤ MN it gives G/MN.

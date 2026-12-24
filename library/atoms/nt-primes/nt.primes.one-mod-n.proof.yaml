@@ -1,0 +1,74 @@
+id: nt.primes.one-mod-n.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: Values of a cyclotomic polynomial at a multiple of a factorial
+gist: At such a point the value is prime to every small prime, so its prime divisors are large and of the right
+  kind.
+body: |-
+  *The idea*
+
+  The prime divisors of $\Phi_n(a)$ leave the remainder $1$ on division by $n$, apart from those that divide $n$. They never divide $a$. If $a$ is a multiple of $n$ and of every prime up to a bound $B$, only large primes of the right kind remain.
+
+  *The argument*
+
+  Let $B\ge1$ be an integer and put $a=3\cdot n\cdot B!$, so $a\ge3$.
+
+  *Step 1.* The integer $\Phi_n(a)$ has a prime divisor $p$. By definition $\Phi_n(a)$ is the product of the numbers $a-\zeta$ over the complex numbers $\zeta$ of order $n$ [[ring.witt.cyclotomic]]. There is at least one of them, namely $\cos\frac{2\pi}n+i\sin\frac{2\pi}n$. Since $|\zeta|=1$, each factor satisfies $|a-\zeta|\ge a-1\ge2$. So $|\Phi_n(a)|\ge2$, and [[nt.primes.prime-divisor]] gives a prime $p$ that divides it.
+
+  *Step 2.* The prime $p$ is larger than $B$ and does not divide $n$. By part (a) of [[nt.primes.cyclotomic-divisor]], $p$ does not divide $a$. But $n$ divides $a$, and so does every prime up to $B$, as a factor of $B!$.
+
+  *Step 3.* We have $p\equiv1\pmod n$, and there are infinitely many such primes. The congruence is part (b) of [[nt.primes.cyclotomic-divisor]], since $p$ does not divide $n$. So for every $B\ge1$ there is a prime $p>B$ with $p\equiv1\pmod n$, and no finite set contains all of these. $\blacksquare$
+
+  *Remarks*
+
+  For $n=3$ and $B=1$ we get $a=9$ and $\Phi_3(9)=81+9+1=91=7\cdot13$. Both primes leave the remainder $1$ on division by $3$.
+
+  Dirichlet's theorem says the same for every remainder $r$ that has no common factor with $n$. For most remainders no polynomial does this work, and the known proofs use analysis.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.one-mod-n
+requires:
+- atom: nt.primes.cyclotomic-divisor
+  capability: apply
+  reason: Learn the remainder of a prime divisor of the value.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Find a prime divisor of the value.
+- atom: ring.witt.cyclotomic
+  capability: apply
+  reason: Write the value as a product over roots of unity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The integer $\Phi_n(a)$ has a prime divisor $p$.
+  title: The value is large enough to have a prime divisor
+- id: s2
+  output: The prime $p$ is larger than $B$ and does not divide $n$.
+  title: This prime divisor is large
+  after:
+  - s1
+- id: s3
+  output: We have $p\equiv1\pmod n$, and there are infinitely many such primes.
+  title: It has the right remainder
+  after:
+  - s2
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Primes/Cyclotomic.lean
+  declaration: Arche.Lessons.Primes.Cyclotomic.infinitelyMany
+  scope: For every positive modulus bounds the complex product at three times the modulus times a factorial, then
+    uses the divisor lemma to obtain arbitrarily large primes congruent to one.

@@ -1,0 +1,37 @@
+id: x.nt.diophantine.jumping.solution
+kind: solution
+cluster: nt-diophantine
+status: draft
+title: Take the smallest solution
+gist: In a smallest solution the second root is zero, and then the quotient is visibly a square.
+body: |-
+  *The answer*
+
+  Fix the quotient and go down as in the tree of Markov numbers.
+
+  *The argument*
+
+  Let $k=\frac{a^2+b^2}{ab+1}$, a positive integer, and suppose that $k$ is not a square. Among all pairs of positive integers with this quotient choose one with the smallest $a+b$, and let $a\ge b$.
+
+  *Step 1.* The number $a'=kb-a$ is an integer with $a'^2-kba'+b^2-k=0$ and $a'>0$. The equation $t^2-kbt+b^2-k=0$ has the root $a$, so $a'$ is the other one. If $a'=0$, then $k=b^2$ is a square. If $a'<0$, then $-kba'\ge k$ and $a'^2-kba'+b^2-k\ge a'^2+b^2>0$, a contradiction.
+
+  *Step 2.* The pair $(a',b)$ is a smaller one. We have $aa'=b^2-k<b^2\le a^2$, so $a'<a$. The pair $(a',b)$ consists of positive integers with the quotient $k$. This contradicts the choice of $(a,b)$. So $k$ is a square. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.nt.diophantine.jumping
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $a'=kb-a$ is an integer with $a'^2-kba'+b^2-k=0$ and $a'>0$.
+  title: The second root
+- id: s2
+  output: The pair $(a',b)$ is a smaller one.
+  title: A smallest solution
+  after:
+  - s1

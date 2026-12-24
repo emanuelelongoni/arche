@@ -1,0 +1,53 @@
+id: nt.finite-equations.zeta.proof
+kind: proof
+cluster: nt-finite-equations
+status: draft
+title: One Gauss sum for each family of characters
+gist: The characters needed over the larger fields come from those of the small field, so the same families occur
+  each time.
+body: |-
+  *The idea*
+
+  Count the solutions in $F^{r+1}$, remove the zero solution and divide by $q-1$.
+
+  *The argument*
+
+  *Step 1.* We have $N_1=1+q+\cdots+q^{r-1}+\frac1q\sum\prod_{i=0}^r\bar\chi_i(a_i)g(\chi_i)$, where the sum is over all families of characters $\chi_i\ne\epsilon$ with $\chi_i^n=\epsilon$ and $\chi_0\cdots\chi_r=\epsilon$. As in the proof of [[nt.finite-equations.diagonal]] the number of the solutions in $F^{r+1}$ is $q^r+\sum\prod\bar\chi_i(a_i)J_0(\chi_0,\ldots,\chi_r)$. By [[nt.finite-equations.jacobi-sums]] $J_0=0$ if the product of the characters is not $\epsilon$, and otherwise it is $\frac{q-1}q\prod g(\chi_i)$. Subtract $1$ and divide by $q-1$.
+
+  *Step 2.* The formula for $N_s$ holds with the numbers $\alpha=(-1)^{r+1}\frac1q\prod\bar\chi_i(a_i)g(\chi_i)$. The characters of $F_s^\times$ with $n$-th power $\epsilon$ are the maps $\chi\circ N$ with $\chi^n=\epsilon$, because $N:F_s^\times\to F^\times$ is surjective and both sets have $n$ elements. We have $\chi(N(a))=\chi(a)^s$ for $a\in F$. By [[nt.finite-equations.hasse-davenport]] $g_s(\chi_i)=(-1)^{s-1}g(\chi_i)^s$. So the member of a family is
+  $$\frac1{q^s}\prod\bar\chi_i(a_i)^s(-1)^{s-1}g(\chi_i)^s=(-1)^{(r+1)(s-1)}(-1)^{(r+1)s}\alpha^s=(-1)^{r+1}\alpha^s.$$
+  By [[nt.finite-equations.gauss-sums]] $|\alpha|=q^{(r+1)/2-1}$.
+
+  *Step 3.* The function is rational as described. We have $\exp\bigl(\sum_s\frac{(\beta Y)^s}s\bigr)=\frac1{1-\beta Y}$ for every $\beta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.finite-equations.zeta
+requires:
+- atom: nt.finite-equations.hasse-davenport
+  capability: apply
+  reason: Express the sums in larger fields.
+- atom: nt.finite-equations.jacobi-sums
+  capability: apply
+  reason: Compute the sum for the value zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $N_1=1+q+\cdots+q^{r-1}+\frac1q\sum\prod_{i=0}^r\bar\chi_i(a_i)g(\chi_i)$, where the sum is over
+    all families of characters $\chi_i\ne\epsilon$ with $\chi_i^n=\epsilon$ and $\chi_0\cdots\chi_r=\epsilon$.
+  title: The number over the ground field
+- id: s2
+  output: The formula for $N_s$ holds with the numbers $\alpha=(-1)^{r+1}\frac1q\prod\bar\chi_i(a_i)g(\chi_i)$.
+  title: Larger fields
+  after:
+  - s1
+- id: s3
+  output: The function is rational as described.
+  title: The rational function
+  after:
+  - s2

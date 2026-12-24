@@ -2,18 +2,14 @@ id: grp.cosets.eg-integer-matrices-mod-even
 kind: example
 cluster: cosets
 status: draft
-body: '**Example (integer matrices modulo even matrices).** Let $M$ be the group of $2 \times 2$ matrices
-  with integer entries under addition, and $E$ the set of those whose four entries are all even. $E$ contains
-  the zero matrix and is closed under sums and negatives, so it is a subgroup, and it is normal because
-  $M$ is abelian. Two matrices lie in the same coset of $E$ exactly when their difference lies in $E$,
-  that is when corresponding entries have the same parity (part 4 of [[grp.cosets.quotient-group]]). Reducing
-  each entry to its remainder $0$ or $1$ on division by $2$ therefore picks out exactly one matrix with
-  entries in $\lbrace 0, 1 \rbrace$ from each coset. So $M/E$ has $2^4 = 16$ elements, although $M$ and
-  $E$ are both infinite: $[M:E] = 16$. Every non-identity element has order $2$, because $2A \in E$ for
-  every $A$. The map sending $A + E$ to the matrix of the remainders of its entries, with entries in $\mathbb{Z}/2$,
-  is well defined (by the description of the cosets), bijective, and turns addition of cosets into entrywise
-  addition mod $2$. So $M/E$ is isomorphic to the group of $2 \times 2$ matrices over $\mathbb{Z}/2$ under
-  addition, an elementary abelian group of order $16$ ([[grp.zoo.elementary-abelian]]).'
+body: |-
+  *The cosets*
+
+  Let $M$ be the group of $2 \times 2$ matrices with integer entries under addition, and $E$ the set of those whose four entries are all even. $E$ contains the zero matrix and is closed under sums and negatives, so it is a subgroup, and it is normal because $M$ is abelian. Two matrices lie in the same coset of $E$ exactly when their difference lies in $E$, that is when corresponding entries have the same parity (part 4 of [[grp.cosets.quotient-group]]). Reducing each entry to its remainder $0$ or $1$ on division by $2$ therefore picks out exactly one matrix with entries in $\lbrace 0, 1 \rbrace$ from each coset. So $M/E$ has $2^4 = 16$ elements, although $M$ and $E$ are both infinite: $[M:E] = 16$.
+
+  *The quotient group*
+
+  Every non-identity element has order $2$, because $2A \in E$ for every $A$. The map sending $A + E$ to the matrix of the remainders of its entries, with entries in $\mathbb{Z}/2$, is well defined (by the description of the cosets), bijective, and turns addition of cosets into entrywise addition mod $2$. So $M/E$ is isomorphic to the group of $2 \times 2$ matrices over $\mathbb{Z}/2$ under addition, an elementary abelian group of order $16$ ([[grp.zoo.elementary-abelian]]).
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 430
@@ -21,3 +17,24 @@ source:
 references:
 - grp.cosets.quotient-group
 - grp.zoo.elementary-abelian
+title: Integer matrices modulo even matrices
+gist: An infinite group and an infinite subgroup whose quotient has sixteen elements, each of order at
+  most $2$.
+parts:
+- id: cosets
+  title: The cosets
+  reason: A coset of $E$ is described by the parities of four entries, which gives the count $16$.
+- id: quotient
+  title: The quotient group
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part 4, read additively, says two matrices give one coset exactly when their difference has
+    even entries.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of cosets is written as the index $[M:E]$, which is finite although $M$ and $E$ are
+    not.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The quotient is recognised as the group named there, for the prime $2$ and order $16$.

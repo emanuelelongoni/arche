@@ -1,0 +1,29 @@
+id: ring.valuations.false-discrete.witness
+kind: witness
+cluster: ring-valuations
+status: draft
+title: Pairs in the order of a dictionary
+gist: Values can be pairs of integers, and then one element is divisible by all powers of the generator.
+body: |-
+  Let $k$ be a field. Order $\mathbb Z^2$ like a dictionary: $(a,b)<(c,d)$ if $a<c$, or $a=c$ and $b<d$. For a polynomial $f\ne0$ in $k[x,y]$ let $v(f)$ be the least exponent $(a,b)$ of a monomial $x^ay^b$ in $f$ with coefficient different from $0$. The product of the least monomials of $f$ and $g$ is the least monomial of $fg$. So $v(fg)=v(f)+v(g)$, and $v(f/g)=v(f)-v(g)$ defines a valuation of $k(x,y)$.
+
+  The least positive value is $(0,1)=v(y)$. So $y$ divides each element of the maximal ideal, and this ideal is $(y)$. But $v(x)=(1,0)>(0,n)=v(y^n)$ for all $n$. So $x$ is divisible by all powers of $y$, and it is not a unit times a power of $y$.
+
+  *What is true*
+
+  If $R$ is Noetherian as well, the claim holds. In this example the ideals $(x)\subset(xy^{-1})\subset(xy^{-2})\subset\cdots$ form an infinite chain. The elements $z$ with $v(z)\ge(1,b)$ for some $b\in\mathbb Z$ form a prime ideal between $0$ and $(y)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: ring.valuations.false-discrete
+requires:
+- atom: ring.valuations.false-discrete
+  capability: read
+  reason: Test the claim on a field of functions in two variables.
+- atom: ring.valuations.valuation-ring
+  capability: apply
+  reason: Know that each valuation gives such a ring.
+parts:
+- id: what-is-true
+  title: What is true

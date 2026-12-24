@@ -1,0 +1,25 @@
+id: x.prob.processes.collector
+kind: problem
+cluster: prob-processes
+status: draft
+title: Collecting with a random clock
+gist: Let the pictures of a collector arrive in a Poisson process and compute the mean time until the collection
+  is complete.
+body: |-
+  A collector buys packets with one picture each. There are $n$ different pictures, and a packet contains the picture $i$ with the probability $p_i>0$, independently of all others. Let $K$ be the number of packets until the collector has all pictures. Show that
+  $$E(K)=\int_0^\infty\Bigl(1-\prod_{i=1}^n(1-e^{-p_it})\Bigr)dt,$$
+  and compute it for $p_i=\frac1n$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.processes.thinning
+  capability: read
+  reason: Sort the events of a Poisson process.
+exercises:
+- atom: prob.processes.thinning
+  capability: select
+cue: unnamed
+difficulty:
+- idea

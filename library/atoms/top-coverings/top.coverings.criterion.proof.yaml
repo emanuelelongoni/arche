@@ -1,0 +1,65 @@
+id: top.coverings.criterion.proof
+kind: proof
+cluster: top-coverings
+status: draft
+title: Follow a path and lift it
+gist: To find the lift at a point go there on a path and lift its image, and the condition says that the path does
+  not matter.
+body: |-
+  *The idea*
+
+  If a lift $\widetilde f$ exists and $\alpha$ is a path in $Y$ from $y$ to $z$, then $\widetilde f\circ\alpha$ is the lift of $f\circ\alpha$ from $e$. So $\widetilde f(z)$ is its end.
+
+  *The argument*
+
+  *Step 1.* If a lift exists, the condition holds, and the lift is unique. From $f=p\circ\widetilde f$ we get $f_*=p_*\widetilde f_*$. A path connected space is connected, so uniqueness is [[top.coverings.unique-lift]].
+
+  *Step 2.* If the condition holds, the end of the lift of $f\circ\alpha$ from $e$ is the same for all paths $\alpha$ from $y$ to a given $z$. Let $\beta$ be another path. The class of $(f\circ\alpha)\cdot\overline{(f\circ\beta)}$ is in $f_*\pi_1(Y,y)$, so by assumption and [[top.coverings.fibre-action]] its lift from $e$ is closed. Its second half, run backwards, is the lift of $f\circ\beta$ from $e$. Both lifts end at the same point. Call this point $\widetilde f(z)$. So $p(\widetilde f(z))=f(z)$ and $\widetilde f(y)=e$.
+
+  *Step 3.* The map $\widetilde f$ is continuous. Let $z\in Y$, let $U$ be an evenly covered neighbourhood of $f(z)$, and let $V$ be the sheet that contains $\widetilde f(z)$. There is a path connected open neighbourhood $N$ of $z$ with $f(N)\subseteq U$. For $z'\in N$ go first to $z$ and then inside $N$ to $z'$. The lift of the second part stays in $V$. So on $N$ the map $\widetilde f$ is the composition of $f$ and the inverse map $U\to V$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.coverings.criterion
+requires:
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Lift paths.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: Recognise the loops whose lifts are closed.
+- atom: top.coverings.unique-lift
+  capability: apply
+  reason: Prove uniqueness.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If a lift exists, the condition holds, and the lift is unique.
+  title: The condition is necessary
+- id: s2
+  output: If the condition holds, the end of the lift of $f\circ\alpha$ from $e$ is the same for all paths $\alpha$
+    from $y$ to a given $z$.
+  title: Definition of the lift
+- id: s3
+  output: The map $\widetilde f$ is continuous.
+  title: Continuity
+  after:
+  - s2
+hypotheses:
+- hypothesis: $Y$ is path connected.
+  used_in:
+  - s2
+- hypothesis: $Y$ is locally path connected.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Coverings/Criterion.lean
+  declaration: Arche.Lessons.Coverings.Criterion.criterion
+  scope: Functoriality gives necessity and connectedness gives uniqueness, while comparison along the first path
+    followed by the reverse of the second gives independent endpoints. Local inverse sheets along paths prove continuity,
+    with existsLift giving the existential equivalence and simple the simply connected case.

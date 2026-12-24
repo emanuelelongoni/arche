@@ -2,22 +2,30 @@ id: ring.forced.pairs.proof
 kind: proof
 cluster: forced-maps
 status: draft
+title: Cancellation in the middle pair
+gist: Multiplication by the middle denominator lets two cross-product equalities imply a third.
 body: |-
-  *Idea.* Only transitivity needs work. Two equations share a middle pair $(c, d)$, and the comparison of the outer pairs does not mention it. So we multiply by the middle denominator $d$, let both equations act, and then cancel $d$. That cancellation is where the domain is needed.
+  *The idea*
 
-  *Step 1: reflexivity.* For $(a, b)$ in $P$ we have $ab = ba$, which says $(a, b) \sim (a, b)$.
+  For an integral domain $D$ and pairs in $P=\{(a,b)\in D^2:b\ne0\}$, only transitivity needs work. Two equations share a middle pair $(c, d)$, and the comparison of the outer pairs does not mention it. So we multiply by the middle denominator $d$, let both equations act, and then cancel $d$. That cancellation is where the domain is needed.
 
-  *Step 2: symmetry.* Suppose $(a, b) \sim (c, d)$, so $ad = bc$. Then $cb = bc = ad = da$, which says $(c, d) \sim (a, b)$.
+  *The argument*
 
-  *Step 3: carry the middle denominator.* Suppose $(a, b) \sim (c, d)$ and $(c, d) \sim (e, f)$, so $ad = bc$ and $cf = de$. Then
+  *Step 1.* Each pair is related to itself. For $(a, b)$ in $P$ we have $ab = ba$, which says $(a, b) \sim (a, b)$.
+
+  *Step 2.* Reversing a related pair of names preserves the relation. Suppose $(a, b) \sim (c, d)$, so $ad = bc$. Then $cb = bc = ad = da$, which says $(c, d) \sim (a, b)$.
+
+  *Step 3.* The outer products agree after multiplication by $d$. Suppose $(a, b) \sim (c, d)$ and $(c, d) \sim (e, f)$, so $ad = bc$ and $cf = de$. Then
   $$d(af) = (ad)f = (bc)f = b(cf) = b(de) = d(be).$$
   The first equation changes $ad$ into $bc$, and the second changes $cf$ into $de$.
 
-  *Step 4: cancel it.* Step 3 gives $d(af - be) = 0$. Here $d \ne 0$, because $d$ is the second entry of the pair $(c, d)$. In a domain a product of two nonzero elements is nonzero, so $af - be = 0$. Hence $af = be$, which says $(a, b) \sim (e, f)$. This proves part 1.
+  *Step 4.* Cancelling $d$ proves transitivity. Subtracting the two sides of the last equality gives $d(af - be) = 0$. Here $d \ne 0$, because $d$ is the second entry of the pair $(c, d)$. By [[ring.forced.domain]], a product of two nonzero elements is nonzero, so $af - be = 0$. Hence $af = be$, which says $(a, b) \sim (e, f)$. Together with reflexivity and symmetry, this proves part 1 by [[grp.order.equivalence-relation]].
 
-  *Step 5: equality of fractions.* For an equivalence relation, two elements are related exactly when their classes are equal, by [[grp.order.classes-equal-or-disjoint]]. For $\sim$ this reads $a/b = c/d$ if and only if $ad = bc$, which is part 2. $\blacksquare$
+  *Step 5.* Equality of classes is equivalent to equality of cross products. For an equivalence relation, two elements are related exactly when their classes are equal, by [[grp.order.classes-equal-or-disjoint]]. For $\sim$ this reads $a/b = c/d$ if and only if $ad = bc$, proving part 2. $\blacksquare$
 
-  *Where the hypotheses enter.* Commutativity gives steps 1 and 2, and it reorders the products in step 3. The absence of zero divisors is used once, in step 4, and only for the middle denominator. The argument never cancels the middle numerator $c$, which may be zero. The condition $1 \ne 0$ in the definition of a domain is not used.
+  *Where the hypotheses enter*
+
+  Commutativity gives steps 1 and 2, and it reorders the products in step 3. The absence of zero divisors is used once, in step 4, and only for the middle denominator. The argument never cancels the middle numerator $c$, which may be zero. The condition $1 \ne 0$ in the definition of a domain is not used.
 source:
   path: library/sources/R.p105-108.names.json
   part: pairs.proof
@@ -40,25 +48,49 @@ proves: ring.forced.pairs
 lean:
   path: lean/Arche/Lessons/Rings/FractionPairs.lean
   declaration: Arche.Lessons.Rings.FractionPairs.fraction_pairs
-  scope: >-
-    Both parts, for every integral domain in every universe, with classes as sets of pairs. The lemmas
-    reflexive, symmetric, carry and cancel are steps 1 to 4. The companion lemma
-    equivalence_without_one_ne_zero assembles them without assuming 1 ≠ 0. The lemma classes_equal is the
-    part of grp.order.classes-equal-or-disjoint used in step 5, replayed by that atom's argument.
+  scope: fraction_pairs establishes equivalence and equality of classes. carry and cancel handle the middle
+    denominator. classes_equal proves the class criterion directly. equivalence_without_one_ne_zero checks equivalence without assuming a nontrivial ring.
 steps:
 - id: reflexive
-  output: The equation ab = ba relates each pair to itself.
+  output: Each pair is related to itself.
+  title: Reflexivity
 - id: symmetric
-  output: From ad = bc we get cb = da.
+  output: Reversing a related pair of names preserves the relation.
+  title: Symmetry
 - id: carry
-  output: The two equations give d(af) = d(be).
+  output: The outer products agree after multiplication by $d$.
+  title: Carry the middle denominator
 - id: cancel
-  output: Since d ≠ 0, the equation d(af − be) = 0 gives af = be.
+  output: Cancelling $d$ proves transitivity.
   after:
   - carry
+  title: Cancel the nonzero factor
 - id: classes
-  output: Two fractions are equal exactly when the cross products agree.
+  output: Equality of classes is equivalent to equality of cross products.
   after:
   - reflexive
   - symmetric
   - cancel
+  title: Equality of classes
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Where the hypotheses enter
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - reflexive
+  - symmetric
+  - carry
+- hypothesis: There are no zero divisors.
+  used_in:
+  - cancel
+- hypothesis: Every denominator is nonzero.
+  used_in:
+  - cancel
+- hypothesis: $1\ne0$.
+  used_in: []
+  note: No step needs a pair with denominator $1$.

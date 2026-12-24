@@ -1,0 +1,77 @@
+id: ring.jacobson.quotient.proof-by-correspondence
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Corresponding maximal ideals detect every nonzero class
+gist: The image of a maximal ideal missing a representative also misses its class modulo the radical.
+body: |-
+  *The idea*
+
+  A nonzero class has a representative outside the intersection of the maximal ideals. Some maximal ideal must therefore miss that representative. Since it contains the entire modulus, changing the representative cannot move it into this ideal.
+
+  *The argument*
+
+  *Step 1.* For every maximal ideal $M$ of $R$, its image $M/J$ is maximal in $R/J$. Here $J=J(R)$ lies in $M$ by definition [[ring.jacobson]]. Under the quotient map [[ring.residues.quotient]] $q$, the preimage of $M/J$ is exactly $M$ because $q(x)=q(m)$ with $m\in M$ implies $x-m\in J\subseteq M$. Thus the image is proper. By [[ring.quotient.ideals]], a strictly larger proper ideal would pull back to a strictly larger proper ideal than $M$, which is impossible.
+
+  *Step 2.* Any class in the Jacobson radical of the quotient equals $0+J$. If $x+J$ belongs to every maximal ideal of $R/J$, then it belongs to each $M/J$ by maximality of that image. Taking preimages gives
+  $$x\in\bigcap_{M\text{ maximal in }R} M=J.$$
+  Thus $x+J=0+J$. Conversely zero belongs to every ideal, so the radical is exactly the zero ideal. $\blacksquare$
+
+  *Remarks*
+
+  This argument uses the correspondence theorem for ideals and never tests a unit. In [[ring.jacobson.quotient.proof-by-lifting]] the unit test first gives units in the quotient. The lifting lemma gives units in $R$, where a second application of the test detects membership in $J(R)$. That route needs no correspondence theorem.
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Pull a strict enlargement back to a strictly larger proper ideal containing the radical.
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Pull each maximal image back along the quotient map.
+- atom: ring.jacobson
+  capability: read
+  reason: Check that each maximal ideal contains the kernel of the quotient map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Pass maximal ideals to the quotient
+  output: For every maximal ideal $M$ of $R$, its image $M/J$ is maximal in $R/J$.
+  after: []
+- id: s2
+  title: Intersect the images
+  output: Any class in the Jacobson radical of the quotient equals $0+J$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ambient ring is commutative with identity.
+  used_in:
+  - s1
+- hypothesis: The modulus is the intersection of all maximal ideals.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RadicalUnits.lean
+  declaration: Arche.RadicalUnits.corresponding
+  scope: For each maximal ideal use the surjective correspondence since the kernel is contained in it, then comap_map_of_surjective
+    to recover membership upstairs.
+proves: ring.jacobson.quotient
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: The ideal version of subgroup correspondence pulls a quotient ideal back to a candidate above the kernel.
+  span:
+  - s1
+  - s2
+relations:
+- target: ring.jacobson.quotient.proof-by-lifting
+  reason: Compare the use of ideal correspondence with lifting units between two applications of the unit test.
+  relation: illuminates

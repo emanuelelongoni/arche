@@ -1,0 +1,22 @@
+id: geo.projective.pascal
+kind: statement
+cluster: geo-projective
+status: draft
+title: Pascal's theorem
+gist: The opposite sides of a hexagon with its vertices on a conic meet on one line.
+body: Let $K$ be an infinite field and $Q\in K[x,y,z]$ homogeneous of degree two and not a product of two linear
+  forms over $K$. Let $p_1,\ldots,p_6$ be six different points of $P^2(K)$ with $Q=0$, and suppose that not all
+  partial derivatives of $Q$ are $0$ at $p_1$. Then the common point of the lines $p_1p_2$ and $p_4p_5$, that of
+  $p_2p_3$ and $p_5p_6$, and that of $p_3p_4$ and $p_6p_1$ lie on one line.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.conic-parametrised
+  capability: read
+  reason: Know conics with a point.
+relations:
+- relation: generalises
+  target: geo.plane.pascal
+  reason: There the conic is a parabola, whose points at infinity are left out.

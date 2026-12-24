@@ -1,0 +1,37 @@
+id: prob.graphs.ramsey.proof
+kind: proof
+cluster: prob-graphs
+status: draft
+title: Alteration
+gist: Some graph has few unwanted parts, and deleting one point of each destroys them all.
+body: |-
+  *The idea*
+
+  One need not avoid all unwanted sets. It is enough that there are fewer of them than vertices.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $X$ be the number of the sets of $s$ vertices of $G(n,p)$ that are all joined plus the number of the sets of $t$ vertices without an edge. Then $E(X)=\binom nsp^{\binom s2}+\binom nt(1-p)^{\binom t2}$. Some graph has $X\le E(X)$. Delete one vertex from each of these sets. At least $n-E(X)$ vertices remain, and they form a graph without such sets.
+
+  *Step 2.* Part (b) holds. Let $n\ge3$, $p=n^{-2/3}$ and let $t$ be an integer with $t-1\ge4n^{2/3}\ln n$. Then $\binom n3p^3\le\frac n6$ and
+  $$\binom nt(1-p)^{\binom t2}\le e^{t\ln n-pt(t-1)/2}\le e^{-t\ln n}\le1.$$
+  So $R(3,t)>n-\frac n6-1\ge\frac n2-1$. For a large $t$ let $n$ be the largest integer with $4n^{2/3}\ln n\le t-1$. Then $n\le t^{3/2}$, so $\ln n\le\frac32\ln t$. As $n+1$ is too large, $(n+1)^{2/3}>\frac{t-1}{4\ln(n+1)}$, and so $n\ge C'\bigl(\frac t{\ln t}\bigr)^{3/2}$ with a constant $C'>0$. For the finitely many small $t$ choose $C$ small enough. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.graphs.ramsey
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Deleting vertices
+- id: s2
+  output: Part (b) holds.
+  title: Triangles
+  after:
+  - s1

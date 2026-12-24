@@ -1,0 +1,51 @@
+id: ana.line.dense.proof
+kind: proof
+cluster: ana-line
+status: draft
+title: A ruler that is fine enough
+gist: If the marks of a ruler are closer together than the two points, one of them falls between.
+body: |-
+  *The idea*
+
+  Take a ruler with marks at the multiples of $\frac1n$, where $\frac1n$ is less than $y-x$. The first mark after $x$ cannot be beyond $y$. For an irrational number shift the ruler by $\sqrt2$.
+
+  *The argument*
+
+  *Step 1.* There is a rational $r$ with $x<r<y$. By [[ana.line.archimedean]] there is $n\ge1$ with $\frac1n<y-x$, and there are integers below and above $nx$. So there is a least integer $m$ with $m>nx$. Then $m-1\le nx$, and $x<\frac mn\le x+\frac1n<y$.
+
+  *Step 2.* There is an irrational $t$ with $x<t<y$. By the first step there is a rational $r$ with $x-\sqrt2<r<y-\sqrt2$. Put $t=r+\sqrt2$. If $t$ were rational, so would be $t-r=\sqrt2$, against [[nt.approx.root-two]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.dense
+requires:
+- atom: ana.line.archimedean
+  capability: apply
+  reason: Choose a denominator that is large enough.
+- atom: nt.approx.root-two
+  capability: apply
+  reason: Shift by a multiple of an irrational number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a rational $r$ with $x<r<y$.
+  title: A rational number
+- id: s2
+  output: There is an irrational $t$ with $x<t<y$.
+  title: An irrational number
+  after:
+  - s1
+hypotheses:
+- hypothesis: $x<y$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/RealLine/Bounds.lean
+  declaration: Arche.Lessons.RealLine.Bounds.dense
+  scope: A shifted natural search finds the first integer mark above nx, then translation by irrational √2 gives
+    the second point.

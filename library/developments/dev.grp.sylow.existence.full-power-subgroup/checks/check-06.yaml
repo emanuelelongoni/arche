@@ -1,0 +1,27 @@
+id: dev.grp.sylow.existence.full-power-subgroup.check-06
+development: dev.grp.sylow.existence.full-power-subgroup
+about:
+  atom: grp.sylow.existence.proof-wielandt-subsets
+capability: reconstruct
+form: order
+question: |-
+  Let $G$ be a finite group of order $p^n m$, with $p$ prime and $p \nmid m$. The five sentences below, in the right order, prove that $G$ has a subgroup of order $p^n$. Give each its position.
+order:
+  items:
+  - "On the other side, $H$ is the stabiliser of a finite non-empty subset under left translation, so $|H|$ divides $|S| = p^n$."
+  - "That number is congruent to $m$ modulo $p$, so $p$ does not divide it."
+  - "The two divisibilities together give $|H| = p^n$, and $H$ is a subgroup because it is a stabiliser."
+  - "Let $G$ act by left translation on the set $\\Omega$ of its subsets with exactly $p^n$ elements; the number of members of $\\Omega$ is $\\binom{p^n m}{p^n}$."
+  - "Hence some member $S$ of $\\Omega$ lies in an orbit whose size $p$ does not divide. Let $H$ be the stabiliser of $S$; since $|G| = |G \\cdot S| \\cdot |H|$, the power $p^n$ divides $|H|$."
+  answer: [3, 1, 4, 0, 2]
+explanation: |-
+  The set $\Omega$ must be named first, and "that number" is the number of its members. "Hence" draws the orbit from the fact that $p$ does not divide that number, and the same sentence introduces $S$ and $H$. "On the other side" needs $H$ and $S$ to have been introduced. Only then are there two divisibilities to put together.
+
+  The divisibility of $|H|$ by $p^n$ and the divisibility of $p^n$ by $|H|$ do not depend on each other, and a proof could state the bound for every member of $\Omega$ before choosing $S$. These sentences cannot be read in that order, because the bound is stated for the $H$ and $S$ of the sentence that chooses them.
+lean:
+  path: lean/Arche/Developments/SylowExistenceFullPowerSubgroup/Check06.lean
+  declaration: Arche.Developments.SylowExistenceFullPowerSubgroup.Check06.certificate
+  scope: "States the conclusion, a subgroup of order p^n, for every group and prime in the question; its proof goes through the five mathematical steps, iterating the one-digit congruence and counting free translation orbits for the upper divisibility. Does not decide uniqueness of the sentence order or dependencies imposed by the wording."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

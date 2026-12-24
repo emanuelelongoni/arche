@@ -1,0 +1,24 @@
+id: logic.diagonal.computable
+kind: definition
+cluster: logic-diagonal
+status: draft
+title: Computable functions
+gist: Functions that a program can compute, where the program may run forever on some inputs.
+body: |-
+  A *partial function* $f:\mathbb N^k\rightharpoonup\mathbb N$ is a function from a subset of $\mathbb N^k$, its domain, to $\mathbb N$. It is *total* if its domain is $\mathbb N^k$. Here $0\in\mathbb N$.
+
+  The *computable* partial functions form the smallest class that contains the constant $0$, the function $n\mapsto n+1$ and the projections $(x_1,\ldots,x_k)\mapsto x_i$, and that is closed under three constructions.
+
+  *Composition* puts functions into a function.
+
+  *Primitive recursion* makes from $g$ and $h$ the function $f$ with $f(x,0)=g(x)$ and $f(x,n+1)=h(x,n,f(x,n))$.
+
+  *Search* makes from $g$ the function that sends $x$ to the least $n$ with $g(x,n)=0$. It is defined at $x$ if there is such an $n$ and $g(x,m)$ is defined for all $m<n$.
+
+  In each construction a value is defined only if all values that are used are defined. The functions that arise without search are called *primitive recursive*. They are total.
+
+  A set $S\subseteq\mathbb N$ is *decidable* if the function that is $1$ on $S$ and $0$ outside $S$ is computable. Pairs, words and other finite objects are represented by numbers. For pairs one uses a bijection $\mathbb N^2\to\mathbb N$ that is primitive recursive, as are the two maps back.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []

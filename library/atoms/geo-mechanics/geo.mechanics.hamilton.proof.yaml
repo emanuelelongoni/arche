@@ -1,0 +1,53 @@
+id: geo.mechanics.hamilton.proof
+kind: proof
+cluster: geo-mechanics
+status: draft
+title: Differentiate the maximum
+gist: At the maximum the derivative with respect to the velocity vanishes, so the derivatives of the new function
+  are simple.
+body: |-
+  *The idea*
+
+  For fixed $q$ and $p$ the function $v\mapsto p\cdot v-L(q,v)$ has exactly one critical point, and this is its maximum.
+
+  *The argument*
+
+  *Step 1.* The map $v\mapsto L_v(q,v)$ is a bijection, and $V$ is continuously differentiable. Let $g(v)=L(q,v)-p\cdot v$. By Taylor's formula $g(v)\ge g(u)+g'(u)\cdot(v-u)+\frac c2|v-u|^2$. So $g(v)\to\infty$ for $|v|\to\infty$, and $g$ has a minimum. At a critical point $u$ the inequality gives $g(v)>g(u)$ for $v\ne u$. So there is exactly one critical point, that is, one $v$ with $L_v(q,v)=p$. As $L_{vv}$ is invertible, the implicit function theorem shows that $V$ is continuously differentiable.
+
+  *Step 2.* We have $H_p(q,p)=V(q,p)$ and $H_q(q,p)=-L_q(q,V(q,p))$. In the derivative of $p\cdot V-L(q,V)$ the terms with derivatives of $V$ have the factor $p-L_v(q,V)=0$. So the first derivatives of $H$ are continuously differentiable too.
+
+  *Step 3.* Parts (b) and (c) hold. By the definition of $p$ we have $q'=V(q,p)$, and this is the first equation. By the second step $L_q(q,q')=-H_q(q,p)$. So the equation of Euler and Lagrange is the second one. Along solutions $\frac d{dt}H=H_q\cdot q'+H_p\cdot p'=H_q\cdot H_p-H_p\cdot H_q=0$. $\blacksquare$
+
+  *Remarks*
+
+  For $L=\frac m2|v|^2-U(q)$ we get $p=mv$ and $H=\frac{|p|^2}{2m}+U(q)$. This is the energy.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.mechanics.hamilton
+requires:
+- atom: ana.contract.implicit-function
+  capability: apply
+  reason: Differentiate the inverse map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $v\mapsto L_v(q,v)$ is a bijection, and $V$ is continuously differentiable.
+  title: A bijection
+- id: s2
+  output: We have $H_p(q,p)=V(q,p)$ and $H_q(q,p)=-L_q(q,V(q,p))$.
+  title: Derivatives
+  after:
+  - s1
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: The equations
+  after:
+  - s2

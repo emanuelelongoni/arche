@@ -1,0 +1,24 @@
+id: geo.hyperbolic.laws
+kind: statement
+cluster: geo-hyperbolic
+status: draft
+title: The laws of cosines
+gist: In a hyperbolic triangle the sides determine the angles, and the angles determine the sides.
+body: |-
+  Let $A,B,C\in\mathbb H$ be not on one hyperbolic line, let $a=d(B,C)$, $b=d(C,A)$, $c=d(A,B)$, and let $\alpha,\beta,\gamma$ be the angles of the triangle at $A,B,C$. Then
+
+  (a) $\cosh c=\cosh a\cosh b-\sinh a\sinh b\cos\gamma$,
+
+  (b) $\displaystyle\frac{\sinh a}{\sin\alpha}=\frac{\sinh b}{\sin\beta}=\frac{\sinh c}{\sin\gamma}$,
+
+  (c) $\cos\gamma=-\cos\alpha\cos\beta+\sin\alpha\sin\beta\cosh c$.
+
+  So two triangles with the same three angles can be mapped to each other by a map that preserves all distances. For small triangles (a) is close to the Euclidean law: if $a=\varepsilon a_0$ and $b=\varepsilon b_0$ with fixed $a_0,b_0,\gamma$, then $\frac{c^2}{\varepsilon^2}\to a_0^2+b_0^2-2a_0b_0\cos\gamma$ for $\varepsilon\to0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.hyperbolic.geodesics
+  capability: read
+  reason: Know distances in the hyperbolic plane.

@@ -1,0 +1,77 @@
+id: grp.cosets.poincare-cardinal.proof-inject-into-pairs-of-cosets
+kind: proof
+cluster: cosets
+status: draft
+title: An injection into pairs of cosets
+gist: A change of representative preserves the pair precisely when it preserves the intersection coset.
+requires:
+- atom: grp.cosets.poincare-cardinal
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.cosets.index
+  capability: read
+  reason: Convert the injection to a cardinal inequality.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The two coordinates are left cosets.
+- atom: grp.cosets.intersection-of-cosets
+  capability: apply
+  reason: Simultaneous equality of cosets characterises equality modulo the intersection.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.cosets.poincare-cardinal
+steps:
+- id: test
+  output: For $g,u\in G$, $g(H\cap K)=u(H\cap K)$ exactly when $gH=uH$ and $gK=uK$.
+- id: inject
+  output: The rule $g(H\cap K)\mapsto(gH,gK)$ defines an injection into $(G/H)\times(G/K)$.
+  after:
+  - test
+- id: count
+  output: We have $[G:H\cap K]\le [G:H][G:K]$.
+  after:
+  - inject
+hypotheses:
+- hypothesis: $H,K\le G$.
+  used_in:
+  - test
+  - inject
+  - count
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: Use a pair of containing cosets to bound the number of smaller cosets.
+  span:
+  - test
+  - count
+- atom: tech.check-well-definedness
+  citation: Use the forward implication for independence of representatives.
+  span:
+  - inject
+parts:
+- id: idea
+  title: The idea
+  reason: Containment suggests which pair to record.
+- id: argument
+  title: The argument
+  reason: The same test gives well-definedness and injectivity before cardinals enter.
+body: |-
+  *The idea*
+
+  Let $H,K$ be subgroups of a group $G$. A coset of $H\cap K$ lies inside one coset of each subgroup. If these two larger cosets determine the smaller one, recording them loses no information.
+
+  *The argument*
+
+  *Step 1.* For $g,u\in G$, $g(H\cap K)=u(H\cap K)$ exactly when $gH=uH$ and $gK=uK$. Indeed $g^{-1}u$ belongs to the intersection precisely when it belongs to both subgroups. This is the simultaneous criterion in [[grp.cosets.intersection-of-cosets]].
+
+  *Step 2.* The rule $g(H\cap K)\mapsto(gH,gK)$ defines an injection into $(G/H)\times(G/K)$. The forward implication shows that every name for the same coset gives the same pair. The reverse implication shows that two cosets giving the same pair must coincide. No family of representatives has been chosen.
+
+  *Step 3.* We have $[G:H\cap K]\le [G:H][G:K]$. The injection compares the cardinalities directly. By [[grp.cosets.index]], the source has cardinality $[G:H\cap K]$ and the factors have cardinalities $[G:H]$ and $[G:K]$. By the definition of cardinal multiplication the Cartesian product therefore has cardinality $[G:H][G:K]$. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Cosets/CardinalIndices.lean
+  declaration: Arche.Lessons.Cosets.CardinalIndices.poincare
+  scope: Poincare.sameCosetOfIntersection gives both implications used by Poincare.cosetPairEmbedding. The
+    new theorem takes cardinalities of that injection and the product without finiteness.
+references:
+- grp.cosets.index
+- grp.cosets.intersection-of-cosets

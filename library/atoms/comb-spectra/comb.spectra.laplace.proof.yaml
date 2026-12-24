@@ -1,0 +1,40 @@
+id: comb.spectra.laplace.proof
+kind: proof
+cluster: comb-spectra
+status: draft
+title: One edge at a time
+gist: The Laplace matrix is the sum of the simple matrices of single edges.
+body: |-
+  *The idea*
+
+  Adding an edge to a graph adds a matrix that depends only on this edge.
+
+  *The argument*
+
+  *Step 1.* The formula for $f^TLf$ holds. We have $f^TLf=\sum_xf(x)\sum_{y\sim x}(f(x)-f(y))$. Each edge $xy$ contributes $f(x)(f(x)-f(y))$ and $f(y)(f(y)-f(x))$. The sum is $(f(x)-f(y))^2$.
+
+  *Step 2.* The kernel consists of the functions that are constant on each component. If $Lf=0$, then $f^TLf=0$, and $f$ has equal values at the ends of each edge, so on each component. For such a function $Lf=0$ by definition. The functions that are $1$ on one component and $0$ on the others are a basis of the kernel. As $L$ is symmetric, the dimension of the kernel is the multiplicity of $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.spectra.laplace
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula for $f^TLf$ holds.
+  title: The quadratic form
+- id: s2
+  output: The kernel consists of the functions that are constant on each component.
+  title: The kernel
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/GraphSpectra/Laplace.lean
+  declaration: Arche.Lessons.GraphSpectra.Laplace.laplace
+  scope: Pairing the two orientations gives the edge energy and nonnegative eigenvalues. The kernel is identified
+    with functions on components, expressing zero multiplicity as eigenspace dimension for the symmetric Laplacian.

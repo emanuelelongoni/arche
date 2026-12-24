@@ -2,26 +2,88 @@ id: grp.products.dihedral-as-semidirect.proof-rotations-and-one-reflection
 kind: proof
 cluster: products
 status: draft
+title: The rotations and one reflection
+gist: Inside $D_n$ the rotations are normal of index $2$ and one reflection generates a subgroup of order $2$ that misses them, so the recognition theorem applies.
 body: |-
-  **Proof A of the theorem on dihedral groups: the rotations and one reflection.**
+  *The idea*
 
-  *Idea.* Work inside $D_n$. The rotations are a subgroup of index $2$, so they are normal; one reflection generates a subgroup of order $2$ that misses them; and the orders multiply to $2n$.
+  Work inside $D_n$. The rotations are a subgroup of index $2$, so they are normal; one reflection generates a subgroup of order $2$ that misses them; and the orders multiply to $2n$.
 
-  Compute with the labels in $\mathbb{Z}/n$; a symmetry is determined by its permutation of the labels ([[grp.zoo.dn-vertex-labelling]]).
+  *The argument*
 
-  *Part 1.* The power $r^i$ is $x \mapsto x + i$, which is the identity exactly when $n$ divides $i$. So $r$ has order $n$ and $\langle r \rangle$ has $n$ elements. The map $s \circ s$ is $x \mapsto -(-x) = x$, and $s$ is not the identity because it sends $1$ to $-1$, and $-1 \ne 1$ in $\mathbb{Z}/n$ when $n \ge 3$; so $s$ has order $2$. The symmetry $s$ fixes the label $0$ and is not the identity, while the only power of $r$ fixing $0$ is the identity; so $s \notin \langle r \rangle$. Next, $s r s^{-1}$ sends $x$ first to $-x$ (by $s^{-1} = s$), then to $-x + 1$, then to $x - 1$; that is the map $r^{-1}$. Finally $|D_n| = 2n$ ([[grp.zoo.dn-order]]), so $\langle r \rangle$ has index $2n / n = 2$, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]).
+  The conclusions of [[grp.products.dihedral-as-semidirect]] are proved in order, first for $n \ge 3$. Compute with the labels in $\mathbb{Z}/n$; a symmetry is determined by its permutation of the labels ([[grp.zoo.dn-vertex-labelling]]).
 
-  *Part 2.* Since $s \notin \langle r \rangle$ and $\langle s \rangle = \lbrace e, s \rbrace$, we have $\langle r \rangle \cap \langle s \rangle = \lbrace e \rbrace$. Also $|\langle r \rangle| \cdot |\langle s \rangle| = 2n = |D_n|$. By the finite criterion ([[grp.products.semidirect-finite-criterion]]), $D_n = \langle r \rangle \rtimes \langle s \rangle$. By unique factorisation ([[grp.products.semidirect-unique-factorisation]]), every element is $xy$ for exactly one $x \in \langle r \rangle$ and one $y \in \langle s \rangle$, that is, $r^i s^j$ for exactly one pair with $0 \le i < n$ and $j \in \lbrace 0, 1 \rbrace$. From $s r s^{-1} = r^{-1}$ we get $s r^k s^{-1} = (s r s^{-1})^k = r^{-k}$, so $s^j r^k s^{-j} = r^{(-1)^j k}$ for $j = 0, 1$, and
+  *Step 1.* The elements $r$ and $s$ have orders $n$ and $2$, $s$ is not a rotation, $s r s^{-1} = r^{-1}$, and $\langle r \rangle$ is normal of index $2$. The power $r^i$ is $x \mapsto x + i$, which is the identity exactly when $n$ divides $i$. So $r$ has order $n$ and $\langle r \rangle$ has $n$ elements. The map $s \circ s$ is $x \mapsto -(-x) = x$, and $s$ is not the identity because it sends $1$ to $-1$, and $-1 \ne 1$ in $\mathbb{Z}/n$ when $n \ge 3$; so $s$ has order $2$. The symmetry $s$ fixes the label $0$ and is not the identity, while the only power of $r$ fixing $0$ is the identity; so $s \notin \langle r \rangle$. Next, $s r s^{-1}$ sends $x$ first to $-x$ (by $s^{-1} = s$), then to $-x + 1$, then to $x - 1$; that is the map $r^{-1}$. Finally $|D_n| = 2n$ ([[grp.zoo.dn-order]]), so $\langle r \rangle$ has index $2n / n = 2$, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]).
+
+  *Step 2.* $D_n = \langle r \rangle \rtimes \langle s \rangle$, with unique normal forms $r^i s^j$ and the product rule. Since $s \notin \langle r \rangle$ and $\langle s \rangle = \lbrace e, s \rbrace$, we have $\langle r \rangle \cap \langle s \rangle = \lbrace e \rbrace$. Also $|\langle r \rangle| \cdot |\langle s \rangle| = 2n = |D_n|$. By the finite criterion ([[grp.products.semidirect-finite-criterion]]), $D_n = \langle r \rangle \rtimes \langle s \rangle$. By unique factorisation ([[grp.products.semidirect-unique-factorisation]]), every element is $xy$ for exactly one $x \in \langle r \rangle$ and one $y \in \langle s \rangle$, that is, $r^i s^j$ for exactly one pair with $0 \le i < n$ and $j \in \lbrace 0, 1 \rbrace$. From $s r s^{-1} = r^{-1}$ we get $s r^k s^{-1} = (s r s^{-1})^k = r^{-k}$, so $s^j r^k s^{-j} = r^{(-1)^j k}$ for $j = 0, 1$, and
 
   $$(r^i s^j)(r^k s^l) = r^i \,(s^j r^k s^{-j})\, s^{j} s^{l} = r^{\,i + (-1)^j k}\, s^{\,j + l} .$$
 
-  *Part 3.* By the recognition theorem ([[grp.products.internal-semidirect-product]]), $(x, y) \mapsto xy$ is an isomorphism $\langle r \rangle \rtimes_\varphi \langle s \rangle \to D_n$, where $\varphi$ is the conjugation action: $\varphi_{s^j}(r^k) = r^{(-1)^j k}$. Relabel $\langle r \rangle$ as $\mathbb{Z}/n$ by $r^i \mapsto i$ and $\langle s \rangle$ as $\mathbb{Z}/2$ by $s^j \mapsto j$ ([[grp.products.semidirect-relabel-factors]]); the action becomes $j : k \mapsto (-1)^j k$, which is the action of $C_n \rtimes_{-1} C_2$. The composite isomorphism $C_n \rtimes_{-1} C_2 \to D_n$ is $(i, j) \mapsto r^i s^j$.
+  *Step 3.* The map $(i, j) \mapsto r^i s^j$ is an isomorphism from $C_n \rtimes_{-1} C_2$ onto $D_n$. By the recognition theorem ([[grp.products.internal-semidirect-product]]), $(x, y) \mapsto xy$ is an isomorphism $\langle r \rangle \rtimes_\varphi \langle s \rangle \to D_n$, where $\varphi$ is the conjugation action: $\varphi_{s^j}(r^k) = r^{(-1)^j k}$. Relabel $\langle r \rangle$ as $\mathbb{Z}/n$ by $r^i \mapsto i$ and $\langle s \rangle$ as $\mathbb{Z}/2$ by $s^j \mapsto j$ ([[grp.products.semidirect-relabel-factors]]); the action becomes $j : k \mapsto (-1)^j k$, which is the action of $C_n \rtimes_{-1} C_2$. The composite isomorphism $C_n \rtimes_{-1} C_2 \to D_n$ is $(i, j) \mapsto r^i s^j$.
 
-  *Part 4.* The order of $r^i$ is $n / \gcd(i, n)$ because $r$ has order $n$ ([[grp.foundations.order-of-power]]). By the product rule $(r^i s)(r^i s) = r^{i - i} s^2 = e$, and $r^i s \ne e$ because $r^i s \notin \langle r \rangle$; so $r^i s$ has order $2$.
+  *Step 4.* The orders of the elements. The order of $r^i$ is $n / \gcd(i, n)$ because $r$ has order $n$ ([[grp.foundations.order-of-power]]). By the product rule $(r^i s)(r^i s) = r^{i - i} s^2 = e$, and $r^i s \ne e$ because $r^i s \notin \langle r \rangle$; so $r^i s$ has order $2$.
 
-  *The small finite cases.* In $\mathbb Z/n$ with $n=1,2$ every element is its own additive inverse, so the action is trivial and the product is $C_n\times C_2$. These are the specified groups $D_1$ and $D_2$.
+  *Step 5.* The cases $n = 1$ and $n = 2$. In $\mathbb Z/n$ with $n=1,2$ every element is its own additive inverse, so the action is trivial and the product is $C_n\times C_2$. These are the specified groups $D_1$ and $D_2$.
 
-  *The infinite dihedral group.* The same steps apply. The map sending $x \mapsto \varepsilon x + k$ to $\varepsilon \in \lbrace 1, -1 \rbrace$ is a homomorphism, since composing two such maps multiplies the coefficients of $x$; its kernel is $\langle r \rangle$, the group of translations $x \mapsto x + k$, which is therefore normal and has index two since the map is onto. It is infinite cyclic. The map $s$ has order $2$, is not a translation, and $s r s^{-1} : x \mapsto -(-x + 1) = x - 1$ is $r^{-1}$. Every element is $r^k$ or $r^k s : x \mapsto -x + k$. So $\langle r \rangle \langle s \rangle = D_\infty$ and $\langle r \rangle \cap \langle s \rangle = \lbrace e \rbrace$, which is the definition of $D_\infty = \langle r \rangle \rtimes \langle s \rangle$ ([[grp.products.semidirect-decomposition]]); the product rule and the isomorphism with $\mathbb{Z} \rtimes_{-1} C_2$ follow as in parts 2 and 3. $\blacksquare$
+  *Step 6.* The infinite dihedral group. The same steps apply. The map sending $x \mapsto \varepsilon x + k$ to $\varepsilon \in \lbrace 1, -1 \rbrace$ is a homomorphism, since composing two such maps multiplies the coefficients of $x$; its kernel is $\langle r \rangle$, the group of translations $x \mapsto x + k$, which is therefore normal and has index two since the map is onto. It is infinite cyclic. The map $s$ has order $2$, is not a translation, and $s r s^{-1} : x \mapsto -(-x + 1) = x - 1$ is $r^{-1}$. Every element is $r^k$ or $r^k s : x \mapsto -x + k$. So $\langle r \rangle \langle s \rangle = D_\infty$ and $\langle r \rangle \cap \langle s \rangle = \lbrace e \rbrace$, which is the definition of $D_\infty = \langle r \rangle \rtimes \langle s \rangle$ ([[grp.products.semidirect-decomposition]]); the product rule and the isomorphism with $\mathbb{Z} \rtimes_{-1} C_2$ follow as in Steps 2 and 3. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The relation $s r s^{-1} = r^{-1}$ found in the first step is the conjugation action that the later steps feed to the recognition theorem.
+steps:
+- id: s1
+  title: The two generators
+  output: $r$ has order $n$, $s$ has order $2$, $s \notin \langle r \rangle$, $s r s^{-1} = r^{-1}$, and $\langle r \rangle$ is normal of index $2$ in $D_n$.
+- id: s2
+  title: The decomposition
+  output: $D_n = \langle r \rangle \rtimes \langle s \rangle$; every element is $r^i s^j$ for one pair $(i, j)$, and $(r^i s^j)(r^k s^l) = r^{i + (-1)^j k} s^{j + l}$.
+  after:
+  - s1
+- id: s3
+  title: The isomorphism
+  output: $(i, j) \mapsto r^i s^j$ is an isomorphism $C_n \rtimes_{-1} C_2 \to D_n$.
+  after:
+  - s2
+- id: s4
+  title: The orders
+  output: $r^i$ has order $n / \gcd(i, n)$ and each $r^i s$ has order $2$.
+  after:
+  - s1
+  - s2
+- id: s5
+  title: The two smallest cases
+  output: For $n = 1$ and $n = 2$, $C_n \rtimes_{-1} C_2 = C_n \times C_2$, which is the group $D_n$ of the convention.
+- id: s6
+  title: The infinite case
+  output: $D_\infty = \langle r \rangle \rtimes \langle s \rangle \cong \mathbb{Z} \rtimes_{-1} C_2$, with $\langle r \rangle$ infinite cyclic and normal of index $2$.
+hypotheses:
+- hypothesis: $n \ge 3$
+  used_in:
+  - s1
+  - s2
+  note: s1 uses it for $-1 \ne 1$ in $\mathbb{Z}/n$, so that $s$ is not the identity, and for $D_n$ to be the group of symmetries of a polygon, of order $2n$; s2 uses the order $2n$ again in the finite criterion. The steps s5 and s6 are about other groups and do not use it.
+- hypothesis: On the labels in $\mathbb{Z}/n$, $r$ is $x \mapsto x + 1$ and $s$ is $x \mapsto -x$
+  used_in:
+  - s1
+  note: Every later step for $n \ge 3$ works from the relations that s1 derives from these two formulas.
+- hypothesis: $D_1$ and $D_2$ are by convention the cyclic group of order $2$ and the Klein four-group
+  used_in:
+  - s5
+- hypothesis: $D_\infty$ is the group of the maps $x \mapsto \pm x + k$ of $\mathbb{Z}$, with $r$ the map $x \mapsto x + 1$ and $s$ the map $x \mapsto -x$
+  used_in:
+  - s6
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: A normal subgroup and a subgroup meeting it trivially, with orders multiplying to the order of the group, are found inside $D_n$, and the recognition theorem does the rest.
+  span:
+  - s1
+  - s3
+- atom: tech.show-normal-as-a-kernel
+  citation: For the infinite dihedral group the translations are normal as the kernel of the map to the sign $\varepsilon$.
+  span:
+  - s6
 source:
   path: lessons/groups/products/10-semidirect-families.md
   first: 336
@@ -63,6 +125,7 @@ proves: grp.products.dihedral-as-semidirect
 scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
+- grp.products.dihedral-as-semidirect
 - grp.foundations.order-of-power
 - grp.products.internal-semidirect-product
 - grp.products.semidirect-decomposition
@@ -106,3 +169,16 @@ requires:
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Recognise the infinite cyclic translations as the normal kernel of the sign map.
+lean:
+  path: lean/Arche/Lessons/Products/DihedralRecognition.lean
+  declaration: Arche.Lessons.Products.DihedralRecognition.recognition
+  scope: >-
+    For any group G with elements r and s, assumes what the proof cites, namely a faithful action on
+    Z/n in which r is x+1 and s is -x, with n at least 3 and order 2n. In the infinite case it
+    assumes the same on Z and that every element is x+k or -x+k, which is the definition. That the
+    polygon group satisfies these assumptions is not proved here. From them proves steps 1 to 4 and
+    6, namely the generator relations, index two, normality, complement, signed product rule,
+    isomorphism and finite element orders. Unique normal forms are the bijectivity of that
+    isomorphism. In step 6 the sign is read from the normal form instead of the coefficient of x.
+    Step 5 shows that the twisted product is the direct product for n = 1 and 2; that these are D_1
+    and D_2 is the convention.

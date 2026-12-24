@@ -1,0 +1,19 @@
+id: top.surfaces.van-kampen
+kind: statement
+cluster: top-surfaces
+status: draft
+title: The group of a union
+gist: Loops in a union of two open parts are products of loops in the parts, and the only relations come from the
+  parts and their intersection.
+body: |-
+  (Seifert and van Kampen) Let $X=U\cup V$ with open sets $U,V$ such that $U$, $V$ and $U\cap V$ are path connected, and let $x\in U\cap V$. Let $G$ be a group and let $f:\pi_1(U,x)\to G$ and $g:\pi_1(V,x)\to G$ be homomorphisms that agree on the classes of all loops in $U\cap V$. Then there is exactly one homomorphism $h:\pi_1(X,x)\to G$ with $h=f$ on loops in $U$ and $h=g$ on loops in $V$.
+
+  In particular, let $Y$ be a path connected space and let $X$ arise from $Y$ by gluing the border of a disc to $Y$ along a loop $w$. Then $\pi_1(X)\cong\pi_1(Y)/N$, where $N$ is the smallest normal subgroup that contains the class of $w$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.homotopy-lifting
+  capability: read
+  reason: Know homotopies of paths and the fundamental group.

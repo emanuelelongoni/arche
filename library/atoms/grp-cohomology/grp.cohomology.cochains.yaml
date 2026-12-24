@@ -1,0 +1,27 @@
+id: grp.cohomology.cochains
+kind: definition
+cluster: grp-cohomology
+status: draft
+title: Cohomology in all degrees
+gist: Functions of several group elements with values in a module form a chain of groups, and its cohomology extends
+  the fixed points and the first two cohomology groups.
+body: |-
+  Let $G$ be a group and $A$ a $G$-module, written additively. For $n\ge0$ let $C^n(G,A)$ be the group of all functions $f:G^n\to A$, with $C^0(G,A)=A$. Let
+  $$(df)(g_1,\ldots,g_{n+1})=g_1f(g_2,\ldots,g_{n+1})+\sum_{i=1}^n(-1)^if(\ldots,g_ig_{i+1},\ldots)+(-1)^{n+1}f(g_1,\ldots,g_n).$$
+  The elements of the kernel of $d$ are called *cocycles*, those of the image *coboundaries*. By [[grp.cohomology.complex]] $dd=0$. The quotient
+  $$H^n(G,A)=\frac{\ker\bigl(d:C^n\to C^{n+1}\bigr)}{d\,C^{n-1}},\qquad C^{-1}=0,$$
+  is the *cohomology* of $G$ in degree $n$ with values in $A$. For $a\in A$ we have $(da)(g)=ga-a$, so $H^0(G,A)=A^G$ is the group of fixed points. A cocycle of degree $1$ satisfies $f(gh)=f(g)+gf(h)$.
+
+  A homomorphism $A\to B$ of modules and a homomorphism $H\to G$ of groups induce homomorphisms $H^n(G,A)\to H^n(G,B)$ and $H^n(G,A)\to H^n(H,A)$. For a subgroup $H$ the second one is called the *restriction*.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: Know modules of a group and cocycles of degree two.
+relations:
+- relation: generalises
+  target: grp.extensions.normalised-cochains-compute-second-cohomology
+  reason: This is the case of degree two.

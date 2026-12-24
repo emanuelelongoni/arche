@@ -2,22 +2,35 @@ id: tech.turn-coset-equality-into-membership
 kind: technique
 cluster: techniques
 status: draft
-body: Rewrite aH = bH as 'a^{-1}b lies in H' (and Ha = Hb as 'ab^{-1} lies in H'), so that a statement
-  about cosets becomes a statement about elements of H.
+body: |-
+  *When to use it*
+
+  How can we compare two entire cosets without listing their elements? A test on the two representatives suffices, even for infinite subgroups.
+
+  *The method*
+
+  Let $H\le G$ and $a,b\in G$. For left cosets, bring $aH$ to $H$ by multiplying on the left by $a^{-1}$. For right cosets, bring $Hb$ to $H$ by multiplying on the right by $b^{-1}$. By [[grp.cosets.coset-equality]],
+  $$aH=bH\iff a^{-1}b\in H,\qquad Ha=Hb\iff ab^{-1}\in H.$$
+  The substitutions work backwards. If $a^{-1}b=u\in H$, then $b=au$ and $bH=aH$. If $ab^{-1}=v\in H$, then $a=vb$ and $Ha=Hb$.
+
+  *An application*
+
+  In [[grp.cosets.index-of-intersection.proof-inject-cosets]], take $h,h'\in H$ with $hK=h'K$. Then $h^{-1}h'\in K$ and it already lies in $H$. Reversing the substitution gives $h(H\cap K)=h'(H\cap K)$. This proves injectivity. For [[tech.check-well-definedness]] the implication must run the other way.
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.turn-coset-equality-into-membership
   name: Turn an equality of cosets into a membership
-  move: Rewrite aH = bH as 'a^{-1}b lies in H' (and Ha = Hb as 'ab^{-1} lies in H'), so that a statement
-    about cosets becomes a statement about elements of H.
+  move: Rewrite aH = bH as 'a^{-1}b lies in H' (and Ha = Hb as 'ab^{-1} lies in H'), so that a statement about
+    cosets becomes a statement about elements of H.
   cue: An equation between cosets, or a map whose inputs are cosets.
   instances:
-  - grp.cosets.coset
-  - grp.cosets.quotient-group
-  - grp.cosets.normal-subgroup
-  - grp.cosets.index
   - grp.actions.coset-action
+  - grp.cosets.coset
+  - grp.cosets.index
+  - grp.cosets.normal-subgroup
+  - grp.cosets.quotient-group
+  - grp.cosets.index-of-intersection.proof-inject-cosets
   near:
   - tech.check-well-definedness
   - tech.work-in-a-quotient
@@ -25,7 +38,10 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: read
   reason: Supplies the representative membership tests with the correct order for left and right cosets.
-references: []
+references:
+- grp.cosets.coset-equality
+- grp.cosets.index-of-intersection.proof-inject-cosets
+- tech.check-well-definedness
 relations:
 - relation: catalogue-instance
   target: grp.actions.coset-action
@@ -48,3 +64,19 @@ relations:
 - relation: confusable-with
   target: tech.work-in-a-quotient
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.cosets.index-of-intersection.proof-inject-cosets
+  reason: The same quotient tests both equalities.
+title: Turn an equality of cosets into a membership
+gist: A quotient of representatives tests equality of cosets.
+grain: move
+parts:
+- id: cue
+  title: When to use it
+  reason: Comparing sets motivates a test on representatives.
+- id: method
+  title: The method
+  reason: The side of multiplication determines which difference to test.
+- id: use
+  title: An application
+  reason: Injectivity needs the test in the direction opposite to well-definedness.

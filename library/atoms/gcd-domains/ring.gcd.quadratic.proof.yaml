@@ -1,0 +1,69 @@
+id: ring.gcd.quadratic.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Short vectors in the norm calculation
+gist: A factor of $4$ with smaller norm has norm $1$ or $4$, and each possible factor fixes its partner.
+body: |-
+  *The idea*
+
+  The norm records a product as a product of nonnegative integers. For a factorization of $4$, one norm is at most $4$, so each coordinate of that factor is severely restricted. This also decides irreducibility, because a nontrivial factorization of an element of norm $4$ would require a factor of norm $2$.
+
+  *The argument*
+
+  *Step 1.* For $t=\sqrt{-3}$, $\alpha=1+t$, $\beta=1-t$, we have $\alpha^2=-2\beta$, $\alpha\beta=4$, and the units of $\mathbb Z[t]$ are $\pm1$. Expanding gives $1+2t+t^2=-2+2t$ and $1-t^2=4$. Every element is $a+bt$ for integers $a,b$. Conjugation replaces $t$ by $-t$ and preserves multiplication, so
+  $$N(a+bt)=(a+bt)(a-bt)=a^2+3b^2$$
+  is multiplicative. It vanishes only at zero, so a product of nonzero elements cannot vanish. The norm of a unit and that of its inverse are nonnegative integers whose product is $1$. Thus each norm equals $1$, forcing $b=0$ and $a=\pm1$, both units.
+
+  *Step 2.* The elements $2,\alpha,\beta$ are irreducible and pairwise nonassociate. Each has norm $4$ and is a nonzero nonunit. Since norm $1$ forces a unit, two nonunit factors would have integer norms greater than $1$ whose product is $4$. Both norms would therefore be $2$. But $a^2+3b^2=2$ forces $b=0$ and then $a^2=2$, impossible in the integers. Thus a divisor of each element is either a unit or the element up to sign. None of the three agree up to sign, so no two divide one another.
+
+  *Step 3.* The divisors of $4$ are precisely $\pm1,\pm2,\pm4,\pm\alpha,\pm\beta$. For $zw=4$ the norms multiply to $16$. Interchanging factors if necessary, take $N(z)\le4$. It divides $16$, so the only possibilities are $1,2,4$, and $2$ was excluded. Norm $1$ gives $z=\pm1$ with partner $\pm4$. For norm $4$ we solve
+  $$a^2+3b^2=4.$$
+  If $b=0$ then $a=\pm2$. If $|b|=1$ then $a=\pm1$. Larger $|b|$ are impossible. Thus up to sign the possibilities are $2,\alpha,\beta$, with respective partners $2,\beta,\alpha$. Each listed divisor is nonzero and the norm excludes zero products of nonzero elements. Thus cancellation by [[ring.divisors.left]] makes each partner unique. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Recognise irreducibility once a factor of norm one is forced.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Rule out mutual divisibility using the lists of divisors.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Recover a unique complementary divisor of four once the smaller factor is fixed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compute products and units
+  output: For $t=\sqrt{-3}$, $\alpha=1+t$, $\beta=1-t$, we have $\alpha^2=-2\beta$, $\alpha\beta=4$, and the
+    units of $\mathbb Z[t]$ are $\pm1$.
+- id: s2
+  title: Exclude proper factors
+  output: The elements $2,\alpha,\beta$ are irreducible and pairwise nonassociate.
+  after:
+  - s1
+- id: s3
+  title: List the complementary factors
+  output: The divisors of $4$ are precisely $\pm1,\pm2,\pm4,\pm\alpha,\pm\beta$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The coordinates are integers and the square of the adjoined element is −3.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.quadratic
+  scope: Combines unitQ, irreducibleFour, divisorsOfAtom, distinctClasses, identities and divisorsFour, including
+    all three nonassociations.
+proves: ring.gcd.quadratic

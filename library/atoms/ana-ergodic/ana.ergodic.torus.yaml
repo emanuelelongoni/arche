@@ -1,0 +1,18 @@
+id: ana.ergodic.torus
+kind: statement
+cluster: ana-ergodic
+status: draft
+title: Linear maps of the torus
+gist: A matrix with integer entries and determinant one mixes the torus if it stretches in one direction and shrinks
+  in the other.
+body: Let $M$ be a $2$ by $2$ matrix with integer entries, the determinant $1$ and a trace larger than $2$, for
+  example $\begin{pmatrix}2&1\\1&1\end{pmatrix}$. The map $T(x)=Mx$ on $\mathbb R^2/\mathbb Z^2$ preserves the Lebesgue
+  measure and is mixing. So it is ergodic.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.mixing
+  capability: read
+  reason: Know mixing maps.

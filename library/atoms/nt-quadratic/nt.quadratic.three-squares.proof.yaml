@@ -1,0 +1,54 @@
+id: nt.quadratic.three-squares.proof
+kind: proof
+cluster: nt-quadratic
+status: draft
+title: First rational numbers, then integers
+gist: The local conditions give a rational solution, and a line through it and the nearest integer point leads to
+  a smaller denominator.
+body: |-
+  *The idea*
+
+  A line through a rational point of the sphere $x\cdot x=n$ and an integer point meets the sphere in a second rational point. If the integer point is near, the second one has a smaller denominator.
+
+  *The argument*
+
+  *Step 1.* If $n$ does not have the form $4^a(8b+7)$, it is a sum of three squares of rational numbers. We show that $\langle1,1,1,-n\rangle$ is isotropic over all $\mathbb Q_v$, and then use [[nt.quadratic.hasse-minkowski]] and [[nt.quadratic.representing]]. For $v=\infty$ it is clear. For odd $p$ already $\langle1,1,1\rangle$ is isotropic, since $(-1,-1)_p=1$. For $p=2$ the form $\langle1,1,1\rangle$ has all values $t\not\sim-1$. If $n\sim-1$ in $\mathbb Q_2$, then $-n$ is a square, so $n=4^am$ with $-m\equiv1\pmod8$. This was excluded.
+
+  *Step 2.* (Davenport and Cassels) If the integer $n$ is a sum of three squares of rational numbers, it is one of three squares of integers. Let $t\ge1$ be the least integer with $t^2n=x\cdot x$ for some $x\in\mathbb Z^3$. Choose $y\in\mathbb Z^3$ such that all coordinates of $z=\frac xt-y$ have absolute value at most $\frac12$. Then $z\cdot z\le\frac34$. If $z=0$, then $n=y\cdot y$. Otherwise let
+  $$a=y\cdot y-n,\quad b=2(nt-x\cdot y),\quad t'=at+b,\quad x'=ax+by.$$
+  Then $x'\cdot x'=a^2t^2n+2ab\,x\cdot y+b^2\,y\cdot y=a^2t^2n+ab(2nt-b)+b^2(n+a)=n\,t'^2$, and
+  $$tt'=at^2+bt=t^2\,y\cdot y-2t\,x\cdot y+x\cdot x=(ty-x)\cdot(ty-x)=t^2\,z\cdot z.$$
+  So $0<t'<t$, a contradiction to the choice of $t$.
+
+  *Step 3.* The theorem holds. The first two steps prove one direction, and [[nt.squares.not-three]] the other one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.quadratic.three-squares
+requires:
+- atom: nt.quadratic.local
+  capability: apply
+  reason: Decide the question over the two-adic numbers.
+- atom: nt.squares.not-three
+  capability: apply
+  reason: Exclude the numbers of the special form.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $n$ does not have the form $4^a(8b+7)$, it is a sum of three squares of rational numbers.
+  title: Rational numbers
+- id: s2
+  output: (Davenport and Cassels) If the integer $n$ is a sum of three squares of rational numbers, it is one of
+    three squares of integers.
+  title: Smaller denominators
+- id: s3
+  output: The theorem holds.
+  title: The conclusion
+  after:
+  - s1
+  - s2

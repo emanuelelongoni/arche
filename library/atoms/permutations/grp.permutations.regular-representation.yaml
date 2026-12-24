@@ -3,11 +3,19 @@ kind: definition
 cluster: permutations
 status: draft
 body: |-
-  **Definition (left and right regular representations).** For $g \in G$ define maps $G \to G$ by
+  *The two translations*
+
+  Let $G$ be a group. For $g \in G$ define maps $G \to G$ by
 
   $$\lambda(g)(x) = gx, \qquad \rho(g)(x) = x g^{-1} \qquad (x \in G).$$
 
-  $\lambda(g)$ is *left translation by $g$*, and $\rho(g)$ is *right translation by $g^{-1}$*. Each is a permutation of $G$: $\lambda(g^{-1})$ is inverse to $\lambda(g)$ and $\rho(g^{-1})$ is inverse to $\rho(g)$. The maps $\lambda : G \to \mathrm{Sym}(G)$ and $\rho : G \to \mathrm{Sym}(G)$ are the *left* and *right regular representations* of $G$. The element $g$ can be read off from $\lambda(g)$, because $\lambda(g)(e) = g$.
+  $\lambda(g)$ is *left translation by $g$*, and $\rho(g)$ is *right translation by $g^{-1}$*. Each is a permutation of $G$: $\lambda(g^{-1})$ is inverse to $\lambda(g)$ and $\rho(g^{-1})$ is inverse to $\rho(g)$.
+
+  *The two representations*
+
+  Let $G$ be a group, and for $g, x \in G$ let $\lambda(g)(x) = gx$ and $\rho(g)(x) = xg^{-1}$. The maps $\lambda : G \to \mathrm{Sym}(G)$ and $\rho : G \to \mathrm{Sym}(G)$ are the *left* and *right regular representations* of $G$. The element $g$ can be read off from $\lambda(g)$, because $\lambda(g)(e) = g$.
+
+  *Why the inverse*
 
   The inverse in $\rho$ is needed: without it the map reverses products ([[grp.permutations.false-right-multiplication-is-a-homomorphism]]).
 source:
@@ -16,3 +24,30 @@ source:
   last: 133
 references:
 - grp.permutations.false-right-multiplication-is-a-homomorphism
+title: The left and right regular representations
+gist: A group moves its own elements by multiplication on either side, and each side sends the group into
+  the symmetric group on its own underlying set.
+parts:
+- id: translations
+  title: The two translations
+  reason: Each element is first turned into two permutations of the group, one for each side.
+- id: representations
+  title: The two representations
+  reason: Letting the element vary gives two maps into the symmetric group, and evaluation at the identity
+    undoes the left one.
+- id: inverse
+  title: Why the inverse
+  reason: The two sides are not treated alike, and this says why.
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The translations are permutations of the set G, elements of Sym(G).
+- atom: grp.foundations.translations-are-bijections
+  capability: state
+  reason: Left and right multiplication by a fixed element are bijections, which is why each translation
+    is a permutation.
+relations:
+- relation: contrasts-with
+  target: grp.permutations.false-right-multiplication-is-a-homomorphism
+  reason: Right multiplication without the inverse gives permutations too, but the map from G reverses
+    products.

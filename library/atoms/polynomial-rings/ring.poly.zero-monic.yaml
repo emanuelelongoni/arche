@@ -1,0 +1,16 @@
+id: ring.poly.zero-monic
+kind: refuted-claim
+cluster: polynomial-rings
+status: draft
+title: Can both inputs vanish in the monic definition?
+gist: A monic gcd need not exist if the two inputs can both be zero.
+body: The following claim is false. Every pair of polynomials over a field has a monic greatest common divisor satisfying
+  the two divisibility conditions of [[ring.poly.gcd-convention]], even for the zero pair.
+requires:
+- atom: ring.poly.gcd-convention
+  capability: read
+  reason: Keep the divisibility conditions but ask for monicity without exception.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []

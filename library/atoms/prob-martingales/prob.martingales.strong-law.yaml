@@ -1,0 +1,21 @@
+id: prob.martingales.strong-law
+kind: statement
+cluster: prob-martingales
+status: draft
+title: The strong law for integrable variables
+gist: The mean of many independent repetitions tends to the expectation whenever there is one.
+body: |-
+  (Kolmogorov) Let $X_1,X_2,\ldots$ be independent random variables with the same distribution and $E|X_1|<\infty$. Then almost surely
+  $$\frac{X_1+\cdots+X_n}n\to E(X_1).$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.strong-law
+  capability: read
+  reason: Know the strong law with bounded fourth moments.
+relations:
+- relation: generalises
+  target: ana.measure.strong-law
+  reason: For equal distributions the existence of the mean is enough.

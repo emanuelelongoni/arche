@@ -1,0 +1,17 @@
+id: logic.sets.fodor
+kind: statement
+cluster: logic-sets
+status: draft
+title: Pressing down
+gist: If on a large set of countable ordinals each one chooses a smaller one, then very many make the same choice.
+body: A set $S\subseteq\omega_1$ is *stationary* if it meets every closed unbounded subset of $\omega_1$. Let $S$
+  be stationary, and let $f:S\to\omega_1$ satisfy $f(\alpha)<\alpha$ for all $\alpha\in S$. Then there is $\beta<\omega_1$
+  for which $\{\alpha\in S:f(\alpha)=\beta\}$ is stationary.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.omega-one
+  capability: read
+  reason: Know closed unbounded sets.

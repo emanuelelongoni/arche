@@ -1,0 +1,57 @@
+id: ana.integral.mean-value.proof
+kind: proof
+cluster: ana-integral
+status: draft
+title: The average lies between two values
+gist: The weighted average lies between the least and the largest value, and so it is a value.
+body: |-
+  *The idea*
+
+  Replace $f$ by its least and by its largest value. The integral lies between the results. Dividing by the total weight gives a number between two values of $f$.
+
+  *The argument*
+
+  Let $m$ and $M$ be the least and the largest value of $f$ [[ana.cont.extreme]], and let $w=\int_a^bg\ge0$.
+
+  *Step 1.* We have $mw\le\int_a^bfg\le Mw$. Integrate $mg\le fg\le Mg$.
+
+  *Step 2.* There is $\xi$ as claimed. If $w=0$, the first step shows that the integral is $0$, and every $\xi$ serves. If $w>0$, the number $\frac1w\int_a^bfg$ lies between $m$ and $M$. By [[ana.cont.intermediate]] it is a value $f(\xi)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.mean-value
+requires:
+- atom: ana.cont.extreme
+  capability: apply
+  reason: Find the least and the largest value.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Reach the average as a value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $mw\le\int_a^bfg\le Mw$.
+  title: Enclose the integral
+- id: s2
+  output: There is $\xi$ as claimed.
+  title: Find the point
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $g(x)\ge0$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/RiemannIntegral/Averages.lean
+  declaration: Arche.Lessons.RiemannIntegral.Averages.weighted
+  scope: Integrates the extremal bounds and handles zero total weight separately before applying the intermediate
+    value theorem to the weighted average.

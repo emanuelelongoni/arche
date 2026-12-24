@@ -1,0 +1,36 @@
+id: dev.grp.products.semidirect.conjugation-twist.check-08
+development: dev.grp.products.semidirect.conjugation-twist
+about:
+  atom: grp.products.dihedral-as-semidirect
+capability: apply
+form: table
+question: |-
+  In the dihedral group $D_7$, of order $14$, let $r$ be the rotation and $s$ the reflection of the statement, so that $s r s^{-1} = r^{-1}$ and every element is $r^a s^b$ for exactly one $a \in \lbrace 0, 1, \dots, 6 \rbrace$ and one $b \in \lbrace 0, 1 \rbrace$. Write each product in this form. Give $a$ as one of $0, \dots, 6$ and $b$ as $0$ or $1$.
+table:
+  columns: ['$a$', '$b$']
+  rows:
+  - label: '$(r^3 s)\,r^5$'
+    answers: [5, 1]
+  - label: '$(r^2 s)(r^6 s)$'
+    answers: [3, 0]
+  - label: '$r^6\,(r^4 s)$'
+    answers: [3, 1]
+  - label: '$s\,r$'
+    answers: [6, 1]
+explanation: |-
+  By conclusion 2, $(r^i s^j)(r^k s^l) = r^{\,i + (-1)^j k}\, s^{\,j + l}$, with the exponent of $r$ read modulo $7$ and that of $s$ modulo $2$.
+
+  $(r^3 s)\,r^5$: $i = 3$, $j = 1$, $k = 5$, $l = 0$, so the exponents are $3 - 5 = -2 = 5$ and $1$.
+
+  $(r^2 s)(r^6 s)$: the exponents are $2 - 6 = -4 = 3$ and $1 + 1 = 0$. The product of two reflections is a rotation.
+
+  $r^6\,(r^4 s)$: here $j = 0$ and nothing is twisted. The exponents are $6 + 4 = 10 = 3$ and $1$.
+
+  $s\,r$: the exponents are $0 - 1 = 6$ and $1$. This is $s r = r^{-1} s$, the relation $s r s^{-1} = r^{-1}$ read as a rule for moving $s$ past $r$.
+lean:
+  path: lean/Arche/Developments/ProductsSemidirectConjugationTwist/Check08.lean
+  declaration: Arche.Developments.ProductsSemidirectConjugationTwist.Check08.certificate
+  scope: "In Mathlib's dihedral group of order 14, with r = r 1 and s = sr 0, proves the relations r⁷ = s² = e and s r s⁻¹ = r⁻¹, that every element has the stated form, and that each of the four products has the keyed exponents and no others. The companion theorem rule proves the rule for products on all exponents."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra, strengthened by Opus 5.6"

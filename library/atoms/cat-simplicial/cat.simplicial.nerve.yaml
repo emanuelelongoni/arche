@@ -1,0 +1,23 @@
+id: cat.simplicial.nerve
+kind: statement
+cluster: cat-simplicial
+status: draft
+title: Categories as simplicial sets
+gist: A category is a simplicial set in which every inner horn has exactly one filler, and it is a groupoid exactly
+  if the outer horns have fillers too.
+body: |-
+  The *nerve* $N\mathcal C$ of a small category $\mathcal C$ has as its $n$-simplices the functors $[n]\to\mathcal C$, that is the strings $c_0\to c_1\to\cdots\to c_n$ of arrows.
+
+  (a) The maps $N\mathcal C\to N\mathcal D$ of simplicial sets are exactly the maps given by functors $\mathcal C\to\mathcal D$.
+
+  (b) A simplicial set $X$ is isomorphic to the nerve of a small category if and only if every inner horn in $X$ has exactly one filler.
+
+  (c) $N\mathcal C$ is a Kan complex if and only if all arrows of $\mathcal C$ are isomorphisms.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.simplicial.set
+  capability: read
+  reason: Know horns and fillers.

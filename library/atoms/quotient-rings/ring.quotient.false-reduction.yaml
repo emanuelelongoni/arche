@@ -1,0 +1,21 @@
+id: ring.quotient.false-reduction
+kind: refuted-claim
+cluster: quotient-rings
+status: draft
+title: Reducing every coefficient modulo k
+gist: Reducing every coefficient modulo k gives the polynomial quotient by kx.
+body: For each integer $k\ge1$, the quotient ring $\mathbb Z[x]/(kx)$ is isomorphic to $(\mathbb Z/k\mathbb
+  Z)[x]$.
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 16
+  last: 16
+references: []
+requires:
+- atom: ring.quotient.ring
+  capability: read
+  reason: Read the quotient by an ideal of the polynomial ring.
+- atom: ring.factors.associates
+  capability: read
+  reason: Interpret (kx) as all polynomial multiples of kx.

@@ -1,0 +1,17 @@
+id: ana.measure.open-mapping
+kind: statement
+cluster: ana-measure
+status: draft
+title: The open mapping theorem
+gist: A continuous linear map from one complete space onto another one sends open sets to open sets.
+body: Let $X$ and $Y$ be complete normed spaces and $T:X\to Y$ linear, continuous and surjective. Then there is
+  $C$ such that every $y\in Y$ is $Tx$ for some $x$ with $\|x\|\le C\|y\|$. So $T$ maps open sets to open sets.
+  If $T$ is bijective, the inverse map is continuous.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.baire
+  capability: read
+  reason: Know Baire's theorem.

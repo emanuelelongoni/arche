@@ -1,0 +1,28 @@
+id: dev.grp.products.direct.normal-complement.check-03
+development: dev.grp.products.direct.normal-complement
+about:
+  atom: grp.products.normal-complement-criteria.proof-through-commuting-elements
+  step: s4
+capability: explain
+form: blanks
+question: |-
+  In $S_3$ let $N = A_3$ and $H = \lbrace e, t \rbrace$ with $t = (1\,2)$, and write $c = (1\,2\,3)$, so that $t c t^{-1} = c^{-1}$. Every element is $nh$ for exactly one $n \in N$ and one $h \in H$, and $\rho(nh) = n$. Compute $\rho$ on $t$, on $c$ and on the product $tc$, as Step 4 of the proof does.
+blanks:
+  text: |-
+    Since $t = e \cdot t$, $\rho(t) =$ {{1}}. Since $c = c \cdot e$, $\rho(c) =$ {{2}}. To read off $\rho(tc)$ the product must first be written with the element of $N$ on the left: $tc = (t c t^{-1})\,t$, so $\rho(tc) =$ {{3}}.
+  items:
+  - options: ["$e$", "$c$", "$c^{-1}$", "$t$"]
+    answer: 0
+  - options: ["$e$", "$c$", "$c^{-1}$", "$t$"]
+    answer: 1
+  - options: ["$e$", "$c$", "$c^{-1}$", "$t$"]
+    answer: 2
+explanation: |-
+  The expressions $t = e \cdot t$ and $c = c \cdot e$ give $\rho(t) = e$ and $\rho(c) = c$. For the product, $tc = (t c t^{-1})\,t = c^{-1} t$, with $c^{-1} \in N$ and $t \in H$, so $\rho(tc) = c^{-1}$. But $\rho(t)\,\rho(c) = e \cdot c = c$, and $c \ne c^{-1}$ because $c$ has order $3$. So $\rho$ is not a homomorphism. This is Step 4 read in the other direction: $\rho(hn) = h n h^{-1}$ always, and it equals $\rho(h)\,\rho(n) = n$ only when $h$ and $n$ commute. Here $t$ and $c$ do not, and $H$ is not normal.
+lean:
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check03.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check03.certificate
+  scope: "In S₃ proves coverage, the first-coordinate rule for every factorisation, all three values, distinct options and failure of multiplicativity. Uniqueness of the second factor by cancellation is implicit."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

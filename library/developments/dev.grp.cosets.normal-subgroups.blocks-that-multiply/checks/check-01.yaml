@@ -1,0 +1,33 @@
+id: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-01
+development: dev.grp.cosets.normal-subgroups.blocks-that-multiply
+about:
+  atom: grp.cosets.false-quotient-by-any-subgroup
+capability: apply
+form: blanks
+question: |-
+  In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$, with left cosets $H$, $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ and $(2\,3)H = \lbrace (2\,3), (1\,3\,2) \rbrace$. Permutations are composed from right to left, so $(1\,3)(1\,2) = (1\,2\,3)$. Follow the rule "pick a name of each coset, multiply, take the coset of the product" for the coset $(2\,3)H$ times the coset $(1\,3)H$, with each of the four choices of names. In which coset does each product lie?
+blanks:
+  text: |-
+    The product $(2\,3)(1\,3)$ lies in {{1}}. The product $(2\,3)(1\,2\,3)$ lies in {{2}}. The product $(1\,3\,2)(1\,3)$ lies in {{3}}. The product $(1\,3\,2)(1\,2\,3)$ lies in {{4}}.
+  items:
+  - options: ['$H$', '$(1\,3)H$', '$(2\,3)H$']
+    answer: 1
+  - options: ['$H$', '$(1\,3)H$', '$(2\,3)H$']
+    answer: 1
+  - options: ['$H$', '$(1\,3)H$', '$(2\,3)H$']
+    answer: 0
+  - options: ['$H$', '$(1\,3)H$', '$(2\,3)H$']
+    answer: 0
+explanation: |-
+  The four products are
+  $$(2\,3)(1\,3) = (1\,2\,3), \qquad (2\,3)(1\,2\,3) = (1\,3), \qquad (1\,3\,2)(1\,3) = (1\,2), \qquad (1\,3\,2)(1\,2\,3) = e .$$
+  The first two lie in $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ and the last two in $H = \lbrace e, (1\,2) \rbrace$. So the rule gives two different answers for this pair of cosets, as it did for $(1\,3)H$ times itself.
+
+  Here too the answer depends on the name chosen for the first coset and not on the name chosen for the second: both products that begin with $(2\,3)$ lie in $(1\,3)H$, and both that begin with $(1\,3\,2)$ lie in $H$.
+lean:
+  path: lean/Arche/Developments/CosetsNormalSubgroupsBlocksThatMultiply/Check01.lean
+  declaration: Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check01.certificate
+  scope: "In S₃ on Fin 3, checks closure of H, both input coset memberships, all four products and membership and nonmembership for each of the three output choices."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

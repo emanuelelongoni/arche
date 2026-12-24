@@ -1,0 +1,19 @@
+id: ana.approx.euler-method
+kind: statement
+cluster: ana-approximation
+status: draft
+title: Euler's method
+gist: If one replaces a solution curve by short straight pieces, the error is at most proportional to the length
+  of the steps.
+body: |-
+  Let $f:[a,b]\times\mathbb R^d\to\mathbb R^d$ satisfy $|f(t,x)-f(t,y)|\le L|x-y|$ with $L>0$. Let $y:[a,b]\to\mathbb R^d$ have a continuous second derivative with $|y''|\le M$, and let $y'(t)=f(t,y(t))$. Let $h=\frac{b-a}N$, $t_k=a+kh$, $z_0=y(a)$ and
+  $$z_{k+1}=z_k+h\,f(t_k,z_k)\qquad(0\le k<N).$$
+  Then $\displaystyle|y(t_k)-z_k|\le\frac{hM}{2L}\bigl(e^{L(t_k-a)}-1\bigr)$ for all $k$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.picard
+  capability: read
+  reason: Know differential equations with a unique solution.

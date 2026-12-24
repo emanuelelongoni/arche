@@ -1,0 +1,42 @@
+id: fld.frobenius.unit.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Use the unit criterion in one direction
+gist: A natural number coprime to a positive modulus represents a unit.
+body: |-
+  *The idea*
+
+  A unit is a class with a multiplicative inverse. The group of invertible residues has already been described by a gcd test, so only its sufficient direction is needed.
+
+  *The argument*
+
+  *Step 1.* The residue of $a$ is invertible modulo $n$. Since $n\ge1$, [[grp.foundations.units-mod-n-form-a-group]] applies to the integer representative $a$. Its test gives
+  $$\gcd(a,n)=1\ \Longrightarrow\ [a][b]=[1]\quad\text{for some }[b].$$
+  The products commute, so this is a two-sided inverse. For $n=1$ the only class is itself the identity. $\blacksquare$
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Use the reverse direction of the invertibility test, including modulus $1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: test
+  title: Apply the gcd test
+  output: The residue of $a$ is invertible modulo $n$.
+hypotheses:
+- hypothesis: The natural number a is coprime to the positive integer n.
+  used_in:
+  - test
+lean:
+  path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
+  declaration: Arche.Rings.MaximalIdeals.sufficient
+  scope: ZMod.isUnit_iff_coprime supplies the implication for every natural modulus.
+proves: fld.frobenius.unit

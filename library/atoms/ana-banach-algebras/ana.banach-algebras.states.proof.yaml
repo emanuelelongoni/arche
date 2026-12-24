@@ -1,0 +1,56 @@
+id: ana.banach-algebras.states.proof
+kind: proof
+cluster: ana-banach-algebras
+status: draft
+title: The algebra becomes a space
+gist: The state defines an inner product on the algebra itself, on which the algebra acts by multiplication.
+body: |-
+  *The idea*
+
+  If $\omega(a)=\langle\pi(a)v,v\rangle$, then $\langle\pi(a)v,\pi(b)v\rangle=\omega(b^*a)$. So the inner product of the vectors $\pi(a)v$ is known in advance.
+
+  *The argument*
+
+  *Step 1.* $\langle a,b\rangle=\omega(b^*a)$ satisfies $\langle b,a\rangle=\overline{\langle a,b\rangle}$ and $\langle a,a\rangle\ge0$. The second claim is the assumption. As $\omega((a+\lambda b)^*(a+\lambda b))$ is real for $\lambda=1$ and $\lambda=i$, the numbers $\omega(a^*b)+\omega(b^*a)$ and $i\omega(a^*b)-i\omega(b^*a)$ are real. This gives the first claim. So the inequality of Cauchy and Schwarz holds, and $N=\{a:\omega(a^*a)=0\}=\{a:\omega(b^*a)=0\text{ for all }b\}$ is a subspace.
+
+  *Step 2.* $\omega(b^*a^*ab)\le\|a\|^2\omega(b^*b)$ for all $a,b\in A$. The element $h=\|a\|^2-a^*a$ satisfies $h=h^*$. By [[ana.banach-algebras.calculus]] the function $\lambda\mapsto\|a\|^2-\lambda$ on $\sigma(a^*a)\subset[-\|a\|^2,\|a\|^2]$ is not negative, so it is the square of a real continuous function. So $h=k^2$ with $k=k^*$. Then $\omega(b^*hb)=\omega((kb)^*kb)\ge0$.
+
+  *Step 3.* The space exists. Let $H$ be the completion of $A/N$ with the inner product of the first step. By the second step $b\mapsto ab$ sends $N$ to $N$ and defines a bounded operator $\pi(a)$ on $H$ with $\|\pi(a)\|\le\|a\|$. We have $\pi(aa')=\pi(a)\pi(a')$, and $\langle\pi(a)b,c\rangle=\omega(c^*ab)=\langle b,\pi(a^*)c\rangle$. Let $v$ be the class of $1$. Then $\pi(a)v$ is the class of $a$, and $\langle\pi(a)v,v\rangle=\omega(a)$.
+
+  *Step 4.* The space is unique as claimed. $U$ must send $\pi(a)v$ to $\pi'(a)v'$. This is well defined and preserves lengths, because $\|\pi(a)v\|^2=\omega(a^*a)=\|\pi'(a)v'\|^2$. It extends to the closure and is surjective, because its image is complete and dense. It commutes with the operators on the vectors $\pi(b)v$, and so on $H$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.banach-algebras.states
+requires:
+- atom: ana.banach-algebras.calculus
+  capability: apply
+  reason: Take a square root of a positive element.
+- atom: top.compact.completion
+  capability: apply
+  reason: Complete a space with an inner product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\langle a,b\rangle=\omega(b^*a)$ satisfies $\langle b,a\rangle=\overline{\langle a,b\rangle}$ and $\langle
+    a,a\rangle\ge0$.
+  title: An inner product
+- id: s2
+  output: $\omega(b^*a^*ab)\le\|a\|^2\omega(b^*b)$ for all $a,b\in A$.
+  title: Bounded operators
+- id: s3
+  output: The space exists.
+  title: The Hilbert space
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The space is unique as claimed.
+  title: Uniqueness
+  after:
+  - s3

@@ -1,0 +1,18 @@
+id: ring.characteristic.domain
+kind: statement
+cluster: ring-identities
+status: draft
+title: Possible characteristics of a domain
+gist: A positive composite characteristic would create two nonzero factors with zero product.
+body: Let $D$ be an integral domain. Its characteristic is either zero or prime.
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: state
+  reason: Require both distinct identities and absence of nonzero factors of zero.
+- atom: ring.characteristic
+  capability: state
+  reason: Read the characteristic as a minimum when positive.

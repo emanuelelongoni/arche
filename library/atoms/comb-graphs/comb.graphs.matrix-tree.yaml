@@ -1,0 +1,22 @@
+id: comb.graphs.matrix-tree
+kind: statement
+cluster: comb-graphs
+status: draft
+title: The matrix-tree theorem
+gist: A determinant made from the edges adds up all spanning trees.
+body: |-
+  Let $R$ be a commutative ring and $n\ge1$. For each pair $\{x,y\}$ of different elements of $\{1,\ldots,n\}$ let $w_{xy}\in R$ be a weight. Let $L$ be the $n\times n$ matrix with
+  $$L_{xx}=\sum_{y\ne x}w_{xy},\qquad L_{xy}=-w_{xy}\quad(x\ne y).$$
+  Let $L^{(i)}$ be the matrix that remains when row $i$ and column $i$ are removed. Then for every $i$
+  $$\det L^{(i)}=\sum_T\prod_{xy\in T}w_{xy},$$
+  where $T$ runs through all trees with the vertices $1,\ldots,n$, and $xy$ through the edges of $T$. The determinant of the matrix of size $0$ is $1$.
+
+  If $w_{xy}$ is $1$ for the edges of a graph $G$ and $0$ for the other pairs, the determinant is the number of spanning trees of $G$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.tree
+  capability: read
+  reason: Know trees and spanning trees.

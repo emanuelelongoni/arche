@@ -1,0 +1,61 @@
+id: top.loops.hairy-ball.proof
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Look at the equator from both poles
+gist: Seen from the two poles the field on the equator turns by two rounds in total, but each hemisphere allows
+  no round.
+body: |-
+  *The idea*
+
+  On each closed hemisphere the tangent planes can be turned continuously to the tangent plane at the pole. So the field on the hemisphere becomes a map to one plane. On the equator the two results can be compared.
+
+  *The argument*
+
+  Suppose $v$ is such a field. Divide by the length, so that $|v(x)|=1$. Let $N=(0,0,1)$, and identify the horizontal plane with $\mathbb C$.
+
+  *Step 1.* For $x$ in the closed upper hemisphere let $R_x$ be the rotation that moves $x$ to $N$ along the shortest arc; then $F_+(x)=R_xv(x)$ is a continuous map from the hemisphere to $S^1\subseteq\mathbb C$, and its restriction to the equator has the degree $0$. The rotation depends continuously on $x\ne-N$. It sends vectors that are orthogonal to $x$ to horizontal ones. The hemisphere is homeomorphic to the disc. Use part (b) of [[top.loops.degree-homotopy]]. In the same way the rotations that move $x$ to $-N$ give a map $F_-$ from the lower hemisphere, also with the degree $0$ on the equator.
+
+  *Step 2.* For $z\in S^1$, regarded as a point of the equator, write $v(z)=a(z)\,iz+b(z)N$ with real $a(z)$ and $b(z)$, and let $w=ia-b$; then $F_+(z)=z\,w(z)$ and $F_-(z)=-z\,\overline{w(z)}$. Both rotations leave the horizontal vector $iz$ fixed, because it is orthogonal to $z$ and $N$. The first one sends $z$ to $N$ and $N$ to $-z$. So $F_+(z)=a\,iz-bz$. The second one sends $z$ to $-N$ and $N$ to $z$. So $F_-(z)=a\,iz+bz$, and $ia+b=-\overline w$.
+
+  *Step 3.* This is a contradiction. By [[top.loops.degree]] we have $\deg F_+=1+\deg w$ and $\deg F_-=1-\deg w$, since the constant factor $-1$ does not change the degree. The sum is $2$. But both degrees are $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.hairy-ball
+requires:
+- atom: top.loops.degree-homotopy
+  capability: apply
+  reason: Use that a map that extends to a disc has degree zero.
+- atom: top.loops.degree
+  capability: apply
+  reason: Add degrees and compute the degree of a conjugate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x$ in the closed upper hemisphere let $R_x$ be the rotation that moves $x$ to $N$ along the shortest
+    arc; then $F_+(x)=R_xv(x)$ is a continuous map from the hemisphere to $S^1\subseteq\mathbb C$, and its restriction
+    to the equator has the degree $0$.
+  title: Carry the vectors to the poles
+- id: s2
+  output: For $z\in S^1$, regarded as a point of the equator, write $v(z)=a(z)\,iz+b(z)N$ with real $a(z)$ and $b(z)$,
+    and let $w=ia-b$; then $F_+(z)=z\,w(z)$ and $F_-(z)=-z\,\overline{w(z)}$.
+  title: Compare on the equator
+- id: s3
+  output: This is a contradiction.
+  title: Add the degrees
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Loops/HairyBall.lean
+  declaration: Arche.Lessons.Loops.HairyBall.hairy
+  scope: For a continuous nowhere-zero tangent field on the unit sphere in ℂ × ℝ, the horizontal rotation formulas
+    preserve length, so normalisation is performed after rotation. Dividing the upper boundary map by z gives w,
+    and tangency yields the negative conjugate on the lower side after division by z, forcing the two zero degrees
+    to sum to two.

@@ -1,0 +1,47 @@
+id: logic.types.saturated.proof
+kind: proof
+cluster: logic-types
+status: draft
+title: Back and forth with types
+gist: A partial map that preserves types can always be extended by one more element, on both sides in turn.
+body: |-
+  *The idea*
+
+  This is Cantor's method for dense orders. Saturation provides the next image.
+
+  *The argument*
+
+  *Step 1.* Let $a\in M^n$, $b\in N^n$ with $\operatorname{tp}(a)=\operatorname{tp}(b)$, and let $N$ be $\omega$-saturated. For each $a'\in M$ there is $b'\in N$ with $\operatorname{tp}(a,a')=\operatorname{tp}(b,b')$. Let $q$ be the set of the formulas $\varphi(b,y)$ for which $M\models\varphi(a,a')$. For finitely many of them the conjunction $\varphi$ satisfies $M\models\exists y\,\varphi(a,y)$. So $N\models\exists y\,\varphi(b,y)$. So $q$ is a complete type over $b$. Take $b'$ that realises it.
+
+  *Step 2.* Part (a) holds. Enumerate $M$ and $N$. Extend the pair $(a,b)$ alternately by the next element of $M$ and by the next element of $N$, using the first step in both directions. The union of these finite maps is a bijection. It preserves all formulas, in particular relations and functions.
+
+  *Step 3.* Part (b) holds. If $M$ is a countable $\omega$-saturated model, every $p\in S_n(T)$ is realised in $M$: realise it by $b$ in a model of $T$, and choose with the first step (with $n=0$ at the beginning) $a_1,a_2,\ldots$ in $M$ one after the other. As $M^n$ is countable, $S_n(T)$ is. Conversely let all $S_n(T)$ be countable. For a finite set $A$ with $m$ elements in a model a complete $1$-type over $A$ is determined by a type in $S_{m+1}(T)$. So over each finite set there are only countably many. Let $M_0$ be a countable model. There are countably many finite subsets of $M_0$, so by (c) of [[logic.types.type]] and [[logic.models.lowenheim-skolem]] there is a countable elementary extension $M_1$ of $M_0$ that realises all $1$-types over finite subsets of $M_0$. Continue to $M_2,M_3,\ldots$ The union $M$ is an elementary extension of all $M_k$: this follows by induction on formulas, since a witness for an existential formula with values in $M_k$ can be found in $M_k$. Every finite subset of $M$ lies in some $M_k$, and types over it are realised in $M_{k+1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.types.saturated
+requires:
+- atom: logic.types.type
+  capability: apply
+  reason: Realise types in larger structures.
+- atom: logic.models.lowenheim-skolem
+  capability: apply
+  reason: Pass to countable elementary substructures.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $a\in M^n$, $b\in N^n$ with $\operatorname{tp}(a)=\operatorname{tp}(b)$, and let $N$ be $\omega$-saturated.
+  title: One more element
+- id: s2
+  output: Part (a) holds.
+  title: The isomorphism
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Existence

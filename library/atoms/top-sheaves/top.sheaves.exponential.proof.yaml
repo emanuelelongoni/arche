@@ -1,0 +1,45 @@
+id: top.sheaves.exponential.proof
+kind: proof
+cluster: top-sheaves
+status: draft
+title: A logarithm on discs, a period on the circle
+gist: On a disc the quotient h'/h has a primitive, and on the punctured plane its integral around zero decides.
+body: |-
+  *The idea*
+
+  If $h=e^f$, then $f'=\frac{h'}h$. So one needs a primitive of $\frac{h'}h$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A holomorphic function $f$ with $e^f=1$ on a disc has values in $2\pi i\mathbb Z$, so it is constant. This gives the kernel. By [[ana.conformal.star]] a holomorphic function without zeros on a disc is $e^f$ with a holomorphic $f$. So the second map is surjective on stalks.
+
+  *Step 2.* For $h\in\mathcal O^*(\mathbb C\setminus0)$ the number $n(h)=\frac1{2\pi i}\int_\gamma\frac{h'}h\,dz$ over the unit circle $\gamma$ is an integer, and $n(hk)=n(h)+n(k)$. Let $\gamma(t)=e^{it}$ and $\ell(t)=\int_0^t\frac{h'(\gamma(s))}{h(\gamma(s))}\gamma'(s)\,ds$. The derivative of $h(\gamma(t))e^{-\ell(t)}$ is $0$. So $e^{\ell(2\pi)}=\frac{h(\gamma(2\pi))}{h(\gamma(0))}=1$, and $\ell(2\pi)\in2\pi i\mathbb Z$. The second claim follows from $\frac{(hk)'}{hk}=\frac{h'}h+\frac{k'}k$.
+
+  *Step 3.* Part (b) holds. We have $n(z)=1$ and $n(e^f)=\frac1{2\pi i}\int_\gamma f'\,dz=0$. So $n$ in $h=z^ne^f$ is unique, and $z$ is not an exponential. Let $h$ be given, $n=n(h)$ and $k=hz^{-n}$. Then $\int_\gamma\frac{k'}k\,dz=0$. The plane without the ray of the numbers $\le0$ contains with each $z$ the segment from $1$ to $z$, and the plane without the ray of the numbers $\ge0$ the segment from $-1$ to $z$. So by [[ana.conformal.star]] $\frac{k'}k$ has primitives $f_1$ and $f_2$ on these two sets, and we may choose them equal in the upper half plane. In the lower half plane $f_1-f_2$ is a constant $c$. The integral over the upper half of $\gamma$ is $f_2(-1)-f_1(1)$, and over the lower half it is $f_1(1)-f_2(-1)-c$. The sum is $0$, so $c=0$. So $f_1$ and $f_2$ define together a primitive $f$ of $\frac{k'}k$ on $\mathbb C\setminus0$. Then $ke^{-f}$ is constant and different from $0$. Add a constant to $f$ to get $k=e^f$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: top.sheaves.exponential
+requires:
+- atom: ana.conformal.star
+  capability: apply
+  reason: Find logarithms on discs and on the plane without a ray.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Exactness
+- id: s2
+  output: For $h\in\mathcal O^*(\mathbb C\setminus0)$ the number $n(h)=\frac1{2\pi i}\int_\gamma\frac{h'}h\,dz$
+    over the unit circle $\gamma$ is an integer, and $n(hk)=n(h)+n(k)$.
+  title: The winding number
+- id: s3
+  output: Part (b) holds.
+  title: The quotient
+  after:
+  - s2

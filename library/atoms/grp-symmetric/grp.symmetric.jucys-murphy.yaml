@@ -1,0 +1,23 @@
+id: grp.symmetric.jucys-murphy
+kind: statement
+cluster: grp-symmetric
+status: draft
+title: Jucys–Murphy elements
+gist: Certain sums of transpositions act on the lines of the branching rule by numbers that tell in which diagonal
+  each number stands.
+body: |-
+  Let $K$ have characteristic $0$. For $1\le k\le n$ let $X_k=\sum_{i<k}(i\ k)$ in the group algebra $K[S_n]$, so $X_1=0$. The *content* of the box in row $a$ and column $b$ is $b-a$.
+
+  (a) The sum $z$ of all transpositions of $S_n$ acts on $S^\lambda$ by multiplication by the sum of the contents of all boxes of $\lambda$.
+
+  (b) On the line $L_T$ the element $X_k$ acts by multiplication by the content $c_T(k)$ of the box of $k$ in $T$.
+
+  (c) The elements $X_1,\ldots,X_n$ commute, and different standard tableaux with $n$ boxes, also of different shapes, have different sequences $(c_T(1),\ldots,c_T(n))$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.symmetric.branching
+  capability: read
+  reason: Know the lines that belong to standard tableaux.

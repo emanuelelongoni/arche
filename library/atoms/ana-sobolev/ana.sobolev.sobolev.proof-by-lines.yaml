@@ -1,0 +1,50 @@
+id: ana.sobolev.sobolev.proof-by-lines
+kind: proof
+cluster: ana-sobolev
+status: draft
+title: Integrate along the axes
+gist: Along each axis the value of the function is bounded by an integral that does not depend on this coordinate.
+body: |-
+  *The idea*
+
+  (Gagliardo, Nirenberg) For $f\in\mathcal D(\mathbb R^n)$ the value $f(x)$ is the integral of $\partial_if$ over a half-line parallel to the $i$-th axis. This gives $n$ bounds, and we multiply them.
+
+  *The argument*
+
+  *Step 1.* For $f\in\mathcal D(\mathbb R^n)$ we have $\|f\|_{n/(n-1)}\le\frac12\|\nabla f\|_1$. Let $g_i(\hat x_i)=\frac12\int_{\mathbb R}|\nabla f|\,dx_i$. The two half-lines from $x$ in the direction of the $i$-th axis give $2|f(x)|\le\int_{\mathbb R}|\partial_if|\,dx_i$, so $|f(x)|\le g_i(\hat x_i)$. So $|f|^{\frac n{n-1}}\le\prod_ig_i^{\frac1{n-1}}$. By [[ana.sobolev.loomis-whitney]] its integral is at most $\bigl(\frac12\|\nabla f\|_1\bigr)^{\frac n{n-1}}$. This argument needs only that $f$ is continuously differentiable and $0$ outside of a compact set.
+
+  *Step 2.* For $f\in\mathcal D(\mathbb R^n)$ and $1<p<n$ we have $\|f\|_{p^*}\le\frac s2\|\nabla f\|_p$ with $s=\frac{p(n-1)}{n-p}$. Here $s>1$, so $|f|^s$ is continuously differentiable with $|\nabla|f|^s|=s|f|^{s-1}|\nabla f|$. Let $p'=\frac p{p-1}$. We have $\frac{sn}{n-1}=p^*$ and $(s-1)p'=p^*$. By the first step for $|f|^s$ and Hölder's inequality
+  $$\|f\|_{p^*}^s\le\frac s2\int|f|^{s-1}|\nabla f|\le\frac s2\|\nabla f\|_p\,\|f\|_{p^*}^{s-1}.$$
+
+  *Step 3.* The inequality holds for all $f\in W^{1,p}(\mathbb R^n)$. Take $f_j\in\mathcal D(\mathbb R^n)$ with $f_j\to f$ in $W^{1,p}$. By the inequality for $f_j-f_k$ the sequence converges in $L^{p^*}$. The limit is $f$, since subsequences converge almost everywhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.sobolev.sobolev
+requires:
+- atom: ana.sobolev.loomis-whitney
+  capability: apply
+  reason: Combine the bounds along all axes.
+- atom: ana.sobolev.weak
+  capability: apply
+  reason: Pass from smooth functions to all functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $f\in\mathcal D(\mathbb R^n)$ we have $\|f\|_{n/(n-1)}\le\frac12\|\nabla f\|_1$.
+  title: The case p = 1
+- id: s2
+  output: For $f\in\mathcal D(\mathbb R^n)$ and $1<p<n$ we have $\|f\|_{p^*}\le\frac s2\|\nabla f\|_p$ with $s=\frac{p(n-1)}{n-p}$.
+  title: Other exponents
+  after:
+  - s1
+- id: s3
+  output: The inequality holds for all $f\in W^{1,p}(\mathbb R^n)$.
+  title: All functions
+  after:
+  - s2

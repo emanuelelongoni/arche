@@ -1,0 +1,20 @@
+id: ring.lie.sl2
+kind: statement
+cluster: ring-lie
+status: draft
+title: The irreducible representations of sl₂
+gist: For each dimension there is exactly one irreducible representation, a ladder of eigenvectors.
+body: |-
+  Let $h=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, $e=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $f=\begin{pmatrix}0&0\\1&0\end{pmatrix}$, a basis of $\mathfrak{sl}_2(\mathbb C)$ with $[h,e]=2e$, $[h,f]=-2f$ and $[e,f]=h$. For each integer $m\ge0$ there is a representation $V_m$ with a basis $v_0,\ldots,v_m$ such that
+  $$hv_k=(m-2k)v_k,\qquad fv_k=v_{k+1},\qquad ev_k=k(m-k+1)v_{k-1},$$
+  where $v_{m+1}=0$ and $v_{-1}=0$. It is irreducible: it has no invariant subspaces except $0$ and $V_m$. Every irreducible representation of $\mathfrak{sl}_2(\mathbb C)$ on a space $V\ne0$ of finite dimension is isomorphic to exactly one $V_m$.
+
+  If $v\ne0$ is any vector of a representation of finite dimension with $ev=0$ and $hv=\mu v$, then $\mu$ is an integer $m\ge0$, and $v,fv,\ldots,f^mv$ span an invariant subspace isomorphic to $V_m$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.lie.algebra
+  capability: read
+  reason: Know representations of Lie algebras.

@@ -1,0 +1,46 @@
+id: x.ana.several-complex.figure.solution
+kind: solution
+cluster: ana-several-complex
+status: draft
+title: Integrate over a circle that is always available
+gist: Circles in the first variable near the border lie in the domain for every value of the second, and for small
+  values of the second the integral gives back the function.
+body: |-
+  *The answer*
+
+  For $\frac12<r<1$ let $F(z,w)=\frac1{2\pi i}\int_{|\zeta|=r}\frac{f(\zeta,w)}{\zeta-z}\,d\zeta$ for $|z|<r$, $|w|<1$.
+
+  *The argument*
+
+  *Step 1.* $F$ is holomorphic on $D_r=\{|z|<r,|w|<1\}$. The points $(\zeta,w)$ with $|\zeta|=r$ are in $H$. The integrand is continuous in all variables and holomorphic in $z$ and in $w$, so the integral is continuous and holomorphic in $z$ and in $w$.
+
+  *Step 2.* $F=f$ on $D_r\cap H$. For $|w|<\frac12$ the function $f(\cdot,w)$ is holomorphic on the whole unit disc, so $F(z,w)=f(z,w)$ by Cauchy's formula. The set $D_r\cap H$ is connected, as each of its points can be joined to one with $|w|<\frac12$ by moving $w$ to $0$. Use [[ana.several-complex.cauchy]] (c). So $f$ and $F$ together define a function on $H\cup D_r=D$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.ana.several-complex.figure
+requires:
+- atom: ana.several-complex.cauchy
+  capability: apply
+  reason: Compare two holomorphic functions on an open set.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $F$ is holomorphic on $D_r=\{|z|<r,|w|<1\}$.
+  title: The continuation
+- id: s2
+  output: $F=f$ on $D_r\cap H$.
+  title: Agreement
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/SeveralComplex/Figure.lean
+  declaration: Arche.Lessons.SeveralComplex.Figure.extension
+  scope: The normalized circle integral is jointly continuous and separately holomorphic, agrees on the thin strip
+    and glues to an extension on the bidisc. Agreement uses the identity theorem on each vertical disc, with connectedness
+    of the entire overlap proved separately.

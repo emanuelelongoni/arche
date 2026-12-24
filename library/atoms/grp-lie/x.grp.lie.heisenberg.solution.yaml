@@ -1,0 +1,51 @@
+id: x.grp.lie.heisenberg.solution
+kind: solution
+cluster: grp-lie
+status: draft
+title: Compare two solutions of one equation
+gist: Both sides, with a parameter in the exponents, solve the same linear differential equation.
+body: |-
+  *The answer*
+
+  Differentiate $e^{tX}e^{tY}$ with respect to $t$.
+
+  *The argument*
+
+  Let $C=[X,Y]$.
+
+  *Step 1.* We have $e^{tX}Ye^{-tX}=Y+tC$. This is part (a) of [[grp.lie.derivative]], as $(\operatorname{ad}X)^2Y=[X,C]=0$.
+
+  *Step 2.* The first formula holds. Let $F(t)=e^{tX}e^{tY}$. Then $F'(t)=XF(t)+e^{tX}Ye^{tY}=(X+Y+tC)F(t)$ by the first step. As $C$ commutes with $X+Y$, the function $G(t)=e^{t(X+Y)}e^{\frac{t^2}2C}$ satisfies the same equation, and $F(0)=G(0)=1$. Then $(G^{-1}F)'=-G^{-1}G'G^{-1}F+G^{-1}F'=0$, so $F=G$. Put $t=1$.
+
+  *Step 3.* The second formula holds. By the first formula $e^Ye^X=e^{X+Y-\frac12C}$, and $C$ commutes with the exponent. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.grp.lie.heisenberg
+requires:
+- atom: grp.lie.derivative
+  capability: apply
+  reason: Compute a conjugate of a matrix.
+- atom: ana.ode.exponential
+  capability: apply
+  reason: Use uniqueness for linear equations.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $e^{tX}Ye^{-tX}=Y+tC$.
+  title: A conjugate
+- id: s2
+  output: The first formula holds.
+  title: The equation
+  after:
+  - s1
+- id: s3
+  output: The second formula holds.
+  title: The second formula
+  after:
+  - s2

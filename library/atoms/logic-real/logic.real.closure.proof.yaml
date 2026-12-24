@@ -1,0 +1,60 @@
+id: logic.real.closure.proof
+kind: proof
+cluster: logic-real
+status: draft
+title: Number the roots
+gist: Roots of the same polynomial are identified by their place in the order, and Sturm's theorem shows that their
+  number is the same.
+body: |-
+  *The idea*
+
+  An isomorphism that preserves the order must send the $k$-th root of a polynomial over $K$ to its $k$-th root.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\Omega$ be an algebraic closure of $K$. By Zorn's lemma there is a largest pair of a field $R$ with $K\subseteq R\subseteq\Omega$ and an order of $R$ that extends the one of $K$. The order does not extend to a larger algebraic extension. So $R$ is real closed by (d) of [[logic.real.closed]].
+
+  *Step 2.* A polynomial $f\ne0$ over $K$ has the same number of roots in $R$ and in $R'$. By [[logic.real.sturm]] this number is $Q(f,1)$. It is computed from $f$ by divisions in $K$ and from signs of elements of $K$.
+
+  *Step 3.* For finitely many elements $x_1<\cdots<x_n$ of $R$ there is a homomorphism $\psi:K(x_1,\ldots,x_n)\to R'$ over $K$ with $\psi(x_1)<\cdots<\psi(x_n)$. Let $L\subseteq R$ be generated over $K$ by the $x_j$ and by square roots of the $x_{j+1}-x_j$ in $R$. As the characteristic is $0$, $L=K(\gamma)$ for some $\gamma$. The minimal polynomial of $\gamma$ over $K$ has a root in $R$, so it has a root in $R'$ by the second step. This gives a homomorphism $\psi:L\to R'$ over $K$. The $\psi(x_{j+1})-\psi(x_j)$ are nonzero squares, so they are positive.
+
+  *Step 4.* Part (b) holds. For $x\in R$ let $f$ be its minimal polynomial over $K$. If $x$ is the $k$-th root of $f$ in $R$, let $\Phi(x)$ be the $k$-th root of $f$ in $R'$. For $x,y\in R$ apply the third step to all roots in $R$ of the minimal polynomials of $x$, $y$, $x+y$ and $xy$. The map $\psi$ sends the roots of each of these polynomials in $R$ to its roots in $R'$ and keeps their order, and the numbers of roots agree. So $\psi$ agrees with $\Phi$ on these roots. So $\Phi(x+y)=\Phi(x)+\Phi(y)$, $\Phi(xy)=\Phi(x)\Phi(y)$, and $x<y$ implies $\Phi(x)<\Phi(y)$. Exchanging $R$ and $R'$ gives the inverse map. Any isomorphism over $K$ sends squares to squares. So it preserves the order, sends the $k$-th root of each polynomial to the $k$-th root, and is $\Phi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.closure
+requires:
+- atom: logic.real.odd-degree
+  capability: apply
+  reason: Show that a largest ordered field is real closed.
+- atom: logic.real.sturm
+  capability: apply
+  reason: Compare the numbers of roots.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a largest ordered algebraic extension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Existence
+- id: s2
+  output: A polynomial $f\ne0$ over $K$ has the same number of roots in $R$ and in $R'$.
+  title: Equal numbers of roots
+- id: s3
+  output: For finitely many elements $x_1<\cdots<x_n$ of $R$ there is a homomorphism $\psi:K(x_1,\ldots,x_n)\to
+    R'$ over $K$ with $\psi(x_1)<\cdots<\psi(x_n)$.
+  title: Finite parts
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The isomorphism
+  after:
+  - s2
+  - s3

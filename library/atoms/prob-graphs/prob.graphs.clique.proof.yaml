@@ -1,0 +1,60 @@
+id: prob.graphs.clique.proof
+kind: proof
+cluster: prob-graphs
+status: draft
+title: The expectation falls by nearly a factor n in each step
+gist: The expected number jumps from large to very small in two steps, and pairs of complete sets with a large common
+  part are rare.
+body: |-
+  *The idea*
+
+  We have $\frac{f(k+1)}{f(k)}=\frac{n-k}{k+1}2^{-k}$, and this is about $\frac1n$ for $k\approx2\log_2n$.
+
+  *The argument*
+
+  Let $L=\log_2n$, and let $o(1)$ be numbers that tend to $0$ for $n\to\infty$.
+
+  *Step 1.* We have $k(n)=(2+o(1))L$ and $f(k(n)+2)\to0$. From $\bigl(\frac nk\bigr)^k\le\binom nk\le n^k$ one gets $\log_2f(k)=k\bigl(L-\frac k2+O(\log_2L)\bigr)$ for $1\le k\le3L$. So for each $\varepsilon>0$ and large $n$ this is larger than $L$ at $k=\lfloor(2-\varepsilon)L\rfloor$, and it is smaller than $-L$ for $(2+\varepsilon)L\le k\le3L$. For larger $k$ the quotient $\frac{f(k+1)}{f(k)}$ is less than $1$. So $k(n)$ is as claimed. For $k=k(n)+1$ the quotient is at most $n^{-1+o(1)}$, and $f(k(n)+1)<\ln n$. So $f(k(n)+2)\to0$.
+
+  *Step 2.* Let $k=k(n)$, and let $X$ be the number of the sets of $k$ vertices that are all joined. Then $\frac{\operatorname{Var}(X)}{E(X)^2}\le\sum_{i=2}^kg(i)$ with $g(i)=\binom ki\binom{n-k}{k-i}\binom nk^{-1}2^{\binom i2}$, and the sum over $2\le i\le\frac32L$ tends to $0$. Two sets with $i\le1$ common vertices give independent events. For $i$ common vertices the probability that both are complete is $2^{-2\binom k2+\binom i2}$. This gives the bound. A random set of $k$ vertices contains $i$ given vertices with a probability at most $\bigl(\frac kn\bigr)^i$. So $g(i)\le\binom ki\bigl(\frac kn\bigr)^i2^{\binom i2}\le\bigl(\frac{k^2}n2^{(i-1)/2}\bigr)^i$. For $i\le\frac32L$ the number in brackets is at most $k^2n^{-1/4}\to0$. So the sum is at most a geometric series that tends to $0$.
+
+  *Step 3.* The sum over $\frac32L<i\le k$ tends to $0$. Let $j=k-i$. Then $\binom k2-\binom i2=\frac{j(k+i-1)}2$, so
+  $$g(i)=\frac1{f(k)}\binom kj\binom{n-k}j2^{-j(k+i-1)/2}\le\frac1{f(k)}\bigl(kn\,2^{-(k+i-1)/2}\bigr)^j.$$
+  As $\frac{k+i-1}2\ge\bigl(\frac74+o(1)\bigr)L$, the number in brackets is at most $n^{-3/4+o(1)}\le\frac12$ for large $n$. So the sum is at most $\frac2{f(k)}\le\frac2{\ln n}$.
+
+  *Step 4.* The theorem holds. By [[prob.finite.second-moment]] $P(\omega<k(n))=P(X=0)\to0$. The probability of $\omega\ge k(n)+2$ is at most $f(k(n)+2)\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.graphs.clique
+requires:
+- atom: prob.finite.second-moment
+  capability: apply
+  reason: Show that sets of the smaller size exist.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $k(n)=(2+o(1))L$ and $f(k(n)+2)\to0$.
+  title: The jump
+- id: s2
+  output: Let $k=k(n)$, and let $X$ be the number of the sets of $k$ vertices that are all joined.
+  title: Pairs with a small common part
+  after:
+  - s1
+- id: s3
+  output: The sum over $\frac32L<i\le k$ tends to $0$.
+  title: Pairs with a large common part
+  after:
+  - s1
+- id: s4
+  output: The theorem holds.
+  title: The conclusion
+  after:
+  - s1
+  - s2
+  - s3

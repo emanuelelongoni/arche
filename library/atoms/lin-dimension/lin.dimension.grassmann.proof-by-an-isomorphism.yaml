@@ -1,0 +1,51 @@
+id: lin.dimension.grassmann.proof-by-an-isomorphism
+kind: proof
+cluster: lin-dimension
+status: draft
+title: The same quotient seen twice
+gist: What the sum adds to one subspace is what the other subspace has beyond the intersection.
+body: |-
+  *The idea*
+
+  Modulo $W$, a vector $u+w$ is the same as $u$. So $U+W$ modulo $W$ is $U$ modulo the part of $U$ that disappears, which is $U\cap W$.
+
+  *The argument*
+
+  *Step 1.* The rule $u+(U\cap W)\mapsto u+W$ is an isomorphism $U/(U\cap W)\to(U+W)/W$. Consider the linear map $U\to(U+W)/W$ with $u\mapsto u+W$. It is onto, since $(u+w)+W=u+W$. Its kernel is the set of $u\in U$ that lie in $W$, that is $U\cap W$. So it takes the same value exactly on the classes of $U\cap W$, and it induces a bijective linear map on the quotient.
+
+  *Step 2.* Therefore $\dim U-\dim(U\cap W)=\dim(U+W)-\dim W$. This is [[lin.dimension.quotient]] on both sides, where $U+W$ is finite-dimensional because bases of $U$ and of $W$ together span it. Rearranging gives the formula. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.dimension.grassmann
+requires:
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: Compute the dimensions of two quotients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rule $u+(U\cap W)\mapsto u+W$ is an isomorphism $U/(U\cap W)\to(U+W)/W$.
+  title: An isomorphism of quotients
+- id: s2
+  output: Therefore $\dim U-\dim(U\cap W)=\dim(U+W)-\dim W$.
+  title: Compare dimensions
+  after:
+  - s1
+hypotheses:
+- hypothesis: $U$ and $W$ are subspaces.
+  used_in:
+  - s1
+- hypothesis: $U$ and $W$ are finite-dimensional.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Dimension/Sums.lean
+  declaration: Arche.Lessons.Dimension.Sums.iso
+  scope: The map from U onto the sum modulo W has kernel the intersection inside U. Its induced isomorphism and
+    two quotient dimension counts give Grassmann’s identity with both finiteness conclusions.

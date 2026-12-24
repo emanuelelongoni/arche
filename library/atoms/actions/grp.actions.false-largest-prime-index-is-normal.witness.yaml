@@ -3,9 +3,13 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
+  *The subgroup*
+
   In $D_5$, with $r$ a rotation of order $5$ and $s$ a reflection, let $H = \lbrace e, s \rbrace$. Its index is $5$, the largest prime dividing $10$. From $sr = r^{-1}s$ we get $rsr^{-1} = r^2s \ne s$, so $H$ is not normal. (In $S_3$ the subgroup $\lbrace e, (1\,2) \rbrace$, of index $3$, is a witness too.)
 
-  *Where the argument fails.* In Proof B of [[grp.actions.smallest-prime-index]] the four cosets other than $H$ split into orbits of $H$ of size dividing $2$, and $2$ is now smaller than the index; here they form two orbits of size $2$.
+  *Where the argument fails*
+
+  In [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]], which proves [[grp.actions.smallest-prime-index]], the four cosets other than $H$ split into orbits of $H$ of size dividing $2$, and $2$ is now smaller than the index; here they form two orbits of size $2$.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 400
@@ -13,3 +17,18 @@ source:
 refutes: grp.actions.false-largest-prime-index-is-normal
 references:
 - grp.actions.smallest-prime-index
+- grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+title: A reflection in the dihedral group of order 10
+gist: One reflection of $D_5$ generates a subgroup of index $5$ that a rotation conjugates to another
+  reflection's subgroup.
+parts:
+- id: object
+  title: The subgroup
+- id: failure
+  title: Where the argument fails
+  reason: An orbit of size 2 is allowed, because 2 divides 10 and is below the index 5.
+relations:
+- relation: illuminates
+  target: grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+  reason: Here the cosets other than H form two orbits of H of size 2, which that proof excludes only
+    when no prime below the index divides the order of the group.

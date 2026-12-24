@@ -1,0 +1,45 @@
+id: ana.conformal.three-lines.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: A factor that decreases at infinity
+gist: Multiply by a function that is almost one but tends to zero far out in the strip.
+body: |-
+  *The idea*
+
+  On a rectangle the largest value of $|f|$ is on the border. The two short sides have to be made harmless.
+
+  *The argument*
+
+  *Step 1.* The claim holds for $M_0=M_1=1$. Let $|f|\le B$ and $\varepsilon>0$, and let $g(z)=f(z)e^{\varepsilon(z^2-1)}$. For $z=x+iy$ we have $\operatorname{Re}(z^2-1)=x^2-1-y^2\le-y^2$. So $|g(z)|\le Be^{-\varepsilon y^2}$, and $|g|\le1$ on the two lines. For large $|y|$ also $|g|\le1$. On the rectangle between, $|g|$ has a largest value, and by [[ana.complex.open-mapping]] it is taken on the border. So $|g|\le1$ on $S$. Let $\varepsilon\to0$.
+
+  *Step 2.* The general case follows for $f(z)M_0^{z-1}M_1^{-z}$, which is bounded on $S$ and has the bounds $1$ on both lines. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.conformal.three-lines
+requires:
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Find the largest absolute value on the border.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds for $M_0=M_1=1$.
+  title: Equal bounds
+- id: s2
+  output: The general case follows for $f(z)M_0^{z-1}M_1^{-z}$, which is bounded on $S$ and has the bounds $1$ on
+    both lines.
+  title: Different bounds
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Conformal/ThreeLines.lean
+  declaration: Arche.Lessons.Conformal.ThreeLines.threeLines
+  scope: Gaussian damping, the rectangle maximum principle and the limit at zero give the unit bound. Exponentiating
+    the affine combination of real logarithms implements the two positive boundary powers.

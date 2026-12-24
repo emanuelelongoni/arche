@@ -1,0 +1,24 @@
+id: ana.sobolev.rellich
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: Rellich's theorem
+gist: On a bounded set functions with bounded gradients have a convergent subsequence, so derivatives give compactness.
+body: |-
+  Let $U\subset\mathbb R^n$ be open and bounded, $1\le p<\infty$, and let $f_1,f_2,\ldots\in W^{1,p}_0(U)$ be a sequence with bounded norms $\|f_j\|_{1,p}$.
+
+  (a) A subsequence converges in $L^p(U)$.
+
+  (b) If $p<n$, a subsequence converges in $L^q(U)$ for every $q$ with $1\le q<p^*=\frac{np}{n-p}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sobolev.weak
+  capability: read
+  reason: Know Sobolev spaces with zero boundary values.
+relations:
+- relation: illuminates
+  target: ana.contract.arzela-ascoli
+  reason: Bounded derivatives in the mean replace equicontinuity.

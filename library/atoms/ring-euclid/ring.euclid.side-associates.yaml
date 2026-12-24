@@ -1,0 +1,22 @@
+id: ring.euclid.side-associates
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Changing the side divisor
+gist: Every associate of a universal side divisor is another universal side divisor.
+body: In a commutative ring with identity [[ring.commutative]], let $a$ satisfy [[ring.euclid.side]] and let $b$
+  be associate to $a$ as in [[ring.factors.associates]]. Then $b$ is a universal side divisor.
+requires:
+- atom: ring.euclid.side
+  capability: read
+  reason: Keep the same allowed remainders.
+- atom: ring.factors.associates
+  capability: read
+  reason: Use mutual divisibility even when cancellation is unavailable.
+- atom: ring.commutative
+  reason: Allow zero divisors in the ambient ring for the associate transfer.
+  capability: read
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []

@@ -1,0 +1,78 @@
+id: ring.factors.collect.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Counting copies in each associate class
+gist: Grouping an irreducible list by associate class records exactly the positive multiplicities needed to
+  reconstruct a matching.
+body: |-
+  *The idea*
+
+  A permutation forgets positions and multiplication by units forgets representatives. What survives both changes is the number of factors in each class. Positive exponents ensure that the base lists exactly the classes actually present.
+
+  *The argument*
+
+  *Step 1.* Every irreducible list gives a reduced expression. For each class occurring among the factors choose a member $p_i$. Using the unit description of associates [[ring.factors.classes]], write the $e_i$ factors of this class as $p_i u_{ij}$. Their product is
+  $$p_i^{e_i}\prod_{j=1}^{e_i}u_{ij}.$$
+  Gather the units over all classes into a single unit. Since every chosen class occurs, this gives a reduced expression as defined in [[ring.factors.base]].
+
+  *Step 2.* Two lists match exactly when their positive class counts agree. A matching preserves the number of entries in each class. Conversely equal counts allow pairing within each class, and the pairings together match the lists. With positive exponents, equality of counts includes equality of the sets of classes and hence of the base sizes.
+
+  *Step 3.* The test covers every reduced expression of the nonzero nonunit. Expand each power into that many copies of its base element. There is a copy available to absorb the unit, since the empty product would give a unit. Invariance of irreducibility under unit multiples [[ring.factors.stable]] keeps this a list of irreducibles in the same classes. Applying the count comparison to all such lists gives exactly essential uniqueness [[ring.factors.decomposition]]. $\blacksquare$
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.stable
+  capability: apply
+  reason: Keep irreducibility when absorbing a unit into a factor.
+- atom: ring.factors.classes
+  capability: apply
+  reason: Identify factors that belong to one class and differ by unit multiples.
+- atom: ring.factors.base
+  capability: apply
+  reason: Read the number of copies as a positive exponent.
+- atom: ring.factors.decomposition
+  capability: apply
+  reason: Pass from pairwise matching to essential uniqueness.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Group the list
+  output: Every irreducible list gives a reduced expression.
+- id: s2
+  title: Compare counts
+  output: Two lists match exactly when their positive class counts agree.
+- id: s3
+  title: Return to a list
+  output: The test covers every reduced expression of the nonzero nonunit.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The lists consist of irreducibles.
+  used_in:
+  - s1
+  - s3
+- hypothesis: Each displayed base class has positive multiplicity.
+  used_in:
+  - s2
+- hypothesis: The element is a nonzero nonunit.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FactorPowers.lean
+  declaration: Arche.FactorPowers.collect
+  scope: Proves the power product in Associates and matching by positive supports and counts. Compares every
+    irreducible list of the same product to every reduced class expression, lifting representatives and absorbing
+    the residual unit into one factor.
+proves: ring.factors.collect

@@ -3,24 +3,46 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proposition (normality from the two coset descriptions of each fibre).** For a homomorphism $f\colon G\to H$ with kernel $K$, the fibre of $f$ over $f(a)$ is both $aK$ and $Ka$ for each $a\in G$. In particular $K$ is normal in $G$.
+  *The statement*
+
+  For a homomorphism $f\colon G\to H$ with kernel $K$, the fibre of $f$ over $f(a)$ is both $aK$ and $Ka$ for each $a\in G$. In particular $K$ is normal in $G$.
+
+  *Which parts of the theorem on kernels this is*
+
+  This restates parts 3 and 1 of [[grp.homs.kernel-normal]], in that order, and leaves out part 2. The description of the fibre over $f(a)$ as $aK$ and as $Ka$ is part 3, which is [[grp.homs.fibres-of-homomorphism]]. The normality of $K$ is part 1, drawn here from part 3: the cosets $aK$ and $Ka$ are one fibre, so they are equal.
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 112
   last: 114
-references: []
+references:
+- grp.homs.fibres-of-homomorphism
+- grp.homs.kernel-normal
 relations:
 - relation: specialises
   target: grp.homs.kernel-normal
-  reason: Combines the normality conclusion of Part 1 with the two descriptions of each nonempty fibre in
-    Part 3.
+  reason: Combines the normality conclusion of Part 1 with the two descriptions of each nonempty fibre
+    in Part 3.
+- relation: uses
+  target: grp.homs.fibres-of-homomorphism
+  reason: 'Its first sentence is that statement read for the fibre over f(a): the fibre is aK and is Ka.'
 requires:
 - atom: grp.homs.homomorphism
-  capability: interpret
+  capability: read
   reason: Identify the kernel and distinguish it from the fibre above an arbitrary image value.
 - atom: grp.cosets.coset
-  capability: interpret
+  capability: read
   reason: Distinguish left and right cosets with the same representative.
 - atom: grp.cosets.normal-subgroup
-  capability: interpret
+  capability: read
   reason: Read normality as equality of those left and right cosets for all representatives.
+title: Normality of the kernel from its fibres
+gist: Each non-empty fibre of a homomorphism is a left coset and a right coset of the kernel with the same representative,
+  and that alone makes the kernel normal.
+parts:
+- id: statement
+  title: The statement
+- id: place
+  title: Which parts of the theorem on kernels this is
+  reason: The same conclusions stand in two other statements, and a reader meeting all three needs to
+    know that this one is the exact conclusion of the argument that finds each fibre from the left and
+    from the right.

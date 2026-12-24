@@ -2,10 +2,22 @@ id: grp.products.false-semidirect-of-abelian-is-abelian.witness
 kind: witness
 cluster: products
 status: draft
+title: Two pairs of $C_3 \rtimes_{-1} C_2$ that do not commute
+gist: The smallest non-abelian group is a semidirect product of two cyclic groups.
 body: |-
+  *The example*
+
   $C_3 \rtimes_{-1} C_2 \cong S_3$, of order $6$, the smallest non-abelian group ([[grp.zoo.smallest-nonabelian-group]]): $(1, 0)(0, 1) = (1, 1)$ but $(0, 1)(1, 0) = (2, 1)$.
 
-  *Where the argument fails.* The first coordinate of a product is $n_1 \varphi_{h_1}(n_2)$, not $n_1 n_2$. Swapping the factors gives $n_2 \varphi_{h_2}(n_1)$, and commutativity of $N$ does not make these equal. [[grp.products.semidirect-abelian-iff]] says exactly what is missing: the action must be trivial.
+  *Where the argument fails*
+
+  The first coordinate of a product is $n_1 \varphi_{h_1}(n_2)$, not $n_1 n_2$. Swapping the factors gives $n_2 \varphi_{h_2}(n_1)$, and commutativity of $N$ does not make these equal. [[grp.products.semidirect-abelian-iff]] says exactly what is missing: the action must be trivial.
+parts:
+- id: example
+  title: The example
+- id: failure
+  title: Where the argument fails
+  reason: The two orders of multiplying apply different automorphisms to different elements.
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 518
@@ -14,3 +26,11 @@ refutes: grp.products.false-semidirect-of-abelian-is-abelian
 references:
 - grp.products.semidirect-abelian-iff
 - grp.zoo.smallest-nonabelian-group
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The two products are computed with the rule $(x, j)(y, k) = (x + (-1)^j y,\ j + k)$ of its part on cyclic factors.
+relations:
+- relation: illuminates
+  target: grp.products.semidirect-abelian-iff
+  reason: That criterion asks for abelian factors and a trivial action; here the factors are abelian and the action is inversion.

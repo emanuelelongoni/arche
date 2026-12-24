@@ -1,0 +1,51 @@
+id: prob.limits.large-deviations.proof
+kind: proof
+cluster: prob-limits
+status: draft
+title: Change the coin
+gist: For a coin with the chance a the event is not unusual, and the two probabilities differ by a factor that is
+  known.
+body: |-
+  *The idea*
+
+  Under a coin with the chance $a$ the number of successes is near $an$. For each single outcome the two probabilities have a simple quotient.
+
+  *The argument*
+
+  *Step 1.* The upper bound holds, and $D(a)>0$. For an outcome with $k\ge an$ successes the quotient of the probabilities for the chances $p$ and $a$ is
+  $$\Bigl(\frac pa\Bigr)^k\Bigl(\frac{1-p}{1-a}\Bigr)^{n-k}\le\Bigl(\frac pa\Bigr)^{an}\Bigl(\frac{1-p}{1-a}\Bigr)^{n-an}=e^{-nD(a)},$$
+  because $\frac pa<1<\frac{1-p}{1-a}$. Add over all these outcomes; their probabilities for the chance $a$ have a sum of at most $1$. As $\ln x<x-1$ for $x\ne1$, $-D(a)<a\bigl(\frac pa-1\bigr)+(1-a)\bigl(\frac{1-p}{1-a}-1\bigr)=0$.
+
+  *Step 2.* For $0<k<n$ we have $P(S_n=k)\ge\frac1{n+1}e^{-nD(k/n)}$, with $D(x)$ defined by the same formula for $0<x<1$. Let $b=\frac kn$. As in the first step $P(S_n=k)$ is $e^{-nD(b)}$ times the probability of exactly $k$ successes for the chance $b$. For the chance $b$ the quotient of the probabilities of $j+1$ and $j$ successes is $\frac{(n-j)b}{(j+1)(1-b)}$. It is at least $1$ exactly if $j+1\le(n+1)b$. This holds for $j+1\le k$, and it fails for $j\ge k$. So $k$ is the most probable of the $n+1$ values, and its probability is at least $\frac1{n+1}$.
+
+  *Step 3.* The limit is $-D(a)$. Let $k$ be the smallest integer with $k\ge an$. For large $n$ we have $k<n$, and $\frac kn\to a$. So $\frac1n\ln P(S_n\ge an)\ge-\frac{\ln(n+1)}n-D\bigl(\frac kn\bigr)\to-D(a)$. The first step gives the other direction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.large-deviations
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The upper bound holds, and $D(a)>0$.
+  title: The upper bound
+- id: s2
+  output: For $0<k<n$ we have $P(S_n=k)\ge\frac1{n+1}e^{-nD(k/n)}$, with $D(x)$ defined by the same formula for
+    $0<x<1$.
+  title: One value
+- id: s3
+  output: The limit is $-D(a)$.
+  title: The limit
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/LimitTheorems/LargeDeviations.lean
+  declaration: Arche.Lessons.LimitTheorems.LargeDeviations.deviations
+  scope: The success count is represented by its binomial mass function. Likelihood ratios, strict positivity of
+    relative entropy, the adjacent-mass mode estimate and ceiling asymptotics give the upper bound and logarithmic
+    limit.

@@ -1,0 +1,51 @@
+id: nt.transc.e.proof
+kind: proof
+cluster: nt-transcendence
+status: draft
+title: Hermite's polynomials
+gist: A combination of integrals is an integer that is not divisible by a large prime, but its absolute value is
+  less than one.
+body: |-
+  *The idea*
+
+  For a polynomial $f$ the integral $I(t)=\int_0^te^{t-u}f(u)\,du$ connects $e^t$ with sums of derivatives of $f$. Choose $f$ such that the derivatives at $0,1,\ldots,n$ are divisible by a prime $p$, with one exception.
+
+  *The argument*
+
+  Suppose that there is such an equation in which not all $a_k$ are $0$. Divide by a power of $e$, such that $a_0\ne0$. Then $n\ge1$. For a prime $p$ let $f(x)=\frac{x^{p-1}(x-1)^p\cdots(x-n)^p}{(p-1)!}$.
+
+  *Step 1.* We have $I(t)=e^tF(0)-F(t)$ with $F=f+f'+f''+\cdots$. For $\frac d{du}\bigl(-e^{t-u}F(u)\bigr)=e^{t-u}(F(u)-F'(u))=e^{t-u}f(u)$. So
+  $$J=\sum_{k=0}^na_kI(k)=F(0)\sum_ka_ke^k-\sum_ka_kF(k)=-\sum_{k=0}^na_kF(k).$$
+
+  *Step 2.* If $p>n$ and $p>|a_0|$, then $J$ is an integer different from $0$. For $1\le k\le n$ the polynomial $(p-1)!f$ is a sum of integer multiples of $(x-k)^j$ with $j\ge p$. So $f^{(j)}(k)$ is an integer multiple of $\frac{j!}{(p-1)!}$ for $j\ge p$, and $0$ for $j<p$. So $p$ divides $F(k)$. In the same way $p$ divides $f^{(j)}(0)$ for $j\ne p-1$. But $f^{(p-1)}(0)=\bigl((-1)^nn!\bigr)^p$ is not divisible by $p$. So $J$ is an integer, and it is not divisible by $p$, because $a_0f^{(p-1)}(0)$ is not and all other members are.
+
+  *Step 3.* For large $p$ we have $|J|<1$, a contradiction. For $0\le u\le n$ all factors of $f$ are at most $n$, so $|f(u)|\le\frac{n^{(n+1)p}}{(p-1)!}$. So $|J|\le\sum_k|a_k|\,ke^k\,\frac{n^{(n+1)p}}{(p-1)!}$, and this tends to $0$ for $p\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.transc.e
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $I(t)=e^tF(0)-F(t)$ with $F=f+f'+f''+\cdots$.
+  title: An identity
+- id: s2
+  output: If $p>n$ and $p>|a_0|$, then $J$ is an integer different from $0$.
+  title: An integer
+  after:
+  - s1
+- id: s3
+  output: For large $p$ we have $|J|<1$, a contradiction.
+  title: The size
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Transcendence/ETranscendental.lean
+  declaration: Arche.Lessons.Transcendence.ETranscendental.coefficients
+  scope: Removing the initial power gives a relation with nonzero constant term. Hermite’s integral, the exceptional
+    derivative modulo a prime and factorial decay exclude that relation and give vanishing of every coefficient.

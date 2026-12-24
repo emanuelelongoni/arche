@@ -1,0 +1,44 @@
+id: comb.species.dissymmetry.proof
+kind: proof
+cluster: comb-species
+status: draft
+title: The edge towards the centre
+gist: Every tree has a centre that all its symmetries preserve, and a marking off the centre determines the first
+  edge towards it.
+body: |-
+  *The idea*
+
+  A tree has a centre, a vertex or an edge, and it can be found without choices. So a marked vertex or edge is either the centre, which gives no information, or it points to the centre.
+
+  *The argument*
+
+  *Step 1.* Every tree has a centre, which is one vertex or one edge, and isomorphisms of trees carry centres to centres. If the tree has at least three vertices, remove all leaves at the same time. What remains is a tree with fewer vertices, and it is not empty. Repeat this until one vertex or one edge remains.
+
+  *Step 2.* The isomorphism exists. Let a tree $t$ with a marked vertex or edge $m$ be given. If $m$ is the centre, send it to $t$ in the first summand. This covers every tree once. Otherwise consider the shortest path from $m$ to the centre. If $m$ is a vertex, it is not the centre. If the centre is an edge and $m$ is one of its ends, let the image be this edge, directed away from $m$. In all other cases with a vertex $m$ let it be the first edge of the path, directed away from $m$. If $m$ is an edge different from the centre, direct it away from the centre.
+  Conversely, let a directed edge $u\to v$ be given. If it is the central edge, it comes only from the marked vertex $u$. If it is not the centre, one of its ends is closer to the centre. If this is $v$, the directed edge comes only from the vertex $u$. If it is $u$, it comes only from the marked edge $uv$. So the map is a bijection. It commutes with transports by the first step.
+
+  *Step 3.* The formula for the series holds. Remove a directed edge $u\to v$. There remain a tree with the marked vertex $u$ and a tree with the marked vertex $v$, in this order. For an edge without direction the two rooted trees are not ordered. By [[comb.species.plethysm]] and $Z_{E_2}=\frac12(p_1^2+p_2)$ the unlabelled series of $a^{\to}$ and $a^{-}$ are $\widetilde A(x)^2$ and $\frac12(\widetilde A(x)^2+\widetilde A(x^2))$. The numbers follow from the first terms $x+x^2+2x^3+4x^4+9x^5+20x^6+48x^7$ of $\widetilde A$. For example, for $x^4$ the terms are $4$, then $-\frac12(2\cdot2+1)$ and $\frac12\cdot1$, with the sum $2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.species.dissymmetry
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every tree has a centre, which is one vertex or one edge, and isomorphisms of trees carry centres to centres.
+  title: The centre
+- id: s2
+  output: The isomorphism exists.
+  title: The isomorphism
+  after:
+  - s1
+- id: s3
+  output: The formula for the series holds.
+  title: The series
+  after:
+  - s2

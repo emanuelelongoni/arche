@@ -1,0 +1,23 @@
+id: nt.diophantine.factor
+kind: statement
+cluster: nt-diophantine
+status: draft
+title: Factors of a power in four quadratic rings
+gist: In four imaginary quadratic rings all ideals are principal, so coprime factors of a power are powers up to
+  units.
+body: |-
+  Let $R$ be one of the rings $\mathbb Z[\omega]$ with $\omega=\frac{-1+\sqrt{-3}}2$, $\mathbb Z[i]$, $\mathbb Z\bigl[\frac{1+\sqrt{-7}}2\bigr]$ and $\mathbb Z[\sqrt{-2}]$.
+
+  (a) Every ideal of $R$ is principal. So factorisation into irreducible elements is unique up to order and units.
+
+  (b) Let $n\ge1$ and $u,v,w\in R$ with $uv=w^n\ne0$, and let only units divide both $u$ and $v$. Then $u=\varepsilon s^n$ with $s\in R$ and a unit $\varepsilon$.
+
+  (c) The units are $\pm1,\pm\omega,\pm\omega^2$ in the first ring, $\pm1,\pm i$ in the second, and $\pm1$ in the other two.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.small-elements
+  capability: read
+  reason: Know the bound for the norms of ideals in a class.

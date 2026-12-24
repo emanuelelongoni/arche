@@ -1,0 +1,21 @@
+id: fld.galois.closure.comparison
+kind: comparison
+cluster: fld-galois
+status: draft
+title: Build it or find it
+gist: One proof writes down generators and relations, and the other lets a maximality argument do all the work.
+body: |-
+  Artin's proof [[fld.galois.closure.proof-by-artin]] is a construction. The axiom of choice is used only to find a maximal ideal. For a countable field one can avoid it and adjoin the roots one after another.
+
+  The proof by a large set [[fld.galois.closure.proof-by-a-large-set]] is the direct realisation of a simple idea. The work goes into a question that has nothing to do with algebra: how to stay inside one set. The estimate of the size is needed for this only.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- fld.galois.closure.proof-by-artin
+- fld.galois.closure.proof-by-a-large-set
+requires:
+- atom: fld.galois.closure
+  capability: read
+  reason: Know algebraic closures.

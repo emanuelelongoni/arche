@@ -2,8 +2,8 @@ id: ring.chains.maximal
 kind: statement
 cluster: ideal-chains
 status: draft
-body: A ring has ACC on two-sided ideals if and only if every nonempty family of such ideals has
-  a maximal member.
+body: |-
+  A ring with identity has ACC [[ring.chains.conditions]] on two-sided ideals if and only if every nonempty family of such ideals has a maximal member [[ring.chains.extremes]]. Maximality is tested only against members of the family. The ideal need not be maximal among all proper ideals.
 source:
   path: library/sources/R.p183-186.chains.json
   part: maximal
@@ -21,3 +21,6 @@ relations:
 - relation: specialises
   target: grp.order.acc-iff-maximal-condition
   reason: Take the ascending direction in the poset of two-sided ideals.
+title: The maximal condition on ideals
+gist: The ascending chain condition is equivalent to existence of a maximal member in each nonempty family
+  of ideals.

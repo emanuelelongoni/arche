@@ -1,0 +1,21 @@
+id: logic.types.saturated
+kind: statement
+cluster: logic-types
+status: draft
+title: Countable saturated models
+gist: A saturated model realises everything that is possible over finitely many of its elements, and such a countable
+  model is unique.
+body: |-
+  A structure $M$ is *$\omega$-saturated* if for each finite $A\subseteq M$ every complete $1$-type over $A$ is realised in $M$.
+
+  (a) Let $M$ and $N$ be countable $\omega$-saturated structures, $a\in M^n$ and $b\in N^n$ with $\operatorname{tp}(a)=\operatorname{tp}(b)$. Then there is an isomorphism $M\to N$ that maps $a$ to $b$. For $n=0$ the assumption is that $M$ and $N$ are elementarily equivalent.
+
+  (b) Let $T$ be a complete theory in a countable language that has infinite models. Then $T$ has a countable $\omega$-saturated model if and only if $S_n(T)$ is finite or countable for every $n$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.types.type
+  capability: read
+  reason: Know types over a set of elements.

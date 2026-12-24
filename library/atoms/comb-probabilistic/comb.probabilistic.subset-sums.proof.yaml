@@ -1,0 +1,39 @@
+id: comb.probabilistic.subset-sums.proof
+kind: proof
+cluster: comb-probabilistic
+status: draft
+title: The variance of a random subset sum
+gist: Most subsets have sums in a short interval, and the interval must have room for all of them.
+body: |-
+  *The idea*
+
+  Counting all sums in $[0,kN]$ gives only $2^k\le kN+1$. But most sums are much closer to the mean.
+
+  *The argument*
+
+  *Step 1.* The sum $X$ of a random subset satisfies $\operatorname{Var}X\le\frac{kN^2}4$. Let $\varepsilon_1,\ldots,\varepsilon_k$ be independent with the values $0$ and $1$ with probability $\frac12$ each, and $X=\sum\varepsilon_ia_i$ for $A=\{a_1,\ldots,a_k\}$. Then $\operatorname{Var}X=\frac14\sum a_i^2$.
+
+  *Step 2.* The bound holds. By [[prob.finite.markov-chebyshev]] $P\bigl(|X-EX|\ge N\sqrt k\bigr)\le\frac14$. So at least $\frac34\cdot2^k$ subsets have a sum in an open interval of the length $2N\sqrt k$. It contains at most $2N\sqrt k+1$ integers, and each is the sum of at most one subset. So $\frac34\cdot2^k\le2N\sqrt k+1\le3N\sqrt k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.probabilistic.subset-sums
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Bound the probability of a large deviation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sum $X$ of a random subset satisfies $\operatorname{Var}X\le\frac{kN^2}4$.
+  title: The variance
+- id: s2
+  output: The bound holds.
+  title: Counting
+  after:
+  - s1

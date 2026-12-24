@@ -1,0 +1,69 @@
+id: ring.ideals.even-maximal.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Ordering even ideals by divisibility
+gist: An ideal $2m\mathbb Z$ of the even integers with $m\ge0$ is maximal exactly when $m$ is prime.
+body: |-
+  *The idea*
+
+  Write $E=2\mathbb Z$ and $L_m=2m\mathbb Z$ for integers $m\ge0$. In an inclusion of principal ideals it suffices to test the generator of the smaller ideal. Removing a common factor of $2$ then turns the question into one about divisors. A prime has just enough divisors to leave no intermediate ideal.
+
+  *The argument*
+
+  *Step 1.* For nonnegative indices $m,n$ one has $L_m\subseteq L_n$ exactly when $n\mid m$. By [[ring.ideals.even]], $L_m$ is the least ideal containing $2m$. Consequently
+  $$L_m\subseteq L_n\iff 2m\in 2n\mathbb Z\iff n\mid m.$$
+  Mutual inclusion implies equality of the indices by divisibility in both directions. Thus $L_m=E$ precisely for $m=1$.
+
+  *Step 2.* For every prime $p$, the ideal $L_p$ is maximal. It is proper because $p\ne1$. Any ideal containing it is $L_n$ for a divisor $n$ of $p$. Hence $n=p$ or $n=1$, leaving only $L_p$ and $E$.
+
+  *Step 3.* Every proper ideal lies in an $L_p$ with $p$ prime, and these are all the maximal ideals. For $m=0$ the ideal is zero and lies in $L_2$. For $m>1$, take a prime divisor $p$ of $m$. The inclusion test gives $L_m\subseteq L_p$. If $L_m$ is itself maximal, the containment $L_m\subseteq L_p$ forces equality and therefore $m=p$. For example, $12\mathbb Z=L_6$ lies in both $4\mathbb Z=L_2$ and $6\mathbb Z=L_3$. $\blacksquare$
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.even
+  capability: apply
+  reason: Test containment at the even generator and exhaust all intermediate ideals.
+- atom: ring.ideals.nonunital-generator
+  capability: apply
+  reason: Check whether a larger proper ideal can occur.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compare two ideals
+  output: For nonnegative indices $m,n$ one has $L_m\subseteq L_n$ exactly when $n\mid m$.
+  after: []
+- id: s2
+  title: Check a prime index
+  output: For every prime $p$, the ideal $L_p$ is maximal.
+  after:
+  - s1
+- id: s3
+  title: Place every proper ideal
+  output: Every proper ideal lies in an $L_p$ with $p$ prime, and these are all the maximal ideals.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ambient ring is the even integers.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The indices are nonnegative integers.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalExamples.lean
+  declaration: Arche.PrincipalExamples.maximal
+  scope: Every proper even ideal is below a maximal line of prime index. Maximality is equivalent to primality
+    of the index, including the explicit prime 2.
+proves: ring.ideals.even-maximal

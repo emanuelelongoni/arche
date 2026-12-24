@@ -1,0 +1,31 @@
+id: x.ring.chains.polynomial
+kind: problem
+cluster: ideal-chains
+status: draft
+title: Chains in a polynomial ring over a field
+gist: Test both chain conditions for ideals in one polynomial variable.
+body: |-
+  Let $K$ be a field [[ring.witt.field]]. Prove the polynomial ring $K[X]$ [[ring.content.polynomials]] is Noetherian but not Artinian [[ring.chains.conditions]].
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Require a field of coefficients.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use the ring of formal polynomials.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Check both ideal conditions.
+exercises:
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+- atom: ring.ideals.divides
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

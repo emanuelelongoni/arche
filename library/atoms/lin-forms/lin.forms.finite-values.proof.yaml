@@ -1,0 +1,57 @@
+id: lin.forms.finite-values.proof
+kind: proof
+cluster: lin-forms
+status: draft
+title: Two sets too large to miss each other
+gist: The values of ax² and those of c − by² each fill more than half of the field.
+body: |-
+  *The idea*
+
+  Half of the nonzero elements are squares, and $0$ is one too. So a set like $\{ax^2\}$ contains more than half of $K$. Two such sets have an element in common.
+
+  *The argument*
+
+  *Step 1.* It is enough to solve $ax^2+by^2=c$ for given $a,b\ne0$. Since $s$ is odd, $1+1\ne0$. By [[lin.forms.diagonal]] $q$ is $a_1x_1^2+\cdots+a_nx_n^2$ in a suitable basis. All $a_i\ne0$, because $q$ is nondegenerate. Use the first two variables and set the others to $0$.
+
+  *Step 2.* For $a\ne0$ the set $\{ax^2:x\in K\}$ has $\frac{s+1}2$ elements. Two elements $x$ and $x'$ have the same square exactly when $x'=x$ or $x'=-x$. So the $s-1$ nonzero elements give $\frac{s-1}2$ squares, and $0$ gives one more. Multiplication by $a$ is injective.
+
+  *Step 3.* There are $x$ and $y$ with $ax^2=c-by^2$. The sets $\{ax^2\}$ and $\{c-by^2\}$ have $\frac{s+1}2$ elements each, by the second step. If they had nothing in common, $K$ would have at least $s+1$ elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.forms.finite-values
+requires:
+- atom: lin.forms.diagonal
+  capability: apply
+  reason: Write the form with squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to solve $ax^2+by^2=c$ for given $a,b\ne0$.
+  title: Reduce to two variables
+- id: s2
+  output: For $a\ne0$ the set $\{ax^2:x\in K\}$ has $\frac{s+1}2$ elements.
+  title: Count the values of one square
+- id: s3
+  output: There are $x$ and $y$ with $ax^2=c-by^2$.
+  title: Two large sets meet
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is finite with an odd number of elements.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $q$ is nondegenerate and the dimension is at least $2$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Forms/FiniteFields.lean
+  declaration: Arche.Lessons.Forms.FiniteFields.values
+  scope: Reduces a nondegenerate symmetric form to two orthogonal basis vectors and counts the pairs of opposite
+    square roots away from zero to force intersection. The proof allows c = 0 as well.

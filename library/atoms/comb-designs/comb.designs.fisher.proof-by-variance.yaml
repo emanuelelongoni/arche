@@ -1,0 +1,55 @@
+id: comb.designs.fisher.proof-by-variance
+kind: proof
+cluster: comb-designs
+status: draft
+title: How differently can blocks meet?
+gist: The numbers of common points of a fixed block with the others have a known mean and a known mean square, and
+  a variance is not negative.
+body: |-
+  *The idea*
+
+  Fix a block $B$, and let $x_1,\ldots,x_{b-1}$ be the numbers of points that the other blocks have in common with $B$.
+
+  *The argument*
+
+  *Step 1.* We have $\sum x_i=k(r-1)$ and $\sum x_i(x_i-1)=k(k-1)(\lambda-1)$. Count the pairs of a point of $B$ and another block through it, and the pairs of two different points of $B$ in a definite order and another block through both.
+
+  *Step 2.* The inequality holds. By the inequality of Cauchy and Schwarz $D=(b-1)\sum x_i^2-\bigl(\sum x_i\bigr)^2\ge0$. Insert the first step and the relations $b=\frac{vr}k$ and $\lambda=\frac{r(k-1)}{v-1}$. The result is
+  $$D=\frac{r\,(r-k)\,(v-k)^2}{v-1}.$$
+  So $r\ge k$, and $b=\frac{vr}k\ge v$. $\blacksquare$
+
+  *Remarks*
+
+  Equality holds only if all $x_i$ are equal. So in a design with $b=v$ any two blocks have the same number of common points.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: comb.designs.fisher
+compares:
+- comb.designs.fisher.proof
+requires:
+- atom: comb.designs.parameters
+  capability: apply
+  reason: Express all numbers by three of them.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\sum x_i=k(r-1)$ and $\sum x_i(x_i-1)=k(k-1)(\lambda-1)$.
+  title: Two sums
+- id: s2
+  output: The inequality holds.
+  title: The variance
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Designs/FisherVariance.lean
+  declaration: Arche.Lessons.Designs.FisherVariance.fisher
+  scope: Counts singletons and doubles the count of unordered pairs in intersections with a fixed block. Cauchy–Schwarz
+    and the exact variance identity give the inequality, with the equality case proved in equal.

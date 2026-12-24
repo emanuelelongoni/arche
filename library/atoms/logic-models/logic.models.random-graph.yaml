@@ -1,0 +1,27 @@
+id: logic.models.random-graph
+kind: statement
+cluster: logic-models
+status: draft
+title: The countable random graph
+gist: There is exactly one countable graph in which every finite set of wishes for a new vertex is fulfilled.
+body: |-
+  A graph has the *extension property* if for any two disjoint finite sets $U$ and $W$ of vertices there is a vertex outside $U\cup W$ that is joined to all vertices in $U$ and to none in $W$.
+
+  (a) There is a countable graph $R$ with the extension property, and any two nonempty countable graphs with this property are isomorphic.
+
+  (b) Every isomorphism between finite induced subgraphs of $R$ can be extended to an automorphism of $R$.
+
+  (c) Every countable graph is isomorphic to an induced subgraph of $R$.
+
+  (d) If one decides for each pair of numbers in $\mathbb N$ by an independent throw of a fair coin whether they are joined, the graph is almost surely isomorphic to $R$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs.
+- atom: logic.models.dense-orders
+  capability: read
+  reason: Know the method of going back and forth.

@@ -1,0 +1,47 @@
+id: comb.tableaux.hook.proof-by-a-recursion
+kind: proof
+cluster: comb-tableaux
+status: draft
+title: Remove the largest number
+gist: Both sides satisfy the same recursion, and for the right side this is an identity for the product of differences.
+body: |-
+  *The idea*
+
+  In a standard tableau the number $n$ is in a corner. So $f^\lambda$ is the sum of all $f^\mu$ with $\mu\lessdot\lambda$. One has to show the same for the right side.
+
+  *The argument*
+
+  Let $\lambda$ have at most $k$ parts, let $l_i=\lambda_i+k-i$ for $1\le i\le k$, and let $\Delta(x_1,\ldots,x_k)=\prod_{i<j}(x_i-x_j)$.
+
+  *Step 1.* We have $\prod_bh(b)=\frac{l_1!\cdots l_k!}{\Delta(l_1,\ldots,l_k)}$. Consider row $i$. For the box in column $c\le\lambda_i$ let $c'$ be the number of boxes in this column. Its hook has $h=(\lambda_i-c)+(c'-i)+1$ boxes. These $\lambda_i$ numbers are different and lie between $1$ and $l_i$. The $k-i$ differences $l_i-l_j=\lambda_i-\lambda_j+j-i$ with $j>i$ are also different and lie between $1$ and $l_i$. No $h$ is equal to such a difference: this would mean $\lambda_j+c'+1=j+c$. But if $j\le c'$, then $\lambda_j\ge c$, and the left side is larger. If $j>c'$, then $\lambda_j<c$, and the left side is smaller. So all these numbers together are $1,2,\ldots,l_i$, and the product of the hooks in row $i$ is $l_i!/\prod_{j>i}(l_i-l_j)$.
+
+  *Step 2.* With $x-e_i$ for the vector in which $x_i$ is replaced by $x_i-1$ we have
+  $$\sum_{i=1}^kx_i\,\Delta(x-e_i)=\Bigl(x_1+\cdots+x_k-\binom k2\Bigr)\Delta(x).$$
+  Let $G=\sum_ix_i\,\Delta(x+te_i)$, a polynomial in $x_1,\ldots,x_k,t$. It changes its sign if two of the $x_i$ are exchanged. So it is divisible by all $x_i-x_j$ and by $\Delta(x)$. It is homogeneous, and its degree is that of $\Delta$ plus $1$. So $G=(s+bt)\Delta$ with a linear form $s$ in the $x_i$ and a number $b$. For $t=0$ one finds $s=x_1+\cdots+x_k$. The coefficient of $t$ in $G$ is $\sum_ix_i\frac{\partial\Delta}{\partial x_i}$. This is $\binom k2\Delta$, because $\Delta$ is homogeneous of the degree $\binom k2$. Now put $t=-1$.
+
+  *Step 3.* Let $F(\lambda)=n!\,\Delta(l)/(l_1!\cdots l_k!)$; then $F(\lambda)=\sum_{\mu\lessdot\lambda}F(\mu)$ for $n\ge1$, and so $F(\lambda)=f^\lambda$. If one can remove a box from row $i$, the result $\mu$ has the numbers $l-e_i$, and $F(\mu)=(n-1)!\,l_i\,\Delta(l-e_i)/(l_1!\cdots l_k!)$. If one cannot, this expression is $0$: either $l_i-1=l_{i+1}$, or $i=k$ and $l_k=0$. So the sum over $\mu$ is the sum of these expressions over all $i$. By the second step and $\sum l_i=n+\binom k2$ it is $F(\lambda)$. The numbers $f^\lambda$ satisfy the same recursion, because the box with $n$ can be any box that can be removed. Finally $F(\varnothing)=1=f^\varnothing$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.tableaux.hook
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\prod_bh(b)=\frac{l_1!\cdots l_k!}{\Delta(l_1,\ldots,l_k)}$.
+  title: The product of the hooks
+- id: s2
+  output: With $x-e_i$ for the vector in which $x_i$ is replaced by $x_i-1$ we have $\sum_{i=1}^kx_i\,\Delta(x-e_i)=\Bigl(x_1+\cdots+x_k-\binom
+    k2\Bigr)\Delta(x)$.
+  title: An identity for differences
+- id: s3
+  output: Let $F(\lambda)=n!\,\Delta(l)/(l_1!\cdots l_k!)$; then $F(\lambda)=\sum_{\mu\lessdot\lambda}F(\mu)$ for
+    $n\ge1$, and so $F(\lambda)=f^\lambda$.
+  title: The recursion
+  after:
+  - s1
+  - s2

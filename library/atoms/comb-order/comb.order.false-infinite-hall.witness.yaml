@@ -1,0 +1,31 @@
+id: comb.order.false-infinite-hall.witness
+kind: witness
+cluster: comb-order
+status: draft
+title: One person who likes everybody
+gist: The others need all candidates, and nobody is left for the first one.
+body: |-
+  Let $A=\{0,1,2,\ldots\}$, let $N(0)=\{1,2,3,\ldots\}$ and $N(i)=\{i\}$ for $i\ge1$. For $S$ without $0$ the identity is an injective map $S\to N(S)=S$. For $S$ with $0\in S$ the set $N(S)=\{1,2,3,\ldots\}$ is countably infinite, and $S$ is countable, so there is an injective map too.
+
+  But in a matching $f(i)=i$ for all $i\ge1$. So nothing is left for $f(0)$.
+
+  *What is true*
+
+  If each $N(a)$ is finite, it is enough that $|N(S)|\ge|S|$ for all finite $S\subseteq A$ [[comb.order.hall-infinite]].
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: comb.order.false-infinite-hall
+requires:
+- atom: comb.order.false-infinite-hall
+  capability: read
+  reason: Test the claim on a countable example.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Matchings/HallInfinite.lean
+  declaration: Arche.Lessons.Matchings.HallInfinite.witness
+  scope: For the positive integers at zero and singleton choices elsewhere, every subset embeds into its union by
+    identity or successor. Positive indices force their own values and leave zero unmatched.

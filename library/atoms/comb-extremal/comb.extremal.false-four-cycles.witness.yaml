@@ -1,0 +1,27 @@
+id: comb.extremal.false-four-cycles.witness
+kind: witness
+cluster: comb-extremal
+status: draft
+title: A graph from a projective plane
+gist: A graph with many edges can have no four-cycle at all, and then all closed walks go back on their own way.
+body: |-
+  The simplest example is one edge: there are no four different vertices. A better one is the graph of [[comb.extremal.eg-polarity]]. It has no four-cycle, but $m\ge\frac12(n^{3/2}-n)$ edges. Its closed walks of length four are only those with $x_1=x_3$ or $x_2=x_4$. Their number is at most $2\sum_zd(z)^2$, which has the order $n^2$. This is also the order of $p^4n^4$ here, so there is no contradiction to the theorem.
+
+  *What is true*
+
+  The families with $x_1=x_3$ or $x_2=x_4$ are at most $2n^3$. So there are at least $p^4n^4-2n^3$ families of different vertices. For a fixed density $p>0$ and large $n$ the second term is small compared with the first one.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: comb.extremal.false-four-cycles
+requires:
+- atom: comb.extremal.false-four-cycles
+  capability: read
+  reason: Test the bound on a graph without four-cycles.
+- atom: comb.extremal.eg-polarity
+  capability: apply
+  reason: Take a graph with many edges and without four-cycles.
+parts:
+- id: what-is-true
+  title: What is true

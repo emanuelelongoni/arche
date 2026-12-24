@@ -1,0 +1,19 @@
+id: logic.automata.subwords
+kind: statement
+cluster: logic-automata
+status: draft
+title: Languages closed under deleting letters
+gist: However complicated a language is, the set of all words obtained from it by deleting letters is regular.
+body: Let $L$ be any language over a finite alphabet such that with $v\in L$ and $u\le v$ also $u\in L$. Then $L$
+  is regular. The same holds if with $u\in L$ and $u\le v$ always $v\in L$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.higman
+  capability: read
+  reason: Know the order of words by deleting letters.
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know regular languages.

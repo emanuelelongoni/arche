@@ -1,0 +1,47 @@
+id: top.knots.group.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: Conjugation behind an arc
+gist: The proof for colourings works word for word if the formula 2x − y is replaced by conjugation.
+body: |-
+  *The idea*
+
+  A strand $y$ becomes $x^{\pm1}yx^{\mp1}$ behind a strand $x$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. After each move the generators inside the disc can be expressed by those of the arcs that enter, and the relations between the ends are the same. In move I the lower strand becomes $x^{\pm1}xx^{\mp1}=x$. In move II it is conjugated by $x$ and then by $x^{-1}$. In move III let $x$ be the upper, $y$ the middle and $z$ the lowest strand, and suppose first that all crossings are positive. The lowest strand is conjugated in one picture by $y$ and then by $x$, and in the other one by $x$ and then by $y'=xyx^{-1}$. We have $xy=y'x$, so the results are equal. For negative crossings replace $x$ or $y$ by its inverse. The middle strand is $y'$ in both pictures.
+
+  *Step 2.* Part (b) holds. In the dihedral group the reflections are $\sigma_a:u\mapsto2a-u$ on $\mathbb Z/n$ for $a\in\mathbb Z/n$, and for odd $n$ they are different for different $a$. We have $\sigma_a\sigma_b\sigma_a^{-1}=\sigma_{2a-b}$. So the relations for the images $\sigma_x,\sigma_y,\sigma_z$ mean $z=2x-y$, at both kinds of crossings.
+
+  *Step 3.* Part (c) holds. The positive trefoil has the arcs $x,y,z$ and the relations $z=xyx^{-1}$, $x=yzy^{-1}$, $y=zxz^{-1}$. Insert the first one in the second one: $xy=yxyx^{-1}$, so $xyx=yxy$. The third one is $yxyx^{-1}=xyx^{-1}x=xy$, which is the same. By (b) and [[top.knots.trefoil]] there is a homomorphism to the dihedral group of order $6$ that sends $x$ and $y$ to different reflections, and these do not commute. A circle has one arc and no crossing. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.group
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The moves
+- id: s2
+  output: Part (b) holds.
+  title: Dihedral groups
+- id: s3
+  output: Part (c) holds.
+  title: The trefoil
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Knots/KnotGroup.lean
+  declaration: Arche.Lessons.Knots.KnotGroup.certificate
+  scope: Conjugation and elimination give isomorphisms under the encoded moves and odd-modulus reflection assignments
+    correspond bijectively to homomorphisms sending generators to reflections. Substitution gives the universal
+    property of the braid presentation, distinct reflections prove noncommutation, and the one-generator circle
+    group is infinite cyclic.

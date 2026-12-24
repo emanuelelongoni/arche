@@ -2,12 +2,8 @@ id: grp.actions.class-size-is-centraliser-index.proof-cosets-of-the-centraliser-
 kind: comparison
 cluster: actions
 status: draft
-body: '**Comparing the two proofs.** They are one idea. Proof B is Proof A of the orbit–stabiliser theorem
-  ([[grp.actions.orbit-stabiliser.proof-coset-bijection]]) rewritten for this one action, with the lemma
-  that the elements carrying $a$ to a given point form a coset of the stabiliser ([[grp.actions.transporter-is-coset]])
-  worked out by multiplying equations. Proof A is shorter and shows where the result comes from; Proof
-  B shows the coset condition $y^{-1} x \in C_G(a)$ in the open, which is the form used when a centraliser
-  is found by hand. Neither generalises the other.'
+body: |-
+  The two proofs are one idea. The proof by hand, [[grp.actions.class-size-is-centraliser-index.proof-cosets-of-the-centraliser-directly]], is the coset-bijection proof of the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser.proof-coset-bijection]]) rewritten for this one action, with the fact that the elements carrying $a$ to a given point form a coset of the stabiliser ([[grp.actions.transporter-is-coset]]) worked out by multiplying equations. The proof that cites the theorem, [[grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation]], is shorter and shows where the result comes from; the proof by hand shows the coset condition $y^{-1} x \in C_G(a)$ in the open, which is the form used when a centraliser is found by hand. Neither generalises the other.
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 255
@@ -16,5 +12,29 @@ source_proof_group:
 - grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation
 - grp.actions.class-size-is-centraliser-index.proof-cosets-of-the-centraliser-directly
 references:
+- grp.actions.class-size-is-centraliser-index.proof-cosets-of-the-centraliser-directly
+- grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation
 - grp.actions.orbit-stabiliser.proof-coset-bijection
 - grp.actions.transporter-is-coset
+title: The class size by citing orbit–stabiliser or by hand
+gist: One proof quotes the orbit–stabiliser bijection and the other rebuilds it for conjugation; each shows something the other hides.
+requires:
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: state
+  reason: Both proofs compared establish this bijection and count.
+relations:
+- relation: illuminates
+  target: grp.actions.class-size-is-centraliser-index.proof-cosets-of-the-centraliser-directly
+  reason: Names it as the orbit–stabiliser coset bijection carried out for the conjugation action alone.
+- relation: illuminates
+  target: grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation
+  reason: Says what the citation of orbit–stabiliser saves and what it leaves out of sight, the condition
+    that y⁻¹x centralises a.
+- relation: uses
+  target: grp.actions.orbit-stabiliser.proof-coset-bijection
+  reason: The proof by hand repeats its two steps, equal cosets exactly when equal destinations and then
+    the bijection, with conjugation written in.
+- relation: uses
+  target: grp.actions.transporter-is-coset
+  reason: The chain of equivalences in the proof by hand is this statement for the conjugation action,
+    where the stabiliser is the centraliser.

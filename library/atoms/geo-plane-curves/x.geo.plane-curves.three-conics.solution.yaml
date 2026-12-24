@@ -1,0 +1,39 @@
+id: x.geo.plane-curves.three-conics.solution
+kind: solution
+cluster: geo-plane-curves
+status: draft
+title: A conic and a line make a cubic
+gist: Each conic together with the opposite chord is a cubic curve, and the three cubics share eight points.
+body: |-
+  *The answer*
+
+  Consider the cubics $C_1\ell_1$, $C_2\ell_2$ and $C_3\ell_3$. For circles in the plane over $\mathbb C$ the points $A,B$ are $(1:\pm i:0)$, and the statement says that the three common chords of three circles meet in one point or are parallel.
+
+  *The argument*
+
+  *Step 1.* The cubics $C_1\ell_1$ and $C_2\ell_2$ have exactly nine common points: the eight given ones and $X=\ell_1\cap\ell_2$. The conics $C_1,C_2$ meet in $A,B,P_3,P_3'$. The conic $C_1$ and the line $\ell_2$ meet in $P_2,P_2'$, and $\ell_1$ and $C_2$ in $P_1,P_1'$. A line meets an irreducible conic in at most two points. If $\ell_1=\ell_2$, this line would meet $C_3$ in the four points $P_1,P_1',P_2,P_2'$. So $X$ is one point. It is none of the others: on $C_3$ the line $\ell_1$ has only the points $P_1,P_1'$, and $\ell_2$ only $P_2,P_2'$. So $X\notin C_3$, which excludes $A,B,P_1,P_1',P_2,P_2'$. If $X=P_3$ or $X=P_3'$, then $\ell_2$ and $C_1$ would have the three common points $P_2,P_2',X$.
+
+  *Step 2.* $X$ lies on $\ell_3$. The cubic $C_3\ell_3$ contains $A,B,P_1,P_1',P_2,P_2'$, which lie on $C_3$, and $P_3,P_3'$. By [[geo.plane-curves.nine-points]] it contains $X$. As $X\notin C_3$, $X\in\ell_3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.geo.plane-curves.three-conics
+requires:
+- atom: geo.plane-curves.nine-points
+  capability: apply
+  reason: Show that the third cubic contains the ninth point.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'The cubics $C_1\ell_1$ and $C_2\ell_2$ have exactly nine common points: the eight given ones and $X=\ell_1\cap\ell_2$.'
+  title: Two cubics
+- id: s2
+  output: $X$ lies on $\ell_3$.
+  title: The third one
+  after:
+  - s1

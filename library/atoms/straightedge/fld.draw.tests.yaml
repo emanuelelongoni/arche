@@ -2,9 +2,10 @@ id: fld.draw.tests
 kind: explanation
 cluster: straightedge
 status: draft
-body: A primitive integer polynomial of positive degree is irreducible over ℤ by Eisenstein at 2
-  if the leading coefficient is odd, all lower coefficients are even and the constant coefficient
-  is indivisible by four.
+body: |-
+  A primitive integer polynomial of positive degree is irreducible over ℤ by Eisenstein at 2 if the leading coefficient is odd, all lower coefficients are even and the constant coefficient is indivisible by four.
+
+  Here primitivity [[ring.content.gcd]] excludes a nonunit common factor. In the coefficient test [[ring.reduction.element]], the odd leading coefficient escapes divisibility by $2$, while the even constant escapes divisibility by $2^2$. This gives irreducibility [[ring.content.criteria]] of the formal polynomial [[ring.content.polynomials]].
 source:
   path: library/sources/A.p448-451.orders.json
   part: tests
@@ -20,6 +21,9 @@ requires:
 - atom: ring.content.polynomials
   capability: read
   reason: Distinguish leading and constant coefficients.
-annotations:
-  quoted:
-  - Polynomial.irreducible_of_eisenstein_criterion.
+- atom: ring.reduction.element
+  capability: apply
+  reason: Specialise the prime-element criterion to two.
+title: The integer test at two
+gist: For a primitive polynomial with all lower coefficients even, the leading term and the residue of the
+  constant modulo four determine whether Eisenstein applies at two.

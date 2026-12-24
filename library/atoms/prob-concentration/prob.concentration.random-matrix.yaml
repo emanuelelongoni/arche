@@ -1,0 +1,21 @@
+id: prob.concentration.random-matrix
+kind: statement
+cluster: prob-concentration
+status: draft
+title: The norm of a random matrix
+gist: A matrix with independent bounded entries of mean zero is much smaller as a map than its entries suggest.
+body: |-
+  (a) Let $0<\delta\le1$. The unit sphere of $\mathbb R^n$ contains a set $N$ with at most $\bigl(1+\frac2\delta\bigr)^n$ elements such that each point of the sphere has a distance of at most $\delta$ from $N$.
+
+  (b) Let $A$ be a random $m\times n$ matrix with independent entries $a_{ij}$ with $E(a_{ij})=0$ and $|a_{ij}|\le1$, and let $\|A\|=\max_{|x|=1}|Ax|$. For $s\ge0$
+  $$P\Bigl(\|A\|>2\sqrt{2(m+n)\ln9+2s}\Bigr)\le e^{-s}.$$
+
+  So $\|A\|$ is usually at most a constant times $\sqrt{m+n}$, while there are matrices of this kind with $\|A\|=\sqrt{mn}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.hoeffding
+  capability: read
+  reason: Know the exponential bound for sums of independent variables.

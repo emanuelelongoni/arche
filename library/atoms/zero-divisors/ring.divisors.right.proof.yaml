@@ -2,9 +2,20 @@ id: ring.divisors.right.proof
 kind: proof
 cluster: zero-divisors
 status: draft
-body: Assume there is no such witness. Given equal outputs at b and c, (b − c)a = ba − ca = 0 by
-  distributivity. A nonzero b − c would be forbidden, so b = c. Conversely a nonzero x with xa =
-  0 would collide with 0, contradicting injectivity.
+title: Subtract before multiplying on the right
+gist: Equal outputs give a difference killed on the right. A nonzero such difference collides with zero.
+body: |-
+  *The idea*
+
+  Two inputs can have the same output even when neither output is zero. Subtracting the inputs gives a single test against zero. The order matters because the fixed factor must stay on the right.
+
+  *The argument*
+
+  *Step 1.* If no nonzero $x$ satisfies $xa=0$, right multiplication by $a$ is injective. Assume there is no such witness [[ring.divisors.aluffi]]. Given equal outputs at $b$ and $c$, distributivity [[ring.divisors.laws]] gives
+  $$(b-c)a=ba-ca=0.$$
+  A nonzero $b-c$ would be forbidden, so $b=c$. This proves injectivity [[ring.divisors.injective]].
+
+  *Step 2.* A witness and zero have equal outputs and distinct inputs. Conversely a nonzero $x$ with $xa=0$ would collide with $0$, since $xa=0=0a$ by [[ring.divisors.laws]], contradicting injectivity. This proves the equivalence. $\blacksquare$
 source:
   path: library/sources/A.p142-145.divisors.json
   part: right.proof
@@ -20,11 +31,25 @@ requires:
 - atom: ring.divisors.laws
   capability: apply
   reason: Use (b − c)a = ba − ca, the zero-difference criterion and 0 · a = 0.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
 steps:
 - id: subtract
-  output: (b − c)a = 0 forces b − c = 0.
+  title: Subtract the inputs
+  output: If no nonzero $x$ satisfies $xa=0$, right multiplication by $a$ is injective.
 - id: collide
-  output: A witness and zero have equal outputs and distinct inputs.
+  title: Compare a witness with zero
+  output: Right multiplication by $a$ is injective exactly when no nonzero $x$ satisfies $xa=0$.
+  after:
+  - subtract
+hypotheses:
+- hypothesis: $a$ belongs to the ring $R$ with identity.
+  used_in:
+  - subtract
+  - collide
 lean:
   path: lean/Arche/Lessons/Rings/ZeroDivisors.lean
   declaration: Arche.ZeroDivisors.rightTest
@@ -33,5 +58,5 @@ proves: ring.divisors.right
 relations:
 - target: grp.homs.injective-iff-trivial-kernel.proof-kernel-test
   relation: same-idea-as
-  reason: Compare a collision with the fibre of the identity. Here subtraction suffices, without
-    the group theorem.
+  reason: Compare a collision with the fibre of the identity. Here subtraction suffices, without the group
+    theorem.

@@ -1,0 +1,46 @@
+id: comb.designs.symmetric.proof
+kind: proof
+cluster: comb-designs
+status: draft
+title: Equality in the variance
+gist: In the extreme case the variance is zero, and a square matrix has a determinant whose square is known.
+body: |-
+  *The idea*
+
+  From $bk=vr$ and $b=v$ we get $r=k$.
+
+  *The argument*
+
+  *Step 1.* Any two different blocks have $\lambda$ common points. By [[comb.designs.fisher.proof-by-variance]] all numbers $x_i$ are equal for $r=k$, and their mean is $\frac{k(r-1)}{b-1}=\frac{k(k-1)}{v-1}=\lambda$.
+
+  *Step 2.* If $v$ is even, $k-\lambda$ is a square. The matrix $N$ is square now, and $\det(N)^2=\det\bigl((k-\lambda)1+\lambda J\bigr)$. The matrix on the right has the eigenvalue $k-\lambda$ with the multiplicity $v-1$ and the eigenvalue $k-\lambda+\lambda v=k^2$ once. So $(k-\lambda)^{v-1}$ is the square of a rational number. As $v-1$ is odd, $k-\lambda$ is a square. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: comb.designs.symmetric
+requires:
+- atom: comb.designs.fisher.proof-by-variance
+  capability: apply
+  reason: Use the formula for the variance.
+- atom: comb.designs.fisher.proof
+  capability: apply
+  reason: Use the product of the incidence matrix with its transpose.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Any two different blocks have $\lambda$ common points.
+  title: Equal intersections
+- id: s2
+  output: If $v$ is even, $k-\lambda$ is a square.
+  title: The determinant
+lean:
+  path: lean/Arche/Lessons/Designs/Symmetric.lean
+  declaration: Arche.Lessons.Designs.Symmetric.symmetric
+  scope: Zero variance and the mean give the common intersection size and the dual design. The rank-one characteristic
+    polynomial gives the two determinant factors, and odd multiplicity gives the square condition for even point
+    count.

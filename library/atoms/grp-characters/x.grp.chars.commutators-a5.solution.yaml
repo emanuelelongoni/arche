@@ -1,0 +1,46 @@
+id: x.grp.chars.commutators-a5.solution
+kind: solution
+cluster: grp-characters
+status: draft
+title: Five sums
+gist: Divide each column by the degrees and add.
+body: |-
+  *The answer*
+
+  The numbers are $300$ for $e$, $32$ for $(12)(34)$, $63$ for $(123)$ and $65$ for each element of order $5$. So every element is a commutator.
+
+  *The argument*
+
+  *Step 1.* The numbers are as stated. By [[grp.chars.commutators]] they are $60$ times
+  $$5,\qquad 1-\tfrac13-\tfrac13+\tfrac15=\tfrac8{15},\qquad 1+\tfrac14-\tfrac15=\tfrac{21}{20},\qquad 1+\tfrac{\varphi+(1-\varphi)}3-\tfrac14=\tfrac{13}{12}.$$
+
+  *Step 2.* All pairs are counted. We have $1\cdot300+15\cdot32+20\cdot63+24\cdot65=300+480+1260+1560=3600=60^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.grp.chars.commutators-a5
+requires:
+- atom: grp.chars.commutators
+  capability: apply
+  reason: Compute the sum for each class.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers are as stated.
+  title: The five numbers
+- id: s2
+  output: All pairs are counted.
+  title: The check
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Characters/CommutatorsA5.lean
+  declaration: Arche.Lessons.Characters.CommutatorsA5.fiveCounts
+  scope: For an order-60 group with the supplied character table, the proved commutator formula gives all five counts,
+    existence and the weighted total. The table and class sizes are problem data, with the two complementary entries
+    allowed to vary.

@@ -1,0 +1,61 @@
+id: comb.games.wythoff.proof
+kind: proof
+cluster: comb-games
+status: draft
+title: Every number once and every difference once
+gist: The pairs contain each positive integer exactly once and each difference exactly once, and this is all that
+  is needed.
+body: |-
+  *The idea*
+
+  Call the pairs $(a_n,b_n)$ cold. Show that no move leads from a cold pair to a cold pair, and that from every other pair some move leads to a cold one.
+
+  *The argument*
+
+  *Step 1.* Every positive integer occurs exactly once among the numbers $a_n$ and $b_n$ with $n\ge1$, and $b_n-a_n=n$. Since $\varphi^2=\varphi+1$, we have $b_n=a_n+n$. The numbers $\varphi$ and $\varphi^2$ are irrational with $\frac1\varphi+\frac1{\varphi^2}=\frac{\varphi+1}{\varphi^2}=1$. Use [[nt.approx.beatty]].
+
+  *Step 2.* No move leads from a cold pair to a cold pair. If stones are taken from one heap only, the other number stays the same. But a number occurs in only one cold pair, and $0$ only in $(0,0)$. If equally many are taken from both, the difference stays the same, and it occurs in only one cold pair.
+
+  *Step 3.* From every pair $(x,y)$ with $x\le y$ that is not cold some move leads to a cold pair. If $x=0$, take all $y$ stones. If $x=b_n$ for some $n\ge1$, then $y\ge x>a_n$, and one can reduce $y$ to $a_n$. Let $x=a_n$ with $n\ge1$. If $y>b_n$, reduce $y$ to $b_n$. If $y<b_n$, let $m=y-x$, so $0\le m<n$. Then $a_m<a_n=x$, and taking $x-a_m$ stones from both heaps leads to $(a_m,a_m+m)=(a_m,b_m)$.
+
+  *Step 4.* The theorem holds. From a pair that is not cold move to a cold pair each time. The other player always has a cold pair. The number of stones decreases, and the last position $(0,0)$ is cold. So the other player is the one who cannot move. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.wythoff
+requires:
+- atom: nt.approx.beatty
+  capability: apply
+  reason: Know that the two sequences contain each number once.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every positive integer occurs exactly once among the numbers $a_n$ and $b_n$ with $n\ge1$, and $b_n-a_n=n$.
+  title: The two properties
+- id: s2
+  output: No move leads from a cold pair to a cold pair.
+  title: No move between two of the pairs
+  after:
+  - s1
+- id: s3
+  output: From every pair $(x,y)$ with $x\le y$ that is not cold some move leads to a cold pair.
+  title: A move to one of the pairs
+  after:
+  - s1
+- id: s4
+  output: The theorem holds.
+  title: The winner
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Games/Wythoff.lean
+  declaration: Arche.Lessons.Games.Wythoff.cert
+  scope: Beatty’s theorem and the golden ratio identity give complementary coordinates and unique gaps, then avoidance
+    and reachability classify all losing pairs. Heaps are unordered, so a smaller total with a shared coordinate
+    or unchanged gap represents a move, and the first six pairs are checked separately.

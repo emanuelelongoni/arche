@@ -1,0 +1,40 @@
+id: comb.tableaux.schur.proof
+kind: proof
+cluster: comb-tableaux
+status: draft
+title: Exchange two neighbouring numbers
+gist: In each row the free entries t and t+1 are exchanged in number, and the tableau stays semistandard.
+body: |-
+  *The idea*
+
+  This is an idea of Bender and Knuth. It is enough to exchange $x_t$ and $x_{t+1}$. For this one needs a bijection that exchanges the numbers of entries $t$ and $t+1$.
+
+  *The argument*
+
+  Fix $t$ with $1\le t<m$. The cases of one row and one column are clear from the definition.
+
+  *Step 1.* In a semistandard tableau call an entry $t$ or $t+1$ *bound* if the other one of the two numbers stands directly below or above it in the same column, and otherwise *free*. In each row the free entries $t$ and $t+1$ stand in neighbouring boxes. A column contains each number at most once, and if it contains $t$ and $t+1$, they are neighbours. In a row the entries $t$ with a $t+1$ below them stand to the left of the free entries $t$. For if $t$ in column $c$ has a $t+1$ below it, each earlier $t$ in the row has below it a number that is greater than $t$ and at most $t+1$. In the same way the entries $t+1$ with a $t$ above them stand to the right of the free entries $t+1$. So the free ones are neighbours.
+
+  *Step 2.* If a row has $a$ free entries $t$ followed by $b$ free entries $t+1$, replace them by $b$ entries $t$ followed by $a$ entries $t+1$; this is a bijection from the semistandard tableaux to themselves that exchanges the numbers of all entries $t$ and $t+1$. The rows still do not decrease. In the columns of free entries there is no other $t$ or $t+1$. So the numbers above are smaller than $t$ and those below are greater than $t+1$, and the columns stay strictly increasing. The same entries are free afterwards. So the same operation leads back. The bound entries come in pairs. So the numbers of all $t$ and all $t+1$ are exchanged, and $s_\lambda$ is invariant under the exchange of $x_t$ and $x_{t+1}$. These exchanges generate all permutations of the variables. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.tableaux.schur
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a semistandard tableau call an entry $t$ or $t+1$ *bound* if the other one of the two numbers stands
+    directly below or above it in the same column, and otherwise *free*.
+  title: Free entries
+- id: s2
+  output: If a row has $a$ free entries $t$ followed by $b$ free entries $t+1$, replace them by $b$ entries $t$
+    followed by $a$ entries $t+1$; this is a bijection from the semistandard tableaux to themselves that exchanges
+    the numbers of all entries $t$ and $t+1$.
+  title: The exchange
+  after:
+  - s1

@@ -1,0 +1,61 @@
+id: nt.analytic.newman.proof
+kind: proof
+cluster: nt-analytic
+status: draft
+title: A factor that vanishes at the critical points
+gist: Integrate the difference around a large circle, with a factor that removes the growth near the imaginary axis.
+body: |-
+  *The idea*
+
+  This is a proof by Newman. Let $g_T(z)=\int_0^Tf(t)e^{-zt}dt$, which is holomorphic on $\mathbb C$. One has to show $g_T(0)\to g(0)$. The functions $e^{zT}$ and $1+\frac{z^2}{R^2}$ are $1$ at $z=0$, so one may multiply by them.
+
+  *The argument*
+
+  Let $|f|\le B$ and $R>0$. By compactness there is $\delta>0$ such that $g$ is holomorphic on an open convex set that contains $K=\{|z|\le R,\ \operatorname{Re}z\ge-\delta\}$. Let $C$ be the border of $K$, let $C_+$ be its part with $\operatorname{Re}z>0$ and $C_-$ the rest. Let $x=\operatorname{Re}z$.
+
+  *Step 1.* We have
+  $$g(0)-g_T(0)=\frac1{2\pi i}\int_C\bigl(g(z)-g_T(z)\bigr)e^{zT}\Bigl(1+\frac{z^2}{R^2}\Bigr)\frac{dz}z.$$
+  Let $h(z)$ be the function in front of $\frac{dz}z$. Then $\frac{h(z)-h(0)}z$ is holomorphic, also at $0$ after a value is chosen. By [[ana.conformal.star]] it has a primitive on the convex set, so its integral along $C$ is $0$. And $\int_C\frac{dz}z=2\pi i$.
+
+  *Step 2.* The integral over $C_+$ is at most $\frac{2\pi B}R$ in absolute value. For $x>0$ we have $|g(z)-g_T(z)|\le B\int_T^\infty e^{-xt}dt=\frac{Be^{-xT}}x$. For $|z|=R$ we have $\bigl|e^{zT}\bigl(1+\frac{z^2}{R^2}\bigr)\frac1z\bigr|=e^{xT}\frac{2|x|}{R^2}$, because $\frac1z+\frac z{R^2}=\frac{2x}{R^2}$. The product is at most $\frac{2B}{R^2}$, and the path has the length $\pi R$.
+
+  *Step 3.* On $C_-$ treat $g$ and $g_T$ separately. The function $g_T$ is holomorphic on $\mathbb C$. So one may replace $C_-$ by the half circle $|z|=R$, $x\le0$, without changing the integral; the region between does not contain $0$ and lies in the convex half plane $x<0$ except for its two ends. There $|g_T(z)|\le B\int_0^Te^{-xt}dt\le\frac{Be^{-xT}}{|x|}$. So this integral is at most $\frac{2\pi B}R$ as in the second step. In the integral with $g$ the function is bounded by a number that does not depend on $T$, since $|e^{zT}|\le1$. For $x<0$ it tends to $0$ as $T\to\infty$. By [[ana.measure.dominated]] the integral tends to $0$.
+
+  *Step 4.* The theorem holds. The upper limit of $|g(0)-g_T(0)|$ for $T\to\infty$ is at most $\frac{2B}R$. As $R$ is arbitrary, it is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.analytic.newman
+requires:
+- atom: ana.conformal.star
+  capability: apply
+  reason: Integrate along a closed path in a convex set.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Let T tend to infinity on the left part of the path.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $g(0)-g_T(0)=\frac1{2\pi i}\int_C\bigl(g(z)-g_T(z)\bigr)e^{zT}\Bigl(1+\frac{z^2}{R^2}\Bigr)\frac{dz}z$.
+  title: A formula for the difference
+- id: s2
+  output: The integral over $C_+$ is at most $\frac{2\pi B}R$ in absolute value.
+  title: The right half circle
+  after:
+  - s1
+- id: s3
+  output: On $C_-$ treat $g$ and $g_T$ separately.
+  title: The left side
+  after:
+  - s1
+- id: s4
+  output: The theorem holds.
+  title: The limit
+  after:
+  - s2
+  - s3

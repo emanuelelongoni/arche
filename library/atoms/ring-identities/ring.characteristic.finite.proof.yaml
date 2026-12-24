@@ -1,0 +1,63 @@
+id: ring.characteristic.finite.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Subtracting two equal multiples
+gist: Subtracting repeated values in a finite list of multiples produces a positive return.
+body: |-
+  *The idea*
+
+  The first few multiples may all miss zero. A collision anywhere in the list is enough, because subtraction shifts the earlier occurrence back to zero.
+
+  *The argument*
+
+  *Step 1.* There are indices $0\le i<j$ with $i1=j1$. Write $N$ for the number of elements of the ring. List the $N+1$ sums
+  $$0,\ 1,\ 2\cdot 1,\ \ldots,\ N\cdot 1.$$
+  There are only $N$ places for their values, so some value occurs at least twice.
+
+  *Step 2.* The characteristic is positive. Subtract the earlier sum from the later one. The first $i$ summands cancel, leaving
+  $$(j-i)1=j1-i1=0.$$
+  Since $j-i>0$, the set of positive returns has a least member. This works even for the zero ring, where the first two sums already agree. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: apply
+  reason: Infer positivity from the positive difference of the two indices.
+- atom: tech.pigeonhole-on-powers
+  capability: apply
+  reason: Apply the finite repetition argument to additive powers of one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find a collision
+  output: There are indices $0\le i<j$ with $i1=j1$.
+  after: []
+- id: s2
+  title: Subtract
+  output: The characteristic is positive.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is finite.
+  used_in:
+  - s1
+- hypothesis: The ring has an identity 1, whose multiples are counted.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.finitePositive
+  scope: A repeated pair in the sequence of multiples produces a positive annihilating difference.
+techniques:
+- atom: tech.pigeonhole-on-powers
+  citation: Equal additive powers yield a positive return by subtraction.
+  span: whole
+proves: ring.characteristic.finite

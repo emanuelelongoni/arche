@@ -1,0 +1,31 @@
+id: x.ring.nilradical.ideal
+kind: problem
+cluster: ring-spectrum
+status: draft
+title: An ideal test using powers
+gist: Prove the ideal property of nilpotents directly from vanishing powers.
+body: Let $R$ be a commutative ring with identity. Prove directly that the set of all nilpotent elements [[ring.spec.nil]]
+  of $R$ is an ideal [[ring.split.ideals]]. Do not use prime ideals or a description as an intersection.
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 26
+  last: 26
+references: []
+requires:
+- atom: ring.spec.nil
+  capability: read
+  reason: Use a positive exponent that may vary from element to element.
+- atom: ring.split.ideals
+  capability: read
+  reason: Identify the additive and absorption checks.
+exercises:
+- atom: ring.spec.nil
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+- atom: tech.expand-a-power-of-a-sum-of-commuting-nilpotents
+  capability: select
+cue: unnamed
+difficulty:
+- idea

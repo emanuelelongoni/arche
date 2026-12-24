@@ -1,0 +1,17 @@
+id: prob.concentration.chi-square
+kind: statement
+cluster: prob-concentration
+status: draft
+title: The length of a Gaussian vector
+gist: The square of the length of a random Gaussian vector is very close to the dimension.
+body: |-
+  Let $Z_1,\ldots,Z_k$ be independent with the density $\frac1{\sqrt{2\pi}}e^{-x^2/2}$, and let $Q=Z_1^2+\cdots+Z_k^2$. Then $E(Q)=k$, and for $0<\varepsilon<1$
+  $$P(Q\ge(1+\varepsilon)k)\le e^{-k\varepsilon^2/12},\qquad P(Q\le(1-\varepsilon)k)\le e^{-k\varepsilon^2/4}.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.gaussian
+  capability: read
+  reason: Know independent standard Gaussian variables.

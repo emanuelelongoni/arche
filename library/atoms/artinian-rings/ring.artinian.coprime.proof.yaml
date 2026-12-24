@@ -1,0 +1,60 @@
+id: ring.artinian.coprime.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: A common maximal ideal would identify both ideals
+gist: A proper sum of the powers would force the maximal ideals to coincide.
+body: |-
+  *The idea*
+
+  If the sum missed $1$, both powers would fit inside a single maximal ideal. Each power already determines which maximal ideal that must be.
+
+  *The argument*
+
+  *Step 1.* If $M^k+N^l\ne R$, some maximal ideal $P$ contains both powers. The sum is then a proper ideal of the commutative ring with identity. Apply [[ring.maximal.above]] to it and take the other summand zero to get $$M^k\subseteq P,\qquad N^l\subseteq P.$$
+
+  *Step 2.* The powers are coprime. As $M,N,P$ are maximal and both exponents positive, [[ring.artinian.power-containment]] would give $M=P=N$. That contradicts distinctness, so $M^k+N^l=R$ as required by [[ring.crt.comaximal]]. $\blacksquare$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 7
+  last: 7
+references: []
+requires:
+- atom: ring.maximal.above
+  capability: apply
+  reason: Enlarge the sum if proper.
+- atom: ring.artinian.power-containment
+  capability: apply
+  reason: Identify the same maximal ideal twice.
+- atom: ring.crt.comaximal
+  capability: read
+  reason: Translate the contradiction about a proper sum into coprimality.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Enlarge a proper sum
+  output: If $M^k+N^l\ne R$, some maximal ideal $P$ contains both powers.
+  after: []
+- id: s2
+  title: Identify the common ideal
+  output: The powers are coprime.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
+  declaration: Arche.ArtinianProducts.coprime
+  scope: Ideal.exists_le_maximal on a proper sum, then powerInside twice. IsCoprime is translated by Ideal.isCoprime_iff_sup_eq.
+proves: ring.artinian.coprime
+hypotheses:
+- hypothesis: $R$ is commutative with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $M,N$ are distinct maximal ideals and $k,l\ge1$.
+  used_in:
+  - s2

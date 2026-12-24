@@ -1,0 +1,18 @@
+id: lin.exterior.adjugate
+kind: statement
+cluster: lin-exterior
+status: draft
+title: The adjugate matrix
+gist: Without any division, every square matrix has a partner whose product with it is a scalar matrix.
+body: |-
+  Let $A$ be an $n$ by $n$ matrix over a commutative ring $R$, with $n\ge1$. Let $\operatorname{adj}(A)$ be the matrix whose entry in row $i$ and column $j$ is $(-1)^{i+j}$ times the determinant of the matrix that remains when row $j$ and column $i$ of $A$ are removed. Then
+  $$A\operatorname{adj}(A)=\operatorname{adj}(A)A=(\det A)I.$$
+  For a column $b$, the entry $i$ of $\operatorname{adj}(A)b$ is the determinant of the matrix that arises from $A$ when column $i$ is replaced by $b$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinants of the smaller matrices that become entries.

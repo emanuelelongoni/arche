@@ -3,18 +3,25 @@ kind: statement
 cluster: sylow
 status: draft
 body: |-
-  **Theorem (the number of Sylow subgroups).** Let $G$ be a finite group of order $p^n m$ with $p \nmid m$, let $S$ be a Sylow $p$-subgroup of $G$, and let $n_p$ be the number of Sylow $p$-subgroups of $G$. Then:
+  *The statement*
+
+  Let $G$ be a finite group of order $p^n m$ with $p \nmid m$, let $S$ be a Sylow $p$-subgroup of $G$, and let $n_p$ be the number of Sylow $p$-subgroups of $G$. Then:
 
   1. $n_p = [G : N_G(S)]$, so $n_p$ divides $|G|$;
   2. $n_p \equiv 1 \pmod p$;
   3. $[G : S] = n_p \cdot [N_G(S) : S]$ and $[G : S] = m$, so $n_p$ divides $m$.
 
-  Part 2 does not need the conjugacy theorem; parts 1 and 3 do. The equality $[G:S] = m$ in part 3 is the next theorem.
+  *What each part needs*
+
+  Part 2 does not need the conjugacy theorem; parts 1 and 3 do. Part 2 is stated apart, with its own proofs, as [[grp.sylow.number-is-one-modulo-p]]. Parts 1 and 3 need [[grp.sylow.conjugacy]], which makes the Sylow $p$-subgroups a single orbit of $G$ under conjugation. The equality $[G:S] = m$ in part 3 is [[grp.sylow.maximal-has-full-order]].
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 144
   last: 152
-references: []
+references:
+- grp.sylow.conjugacy
+- grp.sylow.maximal-has-full-order
+- grp.sylow.number-is-one-modulo-p
 relations:
 - relation: uses
   target: grp.actions.number-of-conjugates
@@ -25,7 +32,30 @@ relations:
   reason: Both say that a number of p-subgroups is 1 modulo p, but the subgroups of a given order below
     the full power need not be conjugate, and the number of conjugates of one of them need not be 1 modulo
     p.
+- relation: generalises
+  target: grp.sylow.number-is-one-modulo-p
+  reason: That statement is part 2 alone, separated because it does not use conjugacy.
+- relation: uses
+  target: grp.sylow.conjugacy
+  reason: Parts 1 and 3 count the orbit of S under conjugation, and conjugacy says that this orbit is
+    every Sylow p-subgroup.
+- relation: uses
+  target: grp.sylow.maximal-has-full-order
+  reason: It gives |S| = p^n, hence [G:S] = m in part 3.
 requires:
 - atom: grp.sylow.sylow-subgroup
   capability: read
   reason: The congruence and divisibility conditions count Sylow subgroups of the given prime.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Parts 1 and 3 are stated with the normaliser of S and its index.
+title: The number of Sylow subgroups
+gist: The Sylow p-subgroups number the index of the normaliser of one of them, which is a divisor of m
+  and is 1 modulo p.
+parts:
+- id: statement
+  title: The statement
+- id: needs
+  title: What each part needs
+  reason: The congruence holds before conjugacy is known and the two index statements do not, which is
+    why the congruence has its own atom.

@@ -1,0 +1,23 @@
+id: logic.sets.wetzel
+kind: statement
+cluster: logic-sets
+status: draft
+title: Wetzel's problem
+gist: Whether many functions can take only few values at each point depends on the continuum hypothesis.
+body: |-
+  The following are equivalent.
+
+  (1) The continuum hypothesis: every uncountable subset of $\mathbb R$ has the same size as $\mathbb R$.
+
+  (2) There is an uncountable set $F$ of holomorphic functions $\mathbb C\to\mathbb C$ such that for each $z\in\mathbb C$ the set $\{f(z):f\in F\}$ is countable.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.sierpinski-plane
+  capability: read
+  reason: Know the continuum hypothesis.
+- atom: ana.complex.identity
+  capability: read
+  reason: Know when two holomorphic functions are equal.

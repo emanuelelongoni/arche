@@ -1,0 +1,27 @@
+id: top.haar.unitary
+kind: statement
+cluster: top-haar
+status: draft
+title: Representations can be made unitary
+gist: The mean of a scalar product over the group is a scalar product that the group preserves, so representations
+  fall apart into irreducible ones.
+body: |-
+  Let $\varrho$ be a representation of a compact group $G$ on $V$.
+
+  (a) There is a scalar product on $V$ with $\langle\varrho(x)v,\varrho(x)w\rangle=\langle v,w\rangle$ for all $x\in G$.
+
+  (b) $V$ is the direct sum of subspaces that are mapped to themselves and on which $G$ acts irreducibly.
+
+  (c) The set $V^G$ of all $v$ with $\varrho(x)v=v$ for all $x$ is a subspace of the dimension $I(\chi)$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.haar.representation
+  capability: read
+  reason: Know representations of compact groups.
+relations:
+- relation: generalises
+  target: grp.extensions.maschke-over-real-or-complex
+  reason: This is the case of a finite group.

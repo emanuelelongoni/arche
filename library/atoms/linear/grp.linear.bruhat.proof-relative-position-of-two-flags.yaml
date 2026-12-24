@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of the Bruhat decomposition (statements 1 and 3): two flags always have a common adapted basis, up to order.**
+  **Proof of [[grp.linear.bruhat]] (statements 1 and 3): two flags always have a common adapted basis, up to order.**
 
   *Idea.* A matrix $g$ is known up to right multiplication by $B$ once the flag $g \cdot \mathcal{V}$ is known, and left multiplication by $B$ is what keeps $\mathcal{V}$ in place. So a double coset is a way for a second flag to sit relative to the standard one. Two flags turn out to be spanned by one and the same basis, read in two orders, and the permutation relating the orders is all there is to know.
 
@@ -15,7 +15,7 @@ body: |-
 
   $$V'_{\sigma(j) - 1} \cap W'_j \subseteq W'_{j-1}. \qquad (\dagger)$$
 
-  As in Proof A of [[grp.linear.flag-action]], $x_1, \dots, x_j$ is a basis of $W'_j$ for every $j$, because $x_j \in W'_j$ and $x_j \notin W'_{j-1}$.
+  As in [[grp.linear.flag-action.proof-adapt-a-basis-to-the-flag]], $x_1, \dots, x_j$ is a basis of $W'_j$ for every $j$, because $x_j \in W'_j$ and $x_j \notin W'_{j-1}$.
 
   *$\sigma$ is injective.* Suppose $\sigma(j) = \sigma(k) = i$ with $j < k$. By $(\dagger)$ for $j$, $x_j \notin V'_{i-1}$: otherwise $x_j \in V'_{i-1} \cap W'_j \subseteq W'_{j-1}$. Since $V'_i$ has dimension one more than $V'_{i-1}$ and $x_j, x_k \in V'_i$ with $x_j \notin V'_{i-1}$, there is a scalar $c$ with $x_k - c\,x_j \in V'_{i-1}$. Also $x_k - c\,x_j \in W'_k$, since $x_j \in W'_j \subseteq W'_k$. By $(\dagger)$ for $k$, $x_k - c\,x_j \in W'_{k-1}$. But $x_j \in W'_j \subseteq W'_{k-1}$, so $x_k \in W'_{k-1}$, contrary to the choice of $x_k$.
 
@@ -53,7 +53,9 @@ proves: grp.linear.bruhat
 scope_review: reconciled
 references:
 - grp.linear.borel-subgroup
+- grp.linear.bruhat
 - grp.linear.flag-action
+- grp.linear.flag-action.proof-adapt-a-basis-to-the-flag
 - grp.linear.regular-action-on-bases
 annotations:
   uses_note:

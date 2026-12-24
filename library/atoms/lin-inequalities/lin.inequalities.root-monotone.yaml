@@ -1,0 +1,18 @@
+id: lin.inequalities.root-monotone
+kind: statement
+cluster: lin-inequalities
+status: draft
+title: The square root preserves the order
+gist: For positive matrices A at most B implies that the root of A is at most the root of B.
+body: |-
+  For Hermitian $n$ by $n$ matrices we write $A\le B$ if $B-A$ is positive semidefinite.
+
+  (Löwner) If $0\le A\le B$, then $\sqrt A\le\sqrt B$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.square-root
+  capability: read
+  reason: Know the positive root of a positive operator.

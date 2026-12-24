@@ -1,0 +1,18 @@
+id: nt.analytic.zeta-strip
+kind: statement
+cluster: nt-analytic
+status: draft
+title: The zeta function to the left of one
+gist: After subtracting a simple pole the zeta function continues to the half plane on the right of zero.
+body: |-
+  Let $\{x\}=x-\lfloor x\rfloor$. For $\operatorname{Re}s>1$
+  $$\zeta(s)=\frac s{s-1}-s\int_1^\infty\{x\}\,x^{-s-1}\,dx.$$
+  The integral converges and is holomorphic for $\operatorname{Re}s>0$. So the formula defines a holomorphic function $\zeta$ on the half plane $\operatorname{Re}s>0$ without the point $1$, and $\zeta(s)-\frac1{s-1}$ is holomorphic at $s=1$ too.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.zeta
+  capability: read
+  reason: Know the zeta function.

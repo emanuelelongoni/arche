@@ -1,0 +1,24 @@
+id: x.ana.semigroups.taylor
+kind: problem
+cluster: ana-semigroups
+status: draft
+title: Taylor's formula for functions without derivatives
+gist: Recover a continuous function at a distant point from its differences near one point.
+body: |-
+  Let $f:\mathbb R\to\mathbb R$ be bounded and uniformly continuous. For $h>0$ let $(\Delta_hf)(x)=f(x+h)-f(x)$. Show that for each $t\ge0$
+  $$f(x+t)=\lim_{h\to0}\sum_{k=0}^\infty\frac{t^k}{k!}\,\frac{(\Delta_h^kf)(x)}{h^k},$$
+  uniformly in $x$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.semigroups.chernoff
+  capability: read
+  reason: Know how powers are compared with exponentials.
+exercises:
+- atom: ana.semigroups.chernoff
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

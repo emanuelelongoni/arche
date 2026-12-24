@@ -1,0 +1,23 @@
+id: ring.chains.polynomial
+kind: statement
+cluster: ideal-chains
+status: draft
+title: Chain conditions in one polynomial variable
+gist: Over a field, ideals in one polynomial variable satisfy ACC, but the powers of the variable give a strict
+  descent.
+body: |-
+  Let $K$ be a field [[ring.witt.field]] and $K[X]$ the polynomial ring in one indeterminate [[ring.content.polynomials]]. Then $K[X]$ is Noetherian and is not Artinian [[ring.chains.conditions]].
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Fix field coefficients in the one-variable assertion.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use formal polynomials in a single variable.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Read the ascent and descent conclusions separately.

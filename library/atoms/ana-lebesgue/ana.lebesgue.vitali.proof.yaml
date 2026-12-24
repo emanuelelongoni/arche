@@ -1,0 +1,34 @@
+id: ana.lebesgue.vitali.proof
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: The largest first
+gist: Always choose the largest ball that does not meet the balls chosen before.
+body: |-
+  *The idea*
+
+  A ball that is not chosen meets a chosen ball that is at least as large.
+
+  *The argument*
+
+  *Step 1.* The greedy choice has both properties. Go through the balls in the order of decreasing radius, and choose a ball if it does not meet the balls already chosen. Let $B_j$ not be chosen. Then it meets a chosen $B_i$ with $r_i\ge r_j$. For $x\in B_j$ and a common point $y$ of $B_i$ and $B_j$ we have $d(x,x_i)\le d(x,x_j)+d(x_j,y)+d(y,x_i)<r_j+r_j+r_i\le3r_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.vitali
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The greedy choice has both properties.
+  title: The choice
+lean:
+  path: lean/Arche/Lessons/LebesgueMeasure/Vitali.lean
+  declaration: Arche.Lessons.LebesgueMeasure.Vitali.triples
+  scope: For a finite family of open metric balls, greedy selection gives disjoint balls whose triples cover the
+    union. At each maximum radius the recursion discards intersecting balls immediately and uses a common point
+    for the three-distance bound.

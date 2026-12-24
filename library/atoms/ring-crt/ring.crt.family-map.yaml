@@ -1,0 +1,28 @@
+id: ring.crt.family-map
+kind: statement
+cluster: ring-crt
+status: draft
+title: Simultaneous reduction to quotient rings
+gist: The kernel of simultaneous reduction is the intersection of the ideals.
+body: |-
+  Let $I_1,\ldots,I_n$ be two-sided ideals of a ring $R$ with identity, $n\ge1$. Use coordinatewise operations on the product. Then
+  $$\Phi\colon R\longrightarrow\prod_{i=1}^n R/I_i,\qquad \Phi(r)=(r+I_i)_{i=1}^n$$
+  is a ring homomorphism and $\ker\Phi=\bigcap_{i=1}^n I_i$. Neither coprimeness nor commutativity is required.
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Interpret each coordinate as a class in a quotient ring.
+- atom: ring.forced.map
+  capability: read
+  reason: Read preservation of the ring operations and identity.
+- atom: ring.forced.kernel
+  capability: read
+  reason: Identify the set sent to the zero tuple.
+relations:
+- relation: illuminates
+  target: ring.crt.kernel
+  reason: The two-coordinate map is the case of two ideals in this family.

@@ -1,0 +1,44 @@
+id: ring.roots.cyclotomic-prime-power.proof
+kind: proof
+cluster: ring-roots
+status: draft
+title: Shift by one
+gist: After the shift all lower coefficients are divisible by p, and the constant one only once.
+body: |-
+  *The idea*
+
+  This is Eisenstein's argument. Modulo $p$ the polynomial is a power of $X-1$. So the factors would be such powers too, and at $X=1$ both would be divisible by $p$.
+
+  *The argument*
+
+  *Step 1.* Modulo $p$ we have $\Phi=(X-1)^{(p-1)q}$, and $\Phi(1)=p$. Modulo $p$ we have $X^{pq}-1=(X-1)^{pq}$ and $X^q-1=(X-1)^q$, as $q$ and $pq$ are powers of $p$. In the ring of polynomials over $\mathbb F_p$ one may cancel. The second claim follows from the sum with $p$ terms.
+
+  *Step 2.* There is no factorisation. Suppose that $\Phi=gh$ with rational polynomials of positive degree. By [[ring.content.gauss]] one may choose them with integer coefficients, and as $\Phi$ has the leading coefficient $1$, also with leading coefficients $1$. Modulo $p$ both divide a power of $X-1$, so both are powers of $X-1$ with positive exponents. So $g(1)$ and $h(1)$ are divisible by $p$, and $\Phi(1)$ is divisible by $p^2$. But $\Phi(1)=p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.roots.cyclotomic-prime-power
+requires:
+- atom: ring.content.gauss
+  capability: apply
+  reason: Pass from rational to integral factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Modulo $p$ we have $\Phi=(X-1)^{(p-1)q}$, and $\Phi(1)=p$.
+  title: The shifted polynomial
+- id: s2
+  output: There is no factorisation.
+  title: No factorisation
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/PolynomialRoots/CyclotomicPrimePower.lean
+  declaration: Arche.Lessons.PolynomialRoots.CyclotomicPrimePower.noFactors
+  scope: The rational geometric sum is irreducible, with k here one less than the exponent in the statement. Frobenius
+    and cancellation give the reduction, then Gauss’s lemma and evaluation at one exclude two positive-degree factors.

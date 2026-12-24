@@ -1,0 +1,18 @@
+id: grp.geometric.generators
+kind: statement
+cluster: grp-geometric
+status: draft
+title: The generators hardly matter
+gist: Two finite generating sets give distances that differ at most by a constant factor.
+body: |-
+  Let $S$ and $T$ be finite generating sets of a group $G$. There is $C\ge1$ with
+  $$\tfrac1C\,d_T(g,h)\le d_S(g,h)\le C\,d_T(g,h)\qquad\text{for all }g,h\in G.$$
+  So $b_S(n)\le b_T(Cn)$ and $b_T(n)\le b_S(Cn)$ for all $n$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.geometric.word-metric
+  capability: read
+  reason: Know the word metric.

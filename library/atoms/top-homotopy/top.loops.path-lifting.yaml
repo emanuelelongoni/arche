@@ -1,0 +1,22 @@
+id: top.loops.path-lifting
+kind: statement
+cluster: top-homotopy
+status: draft
+title: Measuring the angle along a path
+gist: Along a continuous path on the circle the angle can be followed without jumps.
+body: Let $S^1$ be the set of all complex numbers $z$ with $|z|=1$, and let $e(t)=e^{2\pi it}$ for $t\in\mathbb
+  R$. Let $\alpha:[0,1]\to S^1$ be continuous and let $x\in\mathbb R$ with $e(x)=\alpha(0)$. There is exactly one
+  continuous map $\widetilde\alpha:[0,1]\to\mathbb R$ with $\widetilde\alpha(0)=x$ and $e(\widetilde\alpha(s))=\alpha(s)$
+  for all $s$. It is called the *lift* of $\alpha$ that begins at $x$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: Know paths.
+relations:
+- relation: specialises
+  target: top.gear.lifting
+  reason: There paths are lifted along any covering.

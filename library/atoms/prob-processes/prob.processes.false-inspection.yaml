@@ -1,0 +1,17 @@
+id: prob.processes.false-inspection
+kind: refuted-claim
+cluster: prob-processes
+status: draft
+title: The interval around a fixed time has the mean length
+gist: One may think that a passenger who arrives at a fixed time finds a gap between buses of the usual mean length.
+body: Let buses arrive at the times of a Poisson process with the rate $\lambda$, and let $t>0$. The mean length
+  of the interval between two neighbouring buses in which $t$ lies is $\frac1\lambda$. Here the time $0$ counts
+  as the time of a bus.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.processes.poisson
+  capability: read
+  reason: Know the waiting times of the process.

@@ -1,0 +1,22 @@
+id: ring.euclid.compose
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Strictly increasing changes of norm
+gist: A strictly increasing map of the natural numbers preserves and reflects the Euclidean pair conditions.
+body: Let $R$ be an integral domain [[ring.forced.domain]], $\delta:R\setminus\{0\}\to\mathbb N$ any function
+  and $f:\mathbb N\to\mathbb N$ strictly increasing. Then $(R,\delta)$ is a Euclidean pair [[ring.euclid.norm]]
+  if and only if $(R,f\circ\delta)$ is a Euclidean pair.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 10
+  last: 10
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Ensure products of inputs remain in the domain of the composite.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Apply both pair tests to each of the two functions.

@@ -1,0 +1,19 @@
+id: geo.surfaces.curvature
+kind: statement
+cluster: geo-surfaces
+status: draft
+title: The curvatures of a surface
+gist: At each point a surface has two principal directions, in which it bends most and least.
+body: |-
+  Let $X$ be a patch. At each point there is exactly one linear map $A$ of the tangent plane with $A(X_u)=-N_u$ and $A(X_v)=-N_v$, the *shape operator*. It is self-adjoint. Its eigenvalues $\kappa_1,\kappa_2$ are called the *principal curvatures*, $K=\kappa_1\kappa_2$ the *Gauss curvature* and $H=\frac{\kappa_1+\kappa_2}2$ the *mean curvature*. Then
+  $$K=\frac{LP-M^2}{EG-F^2},\qquad H=\frac{EP-2FM+GL}{2(EG-F^2)}.$$
+
+  Let $\gamma$ be a curve on the surface, parametrised by arc length, with two continuous derivatives. Then $\langle\gamma'',N\rangle=\langle A\gamma',\gamma'\rangle$. If $\gamma'$ has the angle $\varphi$ with an eigenvector for $\kappa_1$, this number is $\kappa_1\cos^2\varphi+\kappa_2\sin^2\varphi$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.surfaces.patch
+  capability: read
+  reason: Know the two fundamental forms.

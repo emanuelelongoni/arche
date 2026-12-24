@@ -1,0 +1,18 @@
+id: nt.sieves.selberg
+kind: statement
+cluster: nt-sieves
+status: draft
+title: Selberg's sieve
+gist: An upper bound for the sifted sum is obtained from a square, and the best square can be computed.
+body: |-
+  Use the notation of [[nt.sieves.legendre]], and let $0<g(p)<1$ for all primes $p\mid P$. For $d\mid P$ let $h(d)=\prod_{p\mid d}\frac{g(p)}{1-g(p)}$. For $z\ge1$ let $H=\sum_{d\mid P,\,d\le z}h(d)$. Then
+  $$S\le\frac XH+\sum_{\substack{d_1,d_2\mid P\\d_1,d_2\le z}}|r_{[d_1,d_2]}|,$$
+  where $[d_1,d_2]$ is the least common multiple.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.sieves.legendre
+  capability: read
+  reason: Know the sieve formula and its error terms.

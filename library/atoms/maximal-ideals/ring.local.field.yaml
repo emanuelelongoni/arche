@@ -1,0 +1,26 @@
+id: ring.local.field
+kind: example
+cluster: maximal-ideals
+status: draft
+title: A field as a local ring
+gist: Every field is a local ring whose maximal ideal is zero.
+body: |-
+  A field $F$ is local, with $\{0\}$ as its unique maximal ideal. In fact every nonzero element of $F$ has an inverse, whereas $0b=0\ne1$ for every $b\in F$. Consequently
+  $$N(F)=\{0\}.$$
+  This set is an ideal because differences and multiples of zero vanish. By [[ring.local.nonunits]] the field is local and this ideal is the unique maximal ideal. For instance, in $\mathbb Q$ even $2$ is a unit, with inverse $1/2$, so no proper ideal can contain it.
+requires:
+- atom: ring.witt.field
+  capability: apply
+  reason: Use the inverse axiom and the distinction between $0$ and $1$.
+- atom: ring.local.nonunits
+  capability: apply
+  reason: Identify the ideal of nonunits with the maximal ideal.
+source:
+  path: library/evidence/local-criteria.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/LocalCriteria.lean
+  declaration: Arche.LocalCriteria.fieldCase
+  scope: The bottom ideal contains exactly the nonunits by the field unit test. The ideal criterion yields
+    locality.

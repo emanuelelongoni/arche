@@ -1,0 +1,82 @@
+id: nt.modular.korselt.proof
+kind: proof
+cluster: nt-modular
+status: draft
+title: Testing one prime at a time
+gist: The base p detects a repeated prime factor, a primitive root detects the exponent, and Fermat's theorem gives
+  the way back.
+body: |-
+  *The idea*
+
+  If $n$ has no repeated prime factor, a congruence modulo $n$ is the same as a congruence modulo each prime factor. Modulo a prime $p$ the powers of $a$ repeat after $p-1$ steps. So the exponent $n$ acts like $1$ if $n-1$ is a multiple of $p-1$. For the converse one needs bases that see every failure, and there is one for each condition.
+
+  *The argument*
+
+  *Step 1.* If (a) holds, no square of a prime divides $n$. Suppose $p^2$ divides $n$ for a prime $p$. Then $n\ge2$, and (a) with $a=p$ gives $p^n\equiv p\pmod{p^2}$. But $p^2$ divides $p^n$. So $p^2$ divides $p$, which is false.
+
+  *Step 2.* If (a) holds and $p$ is a prime dividing $n$, then $p-1$ divides $n-1$. Let $g$ be an integer whose class generates the group of units modulo $p$, which is cyclic of order $p-1$ [[grp.foundations.units-mod-prime-cyclic]]. By (a), $g^n\equiv g\pmod p$. The class of $g$ is invertible, so $g^{n-1}\equiv1\pmod p$. The order $p-1$ of this class therefore divides $n-1$ [[grp.foundations.order-of-element]].
+
+  *Step 3.* If (b) holds and $p$ is a prime dividing $n$, then $a^n\equiv a\pmod p$ for every integer $a$. If $p$ divides $a$, both sides are $0$ modulo $p$, since $n\ge1$. If not, then $a^{p-1}\equiv1\pmod p$ [[grp.cosets.fermat-euler]]. Since $n-1$ is a multiple of $p-1$, also $a^{n-1}\equiv1$, and multiplying by $a$ gives the claim.
+
+  *Step 4.* If (b) holds, then $n$ divides $a^n-a$ for every integer $a$. By the first condition in (b), $n$ is a product of distinct primes, and for $n=1$ the product is empty. Each of these primes divides $a^n-a$ by the third step, and then so does their product. $\blacksquare$
+
+  *Remarks*
+
+  The first step uses a base that is not prime to $n$, and the second uses a single base for each prime. So (a) follows already if the congruence holds for these few bases. They can only be written down when the factors of $n$ are known.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.korselt
+requires:
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: Choose a base whose order modulo $p$ is as large as possible.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Raise $a^{p-1}\equiv1$ to a power.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Conclude that the order divides an exponent that gives $1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If (a) holds, no square of a prime divides $n$.
+  title: A repeated prime factor is detected by the base p
+- id: s2
+  output: If (a) holds and $p$ is a prime dividing $n$, then $p-1$ divides $n-1$.
+  title: A primitive root detects the exponent
+- id: s3
+  output: If (b) holds and $p$ is a prime dividing $n$, then $a^n\equiv a\pmod p$ for every integer $a$.
+  title: The congruence modulo each prime
+- id: s4
+  output: If (b) holds, then $n$ divides $a^n-a$ for every integer $a$.
+  title: Put the primes together
+  after:
+  - s3
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: Condition (a), for the direction from (a) to (b).
+  used_in:
+  - s1
+  - s2
+- hypothesis: Condition (b), for the direction from (b) to (a).
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Modular/Korselt.lean
+  declaration: Arche.Lessons.Modular.Korselt.korselt
+  scope: For every positive modulus including 1, the integer divisibility condition is equivalent to squarefreeness
+    and the prime exponent conditions. The proof tests each prime and a lifted generator from Mathlib, then combines
+    Fermat congruences over distinct primes.

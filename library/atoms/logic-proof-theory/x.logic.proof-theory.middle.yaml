@@ -1,0 +1,28 @@
+id: x.logic.proof-theory.middle
+kind: problem
+cluster: logic-proof-theory
+status: draft
+title: Find a statement in the middle
+gist: Compute formulas between two given ones that use only the common symbols.
+body: |-
+  Find a formula $I$ as in Craig's theorem for $A\to B$.
+
+  (a) $A=\forall x\,(P(x)\to Q(x))\land P(c)$ and $B=\forall x\,(Q(x)\to R(x))\to\exists x\,R(x)$.
+
+  (b) $A=\forall x\,\exists y\,(S(x,y)\land\neg S(y,x))$ and $B=\exists x\,\exists y\,\bigl((S(x,y)\land U(x))\lor(S(x,y)\land\neg U(x))\bigr)$.
+
+  (c) Show that $I$ is $\top$ or $\bot$ if $A$ and $B$ have no relation symbol in common, and conclude that then $\neg A$ or $B$ is valid.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.interpolation
+  capability: read
+  reason: Know what an interpolant is.
+exercises:
+- atom: logic.proof-theory.interpolation
+  capability: apply
+cue: named
+difficulty:
+- notation

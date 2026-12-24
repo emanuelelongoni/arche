@@ -1,0 +1,21 @@
+id: comb.graphs.moore
+kind: statement
+cluster: comb-graphs
+status: draft
+title: Graphs as large as their degree allows
+gist: A graph of degree d without triangles and squares has at least d² + 1 vertices, and equality is possible for
+  very few d.
+body: |-
+  Let $d\ge2$, and let $G$ be a graph in which all vertices have the degree $d$, without cycles of length $3$ and $4$.
+
+  (a) $G$ has at least $d^2+1$ vertices if it has any.
+
+  (b) (Hoffman and Singleton) If it has exactly $d^2+1$ vertices, then $d\in\{2,3,7,57\}$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.friendship.proof-by-eigenvalues
+  capability: read
+  reason: Know how eigenvalues restrict a graph.

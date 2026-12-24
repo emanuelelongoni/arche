@@ -1,0 +1,29 @@
+id: x.ring.spec.transport
+kind: problem
+cluster: ring-spectrum
+status: draft
+title: Primality modulo a smaller ideal
+gist: Compare the prime tests before and after quotienting by a contained ideal.
+body: Let $I\subseteq J$ be ideals of a commutative unital ring $R$. Prove that $J$ is prime in $R$ if and
+  only if $J/I=\{j+I:j\in J\}$ is prime in $R/I$. The quotient ideal is defined in [[ring.quotient.over]].
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 51
+  last: 51
+references: []
+requires:
+- atom: ring.residues.quotient
+  capability: read
+  reason: Read J/I as a collection of classes modulo I.
+- atom: ring.quotient.over
+  capability: read
+  reason: Recognize the indicated set of classes as an ideal of the quotient.
+exercises:
+- atom: ring.spec.prime
+  capability: apply
+- atom: ring.residues.quotient
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

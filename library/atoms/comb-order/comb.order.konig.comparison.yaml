@@ -1,0 +1,23 @@
+id: comb.order.konig.comparison
+kind: comparison
+cluster: comb-order
+status: draft
+title: From the cover or from the matching
+gist: One proof starts with a smallest cover, and the other with a largest matching.
+body: |-
+  The proof by Hall's theorem [[comb.order.konig.proof-by-halls-theorem]] is short and shows that the two theorems have the same content. Conversely Hall's theorem follows from König's.
+
+  The proof by alternating paths [[comb.order.konig.proof-by-alternating-paths]] finds both objects at once. A matching and a cover of the same size prove for each other that they are optimal. Nobody has to repeat the search to check this.
+
+  Such pairs of equal extremes are common. Flows and cuts form another one [[comb.order.max-flow]].
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.order.konig.proof-by-halls-theorem
+- comb.order.konig.proof-by-alternating-paths
+requires:
+- atom: comb.order.konig
+  capability: read
+  reason: Know both quantities.

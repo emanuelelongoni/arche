@@ -1,0 +1,41 @@
+id: nt.approx.eg-root-two
+kind: example
+cluster: nt-approximation
+status: draft
+title: The continued fraction of the square root of two
+gist: All partial quotients but the first are two, and the convergents solve a famous equation.
+body: |-
+  *The partial quotients*
+
+  Let $\alpha=\sqrt2$. Then $a_0=1$ and $\alpha_1=\frac1{\sqrt2-1}=\sqrt2+1$. So $a_1=2$ and $\alpha_2=\frac1{(\sqrt2+1)-2}=\frac1{\sqrt2-1}=\alpha_1$. From here on everything repeats, and $a_k=2$ for all $k\ge1$.
+
+  *The convergents*
+
+  The recursion gives
+  $$\frac11,\ \frac32,\ \frac75,\ \frac{17}{12},\ \frac{41}{29},\ \frac{99}{70},\ldots$$
+  The error of $\frac{99}{70}=1.4142857\ldots$ is less than $\frac1{70\cdot169}$, that is, less than $0.0001$.
+
+  *A pattern*
+
+  The numbers $p^2-2q^2$ are $-1,1,-1,1,-1,1$. For example $99^2-2\cdot70^2=9801-9800=1$. Each convergent gives a solution of $x^2-2y^2=\pm1$. The pairs $(3,2)$, $(17,12)$ and $(99,70)$ are the first solutions of Pell's equation $x^2-2y^2=1$ in positive integers.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.convergents
+  capability: read
+  reason: Know what the convergents achieve.
+parts:
+- id: the-partial-quotients
+  title: The partial quotients
+- id: the-convergents
+  title: The convergents
+- id: a-pattern
+  title: A pattern
+lean:
+  path: lean/Arche/Lessons/Approximation/ContinuedFraction.lean
+  declaration: Arche.Lessons.Approximation.ContinuedFraction.rootTwo
+  scope: The repeating complete quotient gives the digits, six pairs, next denominator, decimal bounds and error
+    estimate. The recurrence and determinant prove the alternating norms for every index, and consecutive squares
+    exclude other positive solutions through y = 70.

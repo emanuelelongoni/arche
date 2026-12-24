@@ -1,0 +1,64 @@
+id: lin.systems.read-off.proof
+kind: proof
+cluster: lin-systems
+status: draft
+title: One equation for each pivot
+gist: A pivot column has a single nonzero entry, so its unknown occurs in one equation only.
+body: |-
+  *The idea*
+
+  The unknown of a pivot column occurs in one equation only, with coefficient $1$. So that equation can be solved for it, and no other equation notices.
+
+  *The argument*
+
+  *Step 1.* If $Rv=c$ has a solution, then $c_i=0$ for every $i>s$. For $i>s$ row $i$ of $R$ is zero, so row $i$ of the system reads $0=c_i$.
+
+  *Step 2.* For $i\le s$, row $i$ of the system says exactly that $v_{j_i}=c_i-\sum_{j\text{ free}}R_{ij}v_j$. Row $i$ reads $\sum_jR_{ij}v_j=c_i$. The entry $R_{ij_i}$ is the pivot $1$. If $k\le s$ and $k\ne i$, then $R_{ij_k}=0$, because the pivot of row $k$ is the only nonzero entry of its column. So the only unknowns in row $i$ are $v_{j_i}$ and the free ones, and the row says
+  $$v_{j_i}+\sum_{j\text{ free}}R_{ij}v_j=c_i.$$
+
+  *Step 3.* If $c_i=0$ for every $i>s$, each choice of the free entries belongs to exactly one solution. The rows with $i>s$ then read $0=0$ and exclude nothing. The columns $j_1,\ldots,j_s$ are different from each other, so the $s$ formulas of the second step prescribe each pivot entry once, in terms of the free entries alone. The column $v$ with the chosen free entries and these pivot entries satisfies every row, and no other column with these free entries does. This proves (b). Choosing all free entries to be $0$ gives a solution, so together with the first step it also proves (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.systems.read-off
+requires:
+- atom: lin.pivot.reduced
+  capability: apply
+  reason: Use that a pivot is $1$ and is alone in its column.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Write out row $i$ of $Rv=c$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Rv=c$ has a solution, then $c_i=0$ for every $i>s$.
+  title: The rows of zeros give the condition
+- id: s2
+  output: For $i\le s$, row $i$ of the system says exactly that $v_{j_i}=c_i-\sum_{j\text{ free}}R_{ij}v_j$.
+  title: Each remaining row gives one pivot unknown
+- id: s3
+  output: If $c_i=0$ for every $i>s$, each choice of the free entries belongs to exactly one solution.
+  title: Count the solutions
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $R$ is in reduced row echelon form.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The entries lie in a field.
+  used_in: []
+  note: Only addition, subtraction and multiplication are used once $R$ is reduced. The field is needed to reach
+    a reduced matrix.
+lean:
+  path: lean/Arche/Lessons/LinearSystems/Reduction.lean
+  declaration: Arche.Lessons.LinearSystems.Reduction.readOff
+  scope: Splitting each row sum into pivot and free columns gives the pivot formula, compatibility criterion and
+    unique extension of arbitrary free entries. Zero rows are indexed directly instead of by their position after
+    the last pivot.

@@ -1,0 +1,58 @@
+id: ana.gamma.stirling.proof
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Laplace's method
+gist: Almost the whole integral comes from the neighbourhood of the highest point, where the function looks like
+  a bell.
+body: |-
+  *The idea*
+
+  The function $t^xe^{-t}$ is largest at $t=x$, and its hill has a width of about $\sqrt x$. So put $t=x+\sqrt xu$.
+
+  *The argument*
+
+  Let $\varphi(v)=v-\ln(1+v)$ for $v>-1$.
+
+  *Step 1.* We have $\Gamma(x+1)=\sqrt x\,\bigl(\frac xe\bigr)^x\int_{-\sqrt x}^\infty e^{-x\varphi(u/\sqrt x)}du$. In $\int_0^\infty t^xe^{-t}dt$ put $t=x\bigl(1+\frac u{\sqrt x}\bigr)$. Then $t^xe^{-t}=x^xe^{-x}e^{x\ln(1+u/\sqrt x)-\sqrt xu}$.
+
+  *Step 2.* For $x\ge1$ we have $x\varphi\bigl(\frac u{\sqrt x}\bigr)\ge\frac{u^2}2$ if $-\sqrt x<u\le0$, and it is at least $\frac{u^2}{2(1+u)}$ if $u\ge0$. We have $\varphi(v)=\int_0^v\frac s{1+s}ds$. For $v\le0$ the denominator is at most $1$, so $\varphi(v)\ge\frac{v^2}2$. For $v\ge0$ it is at most $1+v$, so $\varphi(v)\ge\frac{v^2}{2(1+v)}$, and $1+\frac u{\sqrt x}\le1+u$.
+
+  *Step 3.* The integral in the first step tends to $\sqrt{2\pi}$. As $\varphi(0)=\varphi'(0)=0$ and $\varphi''(0)=1$, $x\varphi\bigl(\frac u{\sqrt x}\bigr)\to\frac{u^2}2$ for each $u$. By the second step the functions are at most $g(u)=e^{-u^2/2}$ for $u\le0$ and $g(u)=e^{-u^2/(2(1+u))}\le e^{-(u-1)/2}$ for $u\ge0$. So $g$ is integrable. By [[ana.measure.dominated]], for each sequence of numbers $x\to\infty$ the limit is $\int_{-\infty}^\infty e^{-u^2/2}du=\sqrt{2\pi}$, by [[ana.integral.gaussian]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.stirling
+requires:
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Exchange limit and integral.
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: Know the area under the bell curve.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\Gamma(x+1)=\sqrt x\,\bigl(\frac xe\bigr)^x\int_{-\sqrt x}^\infty e^{-x\varphi(u/\sqrt x)}du$.
+  title: Scale the integral
+- id: s2
+  output: For $x\ge1$ we have $x\varphi\bigl(\frac u{\sqrt x}\bigr)\ge\frac{u^2}2$ if $-\sqrt x<u\le0$, and it is
+    at least $\frac{u^2}{2(1+u)}$ if $u\ge0$.
+  title: Bounds
+- id: s3
+  output: The integral in the first step tends to $\sqrt{2\pi}$.
+  title: The limit
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/GammaFunction/Stirling.lean
+  declaration: Arche.Lessons.GammaFunction.Stirling.stirling
+  scope: Proves the real ratio limit by centering and scaling the integral, integrating the phase derivative for
+    both bounds, and applying dominated convergence to the zero extension. The quadratic limit uses l’Hôpital on
+    the phase divided by the square, and convergence is taken directly along the real filter.

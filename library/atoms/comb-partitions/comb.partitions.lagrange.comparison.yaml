@@ -1,0 +1,23 @@
+id: comb.partitions.lagrange.comparison
+kind: comparison
+cluster: comb-partitions
+status: draft
+title: Residues or rotations
+gist: One proof imitates complex analysis, and the other explains the factor k/n.
+body: |-
+  The proof by residues [[comb.partitions.lagrange.proof-by-residues]] is an algebraic form of a change of variables in an integral. It extends to the coefficients of $H(f)$ for any series $H$.
+
+  The proof by rotations [[comb.partitions.lagrange.proof-by-rotations]], due to Raney, counts. It works with $n[X^n]f^k=k[X^{n-k}]\varphi^n$ over every commutative ring. It is the cycle lemma [[comb.count.cycle-lemma]] for steps that may fall by any amount.
+
+  For $\varphi=e^X$ the solution $f$ counts trees with a marked vertex: $n!\,[X^n]f=n!\,\frac1n\,\frac{n^{n-1}}{(n-1)!}=n^{n-1}$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.partitions.lagrange.proof-by-residues
+- comb.partitions.lagrange.proof-by-rotations
+requires:
+- atom: comb.partitions.lagrange
+  capability: read
+  reason: Know the formula for the coefficients.

@@ -1,0 +1,21 @@
+id: comb.partitions.recurrence
+kind: statement
+cluster: comb-partitions
+status: draft
+title: Linear recurrences and rational functions
+gist: A sequence with a linear recurrence is the expansion of a fraction, and its terms can be written with powers.
+body: |-
+  Let $K$ be a field, let $c_1,\ldots,c_r\in K$, and let $Q=1-c_1X-\cdots-c_rX^r$. Let $a_0,a_1,\ldots$ be a sequence in $K$ and $A=\sum a_nX^n$.
+
+  (a) We have $a_n=c_1a_{n-1}+\cdots+c_ra_{n-r}$ for all $n\ge r$ if and only if $A=\frac PQ$ with a polynomial $P$ of degree less than $r$, where $P=0$ is allowed.
+
+  (b) Let $K$ have characteristic $0$, and let $Q=(1-\lambda_1X)^{m_1}\cdots(1-\lambda_kX)^{m_k}$ with different $\lambda_i\ne0$ and $m_i\ge1$. For every polynomial $P$ of degree less than $m_1+\cdots+m_k$ there are polynomials $g_i\in K[T]$ of degree less than $m_i$ with
+  $$[X^n]\frac PQ=g_1(n)\lambda_1^n+\cdots+g_k(n)\lambda_k^n\qquad\text{for all }n\ge0.$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.series
+  capability: read
+  reason: Know power series as records of sequences.

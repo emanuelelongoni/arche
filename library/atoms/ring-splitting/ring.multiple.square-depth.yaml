@@ -1,0 +1,23 @@
+id: ring.multiple.square-depth
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Computing the largest exponent for the quadratic
+gist: The polynomial $X^2-t$ over $\mathbb F_2(t)$ has largest exponent $d=1$ and every root in the closure
+  has multiplicity $2$.
+body: For $f=X^2-t$ over $\mathbb F_2(t)$ in [[ring.multiple.double]], $g=X-t$ is separable and $f=g(X^{2^1})$.
+  The largest exponent [[ring.multiple.largest]] is $1$, and every root in the algebraic closure has multiplicity
+  $2$.
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 43
+  last: 43
+references: []
+requires:
+- atom: ring.multiple.double
+  capability: read
+  reason: Specify the quadratic irreducible over the rational function field.
+- atom: ring.multiple.largest
+  capability: read
+  reason: Specify the substitution exponent to compute.

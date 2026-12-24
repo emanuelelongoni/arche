@@ -1,0 +1,17 @@
+id: lin.dimension.false-three-subspaces
+kind: refuted-claim
+cluster: lin-dimension
+status: draft
+title: Inclusion and exclusion for three subspaces?
+gist: The formula for two subspaces looks like the count of a union, but the likeness ends there.
+body: |-
+  For all finite-dimensional subspaces $U,V,W$ of a vector space over a field,
+  $$\dim(U+V+W)=\dim U+\dim V+\dim W-\dim(U\cap V)-\dim(U\cap W)-\dim(V\cap W)+\dim(U\cap V\cap W).$$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.dimension.grassmann
+  capability: read
+  reason: Compare with the formula for two subspaces.

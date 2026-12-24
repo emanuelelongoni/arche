@@ -3,11 +3,35 @@ kind: refuted-claim
 cluster: permutations
 status: draft
 body: |-
-  **False statement.** "The map $g \mapsto \varphi(g)$, where $\varphi(g)(x) = xg$, is a homomorphism from $G$ to $\mathrm{Sym}(G)$."
+  *The false claim*
 
-  *Why it is tempting.* It is the mirror image of $\lambda$, each $\varphi(g)$ is a permutation, and $\varphi$ is injective.
+  For every group $G$, the map $g \mapsto \varphi(g)$, where $\varphi(g)(x) = xg$, is a homomorphism from $G$ to $\mathrm{Sym}(G)$.
+
+  *Why it is tempting*
+
+  It is the mirror image of $\lambda$, each $\varphi(g)$ is a permutation, and $\varphi$ is injective.
 source:
   path: lessons/groups/permutations/07-cayley.md
   first: 461
   last: 469
 references: []
+title: Right multiplication is a homomorphism
+gist: Multiplying on the right looks like the mirror image of the left regular representation, but it
+  turns products round.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Two of the three properties of the left regular representation do carry over to the right.
+requires:
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The map is compared with the left regular representation λ defined there.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim is that the map preserves products.
+relations:
+- relation: contrasts-with
+  target: grp.permutations.regular-representation
+  reason: The right regular representation multiplies by the inverse, and that is what makes it a homomorphism.

@@ -1,0 +1,45 @@
+id: prob.finite.birthday.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: One person after another
+gist: Each new person has to avoid the days already taken.
+body: |-
+  *The idea*
+
+  What counts is the number of pairs. With $23$ people there are $253$ pairs, and each one agrees with probability $\frac1{365}$.
+
+  *The argument*
+
+  *Step 1.* The formula for $p$ holds. There are $n^k$ possible lists of birthdays. In $n(n-1)\cdots(n-k+1)$ of them all days are different. Divide.
+
+  *Step 2.* The bounds hold. The probability that some two people agree is at most the sum of $\frac1n$ over all $\frac{k(k-1)}2$ pairs. This gives the lower bound. If $k>n$, then $p=0$, and the upper bound is clear. Otherwise all factors are positive, and $1-x\le e^{-x}$ gives $p\le e^{-(1+2+\cdots+(k-1))/n}$. For $k=23$ and $n=365$ the exponent is $-\frac{253}{365}<-0.693147\ldots=-\log2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.birthday
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula for $p$ holds.
+  title: The exact probability
+- id: s2
+  output: The bounds hold.
+  title: The two bounds
+  after:
+  - s1
+hypotheses:
+- hypothesis: The birthdays are independent and uniform.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Birthday.lean
+  declaration: Arche.Lessons.FiniteChance.Birthday.birthday
+  scope: Counts injective lists in the uniform product space, sums pair collision bounds, and bounds the product
+    by an exponential, including the strict 23-person result. The product includes the unit factor at zero and covers
+    empty lists and more people than days.

@@ -1,0 +1,24 @@
+id: ana.optimisation.kkt
+kind: statement
+cluster: ana-optimisation
+status: draft
+title: Minima under inequalities
+gist: At a minimum under inequalities the downward force is held by the active walls, and each wall can only push.
+body: |-
+  Let $f,g_1,\ldots,g_r:\mathbb R^n\to\mathbb R$ be convex functions with continuous partial derivatives, and let $x_*$ satisfy $g_i(x_*)\le0$ for all $i$. Consider the conditions (Karush, Kuhn and Tucker): there are $\lambda_1,\ldots,\lambda_r\ge0$ with
+  $$\nabla f(x_*)+\sum_i\lambda_i\nabla g_i(x_*)=0\qquad\text{and}\qquad\lambda_ig_i(x_*)=0\text{ for all }i.$$
+
+  (a) If they hold, then $f(x_*)\le f(x)$ for all $x$ with $g_i(x)\le0$ for all $i$.
+
+  (b) (Slater) Suppose that there is a point $x_0$ with $g_i(x_0)<0$ for all $i$. If $x_*$ is a minimum of $f$ among the points with $g_i(x)\le0$ for all $i$, the conditions hold.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.optimisation.bounds
+  capability: read
+  reason: Know convex functions.
+- atom: geo.convex.separation
+  capability: read
+  reason: Know that disjoint convex sets can be separated.

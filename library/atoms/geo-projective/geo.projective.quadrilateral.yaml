@@ -1,0 +1,21 @@
+id: geo.projective.quadrilateral
+kind: statement
+cluster: geo-projective
+status: draft
+title: The three diagonal points
+gist: Four points in general position have three further points of intersection, which are on one line only in characteristic
+  two.
+body: Let $K$ be a field and $a,b,c,d$ four points of $P^2(K)$ of which no three lie on one line. The *diagonal
+  points* are the common points of $ab$ and $cd$, of $ac$ and $bd$, and of $ad$ and $bc$. They lie on one line if
+  and only if $1+1=0$ in $K$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.projective-frames
+  capability: read
+  reason: Know that four points in general position can be moved to a standard position.
+- atom: geo.projective.plane-over-field
+  capability: read
+  reason: Know how to compute lines and points.

@@ -1,0 +1,17 @@
+id: comb.count.binomial-theorem
+kind: statement
+cluster: comb-counting
+status: draft
+title: The binomial theorem
+gist: Multiplying out a power means choosing one summand from each factor.
+body: |-
+  Let $x$ and $y$ be elements of a ring with $xy=yx$, and let $n\ge0$. Then
+  $$(x+y)^n=\sum_{k=0}^n\binom nkx^ky^{n-k}.$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Interpret the coefficients of a power as numbers of choices.

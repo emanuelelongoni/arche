@@ -1,0 +1,19 @@
+id: comb.order.regular
+kind: statement
+cluster: comb-order
+status: draft
+title: Regular bipartite graphs and Latin squares
+gist: If everybody has the same number of possible partners, a perfect matching exists, and one can be found again
+  and again.
+body: |-
+  (a) Let $A$ and $B$ be finite sets, and let some pairs $(a,b)\in A\times B$ be joined by edges, possibly by several. Let $k\ge1$, and let every element of $A$ and of $B$ be an end of exactly $k$ edges. Then there is a bijection $f:A\to B$ such that $a$ and $f(a)$ are joined for every $a$. The edges can be divided into $k$ such bijections.
+
+  (b) Let $0\le r\le n$, and let an array with $r$ rows and $n$ columns be filled with the symbols $1,\ldots,n$, such that no symbol occurs twice in a row or in a column. Then rows can be added to obtain an $n$ by $n$ array with the same property, a *Latin square*.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.order.hall
+  capability: read
+  reason: Know the condition for a matching.

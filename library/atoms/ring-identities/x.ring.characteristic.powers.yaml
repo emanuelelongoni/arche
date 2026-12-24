@@ -1,0 +1,25 @@
+id: x.ring.characteristic.powers
+kind: problem
+cluster: ring-identities
+status: draft
+title: Expanding a sum at a prime-power exponent
+gist: Determine the expansion for two arbitrary elements as the exponent varies.
+body: Let $R$ be a commutative ring with identity and prime characteristic $p$. For $a,b\in R$ and every integer
+  $n\ge0$, expand and simplify $(a+b)^{p^n}$. Justify all cancellations.
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: state
+  reason: Read the constraint on the characteristic of the coefficient ring.
+exercises:
+- atom: ring.characteristic.additive-power
+  capability: select
+- atom: ring.characteristic.middle
+  capability: explain
+cue: hinted
+difficulty:
+- idea
+- coordination

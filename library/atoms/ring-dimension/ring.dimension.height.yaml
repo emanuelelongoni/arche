@@ -1,0 +1,30 @@
+id: ring.dimension.height
+kind: statement
+cluster: ring-dimension
+status: draft
+title: Number of equations and height
+gist: Prime ideals that are just large enough to contain r given elements have height at most r, and all heights
+  arise in this way.
+body: |-
+  The *height* $\operatorname{ht}P$ of a prime ideal $P$ is the largest $n$ for which there are prime ideals $P_0\subset P_1\subset\cdots\subset P_n=P$, or $\infty$. A prime ideal is *minimal over* an ideal $I$ if it contains $I$ and no smaller prime ideal contains $I$.
+
+  (Krull) Let $R$ be a commutative Noetherian ring.
+
+  (a) If $P$ is minimal over an ideal with $r$ generators, then $\operatorname{ht}P\le r$. So all heights are finite.
+
+  (b) If $\operatorname{ht}P=r$, then $P$ is minimal over an ideal with $r$ generators.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.principal-ideal
+  capability: read
+  reason: Know the theorem for one element.
+- atom: ring.comm.dimension
+  capability: read
+  reason: Know chains of prime ideals.
+relations:
+- relation: generalises
+  target: ring.comm.principal-ideal
+  reason: That is the case of one element.

@@ -1,0 +1,68 @@
+id: lin.svd.existence.proof-by-maximising
+kind: proof
+cluster: lin-singular-values
+status: draft
+title: The direction that is stretched most
+gist: Vectors perpendicular to the direction of greatest stretching stay perpendicular to its image.
+body: |-
+  *The idea*
+
+  Among all unit vectors take one, $v_1$, whose image is longest. Suppose a vector perpendicular to $v_1$ had an image with a component along $Av_1$. Then tilting $v_1$ a little towards it would make the image longer still.
+
+  *The argument*
+
+  It is convenient to prove the statement for a linear map $A\colon V\to W$ between inner product spaces of dimensions $n$ and $m$. Use induction on $n$. If $A=0$, and in particular if $n=0$ or $m=0$, take any orthonormal bases and all $\sigma_i=0$. Let $A\ne0$.
+
+  *Step 1.* There is a unit vector $v_1$ with $\|Av\|\le\sigma_1\|v\|$ for all $v\in V$, where $\sigma_1=\|Av_1\|>0$. The unit sphere of $V$ is compact and not empty, so the continuous function $v\mapsto\|Av\|$ has a largest value on it. This value is not $0$, because $A\ne0$. Put $u_1=\sigma_1^{-1}Av_1$.
+
+  *Step 2.* If $\langle w,v_1\rangle=0$, then $\langle Aw,u_1\rangle=0$. Let $c=\langle Av_1,Aw\rangle$ and $\varepsilon>0$, and apply the first step to $v=v_1+\varepsilon cw$. Since $w$ is perpendicular to $v_1$,
+  $$\sigma_1^2+2\varepsilon|c|^2+\varepsilon^2|c|^2\|Aw\|^2=\|Av\|^2\le\sigma_1^2\bigl(1+\varepsilon^2|c|^2\|w\|^2\bigr).$$
+  So $2|c|^2\le\varepsilon\sigma_1^2|c|^2\|w\|^2$ for every $\varepsilon>0$, and hence $c=0$.
+
+  *Step 3.* The required bases and numbers exist. By the second step $A$ maps the complement $V'$ of $v_1$ into the complement $W'$ of $u_1$. These have the dimensions $n-1$ and $m-1$. By induction the map $V'\to W'$ has such bases, with numbers $\sigma_2\ge\sigma_3\ge\cdots$. Each of them is $\|Av\|$ for a unit vector $v$, so it is at most $\sigma_1$. Add $v_1$ and $u_1$.
+
+  *Step 4.* The rank of $A$ is the number of nonzero $\sigma_i$. The image is spanned by the vectors $\sigma_iu_i$, and those with $\sigma_i\ne0$ are independent. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.svd.existence
+requires:
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: Pass to orthogonal complements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a unit vector $v_1$ with $\|Av\|\le\sigma_1\|v\|$ for all $v\in V$, where $\sigma_1=\|Av_1\|>0$.
+  title: Choose the direction of greatest stretching
+- id: s2
+  output: If $\langle w,v_1\rangle=0$, then $\langle Aw,u_1\rangle=0$.
+  title: Perpendicular vectors stay perpendicular
+  after:
+  - s1
+- id: s3
+  output: The required bases and numbers exist.
+  title: Go on in the complements
+  after:
+  - s2
+- id: s4
+  output: The rank of $A$ is the number of nonzero $\sigma_i$.
+  title: The rank
+  after:
+  - s3
+hypotheses:
+- hypothesis: The field is $\mathbb R$ or $\mathbb C$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/SingularValues/Existence.lean
+  declaration: Arche.Lessons.SingularValues.Existence.maximising
+  scope: Maximises on the sphere and perturbs with the conjugated coefficient for second-slot linearity, then recurses
+    on both complements. The left frame is assembled after recursion by normalising nonzero images and extending,
+    with rank by span and the matrix identity in matrixForm.

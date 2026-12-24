@@ -1,0 +1,56 @@
+id: ring.divisibility.positive-factors.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: A Bézout proof of the prime test
+gist: A Bézout equation lets divisibility pass from a product to the remaining factor.
+body: |-
+  *The idea*
+
+  Let $p$ be an integer greater than one. If $p$ divides $xy$ but does not divide $x$, we want to remove $x$ from the divisibility test. An integer combination of $p$ and $x$ equal to 1 will allow us to do this without dividing by $x$.
+
+  *The argument*
+
+  *Step 1.* The positive factor test implies primality. Suppose $p\mid xy$. If $p\mid x$ we are done, so assume otherwise. A positive common divisor $c$ of $p$ and $x$ gives $p=ck$ with $k$ positive. The factor test gives $c=1$ or $k=1$. The latter would make $c=p$ and hence $p\mid x$, contrary to our assumption.
+
+  Thus $p$ and $x$ are relatively prime. By [[ring.divisibility.coprime]] choose integers $s$ and $t$ with $sp+tx=1$. Multiplication by $y$ gives
+  $$y=spy+txy.$$
+  Both summands are divisible by $p$, so $p$ divides $y$. This argument allows $x$ and $y$ to be negative.
+
+  *Step 2.* Primality implies the positive factor test. Suppose $p=xy$ with $x$ and $y$ positive. Primality gives $p\mid x$ or $p\mid y$. In the first case $x\mid p$ as well, so the two positive numbers are equal by [[grp.order.eg-preorders-on-groups]]. Cancelling $x$ gives $y=1$. In the second case the same reasoning gives $y=p$ and $x=1$. Positivity matters because $p=(-1)(-p)$ would otherwise defeat the test. $\blacksquare$
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.coprime
+  capability: apply
+  reason: Represent 1 as a combination of p and the factor not divisible by p.
+- atom: grp.order.eg-preorders-on-groups
+  capability: apply
+  reason: Identify two positive integers that divide each other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Forward
+  output: The positive factor test implies primality.
+  after: []
+- id: s2
+  title: Converse
+  output: Primality implies the positive factor test.
+  after: []
+hypotheses:
+- hypothesis: p is an integer greater than one
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/IntegerDivisibility.lean
+  declaration: Arche.IntegerDivisibility.positiveFactors
+  scope: The forward direction applies coprime to p and x and multiplies the resulting equation by y.
+    The converse uses mutual divisibility and positivity.
+proves: ring.divisibility.positive-factors

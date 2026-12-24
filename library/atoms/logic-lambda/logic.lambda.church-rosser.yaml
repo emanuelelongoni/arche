@@ -1,0 +1,17 @@
+id: logic.lambda.church-rosser
+kind: statement
+cluster: logic-lambda
+status: draft
+title: The order of the steps does not matter
+gist: If a term is reduced in two different ways, both results can be reduced to a common term.
+body: (Church and Rosser) If $M\twoheadrightarrow N_1$ and $M\twoheadrightarrow N_2$, there is a term $P$ with $N_1\twoheadrightarrow
+  P$ and $N_2\twoheadrightarrow P$. So convertible terms have a common reduct, and a term is convertible to at most
+  one normal term.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.terms
+  capability: read
+  reason: Know terms and reduction.

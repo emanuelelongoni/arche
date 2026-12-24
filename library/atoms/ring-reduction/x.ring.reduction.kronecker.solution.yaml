@@ -1,0 +1,81 @@
+id: x.ring.reduction.kronecker.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Interpolating a linear factor at $0$ and $1$
+gist: Kronecker’s search gives $1-X-X^2-2X^3=(1-2X)(1+X+X^2)$ with both factors irreducible over the rationals.
+body: |-
+  *Answer*
+
+  Use signed divisor lists, interpolate and divide exactly, then repeat on smaller factors. The linear factor here is $1-2X$, and the complete factorisation is $(1-2X)(1+X+X^2)$. The essential check is division. Merely choosing allowed values at the nodes cannot establish a polynomial identity.
+
+  *The argument*
+
+  *Step 1.* The finite search either proves irreducibility or gives two factors of smaller positive degree. Take $d=\lfloor n/2\rfloor$ and sample at $0,\ldots,d$. By [[ring.reduction.kronecker]] a zero gives a linear factor. Otherwise interpolate every tuple of signed divisors of the sampled values of $f$. Keep only integral polynomials of degree $1$ through $d$ dividing $f$ with integer quotient and zero remainder. If none pass, return $f$ as irreducible. Otherwise apply the procedure to both factors, stopping at lines. Degrees strictly decrease.
+
+  *Step 2.* The cubic has the factor $1-2X$. Here $d=1$, and $h(0)=1$, $h(1)=1-1-1-2=-3$. The constant value of a factor is $\pm1$, so change its sign to make it $1$. Its value $v$ at $1$ lies in $\{1,-1,3,-3\}$. The interpolant is $1+(v-1)X$. Discard the constant for $v=1$. For $v=-1$ exact division succeeds. Subtract successive multiples of the trial line.
+  $$\begin{aligned}
+  h-X^2(1-2X)&=1-X-2X^2,\\
+  (1-X-2X^2)-X(1-2X)&=1-2X,\\
+  (1-2X)-(1-2X)&=0.
+  \end{aligned}$$
+  Thus the quotient is $q=1+X+X^2$.
+
+  *Step 3.* Both factors are irreducible over the rationals. Again $d=1$. Since $q(0)=1$ and $q(1)=3$, the same signed choices leave $1-2X$, $1+2X$ and $1-4X$. By [[geo.vanish.factor]], each proposed line divides precisely when its root makes the quadratic vanish. Evaluate at the three roots.
+  $$q(1/2)=7/4,\qquad q(-1/2)=3/4,\qquad q(1/4)=21/16.$$
+  None vanishes, so the complete search [[ring.reduction.kronecker]] proves $q$ irreducible. Independently, $4q(t)=(2t+1)^2+3>0$ rules out roots by [[ring.reduction.quadratic]]. The other factor is irreducible by [[ring.content.linear]]. Thus the displayed product is complete. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.kronecker
+  capability: apply
+  reason: Carry out the search and conclude from exhaustion of the line candidates.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Check the quadratic verdict directly by positivity.
+- atom: ring.content.linear
+  capability: apply
+  reason: Terminate on the factor of degree $1$.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Test the three remaining rational linear factors by substituting their roots.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Specify the finite procedure
+  output: The finite search either proves irreducibility or gives two factors of smaller positive degree.
+- id: s2
+  title: Interpolate the first line
+  output: The cubic has the factor $1-2X$.
+  after:
+  - s1
+- id: s3
+  title: Finish the quotient
+  output: Both factors are irreducible over the rationals.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The general input is an integer polynomial of degree greater than $1$.
+  used_in:
+  - s1
+- hypothesis: The worked input is the stated cubic.
+  used_in:
+  - s2
+- hypothesis: Factorisation is required over the rationals.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/KroneckerSearch.lean
+  declaration: Arche.KroneckerSearch.procedureAndExample
+  scope: KroneckerSearch.method and rational in KroneckerSearch.lean certify the procedure. candidates lists
+    all slopes after sign normalization. kroneckerExample checks node values, exact product, three failed tests,
+    nondivisibility and irreducibility over the rationals.
+solves: x.ring.reduction.kronecker

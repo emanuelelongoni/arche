@@ -1,0 +1,21 @@
+id: logic.games.kuratowski-ulam
+kind: statement
+cluster: logic-games
+status: draft
+title: Small sets in a product
+gist: A set in a product is small in the sense of category exactly if almost all of its slices are small.
+body: Let $X$ and $Y$ be topological spaces with countable bases. For $A\subseteq X\times Y$ let $A_x=\{y:(x,y)\in
+  A\}$. Suppose that $A$ differs from an open set only by a meagre set. Then $A$ is meagre if and only if the set
+  of the $x\in X$ for which $A_x$ is not meagre is meagre.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.games.banach-mazur
+  capability: read
+  reason: Know meagre sets.
+relations:
+- relation: illuminates
+  target: ana.measure.fubini
+  reason: The same holds for sets of measure zero.

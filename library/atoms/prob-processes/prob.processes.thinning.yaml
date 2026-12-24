@@ -1,0 +1,19 @@
+id: prob.processes.thinning
+kind: statement
+cluster: prob-processes
+status: draft
+title: Sorting the events of a Poisson process
+gist: If each event is kept or rejected by an independent coin, the kept and the rejected events form two independent
+  Poisson processes.
+body: |-
+  Let $N$ be a Poisson process with the rate $\lambda$ and $0<p<1$. Let each event be coloured red with the probability $p$ and blue with the probability $1-p$, independently of each other and of $N$. Let $R_t$ and $B_t$ be the numbers of red and blue events up to time $t$. Then $R$ and $B$ are independent Poisson processes with the rates $p\lambda$ and $(1-p)\lambda$.
+
+  Conversely, if $R$ and $B$ are independent Poisson processes with the rates $\alpha$ and $\beta$, then $R+B$ is a Poisson process with the rate $\alpha+\beta$. The colours of its events are independent of $R+B$ and of each other, and each event is red with the probability $\frac\alpha{\alpha+\beta}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.processes.increments
+  capability: read
+  reason: Know the characterisation by independent increments.

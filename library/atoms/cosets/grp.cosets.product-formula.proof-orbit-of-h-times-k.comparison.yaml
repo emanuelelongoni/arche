@@ -1,0 +1,62 @@
+id: grp.cosets.product-formula.proof-orbit-of-h-times-k.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: |-
+  **How the fibre proof and the orbit proof of the product formula are one proof.**
+
+  The two proofs compared are [[grp.cosets.product-formula.proof-fibres-of-multiplication]], which sorts the pairs in $H \times K$ by their product, and [[grp.cosets.product-formula.proof-orbit-of-h-times-k]], which counts the orbit of $e$ under $(h, k) \cdot g = hgk^{-1}$. Each proves [[grp.cosets.finite-subgroup-product-cardinality]].
+
+  *Three maps.* On $H \times K$ define
+  $$\mu(h, k) = hk, \qquad \pi(h, k) = hk^{-1} = (h, k) \cdot e, \qquad J(h, k) = (h, k^{-1}) .$$
+  $\mu$ is multiplication, the map whose fibres the first proof counts. $\pi$ is the orbit map of $e$, the map whose fibres the second proof counts. $J$ is a bijection of $H \times K$ with itself, its own inverse. And
+  $$\mu = \pi \circ J ,$$
+  since $\pi(h, k^{-1}) = h (k^{-1})^{-1} = hk$.
+
+  *The fibres correspond.* Let $\Delta = \lbrace (x, x) : x \in H \cap K \rbrace$ be the stabiliser of $e$. By [[grp.cosets.product-fibres]] the fibre of $\mu$ through $(h, k)$ is $\lbrace (hx, x^{-1}k) : x \in H \cap K \rbrace$. Its image under $J$ is
+  $$\lbrace (hx, k^{-1}x) : x \in H \cap K \rbrace = (h, k^{-1})\,\Delta ,$$
+  a left coset of the stabiliser, which is the fibre of $\pi$ through $J(h, k)$ ([[grp.actions.transporter-is-coset]]). So $J$ carries the fibres of $\mu$ one to one onto the fibres of $\pi$, and each has $|H \cap K|$ elements for the same reason.
+
+  *What differs.* The fibre proof establishes the size of each fibre by hand, solving $hk = h'k'$ for the overlap. The orbit proof gets it from the structure: a fibre of an orbit map is a coset of the stabiliser, and all cosets of one subgroup have one size. The fibre proof cannot get it that way, because the fibres of $\mu$ are not cosets of a subgroup of $H \times K$ in general: $\mu^{-1}(e) = \lbrace (x, x^{-1}) : x \in H \cap K \rbrace$ is closed under the product of $H \times K$ only when the elements of $H \cap K$ commute with one another, since $(x, x^{-1})(y, y^{-1}) = (xy, x^{-1}y^{-1})$.
+
+  *What $J$ is not.* $J$ is a bijection and not, in general, a homomorphism: $J$ of a product is $(hh', k'^{-1}k^{-1})$ while the product of the $J$'s is $(hh', k^{-1}k'^{-1})$, and these agree for all pairs exactly when $K$ is abelian. So in general the correspondence matches the fibres only as sets. When $K$ is abelian, $J$ is an automorphism of the group $H \times K$, and it carries the subgroup $\mu^{-1}(e)$ onto the stabiliser $\Delta$; for $H = K = C_3$, for instance, it carries $\lbrace (x, x^{-1}) \rbrace$ onto the diagonal. The inverse in the action is the price of making $\pi$ an orbit map, and $J$ is the bookkeeping that undoes it.
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.cosets.product-formula.proof-fibres-of-multiplication
+- grp.cosets.product-formula.proof-orbit-of-h-times-k
+- grp.cosets.finite-subgroup-product-cardinality
+- grp.cosets.product-fibres
+- grp.actions.transporter-is-coset
+compares:
+- grp.cosets.product-formula.proof-fibres-of-multiplication
+- grp.cosets.product-formula.proof-orbit-of-h-times-k
+requires:
+- atom: grp.cosets.product-formula.proof-fibres-of-multiplication
+  capability: reconstruct
+  reason: The comparison follows the fibres of multiplication through the first proof.
+- atom: grp.cosets.product-formula.proof-orbit-of-h-times-k
+  capability: reconstruct
+  reason: The comparison follows the orbit map of e and its stabiliser through the second proof.
+- atom: grp.cosets.product-fibres
+  capability: apply
+  reason: Writes the fibre of multiplication through (h,k) as {(hx, x^-1 k)}.
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: Identifies a fibre of the orbit map with a left coset of the stabiliser.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The closure test for mu^-1(e) and the test of whether J is multiplicative multiply pairs coordinatewise.
+relations:
+- relation: illuminates
+  target: grp.cosets.product-formula.proof-count-cosets-of-k-in-hk.comparison
+  reason: That comparison asserts that the fibre count is an orbit-stabiliser count; this one gives the
+    bijection J that makes the assertion exact.
+lean:
+  declaration: Arche.Lessons.Cosets.ProductFormulaOrbit.comparison
+  path: lean/Arche/Lessons/Cosets/ProductFormulaOrbit.lean
+  scope: 'For arbitrary subgroups H and K: mu = pi o J, J maps each fibre of mu onto a left coset of the
+    stabiliser of 1, mu^-1(e) is closed under products iff the elements of H n K commute, and J is multiplicative
+    iff K is abelian. The formal proof transports the fibre through mu = pi o J rather than parametrising
+    it first.'

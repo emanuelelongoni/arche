@@ -1,0 +1,56 @@
+id: prob.concentration.wigner-moments.proof
+kind: proof
+cluster: prob-concentration
+status: draft
+title: Closed walks along trees
+gist: The trace is a sum over closed walks, and only those that go around a tree contribute in the limit.
+body: |-
+  *The idea*
+
+  (Wigner) $\frac1n\operatorname{tr}(W_n^k)=n^{-1-k/2}\sum a_{i_1i_2}a_{i_2i_3}\cdots a_{i_ki_1}$. The sum runs over closed walks of length $k$ on the vertices $1,\ldots,n$, where a step may stay at a vertex.
+
+  *The argument*
+
+  *Step 1.* The terms that belong to walks with fewer than $\frac k2+1$ different vertices contribute a mean that tends to $0$, and a term with at least that many vertices has the mean $0$, unless $k$ is even and the walk uses each edge of a tree with $\frac k2+1$ vertices exactly twice. If an edge is used exactly once, the mean of the product is $0$, by independence. Otherwise there are at most $\frac k2$ different edges. As they connect all $v$ vertices of the walk, $v\le\frac k2+1$, with equality only for a tree in which each edge is used twice. For each $v$ there are at most $n^vk^k$ walks, and each mean is at most $C_k$ by Hölder's inequality; we may take $C_k\ge1$. So the walks with $v\le\frac k2+\frac12$ contribute at most a constant times $n^{-1/2}$. For odd $k$ these are all.
+
+  *Step 2.* $E\bigl(\frac1n\operatorname{tr}(W_n^k)\bigr)\to m_k$. Let $k=2l$. A walk around a tree as in the first step has the mean $1$, as each of the $l$ edges contributes $E(a_{ij}^2)=1$. Such a walk is described by the order in which new vertices appear and by the pattern of the steps: a step to a new vertex is a step up, and a step back along an edge is a step down. The patterns are the balanced sequences of $l$ steps up and $l$ down, and each pattern determines the tree and the walk up to the names of the vertices. There are $m_{2l}$ patterns and $n(n-1)\cdots(n-l)$ choices of names. Divide by $n^{l+1}$.
+
+  *Step 3.* The variance of $\frac1n\operatorname{tr}(W_n^k)$ is at most $\frac{D_k}{n^2}$ with a constant $D_k$. It is $n^{-2-k}$ times the sum of the covariances for pairs of walks. If two walks have no edge in common, the covariance is $0$. It is also $0$ if an edge is used only once in both walks together. Otherwise the edges of both form a connected graph with at most $k$ edges and $v\le k+1$ vertices. If $v=k+1$, it would be a tree and each edge would be used exactly twice in all. But a closed walk uses each edge of a tree an even number of times. So no edge would belong to both walks. Therefore $v\le k$, and the sum has at most a constant times $n^k$ terms that are not $0$, each bounded by a constant.
+
+  *Step 4.* The theorem holds. By Chebyshev's inequality the probability that the variable differs from its mean by more than $r$ is at most $\frac{D_k}{r^2n^2}$. The sum over $n$ is finite. By the lemma of Borel and Cantelli the difference tends to $0$ almost surely. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.concentration.wigner-moments
+requires:
+- atom: comb.count.catalan
+  capability: apply
+  reason: Count the walks around trees.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The terms that belong to walks with fewer than $\frac k2+1$ different vertices contribute a mean that
+    tends to $0$, and a term with at least that many vertices has the mean $0$, unless $k$ is even and the walk
+    uses each edge of a tree with $\frac k2+1$ vertices exactly twice.
+  title: Which walks count
+- id: s2
+  output: $E\bigl(\frac1n\operatorname{tr}(W_n^k)\bigr)\to m_k$.
+  title: Walks around trees
+  after:
+  - s1
+- id: s3
+  output: The variance of $\frac1n\operatorname{tr}(W_n^k)$ is at most $\frac{D_k}{n^2}$ with a constant $D_k$.
+  title: Small variance
+  after:
+  - s1
+- id: s4
+  output: The theorem holds.
+  title: The limit
+  after:
+  - s2
+  - s3

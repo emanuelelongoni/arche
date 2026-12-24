@@ -1,0 +1,54 @@
+id: top.knots.alternating.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: The two extreme states
+gist: The largest and the smallest exponent come from the two states with only one kind of smoothing, whose circles
+  surround the faces of the diagram.
+body: |-
+  *The idea*
+
+  If one smoothing is changed from $A$ to $B$, the power of $A$ falls by two, and the number of circles changes by one.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[top.knots.jones]] $\langle D\rangle$ is determined by the knot up to a factor $\pm A^{3w}$. The bracket is never $0$, so its span is defined: for $A=1$ the factor $-A^2-A^{-2}$ is $-2$, which is $1$ modulo $3$. So each of the $2^c$ states contributes $1$ modulo $3$, and $2^c$ is not divisible by $3$.
+
+  Let $s_A$ and $s_B$ be the states with only $A$- and only $B$-smoothings.
+
+  *Step 2.* For a connected diagram with $c$ crossings $|s_A|+|s_B|\le c+2$. For $c=0$ the diagram is one circle, and both numbers are $1$. Let $c\ge1$. One of the two smoothings of a chosen crossing gives a connected diagram. Otherwise each of the four ends at the crossing would be separated from the other three in the rest of the diagram. But each connected part of the rest has an even number of ends. Let for example $D_A$ be connected. The state $s_A$ is the same for $D$ and $D_A$. The states $s_B$ differ in one smoothing, so the numbers of circles differ by $1$. By induction $|s_A|+|s_B|\le(c+1)+1$.
+
+  *Step 3.* Part (b) holds. The highest exponent that a state contributes is $a(s)-b(s)+2|s|-2$. If one passes from $s_A$ to $s$ by changing one smoothing after the other, $a-b$ falls by $2$ and $2|s|$ grows by at most $2$ each time. So all exponents are at most $c+2|s_A|-2$. In the same way they are at least $-c-2|s_B|+2$. The difference is $2c+2(|s_A|+|s_B|)-4\le4c$ by the second step.
+
+  *Step 4.* Part (c) holds. The faces of $D$ can be coloured black and white such that neighbouring faces have different colours. As $D$ is alternating, the $A$-smoothing at each crossing joins faces of the same colour, say the white ones. For along an edge from one crossing to the next one the strand is once the upper and once the lower one, so the face on its left has the same position at both crossings. As $D$ is connected, each face has a border in one piece. So the circles of $s_A$ are the borders of the black faces, and those of $s_B$ the borders of the white ones. There are $c+2$ faces. For $c=0$ these are the inside and the outside of a circle. For $c\ge1$ take a smoothing of one crossing that leaves the diagram connected, as in the second step. It unites two opposite regions at the crossing and changes no other region. These two were different faces: otherwise a closed curve inside this face and through the crossing would separate the diagram, and after the smoothing it would not be connected. So the number of faces falls by exactly one. So $|s_A|+|s_B|=c+2$. It remains to show that the exponent $c+2|s_A|-2$ comes only from $s_A$. The two black faces at a crossing are different, because $D$ is reduced. So the first change of a smoothing joins two circles to one, and the exponent falls by $4$. After that it does not grow. The same holds for $s_B$. The extreme coefficients are $\pm1$, so the span is $4c$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.alternating
+requires:
+- atom: top.knots.jones
+  capability: apply
+  reason: Know that the bracket changes only by a power of A and a sign.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Invariance
+- id: s2
+  output: For a connected diagram with $c$ crossings $|s_A|+|s_B|\le c+2$.
+  title: Circles in the extreme states
+- id: s3
+  output: Part (b) holds.
+  title: The upper bound
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Alternating diagrams
+  after:
+  - s3

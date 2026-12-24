@@ -1,0 +1,41 @@
+id: nt.finite-equations.diagonal.proof
+kind: proof
+cluster: nt-finite-equations
+status: draft
+title: Count powers with characters
+gist: The number of roots of an element is a sum of characters, and mixed terms with a constant character vanish.
+body: |-
+  *The idea*
+
+  Replace each power by a new variable, and count how often each value is taken.
+
+  *The argument*
+
+  *Step 1.* If $n$ divides $q-1$, the equation $x^n=t$ has $\sum_{\chi^n=\epsilon}\chi(t)$ solutions in $F$. The group $F^\times$ is cyclic, so there are $n$ such characters. For $t=0$ both numbers are $1$. If $t=x^n\ne0$, there are $n$ solutions, and all $\chi(t)=1$. If $t$ is no $n$-th power, some character with $\chi^n=\epsilon$ has $\chi(t)\ne1$. Multiplication by it permutes the characters, so the sum is $0$.
+
+  *Step 2.* The formula holds. By the first step
+  $$N=\sum_{\chi_1,\ldots,\chi_k}\ \sum_{t_1+\cdots+t_k=b}\prod_i\chi_i(a_i^{-1}t_i).$$
+  If all $\chi_i=\epsilon$, the inner sum is $q^{k-1}$. If some are $\epsilon$ and some are not, say $\chi_j=\epsilon$, choose the $t_i$ with $i\ne j$ freely. The inner sum is a product with a factor $\sum_t\chi_i(a_i^{-1}t)=0$. The other members are the ones in the formula. There are $\prod(n_i-1)$ of them, and by [[nt.finite-equations.jacobi-sums]] $|J_b|\le q^{(k-1)/2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.finite-equations.diagonal
+requires:
+- atom: nt.finite-equations.jacobi-sums
+  capability: apply
+  reason: Bound each member of the sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $n$ divides $q-1$, the equation $x^n=t$ has $\sum_{\chi^n=\epsilon}\chi(t)$ solutions in $F$.
+  title: Counting roots
+- id: s2
+  output: The formula holds.
+  title: Counting solutions
+  after:
+  - s1

@@ -1,0 +1,23 @@
+id: nt.reciprocity.sphere-count
+kind: statement
+cluster: nt-reciprocity
+status: draft
+title: Points of a sphere in odd dimension
+gist: The number of solutions of a sum of n squares equal to one, for odd n, is a power of p with one correction.
+body: |-
+  Let $p$ be an odd prime, let $\varepsilon=\bigl(\frac{-1}p\bigr)$, and let $n\ge1$ be an odd integer. The number of $n$-tuples $(x_1,\ldots,x_n)$ of classes modulo $p$ with $x_1^2+\cdots+x_n^2=1$ is
+  $$p^{\,n-1}+(\varepsilon p)^{(n-1)/2}.$$
+
+  For $n=1$ this is $1+1=2$, for the two solutions $\pm1$. For $p=3$ and $n=3$ it is $9-3=6$. The solutions are the six triples with one entry $\pm1$ and two entries $0$. Three nonzero entries give $3=0$, and two give $2$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: Know the symbol $\bigl(\frac{-1}p\bigr)$.
+relations:
+- relation: same-idea-as
+  target: nt.reciprocity.circle-count
+  reason: The same question for two squares, and the step from $n$ to $n+2$ uses the answer.

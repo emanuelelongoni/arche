@@ -1,0 +1,19 @@
+id: comb.spectra.bipartite
+kind: statement
+cluster: comb-spectra
+status: draft
+title: Two sides and a symmetric spectrum
+gist: The eigenvalues lie symmetrically around zero exactly for bipartite graphs.
+body: A finite graph is bipartite if and only if for each real number $\lambda$ the numbers $\lambda$ and $-\lambda$
+  have the same multiplicity as eigenvalues of its adjacency matrix.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.matrices
+  capability: read
+  reason: Know the adjacency matrix.
+- atom: comb.graphs.bipartite
+  capability: read
+  reason: Know bipartite graphs.

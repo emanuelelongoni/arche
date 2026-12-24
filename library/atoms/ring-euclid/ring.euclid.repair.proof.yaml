@@ -1,0 +1,87 @@
+id: ring.euclid.repair.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Dividing by a minimizing multiple
+gist: Minimizing over multiples gives the product inequality and division by a minimizing multiple gives
+  a small enough remainder.
+body: |-
+  *The idea*
+
+  Passing from $a$ to $ab$ restricts the choice of multiples, so the minimum can only go up. But a smaller value for the divisor makes the division test harder. Choosing a multiple of $a$ where $N$ attains this new threshold makes the original division property give exactly the bound we need.
+
+  *The argument*
+
+  *Step 1.* Every minimum exists and $\delta(s)\le N(s)$. Because $R$ is a domain [[ring.forced.domain]], $xs$ is nonzero for $x,s\ne0$. Taking $x=1$ includes $N(s)$ among the candidates. By well-ordering [[grp.order.eg-well-ordering-of-n]] this nonempty set of natural numbers contains its least element.
+
+  *Step 2.* For nonzero $a,b$ we have $\delta(a)\le\delta(ab)$. Choose $c\ne0$ attaining the minimum for $ab$. Since $cb\ne0$ in a domain, the multiple $(cb)a$ is among the candidates for $a$. Thus
+  $$\delta(ab)=N(cab)=N((cb)a)\ge\delta(a),$$
+  which gives the product inequality.
+
+  *Step 3.* Division holds for the new norm. Let $a\ne0$ and take any $b$. If $a$ divides $b$ [[ring.content.criteria]], take remainder $0$. Otherwise choose $x\ne0$ with $N(xa)=\delta(a)$. Division [[ring.euclid.norm]] by $xa$ gives $b=q(xa)+r$. Here $r\ne0$, since exact division would make $b$ a multiple of $a$. Hence
+  $$\delta(r)\le N(r)<N(xa)=\delta(a).$$
+  Writing $b=(qx)a+r$ gives the required quotient for $a$. Together with the product inequality this makes $(R,\delta)$ a Euclidean pair. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 32
+  last: 32
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Take the exact quotient before considering a minimizing multiple.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude zero products when changing the multiplier.
+- atom: grp.order.eg-well-ordering-of-n
+  capability: apply
+  reason: Choose an attained least natural value on each nonempty family of multiples.
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Divide by xa to meet the improved threshold at a.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Attainment
+  output: Every minimum exists and $\delta(s)\le N(s)$.
+  after: []
+- id: s2
+  title: Products
+  output: For nonzero $a,b$ we have $\delta(a)\le\delta(ab)$.
+  after:
+  - s1
+- id: s3
+  title: Remainders
+  output: Division holds for the new norm.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.repair
+  scope: IsLeast for all nonzero inputs, norm inequality via a minimizing multiplier for ab, and exact
+    or improved division by a.
+proves: ring.euclid.repair
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The values of N are natural numbers.
+  used_in:
+  - s1
+- hypothesis: Division holds for N.
+  used_in:
+  - s3
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Choose a nonzero multiple minimizing the original division function.
+  span:
+  - s1
+  - s3

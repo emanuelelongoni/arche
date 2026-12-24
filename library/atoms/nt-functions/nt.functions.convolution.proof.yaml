@@ -1,0 +1,85 @@
+id: nt.functions.convolution.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: Factorisations into two and three factors
+gist: Both ways to bracket a triple convolution list the factorisations of n into three factors.
+body: |-
+  *The idea*
+
+  A convolution is a sum over factorisations $n=ab$. The laws of a ring follow from looking at factorisations into two or three factors. An inverse is found value by value, since the equation for $n$ contains the unknown $g(n)$ only once, with the factor $f(1)$.
+
+  *The argument*
+
+  Let $f,g,h$ be arithmetic functions with values in $A$.
+
+  *Step 1.* Convolution is commutative and associative. Exchanging $a$ and $b$ permutes the pairs with $ab=n$, so $f*g=g*f$. For three functions, both $((f*g)*h)(n)$ and $(f*(g*h))(n)$ are equal to
+  $$\sum_{abc=n}f(a)g(b)h(c),$$
+  the sum over all triples of positive integers with product $n$. In the first case the triples are collected by the value of $ab$, and in the second by the value of $bc$.
+
+  *Step 2.* Convolution is distributive over addition, and $f*\varepsilon=f$. The first claim holds in each term, because $f(a)\bigl(g(b)+h(b)\bigr)=f(a)g(b)+f(a)h(b)$. In $\sum_{ab=n}f(a)\varepsilon(b)$ only the pair $(n,1)$ contributes, and it gives $f(n)$. The laws of addition hold value by value. This proves (a).
+
+  *Step 3.* If $f*g=\varepsilon$, then $f(1)$ is a unit. The only factorisation of $1$ is $1\cdot1$, so $f(1)g(1)=\varepsilon(1)=1$.
+
+  *Step 4.* If $f(1)$ is a unit, then exactly one $g$ satisfies $f*g=\varepsilon$. The equation at $1$ says $g(1)=f(1)^{-1}$. For $n>1$ the equation at $n$ says
+  $$f(1)\,g(n)=-\sum_{d\mid n,\ d>1}f(d)\,g\Bigl(\frac nd\Bigr).$$
+  On the right side $g$ occurs only at numbers smaller than $n$. So the equations determine $g(1),g(2),g(3),\ldots$ one after another, and the function found in this way satisfies all of them. By the first step $g*f=\varepsilon$ holds as well. $\blacksquare$
+
+  *Remarks*
+
+  The product of formal power series [[ring.seq.series]] is built in the same way, with sums $i+j=n$ in place of products $ab=n$. The test for a unit has the same form there [[ring.seq.series.unit]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.convolution
+requires:
+- atom: nt.functions.convolution
+  capability: read
+  reason: Know which laws are to be checked.
+relations:
+- relation: same-idea-as
+  target: ring.seq.series
+  reason: There a product of two sequences runs over the ways to write an index as a sum.
+- relation: same-idea-as
+  target: ring.seq.series.unit
+  reason: There too an inverse is found coefficient by coefficient from a unit at the start.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Convolution is commutative and associative.
+  title: Commutative and associative
+- id: s2
+  output: Convolution is distributive over addition, and $f*\varepsilon=f$.
+  title: Distributive, with identity epsilon
+- id: s3
+  output: If $f*g=\varepsilon$, then $f(1)$ is a unit.
+  title: An inverse needs a unit at one
+- id: s4
+  output: If $f(1)$ is a unit, then exactly one $g$ satisfies $f*g=\varepsilon$.
+  title: A unit at one gives an inverse
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A$ is commutative.
+  used_in:
+  - s1
+- hypothesis: $A$ has an identity.
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $f(1)$ is a unit, for the existence of $g$ in part (b).
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/Convolution.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.Convolution.criterion
+  scope: The unit criterion uses the equation at one and strong recursion over proper divisors. The same file proves
+    ringLaws by swapping pairs and regrouping triples, uniqueInverse by strong induction, and fieldCase.

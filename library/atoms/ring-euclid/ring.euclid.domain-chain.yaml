@@ -1,0 +1,55 @@
+id: ring.euclid.domain-chain
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Strict implications among classes of domains
+gist: Euclidean domains, principal ideal domains, unique factorisation domains and integral domains form a
+  strictly increasing chain.
+body: |-
+  Among integral domains [[ring.forced.domain]], write ED for Euclidean domains [[ring.euclid.norm]], PID for principal ideal domains [[ring.ideals.pid]], and UFD for unique factorisation domains [[ring.content.unique]]. Write FD for factorisation domains [[ring.factors.decomposition]], GCD for gcd domains [[ring.gcd.domains]] and IPD for domains in which irreducibles and primes coincide [[ring.gcd.ipd]]. Use the nonzero prime convention of [[ring.content.criteria]]. Then
+  $$\mathrm{ED}\subsetneq\mathrm{PID}\subsetneq\mathrm{UFD}\subsetneq\mathrm{ID},\qquad
+  \mathrm{UFD}=\mathrm{FD}\cap\mathrm{GCD}=\mathrm{FD}\cap\mathrm{IPD},$$
+  where $\mathrm{ID}$ denotes all integral domains.
+
+  The first two strict inclusions are witnessed by the ring of [[ring.euclid.nineteen]] and by $\mathbb Z[X]$ [[ring.content.polynomials]], respectively. The domain $\mathbb Z[\sqrt{-5}]$ has factorisations but lacks unique factorisation, gcds for all pairs and the IPD property. Even existence of factorisations fails in $\mathbb C[x^{\mathbb Q_{\ge0}}]$, the ring of finite sums with nonnegative rational exponents [[ring.factors.rational-exponents]]. For its gcd and IPD properties see [[ring.factors.rational-gcd]].
+source:
+  path: library/evidence/minus-nineteen.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.rational-gcd
+  capability: read
+  reason: Locate the rational power example inside both GCD and IPD despite the failure of FD.
+- atom: ring.forced.domain
+  capability: read
+  reason: Specify the ambient class ID.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Read ED as existence of a division norm.
+- atom: ring.ideals.pid
+  capability: read
+  reason: Read PID as principality of all ideals.
+- atom: ring.content.unique
+  capability: read
+  reason: Include existence and uniqueness in UFD.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish units, irreducibles and primes in FD and IPD.
+- atom: ring.euclid.nineteen
+  capability: read
+  reason: Identify the first separating domain.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use one formal variable over the integers.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Specify existence of factorisations without assuming uniqueness.
+- atom: ring.gcd.domains
+  capability: read
+  reason: Interpret the class GCD as requiring existence for every pair.
+- atom: ring.gcd.ipd
+  capability: read
+  reason: Distinguish coincidence of the two element tests from existence of factorisations.
+- atom: ring.factors.rational-exponents
+  capability: read
+  reason: Fix the finite support convention in the last separating ring.

@@ -1,0 +1,23 @@
+id: prob.entropy.second-law
+kind: statement
+cluster: prob-entropy
+status: draft
+title: A second law for random walks
+gist: Along a Markov chain the relative entropy with respect to a stationary distribution never increases.
+body: |-
+  Let $P$ be the matrix of a Markov chain on a finite set $S$, so $P(x,y)\ge0$ and $\sum_yP(x,y)=1$. For a distribution $p$ let $(pP)(y)=\sum_xp(x)P(x,y)$.
+
+  (a) If $p$ and $q$ are distributions with $q(x)>0$ whenever $p(x)>0$, then $D(pP\,\|\,qP)\le D(p\,\|\,q)$.
+
+  (b) If $\pi$ is a stationary distribution with $\pi(x)>0$ for all $x$, then $D(pP^t\,\|\,\pi)$ does not increase with $t$. If $\pi$ is the uniform distribution, the entropy of $pP^t$ does not decrease.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.codes.divergence
+  capability: read
+  reason: Know relative entropy and the inequality for sums.
+- atom: prob.chains.chain
+  capability: read
+  reason: Know Markov chains and stationary distributions.

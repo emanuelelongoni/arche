@@ -1,0 +1,56 @@
+id: ring.content.class.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Choosing a representative of content
+gist: The minima of the nonzero coefficients determine one nonzero fraction up to a base unit.
+body: |-
+  *The idea*
+
+  An exponent minimum need not come from the same coefficient for every prime. A single product still realises all the minima, and changing its representative can only change a unit.
+
+  *The argument*
+
+  *Step 1.* The content set is nonempty. For zero the definition [[ring.content.fractional]] gives $\{0\}$. Otherwise the finite nonempty set of nonzero coefficients has simultaneous minima realised by a nonzero fraction by [[ring.content.realize]]. This fraction belongs to $c(f)$.
+
+  *Step 2.* Every representative generates the full class by base units. Choose any content $\alpha$. For $f\ne0$, a nonzero $\beta$ belongs exactly when it has the same prime counts as $\alpha$, which by [[ring.content.associates]] means $\beta=\alpha u$ for a base unit $u$. For $f=0$ every such multiple equals zero and the unit $1$ gives zero itself. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.fractional
+  capability: apply
+  reason: Separate the zero polynomial from its nonzero counterparts.
+- atom: ring.content.realize
+  capability: apply
+  reason: Realise the coefficient minima by a nonzero fraction.
+- atom: ring.content.associates
+  capability: apply
+  reason: Replace equality of minima by multiplication by a base unit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find a content
+  output: The content set is nonempty.
+- id: s2
+  title: Identify the set
+  output: Every representative generates the full class by base units.
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The polynomial has coefficients in the fraction field.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.contentClass
+  scope: Construct a content from the image of the support and prove the class equality in both directions,
+    including contents of zero.
+proves: ring.content.class

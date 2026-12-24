@@ -1,0 +1,17 @@
+id: ana.integral.mean-value
+kind: statement
+cluster: ana-integral
+status: draft
+title: The mean value theorem for integrals
+gist: A continuous function reaches its average, also when the average is weighted.
+body: |-
+  Let $f$ and $g$ be continuous on $[a,b]$ with $g(x)\ge0$ for all $x$. There is $\xi\in[a,b]$ with
+  $$\int_a^bf(x)g(x)\,dx=f(\xi)\int_a^bg(x)\,dx.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.rules
+  capability: read
+  reason: Know how integrals respect inequalities.

@@ -1,0 +1,17 @@
+id: ana.gamma.reflection
+kind: statement
+cluster: ana-gamma
+status: draft
+title: Euler's reflection formula
+gist: The Gamma function at two points that are symmetric to one half gives a sine.
+body: |-
+  For $0<x<1$
+  $$\Gamma(x)\Gamma(1-x)=\int_0^\infty\frac{s^{x-1}}{1+s}\,ds=\frac\pi{\sin\pi x}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.gamma.integral
+  capability: read
+  reason: Know values of the Gamma function at two points.

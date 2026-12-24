@@ -1,0 +1,30 @@
+id: dev.grp.actions.class-equation.conjugating-itself.check-03
+development: dev.grp.actions.class-equation.conjugating-itself
+about:
+  atom: grp.actions.class-size-finite-order
+capability: apply
+form: table
+question: |-
+  In each row $G$ is a finite group and $a$ is an element of $G$. Fill in the number asked for.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "$|G| = 24$ and $|C_G(a)| = 8$: the number of conjugates of $a$"
+    answers: [3]
+  - label: "$|G| = 8$ and $a$ has exactly $2$ conjugates: the order of $C_G(a)$"
+    answers: [4]
+  - label: "$|G| = 12$ and $a$ is central: the number of conjugates of $a$"
+    answers: [1]
+  - label: "$|G| = 12$ and $a$ has exactly $4$ conjugates: the order of $C_G(a)$"
+    answers: [3]
+explanation: |-
+  In a finite group $|G| = |\mathrm{cl}(a)| \cdot |C_G(a)|$. So the answers are $24/8 = 3$, $8/2 = 4$ and $12/4 = 3$. A central element commutes with every element, so its centraliser is $G$ and its class is $\lbrace a \rbrace$: one conjugate, itself.
+
+  The second row occurs in the experiment: $a = r$ in $D_4$, with centraliser $\lbrace e, r, r^2, r^3 \rbrace$. The fourth occurs in $A_4$, where the centraliser of a $3$-cycle has order $3$; the classes of $A_4$ are worked out later in this development.
+lean:
+  path: lean/Arche/Developments/ActionsClassEquationConjugatingItself/Check03.lean
+  declaration: Arche.Developments.ActionsClassEquationConjugatingItself.Check03.certificate
+  scope: "Proves the class size product and the four conditional answers for arbitrary finite groups. Does not construct example groups realising the hypotheses."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

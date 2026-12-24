@@ -361,7 +361,7 @@ theorem cancel_outcome {R : Type u} [CommRing R] (p : MvPolynomial (Fin n) R) (h
   · intro c hc _
     have az : a = 0 := by
       by_contra ne
-      exact ha (by simp [hc, coeff_C, Ne.symm ne])
+      exact ha (by simp [hc, coeff_C, ne])
     have ez : steps a = 0 := by ext i; simp [steps, az]
     exact ⟨az, ez, by unfold q; rw [ez]; simp [az, hc, monomialIn]⟩
 
@@ -405,7 +405,7 @@ theorem selected_once (e : Fin n →₀ ℕ) :
     unfold monomialIn
     simp_rw [copies]
     rw [Fintype.prod_sum, coeff_sum]
-    simp_rw [contribution, coeff_monomial]
+    simp_rw [contribution, coeff_monomial, eq_comm (a := a)]
     exact Finset.sum_boole _ _
   have one := (count (tail e)).symm.trans (leading_exponent ℤ e).1
   obtain ⟨f, hf⟩ := Finset.card_eq_one.mp (show
@@ -448,7 +448,7 @@ theorem marked_term_cancels :
         simp [e] at h0
       have c : p.coeff e = -2 := by
         unfold p
-        simp [coeff_C_mul, coeff_X_pow, ne, coeff_X, show Finsupp.single (1 : Fin 2) 1 = e from rfl]
+        simp [coeff_C_mul, coeff_X_pow, ne.symm, coeff_X, show Finsupp.single (1 : Fin 2) 1 = e from rfl]
       refine ⟨c, by rw [c]; exact neg_ne_zero.mpr two, ?_⟩
       ext i
       have filt : Finset.Ici i = Finset.univ.filter (i ≤ ·) := by ext; simp
@@ -475,7 +475,7 @@ theorem marked_term_cancels :
         have h0 := DFunLike.congr_fun h 0
         simp [t, Finsupp.single_apply] at h0
         split at h0 <;> contradiction
-      simp [substitution, hypothesis.2.2, coeff_X_pow, ne]
+      simp [substitution, hypothesis.2.2, coeff_X_pow, (ne 0).symm, (ne 1).symm]
     exact ⟨hypothesis.1, hypothesis.2.1, hypothesis.2.2, substitution, fails⟩
   -- fld.symm.every-marked-term-survives.witness step 3, lift ℚ to the requested universe.
   refine ⟨exampleField, ?_⟩

@@ -1,0 +1,37 @@
+id: logic.nonstandard.mean.proof
+kind: proof
+cluster: logic-nonstandard
+status: draft
+title: One term more or less does not matter
+gist: A shift changes the sum by two bounded terms, and dividing by an infinite number makes this infinitesimal.
+body: |-
+  *The idea*
+
+  Everything that holds for averages over $n$ places up to an error of the size $\frac1n$ holds exactly after taking standard parts.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $|x_k|\le C$, all averages are at most $C$ in absolute value, so by transfer the one for $N$ is finite. Linearity and positivity hold for each $n$, and $\operatorname{st}$ preserves them. The averages over $n$ places of the sequence and of the shifted one differ by $\frac{x_1-x_{n+1}}n$, which is at most $\frac{2C}n$. For $n=N$ this is infinitesimal. By shifting we may omit finitely many terms. So if $x_k\le c$ for all $k\ge m$, then $L_N(x)\le c$. This gives the bound by the upper limit, and the lower limit is treated in the same way.
+
+  *Step 2.* Part (b) holds. This is part (a) of [[logic.nonstandard.calculus]] for the sequence of the averages. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.nonstandard.mean
+requires:
+- atom: logic.nonstandard.calculus
+  capability: apply
+  reason: Express convergence with infinite indices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The rules
+- id: s2
+  output: Part (b) holds.
+  title: Convergence

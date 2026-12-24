@@ -1,0 +1,31 @@
+id: logic.real.false-archimedean.witness
+kind: witness
+cluster: logic-real
+status: draft
+title: Add a large constant
+gist: Compactness gives a real closed field with an element above all integers.
+body: |-
+  Let $T$ be the set of the sentences that describe real closed fields: the axioms of ordered fields, the sentence that positive elements are squares, and for each odd $n$ the sentence that polynomials of degree $n$ have a root. Add a new constant $c$ and the sentences $c>1$, $c>1+1$, $c>1+1+1$ and so on.
+
+  Each finite subset has a model, namely $\mathbb R$ with a large number for $c$. By [[logic.models.compactness]] the whole set has a model $R$. This is a real closed field, and $c$ is larger than all integers.
+
+  Another example is the real closure of $\mathbb R(X)$ with the order in which $X$ is larger than all real numbers.
+
+  *What is true*
+
+  Such a field $R$ satisfies the same sentences as $\mathbb R$. So the property "every element is smaller than some integer" cannot be expressed by a sentence in this language. An ordered field with this property is isomorphic to a subfield of $\mathbb R$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: logic.real.false-archimedean
+requires:
+- atom: logic.real.false-archimedean
+  capability: read
+  reason: Test the claim on a field built for this purpose.
+- atom: logic.models.compactness
+  capability: apply
+  reason: Satisfy infinitely many conditions at once.
+parts:
+- id: what-is-true
+  title: What is true

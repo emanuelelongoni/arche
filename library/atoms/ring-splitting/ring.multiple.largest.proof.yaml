@@ -1,0 +1,88 @@
+id: ring.multiple.largest.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: When contraction stops
+gist: A further contraction is possible exactly when the current polynomial is inseparable.
+body: |-
+  *The idea*
+
+  Two successive substitutions multiply their exponents. To know that stopping really gives the largest possible depth, one also needs cancellation. Substitution by a positive power records every coefficient at its own distinct index.
+
+  *The argument*
+
+  *Step 1.* Contraction reaches a separable polynomial. Start with $d=0$ and $g=f$. If $g$ is inseparable, [[ring.multiple.irreducible]] and [[ring.multiple.descent]] replace it by a smaller irreducible $h$ with $g=h(X^p)$. Then $f=h(X^{p^{d+1}})$. A strictly decreasing sequence of natural degrees is finite, so this must stop.
+
+  *Step 2.* A largest depth forces separability. Since $f$ is irreducible, it has positive degree by [[ring.content.units]]. In any representation the exponents of $g$ are multiplied by $p^d$, so
+  $$0<\deg f=p^d\deg g.$$
+  Thus $g$ is nonconstant. If $g=uv$ with both degrees positive, substituting $X^{p^d}$ would give two positive-degree factors of $f$. As these are nonunits, this contradicts [[ring.content.criteria]]. Consequently $g$ is irreducible. If it were inseparable, one more contraction would increase $d$, contradicting maximality.
+
+  *Step 3.* Any greater depth would make $g$ inseparable. If $k>0$ and $f=h(X^{p^{d+k}})$, we have
+  $$g(X^{p^d})=h((X^{p^d})^{p^k}).$$
+  Reading off the coefficients of $X^{jp^d}$ for all $j$ gives $g(X)=h(X^{p^k})$. By [[ring.multiple.shape]] this rules out separability. Thus the separable polynomial reached by contraction attains the largest depth. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 27
+  last: 27
+references: []
+requires:
+- atom: ring.multiple.irreducible
+  capability: apply
+  reason: Determine when the derivative permits contraction.
+- atom: ring.multiple.descent
+  capability: apply
+  reason: Keep irreducibility while the degree decreases.
+- atom: ring.content.units
+  capability: apply
+  reason: Identify positive-degree factors before and after the substitution.
+- atom: ring.multiple.shape
+  capability: apply
+  reason: Exclude any extra depth for a separable remainder.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Rule out two nonunit factors after expanding their exponents.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Existence
+  output: Contraction reaches a separable polynomial.
+  after: []
+- id: s2
+  title: Necessity
+  output: A largest depth forces separability.
+  after:
+  - s1
+- id: s3
+  title: Sufficiency
+  output: Any greater depth would make $g$ inseparable.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/InseparableShape.lean
+  declaration: Arche.Multiple.largest
+  scope: The conjunction includes existence by stop (exists_separable_of_irreducible, degree induction),
+    and maximal for every representation, including irreducibility. allSimple gives the root predicate
+    in both clauses.
+proves: ring.multiple.largest
+hypotheses:
+- hypothesis: Irreducibility of $f$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Prime characteristic $p$
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Recur on the smaller natural degree until the separable case.
+  span:
+  - s1

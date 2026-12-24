@@ -1,0 +1,50 @@
+id: logic.degrees.incomparable.proof
+kind: proof
+cluster: logic-degrees
+status: draft
+title: Finite beginnings defeat one program after the other
+gist: Extend two finite sequences step by step such that each step makes one program fail for ever.
+body: |-
+  *The idea*
+
+  To ensure $\chi_A\ne\varphi_e^B$, choose one place $x$. Either no extension of the beginning of $B$ gives a value at $x$, or we fix one that does and let $A$ disagree.
+
+  *The argument*
+
+  *Step 1.* Given finite sequences $\sigma,\tau$ and $e$ there are extensions $\sigma^*\supseteq\sigma$, $\tau^*\supseteq\tau$ such that $\chi_A\ne\varphi_e^B$ for all $A,B$ whose functions begin with $\sigma^*$ and $\tau^*$. They can be found with the oracle $\varnothing'$. Let $x=|\sigma|$. The question whether there is $\tau^*\supseteq\tau$ for which $\varphi_e^{\tau^*}(x)$ is defined is a question on a listable set. If the answer is yes, search for such $\tau^*$, and let $\sigma^*$ be $\sigma$ followed by $1$ if the value is $0$, and by $0$ otherwise. If the answer is no, let $\tau^*=\tau$ and $\sigma^*$ be $\sigma$ followed by $0$. In this case $\varphi^B_e(x)$ is not defined for any $B$ that begins with $\tau$.
+
+  *Step 2.* The sets exist. Begin with empty sequences. In the step $2e$ use the first step for $\chi_A\ne\varphi_e^B$, in the step $2e+1$ with exchanged roles for $\chi_B\ne\varphi_e^A$. Each of the sequences becomes longer infinitely often, so they define $\chi_A$ and $\chi_B$. The whole construction is computable from $\varnothing'$.
+
+  *Step 3.* The last statement holds. If $A$ were decidable, $A\le_TB$. If $\varnothing'\le_TA$, then $B\le_T\varnothing'\le_TA$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.degrees.incomparable
+requires:
+- atom: logic.degrees.oracle
+  capability: apply
+  reason: Know that a computation uses a finite part of the oracle.
+- atom: logic.degrees.jump
+  capability: apply
+  reason: Answer questions on existence with the halting problem.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Given finite sequences $\sigma,\tau$ and $e$ there are extensions $\sigma^*\supseteq\sigma$, $\tau^*\supseteq\tau$
+    such that $\chi_A\ne\varphi_e^B$ for all $A,B$ whose functions begin with $\sigma^*$ and $\tau^*$.
+  title: One step
+- id: s2
+  output: The sets exist.
+  title: The two sets
+  after:
+  - s1
+- id: s3
+  output: The last statement holds.
+  title: Strictly between
+  after:
+  - s2

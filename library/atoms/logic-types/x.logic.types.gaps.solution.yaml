@@ -1,0 +1,47 @@
+id: x.logic.types.gaps.solution
+kind: solution
+cluster: logic-types
+status: draft
+title: There is always something in between
+gist: Between two countable sets, one below the other, there is an element, and this allows to embed one element
+  after the other.
+body: |-
+  *The answer*
+
+  If $A$ and $B$ are finite or countable subsets of $M$ with $a<b$ for all $a\in A$, $b\in B$, there is $c\in M$ with $a<c<b$ for all $a\in A$, $b\in B$.
+
+  *The argument*
+
+  *Step 1.* This claim is true. Consider the formulas $a<x$ for $a\in A$ and $x<b$ for $b\in B$. By [[logic.models.los]] $M$ is a dense order without ends. So finitely many of these formulas have a common solution, and they form a type over the countable set $A\cup B$. By [[logic.types.ultrapower]] it is realised.
+
+  *Step 2.* Let $s$ be an upper bound of the strictly increasing sequence $(a_n)$. Then $s>a_n$ for all $n$. The first step for $A=\{a_0,a_1,\ldots\}$ and $B=\{s\}$ gives a smaller upper bound.
+
+  *Step 3.* Let $X$ be an ordered set with $|X|\le\aleph_1$. Write $X=\{x_\alpha:\alpha<\kappa\}$ with $\kappa\le\omega_1$ and different $x_\alpha$. Define $e(x_\alpha)$ by recursion. Each $\alpha<\omega_1$ has only countably many predecessors. By the first step there is $c\in M$ greater than all $e(x_\beta)$ with $\beta<\alpha$, $x_\beta<x_\alpha$, and smaller than all $e(x_\beta)$ with $\beta<\alpha$, $x_\beta>x_\alpha$. Let $e(x_\alpha)=c$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.logic.types.gaps
+requires:
+- atom: logic.types.ultrapower
+  capability: apply
+  reason: Find an element between two countable sets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: This claim is true.
+  title: Countable cuts
+- id: s2
+  output: Let $s$ be an upper bound of the strictly increasing sequence $(a_n)$.
+  title: Sequences
+  after:
+  - s1
+- id: s3
+  output: Let $X$ be an ordered set with $|X|\le\aleph_1$.
+  title: Embeddings
+  after:
+  - s1

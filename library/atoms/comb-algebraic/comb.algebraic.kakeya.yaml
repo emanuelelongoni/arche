@@ -1,0 +1,17 @@
+id: comb.algebraic.kakeya
+kind: statement
+cluster: comb-algebraic
+status: draft
+title: Lines in all directions need a lot of space
+gist: Over a finite field, a set that contains a line in every direction is a fixed part of the whole space.
+body: |-
+  Let $F$ be a field with $q$ elements and $n\ge1$. Let $E\subseteq F^n$ contain, for every $b\in F^n$ with $b\ne0$, a line $\{a+tb:t\in F\}$ with some $a\in F^n$. Then
+  $$|E|\ge\binom{q+n-1}n\ge\frac{q^n}{n!}.$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.algebraic.few-zeros
+  capability: read
+  reason: Know how many zeros a polynomial can have.

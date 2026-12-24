@@ -1,0 +1,57 @@
+id: ring.multiple.support.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Reading the exponents individually
+gist: Different positive exponents cannot contribute to the same derivative coefficient.
+body: |-
+  *The idea*
+
+  A sum could vanish by cancellation. Here differentiation shifts every positive exponent down by exactly one, so each coefficient must vanish separately.
+
+  *The argument*
+
+  *Step 1.* Each positive index is tested separately. By [[ring.multiple.derivative]], the coefficient of $X^{i-1}$ for $i>0$ is $ia_i$. Since $F$ is a field and [[ring.characteristic.divisibility]] detects zero integer multiples, $$ia_i=0\quad\Longleftrightarrow\quad a_i=0\ \text{or}\ p\mid i.$$
+
+  *Step 2.* These conditions are necessary and sufficient. The derivative vanishes precisely when all those products vanish. The condition places no restriction on $a_0$, because $p\mid0$. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 44
+  last: 44
+references: []
+requires:
+- atom: ring.multiple.derivative
+  capability: apply
+  reason: Identify each shifted coefficient.
+- atom: ring.characteristic.divisibility
+  capability: apply
+  reason: Interpret zero multipliers as divisibility.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Extract the multiplier
+  output: Each positive index is tested separately.
+  after: []
+- id: s2
+  title: Include the constant
+  output: These conditions are necessary and sufficient.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/InseparableShape.lean
+  declaration: Arche.Multiple.vanish
+  scope: Both implications by coeff_derivative and CharP.cast_eq_zero_iff, with zero index handled separately.
+proves: ring.multiple.support
+hypotheses:
+- hypothesis: Polynomial over a field
+  used_in:
+  - s1
+  - s2
+- hypothesis: Characteristic $p$
+  used_in:
+  - s1

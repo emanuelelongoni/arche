@@ -1,0 +1,47 @@
+id: x.logic.sets.eventually-constant.solution
+kind: solution
+cluster: logic-sets
+status: draft
+title: One bound for very many limits
+gist: Each limit ordinal chooses a smaller bound, and pressing down gives one bound for a stationary set.
+body: |-
+  *The answer*
+
+  Apply [[logic.sets.fodor]] for $\varepsilon=1,\frac12,\frac13,\ldots$
+
+  *The argument*
+
+  *Step 1.* For each $n\ge1$ there is $\beta_n<\omega_1$ with $|f(\gamma)-f(\delta)|<\frac2n$ for all $\gamma,\delta>\beta_n$. The set of all limit ordinals in $\omega_1$ is closed and unbounded, so by [[logic.sets.omega-one]] (b) it is stationary. For each such $\lambda$ choose $\beta(\lambda)<\lambda$ as in the condition for $\varepsilon=\frac1n$. By [[logic.sets.fodor]] there is $\beta_n$ with $\beta(\lambda)=\beta_n$ for all $\lambda$ in a stationary set $S$. As $S$ is unbounded, there is $\lambda\in S$ larger than $\gamma$ and $\delta$. Both values differ from $f(\lambda)$ by less than $\frac1n$.
+
+  *Step 2.* The function is constant from some point on. By [[logic.sets.omega-one]] (a) there is $\alpha<\omega_1$ larger than all $\beta_n$. For $\gamma,\delta\ge\alpha$ we have $|f(\gamma)-f(\delta)|<\frac2n$ for all $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.logic.sets.eventually-constant
+requires:
+- atom: logic.sets.fodor
+  capability: apply
+  reason: Find one bound for many limit ordinals.
+- atom: logic.sets.omega-one
+  capability: apply
+  reason: Take a bound for countably many bounds.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $n\ge1$ there is $\beta_n<\omega_1$ with $|f(\gamma)-f(\delta)|<\frac2n$ for all $\gamma,\delta>\beta_n$.
+  title: One ε
+- id: s2
+  output: The function is constant from some point on.
+  title: All ε
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/OrdinalSets/EventuallyConstant.lean
+  declaration: Arche.Lessons.OrdinalSets.EventuallyConstant.constantTail
+  scope: Presses down at nonzero limits for each reciprocal 1/(n+1), bounds the tail oscillation by 2/(n+1), then
+    takes a common bound to obtain exact equality on a closed tail.

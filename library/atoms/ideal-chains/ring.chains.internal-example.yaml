@@ -1,0 +1,26 @@
+id: ring.chains.internal-example
+kind: example
+cluster: ideal-chains
+status: draft
+title: An ideal of an ideal need not be an ambient ideal
+gist: In a product of two rings modulo four, a diagonal subgroup absorbs multiplication by even pairs but fails
+  absorption by arbitrary pairs.
+body: |-
+  Take $R=(\mathbb Z/4)\times(\mathbb Z/4)$ with coordinatewise operations. Let $I$ consist of pairs whose two entries are even. Differences preserve evenness and multiplication by any pair preserves it on either side, so $I$ is a two-sided ideal [[ring.split.ideals]].
+
+  Now consider $D=\{(0,0),(2,2)\}$. It is an additive subgroup because $(2,2)+(2,2)=(0,0)$. Every product of two members of $I$ is zero, since each coordinate is divisible by $4$. Thus $I$ has no identity and $D$ is a two-sided ideal of $I$ with its own multiplication. But
+  $$(1,0)(2,2)=(2,0)\notin D.$$
+  Consequently $D$ does not count among the ideals of $R$ contained in $I$.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Test absorption first by all pairs and then by even pairs alone.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/HilbertBasis.lean
+  declaration: Arche.HilbertBasis.internal
+  scope: Finite checks by decide of both subgroup tests, containment, ambient absorption of the even pairs, their
+    zero product and the diagonal obstruction.

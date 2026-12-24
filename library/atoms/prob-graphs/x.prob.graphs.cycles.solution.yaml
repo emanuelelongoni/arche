@@ -1,0 +1,39 @@
+id: x.prob.graphs.cycles.solution
+kind: solution
+cluster: prob-graphs
+status: draft
+title: Expected number of cycles of each length
+gist: There are fewer than n to the k over two k possible cycles of length k.
+body: |-
+  *The answer*
+
+  The bounds are the expected number of cycles and the expected sum of their lengths.
+
+  *The argument*
+
+  *Step 1.* The expected number of cycles with $k$ vertices is at most $\frac{c^k}{2k}$. A sequence of $k$ different vertices gives a cycle, and each cycle comes from $2k$ sequences, because one can choose the first vertex and the direction. So there are $\frac{n(n-1)\cdots(n-k+1)}{2k}$ possible cycles, and each is present with the probability $\bigl(\frac cn\bigr)^k$. The probability that there is a cycle is at most the sum of these expectations.
+
+  *Step 2.* The expected number of vertices on cycles is at most $\sum_{k\ge3}k\cdot\frac{c^k}{2k}=\frac{c^3}{2(1-c)}$. A cycle with $k$ vertices contributes at most $k$ vertices. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.prob.graphs.cycles
+requires:
+- atom: prob.graphs.model
+  capability: apply
+  reason: Compute the probability that a given cycle is present.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The expected number of cycles with $k$ vertices is at most $\frac{c^k}{2k}$.
+  title: The number of cycles
+- id: s2
+  output: The expected number of vertices on cycles is at most $\sum_{k\ge3}k\cdot\frac{c^k}{2k}=\frac{c^3}{2(1-c)}$.
+  title: Vertices on cycles
+  after:
+  - s1

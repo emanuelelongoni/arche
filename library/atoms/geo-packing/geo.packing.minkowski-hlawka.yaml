@@ -1,0 +1,21 @@
+id: geo.packing.minkowski-hlawka
+kind: statement
+cluster: geo-packing
+status: draft
+title: Good lattices exist
+gist: On average a lattice has as many points in a region as the volume tells, so some lattice has fewer.
+body: Let $n\ge2$, and let $B\subset\mathbb R^n$ be a ball around $0$ with a volume less than $2$. Then there is
+  a lattice in $\mathbb R^n$ with the covolume $1$ that contains no point of $B$ except $0$. So for every $\eta<2^{1-n}$
+  there is a lattice packing in $\mathbb R^n$ with a density larger than $\eta$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.packing.density
+  capability: read
+  reason: Know lattice packings.
+relations:
+- relation: contrasts-with
+  target: geo.lattice.minkowski-compact
+  reason: That theorem shows that a lattice must have points in a large convex region.

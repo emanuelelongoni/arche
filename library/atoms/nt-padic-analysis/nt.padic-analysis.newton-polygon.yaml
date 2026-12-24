@@ -1,0 +1,18 @@
+id: nt.padic-analysis.newton-polygon
+kind: statement
+cluster: nt-padic-analysis
+status: draft
+title: Newton's polygon
+gist: The sizes of the roots of a polynomial can be read off from the sizes of its coefficients.
+body: |-
+  Let $K$ be a field with a map $v:K\to\mathbb R\cup\{\infty\}$, $v(x)=-\log|x|$ for a nonarchimedean absolute value. Let $f=a_0+a_1X+\cdots+a_nX^n$ with $a_0,a_n\ne0$ be a product of linear factors over $K$. The *Newton polygon* of $f$ is the largest convex function $\varphi$ on $[0,n]$ with $\varphi(i)\le v(a_i)$ for all $i$.
+
+  The function $\varphi$ is linear between consecutive integers. For each real $\lambda$ the number of the roots $\alpha$ of $f$ with $v(\alpha)=\lambda$, counted with multiplicity, is the length of the interval on which $\varphi$ has the slope $-\lambda$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.ultrametric
+  capability: read
+  reason: Know nonarchimedean absolute values.

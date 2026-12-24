@@ -1,0 +1,21 @@
+id: logic.types.ax
+kind: statement
+cluster: logic-types
+status: draft
+title: Injective polynomial maps over closed fields
+gist: Over every algebraically closed field an injective polynomial map of a space to itself is surjective, because
+  this is true for finite sets.
+body: (Ax, Grothendieck) Let $k$ be an algebraically closed field and $f:k^n\to k^n$ a map whose components are
+  polynomials in $n$ variables over $k$. If $f$ is injective, it is surjective.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.weak-nullstellensatz
+  capability: read
+  reason: Know when polynomial equations have a common solution.
+relations:
+- relation: generalises
+  target: logic.models.ax
+  reason: There the field is that of the complex numbers.

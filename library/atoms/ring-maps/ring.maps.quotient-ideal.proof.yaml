@@ -1,0 +1,65 @@
+id: ring.maps.quotient-ideal.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Test classes by reducing again
+gist: The classes represented by the larger ideal are precisely those killed by the second reduction.
+body: |-
+  *The idea*
+
+  Changing a representative by an element of $I$ also changes it by an element of $J$. Reducing a second time therefore makes sense, and losing a class at that stage means that its representative was already in $J$.
+
+  *The argument*
+
+  *Step 1.* The rule $p(r+I)=r+J$ defines a ring homomorphism. The projection $R\to R/J$ has kernel $J$ by [[ring.forced.classeslaw]]. Since $I\subseteq J$, [[ring.forced.descent]] gives the required map. Concretely, $r+I=s+I$ implies $r-s\in I\subseteq J$, hence $r+J=s+J$.
+
+  *Step 2.* The kernel is the two-sided ideal $J/I$. Every class has a representative $r\in R$, and the quotient test gives
+  $$p(r+I)=0\iff r+J=J\iff r\in J.$$
+  Each $j\in J$ therefore contributes a class to the kernel and every kernel class occurs this way. Thus $\ker p=J/I$, with the ideal property supplied by [[ring.forced.kernel]]. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Identify equality of classes and zero in the second quotient.
+- atom: ring.forced.descent
+  capability: apply
+  reason: Descend the projection modulo J through the smaller ideal.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Conclude that the classes in the zero fibre form a two-sided ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: descend
+  title: Make reduction independent of representatives
+  output: The rule $p(r+I)=r+J$ defines a ring homomorphism.
+- id: kernel
+  title: Identify the zero classes
+  output: The kernel is the two-sided ideal $J/I$.
+  after:
+  - descend
+hypotheses:
+- hypothesis: I and J are two-sided ideals of a ring with identity.
+  used_in:
+  - descend
+  - kernel
+- hypothesis: I is contained in J.
+  used_in:
+  - descend
+lean:
+  path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
+  declaration: Arche.Rings.IsomorphismFamily.idealClasses
+  scope: quotientIdeal is the kernel of Ideal.Quotient.factor. membership applies factor_mk and Ideal.Quotient.eq_zero_iff_mem.
+    idealClasses checks two-sidedness and both directions with representatives.
+proves: ring.maps.quotient-ideal
+techniques:
+- atom: tech.factor-through-the-quotient
+  span:
+  - descend
+  citation: The projection modulo J kills every element of I.

@@ -1,0 +1,57 @@
+id: x.lin.spectral.product.solution
+kind: solution
+cluster: lin-spectral
+status: draft
+title: Sharing the positive factor between both sides
+gist: Conjugating with the square root turns the product into a self-adjoint operator.
+body: |-
+  *The answer*
+
+  (a) $AB$ is similar to the self-adjoint operator $RBR$, where $R$ is the positive root of $A$. (b) The matrices with rows $(1,0),(0,-1)$ and $(0,1),(1,0)$ are an example.
+
+  *The argument*
+
+  *Step 1.* In part (a), $AB$ has a basis of eigenvectors, and its eigenvalues are real. Let $R$ be the positive operator with $R^2=A$ [[lin.spectral.square-root]]. It is invertible because $A$ is. Then $R^{-1}(AB)R=RBR$, and $(RBR)^*=RBR$. So $RBR$ has a basis of eigenvectors $e_i$ with real eigenvalues $\lambda_i$. The vectors $Re_i$ form a basis, and $AB(Re_i)=R(RBR)e_i=\lambda_iRe_i$.
+
+  *Step 2.* In part (b), let $A=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ and $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$; then $AB$ has no real eigenvalue. We have $AB=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, and $(AB)^2=-I$. A real eigenvalue $\lambda$ would satisfy $\lambda^2=-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+solves: x.lin.spectral.product
+requires:
+- atom: lin.spectral.square-root
+  capability: apply
+  reason: Take the positive root of $A$.
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Diagonalise a self-adjoint operator over $\mathbb R$.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Diagonalise a self-adjoint operator over $\mathbb C$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In part (a), $AB$ has a basis of eigenvectors, and its eigenvalues are real.
+  title: Conjugate with the root
+- id: s2
+  output: In part (b), let $A=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ and $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$;
+    then $AB$ has no real eigenvalue.
+  title: An example without a positive factor
+hypotheses:
+- hypothesis: $A$ is positive and invertible, in part (a).
+  used_in:
+  - s1
+- hypothesis: $B$ is self-adjoint, in part (a).
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Spectral/SquareRoot.lean
+  declaration: Arche.Lessons.Spectral.SquareRoot.productBasis
+  scope: Conjugation by the invertible positive root transports an eigenbasis and proves every eigenvalue is real.
+    The companion productExample checks both real matrices are self-adjoint and excludes real eigenvalues by squaring
+    their product to minus the identity.

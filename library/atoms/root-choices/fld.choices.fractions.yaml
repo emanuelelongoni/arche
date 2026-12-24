@@ -2,8 +2,13 @@ id: fld.choices.fractions
 kind: object
 cluster: root-choices
 status: draft
-body: Take K = 𝔽₂(t), the rational functions in one variable t over the field with two elements.
-  Fix an algebraic closure Ω and take b there with b² = t.
+title: A square root in characteristic two
+gist: A chosen square root of the rational function variable lies in an algebraic closure of the binary rational
+  function field.
+body: |-
+  Take $K=\mathbb F_2(t)$, the rational functions in one variable $t$ over the field with two elements. Fix an algebraic closure $\Omega$ and take $b$ there with $b^2=t$.
+
+  Here [[ring.fractions.polynomials]] identifies the base field with fractions of $\mathbb F_2[t]$. For example, $1/(t+1)$ belongs to it because $t+1$ is a nonzero polynomial.
 source:
   path: library/sources/F.p065-068.choices.json
   part: fractions
@@ -16,8 +21,10 @@ requires:
 - atom: fld.choices.splitting
   capability: read
   reason: Use an algebraically closed target containing K.
+- atom: ring.fractions.polynomials
+  capability: read
+  reason: Read fractions of a polynomial ring in a single variable as rational functions.
 relations:
 - relation: contrasts-with
   target: lin.swap.field
-  reason: Keep characteristic two while replacing the finite base field by its rational function
-    field.
+  reason: Keep characteristic two while replacing the finite base field by its rational function field.

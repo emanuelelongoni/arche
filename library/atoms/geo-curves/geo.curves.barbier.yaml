@@ -1,0 +1,18 @@
+id: geo.curves.barbier
+kind: statement
+cluster: geo-curves
+status: draft
+title: Barbier's theorem
+gist: All curves of the same constant width have the same length.
+body: |-
+  Let $K\subseteq\mathbb R^2$ be a compact convex set with interior points whose border is a closed curve $\gamma:[a,b]\to\mathbb R^2$ that is injective on $[a,b)$ and is composed of finitely many pieces with continuous derivatives. The *width* of $K$ in the direction $u_\theta$ is $w(\theta)=\max_K\langle x,u_\theta\rangle-\min_K\langle x,u_\theta\rangle$. Then the length of $\gamma$ is $\int_0^\pi w(\theta)\,d\theta$.
+
+  In particular, if $K$ has the constant width $w$, the length is $\pi w$, as for a circle with the diameter $w$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.crofton
+  capability: read
+  reason: Know how to compute a length by counting intersections.

@@ -1,0 +1,22 @@
+id: comb.designs.symmetric
+kind: statement
+cluster: comb-designs
+status: draft
+title: Symmetric designs
+gist: If there are as many blocks as points, blocks and points can change their roles.
+body: Let a $2$-design have the parameters $(v,k,\lambda)$ with $2\le k<v$ and $b=v$ blocks. Then $r=k$, any two
+  different blocks have exactly $\lambda$ common points, and each point is contained in exactly $k$ blocks. So the
+  blocks as points and the points as blocks form a design with the same parameters. If $v$ is even, $k-\lambda$
+  is a square.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.designs.fisher
+  capability: read
+  reason: Know the inequality between the numbers of points and blocks.
+relations:
+- relation: generalises
+  target: geo.projective.duality
+  reason: Projective planes are symmetric designs with one block through two points.

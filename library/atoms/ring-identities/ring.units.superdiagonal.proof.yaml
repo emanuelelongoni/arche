@@ -1,0 +1,50 @@
+id: ring.units.superdiagonal.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: What happens to the first coordinate
+gist: A leading zero can be discarded after insertion, but an erased entry cannot be recovered.
+body: |-
+  *The idea*
+
+  The subdiagonal moves each entry down, leaving the top position empty. Moving back up undoes that move. In the reverse order, whatever was at the top disappears before the second matrix can use it.
+
+  *The argument*
+
+  *Step 1.* The product $EF$ is $I$. The columns of $E$ are $0,e_0,e_1,\ldots$ and those of $F$ are $e_1,e_2,\ldots$, where $e_j$ has entry $1$ at $j$ and zero elsewhere. Each column has at most one nonzero entry, so the multiplication rule of [[ring.units.columns]] applies. Column $j$ of $EF$ is column $j+1$ of $E$, namely $e_j$.
+
+  *Step 2.* There is no left inverse of $E$. Because the first column of $E$ is zero, every coefficient in the combination of columns of $X$ that gives the first column of $XE$ is zero by [[ring.units.columns]]. That column is therefore zero for every $X$, whereas the first column of $I$ begins with $1$. Thus $XE\ne I$. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.units.columns
+  capability: apply
+  reason: Compute the product separately on each supported column.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Undo insertion
+  output: The product $EF$ is $I$.
+- id: s2
+  title: Obstruction
+  output: There is no left inverse of $E$.
+hypotheses:
+- hypothesis: The matrices have the specified adjacent diagonals and zero entries elsewhere.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Products are taken in the column-finite matrix ring.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ColumnFinite.lean
+  declaration: Arche.ColumnFinite.shifts
+  scope: Column evaluation proves EF is the identity and the first column rules out every left inverse.
+proves: ring.units.superdiagonal

@@ -1,0 +1,18 @@
+id: cat.monads.limits
+kind: statement
+cluster: cat-monads
+status: draft
+title: Limits of algebras
+gist: A limit of algebras is the limit of the underlying objects with the only possible structure.
+body: Let $T$ be a monad on $\mathcal C$, let $U:\mathcal C^T\to\mathcal C$ be the forgetful functor, and let $D$
+  be a diagram in $\mathcal C^T$ with $D_j=(A_j,a_j)$. If $(L,\lambda_j)$ is a limit of $UD$ in $\mathcal C$, there
+  is exactly one $\ell:TL\to L$ for which all $\lambda_j$ are arrows of algebras $(L,\ell)\to(A_j,a_j)$. The pair
+  $(L,\ell)$ is an algebra, and it is a limit of $D$ in $\mathcal C^T$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.monad
+  capability: read
+  reason: Know algebras for a monad.

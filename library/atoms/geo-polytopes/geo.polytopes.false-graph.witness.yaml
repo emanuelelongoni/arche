@@ -1,0 +1,28 @@
+id: geo.polytopes.false-graph.witness
+kind: witness
+cluster: geo-polytopes
+status: draft
+title: Six corners, all joined
+gist: In dimension five the simplex has six corners that are all joined, and in dimension four a cyclic polytope
+  has the same graph.
+body: |-
+  The simplex of dimension $5$ has $6$ vertices, and any two of them are joined by an edge. By [[geo.polytopes.cyclic]] with $d=4$ and $n=6$ there is a polytope of dimension $4$ with $6$ vertices, any two of which are joined by an edge. Both have the complete graph with $6$ vertices.
+
+  *What is true*
+
+  For simple polytopes the graph determines everything. The simplex of dimension $5$ is simple, but the cyclic polytope is not: it has $5$ edges at each vertex in dimension $4$. In dimension $3$ the graph determines the faces of every polytope, by a theorem of Whitney.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: geo.polytopes.false-graph
+requires:
+- atom: geo.polytopes.false-graph
+  capability: read
+  reason: Test the claim on complete graphs.
+- atom: geo.polytopes.cyclic
+  capability: apply
+  reason: Find a polytope in dimension four with all possible edges.
+parts:
+- id: what-is-true
+  title: What is true

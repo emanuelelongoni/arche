@@ -2,8 +2,23 @@ id: ring.split.nonzero.witness
 kind: witness
 cluster: ring-splitting
 status: draft
-body: In ℤ put I = {0}, J = ℤ. Every r is 0 + r and the intersection is zero. But e = 1e belongs
-  to Re, so Re = I forces e = 0.
+title: The zero summand forces a zero generator
+gist: The direct sum of the zero ideal and the integers cannot have two nonzero generators.
+body: |-
+  *The idea*
+
+  A direct sum allows one summand to vanish. In a ring with identity the generator itself belongs to the ideal it generates, so a zero summand leaves no choice for that generator.
+
+  *The argument*
+
+  *Step 1.* The ideals $I=\{0\}$ and $J=\mathbb Z$ split $\mathbb Z$. Every integer $r$ is $0+r$, and the intersection contains only zero.
+
+  *Step 2.* The first generator must vanish. If $I=Re$ with $R=\mathbb Z$, then $e=1e\in I$, so $e=0$. This already rules out a pair of nonzero idempotents. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
 source:
   path: library/sources/R.x2.25.json
   part: nonzero.witness

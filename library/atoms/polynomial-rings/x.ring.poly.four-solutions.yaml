@@ -1,0 +1,28 @@
+id: x.ring.poly.four-solutions
+kind: problem
+cluster: polynomial-rings
+status: draft
+title: A monic quadratic modulo fifteen
+gist: Find the full solution set of a monic quadratic by completing the square.
+body: |-
+  Use the quadratic formula [[ring.poly.quadratic-formula]] to find all solutions in $\mathbb Z/15$ [[ring.residues.classes]] of
+  $$x^2+x=0.$$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.quadratic-formula
+  capability: read
+  reason: Use the formula with a monic quadratic.
+- atom: ring.residues.classes
+  capability: read
+  reason: Compute all values modulo fifteen.
+exercises:
+- atom: ring.poly.quadratic-formula
+  capability: apply
+- atom: ring.residues.classes
+  capability: apply
+cue: named
+difficulty:
+- coordination

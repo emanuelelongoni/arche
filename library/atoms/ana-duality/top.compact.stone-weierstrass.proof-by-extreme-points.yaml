@@ -1,0 +1,63 @@
+id: top.compact.stone-weierstrass.proof-by-extreme-points
+kind: proof
+cluster: ana-duality
+status: draft
+title: An extreme function lives on one point
+gist: If the algebra were not dense, an extreme one among the functions that vanish on it would have to be an evaluation
+  at a point.
+body: |-
+  *The idea*
+
+  (de Branges) Multiplying by a function $h\in A$ with $0<h<1$ divides a linear function into two parts whose norms add up. For an extreme point this is possible only if $h$ is constant on the place where the function lives.
+
+  *The argument*
+
+  Let $A$ be as in (a) of the theorem, and suppose that its closure $\overline A$ is not $C(X)$. The closure has the same properties as $A$ and is a closed subspace.
+
+  *Step 1.* There is an extreme point $\varphi\ne0$ of the set $M$ of all $\varphi\in C(X)^*$ with $\|\varphi\|\le1$ and $\varphi=0$ on $A$, and $\|\varphi\|=1$. If $f\notin\overline A$ has the distance $\delta>0$ from $\overline A$, then $a+tf\mapsto t\delta$ is a linear function on $\overline A+\mathbb Rf$ with a norm of at most $1$. Extend it. So $M\ne\{0\}$. $M$ is convex and weak-star compact. By the theorem of Krein and Milman it has an extreme point $\varphi\ne0$. If $\|\varphi\|<1$, $\varphi$ would lie strictly between $0$ and a multiple in $M$.
+
+  *Step 2.* For each $h\in\overline A$ there is a number $s$ with $\varphi((h-s)f)=0$ for all $f\in C(X)$. By adding a constant and multiplying by a number we may assume $0<h<1$. Let $\varphi_1(f)=\varphi(hf)$ and $\varphi_2(f)=\varphi((1-h)f)$. Both vanish on $A$. Moreover $\|\varphi_1\|+\|\varphi_2\|=\|\varphi\|=1$: if $\|f\|,\|g\|\le1$, then $|hf+(1-h)g|\le1$, so $\varphi_1(f)+\varphi_2(g)=\varphi(hf+(1-h)g)\le\|\varphi\|$. The other inequality is clear. As $h$ and $1-h$ are invertible in $C(X)$, neither of the two is $0$. So $\varphi$ is a proper convex combination of $\frac{\varphi_1}{\|\varphi_1\|}$ and $\frac{\varphi_2}{\|\varphi_2\|}$, which belong to $M$. Therefore $\varphi_1=\|\varphi_1\|\varphi$. Let $s=\|\varphi_1\|$.
+
+  *Step 3.* This is a contradiction. Let $J$ be the set of all $g\in C(X)$ with $\varphi(gf)=0$ for all $f\in C(X)$. It is a closed ideal, and it contains all $h-s$ from the second step. If two different points $x,y$ were zeros of all $g\in J$, then $h(x)=h(y)$ for all $h\in A$, against the assumption. So the functions in $J$ have at most one common zero. Let $U$ be an open set that contains this zero if there is one. By compactness finitely many $g_1,\ldots,g_k\in J$ have no common zero outside $U$. Let $g=\sum g_i^2\in J$. Let $f\in C(X)$ vanish at the common zero, if there is one. Then $\frac{g}{g+\eta}f\in J$ for each $\eta>0$. For small $U$ and then small $\eta$ this is uniformly near $f$, since $f$ is small on $U$ and $g$ has a positive minimum outside. So $f\in J$, and $\varphi(f)=0$. If there is no common zero, $\varphi=0$. If $p$ is the common zero, $\varphi(f)=\varphi(f-f(p))+f(p)\varphi(1)=0$ for all $f$, as $1\in A$. In both cases $\varphi=0$, a contradiction.
+
+  *Step 4.* Part (b) of the theorem follows from (a). The real and the imaginary part of $f\in A$ are $\frac{f+\overline f}2$ and $\frac{f-\overline f}{2i}$ and belong to $A$. So the real functions in $A$ satisfy the assumptions of (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: top.compact.stone-weierstrass
+requires:
+- atom: ana.duality.krein-milman
+  capability: apply
+  reason: Find an extreme point of a compact convex set.
+- atom: ana.duality.alaoglu
+  capability: apply
+  reason: Use that the dual ball is compact.
+- atom: ana.duality.extension
+  capability: apply
+  reason: Find a function that vanishes on the closure of the algebra.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an extreme point $\varphi\ne0$ of the set $M$ of all $\varphi\in C(X)^*$ with $\|\varphi\|\le1$
+    and $\varphi=0$ on $A$, and $\|\varphi\|=1$.
+  title: An extreme function
+- id: s2
+  output: For each $h\in\overline A$ there is a number $s$ with $\varphi((h-s)f)=0$ for all $f\in C(X)$.
+  title: Multiplication by an element of the algebra
+  after:
+  - s1
+- id: s3
+  output: This is a contradiction.
+  title: One point
+  after:
+  - s2
+- id: s4
+  output: Part (b) of the theorem follows from (a).
+  title: Complex values
+  after:
+  - s3

@@ -1,0 +1,49 @@
+id: ana.semigroups.hille-yosida.proof
+kind: proof
+cluster: ana-semigroups
+status: draft
+title: Bounded approximations
+gist: The unbounded operator is replaced by bounded ones, whose exponential series converge to the semigroup.
+body: |-
+  *The idea*
+
+  (Yosida) Let $A_\lambda=\lambda AR(\lambda)=\lambda^2R(\lambda)-\lambda$. This is a bounded operator, and it is near $A$ for large $\lambda$.
+
+  *The argument*
+
+  *Step 1.* For $x\in D(A)$ we have $A_\lambda x\to Ax$ for $\lambda\to\infty$, and $\|e^{tA_\lambda}\|\le1$ for $t\ge0$. For $x\in D(A)$ $\lambda R(\lambda)x-x=R(\lambda)Ax$, whose norm is at most $\frac{\|Ax\|}\lambda$. As $\|\lambda R(\lambda)\|\le1$ and $D(A)$ is dense, $\lambda R(\lambda)y\to y$ for all $y\in X$. For $x\in D(A)$ we have $A_\lambda x=\lambda R(\lambda)Ax\to Ax$. Finally $e^{tA_\lambda}=e^{-\lambda t}e^{\lambda^2tR(\lambda)}$ has the norm at most $e^{-\lambda t}e^{\lambda^2t/\lambda}=1$.
+
+  *Step 2.* For each $x\in X$ the limit $T(t)x=\lim_{\lambda\to\infty}e^{tA_\lambda}x$ exists, uniformly for $t$ in bounded intervals, and $T$ is a contraction semigroup. All $R(\lambda)$ commute, since $R(\lambda)-R(\mu)=(\mu-\lambda)R(\lambda)R(\mu)$. So the $A_\lambda$ commute. For $x\in D(A)$
+  $$e^{tA_\lambda}x-e^{tA_\mu}x=\int_0^t\frac d{ds}\bigl(e^{(t-s)A_\mu}e^{sA_\lambda}x\bigr)ds=\int_0^te^{(t-s)A_\mu}e^{sA_\lambda}(A_\lambda-A_\mu)x\,ds,$$
+  and the norm is at most $t\|A_\lambda x-A_\mu x\|$. So the limit exists for $x\in D(A)$, and because of $\|e^{tA_\lambda}\|\le1$ for all $x$. The properties of a semigroup pass to the limit. The orbits are continuous as uniform limits of continuous functions.
+
+  *Step 3.* The generator $B$ of $T$ is $A$, and there is no other semigroup with this generator. For $x\in D(A)$ let $\lambda\to\infty$ in $e^{tA_\lambda}x-x=\int_0^te^{sA_\lambda}A_\lambda x\,ds$. Since $\|e^{sA_\lambda}A_\lambda x-T(s)Ax\|\le\|A_\lambda x-Ax\|+\|e^{sA_\lambda}Ax-T(s)Ax\|$, we get $T(t)x-x=\int_0^tT(s)Ax\,ds$. So $x\in D(B)$ and $Bx=Ax$. The map $1-A$ is surjective, and $1-B$ is injective and extends it. So $D(B)=D(A)$. The last claim is (d) of [[ana.semigroups.semigroup]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.semigroups.hille-yosida
+requires:
+- atom: ana.semigroups.semigroup
+  capability: apply
+  reason: Identify the generator of the limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x\in D(A)$ we have $A_\lambda x\to Ax$ for $\lambda\to\infty$, and $\|e^{tA_\lambda}\|\le1$ for $t\ge0$.
+  title: Bounded operators
+- id: s2
+  output: For each $x\in X$ the limit $T(t)x=\lim_{\lambda\to\infty}e^{tA_\lambda}x$ exists, uniformly for $t$ in
+    bounded intervals, and $T$ is a contraction semigroup.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: The generator $B$ of $T$ is $A$, and there is no other semigroup with this generator.
+  title: The generator
+  after:
+  - s2

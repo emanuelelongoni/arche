@@ -1,0 +1,59 @@
+id: logic.forcing.null.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: Small open sets as conditions
+gist: Conditions are open sets of measure less than epsilon, and a filter of them has a union of measure at most
+  epsilon.
+body: |-
+  *The idea*
+
+  We look for an open set of measure at most $\varepsilon$ that contains all $N_\alpha$. A condition is a part of it.
+
+  *The argument*
+
+  Let $\varepsilon>0$, and let $\mu$ be the Lebesgue measure. Let $P$ be the set of all open $p\subseteq\mathbb R$ with $\mu(p)<\varepsilon$, where $q\le p$ means $q\supseteq p$. Two conditions are compatible exactly if $\mu(p\cup q)<\varepsilon$.
+
+  *Step 1.* For $\alpha<\kappa$ the set $D_\alpha=\{p:N_\alpha\subseteq p\}$ is dense. Let $p\in P$. As $N_\alpha$ has the measure $0$, by the definition in [[ana.lebesgue.existence]] it is covered by countably many bounded intervals whose lengths have a sum less than $\frac12(\varepsilon-\mu(p))$. Enlarge the $k$-th one to an open interval that is longer by $2^{-k-1}(\varepsilon-\mu(p))$ for $k\ge1$. The union $u$ of these open intervals is open, contains $N_\alpha$ and satisfies $\mu(u)<\varepsilon-\mu(p)$. This needs no assumption that $N_\alpha$ is a Borel set. Then $p\cup u\in D_\alpha$.
+
+  *Step 2.* $P$ satisfies the ccc. Let $A\subseteq P$ be uncountable. There is $\delta>0$ such that $\mu(p)<\varepsilon-3\delta$ for uncountably many $p\in A$. An open set is a countable union of intervals with rational ends. The finite unions of the first $n$ of them increase to $p$, and $\mu(p)<\infty$. So by part (a) of [[ana.measure.continuity]] for each of these $p$ there is a finite union $r(p)\subseteq p$ of such intervals with $\mu(p\setminus r(p))<\delta$. There are only countably many possible $r(p)$, so there are $p\ne q$ with $r(p)=r(q)$. Then $\mu(p\cup q)\le\mu(p)+\mu(q\setminus r(q))<\varepsilon-2\delta$. So $p$ and $q$ are compatible.
+
+  *Step 3.* The union of all $N_\alpha$ has the measure $0$. Let $G$ be a filter that meets all $D_\alpha$, and $W=\bigcup G$. Then $W$ is open and contains all $N_\alpha$. Each point of $W$ lies in an interval with rational ends that is contained in some $p\in G$. So $W$ is the union of countably many $p_1,p_2,\ldots\in G$. For each $n$ there is $r\in G$ with $r\supseteq p_1\cup\cdots\cup p_n$. So $\mu(p_1\cup\cdots\cup p_n)<\varepsilon$, and $\mu(W)\le\varepsilon$ by part (a) of [[ana.measure.continuity]]. As $\varepsilon$ was arbitrary, the claim follows. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.forcing.null
+requires:
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: Cover a set of measure zero by short intervals.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Pass from finite unions to countable ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $\alpha<\kappa$ the set $D_\alpha=\{p:N_\alpha\subseteq p\}$ is dense.
+  title: Dense sets
+- id: s2
+  output: $P$ satisfies the ccc.
+  title: The chain condition
+- id: s3
+  output: The union of all $N_\alpha$ has the measure $0$.
+  title: The union
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Forcing/NullUnion.lean
+  declaration: Arche.Lessons.Forcing.NullUnion.null_union
+  scope: 'Under MA for κ (no lower bound on κ is needed) the union of a family of at most κ Lebesgue null sets is
+    null, and under MA for ℵ₁ every set of ℵ₁ real numbers is null. The proof follows the prose: open sets of measure
+    less than ε ordered by reverse inclusion, density by outer regularity, the chain condition by approximation
+    up to δ with finite unions of rational intervals, and the union of the filter as a countable union with directed
+    finite parts.'

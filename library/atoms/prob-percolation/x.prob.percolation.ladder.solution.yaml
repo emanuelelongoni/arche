@@ -1,0 +1,40 @@
+id: x.prob.percolation.ladder.solution
+kind: solution
+cluster: prob-percolation
+status: draft
+title: Cuts occur again and again
+gist: Almost surely all edges between two neighbouring columns are closed at infinitely many places in both directions.
+body: |-
+  *The answer*
+
+  $p_c(G)=1$.
+
+  *The argument*
+
+  *Step 1.* For $p<1$ almost surely there are infinitely many $k>0$ and infinitely many $k<0$ such that all $m$ edges between the columns $k$ and $k+1$ are closed. For one $k$ this has the probability $(1-p)^m>0$, and for different $k$ the events are independent. The probability that none of the events with $K\le k<K+L$ occurs is $(1-(1-p)^m)^L\to0$ for $L\to\infty$.
+
+  *Step 2.* So $p_c=1$. Between two such places there are finitely many vertices. So all clusters are finite for $p<1$, and for $p=1$ there is an infinite one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.prob.percolation.ladder
+requires:
+- atom: ana.measure.borel-cantelli
+  capability: read
+  reason: Know what happens for infinitely many independent events.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $p<1$ almost surely there are infinitely many $k>0$ and infinitely many $k<0$ such that all $m$ edges
+    between the columns $k$ and $k+1$ are closed.
+  title: Cuts
+- id: s2
+  output: So $p_c=1$.
+  title: The critical value
+  after:
+  - s1

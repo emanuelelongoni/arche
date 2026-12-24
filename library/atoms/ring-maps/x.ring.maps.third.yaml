@@ -1,0 +1,27 @@
+id: x.ring.maps.third
+kind: problem
+cluster: ring-maps
+status: draft
+title: Two nested ideals
+gist: Prove the third isomorphism theorem for rings and describe the map on classes.
+body: |-
+  Let $I\subseteq J$ be two-sided ideals in a ring $R$ with identity. Put $J/I=\{j+I:j\in J\}$. Prove that $J/I$ is a two-sided ideal in $R/I$ and that
+  $$(R/I)/(J/I)\cong R/J.$$
+  Determine the image of $(r+I)+(J/I)$ under the natural map.
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Read the two layers of classes in the source.
+exercises:
+- atom: ring.maps.third
+  capability: reconstruct
+- atom: ring.forced.image
+  capability: apply
+cue: named
+difficulty:
+- idea
+- coordination

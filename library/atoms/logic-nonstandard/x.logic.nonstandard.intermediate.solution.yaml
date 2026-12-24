@@ -1,0 +1,42 @@
+id: x.logic.nonstandard.intermediate.solution
+kind: solution
+cluster: logic-nonstandard
+status: draft
+title: The first step with a positive value
+gist: Among the grid points there is a first one with a positive value, and its standard part is a zero.
+body: |-
+  *The answer*
+
+  Let $k$ be the smallest number with $f\bigl(\frac kN\bigr)>0$ and $c=\operatorname{st}\bigl(\frac kN\bigr)$.
+
+  *The argument*
+
+  *Step 1.* There is a smallest $k\in{}^*\mathbb N$ with $k\le N$ and $f\bigl(\frac kN\bigr)>0$, and $k\ge1$. If $N=[N_n]$, the set of these $k$ is the internal set given by the sets $\{k\le N_n:f\bigl(\frac k{N_n}\bigr)>0\}$. It contains $N$ and not $0$. Use [[logic.nonstandard.internal]] (a).
+
+  *Step 2.* We have $f(c)=0$. The number $c$ is in $[0,1]$, and $\frac{k-1}N\approx\frac kN\approx c$. By continuity $f(c)=\operatorname{st}f\bigl(\frac kN\bigr)\ge0$ and $f(c)=\operatorname{st}f\bigl(\frac{k-1}N\bigr)\le0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.logic.nonstandard.intermediate
+requires:
+- atom: logic.nonstandard.internal
+  capability: apply
+  reason: Find a smallest element.
+- atom: logic.nonstandard.calculus
+  capability: apply
+  reason: Compare values at infinitely near points.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a smallest $k\in{}^*\mathbb N$ with $k\le N$ and $f\bigl(\frac kN\bigr)>0$, and $k\ge1$.
+  title: The first positive value
+- id: s2
+  output: We have $f(c)=0$.
+  title: The zero
+  after:
+  - s1

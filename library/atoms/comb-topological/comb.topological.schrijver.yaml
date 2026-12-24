@@ -1,0 +1,21 @@
+id: comb.topological.schrijver
+kind: statement
+cluster: comb-topological
+status: draft
+title: A small part needs as many colours
+gist: The sets without neighbouring elements alone already need all colours of the Kneser graph.
+body: (Schrijver) Let $k\ge1$ and $n\ge2k$. Consider only the stable sets with $k$ elements in $\{1,\ldots,n\}$,
+  those that contain neither $i$ and $i+1$ for some $i$ nor both $1$ and $n$. In each colouring of these sets with
+  $n-2k+1$ colours there are two disjoint sets with the same colour.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.discrete.kneser
+  capability: read
+  reason: Know the Kneser graph.
+relations:
+- relation: generalises
+  target: geo.discrete.kneser
+  reason: The bound for the whole graph follows from the one for a part.

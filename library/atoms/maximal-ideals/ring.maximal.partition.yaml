@@ -1,0 +1,25 @@
+id: ring.maximal.partition
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: Units and zero divisors modulo n
+gist: For a modulus greater than $1$, each nonzero class is exactly one of a unit and a zero divisor.
+body: |-
+  For an integer $n>1$, put $R=\mathbb Z/n$. The units are the classes $[a]$ with $\gcd(a,n)=1$. There is a disjoint partition
+  $$R=R^\times\ \sqcup\ \{0\}\ \sqcup\ \{a\in R:a\ne0,\ \exists b\ne0,\ ab=0\}.$$
+  Here a zero divisor must itself be nonzero.
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Keep zero separate from all zero divisors.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Describe the unit part of the partition by gcd.
+relations:
+- relation: illuminates
+  target: ring.residues.dichotomy
+  reason: The finite ring dichotomy gives the partition. For residue classes the gcd criterion also identifies the units arithmetically.

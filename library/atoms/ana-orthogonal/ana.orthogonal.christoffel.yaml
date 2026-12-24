@@ -1,0 +1,25 @@
+id: ana.orthogonal.christoffel
+kind: statement
+cluster: ana-orthogonal
+status: draft
+title: The Christoffel–Darboux formula
+gist: The sum of the first products of orthonormal polynomials depends only on the last two of them, and it gives
+  the best evaluation of polynomials at a point.
+body: |-
+  Let $\mu$, $p_n$, $h_n$ be as in [[ana.orthogonal.recurrence]], and $K_n(x,y)=\sum_{k=0}^n\frac{p_k(x)p_k(y)}{h_k}$.
+
+  (a) For $x\ne y$
+  $$K_n(x,y)=\frac1{h_n}\cdot\frac{p_{n+1}(x)p_n(y)-p_n(x)p_{n+1}(y)}{x-y},$$
+  and $K_n(x,x)=\frac1{h_n}\bigl(p_{n+1}'(x)p_n(x)-p_n'(x)p_{n+1}(x)\bigr)$.
+
+  (b) $\int f(x)K_n(x,y)\,d\mu(x)=f(y)$ for every polynomial $f$ of a degree of at most $n$.
+
+  (c) For real $y$ the smallest value of $\int f^2\,d\mu$ for real polynomials $f$ of a degree of at most $n$ with $f(y)=1$ is $\frac1{K_n(y,y)}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.orthogonal.recurrence
+  capability: read
+  reason: Know the recurrence.

@@ -1,0 +1,75 @@
+id: ring.gcd.scale.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Cancelling a scalar in a greatest divisor
+gist: The scalar divides any scaled gcd, and cancelling it transfers both parts of the gcd test.
+body: |-
+  *The idea*
+
+  The scalar $r$ already divides every scaled entry. A greatest common divisor must therefore contain this factor. Cancelling it gives a candidate for the original family. To compare that candidate with a competitor, we can first multiply the competitor by $r$.
+
+  *The argument*
+
+  *Step 1.* Every $x\in\gcd(rA)$ has the form $rd$ with $d\in\gcd(A)$. Since $r$ divides every $ra$, it divides the gcd $x$. Write $x=rd$. For each $a\in A$ we have $rd\mid ra$, so $ra=rdt$ for some $t$. As $r\ne0$, [[ring.forced.domain]] excludes any nonzero element killed by $r$. Thus [[ring.divisors.left]] gives $a=dt$, so $d\mid a$. If $e$ divides every entry, [[ring.gcd.divisors]] gives
+  $$re\in\operatorname{cd}(rA),\qquad re\mid x=rd.$$
+  Cancelling the nonzero $r$ gives $e\mid d$, proving greatestness.
+
+  *Step 2.* The original gcd set is nonempty and every $c\in\gcd(A)$ gives $rc\in\gcd(rA)$. By hypothesis there is a scaled gcd $x$. Write $x=rd$ with $d$ an original gcd. The gcds $d,c$ divide each other by [[ring.gcd.classes]], so $rd,rc$ divide each other too. By the same class theorem for $rA$, $rc$ is also a gcd. This supplies the reverse inclusion. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.divisors
+  capability: apply
+  reason: Turn a competing common divisor into a competitor after scaling.
+- atom: ring.gcd.classes
+  capability: apply
+  reason: Pass from one scaled gcd to every associate.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude any nonzero element killed by the scalar in the two gcd comparisons.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Remove the nonzero scalar when testing both common divisibility and greatestness.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Recover an original gcd
+  output: Every $x\in\gcd(rA)$ has the form $rd$ with $d\in\gcd(A)$.
+- id: s2
+  title: Reach every representative
+  output: The original gcd set is nonempty and every $c\in\gcd(A)$ gives $rc\in\gcd(rA)$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The scalar is nonzero.
+  used_in:
+  - s1
+- hypothesis: The scaled family has a gcd.
+  used_in:
+  - s2
+- hypothesis: The family is nonempty.
+  used_in: []
+  note: The scaled gcd is given, and the proof never needs to select a particular entry.
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.scaleG
+  scope: The companion descend first extracts r and cancels it in both tests. Starting from a scaled gcd, transfer
+    the comparison of associates back through multiplication.
+proves: ring.gcd.scale
+techniques:
+- atom: tech.double-inclusion
+  citation: Descend every gcd, then use an existing scaled gcd to recover the reverse inclusion.
+  span:
+  - s1
+  - s2

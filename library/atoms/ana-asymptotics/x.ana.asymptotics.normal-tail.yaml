@@ -1,0 +1,24 @@
+id: x.ana.asymptotics.normal-tail
+kind: problem
+cluster: ana-asymptotics
+status: draft
+title: The tail of the bell curve
+gist: Find an expansion for the small area to the right of a large number, with a bound for the error.
+body: |-
+  Let $Q(x)=\int_x^\infty e^{-t^2/2}\,dt$. Show that for $x>0$ and $N\ge0$
+  $$Q(x)=e^{-x^2/2}\Bigl(\sum_{k<N}(-1)^k\frac{1\cdot3\cdots(2k-1)}{x^{2k+1}}+R_N\Bigr),\qquad|R_N|\le\frac{1\cdot3\cdots(2N-1)}{x^{2N+1}}.$$
+  Which of the numbers $e^{-x^2/2}\frac1x$ and $e^{-x^2/2}\bigl(\frac1x-\frac1{x^3}\bigr)$ is larger than $Q(x)$?
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.asymptotics.expansion
+  capability: read
+  reason: Know what is to be shown.
+exercises:
+- atom: ana.asymptotics.watson
+  capability: apply
+cue: unnamed
+difficulty:
+- notation

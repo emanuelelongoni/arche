@@ -1,0 +1,28 @@
+id: ring.splitting.family
+kind: statement
+cluster: ring-splitting
+status: draft
+title: A common extension for a finite family
+gist: A finite family of nonconstant polynomials over one field splits simultaneously in a single extension.
+body: Let $F$ be a field [[ring.witt.field]] and let $p_1,\ldots,p_m$ be a finite list of nonconstant
+  polynomials in $F[X]$ [[ring.content.polynomials]]. There is an extension $L$ of $F$ [[fld.tower.extension]]
+  in which each $p_j$ splits [[fld.choices.splitting]]. For the empty list one may take $L=F$.
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Give the whole list a common coefficient field.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the list as formal polynomials of positive degree.
+- atom: fld.tower.extension
+  capability: read
+  reason: Require one field containing the starting scalars.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Require complete factorisations for all list members at once.

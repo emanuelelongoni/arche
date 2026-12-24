@@ -1,0 +1,86 @@
+id: nt.reciprocity.half.proof
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: Squaring is two to one
+gist: The map x to its square has fibres of size two, and multiplication by a nonresidue exchanges the two halves.
+body: |-
+  *The idea*
+
+  A square remembers its root up to sign, so squaring sends two classes to one. This leaves half of the classes as values. Multiplication by a nonresidue moves the residues into the other half and fills it. So there is no room there for the product of two nonresidues.
+
+  *The argument*
+
+  Let $F=\mathbb Z/p$. This is a field, so a product in $F$ is $0$ only if a factor is $0$.
+
+  *Step 1.* Exactly $\frac{p-1}2$ nonzero classes are squares, and each is the square of exactly two classes $b$ and $-b$. If $x^2=b^2$ with $b\ne0$, then $(x-b)(x+b)=0$, so $x=b$ or $x=-b$. These two classes are different, since $2b\ne0$ for odd $p$. So squaring sends the $p-1$ nonzero classes in pairs to the nonzero squares. This is part (a).
+
+  *Step 2.* The sum of the symbols over all classes is $0$. By the first step there are $\frac{p-1}2$ terms $1$, equally many terms $-1$, and the term $0$ for the class $0$. This is part (b).
+
+  *Step 3.* If $n$ is a nonresidue, then multiplication by $n$ sends the residues onto the nonresidues, and the nonresidues onto the residues. Let $r=b^2$ be a residue. If $nr=c^2$, then $n=(c/b)^2$ would be a square. So $nr$ is a nonresidue. Multiplication by $n\ne0$ is injective, and there are as many nonresidues as residues. So every nonresidue has the form $nr$ with a residue $r$. The products of $n$ with nonresidues are nonzero and different from all of these. So they are residues.
+
+  *Step 4.* For all integers $a$ and $b$ the symbol of $ab$ is the product of the symbols of $a$ and $b$. If $p$ divides one of them, both sides are $0$. If both are residues, $a\equiv c^2$ and $b\equiv d^2$, then $ab\equiv(cd)^2$ is a residue. If at least one is a nonresidue, call it $n$ and use the third step: the product with a residue is a nonresidue, and the product with a nonresidue is a residue. $\blacksquare$
+
+  *Remarks*
+
+  A primitive root gives another proof. If $g$ generates the group of units, the squares are the powers of $g$ with even exponent, and exponents add. This route is followed in [[x.grp.permutations.class-splitting.18.solution]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.half
+requires:
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: Translate squares and nonsquares into values of the symbol.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Exactly $\frac{p-1}2$ nonzero classes are squares, and each is the square of exactly two classes $b$ and
+    $-b$.
+  title: The fibres of squaring
+- id: s2
+  output: The sum of the symbols over all classes is $0$.
+  title: The sum of the symbols
+  after:
+  - s1
+- id: s3
+  output: If $n$ is a nonresidue, then multiplication by $n$ sends the residues onto the nonresidues, and the nonresidues
+    onto the residues.
+  title: A nonresidue exchanges the halves
+  after:
+  - s1
+- id: s4
+  output: For all integers $a$ and $b$ the symbol of $ab$ is the product of the symbols of $a$ and $b$.
+  title: The product rule
+  after:
+  - s3
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: $p$ is odd.
+  used_in:
+  - s1
+techniques:
+- atom: tech.count-by-fibres
+  citation: Every nonempty fibre of the squaring map has two elements.
+  span:
+  - s1
+- atom: tech.compare-sizes-to-force-equality
+  citation: An injective map between two sets with $\frac{p-1}2$ elements is onto.
+  span:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Reciprocity/Squares.lean
+  declaration: Arche.Lessons.Reciprocity.Squares.half
+  scope: Counts nonzero squares by their two opposite roots and sums the symbols over canonical representatives.
+    Multiplication by a nonsquare exchanges the two equally sized classes, giving multiplicativity for all integers.

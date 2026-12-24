@@ -1,0 +1,20 @@
+id: ana.transform.integrable
+kind: statement
+cluster: ana-transform
+status: draft
+title: Transforms of integrable functions
+gist: The transform of an integrable function is continuous, disappears at infinity and determines the function.
+body: Let $f\in L^1(\mathbb R)$. Then $\hat f$ is continuous and $\hat f(\xi)\to0$ for $|\xi|\to\infty$. If $\hat
+  f=0$, then $f=0$ almost everywhere.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.rules
+  capability: read
+  reason: Know the rules for the transform.
+relations:
+- relation: generalises
+  target: ana.fourier.riemann-lebesgue
+  reason: That is the case of a function on a bounded interval.

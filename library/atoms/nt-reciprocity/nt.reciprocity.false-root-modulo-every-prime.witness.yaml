@@ -1,0 +1,47 @@
+id: nt.reciprocity.false-root-modulo-every-prime.witness
+kind: witness
+cluster: nt-reciprocity
+status: draft
+title: Minus one, two and minus two
+gist: Of three numbers, one of which is the product of the other two, at least one is a square modulo each prime.
+body: |-
+  *The counterexample*
+
+  Take $f=(X^2+1)(X^2-2)(X^2+2)$, a polynomial of degree $6$ with integer coefficients.
+
+  *The check*
+
+  The polynomial $f$ has no rational root. A rational root $x$ would satisfy $x^2=-1$, $x^2=2$ or $x^2=-2$. The square of a rational number is not negative, and $\sqrt2$ is irrational.
+
+  Modulo $2$ the number $1$ is a root, because the first factor has the value $1+1=2$ there.
+
+  Let $p$ be an odd prime. If $-1$ or $2$ is a square modulo $p$, then the first or the second factor has a root. If neither is a square, then both are nonresidues, since $p$ divides neither of them. So their product $-2$ is a residue [[nt.reciprocity.half]], and the third factor has a root.
+
+  *What is true*
+
+  For a polynomial $X^2-a$ with an integer $a$ the claim holds [[nt.reciprocity.local-global-square]]. So each of the numbers $-1$, $2$ and $-2$ fails to be a square modulo some prime, and no single factor of $f$ has a root modulo every prime. At every prime at least one of the three factors has a root, but it is not always the same one.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.reciprocity.false-root-modulo-every-prime
+requires:
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Know that the product of two nonresidues is a residue.
+- atom: nt.reciprocity.local-global-square
+  capability: read
+  reason: Know that the claim holds for the polynomials $X^2-a$.
+parts:
+- id: the-counterexample
+  title: The counterexample
+- id: the-check
+  title: The check
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Reciprocity/LocalGlobal.lean
+  declaration: Arche.Lessons.Reciprocity.LocalGlobal.polynomialWitness
+  scope: The displayed integer polynomial has degree six and no rational root, yet has an integer root modulo every
+    prime by the separate case at two and multiplication of nonresidues. The closing observation about each individual
+    factor is outside this declaration.

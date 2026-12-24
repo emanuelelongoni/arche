@@ -1,0 +1,25 @@
+id: ring.euclid.positive
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Positive multiplicative functions are Euclidean norms
+gist: Positive natural values and multiplicativity force the norm inequality under multiplication.
+body: On an integral domain [[ring.forced.domain]], let $d$ be a multiplicative function [[ring.euclid.multiplicative]]
+  on nonzero elements with values in $\mathbb N$. If $d(a)>0$ for each such $a$, then $d$ is a Euclidean
+  norm [[ring.euclid.norm]].
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 26
+  last: 26
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Ensure that nonzero inputs have nonzero product.
+- atom: ring.euclid.multiplicative
+  capability: read
+  reason: Specify the product rule imposed on d.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Identify the inequality to be deduced from positivity.

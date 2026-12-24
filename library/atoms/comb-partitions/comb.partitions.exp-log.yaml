@@ -1,0 +1,21 @@
+id: comb.partitions.exp-log
+kind: statement
+cluster: comb-partitions
+status: draft
+title: Exponential and logarithm as formal series
+gist: The two series undo each other and turn sums into products, by pure algebra.
+body: |-
+  Let $R$ be a commutative ring that contains $\mathbb Q$. For $A\in R[\![X]\!]$ with constant coefficient $0$ let
+  $$\exp(A)=\sum_{n\ge0}\frac{A^n}{n!},\qquad\log(1+A)=\sum_{n\ge1}\frac{(-1)^{n+1}}nA^n.$$
+
+  (a) $\exp$ and $\log$ are inverse bijections between the series with constant coefficient $0$ and those with constant coefficient $1$.
+
+  (b) $\exp(A+B)=\exp(A)\exp(B)$, and $\log(CD)=\log C+\log D$. The first rule also holds for infinite sums and products that converge.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.substitution
+  capability: read
+  reason: Know when one series can be put into another.

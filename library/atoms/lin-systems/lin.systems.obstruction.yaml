@@ -1,0 +1,25 @@
+id: lin.systems.obstruction
+kind: statement
+cluster: lin-systems
+status: draft
+title: What prevents a system from being solvable
+gist: A system without solutions always contains a combination of its equations that reads 0 = 1.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix over a field $K$ and let $b\in K^m$. The following are equivalent.
+
+  (a) The system $Av=b$ has a solution.
+
+  (b) Every row $y\in K^m$ with $yA=0$ satisfies $yb=0$.
+
+  Here $yA=y_1A_1+\cdots+y_mA_m$ is the combination of the rows of $A$ with coefficients $y_i$, and $yb=y_1b_1+\cdots+y_mb_m$ is the same combination of the right sides. If (b) fails, then dividing by $yb$ gives a combination of the equations that reads $0=1$. So an unsolvable system always has such a short certificate that it is unsolvable.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.system
+  capability: read
+  reason: Say when a system has a solution.
+- atom: lin.pivot.product
+  capability: read
+  reason: Read $yA$ as a combination of the rows of $A$.

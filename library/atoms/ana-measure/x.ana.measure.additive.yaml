@@ -1,0 +1,25 @@
+id: x.ana.measure.additive
+kind: problem
+cluster: ana-measure
+status: draft
+title: Measurable additive functions
+gist: Show that a function that respects sums and is measurable must be a multiplication.
+body: Let $f:\mathbb R\to\mathbb R$ satisfy $f(x+y)=f(x)+f(y)$ for all $x,y$, and let $\{f>t\}$ be a Borel set for
+  every $t$. Show that $f(x)=f(1)x$ for all $x$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.steinhaus
+  capability: read
+  reason: Know the set of differences.
+- atom: ana.cont.additive
+  capability: read
+  reason: Know a weaker condition that makes additive functions linear.
+exercises:
+- atom: ana.measure.steinhaus
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

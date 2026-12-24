@@ -1,0 +1,20 @@
+id: comb.graphs.chromatic-polynomial
+kind: statement
+cluster: comb-graphs
+status: draft
+title: The number of colourings is a polynomial
+gist: How many colourings with q colours a graph has is given by one polynomial in q.
+body: |-
+  Let $G$ be a graph with $n$ vertices and $m$ edges, and for $q\ge0$ let $P(q)$ be the number of colourings of $G$ with colours from $\{1,\ldots,q\}$.
+
+  (a) There are integers $a_0,\ldots,a_n\ge0$ with $a_0=1$ and $a_1=m$ if $n\ge1$, such that $P(q)=a_0q^n-a_1q^{n-1}+a_2q^{n-2}-\cdots+(-1)^na_n$ for all $q$.
+
+  (b) For a tree with $n\ge1$ vertices $P(q)=q(q-1)^{n-1}$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.colouring
+  capability: read
+  reason: Know colourings.

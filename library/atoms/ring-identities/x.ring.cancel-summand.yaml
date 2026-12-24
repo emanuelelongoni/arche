@@ -1,0 +1,21 @@
+id: x.ring.cancel-summand
+kind: problem
+cluster: ring-identities
+status: draft
+title: A common summand
+gist: What can be recovered when the same element has been added on the right?
+body: Let $a,b,r$ belong to a ring. Assuming $a+r=b+r$, prove $a=b$ using the additive axioms.
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Use the additive inverse of the common summand without dividing by it.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+exercises:
+- atom: ring.divisors.ring
+  capability: apply
+cue: unnamed
+difficulty:
+- notation

@@ -1,0 +1,58 @@
+# How the two proofs that the cosets cut the group hang together. The body is grown from this list
+# by web/lib/proofmap.ts. Rooms are [x, y, width, height]: x and width in hundredths of the width.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two proofs drawn as two stems that rise from one root and meet at the top. Root: the fibres of a map,
+  the pieces of a partition and the classes of a relation are the same thing. Left stem, from a map:
+  the map g to gH cuts G into fibres; the fibre over aH is the set of g with gH = aH, which is aH. Right
+  stem, from a relation: the relation aH = bH cuts G into classes; the class of a is the set of g with
+  gH = aH, which is aH. Between the stems, holding both, stands the statement that gH = aH exactly when g
+  is in aH, which needs H to be a subgroup. At the top both arrive at: the cosets of H cut G into pieces.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 790, narrow: 800}
+ground: {wide: 512, narrow: 536}
+rooms:
+  goal:
+    text: 'The cosets of $H$ cut $G$ into pieces'
+    wide: [50, 46, 47, 74]
+    narrow: [50, 40, 84, 66]
+    tone: goal
+  fibre:
+    text: 'The fibre over $aH$ is<br>$\lbrace g : gH = aH \rbrace = aH$'
+    wide: [19, 178, 32, 94]
+    narrow: [24, 160, 48, 88]
+  class:
+    text: 'The class of $a$ is<br>$\lbrace g : gH = aH \rbrace = aH$'
+    wide: [81, 178, 32, 94]
+    narrow: [76, 160, 48, 88]
+  names:
+    text: '$gH = aH$ exactly when $g \in aH$<br>*here $H$ must be a subgroup*'
+    wide: [50, 286, 40, 92]
+    narrow: [50, 286, 50, 104]
+    tone: shared
+  map:
+    text: 'The map $g \mapsto gH$<br>cuts $G$ into fibres'
+    wide: [15, 402, 28, 86]
+    narrow: [24, 412, 47, 80]
+  relation:
+    text: 'The relation $aH = bH$<br>cuts $G$ into classes'
+    wide: [85, 402, 28, 86]
+    narrow: [76, 412, 47, 80]
+  one:
+    figure: correspondence
+    text: 'three ways to cut a set into pieces'
+    wide: [50, 608, 62, 172]
+    narrow: [50, 634, 97, 158]
+    tone: ground
+struts:
+  - [fibre, goal, 15, -30]
+  - [class, goal, 15, 30]
+  - [names, fibre, 13, 10]
+  - [names, class, 13, -10]
+  - [map, fibre, 12, [-46, -118]]
+  - [relation, class, 12, [46, 118]]
+  - [one, map, 17, -80]
+  - [one, relation, 17, 80]
+routes:
+  - {text: from<br> a map, wide: [8, 474], narrow: [11, 486]}
+  - {text: from<br> a relation, wide: [92, 474], narrow: [87, 486]}

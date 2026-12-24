@@ -2,9 +2,11 @@ id: fld.cube.agreement
 kind: explanation
 cluster: cube-routes
 status: draft
-body: For any set S of complex numbers, let ℚ(S) be the least subfield
-  containing ℚ and S. Two ℚ-embeddings of ℚ(S) into the same extension of ℚ are equal if they agree
-  at every element of S. This includes a single generator.
+body: For any set $S$ of complex numbers, let $\mathbb Q(S)$ be the least subfield containing $\mathbb
+  Q$ and $S$ as in [[fld.tower.extension]]. Two $\mathbb Q$-embeddings [[fld.choices.embedding]] of $\mathbb
+  Q(S)$ into the same extension of $\mathbb Q$ are equal if they agree at every element of $S$. This quoted
+  result includes a single generator [[fld.choices.generator]]. For example, an embedding of $\mathbb
+  Q(i)$ fixing $\mathbb Q$ is determined by the image of $i$.
 source:
   path: library/sources/F.p147-150.cube.json
   part: agreement
@@ -15,10 +17,16 @@ requires:
 - atom: fld.choices.generator
   capability: read
   reason: Read the least-field convention for one generator before allowing a whole set.
+- atom: fld.tower.extension
+  capability: read
+  reason: Interpret generation by an arbitrary set of complex numbers.
 annotations:
   quoted:
-  - IntermediateField.adjoin_algHom_ext at ℚ ⊆ ℂ, with arbitrary generating set and target. The
-    public import in tests/cube_routes.lean checks this type.
+  - IntermediateField.adjoin_algHom_ext at ℚ ⊆ ℂ, with arbitrary generating set and target. The public
+    import in tests/cube_routes.lean checks this type.
 references:
 - arche.cube.moves.answer
 - arche.cube.exchange.answer
+title: Embeddings determined by generators
+gist: Rational embeddings of a field of complex numbers agree everywhere if they agree on a generating
+  set.

@@ -1,0 +1,23 @@
+id: nt.units.dirichlet
+kind: statement
+cluster: nt-units
+status: draft
+title: Dirichlet's unit theorem
+gist: The units of a number field are the products of a root of unity and of powers of finitely many units, and
+  their number depends only on the types of embeddings.
+body: |-
+  Let $K$ be a number field with $r_1$ real homomorphisms and $r_2$ pairs of other ones, and let $\mathcal O^\times$ be the group of the units of its ring of integers. An element $u\in\mathcal O$ is a unit exactly if $N(u)=\pm1$. The roots of unity in $K$ form a finite cyclic group $\mu$, and there are units $\varepsilon_1,\ldots,\varepsilon_r$ with
+  $$r=r_1+r_2-1$$
+  such that every unit can be written in exactly one way as $\zeta\,\varepsilon_1^{k_1}\cdots\varepsilon_r^{k_r}$ with $\zeta\in\mu$ and $k_i\in\mathbb Z$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.units.integers
+  capability: read
+  reason: Know the embeddings and the lattice of the integers.
+relations:
+- relation: generalises
+  target: nt.approx.pell-all
+  reason: For a real quadratic field there is one basic unit.

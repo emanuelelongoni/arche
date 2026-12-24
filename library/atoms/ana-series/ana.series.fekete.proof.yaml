@@ -1,0 +1,48 @@
+id: ana.series.fekete.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: Division with remainder
+gist: Cut a long stretch into pieces of one good length, with a short remainder that does not matter.
+body: |-
+  *The idea*
+
+  Choose $m$ for which $\frac{a_m}m$ is close to the infimum. A large $n$ consists of many pieces of length $m$ and a short remainder. So $\frac{a_n}n$ is hardly larger than $\frac{a_m}m$.
+
+  *The argument*
+
+  *Step 1.* Let $m\ge1$, and let $C$ be the largest of the numbers $|a_1|,\ldots,|a_m|$. For all $n\ge1$ we have $\frac{a_n}n\le\frac{a_m}m+\frac{2C}n$. Write $n=qm+r$ with $q\ge0$ and $1\le r\le m$. The assumption gives $a_n\le qa_m+a_r$ by induction on $q$. Since $qm=n-r$, $qa_m=n\frac{a_m}m-r\frac{a_m}m\le n\frac{a_m}m+C$. So $a_n\le n\frac{a_m}m+2C$.
+
+  *Step 2.* The claim holds. Let $t$ be any number larger than the infimum. There is $m$ with $\frac{a_m}m<t$. By the first step $\frac{a_n}n<t$ for all large $n$. If the infimum is a number $\ell$, also $\frac{a_n}n\ge\ell$ for all $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.fekete
+requires:
+- atom: ana.series.fekete
+  capability: read
+  reason: Know the inequality for sums of indices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $m\ge1$, and let $C$ be the largest of the numbers $|a_1|,\ldots,|a_m|$.
+  title: Cut into pieces
+- id: s2
+  output: The claim holds.
+  title: Compare with the infimum
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a_{m+n}\le a_m+a_n$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Series/Fekete.lean
+  declaration: Arche.Lessons.Series.Fekete.fekete
+  scope: For positive indices, division with remainder from 1 through m and induction give the 2C/n estimate. Eventual
+    comparison proves convergence to the finite infimum or divergence to negative infinity.

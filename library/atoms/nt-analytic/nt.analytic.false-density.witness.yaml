@@ -1,0 +1,41 @@
+id: nt.analytic.false-density.witness
+kind: witness
+cluster: nt-analytic
+status: draft
+title: Every second block of the scale
+gist: Take the primes in the first half of each interval between powers of four, on a logarithmic scale.
+body: |-
+  Let $A$ be the set of all primes $p$ with $4^k\le p<2\cdot4^k$ for some $k\ge0$, and $B$ the set of the other primes.
+
+  *Counting*
+
+  By [[nt.analytic.prime-number-theorem]] the number of primes in $[N,2N)$ is $\frac N{\ln N}(1+\varepsilon_N)$ with $\varepsilon_N\to0$. So the number of $p\in A$ with $p<2\cdot4^k$ is, up to a factor that tends to $1$, equal to $\frac{4^k(1+\frac14+\frac1{16}+\cdots)}{\ln4^k}=\frac43\cdot\frac{4^k}{\ln4^k}$. All primes below $2\cdot4^k$ are about $\frac{2\cdot4^k}{\ln4^k}$. So the part of $A$ is near $\frac23$ there. Below $4^{k+1}$ the number for $A$ is the same, and there are about $\frac{4\cdot4^k}{\ln4^k}$ primes. So the part is near $\frac13$. There is no limit.
+
+  *Dirichlet's sums*
+
+  Let $A_k(s)$ and $B_k(s)$ be the sums of $p^{-s}$ over the primes in $[4^k,2\cdot4^k)$ and in $[2\cdot4^k,4^{k+1})$. By partial summation, with the number of primes up to $t$ from the theorem, the sum over the primes in $[N,2N)$ is
+  $$\frac1{\ln N}\int_N^{2N}t^{-s}dt\,(1+\varepsilon_N(s)),\qquad\varepsilon_N(s)\to0\text{ uniformly for }1<s\le2.$$
+  The integral for $2N$ is $2^{1-s}$ times the one for $N$. So $\frac{B_k(s)}{A_k(s)}=2^{1-s}(1+\eta_k(s))$ with $\eta_k(s)\to0$ uniformly in $s$ for $k\to\infty$. For $s\to1$ the sums over $A$ and $B$ together tend to $\infty$, and finitely many blocks do not matter. So their quotient tends to $1$. The sum over all primes is $\ln\frac1{s-1}+O(1)$. So $\delta=\frac12$.
+
+  *What is true*
+
+  If the part of the primes $p\le x$ in $A$ has a limit $\delta$, then the quotient of the sums has the same limit.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: nt.analytic.false-density
+requires:
+- atom: nt.analytic.false-density
+  capability: read
+  reason: Test the claim on blocks of primes.
+- atom: nt.analytic.prime-number-theorem
+  capability: apply
+  reason: Count the primes in each block.
+parts:
+- id: counting
+  title: Counting
+- id: dirichlet-s-sums
+  title: Dirichlet's sums
+- id: what-is-true
+  title: What is true

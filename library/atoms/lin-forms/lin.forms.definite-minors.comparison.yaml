@@ -1,0 +1,21 @@
+id: lin.forms.definite-minors.comparison
+kind: comparison
+cluster: lin-forms
+status: draft
+title: An orthogonal vector or interlacing eigenvalues
+gist: One proof adds a direction, and the other watches how the eigenvalues move.
+body: |-
+  The proof by splitting [[lin.forms.definite-minors.proof-by-splitting]] needs no eigenvalues. It shows that the form becomes diagonal with the entries $d_1,d_2/d_1,\ldots,d_n/d_{n-1}$ as long as no $d_k$ is $0$. So the signs of the determinants also give the number of negative coefficients. This works over every ordered field.
+
+  The proof by interlacing [[lin.forms.definite-minors.proof-by-interlacing]] rests on a much stronger theorem. In return it is hardly a calculation at all: the only thing that can go wrong is the last eigenvalue, and the determinant has its sign.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.forms.definite-minors.proof-by-splitting
+- lin.forms.definite-minors.proof-by-interlacing
+requires:
+- atom: lin.forms.definite-minors
+  capability: read
+  reason: Know the criterion that both proofs establish.

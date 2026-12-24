@@ -1,0 +1,26 @@
+id: ring.crt.family-product
+kind: statement
+cluster: ring-crt
+status: draft
+title: The product form of the Chinese remainder theorem
+gist: For pairwise coprime ideals in a commutative ring, reducing modulo their product recovers the full tuple
+  of residues.
+body: |-
+  Let $I_1,\ldots,I_n$ be ideals of a commutative ring $R$ with identity, $n\ge1$. Suppose $I_i+I_j=R$ whenever $i\ne j$. Then $I_1\cdots I_n=\bigcap_i I_i$ and
+  $$R/(I_1\cdots I_n)\longrightarrow\prod_i R/I_i,\qquad r+I_1\cdots I_n\longmapsto(r+I_i)_i$$
+  is a ring isomorphism. The commutativity assumption cannot simply be dropped, as [[ring.crt.false-product-any-ring]] shows.
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.family
+  capability: read
+  reason: Read the corresponding isomorphism with the intersection.
+relations:
+- relation: illuminates
+  target: ring.crt.product
+  reason: For two ideals the result also follows from the sum of the two ordered products.
+- relation: illuminates
+  target: ring.crt.false-product-any-ring
+  reason: Identify the false unrestricted product claim.

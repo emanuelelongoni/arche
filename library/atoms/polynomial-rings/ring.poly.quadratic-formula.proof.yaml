@@ -1,0 +1,57 @@
+id: ring.poly.quadratic-formula.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Complete the square without choosing a sign
+gist: An invertible change of variable turns the quadratic equation into the square-root equation.
+body: |-
+  *The idea*
+
+  The coefficient of $x$ in $(2ax+b)^2$ is $4ab$. This suggests comparing the square with $4a$ times the original polynomial. Multiplication by $4a$ loses no information when both $2$ and $a$ are invertible.
+
+  *The argument*
+
+  *Step 1.* The equation holds exactly when $(2ax+b)^2=\Delta$. Commutativity gives $(2a)^{-1}=2^{-1}a^{-1}$ and $(4a)^{-1}=(2^{-1})^2a^{-1}$, so both products are units. By distributivity [[ring.divisors.ring]] and commutativity,
+  $$(2ax+b)^2-(b^2-4ac)=4a(ax^2+bx+c).$$
+  The right side vanishes exactly when the quadratic does, since multiplication by $(4a)^{-1}$ cancels the scalar.
+
+  *Step 2.* The two displayed maps are inverse bijections on the specified sets. Solving $s=2ax+b$ gives $x=(2a)^{-1}(s-b)$. Substitution gives
+  $$(2a)^{-1}((2ax+b)-b)=x,\qquad 2a((2a)^{-1}(s-b))+b=s.$$
+  The equivalence ensures that each square root gives a solution and every solution occurs. No assumption on the number of square roots was made. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Expand the square and compare the middle terms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: square
+  title: Clear the denominators
+  output: The equation holds exactly when $(2ax+b)^2=\Delta$.
+- id: inverse
+  title: Recover one solution per square root
+  output: The two displayed maps are inverse bijections on the specified sets.
+  after:
+  - square
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - square
+  - inverse
+- hypothesis: Both $2$ and $a$ are units.
+  used_in:
+  - square
+  - inverse
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticResidues.lean
+  declaration: Arche.QuadraticResidues.formula
+  scope: For a commutative ring, the identity, unit product, equivalence and inverse laws with every inverse
+    of 2a. Neither a domain nor a choice of square root is needed.
+proves: ring.poly.quadratic-formula

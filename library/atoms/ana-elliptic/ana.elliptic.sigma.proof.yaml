@@ -1,0 +1,56 @@
+id: ana.elliptic.sigma.proof
+kind: proof
+cluster: ana-elliptic
+status: draft
+title: A function with simple zeros at the lattice points
+gist: The canonical product with simple zeros at the lattice points is periodic up to exponential factors, and these
+  cancel in a suitable quotient.
+body: |-
+  *The idea*
+
+  Let $\sigma$ be an entire function with simple zeros exactly at the points of $\Lambda$. Consider $\prod\frac{\sigma(z-a_i)}{\sigma(z-b_i)}$.
+
+  *The argument*
+
+  The condition is necessary by [[ana.elliptic.liouville]] (d).
+
+  *Step 1.* The product $\sigma(z)=z\prod_{\omega\ne0}\bigl(1-\frac z\omega\bigr)e^{z/\omega+z^2/(2\omega^2)}$ converges to an entire function with simple zeros exactly in $\Lambda$. For $|x|\le1$ we have $|1-(1-x)e^{x+x^2/2}|\le|x|^3$, by the first step in [[ana.conformal.weierstrass.proof]]. The sum of the $|\omega|^{-3}$ is finite. Use [[ana.conformal.products]].
+
+  *Step 2.* For each $\omega\in\Lambda$ there are $\eta,\zeta\in\mathbb C$ with $\sigma(z+\omega)=e^{\eta z+\zeta}\sigma(z)$. The derivative of $\frac{\sigma'}\sigma$ is computed factor by factor: it is $-\wp$. So $\frac{\sigma'(z+\omega)}{\sigma(z+\omega)}-\frac{\sigma'(z)}{\sigma(z)}$ is a constant $\eta$. The quotient $\frac{\sigma(z+\omega)}{\sigma(z)}$ is an entire function without zeros with the logarithmic derivative $\eta$. So it is $e^{\eta z+\zeta}$.
+
+  *Step 3.* If the sum in the condition is $\lambda\in\Lambda$, replace $a_1$ by $a_1-\lambda$. So let $\sum a_i=\sum b_i$. The function $f(z)=\prod_i\frac{\sigma(z-a_i)}{\sigma(z-b_i)}$ has the right zeros and poles. And $f(z+\omega)=f(z)\prod_ie^{\eta(z-a_i)-\eta(z-b_i)}=f(z)e^{\eta(\sum b_i-\sum a_i)}=f(z)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.elliptic.sigma
+requires:
+- atom: ana.conformal.products
+  capability: apply
+  reason: Show that the product converges.
+- atom: ana.elliptic.weierstrass
+  capability: apply
+  reason: Know sums over the lattice.
+- atom: ana.elliptic.liouville
+  capability: apply
+  reason: Show that the condition is necessary.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The product $\sigma(z)=z\prod_{\omega\ne0}\bigl(1-\frac z\omega\bigr)e^{z/\omega+z^2/(2\omega^2)}$ converges
+    to an entire function with simple zeros exactly in $\Lambda$.
+  title: The sigma function
+- id: s2
+  output: For each $\omega\in\Lambda$ there are $\eta,\zeta\in\mathbb C$ with $\sigma(z+\omega)=e^{\eta z+\zeta}\sigma(z)$.
+  title: Its periods
+  after:
+  - s1
+- id: s3
+  output: If the sum in the condition is $\lambda\in\Lambda$, replace $a_1$ by $a_1-\lambda$.
+  title: The quotient
+  after:
+  - s2

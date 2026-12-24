@@ -1,0 +1,57 @@
+id: geo.convex.nearest-point.proof
+kind: proof
+cluster: geo-convex
+status: draft
+title: A closest point and the angle behind it
+gist: If the angle at the nearest point were acute, moving a little would come closer.
+body: |-
+  *The idea*
+
+  Seen from $p$, the direction to $x$ and the direction to any $y\in C$ must form an angle of at least $90°$. Otherwise the segment from $p$ to $y$ would begin by approaching $x$.
+
+  *The argument*
+
+  *Step 1.* There is $p\in C$ with $|x-p|\le|x-y|$ for all $y\in C$. Choose $y_0\in C$. The points of $C$ with distance at most $|x-y_0|$ from $x$ form a closed bounded set that is not empty. The distance to $x$ has a least value there, and all other points of $C$ are farther away.
+
+  *Step 2.* If $p$ is such a point, then $(x-p)\cdot(y-p)\le0$ for all $y\in C$. For $0<t\le1$ the point $p+t(y-p)$ lies in $C$. So
+  $$|x-p|^2\le|x-p-t(y-p)|^2=|x-p|^2-2t(x-p)\cdot(y-p)+t^2|y-p|^2.$$
+  Hence $2(x-p)\cdot(y-p)\le t|y-p|^2$. Let $t$ tend to $0$.
+
+  *Step 3.* If $p\in C$ satisfies the condition, then $|x-y|^2\ge|x-p|^2+|y-p|^2$ for all $y\in C$, so $p$ is the only nearest point. We have $|x-y|^2=|x-p|^2-2(x-p)\cdot(y-p)+|y-p|^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: geo.convex.nearest-point
+requires:
+- atom: geo.convex.nearest-point
+  capability: read
+  reason: Know the condition on angles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $p\in C$ with $|x-p|\le|x-y|$ for all $y\in C$.
+  title: A nearest point exists
+- id: s2
+  output: If $p$ is such a point, then $(x-p)\cdot(y-p)\le0$ for all $y\in C$.
+  title: The condition is necessary
+- id: s3
+  output: If $p\in C$ satisfies the condition, then $|x-y|^2\ge|x-p|^2+|y-p|^2$ for all $y\in C$, so $p$ is the
+    only nearest point.
+  title: The condition is sufficient and gives uniqueness
+hypotheses:
+- hypothesis: $C$ is closed and not empty.
+  used_in:
+  - s1
+- hypothesis: $C$ is convex.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Convex/Separation.lean
+  declaration: Arche.Lessons.Convex.Separation.nearest
+  scope: Minimization on a closed ball intersected with the set gives existence. The segment limit gives the inner
+    product criterion, and the squared distance bound gives sufficiency and uniqueness.

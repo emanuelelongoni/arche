@@ -1,0 +1,50 @@
+id: logic.types.type.proof
+kind: proof
+cluster: logic-types
+status: draft
+title: New constants for the element
+gist: An element with prescribed properties is described by sentences about new constants, and compactness gives
+  a model.
+body: |-
+  *The idea*
+
+  A formula with free variables becomes a sentence when the variables are replaced by new constants.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Add constants $c_1,\ldots,c_n$ to the language. By assumption each finite subset of $T\cup\{\varphi(c_1,\ldots,c_n):\varphi\in p\}$ has a model. By [[logic.models.compactness]] the whole set has one, and the values of the constants realise $p$.
+
+  *Step 2.* Part (b) holds. Call formulas in $x_1,\ldots,x_n$ equivalent if they are true for the same elements in all models of $T$. The classes form a Boolean algebra $B$ with the operations "and", "or", "not", and $0\ne1$ since $T$ has a model. A complete type is a set of formulas that contains with two formulas also their conjunction, contains all consequences, does not contain a false formula, and contains $\varphi$ or $\neg\varphi$. So it corresponds to an ultrafilter of $B$. Conversely the formulas in an ultrafilter are consistent with $T$ by (a). So $S_n(T)$ is the space of [[logic.models.stone]].
+
+  *Step 3.* Part (c) holds. Let $T_M$ be the set of all sentences with constants for the elements of $M$ that are true in $M$. For each given type $p$ take new constants $c_p$ and the sentences $\varphi(c_p)$ for $\varphi\in p$. A finite part of all these sentences and of $T_M$ speaks about finitely many types, and from each type it uses a finite conjunction $\psi_p$. As $p$ is consistent with $T_M$, the sentence $\exists x\,\psi_p(x)$ is true in a model of $T_M$. As $T_M$ is complete, it belongs to $T_M$, and it is true in $M$. So the finite part has a model, namely $M$ itself. A model $N$ of all sentences contains $M$ as an elementary substructure. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.types.type
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: Obtain a model with an element that realises the type.
+- atom: logic.models.stone
+  capability: apply
+  reason: Describe the space of types.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Finite subsets
+- id: s2
+  output: Part (b) holds.
+  title: The space
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Many types at once
+  after:
+  - s1

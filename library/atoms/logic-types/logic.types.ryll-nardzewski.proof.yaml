@@ -1,0 +1,56 @@
+id: logic.types.ryll-nardzewski.proof
+kind: proof
+cluster: logic-types
+status: draft
+title: Compactness makes the types finite in number
+gist: A type that is not isolated would be present in one model and absent in another, and a compact space of isolated
+  points is finite.
+body: |-
+  *The idea*
+
+  In $S_n(T)$ a type $p$ is isolated exactly if $\{p\}$ is open: $\{p\}=[\varphi]$.
+
+  *The argument*
+
+  As $T$ is complete and has infinite models, all its models are infinite.
+
+  *Step 1.* (a) implies (b). Suppose that $p\in S_n(T)$ is not isolated. It is realised in a countable model, by [[logic.models.lowenheim-skolem]], and it is omitted in another countable one by [[logic.types.omitting]]. These are not isomorphic.
+
+  *Step 2.* (b) implies (c). $S_n(T)$ is compact and covered by the open sets $\{p\}$. So finitely many of them are enough.
+
+  *Step 3.* (c) implies (a) and (d). Let $M$ be a countable model, $a\in M^m$, and $q$ a complete $1$-type over $a$. The formulas $\varphi(x_1,\ldots,x_m,y)$ with $\varphi(a,y)\in q$ form a type in $S_{m+1}(T)$. As this space is finite and Hausdorff, the type is isolated by a formula $\theta(x,y)$ in it. As $\exists y\,\theta(a,y)$ is consistent with the complete theory of $(M,a)$, it is true in $M$, and an element $c$ with $\theta(a,c)$ realises $q$. So $M$ is $\omega$-saturated. By [[logic.types.saturated]] (a) any two countable models are isomorphic, and two elements of $M^n$ with the same type lie in the same orbit. So there are at most $|S_n(T)|$ orbits.
+
+  *Step 4.* (d) implies (c). Elements of the same orbit have the same type. So only finitely many types $p_1,\ldots,p_k\in S_n(T)$ are realised in $M$. Choose formulas $\varphi_i\in p_i$ with $\varphi_i\notin p_j$ for $j\ne i$. In $M$ every $n$-tuple satisfies exactly one $\varphi_i$, and for each $\psi\in p_i$ the sentence $\forall x\,(\varphi_i\to\psi)$ is true in $M$. As $T$ is complete, these sentences follow from $T$. So every type in $S_n(T)$ contains some $\varphi_i$, and then it is $p_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.types.ryll-nardzewski
+requires:
+- atom: logic.types.omitting
+  capability: apply
+  reason: Avoid a type that is not isolated.
+- atom: logic.types.saturated
+  capability: apply
+  reason: Construct isomorphisms and automorphisms.
+- atom: logic.types.type
+  capability: apply
+  reason: Use that the space of types is compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: From (a) to (b)
+- id: s2
+  output: (b) implies (c).
+  title: From (b) to (c)
+- id: s3
+  output: (c) implies (a) and (d).
+  title: From (c) to (a) and (d)
+- id: s4
+  output: (d) implies (c).
+  title: From (d) to (c)

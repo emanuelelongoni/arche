@@ -1,0 +1,38 @@
+id: grp.actions.family-of-torsors
+kind: definition
+cluster: actions
+status: draft
+title: A family of torsors
+gist: Each fibre of the projection is a torsor for the same group.
+requires:
+- atom: grp.actions.torsor
+  capability: read
+  reason: Each non-empty fibre carries a free transitive action.
+- atom: cat.cancel.section
+  capability: read
+  reason: The section is a right inverse in the category of sets.
+relations:
+- relation: illuminates
+  target: cat.cancel.section
+  reason: The equation for a section is evaluated pointwise.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: fibres
+  title: The fibres
+  reason: The fibre condition makes the same group available at every base point.
+- id: lifts
+  title: Sections and lifts
+  reason: The projection specifies the equations a choice has to satisfy.
+body: |-
+  *The fibres*
+
+  Let $p:E\to B$ be a surjection. A *family of $D$-torsors* over $B$ consists of such a map with a free left action of a group $D$ on $E$ whose orbits are exactly the fibres of $p$. Each fibre is then a torsor for $D$ in the sense of [[grp.actions.torsor]]. The standard family is $B\times D\to B$ with $d\cdot(b,x)=(b,dx)$.
+
+  *Sections and lifts*
+
+  A *section* is a map $s:B\to E$ with $p\circ s=\mathrm{id}_B$, as in [[cat.cancel.section]]. A *lift* of $u:Y\to B$ is a map $\widetilde u:Y\to E$ with $p\circ\widetilde u=u$. A section is a lift of the identity. Selecting one point in every fibre gives a section, which in general can require the axiom of choice.
+references:
+- cat.cancel.section
+- grp.actions.torsor

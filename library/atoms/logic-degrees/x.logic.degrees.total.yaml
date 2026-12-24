@@ -1,0 +1,28 @@
+id: x.logic.degrees.total
+kind: problem
+cluster: logic-degrees
+status: draft
+title: How hard is it to see that a program always stops?
+gist: Place the set of the programs that stop on every input in the hierarchy.
+body: |-
+  Let $T$ be the set of the $e$ for which $\varphi_e(x)$ is defined for all $x$.
+
+  (a) Show that $T$ is $\Pi_2$.
+
+  (b) Show that for each $\Pi_2$ set $B$ there is a computable total $h$ with $x\in B\iff h(x)\in T$.
+
+  (c) Conclude that $T$ is not computable from the halting problem.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.degrees.hierarchy
+  capability: read
+  reason: Know the hierarchy of quantifiers.
+exercises:
+- atom: logic.degrees.hierarchy
+  capability: apply
+cue: named
+difficulty:
+- idea

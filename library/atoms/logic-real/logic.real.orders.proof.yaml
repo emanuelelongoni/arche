@@ -1,0 +1,46 @@
+id: logic.real.orders.proof
+kind: proof
+cluster: logic-real
+status: draft
+title: Enlarge a cone
+gist: An element that is missing in a cone allows one to add its negative, and a largest cone is an order.
+body: |-
+  *The idea*
+
+  In a field an element and its inverse have the same sign, since $\frac1q=q\bigl(\frac1q\bigr)^2$.
+
+  *The argument*
+
+  *Step 1.* If $P$ is a cone and $a\notin P$, then $P-aP=\{p-aq:p,q\in P\}$ is a cone that contains $P$ and $-a$. It is closed under addition, and under multiplication, because $a^2\in P$. Suppose that $-1=p-aq$. Then $aq=1+p$. If $q=0$, then $-1=p\in P$, which is false. So $a=(1+p)\,q\,\bigl(\frac1q\bigr)^2\in P$, which is false too.
+
+  *Step 2.* Part (a) holds. By the first step and Zorn's lemma there is a largest cone $Q$ that contains $P$ and $-a$. By the first step for each $b\in K$ we have $b\in Q$ or $-b\in Q$. If both hold and $b\ne0$, then $-1=b\cdot(-b)\cdot\bigl(\frac1b\bigr)^2\in Q$, which is false. So $x\le y\Leftrightarrow y-x\in Q$ defines an order. As $a\ne0$ and $-a\in Q$, we have $a<0$.
+
+  *Step 3.* Parts (b) and (c) hold. In an order squares are $\ge0$ and $-1<0$. So the conditions are necessary. Conversely the sums of squares, or the sums $\sum p_iz_i^2$, form a cone if they do not contain $-1$. An order of $L$ in which this second cone is $\ge0$ extends the order of $K$. If $a$ is no sum of squares, (a) gives an order with $a<0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.orders
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a largest cone.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $P$ is a cone and $a\notin P$, then $P-aP=\{p-aq:p,q\in P\}$ is a cone that contains $P$ and $-a$.
+  title: One more element
+- id: s2
+  output: Part (a) holds.
+  title: Largest cones
+  after:
+  - s1
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: The other parts
+  after:
+  - s2

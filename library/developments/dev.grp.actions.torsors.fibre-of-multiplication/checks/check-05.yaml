@@ -1,0 +1,27 @@
+id: dev.grp.actions.torsors.fibre-of-multiplication.check-05
+development: dev.grp.actions.torsors.fibre-of-multiplication
+about:
+  atom: grp.actions.torsor-choice-of-origin
+capability: apply
+form: choice
+question: |-
+  Let $X$ be a $G$-torsor and $x_0 \in X$. A second point is $x_1 = a \cdot x_0$. Let $y \in X$ have coordinate $g$ from the origin $x_1$, meaning $y = g \cdot x_1$. Which formula always gives the coordinate of the same point $y$ from the origin $x_0$, for every torsor and every $a$ and $g$?
+choice:
+  multiple: false
+  options:
+  - "$ag$"
+  - "$ga$"
+  - "$ga^{-1}$"
+  - "$a^{-1}ga$"
+  answer: [1]
+explanation: |-
+  $y = g \cdot x_1 = g \cdot (a \cdot x_0) = (ga) \cdot x_0$, by the second law of an action, and the coordinate from $x_0$ is unique because the action is free. So changing the origin from $x_1$ to $x_0$ multiplies every coordinate on the right by $a$, the difference $\delta(x_1, x_0)$.
+
+  In particular the point with coordinate $e$ from $x_1$, which is $x_1$ itself, has coordinate $a$ from $x_0$. The other three options agree with $ga$ for some $g$ and $a$ and not for all: $ag$ differs from it when $a$ and $g$ do not commute, $ga^{-1}$ differs when $a^2 \ne e$, and $a^{-1}ga$ differs whenever $a \ne e$.
+lean:
+  path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check05.lean
+  declaration: Arche.Developments.TorsorFibreOfMultiplication.Check05.certificate
+  scope: "Any action of any group: g·(a·x₀) = (ga)·x₀, and for a free action ga is the only k with g·(a·x₀) = k·x₀. Each wrong option is refuted for Equiv.Perm (Fin 3) acting on itself by left multiplication (shown free) with x₀ = e."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

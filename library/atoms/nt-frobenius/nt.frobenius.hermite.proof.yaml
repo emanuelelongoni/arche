@@ -1,0 +1,60 @@
+id: nt.frobenius.hermite.proof
+kind: proof
+cluster: nt-frobenius
+status: draft
+title: A generator with one large conjugate
+gist: A long thin box contains an integer whose conjugates are small except one, and such a number generates the
+  field and has a bounded polynomial.
+body: |-
+  *The idea*
+
+  Find in each such field a generator whose minimal polynomial has bounded coefficients.
+
+  *The argument*
+
+  Let $K$ have the degree $n$ and the discriminant $d$ with $|d|\le D$, and let $\sigma_j$ be as in [[nt.units.integers]].
+
+  *Step 1.* The degree $n$ is bounded by a number that depends only on $D$. Part (a) of [[nt.units.minkowski]] for $I=\mathcal O$ gives $\sqrt{|d|}\ge\bigl(\frac\pi4\bigr)^{r_2}\frac{n^n}{n!}\ge\bigl(\frac\pi4\bigr)^{n/2}\frac{n^n}{n!}$. The right side tends to infinity, as the quotient of two consecutive values is $\sqrt{\frac\pi4}\bigl(1+\frac1n\bigr)^n\ge2\sqrt{\frac\pi4}>1$.
+
+  *Step 2.* There are a constant $C$, depending only on $n$ and $D$, and $\alpha\in\mathcal O$, $\alpha\ne0$, with $|\sigma_j(\alpha)|<1$ for all $j\ne1$ and with $|\sigma_1(\alpha)|\le C$ if $\sigma_1$ is real, and $|\operatorname{Re}\sigma_1(\alpha)|<1$, $|\operatorname{Im}\sigma_1(\alpha)|\le C$ otherwise. These conditions describe a convex symmetric set in $\mathbb R^n$ whose volume is a positive constant times $C$. The integers form a lattice with a covolume of at most $\sqrt D$. For large $C$ Minkowski's theorem on lattice points gives $\alpha$.
+
+  *Step 3.* We have $K=\mathbb Q(\alpha)$. As $|N(\alpha)|\ge1$, $|\sigma_1(\alpha)|>1$ if there is another absolute value less than $1$, and for $n=1$ there is nothing to show. So $\sigma_1(\alpha)\ne\sigma_j(\alpha)$ for the other $j$ and their conjugates. If $\sigma_1$ is not real, $|\operatorname{Re}\sigma_1(\alpha)|<1\le|\sigma_1(\alpha)|$, so $\sigma_1(\alpha)$ is not real and different from its conjugate. So the homomorphism $\sigma_1$ is the only one with its value at $\alpha$. If $[K:\mathbb Q(\alpha)]>1$, there would be another one with the same restriction to $\mathbb Q(\alpha)$.
+
+  *Step 4.* The theorem holds. The minimal polynomial of $\alpha$ has integer coefficients, which are bounded, because all conjugates have an absolute value of at most $C+1$. So for each of the finitely many degrees there are finitely many polynomials, and each has finitely many roots $\alpha\in\mathbb C$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.frobenius.hermite
+requires:
+- atom: nt.units.minkowski
+  capability: apply
+  reason: Bound the degree of the field.
+- atom: nt.units.integers
+  capability: apply
+  reason: Know the covolume of the lattice of integers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The degree $n$ is bounded by a number that depends only on $D$.
+  title: The degree
+- id: s2
+  output: There are a constant $C$, depending only on $n$ and $D$, and $\alpha\in\mathcal O$, $\alpha\ne0$, with
+    $|\sigma_j(\alpha)|<1$ for all $j\ne1$ and with $|\sigma_1(\alpha)|\le C$ if $\sigma_1$ is real, and $|\operatorname{Re}\sigma_1(\alpha)|<1$,
+    $|\operatorname{Im}\sigma_1(\alpha)|\le C$ otherwise.
+  title: The box
+- id: s3
+  output: We have $K=\mathbb Q(\alpha)$.
+  title: A generator
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: Finitely many polynomials
+  after:
+  - s1
+  - s3

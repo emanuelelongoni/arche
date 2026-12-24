@@ -1,0 +1,51 @@
+id: ana.duality.krein-milman.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: Smaller and smaller faces
+gist: The points where a linear function is greatest form a face, and a smallest closed face is a single point.
+body: |-
+  *The idea*
+
+  A *face* of $K$ is a nonempty closed convex $F\subseteq K$ such that $\frac12(x+y)\in F$ with $x,y\in K$ implies $x,y\in F$. A face of a face is a face. A face with one point is an extreme point.
+
+  *The argument*
+
+  *Step 1.* Every face $F$ of $K$ contains an extreme point of $K$. If faces form a chain, their intersection is a face, since it is not empty by compactness. By Zorn's lemma $F$ contains a minimal face $F_0$. Suppose that it has two points $x\ne y$. There is a continuous linear $f$ with $f(x)<f(y)$. The set of the points of $F_0$ where $f$ takes its maximum on $F_0$ is a face of $F_0$ and does not contain $x$, a contradiction.
+
+  *Step 2.* Part (a) holds. Let $C$ be the closure of the set of the convex combinations. Suppose that $x\in K\setminus C$. There is a continuous linear $f$ with $f(x)>\sup_Cf$. The points of $K$ where $f$ takes its maximum form a face. By the first step it contains an extreme point, which lies in $C$, a contradiction.
+
+  *Step 3.* Part (b) holds. For $\varphi\in P$ we have $|\varphi(f)|\le\max|f|$, since $\max|f|\pm f\ge0$. So $P$ is a closed subset of the unit ball of $C(T)^*$, which is compact.
+
+  Let $\varphi$ be an extreme point and $h\in C(T)$ with $0<h<1$ everywhere, and let $s=\varphi(h)$. As $h$ and $1-h$ have a positive minimum, $0<s<1$. The functions $\varphi_1(f)=\frac1s\varphi(hf)$ and $\varphi_2(f)=\frac1{1-s}\varphi((1-h)f)$ belong to $P$, and $\varphi=s\varphi_1+(1-s)\varphi_2$. An extreme point is not a proper combination of two different points either. So $\varphi_1=\varphi$, that is, $\varphi(hf)=\varphi(h)\varphi(f)$. By adding constants and multiplying by numbers this follows for all $h\in C(T)$. If for each $t\in T$ there were $f_t$ with $\varphi(f_t)=0$ and $f_t(t)\ne0$, then a finite sum $g=\sum f_{t_i}^2$ would be positive everywhere by compactness, and $\varphi(g)=0$, against $\varphi(g)\ge\min g>0$. So there is $t$ such that $\varphi(f)=0$ implies $f(t)=0$. Apply this to $f-\varphi(f)$.
+
+  Conversely let $\varphi_1,\varphi_2\in P$ with $f(t)=\frac12(\varphi_1(f)+\varphi_2(f))$ for all $f$. For $f\ge0$ with $f(t)=0$ both $\varphi_i(f)=0$. For arbitrary $f$ apply this to $|f-f(t)|$. So $\varphi_i(f)=f(t)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.duality.krein-milman
+requires:
+- atom: ana.duality.separation
+  capability: apply
+  reason: Separate two points, and a point from a closed convex set.
+- atom: ana.duality.alaoglu
+  capability: apply
+  reason: Show that the set of the functions is compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every face $F$ of $K$ contains an extreme point of $K$.
+  title: Faces
+- id: s2
+  output: Part (a) holds.
+  title: The hull
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Positive functions

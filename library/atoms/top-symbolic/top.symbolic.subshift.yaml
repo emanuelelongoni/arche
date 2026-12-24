@@ -1,0 +1,35 @@
+id: top.symbolic.subshift
+kind: definition
+cluster: top-symbolic
+status: draft
+title: Subshifts
+gist: A subshift is a closed set of doubly infinite sequences that contains with each sequence also all of its translates.
+body: |-
+  Let $A$ be a finite nonempty set, the *alphabet*. The set $A^{\mathbb Z}$ of all sequences $x=(x_i)_{i\in\mathbb Z}$ with members in $A$ is a compact metric space with the distance $2^{-m}$ of two different sequences $x,y$, where $m$ is the smallest $|i|$ with $x_i\ne y_i$. The *shift* $\sigma$ with $\sigma(x)_i=x_{i+1}$ is a homeomorphism.
+
+  A *subshift* over $A$ is a closed set $X\subseteq A^{\mathbb Z}$ with $\sigma(X)=X$. A *conjugacy* of two subshifts $X$ and $Y$, perhaps over different alphabets, is a homeomorphism $\varphi:X\to Y$ with $\varphi\circ\sigma=\sigma\circ\varphi$. A continuous surjective $\varphi$ with this property is a *factor map*, and $Y$ is then a *factor* of $X$.
+
+  *Words*
+
+  A *word* of length $n\ge0$ is a finite sequence $w=w_1\cdots w_n$ of members of $A$. It *occurs* in $x$ if $w=x_{i+1}\cdots x_{i+n}$ for some $i$. We write $x_{[i,j]}$ for the word $x_ix_{i+1}\cdots x_j$. Let $L_n(X)$ be the set of the words of length $n$ that occur in members of $X$, and $L(X)=\bigcup_nL_n(X)$, the *language* of $X$.
+
+  *Sequences with a beginning*
+
+  The same terms are used for $A^{\mathbb N}$, the sequences $x_0x_1x_2\ldots$. There $\sigma$ is continuous and not injective if $A$ has at least two elements, and one asks for $\sigma(X)\subseteq X$ only. If nothing else is said, sequences are doubly infinite.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.system
+  capability: read
+  reason: Know dynamical systems and conjugacy.
+relations:
+- relation: generalises
+  target: top.dynamics.golden
+  reason: The sequences without two neighbouring ones are an example, there with a beginning.
+parts:
+- id: words
+  title: Words
+- id: sequences-with-a-beginning
+  title: Sequences with a beginning

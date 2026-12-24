@@ -1,0 +1,18 @@
+id: top.loops.product
+kind: statement
+cluster: top-homotopy
+status: draft
+title: Loops in a product
+gist: A loop in a product is a pair of loops.
+body: |-
+  Let $X$ and $Y$ be spaces with points $a\in X$ and $b\in Y$, and let $p$ and $q$ be the projections of $X\times Y$. The map
+  $$\pi_1(X\times Y,(a,b))\to\pi_1(X,a)\times\pi_1(Y,b),\qquad x\mapsto(p_*(x),q_*(x))$$
+  is an isomorphism of groups.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group-laws
+  capability: read
+  reason: Know the fundamental group.

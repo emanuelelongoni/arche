@@ -1,0 +1,22 @@
+id: ring.ideals.lattice
+kind: statement
+cluster: ring-ideals
+status: draft
+title: The complete lattice of ideals
+gist: The meet of ideals is their intersection and their join is the intersection of their upper bounds.
+body: |-
+  Let $R$ be a ring with identity. Its two-sided ideals, ordered by inclusion, form a complete lattice. For every family $\mathcal F$ of these ideals,
+  $$\bigwedge\mathcal F=\bigcap\mathcal F,\qquad
+  \bigvee\mathcal F=\bigcap\{A:A\text{ is an ideal of }R,\ \bigcup\mathcal F\subseteq A\}.$$
+  For the empty family the meet is $R$ and the join is $\{0\}$.
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Read membership in a two-sided ideal of the ambient ring.
+- atom: grp.order.intersection-structure
+  capability: state
+  reason: Interpret both bounds in a family ordered by inclusion.

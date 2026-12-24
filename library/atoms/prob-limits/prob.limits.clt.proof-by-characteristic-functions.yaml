@@ -1,0 +1,59 @@
+id: prob.limits.clt.proof-by-characteristic-functions
+kind: proof
+cluster: prob-limits
+status: draft
+title: The power of a function near one
+gist: The characteristic function of the sum is a power, and near zero only mean and variance matter.
+body: |-
+  *The idea*
+
+  If $\varphi(t)\approx1-\frac{t^2}2$ near $0$, then $\varphi\bigl(\frac t{\sqrt n}\bigr)^n\approx\bigl(1-\frac{t^2}{2n}\bigr)^n\approx e^{-t^2/2}$.
+
+  *The argument*
+
+  Replace $X_i$ by $\frac{X_i-m}s$. So let $m=0$ and $s=1$. Let $\varphi$ be the characteristic function of the $X_i$.
+
+  *Step 1.* For fixed $t$ we have $n\bigl|\varphi\bigl(\frac t{\sqrt n}\bigr)-1+\frac{t^2}{2n}\bigr|\to0$. For real $x$ we have $\bigl|e^{ix}-1-ix+\frac{x^2}2\bigr|\le\min(x^2,|x|^3)$. Put $x=\frac{tX_1}{\sqrt n}$ and take the mean. As $E(X_1)=0$ and $E(X_1^2)=1$, the left side of the claim is at most $E\bigl(\min(t^2X_1^2,\frac{|tX_1|^3}{\sqrt n})\bigr)$. The function in the mean tends to $0$ and is at most $t^2X_1^2$. Use [[ana.measure.dominated]].
+
+  *Step 2.* The theorem holds. By [[prob.limits.levy]] (a) the characteristic function of $S_n$ is $\varphi\bigl(\frac t{\sqrt n}\bigr)^n$. For complex numbers $z,w$ with $|z|,|w|\le1$ we have $|z^n-w^n|\le n|z-w|$. With $z=\varphi\bigl(\frac t{\sqrt n}\bigr)$ and $w=e^{-t^2/(2n)}$, for which $n\bigl|w-1+\frac{t^2}{2n}\bigr|\to0$ too, we get $\varphi_{S_n}(t)\to e^{-t^2/2}$. This is the characteristic function of the normal distribution. Use [[prob.limits.levy]] (c) and (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.clt
+requires:
+- atom: prob.limits.levy
+  capability: apply
+  reason: Pass from characteristic functions to distributions.
+- atom: ana.gamma.theta.proof
+  capability: apply
+  reason: Know the characteristic function of the normal distribution.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Estimate the rest.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For fixed $t$ we have $n\bigl|\varphi\bigl(\frac t{\sqrt n}\bigr)-1+\frac{t^2}{2n}\bigr|\to0$.
+  title: One variable
+- id: s2
+  output: The theorem holds.
+  title: The sum
+  after:
+  - s1
+hypotheses:
+- hypothesis: The variance is finite.
+  used_in:
+  - s1
+- hypothesis: The variables are independent.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/LimitTheorems/CltCharacteristic.lean
+  declaration: Arche.Lessons.LimitTheorems.CltCharacteristic.clt
+  scope: Proves the standardized iid CLT and interval limits by the quadratic–cubic remainder bound, dominated convergence
+    and comparison of powers. Uses Mathlib’s iid product formula, Gaussian transform and Lévy criterion.

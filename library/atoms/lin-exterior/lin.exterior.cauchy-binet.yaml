@@ -1,0 +1,18 @@
+id: lin.exterior.cauchy-binet
+kind: statement
+cluster: lin-exterior
+status: draft
+title: The Cauchy–Binet formula
+gist: The determinant of a product of rectangular matrices is a sum over all square pieces.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix and $B$ an $n$ by $m$ matrix over a commutative ring. For a set $S$ of $m$ elements of $\{1,\ldots,n\}$ let $A_S$ be the matrix of the columns of $A$ with numbers in $S$, and $B_S$ the matrix of the rows of $B$ with numbers in $S$, in increasing order. Then
+  $$\det(AB)=\sum_S\det A_S\,\det B_S.$$
+  For $m=n$ this is the product rule. For $m>n$ there is no $S$, and $\det(AB)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinants of the square parts of a rectangular matrix.

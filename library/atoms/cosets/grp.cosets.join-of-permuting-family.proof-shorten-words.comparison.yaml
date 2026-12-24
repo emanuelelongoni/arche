@@ -2,12 +2,9 @@ id: grp.cosets.join-of-permuting-family.proof-shorten-words.comparison
 kind: comparison
 cluster: cosets
 status: draft
-body: '**Comparing the two proofs.** Both start from statement 1, the swapping of adjacent factors. From
-  there they run in opposite directions. Proof A works from below: it builds the subgroups $H_F$ by the
-  theorem for two subgroups and shows that their union is a subgroup big enough to be the join. Proof
-  B works from above: it starts from the description of the join as all words and shows that the words
-  collapse. Proof B does not use the theorem for two subgroups at all, and with the family $\lbrace H,
-  K \rbrace$ it gives a third proof that $HK$ is a subgroup when $HK = KH$. Proof A uses less about joins:
+body: '**Comparing the two proofs.** Both start from statement 1 of [[grp.cosets.join-of-permuting-family]], the swapping of adjacent factors. From
+  there they run in opposite directions. [[grp.cosets.join-of-permuting-family.proof-build-up-from-pairs]] works from below: it builds the subgroups $H_F$ by the theorem for two subgroups ([[grp.cosets.product-is-subgroup]]) and shows that their union is a subgroup big enough to be the join. [[grp.cosets.join-of-permuting-family.proof-shorten-words]] works from above: it starts from the description of the join as all words and shows that the words
+  collapse. It does not use the theorem for two subgroups at all, and with the family $\lbrace H, K \rbrace$ it gives a proof that $HK$ is a subgroup when $HK = KH$ different from both [[grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors]] and [[grp.cosets.product-is-subgroup.proof-one-step-test]]. The build-up proof uses less about joins:
   only that a join is the smallest subgroup containing the family, not its description by words.'
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
@@ -16,4 +13,10 @@ source:
 source_proof_group:
 - grp.cosets.join-of-permuting-family.proof-build-up-from-pairs
 - grp.cosets.join-of-permuting-family.proof-shorten-words
-references: []
+references:
+- grp.cosets.join-of-permuting-family
+- grp.cosets.join-of-permuting-family.proof-build-up-from-pairs
+- grp.cosets.product-is-subgroup
+- grp.cosets.join-of-permuting-family.proof-shorten-words
+- grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors
+- grp.cosets.product-is-subgroup.proof-one-step-test

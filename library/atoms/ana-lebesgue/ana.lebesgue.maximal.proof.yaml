@@ -1,0 +1,50 @@
+id: ana.lebesgue.maximal.proof
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: Choose disjoint balls
+gist: On disjoint balls the averages can be added, and the enlarged balls cover the set.
+body: |-
+  *The idea*
+
+  Each point of the set is the centre of a ball that contains more than $t\lambda(B)$ of the mass of $|f|$.
+
+  *The argument*
+
+  *Step 1.* The set is open. Let $\int_{B(x,r)}|f|>t\lambda(B(x,r))$. Then also $\int_{B(x,r)}|f|>t\lambda(B(x,r'))$ for some $r'>r$. For $|y-x|<r'-r$ we have $B(y,r')\supseteq B(x,r)$, so $Mf(y)>t$.
+
+  *Step 2.* The inequality holds. Let $K$ be a compact subset of $\{Mf>t\}$. Each $x\in K$ has a ball $B$ around it with $\lambda(B)<\frac1t\int_B|f|$. Finitely many of these cover $K$. Choose disjoint ones as in [[ana.lebesgue.vitali]]. Then
+  $$\lambda(K)\le\sum_{i\in I}\lambda(3B_i)=3^n\sum_{i\in I}\lambda(B_i)\le\frac{3^n}t\sum_{i\in I}\int_{B_i}|f|\le\frac{3^n}t\int|f|.$$
+  An open set is the union of an increasing sequence of compact sets. Use [[ana.measure.continuity]] (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.maximal
+requires:
+- atom: ana.lebesgue.vitali
+  capability: apply
+  reason: Select disjoint balls.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Pass from compact sets to an open set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set is open.
+  title: An open set
+- id: s2
+  output: The inequality holds.
+  title: The inequality
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LebesgueMeasure/Maximal.lean
+  declaration: Arche.Lessons.LebesgueMeasure.Maximal.maximal_inequality
+  scope: For integrable complex functions and finite positive thresholds, enlargement proves openness and a finite
+    subcover with disjoint balls whose triples cover the compact set gives the weak bound with factor 3 to the dimension.
+    Continuity from below finishes the compact exhaustion.

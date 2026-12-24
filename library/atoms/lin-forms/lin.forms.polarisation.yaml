@@ -1,0 +1,18 @@
+id: lin.forms.polarisation
+kind: statement
+cluster: lin-forms
+status: draft
+title: A quadratic form knows its bilinear form
+gist: The product of two vectors can be recovered from the squares of three.
+body: |-
+  Let $K$ be a field with $1+1\ne0$, and let $q$ be a quadratic form on a vector space over $K$. There is only one symmetric bilinear map $b$ with $q(v)=b(v,v)$ for all $v$, namely
+  $$b(v,w)=\tfrac12\bigl(q(v+w)-q(v)-q(w)\bigr).$$
+  So an isometry also keeps $b$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.quadratic
+  capability: read
+  reason: Know how the two forms are connected.

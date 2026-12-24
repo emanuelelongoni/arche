@@ -1,0 +1,58 @@
+id: ring.gcd.primality.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Supply the missing gcd for each product
+gist: Universal gcd existence lets the coprime test decide the prime test for every irreducible.
+body: |-
+  *The idea*
+
+  The difficult case in testing an irreducible is when it divides a product but misses its first factor. The scaled gcd needed to force divisibility of the other factor might depend on that particular product. Having gcds for all pairs handles every such choice.
+
+  *The argument*
+
+  *Step 1.* Irreducibles and primes coincide. Let $x$ be irreducible with $x\mid ab$. By [[ring.content.criteria]] it is already a nonzero nonunit. If $x\nmid a$, take a gcd of $ab,xb$ and apply [[ring.gcd.irreducible]] to get $x\mid b$. These alternatives give primality by [[ring.content.criteria]]. Conversely every prime here is nonzero, so [[ring.factors.prime-is-irreducible]] gives irreducibility. This proves that $R$ is an IPD as defined in [[ring.gcd.ipd]].
+
+  *Step 2.* The same existence assumption suffices for arbitrary $c$. Given $c\mid ab$ with $c,a$ relatively prime, take a gcd of $ab,cb$. Now [[ring.gcd.euler]] gives $c\mid b$, without testing whether $c$ itself is irreducible. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.irreducible
+  capability: apply
+  reason: Handle an irreducible divisor missing the first factor.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Check the prime test on all products and exclude zero.
+- atom: ring.factors.prime-is-irreducible
+  capability: apply
+  reason: Reverse the implication for nonzero primes.
+- atom: ring.gcd.euler
+  capability: apply
+  reason: Draw the divisibility conclusion for arbitrary coprime divisors.
+- atom: ring.gcd.ipd
+  capability: read
+  reason: Translate the two implications into the IPD property.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: prime
+  title: Test every product
+  output: Irreducibles and primes coincide.
+- id: general
+  title: Allow arbitrary coprime divisors
+  output: The same existence assumption suffices for arbitrary $c$.
+hypotheses:
+- hypothesis: The domain has gcds for every pair.
+  used_in:
+  - prime
+  - general
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.primality
+  scope: The two clauses use irreducible and euler separately. Prime.irreducible gives the converse.
+proves: ring.gcd.primality

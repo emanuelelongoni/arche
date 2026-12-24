@@ -1,0 +1,23 @@
+id: logic.models.closed-fields
+kind: statement
+cluster: logic-models
+status: draft
+title: Algebraically closed fields of one size
+gist: An uncountable algebraically closed field is determined by its characteristic and its number of elements.
+body: |-
+  (a) Two algebraically closed fields with the same characteristic and the same uncountable cardinality are isomorphic.
+
+  (b) Let $p$ be $0$ or a prime number. The theory $ACF_p$ of the algebraically closed fields of characteristic $p$, in the language of rings, is complete. So a sentence in this language that is true in one algebraically closed field of characteristic $p$ is true in all of them.
+
+  (c) A sentence $\varphi$ in the language of rings is true in $\mathbb C$ if and only if it is true in algebraically closed fields of characteristic $p$ for infinitely many primes $p$. Then it is true for all but finitely many $p$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.closure
+  capability: read
+  reason: Know algebraic closures.
+- atom: logic.models.structure
+  capability: read
+  reason: Know complete theories.

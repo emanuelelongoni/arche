@@ -1,0 +1,23 @@
+id: top.haar.representation
+kind: definition
+cluster: top-haar
+status: draft
+title: Representations of compact groups
+gist: A representation is a continuous homomorphism to invertible matrices, and its matrix entries are functions
+  on the group.
+body: |-
+  Let $G$ be a compact group. A *representation* of $G$ is a continuous homomorphism $\varrho:G\to\mathrm{GL}(V)$ for a complex vector space $V\ne0$ of finite dimension. *Irreducible* and *isomorphic* representations are defined as for finite groups. The *character* is $\chi(x)=\operatorname{tr}\varrho(x)$. A *matrix coefficient* of $\varrho$ is a function $x\mapsto\ell(\varrho(x)v)$ with $v\in V$ and a linear function $\ell$ on $V$. These are combinations of the entries $\varrho_{ij}(x)$ for a basis of $V$.
+
+  On $C(G)$ let $\langle f,g\rangle=I(f\overline g)$ and $\|f\|_2=\sqrt{\langle f,f\rangle}$. This is a scalar product by [[top.haar.mean]]. Let $L^2(G)$ be the completion of $C(G)$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.haar.mean
+  capability: read
+  reason: Know the mean on a compact group.
+relations:
+- relation: generalises
+  target: grp.extensions.linear-representation
+  reason: For a finite group every homomorphism is continuous.

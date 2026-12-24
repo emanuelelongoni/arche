@@ -1,0 +1,16 @@
+id: ana.optimisation.false-descent
+kind: refuted-claim
+cluster: ana-optimisation
+status: draft
+title: Going down leads to a minimum
+gist: Perhaps gradient descent with a small step always ends in a local minimum if it converges.
+body: Let $f:\mathbb R^n\to\mathbb R$ be smooth. If gradient descent with a small step converges to a point $x$,
+  then $x$ is a local minimum of $f$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.optimisation.gradient
+  capability: read
+  reason: Know the result for convex functions.

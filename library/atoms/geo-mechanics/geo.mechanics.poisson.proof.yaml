@@ -1,0 +1,41 @@
+id: geo.mechanics.poisson.proof
+kind: proof
+cluster: geo-mechanics
+status: draft
+title: No second derivatives
+gist: Each term contains a second derivative of one function, and for each function these terms cancel.
+body: |-
+  *The idea*
+
+  Let $D_f(h)=\{f,h\}$. This is a derivation: a sum of first partial derivatives of $h$ with coefficients that depend on $f$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By the chain rule $\frac d{dt}f=\sum\bigl(\frac{\partial f}{\partial q_j}q_j'+\frac{\partial f}{\partial p_j}p_j'\bigr)=\{f,H\}$. Through each point of $U$ there is a solution.
+
+  *Step 2.* Part (b) holds. If all brackets are written out, each term contains a second derivative of exactly one of the three functions. By symmetry it is enough to see that the terms with second derivatives of $h$ cancel. They occur only in $\{f,\{g,h\}\}+\{g,\{h,f\}\}=D_fD_gh-D_gD_fh$. Let $D_f=\sum a_i\partial_i$ and $D_g=\sum b_k\partial_k$, where $\partial_i$ are the $2n$ partial derivatives. The terms with second derivatives of $h$ are $\sum a_ib_k\partial_i\partial_kh-\sum b_ka_i\partial_k\partial_ih=0$.
+
+  *Step 3.* Part (c) holds. Let $k=\{f,g\}$. By (b) $\{H,k\}=-\{f,\{g,H\}\}-\{g,\{H,f\}\}=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.mechanics.poisson
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The rate of change
+- id: s2
+  output: Part (b) holds.
+  title: Jacobi's identity
+- id: s3
+  output: Part (c) holds.
+  title: Conserved quantities
+  after:
+  - s1
+  - s2

@@ -1,0 +1,62 @@
+id: ring.content.integral.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Testing the reduced denominator
+gist: A nonunit reduced denominator would give a negative exponent.
+body: |-
+  *The idea*
+
+  In a reduced pair no prime in the denominator has a numerator occurrence to offset it. Nonnegative differences therefore leave no prime in the denominator.
+
+  *The argument*
+
+  *Step 1.* An element of the base has no negative exponent. If $x\in R$, compute using $x/1$ by [[ring.content.reduced]]. This gives $v_p(x)=m_p(x)\ge0$ for each prime.
+
+  *Step 2.* Nonnegative exponents put the fraction in the base ring. Take the reduced name $a/b$ from [[ring.content.reduced]]. Since $m_p(b)\le m_p(a)$ for every prime, the exponent test [[ring.factors.exponent-order]] gives $b\mid a$. Explicitly, using common representatives in [[ring.content.unique]] and outside units $u,w$ for $a,b$ gives
+  $$a=b\left(uw^{-1}\prod_p p^{m_p(a)-m_p(b)}\right).$$
+  The product ranges over the classes present in either list. All powers are nonnegative, so the parenthesis belongs to $R$. Relative primality forces $b$ to be a unit, so $x=ab^{-1}\in R$ by [[ring.forced.arithmetic]]. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.reduced
+  capability: apply
+  reason: Choose denominator $1$ in one direction and a reduced pair in the other.
+- atom: ring.content.unique
+  capability: apply
+  reason: Compare multiplicities to force divisibility of the numerator.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Interpret the inverse of a base unit inside the field.
+- atom: ring.factors.exponent-order
+  capability: apply
+  reason: Compare the prime counts of the denominator and numerator to obtain divisibility.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Use denominator $1$
+  output: An element of the base has no negative exponent.
+- id: s2
+  title: Remove the denominator
+  output: Nonnegative exponents put the fraction in the base ring.
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The fraction is nonzero.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.integral
+  scope: Test all normalized factor counts. Unused indices contribute zero. A reduced denominator dividing
+    the numerator is a unit.
+proves: ring.content.integral

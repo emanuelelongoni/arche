@@ -3,11 +3,28 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "if $d$ divides $|G|$, then $G$ has an element of order $d$."**
+  *The false claim*
 
-  *Why it is tempting.* It holds when $d$ is prime, by Cauchy's theorem, and it holds in every cyclic group.
+  The following assertion is false. If $G$ is a finite group and $d$ divides $|G|$, then $G$ has an element of order $d$.
+
+  *Why it is tempting*
+
+  It holds when $d$ is prime, by Cauchy's theorem ([[grp.actions.cauchy]]), and it holds in every cyclic group.
 source:
   path: lessons/groups/actions/09-cauchy.md
   first: 425
   last: 433
-references: []
+references:
+- grp.actions.cauchy
+title: An element of order $d$ for every divisor $d$ (false)
+gist: Cauchy's theorem does not pass from the prime divisors of the order of a group to all of its divisors.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The two families a reader tries first, prime divisors and cyclic groups, both satisfy it.
+requires:
+- atom: grp.actions.cauchy
+  capability: state
+  reason: The claim is that theorem with the word "prime" removed from its hypothesis.

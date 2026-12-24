@@ -1,0 +1,41 @@
+id: ring.groebner.dickson.proof-by-sequences
+kind: proof
+cluster: ring-groebner
+status: draft
+title: Choose better and better sequences
+gist: Every infinite sequence has a part in which the first coordinate never decreases, and so on for the other
+  coordinates.
+body: |-
+  *The idea*
+
+  A bad set would give an infinite sequence in which no element is above an earlier one.
+
+  *The argument*
+
+  *Step 1.* Every infinite sequence $b_1,b_2,\ldots$ in $\mathbb N^n$ has $i<j$ with $b_i\le b_j$. Every infinite sequence in $\mathbb N$ has an infinite subsequence that does not decrease: take as the next term one with the smallest value among all later ones. Do this for the first coordinate, then for the second coordinate of the subsequence, and so on. At the end no coordinate decreases.
+
+  *Step 2.* Let $F$ be the set of all minimal elements of $M$; it has the required properties. Below each $b\in M$ there are only finitely many elements. So there is a minimal one among those in $M$. If $F$ were infinite, a sequence of different elements of $F$ would contradict the first step, since no element of $F$ is above another one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.groebner.dickson
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every infinite sequence $b_1,b_2,\ldots$ in $\mathbb N^n$ has $i<j$ with $b_i\le b_j$.
+  title: Sequences
+- id: s2
+  output: Let $F$ be the set of all minimal elements of $M$; it has the required properties.
+  title: Finite sets
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/GroebnerBases/DicksonSequences.lean
+  declaration: Arche.Lessons.GroebnerBases.DicksonSequences.certify
+  scope: Successive tail minima give a subsequence monotone in every coordinate. Finite lower intervals supply minimal
+    elements, and a sequence of distinct minima would contain a comparable pair.

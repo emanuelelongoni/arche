@@ -3,8 +3,13 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  (a) A group $G$ of order $36$ has subgroups $H$ of order $12$ and $K$ of order $18$. Find $|H \cap K|$ and $|HK|$.
-  (b) A group of order $24$ has subgroups $H$ of order $8$ and $K$ of order $12$. Find $|H \cap K|$ and $|HK|$, and identify $H \cap K$ when the group is $S_4$ and $K = A_4$.
+  *(a)*
+
+  A group $G$ of order $36$ has subgroups $H$ of order $12$ and $K$ of order $18$. Find $|H \cap K|$ and $|HK|$.
+
+  *(b)*
+
+  A group of order $24$ has subgroups $H$ of order $8$ and $K$ of order $12$. Find $|H \cap K|$ and $|HK|$, and identify $H \cap K$ when the group is $S_4$ and $K = A_4$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 656
@@ -14,3 +19,27 @@ task:
   marking: rule
   form: compute
 references: []
+title: Determining an intersection order
+gist: Determine the possible sizes of the intersection and the product in two finite groups.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.cosets.intersection-lower-bound
+  capability: select
+- atom: grp.cosets.lagrange
+  capability: apply
+- atom: grp.cosets.product-formula
+  capability: apply
+- atom: tech.bound-a-subgroup-intersection-by-orders
+  capability: apply
+parts:
+- id: task-a
+  title: (a)
+- id: task-b
+  title: (b)
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Both parts ask for $|HK|$, the number of elements of the set of products $hk$.

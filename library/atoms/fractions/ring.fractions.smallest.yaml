@@ -1,0 +1,32 @@
+id: ring.fractions.smallest
+kind: statement
+cluster: fractions
+status: draft
+title: The universal property and the smallest containing field
+gist: An embedding into a field extends uniquely to fractions, with image exactly the least subfield containing
+  the embedded domain.
+body: |-
+  Let $D$ be an integral domain [[ring.forced.domain]], $K=\operatorname{Frac}(D)$ its fraction field [[ring.fractions.field]] and $j(a)=a/1$ the inclusion [[ring.fractions.inclusion]]. Let $f:D\to F$ be an injective unital ring map [[ring.forced.map]] to a field $F$. There are two readings of the same construction.
+
+  **Extension.** There is exactly one unital map $H:K\to F$ satisfying $H\circ j=f$. It is injective and $H(a/b)=f(a)f(b)^{-1}$.
+
+  **Smallest subfield.** The image of $H$ is
+  $$S=\{f(a)f(b)^{-1}:a,b\in D,\ b\ne0\}.$$
+  It is the smallest subfield of $F$ containing $f(D)$. Restricting the target gives an isomorphism $K\simeq S$ carrying $j(a)$ to $f(a)$. For an inclusion $D\subseteq F$ with the same identity this isomorphism fixes $D$ under the indicated identification.
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.fractions.inclusion
+  capability: read
+  reason: Read the embedding on which the extended map must agree with the given map.
+- atom: ring.fractions.field
+  capability: read
+  reason: Read the fraction classes that constitute the source of the extension.
+- atom: ring.forced.domain
+  capability: read
+  reason: Take the fraction field of the source domain before extending its given embedding.
+- atom: ring.forced.map
+  capability: read
+  reason: Read the extension equation for unital maps.

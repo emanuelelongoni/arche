@@ -2,11 +2,18 @@ id: ring.residues.division
 cluster: residues
 kind: definition
 status: draft
-body: Use Euclidean division of a natural number x by a positive m. The unique outputs q and
-  b satisfy x = b + mq and 0 ≤ b < m. We write x % m for b.
+body: Use Euclidean division of a natural number $x$ by a positive integer $m$. The unique outputs $q$
+  and $b$ are natural numbers satisfying $x = b + mq$ and $0 \le b < m$. We write $x \mathbin{\%} m$ for
+  $b$.
 source:
   path: library/sources/A.xVIII.1.19.json
   part: division
 references:
 - arche.residues.digits
 requires: []
+title: Quotient and remainder in the natural numbers
+gist: Taking a natural number modulo a positive integer gives the unique remainder from zero up to but
+  excluding the modulus.
+annotations:
+  quoted:
+  - Existence and uniqueness for division of natural numbers by a positive integer.

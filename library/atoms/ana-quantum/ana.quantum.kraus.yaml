@@ -1,0 +1,29 @@
+id: ana.quantum.kraus
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Operations on part of a system
+gist: A map of states that stays positive when another system is present is a sum of simple terms.
+body: |-
+  (Choi, Kraus, Stinespring) Let $M_n$ be the space of complex $n\times n$ matrices, $e_{ij}\in M_n$ the matrix with a single $1$ at the place $(i,j)$, and $\Phi:M_n\to M_m$ linear.
+
+  (a) The following are equivalent.
+
+  - $\Phi$ is *completely positive*: for every $k\ge1$ the map $\Phi\otimes\mathrm{id}$ from $M_n\otimes M_k$ to $M_m\otimes M_k$ sends positive semidefinite matrices to positive semidefinite ones.
+  - The matrix $J=\sum_{i,j}\Phi(e_{ij})\otimes e_{ij}$ is positive semidefinite.
+  - There are $m\times n$ matrices $K_1,\ldots,K_r$ with $\Phi(T)=\sum_iK_iTK_i^*$ for all $T$.
+
+  (b) In this case $\Phi$ preserves the trace if and only if $\sum_iK_i^*K_i=1$. Then $\Phi(T)=\operatorname{tr}_2(VTV^*)$ with a linear map $V:\mathbb C^n\to\mathbb C^m\otimes\mathbb C^r$ that preserves inner products.
+
+  The transposition $T\mapsto T^{\mathsf T}$ on $M_2$ sends states to states, but it is not completely positive.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.quantum.state
+  capability: read
+  reason: Know states and systems with two parts.
+- atom: ana.quantum.schmidt
+  capability: read
+  reason: Know the reduction to one part of a system.

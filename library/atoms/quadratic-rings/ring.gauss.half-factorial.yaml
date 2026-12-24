@@ -1,0 +1,19 @@
+id: ring.gauss.half-factorial
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: A square root from the half-factorial
+gist: For a prime $p=4k+1$, squaring $(2k)!$ gives $-1$ modulo $p$.
+body: Let $p$ be a positive prime as in [[ring.divisibility.positive-factors]] with $p\equiv1\pmod4$. Put $h=(p-1)/2$.
+  Then $p\mid(h!)^2+1$. This is the square-root case of [[x.grp.foundations.mixed-sheet.19]].
+requires:
+- atom: ring.divisibility.positive-factors
+  capability: read
+  reason: Require a positive modulus to apply Wilson’s congruence.
+- atom: x.grp.foundations.mixed-sheet.19
+  capability: read
+  reason: Isolate the residue class in which the square is minus one.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

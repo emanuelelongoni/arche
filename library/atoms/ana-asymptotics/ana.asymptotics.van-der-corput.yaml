@@ -1,0 +1,23 @@
+id: ana.asymptotics.van-der-corput
+kind: statement
+cluster: ana-asymptotics
+status: draft
+title: Bounds for oscillating integrals
+gist: If the phase turns quickly, or if its second derivative is large, the integral is small, whatever the length
+  of the interval is.
+body: |-
+  Let $\varphi:[a,b]\to\mathbb R$ be twice continuously differentiable and $\mu>0$.
+
+  (a) If $|\varphi'|\ge\mu$ on $[a,b]$ and $\varphi'$ is monotone, then $\Bigl|\int_a^be^{i\varphi(t)}\,dt\Bigr|\le\frac3\mu$.
+
+  (b) If $|\varphi''|\ge\mu$ on $[a,b]$, then $\Bigl|\int_a^be^{i\varphi(t)}\,dt\Bigr|\le\frac8{\sqrt\mu}$.
+
+  (c) If $|\varphi''|\ge\mu$ and $g:[a,b]\to\mathbb C$ is continuously differentiable, then $\Bigl|\int_a^bg\,e^{i\varphi}\,dt\Bigr|\le\frac8{\sqrt\mu}\Bigl(|g(b)|+\int_a^b|g'|\,dt\Bigr)$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.parts
+  capability: read
+  reason: Integrate an oscillating function by parts.

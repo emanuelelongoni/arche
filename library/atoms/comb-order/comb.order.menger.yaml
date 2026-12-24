@@ -1,0 +1,17 @@
+id: comb.order.menger
+kind: statement
+cluster: comb-order
+status: draft
+title: Menger's theorem
+gist: Two points are joined by many separate paths unless a few points separate them.
+body: Let $G$ be a finite graph, and let $s$ and $t$ be two different vertices that are not joined by an edge. The
+  largest number of paths from $s$ to $t$ that have no common vertices except $s$ and $t$ equals the least number
+  of vertices different from $s$ and $t$ whose removal separates $s$ from $t$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.order.max-flow
+  capability: read
+  reason: Know flows and cuts.

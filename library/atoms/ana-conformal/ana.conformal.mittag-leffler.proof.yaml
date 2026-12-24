@@ -1,0 +1,50 @@
+id: ana.conformal.mittag-leffler.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: Subtract polynomials
+gist: Far from its pole each part is almost a polynomial, and after subtracting it the sum converges.
+body: |-
+  *The idea*
+
+  The sum of the parts $p_n\bigl(\frac1{z-a_n}\bigr)$ need not converge. A polynomial does not change the poles.
+
+  *The argument*
+
+  Let $u_n(z)=p_n\bigl(\frac1{z-a_n}\bigr)$.
+
+  *Step 1.* For $a_n\ne0$ there is a polynomial $q_n$ with $|u_n(z)-q_n(z)|\le2^{-n}$ for $|z|\le\frac{|a_n|}2$. The function $u_n$ is holomorphic for $|z|<|a_n|$. By [[ana.complex.analytic]] it is the sum of a power series there, which converges uniformly on the smaller disc. Take a partial sum. If $a_n=0$, let $q_n=0$.
+
+  *Step 2.* The function $f=\sum_n(u_n-q_n)$ has the required property. Let $R>0$. For all large $n$ we have $|a_n|>2R$, and these members have a sum that converges uniformly for $|z|\le R$. It is holomorphic for $|z|<R$ by [[ana.complex.morera]]. The other members are finitely many. So near $a_n$ only $u_n$ is not holomorphic. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.conformal.mittag-leffler
+requires:
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Approximate a function on a disc by a polynomial.
+- atom: ana.complex.morera
+  capability: apply
+  reason: Know that the sum is holomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $a_n\ne0$ there is a polynomial $q_n$ with $|u_n(z)-q_n(z)|\le2^{-n}$ for $|z|\le\frac{|a_n|}2$.
+  title: Small terms
+- id: s2
+  output: The function $f=\sum_n(u_n-q_n)$ has the required property.
+  title: The sum
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Conformal/MittagLeffler.lean
+  declaration: Arche.Lessons.Conformal.MittagLeffler.prescribed
+  scope: Taylor polynomials give the half-disc error bounds, and a locally uniformly summable tail leaves only finitely
+    many principal parts. Totalized inversion chooses the value of the regular difference at each pole, including
+    for zero polynomials.

@@ -1,0 +1,66 @@
+id: prob.processes.ito-formula.proof
+kind: proof
+cluster: prob-processes
+status: draft
+title: Taylor's formula on short intervals
+gist: The first-order terms give the stochastic integral, and in the second-order terms the square of a step may
+  be replaced by its length.
+body: |-
+  *The idea*
+
+  A step of Brownian motion in the time $\delta$ has the size $\sqrt\delta$. So its square has the order of $\delta$ and must be kept.
+
+  *The argument*
+
+  Let $n\ge1$, $t_i=\frac{iT}n$, $b_i=B_{t_i}$ and $\Delta_i=b_{i+1}-b_i$ for $0\le i<n$.
+
+  *Step 1.* We have $f(B_T)-f(0)=\sum_if'(b_i)\Delta_i+\frac12\sum_if''(b_i)\Delta_i^2+R_n$ with $|R_n|\le\frac12\,\omega_n\sum_i\Delta_i^2$, where $\omega_n$ is the largest value of $|f''(x)-f''(b_i)|$ over all $i$ and all $x$ between $b_i$ and $b_{i+1}$. This is Taylor's formula with the remainder $\frac12f''(x)\Delta_i^2$ on each interval.
+
+  *Step 2.* The first sum tends to $\int_0^Tf'(B_t)dB_t$ in $L^2$. The process $f'(B_t)$ is bounded and has continuous paths. The sum is the integral of the simple process with the values $f'(b_i)$ on $(t_i,t_{i+1}]$, and these processes converge to $f'(B_t)$ in $L^2$. Use the isometry in [[prob.processes.ito]].
+
+  *Step 3.* In $L^2$ the sum $\sum_if''(b_i)\bigl(\Delta_i^2-\frac Tn\bigr)$ tends to $0$. The variable $\Delta_i^2-\frac Tn$ is independent of $\mathcal F_{t_i}$ and has the mean $0$ and the variance $\frac{2T^2}{n^2}$. So the terms are orthogonal, and the mean of the square of the sum is at most $\sup|f''|^2\cdot n\cdot\frac{2T^2}{n^2}$.
+
+  *Step 4.* $R_n$ tends to $0$ in probability. On $[0,T]$ each path is bounded and uniformly continuous, and $f''$ is uniformly continuous on bounded intervals. So $\omega_n\to0$ for each path. The sums $\sum_i\Delta_i^2$ have the mean $T$. For $\varepsilon,K>0$ the probability of $\omega_n\sum\Delta_i^2>\varepsilon$ is at most $P(\omega_n>\frac\varepsilon K)+\frac TK$. Let $n\to\infty$ and then $K\to\infty$.
+
+  *Step 5.* The formula holds. The sums $\sum_if''(b_i)\frac Tn$ tend to $\int_0^Tf''(B_t)dt$ for each path, since the integrand is continuous. So the right side in the first step tends in probability to the right side of the formula. The left side does not depend on $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: prob.processes.ito-formula
+requires:
+- atom: prob.processes.ito
+  capability: apply
+  reason: Recognise the limit of the first sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $f(B_T)-f(0)=\sum_if'(b_i)\Delta_i+\frac12\sum_if''(b_i)\Delta_i^2+R_n$ with $|R_n|\le\frac12\,\omega_n\sum_i\Delta_i^2$,
+    where $\omega_n$ is the largest value of $|f''(x)-f''(b_i)|$ over all $i$ and all $x$ between $b_i$ and $b_{i+1}$.
+  title: Taylor's formula
+- id: s2
+  output: The first sum tends to $\int_0^Tf'(B_t)dB_t$ in $L^2$.
+  title: The first-order terms
+  after:
+  - s1
+- id: s3
+  output: In $L^2$ the sum $\sum_if''(b_i)\bigl(\Delta_i^2-\frac Tn\bigr)$ tends to $0$.
+  title: Squares become lengths
+  after:
+  - s1
+- id: s4
+  output: $R_n$ tends to $0$ in probability.
+  title: The error
+  after:
+  - s1
+- id: s5
+  output: The formula holds.
+  title: The limit
+  after:
+  - s2
+  - s3
+  - s4

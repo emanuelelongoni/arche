@@ -1,0 +1,26 @@
+id: x.prob.processes.ruin
+kind: problem
+cluster: prob-processes
+status: draft
+title: Will the path ever reach the level?
+gist: Compute the probability that Brownian motion with a drift downwards ever reaches a positive level.
+body: |-
+  Let $B$ be a Brownian motion with continuous paths and $a,c>0$. Show that
+  $$P\bigl(B_t-ct\ge a\text{ for some }t\ge0\bigr)=e^{-2ac}.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.processes.girsanov
+  capability: read
+  reason: Compare two opposite drifts.
+- atom: prob.brownian.markov
+  capability: read
+  reason: Use a new start at a random time.
+exercises:
+- atom: prob.processes.girsanov
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

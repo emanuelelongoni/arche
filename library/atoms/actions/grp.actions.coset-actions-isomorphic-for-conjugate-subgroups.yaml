@@ -3,15 +3,25 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  Let $H,K\le G$. As $G$-sets, $G/H\cong G/K$ if and only if $K=a^{-1}Ha$ for some $a\in G$. For such an $a$, the rule $gH\mapsto gaK$ is an isomorphism.
+  Let $H$ and $K$ be subgroups of a group $G$. The group $G$ acts on the set $G/H$ of left cosets of $H$ by left multiplication, $u \cdot gH = ugH$, and in the same way on $G/K$ ([[grp.actions.coset-action]]). An isomorphism between these two actions is a bijection $f \colon G/H \to G/K$ with $f(u \cdot gH) = u \cdot f(gH)$ for all $u, g \in G$ ([[grp.actions.equivariant-map]]); when there is one, write $G/H \cong G/K$.
+
+  The two actions are isomorphic exactly when the two subgroups are conjugate ([[grp.cosets.conjugate-subgroup]]):
+
+  $$G/H \cong G/K \quad \text{if and only if} \quad K = a^{-1}Ha \ \text{ for some } a \in G .$$
+
+  For each such $a$, the rule $gH \mapsto gaK$ is an isomorphism from $G/H$ to $G/K$.
+
+  The condition is on how $H$ and $K$ lie inside $G$. It is not enough that $H$ and $K$ be isomorphic as groups ([[grp.actions.false-isomorphic-stabilisers-isomorphic-actions]]).
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 202
   last: 208
 references:
-- grp.cosets.coset-space
+- grp.actions.coset-action
 - grp.actions.equivariant-map
+- grp.actions.false-isomorphic-stabilisers-isomorphic-actions
 - grp.cosets.conjugate-subgroup
+- grp.cosets.coset-space
 requires:
 - atom: grp.cosets.coset-space
   capability: read
@@ -22,8 +32,19 @@ requires:
 - atom: grp.cosets.conjugate-subgroup
   capability: read
   reason: The condition identifies one subgroup as a conjugate of the other.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The isomorphism is between two actions by left multiplication on cosets, and the rule defining
+    it multiplies a representative on the right.
 relations:
 - relation: specialises
   target: grp.actions.coset-actions-isomorphic-iff-conjugate
   reason: This isolates the criterion and explicit bijection for coset actions from the ensuing classification
     of all transitive actions.
+- relation: contrasts-with
+  target: grp.actions.false-isomorphic-stabilisers-isomorphic-actions
+  reason: The criterion is conjugacy inside the group; that claim puts isomorphism of the two subgroups
+    in its place.
+title: Coset spaces of conjugate subgroups
+gist: The action of a group on the cosets of a subgroup is the same, up to renaming the cosets, for two
+  subgroups exactly when they are conjugate.

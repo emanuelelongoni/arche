@@ -1,0 +1,80 @@
+id: grp.foundations.totient-multiplicative.proof-mobius-inversion
+kind: proof
+cluster: nt-functions
+status: draft
+title: Euler's function as a convolution
+gist: The sum of the totients over divisors is turned around, and the rules follow from those for convolutions.
+body: |-
+  *The idea*
+
+  Sorting the fractions $\frac1n,\ldots,\frac nn$ by their denominators in lowest terms gives $\sum_{d\mid n}\varphi(d)=n$. This is a formula for the divisor sums of $\varphi$. Möbius inversion solves it for $\varphi$, and the answer is a convolution of two multiplicative functions.
+
+  *The argument*
+
+  *Step 1.* For every $n\ge1$, $\ \varphi(n)=\sum_{d\mid n}\mu(d)\frac nd$. By [[grp.foundations.totient-sum]] the divisor sum of $\varphi$ at $n$ is $n$. The proof in [[grp.foundations.totient-sum.proof-fractions-in-lowest-terms]] uses only the definition of $\varphi$. Möbius inversion [[nt.functions.mobius]] gives $\varphi(n)=\sum_{d\mid n}\mu\bigl(\frac nd\bigr)d$. Replacing $d$ by $\frac nd$ gives the formula. So $\varphi=\mu*\mathrm{id}$.
+
+  *Step 2.* If $m$ and $n$ have no common divisor greater than $1$, then $\varphi(mn)=\varphi(m)\varphi(n)$. The functions $\mathbf 1$ and $\mathrm{id}$ are multiplicative. The function $\mu$ is the inverse of $\mathbf 1$ [[nt.functions.mobius-sum]], so it is multiplicative, and so is the convolution $\mu*\mathrm{id}$ [[nt.functions.multiplicative]]. This is part 1.
+
+  *Step 3.* If $p$ is a prime and $k\ge1$, then $\varphi(p^k)=p^k-p^{k-1}$. The divisors of $p^k$ are $1,p,\ldots,p^k$, and $\mu$ is $0$ at $p^2,\ldots,p^k$. So only $d=1$ and $d=p$ contribute to the formula of the first step. This is part 2.
+
+  *Step 4.* If $n=p_1^{k_1}\cdots p_r^{k_r}$ with distinct primes $p_i$ and $k_i\ge1$, then $\varphi(n)=\prod_ip_i^{k_i-1}(p_i-1)=n\prod_i\bigl(1-\frac1{p_i}\bigr)$. By the second step $\varphi(n)$ is the product of the numbers $\varphi(p_i^{k_i})$. By the third step each of them is $p_i^{k_i-1}(p_i-1)=p_i^{k_i}\bigl(1-\frac1{p_i}\bigr)$. For $n=1$ all products are empty. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: grp.foundations.totient-multiplicative
+requires:
+- atom: grp.foundations.totient-sum
+  capability: apply
+  reason: Read the totient identity as a formula for the divisor sums of $\varphi$.
+- atom: grp.foundations.totient-sum.proof-fractions-in-lowest-terms
+  capability: apply
+  reason: Know that the totients of the divisors of $n$ add up to $n$, by a proof that uses none of the rules for
+    $\varphi$.
+- atom: nt.functions.mobius
+  capability: apply
+  reason: Solve the divisor sum of $\varphi$ for $\varphi$.
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: Know that $\mu$ is the inverse of the constant function.
+- atom: nt.functions.multiplicative
+  capability: apply
+  reason: Conclude that $\mu$ and the convolution are multiplicative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $n\ge1$, $\ \varphi(n)=\sum_{d\mid n}\mu(d)\frac nd$.
+  title: Write the totient as a convolution
+- id: s2
+  output: If $m$ and $n$ have no common divisor greater than $1$, then $\varphi(mn)=\varphi(m)\varphi(n)$.
+  title: The totient is multiplicative
+  after:
+  - s1
+- id: s3
+  output: If $p$ is a prime and $k\ge1$, then $\varphi(p^k)=p^k-p^{k-1}$.
+  title: Prime powers
+  after:
+  - s1
+- id: s4
+  output: If $n=p_1^{k_1}\cdots p_r^{k_r}$ with distinct primes $p_i$ and $k_i\ge1$, then $\varphi(n)=\prod_ip_i^{k_i-1}(p_i-1)=n\prod_i\bigl(1-\frac1{p_i}\bigr)$.
+  title: The product formula
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $m$ and $n$ have no common divisor greater than $1$, in part 1.
+  used_in:
+  - s2
+- hypothesis: $p$ is prime, in part 2.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/Totient.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.Totient.rules
+  scope: Inverts the cited totient sum over the integers, applies the inverse and convolution rules, and retains
+    only one and the prime in the prime-power sum. Includes both prime-power expressions, both products with rational
+    reciprocals, and uniqueness.

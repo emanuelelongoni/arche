@@ -1,0 +1,55 @@
+id: nt.elliptic.congruent.proof
+kind: proof
+cluster: nt-elliptic
+status: draft
+title: Three squares with equal differences, and a descent
+gist: The triangle and the point can be computed from each other, and a triangle with square area would produce
+  a smaller one.
+body: |-
+  *The idea*
+
+  If the area is $n$, then $\bigl(\frac{A-B}2\bigr)^2$, $\bigl(\frac C2\bigr)^2$, $\bigl(\frac{A+B}2\bigr)^2$ are squares with the differences $n$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Given $A,B,C$, let $x=\frac{C^2}4$. Then $x-n=\bigl(\frac{A-B}2\bigr)^2$ and $x+n=\bigl(\frac{A+B}2\bigr)^2$. So $x^3-n^2x=y^2$ with $y=\frac{C(A^2-B^2)}8$. We have $A\ne B$, because $C^2=2A^2$ has no rational solution. Conversely, given $x,y$, let
+  $$A=\Bigl|\frac{x^2-n^2}y\Bigr|,\qquad B=\Bigl|\frac{2nx}y\Bigr|,\qquad C=\frac{x^2+n^2}{|y|}.$$
+  Then $A^2+B^2=C^2$ and $\frac{AB}2=n\,\frac{|x(x^2-n^2)|}{y^2}=n$.
+
+  *Step 2.* There is no right triangle with positive integer sides whose area is the square of an integer. Suppose there is one, and take one with the smallest hypotenuse $C$. A common prime factor of the sides could be cancelled, so the sides have no common factor. By [[nt.squares.pythagorean]] the legs are $m^2-n^2$ and $2mn$ with coprime $m>n\ge1$, not both odd. The area is $mn(m+n)(m-n)$. These four factors are coprime in pairs, because $m+n$ and $m-n$ are odd. So all four are squares: $m=r^2$, $n=s^2$, $m+n=u^2$, $m-n=v^2$ with odd $u>v\ge1$. Let $A'=\frac{u+v}2$ and $B'=\frac{u-v}2$. These are positive integers with
+  $$A'^2+B'^2=\frac{u^2+v^2}2=m=r^2,\qquad\frac{A'B'}2=\frac{u^2-v^2}8=\frac{s^2}4.$$
+  So $s^2=2A'B'$ is even, $s$ is even, and the area is the square of the integer $\frac s2$. The new hypotenuse $r\le m$ is smaller than $m^2+n^2$, a contradiction.
+
+  *Step 3.* Part (b) holds. If a triangle with rational sides has the area $1$, multiply the sides by a common denominator $N$. This gives a triangle with integer sides and the area $N^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.elliptic.congruent
+requires:
+- atom: nt.squares.pythagorean
+  capability: apply
+  reason: Write the triangle with two parameters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Triangles and points
+- id: s2
+  output: There is no right triangle with positive integer sides whose area is the square of an integer.
+  title: The descent
+- id: s3
+  output: Part (b) holds.
+  title: The area 1
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/Congruent.lean
+  declaration: Arche.Lessons.EllipticCurves.Congruent.congruent
+  scope: Both rational constructions, exclusion of integer square area by descent through the four coprime factors,
+    and exclusion of area one by clearing denominators are formalised. The descent cancels the entire common gcd
+    at once.

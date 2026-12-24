@@ -1,0 +1,20 @@
+id: ana.banach-algebras.states
+kind: statement
+cluster: ana-banach-algebras
+status: draft
+title: From states to Hilbert spaces
+gist: A positive linear function on a C*-algebra produces a Hilbert space on which the algebra acts.
+body: |-
+  Let $A$ be a $C^*$-algebra. A *state* is a linear map $\omega:A\to\mathbb C$ with $\omega(a^*a)\ge0$ for all $a$ and $\omega(1)=1$. A *representation* on a Hilbert space $H$ is a homomorphism $\pi$ from $A$ to the bounded operators on $H$ with $\pi(1)=1$ and $\pi(a^*)=\pi(a)^*$.
+
+  (Gelfand, Naimark and Segal) For each state $\omega$ there are a Hilbert space $H$, a representation $\pi$ on $H$ and $v\in H$ with $\|v\|=1$ such that
+  $$\omega(a)=\langle\pi(a)v,v\rangle\ \text{ for all }a\in A,\qquad\{\pi(a)v:a\in A\}\text{ is dense in }H.$$
+  If $(H',\pi',v')$ has the same properties, there is exactly one unitary map $U:H\to H'$ with $Uv=v'$ and $U\pi(a)=\pi'(a)U$ for all $a$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.banach-algebras.c-star
+  capability: read
+  reason: Know C*-algebras.

@@ -2,12 +2,11 @@ id: grp.actions.transitive-action
 kind: definition
 cluster: actions
 status: draft
-body: '**Definition (transitive action).** The action of $G$ on $X$ is *transitive* if $X$ is not empty
-  and has a single orbit. Equivalently: $X$ is not empty and for all $x, y \in X$ there is $g \in G$ with
-  $g \cdot x = y$; or again, $G \cdot x = X$ for some point $x$, and then for every point $x$. One also
-  says that $G$ is transitive on $X$. This restates the definition in [[grp.actions.orbit]]; the three
-  forms say the same thing because the orbits are the classes of the relation "$y = g \cdot x$ for some
-  $g$" ([[grp.actions.orbits-partition]]).'
+body: 'Let a group $G$ act on a set $X$. The action of $G$ on $X$ is *transitive* if $X$ is not empty and has
+  a single orbit. Equivalently: $X$ is not empty and for all $x, y \in X$ there is $g \in G$ with $g \cdot
+  x = y$; or again, $G \cdot x = X$ for some point $x$, and then for every point $x$. One also says that $G$
+  is transitive on $X$. This restates the definition in [[grp.actions.orbit]]; the three forms say the same
+  thing because the orbits are the classes of the relation "$y = g \cdot x$ for some $g$" ([[grp.actions.orbits-partition]]).'
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 116
@@ -15,3 +14,13 @@ source:
 references:
 - grp.actions.orbit
 - grp.actions.orbits-partition
+title: Transitive action
+gist: An action on a non-empty set is transitive when any point can be carried to any other.
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: Transitivity says that the whole set is one orbit.
+- atom: grp.actions.orbits-partition
+  capability: read
+  reason: That the orbits are the classes of an equivalence relation is why one orbit, one point reaching every
+    point, and every point reaching every point are the same condition.

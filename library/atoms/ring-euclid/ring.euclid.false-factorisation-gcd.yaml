@@ -1,0 +1,33 @@
+id: ring.euclid.false-factorisation-gcd
+kind: refuted-claim
+cluster: ring-euclid
+status: draft
+title: Does existence of factorisations supply gcds?
+gist: A domain can admit factorisations of all nonzero nonunits while some pair has no gcd.
+body: |-
+  The following implication is false. Suppose $R$ is a factorisation domain [[ring.factors.decomposition]]. Thus $R$ is an integral domain [[ring.forced.domain]] in which every nonzero nonunit factors into irreducibles [[ring.content.criteria]]. It is claimed that $R$ must be a gcd domain [[ring.gcd.domains]], meaning that every pair has a common divisor divisible by every common divisor.
+
+  The stronger hypothesis of [[ring.content.unique]] also requires uniqueness up to order and associates. By [[ring.factors.factor-criteria]], among factorisation domains, having gcds for all pairs is equivalent to having unique factorisation.
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Require existence of irreducible products without assuming uniqueness.
+- atom: ring.factors.factor-criteria
+  capability: apply
+  reason: Distinguish the correct equivalence under existence of factorisations from the false implication.
+- atom: ring.gcd.domains
+  capability: read
+  reason: Interpret the proposed conclusion as existence of a gcd for every pair.
+- atom: ring.forced.domain
+  capability: read
+  reason: Specify the domain in the proposed implication.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish units and irreducible factors in the existence condition.
+- atom: ring.content.unique
+  capability: read
+  reason: Separate existence from uniqueness up to unit factors and order.

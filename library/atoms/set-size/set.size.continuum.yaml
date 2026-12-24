@@ -1,0 +1,18 @@
+id: set.size.continuum
+kind: statement
+cluster: set-size
+status: draft
+title: Sets with the size of the line
+gist: Points of a line, points of space, sequences of numbers and continuous functions are equally many.
+body: |-
+  Let $n\ge1$. The following sets have the same size:
+  $$\mathbb R,\quad\mathcal P(\mathbb N),\quad\mathbb N^{\mathbb N},\quad\mathbb R^n,\quad\mathbb R^{\mathbb N},\quad C(\mathbb R).$$
+  Here $\mathcal P(\mathbb N)$ is the set of subsets of $\mathbb N$, $\mathbb N^{\mathbb N}$ and $\mathbb R^{\mathbb N}$ are the sets of sequences, and $C(\mathbb R)$ is the set of continuous functions $\mathbb R\to\mathbb R$. The set of all functions $\mathbb R\to\mathbb R$ has a larger size.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: set.size.schroeder-bernstein
+  capability: read
+  reason: Know that two injective maps are enough.

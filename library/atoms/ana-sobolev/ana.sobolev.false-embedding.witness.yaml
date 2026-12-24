@@ -1,0 +1,32 @@
+id: ana.sobolev.false-embedding.witness
+kind: witness
+cluster: ana-sobolev
+status: draft
+title: A very slow singularity
+gist: The logarithm of the logarithm is unbounded, but its gradient is integrable to the critical power.
+body: |-
+  Let $f(x)=\ln\ln\frac1{|x|}$ for $0<|x|<\frac1e$ and $f(x)=0$ for $|x|\ge\frac1e$. This is continuous outside of $0$ and unbounded near $0$. It is $0$ outside of a ball, and $\int f^n<\infty$.
+
+  For $0<r=|x|<\frac1e$ the gradient has the length $\frac1{r\ln(1/r)}$. With the area $\sigma$ of the unit sphere and $s=\ln\frac1r$
+  $$\int|\nabla f|^n=\sigma\int_0^{1/e}\frac{r^{n-1}}{r^n\ln^n(1/r)}\,dr=\sigma\int_1^\infty\frac{ds}{s^n}=\frac\sigma{n-1}<\infty.$$
+
+  It remains to see that this gradient is the weak one also at the point $0$. The functions $f_k=\min(f,k)$ satisfy a Lipschitz condition, so integration by parts is allowed on each line parallel to an axis, and $\nabla f_k$ is their weak gradient. For $k\to\infty$ $f_k\to f$ and $\nabla f_k\to\nabla f$ in $L^n$ by dominated convergence. So $f\in W^{1,n}(\mathbb R^n)$.
+
+  *What is true*
+
+  The constants in Sobolev's inequality tend to infinity for $p\to n$. For $p=n$ the function belongs to $L^q$ for all finite $q\ge n$. For $p>n$ it is bounded and even continuous after a change on a set of measure zero. For $n=1$ already $p=1$ is enough: $|f|\le\frac12\int|f'|$ for $f\in\mathcal D(\mathbb R)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: ana.sobolev.false-embedding
+requires:
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Integrate functions of the radius.
+- atom: ana.sobolev.false-embedding
+  capability: read
+  reason: Test the claim on a function of the radius.
+parts:
+- id: what-is-true
+  title: What is true

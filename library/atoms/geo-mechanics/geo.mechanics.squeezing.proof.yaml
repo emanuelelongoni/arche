@@ -1,0 +1,41 @@
+id: geo.mechanics.squeezing.proof
+kind: proof
+cluster: geo-mechanics
+status: draft
+title: Two rows of the matrix
+gist: The rows for a position and its momentum have a product of lengths at least one, so one of them is long.
+body: |-
+  *The idea*
+
+  The first position of $Ax$ is $a\cdot x$, where $a$ is a row of $A$. On the ball its values fill $[-r|a|,r|a|]$.
+
+  *The argument*
+
+  *Step 1.* We have $AJA^T=J$. From $A^TJA=J$ and $J^2=-1$ we get $(-JA^TJ)A=1$. So $A(-JA^TJ)=1$, and multiplying by $J$ from the right gives $AJA^T=J$.
+
+  *Step 2.* We have $r\le R$. Let $a$ and $c$ be the rows of $A$ for $q_1$ and $p_1$. The first step gives $a^TJc=1$, where the rows are written as columns. So $1\le|a||Jc|=|a||c|$. So one of them, say $a$, has $|a|\ge1$. The points $\pm r\frac a{|a|}$ of the ball are mapped to points with $q_1=\pm r|a|+b_1$. One of these numbers has an absolute value at least $r|a|\ge r$. So $R\ge r$. For $c$ the argument is the same. $\blacksquare$
+
+  *Remarks*
+
+  Gromov proved that this holds for all differentiable maps whose derivatives are symplectic. This is much harder.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.mechanics.squeezing
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $AJA^T=J$.
+  title: The transposed matrix
+- id: s2
+  output: We have $r\le R$.
+  title: A long row
+  after:
+  - s1

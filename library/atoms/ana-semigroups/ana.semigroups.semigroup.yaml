@@ -1,0 +1,29 @@
+id: ana.semigroups.semigroup
+kind: statement
+cluster: ana-semigroups
+status: draft
+title: Semigroups of operators and their generators
+gist: An evolution that depends only on the elapsed time is governed by one operator, which usually is not defined
+  everywhere.
+body: |-
+  Let $X$ be a Banach space over $\mathbb R$ or $\mathbb C$. A *contraction semigroup* on $X$ is a family of linear maps $T(t):X\to X$, $t\ge0$, with $T(0)=1$, $T(s+t)=T(s)T(t)$, $\|T(t)x\|\le\|x\|$ and $T(t)x\to x$ for $t\to0$, for all $x\in X$. Its *generator* is
+  $$Ax=\lim_{t\to0}\frac{T(t)x-x}t,$$
+  defined on the subspace $D(A)$ of all $x$ for which the limit exists.
+
+  (a) $t\mapsto T(t)x$ is continuous for each $x$. For $x\in D(A)$ it is differentiable, $T(t)x\in D(A)$, and $\frac d{dt}T(t)x=AT(t)x=T(t)Ax$.
+
+  (b) $D(A)$ is dense in $X$, and $A$ is *closed*: if $x_n\to x$ and $Ax_n\to y$, then $x\in D(A)$ and $Ax=y$.
+
+  (c) For $\lambda>0$ the map $\lambda-A:D(A)\to X$ is bijective, and its inverse is $R(\lambda)x=\int_0^\infty e^{-\lambda t}T(t)x\,dt$, with $\|R(\lambda)\|\le\frac1\lambda$.
+
+  (d) Two contraction semigroups with the same generator are equal.
+
+  Integrals of continuous functions with values in $X$ are limits of Riemann sums.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.closed-graph
+  capability: read
+  reason: Know Banach spaces and continuous linear maps.

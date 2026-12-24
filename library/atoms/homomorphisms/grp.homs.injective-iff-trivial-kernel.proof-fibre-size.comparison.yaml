@@ -2,13 +2,14 @@ id: grp.homs.injective-iff-trivial-kernel.proof-fibre-size.comparison
 kind: comparison
 cluster: homomorphisms
 status: draft
-body: '**Comparing the two proofs.** Both rest on the equivalence $f(a) = f(b) \iff a^{-1} b \in \ker
-  f$, so by the standard of this library they are one idea in two packagings. Proof A uses it once, element
-  by element. Proof B uses it in the stronger form that all fibres look alike, which is what makes the
-  kernel a *measure* of non-injectivity: the kernel does not only detect a failure of injectivity, it
-  says how large every fibre is. That form is the one that generalises, to the count $|G| = |\ker f| \cdot
-  |\operatorname{im} f|$ for finite $G$ (Exercise 13) and to the first isomorphism theorem ([[grp.homs.first-isomorphism]]).
-  Neither proof survives without inverses in the source: see [[grp.homs.false-trivial-kernel-monoid]].'
+body: |-
+  *One idea in two packagings*
+
+  [[grp.homs.injective-iff-trivial-kernel.proof-kernel-test]] and [[grp.homs.injective-iff-trivial-kernel.proof-fibre-size]] both rest on the equivalence $f(a) = f(b) \iff a^{-1} b \in \ker f$, so by the standard of this library they are one idea in two packagings. The first uses it once, element by element. The second uses it in the stronger form that all non-empty fibres look alike, which is what makes the kernel a *measure* of non-injectivity: the kernel does not only detect a failure of injectivity, it says how large every non-empty fibre is.
+
+  *Which form generalises*
+
+  The second form is the one that generalises to the count $|G| = |\ker f| \cdot |\operatorname{im} f|$ for finite $G$ ([[grp.homs.order-of-image-finite-domain]]), which needs the size of every non-empty fibre. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) needs only the equivalence that both proofs share, for every pair $a, b$: read from right to left it makes the rule $a \ker f \mapsto f(a)$ well defined, and read from left to right it makes that rule injective. Neither proof survives without inverses in the source: see [[grp.homs.false-trivial-kernel-monoid]].
 source:
   path: lessons/groups/homomorphisms/01-homomorphisms.md
   first: 248
@@ -19,3 +20,38 @@ source_proof_group:
 references:
 - grp.homs.false-trivial-kernel-monoid
 - grp.homs.first-isomorphism
+- grp.homs.injective-iff-trivial-kernel.proof-fibre-size
+- grp.homs.injective-iff-trivial-kernel.proof-kernel-test
+- grp.homs.order-of-image-finite-domain
+title: Two proofs of the kernel test for injectivity
+gist: One proof uses the criterion for equal values at a single pair of elements, the other uses it for
+  all non-empty fibres at once, and only the second measures the failure of injectivity.
+parts:
+- id: same-idea
+  title: One idea in two packagings
+- id: generalises
+  title: Which form generalises
+  reason: The count of a finite group needs the size of every non-empty fibre, while the first isomorphism
+    theorem needs only the criterion for a pair of elements, applied to every pair.
+compares:
+- grp.homs.injective-iff-trivial-kernel.proof-kernel-test
+- grp.homs.injective-iff-trivial-kernel.proof-fibre-size
+relations:
+- relation: illuminates
+  target: grp.homs.order-of-image-finite-domain
+  reason: The count is the second proof's remark that every non-empty fibre has the size of the kernel, applied
+    to a finite domain.
+- relation: illuminates
+  target: grp.homs.first-isomorphism
+  reason: The criterion that both proofs use, applied to every pair of elements, is what makes the map from the quotient to the image
+    well defined and injective.
+- relation: contrasts-with
+  target: grp.homs.false-trivial-kernel-monoid
+  reason: In a monoid both proofs lose the element a^{-1}b and the conclusion can fail.
+requires:
+- atom: grp.homs.injective-iff-trivial-kernel.proof-kernel-test
+  capability: read
+  reason: The comparison takes from it the use of the criterion at a single pair of elements.
+- atom: grp.homs.injective-iff-trivial-kernel.proof-fibre-size
+  capability: read
+  reason: The comparison takes from it the use of the criterion for every non-empty fibre at once.

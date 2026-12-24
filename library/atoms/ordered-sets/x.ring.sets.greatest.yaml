@@ -1,0 +1,27 @@
+id: x.ring.sets.greatest
+kind: problem
+cluster: ordered-sets
+status: draft
+title: How many greatest elements?
+gist: Determine how many greatest elements can occur when a poset has one.
+body: In a poset $P$ [[grp.order.poset]], prove that if a greatest element [[grp.order.extremal-elements]]
+  exists, it is unique.
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Use the equality criterion for comparisons in both directions.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Test what each greatest candidate must dominate.
+source:
+  path: library/evidence/order-notation.md
+  original: true
+references: []
+exercises:
+- atom: grp.order.poset
+  capability: apply
+- atom: grp.order.extremal-elements
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

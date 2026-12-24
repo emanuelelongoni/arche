@@ -1,0 +1,52 @@
+id: prob.martingales.strong-law.proof-by-truncation
+kind: proof
+cluster: prob-martingales
+status: draft
+title: Cut off and use a sparse sequence
+gist: Large values are cut off, and Chebyshev's inequality on a geometric sequence of times is enough because the
+  sums increase.
+body: |-
+  *The idea*
+
+  (Etemadi) If all $X_i\ge0$, the sums $S_n$ increase. So it is enough to know them at the times $\alpha^n$ with $\alpha>1$ near $1$. Only pairs of the variables have to be independent.
+
+  *The argument*
+
+  Write $X_i$ as a difference of its positive and negative part. So let $X_i\ge0$ and $m=E(X_1)$.
+
+  *Step 1.* Let $Y_i=X_i$ if $X_i\le i$ and $Y_i=0$ otherwise, and $T_n=Y_1+\cdots+Y_n$. Then $\frac{S_n-T_n}n\to0$ almost surely, $\frac{E(T_n)}n\to m$, and $\sum_i\frac{E(Y_i^2)}{i^2}<\infty$. We have $\sum_iP(X_i\ne Y_i)=\sum_iP(X_1>i)\le E(X_1)$. By the lemma of Borel and Cantelli almost surely $X_i\ne Y_i$ only for finitely many $i$. The second claim holds since $E(Y_i)\to m$. For $x\ge1$ we have $\sum_{i\ge x}\frac1{i^2}\le\frac2x$. So
+  $$\sum_i\frac{E(Y_i^2)}{i^2}=E\Bigl(X_1^2\sum_{i\ge1,\,i\ge X_1}\frac1{i^2}\Bigr)\le E\Bigl(\frac{2X_1^2}{\max(X_1,1)}\Bigr)\le2m.$$
+
+  *Step 2.* Let $\alpha>1$, and let $k_n$ be the greatest integer with $k_n\le\alpha^n$. Then $\frac{S_{k_n}}{k_n}\to m$ almost surely. For $r>0$ Chebyshev's inequality gives
+  $$\sum_nP\bigl(|T_{k_n}-E(T_{k_n})|>rk_n\bigr)\le\frac1{r^2}\sum_n\frac1{k_n^2}\sum_{i\le k_n}E(Y_i^2)=\frac1{r^2}\sum_iE(Y_i^2)\sum_{n:\,k_n\ge i}\frac1{k_n^2}.$$
+  Since $k_n\ge\frac{\alpha^n}2$, the inner sum is at most $\sum_{\alpha^n\ge i}\frac4{\alpha^{2n}}\le\frac4{(1-\alpha^{-2})i^2}$. So by the first step the whole sum is finite. By the lemma of Borel and Cantelli $\frac{T_{k_n}-E(T_{k_n})}{k_n}\to0$ almost surely. Use the first step.
+
+  *Step 3.* $\frac{S_k}k\to m$ almost surely. For $k_n\le k\le k_{n+1}$ we have $\frac{S_{k_n}}{k_{n+1}}\le\frac{S_k}k\le\frac{S_{k_{n+1}}}{k_n}$, as $S_k$ increases. Since $\frac{k_{n+1}}{k_n}\to\alpha$, all limit points of $\frac{S_k}k$ lie between $\frac m\alpha$ and $\alpha m$, almost surely. Take $\alpha=1+\frac1j$ for $j=1,2,\ldots$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.martingales.strong-law
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Bound the deviations by variances.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $Y_i=X_i$ if $X_i\le i$ and $Y_i=0$ otherwise, and $T_n=Y_1+\cdots+Y_n$.
+  title: Cut off large values
+- id: s2
+  output: Let $\alpha>1$, and let $k_n$ be the greatest integer with $k_n\le\alpha^n$.
+  title: A sparse sequence
+  after:
+  - s1
+- id: s3
+  output: $\frac{S_k}k\to m$ almost surely.
+  title: All times
+  after:
+  - s2

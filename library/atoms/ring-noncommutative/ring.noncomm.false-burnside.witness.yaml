@@ -1,0 +1,30 @@
+id: ring.noncomm.false-burnside.witness
+kind: witness
+cluster: ring-noncommutative
+status: draft
+title: Rotations and scalings of the plane
+gist: The complex numbers act on the real plane without an invariant line, but they are only a part of all matrices.
+body: |-
+  Let $V=\mathbb R^2$, and let $A$ be the set of all matrices $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$. It is closed under sums and products, and it contains the identity. It is a copy of $\mathbb C$. The quarter turn is in $A$, and it maps no line through $0$ to itself. So there is no invariant subspace besides $0$ and $V$. But $A$ has dimension $2$, and all matrices have dimension $4$.
+
+  *What is true*
+
+  Here $\operatorname{End}_A(V)$ is again $\mathbb C$, and $A$ consists of all maps that are linear over $\mathbb C$. In general $A$ consists of all maps that are linear over $\operatorname{End}_A(V)$ [[ring.noncomm.density]].
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ring.noncomm.false-burnside
+requires:
+- atom: ring.noncomm.false-burnside
+  capability: read
+  reason: Test the claim in the plane.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/FalseBurnside.lean
+  declaration: Arche.Lessons.NoncommutativeRings.FalseBurnside.witness
+  scope: Complex multiplication in real and imaginary coordinates gives the stated matrices and their commutant.
+    A nonzero vector and its quarter turn span the plane, while the algebra and the endomorphism space have dimensions
+    two and four.

@@ -1,0 +1,19 @@
+id: geo.riemann-surfaces.surface
+kind: definition
+cluster: geo-riemann-surfaces
+status: draft
+title: Riemann surfaces
+gist: A Riemann surface looks near each point like a piece of the complex plane, and the coordinates fit together
+  holomorphically.
+body: |-
+  Let $X$ be a Hausdorff space. A *chart* is a homeomorphism $z:U\to z(U)$ from an open set $U\subseteq X$ to an open set in $\mathbb C$. A *Riemann surface* is a nonempty connected Hausdorff space $X$ with a set of charts whose domains cover $X$ such that for any two of them, $z$ on $U$ and $w$ on $W$, the change of coordinates $w\circ z^{-1}:z(U\cap W)\to w(U\cap W)$ is holomorphic. Every chart that fits these in the same sense may be added. If $z(p)=0$, we call $z$ a chart *at* $p$.
+
+  A continuous map $f:X\to Y$ of Riemann surfaces is *holomorphic* if it is given in charts by holomorphic functions. It is an *isomorphism* if it is bijective; the inverse is then holomorphic too. A *meromorphic function* on $X$ is a function that is holomorphic except at a set of points without limit points, where it has poles in the charts.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Know holomorphic functions on open sets of the plane.

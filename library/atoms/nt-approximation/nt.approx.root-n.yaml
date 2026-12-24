@@ -1,0 +1,19 @@
+id: nt.approx.root-n
+kind: statement
+cluster: nt-approximation
+status: draft
+title: Square roots are integers or irrational
+gist: A natural number that is not a square has no rational square root.
+body: Let $n\ge0$ be an integer. If $\sqrt n$ is rational, then it is an integer.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.root-two
+  capability: read
+  reason: Know the first case.
+relations:
+- relation: generalises
+  target: nt.approx.root-two
+  reason: There the number under the root is two.

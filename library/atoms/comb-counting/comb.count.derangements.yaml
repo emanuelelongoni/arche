@@ -1,0 +1,17 @@
+id: comb.count.derangements
+kind: statement
+cluster: comb-counting
+status: draft
+title: Permutations that move everything
+gist: If letters are put into envelopes at random, the chance that none is right is close to 1/e.
+body: |-
+  For $n\ge0$ let $D_n$ be the number of permutations of $\{1,\ldots,n\}$ without a fixed point, with $D_0=1$. Then
+  $$D_n=n!\sum_{k=0}^n\frac{(-1)^k}{k!}.$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: read
+  reason: Know the formula for elements outside several sets.

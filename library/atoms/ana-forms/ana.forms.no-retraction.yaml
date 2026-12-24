@@ -1,0 +1,21 @@
+id: ana.forms.no-retraction
+kind: statement
+cluster: ana-forms
+status: draft
+title: A ball cannot be mapped onto its border
+gist: No smooth map sends a ball to its border and leaves all points of the border fixed.
+body: Let $n\ge1$, let $\overline B$ be the closed unit ball in $\mathbb R^n$ and $S$ its border. There is no map
+  $r:\overline B\to S$ with $r(x)=x$ for all $x\in S$ that is the restriction of a smooth map on a neighbourhood
+  of $\overline B$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know derivatives of maps.
+relations:
+- relation: generalises
+  target: top.loops.no-retraction
+  reason: That is the case of the disc, for continuous maps.

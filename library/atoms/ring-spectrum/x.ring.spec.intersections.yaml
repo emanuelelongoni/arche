@@ -1,0 +1,27 @@
+id: x.ring.spec.intersections
+kind: problem
+cluster: ring-spectrum
+status: draft
+title: Finite intersections and primality
+gist: Determine how containment and equality constrain the members of a finite family.
+body: Let $I_1,\ldots,I_n$ be ideals of a commutative unital ring $R$, with $n\ge1$, and $P$ a prime ideal.
+  Show that if $\bigcap_j I_j\subseteq P$, some $I_k\subseteq P$. Prove also that equality with the intersection
+  forces $P$ to equal a member.
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 43
+  last: 43
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Apply primality to an input described by several ideals.
+exercises:
+- atom: ring.spec.products
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

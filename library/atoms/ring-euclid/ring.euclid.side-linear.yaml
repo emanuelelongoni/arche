@@ -1,0 +1,22 @@
+id: ring.euclid.side-linear
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Universal side divisors in a polynomial ring
+gist: Over a field, precisely the linear polynomials are universal side divisors.
+body: For a field $K$ as in [[ring.witt.field]], a polynomial $p\in K[X]$ satisfies [[ring.euclid.side]] exactly
+  when it has degree $1$ as in [[ring.content.polynomials]].
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Invert every nonzero constant.
+- atom: ring.euclid.side
+  capability: read
+  reason: Restrict the remainder in polynomial division.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use the highest nonzero exponent.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []

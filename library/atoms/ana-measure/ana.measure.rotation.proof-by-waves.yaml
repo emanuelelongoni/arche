@@ -1,0 +1,56 @@
+id: ana.measure.rotation.proof-by-waves
+kind: proof
+cluster: ana-measure
+status: draft
+title: Compare Fourier coefficients
+gist: An invariant function has only one Fourier coefficient that can be different from zero.
+body: |-
+  *The idea*
+
+  The rotation multiplies the $n$-th wave by $e^{2\pi in\alpha}$. For an invariant function this factor must be $1$, or the coefficient is $0$.
+
+  *The argument*
+
+  Let $f=1_A$ and $c_n=\int_0^1f(x)e^{-2\pi inx}\,dx$.
+
+  *Step 1.* We have $c_n=0$ for $n\ne0$. As $f(x+\alpha)=f(x)$, a translation of the variable gives
+  $$c_n=\int_0^1f(x+\alpha)e^{-2\pi inx}\,dx=e^{2\pi in\alpha}c_n.$$
+  For $n\ne0$ the number $n\alpha$ is not an integer. So $e^{2\pi in\alpha}\ne1$ and $c_n=0$.
+
+  *Step 2.* The measure of $A$ is $0$ or $1$. The function $g=f-c_0$ is in $L^2$ and orthogonal to all waves $e^{2\pi inx}$. By [[ana.measure.continuous-dense]] there are finite sums $w_k$ of waves with $\|g-w_k\|_2\to0$. So $\|g\|_2^2=\langle g,g-w_k\rangle\to0$, and $g=0$ almost everywhere. So $f$ is almost everywhere equal to the constant $c_0=|A|$. As $f$ has only the values $0$ and $1$, $|A|$ is $0$ or $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.rotation
+requires:
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Know that only the zero function is orthogonal to all waves.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $c_n=0$ for $n\ne0$.
+  title: The coefficients
+- id: s2
+  output: The measure of $A$ is $0$ or $1$.
+  title: The set
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s1
+- hypothesis: $A$ is invariant.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/Rotation.lean
+  declaration: Arche.Lessons.MeasureTheory.Rotation.waves
+  scope: Translation and irrationality kill every nonconstant Fourier coefficient of the indicator. Orthogonality
+    extends to the closed span by continuity, so the indicator equals a constant almost everywhere and its measure
+    is zero or one.

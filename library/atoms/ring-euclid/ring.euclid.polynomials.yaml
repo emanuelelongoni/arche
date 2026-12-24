@@ -1,0 +1,33 @@
+id: ring.euclid.polynomials
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Degree and exponential degree over a field
+gist: On polynomials over a field both degree and 2 to the degree give Euclidean pairs. Only the latter is
+  multiplicative.
+body: Let $F$ be a field [[ring.witt.field]]. On nonzero polynomials [[ring.content.polynomials]] in $F[X]$
+  put $d(a)=\deg a$ and $e(a)=2^{\deg a}$. The degree case is [[ring.ideals.degree-norm]]. Both give Euclidean
+  pairs [[ring.euclid.norm]] on $F[X]$. The function $d$ is not multiplicative [[ring.euclid.multiplicative]],
+  whereas $e$ is.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 22
+  last: 22
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Specify which coefficient rings admit the division used here.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read degree as the highest exponent of a nonzero coefficient.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Test division by each nonzero polynomial.
+- atom: ring.euclid.multiplicative
+  capability: read
+  reason: Compare the product rules for the two functions.
+- atom: ring.ideals.degree-norm
+  capability: apply
+  reason: Identify the degree norm before comparing it with exponential degree.

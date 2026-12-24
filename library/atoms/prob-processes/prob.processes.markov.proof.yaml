@@ -1,0 +1,46 @@
+id: prob.processes.markov.proof
+kind: proof
+cluster: prob-processes
+status: draft
+title: A discrete chain with a random clock
+gist: The exponential of a rate matrix is a Poisson mixture of powers of a stochastic matrix.
+body: |-
+  *The idea*
+
+  Let all states jump at the same rate, but allow jumps from a state to itself.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\lambda$ and $P$ be as in (c). The entries of $P$ are at least $0$, and the row sums are $1$. As $\lambda t P$ and $-\lambda t$ commute,
+  $$e^{tQ}=e^{-\lambda t}e^{\lambda tP}=\sum_{n\ge0}e^{-\lambda t}\frac{(\lambda t)^n}{n!}P^n.$$
+  This is a mean of stochastic matrices. The other two properties hold for every matrix exponential.
+
+  *Step 2.* Part (b) holds. The function $t\mapsto P_t$ is continuous, since $P_{t+h}-P_t=P_t(P_h-1)$ and $P_t-P_{t-h}=P_{t-h}(P_h-1)$. For small $h>0$ the matrix $A=\int_0^hP_sds$ is invertible, as $\frac1hA$ is close to $1$. We have $(P_t-1)A=\int_t^{t+h}P_sds-\int_0^hP_sds$. The right side has a derivative at $t=0$. So $Q=\lim_{t\to0}\frac{P_t-1}t$ exists. Then $P_t'=P_tQ$, first from the right and then on both sides, as $P_t$ is continuous. So the derivative of $P_te^{-tQ}$ is $0$, and $P_t=e^{tQ}$. The entries $q_{ij}$ with $i\ne j$ are limits of $\frac{(P_t)_{ij}}t\ge0$, and the row sums of $P_t-1$ are $0$. The derivative at $0$ determines $Q$.
+
+  *Step 3.* Part (c) holds. By [[prob.processes.increments]] the increments $N_{t_k}-N_{t_{k-1}}$ are independent Poisson variables with the means $\lambda(t_k-t_{k-1})$. They are independent of $Y$ and of $N_{t_0}$. If they have the values $n_1,\ldots,n_m$ and $N_{t_0}=n_0$, the conditional probability is $\prod_k(P^{n_k})_{i_{k-1}i_k}$ by the Markov property of $Y$. Take the mean over the $n_k$ and use the formula in the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: prob.processes.markov
+requires:
+- atom: prob.processes.increments
+  capability: apply
+  reason: Use independent increments of the clock.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Rate matrices
+- id: s2
+  output: Part (b) holds.
+  title: Every semigroup has rates
+- id: s3
+  output: Part (c) holds.
+  title: The random clock
+  after:
+  - s1

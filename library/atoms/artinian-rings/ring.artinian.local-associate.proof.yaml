@@ -1,0 +1,56 @@
+id: ring.artinian.local-associate.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: A unit hidden in two divisibility equations
+gist: In a local ring a multiplier between nonzero mutual divisors must be a unit.
+body: |-
+  *The idea*
+
+  The round trip from $a$ to $b$ and back multiplies $a$ by $rs$. Cancelling $a$ could fail. Instead, the difference $1-rs$ kills $a$, and locality makes that difference invertible if $r$ is a nonunit.
+
+  *The argument*
+
+  *Step 1.* Either $a=b=0$ or $a\ne0$ and $a(1-rs)=0$ for multipliers $r,s$. Indeed [[ring.factors.associates]] gives $b=ra$ and $a=sb$. If $a=0$, then $b=0=1a$ and $1$ is a unit. Otherwise commutativity gives $$a=sra=ars,\qquad a(1-rs)=0.$$
+
+  *Step 2.* For $a\ne0$ the multiplier $r$ is a unit. If $r$ were a nonunit it would lie in the unique maximal ideal $M$ by [[ring.local.nonunits]], since a proper ideal forces $1\ne0$. Then $rs\in M$, so $1-rs\notin M$ because their sum is $1$. Thus $1-rs$ would be a unit, giving $$a=a(1-rs)(1-rs)^{-1}=0.$$ This contradiction supplies the desired unit in $b=ra$, completing both cases. $\blacksquare$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 11
+  last: 11
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Extract the two multipliers whose product fixes a.
+- atom: ring.local.nonunits
+  capability: apply
+  reason: Turn membership of the multiplier and nonmembership of its complement into unit tests.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compute the annihilator
+  output: Either $a=b=0$ or $a\ne0$ and $a(1-rs)=0$ for multipliers $r,s$.
+  after: []
+- id: s2
+  title: Test the multiplier
+  output: For $a\ne0$ the multiplier $r$ is a unit.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
+  declaration: Arche.ArtinianProducts.localStrong
+  scope: Splits off zero and uses localMembers for both r and the complement of rs. No Artinian hypothesis.
+proves: ring.artinian.local-associate
+hypotheses:
+- hypothesis: $a\mid b$ and $b\mid a$ in a commutative ring with identity.
+  used_in:
+  - s1
+- hypothesis: $R$ is local.
+  used_in:
+  - s2

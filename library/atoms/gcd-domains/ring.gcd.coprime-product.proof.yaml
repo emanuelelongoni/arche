@@ -1,0 +1,56 @@
+id: ring.gcd.coprime-product.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Use the unit complementary factor
+gist: The gcd complementary to an lcm of relatively prime inputs is a unit.
+body: |-
+  *The idea*
+
+  The product $ab$ is already a multiple of the lcm. The only possible obstruction to the reverse divisibility is the cofactor. Choosing a cofactor which is a gcd makes it a unit, even if the product is zero.
+
+  *The argument*
+
+  *Step 1.* There is a gcd $d$ with $dm=ab$. Apply [[ring.gcd.existence]] to $m$. For nonzero inputs the inverse in [[ring.gcd.duality]] chooses that cofactor. For a zero input it chooses the other entry, so the equality still holds without division by zero.
+
+  *Step 2.* The lcm and product are associates. The common divisor $d$ is a unit by relative primality. Thus $ab=dm$ gives $m\mid ab$ while $m=d^{-1}ab$ gives $ab\mid m$. These are exactly the tests in [[ring.factors.associates]]. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.duality
+  capability: apply
+  reason: Identify the cofactor as the inverse image for nonzero inputs.
+- atom: ring.gcd.existence
+  capability: apply
+  reason: Choose a gcd giving equality for this particular lcm.
+- atom: ring.factors.associates
+  capability: read
+  reason: Read the two divisibilities as association.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: choose
+  title: Choose a gcd cofactor
+  output: There is a gcd $d$ with $dm=ab$.
+- id: invert
+  title: Undo multiplication by a unit
+  output: The lcm and product are associates.
+  after:
+  - choose
+hypotheses:
+- hypothesis: The entries are in a domain and have lcm m.
+  used_in:
+  - choose
+- hypothesis: The entries are relatively prime.
+  used_in:
+  - invert
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.coprimeProduct
+  scope: existsG handles zero explicitly and Relative makes the complementary gcd a unit.
+proves: ring.gcd.coprime-product

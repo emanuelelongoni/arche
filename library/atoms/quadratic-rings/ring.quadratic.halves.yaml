@@ -1,0 +1,25 @@
+id: ring.quadratic.halves
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: The half-integral quadratic ring
+gist: Integer combinations of $1$ and $(1+\sqrt m)/2$ form a ring for a nonsquare integer $m$ exactly
+  when $m\equiv1\pmod4$.
+body: |-
+  Let $m$ be a nonsquare integer, $z\in\mathbb C$ satisfy $z^2=m$, and $w=(1+z)/2$. For $S=\{a+bw:a,b\in\mathbb Z\}$ the identity $w^2=w+(m-1)/4$ gives the unique rational expansion of this square in $1,w$. The following are equivalent.
+
+  (a) $S$ is closed under complex multiplication.
+
+  (b) $S$ with the complex operations is an integral domain as defined in [[ring.forced.domain]].
+
+  (c) $m\equiv1\pmod4$.
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 16
+  last: 16
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Distinguish product closure from all the conditions on the half-integral domain.

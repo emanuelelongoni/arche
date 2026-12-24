@@ -2,29 +2,42 @@ id: tech.compare-sizes-to-force-equality
 kind: technique
 cluster: techniques
 status: draft
-body: Between finite sets of the same size, prove only an inclusion, or only that a map is injective (or
-  only that it is surjective), and let the count give the rest.
+body: |-
+  *When to use it*
+
+  Two finite sets must be shown equal, or a map between them bijective, and one direction is much easier than the other.
+
+  *The method*
+
+  Let $X,Y$ be finite with $|X|=|Y|$. An injection $X\to Y$ uses $|X|$ distinct places, leaving none vacant. In particular $X\subseteq Y$ forces equality. A surjection must use at least one point for each value and has none to spare, so it too is bijective.
+
+  *An application*
+
+  In [[grp.cosets.index-of-intersection.proof-inject-cosets]] equality of the finite indices forces the injection into $G/K$ to be surjective. At infinite index [[grp.cosets.false-equality-criterion-infinite-index]] warns against precisely this inference.
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.compare-sizes-to-force-equality
   name: Compare sizes to force equality
-  move: Between finite sets of the same size, prove only an inclusion, or only that a map is injective
-    (or only that it is surjective), and let the count give the rest.
-  cue: Two finite sets must be shown equal, or a map between them bijective, and one direction is much
-    easier than the other.
+  move: Between finite sets of the same size, prove only an inclusion, or only that a map is injective (or
+    only that it is surjective), and let the count give the rest.
+  cue: Two finite sets must be shown equal, or a map between them bijective, and one direction is much easier
+    than the other.
   instances:
-  - grp.products.internal-direct-product
-  - grp.products.crt
   - grp.foundations.subgroup
-  - grp.sylow.order-pq
   - grp.free.von-dyck
+  - grp.products.crt
+  - grp.products.internal-direct-product
+  - grp.sylow.order-pq
+  - grp.cosets.index-of-intersection.proof-inject-cosets
   near:
   - tech.pigeonhole-on-powers
   - tech.squeeze-by-coprime-divisibility
   - tech.rewrite-to-a-normal-form
 requires: []
-references: []
+references:
+- grp.cosets.false-equality-criterion-infinite-index
+- grp.cosets.index-of-intersection.proof-inject-cosets
 relations:
 - relation: catalogue-instance
   target: grp.foundations.subgroup
@@ -50,3 +63,22 @@ relations:
 - relation: confusable-with
   target: tech.squeeze-by-coprime-divisibility
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.cosets.index-of-intersection.proof-inject-cosets
+  reason: Equal finite sizes force every coset to occur.
+- relation: contrasts-with
+  target: grp.cosets.false-equality-criterion-infinite-index
+  reason: The equal infinite cardinalities do not force surjectivity.
+title: Compare sizes to force equality
+gist: An injection or a surjection between equally large finite sets is bijective.
+grain: tactic
+parts:
+- id: cue
+  title: When to use it
+  reason: When one direction is easy, an equal count may supply the other.
+- id: method
+  title: The method
+  reason: Finiteness explains why every place in the target must be occupied.
+- id: use
+  title: An application
+  reason: The index test and its infinite failure identify the limit of the argument.

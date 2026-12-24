@@ -1,0 +1,53 @@
+id: x.ring.gauss.thirty.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: A complete Gaussian factorisation of thirty
+gist: Three stays prime while two and five each split into conjugate factors.
+body: |-
+  *Answer*
+
+  $30=3(1+i)(1-i)(2+i)(2-i)$. Equivalently, $30=-i\cdot3(1+i)^2(2+i)(2-i)$.
+
+  *The argument*
+
+  *Step 1.* The proposed factors multiply to thirty. By [[ring.residues.gaussian-norm]], $(1+i)(1-i)=1^2+1^2=2$ and $(2+i)(2-i)=2^2+1^2=5$.
+
+  *Step 2.* Each of the five factors is prime. Use [[ring.gauss.integer]] for $3\equiv3\pmod4$ and [[ring.gauss.prime-norm]] for the four factors of norms $2$ and $5$. The two factors of $2$ are associates since $i(1-i)=1+i$, so the prime $1+i$ occurs twice up to associates. The Gaussian unique factorisation theorem [[ring.quadratic.gaussian-unique]] makes this list complete up to order and units. $\blacksquare$
+requires:
+- atom: ring.quadratic.gaussian-unique
+  capability: apply
+  reason: Rule out any other factor list except for changes by units and order.
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Multiply each conjugate pair to recover an integer factor.
+- atom: ring.gauss.integer
+  capability: apply
+  reason: Keep the rational prime three intact.
+- atom: ring.gauss.prime-norm
+  capability: apply
+  reason: Test all four nonreal factors by their norms.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+solves: x.ring.gauss.thirty
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Conjugate products
+  output: The proposed factors multiply to thirty.
+- id: s2
+  title: Check primality
+  output: All five factors are prime, and the associate class of $1+i$ occurs twice.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.thirty
+  scope: Both product equalities, primality of all five entries, the unit and the equality relating the factors
+    above two.

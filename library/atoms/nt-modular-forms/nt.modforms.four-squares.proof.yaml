@@ -1,0 +1,76 @@
+id: nt.modforms.four-squares.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: A quotient without zeros and poles
+gist: The fourth power of the theta function and a combination of E₂ change in the same way, and their quotient
+  is bounded and constant.
+body: |-
+  *The idea*
+
+  Let $\theta(z)=\sum_{n\in\mathbb Z}p^{n^2}$ with $p=e^{\pi iz}$. Then $\theta^4=1+\sum r_4(n)p^n$. Let $E(z)=\frac13\bigl(4E_2(2z)-E_2(\tfrac z2)\bigr)$. The errors in the transformation of $E_2$ cancel in $E$.
+
+  *The argument*
+
+  *Step 1.* The function $\theta$ has no zeros in $\mathbb H$, $\theta(z+2)=\theta(z)$ and $\theta(-\frac1z)^4=-z^2\theta(z)^4$. By [[comb.partitions.triple-product]] $\theta=\prod_{m\ge1}(1-p^{2m})(1+p^{2m-1})^2$, and no factor is $0$. The formula in [[ana.gamma.theta]] says $\theta(-\frac1z)=\sqrt{z/i}\,\theta(z)$ for $z=it$, and so for all $z$.
+
+  *Step 2.* We have $E(z+2)=E(z)$ and $E(-\frac1z)=-z^2E(z)$. By [[nt.modforms.eisenstein-two]] $E_2(-\frac2z)=\frac{z^2}4E_2(\frac z2)+\frac{3z}{\pi i}$ and $E_2(-\frac1{2z})=4z^2E_2(2z)+\frac{12z}{\pi i}$. So $3E(-\frac1z)=z^2E_2(\frac z2)-4z^2E_2(2z)$. For the first equation use $E_2(z+1)=E_2(z)$.
+
+  *Step 3.* For $\operatorname{Im}z\to\infty$ the quotient $\frac{E(1-1/z)}{\theta(1-1/z)^4}$ tends to $1$. We have $\theta(z+1)=\sum(-1)^np^{n^2}=2\theta(4z)-\theta(z)$, since the even $n$ give $\theta(4z)$. So by the first step
+  $$\theta\Bigl(1-\frac1z\Bigr)=\sqrt{\frac zi}\,\Bigl(\theta\bigl(\tfrac z4\bigr)-\theta(z)\Bigr)=\sqrt{\frac zi}\sum_{n\text{ odd}}e^{\pi in^2z/4}=\sqrt{\frac zi}\,\bigl(2e^{\pi iz/4}+\cdots\bigr).$$
+  The fourth power is $-z^2(16e^{\pi iz}+\cdots)$. For $E$ we need $E_2(2-\frac2z)=E_2(-\frac2z)$, which is known from the second step, and $E_2\bigl(\frac{z-1}{2z}\bigr)$. Let $w=\frac{z-1}2$. Then $\frac{z-1}{2z}=\frac w{2w+1}=-\frac1u$ with $u=-2-\frac1w$. Two applications of [[nt.modforms.eisenstein-two]] give
+  $$E_2\Bigl(\frac w{2w+1}\Bigr)=u^2\Bigl(w^2E_2(w)+\frac{6w}{\pi i}\Bigr)+\frac{6u}{\pi i}=(2w+1)^2E_2(w)+\frac{12(2w+1)}{\pi i},$$
+  because $uw=-(2w+1)$ and $u^2w+u=u(uw+1)=2(2w+1)$. As $2w+1=z$, we get
+  $$3E\Bigl(1-\frac1z\Bigr)=z^2\Bigl(E_2\bigl(\tfrac z2\bigr)-E_2\bigl(\tfrac{z-1}2\bigr)\Bigr)=-24z^2\sum_{n\ge1}\sigma_1(n)\bigl(1-(-1)^n\bigr)e^{\pi inz}=-z^2\bigl(48e^{\pi iz}+\cdots\bigr).$$
+
+  *Step 4.* We have $E=\theta^4$. Let $Q=\frac E{\theta^4}$. This is holomorphic on $\mathbb H$ and does not change under $z\mapsto z+2$ and $z\mapsto-\frac1z$. As in the first step of [[nt.modforms.generators.proof]] each point can be moved by these two maps into $D=\{z\in\mathbb H:|\operatorname{Re}z|\le1,\ |z|\ge1\}$. In $D$ we have $Q\to1$ for $\operatorname{Im}z\to\infty$, since both functions begin with $1$. If $z'\in D$ tends to $1$, write $z'=1-\frac1z$. The two sides of $D$ that meet at $1$ correspond to the lines $\operatorname{Re}z=0$ and $\operatorname{Re}z=\frac12$, so $\operatorname{Im}z\to\infty$, and $Q\to1$ by the third step. The same holds at $-1$, by the shift by $2$. So if $Q-1\ne0$, then $|Q-1|$ takes a largest value on $D$, and this is a maximum on $\mathbb H$. By [[ana.complex.open-mapping]] $Q-1$ is constant, and it is $0$.
+
+  *Step 5.* The formula holds. We have $E_2(\frac z2)=1-24\sum\sigma_1(n)p^n$ and $E_2(2z)=1-24\sum\sigma_1(n)p^{4n}$. So the coefficient of $p^n$ in $E$ is $8\sigma_1(n)-32\sigma_1(\frac n4)$, where the second member is missing if $4\nmid n$. And $4\sigma_1(\frac n4)$ is the sum of the divisors of $n$ that are divisible by $4$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.modforms.four-squares
+requires:
+- atom: nt.modforms.eisenstein-two
+  capability: apply
+  reason: Compute how the combination changes.
+- atom: ana.gamma.theta
+  capability: apply
+  reason: Compute how the theta function changes.
+- atom: comb.partitions.triple-product
+  capability: apply
+  reason: Show that the theta function has no zeros.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Show that the quotient is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\theta$ has no zeros in $\mathbb H$, $\theta(z+2)=\theta(z)$ and $\theta(-\frac1z)^4=-z^2\theta(z)^4$.
+  title: The theta function
+- id: s2
+  output: We have $E(z+2)=E(z)$ and $E(-\frac1z)=-z^2E(z)$.
+  title: The combination
+- id: s3
+  output: For $\operatorname{Im}z\to\infty$ the quotient $\frac{E(1-1/z)}{\theta(1-1/z)^4}$ tends to $1$.
+  title: Near the point 1
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $E=\theta^4$.
+  title: The quotient
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The formula holds.
+  title: The coefficients
+  after:
+  - s4

@@ -1,0 +1,16 @@
+id: mod.pid.solve-integers
+kind: statement
+cluster: mod-pid
+status: draft
+title: Solve modulo every number
+gist: A system of linear equations has an integer solution if it has a solution modulo every positive integer.
+body: Let $A$ be an $m\times n$ matrix of integers and $b\in\mathbb Z^m$. There is $x\in\mathbb Z^n$ with $Ax=b$
+  if and only if for every $N\ge1$ there is $x\in\mathbb Z^n$ with $Ax\equiv b\pmod N$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.smith-normal-form
+  capability: read
+  reason: Know the normal form of integer matrices.

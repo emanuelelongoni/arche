@@ -3,12 +3,30 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "every subgroup of $G$ is the kernel of some homomorphism defined on $G$" (normality dropped from part 2 of [[grp.homs.kernel-normal]]).**
+  *The false claim*
 
-  *Why it is tempting.* Part 2 builds a homomorphism with kernel $N$ out of the cosets of $N$, and every subgroup has cosets.
+  "Every subgroup of $G$ is the kernel of some homomorphism defined on $G$." This is part 2 of [[grp.homs.kernel-normal]] with normality dropped.
+
+  *Why it is tempting*
+
+  Part 2 builds a homomorphism with kernel $N$ out of the cosets of $N$, and every subgroup has cosets.
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 310
   last: 318
 references:
 - grp.homs.kernel-normal
+title: Every subgroup as a kernel
+gist: A subgroup that is not normal is the kernel of no homomorphism, although it has cosets like any
+  other.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The cosets exist for every subgroup; what is missing without normality is a product on them.
+relations:
+- relation: contrasts-with
+  target: grp.homs.kernel-normal
+  reason: Part 2 of the theorem asks for a normal subgroup, and part 1 shows that the hypothesis cannot
+    be dropped.

@@ -1,0 +1,22 @@
+id: dev.grp.actions.n-factorial.small-index.check-03
+development: dev.grp.actions.n-factorial.small-index
+about:
+  atom: grp.actions.n-factorial.proof-act-on-cosets
+capability: explain
+form: locate
+question: |-
+  Here is the proof again, step by step. Select every step whose assertion is made only for a subgroup $H$ of finite index, that is, every step whose assertion mentions the number $n$.
+locate:
+  proof: grp.actions.n-factorial.proof-act-on-cosets
+  answer: [s5, s6, s7, s8]
+explanation: |-
+  Steps 1 to 4 prove part 1 of the theorem, and they speak of a subgroup of any index: the kernel is the core, the core is normal and lies in $H$, and $G/N$ is isomorphic to a transitive group of permutations of the cosets. Step 5 begins "If $[G : H] = n$ is finite", and Steps 6, 7 and 8 are about the numbers $n$, $n!$ and $(n-1)!$.
+
+  One thing in Step 7 does hold without the hypothesis. The equation $[G:N] = [G:H]\,[H:N]$ is the tower law, which is an equation between cardinal numbers for any subgroups $N \le H \le G$. What Step 7 asserts, that $n$ divides $[G:N]$, is a statement about whole numbers and needs $n$.
+lean:
+  path: lean/Arche/Developments/ActionsNFactorialSmallIndex/Check03.lean
+  declaration: Arche.Developments.ActionsNFactorialSmallIndex.Check03.certificate
+  scope: "The fixed elements, kernel, normality, containment, quotient isomorphism and transitivity hold at arbitrary index. Numbering, finiteness of the core index and the three divisibilities follow at finite index. Matching these assertions to prose steps 5 through 8 is a reading judgment."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

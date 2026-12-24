@@ -1,0 +1,43 @@
+id: nt.sieves.gallagher.proof
+kind: proof
+cluster: nt-sieves
+status: draft
+title: The product of all differences
+gist: Many pairs of elements are congruent modulo each prime, so the product of the differences would be larger
+  than its factors allow.
+body: |-
+  *The idea*
+
+  A nonzero integer $m$ satisfies $\sum_{p\mid m}\ln p\le\ln|m|$.
+
+  *The argument*
+
+  *Step 1.* For $p\in\mathcal S$ the number of the pairs $(a,b)\in A^2$ with $a\ne b$ and $p\mid a-b$ is at least $\frac{|A|^2}{\nu(p)}-|A|$. Let $n_c$ be the number of elements of $A$ in the class $c$. The number of all pairs with $a\equiv b$ is $\sum n_c^2\ge\frac{(\sum n_c)^2}{\nu(p)}$. The pairs with $a=b$ are $|A|$ many.
+
+  *Step 2.* The theorem holds. For $a\ne b$ in $A$ we have $\sum_{p\in\mathcal S,\,p\mid a-b}\ln p\le\ln|a-b|\le\ln N$. Add over all pairs with $a\ne b$ and use the first step:
+  $$\sum_{p\in\mathcal S}\Bigl(\frac{|A|^2}{\nu(p)}-|A|\Bigr)\ln p\le(|A|^2-|A|)\ln N.$$
+  Divide by $|A|$ and solve for $|A|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.sieves.gallagher
+requires:
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Bound the number of congruent pairs from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $p\in\mathcal S$ the number of the pairs $(a,b)\in A^2$ with $a\ne b$ and $p\mid a-b$ is at least
+    $\frac{|A|^2}{\nu(p)}-|A|$.
+  title: Congruent pairs
+- id: s2
+  output: The theorem holds.
+  title: Compare sizes
+  after:
+  - s1

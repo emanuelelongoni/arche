@@ -1,0 +1,17 @@
+id: ana.deriv.false-no-return
+kind: refuted-claim
+cluster: ana-derivative
+status: draft
+title: Does a differentiable function leave its value at once?
+gist: A popular short proof of the chain rule divides by a difference and assumes that it is not zero.
+body: |-
+  Let $g:\mathbb R\to\mathbb R$ be differentiable at $x$ and not constant on any interval around $x$. Then $g(x+h)\ne g(x)$ for all $h\ne0$ that are close enough to $0$. Hence one can prove the chain rule by writing
+  $$\frac{f(g(x+h))-f(g(x))}h=\frac{f(g(x+h))-f(g(x))}{g(x+h)-g(x)}\cdot\frac{g(x+h)-g(x)}h.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.chain
+  capability: read
+  reason: Know the rule whose short proof has a gap.

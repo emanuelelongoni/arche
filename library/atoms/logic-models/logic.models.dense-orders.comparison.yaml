@@ -1,0 +1,21 @@
+id: logic.models.dense-orders.comparison
+kind: comparison
+cluster: logic-models
+status: draft
+title: A game or a fixed copy
+gist: Back and forth is a method for many structures, and halving gives a definite isomorphism for each list.
+body: |-
+  The proof back and forth [[logic.models.dense-orders.proof-back-and-forth]] uses only that a finite partial isomorphism can be extended by one element. The same proof shows that the countable random graph is unique.
+
+  The proof by halving [[logic.models.dense-orders.proof-by-halving]] goes only forth. Nothing is left out in $D$, because each gap is filled in the next stage. It needs one list for each set and no list for $D$. From the list one can compute the place of each element.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- logic.models.dense-orders.proof-back-and-forth
+- logic.models.dense-orders.proof-by-halving
+requires:
+- atom: logic.models.dense-orders
+  capability: read
+  reason: Know Cantor's theorem.

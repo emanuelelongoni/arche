@@ -1,0 +1,26 @@
+id: x.logic.types.three-models
+kind: problem
+cluster: logic-types
+status: draft
+title: Exactly three countable models
+gist: Find all countable models of the theory of a dense order with an increasing sequence of named points.
+body: Let $T$ be the theory, in the language with $<$ and constants $c_0,c_1,\ldots$, that says that $<$ is a dense
+  total order without ends and $c_0<c_1<c_2<\cdots$. Show that $T$ has up to isomorphism exactly three countable
+  models. Which of them is $\omega$-saturated? Show also that $T$ is complete.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.models.dense-orders
+  capability: read
+  reason: Know countable dense orders without ends.
+- atom: logic.types.type
+  capability: read
+  reason: Know types and when they are realised.
+exercises:
+- atom: logic.types.saturated
+  capability: recognise
+cue: unnamed
+difficulty:
+- coordination

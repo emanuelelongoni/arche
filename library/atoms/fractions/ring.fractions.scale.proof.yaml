@@ -1,0 +1,57 @@
+id: ring.fractions.scale.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Moving the common multiplier
+gist: Both cross products of a fraction and its scaled name are the same triple product.
+body: |-
+  *The idea*
+
+  Scaling inserts $r$ in different places in the two cross products. Commutativity lets it pass through the other factors.
+
+  *The argument*
+
+  *Step 1.* The scaled denominator is nonzero. Both $r$ and $b$ are nonzero in an integral domain, so [[ring.forced.domain]] gives $rb\ne0$.
+
+  *Step 2.* The two names give the same class. Since both denominators are allowed, [[ring.forced.pairs]] reduces equality to
+  $$(ra)b=r(ab)=r(ba)=(rb)a.$$
+  Thus multiplying both entries by $r$ leaves the fraction unchanged. $\blacksquare$
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude zero from the product of the two allowed factors.
+- atom: ring.forced.pairs
+  capability: apply
+  reason: Compare the scaled and unscaled pairs by their cross products.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: allowed
+  title: A legal denominator
+  output: The scaled denominator is nonzero.
+- id: test
+  title: Cross products
+  output: The two names give the same class.
+  after:
+  - allowed
+hypotheses:
+- hypothesis: The entries lie in an integral domain.
+  used_in:
+  - allowed
+  - test
+- hypothesis: $b$ and $r$ are nonzero.
+  used_in:
+  - allowed
+  - test
+lean:
+  path: lean/Arche/Lessons/Rings/FractionConstruction.lean
+  declaration: Arche.Rings.FractionConstruction.scale
+  scope: mul_ne_zero supplies the denominator and eq compares the two products in the quotient.
+proves: ring.fractions.scale

@@ -1,0 +1,64 @@
+id: nt.functions.mobius.proof-divisors-as-an-ordered-set
+kind: proof
+cluster: nt-functions
+status: draft
+title: Inversion on the ordered set of divisors
+gist: The theorem is one case of an inversion that holds on every finite ordered set.
+body: |-
+  *The idea*
+
+  The divisors of a number are ordered by divisibility. In this order a sum over the divisors of $n$ is a sum over all elements that are at most $n$. Such sums can be inverted on every finite ordered set. It remains to know the coefficients.
+
+  *The argument*
+
+  *Step 1.* For every $N\ge1$, condition (a) holds for all $n\mid N$ if and only if condition (b) holds for all $n\mid N$. Let $D$ be the set of positive divisors of $N$, ordered by divisibility. The elements of $D$ that are at most $n$ are the divisors of $n$, since each of them divides $N$. So part (c) of [[nt.functions.poset-inversion]], for the restrictions of $f$ and $g$ to $D$, says that
+  $$g(n)=\sum_{d\mid n}f(d)\ \text{ for all }n\in D\iff f(n)=\sum_{d\mid n}\mu_D(d,n)\,g(d)\ \text{ for all }n\in D.$$
+  By [[nt.functions.divisor-lattice]] we have $\mu_D(d,n)=\mu\bigl(\frac nd\bigr)$.
+
+  *Step 2.* Conditions (a) and (b) are equivalent. If (a) holds for all $n$, take any $n$ and apply the first step with $N=n$. This gives (b) at $n$. The converse is the same. $\blacksquare$
+
+  *Remarks*
+
+  The value of $\mu_D$ was found from the exponents of the primes and not from the sum of $\mu$ over divisors. So the defining equation of $\mu_D(1,n)$ gives a second proof of that sum formula [[nt.functions.mobius-sum]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.mobius
+requires:
+- atom: nt.functions.poset-inversion
+  capability: apply
+  reason: Invert sums over all smaller elements.
+- atom: nt.functions.divisor-lattice
+  capability: apply
+  reason: Identify the coefficients for the divisors of $N$.
+relations:
+- relation: illuminates
+  target: nt.functions.mobius-sum
+  reason: It gives the sum formula a second proof through chains.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $N\ge1$, condition (a) holds for all $n\mid N$ if and only if condition (b) holds for all $n\mid
+    N$.
+  title: Inversion holds on the divisors of N
+- id: s2
+  output: Conditions (a) and (b) are equivalent.
+  title: Pass from one N to all numbers
+  after:
+  - s1
+hypotheses:
+- hypothesis: The values lie in a commutative ring with identity.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/DivisorLattice.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.DivisorLattice.viaOrder
+  scope: Restricting to the finite divisor poset gives both implications by poset inversion and the exponent calculation.
+    Taking the ambient number equal to the argument gives both global identities.

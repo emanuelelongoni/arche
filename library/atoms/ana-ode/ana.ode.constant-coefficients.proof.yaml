@@ -1,0 +1,49 @@
+id: ana.ode.constant-coefficients.proof
+kind: proof
+cluster: ana-ode
+status: draft
+title: One root at a time
+gist: For each root the operator becomes the derivative or the difference of an easier function.
+body: |-
+  *The idea*
+
+  On functions $e^{\lambda t}u$ the operator $D-\lambda$ acts as $D$ acts on $u$.
+
+  *The argument*
+
+  *Step 1.* The kernel of $p(D)$ is the direct sum of the kernels of the $(D-\lambda_i)^{m_i}$, and the same holds for $S$. The factors are coprime polynomials. Use [[lin.operator.coprime-kernels]].
+
+  *Step 2.* The kernel of $(D-\lambda)^m$ has the basis $t^ke^{\lambda t}$ with $0\le k<m$. Write $y=e^{\lambda t}u$. Then $(D-\lambda)y=e^{\lambda t}u'$. So $(D-\lambda)^my=e^{\lambda t}u^{(m)}$. This is $0$ exactly if $u$ is a polynomial of degree less than $m$.
+
+  *Step 3.* For sequences the statements (b) and (c) hold. Let $\lambda\ne0$ and $a_j=\lambda^ju_j$. Then $((S-\lambda)a)_j=\lambda^{j+1}(u_{j+1}-u_j)$. So $(S-\lambda)^ma=0$ exactly if the $m$-th differences of $u$ vanish. The sequences $\binom jk$ with $k<m$ have this property, since the difference of $\binom jk$ is $\binom j{k-1}$. They are a basis, because $u$ is determined by $u_0,\ldots,u_{m-1}$, and on these places the $\binom jk$ form a triangular matrix with ones on the diagonal. For $\lambda=0$ the condition $S^ma=0$ means $a_j=0$ for $j\ge m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.ode.constant-coefficients
+requires:
+- atom: lin.operator.coprime-kernels
+  capability: apply
+  reason: Split the space of solutions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The kernel of $p(D)$ is the direct sum of the kernels of the $(D-\lambda_i)^{m_i}$, and the same holds
+    for $S$.
+  title: Split the kernel
+- id: s2
+  output: The kernel of $(D-\lambda)^m$ has the basis $t^ke^{\lambda t}$ with $0\le k<m$.
+  title: One root for functions
+- id: s3
+  output: For sequences the statements (b) and (c) hold.
+  title: One root for sequences
+lean:
+  path: lean/Arche/Lessons/LinearOde/ConstantCoefficients.lean
+  declaration: Arche.Lessons.LinearOde.ConstantCoefficients.bases
+  scope: Splits the polynomial kernel into coprime summands and conjugates each operator to differentiation or scaled
+    differences. Proves independence and spanning by lowering monomials, solving the triangular initial-value system
+    for binomial sequences and using initial spikes at zero roots.

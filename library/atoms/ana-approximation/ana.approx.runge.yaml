@@ -1,0 +1,17 @@
+id: ana.approx.runge
+kind: statement
+cluster: ana-approximation
+status: draft
+title: Equal steps can be bad
+gist: Interpolation at points with equal distances can become worse and worse, even for a smooth and harmless function.
+body: |-
+  Let $f(x)=\dfrac1{1+25x^2}$ on $[-1,1]$. For $m\ge2$ let $p_m$ be the polynomial of degree less than $2m$ that is equal to $f$ at the $2m$ points $-1,-1+2h,-1+4h,\ldots,1$ with $h=\frac1{2m-1}$. Then
+  $$\max_{-1\le x\le1}|f(x)-p_m(x)|\to\infty\qquad(m\to\infty).$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.approx.interpolation
+  capability: read
+  reason: Know the error of interpolation.

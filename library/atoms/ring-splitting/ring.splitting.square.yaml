@@ -1,0 +1,28 @@
+id: ring.splitting.square
+kind: statement
+cluster: ring-splitting
+status: draft
+title: One square root supplies both roots
+gist: The splitting field of $X^2-2$ over the rationals inside the complex numbers is $\mathbb Q(\sqrt2)$.
+body: In $\mathbb C$ [[lin.turn.fields]], the roots of $X^2-2$ are exactly $\sqrt2$ and $-\sqrt2$. Its
+  splitting field [[ring.splitting.field]] over $\mathbb Q$ there is $\mathbb Q(\sqrt2)$ [[fld.choices.generator]].
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 25
+  last: 25
+references: []
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: Use the positive real square root inside the complex numbers.
+- atom: ring.splitting.field
+  capability: read
+  reason: Ask for the least rational extension splitting the quadratic.
+- atom: fld.choices.generator
+  capability: read
+  reason: Interpret adjoining a single square root.
+relations:
+- target: fld.cube.short.witness
+  relation: illuminates
+  reason: The real cube root does not supply the other two roots, unlike this square root.

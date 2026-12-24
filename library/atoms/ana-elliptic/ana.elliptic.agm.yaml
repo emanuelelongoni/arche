@@ -1,0 +1,17 @@
+id: ana.elliptic.agm
+kind: statement
+cluster: ana-elliptic
+status: draft
+title: Gauss and the arithmetic-geometric mean
+gist: A quickly converging process of taking means computes an integral that has no elementary formula.
+body: |-
+  Let $a,b>0$. Put $a_0=a$, $b_0=b$, $a_{n+1}=\frac{a_n+b_n}2$ and $b_{n+1}=\sqrt{a_nb_n}$. Both sequences converge to the same number $M(a,b)>0$, the *arithmetic-geometric mean*, and
+  $$\int_0^{\pi/2}\frac{dt}{\sqrt{a^2\cos^2t+b^2\sin^2t}}=\frac\pi{2M(a,b)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ineq.amgm-two
+  capability: read
+  reason: Know the two means of two numbers.

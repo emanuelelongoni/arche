@@ -1,0 +1,30 @@
+id: ring.gcd.restricted
+kind: definition
+cluster: gcd-domains
+status: draft
+title: Least among the multiples dividing a product
+gist: A common multiple can be least among those dividing the product without being least overall.
+body: |-
+  Let $A=(a_1,\ldots,a_n)$ be a nonempty finite list in an integral domain [[ring.forced.domain]], and let $P$ be its product. In the set $\operatorname{cm}(a_1,\ldots,a_n\mid P)$ of [[ring.gcd.inside-product]], call a member **restricted least** if it divides every member of that set. An lcm [[ring.gcd.extrema]] must pass the test against every common multiple, even one that does not divide $P$.
+
+  For instance, in the integer polynomials with even linear coefficient, [[ring.gcd.even-linear]] gives
+  $$\operatorname{cm}(2,2X\mid4X)=\{4X,-4X\}.$$
+  Each sign divides both members of this set, yet neither divides the common multiple $2X^3$. Thus there are restricted least elements and no lcm.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use divisibility in a domain, with zero permitted among the entries.
+- atom: ring.gcd.inside-product
+  capability: read
+  reason: Limit the test to common multiples dividing the product.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Compare restricted leastness with the full lcm condition.
+relations:
+- relation: illuminates
+  target: ring.gcd.even-linear
+  reason: The two signs of the product pass the bounded test but fail the cubic test.

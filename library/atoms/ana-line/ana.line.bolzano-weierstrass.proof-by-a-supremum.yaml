@@ -1,0 +1,58 @@
+id: ana.line.bolzano-weierstrass.proof-by-a-supremum
+kind: proof
+cluster: ana-line
+status: draft
+title: The highest level that is passed infinitely often
+gist: Take the least upper bound of all levels that infinitely many terms exceed.
+body: |-
+  *The idea*
+
+  A level $t$ is passed infinitely often if $x_n>t$ for infinitely many $n$. Low levels are, and high levels are not. At the border between them the terms accumulate.
+
+  *The argument*
+
+  *Step 1.* The set $S$ of all $t$ with $x_n>t$ for infinitely many $n$ has a least upper bound $s$, and $s\in[a,b]$. Every $t<a$ is in $S$, and no $t\ge b$ is.
+
+  *Step 2.* For every $\varepsilon>0$ there are infinitely many $n$ with $|x_n-s|<\varepsilon$. There is $t\in S$ with $t>s-\varepsilon$, so $x_n>s-\varepsilon$ for infinitely many $n$. The number $s+\frac\varepsilon2$ is not in $S$, so $x_n>s+\frac\varepsilon2$ for only finitely many $n$. Remove these.
+
+  *Step 3.* A subsequence converges to $s$. By the second step one can choose $n_1<n_2<\cdots$ with $|x_{n_k}-s|<\frac1k$. By [[ana.line.archimedean]] $\frac1k$ tends to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.bolzano-weierstrass
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: Take a least upper bound of levels.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: Make the distances to the limit tend to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $S$ of all $t$ with $x_n>t$ for infinitely many $n$ has a least upper bound $s$, and $s\in[a,b]$.
+  title: The level
+- id: s2
+  output: For every $\varepsilon>0$ there are infinitely many $n$ with $|x_n-s|<\varepsilon$.
+  title: Terms close to the level
+  after:
+  - s1
+- id: s3
+  output: A subsequence converges to $s$.
+  title: Choose the subsequence
+  after:
+  - s2
+hypotheses:
+- hypothesis: The sequence is bounded.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/RealLine/Subsequences.lean
+  declaration: Arche.Lessons.RealLine.Subsequences.levels
+  scope: The supremum of levels exceeded arbitrarily late lies in the interval. Discarding eventual overshoots gives
+    increasing indices within reciprocal errors of that limit.

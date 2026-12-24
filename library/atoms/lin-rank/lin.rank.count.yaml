@@ -1,0 +1,19 @@
+id: lin.rank.count
+kind: statement
+cluster: lin-rank
+status: draft
+title: The number of matrices of a given rank
+gist: Over a finite field, choose the image first and then a map onto it.
+body: |-
+  Let $K$ be a field with $q$ elements, and let $0\le r\le\min(m,n)$. The number of $m$ by $n$ matrices over $K$ of rank $r$ is
+  $$\prod_{i=0}^{r-1}\frac{(q^m-q^i)(q^n-q^i)}{q^r-q^i}.$$
+
+  For $m=n=2$ and $q=2$ this gives $1$, $9$ and $6$ matrices of rank $0$, $1$ and $2$, and $1+9+6=2^4$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Sort the matrices by rank.

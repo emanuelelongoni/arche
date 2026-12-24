@@ -1,0 +1,54 @@
+id: ana.approx.jackson.proof
+kind: proof
+cluster: ana-approximation
+status: draft
+title: Average with a narrow weight
+gist: The fourth power of a quotient of sines is a trigonometric polynomial that is large only near zero.
+body: |-
+  *The idea*
+
+  Replace $f(\cos2\pi t)$ by an average of its values near $t$, with a weight that is a trigonometric polynomial.
+
+  *The argument*
+
+  *Step 1.* Let $m\ge1$ and $J(t)=c\Bigl(\frac{\sin\pi mt}{\sin\pi t}\Bigr)^4$ with $\int_{-1/2}^{1/2}J=1$. Then $J$ is an even trigonometric polynomial of degree at most $2m-2$, and $\int_{-1/2}^{1/2}|t|J(t)\,dt\le\frac7m$. The square of the quotient is $\sum_{|k|<m}(m-|k|)e^{2\pi ikt}$. For $0<|t|\le\frac1{2m}$ we have $|\sin\pi mt|\ge2m|t|$ and $|\sin\pi t|\le\pi|t|$, so $\frac1c\ge\frac1m\bigl(\frac{2m}\pi\bigr)^4=\frac{16m^3}{\pi^4}$. The quotient is at most $m$ in absolute value, and at most $\frac1{2|t|}$. So
+  $$\int_{-1/2}^{1/2}|t|\Bigl(\frac{\sin\pi mt}{\sin\pi t}\Bigr)^4dt\le2\int_0^{1/m}tm^4\,dt+2\int_{1/m}^\infty\frac{dt}{16t^3}=\frac{17m^2}{16}.$$
+  And $\frac{17}{16}\cdot\frac{\pi^4}{16}<7$.
+
+  *Step 2.* Let $g(t)=f(\cos2\pi t)$ and $q(t)=\int_{-1/2}^{1/2}g(t-s)J(s)\,ds$. Then $|q-g|\le56\,\omega\bigl(\frac1m\bigr)$. For real $\lambda\ge0$ we have $\omega(\lambda\delta)\le(1+\lambda)\omega(\delta)$, because a step of length $\lambda\delta$ can be divided into at most $1+\lambda$ steps of length at most $\delta$. Even $\omega(2\pi\delta)\le7\omega(\delta)$ holds, since $2\pi<7$. As $|\cos2\pi t-\cos2\pi t'|\le2\pi|t-t'|$, we get $|g(t-s)-g(t)|\le\omega(2\pi|s|)\le(1+m|s|)\,\omega\bigl(\frac{2\pi}m\bigr)\le7(1+m|s|)\,\omega\bigl(\frac1m\bigr)$. Integrate with the weight $J$.
+
+  *Step 3.* The theorem holds. The function $q$ is an even trigonometric polynomial of degree at most $2m-2$, because $g$ and $J$ are even. So $q(t)=p(\cos2\pi t)$ with a polynomial $p$ of degree at most $2m-2$. Let $m$ be the integer part of $\frac n2$ plus $1$. Then $2m-2\le n$ and $\frac1m\le\frac2n$. So the error is at most $56\,\omega\bigl(\frac2n\bigr)\le112\,\omega\bigl(\frac1n\bigr)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.approx.jackson
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know trigonometric polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $m\ge1$ and $J(t)=c\Bigl(\frac{\sin\pi mt}{\sin\pi t}\Bigr)^4$ with $\int_{-1/2}^{1/2}J=1$.
+  title: The weight
+- id: s2
+  output: Let $g(t)=f(\cos2\pi t)$ and $q(t)=\int_{-1/2}^{1/2}g(t-s)J(s)\,ds$.
+  title: Periodic functions
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: Polynomials
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Approximation/Jackson.lean
+  declaration: Arche.Lessons.Approximation.Jackson.jackson
+  scope: The degree n bound with constant 112 follows from the fourth-power kernel, its mass and first moment, subdivision
+    and even cosine convolution. Second differences generate the triangular coefficients, the integrals use symmetry,
+    and the normalized convolution is divided by its mass after integration.

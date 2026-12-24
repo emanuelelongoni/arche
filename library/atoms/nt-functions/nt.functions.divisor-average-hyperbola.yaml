@@ -1,0 +1,24 @@
+id: nt.functions.divisor-average-hyperbola
+kind: statement
+cluster: nt-functions
+status: draft
+title: The average number of divisors, more precisely
+gist: The next term is a multiple of x, and what then remains is at most of the size of the square root of x.
+body: |-
+  For every real number $x\ge1$, with Euler's constant $\gamma$,
+  $$\Bigl|\sum_{n\le x}\tau(n)-x\ln x-(2\gamma-1)x\Bigr|\le6\sqrt x.$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.divisor-functions
+  capability: read
+  reason: Know the divisor count $\tau(n)$ that is summed.
+- atom: nt.functions.harmonic-sum
+  capability: read
+  reason: Know Euler's constant $\gamma$.
+relations:
+- relation: generalises
+  target: nt.functions.divisor-average
+  reason: It determines the multiple of $x$ that is only bounded there.

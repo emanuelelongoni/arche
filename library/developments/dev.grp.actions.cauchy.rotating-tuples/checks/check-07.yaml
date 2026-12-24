@@ -1,0 +1,36 @@
+id: dev.grp.actions.cauchy.rotating-tuples.check-07
+development: dev.grp.actions.cauchy.rotating-tuples
+about:
+  atom: grp.actions.false-element-of-every-divisor-order.witness
+capability: explain
+form: table
+question: |-
+  Let $G = V_4$, and let a cyclic group of order $4$ rotate the $4$-tuples of elements of $V_4$ with product $e$. Sort the tuples by the number of tuples in their orbit.
+table:
+  columns: ["Number of tuples"]
+  rows:
+  - label: "All the tuples with product $e$"
+    answers: [64]
+  - label: "Tuples whose orbit is the tuple alone"
+    answers: [4]
+  - label: "Tuples whose orbit has exactly two tuples"
+    answers: [12]
+  - label: "Tuples whose orbit has exactly four tuples"
+    answers: [48]
+explanation: |-
+  There are $|V_4|^3 = 64$ tuples. The orbit of a tuple $t$ consists of $t$, $\rho(t)$, $\rho^2(t)$ and $\rho^3(t)$, where $\rho$ is rotation by one place, because $\rho^4$ is the identity.
+
+  The orbit is $t$ alone exactly when $\rho(t) = t$, that is when $t = (a, a, a, a)$ with $a^4 = e$. Every element of $V_4$ satisfies $a^2 = e$, hence $a^4 = e$. So there are $4$ such tuples.
+
+  Suppose $\rho^2(t) = t$ and $\rho(t) \ne t$. Then the orbit is $\lbrace t, \rho(t) \rbrace$, of two tuples. The condition $\rho^2(t) = t$ says that $t = (x, y, x, y)$, and $\rho(t) \ne t$ says that $x \ne y$. Such a tuple has product $(xy)^2$, which is $e$ for every $x$ and $y$ in $V_4$. So there are $4 \cdot 3 = 12$ of them.
+
+  Suppose $\rho^2(t) \ne t$. Then the four tuples $t$, $\rho(t)$, $\rho^2(t)$, $\rho^3(t)$ are different. For $\rho(t) = t$ would give $\rho^2(t) = t$; and $\rho^3(t) = t$ would give $\rho(t) = \rho^4(t) = t$ on applying $\rho$. Since $\rho$ is a bijection, an equality between two of $\rho(t)$, $\rho^2(t)$, $\rho^3(t)$ reduces to one of the equalities $\rho(t) = t$ or $\rho^2(t) = t$. So the remaining $64 - 4 - 12 = 48$ tuples lie in orbits of four.
+
+  The congruence for a group of order $4 = 2^2$ is a congruence modulo $2$, and $4 \equiv 64 \pmod 2$. Orbits of two are possible, so the possible orbit sizes alone do not show that the number of fixed tuples is a multiple of $4$. That it is one here comes from the description of the fixed tuples: they are the $(a, a, a, a)$ with $a^4 = e$, and all four elements of $V_4$ satisfy $a^4 = e$. The full count of the orbits agrees: there are six orbits of two and twelve of four, and $64 - 6 \cdot 2 - 12 \cdot 4 = 4$.
+lean:
+  path: lean/Arche/Developments/ActionsCauchyRotatingTuples/Check07.lean
+  declaration: Arche.Developments.ActionsCauchyRotatingTuples.Check07.certificate
+  scope: "Enumerates product-one quadruples in C₂ × C₂ and counts tuples by the cardinality of their four-rotation set. Checks closure, the fourth iterate and the exact period-two criterion."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

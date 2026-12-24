@@ -1,0 +1,21 @@
+id: ana.complex.liouville.comparison
+kind: comparison
+cluster: ana-complex
+status: draft
+title: Coefficients or averages
+gist: One proof sees a bounded power series, and the other uses only that values are averages.
+body: |-
+  The proof by coefficients [[ana.complex.liouville.proof-by-coefficients]] gives more: a function that grows at most like $|z|^n$ is a polynomial of degree at most $n$.
+
+  The proof by averages [[ana.complex.liouville.proof-by-averages]] is due to Edward Nelson. It uses no series and no complex multiplication. So it also proves the theorem for bounded harmonic functions on $\mathbb R^n$, which are the functions whose values are averages over balls.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.complex.liouville.proof-by-coefficients
+- ana.complex.liouville.proof-by-averages
+requires:
+- atom: ana.complex.liouville
+  capability: read
+  reason: Know the statement for bounded functions.

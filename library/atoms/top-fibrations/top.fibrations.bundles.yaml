@@ -1,0 +1,25 @@
+id: top.fibrations.bundles
+kind: statement
+cluster: top-fibrations
+status: draft
+title: Cubes can be lifted into a bundle
+gist: A map that is locally a projection of a product allows one to lift homotopies of cubes, even with a given
+  lift on the border.
+body: |-
+  A continuous map $p:E\to B$ is *locally trivial* with the fibre $F$ if each point of $B$ has an open neighbourhood $U$ with a homeomorphism $h:p^{-1}(U)\to U\times F$ whose first component is $p$.
+
+  Let $p$ be locally trivial and $n\ge0$. Let $H:I^n\times I\to B$ be continuous, and let a continuous lift of $H$ be given on
+  $$J=I^n\times\{0\}\cup\partial I^n\times I,$$
+  that is, a map $\widetilde H:J\to E$ with $p\widetilde H=H$ on $J$. Then $\widetilde H$ can be extended to a continuous lift of $H$ on all of $I^n\times I$. In general the extension is not unique.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.fibrations.groups
+  capability: read
+  reason: Know maps of cubes and their homotopies.
+relations:
+- relation: generalises
+  target: top.coverings.homotopy-lifting
+  reason: For coverings the fibre is discrete and the lift is unique.

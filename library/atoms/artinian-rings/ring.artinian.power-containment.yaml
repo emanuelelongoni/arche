@@ -1,0 +1,26 @@
+id: ring.artinian.power-containment
+kind: statement
+cluster: artinian-rings
+status: draft
+title: A maximal ideal over a maximal ideal power
+gist: A positive power of a maximal ideal lies in no other maximal ideal.
+body: Let $M,N$ be maximal ideals [[ring.maximal.definition]] of a commutative ring $R$ with identity.
+  For every integer $k\ge1$, the power [[ring.crt.ordered]] satisfies $$M^k\subseteq N\quad\Longrightarrow\quad
+  M=N.$$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Read maximality for both the powered and containing ideals.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Interpret the power on the smaller side of the inclusion.
+relations:
+- relation: illuminates
+  target: ring.quotient.maximal-power
+  reason: Uniqueness of a maximal ideal above the power gives locality of the quotient by that power.

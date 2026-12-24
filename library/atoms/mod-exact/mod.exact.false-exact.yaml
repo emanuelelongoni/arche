@@ -1,0 +1,20 @@
+id: mod.exact.false-exact
+kind: refuted-claim
+cluster: mod-exact
+status: draft
+title: Do these constructions preserve short exact sequences?
+gist: Taking linear maps or tensor products might keep the whole short exact sequence.
+body: Let $M$ be an abelian group and $0\to A\to B\to C\to0$ a short exact sequence of abelian groups. Then the
+  sequences $0\to A\otimes M\to B\otimes M\to C\otimes M\to0$ and $0\to\operatorname{Hom}(M,A)\to\operatorname{Hom}(M,B)\to\operatorname{Hom}(M,C)\to0$
+  are exact.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.hom
+  capability: read
+  reason: Know which half is preserved by linear maps.
+- atom: mod.exact.tensor
+  capability: read
+  reason: Know which half is preserved by tensor products.

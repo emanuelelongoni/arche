@@ -3,7 +3,7 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Corollary (a subgroup that meets $K$ only in $e$ is a copy of its image).** Let $H \le G$ and $K \trianglelefteq G$ with $H \cap K = \lbrace e \rbrace$.
+  Let $H \le G$ and $K \trianglelefteq G$ with $H \cap K = \lbrace e \rbrace$.
 
   1. Every element of $HK$ can be written as $hk$ with $h \in H$ and $k \in K$ in exactly one way.
   2. Each coset of $K$ contained in $HK$ contains exactly one element of $H$, and the map $\psi : HK/K \to H$ sending each such coset to its element of $H$ (on representatives, $\psi(hkK) = h$) is an isomorphism. So $HK/K \cong H$.
@@ -22,5 +22,18 @@ relations:
   reason: It is the case H cap N = {e} of part 4, where H/(H cap N) is H itself.
 - relation: illuminates
   target: grp.products.internal-semidirect-product
-  reason: When N is normal, H cap N = {e} and HN = G, the group G is the internal semidirect product of
-    N by H, and the statement identifies the quotient G/N with the complement H.
+  reason: When N is normal, H cap N = {e} and HN = G, the group G is the internal semidirect product of N by H,
+    and the statement identifies the quotient G/N with the complement H.
+- relation: contrasts-with
+  target: grp.homs.false-hn-over-n-is-h
+  reason: That claim is this corollary without the hypothesis that the two subgroups meet only in the identity.
+title: A subgroup that meets a normal subgroup trivially is a copy of its image
+gist: When $H \cap K$ is trivial, each coset of $K$ in $HK$ holds exactly one element of $H$, and reading it off
+  is an isomorphism $HK/K \to H$.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusion identifies a quotient group with a subgroup.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Part 1 is about the ways of writing an element of the product set.

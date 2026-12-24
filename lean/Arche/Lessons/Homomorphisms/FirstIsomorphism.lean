@@ -4143,9 +4143,9 @@ private noncomputable def firstIso17SplitOffTorsion (A : Type) [AddCommGroup A]
     (divisible : ∀ n : ℕ, 0 < n → Function.Surjective (fun a : A => n • a)) :
     A ≃+ AddCommGroup.torsion A × firstIso17TorsionQuotient A := by
   let T := AddCommGroup.torsion A
-  let : DivisibleBy T ℕ := divisibleByOfSMulRightSurj T ℕ (fun hn => firstIso17TorsionDivisible A divisible _ (Nat.pos_of_ne_zero hn))
-  let : DivisibleBy T ℤ := AddGroup.divisibleByIntOfDivisibleByNat T
-  let extension := (Module.Baer.of_divisible T).extension_property_addMonoidHom
+  let : IsDivisibleBy T ℕ := (isDivisibleBy_iff_smul_surjective T ℕ).mpr
+    (fun hn => firstIso17TorsionDivisible A divisible _ (Nat.pos_of_ne_zero hn))
+  let extension := (Module.Baer.of_isDivisibleBy T).extension_property_addMonoidHom
     T.subtype Subtype.val_injective (AddMonoidHom.id T)
   let r := extension.choose
   have rr := extension.choose_spec

@@ -1,0 +1,21 @@
+id: ring.characteristic
+kind: definition
+cluster: ring-identities
+status: draft
+title: Characteristic of a ring
+gist: The first positive number of copies of one that add to zero also annihilates every element.
+body: |-
+  Let $R$ be a ring with identity. If some positive integer $k$ satisfies $k1=0$, the **characteristic** of $R$ is the least such $k$. Otherwise its characteristic is zero. In the language of [[grp.foundations.order-of-element]], use the additive order of $1$ when finite and record infinite order by $0$.
+
+  Write $\operatorname{char}(R)$ for this number. By [[ring.characteristic.multiples]], $kr=(k1)r$, so the same test asks for the least positive $k$ with $kr=0$ for every $r\in R$, again recording zero if none exists. For example, modulo three the successive sums of one are $[1],[2],[0]$. Thus $\operatorname{char}(\mathbb Z/3)=3$.
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Translate powers into multiples in the additive group of the ring.
+- atom: ring.characteristic.multiples
+  capability: explain
+  reason: Understand why the identity alone detects when every element is killed.

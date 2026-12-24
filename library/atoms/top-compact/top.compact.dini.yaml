@@ -1,0 +1,17 @@
+id: top.compact.dini
+kind: statement
+cluster: top-compact
+status: draft
+title: Dini's theorem
+gist: If continuous functions rise to a continuous limit on a compact space, they do so uniformly.
+body: Let $X$ be a compact space, and let $f_1\le f_2\le\cdots$ be continuous functions $X\to\mathbb R$ such that
+  $f_n(x)\to f(x)$ for all $x$. If $f$ is continuous, then for every $\varepsilon>0$ there is $N$ with $f(x)-f_n(x)<\varepsilon$
+  for all $n\ge N$ and all $x\in X$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.compact.sequential
+  capability: read
+  reason: Know finite subcovers.

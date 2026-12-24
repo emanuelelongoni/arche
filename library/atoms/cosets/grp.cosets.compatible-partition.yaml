@@ -3,9 +3,13 @@ kind: definition
 cluster: cosets
 status: draft
 body: |-
-  **Definition (a partition compatible with the operation).** Let $M$ be a set with an associative operation and an identity $e$ (a monoid; for instance a group). For a partition of $M$ into blocks, write $a \sim b$ when $a$ and $b$ lie in the same block and $[a]$ for the block containing $a$. The partition is **compatible with the operation** when
+  *The definition*
+
+  Let $M$ be a set with an associative operation and an identity $e$ (a monoid; for instance a group). For a partition of $M$ into blocks, write $a \sim b$ when $a$ and $b$ lie in the same block and $[a]$ for the block containing $a$. The partition is **compatible with the operation** when
 
   $$a \sim a' \ \text{ and } \ b \sim b' \quad \Longrightarrow \quad ab \sim a'b' .$$
+
+  *The operation on the blocks*
 
   Then the rule $[a][b] = [ab]$ is a well-defined operation on the set of blocks, since by compatibility the block of $ab$ does not change when $a$ and $b$ are replaced by other elements of their blocks. This operation is associative, because $[a]([b][c]) = [a(bc)] = [(ab)c] = ([a][b])[c]$, and $[e]$ is an identity for it. If $M$ is a group, $[a^{-1}]$ is an inverse of $[a]$, so the blocks form a group. Compatibility is a real condition: the example [[grp.cosets.eg-partition-of-multiplicative-integers]] is a partition for which it fails.
 source:
@@ -14,3 +18,26 @@ source:
   last: 191
 references:
 - grp.cosets.eg-partition-of-multiplicative-integers
+title: Partition compatible with the operation
+gist: The condition on a partition of a monoid under which its blocks can be multiplied through their
+  members.
+parts:
+- id: definition
+  title: The definition
+- id: operation
+  title: The operation on the blocks
+  reason: Compatibility is exactly what the rule [a][b] = [ab] needs, and the laws of M then pass to the
+    blocks.
+requires:
+- atom: grp.order.partition
+  capability: read
+  reason: The definition is a condition on a partition and its blocks.
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The operation is associative with an identity, and those two laws are the ones shown to pass
+    to the blocks.
+relations:
+- relation: same-idea-as
+  target: grp.order.well-defined-operation
+  reason: Its part on partitions states the same condition and the same operation on blocks for a set
+    with any binary operation, as conditions (a) and (b) of an equivalence.

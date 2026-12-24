@@ -1,0 +1,27 @@
+id: ring.ideals.annihilator
+kind: definition
+cluster: ring-ideals
+status: draft
+title: Annihilator of a subset
+gist: The annihilator of a nonempty subset consists of the ring elements that kill every member of that subset.
+body: |-
+  Let $X$ be a nonempty subset of a commutative ring $R$ with identity [[ring.commutative]]. Its **annihilator** is
+  $$\operatorname{ann}_R(X)=\{a\in R:ax=0\text{ for every }x\in X\}.$$
+  Writing $aX=\{ax:x\in X\}$, this amounts to $aX=\{0\}$. Nonemptiness matters for that equality because the image of the empty set is empty.
+
+  In $\mathbb Z/12\mathbb Z$ [[ring.residues.classes]], take $X=\{[4],[6]\}$. To kill $[4]$, an integer representative must be divisible by $3$, and to kill $[6]$ it must be even. Thus the annihilator is $\{[0],[6]\}$.
+source:
+  path: library/evidence/ring-conventions.md
+  original: true
+references: []
+requires:
+- atom: ring.commutative
+  capability: read
+  reason: Use an ambient commutative ring with identity.
+- atom: ring.residues.classes
+  capability: read
+  reason: Test whether a product represents zero modulo twelve.
+relations:
+- relation: illuminates
+  target: x.ring.ideals.annihilator
+  reason: The exercise asks why the simultaneous annihilator is an ideal.

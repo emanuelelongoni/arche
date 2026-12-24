@@ -1,0 +1,23 @@
+id: nt.padic.harmonic.comparison
+kind: comparison
+cluster: nt-padic
+status: draft
+title: The smallest prime or a large one
+gist: One proof needs nothing but powers of two, and the other a deep fact about primes.
+body: |-
+  The proof by powers of two [[nt.padic.harmonic.proof-by-powers-of-two]] is elementary. It also applies to sums $\frac1m+\frac1{m+1}+\cdots+\frac1n$ with $1\le m<n$, because among neighbouring numbers there is always just one with the highest power of two.
+
+  The proof by a large prime [[nt.padic.harmonic.proof-by-a-large-prime]] uses Bertrand's postulate. It says more about the denominator: it is divisible by *every* prime between $\frac n2$ and $n$. The first proof says nothing about odd primes.
+
+  Both have the same form. Find a prime for which one term is larger than all others.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.padic.harmonic.proof-by-powers-of-two
+- nt.padic.harmonic.proof-by-a-large-prime
+requires:
+- atom: nt.padic.harmonic
+  capability: read
+  reason: Know the claim on harmonic sums.

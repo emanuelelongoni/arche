@@ -1,0 +1,38 @@
+id: x.geo.quaternions.two-turns.solution
+kind: solution
+cluster: geo-quaternions
+status: draft
+title: Multiply two quaternions
+gist: The product of the two quaternions shows the axis and half of the angle.
+body: |-
+  *The answer*
+
+  It is the rotation by $120^\circ$ about the axis $(1,1,1)$, in the positive sense.
+
+  *The argument*
+
+  *Step 1.* The rotation belongs to $\frac12(1+i+j+k)$. The two rotations belong to $\frac{1+j}{\sqrt2}$ and $\frac{1+i}{\sqrt2}$. The second one stands on the left: $\frac12(1+i)(1+j)=\frac12(1+i+j+k)$. The real part is $\frac12=\cos60^\circ$. The pure part is $\frac{\sqrt3}2$ times the unit vector $\frac1{\sqrt3}(1,1,1)$, and $\frac{\sqrt3}2=\sin60^\circ$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.geo.quaternions.two-turns
+requires:
+- atom: geo.quaternions.rotation
+  capability: apply
+  reason: Translate rotations into quaternions and back.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rotation belongs to $\frac12(1+i+j+k)$.
+  title: The product
+lean:
+  path: lean/Arche/Lessons/Quaternions/TwoTurns.lean
+  declaration: Arche.Lessons.Quaternions.TwoTurns.twoTurns
+  scope: Multiplying the two quarter-turn representatives in action order gives the half-angle π/3 and normalized
+    diagonal axis. The result is equality of conjugation actions using the axis-angle convention of the rotation
+    theorem.

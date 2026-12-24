@@ -1,0 +1,43 @@
+id: x.ring.divisibility.given-factor.solution
+kind: solution
+cluster: ring-divisibility
+status: draft
+title: Why the supplied multiplier is invertible
+gist: The multiplier at a nonzero starting element coincides with the unit supplied by the relation.
+body: |-
+  *Answer*
+
+  The element $x$ is a unit. The relation supplies a unit taking $r$ to $s$, and the nonzero input allows only one multiplier with this effect.
+
+  *The argument*
+
+  *Step 1.* $x$ is the unique multiplier and is a unit. Both elements lie in the domain, $r\ne0$ and $s=xr$. Applying [[ring.divisibility.unit-multiplier]] to this unit related pair gives the result. $\blacksquare$
+requires:
+- atom: ring.divisibility.unit-multiplier
+  capability: apply
+  reason: Identify the multiplier in the given equation with the unit from the relation.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+solves: x.ring.divisibility.given-factor
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compare at the nonzero input
+  output: $x$ is the unique multiplier and is a unit.
+hypotheses:
+- hypothesis: The input is nonzero in an integral domain.
+  used_in:
+  - s1
+- hypothesis: The elements are unit related and the given multiplier carries the first to the second.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/UnitMultiples.lean
+  declaration: Arche.UnitMultiples.multiplier
+  scope: The first conclusion gives invertibility for the specified multiplier. The second gives uniqueness.

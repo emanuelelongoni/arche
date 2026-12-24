@@ -1,0 +1,88 @@
+id: grp.actions.orbit-map-through-transporters.proof-measure-against-a-transporter
+kind: proof
+cluster: actions
+status: draft
+title: Measuring from one transporter per point
+gist: Removing the chosen transporter from an element leaves a unique correction fixing the base point.
+requires:
+- atom: grp.actions.orbit-map-through-transporters
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: Identify the entire fibre over each orbit point.
+- atom: grp.order.uniform-fibres
+  capability: apply
+  reason: Assemble the individual translations.
+- atom: grp.cosets.transversal-unique-factorisation
+  capability: apply
+  reason: Read the unique factorisation as a transversal.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.actions.orbit-map-through-transporters
+steps:
+- id: fibre
+  output: For $y=g\cdot x$, $h_y^{-1}g$ belongs to $G_x$.
+- id: inverse
+  output: The coordinate map and $(y,k)\mapsto h_yk$ are inverse.
+  after:
+  - fibre
+- id: transversal
+  output: The chosen elements form a left transversal and are determined by the map.
+  after:
+  - inverse
+hypotheses:
+- hypothesis: $G$ acts on $X$ on the left and $x\in X$.
+  used_in:
+  - fibre
+  - inverse
+  - transversal
+- hypothesis: Each supplied $h_y$ sends $x$ to $y$.
+  used_in:
+  - fibre
+  - inverse
+  - transversal
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: Identify the translated stabiliser.
+  span:
+  - fibre
+- atom: tech.translate-by-an-element
+  citation: Use the inverse transporter as coordinate change.
+  span:
+  - fibre
+  - inverse
+- atom: tech.trivialise-uniform-fibres
+  span:
+  - fibre
+  - inverse
+  citation: Each chosen transporter gives coordinates in the same stabiliser.
+parts:
+- id: idea
+  title: The idea
+  reason: A common destination permits comparison in the stabiliser.
+- id: argument
+  title: The argument
+  reason: The inverse determines the representatives and yields uniqueness.
+body: |-
+  *The idea*
+
+  Let $G$ act on $X$, fix $x\in X$ and let $h_y\cdot x=y$ for each $y$ in the orbit. To describe $g$, first record where it sends $x$. Compare it with the chosen element that goes to the same point.
+
+  *The argument*
+
+  *Step 1.* For $y=g\cdot x$, $h_y^{-1}g$ belongs to $G_x$. By [[grp.actions.transporter-is-coset]], the whole fibre over $y$ is $h_yG_x$. Translating back by $h_y^{-1}$ takes it bijectively to $G_x$.
+
+  *Step 2.* The coordinate map and $(y,k)\mapsto h_yk$ are inverse. Apply [[grp.order.uniform-fibres]] to the orbit map with common coordinate set $G_x$. Its product map records $(y,h_y^{-1}g)$. We can see both round trips explicitly. Starting at $g$ gives $h_y(h_y^{-1}g)=g$. Starting with $(y,k)$, the product $h_yk$ sends $x$ to $y$ since $k$ fixes $x$. Its second coordinate is $h_y^{-1}h_yk=k$.
+
+  *Step 3.* The chosen elements form a left transversal and are determined by the map. Different points require different transporters. The unique expression $g=h_yk$ therefore gives a left transversal by [[grp.cosets.transversal-unique-factorisation]]. Applying the inverse map to $(y,e)$ recovers $h_y$, so changing even one choice changes the bijection. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitCoordinates.lean
+  declaration: Arche.Lessons.Actions.OrbitCoordinates.coordinates
+  scope: correction and coordinates check the range and the inverse laws. transversal gives exactly one representative
+    in each coset, and recover reconstructs the family.
+references:
+- grp.actions.transporter-is-coset
+- grp.cosets.transversal-unique-factorisation
+- grp.order.uniform-fibres

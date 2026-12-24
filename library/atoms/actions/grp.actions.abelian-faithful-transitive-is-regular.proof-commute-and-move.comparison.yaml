@@ -2,14 +2,14 @@ id: grp.actions.abelian-faithful-transitive-is-regular.proof-commute-and-move.co
 kind: comparison
 cluster: actions
 status: draft
-body: '**Comparing the two proofs.** They are one idea in two packagings: Proof B is Proof A written out
+body: '**Comparing the two proofs of [[grp.actions.abelian-faithful-transitive-is-regular]].** They are one idea in two packagings: the commute-and-move proof [[grp.actions.abelian-faithful-transitive-is-regular.proof-commute-and-move]] is the kernel proof [[grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel]] written out
   for one element, since $g \cdot (h \cdot x) = h \cdot ((h^{-1} g h) \cdot x)$ is the computation behind
-  $G_{h \cdot x} = h G_x h^{-1}$. The packagings show different generalisations. Proof A uses only that
+  $G_{h \cdot x} = h G_x h^{-1}$. The packagings show different generalisations. The kernel proof uses only that
   $G_x$ is normal: whenever a stabiliser of a transitive action is a normal subgroup, it is the kernel.
   So a faithful transitive action of any group in which every subgroup is normal, such as $Q_8$, is regular
-  (Exercise 14; [[grp.cosets.dedekind-group]]). Proof B, as written, uses that $g$ commutes with every
-  $h$, so it reaches only stabilisers inside the centre. The theorem appeared first as part (b) of [[x.grp.actions.orbit-stabiliser.15]],
-  proved there in the manner of Proof A.'
+  ([[x.grp.actions.transitive-and-regular.14]]; [[grp.cosets.dedekind-group]]). The commute-and-move proof, as written, uses that $g$ commutes with every
+  $h$, so it reaches only stabilisers inside the centre. The theorem is also part (b) of [[x.grp.actions.orbit-stabiliser.15]],
+  proved there in the manner of the kernel proof.'
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 286
@@ -18,5 +18,9 @@ source_proof_group:
 - grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel
 - grp.actions.abelian-faithful-transitive-is-regular.proof-commute-and-move
 references:
+- grp.actions.abelian-faithful-transitive-is-regular
+- grp.actions.abelian-faithful-transitive-is-regular.proof-commute-and-move
+- grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel
 - grp.cosets.dedekind-group
 - x.grp.actions.orbit-stabiliser.15
+- x.grp.actions.transitive-and-regular.14

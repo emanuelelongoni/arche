@@ -1,0 +1,23 @@
+id: x.ana.optimisation.zigzag
+kind: problem
+cluster: ana-optimisation
+status: draft
+title: Steepest descent zigzags
+gist: Show that the best step along the gradient can lead to a slow zigzag course.
+body: Let $f(x,y)=\frac12(mx^2+Ly^2)$ with $0<m<L$, and start at $(x_0,y_0)=\bigl(\frac1m,\frac1L\bigr)$. In each
+  step choose the point on the ray in the direction of $-\nabla f$ where $f$ is smallest. Compute the points. By
+  which factor does $f$ fall in each step? Compare with conjugate gradients.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.optimisation.gradient
+  capability: read
+  reason: Know gradient descent.
+exercises:
+- atom: ana.optimisation.gradient
+  capability: explain
+cue: named
+difficulty:
+- coordination

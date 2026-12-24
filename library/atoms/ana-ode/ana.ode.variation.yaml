@@ -1,0 +1,17 @@
+id: ana.ode.variation
+kind: statement
+cluster: ana-ode
+status: draft
+title: Variation of constants
+gist: A force that acts from outside is taken into account by letting the constant in the solution move.
+body: |-
+  Let $A$ be a complex $n\times n$ matrix, $J$ an interval, $t_0\in J$ and $g:J\to\mathbb C^n$ continuous. The only solution of $x'=Ax+g(t)$ on $J$ with $x(t_0)=x_0$ is
+  $$x(t)=\exp((t-t_0)A)x_0+\int_{t_0}^t\exp((t-s)A)g(s)\,ds.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.exponential
+  capability: read
+  reason: Know the solutions without a force.

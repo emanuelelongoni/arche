@@ -1,0 +1,23 @@
+id: ana.sobolev.riesz-thorin
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: Interpolation by complex powers
+gist: Two strong bounds for a linear operator give a bound for all exponents between them, with a constant between
+  the two constants.
+body: |-
+  (Riesz, Thorin) Let $\mu,\nu$ be $\sigma$-finite measures, and let $1\le p_0,p_1,q_0,q_1\le\infty$. Let $T$ be a linear map from the complex functions with finitely many values that are $0$ outside of a set of finite measure to the measurable functions, with $\|Tf\|_{q_0}\le M_0\|f\|_{p_0}$ and $\|Tf\|_{q_1}\le M_1\|f\|_{p_1}$ for all such $f$, where $M_0,M_1>0$. For $0<\theta<1$ let
+  $$\frac1p=\frac{1-\theta}{p_0}+\frac\theta{p_1},\qquad\frac1q=\frac{1-\theta}{q_0}+\frac\theta{q_1},$$
+  where $\frac1\infty=0$. Then $\|Tf\|_q\le M_0^{1-\theta}M_1^\theta\|f\|_p$ for all such $f$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know spaces of integrable powers.
+relations:
+- relation: contrasts-with
+  target: ana.sobolev.marcinkiewicz
+  reason: There weak bounds are enough, but the constant is worse and the exponents are more special.

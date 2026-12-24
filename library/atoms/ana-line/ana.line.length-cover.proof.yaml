@@ -1,0 +1,50 @@
+id: ana.line.length-cover.proof
+kind: proof
+cluster: ana-line
+status: draft
+title: Removing the last interval
+gist: Reduce to finitely many intervals and remove the one that covers the right end.
+body: |-
+  *The idea*
+
+  For finitely many intervals use induction. The interval that contains the right end $b$ covers a last piece. The others must cover what remains.
+
+  *The argument*
+
+  *Step 1.* If $k\ge1$ of the open intervals cover $[a,b]$, where $a\le b$, their total length is larger than $b-a$. Use induction on $k$. Let $(u,v)$ be one that contains $b$. If $u<a$, then $v-u>b-a$. This is always the case for $k=1$. If $u\ge a$, the point $u$ and all points of $[a,u]$ are not in $(u,v)$, so the other $k-1$ intervals cover $[a,u]$, and $k-1\ge1$. By induction their total length is larger than $u-a$. Together with $v-u>b-u$ the sum is larger than $b-a$.
+
+  *Step 2.* The claim holds for infinitely many intervals. By [[ana.line.heine-borel]] finitely many of them cover $[a,b]$. The total length of these is larger than $b-a$ by the first step, and the others only add to it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.length-cover
+requires:
+- atom: ana.line.heine-borel
+  capability: apply
+  reason: Reduce to finitely many intervals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $k\ge1$ of the open intervals cover $[a,b]$, where $a\le b$, their total length is larger than $b-a$.
+  title: Finitely many intervals
+- id: s2
+  output: The claim holds for infinitely many intervals.
+  title: Infinitely many intervals
+  after:
+  - s1
+hypotheses:
+- hypothesis: The covering intervals are open.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/RealLine/Compact.lean
+  declaration: Arche.Lessons.RealLine.Compact.lengthCover
+  scope: Removing an interval containing the right endpoint proves the strict finite bound even for a = b. For a
+    < b an arbitrary indexed cover has either nonsummable positive lengths (infinite total) or sum greater than
+    b − a, by finite extraction.

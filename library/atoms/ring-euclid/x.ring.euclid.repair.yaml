@@ -1,0 +1,29 @@
+id: x.ring.euclid.repair
+kind: problem
+cluster: ring-euclid
+status: draft
+title: Division without a product inequality
+gist: Test the minimum over multiples against both requirements for a Euclidean pair.
+body: Let $R$ be an integral domain [[ring.forced.domain]]. Suppose $N:R\setminus\{0\}\to\mathbb N$ satisfies
+  division [[ring.euclid.norm]], so for each $a\ne0$ and any $b$ there exist $q,r$ with $b=qa+r$ and either
+  $r=0$ or $N(r)<N(a)$. Prove that $\delta(s)=\min\{N(xs):x\in R,\ x\ne0\}$ exists for each nonzero $s$,
+  is a Euclidean norm and makes $(R,\delta)$ a Euclidean pair.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 45
+  last: 45
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Form a family of nonzero products for each s.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Compare division alone with the full pair conditions.
+exercises:
+- atom: ring.euclid.repair
+  capability: apply
+cue: hinted
+difficulty:
+- idea

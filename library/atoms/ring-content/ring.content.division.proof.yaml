@@ -1,0 +1,62 @@
+id: ring.content.division.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Passing a constant through a primitive factorisation
+gist: A constant factor scales every content, and a divisor of a content factors out of the whole polynomial.
+body: |-
+  *The idea*
+
+  In one direction the quotient polynomial has integral contents. In the other a primitive part makes the chosen content an actual scalar factor over the base. No cancellation of the proposed divisor is needed.
+
+  *The argument*
+
+  *Step 1.* A polynomial divisor divides every content. Write $f=rh$ in $R[X]$. By [[ring.content.homogeneity]], $c(f)=r c(h)$. Every member of $c(h)$ belongs to $R$ by [[ring.content.membership]], so each content of $f$ is a base multiple of $r$.
+
+  *Step 2.* Divisibility of all contents implies $r\mid f$. For $f=0$ use $0=r\cdot0$. Otherwise choose $a\in c(f)$ by [[ring.content.class]] and write $a=rb$ with $b\in R$. By [[ring.content.primitive-part]], $f=ag$ with $g\in R[X]$, so
+  $$f=(rb)g=r(bg),\qquad bg\in R[X].$$
+  This gives a quotient over the base even though content was computed in the field. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.homogeneity
+  capability: apply
+  reason: Transport all contents through the polynomial quotient.
+- atom: ring.content.membership
+  capability: apply
+  reason: Ensure the contents of the quotient are base elements.
+- atom: ring.content.class
+  capability: apply
+  reason: Choose an actual representative of the nonzero polynomial.
+- atom: ring.content.primitive-part
+  capability: apply
+  reason: Factor out that chosen representative over the base.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Scale the quotient
+  output: A polynomial divisor divides every content.
+- id: s2
+  title: Extract a content
+  output: Divisibility of all contents implies $r\mid f$.
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The constant and polynomial are over the base ring.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.divides
+  scope: Both implications for C r dividing f, with divisibility of each content written in the embedded base.
+    The reverse lifts the primitive coefficients and applies C_dvd_iff_dvd_coeff.
+proves: ring.content.division

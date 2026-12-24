@@ -1,0 +1,26 @@
+id: ring.gcd.quadratic
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Divisors of $4$ in a quadratic domain
+gist: In the integers with $\sqrt{-3}$ adjoined, $4$ has ten divisors, including three pairwise nonassociate
+  irreducibles.
+body: |-
+  Write $R=\mathbb Z[\sqrt{-3}]$, $\alpha=1+\sqrt{-3}$ and $\beta=1-\sqrt{-3}$. Its units are $\pm1$. The elements $2,\alpha,\beta$ are irreducible, and no two are associates. We have
+  $$\alpha^2=-2\beta,\qquad \alpha\beta=4,\qquad
+  \operatorname{div}(4)=\{\pm1,\pm2,\pm4,\pm\alpha,\pm\beta\}.$$
+  Here each sign gives a separate element. In particular the divisors of each of $2,\alpha,\beta$ are the units and its two associates.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.common
+  capability: read
+  reason: Read the signed divisor set.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish units and irreducibles.
+- atom: ring.factors.associates
+  capability: read
+  reason: Interpret nonassociation as failure of mutual divisibility.

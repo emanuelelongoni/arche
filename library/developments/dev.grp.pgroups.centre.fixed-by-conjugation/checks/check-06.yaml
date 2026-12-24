@@ -1,0 +1,35 @@
+id: dev.grp.pgroups.centre.fixed-by-conjugation.check-06
+development: dev.grp.pgroups.centre.fixed-by-conjugation
+about:
+  atom: grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation.comparison
+capability: explain
+form: match
+question: |-
+  Let $G$ be a group of order $p^n$ acting on itself by conjugation, and let $x$ be any element of $G$. The proof by fixed points speaks of the action; the proof by the class equation speaks of classes and centralisers. For each phrase about the action, choose what it is in the group.
+match:
+  left:
+  - "The orbit of $x$"
+  - "The stabiliser of $x$"
+  - "A fixed point of the action"
+  - "The number of points of the set acted on"
+  - "An orbit with more than one point"
+  right:
+  - "an element of Z(G)"
+  - "the conjugacy class of an element outside Z(G)"
+  - "the centraliser C_G(x)"
+  - "p^n"
+  - "the conjugacy class of x"
+  answer: [4, 2, 0, 3, 1]
+explanation: |-
+  For conjugation the orbit of $x$ is its conjugacy class, the stabiliser of $x$ is the centraliser $C_G(x)$, and the fixed points are the elements of $Z(G)$. The set acted on is $G$, which has $p^n$ points. An orbit has one point exactly when that point is fixed, that is, central; so the orbits with more than one point are the classes of the elements outside $Z(G)$.
+
+  The element $x$ was arbitrary and may be central, so "the conjugacy class of an element outside $Z(G)$" does not describe the orbit of $x$.
+
+  With this dictionary the congruence $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ reads $|Z(G)| \equiv p^n \pmod p$, and the division of the set into orbits that proves the congruence is the class equation.
+lean:
+  path: lean/Arche/Developments/PgroupsCentreFixedByConjugation/Check06.lean
+  declaration: Arche.Developments.PgroupsCentreFixedByConjugation.Check06.certificate
+  scope: "Identifies orbits, stabilisers, fixed points, set size and nonsingleton orbits for conjugation. In D₄ at r² the class has size one, the centraliser eight and every noncentral class two, separating all set alternatives. Element and number answers have distinct roles by type. The theorem does not encode the wording."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -1,0 +1,46 @@
+id: ana.quantum.schmidt.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Read the vector as a matrix
+gist: The coordinates of the vector form a matrix, and its singular values are the coefficients.
+body: |-
+  *The idea*
+
+  A vector $\sum a_{jk}\,e_j\otimes f_k$ is the same as the matrix $(a_{jk})$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $e_j$ and $f_k$ be orthonormal bases and $\Psi=\sum a_{jk}\,e_j\otimes f_k$. By [[lin.svd.existence]] the matrix is $\sum_i\sigma_iu_iw_i^*$ with orthonormal columns $u_i$ and $w_i$. So $a_{jk}=\sum_i\sigma_i(u_i)_j\overline{(w_i)_k}$. Let $v_i$ be the vector with the coordinates $\overline{(w_i)_k}$. Omit the $\sigma_i=0$. The sum of the $\sigma_i^2$ is $|\Psi|^2=1$.
+
+  *Step 2.* Part (b) holds. The operator $\operatorname{tr}_2T$ exists and is unique, because $S\mapsto\operatorname{tr}(S\,\cdot)$ identifies operators with linear forms on operators. We have $\operatorname{tr}\bigl(\Psi\Psi^*(E\otimes1)\bigr)=\sum_{i,l}\sigma_i\sigma_l\langle u_i,Eu_l\rangle\langle v_i,v_l\rangle=\sum_i\sigma_i^2\langle u_i,Eu_i\rangle$. So $\operatorname{tr}_2\Psi\Psi^*=\sum\sigma_i^2u_iu_i^*$, and similarly for the second part. A product $u\otimes v$ gives the state $uu^*$, which has only one eigenvalue different from $0$.
+
+  *Step 3.* Part (c) holds. Let $\rho=\sum p_iu_iu_i^*$ with orthonormal $u_i$ and $p_i>0$. Take $\Psi=\sum\sqrt{p_i}\,u_i\otimes u_i$ and use the second step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.quantum.schmidt
+requires:
+- atom: lin.svd.existence
+  capability: apply
+  reason: Decompose the matrix of coordinates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The decomposition
+- id: s2
+  output: Part (b) holds.
+  title: The parts
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Purification
+  after:
+  - s2

@@ -1,0 +1,21 @@
+id: fld.galois.radicals
+kind: statement
+cluster: fld-galois
+status: draft
+title: Which equations can be solved by roots?
+gist: A polynomial can be solved by radicals exactly if its group is solvable.
+body: |-
+  Let $K$ be a field of characteristic $0$, let $f$ be a nonconstant polynomial over $K$, and let $L$ be its splitting field. We say that $f$ is *solvable by radicals* if there is a chain of fields $K=K_0\subseteq K_1\subseteq\cdots\subseteq K_m$ with $L\subseteq K_m$ in which $K_i=K_{i-1}(a_i)$ with $a_i^{n_i}\in K_{i-1}$ for some $n_i\ge1$.
+
+  This holds if and only if the group $\operatorname{Aut}(L/K)$ is solvable. (Galois)
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.correspondence
+  capability: read
+  reason: Know the group of a polynomial.
+- atom: grp.solvable.closure-properties
+  capability: read
+  reason: Know solvable groups.

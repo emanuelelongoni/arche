@@ -1,0 +1,61 @@
+id: lin.charpoly.commutator.proof-by-differentiation
+kind: proof
+cluster: lin-charpoly
+status: draft
+title: Commuting with A acts like differentiation
+gist: The relation would turn the minimal polynomial into a smaller polynomial that also vanishes.
+body: |-
+  *The idea*
+
+  If $AB-BA=I$, then the rule $X\mapsto AX-XA$ sends $B^k$ to $kB^{k-1}$. So it differentiates polynomials in $B$. Differentiating the minimal polynomial of $B$ gives a polynomial of smaller degree that still vanishes at $B$.
+
+  *The argument*
+
+  Suppose $AB-BA=I$.
+
+  *Step 1.* For every $k\ge1$ we have $AB^k-B^kA=kB^{k-1}$. For $k=1$ this is the assumption. If it holds for $k$, then
+  $$AB^{k+1}-B^{k+1}A=(AB^k-B^kA)B+B^k(AB-BA)=kB^{k-1}B+B^k=(k+1)B^k.$$
+
+  *Step 2.* For every polynomial $f$ over $K$ we have $Af(B)-f(B)A=f'(B)$, where $f'$ is the derivative. Both sides are linear in $f$, and for $f=t^k$ this is the first step. For $f=1$ both sides are $0$.
+
+  *Step 3.* This is impossible for the minimal polynomial $\mu$ of $B$. Since $\mu(B)=0$, the second step gives $\mu'(B)=0$. Let $d$ be the degree of $\mu$. Since $n\ge1$, the constant $1$ does not vanish at $B$, so $d\ge1$. The coefficient of $\mu'$ at $t^{d-1}$ is $d\ne0$, because the characteristic is $0$. So $\mu'$ is not $0$, has smaller degree than $\mu$, and vanishes at $B$, against the choice of $\mu$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.charpoly.commutator
+requires:
+- atom: lin.charpoly.polynomials
+  capability: apply
+  reason: Use the least degree of the minimal polynomial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $k\ge1$ we have $AB^k-B^kA=kB^{k-1}$.
+  title: Powers of B
+- id: s2
+  output: For every polynomial $f$ over $K$ we have $Af(B)-f(B)A=f'(B)$, where $f'$ is the derivative.
+  title: Polynomials in B
+  after:
+  - s1
+- id: s3
+  output: This is impossible for the minimal polynomial $\mu$ of $B$.
+  title: Apply this to the minimal polynomial
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ has characteristic $0$.
+  used_in:
+  - s3
+- hypothesis: $n\ge1$.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/CharPoly/Commutator.lean
+  declaration: Arche.Lessons.CharPoly.Commutator.byDifferentiation
+  scope: Induction on powers and polynomial linearity give the derivative rule. The leading derivative coefficient
+    and minimal-polynomial divisibility contradict the strict degree drop.

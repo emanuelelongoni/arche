@@ -1,0 +1,55 @@
+id: grp.cosets.eg-product-cosets-in-z12
+kind: example
+cluster: cosets
+status: draft
+title: Three cosets modulo twelve
+gist: Six even residues name only three distinct cosets of the multiples of three.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Two representatives in the first subgroup give the same coset precisely when their difference belongs
+    to the overlap.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: In additive notation the set product is a sum.
+- atom: grp.cosets.product-formula
+  capability: recognise
+  reason: The repeated rows explain the denominator.
+relations:
+- relation: illuminates
+  target: grp.cosets.product-formula
+  reason: The two generators produce a product of size twelve with overlap of order two.
+- relation: illuminates
+  target: grp.cosets.product-formula.proof-count-cosets-of-k-in-hk
+  reason: The rows exhibit the distinct cosets and the representatives of each.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: groups
+  title: Two sets of multiples
+  reason: Listing the subgroups reveals which differences can cause repetition.
+- id: rows
+  title: One row per coset
+  reason: Representatives differing by six produce the same row.
+body: |-
+  *Two sets of multiples*
+
+  In $\mathbb Z/12\mathbb Z$ take $H=\langle 2\rangle=\{0,2,4,6,8,10\}$ and $K=\langle3\rangle=\{0,3,6,9\}$. Their intersection is $\{0,6\}$. To form $H+K$, translate $K$ by each element of $H$.
+
+  *One row per coset*
+
+  For $h,u\in H$ the equality $h+K=u+K$ means that $h-u$ belongs to $K$. Since it already belongs to $H$, its only possible values are $0$ and $6$. Pair the representatives accordingly.
+
+  | Representatives in $H$ | Elements of the coset |
+  |---|---|
+  | $0,6$ | $0,3,6,9$ |
+  | $2,8$ | $2,5,8,11$ |
+  | $4,10$ | $1,4,7,10$ |
+
+  All three rows are disjoint. Thus $|H+K|=3\cdot4=6\cdot4/2=12$. The division by two removes precisely the duplicate names for each row.
+references: []
+lean:
+  path: lean/Arche/Lessons/Cosets/ProductExamples.lean
+  declaration: Arche.Lessons.Cosets.ProductExamples.twelve
+  scope: Images of multiples modulo twelve, row equalities and entries, the intersection, coverage and arithmetic.

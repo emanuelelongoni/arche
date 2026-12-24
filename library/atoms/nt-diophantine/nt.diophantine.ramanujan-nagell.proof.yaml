@@ -1,0 +1,63 @@
+id: nt.diophantine.ramanujan-nagell.proof
+kind: proof
+cluster: nt-diophantine
+status: draft
+title: A sequence that is minus one only three times
+gist: Factoring leads to a recursive sequence, and congruences modulo powers of seven separate its values.
+body: |-
+  *The idea*
+
+  Let $\alpha=\frac{1+\sqrt{-7}}2$ and $\beta=\frac{1-\sqrt{-7}}2$. Then $\alpha+\beta=1$ and $\alpha\beta=2$. So $2^m=\alpha^m\beta^m$.
+
+  *The argument*
+
+  *Step 1.* The only solution with even $n$ is $(3,4)$. With $n=2k$ we have $(2^k-x)(2^k+x)=7$, so $2^k-x=1$, $2^k+x=7$, $k=2$.
+
+  *Step 2.* Let $n$ be odd and $m=n-2$. Then $\alpha^m-\beta^m=\pm(\alpha-\beta)$. The number $x$ is odd, and $\frac{x+\sqrt{-7}}2\cdot\frac{x-\sqrt{-7}}2=2^m$. A common divisor of the two factors divides $\sqrt{-7}$, whose norm is $7$, and its norm divides $4^m$. So it is a unit. As $\alpha$ and $\beta$ have the norm $2$, they are irreducible, and they are not associated, since the units are $\pm1$. By unique factorisation in [[nt.diophantine.factor]] one factor is $\pm\alpha^m$ and the other is $\pm\beta^m$ with the same sign. The difference of the factors is $\sqrt{-7}=\alpha-\beta$. For $n=3$ we have $m=1$ and $x=1$.
+
+  *Step 3.* For odd $m>1$ the sign is $-1$. We have $\alpha^2=(1-\beta)^2=1-2\beta+\beta^2=1-\alpha\beta^2+\beta^2\equiv1$ modulo $\beta^2$. So $\alpha^m\equiv\alpha$ and $\alpha^m-\beta^m\equiv\alpha$ modulo $\beta^2$. If the sign were $+1$, then $\alpha\equiv\alpha-\beta$, and $\beta^2$ would divide $\beta$.
+
+  *Step 4.* If $m>1$ is odd and $\alpha^m-\beta^m=-(\alpha-\beta)$, then $m$ is congruent to $3$, $5$ or $13$ modulo $42$. Expand $2^m\alpha^m=(1+\sqrt{-7})^m$ and $2^m\beta^m$ by the binomial theorem and subtract. After division by $2\sqrt{-7}$ we get $-2^{m-1}=\sum_j\binom m{2j+1}(-7)^j\equiv m$ modulo $7$. The powers of $2$ modulo $7$ have the period $3$. For $m\equiv0,1,2$ modulo $3$ the number $-2^{m-1}$ is congruent to $3,6,5$ modulo $7$. So $m$ modulo $21$ is $3$, $13$ or $5$. As $m$ is odd, this determines $m$ modulo $42$.
+
+  *Step 5.* Each of the classes contains only one solution, namely $m=3$, $5$, $13$. These are solutions, as $2^{5}=5^2+7$, $2^7=11^2+7$ and $2^{15}=181^2+7$. Let $m_1$ be one of them and $m=m_1+d$ another solution in its class, let $d\ne0$, and let $7^l$ be the highest power of $7$ that divides $d$. All congruences are in $R$. Since $6\mid d$ and $2^6\equiv1$ modulo $7$, we have $2^d\equiv1$ modulo $7^{l+1}$. Further
+  $$(1+\sqrt{-7})^d\equiv1+d\sqrt{-7}\pmod{7^{l+1}}.$$
+  For the term $\binom dk(\sqrt{-7})^k=\frac dk\binom{d-1}{k-1}(\sqrt{-7})^k$ with $k\ge2$ is divisible by $(\sqrt{-7})^{2l-2v+k}$, where $7^v$ is the highest power of $7$ that divides $k$, and $k-2v\ge2$. Here let $d>0$, which we may assume by exchanging $m$ and $m_1$. So $\alpha^d\equiv1+d\sqrt{-7}$. As $\alpha^{m_1}\equiv2^{-m_1}$ modulo $\sqrt{-7}$, where $2^{-1}$ means the inverse modulo $7^{l+1}$, we get
+  $$\alpha^m\equiv\alpha^{m_1}+2^{-m_1}d\sqrt{-7},\qquad\beta^m\equiv\beta^{m_1}-2^{-m_1}d\sqrt{-7}\pmod{7^{l+1}}.$$
+  Subtract. The differences $\alpha^m-\beta^m$ and $\alpha^{m_1}-\beta^{m_1}$ are equal. So $7^{l+1}$ divides $2d\sqrt{-7}$ in $R$. Taking norms, $7^{2l+2}$ divides $28d^2$. But the highest power of $7$ in $28d^2$ is $7^{2l+1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.diophantine.ramanujan-nagell
+requires:
+- atom: nt.diophantine.factor
+  capability: apply
+  reason: Write one factor as a power.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The only solution with even $n$ is $(3,4)$.
+  title: Even exponents
+- id: s2
+  output: Let $n$ be odd and $m=n-2$.
+  title: A power in the ring
+- id: s3
+  output: For odd $m>1$ the sign is $-1$.
+  title: The sign
+  after:
+  - s2
+- id: s4
+  output: If $m>1$ is odd and $\alpha^m-\beta^m=-(\alpha-\beta)$, then $m$ is congruent to $3$, $5$ or $13$ modulo
+    $42$.
+  title: Three classes
+  after:
+  - s3
+- id: s5
+  output: Each of the classes contains only one solution, namely $m=3$, $5$, $13$.
+  title: One solution in each class
+  after:
+  - s4

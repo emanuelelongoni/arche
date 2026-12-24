@@ -1,0 +1,66 @@
+id: ana.finfourier.random-walk.proof
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: Each frequency fades by its own factor
+gist: A step multiplies the coefficient at frequency k by the cosine of 2πk/n.
+body: |-
+  *The idea*
+
+  One step of the walk is a convolution with the function that is $\frac12$ at $1$ and at $-1$. So the transform is multiplied by a number for each frequency. The frequency that fades most slowly determines the rate.
+
+  *The argument*
+
+  *Step 1.* We have $\hat P_t(k)=\cos^t\frac{2\pi k}n$. Let $\mu(1)=\mu(-1)=\frac12$ and $\mu(x)=0$ otherwise. Then $P_{t+1}=\mu*P_t$, and $\hat\mu(k)=\frac12(\zeta^{-k}+\zeta^k)=\cos\frac{2\pi k}n$. Since $\hat P_0(k)=1$, the claim follows by [[ana.finfourier.convolution]].
+
+  *Step 2.* The largest value of $|\cos\frac{2\pi k}n|$ for $k\not\equiv0$ is $\rho=\cos\frac\pi n$. The number $|\cos\pi u|$ is the larger, the closer $u$ is to an integer. For $u=\frac{2k}n$ the distance to the next integer is a multiple of $\frac1n$. It is not $0$, because $n$ is odd and does not divide $2k$. For $k=\frac{n+1}2$ it is $\frac1n$.
+
+  *Step 3.* The two bounds hold. Let $g(x)=P_t(x)-\frac1n$. Then $\hat g(0)=0$ and $\hat g(k)=\hat P_t(k)$ for $k\ne0$. By [[ana.finfourier.transform]]
+  $$\sum_x|g(x)|^2=\frac1n\sum_{k\ne0}\cos^{2t}\frac{2\pi k}n\le\rho^{2t}.$$
+  By the Cauchy–Schwarz inequality $\sum_x|g(x)|\le\sqrt n\,\rho^t$. For the lower bound let $k=\frac{n+1}2$. Then $\rho^t=|\hat g(k)|\le\sum_x|g(x)|$. $\blacksquare$
+
+  *Remarks*
+
+  For large $n$ we have $\cos\frac\pi n\approx1-\frac{\pi^2}{2n^2}$. So the walk needs about $n^2$ steps until it has forgotten its starting point.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.random-walk
+requires:
+- atom: ana.finfourier.convolution
+  capability: apply
+  reason: Compute the transform after t steps.
+- atom: ana.finfourier.transform
+  capability: apply
+  reason: Compare sums of squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\hat P_t(k)=\cos^t\frac{2\pi k}n$.
+  title: The transform
+- id: s2
+  output: The largest value of $|\cos\frac{2\pi k}n|$ for $k\not\equiv0$ is $\rho=\cos\frac\pi n$.
+  title: The largest cosine
+- id: s3
+  output: The two bounds hold.
+  title: The two bounds
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $n$ is odd.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/FiniteFourier/RandomWalk.lean
+  declaration: Arche.Lessons.FiniteFourier.RandomWalk.walk
+  scope: The two-shift convolution recurrence gives the cosine multipliers, and the extremal frequency, Parseval
+    and Cauchy–Schwarz give both bounds and convergence in the sum of absolute deviations. The theorem parity proves
+    the even-modulus obstruction, with the walk defined by its recurrence.

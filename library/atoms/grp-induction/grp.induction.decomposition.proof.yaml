@@ -1,0 +1,52 @@
+id: grp.induction.decomposition.proof
+kind: proof
+cluster: grp-induction
+status: draft
+title: Functions on one double coset
+gist: A function in the induced space is given independently on each double coset, and on one of them it is an element
+  of a smaller induced space.
+body: |-
+  *The idea*
+
+  The space $\operatorname{Ind}W$ consists of functions on $G$. The group $K$ acts by translations from the right, and these preserve each double coset $HgK$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The functions $f\in\operatorname{Ind}W$ that vanish outside $HgK$ form a subspace preserved by $K$, and $\operatorname{Ind}W$ is the direct sum of these spaces. To such an $f$ assign $F:K\to W$ with $F(k)=f(gk)$. For $y\in K_g$ we have $F(yk)=f(gyg^{-1}\cdot gk)=gyg^{-1}\cdot F(k)$. So $F\in\operatorname{Ind}_{K_g}^KW^g$, and the map commutes with the translations by $K$. Conversely, given $F$, put $f(hgk)=h\cdot F(k)$. If $hgk=h'gk'$, then $y=k'k^{-1}=g^{-1}h'^{-1}hg\in K_g$, so $F(k')=gyg^{-1}F(k)=h'^{-1}hF(k)$. So $f$ is well defined, and the two maps are inverse to each other.
+
+  *Step 2.* Part (b) holds. By [[grp.chars.induced-formula]] the value of $\operatorname{Ind}(\operatorname{Res}\chi\cdot\psi)$ at $x$ is a sum of terms $\chi(gxg^{-1})\psi(gxg^{-1})$, and $\chi(gxg^{-1})=\chi(x)$. For the second statement insert the formula for $\operatorname{Ind}_H^L\psi$ into the one for $\operatorname{Ind}_L^G$. Each $g\in G$ with $gxg^{-1}\in H$ is obtained $|L|$ times as a product $lg'$ with $l\in L$, $g'\in G$, and the factors are $\frac1{|L||H|}\cdot|L|$.
+
+  *Step 3.* Part (c) holds. By part (b) the product is $\operatorname{Ind}_K^G\bigl(\operatorname{Res}_K\operatorname{Ind}_H^G1_H\bigr)$. Use part (a) for $W=\mathbb C$ and induction in stages. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.induction.decomposition
+requires:
+- atom: grp.chars.induced-formula
+  capability: apply
+  reason: Compare characters value by value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Double cosets
+- id: s2
+  output: Part (b) holds.
+  title: Products and stages
+- id: s3
+  output: Part (c) holds.
+  title: Trivial representations
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Induction/Decomposition.lean
+  declaration: Arche.Lessons.Induction.Decomposition.mackey
+  scope: Part (a) is an explicit isomorphism, by cutting functions along the double cosets; `products` and `stages`
+    give part (b) from the formula for induced characters, and `trivialProduct` gives part (c) from (a) and (b).
+    The double cosets are given by a finite system of representatives.

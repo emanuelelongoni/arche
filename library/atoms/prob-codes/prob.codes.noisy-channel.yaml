@@ -1,0 +1,21 @@
+id: prob.codes.noisy-channel
+kind: statement
+cluster: prob-codes
+status: draft
+title: Shannon's theorem for the noisy channel
+gist: Below a certain rate one can communicate almost without errors, and above it one cannot.
+body: |-
+  Letters $0$ and $1$ are sent, and each one is changed with the probability $p$, where $0\le p<\frac12$, independently. Let $h(p)=p\log_2\frac1p+(1-p)\log_2\frac1{1-p}$, $h(0)=0$, and $c=1-h(p)$.
+
+  (a) Let $0<R<c$ and $\varepsilon>0$. For all large $n$ and every $k$ with $1\le k\le Rn$ there are a code that sends words from $\mathbb F_2^k$ as words in $\mathbb F_2^n$, and a rule for the receiver, such that the probability of an error is at most $\varepsilon$ for each word.
+
+  (b) For any code $\mathbb F_2^k\to\mathbb F_2^n$ with $k\ge1$ and any rule for the receiver let $e$ be the probability of an error if the word is chosen uniformly. Then
+  $$e\ge1-\frac{cn}k-\frac1k.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.codes.random-code
+  capability: read
+  reason: Know how words are sent and received.

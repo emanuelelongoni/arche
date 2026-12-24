@@ -1,0 +1,44 @@
+id: x.nt.frobenius.fibonacci.solution
+kind: solution
+cluster: nt-frobenius
+status: draft
+title: The symmetry of the golden ratio
+gist: Modulo p the p-th power of the golden ratio is the ratio itself or its conjugate, and the residue of p modulo
+  5 decides which.
+body: |-
+  *The answer*
+
+  Use $F_n=\frac{\alpha^n-\beta^n}{\alpha-\beta}$ with $\alpha,\beta=\frac{1\pm\sqrt5}2$.
+
+  *The argument*
+
+  *Step 1.* In $\mathbb Q(\sqrt5)$ the element $\operatorname{Fr}_p$ is $1$ for $p\equiv\pm1$ modulo $5$ and exchanges $\alpha$ and $\beta$ for $p\equiv\pm2$. By [[nt.frobenius.quadratic]] it depends only on $p$ modulo $5$, through a homomorphism $\chi$ on $(\mathbb Z/5)^\times$. This group is cyclic with the generator $2$. As $\sqrt5\notin\mathbb Q$, $\chi$ is not trivial, so $\chi(2)=-1$ and $\chi(\pm1)=1$, $\chi(\pm2)=-1$.
+
+  *Step 2.* The divisibilities hold. Let $Q$ be a prime ideal above $p$ in $\mathbb Z[\alpha]$. In the first case $\alpha^p\equiv\alpha$ and $\beta^p\equiv\beta$ modulo $Q$. As $\alpha\beta=-1$, both are invertible, so $\alpha^{p-1}\equiv1\equiv\beta^{p-1}$. In the second case $\alpha^p\equiv\beta$ and $\beta^p\equiv\alpha$, so $\alpha^{p+1}\equiv-1\equiv\beta^{p+1}$. In both cases the integer $F$ with the index in question satisfies $F\cdot\sqrt5\in Q$, and $\sqrt5\notin Q$. So $F\in Q\cap\mathbb Z=p\mathbb Z$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.nt.frobenius.fibonacci
+requires:
+- atom: nt.frobenius.quadratic
+  capability: apply
+  reason: Know that the splitting depends on a residue.
+- atom: nt.frobenius.element
+  capability: apply
+  reason: Compute a p-th power modulo a prime ideal.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In $\mathbb Q(\sqrt5)$ the element $\operatorname{Fr}_p$ is $1$ for $p\equiv\pm1$ modulo $5$ and exchanges
+    $\alpha$ and $\beta$ for $p\equiv\pm2$.
+  title: The Frobenius element
+- id: s2
+  output: The divisibilities hold.
+  title: The two cases
+  after:
+  - s1

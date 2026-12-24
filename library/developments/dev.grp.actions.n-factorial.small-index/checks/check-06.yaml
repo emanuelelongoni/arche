@@ -1,0 +1,32 @@
+id: dev.grp.actions.n-factorial.small-index.check-06
+development: dev.grp.actions.n-factorial.small-index
+about:
+  atom: grp.actions.core-nontrivial-criterion
+capability: recognise
+form: choice
+question: |-
+  In each case below a group $G$ has a subgroup $H$ of index $n$, and $N$ is the core of $H$. Select every case in which one of the two cases named in the criterion holds ($G$ is infinite, or $G$ is finite and $|G|$ does not divide $n!$), so that the criterion gives $N \ne \lbrace e \rbrace$ from these data alone.
+choice:
+  multiple: true
+  options:
+  - '$|G| = 24$ and $n = 3$'
+  - '$|G| = 24$ and $n = 4$'
+  - '$|G| = 36$ and $n = 4$'
+  - '$|G| = 60$ and $n = 5$'
+  - '$G$ is infinite and $n = 7$'
+  - '$|G| = 48$ and $n = 6$'
+  - '$|G| = 25$ and $n = 5$'
+  answer: [0, 2, 4, 6]
+explanation: |-
+  In every case $n > 1$, so $H$ is a proper subgroup. The test is whether $|G|$ divides $n!$.
+
+  $24$ does not divide $3! = 6$. $36$ does not divide $4! = 24$. An infinite group is the second case of the criterion, whatever $n$ is. $25$ does not divide $5! = 120$, although $25$ is less than $120$: the criterion asks about divisibility, and "greater than $n!$" is only the most evident way for divisibility to fail.
+
+  In the other three cases $|G|$ divides $n!$: $24$ divides $4! = 24$, $60$ divides $5! = 120$, and $48$ divides $6! = 720 = 48 \cdot 15$. There the two named cases do not hold, and from these data alone the criterion gives no conclusion.
+lean:
+  path: lean/Arche/Developments/ActionsNFactorialSmallIndex/Check06.lean
+  declaration: Arche.Developments.ActionsNFactorialSmallIndex.Check06.certificate
+  scope: "All six finite divisibility tests and the infinite case at index 7, with nontriviality and properness of the core under either criterion at any finite index above one. Failure of the test makes no assertion about the actual core."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

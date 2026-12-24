@@ -3,7 +3,7 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Corollary (class size in a finite group).** Let $G$ be a finite group and $a \in G$. Write $\mathrm{cl}(a)$ for the conjugacy class of $a$ and $C_G(a)$ for its centraliser. Then
+  Let $G$ be a finite group and $a \in G$. Write $\mathrm{cl}(a)$ for the conjugacy class of $a$ and $C_G(a)$ for its centraliser. Then
 
   $$|G| = |\mathrm{cl}(a)|\,|C_G(a)| \qquad\text{and}\qquad
   |\mathrm{cl}(a)| = [G:C_G(a)] = \frac{|G|}{|C_G(a)|}.$$
@@ -35,3 +35,5 @@ lean:
   path: lean/Arche/Lessons/Cosets/ClassSize.lean
   declaration: Arche.Lessons.Cosets.ClassSize.finiteClassSizeByLagrange
   scope: For finite G, proves the centraliser index equality, product identity, quotient formula and divisibility.
+title: Class size in a finite group
+gist: In a finite group the size of a class is the order of the group divided by the order of a centraliser, so it divides the order of the group.

@@ -2,8 +2,10 @@ id: grp.homs.conjugation-automorphism
 kind: statement
 cluster: homomorphisms
 status: draft
+title: Conjugations are automorphisms
+gist: Conjugation by each element is an automorphism, the assignment of the conjugation to the element is a homomorphism into the automorphism group, and its kernel is the centre.
 body: |-
-  **Theorem (conjugations are automorphisms).** Let $g, h \in G$.
+  Let $G$ be a group. For $g \in G$ let $c_g : G \to G$ be conjugation by $g$, $c_g(x) = g x g^{-1}$ ([[grp.cosets.conjugate]]). Let $g, h \in G$.
 
   1. $c_g$ is an automorphism of $G$, and its inverse is $c_{g^{-1}}$.
   2. $c_g c_h = c_{gh}$ and $c_e = \mathrm{id}_G$. So the map $c \colon G \to \operatorname{Aut}(G)$, $g \mapsto c_g$, is a homomorphism.
@@ -12,7 +14,8 @@ source:
   path: lessons/groups/homomorphisms/09-automorphisms.md
   first: 142
   last: 148
-references: []
+references:
+- grp.cosets.conjugate
 relations:
 - relation: same-idea-as
   target: grp.cosets.conjugation-preserves-structure

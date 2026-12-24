@@ -1,0 +1,17 @@
+id: prob.martingales.patterns
+kind: statement
+cluster: prob-martingales
+status: draft
+title: Waiting for a word
+gist: The mean time until a given word appears in random letters depends on how the word overlaps with itself.
+body: |-
+  Let letters $a$ from a finite alphabet be drawn independently, each with the probability $p(a)>0$. Let $w=w_1w_2\cdots w_l$ be a word, $l\ge1$, and let $T$ be the number of draws until $w$ appears for the first time as a block of consecutive letters. Let $B$ be the set of all $k$ with $1\le k\le l$ for which the first $k$ letters of $w$ are the same word as its last $k$ letters. Then
+  $$E(T)=\sum_{k\in B}\frac1{p(w_1)p(w_2)\cdots p(w_k)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.martingales.stopping
+  capability: read
+  reason: Know when a fair game stays fair at a random time.

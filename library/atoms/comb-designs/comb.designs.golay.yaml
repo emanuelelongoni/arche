@@ -1,0 +1,22 @@
+id: comb.designs.golay
+kind: statement
+cluster: comb-designs
+status: draft
+title: The Golay code
+gist: Three copies of a code with eight places give a code with twenty-four places in which any two words differ
+  in at least eight.
+body: |-
+  Let $a$ be the set of the words in $\mathbb F_2^7$ that are sums of the seven cyclic shifts of $1101000$, and let $A\subset\mathbb F_2^8$ be the set of these words with an eighth place that makes the number of ones even. Let $B$ be formed in the same way from the word $0001011$, which is $1101000$ read backwards. Then $A$ and $B$ have $16$ elements, all words in them have the weights $0$, $4$ and $8$, and $A\cap B=\{0,1\}$, where $1$ is the word with eight ones. The *Golay code* is
+  $$G=\{(a+x,\;b+x,\;a+b+x):a,b\in A,\ x\in B\}\subset\mathbb F_2^{24}.$$
+
+  (a) $G$ is a vector space of dimension $12$ over $\mathbb F_2$. All weights in $G$ are divisible by $4$, and no word has the weight $4$.
+
+  (b) If one place is removed, each word in $\mathbb F_2^{23}$ differs in at most $3$ places from exactly one word of the code.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.codes.hamming
+  capability: read
+  reason: Know the Hamming code.

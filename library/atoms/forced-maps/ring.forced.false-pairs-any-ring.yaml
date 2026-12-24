@@ -2,6 +2,8 @@ id: ring.forced.false-pairs-any-ring
 kind: refuted-claim
 cluster: forced-maps
 status: draft
+title: Cross products in rings with zero divisors
+gist: With zero divisors the cross-product relation need not be transitive.
 body: |-
   **False:** for every commutative ring $R$ with $1 \ne 0$, the rule "$(a, b) \sim (c, d)$ when $ad = bc$" defines an equivalence relation on the set of pairs $(a, b)$ with $a, b \in R$ and $b \ne 0$.
 source:
@@ -19,5 +21,7 @@ requires:
 relations:
 - relation: contrasts-with
   target: ring.forced.pairs
-  reason: The rule is the same. The claim drops the hypothesis that a product of two nonzero elements
-    is nonzero.
+  reason: The rule is the same. The claim drops the hypothesis that a product of two nonzero elements is nonzero.
+- relation: illuminates
+  target: ring.forced.false-pairs-any-ring.witness
+  reason: The nonzero middle denominator in the witness kills a nonzero difference.

@@ -1,0 +1,28 @@
+id: dev.grp.actions.n-factorial.small-index.check-04
+development: dev.grp.actions.n-factorial.small-index
+about:
+  atom: grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets
+  step: s2
+capability: explain
+form: choice
+question: |-
+  The second proof ends in a symmetric group on $n - 1$ points, where the first ended in one on $n$ points. Step 2 is where the point is lost. Which of these holds for every subgroup $H$ of finite index $n \ge 2$ in every group $G$, and is the fact that Step 2 uses?
+choice:
+  multiple: false
+  options:
+  - 'Every element $h$ of $H$ fixes the coset $H$: $hH = H$.'
+  - 'Every element $h$ of $H$ fixes every left coset of $H$: $haH = aH$ for all $a \in G$.'
+  - 'The subgroup $H$ has exactly $n - 1$ left cosets in $G$.'
+  - 'Every element $g$ of $G$ fixes the coset $H$: $gH = H$.'
+  answer: [0]
+explanation: |-
+  For $h \in H$ we have $hH = H$, so the permutation that $h$ produces fixes the point $H$ of $G/H$ and therefore carries the set of the other $n - 1$ cosets to itself. That is all Step 2 needs.
+
+  The other three are false in general. Take $G = S_3$ and $H = \lbrace e, (1\,2) \rbrace$, so that $n = 3$. The second fails: $(1\,2)$ carries the coset $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ to $(1\,2)(1\,3)H = \lbrace (1\,3\,2), (2\,3) \rbrace$. If it held, every element of $H$ would lie in the kernel of the action, and $H$ would be its own core. The third fails because $H$ has $n = 3$ left cosets, of which $n - 1$ are different from $H$. The fourth fails because $gH = H$ only for $g \in H$, and $(1\,3)$ is not in $H$.
+lean:
+  path: lean/Arche/Developments/ActionsNFactorialSmallIndex/Check04.lean
+  declaration: Arche.Developments.ActionsNFactorialSmallIndex.Check04.certificate
+  scope: "Every subgroup element fixes the base coset. In S3 the stabiliser of point 3 has index 3 rather than 2, (12) moves (13)H and (13) moves H. Attribution to step 2 is a reading judgment."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -1,0 +1,26 @@
+id: ring.crt.as-one-equation
+kind: statement
+cluster: ring-crt
+status: draft
+title: Two congruences as one equation
+gist: Finding a number with two prescribed remainders is the same as solving one linear equation in integers.
+body: |-
+  Let $m,n$ be positive integers and let $r,s$ be integers. For $(u,v)\in\mathbb Z^2$ put $x=r+mu$.
+
+  (a) The map $(u,v)\mapsto r+mu$ is a bijection from the set of pairs $(u,v)\in\mathbb Z^2$ with
+  $$mu-nv=s-r$$
+  onto the set of integers $x$ with $x\equiv r\pmod m$ and $x\equiv s\pmod n$. The inverse sends $x$ to $\bigl((x-r)/m,\ (x-s)/n\bigr)$.
+
+  (b) There is such an integer $x$ if and only if $\gcd(m,n)$ divides $s-r$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.eg-linear-equation-as-a-torsor
+  capability: recognise
+  reason: Compare the solutions with those of one linear equation.
+relations:
+- relation: illuminates
+  target: grp.products.crt-general-gcd
+  reason: The condition on the greatest common divisor is the condition for the one equation to be solvable.

@@ -1,0 +1,20 @@
+id: geo.discrete.borsuk-ulam
+kind: statement
+cluster: geo-discrete
+status: draft
+title: Opposite points with equal values
+gist: A continuous map from a sphere to the space of the same dimension takes the same value at two opposite points.
+body: (Borsuk and Ulam) Let $S^d=\{x\in\mathbb R^{d+1}:|x|=1\}$ and let $f:S^d\to\mathbb R^d$ be continuous, $d\ge1$.
+  There is $x\in S^d$ with $f(x)=f(-x)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.discrete.tucker
+  capability: read
+  reason: Know symmetric divisions of a sphere and Tucker's lemma.
+relations:
+- relation: generalises
+  target: top.loops.borsuk-ulam
+  reason: That atom treats the sphere of dimension two with loops.

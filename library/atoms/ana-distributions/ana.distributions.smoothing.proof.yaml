@@ -1,0 +1,51 @@
+id: ana.distributions.smoothing.proof
+kind: proof
+cluster: ana-distributions
+status: draft
+title: Sums instead of integrals
+gist: An integral of test functions is a limit of sums in all derivatives, so a distribution can be moved inside.
+body: |-
+  *The idea*
+
+  For $T=T_f$ all this is well known. In general the linear map $T$ has to be exchanged with derivatives and integrals with respect to a parameter.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The set $U_\varepsilon$ is open, because closed balls are compact. For $x\in U_\varepsilon$ the function $y\mapsto\rho_\varepsilon(x-y)$ is a test function on $U$. The quotients $\frac1h\bigl(\rho_\varepsilon(x+he_i-y)-\rho_\varepsilon(x-y)\bigr)$ converge for $h\to0$ to $(\partial_i\rho_\varepsilon)(x-y)$, uniformly in $y$ together with all derivatives, and they are $0$ outside of one compact set. So $\partial_iT_\varepsilon(x)=T((\partial_i\rho_\varepsilon)(x-\cdot))$. As $\partial_{y_i}\rho_\varepsilon(x-y)=-(\partial_i\rho_\varepsilon)(x-y)$, this is $(\partial_iT)_\varepsilon(x)$. Repeat this.
+
+  *Step 2.* Let $\Phi(x,y)$ be a smooth function that is $0$ outside of a compact subset of $V\times U$. Then $\int_VT(\Phi(x,\cdot))\,dx=T\bigl(\int_V\Phi(x,\cdot)\,dx\bigr)$. The Riemann sums $h^n\sum_{k\in\mathbb Z^n}\Phi(hk,y)$ converge for $h\to0$ to $\int\Phi(x,y)\,dx$, uniformly in $y$ together with all derivatives in $y$. $T$ is linear and continuous, so it can be exchanged with this limit. With $\Phi(x,y)=\varphi(x)\rho_\varepsilon(x-y)$ and $\rho_\varepsilon(x-y)=\rho_\varepsilon(y-x)$ this gives (b).
+
+  *Step 3.* Part (c) holds. For small $\varepsilon$ we have $\varphi\in\mathcal D(U_\varepsilon)$, and all $\varphi*\rho_\varepsilon$ are $0$ outside of one compact subset of $U$. As $\partial^\alpha(\varphi*\rho_\varepsilon)=(\partial^\alpha\varphi)*\rho_\varepsilon$, and these averages converge uniformly to $\partial^\alpha\varphi$, we get $T(\varphi*\rho_\varepsilon)\to T(\varphi)$.
+
+  *Step 4.* Part (d) holds. For $x\in U_{\varepsilon+\eta}$ the second step gives $(T_\varepsilon)_\eta(x)=\int T(\rho_\varepsilon(z-\cdot))\rho_\eta(x-z)\,dz=T\bigl(\int\rho_\varepsilon(z-\cdot)\rho_\eta(x-z)\,dz\bigr)$. The substitution $z\mapsto x+y-z$ exchanges the roles of $\varepsilon$ and $\eta$ in the inner integral at the point $y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.distributions.smoothing
+requires:
+- atom: ana.distributions.rules
+  capability: apply
+  reason: Use continuity along sequences of test functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Derivatives
+- id: s2
+  output: Let $\Phi(x,y)$ be a smooth function that is $0$ outside of a compact subset of $V\times U$.
+  title: Under the integral
+- id: s3
+  output: Part (c) holds.
+  title: The limit
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Two averages
+  after:
+  - s2

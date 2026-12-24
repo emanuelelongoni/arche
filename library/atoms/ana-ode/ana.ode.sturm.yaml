@@ -1,0 +1,20 @@
+id: ana.ode.sturm
+kind: statement
+cluster: ana-ode
+status: draft
+title: Zeros of oscillating solutions
+gist: The zeros of two solutions separate each other, and a stronger force makes the zeros come faster.
+body: |-
+  Let $J$ be an interval, and let all coefficients below be continuous real functions on $J$.
+
+  (a) Let $y,z$ be linearly independent real solutions of $u''+p(t)u'+q(t)u=0$. Between two neighbouring zeros of $y$ there is exactly one zero of $z$.
+
+  (b) Let $y\ne0$ be a solution of $y''+q(t)y=0$ and $z\ne0$ one of $z''+Q(t)z=0$, with $Q\ge q$. Let $a<b$ be neighbouring zeros of $y$. Then $z$ has a zero between $a$ and $b$, or $Q=q$ on $[a,b]$ and $z$ is a multiple of $y$ there.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.picard
+  capability: read
+  reason: Know that a solution is determined by its initial values.

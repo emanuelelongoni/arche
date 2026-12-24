@@ -1,0 +1,66 @@
+id: ring.euclid.rounding.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Equal ceilings for unequal orders
+gist: Subtracting any multiple of the divisor of order 1/2 leaves the term of order 1/4 intact, so rounding
+  admits no division for this dividend.
+body: |-
+  *The idea*
+
+  Rounding can erase a strict decrease, but perhaps a different quotient could restore it. Here the divisor starts at too high an exponent to affect the first term of the dividend. Whatever quotient we try, that term survives and gives the remainder the same rounded value as the divisor.
+
+  *The argument*
+
+  *Step 1.* Two attained orders lose their strict comparison. The monomials $t^{1/4},t^{1/2}$ in [[ring.euclid.hahn]] have the indicated exponents as orders because each support is a singleton. Yet
+  $$1/4<1/2,\qquad\lceil1/4\rceil=\lceil1/2\rceil=1.$$
+  Thus strict decrease alone cannot justify rounding.
+
+  *Step 2.* The ceiling function gives a natural-valued norm. The orders in [[ring.euclid.hahn]] are nonnegative, so their ceilings are natural. Since every integer upper bound for $v(ab)$ also bounds $v(a)$ for nonzero $a,b$, taking least integer upper bounds gives $d(a)\le d(ab)$.
+
+  *Step 3.* No quotient works for the two monomials. Divide $t^{1/4}$ by $t^{1/2}$. For any $q\in V$ the only possible remainder is
+  $$r=t^{1/4}-qt^{1/2}.$$
+  If $q=0$, this is the dividend. Otherwise $v(q)\ge0$, so $v(qt^{1/2})=v(q)+1/2\ge1/2$ by the Hahn product law [[ring.euclid.hahn]]. Subtracting a series of strictly higher order leaves the first nonzero term unchanged, the quoted order law for differences. Thus $r\ne0$ and $v(r)=1/4$ in either case. Since $d(r)=1=d(t^{1/2})$, division [[ring.euclid.norm]] fails even though the product inequality holds. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 34
+  last: 34
+references: []
+requires:
+- atom: ring.euclid.hahn
+  capability: apply
+  reason: Use Hahn monomials and the order of a product to exclude cancellation of the dividend’s first
+    term.
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Test strict decrease of the rounded value against every possible quotient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Lost strictness
+  output: Two attained orders lose their strict comparison.
+  after: []
+- id: s2
+  title: Preserved weak comparison
+  output: The ceiling function gives a natural-valued norm.
+  after: []
+- id: s3
+  title: No alternative division
+  output: Every candidate remainder has order 1/4 and the same rounded value as the divisor.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.rounding
+  scope: CeilingFailure includes both orders and ceilings, the explicit remainder obstruction for every
+    quotient, the product inequality and failure of division.
+proves: ring.euclid.rounding
+annotations:
+  quoted:
+  - HahnSeries.orderTop_sub for a difference whose second term has strictly higher order.

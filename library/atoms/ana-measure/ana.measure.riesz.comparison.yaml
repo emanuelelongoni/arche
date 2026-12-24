@@ -1,0 +1,22 @@
+id: ana.measure.riesz.comparison
+kind: comparison
+cluster: ana-measure
+status: draft
+title: A direction or a lowest point
+gist: The projection describes the vector geometrically, and minimising also works for other functions than linear
+  ones.
+body: |-
+  The proof by projection [[ana.measure.riesz.proof-by-projection]] uses that $\ker f$ is a hyperplane. It gives $u$ up to a factor at once.
+
+  The proof by minimising [[ana.measure.riesz.proof-by-minimising]] does not need the theorem on projections. Both rest on the parallelogram identity. The method of the second proof is the beginning of the calculus of variations: to solve an equation, find a function whose lowest point solves it. In this way one solves differential equations in spaces of functions.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- ana.measure.riesz.proof-by-projection
+- ana.measure.riesz.proof-by-minimising
+requires:
+- atom: ana.measure.riesz
+  capability: read
+  reason: Know how functionals are represented.

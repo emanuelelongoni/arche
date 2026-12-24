@@ -1,0 +1,46 @@
+id: top.cohomology.subdivision.proof
+kind: proof
+cluster: top-cohomology
+status: draft
+title: There and back
+gist: A chain map that cuts each simplex into its parts is inverse to the last vertex map up to homotopy.
+body: |-
+  *The idea*
+
+  The subdivision of one simplex $\sigma$ is a cone with the apex $\sigma$, and a simplex with its faces is a cone too. So all pieces are acyclic.
+
+  *The argument*
+
+  For $\sigma\in K$ let $\langle\sigma\rangle$ be the complex of all faces of $\sigma$, and $\langle\sigma\rangle'$ its subdivision.
+
+  *Step 1.* There is a chain map $S:C_*(K)\to C_*(K')$ that sends each simplex on $\sigma$ into $C_*(\langle\sigma\rangle')$, with $S[v]=[\{v\}]$. For a simplex $s$ on $\sigma$ of dimension $n\ge1$ let $S(s)=\sigma*S(\partial s)$, where $\sigma*[\sigma_0,\ldots,\sigma_k]=[\sigma,\sigma_0,\ldots,\sigma_k]$. For chains $c$ of dimension $\ge1$ we have $\partial(\sigma*c)=c-\sigma*\partial c$, and for $c$ of dimension $0$ with the coefficient sum $0$ we have $\partial(\sigma*c)=c$. So $\partial S(s)=S(\partial s)$ by induction.
+
+  *Step 2.* The maps $\lambda_*S$ and the identity of $C_*(K)$ are homotopic, and so are $S\lambda_*$ and the identity of $C_*(K')$. In the first case both maps send a simplex on $\sigma$ to $C_*(\langle\sigma\rangle)$, since $\lambda(\sigma_i)\in\sigma$ for $\sigma_i\subseteq\sigma$. In the second case both send a simplex with the largest member $\sigma_k$ to $C_*(\langle\sigma_k\rangle')$. These pieces are cones, so [[top.cohomology.carriers]] applies. So $\lambda$ and $S$ induce inverse maps on homology and on cohomology. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.cohomology.subdivision
+requires:
+- atom: top.cohomology.carriers
+  capability: apply
+  reason: Compare both compositions with the identity.
+- atom: top.simplicial.cone
+  capability: apply
+  reason: Know that cones are acyclic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a chain map $S:C_*(K)\to C_*(K')$ that sends each simplex on $\sigma$ into $C_*(\langle\sigma\rangle')$,
+    with $S[v]=[\{v\}]$.
+  title: The cutting map
+- id: s2
+  output: The maps $\lambda_*S$ and the identity of $C_*(K)$ are homotopic, and so are $S\lambda_*$ and the identity
+    of $C_*(K')$.
+  title: Both compositions
+  after:
+  - s1

@@ -1,0 +1,42 @@
+id: nt.frobenius.quadratic.proof
+kind: proof
+cluster: nt-frobenius
+status: draft
+title: Collect the square roots
+gist: Gauss sums give the roots of odd primes with a sign, and the fourth and eighth roots of unity give the rest.
+body: |-
+  *The idea*
+
+  Let $q^*=(-1)^{(q-1)/2}q$ for an odd prime $q$. Then $q^*\equiv1$ modulo $4$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[nt.reciprocity.gauss-sum-square]] $\sqrt{q^*}\in\mathbb Q(e^{2\pi i/q})$ for odd primes $q$. Further $i\in\mathbb Q(e^{2\pi i/4})$, and $e^{2\pi i/8}+e^{-2\pi i/8}=\sqrt2$. If $d$ is odd, $d=\pm\prod q^*$ over the primes $q\mid d$, and the sign is $+$ exactly for $d\equiv1$ modulo $4$. If $d$ is even, then $d=\pm2\prod q^*$, and $8\mid n$, so $\mathbb Q(e^{2\pi i/n})$ contains $i$ and $\sqrt2$.
+
+  *Step 2.* Part (b) holds. Let $\chi(a)=\frac{\sigma_a(\sqrt d)}{\sqrt d}$. This is a homomorphism. By [[nt.frobenius.cyclotomic]] $\sigma_p$ is the Frobenius element of $p$. Modulo a prime ideal $Q$ above $p$ we have $\sigma_p(\sqrt d)\equiv(\sqrt d)^p\equiv\bigl(\frac dp\bigr)\sqrt d$, and $\sqrt d\not\equiv-\sqrt d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.frobenius.quadratic
+requires:
+- atom: nt.reciprocity.gauss-sum-square
+  capability: apply
+  reason: Write square roots with roots of unity.
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+  reason: Compute the Frobenius element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Square roots
+- id: s2
+  output: Part (b) holds.
+  title: The character
+  after:
+  - s1

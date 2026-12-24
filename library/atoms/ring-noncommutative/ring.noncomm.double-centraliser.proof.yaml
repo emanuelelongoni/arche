@@ -1,0 +1,51 @@
+id: ring.noncomm.double-centraliser.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: One vector in a larger space
+gist: A projection onto an invariant subspace commutes with the algebra, and the same trick for several copies gives
+  a whole basis.
+body: |-
+  *The idea*
+
+  For one vector $x$ the subspace $Ax$ has an invariant complement. The projection onto $Ax$ is in $A'$. So elements of $A''$ cannot leave $Ax$.
+
+  *The argument*
+
+  *Step 1.* If $t\in A''$ and $x\in V$, then $tx\in Ax$. Let $V=Ax\oplus C$ with an $A$-submodule $C$, by [[ring.noncomm.semisimple]]. The projection $p$ onto $Ax$ along $C$ commutes with $A$. So $tx=tp(x)=p(tx)\in Ax$.
+
+  *Step 2.* $A''\subseteq A$. Let $x_1,\ldots,x_n$ be a basis of $V$ and $x=(x_1,\ldots,x_n)\in V^n$. The algebra $A$ acts on $V^n$ in each component. This is again a semisimple module. A linear map $V^n\to V^n$ is given by an $n\times n$ matrix of linear maps $V\to V$. It commutes with the action of $A$ exactly if all its entries are in $A'$. So for $t\in A''$ the map $(v_1,\ldots,v_n)\mapsto(tv_1,\ldots,tv_n)$ commutes with all of these. By the first step for $V^n$ there is $a\in A$ with $tx_i=ax_i$ for all $i$. So $t=a$. The inclusion $A\subseteq A''$ is clear. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.double-centraliser
+requires:
+- atom: ring.noncomm.semisimple
+  capability: apply
+  reason: Find an invariant complement.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $t\in A''$ and $x\in V$, then $tx\in Ax$.
+  title: One vector
+- id: s2
+  output: $A''\subseteq A$.
+  title: A basis
+  after:
+  - s1
+hypotheses:
+- hypothesis: $V$ is a semisimple $A$-module.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/DoubleCentraliser.lean
+  declaration: Arche.Lessons.NoncommutativeRings.DoubleCentraliser.double
+  scope: Projection onto a cyclic submodule puts the image of one vector in its orbit. Applying this to a basis
+    tuple using the coordinate entries of a commuting map gives the reverse inclusion, and symmetry gives the forward
+    inclusion.

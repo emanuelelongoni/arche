@@ -1,0 +1,36 @@
+id: lin.operator.eg-powers-from-a-block
+kind: example
+cluster: lin-operator
+status: draft
+title: Powers of a matrix with one Jordan block
+gist: A scalar and a nilpotent part that commute make every power easy to write down.
+body: |-
+  Let $A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}$ over the rational numbers. Its trace is $4$ and its determinant is $4$, so $\chi_A(t)=(t-2)^2$.
+
+  *The block*
+
+  Put $N=A-2I=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}$. Then $N\ne0$ and $N^2=0$. So $A$ is not diagonalisable, and it has one Jordan block of size $2$ for the eigenvalue $2$. A basis for it is $v=(1,0)$ and $Nv=(1,-1)$.
+
+  *The powers*
+
+  Since $2I$ and $N$ commute and $N^2=0$, the binomial theorem leaves two terms:
+  $$A^k=2^kI+k2^{k-1}N=2^{k-1}\begin{pmatrix}k+2&k\\-k&2-k\end{pmatrix}\qquad(k\ge1).$$
+  For $k=1$ this is $A$. For $k=2$ it is $\begin{pmatrix}8&4\\-4&0\end{pmatrix}$, which is $A\cdot A$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.operator.jordan
+  capability: read
+  reason: Recognise the block.
+parts:
+- id: the-block
+  title: The block
+- id: the-powers
+  title: The powers
+lean:
+  path: lean/Arche/Lessons/Operator/SquareRoot.lean
+  declaration: Arche.Lessons.Operator.SquareRoot.block
+  scope: Checks trace, determinant, characteristic polynomial, the nilpotent part, the basis for the block, the
+    absence of a basis of eigenvectors, the formula for all powers from one on, and the square.

@@ -1,0 +1,17 @@
+id: nt.approx.beatty
+kind: statement
+cluster: nt-approximation
+status: draft
+title: Two sequences that share all numbers between them
+gist: Rounding down the multiples of two suitable numbers hits every positive integer exactly once.
+body: |-
+  Let $\alpha>1$ be irrational and $\beta=\dfrac\alpha{\alpha-1}$, so that $\dfrac1\alpha+\dfrac1\beta=1$. Write $\lfloor t\rfloor$ for the largest integer that is at most $t$. Every positive integer occurs exactly once in exactly one of the two sequences
+  $$\lfloor\alpha\rfloor,\lfloor2\alpha\rfloor,\lfloor3\alpha\rfloor,\ldots\qquad\text{and}\qquad\lfloor\beta\rfloor,\lfloor2\beta\rfloor,\lfloor3\beta\rfloor,\ldots$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.root-n
+  capability: read
+  reason: Know examples of irrational numbers.

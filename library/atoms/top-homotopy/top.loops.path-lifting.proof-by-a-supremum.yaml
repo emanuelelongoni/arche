@@ -1,0 +1,52 @@
+id: top.loops.path-lifting.proof-by-a-supremum
+kind: proof
+cluster: top-homotopy
+status: draft
+title: As far as possible
+gist: Take the farthest point up to which the angle can be followed, and see that one can go on.
+body: |-
+  *The idea*
+
+  A lift exists for a short time. If it exists up to some time, it can be continued a little. So nothing can stop it before the end.
+
+  *The argument*
+
+  *Step 1.* On an interval $[0,c]$ there is at most one lift that begins at $x$. The difference of two lifts is continuous, has integer values and is $0$ at $0$.
+
+  *Step 2.* For every $c\in[0,1]$ there is an interval $J$ around $c$, open in $[0,1]$, such that for each $s_0\in J$ and each $y$ with $e(y)=\alpha(s_0)$ there is a continuous $\beta:J\to\mathbb R$ with $e(\beta)=\alpha$ on $J$ and $\beta(s_0)=y$. Choose $J$ such that $\alpha(s)\ne-\alpha(c)$ for $s\in J$. For $z=u+iv\ne-1$ on the circle let $\ell(z)=\frac1\pi\arctan\frac v{1+u}$. This is continuous with $e(\ell(z))=z$. The map $s\mapsto\ell\bigl(\frac{\alpha(s)}{\alpha(c)}\bigr)$ plus a constant $r$ with $e(r)=\alpha(c)$ is a lift on $J$. Add an integer to get the value $y$ at $s_0$.
+
+  *Step 3.* There is a lift on $[0,1]$. Let $c$ be the supremum of all $s$ such that there is a lift on $[0,s]$ that begins at $x$. Take $J$ as in the second step and $s_0\in J$ with $s_0\le c$ such that there is a lift on $[0,s_0]$. Continue it on $J$ by the second step. So there is a lift on $[0,s]$ for every $s\in J$ with $s\ge s_0$. If $c<1$, there would be such $s>c$. So $c=1$, and $1\in J$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.path-lifting
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: Find the farthest point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: On an interval $[0,c]$ there is at most one lift that begins at $x$.
+  title: Uniqueness
+- id: s2
+  output: For every $c\in[0,1]$ there is an interval $J$ around $c$, open in $[0,1]$, such that for each $s_0\in
+    J$ and each $y$ with $e(y)=\alpha(s_0)$ there is a continuous $\beta:J\to\mathbb R$ with $e(\beta)=\alpha$ on
+    $J$ and $\beta(s_0)=y$.
+  title: A lift near a point
+- id: s3
+  output: There is a lift on $[0,1]$.
+  title: The farthest point
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Loops/Lifting.lean
+  declaration: Arche.Lessons.Loops.Lifting.supremum
+  scope: A local angle adjusted to the initial value extends a stopped lift across the supremum of reachable times.
+    Constant continuation after the endpoint represents a lift on a closed prefix.

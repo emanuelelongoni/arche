@@ -1,0 +1,23 @@
+id: x.geo.plane-curves.singular-points
+kind: problem
+cluster: geo-plane-curves
+status: draft
+title: How many singular points can a curve have
+gist: Bound the number of singular points of an irreducible curve by its degree.
+body: Let $k$ be algebraically closed, and let $F\in k[x,y,z]$ be an irreducible form of degree $d\ge2$. A zero
+  of $F$ is *singular* if all partial derivatives of $F$ and $F$ itself are $0$ there. Show that $F$ has at most
+  $\frac{(d-1)(d-2)}2$ singular points.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane-curves.bezout
+  capability: read
+  reason: Know how often two curves meet.
+exercises:
+- atom: geo.plane-curves.bezout
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

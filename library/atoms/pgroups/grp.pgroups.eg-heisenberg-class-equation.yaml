@@ -2,19 +2,55 @@ id: grp.pgroups.eg-heisenberg-class-equation
 kind: example
 cluster: pgroups
 status: draft
+title: The class equation of the Heisenberg group of order $p^3$
+gist: For every prime $p$ the Heisenberg group has $p$ central elements and $p^2 - 1$ classes of $p$ elements
+  each.
 body: |-
-  **Example (the Heisenberg group of order $p^3$).** Case 2 of the pair works for every prime $p$. Let $H_p$ be the group of $3 \times 3$ upper triangular matrices over $\mathbb{F}_p$ with $1$ on the diagonal, written $(a, b, c)$ as there, with $(a, b, c)(a', b', c') = (a + a', b + b', c + c' + ab')$. It has $p^3$ elements and the inverse of $(x, y, z)$ is $(-x, -y, -z + xy)$. Multiplying out,
+  *The classes*
+
+  The computation made for $p = 3$ in [[grp.pgroups.pair-dihedral-and-heisenberg]] works for every prime $p$. Let $H_p$ be the group of $3 \times 3$ upper triangular matrices over $\mathbb{F}_p$ with $1$ on the diagonal ([[grp.zoo.heisenberg-p]]). Write $(a, b, c)$ for the matrix with rows $(1, a, c)$, $(0, 1, b)$, $(0, 0, 1)$, so that $(a, b, c)(a', b', c') = (a + a', b + b', c + c' + ab')$. It has $p^3$ elements and the inverse of $(x, y, z)$ is $(-x, -y, -z + xy)$. Multiplying out,
 
   $$(x, y, z)(a, b, c)(x, y, z)^{-1} = (a,\ b,\ c + xb - ay).$$
 
-  If $(a, b) \ne (0, 0)$, then as $(x, y)$ runs over $\mathbb{F}_p^2$ the value $xb - ay$ runs over all of $\mathbb{F}_p$ (one of $a, b$ is invertible), so the class of $(a, b, c)$ is $\lbrace (a, b, t) : t \in \mathbb{F}_p \rbrace$, of size $p$. If $(a, b) = (0, 0)$ the element is central. So $Z(H_p) = \lbrace (0, 0, c) \rbrace$ has order $p$, the class equation is
+  If $(a, b) \ne (0, 0)$, then as $(x, y)$ runs over $\mathbb{F}_p^2$ the value $xb - ay$ runs over all of $\mathbb{F}_p$ (one of $a, b$ is invertible), so the class of $(a, b, c)$ is $\lbrace (a, b, t) : t \in \mathbb{F}_p \rbrace$, of size $p$. If $(a, b) = (0, 0)$ the element is central.
+
+  *The class equation*
+
+  So $Z(H_p) = \lbrace (0, 0, c) \rbrace$ has order $p$, the class equation is
 
   $$p^3 = \underbrace{1 + \dots + 1}_{p} + \underbrace{p + \dots + p}_{p^2 - 1},$$
 
   and $k(H_p) = p + p^2 - 1$. Here $[H_p : Z(H_p)] = p^2$, and the bound of [[grp.pgroups.class-number-congruence]] with $n = 3$, namely $p^2 + p - 1$, is attained.
+parts:
+- id: classes
+  title: The classes
+  reason: One formula for a conjugate gives every class at once.
+- id: equation
+  title: The class equation
+  reason: The $p^3 - p$ non-central elements fall into classes of $p$, and the number of classes meets
+    the general bound.
 source:
   path: lessons/groups/pgroups/01-centre.md
   first: 278
   last: 288
 references:
 - grp.pgroups.class-number-congruence
+- grp.pgroups.pair-dihedral-and-heisenberg
+- grp.zoo.heisenberg-p
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The group is the Heisenberg group, with its multiplication rule in coordinates.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The example ends by writing the class equation of the group.
+relations:
+- relation: generalises
+  target: grp.pgroups.pair-dihedral-and-heisenberg
+  reason: That activity computes the classes for p = 3; the same formula is used here for every prime.
+- relation: illuminates
+  target: grp.pgroups.class-number-congruence
+  reason: The number of classes, p^2 + p - 1, is the bound of that theorem for n = 3.
+- relation: illuminates
+  target: grp.pgroups.centre-nontrivial
+  reason: The centre has exactly p elements, the least the theorem allows.

@@ -1,0 +1,21 @@
+id: ana.finfourier.poisson.comparison
+kind: comparison
+cluster: ana-finite-fourier
+status: draft
+title: Cancel or average
+gist: One proof sums the characters over the subgroup, and the other sums the function over cosets.
+body: |-
+  The proof by inversion [[ana.finfourier.poisson.proof-by-inversion]] is the shortest. It works with sums of characters over $H$, and two finite sums are exchanged.
+
+  The proof on the quotient [[ana.finfourier.poisson.proof-on-the-quotient]] explains the formula. It is the inversion formula of the group $G/H$ at one point. The same idea works for $\mathbb Z$ in $\mathbb R$: summing a function over all integer shifts gives a function on the circle, and its Fourier series at $0$ gives the classical formula of Poisson.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.finfourier.poisson.proof-by-inversion
+- ana.finfourier.poisson.proof-on-the-quotient
+requires:
+- atom: ana.finfourier.poisson
+  capability: read
+  reason: Know the formula for a subgroup.

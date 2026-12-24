@@ -1,0 +1,50 @@
+id: ana.hilbert.integral-operators.proof
+kind: proof
+cluster: ana-hilbert
+status: draft
+title: Approximate the kernel
+gist: Kernels that are finite sums of products give operators of finite rank, and they are dense.
+body: |-
+  *The idea*
+
+  If $k(s,t)=\sum a_i(s)b_i(t)$, every $Tf$ is a combination of the $a_i$.
+
+  *The argument*
+
+  *Step 1.* $T$ is defined and $\|T\|\le\|k\|_2$. By [[ana.measure.fubini]] $\int|k(s,t)|^2dt<\infty$ for almost all $s$. For these $s$ $|(Tf)(s)|^2\le\int|k(s,t)|^2dt\cdot\|f\|^2$. Integrate over $s$.
+
+  *Step 2.* $T$ is compact. By [[ana.measure.continuous-dense]] there is a continuous $k_1$ with $\|k-k_1\|_2\le\varepsilon$. As $k_1$ is uniformly continuous, one can divide the square into small equal squares such that $|k_1-k_2|\le\varepsilon$, where $k_2$ is constant on each small square. The operator of $k_2$ has an image in the space of the functions that are constant on finitely many intervals. By the first step it differs from $T$ by at most $2\varepsilon$ in the norm. Use [[ana.hilbert.compact]].
+
+  *Step 3.* If $k(t,s)=\overline{k(s,t)}$, then $\langle Tf,g\rangle=\iint k(s,t)f(t)\overline{g(s)}\,dt\,ds=\langle f,Tg\rangle$. Exchange the order of integration. This is allowed, since $|k(s,t)f(t)g(s)|$ is integrable on the square. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.hilbert.integral-operators
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over the square in two steps.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Approximate the kernel by continuous ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $T$ is defined and $\|T\|\le\|k\|_2$.
+  title: Bounded
+- id: s2
+  output: $T$ is compact.
+  title: Compact
+  after:
+  - s1
+- id: s3
+  output: If $k(t,s)=\overline{k(s,t)}$, then $\langle Tf,g\rangle=\iint k(s,t)f(t)\overline{g(s)}\,dt\,ds=\langle
+    f,Tg\rangle$.
+  title: Self-adjoint
+  after:
+  - s1

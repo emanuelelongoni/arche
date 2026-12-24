@@ -1,0 +1,16 @@
+id: logic.complexity.immerman
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Counting what can be reached
+gist: Whatever a guessing machine can accept, another one can reject by guessing with the same amount of space.
+body: Let $s$ be as in [[logic.complexity.savitch]]. If a nondeterministic machine accepts $L$ in space $s$, then
+  some nondeterministic machine accepts the complement of $L$ in space $C'\,s(n)$ for some constant $C'$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.savitch
+  capability: read
+  reason: Know configurations and ways between them.

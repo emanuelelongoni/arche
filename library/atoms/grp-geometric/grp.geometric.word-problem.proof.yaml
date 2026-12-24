@@ -1,0 +1,53 @@
+id: grp.geometric.word-problem.proof
+kind: proof
+cluster: grp-geometric
+status: draft
+title: Two searches at the same time
+gist: One search looks for a proof that the word is trivial, and the other for a finite group in which it is not.
+body: |-
+  *The idea*
+
+  If a word is trivial, one will find out by trying all consequences of the relations. If it is not, one will find a finite group that shows it.
+
+  *The argument*
+
+  *Step 1.* The words that are $e$ in $G$ can be listed. Such a word becomes equal in the free group to a product of conjugates of relations and their inverses. All these products can be listed, and equality in the free group can be decided by cancelling.
+
+  *Step 2.* The words that are not $e$ in $G$ can be listed. For $m=1,2,\ldots$ go through all $k$-tuples $(\sigma_1,\ldots,\sigma_k)$ of permutations of $m$ points. If they satisfy the finitely many relations, they define a homomorphism from $G$ to $S_m$. List all words of length at most $m$ whose image is not the identity. Every word on this list is not $e$ in $G$. Conversely let $w\ne e$ in $G$. There is a homomorphism from $G$ to a finite group with $w\not\mapsto e$. A finite group is a group of permutations of its elements. By adding points that do not move one can make $m$ as large as the length of $w$.
+
+  *Step 3.* There is such a program. The words can be numbered. By part (c) of [[logic.diagonal.listable]] a set is decidable if it and its complement can be listed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.geometric.word-problem
+requires:
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: Decide a set that can be listed together with its complement.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The words that are $e$ in $G$ can be listed.
+  title: Trivial words can be listed
+- id: s2
+  output: The words that are not $e$ in $G$ can be listed.
+  title: The other words can be listed
+- id: s3
+  output: There is such a program.
+  title: The decision
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: There are finitely many relations.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $G$ is residually finite.
+  used_in:
+  - s2

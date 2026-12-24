@@ -3,11 +3,35 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "the kernel of the action of $G$ on $G/H$ is $H$."**
+  *The false claim*
 
-  *Why it is tempting.* $H$ is the stabiliser of the coset $H$, and when $H$ is normal the statement is true: $G/H$ is then a group, and only the elements of $H$ fix every one of its elements.
+  For every subgroup $H$ of a group $G$, the kernel of the action of $G$ on $G/H$ is $H$.
+
+  *Why it is tempting*
+
+  $H$ is the stabiliser of the coset $H$, and when $H$ is normal the statement is true: $G/H$ is then a group, and only the elements of $H$ fix every one of its elements.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 511
   last: 519
 references: []
+title: The kernel of the coset action is the subgroup
+gist: A subgroup is the stabiliser of one coset, which tempts one to take it for the set of elements that
+  fix every coset.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The claim is true at one coset and for one kind of subgroup, and it is false in between.
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The claim is about the action of G on the left cosets of H.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The kernel of an action is the set of elements that fix every point, here every coset.
+relations:
+- relation: contrasts-with
+  target: grp.actions.kernel-of-left-coset-action
+  reason: The kernel is the core of H, which is H only when H is normal.

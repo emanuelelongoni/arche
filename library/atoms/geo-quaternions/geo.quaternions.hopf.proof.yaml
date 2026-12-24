@@ -1,0 +1,42 @@
+id: geo.quaternions.hopf.proof
+kind: proof
+cluster: geo-quaternions
+status: draft
+title: Rotations that fix one vector
+gist: Two quaternions have the same image if they differ by a rotation about the first axis.
+body: |-
+  *The idea*
+
+  The point $h(q)$ is the image of $i$ under the rotation $\rho_q$.
+
+  *The argument*
+
+  *Step 1.* The map $h$ is surjective. For each $u\in S^2$ there is a rotation that sends $i$ to $u$. It is some $\rho_q$ by [[geo.quaternions.rotation]].
+
+  *Step 2.* We have $h(p)=h(q)$ exactly if $p=q(\cos t+\sin t\,i)$ for some $t$. Let $r=q^{-1}p$. The condition means $ri\bar r=i$, so $ri=ir$. For $r=t_0+u$ with a pure $u$ this says $u\times i=0$. So $u$ is a multiple of $i$. As $|r|=1$, $r=\cos t+\sin t\,i$. These points are $\cos t\,q+\sin t\,qi$, and $q$ and $qi$ are linearly independent. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: geo.quaternions.hopf
+requires:
+- atom: geo.quaternions.rotation
+  capability: apply
+  reason: Move the vector i to any point of the sphere.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $h$ is surjective.
+  title: Surjective
+- id: s2
+  output: We have $h(p)=h(q)$ exactly if $p=q(\cos t+\sin t\,i)$ for some $t$.
+  title: The circles
+lean:
+  path: lean/Arche/Lessons/Quaternions/Hopf.lean
+  declaration: Arche.Lessons.Quaternions.Hopf.hopf
+  scope: An explicit conjugating rotation moves i to any pure unit, treating its antipode separately. Commutation
+    with i gives the circle parametrization and the intersection with the plane spanned by q and qi, including independence.

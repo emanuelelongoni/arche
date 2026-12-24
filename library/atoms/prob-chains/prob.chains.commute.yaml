@@ -1,0 +1,21 @@
+id: prob.chains.commute
+kind: statement
+cluster: prob-chains
+status: draft
+title: To b and back again
+gist: The time that a random walker needs for the way from one vertex to another and back is given by the electrical
+  resistance.
+body: |-
+  Let $G$ be a connected finite graph with $e$ edges, and let $a\ne b$ be vertices. In each step a walker goes from a vertex to one of its neighbours, each with the same probability. Let $T_x$ be the first $t\ge0$ at which the walker is at $x$. Then
+  $$E_a(T_b)+E_b(T_a)=2e\,R_{ab}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.resistance
+  capability: read
+  reason: Know the resistance between two vertices.
+- atom: lin.positive.graph-walk
+  capability: read
+  reason: Know the random walk on a graph.

@@ -1,0 +1,17 @@
+id: ring.comm.artin-rees
+kind: statement
+cluster: ring-commutative
+status: draft
+title: The lemma of Artin and Rees
+gist: The powers of an ideal cut a submodule in a regular way from some point on.
+body: |-
+  Let $R$ be a commutative Noetherian ring, $I$ an ideal, $M$ a finitely generated $R$-module and $N$ a submodule. There is $c\ge0$ such that for all $n\ge c$
+  $$I^nM\cap N=I^{n-c}(I^cM\cap N).$$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.noetherian-modules
+  capability: read
+  reason: Know finitely generated modules over Noetherian rings.

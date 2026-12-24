@@ -1,0 +1,22 @@
+id: nt.padic.hensel
+kind: statement
+cluster: nt-padic
+status: draft
+title: Hensel's lemma
+gist: Near a good approximate root there is exactly one true root.
+body: |-
+  Let $f\in\mathbb Z_p[X]$ and $a\in\mathbb Z_p$ with
+  $$|f(a)|_p<|f'(a)|_p^2.$$
+  There is exactly one $b\in\mathbb Z_p$ with $f(b)=0$ and $|b-a|_p<|f'(a)|_p$. It satisfies $|b-a|_p=\left|\dfrac{f(a)}{f'(a)}\right|_p$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.numbers
+  capability: read
+  reason: Know the p-adic integers.
+relations:
+- relation: generalises
+  target: nt.padic.simple-root
+  reason: There the derivative is a unit.

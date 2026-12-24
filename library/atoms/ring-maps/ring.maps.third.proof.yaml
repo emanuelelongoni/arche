@@ -1,0 +1,63 @@
+id: ring.maps.third.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Collapse two reductions into one
+gist: The natural map from the smaller quotient modulus to the larger is onto and kills exactly the classes
+  to be removed.
+body: |-
+  *The idea*
+
+  Both stages use the same representative $r$. For an arbitrary $r\in R$, reducing $r+I$ modulo $J$ gives $r+J$. As $r$ varies, these are all the classes in $R/J$. The only question is which elements of $R/I$ become zero when we do this.
+
+  *The argument*
+
+  *Step 1.* The map $p\colon R/I\to R/J$ sending $r+I$ to $r+J$ is onto with kernel $J/I$. By [[ring.maps.quotient-ideal]], this is a ring homomorphism and its kernel is the two-sided ideal $J/I$. For any class $r+J$, the class $r+I$ is a preimage, so the entire target occurs.
+
+  *Step 2.* The double quotient is isomorphic to $R/J$. Since $p$ is onto, [[ring.forced.image]] identifies the quotient of its source by its kernel with its target. Inserting the source and kernel gives
+  $$(R/I)/(J/I)\cong R/J,\qquad (r+I)+(J/I)\longmapsto p(r+I)=r+J.$$
+  Thus reducing first modulo $I$ and then modulo $J/I$ gives the same ring as reducing directly modulo $J$. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.quotient-ideal
+  capability: apply
+  reason: Identify the reduction homomorphism and its kernel before testing surjectivity.
+- atom: ring.forced.image
+  capability: apply
+  reason: Identify the quotient by the kernel with the full target of reduction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: reduce
+  title: Keep the same representative
+  output: The map $p\colon R/I\to R/J$ sending $r+I$ to $r+J$ is onto with kernel $J/I$.
+- id: factor
+  title: Pass through the computed kernel
+  output: The double quotient is isomorphic to $R/J$.
+  after:
+  - reduce
+hypotheses:
+- hypothesis: I and J are two-sided ideals of a ring with identity.
+  used_in:
+  - reduce
+  - factor
+- hypothesis: I is contained in J.
+  used_in:
+  - reduce
+lean:
+  path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
+  declaration: Arche.Rings.IsomorphismFamily.third
+  scope: idealClasses gives the kernel ideal. third lifts each target representative, then applies RingHom.quotientKerEquivOfSurjective
+    and computes its action on classes.
+proves: ring.maps.third
+techniques:
+- atom: tech.factor-through-the-quotient
+  span:
+  - factor
+  citation: Pass from the reduction map to its induced bijection.

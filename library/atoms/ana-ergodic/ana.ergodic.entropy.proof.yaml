@@ -1,0 +1,72 @@
+id: ana.ergodic.entropy.proof
+kind: proof
+cluster: ana-ergodic
+status: draft
+title: A coarse instrument that sees everything in the end
+gist: Any other observation can almost be predicted from a long series of the given one, and this costs no entropy
+  per step.
+body: |-
+  *The idea*
+
+  If $\eta$ is nearly determined by $\xi$, then a series of $\eta$ contains hardly more information per step than one of $\xi$.
+
+  *The argument*
+
+  Let $\xi_0^n=(\xi,\xi\circ T,\ldots,\xi\circ T^{n-1})$.
+
+  *Step 1.* Part (a) holds. As $T$ preserves $\mu$, $H(\xi_0^n\circ T^m)=H(\xi_0^n)$. So $a_n=H(\xi_0^n)$ satisfies $a_{m+n}\le a_m+a_n$. Use [[ana.series.fekete]].
+
+  *Step 2.* For two observations $h(T,\eta)\le h(T,\xi)+H(\eta\mid\xi)$, and $h(T,\xi_0^m)=h(T,\xi)$ for $m\ge1$. We have
+  $$H(\eta_0^n)\le H(\xi_0^n)+H(\eta_0^n\mid\xi_0^n)\le H(\xi_0^n)+\sum_{i<n}H(\eta\circ T^i\mid\xi\circ T^i)=H(\xi_0^n)+nH(\eta\mid\xi).$$
+  Divide by $n$. And $n$ observations of $\xi_0^m$ are the same as $n+m-1$ observations of $\xi$.
+
+  *Step 3.* Part (b) holds. By the second step it is enough to show $H(\eta\mid\xi_0^m)\to0$ for $m\to\infty$, for each observation $\eta$. Let $L_m\subseteq L^2(\mu)$ be the space of the functions of $\xi_0^m$. The spaces increase, and by the assumption their union is dense. Let $s$ be a value of $\eta$, and let $g_m$ be the projection of the indicator function of $\{\eta=s\}$ to $L_m$. Then $g_m$ tends to this function in $L^2(\mu)$. The value of $g_m$ is the conditional probability of $\eta=s$ for the given $\xi_0^m$. So
+  $$H(\eta\mid\xi_0^m)=\sum_s\int\varphi(g_m)\,d\mu,\qquad\varphi(t)=t\log_2\frac1t,\ \varphi(0)=0.$$
+  The function $\varphi$ is continuous and bounded on $[0,1]$, and it is $0$ at $0$ and $1$. So the integrals tend to $0$.
+
+  *Step 4.* Parts (c) and (d) hold. Let $\xi$ be the first member of a sequence. The observations $\xi\circ\sigma^i$ are independent with the distribution $p$, so $H(\xi_0^n)=nH(p)$. The sets that are described by finitely many members generate all measurable sets. Use (b). For (d) the observations on both spaces correspond to each other. The two shifts have the entropies $1$ and $\log_23$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.ergodic.entropy
+requires:
+- atom: prob.finite.entropy
+  capability: apply
+  reason: Use the rules for conditional entropy.
+- atom: ana.series.fekete
+  capability: apply
+  reason: Show that the entropy per step has a limit.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Approximate by functions of finitely many observations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The limit
+- id: s2
+  output: For two observations $h(T,\eta)\le h(T,\xi)+H(\eta\mid\xi)$, and $h(T,\xi_0^m)=h(T,\xi)$ for $m\ge1$.
+  title: Comparing two observations
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Generating observations
+  after:
+  - s2
+- id: s4
+  output: Parts (c) and (d) hold.
+  title: Shifts
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Ergodic/Entropy.lean
+  declaration: Arche.Lessons.Ergodic.Entropy.entropyTheorem
+  scope: All four parts use subadditivity, the block comparison, finite-window approximation, independent coordinates
+    and transport of observations. The L² projection is computed cell by cell via its squared error, and conjugacies
+    are represented by measurable maps inverse almost everywhere.

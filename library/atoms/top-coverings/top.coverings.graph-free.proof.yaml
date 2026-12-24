@@ -1,0 +1,72 @@
+id: top.coverings.graph-free.proof
+kind: proof
+cluster: top-coverings
+status: draft
+title: Unfold the graph into a tree
+gist: Take one copy of the spanning tree for each element of a free group and connect the copies, and the result
+  is a tree on which the group acts.
+body: |-
+  *The idea*
+
+  Whoever walks through the graph writes down a letter for each edge outside $T$. The unfolded graph remembers the word.
+
+  *The argument*
+
+  Let $F$ be the free group on $S$.
+
+  *Step 1.* Let $\widetilde\Gamma$ be the graph with the vertices $(a,g)$, for $a\in V$ and $g\in F$, and the following edges: for each edge $t$ of $T$ from $a$ to $b$ and each $g$ an edge from $(a,g)$ to $(b,g)$, and for each $s\in S$ from $a$ to $b$ and each $g$ an edge from $(a,g)$ to $(b,gs)$. The group $F$ acts by $h(a,g)=(a,hg)$, every point has a neighbourhood that is disjoint from its other images, and $\widetilde\Gamma/F=\Gamma$. No element $h\ne1$ fixes a vertex or an edge. Take for a vertex all points on its edges at a distance smaller than $\frac13$, and for an inner point of an edge a small interval. The orbits of vertices and edges are the vertices and edges of $\Gamma$.
+
+  *Step 2.* $\widetilde\Gamma$ is a tree. It is connected: inside $T\times\{g\}$ any two vertices are joined, and from this copy one gets to the copies of $gs$ and $gs^{-1}$, so to all copies. Suppose that there are two different reduced edge paths between two vertices. If one cancels a common end and joins them, one gets a reduced edge path with at least one edge from a vertex to itself. If it stays in one copy of $T$, this contradicts the assumption that $T$ is a tree. Otherwise it passes edges that belong to $s_1^{\pm1},\ldots,s_k^{\pm1}$ with $k\ge1$, and the word $s_1^{\pm1}\cdots s_k^{\pm1}$ is $1$ in $F$. So two neighbouring letters are inverse to each other. Between the two edges the path stays in one copy of $T$ and returns to the same vertex. As it is reduced, it has no edges there. So it passes an edge and immediately the same edge back, a contradiction.
+
+  *Step 3.* The classes $[\gamma_s]$ form a free basis of $\pi_1(\Gamma,v)$. By [[top.coverings.tree]] $\widetilde\Gamma$ is simply connected. By [[top.coverings.free-quotient]] $\pi_1(\Gamma,v)$ is isomorphic to $F$, where a loop corresponds to the $g$ such that its lift from $(v,1)$ ends at $(v,g)$. The lift of $\gamma_s$ goes through the copy of $T$ for $1$, along the edge for $s$, and through the copy for $s$. It ends at $(v,s)$.
+
+  *Step 4.* The rank is $|E|-|V|+1$. A finite tree with $|V|$ vertices has $|V|-1$ edges. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.coverings.graph-free
+requires:
+- atom: top.coverings.tree
+  capability: apply
+  reason: Know that the unfolded graph is simply connected.
+- atom: top.coverings.free-quotient
+  capability: apply
+  reason: Read off the fundamental group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'Let $\widetilde\Gamma$ be the graph with the vertices $(a,g)$, for $a\in V$ and $g\in F$, and the following
+    edges: for each edge $t$ of $T$ from $a$ to $b$ and each $g$ an edge from $(a,g)$ to $(b,g)$, and for each $s\in
+    S$ from $a$ to $b$ and each $g$ an edge from $(a,g)$ to $(b,gs)$.'
+  title: The unfolded graph
+- id: s2
+  output: $\widetilde\Gamma$ is a tree.
+  title: It is a tree
+  after:
+  - s1
+- id: s3
+  output: The classes $[\gamma_s]$ form a free basis of $\pi_1(\Gamma,v)$.
+  title: The fundamental group
+  after:
+  - s2
+- id: s4
+  output: The rank is $|E|-|V|+1$.
+  title: The rank
+  after:
+  - s3
+hypotheses:
+- hypothesis: The graph is connected.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Coverings/GraphFree.lean
+  declaration: Arche.Lessons.Coverings.GraphFree.generator
+  scope: Partial proof of equivariance, connectivity between copies, cancellation for crossing words with reduced
+    intervening tree paths, the three-leg generator lift in a simply connected quotient covering, and rank arithmetic
+    given the tree count. Missing are the topological realization of the unfolded covering, the passage from actual
+    reduced walks to the encoded gaps and the tree count.

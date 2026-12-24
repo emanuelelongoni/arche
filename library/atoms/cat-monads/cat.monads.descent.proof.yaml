@@ -1,0 +1,52 @@
+id: cat.monads.descent.proof
+kind: proof
+cluster: cat-monads
+status: draft
+title: Turn all arrows around
+gist: Descent structures are coalgebras, and the flatness of the ring gives the two conditions of Beck's theorem
+  in the opposite category.
+body: |-
+  *The idea*
+
+  The functor $F(M)=M\otimes_RB$ is left adjoint to the functor $G$ that regards a $B$-module as an $R$-module. In the opposite categories $F$ becomes a right adjoint.
+
+  *The argument*
+
+  *Step 1.* A descent structure is a coalgebra for the comonad $FG$ on the $B$-modules. This comonad sends $N$ to $N\otimes_RB$. Its counit is the multiplication, and its comultiplication $FG\to FGFG$ is $F$ applied to the unit $n\mapsto n\otimes1$, so it is $\iota$. The two equations are the laws of an algebra with reversed arrows, and $M\otimes_RB$ gets the structure of the comparison functor.
+
+  *Step 2.* $F$ satisfies the conditions (1) and (2) of [[cat.monads.beck]] with reversed arrows. As $B$ is flat, $F$ preserves kernels, and so equalisers. All equalisers exist for modules. This is (2). Let $k:M\to M'$ be such that $F(k)$ is an isomorphism. The kernel and the cokernel of $k$ become $0$ under $F$, because $F$ preserves kernels and cokernels. So they are $0$, and $k$ is an isomorphism. This is (1).
+
+  *Step 3.* The inverse functor is as described. In the proof of [[cat.monads.beck]] the inverse of the comparison is a coequaliser of two arrows between free objects. With reversed arrows it is the equaliser of the two maps $\rho$ and $n\mapsto n\otimes1$ from $N$ to $N\otimes_RB$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: cat.monads.descent
+requires:
+- atom: cat.monads.beck
+  capability: apply
+  reason: Use the theorem with all arrows reversed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A descent structure is a coalgebra for the comonad $FG$ on the $B$-modules.
+  title: Coalgebras
+- id: s2
+  output: $F$ satisfies the conditions (1) and (2) of [[cat.monads.beck]] with reversed arrows.
+  title: The two conditions
+- id: s3
+  output: The inverse functor is as described.
+  title: The inverse functor
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Monads/Descent.lean
+  declaration: Arche.Lessons.Monads.Descent.descent
+  scope: Uses flatness and zero detection on kernels and cokernels, then dual Beck for the comparison equivalence
+    and equalizer inverse. The accompanying formulas and elements lemmas identify the tensor maps and fixed elements
+    with the scalar factor written first.

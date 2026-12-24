@@ -2,16 +2,30 @@ id: grp.order.transversal-section-correspondence
 kind: statement
 cluster: order
 status: draft
-body: Let $\pi:X\to X/{\sim}$ be the projection of an equivalence relation. A set $T\subseteq X$ meets
-  each class exactly once if and only if it is the image of a section $s$ of $\pi$. In that case $s$ is
-  uniquely determined by $T$, and $\pi|_T$ is a bijection onto $X/{\sim}$ with inverse $s$ considered
-  as a map into $T$.
+title: Transversals are the images of sections
+gist: A set of representatives and a right inverse of the projection are two records of one choice, and each is recovered from the other.
+body: |-
+  Let $\sim$ be an equivalence relation on a set $X$ and let $\pi:X\to X/{\sim}$ be its projection. For a subset $T\subseteq X$ the following are equivalent:
+
+  - (i) $T$ meets every class of $\sim$ in exactly one element, that is, $T$ is a transversal of $\sim$ ([[grp.order.transversal]]);
+  - (ii) $T = s(X/{\sim})$ for some section $s$ of $\pi$, that is, a map $s : X/{\sim} \to X$ with $\pi \circ s = \mathrm{id}$.
+
+  In that case $s$ is uniquely determined by $T$, and $\pi|_T$ is a bijection onto $X/{\sim}$ with inverse $s$ considered as a map into $T$.
 source:
   path: lessons/groups/order/03-well-defined-map.md
   first: 151
   last: 158
-references: []
+references:
+- grp.order.transversal
 relations:
 - relation: uses
   target: grp.order.transversal
-  reason: This proves the equivalence between the transversal and section formulations in the definition.
+  reason: The definition is condition (i); this statement proves that it is equivalent to condition (ii), being
+    the image of a right inverse of the projection.
+requires:
+- atom: grp.order.transversal
+  capability: state
+  reason: Condition (i) is the definition of a transversal, and the statement gives it a second form.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: Both conditions are about the classes of the relation and the projection that sends an element to its class.

@@ -1,0 +1,16 @@
+id: ring.crt.bezout-powers
+kind: statement
+cluster: ring-crt
+status: draft
+title: Bézout identities for powers
+gist: Coprime elements remain coprime after taking independent positive powers.
+body: |-
+  In a commutative ring $R$ with identity let $xa+yb=1$ for some $a,b,x,y\in R$. For all integers $m,n\ge1$ there are $u,v\in R$ such that $ua^m+vb^n=1$.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.bezout
+  capability: read
+  reason: Interpret both equations as coprimeness tests.

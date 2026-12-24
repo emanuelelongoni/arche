@@ -1,0 +1,28 @@
+id: ring.factors.proper-divisors
+kind: statement
+cluster: ring-factors
+status: draft
+title: Descending sequences for divisibility
+gist: In a principal ideal domain a sequence of successive divisors eventually consists of associates.
+body: Let $R$ be a principal ideal domain [[ring.ideals.pid]]. If $a_{i+1}\mid a_i$ for a sequence in $R$ and
+  all $i\ge0$, then some $a_N$ is associate [[ring.factors.associates]] to every $a_m$ with $m\ge N$. In particular
+  no such sequence has each $a_{i+1}$ a proper divisor [[ring.divisibility.proper]] of $a_i$. In a domain mutual
+  divisibility gives a unit multiplier [[ring.factors.domain-strong]], so a proper step here means $a_i\nmid
+  a_{i+1}$.
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Distinguish a proper divisor from an associate.
+- atom: ring.ideals.pid
+  capability: read
+  reason: Assume principality for the ambient domain.
+- atom: ring.divisibility.proper
+  capability: read
+  reason: Use the definition excluding unit multiples.
+- atom: ring.factors.domain-strong
+  capability: apply
+  reason: Recognise why mutual divisibility suffices to exclude a proper divisor in a domain.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []

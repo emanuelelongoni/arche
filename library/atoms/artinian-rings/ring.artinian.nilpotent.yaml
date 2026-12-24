@@ -1,0 +1,23 @@
+id: ring.artinian.nilpotent
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Nilpotence of the Artinian radical
+gist: A single positive power of the Jacobson radical of a commutative Artinian ring is zero.
+body: In a commutative Artinian ring $R$ [[ring.chains.conditions]] let $J=J(R)$ be the common Jacobson radical
+  and nilradical [[ring.artinian.radicals]]. Then $J$ is a nilpotent ideal [[ring.crt.nilpotent]]. Explicitly,
+  $J^s=(0)$ for some integer $s\ge1$.
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Impose the chain condition twice, on powers and on a family of ideals.
+- atom: ring.artinian.radicals
+  capability: read
+  reason: Identify the radical whose elements are nilpotent.
+- atom: ring.crt.nilpotent
+  capability: read
+  reason: Require one positive power of the entire ideal to vanish.

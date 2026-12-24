@@ -2,12 +2,32 @@ id: grp.sylow.false-stabilised-subset-is-a-subgroup
 kind: refuted-claim
 cluster: sylow
 status: draft
+title: A subset need not equal its stabiliser
+gist: A subset of size $p^n$ whose stabiliser has order $p^n$ is a coset of that stabiliser and not always the stabiliser itself.
 body: |-
-  **False: "if a subset $S$ of size $p^n$, with $n \ge 1$, has a stabiliser $H$ of order $p^n$ under left translation, then $S = H$."**
+  *The false claim*
 
-  *Why it is tempting.* Wielandt's proof finds a subgroup of order $p^n$ as the stabiliser of such a set, and a set of the right size which the subgroup maps to itself looks as though it should be that subgroup.
+  If a subset $S$ of size $p^n$, with $n \ge 1$, has a stabiliser $H$ of order $p^n$ under left translation, then $S = H$.
+
+  *Why it is tempting*
+
+  Wielandt's proof ([[grp.sylow.existence.proof-wielandt-subsets]]) finds a subgroup of order $p^n$ as the stabiliser of such a set, and a set of the right size which the subgroup maps to itself looks as though it should be that subgroup.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The subset and its stabiliser have the same number of elements, and the proof that produces the stabiliser never looks inside the subset.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 397
   last: 405
-references: []
+references:
+- grp.sylow.existence.proof-wielandt-subsets
+relations:
+- relation: contrasts-with
+  target: grp.sylow.stabiliser-of-a-subset
+  reason: Its third part says what is true, that such a subset is a right coset $Hs$ of its stabiliser, and a coset is the subgroup only when it contains $e$.
+- relation: contrasts-with
+  target: grp.sylow.existence.proof-wielandt-subsets
+  reason: The proof ends with the stabiliser of a subset of size $p^n$ and does not claim that the subset is that stabiliser.

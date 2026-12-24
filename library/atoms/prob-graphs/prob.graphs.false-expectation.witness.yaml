@@ -1,0 +1,31 @@
+id: prob.graphs.false-expectation.witness
+kind: witness
+cluster: prob-graphs
+status: draft
+title: A complete part with a tail
+gist: Once the rare dense part appears, it brings very many copies with it, and these raise the expected number.
+body: |-
+  Let $H$ consist of four vertices that are all joined and a fifth vertex that is joined to one of them. It has $5$ vertices and $7$ edges. Let $p=n^{-0.7}$.
+
+  The expected number of the copies of $H$ is between constant multiples of $n^5p^7=n^{0.1}\to\infty$.
+
+  The expected number of sets of four vertices that are all joined is at most $n^4p^6=n^{-0.2}\to0$. So with high probability there is no such set, and then there is no copy of $H$.
+
+  *What is true*
+
+  If such a set appears, each of its vertices has about $n^{0.3}$ neighbours, so there are many copies of $H$ at once. The expectation is large only because of these rare cases. If $E(X_J)\to\infty$ for each part $J$ of $H$ with at least one edge, the conclusion is correct.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: prob.graphs.false-expectation
+requires:
+- atom: prob.graphs.false-expectation
+  capability: read
+  reason: Test the claim on a graph with a dense part.
+- atom: prob.graphs.subgraphs
+  capability: read
+  reason: Compare the condition on the densest part.
+parts:
+- id: what-is-true
+  title: What is true

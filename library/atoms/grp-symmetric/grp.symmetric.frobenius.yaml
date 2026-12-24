@@ -1,0 +1,20 @@
+id: grp.symmetric.frobenius
+kind: statement
+cluster: grp-symmetric
+status: draft
+title: Frobenius's character formula
+gist: The values of the irreducible characters are the coefficients of a product of power sums and differences.
+body: |-
+  Let $\lambda=(\lambda_1\ge\cdots\ge\lambda_m\ge0)$ be a partition of $n$ into at most $m$ parts, and let $\pi\in S_n$ have cycles of the lengths $\varrho_1,\ldots,\varrho_l$. Let $p_r=x_1^r+\cdots+x_m^r$ and $\Delta=\prod_{i<j}(x_i-x_j)$. The value $\chi^\lambda(\pi)$ of the character of $S^\lambda$ is the coefficient of
+  $$x_1^{\lambda_1+m-1}x_2^{\lambda_2+m-2}\cdots x_m^{\lambda_m}\qquad\text{in}\qquad\Delta\cdot p_{\varrho_1}p_{\varrho_2}\cdots p_{\varrho_l}.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.symmetric.classification
+  capability: read
+  reason: Know the irreducible representations.
+- atom: grp.extensions.character-orthogonality
+  capability: read
+  reason: Know characters and their scalar product.

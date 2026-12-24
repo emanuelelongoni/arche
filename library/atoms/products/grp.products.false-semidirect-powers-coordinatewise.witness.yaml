@@ -2,10 +2,22 @@ id: grp.products.false-semidirect-powers-coordinatewise.witness
 kind: witness
 cluster: products
 status: draft
+title: An element of order $2$ with coordinates of orders $3$ and $2$
+gist: In the semidirect product of order $6$ a pair whose coordinates have coprime orders squares to the identity.
 body: |-
+  *The example*
+
   In $C_3 \rtimes_{-1} C_2$ the element $(1, 1)$ has coordinates of orders $3$ and $2$, but $(1, 1)(1, 1) = (1 - 1,\ 0) = (0, 0)$, so its order is $2$, not $6$.
 
-  *Where the argument fails.* $(n, h) = (n, e)(e, h)$. The least-common-multiple argument for direct products uses commuting coordinate factors with trivial intersection. Here $(e, h)$ and $(n, e)$ commute exactly when $\varphi_h(n) = n$. The correct power is given by [[grp.products.semidirect-inverse-and-powers]].
+  *Where the argument fails*
+
+  $(n, h) = (n, e)(e, h)$. The least-common-multiple argument for direct products uses commuting coordinate factors with trivial intersection. Here $(e, h)$ and $(n, e)$ commute exactly when $\varphi_h(n) = n$. The correct power is given by [[grp.products.semidirect-inverse-and-powers]].
+parts:
+- id: example
+  title: The example
+- id: failure
+  title: Where the argument fails
+  reason: The two coordinate factors of the pair do not commute, since the generator of $C_2$ inverts $1 \in \mathbb{Z}/3$.
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 527
@@ -13,3 +25,10 @@ source:
 refutes: grp.products.false-semidirect-powers-coordinatewise
 references:
 - grp.products.semidirect-inverse-and-powers
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The square is computed with the rule $(x, j)(y, k) = (x + (-1)^j y,\ j + k)$ of its part on cyclic factors.
+- atom: grp.products.semidirect-inverse-and-powers
+  capability: read
+  reason: The second part points to its formula as the correct replacement for coordinatewise powers.

@@ -2,8 +2,12 @@ id: ring.split.central
 kind: definition
 cluster: ring-splitting
 status: draft
-body: An element e of R is central if er = re for every r in R. A two-sided identity within an
-  ideal I is an element e of I with xe = ex = x for every x in I.
+body: |-
+  Let $R$ be a ring with identity.
+
+  (a) An element $e$ of $R$ is *central* if $er = re$ for every $r$ in $R$.
+
+  (b) A *two-sided identity within an ideal* $I$ [[ring.split.ideals]] is an element $e$ of $I$ with $xe = ex = x$ for every $x$ in $I$.
 source:
   path: library/sources/R.x2.25.json
   part: central
@@ -16,3 +20,6 @@ requires:
 - atom: ring.split.ideals
   capability: read
   reason: The identity test only ranges over I.
+title: Central elements and the identity of an ideal
+gist: Centrality is tested against the whole ring, and an internal identity only against the members of
+  its ideal.

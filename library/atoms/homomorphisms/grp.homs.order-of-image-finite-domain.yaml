@@ -1,6 +1,7 @@
 id: grp.homs.order-of-image-finite-domain
 kind: statement
-body: If G is finite and f is a group homomorphism from G to H, then |G| = |im f| |ker f|.
+body: Let $G$ be a finite group and $f \colon G \to H$ a homomorphism. Then $|G| = |\operatorname{im}
+  f| \cdot |\ker f|$.
 cluster: homomorphisms
 status: draft
 source:
@@ -8,3 +9,10 @@ source:
   first: 200
   last: 207
 references: []
+title: The order of the image of a finite group
+gist: A homomorphism cuts a finite domain into as many fibres as it has values, each of the size of the
+  kernel.
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The formula multiplies the sizes of the image and of the kernel defined there.

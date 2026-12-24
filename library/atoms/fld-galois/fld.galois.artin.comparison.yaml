@@ -1,0 +1,21 @@
+id: fld.galois.artin.comparison
+kind: comparison
+cluster: fld-galois
+status: draft
+title: Linear systems or orbits
+gist: One proof treats automorphisms as vectors, and the other follows a single element.
+body: |-
+  The proof by equations [[fld.galois.artin.proof-by-equations]] is Artin's. It uses no polynomials at all, and it does not have to speak about separable elements. So it is a good beginning of the theory.
+
+  The proof by orbits [[fld.galois.artin.proof-by-orbits]] shows in its first step why such extensions have good properties: every minimal polynomial has all of its roots in $L$, and they are different. This is used again and again. It needs the theorem on primitive elements, and one must prove that theorem without Galois theory.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- fld.galois.artin.proof-by-equations
+- fld.galois.artin.proof-by-orbits
+requires:
+- atom: fld.galois.artin
+  capability: read
+  reason: Know the degree over a fixed field.

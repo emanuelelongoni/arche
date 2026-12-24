@@ -1,0 +1,15 @@
+id: ana.series.e-limit
+kind: statement
+cluster: ana-series
+status: draft
+title: The limit of compound interest is the sum of reciprocal factorials
+gist: Two descriptions of the number e agree.
+body: $$\lim_{n\to\infty}\Bigl(1+\frac1n\Bigr)^n=\sum_{k=0}^\infty\frac1{k!}.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.series.compound-interest
+  capability: read
+  reason: Know that the sequence converges.

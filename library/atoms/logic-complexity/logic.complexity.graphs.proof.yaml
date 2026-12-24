@@ -1,0 +1,43 @@
+id: logic.complexity.graphs.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: Draw the formula as a graph
+gist: The clauses and variables are represented by small graphs that force the right choices.
+body: |-
+  *The idea*
+
+  Both problems are in $\mathbf{NP}$, since a set of vertices or a colouring is a certificate. So one has to translate formulas into graphs. Clauses with one or two literals are filled up by repeating a literal. If there is a clause without literals, the formula cannot be made true. Then translate it into one fixed instance with the answer no: a graph with one vertex and the number $2$ for cliques, and four vertices joined to each other for colourings.
+
+  *The argument*
+
+  Let clauses $c_1,\ldots,c_m$ with exactly three literals each be given.
+
+  *Step 1.* Part (a) holds. Let the vertices be the $3m$ pairs (clause, place in the clause). Join two of them if they belong to different clauses and their literals are not $v$ and $\overline v$ for a variable $v$. If all clauses can be made true, choose one true literal in each. These $m$ vertices are joined to each other. Conversely $m$ vertices that are joined to each other belong to the $m$ different clauses, and one can make all their literals true at the same time.
+
+  *Step 2.* Consider the graph with the vertices $a,b,o$ and $p,q$, in which $p,q,o$ are joined to each other, $a$ is joined to $p$ and $b$ to $q$. Let $a,b$ have colours from $\{1,0\}$. If both have the colour $0$, then in every colouring with $0,1,2$ the vertex $o$ has the colour $0$. If at least one has the colour $1$, then $o$ can have the colour $1$. If $a=b=0$, then $p$ and $q$ have the colours $1$ and $2$, so $o=0$. If $a=1$, let $o=1$, $p=0$ and $q=2$. Then $p\ne a$ and $q\ne b$. If $a=0$ and $b=1$, let $o=1$, $p=2$ and $q=0$.
+
+  *Step 3.* Part (b) holds. Take three vertices $B,T,F$, joined to each other. We may call their colours $2,1,0$. For each variable $v$ take two vertices $v,\overline v$, joined to each other and to $B$. So one of them has the colour $1$ and the other one $0$. For each clause $l_1\vee l_2\vee l_3$ take a gadget with $a=l_1$, $b=l_2$ and the end $o$, and a second one with $a=o$, $b=l_3$ and the end $o'$. Join $o$ to $B$, and join $o'$ to $B$ and to $F$. So $o'$ has the colour $1$. If all clauses are true, there is a colouring by the second step: if $l_1$ or $l_2$ is true, give $o$ the colour $1$, otherwise $0$. Conversely, in a colouring $o\in\{0,1\}$. If all three literals of a clause had the colour $0$, then $o=0$ and $o'=0$, a contradiction. So the colours of the variables make all clauses true. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.complexity.graphs
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Cliques
+- id: s2
+  output: Consider the graph with the vertices $a,b,o$ and $p,q$, in which $p,q,o$ are joined to each other, $a$
+    is joined to $p$ and $b$ to $q$.
+  title: The gadget
+- id: s3
+  output: Part (b) holds.
+  title: Colours
+  after:
+  - s2

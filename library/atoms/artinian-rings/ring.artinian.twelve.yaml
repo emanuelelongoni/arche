@@ -1,0 +1,38 @@
+id: ring.artinian.twelve
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Local factors and a unit modulo twelve
+gist: In $\mathbb Z/12$ squaring the maximal ideals yields factors modulo $4$ and $3$, and the unit $5$
+  carries $4$ to $8$.
+body: |-
+  In the commutative ring $R=\mathbb Z/12$ with identity, write $(a)$ for a principal ideal [[ring.factors.associates]]. The maximal ideals [[ring.maximal.definition]] are exactly $(2),(3)$ and
+  $$(2)^2=(4),\qquad (3)^2=(3),\qquad (4)(3)=0.$$
+  The ring is Artinian [[ring.chains.conditions]], and its nilradical [[ring.nilradical]], the ideal of nilpotent elements [[ring.spec.nil]], is $\{0,6\}$ and has square zero. Reduction modulo $2$ and $3$ sends $6$ to $(0,0)$, whereas reduction modulo $4$ and $3$ sends it to $(2,0)$. Both quotients by the squared ideals are Artinian and local [[ring.local]]. Reduction gives
+  $$R\cong\mathbb Z/4\times\mathbb Z/3,\qquad (u,v)\longmapsto 9u+4v\pmod{12}\quad\text{for the inverse},$$
+  using any integer representatives. The mutual divisors $4,8$ map to $(0,1),(0,2)$. Although $2$ is a nonunit, the pair $(1,2)$ lifts to a unit $5$ with $8=5\cdot4$.
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 21
+  last: 21
+references: []
+requires:
+- atom: ring.nilradical
+  capability: read
+  reason: Interpret the radical computed in the residue ring.
+- atom: ring.factors.associates
+  capability: read
+  reason: Read principal ideals and mutual divisibility in the residue ring.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Interpret the list of two maximal ideals modulo twelve.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Interpret the finite ring and quotient chain conclusions.
+- atom: ring.local
+  capability: read
+  reason: Interpret locality for the two quotients modulo twelve.
+- atom: ring.spec.nil
+  capability: read
+  reason: Read the element test for membership in the ideal whose square vanishes.

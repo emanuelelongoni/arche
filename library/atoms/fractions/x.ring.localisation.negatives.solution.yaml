@@ -1,0 +1,51 @@
+id: x.ring.localisation.negatives.solution
+kind: solution
+cluster: fractions
+status: draft
+title: The zero numerator test for negatives
+gist: All names $0/m$ give zero, including the names produced by adding opposite fractions.
+body: |-
+  *The answer*
+
+  The identity is $0/m$ for every $m\in M$ and the negative is $(-a)/m$. The key is that changing the denominator of a zero numerator cannot affect its class.
+
+  *The argument*
+
+  *Step 1.* Adding $0/m$ leaves the class unchanged. The sum with $b/n$ is $mb/(mn)$ by [[ring.localisation.arithmetic]], and $mbn=b(mn)$ gives $b/n$ by [[ring.localisation.relation]].
+
+  *Step 2.* The same denominator can be used for the negative. Adding the two names gives
+  $$\frac am+\frac{-a}m=\frac{am-ma}{m^2}=\frac0{m^2}.$$
+  Since $m^2\in M$, this is zero by the identity calculation. The additive inverse is therefore the class of $(-a,m)$, as in [[ring.localisation.negatives]]. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Form both sums with their product denominators.
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Justify equality after multiplying both entries by $m$.
+- atom: ring.localisation.negatives
+  capability: recognise
+  reason: Recognise the two formulas for additive identities and inverses.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: zero
+  title: Act on a class
+  output: Adding $0/m$ leaves the class unchanged.
+- id: inverse
+  title: Add the proposed inverse
+  output: The same denominator can be used for the negative.
+  after:
+  - zero
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationClasses.lean
+  declaration: Arche.Rings.LocalisationClasses.zeroNeg
+  scope: The action is followed by the inverse test with denominator squared.
+solves: x.ring.localisation.negatives

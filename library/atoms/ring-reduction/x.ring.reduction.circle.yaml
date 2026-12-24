@@ -1,0 +1,26 @@
+id: x.ring.reduction.circle
+kind: problem
+cluster: ring-reduction
+status: draft
+title: The equation of a circle
+gist: Test a polynomial in two rational variables for a nontrivial factorisation.
+body: |-
+  Prove that $X^2+Y^2-1$ is irreducible [[ring.content.criteria]] in the polynomial ring $\mathbb Q[X,Y]=(\mathbb Q[X])[Y]$ [[ring.content.polynomials]].
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret a nontrivial factorisation in the two-variable ring.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the polynomial by powers of the variable Y.
+exercises:
+- atom: ring.reduction.element
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

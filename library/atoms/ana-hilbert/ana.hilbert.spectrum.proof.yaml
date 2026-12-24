@@ -1,0 +1,60 @@
+id: ana.hilbert.spectrum.proof
+kind: proof
+cluster: ana-hilbert
+status: draft
+title: The inverse as a complex function
+gist: The inverse of T − λ depends on λ like a power series, and theorems on complex functions apply.
+body: |-
+  *The idea*
+
+  For $x,y\in H$ the function $\lambda\mapsto\langle(T-\lambda)^{-1}x,y\rangle$ is a differentiable complex function outside the spectrum.
+
+  *The argument*
+
+  Let $R(\lambda)=(T-\lambda)^{-1}$ for $\lambda\notin\sigma(T)$.
+
+  *Step 1.* The spectrum is closed and lies in the disc $|\lambda|\le\|T\|$. By [[ana.contract.perturbation]] the set of the $\lambda$ with an invertible $T-\lambda$ is open, and $R$ is continuous there. For $|\lambda|>\|T\|$ we have $T-\lambda=-\lambda\bigl(1-\frac T\lambda\bigr)$, and $R(\lambda)=-\sum_{n\ge0}\frac{T^n}{\lambda^{n+1}}$. This also holds if only $|\lambda|>\inf_n\|T^n\|^{1/n}$: if $q=\|T^m\|^{1/m}<|\lambda|$, write $n=km+j$ with $0\le j<m$; then $\|T^n\|\le q^{km}\|T\|^j$, and the series converges.
+
+  *Step 2.* The spectrum is not empty. From $R(\lambda)-R(\mu)=(\lambda-\mu)R(\lambda)R(\mu)$ we see that $\varphi(\lambda)=\langle R(\lambda)x,y\rangle$ has a complex derivative outside the spectrum. If the spectrum were empty, $\varphi$ would be differentiable everywhere, and by the first step $\varphi(\lambda)\to0$ for $|\lambda|\to\infty$. By [[ana.complex.liouville]] $\varphi=0$ for all $x,y$. So $R(\lambda)=0$, which is not invertible, as $H\ne0$.
+
+  *Step 3.* The formula for the radius holds. Let $r$ be the largest $|\lambda|$ in the spectrum. By the first step $r\le\inf\|T^n\|^{1/n}$. Let $s>r$. The function $\varphi$ is differentiable for $|\lambda|>r$, and for large $|\lambda|$ it is $-\sum\langle T^nx,y\rangle\lambda^{-n-1}$. With $\lambda=\frac1w$ this is a power series in $w$, and it converges for all $|w|<\frac1r$ (for all $w$, if $r=0$), since the function can be extended to this disc. So the numbers $\langle T^nx,y\rangle s^{-n}$ are bounded for each $x$ and $y$. By the principle of uniform boundedness, [[ana.fourier.uniform-boundedness]], used twice, the numbers $\|T^n\|s^{-n}$ are bounded by some $c$. So $\|T^n\|^{1/n}\le sc^{1/n}$, and the upper limit is at most $s$ for each $s>r$.
+
+  *Step 4.* If $T$ is self-adjoint, $\|T\|^2=\sup\langle Tx,Tx\rangle=\sup\langle T^2x,x\rangle\le\|T^2\|$ over $\|x\|=1$. So $\|T^2\|=\|T\|^2$. As $T^2$ is self-adjoint too, $\|T^{2^k}\|=\|T\|^{2^k}$, and the limit is $\|T\|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.hilbert.spectrum
+requires:
+- atom: ana.contract.perturbation
+  capability: apply
+  reason: Show that the spectrum is closed.
+- atom: ana.complex.liouville
+  capability: apply
+  reason: Exclude an empty spectrum.
+- atom: ana.fourier.uniform-boundedness
+  capability: apply
+  reason: Conclude that bounded values on all functions mean bounded norms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The spectrum is closed and lies in the disc $|\lambda|\le\|T\|$.
+  title: Closed and bounded
+- id: s2
+  output: The spectrum is not empty.
+  title: Not empty
+  after:
+  - s1
+- id: s3
+  output: The formula for the radius holds.
+  title: The radius
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $T$ is self-adjoint, $\|T\|^2=\sup\langle Tx,Tx\rangle=\sup\langle T^2x,x\rangle\le\|T^2\|$ over $\|x\|=1$.
+  title: Self-adjoint operators

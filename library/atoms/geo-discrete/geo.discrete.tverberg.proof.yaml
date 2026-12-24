@@ -1,0 +1,43 @@
+id: geo.discrete.tverberg.proof
+kind: proof
+cluster: geo-discrete
+status: draft
+title: Let the colours choose the groups
+gist: Each point is given one copy for every group, and the coloured theorem in a larger space chooses one copy
+  of each point.
+body: |-
+  *The idea*
+
+  (Sarkaria) Take vectors $v_1,\ldots,v_r$ with $v_1+\cdots+v_r=0$ and no other linear relation than its multiples. A sum $\sum_jw_jv_j$ is $0$ exactly if all $w_j$ are equal.
+
+  *The argument*
+
+  Choose such $v_1,\ldots,v_r\in\mathbb R^{r-1}$, for example the unit vectors and the negative of their sum. For $w\in\mathbb R^{d+1}$ and $v\in\mathbb R^{r-1}$ let $w\otimes v$ be the matrix with the entries $w_av_b$. Let $y_i=(x_i,1)\in\mathbb R^{d+1}$.
+
+  *Step 1.* There are $j(i)\in\{1,\ldots,r\}$ and $\lambda_i\ge0$ with $\sum\lambda_i=1$ and $\sum_i\lambda_i\,y_i\otimes v_{j(i)}=0$. For each $i$ let $S_i=\{y_i\otimes v_j:1\le j\le r\}$. The mean of its elements is $0$. The matrices form a space of dimension $(r-1)(d+1)=N-1$, and there are $N$ sets. So [[geo.discrete.colourful-caratheodory]] applies.
+
+  *Step 2.* The sets $I_j=\{i:j(i)=j\}$ have the property claimed. Let $w_j=\sum_{i\in I_j}\lambda_iy_i$. Then $\sum_jw_j\otimes v_j=0$. In each row this is a linear relation between the $v_j$, so $w_1=\cdots=w_r$. The last coordinate gives $\sum_{i\in I_j}\lambda_i=\frac1r$ for all $j$. So no $I_j$ is empty, and the first $d$ coordinates of $rw_j$ are a convex combination of the points $x_i$ with $i\in I_j$. This point is the same for all $j$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.discrete.tverberg
+requires:
+- atom: geo.discrete.colourful-caratheodory
+  capability: apply
+  reason: Choose one group for each point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $j(i)\in\{1,\ldots,r\}$ and $\lambda_i\ge0$ with $\sum\lambda_i=1$ and $\sum_i\lambda_i\,y_i\otimes
+    v_{j(i)}=0$.
+  title: A larger space
+- id: s2
+  output: The sets $I_j=\{i:j(i)=j\}$ have the property claimed.
+  title: The groups
+  after:
+  - s1

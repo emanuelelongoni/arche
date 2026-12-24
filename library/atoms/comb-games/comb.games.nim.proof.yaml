@@ -1,0 +1,48 @@
+id: comb.games.nim.proof
+kind: proof
+cluster: comb-games
+status: draft
+title: Restore the balance
+gist: From a balanced position every move leads to an unbalanced one, and from there one move leads back.
+body: |-
+  *The idea*
+
+  Call a position balanced if in the binary expansions of the heaps each digit $1$ occurs an even number of times at each place. The final position is balanced. Always hand over a balanced position.
+
+  *The argument*
+
+  The operation $\oplus$ is associative and commutative, and $a\oplus a=0$. Let $s=a_1\oplus\cdots\oplus a_n$.
+
+  *Step 1.* If $s=0$, then every move leads to a position whose sum is not $0$. If $a_i$ is replaced by $b\ne a_i$, the new sum is $s\oplus a_i\oplus b=a_i\oplus b\ne0$.
+
+  *Step 2.* If $s\ne0$, some move leads to a position with the sum $0$. Let $2^k$ be the highest power of $2$ in the binary expansion of $s$. Some $a_i$ has the digit $1$ at this place. Let $b=a_i\oplus s$. At the place $k$ the digit of $b$ is $0$, and at the higher places $b$ agrees with $a_i$. So $b<a_i$. Reduce the heap to $b$ stones. The new sum is $s\oplus a_i\oplus b=0$.
+
+  *Step 3.* The theorem holds. If $s\ne0$, always move to a position with the sum $0$. The other player then always has a position with the sum $0$. The game ends, because the number of stones decreases, and only the other player can be the one who cannot move. If $s=0$, every move gives the other player a position with a sum that is not $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.nim
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $s=0$, then every move leads to a position whose sum is not $0$.
+  title: Balance is always lost
+- id: s2
+  output: If $s\ne0$, some move leads to a position with the sum $0$.
+  title: Balance can be restored
+- id: s3
+  output: The theorem holds.
+  title: The strategy
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Games/Nim.lean
+  declaration: Arche.Lessons.Games.Nim.cert
+  scope: For any finite list of heaps the recursive normal-play win predicate is equivalent to nonzero xor. A single
+    change breaks zero and the highest set bit selects a heap whose reduction restores zero.

@@ -1,0 +1,61 @@
+id: comb.order.hall.proof-by-alternating-paths
+kind: proof
+cluster: comb-order
+status: draft
+title: Moving partners along a path
+gist: If somebody is left over, a chain of changes helps, or it reveals a group with too few candidates.
+body: |-
+  *The idea*
+
+  Take a matching of as many elements as possible. If $a_0$ is left over, all its candidates are taken. Ask the partners of these candidates whether they could change, and so on. Either a free candidate is found, and everybody moves along the path. Or the search ends, and all who took part form a group with too few candidates.
+
+  *The argument*
+
+  *Step 1.* Statement (a) implies (b), because the $f(a)$ with $a\in S$ are different elements of $N(S)$.
+
+  *Step 2.* Let $f$ match the elements of a subset $M\subseteq A$, where $|M|$ is as large as possible, and suppose that $a_0\notin M$. Let $S$ be the set of all $a\in A$ that can be reached by a sequence $a_0,a_1,\ldots,a_r=a$ in which $f(a_i)\in N(a_{i-1})$ for $1\le i\le r$. So $a_1,\ldots,a_r\in M$, and we may take the shortest sequence, in which all terms are different.
+
+  *Step 3.* Every element of $N(S)$ is $f(a)$ for some $a\in S$ with $a\ne a_0$. Let $b\in N(a_r)$, where $a_0,\ldots,a_r$ is a shortest sequence that leads to $a_r$. If $b$ were not a value of $f$, we could change the matching: match $a_r$ with $b$ and $a_{i-1}$ with $f(a_i)$ for $1\le i\le r$. This would match $a_0$ in addition to $M$. So $b=f(a)$ for some $a\in M$, and then $a\in S$.
+
+  *Step 4.* This contradicts (b). By the third step $|N(S)|\le|S|-1$. So $M=A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.hall
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (a) implies (b), because the $f(a)$ with $a\in S$ are different elements of $N(S)$.
+  title: The easy direction
+- id: s2
+  output: Let $f$ match the elements of a subset $M\subseteq A$, where $|M|$ is as large as possible, and suppose
+    that $a_0\notin M$.
+  title: Explore from an unmatched element
+- id: s3
+  output: Every element of $N(S)$ is $f(a)$ for some $a\in S$ with $a\ne a_0$.
+  title: A free candidate gives a larger matching
+  after:
+  - s2
+- id: s4
+  output: This contradicts (b).
+  title: No free candidate contradicts the condition
+  after:
+  - s2
+hypotheses:
+- hypothesis: Condition (b) holds.
+  used_in:
+  - s4
+- hypothesis: $A$ is finite.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Matchings/Hall.lean
+  declaration: Arche.Lessons.Matchings.Hall.alternating
+  scope: Both directions of finite Hall. Simple paths are built by excluding revisits instead of minimizing length,
+    and shifting partners to a free endpoint would enlarge a maximum matching, forcing a deficient reachable set.

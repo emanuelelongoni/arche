@@ -1,0 +1,27 @@
+id: x.ring.divisors.triangular
+kind: problem
+cluster: zero-divisors
+status: draft
+title: Triangular matrices with vanishing diagonal
+gist: Find a common exponent for a family of matrices of fixed size.
+body: |-
+  Let $n\ge1$. Suppose $A$ is a real $n\times n$ matrix, upper or lower triangular, with every diagonal entry zero. Prove that $A$ is nilpotent and give an exponent that works for all such matrices of this size.
+source:
+  path: library/evidence/ring-nilpotents.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Interpret powers as iterated row-by-column products.
+- atom: ring.spec.nil
+  capability: state
+  reason: Identify the requested vanishing power.
+exercises:
+- atom: ring.divisors.matrices
+  capability: apply
+- atom: ring.spec.nil
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

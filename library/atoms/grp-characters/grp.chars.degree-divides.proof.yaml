@@ -1,0 +1,51 @@
+id: grp.chars.degree-divides.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: A quotient that is an algebraic integer
+gist: Orthogonality writes the order divided by the degree as a sum of products of algebraic integers.
+body: |-
+  *The idea*
+
+  A fraction is an integer if it is an algebraic integer. So it is enough to write $\frac{|G|}{\dim V}$ with sums and products of algebraic integers.
+
+  *The argument*
+
+  Let $\chi$ be the character of $V$, so $\chi(e)=\dim V$.
+
+  *Step 1.* The number $\frac{|G|}{\chi(e)}$ is an integer. By [[grp.extensions.character-orthogonality]] $|G|=\sum_g\chi(g)\overline{\chi(g)}$. Collect the classes $C$ with elements $c$:
+  $$\frac{|G|}{\chi(e)}=\sum_C\frac{|C|\chi(c)}{\chi(e)}\,\overline{\chi(c)}.$$
+  The first factors are algebraic integers by [[grp.chars.central-character]]. The values of $\overline{\chi}$ are sums of roots of unity, because $c$ has finite order. So the sum is an algebraic integer. It is rational. By [[grp.chars.integers]] it is an integer. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.degree-divides
+requires:
+- atom: grp.chars.central-character
+  capability: apply
+  reason: Recognise the factors as algebraic integers.
+- atom: grp.chars.integers
+  capability: apply
+  reason: Conclude that a rational number is an integer.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: Compute the sum of the squares of the values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $\frac{|G|}{\chi(e)}$ is an integer.
+  title: The quotient
+hypotheses:
+- hypothesis: $V$ is irreducible.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Characters/DegreeDivides.lean
+  declaration: Arche.Lessons.Characters.DegreeDivides.degreeDivides
+  scope: Groups self-orthogonality by conjugacy classes using the inverse character value for the conjugate. Integral
+    class scalars and character values give an integral rational quotient and hence divisibility.

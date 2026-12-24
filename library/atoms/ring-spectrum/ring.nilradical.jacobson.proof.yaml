@@ -1,0 +1,53 @@
+id: ring.nilradical.jacobson.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+title: Restricting the family of ideals
+gist: Intersecting all primes imposes at least the conditions imposed by all maximal ideals.
+body: |-
+  *The idea*
+
+  The more ideals we intersect, the more membership tests an element has to pass. In a commutative ring with identity, the maximal ideals already occur among the primes.
+
+  *The argument*
+
+  *Step 1.* Every element of $\operatorname{Nil}(R)$ passes every maximal ideal test. Let $x\in\operatorname{Nil}(R)$ as in [[ring.nilradical]]. Let $M$ be any maximal ideal. In this commutative ring with identity, [[ring.spec.maximal]] says that $M$ is prime. The separation argument gives the same conclusion directly. Since $M$ is proper, it misses $\{1\}$. A larger ideal would be the whole ring and would contain $1$. Thus $M$ itself is maximal among the ideals containing $M$ and avoiding $\{1\}$. By [[ring.spec.separation]] with $I=M$ and $X=\{1\}$, it is prime. Hence $x\in M$ by the defining condition on $x$. This gives $x\in J(R)$ by [[ring.jacobson]] and proves the inclusion. $\blacksquare$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.nilradical
+  capability: read
+  reason: Test membership against each prime.
+- atom: ring.jacobson
+  capability: read
+  reason: Conclude membership from all maximal tests.
+- atom: ring.spec.separation
+  capability: apply
+  reason: Deduce primality by forbidding the identity above the maximal ideal itself.
+- atom: ring.spec.maximal
+  capability: apply
+  reason: Recognise every maximal test as one of the prime tests defining the nilradical.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Restrict the test
+  output: Every element of $\operatorname{Nil}(R)$ passes every maximal ideal test.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/Radicals.lean
+  declaration: Arche.Radicals.inclusion
+  scope: Applies prime to the maximal ideal and the trivial submonoid. Ideal.mem_sInf evaluates membership in each
+    intersection.
+proves: ring.nilradical.jacobson
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s1

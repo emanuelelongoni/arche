@@ -1,0 +1,29 @@
+id: comb.designs.strongly-regular
+kind: statement
+cluster: comb-designs
+status: draft
+title: Strongly regular graphs
+gist: If the number of common neighbours depends only on whether two points are joined, the graph has few eigenvalues,
+  and their multiplicities must be integers.
+body: |-
+  Let $\Gamma$ be a graph with $v$ points in which each point has $k$ neighbours, any two neighbours have $\lambda$ common neighbours and any two different points that are not joined have $\mu$ common neighbours, where $0<\mu<k<v-1$. Then:
+
+  (a) $k(k-\lambda-1)=(v-k-1)\mu$.
+
+  (b) The adjacency matrix has the eigenvalue $k$ once and exactly two other eigenvalues $\theta>\tau$, the zeros of $z^2-(\lambda-\mu)z-(k-\mu)$. Their multiplicities $f$ and $g$ satisfy $f+g=v-1$ and $f\theta+g\tau=-k$.
+
+  (c) If $f\ne g$, then $\theta$ and $\tau$ are integers.
+
+  (d) (Hoffman and Singleton) If $\lambda=0$ and $\mu=1$, then $v=k^2+1$ and $k\in\{2,3,7,57\}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.matrices
+  capability: read
+  reason: Know the adjacency matrix of a graph.
+relations:
+- relation: generalises
+  target: comb.spectra.eg-petersen
+  reason: Petersen's graph is the example with ten points.

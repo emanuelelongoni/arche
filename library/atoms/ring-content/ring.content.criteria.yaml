@@ -2,9 +2,12 @@ id: ring.content.criteria
 kind: definition
 cluster: ring-content
 status: draft
-body: In an integral domain a unit has a multiplicative inverse and a divides b if b = ac for some
-  c. A nonzero nonunit is irreducible when every factorisation has a unit factor. It is prime when
-  dividing any product forces it to divide at least one factor.
+body: |-
+  In an integral domain [[ring.forced.domain]], a unit has a multiplicative inverse and $a$ divides $b$ if $b=ac$ for some $c$. A factorisation $b=ac$ is **trivial** if either factor is a unit, and **nontrivial** otherwise. For instance $6=(-1)(-6)$ is trivial in $\mathbb Z$, while $6=2\cdot3$ is nontrivial.
+
+  A nonzero nonunit is **irreducible** when every factorisation has a unit factor. Calling any element that is not irreducible **reducible** includes zero and units. For a nonzero nonunit, reducibility is exactly the existence of a nontrivial factorisation.
+
+  A nonzero nonunit is **prime** when dividing any product forces it to divide at least one factor. For example $2$ passes this test in $\mathbb Z$, since a product of odd integers is odd. The convention of [[ring.factors.prime-irreducible]] also counts $0$ as prime in a domain. Here the nonzero condition excludes it.
 source:
   path: library/sources/R.p089-092.criteria.json
   part: criteria
@@ -17,5 +20,10 @@ requires:
 relations:
 - relation: contrasts-with
   target: ring.spec.prime
-  reason: Here the test concerns one element under divisibility, whereas the spectrum tests membership
-    in a proper ideal.
+  reason: Here the test concerns one element under divisibility, whereas the spectrum tests membership in a
+    proper ideal.
+- target: ring.factors.prime-irreducible
+  reason: The ideal convention permits zero to be prime.
+  relation: contrasts-with
+title: Nonzero primes and irreducible elements
+gist: A prime divides a product only by dividing a factor. An irreducible admits only trivial factorisations.

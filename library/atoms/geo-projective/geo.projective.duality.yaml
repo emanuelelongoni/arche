@@ -1,0 +1,22 @@
+id: geo.projective.duality
+kind: statement
+cluster: geo-projective
+status: draft
+title: Points and lines can be exchanged
+gist: If one calls the lines points and the points lines, a projective plane remains a projective plane.
+body: |-
+  Let a projective plane be given. For a point $p$ let $p^*$ be the set of all lines through $p$. Take the lines of the plane as new points and the sets $p^*$ as new lines. This is again a projective plane, the *dual* plane.
+
+  So from every theorem on all projective planes one gets another theorem by exchanging "point" and "line", "lie on" and "pass through".
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.plane
+  capability: read
+  reason: Know the three conditions.
+relations:
+- relation: generalises
+  target: grp.linear.projective-hyperplane-duality
+  reason: There the points and hyperplanes belong to a vector space.

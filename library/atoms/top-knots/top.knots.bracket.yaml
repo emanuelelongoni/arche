@@ -1,0 +1,21 @@
+id: top.knots.bracket
+kind: statement
+cluster: top-knots
+status: draft
+title: Kauffman's bracket
+gist: Open every crossing in both possible ways, count the circles that arise, and add up powers of a variable.
+body: |-
+  At a crossing the four regions around it belong to two opposite pairs. If the upper strand is turned counterclockwise until it lies on the lower one, it sweeps over one pair. The *$A$-smoothing* removes the crossing and joins the two regions of this pair. The *$B$-smoothing* joins the other two. A *state* $s$ of a diagram $D$ is a choice of a smoothing at each crossing. Let $a(s)$ and $b(s)$ be the numbers of the $A$- and $B$-smoothings, and $|s|$ the number of closed curves that remain. The *bracket* is
+  $$\langle D\rangle=\sum_sA^{a(s)-b(s)}\,\delta^{|s|-1}\in\mathbb Z[A,A^{-1}],\qquad\delta=-A^2-A^{-2}.$$
+
+  (a) The circle without crossings has the bracket $1$. If $D'$ arises from $D$ by adding a separate circle without crossings, then $\langle D'\rangle=\delta\langle D\rangle$. If $D_A$ and $D_B$ arise from $D$ by the two smoothings of one crossing, then $\langle D\rangle=A\langle D_A\rangle+A^{-1}\langle D_B\rangle$.
+
+  (b) The bracket does not change under the moves II and III. If a loop with a positive crossing is removed by move I, the bracket is divided by $-A^3$, and for a negative one by $-A^{-3}$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.knots.diagram
+  capability: read
+  reason: Know diagrams and Reidemeister's moves.

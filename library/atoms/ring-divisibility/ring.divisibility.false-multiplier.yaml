@@ -1,0 +1,19 @@
+id: ring.divisibility.false-multiplier
+kind: refuted-claim
+cluster: ring-divisibility
+status: draft
+title: Are all multipliers between unit related elements units?
+gist: A nonunit can carry one unit related element to another even in a domain.
+body: Proposed assertion. In an integral domain as in [[ring.forced.domain]], if $a,b$ are unit related as in [[ring.factors.unit-related]]
+  and $b=xa$, then $x$ must be a unit.
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Keep the distinctness of zero and the identity in this proposed cancellation rule.
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Compare the existence of a unit multiplier with the assertion about every multiplier.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []

@@ -1,0 +1,22 @@
+id: ana.distributions.fundamental
+kind: statement
+cluster: ana-distributions
+status: draft
+title: Fundamental solutions
+gist: The answer of a differential operator to a unit impulse at one point gives all other solutions by averaging.
+body: |-
+  Let $P(\partial)=\sum_{|\alpha|\le m}a_\alpha\partial^\alpha$ be a differential operator with constant coefficients on $\mathbb R^n$. A *fundamental solution* is a distribution $E$ with $P(\partial)E=\delta$.
+
+  (a) If $E$ is given by a function that is integrable over compact sets, and $f$ is a test function, then $u(x)=\int E(y)f(x-y)\,dy$ is smooth and $P(\partial)u=f$.
+
+  (b) Let $n=1$ and $P(\partial)=a_m\partial^m+\cdots+a_0$ with $a_m\ne0$, $m\ge1$. Let $v$ be the solution of $P(\partial)v=0$ with $v(0)=\cdots=v^{(m-2)}(0)=0$ and $v^{(m-1)}(0)=\frac1{a_m}$. Then $E(x)=v(x)$ for $x>0$ and $E(x)=0$ for $x\le0$ is a fundamental solution.
+
+  (c) For $\Delta=\partial_1^2+\cdots+\partial_n^2$ the function $\dfrac1{2\pi}\log|x|$ is a fundamental solution on $\mathbb R^2$ and $-\dfrac1{4\pi|x|}$ is one on $\mathbb R^3$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.distributions.rules
+  capability: read
+  reason: Know derivatives of distributions.

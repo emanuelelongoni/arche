@@ -1,0 +1,3605 @@
+{
+  "edition": "R",
+  "chapter": "2",
+  "expected": {
+    "results": [
+      "2.5",
+      "2.6",
+      "2.17",
+      "2.18",
+      "2.7",
+      "2.8",
+      "2.9",
+      "2.25",
+      "2.26",
+      "2.29",
+      "2.34",
+      "2.22",
+      "2.23",
+      "2.24",
+      "2.36",
+      "2.39",
+      "2.40",
+      "2.41",
+      "2.42",
+      "2.43",
+      "2.44",
+      "2.45"
+    ],
+    "examples": [
+      "2.2",
+      "2.4",
+      "2.19",
+      "2.20",
+      "2.3",
+      "2.27",
+      "2.28",
+      "2.10",
+      "2.12",
+      "2.13",
+      "2.14",
+      "2.15",
+      "2.16",
+      "2.30",
+      "2.31",
+      "2.32",
+      "2.33",
+      "2.37",
+      "2.38",
+      "2.11"
+    ],
+    "exercises": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "18": [],
+      "19": [],
+      "20": [],
+      "4": [],
+      "21": [],
+      "22": [],
+      "23": [],
+      "26": [
+        "a",
+        "b"
+      ],
+      "13": [],
+      "17": [],
+      "7": [
+        "a",
+        "b"
+      ],
+      "9": [],
+      "14": [],
+      "15": [],
+      "5": [],
+      "6": [],
+      "10": [],
+      "12": [],
+      "16": [],
+      "28": [],
+      "29": [
+        "a",
+        "b"
+      ],
+      "30": [
+        "a",
+        "b"
+      ],
+      "31": [],
+      "32": [],
+      "24": [],
+      "25": [],
+      "27": [
+        "a",
+        "b"
+      ],
+      "8": [],
+      "11": [],
+      "33": []
+    },
+    "answers": [
+      "1",
+      "2",
+      "3",
+      "18",
+      "19",
+      "20",
+      "4",
+      "21",
+      "22",
+      "23",
+      "26",
+      "13",
+      "17",
+      "7",
+      "9",
+      "14",
+      "15",
+      "5",
+      "6",
+      "10",
+      "12",
+      "16",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "24",
+      "25",
+      "27",
+      "8",
+      "11",
+      "33"
+    ]
+  },
+  "entries": [
+    {
+      "ticket": 423,
+      "id": "R.n2.super-closure",
+      "kind": "remark",
+      "pdf": [
+        42,
+        42
+      ],
+      "about": "An ideal is an additive subgroup absorbing products with any ring element; in rings with identity an ideal that contains 1 is the whole ring, so proper ideals are not subrings.",
+      "status": "exact",
+      "atoms": [
+        "ring.split.ideals",
+        "ring.ideals.unit",
+        "x.ring.ideals.without-one.solution"
+      ]
+    },
+    {
+      "ticket": 423,
+      "id": "R.n2.kernel",
+      "kind": "remark",
+      "pdf": [
+        42,
+        43
+      ],
+      "about": "The kernel of a ring homomorphism is an additive subgroup that absorbs multiplication on both sides.",
+      "status": "exact",
+      "atoms": [
+        "ring.forced.kernel",
+        "ring.ideals.kernel",
+        "ring.ideals.kernel.proof"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "The text says 1 never lies in a kernel. It does when the target is the zero ring: then the kernel is the whole ring, which is a subring. The claim holds for a nonzero target.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.kernel.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.kernel.proof"
+        ]
+      },
+      "record": "R.p042-045.ideals"
+    },
+    {
+      "ticket": 423,
+      "id": "R.n2.ideal",
+      "kind": "remark",
+      "pdf": [
+        43,
+        43
+      ],
+      "about": "Left, right and two-sided ideals, each with an equivalent containment form (aR, Ra or RaR inside I), and the notation for ideals and proper ideals; in a commutative ring the three agree.",
+      "status": "exact",
+      "atoms": [
+        "ring.split.ideals"
+      ]
+    },
+    {
+      "ticket": 423,
+      "id": "R.e2.2",
+      "kind": "example",
+      "pdf": [
+        43,
+        43
+      ],
+      "about": "The zero ideal and the whole ring are ideals of every ring; the others are the nontrivial proper ones.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.extremes"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "\"Two ideals\" fails for the zero ring, where the two coincide.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.extremes"
+        ]
+      }
+    },
+    {
+      "ticket": 428,
+      "id": "R.e2.3",
+      "kind": "example",
+      "pdf": [
+        43,
+        44
+      ],
+      "about": "In a commutative ring the multiples of a form the principal ideal of a; a divides b exactly when the ideal of b lies in that of a, and mutual divisors are the elements with equal principal ideals.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.principal",
+        "ring.ideals.divides",
+        "ring.factors.associates",
+        "ring.chains.multiples"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.ideals.principal.proof",
+          "ring.ideals.divides.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 423,
+      "id": "R.e2.4",
+      "kind": "example",
+      "pdf": [
+        44,
+        44
+      ],
+      "about": "In the real 2 by 2 matrices those with zero second row form a right ideal that is not a left ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.row"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.row"
+        ]
+      }
+    },
+    {
+      "ticket": 423,
+      "id": "R.t2.5",
+      "kind": "result",
+      "pdf": [
+        44,
+        44
+      ],
+      "about": "A proper ideal contains no unit.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.unit",
+        "ring.ideals.unit.proof"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.ideals.unit.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 423,
+      "id": "R.n2.field-no-ideals",
+      "kind": "remark",
+      "pdf": [
+        44,
+        44
+      ],
+      "about": "A field has no nontrivial proper ideal, because a nonzero element of an ideal brings in 1.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.field",
+        "ring.ideals.field.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.field.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 423,
+      "id": "R.n2.simple",
+      "kind": "remark",
+      "pdf": [
+        44,
+        44
+      ],
+      "about": "Simple ring: no nontrivial proper two-sided ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.simple"
+      ]
+    },
+    {
+      "ticket": 423,
+      "id": "R.t2.6",
+      "kind": "result",
+      "pdf": [
+        44,
+        44
+      ],
+      "about": "A nonzero commutative ring is a field exactly when it is simple.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.field-iff-simple",
+        "ring.ideals.field-iff-simple.proof"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.ideals.field-iff-simple.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 426,
+      "id": "R.n2.ideals-are-kernels",
+      "kind": "remark",
+      "pdf": [
+        44,
+        44
+      ],
+      "about": "Every ideal is the kernel of a homomorphism, namely of the projection onto the quotient ring.",
+      "status": "exact",
+      "atoms": [
+        "ring.quotient.ring",
+        "ring.quotient.ring.proof",
+        "ring.forced.classeslaw"
+      ]
+    },
+    {
+      "ticket": 428,
+      "id": "R.n2.ideals-intersection-structure",
+      "kind": "remark",
+      "pdf": [
+        44,
+        45
+      ],
+      "about": "Any intersection of ideals is an ideal, so the ideals form a complete lattice; the question of the meet and join of the empty family.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.lattice",
+        "grp.order.intersection-structure",
+        "grp.foundations.intersection-closed-family-is-complete-lattice",
+        "lin.closure.least",
+        "ring.ideals.lattice.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.lattice.proof"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "claim",
+        "note": "The displayed upper bound condition puts a family of ideals inside an ideal. It is the union of the family that must be contained there.",
+        "corrected": [
+          "ring.ideals.lattice"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.ring.ideals.empty-family",
+          "x.ring.ideals.empty-family.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 428,
+      "id": "R.n2.sum-of-ideals",
+      "kind": "remark",
+      "pdf": [
+        45,
+        45
+      ],
+      "about": "The sum of a family of ideals is the set of finite sums of elements from its members; it is an ideal and the least one containing them.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.sum",
+        "ring.ideals.join",
+        "ring.ideals.binary-sum",
+        "ring.spec.closed",
+        "ring.crt.product"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.join.proof",
+          "ring.ideals.binary-sum.proof"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "where": "claim",
+        "note": "For the empty family no term can be selected. Allowing a sum of length zero gives the zero ideal.",
+        "corrected": [
+          "ring.ideals.sum"
+        ]
+      }
+    },
+    {
+      "ticket": 428,
+      "id": "R.n2.union-of-chain",
+      "kind": "remark",
+      "pdf": [
+        45,
+        46
+      ],
+      "about": "The union of a chain of ideals is an ideal, although unions of ideals in general are not.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.chain",
+        "ring.ideals.false-union",
+        "ring.ideals.false-union.witness",
+        "ring.ideals.three-lines",
+        "ring.chains.union",
+        "grp.foundations.union-of-chain"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "The empty chain has empty union and must be excluded. The argument checks left products only. Two-sided absorption also needs the right product, which lies in the same member ideal.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.chain"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.chain.proof"
+        ]
+      },
+      "record": "R.p046-049.span"
+    },
+    {
+      "ticket": 428,
+      "id": "R.t2.7.meet",
+      "kind": "result",
+      "pdf": [
+        46,
+        46
+      ],
+      "about": "The meet of a family of ideals is its intersection.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.lattice",
+        "grp.order.intersection-structure"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.lattice.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 428,
+      "id": "R.t2.7.join",
+      "kind": "result",
+      "pdf": [
+        46,
+        46
+      ],
+      "about": "The join of a family of ideals is its sum.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.join",
+        "ring.ideals.sum"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "The display does not specify whether a sum may have no terms. For the empty family no positive length is possible. Allowing length zero gives the required zero ideal.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.sum",
+          "ring.ideals.join"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.join.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 428,
+      "id": "R.t2.7.chain",
+      "kind": "result",
+      "pdf": [
+        46,
+        46
+      ],
+      "about": "For a chain of ideals join, sum and union agree.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.chain",
+        "ring.chains.union",
+        "ring.chains.capture"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "Needs a nonempty chain, since the empty union is not an ideal.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.chain"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.chain.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 428,
+      "id": "R.n2.generated-ideal",
+      "kind": "remark",
+      "pdf": [
+        46,
+        46
+      ],
+      "about": "The right, left or two-sided ideal generated by a nonempty set is the least such ideal containing it; notation for finitely many generators and for principal ideals.",
+      "status": "stronger",
+      "atoms": [
+        "ring.chains.span",
+        "ring.ideals.generated",
+        "ring.ideals.one-sided"
+      ],
+      "note": "The intersection also works when the generating set is empty. The zero ideal is then a candidate and is least."
+    },
+    {
+      "ticket": 428,
+      "id": "R.t2.8",
+      "kind": "result",
+      "pdf": [
+        46,
+        46
+      ],
+      "about": "The generated ideal is the intersection of all ideals of its kind that contain the set.",
+      "status": "stronger",
+      "atoms": [
+        "ring.ideals.generated",
+        "ring.chains.span",
+        "lin.closure.least"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.generated.proof"
+        ]
+      },
+      "note": "The intersection also works when the generating set is empty. The zero ideal is then a candidate and is least."
+    },
+    {
+      "ticket": 428,
+      "id": "R.n2.generated-elements",
+      "kind": "remark",
+      "pdf": [
+        46,
+        47
+      ],
+      "about": "Why the two-sided ideal generated by X consists of finite sums of terms r x s, why an element of X may be repeated, and the term linear combination in the commutative case.",
+      "status": "stronger",
+      "atoms": [
+        "ring.ideals.elements",
+        "ring.ideals.repeated-generator",
+        "ring.ideals.linear"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.elements.proof",
+          "ring.ideals.linear.proof"
+        ]
+      },
+      "note": "Allowing length zero gives the zero ideal for the empty generating set.",
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.ring.ideals.repeated-generator",
+          "x.ring.ideals.repeated-generator.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 428,
+      "id": "R.t2.9.two-sided",
+      "kind": "result",
+      "pdf": [
+        47,
+        47
+      ],
+      "about": "Elementwise description of a generated two-sided ideal: finite sums of terms r x s.",
+      "status": "stronger",
+      "atoms": [
+        "ring.ideals.elements",
+        "ring.ideals.repeated-generator"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "Misprint in the second line: the last right-hand factor is printed with index 1 and must have index n.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.elements"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.elements.proof"
+        ]
+      },
+      "note": "The same construction works for the empty generating set, using the zero ideal and empty sum."
+    },
+    {
+      "ticket": 428,
+      "id": "R.t2.9.commutative",
+      "kind": "result",
+      "pdf": [
+        47,
+        47
+      ],
+      "about": "In a commutative ring the generated ideal is the set of finite linear combinations, and a principal ideal is the set of multiples of its generator.",
+      "status": "stronger",
+      "atoms": [
+        "ring.ideals.linear",
+        "ring.ideals.principal",
+        "ring.chains.ordinary",
+        "ring.factors.associates",
+        "geo.vanish.principal"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.linear.proof",
+          "ring.ideals.principal.proof"
+        ]
+      },
+      "note": "The same construction works for the empty generating set, using the zero ideal and empty sum."
+    },
+    {
+      "ticket": 430,
+      "id": "R.e2.10",
+      "kind": "example",
+      "pdf": [
+        47,
+        47
+      ],
+      "about": "In the polynomials over a field the multiples of a given polynomial form a principal ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.polynomial-pid",
+        "geo.vanish.principal",
+        "ring.factors.associates"
+      ]
+    },
+    {
+      "ticket": 444,
+      "id": "R.e2.11",
+      "kind": "example",
+      "pdf": [
+        47,
+        48
+      ],
+      "about": "The ideal of the real 2 by 2 matrices generated by one upper unitriangular matrix, written as sums of products PAQ, with one element computed.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.shear"
+      ]
+    },
+    {
+      "ticket": 430,
+      "id": "R.n2.pid",
+      "kind": "remark",
+      "pdf": [
+        48,
+        48
+      ],
+      "about": "Principal ideal domain: an integral domain all of whose ideals are principal.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.pid"
+      ]
+    },
+    {
+      "ticket": 430,
+      "id": "R.e2.12",
+      "kind": "example",
+      "pdf": [
+        48,
+        48
+      ],
+      "about": "The integers are a principal ideal domain; the least positive element of a nonzero ideal generates it by division with remainder.",
+      "status": "exact",
+      "atoms": [
+        "ring.chains.integers",
+        "grp.foundations.subgroups-of-z",
+        "ring.euclid.generator"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "The zero ideal has no least positive element; it is generated by 0 and must be named separately.",
+        "where": "claim",
+        "corrected": [
+          "ring.chains.integers"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.chains.integers.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 430,
+      "id": "R.e2.13",
+      "kind": "example",
+      "pdf": [
+        48,
+        48
+      ],
+      "about": "The polynomials over a field form a principal ideal domain, a nonzero ideal being generated by its monic polynomial of least degree.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.degree-norm",
+        "ring.ideals.polynomial-pid",
+        "ring.euclid.generator",
+        "ring.euclid.norm"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.ideals.degree-norm.proof",
+          "ring.ideals.polynomial-pid.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 430,
+      "id": "R.e2.14",
+      "kind": "example",
+      "pdf": [
+        48,
+        48
+      ],
+      "about": "The formal power series over a field form a principal ideal domain: every nonzero ideal is generated by a power of the variable.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.series-pid"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "The zero ideal is left out (an element of least order does not exist there). Also, the order of another element of I is at least, not greater than, the least order k.",
+        "where": "proof",
+        "corrected": [
+          "ring.ideals.series-pid"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.series-pid.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 430,
+      "id": "R.e2.15",
+      "kind": "example",
+      "pdf": [
+        48,
+        49
+      ],
+      "about": "The ideal generated by 2 and x in the integer polynomials is not principal, so these do not form a principal ideal domain.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.integer-polynomials",
+        "ring.ideals.false-scalar-coefficients",
+        "ring.ideals.false-scalar-coefficients.witness"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The displayed description of the ideal takes the coefficients a and b from the integers; they must range over the integer polynomials. The set as printed is not an ideal, since it misses x^2.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.integer-polynomials"
+        ]
+      },
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "ring.ideals.integer-polynomials.proof"
+        ]
+      },
+      "note": "Both arguments force a constant generator. The printed argument lists the signed divisors of 2. Here its constant coefficient is even and would divide the linear coefficient 1."
+    },
+    {
+      "ticket": 428,
+      "id": "R.n2.sum-of-principal",
+      "kind": "remark",
+      "pdf": [
+        49,
+        49
+      ],
+      "about": "The ideal generated by finitely many elements is the sum of their principal ideals.",
+      "status": "stronger",
+      "atoms": [
+        "ring.ideals.principal-sum"
+      ],
+      "note": "The proof compares upper bounds for arbitrary generating sets, including the stated finite case.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.principal-sum.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 430,
+      "id": "R.e2.16",
+      "kind": "example",
+      "pdf": [
+        49,
+        49
+      ],
+      "about": "Every ideal of the integers mod n is principal; for which n is the ring a principal ideal domain?",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.residues",
+        "ring.ideals.residue-pid",
+        "ring.chains.integers",
+        "grp.homs.correspondence"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "The zero ideal contains no positive residue, so it needs the generator 0.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.residues"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.residues.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.ring.ideals.residue-pid",
+          "x.ring.ideals.residue-pid.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 433,
+      "id": "R.n2.product-of-ideals",
+      "kind": "remark",
+      "pdf": [
+        49,
+        49
+      ],
+      "about": "The product of two ideals is the ideal generated by the products ij, and consists of the finite sums of such products.",
+      "status": "exact",
+      "atoms": [
+        "ring.crt.ordered",
+        "ring.crt.sums",
+        "ring.crt.sums.proof",
+        "ring.crt.product",
+        "ring.crt.product.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.crt.sums.proof",
+          "ring.crt.product.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 433,
+      "id": "R.n2.products-and-powers",
+      "kind": "remark",
+      "pdf": [
+        49,
+        49
+      ],
+      "about": "Products of finitely many ideals and the powers of one ideal as finite sums of products.",
+      "status": "exact",
+      "atoms": [
+        "ring.crt.ordered",
+        "ring.residues.system",
+        "ring.crt.sums",
+        "ring.crt.sums.proof"
+      ]
+    },
+    {
+      "ticket": 433,
+      "id": "R.n2.distributive-law",
+      "kind": "remark",
+      "pdf": [
+        49,
+        49
+      ],
+      "about": "Multiplication of ideals distributes over addition of ideals.",
+      "status": "stronger",
+      "atoms": [
+        "ring.crt.distribute",
+        "ring.crt.distribute.proof"
+      ],
+      "note": "Both orders are included. The printed identity fixes the factor on the left."
+    },
+    {
+      "ticket": 426,
+      "id": "R.n2.congruence-mod-ideal",
+      "kind": "remark",
+      "pdf": [
+        50,
+        50
+      ],
+      "about": "Congruence modulo an ideal, its classes as cosets, its compatibility with sums, negatives and products, and congruence relations on algebraic structures in general.",
+      "status": "exact",
+      "atoms": [
+        "ring.quotient.ring",
+        "ring.quotient.ring.proof",
+        "ring.quotient.congruence",
+        "ring.residues.quotient",
+        "ring.forced.classeslaw",
+        "grp.order.congruence-on-group",
+        "ring.quotient.false-left",
+        "ring.quotient.false-left.witness"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "note": "Compatibility is asserted and the ring proof is left to the reader."
+      }
+    },
+    {
+      "ticket": 426,
+      "id": "R.t2.17",
+      "kind": "result",
+      "pdf": [
+        50,
+        50
+      ],
+      "about": "The cosets of an ideal form a ring under the well-defined coset operations.",
+      "status": "exact",
+      "atoms": [
+        "ring.quotient.ring",
+        "ring.quotient.ring.proof",
+        "ring.quotient.congruence",
+        "ring.residues.quotient",
+        "ring.forced.classeslaw"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "note": "Compatibility is asserted and the ring proof is left to the reader."
+      }
+    },
+    {
+      "ticket": 426,
+      "id": "R.n2.ideal-over-ideal",
+      "kind": "remark",
+      "pdf": [
+        50,
+        50
+      ],
+      "about": "For ideals I inside J the cosets of I that meet J form an ideal of R/I.",
+      "status": "exact",
+      "atoms": [
+        "ring.quotient.over",
+        "ring.quotient.over.proof"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The closure line subtracts j + I from r + I with r an arbitrary ring element and gets i - j. It must subtract two elements of J/I: (i + I) - (j + I) with i and j in J.",
+        "where": "proof",
+        "corrected": [
+          "ring.quotient.over.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.over.proof"
+        ],
+        "note": "Uses the closure argument on PDF 50 with the first input corrected and both absorptions explicit."
+      }
+    },
+    {
+      "ticket": 433,
+      "id": "R.n2.product-of-principal",
+      "kind": "remark",
+      "pdf": [
+        50,
+        50
+      ],
+      "about": "In a commutative ring the product of two principal ideals is the principal ideal of the product.",
+      "status": "exact",
+      "atoms": [
+        "ring.crt.principal",
+        "ring.crt.principal.proof"
+      ]
+    },
+    {
+      "ticket": 426,
+      "id": "R.t2.18",
+      "kind": "result",
+      "pdf": [
+        51,
+        51
+      ],
+      "about": "If I is contained in J then J/I is an ideal of R/I.",
+      "status": "exact",
+      "atoms": [
+        "ring.quotient.over",
+        "ring.quotient.over.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.over.proof"
+        ],
+        "note": "Uses the closure argument on PDF 50 with the first input corrected and both absorptions explicit."
+      }
+    },
+    {
+      "ticket": 426,
+      "id": "R.e2.19",
+      "kind": "example",
+      "pdf": [
+        51,
+        51
+      ],
+      "about": "In the integer polynomials modulo x^2 + x + 1 each class has exactly one representative ax + b.",
+      "status": "exact",
+      "atoms": [
+        "ring.quotient.integers",
+        "ring.quotient.linear",
+        "ring.quotient.linear.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.linear.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 426,
+      "id": "R.e2.20",
+      "kind": "example",
+      "pdf": [
+        51,
+        51
+      ],
+      "about": "The polynomials over the field of two elements modulo x^2 + x + 1 have exactly four classes.",
+      "status": "exact",
+      "atoms": [
+        "ring.quotient.binary",
+        "ring.quotient.linear",
+        "ring.quotient.linear.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.linear.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 433,
+      "id": "R.n2.coprime-ideals",
+      "kind": "remark",
+      "pdf": [
+        51,
+        52
+      ],
+      "about": "Integers a and b are relatively prime exactly when au + bv = 1 for some integers u and v, or equivalently (a) + (b) = ℤ. Comaximal ideals generalise this last condition to I + J = R.",
+      "status": "exact",
+      "atoms": [
+        "ring.crt.comaximal",
+        "ring.crt.product",
+        "ring.crt.preimage",
+        "ring.crt.bezout",
+        "ring.divisibility.coprime",
+        "ring.gcd.pid-bezout"
+      ]
+    },
+    {
+      "ticket": 433,
+      "id": "R.t2.22",
+      "kind": "result",
+      "pdf": [
+        52,
+        52
+      ],
+      "about": "For two elements of a commutative ring, coprime principal ideals mean the same as a Bezout identity; such elements are called coprime.",
+      "status": "exact",
+      "atoms": [
+        "ring.crt.bezout",
+        "ring.crt.bezout.proof",
+        "ring.crt.comaximal",
+        "ring.spec.bezout",
+        "ring.gcd.relative",
+        "ring.gcd.false-bezout",
+        "ring.gcd.false-bezout.witness"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.crt.bezout.proof"
+        ],
+        "note": "The short argument immediately preceding the theorem is written out in both directions."
+      },
+      "note": "On PDF 52 relative primality means that the two generators admit a Bézout identity. On PDF 94 it excludes nonunit common divisors. The second test alone does not give the first, as 2 and X in ℤ[X] show."
+    },
+    {
+      "ticket": 433,
+      "id": "R.n2.product-in-intersection",
+      "kind": "remark",
+      "pdf": [
+        52,
+        52
+      ],
+      "about": "The product of two ideals lies in their intersection, with equality for coprime ideals by splitting 1.",
+      "status": "exact",
+      "atoms": [
+        "ring.crt.product",
+        "ring.crt.product.proof",
+        "ring.crt.false-product-any-ring",
+        "ring.crt.false-product-any-ring.witness"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.crt.product.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 433,
+      "id": "R.t2.23.two",
+      "kind": "result",
+      "pdf": [
+        52,
+        52
+      ],
+      "about": "In a commutative ring the product of two coprime ideals is their intersection, so the order of the factors does not matter.",
+      "status": "exact",
+      "atoms": [
+        "ring.crt.product",
+        "ring.crt.product.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.crt.product.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 433,
+      "id": "R.t2.23.many",
+      "kind": "result",
+      "pdf": [
+        52,
+        52
+      ],
+      "about": "The product of finitely many pairwise coprime ideals of a commutative ring is their intersection.",
+      "status": "exact",
+      "atoms": [
+        "ring.crt.intersection",
+        "ring.crt.intersection.proof",
+        "ring.crt.pairwise"
+      ],
+      "print": {
+        "fault": "incomplete",
+        "note": "The induction announced as easy needs that a product of ideals coprime to I is coprime to I, which is only proved afterwards in 2.24. Prove that first.",
+        "where": "proof",
+        "corrected": [
+          "ring.crt.intersection",
+          "ring.crt.intersection.proof",
+          "ring.crt.pairwise"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.crt.intersection.proof"
+        ],
+        "note": "The indicated induction is supplied, using the omitted-product lemma before the induction step."
+      }
+    },
+    {
+      "ticket": 429,
+      "id": "R.n2.quotient-properties",
+      "kind": "remark",
+      "pdf": [
+        53,
+        53
+      ],
+      "about": "Motivation: a quotient ring can be a domain or a field when the ring is not, and prime and maximal ideals describe when.",
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.gain",
+        "ring.maximal.field",
+        "ring.spec.prime"
+      ]
+    },
+    {
+      "ticket": 433,
+      "id": "R.t2.24",
+      "kind": "result",
+      "pdf": [
+        53,
+        53
+      ],
+      "about": "Ideals are pairwise coprime exactly when each is coprime to the product of the others; two arguments, by distributing and by expanding a product of splittings of 1.",
+      "status": "exact",
+      "atoms": [
+        "ring.crt.pairwise",
+        "ring.crt.pairwise.proof-by-distribution",
+        "ring.crt.pairwise.proof-by-splittings",
+        "ring.crt.combine",
+        "ring.crt.combine.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.crt.pairwise.proof-by-distribution",
+          "ring.crt.pairwise.proof-by-splittings",
+          "ring.crt.combine.proof"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "In the second expansion the chosen factor in the fixed ideal must carry the running index j together with k, not i.",
+        "corrected": [
+          "ring.crt.pairwise.proof-by-splittings"
+        ]
+      }
+    },
+    {
+      "ticket": 429,
+      "id": "R.n2.maximal-motivation",
+      "kind": "remark",
+      "pdf": [
+        54,
+        54
+      ],
+      "about": "If R/I is a field then every ideal properly containing I contains 1.",
+      "status": "stronger",
+      "atoms": [
+        "ring.maximal.field",
+        "ring.maximal.field.proof"
+      ],
+      "note": "The field criterion allows the zero ring and arbitrary ideals. A field quotient or a maximal ideal already forces a proper ideal and a nonzero ring."
+    },
+    {
+      "ticket": 429,
+      "id": "R.n2.maximal-ideal",
+      "kind": "remark",
+      "pdf": [
+        54,
+        54
+      ],
+      "about": "Maximal ideal: maximal among the proper ideals, and why the whole ring must be left out of the family.",
+      "status": "exact",
+      "atoms": [
+        "ring.chains.extremes",
+        "ring.maximal.definition"
+      ]
+    },
+    {
+      "ticket": 429,
+      "id": "R.n2.maximal-gives-field",
+      "kind": "remark",
+      "pdf": [
+        54,
+        54
+      ],
+      "about": "If I is maximal in a commutative ring then every nonzero coset of I is invertible.",
+      "status": "stronger",
+      "atoms": [
+        "ring.maximal.field",
+        "ring.maximal.field.proof"
+      ],
+      "note": "The field criterion allows the zero ring and arbitrary ideals. A field quotient or a maximal ideal already forces a proper ideal and a nonzero ring."
+    },
+    {
+      "ticket": 429,
+      "id": "R.t2.25",
+      "kind": "result",
+      "pdf": [
+        54,
+        54
+      ],
+      "about": "For a commutative ring, R/I is a field exactly when I is maximal.",
+      "status": "stronger",
+      "atoms": [
+        "ring.maximal.field",
+        "ring.maximal.field.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.maximal.field.proof"
+        ]
+      },
+      "note": "The field criterion allows the zero ring and arbitrary ideals. A field quotient or a maximal ideal already forces a proper ideal and a nonzero ring."
+    },
+    {
+      "ticket": 429,
+      "id": "R.n2.separating-ideal",
+      "kind": "remark",
+      "pdf": [
+        54,
+        55
+      ],
+      "about": "An ideal separating I from a nonempty set X contains I and misses X; by Zorn there is a maximal one.",
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.separating",
+        "ring.maximal.separation",
+        "ring.maximal.separation.proof",
+        "grp.order.zorn-for-set-families",
+        "tech.maximal-with-respect-to-avoiding"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.maximal.separation.proof"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "where": "proof",
+        "note": "A union bounds a nonempty chain. If empty chains are allowed, their union omits zero and is not an ideal. The starting ideal bounds the empty chain.",
+        "corrected": [
+          "ring.maximal.separation.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 429,
+      "id": "R.t2.26.exists",
+      "kind": "result",
+      "pdf": [
+        55,
+        55
+      ],
+      "about": "A commutative ring with identity has a maximal ideal exactly when it is nonzero.",
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.existence",
+        "ring.maximal.existence.proof"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "False for the zero ring, which has no proper ideal. The ring must be nonzero.",
+        "corrected": [
+          "ring.maximal.existence",
+          "ring.maximal.existence.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.maximal.existence.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 429,
+      "id": "R.t2.26.above",
+      "kind": "result",
+      "pdf": [
+        55,
+        55
+      ],
+      "about": "Every proper ideal of a commutative ring lies in a maximal ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.above",
+        "ring.maximal.above.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.maximal.above.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 429,
+      "id": "R.t2.26.separating",
+      "kind": "result",
+      "pdf": [
+        55,
+        55
+      ],
+      "about": "For a proper ideal disjoint from a nonempty set there is a maximal ideal among those separating the two.",
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.separation",
+        "ring.maximal.separation.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.maximal.separation.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 429,
+      "id": "R.n2.separating-not-maximal",
+      "kind": "remark",
+      "pdf": [
+        55,
+        55
+      ],
+      "about": "A maximal separating ideal need not be a maximal ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.false-separator",
+        "ring.maximal.false-separator.witness"
+      ]
+    },
+    {
+      "ticket": 429,
+      "id": "R.e2.27",
+      "kind": "example",
+      "pdf": [
+        55,
+        55
+      ],
+      "about": "The ideal generated by 2 and x is maximal in the integer polynomials.",
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.parity",
+        "ring.maximal.parity.proof",
+        "x.ring.maximal.parity",
+        "x.ring.maximal.parity.solution"
+      ]
+    },
+    {
+      "ticket": 429,
+      "id": "R.e2.28",
+      "kind": "example",
+      "pdf": [
+        56,
+        56
+      ],
+      "about": "Units, zero divisors and maximal ideals of the integers mod n; the maximal ones are generated by the primes dividing n, and a nonprime can generate the same ideal as a prime.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.units-mod-n-form-a-group",
+        "fld.frobenius.unit",
+        "fld.frobenius.unit.proof",
+        "ring.maximal.partition",
+        "ring.maximal.partition.proof",
+        "ring.maximal.reduction",
+        "ring.maximal.reduction.proof",
+        "ring.maximal.residues",
+        "ring.maximal.residues.proof",
+        "ring.maximal.prime",
+        "ring.maximal.prime.proof",
+        "ring.maximal.six"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "It is said that Z\\_n has no maximal ideal when n is prime. Then Z\\_n is a field and {0} is its maximal ideal, generated by the prime n itself; the final description by primes dividing n is right for every n > 1. The sentence that Z\\_n is not a domain also needs n composite. The maximality step is unsound: a nonunit r can divide p in Z\\_n (4 divides 2 in Z\\_6). Argue instead that Z\\_n modulo the ideal of p is Z\\_p, a field. The prime divisor argument also omits a zero representative of the generator. Use a prime divisor of gcd(0,n) = n in that case.",
+        "corrected": [
+          "ring.maximal.partition",
+          "ring.maximal.partition.proof",
+          "ring.maximal.reduction",
+          "ring.maximal.reduction.proof",
+          "ring.maximal.residues",
+          "ring.maximal.residues.proof",
+          "ring.maximal.prime",
+          "ring.maximal.prime.proof",
+          "ring.maximal.six"
+        ]
+      },
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "fld.frobenius.unit.proof",
+          "ring.maximal.partition.proof",
+          "ring.maximal.reduction.proof",
+          "ring.maximal.residues.proof",
+          "ring.maximal.prime.proof"
+        ],
+        "note": "A generator and the modulus share an integer prime. Reduction to the corresponding prime field replaces the invalid divisibility step."
+      }
+    },
+    {
+      "ticket": 432,
+      "id": "R.n2.local-ring",
+      "kind": "remark",
+      "pdf": [
+        56,
+        56
+      ],
+      "about": "Local ring: a commutative ring with exactly one maximal ideal; the set of nonunits of a ring.",
+      "status": "exact",
+      "atoms": [
+        "ring.local"
+      ]
+    },
+    {
+      "ticket": 432,
+      "id": "R.n2.local-nonunits",
+      "kind": "remark",
+      "pdf": [
+        56,
+        57
+      ],
+      "about": "The maximal ideal of a local ring is the set of nonunits, and conversely a ring whose nonunits form an ideal is local.",
+      "status": "exact",
+      "atoms": [
+        "ring.local.nonunits",
+        "ring.local.nonunits.proof"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "\"All ideals lie in the nonunit set\" must read all proper ideals.",
+        "where": "proof",
+        "corrected": [
+          "ring.local.nonunits.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 432,
+      "id": "R.t2.29",
+      "kind": "result",
+      "pdf": [
+        57,
+        57
+      ],
+      "about": "A nonzero commutative ring is local exactly when its nonunits form an ideal, which is then the maximal ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.local.nonunits",
+        "ring.local.nonunits.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.local.nonunits.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 432,
+      "id": "R.e2.30",
+      "kind": "example",
+      "pdf": [
+        57,
+        57
+      ],
+      "about": "Every field is local.",
+      "status": "exact",
+      "atoms": [
+        "ring.local.field"
+      ]
+    },
+    {
+      "ticket": 432,
+      "id": "R.e2.31",
+      "kind": "example",
+      "pdf": [
+        57,
+        57
+      ],
+      "about": "The integers modulo a power of a prime are a local ring with the multiples of p as maximal ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.local.prime-power"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "The exponent must be at least 1: for exponent 0 the ring is zero and not local.",
+        "where": "claim",
+        "corrected": [
+          "ring.local.prime-power"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.local.prime-power"
+        ]
+      }
+    },
+    {
+      "ticket": 432,
+      "id": "R.e2.32",
+      "kind": "example",
+      "pdf": [
+        57,
+        57
+      ],
+      "about": "The germs at 0 of continuous functions form a local ring whose nonunits are the germs vanishing at 0.",
+      "status": "exact",
+      "atoms": [
+        "ring.local.germs",
+        "ring.local.germs.proof"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.local.germs.proof"
+        ],
+        "note": "The ideal check is left to the reader."
+      }
+    },
+    {
+      "ticket": 432,
+      "id": "R.e2.33",
+      "kind": "example",
+      "pdf": [
+        57,
+        57
+      ],
+      "about": "The rationals with odd denominator form a local ring.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.local.odd-denominators.solution"
+      ]
+    },
+    {
+      "ticket": 432,
+      "id": "R.t2.34",
+      "kind": "result",
+      "pdf": [
+        57,
+        57
+      ],
+      "about": "Four equivalent conditions for a nonzero commutative ring: local; nonunits form an ideal; nonunits closed under addition; a or 1 - a is a unit for every a.",
+      "status": "exact",
+      "atoms": [
+        "ring.local.criteria",
+        "ring.local.criteria.proof"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "In the last step the proof says rx lies in M. It does not (otherwise 1 would). What is used, and true, is that rx is a nonunit because x is a nonunit.",
+        "where": "proof",
+        "corrected": [
+          "ring.local.criteria.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.local.criteria.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.n2.domain-condition",
+      "kind": "remark",
+      "pdf": [
+        57,
+        58
+      ],
+      "about": "R/I is a domain exactly when I is proper and each product in I has a factor in I.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.quotient-domain",
+        "ring.spec.quotient-domain.proof",
+        "ring.spec.false-improper",
+        "ring.spec.false-improper.witness"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "The derivation forgets that a domain is nonzero: I = R satisfies the displayed condition while R/R is the zero ring. Properness belongs in the equivalence.",
+        "corrected": [
+          "ring.spec.quotient-domain",
+          "ring.spec.false-improper.witness"
+        ]
+      },
+      "record": "R.p058-061.spectrum",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.spec.quotient-domain.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.n2.prime-ideal",
+      "kind": "remark",
+      "pdf": [
+        58,
+        58
+      ],
+      "about": "Prime ideals of a commutative ring and the prime spectrum.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.prime"
+      ]
+    },
+    {
+      "ticket": 434,
+      "id": "R.n2.domain-zero-prime",
+      "kind": "remark",
+      "pdf": [
+        58,
+        58
+      ],
+      "about": "A commutative ring is a domain exactly when its zero ideal is prime.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.zero",
+        "ring.spec.zero.proof",
+        "ring.factors.false-every-prime.witness"
+      ]
+    },
+    {
+      "ticket": 434,
+      "id": "R.t2.36.domain",
+      "kind": "result",
+      "pdf": [
+        58,
+        58
+      ],
+      "about": "R/I is a domain exactly when I is prime.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.quotient-domain",
+        "ring.spec.quotient-domain.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.spec.quotient-domain.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.t2.36.maximal",
+      "kind": "result",
+      "pdf": [
+        58,
+        58
+      ],
+      "about": "Every maximal ideal of a commutative ring is prime.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.maximal",
+        "ring.spec.maximal.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.spec.maximal.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.n2.prime-integers",
+      "kind": "remark",
+      "pdf": [
+        58,
+        58
+      ],
+      "about": "A positive integer p > 1 is prime exactly when its ideal in the integers is prime.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.integers",
+        "ring.spec.integers.proof",
+        "ring.factors.prime-irreducible"
+      ],
+      "note": "The page tests divisibility of a product. The atom uses the positive-divisor definition of a prime number and quotes Euclid’s lemma for the forward implication."
+    },
+    {
+      "ticket": 434,
+      "id": "R.e2.37",
+      "kind": "example",
+      "pdf": [
+        58,
+        59
+      ],
+      "about": "In the Gaussian integers the ideal generated by 1 + i is prime, by a parity argument on norms.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.gaussian",
+        "ring.spec.gaussian.proof"
+      ],
+      "print": {
+        "fault": "incomplete",
+        "note": "The ideal is not shown to be proper. It is, since 1 has norm 1 and every element of the ideal has even norm.",
+        "where": "proof",
+        "corrected": [
+          "ring.spec.gaussian.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.spec.gaussian.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.e2.38",
+      "kind": "example",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "In the integer polynomials the ideal of x is prime and not maximal.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.indeterminate",
+        "ring.spec.indeterminate.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.spec.indeterminate.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.t2.39.products",
+      "kind": "result",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "A proper ideal is prime exactly when a binary or finite ideal product it contains has a factor it contains.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.products",
+        "ring.spec.products.proof",
+        "ring.spec.false-improper",
+        "ring.spec.false-improper.witness"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "P must be assumed proper: P = R satisfies the condition on ideals and is not prime.",
+        "corrected": [
+          "ring.spec.products",
+          "ring.spec.false-improper.witness"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "note": "Left to the reader. The printed exercise answer is indexed separately."
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.t2.39.intersections",
+      "kind": "result",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "A prime ideal containing, or equal to, a finite intersection of ideals contains, or equals, one of them.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.intersections",
+        "ring.spec.intersections.proof"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "note": "Left to the reader. The printed exercise answer is indexed separately."
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.t2.39.powers",
+      "kind": "result",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "A prime ideal containing a positive power of a contains a; so it contains every nilpotent.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.powers",
+        "ring.spec.powers.proof",
+        "geo.vanish.prime",
+        "geo.vanish.prime.proof"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "note": "Left to the reader."
+      }
+    },
+    {
+      "ticket": 445,
+      "id": "R.n2.multiplicative-set",
+      "kind": "remark",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "Multiplicative set: contains 1 and is closed under multiplication; {1} is one.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.multiplicative"
+      ]
+    },
+    {
+      "ticket": 445,
+      "id": "R.n2.prime-separation",
+      "kind": "remark",
+      "pdf": [
+        59,
+        60
+      ],
+      "about": "An ideal maximal among those missing a multiplicative set is prime, because two failing factors would multiply into both the set and the ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.separation",
+        "ring.spec.separation.proof"
+      ]
+    },
+    {
+      "ticket": 445,
+      "id": "R.t2.40",
+      "kind": "result",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "Every maximal separating ideal for a multiplicative set is a prime ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.separation",
+        "ring.spec.separation.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.spec.separation.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 445,
+      "id": "R.n2.separation-two-uses",
+      "kind": "remark",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "One construction gives maximal ideals for X = {1} and prime ideals for any multiplicative X.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.two-uses",
+        "ring.spec.separation"
+      ]
+    },
+    {
+      "ticket": 445,
+      "id": "R.n2.radical-of-class",
+      "kind": "remark",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "The radical attached to a class of ideals: the intersection of its members.",
+      "status": "exact",
+      "atoms": [
+        "ring.radical.family"
+      ]
+    },
+    {
+      "ticket": 445,
+      "id": "R.n2.two-radicals",
+      "kind": "remark",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "The nilradical as intersection of all primes, the Jacobson radical as intersection of all maximal ideals, and the inclusion of the first in the second.",
+      "status": "exact",
+      "atoms": [
+        "ring.nilradical",
+        "ring.jacobson",
+        "ring.nilradical.jacobson",
+        "ring.nilradical.jacobson.proof"
+      ]
+    },
+    {
+      "ticket": 445,
+      "id": "R.n2.nilradical-argument",
+      "kind": "remark",
+      "pdf": [
+        60,
+        61
+      ],
+      "about": "A non-nilpotent element is missed by some prime, found by separating {0} from its powers.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.radical",
+        "ring.spec.radical.proof",
+        "ring.spec.separation"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The separating family is printed with M in place of X, the set of powers of a.",
+        "corrected": [
+          "ring.spec.radical.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 445,
+      "id": "R.t2.41",
+      "kind": "result",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "In a commutative ring the intersection of the prime ideals is the set of nilpotent elements.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.radical",
+        "ring.spec.radical.proof",
+        "ring.spec.powers",
+        "ring.nilradical"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.spec.radical.proof"
+        ],
+        "note": "Writes Nil(R) for the intersection of primes and uses X throughout for the powers."
+      }
+    },
+    {
+      "ticket": 445,
+      "id": "R.n2.quotient-by-nilradical",
+      "kind": "remark",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "The quotient by the nilradical has no nonzero nilpotent.",
+      "status": "exact",
+      "atoms": [
+        "ring.nilradical.quotient",
+        "ring.nilradical.quotient.proof",
+        "ring.spec.nil"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.nilradical.quotient.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 446,
+      "id": "R.n2.jacobson-argument",
+      "kind": "remark",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "Why 1 - ra is a unit for every r exactly when a lies in every maximal ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.jacobson.units"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.jacobson.units.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 446,
+      "id": "R.t2.42",
+      "kind": "result",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "The Jacobson radical consists of the a for which 1 - ra is a unit for all r.",
+      "status": "exact",
+      "atoms": [
+        "ring.jacobson.units"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.jacobson.units.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 446,
+      "id": "R.t2.43",
+      "kind": "result",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "The nilradical lies in the Jacobson radical; so 1 - ra is a unit for nilpotent a and any r.",
+      "status": "exact",
+      "atoms": [
+        "ring.nilradical.jacobson",
+        "ring.jacobson.nilpotent",
+        "ring.jacobson.strict"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.nilradical.jacobson.proof",
+          "ring.jacobson.nilpotent.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 446,
+      "id": "R.n2.jacobson-quotient",
+      "kind": "remark",
+      "pdf": [
+        61,
+        62
+      ],
+      "about": "Two proofs that R modulo its Jacobson radical has zero Jacobson radical: by the correspondence of maximal ideals, and by lifting units.",
+      "status": "exact",
+      "atoms": [
+        "ring.jacobson.quotient",
+        "ring.jacobson.lift-unit"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.jacobson.quotient.proof-by-lifting",
+          "ring.jacobson.quotient.proof-by-correspondence",
+          "ring.jacobson.lift-unit.proof"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "proof",
+        "note": "With z = y(1 − rx) − 1 the product is 1 + z. Apply the unit criterion to z with multiplier −1 to obtain that sign.",
+        "corrected": [
+          "ring.jacobson.lift-unit.proof",
+          "ring.jacobson.quotient.proof-by-lifting"
+        ]
+      }
+    },
+    {
+      "ticket": 446,
+      "id": "R.t2.44",
+      "kind": "result",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "The Jacobson radical of R modulo its Jacobson radical is zero.",
+      "status": "exact",
+      "atoms": [
+        "ring.jacobson.quotient",
+        "ring.jacobson.lift-unit"
+      ],
+      "print": {
+        "fault": "incomplete",
+        "note": "Commutativity is omitted from the statement, although the definition and proof assume it.",
+        "where": "claim",
+        "corrected": [
+          "ring.jacobson.quotient"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.jacobson.quotient.proof-by-lifting",
+          "ring.jacobson.quotient.proof-by-correspondence",
+          "ring.jacobson.lift-unit.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 446,
+      "id": "R.n2.associates-recalled",
+      "kind": "remark",
+      "pdf": [
+        62,
+        63
+      ],
+      "about": "Mutual divisors against associates (unit multiples); every domain is strongly associate.",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.unit-related",
+        "ring.factors.strongly-associate",
+        "ring.factors.unit-implies-associates",
+        "ring.factors.domain-strong",
+        "ring.factors.false-unit-multiple",
+        "ring.factors.false-unit-multiple.witness",
+        "ring.factors.associates",
+        "ring.factors.prime-is-irreducible.proof"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "From b(1 - st) = 0 in a domain the text gets st = 1 without excluding b = 0. For b = 0 both elements are 0 and the claim is trivial.",
+        "where": "proof",
+        "corrected": [
+          "ring.factors.domain-strong.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.factors.unit-implies-associates.proof",
+          "ring.factors.domain-strong.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 423,
+      "id": "R.x2.1",
+      "kind": "exercise",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "Compare ideals and subrings when rings need no identity.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.without-one",
+        "x.ring.ideals.without-one.solution"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          63,
+          63
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.without-one.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 423,
+      "id": "R.x2.2",
+      "kind": "exercise",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "For which a and b do the continuous functions with f(a) = b form an ideal of the continuous real functions?",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.evaluation",
+        "x.ring.ideals.evaluation.solution"
+      ],
+      "print": {
+        "fault": "incomplete",
+        "note": "The missing equality is g(a)b = b. The constant function with value b supplies a member to multiply.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.ideals.evaluation.solution"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          63,
+          63
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.evaluation.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 423,
+      "id": "R.x2.3",
+      "kind": "exercise",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "The annihilator of a nonempty subset of a commutative ring is an ideal.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.annihilator",
+        "x.ring.ideals.annihilator.solution",
+        "ring.ideals.annihilator"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          63,
+          63
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.annihilator.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 446,
+      "id": "R.n2.unit-from-radical",
+      "kind": "remark",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "If 1 - st lies in the Jacobson radical then s is a unit, so mutual divisors related by s and t are associates.",
+      "status": "exact",
+      "atoms": [
+        "ring.jacobson.factor"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.jacobson.factor.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 446,
+      "id": "R.t2.45",
+      "kind": "result",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "A commutative ring whose zero divisors all lie in its Jacobson radical is strongly associate.",
+      "status": "exact",
+      "atoms": [
+        "ring.jacobson.strong"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.jacobson.strong.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 426,
+      "id": "R.x2.4",
+      "kind": "exercise",
+      "pdf": [
+        64,
+        64
+      ],
+      "about": "Rationals with odd denominator form a subring S; those with even numerator as well form an ideal T; describe the quotient.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.quotient.fractions",
+        "x.ring.quotient.fractions.solution",
+        "ring.quotient.false-rational",
+        "ring.quotient.false-rational.witness"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "The exercise asks to show that T is an ideal of the rationals and to describe the rationals modulo T. The rationals are a field and T is neither 0 nor everything, so this is false: 2 times 1/2 is 1, not in T. T is an ideal of S (the printed computation only multiplies by elements of S), and S/T has two elements, isomorphic to Z\\_2. The printed answer does not describe the quotient.",
+        "where": "claim",
+        "corrected": [
+          "x.ring.quotient.fractions",
+          "x.ring.quotient.fractions.solution",
+          "ring.quotient.false-rational.witness"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          64,
+          64
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.ring.quotient.fractions.solution"
+        ],
+        "note": "Completes the subring check and computes the quotient by numerator parity."
+      }
+    },
+    {
+      "ticket": 430,
+      "id": "R.x2.7.a",
+      "kind": "exercise",
+      "pdf": [
+        64,
+        64
+      ],
+      "about": "The ideals of the even integers, a ring without identity, are principal.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.even",
+        "x.ring.ideals.even.solution",
+        "ring.ideals.nonunital-generator",
+        "ring.ideals.even",
+        "grp.foundations.subgroups-of-z",
+        "ring.chains.integers"
+      ],
+      "print": {
+        "fault": "incomplete",
+        "note": "The meaning of principal changes between the parts. If the ideal of a is the least one containing a, it is all integer multiples of a and the claim is right. With the set of products (2k)a, which the answer uses in part b, the whole ring is not principal. The zero ideal also needs the generator 0.",
+        "where": "answer",
+        "corrected": [
+          "ring.ideals.nonunital-generator"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          64,
+          64
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.even.solution",
+          "grp.foundations.subgroups-of-z.proof-least-positive-element"
+        ],
+        "note": "The cited subgroup classification performs the division by the least positive member."
+      }
+    },
+    {
+      "ticket": 430,
+      "id": "R.x2.7.b",
+      "kind": "exercise",
+      "pdf": [
+        64,
+        64
+      ],
+      "about": "Does the ring of even integers have an ideal contained in no maximal ideal?",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.even-maximal",
+        "x.ring.ideals.even-maximal.solution",
+        "ring.ideals.even-maximal",
+        "ring.ideals.false-four",
+        "ring.ideals.false-four.witness",
+        "ring.ideals.false-product-generator",
+        "ring.ideals.false-product-generator.witness",
+        "ring.ideals.zero-product-rationals",
+        "ring.ideals.no-maximal"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "The claim is false. The ideals of E are the sets 2mZ, and the maximal ones are 2pZ for p prime. Every 2mZ with m > 1 lies in 2pZ for a prime p dividing m, and {0} lies in all of them. The printed example is 4Z, which is itself maximal (p = 2). A correct example of the phenomenon is the additive group of the rationals with zero multiplication: its ideals are its subgroups and none is maximal.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.even-maximal"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          64,
+          64
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.ring.ideals.even-maximal.solution"
+        ],
+        "note": "The printed candidate 4ℤ is maximal in the even integers. The solution classifies all proper ideals instead and locates a maximal ideal above each."
+      }
+    },
+    {
+      "ticket": 433,
+      "id": "R.x2.5",
+      "kind": "exercise",
+      "pdf": [
+        64,
+        64
+      ],
+      "about": "In a commutative ring the principal ideals of a and b multiply to that of ab.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.crt.principal",
+        "x.ring.crt.principal.solution",
+        "ring.crt.principal",
+        "ring.crt.principal.proof"
+      ],
+      "print": {
+        "fault": "incomplete",
+        "note": "The answer checks single products (ra)(sb) only; the product ideal consists of finite sums of them, which also lie in the ideal of ab.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.crt.principal",
+          "x.ring.crt.principal.solution",
+          "ring.crt.principal",
+          "ring.crt.principal.proof"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          64,
+          64
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.crt.principal.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 433,
+      "id": "R.x2.6",
+      "kind": "exercise",
+      "pdf": [
+        64,
+        64
+      ],
+      "about": "Multiplication of ideals distributes over their sum.",
+      "status": "stronger",
+      "atoms": [
+        "x.ring.crt.distribute",
+        "x.ring.crt.distribute.solution",
+        "ring.crt.distribute",
+        "ring.crt.distribute.proof"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          64,
+          64
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.crt.distribute.solution"
+        ]
+      },
+      "note": "Both orders are included. The printed identity fixes the factor on the left."
+    },
+    {
+      "ticket": 445,
+      "id": "R.x2.8",
+      "kind": "exercise",
+      "pdf": [
+        64,
+        64
+      ],
+      "about": "A unit plus a nilpotent element is a unit.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.nilradical.sum",
+        "x.ring.nilradical.sum.solution",
+        "ring.nilradical.false-sum",
+        "ring.nilradical.false-sum.witness",
+        "ring.nilradical.sum",
+        "ring.nilradical.sum.proof"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "Stated for any ring, but the answer uses prime ideals of a commutative ring and the claim is false without commutativity: in the 2 by 2 matrices the unit with rows (0,1),(1,0) plus the nilpotent with rows (0,-1),(0,0) has a zero row. It holds in commutative rings, and more generally when the two elements commute. Also, \"avoids every prime, so is a unit\" uses that a nonunit lies in a maximal ideal.",
+        "corrected": [
+          "x.ring.nilradical.sum",
+          "x.ring.nilradical.sum.solution",
+          "ring.nilradical.false-sum.witness"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          64,
+          64
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.nilradical.sum.solution",
+          "ring.nilradical.sum.proof"
+        ],
+        "note": "Prime avoidance in the commutative case. A prime above a hypothetical nonunit comes from separating its principal ideal from the identity. Adds the commuting-pair proof and matrix obstruction."
+      }
+    },
+    {
+      "ticket": 430,
+      "id": "R.x2.9",
+      "kind": "exercise",
+      "pdf": [
+        65,
+        65
+      ],
+      "about": "Polynomials in two variables over a field do not form a principal ideal domain.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.two-variables",
+        "x.ring.ideals.two-variables.solution",
+        "ring.ideals.two-variables"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          65,
+          65
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.ring.ideals.two-variables.solution"
+        ]
+      },
+      "note": "Both arguments remove the second variable by degree. Instead of repeating the degree comparison in the first variable, the solution compares the coefficient of the second variable to force a unit."
+    },
+    {
+      "ticket": 433,
+      "id": "R.x2.10",
+      "kind": "exercise",
+      "pdf": [
+        65,
+        65
+      ],
+      "about": "Is the m-th power of a principal ideal generated by the m-th power of the generator, and does the like hold for two generators?",
+      "status": "exact",
+      "atoms": [
+        "x.ring.crt.powers",
+        "x.ring.crt.powers.solution",
+        "ring.crt.principal-power",
+        "ring.crt.principal-power.proof",
+        "ring.crt.false-single-power",
+        "ring.crt.false-single-power.witness",
+        "ring.crt.false-pair-any-ring",
+        "ring.crt.false-pair-any-ring.witness",
+        "ring.crt.false-pair-power",
+        "ring.crt.false-pair-power.witness"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "The first claim needs commutativity. In the real 2 by 2 matrices let a have its only nonzero entry 1 at place (1,2): a generates the whole ring, so its powers are the whole ring, but a^2 = 0. The answer commutes factors. The sets shown for the powers must be closed under sums. The counterexample for two generators is taken in the same noncommutative ring; a commutative one is the ideal of 2 and x in the integer polynomials, where 2x lies in the square but not in the ideal of 4 and x^2.",
+        "where": "claim",
+        "corrected": [
+          "x.ring.crt.powers",
+          "x.ring.crt.powers.solution",
+          "ring.crt.principal-power",
+          "ring.crt.principal-power.proof",
+          "ring.crt.false-single-power",
+          "ring.crt.false-single-power.witness",
+          "ring.crt.false-pair-any-ring",
+          "ring.crt.false-pair-any-ring.witness",
+          "ring.crt.false-pair-power",
+          "ring.crt.false-pair-power.witness"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          65,
+          65
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.ring.crt.powers.solution"
+        ],
+        "note": "The printed answer collects all factors at once. We induct using the two-factor identity with finite sums, retain the matrix pair and add a single matrix obstruction and the commutative example (2,x)."
+      }
+    },
+    {
+      "ticket": 445,
+      "id": "R.x2.11",
+      "kind": "exercise",
+      "pdf": [
+        65,
+        66
+      ],
+      "about": "Directly, without prime ideals: the nilpotent elements of a commutative ring form an ideal.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.nilradical.ideal",
+        "x.ring.nilradical.ideal.solution",
+        "tech.expand-a-power-of-a-sum-of-commuting-nilpotents",
+        "ring.nilradical.ideal",
+        "ring.nilradical.ideal.proof"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The binomial coefficient is printed with top n; it must be 2n.",
+        "corrected": [
+          "x.ring.nilradical.ideal",
+          "x.ring.nilradical.ideal.solution"
+        ],
+        "where": "answer"
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          65,
+          66
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.nilradical.ideal.solution",
+          "ring.nilradical.ideal.proof"
+        ],
+        "note": "Uses the corrected binomial coefficient with top 2n and supplies the ideal closure details."
+      }
+    },
+    {
+      "ticket": 429,
+      "id": "R.x2.13",
+      "kind": "exercise",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "A commutative ring is the disjoint union of its units and the union of its maximal ideals. The unrestricted claim fails for matrices.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maximal.nonunits",
+        "x.ring.maximal.nonunits.solution",
+        "ring.maximal.nonunits",
+        "ring.maximal.nonunits.proof",
+        "ring.maximal.false-partition",
+        "ring.maximal.false-partition.witness"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "The maximal and prime ideal discussion assumes commutativity on PDF page 53. The exercise says only “ring”, so the stand-alone version makes that condition explicit. In the real 2 by 2 matrices the first diagonal matrix unit has no inverse and generates the whole two-sided ideal, so the unrestricted claim fails. The answer also leaves out that a maximal ideal contains no unit.",
+        "corrected": [
+          "x.ring.maximal.nonunits",
+          "x.ring.maximal.nonunits.solution",
+          "ring.maximal.nonunits",
+          "ring.maximal.nonunits.proof",
+          "ring.maximal.false-partition",
+          "ring.maximal.false-partition.witness"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          66,
+          66
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.maximal.nonunits.solution"
+        ],
+        "note": "The same principal ideal argument now excludes units from proper ideals."
+      }
+    },
+    {
+      "ticket": 432,
+      "id": "R.x2.14",
+      "kind": "exercise",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "The rationals with odd denominator form a ring; find its nonunits and show it is local.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.local.odd-denominators",
+        "x.ring.local.odd-denominators.solution"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "The printed answer calls the set with odd numerators, which is the set of units, an ideal. The ideal is its complement: the fractions with even numerator and odd denominator.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.local.odd-denominators.solution"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          66,
+          66
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.local.odd-denominators.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 433,
+      "id": "R.x2.12",
+      "kind": "exercise",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "An ideal is nilpotent exactly when for some m every product of m of its elements is zero.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.crt.nilpotent",
+        "x.ring.crt.nilpotent.solution",
+        "ring.crt.nilpotent",
+        "ring.crt.nilpotent-test",
+        "ring.crt.nilpotent-test.proof"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          66,
+          66
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.crt.nilpotent.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 432,
+      "id": "R.x2.15",
+      "kind": "exercise",
+      "pdf": [
+        66,
+        67
+      ],
+      "about": "If R is local then so is its ring of formal power series, since a series is a unit exactly when its constant term is.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.local.series",
+        "x.ring.local.series.solution"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          66,
+          67
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.local.series.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 423,
+      "id": "R.x2.18",
+      "kind": "exercise",
+      "pdf": [
+        67,
+        67
+      ],
+      "about": "The sum of a subring and an ideal is a subring, not always an ideal.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.subring-sum",
+        "x.ring.ideals.subring-sum.solution"
+      ],
+      "print": {
+        "fault": "incomplete",
+        "note": "The first mixed product is printed as i·s instead of i·t. The decomposition of 1 establishes membership of 1, but the last line names zero. A counterexample to absorption is also missing.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.ideals.subring-sum.solution"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          67,
+          67
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.subring-sum.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 423,
+      "id": "R.x2.19",
+      "kind": "exercise",
+      "pdf": [
+        67,
+        67
+      ],
+      "about": "A subring of the Gaussian integers that is not an ideal.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.gaussian",
+        "x.ring.ideals.gaussian.solution"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          67,
+          67
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.gaussian.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 423,
+      "id": "R.x2.20",
+      "kind": "exercise",
+      "pdf": [
+        67,
+        67
+      ],
+      "about": "Prove that a commutative ring with 0 and 1 distinct is a field exactly when it is simple.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.field",
+        "x.ring.ideals.field.solution"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          67,
+          67
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.field.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 429,
+      "id": "R.x2.17",
+      "kind": "exercise",
+      "pdf": [
+        67,
+        67
+      ],
+      "about": "Prove that 2 and x generate a maximal ideal of the integer polynomials.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maximal.parity",
+        "x.ring.maximal.parity.solution"
+      ],
+      "print": {
+        "fault": "incomplete",
+        "note": "The answer does not check that the ideal is proper, and says that the odd constant term equals 1 where it should say that 1 lies in J.",
+        "corrected": [
+          "x.ring.maximal.parity",
+          "x.ring.maximal.parity.solution"
+        ],
+        "where": "answer"
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          67,
+          67
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.maximal.parity.solution"
+        ],
+        "note": "Check properness before using the odd constant to obtain one by subtraction."
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.x2.16",
+      "kind": "exercise",
+      "pdf": [
+        67,
+        67
+      ],
+      "about": "For m positive, prove that the ideal generated by m in the integers is prime exactly when m is a prime number.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.spec.integers",
+        "x.ring.spec.integers.solution",
+        "ring.factors.prime-irreducible",
+        "ring.spec.integers",
+        "ring.spec.integers.proof",
+        "ring.spec.false-sign",
+        "ring.spec.false-sign.witness"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "True up to sign: the ideal of -2 is prime. Take m positive. In the converse m = 1 must also be excluded, because the ideal would not be proper.",
+        "corrected": [
+          "x.ring.spec.integers",
+          "x.ring.spec.integers.solution",
+          "ring.spec.false-sign.witness"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          67,
+          67
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.spec.integers.solution",
+          "ring.spec.integers.proof"
+        ],
+        "note": "Uses positive factors, excludes one and explains how to change the generator sign."
+      }
+    },
+    {
+      "ticket": 426,
+      "id": "R.x2.21",
+      "kind": "exercise",
+      "pdf": [
+        67,
+        68
+      ],
+      "about": "The integers modulo the ideal of n are isomorphic to the ring of residues with operations modulo n.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.quotient.residues",
+        "x.ring.quotient.residues.solution",
+        "ring.residues.quotient",
+        "grp.homs.eg-cyclic-groups-as-quotients-of-z"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          68,
+          68
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.quotient.residues.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 426,
+      "id": "R.x2.22",
+      "kind": "exercise",
+      "pdf": [
+        68,
+        68
+      ],
+      "about": "Describe the integer polynomials modulo the ideal generated by kx, for k at least 1.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.quotient.kx",
+        "x.ring.quotient.kx.solution",
+        "ring.quotient.false-reduction",
+        "ring.quotient.false-reduction.witness"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "The printed answer, polynomials over Z\\_k, is wrong. The ideal of kx contains no nonzero constant, so constant terms are not reduced: the class of k is not zero, whereas k = 0 in Z\\_k[x]. Only the coefficients of x, x^2 and so on are reduced modulo k. The quotient is the ring of pairs (c, f) with c an integer and f a polynomial over Z\\_k whose constant term is c modulo k, by p -> (p(0), p mod k). For k = 1 it is the integers, not the zero ring.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.quotient.kx",
+          "x.ring.quotient.kx.solution",
+          "ring.quotient.false-reduction.witness"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          68,
+          68
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.ring.quotient.kx.solution"
+        ],
+        "note": "Records the integral constant alongside the reduced polynomial."
+      }
+    },
+    {
+      "ticket": 426,
+      "id": "R.x2.23",
+      "kind": "exercise",
+      "pdf": [
+        68,
+        69
+      ],
+      "about": "The real polynomials modulo x^2 + 1 are isomorphic to the complex numbers.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.quotient.complex",
+        "x.ring.quotient.complex.solution"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          68,
+          69
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.quotient.complex.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 444,
+      "id": "R.x2.24",
+      "kind": "exercise",
+      "pdf": [
+        69,
+        69
+      ],
+      "about": "The ideals of a product of two rings are exactly the products of an ideal of each.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.product-ring",
+        "x.ring.ideals.product-ring.solution",
+        "ring.ideals.product-ring",
+        "ring.ideals.product-ring.proof"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          69,
+          69
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.product-ring.solution",
+          "ring.ideals.product-ring.proof"
+        ]
+      },
+      "print": {
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The two projected coordinates may come from different pairs. Add their isolated components for the reverse inclusion and check that each product of ideals is an ideal.",
+        "corrected": [
+          "ring.ideals.product-ring.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 444,
+      "id": "R.x2.25",
+      "kind": "exercise",
+      "pdf": [
+        69,
+        69
+      ],
+      "about": "A decomposition of a ring into two ideals meeting in {0} comes from orthogonal idempotents summing to 1, and conversely.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.split.roman",
+        "x.ring.split.roman.solution",
+        "ring.split.outward",
+        "ring.split.additive",
+        "ring.split.nonzero",
+        "ring.split.criterion"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "The idempotents are nonzero only if both ideals are. In the converse Re and Rf are in general only left ideals; they are two-sided exactly when e is central. Our atoms already correct both points.",
+        "where": "claim",
+        "corrected": [
+          "x.ring.split.roman.solution",
+          "ring.split.criterion",
+          "ring.split.nonzero.witness"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          69,
+          69
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.split.roman.solution"
+        ]
+      },
+      "record": "R.x2.25"
+    },
+    {
+      "ticket": 428,
+      "id": "R.x2.26.a",
+      "kind": "exercise",
+      "pdf": [
+        69,
+        70
+      ],
+      "about": "Intersecting with a sum of ideals contains the sum of the intersections.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.meet-sum",
+        "x.ring.ideals.meet-sum.solution",
+        "ring.ideals.false-distributivity",
+        "ring.ideals.false-distributivity.witness"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          70,
+          70
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.meet-sum.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 428,
+      "id": "R.x2.26.b",
+      "kind": "exercise",
+      "pdf": [
+        69,
+        70
+      ],
+      "about": "Adding to an intersection of ideals lands in the intersection of the sums.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.sum-meet",
+        "x.ring.ideals.sum-meet.solution",
+        "ring.ideals.false-distributivity",
+        "ring.ideals.false-distributivity.witness"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          70,
+          70
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.sum-meet.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 444,
+      "id": "R.x2.27.a",
+      "kind": "exercise",
+      "pdf": [
+        70,
+        70
+      ],
+      "about": "The ideals of the n by n matrices over R correspond, preserving inclusion, to the ideals of R.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.matrix-lattice",
+        "x.ring.ideals.matrix-lattice.solution",
+        "ring.ideals.matrix-lattice",
+        "ring.ideals.matrix-lattice.proof"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          70,
+          71
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.matrix-lattice.solution",
+          "ring.ideals.matrix-lattice.proof"
+        ]
+      },
+      "print": {
+        "fault": "false",
+        "where": "answer",
+        "note": "The sandwich requires M in K. The product E(i,j) M E(k,l) places M(j,k) at (i,l), not M(j,l) at (i,k). Right absorption and reassembly by finite sums also need justification.",
+        "corrected": [
+          "ring.ideals.matrix-lattice.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 444,
+      "id": "R.x2.27.b",
+      "kind": "exercise",
+      "pdf": [
+        70,
+        71
+      ],
+      "about": "The matrices over R modulo those over an ideal I are the matrices over R/I.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.matrix-quotient",
+        "x.ring.ideals.matrix-quotient.solution",
+        "ring.ideals.matrix-quotient",
+        "ring.ideals.matrix-quotient.proof"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "In several lines of the answer the coset is taken modulo all matrices over R; it must be modulo the matrices over I.",
+        "where": "answer",
+        "corrected": [
+          "ring.ideals.matrix-quotient.proof"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          70,
+          71
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.matrix-quotient.solution",
+          "ring.ideals.matrix-quotient.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.x2.28",
+      "kind": "exercise",
+      "pdf": [
+        71,
+        71
+      ],
+      "about": "An ideal is prime exactly when its complement behaves multiplicatively.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.spec.complement",
+        "x.ring.spec.complement.solution"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          71,
+          71
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.spec.complement.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.x2.29.a",
+      "kind": "exercise",
+      "pdf": [
+        71,
+        71
+      ],
+      "about": "Is an intersection of prime ideals prime?",
+      "status": "exact",
+      "atoms": [
+        "x.ring.spec.meet",
+        "x.ring.spec.meet.solution",
+        "ring.spec.false-intersection",
+        "ring.spec.false-intersection.witness"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          71,
+          71
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.spec.meet.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.x2.29.b",
+      "kind": "exercise",
+      "pdf": [
+        71,
+        71
+      ],
+      "about": "The intersection of a descending sequence of prime ideals is prime.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.spec.chain",
+        "x.ring.spec.chain.solution",
+        "ring.spec.chain",
+        "ring.spec.chain.proof"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          71,
+          71
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.spec.chain.solution"
+        ]
+      },
+      "note": "The proof for arbitrary nonempty chains specializes to the requested sequence.",
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "The answer switches from P to I for the prime ideals and also uses I for their intersection. The omitted properness follows because the intersection lies in the first proper ideal.",
+        "corrected": [
+          "x.ring.spec.chain.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.x2.30.a",
+      "kind": "exercise",
+      "pdf": [
+        71,
+        72
+      ],
+      "about": "Prove the ideal product criterion for a proper ideal.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.spec.products",
+        "x.ring.spec.products.solution",
+        "ring.spec.products",
+        "ring.spec.products.proof"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The exercise calls the result Theorem 2.38; it is 2.39. As there, P must be proper.",
+        "corrected": [
+          "x.ring.spec.products",
+          "ring.spec.products.proof",
+          "ring.spec.false-improper.witness"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          71,
+          72
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.spec.products.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.x2.30.b",
+      "kind": "exercise",
+      "pdf": [
+        71,
+        72
+      ],
+      "about": "Prove that a prime ideal containing, or equal to, a finite intersection contains, or equals, a member.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.spec.intersections",
+        "x.ring.spec.intersections.solution",
+        "ring.spec.intersections",
+        "ring.spec.intersections.proof"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          71,
+          72
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.spec.intersections.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.x2.31",
+      "kind": "exercise",
+      "pdf": [
+        72,
+        72
+      ],
+      "about": "The preimage of a prime ideal under a unital map of commutative rings is prime.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.spec.preimage",
+        "x.ring.spec.preimage.solution"
+      ],
+      "print": {
+        "fault": "incomplete",
+        "note": "The answer omits properness, which holds because 1 is sent to 1. The rings are commutative.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.spec.preimage.solution"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          72,
+          72
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.spec.preimage.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 434,
+      "id": "R.x2.32",
+      "kind": "exercise",
+      "pdf": [
+        72,
+        72
+      ],
+      "about": "For I inside J, J is prime in R exactly when J/I is prime in R/I.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.spec.transport",
+        "x.ring.spec.transport.solution"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          72,
+          72
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.spec.transport.solution"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "The product test alone omits properness. The quotient ideal contains the class of 1 exactly when J contains 1.",
+        "corrected": [
+          "x.ring.spec.transport.solution"
+        ]
+      }
+    },
+    {
+      "ticket": 445,
+      "id": "R.x2.33",
+      "kind": "exercise",
+      "pdf": [
+        72,
+        72
+      ],
+      "about": "The zero divisors of a ring form, with 0, a union of prime ideals.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.nilradical.divisors",
+        "x.ring.nilradical.divisors.solution",
+        "ring.nilradical.false-union",
+        "ring.nilradical.false-union.witness",
+        "ring.nilradical.divisors",
+        "ring.nilradical.divisors.proof"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "With the convention of this book a zero divisor is nonzero, so the set of zero divisors contains no ideal. The correct claim, for a nonzero commutative ring, is that the zero divisors together with 0 are a union of prime ideals. For a domain the union is the single prime {0}. The answer also switches between z and a.",
+        "corrected": [
+          "x.ring.nilradical.divisors",
+          "x.ring.nilradical.divisors.solution",
+          "ring.nilradical.false-union.witness"
+        ]
+      },
+      "task": "set",
+      "answer": {
+        "pdf": [
+          72,
+          72
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.ring.nilradical.divisors.solution",
+          "ring.nilradical.divisors.proof"
+        ],
+        "note": "Uses z throughout in place of the change to a and includes zero. X excludes zero and consists of the regular elements. The union ranges over all primes contained in the corrected set."
+      }
+    }
+  ]
+}

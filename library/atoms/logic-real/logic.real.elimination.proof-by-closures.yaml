@@ -1,0 +1,53 @@
+id: logic.real.elimination.proof-by-closures
+kind: proof
+cluster: logic-real
+status: draft
+title: The same small field in two large ones
+gist: The signs of polynomials in the parameters determine the real closure of the field they generate, and a solution
+  can be found in it.
+body: |-
+  *The idea*
+
+  Let $\varphi(y)$ be $\exists x\,\psi(x,y)$ with $\psi$ without quantifiers. As in the first proof it is enough to treat such formulas. Show that the truth of $\varphi(c)$ depends only on the signs of polynomials at $c$. Compactness then gives a formula.
+
+  *The argument*
+
+  *Step 1.* Let $S\subseteq R$ be real closed fields and $c\in S^m$. If $\psi(b,c)$ holds for some $b\in R$, then $\psi(b',c)$ holds for some $b'\in S$. Let $p_j(X)\in S[X]$ be the polynomials that occur in $\psi(X,c)$ and are not $0$. All roots of the $p_j$ in $R$ are algebraic over $S$, so they lie in $S$ by (d) of [[logic.real.closed]]. If $b\in S$, take $b'=b$. Otherwise $b$ lies between two consecutive roots, or on one side of all roots. There is $b'\in S$ in the same interval. By (b) of [[logic.real.closed]] the $p_j$ have the same signs at $b$ and at $b'$.
+
+  *Step 2.* Let $R$ and $R'$ be real closed, $c\in R^m$ and $c'\in R'^m$, and suppose that each polynomial over $\mathbb Z$ has the same sign at $c$ and at $c'$. If $\varphi(c)$ holds in $R$, then $\varphi(c')$ holds in $R'$. The fields $K=\mathbb Q(c)$ and $K'=\mathbb Q(c')$ are isomorphic as ordered fields. Let $S$ be the set of the elements of $R$ that are algebraic over $K$. It satisfies (c) of [[logic.real.closed]], since the roots there are algebraic. So $S$ is a real closure of $K$. The same holds for $S'\subseteq R'$. By [[logic.real.closure]] there is an isomorphism $S\to S'$ of ordered fields with $c\mapsto c'$. By the first step $\psi(b',c)$ holds for some $b'\in S$. Its image in $S'\subseteq R'$ shows that $\varphi(c')$ holds.
+
+  *Step 3.* There is a formula $\varphi^*$ without quantifiers as desired. Let $T$ be the set of the sentences that describe real closed fields by (c), and let $c$ be new constants. Let $\Gamma$ be the set of all sentences $\theta(c)$ without quantifiers that follow from $T\cup\{\varphi(c)\}$. We show that $\varphi(c)$ follows from $T\cup\Gamma$. Let $(R',c')$ be a model of $T\cup\Gamma$, and let $\Delta$ be the set of all sentences without quantifiers that are true in it. Then $T\cup\{\varphi(c)\}\cup\Delta$ has a model. Otherwise by compactness $T\cup\{\varphi(c)\}$ implies $\neg\delta$ for some $\delta\in\Delta$, so $\neg\delta\in\Gamma$, and both $\delta$ and $\neg\delta$ are true in $(R',c')$. By the second step $\varphi(c')$ holds in $R'$. By compactness finitely many members of $\Gamma$ are enough to imply $\varphi(c)$. Their conjunction is $\varphi^*$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.elimination
+compares:
+- logic.real.elimination.proof
+requires:
+- atom: logic.real.closure
+  capability: apply
+  reason: Identify the real closures of the same ordered field.
+- atom: logic.models.compactness
+  capability: apply
+  reason: Pass from truth in all models to one formula.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $S\subseteq R$ be real closed fields and $c\in S^m$.
+  title: One quantifier in a small field
+- id: s2
+  output: Let $R$ and $R'$ be real closed, $c\in R^m$ and $c'\in R'^m$, and suppose that each polynomial over $\mathbb
+    Z$ has the same sign at $c$ and at $c'$.
+  title: Two models with the same signs
+  after:
+  - s1
+- id: s3
+  output: There is a formula $\varphi^*$ without quantifiers as desired.
+  title: One formula
+  after:
+  - s2

@@ -1,0 +1,58 @@
+id: ring.residues.annihilator.proof
+kind: proof
+cluster: residues
+status: draft
+title: Dividing the modulus by a common factor
+gist: Divide the modulus by its gcd with the representative to find a factor that kills the class.
+body: |-
+  *The idea*
+
+  To make a product vanish modulo $n$, we need to supply enough factors to make it divisible by $n$. The gcd measures what the representative already supplies.
+
+  *The argument*
+
+  *Step 1.* A zero divisor cannot have a representative coprime to the modulus. If $\gcd(a,n)=1$, [[grp.foundations.units-mod-n-form-a-group]] gives an inverse $u$ of $[a]$. So for any $x$ with $[a]x=[0]$,
+  $$x=u([a]x)=u[0]=[0].$$
+  A zero divisor would require a nonzero $x$.
+
+  *Step 2.* When $d=\gcd(a,n)>1$, the class of $n/d$ is a nonzero annihilator. Write $a=dc$ and $n=db$. Since $d>1$, division gives $0<b<n$, so $[b]\ne[0]$. Now
+  $$ab=(dc)b=c(db)=cn,\qquad [a][b]=[0].$$
+  The other factor $[a]$ is also nonzero because $0<a<n$. These are exactly the two nonzero classes we need. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Exclude coprime representatives by their multiplicative inverses.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Reduce the multiple cn to zero in the residue ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude coprimality
+  output: A zero divisor cannot have a representative coprime to the modulus.
+  after: []
+- id: s2
+  title: Construct an annihilator
+  output: When $d=\gcd(a,n)>1$, the class of $n/d$ is a nonzero annihilator.
+  after: []
+hypotheses:
+- hypothesis: The modulus is at least two.
+  used_in: []
+  note: The bounds 0 < a < n already force n ≥ 2.
+- hypothesis: The representative lies strictly between zero and the modulus.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.residueDivisor
+  scope: For 0 < a < n the class is a zero divisor iff coprimality fails. In that case the class of n divided
+    by gcd(a,n) is nonzero and annihilates it. The unit test uses ZMod.isUnit_iff_coprime.
+proves: ring.residues.annihilator

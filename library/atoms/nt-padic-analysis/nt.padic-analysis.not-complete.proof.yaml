@@ -1,0 +1,44 @@
+id: nt.padic-analysis.not-complete.proof
+kind: proof
+cluster: nt-padic-analysis
+status: draft
+title: Elements of bounded degree
+gist: By Baire's theorem in a complete algebraic closure some ball would contain only elements of bounded degree,
+  but every ball contains elements of all degrees.
+body: |-
+  *The idea*
+
+  Let $A_n$ be the set of the elements of $\Omega$ of degree at most $n$ over $\mathbb Q_p$. Then $\Omega=\bigcup A_n$.
+
+  *The argument*
+
+  *Step 1.* Each $A_n$ is closed in $\Omega$. Let $\alpha_k\in A_n$ and $\alpha_k\to\alpha$. Each $\alpha_k$ is a zero of a polynomial $f_k$ of degree at most $n$ over $\mathbb Z_p$ in which some coefficient is a unit. As $\mathbb Z_p$ is compact, a subsequence of the $f_k$ converges to a polynomial $f$. Some coefficient of $f$ is a unit, so $f\ne0$. As $f_k(\alpha_k)\to f(\alpha)$, we have $f(\alpha)=0$ and $\alpha\in A_n$.
+
+  *Step 2.* No $A_n$ contains a ball. Let $\alpha\in\Omega$ have the degree $d$ over $\mathbb Q_p$. For $m\ge1$ let $\beta\in\Omega$ with $\beta^m=p$. As $|\beta|=p^{-1/m}$, the powers $1,\beta,\ldots,\beta^{m-1}$ have different sizes modulo integral powers of $p$, so they are linearly independent over $\mathbb Q_p$, and $\beta$ has the degree $m$. The element $\alpha+p^k\beta$ is as near to $\alpha$ as one likes. As $\beta\in\mathbb Q_p(\alpha,\alpha+p^k\beta)$, the degree of $\alpha+p^k\beta$ is at least $\frac md$. For large $m$ this is larger than $n$. So if $\Omega$ were complete, Baire's theorem would give a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  The completion of $\Omega$ is again algebraically closed. It is called $\mathbb C_p$, and it takes the place of the complex numbers.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.padic-analysis.not-complete
+requires:
+- atom: nt.padic-analysis.extension
+  capability: apply
+  reason: Know that sizes of algebraic elements are roots of powers of p.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Each $A_n$ is closed in $\Omega$.
+  title: Closed sets
+- id: s2
+  output: No $A_n$ contains a ball.
+  title: No ball inside

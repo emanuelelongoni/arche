@@ -1,0 +1,47 @@
+id: top.sheaves.sheafify.proof
+kind: proof
+cluster: top-sheaves
+status: draft
+title: Families of germs
+gist: A section of the new sheaf is a choice of one germ at each point that comes locally from sections.
+body: |-
+  *The idea*
+
+  A section of a sheaf is determined by its germs. So we take families of germs as sections.
+
+  *The argument*
+
+  *Step 1.* Let $F^+(U)$ be the set of all families $(g_x)_{x\in U}$ with $g_x\in F_x$ such that each point of $U$ has a neighbourhood $V\subseteq U$ and an $s\in F(V)$ with $g_x=s_x$ for all $x\in V$. This is a sheaf. Such families can be added and restricted. Families on sets $U_i$ that agree on the intersections define one family on the union, and the condition is local. The map $\theta$ sends $s\in F(U)$ to $(s_x)_{x\in U}$.
+
+  *Step 2.* $\theta_x$ is bijective for all $x$. A germ of $F^+$ at $x$ is given near $x$ by a section $s$ of $F$, so it is $\theta_x(s_x)$. If $\theta(s)=0$ near $x$, then $s_x=0$.
+
+  *Step 3.* Every morphism $\varphi:F\to G$ to a sheaf is $\psi\theta$ for exactly one $\psi$. Let $g=(g_x)\in F^+(U)$, and cover $U$ by $V_i$ with $s_i\in F(V_i)$ that represent $g$. The sections $\varphi(s_i)\in G(V_i)$ have the germs $\varphi_x(g_x)$. So they agree on the intersections by [[top.sheaves.stalks]] (a), and they are glued to a section $\psi(g)$, which has the germs $\varphi_x(g_x)$. So it does not depend on the choices. $\psi$ is a morphism with $\psi\theta=\varphi$. It is unique, since $\psi(g)$ must be $\varphi(s_i)$ on $V_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: top.sheaves.sheafify
+requires:
+- atom: top.sheaves.stalks
+  capability: apply
+  reason: Compare sections by their germs.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $F^+(U)$ be the set of all families $(g_x)_{x\in U}$ with $g_x\in F_x$ such that each point of $U$
+    has a neighbourhood $V\subseteq U$ and an $s\in F(V)$ with $g_x=s_x$ for all $x\in V$.
+  title: The sheaf
+- id: s2
+  output: $\theta_x$ is bijective for all $x$.
+  title: The stalks
+  after:
+  - s1
+- id: s3
+  output: Every morphism $\varphi:F\to G$ to a sheaf is $\psi\theta$ for exactly one $\psi$.
+  title: The universal property
+  after:
+  - s1

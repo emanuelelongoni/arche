@@ -1,0 +1,50 @@
+id: nt.ideals.class-finite.proof-by-pigeonholes
+kind: proof
+cluster: nt-ideals
+status: draft
+title: More small elements than residue classes
+gist: Among many small elements two are congruent modulo the ideal, and their difference is small.
+body: |-
+  *The idea*
+
+  There are $N(I)$ residue classes modulo $I$. Write down a few more elements with small coefficients than this.
+
+  *The argument*
+
+  *Step 1.* The claim holds with $c=1+|D|+\frac{D^2-D}4$. Let $m$ be the integer with $m\le\sqrt{N(I)}<m+1$. There are $(m+1)^2>N(I)$ elements $x+y\omega$ with integers $0\le x,y\le m$. So two of them are congruent modulo $I$. Their difference $\alpha=x+y\omega\ne0$ is in $I$, with $|x|,|y|\le m$. Its norm is $x^2+Dxy+\frac{D^2-D}4y^2$, so $|N(\alpha)|\le c\,m^2\le c\,N(I)$.
+
+  *Step 2.* Every class contains an ideal of norm at most $c$. Let the class be given as $[I]^{-1}$. Take $\alpha\in I$ as in the first step. By [[nt.ideals.factorisation]] $(\alpha)=IK$. So $[K]=[I]^{-1}$ and $N(K)=|N(\alpha)|/N(I)\le c$.
+
+  *Step 3.* There are only finitely many ideals of a given norm $n$. Such an ideal contains $n$, since the group $\mathcal O/I$ has the order $n$. So it corresponds to an ideal of the finite ring $\mathcal O/(n)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: nt.ideals.class-finite
+requires:
+- atom: nt.ideals.factorisation
+  capability: apply
+  reason: Divide a principal ideal by an ideal that contains it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds with $c=1+|D|+\frac{D^2-D}4$.
+  title: A small element
+- id: s2
+  output: Every class contains an ideal of norm at most $c$.
+  title: A small ideal in each class
+  after:
+  - s1
+- id: s3
+  output: There are only finitely many ideals of a given norm $n$.
+  title: Finitely many ideals
+lean:
+  path: lean/Arche/Lessons/QuadraticIdeals/ClassFinite.lean
+  declaration: Arche.Lessons.QuadraticIdeals.ClassFinite.classFinite
+  scope: Given basis coordinates, the norm and division laws and the ideal class identities, a square of coefficient
+    pairs gives the stated bound by pigeonholes. Factoring the principal ideal gives bounded representatives, and
+    injection into ideals of finite quotients proves finiteness.

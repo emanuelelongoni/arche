@@ -1,0 +1,16 @@
+id: prob.finite.independent-set
+kind: statement
+cluster: prob-finite
+status: draft
+title: Many vertices without edges between them
+gist: Vertices with few neighbours are easy to choose, and a random order makes this precise.
+body: Let $G$ be a finite graph, and let $d(v)$ be the number of neighbours of the vertex $v$. There is a set of
+  at least $\displaystyle\sum_v\frac1{d(v)+1}$ vertices, no two of which are joined by an edge.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.expectation
+  capability: read
+  reason: Know that expectations can be added.

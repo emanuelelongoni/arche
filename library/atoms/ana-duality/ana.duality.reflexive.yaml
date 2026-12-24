@@ -1,0 +1,26 @@
+id: ana.duality.reflexive
+kind: statement
+cluster: ana-duality
+status: draft
+title: Reflexive spaces
+gist: A Banach space is the dual of its dual exactly if its unit ball is weakly compact.
+body: |-
+  Let $X$ be a real Banach space with the closed unit ball $B$. For $x\in X$ let $Jx\in X^{**}=(X^*)^*$ be the function $f\mapsto f(x)$. Then $\|Jx\|=\|x\|$. The space is called *reflexive* if $J:X\to X^{**}$ is surjective.
+
+  (a) (Goldstine) $J(B)$ is dense in the unit ball of $X^{**}$ for the weak-star topology of $X^{**}$, given by the elements of $X^*$.
+
+  (b) $X$ is reflexive if and only if $B$ is compact in the weak topology.
+
+  (c) $\ell^p$ is reflexive for $1<p<\infty$. The spaces $c_0$ and $\ell^1$ are not reflexive.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.duality.alaoglu
+  capability: read
+  reason: Know the weak and the weak-star topology.
+relations:
+- relation: generalises
+  target: ana.hilbert.weak
+  reason: Hilbert spaces are reflexive.

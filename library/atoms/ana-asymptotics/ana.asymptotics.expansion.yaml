@@ -1,0 +1,21 @@
+id: ana.asymptotics.expansion
+kind: definition
+cluster: ana-asymptotics
+status: draft
+title: Asymptotic expansions
+gist: A series may diverge everywhere and still describe a function better and better, if one stops after a fixed
+  number of terms.
+body: |-
+  Let $F$ be a complex function on $(\lambda_0,\infty)$ and $\alpha_0<\alpha_1<\cdots$ real numbers. We write
+  $$F(\lambda)\sim\sum_{k\ge0}c_k\lambda^{-\alpha_k}\qquad(\lambda\to\infty)$$
+  if for every $N$ there are $C$ and $\Lambda$ with $\bigl|F(\lambda)-\sum_{k<N}c_k\lambda^{-\alpha_k}\bigr|\le C\lambda^{-\alpha_N}$ for $\lambda\ge\Lambda$. The series need not converge.
+
+  The numbers $c_k$ are determined by $F$: by induction $c_k=\lim_{\lambda\to\infty}\lambda^{\alpha_k}\bigl(F(\lambda)-\sum_{j<k}c_j\lambda^{-\alpha_j}\bigr)$. But the $c_k$ do not determine $F$. The function $e^{-\lambda}$ has the expansion with $\alpha_k=k$ in which all coefficients are $0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Compare with convergent series.

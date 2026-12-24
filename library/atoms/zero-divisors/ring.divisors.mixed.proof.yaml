@@ -1,0 +1,94 @@
+id: ring.divisors.mixed.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+title: Compute the corner of each product
+gist: Reduction modulo two respects sums and products, so both ways to group a product give the same three
+  corner terms.
+body: |-
+  *The idea*
+
+  The diagonal entries behave like two independent integer products. Only the corner combines entries from different rings. Reducing a diagonal sum or product before it reaches that corner gives the same result as first reducing each integer. That is why the mixed operations can satisfy the ring laws.
+
+  *The argument*
+
+  *Step 1.* Addition is abelian with zero $[0,0,0]$ and negatives $[-a,-u,-b]$. The two integer entries use ordinary addition. The corner uses addition in $\mathbb Z/2$ [[ring.residues.classes]]. These three additive groups combine by two applications of [[grp.products.direct-product-group-laws]], and commutativity holds entry by entry.
+
+  *Step 2.* Multiplication is associative. Take $A=[a,u,b]$, $B=[c,v,d]$ and $C=[e,w,f]$. Products are closed because both diagonal products are integers and the corner belongs to $\mathbb Z/2$. Both groupings have diagonal entries $ace,bdf$. Reduction preserves multiplication [[ring.residues.classes]], so the corners agree as well.
+  $$\begin{aligned}
+  ((AB)C)_{12}&=\overline{ac}\,w+(\bar a v+u\bar d)\bar f\\
+  &=\bar a\bar c w+\bar a v\bar f+u\bar d\bar f\\
+  &=\bar a(\bar c w+v\bar f)+u\overline{df}=(A(BC))_{12}.
+  \end{aligned}$$
+
+  *Step 3.* Both distributive laws hold. For $A=[a,u,b]$, $B=[c,v,d]$ and $C=[e,w,f]$ the diagonal equalities follow from distributivity in $\mathbb Z$. The two corner checks use preservation of addition under reduction [[ring.residues.classes]].
+  $$\begin{aligned}
+  (A(B+C))_{12}&=\bar a(v+w)+u\overline{d+f}\\
+  &=(\bar a v+u\bar d)+(\bar a w+u\bar f)=(AB+AC)_{12},\\
+  ((A+B)C)_{12}&=\overline{a+c}\,w+(u+v)\bar f\\
+  &=(\bar a w+u\bar f)+(\bar c w+v\bar f)=(AC+BC)_{12}.
+  \end{aligned}$$
+  Thus the laws hold in all three entries.
+
+  *Step 4.* $[1,0,1]$ is a two-sided identity, completing the ring laws. Multiplying $[a,u,b]$ on the left gives corner $\bar1u+0\bar b=u$ and on the right gives $\bar a0+u\bar1=u$. Both diagonal entries stay fixed. Together these checks establish [[ring.divisors.ring]]. $\blacksquare$
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: apply
+  reason: Reduce diagonal products and sums before expanding the corner.
+- atom: grp.products.direct-product-group-laws
+  capability: apply
+  reason: Assemble the three additive coordinate groups.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Collect the laws for a ring with a two-sided identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: add
+  title: Check addition
+  output: Addition is abelian with zero $[0,0,0]$ and negatives $[-a,-u,-b]$.
+- id: assoc
+  title: Group three matrices
+  output: Multiplication is associative.
+- id: dist
+  title: Distribute on each side
+  output: Both distributive laws hold.
+- id: one
+  title: Test the identity
+  output: $[1,0,1]$ is a two-sided identity, completing the ring laws.
+  after:
+  - add
+  - assoc
+  - dist
+hypotheses:
+- hypothesis: The diagonal entries are integers.
+  used_in:
+  - add
+  - assoc
+  - dist
+  - one
+- hypothesis: The corner is in $\mathbb Z/2$ and diagonal entries act on it by reduction.
+  used_in:
+  - add
+  - assoc
+  - dist
+  - one
+lean:
+  path: lean/Arche/Lessons/Rings/MixedTriangles.lean
+  declaration: Arche.MixedTriangles.laws
+  scope: The mixedRing instance checks associativity, identity and both distributive laws by entries using
+    Ring.ofMinimalAxioms. Addition is checked directly as well.
+proves: ring.divisors.mixed
+techniques:
+- atom: tech.work-coordinatewise
+  span:
+  - add
+  - one
+  citation: Separate the two integer entries from the residue entry in each equality.

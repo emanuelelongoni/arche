@@ -1,0 +1,18 @@
+id: nt.approx.liouville
+kind: statement
+cluster: nt-approximation
+status: draft
+title: Liouville's inequality
+gist: A root of a polynomial of low degree cannot be approximated too well by fractions.
+body: |-
+  Let $f$ be a polynomial of degree $d\ge1$ with integer coefficients and without a rational root, and let $\alpha$ be a real number with $f(\alpha)=0$. There is a number $c>0$ with
+  $$\Bigl|\alpha-\frac pq\Bigr|\ge\frac c{q^d}\qquad\text{for all integers }p\text{ and }q\ge1.$$
+  In particular this holds for every real algebraic number $\alpha$ of degree $d\ge2$. Its minimal polynomial, multiplied by a common denominator, has no rational root.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.criterion
+  capability: read
+  reason: Know how well every irrational number can be approximated.

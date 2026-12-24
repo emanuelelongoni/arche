@@ -1,0 +1,24 @@
+id: logic.real.closure
+kind: statement
+cluster: logic-real
+status: draft
+title: The real closure
+gist: Each ordered field has a real closed algebraic extension, and it is even more unique than an algebraic closure.
+body: |-
+  Let $K$ be an ordered field. A *real closure* of $K$ is a real closed field $R\supseteq K$ that is algebraic over $K$ and whose order extends the one of $K$.
+
+  (a) $K$ has a real closure.
+
+  (b) If $R$ and $R'$ are real closures of $K$, there is exactly one isomorphism $R\to R'$ that is the identity on $K$. It preserves the order.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.real.closed
+  capability: read
+  reason: Know real closed fields.
+relations:
+- relation: contrasts-with
+  target: fld.frobenius.extend
+  reason: An algebraic closure has many automorphisms, but a real closure has none over the ordered field.

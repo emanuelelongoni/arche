@@ -1,0 +1,19 @@
+id: comb.algebraic.macwilliams
+kind: statement
+cluster: comb-algebraic
+status: draft
+title: The identity of MacWilliams
+gist: The weights of a linear code determine the weights of its dual code.
+body: |-
+  Let $F$ be a field with $q$ elements, and let $C\subseteq F^n$ be a linear subspace. Let $C^\perp$ be the set of all $y\in F^n$ with $x\cdot y=\sum_ix_iy_i=0$ for all $x\in C$. For $x\in F^n$ let $\operatorname{wt}(x)$ be the number of coordinates different from $0$, and let
+  $$W_C(s,t)=\sum_{x\in C}s^{n-\operatorname{wt}(x)}t^{\operatorname{wt}(x)}.$$
+  For all complex $s$ and $t$
+  $$W_{C^\perp}(s,t)=\frac1{|C|}W_C\bigl(s+(q-1)t,\;s-t\bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.poisson
+  capability: read
+  reason: Know the summation formula for a subgroup.

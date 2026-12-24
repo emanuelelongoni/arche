@@ -1,0 +1,24 @@
+id: ring.factors.pid-chain
+kind: statement
+cluster: ring-factors
+status: draft
+title: Ascending chains in a principal ideal domain
+gist: In a principal ideal domain every increasing sequence of ideals is eventually constant.
+body: Let $R$ be a principal ideal domain [[ring.ideals.pid]], so every ideal has a single generator. If $I_n$
+  are ideals of $R$ and $I_n\subseteq I_{n+1}$ for every $n\ge0$, there is an $N$ such that $I_m=I_N$ for every
+  $m\ge N$.
+requires:
+- atom: ring.ideals.pid
+  capability: read
+  reason: Read the principal ideal domain condition.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Allow repetitions before the constant tail.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: ring.chains.reverse
+  reason: A singleton is finite, so the general finite generation criterion also applies.

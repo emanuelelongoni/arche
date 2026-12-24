@@ -1,0 +1,77 @@
+id: ring.quadratic.norm.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: The quadratic domain and its multiplicative norm
+gist: The imaginary coordinate is scaled by $\sqrt n$, so its square contributes $nb^2$ to the norm.
+body: |-
+  *The idea*
+
+  A vertical step from $0$ to $u=i\sqrt n$ has length $\sqrt n$ while a horizontal step to $1$ has length $1$. Squaring the distance to the origin turns both contributions into integers. Complex multiplication multiplies lengths, so it also multiplies these integer values.
+
+  *The argument*
+
+  *Step 1.* The pairs of integer coefficients give an integral domain. For a positive integer $n$ we have $\sqrt n>0$, so real and imaginary parts recover $a$ and $b$ from $a+bu$. Because the coordinates are integers, adding or negating pairs stays in the set. The pairs $(0,0)$ and $(1,0)$ give distinct identities. Since $u^2=-n$,
+  $$(a+bu)(c+du)=(ac-nbd)+(ad+bc)u.$$
+  The ring is commutative with $1\ne0$, and nonzero products remain nonzero by [[ring.divisors.field]] in $\mathbb C$.
+
+  *Step 2.* The squared length is integral, positive off zero and multiplicative. The two perpendicular coordinates of $z=a+bu$ give
+  $$N(z)=a^2+(b\sqrt n)^2=a^2+nb^2.$$
+  Both terms are nonnegative integers. Since $n>0$, they vanish together only for $a=b=0$. For nonzero $z,w$ we quote the complex modulus product law in [[grp.homs.eg-standard-maps]]. If either factor is zero, both sides vanish. Squaring gives
+  $$N(zw)=|zw|^2=|z|^2|w|^2=N(z)N(w).$$
+  For instance, with $n=2$ the factors $1+u$ and $1-u$ have norm $3$ each, and their product $3$ has norm $9$.
+
+  *Step 3.* Multiplication by a nonzero factor cannot lower the norm. For $w\ne0$ the positive integer $N(w)$ is at least $1$, so $N(zw)=N(z)N(w)\ge N(z)$. If $z\ne0$ the product also lies in the nonzero part of the domain. This is precisely the norm condition of [[ring.euclid.norm]]. $\blacksquare$
+source:
+  path: library/evidence/quadratic-norm.md
+  original: true
+  first: 15
+  last: 15
+references: []
+requires:
+- atom: ring.divisors.field
+  capability: apply
+  reason: Rule out a zero product of nonzero complex numbers in the subring.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Test the norm condition on the nonzero part of the ring.
+- atom: grp.homs.eg-standard-maps
+  capability: apply
+  reason: Multiply lengths of two nonzero complex numbers before squaring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The complex subring
+  output: The pairs of integer coefficients give an integral domain.
+  after: []
+- id: s2
+  title: Distance and product
+  output: The squared length is integral, positive off zero and multiplicative.
+  after:
+  - s1
+- id: s3
+  title: Restrict to nonzero inputs
+  output: Multiplication by a nonzero factor cannot lower the norm.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticNorm.lean
+  declaration: Arche.QuadraticNorm.normProperties
+  scope: The ring map Zsqrtd.lift at i√n gives embed. Its real and imaginary parts recover the two coordinates
+    since √n is nonzero. The complex field product law then gives IsDomain. formula uses Complex.normSq_apply
+    and Real.sq_sqrt, positive uses the sum of squares, mulN uses norm_mul, and normLaw applies the positive
+    integer lower bound.
+proves: ring.quadratic.norm
+hypotheses:
+- hypothesis: $n$ is a positive integer.
+  used_in:
+  - s1
+  - s2
+annotations:
+  quoted:
+  - Multiplicativity of the complex modulus, used as norm_mul in Lean.

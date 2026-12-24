@@ -1,0 +1,27 @@
+id: prob.martingales.closed
+kind: statement
+cluster: prob-martingales
+status: draft
+title: Martingales that come from one variable
+gist: A martingale converges in the mean exactly if it consists of the successive estimates of one random variable.
+body: |-
+  Let $(X_n)$ be a martingale for $\mathcal F_0\subseteq\mathcal F_1\subseteq\cdots$, and let $\mathcal F_\infty$ be the smallest $\sigma$-algebra that contains all $\mathcal F_n$. The following are equivalent:
+
+  (a) $\sup_nE(|X_n|1_{\{|X_n|>r\}})\to0$ for $r\to\infty$. One says that the $X_n$ are *uniformly integrable*.
+
+  (b) $X_n$ converges in the mean.
+
+  (c) There is an integrable $X$ with $X_n=E(X\mid\mathcal F_n)$ for all $n$.
+
+  (Lévy) In this case $X_n\to E(X\mid\mathcal F_\infty)$ almost surely and in the mean, for each $X$ as in (c).
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.martingale
+  capability: read
+  reason: Know the convergence theorem for martingales.
+- atom: prob.martingales.conditional
+  capability: read
+  reason: Know conditional expectations given a σ-algebra.

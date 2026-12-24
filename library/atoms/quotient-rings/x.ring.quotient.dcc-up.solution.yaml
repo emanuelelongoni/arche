@@ -1,0 +1,87 @@
+id: x.ring.quotient.dcc-up.solution
+kind: solution
+cluster: quotient-rings
+status: draft
+title: Recover a term from its image and intersection
+gist: DCC on the quotient and on the ideals inside the fixed ideal implies DCC on the whole ring.
+body: |-
+  *Answer*
+
+  The ambient ring has DCC. Projection may hide a strict decrease if a lost element is replaced by another with the same class. The difference then lies in $I$. If the intersection with $I$ has also stopped shrinking, the smaller ideal still contains that difference, so it cannot have lost the element.
+
+  *The argument*
+
+  *Step 1.* Eventually both intersections and quotient images are fixed. For a descending sequence $J_1\supseteq J_2\supseteq\cdots$ of two-sided ideals of $R$, consider
+  $$J_i\cap I,\qquad (J_i+I)/I.$$
+  Both sequences descend because taking intersections, adding $I$ and projecting preserve inclusion. The first consists of ambient ideals inside $I$, the second of quotient ideals by [[ring.quotient.ideals]]. Use the two DCC hypotheses and take the later stopping index $n$. By reflection of inclusion, for all $m\ge n$ we get
+  $$J_m\cap I=J_n\cap I,\qquad J_m+I=J_n+I.$$
+  Here the quotient image is also the set of classes of elements of $J_i$, since adding an element of $I$ does not change a class.
+
+  *Step 2.* $J_n\subseteq J_m$ for every $m\ge n$. For $x\in J_n$ the sum equality gives $x=y+i$ with $y\in J_m$ and $i\in I$. Since $J_m\subseteq J_n$, both $x$ and $y$ belong to $J_n$. Therefore
+  $$i=x-y\in J_n\cap I=J_m\cap I.$$
+  Now both $y$ and $i$ belong to $J_m$, so $x\in J_m$. Together with the descending inclusion this gives $J_m=J_n$ for every $m\ge n$, proving DCC. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 31
+  last: 31
+references: []
+requires:
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Compare the sums with the fixed ideal by their quotient images.
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Choose a common stopping stage for the two descending sequences.
+- atom: ring.split.ideals
+  capability: read
+  reason: Retain subtraction and addition when recovering the missing element.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Stop both sequences
+  output: Eventually both intersections and quotient images are fixed.
+  after: []
+- id: s2
+  title: Recover a lost element
+  output: $J_n\subseteq J_m$ for every $m\ge n$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.dccUp
+  scope: assemble chooses the maximum of the two stages. equalOfPieces takes a representative of the same
+    quotient image directly, the elementwise content of equality after adding the ideal.
+solves: x.ring.quotient.dcc-up
+hypotheses:
+- hypothesis: The ring has an identity and the ideal is two-sided.
+  used_in:
+  - s1
+- hypothesis: The quotient satisfies DCC.
+  used_in:
+  - s1
+- hypothesis: The ambient ideals inside the fixed ideal satisfy DCC.
+  used_in:
+  - s1
+- hypothesis: The original sequence is descending.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.intersection-and-image-determine-the-subgroup
+  citation: Compare nested additive subgroups by equal intersections and equal images.
+  span:
+  - s1
+  - s2
+relations:
+- relation: illuminates
+  target: grp.series.chain-conditions-closure
+  reason: The subtraction argument is the additive version of recovering a nested normal subgroup from
+    its intersection and image.
+- relation: illuminates
+  target: ring.quotient.chain-conditions
+  reason: This reconstructs DCC on all ideals from the two smaller families.

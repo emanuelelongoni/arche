@@ -1,0 +1,24 @@
+id: logic.forcing.suslin
+kind: statement
+cluster: logic-forcing
+status: draft
+title: Suslin's problem under Martin's axiom
+gist: A line in which disjoint intervals are always countable has a countable dense set, if Martin's axiom is assumed.
+body: |-
+  Let $L$ be a linearly ordered set with more than one element such that between any two different elements there is another one. Suppose that every set of pairwise disjoint nonempty open intervals of $L$ is countable.
+
+  (a) If $L$ has no countable subset that meets every nonempty open interval, then the set of the pairs of nonempty open intervals does not satisfy the countable chain condition, that is, there are uncountably many pairwise disjoint rectangles in $L\times L$.
+
+  (b) Assume $\mathrm{MA}_{\aleph_1}$. Then $L$ has a countable subset that meets every nonempty open interval.
+
+  Suslin asked in 1920 whether (b) is true without an additional axiom. A *Suslin line* is a set $L$ as in the first paragraph that has no first and no last element, in which every nonempty bounded set has a supremum, and that has no countable subset meeting every nonempty open interval. By (b) there is none under $\mathrm{MA}_{\aleph_1}$.
+
+  *Two facts that we quote without proof.* If $L$ has no first and no last element, every nonempty bounded set in $L$ has a supremum, and some countable subset meets every nonempty open interval, then $L$ is isomorphic to $\mathbb R$. And Jensen's principle $\diamondsuit$ for $\omega_1$ implies that there is a Suslin tree, and hence a Suslin line.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.linked
+  capability: read
+  reason: Know that products keep the chain condition under the axiom.

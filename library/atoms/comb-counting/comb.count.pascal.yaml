@@ -1,0 +1,20 @@
+id: comb.count.pascal
+kind: statement
+cluster: comb-counting
+status: draft
+title: Pascal's triangle
+gist: Single out one member of the set, and ask whether it is chosen.
+body: |-
+  (a) For $0\le k\le n$ we have $\binom nk=\binom n{n-k}$.
+
+  (b) For $n,k\ge0$ we have $\binom{n+1}{k+1}=\binom nk+\binom n{k+1}$.
+
+  (c) For $n,k\ge0$ we have $\binom kk+\binom{k+1}k+\cdots+\binom nk=\binom{n+1}{k+1}$, where the sum is $0$ if $n<k$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Sort the subsets of a set by their size.

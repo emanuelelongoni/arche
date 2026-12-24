@@ -1,0 +1,21 @@
+id: comb.spectra.largest
+kind: statement
+cluster: comb-spectra
+status: draft
+title: The largest eigenvalue and the degrees
+gist: The largest eigenvalue lies between the average degree and the maximal degree, and it does not grow when vertices
+  are removed.
+body: |-
+  Let $\lambda_1$ be the largest eigenvalue of the adjacency matrix of a finite graph $G$ with at least one vertex. Let $\bar d$ be the average and $\Delta$ the maximum of the degrees.
+
+  (a) $\bar d\le\lambda_1\le\Delta$.
+
+  (b) If $H$ is the graph on a nonempty set of vertices of $G$ with all edges of $G$ between them, its largest eigenvalue is at most $\lambda_1$. So the average degree of $H$ is at most $\lambda_1$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.matrices
+  capability: read
+  reason: Know the adjacency matrix.

@@ -1,0 +1,24 @@
+id: x.nt.q-series.fraction
+kind: problem
+cluster: nt-q-series
+status: draft
+title: An infinite fraction
+gist: Express the quotient of the two series of Rogers and Ramanujan as a continued fraction.
+body: |-
+  Let $0<q<1$ and $G(z)=\sum_{n\ge0}\frac{q^{n^2}}{(q)_n}z^n$. Find an equation between $G(z)$, $G(qz)$ and $G(q^2z)$. Conclude that
+  $$\frac{G(1)}{G(q)}=1+\cfrac q{1+\cfrac{q^2}{1+\cfrac{q^3}{1+\cdots}}},$$
+  where the right side is the limit of the finite fractions.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.q-series.rogers-ramanujan
+  capability: read
+  reason: Know the two series.
+exercises:
+- atom: nt.q-series.binomial
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

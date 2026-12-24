@@ -1,0 +1,23 @@
+id: x.ring.factors.bounded-primes
+kind: problem
+cluster: ring-factors
+status: draft
+title: An infinite family with few prime factors
+gist: Find an infinite subfamily on which a pairwise arithmetic quantity is constant.
+body: Fix an integer $n\ge1$. Suppose $S$ is an infinite set of nonzero integers whose absolute values each have
+  at most $n$ prime factors counted with multiplicity. Prove that an infinite $T\subseteq S$ and a positive integer
+  $d$ exist with $\gcd(a,b)=d$ whenever $a,b\in T$ are distinct.
+requires:
+- atom: ring.divisibility.positive-factors
+  capability: read
+  reason: Track the positive primes that could divide two selected integers.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []
+exercises:
+- atom: ring.divisibility.positive-factors
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

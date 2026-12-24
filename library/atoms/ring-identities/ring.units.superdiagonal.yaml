@@ -1,0 +1,24 @@
+id: ring.units.superdiagonal
+kind: statement
+cluster: ring-identities
+status: draft
+title: A matrix invertible on the right only
+gist: The superdiagonal shift has the subdiagonal shift as a right inverse and has no left inverse.
+body: In the ring [[ring.units.columns]] let $E$ have $1$ exactly at positions $(i,i+1)$ and $F$ at $(i+1,i)$
+  for $i\ge0$, with all remaining entries zero. Then $EF=I$, where $I$ is the identity matrix, but no matrix
+  in this ring satisfies $XE=I$. Thus $E$ has a right inverse and no left inverse [[grp.foundations.invertible-element]].
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.units.columns
+  capability: read
+  reason: Fix which infinite matrices and products are allowed.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Read the side of the inverse from its position relative to E.
+relations:
+- target: grp.foundations.false-one-sided-inverse-is-two-sided.witness
+  reason: A shift of natural numbers exhibits the corresponding asymmetry for maps.
+  relation: illuminates

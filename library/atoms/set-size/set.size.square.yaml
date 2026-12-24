@@ -1,0 +1,20 @@
+id: set.size.square
+kind: statement
+cluster: set-size
+status: draft
+title: An infinite set has the size of its square
+gist: For infinite sets, addition and multiplication of sizes do nothing but take the larger one.
+body: |-
+  (a) If $X$ is infinite, then $|X\times X|=|X|$.
+
+  (b) If $X$ is infinite and $|Y|\le|X|$, then $|X\sqcup Y|=|X|$ for the disjoint union, and $|X\times Y|=|X|$ if $Y$ is not empty.
+
+  (c) If $X$ is infinite, the set of all finite subsets of $X$ has the size of $X$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: set.size.countable-subset
+  capability: read
+  reason: Know that infinite sets contain a countably infinite one.

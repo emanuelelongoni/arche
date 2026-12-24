@@ -1,0 +1,20 @@
+id: prob.graphs.threshold
+kind: statement
+cluster: prob-graphs
+status: draft
+title: Every increasing property has a threshold
+gist: Properties that are helped by more edges appear suddenly, measured by the factor in the probability.
+body: |-
+  Let $A$ be an increasing property of graphs.
+
+  (a) $P(G(n,p)\in A)\le P(G(n,q)\in A)$ for $p\le q$.
+
+  (b) (Bollobás and Thomason) If $A$ is nontrivial, it has a threshold. One can take for $p^*(n)$ the probability with $P(G(n,p^*)\in A)=\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.graphs.model
+  capability: read
+  reason: Know random graphs and thresholds.

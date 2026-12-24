@@ -1,0 +1,63 @@
+id: mod.pid.rational-form.proof
+kind: proof
+cluster: mod-pid
+status: draft
+title: Polynomials act on vectors
+gist: The space is a module over the polynomials in one variable, and its structure gives the blocks.
+body: |-
+  *The idea*
+
+  Let a polynomial $g$ act on $v\in V$ by $g(T)v$. The ring $K[x]$ is a principal ideal domain. So all is known about $V$ as soon as one knows it as a module.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The module $V$ is finitely generated and has no summand $K[x]$, because its dimension is finite. By [[mod.pid.structure]] $V\cong\bigoplus K[x]/(f_i)$ with a unique list as in (a). In $K[x]/(f)$ with $f$ of degree $d$ the classes of $1,x,\ldots,x^{d-1}$ are a basis, and multiplication by $x$ has the matrix $C(f)$ in it. A polynomial acts as $0$ on $V$ exactly if it is divisible by all $f_i$, so by $f_k$. The characteristic polynomial of $C(f)$ is $f$: its degree is $d$, and it is divisible by the minimal polynomial $f$, by the theorem of Cayley and Hamilton.
+
+  *Step 2.* Part (b) holds. Two matrices are similar exactly if they describe the same operator in two bases, so if the two modules are isomorphic.
+
+  *Step 3.* Part (c) holds. If $A$ is similar over $K$ to the matrix with the blocks $C(f_i)$, then also over a larger field $L$. The $f_i$ still divide each other and have leading coefficient $1$. So by the uniqueness in (a) the list of $A$ over $L$ is the same as over $K$.
+
+  *Step 4.* Part (d) holds. Let $V=K^n$ with the matrix $A$. The linear map $K[x]^n\to V$ that sends $e_i$ to $e_i$ is surjective. Its kernel contains the elements $xe_i-Ae_i$. Modulo these every element is equal to one with constant coefficients, so the quotient by them has a dimension of at most $n$. So they generate the kernel, and $V\cong K[x]^n/(xI-A)K[x]^n$. By [[mod.pid.smith]] $P(xI-A)Q=D$ is diagonal, and $V$ is isomorphic to $K[x]^n/DK[x]^n$. Transpose this equation: $Q^{\mathsf T}(xI-A^{\mathsf T})P^{\mathsf T}=D$. So $A^{\mathsf T}$ belongs to an isomorphic module. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.pid.rational-form
+requires:
+- atom: mod.pid.structure
+  capability: apply
+  reason: Decompose the module.
+- atom: mod.pid.smith
+  capability: apply
+  reason: Compare a matrix with its transpose.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The blocks
+- id: s2
+  output: Part (b) holds.
+  title: Similar matrices
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Larger fields
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: The transpose
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ModulesPid/RationalForm.lean
+  declaration: Arche.Lessons.ModulesPid.RationalForm.form
+  scope: Smith existence and uniqueness over K[X], Cayley–Hamilton to exclude free coordinates, and cyclic power
+    bases give the unique companion list. The companion theorems operatorForm, operatorPolys, classify, descent
+    and transposeSimilar cover the operator identities and parts (b)–(d), using row reduction to constant representatives
+    for the transpose argument in place of the quotient dimension count.

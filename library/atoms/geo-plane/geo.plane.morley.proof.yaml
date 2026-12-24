@@ -1,0 +1,69 @@
+id: geo.plane.morley.proof
+kind: proof
+cluster: geo-plane
+status: draft
+title: Three rotations whose cubes cancel
+gist: The intersections are the fixed points of products of rotations, and an identity for affine maps shows that
+  they form an equilateral triangle.
+body: |-
+  *The idea*
+
+  Let $f_1,f_2,f_3$ be the rotations about $a,b,c$ through the angles $2\alpha$, $2\beta$, $2\gamma$. The points $p,q,r$ are the fixed points of $f_1f_2$, $f_2f_3$ and $f_3f_1$. So one has to study three maps $x\mapsto a_ix+b_i$. This is the proof of Alain Connes.
+
+  *The argument*
+
+  Let $s_\ell$ be the reflection in the line $\ell$. If $\ell'$ arises from $\ell$ by a rotation through $\theta$ about a common point, then $s_{\ell'}s_\ell$ is the rotation about this point through $2\theta$.
+
+  *Step 1.* The point $p$ is the only fixed point of $f_1f_2$, and in the same way $q$ and $r$ belong to $f_2f_3$ and $f_3f_1$. The ray at $a$ next to $ab$ lies on a line $\ell$ that arises from the line $ab$ by the rotation through $\alpha$. So $f_1=s_\ell s_{ab}$. The ray at $b$ next to $ab$ lies on a line $m$, and $ab$ arises from $m$ by the rotation through $\beta$. So $f_2=s_{ab}s_m$. So $f_1f_2=s_\ell s_m$, and it fixes the point $p$ on both lines. It is a rotation through $2\alpha+2\beta$, which is between $0$ and $\frac{2\pi}3$, so it has only one fixed point.
+
+  *Step 2.* We have $f_1^3f_2^3f_3^3=1$. The rotation $f_1^3$ has the angle $6\alpha$, twice the angle at $a$, so $f_1^3=s_{ca}s_{ab}$. In the same way $f_2^3=s_{ab}s_{bc}$ and $f_3^3=s_{bc}s_{ca}$. In the product everything cancels.
+
+  *Step 3.* Choose the origin at $a$, and write $f_1(x)=a_1x$, $f_2(x)=a_2x+b_2$ and $f_3(x)=a_3x+b_3$; then with $j=e^{2\pi i/3}$ we have $a_1a_2a_3=j$, and there is $t\in\mathbb C$ with
+  $$b_2=t\,a_2^3\,(a_3^2+a_3+1),\qquad b_3=-t\,(a_2^2+a_2+1).$$
+  The numbers are $a_1=e^{2i\alpha}$, $a_2=e^{2i\beta}$, $a_3=e^{2i\gamma}$, and $2\alpha+2\beta+2\gamma=\frac{2\pi}3$. The map $f_i^3$ is $x\mapsto a_i^3x+(a_i^2+a_i+1)b_i$. So the value of $f_1^3f_2^3f_3^3$ at $0$ is $a_1^3\big((a_2^2+a_2+1)b_2+a_2^3(a_3^2+a_3+1)b_3\big)$, and it is $0$. The angles $2\beta$ and $2\gamma$ are between $0$ and $\frac{2\pi}3$. So the factors $a_2^2+a_2+1$ and $a_3^2+a_3+1$ are not $0$, and the solutions of this equation have the given form.
+
+  *Step 4.* We have $p+jq+j^2r=0$. From $a_1a_2a_3=j$ we get $1-a_1a_2=\frac{a_3-j}{a_3}$, $1-a_2a_3=\frac{a_1-j}{a_1}$ and $1-a_3a_1=\frac{a_2-j}{a_2}$. None of these numbers is $0$. We also use $x^2+x+1=(x-j)(x-j^2)$. The fixed point of $f_1f_2(x)=a_1a_2x+a_1b_2$ is
+  $$p=\frac{a_1a_3b_2}{a_3-j}=t\,a_1a_2^3a_3\,(a_3-j^2)=t\,j\,a_2^2\,(a_3-j^2).$$
+  The fixed point of $f_3f_1(x)=a_3a_1x+b_3$ is $r=\frac{a_2b_3}{a_2-j}=-t\,a_2(a_2-j^2)$. The fixed point of $f_2f_3$ is $q=\frac{a_1(a_2b_3+b_2)}{a_1-j}$. With $s=a_2a_3=\frac j{a_1}$ we get
+  $$a_2b_3+b_2=t\,a_2\big(a_2^2a_3^2+a_2^2a_3-a_2-1\big)=t\,a_2(s-1)(s+1+a_2),$$
+  and as $a_1(s-1)=j-a_1$, this gives $q=-t\,a_2(a_2a_3+a_2+1)$. So
+  $$p+jq+j^2r=t\,a_2\big(j\,a_2a_3-a_2-j\,a_2a_3-j\,a_2-j-j^2a_2+j\big)=-t\,a_2^2(1+j+j^2)=0.$$
+  So $p,q,r$ form an equilateral triangle in counterclockwise order, or they are all equal. They are not equal: $p$ and $r$ lie on two different rays that begin at $a$, and neither is $a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.morley
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The point $p$ is the only fixed point of $f_1f_2$, and in the same way $q$ and $r$ belong to $f_2f_3$
+    and $f_3f_1$.
+  title: Products of reflections
+- id: s2
+  output: We have $f_1^3f_2^3f_3^3=1$.
+  title: The cubes
+  after:
+  - s1
+- id: s3
+  output: Choose the origin at $a$, and write $f_1(x)=a_1x$, $f_2(x)=a_2x+b_2$ and $f_3(x)=a_3x+b_3$; then with
+    $j=e^{2\pi i/3}$ we have $a_1a_2a_3=j$, and there is $t\in\mathbb C$ with $b_2=t\,a_2^3\,(a_3^2+a_3+1),\qquad
+    b_3=-t\,(a_2^2+a_2+1)$.
+  title: The equations for the maps
+  after:
+  - s2
+- id: s4
+  output: We have $p+jq+j^2r=0$.
+  title: The fixed points
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/Morley.lean
+  declaration: Arche.Lessons.PlaneGeometry.Morley.morley
+  scope: With the first vertex at zero, doubled directions encode the side angles and incidence on the trisector
+    lines away from their endpoints. Reflection cancellation gives the unique fixed points and the cube identity,
+    then Connes’s parameter gives a nondegenerate positive 120-degree turn between successive edges.

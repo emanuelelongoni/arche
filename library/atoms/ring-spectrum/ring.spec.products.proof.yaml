@@ -1,0 +1,74 @@
+id: ring.spec.products.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+title: Choosing one element from each factor
+gist: If no ideal lies in the prime, multiplying elements chosen outside the prime contradicts product containment.
+body: |-
+  *The idea*
+
+  One element outside $P$ is enough to show that an ideal is not contained in $P$. For a finite list we can choose such an element in every factor and multiply the choices. Primality keeps the product outside $P$ while product containment would put it inside. To reverse the argument, turn two given elements into the smallest ideals containing them.
+
+  *The argument*
+
+  *Step 1.* If $P$ is prime, any finite product of at least two ideals contained in $P$ has a factor contained in $P$. Work in a commutative ring $R$ with identity. Suppose $I_1\cdots I_n\subseteq P$ and none of the $I_j$ lies in $P$. Choose $a_j\in I_j\setminus P$ for each $j$. By the definition of the ideal product [[ring.crt.ordered]],
+  $$a_1\cdots a_n\in I_1\cdots I_n\subseteq P.$$
+  But the product of two elements outside a prime ideal stays outside. Starting with $a_1$ and multiplying by one further $a_j$ at a time therefore keeps the entire product outside $P$. This contradiction proves the assertion.
+
+  *Step 2.* The finite condition gives the binary condition. Take the list $I_1=I$, $I_2=J$. A factor contained in $P$ must then be $I$ or $J$.
+
+  *Step 3.* The binary condition implies primality for a proper ideal. Suppose $ab\in P$. To use the binary test, take $(a)$ and $(b)$. Every product of their members has the form $(ra)(sb)=rs(ab)$ and $ab$ itself is one such product. Closure under sums and multiplication gives
+  $$(a)(b)=(ab)\subseteq P.$$
+  Hence $(a)\subseteq P$ or $(b)\subseteq P$, giving $a\in P$ or $b\in P$. With the assumed properness this proves primality. The whole ring in [[ring.spec.false-improper.witness]] explains why the assumption is necessary. $\blacksquare$
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 30
+  last: 30
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: apply
+  reason: Keep a finite product of outsiders outside P.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Use containment of principal ideals to recover element membership.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Place a single product of chosen elements in the ideal product.
+- atom: ring.spec.false-improper.witness
+  capability: read
+  reason: Check the boundary where P contains $1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Elements to ideals
+  output: If $P$ is prime, any finite product of at least two ideals contained in $P$ has a factor contained
+    in $P$.
+  after: []
+- id: s2
+  title: Two factors
+  output: The finite condition gives the binary condition.
+  after: []
+- id: s3
+  title: Principal ideals
+  output: The binary condition implies primality for a proper ideal.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.products
+  scope: The extract lemma chooses outsiders and uses finite induction. The binary converse uses the principal
+    ideal product law and membership of the generator.
+proves: ring.spec.products
+hypotheses:
+- hypothesis: R is a commutative ring with identity.
+  used_in:
+  - s1
+  - s3
+- hypothesis: P is a proper ideal.
+  used_in:
+  - s3

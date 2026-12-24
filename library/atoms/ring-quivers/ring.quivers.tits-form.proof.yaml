@@ -1,0 +1,61 @@
+id: ring.quivers.tits-form.proof
+kind: proof
+cluster: ring-quivers
+status: draft
+title: Too many matrices for the available changes of bases
+gist: Count all representations with a given dimension vector and compare with the number of possible decompositions.
+body: |-
+  *The idea*
+
+  Representations with the dimension vector $d$ are families of matrices with $\sum d_id_j$ entries. The group $G_d=\prod GL_{d_i}(K)$ acts on them, and its orbits are the classes. It has less than $|K|^{\sum d_i^2}$ elements.
+
+  *The argument*
+
+  Let $N$ be the number of the classes of indecomposable representations, and suppose $q(d)\le0$ for some $d\ne0$.
+
+  *Step 1.* We may assume that all $d_i\ge0$. For $d'=(|d_i|)$ we have $q(d')\le q(d)$.
+
+  *Step 2.* For $m\ge1$ the number of the classes with the dimension vector $md$ is at most $(m|d|+1)^N$ with $|d|=\sum d_i$. A class is determined by the numbers of the summands of each kind, and each of them is at most $m|d|$.
+
+  *Step 3.* There is a constant $c>0$ such that for all $m$ there are at least $\frac14|K|^{c^2m^2}$ classes with the dimension vector $md$. Let $V$ be a representation with this dimension vector, and let $D$ be the largest total dimension of an indecomposable one. Then $V$ has at least $\frac{m|d|}D$ summands. So some indecomposable $W$ occurs at least $s\ge\frac{m|d|}{DN}$ times. The group $GL_s(K)$ acts on $W^s$ by automorphisms, so $V$ has at least $|GL_s(K)|\ge\frac14|K|^{s^2}$ automorphisms. These are the elements of $G_{md}$ that fix the matrices of $V$. So with $c=\frac{|d|}{DN}$ each orbit has at most $4|K|^{m^2\sum d_i^2-c^2m^2}$ elements. The number of all representations is $|K|^{m^2\sum_{a:i\to j}d_id_j}$. So there are at least $\frac14|K|^{-m^2q(d)+c^2m^2}$ orbits.
+
+  *Step 4.* The theorem holds. For large $m$ the number $\frac14|K|^{c^2m^2}$ is larger than $(m|d|+1)^N$. This contradicts the two bounds. $\blacksquare$
+
+  *Remarks*
+
+  The bound for $GL_s$ comes from $\prod_{k\ge1}(1-|K|^{-k})\ge\prod_{k\ge1}(1-2^{-k})>\frac14$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.quivers.tits-form
+requires:
+- atom: ring.quivers.krull-schmidt
+  capability: apply
+  reason: Count the classes of representations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We may assume that all $d_i\ge0$.
+  title: Nonnegative vectors
+- id: s2
+  output: For $m\ge1$ the number of the classes with the dimension vector $md$ is at most $(m|d|+1)^N$ with $|d|=\sum
+    d_i$.
+  title: Few classes
+- id: s3
+  output: There is a constant $c>0$ such that for all $m$ there are at least $\frac14|K|^{c^2m^2}$ classes with
+    the dimension vector $md$.
+  title: Many classes
+- id: s4
+  output: The theorem holds.
+  title: The contradiction
+  after:
+  - s1
+  - s2
+  - s3

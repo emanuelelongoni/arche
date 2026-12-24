@@ -1,0 +1,18 @@
+id: ring.fractions.numerator
+kind: refuted-claim
+cluster: fractions
+status: draft
+title: A numerator for every fraction
+gist: Reading the first entry of an arbitrary representative need not give a function of its class.
+body: |-
+  The following claim is false. There is a function $N$ from the integer fraction classes of [[ring.forced.pairs]] to $\mathbb Z$ such that
+  $$N(a/b)=a\qquad(a,b\in\mathbb Z,\ b\ne0)$$
+  for every choice of name.
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.pairs
+  capability: read
+  reason: Allow all integer pair representatives of the input class.

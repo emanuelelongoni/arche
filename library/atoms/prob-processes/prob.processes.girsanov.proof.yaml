@@ -1,0 +1,44 @@
+id: prob.processes.girsanov.proof
+kind: proof
+cluster: prob-processes
+status: draft
+title: Complete the square
+gist: The exponential factor splits over the increments and shifts the mean of each normal density.
+body: |-
+  *The idea*
+
+  Multiplying a normal density by an exponential function moves its centre.
+
+  *The argument*
+
+  *Step 1.* Let $g_\delta$ be the density of the normal distribution with the mean $0$ and the variance $\delta$. Then $e^{\theta x-\theta^2\delta/2}g_\delta(x)=g_\delta(x-\theta\delta)$, because $\theta x-\frac{\theta^2\delta}2-\frac{x^2}{2\delta}=-\frac{(x-\theta\delta)^2}{2\delta}$.
+
+  *Step 2.* $Q$ is a probability and $W$ is a Brownian motion for $Q$. Let $0=t_0<\cdots<t_m=T$, $\delta_j=t_j-t_{j-1}$ and $\Delta_j=B_{t_j}-B_{t_{j-1}}$. Then $e^{\theta B_T-\theta^2T/2}=\prod_je^{\theta\Delta_j-\theta^2\delta_j/2}$. For $P$ the vector $(\Delta_j)$ has the density $\prod g_{\delta_j}(x_j)$. So for $Q$ it has the density $\prod g_{\delta_j}(x_j-\theta\delta_j)$ by the first step. Its integral is $1$. So the increments $\Delta_j-\theta\delta_j$ of $W$ are independent for $Q$ and normally distributed with the mean $0$ and the variance $\delta_j$. The paths of $W$ are continuous where those of $B$ are, and $Q(A)=0$ if $P(A)=0$.
+
+  *Step 3.* The statement on the infinite interval holds. By [[prob.brownian.scaling]] $\frac{B_t}t\to0$ almost surely. The set of the paths with $\frac{x(t)}t\to0$ has the probability $1$ for Brownian motion and $0$ for Brownian motion with the drift $\theta\ne0$. So the second distribution has no density with respect to the first. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: prob.processes.girsanov
+requires:
+- atom: prob.brownian.scaling
+  capability: apply
+  reason: Know the growth of the paths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g_\delta$ be the density of the normal distribution with the mean $0$ and the variance $\delta$.
+  title: One normal variable
+- id: s2
+  output: $Q$ is a probability and $W$ is a Brownian motion for $Q$.
+  title: All increments
+  after:
+  - s1
+- id: s3
+  output: The statement on the infinite interval holds.
+  title: The infinite interval

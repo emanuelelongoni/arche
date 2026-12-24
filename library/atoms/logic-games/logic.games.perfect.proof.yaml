@@ -1,0 +1,42 @@
+id: logic.games.perfect.proof
+kind: proof
+cluster: logic-games
+status: draft
+title: Remove all small neighbourhoods
+gist: Take away every basic open set that contains only countably many points, and split what is left again and
+  again.
+body: |-
+  *The idea*
+
+  Call $x\in F$ a *condensation point* if every neighbourhood of $x$ contains uncountably many points of $F$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds with the set $P$ of the condensation points. The topology of $X$ has a countable basis. If $x\in F$ is not in $P$, some basic open set around $x$ contains only countably many points of $F$. There are countably many such basic sets. So $C=F\setminus P$ is countable and $P$ is closed. Each neighbourhood of a point in $P$ contains uncountably many points of $F$, and only countably many of them are in $C$. So $P$ has no isolated points.
+
+  *Step 2.* Part (b) holds. For each finite sequence $s$ of zeros and ones choose an open set $U_s$ with $U_s\cap P\ne\varnothing$, of diameter at most $2^{-n}$ for the length $n\ge1$, such that the closures of $U_{s0}$ and $U_{s1}$ lie in $U_s$ and are disjoint. This is possible, because $U_s\cap P$ contains two different points. For $y\in\{0,1\}^{\mathbb N}$ the closed sets $\overline{U_{y|n}}\cap P$ have exactly one common point $f(y)$. As in the case of the space of sequences $f$ is continuous, and it is injective, since different $y$ are separated at the first different place. The set $\{0,1\}^{\mathbb N}$ has as many elements as $\mathbb R$, and a Polish space has at most as many, as each point is a limit of a sequence from a countable set. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.games.perfect
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds with the set $P$ of the condensation points.
+  title: The countable part
+- id: s2
+  output: Part (b) holds.
+  title: Splitting
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Games/Perfect.lean
+  declaration: Arche.Lessons.Games.Perfect.cert
+  scope: Removing basic opens with countable intersection yields a disjoint countable and perfect decomposition.
+    Splitting open regions with disjoint closures embeds binary sequences continuously into any nonempty perfect
+    set, and dense-sequence approximations give the upper bound for the real-cardinality dichotomy.

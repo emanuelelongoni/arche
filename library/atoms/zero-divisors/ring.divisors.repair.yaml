@@ -2,9 +2,10 @@ id: ring.divisors.repair
 kind: statement
 cluster: zero-divisors
 status: draft
-body: For a ≠ 0, Roman’s D(a) agrees with A(a), so Lₐ is injective iff D(a) is false. When 1 ≠ 0,
-  for every a injectivity means a ≠ 0 and ¬D(a). In every ring the exact criterion is ¬D(a) and (a
-  ≠ 0 or 1 = 0).
+body: In any ring $R$ with identity, write $L_a(x)=ax$. Let $A(a)$ mean that $ax=0$ for some nonzero $x$,
+  and $D(a)$ that additionally $a\ne0$. For a ≠ 0, Roman’s D(a) agrees with A(a), so Lₐ is injective iff
+  D(a) is false. When 1 ≠ 0, for every a injectivity means a ≠ 0 and ¬D(a). In every ring the exact criterion
+  is ¬D(a) and (a ≠ 0 or 1 = 0).
 source:
   path: library/sources/R.p021-024.divisors.json
   part: repair
@@ -13,10 +14,12 @@ references:
 requires:
 - atom: ring.divisors.aluffi
   capability: read
-  reason: Check for a nonzero witness on the correct side.
+  reason: Use the test that permits the multiplier itself to be zero.
 - atom: ring.divisors.roman
   capability: read
-  reason: Check the additional condition on the candidate.
+  reason: Separate the extra condition on the multiplier from the condition on its witness.
 - atom: ring.divisors.injective
   capability: read
-  reason: Interpret cancellation as equality of inputs with equal outputs.
+  reason: Apply the collision test to the function Lₐ.
+title: Translating the cancellation test
+gist: Under the nonzero convention a test at zero needs a separate clause.

@@ -1,0 +1,24 @@
+id: ana.ineq.cauchy-schwarz.comparison
+kind: comparison
+cluster: ana-inequalities
+status: draft
+title: What each proof of the inequality can be used for
+gist: One proof needs only a positive form, one names the difference exactly, and one points towards other exponents.
+body: |-
+  The proof by a polynomial [[ana.ineq.cauchy-schwarz.proof-a-sum-of-squares-has-no-two-roots]] never looks at a single position $i$. It uses only that $\sum(a_i-tb_i)^2$ is not negative and expands like a square. So it holds without change for every real inner product, for instance for integrals.
+
+  The proof by an identity [[ana.ineq.cauchy-schwarz.proof-by-an-identity]] says how large the gap is. For three positions the squares on the right are the squares of the entries of the cross product. It depends on having coordinates.
+
+  The proof by normalising [[ana.ineq.cauchy-schwarz.proof-by-normalising]] replaces one inequality between sums by $n$ inequalities between two numbers. The only place where squares matter is the bound $|xy|\le\frac12(x^2+y^2)$. Another bound of the same kind in its place gives the inequality of Hölder [[ana.ineq.holder]].
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.ineq.cauchy-schwarz.proof-a-sum-of-squares-has-no-two-roots
+- ana.ineq.cauchy-schwarz.proof-by-an-identity
+- ana.ineq.cauchy-schwarz.proof-by-normalising
+requires:
+- atom: ana.ineq.cauchy-schwarz
+  capability: read
+  reason: Know the bound for a sum of products.

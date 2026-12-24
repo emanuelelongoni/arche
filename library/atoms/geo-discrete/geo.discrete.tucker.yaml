@@ -1,0 +1,19 @@
+id: geo.discrete.tucker
+kind: statement
+cluster: geo-discrete
+status: draft
+title: Tucker's lemma
+gist: If the vertices of a symmetric division of a sphere are labelled oddly with too few labels, an edge joins
+  two opposite labels.
+body: |-
+  Let $n\ge1$ and $\Diamond=\{x\in\mathbb R^n:|x_1|+\cdots+|x_n|=1\}$. Its faces with constant signs of the coordinates divide it into simplices with the vertices $\pm e_i$. Let $K$ be this division, or one that arises from it by repeated barycentric subdivision. Let every vertex $v$ of $K$ have a label $\lambda(v)\in\{\pm1,\ldots,\pm m\}$ with $\lambda(-v)=-\lambda(v)$.
+
+  If $\lambda(v)+\lambda(w)\ne0$ for all vertices $v,w$ of $K$ joined by an edge, then $m\ge n$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.brouwer
+  capability: read
+  reason: Know divisions of a figure into simplices and labels at the vertices.

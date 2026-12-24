@@ -1,0 +1,16 @@
+id: ring.gcd.false-bezout
+kind: refuted-claim
+cluster: gcd-domains
+status: draft
+title: Would relative primality imply a Bézout identity?
+gist: A pair with only unit common divisors need not generate the unit ideal.
+body: In every integral domain $R$, if $a,b$ are relatively prime in the sense of [[ring.gcd.relative]], there
+  exist $u,v\in R$ with $ua+vb=1$.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.relative
+  capability: read
+  reason: Distinguish the common divisor hypothesis from the linear combination conclusion.

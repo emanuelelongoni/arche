@@ -3,12 +3,45 @@ kind: witness
 cluster: sylow
 status: draft
 body: |-
+  *The object*
+
   The smallest is $V_4$, of order $4$: it has three subgroups of order $2$, each normal because the group is abelian, so none is conjugate to another. Here $p = 2$ and the full power is $4$. A witness in which the group is not abelian and the two subgroups are even isomorphic: in $S_4$ the subgroups $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and $W = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ both have order $4$ and both are copies of $V_4$. $V$ is normal in $S_4$, so its only conjugate is itself; $W$ has three conjugates and $V$ is not one of them.
 
-  *Where the argument fails.* In step 2 of Proof A, which needs the lemma for the members of $\Omega$: a $p$-subgroup that normalises $R$ lies in $R$ only when $R$ is a maximal $p$-subgroup. In Proof B the cosets of a subgroup $P$ of order less than $p^n$ number $[G:P]$, which is divisible by $p$, so nothing forces a fixed coset.
+  *Where the argument fails*
+
+  In [[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]] it fails at the step that finds the fixed points, which needs [[grp.sylow.p-subgroup-normalising-a-sylow-lies-inside]] for the members of $\Omega$: a $p$-subgroup that normalises $R$ lies in $R$ if $R$ is a maximal $p$-subgroup, and without maximality this is not guaranteed. In [[grp.sylow.conjugacy.proof-fixed-coset]] the cosets of a subgroup $P$ of order less than $p^n$ number $[G:P]$, which is divisible by $p$, so nothing forces a fixed coset.
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 499
   last: 507
 refutes: grp.sylow.false-same-order-means-conjugate
-references: []
+references:
+- grp.sylow.conjugacy.proof-fixed-coset
+- grp.sylow.conjugacy.proof-fixed-point-among-conjugates
+- grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
+title: Subgroups of order 2 in the four-group, and two four-groups in S_4
+gist: Two non-conjugate subgroups of one prime power order, first in an abelian group and then, isomorphic
+  to each other, in the symmetric group on four letters.
+parts:
+- id: object
+  title: The object
+  reason: The second pair shows that even isomorphic subgroups of a non-abelian group can fail to be conjugate.
+- id: failure
+  title: Where the argument fails
+  reason: Each of the two proofs of conjugacy uses maximality at one place, and the witness is followed
+    to that place in each.
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: 'The conjugates of each of the named subgroups are found: one for a normal subgroup, three for
+    W.'
+- atom: grp.sylow.conjugacy.proof-fixed-point-among-conjugates
+  capability: read
+  reason: The witness is followed through this proof to its determination of the fixed points.
+- atom: grp.sylow.conjugacy.proof-fixed-coset
+  capability: read
+  reason: The witness is followed through this proof to the count of cosets, which is here divisible by
+    p.
+- atom: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
+  capability: state
+  reason: It is the statement whose hypothesis of maximality the first proof needs and the witness lacks.

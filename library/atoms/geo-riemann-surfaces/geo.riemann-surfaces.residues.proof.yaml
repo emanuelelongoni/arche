@@ -1,0 +1,61 @@
+id: geo.riemann-surfaces.residues.proof
+kind: proof
+cluster: geo-riemann-surfaces
+status: draft
+title: Cut the constant one into pieces
+gist: A function that is one everywhere is a sum of functions that live in one chart, and each of them is integrated
+  in its chart.
+body: |-
+  *The idea*
+
+  For a smooth function $\chi$ in the plane let $\chi_{\bar z}=\frac12(\chi_x+i\chi_y)$. It is $0$ where $\chi$ is holomorphic, in particular where $\chi$ is constant.
+
+  *The argument*
+
+  *Step 1.* Let $V\subseteq\mathbb C$ be open, $g$ meromorphic on $V$, and $\chi$ a smooth function on $V$ that is $0$ outside a compact set and constant near each pole of $g$. Then
+  $$-\frac1\pi\iint_V\chi_{\bar z}\,g\,dx\,dy=\sum_p\chi(p)\operatorname{Res}_pg.$$
+  The integrand is $0$ near the poles. For a smooth function $u$ that is $0$ outside a compact set, $\iint u_{\bar z}\,dx\,dy=0$: integrate $u_x$ first over $x$ and $u_y$ first over $y$. For a pole $p$ let $\theta_p$ be a smooth function of $r=|z-p|$ that is $1$ near $p$ and $0$ outside a small disc. Then $u=(\chi-\sum_p\chi(p)\theta_p)g$ is smooth with $u_{\bar z}=(\chi-\sum_p\chi(p)\theta_p)_{\bar z}\,g$. So it is enough to treat $\theta_p$. With $z=p+re^{i\varphi}$ we have $(\theta_p)_{\bar z}=\frac12\theta_p'(r)e^{i\varphi}$, and
+  $$\iint(\theta_p)_{\bar z}\,g\,dx\,dy=\int_0^\infty\frac{\theta_p'(r)}2\int_0^{2\pi}g\,re^{i\varphi}\,d\varphi\,dr=\int_0^\infty\frac{\theta_p'(r)}2\cdot2\pi\operatorname{Res}_pg\,dr=-\pi\operatorname{Res}_pg,$$
+  since the inner integral is $\frac1i\int g\,dz$ over a circle around $p$; use [[ana.complex.residue]].
+
+  *Step 2.* If $\omega=g\,dz=h\,dw$ in two charts, then $\iint\chi_{\bar z}\,g\,dx\,dy$ has the same value in both. For $z=\tau(w)$ we have $\chi_{\bar w}=\chi_{\bar z}\,\overline{\tau'}$, $h=g\tau'$ and $dx\,dy=|\tau'|^2du\,dv$ with $w=u+iv$. So the integrands agree. So $I(\chi)=-\frac1\pi\iint\chi_{\bar z}g\,dx\,dy$ is defined for every smooth $\chi$ on $X$ that is constant near the poles: integrate over disjoint pieces of $X$ that lie in charts. It is linear in $\chi$.
+
+  *Step 3.* The sum of the residues is $0$. The poles have no limit point, so there are finitely many. Choose disjoint charts around them, and in each one a small closed disc around the pole. Cover the rest of $X$ by finitely many charts that do not meet these smaller discs. There are smooth functions $\chi_1,\ldots,\chi_n\ge0$ with $\sum\chi_i=1$, each of them $0$ outside a compact set in one of the charts: take smooth functions $\beta_i\ge0$ in the charts whose sum is positive everywhere, and divide by the sum. On a smaller disc around a pole only one $\chi_i$ is not $0$, so it is $1$ there. By the first step $\sum_iI(\chi_i)$ is the sum of all residues. By linearity it is $I(1)=0$.
+
+  *Step 4.* The other claims hold. The form $\frac{df}f$ has at each point the order of $f$ as residue. A single pole of order one would have a residue different from $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.riemann-surfaces.residues
+requires:
+- atom: geo.riemann-surfaces.form
+  capability: apply
+  reason: Change coordinates in a form.
+- atom: ana.complex.residue
+  capability: apply
+  reason: Integrate a function over small circles around a pole.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $V\subseteq\mathbb C$ be open, $g$ meromorphic on $V$, and $\chi$ a smooth function on $V$ that is
+    $0$ outside a compact set and constant near each pole of $g$.
+  title: One chart
+- id: s2
+  output: If $\omega=g\,dz=h\,dw$ in two charts, then $\iint\chi_{\bar z}\,g\,dx\,dy$ has the same value in both.
+  title: No dependence on the chart
+- id: s3
+  output: The sum of the residues is $0$.
+  title: The sum
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The other claims hold.
+  title: Zeros and poles
+  after:
+  - s3

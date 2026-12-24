@@ -1,0 +1,28 @@
+id: x.logic.proof-theory.drinker
+kind: problem
+cluster: logic-proof-theory
+status: draft
+title: Two candidates instead of one
+gist: Find finitely many examples for a valid existence statement and show that one is not enough.
+body: |-
+  The sentence $\exists x\,\forall y\,(P(x)\to P(y))$ is true in all structures: in each bar there is someone such that, if this person drinks, everybody drinks. Replace the inner quantifier by a function symbol $f$, and let $c$ be a constant.
+
+  (a) Find closed terms as in Herbrand's theorem.
+
+  (b) Show that one term is not enough.
+
+  (c) Show that the sentence is not provable intuitionistically if the language has only $P$ and the constant $c$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.herbrand
+  capability: read
+  reason: Know Herbrand's theorem.
+exercises:
+- atom: logic.proof-theory.herbrand
+  capability: apply
+cue: named
+difficulty:
+- idea

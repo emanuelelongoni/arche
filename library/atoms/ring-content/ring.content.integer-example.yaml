@@ -1,0 +1,22 @@
+id: ring.content.integer-example
+kind: statement
+cluster: ring-content
+status: draft
+title: Extracting ten from an integer quadratic
+gist: The positive content of $30-10X+70X^2$ is $10$ and its primitive part is $3-X+7X^2$.
+body: |-
+  In $\mathbb Z[X]$,
+  $$30-10X+70X^2=10(3-X+7X^2).$$
+  The positive content [[ring.content.gcd]] on the left is $10$, and the polynomial inside the parentheses is primitive.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.gcd
+  capability: read
+  reason: Use the positive choice for this integer quadratic.
+relations:
+- target: ring.content.extract
+  reason: The linear example leaves coefficients with difference $1$ instead of a coefficient equal to $-1$.
+  relation: illuminates

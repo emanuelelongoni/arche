@@ -1,0 +1,19 @@
+id: comb.chromatic.six
+kind: statement
+cluster: comb-chromatic
+status: draft
+title: Six colours for sparse graphs
+gist: A graph all of whose parts have as few edges as planar graphs needs at most six colours.
+body: Let $G$ be a finite graph such that every set of $n\ge3$ vertices has at most $3n-6$ edges between its elements.
+  Then $G$ has a proper colouring with $6$ colours.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.colouring
+  capability: read
+  reason: Know proper colourings.
+- atom: comb.graphs.genus
+  capability: read
+  reason: Know the relation between vertices, edges and faces.

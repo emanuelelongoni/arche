@@ -1,0 +1,22 @@
+id: x.ring.local.series
+kind: problem
+cluster: maximal-ideals
+status: draft
+title: Formal power series over a local ring
+gist: Relate locality of a series ring to information in its coefficient ring.
+body: Let $R$ be a commutative local ring with identity and maximal ideal $M$. Show that the ring $R\llbracket X\rrbracket$
+  of formal power series over $R$ is local.
+requires:
+- atom: ring.local
+  capability: read
+  reason: Use the unique maximal ideal of the coefficient ring to analyse series.
+source:
+  path: library/evidence/local-criteria.md
+  original: true
+references: []
+exercises:
+- atom: ring.local
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

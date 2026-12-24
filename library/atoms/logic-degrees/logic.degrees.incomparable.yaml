@@ -1,0 +1,18 @@
+id: logic.degrees.incomparable
+kind: statement
+cluster: logic-degrees
+status: draft
+title: Two sets that do not help each other
+gist: There are two sets such that neither can be computed from the other.
+body: |-
+  (Kleene, Post) There are $A,B\le_T\varnothing'$ with $A\not\le_TB$ and $B\not\le_TA$.
+
+  In particular $\varnothing<_TA<_T\varnothing'$: there are degrees strictly between the decidable sets and the halting problem.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.degrees.jump
+  capability: read
+  reason: Know the jump.

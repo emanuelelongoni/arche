@@ -1,0 +1,18 @@
+id: logic.diagonal.halting
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: The halting problem
+gist: No program can decide for all programs whether they will stop.
+body: |-
+  Let $K$ be the set of all $e\in\mathbb N$ for which $\varphi_e(e)$ is defined. The set $K$ is not decidable.
+
+  So there is no computable total function that says for every program $e$ and every input $x$ whether $\varphi_e(x)$ is defined.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.universal
+  capability: read
+  reason: Know the list of all computable functions.

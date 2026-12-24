@@ -1,0 +1,41 @@
+id: ana.distributions.limits.proof
+kind: proof
+cluster: ana-distributions
+status: draft
+title: One ball on which all are bounded
+gist: The test functions on a compact set form a complete metric space, so Baire's theorem gives a common bound.
+body: |-
+  *The idea*
+
+  This is the principle of uniform boundedness, with countably many norms instead of one.
+
+  *The argument*
+
+  *Step 1.* The metric $d(\varphi,\psi)=\sum_{N\ge0}2^{-N}\min(1,\|\varphi-\psi\|_N)$ makes $\mathcal D_K$ a complete metric space on which every distribution is continuous. In a Cauchy sequence all partial derivatives converge uniformly. So the limits are the derivatives of the limit function, which is smooth and $0$ outside of $K$. A distribution is continuous, since $d(\varphi_j,\varphi)\to0$ implies $\|\varphi_j-\varphi\|_N\to0$ for each $N$.
+
+  *Step 2.* There are $N$ and $C$ with $|T_j(\varphi)|\le C\|\varphi\|_N$ for all $j$ and all $\varphi\in\mathcal D_K$. The sets $A_m=\{\varphi\in\mathcal D_K:|T_j(\varphi)|\le m\text{ for all }j\}$ are closed. Their union is $\mathcal D_K$, because convergent sequences are bounded. By Baire's theorem some $A_m$ contains a ball around some $\psi$. The ball contains all $\psi+\varphi$ with $\|\varphi\|_N\le r$ for suitable $N$ and $r>0$, since $\|\varphi\|_0\le\cdots\le\|\varphi\|_N$ and the rest of the sum is small. So $|T_j(\varphi)|\le2m$ if $\|\varphi\|_N\le r$, and the claim holds with $C=\frac{2m}r$. The limit $T$ satisfies the same estimate, and it is linear. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.distributions.limits
+requires:
+- atom: ana.fourier.baire
+  capability: apply
+  reason: Find a ball in one of countably many closed sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The metric $d(\varphi,\psi)=\sum_{N\ge0}2^{-N}\min(1,\|\varphi-\psi\|_N)$ makes $\mathcal D_K$ a complete
+    metric space on which every distribution is continuous.
+  title: A complete space
+- id: s2
+  output: There are $N$ and $C$ with $|T_j(\varphi)|\le C\|\varphi\|_N$ for all $j$ and all $\varphi\in\mathcal
+    D_K$.
+  title: A common bound
+  after:
+  - s1

@@ -1,0 +1,48 @@
+id: grp.actions.two-sided-stabiliser
+kind: statement
+cluster: actions
+status: draft
+title: The stabiliser in the two-sided action
+gist: A fixing pair is uniquely determined by its first coordinate, which ranges over a conjugate intersection.
+requires:
+- atom: grp.actions.double-cosets
+  capability: read
+  reason: The inverse in the right coordinate specifies the action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Fixing pairs form a subgroup of the acting group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Multiplication is coordinatewise.
+relations:
+- relation: same-idea-as
+  target: grp.cosets.double-coset-fibres
+  reason: Solving for one coordinate again gives an overlap. The inverse in the action turns the second coordinate
+    into conjugation instead of inverse conjugation followed by inversion.
+- relation: illuminates
+  target: grp.cosets.product-formula.proof-orbit-of-h-times-k
+  reason: At the identity the graph becomes the diagonal copy of the intersection.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: action
+  title: The action
+  reason: The inverse on the right determines the order of multiplication in the graph.
+- id: graph
+  title: The fixing pairs
+  reason: The description as a graph gives the two maps explicitly.
+body: |-
+  *The action*
+
+  Let $H,K\le G$. Let $H\times K$ act on $G$ by $(h,k)\cdot z=hzk^{-1}$. Fix $g\in G$ and put $I_g=H\cap gKg^{-1}$.
+
+  *The fixing pairs*
+
+  The stabiliser of $g$ is
+  $$\{(x,g^{-1}xg):x\in I_g\}.$$
+  Projection onto the first coordinate is a group isomorphism from this stabiliser to $I_g$. Its inverse sends $x$ to $(x,g^{-1}xg)$. In particular the stabiliser at the identity consists of the pairs $(x,x)$ with $x\in H\cap K$.
+
+  For finite $H,K$, orbit–stabiliser gives $|HgK|=|H||K|/|I_g|$. Thus the stabiliser gives another way to see the size formula in [[grp.cosets.double-coset-fibres]].
+references:
+- grp.cosets.double-coset-fibres

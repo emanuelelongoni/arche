@@ -1,0 +1,25 @@
+id: ana.fractals.rules
+kind: statement
+cluster: ana-fractals
+status: draft
+title: Rules for the dimension
+gist: The dimension is monotone, is not changed by countable unions of sets of no larger dimension, and does not
+  grow under maps that do not stretch too much.
+body: |-
+  (a) $H^s(\bigcup E_j)\le\sum H^s(E_j)$ for sequences of sets, and $H^s(E\cup F)=H^s(E)+H^s(F)$ if there is $\eta>0$ with $|x-y|\ge\eta$ for all $x\in E$, $y\in F$.
+
+  (b) If $H^s(E)<\infty$, then $H^t(E)=0$ for all $t>s$. So $H^s(E)=\infty$ for $s<\dim E$ and $H^s(E)=0$ for $s>\dim E$.
+
+  (c) $\dim\bigcup E_j=\sup\dim E_j$ for sequences of sets. So countable sets have the dimension $0$.
+
+  (d) Let $f:E\to\mathbb R^m$ with $|f(x)-f(y)|\le C|x-y|^\alpha$ and $C,\alpha>0$. Then $H^{s/\alpha}(f(E))\le C^{s/\alpha}H^s(E)$ and $\dim f(E)\le\frac1\alpha\dim E$.
+
+  (e) A set in $\mathbb R^d$ that contains a ball has the dimension $d$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fractals.measure
+  capability: read
+  reason: Know the definition of the dimension.

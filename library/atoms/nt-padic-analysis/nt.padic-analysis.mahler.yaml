@@ -1,0 +1,24 @@
+id: nt.padic-analysis.mahler
+kind: statement
+cluster: nt-padic-analysis
+status: draft
+title: Mahler's theorem
+gist: Every continuous function on the p-adic integers is a series of binomial coefficients.
+body: |-
+  For $x\in\mathbb Z_p$ let $\binom xn=\frac{x(x-1)\cdots(x-n+1)}{n!}$. This lies in $\mathbb Z_p$, because it is a limit of integers.
+
+  Let $f:\mathbb Z_p\to\mathbb Q_p$ be continuous. There is exactly one sequence $a_0,a_1,\ldots$ in $\mathbb Q_p$ with $a_n\to0$ and
+  $$f(x)=\sum_{n\ge0}a_n\binom xn\qquad\text{for all }x\in\mathbb Z_p.$$
+  It is $a_n=\sum_{k=0}^n(-1)^{n-k}\binom nkf(k)$, and $\max|f(x)|=\max|a_n|$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.padic-analysis.sums
+  capability: read
+  reason: Know series of p-adic numbers.
+relations:
+- relation: contrasts-with
+  target: ana.integral.weierstrass
+  reason: In the real case there are polynomials near a function, but no such series for all of them.

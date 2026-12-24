@@ -1,0 +1,25 @@
+id: top.coverings.classification
+kind: statement
+cluster: top-coverings
+status: draft
+title: Coverings and subgroups
+gist: The path connected coverings of a good space correspond to the subgroups of its fundamental group up to conjugation.
+body: |-
+  Let $X$ be path connected, locally path connected and semilocally simply connected, and $x\in X$.
+
+  (a) For every subgroup $H\le\pi_1(X,x)$ there are a covering $p:E\to X$ with path connected $E$ and a point $e$ over $x$ with $p_*\pi_1(E,e)=H$.
+
+  (b) Two coverings $E$ and $E'$ of $X$ with path connected $E$ and $E'$ are isomorphic if and only if the subgroups $p_*\pi_1(E,e)$ and $p'_*\pi_1(E',e')$ are conjugate in $\pi_1(X,x)$, for any choice of $e$ and $e'$ over $x$.
+
+  This is similar to the theory of Galois: large coverings belong to small subgroups, and the universal covering belongs to the trivial group.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.universal
+  capability: read
+  reason: Know the universal covering.
+- atom: top.coverings.fibre-action
+  capability: read
+  reason: Know the subgroup that belongs to a covering.

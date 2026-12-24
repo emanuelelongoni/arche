@@ -1,0 +1,50 @@
+id: ana.gamma.theta.proof
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Make a bell periodic
+gist: The sum of all translates of a bell is periodic, and its Fourier coefficients are values of another bell.
+body: |-
+  *The idea*
+
+  This is Poisson's summation formula for the function $e^{-\pi tx^2}$.
+
+  *The argument*
+
+  *Step 1.* For real $y$ we have $G(y)=\int_{-\infty}^\infty e^{-\pi tx^2}e^{-2\pi ixy}dx=\frac1{\sqrt t}e^{-\pi y^2/t}$. The imaginary part is $0$. So $G(y)=\int e^{-\pi tx^2}\cos(2\pi xy)\,dx$. One may differentiate under the integral, because $|x|e^{-\pi tx^2}$ is integrable. As $-2\pi xe^{-\pi tx^2}$ is $\frac1t$ times the derivative of $e^{-\pi tx^2}$, an integration by parts gives $G'(y)=-\frac{2\pi y}tG(y)$. So $G(y)=G(0)e^{-\pi y^2/t}$. By [[ana.integral.gaussian]] $G(0)=\frac1{\sqrt t}$.
+
+  *Step 2.* The formula holds. The function $F(x)=\sum_{n\in\mathbb Z}e^{-\pi t(x+n)^2}$ has the period $1$. The series and the series of the derivatives converge uniformly on $[0,1]$, so $F$ has a continuous derivative. We may integrate member by member:
+  $$\hat F(m)=\sum_n\int_0^1e^{-\pi t(x+n)^2}e^{-2\pi imx}dx=\int_{-\infty}^\infty e^{-\pi tx^2}e^{-2\pi imx}dx=G(m).$$
+  By [[ana.fourier.smooth]] (c) $\theta(t)=F(0)=\sum G(m)=\frac1{\sqrt t}\theta\bigl(\frac1t\bigr)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.theta
+requires:
+- atom: ana.fourier.smooth
+  capability: apply
+  reason: Expand a periodic function in its Fourier series.
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: Know the area under the bell curve.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For real $y$ we have $G(y)=\int_{-\infty}^\infty e^{-\pi tx^2}e^{-2\pi ixy}dx=\frac1{\sqrt t}e^{-\pi y^2/t}$.
+  title: The integral of a bell and a wave
+- id: s2
+  output: The formula holds.
+  title: The periodic function
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/GammaFunction/Theta.lean
+  declaration: Arche.Lessons.GammaFunction.Theta.inversion
+  scope: Odd cancellation, differentiation under the integral and integration by parts give the Gaussian transform
+    via its differential equation. The periodization is continuously differentiable by locally uniform bounds, and
+    Fourier inversion at zero uses absolute summability from Gaussian decay.

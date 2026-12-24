@@ -1,0 +1,76 @@
+id: nt.squares.form-three.proof
+kind: proof
+cluster: nt-squares
+status: draft
+title: A small pair for the square root of minus three
+gist: Three multiples of p are possible; one is excluded modulo four and one can be divided by three.
+body: |-
+  *The idea*
+
+  A square root of $-3$ modulo $p$ gives a small pair for which $x^2+3y^2$ is $p$, $2p$ or $3p$. The value $2p$ is impossible, and the value $3p$ can be divided by $3$.
+
+  *The argument*
+
+  *Step 1.* If $p=x^2+3y^2$, then $p\equiv1\pmod3$. If $3$ divided $x$, it would divide $p$, against $p\ne3$. So $x\equiv\pm1\pmod3$ and $p\equiv x^2\equiv1\pmod3$.
+
+  *Step 2.* If $p\equiv1\pmod3$, then there are integers $x$ and $y$ for which $x^2+3y^2$ is $p$, $2p$ or $3p$. Neither $2$ nor $3$ is $1$ modulo $3$, so $p>3$. By [[nt.reciprocity.eg-minus-three]] there is an integer $a$ with $a^2\equiv-3\pmod p$. By [[nt.squares.thue]] there are $x$ and $y$, not both $0$, with $x\equiv ay\pmod p$ and $x^2\le p$, $y^2\le p$. A prime is not a square, so $x^2<p$ and $y^2<p$. Now $x^2+3y^2\equiv(a^2+3)y^2\equiv0\pmod p$, and $0<x^2+3y^2<4p$.
+
+  *Step 3.* If $p\equiv1\pmod3$, then $p$ is of the form $x^2+3y^2$. Take $x$ and $y$ from the second step.
+
+  The value $2p$ does not occur. If exactly one of $x$ and $y$ is odd, then $x^2+3y^2$ is odd. If both are odd or both are even, then $x^2+3y^2\equiv x^2-y^2\equiv0\pmod4$. But $2p\equiv2\pmod4$, since $p$ is odd.
+
+  If $x^2+3y^2=3p$, then $3$ divides $x$. Write $x=3t$. Then $9t^2+3y^2=3p$, and $p=y^2+3t^2$. The only case left is $x^2+3y^2=p$. $\blacksquare$
+
+  *Remarks*
+
+  In $\mathbb Z[\sqrt{-3}]$ factorisation into irreducibles is not unique, since $4=2\cdot2=(1+\sqrt{-3})(1-\sqrt{-3})$. So the proof of the theorem on two squares by factorisation does not carry over directly. The count of small pairs does not notice this difficulty, except for the additional multiple $2p$ that has to be excluded.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.form-three
+requires:
+- atom: nt.reciprocity.eg-minus-three
+  capability: apply
+  reason: Know for which primes $-3$ is a square.
+- atom: nt.squares.thue
+  capability: apply
+  reason: Write a square root of $-3$ as a ratio of small numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $p=x^2+3y^2$, then $p\equiv1\pmod3$.
+  title: The condition is necessary
+- id: s2
+  output: If $p\equiv1\pmod3$, then there are integers $x$ and $y$ for which $x^2+3y^2$ is $p$, $2p$ or $3p$.
+  title: A small multiple
+- id: s3
+  output: If $p\equiv1\pmod3$, then $p$ is of the form $x^2+3y^2$.
+  title: Three multiples
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $p\ne3$.
+  used_in:
+  - s1
+- hypothesis: $p\equiv1\pmod3$, in one direction.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/SumsOfSquares/Forms.lean
+  declaration: Arche.Lessons.SumsOfSquares.Forms.formThree
+  scope: For every prime other than three, reduction modulo three gives necessity and reciprocity gives the root
+    for sufficiency. Thue’s pair, parity modulo four and division of x by three settle all multipliers, excluding
+    the separate factorization remark.

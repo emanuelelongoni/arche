@@ -1,0 +1,30 @@
+id: ring.content.fraction
+kind: statement
+cluster: ring-content
+status: draft
+title: Prime factorisation of a nonzero fraction
+gist: Every nonzero fraction is a base unit times distinct prime classes raised to nonzero integer powers.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. Every $x\ne0$ in $K$ admits a reduced prime expansion
+  $$x=u\prod_{p\in B}p^{v_p(x)}.$$
+  Here $u$ is a unit of $R$, $B$ is a finite set of primes of $R$ [[ring.content.criteria]] with no two associates [[ring.factors.associates]], and the exponents [[ring.content.exponent]] are nonzero integers. The empty product is $1$.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Provide finite numerator and denominator factor lists.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Allow inverse powers in the expression.
+- atom: ring.content.criteria
+  capability: read
+  reason: Locate both the unit and prime factors in the base.
+- atom: ring.factors.associates
+  capability: read
+  reason: Use at most one representative from each class.
+- atom: ring.content.exponent
+  capability: read
+  reason: Specify the signed exponent on the chosen representative.

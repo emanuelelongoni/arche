@@ -3,12 +3,38 @@ kind: witness
 cluster: homomorphisms
 status: draft
 body: |-
-  The map $g \colon \mathbb{Z}/3 \to \mathbb{Z}/3$ with $g(0) = 0$, $g(1) = 1$, $g(2) = 1$. Only $0$ is sent to $0$, and $g(1) = g(2)$. It is not a homomorphism: $g(1 + 1) = g(2) = 1$ while $g(1) + g(1) = 2$. No witness has a smaller source. On a group of order $1$ every map is injective. On a group $\lbrace e, x \rbrace$ of order $2$, if only $e$ is sent to $e$ then $x$ is not, so the images of $e$ and $x$ differ and the map is injective. Measured by the target, there is a smaller witness: $\mathbb{Z}/3 \to \mathbb{Z}/2$ with $0 \mapsto 0$ and $1, 2 \mapsto 1$.
+  *The witness*
 
-  *Where the argument fails.* Proof A turns the collision $g(1) = g(2)$ into $g(2 - 1) = g(2) - g(1) = 0$, and the step $g(2 - 1) = g(2) - g(1)$ is the product rule together with the rule for inverses. Without them a collision away from $e$ leaves no trace at $e$.
+  The map $g \colon \mathbb{Z}/3 \to \mathbb{Z}/3$ with $g(0) = 0$, $g(1) = 1$, $g(2) = 1$. Only $0$ is sent to $0$, and $g(1) = g(2)$. It is not a homomorphism: $g(1 + 1) = g(2) = 1$ while $g(1) + g(1) = 2$.
+
+  *No smaller source*
+
+  No witness has a smaller source. On a group of order $1$ every map is injective. On a group $\lbrace e, x \rbrace$ of order $2$, if only $e$ is sent to $e$ then $x$ is not, so the images of $e$ and $x$ differ and the map is injective. Measured by the target, there is a smaller witness: $\mathbb{Z}/3 \to \mathbb{Z}/2$ with $0 \mapsto 0$ and $1, 2 \mapsto 1$.
+
+  *Where the argument fails*
+
+  [[grp.homs.injective-iff-trivial-kernel.proof-kernel-test]] turns the collision $g(1) = g(2)$ into $g(2 - 1) = g(2) - g(1) = 0$, and the step $g(2 - 1) = g(2) - g(1)$ is the product rule together with the rule for inverses. Without them a collision away from $e$ leaves no trace at $e$.
 source:
   path: lessons/groups/homomorphisms/01-homomorphisms.md
   first: 359
   last: 367
 refutes: grp.homs.false-trivial-kernel-without-hom
-references: []
+references:
+- grp.homs.injective-iff-trivial-kernel.proof-kernel-test
+title: A map of $\mathbb{Z}/3$ that merges two residues
+gist: Only $0$ goes to $0$ and two other residues collide; the map fails the product rule, and no group
+  smaller than $\mathbb{Z}/3$ carries such a map.
+parts:
+- id: witness
+  title: The witness
+- id: minimal
+  title: No smaller source
+  reason: 'Three elements are needed: the identity, and two others to collide.'
+- id: failure
+  title: Where the argument fails
+  reason: The step that moves a collision to the identity is the product rule itself.
+relations:
+- relation: illuminates
+  target: grp.homs.injective-iff-trivial-kernel.proof-kernel-test
+  reason: The witness removes the product rule, which that proof uses to turn equal values into a value
+    at the identity.

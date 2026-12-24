@@ -1,0 +1,28 @@
+id: ring.sets.number-orders
+kind: explanation
+cluster: ordered-sets
+status: draft
+title: Number symbols, divisibility, strict order ≺ and covers ⋖
+gist: Divisibility and size give different orders on the natural numbers. A strict comparison ≺ can span several
+  covers ⋖.
+body: |-
+  Write $\mathbb N=\{0,1,2,\ldots\}$ for the natural numbers. When a positive integer is required, use $\mathbb Z^+=\{1,2,\ldots\}$. The symbols $\mathbb Z,\mathbb Q,\mathbb R,\mathbb C$ denote the integers, rationals, reals and complex numbers.
+
+  A comparison between two numbers can be true in more than one order [[grp.order.eg-number-orders]]. A reader hearing “two is at most four” will usually think of size, even if divisibility is intended. To specify that order, write $2\mid4$ and say that two divides four. The distinction matters for $2$ and $3$. Although $2<3$ in the usual order, neither divides the other.
+
+  Write $a\prec b$ for strict comparison and $a\lessdot b$ for a cover [[grp.order.covering-and-hasse]]. Among the divisors of $4$, the two edges $1\lessdot2\lessdot4$ give $1\prec4$. The intermediate divisor $2$ prevents $4$ from covering $1$.
+requires:
+- atom: grp.order.eg-number-orders
+  capability: read
+  reason: Compare the usual order and divisibility on a common carrier.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: Distinguish a path through an intermediate divisor from one edge.
+source:
+  path: library/evidence/order-notation.md
+  original: true
+references: []
+relations:
+- target: ring.euclid.norm
+  reason: A Euclidean norm taking natural number values illustrates the convention that zero is allowed.
+  relation: illuminates

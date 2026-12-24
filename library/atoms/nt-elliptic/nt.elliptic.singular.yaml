@@ -1,0 +1,26 @@
+id: nt.elliptic.singular
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: Cubic curves with a singular point
+gist: If the cubic polynomial has a multiple root, the same construction with lines gives well-known groups.
+body: |-
+  Let $K$ be a field with $2\ne0$, and let $C$ be the set of the points of one of the following curves without $(0,0)$, together with $O$. Say that three points of $C$ on a line, counted with multiplicity as in [[nt.elliptic.curve]], have the sum $O$.
+
+  (a) For $y^2=x^3$ the map $(x,y)\mapsto\frac xy$, $O\mapsto0$, is an isomorphism from $C$ to the group $(K,+)$.
+
+  (b) For $y^2=x^2(x+c)$ with $c=s^2$, $s\in K^\times$, the map $(x,y)\mapsto\frac{y-sx}{y+sx}$, $O\mapsto1$, is an isomorphism from $C$ to $K^\times$.
+
+  (c) If $c$ is not a square in $K$, the same map with $s=\sqrt c$ is an isomorphism from $C$ to the group of all $u\in K(\sqrt c)$ with the norm $u\overline u=1$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.curve
+  capability: read
+  reason: Know the addition of points.
+relations:
+- relation: contrasts-with
+  target: nt.elliptic.group
+  reason: These curves are not elliptic, and their groups are simpler.

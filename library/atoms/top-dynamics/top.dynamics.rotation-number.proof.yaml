@@ -1,0 +1,48 @@
+id: top.dynamics.rotation-number.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Orbits cannot overtake each other
+gist: Because the map is increasing, two points at a distance of at most one stay at such a distance.
+body: |-
+  *The idea*
+
+  If $x\le y\le x+1$, then $F^n(x)\le F^n(y)\le F^n(x)+1$ for all $n$.
+
+  *The argument*
+
+  *Step 1.* For $x=0$ the limit exists. Let $a_n=F^n(0)$, and let $p$ be the integer with $p\le a_m<p+1$. Then $a_n+p\le F^n(a_m)\le a_n+p+1$. So $|a_{n+m}-a_n-a_m|\le1$. By induction $|a_{nm}-ma_n|\le m$, so $\bigl|\frac{a_{nm}}{nm}-\frac{a_n}n\bigr|\le\frac1n$. Exchange $n$ and $m$: $\bigl|\frac{a_n}n-\frac{a_m}m\bigr|\le\frac1n+\frac1m$. So we have a Cauchy sequence.
+
+  *Step 2.* The other claims in (a) hold. For $0\le x\le1$ the difference of $F^n(x)$ and $a_n$ is at most $1$. For other $x$ use $F^n(x+1)=F^n(x)+1$. Finally $(F+m)^n=F^n+nm$. Two functions $F$ for the same $f$ differ by an integer.
+
+  *Step 3.* Part (b) holds. If $f$ has a periodic point, there are $x$, $q\ge1$ and an integer $p$ with $F^q(x)=x+p$. So $F^{nq}(x)=x+np$ and $\rho(F)=\frac pq$. Conversely let $\rho(F)=\frac pq$, and let $G=F^q-p$. Then $\rho(G)=q\rho(F)-p=0$. Suppose that $G(x)\ne x$ for all $x$. The function $G(x)-x$ is continuous with period $1$. So there is $\delta>0$ with $G(x)-x\ge\delta$ for all $x$, or with $G(x)-x\le-\delta$ for all $x$. Then $|G^n(x)-x|\ge n\delta$, and $\rho(G)\ne0$, a contradiction. So $F^q(x)=x+p$ for some $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.dynamics.rotation-number
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x=0$ the limit exists.
+  title: The limit
+- id: s2
+  output: The other claims in (a) hold.
+  title: Other points and other lifts
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Periodic points
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Dynamics/RotationNumber.lean
+  declaration: Arche.Lessons.Dynamics.RotationNumber.rotation
+  scope: The common-multiple Cauchy estimate gives a lift-independent limit modulo integers, and a uniform displacement
+    gap proves the rationality criterion. Circle equality is expressed by integral differences on the lift, and
+    monotonicity suffices.

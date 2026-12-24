@@ -1,0 +1,21 @@
+id: geo.hyperbolic.area
+kind: statement
+cluster: geo-hyperbolic
+status: draft
+title: Area and angles
+gist: The angles of a hyperbolic triangle have a sum less than two right angles, and the difference is the area.
+body: |-
+  The *hyperbolic area* of a Borel set $E\subseteq\mathbb H$ is $\mu(E)=\int_E\frac{dx\,dy}{y^2}$. The maps $z\mapsto\frac{az+b}{cz+d}$ with real coefficients and determinant $1$ and the map $z\mapsto-\bar z$ do not change it.
+
+  A triangle with corners in $\mathbb H$ that are not on one line and with the angles $\alpha,\beta,\gamma$ has the area $\pi-\alpha-\beta-\gamma$. This holds also if some corners are *ideal*, that is, on the real axis or at $\infty$. The angle at an ideal corner is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.hyperbolic.geodesics
+  capability: read
+  reason: Know hyperbolic lines.
+- atom: ana.lebesgue.change-of-variables
+  capability: read
+  reason: Know how areas change under smooth maps.

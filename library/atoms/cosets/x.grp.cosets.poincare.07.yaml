@@ -19,3 +19,23 @@ task:
   marking: rule
   form: find-flaw
 references: []
+title: Finding the error in an index-divisibility argument
+gist: Test a proposed proof about divisibility of indices.
+cue: hinted
+difficulty:
+- idea
+exercises:
+- atom: grp.cosets.index-of-intersection-divides
+  capability: explain
+- atom: grp.cosets.product-is-subgroup
+  capability: recognise
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The argument is about $[G:H\cap K]$, and its third step writes $[HK:K]$.
+- atom: grp.cosets.index-multiplicative
+  capability: read
+  reason: Steps 1 and 4 cite the tower law.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Steps 2 to 4 are about the product set $HK$ and the cosets of $K$ inside it.

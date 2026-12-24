@@ -3,12 +3,25 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$. Find:
 
-  (a) a left transversal of $H$ that contains $e$ and is not a right transversal;
-  (b) a left transversal of $H$ that is also a right transversal and is a subgroup of $S_3$;
-  (c) a set that is both a left and a right transversal and does not contain $e$;
-  (d) the number of left transversals of $H$, and the number of them that are also right transversals.
+  *(a)*
+
+  a left transversal of $H$ that contains $e$ and is not a right transversal;
+
+  *(b)*
+
+  a left transversal of $H$ that is also a right transversal and is a subgroup of $S_3$;
+
+  *(c)*
+
+  a set that is both a left and a right transversal and does not contain $e$;
+
+  *(d)*
+
+  the number of left transversals of $H$, and the number of them that are also right transversals.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 610
@@ -18,3 +31,35 @@ task:
   marking: rule
   form: example-hunt
 references: []
+title: Left and right transversals in $S_3$
+gist: Choose representatives on both sides and count the choices.
+cue: unnamed
+difficulty:
+- coordination
+exercises:
+- atom: grp.cosets.transversal
+  capability: apply
+- atom: grp.actions.sections-of-a-family-of-torsors
+  capability: recognise
+relations:
+- relation: illuminates
+  target: grp.actions.sections-of-a-family-of-torsors
+  reason: Choosing a representative is a section of the coset map.
+parts:
+- id: setting
+  title: The setting
+- id: task-a
+  title: (a)
+  reason: A left transversal can fail on the right.
+- id: task-b
+  title: (b)
+- id: task-c
+  title: (c)
+  reason: Vary the representative of the identity coset.
+- id: task-d
+  title: (d)
+  reason: Count how much freedom these choices leave.
+requires:
+- atom: grp.cosets.transversal
+  capability: read
+  reason: Every part asks for a left transversal of $H$ with a further property, or for the number of them.

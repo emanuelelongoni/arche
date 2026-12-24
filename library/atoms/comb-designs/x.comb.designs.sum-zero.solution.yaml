@@ -1,0 +1,37 @@
+id: x.comb.designs.sum-zero.solution
+kind: solution
+cluster: comb-designs
+status: draft
+title: The last element is determined
+gist: Any two or three different elements determine the missing one, and it is different from them.
+body: |-
+  *The answer*
+
+  There are $1080$ sets.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $x\ne y$ the only $z$ with $x+y+z=0$ is $z=-x-y$. If $z=x$, then $y=-2x=x$. So $z$ is different from both. Three elements of $\mathbb F_3$ have the sum $0$ exactly if they are all equal or all different. So the sets are the triples in $\mathbb F_3^4$. Their number is $\frac{81\cdot80}6=1080$.
+
+  *Step 2.* Part (b) holds. For three different $x,y,z$ the only $w$ is $x+y+z$. If $w=x$, then $y+z=0$ and $y=z$. So $w$ is different from all three. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.comb.designs.sum-zero
+requires:
+- atom: comb.designs.parameters
+  capability: apply
+  reason: Count the triples.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Triples
+- id: s2
+  output: Part (b) holds.
+  title: Quadruples

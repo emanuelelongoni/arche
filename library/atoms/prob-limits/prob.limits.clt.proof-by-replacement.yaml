@@ -1,0 +1,61 @@
+id: prob.limits.clt.proof-by-replacement
+kind: proof
+cluster: prob-limits
+status: draft
+title: Exchange one summand after another
+gist: Replace the summands one by one by normal ones, and each exchange changes smooth means very little.
+body: |-
+  *The idea*
+
+  This is a proof by Lindeberg. For normal variables the theorem is true for every $n$, because the sum is normal again. So compare the sum with a sum of normal variables with the same mean and the same variance.
+
+  *The argument*
+
+  As in the other proof let $m=0$ and $s=1$. We may enlarge the probability space such that there are normal variables $Z_1,Z_2,\ldots$ with mean $0$ and variance $1$ that are independent of each other and of the $X_i$. Then $\frac{Z_1+\cdots+Z_n}{\sqrt n}$ is normal with mean $0$ and variance $1$. Let $g$ be bounded with three bounded continuous derivatives, and let $|g''|,|g'''|\le c$.
+
+  *Step 1.* Let $U$ be independent of $X_1$ and $Z_1$. Then
+  $$\Bigl|E\,g\Bigl(U+\tfrac{X_1}{\sqrt n}\Bigr)-E\,g\Bigl(U+\tfrac{Z_1}{\sqrt n}\Bigr)\Bigr|\le\frac cn\bigl(r_n(X_1)+r_n(Z_1)\bigr),\qquad r_n(X)=E\Bigl(\min\Bigl(X^2,\frac{|X|^3}{\sqrt n}\Bigr)\Bigr).$$
+  By Taylor's formula $g(u+h)=g(u)+g'(u)h+\frac12g''(u)h^2+R$ with $|R|\le c\min(h^2,|h|^3)$. The means of $g'(U)\frac{X_1}{\sqrt n}$ and $g''(U)\frac{X_1^2}{2n}$ are $0$ and $\frac1{2n}E(g''(U))$, since $U$ and $X_1$ are independent. They are the same for $Z_1$. Only the rests remain.
+
+  *Step 2.* The theorem holds. Let $W_k=\frac{X_1+\cdots+X_k+Z_{k+1}+\cdots+Z_n}{\sqrt n}$. Then $W_k$ and $W_{k-1}$ differ by one exchange, with $U$ the sum of the other summands. So by the first step
+  $$|E\,g(W_n)-E\,g(W_0)|\le c\bigl(r_n(X_1)+r_n(Z_1)\bigr).$$
+  The functions in these means tend to $0$ for $n\to\infty$ and are at most $X_1^2$ and $Z_1^2$. By [[ana.measure.dominated]] the right side tends to $0$. Here $W_n=S_n$, and $W_0$ has the normal distribution. Use [[prob.limits.weak]] (3). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.clt
+requires:
+- atom: prob.limits.weak
+  capability: apply
+  reason: Know that smooth functions are enough.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Estimate the sum of the errors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $U$ be independent of $X_1$ and $Z_1$.
+  title: One exchange
+- id: s2
+  output: The theorem holds.
+  title: All exchanges
+  after:
+  - s1
+hypotheses:
+- hypothesis: The variance is finite.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The variables are independent.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LimitTheorems/CltReplacement.lean
+  declaration: Arche.Lessons.LimitTheorems.CltReplacement.clt
+  scope: Proves the standardized iid CLT and interval limits by Taylor cancellation, telescoping exchanges, dominated
+    convergence and smooth tests. Uses iid pairs on a new space and transfers the joint law of the original sequence.

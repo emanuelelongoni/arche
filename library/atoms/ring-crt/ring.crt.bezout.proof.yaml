@@ -1,0 +1,52 @@
+id: ring.crt.bezout.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Name the two summands of $1$
+gist: A splitting between principal ideals is precisely a Bézout identity with coefficients in the ring.
+body: |-
+  *The idea*
+
+  For arbitrary ideals a splitting names two elements. For a principal ideal every such element comes with a description as a multiple of the generator. The coefficients in these descriptions are the two unknowns in the identity.
+
+  *The argument*
+
+  *Step 1.* If $(a)+(b)=R$, some $x,y$ satisfy $xa+yb=1$. By [[ring.crt.comaximal]], write $1=u+v$ with $u\in(a)$ and $v\in(b)$. The multiple description in [[ring.factors.associates]] gives $u=xa$ and $v=yb$. Substituting produces $1=xa+yb$.
+
+  *Step 2.* If $xa+yb=1$, then $(a)+(b)=R$. The two terms belong to their respective ideals, so $1$ belongs to the sum. Explicitly every $r\in R$ satisfies
+  $$r=r(xa+yb)=(rx)a+(ry)b.$$
+  Thus the sum contains the whole ring. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.comaximal
+  capability: apply
+  reason: Choose a splitting of $1$ from coprimeness.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Recover coefficients from membership in each principal ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: extract
+  title: Choose the coefficients
+  output: If $(a)+(b)=R$, some $x,y$ satisfy $xa+yb=1$.
+- id: insert
+  title: Recover the ideal sum
+  output: If $xa+yb=1$, then $(a)+(b)=R$.
+hypotheses:
+- hypothesis: The elements a and b lie in a commutative ring with identity.
+  used_in:
+  - extract
+  - insert
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.bezout
+  scope: Uses splitting and both directions of the multiple description of a principal ideal to extract and
+    reinsert the coefficients.
+proves: ring.crt.bezout

@@ -1,0 +1,21 @@
+id: grp.reflections.longest
+kind: statement
+cluster: grp-reflections
+status: draft
+title: The longest element
+gist: Exactly one element turns all positive roots around, and lengths can be measured from it as well.
+body: |-
+  A finite reflection group $W$ contains exactly one element $w_0$ of the greatest length. It sends all positive roots to negative ones, $\ell(w_0)=|\Phi^+|$, $w_0^2=e$, and
+  $$\ell(w_0w)=\ell(w_0)-\ell(w)\qquad\text{for all }w\in W.$$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.reflections.length
+  capability: read
+  reason: Know the length of an element.
+relations:
+- relation: generalises
+  target: grp.permutations.eg-sign-reversal
+  reason: The reversal is the longest permutation.

@@ -1,0 +1,20 @@
+id: geo.plane-curves.nine-points
+kind: statement
+cluster: geo-plane-curves
+status: draft
+title: Cubics through eight of nine points
+gist: If two cubic curves meet in nine points, every cubic curve through eight of them passes through the ninth.
+body: |-
+  (Chasles) Let $k$ be algebraically closed.
+
+  (a) Let $F$ and $G$ be forms of degree three in $k[x,y,z]$ whose common zeros are nine different points $P_1,\ldots,P_9$. If a form $H$ of degree three is $0$ at $P_1,\ldots,P_8$, then $H=aF+bG$ with $a,b\in k$. In particular $H(P_9)=0$.
+
+  (b) Let $C$ be a form of degree three whose partial derivatives have no common zero. Let $F$ and $G$ be forms of degree three that are not multiples of $C$. Write the common points of $C$ and $F$ as a list $P_1,\ldots,P_9$, in which each $P$ occurs $I_P(C,F)$ times. If the list for $C$ and $G$ is $P_1,\ldots,P_8,Q$, then $Q=P_9$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane-curves.bezout
+  capability: read
+  reason: Know how often two curves meet.

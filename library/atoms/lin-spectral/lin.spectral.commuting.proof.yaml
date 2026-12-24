@@ -1,0 +1,65 @@
+id: lin.spectral.commuting.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: Working inside the eigenspaces
+gist: The eigenspaces of one operator are perpendicular to each other and invariant under all the others.
+body: |-
+  *The idea*
+
+  One operator that is not a scalar splits the space into perpendicular eigenspaces. The others act inside each eigenspace, where the dimension is smaller.
+
+  *The argument*
+
+  *Step 1.* If $T\in\mathcal F$, then $V$ is the direct sum of the eigenspaces of $T$, these are perpendicular to each other, and every $S\in\mathcal F$ maps each of them into itself. There is an orthonormal basis of eigenvectors of $T$, by [[lin.spectral.real-spectral]] over $\mathbb R$ and by [[lin.channels.spectral]] over $\mathbb C$, since a self-adjoint operator is normal. So the eigenspaces span $V$. They are perpendicular by [[lin.spectral.self-adjoint-real]]. If $Tv=\lambda v$, then $T(Sv)=S(Tv)=\lambda Sv$.
+
+  *Step 2.* There is an orthonormal basis of common eigenvectors. Use induction on $\dim V$. If all members of $\mathcal F$ are multiples of the identity, any orthonormal basis will do. Otherwise some $T\in\mathcal F$ is not, and its eigenspaces are smaller than $V$. The restrictions of the operators to an eigenspace are self-adjoint and commute. So each eigenspace has an orthonormal basis of common eigenvectors. Together these form an orthonormal basis of $V$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.commuting
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Decompose a real space into eigenspaces.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Decompose a complex space into eigenspaces.
+- atom: lin.spectral.self-adjoint-real
+  capability: apply
+  reason: Know that different eigenspaces are perpendicular.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $T\in\mathcal F$, then $V$ is the direct sum of the eigenspaces of $T$, these are perpendicular to
+    each other, and every $S\in\mathcal F$ maps each of them into itself.
+  title: Split the space
+- id: s2
+  output: There is an orthonormal basis of common eigenvectors.
+  title: Use smaller dimensions
+  after:
+  - s1
+hypotheses:
+- hypothesis: The operators commute.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The operators are self-adjoint.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.eigenspaces-of-commuting-maps-are-invariant
+  citation: Each eigenspace of one operator is invariant under the others.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Spectral/Commuting.lean
+  declaration: Arche.Lessons.Spectral.Commuting.commuting
+  scope: For any indexed commuting self-adjoint family, dimension induction restricts the family to the proper eigenspaces
+    of a nonscalar member and collects their orthonormal bases. The scalar case includes the empty family.

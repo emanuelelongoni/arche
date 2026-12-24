@@ -1,0 +1,40 @@
+id: logic.sets.sierpinski-colouring.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: Compare two orders
+gist: Colour a pair by whether the usual order agrees with a well-order of the real numbers.
+body: |-
+  *The idea*
+
+  This is a proof of Sierpiński. The usual order of $\mathbb R$ and a well-order are so different that they agree on no uncountable set.
+
+  *The argument*
+
+  *Step 1.* If $Y\subseteq\mathbb R$ is well-ordered by $<$ or by $>$, then $Y$ is countable. It is enough to consider $<$; for $>$ use $-Y$. For $y\in Y$ that is not the largest element let $y^+$ be the smallest element of $Y$ with $y<y^+$. The intervals $(y,y^+)$ are disjoint, and each contains a rational number.
+
+  *Step 2.* The colouring exists. Let $\prec$ be a well-order of $\mathbb R$. Colour a pair $x<y$ red if $x\prec y$, and blue if $y\prec x$. If all pairs from $Y$ are red, then $<$ is the same as $\prec$ on $Y$, so it is a well-order there. If all are blue, then $>$ is one. In both cases $Y$ is countable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.sets.sierpinski-colouring
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Y\subseteq\mathbb R$ is well-ordered by $<$ or by $>$, then $Y$ is countable.
+  title: Well-ordered sets of real numbers
+- id: s2
+  output: The colouring exists.
+  title: The colouring
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/OrdinalSets/SierpinskiColouring.lean
+  declaration: Arche.Lessons.OrdinalSets.SierpinskiColouring.colouring
+  scope: Increasing representatives of real pairs are coloured by agreement with a well-order. Rational gaps prove
+    countability for the identity or negation, with a rational above a possible maximum.

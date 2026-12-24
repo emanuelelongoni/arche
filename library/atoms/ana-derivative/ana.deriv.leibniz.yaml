@@ -1,0 +1,17 @@
+id: ana.deriv.leibniz
+kind: statement
+cluster: ana-derivative
+status: draft
+title: Higher derivatives of a product
+gist: The derivatives of a product are distributed like the terms of a binomial power.
+body: |-
+  Let $f$ and $g$ be $n$ times differentiable on an interval, $n\ge0$. Then $fg$ is $n$ times differentiable and
+  $$(fg)^{(n)}=\sum_{k=0}^n\binom nkf^{(k)}g^{(n-k)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.chain
+  capability: read
+  reason: Know the product rule.

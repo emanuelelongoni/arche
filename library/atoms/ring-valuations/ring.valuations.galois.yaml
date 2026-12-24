@@ -1,0 +1,24 @@
+id: ring.valuations.galois
+kind: statement
+cluster: ring-valuations
+status: draft
+title: Symmetry permutes the primes
+gist: In a Galois extension all prime ideals above one prime look the same, and the symmetries that fix one of them
+  act on its residue field.
+body: |-
+  Let $R$, $K$, $L$, $S$ and $P$ be as in [[ring.valuations.extension]], and let $L$ be a Galois extension of $K$ with the group $G$.
+
+  (a) $G$ permutes the prime ideals $Q_1,\ldots,Q_g$ above $P$ transitively. So all $e_i$ are equal to one number $e$, all $f_i$ to one number $f$, and $n=efg$.
+
+  (b) Let $Q$ be one of them, let $D=\{\sigma\in G:\sigma(Q)=Q\}$ be its *decomposition group*, $k=R/P$ and $\ell=S/Q$, and suppose that $\ell$ is separable over $k$. Then $|D|=ef$, $\ell$ is a Galois extension of $k$, and the map $D\to\operatorname{Gal}(\ell/k)$ is surjective. Its kernel, the *inertia group*, has $e$ elements.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.extension
+  capability: read
+  reason: Know exponents and degrees of the primes above.
+- atom: fld.galois.group
+  capability: read
+  reason: Know Galois groups.

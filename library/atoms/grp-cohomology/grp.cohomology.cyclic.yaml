@@ -1,0 +1,21 @@
+id: grp.cohomology.cyclic
+kind: statement
+cluster: grp-cohomology
+status: draft
+title: Cyclic groups are periodic
+gist: The cohomology of a finite cyclic group repeats itself after two degrees, beginning with degree one.
+body: |-
+  Let $G$ be cyclic of finite order with the generator $t$, let $A$ be a $G$-module and $Na=\sum_{g\in G}ga$. Then for all $k\ge1$
+  $$H^{2k-1}(G,A)\cong\ker N/(t-1)A,\qquad H^{2k}(G,A)\cong A^G/NA.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.cohomology.cochains
+  capability: read
+  reason: Know cohomology in all degrees.
+relations:
+- relation: generalises
+  target: grp.extensions.h2-of-cyclic
+  reason: This is the case of degree two.

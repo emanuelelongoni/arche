@@ -1,0 +1,19 @@
+id: logic.types.ax.comparison
+kind: comparison
+cluster: logic-types
+status: draft
+title: A complete theory or a list of identities
+gist: Both proofs go to a finite field, one by the completeness of a theory and one by explicit identities.
+body: |-
+  Both proofs rest on the same fact about finite sets. They differ in the way from $k$ to a finite field.
+
+  [[logic.types.ax.proof-by-transfer]] never looks at the polynomials. It uses only that the claim can be written as a sentence. So it applies at once to all other statements of this kind. The price is the completeness of the theory of closed fields, which rests on the size of transcendence bases.
+
+  [[logic.types.ax.proof-by-reduction]] uses that both assumptions have the form "certain equations have no solution". This is what Hilbert's theorem on zeros turns into identities. The proof works directly over $k$, whatever its characteristic, and shows that a failure over $k$ would produce a failure over a finite field. For a statement with more alternating quantifiers there would be no such identities.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+compares:
+- logic.types.ax.proof-by-transfer
+- logic.types.ax.proof-by-reduction

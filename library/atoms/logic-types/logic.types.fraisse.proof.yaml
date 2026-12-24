@@ -1,0 +1,50 @@
+id: logic.types.fraisse.proof
+kind: proof
+cluster: logic-types
+status: draft
+title: Extend by one point whenever it is possible
+gist: One builds a chain of finite structures in which every possible extension is carried out at some time.
+body: |-
+  *The idea*
+
+  Say that $F$ has the *extension property* if for all $A\subseteq B$ in $\mathcal K$ every embedding $A\to F$ extends to an embedding $B\to F$.
+
+  *The argument*
+
+  *Step 1.* A countable $F$ whose finite substructures are in $\mathcal K$ has the two properties in (a) if and only if it has the extension property. Let the two properties hold, let $A\subseteq B$ be in $\mathcal K$ and $e:A\to F$ an embedding. There is an embedding $j:B\to F$. The isomorphism $j(A)\to e(A)$ extends to an automorphism $\alpha$ of $F$, and $\alpha j$ extends $e$. Conversely let $F$ have the extension property. Beginning with the empty structure, we see that every $B\in\mathcal K$ embeds in $F$. An isomorphism between finite substructures can be extended by one element of $F$ on the left side, by the extension property, and in the same way by one on the right side. Going back and forth through an enumeration of $F$ one gets an automorphism.
+
+  *Step 2.* Part (b) holds. If $F$ and $F'$ have the property, go back and forth between them in the same way, beginning with the empty map.
+
+  *Step 3.* Part (a) holds. We construct a chain $D_0\subseteq D_1\subseteq\cdots$ in $\mathcal K$, beginning with the empty structure. Up to isomorphism there are only countably many pairs $A\subseteq B$ in $\mathcal K$, and for each $D_k$ only finitely many embeddings $A\to D_k$. So all triples $(A\subseteq B,\ e:A\to D_k)$ for all $k$ can be put into one list during the construction, such that the triple treated in step $m$ has $k\le m$. In step $m$ amalgamate $e:A\to D_k\subseteq D_m$ and $A\subseteq B$. This gives $D_{m+1}\supseteq D_m$ in $\mathcal K$ and an embedding $B\to D_{m+1}$ that extends $e$. The union $F$ has the extension property, because an embedding of a finite $A$ into $F$ has its image in some $D_k$.
+
+  *Step 4.* Part (c) holds. As $L$ is finite and has no function symbols, for each finite structure $A$ with the elements $a_1,\ldots,a_n$ there is a formula $\delta_A(x_1,\ldots,x_n)$ that says that $a_i\mapsto x_i$ is an embedding. For each $n$ the sentence "every substructure with $n$ elements is in $\mathcal K$" can be expressed, since there are only finitely many structures with $n$ elements. For $A\subseteq B$ in $\mathcal K$ where $B$ has one more element, $\forall x\,(\delta_A(x)\to\exists y\,\delta_B(x,y))$ is a sentence. All these are true in $F$. In a countable model of them the extension property holds, by adding one element after the other. Use (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.types.fraisse
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A countable $F$ whose finite substructures are in $\mathcal K$ has the two properties in (a) if and only
+    if it has the extension property.
+  title: The extension property
+- id: s2
+  output: Part (b) holds.
+  title: Uniqueness
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Existence
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: The theory
+  after:
+  - s2

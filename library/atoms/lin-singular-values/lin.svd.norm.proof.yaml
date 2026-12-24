@@ -1,0 +1,55 @@
+id: lin.svd.norm.proof
+kind: proof
+cluster: lin-singular-values
+status: draft
+title: Pythagoras in the second frame
+gist: In the two frames the squared length of the image is a weighted average of the squares of the singular values.
+body: |-
+  *The idea*
+
+  The images of the $v_i$ are perpendicular. So the squared length of $Av$ is a sum of squares, one for each coordinate of $v$.
+
+  *The argument*
+
+  *Step 1.* For $v=\sum c_iv_i$ we have $\|Av\|^2=\sum_{i\le p}\sigma_i^2|c_i|^2$. Indeed $Av=\sum_{i\le p}c_i\sigma_iu_i$ and the $u_i$ are orthonormal.
+
+  *Step 2.* The greatest value of $\|Av\|$ on unit vectors is $\sigma_1$. If $\sum|c_i|^2=1$, the sum in the first step is at most $\sigma_1^2$. It is $\sigma_1^2$ for $v=v_1$.
+
+  *Step 3.* If $v$ is a unit vector in the span of $v_1,\ldots,v_k$ and $k\le p$, then $\|Av\|\ge\sigma_k$. Here $\sum_{i\le k}|c_i|^2=1$, and $\sigma_i\ge\sigma_k$ for $i\le k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.svd.norm
+requires:
+- atom: lin.svd.existence
+  capability: apply
+  reason: Write a vector in the first frame.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $v=\sum c_iv_i$ we have $\|Av\|^2=\sum_{i\le p}\sigma_i^2|c_i|^2$.
+  title: The length of an image
+- id: s2
+  output: The greatest value of $\|Av\|$ on unit vectors is $\sigma_1$.
+  title: The greatest value
+  after:
+  - s1
+- id: s3
+  output: If $v$ is a unit vector in the span of $v_1,\ldots,v_k$ and $k\le p$, then $\|Av\|\ge\sigma_k$.
+  title: Vectors in the span of the first ones
+  after:
+  - s1
+hypotheses:
+- hypothesis: $m,n\ge1$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/SingularValues/Consequences.lean
+  declaration: Arche.Lessons.SingularValues.Consequences.normResult
+  scope: Expands squared lengths in the right frame using the Gram diagonal, attains the maximum at the first vector
+    and proves the lower bound on each initial span. Zero padding also covers a zero-dimensional codomain.

@@ -1,0 +1,18 @@
+id: ring.ideals.extremes
+kind: example
+cluster: ring-ideals
+status: draft
+title: The zero ideal and the whole ring
+gist: The smallest and largest ideals coincide precisely in the zero ring.
+body: |-
+  In any ring $R$, the subset $\{0\}$, called the trivial ideal, contains zero and is closed under differences because $0-0=0$. Both products $r0$ and $0r$ vanish for every $r\in R$. At the other extreme, all differences and products in $R$ belong to $R$ by the ring laws. Thus both sets are ideals.
+
+  Since every ideal contains zero and lies in $R$, an ideal strictly between these extremes is both nontrivial and proper. For example, $2\mathbb Z$ contains $2$ and misses $1$. When $R$ itself consists of zero, the two extremes give just one ideal.
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check absorption of zero and compare every additive subgroup with the full ring.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []

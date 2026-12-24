@@ -1,0 +1,24 @@
+id: logic.lambda.kripke
+kind: statement
+cluster: logic-lambda
+status: draft
+title: Truth that can grow
+gist: A formula has an intuitionistic proof exactly if it is true in every finite order of states of knowledge.
+body: |-
+  *Formulas* are formed from variables and $\bot$ (the false) by $\land$, $\lor$ and $\to$, and $\neg A$ is $A\to\bot$. *Intuitionistic* deduction uses the rules for assumptions and implications and the following ones: $A\land B$ follows from $A$ and $B$, and each of them follows from $A\land B$. $A\lor B$ follows from $A$ and from $B$, and if $C$ follows from $A$ and from $B$, it follows from $A\lor B$. From $\bot$ follows everything. We write $\Gamma\vdash A$.
+
+  A *Kripke model* is a partially ordered set $W$ of states with a set $V(p)\subseteq W$ for each variable $p$ such that $w\in V(p)$ and $w\le v$ imply $v\in V(p)$. Define $w\Vdash A$ (*$A$ is known at $w$*) by: $w\Vdash p$ if $w\in V(p)$, never $w\Vdash\bot$, for $\land$ and $\lor$ as usual, and
+  $$w\Vdash A\to B\quad\text{if for all }v\ge w:\ v\Vdash A\text{ implies }v\Vdash B.$$
+
+  (Kripke) $\vdash A$ holds if and only if $w\Vdash A$ in all states of all finite Kripke models. So it can be decided whether $\vdash A$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.models.propositional
+  capability: read
+  reason: Know propositional formulas.
+- atom: logic.lambda.curry-howard
+  capability: read
+  reason: Know natural deduction for implications.

@@ -1,0 +1,51 @@
+id: ana.fractals.box.proof
+kind: proof
+cluster: ana-fractals
+status: draft
+title: Coverings with one size
+gist: A covering with equal pieces is a covering, closed pieces cover the closure, and over a short interval the
+  graph of the function is not high.
+body: |-
+  *The idea*
+
+  Count, and compare the powers of $\delta$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $s$ be greater than the lower box dimension. Then there is $t<s$ and a sequence $\delta_j\to0$ with $N_{\delta_j}(E)\le\delta_j^{-t}$. So $H^s_{\delta_j}(E)\le N_{\delta_j}(E)\delta_j^s\le\delta_j^{s-t}\to0$, and $H^s(E)=0$.
+
+  *Step 2.* Part (b) holds. The closures of the covering sets have the same diameters and cover the closure of $E$. For the interval $[0,1]$ we have $\frac1\delta\le N_\delta\le\frac1\delta+1$. The set $\mathbb Q\cap[0,1]$ is countable, so it has the dimension $0$ by [[ana.fractals.rules]].
+
+  *Step 3.* Part (c) holds. Let $\delta=\frac1k$. Over each interval $[\frac{i-1}k,\frac ik]$ the graph lies in a rectangle with the width $\delta$ and the height $C\delta^\alpha$. This is covered by at most $C\delta^{\alpha-1}+1\le(C+1)\delta^{\alpha-1}$ squares with the side $\delta$. So the graph is covered by $(C+1)\delta^{\alpha-2}$ squares with the diameter $\sqrt2\,\delta$. For $\delta$ between $\frac1{k+1}$ and $\frac1k$ the numbers change by a bounded factor only. Use (a) for the Hausdorff dimension. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.fractals.box
+requires:
+- atom: ana.fractals.rules
+  capability: apply
+  reason: Know the dimension of a countable set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The comparison
+- id: s2
+  output: Part (b) holds.
+  title: The closure
+- id: s3
+  output: Part (c) holds.
+  title: Graphs
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Fractals/Box.lean
+  declaration: Arche.Lessons.Fractals.Box.box
+  scope: 'All of (a), (b) and (c), with the counting number N_δ and lower and upper limits in the extended reals.
+    The steps are those of the prose: coverings of one size, closures of the covering sets, and squares over k short
+    intervals. For the empty set the logarithm of 0 is read as 0.'

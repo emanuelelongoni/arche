@@ -1,0 +1,47 @@
+id: logic.lambda.glivenko.proof-by-translation
+kind: proof
+cluster: logic-lambda
+status: draft
+title: Collect the uses of the classical rule
+gist: A classical proof uses finitely many instances of one law, and the double negation of each instance has an
+  intuitionistic proof.
+body: |-
+  *The idea*
+
+  A classical deduction is an intuitionistic one that may use formulas $B\lor\neg B$ as further assumptions. For propositional formulas this is enough: with the assumptions $p\lor\neg p$ for all variables $p$ of $A$ one can go through all truth values.
+
+  *The argument*
+
+  *Step 1.* (i) $\vdash\neg\neg(B\lor\neg B)$ for each $B$. (ii) If $C_1,\ldots,C_k\vdash A$, then $\neg\neg C_1,\ldots,\neg\neg C_k\vdash\neg\neg A$. For (i) assume $\neg(B\lor\neg B)$. From $B$ would follow a contradiction, so $\neg B$ holds. Then $B\lor\neg B$ holds, a contradiction. For (ii) assume $\neg A$ and all $\neg\neg C_i$. From $C_1,\ldots,C_k$ follows $A$ and so a contradiction. So $\neg C_k$ follows from $C_1,\ldots,C_{k-1}$. With $\neg\neg C_k$ this is a contradiction from $C_1,\ldots,C_{k-1}$. Continue in this way until no $C_i$ is left.
+
+  *Step 2.* If $A$ is true for all truth values, then $\vdash\neg\neg A$. Let $p_1,\ldots,p_k$ be the variables of $A$. If for each $i$ one of $p_i$ and $\neg p_i$ is assumed, then for each part $B$ of $A$ one of $B$ and $\neg B$ can be deduced, according to its truth value. This follows by induction on $B$. So $A$ can be deduced in each of the $2^k$ cases. So $A$ follows from $p_1\lor\neg p_1,\ldots,p_k\lor\neg p_k$. Use the first step. The converse is clear, because all rules are correct for truth values. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.lambda.glivenko
+compares:
+- logic.lambda.glivenko.proof
+requires:
+- atom: logic.models.completeness
+  capability: read
+  reason: Know that classically valid formulas have classical proofs.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (i) $\vdash\neg\neg(B\lor\neg B)$ for each $B$.
+  title: Double negations
+- id: s2
+  output: If $A$ is true for all truth values, then $\vdash\neg\neg A$.
+  title: The theorem
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Lambda/GlivenkoTranslation.lean
+  declaration: Arche.Lessons.Lambda.GlivenkoTranslation.translation
+  scope: Derives double-negated excluded middle, discharges finitely many assumptions, and splits on all variable
+    assignments using signed subformula deductions. Boolean soundness gives the converse.

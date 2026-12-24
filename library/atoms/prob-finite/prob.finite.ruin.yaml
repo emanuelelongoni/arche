@@ -1,0 +1,22 @@
+id: prob.finite.ruin
+kind: statement
+cluster: prob-finite
+status: draft
+title: The gambler's ruin
+gist: How likely is it to reach a goal before losing everything, and how long does it take?
+body: |-
+  Let $0<p<1$, $q=1-p$, and let $0\le a\le N$ be integers with $N\ge1$. A player has $a$ coins and wins one coin with probability $p$ or loses one with probability $q$ in each round, independently of the past. The game ends when the player has $0$ or $N$ coins. Let $h(a)$ be the limit, for $t\to\infty$, of the probability of having reached $N$ within $t$ rounds. Let $m(a)$ be the expected number of rounds, that is, the sum over $t\ge0$ of the probability that the game lasts longer than $t$ rounds.
+
+  (a) The probability that the game lasts longer than $t$ rounds tends to $0$, and $m(a)$ is finite.
+
+  (b) For $p=\frac12$ we have $h(a)=\frac aN$ and $m(a)=a(N-a)$.
+
+  (c) For $p\ne\frac12$ and $r=\frac qp$ we have $h(a)=\dfrac{1-r^a}{1-r^N}$ and $m(a)=\dfrac{N\,h(a)-a}{p-q}$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know independent variables.

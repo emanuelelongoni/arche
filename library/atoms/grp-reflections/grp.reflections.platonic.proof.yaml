@@ -1,0 +1,45 @@
+id: grp.reflections.platonic.proof
+kind: proof
+cluster: grp-reflections
+status: draft
+title: One inequality for two numbers
+gist: Divide the relation between corners, edges and faces by the number of edges.
+body: |-
+  *The idea*
+
+  Every edge lies on two faces and has two ends. So all three numbers are determined by the number of edges.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The condition is equivalent to $(p-2)(q-2)<4$. Both factors are positive integers. So the product is $1$, $2$ or $3$, which gives the five pairs.
+
+  *Step 2.* Part (b) holds. Insert $V=\frac{2E}q$ and $F=\frac{2E}p$ into $V-E+F=2$ and divide by $2E$: $\frac1q-\frac12+\frac1p=\frac1E>0$. Solve for $E$. A convex polyhedron satisfies $V-E+F=2$ by Euler's formula. $\blacksquare$
+
+  *Remarks*
+
+  The values of $(V,E,F)$ are $(4,6,4)$ for $(3,3)$, $(6,12,8)$ for $(3,4)$, $(8,12,6)$ for $(4,3)$, $(12,30,20)$ for $(3,5)$, and $(20,30,12)$ for $(5,3)$. That these solids exist has to be shown by constructing them. Euler's formula for polyhedra is used here without a proof. The condition can also be seen from angles: at a corner of a convex solid the $q$ angles of $180^\circ-\frac{360^\circ}p$ add up to less than $360^\circ$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.reflections.platonic
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The five pairs
+- id: s2
+  output: Part (b) holds.
+  title: The numbers
+lean:
+  path: lean/Arche/Lessons/Reflections/Platonic.lean
+  declaration: Arche.Lessons.Reflections.Platonic.counts
+  scope: The companion five proves the reciprocal criterion by bounding the product of the shifted integers, counts
+    substitutes the two incidence relations into Euler’s equality and solves for all three counts, and triples evaluates
+    them. Euler’s equality is a hypothesis.

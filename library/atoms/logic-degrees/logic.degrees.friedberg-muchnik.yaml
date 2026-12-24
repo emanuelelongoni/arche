@@ -1,0 +1,20 @@
+id: logic.degrees.friedberg-muchnik
+kind: statement
+cluster: logic-degrees
+status: draft
+title: Listable sets between decidable and complete
+gist: There are two listable sets neither of which can be computed from the other, so not every undecidable listable
+  set is as hard as the halting problem.
+body: (Friedberg, Muchnik) There are listable sets $A,B\subseteq\mathbb N$ with $A\not\le_TB$ and $B\not\le_TA$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.degrees.incomparable
+  capability: read
+  reason: Know incomparable sets below the halting problem.
+relations:
+- relation: generalises
+  target: logic.degrees.incomparable
+  reason: Here the two sets are even listable.

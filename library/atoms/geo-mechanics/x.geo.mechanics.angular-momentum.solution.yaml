@@ -1,0 +1,40 @@
+id: x.geo.mechanics.angular-momentum.solution
+kind: solution
+cluster: geo-mechanics
+status: draft
+title: A cross product
+gist: The bracket of two components is the third one, and conservation means that the force has no moment.
+body: |-
+  *The answer*
+
+  $\{L_1,L_2\}=L_3$. So all three components are conserved.
+
+  *The argument*
+
+  *Step 1.* We have $\{L_1,L_2\}=L_3$. With $L_1=q_2p_3-q_3p_2$ and $L_2=q_3p_1-q_1p_3$ only the index $3$ occurs with a position in one factor and a momentum in the other. It gives
+  $$\frac{\partial L_1}{\partial q_3}\frac{\partial L_2}{\partial p_3}-\frac{\partial L_1}{\partial p_3}\frac{\partial L_2}{\partial q_3}=(-p_2)(-q_1)-q_2p_1=q_1p_2-q_2p_1.$$
+
+  *Step 2.* The force is parallel to $q$. By (c) of [[geo.mechanics.poisson]] $L_3$ is constant along all motions. Let $H=\frac{|p|^2}{2m}+V(q)$. Then $0=\frac d{dt}(q\times p)=\frac pm\times p+q\times(-\nabla V)=-q\times\nabla V$. This holds at every point $q$, since every point is the start of a motion. So for $q\ne0$ the force $-\nabla V$ is a multiple of $q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.geo.mechanics.angular-momentum
+requires:
+- atom: geo.mechanics.poisson
+  capability: apply
+  reason: Conclude that the bracket is conserved.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\{L_1,L_2\}=L_3$.
+  title: The bracket
+- id: s2
+  output: The force is parallel to $q$.
+  title: The force
+  after:
+  - s1

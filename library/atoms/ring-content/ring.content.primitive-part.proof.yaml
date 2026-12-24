@@ -1,0 +1,64 @@
+id: ring.content.primitive-part.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Dividing out a representative
+gist: Dividing by a content sends that representative to $1$, and multiplying back sends $1$ to the content.
+body: |-
+  *The idea*
+
+  At zero we can choose any primitive polynomial, since the scalar must be $0$. Away from zero, scaling acts on the entire content set. Sending a chosen representative to $1$ makes the new polynomial primitive, which in turn forces its coefficients back into the base ring.
+
+  *The argument*
+
+  *Step 1.* A content gives a primitive factorisation over the base. Take $\alpha\in c(f)$. If $f=0$, then $\alpha=0$ by [[ring.content.fractional]]. Choose $g=1$, whose sole nonzero coefficient is $1$, so $1\in c(g)$ by [[ring.content.fraction-extrema]]. This gives $0=0g$ without dividing.
+
+  Now suppose $f\ne0$. The definition [[ring.content.fractional]] gives $\alpha\ne0$. For $g=\alpha^{-1}f$, homogeneity [[ring.content.homogeneity]] gives
+  $$1=\alpha^{-1}\alpha\in\alpha^{-1}c(f)=c(g).$$
+  Thus $g$ is primitive and [[ring.content.membership]] gives $g\in R[X]$. Multiplying back gives $f=\alpha g$.
+
+  *Step 2.* Every such scalar is a content. If $f=\alpha g$ with $1\in c(g)$, [[ring.content.homogeneity]] gives $\alpha=\alpha\cdot1\in\alpha c(g)=c(f)$. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.fractional
+  capability: apply
+  reason: Separate the zero content from the invertible scalars in the field.
+- atom: ring.content.fraction-extrema
+  capability: apply
+  reason: Read $1$ as a gcd of the singleton coefficient list of the constant polynomial $1$.
+- atom: ring.content.homogeneity
+  capability: apply
+  reason: Transport membership of the distinguished scalar in both directions.
+- atom: ring.content.membership
+  capability: apply
+  reason: Return the primitive polynomial to the coefficient ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Remove a content
+  output: A content gives a primitive factorisation over the base.
+- id: s2
+  title: Restore the scalar
+  output: Every such scalar is a content.
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The scalar lies in the fraction field.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.primitivePart
+  scope: Equivalence with a primitive factor whose coefficients all lie in the base image. The additional declaration
+    extractAll constructs an actual R[X] lift and proves Mathlib primitivity.
+proves: ring.content.primitive-part

@@ -1,0 +1,74 @@
+id: x.ring.factors.splitting.solution
+kind: solution
+cluster: ring-factors
+status: draft
+title: Bounding every intermediate product
+gist: Starting with an element of irreducible length $n$, at most $n-1$ splits into nonunits are possible.
+body: |-
+  *Answer*
+
+  The process stops with an irreducible factorisation after at most $n-1$ replacements. A list of more than $n$ nonunits could be refined to more than $n$ irreducibles, whereas all irreducible lists of the original element have length $n$.
+
+  *The argument*
+
+  *Step 1.* After $k$ splits the list has $k+1$ nonzero nonunits with product $a$. Initially the single entry is $a$. Each split replaces one entry by two nonunits with the same product, so the length increases by $1$. A zero entry would force the whole product to vanish, contrary to $a\ne0$.
+
+  *Step 2.* Every possible sequence satisfies $k+1\le n$. By the existence clause of [[ring.content.unique]], each current entry has an irreducible list of length $n_i\ge1$. Concatenating gives an irreducible factorisation of $a$. Comparing with the fixed list by essential uniqueness [[ring.factors.decomposition]] yields
+  $$k+1\le\sum_{i=1}^{k+1}n_i=n.$$
+  It follows that a sequence cannot make $n$ replacements.
+
+  *Step 3.* The procedure stops after at most $n-1$ splits with all factors irreducible. If any entry is still reducible, its nonzero nonunit status and [[ring.content.criteria]] give a further split into nonunits. The bound prevents continuing indefinitely, so a list at which the procedure stops consists of irreducibles and has product $a$. $\blacksquare$
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: apply
+  reason: Refine every current nonzero nonunit into irreducibles.
+- atom: ring.factors.decomposition
+  capability: apply
+  reason: Identify the length after concatenation with the prescribed length.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Extend any list with a reducible nonunit entry.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Track the number of entries
+  output: After $k$ splits the list has $k+1$ nonzero nonunits with product $a$.
+- id: s2
+  title: Refine an intermediate list
+  output: Every possible sequence satisfies $k+1\le n$.
+  after:
+  - s1
+- id: s3
+  title: Recognise a terminal list
+  output: The procedure stops after at most $n-1$ splits with all factors irreducible.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The domain has unique factorisation.
+  used_in:
+  - s2
+- hypothesis: The original element is a nonzero nonunit.
+  used_in:
+  - s1
+- hypothesis: Each split replaces one factor by two nonunits of the same product.
+  used_in:
+  - s1
+- hypothesis: The fixed irreducible list has length $n$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FactorPowers.lean
+  declaration: Arche.FactorPowers.splitting
+  scope: For any fixed irreducible list with product a and any run of k splits, proves the current product
+    is a, its length k+1 is bounded by the chosen list length, a reducible entry permits extension, and a run
+    with no extension ends with an irreducible product for a.
+solves: x.ring.factors.splitting

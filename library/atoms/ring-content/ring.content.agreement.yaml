@@ -1,0 +1,32 @@
+id: ring.content.agreement
+kind: statement
+cluster: ring-content
+status: draft
+title: Agreement with coefficient gcds
+gist: For base polynomials the fractional contents are exactly the greatest common divisors of the coefficients
+  in the base.
+body: Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]].
+  For $f\in R[X]$ and $a\in R$, $a$ belongs to the content [[ring.content.fractional]] of $f$ in $K[X]$ exactly
+  when $a$ divides every coefficient and every common divisor divides $a$, with divisibility [[ring.content.criteria]]
+  in $R$.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Compare greatest common divisors by mutual divisibility.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Embed a base polynomial before testing its content.
+- atom: ring.content.fractional
+  capability: read
+  reason: Compute the contents using signed prime counts.
+- atom: ring.content.criteria
+  capability: read
+  reason: Express the gcd condition entirely by divisibility.
+relations:
+- target: ring.content.gauss-ufd
+  reason: At the representative $1$ the gcd condition gives the base definition of primitivity used for products.
+  relation: illuminates

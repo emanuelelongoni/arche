@@ -1,0 +1,21 @@
+id: cat.monads.compact
+kind: statement
+cluster: cat-monads
+status: draft
+title: Compact Hausdorff spaces are algebraic
+gist: A compact Hausdorff space is a set with an operation that assigns a limit to every ultrafilter.
+body: (Manes) Let $\mathbf{CH}$ be the category of the compact Hausdorff spaces and continuous maps. The forgetful
+  functor $G:\mathbf{CH}\to\mathbf{Set}$ is monadic. The underlying set of the free space on a set $X$ is the set
+  $\beta X$ of all ultrafilters on $X$, and the structure of an algebra on a compact Hausdorff space $K$ sends each
+  ultrafilter on $K$ to its limit.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.monads.beck
+  capability: read
+  reason: Know the conditions of the theorem on monadic functors.
+- atom: top.compact.ultrafilter
+  capability: read
+  reason: Know ultrafilters and their limits.

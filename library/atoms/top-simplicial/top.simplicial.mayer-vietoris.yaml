@@ -1,0 +1,18 @@
+id: top.simplicial.mayer-vietoris
+kind: statement
+cluster: top-simplicial
+status: draft
+title: The sequence of Mayer and Vietoris
+gist: The homology of a union is computed from two parts and their intersection.
+body: |-
+  Let $K=A\cup B$ with subcomplexes $A,B$. There is a long exact sequence
+  $$\cdots\to H_n(A\cap B)\to H_n(A)\oplus H_n(B)\to H_n(K)\to H_{n-1}(A\cap B)\to\cdots,$$
+  in which the first map sends $x$ to its images $(x,-x)$ and the second one adds. If $A\cap B\ne\emptyset$, there is such a sequence for reduced homology too.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.long
+  capability: read
+  reason: Know the long exact sequence.

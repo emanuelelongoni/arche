@@ -3,11 +3,23 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **A second proof of part 3, given part 1: let $H$ act on the other cosets.**
+  *The idea*
 
-  *Idea.* $H$ fixes the coset $H$, so it permutes the other $n - 1$ cosets among themselves. An element of $H$ that fixes all of those fixes every coset, so the kernel of this smaller action is again $N$, and $H/N$ sits inside $S_{n-1}$.
+  $H$ fixes the coset $H$, so it permutes the other $n - 1$ cosets among themselves. An element of $H$ that fixes all of those fixes every coset, so the kernel of this smaller action is again $N$, and $H/N$ sits inside $S_{n-1}$.
 
-  If $n = 1$ then $H = G = N$ and there is nothing to prove; let $n \ge 2$. Let $Y$ be the set of the $n - 1$ left cosets of $H$ other than $H$ itself. For $h \in H$ the permutation $\varphi(h)$ of $G/H$ fixes the point $H$, because $hH = H$. A permutation that fixes one point maps the set of the remaining points to itself, so $\varphi(h)$ restricts to a permutation of $Y$. This gives an action of the group $H$ on $Y$, the action of $G$ restricted to $H$ and to $Y$, and so a homomorphism $\rho \colon H \to \mathrm{Sym}(Y)$. An element $h \in H$ lies in the kernel of $\rho$ exactly when it fixes every coset in $Y$; since it fixes the coset $H$ as well, that is exactly when $h$ fixes every coset, that is, when $h \in N$ by [[grp.actions.kernel-of-left-coset-action]]. So $\ker\rho=N$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $H/N$ is isomorphic to a subgroup of $\mathrm{Sym}(Y)$, which has order $(n-1)!$ by [[grp.permutations.sym-depends-only-on-cardinality]]. By Lagrange's theorem, $[H : N]$ divides $(n-1)!$. $\blacksquare$
+  *The argument*
+
+  Throughout, $H$ is a subgroup of $G$ of finite index $n$, $N = \operatorname{core}_G(H)$, and for $g \in G$ the permutation $aH \mapsto gaH$ of $G/H$ that $g$ produces in the action on the left cosets ([[grp.actions.left-coset-action-transitive]]) is written $\varphi(g)$.
+
+  *Step 1.* The claim holds when $n = 1$. If $n = 1$ then $H = G = N$ and there is nothing to prove; let $n \ge 2$.
+
+  *Step 2.* $H$ acts on the set of the cosets other than $H$. Let $Y$ be the set of the $n - 1$ left cosets of $H$ other than $H$ itself. For $h \in H$ the permutation $\varphi(h)$ of $G/H$ fixes the point $H$, because $hH = H$. A permutation that fixes one point maps the set of the remaining points to itself, so $\varphi(h)$ restricts to a permutation of $Y$. This gives an action of the group $H$ on $Y$, the action of $G$ restricted to $H$ and to $Y$, and so a homomorphism $\rho \colon H \to \mathrm{Sym}(Y)$.
+
+  *Step 3.* The kernel of $\rho$ is $N$. An element $h \in H$ lies in the kernel of $\rho$ exactly when it fixes every coset in $Y$; since it fixes the coset $H$ as well, that is exactly when $h$ fixes every coset, that is, when $h \in N$ by [[grp.actions.kernel-of-left-coset-action]]. So $\ker\rho=N$.
+
+  *Step 4.* $H/N$ is isomorphic to a subgroup of a group of order $(n-1)!$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $H/N$ is isomorphic to a subgroup of $\mathrm{Sym}(Y)$, which has order $(n-1)!$ by [[grp.permutations.sym-depends-only-on-cardinality]].
+
+  *Step 5.* $[H : N]$ divides $(n-1)!$. By Lagrange's theorem ([[grp.cosets.lagrange]]), the order $[H : N]$ of that subgroup divides $(n-1)!$. $\blacksquare$
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 202
@@ -25,9 +37,12 @@ cited_uses:
 proves: grp.actions.coset-stabiliser-core-factorial-index
 scope_review: reconciled
 references:
+- grp.actions.kernel-of-left-coset-action
+- grp.actions.left-coset-action-transitive
 - grp.actions.n-factorial
 - grp.cosets.lagrange
 - grp.homs.first-isomorphism
+- grp.permutations.sym-depends-only-on-cardinality
 annotations:
   uses_note:
   - Part 1 of [[grp.actions.n-factorial]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]] (in
@@ -50,3 +65,51 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Show that the order of the image divides the factorial of the number of remaining cosets.
+title: The subgroup acting on the other cosets
+gist: Restricted to $H$ and to the $n-1$ cosets other than $H$, the coset action still has kernel the core, which puts $H/N$ inside a symmetric group on $n-1$ points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It takes for granted that the core is the set of elements fixing every coset, and proves the divisibility without dividing.
+steps:
+- id: s1
+  title: A single coset
+  output: If $n = 1$ then $H = N$ and $[H:N] = 1$ divides $0! = 1$.
+- id: s2
+  title: The restricted action
+  output: For $n \ge 2$, $H$ acts on the set $Y$ of the $n-1$ left cosets other than $H$, giving a homomorphism $\rho \colon H \to \mathrm{Sym}(Y)$.
+- id: s3
+  title: Its kernel
+  output: The kernel of $\rho$ is $N$.
+  after: [s2]
+- id: s4
+  title: The quotient inside a symmetric group
+  output: $H/N$ is isomorphic to a subgroup of $\mathrm{Sym}(Y)$, a group of order $(n-1)!$.
+  after: [s3]
+- id: s5
+  title: Lagrange
+  output: $[H:N]$ divides $(n-1)!$.
+  after: [s4]
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in: [s2, s3]
+  note: s2 uses hH = H for h in H, which is closure of H; s3 through grp.actions.kernel-of-left-coset-action.
+- hypothesis: The index of H in G is a finite number n
+  used_in: [s1, s2, s4, s5]
+  note: s1 and s2 divide into the cases n = 1 and n ≥ 2 and count the cosets other than H; s4 needs Y finite, with n − 1 ≥ 1 elements, for the order of its symmetric group; s5 is a divisibility of whole numbers.
+- hypothesis: G is finite
+  used_in: []
+  note: Not assumed; the order of G is never taken.
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: Only the elements of $H$ are allowed to act, and they keep the set of cosets other than $H$.
+  span: [s2]
+- atom: tech.act-on-cosets
+  citation: The restricted action is again read as a homomorphism to a symmetric group and its kernel identified.
+  span: [s2, s4]
+lean:
+  path: lean/Arche/Lessons/Actions/FactorialIndex.lean
+  declaration: Arche.Lessons.Actions.FactorialIndex.other
+  scope: "The relative core index divides the predecessor factorial. Treats index one separately, restricts the subgroup action to the complementary cosets, identifies its kernel and applies the first isomorphism theorem and Lagrange."

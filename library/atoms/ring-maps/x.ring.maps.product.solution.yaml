@@ -1,0 +1,67 @@
+id: x.ring.maps.product.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Checking the product map in each coordinate
+gist: The coordinatewise product of unital ring maps preserves addition, multiplication and the identity.
+body: |-
+  *Answer*
+
+  The map $F$ is a unital ring map. The $i$th output depends only on the $i$th input, so each map law for tuples reduces to the corresponding law for $f_i$.
+
+  *The argument*
+
+  *Step 1.* $F$ preserves addition and multiplication. Let $x,y$ be input tuples. In coordinate $i$ addition and multiplication are those of $R_i$ and $S_i$, so the ring map laws [[ring.forced.map]] give
+  $$\begin{aligned}
+  F(x+y)_i&=f_i(x_i+y_i)=f_i(x_i)+f_i(y_i)=(F(x)+F(y))_i,\\
+  F(xy)_i&=f_i(x_i y_i)=f_i(x_i)f_i(y_i)=(F(x)F(y))_i.
+  \end{aligned}$$
+  Equality in every coordinate gives the two tuple identities.
+
+  *Step 2.* $F$ is a unital ring map. In the product rings the zero and identity tuples have entries $0$ and $1$ in the respective factors. Since each $f_i$ is unital,
+  $$F(0)_i=f_i(0)=0,\qquad F(1)_i=f_i(1)=1.$$
+  Thus $F(0)=0$ and $F(1)=1$, completing the check. $\blacksquare$
+requires:
+- atom: ring.forced.map
+  capability: apply
+  reason: Check the two operations and the identity in each coordinate of the product map.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+solves: x.ring.maps.product
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: coordinates
+  title: Compute in an arbitrary coordinate
+  output: $F$ preserves addition and multiplication.
+- id: s1
+  title: Check the distinguished tuples
+  output: $F$ is a unital ring map.
+  after:
+  - coordinates
+hypotheses:
+- hypothesis: The maps $f_i$ preserve the ring operations and identities.
+  used_in:
+  - coordinates
+  - s1
+- hypothesis: The product rings operate coordinatewise.
+  used_in:
+  - coordinates
+  - s1
+- hypothesis: The index set is finite and nonempty.
+  used_in: []
+  note: The calculation checks each coordinate separately, so it uses no bound or chosen coordinate.
+lean:
+  path: lean/Arche/Lessons/Rings/MapImages.lean
+  declaration: Arche.MapImages.product
+  scope: product constructs a RingHom on a finite family by proving the four map laws with function extensionality,
+    then checks the coordinate formula.
+relations:
+- relation: illuminates
+  target: ring.maps.product
+  reason: The coordinate calculation gives the product map theorem.

@@ -1,0 +1,37 @@
+id: grp.presentations.table.proof
+kind: proof
+cluster: grp-presentations
+status: draft
+title: An action from below, a closed list from above
+gist: The permutations show that the cosets are different, and the justified entries show that there are no others.
+body: |-
+  *The idea*
+
+  A table contains two claims, that entries are equal and that rows are different. They need different reasons.
+
+  *The argument*
+
+  *Step 1.* The cosets $Ht_x$ are different, by (a) and (b). By (a) the group $G$ acts on $X$, and $H$ fixes $o$. If $Ht_x=Ht_y$, then $t_x=ht_y$ in $G$ for some $h\in H$, so $x=ot_x=oht_y=ot_y=y$.
+
+  *Step 2.* Every right coset is one of the $Ht_x$, by (b) and (c). The coset $H=Ht_o$ is in the list, and by (c) the list is closed under the multiplication by generators. Use [[grp.free.coset-count-bound]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.presentations.table
+requires:
+- atom: grp.free.coset-count-bound
+  capability: apply
+  reason: Bound the number of cosets from above.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The cosets $Ht_x$ are different, by (a) and (b).
+  title: Different cosets
+- id: s2
+  output: Every right coset is one of the $Ht_x$, by (b) and (c).
+  title: All cosets

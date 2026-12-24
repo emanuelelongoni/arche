@@ -1,0 +1,29 @@
+id: dev.grp.actions.cauchy.rotating-tuples.check-09
+development: dev.grp.actions.cauchy.rotating-tuples
+about:
+  atom: grp.actions.cauchy
+capability: state
+form: blanks
+question: |-
+  Complete the statement so that it is true of every finite group $G$.
+blanks:
+  text: |-
+    Let $G$ be a finite group and let $d$ be a {{1}} that {{2}} the order of $G$. Then $G$ has an element of order $d$.
+  items:
+  - options: ["whole number", "prime", "power of a prime"]
+    answer: 1
+  - options: ["is less than", "does not divide", "divides"]
+    answer: 2
+explanation: |-
+  The statement is Cauchy's theorem when $d$ is a prime that divides $|G|$.
+
+  With "divides" kept, the other two choices for the first blank fail in $V_4$ with $d = 4$: the number $4 = 2^2$ is a whole number and a power of a prime, it divides $|V_4| = 4$, and $V_4$ has no element of order $4$.
+
+  With "prime" kept, the other two choices for the second blank fail in $C_3$ with $d = 2$: the prime $2$ is less than $3$ and does not divide $3$, and $C_3$ has no element of order $2$, because the order of an element divides the order of the group.
+lean:
+  path: lean/Arche/Developments/ActionsCauchyRotatingTuples/Check09.lean
+  declaration: Arche.Developments.ActionsCauchyRotatingTuples.Check09.certificate
+  scope: "Proves the keyed general assertion by Cauchy’s theorem. The prime power 4 in V₄ excludes both other divisor claims. The prime 2 in C₃ excludes all six combinations with either other comparison."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

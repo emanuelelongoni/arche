@@ -1,0 +1,45 @@
+id: x.prob.martingales.next-red.solution
+kind: solution
+cluster: prob-martingales
+status: draft
+title: The next card or the last card
+gist: The proportion of red cards among the remaining ones is a martingale, so all strategies are equally good.
+body: |-
+  *The answer*
+
+  Every strategy wins with the probability $\frac12$.
+
+  *The argument*
+
+  *Step 1.* Let $M_n$ be the proportion of red cards among the $52-n$ cards that remain after $n$ cards, $0\le n\le51$. This is a martingale. If $r$ of $m\ge2$ remaining cards are red, the next one is red with probability $\frac rm$. So the mean of the next proportion is $\frac rm\cdot\frac{r-1}{m-1}+\frac{m-r}m\cdot\frac r{m-1}=\frac rm$.
+
+  *Step 2.* Each strategy wins with probability $\frac12$. Let $\tau\le51$ be the number of the cards seen when you say "now". Given these cards, you win with the probability $M_\tau$. So the probability is $E(M_\tau)=M_0=\frac12$. $\blacksquare$
+
+  *Remarks*
+
+  One can see it without a calculation. Given the cards that have been seen, the next card and the last card of the pack have the same chance of being red. So one may as well bet on the last card, and then the moment does not matter.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.prob.martingales.next-red
+requires:
+- atom: prob.finite.optional-stopping
+  capability: apply
+  reason: Compute the mean at the chosen moment.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $M_n$ be the proportion of red cards among the $52-n$ cards that remain after $n$ cards, $0\le n\le51$.
+  title: The proportion
+- id: s2
+  output: Each strategy wins with probability $\frac12$.
+  title: Every strategy
+  after:
+  - s1

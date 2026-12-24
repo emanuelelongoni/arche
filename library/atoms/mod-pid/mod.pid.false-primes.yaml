@@ -1,0 +1,16 @@
+id: mod.pid.false-primes
+kind: refuted-claim
+cluster: mod-pid
+status: draft
+title: Are prime moduli enough?
+gist: Solving a system modulo every prime might already give an integer solution.
+body: Let $A$ be an integer matrix and $b$ an integer vector. If $Ax\equiv b\pmod p$ has a solution for every prime
+  $p$, then $Ax=b$ has an integer solution.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.pid.solve-integers
+  capability: read
+  reason: Know the criterion with all moduli.

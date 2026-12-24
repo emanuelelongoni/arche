@@ -1,0 +1,29 @@
+id: x.ring.poly.many
+kind: problem
+cluster: polynomial-rings
+status: draft
+title: Adjoining a finite list of variables
+gist: Prove the domain assertion for a polynomial ring with any finite number of variables.
+body: Let $R$ be an integral domain [[ring.forced.domain]]. Show that for every $n\in\mathbb N$, the polynomial
+  ring [[ring.seq.variables]] $R[X_1,\ldots,X_n]$ is an integral domain. Include $n=0$.
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 33
+  last: 33
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Require distinct identities and nonvanishing products in the target.
+- atom: ring.seq.variables
+  capability: read
+  reason: Interpret the notation even when the index list is empty.
+exercises:
+- atom: ring.poly.many
+  capability: apply
+- atom: ring.content.domain
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

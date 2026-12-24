@@ -3,10 +3,17 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   Let $G$ be a finite group and $S$, $T$ subsets of $G$.
 
-  (a) Prove that if $|S| + |T| > |G|$ then $ST = G$.
-  (b) Show that the inequality cannot be weakened to $|S| + |T| \ge |G|$.
+  *(a)*
+
+  Prove that if $|S| + |T| > |G|$ then $ST = G$.
+
+  *(b)*
+
+  Show that the inequality cannot be weakened to $|S| + |T| \ge |G|$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 637
@@ -16,3 +23,26 @@ task:
   marking: judged
   form: prove
 references: []
+title: Large subsets fill a group
+gist: Determine when two subsets are large enough to force every product value.
+cue: unnamed
+difficulty:
+- idea
+exercises:
+- atom: grp.cosets.set-product
+  capability: apply
+- atom: tech.translate-by-an-element
+  capability: select
+parts:
+- id: setting
+  title: The setting
+  reason: The two subsets need have no closure properties.
+- id: task-a
+  title: (a)
+- id: task-b
+  title: (b)
+  reason: The boundary case determines whether strictness is needed.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: $ST$ is the product of two arbitrary subsets; neither is assumed to be a subgroup.

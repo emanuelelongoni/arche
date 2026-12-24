@@ -1,0 +1,23 @@
+id: logic.models.los
+kind: statement
+cluster: logic-models
+status: draft
+title: The theorem of Łoś
+gist: In an ultraproduct a formula is true exactly if it is true in a large set of factors.
+body: |-
+  Let $(M_i)_{i\in I}$ be a family of $L$-structures and $\mathcal U$ an ultrafilter on $I$. For $a=(a_i)$ and $b=(b_i)$ in the product of the $M_i$ let $a\sim b$ if $\{i:a_i=b_i\}\in\mathcal U$. This is an equivalence relation. The *ultraproduct* $M$ is the set of the classes $[a]$, with
+  $$f([a],[b],\ldots)=[(f(a_i,b_i,\ldots))_i],\qquad R([a],[b],\ldots)\iff\{i:R(a_i,b_i,\ldots)\text{ in }M_i\}\in\mathcal U.$$
+
+  These definitions do not depend on the choice of the members of the classes. For every formula $\varphi$ and all values
+  $$M\models\varphi([a],[b],\ldots)\iff\{i:M_i\models\varphi(a_i,b_i,\ldots)\}\in\mathcal U.$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.models.structure
+  capability: read
+  reason: Know structures and formulas.
+- atom: top.compact.ultrafilter
+  capability: read
+  reason: Know ultrafilters.

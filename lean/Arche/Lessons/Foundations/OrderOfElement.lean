@@ -629,4 +629,22 @@ theorem oddCountOfCubeRoots [Fintype G] [DecidableEq G] :
 
 end Exercises
 
+open Finset in
+theorem inversionParity [Fintype G] [DecidableEq G] :
+    (univ.filter fun x : G => x ^ 2 = 1).card % 2 = Fintype.card G % 2 ∧
+    (Even (Fintype.card G) ↔ ∃ x : G, x ≠ 1 ∧ x ^ 2 = 1) ∧
+    (Even (Fintype.card G) → Odd (univ.filter fun x : G => x ≠ 1 ∧ x ^ 2 = 1).card) := by
+  -- s1–s3: squareOneIffInverse and countByPairs inside parityOfSquares.
+  refine ⟨parityOfSquares, ⟨?_, ?_⟩, oddInvolutionsOfEvenGroup⟩
+  · -- s4: remove the identity, then use positivity of the odd count.
+    intro he
+    obtain ⟨x, hx⟩ := card_pos.mp (oddInvolutionsOfEvenGroup (G := G) he).pos
+    exact ⟨x, (mem_filter.mp hx).2⟩
+  · -- s5: left translation pairs the entire group.
+    rintro ⟨x, hx, hs⟩
+    exact evenGroupOfInvolution x hx hs
+
+#print axioms inversionParity
+#print axioms evenGroupOfInvolution
+
 end Arche.Lessons.Foundations.OrderOfElement

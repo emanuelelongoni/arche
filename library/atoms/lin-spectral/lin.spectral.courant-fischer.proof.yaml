@@ -1,0 +1,70 @@
+id: lin.spectral.courant-fischer.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: Two subspaces that must meet
+gist: A subspace of dimension k always meets the span of the last eigenvectors, and there the stretching is at most
+  the k-th eigenvalue.
+body: |-
+  *The idea*
+
+  On the span of the first $k$ eigenvectors the stretching is at least $\lambda_k$. On the span of the others, together with the $k$-th, it is at most $\lambda_k$. Any $k$-dimensional subspace has to meet the second span.
+
+  *The argument*
+
+  Let $e_1,\ldots,e_n$ be an orthonormal basis with $Te_i=\lambda_ie_i$.
+
+  *Step 1.* For $u=\sum c_ie_i$ with $\|u\|=1$ we have $\langle Tu,u\rangle=\sum\lambda_i|c_i|^2$ with $\sum|c_i|^2=1$. So the value is an average of the $\lambda_i$, with the weights $|c_i|^2$. On the unit sphere of a subspace of positive finite dimension, which is compact, this continuous function has a least value.
+
+  *Step 2.* On $U_0=\operatorname{span}(e_1,\ldots,e_k)$ the least value is $\lambda_k$. By the first step each value is an average of $\lambda_1,\ldots,\lambda_k$, so it is at least $\lambda_k$. It is $\lambda_k$ at $e_k$.
+
+  *Step 3.* On every subspace $U$ of dimension $k$ the least value is at most $\lambda_k$. Let $W=\operatorname{span}(e_k,\ldots,e_n)$, of dimension $n-k+1$. By [[lin.dimension.grassmann]], $\dim(U\cap W)\ge k+(n-k+1)-n=1$. Take a unit vector $u$ in $U\cap W$. By the first step $\langle Tu,u\rangle$ is an average of $\lambda_k,\ldots,\lambda_n$, so it is at most $\lambda_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.courant-fischer
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Take eigenvectors in the order of their eigenvalues, over $\mathbb R$.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Take eigenvectors in the order of their eigenvalues, over $\mathbb C$.
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Show that two subspaces have a nonzero vector in common.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $u=\sum c_ie_i$ with $\|u\|=1$ we have $\langle Tu,u\rangle=\sum\lambda_i|c_i|^2$ with $\sum|c_i|^2=1$.
+  title: The form in coordinates
+- id: s2
+  output: On $U_0=\operatorname{span}(e_1,\ldots,e_k)$ the least value is $\lambda_k$.
+  title: One subspace reaches the value
+  after:
+  - s1
+- id: s3
+  output: On every subspace $U$ of dimension $k$ the least value is at most $\lambda_k$.
+  title: No subspace does better
+  after:
+  - s1
+hypotheses:
+- hypothesis: $T$ is self-adjoint.
+  used_in:
+  - s1
+- hypothesis: $1\le k\le n$.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Spectral/Variational.lean
+  declaration: Arche.Lessons.Spectral.Variational.courantFischer
+  scope: Given an orthonormal eigenbasis with antitone real eigenvalues over ℝ or ℂ, the coordinate average, compactness,
+    initial span and Grassmann intersection with the final span give attained minima and their maximum in dimension
+    k+1 for zero-based k. The form is ordered via its real part, with reality proved in average and basis independence
+    in uniqueList.

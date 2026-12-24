@@ -1,0 +1,45 @@
+id: x.geo.packing.roots.solution
+kind: solution
+cluster: geo-packing
+status: draft
+title: Two kinds of vectors
+gist: The vectors with integer coordinates and those with half-integer coordinates are counted separately.
+body: |-
+  *The answer*
+
+  There are $112+128=240$ vectors. The density is $\frac{\pi^4}{384}=0.2536\ldots$
+
+  *The argument*
+
+  *Step 1.* There are $112$ shortest vectors with integer coordinates and $128$ others. With integer coordinates $|x|^2$ has the same parity as the sum, so it is even. The value $2$ occurs for $\pm e_i\pm e_j$ with $i<j$, and these are $4\binom82=112$ vectors. If all coordinates are in $\frac12+\mathbb Z$, then $|x|^2\ge8\cdot\frac14=2$, with equality exactly for coordinates $\pm\frac12$. The sum is even exactly if the number of the minus signs is even. These are $2^7=128$ vectors.
+
+  *Step 2.* The density is $\frac{\pi^4}{384}$. The integer vectors with an even sum have the covolume $2$, and they have the index $2$ in $E_8$. So $E_8$ has the covolume $1$. The balls have the radius $\frac{\sqrt2}2$, and the volume of the unit ball is $\frac{\pi^4}{24}$. So the density is $\frac{\pi^4}{24}\cdot\frac1{16}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.geo.packing.roots
+requires:
+- atom: geo.packing.density
+  capability: apply
+  reason: Compute the density of a lattice packing.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $112$ shortest vectors with integer coordinates and $128$ others.
+  title: The vectors
+- id: s2
+  output: The density is $\frac{\pi^4}{384}$.
+  title: The density
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Packing/Roots.lean
+  declaration: Arche.Lessons.Packing.Roots.roots
+  scope: In doubled coordinates the two parity layers yield the minima and bijections with 112 signed pairs and
+    128 even sign patterns, counted by finite enumeration for the latter. The two coset decompositions and the density
+    arithmetic use the standard index and ball-volume formulas without deriving them from measure theory.

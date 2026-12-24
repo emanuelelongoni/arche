@@ -1,0 +1,20 @@
+id: nt.approx.continued-fraction
+kind: definition
+cluster: nt-approximation
+status: draft
+title: The continued fraction of an irrational number
+gist: Split off the integer part, turn the rest upside down, and repeat.
+body: |-
+  Let $\alpha$ be an irrational real number. Put $\alpha_0=\alpha$, and for $k\ge0$ let $a_k=\lfloor\alpha_k\rfloor$ and $\alpha_{k+1}=\dfrac1{\alpha_k-a_k}$. Since $\alpha$ is irrational, every $\alpha_k$ is irrational and no denominator is $0$. For $k\ge1$ we have $\alpha_k>1$, so $a_k\ge1$.
+
+  The numbers $a_0,a_1,a_2,\ldots$ are the *partial quotients* of $\alpha$. Define integers by $p_{-1}=1$, $q_{-1}=0$, $p_0=a_0$, $q_0=1$ and
+  $$p_{k+1}=a_{k+1}p_k+p_{k-1},\qquad q_{k+1}=a_{k+1}q_k+q_{k-1}\qquad(k\ge0).$$
+  The fractions $\dfrac{p_k}{q_k}$ are the *convergents* of $\alpha$. We have $1=q_0\le q_1<q_2<q_3<\cdots$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.root-two
+  capability: read
+  reason: Know an irrational number to begin with.

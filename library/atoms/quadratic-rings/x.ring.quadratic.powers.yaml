@@ -1,0 +1,30 @@
+id: x.ring.quadratic.powers
+kind: problem
+cluster: quadratic-rings
+status: draft
+title: Two pairs of equal powers
+gist: Recover elements of a domain from their powers at coprime exponents.
+body: Let $a,b$ lie in an integral domain and let $m,n$ be coprime positive integers. Prove that $a^m=b^m$
+  and $a^n=b^n$ imply $a=b$. Account for zero bases and for an exponent equal to $1$.
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 32
+  last: 32
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use the domain law for powers with a possible zero base.
+exercises:
+- atom: ring.quadratic.cancellation
+  capability: apply
+- atom: ring.forced.domain
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+relations:
+- target: x.grp.foundations.exponents.04
+  relation: illuminates
+  reason: The group problem allows negative powers, unavailable here for nonunits.

@@ -1,0 +1,16 @@
+id: ring.maps.subring-test
+kind: statement
+cluster: ring-maps
+status: draft
+title: The three subring tests
+gist: One constant and two binary operations suffice to recognise a subring.
+body: |-
+  Let $S$ be a subset of a ring $R$ with identity. Then $S$ is a subring with the same identity if and only if $1\in S$ and $x-y,xy\in S$ whenever $x,y\in S$.
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.roman
+  capability: read
+  reason: Fix the shared-identity meaning of subring.

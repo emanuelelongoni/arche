@@ -1,0 +1,20 @@
+id: prob.finite.source-coding
+kind: statement
+cluster: prob-finite
+status: draft
+title: Codes without separators
+gist: Code words of which none begins with another need a certain length, and entropy is the limit for the average.
+body: |-
+  A *prefix code* with $n$ words is a list of finite words $w_1,\ldots,w_n$ in the letters $0$ and $1$ such that $w_i$ is not an initial part of $w_j$ for $i\ne j$. Let $l_i\ge0$ be integers.
+
+  (a) (Kraft) There is a prefix code with words of the lengths $l_1,\ldots,l_n$ if and only if $2^{-l_1}+\cdots+2^{-l_n}\le1$.
+
+  (b) Let $X$ take the values $1,\ldots,n$ with probabilities $p_i>0$. For every prefix code the average length $L=\sum p_il_i$ satisfies $L\ge H(X)$. There is a prefix code with $L<H(X)+1$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Know entropy.

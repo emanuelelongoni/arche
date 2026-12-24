@@ -1,0 +1,72 @@
+id: geo.packing.gauss.proof
+kind: proof
+cluster: geo-packing
+status: draft
+title: A basis of short vectors
+gist: Choose a short basis with scalar products of one sign, and bound the determinant from below.
+body: |-
+  *The idea*
+
+  Let $a,b,c$ be the squares of the lengths of the basis vectors. We show that the square of the covolume $D$ is at least $\frac12abc$.
+
+  *The argument*
+
+  *Step 1.* Each lattice $\Lambda$ in $\mathbb R^3$ has a basis $u,v,w$ with $a=|u|^2\le b=|v|^2\le c=|w|^2$, where $|u|$ is the least length of a vector different from $0$, such that the numbers $f=\langle v,w\rangle$, $g=\langle u,w\rangle$, $h=\langle u,v\rangle$ have no different signs, $2|h|\le a$, $2|g|\le a$, $2|f|\le b$, and $|u+v+w|^2\ge c$. Let $u$ be a shortest vector, $v$ a shortest one that is not a multiple of $u$, and $w$ a shortest one such that $u,v,w$ is a basis. The vectors $v\pm u$ are not shorter than $v$, so $2|h|\le a$. The first two vectors form a basis of the lattice in their plane: from a point of this lattice subtract a combination of $u$ and $v$ with integers such that $z=\alpha u+\beta v$ with $|\alpha|,|\beta|\le\frac12$ remains. Then $|z|^2\le\frac a4+\frac a4+\frac b4<b$. So $z$ is a multiple of $u$, thus $\beta=0$ and $|z|\le\frac12|u|$, and $z=0$. As the lattice of a plane can be completed to a basis of $\Lambda$, $w$ exists. As $w$ is not a multiple of $u$, $|w|\ge|v|$. The vectors $w\pm u$, $w\pm v$, $w\pm u\pm v$ are not shorter than $w$, because they could replace it. This gives the other inequalities. Changing the signs of $v$ and $w$ makes $g,h\ge0$. If then $f<0$, and $g$ or $h$ is $0$, change the sign of $u$, $v$ or $w$ such that all numbers are $\le0$. If $f<0$ and $g,h>0$, change the sign of $u$.
+
+  *Step 2.* If $f,g,h\ge0$, then $D^2\ge\frac12abc$. The square of the covolume is the determinant of the matrix of the scalar products,
+  $$D^2=abc+2fgh-af^2-bg^2-ch^2.$$
+  For fixed values of two of the numbers this is a concave function of the third one. So the least value for $0\le f\le\frac b2$, $0\le g,h\le\frac a2$ is attained at a corner of this box. If all three are largest, it is $abc-\frac{ab^2}4-\frac{a^2c}4$. If one of them is $0$, it is at least $abc$ minus two of the numbers $\frac{ab^2}4,\frac{a^2b}4,\frac{a^2c}4$. Each of these is at most $\frac{abc}4$.
+
+  *Step 3.* If $f,g,h\le0$, then $D^2\ge\frac12abc$. Replace $f,g,h$ by their absolute values. Then $D^2=abc-2fgh-af^2-bg^2-ch^2$, and $|u+v+w|^2\ge c$ says $f+g+h\le\frac{a+b}2$. The value falls if one of the numbers grows. So we may assume that $f+g+h=\frac{a+b}2$, because the sum of the largest values is more than this. If two of the numbers, for example $f$ and $g$, are not at the ends of their intervals, consider $f+t$ and $g-t$. The coefficient of $t^2$ in the value is $2h-a-b\le0$, so the value is not larger at one end of the possible $t$. In the same way the coefficients are $2g-a-c$ and $2f-b-c$ for the other pairs. So we may assume that two of the numbers are at the ends. The possible cases are, up to cases with $a=b$ that have the same form: $(\frac b2,\frac a2,0)$, $(\frac b2,0,\frac a2)$ and $(\frac{b-a}2,\frac a2,\frac a2)$ for $(f,g,h)$. In the first two cases the value is $abc$ minus two of the numbers from the second step. In the last case it is $abc-\frac a4(b^2+ac)$, and $ab^2\le abc$, $a^2c\le abc$.
+
+  *Step 4.* The theorem holds. We have $D^2\ge\frac12abc\ge\frac12a^3$. So the density is $\frac{4\pi}3\cdot\frac{a^{3/2}}{8D}\le\frac{\pi\sqrt2}6=\frac\pi{\sqrt{18}}$. The given lattice has shortest vectors of the length $\sqrt2$ and the covolume $2$. This gives the density $\frac{4\pi}3\cdot\frac{2\sqrt2}{8\cdot2}=\frac{\pi\sqrt2}6$. $\blacksquare$
+
+  *Remarks*
+
+  That no packing at all is denser is Kepler's conjecture. Hales proved it in 1998 with the help of a computer, and a formal proof was completed in 2014.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.packing.gauss
+requires:
+- atom: geo.lattice.basis-change
+  capability: apply
+  reason: Compute the covolume from a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Each lattice $\Lambda$ in $\mathbb R^3$ has a basis $u,v,w$ with $a=|u|^2\le b=|v|^2\le c=|w|^2$, where
+    $|u|$ is the least length of a vector different from $0$, such that the numbers $f=\langle v,w\rangle$, $g=\langle
+    u,w\rangle$, $h=\langle u,v\rangle$ have no different signs, $2|h|\le a$, $2|g|\le a$, $2|f|\le b$, and $|u+v+w|^2\ge
+    c$.
+  title: A short basis
+- id: s2
+  output: If $f,g,h\ge0$, then $D^2\ge\frac12abc$.
+  title: Scalar products that are not negative
+  after:
+  - s1
+- id: s3
+  output: If $f,g,h\le0$, then $D^2\ge\frac12abc$.
+  title: Scalar products that are not positive
+  after:
+  - s1
+- id: s4
+  output: The theorem holds.
+  title: The density
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Packing/Gauss.lean
+  declaration: Arche.Lessons.Packing.Gauss.gaussSharp
+  scope: For unit lattice packings in three dimensions the short basis, Gram determinant estimates in both sign
+    cases and covolume give the bound π/√18, attained by the scaled even-sum lattice. An integer determinant generator
+    and rounding in the plane justify basis completion, and the sign choices are expressed through the four signed
+    replacements.

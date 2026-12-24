@@ -1,0 +1,52 @@
+id: ana.fourier.wirtinger.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: The slowest wave decides
+gist: The derivative multiplies each coefficient by at least 2π.
+body: |-
+  *The idea*
+
+  There is no part of frequency $0$. All other frequencies are at least $1$ in absolute value.
+
+  *The argument*
+
+  *Step 1.* The inequality holds, with the stated cases of equality. We have $\hat f(0)=0$ and $\widehat{f'}(n)=2\pi in\hat f(n)$ by [[ana.fourier.smooth]]. By [[ana.fourier.parseval]]
+  $$\int_0^1|f'|^2-4\pi^2\int_0^1|f|^2=4\pi^2\sum_{n\ne0}(n^2-1)|\hat f(n)|^2\ge0.$$
+  Equality holds if and only if $\hat f(n)=0$ for all $n$ with $|n|\ge2$. By [[ana.fourier.unique]] this means $f=\hat f(1)e_1+\hat f(-1)e_{-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.wirtinger
+requires:
+- atom: ana.fourier.parseval
+  capability: apply
+  reason: Express both integrals by coefficients.
+- atom: ana.fourier.smooth
+  capability: apply
+  reason: Compute the coefficients of the derivative.
+- atom: ana.fourier.unique
+  capability: apply
+  reason: Recognise the functions with equality.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequality holds, with the stated cases of equality.
+  title: Compare the coefficients
+hypotheses:
+- hypothesis: The mean of $f$ is $0$.
+  used_in:
+  - s1
+- hypothesis: $f$ has a continuous derivative.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Wirtinger.lean
+  declaration: Arche.Lessons.FourierSeries.Wirtinger.wirtinger
+  scope: For a mean-zero C¹ map on AddCircle 1, compares Parseval sums using the derivative multiplier and identifies
+    equality by uniqueness on frequencies ±1.

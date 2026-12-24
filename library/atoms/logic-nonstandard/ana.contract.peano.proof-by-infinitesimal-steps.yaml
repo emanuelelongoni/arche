@@ -1,0 +1,55 @@
+id: ana.contract.peano.proof-by-infinitesimal-steps
+kind: proof
+cluster: logic-nonstandard
+status: draft
+title: A polygon with infinitely many tiny sides
+gist: Follow the direction field in infinitely small steps and take standard parts at the end.
+body: |-
+  *The idea*
+
+  Euler's polygons for finer and finer steps need not converge. A polygon with infinitesimal steps has no need to: its standard part is a solution.
+
+  *The argument*
+
+  Let $n\ge1$, $\delta=\frac hn$ and $t_k=t_0+k\delta$. Let $u^n(t_0)=x_0$ and $u^n(t_{k+1})=u^n(t_k)+\delta F(t_k,u^n(t_k))$ for $0\le k<n$. As $|u^n(t_k)-x_0|\le k\delta M\le r$, all these points are in $B$. We have for $j\le k$
+  $$|u^n(t_k)-u^n(t_j)|\le M|t_k-t_j|,\qquad u^n(t_k)-u^n(t_j)=\sum_{j\le i<k}\delta F(t_i,u^n(t_i)).$$
+
+  *Step 1.* Take $n=\nu$ infinite. This gives a function $u$ on the points $t_k$ with $0\le k\le\nu$, with values in ${}^*B$ and an infinitesimal step $\delta$, and the two formulas remain true. The sequence of the $u^n$ gives $u=[u^n]$ for $\nu=\omega$, and the formulas hold in each coordinate. The sum is meant coordinate by coordinate.
+
+  *Step 2.* For real $t\in[t_0,t_0+h]$ let $x(t)=\operatorname{st}(u(t_k))$ with $t_k\approx t$. This is well defined, $x(t)\in B$, and $|x(t)-x(s)|\le M|t-s|$. As $B$ is compact, [[logic.nonstandard.calculus]] (c) shows that the standard part exists and is in $B$. By the first formula it does not depend on the choice of $t_k$, and the inequality follows by taking standard parts.
+
+  *Step 3.* We have $x(t)-x(s)=\int_s^tF(\tau,x(\tau))\,d\tau$ for $s<t$. So $x'(t)=F(t,x(t))$. For each $k$ let $\tau=\operatorname{st}(t_k)$. Then $u(t_k)\approx x(\tau)$ and, as $x$ is continuous, $x(\tau)\approx x(t_k)$. As $F$ is continuous on a compact set and so uniformly continuous, $F(t_k,u(t_k))\approx F(t_k,x(t_k))$. The largest of these internally finitely many differences is infinitesimal, since it is one of them. So $u(t_k)-u(t_j)$ differs from the Riemann sum $\sum\delta F(t_i,x(t_i))$ by at most $h$ times an infinitesimal. The Riemann sums of a continuous function for the step $\delta$ have the integral as their standard part, by [[logic.nonstandard.calculus]] (a). Take $t_j\approx s$ and $t_k\approx t$. $\blacksquare$
+
+  *Remarks*
+
+  The first two proofs of the theorem choose a convergent subsequence or a fixed point by compactness. Here the ultrafilter has made all choices in advance.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.contract.peano
+requires:
+- atom: logic.nonstandard.calculus
+  capability: apply
+  reason: Know continuity and compactness with infinitesimals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Take $n=\nu$ infinite.
+  title: The polygon
+- id: s2
+  output: For real $t\in[t_0,t_0+h]$ let $x(t)=\operatorname{st}(u(t_k))$ with $t_k\approx t$.
+  title: A continuous function
+  after:
+  - s1
+- id: s3
+  output: We have $x(t)-x(s)=\int_s^tF(\tau,x(\tau))\,d\tau$ for $s<t$.
+  title: The equation
+  after:
+  - s2

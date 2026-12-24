@@ -1,0 +1,26 @@
+id: geo.varieties.complete
+kind: statement
+cluster: geo-varieties
+status: draft
+title: Projections from projective space are closed
+gist: The parameters for which a system of homogeneous equations has a solution are themselves given by equations.
+body: |-
+  Let $K$ be algebraically closed.
+
+  (a) If $Z\subseteq\mathbb P^m\times K^n$ is closed, its image under the projection to $K^n$ is closed. The same holds for $\mathbb P^m\times\mathbb P^n\to\mathbb P^n$.
+
+  (b) Let $X\subseteq\mathbb P^m$ be closed and let $f:X\to\mathbb P^n$ be a map whose graph is closed in $\mathbb P^m\times\mathbb P^n$. Then $f(X)$ is closed.
+
+  For instance the resultant of two polynomials arises in this way: two binary forms with variable coefficients have a common zero in $\mathbb P^1$ exactly if one polynomial in the coefficients is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: Know closed sets in products with projective space.
+relations:
+- relation: illuminates
+  target: top.compact.closed-projection
+  reason: Compact spaces are characterised by the same property of projections.

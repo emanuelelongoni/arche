@@ -1,0 +1,43 @@
+id: ring.chains.false-two-sided.witness
+kind: witness
+cluster: ideal-chains
+status: draft
+title: A two-sided Artinian ring without ACC
+gist: The rational endomorphism ring in dimension $\aleph_\omega$ refutes the implication for two-sided ideals.
+body: |-
+  *The idea*
+
+  A counterexample needs descending chains to stop while ascending chains keep growing. The rank bounds for endomorphisms supply a well-ordered set of possible cutoffs with infinitely many successive increases.
+
+  *The argument*
+
+  *Step 1.* The rational endomorphism ring $E$ of [[ring.chains.rank-example]] has identity and DCC. Take the finitely supported rational families on an index set of size $\aleph_\omega$. Their coordinate basis gives the required dimension. For the full endomorphism ring, the identity map is present and the least omitted rank argument gives DCC on two-sided ideals.
+
+  *Step 2.* The same ring does not satisfy ACC. By [[ring.chains.rank-example]] the rank bounds below $\aleph_0,\aleph_1,\ldots$ give a strictly increasing sequence of two-sided ideals. Thus $E$ has the hypothesis and fails the conclusion of the proposed implication. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.rank-example
+  capability: apply
+  reason: Use both chain behaviours of the single rational endomorphism ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: choose
+  title: Fix the ring
+  output: The rational endomorphism ring $E$ of [[ring.chains.rank-example]] has identity and DCC.
+- id: fail
+  title: Check the other direction
+  output: The same ring does not satisfy ACC.
+  after:
+  - choose
+lean:
+  path: lean/Arche/Lessons/Rings/RankIdeals.lean
+  declaration: Arche.RankIdeals.exampleRing
+  scope: Direct use of the proved concrete dimension, DCC and failure of ACC for the same ring.
+refutes: ring.chains.false-two-sided

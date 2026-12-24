@@ -1,0 +1,32 @@
+id: dev.grp.pgroups.centre.fixed-by-conjugation.check-09
+development: dev.grp.pgroups.centre.fixed-by-conjugation
+about:
+  atom: grp.pgroups.false-infinite-p-group-has-centre.witness
+capability: explain
+form: choice
+question: |-
+  Let $W$ be the group of the witness. Select every statement that is true of $W$.
+choice:
+  multiple: true
+  options:
+  - "Every element of $W$ has order $1$, $p$ or $p^2$."
+  - "The rule $g \\cdot x = g x g^{-1}$ is an action of $W$ on the set $W$, and its fixed points are the elements of $Z(W)$."
+  - "The set $W$ is finite."
+  - "Every conjugacy class of $W$ is finite."
+  - "The identity is the only central element of $W$."
+  answer: [0, 1, 4]
+explanation: |-
+  The first and last statements are what the witness proves: every element has order dividing $p^2$, and the centre is trivial.
+
+  The second statement is true of every group. Conjugation is an action of a group on itself, and a point is fixed exactly when it is central. Nothing in it mentions finiteness.
+
+  The third and fourth are false. $W$ is infinite, and the class of $(\delta, 0)$ contains $(b \cdot \delta, 0)$ for every $b \in A$; these are different elements for different $b$, and $A$ is infinite.
+
+  So for $W$ the action and the meaning of a fixed point are as they were in the proof, and the one fixed point known beforehand, the identity, is still there. The congruence is what cannot be applied: it is a statement about a finite set.
+lean:
+  path: lean/Arche/Developments/PgroupsCentreFixedByConjugation/Check09.lean
+  declaration: Arche.Developments.PgroupsCentreFixedByConjugation.Check09.certificate
+  scope: "Constructs the restricted semidirect product over finitely supported sequences for every prime p. Proves the p² power identity and the three order alternatives, identifies the conjugation fixed points with the centre, proves infinitude of the group and the delta conjugacy class, and proves that only the identity is central."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

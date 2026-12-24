@@ -1,0 +1,42 @@
+id: x.ring.quivers.circle.solution
+kind: solution
+cluster: ring-quivers
+status: draft
+title: Reduce four columns
+gist: Two edges join components, the third one closes a circle, and the triangle fills it.
+body: |-
+  *The answer*
+
+  The bars are $[1,\infty)$, $[2,4)$, $[3,5)$ in degree $0$ and $[6,7)$ in degree $1$.
+
+  *The argument*
+
+  Number the simplices $a,b,c,ab,bc,ac,abc$ by $1,\ldots,7$.
+
+  *Step 1.* The reduced matrix has the nonzero columns $4$, $5$ and $7$ with the last entries in the rows $2$, $3$ and $6$. The columns of the boundary matrix are $a+b$ for $4$, $b+c$ for $5$, $a+c$ for $6$ and $ab+bc+ac$ for $7$. The columns $5$ and $6$ both end in the row $3$. Adding column $5$ to column $6$ gives $a+b$, which ends in the row $2$ like column $4$. Adding column $4$ gives $0$.
+
+  *Step 2.* The bars are as claimed. The pairs are $(2,4)$, $(3,5)$ and $(6,7)$. The columns $1,2,3,6$ are $0$, and among these numbers only $1$ is not the row of a pair. The hole appears with the edge $ac$ at the stage $6$ and disappears with the triangle at the stage $7$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ring.quivers.circle
+requires:
+- atom: ring.quivers.barcode
+  capability: apply
+  reason: Read off the pairs.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The reduced matrix has the nonzero columns $4$, $5$ and $7$ with the last entries in the rows $2$, $3$
+    and $6$.
+  title: The reduction
+- id: s2
+  output: The bars are as claimed.
+  title: The bars
+  after:
+  - s1

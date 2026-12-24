@@ -1,0 +1,45 @@
+id: x.ana.elliptic.pendulum.solution
+kind: solution
+cluster: ana-elliptic
+status: draft
+title: Substitute the sine of half the angle
+gist: The energy gives the velocity, and a substitution turns the time into the integral of Gauss.
+body: |-
+  *The answer*
+
+  The period is $T=\dfrac{2\pi}{\omega\,M(1,\cos\frac{\varphi_0}2)}$. For $\varphi_0=\frac\pi2$ it is approximately $1.180\cdot\frac{2\pi}\omega$.
+
+  *The argument*
+
+  *Step 1.* We have $T=\frac4\omega\int_0^{\pi/2}\frac{dt}{\sqrt{1-k^2\sin^2t}}$ with $k=\sin\frac{\varphi_0}2$. The energy $\frac12\varphi'^2-\omega^2\cos\varphi$ is constant, so $\varphi'^2=2\omega^2(\cos\varphi-\cos\varphi_0)=4\omega^2\bigl(k^2-\sin^2\frac\varphi2\bigr)$. By symmetry $T$ is four times the time from $0$ to $\varphi_0$, which is $\int_0^{\varphi_0}\frac{d\varphi}{2\omega\sqrt{k^2-\sin^2\frac\varphi2}}$. Put $\sin\frac\varphi2=k\sin t$. Then $\frac12\cos\frac\varphi2\,d\varphi=k\cos t\,dt$, and the integral becomes $\frac1\omega\int_0^{\pi/2}\frac{dt}{\cos\frac\varphi2}$ with $\cos\frac\varphi2=\sqrt{1-k^2\sin^2t}$.
+
+  *Step 2.* The formula holds. As $1-k^2\sin^2t=\cos^2t+(1-k^2)\sin^2t$, the integral is the one in [[ana.elliptic.agm]] for $a=1$ and $b=\cos\frac{\varphi_0}2$. For $\varphi_0=\frac\pi2$ we have $b\approx0.70711$. The means are $a_1\approx0.85355$, $b_1\approx0.84090$, then $a_2\approx0.84722$, $b_2\approx0.84720$. So $M\approx0.8472$ and $\frac1M\approx1.180$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.ana.elliptic.pendulum
+requires:
+- atom: ana.elliptic.agm
+  capability: apply
+  reason: Compute the integral by means.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $T=\frac4\omega\int_0^{\pi/2}\frac{dt}{\sqrt{1-k^2\sin^2t}}$ with $k=\sin\frac{\varphi_0}2$.
+  title: The time as an integral
+- id: s2
+  output: The formula holds.
+  title: The value
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Elliptic/Pendulum.lean
+  declaration: Arche.Lessons.Elliptic.Pendulum.period
+  scope: For a real motion released from rest, energy, the half-angle substitution and quarter symmetry give the
+    least positive period in terms of the common AGM limit. The companion theorem numerical bounds the multiplier
+    at π/2 strictly between 1.1795 and 1.1805 using two iterations.

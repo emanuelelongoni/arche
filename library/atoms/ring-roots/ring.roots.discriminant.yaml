@@ -1,0 +1,24 @@
+id: ring.roots.discriminant
+kind: statement
+cluster: ring-roots
+status: draft
+title: The discriminant
+gist: A polynomial expression in the coefficients is zero exactly if there is a multiple root.
+body: |-
+  Let $K$ be a field and $f\in K[X]$ with leading coefficient $1$ and degree $m\ge1$. Let $f=\prod_{i=1}^m(X-\alpha_i)$ over some larger field. The *discriminant* of $f$ is $\operatorname{disc}(f)=\prod_{i<j}(\alpha_i-\alpha_j)^2$. Let $\mu$ be the multiplication by the derivative $f'$ on $K[X]/(f)$. Then
+  $$\operatorname{disc}(f)=(-1)^{m(m-1)/2}\det\mu.$$
+  So the discriminant lies in $K$. It is $0$ exactly if $f$ has a multiple root.
+
+  For $f=X^2+pX+q$ it is $p^2-4q$, and for $f=X^3+pX+q$ it is $-4p^3-27q^2$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.roots.resultant
+  capability: read
+  reason: Know the multiplication by a polynomial modulo another one.
+relations:
+- relation: generalises
+  target: fld.galois.cubic
+  reason: There the discriminant of a cubic polynomial decides about its group.

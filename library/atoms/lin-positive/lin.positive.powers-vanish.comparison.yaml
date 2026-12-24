@@ -1,0 +1,21 @@
+id: lin.positive.powers-vanish.comparison
+kind: comparison
+cluster: lin-positive
+status: draft
+title: Change the measure of size or follow the powers
+gist: One proof finds a norm in which every step shrinks, and the other computes the powers explicitly.
+body: |-
+  The proof by scaling [[lin.positive.powers-vanish.proof-by-scaling]] shows that for every $\rho$ larger than all $|\lambda|$ there is a norm of vectors in which $A$ shrinks lengths by the factor $\rho$. In the usual norm the powers may grow for a long time before they shrink. The new norm removes this effect. The idea is also used near a fixed point of a map that is not linear.
+
+  The proof by nilpotent parts [[lin.positive.powers-vanish.proof-by-nilpotent-parts]] shows the exact speed. The entries of $A^k$ behave like $k^j|\lambda|^k$, where $\lambda$ is an eigenvalue of largest modulus and $j$ is smaller than the size of its largest block. The factor $k^j$ is the reason for the initial growth.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.positive.powers-vanish.proof-by-scaling
+- lin.positive.powers-vanish.proof-by-nilpotent-parts
+requires:
+- atom: lin.positive.powers-vanish
+  capability: read
+  reason: Know which eigenvalues make the powers of a matrix tend to zero.

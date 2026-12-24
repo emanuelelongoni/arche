@@ -1,0 +1,78 @@
+id: ring.gcd.reduce.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Recognising the identity among quotient gcds
+gist: Scaling the quotient pair back forces a gcd of the quotients to equal $1$.
+body: |-
+  *The idea*
+
+  After dividing by $d$, multiplying the new pair by $d$ recovers a family with a known gcd, namely $d$ itself. Descent must express it as $d$ times some gcd of the quotients. This makes that gcd the identity.
+
+  *The argument*
+
+  *Step 1.* For $d\in\gcd(x,y)$ with $x,y$ not both zero we have $d\ne0$. Write $x=da$, $y=db$ because $d$ divides both entries. If $d=0$ both entries would vanish. By [[ring.divisors.left]] cancellation of the nonzero $d$ in this domain makes $a,b$ uniquely determined.
+
+  *Step 2.* The identity is a gcd of $a,b$. Apply [[ring.gcd.scale]] to $a,b$ with scalar $d$. The scaled family has a gcd by our choice of $d$. Thus
+  $$d\in\gcd(da,db)=d\gcd(a,b).$$
+  Hence $d=dc$ for some gcd $c$ of $a,b$. Cancelling $d$ by [[ring.divisors.left]] gives $c=1$.
+
+  *Step 3.* The quotients are relatively prime and $\gcd(a,b)=R^\times$. Every common divisor divides the gcd $1$ and hence is a unit. Conversely every unit divides both quotients, so they are relatively prime by [[ring.gcd.relative]]. By [[ring.gcd.classes]] every associate of $1$ is a gcd, and these associates are exactly the units since $1$ divides every element. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.scale
+  capability: apply
+  reason: Descend the particular gcd furnished by the scalar itself.
+- atom: ring.gcd.classes
+  capability: apply
+  reason: Identify every gcd of the reduced pair.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Recognise a divisor of the identity as a unit.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Show uniqueness of the quotients and force the descended gcd to equal the identity.
+- atom: ring.gcd.relative
+  capability: apply
+  reason: Identify the common divisors of the two quotients with the whole unit group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude division by zero
+  output: For $d\in\gcd(x,y)$ with $x,y$ not both zero we have $d\ne0$.
+- id: s2
+  title: Descend the chosen gcd
+  output: The identity is a gcd of $a,b$.
+  after:
+  - s1
+- id: s3
+  title: Identify the whole class
+  output: The quotients are relatively prime and $\gcd(a,b)=R^\times$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The original pair is not both zero.
+  used_in:
+  - s1
+- hypothesis: The chosen element is a gcd of the original pair.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.reduction
+  scope: Combines exactQuotients and reducePair for nonvanishing, existence and uniqueness of exact quotients,
+    relative primality and the entire gcd class.
+proves: ring.gcd.reduce

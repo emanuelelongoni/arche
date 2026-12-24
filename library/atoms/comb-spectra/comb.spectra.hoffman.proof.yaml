@@ -1,0 +1,64 @@
+id: comb.spectra.hoffman.proof
+kind: proof
+cluster: comb-spectra
+status: draft
+title: Split off the constant part
+gist: The function of the set has a constant part, which contributes positively, and the rest can compensate it
+  only up to the least eigenvalue.
+body: |-
+  *The idea*
+
+  Let $f$ be $1$ on $S$ and $0$ elsewhere. If $S$ has no edges, $f^TAf=0$. The constant part of $f$ is an eigenvector for $d$.
+
+  *The argument*
+
+  *Step 1.* We have $\lambda<0$. The trace of $A$ is $0$ and $A\ne0$. So the eigenvalues are not all $0$ and have the sum $0$.
+
+  *Step 2.* The bound holds. Let $s=|S|$ and $f=\frac sn\mathbf 1+g$. Then $g$ is perpendicular to $\mathbf 1$, and $g^Tg=f^Tf-\frac{s^2}n=s-\frac{s^2}n$. As $A\mathbf 1=d\mathbf 1$, the mixed terms vanish. By [[lin.spectral.courant-fischer]] $g^TAg\ge\lambda\,g^Tg$. So
+  $$0=f^TAf=\frac{s^2}n\,d+g^TAg\ge\frac{s^2}n\,d+\lambda\Bigl(s-\frac{s^2}n\Bigr).$$
+  For $s>0$ divide by $s$. This gives $\frac sn(d-\lambda)\le-\lambda$.
+
+  *Step 3.* A colouring with $q$ colours divides the $n$ vertices into $q$ sets without edges. So $n\le q\,\frac{-\lambda}{d-\lambda}\,n$, and $q\ge\frac{d-\lambda}{-\lambda}=1-\frac d\lambda$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.spectra.hoffman
+requires:
+- atom: lin.spectral.courant-fischer
+  capability: apply
+  reason: Bound the quadratic form from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\lambda<0$.
+  title: The least eigenvalue is negative
+- id: s2
+  output: The bound holds.
+  title: The bound
+  after:
+  - s1
+- id: s3
+  output: A colouring with $q$ colours divides the $n$ vertices into $q$ sets without edges.
+  title: Colourings
+  after:
+  - s2
+hypotheses:
+- hypothesis: The graph is regular of degree $d$.
+  used_in:
+  - s2
+- hypothesis: The degree is at least $1$.
+  used_in:
+  - s1
+- hypothesis: No two elements of $S$ are joined.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/GraphSpectra/Hoffman.lean
+  declaration: Arche.Lessons.GraphSpectra.Hoffman.hoffman
+  scope: Trace zero and nonzero row sum force a negative least root. Splitting the indicator and applying the spectral
+    lower bound yields the independence bound, then summing over colour classes gives the colouring inequality.

@@ -1,0 +1,27 @@
+id: comb.graphs.mantel.comparison
+kind: comparison
+cluster: comb-graphs
+status: draft
+title: Four proofs of one bound
+gist: Induction, squares, an extreme set and moving weights each lead to a different generalisation.
+body: |-
+  The proof by induction [[comb.graphs.mantel.proof-by-induction]] extends to larger complete subgraphs [[comb.graphs.turan.proof-by-induction]].
+
+  The proof by squares [[comb.graphs.mantel.proof-by-squares]] is robust. If there are more than $\frac{n^2}4$ edges, it shows that there are not only one but many triangles.
+
+  The proof by an independent set [[comb.graphs.mantel.proof-by-an-independent-set]] shows the extreme graphs. For equality every edge must have exactly one end outside $A$, so the graph consists of two halves.
+
+  The proof by moving weights [[comb.graphs.mantel.proof-by-moving-weights]] is due to Motzkin and Straus. It turns a counting problem into a problem about the maximum of a function.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.graphs.mantel.proof-by-induction
+- comb.graphs.mantel.proof-by-squares
+- comb.graphs.mantel.proof-by-an-independent-set
+- comb.graphs.mantel.proof-by-moving-weights
+requires:
+- atom: comb.graphs.mantel
+  capability: read
+  reason: Know the bound for graphs without triangles.

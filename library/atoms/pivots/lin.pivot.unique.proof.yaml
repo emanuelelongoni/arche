@@ -2,10 +2,18 @@ id: lin.pivot.unique.proof
 kind: proof
 cluster: pivots
 status: draft
-body: Assume a difference and take its first column j. If both have a pivot at j, it lies in the
-  first row with only zeros to the left. Higher rows already started. The pivot row indices agree,
-  hence so do the unit columns. If j is free in R use PR = S and the free column test. If free in
-  S reverse roles using QS = R. All cases force equality at j, a contradiction.
+body: |-
+  *The idea*
+
+  When a column is a pivot column, its single $1$ must belong to the first row that has not started yet. When it is free, the row combinations and the earlier columns determine its entries instead. In neither case is there room for a first disagreement.
+
+  *The argument*
+
+  *Step 1.* If $R\ne S$, there is a column $j$ where they differ but every earlier column agrees. Assume a difference and take its first column $j$. This choice is possible because the set of column indices is finite and ordered. Thus $R$ and $S$ have exactly the same rows with a nonzero entry before $j$.
+
+  *Step 2.* If both have a pivot at $j$, their columns there are equal. In either matrix the pivot lies in the first row with only zeros to the left. The pivot row itself has those zeros and every higher row has already started, by [[lin.pivot.reduced]]. For example, if the pivot of $R$ were higher, its row in $S$ would already have a nonzero entry before $j$ where the same row of $R$ has a zero. The opposite inequality fails by exchanging the matrices. The pivot row indices agree, hence so do the unit columns.
+
+  *Step 3.* A free column in either matrix also forces equality at $j$. Equality of row spaces [[lin.pivot.space]] supplies $PR=S$ and $QS=R$, where each multiplier records row combinations [[lin.pivot.product]]. If $j$ is free in $R$, use $PR=S$ and the free column test [[lin.pivot.free]]. Its hypotheses hold because $R$ is reduced and the earlier columns agree. If $j$ is free in $S$, reverse roles using $QS=R$. All cases force equality at $j$, contradicting the chosen difference. Therefore $R=S$. $\blacksquare$
 source:
   path: library/sources/L.p377-380.unique.json
   part: unique.proof
@@ -27,19 +35,42 @@ requires:
 proves: lin.pivot.unique
 steps:
 - id: first
-  output: Assume a difference and take its first column j.
+  title: Select the first difference
+  output: If $R\ne S$, there is a column $j$ where they differ but every earlier column agrees.
 - id: pivot
-  output: If both have a pivot at j, it lies in the first row with only zeros to the left. Higher
-    rows already started. The pivot row indices agree, hence so do the unit columns.
+  title: Locate a common pivot
+  output: If both have a pivot at $j$, their columns there are equal.
   after:
   - first
 - id: free
-  output: If j is free in R use PR = S and the free column test. If free in S reverse roles using
-    QS = R. All cases force equality at j, a contradiction.
+  title: Use the available direction
+  output: A free column in either matrix also forces equality at $j$.
   after:
+  - first
   - pivot
 lean:
   path: lean/Arche/Lessons/Linear/Pivots.lean
   declaration: Arche.Pivots.uniqueForm
-  scope: All fields and finite m by n matrices. Reduced forms and both systems of row combinations
-    supplied. No existence claim.
+  scope: All fields and finite m by n matrices. Reduced forms and both systems of row combinations supplied.
+    No existence claim.
+title: Compare the first disputed column
+gist: Earlier columns determine the pivot row at the first possible disagreement, and the free-column test
+  covers either remaining case.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+hypotheses:
+- hypothesis: The two matrices have the same finite rectangular shape over a field.
+  used_in:
+  - first
+  - pivot
+  - free
+- hypothesis: Both matrices are reduced.
+  used_in:
+  - pivot
+  - free
+- hypothesis: They have the same row space.
+  used_in:
+  - free

@@ -1,0 +1,21 @@
+id: top.cohomology.subdivision
+kind: statement
+cluster: top-cohomology
+status: draft
+title: Subdivision changes nothing
+gist: A complex and its barycentric subdivision have the same homology and cohomology.
+body: Let $K$ be a finite simplicial complex. The *barycentric subdivision* $K'$ has the simplices of $K$ as vertices,
+  and its simplices are the sets $\{\sigma_0,\ldots,\sigma_k\}$ with $\sigma_0\subset\sigma_1\subset\cdots\subset\sigma_k$.
+  Choose a total order of the vertices of $K$ and let $\lambda(\sigma)$ be the last vertex of $\sigma$. Then $\lambda:K'\to
+  K$ is a simplicial map, and it induces isomorphisms $H_n(K')\cong H_n(K)$ and $H^n(K)\cong H^n(K')$ for all $n$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.cohomology.carriers
+  capability: read
+  reason: Know how to compare chain maps.
+- atom: top.simplicial.sperner
+  capability: read
+  reason: Know the barycentric subdivision.

@@ -1,0 +1,30 @@
+id: dev.grp.homs.correspondence.subgroups-of-a-quotient.check-02
+development: dev.grp.homs.correspondence.subgroups-of-a-quotient
+about:
+  atom: grp.homs.image-preimage-formulas
+capability: apply
+form: table
+question: |-
+  Let $f : \mathbb{Z}/12 \to \mathbb{Z}/12$ be the homomorphism $x \mapsto 3x$ of the group of integers modulo $12$ under addition. Its kernel is $K = \lbrace 0, 4, 8 \rbrace$ and its image is $\lbrace 0, 3, 6, 9 \rbrace$. Use parts 1 and 2 of the statement, which in additive notation read $f^{-1}(f(X)) = X + K$ and $f(f^{-1}(Y)) = Y \cap \operatorname{im} f$, to count the elements of each set.
+table:
+  columns: ["Number of elements"]
+  rows:
+  - label: "$f^{-1}(f(X))$ for the subset $X = \\lbrace 1 \\rbrace$"
+    answers: [3]
+  - label: "$f^{-1}(f(A))$ for the subgroup $A = \\lbrace 0, 6 \\rbrace$"
+    answers: [6]
+  - label: "$f(f^{-1}(Y))$ for the subgroup $Y = \\lbrace 0, 2, 4, 6, 8, 10 \\rbrace$"
+    answers: [2]
+explanation: |-
+  By part 1, $f^{-1}(f(\lbrace 1 \rbrace)) = 1 + K = \lbrace 1, 5, 9 \rbrace$, three elements: this is the fibre through $1$. Directly, $f(1) = 3$, and $3x = 3$ in $\mathbb{Z}/12$ exactly for $x = 1, 5, 9$.
+
+  By part 1 again, $f^{-1}(f(A)) = A + K$, the set of sums $a + k$: from $a = 0$ come $0, 4, 8$, and from $a = 6$ come $6, 10, 14 = 2$. So $A + K = \lbrace 0, 2, 4, 6, 8, 10 \rbrace$, six elements. The round trip has not returned $A$; it has added the kernel, and by part 4 the result is the smallest subgroup containing $A$ and $K$.
+
+  By part 2, $f(f^{-1}(Y)) = Y \cap \operatorname{im} f = \lbrace 0, 2, 4, 6, 8, 10 \rbrace \cap \lbrace 0, 3, 6, 9 \rbrace = \lbrace 0, 6 \rbrace$, two elements. Directly, $3x$ is even modulo $12$ exactly when $x$ is even, so $f^{-1}(Y) = Y$, and $f(Y) = \lbrace 0, 6 \rbrace$. The round trip has cut $Y$ down to the image.
+lean:
+  path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check02.lean
+  declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check02.certificate
+  scope: "Computes all three round-trip cardinalities for multiplication by 3 in Z/12, directly by finite images and preimages. It does not formalize the alternative calculation by adding the kernel."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

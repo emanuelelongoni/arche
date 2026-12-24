@@ -1,0 +1,21 @@
+id: ana.approx.jackson
+kind: statement
+cluster: ana-approximation
+status: draft
+title: How fast do the best approximations converge?
+gist: The smoother a function is, the faster polynomials approach it, and Jackson's theorem gives a bound with numbers.
+body: |-
+  For a continuous $f:[-1,1]\to\mathbb R$ let $\omega(\delta)$ be the largest value of $|f(x)-f(y)|$ for $|x-y|\le\delta$. For each $n\ge1$ there is a polynomial $p$ of degree at most $n$ with
+  $$|f(x)-p(x)|\le112\,\omega\Bigl(\frac1n\Bigr)\qquad(-1\le x\le1).$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.approx.equioscillation
+  capability: read
+  reason: Know best approximations.
+relations:
+- relation: generalises
+  target: ana.integral.weierstrass
+  reason: It says also how large the degree must be.

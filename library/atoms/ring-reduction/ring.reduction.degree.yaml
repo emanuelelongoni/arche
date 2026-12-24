@@ -2,8 +2,9 @@ id: ring.reduction.degree
 kind: refuted-claim
 cluster: ring-reduction
 status: draft
-body: For every primitive integer polynomial and positive prime, an irreducible reduction implies
-  irreducibility in ℤ[X].
+body: The claim is that for every primitive integer polynomial [[ring.content.gcd]] and positive prime $p$,
+  an irreducible [[ring.content.criteria]] reduction [[ring.forced.reduction]] implies irreducibility in $\mathbb
+  Z[X]$, even when the coefficient map [[ring.content.maps]] lowers the degree [[ring.content.polynomials]].
 source:
   path: library/sources/A.p310-313.reduction.json
   part: degree
@@ -22,3 +23,8 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Test irreducibility in each polynomial ring.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Allow the leading position to change under reduction.
+title: Can the degree condition be dropped?
+gist: An irreducible reduction of lower degree need not certify irreducibility of a primitive integer polynomial.

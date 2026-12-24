@@ -3,9 +3,13 @@ kind: witness
 cluster: cosets
 status: draft
 body: |-
-  The same witness as in [[grp.cosets.false-conjugate-into-is-equal]] of lesson 7, restated here in full: in the group of maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$ with $\alpha \ne 0$, let $g$ be $q \mapsto 2q$ and $H$ the group of translations $q \mapsto q + m$ by integers $m$. Then $g H g^{-1}$ is the set of translations by even integers, a proper subset of $H$. Any witness has $H$ infinite, by the counting remark after the proof of the equivalences.
+  *The witness*
 
-  *Where the argument fails.* The proof of $2 \Rightarrow 1$ uses the inclusion for $g$ *and for $g^{-1}$*. Here the inclusion for $g^{-1}$ fails: $g^{-1} (q \mapsto q + 1) g$ is $q \mapsto q + \tfrac12$, which is not in $H$. Inclusion for all $g$ is equivalent to equality for all $g$, because the set of all $g$ is closed under inverses; inclusion for one $g$ is not.
+  This is the witness of [[grp.cosets.false-conjugate-into-is-equal]], restated in full: in the group of maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$ with $\alpha \ne 0$, let $g$ be $q \mapsto 2q$ and $H$ the group of translations $q \mapsto q + m$ by integers $m$. Then $g H g^{-1}$ is the set of translations by even integers, a proper subset of $H$. Any witness has $H$ infinite, by the counting argument in the remarks of [[grp.cosets.normal-subgroup.proof-cycle-of-implications]].
+
+  *Where the argument fails*
+
+  The proof of $2 \Rightarrow 1$ uses the inclusion for $g$ *and for $g^{-1}$*. Here the inclusion for $g^{-1}$ fails: $g^{-1} (q \mapsto q + 1) g$ is $q \mapsto q + \tfrac12$, which is not in $H$. Inclusion for all $g$ is equivalent to equality for all $g$, because the set of all $g$ is closed under inverses; inclusion for one $g$ is not.
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 409
@@ -13,3 +17,23 @@ source:
 refutes: grp.cosets.false-one-sided-containment
 references:
 - grp.cosets.false-conjugate-into-is-equal
+- grp.cosets.normal-subgroup.proof-cycle-of-implications
+title: Integer translations conjugated by doubling
+gist: Doubling carries the translations of the rationals by integers onto those by even integers, a proper
+  subgroup.
+parts:
+- id: witness
+  title: The witness
+- id: failure
+  title: Where the argument fails
+  reason: The proof that inclusion gives equality applies the inclusion at the inverse of g as well, and
+    here that second inclusion is false.
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The conjugate of the group of integer translations by the doubling map is computed.
+relations:
+- relation: uses
+  target: grp.cosets.normal-subgroup.proof-cycle-of-implications
+  reason: Its step from condition 2 to condition 1 is the argument that fails for one g, and its remarks
+    show that a finite H cannot be a witness.

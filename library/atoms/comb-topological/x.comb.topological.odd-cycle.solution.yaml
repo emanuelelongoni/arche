@@ -1,0 +1,48 @@
+id: x.comb.topological.odd-cycle.solution
+kind: solution
+cluster: comb-topological
+status: draft
+title: One gap is longer
+gist: A stable set has exactly one gap of length two, and a disjoint set must have its long gap next to it.
+body: |-
+  *The answer*
+
+  The set is determined by the place of its only double gap. Three colours are needed and enough.
+
+  *The argument*
+
+  Compute modulo $2k+1$.
+
+  *Step 1.* The sets are exactly $A_j=\{j,j+2,j+4,\ldots,j+2k-2\}$ for $j$ modulo $2k+1$, and they are all different. The $k$ elements leave $k+1$ other numbers, which are divided into $k$ gaps with at least one number each. So exactly one gap has two numbers. Let $j$ be the element after this gap. The gap consists of $j-2$ and $j-1$.
+
+  *Step 2.* The neighbours of $A_j$ are $A_{j+1}$ and $A_{j-1}$. The numbers outside $A_j$ are $j+1,j+3,\ldots,j+2k-1$ and $j+2k=j-1$. A stable set with $k$ elements among these $k+1$ numbers omits one of them. The only neighbours on the circle among them are $j-2=j+2k-1$ and $j-1$. So one of these two is omitted. If $j-1$ is omitted, the set is $A_{j+1}$. If $j-2$ is omitted, it is $\{j-1,j+1,\ldots,j+2k-3\}=A_{j-1}$. So the graph is the cycle $A_1,A_2,\ldots,A_{2k+1}$.
+
+  *Step 3.* Three colours are needed and enough. A cycle of odd length cannot be coloured with two colours by [[comb.graphs.bipartite]]. Colour it alternately and give the last vertex the third colour. This is the number $n-2k+2$ for $n=2k+1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.comb.topological.odd-cycle
+requires:
+- atom: comb.graphs.bipartite
+  capability: apply
+  reason: Know which cycles need three colours.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets are exactly $A_j=\{j,j+2,j+4,\ldots,j+2k-2\}$ for $j$ modulo $2k+1$, and they are all different.
+  title: The sets
+- id: s2
+  output: The neighbours of $A_j$ are $A_{j+1}$ and $A_{j-1}$.
+  title: The edges
+  after:
+  - s1
+- id: s3
+  output: Three colours are needed and enough.
+  title: The colours
+  after:
+  - s2

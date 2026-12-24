@@ -1,0 +1,67 @@
+id: ana.fourier.parseval.proof-by-autocorrelation
+kind: proof
+cluster: ana-fourier
+status: draft
+title: Compare a function with its own shifts
+gist: The products of a function with its shifts form a new function whose coefficients are the squares.
+body: |-
+  *The idea*
+
+  Let $h(x)=\int_0^1f(x+t)\overline{f(t)}dt$. Then $h(0)$ is the mean square of $f$, and $\hat h(n)=|\hat f(n)|^2$. The identity says that $h$ is the sum of its Fourier series at $0$. This is easy, because the coefficients of $h$ have a finite sum.
+
+  *The argument*
+
+  *Step 1.* The function $h$ is continuous and periodic, and $\hat h(n)=|\hat f(n)|^2$. By [[ana.integral.fubini]]
+  $$\hat h(n)=\int_0^1\overline{f(t)}e_n(t)\int_0^1f(x+t)e_{-n}(x+t)\,dx\,dt=\overline{\hat f(n)}\,\hat f(n).$$
+
+  *Step 2.* We have $h(x)=\sum_n|\hat f(n)|^2e_n(x)$ for all $x$. By [[ana.fourier.bessel]] the sum of the $|\hat f(n)|^2$ is finite. So the series converges uniformly to a continuous periodic function $k$. By [[ana.integral.uniform-limit]] its coefficients can be computed term by term, so $\hat k(n)=|\hat f(n)|^2$. By [[ana.fourier.unique]] $k=h$.
+
+  *Step 3.* The claims hold. For $x=0$ the second step is the first identity. With part (b) of [[ana.fourier.bessel]] it gives $\|f-S_Nf\|\to0$. The second identity follows from the first one for $f\pm g$ and $f\pm ig$, since $4u\bar v=|u+v|^2-|u-v|^2+i|u+iv|^2-i|u-iv|^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.parseval
+requires:
+- atom: ana.fourier.unique
+  capability: apply
+  reason: Recognise a function by its coefficients.
+- atom: ana.fourier.bessel
+  capability: apply
+  reason: Know that the squares of the coefficients can be summed.
+- atom: ana.integral.fubini
+  capability: apply
+  reason: Exchange two integrals.
+- atom: ana.integral.uniform-limit
+  capability: apply
+  reason: Integrate a uniformly convergent series term by term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $h$ is continuous and periodic, and $\hat h(n)=|\hat f(n)|^2$.
+  title: The new function
+- id: s2
+  output: We have $h(x)=\sum_n|\hat f(n)|^2e_n(x)$ for all $x$.
+  title: Its series
+  after:
+  - s1
+- id: s3
+  output: The claims hold.
+  title: The identities
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ and $g$ are continuous.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Parseval.lean
+  declaration: Arche.Lessons.FourierSeries.Parseval.byCorrelation
+  scope: On AddCircle 1 Fubini computes the autocorrelation coefficients, and Bessel gives uniform summability for
+    termwise coefficient evaluation and identification by uniqueness. Evaluation at zero, the exact residual and
+    polarization give both identities and mean-square convergence.

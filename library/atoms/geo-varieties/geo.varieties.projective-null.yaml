@@ -1,0 +1,29 @@
+id: geo.varieties.projective-null
+kind: statement
+cluster: geo-varieties
+status: draft
+title: The projective Nullstellensatz
+gist: Forms have no common zero in projective space exactly if they generate all forms of some large degree.
+body: |-
+  Let $K$ be algebraically closed, $S=K[x_0,\ldots,x_n]$, and $S_d$ the space of the forms of degree $d$. Let $J\subseteq S$ be a homogeneous ideal and $V(J)\subseteq\mathbb P^n$ the set of its zeros.
+
+  (a) $V(J)=\emptyset$ if and only if $S_d\subseteq J$ for some $d$.
+
+  (b) If $V(J)\ne\emptyset$, the forms that are $0$ on $V(J)$ generate $\sqrt J$.
+
+  (c) So the closed subsets of $\mathbb P^n$ correspond to the homogeneous ideals $J$ with $\sqrt J=J$ and $J\ne(x_0,\ldots,x_n)$, where the ideal $S$ belongs to the empty set.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: Know homogeneous ideals and their zeros.
+- atom: geo.vanish.strong
+  capability: read
+  reason: Know the affine theorem.
+relations:
+- relation: specialises
+  target: geo.vanish.strong
+  reason: It is the affine theorem for cones.

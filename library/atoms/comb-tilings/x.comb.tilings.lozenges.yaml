@@ -1,0 +1,24 @@
+id: x.comb.tilings.lozenges
+kind: problem
+cluster: comb-tilings
+status: draft
+title: Boxes in a corner
+gist: Show that the three kinds of lozenges in a hexagon always occur in the same numbers.
+body: A hexagon has the angles $120^\circ$ and the side lengths $a,b,c,a,b,c$ in this order, with positive integers.
+  It is divided into equilateral triangles with the side $1$. A *lozenge* consists of two triangles with a common
+  side, so there are three kinds, one for each direction of the common side. Show that in every tiling of the hexagon
+  by lozenges the three kinds occur $ab$, $bc$ and $ca$ times.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.tilings.heights
+  capability: read
+  reason: Know how a tiling can be read as a landscape.
+exercises:
+- atom: comb.tilings.heights
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,38 @@
+id: x.geo.curves.tangled.solution
+kind: solution
+cluster: geo-curves
+status: draft
+title: The average number
+gist: The lines that meet the disc have the total measure 2π, so the average number of intersections is known.
+body: |-
+  *The answer*
+
+  The average over all lines that meet the disc is $\frac{100}\pi>31.8$.
+
+  *The argument*
+
+  *Step 1.* Some line meets the curve at least $32$ times. Let the centre of the disc be $0$. A line $\ell_{\theta,p}$ meets the disc only for $|p|\le1$. The set of these pairs $(\theta,p)$ has the measure $2\pi$. If $n(\theta,p)\le31$ for all lines, [[geo.curves.crofton]] would give $100\le\frac12\cdot31\cdot2\pi=31\pi<98$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.geo.curves.tangled
+requires:
+- atom: geo.curves.crofton
+  capability: apply
+  reason: Compute the average number of intersections.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Some line meets the curve at least $32$ times.
+  title: The average
+lean:
+  path: lean/Arche/Lessons/Curves/Tangled.lean
+  declaration: Arche.Lessons.Curves.Tangled.tangled
+  scope: For a unit disc of arbitrary centre the offset intervals have total line measure 2π, and average gives
+    the exact mean 100/π and its strict lower bound. Crofton contradicts a uniform bound of 31, counting distinct
+    parameter values even when the curve revisits a point.

@@ -1,0 +1,27 @@
+id: top.compact.three-forms
+kind: statement
+cluster: top-compact
+status: draft
+title: Compactness in metric spaces
+gist: A metric space is compact exactly if sequences have convergent subsequences, and exactly if it is complete
+  and totally bounded.
+body: |-
+  For a metric space $X$ the following are equivalent.
+
+  (a) $X$ is compact.
+
+  (b) $X$ is sequentially compact.
+
+  (c) $X$ is complete and totally bounded.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.compact.sequential
+  capability: read
+  reason: Know the three properties.
+relations:
+- relation: generalises
+  target: ana.line.bolzano-weierstrass
+  reason: There the space is a closed bounded interval.

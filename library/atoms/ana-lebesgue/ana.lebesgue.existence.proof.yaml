@@ -1,0 +1,54 @@
+id: ana.lebesgue.existence.proof
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: Finitely many boxes are enough
+gist: By compactness a covering can be made finite, and for finitely many boxes the volumes are compared on a grid.
+body: |-
+  *The idea*
+
+  The only danger is that a box could be covered by boxes with a smaller total volume.
+
+  *The argument*
+
+  If $A_n$ is covered by boxes with a total volume of at most $\lambda^*(A_n)+2^{-n}\varepsilon$, all these boxes cover $\bigcup A_n$. So $\lambda^*$ is an outer measure.
+
+  *Step 1.* We have $\lambda^*(Q)=v(Q)$. Clearly $\lambda^*(Q)\le v(Q)$. Let $Q\subseteq\bigcup Q_k$ and $\varepsilon>0$. Take a closed box $Q'\subseteq Q$ with $v(Q')\ge v(Q)-\varepsilon$ (or $Q'=\varnothing$ if $v(Q)=0$) and open boxes $Q_k'\supseteq Q_k$ with $v(Q_k')\le v(Q_k)+2^{-k}\varepsilon$. As $Q'$ is compact, finitely many $Q_k'$ cover it. Extend all their sides to hyperplanes. They divide $Q'$ into finitely many boxes, each of which lies in the closure of one of these $Q_k'$. So $v(Q')\le\sum v(Q_k')$, and $v(Q)-\varepsilon\le\sum v(Q_k)+\varepsilon$.
+
+  *Step 2.* Part (b) holds. Let $H=\{x:x_i<c\}$. A box $Q$ is divided by $H$ into two boxes with $v(Q)=v(Q\cap H)+v(Q\setminus H)$. If $T$ is covered by the boxes $Q_k$, then $T\cap H$ and $T\setminus H$ are covered by their parts. So $\lambda^*(T\cap H)+\lambda^*(T\setminus H)\le\lambda^*(T)$, and $H$ is measurable. Every open set is a countable union of boxes, and boxes are formed from such half spaces. By [[ana.lebesgue.caratheodory]] all Borel sets are measurable. Translations preserve volumes of boxes.
+
+  *Step 3.* Part (c) holds. If $\lambda^*(A)<\infty$, choose for each $m$ boxes that cover $A$ with a total volume of at most $\lambda^*(A)+\frac1m$. Let $B$ be the intersection of these unions. Then $\lambda^*(B)=\lambda^*(A)$, and as $A$ is measurable, $\lambda^*(B\setminus A)=0$. In general write $A$ as the union of its parts in the balls $|x|\le j$ and unite the sets $B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.existence
+requires:
+- atom: ana.lebesgue.caratheodory
+  capability: apply
+  reason: Obtain a measure from the outer measure.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\lambda^*(Q)=v(Q)$.
+  title: Volume of a box
+- id: s2
+  output: Part (b) holds.
+  title: Borel sets
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Approximation
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/LebesgueMeasure/Existence.lean
+  declaration: Arche.Lessons.LebesgueMeasure.Existence.existence
+  scope: The box infimum gives an outer measure with product lengths, a translation-invariant Borel restriction
+    and Borel hulls with null excess. Compact approximation, a finite grid, half-space cuts and intersected covers
+    follow the proof, using product volume for box content and allowing empty padding.

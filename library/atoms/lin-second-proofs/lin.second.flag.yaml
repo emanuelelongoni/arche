@@ -1,0 +1,22 @@
+id: lin.second.flag
+kind: statement
+cluster: lin-second-proofs
+status: draft
+title: Triangular form for commuting operators
+gist: Operators that commute have a common triangular form if their eigenvalues lie in the field.
+body: |-
+  Let $V$ be a vector space of finite dimension $n\ge1$ over a field $K$, and let $\mathcal F$ be a set of operators on $V$ that commute with each other. Suppose that the characteristic polynomial of each of them is a product of factors of degree one over $K$. Then there is a basis of $V$ in which all operators in $\mathcal F$ have upper triangular matrices.
+
+  Without the assumption on the eigenvalues this fails already for one operator: a rotation of $\mathbb R^2$ by a right angle has no real eigenvector.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.charpoly.triangular
+  capability: read
+  reason: Know when one operator has a triangular matrix.
+relations:
+- relation: contrasts-with
+  target: lin.operator.simultaneous
+  reason: Diagonalisable operators that commute have a common diagonal form.

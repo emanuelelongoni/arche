@@ -1,0 +1,18 @@
+id: ring.euclid.side
+kind: definition
+cluster: ring-euclid
+status: draft
+title: Universal side divisors
+gist: A universal side divisor lets every element differ from a multiple by zero or a unit.
+body: |-
+  In a commutative ring $R$ with identity as in [[ring.commutative]], put $U_0=\{0\}\cup R^\times$, where a unit is an element with a multiplicative inverse. A **universal side divisor** is an element $z\ne0$ that is not a unit and satisfies
+  $$\forall b\in R\quad\exists q\in R,\ r\in U_0\quad b=qz+r.$$
+  Thus every residue class modulo the multiples of $z$ has a representative in $U_0$. There is no requirement that it have only one. For example, modulo $2$ in the integers, $1$ and $-1$ represent the same class.
+requires:
+- atom: ring.commutative
+  capability: read
+  reason: Use a two-sided identity to define the allowed invertible remainders.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []

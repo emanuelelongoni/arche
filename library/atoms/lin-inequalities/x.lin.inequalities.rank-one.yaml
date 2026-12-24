@@ -1,0 +1,23 @@
+id: x.lin.inequalities.rank-one
+kind: problem
+cluster: lin-inequalities
+status: draft
+title: Add a matrix of rank one
+gist: Show that the eigenvalues before and after a change of rank one alternate.
+body: |-
+  Let $A$ be a Hermitian $n$ by $n$ matrix, $v\in\mathbb C^n$, and $B=A+vv^*$. Show that
+  $$\lambda_1(B)\ge\lambda_1(A)\ge\lambda_2(B)\ge\lambda_2(A)\ge\cdots\ge\lambda_n(B)\ge\lambda_n(A).$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.inequalities.weyl
+  capability: read
+  reason: Bound eigenvalues of a sum.
+exercises:
+- atom: lin.inequalities.weyl
+  capability: apply
+cue: unnamed
+difficulty:
+- notation

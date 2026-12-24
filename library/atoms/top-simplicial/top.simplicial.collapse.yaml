@@ -1,0 +1,21 @@
+id: top.simplicial.collapse
+kind: statement
+cluster: top-simplicial
+status: draft
+title: Collapses
+gist: One may press in a free face without changing the homology.
+body: |-
+  Let $\tau$ be a simplex of $K$ and $\sigma\subset\tau$ a face with one vertex less, such that $\tau$ is the only simplex of $K$ that contains $\sigma$ and is different from $\sigma$. Then $K'=K\setminus\{\sigma,\tau\}$ is a simplicial complex, and the inclusion gives isomorphisms $H_n(K')\cong H_n(K)$ and $\widetilde H_n(K')\cong\widetilde H_n(K)$ for all $n$.
+
+  One says that $K$ *collapses* to $K'$, and also to every complex that is reached by several such steps. If $K$ collapses to a single vertex, it is *collapsible*. So collapsible complexes are acyclic.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.long
+  capability: read
+  reason: Know the long exact sequence.
+- atom: top.simplicial.complex
+  capability: read
+  reason: Know simplices and faces.

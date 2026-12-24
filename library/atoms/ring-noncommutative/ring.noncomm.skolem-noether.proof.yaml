@@ -1,0 +1,57 @@
+id: ring.noncomm.skolem-noether.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Two module structures of the same dimension
+gist: Both homomorphisms make the algebra a module over the same simple algebra, and such modules are determined
+  by their dimension.
+body: |-
+  *The idea*
+
+  A map $A\to A$ that commutes with all multiplications from the left is a multiplication from the right by its value at $1$. So an isomorphism of suitable modules produces the unit.
+
+  *The argument*
+
+  *Step 1.* There is a bijective linear map $\varphi:A\to A$ with $\varphi(axf(b))=a\varphi(x)g(b)$ for all $a,x\in A$ and $b\in B$. The map $f$ is injective, because $B$ is simple and $f(1)=1$. So $B$ has finite dimension. The algebra $C=A\otimes B^{\mathrm{op}}$ is simple by [[ring.noncomm.central-tensor]], because the ideals of $B^{\mathrm{op}}$ are those of $B$. It acts on $A$ in two ways: $a\otimes b$ sends $x$ to $axf(b)$, or to $axg(b)$. These are two $C$-modules of the same dimension. By [[ring.noncomm.simple-algebra]] they are isomorphic.
+
+  *Step 2.* The element $w=\varphi(1)$ is a unit, and $g(b)=w^{-1}f(b)w$. With $b=1$ and $x=1$ we get $\varphi(a)=aw$ for all $a$. As $\varphi$ is surjective, $aw=1$ for some $a$. Right multiplication by $w$ is bijective, and $(wa-1)w=w(aw)-w=0$, so $wa=1$. Now $f(b)w=\varphi(f(b))=\varphi(1\cdot f(b))=\varphi(1)g(b)=wg(b)$. Take $u=w^{-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.skolem-noether
+requires:
+- atom: ring.noncomm.central-tensor
+  capability: apply
+  reason: Show that the acting algebra is simple.
+- atom: ring.noncomm.simple-algebra
+  capability: apply
+  reason: Conclude that modules of the same dimension are isomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a bijective linear map $\varphi:A\to A$ with $\varphi(axf(b))=a\varphi(x)g(b)$ for all $a,x\in
+    A$ and $b\in B$.
+  title: Two modules
+- id: s2
+  output: The element $w=\varphi(1)$ is a unit, and $g(b)=w^{-1}f(b)w$.
+  title: The unit
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A$ is central simple of finite dimension.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $B$ is simple.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/SkolemNoether.lean
+  declaration: Arche.Lessons.NoncommutativeRings.SkolemNoether.conjugate
+  scope: The two actions of the tensor product with the opposite algebra give isomorphic modules by equal dimension.
+    Evaluating the intertwiner at one produces the conjugating unit, with the automorphism case in inner.

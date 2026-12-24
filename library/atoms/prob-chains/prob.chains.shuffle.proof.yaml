@@ -1,0 +1,64 @@
+id: prob.chains.shuffle.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: Wait for the lowest card
+gist: The cards that have been put below the original lowest card are in random order, and once this card has been
+  moved too, all cards are.
+body: |-
+  *The idea*
+
+  Do not compute the distribution after $k$ steps. Look for a moment at which the order is exactly uniform. After it, it stays so.
+
+  *The argument*
+
+  Let $L$ be the card that is lowest at the beginning. Let $T$ be the number of the step in which $L$ is taken from the top.
+
+  *Step 1.* At each time before the end of step $T$ the cards below $L$ are in a uniformly random order, given their set and the times at which they were put there. If a card is put below $L$ while $i$ cards are there, each of the $i+1$ places is equally likely. So by induction all orders of the $i+1$ cards are equally likely.
+
+  *Step 2.* For every $B$ the probability $q_k(B)$ that the order after $k$ steps is in $B$ differs from $U(B)$ by at most $P(T>k)$. In step $T$ all other cards are below $L$ in random order, and $L$ is put at a random place. So after step $T$ all $n!$ orders are equally likely, whatever the value of $T$ is. Each further step preserves this. So $q_k(B)=P(T\le k)U(B)+P(T>k)\,q'$ with some $q'$ between $0$ and $1$. The difference to $U(B)$ is $P(T>k)(q'-U(B))$.
+
+  *Step 3.* We have $P(T>k)\le e^{-c}$. If $i$ cards are below $L$, the next card is put below $L$ with the probability $\frac{i+1}n$. So $T$ is a sum of independent waiting times for events of the probabilities $\frac1n,\frac2n,\ldots,\frac{n-1}n$, and one more step. In a collection of $n$ kinds as in [[prob.finite.coupons]] the waiting times for the next new picture have the probabilities $\frac nn,\frac{n-1}n,\ldots,\frac1n$. So $T$ has the same distribution as the time to complete the collection. The probability that a given kind is missing after $k$ draws is $(1-\frac1n)^k\le e^{-k/n}$. So $P(T>k)\le n\,e^{-k/n}\le n\,e^{-\log n-c}=e^{-c}$. $\blacksquare$
+
+  *Remarks*
+
+  For $52$ cards $n\log n$ is about $205$. The usual riffle shuffle mixes much faster.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.chains.shuffle
+requires:
+- atom: prob.finite.coupons
+  capability: apply
+  reason: Recognise the waiting time.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: At each time before the end of step $T$ the cards below $L$ are in a uniformly random order, given their
+    set and the times at which they were put there.
+  title: A random order below
+- id: s2
+  output: For every $B$ the probability $q_k(B)$ that the order after $k$ steps is in $B$ differs from $U(B)$ by
+    at most $P(T>k)$.
+  title: The moment of complete mixing
+  after:
+  - s1
+- id: s3
+  output: We have $P(T>k)\le e^{-c}$.
+  title: The waiting time
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/MarkovChains/Shuffle.lean
+  declaration: Arche.Lessons.MarkovChains.Shuffle.shuffle
+  scope: Counts top-card insertion histories, enumerates all orders of the growing suffix and cancels stopped contributions
+    in the centered event count to obtain the mixture bound. Reverses the geometric waiting stages by commuting
+    their recurrences and proves the missing-kind union bound by induction on draws, without constructing infinite
+    waiting-time variables.

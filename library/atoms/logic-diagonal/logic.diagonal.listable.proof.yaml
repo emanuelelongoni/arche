@@ -1,0 +1,55 @@
+id: logic.diagonal.listable.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Run programs side by side
+gist: To list a set, go through all pairs of a candidate and a number of steps.
+body: |-
+  *The idea*
+
+  One cannot first run a program on the input $0$ and then on $1$, because the first run may never end. Instead run all of them side by side, for longer and longer times.
+
+  *The argument*
+
+  *Step 1.* A listable set is the domain of a computable partial function. The empty set is the domain of a function that is nowhere defined. If $S$ is the set of values of $f$, search on the input $x$ for the least $n$ with $f(n)=x$.
+
+  *Step 2.* If $S$ is the domain of $\varphi_e$, then (b) holds for the set $R$ of all $(x,t)$ such that $\varphi_e(x)$ stops within $t$ steps. This set is decidable by [[logic.diagonal.universal]].
+
+  *Step 3.* If $S$ is described by a decidable $R$ as in (b), then $S$ is listable. Let $S$ contain an element $a$. For the number $n$ of the pair $(x,t)$ let $f(n)=x$ if $(x,t)\in R$, and $f(n)=a$ otherwise. The values of $f$ are the elements of $S$. The three steps prove (a) and (b).
+
+  *Step 4.* Part (c) holds. If $S$ is decidable, use $R=S\times\mathbb N$, and the same for the complement. Conversely let $R$ and $R'$ be decidable sets for $S$ and its complement as in (b). For given $x$ search for the least $t$ with $(x,t)\in R$ or $(x,t)\in R'$. There is one. It tells whether $x\in S$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.listable
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: Run a program for a bounded number of steps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A listable set is the domain of a computable partial function.
+  title: From a list to a domain
+- id: s2
+  output: If $S$ is the domain of $\varphi_e$, then (b) holds for the set $R$ of all $(x,t)$ such that $\varphi_e(x)$
+    stops within $t$ steps.
+  title: From a domain to a relation
+- id: s3
+  output: If $S$ is described by a decidable $R$ as in (b), then $S$ is listable.
+  title: From a relation to a list
+- id: s4
+  output: Part (c) holds.
+  title: Decidable sets
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Undecidable/Listable.lean
+  declaration: Arche.Lessons.Undecidable.Listable.listable
+  scope: Proves all three equivalences by least preimage search, bounded evaluation, enumeration with a fallback
+    element and the first successful time for either projection, including the empty case.

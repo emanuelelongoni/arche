@@ -1,0 +1,112 @@
+id: ring.crt.bezout-formula.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Construct a weight for each modulus
+gist: The Bézout multiple of the other moduli is $1$ at the selected modulus and zero at all the others.
+body: |-
+  *The idea*
+
+  A multiple of $M_k$ contributes nothing at every modulus except possibly $m_k$. Coprimeness makes $M_k$ invertible modulo $m_k$, so a Bézout coefficient can adjust just that last residue to $1$. Each prescribed value can then be added without disturbing the other positions.
+
+  *The argument*
+
+  *Step 1.* There is a simultaneous solution. For $i\ne j$, Bézout gives integers $b,c$ with $bm_i+cm_j=1$, so $(m_i)+(m_j)=\mathbb Z$. By [[ring.chains.multiples]], the full ideal product is $(m)$, since products of multiples of the $m_i$ are multiples of $m$, and $m$ itself occurs. The commutative case of [[ring.crt.family-product]] therefore gives
+  $$\mathbb Z/(m)\ \simeq\ \prod_i\mathbb Z/(m_i).$$
+  The tuple $(a_i+(m_i))_i$ has a preimage. Any representative of that preimage solves all the congruences by [[ring.crt.integer-congruence]].
+
+  *Step 2.* Two solutions differ by a multiple of $m$, and every such translate remains a solution. If $x,y$ solve the system then each $m_i$ divides $x-y$. Pairwise coprimeness lets us combine these divisibilities,
+  $$(\forall i)\ m_i\mid(x-y)\quad\Longrightarrow\quad \prod_i m_i\mid(x-y).$$
+  To see why, put $d=x-y$. Suppose $P$ is the product of some of the moduli and $d=Pq$. We can begin with the empty product $P=1$. For a new index $k$, multiply the identities $b_im_i+c_im_k=1$ for the factors of $P$. The term containing no $m_k$ is $(\prod_i b_i)P$ and all the others are multiples of $m_k$. Thus $uP+vm_k=1$ for integers $u,v$. Writing $d=m_kt$ as well gives
+  $$d=(uP+vm_k)d=Pm_k(ut+vq).$$
+  This adds the new factor and proves the divisibility by induction. Conversely, adding a multiple of $m$ does not change any residue because $m_i\mid m$.
+
+  *Step 3.* Each $M_k$ has an integer multiplier $u_k$ that makes $u_kM_k$ represent $1$ modulo $m_k$. The ring theorem ensures existence but leaves us to find a representative. To construct one, take the product $M_k=m/m_k$ of all the other moduli. For each $i\ne k$ choose a Bézout identity for $m_i,m_k$. Multiplying them gives
+  $$1=\prod_{i\ne k}(b_im_i+c_im_k)=u_kM_k+v_km_k,$$
+  where $u_k=\prod_{i\ne k} b_i$ and $v_k$ collects the remaining terms after factoring out $m_k$. Write $e_k=u_kM_k$. Since $e_k=1-v_km_k$ and $m_i\mid M_k$ for $i\ne k$, we have
+  $$e_k\equiv1\pmod{m_k},\qquad e_k\equiv0\pmod{m_i}\quad(i\ne k).$$
+  These congruences still hold for a modulus equal to $1$, where the two residue classes coincide.
+
+  *Step 4.* The solutions are exactly the class of $\sum_k a_ku_kM_k$ modulo $m$. In coordinate $i$ only the $i$th summand can contribute, since all other weights are multiples of $m_i$. Thus
+  $$\sum_k a_ku_kM_k=\sum_k a_ke_k\equiv a_ie_i\equiv a_i\pmod{m_i}.$$
+  This verifies the proposed representative at every modulus. The uniqueness argument shows that all choices of the Bézout coefficients give the same class modulo $m$. $\blacksquare$
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.family-product
+  capability: apply
+  reason: Lift the tuple of integer classes through the isomorphism with domain the quotient by the product.
+- atom: ring.crt.integer-congruence
+  capability: apply
+  reason: Translate equality in each principal quotient back to an ordinary congruence.
+- atom: ring.chains.multiples
+  capability: apply
+  reason: Identify the product of the principal ideals by checking divisibility of its generators.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: exist
+  title: Solve in the quotient rings
+  output: There is a simultaneous solution.
+- id: unique
+  title: Determine the whole class
+  output: Two solutions differ by a multiple of $m$, and every such translate remains a solution.
+- id: weights
+  title: Isolate a single residue
+  output: Each $M_k$ has an integer multiplier $u_k$ that makes $u_kM_k$ represent $1$ modulo $m_k$.
+- id: assemble
+  title: Weight the chosen residues
+  output: The solutions are exactly the class of $\sum_k a_ku_kM_k$ modulo $m$.
+  after:
+  - unique
+  - weights
+hypotheses:
+- hypothesis: The moduli are integers.
+  used_in:
+  - exist
+  - unique
+  - weights
+  - assemble
+- hypothesis: The prescribed residues are integers.
+  used_in:
+  - exist
+  - unique
+  - assemble
+- hypothesis: All moduli are positive.
+  used_in:
+  - exist
+  - weights
+- hypothesis: The moduli are pairwise coprime.
+  used_in:
+  - exist
+  - unique
+  - weights
+- hypothesis: The list of moduli is finite.
+  used_in:
+  - exist
+  - unique
+  - weights
+  - assemble
+- hypothesis: There is at least one modulus.
+  used_in: []
+  note: An empty system has every integer as a solution, a single class modulo the empty product 1.
+lean:
+  path: lean/Arche/Lessons/Rings/SeveralRemainders.lean
+  declaration: Arche.Rings.SeveralRemainders.solution
+  scope: integerCRT uses Ideal.isCoprime_span_singleton_iff, productCRT and Ideal.prod_span_singleton, then
+    simultaneousDvd adds each modulus by a Bézout identity. partialBezout multiplies the identities by induction
+    for both simultaneousDvd and bezout. Int.mul_ediv_cancel_left computes the omitted product.
+    formula verifies both residues of each weight and applies combine for every choice of coefficients.
+proves: ring.crt.bezout-formula
+techniques:
+- atom: tech.bezout-idempotents
+  span:
+  - weights
+  - assemble
+  citation: Use the Bézout multiple of the omitted product to isolate a coordinate before adding the weighted
+    residues.

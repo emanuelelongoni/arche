@@ -2,14 +2,30 @@ id: grp.order.finite-index-core-factorial-bound
 kind: statement
 cluster: order
 status: draft
-body: If $[G:H]=n<\infty$, the core $\operatorname{core}_G(H)$ is a normal subgroup contained in $H$.
-  Its index is divisible by $n$ and divides $n!$.
+body: |-
+  If $[G:H]=n<\infty$, the core $\operatorname{core}_G(H)$ is a normal subgroup contained in $H$. Its index is divisible by $n$ and divides $n!$.
+
+  Here $H$ is a subgroup of a group $G$, and its core is the intersection of all the conjugates $gHg^{-1}$ with $g \in G$. The index meant is the index of the core in $G$; it is finite, since it divides $n!$, although $G$ itself may be infinite. So a subgroup of finite index always contains a normal subgroup of $G$ of finite index, which is the fourth statement of [[grp.order.finite-index-sublattice]]. The same divisibilities are the first two parts of [[grp.actions.n-factorial]], where the core appears as the kernel of the action of $G$ on the $n$ left cosets of $H$.
 source:
   path: lessons/groups/order/13-mixed-sheet.md
   first: 183
   last: 192
-references: []
+references:
+- grp.actions.n-factorial
+- grp.order.finite-index-sublattice
 relations:
 - relation: specialises
   target: grp.order.finite-index-sublattice
   reason: This states the divisibility bounds for the index of the core.
+- relation: same-idea-as
+  target: grp.actions.n-factorial
+  reason: Its parts on the kernel of the action and on the index of the core say the same of the core, with the homomorphism to S_n that explains the two divisibilities.
+title: The core of a subgroup of index $n$
+gist: Inside a subgroup of finite index $n$ lies a normal subgroup of the whole group whose index is a multiple of $n$ and a divisor of $n!$.
+requires:
+- atom: grp.cosets.core
+  capability: read
+  reason: The normal subgroup found inside $H$ is its core.
+- atom: grp.cosets.index
+  capability: read
+  reason: The statement bounds the index of the core by divisibility, from the index of $H$.

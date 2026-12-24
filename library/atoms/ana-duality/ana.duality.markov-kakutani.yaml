@@ -1,0 +1,21 @@
+id: ana.duality.markov-kakutani
+kind: statement
+cluster: ana-duality
+status: draft
+title: A common fixed point of commuting maps
+gist: Commuting continuous maps of a compact convex set that respect convex combinations have a common fixed point.
+body: (Markov and Kakutani) Let $K$ be a nonempty compact convex subset of a locally convex space, and let $\mathcal
+  T$ be a set of continuous maps $T:K\to K$ with $T(tx+(1-t)y)=tT(x)+(1-t)T(y)$ for $x,y\in K$, $0\le t\le1$, any
+  two of which commute. There is $x\in K$ with $T(x)=x$ for all $T\in\mathcal T$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.duality.separation
+  capability: read
+  reason: Know locally convex spaces.
+relations:
+- relation: generalises
+  target: ana.ergodic.invariant-mean
+  reason: There a single map of a compact metric space is treated.

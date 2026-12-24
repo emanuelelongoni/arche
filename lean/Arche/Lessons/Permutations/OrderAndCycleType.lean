@@ -582,7 +582,7 @@ theorem orderCycleTypePowerWordProduct [Fintype X] (c : Perm X)
         exact moves
       · exact rest y h
     · have mem : w ∈ cs := (every w).mpr ⟨x, rfl⟩
-      exact (eq_on_support_mem_disjoint mem split z (mem_support.mpr moves)).symm.trans own
+      exact (eq_on_supportFinset_mem_disjoint mem split z (mem_supportFinset_iff.mpr moves)).symm.trans own
   · rw [orderCycleTypeZPowerOutside c a z inside outside m]
     apply listProdFixesPointForPowerWords
     intro v hv
@@ -698,10 +698,10 @@ theorem orderCycleTypePowerOrbitCountBySymmetry
   classical
   let Q := Quotient (orderCycleTypePowerOrbitSetoid c a m)
   let orbit : ZMod k → Q := Quotient.mk''
-  let : Finite Q := Finite.of_surjective orbit (fun q => Quotient.inductionOn' q (fun i => ⟨i,rfl⟩))
+  let : Finite Q := Finite.of_surjective orbit (fun q => Quotient.inductionOn q (fun i => ⟨i,rfl⟩))
   let : Fintype Q := Fintype.ofFinite Q
   have orbitSize (q : Q) : Nat.card {i // orbit i = q} = orderCycleTypeBlockLength k m := by
-    induction q using Quotient.inductionOn' with
+    induction q using Quotient.inductionOn with
     | _ i =>
       let toOrbit (u : {j // orbit j = orbit i}) : {z // (c ^ m).SameCycle (a i) z} :=
         ⟨a u.val, Quotient.exact u.property.symm⟩
@@ -792,17 +792,17 @@ theorem orderCycleTypeEntriesOutside (l : List X) (nodup : l.Nodup) (pos : 0 < l
 variable [Fintype X]
 
 theorem orderCycleTypeIsCycleHasWord (c : Perm X) (cyclic : c.IsCycle) :
-    ∃ l : List X, l.Nodup ∧ l.length = c.support.card ∧ l.formPerm = c ∧
-      ∀ x, x ∈ l ↔ x ∈ c.support := by
+    ∃ l : List X, l.Nodup ∧ l.length = c.supportFinset.card ∧ l.formPerm = c ∧
+      ∀ x, x ∈ l ↔ x ∈ c.supportFinset := by
   obtain ⟨x, moved, _⟩ := cyclic
   have old : c.IsCycle := ⟨x, moved, ‹_›⟩
   have orbit : c.cycleOf x = c := old.cycleOf_eq moved
-  refine ⟨c.toList x, nodup_toList c x, (length_toList c x).trans (congrArg (fun p : Perm X => p.support.card) orbit),
+  refine ⟨c.toList x, nodup_toList c x, (length_toList c x).trans (congrArg (fun p : Perm X => p.supportFinset.card) orbit),
     (formPerm_toList c x).trans orbit, ?_⟩
   intro y
   rw [mem_toList_iff]
-  exact ⟨fun ⟨same, _⟩ => same.mem_support_iff.mp (mem_support.mpr moved),
-    fun hy => ⟨old.sameCycle moved (mem_support.mp hy), mem_support.mpr moved⟩⟩
+  exact ⟨fun ⟨same, _⟩ => same.mem_supportFinset_iff.mp (mem_supportFinset_iff.mpr moved),
+    fun hy => ⟨old.sameCycle moved (mem_supportFinset_iff.mp hy), mem_supportFinset_iff.mpr moved⟩⟩
 
 end Lists
 
@@ -836,7 +836,7 @@ theorem orderCycleTypePowerOfCycleWord (l : List X) (nodup : l.Nodup)
       (orderCycleTypeEntriesOutside l nodup pos)
   change (l.formPerm ^ m).cycleType = if 1 < L then Multiset.replicate d L else 0
   split_ifs with hl
-  · have ccs : ∀ c ∈ cs, c.IsCycle ∧ c.support.card = L := by
+  · have ccs : ∀ c ∈ cs, c.IsCycle ∧ c.supportFinset.card = L := by
       intro c hc
       obtain ⟨x, rfl⟩ := (List.mem_ofFn' _ _).mp hc
       let w := orderCycleTypePowerWord a m x
@@ -848,10 +848,10 @@ theorem orderCycleTypePowerOfCycleWord (l : List X) (nodup : l.Nodup)
         change 1 = L at hw
         omega
       refine ⟨List.isCycle_formPerm wn (hw ▸ hl), ?_⟩
-      change w.formPerm.support.card = L
-      rw [List.support_formPerm_of_nodup _ wn neq, List.card_toFinset, List.dedup_eq_self.mpr wn, hw]
+      change w.formPerm.supportFinset.card = L
+      rw [List.supportFinset_formPerm_of_nodup _ wn neq, List.card_toFinset, List.dedup_eq_self.mpr wn, hw]
     rw [Perm.cycleType_eq cs he (fun c hc => (ccs c hc).1) (orderCycleTypePowerWordFactorsDisjoint a m)]
-    change ((cs.map (fun x => x.support.card) : List ℕ) : Multiset ℕ) =
+    change ((cs.map (fun x => x.supportFinset.card) : List ℕ) : Multiset ℕ) =
       Multiset.replicate d L
     congr 1
     apply List.ext_getElem
@@ -868,9 +868,9 @@ theorem orderCycleTypePowerOfCycleWord (l : List X) (nodup : l.Nodup)
     rw [← he, List.prod_eq_one one, Perm.cycleType_one]
 
 theorem orderCycleTypePowerOfSingleCycle (c : Perm X) (hc : c.IsCycle) (m : ℤ) :
-    (c ^ m).cycleType = orderCycleTypeExpandMoved m c.support.card := by
+    (c ^ m).cycleType = orderCycleTypeExpandMoved m c.supportFinset.card := by
   obtain ⟨l, nodup, length, he, _⟩ := orderCycleTypeIsCycleHasWord c hc
-  have pos : 0 < l.length := length ▸ lt_of_lt_of_le Nat.zero_lt_two hc.two_le_card_support
+  have pos : 0 < l.length := length ▸ lt_of_lt_of_le Nat.zero_lt_two hc.two_le_card_supportFinset
   rw [← length, ← he]
   exact orderCycleTypePowerOfCycleWord l nodup pos m
 
@@ -1151,9 +1151,9 @@ section FiniteSquareConstruction
 
 variable {X : Type*} [Fintype X] [DecidableEq X]
 
-theorem orderCycleTypeOddCycleRoot (c : Perm X) (cyclic : c.IsCycle) (odd : Odd c.support.card) :
+theorem orderCycleTypeOddCycleRoot (c : Perm X) (cyclic : c.IsCycle) (odd : Odd c.supportFinset.card) :
     ∃ r : Perm X, r ^ 2 = c ∧ ∀ x, c x = x → r x = x := by
-  let L := c.support.card
+  let L := c.supportFinset.card
   let u := (L + 1) / 2
   have two : u * 2 = L + 1 := by
     obtain ⟨j, hj⟩ := odd
@@ -1162,16 +1162,16 @@ theorem orderCycleTypeOddCycleRoot (c : Perm X) (cyclic : c.IsCycle) (odd : Odd 
     omega
   refine ⟨c ^ u, ?_, fun x hx => Perm.pow_apply_eq_self_of_apply_eq_self hx u⟩
   rw [← pow_mul, two]
-  change c ^ (c.support.card + 1) = c
+  change c ^ (c.supportFinset.card + 1) = c
   rw [← cyclic.orderOf, pow_succ, pow_orderOf_eq_one, one_mul]
 
 theorem orderCycleTypePairCycleRoot (c e : Perm X) (hc : c.IsCycle) (he : e.IsCycle)
-    (dj : c.Disjoint e) (same : c.support.card = e.support.card) :
+    (dj : c.Disjoint e) (same : c.supportFinset.card = e.supportFinset.card) :
     ∃ r : Perm X, r ^ 2 = c * e ∧ ∀ x, c x = x → e x = x → r x = x := by
   obtain ⟨l, hl, lc, rfl, meml⟩ := orderCycleTypeIsCycleHasWord c hc
   obtain ⟨t, ht, te, rfl, memt⟩ := orderCycleTypeIsCycleHasWord e he
-  have hlpos : 0 < l.length := lc.symm ▸ (lt_of_lt_of_le Nat.zero_lt_two hc.two_le_card_support)
-  have htpos : 0 < t.length := te.symm ▸ (lt_of_lt_of_le Nat.zero_lt_two he.two_le_card_support)
+  have hlpos : 0 < l.length := lc.symm ▸ (lt_of_lt_of_le Nat.zero_lt_two hc.two_le_card_supportFinset)
+  have htpos : 0 < t.length := te.symm ▸ (lt_of_lt_of_le Nat.zero_lt_two he.two_le_card_supportFinset)
   have length : l.length = t.length := lc.trans (same.trans te.symm)
   let a := orderCycleTypeEntries l hl hlpos
   let f := ZMod.ringEquivCongr length
@@ -1190,8 +1190,8 @@ theorem orderCycleTypePairCycleRoot (c e : Perm X) (hc : c.IsCycle) (he : e.IsCy
     apply Set.disjoint_left.mpr
     intro x h hx
     rcases dj x with fix | fix
-    · exact (mem_support.mp ((meml x).mp h)) fix
-    · exact (mem_support.mp ((memt x).mp hx)) fix
+    · exact (mem_supportFinset_iff.mp ((meml x).mp h)) fix
+    · exact (mem_supportFinset_iff.mp ((memt x).mp hx)) fix
   refine ⟨orderCycleTypeInterleavedCycle a b du, ?_, ?_⟩
   · apply orderCycleTypeInterleavedSquare a b du l.formPerm t.formPerm
     · exact orderCycleTypeEntriesStep l hl hlpos
@@ -1207,21 +1207,21 @@ theorem orderCycleTypePairCycleRoot (c e : Perm X) (hc : c.IsCycle) (he : e.IsCy
     apply orderCycleTypeInterleavedOutside
     rw [image, orderCycleTypeEntriesRange, orderCycleTypeEntriesRange]
     rintro (ha | hb)
-    · exact (mem_support.mp ((meml x).mp ha)) fixA
-    · exact (mem_support.mp ((memt x).mp hb)) fixB
+    · exact (mem_supportFinset_iff.mp ((meml x).mp ha)) fixA
+    · exact (mem_supportFinset_iff.mp ((memt x).mp hb)) fixB
 
 private theorem squareFromDisjointCycleList (cs : List (Perm X))
     (cycles : ∀ c ∈ cs, c.IsCycle) (dj : cs.Pairwise Perm.Disjoint)
-    (counts : ∀ ℓ : ℕ, Even ℓ → Even ((cs.map (fun c => c.support.card)).count ℓ)) :
+    (counts : ∀ ℓ : ℕ, Even ℓ → Even ((cs.map (fun c => c.supportFinset.card)).count ℓ)) :
     ∃ r : Perm X, r ^ 2 = cs.prod ∧ ∀ x, (∀ c ∈ cs, c x = x) → r x = x := by
   cases cs with
   | nil => exact ⟨1, by simp, fun _ _ => rfl⟩
   | cons c tail =>
     have cc := cycles c List.mem_cons_self
-    by_cases even : Even c.support.card
-    · have hcount := counts c.support.card even
+    by_cases even : Even c.supportFinset.card
+    · have hcount := counts c.supportFinset.card even
       simp only [List.map_cons, List.count_cons_self] at hcount
-      have positive : 0 < (tail.map (fun c => c.support.card)).count c.support.card := by
+      have positive : 0 < (tail.map (fun c => c.supportFinset.card)).count c.supportFinset.card := by
         rw [Nat.even_iff] at hcount
         omega
       obtain ⟨e, he, same⟩ := List.mem_map.mp (List.count_pos_iff.mp positive)
@@ -1237,9 +1237,9 @@ private theorem squareFromDisjointCycleList (cs : List (Perm X))
       have kept (u : Perm X) (hu : u ∈ rest) : u ∈ c :: tail :=
         p.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hu))
       have countRest (ℓ : ℕ) (evenℓ : Even ℓ) :
-          Even ((rest.map (fun c => c.support.card)).count ℓ) := by
+          Even ((rest.map (fun c => c.supportFinset.card)).count ℓ) := by
         have h := counts ℓ evenℓ
-        rw [(p.map (fun c => c.support.card)).count_eq ℓ] at h
+        rw [(p.map (fun c => c.supportFinset.card)).count_eq ℓ] at h
         simp only [List.map_cons, List.count_cons, same] at h
         rw [Nat.even_iff] at h ⊢
         split_ifs at h <;> omega
@@ -1266,8 +1266,8 @@ private theorem squareFromDisjointCycleList (cs : List (Perm X))
     · obtain ⟨r, rsq, rfix⟩ := orderCycleTypeOddCycleRoot c cc (Nat.not_even_iff_odd.mp even)
       obtain ⟨h, djTail⟩ := List.pairwise_cons.mp dj
       have tailCounts (ℓ : ℕ) (evenℓ : Even ℓ) :
-          Even ((tail.map (fun c => c.support.card)).count ℓ) := by
-        have neq : c.support.card ≠ ℓ := fun he => even (he ▸ evenℓ)
+          Even ((tail.map (fun c => c.supportFinset.card)).count ℓ) := by
+        have neq : c.supportFinset.card ≠ ℓ := fun he => even (he ▸ evenℓ)
         simpa [List.count_cons, neq] using counts ℓ evenℓ
       obtain ⟨rt, rtsq, rtfix⟩ := squareFromDisjointCycleList tail
         (fun u hu => cycles u (List.mem_cons_of_mem _ hu)) djTail tailCounts
@@ -1292,7 +1292,7 @@ theorem orderCycleTypeSquareSufficiency (σ : Perm X)
     (even : ∀ ℓ : ℕ, Even ℓ → Even (σ.cycleType.count ℓ)) :
     ∃ r : Perm X, r ^ 2 = σ := by
   obtain ⟨cs, _, hp, hc, hd⟩ := cyclesDecompositionFromOrbitFactors σ
-  have count : ∀ ℓ : ℕ, Even ℓ → Even ((cs.map (fun c => c.support.card)).count ℓ) := by
+  have count : ∀ ℓ : ℕ, Even ℓ → Even ((cs.map (fun c => c.supportFinset.card)).count ℓ) := by
     intro ℓ h
     have e := even ℓ h
     rw [Perm.cycleType_eq cs hp hc hd] at e
@@ -1347,7 +1347,7 @@ theorem orderNamedTauSuccessivePowers :
   exact ⟨h2, h3, by rw [pow_succ, h3, fourth]⟩
 
 private theorem orderNamedPointPeriod {n k : ℕ} (p : Perm (Fin n)) (x : Fin n)
-    (moves : p x ≠ x) (card : (p.cycleOf x).support.card = k) (m : ℕ) :
+    (moves : p x ≠ x) (card : (p.cycleOf x).supportFinset.card = k) (m : ℕ) :
     (p ^ m) x = x ↔ k ∣ m := by
   have cyc : (p.cycleOf x).IsCycle := Perm.isCycle_cycleOf p moves
   rw [← card, ← cyc.orderOf, orderOf_dvd_iff_pow_eq_one,
@@ -1371,12 +1371,12 @@ private theorem orderNamedPointPeriod {n k : ℕ} (p : Perm (Fin n)) (x : Fin n)
 theorem orderNamedSigmaPointReturns (m : ℕ) (x : Fin 5) :
     (orderNamedSigma ^ m) x = x ↔ (if x.val < 3 then 3 else 2) ∣ m :=
   orderNamedPointPeriod orderNamedSigma x ((by decide : ∀ i, orderNamedSigma i ≠ i) x)
-    ((by decide : ∀ i : Fin 5, (orderNamedSigma.cycleOf i).support.card = if i.val < 3 then 3 else 2) x) m
+    ((by decide : ∀ i : Fin 5, (orderNamedSigma.cycleOf i).supportFinset.card = if i.val < 3 then 3 else 2) x) m
 
 theorem orderNamedTauPointReturns (m : ℕ) (x : Fin 6) :
     (orderNamedTau ^ m) x = x ↔ (if x.val < 4 then 4 else 2) ∣ m :=
   orderNamedPointPeriod orderNamedTau x ((by decide : ∀ i, orderNamedTau i ≠ i) x)
-    ((by decide : ∀ i : Fin 6, (orderNamedTau.cycleOf i).support.card = if i.val < 4 then 4 else 2) x) m
+    ((by decide : ∀ i : Fin 6, (orderNamedTau.cycleOf i).supportFinset.card = if i.val < 4 then 4 else 2) x) m
 
 theorem orderNamedOpeningOrdersByPointPeriods : orderOf orderNamedSigma = 6 ∧ orderOf orderNamedTau = 4 := by
   constructor
@@ -1401,7 +1401,7 @@ theorem orderNamedSixCyclePowerShapes :
     (∀ m : Fin 6, Nat.gcd 6 (m.val + 1) = (![1,2,3,2,1,6] : Fin 6 → ℕ) m) ∧
     (∀ m : Fin 6, (orderNamedSixCycle ^ (m.val + 1)).cycleType =
       (![({6} : Multiset ℕ),{3,3},{2,2,2},{3,3},{6},0] : Fin 6 → Multiset ℕ) m) ∧
-    (orderNamedSixCycle ^ 6).support = ∅ ∧ orderNamedSixCycle ^ 5 = orderNamedSixCycle⁻¹ := by decide
+    (orderNamedSixCycle ^ 6).supportFinset = ∅ ∧ orderNamedSixCycle ^ 5 = orderNamedSixCycle⁻¹ := by decide
 
 end NamedPowers
 
@@ -1507,8 +1507,8 @@ private def orderNamedTypes5 : Finset (Multiset ℕ) := {0,{2},{2,2},{3},{2,3},{
 /-- The nontrivial lengths plus one for every unused point give the full partition. -/
 theorem orderNamedTypeAndFixedPoints {n : ℕ} (p : Perm (Fin n)) (t : Multiset ℕ)
     (shape : p.cycleType = t) :
-    p.support.card = t.sum ∧ p.partition.parts = t + Multiset.replicate (n - t.sum) 1 := by
-  have h : p.support.card = t.sum := p.sum_cycleType.symm.trans (congrArg Multiset.sum shape)
+    p.supportFinset.card = t.sum ∧ p.partition.parts = t + Multiset.replicate (n - t.sum) 1 := by
+  have h : p.supportFinset.card = t.sum := p.sum_cycleType.symm.trans (congrArg Multiset.sum shape)
   exact ⟨h, by rw [Perm.parts_partition, Fintype.card_fin, shape, h]⟩
 
 private theorem orderNamedPartitionsGiveTypes4 :
@@ -1909,7 +1909,7 @@ theorem orderNamedTypeIdentity {n : ℕ} :
   simp [Perm.parts_partition]
 
 theorem orderNamedTypeSingleCycle {n : ℕ} (p : Perm (Fin n)) (cycle : p.IsCycle) :
-    p.partition.parts = {p.support.card} + Multiset.replicate (n - p.support.card) 1 := by
+    p.partition.parts = {p.supportFinset.card} + Multiset.replicate (n - p.supportFinset.card) 1 := by
   rw [Perm.parts_partition, Fintype.card_fin, cycle.cycleType]
 
 theorem orderNamedTypeMultiplicityWeightedSum {n : ℕ} (p : Perm (Fin n)) :
@@ -2342,17 +2342,17 @@ private def octLabelsInBracket {n : ℕ} {m : Fin n → ℕ} {X : Type*}
 private theorem octBraceSupport {n : ℕ} {m : Fin n → ℕ} {X : Type*} [Fintype X]
     [DecidableEq X] (F : orderCycleTemplateSlots m ≃ X)
     (i : Fin n) (j : Fin (m i)) (hi : 0 < i.val) :
-    ((orderCycleTemplateRead F).cycleOf (F (octSlot i j 0))).support =
+    ((orderCycleTemplateRead F).cycleOf (F (octSlot i j 0))).supportFinset =
       Finset.univ.map (octLabelsInBracket F i j) := by
   have move := mt ((octReadFixedIff F i j 0).mp) (Nat.ne_of_gt hi)
   ext y
-  rw [mem_support_cycleOf_iff' move,octSameBracket,Finset.mem_map]
+  rw [mem_supportFinset_cycleOf_iff' move,octSameBracket,Finset.mem_map]
   exact ⟨fun ⟨x,h⟩ => ⟨x,Finset.mem_univ _,h⟩,fun ⟨x,_,h⟩ => ⟨x,h⟩⟩
 
 private theorem octBraceSupportCard {n : ℕ} {m : Fin n → ℕ} {X : Type*} [Fintype X]
     [DecidableEq X] (F : orderCycleTemplateSlots m ≃ X)
     (i : Fin n) (j : Fin (m i)) (hi : 0 < i.val) :
-    ((orderCycleTemplateRead F).cycleOf (F (octSlot i j 0))).support.card=i.val+1 := by
+    ((orderCycleTemplateRead F).cycleOf (F (octSlot i j 0))).supportFinset.card=i.val+1 := by
   rw [octBraceSupport F i j hi,Finset.card_map,Finset.card_univ,ZMod.card]
 
 private abbrev octBrackets {n : ℕ} (m : Fin n → ℕ) := Σ i : Fin n, Fin (m i)
@@ -2364,10 +2364,10 @@ private noncomputable def octBraceCycleEmbedding {n : ℕ} {m : Fin n → ℕ} {
     rintro ⟨⟨i,j⟩,hi⟩ ⟨⟨i',j'⟩,hi'⟩ e
     have move := mt (octReadFixedIff F i' j' 0).mp (Nat.ne_of_gt hi')
     have belongs : F (octSlot i' j' 0) ∈
-        ((orderCycleTemplateRead F).cycleOf (F (octSlot i j 0))).support := by
+        ((orderCycleTemplateRead F).cycleOf (F (octSlot i j 0))).supportFinset := by
       rw [show (orderCycleTemplateRead F).cycleOf (F (octSlot i j 0)) =
           (orderCycleTemplateRead F).cycleOf (F (octSlot i' j' 0)) from e,
-        mem_support_cycleOf_iff' move]
+        mem_supportFinset_cycleOf_iff' move]
     rw [octBraceSupport F i j hi, Finset.mem_map] at belongs
     obtain ⟨x,_,ex⟩ := belongs
     have h := F.injective (show F (octSlot i j x)=F (octSlot i' j' 0) from ex)
@@ -2387,17 +2387,17 @@ private theorem octAllBraceCycles {n : ℕ} {m : Fin n → ℕ} {X : Type*} [Fin
   rw [Finset.mem_map]
   constructor
   · intro hc
-    obtain ⟨y,hy⟩ := (mem_cycleFactorsFinset_iff.mp hc).1.nonempty_support
+    obtain ⟨y,hy⟩ := (mem_cycleFactorsFinset_iff.mp hc).1.nonempty_supportFinset
     have cy := cycle_is_cycleOf hy hc
     obtain ⟨⟨i,j,x⟩,rfl⟩ := F.surjective y
     have move : orderCycleTemplateRead F (F (octSlot i j x))≠F (octSlot i j x) :=
-      mem_support.mp (mem_cycleFactorsFinset_support_le hc hy)
+      mem_supportFinset_iff.mp (mem_cycleFactorsFinset_supportFinset_le hc hy)
     have pos := Nat.pos_of_ne_zero (fun e => move ((octReadFixedIff F i j x).mpr e))
     have same := (octSameBracket F i j (F (octSlot i j x))).mpr ⟨x,rfl⟩
     exact ⟨⟨⟨i,j⟩,pos⟩,Finset.mem_univ _,same.cycleOf_eq.trans cy.symm⟩
   · rintro ⟨⟨⟨i,j⟩,pos⟩,_,rfl⟩
     exact cycleOf_mem_cycleFactorsFinset_iff.mpr
-      (mem_support.mpr (mt (octReadFixedIff F i j 0).mp (Nat.ne_of_gt pos)))
+      (mem_supportFinset_iff.mpr (mt (octReadFixedIff F i j 0).mp (Nat.ne_of_gt pos)))
 
 private abbrev octBracketsOfLength {n : ℕ} (m : Fin n → ℕ) (i : Fin n) :=
     {b : {a : octBrackets m // 0<a.1.val} // b.val.1.val+1=i.val+1}
@@ -2427,11 +2427,11 @@ theorem orderCycleTemplateMultiplicity {n : ℕ} {m : Fin n → ℕ} {X : Type*}
   rw [octAllBraceCycles F]
   simp only [Finset.map_val, Multiset.map_map]
   have equal : (fun x : {b : octBrackets m // 0<b.1.val} =>
-      ((octBraceCycleEmbedding F) x).support.card) =
+      ((octBraceCycleEmbedding F) x).supportFinset.card) =
       fun x => x.val.1.val+1 := by
     funext x
     exact octBraceSupportCard F x.val.1 x.val.2 x.property
-  change ((Finset.univ.val).map (fun x => ((octBraceCycleEmbedding F) x).support.card)).count
+  change ((Finset.univ.val).map (fun x => ((octBraceCycleEmbedding F) x).supportFinset.card)).count
     (i.val+1)=_
   rw [equal, Multiset.count_map, ← Finset.filter_val, ← Finset.card_def]
   trans Fintype.card (octBracketsOfLength m i)
@@ -2510,7 +2510,7 @@ theorem orderCycleTemplateExactReadType {n : ℕ} {m : Fin n → ℕ} {X : Type*
   · have absence : k∉(orderCycleTemplateRead F).cycleType := by
       intro hk
       apply h
-      exact ⟨two_le_of_mem_cycleType hk, (le_card_support_of_mem_cycleType hk).trans
+      exact ⟨two_le_of_mem_cycleType hk, (le_card_supportFinset_of_mem_cycleType hk).trans
         ((Finset.card_le_univ _).trans_eq card)⟩
     rw [Multiset.count_eq_zero_of_notMem absence]
     symm
@@ -3146,7 +3146,7 @@ private theorem octWordCycleType {X : Type*} [Fintype X] [DecidableEq X]
     (l : List X) (nodup : l.Nodup) (len : 2≤l.length) :
     l.formPerm.cycleType = {l.length} := by
   rw [(List.isCycle_formPerm nodup len).cycleType]
-  rw [List.support_formPerm_of_nodup l nodup]
+  rw [List.supportFinset_formPerm_of_nodup l nodup]
   · simp [List.toFinset_card_of_nodup nodup]
   · intro x ex
     rw [ex] at len
@@ -3491,7 +3491,7 @@ theorem orderCycleExercise05OrderTenType (p : Perm (Fin 7)) (ord : orderOf p=10)
     p.cycleType=({2,5} : Multiset ℕ) := by
   have allowed (k : ℕ) (hk : k∈p.cycleType) : k=2 ∨ k=5 := by
     have d : k∣10 := (lcm_cycleType p).trans ord ▸ Multiset.dvd_lcm hk
-    have hi : k≤7 := (le_card_support_of_mem_cycleType hk).trans
+    have hi : k≤7 := (le_card_supportFinset_of_mem_cycleType hk).trans
       ((Finset.card_le_univ _).trans_eq (Fintype.card_fin 7))
     have lo := two_le_of_mem_cycleType hk
     interval_cases k <;> first | decide | contradiction
@@ -3545,7 +3545,7 @@ theorem orderCycleExercise05SeventhPowerKeepsType (p : Perm (Fin 6)) :
   trans p.cycleType.bind (fun k => {k})
   · apply Multiset.bind_congr
     intro k hk
-    have le : k≤6 := (le_card_support_of_mem_cycleType hk).trans ((Finset.card_le_univ _).trans_eq (Fintype.card_fin 6))
+    have le : k≤6 := (le_card_supportFinset_of_mem_cycleType hk).trans ((Finset.card_le_univ _).trans_eq (Fintype.card_fin 6))
     exact octExpandForCoprime 7 k (two_le_of_mem_cycleType hk)
       (Nat.coprime_of_lt_prime (n := k) (p := 7)
         (zero_lt_two.trans_le (two_le_of_mem_cycleType hk)).ne' (by omega) (by decide)).symm
@@ -3978,16 +3978,16 @@ theorem orderCycleExercise08PrimeShape (n p : ℕ) (prime : p.Prime) (σ : Perm 
 
 theorem orderCycleExercise08UsesExactly (n p r : ℕ) (σ : Perm (Fin n))
     (shape : σ.cycleType = Multiset.replicate r p) :
-    σ.support.card = r*p := by
+    σ.supportFinset.card = r*p := by
   rw [← σ.sum_cycleType,shape,Multiset.sum_replicate,nsmul_eq_mul]
   rfl
 
 theorem orderCycleExercise08FixedFree (n p : ℕ) (prime : p.Prime) (σ : Perm (Fin n))
     (order : orderOf σ=p) (fixesNone : ∀ i, σ i≠i) : p ∣ n := by
   obtain ⟨r,-,shape⟩ := (orderCycleExercise08PrimeShape n p prime σ).mp order
-  have covers : σ.support = Finset.univ := by
+  have covers : σ.supportFinset = Finset.univ := by
     ext x
-    exact ⟨fun _ => Finset.mem_univ _,fun _ => mem_support.mpr (fixesNone x)⟩
+    exact ⟨fun _ => Finset.mem_univ _,fun _ => mem_supportFinset_iff.mpr (fixesNone x)⟩
   have card := orderCycleExercise08UsesExactly n p r σ shape
   rw [covers,Finset.card_univ,Fintype.card_fin,mul_comm] at card
   exact ⟨r,card⟩
@@ -4065,8 +4065,8 @@ variable {X : Type*} [Fintype X] [DecidableEq X] (σ : Perm X) (cycle : σ.IsCyc
 
 include cycle in
 theorem orderCycleExercise09IffCoprime (m : ℤ) :
-    (σ^m).IsCycle ∧ (σ^m).support.card=σ.support.card ↔
-      σ.support.card.gcd m.natAbs=1 := by
+    (σ^m).IsCycle ∧ (σ^m).supportFinset.card=σ.supportFinset.card ↔
+      σ.supportFinset.card.gcd m.natAbs=1 := by
   have hc : (σ^m).IsCycle ↔ m.natAbs.Coprime (orderOf σ) := by
     cases m with
     | ofNat n =>
@@ -4081,19 +4081,19 @@ theorem orderCycleExercise09IffCoprime (m : ℤ) :
   · intro h
     exact h.1.symm
   · intro h
-    have cp : m.natAbs.Coprime σ.support.card := Nat.Coprime.symm h
+    have cp : m.natAbs.Coprime σ.supportFinset.card := Nat.Coprime.symm h
     refine ⟨cp,?_⟩
     rw [← ((hc.mpr (cycle.orderOf.symm ▸ cp)).orderOf),orderOf_zpow,cycle.orderOf,h,Nat.div_one]
 
 include cycle in
 theorem orderCycleExercise09Totient :
-    (Finset.image (fun i : Fin σ.support.card => σ^i.val)
-      (Finset.univ.filter fun i => σ.support.card.Coprime i.val)).card =
-      σ.support.card.totient := by
+    (Finset.image (fun i : Fin σ.supportFinset.card => σ^i.val)
+      (Finset.univ.filter fun i => σ.supportFinset.card.Coprime i.val)).card =
+      σ.supportFinset.card.totient := by
   rw [Finset.card_image_of_injective]
   · classical
-    let e : (Finset.univ.filter fun i : Fin σ.support.card => σ.support.card.Coprime i.val) ≃
-        {i : ℕ // i<σ.support.card ∧ σ.support.card.Coprime i} :=
+    let e : (Finset.univ.filter fun i : Fin σ.supportFinset.card => σ.supportFinset.card.Coprime i.val) ≃
+        {i : ℕ // i<σ.supportFinset.card ∧ σ.supportFinset.card.Coprime i} :=
       { toFun := fun i => ⟨i.val.val, i.val.isLt, (Finset.mem_filter.mp i.property).2⟩
         invFun := fun i => ⟨⟨i.val,i.property.1⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _,i.property.2⟩⟩
         left_inv := fun _ => rfl
@@ -4108,9 +4108,9 @@ theorem orderCycleExercise09Totient :
 
 include cycle in
 theorem orderCycleExercise09ReconstructByBezout (m : ℤ)
-    (powerCycle : (σ^m).IsCycle) (sameLength : (σ^m).support.card=σ.support.card) :
+    (powerCycle : (σ^m).IsCycle) (sameLength : (σ^m).supportFinset.card=σ.supportFinset.card) :
     ∃ u : ℤ, (σ^m)^u=σ := by
-  let k := σ.support.card
+  let k := σ.supportFinset.card
   have cop : k.gcd m.natAbs=1 :=
     (orderCycleExercise09IffCoprime σ cycle m).mp ⟨powerCycle,sameLength⟩
   let u := Int.gcdA m (k : ℤ)
@@ -4122,7 +4122,7 @@ theorem orderCycleExercise09ReconstructByBezout (m : ℤ)
   change (1:ℤ)=m*u+(k:ℤ)*v at bez
   have exponent : m*u = 1 - (k:ℤ)*v := by omega
   have hOrder : σ^(k:ℤ)=1 := by
-    change σ^(σ.support.card : ℤ)=1
+    change σ^(σ.supportFinset.card : ℤ)=1
     rw [zpow_natCast,← cycle.orderOf,pow_orderOf_eq_one]
   refine ⟨u,?_⟩
   rw [← zpow_mul,exponent,zpow_sub,zpow_one,zpow_mul,hOrder,one_zpow,inv_one,mul_one]
@@ -4140,16 +4140,16 @@ section OrderCycleExercise11
 
 /-- A full cycle is encoded by its spelling starting at the marked first point. -/
 noncomputable def orderCycleExercise11FullCyclesAsPointed (n : ℕ) (large : 2 ≤ n+1) :
-    {p : Perm (Fin (n+1)) // p.IsCycle ∧ p.support.card=n+1} ≃
+    {p : Perm (Fin (n+1)) // p.IsCycle ∧ p.supportFinset.card=n+1} ≃
       CyclesExercise20Pointed n n := by
   apply Equiv.subtypeEquivProp
   funext p
   apply propext
   constructor
   · rintro ⟨cyclic,size⟩
-    have supp : p.support=Finset.univ :=
+    have supp : p.supportFinset=Finset.univ :=
       Finset.eq_univ_of_card _ (by simpa using size)
-    have hm (x : Fin (n+1)) : p x≠x := mem_support.mp (supp.symm ▸ Finset.mem_univ _)
+    have hm (x : Fin (n+1)) : p x≠x := mem_supportFinset_iff.mp (supp.symm ▸ Finset.mem_univ _)
     have u : {x : Fin (n+1) | p.SameCycle 0 x}=Set.univ :=
       Set.eq_univ_of_forall (fun x => cyclic.exists_zpow_eq (hm 0) (hm x))
     exact ((Set.eq_univ_iff_ncard _).mp u).trans (Nat.card_fin _)
@@ -4166,15 +4166,15 @@ noncomputable def orderCycleExercise11FullCyclesAsPointed (n : ℕ) (large : 2 �
       show x ∈ {y : Fin (n+1) | p.SameCycle 0 y} from u.symm ▸ Set.mem_univ x
     have cycle : p.IsCycle := ⟨0,nonfixed,fun x _ => full x⟩
     refine ⟨cycle,?_⟩
-    have support : p.support=Finset.univ := by
+    have support : p.supportFinset=Finset.univ := by
       apply Finset.eq_univ_of_forall
       intro x
-      exact (mem_support_cycleOf_iff' nonfixed).mpr (full x) |>
+      exact (mem_supportFinset_cycleOf_iff' nonfixed).mpr (full x) |>
         (fun hx => (cycle.cycleOf_eq nonfixed) ▸ hx)
     simp [support]
 
 theorem orderCycleExercise11CountAtNamedStart (n : ℕ) (large : 2 ≤ n+1) :
-    Nat.card {p : Perm (Fin (n+1)) // p.IsCycle ∧ p.support.card=n+1}=n.factorial :=
+    Nat.card {p : Perm (Fin (n+1)) // p.IsCycle ∧ p.supportFinset.card=n+1}=n.factorial :=
   (Nat.card_congr (orderCycleExercise11FullCyclesAsPointed n large)).trans
     (cyclesExercise20UniformCount n n le_rfl)
 
@@ -4595,7 +4595,7 @@ theorem orderCycleTypeExercise15Exponent (n : ℕ) :
     have low := Perm.one_lt_of_mem_cycleType hk
     have high := (Multiset.le_sum_of_mem hk).trans_eq p.sum_cycleType
     have card := Fintype.card_fin n
-    have sup := p.support.card_le_univ
+    have sup := p.supportFinset.card_le_univ
     have mem : k ∈ cycleTypeOrdersThrough n := by
       simp only [cycleTypeOrdersThrough, Finset.mem_erase, Finset.mem_range]
       omega
@@ -4804,7 +4804,7 @@ private def shuffle52Words : List (List (Fin 52)) :=
 
 set_option maxRecDepth 8192 in
 theorem orderCycleTypeShuffle52Type : shuffle52.cycleType = {2,8,8,8,8,8,8} ∧
-    Fintype.card (Fin 52) - shuffle52.support.card = 2 := by
+    Fintype.card (Fin 52) - shuffle52.supportFinset.card = 2 := by
   let cs := shuffle52Words.map List.formPerm
   have product : cs.prod = shuffle52 := by
     apply Equiv.ext
@@ -4815,10 +4815,10 @@ theorem orderCycleTypeShuffle52Type : shuffle52.cycleType = {2,8,8,8,8,8,8} ∧
     intro c h
     obtain ⟨w, hw, rfl⟩ := List.mem_map.mp h
     exact List.isCycle_formPerm (each w hw).1 (each w hw).2
-  have d₀ : cs.Pairwise (fun (a b : Perm (Fin 52)) => _root_.Disjoint a.support b.support) := by decide
-  have d : cs.Pairwise Perm.Disjoint := d₀.imp Perm.disjoint_iff_disjoint_support.mpr
+  have d₀ : cs.Pairwise (fun (a b : Perm (Fin 52)) => _root_.Disjoint a.supportFinset b.supportFinset) := by decide
+  have d : cs.Pairwise Perm.Disjoint := d₀.imp Perm.disjoint_iff_disjoint_supportFinset.mpr
   have calcType := Perm.cycleType_eq cs product hc d
-  have types : ((cs.map (Finset.card ∘ Equiv.Perm.support) : List ℕ) : Multiset ℕ) =
+  have types : ((cs.map (Finset.card ∘ Equiv.Perm.supportFinset) : List ℕ) : Multiset ℕ) =
       {2,8,8,8,8,8,8} := by decide
   rw [types] at calcType
   refine ⟨calcType, ?_⟩
@@ -4949,7 +4949,7 @@ theorem orderCycleTypeExercise21ExactFiveSwaps :
 theorem orderCycleTypeExercise21ExactlyOddMultiples (j : ℤ) :
     cycleTypeEx21Long ^ j = cycleTypeEx21Five ↔ ∃ k : ℤ, j = 5 * (2*k+1) := by
   have cyclic : cycleTypeEx21Long.IsCycle := List.isCycle_formPerm (by decide) (by decide)
-  have size : cycleTypeEx21Long.support.card = 10 := by decide
+  have size : cycleTypeEx21Long.supportFinset.card = 10 := by decide
   have hOrder := cyclic.orderOf.trans size
   have fifth : cycleTypeEx21Long ^ (5 : ℤ) = cycleTypeEx21Five := by
     exact orderCycleTypeExercise21ExactFiveSwaps
@@ -4961,7 +4961,7 @@ theorem orderCycleTypeExercise21ExactlyOddMultiples (j : ℤ) :
     exact ⟨k, by omega⟩
 
 theorem orderCycleTypeExercise21FullCyclePowerFixesOnlyIfOne (p : Perm (Fin 10))
-    (cyclic : p.IsCycle) (full : p.support = Finset.univ) (j : ℤ) (x : Fin 10)
+    (cyclic : p.IsCycle) (full : p.supportFinset = Finset.univ) (j : ℤ) (x : Fin 10)
     (fixed : (p ^ j) x = x) : p ^ j = 1 := by
   obtain ⟨l, hl, hlen, rfl, hm⟩ := orderCycleTypeIsCycleHasWord p cyclic
   have pos : 0 < l.length := by rw [hlen, full]; decide
@@ -4978,7 +4978,7 @@ theorem orderCycleTypeExercise21FullCyclePowerFixesOnlyIfOne (p : Perm (Fin 10))
     ((ZMod.intCast_zmod_eq_zero_iff_dvd j l.length).mp zero)
 
 theorem orderCycleTypeExercise21FourSwapsNotFullPower (p : Perm (Fin 10))
-    (cyclic : p.IsCycle) (full : p.support = Finset.univ) (j : ℤ) :
+    (cyclic : p.IsCycle) (full : p.supportFinset = Finset.univ) (j : ℤ) :
     p ^ j ≠ cycleTypeEx21Four := by
   intro eq
   have first : cycleTypeEx21Four 8 = 8 := by decide
@@ -5220,19 +5220,19 @@ private theorem octExercise18WeightedSum (n : ℕ) (s : Multiset ℕ)
 
 def orderCycleTemplateMultiplicityOf {X : Type*} [Fintype X] [DecidableEq X] (σ : Perm X)
     (i : Fin (Fintype.card X)) : ℕ :=
-  σ.cycleType.count (i.val+1) + if i.val=0 then Fintype.card X-σ.support.card else 0
+  σ.cycleType.count (i.val+1) + if i.val=0 then Fintype.card X-σ.supportFinset.card else 0
 
 private theorem octExercise18TemplateWeight {X : Type*} [Fintype X] [DecidableEq X] (σ : Perm X) :
     (∑ i, (i.val+1)*orderCycleTemplateMultiplicityOf σ i)=Fintype.card X := by
   classical
   have bound : ∀ l∈σ.cycleType, 0<l ∧ l≤Fintype.card X := fun l hl =>
     ⟨(one_lt_of_mem_cycleType hl).trans' Nat.zero_lt_one,
-      (le_card_support_of_mem_cycleType hl).trans (Finset.card_le_univ _)⟩
-  have points : σ.support.card ≤ Fintype.card X := Finset.card_le_univ _
+      (le_card_supportFinset_of_mem_cycleType hl).trans (Finset.card_le_univ _)⟩
+  have points : σ.supportFinset.card ≤ Fintype.card X := Finset.card_le_univ _
   unfold orderCycleTemplateMultiplicityOf
   simp only [Nat.mul_add,Finset.sum_add_distrib,octExercise18WeightedSum _ _ bound,σ.sum_cycleType]
   by_cases zero : Fintype.card X=0
-  · have hs : σ.support.card=0 := by omega
+  · have hs : σ.supportFinset.card=0 := by omega
     simp [hs,zero]
   · let i : Fin (Fintype.card X) := ⟨0,Nat.pos_of_ne_zero zero⟩
     rw [Finset.sum_eq_single i]
@@ -5263,7 +5263,7 @@ private theorem octExercise18TemplateType {X : Type*} [Fintype X] [DecidableEq X
     · simp
   · have absence : l∉σ.cycleType := fun h => large
       ⟨two_le_of_mem_cycleType h,
-        (le_card_support_of_mem_cycleType h).trans (Finset.card_le_univ _)⟩
+        (le_card_supportFinset_of_mem_cycleType h).trans (Finset.card_le_univ _)⟩
     rw [Multiset.count_eq_zero.mpr absence]
     apply Finset.sum_eq_zero
     intro i _
@@ -5592,11 +5592,11 @@ private abbrev octPairLead {m : ℕ} (p : octInvolutions m) :=
   {j : Fin m // j < p.val j}
 
 private noncomputable def octPairLeadSupport {m : ℕ} (p : octInvolutions m) :
-    octPairLead p ⊕ octPairLead p ≃ p.val.support := by
-  let f (z : octPairLead p ⊕ octPairLead p) : p.val.support :=
+    octPairLead p ⊕ octPairLead p ≃ p.val.supportFinset := by
+  let f (z : octPairLead p ⊕ octPairLead p) : p.val.supportFinset :=
     match z with
-    | .inl a => ⟨a.val,mem_support.mpr a.property.ne.symm⟩
-    | .inr a => ⟨p.val a,mem_support.mpr (by rw [octInvolutionAt]; exact a.property.ne)⟩
+    | .inl a => ⟨a.val,mem_supportFinset_iff.mpr a.property.ne.symm⟩
+    | .inr a => ⟨p.val a,mem_supportFinset_iff.mpr (by rw [octInvolutionAt]; exact a.property.ne)⟩
   apply Equiv.ofBijective f
   constructor
   · intro a b eq
@@ -5604,7 +5604,7 @@ private noncomputable def octPairLeadSupport {m : ℕ} (p : octInvolutions m) :
     | inl a =>
       cases b with
       | inl b =>
-        have e : a.val=b.val := congrArg (fun x : p.val.support => x.val) eq
+        have e : a.val=b.val := congrArg (fun x : p.val.supportFinset => x.val) eq
         exact congrArg Sum.inl (Subtype.ext e)
       | inr b =>
         have hb : a.val = p.val b := congrArg Subtype.val eq
@@ -5619,17 +5619,17 @@ private noncomputable def octPairLeadSupport {m : ℕ} (p : octInvolutions m) :
         rw [← hb,octInvolutionAt] at hc
         exact (lt_asymm hc a.property).elim
       | inr b =>
-        have e : p.val a=p.val b := congrArg (fun x : p.val.support => x.val) eq
+        have e : p.val a=p.val b := congrArg (fun x : p.val.supportFinset => x.val) eq
         exact congrArg Sum.inr (Subtype.ext (p.val.injective e))
   · intro a
-    have move := mem_support.mp a.property
+    have move := mem_supportFinset_iff.mp a.property
     rcases lt_or_gt_of_ne move.symm with lo|hi
     · exact ⟨Sum.inl ⟨a.val,lo⟩,Subtype.ext rfl⟩
     · refine ⟨Sum.inr ⟨p.val a,?_⟩,Subtype.ext (octInvolutionAt p a)⟩
       rwa [octInvolutionAt]
 
 private theorem octInvolutionMovedCard {m : ℕ} (p : octInvolutions m) :
-    p.val.support.card=2*p.val.cycleType.card := by
+    p.val.supportFinset.card=2*p.val.cycleType.card := by
   let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [← sum_cycleType,cycleType_of_pow_prime_eq_one p.property,
     Multiset.sum_replicate,nsmul_eq_mul,Nat.cast_id, mul_comm]
@@ -5639,7 +5639,7 @@ private theorem octPairLeadCard {m : ℕ} (p : octInvolutions m) :
     Nat.card (octPairLead p)=p.val.cycleType.card := by
   classical
   have e := Nat.card_congr (octPairLeadSupport p)
-  rw [Nat.card_sum,Nat.card_eq_fintype_card (α := ↥p.val.support),
+  rw [Nat.card_sum,Nat.card_eq_fintype_card (α := ↥p.val.supportFinset),
     Fintype.card_coe,octInvolutionMovedCard] at e
   omega
 
@@ -5708,12 +5708,12 @@ private theorem octSupportFullIff {m : ℕ} (p : octInvolutions m) :
     (∀ j, p.val j≠j) ↔ m=2*p.val.cycleType.card := by
   constructor
   · intro h
-    have full : p.val.support=Finset.univ := Finset.eq_univ_of_forall (fun j => mem_support.mpr (h j))
+    have full : p.val.supportFinset=Finset.univ := Finset.eq_univ_of_forall (fun j => mem_supportFinset_iff.mpr (h j))
     rw [← octInvolutionMovedCard p, full, Finset.card_univ,Fintype.card_fin]
   · intro h j
-    have full : p.val.support=Finset.univ := Finset.eq_univ_of_card _
+    have full : p.val.supportFinset=Finset.univ := Finset.eq_univ_of_card _
       (by rw [octInvolutionMovedCard p,Fintype.card_fin,← h])
-    exact mem_support.mp (full ▸ Finset.mem_univ _)
+    exact mem_supportFinset_iff.mp (full ▸ Finset.mem_univ _)
 
 theorem orderCycleSquareRootPhaseCount {m l : ℕ} [NeZero l] (p : octInvolutions m) :
     Nat.card (octOffsets l p) =
@@ -5743,22 +5743,22 @@ private abbrev octPairings (X : Type*) :=
   {p : Perm X // p^2=1 ∧ ∀ x, p x≠x}
 
 private theorem octInvolutionRestricted {m : ℕ} (p : octInvolutions m) :
-    (p.val.subtypePerm (fun j => @apply_mem_support _ _ _ p.val j) : Perm p.val.support)^2=1 := by
+    (p.val.subtypePerm (fun j => @apply_mem_supportFinset _ _ _ p.val j) : Perm p.val.supportFinset)^2=1 := by
   apply Equiv.ext
   intro j
   apply Subtype.ext
   simpa only [pow_two,Equiv.Perm.mul_apply,Equiv.Perm.one_apply,Equiv.Perm.subtypePerm_apply] using
     octInvolutionAt p j.val
 
-private noncomputable def octRestrictedPairing {m : ℕ} (p : octInvolutions m) : octPairings p.val.support :=
-  ⟨p.val.subtypePerm (fun j => @apply_mem_support _ _ _ p.val j),
+private noncomputable def octRestrictedPairing {m : ℕ} (p : octInvolutions m) : octPairings p.val.supportFinset :=
+  ⟨p.val.subtypePerm (fun j => @apply_mem_supportFinset _ _ _ p.val j),
     octInvolutionRestricted p,
-    fun j e => mem_support.mp j.property (congrArg Subtype.val e)⟩
+    fun j e => mem_supportFinset_iff.mp j.property (congrArg Subtype.val e)⟩
 
 private theorem octExtendPairingSupport {m : ℕ} (s : Finset (Fin m)) (p : octPairings s) :
-    (Equiv.Perm.ofSubtype p.val).support=s := by
+    (Equiv.Perm.ofSubtype p.val).supportFinset=s := by
   ext j
-  rw [mem_support]
+  rw [mem_supportFinset_iff]
   by_cases mem : j∈s
   · rw [iff_true_intro mem]
     apply iff_true_intro
@@ -5778,17 +5778,17 @@ private noncomputable def octMatchingsBySupport {m j : ℕ} :
       Σ s : {s : Finset (Fin m) // s.card=2*j}, octPairings s.val := by
   let f (p : {p : octInvolutions m // p.val.cycleType.card=j}) :
       Σ s : {s : Finset (Fin m) // s.card=2*j}, octPairings s.val :=
-    ⟨⟨p.val.val.support, (octInvolutionMovedCard p.val).trans (congrArg (2*·) p.property)⟩,
+    ⟨⟨p.val.val.supportFinset, (octInvolutionMovedCard p.val).trans (congrArg (2*·) p.property)⟩,
       octRestrictedPairing p.val⟩
   apply Equiv.ofBijective f
   constructor
   · intro p q eq
-    have s : p.val.val.support=q.val.val.support :=
+    have s : p.val.val.supportFinset=q.val.val.supportFinset :=
       congrArg (fun x => x.1.val) eq
     have h : p.val.val=q.val.val := by
       apply Equiv.ext
       intro i
-      by_cases hp : i ∈ p.val.val.support
+      by_cases hp : i ∈ p.val.val.supportFinset
       · have restricted := (Sigma.mk.inj_iff.mp eq).2
         let restrict_coe (s : Finset (Fin m)) (u : octPairings s) (mem : i∈s) :=
           (u.val (⟨i,mem⟩ : s)).val
@@ -5803,13 +5803,13 @@ private noncomputable def octMatchingsBySupport {m j : ℕ} :
           obtain rfl : u=v := eq_of_heq e
           rfl
         have hh := dependent (f p).1 (f q).1 (f p).2 (f q).2 restricted (Subtype.ext s) hp
-          (show i∈q.val.val.support from s ▸ hp)
+          (show i∈q.val.val.supportFinset from s ▸ hp)
         simpa only [restrict_coe,f,octRestrictedPairing,Equiv.Perm.subtypePerm_apply] using hh
-      · exact (notMem_support.mp hp).trans (notMem_support.mp (fun h => hp (s.symm ▸ h))).symm
+      · exact (notMem_supportFinset_iff.mp hp).trans (notMem_supportFinset_iff.mp (fun h => hp (s.symm ▸ h))).symm
     exact Subtype.ext (Subtype.ext h)
   · rintro ⟨⟨s,size⟩,q⟩
     let p := octExtendedInvolution s q
-    have supp : p.val.support=s := octExtendPairingSupport s q
+    have supp : p.val.supportFinset=s := octExtendPairingSupport s q
     have count : p.val.cycleType.card=j := by
       have twice := octInvolutionMovedCard p
       rw [supp,size] at twice
@@ -5858,9 +5858,9 @@ private theorem octPairingCount (j : ℕ) :
   ext p
   constructor
   · rintro ⟨sq,fp⟩
-    have full : p.support=Finset.univ := Finset.eq_univ_of_forall (fun i => mem_support.mpr (fp i))
+    have full : p.supportFinset=Finset.univ := Finset.eq_univ_of_forall (fun i => mem_supportFinset_iff.mpr (fp i))
     have moved := octInvolutionMovedCard (⟨p,sq⟩ : octInvolutions (2*j))
-    change p.support.card=2*p.cycleType.card at moved
+    change p.supportFinset.card=2*p.cycleType.card at moved
     rw [full,Finset.card_univ,Fintype.card_fin] at moved
     have size : p.cycleType.card=j := by omega
     exact (cycleType_of_pow_prime_eq_one sq).trans (congrArg (Multiset.replicate · 2) size)
@@ -5923,7 +5923,7 @@ private noncomputable def octRootLocalEquiv (l m : ℕ) :
 
 private def octPairCountIndex {m : ℕ} (p : octInvolutions m) : Fin (m/2+1) :=
   ⟨p.val.cycleType.card,by
-    have le := p.val.support.card_le_univ
+    have le := p.val.supportFinset.card_le_univ
     rw [octInvolutionMovedCard p,Fintype.card_fin] at le
     omega⟩
 
@@ -6057,7 +6057,7 @@ theorem orderCycleTemplateCountTypeOfPermutation {n : ℕ} (p : Perm (Fin n))
   · have absence (q : Perm (Fin n)) : k∉q.cycleType := by
       intro hk
       apply h
-      exact ⟨two_le_of_mem_cycleType hk, (le_card_support_of_mem_cycleType hk).trans
+      exact ⟨two_le_of_mem_cycleType hk, (le_card_supportFinset_of_mem_cycleType hk).trans
         ((Finset.card_le_univ _).trans_eq (Fintype.card_fin n))⟩
     rw [Multiset.count_eq_zero_of_notMem (absence _),Multiset.count_eq_zero_of_notMem (absence _)]
 

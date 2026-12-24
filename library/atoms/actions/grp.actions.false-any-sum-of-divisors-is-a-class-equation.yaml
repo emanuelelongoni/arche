@@ -3,12 +3,27 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "every way of writing $n$ as a sum of divisors of $n$, at least one of them $1$, is the class equation of some group of order $n$."**
+  *The false claim*
 
-  *Why it is tempting.* A class equation is such a sum, by [[grp.actions.class-equation]], and the conditions look like the only ones.
+  Every way of writing $n$ as a sum of divisors of $n$, at least one of them $1$, is the class equation of some group of order $n$.
+
+  *Why it is tempting*
+
+  A class equation is such a sum, by [[grp.actions.class-equation]], and the conditions look like the only ones.
 source:
   path: lessons/groups/actions/11-classes-and-subgroups.md
   first: 522
   last: 530
 references:
 - grp.actions.class-equation
+title: Not every sum of divisors is a class equation
+gist: That each term divides the order is necessary for a class equation and does not suffice.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.actions.class-equation
+  capability: state
+  reason: The claim reverses it, taking the two visible conditions on the terms for the only ones.

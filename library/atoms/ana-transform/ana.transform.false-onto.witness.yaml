@@ -1,0 +1,36 @@
+id: ana.transform.false-onto.witness
+kind: witness
+cluster: ana-transform
+status: draft
+title: Too slow a decay
+gist: For an odd transform a certain integral stays bounded, but the reciprocal of the logarithm makes it grow without
+  bound.
+body: |-
+  Let $g$ be odd and continuous with $g(\xi)=\frac1{\ln\xi}$ for $\xi\ge e$. Suppose that $g=\hat f$ with $f\in L^1$. Then $-g(\xi)=g(-\xi)$ gives $g(\xi)=\frac12(\hat f(\xi)-\hat f(-\xi))=-i\int f(x)\sin(2\pi x\xi)\,dx$. For $b>e$
+  $$\int_e^b\frac{g(\xi)}\xi d\xi=-i\int f(x)\Bigl(\int_e^b\frac{\sin2\pi x\xi}\xi d\xi\Bigr)dx.$$
+  The inner integral is $\int_\alpha^\beta\frac{\sin t}tdt$ with $\alpha=2\pi xe$, $\beta=2\pi xb$, up to a sign. As $\int_0^s\frac{\sin t}tdt$ is a bounded function of $s$, its absolute value is at most a constant $C$. So the left side is at most $C\|f\|_1$. But it is $\int_e^b\frac{d\xi}{\xi\ln\xi}=\ln\ln b$, which is not bounded.
+
+  *What is true*
+
+  The transforms are dense in the space of these functions, because they contain all Schwartz functions. If $g$ is in addition twice continuously differentiable and $g,g',g''$ are integrable, then $g$ is a transform.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: ana.transform.false-onto
+requires:
+- atom: ana.transform.false-onto
+  capability: read
+  reason: Test the claim on a function that decays very slowly.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange two integrals.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Transform/FalseOnto.lean
+  declaration: Arche.Lessons.Transform.FalseOnto.falseOnto
+  scope: For the odd extension of 1/log t with linear middle segment, Fubini and the bounded sine primitive contradict
+    log log b growth. The companion theorems density and twiceDiff prove uniform density via Schwartz inversion
+    and the C² criterion via quadratic decay.

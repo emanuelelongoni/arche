@@ -1,0 +1,19 @@
+id: prob.codes.random-code
+kind: statement
+cluster: prob-codes
+status: draft
+title: Random linear codes correct errors
+gist: A matrix chosen at random is on average a good code, so good codes exist.
+body: |-
+  A word $u\in\mathbb F_2^k$ is sent as $uG\in\mathbb F_2^n$, where $G$ is a matrix with $k$ rows and $n$ columns, $k,n\ge1$. On the way each of the $n$ letters is changed with the probability $p$, independently. So $y=uG+z$ arrives. The receiver looks for the words $v$ for which $vG$ differs from $y$ in at most $t$ places. If there is exactly one, the receiver takes it for $u$.
+
+  There is a matrix $G$ such that for every $u$ the probability of an error is at most
+  $$P(z\text{ has more than }t\text{ ones})+2^{k-n}\sum_{i=0}^t\binom ni.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know independent random variables.

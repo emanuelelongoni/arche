@@ -1,0 +1,16 @@
+id: logic.automata.false-counting
+kind: refuted-claim
+cluster: logic-automata
+status: draft
+title: A regular sequence of numbers
+gist: If the numbers of words satisfy a linear recurrence, the language itself might be regular.
+body: Let $L$ be a language and $a_n$ the number of its words of length $n$. If $\sum a_nX^n$ is a quotient of two
+  polynomials, then $L$ is regular.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.counting
+  capability: read
+  reason: Know the theorem on the numbers of words.

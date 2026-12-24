@@ -1,0 +1,57 @@
+id: cat.adjunction.four-forms.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Compare arrows after applying G and the unit
+gist: Two arrows out of FA are equal as soon as they agree after composition with the unit.
+body: |-
+  *The idea*
+
+  A universal arrow $\eta_A:A\to GFA$ makes it possible to check equations between arrows out of $FA$ in the category $\mathcal C$. All identities follow in this way.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b). Let $\varphi:\mathcal D(FA,B)\to\mathcal C(A,GB)$ be the bijection, $X=FA$ and $u=\varphi(1_{FA})$. As $\varphi$ is natural in $B$, we have $\varphi(h)=G(h)u$. This is a bijection.
+
+  *Step 2.* (b) implies (c). Choose for every $A$ a universal arrow $\eta_A:A\to GFA$. For $f:A\to A'$ let $F(f)$ be the only arrow with $GF(f)\,\eta_A=\eta_{A'}f$. By uniqueness $F$ respects identities and compositions, and $\eta$ is natural by definition. Let $\varepsilon_B:FGB\to B$ be the only arrow with $G(\varepsilon_B)\eta_{GB}=1$. For $h:B\to B'$ the arrows $h\varepsilon_B$ and $\varepsilon_{B'}FG(h)$ both become $G(h)$ after applying $G$ and composing with $\eta_{GB}$: for the second one,
+  $$G(\varepsilon_{B'})\,GFG(h)\,\eta_{GB}=G(\varepsilon_{B'})\,\eta_{GB'}\,G(h)=G(h).$$
+  So they are equal, and $\varepsilon$ is natural. In the same way $G(\varepsilon_{FA}F(\eta_A))\eta_A=G(\varepsilon_{FA})\eta_{GFA}\eta_A=\eta_A$, so $\varepsilon_{FA}F(\eta_A)=1$.
+
+  *Step 3.* (c) implies (a). Let $\varphi(h)=G(h)\eta_A$ for $h:FA\to B$ and $\psi(f)=\varepsilon_BF(f)$ for $f:A\to GB$. Then
+  $$\psi\varphi(h)=\varepsilon_B\,FG(h)\,F(\eta_A)=h\,\varepsilon_{FA}F(\eta_A)=h,\qquad\varphi\psi(f)=G(\varepsilon_B)\,GF(f)\,\eta_A=G(\varepsilon_B)\eta_{GB}f=f.$$
+  Naturality in $B$ is clear. For $g:A'\to A$ we have $\varphi(hF(g))=G(h)\,GF(g)\,\eta_{A'}=G(h)\eta_Ag=\varphi(h)g$.
+
+  *Step 4.* (b) and (d) are equivalent. By [[cat.yoneda.core]] a natural transformation from $\mathcal D(X,-)$ to $\mathcal C(A,G-)$ has the form $h\mapsto G(h)u$ with a unique $u\in\mathcal C(A,GX)$. It is an isomorphism exactly if $u$ is a universal arrow. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.four-forms
+requires:
+- atom: cat.yoneda.core
+  capability: apply
+  reason: Describe a representation by one element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: From bijections to universal arrows
+- id: s2
+  output: (b) implies (c).
+  title: From universal arrows to unit and counit
+- id: s3
+  output: (c) implies (a).
+  title: From unit and counit to bijections
+- id: s4
+  output: (b) and (d) are equivalent.
+  title: Representing objects
+lean:
+  path: lean/Arche/Lessons/Adjunctions/FourForms.lean
+  declaration: Arche.Lessons.Adjunctions.FourForms.four
+  scope: Natural hom bijections, universal arrows, triangle identities and representability are equivalent by evaluation
+    at the identity and construction by unique lifts. Representability uses natural hom bijections across possibly
+    different universes, and recover gives the unit formula.

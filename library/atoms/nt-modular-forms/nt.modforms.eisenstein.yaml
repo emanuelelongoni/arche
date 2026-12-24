@@ -1,0 +1,22 @@
+id: nt.modforms.eisenstein
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: Eisenstein series
+gist: Sums over a lattice are modular forms, and their coefficients are sums of powers of divisors.
+body: |-
+  Let $k\ge4$ be even and $G_k(z)=\sum_{(m,n)\ne(0,0)}\frac1{(mz+n)^k}$, summed over pairs of integers. This is a modular form of weight $k$. Let $E_k=\frac{G_k}{G_k(\infty)}$ and $\sigma_r(n)=\sum_{d\mid n}d^r$. Then
+  $$E_k=1-\frac{2k}{B_k}\sum_{n=1}^\infty\sigma_{k-1}(n)q^n,$$
+  where $B_k$ is the Bernoulli number. In particular
+  $$E_4=1+240\sum\sigma_3(n)q^n,\qquad E_6=1-504\sum\sigma_5(n)q^n,\qquad E_8=1+480\sum\sigma_7(n)q^n.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.form
+  capability: read
+  reason: Know modular forms.
+- atom: ana.elliptic.equation
+  capability: read
+  reason: Know the sums over a lattice.

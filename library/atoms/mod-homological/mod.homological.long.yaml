@@ -1,0 +1,19 @@
+id: mod.homological.long
+kind: statement
+cluster: mod-homological
+status: draft
+title: The long sequences of Tor and Ext
+gist: What tensor products and homomorphisms lose in a short exact sequence continues in the next degree.
+body: |-
+  Let $0\to M'\to M\to M''\to0$ be an exact sequence of modules, and let $N$ be a module. There are exact sequences
+  $$\cdots\to\operatorname{Tor}_{n+1}(M'',N)\to\operatorname{Tor}_n(M',N)\to\operatorname{Tor}_n(M,N)\to\operatorname{Tor}_n(M'',N)\to\cdots\to M''\otimes N\to0,$$
+  $$0\to\operatorname{Hom}(M'',N)\to\cdots\to\operatorname{Ext}^n(M,N)\to\operatorname{Ext}^n(M',N)\to\operatorname{Ext}^{n+1}(M'',N)\to\cdots.$$
+  There are also such sequences for a short exact sequence $0\to N'\to N\to N''\to0$ in the second place, which begin with $\operatorname{Tor}_{n+1}(M,N'')\to\operatorname{Tor}_n(M,N')$ and with $\operatorname{Ext}^n(M,N'')\to\operatorname{Ext}^{n+1}(M,N')$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.lifting
+  capability: read
+  reason: Know that Tor and Ext do not depend on choices.

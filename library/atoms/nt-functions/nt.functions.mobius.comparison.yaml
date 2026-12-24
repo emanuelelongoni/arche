@@ -1,0 +1,28 @@
+id: nt.functions.mobius.comparison
+kind: comparison
+cluster: nt-functions
+status: draft
+title: Three proofs of Möbius inversion
+gist: The proofs share one cancellation and place it in a ring, in a double sum, and in an ordered set.
+body: |-
+  *A ring.* The proof [[nt.functions.mobius.proof-invert-a-function]] is two lines long, because the work was done when convolution was shown to be associative. It turns identities between divisor sums into algebra. From $\tau=\mathbf 1*\mathbf 1$ one reads $\mathbf 1=\mu*\tau$ without a new calculation. It also shows that nothing is special about $\mathbf 1$: every function whose first value is a unit can be inverted. It needs values that can be multiplied.
+
+  *A double sum.* The proof [[nt.functions.mobius.proof-exchange-the-sums]] is what the first proof becomes when associativity is written out for the functions at hand. It needs no ring. The values may lie in any abelian group. The same exchange, with a condition such as $n\le x$ added, is the way in which $\mu$ is used in counting problems, for instance for squarefree numbers [[nt.functions.squarefree-density.proof]].
+
+  *An ordered set.* The proof [[nt.functions.mobius.proof-divisors-as-an-ordered-set]] uses only that divisibility is a partial order with finite intervals. It places the theorem beside others. For the subsets of a finite set the same inversion is the principle of inclusion and exclusion, and for a chain it says that a sequence is recovered from its partial sums by taking differences. In exchange the coefficients have to be computed for each ordered set. For divisors they come out as $\mu\bigl(\frac nd\bigr)$ because the divisors form a product of chains.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.functions.mobius.proof-invert-a-function
+- nt.functions.mobius.proof-exchange-the-sums
+- nt.functions.mobius.proof-divisors-as-an-ordered-set
+requires:
+- atom: nt.functions.mobius
+  capability: read
+  reason: Know how a function is recovered from its divisor sums.
+relations:
+- relation: illuminates
+  target: nt.functions.squarefree-density.proof
+  reason: It names the exchange of sums that this count uses.

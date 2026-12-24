@@ -1,0 +1,19 @@
+id: ring.ideals.kernel
+kind: statement
+cluster: ring-ideals
+status: draft
+title: The kernel is a two-sided ideal
+gist: The kernel of a unital ring map is a two-sided ideal, equal to the whole source exactly for a zero target.
+body: Let $f:R\to S$ be a unital homomorphism of rings with identity. Then $\ker f$ is a two-sided ideal of $R$.
+  It contains $1_R$ exactly when $1_S=0_S$, in which case $\ker f=R$.
+requires:
+- atom: ring.forced.kernel
+  capability: read
+  reason: Use the zero fibre of a map preserving the two identities.
+- atom: ring.split.ideals
+  capability: read
+  reason: The target conclusion requires both orders of multiplication.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []

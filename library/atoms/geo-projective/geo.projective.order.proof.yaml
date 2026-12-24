@@ -1,0 +1,59 @@
+id: geo.projective.order.proof
+kind: proof
+cluster: geo-projective
+status: draft
+title: Project from a point
+gist: Lines through a point outside a line correspond to the points of the line.
+body: |-
+  *The idea*
+
+  Stand at a point $p$ and look at a line that does not pass through $p$. In every direction one sees exactly one point of the line.
+
+  *The argument*
+
+  *Step 1.* If the point $p$ is not on the line $\ell$, the number of lines through $p$ is the number of points on $\ell$. Send a line through $p$ to its common point with $\ell$. The inverse map sends $x\in\ell$ to the line $px$.
+
+  *Step 2.* There is $n\ge2$ such that all lines have $n+1$ points and through all points pass $n+1$ lines. For any two lines $\ell$ and $m$ there is a point $p$ on neither of them. To see this take four points of which no three lie on one line. If one of them is on neither line, we are done. Otherwise two of them, $a$ and $b$, lie on $\ell$ and the others, $c$ and $d$, on $m$, and not on both. Let $p$ be the common point of $ac$ and $bd$. It is not on $\ell$: the line $ac$ meets $\ell$ only in $a$, and $a$ is not on $bd$. For the same reason it is not on $m$. By the first step $\ell$ and $m$ have the same number of points as there are lines through $p$. So all lines have the same number $n+1$ of points. For every point there is a line that does not contain it, so through it pass $n+1$ lines. In the four points $a,b,c,d$ there are the three different lines $ab,ac,ad$ through $a$. So $n+1\ge3$.
+
+  *Step 3.* There are $n^2+n+1$ points and as many lines. Every point different from $p$ lies on exactly one of the $n+1$ lines through $p$, and each of these contains $n$ further points. So there are $1+(n+1)n$ points. The dual plane has the same order, and by [[geo.projective.duality]] the same count gives the number of lines.
+
+  A line of the plane over a field with $q$ elements consists of the one-dimensional subspaces of a space of dimension two, so of $\frac{q^2-1}{q-1}=q+1$ points. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.projective.order
+requires:
+- atom: geo.projective.duality
+  capability: apply
+  reason: Obtain the number of lines.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the point $p$ is not on the line $\ell$, the number of lines through $p$ is the number of points on
+    $\ell$.
+  title: Points on a line and lines through a point
+- id: s2
+  output: There is $n\ge2$ such that all lines have $n+1$ points and through all points pass $n+1$ lines.
+  title: All numbers are equal
+  after:
+  - s1
+- id: s3
+  output: There are $n^2+n+1$ points and as many lines.
+  title: The number of points
+  after:
+  - s2
+hypotheses:
+- hypothesis: The plane is finite.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ProjectivePlanes/Order.lean
+  declaration: Arche.Lessons.ProjectivePlanes.Order.certificate
+  scope: Projection, the outside-point construction and counting the remaining points on each ray give uniform degrees
+    and both totals for finite point sets with extensional lines. The companion fieldOrder counts the projectivized
+    kernel of every nonzero line form.

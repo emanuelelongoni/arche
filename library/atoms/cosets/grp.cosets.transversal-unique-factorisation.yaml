@@ -2,9 +2,19 @@ id: grp.cosets.transversal-unique-factorisation
 kind: statement
 cluster: cosets
 status: draft
-body: For H ≤ G and T ⊆ G, T is a left transversal exactly when each g ∈ G has a unique factorisation
-  g = th with t ∈ T and h ∈ H. Then t ↦ tH bijects T with the left cosets. Dually T is a right transversal
-  exactly when each g is uniquely ht.
+body: |-
+  *Left representatives*
+
+  Let $H$ be a subgroup of a group $G$ and $T$ a subset of $G$. The following conditions are equivalent.
+
+  - (i) $T$ is a left transversal of $H$ in $G$.
+  - (ii) Every $g\in G$ has a unique expression $g=th$ with $t\in T$, $h\in H$.
+
+  In this case $t\mapsto tH$ is a bijection $T\to G/H$.
+
+  *Right representatives*
+
+  Let $H$ be a subgroup of a group $G$ and $T$ a subset of $G$. Then $T$ is a right transversal of $H$ in $G$ if and only if every $g\in G$ is uniquely $ht$ with $h\in H$ and $t\in T$.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 153
@@ -13,8 +23,17 @@ references: []
 requires:
 - atom: grp.cosets.transversal
   capability: read
-  reason: Identifies each choice of a coset representative.
+  reason: Both parts characterise the left and right transversals defined there.
 relations:
 - relation: illuminates
   target: grp.cosets.transversal
   reason: Unique factorisation characterises a transversal without quantifying over cosets.
+title: Unique coordinates from a transversal
+gist: A choice of coset representatives is equivalent to unique factorisation with one subgroup factor.
+parts:
+- id: left
+  title: Left representatives
+  reason: The order of the factors records which cosets are used.
+- id: right
+  title: Right representatives
+  reason: Exchanging the side reverses the order of the factors.

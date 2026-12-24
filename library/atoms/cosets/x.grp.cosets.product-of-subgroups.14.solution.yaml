@@ -3,11 +3,21 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
-  $S$ is a copy of $S_{n-1}$ and has $(n-1)!$ elements. The cycle $c$ sends $i$ to $i + 1$ for $i < n$ and sends $n$ to $1$, so $c^k(n) = k$ for $1 \le k \le n - 1$, and $c^n = e$. Hence $c$ has order $n$, $C = \lbrace e, c, \dots, c^{n-1} \rbrace$ has $n$ elements, and no $c^k$ with $1 \le k \le n - 1$ fixes $n$. So $S \cap C = \lbrace e \rbrace$.
+  *Answer*
 
-  By [[grp.cosets.product-formula]], $|SC| = (n-1)! \cdot n = n!$. The set $SC$ is contained in $S_n$, which has $n!$ elements, so $SC = S_n$. By [[grp.cosets.factorisation-criterion]], also $CS = S_n$. Since $S \cap C = \lbrace e \rbrace$, each element of $SC$ is $\tau c^k$ for exactly one pair ([[grp.cosets.product-fibres]]), and the $n$ elements of $C$ are $c^0, \dots, c^{n-1}$. $\blacksquare$
+  Only the identity lies in both $S$ and $C$, so the product set $SC$ has $(n-1)! \cdot n = n!$ elements and is all of $S_n$. Reversing the factors gives $CS = S_n$. The trivial intersection also makes the expression $\sigma = \tau c^k$ unique; the exponent is the one $k$ with $c^{-k}(n) = \sigma^{-1}(n)$.
 
-  The factors of a given $\sigma$ can be found directly: $\tau = \sigma c^{-k}$ must fix $n$, that is $c^{-k}(n) = \sigma^{-1}(n)$. The points $c^{-k}(n)$ for $k = 0, \dots, n-1$ are the $n$ points in some order, so exactly one $k$ satisfies this.
+  *The idea*
+
+  Only the identity power of a full cycle fixes the chosen point.
+
+  *The argument*
+
+  *Step 1.* Only the identity lies in both $S$ and $C$. $S$ is a copy of $S_{n-1}$ and has $(n-1)!$ elements. The cycle $c$ sends $i$ to $i + 1$ for $i < n$ and sends $n$ to $1$, so $c^k(n) = k$ for $1 \le k \le n - 1$, and $c^n = e$. Hence $c$ has order $n$, $C = \lbrace e, c, \dots, c^{n-1} \rbrace$ has $n$ elements, and no $c^k$ with $1 \le k \le n - 1$ fixes $n$. So $S \cap C = \lbrace e \rbrace$.
+
+  *Step 2.* $SC = CS = S_n$, and each permutation is $\tau c^k$ for exactly one pair. By [[grp.cosets.product-formula]], $|SC| = (n-1)! \cdot n = n!$. The set $SC$ is contained in $S_n$, which has $n!$ elements, so $SC = S_n$. By [[grp.cosets.factorisation-reverses]], also $CS = S_n$. Since $S \cap C = \lbrace e \rbrace$, each element of $SC$ is $\tau c^k$ for exactly one pair ([[grp.cosets.product-fibres]]), and the $n$ elements of $C$ are $c^0, \dots, c^{n-1}$.
+
+  *Step 3.* The exponent $k$ is determined by $\sigma^{-1}(n)$. The factors of a given $\sigma$ can be found directly: $\tau = \sigma c^{-k}$ must fix $n$, that is $c^{-k}(n) = \sigma^{-1}(n)$. The points $c^{-k}(n)$ for $k = 0, \dots, n-1$ are the $n$ points in some order, so exactly one $k$ satisfies this. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 701
@@ -15,20 +25,52 @@ source:
 solves: x.grp.cosets.product-of-subgroups.14
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.compare-sizes-to-force-equality]].'
+  citation: The product has as many elements as the entire symmetric group.
+  span: whole
 references:
 - grp.cosets.eg-a5-as-a-product
-- grp.cosets.factorisation-criterion
+- grp.cosets.factorisation-reverses
 - grp.cosets.product-fibres
 - grp.cosets.product-formula
 - grp.products.complement
-- tech.compare-sizes-to-force-equality
 annotations:
-  technique_note:
-  - '[[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - The same count gives $A_5 = A_4 C_5$ in [[grp.cosets.eg-a5-as-a-product]], and exact factorisations
-    of this kind are the complements of [[grp.products.complement]] when one factor is normal. Here $S$
-    is not normal when $n \ge 3$, since conjugating it by $(n-1\ n)$ gives the permutations fixing $n
-    - 1$. For $n = 3$ the factor $C$ is $A_3$, which is normal in $S_3$, so $S_3 = SC$ is a semidirect
-    product; for $n \ge 4$ neither factor is normal.
+  - The same count gives $A_5 = A_4 C_5$ in [[grp.cosets.eg-a5-as-a-product]], and exact factorisations of
+    this kind are the complements of [[grp.products.complement]] when one factor is normal. Here $S$ is not
+    normal when $n \ge 3$, since conjugating it by $(n-1\ n)$ gives the permutations fixing $n - 1$. For $n
+    = 3$ the factor $C$ is $A_3$, which is normal in $S_3$, so $S_3 = SC$ is a semidirect product; for $n \ge
+    4$ neither factor is normal.
+title: A cycle and a point stabiliser
+gist: The point stabiliser and the cyclic group give a unique factorisation in either order.
+steps:
+- id: s1
+  output: The two subgroups meet trivially.
+- id: s2
+  output: The product fills the symmetric group.
+- id: s3
+  output: The image of the distinguished point under the inverse determines the required power.
+hypotheses:
+- hypothesis: $n\ge 2$ and the cycle has length $n$
+  used_in:
+  - s1
+  - s2
+  - s3
+parts:
+- id: answer
+  title: Answer
+- id: idea
+  title: The idea
+  reason: A nontrivial power of the cycle moves the chosen point.
+- id: argument
+  title: The argument
+  reason: The overlap determines both the size and the uniqueness of each expression.
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Gives $|SC|=(n-1)!\cdot n$ once $S\cap C$ is known to be trivial.
+- atom: grp.cosets.product-fibres
+  capability: apply
+  reason: Each element of $SC$ has $|S\cap C|=1$ expressions $\tau c^k$.
+- atom: grp.cosets.factorisation-reverses
+  capability: apply
+  reason: Turns $SC=S_n$ into $CS=S_n$.

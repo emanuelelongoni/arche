@@ -1,0 +1,22 @@
+id: top.sheaves.line-bundles
+kind: statement
+cluster: top-sheaves
+status: draft
+title: Line bundles are cocycles
+gist: A family of lines over a space is described by functions that say how the local descriptions are glued.
+body: |-
+  Let $K$ be $\mathbb R$ or $\mathbb C$, $X$ a topological space, and $\mathcal C^*$ the sheaf of continuous functions $U\to K\setminus\{0\}$ with multiplication. A *line bundle* on $X$ is a space $L$ with a continuous map $p:L\to X$ and the structure of a one-dimensional $K$-vector space on each fibre $p^{-1}(x)$, such that $X$ is covered by open sets $U$ with *frames*: homeomorphisms $U\times K\to p^{-1}(U)$ that send $\{x\}\times K$ linearly to $p^{-1}(x)$. An isomorphism of line bundles is a homeomorphism that is linear from fibre to fibre.
+
+  (a) Let $\mathcal U$ be a finite cover of $X$. The isomorphism classes of line bundles that have frames over all $U_i$ correspond to the elements of $\check H^1(\mathcal U,\mathcal C^*)$. The trivial bundle $X\times K$ corresponds to the neutral element.
+
+  (b) On the circle there are exactly two real line bundles up to isomorphism: the trivial one and the Möbius strip.
+
+  (c) A line bundle is trivial if and only if it has a continuous section without zeros.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.sheaves.cech
+  capability: read
+  reason: Know cocycles of degree one.

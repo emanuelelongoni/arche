@@ -1,0 +1,24 @@
+id: x.nt.modular.two-squares-mod-p
+kind: problem
+cluster: nt-modular
+status: draft
+title: Every class is a sum of two squares
+gist: An equation in two unknowns with a constant term, over the field with p elements.
+body: |-
+  Let $p$ be a prime and let $c$ be an integer. Prove that there are integers $x$ and $y$ with
+  $$x^2+y^2\equiv c\pmod p.$$
+  The theorem [[nt.modular.chevalley-warning]] speaks of equations without constant term. Introduce a third variable.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.modular.chevalley-warning
+  capability: read
+  reason: Look for an equation without constant term.
+exercises:
+- atom: nt.modular.chevalley-warning
+  capability: apply
+cue: hinted
+difficulty:
+- idea

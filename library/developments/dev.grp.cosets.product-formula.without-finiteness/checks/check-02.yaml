@@ -1,0 +1,27 @@
+id: dev.grp.cosets.product-formula.without-finiteness.check-02
+development: dev.grp.cosets.product-formula.without-finiteness
+about:
+  atom: grp.cosets.index-of-intersection.proof-inject-cosets
+capability: explain
+form: choice
+question: |-
+  Let $H$ and $K$ be subgroups of a group $G$, with **no** assumption that any index is finite, and let $\varphi$ be the map $h(H \cap K) \mapsto hK$ from $H/(H \cap K)$ to $G/K$. Read the proof again with this in mind, and select every statement that holds in this generality.
+choice:
+  multiple: true
+  options:
+  - "$\\varphi$ is well defined and injective."
+  - "If $HK = G$, then $\\varphi$ is a bijection."
+  - "If $\\varphi$ is a bijection, then $HK = G$."
+  - "If there is a bijection of any kind between $H/(H \\cap K)$ and $G/K$, then $HK = G$."
+  answer: [0, 1, 2]
+explanation: |-
+  The first three hold in every group. The chain of equivalences that makes $\varphi$ well defined and injective uses only the criterion for equality of cosets. The description of the image uses only that $K$ is a subgroup: every $hK$ lies in $HK$, and a coset $gK$ inside $HK$ has $g = hk$, so $gK = hK$ is reached. So $\varphi$ is onto exactly when every coset of $K$ lies in $HK$; and because the cosets of $K$ cover $G$, that is exactly when $HK = G$. Since $\varphi$ is always injective, it is a bijection exactly when $HK = G$.
+
+  The fourth is the only one that needs finiteness, and without it it is false. In $\mathbb{Z}$ take $H = 2\mathbb{Z}$ and $K = \lbrace 0 \rbrace$. Then $H/(H \cap K)$ is the set of one-element subsets of $2\mathbb{Z}$ and $G/K$ the set of one-element subsets of $\mathbb{Z}$, and $\lbrace 2n \rbrace \mapsto \lbrace n \rbrace$ is a bijection between them. But $H + K = 2\mathbb{Z} \ne \mathbb{Z}$. The map $\varphi$ itself is $\lbrace 2n \rbrace \mapsto \lbrace 2n \rbrace$, which is not onto. When $[G:K]$ is finite, an injective map between two sets with $[G:K]$ elements each must be onto, so the existence of any bijection forces $\varphi$ to be one. That step is where the equality criterion spends its finiteness. (The proof uses finiteness once more, harmlessly, to say that a set injecting into a finite set is finite.)
+lean:
+  path: lean/Arche/Developments/ProductFormulaWithoutFiniteness/Check02.lean
+  declaration: Arche.Developments.ProductFormulaWithoutFiniteness.Check02.certificate
+  scope: "Any group, no finiteness: for h, h' ∈ H, h(H ∩ K) = h'(H ∩ K) ↔ hK = h'K; the map φ (cosetsInsideFirstSubgroup of Arche.Lessons.Cosets.Poincare, shown to send the class of h to the class of h) is injective, and is bijective if and only if HK = G, each direction stated separately. Option 4 is refuted in ℤ with H = 2ℤ, K = 0: an equivalence of types between the two coset sets exists, H + K ≠ ℤ, and φ is not onto. No statement goes through index or Nat.card."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

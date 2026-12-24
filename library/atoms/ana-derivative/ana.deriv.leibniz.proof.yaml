@@ -1,0 +1,44 @@
+id: ana.deriv.leibniz.proof
+kind: proof
+cluster: ana-derivative
+status: draft
+title: The rule of Pascal's triangle
+gist: Differentiating once more adds neighbouring binomial coefficients.
+body: |-
+  *The idea*
+
+  A derivative of a product falls on one of the two factors. After $n$ derivatives, $k$ of them have fallen on $f$, and there are $\binom nk$ orders in which this can happen.
+
+  *The argument*
+
+  *Step 1.* The formula holds for all $n$ by induction. For $n=0$ it says $fg=fg$. Suppose it holds for $n$. By the product rule
+  $$(fg)^{(n+1)}=\sum_{k=0}^n\binom nk\bigl(f^{(k+1)}g^{(n-k)}+f^{(k)}g^{(n+1-k)}\bigr).$$
+  The product $f^{(k)}g^{(n+1-k)}$ occurs with the coefficient $\binom n{k-1}+\binom nk=\binom{n+1}k$, where $\binom n{-1}=\binom n{n+1}=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.deriv.leibniz
+requires:
+- atom: ana.deriv.chain
+  capability: apply
+  reason: Differentiate each product in the sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds for all $n$ by induction.
+  title: One more derivative
+hypotheses:
+- hypothesis: $f$ and $g$ are $n$ times differentiable.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Derivatives/Rules.lean
+  declaration: Arche.Lessons.Derivatives.Rules.leibniz
+  scope: Successive within-set derivatives are represented by families starting at order zero. Induction differentiates
+    the binomial sum by the product rule and combines adjacent coefficients by Pascal’s identity, proving the whole
+    product family through order n.

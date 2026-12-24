@@ -14,6 +14,10 @@ from source import sources
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
 
+# A lost LaTeX backslash: "§subseteq", "§Gamma", "§{". A section sign before a number,
+# a Roman numeral or a second § ("§3.1", "§IV", "§§5–6") is ordinary text.
+LOST_BACKSLASH = re.compile(r"§(?:[a-z]\w*|[A-Z][a-z]\w*|[{}|,;!])")
+
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -23,7 +27,11 @@ def check(emit_lean_checks=False, report=False):
     validator = Draft202012Validator(read_json(ROOT / "schema/atom.schema.json"))
     catalog = {}
     for path in sorted((LIB / "atoms").glob("*/*.yaml")):
-        atom = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        text = path.read_text(encoding="utf-8")
+        if lost := LOST_BACKSLASH.search(text):
+            line = text.count("\n", 0, lost.start()) + 1
+            raise ValueError(f"{path}:{line}: '{lost.group(0)}' has § where a LaTeX backslash belongs")
+        atom = yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         validator.validate(atom)
         key = atom["id"]
         if key in catalog or path.stem != key or atom["cluster"] != path.parent.name:
@@ -106,6 +114,41 @@ def check(emit_lean_checks=False, report=False):
             if "technique" in step and catalog[step["technique"]]["kind"] != "technique":
                 raise ValueError(f"{key}: invalid technique occurrence")
             preceding.add(step["id"])
+
+        # The fields of the gluing contract. All are optional, so that the inherited
+        # catalogue stays valid; an atom that records one must record it consistently.
+        if atom.get("title", "").endswith(".") or "\n" in atom.get("title", "") + atom.get("gist", ""):
+            raise ValueError(f"{key}: a title has no final full stop, and title and gist are one line each")
+        if "title" in atom and re.match(r"\s*(\*\*[^*\n]+\*\*\s*$|#)", atom["body"].split("\n", 1)[0]):
+            raise ValueError(f"{key}: the body of a titled atom must not open with its own heading")
+        if "title" in atom:
+            for ref in re.findall(r"\[\[([^\]|#]+)", atom["body"] + atom.get("gist", "")):
+                if ref not in catalog:
+                    raise ValueError(f"{key}: tagged reference [[{ref}]] does not resolve")
+        position = 0
+        names = set()
+        for part in atom.get("parts", []):
+            # A part begins at a line of the body holding its title alone, in italics.
+            found = re.search(rf"(?m)^\*{re.escape(part['title'])}\.?\*[ \t]*$", atom["body"][position:])
+            if part["id"] in names or not found:
+                raise ValueError(f"{key}: part {part['id']} is repeated, out of order, or has no heading line in the body")
+            names.add(part["id"])
+            position += found.end()
+        for row in atom.get("hypotheses", []):
+            if not set(row["used_in"]) <= preceding or not (row["used_in"] or row.get("note")):
+                raise ValueError(f"{key}: hypothesis {row['hypothesis']!r} names an unknown step, or is unused without a note")
+        for tag in atom.get("techniques", []):
+            span = tag.get("span", "whole")
+            if span != "whole" and (not set(span) <= preceding or "steps" not in atom):
+                raise ValueError(f"{key}: technique span {span} names an unknown step")
+            if "span" in tag and catalog.get(tag["atom"], {}).get("kind") != "technique":
+                raise ValueError(f"{key}: a technique tag with a span must name a technique atom")
+        for target in atom.get("components", []):
+            if target == key or catalog.get(target, {}).get("kind") != "technique":
+                raise ValueError(f"{key}: component {target} is not another technique atom")
+        for row in atom.get("exercises", []):
+            if row["atom"] == key or catalog.get(row["atom"], {}).get("kind") is None:
+                raise ValueError(f"{key}: exercises an unknown atom {row['atom']}")
 
     prerequisites = {key: [edge["atom"] for edge in atom.get("requires", [])]
                      for key, atom in catalog.items() if atom.get("requires")}

@@ -2,13 +2,39 @@ id: grp.products.false-quotient-lifts-to-subgroup
 kind: refuted-claim
 cluster: products
 status: draft
+title: Not every normal subgroup has a complement
+gist: The quotient by a normal subgroup need not reappear as a subgroup that meets each coset once.
 body: |-
-  **False: "every normal subgroup has a complement", that is, "if $N \trianglelefteq G$ then $G$ has a subgroup $H \cong G/N$ with $G = N \rtimes H$."**
+  *The false claim*
 
-  *Why it is tempting.* The quotient $G/N$ is built from $G$, and a complement, when there is one, is a copy of $G/N$ inside $G$ ([[grp.products.semidirect-unique-factorisation]]). One can always choose one element from each coset of $N$.
+  Every normal subgroup has a complement; that is, if $N \trianglelefteq G$ then $G$ has a subgroup $H \cong G/N$ with $G = N \rtimes H$.
+
+  *Why it is tempting*
+
+  The quotient $G/N$ is built from $G$, and a complement, when there is one, is a copy of $G/N$ inside $G$ ([[grp.products.semidirect-unique-factorisation]]). One can always choose one element from each coset of $N$.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Choosing one element from each coset always succeeds, and it is easy to take the chosen set for a subgroup.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 503
   last: 511
 references:
 - grp.products.semidirect-unique-factorisation
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The claim asserts that a subgroup satisfying the two conditions of that definition exists for every normal $N$.
+- atom: grp.products.semidirect-unique-factorisation
+  capability: read
+  reason: The temptation rests on its conclusion that a complement, when it exists, is isomorphic to $G/N$.
+relations:
+- relation: contrasts-with
+  target: grp.products.complement-is-transversal-subgroup
+  reason: A transversal of N always exists, by choosing one element in each coset; that statement says a complement is a transversal that is also a subgroup, which is the part the claim takes for granted.
+- relation: contrasts-with
+  target: grp.products.complement-lifts-element-orders
+  reason: That statement gives a condition every complemented N satisfies, an element of the right order in each coset, and the witness of this claim fails it.

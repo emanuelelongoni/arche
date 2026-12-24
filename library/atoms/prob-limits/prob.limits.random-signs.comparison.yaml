@@ -1,0 +1,22 @@
+id: prob.limits.random-signs.comparison
+kind: comparison
+cluster: prob-limits
+status: draft
+title: A general theorem or one inequality
+gist: One proof is an application of a strong theorem, and the other one shows directly that late partial sums stay
+  close.
+body: |-
+  The proof [[prob.limits.random-signs.proof-by-martingales]] is short, because the work was done before. It uses only that each step is fair, so it works for signs that depend on the past, as long as they are fair given the past.
+
+  The proof [[prob.limits.random-signs.proof-by-a-maximal-inequality]] needs no crossings and no limits of integrals. It also tells how far the later partial sums are from $S_m$, with a probability.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- prob.limits.random-signs.proof-by-martingales
+- prob.limits.random-signs.proof-by-a-maximal-inequality
+requires:
+- atom: prob.limits.random-signs
+  capability: read
+  reason: Know series with random signs.

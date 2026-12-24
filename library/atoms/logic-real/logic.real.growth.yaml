@@ -1,0 +1,19 @@
+id: logic.real.growth
+kind: statement
+cluster: logic-real
+status: draft
+title: Definable functions grow like powers
+gist: A function that is described by a formula with polynomials is a root of a polynomial, so it cannot grow like
+  the exponential function.
+body: |-
+  Let $f:\mathbb R\to\mathbb R$ be a function whose graph is $\{(x,y):\varphi(x,y)\}$ for a formula $\varphi$ in the language of ordered fields with real constants. There is a polynomial $P\ne0$ in two variables with $P(x,f(x))=0$ for all $x$, and there are $N$ and $x_0$ with $|f(x)|\le x^N$ for all $x\ge x_0$.
+
+  In particular the exponential function and the sine are not definable in this language.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.real.elimination
+  capability: read
+  reason: Know that quantifiers can be removed.

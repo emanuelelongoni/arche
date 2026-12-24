@@ -1,0 +1,24 @@
+id: prob.graphs.giant
+kind: statement
+cluster: prob-graphs
+status: draft
+title: The birth of the giant
+gist: When the mean number of neighbours passes one, a single part with a fixed proportion of all points appears.
+body: |-
+  (Erdős and Rényi) Let $c>0$ be fixed and $p=\frac cn$. Let $L_1\ge L_2\ge\cdots$ be the numbers of vertices of the components of $G(n,p)$.
+
+  (a) If $c<1$, there is a constant $K$ such that $L_1\le K\ln n$ with high probability.
+
+  (b) If $c>1$, there is exactly one $\beta$ with $0<\beta<1$ and $1-\beta=e^{-c\beta}$. For each $\varepsilon>0$ we have with high probability
+  $$\Bigl|\frac{L_1}n-\beta\Bigr|\le\varepsilon,\qquad\frac{L_2}n\le\varepsilon.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.graphs.model
+  capability: read
+  reason: Know the graphs G(n,p).
+- atom: prob.finite.galton-watson
+  capability: read
+  reason: Know when a family dies out.

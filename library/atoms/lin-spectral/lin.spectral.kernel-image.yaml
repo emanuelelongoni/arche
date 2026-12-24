@@ -1,0 +1,18 @@
+id: lin.spectral.kernel-image
+kind: statement
+cluster: lin-spectral
+status: draft
+title: The kernel of the adjoint
+gist: What an operator misses is exactly what its adjoint kills.
+body: |-
+  Let $T$ be an operator on an inner product space $V$ of finite dimension over $\mathbb R$ or $\mathbb C$. Then
+  $$\ker T^*=(\operatorname{im}T)^\perp,\qquad\operatorname{im}T^*=(\ker T)^\perp.$$
+  So $V=\operatorname{im}T\oplus\ker T^*$, and $T$ and $T^*$ have the same rank. The equation $Tv=b$ has a solution if and only if $b$ is perpendicular to every solution of $T^*w=0$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.adjoint
+  capability: read
+  reason: Move an operator across the inner product.

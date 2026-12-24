@@ -1,0 +1,37 @@
+id: dev.grp.actions.coset-spaces.kernel-is-the-core.check-10
+development: dev.grp.actions.coset-spaces.kernel-is-the-core
+about:
+  atom: grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside
+capability: reconstruct
+form: match
+question: |-
+  Let $H$ be a subgroup of $G$ and let $\mathcal{K}$ be the kernel of the action of $G$ on the left cosets of $H$. The proof through normal subgroups reaches four conclusions in turn. Without looking back at it, match each conclusion with the fact from which the proof obtains it.
+match:
+  left:
+  - "$\\mathcal{K}$ is a normal subgroup of $G$"
+  - "$\\mathcal{K} \\subseteq H$"
+  - "every normal subgroup $N$ of $G$ with $N \\subseteq H$ is contained in $\\mathcal{K}$"
+  - "$\\mathcal{K}$ is the core of $H$"
+  right:
+  - "the stabiliser of the coset H is H"
+  - "the largest normal subgroup of G inside H is unique, and the core is one"
+  - "the kernel of a homomorphism is a normal subgroup"
+  - "naH = a(a⁻¹na)H = aH for n in N and a in G"
+  answer: [2, 0, 3, 1]
+explanation: |-
+  *Step 1.* The action is a homomorphism from $G$ to the group of permutations of $G/H$, and $\mathcal{K}$ is its kernel; kernels are normal.
+
+  *Step 2.* An element of $\mathcal{K}$ fixes every coset, so it fixes the coset $H$ and lies in the stabiliser of that coset, which is $H$.
+
+  *Step 3.* For $n \in N$ and $a \in G$, the element $a^{-1}na$ is in $N$ because $N$ is normal, and so in $H$; then $naH = a(a^{-1}na)H = aH$. So $n$ fixes every coset.
+
+  *Step 4.* By Steps 1 to 3, $\mathcal{K}$ is a normal subgroup of $G$ inside $H$ that contains every other. The core has the same property, and two subgroups that each contain the other are equal.
+
+  No other matching will do: the fact about the stabiliser of one coset says nothing about normality or about $N$, the computation with $n$ and $a$ is about a subgroup $N$ and concludes that it lies in $\mathcal{K}$, and the fact about a largest subgroup can only identify $\mathcal{K}$ once the first three conclusions are in hand.
+lean:
+  path: lean/Arche/Developments/ActionsCosetSpacesKernelIsTheCore/Check10.lean
+  declaration: Arche.Developments.ActionsCosetSpacesKernelIsTheCore.Check10.certificate
+  scope: "Proves normality from the permutation kernel, inclusion from fixing H, maximality by conjugating each element, and equality by uniqueness. Matching facts to prose and excluding alternative textual matches are not formal claims."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

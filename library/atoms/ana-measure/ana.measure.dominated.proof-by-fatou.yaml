@@ -1,0 +1,52 @@
+id: ana.measure.dominated.proof-by-fatou
+kind: proof
+cluster: ana-measure
+status: draft
+title: Apply Fatou's lemma to the gap
+gist: The difference between twice the bound and the error is nonnegative, so it cannot gain mass in the limit.
+body: |-
+  *The idea*
+
+  Fatou's lemma is an inequality in one direction. Apply it to a function in which the error occurs with a minus sign.
+
+  *The argument*
+
+  Change the functions on a set of measure $0$, so that all assumptions hold everywhere. Then $|f|\le g$, so $f$ is integrable.
+
+  *Step 1.* We have $\int|f_n-f|\,d\mu\to0$. The functions $2g-|f_n-f|$ are nonnegative and tend to $2g$. By [[ana.measure.fatou]]
+  $$\int2g\,d\mu\le\liminf\int(2g-|f_n-f|)\,d\mu=\int2g\,d\mu-\limsup\int|f_n-f|\,d\mu.$$
+  As $\int2g\,d\mu$ is finite, the upper limit is $0$. The second claim follows from $\left|\int f_n\,d\mu-\int f\,d\mu\right|\le\int|f_n-f|\,d\mu$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.dominated
+requires:
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Compare the integral of a limit with a limit of integrals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\int|f_n-f|\,d\mu\to0$.
+  title: The error tends to zero
+hypotheses:
+- hypothesis: $|f_n|\le g$.
+  used_in:
+  - s1
+- hypothesis: $g$ is integrable.
+  used_in:
+  - s1
+- hypothesis: $f_n\to f$ almost everywhere.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/Dominated.lean
+  declaration: Arche.Lessons.MeasureTheory.Dominated.byFatou
+  scope: For complex functions, almost-everywhere bounds give integrability and Fatou applied to twice the majorant
+    minus the absolute error forces the limsup of the error integrals to vanish. The integral norm inequality gives
+    convergence of integrals without explicitly redefining functions on null sets.

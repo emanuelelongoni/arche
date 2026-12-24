@@ -1,0 +1,28 @@
+id: dev.grp.actions.fixed-point-congruence.modulo-p.check-03
+development: dev.grp.actions.fixed-point-congruence.modulo-p
+about:
+  atom: grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+capability: explain
+form: match
+question: |-
+  The proof by orbit sizes has three steps. For each hypothesis of the theorem, choose the step at which the proof first calls on it.
+match:
+  left:
+  - "The order of $G$ is $p^n$"
+  - "The number $p$ is a prime"
+  - "The set $X$ is finite"
+  right: ["Step 1", "Step 2", "Step 3"]
+  answer: [0, 1, 2]
+explanation: |-
+  Step 1 writes the size of an orbit as $p^n / |G_x|$, and for that it needs the order of $G$. It would be as true with any number in the place of $p$.
+
+  Step 2 lists the divisors of $p^n$ as $1, p, \dots, p^n$, and that list is right because $p$ is a prime. For a number that is not a prime it can be wrong: $2$ divides $4^1$, and $2$ is neither a power of $4$ nor a multiple of $4$.
+
+  Step 3 uses the orbit equation, which is an equation between whole numbers and is stated for a finite set. Steps 1 and 2 concern one orbit at a time, and an orbit of a finite group is finite whether or not $X$ is.
+lean:
+  path: lean/Arche/Developments/ActionsFixedPointCongruenceModuloP/Check03.lean
+  declaration: Arche.Developments.ActionsFixedPointCongruenceModuloP.Check03.certificate
+  scope: "Orbit finiteness and the size formula on arbitrary sets without primality, the prime-power divisor list and composite counterexample, and the finite orbit equation. First use of a hypothesis in the written argument is a reading judgment."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

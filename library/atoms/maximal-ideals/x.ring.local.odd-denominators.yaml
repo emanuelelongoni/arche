@@ -1,0 +1,27 @@
+id: x.ring.local.odd-denominators
+kind: problem
+cluster: maximal-ideals
+status: draft
+title: Fractions with odd denominators
+gist: Determine invertibility and locality in a subring candidate of the rational numbers.
+body: Let $A$ consist of all rational numbers admitting a representation $a/b$ with $a,b\in\mathbb Z$ and $b$ odd.
+  Show that $A$ is a ring under the rational operations, find its nonunits and prove that it is local.
+requires:
+- atom: ring.local
+  capability: read
+  reason: Test invertibility with inverses that remain in the specified set.
+- atom: ring.split.ideals
+  capability: read
+  reason: Check whether the nonunits form a proper ideal.
+source:
+  path: library/evidence/local-criteria.md
+  original: true
+references: []
+exercises:
+- atom: ring.local
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

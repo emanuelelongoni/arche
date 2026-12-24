@@ -1,0 +1,36 @@
+id: ana.ergodic.van-der-corput.proof
+kind: proof
+cluster: ana-ergodic
+status: draft
+title: Average first over a short window
+gist: A mean over a long time does not change much if each vector is replaced by a mean over a short window.
+body: |-
+  *The idea*
+
+  The square of a short sum contains the products of the vectors with their shifts.
+
+  *The argument*
+
+  *Step 1.* The claim holds. Let $|u_n|\le B$ and $H\ge1$. Then $\frac1N\sum_{n\le N}u_n$ and $\frac1N\sum_{n\le N}\frac1H\sum_{h=1}^Hu_{n+h}$ differ by at most $\frac{2HB}N$. By the inequality of Cauchy and Schwarz the square of the norm of the second one is at most
+  $$\frac1N\sum_{n\le N}\Bigl|\frac1H\sum_{h=1}^Hu_{n+h}\Bigr|^2=\frac1{H^2}\sum_{h,k=1}^H\frac1N\sum_{n\le N}\langle u_{n+h},u_{n+k}\rangle.$$
+  For $h\ne k$ the inner means tend to $0$ for $N\to\infty$, by the assumption, up to a shift by $\min(h,k)$ places. The members with $h=k$ contribute at most $\frac{B^2}H$. So the upper limit of $\bigl|\frac1N\sum u_n\bigr|^2$ is at most $\frac{B^2}H$ for each $H$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.ergodic.van-der-corput
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds.
+  title: Windows
+lean:
+  path: lean/Arche/Lessons/Ergodic/VanDerCorput.lean
+  declaration: Arche.Lessons.Ergodic.VanDerCorput.vanDerCorput
+  scope: For real or complex inner product spaces the bounded sequence starts at index zero. The proof bounds the
+    window error, applies Cauchy–Schwarz and expands the square using real parts, with diagonal bound B²/H and vanishing
+    shifted off-diagonal terms.

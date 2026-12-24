@@ -1,0 +1,54 @@
+id: ring.noncomm.small-powers.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Squares lie in the centre
+gist: Insert sums into the equation, and in the case of cubes first show that all squares commute with everything.
+body: |-
+  *The idea*
+
+  The equation holds for all elements, so also for sums. This gives relations between two elements.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. From $x+x=(x+x)^2=4x^2=4x$ we get $2x=0$. From $x+y=(x+y)^2=x+xy+yx+y$ we get $xy=-yx=yx$.
+
+  *Step 2.* If $x^3=x$ for all $x$, every $e\in R$ with $e^2=e$ commutes with all elements. An element with $y^2=0$ is $0$, because $y=y^3$. For $x\in R$ let $y=ex-exe$. Then $ye=0$ and $ey=y$. So $y^2=y(ey)=(ye)y=0$, and $ex=exe$. In the same way $xe=exe$.
+
+  *Step 3.* Part (b) holds. We have $(x^2)^2=x^3x=x^2$. So by the second step all squares are central. Therefore $(x+x^2)^2=x^2+2x^3+x^4=2x^2+2x$ is central, and so $2x$ is central. Further
+  $$x+x^2=(x+x^2)^3=x^3+3x^4+3x^5+x^6=x+3x^2+3x+x^2.$$
+  So $3x=-3x^2$ is central. So $x=3x-2x$ is central. $\blacksquare$
+
+  *Remarks*
+
+  Jacobson proved the same for every ring in which each $x$ satisfies $x^n=x$ with some $n>1$ that may depend on $x$. The proof uses the structure theory of rings. For division rings it is close to the theorem that finite division rings are commutative.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.small-powers
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Squares
+- id: s2
+  output: If $x^3=x$ for all $x$, every $e\in R$ with $e^2=e$ commutes with all elements.
+  title: Idempotents are central
+- id: s3
+  output: Part (b) holds.
+  title: Cubes
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/SmallPowers.lean
+  declaration: Arche.Lessons.NoncommutativeRings.SmallPowers.certificate
+  scope: Expanding sums gives characteristic dividing two and commutativity for the square identity. For the cube
+    identity, square-zero elements vanish, idempotents are central, and the expansions give centrality of twice
+    and three times every element.

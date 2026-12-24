@@ -1,0 +1,74 @@
+id: ring.splitting.family.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Retaining the factors already found
+gist: A linear factorisation remains valid after another field extension, so adjoining roots for a new
+  polynomial preserves all earlier splittings.
+body: |-
+  *The idea*
+
+  Choosing unrelated extensions would leave the roots in different fields. Instead take the field already obtained for part of the list as the starting point for the next polynomial.
+
+  *The argument*
+
+  *Step 1.* All but the next polynomial split in a common extension $E$. Induct on the length of the list. With no polynomials, $F$ itself works. Otherwise set aside one polynomial $p$ and apply the induction hypothesis to the remaining list. This gives $E$ over $F$ in the sense of [[fld.tower.extension]].
+
+  *Step 2.* All the polynomials split together over a field $L$. View $p$ over $E$. Its leading coefficient is still nonzero by [[fld.choices.embedding]]. Apply [[ring.splitting.one]] there to obtain $L$ over $E$ splitting $p$. For each earlier polynomial, an equality $p_j=c_j\prod_k(X-a_{jk})$ in $E[X]$ remains an equality in $L[X]$, since the coefficient map preserves products [[ring.content.maps]]. Thus all the splittings hold over the same extension of $F$. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 16
+  last: 16
+references: []
+requires:
+- atom: fld.tower.extension
+  capability: apply
+  reason: Start from the original field and compose successive inclusions.
+- atom: fld.choices.embedding
+  capability: apply
+  reason: Keep the next polynomial nonconstant over E.
+- atom: ring.splitting.one
+  capability: apply
+  reason: Split the polynomial set aside over the field already obtained.
+- atom: ring.content.maps
+  capability: apply
+  reason: Carry each earlier product of linear factors into the final field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Separate one member
+  output: All but the next polynomial split in a common extension $E$.
+  after: []
+- id: s2
+  title: Extend again
+  output: All the polynomials split together over a field $L$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/SplitTower.lean
+  declaration: Arche.RootCopy.splitFamily
+  scope: List induction including the empty list. Uses splitOne for the next polynomial and Splits.map
+    with Polynomial.map_map for all earlier ones. Mathlib also admits constants.
+proves: ring.splitting.family
+hypotheses:
+- hypothesis: The list is finite.
+  used_in:
+  - s1
+- hypothesis: The coefficient ring is a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Each listed polynomial is nonconstant.
+  used_in:
+  - s2
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Decrease the number of polynomials by one before choosing the extension for the removed member.
+  span:
+  - s1
+  - s2

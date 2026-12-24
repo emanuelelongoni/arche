@@ -1,0 +1,1222 @@
+/* What the reader makes: writing on any page, whiteboards and the desk. And the page of a theorem. */
+
+/* ── The page of a theorem ───────────────────────────────────────────────────────────────── */
+.page--folio {
+  max-width: 1120px;
+}
+@media (min-width: 1000px) and (max-width: 1339.98px) {
+  /* Room for the stem of the way through. */
+  .page--folio {
+    padding-left: 72px;
+  }
+}
+@media (min-width: 1340px) {
+  /* Room for the words of the way through, at the left. */
+  .page--folio {
+    margin-left: max(236px, calc(50vw - 560px));
+  }
+}
+.page .tasks {
+  max-width: 42rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: task var(--from, 0);
+}
+.page .more .tasks {
+  --from: 6;
+}
+.page .tasks li {
+  counter-increment: task;
+  position: relative;
+  margin: 0;
+  padding: 11px 0 11px 42px;
+  border-top: var(--hairline) solid var(--rule-strong);
+  line-height: 1.45;
+}
+.tasks li::before {
+  content: counter(task);
+  position: absolute;
+  left: 4px;
+  font-style: italic;
+  color: var(--ink-4);
+}
+.tasks a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.tasks a:hover {
+  color: var(--canopy);
+}
+.folio__head {
+  max-width: var(--measure);
+  margin-bottom: 26px;
+}
+.page .folio__head h1 {
+  margin: 4px 0 0;
+}
+.folio__says,
+.page--folio > .answer,
+.page--folio > .solution,
+.page--folio > .atom {
+  max-width: 40rem;
+}
+.folio__says {
+  font-size: 21px;
+}
+.page--folio > .lean {
+  max-width: 40rem;
+}
+.folio__part {
+  margin-top: 84px;
+}
+.page .folio__part h2 {
+  font-size: 26px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.2;
+  margin: 0 0 18px;
+}
+.page .folio__part > .rows,
+.folio__part > .more {
+  max-width: 44rem;
+}
+.folio__two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 56px;
+}
+.page .more > summary {
+  font-size: 16px;
+}
+
+/* The proofs lie side by side, closed; the one that is opened takes the width. */
+.routes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-auto-flow: dense;
+  gap: 0 44px;
+  align-items: start;
+}
+.page details.route {
+  margin: 0;
+  border-top: 1px solid var(--moss);
+  padding: 16px 0 26px;
+}
+.route[open] {
+  grid-column: 1 / -1;
+}
+.page .route > summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  font-style: normal;
+  color: var(--ink);
+}
+.route > summary::-webkit-details-marker {
+  display: none;
+}
+.route > summary b {
+  display: block;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.route > summary b::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 12px;
+  border-right: 1.4px solid var(--sage);
+  border-bottom: 1.4px solid var(--sage);
+  transform: translateY(-4px) rotate(45deg);
+  transition: transform var(--dur-fast);
+}
+.route[open] > summary b::after {
+  transform: translateY(0) rotate(225deg);
+}
+.route > summary:hover b {
+  color: var(--canopy);
+}
+.route > summary > span {
+  display: block;
+  margin-top: 6px;
+  max-width: 34rem;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.route__in {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+  gap: 56px;
+  margin-top: 22px;
+}
+.route__in > aside {
+  font-size: 15.5px;
+  line-height: 1.42;
+  color: var(--ink-3);
+}
+.route__in h4 {
+  margin: 26px 0 6px;
+  font-size: 15.5px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+}
+.page .route__in aside :is(ul, ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.page .route__in aside li {
+  margin: 0 0 7px;
+}
+.route__in aside .katex {
+  font-size: 1em;
+}
+/* The steps as a stem: a bud for each. */
+.page .route__steps {
+  counter-reset: step;
+  position: relative;
+}
+.route__steps::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  bottom: 14px;
+  width: 1px;
+  background: var(--rule-strong);
+}
+.page .route__steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 5px 34px;
+}
+.route__steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 21px;
+  height: 21px;
+  line-height: 21px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--canopy);
+  background: var(--air);
+  border-radius: 50%;
+}
+.route__in small {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-4);
+}
+.route__steps small {
+  margin-left: 0.5em;
+  white-space: nowrap;
+}
+.page .apart {
+  margin-top: 6px;
+  max-width: 40rem;
+}
+
+/* The statement among its neighbours. Up is stronger, down is weaker. */
+.compass {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 300px) minmax(0, 1fr);
+  grid-template-areas: ". n ." "w here e" ". s .";
+  column-gap: 44px;
+  align-items: center;
+  margin-top: 30px;
+}
+.compass__side--n {
+  grid-area: n;
+}
+.compass__side--s {
+  grid-area: s;
+}
+.compass__side--w {
+  grid-area: w;
+}
+.compass__side--e {
+  grid-area: e;
+}
+.compass__side--n,
+.compass__side--s {
+  justify-self: center;
+  width: 340px;
+  margin: 0 -40px;
+}
+.compass__here {
+  isolation: isolate;
+  grid-area: here;
+  position: relative;
+  margin: 0;
+  padding: 74px 0;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 23px;
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--canopy-deep);
+}
+.compass__here > span {
+  display: block;
+  padding: 24px 26px;
+  background: var(--canopy-tint);
+  border-radius: 0 44px 0 44px;
+}
+.compass__here svg {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  height: calc(100% - 12px);
+  width: 260px;
+  margin-left: -130px;
+  z-index: -1;
+  fill: var(--moss);
+}
+.compass:not([data-has~="n"]) .n,
+.compass:not([data-has~="s"]) .s {
+  display: none;
+}
+.compass:not([data-has~="n"]) .compass__here {
+  padding-top: 0;
+}
+.compass:not([data-has~="s"]) .compass__here {
+  padding-bottom: 0;
+}
+.compass__side h3 {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-4);
+}
+.page .compass__side ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.page .compass__side li {
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+.compass__side a {
+  text-decoration: none;
+}
+.compass__side a:hover {
+  text-decoration: underline;
+}
+.compass__side small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14.5px;
+  line-height: 1.38;
+  color: var(--ink-3);
+}
+.compass__side--light {
+  margin-top: 44px;
+  max-width: 44rem;
+}
+@media (max-width: 1100px) {
+  .route__in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+}
+@media (max-width: 860px) {
+  .compass {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .compass__here {
+    padding: 58px 0;
+    align-self: center;
+    width: min(300px, 100%);
+  }
+  .compass__side--n,
+  .compass__side--s {
+    width: auto;
+    margin: 0;
+    align-self: stretch;
+  }
+  .compass__side--w,
+  .compass__side--e {
+    order: 5;
+    margin-top: 26px;
+  }
+  .folio__part {
+    margin-top: 60px;
+  }
+  .folio__says {
+    font-size: 19px;
+  }
+}
+
+/* A theorem in a reading: its name is the way to its page. */
+.page .atom__open {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+.atom__open .atom__title {
+  display: block;
+}
+.atom__open:hover .atom__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--moss);
+}
+
+/* ── Writing ─────────────────────────────────────────────────────────────────────────────── */
+body {
+  position: relative;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: clip;
+}
+.layer__ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mix-blend-mode: multiply;
+}
+[data-writing] {
+  cursor: crosshair;
+  -webkit-user-select: none;
+  user-select: none;
+}
+[data-writing="hand"] {
+  cursor: grab;
+}
+[data-writing] :is(a, summary, label, p, h1, h2, h3) {
+  cursor: inherit;
+}
+[data-writing] .plant__stage canvas {
+  cursor: crosshair !important;
+}
+[data-writing="hand"] .plant__stage canvas {
+  cursor: grab !important;
+}
+
+/* The pencil case. */
+.case {
+  position: fixed;
+  z-index: 8;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  max-width: calc(100vw - 20px);
+  box-sizing: border-box;
+  padding: 5px 6px;
+  background: color-mix(in srgb, var(--air-2) 88%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: 26px;
+  box-shadow: 0 18px 44px -26px rgba(33, 51, 40, 0.4);
+  animation: rise var(--dur-base) var(--ease-out);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    margin-bottom: -10px;
+  }
+}
+.case > span {
+  display: flex;
+  align-items: center;
+}
+.case > span + span {
+  margin-left: 5px;
+  padding-left: 5px;
+  border-left: var(--hairline) solid var(--rule-strong);
+}
+.case :is(button, a) {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.case :is(button, a):hover {
+  color: var(--ink);
+  background: var(--air-3);
+}
+.case button[aria-pressed="true"] {
+  color: var(--canopy-deep);
+  background: var(--canopy-tint);
+}
+.case button[disabled] {
+  opacity: 0.3;
+  pointer-events: none;
+}
+.case svg,
+.own svg,
+.card__acts svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.case__inks button {
+  width: 32px;
+}
+.case__inks i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+}
+.case__inks button[aria-pressed="true"] {
+  background: none;
+}
+.case__inks button[aria-pressed="true"] i {
+  outline: 1.5px solid var(--ink-3);
+  outline-offset: 3px;
+}
+.case--shut {
+  left: auto;
+  right: 18px;
+  transform: none;
+  padding: 0;
+  border-radius: 50%;
+}
+@media (max-width: 700px) {
+  .case:not(.case--shut) {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 344px;
+    row-gap: 0;
+  }
+}
+
+/* What is placed: notes, whiteboards, links, live objects. */
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: auto;
+  font-size: 17px;
+  line-height: 1.42;
+  color: var(--ink);
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  width: max-content;
+  max-width: 320px;
+}
+.card .katex {
+  font-size: 1.02em;
+}
+.card__text {
+  padding: 4px 8px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--air) 82%, transparent);
+  color: var(--canopy-deep);
+  cursor: text;
+}
+.card__text:hover {
+  background: var(--air-2);
+}
+.card__text p {
+  margin: 0 0 0.5em;
+}
+.card__text p:last-child {
+  margin: 0;
+}
+.card[data-editing] {
+  z-index: 3;
+  width: 340px;
+  max-width: 340px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--glass-shadow);
+  cursor: default;
+}
+.card--object {
+  max-width: none;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-lg);
+}
+.card__link {
+  display: block;
+  padding: 9px 14px 10px;
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-left: 2px solid var(--moss);
+  border-radius: var(--r-sm);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.card__link small {
+  display: block;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-4);
+}
+.card__link:hover {
+  border-color: var(--canopy);
+}
+.card__board {
+  display: block;
+  width: 200px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.card__board > span:last-child {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+  font-style: italic;
+}
+.card__gone {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-4);
+}
+.thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  box-sizing: border-box;
+  background: var(--air-2) radial-gradient(circle, var(--rule-strong) 0.7px, transparent 1px) 0 0 / 12px 12px;
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-lg);
+}
+.thumb rect {
+  fill: var(--air-3);
+  stroke: var(--moss);
+}
+.card__board:hover .thumb,
+.boards__face:hover .thumb {
+  border-color: var(--canopy);
+}
+.card__acts {
+  position: absolute;
+  right: -14px;
+  top: -14px;
+}
+[data-writing="eraser"] .card,
+[data-writing="eraser"] .card * {
+  cursor: pointer;
+}
+[data-writing="eraser"] .card:hover {
+  opacity: 0.45;
+}
+.gone {
+  position: fixed;
+  z-index: 8;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  max-width: calc(100vw - 32px);
+  width: max-content;
+  margin: 0;
+  padding: 9px 18px 10px;
+  font-size: 16px;
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 60px -34px rgba(33, 51, 40, 0.45);
+}
+.gone button {
+  margin-left: 14px;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--moss);
+  background: none;
+  color: var(--canopy);
+  font: inherit;
+  cursor: pointer;
+}
+.card__acts button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: 50%;
+  background: var(--air-2);
+  color: var(--ink-4);
+  cursor: pointer;
+}
+/* A finger needs more room than the eye. */
+.card__acts button::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.card:is(:hover, :focus-within) .card__acts button {
+  color: var(--ink);
+  border-color: var(--ink-4);
+}
+.card__acts button:hover {
+  background: var(--air-3);
+}
+
+/* Finding a place to link to. */
+.popup {
+  position: fixed;
+  z-index: 9;
+  width: 320px;
+  padding: 10px;
+  box-sizing: border-box;
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 60px -34px rgba(33, 51, 40, 0.45);
+}
+.finder input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  background: var(--air);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+}
+.finder ul,
+ul.finder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 260px;
+  overflow: auto;
+}
+.finder input + ul {
+  margin-top: 6px;
+}
+.finder li button {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.finder li button:is(:hover, :focus-visible) {
+  background: var(--air-3);
+}
+.finder small {
+  display: block;
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--ink-4);
+}
+.finder__none {
+  padding: 7px 10px;
+  font-style: italic;
+  color: var(--ink-4);
+}
+
+/* ── Mathematics by hand or by keyboard ──────────────────────────────────────────────────── */
+.mathfield__ways {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 8px;
+}
+.mathfield__ways button,
+.pad__acts button,
+.boards__acts button,
+.rows__let {
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  background: none;
+  color: var(--ink-4);
+  font: inherit;
+  font-size: 15px;
+  font-style: italic;
+  cursor: pointer;
+}
+.mathfield__ways button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--moss);
+}
+.mathfield textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  resize: none;
+  overflow: hidden;
+  font: inherit;
+  line-height: 1.5;
+  color: inherit;
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+  -webkit-user-select: text;
+  user-select: text;
+}
+.mathfield textarea::placeholder {
+  font-style: italic;
+  color: var(--ink-5);
+}
+.mathfield textarea:focus {
+  outline: none;
+  border-color: var(--canopy);
+}
+.mathfield__signs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 6px;
+}
+.mathfield__signs button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--ink-3);
+  font-family: KaTeX_Main, "STIX Two Text", serif;
+  font-size: 18px;
+  cursor: pointer;
+}
+.mathfield__signs button:hover {
+  background: var(--canopy-tint);
+  color: var(--ink);
+}
+.mathfield__shown {
+  margin-top: 12px;
+  padding-left: 14px;
+  border-left: 2px solid var(--moss-soft);
+}
+.mathfield__shown p {
+  margin: 0 0 0.6em;
+}
+.mathfield[data-small] {
+  font-size: 16px;
+}
+.mathfield[data-small] .mathfield__signs button {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 3px;
+  font-size: 16px;
+}
+.pad svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+  touch-action: none;
+  cursor: crosshair;
+  fill: var(--ink);
+}
+.pad__rule {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.page .pad__acts,
+.pad__acts {
+  display: flex;
+  gap: 18px;
+  margin: 6px 0 0;
+}
+.handview {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  fill: var(--ink);
+}
+.page details.answer {
+  margin: 18px 0;
+}
+.answer > div {
+  margin-top: 12px;
+}
+.page .answer__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  font-size: 15.5px;
+}
+.answer__acts span {
+  flex: 1 1 200px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.sheet .answer {
+  display: none;
+}
+
+/* ── A live object ───────────────────────────────────────────────────────────────────────── */
+.pairs {
+  font-size: 15px;
+  line-height: 1.35;
+}
+.aside .pairs,
+.live .pairs {
+  cursor: default;
+}
+.live {
+  margin: 34px 0;
+  padding: 20px 22px;
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-lg);
+}
+.pairs__set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-bottom: 14px;
+}
+.pairs__set label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pairs__set label:first-child {
+  flex-basis: 100%;
+}
+.pairs select {
+  max-width: 190px;
+  padding: 3px 4px;
+  font: inherit;
+  color: inherit;
+  background: var(--air);
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+}
+.pairs__grid {
+  display: grid;
+  gap: 3px;
+}
+.pairs__grid button,
+.pairs__side,
+.pairs__corner {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--air-3);
+  color: var(--ink-2);
+  font: inherit;
+  text-align: center;
+  white-space: nowrap;
+  transition: background var(--dur-fast);
+}
+.pairs__side,
+.pairs__corner {
+  background: none;
+  font-style: italic;
+  color: var(--ink-4);
+}
+.pairs__grid button,
+.pairs__tally button {
+  cursor: pointer;
+}
+.pairs__grid button[aria-pressed="true"] {
+  background: var(--canopy);
+  color: var(--canopy-fg);
+}
+.pairs__tally {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2px 4px;
+  margin: 16px 0 0;
+}
+.pairs__tally button {
+  padding: 2px 3px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 13.5px;
+}
+.pairs__tally span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 3px;
+}
+.pairs__tally i {
+  width: 9px;
+  height: 9px;
+  border-radius: 0 60% 0 60%;
+  background: var(--moss);
+}
+.pairs__tally [aria-pressed="true"] {
+  color: var(--ink);
+}
+.pairs__tally [aria-pressed="true"] i {
+  background: var(--canopy-deep);
+}
+.page .pairs__say,
+.pairs__say {
+  margin: 12px 0 0;
+}
+
+.slides {
+  font-size: 15px;
+}
+.slides__grid {
+  display: grid;
+  align-items: center;
+  gap: 7px 3px;
+}
+.slides__grid button {
+  justify-self: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 1.2px solid var(--sage);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.slides__grid button[aria-pressed="true"] {
+  background: var(--canopy);
+  border-color: var(--canopy);
+  color: var(--canopy-fg);
+}
+.slides__name {
+  padding-right: 8px;
+  text-align: right;
+  font-size: 13.5px;
+  color: var(--ink-4);
+}
+.slides__grid > i {
+  justify-self: center;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--air-4);
+  transform: scale(0.45);
+  transition: all var(--dur-base) var(--ease-out);
+}
+.slides__grid > i[data-on] {
+  background: var(--canopy);
+  transform: none;
+}
+.slides__grid > i[data-met] {
+  background: var(--miss);
+}
+
+/* ── A whiteboard ────────────────────────────────────────────────────────────────────────── */
+.board {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.board__stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  background: var(--air-2) radial-gradient(circle, rgba(33, 51, 40, 0.2) 0.8px, transparent 1.1px);
+}
+.board__title {
+  min-width: 0;
+  width: 22ch;
+  padding: 4px 6px;
+  margin-left: -6px;
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: var(--r-sm);
+  text-overflow: ellipsis;
+}
+.board__title:is(:hover, :focus) {
+  background: var(--air-3);
+  outline: none;
+}
+
+/* ── The desk ────────────────────────────────────────────────────────────────────────────── */
+.own {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+.top__side + .own {
+  margin-left: 0;
+}
+.own :is(button, a) {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.own :is(button, a):hover {
+  color: var(--ink);
+  background: var(--air-3);
+}
+.own [aria-pressed="true"] {
+  color: var(--canopy);
+}
+.own [aria-pressed="true"] path {
+  fill: var(--canopy-tint);
+}
+@media (max-width: 999.98px) {
+  /* The contents button of a reading stands in this corner. */
+  body:has(.way) .own {
+    margin-right: 92px;
+  }
+}
+.page--desk {
+  max-width: 900px;
+}
+.desk section {
+  margin-top: 56px;
+}
+.page .desk h2 {
+  font-size: 26px;
+  font-weight: 400;
+  margin: 0 0 14px;
+}
+.page .boards {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 34px 30px;
+}
+/* Whiteboards made on a whiteboard hang from it. */
+.page .boards .boards {
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 14px 0 0 14px;
+  padding-left: 18px;
+  border-left: 1px solid var(--moss);
+}
+.boards .boards .thumb {
+  max-width: 150px;
+}
+.page .boards > li {
+  margin: 0;
+}
+.boards__face {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.boards__face > span:last-child {
+  display: block;
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.page .boards__from,
+.page .boards__acts {
+  margin: 3px 0 0;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+.boards__acts {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+}
+.boards__acts button {
+  font-size: 14.5px;
+}
+.desk q {
+  display: block;
+  font-style: italic;
+  color: var(--ink-4);
+  quotes: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.desk time {
+  font-size: 14.5px;
+  color: var(--ink-4);
+}
+.rows time {
+  margin-left: 0.7em;
+}
+.page .solutions {
+  list-style: none;
+  padding: 0;
+}
+.page .solutions > li {
+  margin: 0;
+  padding: 14px 0;
+  border-top: var(--hairline) solid var(--rule-strong);
+}
+.desk > .draft {
+  margin-top: 72px;
+}
+@media print {
+  .case,
+  .own {
+    display: none;
+  }
+}

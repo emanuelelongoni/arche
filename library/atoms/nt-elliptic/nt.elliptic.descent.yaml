@@ -1,0 +1,18 @@
+id: nt.elliptic.descent
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: The group modulo doubles is finite
+gist: If all points of order two are rational, a point is a double exactly if three numbers are squares.
+body: |-
+  Let $e_1,e_2,e_3$ be different integers with the sum $0$ and $E:y^2=(x-e_1)(x-e_2)(x-e_3)$. For $P=(x,y)\in E(\mathbb Q)$ let
+  $$\varphi_i(P)=x-e_i\in\mathbb Q^\times/\mathbb Q^{\times2}\quad(x\ne e_i),\qquad\varphi_i\bigl((e_i,0)\bigr)=(e_i-e_j)(e_i-e_k)\quad(\{i,j,k\}=\{1,2,3\}),$$
+  and $\varphi_i(O)=1$. Then $\varphi=(\varphi_1,\varphi_2,\varphi_3)$ is a homomorphism from $E(\mathbb Q)$ to $(\mathbb Q^\times/\mathbb Q^{\times2})^3$ with the kernel $2E(\mathbb Q)$ and a finite image. So $E(\mathbb Q)/2E(\mathbb Q)$ is finite.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.two-torsion
+  capability: read
+  reason: Know points of order two.

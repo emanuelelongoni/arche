@@ -1,0 +1,50 @@
+id: ana.contract.compact-weak.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: The point that moves least
+gist: If the point that moves least moved at all, its image would move less.
+body: |-
+  *The idea*
+
+  Consider the distance $d(x,Tx)$. It has a least value. The point $Tx$ moves less than $x$, unless $x$ is fixed.
+
+  *The argument*
+
+  *Step 1.* The map $T$ has a fixed point. The function $f(x)=d(x,Tx)$ is continuous, since $|f(x)-f(y)|\le d(x,y)+d(Tx,Ty)\le2d(x,y)$. By [[ana.contract.compact]] it has a least value at some $p$. If $Tp\ne p$, then $f(Tp)=d(Tp,T(Tp))<d(p,Tp)=f(p)$, a contradiction.
+
+  *Step 2.* There is only one fixed point. For two different ones $d(p,p')=d(Tp,Tp')<d(p,p')$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.compact-weak
+requires:
+- atom: ana.contract.compact
+  capability: apply
+  reason: Find the least value of the displacement.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $T$ has a fixed point.
+  title: Existence
+- id: s2
+  output: There is only one fixed point.
+  title: Uniqueness
+hypotheses:
+- hypothesis: $K$ is compact and not empty.
+  used_in:
+  - s1
+- hypothesis: $T$ brings different points closer.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Contractions/Power.lean
+  declaration: Arche.Lessons.Contractions.Power.compactWeak
+  scope: The displacement is 2-Lipschitz and attains a minimum by compactness. Strict decrease forces the minimizer
+    to be fixed and precludes two distinct fixed points.

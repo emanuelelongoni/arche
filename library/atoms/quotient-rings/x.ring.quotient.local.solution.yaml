@@ -1,0 +1,91 @@
+id: x.ring.quotient.local.solution
+kind: solution
+cluster: quotient-rings
+status: draft
+title: Which maximal ideals contain a power?
+gist: The quotient by $M^k$ has unique maximal ideal $M/M^k$ in the commutative case. For two-sided maximal
+  ideals the unit test can fail.
+body: |-
+  *Answer*
+
+  The commutative quotient is local, with maximal ideal $M/M^k$. To find its competitors, look upstairs. Any maximal ideal containing $M^k$ must contain each element of $M$ because it contains its $k$th power. In the noncommutative case the zero ideal of $M_2(\mathbb F_2)$ is maximal among proper two-sided ideals, yet two nonunits in the quotient sum to $1$.
+
+  *The argument*
+
+  *Step 1.* $M/M^k$ is maximal in $R/M^k$. Since $k\ge1$, every product of $k$ members of $M$ lies in $M$, so $M^k\subseteq M$ by [[ring.crt.sums]]. Under the ideal correspondence [[ring.quotient.ideals]], $M/M^k$ corresponds to $M$. It is proper, and the only ideal strictly above it corresponds to $R$ by maximality [[ring.maximal.definition]].
+
+  *Step 2.* $M/M^k$ is the unique maximal ideal. Any maximal ideal of the quotient lifts by that same correspondence to a maximal ideal $N$ of $R$ containing $M^k$. Commutativity gives primality of $N$ by [[ring.spec.maximal]]. For every $x\in M$ we have
+  $$x^k\in M^k\subseteq N\quad\Longrightarrow\quad x\in N$$
+  by [[ring.spec.powers]]. Hence $M\subseteq N$, forcing equality since $M$ is maximal and $N$ proper. Passing back to the quotient identifies its only maximal ideal.
+
+  *Step 3.* Two-sided maximality does not suffice for the unit test. Take $R=M_2(\mathbb F_2)$, $M=(0)$ and $k=1$ as in [[ring.quotient.false-local.witness]]. A nonzero ideal contains a matrix $A$ with some entry $A_{ij}=1$. Writing $E_{uv}$ for a single $1$ in position $(u,v)$ and zeros elsewhere, two-sided absorption gives
+  $$E_{ui}AE_{jv}=E_{uv}.$$
+  In particular the ideal contains $E_{11}+E_{22}=1$ and equals $R$. Thus $M$ is maximal among proper two-sided ideals. Modulo $M^1=0$ the two nonzero elements $E_{11},E_{22}$ still sum to $1$. Each kills the other by multiplication, so neither can have an inverse. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 33
+  last: 33
+references: []
+requires:
+- atom: ring.crt.sums
+  capability: apply
+  reason: Recognise the sums of products generating the ideal power.
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Identify maximal ideals by the interval above the power.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Use properness and exclusion of larger proper ideals.
+- atom: ring.spec.maximal
+  capability: apply
+  reason: Apply the prime power test to the maximal ideal above the given ideal power.
+- atom: ring.spec.powers
+  capability: apply
+  reason: Recover an arbitrary member of the original ideal from its power.
+- atom: ring.quotient.false-local.witness
+  capability: apply
+  reason: Test the unrestricted version by two complementary projections.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Locate a maximal ideal
+  output: $M/M^k$ is maximal in $R/M^k$.
+- id: s2
+  title: Exclude all competitors
+  output: $M/M^k$ is the unique maximal ideal.
+  after:
+  - s1
+- id: s3
+  title: Test a matrix quotient
+  output: Two-sided maximality does not suffice for the unit test.
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.powerExercise
+  scope: powerLocal uses the interval correspondence and prime power membership. matrixFailure checks the matrix
+    units and the two nonunits in the quotient by zero. The conjunction gives both answers.
+solves: x.ring.quotient.local
+hypotheses:
+- hypothesis: $R$ is commutative with identity in the first question.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $M$ is maximal.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $k\ge1$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The second question uses two-sided ideals in a ring with identity.
+  used_in:
+  - s3
+relations:
+- relation: illuminates
+  target: ring.quotient.maximal-power
+  reason: The maximal ideal correspondence identifies the unique maximal ideal of this quotient.

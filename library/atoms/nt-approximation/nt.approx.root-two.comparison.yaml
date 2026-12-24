@@ -1,0 +1,24 @@
+id: nt.approx.root-two.comparison
+kind: comparison
+cluster: nt-approximation
+status: draft
+title: Divisibility or size
+gist: Two proofs look at factors of two, and the third looks at how small an integer can be.
+body: |-
+  The proof by parity [[nt.approx.root-two.proof-by-parity]] needs only even and odd numbers. For $\sqrt3$ or $\sqrt{10}$ it must be adapted each time.
+
+  The proof by counting twos [[nt.approx.root-two.proof-by-counting-twos]] replaces the reduced fraction by an invariant. It works at once for roots of higher degree and for other primes.
+
+  The proof by small powers [[nt.approx.root-two.proof-by-small-powers]] uses no divisibility. Its principle, that no integer lies strictly between $0$ and $1$, is behind most proofs of irrationality. It serves for $e$ and $\pi$, where no equation between integers is available [[nt.approx.e]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.approx.root-two.proof-by-parity
+- nt.approx.root-two.proof-by-counting-twos
+- nt.approx.root-two.proof-by-small-powers
+requires:
+- atom: nt.approx.root-two
+  capability: read
+  reason: Know why the equation $p^2=2q^2$ matters.

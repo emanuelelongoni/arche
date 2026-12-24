@@ -1,0 +1,16 @@
+id: nt.padic.absolute-value
+kind: definition
+cluster: nt-padic
+status: draft
+title: Absolute values and the size of a number at a prime
+gist: At a prime p a number is small if it is divisible by a high power of p.
+body: |-
+  An *absolute value* on a field $K$ is a function $K\to[0,\infty)$, written $x\mapsto|x|$, with these properties for all $x,y\in K$: $|x|=0$ only for $x=0$; $|xy|=|x||y|$; and $|x+y|\le|x|+|y|$. It is called *nonarchimedean* if even $|x+y|\le\max(|x|,|y|)$. It is *trivial* if $|x|=1$ for all $x\ne0$. Two absolute values are *equivalent* if one is a power of the other with a positive exponent. The distance of $x$ and $y$ is $|x-y|$.
+
+  Let $p$ be a prime. Every rational $x\ne0$ can be written as $x=p^v\frac ab$ with integers $v,a,b$ such that $p$ divides neither $a$ nor $b$. The number $v=v_p(x)$ depends only on $x$. The *$p$-adic absolute value* is
+  $$|x|_p=p^{-v_p(x)},\qquad|0|_p=0.$$
+  It is nonarchimedean: if $p^v$ divides $x$ and $y$, it divides $x+y$. For example $|18|_3=\frac19$, $|\frac56|_3=3$ and $|7|_3=1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []

@@ -1,0 +1,61 @@
+id: ana.measure.hahn-banach.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: One dimension at a time
+gist: To extend by one vector one has to choose a number between two bounds, and Zorn's lemma does the rest.
+body: |-
+  *The idea*
+
+  The value at one new vector has to satisfy infinitely many conditions, some from below and some from above. All lower bounds are at most all upper bounds.
+
+  *The argument*
+
+  *Step 1.* If $v\notin U$, then $f$ can be extended to $U+\mathbb Rv$ with the same bound. For $x,y\in U$ we have $f(x)+f(y)=f(x+y)\le p(x-v)+p(y+v)$. So $f(x)-p(x-v)\le p(y+v)-f(y)$. So there is a real number $c$ with
+  $$f(x)-p(x-v)\le c\le p(y+v)-f(y)\qquad\text{for all }x,y\in U.$$
+  Let $F(x+tv)=f(x)+tc$. For $t>0$ we have $F(x+tv)=t\big(f(\tfrac xt)+c\big)\le t\,p(\tfrac xt+v)=p(x+tv)$. For $t=-s<0$ we have $F(x-sv)=s\big(f(\tfrac xs)-c\big)\le s\,p(\tfrac xs-v)=p(x-sv)$.
+
+  *Step 2.* The extension $F$ exists. Order the set of all extensions $(W,g)$ of $f$ to subspaces $W\supseteq U$ with $g\le p$ on $W$: $(W,g)\le(W',g')$ if $W\subseteq W'$ and $g'=g$ on $W$. A nonempty chain has an upper bound, defined on the union of its subspaces. By [[grp.order.zorn]] there is a maximal $(W,F)$. By the first step $W=V$.
+
+  *Step 3.* The second claim holds. Let $p(y)=\|y\|$, $U=\mathbb Rx$ and $f(tx)=t\|x\|$. Then $f\le p$ on $U$. The extension satisfies $F(y)\le\|y\|$ and $-F(y)=F(-y)\le\|y\|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.hahn-banach
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find an extension that cannot be extended further.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $v\notin U$, then $f$ can be extended to $U+\mathbb Rv$ with the same bound.
+  title: One more vector
+- id: s2
+  output: The extension $F$ exists.
+  title: A maximal extension
+  after:
+  - s1
+- id: s3
+  output: The second claim holds.
+  title: Normed spaces
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f\le p$ on $U$.
+  used_in:
+  - s1
+- hypothesis: $p(x+y)\le p(x)+p(y)$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/HahnBanach.lean
+  declaration: Arche.Lessons.MeasureTheory.HahnBanach.extend
+  scope: The interval of admissible values, both scalar signs and Zorn’s lemma on unions of partial maps give a
+    real linear extension dominated by the sublinear function. The companion theorem norming applies it to the line
+    through a nonzero vector and proves both norm inequalities and equality there.

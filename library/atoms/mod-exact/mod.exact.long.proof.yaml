@@ -1,0 +1,55 @@
+id: mod.exact.long.proof
+kind: proof
+cluster: mod-exact
+status: draft
+title: Use the snake lemma twice
+gist: The first use gives exact rows of cycles and quotients, and the second one connects them.
+body: |-
+  *The idea*
+
+  The map $d$ goes from $C_n$ modulo boundaries to the cycles in $C_{n-1}$. Its kernel is $H_n$ and its cokernel is $H_{n-1}$. This is exactly what the snake lemma needs.
+
+  *The argument*
+
+  *Step 1.* For every $n$ the sequences
+  $$A_n/B_n(A)\to B_n/B_n(B)\to C_n/B_n(C)\to0\qquad\text{and}\qquad0\to Z_{n-1}(A)\to Z_{n-1}(B)\to Z_{n-1}(C)$$
+  are exact. Apply [[mod.exact.snake]] to $d$ between the short exact sequences in the degrees $n+1$ and $n$. The first sequence consists of the cokernels. The second consists of the kernels of $d$ between the degrees $n-1$ and $n-2$.
+
+  *Step 2.* The map $d$ induces a map $C_n/B_n(C)\to Z_{n-1}(C)$ with the kernel $H_n(C)$ and the cokernel $H_{n-1}(C)$, and the same holds for $A$ and $B$. It is well defined, since $dd=0$. The kernel is $Z_n(C)/B_n(C)$. The image is $B_{n-1}(C)$.
+
+  *Step 3.* The long sequence is exact. Apply [[mod.exact.snake]] to the two rows of the first step and the vertical maps of the second. This gives the exact sequence from $H_n(A)$ to $H_{n-1}(C)$ with six terms. Do this for all $n$. Each homology module except the ends of a piece has both neighbours in some piece, and the pieces overlap in three terms. The description of $\partial$ is the one in the snake lemma. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.long
+requires:
+- atom: mod.exact.snake
+  capability: apply
+  reason: Produce exact rows, and connect neighbouring degrees.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $n$ the sequences $A_n/B_n(A)\to B_n/B_n(B)\to C_n/B_n(C)\to0\qquad\text{and}\qquad0\to Z_{n-1}(A)\to
+    Z_{n-1}(B)\to Z_{n-1}(C)$.
+  title: Exact rows
+- id: s2
+  output: The map $d$ induces a map $C_n/B_n(C)\to Z_{n-1}(C)$ with the kernel $H_n(C)$ and the cokernel $H_{n-1}(C)$,
+    and the same holds for $A$ and $B$.
+  title: Kernels and cokernels
+- id: s3
+  output: The long sequence is exact.
+  title: The long sequence
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/ExactSequences/LongExact.lean
+  declaration: Arche.Lessons.ExactSequences.LongExact.certificate
+  scope: Applies the snake lemma to obtain the quotient and cycle rows, identifies the induced differential’s kernel
+    and cokernel with homology and applies the lemma again with the lift formula. Arbitrary four consecutive degrees
+    give the overlapping six-term pieces without packaging an indexed infinite sequence.

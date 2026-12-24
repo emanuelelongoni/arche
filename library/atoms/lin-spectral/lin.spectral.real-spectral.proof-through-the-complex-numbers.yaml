@@ -1,0 +1,68 @@
+id: lin.spectral.real-spectral.proof-through-the-complex-numbers
+kind: proof
+cluster: lin-spectral
+status: draft
+title: A complex eigenvalue that turns out to be real
+gist: The complex numbers supply an eigenvalue, and symmetry brings it back to the real line.
+body: |-
+  *The idea*
+
+  Over the real numbers a polynomial may have no root. Over the complex numbers the characteristic polynomial has one. A symmetric matrix is self-adjoint also on complex vectors, so the root is real.
+
+  *The argument*
+
+  Use induction on $\dim V$. For $V=\{0\}$ the empty basis will do. Let $n=\dim V\ge1$, and let $A$ be the matrix of $T$ in an orthonormal basis. It is real and symmetric [[lin.spectral.adjoint]].
+
+  *Step 1.* There is a real $\lambda$ with $\det(\lambda I-A)=0$. The polynomial $\det(tI-A)$ has degree $n\ge1$, so it has a root $\lambda\in\mathbb C$. Then $\lambda I-A$ is not invertible over $\mathbb C$, and $Az=\lambda z$ for some $z\ne0$ in $\mathbb C^n$. The matrix $A$ equals its conjugate transpose, so it is a self-adjoint operator on $\mathbb C^n$. By [[lin.spectral.self-adjoint-real]] $\lambda$ is real.
+
+  *Step 2.* The operator $T$ has an eigenvector in $V$. The real matrix $\lambda I-A$ has determinant $0$, so it is not invertible over $\mathbb R$ [[lin.pivot.unit]]. So there is $x\ne0$ in $\mathbb R^n$ with $Ax=\lambda x$. It is the list of coordinates of an eigenvector of $T$.
+
+  *Step 3.* The space $V$ has an orthonormal basis of eigenvectors. Divide the eigenvector by its length. The complement of its line is invariant by [[lin.spectral.self-adjoint-real]] and has an orthonormal basis of eigenvectors by induction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.real-spectral
+requires:
+- atom: lin.spectral.self-adjoint-real
+  capability: apply
+  reason: Know that the eigenvalue is real, and pass to the perpendicular subspace.
+- atom: lin.spectral.adjoint
+  capability: apply
+  reason: Describe $T$ by a symmetric matrix.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: Find an eigenvector where a determinant is zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a real $\lambda$ with $\det(\lambda I-A)=0$.
+  title: An eigenvalue exists and is real
+- id: s2
+  output: The operator $T$ has an eigenvector in $V$.
+  title: A real eigenvector
+  after:
+  - s1
+- id: s3
+  output: The space $V$ has an orthonormal basis of eigenvectors.
+  title: Go on in the complement
+  after:
+  - s2
+hypotheses:
+- hypothesis: $T$ is self-adjoint.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $V$ has finite dimension over $\mathbb R$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Spectral/SelfAdjoint.lean
+  declaration: Arche.Lessons.Spectral.SelfAdjoint.byComplex
+  scope: A complex characteristic root of the extended symmetric matrix is real by the inner product argument. The
+    real characteristic root criterion yields an eigenvector in the original space, followed by normalization, induction
+    on the perpendicular and matrix diagonalization in matrixComplex.

@@ -1,0 +1,39 @@
+id: x.geo.discrete.centre-point.solution
+kind: solution
+cluster: geo-discrete
+status: draft
+title: One point from each group
+gist: A common point of the hulls of many groups has at least one point of each group on every side.
+body: |-
+  *The answer*
+
+  A common point of the hulls in Tverberg's theorem has this property. For $d=1$ it is a median.
+
+  *The argument*
+
+  *Step 1.* Let $r$ be the smallest integer with $r\ge\frac n{d+1}$. The set $X$ can be divided into $r$ nonempty groups whose convex hulls have a common point $c$. For $r=1$ take any point of $X$. For $r\ge2$ we have $r-1<\frac n{d+1}$, so $(r-1)(d+1)+1\le n$. Apply the theorem to as many points as it needs, and put the other points into any group.
+
+  *Step 2.* Every closed half-space $H$ with $c\in H$ contains at least $r$ points of $X$. If $H$ contained no point of a group, this group would lie in the complement of $H$, which is convex. Then $c$ would lie there too. So $H$ contains a point of each group. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.geo.discrete.centre-point
+requires:
+- atom: geo.discrete.tverberg
+  capability: apply
+  reason: Divide the set into many groups with a common point.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $r$ be the smallest integer with $r\ge\frac n{d+1}$.
+  title: The groups
+- id: s2
+  output: Every closed half-space $H$ with $c\in H$ contains at least $r$ points of $X$.
+  title: Half-spaces
+  after:
+  - s1

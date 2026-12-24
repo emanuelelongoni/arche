@@ -1,0 +1,21 @@
+id: ring.euclid.units
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Which elements have least norm?
+gist: The nonzero elements of minimum norm in a Euclidean pair are exactly the units.
+body: |-
+  Let $(R,\delta)$ be a Euclidean pair as in [[ring.euclid.norm]]. A unit is an element with a multiplicative inverse as in [[ring.content.criteria]]. For $a\ne0$,
+  $$\bigl(\forall b\in R\setminus\{0\},\ \delta(a)\le\delta(b)\bigr)
+  \quad\Longleftrightarrow\quad a\text{ is a unit}.$$
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Compare only nonzero elements in the norm domain.
+- atom: ring.content.criteria
+  capability: read
+  reason: Use invertibility as the unit test.

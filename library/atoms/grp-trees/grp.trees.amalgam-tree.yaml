@@ -1,0 +1,22 @@
+id: grp.trees.amalgam-tree
+kind: statement
+cluster: grp-trees
+status: draft
+title: The tree of an amalgam
+gist: The cosets of the two factors are the vertices of a tree on which the amalgam acts.
+body: Let $A$ be a common subgroup of $G$ and $H$, and let $P=G*_AH$. Let $X$ be the graph whose vertices are the
+  cosets $xG$ and $xH$ with $x\in P$, and which has for each coset $xA$ one edge that joins $xG$ and $xH$. Then
+  $X$ is a tree. $P$ acts on it by multiplication from the left, and no edge is reversed. The elements that fix
+  the vertex $xG$ form the subgroup $xGx^{-1}$, and those that fix $xH$ form $xHx^{-1}$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.trees.amalgam-normal-form
+  capability: read
+  reason: Know reduced sequences.
+relations:
+- relation: generalises
+  target: grp.free.free-product-coset-tree
+  reason: There the common subgroup is trivial.

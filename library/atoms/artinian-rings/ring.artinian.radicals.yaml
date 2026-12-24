@@ -1,0 +1,33 @@
+id: ring.artinian.radicals
+kind: statement
+cluster: artinian-rings
+status: draft
+title: The two radicals of a commutative Artinian ring
+gist: The Jacobson radical of a commutative Artinian ring consists exactly of its nilpotent elements.
+body: |-
+  For a commutative Artinian ring $R$ [[ring.chains.conditions]], let $J(R)$ denote the intersection of its maximal ideals [[ring.maximal.definition]], the Jacobson radical [[ring.jacobson]]. If there are no maximal ideals, the empty intersection is $R$. Then
+  $$J(R)=\operatorname{Nil}(R)=\{a\in R:a\text{ is nilpotent}\}.$$
+  Here $\operatorname{Nil}(R)$ is the nilradical [[ring.nilradical]] described by [[ring.spec.radical]] and nilpotence refers to individual elements [[ring.spec.nil]].
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.nilradical
+  capability: read
+  reason: Compare the corresponding intersection over prime ideals.
+- atom: ring.jacobson
+  capability: read
+  reason: Interpret the symbol for the intersection over maximal ideals.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Require the chain condition identifying the two ideal families.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Specify the family defining the Jacobson radical.
+- atom: ring.spec.radical
+  capability: read
+  reason: Read the nilradical as the intersection over the primes.
+- atom: ring.spec.nil
+  capability: read
+  reason: Distinguish nilpotence of each element from nilpotence of an ideal.

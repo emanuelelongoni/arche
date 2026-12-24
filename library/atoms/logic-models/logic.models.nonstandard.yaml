@@ -1,0 +1,21 @@
+id: logic.models.nonstandard
+kind: statement
+cluster: logic-models
+status: draft
+title: Numbers beyond all numbers
+gist: There is a countable structure in which the same sentences are true as in the natural numbers, but which has
+  infinitely large elements.
+body: |-
+  Let $L$ be the language with $+,\cdot,<,0,1$.
+
+  (a) There is a countable structure $N$ that is elementarily equivalent to $\mathbb N$ and contains an element $c$ that is larger than $0$, $1$, $1+1$, $1+1+1$, and so on.
+
+  (b) Regard $\mathbb N$ as the subset of $N$ of these last elements. If $\varphi(x)$ is a formula, with values in $N$ allowed for other variables, and $N\models\varphi(n)$ for all $n\in\mathbb N$, then $N\models\varphi(d)$ for some $d\in N\setminus\mathbb N$. So $\mathbb N$ cannot be defined in $N$ by a formula.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.models.compactness
+  capability: read
+  reason: Know how models are found.

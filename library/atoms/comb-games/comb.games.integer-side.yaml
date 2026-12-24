@@ -1,0 +1,20 @@
+id: comb.games.integer-side
+kind: statement
+cluster: comb-games
+status: draft
+title: Rectangles with an integer side
+gist: If a rectangle is made of rectangles that each have an integer side, it has an integer side itself.
+body: Let a rectangle $R$ be divided into finitely many rectangles whose sides are parallel to those of $R$. If
+  each of them has a side whose length is an integer, then $R$ has a side whose length is an integer.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.games.bars
+  capability: read
+  reason: Know the case of bars.
+relations:
+- relation: generalises
+  target: comb.games.bars
+  reason: Divide all lengths by k to get the claim for bars.

@@ -1,0 +1,46 @@
+id: geo.riemann-surfaces.sphere.proof
+kind: proof
+cluster: geo-riemann-surfaces
+status: draft
+title: Remove zeros and poles
+gist: Dividing by a rational function with the same zeros and poles leaves a function without poles, which is constant.
+body: |-
+  *The idea*
+
+  Zeros and poles determine a function up to a factor.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Rational functions are meromorphic also at $\infty$. Let $f\ne0$ be meromorphic. As the sphere is compact, there are finitely many zeros and poles. Let $R=\prod(z-a_i)^{m_i}$ over those in $\mathbb C$, with $m_i<0$ for poles. Then $\frac fR$ has no zeros or poles in $\mathbb C$. If it has no pole at $\infty$, it is constant by [[geo.riemann-surfaces.degree]] (c). Otherwise this holds for $\frac Rf$.
+
+  *Step 2.* Part (b) holds. Count the preimages of $0$. In $\mathbb C$ there are $\deg P$, with orders. At $\infty$ the function has a zero of order $\deg Q-\deg P$ if this is positive, and no zero otherwise. The sum is $\max(\deg P,\deg Q)$.
+
+  *Step 3.* Part (c) holds. An isomorphism has the degree $1$. By the first two parts it is $\frac{az+b}{cz+d}$, not constant, so $ad-bc\ne0$. Conversely such maps have the degree $1$, so they are bijective. For different $p,q,r\in\mathbb C$ the map $\frac{(z-p)(q-r)}{(z-r)(q-p)}$ sends them to $0,1,\infty$; if one of them is $\infty$, omit the two factors that contain it. If there are two such maps $S,T$, then $ST^{-1}=\frac{az+b}{cz+d}$ fixes $0,1,\infty$. So $b=0$, $c=0$ and $a=d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.riemann-surfaces.sphere
+requires:
+- atom: geo.riemann-surfaces.degree
+  capability: apply
+  reason: See that a function without poles is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Rational functions
+- id: s2
+  output: Part (b) holds.
+  title: The degree
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Automorphisms
+  after:
+  - s2

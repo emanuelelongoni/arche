@@ -1,0 +1,23 @@
+id: x.nt.sieves.few-classes
+kind: problem
+cluster: nt-sieves
+status: draft
+title: A set in few classes modulo every small prime
+gist: Bound a set of integers that occupies only few residue classes modulo each prime up to a small limit.
+body: Let $N\ge2$ and $y=2304(\ln N)^2$. Let $A\subseteq\{1,\ldots,N\}$ be a set whose elements lie in at most $\sqrt
+  p$ classes modulo $p$, for each prime $p\le y$. Show that $|A|\le C\ln N$ with an absolute constant $C$. Why does
+  it not help here to use one single prime?
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.chebyshev-order
+  capability: read
+  reason: Know the order of the number of primes.
+exercises:
+- atom: nt.sieves.gallagher
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,25 @@
+id: ring.artinian.primes
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Prime and maximal ideals in an Artinian ring
+gist: In a commutative Artinian ring the prime ideals and maximal ideals coincide.
+body: Let $P$ be an ideal [[ring.split.ideals]] of a commutative Artinian ring $R$ [[ring.chains.conditions]].
+  Then $P$ is prime [[ring.spec.prime]] if and only if $P$ is maximal [[ring.maximal.definition]].
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Allow any ideal before imposing either properness test.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Impose the descending chain condition on the ambient ring.
+- atom: ring.spec.prime
+  capability: read
+  reason: Use the elementwise test on products.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Use maximality among proper ideals.

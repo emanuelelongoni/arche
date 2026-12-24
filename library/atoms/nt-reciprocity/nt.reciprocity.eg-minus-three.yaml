@@ -1,0 +1,56 @@
+id: nt.reciprocity.eg-minus-three
+kind: example
+cluster: nt-reciprocity
+status: draft
+title: Primes for which minus three is a square
+gist: Reciprocity turns a question about infinitely many moduli into one about the remainders modulo three.
+body: |-
+  *The question*
+
+  Let $p>3$ be a prime. For which $p$ is $-3$ a square modulo $p$? For a single $p$ one can make a list of the squares. The law answers the question for all $p$ together.
+
+  *The computation*
+
+  Since $\frac{3-1}2=1$, the law [[nt.reciprocity.reciprocity]] says $\bigl(\frac3p\bigr)=(-1)^{(p-1)/2}\bigl(\frac p3\bigr)$. By [[nt.reciprocity.minus-one]] the sign is $\bigl(\frac{-1}p\bigr)$. Multiplying gives
+  $$\Bigl(\frac{-3}p\Bigr)=\Bigl(\frac{-1}p\Bigr)\Bigl(\frac3p\Bigr)=\Bigl(\frac p3\Bigr).$$
+  Modulo $3$ the only nonzero square is $1$. So $-3$ is a square modulo $p$ if and only if $p\equiv1\pmod3$.
+
+  *A check*
+
+  For $p=7$ we have $2^2=4\equiv-3$. For $p=13$ we have $6^2=36\equiv-3$, since $39=3\cdot13$. For $p=5$ the class of $-3$ is $2$, and the nonzero squares are $1$ and $4$.
+
+  *The number three itself*
+
+  From the same formula, $\bigl(\frac3p\bigr)=1$ exactly if $\bigl(\frac{-1}p\bigr)=\bigl(\frac p3\bigr)$. Either $p\equiv1$ modulo both $4$ and $3$, or $p\equiv-1$ modulo both. So $3$ is a square modulo $p$ if and only if $p\equiv\pm1\pmod{12}$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.reciprocity
+  capability: apply
+  reason: Exchange the primes $3$ and $p$.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Evaluate the symbol of $-1$.
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Split the symbol of $-3$.
+relations:
+- relation: illuminates
+  target: nt.reciprocity.reciprocity
+  reason: The sign in the law disappears when $3$ is replaced by $-3$.
+parts:
+- id: the-question
+  title: The question
+- id: the-computation
+  title: The computation
+- id: a-check
+  title: A check
+- id: the-number-three-itself
+  title: The number three itself
+lean:
+  path: lean/Arche/Lessons/Reciprocity/SmallPrimes.lean
+  declaration: Arche.Lessons.Reciprocity.SmallPrimes.minusThreeExample
+  scope: For every prime greater than three, applies reciprocity and the minus-one formula to characterize squares
+    of −3 by residue 1 modulo 3 and of 3 by residues ±1 modulo 12. Includes the checks at 7, 13 and 5.

@@ -1,0 +1,19 @@
+id: ring.artinian.power-implies-nil
+kind: statement
+cluster: artinian-rings
+status: draft
+title: A nilpotent ideal is nil
+gist: If an ideal power vanishes, its exponent kills every element of the ideal.
+body: Let $I$ be a nilpotent two-sided ideal [[ring.crt.nilpotent]] of a ring with identity. If $s\ge1$ and
+  $I^s=(0)$, then $a^s=0$ for every $a\in I$. Thus $I$ is nil [[ring.artinian.nil]].
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.nilpotent
+  capability: read
+  reason: Choose a positive exponent annihilating the ideal.
+- atom: ring.artinian.nil
+  capability: read
+  reason: Read the conclusion as elementwise nilpotence.

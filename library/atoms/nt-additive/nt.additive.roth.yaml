@@ -1,0 +1,21 @@
+id: nt.additive.roth
+kind: statement
+cluster: nt-additive
+status: draft
+title: Roth's theorem
+gist: A set that contains a fixed part of the first N integers contains three numbers with equal distances if N
+  is large.
+body: For every $\delta>0$ there is $N_1$ such that for all $N\ge N_1$ every set $A\subseteq\{1,\ldots,N\}$ with
+  at least $\delta N$ elements contains three numbers $x,x+d,x+2d$ with $d\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.additive.increment
+  capability: read
+  reason: Know how to find a denser piece.
+relations:
+- relation: generalises
+  target: comb.ramsey.van-der-waerden
+  reason: If the integers are coloured, one colour has a positive part.

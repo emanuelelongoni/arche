@@ -1,0 +1,48 @@
+id: ana.elliptic.equation.proof
+kind: proof
+cluster: ana-elliptic
+status: draft
+title: Cancel the pole
+gist: A combination of powers is chosen so that the pole at zero disappears, and then the function is constant.
+body: |-
+  *The idea*
+
+  An elliptic function is determined up to a constant by its principal parts.
+
+  *The argument*
+
+  *Step 1.* Near $0$ we have $\wp(z)=\frac1{z^2}+3G_4z^2+5G_6z^4+\cdots$. For $|z|<|\omega|$ the geometric series gives $\frac1{(z-\omega)^2}-\frac1{\omega^2}=\sum_{k\ge1}\frac{(k+1)z^k}{\omega^{k+2}}$. Add over $\omega$. For odd $k$ the sums are $0$, because $\omega$ and $-\omega$ cancel.
+
+  *Step 2.* The equation holds. By the first step
+  $$\wp'(z)^2=\frac4{z^6}-\frac{24G_4}{z^2}-80G_6+\cdots,\qquad4\wp(z)^3=\frac4{z^6}+\frac{36G_4}{z^2}+60G_6+\cdots.$$
+  So $\wp'^2-4\wp^3+60G_4\wp$ is $-140G_6$ plus a function that vanishes at $0$. This elliptic function has no poles. By [[ana.elliptic.liouville]] it is the constant $-140G_6$.
+
+  *Step 3.* The claims on the roots hold. Let $\eta$ be one of the three half periods. As $\wp'$ is odd and $2\eta\in\Lambda$, we have $\wp'(\eta)=-\wp'(-\eta)=-\wp'(\eta)$, so $\wp'(\eta)=0$. By the equation $e_1,e_2,e_3$ are roots of the cubic polynomial. The function $\wp-\wp(\eta)$ has a zero of order at least $2$ at $\eta$. As $\wp$ has the order $2$, it has no other zeros in a parallelogram, by [[ana.elliptic.liouville]] (c). So $e_1,e_2,e_3$ are different. The number $g_2^3-27g_3^2$ is $16$ times the product of the squares of their differences. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.elliptic.equation
+requires:
+- atom: ana.elliptic.liouville
+  capability: apply
+  reason: Conclude that a function without poles is constant, and count zeros.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Near $0$ we have $\wp(z)=\frac1{z^2}+3G_4z^2+5G_6z^4+\cdots$.
+  title: The expansion at zero
+- id: s2
+  output: The equation holds.
+  title: The equation
+  after:
+  - s1
+- id: s3
+  output: The claims on the roots hold.
+  title: The roots
+  after:
+  - s2

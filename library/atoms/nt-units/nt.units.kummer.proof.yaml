@@ -1,0 +1,73 @@
+id: nt.units.kummer.proof
+kind: proof
+cluster: nt-units
+status: draft
+title: Factor, take a root, compare with the conjugate
+gist: The factors of a sum of two powers are powers as ideals, regularity makes them powers of numbers, and a congruence
+  modulo p gives the contradiction.
+body: |-
+  *The idea*
+
+  $x^p+y^p=\prod_{i=0}^{p-1}(x+\zeta^iy)$ with $\zeta=e^{2\pi i/p}$. If the factors are coprime, each of them should be a $p$-th power up to a unit. This is true for ideals. For a regular prime it is true for numbers too.
+
+  *The argument*
+
+  Let $x^p+y^p=z^p$, where $p$ divides none of $x,y,z$. We may assume that they have no common divisor. Then any two of them have none.
+
+  *Step 1.* We have $p\ne3$. For a number $x$ that is not divisible by $3$ the cube is $\equiv\pm1\pmod9$. A sum of two such numbers is $0$, $2$ or $-2$ modulo $9$, and not $\pm1$. So let $p\ge5$.
+
+  *Step 2.* There are a unit $u$ and $\alpha\in\mathcal O$ with $x+\zeta y=u\alpha^p$. Suppose that a prime ideal $P$ contains $x+\zeta^iy$ and $x+\zeta^jy$ with $0\le i<j\le p-1$. It contains $(\zeta^i-\zeta^j)y$ and $(\zeta^j-\zeta^i)x$. As $x$ and $y$ are coprime, it contains $\zeta^i-\zeta^j$, which is $\pi=1-\zeta$ times a unit. So $P=(\pi)$. But $P$ contains $z^p$ and so $z$, and $(\pi)\cap\mathbb Z=p\mathbb Z$. This is a contradiction. So the ideals $(x+\zeta^iy)$ are pairwise coprime, and their product is $(z)^p$. By the unique factorisation of ideals $(x+\zeta y)=I^p$ for an ideal $I$. The class of $I$ has an order that divides $p$ and the class number. So it is $1$, and $I=(\alpha)$.
+
+  *Step 3.* There is $k$ with $x+\zeta y-\zeta^{2k}x-\zeta^{2k-1}y\in p\mathcal O$. By [[nt.units.kummer-lemma]] $u=\zeta^kv$ with real $v$, and $\alpha^p\equiv a\pmod{p\mathcal O}$ with an integer $a$. So $x+\zeta y\equiv\zeta^kva$. The complex conjugate is $x+\zeta^{-1}y\equiv\zeta^{-k}va$. So $\zeta^{-k}(x+\zeta y)\equiv\zeta^k(x+\zeta^{-1}y)$.
+
+  *Step 4.* We have $x\equiv y\pmod p$. Any $p-1$ of the numbers $1,\zeta,\ldots,\zeta^{p-1}$ form a basis of $\mathcal O$ over $\mathbb Z$, since their sum is $0$ and is the only relation. If $1,\zeta,\zeta^{2k},\zeta^{2k-1}$ are four different numbers, they belong to such a basis, as $p-1\ge4$. Then $p$ divides $x$, a contradiction. If $\zeta^{2k}=1$, the third step says $\zeta y-\zeta^{-1}y\in p\mathcal O$, and $p$ divides $y$, a contradiction. If $\zeta^{2k-1}=\zeta$, it says $x-\zeta^2x\in p\mathcal O$, a contradiction again. The only other case is $\zeta^{2k-1}=1$, that is, $\zeta^{2k}=\zeta$. Then $(x-y)-(x-y)\zeta\in p\mathcal O$, so $p$ divides $x-y$.
+
+  *Step 5.* This is impossible. The equation $x^p+(-z)^p=(-y)^p$ has the same form. So also $x\equiv-z\pmod p$. As $n^p\equiv n\pmod p$, the equation gives $x+y-z\equiv0$, that is, $3x\equiv0\pmod p$. But $p\ge5$ does not divide $x$. $\blacksquare$
+
+  *Remarks*
+
+  Kummer proved that Fermat's equation has no solution at all for regular primes. If $p$ divides one of the numbers, one needs more information on units. The only primes below $100$ that are not regular are $37$, $59$ and $67$. It is not known whether there are infinitely many regular primes.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.units.kummer
+requires:
+- atom: nt.units.kummer-lemma
+  capability: apply
+  reason: Remove the unit by complex conjugation.
+- atom: nt.units.cyclotomic-integers
+  capability: apply
+  reason: Compare coefficients modulo p.
+- atom: ring.valuations.dedekind
+  capability: apply
+  reason: Conclude that coprime factors of a power are powers of ideals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $p\ne3$.
+  title: The prime three
+- id: s2
+  output: There are a unit $u$ and $\alpha\in\mathcal O$ with $x+\zeta y=u\alpha^p$.
+  title: Factors are powers
+- id: s3
+  output: There is $k$ with $x+\zeta y-\zeta^{2k}x-\zeta^{2k-1}y\in p\mathcal O$.
+  title: A congruence
+  after:
+  - s2
+- id: s4
+  output: We have $x\equiv y\pmod p$.
+  title: Small cases
+  after:
+  - s3
+- id: s5
+  output: This is impossible.
+  title: The end
+  after:
+  - s4

@@ -1,0 +1,21 @@
+id: nt.approx.dirichlet.proof-by-minkowski.comparison
+kind: comparison
+cluster: geo-lattice
+status: draft
+title: Boxes for fractions and boxes for points
+gist: The pigeonhole principle finds two multiples close together, and Minkowski's theorem finds one integer point.
+body: |-
+  The proof with pigeonholes [[nt.approx.dirichlet.proof-by-pigeonholes]] needs no volume. It gives the bound $\frac1{N+1}$ directly.
+
+  The proof with Minkowski's theorem [[nt.approx.dirichlet.proof-by-minkowski]] uses the same principle, hidden in the theorem: pieces of total volume larger than $1$ overlap in a cube. It is more flexible. Without a new idea it treats several numbers at once, or other shapes than boxes. For example a disc instead of the parallelogram gives better constants in some problems.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- nt.approx.dirichlet.proof-by-minkowski
+- nt.approx.dirichlet.proof-by-pigeonholes
+requires:
+- atom: nt.approx.dirichlet
+  capability: read
+  reason: Know Dirichlet's approximation theorem.

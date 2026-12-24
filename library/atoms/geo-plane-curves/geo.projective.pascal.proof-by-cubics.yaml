@@ -1,0 +1,46 @@
+id: geo.projective.pascal.proof-by-cubics
+kind: proof
+cluster: geo-plane-curves
+status: draft
+title: Two triangles as cubic curves
+gist: The alternate sides of the hexagon form two cubic curves, and the conic with a line is a third one through
+  eight of the nine common points.
+body: |-
+  *The idea*
+
+  Write $\ell_{ij}$ for the line $p_ip_j$. The product of three lines is a cubic form.
+
+  *The argument*
+
+  Points and forms over $K$ are also points and forms over an algebraically closed field that contains $K$, and we work there. The form $Q$ is not a product of two linear forms there either: the two lines would each be mapped to themselves or exchanged by conjugation, in the second case only one point would have coordinates in $K$, and here there are six; a double line would have all partial derivatives $0$ at $p_1$. So a line meets $Q=0$ in at most two points.
+
+  *Step 1.* The cubics $F=\ell_{12}\ell_{34}\ell_{56}$ and $G=\ell_{23}\ell_{45}\ell_{61}$ have exactly nine common points: $p_1,\ldots,p_6$ and $X=\ell_{12}\cap\ell_{45}$, $Y=\ell_{23}\cap\ell_{56}$, $Z=\ell_{34}\cap\ell_{61}$. No line contains three of the $p_i$, so the six lines are different. The nine pairs of a factor of $F$ and a factor of $G$ give these points. The points $X,Y,Z$ do not satisfy $Q=0$, because each side already contains two of the $p_i$, and $X$ lies on two sides without a common vertex. If $X=Y$, this point would lie on $\ell_{12}$ and on $\ell_{23}$, so it would be $p_2$. The other cases are the same.
+
+  *Step 2.* $X,Y,Z$ lie on one line. Let $\ell$ be the line through $X$ and $Y$. The cubic form $Q\ell$ is $0$ at $p_1,\ldots,p_6,X,Y$. By [[geo.plane-curves.nine-points]] (a) it is $0$ at $Z$. As $Q(Z)\ne0$, $\ell(Z)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.projective.pascal
+requires:
+- atom: geo.plane-curves.nine-points
+  capability: apply
+  reason: Conclude that the third cubic contains the ninth point.
+- atom: geo.projective.line-and-curve
+  capability: apply
+  reason: Show that a side meets the conic only in two vertices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'The cubics $F=\ell_{12}\ell_{34}\ell_{56}$ and $G=\ell_{23}\ell_{45}\ell_{61}$ have exactly nine common
+    points: $p_1,\ldots,p_6$ and $X=\ell_{12}\cap\ell_{45}$, $Y=\ell_{23}\cap\ell_{56}$, $Z=\ell_{34}\cap\ell_{61}$.'
+  title: The nine points
+- id: s2
+  output: $X,Y,Z$ lie on one line.
+  title: The third cubic
+  after:
+  - s1

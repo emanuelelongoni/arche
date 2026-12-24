@@ -1,0 +1,36 @@
+id: ring.content.primitive
+kind: definition
+cluster: ring-content
+status: draft
+title: Primitive polynomials over an integral domain
+gist: A polynomial over a domain is primitive if every common divisor of its coefficients is a unit.
+body: |-
+  Let $R$ be an integral domain [[ring.forced.domain]]. A polynomial $f=\sum_i a_iX^i$ in $R[X]$ [[ring.content.polynomials]] is **primitive** if
+  $$\bigl(d\mid a_i\text{ for every }i\bigr)\ \Longrightarrow\ d\text{ is a unit in }R$$
+  for every $d\in R$, with divisibility and units as in [[ring.content.criteria]]. Equivalently, $1$ is a greatest common divisor [[ring.gcd.extrema]] of the coefficients. Indeed, $1$ divides all of them, and a common divisor divides $1$ exactly when it is a unit. The test makes sense even when some other coefficient lists have no gcd.
+
+  In $\mathbb Z[X]$, the polynomial $2X+3$ is primitive since any common divisor divides $3-2=1$. The polynomial $2X+4$ fails the test because $2$ divides both coefficients. The zero polynomial fails over every domain because $0$ divides all its coefficients and is not a unit.
+source:
+  path: library/evidence/ring-conventions.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Work over a nonzero commutative domain.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read a polynomial through its coefficients.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret the divisor and unit tests in the coefficient ring.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Compare the common divisors with the candidate gcd $1$.
+relations:
+- relation: illuminates
+  target: ring.content.gcd
+  reason: Over the integers the positive content of a primitive polynomial is $1$.
+- relation: illuminates
+  target: ring.content.agreement
+  reason: For a base polynomial over a UFD the relative content class is the class of coefficient gcds.

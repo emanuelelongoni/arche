@@ -1,0 +1,34 @@
+id: comb.paths.hankel.proof-by-cutting
+kind: proof
+cluster: comb-paths
+status: draft
+title: Cut each path in the middle
+gist: A path is cut at a fixed time, and the possible heights at this time give a product of a triangular matrix
+  with its transpose.
+body: |-
+  *The idea*
+
+  $C_{i+j}$ counts Dyck paths with $2i+2j$ steps. Look at the height after $2i$ steps.
+
+  *The argument*
+
+  *Step 1.* The first determinant is $1$. Let $B_{ik}$ be the number of paths with $2i$ steps up or down from the height $0$ to the height $2k$ that never go below $0$. A Dyck path with $2i+2j$ steps has an even height $2k$ after $2i$ steps. Its second part, read backwards, is a path with $2j$ steps from $0$ to $2k$. So $C_{i+j}=\sum_kB_{ik}B_{jk}$, that is, the matrix is $BB^{\mathsf T}$. We have $B_{ik}=0$ for $k>i$ and $B_{ii}=1$. So $\det B=1$.
+
+  *Step 2.* The second determinant is $1$. Cut a Dyck path with $2(i+j+1)$ steps after $2i+1$ steps. The height is odd, $2k+1$, and the second part has $2j+1$ steps. Let $B'_{ik}$ be the number of the paths with $2i+1$ steps from $0$ to $2k+1$ that never go below $0$. Again $B'$ is triangular with ones on the diagonal, and the matrix is $B'B'^{\mathsf T}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.paths.hankel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first determinant is $1$.
+  title: The first determinant
+- id: s2
+  output: The second determinant is $1$.
+  title: The second determinant

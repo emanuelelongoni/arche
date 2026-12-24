@@ -1,0 +1,76 @@
+id: tech.absorb-a-subgroup-element
+kind: technique
+cluster: techniques
+status: draft
+title: Absorbing a subgroup element
+gist: An element next to its own subgroup can be removed from a set product.
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Product closure gives $hH\subseteq H$. Inverse closure lets us write $u=h(h^{-1}u)$ for every $u\in
+    H$.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Associativity exposes the adjacent factors.
+relations:
+- relation: uses
+  target: grp.cosets.set-product-laws
+  reason: The absorption rule is the fifth law.
+- relation: catalogue-instance
+  target: grp.cosets.coset-equality.proof-absorb-into-h
+  reason: Removing a factor in the subgroup identifies two cosets.
+- relation: catalogue-instance
+  target: grp.cosets.index-multiplicative.proof-refine-the-partition
+  reason: Absorption makes translation of a fine coset independent of its name.
+- relation: confusable-with
+  target: tech.turn-coset-equality-into-membership
+  reason: That test starts from a comparison of cosets, whereas absorption starts from membership.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+grain: move
+details:
+  cue: A representative has acquired an extra factor. Does that factor touch a subgroup to which it belongs?
+  instances:
+  - grp.cosets.coset-equality.proof-absorb-into-h
+  - grp.cosets.index-multiplicative.proof-refine-the-partition
+  near:
+  - tech.turn-coset-equality-into-membership
+annotations:
+  source_comparison:
+  - Roman, RG.n5.coset-equality, uses the left absorption. The two inclusions explain why the replacement works.
+parts:
+- id: cue
+  title: When to use it
+  reason: Adjacency determines whether the factor can be removed without commuting anything.
+- id: method
+  title: The method
+  reason: The two inclusions justify removing the adjacent factor.
+- id: use
+  title: In use
+  reason: Changing representatives shows why the equality of sets matters.
+body: |-
+  *When to use it*
+
+  A representative has acquired an extra factor. Does that factor touch a subgroup to which it belongs?
+
+  *The method*
+
+  Let $H\le G$, $h\in H$ and $a\in G$. The point of [[grp.cosets.set-product-laws]] here is that multiplying by $h$ merely permutes the elements of $H$.
+
+  (a) Every product $hu$ with $u\in H$ belongs to $H$, so $hH\subseteq H$.
+
+  (b) To reach any $u\in H$, start at $h^{-1}u\in H$. Then $u=h(h^{-1}u)$, so $H\subseteq hH$.
+
+  Thus $ahH=aH$. On the right, $u=(uh^{-1})h$ gives the reverse inclusion for $Hh=H$, and $Hha=Ha$. Neither calculation moves $h$ past $a$.
+
+  *In use*
+
+  In [[grp.cosets.coset-equality.proof-absorb-into-h]], writing $b=ah$ gives $bH=aH$. In [[grp.cosets.index-multiplicative.proof-refine-the-partition]], replacing $h$ by $hk$ with $k\in K$ changes $\sigma(C)hK$ to $\sigma(C)hkK$. Absorbing $k$ restores $\sigma(C)hK$.
+steps:
+- id: absorb
+  output: $ahH=aH$ and $Hha=Ha$ for $h\in H$.
+references:
+- grp.cosets.coset-equality.proof-absorb-into-h
+- grp.cosets.index-multiplicative.proof-refine-the-partition
+- grp.cosets.set-product-laws

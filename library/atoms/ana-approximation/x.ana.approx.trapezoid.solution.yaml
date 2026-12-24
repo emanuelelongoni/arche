@@ -1,0 +1,44 @@
+id: x.ana.approx.trapezoid.solution
+kind: solution
+cluster: ana-approximation
+status: draft
+title: Only multiples of N are seen wrongly
+gist: The average of a wave over N equal steps is zero unless its frequency is a multiple of N.
+body: |-
+  *The answer*
+
+  The error is $\sum_{j\ne0}c_{jN}$. So $M_N$ is exact for all trigonometric polynomials of degree less than $N$.
+
+  *The argument*
+
+  *Step 1.* The formula holds. The average of $e^{2\pi inx}$ over the points $\frac kN$ is $1$ if $N\mid n$, and otherwise it is $0$ as a geometric sum. The series converges absolutely, so one may add over $n$. The integral is $c_0$. $\blacksquare$
+
+  *Remarks*
+
+  If $|c_n|\le Cq^{|n|}$ with $q<1$, the error is at most $\frac{2Cq^N}{1-q^N}$. So each new point improves the result by a fixed factor. For functions that are not periodic the same rule has an error of the order $\frac1{N^2}$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.ana.approx.trapezoid
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the integral of a wave.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The formula holds.
+  title: The error
+lean:
+  path: lean/Arche/Lessons/Approximation/Trapezoid.lean
+  declaration: Arche.Lessons.Approximation.Trapezoid.aliases
+  scope: For every positive sample count the geometric sum and termwise integration give the signed error as the
+    sum over nonzero multiples, with the zero term explicitly masked. The companion exactLow proves exactness below
+    the sample frequency, excluding the subsequent rate remarks.

@@ -1,0 +1,76 @@
+id: ring.ideals.join.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Closing the union under addition
+gist: Finite sums supply all the elements forced by addition and already absorb products on either side.
+body: |-
+  *The idea*
+
+  An ideal containing the union must contain every finite sum of its elements. The only possible need for further elements would come from the other ideal laws. Distributing a product shows why no further elements are needed.
+
+  *The argument*
+
+  *Step 1.* The sum $A=\sum\mathcal F$ is an additive subgroup. The empty sum supplies zero. Concatenating two finite lists of terms adds their sums. Since the ideal supplying each $x_i$ also contains $-x_i$, the list of negatives has sum $-(x_1+\cdots+x_n)$. When $\mathcal F$ is empty there is no ideal to supply a term. Without the empty sum, $A$ would then lack even $0$.
+
+  *Step 2.* The subgroup $A$ is a two-sided ideal. For $r\in R$, distributivity gives
+  $$r\left(\sum_i x_i\right)=\sum_i rx_i,\qquad
+  \left(\sum_i x_i\right)r=\sum_i x_ir.$$
+  Each new term belongs to the ideal that supplied $x_i$. Both products are therefore allowed sums.
+
+  *Step 3.* We have $A=\bigvee\mathcal F$, including $A=\{0\}$ for the empty family. Each element of a member gives a one-term sum, so $A$ is an upper bound. Conversely any upper ideal contains every term and hence every finite sum. By [[ring.ideals.lattice]] this makes $A$ the join. For the empty family there is no term to choose, leaving just the empty sum. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.sum
+  capability: apply
+  reason: Allow a different member of the family for each term.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Verify both absorption laws term by term.
+- atom: ring.ideals.lattice
+  capability: apply
+  reason: Identify the smallest ideal containing the union with the join.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Add and negate lists
+  output: The sum $A=\sum\mathcal F$ is an additive subgroup.
+  after: []
+- id: s2
+  title: Absorb both products
+  output: The subgroup $A$ is a two-sided ideal.
+  after:
+  - s1
+- id: s3
+  title: Use the least upper bound
+  output: We have $A=\bigvee\mathcal F$, including $A=\{0\}$ for the empty family.
+  after:
+  - s2
+hypotheses:
+- hypothesis: All members are two-sided ideals in the same ring.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The ring has an identity.
+  used_in: []
+  note: The sum construction uses only additive closure and distributivity with absorption.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.sumJoin
+  scope: Finite sums form a two-sided ideal containing the union, equal to its least containing ideal, and
+    the empty family gives the singleton zero.
+proves: ring.ideals.join
+techniques:
+- atom: tech.generate-from-above-and-from-below
+  citation: Compare sums formed inside the union with the intersection of all upper ideals.
+  span:
+  - s1
+  - s3

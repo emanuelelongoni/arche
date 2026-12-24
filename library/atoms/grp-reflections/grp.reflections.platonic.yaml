@@ -1,0 +1,23 @@
+id: grp.reflections.platonic
+kind: statement
+cluster: grp-reflections
+status: draft
+title: Why there are only five regular solids
+gist: The angles at a corner, or a count of corners, edges and faces, leave five possibilities.
+body: |-
+  Let $p,q\ge3$ be integers.
+
+  (a) The condition $\frac1p+\frac1q>\frac12$ holds exactly for $(p,q)=(3,3),(3,4),(4,3),(3,5),(5,3)$.
+
+  (b) Let $V,E,F\ge1$ be integers with $pF=2E=qV$ and $V-E+F=2$. Then the condition in (a) holds, and
+  $$E=\frac{2pq}{2p+2q-pq},\qquad V=\frac{2E}q,\qquad F=\frac{2E}p.$$
+
+  So a convex polyhedron whose faces all have $p$ sides and whose corners all lie on $q$ edges has the numbers of a regular tetrahedron, octahedron, cube, icosahedron or dodecahedron.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.reflections.rotations
+  capability: read
+  reason: Compare with the exceptional groups of rotations.

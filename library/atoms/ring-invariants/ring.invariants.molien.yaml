@@ -1,0 +1,20 @@
+id: ring.invariants.molien
+kind: statement
+cluster: ring-invariants
+status: draft
+title: Molien's series
+gist: The number of independent invariants of each degree can be read off from the eigenvalues of the group elements.
+body: |-
+  Let $G$ be a finite group of invertible linear maps of $V=\mathbb C^n$, and let $a_d$ be the dimension of the space of the homogeneous invariants of degree $d$. Then as formal power series
+  $$\sum_{d\ge0}a_dt^d=\frac1{|G|}\sum_{g\in G}\frac1{\det(1-tg)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.invariants.invariant
+  capability: read
+  reason: Know invariant polynomials.
+- atom: grp.extensions.fixed-space-dimension
+  capability: read
+  reason: Know that the dimension of the fixed space is an average of traces.

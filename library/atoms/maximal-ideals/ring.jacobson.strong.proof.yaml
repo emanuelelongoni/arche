@@ -1,0 +1,80 @@
+id: ring.jacobson.strong.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Replacing cancellation by radical membership
+gist: The defect of the two multipliers for mutual divisors is annihilated by one divisor, so the radical test supplies
+  a unit.
+body: |-
+  *The idea*
+
+  Choose $s,t$ with $b=sa$ and $a=tb$. In a domain we would cancel $b$ from $b=stb$ when $b\ne0$. In a ring with zero divisors the error $1-st$ might survive, but the hypothesis places this error in the radical. That is already enough to make $s$ a unit.
+
+  *The argument*
+
+  Let $R$ be a commutative ring with identity in which every nonzero zero divisor lies in $J(R)$. Suppose $a,b\in R$ satisfy $a\mid b$ and $b\mid a$. Choose $s,t\in R$ with $b=sa$ and $a=tb$.
+
+  *Step 1.* If $b=0$ the two elements are unit related. The equality $a=tb$ gives $a=0$, so $b=1a$. If $b=0$, the equation $b(1-st)=0$ holds for every $s$ and $t$, so it says nothing about $1-st$.
+
+  *Step 2.* For $b\ne0$ we have $1-st\in J(R)$. Substitution and commutativity give
+  $$b=sa=stb,\qquad b(1-st)=0.$$
+  If $1-st=0$, it belongs to the radical because the radical is an intersection of ideals [[ring.jacobson]]. Otherwise $b$ witnesses that $1-st$ is a nonzero zero divisor, so the hypothesis puts it in the radical as well.
+
+  *Step 3.* In the nonzero case $b=sa$ is a unit multiple. Since $1-st\in J(R)$, [[ring.jacobson.factor]] makes $s$ a unit. Together with the zero case this settles every pair in [[ring.factors.strongly-associate]]. $\blacksquare$
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Supply the two equations giving a product that fixes b.
+- atom: ring.jacobson.factor
+  capability: apply
+  reason: Deduce invertibility from membership of the defect in the radical.
+- atom: ring.factors.strongly-associate
+  capability: state
+  reason: Conclude the condition for all pairs after treating zero.
+- atom: ring.jacobson
+  capability: read
+  reason: Use membership of the multiplier defect in every maximal ideal to set up the unit test.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Remove the zero case
+  output: If $b=0$ the two elements are unit related.
+  after: []
+- id: s2
+  title: Locate the defect
+  output: For $b\ne0$ we have $1-st\in J(R)$.
+  after: []
+- id: s3
+  title: Use the multiplier
+  output: In the nonzero case $b=sa$ is a unit multiple.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ambient ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: All nonzero zero divisors lie in the Jacobson radical.
+  used_in:
+  - s2
+- hypothesis: The elements divide each other.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/RadicalUnits.lean
+  declaration: Arche.RadicalUnits.strongOfDivisors
+  scope: Choose both factors, handle zero separately, then split on vanishing of the defect before invoking the
+    nonzero zero divisor hypothesis and multiplier.
+proves: ring.jacobson.strong

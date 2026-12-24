@@ -1,0 +1,16 @@
+id: logic.automata.pumping
+kind: statement
+cluster: logic-automata
+status: draft
+title: The pumping lemma
+gist: In a long word of a regular language some short piece can be repeated or left out.
+body: Let $L$ be accepted by a deterministic automaton with $n$ states. Every $w\in L$ with $|w|\ge n$ can be written
+  as $w=xyz$ with $|xy|\le n$ and $y\ne\varepsilon$ such that $xy^kz\in L$ for all $k\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know deterministic automata.

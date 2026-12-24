@@ -1,0 +1,21 @@
+id: nt.modular.chevalley-warning
+kind: statement
+cluster: nt-modular
+status: draft
+title: A zero other than the obvious one
+gist: Equations without constant terms over a finite field have a nontrivial solution as soon as there are enough
+  variables.
+body: |-
+  Let $F$ be a finite field, and let $f_1,\ldots,f_r$ with $r\ge0$ be polynomials in $n\ge0$ variables over $F$. Suppose that every constant term is $0$ and that
+  $$\deg f_1+\cdots+\deg f_r<n,$$
+  where the zero polynomial is given the degree $0$. Then there is $x\in F^n$ with $x\ne0$ and $f_1(x)=\cdots=f_r(x)=0$.
+
+  For $r$ linear equations this is the fact that a homogeneous system with more unknowns than equations has a nonzero solution. A single quadratic equation without constant term needs three variables.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.modular.warning-count
+  capability: recognise
+  reason: Compare with the count of all common zeros.

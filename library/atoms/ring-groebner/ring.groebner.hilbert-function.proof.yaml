@@ -1,0 +1,54 @@
+id: ring.groebner.hilbert-function.proof
+kind: proof
+cluster: ring-groebner
+status: draft
+title: Count by inclusion and exclusion
+gist: The monomials divisible by given ones can be counted by binomial coefficients, and these are polynomials.
+body: |-
+  *The idea*
+
+  By part (a) one only has to count monomials.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $f\in I$, all homogeneous parts of $f$ are in $I$, because this holds for multiples of homogeneous generators. So the leading exponents of elements of $I$ of degree $t$ are the leading exponents of $I\cap R_t$. The standard monomials of degree $t$ are independent modulo $I$: a combination of them in $I$, different from $0$, would have a leading exponent in $\operatorname{le}(I)$. They generate $R_t$ modulo $I\cap R_t$: if not, take among all $f\in R_t$ that are not such a combination modulo $I\cap R_t$ one with the smallest leading exponent. If this exponent belongs to a standard monomial, subtract its term. Otherwise subtract a multiple of an element of $I\cap R_t$ with the same leading exponent. What is left is $0$ or has a smaller leading exponent, a contradiction.
+
+  *Step 2.* Part (b) holds. Let $m_1,\ldots,m_s$ be finitely many leading monomials of $I$ as in [[ring.groebner.dickson]]. The standard monomials are those that are divisible by no $m_i$. For $S\subseteq\{1,\ldots,s\}$ let $e_S$ be the degree of the least common multiple of the $m_i$ with $i\in S$, with $e_\varnothing=0$. For $t\ge e_S$ there are $\binom{t-e_S+n-1}{n-1}$ monomials of degree $t$ that are divisible by all $m_i$ with $i\in S$. So by inclusion and exclusion
+  $$H(t)=\sum_S(-1)^{|S|}\binom{t-e_S+n-1}{n-1}\qquad\text{for }t\ge\max_Se_S.$$
+  Each term is a polynomial in $t$ of degree $n-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.groebner.hilbert-function
+requires:
+- atom: ring.groebner.dickson
+  capability: apply
+  reason: Reduce to finitely many monomials.
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: Count monomials that are divisible by none of finitely many.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Homogeneous parts
+- id: s2
+  output: Part (b) holds.
+  title: Counting
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ideal has homogeneous generators.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/GroebnerBases/HilbertFunction.lean
+  declaration: Arche.Lessons.GroebnerBases.HilbertFunction.hilbert
+  scope: For homogeneous generators, descent gives the standard monomial count and equality with the initial ideal
+    in every degree. Inclusion and exclusion over minimal exponents and the shifted binomial polynomials give the
+    eventual rational polynomial of degree at most n−1.

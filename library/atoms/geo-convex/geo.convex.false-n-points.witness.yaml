@@ -1,0 +1,30 @@
+id: geo.convex.false-n-points.witness
+kind: witness
+cluster: geo-convex
+status: draft
+title: The middle of a triangle
+gist: A point inside a triangle does not lie on any of its sides.
+body: |-
+  In $\mathbb R^2$ let $S=\{(0,0),(1,0),(0,1)\}$ and $p=(\frac13,\frac13)$. Then $p=\frac13(0,0)+\frac13(1,0)+\frac13(0,1)$ lies in the hull. The combinations of two points of $S$ are the points of the three sides, where $x=0$, $y=0$ or $x+y=1$. None of these holds for $p$.
+
+  *What is true*
+
+  A segment lies in $\mathbb R^1$, and there two points are $n+1$ points. In $\mathbb R^n$ the number $n+1$ in [[geo.convex.caratheodory]] cannot be lowered.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: geo.convex.false-n-points
+requires:
+- atom: geo.convex.false-n-points
+  capability: read
+  reason: Test the claim in the plane.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Convex/Hull.lean
+  declaration: Arche.Lessons.Convex.Hull.thirds
+  scope: The triangle centroid is a combination with equal weights and lies on no line through a pair of vertices,
+    by checking the coordinate equations for every pair. The companion theorem sharp proves the general bound is
+    optimal using the coordinate simplex.

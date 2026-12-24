@@ -1,0 +1,19 @@
+id: ana.conformal.jensen
+kind: statement
+cluster: ana-conformal
+status: draft
+title: Jensen's formula
+gist: The mean of the logarithm of a function on a circle tells how many zeros lie inside.
+body: |-
+  (a) Let $f$ be holomorphic on an open set that contains the disc $|z|\le R$, with $f(0)\ne0$ and without zeros for $|z|=R$. Let $a_1,\ldots,a_n$ be the zeros with $|z|<R$, each as often as its order says. Then
+  $$\frac1{2\pi}\int_0^{2\pi}\ln|f(Re^{it})|\,dt=\ln|f(0)|+\sum_{k=1}^n\ln\frac R{|a_k|}.$$
+
+  (b) Let $f$ be holomorphic on $\mathbb C$ with $f(0)\ne0$ and $|f(z)|\le Ce^{c|z|^\rho}$ for all $z$, with positive $C,c,\rho$. Then the number of the zeros with $|z|\le r$, with orders, is at most $C'(1+r^\rho)$ with a number $C'$ that does not depend on $r$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.cauchy-formula
+  capability: read
+  reason: Know the mean value property.

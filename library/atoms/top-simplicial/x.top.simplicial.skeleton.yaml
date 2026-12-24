@@ -1,0 +1,22 @@
+id: x.top.simplicial.skeleton
+kind: problem
+cluster: top-simplicial
+status: draft
+title: All small subsets
+gist: Compute the homology of the complex of all subsets of limited size.
+body: Let $0\le k\le n-1$, and let $K$ be the complex of all nonempty subsets of $\{1,\ldots,n\}$ with at most $k+1$
+  elements. Compute the reduced homology of $K$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.cone
+  capability: read
+  reason: Know the homology of a full simplex.
+exercises:
+- atom: top.simplicial.cone
+  capability: reconstruct
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,114 @@
+id: ring.artinian.variables.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Kill a finite sum and preserve a single power
+gist: A finite sum has an exponent bound, but the next variable defeats each proposed uniform bound.
+body: |-
+  *The idea*
+
+  The relations put different limits on different variables. Each element uses only finitely many generators, so a sufficiently long product must exceed some limit. To rule out a common bound we have to know that a relation on one variable cannot kill a smaller power of another. Setting the other variables to zero isolates exactly this question.
+
+  *The argument*
+
+  *Step 1.* Every element of $I$ is a finite sum of terms $r_i y_i$ with $(r_i y_i)^i=0$. By [[ring.ideals.linear]] an element of $I$ has such a finite expression with $r_i\in R$ and $i\ge2$. The quotient is commutative and [[ring.quotient.ring]] kills every generator of $J$, giving
+  $$(r_i y_i)^i=r_i^i(x_i^i+J)=0.$$
+
+  *Step 2.* Every element of $I$ is nilpotent. If $u^a=v^b=0$ with $a,b\ge1$, expand $(u+v)^{a+b-1}$ by distributivity. Commutativity puts every word in the form
+  $$u^jv^{a+b-1-j}.$$
+  If $j<a$, the other exponent is at least $b$. Otherwise $j\ge a$. Thus all words vanish. Iterating this argument handles any finite sum of the given terms, including the empty sum $0$ killed by exponent $1$. For example $(y_2+y_3)^4=0$ because terms with fewer than two copies of $y_2$ have at least three copies of $y_3$. This proves nilness by [[ring.artinian.nil]].
+
+  *Step 3.* $y_{n+1}^{\,n}\ne0$ for every $n\ge1$. Each polynomial uses only finitely many variables [[ring.seq.variables]], so it suffices to substitute into finite expressions. Use the evaluation rule [[ring.chains.evaluation]] with values in $\mathbb R[T]$, regarding real coefficients as constant polynomials. Send $x_{n+1}$ to $T$ and the other variables to zero. The same rule works with this commutative target because substitution multiplies the assigned powers on each monomial and extends by addition. Exponents add under multiplication, so distributivity gives preservation of products as well. All generators of $J$ map to zero except $x_{n+1}^{n+1}$, which maps to $T^{n+1}$. Thus [[ring.ideals.linear]] gives
+  $$J\longmapsto (T^{n+1}),\qquad x_{n+1}^{n}\longmapsto T^n.$$
+  A multiple of $T^{n+1}$ has zero coefficient at exponent $n$ by [[ring.content.polynomials]], whereas $T^n$ has coefficient $1$. Hence $x_{n+1}^n\notin J$, proving the nonvanishing in the quotient [[ring.quotient.ring]].
+
+  The coefficient test also shows why the fourth power in the example cannot be replaced by the third. The relations $y_2^2=y_3^3=0$ leave just
+  $$(y_2+y_3)^3=3y_2y_3^2.$$
+  Every monomial in a multiple of $x_i^i$ has exponent at least $i$ in $x_i$, so no such multiple can contribute to the coefficient of $x_2x_3^2$. Finite sums of these multiples still have coefficient zero there. But $3x_2x_3^2$ has coefficient $3\ne0$ over $\mathbb R$, so its class is nonzero.
+
+  *Step 4.* No positive power of $I$ vanishes. Since $n+1\ge2$, the element $y_{n+1}$ is among the generators of $I$. By [[ring.crt.ordered]], its nonzero $n$th power belongs to $I^n$. This excludes every exponent in [[ring.crt.nilpotent]]. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.linear
+  capability: apply
+  reason: Express the element and the relations as finite sums of multiples.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Pass from ideal membership to vanishing of the residue class.
+- atom: ring.artinian.nil
+  capability: apply
+  reason: Use a potentially different exponent for each finite sum.
+- atom: ring.seq.variables
+  capability: apply
+  reason: Justify substitution on a polynomial involving finitely many coordinates.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Separate the powers of T by reading the coefficient at the smaller exponent.
+- atom: ring.crt.ordered
+  capability: apply
+  reason: Place a product of n copies of the chosen variable in the nth ideal power.
+- atom: ring.crt.nilpotent
+  capability: apply
+  reason: Reject nilpotence by showing each positive ideal power is nonzero.
+- atom: ring.chains.evaluation
+  capability: apply
+  reason: Evaluate the finitely many variables in each expression with real coefficients embedded as constants.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Bound each summand
+  output: Every element of $I$ is a finite sum of terms $r_i y_i$ with $(r_i y_i)^i=0$.
+- id: s2
+  title: Expand the sum
+  output: Every element of $I$ is nilpotent.
+  after:
+  - s1
+- id: s3
+  title: Isolate the next variable
+  output: $y_{n+1}^{\,n}\ne0$ for every $n\ge1$.
+- id: s4
+  title: Test all ideal powers
+  output: No positive power of $I$ vanishes.
+  after:
+  - s3
+hypotheses:
+- hypothesis: The ideal $I$ is generated by the indicated variable classes.
+  used_in:
+  - s1
+  - s4
+- hypothesis: The defining relations are precisely the generators of $J$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The coefficient field is the real field.
+  used_in:
+  - s3
+- hypothesis: The tested exponent $n$ is positive.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rings/NilVariables.lean
+  declaration: Arche.NilVariables.exercise
+  scope: Coordinate i in Lean is the variable numbered i+1. Submodule.span_induction and Commute.add_pow_add_eq_zero_of_pow_eq_zero
+    perform the repeated expansion. MvPolynomial.eval₂Hom and Polynomial.X_pow_dvd_iff separate the surviving
+    power. States all positive exponents and nilness. Includes the examples with the squares and the fourth
+    power of the sum. The sharp lemma computes the cube and tests the coefficient of the surviving monomial
+    by induction on the ideal span.
+proves: ring.artinian.variables
+techniques:
+- atom: tech.expand-a-power-of-a-sum-of-commuting-nilpotents
+  citation: Iterate the two-summand expansion along the finite sum.
+  span:
+  - s2
+relations:
+- target: ring.chains.separate.proof
+  reason: Both substitutions keep one variable and kill the others. Here the remaining variable must retain
+    its lower powers.
+  relation: illuminates

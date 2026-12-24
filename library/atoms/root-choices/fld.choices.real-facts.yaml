@@ -2,9 +2,11 @@ id: fld.choices.real-facts
 kind: explanation
 cluster: root-choices
 status: draft
-body: Work with ℚ inside ℝ inside ℂ. Use the irrationality of the real cube root of 2, strict increase
-  of cubing on ℝ, separability of irreducibles in characteristic zero and algebraic closedness of
-  ℂ. Splitting survives field inclusions.
+body: Work with the chain of fields $\mathbb Q\subseteq\mathbb R\subseteq\mathbb C$ [[fld.tower.extension]].
+  We quote the irrationality of the real cube root of $2$, strict increase of cubing on $\mathbb R$, separability
+  of irreducibles in characteristic zero and algebraic closedness of $\mathbb C$ [[fld.choices.splitting]].
+  Splitting survives field inclusions because the same linear factors remain available when the coefficients
+  are viewed in the larger field.
 source:
   path: library/sources/F.p065-068.choices.json
   part: real-facts
@@ -14,7 +16,13 @@ requires:
 - atom: fld.choices.splitting
   capability: read
   reason: Test where the linear factors live.
+- atom: fld.tower.extension
+  capability: read
+  reason: Read both inclusions in the chain as field extensions.
 annotations:
   quoted:
-  - Real.rpow_inv_natCast_pow, norm_num for Irrational, Odd.pow_injective, Irreducible.separable,
-    Complex.isAlgClosed and Polynomial.Splits.map.
+  - Real.rpow_inv_natCast_pow, norm_num for Irrational, Odd.pow_injective, Irreducible.separable, Complex.isAlgClosed
+    and Polynomial.Splits.map.
+title: Facts about the real and complex coefficient fields
+gist: Cubing preserves strict order on the reals, and every nonconstant complex polynomial splits into
+  linear factors.

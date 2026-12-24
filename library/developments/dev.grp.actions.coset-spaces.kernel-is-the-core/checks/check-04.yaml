@@ -1,0 +1,31 @@
+id: dev.grp.actions.coset-spaces.kernel-is-the-core.check-04
+development: dev.grp.actions.coset-spaces.kernel-is-the-core
+about:
+  atom: grp.actions.normality-on-the-coset-space
+capability: recognise
+form: choice
+question: |-
+  Let $D_4$ be the group of symmetries of a square, written as permutations of its corners, with $r = (1\,2\,3\,4)$ and $s = (2\,4)$, so that $rs = (1\,2)(3\,4)$. For each subgroup $H$ below, $D_4$ acts on the left cosets of $H$. Select every $H$ each of whose elements fixes every coset of $H$.
+choice:
+  multiple: true
+  options:
+  - "$\\lbrace e, s \\rbrace$"
+  - "$\\lbrace e, r^2 \\rbrace$"
+  - "$\\lbrace e, r, r^2, r^3 \\rbrace$"
+  - "$\\lbrace e, rs \\rbrace$"
+  - "$\\lbrace e \\rbrace$"
+  - "$D_4$"
+  answer: [1, 2, 4, 5]
+explanation: |-
+  The condition is (b) of the four equivalent conditions, so it holds exactly when $H$ is normal in $D_4$.
+
+  $\lbrace e, r^2 \rbrace$ is normal because $r^2 = (1\,3)(2\,4)$ commutes with $r$ and with $s$, and so with every element. $\lbrace e, r, r^2, r^3 \rbrace$ is normal because $s r s^{-1} = (1\,4\,3\,2) = r^3$, so every conjugate of $r$ is $r$ or $r^3$. The trivial subgroup and the whole group are normal in any group; for the whole group there is one coset, and every element fixes it.
+
+  $\lbrace e, s \rbrace$ is not normal: $r s r^{-1} = (1\,3)$. Accordingly $s$ moves a coset: $s \cdot rH = srH$, and $srH = rH$ would need $r^{-1} s r \in H$, but $r^{-1} s r = (1\,3)$. Likewise $\lbrace e, rs \rbrace$ is not normal: $r (rs) r^{-1} = (2\,3)(4\,1) = (1\,4)(2\,3)$, which is not $rs$.
+lean:
+  path: lean/Arche/Developments/ActionsCosetSpacesKernelIsTheCore/Check04.lean
+  declaration: Arche.Developments.ActionsCosetSpacesKernelIsTheCore.Check04.certificate
+  scope: "Tests all six subgroups directly on every coset. The general normality equivalence is proved separately in CosetKernel.cycle. Uses the explicit permutation enumerations in the text, without a separate proof that they exhaust the abstract groups."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -1,0 +1,30 @@
+id: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-09
+development: dev.grp.cosets.normal-subgroups.blocks-that-multiply
+about:
+  atom: grp.cosets.false-compatible-partition-in-a-monoid
+capability: explain
+form: choice
+question: |-
+  Let $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$ under addition, with identity $0$, partitioned into the two blocks $\lbrace 0 \rbrace$ and $\lbrace 1, 2, 3, \dots \rbrace$. Which of the following are true? Select all that are.
+choice:
+  multiple: true
+  options:
+  - 'The partition is compatible with addition.'
+  - 'The block that contains the identity is $\lbrace 0 \rbrace$.'
+  - 'Every block is a translate $a + \lbrace 0 \rbrace$ of the block that contains the identity.'
+  - 'There is an element $c$ of $\mathbb{N}$ with $c + 1 = 0$.'
+  - 'The partition of $\mathbb{N}$ into single points is also compatible with addition, and it has the same block containing the identity.'
+  answer: [0, 1, 4]
+explanation: |-
+  The partition is compatible: a sum of two elements of $\mathbb{N}$ is $0$ only when both are $0$, so the block of $a + b$ is decided by the blocks of $a$ and $b$. The block of $0$ is $\lbrace 0 \rbrace$. The partition into single points is compatible because there $a \sim a'$ means $a = a'$, and its block of $0$ is again $\lbrace 0 \rbrace$.
+
+  The third statement is false: a translate $a + \lbrace 0 \rbrace$ is the single point $\lbrace a \rbrace$, and the block $\lbrace 1, 2, 3, \dots \rbrace$ is not a single point. The fourth is false: $c + 1 \ge 1$ for every $c \in \mathbb{N}$.
+
+  The fourth statement is the reason for the third. In a group the relation $1 \sim 2$ would be multiplied by the inverse of $1$ to give a relation between the identity and another element, and so would be seen in the block of the identity. Here $1$ has no inverse, and the block of $0$ knows nothing of the relation $1 \sim 2$. The first, second and fifth statements together show two different compatible partitions of one monoid with the same block of the identity.
+lean:
+  path: lean/Arche/Developments/CosetsNormalSubgroupsBlocksThatMultiply/Check09.lean
+  declaration: Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check09.certificate
+  scope: "On ℕ proves compatibility of both relations, equality of their zero classes with {0}, distinctness of the relations, failure of every singleton translate to equal the positive block and impossibility of c + 1 = 0."
+  status: certified
+  axioms: [propext, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -1,0 +1,76 @@
+id: ring.euclid.polynomials.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Turning addition of degrees into multiplication
+gist: Polynomial division works for degree and survives exponentiation, which converts the degree sum
+  into a product.
+body: |-
+  *The idea*
+
+  Multiplying two linear polynomials gives degree $2$ where multiplying their degrees would give $1$. Exponents turn the actual sum into a product, and powers of $2$ grow strictly, so a smaller degree still gives a smaller value.
+
+  *The argument*
+
+  *Step 1.* Degree is a norm but fails multiplicativity. The field is a domain [[ring.divisors.field]], so its polynomial ring is a domain [[ring.content.domain]]. For nonzero $a,b$, the degree law [[ring.content.polynomials]] gives
+  $$d(ab)=d(a)+d(b)\ge d(a).$$
+  Taking $a=b=X$ gives $d(X^2)=2$ but $d(X)^2=1$.
+
+  *Step 2.* Degree gives a Euclidean pair. A nonzero polynomial over a field has invertible leading coefficient, so [[ring.poly.division]] applies. Given $a\ne0$ and any $b$, there are polynomials $q,r$ with $b=qa+r$ and either $r=0$ or $\deg r<\deg a$. This is precisely division for the degree norm.
+
+  *Step 3.* Exponential degree gives a multiplicative Euclidean pair. Each increase of the exponent by $1$ doubles a positive value, so $n\mapsto2^n$ is strictly increasing. By [[ring.euclid.compose]] this preserves the pair. For nonzero factors the same degree sum gives
+  $$e(ab)=2^{d(a)+d(b)}=2^{d(a)}2^{d(b)}=e(a)e(b),$$
+  as required for multiplicativity. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 21
+  last: 21
+references: []
+requires:
+- atom: ring.poly.division
+  capability: apply
+  reason: Obtain a quotient and a remainder for the division condition on degree.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Obtain a domain of coefficients from the field hypothesis.
+- atom: ring.content.domain
+  capability: apply
+  reason: Establish the domain condition on the polynomial ring.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Compute the degree sum and test the square of X.
+- atom: ring.euclid.compose
+  capability: apply
+  reason: Preserve division by exponentiating degree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Degree of a product
+  output: Degree is a norm but fails multiplicativity.
+  after: []
+- id: s2
+  title: Polynomial division
+  output: Degree gives a Euclidean pair.
+  after:
+  - s1
+- id: s3
+  title: Exponential degree
+  output: Exponential degree gives a multiplicative Euclidean pair.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.polynomials
+  scope: Both pairs, failure on X times X, and the product rule via natDegree_mul and pow_add.
+proves: ring.euclid.polynomials
+hypotheses:
+- hypothesis: The coefficients form a field.
+  used_in:
+  - s1
+  - s2

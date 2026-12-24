@@ -1,0 +1,55 @@
+id: ring.content.criterion.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Combining the two obstructions
+gist: The field tests smaller degrees and the base coefficients test constant divisors.
+body: |-
+  *The idea*
+
+  The field forgets which nonzero constants were nonunits. The common divisors of the coefficients record precisely that information, leaving only the smaller-degree test for the field.
+
+  *The argument*
+
+  *Step 1.* Base irreducibility means primitivity together with degreewise irreducibility. Apply [[ring.content.primitive-degree]] to the nonconstant $f$ over the domain $R$. If a nonunit divides all coefficients, it can be pulled out as a proper constant factor. When the coefficients have no such divisor, any proper split must use two factors of positive degree.
+
+  *Step 2.* Base irreducibility means primitivity and field irreducibility. By [[ring.content.fraction-degree]] the remaining degreewise condition is equivalent to irreducibility in $K[X]$. Substitution gives both implications, including preservation of irreducibility from $R$ to $K$. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.primitive-degree
+  capability: apply
+  reason: Separate the primitive condition in the base ring.
+- atom: ring.content.fraction-degree
+  capability: apply
+  reason: Identify exactly the remaining condition with irreducibility in the field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Separate constant factors
+  output: Base irreducibility means primitivity together with degreewise irreducibility.
+- id: s2
+  title: Substitute the field test
+  output: Base irreducibility means primitivity and field irreducibility.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficient ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The polynomial is nonconstant.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.Full.criterion
+  scope: FractionContent supplies every field of ContentData. Rewrite both equivalences with baseIff and fractionIff.
+proves: ring.content.criterion

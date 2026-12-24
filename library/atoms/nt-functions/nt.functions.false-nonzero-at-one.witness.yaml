@@ -1,0 +1,33 @@
+id: nt.functions.false-nonzero-at-one.witness
+kind: witness
+cluster: nt-functions
+status: draft
+title: Twice the identity
+gist: An inverse of this function would need the value one half.
+body: |-
+  *The counterexample*
+
+  Let $f=2\varepsilon$, so $f(1)=2$ and $f(n)=0$ for $n>1$. If $g$ has integer values, then $(f*g)(1)=f(1)g(1)=2g(1)$ is even. It is not equal to $\varepsilon(1)=1$. So no $g$ with integer values satisfies $f*g=\varepsilon$.
+
+  *What is true*
+
+  The value $f(1)$ must be a unit of the ring in which the values lie [[nt.functions.convolution]]. The units of $\mathbb Z$ are $1$ and $-1$. So an integer-valued function has an integer-valued inverse exactly if $f(1)=\pm1$. The function $2\varepsilon$ does have an inverse with rational values, namely $\frac12\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.functions.false-nonzero-at-one
+requires:
+- atom: nt.functions.convolution
+  capability: apply
+  reason: Use the condition on $f(1)$ to say what is true.
+parts:
+- id: the-counterexample
+  title: The counterexample
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/Convolution.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.Convolution.witness
+  scope: The spike of height two gives an even product at one and has no integer inverse. The integer criterion
+    is exactly first value ±1, and the rational inverse is the spike of height one half.

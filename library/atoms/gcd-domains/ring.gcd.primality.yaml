@@ -1,0 +1,30 @@
+id: ring.gcd.primality
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Irreducibles and primes in a gcd domain
+gist: Every gcd domain is an IPD and admits the coprime divisor test for every product.
+body: |-
+  Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. Suppose $R$ is a gcd domain [[ring.gcd.domains]], so every pair admits a gcd [[ring.gcd.extrema]]. Then $R$ is an IPD as defined in [[ring.gcd.ipd]]. Moreover, for $a,b,c\in R$,
+  $$c\mid ab\quad\text{and}\quad c,a\text{ relatively prime}\quad\Longrightarrow\quad c\mid b.$$
+  Relative primality is understood as in [[ring.gcd.relative]].
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Require a domain even when one entry of the pair is zero.
+- atom: ring.gcd.ipd
+  capability: read
+  reason: State the equivalence of the two tests for all elements.
+- atom: ring.gcd.domains
+  capability: read
+  reason: Impose the existence hypothesis simultaneously on all pairs.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Take gcds without choosing a preferred associate.
+- atom: ring.gcd.relative
+  capability: read
+  reason: Interpret the coprime divisor clause with units as the only common divisors.

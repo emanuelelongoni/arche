@@ -1,0 +1,65 @@
+id: grp.chars.square-roots.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: Symmetric and alternating forms
+gist: There is at most one invariant form up to scalars, and the trace on symmetric forms minus the trace on alternating
+  ones is the value at the square.
+body: |-
+  *The idea*
+
+  A bilinear form is the sum of a symmetric and an alternating one. An irreducible representation has at most one invariant form up to scalars. So this form is symmetric or alternating.
+
+  *The argument*
+
+  Let $V$ have the character $\chi$. Let $g$ act on bilinear forms by $(gB)(u,v)=B(g^{-1}u,g^{-1}v)$.
+
+  *Step 1.* The trace of $g$ on the symmetric forms minus the trace on the alternating forms is $\overline{\chi(g^2)}$, and the trace on all forms is $\overline{\chi(g)}^2$. Choose a basis of eigenvectors of $g$ in $V$ with the eigenvalues $\lambda_i$, which are roots of unity. In coordinates $x_i(u)$ with respect to this basis the forms $x_i(u)x_j(v)$ are eigenvectors with the eigenvalues $\overline{\lambda_i\lambda_j}$. The symmetric forms have the basis $x_i(u)x_j(v)+x_j(u)x_i(v)$ with $i\le j$, and the alternating ones have the differences with $i<j$. So the difference of the two traces is $\sum_i\overline{\lambda_i}^2$.
+
+  *Step 2.* Parts (a) and (b) hold. The dimension of the space of fixed vectors of a representation is the average of its character. So let $s$ and $a$ be the dimensions of the spaces of invariant symmetric and alternating forms. By the first step $s+a=\frac1{|G|}\sum_g\overline{\chi(g)}\,\overline{\chi(g)}=\langle\overline\chi,\chi\rangle$. As $\overline\chi$ is an irreducible character, this is $1$ if $\overline\chi=\chi$ and $0$ otherwise. And $s-a=\overline{\nu(\chi)}$. So $\nu(\chi)$ is $0$ if $\chi$ is not real. Otherwise it is $1$ for $s=1$, and $-1$ for $a=1$.
+
+  *Step 3.* Part (c) holds. Let $R(g)$ be the number of $x$ with $x^2=g$. This is constant on classes. We have $\langle R,\chi\rangle=\frac1{|G|}\sum_x\overline{\chi(x^2)}=\nu(\chi)$, because $\nu(\chi)$ is real by the second step. By [[x.grp.extensions.characters.14.solution]] $R=\sum_\chi\nu(\chi)\chi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.square-roots
+requires:
+- atom: grp.extensions.permutation-character
+  capability: read
+  reason: See how fixed vectors are counted by an average.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: Count invariant bilinear forms.
+- atom: x.grp.extensions.characters.14.solution
+  capability: apply
+  reason: Write the number of square roots as a combination of characters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The trace of $g$ on the symmetric forms minus the trace on the alternating forms is $\overline{\chi(g^2)}$,
+    and the trace on all forms is $\overline{\chi(g)}^2$.
+  title: The trace on forms
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: Invariant forms
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Square roots
+hypotheses:
+- hypothesis: $\chi$ is irreducible.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Characters/SquareRoots.lean
+  declaration: Arche.Lessons.Characters.SquareRoots.indicator
+  scope: The eigenbasis calculation with the flip and the symmetric and alternating projections proves both sign
+    criteria and the nonreal-value criterion. The companion theorem Arche.Lessons.Characters.SquareRoots.squareRoots
+    expands the root counts for every element including the identity, with inequivalent irreducibles indexed by
+    conjugacy classes.

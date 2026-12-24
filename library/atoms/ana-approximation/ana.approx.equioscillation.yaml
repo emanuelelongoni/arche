@@ -1,0 +1,25 @@
+id: ana.approx.equioscillation
+kind: statement
+cluster: ana-approximation
+status: draft
+title: The best approximation
+gist: A polynomial is the best uniform approximation exactly if the error reaches its largest size often enough
+  with alternating signs.
+body: |-
+  Let $f:[a,b]\to\mathbb R$ be continuous with $a<b$, let $n\ge0$, and let $\|g\|=\max_{[a,b]}|g|$.
+
+  (a) There is exactly one polynomial $p$ of degree at most $n$ for which $\|f-p\|$ is as small as possible.
+
+  (b) Let $p$ be a polynomial of degree at most $n$ with $E=\|f-p\|>0$. It is the best one if and only if there are points $t_0<t_1<\cdots<t_{n+1}$ in $[a,b]$ such that $f(t_i)-p(t_i)=\pm E$ with alternating signs.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.approx.chebyshev
+  capability: read
+  reason: Know the case of the function x^n.
+relations:
+- relation: generalises
+  target: ana.approx.chebyshev
+  reason: The best approximation of x^n by polynomials of smaller degree is x^n − 2^(1−n)T_n.

@@ -1,0 +1,22 @@
+id: logic.automata.myhill-nerode
+kind: statement
+cluster: logic-automata
+status: draft
+title: The theorem of Myhill and Nerode
+gist: The states that an automaton really needs are the different futures of the words read so far.
+body: |-
+  For a language $L$ and a word $u$ let $u^{-1}L=\{w:uw\in L\}$.
+
+  (a) $L$ is regular if and only if there are only finitely many different languages $u^{-1}L$ with $u\in\Sigma^*$.
+
+  (b) If their number is $n$, every deterministic automaton for $L$ has at least $n$ states, and there is one with $n$ states.
+
+  (c) Any two deterministic automata for $L$ with $n$ states are the same up to the names of the states.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know deterministic automata.

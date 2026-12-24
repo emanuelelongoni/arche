@@ -1,0 +1,72 @@
+id: ring.factors.clear.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Testing products in a common polynomial ring
+gist: A common denominator puts both a polynomial and a possible inverse into a single copy of the ordinary
+  polynomial ring.
+body: |-
+  *The idea*
+
+  A proposed inverse might contain fractional exponents absent from the element we started with. To rule this out, choose the new variable only after both factors are given. Then both a zero product and a product equal to $1$ can be tested without fractional exponents.
+
+  *The argument*
+
+  *Step 1.* Both elements lie in the image of an injective substitution. For a positive integer $d$, sending $X^n$ to $x^{n/d}$ and fixing coefficients respects multiplication since exponents add, and it respects addition termwise. Distinct indices $n$ give distinct exponents, so no nonzero coefficient disappears. Now take $d$ to be the least common multiple of the denominators occurring in $f$ or $g$, taking $1$ for an empty list. By [[ring.factors.rational-exponents]] this list is finite. Each exponent $q$ yields an integer $dq\ge0$, so replacing $x^q$ by $X^{dq}$ gives polynomials $P,Q$ with
+  $$f=P(x^{1/d}),\qquad g=Q(x^{1/d}).$$
+
+  *Step 2.* The ring $S$ is a domain. Commutativity and the ring laws follow from coefficient arithmetic and addition of exponents, with $1\ne0$ already among the constants. If $fg=0$, injectivity gives $PQ=0$. By [[ring.content.domain]] one polynomial vanishes, and substitution makes the corresponding factor zero.
+
+  *Step 3.* The units of $S$ are exactly the nonzero constants. If $fg=1$, the same injection gives $PQ=1$. By [[ring.content.units]], $P$ is a constant invertible in $\mathbb C$, so $f$ is that same nonzero constant. Conversely its complex reciprocal gives an inverse in $S$. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.rational-exponents
+  capability: apply
+  reason: Substitute on a finite support while preserving coefficients.
+- atom: ring.content.domain
+  capability: apply
+  reason: Use absence of zero divisors after passing to ordinary powers.
+- atom: ring.content.units
+  capability: apply
+  reason: Recognise the ordinary polynomial with an inverse as a constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose one denominator
+  output: Both elements lie in the image of an injective substitution.
+- id: s2
+  title: Test a zero product
+  output: The ring $S$ is a domain.
+  after:
+  - s1
+- id: s3
+  title: Test an inverse
+  output: The units of $S$ are exactly the nonzero constants.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Exponents are nonnegative rationals with finite support.
+  used_in:
+  - s1
+- hypothesis: The coefficients lie in the field of complex numbers.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/RationalExponents.lean
+  declaration: Arche.RationalExponents.clearing
+  scope: Proves injectivity for every reciprocal positive integer, a common such substitution for any pair,
+    the domain and zero-product tests, and the units criterion.
+proves: ring.factors.clear
+techniques:
+- atom: tech.clear-denominators
+  citation: Take the least common multiple over both supports.
+  span:
+  - s1

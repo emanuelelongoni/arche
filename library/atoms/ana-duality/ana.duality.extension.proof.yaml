@@ -1,0 +1,39 @@
+id: ana.duality.extension.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: The real part knows everything
+gist: A complex linear function is determined by its real part, which is extended by the real theorem.
+body: |-
+  *The idea*
+
+  If $f$ is complex linear with real part $g$, then $f(x)=g(x)-ig(ix)$.
+
+  *The argument*
+
+  *Step 1.* The claim holds for real spaces. Apply [[ana.measure.hahn-banach]] with the sublinear function $C\|x\|$, and use $-F(x)=F(-x)\le C\|x\|$.
+
+  *Step 2.* The claim holds for complex spaces. The imaginary part of $f(x)$ is the negative of the real part of $if(x)=f(ix)$. This gives the formula above. Extend $g$ to a real linear $G$ with $|G(x)|\le C\|x\|$ and let $F(x)=G(x)-iG(ix)$. This is real linear and extends $f$, and $F(ix)=G(ix)-iG(-x)=iF(x)$. So it is complex linear. For $x\in X$ choose $\lambda$ with $|\lambda|=1$ such that $\lambda F(x)\ge0$. Then $|F(x)|=F(\lambda x)=G(\lambda x)\le C\|x\|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.duality.extension
+requires:
+- atom: ana.measure.hahn-banach
+  capability: apply
+  reason: Extend the real part.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds for real spaces.
+  title: Real spaces
+- id: s2
+  output: The claim holds for complex spaces.
+  title: Complex spaces
+  after:
+  - s1

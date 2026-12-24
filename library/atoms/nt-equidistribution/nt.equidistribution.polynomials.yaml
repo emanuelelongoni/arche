@@ -1,0 +1,22 @@
+id: nt.equidistribution.polynomials
+kind: statement
+cluster: nt-equidistribution
+status: draft
+title: Weyl's theorem on polynomials
+gist: The values of a polynomial are evenly spread modulo one as soon as one coefficient besides the constant one
+  is irrational.
+body: (Weyl) Let $p(x)=c_kx^k+\cdots+c_1x+c_0$ be a polynomial with real coefficients such that at least one of
+  the numbers $c_1,\ldots,c_k$ is irrational. Then the sequence $p(1),p(2),p(3),\ldots$ is equidistributed modulo
+  $1$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.weyl
+  capability: read
+  reason: Know what equidistributed modulo one means.
+relations:
+- relation: generalises
+  target: nt.approx.equidistribution
+  reason: Polynomials of degree one are the known case.

@@ -1,0 +1,25 @@
+id: dev.grp.sylow.existence.full-power-subgroup.check-07
+development: dev.grp.sylow.existence.full-power-subgroup
+about:
+  atom: grp.sylow.existence.proof-wielandt-subsets
+  step: s4
+capability: explain
+form: locate
+question: |-
+  Suppose the proof were rewritten with $G$ acting on $\Omega$ by conjugation, $g \cdot S = gSg^{-1}$, and with every mention of left translation changed to conjugation. Select every step in which a result the step cites would no longer apply. (The remarks printed under Step 5 come after the end of the proof and are not part of that step; leave them out of account.)
+locate:
+  proof: grp.sylow.existence.proof-wielandt-subsets
+  answer: [s4]
+explanation: |-
+  Only Step 4. It cites the theorem on the stabiliser of a subset under left translation, and that theorem says nothing about conjugation.
+
+  The other steps survive the change. Step 1 cites the two rules for moving subsets, and conjugation is the second of them: it too is an action on the subsets of each size. Step 2 is about a number and mentions no action. Step 3 holds for any action of $G$ on a finite set whose size $p$ does not divide. Step 5 cites the fact that a stabiliser is a subgroup, which holds for every action, and then combines Steps 3 and 4.
+
+  The loss is real: with conjugation the conclusion of Step 4 can be false. Take $G = S_3$ and $p = 3$, so that $p^n = 3$, and let $S = A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. A conjugate of an element of order $3$ has order $3$, and the only elements of order $3$ in $S_3$ are the two in $A_3$; so $gA_3g^{-1} = A_3$ for every $g$. The stabiliser of $A_3$ under conjugation is all of $S_3$. Its order $6$ is divisible by $3$, as Step 3 says it must be for a subset whose orbit has one member, and it does not divide $3$.
+lean:
+  path: lean/Arche/Developments/SylowExistenceFullPowerSubgroup/Check07.lean
+  declaration: Arche.Developments.SylowExistenceFullPowerSubgroup.Check07.certificate
+  scope: "Uses the conjugation action on fixed-size subsets, proves the orbit and stabilizer conclusion for arbitrary actions and the conditional final step, and computes the S₃ counterexample to Step 4. The number in Step 2 is independent of the action and is handled in Check06. Identifying which citation ceases to apply is a reading of the proof."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

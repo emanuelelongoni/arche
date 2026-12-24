@@ -2,8 +2,10 @@ id: grp.products.semidirect-universal-property
 kind: statement
 cluster: products
 status: draft
+title: Homomorphisms out of a semidirect product
+gist: A homomorphism from $N \rtimes_\varphi H$ is the same thing as a pair of homomorphisms from $N$ and from $H$ under which the action becomes conjugation.
 body: |-
-  **Theorem (homomorphisms out of a semidirect product).** Let $K$ be a group. For every pair of homomorphisms $\alpha : N \to K$ and $\beta : H \to K$ such that
+  Let $N \rtimes_\varphi H$ be a semidirect product ([[grp.products.semidirect-product]]), with the inclusions $\iota_N : n \mapsto (n, e)$ and $\iota_H : h \mapsto (e, h)$ of [[grp.products.semidirect-structure]]. Let $K$ be a group. For every pair of homomorphisms $\alpha : N \to K$ and $\beta : H \to K$ such that
 
   $$\alpha\bigl(\varphi_h(n)\bigr) = \beta(h)\, \alpha(n)\, \beta(h)^{-1} \qquad \text{for all } n \in N,\ h \in H, \qquad (\ast)$$
 
@@ -12,7 +14,16 @@ source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 247
   last: 253
-references: []
+references:
+- grp.products.semidirect-product
+- grp.products.semidirect-structure
+requires:
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: The theorem describes homomorphisms out of the twisted product of pairs in terms of $\varphi$.
+- atom: grp.products.semidirect-structure
+  capability: read
+  reason: The two inclusions $\iota_N$ and $\iota_H$ along which a homomorphism is restricted are named there, with the conjugation identity that forces $(\ast)$.
 relations:
 - relation: generalises
   target: grp.products.homs-out-of-product

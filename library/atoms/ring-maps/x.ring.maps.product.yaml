@@ -1,0 +1,31 @@
+id: x.ring.maps.product
+kind: problem
+cluster: ring-maps
+status: draft
+title: A map between two product rings
+gist: Test the map defined by a family of coordinate maps.
+body: |-
+  For $n\ge1$ let $f_i:R_i\to S_i$ be unital ring maps for $1\le i\le n$. In each product, addition and multiplication act entry by entry. The tuples of zeros and identities give the zero and identity because every ring law holds in each coordinate. Define
+
+  $$F:\prod_{i=1}^n R_i\to\prod_{i=1}^n S_i,\qquad F(x)_i=f_i(x_i).$$
+
+  Prove that $F$ is a unital ring map.
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Test each coordinate map against addition, multiplication and the identity.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Recognize the two ring operations in the coordinate test.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+exercises:
+- atom: ring.forced.map
+  capability: apply
+- atom: ring.divisors.ring
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

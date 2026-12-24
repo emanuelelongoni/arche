@@ -1,0 +1,22 @@
+id: logic.models.lowenheim-skolem
+kind: statement
+cluster: logic-models
+status: draft
+title: The theorems of Löwenheim and Skolem
+gist: An infinite structure has small elementary substructures and large elementary extensions.
+body: |-
+  Let $M$ be an infinite $L$-structure and $\kappa$ an infinite cardinal with $|L|\le\kappa$.
+
+  (a) If $A\subseteq M$ and $|A|\le\kappa\le|M|$, there is an elementary substructure $N$ of $M$ with $A\subseteq N$ and $|N|=\kappa$.
+
+  (b) If $\kappa\ge|M|$, there is a structure $N$ with $|N|=\kappa$ of which $M$ is an elementary substructure.
+
+  So a theory in a countable language that has an infinite model has models of every infinite cardinality.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.models.structure
+  capability: read
+  reason: Know elementary substructures.

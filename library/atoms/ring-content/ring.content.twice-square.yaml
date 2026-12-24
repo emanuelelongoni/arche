@@ -1,0 +1,19 @@
+id: ring.content.twice-square
+kind: statement
+cluster: ring-content
+status: draft
+title: An integer quadratic irreducible over the rationals
+gist: The polynomial $4X^2+2$ is reducible over the integers and irreducible over the rationals.
+body: In $\mathbb Z[X]$, $4X^2+2=2(2X^2+1)$ is reducible [[ring.content.criteria]]. In $\mathbb Q[X]$ [[ring.forced.rationals]],
+  $2$ is a unit and $4X^2+2$ is irreducible.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Test the two integer factors for nonunit status.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Compare this quadratic with its rational image.

@@ -1,0 +1,24 @@
+id: ana.fourier.disc
+kind: statement
+cluster: ana-fourier
+status: draft
+title: Harmonic functions in the disc
+gist: Every continuous function on the circle extends to a harmonic function inside, by a weighted mean.
+body: |-
+  Let $f$ be continuous and periodic, and regard it as a function on the unit circle. For $0\le r<1$ let
+  $$u(re^{2\pi ix})=\sum_{n\in\mathbb Z}r^{|n|}\hat f(n)e^{2\pi inx},$$
+  and let $u(e^{2\pi ix})=f(x)$.
+
+  (a) For $0\le r<1$ we have $\displaystyle u(re^{2\pi ix})=\int_0^1\frac{1-r^2}{|1-re^{2\pi i(x-t)}|^2}f(t)\,dt$.
+
+  (b) Inside the disc $u$ is harmonic: it has continuous partial derivatives of all orders, and $\dfrac{\partial^2u}{\partial a^2}+\dfrac{\partial^2u}{\partial b^2}=0$ at the point $a+ib$.
+
+  (c) The function $u$ is continuous on the closed disc.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the coefficients.

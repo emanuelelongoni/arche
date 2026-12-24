@@ -1,0 +1,37 @@
+id: logic.games.analytic-size.proof
+kind: proof
+cluster: logic-games
+status: draft
+title: Pieces with uncountable images
+gist: A piece of the space of sequences with an uncountable image contains two smaller ones whose images are far
+  apart.
+body: |-
+  *The idea*
+
+  Let $A=f(\mathcal N)$ with a continuous $f$. Call a finite sequence $s$ *large* if $f([s])$ is uncountable. The empty sequence is large.
+
+  *The argument*
+
+  *Step 1.* Each large $s$ has two large extensions $s'$ and $s''$ such that $f([s'])$ and $f([s''])$ have disjoint closures. If $t$ is not large, $f([t])$ is countable, and there are only countably many finite sequences. So all but countably many points of $f([s])$ have the form $f(y)$ with $y\in[s]$ for which all $y|n$ are large. Take two different such points $f(y)$ and $f(z)$. They have open neighbourhoods with disjoint closures. For large $n$ the sets $f([y|n])$ and $f([z|n])$ lie in them. Take $s'=y|n$ and $s''=z|n$.
+
+  *Step 2.* The map exists. By the first step choose for each finite sequence $u$ of zeros and ones a large $s_u$ such that $s_{u0}$ and $s_{u1}$ are proper extensions of $s_u$ whose images have disjoint closures. For $v\in\{0,1\}^{\mathbb N}$ the sequences $s_{v|n}$ grow to an element $h(v)\in\mathcal N$. The map $h$ is continuous, and $f\circ h$ is injective, since the images are separated at the first place where two sequences differ. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.games.analytic-size
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each large $s$ has two large extensions $s'$ and $s''$ such that $f([s'])$ and $f([s''])$ have disjoint
+    closures.
+  title: Two pieces
+- id: s2
+  output: The map exists.
+  title: The map
+  after:
+  - s1

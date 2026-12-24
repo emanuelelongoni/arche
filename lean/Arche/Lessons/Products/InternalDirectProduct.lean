@@ -42,7 +42,7 @@ theorem commutingProductIsJoin (H K : Subgroup G) (commute : FactorsCommute H K)
     subgroupOfCommutingProduct H K commute = H ⊔ K := by
   apply le_antisymm
   · rintro _ ⟨h, hh, k, hk, rfl⟩
-    exact (H ⊔ K).mul_mem (mem_sup_left hh) (mem_sup_right hk)
+    exact (H ⊔ K).mul_mem (Subgroup.mem_sup_left hh) (Subgroup.mem_sup_right hk)
   · apply sup_le
     · exact fun h hh => ⟨h, hh, 1, K.one_mem, mul_one h⟩
     · exact fun k hk => ⟨1, H.one_mem, k, hk, one_mul k⟩

@@ -1,0 +1,28 @@
+id: ana.fourier.weyl
+kind: statement
+cluster: ana-fourier
+status: draft
+title: Weyl's criterion
+gist: A sequence spreads evenly over the circle exactly when no wave notices it.
+body: |-
+  Let $x_1,x_2,\ldots$ be real numbers, and let $\{x\}=x-\lfloor x\rfloor$. The following are equivalent.
+
+  (a) For $0\le a<b\le1$ the share of the $k\le N$ with $a\le\{x_k\}<b$ tends to $b-a$ for $N\to\infty$.
+
+  (b) For every continuous periodic $f$ we have $\displaystyle\frac1N\sum_{k=1}^Nf(x_k)\to\int_0^1f(x)\,dx$.
+
+  (c) For every integer $n\ne0$ we have $\displaystyle\frac1N\sum_{k=1}^Ne^{2\pi inx_k}\to0$.
+
+  A sequence with these properties is called *equidistributed modulo $1$*.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the waves of whole frequencies.
+relations:
+- relation: generalises
+  target: nt.approx.equidistribution
+  reason: There the sequence consists of the multiples of one number.

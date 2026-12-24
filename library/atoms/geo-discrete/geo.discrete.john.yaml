@@ -1,0 +1,22 @@
+id: geo.discrete.john
+kind: statement
+cluster: geo-discrete
+status: draft
+title: The largest ellipsoid
+gist: Every convex body contains one largest ellipsoid, and a copy enlarged by the dimension contains the body.
+body: |-
+  An *ellipsoid* in $\mathbb R^d$ is an image of the closed unit ball $B$ under an invertible affine map. Let $K\subset\mathbb R^d$ be compact and convex with interior points.
+
+  (a) $K$ contains exactly one ellipsoid of the greatest volume.
+
+  (b) (John) If this ellipsoid has the centre $c$ and is $c+E$, then $K\subseteq c+dE$.
+
+  (c) If moreover $K=-K$, then $c=0$ and $K\subseteq\sqrt d\,E$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.separation
+  capability: read
+  reason: Know that a closed convex set is an intersection of half-spaces.

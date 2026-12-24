@@ -1,0 +1,48 @@
+id: nt.analytic.zeta-strip.proof
+kind: proof
+cluster: nt-analytic
+status: draft
+title: Write each term as an integral
+gist: The term n^(−s) is an integral from n to infinity, and the sum of these integrals counts the integers up to
+  x.
+body: |-
+  *The idea*
+
+  The number of integers up to $x$ is $x$ minus a bounded error. The main part $x$ gives the pole.
+
+  *The argument*
+
+  *Step 1.* The formula holds for $\operatorname{Re}s>1$. We have $n^{-s}=s\int_n^\infty x^{-s-1}dx$. Add over $n$ and exchange, which is allowed because everything converges absolutely:
+  $$\zeta(s)=s\int_1^\infty\lfloor x\rfloor x^{-s-1}dx=s\int_1^\infty x^{-s}dx-s\int_1^\infty\{x\}x^{-s-1}dx.$$
+  The first integral is $\frac1{s-1}$.
+
+  *Step 2.* The integral is holomorphic for $\operatorname{Re}s>0$. The integral from $1$ to $N$ is a finite sum of explicit holomorphic functions, since $\{x\}$ is linear between integers. The rest is at most $\int_N^\infty x^{-\sigma-1}dx=\frac{N^{-\sigma}}\sigma$ for $\operatorname{Re}s\ge\sigma>0$. So the convergence is uniform there. Use [[ana.complex.morera]]. Finally $\frac s{s-1}=1+\frac1{s-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.analytic.zeta-strip
+requires:
+- atom: ana.complex.morera
+  capability: apply
+  reason: Show that the integral is holomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds for $\operatorname{Re}s>1$.
+  title: The sum as an integral
+- id: s2
+  output: The integral is holomorphic for $\operatorname{Re}s>0$.
+  title: Continuation
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/AnalyticPrimes/ZetaStrip.lean
+  declaration: Arche.Lessons.AnalyticPrimes.ZetaStrip.certificate
+  scope: Summing the power integrals and counting integers gives the formula, and a uniform tail estimate yields
+    holomorphy and the regular part at one. Each integer truncation is a finite sum of holomorphic pieces, using
+    the linear fractional part on each unit interval and differentiation under the bounded integral.

@@ -1,0 +1,54 @@
+id: ana.banach-algebras.calculus.proof
+kind: proof
+cluster: ana-banach-algebras
+status: draft
+title: The spectrum is the space of characters
+gist: The smallest closed algebra that contains the element and its adjoint is commutative, and its characters are
+  the spectral values.
+body: |-
+  *The idea*
+
+  Let $B$ be the closure of the set of all polynomials in $a$ and $a^*$. This is a commutative $C^*$-algebra.
+
+  *The argument*
+
+  *Step 1.* If $b\in B$ is invertible in $A$, then $b^{-1}\in B$. Let first $b=b^*$. By (a) of [[ana.banach-algebras.c-star]] the spectrum of $b$ in the algebra $B$ is real. So for real $t\ne0$ the element $b+it$ is invertible in $B$. For $t\to0$ its inverse tends to $b^{-1}$ in $A$, since inverses are continuous. As $B$ is closed, $b^{-1}\in B$. For an arbitrary $b$ the element $b^*b$ is invertible in $A$, so in $B$, and $b^{-1}=(b^*b)^{-1}b^*$. So spectra in $A$ and in $B$ agree for elements of $B$.
+
+  *Step 2.* The map $X_B\to\sigma(a)$, $\chi\mapsto\chi(a)$, is a homeomorphism. It is continuous, and by [[ana.banach-algebras.characters]] and the first step it is surjective. It is injective, because $\chi(a^*)=\overline{\chi(a)}$, and so $\chi(a)$ determines $\chi$ on polynomials in $a$ and $a^*$ and on $B$. A continuous bijection from a compact space to a Hausdorff space is a homeomorphism.
+
+  *Step 3.* The homomorphism exists with the stated properties. For $f\in C(\sigma(a))$ the function $\chi\mapsto f(\chi(a))$ is continuous on $X_B$. Let $f(a)$ be the element of $B$ whose transform it is. The Gelfand transform preserves products, conjugation and norms. For $f(z)=z$ we get $a$. The spectrum of $f(a)$ is the set of the values of its transform.
+
+  *Step 4.* There is only one such homomorphism. Its values are determined on all polynomials in $z$ and $\bar z$, and these are dense in $C(\sigma(a))$ by the theorem of Stone and Weierstrass. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.banach-algebras.calculus
+requires:
+- atom: ana.banach-algebras.c-star
+  capability: apply
+  reason: Identify a commutative algebra with continuous functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $b\in B$ is invertible in $A$, then $b^{-1}\in B$.
+  title: Inverses stay in the smaller algebra
+- id: s2
+  output: The map $X_B\to\sigma(a)$, $\chi\mapsto\chi(a)$, is a homeomorphism.
+  title: The characters
+  after:
+  - s1
+- id: s3
+  output: The homomorphism exists with the stated properties.
+  title: The calculus
+  after:
+  - s2
+- id: s4
+  output: There is only one such homomorphism.
+  title: Only one
+  after:
+  - s3

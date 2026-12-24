@@ -1,0 +1,66 @@
+id: prob.finite.ruin.proof-by-a-fair-game
+kind: proof
+cluster: prob-finite
+status: draft
+title: Find the fair game inside
+gist: Some function of the fortune does not change on average, and its value at the end is known.
+body: |-
+  *The idea*
+
+  In a fair game the expected fortune stays the same. At the end it is $N$ or $0$, so the chance of $N$ must be $\frac aN$. In an unfair game measure the fortune $x$ by $r^x$. Then the game becomes fair.
+
+  *The argument*
+
+  Let $S_t$ be the fortune after $t$ rounds if the player went on forever, let $\tau$ be the time at which the game ends, and let $\tau_n$ be the smaller one of $\tau$ and $n$.
+
+  *Step 1.* The probability of $\tau>n$ tends to $0$, faster than $\frac1{n^2}$. In any $N$ rounds in a row the game ends with probability at least $p^N$. So $P(\tau>kN)\le(1-p^N)^k$. This proves (a).
+
+  *Step 2.* The following are martingales: $r^{S_t}$; $S_t-(p-q)t$; and, for $p=\frac12$, $(S_t-a)^2-t$. Given the past, $r^{S_{t+1}}$ has the expectation $r^{S_t}(pr+qr^{-1})=r^{S_t}(q+p)$. The next step has the expectation $p-q$. For $p=\frac12$ and $y=S_t-a$ we have $\frac12(y+1)^2+\frac12(y-1)^2=y^2+1$.
+
+  *Step 3.* The formulas for $h(a)$ hold. For $p\ne\frac12$, [[prob.finite.optional-stopping]] gives $E(r^{S_{\tau_n}})=r^a$. The values $r^{S_{\tau_n}}$ are bounded, since $0\le S_{\tau_n}\le N$. So by the first step the outcomes with $\tau>n$ contribute less and less. In the limit $h(a)r^N+(1-h(a))\cdot1=r^a$. For $p=\frac12$ use $S_t$ in the same way, and get $h(a)N=a$.
+
+  *Step 4.* The formulas for $m(a)$ hold. The expectation of $\tau_n$ is the sum of $P(\tau>t)$ over $t<n$, so it tends to $m(a)$. For $p\ne\frac12$ the second martingale gives $E(S_{\tau_n})-(p-q)E(\tau_n)=a$, and in the limit $N\,h(a)-(p-q)m(a)=a$. For $p=\frac12$ the third one gives $E((S_{\tau_n}-a)^2)=E(\tau_n)$, and in the limit $m(a)=\frac aN(N-a)^2+\bigl(1-\frac aN\bigr)a^2=a(N-a)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.ruin
+requires:
+- atom: prob.finite.optional-stopping
+  capability: apply
+  reason: Compare the beginning with the end.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The probability of $\tau>n$ tends to $0$, faster than $\frac1{n^2}$.
+  title: The game ends
+- id: s2
+  output: 'The following are martingales: $r^{S_t}$; $S_t-(p-q)t$; and, for $p=\frac12$, $(S_t-a)^2-t$.'
+  title: Fair quantities
+- id: s3
+  output: The formulas for $h(a)$ hold.
+  title: The chance of success
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The formulas for $m(a)$ hold.
+  title: The duration
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: The rounds are independent.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Ruin.lean
+  declaration: Arche.Lessons.FiniteChance.Ruin.Game.fairGame
+  scope: The stopped finite distributions give geometric decay, summability and both limiting formulas including
+    boundary starts. Bounded stopping is proved directly by summing active gains for the exponential, linear and
+    centered square payoffs, without constructing an infinite walk.

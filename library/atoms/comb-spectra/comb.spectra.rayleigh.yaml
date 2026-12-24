@@ -1,0 +1,21 @@
+id: comb.spectra.rayleigh
+kind: statement
+cluster: comb-spectra
+status: draft
+title: More wires, less resistance
+gist: The current distributes itself so that as little energy as possible is lost, and so an additional wire never
+  raises the resistance.
+body: |-
+  Let $a\ne b$ be vertices of a connected finite graph $G$.
+
+  (a) $\dfrac1{R_{ab}}$ is the least value of $\sum_{xy}(f(x)-f(y))^2$ for all functions $f$ with $f(a)=1$ and $f(b)=0$, where the sum runs over the edges.
+
+  (b) If one adds edges to $G$, the resistance $R_{ab}$ does not become larger.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.resistance
+  capability: read
+  reason: Know the resistance between two points.

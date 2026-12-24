@@ -1,0 +1,24 @@
+id: nt.quadratic.product
+kind: statement
+cluster: nt-quadratic
+status: draft
+title: The product of all symbols is one
+gist: The law of quadratic reciprocity with its two additions says that a product over all places is one.
+body: |-
+  (Hilbert) Let $a,b\ne0$ be rational numbers. Then $(a,b)_v=1$ for all but finitely many places $v$, and
+  $$\prod_v(a,b)_v=1,$$
+  where the product is over all prime numbers and $\infty$.
+
+  Conversely this formula implies the law of quadratic reciprocity and the rules for $\bigl(\frac{-1}p\bigr)$ and $\bigl(\frac2p\bigr)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.quadratic.formulas
+  capability: read
+  reason: Know the formulas for the symbol.
+relations:
+- relation: illuminates
+  target: nt.reciprocity.reciprocity
+  reason: The law treats all primes and the real numbers in the same way.

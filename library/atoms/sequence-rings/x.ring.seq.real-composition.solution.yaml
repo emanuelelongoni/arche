@@ -1,0 +1,59 @@
+id: x.ring.seq.real-composition.solution
+kind: solution
+cluster: sequence-rings
+status: draft
+title: Doubling an input
+gist: Composition cannot distribute on the left because a constant function need not preserve doubling.
+body: |-
+  *Answer*
+
+  No. On all real self-maps, composition fails left distributivity over pointwise addition.
+
+  *The argument*
+
+  *Step 1.* Left distributivity would force $f(2x)=2f(x)$ for every function $f$ and every real $x$. The law in [[ring.divisors.ring]] allows the two summands to coincide. Choose the identity function $i(x)=x$ twice. Evaluating $f\circ(i+i)=f\circ i+f\circ i$ at $x$ gives
+  $$f(x+x)=f(x)+f(x).$$
+
+  *Step 2.* The distributive law fails, so the proposed operations do not form a ring. For $f(x)=1$, the equation at $x=0$ reads $1=2$. This is false in $\mathbb R$, and the constant function belongs to the proposed ring of functions. $\blacksquare$
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Specialise left distributivity to two identical inner maps.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two copies of the input
+  output: Left distributivity would force $f(2x)=2f(x)$ for every function $f$ and every real $x$.
+  after: []
+- id: s2
+  title: A constant output
+  output: The distributive law fails, so the proposed operations do not form a ring.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Multiplication is composition and addition is pointwise.
+  used_in:
+  - s1
+  - s2
+- hypothesis: All real self-maps are allowed.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FunctionExamples.lean
+  declaration: Arche.FunctionExamples.realFailure
+  scope: Applies the general composition counterexample to the real field, using two identity maps and the
+    constant function 1 at zero.
+solves: x.ring.seq.real-composition
+relations:
+- target: ring.seq.composition
+  relation: illuminates
+  reason: The same test applies to every nonzero ring.

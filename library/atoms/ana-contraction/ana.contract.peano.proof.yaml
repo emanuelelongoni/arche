@@ -1,0 +1,77 @@
+id: ana.contract.peano.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Acting on old news
+gist: Let the speed depend on the position a moment ago, which is always known, and make the delay shorter and shorter.
+body: |-
+  *The idea*
+
+  The equation $x(t)=x_0+\int_{t_0}^tF(s,x(s))\,ds$ is hard to solve, because the unknown $x$ is on both sides. If the integral stops at $t-\frac1k$, it uses only values that are already known. So these equations can be solved step by step. For $k\to\infty$ the delay disappears.
+
+  *The argument*
+
+  Let $J=[t_0,t_0+h]$.
+
+  *Step 1.* For every $k\ge1$ there is a continuous function $x_k:J\to B$ with $x_k(t)=x_0$ for $t\le t_0+\frac1k$ and $x_k(t)=x_0+\int_{t_0}^{t-1/k}F(s,x_k(s))\,ds$ for the other $t$. The first condition defines $x_k$ on an interval of length $\frac1k$, as far as it lies in $J$. If $x_k$ is known up to the time $t_0+\frac jk$, the second condition defines it up to $t_0+\frac{j+1}k$. The values stay in $B$, since $|x_k(t)-x_0|\le Mh\le r$.
+
+  *Step 2.* A subsequence of the $x_k$ converges uniformly to a continuous function $x:J\to B$. The values lie in the ball $B$, and $|x_k(t)-x_k(s)|\le M|t-s|$ for all $k$. Use [[ana.contract.arzela-ascoli]].
+
+  *Step 3.* The limit satisfies $x(t)=x_0+\int_{t_0}^tF(s,x(s))\,ds$ for all $t\in J$. For all $t$ and $k$ we have $\bigl|x_k(t)-x_0-\int_{t_0}^tF(s,x_k(s))\,ds\bigr|\le\frac Mk$, because an integral over a piece of length at most $\frac1k$ is missing. The set $[t_0,t_0+c]\times B$ is compact, so $F$ is uniformly continuous [[ana.contract.compact]]. Hence $F(s,x_k(s))\to F(s,x(s))$ uniformly in $s$ along the subsequence, and the integrals converge. By [[ana.integral.antiderivative]] $x$ solves the differential equation, and $x(t_0)=x_0$. $\blacksquare$
+
+  *Remarks*
+
+  The first proofs used polygons. The delay is an idea of Tonelli.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.peano
+requires:
+- atom: ana.contract.arzela-ascoli
+  capability: apply
+  reason: Choose a convergent sequence of delayed motions.
+- atom: ana.contract.compact
+  capability: apply
+  reason: Use uniform continuity of the speed law.
+- atom: ana.integral.antiderivative
+  capability: apply
+  reason: Return from the integral equation to the differential equation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $k\ge1$ there is a continuous function $x_k:J\to B$ with $x_k(t)=x_0$ for $t\le t_0+\frac1k$
+    and $x_k(t)=x_0+\int_{t_0}^{t-1/k}F(s,x_k(s))\,ds$ for the other $t$.
+  title: Motions with a delay
+- id: s2
+  output: A subsequence of the $x_k$ converges uniformly to a continuous function $x:J\to B$.
+  title: A convergent subsequence
+  after:
+  - s1
+- id: s3
+  output: The limit satisfies $x(t)=x_0+\int_{t_0}^tF(s,x(s))\,ds$ for all $t\in J$.
+  title: The limit solves the equation
+  after:
+  - s2
+hypotheses:
+- hypothesis: $F$ is continuous.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $|F|\le M$ and $h\le\frac rM$.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Contractions/Peano.lean
+  declaration: Arche.Lessons.Contractions.Peano.peano
+  scope: On the prescribed interval in a proper real normed space, builds the delayed solutions strip by strip and
+    extracts a uniform limit. The missing integral estimate and uniform continuity give the integral equation, then
+    the differential equation including endpoint derivatives.

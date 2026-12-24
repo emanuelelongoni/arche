@@ -3,11 +3,34 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "a finite group $G$ has a transitive action on $d$ points for every divisor $d$ of $|G|$."**
+  *The false claim*
 
-  *Why it is tempting.* Orbit sizes divide $|G|$, and for cyclic groups every divisor occurs.
+  A finite group $G$ has a transitive action on $d$ points for every divisor $d$ of $|G|$.
+
+  *Why it is tempting*
+
+  Orbit sizes divide $|G|$, and for cyclic groups every divisor occurs.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 569
   last: 577
 references: []
+title: A divisor of the order need not be the size of a transitive action
+gist: A transitive action on $d$ points needs a subgroup of index $d$, and a finite group need not have
+  one for each divisor of its order.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The true fact runs from an orbit to a divisor of the order, and the claim runs from a divisor
+    back to an orbit.
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The claim asks for an action with a single orbit of a prescribed size.
+relations:
+- relation: contrasts-with
+  target: grp.actions.coset-actions-isomorphic-iff-conjugate
+  reason: Its classification says that the sizes of the transitive actions of a group are exactly the
+    indices of its subgroups, where the claim allows every divisor of the order.

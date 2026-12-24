@@ -1,0 +1,59 @@
+id: nt.quadratic.hasse-minkowski.proof
+kind: proof
+cluster: nt-quadratic
+status: draft
+title: Cut the form into two pieces with a common value
+gist: Find a rational number that is a value of both pieces everywhere, with a prime number from Dirichlet's theorem
+  for four variables.
+body: |-
+  *The idea*
+
+  Write the form as $h\perp(-g)$. Over each $\mathbb Q_v$ the forms $h$ and $g$ have a common value. One looks for one rational number that is suitable for all $v$.
+
+  *The argument*
+
+  Let $q=\langle a_1,\ldots,a_n\rangle$ be isotropic over all $\mathbb Q_v$. We may take integers $a_i\ne0$. Let $\Sigma$ consist of $\infty$, $2$ and all primes that divide some $a_i$.
+
+  *Step 1.* The theorem holds for $n\le3$. For $n=1$ no form is isotropic. For $n=2$ let $c=-a_1a_2$. It is a square in $\mathbb R$ and in all $\mathbb Q_p$, so it is positive and all exponents in its factorisation are even. So it is a square. For $n=3$ the form is isotropic exactly if $z^2=-a_1a_3x^2-a_2a_3y^2$ has a nonzero solution. This is [[nt.quadratic.ternary]].
+
+  *Step 2.* The theorem holds for $n=4$. Let $h=\langle a_1,a_2\rangle$ and $g=\langle-a_3,-a_4\rangle$. For $v\in\Sigma$ let $t_v\ne0$ be a common value over $\mathbb Q_v$, by [[nt.quadratic.representing]]. Let $m=\pm\prod p^{k_p}$, where the product is over the primes in $\Sigma$, $k_p$ is the exponent of $p$ in $t_p$, and the sign is that of $t_\infty$. By the Chinese remainder theorem and [[nt.analytic.dirichlet]] there is a prime $\ell\notin\Sigma$ such that $\frac{\ell m}{t_p}\equiv1$ modulo $p$ for odd $p\in\Sigma$ and modulo $8$ for $p=2$. Let $t=\ell m$. Then $t\sim t_v$ in $\mathbb Q_v$ for all $v\in\Sigma$. So the forms $h\perp\langle-t\rangle$ and $g\perp\langle-t\rangle$ in three variables are isotropic over $\mathbb Q_v$ for $v\in\Sigma$. They are for $v\notin\Sigma$, $v\ne\ell$, because all coefficients are units and the formula with $\alpha=\beta=0$ applies. By [[nt.quadratic.ternary]] the only remaining place $\ell$ can be neglected, and both forms are isotropic over $\mathbb Q$. So $h$ and $g$ have the common value $t$ over $\mathbb Q$, and $q$ is isotropic.
+
+  *Step 3.* The theorem holds for $n\ge5$. Use induction. Let $h=\langle a_1,a_2\rangle$ and $g=\langle-a_3,\ldots,-a_n\rangle$. For $v\in\Sigma$ let $t_v\ne0$ be a common value, $t_v=h(x_v,y_v)$. Rational numbers $x,y$ can be chosen as close as one likes to $x_v,y_v$ for all $v\in\Sigma$ at the same time. As numbers close to $1$ are squares in $\mathbb Q_v$, we can get $t=h(x,y)\sim t_v$ for all $v\in\Sigma$. The form $\langle t\rangle\perp(-g)$ has $n-1$ variables. Over $\mathbb Q_v$ with $v\in\Sigma$ it is isotropic, because $g$ has the value $t$. For $v\notin\Sigma$ the form $-g$ has at least three variables and units as coefficients, so it is isotropic. By induction $\langle t\rangle\perp(-g)$ is isotropic over $\mathbb Q$. As $h$ has the value $t$, $q$ is isotropic. The additional claim follows from (c) of [[nt.quadratic.local]].
+
+  *Step 4.* Part (b) holds. Let $q$ and $q'$ be isometric over all $\mathbb Q_v$, and let $t\ne0$ be a value of $q$ over $\mathbb Q$. Then $q'\perp\langle-t\rangle$ is isotropic over all $\mathbb Q_v$, so over $\mathbb Q$, and $t$ is a value of $q'$. So $q\cong\langle t\rangle\perp q_1$ and $q'\cong\langle t\rangle\perp q_1'$. By [[lin.forms.cancellation]] $q_1$ and $q_1'$ are isometric over all $\mathbb Q_v$. Use induction on the number of variables. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.quadratic.hasse-minkowski
+requires:
+- atom: nt.analytic.dirichlet
+  capability: apply
+  reason: Find a prime with prescribed remainders.
+- atom: nt.quadratic.ternary
+  capability: apply
+  reason: Neglect one place.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The theorem holds for $n\le3$.
+  title: At most three variables
+- id: s2
+  output: The theorem holds for $n=4$.
+  title: Four variables
+  after:
+  - s1
+- id: s3
+  output: The theorem holds for $n\ge5$.
+  title: More variables
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Isometry
+  after:
+  - s3

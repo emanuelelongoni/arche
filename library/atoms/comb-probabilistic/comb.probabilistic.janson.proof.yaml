@@ -1,0 +1,57 @@
+id: comb.probabilistic.janson.proof
+kind: proof
+cluster: comb-probabilistic
+status: draft
+title: Avoid the events one by one
+gist: The events that do not overlap the next one are irrelevant for it, and the others are controlled by the correlation
+  inequality.
+body: |-
+  *The idea*
+
+  Multiply the conditional probabilities of avoiding the events, as in the local lemma. But now a lower bound for the probability of the next event is needed.
+
+  *The argument*
+
+  The inequality [[prob.percolation.harris]] holds for the elements of $\Omega$ in the place of edges. For an increasing event $A$ and a decreasing one $F$ it says that $P(A\cap F)\le P(A)P(F)$, and for two decreasing events that $P(F\cap F')\ge P(F)P(F')$.
+
+  *Step 1.* The lower bound holds. The events that $B_i$ does not happen are decreasing, so the probability of their intersection is at least the product.
+
+  *Step 2.* Let $N_i$ be the event that none of $B_1,\ldots,B_{i-1}$ happens. If $P(N_i)>0$, then $P(B_i\mid N_i)\ge P(B_i)-\sum_{j<i,\,S_j\cap S_i\ne\emptyset}P(B_i\cap B_j)$. We may assume $P(B_i)>0$. Let $F$ be the event that no $B_j$ with $j<i$ and $S_j\cap S_i=\emptyset$ happens, and $E$ the event that no $B_j$ with $j<i$ and $S_j\cap S_i\ne\emptyset$ happens. So $N_i=E\cap F$ and
+  $$P(B_i\mid E\cap F)\ge P(B_i\cap E\mid F)=P(B_i\mid F)\,P(E\mid B_i\cap F).$$
+  As $B_i$ and $F$ depend on disjoint sets of elements, $P(B_i\mid F)=P(B_i)$. Under the condition $B_i$ the elements of $S_i$ are in $R$, and the others are still independent. So Harris's inequality can be applied to this conditional probability, and $P(B_j\mid B_i\cap F)\le P(B_j\mid B_i)$. So $P(E\mid B_i\cap F)\ge1-\sum_jP(B_j\mid B_i)$. Multiply by $P(B_i)$.
+
+  *Step 3.* The upper bound holds. If the probability of avoiding all $B_i$ is $0$, nothing is to be shown. Otherwise it is the product of the numbers $1-P(B_i\mid N_i)\le\exp\bigl(-P(B_i)+\sum_jP(B_i\cap B_j)\bigr)$, with the sum as in the second step. Each pair $i\ne j$ occurs once, so all sums together give $\frac\Delta2$.
+
+  *Step 4.* The statement on triangles holds. Let $\Omega$ be the set of the pairs of vertices, $p=\frac cn$, and let $S_i$ be the triangles. Then $\mu=\binom n3p^3\to\frac{c^3}6$. Two different triangles overlap if they have one edge in common, and then they have five edges together. So $\Delta=\binom n3\cdot3(n-3)p^5\to0$. The lower bound is $(1-p^3)^{\binom n3}$, which also tends to $e^{-c^3/6}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.probabilistic.janson
+requires:
+- atom: prob.percolation.harris
+  capability: apply
+  reason: Compare an increasing event with a decreasing one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The lower bound holds.
+  title: The lower bound
+- id: s2
+  output: Let $N_i$ be the event that none of $B_1,\ldots,B_{i-1}$ happens.
+  title: One conditional probability
+- id: s3
+  output: The upper bound holds.
+  title: The upper bound
+  after:
+  - s2
+- id: s4
+  output: The statement on triangles holds.
+  title: Triangles
+  after:
+  - s1
+  - s3

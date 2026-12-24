@@ -1,0 +1,31 @@
+id: ana.gamma.false-unique.witness
+kind: witness
+cluster: ana-gamma
+status: draft
+title: Multiply by a wave
+gist: A periodic factor does not disturb the recursion.
+body: |-
+  Let $f(x)=\Gamma(x)\bigl(1+\frac12\sin2\pi x\bigr)$. It is positive and continuous, $f(1)=1$, and
+  $$f(x+1)=x\Gamma(x)\bigl(1+\tfrac12\sin2\pi x\bigr)=xf(x).$$
+  But $f\bigl(\frac14\bigr)=\frac32\Gamma\bigl(\frac14\bigr)\ne\Gamma\bigl(\frac14\bigr)$.
+
+  *What is true*
+
+  If in addition $\ln f$ is convex, then $f=\Gamma$ [[ana.gamma.bohr-mollerup]].
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: ana.gamma.false-unique
+requires:
+- atom: ana.gamma.false-unique
+  capability: read
+  reason: Test the claim with a periodic factor.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/GammaFunction/FalseUnique.lean
+  declaration: Arche.Lessons.GammaFunction.FalseUnique.witness
+  scope: Proves positivity, continuity, normalization and recurrence for the sine-modulated Gamma function, evaluates
+    it at one quarter and proves inequality there. The corrected assertion uses Bohr–Mollerup.

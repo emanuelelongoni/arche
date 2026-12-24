@@ -2,12 +2,32 @@ id: grp.products.false-nonsimple-groups-split
 kind: refuted-claim
 cluster: products
 status: draft
+title: A group that is not simple need not be a semidirect product
+gist: Having a proper non-trivial normal subgroup does not give a decomposition into two non-trivial factors.
 body: |-
-  **False: "a group with a normal subgroup other than $\lbrace e \rbrace$ and itself is a semidirect product of two subgroups other than $\lbrace e \rbrace$."**
+  *The false claim*
 
-  *Why it is tempting.* A normal subgroup is half of a semidirect decomposition, and in the first examples ($S_n$, $D_n$, $A_4$) the other half is easy to find.
+  A group with a normal subgroup other than $\lbrace e \rbrace$ and itself is a semidirect product of two subgroups other than $\lbrace e \rbrace$.
+
+  *Why it is tempting*
+
+  A normal subgroup is half of a semidirect decomposition, and in the first examples ($S_n$, $D_n$, $A_4$) the other half is easy to find.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 521
   last: 529
 references: []
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: In the symmetric, dihedral and alternating examples named the second factor is found at once.
+requires:
+- atom: grp.products.internal-semidirect-product
+  capability: state
+  reason: The claim asserts a decomposition $N \rtimes H$ with both factors non-trivial.
+relations:
+- relation: same-idea-as
+  target: grp.products.false-quotient-lifts-to-subgroup
+  reason: That claim asks for a complement of every normal subgroup and this one for a complement of at least one proper non-trivial normal subgroup, so this is the weaker claim; C₄ refutes both, because its only such subgroup has no complement.

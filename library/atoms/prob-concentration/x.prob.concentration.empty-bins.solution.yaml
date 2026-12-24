@@ -1,0 +1,43 @@
+id: x.prob.concentration.empty-bins.solution
+kind: solution
+cluster: prob-concentration
+status: draft
+title: One ball changes little
+gist: Moving one ball changes the number of empty boxes by at most one.
+body: |-
+  *The answer*
+
+  $E(Z)=n\bigl(1-\frac1n\bigr)^m$.
+
+  *The argument*
+
+  *Step 1.* $E(Z)=n\bigl(1-\frac1n\bigr)^m$. A given box is empty with probability $\bigl(1-\frac1n\bigr)^m$. Add over all boxes.
+
+  *Step 2.* $P(|Z-E(Z)|\ge r)\le2e^{-2r^2/m}$. Let $X_i$ be the box of the $i$-th ball. These are $m$ independent variables, and $Z$ is a function of them. If one ball is moved from one box to another one, the first box may become empty, and the second one is no longer empty. So $Z$ changes by at most $1$. Apply part (b) of the theorem to $Z$ and to $-Z$ with $c=m$. $\blacksquare$
+
+  *Remarks*
+
+  The indicators of the events that single boxes are empty are not independent. So the inequality for sums does not apply directly.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.prob.concentration.empty-bins
+requires:
+- atom: prob.concentration.differences
+  capability: apply
+  reason: Take the places of the balls as the variables.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $E(Z)=n\bigl(1-\frac1n\bigr)^m$.
+  title: The mean
+- id: s2
+  output: $P(|Z-E(Z)|\ge r)\le2e^{-2r^2/m}$.
+  title: The deviation

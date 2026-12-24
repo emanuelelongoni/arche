@@ -1,0 +1,42 @@
+id: logic.games.banach-mazur.proof
+kind: proof
+cluster: logic-games
+status: draft
+title: Play all games at the same time
+gist: A strategy gives dense open sets of answers at each stage, and a point in all of them lies in the result of
+  one game played by the strategy.
+body: |-
+  *The idea*
+
+  If $A=\bigcup A_n$ with nowhere dense $A_n$, avoid one $A_n$ in each move.
+
+  *The argument*
+
+  *Step 1.* If $A$ is meagre, the second player has a winning strategy. Let $V_n=U_n\setminus\overline{A_n}$. This is open and not empty.
+
+  *Step 2.* Let a strategy of the second player and a position after the $n$-th move $V_n$ of the second player be given. There is a family of possible next moves $U_{n+1}\subseteq V_n$ such that the answers $V_{n+1}$ of the strategy have pairwise no common points, and the union of these answers is dense in $V_n$. By Zorn's lemma there is a largest family of moves with disjoint answers. If the union of the answers were not dense in $V_n$, there would be a nonempty open $U\subseteq V_n$ without a point in it. The answer to $U$ lies in $U$, so $U$ could be added.
+
+  *Step 3.* If the second player has a winning strategy, $A$ is meagre. Apply the second step at the beginning, with $X$ in the place of $V_0$, then to each position that arises, and so on. Let $W_n$ be the union of all answers $V_n$ that arise in this way in the $n$-th move. It is open, and it is dense in $X$ by induction. Let $x\in\bigcap W_n$. As the answers in each stage are disjoint, $x$ lies in exactly one answer $V_n$ of each stage, and these answers belong to one game: the position before the answer $V_{n+1}$ contains an answer of the stage $n$ that contains $x$. The second player wins this game, so $x\notin A$. So $A\subseteq\bigcup(X\setminus W_n)$, and the sets $X\setminus W_n$ are closed and contain no nonempty open set. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.games.banach-mazur
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A$ is meagre, the second player has a winning strategy.
+  title: Meagre sets
+- id: s2
+  output: Let a strategy of the second player and a position after the $n$-th move $V_n$ of the second player be
+    given.
+  title: Disjoint answers
+- id: s3
+  output: If the second player has a winning strategy, $A$ is meagre.
+  title: Strategies
+  after:
+  - s2

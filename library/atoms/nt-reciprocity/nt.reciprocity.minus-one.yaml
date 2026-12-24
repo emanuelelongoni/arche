@@ -1,0 +1,19 @@
+id: nt.reciprocity.minus-one
+kind: statement
+cluster: nt-reciprocity
+status: draft
+title: When minus one is a square
+gist: The remainder of the prime on division by four decides whether a square and one can add up to zero.
+body: |-
+  Let $p$ be an odd prime. Then $-1$ is a square modulo $p$ if and only if $p\equiv1\pmod4$. In symbols,
+  $$\Bigl(\frac{-1}p\Bigr)=(-1)^{(p-1)/2}.$$
+
+  For $p=5$ and $p=13$ we have $2^2=5-1$ and $5^2=26-1$. Modulo $7$ the nonzero squares are $1,2,4$, and $-1\equiv6$ is not among them.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: Know the symbol $\bigl(\frac{-1}p\bigr)$.

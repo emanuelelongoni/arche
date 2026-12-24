@@ -1,0 +1,39 @@
+id: geo.polytopes.balinski.proof
+kind: proof
+cluster: geo-polytopes
+status: draft
+title: Climb away from the removed corners
+gist: Put a plane through all removed corners and one more, and walk from each corner away from the plane.
+body: |-
+  *The idea*
+
+  A linear function that is $0$ at the removed vertices grows along a suitable path, so the path does not meet them.
+
+  *The argument*
+
+  *Step 1.* Let $\ell$ be an affine function that is not constant on $P$, and let $F$ be the face where it is largest. From each vertex a path of edges with growing values of $\ell$ leads to $F$, and the vertices of $F$ are connected with each other by paths in $F$. The first claim is (d) of [[geo.polytopes.faces]]. For the second one choose an affine function that has its largest value in $F$ only at one vertex, and climb to this vertex inside the polytope $F$.
+
+  *Step 2.* The theorem holds. Let $S$ be the set of the removed vertices, $|S|\le d-1$, and let $v$ be a remaining vertex. Some affine function $\ell$, not constant on $P$, is $0$ on $S\cup\{v\}$, because these are at most $d$ points. If $\ell$ has positive values, every vertex with $\ell\ge0$ outside $S$ is connected with the highest face by a path on which $\ell$ is positive after the start. In the same way, if $\ell$ has negative values, each vertex with $\ell\le0$ outside $S$ is connected with the lowest face. If $\ell$ has values of both signs, $v$ is connected with both faces, so everything is connected. If $\ell\ge0$ or $\ell\le0$ on $P$, all vertices outside $S$ are connected with one of the two faces, whose vertices are not in $S$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.polytopes.balinski
+requires:
+- atom: geo.polytopes.faces
+  capability: apply
+  reason: Walk along edges to larger values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\ell$ be an affine function that is not constant on $P$, and let $F$ be the face where it is largest.
+  title: Climbing
+- id: s2
+  output: The theorem holds.
+  title: The connection
+  after:
+  - s1

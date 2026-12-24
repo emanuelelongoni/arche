@@ -3,23 +3,25 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof A of the theorem on congruences: everything is decided by the class of $e$.**
+  *The idea*
 
-  *Idea.* Multiplying $x \sim y$ on the left by $x^{-1}$ moves the question to the identity: $x \sim y$ exactly when $x^{-1} y \sim e$. Compatibility on both sides then makes the class of $e$ closed under products, inverses and conjugation.
+  Multiplying $x \sim y$ on the left by $x^{-1}$ moves the question to the identity: $x \sim y$ exactly when $x^{-1} y \sim e$. Compatibility on both sides then makes the class of $e$ closed under products, inverses and conjugation.
 
-  *1.* Let $\sim$ be a congruence on $G$ and $N = [e]$. By the theorem on operations ([[grp.order.well-defined-operation]]) $\sim$ is compatible on each side.
+  *The argument*
 
-  *Translation to the identity.* If $x \sim y$, multiply on the left by $x^{-1}$: $e = x^{-1} x \sim x^{-1} y$, so $x^{-1} y \in N$. If $x^{-1} y \in N$, that is $x^{-1} y \sim e$, multiply on the left by $x$: $y \sim x$. So $x \sim y$ if and only if $x^{-1} y \in N$.
+  *Step 1.* A congruence is compatible on each side. This begins part 1. Let $\sim$ be a congruence on $G$ and $N = [e]$. By the theorem on operations ([[grp.order.well-defined-operation]]) $\sim$ is compatible on each side.
 
-  *$N$ is a subgroup.* The relation "$x^{-1} y \in N$" is the equivalence relation $\sim$, so $N$ is a subgroup by [[grp.order.equivalence-from-subset]]. (Directly: $e \sim e$; if $n \sim e$ and $m \sim e$ then $nm \sim ee = e$ by compatibility; and if $n \sim e$ then multiplying on the left by $n^{-1}$ gives $e \sim n^{-1}$.)
+  *Step 2.* $x \sim y$ if and only if $x^{-1} y \in N$. If $x \sim y$, multiply on the left by $x^{-1}$: $e = x^{-1} x \sim x^{-1} y$, so $x^{-1} y \in N$. If $x^{-1} y \in N$, that is $x^{-1} y \sim e$, multiply on the left by $x$: $y \sim x$. So $x \sim y$ if and only if $x^{-1} y \in N$.
 
-  *$N$ is normal.* If $n \in N$ and $g \in G$, then $n \sim e$; multiply on the left by $g$ and on the right by $g^{-1}$: $g n g^{-1} \sim g e g^{-1} = e$. So $g N g^{-1} \subseteq N$ for every $g$.
+  *Step 3.* $N$ is a subgroup. The relation "$x^{-1} y \in N$" is the equivalence relation $\sim$, so $N$ is a subgroup by [[grp.order.equivalence-from-subset]]. (Directly: $e \sim e$; if $n \sim e$ and $m \sim e$ then $nm \sim ee = e$ by compatibility; and if $n \sim e$ then multiplying on the left by $n^{-1}$ gives $e \sim n^{-1}$.)
 
-  *The classes.* The class of $x$ is $\lbrace y : x^{-1} y \in N \rbrace = xN$, and $xN = Nx$ because $N$ is normal ([[grp.cosets.normal-subgroup]]).
+  *Step 4.* $N$ is normal. If $n \in N$ and $g \in G$, then $n \sim e$; multiply on the left by $g$ and on the right by $g^{-1}$: $g n g^{-1} \sim g e g^{-1} = e$. So $g N g^{-1} \subseteq N$ for every $g$.
 
-  *2.* Let $N \trianglelefteq G$ and $x \sim_N y$ when $x^{-1} y \in N$. Since $N$ is a subgroup, $\sim_N$ is an equivalence relation ([[grp.order.equivalence-from-subset]]). It is compatible on the left: $(zx)^{-1}(zy) = x^{-1} z^{-1} z y = x^{-1} y$. It is compatible on the right: $(xz)^{-1}(yz) = z^{-1} (x^{-1} y) z$, which lies in $N$ when $x^{-1} y$ does, because $N$ is normal. By the theorem on operations, (c) implies (b), so $\sim_N$ is a congruence. Its class of $e$ is $\lbrace y : y \in N \rbrace = N$.
+  *Step 5.* The classes are the cosets $xN = Nx$. The class of $x$ is $\lbrace y : x^{-1} y \in N \rbrace = xN$, and $xN = Nx$ because $N$ is normal ([[grp.cosets.normal-subgroup]]).
 
-  *The bijection.* Part 2 sends $N$ to a congruence whose class of $e$ is $N$. Part 1 shows that a congruence $\sim$ equals $\sim_N$ for $N = [e]$. So the two passages are inverse to each other. Finally, the operation that the theorem on operations puts on $G/{\sim_N}$ is $(xN)(yN) = xyN$, which is the quotient group $G/N$ ([[grp.cosets.quotient-group]]). $\blacksquare$
+  *Step 6.* For a normal subgroup $N$, the relation $\sim_N$ is a congruence whose class of $e$ is $N$. This is part 2. Let $N \trianglelefteq G$ and $x \sim_N y$ when $x^{-1} y \in N$. Since $N$ is a subgroup, $\sim_N$ is an equivalence relation ([[grp.order.equivalence-from-subset]]). It is compatible on the left: $(zx)^{-1}(zy) = x^{-1} z^{-1} z y = x^{-1} y$. It is compatible on the right: $(xz)^{-1}(yz) = z^{-1} (x^{-1} y) z$, which lies in $N$ when $x^{-1} y$ does, because $N$ is normal. By the theorem on operations, (c) implies (b), so $\sim_N$ is a congruence. Its class of $e$ is $\lbrace y : y \in N \rbrace = N$.
+
+  *Step 7.* The two passages are inverse to each other, and the group of classes is $G/N$. Part 2 sends $N$ to a congruence whose class of $e$ is $N$. Part 1 shows that a congruence $\sim$ equals $\sim_N$ for $N = [e]$. So the two passages are inverse to each other. Finally, the operation that the theorem on operations puts on $G/{\sim_N}$ is $(xN)(yN) = xyN$, which is the quotient group $G/N$ ([[grp.cosets.quotient-group]]). $\blacksquare$
 source:
   path: lessons/groups/order/03-well-defined-map.md
   first: 263
@@ -42,7 +44,6 @@ scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.cosets.quotient-group
-- grp.foundations.group
 - grp.order.equivalence-from-subset
 - grp.order.well-defined-operation
 annotations:
@@ -63,6 +64,91 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Conjugation invariance makes the identity class normal and its left and right cosets equal.
+- atom: grp.cosets.normal-subgroup-equivalences
+  capability: apply
+  reason: Step 4 establishes condition 2, and Step 5 uses condition 3.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: The induced operation agrees with the product of ordinary cosets.
+title: Everything is decided by the class of the identity
+gist: A relation between two elements is moved to the identity by an inverse, and compatibility on each
+  side then makes the class of $e$ a normal subgroup.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Five steps take a congruence to a normal subgroup, one takes a normal subgroup to a congruence,
+    and the last joins them.
+steps:
+- id: s1
+  output: A congruence on $G$ is compatible with multiplication on each side.
+- id: s2
+  output: $x \sim y$ if and only if $x^{-1} y \in N$, where $N = [e]$.
+  after:
+  - s1
+- id: s3
+  output: $N$ is a subgroup.
+  after:
+  - s2
+- id: s4
+  output: $N$ is normal.
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The class of $x$ is $xN = Nx$.
+  after:
+  - s2
+  - s4
+- id: s6
+  output: For $N \trianglelefteq G$ the relation $\sim_N$ is a congruence whose class of $e$ is $N$.
+- id: s7
+  output: $N \mapsto {\sim_N}$ and ${\sim} \mapsto [e]$ are inverse bijections, and $G/{\sim_N}$ is the
+    quotient group $G/N$.
+  after:
+  - s2
+  - s5
+  - s6
+hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s6
+  note: s2, s3 and s4 multiply by an inverse; s6 cancels the inverse of z against z and conjugates by
+    z.
+- hypothesis: ∼ is a congruence (part 1)
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: s1 turns compatibility into compatibility on each side, which s2 and s4 use; s3, in its direct
+    form, uses compatibility itself for the product.
+- hypothesis: ∼ is an equivalence relation (part 1)
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: s1 through grp.order.well-defined-operation, whose step from (b) to (c) uses reflexivity; s2 uses
+    symmetry to pass from y ∼ x to x ∼ y; s3 uses reflexivity for e ∼ e, or the whole hypothesis through
+    grp.order.equivalence-from-subset.
+- hypothesis: N is a normal subgroup (part 2)
+  used_in:
+  - s6
+  note: That N is a subgroup makes the relation an equivalence; normality gives compatibility on the right.
+techniques:
+- atom: tech.change-one-argument-at-a-time
+  citation: Compatibility of the relation defined by N is checked on the left and on the right separately,
+    and the two are joined.
+  span:
+  - s6
+lean:
+  path: lean/Arche/Lessons/Cosets/GroupBlocks.lean
+  declaration: Arche.Lessons.Cosets.GroupBlocks.identityClass
+  scope: >-
+    Translates relations to the identity, uses direct subgroup closure and checks each side
+    separately in the converse. Proves both inverse identities, both coset descriptions and
+    agreement of induced and quotient multiplication.

@@ -1,0 +1,42 @@
+id: top.fibrations.coverings.proof
+kind: proof
+cluster: top-fibrations
+status: draft
+title: The fibre is discrete
+gist: A cube of positive dimension cannot move in a discrete fibre.
+body: |-
+  *The idea*
+
+  A covering is locally trivial over each component of the base, with a discrete fibre.
+
+  *The argument*
+
+  *Step 1.* $p_*$ is an isomorphism for $n\ge2$ and injective for $n=1$. The image of $I^n$ in $B$ is path connected, so we may replace $B$ by the path component of $b$ and need only the sheets over it. For $n\ge1$ a continuous map from the connected space $I^n$ to a discrete space is constant. So $\pi_n(F,e)=1$ for $n\ge1$. In the exact sequence $\pi_n(F)\to\pi_n(E)\to\pi_n(B)\to\pi_{n-1}(F)$ both ends are trivial for $n\ge2$, and the left end is trivial for $n=1$. A homomorphism with trivial kernel is injective.
+
+  *Step 2.* The examples follow. The torus is covered by $\mathbb R^m$, which can be contracted to each of its points. Projective space is covered by $S^m$ with two sheets. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.fibrations.coverings
+requires:
+- atom: top.fibrations.sequence
+  capability: apply
+  reason: Insert the trivial groups of the fibre.
+- atom: top.coverings.examples
+  capability: apply
+  reason: Know the coverings of the torus and of projective space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $p_*$ is an isomorphism for $n\ge2$ and injective for $n=1$.
+  title: The groups of the fibre
+- id: s2
+  output: The examples follow.
+  title: The examples
+  after:
+  - s1

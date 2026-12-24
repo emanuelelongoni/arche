@@ -1,0 +1,73 @@
+id: x.ring.divisors.mixed.solution
+kind: solution
+cluster: zero-divisors
+status: draft
+title: Three contributions to a triangular product
+gist: The matrices form a ring because reduction respects both integer operations in the corner.
+body: |-
+  *The answer*
+
+  Yes. The identity is $[1,0,1]$. The only entry in which different coefficient rings interact is the corner. Reduction modulo $2$ respects sums and products, so reducing the diagonal entries before they act gives exactly the corner obtained by expanding first.
+
+  *The argument*
+
+  *Step 1.* Addition is abelian and the multiplicative identity acts on both sides. The formulas of [[ring.divisors.mixed]] apply because the diagonal entries are integers and the corner is a residue modulo $2$. Addition is that of the three coordinate groups with zero $[0,0,0]$ and negative $[-a,-u,-b]$. The diagonal entries are unchanged on multiplying by $[1,0,1]$ on either side. The corner becomes $1u+0$ or $0+u1$, both equal to $u$.
+
+  *Step 2.* Both ways of multiplying $A=[a,u,b]$, $B=[c,v,d]$, $C=[e,w,f]$ agree. The diagonals are $ace,bdf$. The two corners reduce by [[ring.residues.classes]] to
+  $$\overline{ac}\,w+(\bar a v+u\bar d)\bar f
+  =\bar a\bar c w+\bar a v\bar f+u\bar d\bar f
+  =\bar a(\bar c w+v\bar f)+u\overline{df}.$$
+
+  *Step 3.* The two distributive laws complete the ring test. Integer arithmetic settles the diagonals. For $A=[a,u,b]$, $B=[c,v,d]$ and $C=[e,w,f]$ the corner identities are
+  $$\bar a(v+w)+u\overline{d+f}=(\bar a v+u\bar d)+(\bar a w+u\bar f),$$
+  $$\overline{a+c}\,w+(u+v)\bar f=(\bar a w+u\bar f)+(\bar c w+v\bar f).$$
+  The first gives $A(B+C)=AB+AC$ and the second gives $(A+B)C=AC+BC$. This proves every law in [[ring.divisors.ring]]. $\blacksquare$
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.mixed
+  capability: apply
+  reason: Identify the candidate identity and compare the given operations.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Expand the reduced products in both triple products.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Conclude the ring check after verifying the two distributive laws.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: basic
+  title: Find the neutral elements
+  output: Addition is abelian and the multiplicative identity acts on both sides.
+- id: assoc
+  title: Expand both triple products
+  output: Both ways of multiplying $A=[a,u,b]$, $B=[c,v,d]$, $C=[e,w,f]$ agree.
+- id: both
+  title: Expand the two sums
+  output: The two distributive laws complete the ring test.
+  after:
+  - basic
+  - assoc
+hypotheses:
+- hypothesis: The diagonal and corner operations are the specified integer and residue operations.
+  used_in:
+  - basic
+  - assoc
+  - both
+lean:
+  path: lean/Arche/Lessons/Rings/MixedTriangles.lean
+  declaration: Arche.MixedTriangles.laws
+  scope: Uses the mixedRing construction and its componentwise expansions, including mul_add and add_mul.
+solves: x.ring.divisors.mixed
+techniques:
+- atom: tech.work-coordinatewise
+  span:
+  - basic
+  - both
+  citation: Verify the three entries of each proposed identity.

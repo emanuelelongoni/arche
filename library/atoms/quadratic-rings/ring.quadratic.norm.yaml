@@ -1,0 +1,30 @@
+id: ring.quadratic.norm
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: A weighted sum of two squares
+gist: For every integer $n\ge1$, the squared complex modulus on $\mathbb Z[\sqrt{-n}]$ is multiplicative
+  and positive away from zero.
+body: |-
+  Let $n\ge1$ be an integer. Write $u=i\sqrt n$ with $i^2=-1$ and
+  $$R_n=\{a+bu:a,b\in\mathbb Z\}\subseteq\mathbb C.$$
+  Every element has a unique pair of integer coordinates $(a,b)$, and $R_n$ is an integral domain in the sense of [[ring.forced.domain]]. The function
+  $$N(a+bu)=|a+bu|^2=a^2+nb^2$$
+  takes integer values, is positive on nonzero elements and satisfies $N(zw)=N(z)N(w)$ for $z,w\in R_n$. Restricted to nonzero elements it is a Euclidean norm in the sense of [[ring.euclid.norm]]. This means $N(zw)\ge N(z)$ for nonzero $z,w$. Whether this norm permits division with smaller remainder is a further question.
+source:
+  path: library/evidence/quadratic-norm.md
+  original: true
+  first: 16
+  last: 16
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Require distinct identities and exclude products of two nonzero elements that vanish.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Separate growth on multiplying by a nonzero factor from division.
+relations:
+- target: ring.residues.gaussian-norm
+  relation: illuminates
+  reason: At n = 1 the Gaussian norm has an alternative coordinate proof of multiplicativity.

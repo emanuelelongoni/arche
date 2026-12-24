@@ -1,0 +1,23 @@
+id: ring.maps.product
+kind: statement
+cluster: ring-maps
+status: draft
+title: Products of ring maps
+gist: Applying a unital ring map in each coordinate defines a unital map between the product rings.
+body: |-
+  For $n\ge1$ let $f_i:R_i\to S_i$ be unital ring maps for $1\le i\le n$. In each product, addition and multiplication act entry by entry. The tuples of zeros and identities give the zero and identity because every ring law holds in each coordinate. Define
+
+  $$F:\prod_{i=1}^n R_i\to\prod_{i=1}^n S_i,\qquad F(x)_i=f_i(x_i).$$
+
+  Then $F$ is a unital ring map.
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Test each coordinate map against addition, multiplication and the identity.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Read the ring laws that must hold in each factor.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []

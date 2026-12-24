@@ -1,0 +1,23 @@
+id: x.top.degree.integral-equation
+kind: problem
+cluster: top-degree
+status: draft
+title: A solution from a bound
+gist: Show that an integral equation has a solution by bounding all possible solutions first.
+body: |-
+  Let $k:[0,1]^2\to\mathbb R$ and $g:[0,1]\to\mathbb R$ be continuous. Show that there is a continuous $x:[0,1]\to\mathbb R$ with
+  $$x(t)=g(t)+\int_0^1k(t,s)\sqrt{1+|x(s)|}\,ds\qquad\text{for all }t\in[0,1].$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.degree.compact-maps
+  capability: read
+  reason: Know the alternative of Leray and Schauder.
+exercises:
+- atom: top.degree.compact-maps
+  capability: select
+cue: unnamed
+difficulty:
+- coordination

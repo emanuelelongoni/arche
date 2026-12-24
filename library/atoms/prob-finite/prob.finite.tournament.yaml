@@ -1,0 +1,18 @@
+id: prob.finite.tournament
+kind: statement
+cluster: prob-finite
+status: draft
+title: Tournaments without clear winners
+gist: There are tournaments in which every group of k players is beaten by somebody.
+body: In a *tournament* on a finite set of players each two different players play once, and one of them wins. Let
+  $k\ge1$ and $n>k$ with $\binom nk(1-2^{-k})^{n-k}<1$. Then there is a tournament with $n$ players in which for
+  every set $K$ of $k$ players some player outside $K$ has beaten all players in $K$. For every $k$ the condition
+  holds for all large $n$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know independent events.

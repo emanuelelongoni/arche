@@ -1,0 +1,46 @@
+id: x.grp.lie.no-characters.solution
+kind: solution
+cluster: grp-lie
+status: draft
+title: The Lie algebra consists of commutators
+gist: The derivative vanishes on commutators, and commutators span the skew Hermitian matrices with trace zero.
+body: |-
+  *The answer*
+
+  On $U(n)$ the homomorphisms are $g\mapsto(\det g)^k$ with $k\in\mathbb Z$.
+
+  *The argument*
+
+  *Step 1.* The skew Hermitian matrices with the trace $0$ are spanned by commutators of such matrices. Let $E_{jk}$ be the matrix with one entry $1$. For $j\ne k$ let $P=E_{jk}-E_{kj}$, $Q=i(E_{jk}+E_{kj})$ and $R=i(E_{jj}-E_{kk})$. Then $[P,Q]=2R$, $[Q,R]=2P$ and $[R,P]=2Q$. All these matrices together span the space.
+
+  *Step 2.* A continuous homomorphism $\varphi$ from $\mathrm{SU}(n)$ to the circle is trivial. By [[grp.lie.homomorphisms]] $d\varphi$ sends commutators to commutators in the Lie algebra $i\mathbb R$ of the circle, which are $0$. So $d\varphi=0$ by the first step. Every element of $\mathrm{SU}(n)$ is $S\operatorname{diag}(e^{i\theta_j})S^{-1}$, where we may choose the $\theta_j$ with the sum $0$. So it is $e^X$ with a skew Hermitian $X$ of trace $0$, and $\varphi(e^X)=e^{d\varphi(X)}=1$.
+
+  *Step 3.* A continuous homomorphism from $U(n)$ to the circle is a power of the determinant. By the second step $\varphi$ is trivial on $\mathrm{SU}(n)$. If $\det g=z$, then $g\operatorname{diag}(z,1,\ldots,1)^{-1}\in\mathrm{SU}(n)$, so $\varphi(g)=\chi(z)$ with $\chi(z)=\varphi(\operatorname{diag}(z,1,\ldots,1))$. This is a continuous homomorphism of the circle to itself. By [[grp.lie.homomorphisms]] $\chi(e^{it})=e^{ikt}$ for a real $k$, and $t=2\pi$ gives $k\in\mathbb Z$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.grp.lie.no-characters
+requires:
+- atom: grp.lie.homomorphisms
+  capability: apply
+  reason: Pass to the linear map between the Lie algebras.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The skew Hermitian matrices with the trace $0$ are spanned by commutators of such matrices.
+  title: Commutators
+- id: s2
+  output: A continuous homomorphism $\varphi$ from $\mathrm{SU}(n)$ to the circle is trivial.
+  title: The special unitary group
+  after:
+  - s1
+- id: s3
+  output: A continuous homomorphism from $U(n)$ to the circle is a power of the determinant.
+  title: The unitary group
+  after:
+  - s2

@@ -1,0 +1,44 @@
+id: x.nt.sieves.few-classes.solution
+kind: solution
+cluster: nt-sieves
+status: draft
+title: Many small primes together
+gist: The larger sieve combines the primes, and a rough bound for the sum of their logarithms is enough.
+body: |-
+  *The answer*
+
+  The larger sieve with all primes up to $y$ gives the bound. A single prime $p\le y$ says only that $A$ lies in $\sqrt p$ classes, and each class contains about $\frac Np$ numbers up to $N$. This gives $|A|\le\sqrt p\bigl(\frac Np+1\bigr)$, which is almost $N$.
+
+  *The argument*
+
+  *Step 1.* For all large $y$ the number $\theta=\sum_{p\le y}\ln p$ satisfies $\frac y{24}\le\theta\le5y$. By [[nt.functions.chebyshev-order]] $\theta\le\pi(y)\ln y\le5y$. The primes between $\sqrt y$ and $y$ give $\theta\ge\frac12\ln y\,\bigl(\pi(y)-\sqrt y\bigr)\ge\frac y{12}-\frac12\sqrt y\ln y$, which is at least $\frac y{24}$ for large $y$.
+
+  *Step 2.* The bound holds. For large $N$ we have
+  $$\sum_{p\le y}\frac{\ln p}{\sqrt p}\ge\frac\theta{\sqrt y}\ge\frac{\sqrt y}{24}=2\ln N.$$
+  So the denominator in [[nt.sieves.gallagher]] is at least $\ln N$, and $|A|\le\frac\theta{\ln N}\le\frac{5y}{\ln N}=11520\ln N$. For the finitely many other $N$ use $|A|\le N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.nt.sieves.few-classes
+requires:
+- atom: nt.sieves.gallagher
+  capability: apply
+  reason: Bound the size of the set.
+- atom: nt.functions.chebyshev-order
+  capability: apply
+  reason: Estimate the sum of the logarithms of the primes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all large $y$ the number $\theta=\sum_{p\le y}\ln p$ satisfies $\frac y{24}\le\theta\le5y$.
+  title: The sum of the logarithms
+- id: s2
+  output: The bound holds.
+  title: The bound
+  after:
+  - s1

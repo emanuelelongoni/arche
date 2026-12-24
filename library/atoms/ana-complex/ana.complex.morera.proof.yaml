@@ -1,0 +1,63 @@
+id: ana.complex.morera.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: A derivative of a holomorphic function
+gist: The function is locally the derivative of something holomorphic, and such derivatives are holomorphic.
+body: |-
+  *The idea*
+
+  A holomorphic function has derivatives of all orders. So the derivative of a holomorphic function is holomorphic. Integrals pass easily to a limit, but derivatives do not. So use the description by integrals.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. On each disc in $U$ there is $F$ with $F'=f$ by [[ana.complex.primitive]]. By [[ana.complex.analytic]] $F'$ is holomorphic.
+
+  *Step 2.* In part (b) $f$ is holomorphic. It is enough to show this on every open disc whose closure lies in $U$. There $f$ is continuous, and by uniform convergence the integral of $f$ around a triangle in this disc is the limit of the integrals of $f_n$, which are $0$ by [[ana.complex.goursat]]. Use the first step.
+
+  *Step 3.* The derivatives converge uniformly on every closed disc $K\subseteq U$. There is $\delta>0$ such that the closed disc $K'$ with the same centre and a radius larger by $\delta$ also lies in $U$. For $z\in K$ use the bound of [[ana.complex.analytic]] with $k=1$ on the circle around $z$ with the radius $\delta$. It gives $|f_n'(z)-f'(z)|\le\frac1\delta\max_{K'}|f_n-f|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.morera
+requires:
+- atom: ana.complex.primitive
+  capability: apply
+  reason: Find an antiderivative on a disc.
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Know that derivatives are holomorphic, and bound them.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The converse of Goursat's lemma
+- id: s2
+  output: In part (b) $f$ is holomorphic.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: The derivatives converge uniformly on every closed disc $K\subseteq U$.
+  title: The derivatives
+  after:
+  - s2
+hypotheses:
+- hypothesis: Integrals around triangles vanish, in part (a).
+  used_in:
+  - s1
+- hypothesis: The convergence is uniform on closed discs.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/Morera.lean
+  declaration: Arche.Lessons.ComplexAnalysis.Morera.moreraAndLimits
+  scope: Triangle cancellation gives a local primitive, and uniform convergence passes the edge integrals to the
+    limit. Cauchy estimates on enlarged discs give derivative convergence using a uniform error bound in place of
+    its attained maximum.

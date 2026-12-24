@@ -1,0 +1,16 @@
+id: ana.series.comparison-test
+kind: statement
+cluster: ana-series
+status: draft
+title: Smaller series converge too
+gist: A series is safe if its terms are bounded by those of a convergent one.
+body: Let $\sum b_n$ be a convergent series with $b_n\ge0$, and let $a_n$ be real or complex numbers with $|a_n|\le
+  b_n$ for all large $n$. Then $\sum a_n$ converges absolutely, and every absolutely convergent series converges.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Know convergence and absolute convergence.

@@ -2,8 +2,9 @@ id: ring.divisors.sentence
 kind: problem
 cluster: zero-divisors
 status: draft
-body: Write a cancellation sentence true for Aluffi that fails on a silent switch to Roman. Prove
-  the biconditional. Test zero in a nonzero ring and the singleton. Repair the sentence for both.
+body: Let $R$ be a ring with identity and consider left multiplication by $a\in R$. Write a cancellation
+  sentence true for Aluffi that fails on a silent switch to Roman. Prove the biconditional. Test zero
+  in a nonzero ring and the singleton. Repair the sentence for both.
 source:
   path: library/sources/R.p021-024.divisors.json
   part: sentence
@@ -12,16 +13,16 @@ references:
 requires:
 - atom: ring.divisors.aluffi
   capability: read
-  reason: Check for a nonzero witness on the correct side.
+  reason: Form the original cancellation sentence with a possibly zero multiplier.
 - atom: ring.divisors.roman
   capability: read
-  reason: Check the additional condition on the candidate.
+  reason: Change just the condition on the multiplier in the sentence.
 - atom: ring.divisors.injective
   capability: read
-  reason: Interpret cancellation as equality of inputs with equal outputs.
+  reason: Test distinct inputs against multiplication by zero.
 - atom: ring.divisors.laws
   capability: apply
-  reason: Use additive cancellation, absorption at zero and the two distributive laws.
+  reason: Rewrite a collision as a zero product by subtraction.
 task:
   method: Use the ring laws and additive cancellation.
   hints:
@@ -30,3 +31,17 @@ task:
   hintRequires:
   - - ring.divisors.laws
   - - ring.divisors.laws
+title: Changing conventions in a cancellation test
+gist: Compare two meanings of zero divisor in a statement about injectivity.
+exercises:
+- atom: ring.divisors.aluffi
+  capability: apply
+- atom: ring.divisors.roman
+  capability: apply
+- atom: ring.divisors.injective
+  capability: apply
+- atom: ring.divisors.laws
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -2,14 +2,22 @@ id: grp.extensions.split-iff-complement
 kind: statement
 cluster: extensions
 status: draft
+title: Three faces of splitting
+gist: For an extension, a homomorphic section, a complement of the image of the kernel and an equivalence with a semidirect product each give the others, and sections and complements are matched one to one.
 body: |-
-  **Theorem (three faces of splitting).** Let $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to 1$ be an extension. The following are equivalent.
+  *The three conditions*
+
+  Let $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to 1$ be an extension. The following are equivalent.
 
   - (a) The extension splits.
   - (b) $i(N)$ has a complement in $G$: a subgroup $K$ with $i(N) \cap K = \lbrace e \rbrace$ and $i(N) K = G$ ([[grp.products.complement]]).
   - (c) The extension is equivalent to the standard extension $1 \to N \to N \rtimes_\varphi Q \to Q \to 1$ of some homomorphism $\varphi : Q \to \mathrm{Aut}(N)$.
 
+  *Sections, complements and the action*
+
   Moreover, the rule $s \mapsto s(Q)$ is a bijection from the set of homomorphic sections to the set of complements of $i(N)$. Its inverse sends a complement $K$ to $(\pi|_K)^{-1}$, where $\pi|_K : K \to Q$ is the restriction of $\pi$, which is an isomorphism. In particular every complement of $i(N)$ is isomorphic to $Q$. And for a complement $K$, with $t = (\pi|_K)^{-1}$, the extension is equivalent to the standard extension of the homomorphism $\varphi : Q \to \mathrm{Aut}(N)$ given by $\varphi(x)(n) = i^{-1}\big(t(x)\, i(n)\, t(x)^{-1}\big)$, through the isomorphism $\theta : N \rtimes_\varphi Q \to G$, $\theta(n, x) = i(n)\, t(x)$. So $\varphi(x)$ is conjugation by the element of $K$ lying over $x$, carried to $N$ by $i$.
+
+  *Dependence on the complement*
 
   The homomorphism $\varphi$ obtained in this way may depend on the complement chosen; see [[grp.extensions.eg-s3-times-c2]]. When $N$ is abelian it does not: it is the action of $Q$ on $N$ by conjugation by lifts ([[grp.extensions.outer-action]]).
 source:
@@ -24,5 +32,24 @@ relations:
 - relation: equivalent-to
   target: grp.products.split-iff-section
   reason: Both say that complements of a normal subgroup N correspond one to one to homomorphic sections
-    of G → G/N, by taking the image; this lesson states it for an extension and adds the equivalence with
+    of G → G/N, by taking the image; this statement is for an extension and adds the equivalence with
     the extension N → N ⋊_φ Q → Q.
+parts:
+- id: conditions
+  title: The three conditions
+- id: correspondence
+  title: Sections, complements and the action
+  reason: The equivalence of (a) and (b) is made exact as a bijection, and the homomorphism promised in (c) is written down from a complement.
+- id: dependence
+  title: Dependence on the complement
+  reason: Condition (c) says some homomorphism; this part says when different complements give different ones.
+requires:
+- atom: grp.extensions.split-extension
+  capability: state
+  reason: Condition (a) is that definition, and the bijection is from its homomorphic sections.
+- atom: grp.products.complement
+  capability: state
+  reason: Condition (b) is that definition applied to the normal subgroup $i(N)$ of $G$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Condition (c) compares the extension with the one built from the semidirect product of $N$ and $Q$ for a homomorphism $\varphi$.

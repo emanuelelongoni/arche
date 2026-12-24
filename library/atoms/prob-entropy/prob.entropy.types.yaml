@@ -1,0 +1,21 @@
+id: prob.entropy.types
+kind: statement
+cluster: prob-entropy
+status: draft
+title: Counting sequences by their frequencies
+gist: There are only a few possible tables of frequencies, and each has a probability given by a relative entropy.
+body: |-
+  Let $S$ be a finite set with $s$ elements and $q$ a distribution on $S$ with $q(a)>0$ for all $a$. For $x\in S^n$ let $p_x(a)$ be the proportion of the places $i$ with $x_i=a$. Let $\mathcal P_n$ be the set of all distributions $p_x$ with $x\in S^n$, $n\ge1$. Let $X=(X_1,\ldots,X_n)$ have independent entries with the distribution $q$.
+
+  (a) $|\mathcal P_n|\le(n+1)^s$.
+
+  (b) For each $p\in\mathcal P_n$
+  $$(n+1)^{-s}e^{-nD(p\,\|\,q)}\le P(p_X=p)\le e^{-nD(p\,\|\,q)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.codes.divergence
+  capability: read
+  reason: Know relative entropy.

@@ -2,7 +2,7 @@ id: fld.choices.rules
 kind: explanation
 cluster: root-choices
 status: draft
-body: Use polynomial division by a monic polynomial, the rules of evaluation for sums, products
+body: Use polynomial division by a monic polynomial [[ring.poly.division]], the rules of evaluation for sums, products
   and constants, and the unique linear map specified on a basis. The target uses K-scalars through
   σ.
 source:
@@ -11,6 +11,9 @@ source:
 references:
 - arche.choices.extension
 requires:
+- atom: ring.poly.division
+  capability: apply
+  reason: Reduce long polynomials before substituting the two roots.
 - atom: fld.choices.generator
   capability: read
   reason: Read m and the coefficient map.

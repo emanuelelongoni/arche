@@ -1,0 +1,61 @@
+id: ring.seq.numbers.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+title: The integer factors of unity
+gist: Taking absolute values makes both factors of an integer product equal to $1$ in magnitude when the product
+  is $1$.
+body: |-
+  *The idea*
+
+  The familiar arithmetic laws apply in all four systems. Inversion is where they differ. If two integers multiply to $1$, their magnitudes are positive integers. Neither can exceed $1$ because the other cannot be a fraction.
+
+  *The argument*
+
+  *Step 1.* All four systems are commutative rings. Take the ordinary laws of integer, rational, real and complex arithmetic as given. In each, addition is an abelian group with negative $-a$, multiplication is associative and commutative with identity $1$, and $a(b+c)=ab+ac$. Commuting the factors gives $(b+c)a=ba+ca$, so both laws in [[ring.divisors.ring]] hold. The two integer operations considered separately in [[grp.foundations.eg-integers-as-two-monoids]] are joined by these laws.
+
+  *Step 2.* The units of $\mathbb Z$ are $1$ and $-1$. An equation $ab=1$ in integers forces both factors to be nonzero. As in [[grp.foundations.eg-integers-under-multiplication]],
+  $$|a|\,|b|=1,\qquad |a|\ge1,\quad |b|\ge1.$$
+  Thus $|a|=1$, and both possibilities work since $1\cdot1=(-1)(-1)=1$. $\blacksquare$
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Check how the two arithmetic operations interact.
+- atom: grp.foundations.eg-integers-as-two-monoids
+  capability: read
+  reason: Recognise the distinct identities of the two integer operations.
+- atom: grp.foundations.eg-integers-under-multiplication
+  capability: apply
+  reason: Apply the absolute value test to an integer inverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Arithmetic laws
+  output: All four systems are commutative rings.
+  after: []
+- id: s2
+  title: Integer inverses
+  output: The units of $\mathbb Z$ are $1$ and $-1$.
+  after: []
+hypotheses:
+- hypothesis: The operations are the usual ones on the four number systems.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FunctionExamples.lean
+  declaration: Arche.FunctionExamples.numbers
+  scope: Projects laws of the four standard commutative ring instances. Takes absolute values to show necessity
+    and checks the two signs for sufficiency.
+proves: ring.seq.numbers
+annotations:
+  entry:
+  - Assume the ordinary laws of arithmetic in the four familiar number systems.

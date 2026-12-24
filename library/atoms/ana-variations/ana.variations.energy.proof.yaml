@@ -1,0 +1,40 @@
+id: ana.variations.energy.proof
+kind: proof
+cluster: ana-variations
+status: draft
+title: Run through the curve with another speed
+gist: Change the time instead of the place, and use that the best curve cannot be improved by another timetable.
+body: |-
+  *The idea*
+
+  The usual computation differentiates $E$, but this needs $x''$. A change of the time needs only $x'$.
+
+  *The argument*
+
+  *Step 1.* The number $E$ is constant. Let $\eta$ be a test function on $[a,b]$ and $\varphi_s(\tau)=\tau+s\eta(\tau)$ for small $s$. This is an increasing bijection of $[a,b]$. Let $x_s(\varphi_s(\tau))=x(\tau)$. The curve $x_s$ is continuously differentiable with the same ends, and it is close to $x$ together with its derivative, because $x'$ is uniformly continuous. After the substitution $t=\varphi_s(\tau)$
+  $$J(x_s)=\int_a^bL\Bigl(x(\tau),\frac{x'(\tau)}{1+s\eta'(\tau)}\Bigr)(1+s\eta'(\tau))\,d\tau.$$
+  The derivative at $s=0$ is $\int(L-\langle x',L_v\rangle)\eta'\,d\tau$, and it is $0$. Use [[ana.variations.lemma]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.variations.energy
+requires:
+- atom: ana.variations.lemma
+  capability: apply
+  reason: Conclude that the energy is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $E$ is constant.
+  title: Another timetable
+lean:
+  path: lean/Arche/Lessons/Variations/Energy.lean
+  declaration: Arche.Lessons.Variations.Energy.energy
+  scope: An increasing time change and its inverse give uniformly close competitors, then substitution, differentiation
+    and du Bois–Reymond give conservation for a C¹ minimizer. Continuous position and velocity data use extensions
+    off the interval, and mechanical proves the kinetic-plus-potential formula.

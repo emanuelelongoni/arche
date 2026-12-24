@@ -1,0 +1,59 @@
+id: grp.amenable.banach-tarski.proof
+kind: proof
+cluster: grp-amenable
+status: draft
+title: Remove a countable set and put it back
+gist: A free group of rotations acts without fixed points outside a countable set, and countable sets can be absorbed
+  by a rotation.
+body: |-
+  *The idea*
+
+  (Hausdorff) Each rotation different from the identity has only two fixed points on the sphere $S^2$.
+
+  *The argument*
+
+  *Step 1.* There is a countable set $D\subset S^2$ such that $S^2\setminus D$ is paradoxical for $\mathrm{SO}(3)$. Let $F$ be the free group of [[grp.amenable.rotations]], and let $D$ consist of the fixed points of all $g\in F$ with $g\ne1$. As $F$ is countable, $D$ is countable. If $p$ is fixed by $g$, then $hp$ is fixed by $hgh^{-1}$. So $F$ acts on $S^2\setminus D$, without fixed points. Use [[grp.amenable.free-action]].
+
+  *Step 2.* $S^2\sim S^2\setminus D$ for every countable $D\subset S^2$. Choose an axis through $0$ that does not meet $D$. For $p,q\in D$ and $n\ge1$ there are only countably many angles $\theta$ for which the $n$-th power of the rotation by $\theta$ about this axis sends $p$ to $q$. So there is a rotation $\rho$ about this axis with $\rho^nD\cap D=\emptyset$ for all $n\ge1$. The sets $D,\rho D,\rho^2D,\ldots$ are disjoint. Let $E$ be their union. Then $\rho E=E\setminus D$. So $S^2=E\sqcup(S^2\setminus E)\sim\rho E\sqcup(S^2\setminus E)=S^2\setminus D$. This proves (a).
+
+  *Step 3.* Part (b) holds. Let $B$ be the ball with the centre $0$ and the radius $r$; whether its border belongs to it does not matter. For $M\subseteq S^2$ let $\widehat M$ be the set of all $tx\in B$ with $x\in M$, $t>0$. If $M\sim N$ by rotations, $\widehat M\sim\widehat N$ by the same rotations. So $B\setminus\{0\}$ is paradoxical. Let $\sigma$ be a rotation about an axis that does not contain $0$ but passes near $0$, by an angle that is not a rational multiple of $\pi$. The points $0,\sigma0,\sigma^20,\ldots$ are different and lie in $B$. As in the second step they give $B\sim B\setminus\{0\}$. So $B$ is paradoxical, $B=B'\sqcup B''$ with $B'\sim B\sim B''$. Move $B'$ to $B$ and $B''$ to a disjoint copy of $B$.
+
+  *Step 4.* Part (c) holds. Let $A$ and $C$ be such sets, and let $C$ contain a ball $K$ of the radius $r$. As $A$ is bounded, it is contained in a union of $n$ balls of the radius $r$. By assigning each point to one of these, $A$ is equidecomposable with a subset of a union of $n$ disjoint balls of this radius. By (b), applied $n-1$ times, this union is equidecomposable with $K$. So $A$ is equidecomposable with a subset of $C$. In the same way $C$ is equidecomposable with a subset of $A$. Now (b) of [[grp.amenable.equidecomposable]] gives $A\sim C$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: grp.amenable.banach-tarski
+requires:
+- atom: grp.amenable.free-action
+  capability: apply
+  reason: Double the sphere without a countable set.
+- atom: grp.amenable.rotations
+  capability: apply
+  reason: Take a free group of rotations.
+- atom: grp.amenable.equidecomposable
+  capability: apply
+  reason: Compare sets that contain copies of each other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a countable set $D\subset S^2$ such that $S^2\setminus D$ is paradoxical for $\mathrm{SO}(3)$.
+  title: The sphere without a countable set
+- id: s2
+  output: $S^2\sim S^2\setminus D$ for every countable $D\subset S^2$.
+  title: Absorbing a countable set
+- id: s3
+  output: Part (b) holds.
+  title: The ball
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Arbitrary sets
+  after:
+  - s3

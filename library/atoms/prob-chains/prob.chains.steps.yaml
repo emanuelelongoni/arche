@@ -1,0 +1,21 @@
+id: prob.chains.steps
+kind: statement
+cluster: prob-chains
+status: draft
+title: The past does not matter
+gist: Powers of the matrix give the distribution at later times, and from any moment on the chain starts afresh.
+body: |-
+  Let $x,y,z$ be states.
+
+  (a) $P_x(X_k=y)=(P^k)_{xy}$.
+
+  (b) Let $A$ be an event that depends only on $X_0,\ldots,X_m$, and let $B$ be a set of sequences of $k+1$ states. Then
+  $$P_x\bigl(A,\ X_m=y,\ (X_m,\ldots,X_{m+k})\in B\bigr)=P_x(A,\ X_m=y)\,P_y\bigl((X_0,\ldots,X_k)\in B\bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.chain
+  capability: read
+  reason: Know the probabilities of paths.

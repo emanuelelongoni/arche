@@ -1,0 +1,25 @@
+id: lin.systems.pivots-count-rank
+kind: statement
+cluster: lin-systems
+status: draft
+title: The number of pivots is the rank
+gist: Elimination ends with as many nonzero rows as there are independent directions in the image.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix over a field $K$ of rank $r$ [[lin.systems.rank]]. Let $P$ be an invertible matrix for which $R=PA$ is in reduced row echelon form [[lin.pivot.reduced]]. Such a $P$ exists by [[ring.sets.elimination]]. Let $N$ be the set of solutions of $Av=0$.
+
+  (a) $R$ has exactly $r$ nonzero rows, and $\dim N=n-r$. In particular $r\le m$ and $r\le n$.
+
+  (b) If $n>m$, then $Av=0$ has a solution $v\ne0$.
+
+  (c) If $m=n$, then $Av=b$ has exactly one solution for every $b\in K^n$ if and only if $N=\{0\}$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Compare the number of pivots with the dimension of the image.
+- atom: ring.sets.elimination
+  capability: read
+  reason: Know that a reduced matrix $PA$ exists for every $A$.

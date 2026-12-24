@@ -1,0 +1,23 @@
+id: ring.content.irreducibles
+kind: statement
+cluster: ring-content
+status: draft
+title: Existence of polynomial factorisations
+gist: Every nonzero polynomial over a unique factorisation domain is a product of irreducibles up to a unit.
+body: Let $R$ be a unique factorisation domain [[ring.content.unique]]. Each nonzero $f\in R[X]$ [[ring.content.polynomials]]
+  is a unit times a finite product of irreducible polynomials [[ring.content.criteria]], allowing the empty
+  product for a unit.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Obtain finite prime lists for nonzero coefficients.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use degree as the induction parameter.
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify the allowed factors and the remaining unit.

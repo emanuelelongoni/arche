@@ -1,0 +1,26 @@
+id: logic.degrees.hierarchy
+kind: statement
+cluster: logic-degrees
+status: draft
+title: Counting quantifiers with jumps
+gist: The number of alternating quantifiers needed to define a set is the number of jumps needed to list it.
+body: |-
+  For $n\ge1$ a set $B\subseteq\mathbb N$ is $\Sigma_n$ if there is a decidable relation $R$ with
+  $$x\in B\iff\exists y_1\,\forall y_2\,\exists y_3\cdots Q y_n\;R(x,y_1,\ldots,y_n),$$
+  with $n$ alternating quantifiers over $\mathbb N$. It is $\Pi_n$ if its complement is $\Sigma_n$. Let $\varnothing^{(0)}=\varnothing$ and $\varnothing^{(n+1)}=(\varnothing^{(n)})'$.
+
+  (Post) For $n\ge0$ and $B\subseteq\mathbb N$:
+
+  (a) $B$ is $\Sigma_{n+1}$ if and only if $B$ is listable in $\varnothing^{(n)}$.
+
+  (b) $B$ is both $\Sigma_{n+1}$ and $\Pi_{n+1}$ if and only if $B\le_T\varnothing^{(n)}$.
+
+  (c) $\varnothing^{(n+1)}$ is $\Sigma_{n+1}$ but not $\Pi_{n+1}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.degrees.jump
+  capability: read
+  reason: Know the jump.

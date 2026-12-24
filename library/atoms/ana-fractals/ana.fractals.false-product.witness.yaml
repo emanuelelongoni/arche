@@ -1,0 +1,39 @@
+id: ana.fractals.false-product.witness
+kind: witness
+cluster: ana-fractals
+status: draft
+title: Two sets that are thin at different scales
+gist: Two sets of dimension zero have digits that complement each other, so their sums fill an interval.
+body: |-
+  Let $m_k=k!$ for $k\ge1$. Let $A$ be the set of all numbers $\sum_{j\ge2}a_j2^{-j}$ with $a_j\in\{0,1\}$ and $a_j=0$ for all $j$ with $m_k<j\le m_{k+1}$ and $k$ even. Let $B$ be the same with $k$ odd. Both sets are compact, as images of compact sets of sequences.
+
+  For even $k$ the first $m_{k+1}$ digits of an element of $A$ are determined by the first $m_k$. So $A$ is covered by $2^{m_k}$ intervals with the length $2^{-m_{k+1}}$. For $s>0$
+  $$2^{m_k}2^{-sm_{k+1}}=2^{m_k(1-s(k+1))}\to0.$$
+  So $H^s(A)=0$ for all $s>0$, and $\dim A=0$. In the same way $\dim B=0$.
+
+  Each place $j\ge2$ is free in exactly one of the two sets. So every number in $[0,\frac12]$ is $a+b$ with $a\in A$, $b\in B$. The map $(a,b)\mapsto a+b$ satisfies $|f(x)-f(y)|\le2|x-y|$. So by [[ana.fractals.rules]] (d) and (e) $\dim(A\times B)\ge1$.
+
+  *What is true*
+
+  One always has $\dim(A\times B)\ge\dim A+\dim B$: products of the measures in [[ana.fractals.frostman]] show this for compact sets. Equality holds if the Hausdorff and the upper box dimension of one of the sets agree, for example for the self-similar sets in [[ana.fractals.self-similar]]. Here the sets are thin at different scales, and coverings of the product cannot use both kinds of scales at once.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: ana.fractals.false-product
+requires:
+- atom: ana.fractals.false-product
+  capability: read
+  reason: Compare the scales at which two sets are thin.
+- atom: ana.fractals.rules
+  capability: apply
+  reason: Use a map that does not stretch much.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Fractals/FalseProduct.lean
+  declaration: Arche.Lessons.Fractals.FalseProduct.witness
+  scope: The two sets with factorial blocks of digits are compact and of dimension 0, their product in the Euclidean
+    plane has dimension at least 1, and the refuted claim is false. The coverings and the sum map are those of the
+    prose. The closing section on what is true is not formalised.

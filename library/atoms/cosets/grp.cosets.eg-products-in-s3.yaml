@@ -2,21 +2,61 @@ id: grp.cosets.eg-products-in-s3
 kind: example
 cluster: cosets
 status: draft
-body: '**Example (every product of two subgroups of $S_3$).** $S_3$ has six subgroups: $\lbrace e \rbrace$,
-  the three subgroups of order $2$, namely $T_1 = \lbrace e, (2\,3) \rbrace$, $T_2 = \lbrace e, (1\,3)
-  \rbrace$, $T_3 = \lbrace e, (1\,2) \rbrace$, the subgroup $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$,
-  and $S_3$. A product with $\lbrace e \rbrace$ or with $S_3$ as one factor is the other factor or $S_3$.
-  A subgroup times itself is itself: $XX = X$ for every subgroup $X$ (rule 3 of [[grp.cosets.product-set]]),
-  so $A_3 A_3 = A_3$ and $T_i T_i = T_i$. For $i \ne j$, $T_i \cap T_j = \lbrace e \rbrace$, so $|T_i
-  T_j| = 4$ by the product formula, and $T_i T_j$ is not a subgroup, since $4$ does not divide $6$ ([[grp.cosets.lagrange]]);
-  so $T_i T_j \ne T_j T_i$ by [[grp.cosets.product-is-subgroup]]. $T_i \cap A_3 = \lbrace e \rbrace$,
-  so $|T_i A_3| = 6$, and $T_i A_3 = A_3 T_i = S_3$. So two subgroups of $S_3$ fail to permute exactly
-  when they are two different subgroups of order $2$.'
+body: |-
+  *Trivial and whole factors*
+
+  The group $S_3$ has six subgroups: $\lbrace e \rbrace$, the three subgroups of order $2$, namely $T_1 = \lbrace e, (2\,3) \rbrace$, $T_2 = \lbrace e, (1\,3) \rbrace$, $T_3 = \lbrace e, (1\,2) \rbrace$, the subgroup $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, and $S_3$. A product with $\lbrace e \rbrace$ as one factor is the other factor, and a product with $S_3$ as one factor is $S_3$, in either order.
+
+  *A repeated factor*
+
+  A subgroup times itself is itself: $XX = X$ for every subgroup $X$ (rule 5 of [[grp.cosets.set-product-laws]]), so $A_3 A_3 = A_3$ and $T_i T_i = T_i$.
+
+  *Two different transpositions*
+
+  For $i \ne j$, $T_i \cap T_j = \lbrace e \rbrace$, so $|T_i T_j| = 2\cdot 2 = 4$ by [[grp.cosets.product-formula]], and $T_i T_j$ is not a subgroup, since $4$ does not divide $6$ ([[grp.cosets.lagrange]]). So $T_i T_j \ne T_j T_i$ by [[grp.cosets.product-is-subgroup]].
+
+  *One alternating factor*
+
+  A transposition is odd, so $T_i \cap A_3 = \lbrace e \rbrace$, and both $T_i A_3$ and $A_3 T_i$ have $2\cdot 3 = 6$ elements; hence $T_i A_3 = A_3 T_i = S_3$.
+
+  These are all the pairs. So two subgroups of $S_3$ fail to permute exactly when they are two different subgroups of order $2$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 335
   last: 337
 references:
 - grp.cosets.lagrange
+- grp.cosets.product-formula
 - grp.cosets.product-is-subgroup
-- grp.cosets.product-set
+- grp.cosets.set-product-laws
+title: Products of subgroups in $S_3$
+gist: Only distinct transposition subgroups fail to permute in $S_3$.
+parts:
+- id: extremes
+  title: Trivial and whole factors
+  reason: The extremes settle every pair involving one of them.
+- id: repeated
+  title: A repeated factor
+  reason: Absorption disposes of the diagonal cases.
+- id: transpositions
+  title: Two different transpositions
+  reason: The first distinct proper factors give the obstruction.
+- id: alternating
+  title: One alternating factor
+  reason: The only remaining pair fills the group.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Every entry of the example is the set XY of products of two subgroups of S_3.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Its fifth rule gives XX = X for a subgroup X.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Gives the sizes 4 and 6 of the products of two subgroups meeting trivially.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A set of 4 elements cannot be a subgroup of a group of order 6.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: A product that is not a subgroup has factors that do not permute.

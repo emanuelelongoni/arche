@@ -1,0 +1,64 @@
+id: ring.factors.classes.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Equality of ideals and the unit orbit
+gist: The equivalence laws come from equality, while the domain hypothesis turns mutual divisibility into a
+  unit factor.
+body: |-
+  *The idea*
+
+  The map sending $a$ to $(a)$ labels elements by their entire sets of multiples. Equal labels identify a class without choosing a sign. To list its elements we need to know which multipliers can take one generator to another.
+
+  *The argument*
+
+  *Step 1.* Association is reflexive, symmetric and transitive. Each ideal equals itself. Equality $(a)=(b)$ can be reversed, and combining it with $(b)=(c)$ gives $(a)=(c)$. These are exactly the three laws for [[ring.factors.associates]].
+
+  *Step 2.* The elements of $[a]$ are exactly $ua$ for units $u$. If $(a)=(b)$ the elements divide each other by [[ring.factors.proper]]. The integral domain hypothesis [[ring.forced.domain]] now lets us apply [[ring.factors.domain-strong]], giving $b=ua$ with $u$ a unit. Conversely $b=ua$ implies $a=u^{-1}b$, giving both divisibilities and hence equality. At $a=0$ every such product is zero. In the integers [[grp.order.eg-preorders-on-groups]] gives precisely the two signed representatives, coinciding only for $a=0$ since $a=-a$ implies $2a=0$. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.domain-strong
+  capability: apply
+  reason: Identify the unit multiplier in a pair of mutual divisibilities.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Apply the three laws of equality to the two ideals.
+- atom: ring.factors.proper
+  capability: apply
+  reason: Read equality as a pair of divisibilities.
+- atom: grp.order.eg-preorders-on-groups
+  capability: apply
+  reason: Identify the signed integer class.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Supply the domain hypothesis for the unit multiplier theorem.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the equivalence laws
+  output: Association is reflexive, symmetric and transitive.
+- id: s2
+  title: List a class
+  output: The elements of $[a]$ are exactly $ua$ for units $u$.
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalTests.lean
+  declaration: Arche.PrincipalTests.classTests
+  scope: Checks equivalence, the unit orbit via mutual divisibility and cancellation, the zero class and the
+    signed integer classes including when the signs agree.
+proves: ring.factors.classes
+techniques:
+- atom: tech.double-inclusion
+  citation: Both divisibilities give the two inclusions between principal ideals.
+  span:
+  - s2

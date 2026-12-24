@@ -1,0 +1,20 @@
+id: logic.real.elimination.comparison
+kind: comparison
+cluster: logic-real
+status: draft
+title: A computation and a reason
+gist: The first proof gives a method that a machine can follow, and the second one shows which algebraic fact makes
+  elimination possible.
+body: |-
+  The first proof is a recipe. It produces the formula $\varphi^*$, although in this form it is far too slow for practice. So it also shows that the truth of sentences about real numbers can be decided.
+
+  The second proof constructs nothing. Its core is the uniqueness of the real closure: an ordered field knows its real closed algebraic extension completely. The same scheme works for algebraically closed fields, where the uniqueness of the algebraic closure takes this place. It also shows where elimination must fail, namely if the same small structure lies in two large ones in different ways.
+
+  Both proofs use Sturm's theorem. In the second one it is hidden in the uniqueness of the closure.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+compares:
+- logic.real.elimination.proof
+- logic.real.elimination.proof-by-closures

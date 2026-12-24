@@ -1,0 +1,26 @@
+id: x.nt.units.cube-root-two
+kind: problem
+cluster: nt-units
+status: draft
+title: The cube root of two
+gist: Determine the class number of a cubic field and the structure of its units.
+body: Let $\theta=\sqrt[3]2$ and $K=\mathbb Q(\theta)$. You may use that the ring of integers is $\mathbb Z[\theta]$.
+  Show that every ideal of $\mathbb Z[\theta]$ is principal. Show that there is a unit $\varepsilon$ such that all
+  units are $\pm\varepsilon^k$ with $k\in\mathbb Z$, and find a unit different from $\pm1$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.units.minkowski
+  capability: read
+  reason: Know the bound for norms in ideal classes.
+- atom: nt.units.dirichlet
+  capability: read
+  reason: Know the structure of the unit group.
+exercises:
+- atom: nt.units.minkowski
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

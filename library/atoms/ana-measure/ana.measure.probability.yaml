@@ -1,0 +1,24 @@
+id: ana.measure.probability
+kind: definition
+cluster: ana-measure
+status: draft
+title: Probability and independence
+gist: A probability space is a measure space of total measure one, and independence means that probabilities multiply.
+body: |-
+  A *probability space* is a measure space with $P(\Omega)=1$. Measurable sets are called *events*, and measurable functions $X:\Omega\to\mathbb R$ *random variables*. The *expectation* of an integrable or nonnegative $X$ is $E(X)=\int X\,dP$. An event happens *almost surely* if its probability is $1$.
+
+  Events $A_1,A_2,\ldots$ are *independent* if $P(A_{i_1}\cap\cdots\cap A_{i_k})=P(A_{i_1})\cdots P(A_{i_k})$ for all $i_1<\cdots<i_k$. Random variables $X_1,X_2,\ldots$ are *independent* if for all Borel sets $B_1,B_2,\ldots$ the events $\{X_1\in B_1\},\{X_2\in B_2\},\ldots$ are independent.
+
+  If $X$ and $Y$ are independent and integrable, then $XY$ is integrable and $E(XY)=E(X)E(Y)$. This is clear for functions with finitely many values, and it follows in general by approximation: for nonnegative variables by increasing sequences of functions of $X$ and of $Y$. In the same way functions of disjoint groups of independent variables are independent of each other.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know measures and integrals.
+relations:
+- relation: generalises
+  target: prob.finite.space
+  reason: There the space is finite.

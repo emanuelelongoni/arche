@@ -2,14 +2,10 @@ id: grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula.compar
 kind: comparison
 cluster: cosets
 status: draft
-body: '**Comparing the two proofs.** Proof A works in every group and uses $H \le L$ once, to apply the
-  law; the absorption $H(K \cap H) = H$ at the end holds for any two subgroups. Proof B needs $L$ and
-  $K$ finite, and uses $H \le L$ only to make $H$ finite and, in its last sentence, to turn $\lvert H
-  \rvert = \lvert L \rvert$ into $H = L$. That shows something Proof A hides: when $H$, $K$ and $L$ are
-  all finite, the hypotheses force $\lvert H \rvert = \lvert L \rvert$ even without containment, since
-  the two product formulas in Proof B hold for any finite subgroups; so any finite witness to [[grp.cosets.false-cancellation-without-containment]]
-  must consist of two different subgroups $H$, $L$ of the same order. Proof B is the special case of the
-  index formula in which both factors on its right side are $1$; Proof A is an instance of the move [[tech.apply-dedekind-modular-law]].'
+body: '**Comparing the two proofs.** [[grp.cosets.dedekind-cancellation.proof-apply-the-law]] works in every group and uses $H \le L$ once, to apply Dedekind''s law in the form [[grp.cosets.dedekind-intermediate]]; the absorption $H(K \cap H) = H$ at the end holds for any two subgroups. [[grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula]] needs $L$ and $K$ finite, and uses $H \le L$ only to make $H$ finite and, in its last sentence, to turn $\lvert H
+  \rvert = \lvert L \rvert$ into $H = L$. That shows something the first proof hides: when $H$, $K$ and $L$ are
+  all finite, the hypotheses force $\lvert H \rvert = \lvert L \rvert$ even without containment, since the two product formulas in the counting proof hold for any finite subgroups; so any finite witness to [[grp.cosets.false-cancellation-without-containment]]
+  must consist of two different subgroups $H$, $L$ of the same order. The counting proof is the special case of the index formula ([[grp.cosets.index-splits-across-a-subgroup]]) in which both factors on its right side are $1$; the first proof is an instance of the move [[tech.apply-dedekind-modular-law]].'
 source:
   path: lessons/groups/cosets/06-dedekind-law.md
   first: 209
@@ -20,3 +16,7 @@ source_proof_group:
 references:
 - grp.cosets.false-cancellation-without-containment
 - tech.apply-dedekind-modular-law
+- grp.cosets.dedekind-cancellation.proof-apply-the-law
+- grp.cosets.dedekind-intermediate
+- grp.cosets.dedekind-cancellation.proof-count-with-the-product-formula
+- grp.cosets.index-splits-across-a-subgroup

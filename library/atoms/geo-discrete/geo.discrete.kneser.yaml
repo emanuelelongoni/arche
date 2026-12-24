@@ -1,0 +1,19 @@
+id: geo.discrete.kneser
+kind: statement
+cluster: geo-discrete
+status: draft
+title: The Kneser graph
+gist: If the small subsets of a finite set are coloured so that disjoint ones have different colours, a precise
+  number of colours is needed.
+body: |-
+  Let $k\ge1$ and $n\ge2k$. The *Kneser graph* has as its vertices the subsets with $k$ elements of $\{1,\ldots,n\}$. Two of them are joined if they are disjoint.
+
+  (Lovász) The least number of colours with which the vertices can be coloured such that neighbours have different colours is $n-2k+2$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.mantel
+  capability: read
+  reason: Know graphs and neighbours.

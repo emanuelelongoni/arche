@@ -1,0 +1,22 @@
+id: ring.noncomm.central-tensor
+kind: statement
+cluster: ring-noncommutative
+status: draft
+title: Tensor products with central simple algebras
+gist: A simple algebra whose centre is only the field can be multiplied with any simple algebra without creating
+  ideals.
+body: |-
+  The *centre* of a ring consists of the elements that commute with all others. Let $K$ be a field. A $K$-algebra $A$ is *central simple* if it is simple and its centre is $K$. For $K$-algebras $A$ and $B$ the tensor product $A\otimes B$ over $K$ is a $K$-algebra with $(a\otimes b)(a'\otimes b')=aa'\otimes bb'$.
+
+  Let $A$ be central simple and $B$ a simple $K$-algebra. Then $A\otimes B$ is simple, and its centre is $\{1\otimes z:z\text{ in the centre of }B\}$. In particular the tensor product of two central simple algebras is central simple.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.simple-algebra
+  capability: read
+  reason: Know simple algebras.
+- atom: mod.exact.tensor
+  capability: read
+  reason: Know tensor products.

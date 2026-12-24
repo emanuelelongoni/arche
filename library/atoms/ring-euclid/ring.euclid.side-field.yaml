@@ -1,0 +1,18 @@
+id: ring.euclid.side-field
+kind: statement
+cluster: ring-euclid
+status: draft
+title: The case of a field
+gist: No field has a universal side divisor.
+body: If $K$ is a field as in [[ring.witt.field]], no element of $K$ satisfies [[ring.euclid.side]].
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Every nonzero member has an inverse.
+- atom: ring.euclid.side
+  capability: read
+  reason: The divisor must be nonzero and noninvertible.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []

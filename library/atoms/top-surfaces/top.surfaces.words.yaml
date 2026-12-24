@@ -1,0 +1,21 @@
+id: top.surfaces.words
+kind: statement
+cluster: top-surfaces
+status: draft
+title: Surfaces from polygons
+gist: Gluing the sides of a polygon in pairs gives a closed surface, and every closed triangulated surface arises
+  in this way.
+body: |-
+  A *word* $W=x_1x_2\cdots x_{2n}$ with $n\ge1$ consists of letters $a$ and inverse letters $a^{-1}$ such that each letter occurs exactly twice, with or without the exponent $-1$. Divide the border of a disc into $2n$ sides, name them $x_1,\ldots,x_{2n}$ in the positive direction, and direct a side with the name $a$ in the positive direction and one with the name $a^{-1}$ in the negative direction. Let $|W|$ be the space that arises when the two sides of each letter are glued along their directions.
+
+  (a) $|W|$ is compact, connected and Hausdorff, and each point has a neighbourhood homeomorphic to an open disc. Such a space is called a *closed surface*.
+
+  (b) Let $K$ be a connected finite simplicial complex of dimension $2$ in which the neighbours of each vertex $v$, joined by an edge if they form a triangle with $v$, form a cycle. Then $|K|$ is homeomorphic to $|W|$ for some word $W$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: Know simplicial complexes and their spaces.

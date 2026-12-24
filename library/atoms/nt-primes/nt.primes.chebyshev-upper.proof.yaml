@@ -1,0 +1,56 @@
+id: nt.primes.chebyshev-upper.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: Primes in the middle binomial coefficient
+gist: The primes in the upper half divide a binomial coefficient that is at most a power of four.
+body: |-
+  *The idea*
+
+  The binomial coefficient $\binom{2m+1}m$ is divisible by every prime between $m+2$ and $2m+1$, and it is at most $4^m$. This bounds the primes in the upper half. The lower half is handled by induction.
+
+  *The argument*
+
+  Write $T(n)$ for the product of the primes $p\le n$.
+
+  *Step 1.* For every $m\ge1$, the product of the primes $p$ with $m+1<p\le2m+1$ is at most $4^m$. Such a prime divides $(2m+1)!=\binom{2m+1}m\,m!\,(m+1)!$. It does not divide $m!$ or $(m+1)!$, whose factors are all smaller than $p$. So it divides $\binom{2m+1}m$. Different primes that divide a number have a product that divides it too, so the product is at most $\binom{2m+1}m$. This number occurs twice, as $\binom{2m+1}m$ and as $\binom{2m+1}{m+1}$, among the terms of $(1+1)^{2m+1}=2\cdot4^m$. Hence $\binom{2m+1}m\le4^m$.
+
+  *Step 2.* For every $n\ge0$, $T(n)\le4^n$. We use induction on $n$ and assume the bound for all smaller numbers. For $n=0,1,2$ the products are $1,1,2$, and the bounds are $1,4,16$. If $n>2$ is even, then $n$ is not prime, and $T(n)=T(n-1)\le4^{n-1}<4^n$. If $n>2$ is odd, write $n=2m+1$ with $m\ge1$. Then $m+1<n$, and by the first step
+  $$T(2m+1)\le T(m+1)\cdot4^m\le4^{m+1}\cdot4^m=4^{2m+1}.$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.chebyshev-upper
+requires:
+- atom: nt.primes.chebyshev-upper
+  capability: read
+  reason: Know which product is estimated.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $m\ge1$, the product of the primes $p$ with $m+1<p\le2m+1$ is at most $4^m$.
+  title: The upper half of the primes
+- id: s2
+  output: For every $n\ge0$, $T(n)\le4^n$.
+  title: Induction
+  after:
+  - s1
+hypotheses:
+- hypothesis: The factors are prime.
+  used_in:
+  - s1
+- hypothesis: The factors are different from each other.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Primes/CentralBinomial.lean
+  declaration: Arche.Lessons.Primes.CentralBinomial.chebyshev
+  scope: The upper primes divide the odd middle coefficient together, and its two equal occurrences bound it by
+    four to the half-index. Strong induction on the primorial handles the three bases and both parities.

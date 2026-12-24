@@ -1,0 +1,20 @@
+id: comb.tableaux.tableau
+kind: definition
+cluster: comb-tableaux
+status: draft
+title: Tableaux
+gist: A diagram is filled with numbers that grow along the rows and down the columns.
+body: |-
+  A partition $\lambda=(\lambda_1\ge\lambda_2\ge\cdots)$ of $n$ is drawn as a diagram with $n$ boxes, $\lambda_i$ of them in row $i$. The empty partition is $\varnothing$. We write $\lambda\subseteq\mu$ if $\lambda_i\le\mu_i$ for all $i$, and $\lambda\lessdot\mu$ if in addition $\mu$ has exactly one box more.
+
+  A *standard tableau* of the shape $\lambda$ contains the numbers $1,\ldots,n$, each in one box, such that the numbers increase along each row and down each column. The boxes with the numbers $1,\ldots,k$ form a diagram for each $k$. So a standard tableau is the same as a chain $\varnothing\lessdot\lambda^{(1)}\lessdot\cdots\lessdot\lambda^{(n)}=\lambda$. Let $f^\lambda$ be the number of these tableaux, with $f^\varnothing=1$.
+
+  In a *semistandard tableau* the numbers may repeat. They do not decrease along the rows, and they increase strictly down the columns.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.diagrams
+  capability: read
+  reason: Know partitions and their diagrams.

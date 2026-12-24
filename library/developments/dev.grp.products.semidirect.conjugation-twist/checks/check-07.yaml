@@ -1,0 +1,36 @@
+id: dev.grp.products.semidirect.conjugation-twist.check-07
+development: dev.grp.products.semidirect.conjugation-twist
+about:
+  atom: grp.products.false-trivial-intersection-not-needed.witness
+capability: explain
+form: table
+question: |-
+  As in the witness, let $N = \langle i \rangle$ and $H = \langle j \rangle$ in the quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$, where $ij = k$. Let $\varphi$ be the conjugation action of $H$ on $N$ and let $\mu : N \rtimes_\varphi H \to Q_8$ be the multiplication map, $\mu(n, h) = nh$. Give each number.
+table:
+  columns: ['Number']
+  rows:
+  - label: 'Elements of $N \rtimes_\varphi H$'
+    answers: [16]
+  - label: 'Elements of the image of $\mu$'
+    answers: [8]
+  - label: 'Elements of the kernel of $\mu$'
+    answers: [2]
+  - label: 'Pairs $(n, h)$ with $n \in N$, $h \in H$ and $nh = k$'
+    answers: [2]
+explanation: |-
+  Both subgroups have order $4$, so there are $4 \cdot 4 = 16$ pairs.
+
+  The image of $\mu$ is the product set $NH$, which the witness shows to be all of $Q_8$: $8$ elements. So $\mu$ is surjective.
+
+  The kernel is the set of pairs $(x^{-1}, x)$ with $x \in N \cap H = \lbrace 1, -1 \rbrace$. These are $(1, 1)$ and $(-1, -1)$, and indeed $(-1)(-1) = 1$. So the kernel has $2$ elements, and $\mu$ is not injective.
+
+  The pairs with $nh = k$: try each $n \in N$ and solve $h = n^{-1} k$. For $n = 1$ and $n = -1$ this gives $h = k$ and $h = -k$, which are not in $H$. For $n = i$ it gives $h = -ik = j$, and for $n = -i$ it gives $h = ik = -j$. So there are two pairs, $(i, j)$ and $(-i, -j)$. They differ by the non-identity element of the kernel, as any two elements with the same image under a homomorphism differ by an element of its kernel.
+
+  The count agrees with the first isomorphism theorem: $16 / 2 = 8$. Steps 1, 2 and 3 of the proof of the recognition theorem go through for this pair of subgroups. Step 4 does not.
+lean:
+  path: lean/Arche/Developments/ProductsSemidirectConjugationTwist/Check07.lean
+  declaration: Arche.Developments.ProductsSemidirectConjugationTwist.Check07.certificate
+  scope: "Enumerates the powers of i and j in QuaternionGroup 2, checks their fourth powers and counts the pairs, distinct products, products equal to one and products equal to ij. Uses the underlying pairs and the stated map without reproving that it is a homomorphism."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

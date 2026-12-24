@@ -1,0 +1,18 @@
+id: mod.exact.euler
+kind: statement
+cluster: mod-exact
+status: draft
+title: Alternating sums of dimensions
+gist: The alternating sum of dimensions does not change when one passes to homology.
+body: |-
+  Let $C$ be a chain complex of finite-dimensional vector spaces over a field with $C_n=0$ for all but finitely many $n$. Then
+  $$\sum_n(-1)^n\dim C_n=\sum_n(-1)^n\dim H_n(C).$$
+  In particular the alternating sum of the dimensions in a finite exact sequence is $0$. If $0\to A\to B\to C\to0$ is a short exact sequence of such complexes, the number for $B$ is the sum of the numbers for $A$ and $C$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.long
+  capability: read
+  reason: Know chain complexes and homology.

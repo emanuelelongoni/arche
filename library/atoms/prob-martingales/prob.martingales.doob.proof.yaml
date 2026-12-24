@@ -1,0 +1,43 @@
+id: prob.martingales.doob.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: Stop when the bound is reached
+gist: Divide according to the first time at which the bound is reached, and compare with the last value.
+body: |-
+  *The idea*
+
+  At the first time $k$ with $X_k\ge r$ the mean of the last value, given what is known, is still at least $r$.
+
+  *The argument*
+
+  For $X_k=|M_k|$ the assumption is Jensen's inequality.
+
+  *Step 1.* Part (a) holds. Let $A_k$ be the event that $X_k\ge r$ and $X_j<r$ for $j<k$. It belongs to $\mathcal F_k$. So $E(X_n1_{A_k})\ge E(X_k1_{A_k})\ge rP(A_k)$. The events $A_0,\ldots,A_n$ are disjoint with the union $\{X^*\ge r\}$. Add the inequalities.
+
+  *Step 2.* Part (b) holds. We may assume $E(X_n^2)<\infty$. By Jensen $E(X_k^2)\le E(X_n^2)$, so $E((X^*)^2)\le\sum E(X_k^2)<\infty$. By (a) and Fubini's theorem
+  $$E((X^*)^2)=\int_0^\infty2rP(X^*\ge r)\,dr\le2\int_0^\infty E(X_n1_{\{X^*\ge r\}})\,dr=2E(X_nX^*).$$
+  By the inequality of Cauchy and Schwarz the right side is at most $2E(X_n^2)^{1/2}E((X^*)^2)^{1/2}$. Divide by the last factor if it is not $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.martingales.doob
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over the levels.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The first time
+- id: s2
+  output: Part (b) holds.
+  title: Squares
+  after:
+  - s1

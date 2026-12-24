@@ -1,0 +1,26 @@
+id: dev.grp.cosets.double-cosets.count.check-06
+development: dev.grp.cosets.double-cosets.count
+about:
+  atom: grp.actions.orbits-on-cosets-are-double-cosets
+capability: apply
+form: table
+question: |-
+  Return to $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$, and let $H$ act on the three left cosets of $K$. For each double coset, give the number of left cosets of $K$ it contains, the order of the stabiliser in $H$ of one of those cosets, and the number of elements of the double coset.
+table:
+  columns: ["Left cosets of $K$ in it", "Order of the stabiliser", "Elements"]
+  rows:
+  - label: "$HeK$"
+    answers: [2, 1, 4]
+  - label: "$H(2\\,3)K$"
+    answers: [1, 2, 2]
+explanation: |-
+  The cosets of $K$ are $K = \lbrace e, (1\,3) \rbrace$, $(1\,2)K = \lbrace (1\,2), (1\,3\,2) \rbrace$ and $(2\,3)K = \lbrace (2\,3), (1\,2\,3) \rbrace$. The element $(1\,2)$ exchanges the first two and fixes the third, since $(1\,2)(2\,3) = (1\,2\,3)$ lies in $(2\,3)K$. So $H$ has an orbit of two cosets, each with trivial stabiliser, whose union is $HeK$ with $4$ elements, and an orbit of one coset, with stabiliser $H$, which is $H(2\,3)K$ with $2$ elements.
+
+  In each row the first two numbers multiply to $|H| = 2$, which is orbit and stabiliser for $H$, and the third is the first times $|K| = 2$. The stabiliser of $(2\,3)K$ is $H \cap (2\,3)K(2\,3)^{-1}$, and indeed $(2\,3)(1\,3)(2\,3) = (1\,2)$.
+lean:
+  path: lean/Arche/Developments/DoubleCosetsCount/Check06.lean
+  declaration: Arche.Developments.DoubleCosetsCount.Check06.certificate
+  scope: "Decided in Equiv.Perm (Fin 3) with H = {1, swap 0 1}, K = {1, swap 0 2}: the left cosets of K inside HeK are two and inside H(swap 1 2)K one; the elements of H fixing the coset K number 1 and those fixing (swap 1 2)K number 2; the double cosets have 4 and 2 elements."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

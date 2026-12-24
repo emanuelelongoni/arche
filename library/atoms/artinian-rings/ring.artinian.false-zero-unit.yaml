@@ -1,0 +1,19 @@
+id: ring.artinian.false-zero-unit
+kind: refuted-claim
+cluster: artinian-rings
+status: draft
+title: Can the zero ring be included in the partition?
+gist: Zero need not lie outside the unit group when the zero ring is allowed.
+body: False claim. In every commutative Artinian ring [[ring.chains.conditions]], including rings with $1=0$,
+  the singleton $\{0\}$ is disjoint from the units [[ring.multiples-and-powers]].
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Include the trivial descending chains in the proposed claim.
+- atom: ring.multiples-and-powers
+  capability: read
+  reason: Test whether zero admits an inverse.

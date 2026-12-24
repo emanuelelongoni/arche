@@ -1,0 +1,48 @@
+id: nt.approx.root-two.proof-by-small-powers
+kind: proof
+cluster: nt-approximation
+status: draft
+title: A positive integer below one
+gist: The powers of √2 − 1 become arbitrarily small, but a common denominator would keep them away from zero.
+body: |-
+  *The idea*
+
+  Every power of $\sqrt2-1$ has the form $a+b\sqrt2$ with integers $a$ and $b$. If $\sqrt2$ had the denominator $q$, all these numbers would be multiples of $1/q$. But they tend to $0$ without being $0$.
+
+  *The argument*
+
+  *Step 1.* For every $k\ge0$ there are integers $a$ and $b$ with $(\sqrt2-1)^k=a+b\sqrt2$. For $k=0$ take $a=1$ and $b=0$. If it holds for $k$, then $(a+b\sqrt2)(\sqrt2-1)=(2b-a)+(a-b)\sqrt2$.
+
+  *Step 2.* The number $\sqrt2$ is not of the form $p/q$ with integers $p$ and $q\ge1$. Otherwise $q(\sqrt2-1)^k=qa+pb$ is an integer for every $k$ by the first step. It is positive, because $\sqrt2>1$. But $\sqrt2-1<\frac12$, so $q(\sqrt2-1)^k\le q/2^k$, and this is less than $1$ for large $k$. There is no integer between $0$ and $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.root-two
+requires:
+- atom: nt.approx.root-two
+  capability: read
+  reason: Know what is to be proved.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $k\ge0$ there are integers $a$ and $b$ with $(\sqrt2-1)^k=a+b\sqrt2$.
+  title: Powers are integers plus integer multiples of the root
+- id: s2
+  output: The number $\sqrt2$ is not of the form $p/q$ with integers $p$ and $q\ge1$.
+  title: A contradiction
+  after:
+  - s1
+hypotheses:
+- hypothesis: $q$ is a fixed denominator for all powers.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Approximation/Roots.lean
+  declaration: Arche.Lessons.Approximation.Roots.smallPowers
+  scope: Proves irrationality by the integer coefficient recurrence and a positive integral multiple below one.
+    Uses a weak geometric comparison valid also at exponent zero.

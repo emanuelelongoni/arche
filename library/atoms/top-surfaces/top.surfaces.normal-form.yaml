@@ -1,0 +1,20 @@
+id: top.surfaces.normal-form
+kind: statement
+cluster: top-surfaces
+status: draft
+title: The list of closed surfaces
+gist: Every word gives a sphere, a sphere with handles or a sphere with crosscaps.
+body: |-
+  For each word $W$ the surface $|W|$ is homeomorphic to one of the following:
+
+  - the sphere $S_0=|aa^{-1}|$;
+  - $S_g=|a_1b_1a_1^{-1}b_1^{-1}\cdots a_gb_ga_g^{-1}b_g^{-1}|$ with $g\ge1$, the sphere with $g$ *handles*;
+  - $N_k=|c_1c_1c_2c_2\cdots c_kc_k|$ with $k\ge1$, the sphere with $k$ *crosscaps*.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.surfaces.moves
+  capability: read
+  reason: Know the changes that do not change a surface.

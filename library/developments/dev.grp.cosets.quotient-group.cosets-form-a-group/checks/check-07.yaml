@@ -1,0 +1,30 @@
+id: dev.grp.cosets.quotient-group.cosets-form-a-group.check-07
+development: dev.grp.cosets.quotient-group.cosets-form-a-group
+about:
+  atom: grp.cosets.order-in-quotient
+capability: apply
+form: choice
+question: |-
+  Let $N$ be a normal subgroup of index $10$ in a group $G$. Nothing else is assumed: $G$ and $N$ may be infinite. Which of the following hold for every such $G$ and $N$ and every $g \in G$? Select all that do.
+choice:
+  multiple: true
+  options:
+  - '$g^{10} \in N$'
+  - '$g^{10} = e$'
+  - '$g^{20} \in N$'
+  - '$g^{5} \in N$ or $g^{2} \in N$'
+  - 'If $g^{3} \in N$, then $g \in N$'
+  answer: [0, 2, 4]
+explanation: |-
+  Work in $G/N$, a group of order $10$. By part 3 the order of $gN$ divides $10$, so $(gN)^{10} = N$, which read back in $G$ is $g^{10} \in N$. Then $(gN)^{20} = \bigl((gN)^{10}\bigr)^2 = N$ as well, so $g^{20} \in N$.
+
+  If $g^3 \in N$, then $(gN)^3 = N$, so by part 1 the order of $gN$ divides $3$. It also divides $10$. So it is $1$, the coset $gN$ is the identity, and $g \in N$.
+
+  The other two fail in $G = \mathbb{Z}$ with $N = 10\mathbb{Z}$, which has index $10$, and $g = 1$. In additive notation the second option says $10 \cdot 1 = 0$, which is false: an equation in $G/N$ reads back as membership in $N$, and not as an equation in $G$. The fourth says that $5$ or $2$ is a multiple of $10$, which is false: the coset $1 + 10\mathbb{Z}$ has order exactly $10$.
+lean:
+  path: lean/Arche/Developments/CosetsQuotientGroupCosetsFormAGroup/Check07.lean
+  declaration: Arche.Developments.CosetsQuotientGroupCosetsFormAGroup.Check07.certificate
+  scope: "For every normal subgroup of index ten, proves membership of the tenth and twentieth powers and the implication from the cube, with no finiteness assumption on the ambient group. The integer 1 modulo 10ℤ refutes both other options in the ambient group."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

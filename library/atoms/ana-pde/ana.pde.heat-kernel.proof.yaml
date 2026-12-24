@@ -1,0 +1,51 @@
+id: ana.pde.heat-kernel.proof
+kind: proof
+cluster: ana-pde
+status: draft
+title: The bell curve solves the equation
+gist: Differentiate the bell curve, and note that for small times it is concentrated near zero.
+body: |-
+  *The idea*
+
+  The function $u(x,t)$ is an average of the values of $f$ with the weights $K_t(x-y)$.
+
+  *The argument*
+
+  *Step 1.* We have $\int K_t=1$ and $\partial_tK_t=\Delta K_t$. The integral is a product of $n$ integrals of the form $\frac1{\sqrt{4\pi t}}\int e^{-s^2/(4t)}ds=1$. And $\partial_tK_t=\bigl(\frac{|x|^2}{4t^2}-\frac n{2t}\bigr)K_t$. From $\partial_iK_t=-\frac{x_i}{2t}K_t$ we get $\partial_i^2K_t=\bigl(\frac{x_i^2}{4t^2}-\frac1{2t}\bigr)K_t$. Add over $i$.
+
+  *Step 2.* The function $u$ has continuous partial derivatives of all orders and solves the equation. Every partial derivative of $K_t(x)$ is a polynomial in $x$ and $\frac1t$ times powers of $t^{-1/2}$ and $K_t(x)$. For $(x,t)$ in a small closed ball with $t>0$ these derivatives of $K_t(x-y)$ are bounded by an integrable function of $y$. So one may differentiate under the integral. The bound $|u|\le\sup|f|$ follows from $K_t>0$ and $\int K_t=1$. If $f\ge0$ and $f\ne0$, then $f>0$ on some ball, and the integral is positive.
+
+  *Step 3.* The convergence holds. With $y=x-\sqrt tz$ we get
+  $$u(x,t)-f(x)=\int K_1(z)\bigl(f(x-\sqrt tz)-f(x)\bigr)dz.$$
+  Let $|x|\le R$ and $\varepsilon>0$. Choose $L$ with $\int_{|z|>L}K_1\le\varepsilon$. On the ball with the radius $R+L$ the function $f$ is uniformly continuous, so for small $t$ we have $|f(x-\sqrt tz)-f(x)|\le\varepsilon$ for $|z|\le L$. So the integral is at most $\varepsilon+2\varepsilon\sup|f|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.heat-kernel
+requires:
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: Compute the integral of the bell curve.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate and take limits under the integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\int K_t=1$ and $\partial_tK_t=\Delta K_t$.
+  title: The kernel
+- id: s2
+  output: The function $u$ has continuous partial derivatives of all orders and solves the equation.
+  title: The equation
+  after:
+  - s1
+- id: s3
+  output: The convergence holds.
+  title: The beginning
+  after:
+  - s1

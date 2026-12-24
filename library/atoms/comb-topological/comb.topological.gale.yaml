@@ -1,0 +1,19 @@
+id: comb.topological.gale
+kind: statement
+cluster: comb-topological
+status: draft
+title: Points in every half of a sphere
+gist: On a sphere of dimension d one can place 2k+d points such that every open half contains k of them, and even
+  k that are nowhere next to each other.
+body: |-
+  Let $k\ge1$, $d\ge0$ and $n=2k+d$. Call a set $A\subseteq\{1,\ldots,n\}$ *stable* if it contains neither $i$ and $i+1$ for some $i$ nor both $1$ and $n$.
+
+  (Gale, Schrijver) There are $v_1,\ldots,v_n\in S^d$ such that for each $x\in S^d$ there is a stable set $A$ with $k$ elements and $\langle x,v_i\rangle>0$ for all $i\in A$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.topological.antipodal
+  capability: read
+  reason: Know why coverings of spheres are of interest.

@@ -1,0 +1,66 @@
+id: lin.dimension.complement-count.proof-by-bases
+kind: proof
+cluster: lin-dimension
+status: draft
+title: Counting completions of a basis
+gist: Count the ways to complete a basis, and divide by the number of bases of one complement.
+body: |-
+  *The idea*
+
+  Fix a basis of $W$ and complete it to a basis of $V$, one vector at a time. The added vectors span a complement, and each complement is obtained from each of its ordered bases.
+
+  *The argument*
+
+  Put $l=n-k$ and fix a basis of $W$.
+
+  *Step 1.* The number of lists $(v_1,\ldots,v_l)$ that complete it to a basis of $V$ is $\prod_{j=0}^{l-1}(q^n-q^{k+j})$. When $k+j$ independent vectors are already there, the next one can be any vector outside their span, which has $q^{k+j}$ elements.
+
+  *Step 2.* Each complement is the span of exactly $\prod_{j=0}^{l-1}(q^l-q^j)$ of these lists. The list $(v_1,\ldots,v_l)$ spans a complement of $W$. A given complement $C$ has dimension $l$, and any ordered basis of $C$ completes the basis of $W$. The ordered bases of $C$ are counted as in the first step, starting from nothing.
+
+  *Step 3.* The number of complements is $q^{kl}$. Since $q^n-q^{k+j}=q^k(q^l-q^j)$, the quotient of the two products is $\prod_{j=0}^{l-1}q^k=q^{kl}=q^{k(n-k)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.dimension.complement-count
+requires:
+- atom: lin.dimension.complement
+  capability: read
+  reason: Know what a complement is.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number of lists $(v_1,\ldots,v_l)$ that complete it to a basis of $V$ is $\prod_{j=0}^{l-1}(q^n-q^{k+j})$.
+  title: Count the completions
+- id: s2
+  output: Each complement is the span of exactly $\prod_{j=0}^{l-1}(q^l-q^j)$ of these lists.
+  title: Count them by complements
+- id: s3
+  output: The number of complements is $q^{kl}$.
+  title: Divide
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ has $q$ elements.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\dim V=n$ and $\dim W=k$.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.count-two-ways
+  citation: Completions of a basis are counted directly and through the complements they span.
+  span: whole
+lean:
+  path: lean/Arche/Lessons/Dimension/Complements.lean
+  declaration: Arche.Lessons.Dimension.Complements.byBases
+  scope: Lists independent modulo W encode extensions of a fixed basis and are counted one vector outside the current
+    span at a time. Grouping by their complementary spans and cancelling the positive ordered-basis count gives
+    q^(k(n−k)).

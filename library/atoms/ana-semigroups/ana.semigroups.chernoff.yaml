@@ -1,0 +1,19 @@
+id: ana.semigroups.chernoff
+kind: statement
+cluster: ana-semigroups
+status: draft
+title: Chernoff's product formula
+gist: An evolution can be computed by many small steps of any method that is right to first order.
+body: |-
+  Let $T$ be a contraction semigroup on a Banach space $X$ with the generator $A$. Let $D\subseteq D(A)$ be a subspace such that $\{x-Ax:x\in D\}$ is dense in $X$. For $t\ge0$ let $F(t):X\to X$ be linear with $\|F(t)\|\le1$ and $F(0)=1$, and suppose that
+  $$\frac{F(t)x-x}t\to Ax\quad(t\to0)\qquad\text{for all }x\in D.$$
+  Then for all $x\in X$ and $t\ge0$
+  $$F\Bigl(\frac tn\Bigr)^nx\to T(t)x\qquad(n\to\infty).$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.semigroups.semigroup
+  capability: read
+  reason: Know contraction semigroups and their generators.

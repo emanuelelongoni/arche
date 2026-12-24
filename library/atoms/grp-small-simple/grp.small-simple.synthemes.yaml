@@ -1,0 +1,27 @@
+id: grp.small-simple.synthemes
+kind: statement
+cluster: grp-small-simple
+status: draft
+title: Six points and six pentads
+gist: The fifteen ways to divide six points into pairs can be arranged in six systems, and permuting these systems
+  is a new action.
+body: |-
+  (Sylvester) Let $X$ be a set with $6$ elements. A *syntheme* is a division of $X$ into three pairs. A *pentad* is a set of five synthemes in which each of the $15$ pairs of elements of $X$ occurs exactly once.
+
+  (a) There are $15$ synthemes and $6$ pentads. Two synthemes without a common pair lie in exactly one pentad. Every syntheme lies in exactly two pentads, and any two pentads have exactly one syntheme in common.
+
+  (b) The permutations of $X$ act on the set $Y$ of the pentads, and this gives an isomorphism $\operatorname{Sym}(X)\to\operatorname{Sym}(Y)$. It carries each transposition to a product of three disjoint transpositions.
+
+  So for $X=\{1,\ldots,6\}$ and any numbering of $Y$ one obtains an automorphism of $S_6$ that is not inner.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.s6-outer-automorphism-from-pgl2-f5
+  capability: read
+  reason: Know that the symmetric group of degree six has an automorphism that is not inner.
+relations:
+- relation: illuminates
+  target: grp.linear.s6-outer-automorphism-from-pgl2-f5
+  reason: The same automorphism is found by pure combinatorics.

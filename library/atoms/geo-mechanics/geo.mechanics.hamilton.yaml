@@ -1,0 +1,26 @@
+id: geo.mechanics.hamilton
+kind: statement
+cluster: geo-mechanics
+status: draft
+title: Hamilton's equations
+gist: Replacing velocities by momenta turns the equations of motion into a system of first order with a symmetric
+  form.
+body: |-
+  Let $L(q,v)$ be a twice continuously differentiable real function of $q,v\in\mathbb R^n$. Let $c>0$ be such that $w^TL_{vv}(q,v)\,w\ge c|w|^2$ for all $q,v,w$. Here $L_{vv}$ is the matrix of the second derivatives with respect to $v$.
+
+  (a) For each $q$ the map $v\mapsto p=L_v(q,v)$ is a bijection $\mathbb R^n\to\mathbb R^n$. Let $v=V(q,p)$ be its inverse and
+  $$H(q,p)=p\cdot V(q,p)-L(q,V(q,p))=\max_v\bigl(p\cdot v-L(q,v)\bigr).$$
+  Then $H$ is twice continuously differentiable.
+
+  (b) Let $q(t)$ be continuously differentiable and $p(t)=L_v(q(t),q'(t))$. Then $q$ satisfies $\frac d{dt}L_v(q,q')=L_q(q,q')$ if and only if
+  $$q'=H_p(q,p),\qquad p'=-H_q(q,p).$$
+
+  (c) $H$ is constant along solutions.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.variations.euler-lagrange
+  capability: read
+  reason: Know the equation of Euler and Lagrange.

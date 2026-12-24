@@ -1,0 +1,45 @@
+id: geo.projective.line-and-curve.proof
+kind: proof
+cluster: geo-projective
+status: draft
+title: Restrict the equation to the line
+gist: On a line the equation of the curve becomes a polynomial in one variable.
+body: |-
+  *The idea*
+
+  Choose coordinates in which the line is $z=0$. On it only two coordinates are left.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $G(1,0)=0$, then $t$ divides $G$. If $G(a,1)=0$, then $s-at$ divides $G$: the polynomial $G(s,1)$ is divisible by $s-a$, and one gets the statement for $G$ by $G(s,t)=t^dG(\frac st,1)$. Different points give linear factors that are not proportional. So the product of all of them divides $G$, by unique factorisation. Its degree is at most $d$.
+
+  *Step 2.* Part (b) holds. By an invertible linear change of the variables we may assume $\ell=z$. The points of the line are the $(s:t:0)$, and $F$ is $0$ at such a point if $G(s,t)=F(s,t,0)=0$. The polynomial $G$ is homogeneous of degree $d$ or $0$. If $G=0$, all monomials of $F$ contain $z$, and $z$ would divide $F$. So $G\ne0$, and (a) gives the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.projective.line-and-curve
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Forms in two variables
+- id: s2
+  output: Part (b) holds.
+  title: A line in the plane
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\ell$ does not divide $F$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ProjectivePlanes/LineAndCurve.lean
+  declaration: Arche.Lessons.ProjectivePlanes.LineAndCurve.bounds
+  scope: Counts distinct affine factors and the degree lost at infinity, then makes the given linear form the last
+    coordinate and restricts to its zero line. Forms are encoded by dehomogenised coefficients with degree bounds,
+    so divisibility by the last variable is vanishing of the constant coefficient in that variable.

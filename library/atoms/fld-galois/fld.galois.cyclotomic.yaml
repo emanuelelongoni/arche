@@ -1,0 +1,18 @@
+id: fld.galois.cyclotomic
+kind: statement
+cluster: fld-galois
+status: draft
+title: All roots of unity of the same order look alike
+gist: The polynomial whose roots are the primitive n-th roots of unity cannot be factored over the rational numbers.
+body: Let $n\ge1$, let $\zeta=e^{2\pi i/n}$, and let $\Phi_n=\prod(x-\zeta^k)$, where $k$ runs through the numbers
+  with $1\le k\le n$ that are coprime to $n$. Then $\Phi_n$ is the minimal polynomial of $\zeta$ over $\mathbb Q$.
+  So $[\mathbb Q(\zeta):\mathbb Q]=\varphi(n)$, and $\mathbb Q(\zeta)/\mathbb Q$ is Galois with a group isomorphic
+  to $(\mathbb Z/n)^\times$, where the class of $k$ corresponds to the automorphism with $\zeta\mapsto\zeta^k$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.group
+  capability: read
+  reason: Know the group of an extension.

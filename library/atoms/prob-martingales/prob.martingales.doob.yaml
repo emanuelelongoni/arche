@@ -1,0 +1,20 @@
+id: prob.martingales.doob
+kind: statement
+cluster: prob-martingales
+status: draft
+title: Doob's inequalities
+gist: The largest value of a martingale up to some time is controlled by its last value.
+body: |-
+  Let $\mathcal F_0\subseteq\mathcal F_1\subseteq\cdots$ be $\sigma$-algebras of events, and let $X_0,\ldots,X_n\ge0$ be integrable, $X_k$ measurable for $\mathcal F_k$, with $E(X_{k+1}\mid\mathcal F_k)\ge X_k$. This holds for $X_k=|M_k|$ if $M$ is a martingale. Let $X^*=\max_{k\le n}X_k$.
+
+  (a) $r\,P(X^*\ge r)\le E(X_n1_{\{X^*\ge r\}})\le E(X_n)$ for $r>0$.
+
+  (b) $E((X^*)^2)\le4E(X_n^2)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.martingales.conditional
+  capability: read
+  reason: Know conditional expectations and Jensen's inequality.

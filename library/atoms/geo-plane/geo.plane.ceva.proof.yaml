@@ -1,0 +1,49 @@
+id: geo.plane.ceva.proof
+kind: proof
+cluster: geo-plane
+status: draft
+title: Three homogeneous equations
+gist: Each line through a vertex is described by a ratio of two coordinates, and the three ratios fit together exactly
+  in one case.
+body: |-
+  *The idea*
+
+  A point $\alpha A+\beta B+\gamma C$ on the line $AD$ has the coordinates $\beta$ and $\gamma$ in the same ratio as $D$.
+
+  *The argument*
+
+  *Step 1.* A point $P=\alpha A+\beta B+\gamma C$ with $\alpha+\beta+\gamma=1$ lies on $AD$ if and only if $x\beta=(1-x)\gamma$. A vector $V=\alpha A+\beta B+\gamma C$ with $\alpha+\beta+\gamma=0$ is a multiple of $D-A$ if and only if the same equation holds. The points of $AD$ are $(1-s)A+s(1-x)B+sxC$, and they satisfy the equation. Conversely the equation gives $\beta=s(1-x)$ and $\gamma=sx$ with $s=\beta+\gamma$. For vectors the argument is the same with $D-A=-A+(1-x)B+xC$. For $BE$ the equation is $y\gamma=(1-y)\alpha$, and for $CF$ it is $z\alpha=(1-z)\beta$.
+
+  *Step 2.* The claim holds. The three homogeneous equations have a solution $(\alpha,\beta,\gamma)\ne0$ if and only if the product of the ratios is $1$: in a solution different from $0$ no coordinate is $0$, because the factors are not $0$, and the product of the three equations gives $xyz=(1-x)(1-y)(1-z)$. Conversely, if this holds, $\alpha=(1-z)(1-x)$, $\beta=z(1-x)$, $\gamma=xz$ is a solution. If the sum of a solution is not $0$, divide by it to obtain a common point. If the sum is $0$, the solution is a common direction of the three lines. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.ceva
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A point $P=\alpha A+\beta B+\gamma C$ with $\alpha+\beta+\gamma=1$ lies on $AD$ if and only if $x\beta=(1-x)\gamma$.
+  title: The equations of the lines
+- id: s2
+  output: The claim holds.
+  title: A common solution
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A,B,C$ do not lie on one line.
+  used_in:
+  - s1
+- hypothesis: $x,y,z$ are different from $0$ and $1$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/Ceva.lean
+  declaration: Arche.Lessons.PlaneGeometry.Ceva.ceva
+  scope: In the frame ABC the three parametrized lines at weight one and their directions at weight zero yield the
+    same homogeneous equations. Multiplying them and normalizing the explicit converse solution proves the equivalence,
+    including parallelism.

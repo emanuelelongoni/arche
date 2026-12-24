@@ -1,0 +1,17 @@
+id: ana.contract.implicit-plane
+kind: statement
+cluster: ana-contraction
+status: draft
+title: Solving an equation in two unknowns for one of them
+gist: A level curve is the graph of a function wherever it is not vertical.
+body: |-
+  Let $F$ be a real function on an open set $U\subseteq\mathbb R^2$ with continuous partial derivatives $F_x$ and $F_y$. Let $(a,b)\in U$ with $F(a,b)=0$ and $F_y(a,b)\ne0$. There are $k>0$ and $h>0$ such that for every $x$ with $|x-a|<k$ there is exactly one $y=g(x)$ with $|y-b|<h$ and $F(x,y)=0$. The function $g$ is differentiable, and
+  $$g'(x)=-\frac{F_x(x,g(x))}{F_y(x,g(x))}.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.mean-value
+  capability: read
+  reason: Know the mean value theorem.

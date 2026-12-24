@@ -1,0 +1,51 @@
+id: set.size.vitali.proof
+kind: proof
+cluster: set-size
+status: draft
+title: Countably many equal parts
+gist: An interval would consist of countably many sets of equal length, and neither zero nor a positive number fits.
+body: |-
+  *The idea*
+
+  Choose one number from each class of real numbers that differ by rational numbers. The rational shifts of this set are disjoint and cover the line. They all would have the same length.
+
+  *The argument*
+
+  *Step 1.* There is a set $V\subseteq[0,1)$ such that every real number can be written in exactly one way as $v+q$ with $v\in V$ and $q\in\mathbb Q$. Call two real numbers equivalent if their difference is rational. Every class contains a number in $[0,1)$. Choose one from each class by the axiom of choice.
+
+  *Step 2.* A function $\lambda$ as described does not exist. Let $U$ be the union of the sets $V+q$ over all rational $q$ with $-1<q<1$. These are countably many disjoint sets, all with the same value $\lambda(V)$ by (b). We have $[0,1)\subseteq U\subseteq[-1,2)$: a number $x\in[0,1)$ is $v+q$ with $v\in[0,1)$, so $-1<q<1$. From (c) and $\lambda(A)\ge0$ it follows that larger sets have larger or equal values, where empty sets have the value $0$. So $1\le\lambda(U)\le3$ by (a), (b) and (c). But $\lambda(U)$ is the sum of infinitely many equal numbers. It is $0$ or $\infty$. $\blacksquare$
+
+  *Remarks*
+
+  In analysis one keeps the three properties and assigns a length only to some sets, the measurable ones. All sets that arise by the usual operations are measurable.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.vitali
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a set $V\subseteq[0,1)$ such that every real number can be written in exactly one way as $v+q$
+    with $v\in V$ and $q\in\mathbb Q$.
+  title: The set
+- id: s2
+  output: A function $\lambda$ as described does not exist.
+  title: The contradiction
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\lambda$ has the properties (a), (b) and (c).
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/InfiniteSets/Vitali.lean
+  declaration: Arche.Lessons.InfiniteSets.Vitali.vitali
+  scope: A transversal modulo rational differences in the half-open unit interval yields unique decompositions.
+    Disjoint rational shifts force a constant sum between one and three, contradicting the three stated length properties.

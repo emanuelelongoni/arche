@@ -1,0 +1,50 @@
+id: lin.spectral.real-spectral.proof-by-rotations
+kind: proof
+cluster: lin-second-proofs
+status: draft
+title: Make the matrix as diagonal as possible
+gist: Among all orthonormal bases choose one with the smallest entries off the diagonal, and a rotation in a plane
+  shows that they are zero.
+body: |-
+  *The idea*
+
+  (Jacobi) For a symmetric $2\times2$ matrix a rotation makes the entry off the diagonal $0$. In a larger matrix such a rotation changes other entries too, but the sum of all their squares does not grow.
+
+  *The argument*
+
+  Let $A$ be the symmetric matrix of $T$ in some orthonormal basis. For an orthogonal $Q$ let $A'=Q^{\mathsf T}AQ$, and let $\omega(Q)$ be the sum of the squares of the entries of $A'$ off the diagonal.
+
+  *Step 1.* There is an orthogonal $Q$ for which $\omega(Q)$ is least. The set of the orthogonal matrices is closed and bounded in the space of all $n\times n$ matrices, and $\omega$ is continuous.
+
+  *Step 2.* For this $Q$ the matrix $A'=Q^{\mathsf T}AQ$ is diagonal. Suppose that $a'_{kl}\ne0$ for some $k<l$. Let $R$ be the rotation by the angle $\theta$ in the plane of the $k$-th and the $l$-th coordinate. In $A''=R^{\mathsf T}A'R$ the block with the indices $k,l$ is the rotated $2\times2$ block, and
+  $$a''_{kl}=a'_{kl}\cos2\theta+\tfrac12(a'_{ll}-a'_{kk})\sin2\theta$$
+  up to the sign of $\theta$. This changes its sign when $\theta$ increases by $\frac\pi2$, so it is $0$ for some $\theta$. For $i\ne k,l$ the pair $(a''_{ik},a''_{il})$ is the pair $(a'_{ik},a'_{il})$ rotated, so the sum of the two squares does not change. All entries whose indices are both different from $k,l$ stay the same. So $\omega(QR)=\omega(Q)-2a'^2_{kl}<\omega(Q)$, a contradiction. So the columns of $Q$ are the coordinates of an orthonormal basis of eigenvectors. $\blacksquare$
+
+  *Remarks*
+
+  No eigenvalue and no root of a polynomial occurs in this proof. Carried out step by step, always with the largest entry off the diagonal, it is Jacobi's method for computing eigenvalues. Then $\omega$ is multiplied in each step by at most $1-\frac2{n(n-1)}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: lin.spectral.real-spectral
+requires:
+- atom: ana.contract.compact
+  capability: apply
+  reason: Find a basis for which a continuous function is least.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is an orthogonal $Q$ for which $\omega(Q)$ is least.
+  title: The best basis
+- id: s2
+  output: For this $Q$ the matrix $A'=Q^{\mathsf T}AQ$ is diagonal.
+  title: A rotation
+  after:
+  - s1

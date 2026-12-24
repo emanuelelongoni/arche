@@ -1,0 +1,25 @@
+id: comb.species.false-equal-counts.witness
+kind: witness
+cluster: comb-species
+status: draft
+title: Orders and permutations of two elements
+gist: Both species have two structures on a set with two elements, but exchanging the elements moves the orders
+  and fixes the permutations.
+body: |-
+  Let $L$ be the species of linear orders and $S$ the species of permutations. On a set with $n$ elements both have $n!$ structures. Let $U=\{1,2\}$ and let $\sigma$ exchange $1$ and $2$. Then $L[\sigma]$ exchanges the orders $1<2$ and $2<1$. But $S[\sigma]$ fixes both permutations, since $\sigma\pi\sigma^{-1}=\pi$ for $\pi=1$ and $\pi=\sigma$. An isomorphism $\alpha$ would satisfy $\alpha_UL[\sigma]=S[\sigma]\alpha_U=\alpha_U$, so $L[\sigma]$ would be the identity.
+
+  *What is true*
+
+  A linear order on $U$ and a permutation of $U$ correspond to each other as soon as one linear order of $U$ is fixed. The correspondence depends on this choice. Without labels the numbers are different: there is one linear order with $n$ elements, but there are as many permutations as partitions of the number $n$. Two species are isomorphic exactly if for each $n$ their structures form isomorphic sets with an action of $S_n$. By the witness this is stronger than equal numbers. Even equal cycle index series are not enough in general. This is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: comb.species.false-equal-counts
+requires:
+- atom: comb.species.false-equal-counts
+  capability: read
+  reason: Compare two species with the same series.
+parts:
+- id: what-is-true
+  title: What is true

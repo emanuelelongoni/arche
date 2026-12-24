@@ -1,0 +1,29 @@
+id: logic.games.false-projection.witness
+kind: witness
+cluster: logic-games
+status: draft
+title: The error of Lebesgue
+gist: The projection of a certain closed set is an analytic set that is not a Borel set.
+body: |-
+  By [[logic.games.analytic]] there is an analytic $A\subseteq\mathcal N$ that is no Borel set, and it is the projection of a closed set $F\subseteq\mathcal N\times\mathcal N$. A closed set is a Borel set.
+
+  The error lies in the rule that the projection of an intersection of decreasing sets is the intersection of the projections. For the sets $\{(x,y):y>n\}$ in the plane the intersection is empty, but each projection is the whole line. Suslin found the error in 1916, and the theory of analytic sets began with it.
+
+  *What is true*
+
+  Projections of open sets are open, and projections of compact sets are compact. If the map is injective on the Borel set, its image is a Borel set. Projections of Borel sets are always analytic, so they are measurable.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: logic.games.false-projection
+requires:
+- atom: logic.games.false-projection
+  capability: read
+  reason: Test the claim on a closed set.
+- atom: logic.games.analytic
+  capability: apply
+  reason: Find an analytic set that is no Borel set.
+parts:
+- id: what-is-true
+  title: What is true

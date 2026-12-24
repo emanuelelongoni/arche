@@ -1,0 +1,50 @@
+id: mod.exact.enough-injectives.proof
+kind: proof
+cluster: mod-exact
+status: draft
+title: Functions on the ring with divisible values
+gist: Additive maps from the ring to a divisible group form an injective module, and a module maps into it by remembering
+  all multiples.
+body: |-
+  *The idea*
+
+  A linear map from a module $A$ to the additive maps $R\to D$ is the same as an additive map $A\to D$. So questions on modules become questions on abelian groups.
+
+  *The argument*
+
+  For an abelian group $D$ let $E(D)$ be the set of all additive maps $u:R\to D$. It is a left $R$-module with $(ru)(s)=u(sr)$.
+
+  *Step 1.* If $D$ is divisible, $E(D)$ is injective. A linear map $f:A\to E(D)$ gives the additive map $f_0(a)=f(a)(1)$ from $A$ to $D$. It determines $f$, since $f(a)(s)=(sf(a))(1)=f_0(sa)$. Conversely every additive $f_0:A\to D$ defines a linear map $f$ by this formula. Let $A\subseteq B$. Extend $f_0$ to an additive map $B\to D$ by [[grp.abelian.homomorphisms-into-divisible-extend]]. The linear map that belongs to it extends $f$.
+
+  *Step 2.* Every module $M$ is isomorphic to a submodule of some $E(D)$ with a divisible $D$. By [[grp.abelian.embeds-in-divisible]] there is an injective additive map $j:M\to D$ to a divisible group. The linear map that belongs to it sends $m$ to the function $s\mapsto j(sm)$. If this is $0$, then $j(m)=0$ and $m=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.enough-injectives
+requires:
+- atom: grp.abelian.homomorphisms-into-divisible-extend
+  capability: apply
+  reason: Extend maps of abelian groups.
+- atom: grp.abelian.embeds-in-divisible
+  capability: apply
+  reason: Embed the additive group of the module.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $D$ is divisible, $E(D)$ is injective.
+  title: An injective module
+- id: s2
+  output: Every module $M$ is isomorphic to a submodule of some $E(D)$ with a divisible $D$.
+  title: The embedding
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ExactSequences/EnoughInjectives.lean
+  declaration: Arche.Lessons.ExactSequences.EnoughInjectives.certificate
+  scope: Transposes additive maps by evaluation at one and extends them into a divisible group. The embedding uses
+    evaluation into a product of rational circles and the right-translation action on additive maps.

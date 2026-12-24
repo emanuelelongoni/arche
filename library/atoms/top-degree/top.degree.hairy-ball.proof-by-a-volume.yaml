@@ -1,0 +1,62 @@
+id: top.degree.hairy-ball.proof-by-a-volume
+kind: proof
+cluster: top-degree
+status: draft
+title: A volume that would be a polynomial
+gist: Moving a shell along the field stretches it to a larger shell, whose volume is not a polynomial in time although
+  it should be.
+body: |-
+  *The idea*
+
+  (Milnor) If a vector $v$ with $|v|=|x|$ is orthogonal to $x$, then $|x+tv|=\sqrt{1+t^2}\,|x|$. For odd dimensions of the space powers of this root are not polynomials.
+
+  *The argument*
+
+  If $m$ is odd, then $v(x)=(-x_2,x_1,-x_4,x_3,\ldots,-x_{m+1},x_m)$ is a field as wanted. Let $m$ be even and suppose that there is a field $v$.
+
+  *Step 1.* There is a smooth map $w:\mathbb R^{m+1}\setminus\{0\}\to\mathbb R^{m+1}$ with $w(x)\cdot x=0$ and $|w(x)|=|x|$. Let $\mu>0$ be the minimum of $|v|$. Let $q$ be a map with polynomial coordinates and $|q-v|<\mu$ on $S^m$. The tangent part $u(x)=q(x)-(q(x)\cdot x)x$ differs from $v(x)$ by the tangent part of $q(x)-v(x)$, which is shorter than $\mu$. So $u\ne0$ on $S^m$. Let $w(x)=|x|\frac{u(x/|x|)}{|u(x/|x|)|}$.
+
+  *Step 2.* Let $A=\{x:1<|x|<2\}$ and $f_t(x)=x+tw(x)$. For small $t\ge0$ the map $f_t$ is injective on $A$, $\det Df_t>0$, and $f_t(A)=\sqrt{1+t^2}\,A$. On the compact shell $\overline A$ the map $w$ satisfies $|w(x)-w(y)|\le L|x-y|$ for some $L$: this holds for points in a small ball, since the derivative is bounded, and for points with a distance bounded from below, since $w$ is bounded. For $tL<1$ the map $f_t$ is injective, and $\det Df_t$ is close to $1$ for small $t$. As $|f_t(x)|=\sqrt{1+t^2}\,|x|$, $f_t(A)$ is in the larger shell $A'$. It is open by the inverse function theorem. It is also closed in $A'$, because $f_t(\overline A)$ is compact and the borders go to the borders. As $A'$ is connected, $f_t(A)=A'$.
+
+  *Step 3.* This is a contradiction. The volume of $f_t(A)$ is $\int_A\det(E+tDw(x))\,dx$, a polynomial in $t$. By the second step it is $(1+t^2)^{(m+1)/2}$ times the volume of $A$, for small $t\ge0$. So the square of a polynomial $P$ is $c^2(1+t^2)^{m+1}$ with $c>0$. The zero $i$ of the right side has the order $m+1$, which is odd, and the one of a square is even. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: top.degree.hairy-ball
+requires:
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Know that images of open sets are open.
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: Compute the volume of the image.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Replace the field by a smooth one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a smooth map $w:\mathbb R^{m+1}\setminus\{0\}\to\mathbb R^{m+1}$ with $w(x)\cdot x=0$ and $|w(x)|=|x|$.
+  title: A smooth field
+- id: s2
+  output: Let $A=\{x:1<|x|<2\}$ and $f_t(x)=x+tw(x)$.
+  title: Moving a shell
+  after:
+  - s1
+- id: s3
+  output: This is a contradiction.
+  title: The volume
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Degree/HairyBallVolume.lean
+  declaration: Arche.Lessons.Degree.HairyBallVolume.hairy_ball
+  scope: 'Milnor''s argument for the nonexistence of a field for even m: a smooth homogeneous field, the injective
+    map of the shell 1<|x|<2 onto a stretched shell by openness, compactness and connectedness, and the volume as
+    a polynomial in time, contradicted by the order of the zero i. That the volume is a polynomial is shown by interpolation.
+    The atom does not give the field for odd m; it is taken from the certificate of the proof by degree.'

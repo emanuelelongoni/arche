@@ -1,0 +1,51 @@
+id: geo.discrete.kneser.proof-by-signs
+kind: proof
+cluster: geo-discrete
+status: draft
+title: Label the pairs of disjoint sets
+gist: A colouring gives labels for all sign vectors, and Tucker's lemma counts the labels.
+body: |-
+  *The idea*
+
+  (Matoušek) A sign vector $x\in\{+,-,0\}^n$, $x\ne0$, is a pair of disjoint sets $x^+$ and $x^-$. After one barycentric subdivision of $\Diamond$ the vertices correspond to these vectors, and the simplices to chains $x_1<x_2<\cdots$, where $x\le y$ means $x^+\subseteq y^+$ and $x^-\subseteq y^-$.
+
+  *The argument*
+
+  *Step 1.* $n-2k+2$ colours are enough. Colour each set by its smallest element, but use one and the same colour for all sets whose smallest element is greater than $n-2k+1$. These lie in a set of $2k-1$ elements, so no two of them are disjoint.
+
+  *Step 2.* Let a colouring with the colours $1,\ldots,t$ be given in which disjoint sets have different colours. Label $x$ as follows. If $|x^+|+|x^-|\le2k-2$, let $\lambda(x)=\pm(|x^+|+|x^-|)$ with the sign of the first entry that is not $0$. Otherwise $x^+$ or $x^-$ has at least $k$ elements. Let $c$ be the smallest colour of a set with $k$ elements that is contained in $x^+$ or in $x^-$. It cannot occur in both, since these are disjoint. Let $\lambda(x)=2k-2+c$ if it occurs in $x^+$ and $-(2k-2+c)$ if it occurs in $x^-$. Then $\lambda(-x)=-\lambda(x)$.
+
+  *Step 3.* If $x\le y$, then $\lambda(x)+\lambda(y)\ne0$. Suppose that the labels are opposite. If their absolute value is at most $2k-2$, $x$ and $y$ have the same number of entries different from $0$. So $x=y$, a contradiction. If it is $2k-2+c$, a set of colour $c$ lies in $x^+\subseteq y^+$ and another one in $y^-$, or conversely. These are disjoint, a contradiction.
+
+  *Step 4.* $t\ge n-2k+2$. There are the labels $\pm1,\ldots,\pm(2k-2+t)$. By Tucker's lemma $2k-2+t\ge n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.discrete.kneser
+requires:
+- atom: geo.discrete.tucker
+  capability: apply
+  reason: Bound the number of labels from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $n-2k+2$ colours are enough.
+  title: The upper bound
+- id: s2
+  output: Let a colouring with the colours $1,\ldots,t$ be given in which disjoint sets have different colours.
+  title: The labels
+- id: s3
+  output: If $x\le y$, then $\lambda(x)+\lambda(y)\ne0$.
+  title: No opposite neighbours
+  after:
+  - s2
+- id: s4
+  output: $t\ge n-2k+2$.
+  title: The lower bound
+  after:
+  - s3

@@ -1,0 +1,88 @@
+id: ring.splitting.quotient.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Evaluation at the variable class
+gist: Projecting a polynomial to the quotient has the same effect as projecting each coefficient and evaluating
+  at the class of the variable.
+body: |-
+  *The idea*
+
+  A root $a$ of $f$ must satisfy $f(a)=0$. Passing to residue classes makes this true for $a=[X]$ by construction. The risk is that imposing it might also identify different constants. Maximality gives a field, in which a nonzero constant retains its inverse.
+
+  *The argument*
+
+  *Step 1.* The quotient is a field and the constants embed in it. By [[ring.ideals.polynomial-pid]], $F[X]$ is a principal ideal domain. Since $f$ is a nonunit, $(f)$ is proper. Every ideal containing it has a generator $g$, and $f=gh$ for some $h$ [[ring.factors.associates]]. By irreducibility [[ring.content.criteria]] either $g$ is a unit, giving the whole ring, or $h$ is a unit, giving $(g)=(f)$. Thus $(f)$ is maximal. Hence [[ring.maximal.field]] makes $E$ a field. The projection [[ring.forced.classeslaw]] restricted to constant polynomials preserves addition, multiplication and $1$. For $c\ne0$, its image times $[c^{-1}]$ is $1\ne0$ by [[ring.witt.field]]. Thus no nonzero difference maps to zero, proving injectivity.
+
+  *Step 2.* Every polynomial satisfies $p^{\iota}([X])=[p]$. Write $p=\sum_{j=0}^n c_jX^j$, allowing all coefficients to vanish. Applying the coefficient map [[ring.content.maps]] and then substituting [[ring.reduction.root]] gives
+  $$\begin{aligned}
+  p^{\iota}([X])&=\sum_{j=0}^n [c_j][X]^j\\
+  &=\sum_{j=0}^n[c_jX^j]=\left[\sum_{j=0}^n c_jX^j\right]=[p].
+  \end{aligned}$$
+  Both equalities involving brackets follow from preservation of products and sums by [[ring.forced.classeslaw]].
+
+  *Step 3.* The class $[X]$ is a root of $f^{\iota}$. Set $p=f$. Since $f=f\cdot1$ belongs to $(f)$ by [[ring.factors.associates]], its class is zero. Consequently $f^{\iota}([X])=[f]=0$. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 24
+  last: 24
+references: []
+requires:
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+  reason: Establish the principal ideal hypothesis needed to deduce maximality from irreducibility.
+- atom: ring.maximal.field
+  capability: apply
+  reason: Pass from maximality to the field structure of the quotient.
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Restrict projection to constants and pass each sum and product through it.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use inverses of nonzero constants and distinguish zero from the identity.
+- atom: ring.content.maps
+  capability: apply
+  reason: Replace each coefficient by its class without changing its exponent.
+- atom: ring.reduction.root
+  capability: apply
+  reason: Evaluate the transformed polynomial at the class of X.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Place the imposed relation itself in its ideal.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Use the unit factor to decide which of two nested principal ideals can be proper.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The coefficient field
+  output: The quotient is a field and the constants embed in it.
+  after: []
+- id: s2
+  title: Evaluate a general polynomial
+  output: Every polynomial satisfies $p^{\iota}([X])=[p]$.
+  after: []
+- id: s3
+  title: Impose the relation
+  output: The class $[X]$ is a root of $f^{\iota}$.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RootCopy.lean
+  declaration: Arche.RootCopy.quotient
+  scope: AdjoinRoot is the polynomial quotient. Uses PrincipalIdealRing.isMaximal_of_irreducible, the
+    quotient Field instance and field-map injectivity. Expands every p with as_sum_support_C_mul_X_pow
+    and eval₂_eq_sum, distributes the projection and uses mk_self.
+proves: ring.splitting.quotient
+hypotheses:
+- hypothesis: The coefficients lie in a field.
+  used_in:
+  - s1
+- hypothesis: The polynomial f is irreducible over that field.
+  used_in:
+  - s1

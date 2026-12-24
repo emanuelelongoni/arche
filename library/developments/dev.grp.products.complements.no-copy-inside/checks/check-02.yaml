@@ -1,0 +1,34 @@
+id: dev.grp.products.complements.no-copy-inside.check-02
+development: dev.grp.products.complements.no-copy-inside
+about:
+  atom: grp.products.complement-lifts-element-orders
+capability: apply
+form: table
+question: |-
+  In each row a group $G$, a normal subgroup $N$ and one coset of $N$ are given. Find the order of the coset as an element of $G/N$, and the least of the orders in $G$ of the elements of the coset. Here $C_n = \lbrace 0, 1, \dots, n - 1 \rbrace$ under addition modulo $n$, and $D_4$ is the group of symmetries of a square, with $r$ a quarter turn and $s$ a reflection.
+table:
+  columns: ['Order of the coset in $G/N$', 'Least order of an element of the coset']
+  rows:
+  - label: '$G = C_4$, $N = \lbrace 0, 2 \rbrace$, the coset $\lbrace 1, 3 \rbrace$'
+    answers: [2, 4]
+  - label: '$G = Q_8$, $N = \lbrace \pm 1 \rbrace$, the coset $\lbrace i, -i \rbrace$'
+    answers: [2, 4]
+  - label: '$G = C_6$, $N = \lbrace 0, 3 \rbrace$, the coset $\lbrace 1, 4 \rbrace$'
+    answers: [3, 3]
+  - label: '$G = D_4$, $N = \lbrace e, r^2 \rbrace$, the coset $\lbrace r, r^3 \rbrace$'
+    answers: [2, 4]
+  - label: '$G = D_4$, $N = \lbrace e, r^2 \rbrace$, the coset $\lbrace s, r^2 s \rbrace$'
+    answers: [2, 2]
+explanation: |-
+  The order of a coset $gN$ is the least $k \ge 1$ with $g^k \in N$.
+
+  In $C_4$: $1 + 1 = 2 \in N$ and $1 \notin N$, so the coset has order $2$; $1$ and $3$ have order $4$. In $Q_8$: $i^2 = -1 \in N$ and $i \notin N$, so the coset has order $2$; $i$ and $-i$ have order $4$. In $C_6$: the multiples of $1$ are $1, 2, 3$, and $3$ is the first in $N$, so the coset has order $3$; $1$ has order $6$ and $4$ has order $3$. In $D_4$: $r^2 \in N$ and $r \notin N$, so $\lbrace r, r^3 \rbrace$ has order $2$, while $r$ and $r^3$ have order $4$; and $s^2 = e$ with $s \notin N$, so $\lbrace s, r^2 s \rbrace$ has order $2$, and $s$ has order $2$.
+
+  In rows 1, 2 and 4 the coset contains no element of its own order, so by the statement $N$ has no complement in $G$. In rows 3 and 5 the coset passes the test, and that alone decides nothing. In row 3 there is a complement, $\lbrace 0, 2, 4 \rbrace$, which contains one element of each of the three cosets of $N$. In row 5 there is none, by row 4: the two rows have the same $G$ and $N$.
+lean:
+  path: lean/Arche/Developments/ProductsComplementsNoCopyInside/Check02.lean
+  declaration: Arche.Developments.ProductsComplementsNoCopyInside.Check02.certificate
+  scope: "All five rows by first positive powers entering the listed subgroup and first returns to the identity for both lifts, including the minimum. Uses the given coset descriptions. Complement examples in the explanation are outside scope."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

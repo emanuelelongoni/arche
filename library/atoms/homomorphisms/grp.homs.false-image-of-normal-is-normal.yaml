@@ -3,12 +3,27 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "the image of a normal subgroup is a normal subgroup of the codomain" (surjectivity dropped from part 3 of [[grp.homs.image-of-normal-subgroup]]).**
+  *The false claim*
 
-  *Why it is tempting.* Preimages of normal subgroups are normal for every homomorphism, and the computation $f(g) f(n) f(g)^{-1} = f(g n g^{-1})$ looks as if it settles images as well.
+  The following assertion is false. Let $f : G \to H$ be a homomorphism and $N \trianglelefteq G$. Then $f(N)$ is a normal subgroup of $H$. This is part 3 of [[grp.homs.image-of-normal-subgroup]] with surjectivity dropped.
+
+  *Why it is tempting*
+
+  Preimages of normal subgroups are normal for every homomorphism, and the computation $f(g) f(n) f(g)^{-1} = f(g n g^{-1})$ looks as if it settles images as well.
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 319
   last: 327
 references:
 - grp.homs.image-of-normal-subgroup
+title: The image of a normal subgroup is normal in the codomain (false)
+gist: Without surjectivity the image of a normal subgroup is normal in the image of the map and need not be normal in the whole target.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.homs.image-of-normal-subgroup
+  capability: state
+  reason: The claim is part 3 of that theorem with the hypothesis that the map is onto removed.

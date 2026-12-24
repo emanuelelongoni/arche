@@ -1,0 +1,20 @@
+id: geo.varieties.lines
+kind: statement
+cluster: geo-varieties
+status: draft
+title: Twenty-seven lines
+gist: The surface of the points whose coordinates have cubes with the sum zero contains exactly twenty-seven lines.
+body: |-
+  (Cayley, Salmon) Let $K$ be algebraically closed with $1+1+1\ne0$. The surface
+  $$x_0^3+x_1^3+x_2^3+x_3^3=0$$
+  in $\mathbb P^3$ contains exactly $27$ lines. They are the lines
+  $$x_i=-\omega x_j,\qquad x_k=-\omega'x_l,$$
+  where $\{i,j\},\{k,l\}$ is one of the three divisions of $\{0,1,2,3\}$ into two pairs, $i<j$, $k<l$, and $\omega^3=\omega'^3=1$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: Know projective space and closed sets.

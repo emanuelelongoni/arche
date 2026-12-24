@@ -1,0 +1,30 @@
+id: dev.grp.actions.orbit-equation.size-and-orbits.check-10
+development: dev.grp.actions.orbit-equation.size-and-orbits
+about:
+  atom: grp.actions.orbit-of-size-prime-to-p
+capability: apply
+form: table
+question: |-
+  Let $G$ be the group of the six powers of $g = (1\,2)(3\,4\,5)$, acting on the points $1, 2, \dots, 7$. Its orbits are $\lbrace 1, 2 \rbrace$, $\lbrace 3, 4, 5 \rbrace$, $\lbrace 6 \rbrace$ and $\lbrace 7 \rbrace$. For each prime $p$, count the orbits whose size $p$ does not divide, and give the least order of a stabiliser $G_x$ among the points $x$ of those orbits.
+table:
+  columns: ["Orbits whose size $p$ does not divide", "Least order of a stabiliser on them"]
+  rows:
+  - label: "$p = 2$"
+    answers: [3, 2]
+  - label: "$p = 3$"
+    answers: [3, 3]
+explanation: |-
+  The orbit sizes are $2, 3, 1, 1$, and the stabilisers of their points have orders $6/2 = 3$, $6/3 = 2$, $6$ and $6$.
+
+  For $p = 2$ the orbits of odd size are $\lbrace 3, 4, 5 \rbrace$, $\lbrace 6 \rbrace$ and $\lbrace 7 \rbrace$: three of them. The stabilisers of their points have orders $2$, $6$ and $6$, and the least is $2$.
+
+  For $p = 3$ the orbits of size not divisible by $3$ are $\lbrace 1, 2 \rbrace$, $\lbrace 6 \rbrace$ and $\lbrace 7 \rbrace$: again three. The stabilisers have orders $3$, $6$ and $6$, and the least is $3$.
+
+  Here $|G| = 2 \cdot 3$, so $n = 1$ for both primes, and neither prime divides $|X| = 7$. Assertion (b) says that $p$ divides the order of the stabiliser at every point of such an orbit, and the table agrees: $2$ divides $2, 6, 6$, and $3$ divides $3, 6, 6$.
+lean:
+  path: lean/Arche/Developments/ActionsOrbitEquationSizeAndOrbits/Check10.lean
+  declaration: Arche.Developments.ActionsOrbitEquationSizeAndOrbits.Check10.certificate
+  scope: "Enumerates the generated subgroup on Fin 7 with labels shifted down by one. Checks the complete orbit family and, for 2 and 3, the filtered counts and attained minima over all qualifying points. No other primes are tabulated."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

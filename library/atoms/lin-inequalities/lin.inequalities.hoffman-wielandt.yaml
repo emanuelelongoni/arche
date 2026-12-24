@@ -1,0 +1,21 @@
+id: lin.inequalities.hoffman-wielandt
+kind: statement
+cluster: lin-inequalities
+status: draft
+title: Near normal matrices have near eigenvalues
+gist: The eigenvalues of two normal matrices can be matched so that their distance is at most the distance of the
+  matrices.
+body: |-
+  (Hoffman, Wielandt) Let $A$ and $B$ be normal complex $n$ by $n$ matrices with the eigenvalues $\alpha_1,\ldots,\alpha_n$ and $\beta_1,\ldots,\beta_n$. There is a permutation $\pi$ of $\{1,\ldots,n\}$ with
+  $$\sum_i|\alpha_i-\beta_{\pi(i)}|^2\le\sum_{i,j}|a_{ij}-b_{ij}|^2.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.birkhoff
+  capability: read
+  reason: Know the corners of the set of doubly stochastic matrices.
+- atom: lin.spectral.normal-criterion
+  capability: read
+  reason: Diagonalise normal matrices with unitary ones.

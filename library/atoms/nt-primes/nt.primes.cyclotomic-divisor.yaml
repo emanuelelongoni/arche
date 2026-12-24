@@ -1,0 +1,29 @@
+id: nt.primes.cyclotomic-divisor
+kind: statement
+cluster: nt-primes
+status: draft
+title: Prime divisors of the values of a cyclotomic polynomial
+gist: Apart from the primes that divide n, a prime divisor of such a value always leaves the remainder one on division
+  by n.
+body: |-
+  Let $n\ge1$ be an integer, and let $\Phi_n$ be the $n$-th cyclotomic polynomial [[ring.witt.cyclotomic]], which has integer coefficients [[ring.witt.integral]]. Let $a$ be an integer, and let $p$ be a prime that divides $\Phi_n(a)$.
+
+  (a) The prime $p$ does not divide $a$.
+
+  (b) If $p$ does not divide $n$, then the class of $a$ in the group of units modulo $p$ has order exactly $n$, and $p\equiv1\pmod n$.
+
+  The condition in (b) is needed. For $n=2$ we have $\Phi_2(X)=X+1$. The prime $2$ divides $\Phi_2(1)=2$, but the class of $1$ modulo $2$ has order $1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: Know the polynomial $\Phi_n$.
+- atom: ring.witt.integral
+  capability: read
+  reason: Know that its values at integers are integers.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Say what the order of a class is.

@@ -1,0 +1,55 @@
+id: ana.series.cauchy-product.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: The error, sorted by its size
+gist: The difference to the product is a weighted sum of errors, where late errors are small and early ones have
+  small weights.
+body: |-
+  *The idea*
+
+  Each $a_k$ in the partial sum up to $n$ is multiplied by a partial sum of $\sum b_i$, namely the one up to $n-k$. If $k$ is much smaller than $n$, this partial sum is almost $B$. If $k$ is large, $|a_k|$ is small in total.
+
+  *The argument*
+
+  Let $B_n=b_0+\cdots+b_n$ and $\beta_n=B_n-B$, so that $\beta_n\to0$.
+
+  *Step 1.* We have $c_0+\cdots+c_n=(a_0+\cdots+a_n)B+(a_0\beta_n+a_1\beta_{n-1}+\cdots+a_n\beta_0)$. The left side is the sum of all $a_kb_i$ with $k+i\le n$, which is $\sum_{k=0}^na_kB_{n-k}$. Put $B_{n-k}=B+\beta_{n-k}$.
+
+  *Step 2.* The second sum tends to $0$, so the partial sums tend to $AB$. Let $\varepsilon>0$. Let $L$ be a bound for all $|\beta_i|$ and $\alpha=\sum|a_k|$. Choose $N$ with $|\beta_i|\le\varepsilon$ for $i\ge N$. For $n\ge N$ the terms with $n-k\ge N$ add up to at most $\varepsilon\alpha$. The others have $k>n-N$, and they add up to at most $L\sum_{k>n-N}|a_k|$, which tends to $0$ as $n$ grows. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.cauchy-product
+requires:
+- atom: ana.series.cauchy-product
+  capability: read
+  reason: Know the coefficients of the product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $c_0+\cdots+c_n=(a_0+\cdots+a_n)B+(a_0\beta_n+a_1\beta_{n-1}+\cdots+a_n\beta_0)$.
+  title: Write the partial sum with errors
+- id: s2
+  output: The second sum tends to $0$, so the partial sums tend to $AB$.
+  title: The errors vanish
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\sum a_n$ converges absolutely.
+  used_in:
+  - s2
+- hypothesis: $\sum b_n$ converges.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Series/Product.lean
+  declaration: Arche.Lessons.Series.Product.product
+  scope: For real or complex series with the first absolutely convergent, triangular summation gives the partial
+    product plus a convolution of errors. Splitting at n−N bounds the error by a small multiple of the absolute
+    sum and a bounded multiple of its tail.

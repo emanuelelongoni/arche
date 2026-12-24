@@ -1,0 +1,40 @@
+id: logic.lambda.simple-types.proof
+kind: proof
+cluster: logic-lambda
+status: draft
+title: Inserting a term of the right type
+gist: The type of a term does not change if a variable is replaced by a term of the same type.
+body: |-
+  *The idea*
+
+  For each form of a term exactly one rule can have been the last one.
+
+  *The argument*
+
+  *Step 1.* If $\Gamma,x:A\vdash M:B$ and $\Gamma\vdash N:A$, then $\Gamma\vdash M[x:=N]:B$. Use induction on $M$. If $M=x$, then $B=A$. For another variable nothing changes. For applications and abstractions use the induction hypothesis and the same rule. In an abstraction the context grows by a new variable, and this does not disturb $\Gamma\vdash N:A$.
+
+  *Step 2.* Reduction preserves types. If the redex is inside a part of $M$, use induction on $M$. Let $M=(\lambda x.P)Q$ and $M'=P[x:=Q]$. The last rule for $M$ was (2), so $\Gamma\vdash\lambda x.P:B\to A$ and $\Gamma\vdash Q:B$. The first of these comes from (3), so $\Gamma,x:B\vdash P:A$. Use the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.lambda.simple-types
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\Gamma,x:A\vdash M:B$ and $\Gamma\vdash N:A$, then $\Gamma\vdash M[x:=N]:B$.
+  title: Substitution
+- id: s2
+  output: Reduction preserves types.
+  title: A step
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Lambda/SimpleTypes.lean
+  declaration: Arche.Lessons.Lambda.SimpleTypes.preservation
+  scope: Weakening and simultaneous substitution give the single substitution lemma, followed by term induction
+    and inversion at the contracted redex.

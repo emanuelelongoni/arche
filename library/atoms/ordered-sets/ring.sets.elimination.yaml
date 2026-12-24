@@ -1,0 +1,19 @@
+id: ring.sets.elimination
+kind: statement
+cluster: ordered-sets
+status: draft
+title: Reaching reduced row echelon form
+gist: Invertible row changes bring any finite rectangular matrix over a field to reduced row echelon form.
+body: Let $A$ be an $m$ by $n$ matrix over a field $K$, with $m,n\ge0$. There is a matrix $B$ in reduced row echelon
+  form [[lin.pivot.reduced]] with $A\sim B$ under [[ring.sets.row-equivalence]].
+requires:
+- atom: lin.pivot.reduced
+  capability: read
+  reason: Specify what the final pivot columns and zero rows must look like.
+- atom: ring.sets.row-equivalence
+  capability: read
+  reason: Restrict the allowed transformations to invertible left multipliers.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []

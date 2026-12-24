@@ -1,0 +1,17 @@
+id: prob.brownian.arcsine
+kind: statement
+cluster: prob-brownian
+status: draft
+title: The last zero before time one
+gist: The last visit to zero is most likely near the beginning or near the end.
+body: |-
+  (Lévy) Let $B$ be a real Brownian motion and $L$ the largest $t\le1$ with $B_t=0$. For $0\le t\le1$
+  $$P(L\le t)=\frac2\pi\arcsin\sqrt t.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.reflection
+  capability: read
+  reason: Know the distribution of the maximum.

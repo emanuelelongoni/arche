@@ -1,0 +1,56 @@
+id: ana.ode.sturm.proof
+kind: proof
+cluster: ana-ode
+status: draft
+title: A determinant of two solutions
+gist: The expression yz'−y'z controls the signs of one solution at the zeros of the other one.
+body: |-
+  *The idea*
+
+  At a zero of $y$ the determinant $w=yz'-y'z$ is $-y'z$. Between two neighbouring zeros $y$ has one sign, so $y'$ has different signs at the two ends.
+
+  *The argument*
+
+  A solution that is $0$ together with its derivative at one point is $0$ everywhere. So $y'\ne0$ at each zero of $y$, and the zeros of $y$ do not accumulate in $J$.
+
+  *Step 1.* In (a) $w=yz'-y'z$ has no zero. We have $w'=yz''-y''z=-pw$. So $w(t)=w(t_0)e^{-\int p}$. If $w(t_0)=0$, the vectors $(y,y')$ and $(z,z')$ at $t_0$ are dependent. So a combination of $y$ and $z$ has the initial values $0$ and is $0$.
+
+  *Step 2.* Part (a) holds. Let $a<b$ be neighbouring zeros of $y$. Then $y'(a)$ and $y'(b)$ have different signs, and $w(a)=-y'(a)z(a)$ and $w(b)=-y'(b)z(b)$ have the same sign. So $z(a)$ and $z(b)$ have different signs, and there is a zero of $z$ between them. If there were two, there would be a zero of $y$ between two neighbouring ones, if one exchanges the roles.
+
+  *Step 3.* Part (b) holds. Let $z$ have no zero in the open interval. We may assume that $y,z>0$ there. Then $y'(a)>0>y'(b)$ and $z(a),z(b)\ge0$. Let $w=yz'-y'z$. We have $w'=yz''-y''z=(q-Q)yz\le0$, and $w(a)=-y'(a)z(a)\le0\le-y'(b)z(b)=w(b)$. So $w$ is constant and equal to $0$. So $Q=q$ on $(a,b)$ and by continuity on $[a,b]$, and $\bigl(\frac zy\bigr)'=\frac w{y^2}=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.ode.sturm
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) $w=yz'-y'z$ has no zero.
+  title: The determinant is never zero
+- id: s2
+  output: Part (a) holds.
+  title: Separation
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Comparison
+hypotheses:
+- hypothesis: The solutions are linearly independent.
+  used_in:
+  - s1
+- hypothesis: We have $Q\ge q$.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/LinearOde/Sturm.lean
+  declaration: Arche.Lessons.LinearOde.Sturm.sturm
+  scope: Proves separation and comparison on arbitrary real intervals by initial-value uniqueness, the integrating
+    factor for the Wronskian and endpoint signs, then exchanges the solutions or differentiates their quotient.
+    The sign argument orients the product of the solutions and uses contradiction, and compactness selects adjacent
+    zeros.

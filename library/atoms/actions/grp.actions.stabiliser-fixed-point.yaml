@@ -2,9 +2,24 @@ id: grp.actions.stabiliser-fixed-point
 kind: definition
 cluster: actions
 status: draft
-body: A fixed point is a point x whose stabiliser is all of G.
+body: |-
+  Let a group $G$ act on a set $X$. A *fixed point* of the action is a point $x \in X$ whose stabiliser $G_x$ is all of $G$. This is the definition given in [[grp.actions.fixed-points]], read from the side of the point: there a fixed point is a point $x$ with $g \cdot x = x$ for every $g \in G$, the set of fixed points is written $X^G$, and the set $\mathrm{Fix}(g)$ of points fixed by a single element $g$ is defined beside it.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 101
   last: 107
-references: []
+references:
+- grp.actions.fixed-points
+title: A fixed point, by its stabiliser
+gist: A point is fixed by the action exactly when its stabiliser is the whole group; the definition and its notation are kept in [[grp.actions.fixed-points]].
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The fixed point is singled out by the condition that its stabiliser is the whole group.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The definition, the notation $X^G$ and the set of points fixed by one element are there.
+relations:
+- relation: same-idea-as
+  target: grp.actions.fixed-points
+  reason: Both define a fixed point of an action; that atom defines it by the equation $g \cdot x = x$ for every $g$ and this one by $G_x = G$, which is the same condition.

@@ -1,0 +1,147 @@
+id: grp.actions.faithful-transitive-iff-trivial-core.proof-points-to-stabilisers-subgroups-to-cosets
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  *The idea*
+
+  Two constructions go in opposite directions. From a subgroup $H$ comes the action on $G/H$, with $[G:H]$ points and kernel $\operatorname{core}_G(H)$. From an action and a point $x$ comes the subgroup $G_x$, whose index is the size of the orbit of $x$ and whose core is the set of elements fixing that orbit pointwise. An action with several orbits is treated one orbit at a time: an element fixes every point exactly when it does so on each orbit.
+
+  *The argument*
+
+  *Step 1.* Part (a) of the transitive case. Let $H \le G$ have index $n$ and trivial core. The set $G/H$ has $[G:H] = n$ points ([[grp.cosets.coset-space]]), the action of $G$ on it by left multiplication is transitive ([[grp.actions.coset-action]]), and its kernel is $\operatorname{core}_G(H) = \lbrace e \rbrace$ ([[grp.actions.kernel-of-left-coset-action]]), so it is faithful.
+
+  *Step 2.* Part (b) of the transitive case. Let $G$ act faithfully and transitively on $X$ with $|X| = n$, and let $x \in X$. The map $gG_x \mapsto g \cdot x$ is an isomorphism of actions from $G/G_x$ onto the orbit of $x$ ([[grp.actions.transitive-is-coset-action]]), and the orbit of $x$ is $X$. Being a bijection, it gives $[G:G_x] = |X| = n$. The kernel of the action is $\operatorname{core}_G(G_x)$ ([[grp.actions.kernel-of-transitive-action]]), and it is $\lbrace e \rbrace$ because the action is faithful.
+
+  *Step 3.* The equivalence for transitive actions. If a subgroup of index $n$ with trivial core exists, Step 1 gives a faithful transitive action on $n$ points. If such an action exists, the set acted on has a point because $n \ge 1$, and Step 2 gives the subgroup.
+
+  *Step 4.* Cayley's theorem as a case. Let $G$ be finite of order $n$. The left cosets of $\lbrace e \rbrace$ are the one-element sets $\lbrace a \rbrace$, $a \in G$, so there are $n$ of them; and the core of $\lbrace e \rbrace$ is contained in $\lbrace e \rbrace$. By Step 1 the action $g \cdot \lbrace a \rbrace = \lbrace ga \rbrace$ is faithful and transitive. Under the bijection $\lbrace a \rbrace \mapsto a$ it is the action of $G$ on itself by $g \cdot a = ga$, whose permutation representation is the left regular representation $\lambda$; faithful means that $\lambda$ is injective, which is the first assertion of [[grp.permutations.cayley]].
+
+  *Step 5.* From subgroups to a faithful action. Let $H_1, \dots, H_r$ be subgroups of $G$ whose indices add up to $n$ and whose cores meet in $\lbrace e \rbrace$. Let $X$ be the set of pairs $(i, C)$ with $1 \le i \le r$ and $C \in G/H_i$, and put $g \cdot (i, C) = (i, gC)$. This is an action, because for each $i$ the rule $C \mapsto gC$ is an action on $G/H_i$. The set $X$ has $[G:H_1] + \dots + [G:H_r] = n$ points. An element $g$ fixes every point of $X$ exactly when, for each $i$, it fixes every coset of $H_i$, that is, when $g \in \operatorname{core}_G(H_i)$ for each $i$ ([[grp.actions.kernel-of-left-coset-action]]). So the kernel is $\operatorname{core}_G(H_1) \cap \dots \cap \operatorname{core}_G(H_r) = \lbrace e \rbrace$, and the action is faithful.
+
+  *Step 6.* From a faithful action to subgroups. Let $G$ act faithfully on $X$ with $|X| = n$. The orbits partition $X$ ([[grp.actions.orbits-partition]]); as $X$ is finite and not empty there are finitely many, $O_1, \dots, O_r$ with $r \ge 1$. Choose $x_i \in O_i$ and put $H_i = G_{x_i}$. Then $|O_i| = [G:H_i]$ ([[grp.actions.orbit-stabiliser-index]]), so the indices add up to $|X| = n$. The stabiliser of the point $g \cdot x_i$ is $g H_i g^{-1}$ ([[grp.actions.stabilisers-conjugate]]), and every point of $O_i$ has this form, so the intersection of the stabilisers of the points of $O_i$ is $\bigcap_{g \in G} g H_i g^{-1} = \operatorname{core}_G(H_i)$. The kernel of the action is the intersection of the stabilisers of all the points ([[grp.actions.kernel-is-intersection-of-stabilisers]]); taking the points orbit by orbit, it is $\operatorname{core}_G(H_1) \cap \dots \cap \operatorname{core}_G(H_r)$. It is $\lbrace e \rbrace$ because the action is faithful.
+
+  *Step 7.* The example of $C_6$. In $C_6 = \langle c \rangle$ the subgroup $H_1 = \langle c^2 \rangle = \lbrace e, c^2, c^4 \rbrace$ has index $2$ and $H_2 = \langle c^3 \rangle = \lbrace e, c^3 \rbrace$ has index $3$. The group is abelian, so every subgroup is normal and is its own core; and $H_1 \cap H_2 = \lbrace e \rbrace$. By Step 5, $C_6$ acts faithfully on $2 + 3 = 5$ points. A subgroup of $C_6$ with trivial core is trivial, again because it is its own core, and has index $6$; so by Step 2 every faithful transitive action of $C_6$ has $6$ points. $\blacksquare$
+source:
+  path: library/evidence/coset-actions-kernel.md
+  original: true
+proves: grp.actions.faithful-transitive-iff-trivial-core
+references:
+- grp.actions.coset-action
+- grp.actions.kernel-is-intersection-of-stabilisers
+- grp.actions.kernel-of-left-coset-action
+- grp.actions.kernel-of-transitive-action
+- grp.actions.orbit-stabiliser-index
+- grp.actions.orbits-partition
+- grp.actions.stabilisers-conjugate
+- grp.actions.transitive-is-coset-action
+- grp.cosets.coset-space
+- grp.permutations.cayley
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The action on the cosets of a subgroup exists and is transitive.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: apply
+  reason: The kernel of the action on the cosets of each subgroup is its core.
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: A transitive action is isomorphic to the coset space of a point stabiliser, which gives the
+    index of the stabiliser.
+- atom: grp.actions.kernel-of-transitive-action
+  capability: apply
+  reason: In a transitive action the kernel is the core of a point stabiliser.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: A finite set acted on is cut into finitely many orbits, whose sizes add up to its size.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The size of each orbit is the index of the stabiliser of the point chosen in it.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The stabilisers of the points of one orbit are the conjugates of the stabiliser of the chosen
+    point.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: The kernel of an action with several orbits is computed as an intersection of stabilisers, grouped
+    by orbit.
+- atom: grp.cosets.core
+  capability: read
+  reason: The intersection of the conjugates of a stabiliser is its core.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The index of a subgroup is the number of points of its coset space.
+- atom: grp.permutations.cayley
+  capability: read
+  reason: The faithful action given by the trivial subgroup is compared with the first assertion of Cayley's
+    theorem.
+title: Points to stabilisers, subgroups to cosets
+gist: A subgroup gives its coset space, whose kernel is its core; an orbit gives a point stabiliser, whose
+  index is the size of the orbit; the kernel of the whole action is the intersection of the cores.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The transitive case is settled first and then used, one orbit at a time, for the general one.
+steps:
+- id: s1
+  title: A subgroup gives an action
+  output: If H has index n and trivial core, G acts faithfully and transitively on the n cosets of H.
+- id: s2
+  title: An action gives a subgroup
+  output: If G acts faithfully and transitively on n points, a point stabiliser has index n and trivial
+    core, and the action is isomorphic to its coset space.
+- id: s3
+  title: The transitive equivalence
+  output: G has a faithful transitive action on n points exactly when it has a subgroup of index n with
+    trivial core.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The trivial subgroup
+  output: For G of order n the trivial subgroup gives the action of G on itself by left multiplication,
+    and its faithfulness is the injectivity of λ.
+  after:
+  - s1
+- id: s5
+  title: Several subgroups give an action
+  output: If the indices of H_1, …, H_r add up to n and their cores meet trivially, G acts faithfully
+    on n points.
+- id: s6
+  title: An action gives several subgroups
+  output: If G acts faithfully on n points, the stabilisers of one point from each orbit have indices
+    adding to n and cores meeting trivially.
+- id: s7
+  title: The cyclic group of order 6
+  output: C_6 acts faithfully on 5 points, and every faithful transitive action of C_6 has 6 points.
+  after:
+  - s2
+  - s5
+hypotheses:
+- hypothesis: n is a whole number with n ≥ 1
+  used_in:
+  - s3
+  - s6
+  note: s3 and s6 need a point to exist; s6 also needs the set finite, to have finitely many orbits. s1,
+    s2 and s5 make sense for any n that is given as an index.
+- hypothesis: G is finite of order n (for the second part only)
+  used_in:
+  - s4
+  note: Only s4 assumes G finite. Elsewhere G may be infinite, although a faithful action on a finite
+    set forces it to be finite.
+techniques:
+- atom: tech.act-on-cosets
+  citation: Each subgroup is turned into the action on its cosets, whose kernel is its core.
+  span:
+  - s1
+- atom: tech.act-on-cosets
+  citation: The same construction, once for each of the subgroups, on the disjoint union of their coset
+    spaces.
+  span:
+  - s5
+lean:
+  path: lean/Arche/Lessons/Actions/FaithfulDegrees.lean
+  declaration: Arche.Lessons.Actions.FaithfulDegrees.certificate
+  scope: "Steps s1–s7. Positive finite degrees, arbitrary groups, the equivariant stabiliser bijection, Cayley's theorem from the cosets of the trivial subgroup, on which the action is left multiplication, and finite nonempty indexed families with finite coset spaces, allowing repetitions. The C₆ example uses explicit sets of powers of the generator in multiplicative ZMod 6. Existence uses point types in the group universe."

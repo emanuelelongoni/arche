@@ -3,13 +3,31 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (the action on left cosets).** Let $H \le G$ and let $G/H$ be the set of left cosets of $H$.
+  *The setting*
 
-  1. *Each element permutes the cosets.* For $a \in G$, the rule $\mu_a(xH) = axH$ is a well-defined map from $G/H$ to itself: if $xH = yH$ then $axH = ayH$. It is a permutation of $G/H$, with inverse $\mu_{a^{-1}}$.
-  2. *It is an action.* The map $\mu \colon G \to \mathrm{Sym}(G/H)$, $a \mapsto \mu_a$, is a homomorphism: $\mu_{ab} = \mu_a \circ \mu_b$. Equivalently, $a \cdot xH = axH$ is an action of $G$ on $G/H$, whose permutation representation is $\mu$ ([[grp.actions.permutation-representation]]).
-  3. *It is transitive.* Every coset is $aH = a \cdot H$, so the orbit of the coset $H$ is all of $G/H$.
-  4. *Stabilisers.* The stabiliser of the coset $aH$ is $aHa^{-1}$. In particular the stabiliser of the coset $H$ is $H$.
-  5. *Kernel.* The kernel of the action, $\ker \mu$, is $\operatorname{core}_G(H) = \bigcap_{a \in G} aHa^{-1}$, the largest normal subgroup of $G$ contained in $H$. So the action is faithful exactly when $H$ contains no normal subgroup of $G$ other than $\lbrace e \rbrace$; and when $H$ is normal the kernel is $H$ itself.
+  Let $H \le G$ and let $G/H$ be the set of left cosets of $H$.
+
+  *1. Each element permutes the cosets*
+
+  For $a \in G$, the rule $\mu_a(xH) = axH$ is a well-defined map from $G/H$ to itself: if $xH = yH$ then $axH = ayH$. It is a permutation of $G/H$, with inverse $\mu_{a^{-1}}$.
+
+  *2. It is an action*
+
+  The map $\mu \colon G \to \mathrm{Sym}(G/H)$, $a \mapsto \mu_a$, is a homomorphism: $\mu_{ab} = \mu_a \circ \mu_b$. Equivalently, $a \cdot xH = axH$ is an action of $G$ on $G/H$, whose permutation representation is $\mu$ ([[grp.actions.permutation-representation]]).
+
+  *3. It is transitive*
+
+  Every coset is $aH = a \cdot H$, so the orbit of the coset $H$ is all of $G/H$.
+
+  *4. Stabilisers*
+
+  The stabiliser of the coset $aH$ is $aHa^{-1}$. In particular the stabiliser of the coset $H$ is $H$.
+
+  *5. Kernel*
+
+  The kernel of the action, $\ker \mu$, is $\operatorname{core}_G(H) = \bigcap_{a \in G} aHa^{-1}$, the largest normal subgroup of $G$ contained in $H$. So the action is faithful exactly when $H$ contains no normal subgroup of $G$ other than $\lbrace e \rbrace$; and when $H$ is normal the kernel is $H$ itself.
+
+  *Finite index*
 
   If $[G:H] = n$ is finite, $G/H$ has $n$ points and $\mu$ is a homomorphism from $G$ to a group isomorphic to $S_n$; what follows from that is the subject of [[grp.actions.n-factorial]].
 source:
@@ -31,3 +49,24 @@ requires:
 - atom: grp.cosets.coset
   capability: read
   reason: Its points are the left cosets of a fixed subgroup.
+title: The action on left cosets
+gist: Left multiplication makes the cosets of a subgroup a transitive G-set, with conjugates of the subgroup
+  as stabilisers and its core as kernel.
+parts:
+- id: setting
+  title: The setting
+  reason: It fixes the subgroup H and the set G/H that the five numbered parts speak of.
+- id: permutes
+  title: 1. Each element permutes the cosets
+- id: action
+  title: 2. It is an action
+- id: transitive
+  title: 3. It is transitive
+- id: stabilisers
+  title: 4. Stabilisers
+- id: kernel
+  title: 5. Kernel
+- id: finite-index
+  title: Finite index
+  reason: It points to what the homomorphism into a symmetric group gives when there are finitely many
+    cosets.

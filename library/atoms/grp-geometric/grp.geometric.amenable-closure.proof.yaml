@@ -1,0 +1,60 @@
+id: grp.geometric.amenable-closure.proof
+kind: proof
+cluster: grp-geometric
+status: draft
+title: Find a good piece by averaging
+gist: Cut a good set into pieces, and at least one piece is good. Combine good sets for the two parts of an extension.
+body: |-
+  *The idea*
+
+  If a sum of small errors is small compared with the sum of the sizes, then some piece has a small error compared with its own size.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For a finite group take $F=G$. For $\mathbb Z$ and a set $K$ of numbers with an absolute value of at most $m$ take $F=\{1,\ldots,n\}$ with $n\ge\frac m\varepsilon$. Then $k+F$ has at most $m$ elements outside $F$.
+
+  *Step 2.* A subgroup $H$ of an amenable group $G$ is amenable. Let $K\subseteq H$ be finite and not empty, and let $F$ be a Følner set in $G$ for $K$ and $\frac\varepsilon{|K|}$. Divide $F$ into the nonempty sets $F_i=F\cap Hg_i$ for different cosets $Hg_i$. For $k\in K$ the set $kF_i$ is the part of $kF$ in $Hg_i$. So
+  $$\sum_i\sum_{k\in K}|kF_i\setminus F_i|=\sum_{k\in K}|kF\setminus F|\le\varepsilon|F|=\sum_i\varepsilon|F_i|.$$
+  So there is $i$ with $\sum_k|kF_i\setminus F_i|\le\varepsilon|F_i|$. The set $F_ig_i^{-1}\subseteq H$ is a Følner set.
+
+  *Step 3.* A quotient $Q$ of an amenable group $G$ is amenable. Let $\pi:G\to Q$ be the map, let $K\subseteq Q$ be finite and not empty, and choose for each $k\in K$ an element $k'$ with $\pi(k')=k$. Let $F$ be a Følner set for these elements and $\frac\varepsilon{|K|}$. For $q\in Q$ let $w(q)$ be the number of elements of $F$ over $q$, and let $F_j$ be the set of all $q$ with $w(q)\ge j$, for $j\ge1$. The number of elements of $k'F$ over $q$ is $w(k^{-1}q)$, so $|k'F\setminus F|\ge\sum_q\max(w(k^{-1}q)-w(q),0)$. The set of $j$ with $q\in kF_j$ and $q\notin F_j$ consists of all $j$ with $w(q)<j\le w(k^{-1}q)$. So the sum is $\sum_j|kF_j\setminus F_j|$. Also $|F|=\sum_j|F_j|$. As in the second step one of the nonempty sets $F_j$ is a Følner set for $K$ and $\varepsilon$.
+
+  *Step 4.* Part (c) holds. Let $K\subseteq G$ be finite. Choose a Følner set in $G/N$ for the image of $K$ and $\frac\varepsilon2$, and let $A\subseteq G$ contain one element over each of its elements. If $k\in K$ and $a\in A$ are such that $kaN=a'N$ with $a'\in A$, let $ka=a'n$ with $n\in N$. There are finitely many such elements $n$. Let $B\subseteq N$ be a Følner set for them and $\frac\varepsilon2$, and let $F=AB$, so $|F|=|A||B|$. The set $kF$ is the union of the sets $kaB$. For at most $\frac\varepsilon2|A|$ elements $a$ there is no $a'$. For the others $kaB=a'nB$ has at most $|nB\setminus B|\le\frac\varepsilon2|B|$ elements outside $F$. Together $|kF\setminus F|\le\varepsilon|A||B|$.
+
+  *Step 5.* Part (d) holds. Let $F$ be the set of all elements with a length of at most $n$, with $n$ chosen for $\varepsilon$. For $s\in S$ or $s^{-1}\in S$ the set $sF\setminus F$ consists of elements of length $n+1$, so it has at most $\varepsilon|F|$ elements. For a product $k=s_1\cdots s_m$ we have $kF\setminus F\subseteq\bigcup_is_1\cdots s_{i-1}(s_iF\setminus F)$, so $|kF\setminus F|\le m\varepsilon|F|$. As $m$ is bounded for $k\in K$, a smaller $\varepsilon$ at the beginning is enough. If there were no such $n$ for some $\varepsilon$, then $b_S(n)\ge(1+\varepsilon)^n$ for all $n$, which is larger than $Cn^d$ for large $n$. Use the bounds in [[grp.geometric.growth]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.geometric.amenable-closure
+requires:
+- atom: grp.geometric.growth
+  capability: apply
+  reason: Apply the last part to lattices and to the Heisenberg group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Finite groups and the integers
+- id: s2
+  output: A subgroup $H$ of an amenable group $G$ is amenable.
+  title: Subgroups
+- id: s3
+  output: A quotient $Q$ of an amenable group $G$ is amenable.
+  title: Quotients
+- id: s4
+  output: Part (c) holds.
+  title: Extensions
+- id: s5
+  output: Part (d) holds.
+  title: Slow growth
+lean:
+  path: lean/Arche/Lessons/Geometric/Amenable.lean
+  declaration: Arche.Lessons.Geometric.Amenable.closure
+  scope: Proves all four Følner claims by intervals, averaging over right cosets and fibre levels, lifting through
+    extensions and bounding the boundary of word balls. Includes real polynomial bounds, all integer lattices and
+    the Heisenberg group in matrix coordinates.

@@ -1,0 +1,18 @@
+id: ring.artinian.false-nil
+kind: refuted-claim
+cluster: artinian-rings
+status: draft
+title: Does nil imply nilpotent?
+gist: A nil ideal need not have a vanishing ideal power.
+body: False claim. Every nil ideal [[ring.artinian.nil]] of a commutative ring with identity is nilpotent [[ring.crt.nilpotent]].
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.artinian.nil
+  capability: read
+  reason: Allow the exponent to depend on the element in the hypothesis.
+- atom: ring.crt.nilpotent
+  capability: read
+  reason: Ask for one exponent that works on the whole ideal.

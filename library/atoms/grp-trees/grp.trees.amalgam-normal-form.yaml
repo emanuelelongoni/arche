@@ -1,0 +1,27 @@
+id: grp.trees.amalgam-normal-form
+kind: statement
+cluster: grp-trees
+status: draft
+title: Normal forms in an amalgam
+gist: If the common subgroup sits inside both groups, each element has one standard expression, and both groups
+  survive.
+body: |-
+  Let $A$ be a common subgroup of $G$ and $H$, and let $P=G*_AH$. Choose a set $S\subseteq G$ that contains $e$ and one element of each other coset $Ag$, and in the same way $T\subseteq H$.
+
+  (a) Every element of $P$ can be written in exactly one way as $a\,s_1\cdots s_n$ with $a\in A$, $n\ge0$ and elements $s_i\ne e$ that belong alternately to $S$ and to $T$.
+
+  (b) The homomorphisms from $G$ and $H$ to $P$ are injective, and $G\cap H=A$ in $P$.
+
+  (c) The product of a reduced sequence of length $n$ has a normal form with $n$ letters $s_i$. In particular it is not in $A$, and for $n\ge2$ it is neither in $G$ nor in $H$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.trees.amalgam
+  capability: read
+  reason: Know the amalgam of two groups.
+relations:
+- relation: generalises
+  target: grp.free.free-product-normal-form
+  reason: There the common subgroup is trivial.

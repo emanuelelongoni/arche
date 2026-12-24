@@ -3,11 +3,43 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "if $G$ acts transitively on $X$, the orbits of any subgroup all have the same size" (normality dropped).**
+  *The false claim*
 
-  *Why it is tempting.* The theorem on normal subgroups proves it with no visible use of normality in statement 2 beyond "$g$ carries an orbit to an orbit".
+  If $G$ acts transitively on $X$, all orbits of any subgroup $H$ have equal size.
+
+  *Why it is tempting*
+
+  Transitivity gives an element $g$ taking any chosen point to another. If it also carried the whole orbit of the subgroup onto the orbit of the new point, it would give the desired bijection.
+
+  *Why normality matters*
+
+  Part 2 of [[grp.actions.normal-subgroup-orbits-equal-size]] gives this conclusion for a normal subgroup. Part 1 uses normality to show that translation takes an entire subgroup orbit to another orbit of the same subgroup.
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 401
   last: 409
-references: []
+references:
+- grp.actions.normal-subgroup-orbits-equal-size
+title: Subgroup orbits can have unequal sizes
+gist: Transitivity of the whole group does not suffice to make subgroup orbits equally large.
+parts:
+- id: claim
+  title: The false claim
+  reason: Isolate the missing hypothesis.
+- id: temptation
+  title: Why it is tempting
+  reason: The normal case suggests transporting orbits before checking which subgroup acts.
+- id: failure
+  title: Why normality matters
+  reason: The transport step explains the role of the hypothesis.
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The claim compares the orbits of a subgroup, which are pieces of the single orbit of the whole group.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Transitivity of the whole group is the hypothesis the claim hopes will be enough.
+relations:
+- relation: contrasts-with
+  target: grp.actions.normal-subgroup-orbits-equal-size
+  reason: That theorem proves the conclusion when the subgroup is normal, and its first part is the step that fails without normality.

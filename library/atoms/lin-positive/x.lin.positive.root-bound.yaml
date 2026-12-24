@@ -1,0 +1,23 @@
+id: x.lin.positive.root-bound
+kind: problem
+cluster: lin-positive
+status: draft
+title: Where the roots of a polynomial can lie
+gist: The coefficients of a polynomial confine its roots to a disc.
+body: |-
+  Let $f(t)=t^n+a_{n-1}t^{n-1}+\cdots+a_1t+a_0$ be a complex polynomial with $n\ge1$. Show that every complex root $z$ of $f$ satisfies
+  $$|z|\le\max\bigl(1,\ |a_0|+|a_1|+\cdots+|a_{n-1}|\bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.gershgorin
+  capability: read
+  reason: Know where eigenvalues can lie.
+exercises:
+- atom: lin.positive.gershgorin
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

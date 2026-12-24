@@ -1,0 +1,49 @@
+id: x.comb.order.monotone.solution
+kind: solution
+cluster: comb-order
+status: draft
+title: Position and value together
+gist: Order the terms by position and value at once, and chains are increasing subsequences.
+body: |-
+  *The answer*
+
+  Consider the terms as an ordered set in which chains are increasing and antichains are decreasing subsequences.
+
+  *The argument*
+
+  *Step 1.* Let $x_1,\ldots,x_m$ be the sequence and let $i\prec j$ if $i<j$ and $x_i<x_j$. This is a partial order on $\{1,\ldots,m\}$. A chain is an increasing subsequence. In an antichain $x_i>x_j$ holds for all $i<j$, so it is a decreasing subsequence.
+
+  *Step 2.* If there is no decreasing subsequence of length $b+1$, there is an increasing one of length $a+1$. All antichains have at most $b$ elements. By [[comb.order.dilworth]] the $ab+1$ terms are covered by at most $b$ chains. One of them has more than $a$ elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.order.monotone
+requires:
+- atom: comb.order.dilworth
+  capability: apply
+  reason: Cover the ordered set by few chains.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $x_1,\ldots,x_m$ be the sequence and let $i\prec j$ if $i<j$ and $x_i<x_j$.
+  title: The ordered set
+- id: s2
+  output: If there is no decreasing subsequence of length $b+1$, there is an increasing one of length $a+1$.
+  title: Count
+  after:
+  - s1
+hypotheses:
+- hypothesis: The numbers are different.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Matchings/Dilworth.lean
+  declaration: Arche.Lessons.Matchings.Dilworth.monotone
+  scope: The product order on index-value pairs identifies chains and antichains with increasing and decreasing
+    subsequences. Dilworth and counting the cover give the exact lengths as ordered index subsets, including zero
+    parameters.

@@ -1,0 +1,23 @@
+id: geo.riemann-surfaces.eg-sphere-torus
+kind: example
+cluster: geo-riemann-surfaces
+status: draft
+title: The sphere and the tori
+gist: The plane with one more point and the plane modulo a lattice are the first compact Riemann surfaces.
+body: |-
+  *The sphere.* Let $\widehat{\mathbb C}=\mathbb C\cup\{\infty\}$, where the sets $\{|z|>r\}\cup\{\infty\}$ are the neighbourhoods of $\infty$. On $\mathbb C$ take the chart $z$, and on $\widehat{\mathbb C}\setminus\{0\}$ the chart $w=\frac1z$ with $w(\infty)=0$. The change of coordinates is $z\mapsto\frac1z$ on $\mathbb C\setminus\{0\}$. The space is compact.
+
+  A meromorphic function on a Riemann surface $X$ is the same as a holomorphic map $X\to\widehat{\mathbb C}$ that is not constantly $\infty$: the poles are the points with the value $\infty$, since $\frac1f$ is holomorphic near a pole.
+
+  *A torus.* Let $\Lambda$ be a lattice and $\pi:\mathbb C\to\mathbb C/\Lambda$. If a disc $D$ contains no two equivalent points, $\pi$ is a homeomorphism from $D$ to an open set, and its inverse is a chart. Two such charts differ by a translation by an element of $\Lambda$ on each piece. The image of a closed parallelogram is everything, so the space is compact. The meromorphic functions on $\mathbb C/\Lambda$ are the elliptic functions for $\Lambda$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.surface
+  capability: read
+  reason: Check the definition in two cases.
+- atom: ana.elliptic.function
+  capability: read
+  reason: Know lattices and elliptic functions.

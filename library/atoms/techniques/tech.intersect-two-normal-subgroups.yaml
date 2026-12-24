@@ -2,15 +2,37 @@ id: tech.intersect-two-normal-subgroups
 kind: technique
 cluster: techniques
 status: draft
-body: Given a subgroup H and a normal subgroup N, look at H ∩ N (normal in H) and count with |HN| = |H||N|/|H
-  ∩ N|.
+body: |-
+  *When to use it*
+
+  A subgroup $H$ of a finite group $G$ known only by its order, or by a few of its elements, and a normal subgroup $N$ of $G$ whose subgroups are known.
+
+  *The method*
+
+  Given a subgroup $H$ and a normal subgroup $N$, look at $H \cap N$ (normal in $H$) and count with $|HN| = |H||N|/|H \cap N|$.
+
+  (a) Form $HN$. It is a subgroup of $G$ that contains $N$ ([[tech.multiply-by-a-normal-subgroup]]), so $|HN|$ is a multiple of $|N|$ that divides $|G|$. Often this leaves one possibility. If $N$ has prime index in $G$ and $H$ is not contained in $N$, then $HN$ contains $N$ strictly and so $HN = G$.
+
+  (b) Solve for the intersection: $|H \cap N| = |H|\,|N| / |HN|$ ([[grp.cosets.finite-subgroup-product-cardinality]]).
+
+  (c) Identify it. $H \cap N$ is a subgroup of $N$ of the order just found, and it is normal in $H$ (part 3 of [[grp.cosets.subgroup-times-normal]]). If $N$ has only one subgroup of that order, $H \cap N$ is that subgroup, and so $H$ contains it.
+
+  *What to check*
+
+  (a) That $N$ is normal in $G$, or is normalised by $H$. Otherwise $HN$ need not be a subgroup and its order need not divide $|G|$.
+
+  (b) That $H \cap N$ has been claimed normal in $H$ only. It need not be normal in $G$ ([[grp.cosets.false-intersection-with-normal-is-normal]]).
+
+  *In use*
+
+  The first paragraph of [[x.grp.permutations.s4-and-a4.13.solution]] takes a subgroup $P$ of order $8$ of $S_4$ and $N = A_4$. Since $8$ does not divide $12$, $P$ is not inside $A_4$, so $PA_4 = S_4$ and $|P \cap A_4| = 8 \cdot 12 / 24 = 4$; the only subgroup of order $4$ of $A_4$ is $V$, so $V \le P$. Part (a) of [[x.grp.permutations.s4-and-a4.10.solution]] does the same for a subgroup $K$ of order $6$ and finds $|K \cap A_4| = 3$, and its part (d) runs the count in the other direction, from the intersection to the order of the subgroup.
 source:
   path: lessons/groups/permutations/proposals.yaml
 details:
   id: tech.intersect-two-normal-subgroups
   name: Intersect with a normal subgroup and count
-  move: Given a subgroup H and a normal subgroup N, look at H ∩ N (normal in H) and count with |HN| =
-    |H||N|/|H ∩ N|.
+  move: Given a subgroup H and a normal subgroup N, look at H ∩ N (normal in H) and count with |HN| = |H||N|/|H
+    ∩ N|.
   instances:
   - x.grp.permutations.s4-and-a4.10
   - x.grp.permutations.s4-and-a4.13
@@ -19,7 +41,16 @@ requires:
 - atom: grp.cosets.finite-subgroup-product-cardinality
   capability: read
   reason: Relates the size of the product to the subgroup orders and their intersection.
-references: []
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: It gives that the product is a subgroup and that the intersection is normal in $H$.
+references:
+- grp.cosets.false-intersection-with-normal-is-normal
+- grp.cosets.finite-subgroup-product-cardinality
+- grp.cosets.subgroup-times-normal
+- tech.multiply-by-a-normal-subgroup
+- x.grp.permutations.s4-and-a4.10.solution
+- x.grp.permutations.s4-and-a4.13.solution
 relations:
 - relation: catalogue-instance
   target: x.grp.permutations.s4-and-a4.10
@@ -27,3 +58,42 @@ relations:
 - relation: catalogue-instance
   target: x.grp.permutations.s4-and-a4.13
   reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: contrasts-with
+  target: grp.cosets.false-intersection-with-normal-is-normal
+  reason: The intersection found by the tactic is normal in H and need not be normal in G.
+- relation: illuminates
+  target: x.grp.permutations.s4-and-a4.13.solution
+  reason: Its first paragraph is the tactic for a subgroup of order eight and the alternating group.
+- relation: illuminates
+  target: x.grp.permutations.s4-and-a4.10.solution
+  reason: Its parts (a) and (d) are the tactic for subgroups of order six and eight.
+title: Intersecting with a normal subgroup and counting
+gist: To find $H \cap N$ for a subgroup $H$ and a normal subgroup $N$ of a finite group, pin down the order of the
+  subgroup $HN$ and solve the product formula for the intersection.
+grain: tactic
+components:
+- tech.multiply-by-a-normal-subgroup
+parts:
+- id: cue
+  title: When to use it
+  reason: The subgroup is unknown and the normal subgroup is well understood.
+- id: method
+  title: The method
+  reason: The order of the product is fixed first, by divisibility, and the intersection is then computed from it.
+- id: check
+  title: What to check
+  reason: Normality is needed for the divisibility of the first step and is concluded only inside $H$.
+- id: use
+  title: In use
+  reason: Two solutions in the symmetric group on four letters, with the numbers.
+steps:
+- id: product
+  output: $HN$ is a subgroup containing $N$, so $|N|$ divides $|HN|$ and $|HN|$ divides $|G|$.
+- id: count
+  output: $|H \cap N| = |H|\,|N|/|HN|$.
+  after:
+  - product
+- id: identify
+  output: $H \cap N$ is a subgroup of $N$ of that order, normal in $H$.
+  after:
+  - count

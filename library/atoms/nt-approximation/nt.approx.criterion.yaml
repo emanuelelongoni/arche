@@ -1,0 +1,19 @@
+id: nt.approx.criterion
+kind: statement
+cluster: nt-approximation
+status: draft
+title: Irrational numbers are those that can be approximated well
+gist: A number is irrational exactly when infinitely many fractions come closer than the square of their denominator
+  suggests.
+body: |-
+  Let $\alpha$ be a real number. Consider the pairs of integers $p$ and $q\ge1$ without a common prime divisor for which
+  $$\Bigl|\alpha-\frac pq\Bigr|<\frac1{q^2}.$$
+  There are infinitely many such pairs if and only if $\alpha$ is irrational.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.dirichlet
+  capability: read
+  reason: Know that good approximations exist.

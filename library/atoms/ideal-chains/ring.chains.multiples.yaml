@@ -2,6 +2,8 @@ id: ring.chains.multiples
 kind: statement
 cluster: ideal-chains
 status: draft
+title: Membership in an integer principal ideal
+gist: Divisibility by an integer tests membership in the ideal it generates.
 body: For integers a and x, x lies in the ideal (a) precisely when a divides x.
 source:
   path: library/sources/R.p046-049.span.json
@@ -16,3 +18,6 @@ relations:
 - relation: illuminates
   target: ring.forced.generator
   reason: The integer membership criterion is the part needed before testing a ring map.
+- target: ring.ideals.principal
+  reason: Apply the formula for a commutative ring to the integers.
+  relation: specialises

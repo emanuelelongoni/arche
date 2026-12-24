@@ -1,0 +1,24 @@
+id: ring.euclid.rounding
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Rounding can destroy division
+gist: Rounding Hahn orders up gives a norm without division and identifies two distinct positive orders.
+body: On the Hahn series domain $V$ with order $v$ [[ring.euclid.hahn]], define $d(x)=\lceil v(x)\rceil$
+  for $x\ne0$, the least integer at least $v(x)$. The orders $1/4<1/2$ both occur and both round to $1$.
+  The function $d$ is a Euclidean norm [[ring.euclid.norm]] but lacks division. In fact for some dividend
+  of order $1/4$ and divisor of order $1/2$, every candidate remainder is nonzero of order $1/4$ and rounded
+  value $1$.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 35
+  last: 35
+references: []
+requires:
+- atom: ring.euclid.hahn
+  capability: read
+  reason: Fix the nonnegative orders and the domain on which they occur.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Separate the norm inequality from the strict remainder test.

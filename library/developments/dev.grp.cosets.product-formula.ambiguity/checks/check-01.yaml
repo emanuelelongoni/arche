@@ -1,0 +1,24 @@
+id: dev.grp.cosets.product-formula.ambiguity.check-01
+development: dev.grp.cosets.product-formula.ambiguity
+about:
+  atom: grp.cosets.set-product
+capability: apply
+form: table
+question: |-
+  Work in $S_3$. For each pair of subgroups, count the pairs $(h, k) \in H \times K$ and the distinct elements among their products $hk$.
+table:
+  columns: ["Pairs $(h, k)$", "Distinct products $hk$"]
+  rows:
+  - label: "$H = \\lbrace e, (1\\,2) \\rbrace$, $K = \\lbrace e, (1\\,3) \\rbrace$"
+    answers: [4, 4]
+  - label: "$H = K = A_3 = \\lbrace e, (1\\,2\\,3), (1\\,3\\,2) \\rbrace$"
+    answers: [9, 3]
+explanation: |-
+  In the first case the products are $e$, $(1\,2)$, $(1\,3)$ and $(1\,2)(1\,3) = (1\,3\,2)$: four pairs, four elements, each written once. In the second, $HK = A_3$: nine pairs, three elements. Each element of $A_3$ is written three times, for instance $e = e \cdot e = (1\,2\,3)(1\,3\,2) = (1\,3\,2)(1\,2\,3)$.
+lean:
+  path: lean/Arche/Developments/ProductFormulaAmbiguity/Check01.lean
+  declaration: Arche.Developments.ProductFormulaAmbiguity.Check01.certificate
+  scope: "Decided in Equiv.Perm (Fin 3): the four sets are the subgroups the check names (A₃ is alternatingGroup), and the table entries are 4, 4, 9, 3."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

@@ -1,0 +1,26 @@
+id: x.ring.ideals.field
+kind: problem
+cluster: ring-ideals
+status: draft
+title: Simplicity and division
+gist: Relate the ideals of a commutative ring to the equations needed for division.
+body: Let $R$ be a commutative ring with identity and $0\ne1$. Prove that $R$ is a field if and only if it is simple.
+requires:
+- atom: ring.ideals.simple
+  capability: read
+  reason: Interpret simplicity by examining the possible two-sided ideals.
+- atom: ring.witt.field
+  capability: read
+  reason: Translate division into the inverse condition on nonzero elements.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+exercises:
+- atom: ring.ideals.simple
+  capability: apply
+- atom: ring.witt.field
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

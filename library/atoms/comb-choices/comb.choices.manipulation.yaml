@@ -1,0 +1,19 @@
+id: comb.choices.manipulation
+kind: statement
+cluster: comb-choices
+status: draft
+title: The theorem of Gibbard and Satterthwaite
+gist: If nobody can ever gain by a false statement, the election has a dictator.
+body: 'Let there be finitely many voters and a finite set $X$ of at least three alternatives. Let $f$ be a function
+  that gives for each profile an alternative, such that every alternative occurs as a value. Suppose that no voter
+  can gain by a false statement: if the profiles $R$ and $R''$ differ only for voter $i$, then $f(R'')=f(R)$ or
+  $f(R)>_if(R'')$ in the preference that $i$ has in $R$. Then there is a voter $d$ such that $f(R)$ is always the
+  first alternative of $d$ in $R$.'
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.choices.arrow
+  capability: read
+  reason: Know Arrow's theorem.

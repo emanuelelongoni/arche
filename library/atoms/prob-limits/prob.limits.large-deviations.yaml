@@ -1,0 +1,19 @@
+id: prob.limits.large-deviations
+kind: statement
+cluster: prob-limits
+status: draft
+title: Large deviations for coins
+gist: The probability of an unusual frequency of heads decreases exponentially, with a rate that can be computed.
+body: |-
+  Let $0<p<a<1$, and let $S_n$ be the number of successes in $n$ independent trials with the chance $p$. Let
+  $$D(a)=a\ln\frac ap+(1-a)\ln\frac{1-a}{1-p}.$$
+  Then $D(a)>0$, $P(S_n\ge an)\le e^{-nD(a)}$ for all $n\ge1$, and
+  $$\lim_{n\to\infty}\frac1n\ln P(S_n\ge an)=-D(a).$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Compare the rate with the entropy of a coin.

@@ -3,11 +3,31 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "for every homomorphism $f : G \to Q$, $\ B \mapsto f^{-1}(B)$ is a bijection from $\operatorname{Sub}(Q)$ onto $\operatorname{Sub}(G; \ker f)$"** (the hypothesis that $f$ is onto, dropped).
+  *The false claim*
 
-  *Why it is tempting.* The image and preimage of a subgroup are subgroups for every homomorphism, and the preimage always contains the kernel.
+  The following assertion is false. For every homomorphism $f : G \to Q$, the rule $B \mapsto f^{-1}(B)$ is a bijection from $\operatorname{Sub}(Q)$ onto $\operatorname{Sub}(G; \ker f)$. This is part 1 of [[grp.homs.correspondence-for-surjections]] with the hypothesis that $f$ is onto dropped.
+
+  *Why it is tempting*
+
+  The image and preimage of a subgroup are subgroups for every homomorphism, and the preimage always contains the kernel.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 510
   last: 518
-references: []
+references:
+- grp.homs.correspondence-for-surjections
+title: Preimage is a bijection for every homomorphism (false)
+gist: Without surjectivity, two subgroups of the target that meet the image in the same subgroup have the same preimage.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.homs.subgroups-above
+  capability: read
+  reason: The claimed target of the bijection is the set of subgroups of $G$ that contain the kernel.
+relations:
+- relation: contrasts-with
+  target: grp.homs.correspondence-for-surjections
+  reason: The claim is part 1 of that theorem without the hypothesis that the homomorphism is onto.

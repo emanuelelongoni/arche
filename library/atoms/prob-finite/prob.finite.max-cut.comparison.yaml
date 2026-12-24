@@ -1,0 +1,21 @@
+id: prob.finite.max-cut.comparison
+kind: comparison
+cluster: prob-finite
+status: draft
+title: Average or improve
+gist: One proof shows that a good division exists, and the other leads to it.
+body: |-
+  The proof by chance [[prob.finite.max-cut.proof-by-chance]] takes one line. It also adapts well. If one chooses only among divisions into two sets of $k$ vertices, for a graph with $2k$ vertices, an edge is separated with the probability $\frac k{2k-1}$, and one gets a little more than half.
+
+  The proof by improvement [[prob.finite.max-cut.proof-by-improvement]] is an algorithm. The division at the end cannot be improved by moving a single vertex, but it need not be the best of all.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- prob.finite.max-cut.proof-by-chance
+- prob.finite.max-cut.proof-by-improvement
+requires:
+- atom: prob.finite.max-cut
+  capability: read
+  reason: Know the claim on divisions of a graph.

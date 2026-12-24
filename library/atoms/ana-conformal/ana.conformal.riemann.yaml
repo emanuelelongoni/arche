@@ -1,0 +1,18 @@
+id: ana.conformal.riemann
+kind: statement
+cluster: ana-conformal
+status: draft
+title: The Riemann mapping theorem
+gist: Every region without holes, except the whole plane, can be mapped to a disc without changing angles.
+body: |-
+  Let $U\subseteq\mathbb C$ be open, connected, not empty and different from $\mathbb C$, such that every holomorphic function on $U$ without zeros is the square of a holomorphic function. Let $a\in U$, and let $D$ be the open disc with the centre $0$ and the radius $1$. There is exactly one bijective holomorphic $f:U\to D$ with $f(a)=0$ and $f'(a)>0$.
+
+  By [[ana.conformal.star]] the condition on squares holds if $U$ is star-shaped.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.conformal.injective
+  capability: read
+  reason: Know that injective holomorphic functions have holomorphic inverses.

@@ -1,0 +1,48 @@
+id: grp.linear.ordered-bases-are-a-torsor
+kind: statement
+cluster: linear
+status: draft
+title: Ordered bases form a torsor
+gist: An invertible matrix is determined by where it sends one ordered basis, and any ordered basis can be
+  its image.
+requires:
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Regularity means that there is a unique group element taking each basis to any prescribed basis.
+- atom: grp.actions.torsor
+  capability: read
+  reason: The set of bases carries the action without a chosen origin.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Invertible matrices act by invertible linear maps.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: A basis gives unique coordinates for every vector.
+relations:
+- relation: specialises
+  target: grp.linear.regular-action-on-bases
+  reason: This is the ordered basis case.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: action
+  title: Changing a basis
+  reason: Specifying the action fixes the order of the vectors.
+- id: columns
+  title: The standard basis as origin
+  reason: An origin turns the action into a concrete list of coordinates.
+body: |-
+  *Changing a basis*
+
+  Let $F$ be a field and $n\ge1$. An *ordered basis* of $F^n$ is a list $(v_1,\ldots,v_n)$ of vectors forming a basis. The group $GL_n(F)$ acts on the ordered bases of $F^n$ by
+  $$g\cdot(v_1,\ldots,v_n)=(gv_1,\ldots,gv_n).$$
+  For every two ordered bases exactly one $g\in GL_n(F)$ carries the first to the second. This action is called *simply transitive*, or *regular*. Thus the ordered bases form a left torsor.
+
+  *The standard basis as origin*
+
+  At the standard basis $(e_1,\ldots,e_n)$ the orbit map is the bijection sending an invertible matrix $g$ to its ordered list of columns $(ge_1,\ldots,ge_n)$. The columns of $gm$ are the images under $g$ of the columns of $m$, so the bijection identifies this action with left multiplication. The standard coordinates of $F^n$ supply the origin. The action alone singles out no preferred basis in general.
+annotations:
+  source_comparison:
+  - Extracted from the ordered basis case of [[grp.linear.regular-action-on-bases]].
+references: []

@@ -1,0 +1,22 @@
+id: ana.asymptotics.stationary-phase
+kind: statement
+cluster: ana-asymptotics
+status: draft
+title: Stationary phase
+gist: An oscillating integral depends in the limit only on the point where the phase stands still.
+body: |-
+  Let $\varphi:\mathbb R\to\mathbb R$ be infinitely often differentiable, and let $g:\mathbb R\to\mathbb C$ be infinitely often differentiable and $0$ outside a bounded interval. On this interval let $\varphi'$ have exactly one zero $c$, with $\varphi''(c)\ne0$, and let $\epsilon=\pm1$ be the sign of $\varphi''(c)$. Then
+  $$\int_{-\infty}^\infty g(t)e^{i\lambda\varphi(t)}\,dt=g(c)\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}\;e^{i\lambda\varphi(c)+\epsilon i\pi/4}+O\Bigl(\frac1\lambda\Bigr)\qquad(\lambda\to\infty).$$
+  If $\varphi'$ has no zero there, the integral is $O(\lambda^{-1})$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.asymptotics.laplace
+  capability: read
+  reason: Compare with a real exponent.
+relations:
+- relation: contrasts-with
+  target: ana.asymptotics.laplace
+  reason: There other points are small, here they cancel.

@@ -2,8 +2,10 @@ id: grp.products.semidirect-inverse-and-powers
 kind: statement
 cluster: products
 status: draft
+title: Powers in a semidirect product
+gist: The first coordinate of a power collects one copy of $n$ for each factor, each twisted by the power of $h$ reached so far.
 body: |-
-  **Theorem (powers).** In $N \rtimes_\varphi H$, for every $(n, h)$ and every integer $k \ge 1$,
+  Let $N$ and $H$ be groups and $\varphi : H \to \operatorname{Aut}(N)$ a homomorphism. In the semidirect product $N \rtimes_\varphi H$ of [[grp.products.semidirect-product]], for every $(n, h)$ and every integer $k \ge 1$,
 
   $$(n, h)^k = \bigl(n\, \varphi_h(n)\, \varphi_{h^2}(n) \cdots \varphi_{h^{k-1}}(n),\ h^k\bigr) .$$
 
@@ -13,4 +15,12 @@ source:
   first: 182
   last: 188
 references:
+- grp.products.semidirect-product
 - grp.products.semidirect-product-is-a-group
+requires:
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: The formula is written with the automorphisms $\varphi_{h^i}$ of the definition.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: read
+  reason: Powers are taken in a group, and the remark on inverses compares with the inverse formula given there.

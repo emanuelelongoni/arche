@@ -1,0 +1,21 @@
+id: grp.symmetric.submodule
+kind: statement
+cluster: grp-symmetric
+status: draft
+title: James's submodule theorem
+gist: Every invariant subspace of the space of tabloids either contains the Specht module or is perpendicular to
+  it.
+body: |-
+  Let $\langle\ ,\ \rangle$ be the bilinear form on $M^\lambda$ for which the tabloids are orthonormal. It does not change under $S_n$. For partitions $\lambda,\mu$ of $n$ write $\lambda\trianglerighteq\mu$ if $\lambda_1+\cdots+\lambda_i\ge\mu_1+\cdots+\mu_i$ for all $i$.
+
+  (a) Let $t$ be a numbering of $\lambda$ and $s$ one of $\mu$. If $k_t\{s\}\ne0$, then $\lambda\trianglerighteq\mu$. If $\lambda=\mu$, then $k_t\{s\}$ is $0$, $e_t$ or $-e_t$.
+
+  (b) If $U\subseteq M^\lambda$ is a subspace that is mapped to itself by $S_n$, then $S^\lambda\subseteq U$ or $U\subseteq(S^\lambda)^\perp$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.symmetric.specht
+  capability: read
+  reason: Know tabloids and polytabloids.

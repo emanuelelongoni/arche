@@ -1,0 +1,60 @@
+id: nt.quadratic.local.proof
+kind: proof
+cluster: nt-quadratic
+status: draft
+title: Two conditions on one number
+gist: A sum of two binary forms is isotropic if two conditions on the symbols have a common solution, and they have
+  one unless they contradict each other.
+body: |-
+  *The idea*
+
+  For $e\not\sim1$ the condition $(x,e)_p=1$ holds for exactly half of the classes $x$ modulo squares.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[nt.quadratic.representing]] $\langle a,b\rangle$ has the value $t$ exactly if $\langle a,b,-t\rangle$ is isotropic, so exactly if $(at,bt)_p=1$. We have $(at,bt)_p=(a,b)_p(a,t)_p(t,b)_p(t,t)_p$ and $(t,t)_p=(t,-1)_p$. So this is $(a,b)_p(t,-ab)_p$.
+
+  *Step 2.* Part (b) holds. The form $\langle a,b,c\rangle$ has the value $t$ if some $x\ne0$ is a value of $\langle a,b\rangle$ and of $\langle t,-c\rangle$. By (a) this means
+  $$(x,-ab)_p=(a,b)_p,\qquad(x,tc)_p=(t,-c)_p.$$
+  As functions of the class of $x$ the left sides are homomorphisms to $\{1,-1\}$. As $t\not\sim-abc$, we have $-ab\not\sim tc$, so by [[nt.quadratic.formulas]] they are different. If neither is trivial, each pair of signs occurs. If $-ab\sim1$, the first right side is $(a,-a)_p=1$, and if $tc\sim1$, the second one is $(t,-t)_p=1$. So there is a solution in all cases. The second claim follows: $\langle a,b,c,e\rangle$ is isotropic if $-e\not\sim-abc$.
+
+  *Step 3.* Part (c) holds. Let $a_1,\ldots,a_5$ be coefficients of the form. If some product of four of them is not a square, use (b). Otherwise all $a_i\sim a_1\cdots a_5$. So up to a factor these coefficients are $1,1,1,1,1$. For odd $p$ the equation $x^2+y^2+z^2=0$ has a solution, because $(-1,-1)_p=1$. For $p=2$ the number $-7$ is a square in $\mathbb Q_2$, and $2^2+1+1+1+(-7)=0$.
+
+  *Step 4.* Part (d) holds. Isometric forms have the same invariants by [[nt.quadratic.invariant]]. Conversely let $q$ and $q'$ have the same invariants. For one variable the claim is clear. If there is a common value $t\ne0$, then $q\cong\langle t\rangle\perp q_1$ and $q'\cong\langle t\rangle\perp q_1'$. The determinants of $q_1$ and $q_1'$ agree. As $\varepsilon_p(q)=(t,d(q_1))_p\,\varepsilon_p(q_1)$, their Hasse invariants agree. So by induction $q_1\cong q_1'$. There is a common value: for two variables the condition in (a) is the same for both forms, and each form has some value. For at least three variables each of the forms has all values except those of at most one class, by (b), and there are at least four classes. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.quadratic.local
+requires:
+- atom: nt.quadratic.formulas
+  capability: apply
+  reason: Find numbers with prescribed symbols.
+- atom: nt.quadratic.invariant
+  capability: apply
+  reason: Compare the invariants after splitting off one coefficient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Two variables
+- id: s2
+  output: Part (b) holds.
+  title: Three and four variables
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Five variables
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Classification
+  after:
+  - s1
+  - s2

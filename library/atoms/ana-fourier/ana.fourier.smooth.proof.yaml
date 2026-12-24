@@ -1,0 +1,73 @@
+id: ana.fourier.smooth.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: Integrate by parts
+gist: The boundary terms cancel by periodicity, and a factor n moves from the derivative to the coefficient.
+body: |-
+  *The idea*
+
+  Integration by parts turns a derivative into a factor $2\pi in$. The coefficients of the derivative have a finite sum of squares. Dividing by $n$ makes them summable.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The series $\sum\hat f(n)e_n$ converges uniformly to a continuous periodic function $g$. By [[ana.integral.uniform-limit]] $\hat g(n)=\hat f(n)$. By [[ana.fourier.unique]] $g=f$.
+
+  *Step 2.* Part (b) holds. By [[ana.integral.parts]]
+  $$\int_0^1f'(x)e_{-n}(x)\,dx=f(1)-f(0)+2\pi in\int_0^1f(x)e_{-n}(x)\,dx=2\pi in\hat f(n).$$
+  Repeat this $k$ times. By [[ana.fourier.bessel]] the coefficients of $f^{(k)}$ tend to $0$.
+
+  *Step 3.* Part (c) holds. By the second step $|\hat f(n)|=\frac1{2\pi|n|}|\widehat{f'}(n)|$ for $n\ne0$. By the Cauchy–Schwarz inequality
+  $$\sum_{n\ne0}|\hat f(n)|\le\frac1{2\pi}\Bigl(\sum_{n\ne0}\frac1{n^2}\Bigr)^{1/2}\Bigl(\sum_n|\widehat{f'}(n)|^2\Bigr)^{1/2}<\infty.$$
+  Now use part (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.smooth
+requires:
+- atom: ana.fourier.unique
+  capability: apply
+  reason: Recognise the limit of the series.
+- atom: ana.fourier.bessel
+  capability: apply
+  reason: Bound the coefficients of the derivative.
+- atom: ana.integral.parts
+  capability: apply
+  reason: Move the derivative to the wave.
+- atom: ana.integral.uniform-limit
+  capability: apply
+  reason: Compute the coefficients of a uniform limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Absolutely convergent series
+- id: s2
+  output: Part (b) holds.
+  title: Derivatives
+- id: s3
+  output: Part (c) holds.
+  title: One derivative is enough
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous and periodic.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The derivatives are continuous.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Smooth.lean
+  declaration: Arche.Lessons.FourierSeries.Smooth.smooth
+  scope: For continuous maps on AddCircle 1, proves uniform convergence of symmetric sums under absolute summability,
+    the kth derivative formula and decay, and absolute and uniform convergence for C¹ maps. Uses uniqueness, repeated
+    integration by parts on real lifts, and ℓ² Cauchy–Schwarz, with square summability supplied by Parseval.

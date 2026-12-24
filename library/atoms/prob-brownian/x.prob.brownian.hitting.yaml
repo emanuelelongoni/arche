@@ -1,0 +1,23 @@
+id: x.prob.brownian.hitting
+kind: problem
+cluster: prob-brownian
+status: draft
+title: Waiting for the level one
+gist: Compute the density of the time at which a level is reached for the first time.
+body: Let $B$ be a real Brownian motion, $a>0$, and let $\tau_a$ be the first time with $B_t=a$. Find the density
+  of $\tau_a$. Show that $\tau_a$ is finite almost surely but has an infinite mean. Show also that $\tau_a$ has
+  the same distribution as $\frac{a^2}{X^2}$ with a standard normal $X$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.reflection
+  capability: read
+  reason: Know the distribution of the maximum.
+exercises:
+- atom: prob.brownian.reflection
+  capability: apply
+cue: named
+difficulty:
+- notation

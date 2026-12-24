@@ -1,0 +1,38 @@
+id: comb.extremal.sidorenko.proof
+kind: proof
+cluster: comb-extremal
+status: draft
+title: Two mean squares
+gist: The inequality between the square of a mean and the mean of the squares is used once for vertices and once
+  for pairs.
+body: |-
+  *The idea*
+
+  A closed walk of length four is a pair of vertices with two common neighbours.
+
+  *The argument*
+
+  For $x,y\in V$ let $c(x,y)$ be the number of the common neighbours of $x$ and $y$, and let $c(x,x)$ be the degree of $x$.
+
+  *Step 1.* $\sum_{x,y}c(x,y)\ge p^2n^3$. The sum counts the triples $(x,z,y)$ in which $z$ is a neighbour of $x$ and of $y$. So it is $\sum_zd(z)^2\ge\frac1n\bigl(\sum_zd(z)\bigr)^2=\frac{(pn^2)^2}n$.
+
+  *Step 2.* The number in the theorem is $\sum_{x,y}c(x,y)^2\ge\frac1{n^2}\bigl(\sum_{x,y}c(x,y)\bigr)^2\ge p^4n^4$. Take $x=x_1$ and $y=x_3$. Then $x_2$ and $x_4$ are arbitrary common neighbours. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.extremal.sidorenko
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\sum_{x,y}c(x,y)\ge p^2n^3$.
+  title: Common neighbours
+- id: s2
+  output: The number in the theorem is $\sum_{x,y}c(x,y)^2\ge\frac1{n^2}\bigl(\sum_{x,y}c(x,y)\bigr)^2\ge p^4n^4$.
+  title: Four-cycles
+  after:
+  - s1

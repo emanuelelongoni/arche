@@ -1,0 +1,21 @@
+id: comb.graphs.friendship.comparison
+kind: comparison
+cluster: comb-graphs
+status: draft
+title: Eigenvalues or closed walks
+gist: The two proofs use the same matrix, once over the real numbers and once modulo a prime.
+body: |-
+  The proof by eigenvalues [[comb.graphs.friendship.proof-by-eigenvalues]], due to Erdős, Rényi and Sós, is a model for many others. If a condition determines $A^2$, then the eigenvalues and their multiplicities are determined, and the multiplicities must be integers [[comb.graphs.moore]].
+
+  The proof by closed walks [[comb.graphs.friendship.proof-by-closed-walks]] needs no linear algebra. In the language of matrices $c_p$ is the trace of $A^p$, and it uses that the trace of $A^p$ is congruent to the $p$-th power of the trace of $A$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.graphs.friendship.proof-by-eigenvalues
+- comb.graphs.friendship.proof-by-closed-walks
+requires:
+- atom: comb.graphs.friendship
+  capability: read
+  reason: Know the claim on common friends.

@@ -1,0 +1,68 @@
+id: lin.dimension.quotient.proof-by-an-extended-basis
+kind: proof
+cluster: lin-dimension
+status: draft
+title: The added vectors become a basis of the quotient
+gist: Of a basis adapted to the subspace, the quotient forgets one part and keeps the other.
+body: |-
+  *The idea*
+
+  Choose a basis of $V$ that begins with a basis of $W$. The vectors in $W$ become zero in the quotient. The others stay independent.
+
+  *The argument*
+
+  Let $w_1,\ldots,w_k$ be a basis of $W$, extended by $v_1,\ldots,v_l$ to a basis of $V$.
+
+  *Step 1.* The classes $v_1+W,\ldots,v_l+W$ span $V/W$. Each $v\in V$ is a combination $\sum a_iw_i+\sum b_jv_j$. The first sum lies in $W$, so $v+W=\sum b_j(v_j+W)$.
+
+  *Step 2.* These classes are independent. If $\sum b_j(v_j+W)=0$, then $\sum b_jv_j$ lies in $W$, so it equals $\sum a_iw_i$ for some $a_i$. Since the $w_i$ and $v_j$ together are independent, all $b_j$ are $0$.
+
+  *Step 3.* The dimension of $V/W$ is $l=(k+l)-k=\dim V-\dim W$. The classes form a basis of $l$ vectors by the first two steps. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.dimension.quotient
+requires:
+- atom: tech.extend-to-a-basis
+  capability: apply
+  reason: Extend a basis of $W$ to a basis of $V$.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Test spanning and independence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The classes $v_1+W,\ldots,v_l+W$ span $V/W$.
+  title: The classes span
+- id: s2
+  output: These classes are independent.
+  title: The classes are independent
+- id: s3
+  output: The dimension of $V/W$ is $l=(k+l)-k=\dim V-\dim W$.
+  title: Count
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $V$ is finite-dimensional.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $W$ is a subspace.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.extend-to-a-basis
+  citation: A basis of $V$ that contains a basis of $W$ shows both spaces at once.
+  span: whole
+lean:
+  path: lean/Arche/Lessons/Dimension/Quotient.lean
+  declaration: Arche.Lessons.Dimension.Quotient.byBasis
+  scope: The added basis vectors span the quotient after projection and stay independent by disjointness of the
+    two spans. Counting the two parts gives the dimension difference.

@@ -1,0 +1,27 @@
+id: prob.brownian.recurrence
+kind: statement
+cluster: prob-brownian
+status: draft
+title: A drunk man and a drunk bird
+gist: In the plane the motion comes back near every point again and again but hits no given point, and in space
+  it goes to infinity.
+body: |-
+  Let $B$ be a Brownian motion in $\mathbb R^n$.
+
+  (a) Let $n=2$. Almost surely for each nonempty open $V\subseteq\mathbb R^2$ the set of the $t$ with $B_t\in V$ is not bounded.
+
+  (b) Let $n\ge2$ and $y\in\mathbb R^n$. Almost surely $B_t\ne y$ for all $t>0$.
+
+  (c) Let $n\ge3$. Almost surely $|B_t|\to\infty$ for $t\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.dirichlet
+  capability: read
+  reason: Know the relation with harmonic functions.
+relations:
+- relation: generalises
+  target: prob.finite.polya
+  reason: That is the walk on a grid.

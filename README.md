@@ -1,6 +1,6 @@
 # Archē
 
-Archē is an open mathematical library for long-term study. The group theory catalogue is organised by cluster. Each draft atom carries a stable identifier and a source record. [Group atom format and migration status](library/README.md).
+Archē is an open mathematical library for long-term study. [What it is meant to become](docs/vision/vision.md), and [the plan](docs/vision/strategy.md). The group theory catalogue is organised by cluster. Each draft atom carries a stable identifier and a source record. [Group atom format and migration status](library/README.md).
 
 Run the checks from the repository root.
 

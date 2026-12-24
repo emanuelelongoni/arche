@@ -1,0 +1,35 @@
+id: geo.varieties.segre.proof
+kind: proof
+cluster: geo-varieties
+status: draft
+title: Rows and columns of a matrix of rank one
+gist: A matrix of rank one is a column times a row, and both are determined up to factors.
+body: |-
+  *The idea*
+
+  The equations say that all minors of size two are $0$.
+
+  *The argument*
+
+  *Step 1.* The map is injective with the given image. A nonzero matrix has the rank $1$ exactly if all its minors of size $2$ are $0$. Then all columns are multiples of one column $x$, so $z_{ij}=x_iy_j$. The column space determines $[x]$ and the row space determines $[y]$.
+
+  *Step 2.* $Z$ is closed exactly if $s(Z)$ is. Let $s(Z)$ be given by forms $F(z)$. Then $Z$ is given by the $F(x_iy_j)$, which are homogeneous in $x$ and in $y$. Conversely let $Z$ be given by polynomials $f$, homogeneous in $x$ of degree $a$ and in $y$ of degree $b$. If $a<b$, replace $f$ by all $x_i^{b-a}f$, which have the same common zeros. In the same way treat $a>b$. So let $a=b$. Every monomial of degree $a$ in $x$ and in $y$ is a product of $a$ factors $x_iy_j$. So $f(x,y)=F(x_iy_j)$ with a form $F$, and $s(Z)$ is given by the forms $F$ and the equations of the image. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.varieties.segre
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map is injective with the given image.
+  title: The image
+- id: s2
+  output: $Z$ is closed exactly if $s(Z)$ is.
+  title: Closed sets
+  after:
+  - s1

@@ -1,0 +1,17 @@
+id: mod.homological.syzygy.comparison
+kind: comparison
+cluster: mod-homological
+status: draft
+title: From the point or from the variables
+gist: One proof looks at the ranks of the best resolution, the other one shows that every resolution can be stopped.
+body: |-
+  The first proof chooses the best resolution, in which no generator is superfluous. Its ranks are the dimensions of $\operatorname{Tor}_p(M,k)$. The symmetry of Tor allows one to resolve $k$ instead of $M$, and for $k$ there is one explicit resolution of length $n$. This gives more than the theorem: the ranks can be computed from the Koszul complex of $M$, without finding the resolution. It uses that there is a residue field to compare with, so it is a proof for graded or local situations.
+
+  The second proof bounds the projective dimension of every module over a polynomial ring, graded or not. It adds one variable at a time and does not know any single resolution explicitly. The grading is used only at the end, to turn projective modules into free ones. It works over any ring $R$ whose modules have bounded projective dimension in place of the field.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+compares:
+- mod.homological.syzygy.proof-by-koszul
+- mod.homological.syzygy.proof-by-variables

@@ -1,0 +1,48 @@
+id: comb.choices.median.proof
+kind: proof
+cluster: comb-choices
+status: draft
+title: Everybody on the other side
+gist: The voter in the middle together with all voters on one side is a majority.
+body: |-
+  *The idea*
+
+  If $y$ lies to the left of $m$, all voters whose favourite is $m$ or lies to the right prefer $m$ to $y$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let there be $2k+1$ voters. Let $y<m$. At least $k+1$ voters have $m_i\ge m$, and for them $y<m\le m_i$. So they prefer $m$ to $y$. For $y>m$ use the voters with $m_i\le m$.
+
+  *Step 2.* Part (b) holds. If $m_i=m$, voter $i$ has nothing to gain. Let $m_i<m$. If $i$ states another favourite that is at most $m$, the median does not change. If $i$ states a larger one, the median stays or moves to the right, to some $m'\ge m$. By the condition for single-peaked preferences this is not better. For $m_i>m$ the argument is the same. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.choices.median
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The median wins
+- id: s2
+  output: Part (b) holds.
+  title: False statements
+hypotheses:
+- hypothesis: The number of voters is odd.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The preferences are single-peaked.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Voting/Median.lean
+  declaration: Arche.Lessons.Voting.Median.median
+  scope: Uses the two half-count inequalities characterising the middle order statistic, including ties, to prove
+    strict majority and rule out a profitable unilateral change by splitting on the true peak. Works on any linear
+    order and uses only the single-peaked comparisons needed for the conclusion.

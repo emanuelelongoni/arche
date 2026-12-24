@@ -1,0 +1,19 @@
+id: geo.discrete.kneser.comparison
+kind: comparison
+cluster: geo-discrete
+status: draft
+title: With and without continuous functions
+gist: One proof uses the theorem on spheres and the other only its combinatorial kernel.
+body: |-
+  Both proofs need the same fact: something that is odd cannot avoid zero if there are too few dimensions.
+
+  The proof on the sphere is easy to see and to remember. Its choice of the points explains the number $n-2k+1$: it is the dimension in which $k-1$ points on each side leave too many for the equator. It uses continuous functions for a statement about finite sets.
+
+  The proof with signs works with finite sets from the beginning to the end. One can follow it by hand for a small graph. In exchange the labels for small vectors look artificial. They do the work that the points in general position do in the other proof.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+compares:
+- geo.discrete.kneser.proof-on-the-sphere
+- geo.discrete.kneser.proof-by-signs

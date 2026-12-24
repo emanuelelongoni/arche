@@ -3,16 +3,45 @@ kind: statement
 cluster: sylow
 status: draft
 body: |-
-  **Theorem (every $p$-subgroup lies in a conjugate of a given Sylow subgroup).** Let $G$ be a finite group, $S$ a Sylow $p$-subgroup of $G$ and $T$ any $p$-subgroup of $G$. Then $T \le gSg^{-1}$ for some $g \in G$.
+  *The statement*
 
-  Fact (F1) says only that $T$ lies in *some* Sylow $p$-subgroup. This theorem says that the Sylow $p$-subgroup can be taken among the conjugates of any one chosen in advance.
+  Let $G$ be a finite group, $p$ a prime, $S$ a Sylow $p$-subgroup of $G$ and $T$ any $p$-subgroup of $G$. Then $T \le gSg^{-1}$ for some $g \in G$.
+
+  *What it adds*
+
+  Part (a) of [[grp.sylow.first-facts]] says only that $T$ lies in *some* Sylow $p$-subgroup. This theorem says that the Sylow $p$-subgroup can be taken among the conjugates of any one chosen in advance.
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 139
   last: 143
-references: []
+references:
+- grp.sylow.first-facts
 relations:
 - relation: generalises
   target: grp.sylow.conjugacy
   reason: Containment for a p-subgroup T that is itself a Sylow p-subgroup says that T lies in a conjugate
     of S, and then equals it because T is contained in no larger p-subgroup.
+- relation: contrasts-with
+  target: grp.sylow.first-facts
+  reason: Its part (a) puts T in some Sylow p-subgroup by maximality alone and cannot say which; containment
+    names the conjugacy class.
+- relation: specialises
+  target: grp.actions.p-subgroup-fixes-a-coset
+  reason: It is that proposition for a finite group and the subgroup S, whose index is prime to p because
+    S has the full p-power order.
+title: Every p-subgroup lies in a conjugate of a given Sylow subgroup
+gist: A p-subgroup of a finite group can be conjugated into any Sylow p-subgroup chosen beforehand.
+parts:
+- id: statement
+  title: The statement
+- id: adds
+  title: What it adds
+  reason: The gain over maximality alone is that the Sylow subgroup containing T may be prescribed up
+    to conjugacy.
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: S is a maximal p-subgroup and T is any p-subgroup of the same finite group.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The conclusion places T inside the conjugate gSg^{-1}.

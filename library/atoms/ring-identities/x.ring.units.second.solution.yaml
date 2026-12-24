@@ -1,0 +1,57 @@
+id: x.ring.units.second.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: A second right inverse from the reversed product
+gist: Adding $ba-1$ to $b$ preserves the right inverse equation and changes the solution.
+body: |-
+  *Answer*
+
+  The element $c=ba-1+b$ is a right inverse of $a$ distinct from $b$.
+
+  *The argument*
+
+  *Step 1.* There are at least two right inverses. Since $ab=1$ and $a$ is a nonunit, [[ring.units.left-divisor]] applies from the third condition to the first.
+
+  *Step 2.* The correction $ba-1$ gives the claimed alternative. It cannot vanish because then $ba=ab=1$, making $a$ a unit contrary to hypothesis. Hence $c\ne b$, while [[ring.divisors.laws]] gives $$ac=(ab)a-a+ab=a-a+1=1.$$ $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.units.left-divisor
+  capability: apply
+  reason: Infer multiplicity from the nonunit condition.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Expand the corrected expression to verify the proposed inverse.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Multiplicity
+  output: There are at least two right inverses.
+- id: s2
+  title: Explicit choice
+  output: The correction $ba-1$ gives the claimed alternative.
+hypotheses:
+- hypothesis: The ring has an identity and need not be commutative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The product ab equals 1.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The element a is a nonunit.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
+  declaration: Arche.OneSidedUnits.problemC
+  scope: Uses cycle for multiplicity. The proof constructs b*a−1+b and compares it with b.
+solves: x.ring.units.second

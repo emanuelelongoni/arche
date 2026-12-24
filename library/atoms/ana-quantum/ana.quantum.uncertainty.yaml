@@ -1,0 +1,21 @@
+id: ana.quantum.uncertainty
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Two observables in one state
+gist: If two observables do not commute, their outcomes cannot both have small spread in most states.
+body: |-
+  (Robertson) For a state $\rho$ and an observable $A$ let $\Delta_\rho A=\sqrt{\operatorname{tr}\bigl(\rho(A-a)^2\bigr)}$ with $a=\operatorname{tr}(\rho A)$. This is the standard deviation of the outcomes. For any two observables $A,B$
+  $$\Delta_\rho A\cdot\Delta_\rho B\ge\tfrac12\bigl|\operatorname{tr}\bigl(\rho(AB-BA)\bigr)\bigr|.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.quantum.state
+  capability: read
+  reason: Know means of observables in a state.
+relations:
+- relation: generalises
+  target: ana.hilbert.uncertainty
+  reason: The state may be mixed here.

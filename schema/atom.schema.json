@@ -85,7 +85,10 @@
         "path"
       ],
       "not": {
-        "required": ["original", "part"]
+        "required": [
+          "original",
+          "part"
+        ]
       },
       "additionalProperties": false
     },
@@ -172,6 +175,22 @@
           "citation": {
             "type": "string",
             "minLength": 1
+          },
+          "span": {
+            "oneOf": [
+              {
+                "const": "whole"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "maxItems": 2
+              }
+            ]
           }
         },
         "required": [
@@ -248,6 +267,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "additionalProperties": false
@@ -289,6 +312,137 @@
           "reason"
         ],
         "additionalProperties": false
+      }
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gist": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "hypothesis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "used_in": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "hypothesis",
+          "used_in"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "grain": {
+      "enum": [
+        "setup",
+        "strategy",
+        "tactic",
+        "move",
+        "chain"
+      ]
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "exercises": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "atom": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability": {
+            "enum": [
+              "read",
+              "state",
+              "recognise",
+              "apply",
+              "select",
+              "reconstruct",
+              "explain"
+            ]
+          }
+        },
+        "required": [
+          "atom",
+          "capability"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cue": {
+      "enum": [
+        "named",
+        "hinted",
+        "unnamed"
+      ]
+    },
+    "difficulty": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "notation",
+          "length",
+          "idea",
+          "coordination"
+        ]
       }
     }
   },
@@ -343,6 +497,94 @@
       "then": {
         "required": [
           "proves"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "hypotheses"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "proof",
+              "solution"
+            ]
+          }
+        },
+        "required": [
+          "steps"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "grain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "technique"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "components"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "technique"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "exercises"
+            ]
+          },
+          {
+            "required": [
+              "cue"
+            ]
+          },
+          {
+            "required": [
+              "difficulty"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "problem"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "gist"
+        ]
+      },
+      "then": {
+        "required": [
+          "title"
         ]
       }
     }

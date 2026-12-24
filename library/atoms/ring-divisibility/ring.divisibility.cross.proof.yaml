@@ -1,0 +1,63 @@
+id: ring.divisibility.cross.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Clearing both denominators at once
+gist: Multiplying both quotients by the same nonzero product produces the two cross products.
+body: |-
+  *The idea*
+
+  Put $p=a/b$ and $q=c/d$. Multiplication by $bd$ clears either denominator. This turns the two proposed quotients into the cross products, and because $bd\ne0$ the multiplication loses no information.
+
+  *The argument*
+
+  Let $p=a/b$ and $q=c/d$.
+
+  *Step 1.* If $p=q$, then $ad=bc$. By [[ring.divisibility.exact]], $bp=a$ and $dq=c$. Hence
+  $$ad=(bp)d=(bd)p,\qquad bc=b(dq)=(bd)q.$$
+  Thus $p=q$ implies $ad=bc$.
+
+  *Step 2.* If $ad=bc$, then $p=q$. The equations above turn $ad=bc$ into
+  $$(bd)p=(bd)q.$$
+  Because $b,d\ne0$, their product is nonzero by [[ring.forced.domain]]. Uniqueness in [[ring.divisibility.unique]] now gives $p=q$, proving both directions. $\blacksquare$
+requires:
+- atom: ring.divisibility.exact
+  capability: apply
+  reason: Replace each numerator by its denominator times the corresponding quotient.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude zero before cancelling the common factor.
+- atom: ring.divisibility.unique
+  capability: apply
+  reason: Cancel the common denominator by uniqueness of the multiplier.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+proves: ring.divisibility.cross
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Clear both denominators
+  output: If $p=q$, then $ad=bc$.
+- id: s2
+  title: Recover the quotients
+  output: If $ad=bc$, then $p=q$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both displayed quotients exist in the domain.
+  used_in:
+  - s1
+- hypothesis: The two denominators are nonzero and the ring is a domain.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.cross
+  scope: Exact a b q records b nonzero and bq = a. Exact.uniqueValue identifies any two such q. Compare the quotients
+    by multiplying by the nonzero product of their denominators.

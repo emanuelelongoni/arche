@@ -1,0 +1,47 @@
+id: prob.percolation.harris.proof
+kind: proof
+cluster: prob-percolation
+status: draft
+title: One edge after the other
+gist: For one edge the inequality is a product of two nonnegative differences, and induction and a limit give the
+  rest.
+body: |-
+  *The idea*
+
+  Prove more generally $E(fg)\ge E(f)E(g)$ for bounded functions of the configuration that do not decrease when edges are opened.
+
+  *The argument*
+
+  *Step 1.* The inequality holds if $f$ and $g$ depend on finitely many edges $e_1,\ldots,e_n$. Use induction on $n$. For $n=1$ let $X$ and $Y$ be independent copies of the state of the edge. Then $(f(X)-f(Y))(g(X)-g(Y))\ge0$, and the mean value of the left side is $2E(fg)-2E(f)E(g)$. For $n\ge2$ let $f_1$ and $g_1$ be the mean values of $f$ and $g$ over the states of $e_1,\ldots,e_{n-1}$, as functions of the state of $e_n$. They do not decrease. By induction the mean value of $fg$ over $e_1,\ldots,e_{n-1}$ is at least $f_1g_1$. So $E(fg)\ge E(f_1g_1)\ge E(f_1)E(g_1)$.
+
+  *Step 2.* The inequality holds for all $f$ and $g$. Let $f_n$ and $g_n$ be the mean values of $f$ and $g$ over the states of all edges after the $n$-th one. They depend on $n$ edges and do not decrease when edges are opened. By [[prob.limits.martingale]] $E|f_n-f|\to0$ and $E|g_n-g|\to0$: the $f_n$ are a bounded martingale, and its limit is $f$, because both have the same mean value over each event that depends on finitely many edges. As all functions are bounded, $E(f_ng_n)\to E(fg)$.
+
+  *Step 3.* The last claim holds. The complements $A_i'$ are decreasing events. Applying the inequality to $-1_{A_i'}$ gives $P(A_1'\cap\cdots\cap A_k')\ge(1-a)^k$ by induction, since intersections of decreasing events are decreasing. The left side is $1-u$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.percolation.harris
+requires:
+- atom: prob.limits.martingale
+  capability: apply
+  reason: Approximate an event by finitely many edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequality holds if $f$ and $g$ depend on finitely many edges $e_1,\ldots,e_n$.
+  title: Finitely many edges
+- id: s2
+  output: The inequality holds for all $f$ and $g$.
+  title: All edges
+  after:
+  - s1
+- id: s3
+  output: The last claim holds.
+  title: The same probability
+  after:
+  - s2

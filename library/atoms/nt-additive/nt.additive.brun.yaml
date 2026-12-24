@@ -1,0 +1,23 @@
+id: nt.additive.brun
+kind: statement
+cluster: nt-additive
+status: draft
+title: Brun's theorem on twin primes
+gist: The reciprocals of the twin primes have a finite sum, although nobody knows whether there are infinitely many
+  of them.
+body: |-
+  Let $\pi_2(x)$ be the number of primes $p\le x$ for which $p+2$ is a prime too. There is a constant $C$ such that for all $x\ge16$
+  $$\pi_2(x)\le C\,x\Bigl(\frac{\ln\ln x}{\ln x}\Bigr)^2.$$
+  So the sum of $\frac1p$ over all primes $p$ for which $p+2$ is a prime is finite or converges.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.mertens
+  capability: read
+  reason: Know the sum of the reciprocals of the primes.
+relations:
+- relation: contrasts-with
+  target: nt.primes.reciprocals
+  reason: For all primes the sum is infinite.

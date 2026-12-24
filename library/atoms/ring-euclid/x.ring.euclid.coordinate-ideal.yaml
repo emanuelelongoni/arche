@@ -1,0 +1,28 @@
+id: x.ring.euclid.coordinate-ideal
+kind: problem
+cluster: ring-euclid
+status: draft
+title: Division in two polynomial variables
+gist: Determine whether real polynomials in two variables admit a Euclidean norm with division.
+body: |-
+  For the ring $\mathbb R[X,Y]$ of formal polynomials in two independent variables as in [[ring.seq.variables]], decide whether some norm makes it a Euclidean domain in the sense of [[ring.euclid.norm]]. Prove your answer.
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.variables
+  capability: read
+  reason: Specify the two independent variables and real coefficients.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Require a single norm with both monotonicity and division.
+exercises:
+- atom: ring.euclid.generator
+  capability: apply
+- atom: ring.content.polynomials
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

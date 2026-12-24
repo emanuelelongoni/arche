@@ -1,0 +1,82 @@
+id: tech.bound-a-subgroup-intersection-by-orders
+kind: technique
+cluster: techniques
+status: draft
+title: Bounding an intersection by orders
+gist: A lower bound and a divisibility condition can leave only one possible intersection order.
+requires:
+- atom: grp.cosets.intersection-lower-bound
+  capability: apply
+  reason: The product fits in the ambient group.
+- atom: grp.cosets.coprime-orders-meet-trivially
+  capability: apply
+  reason: Its divisibility assertion bounds the candidates even without coprimality.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Equality in the bound determines the entire product.
+relations:
+- relation: uses
+  target: tech.product-set-too-big
+  reason: Bounding the size of the product gives a lower bound for the overlap.
+- relation: catalogue-instance
+  target: x.grp.cosets.product-of-subgroups.12.solution
+  reason: The two bounds coincide in each part.
+- relation: contrasts-with
+  target: tech.squeeze-by-coprime-divisibility
+  reason: Here a size bound can force a nontrivial common divisor.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+grain: strategy
+details:
+  cue: Given only $|H|, |K|$ and $|G|$ for subgroups of a finite group, how small can their intersection be?
+  instances:
+  - x.grp.cosets.product-of-subgroups.12.solution
+  near: []
+components:
+- tech.product-set-too-big
+- tech.compare-sizes-to-force-equality
+parts:
+- id: cue
+  title: When to use it
+  reason: The unknown size is constrained both by membership and by the space available for products.
+- id: method
+  title: The method
+  reason: Divisibility and the size of the product restrict the same unknown.
+- id: use
+  title: In use
+  reason: The numerical cases show how the two constraints can agree.
+body: |-
+  *When to use it*
+
+  Given only $|H|, |K|$ and $|G|$ for subgroups of a finite group, how small can their intersection be?
+
+  *The method*
+
+  Start with $d=|H\cap K|$. Since the intersection is a subgroup of each factor, retain only positive divisors of $\gcd(|H|,|K|)$. Now use [[grp.cosets.intersection-lower-bound]] to discard every candidate smaller than
+  $$\frac{|H||K|}{|G|}.$$
+  Indeed a smaller value would give more than $|G|$ elements in $HK$. If one candidate remains, it must be $d$. When it equals the lower bound, [[grp.cosets.product-formula]] gives $|HK|=|G|$ and hence $HK=G$.
+
+  *In use*
+
+  For orders $6,10,30$ the divisors are $1,2$ and the lower bound is $2$. Thus the intersection has order two and the product fills the group. In [[x.grp.cosets.product-of-subgroups.12.solution]] the orders $12,18,36$ give the same conclusion about the product because the lower bound and greatest common divisor both equal six.
+steps:
+- id: divisors
+  output: The intersection order divides the greatest common divisor.
+- id: bound
+  output: The product size imposes a lower bound.
+  technique: tech.product-set-too-big
+- id: combine
+  output: Only divisors at least as large as the lower bound remain.
+  after:
+  - divisors
+  - bound
+- id: cover
+  output: Attainment of the bound forces the product to fill the group.
+  after:
+  - combine
+  technique: tech.compare-sizes-to-force-equality
+references:
+- grp.cosets.intersection-lower-bound
+- grp.cosets.product-formula
+- x.grp.cosets.product-of-subgroups.12.solution

@@ -2,12 +2,31 @@ id: grp.extensions.false-kernel-and-quotient-determine-group
 kind: refuted-claim
 cluster: extensions
 status: draft
+title: A normal subgroup and its quotient do not determine the group
+gist: Two groups can have isomorphic normal subgroups with isomorphic quotients and still differ.
 body: |-
-  **False: "a normal subgroup and its quotient determine the group": if $N \trianglelefteq G$ and $N' \trianglelefteq G'$ with $N \cong N'$ and $G/N \cong G'/N'$, then $G \cong G'$.**
+  *The false claim*
 
-  *Why it is tempting.* The order $|G| = |N|\,|G/N|$ is determined, and in the first examples met (direct products) $G$ is literally built from the two pieces.
+  Let $N \trianglelefteq G$ and $N' \trianglelefteq G'$ with $N \cong N'$ and $G/N \cong G'/N'$. Then $G \cong G'$: a normal subgroup and its quotient determine the group.
+
+  *Why it is tempting*
+
+  The order $|G| = |N|\,|G/N|$ is determined, and in the first examples met (direct products) $G$ is literally built from the two pieces.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: A finite group has the order its two pieces predict, which suggests that the pieces say everything.
 source:
   path: lessons/groups/extensions/01-extension-problem.md
   first: 337
   last: 345
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim compares the quotients $G/N$ and $G'/N'$ as groups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Both hypotheses and the conclusion are statements that two groups are isomorphic.

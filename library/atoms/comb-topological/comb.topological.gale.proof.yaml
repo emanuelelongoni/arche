@@ -1,0 +1,46 @@
+id: comb.topological.gale.proof
+kind: proof
+cluster: comb-topological
+status: draft
+title: Alternate signs along a curve
+gist: Points on a curve with alternating signs change sides at every step, except where a polynomial has a zero,
+  and it has at most d zeros.
+body: |-
+  *The idea*
+
+  A linear function on the points $(1,t,\ldots,t^d)$ is a polynomial of degree at most $d$.
+
+  *The argument*
+
+  Let $t_1<\cdots<t_n$, $w_i=(-1)^i(1,t_i,t_i^2,\ldots,t_i^d)$ and $v_i=\frac{w_i}{|w_i|}$. Let $x\in S^d$.
+
+  *Step 1.* There is a polynomial $p\ne0$ of degree at most $d$ with $p(t_i)\ne0$ for all $i$ such that $(-1)^ip(t_i)>0$ implies $\langle x,v_i\rangle>0$. Let $p_0(t)=x_0+x_1t+\cdots+x_dt^d$, so $\langle x,w_i\rangle=(-1)^ip_0(t_i)$. As $p_0\ne0$, at most $d$ of the $t_i$ are zeros of $p_0$. Let $q$ be a polynomial of degree at most $d$ with $q(t_i)=-(-1)^i$ at these zeros. Take $p=p_0+\varepsilon q$ with a small $\varepsilon>0$. At the other $t_i$ the sign does not change, and at the zeros $(-1)^ip(t_i)<0$.
+
+  *Step 2.* Let $s_i$ be the sign of $(-1)^ip(t_i)$. The sequence $s_1,\ldots,s_n$ consists of at least $2k$ blocks of equal signs. If $s_i=s_{i+1}$, then $p$ has different signs at $t_i$ and $t_{i+1}$, so $p$ has a zero between them. This happens for at most $d$ indices $i$. So $s_i\ne s_{i+1}$ for at least $n-1-d=2k-1$ indices.
+
+  *Step 3.* There is a stable set $A$ with $k$ elements and $s_i=1$ for $i\in A$. The blocks alternate between $1$ and $-1$. If there are exactly $2k$ blocks, $k$ of them have the sign $1$, and the first and the last block have different signs. Take one index from each of the $k$ blocks. No two are next to each other, and $1$ and $n$ are not both chosen. If there are at least $2k+1$ blocks, take indices from $k$ blocks with the sign $1$ that do not include both the first and the last block. This is possible: if both have the sign $1$, there are at least $k+1$ such blocks. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.topological.gale
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a polynomial $p\ne0$ of degree at most $d$ with $p(t_i)\ne0$ for all $i$ such that $(-1)^ip(t_i)>0$
+    implies $\langle x,v_i\rangle>0$.
+  title: A polynomial for each half
+- id: s2
+  output: Let $s_i$ be the sign of $(-1)^ip(t_i)$.
+  title: Counting blocks
+  after:
+  - s1
+- id: s3
+  output: There is a stable set $A$ with $k$ elements and $s_i=1$ for $i\in A$.
+  title: The circular condition
+  after:
+  - s2

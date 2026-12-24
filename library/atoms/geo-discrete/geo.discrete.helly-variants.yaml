@@ -1,0 +1,23 @@
+id: geo.discrete.helly-variants
+kind: statement
+cluster: geo-discrete
+status: draft
+title: Two stronger forms of Helly's theorem
+gist: Helly's theorem survives if only mixed choices are known to meet, and it survives in part if only many choices
+  meet.
+body: |-
+  (a) (Lovász) Let $\mathcal F_1,\ldots,\mathcal F_{d+1}$ be finite nonempty families of compact convex sets in $\mathbb R^d$. Suppose that $K_1\cap\cdots\cap K_{d+1}\ne\emptyset$ for all $K_1\in\mathcal F_1,\ldots,K_{d+1}\in\mathcal F_{d+1}$. Then there is $i$ such that all sets in $\mathcal F_i$ have a common point.
+
+  (b) (Katchalski and Liu) Let $K_1,\ldots,K_n$ be compact convex sets in $\mathbb R^d$ with $n\ge d+1$, and $0<\alpha\le1$. If at least $\alpha\binom n{d+1}$ of the choices of $d+1$ of these sets have a common point, then some point lies in at least $\frac{\alpha}{d+1}n$ of the sets.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.helly
+  capability: read
+  reason: Know Helly's theorem.
+relations:
+- relation: generalises
+  target: geo.convex.helly
+  reason: Equal families in (a) give the old theorem for compact sets.

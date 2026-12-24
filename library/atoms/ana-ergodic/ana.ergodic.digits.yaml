@@ -1,0 +1,23 @@
+id: ana.ergodic.digits
+kind: statement
+cluster: ana-ergodic
+status: draft
+title: Digits of a typical continued fraction
+gist: In almost every continued fraction each digit has the same frequency, and the geometric mean of the digits
+  is always the same number.
+body: |-
+  For almost every $x=[0;a_1,a_2,\ldots]$ in $(0,1)$ the following holds.
+
+  (a) The share of the digit $k$ among $a_1,\ldots,a_n$ tends to $\log_2\Bigl(1+\dfrac1{k(k+2)}\Bigr)$ for each $k\ge1$. For $k=1$ this is $0.415\ldots$
+
+  (b) (Khinchin) $\displaystyle\sqrt[n]{a_1\cdots a_n}\to\prod_{k\ge1}\Bigl(1+\frac1{k(k+2)}\Bigr)^{\log_2k}=2.685\ldots$
+
+  (c) $\dfrac{a_1+\cdots+a_n}n\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.gauss-map
+  capability: read
+  reason: Know Gauss's map and its measure.

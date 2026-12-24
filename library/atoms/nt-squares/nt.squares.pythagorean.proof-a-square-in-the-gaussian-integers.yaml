@@ -1,0 +1,83 @@
+id: nt.squares.pythagorean.proof-a-square-in-the-gaussian-integers
+kind: proof
+cluster: nt-squares
+status: draft
+title: A square in the Gaussian integers
+gist: The two sides are the coordinates of a complex number that turns out to be a square.
+body: |-
+  *The idea*
+
+  In $\mathbb Z[i]$ the sum of two squares can be factorised: $z^2=(x+yi)(x-yi)$. The two factors have no prime factor in common. So by unique factorisation each of them is a square, up to a unit. The formula for the triple is the formula for the square of $m+ni$.
+
+  *The argument*
+
+  *Step 1.* No Gaussian prime divides both $x+yi$ and $x-yi$. Suppose $\pi$ does. Then it divides their sum $2x$, and it divides $2y=-i\bigl((x+yi)-(x-yi)\bigr)$. By [[nt.squares.triples]] the integers $x$ and $y$ have no common divisor greater than $1$, so $rx+sy=1$ for some integers $r$ and $s$. Hence $\pi$ divides $2rx+2sy=2$. It also divides $z^2$, which is odd because $z$ is odd. So it divides $1=z^2-2\cdot\frac{z^2-1}2$. This is impossible for a prime.
+
+  *Step 2.* We have $x+yi=\varepsilon w^2$ with a unit $\varepsilon$ and a Gaussian integer $w$. Factorise $x+yi$ and $z$ into Gaussian primes [[ring.quadratic.gaussian-unique]], and count primes that differ by a unit as the same. Every prime has an even exponent in $z^2=(x+yi)(x-yi)$. A prime that divides $x+yi$ does not divide $x-yi$, by the first step. So its exponent in $x+yi$ is the same as in $z^2$, which is even. Hence $x+yi$ is a unit times a product of squares.
+
+  *Step 3.* There are integers $m$ and $n$ with $x+yi=(m+ni)^2$. The unit $\varepsilon$ is $1$, $-1$, $i$ or $-i$ [[ring.residues.gaussian-units]]. Let $w=k+li$. If $\varepsilon=\pm i$, then
+  $$x+yi=\pm i\bigl((k^2-l^2)+2kli\bigr),$$
+  and $x=\mp2kl$ is even. But $x$ is odd, since $y$ is even. So $\varepsilon=\pm1$. If $\varepsilon=1$, take $m+ni=w$. If $\varepsilon=-1$, take $m+ni=iw$, since $(iw)^2=-w^2$.
+
+  *Step 4.* The numbers $m$ and $n$ can be chosen with $m>n\ge1$, and then they form the only pair with the required properties. Comparing coordinates in $x+yi=(m+ni)^2$ gives $x=m^2-n^2$ and $y=2mn$. Since $y>0$, the numbers $m$ and $n$ have the same sign. Replacing $m+ni$ by its negative if necessary, we may assume that both are positive. Since $x>0$, we have $m>n$. Taking norms [[ring.residues.gaussian-norm]] gives $z^2=x^2+y^2=(m^2+n^2)^2$, so $z=m^2+n^2$. A common prime divisor of $m$ and $n$ would divide $x$ and $y$, which is impossible. If $m$ and $n$ were both odd, $z$ would be even. By part (c) of [[nt.squares.triples]] the pair is the only one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.pythagorean
+requires:
+- atom: ring.quadratic.gaussian-unique
+  capability: apply
+  reason: Factorise uniquely in $\mathbb Z[i]$.
+- atom: ring.residues.gaussian-units
+  capability: apply
+  reason: Know that the units are $\pm1$ and $\pm i$.
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Compute $z$ from the norm.
+- atom: nt.squares.triples
+  capability: apply
+  reason: Use the parities, the missing common factors and the uniqueness of the pair.
+relations:
+- relation: same-idea-as
+  target: nt.squares.pythagorean.proof-factorise-the-even-side
+  reason: Coprime factors of a square are squares, here in a larger ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: No Gaussian prime divides both $x+yi$ and $x-yi$.
+  title: The two factors have no common prime
+- id: s2
+  output: We have $x+yi=\varepsilon w^2$ with a unit $\varepsilon$ and a Gaussian integer $w$.
+  title: The first factor is a unit times a square
+  after:
+  - s1
+- id: s3
+  output: There are integers $m$ and $n$ with $x+yi=(m+ni)^2$.
+  title: The unit can be removed
+  after:
+  - s2
+- id: s4
+  output: The numbers $m$ and $n$ can be chosen with $m>n\ge1$, and then they form the only pair with the required
+    properties.
+  title: Read off the pair
+  after:
+  - s3
+hypotheses:
+- hypothesis: The triple is primitive.
+  used_in:
+  - s1
+  - s4
+- hypothesis: $y$ is even.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/SumsOfSquares/GaussianSquare.lean
+  declaration: Arche.Lessons.SumsOfSquares.GaussianSquare.gaussian
+  scope: The Bézout calculation shows the Gaussian gcd divides one, and square extraction up to a unit followed
+    by the parity test gives a Gaussian square. Taking absolute values of its same-sign coordinates and computing
+    the norm yields all three formulas and the unique admissible pair.

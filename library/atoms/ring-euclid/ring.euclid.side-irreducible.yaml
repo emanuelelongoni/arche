@@ -1,0 +1,22 @@
+id: ring.euclid.side-irreducible
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Irreducibility of a universal side divisor
+gist: In a domain every universal side divisor has a unit factor in each factorisation.
+body: Let $R$ be an integral domain as in [[ring.forced.domain]]. Every universal side divisor of [[ring.euclid.side]]
+  is irreducible in the sense of [[ring.content.criteria]].
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Exclude nonzero factors of zero.
+- atom: ring.euclid.side
+  capability: read
+  reason: Specify which divisors have the remainder property.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret the factorisation test for irreducibility.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []

@@ -1,0 +1,39 @@
+id: ana.lebesgue.isoperimetric.proof
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: Add a small ball
+gist: The inequality for a sum with a small ball compares the thickened bodies, and for balls it is an equality.
+body: |-
+  *The idea*
+
+  For balls with radii $s$ and $r$ the sum has the radius $s+r$, and the inequality of Brunn and Minkowski is an equality.
+
+  *The argument*
+
+  *Step 1.* We have $\lambda(A_r)\ge\lambda(A^*_r)$. By [[ana.lebesgue.brunn-minkowski]] $\lambda(A_r)^{1/n}\ge\lambda(A)^{1/n}+r\lambda(B)^{1/n}$. Let $A^*$ have the radius $s$. Then $\lambda(A)^{1/n}=s\lambda(B)^{1/n}$. So the right side is $(s+r)\lambda(B)^{1/n}=\lambda(A_r^*)^{1/n}$.
+
+  *Step 2.* The claim on $P$ holds. By the first step $P(A)\ge P(A^*)$. And $P(A^*)$ is the derivative of $(s+r)^n\lambda(B)$ at $r=0$, which is $ns^{n-1}\lambda(B)=n\lambda(B)^{1/n}\lambda(A)^{1-1/n}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.isoperimetric
+requires:
+- atom: ana.lebesgue.brunn-minkowski
+  capability: apply
+  reason: Bound the volume of the thickened body.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\lambda(A_r)\ge\lambda(A^*_r)$.
+  title: Thickening
+- id: s2
+  output: The claim on $P$ holds.
+  title: The surface
+  after:
+  - s1

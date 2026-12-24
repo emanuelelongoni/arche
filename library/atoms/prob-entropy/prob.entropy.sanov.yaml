@@ -1,0 +1,24 @@
+id: prob.entropy.sanov
+kind: statement
+cluster: prob-entropy
+status: draft
+title: Sanov's theorem
+gist: The probability that the observed frequencies look like another distribution decreases exponentially with
+  the relative entropy as its rate.
+body: |-
+  Let $q$ and $X$ be as in [[prob.entropy.types]], and let $\Gamma$ be a set of distributions on $S$. Let $\Gamma^\circ$ be its interior in the space of all distributions on $S$, and $D(\Gamma)=\inf_{p\in\Gamma}D(p\,\|\,q)$, where $\inf\emptyset=\infty$. Then for all $n\ge1$
+  $$P(p_X\in\Gamma)\le(n+1)^se^{-nD(\Gamma)},\qquad\liminf_{n\to\infty}\frac1n\ln P(p_X\in\Gamma)\ge-D(\Gamma^\circ).$$
+
+  If $D(\Gamma^\circ)=D(\Gamma)$, then $\frac1n\ln P(p_X\in\Gamma)\to-D(\Gamma)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.entropy.types
+  capability: read
+  reason: Know the probability of a table of frequencies.
+relations:
+- relation: generalises
+  target: prob.limits.large-deviations
+  reason: There the set has two elements.

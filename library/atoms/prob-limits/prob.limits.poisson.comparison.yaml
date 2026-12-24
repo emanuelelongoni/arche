@@ -1,0 +1,21 @@
+id: prob.limits.poisson.comparison
+kind: comparison
+cluster: prob-limits
+status: draft
+title: A limit or an error bound
+gist: One proof finds the limit from formulas, and the other one places both variables side by side and counts mistakes.
+body: |-
+  The proof [[prob.limits.poisson.proof-by-generating-functions]] is a computation with a product. It gives no error, since it chooses subsequences.
+
+  The proof [[prob.limits.poisson.proof-by-coupling]] gives the error $\sum p_i^2$ for all sets at once. For $n$ trials with the chance $\frac\lambda n$ this is $\frac{\lambda^2}n$. It also shows a general method: to compare two distributions, realise them together so that they agree as often as possible.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- prob.limits.poisson.proof-by-generating-functions
+- prob.limits.poisson.proof-by-coupling
+requires:
+- atom: prob.limits.poisson
+  capability: read
+  reason: Know the law of small numbers.

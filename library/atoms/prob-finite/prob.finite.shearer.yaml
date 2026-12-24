@@ -1,0 +1,18 @@
+id: prob.finite.shearer
+kind: statement
+cluster: prob-finite
+status: draft
+title: Shearer's inequality and shadows of a set
+gist: A set is not much larger than its projections allow, and entropy proves it.
+body: |-
+  (a) Let $X=(X_1,\ldots,X_n)$ be a random variable on a finite probability space, and for $S\subseteq\{1,\ldots,n\}$ let $X_S$ consist of the $X_i$ with $i\in S$. Let $S_1,\ldots,S_m$ be subsets such that every $i$ lies in at least $k$ of them. Then $k\,H(X)\le H(X_{S_1})+\cdots+H(X_{S_m})$.
+
+  (b) (Loomis and Whitney) Let $n\ge2$, let $A$ be a finite subset of a product $E_1\times\cdots\times E_n$, and let $A_i$ be the set that arises from $A$ when the $i$-th coordinate is left out. Then $|A|^{n-1}\le|A_1||A_2|\cdots|A_n|$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Know entropy and its rules.

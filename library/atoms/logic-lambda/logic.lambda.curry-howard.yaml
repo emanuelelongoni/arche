@@ -1,0 +1,22 @@
+id: logic.lambda.curry-howard
+kind: statement
+cluster: logic-lambda
+status: draft
+title: Proofs are terms
+gist: A type can be read as a proposition and a term of this type as a proof of it.
+body: |-
+  Read the basic types as propositions and $A\to B$ as an implication. A *natural deduction* of $B$ from assumptions $\Gamma$ uses three rules: an assumption may be used, from $A\to B$ and $A$ follows $B$, and if $B$ follows from $\Gamma$ and $A$, then $A\to B$ follows from $\Gamma$.
+
+  (a) $B$ can be deduced from the assumptions $A_1,\ldots,A_k$ if and only if there is a term $M$ with $x_1:A_1,\ldots,x_k:A_k\vdash M:B$.
+
+  (b) If $B$ can be deduced, there is a deduction whose term is normal. No basic type can be deduced without assumptions.
+
+  (c) For different basic types $a$ and $b$ the formula $((a\to b)\to a)\to a$ cannot be deduced without assumptions, although it is true for all truth values of $a$ and $b$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.normalisation
+  capability: read
+  reason: Know that typed terms have normal forms.

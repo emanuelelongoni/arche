@@ -1,0 +1,61 @@
+id: ring.seq.interval.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+title: Continuity under ring operations
+gist: The constant function $1$, differences and products stay continuous on the interval.
+body: |-
+  *The idea*
+
+  The ambient ring already supplies all the algebraic identities. The issue is whether an operation might introduce a discontinuity. Sums and products of continuous real functions are continuous at each point, including endpoints with their relative neighbourhoods.
+
+  *The argument*
+
+  *Step 1.* The continuous functions form a subring. Use the pointwise ring [[ring.divisors.functions]] on $[a,b]$. Both constant functions $0$ and $1$ are continuous. If $f$ and $g$ are continuous there, the ordinary continuity laws applied at each $x$ give continuity of the functions
+  $$x\mapsto -f(x),\qquad x\mapsto f(x)+g(x),\qquad x\mapsto f(x)g(x).$$
+  This gives every closure condition in [[ring.seq.roman]].
+
+  *Step 2.* This subring is commutative and has identity the constant function $1$. For every $x$ the real equalities $f(x)g(x)=g(x)f(x)$ and $1\cdot f(x)=f(x)$ hold. Since the operations and the constant $1$ restrict to the continuous functions, the same equations hold there as function identities. $\blacksquare$
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.functions
+  capability: apply
+  reason: Inherit all ring laws from pointwise operations.
+- atom: ring.seq.roman
+  capability: apply
+  reason: Use closure of the continuous functions with both constants.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Constants and closure
+  output: The continuous functions form a subring.
+  after: []
+- id: s2
+  title: Inherited products
+  output: This subring is commutative and has identity the constant function $1$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The functions are real valued and continuous on the given interval.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $a\le b$.
+  used_in: []
+  note: The interval is nonempty in the statement. The same closure argument works on an empty domain.
+lean:
+  path: lean/Arche/Lessons/Rings/FunctionExamples.lean
+  declaration: Arche.FunctionExamples.continuousInterval
+  scope: Constructs the Subring using Continuous.neg, add, mul and continuous_const, characterises membership
+    and projects the commutative ring laws. Works even if the interval is empty.
+proves: ring.seq.interval
+annotations:
+  entry:
+  - Assume the elementary continuity laws for constants, negatives, sums and products.

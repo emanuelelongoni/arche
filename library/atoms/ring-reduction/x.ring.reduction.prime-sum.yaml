@@ -1,0 +1,31 @@
+id: x.ring.reduction.prime-sum
+kind: problem
+cluster: ring-reduction
+status: draft
+title: A prime number of consecutive powers
+gist: Prove irreducibility of a family of sums in the integer polynomial ring.
+body: |-
+  For every positive prime integer $p$ [[ring.content.criteria]], prove that $1+X+\cdots+X^{p-1}$ is irreducible in $\mathbb Z[X]$ [[ring.content.polynomials]]. Try substituting $X+1$ for $X$ and applying Eisenstein’s criterion [[ring.reduction.element]].
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Test the unit factors over the integers.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the exponents in the given sum.
+- atom: ring.reduction.element
+  capability: read
+  reason: Interpret the suggested prime test.
+exercises:
+- atom: ring.reduction.element
+  capability: apply
+- atom: ring.characteristic.middle
+  capability: apply
+cue: named
+difficulty:
+- idea
+- coordination

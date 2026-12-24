@@ -1,0 +1,75 @@
+id: ring.divisors.pairs.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+title: Check each ring law in the two factors
+gist: Every ring identity for pairs reduces to the two identities at matching coordinates.
+body: |-
+  *The idea*
+
+  An operation on pairs must leave a ring element in the coordinate it came from. Adding the first coordinates uses only the addition of $R$, and similarly for $S$. This separation lets the two factors have unrelated operations.
+
+  *The argument*
+
+  *Step 1.* Addition makes $R\times S$ an abelian group with zero $(0_R,0_S)$ and negatives $(-r,-s)$. Both additive groups are abelian by [[ring.divisors.ring]]. Apply [[grp.products.direct-product-group-laws]] to get the group. Commutativity follows from $(r+u,s+v)=(u+r,v+s)$, and adding $(-r,-s)$ gives the stated zero.
+
+  *Step 2.* Multiplication is associative with identity $(1_R,1_S)$. For $x=(r,s),y=(u,v),z=(w,t)$ the two ways of multiplying give
+  $$(xy)z=((ru)w,(sv)t)=(r(uw),s(vt))=x(yz).$$
+  Each factor has a two-sided identity, so $(1_R,1_S)x=(r,s)=x(1_R,1_S)$.
+
+  *Step 3.* Both distributive laws hold. For $x=(r,s),y=(u,v),z=(w,t)$ the factor laws give
+  $$x(y+z)=(r(u+w),s(v+t))=(ru+rw,sv+st)=xy+xz,$$
+  $$(x+y)z=((r+u)w,(s+v)t)=(rw+uw,st+vt)=xz+yz.$$
+
+  *Step 4.* The product is a ring with identity. We have the additive abelian group, associative unital multiplication and both distributive laws required by [[ring.divisors.ring]]. Each comparison keeps the factors in their original order, so the two rings need not be commutative. $\blacksquare$
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Read the laws separately in each factor and collect them for the product.
+- atom: grp.products.direct-product-group-laws
+  capability: apply
+  reason: Take the direct product of the additive groups.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: add
+  title: Build the additive group
+  output: Addition makes $R\times S$ an abelian group with zero $(0_R,0_S)$ and negatives $(-r,-s)$.
+- id: multiply
+  title: Group three factors
+  output: Multiplication is associative with identity $(1_R,1_S)$.
+- id: distribute
+  title: Check both orders
+  output: Both distributive laws hold.
+- id: ring
+  title: Collect the laws
+  output: The product is a ring with identity.
+  after:
+  - add
+  - multiply
+  - distribute
+hypotheses:
+- hypothesis: $R$ and $S$ are rings with identity.
+  used_in:
+  - add
+  - multiply
+  - distribute
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroSides.lean
+  declaration: Arche.ZeroSides.pairs
+  scope: The product operations and constants are definitionally the coordinate operations. Each law is proved
+    by Prod.ext and the factor laws.
+proves: ring.divisors.pairs
+techniques:
+- atom: tech.work-coordinatewise
+  span:
+  - add
+  - distribute
+  citation: Split the ring identities into their first and second coordinates.

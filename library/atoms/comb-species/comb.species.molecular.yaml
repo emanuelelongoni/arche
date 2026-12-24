@@ -1,0 +1,26 @@
+id: comb.species.molecular
+kind: statement
+cluster: comb-species
+status: draft
+title: Species as sums of molecules
+gist: Every species splits in one way into indecomposable ones, and these correspond to subgroups of symmetric groups
+  up to conjugation.
+body: |-
+  A species $M\ne0$ is called *molecular* if $M\cong F+G$ implies $F=0$ or $G=0$, where $0$ is the species without structures.
+
+  (a) For a subgroup $H\le S_n$ let $M_H[U]$ be the set of classes of bijections $\lambda:\{1,\ldots,n\}\to U$, where $\lambda$ and $\lambda h$ are in the same class for $h\in H$. It is empty if $|U|\ne n$. The $M_H$ are the molecular species up to isomorphism, and $M_H\cong M_K$ holds exactly if $H$ and $K$ are conjugate in $S_n$.
+
+  (b) Every species is a sum of molecular ones, with a finite number on each $n$, and the summands are determined up to order and isomorphism.
+
+  For $n=3$ there are four molecular species. They are $X^3$, $X\cdot E_2$, the cyclic orders $C_3$ and the sets $E_3$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.species.species
+  capability: read
+  reason: Know species and their isomorphisms.
+- atom: grp.actions.transitive-is-coset-action
+  capability: read
+  reason: Know that an orbit is determined by a stabiliser.

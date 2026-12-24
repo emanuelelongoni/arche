@@ -1,0 +1,30 @@
+id: x.ring.reduction.prime-square
+kind: problem
+cluster: ring-reduction
+status: draft
+title: A trinomial with a squared prime constant
+gist: Investigate irreducibility when the square of a prime divides the constant term.
+body: |-
+  Let $p$ be a positive prime integer [[ring.content.criteria]] and $n\ge1$ an integer. Prove that the polynomial
+  $$X^n+pX+p^2$$
+  is irreducible in $\mathbb Z[X]$ [[ring.content.polynomials]].
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Test factorisations using units in the integer polynomial ring.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Combine coefficients when two exponents coincide.
+exercises:
+- atom: ring.reduction.monomial-product
+  capability: apply
+- atom: ring.content.maps
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

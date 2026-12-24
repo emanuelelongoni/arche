@@ -1,0 +1,28 @@
+id: x.ring.euclid.prescribe
+kind: problem
+cluster: ring-euclid
+status: draft
+title: A specified value at the units
+gist: Find a Euclidean pair with a prescribed level set.
+body: Given a Euclidean pair [[ring.euclid.norm]] $(R,\delta)$ and $n\in\mathbb N$ including the possibility
+  $n=0$, construct another Euclidean pair $(R,\epsilon)$ for which a nonzero $a$ satisfies $\epsilon(a)=n$
+  exactly when it is a unit [[ring.content.criteria]].
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 41
+  last: 41
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Require the new scale to admit division.
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify which inputs must take the prescribed value.
+exercises:
+- atom: ring.euclid.prescribe
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

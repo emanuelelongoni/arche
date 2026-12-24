@@ -1,0 +1,56 @@
+id: ana.asymptotics.van-der-corput.proof
+kind: proof
+cluster: ana-asymptotics
+status: draft
+title: Cut out the part where the phase is slow
+gist: Integration by parts treats the fast part, and the slow part is short because the derivative of the phase
+  changes quickly.
+body: |-
+  *The idea*
+
+  Where $\varphi'$ is large, positive and negative contributions cancel. Where it is small, only the length of the interval helps.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. $\varphi'$ has a constant sign. We have
+  $$\int_a^be^{i\varphi}\,dt=\int_a^b\frac{i\varphi'e^{i\varphi}}{i\varphi'}\,dt=\Bigl[\frac{e^{i\varphi}}{i\varphi'}\Bigr]_a^b-\int_a^be^{i\varphi}\Bigl(\frac1{i\varphi'}\Bigr)'\,dt.$$
+  The boundary terms are at most $\frac2\mu$. As $\frac1{\varphi'}$ is monotone, the last integral is at most $\int\bigl|\bigl(\frac1{\varphi'}\bigr)'\bigr|=\bigl|\frac1{\varphi'(b)}-\frac1{\varphi'(a)}\bigr|\le\frac1\mu$.
+
+  *Step 2.* Part (b) holds. As $\varphi''$ is continuous, it has a constant sign, so $\varphi'$ is strictly monotone. Let $\delta>0$. The points with $|\varphi'|<\delta$ form an interval whose length is at most $\frac{2\delta}\mu$. The rest consists of at most two intervals with $|\varphi'|\ge\delta$. So by the first step the integral is at most $\frac{2\delta}\mu+\frac6\delta$. For $\delta=\sqrt{3\mu}$ this is $\frac{4\sqrt3}{\sqrt\mu}<\frac8{\sqrt\mu}$.
+
+  *Step 3.* Part (c) holds. Let $E(t)=\int_a^te^{i\varphi}$, so $|E|\le\frac8{\sqrt\mu}$ by the second step. Then $\int_a^bg\,e^{i\varphi}\,dt=g(b)E(b)-\int_a^bg'E\,dt$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.asymptotics.van-der-corput
+requires:
+- atom: ana.integral.parts
+  capability: apply
+  reason: Integrate the oscillating factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Fast phases
+- id: s2
+  output: Part (b) holds.
+  title: Curved phases
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Amplitudes
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Asymptotics/VanDerCorput.lean
+  declaration: Arche.Lessons.Asymptotics.VanDerCorput.vanDerCorput
+  scope: All three bounds follow by integration by parts with the reciprocal derivative, a split at the two signed
+    derivative thresholds of magnitude √(3μ), and integration by parts with the bounded primitive. The continuous
+    derivatives are represented explicitly on the closed interval, and the final numerical inequality gives 8/√μ
+    directly.

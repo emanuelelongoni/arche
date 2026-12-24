@@ -2,13 +2,32 @@ id: grp.products.false-semidirect-of-abelian-is-abelian
 kind: refuted-claim
 cluster: products
 status: draft
+title: A semidirect product of abelian groups need not be abelian
+gist: Commutativity of both factors does not pass to the twisted product.
 body: |-
-  **False: "a semidirect product of two abelian groups is abelian."**
+  *The false claim*
 
-  *Why it is tempting.* A direct product of abelian groups is abelian ([[grp.products.product-abelian-iff]]), and both coordinates are multiplied in abelian groups.
+  Let $N$ and $H$ be abelian groups and $\varphi : H \to \operatorname{Aut}(N)$ a homomorphism. Then the semidirect product $N \rtimes_\varphi H$ is abelian.
+
+  *Why it is tempting*
+
+  A direct product of abelian groups is abelian ([[grp.products.product-abelian-iff]]), and both coordinates are multiplied in abelian groups.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 518
   last: 526
 references:
 - grp.products.product-abelian-iff
+requires:
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: The claim is about the twisted product of pairs, where the first coordinate of a product involves the action.
+relations:
+- relation: contrasts-with
+  target: grp.products.product-abelian-iff
+  reason: For the direct product the conclusion holds; the claim carries it over to a product with a twist.

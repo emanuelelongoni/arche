@@ -1,0 +1,22 @@
+id: prob.limits.normal-numbers
+kind: statement
+cluster: prob-limits
+status: draft
+title: Almost all numbers are normal
+gist: In almost every number every block of digits has the frequency that one expects, in every base.
+body: |-
+  For $b\ge2$ every $x\in[0,1)$ has an expansion $x=\sum_{k\ge1}d_kb^{-k}$ with $d_k\in\{0,\ldots,b-1\}$ in which not all digits from some place on are $b-1$. The number $x$ is *normal* in the base $b$ if for each $m\ge1$ and each block $w$ of $m$ digits
+  $$\frac1n\bigl|\{k\le n:(d_k,\ldots,d_{k+m-1})=w\}\bigr|\to\frac1{b^m}.$$
+  Almost all $x\in[0,1)$, for the Lebesgue measure, are normal in all bases $b\ge2$ at once.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: x.ana.measure.digits
+  capability: read
+  reason: Know the case of single decimal digits.
+relations:
+- relation: generalises
+  target: x.ana.measure.digits
+  reason: There single digits in base ten are counted.

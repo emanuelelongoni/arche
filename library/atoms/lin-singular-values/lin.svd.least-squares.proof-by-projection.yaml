@@ -1,0 +1,57 @@
+id: lin.svd.least-squares.proof-by-projection
+kind: proof
+cluster: lin-singular-values
+status: draft
+title: The foot of the perpendicular
+gist: The nearest point of a subspace is where the connecting vector is perpendicular to the subspace.
+body: |-
+  *The idea*
+
+  The vectors $Ay$ fill the image of $A$. So the question is which point of this subspace is nearest to $b$. It is the foot of the perpendicular.
+
+  *The argument*
+
+  Let $W$ be the image of $A$. By [[lin.spectral.orthonormal-basis]] write $b=c+d$ with $c\in W$ and $d\in W^\perp$.
+
+  *Step 1.* A column $x$ satisfies (a) if and only if $Ax=c$. For every $y$ the vector $Ay-c$ lies in $W$, so $\|Ay-b\|^2=\|Ay-c\|^2+\|d\|^2$. Since $c=Ay$ for some $y$, the least value is $\|d\|^2$, and it is reached exactly when $Ay=c$.
+
+  *Step 2.* We have $Ax=c$ if and only if $A^*Ax=A^*b$. Since $Ax\in W$, the equation $Ax=c$ holds exactly when $Ax-b$ is perpendicular to $W$. Indeed $Ax-b=(Ax-c)-d$, where $d\in W^\perp$, and $W\cap W^\perp=\{0\}$. The condition says $\langle Ay,Ax-b\rangle=\langle y,A^*(Ax-b)\rangle=0$ for every $y$, that is, $A^*(Ax-b)=0$.
+
+  *Step 3.* A solution exists, and $Ax=c$ for each solution. Since $c$ lies in the image of $A$, some $x$ satisfies $Ax=c$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.svd.least-squares
+requires:
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: Split $b$ along the image of $A$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A column $x$ satisfies (a) if and only if $Ax=c$.
+  title: Minimise by Pythagoras
+- id: s2
+  output: We have $Ax=c$ if and only if $A^*Ax=A^*b$.
+  title: Recognise the condition
+  after:
+  - s1
+- id: s3
+  output: A solution exists, and $Ax=c$ for each solution.
+  title: Existence
+  after:
+  - s1
+hypotheses:
+- hypothesis: The field is $\mathbb R$ or $\mathbb C$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/SingularValues/LeastSquares.lean
+  declaration: Arche.Lessons.SingularValues.LeastSquares.projection
+  scope: Orthogonal decomposition and Pythagoras identify minimizers with the preimages of the projected point.
+    The adjoint kernel identity gives the normal equations, existence and uniqueness of the fitted vector.

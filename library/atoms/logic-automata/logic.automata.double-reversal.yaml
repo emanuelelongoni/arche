@@ -1,0 +1,21 @@
+id: logic.automata.double-reversal
+kind: statement
+cluster: logic-automata
+status: draft
+title: Minimal by turning around twice
+gist: Reverse an automaton and make it deterministic, do the same again, and the smallest automaton appears.
+body: For an automaton $A$ let $A^r$ be the automaton with all arrows reversed and with initial and accepting states
+  exchanged. Let $D(A)$ be the deterministic automaton of subsets, restricted to the subsets that can be reached.
+  If $A$ is any automaton for $L$, then $D\bigl(D(A^r)^r\bigr)$ is the deterministic automaton for $L$ with the
+  smallest number of states.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.myhill-nerode
+  capability: read
+  reason: Know the smallest automaton of a language.
+- atom: logic.automata.determinise
+  capability: read
+  reason: Know the construction with subsets.

@@ -1,0 +1,22 @@
+id: logic.sets.aronszajn
+kind: statement
+cluster: logic-sets
+status: draft
+title: A high and narrow tree
+gist: There is a tree with uncountably many levels, all of them countable, and without a path through all levels.
+body: |-
+  There is a set $T$ of injective maps $t:\alpha\to\mathbb N$ with $\alpha<\omega_1$ and the following properties.
+
+  (a) If $t:\alpha\to\mathbb N$ is in $T$ and $\beta<\alpha$, then the restriction of $t$ to $\beta$ is in $T$.
+
+  (b) For each $\alpha<\omega_1$ the number of maps $\alpha\to\mathbb N$ in $T$ is countable and not zero.
+
+  (c) There is no uncountable subset of $T$ in which of any two maps one continues the other.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.omega-one
+  capability: read
+  reason: Know the first uncountable ordinal.

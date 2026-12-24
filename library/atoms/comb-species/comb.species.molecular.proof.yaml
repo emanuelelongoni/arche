@@ -1,0 +1,40 @@
+id: comb.species.molecular.proof
+kind: proof
+cluster: comb-species
+status: draft
+title: Orbits
+gist: A molecular species has all its structures in a single orbit of one symmetric group.
+body: |-
+  *The idea*
+
+  Structures on $\{1,\ldots,n\}$ with the transports are a set with an action of $S_n$, and it is a disjoint union of orbits.
+
+  *The argument*
+
+  *Step 1.* A species is the sum of the subspecies that belong to the orbits of $S_n$ on $F[\{1,\ldots,n\}]$ for all $n$. For an orbit $O$ and a set $U$ with $n$ elements let $F_O[U]$ be the set of all $F[\sigma](a)$ with $a\in O$ and $\sigma:\{1,\ldots,n\}\to U$. These sets are disjoint for different orbits, and they are preserved by transports. A species with a single orbit is molecular, since a summand would contain a union of orbits. So the molecular species are those with one orbit, and part (b) follows. The number of orbits of each type is determined by $F$.
+
+  *Step 2.* Part (a) holds. Let $M$ have a single orbit with $a\in M[\{1,\ldots,n\}]$, and let $H$ be the stabiliser of $a$. The map that sends the class of $\lambda$ to $M[\lambda](a)$ is an isomorphism $M_H\cong M$. In $M_H$ the stabiliser of the class of the identity is $H$. If $M_H\cong M_K$, the two actions of $S_n$ have the same stabilisers, and those of the points of one orbit are conjugate. If $K=gHg^{-1}$, then $K$ is the stabiliser of another point of the orbit, so $M_K\cong M_H$. For $n=3$ the subgroups up to conjugation are the trivial one, the one of order $2$, $A_3$ and $S_3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.species.molecular
+requires:
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: Identify an orbit with the cosets of a stabiliser.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A species is the sum of the subspecies that belong to the orbits of $S_n$ on $F[\{1,\ldots,n\}]$ for all
+    $n$.
+  title: Species and actions
+- id: s2
+  output: Part (a) holds.
+  title: Classification
+  after:
+  - s1

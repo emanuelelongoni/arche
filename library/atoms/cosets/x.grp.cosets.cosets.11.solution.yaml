@@ -3,29 +3,78 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
-  **Answer.** (a) The cosets of $\mathbb{T}$ are the circles about $0$ of positive radius; the cosets of $\mathbb{R}_{>0}$ are the open rays from $0$. (c) $\mathbb{R}_{>0}$ is a transversal of $\mathbb{T}$, and $\mathbb{T}$ is a transversal of $\mathbb{R}_{>0}$.
+  *Answer*
 
-  (a) This is [[grp.cosets.eg-geometric-cosets]]: $z\mathbb{T}$ is the circle of radius $|z|$ about $0$, because $|zw| = |z||w|$, and $z\mathbb{R}_{>0}$ is the set of positive multiples of $z$, the open ray from $0$ through $z$. The group is abelian, so left and right cosets agree.
+  (a) The cosets of $\mathbb{T}$ are the circles about $0$ of positive radius; the cosets of $\mathbb{R}_{>0}$ are the open rays from $0$.
 
-  (b) Take the circle of radius $\rho > 0$ and the ray through $z \ne 0$. A point of the ray is $tz$ with $t > 0$, and it lies on the circle exactly when $t|z| = \rho$, that is, $t = \rho/|z|$. So the circle and the ray meet in the single point $\rho z / |z|$.
+  (b) The circle of radius $\rho$ and the ray through $z$ meet in the single point $\rho z/|z|$.
 
-  (c) Take the ray through $1$, which is $\mathbb{R}_{>0}$ itself: by (b) it meets every circle about $0$ once, so it is a transversal of $\mathbb{T}$. Take the circle of radius $1$, which is $\mathbb{T}$ itself: it meets every ray once, so it is a transversal of $\mathbb{R}_{>0}$. Both are subgroups. By [[grp.cosets.transversal]], every $w \ne 0$ is $t u$ with $t > 0$ and $|u| = 1$ in exactly one way, namely $t = |w|$ and $u = w/|w|$: the polar form.
+  (c) $\mathbb{R}_{>0}$ is a transversal of $\mathbb{T}$, and $\mathbb{T}$ is a transversal of $\mathbb{R}_{>0}$.
+
+  *The idea*
+
+  The modulus and the direction give complementary representatives.
+
+  *The argument*
+
+  **(a)**
+
+  *Step 1.* The cosets of $\mathbb{T}$ are circles and the cosets of $\mathbb{R}_{>0}$ are rays. This is [[grp.cosets.eg-geometric-cosets]]: $z\mathbb{T}$ is the circle of radius $|z|$ about $0$, because $|zw| = |z||w|$, and $z\mathbb{R}_{>0}$ is the set of positive multiples of $z$, the open ray from $0$ through $z$. The group is abelian, so left and right cosets agree.
+
+  **(b)**
+
+  *Step 2.* Each circle about $0$ meets each open ray from $0$ in exactly one point. Take the circle of radius $\rho > 0$ and the ray through $z \ne 0$. A point of the ray is $tz$ with $t > 0$, and it lies on the circle exactly when $t|z| = \rho$, that is, $t = \rho/|z|$. So the circle and the ray meet in the single point $\rho z / |z|$.
+
+  **(c)**
+
+  *Step 3.* Each of the two subgroups is a transversal of the other. Take the ray through $1$, which is $\mathbb{R}_{>0}$ itself: by (b) it meets every circle about $0$ once, so it is a transversal ([[grp.cosets.transversal]]) of $\mathbb{T}$. Take the circle of radius $1$, which is $\mathbb{T}$ itself: it meets every ray once, so it is a transversal of $\mathbb{R}_{>0}$. Both are subgroups. By [[grp.cosets.transversal-unique-factorisation]], every $w \ne 0$ is $t u$ with $t > 0$ and $|u| = 1$ in exactly one way, namely $t = |w|$ and $u = w/|w|$: the polar form. $\blacksquare$
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 715
   last: 738
 solves: x.grp.cosets.cosets.11
-techniques: []
+techniques:
+- atom: tech.choose-a-transversal
+  citation: The coordinates specify one representative.
+  span:
+  - s3
 references:
 - grp.cosets.eg-geometric-cosets
 - grp.cosets.transversal
+- grp.cosets.transversal-unique-factorisation
 - grp.products.internal-direct-product
 - grp.zoo.circle
 annotations:
-  technique_note:
-  - None from the registry. The cosets are read off from the definition, and (b) solves one equation in
-    $t$.
   related_uses:
-  - Two subgroups each of which is a transversal of the other, meeting only in the identity, give a decomposition
-    of the group as a product; here $\mathbb{C}^\times$ is the internal direct product of $\mathbb{R}_{>0}$
-    and $\mathbb{T}$ ([[grp.products.internal-direct-product]]). The circle group is [[grp.zoo.circle]].
+  - Two subgroups each of which is a transversal of the other, meeting only in the identity, give a decomposition of the group as a product; here $\mathbb{C}^\times$ is the internal direct product of $\mathbb{R}_{>0}$ and $\mathbb{T}$ ([[grp.products.internal-direct-product]]). The circle group is [[grp.zoo.circle]].
+title: Polar coordinates as transversals
+gist: Circles and rays are the two coset families and supply reciprocal transversals.
+steps:
+- id: s1
+  output: The two families are circles and rays.
+- id: s2
+  output: Each circle meets each ray exactly once.
+- id: s3
+  output: Each subgroup represents the cosets of the other.
+hypotheses:
+- hypothesis: The complex numbers under consideration are nonzero
+  used_in:
+  - s1
+  - s2
+  - s3
+parts:
+- id: answer
+  title: Answer
+- id: idea
+  title: The idea
+  reason: Modulus and direction give separate coordinates.
+- id: argument
+  title: The argument
+  reason: Their unique intersection identifies the representatives.
+requires:
+- atom: grp.cosets.eg-geometric-cosets
+  capability: apply
+  reason: States that the cosets of $\mathbb{T}$ are the circles about $0$ and the cosets of $\mathbb{R}_{>0}$ the open rays from $0$.
+- atom: grp.cosets.transversal-unique-factorisation
+  capability: apply
+  reason: Turns the two transversals into the unique polar form $w=tu$.

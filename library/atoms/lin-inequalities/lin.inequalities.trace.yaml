@@ -1,0 +1,23 @@
+id: lin.inequalities.trace
+kind: statement
+cluster: lin-inequalities
+status: draft
+title: Von Neumann's trace inequality
+gist: The trace of a product is largest if the two matrices are lined up, the largest eigenvalue with the largest.
+body: |-
+  (a) Let $A$ and $B$ be Hermitian $n$ by $n$ matrices with the eigenvalues $\alpha_1\ge\cdots\ge\alpha_n$ and $\beta_1\ge\cdots\ge\beta_n$. Then
+  $$\sum_i\alpha_i\beta_{n+1-i}\le\operatorname{tr}(AB)\le\sum_i\alpha_i\beta_i.$$
+
+  (b) Let $A$ and $B$ be complex $n$ by $n$ matrices with the singular values $\sigma_1\ge\cdots\ge\sigma_n$ and $\tau_1\ge\cdots\ge\tau_n$. Then
+  $$|\operatorname{tr}(AB)|\le\sum_i\sigma_i\tau_i.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.svd.existence
+  capability: read
+  reason: Know singular values.
+- atom: lin.inequalities.majorisation
+  capability: read
+  reason: Compare lists of numbers.

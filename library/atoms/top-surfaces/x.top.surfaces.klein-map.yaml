@@ -1,0 +1,24 @@
+id: x.top.surfaces.klein-map
+kind: problem
+cluster: top-surfaces
+status: draft
+title: A map with 168 symmetries
+gist: Use a simple group to construct a map of genus three that reaches the bound.
+body: Let $\Gamma$ be the group of the matrices with determinant $1$ over $\mathbb F_7$ modulo $\pm1$. It has $168$
+  elements. Let $x=\pm\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ and $y=\pm\begin{pmatrix}0&-1\\1&1\end{pmatrix}$. On
+  $D=\Gamma$ let $\sigma(d)=dy$ and $\alpha(d)=dx$. Show that this is a map, find the numbers of its vertices, edges
+  and faces and its genus, and show that its symmetry group reaches the bound $84(g-1)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.surfaces.symmetries
+  capability: read
+  reason: Know the bound for symmetries.
+exercises:
+- atom: top.surfaces.symmetries
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

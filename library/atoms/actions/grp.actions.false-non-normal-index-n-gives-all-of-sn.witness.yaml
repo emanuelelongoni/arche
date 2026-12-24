@@ -3,9 +3,13 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
-  In $D_4$, with $r$ a rotation of order $4$ and $s$ a reflection, let $H = \lbrace e, s \rbrace$, of index $4$. Then $rHr^{-1} = \lbrace e, r^2s \rbrace \ne H$, so $H$ is not normal, and the core of $H$ is $\lbrace e \rbrace$. So $G/N$ is $D_4$ itself, of order $8$, not $S_4$, of order $24$.
+  *The subgroup*
 
-  *Where the argument fails.* Part 2 of [[grp.actions.n-factorial]] gives a transitive subgroup of $S_n$ and nothing more. In $S_3$ the only subgroups whose order is a multiple of $3$ are $A_3$ and $S_3$, which is why $n = 3$ leaves no room. In $S_4$ there are subgroups of orders $4$, $8$, $12$ and $24$ that are transitive, and each order occurs as $[G : N]$ (Exercise 10).
+  In $D_4$, with $r$ a rotation of order $4$ and $s$ a reflection, let $H = \lbrace e, s \rbrace$, of index $4$. Then $rHr^{-1} = \lbrace e, r^2s \rbrace \ne H$, so $H$ is not normal, and the core of $H$ is $\lbrace e \rbrace$. So, with $G = D_4$ and $N$ the core of $H$, the quotient $G/N$ is $D_4$ itself, of order $8$, not $S_4$, of order $24$.
+
+  *Where the argument fails*
+
+  [[grp.actions.n-factorial]], in its part on the index of the core, gives a transitive subgroup of $S_n$ and nothing more. In $S_3$ the only subgroups whose order is a multiple of $3$ are $A_3$ and $S_3$, which is why $n = 3$ leaves no room. In $S_4$ there are subgroups of orders $4$, $8$, $12$ and $24$ that are transitive, and each order occurs as $[G : N]$; finding a group for each is the problem [[x.grp.actions.n-factorial.10]].
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 378
@@ -13,3 +17,23 @@ source:
 refutes: grp.actions.false-non-normal-index-n-gives-all-of-sn
 references:
 - grp.actions.n-factorial
+- x.grp.actions.n-factorial.10
+title: A reflection subgroup of $D_4$
+gist: A subgroup of order two and index four in $D_4$ is not normal and has trivial core, so the quotient has eight elements and not twenty-four.
+parts:
+- id: object
+  title: The subgroup
+- id: failure
+  title: Where the argument fails
+  reason: Past index three the symmetric group has several transitive subgroups whose orders the divisibilities allow.
+requires:
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: It supplies what is true in place of the claim, a transitive subgroup of $S_4$ of order $[G:N]$.
+- atom: grp.cosets.core
+  capability: apply
+  reason: The core lies in two conjugates of $H$ that meet only in the identity.
+relations:
+- relation: illuminates
+  target: x.grp.actions.n-factorial.10
+  reason: The problem asks for every value of the index of the core at index 4, of which this witness realises 8.

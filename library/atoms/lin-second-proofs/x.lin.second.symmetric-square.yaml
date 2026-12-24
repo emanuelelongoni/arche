@@ -1,0 +1,29 @@
+id: x.lin.second.symmetric-square
+kind: problem
+cluster: lin-second-proofs
+status: draft
+title: Matrices that are self-adjoint for some form
+gist: Decide which real matrices become symmetric in a suitable basis and which are self-adjoint for some form.
+body: |-
+  Let $A$ be a real $n\times n$ matrix.
+
+  (a) Show that $A$ is similar to a symmetric matrix if and only if $A=S_1S_2$ with symmetric matrices of which $S_1$ is positive definite.
+
+  (b) Write $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ as a product of two real symmetric matrices. Why can neither of them be positive definite?
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.second.transpose
+  capability: read
+  reason: Know the form for which a matrix is self-adjoint.
+- atom: lin.spectral.real-spectral
+  capability: read
+  reason: Know that symmetric real matrices are diagonalisable.
+exercises:
+- atom: lin.second.transpose
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

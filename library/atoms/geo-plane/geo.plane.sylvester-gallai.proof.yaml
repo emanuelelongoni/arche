@@ -1,0 +1,51 @@
+id: geo.plane.sylvester-gallai.proof
+kind: proof
+cluster: geo-plane
+status: draft
+title: The smallest distance
+gist: Among all pairs of a point and a line that does not contain it take one with the smallest distance.
+body: |-
+  *The idea*
+
+  If a line contained three points of $M$, two of them would be on the same side of the foot of a perpendicular. Then one would find a smaller distance.
+
+  *The argument*
+
+  *Step 1.* There are a line $\ell$ through at least two points of $M$ and a point $P\in M$ not on $\ell$ with the smallest possible distance $h>0$. There are only finitely many such lines and points, and at least one pair.
+
+  *Step 2.* The line $\ell$ contains exactly two points of $M$. Let $Q$ be the foot of the perpendicular from $P$ to $\ell$. If $\ell$ contained three points of $M$, two of them, $X$ and $Y$, would be on the same side of $Q$, where $Q$ itself is allowed. Let $X$ be the one closer to $Q$. So $0\le|QX|<|QY|$. The line $PY$ contains two points of $M$, and $X$ is not on it. The distance from $X$ to it is
+  $$|XY|\cdot\sin\angle QYP=|XY|\cdot\frac h{|PY|}.$$
+  As $|XY|\le|QY|<|PY|$, this is smaller than $h$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.sylvester-gallai
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are a line $\ell$ through at least two points of $M$ and a point $P\in M$ not on $\ell$ with the
+    smallest possible distance $h>0$.
+  title: The smallest distance
+- id: s2
+  output: The line $\ell$ contains exactly two points of $M$.
+  title: At most two points on the line
+  after:
+  - s1
+hypotheses:
+- hypothesis: $M$ is finite.
+  used_in:
+  - s1
+- hypothesis: The points of $M$ do not all lie on one line.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/SylvesterGallai.lean
+  declaration: Arche.Lessons.PlaneGeometry.SylvesterGallai.ordinary
+  scope: For a finite set with a nonincident triple, minimize squared perpendicular distance in complex coordinates.
+    Selecting the nearer point on the same side of the foot gives a strictly smaller positive distance if the line
+    contains a third point.

@@ -1,0 +1,28 @@
+id: dev.grp.homs.kernel.which-subgroups.check-05
+development: dev.grp.homs.kernel.which-subgroups
+about:
+  atom: grp.homs.canonical-projection
+capability: apply
+form: table
+question: |-
+  Let $G = \mathbb{Z}/12$ under addition. Every subgroup $N$ of $G$ is normal, because $g + N = N + g$ in an abelian group. For each $N$ below let $\pi \colon G \to G/N$ be the canonical projection. Give the order of $G/N$, and the number of elements $x \in G$ with $\pi(x) = \pi(7)$.
+table:
+  columns: ['Order of $G/N$', 'Number of $x$ with $\pi(x) = \pi(7)$']
+  rows:
+  - label: '$N = \lbrace 0, 6 \rbrace$'
+    answers: [6, 2]
+  - label: '$N = \lbrace 0, 4, 8 \rbrace$'
+    answers: [4, 3]
+  - label: '$N = \lbrace 0, 3, 6, 9 \rbrace$'
+    answers: [3, 4]
+explanation: |-
+  The order of $G/N$ is $|G| / |N|$, by part 3 of the theorem on the quotient group: $12/2 = 6$, $12/3 = 4$ and $12/4 = 3$.
+
+  The elements $x$ with $\pi(x) = \pi(7)$ form the fibre of $\pi$ over the coset $7 + N$, and by the statement that fibre is the coset $7 + N$ itself. The three cosets are $\lbrace 7, 1 \rbrace$, $\lbrace 7, 11, 3 \rbrace$ and $\lbrace 7, 10, 1, 4 \rbrace$, with $2$, $3$ and $4$ elements.
+lean:
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check05.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check05.certificate
+  scope: "Constructs the three listed subgroups of ZMod 12 and counts both quotient orders and projection fibres through 7. The pairs are (6,2), (4,3) and (3,4)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

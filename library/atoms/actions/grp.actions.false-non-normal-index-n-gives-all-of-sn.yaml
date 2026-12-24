@@ -3,11 +3,39 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "if a subgroup $H$ of index $n$ is not normal, then $G/\operatorname{core}_G(H)$ is isomorphic to $S_n$."**
+  *The false claim*
 
-  *Why it is tempting.* It is true for $n = 3$. There $[G : N]$ is a multiple of $3$ dividing $6$, so it is $3$ or $6$; it is $3$ exactly when $H = N$ is normal; so a subgroup of index $3$ that is not normal has $[G : N] = 6$ and $G/N \cong S_3$. Both the second case of the opening pair and the example of $S_4$ above are of this kind.
+  If a subgroup $H$ of index $n$ in a group $G$ is not normal, then $G/\operatorname{core}_G(H)$ is isomorphic to $S_n$.
+
+  *Why it is tempting*
+
+  It is true for $n = 3$. There $[G : N]$, with $N$ the core of $H$, is a multiple of $3$ dividing $6$, so it is $3$ or $6$; it is $3$ exactly when $H = N$ is normal; so a subgroup of index $3$ that is not normal has $[G : N] = 6$ and $G/N \cong S_3$. Both the second case of [[grp.actions.pair-twelve-elements-on-three-cosets]] and the example [[grp.actions.eg-s4-on-cosets-of-d4]] are of this kind.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 378
   last: 386
-references: []
+references:
+- grp.actions.eg-s4-on-cosets-of-d4
+- grp.actions.pair-twelve-elements-on-three-cosets
+title: A subgroup that is not normal need not give all of $S_n$
+gist: For index three the quotient by the core of a subgroup that is not normal is all of $S_3$, and the claim extends this to every index.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Index three is the one case in which the two divisibilities leave no other choice.
+requires:
+- atom: grp.actions.n-factorial
+  capability: read
+  reason: The claim is about the quotient by the core that it places inside $S_n$.
+relations:
+- relation: contrasts-with
+  target: grp.actions.index-three
+  reason: That theorem is the claim for n = 3, where it is true.
+- relation: illuminates
+  target: grp.actions.pair-twelve-elements-on-three-cosets
+  reason: The second of its two cases is a subgroup of index 3 that is not normal, with all six permutations of the cosets produced.
+- relation: illuminates
+  target: grp.actions.eg-s4-on-cosets-of-d4
+  reason: There too the index is 3, the subgroup is not normal, and the quotient by the core is S_3.

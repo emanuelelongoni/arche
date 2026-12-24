@@ -1,0 +1,19 @@
+id: prob.chains.shuffle
+kind: statement
+cluster: prob-chains
+status: draft
+title: How often must one shuffle?
+gist: If the top card is put back at a random place, a deck of n cards is well mixed after a little more than n
+  log n steps.
+body: A deck has $n\ge2$ cards. In each step the top card is taken and put back at one of the $n$ places, each with
+  probability $\frac1n$, independently of the past. For a set $B$ of orders of the cards let $U(B)=\frac{|B|}{n!}$.
+  If $c\ge0$ and $k\ge n\log n+cn$, then for every $B$ the probability that the order after $k$ steps is in $B$
+  differs from $U(B)$ by at most $e^{-c}$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.coupons
+  capability: read
+  reason: Know the time to complete a collection.

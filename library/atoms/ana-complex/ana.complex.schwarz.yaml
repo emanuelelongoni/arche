@@ -1,0 +1,17 @@
+id: ana.complex.schwarz
+kind: statement
+cluster: ana-complex
+status: draft
+title: Schwarz's lemma
+gist: A holomorphic map of the disc into itself that fixes the centre cannot move points outwards.
+body: Let $D$ be the open disc with the centre $0$ and the radius $1$. Let $f:D\to D$ be holomorphic with $f(0)=0$.
+  Then $|f(z)|\le|z|$ for all $z\in D$, and $|f'(0)|\le1$. If $|f(z)|=|z|$ for some $z\ne0$, or $|f'(0)|=1$, then
+  there is a number $c$ with $|c|=1$ and $f(z)=cz$ for all $z$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.open-mapping
+  capability: read
+  reason: Know the maximum principle.

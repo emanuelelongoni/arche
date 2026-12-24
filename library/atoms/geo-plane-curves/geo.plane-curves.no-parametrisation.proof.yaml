@@ -1,0 +1,43 @@
+id: geo.plane-curves.no-parametrisation.proof
+kind: proof
+cluster: geo-plane-curves
+status: draft
+title: The derivative is perpendicular to the gradient too
+gist: The gradient at a point of the curve is perpendicular to the point and to its derivative, so it is proportional
+  to their cross product, and the degrees do not fit.
+body: |-
+  *The idea*
+
+  Let $\gamma=(u,v,w)$ and $\gamma'=(u',v',w')$. Both are perpendicular to $\nabla F(\gamma)$. In a space of dimension three this leaves only one direction for $\nabla F(\gamma)$.
+
+  *The argument*
+
+  *Step 1.* There is a polynomial $h\in k[t]$ with $\gamma\times\gamma'=h\,\nabla F(\gamma)$. By Euler's formula $\gamma\cdot\nabla F(\gamma)=dF(\gamma)=0$. The derivative of $F(\gamma(t))=0$ is $\gamma'\cdot\nabla F(\gamma)=0$. So over the field $k(t)$ the vector $\gamma\times\gamma'$ is a multiple of $\nabla F(\gamma)\ne0$ by some $h\in k(t)$. At each $t_0\in k$ we have $\gamma(t_0)\ne0$, so some component of $\nabla F(\gamma)$ is not $0$ at $t_0$. So $h$ has no pole at $t_0$, and it is a polynomial.
+
+  *Step 2.* $h=0$. Let $e$ be the greatest degree of $u,v,w$, and let $e\ge1$. The components of $\gamma\times\gamma'$, like $vw'-wv'$, have a degree of at most $2e-2$, because the terms with $t^{2e-1}$ cancel. Let $\gamma_\infty\ne0$ be the vector of the coefficients of $t^e$. The coefficient of $t^{(d-1)e}$ in $\nabla F(\gamma)$ is $\nabla F(\gamma_\infty)$. From $F(\gamma)=0$ we get $F(\gamma_\infty)=0$, and in any case $\nabla F(\gamma_\infty)\ne0$. So some component of $\nabla F(\gamma)$ has the degree $(d-1)e\ge2e$. So $h\ne0$ is impossible.
+
+  *Step 3.* $\gamma$ is constant. Let $u\ne0$, after a permutation. By the second step $uv'-vu'=0$, so $\bigl(\frac vu\bigr)'=0$, and $\frac vu$ is constant, as the characteristic is $0$. In the same way $\frac wu$ is constant. So $u,v,w$ are constant multiples of $u$. As they have no common zero, $u$ is constant. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.plane-curves.no-parametrisation
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a polynomial $h\in k[t]$ with $\gamma\times\gamma'=h\,\nabla F(\gamma)$.
+  title: The cross product
+- id: s2
+  output: $h=0$.
+  title: Degrees
+  after:
+  - s1
+- id: s3
+  output: $\gamma$ is constant.
+  title: Constant curves
+  after:
+  - s2

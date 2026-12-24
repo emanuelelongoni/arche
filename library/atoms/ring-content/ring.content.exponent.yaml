@@ -1,0 +1,40 @@
+id: ring.content.exponent
+kind: definition
+cluster: ring-content
+status: draft
+title: Prime exponents of fractions
+gist: The exponent of a fraction is the numerator count minus the denominator count in a prime class. At zero
+  it is infinite.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. For a prime $p$ of $R$ [[ring.content.criteria]], count all factors associate to $p$ [[ring.factors.associates]] together. Write $m_p(a)$ for this count in a nonzero $a\in R$, counting $0$ occurrences in a unit. Unique factorisation and [[ring.content.ufd]] allow us to count prime factors this way.
+
+  For $x\ne0$ fix a representation $x=a/b$. The difference below is independent of that choice by [[ring.content.reduced]]. Define
+  $$v_p(x)=m_p(a)-m_p(b),\qquad v_p(0)=+\infty.$$
+  We also write $\exp_p$ for $v_p$. For example, $12/18=(2^2\cdot3)/(2\cdot3^2)$ gives $v_2=1$ and $v_3=-1$. The primes belong to $R$ even though the values being factored lie in $K$.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Count multiplicities in an irreducible list.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Write each nonzero value as a quotient of nonzero base elements.
+- atom: ring.content.criteria
+  capability: read
+  reason: Locate the primes in the base ring.
+- atom: ring.factors.associates
+  capability: read
+  reason: Collect factors from the same associate class.
+- atom: ring.content.ufd
+  capability: apply
+  reason: Replace irreducibles by primes when counting.
+relations:
+- target: ring.content.field-primes
+  reason: Passing to the field would leave no prime elements to count.
+  relation: illuminates
+- target: ring.content.reduced
+  reason: The count is independent of the fixed representative.
+  relation: illuminates

@@ -1,0 +1,16 @@
+id: geo.packing.greedy
+kind: statement
+cluster: geo-packing
+status: draft
+title: A packing that cannot be extended
+gist: If no further ball fits, then balls of twice the radius cover the space, and this gives a lower bound for
+  the density.
+body: In each dimension $n\ge1$ there is a packing with the upper density at least $2^{-n}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.packing.density
+  capability: read
+  reason: Know packings and their density.

@@ -1,0 +1,61 @@
+id: ana.duality.reflexive.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: Separate in the bidual
+gist: A point of the bidual ball outside the closure of the ball could be separated from it by an element of the
+  dual, which is impossible.
+body: |-
+  *The idea*
+
+  The weak-star topology of $X^{**}$ restricted to $J(X)\cong X$ is the weak topology of $X$.
+
+  *The argument*
+
+  By [[ana.duality.extension]] there is for each $x\ne0$ some $f$ with $\|f\|=1$ and $f(x)=\|x\|$. So $\|Jx\|=\|x\|$.
+
+  *Step 1.* Every linear function $F$ on $X^{**}$ that is continuous for the weak-star topology has the form $F(\psi)=\psi(f)$ with $f\in X^*$. There are $f_1,\ldots,f_k$ and $C$ with $|F(\psi)|\le C\max|\psi(f_i)|$. So $F$ vanishes where all $\psi(f_i)$ vanish. By linear algebra $F(\psi)=\sum c_i\psi(f_i)$. Let $f=\sum c_if_i$.
+
+  *Step 2.* Part (a) holds. Let $C$ be the closure of $J(B)$. It is convex. Suppose that $\psi$ with $\|\psi\|\le1$ does not belong to it. By (c) of [[ana.duality.separation]] and the first step there is $f\in X^*$ with $\psi(f)>\sup_{x\in B}f(x)=\|f\|$. This contradicts $\|\psi\|\le1$.
+
+  *Step 3.* Part (b) holds. If $B$ is weakly compact, $J(B)$ is weak-star compact and so closed. By (a) it is the whole unit ball of $X^{**}$. So $J$ is surjective. Conversely, if $J$ is surjective, it is a homeomorphism from $B$ with the weak topology to the unit ball of $X^{**}$ with the weak-star topology, and this ball is compact by [[ana.duality.alaoglu]].
+
+  *Step 4.* Part (c) holds. For $1<p<\infty$ let $\psi\in(\ell^p)^{**}$. By [[ana.duality.sequence-spaces]] $y\mapsto\psi(\varphi_y)$ is a continuous linear function on $\ell^q$. So there is $x\in\ell^p$ with $\psi(\varphi_y)=\sum x_ny_n=\varphi_y(x)$ for all $y$. So $\psi=Jx$. The dual of $c_0$ is $\ell^1$, and that of $\ell^1$ is $\ell^\infty$. The sequence $(1,1,\ldots)$ gives an element of $(c_0)^{**}$ that does not come from $c_0$. If $\ell^1$ were reflexive, each element of $(\ell^\infty)^*$ would be given by an element of $\ell^1$, against (c) of the same atom. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.duality.reflexive
+requires:
+- atom: ana.duality.separation
+  capability: apply
+  reason: Separate a point from the closure of the ball.
+- atom: ana.duality.alaoglu
+  capability: apply
+  reason: Use that the ball of the bidual is compact.
+- atom: ana.duality.sequence-spaces
+  capability: apply
+  reason: Identify the duals of sequence spaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every linear function $F$ on $X^{**}$ that is continuous for the weak-star topology has the form $F(\psi)=\psi(f)$
+    with $f\in X^*$.
+  title: Weak-star continuous functions
+- id: s2
+  output: Part (a) holds.
+  title: The ball is dense
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Compactness
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Sequence spaces

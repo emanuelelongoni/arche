@@ -1,0 +1,53 @@
+id: ring.simple-algebras.cyclic.proof
+kind: proof
+cluster: ring-simple-algebras
+status: draft
+title: Powers of one symbol
+gist: One can choose the symbols as powers of one of them, and changing this one by a factor changes its n-th power
+  by a norm.
+body: |-
+  *The idea*
+
+  We have $(xu)^n=x\sigma(x)\cdots\sigma^{n-1}(x)\,u^n$ for $x\in L$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The algebra is the crossed product with $u_{\sigma^i}=u^i$ for $0\le i<n$ and $c_{\sigma^i,\sigma^j}=1$ for $i+j<n$ and $a$ otherwise. Conversely let $A\supseteq L$ be given, and let $u\in A$ be a unit with $uxu^{-1}=\sigma(x)$. Then $u^n$ commutes with $L$, so $u^n\in L$. It commutes with $u$ too, so it is fixed by $\sigma$ and lies in $K$. The elements $u^i$ can be taken as the symbols.
+
+  *Step 2.* Part (b) holds. If $a=N(x)b$ and $u$ is the symbol in $(L,\sigma,b)$, then $xu$ satisfies the rules for $(L,\sigma,a)$. Conversely an isomorphism can be changed by a conjugation such that it is the identity on $L$. Then the symbol $u$ of the first algebra goes to $xu'$ with $x\in L^\times$, and $a=N(x)b$. For $a=1$ the algebra acts on $L$ by the multiplications with elements of $L$ and by $\sigma$. So there is an injective homomorphism to the algebra of the $K$-linear maps of $L$, and the dimensions agree. So $(L,\sigma,1)\cong M_n(K)$.
+
+  *Step 3.* Part (c) holds. Every central simple algebra over $\mathbb R$ is split by $\mathbb C$. The norms from $\mathbb C$ are the positive numbers. So there are two classes, for $a=1$ and $a=-1$. For $a=-1$ we have $i^2=u^2=-1$ and $ui=-iu$, and these are the quaternions. Over a finite field with $q$ elements each finite extension $L$ of degree $n$ is cyclic, with $\sigma(x)=x^q$. The norm is $x\mapsto x^{(q^n-1)/(q-1)}$. Its kernel on the cyclic group $L^\times$ has $\frac{q^n-1}{q-1}$ elements, so the image has $q-1$ elements, and all elements of $K^\times$ are norms. $\blacksquare$
+
+  *Remarks*
+
+  The first claim in (c) gives the theorem of Frobenius on division algebras over $\mathbb R$ once more, because such an algebra has the centre $\mathbb R$ or $\mathbb C$. The second one gives the theorem of Wedderburn that finite division rings are commutative.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.simple-algebras.cyclic
+requires:
+- atom: ring.simple-algebras.crossed
+  capability: apply
+  reason: Use symbols for the symmetries.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The form of the algebra
+- id: s2
+  output: Part (b) holds.
+  title: Norms
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Examples
+  after:
+  - s2

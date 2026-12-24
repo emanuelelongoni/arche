@@ -1,0 +1,24 @@
+id: top.sheaves.exact
+kind: statement
+cluster: top-sheaves
+status: draft
+title: Where surjectivity is lost
+gist: Taking global sections keeps kernels, and the first cohomology group of a cover measures which sections cannot
+  be lifted.
+body: |-
+  A sequence $0\to F\xrightarrow{\iota}G\xrightarrow{\pi}H\to0$ of sheaves of abelian groups on $X$ is *exact* if for every $x$ the sequence of stalks $0\to F_x\to G_x\to H_x\to0$ is exact. Let this be the case.
+
+  (a) The sequence $0\to F(X)\to G(X)\to H(X)$ is exact.
+
+  (b) Let $\mathcal U$ be a finite cover of $X$ by open sets, and let $h\in H(X)$ be such that $h|_{U_i}$ is the image of some $g_i\in G(U_i)$ for each $i$. There is exactly one cocycle $f$ in $C^1(\mathcal U,F)$ with $\iota(f_{ij})=g_j-g_i$. Its class $\partial h\in\check H^1(\mathcal U,F)$ does not depend on the choice of the $g_i$. The section $h$ is the image of a section in $G(X)$ if and only if $\partial h=0$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.sheaves.stalks
+  capability: read
+  reason: Know when a morphism of sheaves is surjective.
+- atom: top.sheaves.cech
+  capability: read
+  reason: Know cocycles of degree one.

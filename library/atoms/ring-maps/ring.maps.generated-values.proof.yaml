@@ -1,0 +1,75 @@
+id: ring.maps.generated-values.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Concatenating products without commuting them
+gist: Distributing two sums reduces their product to concatenations of words.
+body: |-
+  *The idea*
+
+  Let $X$ be a subset of a ring with identity, $[X]$ its generated subring and $P$ the finite integer combinations of ordered products of elements of $X$, including the empty product. The two descriptions start at opposite ends. The intersection $[X]$ keeps what every subring containing $X$ must keep. The set $P$ contains just what we can build from letters and the empty word. We must check that building in this way leaves no further products to add.
+
+  *The argument*
+
+  *Step 1.* The set $P$ is a subring. It contains $1$ from the empty word and is closed under differences by addition and negation. Distribute a product over additions in each factor and move signs out using $(-u)v=-(uv)=u(-v)$. For example, with $x,y\in X$, distribution gives
+  $$(x-2)(yx+1)=xyx+x-2yx-2.$$
+  Here $2=1+1$, and $xyx$ keeps the first $x$ on the left of $yx$. More generally a term from the first sum and a term from the second give
+  $$(m u)(n v)=(mn)(uv),$$
+  where $m,n$ count signed copies and $u,v$ are word values. For positive coefficients this counts the pairs of summands, with signs handled by the two negative-product identities. A zero coefficient contributes zero. The product $uv$ evaluates the concatenated word, so the resulting finite sum belongs to $P$. Apply [[ring.maps.subring-test]].
+
+  *Step 2.* We have $[X]\subseteq P$. Each letter is the value of a one-letter word. Now apply [[ring.maps.generated-subring-least]].
+
+  *Step 3.* We also have $P\subseteq[X]$. The empty word evaluates to the identity of this subring. Induction on word length gives every other word value by multiplying the first letter by the value of the remaining word. Addition and negation then build every integer combination. $\blacksquare$
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.word-values
+  capability: apply
+  reason: Reduce coefficients to repeated addition and signs.
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: Concatenate words in the order of the two factors.
+- atom: ring.maps.subring-test
+  capability: apply
+  reason: Recognise the expression set as a subring.
+- atom: ring.maps.generated-subring-least
+  capability: apply
+  reason: Bound the least subring by the expression set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: closed
+  title: Multiply the expressions
+  output: The set $P$ is a subring.
+- id: small
+  title: Include the generators
+  output: We have $[X]\subseteq P$.
+  after:
+  - closed
+- id: large
+  title: Build the expressions
+  output: We also have $P\subseteq[X]$.
+hypotheses:
+- hypothesis: X is a subset of an associative ring with identity.
+  used_in:
+  - closed
+  - small
+  - large
+lean:
+  path: lean/Arche/Lessons/Rings/Subrings.lean
+  declaration: Arche.Subrings.weighted
+  scope: Combo and product implement signed sums and concatenation. words gives the closure criterion, and
+    weighted translates it to lists of integer coefficients and words.
+proves: ring.maps.generated-values
+techniques:
+- atom: tech.generate-from-above-and-from-below
+  citation: Compare the intersection of subrings containing X with all signed finite sums of word values.
+  span: whole
+- atom: tech.double-inclusion
+  citation: Use leastness to put [X] inside P, then build each word value in [X].
+  span: whole

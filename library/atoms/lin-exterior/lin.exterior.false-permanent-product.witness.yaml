@@ -1,0 +1,29 @@
+id: lin.exterior.false-permanent-product.witness
+kind: witness
+cluster: lin-exterior
+status: draft
+title: A matrix of ones
+gist: Two equal columns do not make the permanent vanish, and this spoils the rule.
+body: |-
+  Over the integers let $A=B=\begin{pmatrix}1&1\\1&1\end{pmatrix}$. Then $\operatorname{per}A=1+1=2$. The product is $AB=\begin{pmatrix}2&2\\2&2\end{pmatrix}$ with $\operatorname{per}(AB)=4+4=8$. But $\operatorname{per}A\cdot\operatorname{per}B=4$.
+
+  *Where the argument for determinants fails*
+
+  In the proof for the determinant [[lin.exterior.multiplicative.proof-by-uniqueness]] the terms that use a column twice vanish. For the permanent they remain and make the left side larger.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.exterior.false-permanent-product
+requires:
+- atom: lin.exterior.false-permanent-product
+  capability: read
+  reason: Test the claim for size two.
+parts:
+- id: where-the-argument-for-determinants-fails
+  title: Where the argument for determinants fails
+lean:
+  path: lean/Arche/Lessons/Exterior/Permanent.lean
+  declaration: Arche.Lessons.Exterior.Permanent.ones
+  scope: For the integer two-by-two matrix of ones the permanent is two, its square has all entries two, and eight
+    exceeds four for the two proposed sides. The explanatory comparison with determinant cancellation is informal.

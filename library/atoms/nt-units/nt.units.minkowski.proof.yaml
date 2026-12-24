@@ -1,0 +1,59 @@
+id: nt.units.minkowski.proof
+kind: proof
+cluster: nt-units
+status: draft
+title: A body adapted to the norm
+gist: On a certain convex body the norm is bounded because a geometric mean is at most the arithmetic mean.
+body: |-
+  *The idea*
+
+  Let $C_t$ be the set of all $(x,z)\in\mathbb R^{r_1}\times\mathbb C^{r_2}$ with $\sum|x_i|+2\sum|z_j|\le t$. It is compact, convex and symmetric.
+
+  *The argument*
+
+  *Step 1.* $\operatorname{vol}(C_t)=2^{r_1}\bigl(\frac\pi2\bigr)^{r_2}\frac{t^n}{n!}$. Let $V_{r,s}(t)$ be the volume for $r$ real and $s$ complex coordinates. Integrating over one real coordinate gives $V_{r,s}(t)=2\int_0^tV_{r-1,s}(t-x)\,dx$, and over one complex coordinate in polar coordinates $V_{r,s}(t)=2\pi\int_0^{t/2}V_{r,s-1}(t-2\rho)\rho\,d\rho$. With $\int_0^t(t-x)^{m}dx=\frac{t^{m+1}}{m+1}$ and $\int_0^{t/2}(t-2\rho)^m\rho\,d\rho=\frac{t^{m+2}}{4(m+1)(m+2)}$ the formula follows by induction.
+
+  *Step 2.* Part (a) holds. Choose $t$ with $\operatorname{vol}(C_t)=2^n2^{-r_2}\sqrt{|d|}N(I)$, that is, $t^n=n!\bigl(\frac4\pi\bigr)^{r_2}\sqrt{|d|}N(I)$; here $n=r_1+2r_2$ was used. By [[geo.lattice.minkowski-compact]] there is $\alpha\ne0$ in $I$ with its image in $C_t$. The number $|N(\alpha)|$ is the product of the $n$ numbers $|x_i|$ and $|z_j|,|z_j|$, whose sum is at most $t$. So $|N(\alpha)|\le\bigl(\frac tn\bigr)^n=M\,N(I)$.
+
+  *Step 3.* Part (b) holds. Multiplication of classes is well defined, and by [[ring.valuations.dedekind]] each class has an inverse. Given a class, choose $I$ in the inverse class and $\alpha\in I$ as in (a). Then $(\alpha)=IJ$ with an ideal $J$, which lies in the given class, and $N(J)=\frac{|N(\alpha)|}{N(I)}\le M$. There are only finitely many such ideals.
+
+  *Step 4.* Part (c) holds. For $I=\mathcal O$ we get $1\le M$, so $\sqrt{|d|}\ge\bigl(\frac\pi4\bigr)^{r_2}\frac{n^n}{n!}\ge\bigl(\frac\pi4\bigr)^{n/2}\frac{n^n}{n!}=:c_n$. We have $c_2=\frac\pi2>1$, and $\frac{c_{n+1}}{c_n}=\sqrt{\frac\pi4}\bigl(1+\frac1n\bigr)^n\ge2\sqrt{\frac\pi4}>1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.units.minkowski
+requires:
+- atom: geo.lattice.minkowski-compact
+  capability: apply
+  reason: Find a lattice point in the body.
+- atom: ana.ineq.amgm
+  capability: apply
+  reason: Bound the norm on the body.
+- atom: ring.valuations.dedekind
+  capability: apply
+  reason: Invert ideal classes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\operatorname{vol}(C_t)=2^{r_1}\bigl(\frac\pi2\bigr)^{r_2}\frac{t^n}{n!}$.
+  title: The volume of the body
+- id: s2
+  output: Part (a) holds.
+  title: Small elements
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Classes
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The discriminant
+  after:
+  - s2

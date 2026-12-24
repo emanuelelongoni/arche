@@ -1,0 +1,51 @@
+id: nt.frobenius.cyclotomic.proof
+kind: proof
+cluster: nt-frobenius
+status: draft
+title: Roots of unity stay different modulo p
+gist: The n-th roots of unity are different in the residue field, so an element of the Galois group is known as
+  soon as its action there is known.
+body: |-
+  *The idea*
+
+  No knowledge of the ring of integers is needed. It is enough to look at $\zeta$.
+
+  *The argument*
+
+  Let $S$ be the ring of integers of $L$ and $Q$ a prime ideal above $p$.
+
+  *Step 1.* Part (a) holds. The polynomial $x^n-1$ has the derivative $nx^{n-1}$, which is not $0$ modulo $p$ for $x\ne0$. So the $n$ powers of $\zeta$ have different images in $S/Q$. Let $\sigma_b$ be in the inertia group. Then $\zeta^b-\zeta\in Q$, so $\zeta^b=\zeta$ and $\sigma_b=1$. So $p$ is unramified. The Frobenius element is some $\sigma_b$ with $\zeta^b-\zeta^p\in Q$. So $\zeta^b=\zeta^p$. It is $1$ exactly for $p\equiv1$ modulo $n$.
+
+  *Step 2.* For $n=p^k$ we have $e=\varphi(p^k)$. The product of all $1-\zeta^b$ with $1\le b<p^k$ and $p\nmid b$ is $\Phi(1)=p$ with $\Phi(x)=\frac{x^{p^k}-1}{x^{p^{k-1}}-1}$. The quotient $\frac{1-\zeta^b}{1-\zeta}=1+\zeta+\cdots+\zeta^{b-1}$ is in $S$, and so is its inverse, because $\zeta$ is also a power of $\zeta^b$. So $(p)=(1-\zeta)^{\varphi(p^k)}$, and $e\ge\varphi(p^k)=[L:\mathbb Q]$.
+
+  *Step 3.* Part (b) holds. $L$ contains $L_1=\mathbb Q(e^{2\pi i/p^k})$ and $L_2=\mathbb Q(e^{2\pi i/m})$. By the second step $e\ge\varphi(p^k)$. The inertia group $I$ of $Q$ acts trivially on $L_2$ by the first step. So $|I|\le[L:L_2]=\varphi(p^k)$, and $I=\operatorname{Gal}(L/L_2)$. The decomposition group $D$ maps onto that of $Q\cap L_2$: the primes of $L$ above $Q\cap L_2$ are permuted transitively by $\operatorname{Gal}(L/L_2)=I\subseteq D$, so there is only one, and every element of $\operatorname{Gal}(L/\mathbb Q)$ that preserves $Q\cap L_2$ preserves $Q$. The kernel is $I$. So $f=|D/I|$ is the order of $\operatorname{Fr}_p$ in $\operatorname{Gal}(L_2/\mathbb Q)$, which is the order of $p$ modulo $m$ by the first step. And $efg=\varphi(p^k)\varphi(m)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.frobenius.cyclotomic
+requires:
+- atom: nt.frobenius.element
+  capability: apply
+  reason: Recognise the Frobenius element.
+- atom: ring.valuations.galois
+  capability: apply
+  reason: Count with e, f and g.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Primes that do not divide n
+- id: s2
+  output: For $n=p^k$ we have $e=\varphi(p^k)$.
+  title: Prime powers
+- id: s3
+  output: Part (b) holds.
+  title: The general case
+  after:
+  - s1
+  - s2

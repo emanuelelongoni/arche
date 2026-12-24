@@ -1,0 +1,76 @@
+id: ring.localisation.domain.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Cancel the comparison witness
+gist: When every multiplier is nonzero, the domain law forces the cross-product difference to vanish.
+body: |-
+  *The idea*
+
+  For a domain, the only way a multiplier can turn a nonzero difference into zero is to be zero itself. Once zero is excluded, equality needs no extra multiplier. Comparing with the zero class will then test the numerator alone.
+
+  *The argument*
+
+  *Step 1.* Two fractions agree exactly when their cross products agree. By [[ring.localisation.relation]], equality supplies $s\in M$ with $s(an-bm)=0$. Since $s\ne0$, [[ring.forced.domain]] forces $an-bm=0$. Conversely $an=bm$ gives witness $1$.
+
+  *Step 2.* The class $a/m$ is zero precisely when $a=0$. Taking $b=0,n=1$ gives $a/m=0/1$ exactly when $a\cdot1=0m$. The class $0/1$ is zero by [[ring.localisation.arithmetic]].
+
+  *Step 3.* The localisation is an integral domain. By [[ring.localisation.collapse]] it is nonzero because $0\notin M$. The product formula in [[ring.localisation.arithmetic]] yields
+  $$(a/m)(b/n)=0\iff ab/(mn)=0\iff ab=0.$$
+  By [[ring.forced.domain]], $a=0$ or $b=0$, so the numerator test gives $a/m=0$ or $b/n=0$. Thus the commutative ring with identity has no zero divisors. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Obtain an annihilator of the cross-product difference and use $1$ in the converse.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Apply the zero-product property to the witness and to the two numerators.
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Use the zero class, the product formula and commutative ring structure.
+- atom: ring.localisation.collapse
+  capability: apply
+  reason: Ensure the target is nontrivial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: simplify
+  title: Remove the extra factor
+  output: Two fractions agree exactly when their cross products agree.
+- id: test
+  title: Reduce zero to a numerator test
+  output: The class $a/m$ is zero precisely when $a=0$.
+  after:
+  - simplify
+- id: product
+  title: Test a zero product
+  output: The localisation is an integral domain.
+  after:
+  - test
+hypotheses:
+- hypothesis: The source is an integral domain.
+  used_in:
+  - simplify
+  - product
+- hypothesis: The set contains $1$ and is closed under multiplication.
+  used_in:
+  - simplify
+  - test
+  - product
+- hypothesis: The set omits $0$.
+  used_in:
+  - simplify
+  - product
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationTests.lean
+  declaration: Arche.Rings.LocalisationTests.domain
+  scope: simple removes the witness by the zero-product law. collapse gives nontriviality. A numerator test
+    supplies NoZeroDivisors and hence NoZeroDivisors.to_isDomain.
+proves: ring.localisation.domain

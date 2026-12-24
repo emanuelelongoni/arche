@@ -1,0 +1,42 @@
+id: top.morse.building.proof
+kind: proof
+cluster: top-morse
+status: draft
+title: Order the blocks
+gist: Pairs and critical simplices can be ordered such that all faces come earlier.
+body: |-
+  *The idea*
+
+  Call the pairs and the single critical simplices *blocks*. Draw an arrow from a block $A$ to a different block $B$ if some $\sigma\in B$ and $\tau\in A$ satisfy $\sigma\prec\tau$.
+
+  *The argument*
+
+  *Step 1.* There is no closed path of blocks. Suppose there is one. Let it enter a block $A$ at a simplex $x$ and leave it from $y$. If $x=y$, or $x$ is the smaller and $y$ the larger member of a pair, there is a path of arrows between simplices from $x$ to $y$. In the remaining case $A=\{\sigma,\tau\}$ with $\sigma\prec\tau$, $x=\tau$, $y=\sigma$, and the next block $B$ is entered at some $\nu\prec\sigma$. Let $\sigma'\ne\sigma$ be the other simplex with $\nu\prec\sigma'\prec\tau$. Then $\tau\to\sigma'$ is an arrow. If $\{\nu,\sigma'\}$ is a pair, it is $B$, and we enter $B$ at $\sigma'$ instead. Otherwise $\sigma'\to\nu$ is an arrow, and we get from $\tau$ to $\nu$. In all cases we get a closed path of simplices, which is impossible.
+
+  *Step 2.* Part (a) holds. By the first step the blocks can be ordered such that all arrows go to earlier blocks. Let $K_i$ be the union of the first $i$ blocks. All faces of its simplices with one vertex less lie in $K_i$, so it is a subcomplex. If the $i$-th block is a pair $\{\sigma,\tau\}$, then each $\tau'\succ\sigma$ with $\tau'\ne\tau$ lies in a later block. So $\tau$ is the only simplex of $K_i$ that contains $\sigma$ properly.
+
+  *Step 3.* Part (b) holds. The blocks in $L$ have only arrows to blocks in $L$. So one can choose the order such that these come first. All later blocks are pairs, and $K$ collapses to $L$ by removing them from the end. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.morse.building
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is no closed path of blocks.
+  title: Blocks
+- id: s2
+  output: Part (a) holds.
+  title: The order
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The subcomplex
+  after:
+  - s2

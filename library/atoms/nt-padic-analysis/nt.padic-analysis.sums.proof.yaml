@@ -1,0 +1,39 @@
+id: nt.padic-analysis.sums.proof
+kind: proof
+cluster: nt-padic-analysis
+status: draft
+title: Finitely many large terms
+gist: Up to a given error both sides are the sum of the same finitely many terms.
+body: |-
+  *The idea*
+
+  A sum of terms of size at most $\varepsilon$ has size at most $\varepsilon$, however many terms there are.
+
+  *The argument*
+
+  *Step 1.* Part (b) holds. In each row and in each column the terms tend to $0$, so the inner series converge. Let $\varepsilon>0$, and let $E$ be the finite set of the pairs with $|x_{m,n}|>\varepsilon$. Let $S$ be the sum of these $x_{m,n}$. A row $m$ that contains no pair of $E$ has a sum of size at most $\varepsilon$. So the sums of the rows tend to $0$, and their series converges. The difference between its sum and $S$ has size at most $\varepsilon$. The same holds for the columns. So the two sides differ by at most $\varepsilon$, for each $\varepsilon>0$.
+
+  *Step 2.* Part (a) holds. Let $x_{m,n}=x_n$ if $n=\pi(m)$, and $0$ otherwise. The row $m$ has the sum $x_{\pi(m)}$ and the column $n$ the sum $x_n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.padic-analysis.sums
+requires:
+- atom: nt.padic.ultrametric
+  capability: apply
+  reason: Bound a sum by its largest term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (b) holds.
+  title: Double series
+- id: s2
+  output: Part (a) holds.
+  title: Rearrangements
+  after:
+  - s1

@@ -3096,8 +3096,8 @@ theorem evenCardHasInvolutionByInversePairs [Fintype G] (even : Even (Fintype.ca
   have invSquare : invPerm ^ 2 = 1 := by
     ext x
     exact inv_inv x
-  have ht (x : G) : x ∉ invPerm.support ↔ x = 1 := by
-    rw [notMem_support]
+  have ht (x : G) : x ∉ invPerm.supportFinset ↔ x = 1 := by
+    rw [notMem_supportFinset_iff]
     change x⁻¹ = x ↔ x = 1
     refine ⟨fun fixed => ?_, fun e => by simp [e]⟩
     by_contra ne
@@ -3106,11 +3106,11 @@ theorem evenCardHasInvolutionByInversePairs [Fintype G] (even : Even (Fintype.ca
     calc
       x * x = x⁻¹ * x := congrArg (· * x) fixed.symm
       _ = 1 := inv_mul_cancel x
-  have sup : invPerm.support = Finset.univ.erase 1 := by
+  have sup : invPerm.supportFinset = Finset.univ.erase 1 := by
     ext x
     simp only [Finset.mem_erase, Finset.mem_univ, and_true]
     simpa using not_congr (ht x)
-  have evenMoved := two_dvd_card_support invSquare
+  have evenMoved := two_dvd_card_supportFinset invSquare
   rw [sup, Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ] at evenMoved
   have pos : 0 < Fintype.card G := Fintype.card_pos
   obtain ⟨a, ha⟩ := even
@@ -3129,9 +3129,9 @@ theorem involutionLeftTranslationCycleType [Fintype G] [DecidableEq G] {t : G}
     (exercise16LeftPerm t).cycleType = Multiset.replicate m 2 := by
   let p := exercise16LeftPerm t
   have squareP : p ^ 2 = 1 := by rw [← map_pow, square, map_one]
-  have support : p.support = Finset.univ := by
+  have support : p.supportFinset = Finset.univ := by
     ext x
-    simp only [Finset.mem_univ, iff_true, mem_support]
+    simp only [Finset.mem_univ, iff_true, mem_supportFinset_iff]
     change t * x ≠ x
     intro h
     exact ne (mul_right_cancel (h.trans (one_mul x).symm))

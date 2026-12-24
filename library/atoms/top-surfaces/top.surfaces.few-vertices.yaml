@@ -1,0 +1,18 @@
+id: top.surfaces.few-vertices
+kind: statement
+cluster: top-surfaces
+status: draft
+title: How many vertices a surface needs
+gist: A surface with many handles cannot be triangulated with few vertices.
+body: |-
+  (Heawood) Let $K$ be a simplicial complex as in (b) of [[top.surfaces.words]], with $n$ vertices and the Euler characteristic $\chi$. Then
+  $$n\ge\frac{7+\sqrt{49-24\chi}}2.$$
+  There is equality exactly if each two vertices are joined by an edge. This happens for the border of a tetrahedron, for the projective plane with $6$ vertices and for the torus with $7$ vertices.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.surfaces.classification
+  capability: read
+  reason: Know the Euler characteristic of a surface.

@@ -1,0 +1,50 @@
+id: nt.approx.criterion.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Better and better fractions
+gist: An irrational number is never reached, so new fractions must appear, and a rational number keeps other fractions
+  at a distance.
+body: |-
+  *The idea*
+
+  For an irrational $\alpha$ no fraction has distance $0$. So finitely many fractions stay at a fixed distance, and Dirichlet's theorem finds one that is closer. A rational $\alpha=a/b$ differs from every other fraction $p/q$ by at least $\frac1{bq}$.
+
+  *The argument*
+
+  *Step 1.* If $\alpha$ is irrational, there are infinitely many such pairs. Suppose there are finitely many. The distances $|\alpha-\frac pq|$ are positive for these pairs, so there is $N\ge1$ for which all of them are larger than $\frac1{N+1}$. By [[nt.approx.dirichlet]] there are $p$ and $q$ with $1\le q\le N$ and $|\alpha-\frac pq|\le\frac1{q(N+1)}$. Reduce the fraction to $\frac{p'}{q'}$ with $1\le q'\le q$. Then
+  $$\Bigl|\alpha-\frac{p'}{q'}\Bigr|\le\frac1{q(N+1)}<\frac1{q^2}\le\frac1{q'^2}.$$
+  So $(p',q')$ is one of the pairs, but its distance is at most $\frac1{N+1}$. This is a contradiction.
+
+  *Step 2.* If $\alpha=\frac ab$ with integers $a$ and $b\ge1$, there are finitely many such pairs. If $\frac pq\ne\frac ab$, then $|\frac ab-\frac pq|=\frac{|aq-bp|}{bq}\ge\frac1{bq}$. So the inequality requires $q<b$. For each such $q$ only finitely many $p$ have $|\alpha-\frac pq|<1$. One more pair can come from $\frac pq=\frac ab$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.criterion
+requires:
+- atom: nt.approx.dirichlet
+  capability: apply
+  reason: Find a fraction for each bound.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\alpha$ is irrational, there are infinitely many such pairs.
+  title: Irrational numbers have infinitely many
+- id: s2
+  output: If $\alpha=\frac ab$ with integers $a$ and $b\ge1$, there are finitely many such pairs.
+  title: Rational numbers have finitely many
+hypotheses:
+- hypothesis: $\alpha$ is irrational, in one direction.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Approximation/Dirichlet.lean
+  declaration: Arche.Lessons.Approximation.Dirichlet.criterion
+  scope: Proves the equivalence for coprime integer pairs by a uniform finite distance bound and reduction of a
+    Dirichlet fraction. For rational inputs the determinant gap bounds unequal denominators and the reduced denominator
+    bounds the equality case.

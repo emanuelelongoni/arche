@@ -1,0 +1,63 @@
+id: lin.svd.least-squares.proof-by-completing-the-square
+kind: proof
+cluster: lin-singular-values
+status: draft
+title: Expanding around a solution
+gist: The change of the squared error has a linear part, which must vanish, and a square, which only helps.
+body: |-
+  *The idea*
+
+  Move from $x$ to $x+h$. The squared error changes by a term that is linear in $h$ and by $\|Ah\|^2$. If the linear term is zero, moving never helps.
+
+  *The argument*
+
+  *Step 1.* With $g=A^*(Ax-b)$ we have $\|A(x+h)-b\|^2=\|Ax-b\|^2+2\operatorname{Re}\langle h,g\rangle+\|Ah\|^2$ for every $h$. Expand $\|(Ax-b)+Ah\|^2$ and use $\langle Ah,Ax-b\rangle=\langle h,g\rangle$.
+
+  *Step 2.* If $A^*Ax=A^*b$, then (a) holds, and $Ay=Ax$ for every other $y$ for which the least value is reached. Here $g=0$. For $y=x+h$ the error is $\|Ax-b\|^2+\|Ah\|^2$. This is at least $\|Ax-b\|^2$, with equality only if $Ah=0$.
+
+  *Step 3.* If (a) holds, then $A^*Ax=A^*b$. Take $h=-\varepsilon g$ with $\varepsilon>0$. By the first step $0\le-2\varepsilon\|g\|^2+\varepsilon^2\|Ag\|^2$. So $2\|g\|^2\le\varepsilon\|Ag\|^2$ for every $\varepsilon>0$, and $g=0$.
+
+  *Step 4.* The equation $A^*Ax=A^*b$ always has a solution. By [[lin.spectral.kernel-image]] for the self-adjoint operator $A^*A$, it is enough that $A^*b$ is perpendicular to every $w$ with $A^*Aw=0$. For such $w$ we have $\|Aw\|^2=\langle A^*Aw,w\rangle=0$, so $\langle A^*b,w\rangle=\langle b,Aw\rangle=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.svd.least-squares
+requires:
+- atom: lin.spectral.kernel-image
+  capability: apply
+  reason: Show that the normal equations have a solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $g=A^*(Ax-b)$ we have $\|A(x+h)-b\|^2=\|Ax-b\|^2+2\operatorname{Re}\langle h,g\rangle+\|Ah\|^2$ for
+    every $h$.
+  title: Expand the square
+- id: s2
+  output: If $A^*Ax=A^*b$, then (a) holds, and $Ay=Ax$ for every other $y$ for which the least value is reached.
+  title: The normal equations are sufficient
+  after:
+  - s1
+- id: s3
+  output: If (a) holds, then $A^*Ax=A^*b$.
+  title: The normal equations are necessary
+  after:
+  - s1
+- id: s4
+  output: The equation $A^*Ax=A^*b$ always has a solution.
+  title: Existence
+  after:
+  - s2
+hypotheses:
+- hypothesis: The field is $\mathbb R$ or $\mathbb C$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/SingularValues/LeastSquares.lean
+  declaration: Arche.Lessons.SingularValues.LeastSquares.square
+  scope: Expanding the squared error proves sufficiency and uniqueness of the fitted vector, and a negative gradient
+    step proves necessity with an explicit positive step size. Kernel orthogonality gives existence.

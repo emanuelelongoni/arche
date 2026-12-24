@@ -1,0 +1,18 @@
+id: ana.lebesgue.caratheodory
+kind: statement
+cluster: ana-lebesgue
+status: draft
+title: From outer measures to measures
+gist: A set function that is only subadditive becomes additive on the sets that divide every other set cleanly.
+body: |-
+  Let $X$ be a set. An *outer measure* is a map $\mu^*$ from all subsets of $X$ to $[0,\infty]$ with $\mu^*(\varnothing)=0$ and $\mu^*(A)\le\sum_n\mu^*(A_n)$ whenever $A\subseteq A_1\cup A_2\cup\cdots$. Call $A\subseteq X$ *measurable* if
+  $$\mu^*(T)=\mu^*(T\cap A)+\mu^*(T\setminus A)\qquad\text{for all }T\subseteq X.$$
+  The set $\mathcal A$ of the measurable sets contains $X$ and is closed under complements and countable unions, and $\mu^*$ is a measure on $\mathcal A$. Each set $A$ with $\mu^*(A)=0$ is measurable.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know what a measure is.

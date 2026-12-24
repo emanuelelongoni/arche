@@ -1,0 +1,26 @@
+id: ana.deriv.convex
+kind: statement
+cluster: ana-derivative
+status: draft
+title: Convex functions seen through their derivatives
+gist: A graph bends upwards if its slope never decreases, or if it lies above all its tangents.
+body: |-
+  Let $I$ be an open interval and $f:I\to\mathbb R$ differentiable. The following are equivalent.
+
+  (a) $f$ is convex: $f((1-t)x+ty)\le(1-t)f(x)+tf(y)$ for all $x,y\in I$ and $0\le t\le1$.
+
+  (b) $f(y)\ge f(x)+f'(x)(y-x)$ for all $x,y\in I$.
+
+  (c) $f'(x)\le f'(y)$ for all $x<y$ in $I$.
+
+  If $f$ is twice differentiable, they are also equivalent to
+
+  (d) $f''(x)\ge0$ for all $x\in I$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.sign
+  capability: read
+  reason: Know what the sign of a derivative says.

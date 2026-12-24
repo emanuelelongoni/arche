@@ -1,0 +1,39 @@
+id: ana.elliptic.curve.proof
+kind: proof
+cluster: ana-elliptic
+status: draft
+title: Solve one equation, then choose a sign
+gist: The first coordinate determines the parameter up to its sign, and the second one determines the sign.
+body: |-
+  *The idea*
+
+  The functions $\wp$ and $\wp'$ have the orders $2$ and $3$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[ana.elliptic.equation]] the values lie in $E$. Let $(x,y)\in E$. By [[ana.elliptic.liouville]] (c) there is $z$ with $\wp(z)=x$. Then $\wp'(z)=\pm y$. As $\wp'(-z)=-\wp'(z)$, $z$ or $-z$ is sent to $(x,y)$. Let $z,z'$ have the same image. As $\wp$ has the order $2$ and is even, $z'$ is equivalent to $z$ or $-z$. In the second case $\wp'(z)=\wp'(z')=-\wp'(z)$, so $\wp'(z)=0$. The three half periods are zeros of $\wp'$, which has the order $3$. So $z$ is equivalent to a half period, and $-z$ is equivalent to $z$.
+
+  *Step 2.* Part (b) holds. If the points lie on a line $y=Ax+B$, then $u,v,w$ are zeros of $\wp'-A\wp-B$, a function whose only pole is $0$ with the order $3$. These are all its zeros, and by [[ana.elliptic.liouville]] (d) their sum is in $\Lambda$. A line $x=c$ contains at most two of the points. Conversely let $u+v+w\in\Lambda$. If $u+v\in\Lambda$, then $w\in\Lambda$, which is excluded. So the points of $u$ and $v$ have different first coordinates and lie on a line $y=Ax+B$. The third zero of $\wp'-A\wp-B$ is equivalent to $-u-v$, so to $w$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.elliptic.curve
+requires:
+- atom: ana.elliptic.liouville
+  capability: apply
+  reason: Count and add the zeros of elliptic functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A bijection
+- id: s2
+  output: Part (b) holds.
+  title: Lines
+  after:
+  - s1

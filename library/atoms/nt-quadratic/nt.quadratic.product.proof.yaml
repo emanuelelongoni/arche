@@ -1,0 +1,46 @@
+id: nt.quadratic.product.proof
+kind: proof
+cluster: nt-quadratic
+status: draft
+title: Check it for primes and minus one
+gist: Both sides are multiplicative, so only a few pairs have to be computed, and each of them is one of the known
+  laws.
+body: |-
+  *The idea*
+
+  Every rational number different from $0$ is a product of $-1$ and prime numbers and their inverses.
+
+  *The argument*
+
+  *Step 1.* $(a,b)_v=1$ for all odd primes at which $a$ and $b$ are units. This is the formula with $\alpha=\beta=0$. By (c) of [[nt.quadratic.formulas]] it is enough to prove the product formula if $a$ and $b$ are $-1$ or prime numbers. As $(p,p)_v=(p,-1)_v$, we may take $a\ne b$ or $a=b=-1$.
+
+  *Step 2.* In each case the product formula is one of the known laws. For $(-1,-1)$ the symbols at $\infty$ and $2$ are $-1$, and the others are $1$. For $(-1,2)$ all are $1$, since $1=-1+2$. Let $p$ and $q$ be different odd primes. For $(-1,p)$ the symbols different from $1$ can be those at $p$ and $2$. They are $\bigl(\frac{-1}p\bigr)$ and $(-1)^{\varepsilon(p)}$, and $(-1)^{\varepsilon(p)}=(-1)^{\frac{p-1}2}$. For $(2,p)$ they are $\bigl(\frac2p\bigr)$ and $(-1)^{\omega(p)}$, and $(-1)^{\omega(p)}=(-1)^{\frac{p^2-1}8}$. For $(p,q)$ they are $\bigl(\frac qp\bigr)$ at $p$, $\bigl(\frac pq\bigr)$ at $q$ and $(-1)^{\varepsilon(p)\varepsilon(q)}$ at $2$. The products are $1$ exactly by the three laws. So the formula also implies the laws. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.quadratic.product
+requires:
+- atom: nt.quadratic.formulas
+  capability: apply
+  reason: Compute the symbols at each place.
+- atom: nt.reciprocity.reciprocity
+  capability: apply
+  reason: Compare two odd primes.
+- atom: nt.reciprocity.two
+  capability: apply
+  reason: Know when two is a square modulo a prime.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $(a,b)_v=1$ for all odd primes at which $a$ and $b$ are units.
+  title: Finitely many places
+- id: s2
+  output: In each case the product formula is one of the known laws.
+  title: The pairs
+  after:
+  - s1

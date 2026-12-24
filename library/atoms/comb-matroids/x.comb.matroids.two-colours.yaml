@@ -1,0 +1,23 @@
+id: x.comb.matroids.two-colours
+kind: problem
+cluster: comb-matroids
+status: draft
+title: One edge of each colour
+gist: Find a condition for a spanning tree whose edges all have different colours.
+body: Let $G$ be a connected graph with $n$ vertices whose edges are coloured. Show that $G$ has a spanning tree
+  with edges of $n-1$ different colours if and only if for every $q\ge0$ and every choice of $q$ colours the graph
+  has at most $q+1$ components after all edges with these colours are removed.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.intersection
+  capability: read
+  reason: Know the theorem on two matroids.
+exercises:
+- atom: comb.matroids.intersection
+  capability: apply
+cue: named
+difficulty:
+- coordination

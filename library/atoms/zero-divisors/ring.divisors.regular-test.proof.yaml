@@ -1,0 +1,64 @@
+id: ring.divisors.regular-test.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+title: Two independent cancellation tests
+gist: A nonzero multiplier avoids both kinds of annihilation precisely when it cancels on both sides.
+body: |-
+  *The idea*
+
+  A collision for $L_a$ produces a witness on the right of $a$. A collision for $R_a$ puts it on the left. If multiplication does not commute, testing just one map can miss the other obstruction.
+
+  *The argument*
+
+  *Step 1.* For $a\ne0$, absence of each kind of zero divisor is equivalent to injectivity of the corresponding map. For $L_a$ this is [[ring.divisors.repair]], using [[ring.divisors.left]]. On the other side [[ring.divisors.right]] gives injectivity exactly when no nonzero $x$ has $xa=0$. Since $a\ne0$, that is exactly absence of the right predicate [[ring.divisors.roman]].
+
+  *Step 2.* Regularity is equivalent to $a\ne0$ together with both injectivity conditions. For a nonzero candidate the two exclusions together are precisely regularity by [[ring.divisors.regular]]. For $a=0$ both sides of the claimed equivalence are false. Keeping $a\ne0$ matters because in the singleton ring both maps are injective [[ring.divisors.single]]. $\blacksquare$
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.repair
+  capability: apply
+  reason: Use the nonzero branch of the left cancellation criterion.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Identify the forbidden input for left multiplication.
+- atom: ring.divisors.right
+  capability: apply
+  reason: Identify the forbidden input for right multiplication.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Read a witness against a nonzero right multiplier.
+- atom: ring.divisors.regular
+  capability: read
+  reason: Combine the exclusions in the definition of regularity.
+- atom: ring.divisors.single
+  capability: apply
+  reason: Explain the necessity of excluding zero even when both maps are injective.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: translate
+  title: Read the two failures
+  output: For $a\ne0$, absence of each kind of zero divisor is equivalent to injectivity of the corresponding
+    map.
+- id: combine
+  title: Exclude the union
+  output: Regularity is equivalent to $a\ne0$ together with both injectivity conditions.
+  after:
+  - translate
+hypotheses:
+- hypothesis: $a$ belongs to a ring with identity.
+  used_in:
+  - translate
+  - combine
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroSides.lean
+  declaration: Arche.ZeroSides.regular
+  scope: Uses leftTest and rightTest and retains the nonzero conjunct on both sides.
+proves: ring.divisors.regular-test

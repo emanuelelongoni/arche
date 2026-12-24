@@ -1,0 +1,18 @@
+id: comb.matroids.bases
+kind: statement
+cluster: comb-matroids
+status: draft
+title: The exchange property of bases
+gist: A matroid can also be described by its bases, and they may be exchanged element by element.
+body: |-
+  (a) All bases of a matroid have the same number of elements. If $B$ and $B'$ are bases and $x\in B\setminus B'$, there is $y\in B'\setminus B$ such that $B-x+y$ is a basis.
+
+  (b) Let $\mathcal B$ be a nonempty family of subsets of a finite set $E$ such that for all $B,B'\in\mathcal B$ and $x\in B\setminus B'$ there is $y\in B'\setminus B$ with $B-x+y\in\mathcal B$. Then $\mathcal B$ is the set of bases of exactly one matroid on $E$. Its independent sets are the subsets of the members of $\mathcal B$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.matroid
+  capability: read
+  reason: Know bases.

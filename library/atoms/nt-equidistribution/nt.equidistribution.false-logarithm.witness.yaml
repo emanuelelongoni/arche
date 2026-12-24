@@ -1,0 +1,26 @@
+id: nt.equidistribution.false-logarithm.witness
+kind: witness
+cluster: nt-equidistribution
+status: draft
+title: Count numbers that begin with 1
+gist: The share of the integers that begin with the digit one moves up and down for ever.
+body: |-
+  An integer $n$ begins with the digit $1$ exactly if $0\le\{\log_{10}n\}<\log_{10}2$. By the claim the share of such integers up to $N$ would tend to $\log_{10}2=0.301\ldots$
+
+  Let $N=10^k-1$. The integers up to $N$ that begin with $1$ are $1+10+\cdots+10^{k-1}=\frac{10^k-1}9$ in number. So their share is exactly $\frac19$. For $N=2\cdot10^k-1$ there are $10^k$ more of them, so the share is more than $\frac12$. So the shares do not converge.
+
+  *What is true*
+
+  If $a>0$ and $\log_{10}a$ is irrational, the sequence $\log_{10}a^n=n\log_{10}a$ is equidistributed modulo $1$ by [[nt.approx.equidistribution]]. So among the powers of $a$ the share of those that begin with $1$ is $\log_{10}2$. The integers behave in this way if $n$ is counted with the weight $\frac1n$: then $\frac1{\ln N}\sum\frac1n$, over the $n\le N$ that begin with $1$, tends to $\log_{10}2$, because each block from $10^j$ to $2\cdot10^j$ contributes about $\ln2$. The logarithm grows too slowly for equal weights. The sequence $\sqrt n$ is equidistributed.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: nt.equidistribution.false-logarithm
+requires:
+- atom: nt.equidistribution.false-logarithm
+  capability: read
+  reason: Translate an interval of logarithms into a condition on digits.
+parts:
+- id: what-is-true
+  title: What is true

@@ -3,7 +3,7 @@ kind: statement
 cluster: order
 status: draft
 body: |-
-  **Theorem (canonical factorisation).** Let $f : X \to Y$ be a map, let $\equiv_f$ be its kernel ($x \equiv_f y$ when $f(x) = f(y)$) and let $\pi : X \to X/{\equiv_f}$ be the projection. Then
+  Let $f : X \to Y$ be a map, let $\equiv_f$ be its kernel ($x \equiv_f y$ when $f(x) = f(y)$) and let $\pi : X \to X/{\equiv_f}$ be the projection. Then
 
   $$f = \iota \circ \beta \circ \pi ,$$
 
@@ -15,3 +15,9 @@ source:
   first: 118
   last: 126
 references: []
+title: Canonical factorisation of a map
+gist: Every map of sets is a surjection onto its set of non-empty fibres, then a bijection onto its image, then an inclusion.
+requires:
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: The relation $\equiv_f$ and the description of its classes as the fibres of $f$ are taken from there.

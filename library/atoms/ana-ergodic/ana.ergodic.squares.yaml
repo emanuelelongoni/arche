@@ -1,0 +1,22 @@
+id: ana.ergodic.squares
+kind: statement
+cluster: ana-ergodic
+status: draft
+title: Returning after a square number of steps
+gist: Every set of positive measure meets one of its preimages after a square number of steps, and so every dense
+  set of integers contains two whose difference is a square.
+body: |-
+  (a) Let $T$ preserve $\mu$ with $\mu(X)=1$ and let $\mu(A)>0$. Then there is $n\ge1$ with $\mu(A\cap T^{-n^2}A)>0$.
+
+  (b) (Furstenberg and Sárközy) Let $S\subseteq\mathbb N$ be a set for which $\limsup_N\frac{|S\cap\{1,\ldots,N\}|}N>0$. Then there are $s,s'\in S$ and $n\ge1$ with $s-s'=n^2$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.van-der-corput
+  capability: read
+  reason: Know van der Corput's lemma.
+- atom: ana.measure.recurrence
+  capability: read
+  reason: Compare Poincaré's recurrence theorem.

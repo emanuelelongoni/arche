@@ -2,12 +2,26 @@ id: grp.extensions.split-extension
 kind: definition
 cluster: extensions
 status: draft
-body: '**Definition (split extension).** An extension $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to
-  1$ *splits*, or is a *split extension*, if some section $s : Q \to G$ is a homomorphism. Such a section
-  is a *homomorphic section*, or a *splitting*. A homomorphic section is normalised, because a homomorphism
-  sends $e$ to $e$, and it is injective, because $s(x) = s(y)$ gives $x = \pi(s(x)) = \pi(s(y)) = y$.'
+title: Split extension
+gist: Names an extension that has a section which is a homomorphism, and records that such a section is normalised and injective.
+body: |-
+  An extension $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to 1$ *splits*, or is a *split extension*, if some section $s : Q \to G$ ([[grp.extensions.section]]) is a homomorphism. Such a section is a *homomorphic section*, or a *splitting*. A homomorphic section is normalised, because a homomorphism sends $e$ to $e$, and it is injective, because $s(x) = s(y)$ gives $x = \pi(s(x)) = \pi(s(y)) = y$.
 source:
   path: lessons/groups/extensions/02-split-extensions.md
   first: 129
   last: 131
-references: []
+references:
+- grp.extensions.section
+requires:
+- atom: grp.extensions.section
+  capability: state
+  reason: Splitting asks one of the sections defined there to be a homomorphism, and the two remarks use $\pi(s(x)) = x$.
+- atom: grp.extensions.extension
+  capability: read
+  reason: The definition is a property of an extension, the short exact sequence written at its start.
+relations:
+- relation: generalises
+  target: grp.products.section-of-quotient-map
+  reason: A homomorphic section of the projection G → G/N as defined there is a homomorphic section, or
+    splitting, of the extension formed by the inclusion of N and that projection; G splits over N exactly
+    when this extension splits.

@@ -1,0 +1,55 @@
+id: top.compact.ultrafilter.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Enlarge until everything is decided
+gist: A maximal family without contradictions decides every set, and complements of a covering form a family to
+  begin with.
+body: |-
+  *The idea*
+
+  Call the sets of an ultrafilter large. If an ultrafilter converges to no point, every point has a small neighbourhood. In a compact space finitely many small sets would cover everything, but the whole space is large.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A family with the first three properties of an ultrafilter that contains $X$ is called a filter. All sets that contain a finite intersection of sets of $\mathcal F$ form a filter, where the empty intersection is $X$. The union of a chain of filters is a filter. By [[grp.order.zorn]] there is a maximal filter $\mathcal U$ that contains $\mathcal F$. Let $A\subseteq X$. If $A$ meets every set of $\mathcal U$, then the sets that contain some $A\cap U$ with $U\in\mathcal U$ form a filter that contains $\mathcal U$ and $A$. By maximality $A\in\mathcal U$. Otherwise $A\cap U=\varnothing$ for some $U\in\mathcal U$, so $U\subseteq X\setminus A$ and $X\setminus A\in\mathcal U$.
+
+  *Step 2.* If $X$ is compact, every ultrafilter $\mathcal U$ converges. Otherwise every $x$ lies in an open set $U_x\notin\mathcal U$, and $X\setminus U_x\in\mathcal U$. Finitely many of the $U_x$ cover $X$. The intersection of their complements is empty and belongs to $\mathcal U$, a contradiction.
+
+  *Step 3.* If every ultrafilter converges, $X$ is compact. Suppose open sets cover $X$, but no finitely many of them do. Then any finitely many of their complements have a common point. By (a) some ultrafilter $\mathcal U$ contains all complements. It converges to some $x$. A set $U$ of the covering contains $x$, so $U\in\mathcal U$. But $X\setminus U\in\mathcal U$ too, and the intersection is empty. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.ultrafilter
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a maximal filter.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Ultrafilters exist
+- id: s2
+  output: If $X$ is compact, every ultrafilter $\mathcal U$ converges.
+  title: Compact spaces
+- id: s3
+  output: If every ultrafilter converges, $X$ is compact.
+  title: The converse
+  after:
+  - s1
+hypotheses:
+- hypothesis: Any finitely many sets of $\mathcal F$ have a common point.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/Ultrafilters.lean
+  declaration: Arche.Lessons.CompactSpaces.Ultrafilters.ultrafilterTheorem
+  scope: Finite intersections generate a proper filter, chain unions and Zorn give maximality, and adjoining a set
+    proves the complement alternative. Finite covers by small neighborhoods and extension of the family of complements
+    prove the compactness equivalence.

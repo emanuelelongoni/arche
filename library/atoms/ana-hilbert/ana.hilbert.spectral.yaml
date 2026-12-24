@@ -1,0 +1,22 @@
+id: ana.hilbert.spectral
+kind: statement
+cluster: ana-hilbert
+status: draft
+title: The spectral theorem for compact operators
+gist: A compact self-adjoint operator is diagonal in an orthonormal system, and its eigenvalues tend to zero.
+body: |-
+  Let $T$ be a compact operator on a Hilbert space $H$ with $\langle Tx,y\rangle=\langle x,Ty\rangle$ for all $x,y$. There are a finite or infinite orthonormal sequence $e_1,e_2,\ldots$ and real numbers $\lambda_n\ne0$ with
+  $$Tx=\sum_n\lambda_n\langle x,e_n\rangle e_n\qquad\text{for all }x\in H.$$
+  If the sequence is infinite, $\lambda_n\to0$. So the $e_n$ are eigenvectors, the kernel of $T$ consists of the vectors perpendicular to all $e_n$, and every eigenvalue different from $0$ has an eigenspace of finite dimension.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hilbert.compact
+  capability: read
+  reason: Know compact operators.
+relations:
+- relation: generalises
+  target: lin.spectral.real-spectral
+  reason: There the space has finite dimension.

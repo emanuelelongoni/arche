@@ -1,0 +1,20 @@
+id: grp.trees.torsion
+kind: statement
+cluster: grp-trees
+status: draft
+title: Finite order in an amalgam
+gist: An amalgam has no elements of finite order except those that come from its two parts.
+body: Let $A$ be a common subgroup of $G$ and $H$. Every element of finite order in $G*_AH$ is conjugate to an element
+  of $G$ or of $H$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.trees.amalgam-normal-form
+  capability: read
+  reason: Know that both factors are subgroups.
+relations:
+- relation: generalises
+  target: grp.free.torsion-in-free-products
+  reason: There the common subgroup is trivial.

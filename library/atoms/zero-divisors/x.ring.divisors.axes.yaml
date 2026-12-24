@@ -1,0 +1,28 @@
+id: x.ring.divisors.axes
+kind: problem
+cluster: zero-divisors
+status: draft
+title: A product of integral domains
+gist: Decide whether taking two integral domains preserves the domain property.
+body: |-
+  Let $R,S$ be integral domains [[ring.forced.domain]]. Is their direct product [[ring.divisors.pairs]] an integral domain? Justify your answer for every such pair.
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Read both the nontriviality and product requirements.
+- atom: ring.divisors.pairs
+  capability: read
+  reason: Use the specified ring structure on pairs.
+exercises:
+- atom: ring.divisors.pairs
+  capability: apply
+- atom: ring.forced.domain
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

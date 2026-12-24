@@ -1,0 +1,46 @@
+id: comb.games.integer-side.proof-by-an-integral
+kind: proof
+cluster: comb-games
+status: draft
+title: Integrate a wave
+gist: The integral of a wave over a rectangle is zero exactly if one side is an integer.
+body: |-
+  *The idea*
+
+  This is the proof with roots of unity, with a function in place of the weights.
+
+  *The argument*
+
+  Let $f(x,y)=e^{2\pi i(x+y)}$ in coordinates parallel to the sides.
+
+  *Step 1.* The integral of $f$ over the rectangle $[p,p+a]\times[q,q+b]$ is $0$ if and only if $a$ or $b$ is an integer. It is the product of $\int_p^{p+a}e^{2\pi ix}dx=e^{2\pi ip}\frac{e^{2\pi ia}-1}{2\pi i}$ and the corresponding integral for $y$. The first factor is $0$ exactly if $a$ is an integer.
+
+  *Step 2.* $R$ has an integer side. By the first step the integral over each small rectangle is $0$. The sum of these integrals is the integral over $R$. Use the first step again. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.integer-side
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The integral of $f$ over the rectangle $[p,p+a]\times[q,q+b]$ is $0$ if and only if $a$ or $b$ is an integer.
+  title: The integral over a rectangle
+- id: s2
+  output: $R$ has an integer side.
+  title: Add the integrals
+  after:
+  - s1
+hypotheses:
+- hypothesis: Each small rectangle has an integer side.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Games/IntegerSide.lean
+  declaration: Arche.Lessons.Games.IntegerSide.byWave
+  scope: The product of two complex wave integrals vanishes exactly for a rectangle with an integer side. Signed
+    endpoint cancellation adds these products over the finite dissection.

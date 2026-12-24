@@ -1,0 +1,21 @@
+id: grp.cohomology.complex
+kind: statement
+cluster: grp-cohomology
+status: draft
+title: A symmetric form of the cochains
+gist: With one more variable the cochains become functions that commute with the group, and the differential leaves
+  out one variable at a time.
+body: |-
+  Let $G$ be a group and $A$ a $G$-module. Let $\widetilde C^n$ be the group of all functions $F:G^{n+1}\to A$ with $F(gg_0,\ldots,gg_n)=gF(g_0,\ldots,g_n)$, and let
+  $$(\widetilde dF)(g_0,\ldots,g_{n+1})=\sum_{i=0}^{n+1}(-1)^iF(g_0,\ldots,\widehat{g_i},\ldots,g_{n+1}),$$
+  where $g_i$ is left out. The map that sends $F$ to $f(g_1,\ldots,g_n)=F(1,g_1,g_1g_2,\ldots,g_1\cdots g_n)$ is an isomorphism from $\widetilde C^n$ to the group of all functions $G^n\to A$, and it turns $\widetilde d$ into the map $d$ with
+  $$(df)(g_1,\ldots,g_{n+1})=g_1f(g_2,\ldots,g_{n+1})+\sum_{i=1}^n(-1)^if(\ldots,g_ig_{i+1},\ldots)+(-1)^{n+1}f(g_1,\ldots,g_n).$$
+  We have $dd=0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: Know the action of a group on a module.

@@ -1,0 +1,54 @@
+id: top.coverings.homotopy-lifting.proof
+kind: proof
+cluster: top-coverings
+status: draft
+title: Lift over short pieces of time
+gist: Near each point of Y the time can be divided into finitely many pieces in which the image stays in an evenly
+  covered set.
+body: |-
+  *The idea*
+
+  In an evenly covered set one lifts by choosing a sheet. The sheet is determined by the beginning of the piece.
+
+  *The argument*
+
+  *Step 1.* Every $y_0\in Y$ has an open neighbourhood $N$ such that $F$ has a lift on $N\times[0,1]$ that agrees with $f$ at the time $0$. Every point $(y_0,t)$ has a neighbourhood of the form $N_t\times I_t$ whose image lies in an evenly covered set, where $I_t$ is an interval that is open in $[0,1]$. Finitely many $I_t$ cover the compact interval $[0,1]$. So there are an open neighbourhood $N$ of $y_0$ and times $0=t_0<t_1<\cdots<t_m=1$ such that $F(N\times[t_{i-1},t_i])$ lies in an evenly covered set $U_i$ for each $i$. Suppose that the lift is defined on $N\times[0,t_{i-1}]$. Let $V$ be the sheet over $U_i$ that contains the value at $(y_0,t_{i-1})$. Make $N$ smaller such that all values at $(y,t_{i-1})$ with $y\in N$ are in $V$. Define the lift on $N\times[t_{i-1},t_i]$ as the composition of $F$ and the inverse map $U_i\to V$. Both parts agree at the time $t_{i-1}$. After $m$ steps the lift is defined on $N\times[0,1]$.
+
+  *Step 2.* There is exactly one lift $\widetilde F$. For each $y$ the set $\{y\}\times[0,1]$ is connected. By [[top.coverings.unique-lift]] two lifts that agree at $(y,0)$ agree on it. This shows uniqueness. It also shows that the lifts of the first step for different $y_0$ agree where both are defined. So together they define a map on $Y\times[0,1]$. It is continuous, because the sets $N\times[0,1]$ are open.
+
+  *Step 3.* Part (b) holds. Let $H$ be a homotopy from $\gamma$ to $\delta$, and lift it as a map in the second variable $t$, beginning with $\widetilde\gamma$ at $t=0$. The path $t\mapsto\widetilde H(0,t)$ is a lift of a constant path, so it is constant. The same holds for $t\mapsto\widetilde H(1,t)$. So $\widetilde H$ is a homotopy with fixed ends. At $t=1$ it is a lift of $\delta$ with the same beginning. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.coverings.homotopy-lifting
+requires:
+- atom: top.coverings.unique-lift
+  capability: apply
+  reason: Glue the lifts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $y_0\in Y$ has an open neighbourhood $N$ such that $F$ has a lift on $N\times[0,1]$ that agrees
+    with $f$ at the time $0$.
+  title: Lifts near one point
+- id: s2
+  output: There is exactly one lift $\widetilde F$.
+  title: Glue
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Homotopic paths
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Coverings/HomotopyLifting.lean
+  declaration: Arche.Lessons.Coverings.HomotopyLifting.lift
+  scope: Finite subdivision, shrinking parameter neighbourhoods and pasting inverse sheets give cylinder lifts,
+    which agree by uniqueness on each time interval and glue globally. Time comes first in Lean, with path proving
+    the point case and ends lifting a relative homotopy and fixing both end tracks.

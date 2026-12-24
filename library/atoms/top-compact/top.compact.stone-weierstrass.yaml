@@ -1,0 +1,25 @@
+id: top.compact.stone-weierstrass
+kind: statement
+cluster: top-compact
+status: draft
+title: The theorem of Stone and Weierstrass
+gist: If sums and products of some functions distinguish the points of a compact space, they approximate every continuous
+  function.
+body: |-
+  Let $X$ be a compact space.
+
+  (a) Let $A$ be a set of continuous functions $X\to\mathbb R$ that contains all constants and with $f$ and $g$ also $f+g$ and $fg$. Suppose that for any two different points $x,y\in X$ there is $f\in A$ with $f(x)\ne f(y)$. Then for every continuous $f:X\to\mathbb R$ and $\varepsilon>0$ there is $g\in A$ with $|f(x)-g(x)|\le\varepsilon$ for all $x\in X$.
+
+  (b) The same holds for functions with values in $\mathbb C$, if $A$ contains with $f$ also the function $\overline f$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.compact.sequential
+  capability: read
+  reason: Know that open coverings have finite parts.
+relations:
+- relation: generalises
+  target: ana.integral.weierstrass
+  reason: Polynomials on an interval are the first example.

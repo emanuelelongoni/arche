@@ -3,11 +3,17 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B: all fibres have the size of the kernel.**
+  *The idea*
 
-  *Idea.* A map is injective exactly when every non-empty fibre has one element, and every non-empty fibre of a homomorphism has as many elements as the kernel.
+  A map is injective exactly when every non-empty fibre has one element, and every non-empty fibre of a homomorphism has as many elements as the kernel.
 
-  By [[grp.homs.fibres-of-homomorphism]], every non-empty fibre of $f$ is a coset $aN$ of $N = \ker f$ and is in bijection with $N$. The kernel itself is the fibre over $e$, which is non-empty. So all non-empty fibres have exactly one element if and only if $N$ has exactly one element, that is, if and only if $N = \lbrace e \rbrace$. A map is injective if and only if each of its non-empty fibres has exactly one element. $\blacksquare$
+  *The argument*
+
+  *Step 1.* Every non-empty fibre of $f$ is in bijection with $N = \ker f$. By [[grp.homs.fibres-of-homomorphism]], every non-empty fibre of $f$ is a coset $aN$ of $N = \ker f$ and is in bijection with $N$.
+
+  *Step 2.* All non-empty fibres have exactly one element if and only if $N = \lbrace e \rbrace$. The kernel itself is the fibre over $e$, which is non-empty. So all non-empty fibres have exactly one element if and only if $N$ has exactly one element, that is, if and only if $N = \lbrace e \rbrace$.
+
+  *Step 3.* $f$ is injective if and only if $N = \lbrace e \rbrace$. A map is injective if and only if each of its non-empty fibres has exactly one element. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/01-homomorphisms.md
   first: 248
@@ -31,3 +37,45 @@ requires:
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Identify the singleton kernel with the identity singleton using preservation of the identity.
+title: All non-empty fibres have the size of the kernel
+gist: The kernel is one of the fibres and every other non-empty fibre is a copy of it, so the kernel is
+  a single point exactly when all of them are.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Fibres are copies of the kernel
+  output: Every non-empty fibre of $f$ is in bijection with $N = \ker f$.
+- id: s2
+  title: One point each
+  output: All non-empty fibres have exactly one element if and only if $N = \lbrace e \rbrace$.
+  after:
+  - s1
+- id: s3
+  title: Injectivity
+  output: $f$ is injective if and only if $N = \lbrace e \rbrace$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: f is a homomorphism from G to H
+  used_in:
+  - s1
+  - s2
+  note: s1 through grp.homs.fibres-of-homomorphism; s2 uses f(e) = e, so that the kernel is the fibre
+    over e and a kernel with one element is the set containing e alone.
+- hypothesis: G is a group
+  used_in:
+  - s1
+  note: Through grp.homs.fibres-of-homomorphism, whose proof inverts elements of G.
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: 'Used for all non-empty fibres at once: each is a coset of the kernel and so has its size.'
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/Homomorphisms.lean
+  declaration: Arche.Lessons.Homomorphisms.homInjectiveIffTrivialKernelByFibreSize
+  scope: Proves the full injectivity criterion by transporting singleton fibres along the kernel bijections, without finiteness.

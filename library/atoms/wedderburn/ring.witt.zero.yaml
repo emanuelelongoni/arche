@@ -4,7 +4,7 @@ kind: example
 status: draft
 body: |-
   In the ring with one element, the unique element is both 0 and 1. Use ℤ/1ℤ as a
-  model.
+  model. All integers represent the same class since every difference is divisible by one. Both operations return that class, so all ring equations hold.
 source:
   path: library/sources/A.p142-145.zero-ring.json
   part: zero
@@ -14,3 +14,9 @@ lean:
   declaration: Arche.Witt.zeroRing
   path: lean/Arche/Lessons/Rings/WittConventions.lean
   scope: The first two conclusions exhibit 0 = 1 and show that every element equals 0.
+title: The one-element ring
+gist: Reduction modulo one produces a ring with coincident identities.
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Identify the additive and multiplicative identities of the single residue class.

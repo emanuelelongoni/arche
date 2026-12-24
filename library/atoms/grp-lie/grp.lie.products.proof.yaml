@@ -1,0 +1,45 @@
+id: grp.lie.products.proof
+kind: proof
+cluster: grp-lie
+status: draft
+title: Errors in many factors only add up
+gist: If two matrices are close to one another and to the identity, their high powers differ by at most the number
+  of factors times the difference.
+body: |-
+  *The idea*
+
+  One step is wrong by a small amount of higher order. Show that $k$ steps are wrong by at most $k$ times as much, up to a constant.
+
+  *The argument*
+
+  Use a norm with $\|XY\|\le\|X\|\|Y\|$ and $\|1\|=1$.
+
+  *Step 1.* If $\|X\|,\|Y\|\le e^{c/m}$, then $\|X^m-Y^m\|\le m\,e^c\|X-Y\|$. We have $X^m-Y^m=\sum_{j=0}^{m-1}X^j(X-Y)Y^{m-1-j}$, and each term has a norm of at most $e^{c(m-1)/m}\|X-Y\|$.
+
+  *Step 2.* Part (a) holds. Let $X=e^{A/k}e^{B/k}$ and $Y=e^{(A+B)/k}$. Both have a norm of at most $e^{(\|A\|+\|B\|)/k}$. The power series give $X=1+\frac{A+B}k+O(k^{-2})$ and the same for $Y$. So $\|X-Y\|=O(k^{-2})$, and by the first step with $m=k$ we have $\|X^k-e^{A+B}\|=O(k^{-1})$.
+
+  *Step 3.* Part (b) holds. The power series give $e^{A/k}e^{B/k}-e^{B/k}e^{A/k}=\frac{[A,B]}{k^2}+O(k^{-3})$. Multiply from the right by $e^{-A/k}e^{-B/k}=1+O(k^{-1})$, the inverse of $e^{B/k}e^{A/k}$. So $X=e^{A/k}e^{B/k}e^{-A/k}e^{-B/k}=1+\frac{[A,B]}{k^2}+O(k^{-3})$. With $Y=e^{[A,B]/k^2}$ we have $\|X-Y\|=O(k^{-3})$, and both norms are at most $1+\frac c{k^2}\le e^{c/k^2}$ for some $c$. By the first step with $m=k^2$ the difference of the powers is $O(k^{-1})$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.lie.products
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\|X\|,\|Y\|\le e^{c/m}$, then $\|X^m-Y^m\|\le m\,e^c\|X-Y\|$.
+  title: Powers of close matrices
+- id: s2
+  output: Part (a) holds.
+  title: The sum
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The commutator
+  after:
+  - s1

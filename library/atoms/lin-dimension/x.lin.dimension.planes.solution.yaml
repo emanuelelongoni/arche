@@ -1,0 +1,61 @@
+id: x.lin.dimension.planes.solution
+kind: solution
+cluster: lin-dimension
+status: draft
+title: Each further subspace costs at most one dimension
+gist: Intersecting with a subspace of dimension n-1 lowers the dimension by at most one.
+body: |-
+  *The answer*
+
+  (a) Each further $H_i$ lowers the dimension of the intersection by at most $1$. (b) In $K^4$ the subspaces with $x_1=x_2=0$ and with $x_3=x_4=0$ meet only in $0$. Two subspaces of dimension $3$ meet in dimension at least $2$.
+
+  *The argument*
+
+  *Step 1.* For every subspace $U$ of $V$ we have $\dim(U\cap H_i)\ge\dim U-1$. By [[lin.dimension.grassmann]], $\dim(U\cap H_i)=\dim U+(n-1)-\dim(U+H_i)$, and $\dim(U+H_i)\le n$.
+
+  *Step 2.* Hence $\dim(H_1\cap\cdots\cap H_k)\ge n-k$. Start with $U=V$ of dimension $n$ and use the first step $k$ times.
+
+  *Step 3.* For $n=4$, two subspaces of dimension $3$ meet in dimension at least $4-2=2$. The two subspaces of dimension $2$ named in the answer have in common only the vectors with all four coordinates $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+solves: x.lin.dimension.planes
+requires:
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Bound the dimension of an intersection from below.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every subspace $U$ of $V$ we have $\dim(U\cap H_i)\ge\dim U-1$.
+  title: One more subspace
+- id: s2
+  output: Hence $\dim(H_1\cap\cdots\cap H_k)\ge n-k$.
+  title: All k subspaces
+  after:
+  - s1
+- id: s3
+  output: For $n=4$, two subspaces of dimension $3$ meet in dimension at least $4-2=2$.
+  title: The space of dimension four
+  after:
+  - s2
+hypotheses:
+- hypothesis: Each $H_i$ has dimension $n-1$.
+  used_in:
+  - s1
+- hypothesis: $\dim V=n$.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Dimension/Sums.lean
+  declaration: Arche.Lessons.Dimension.Sums.planes
+  scope: Iteration of the one-step Grassmann bound proves the intersection estimate, including the empty family,
+    and gives the lower bound 2 for two hyperplanes in dimension 4. The complementary coordinate planes in four-space
+    are represented by grouping coordinates in pairs.

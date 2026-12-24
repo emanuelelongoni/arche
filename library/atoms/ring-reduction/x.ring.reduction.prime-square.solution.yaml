@@ -1,0 +1,127 @@
+id: x.ring.reduction.prime-square.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Rule out a linear factor before comparing linear terms
+gist: The trinomial is irreducible for every positive exponent, including the case in which its two variable
+  terms combine.
+body: |-
+  *The answer*
+
+  The polynomial is irreducible in $\mathbb Z[X]$ for every $n\ge1$. The constant term is a square, so the usual Eisenstein contradiction never comes. Instead a factorisation would force the linear coefficient to be divisible by $p^2$. In a monic line the linear coefficient is the leading coefficient $1$, which $p$ never divides. We must first show why neither factor can be linear.
+
+  *The argument*
+
+  *Step 1.* For $n=1$ the polynomial is irreducible. In $(1+p)X+p^2$, the coefficient $1+p$ is positive. The identity
+  $$p^2-(1+p)(p-1)=1$$
+  makes every common coefficient divisor a unit. Since degrees add for nonzero factors [[ring.content.polynomials]], any factorisation of a line has a constant factor. That factor divides both coefficients and so is a unit [[ring.content.criteria]]. The line itself has positive degree and cannot be a unit by [[ring.content.units]].
+
+  *Step 2.* For $n\ge2$ a nontrivial split $f=gh$ of $f=X^n+pX+p^2$ would give $\bar g=X^i$ and $\bar h=X^j$ with $i,j>0$. The leading coefficients multiply to $1$, so they are both $1$ or both $-1$. Negate both factors in the second case. They are now monic, meaning their leading coefficients are $1$ [[ring.poly.degree]]. A constant monic factor would be a unit, so $i=\deg g$ and $j=\deg h$ are positive. Their leading coefficients survive modulo $p$, preserving both degrees. By [[ring.residues.prime-field]] the residue ring is a field, and reduction preserves products [[ring.content.maps]]. Hence
+  $$\bar g\,\bar h=X^n.$$
+  The single-term product theorem [[ring.reduction.monomial-product]] gives the asserted monomials, with coefficients $1$ by monicity.
+
+  *Step 3.* Both constant terms are $p$, or both are $-p$. The reductions have positive exponents, so both constants vanish modulo $p$. Write $g_0=pu$ and $h_0=pv$. The constant coefficient of the product is $p^2uv=p^2$. Cancelling in the integer domain [[ring.forced.domain]] gives $uv=1$. The integers with an integer inverse are $1$ and $-1$, since absolute values multiply.
+
+  *Step 4.* Both degrees are at least $2$. A monic linear factor would be $X+p$ or $X-p$. Substituting its root into the product would give zero, by [[ring.poly.evaluation]]. But
+  $$f(p)=p^n+2p^2>0,\qquad f(-p)=(-p)^n-p^2+p^2=(-p)^n\ne0.$$
+  Thus neither factor can be linear. This matters because $X+p$ reduces to a monomial but its linear coefficient is $1$.
+
+  *Step 5.* For $n\ge2$ the proposed factorisation is impossible, so the polynomial is irreducible. Now $\bar g=X^i$ and $\bar h=X^j$ have zero linear coefficients. Hence $p\mid g_1,h_1$ as well as $p\mid g_0,h_0$. Multiplying out by [[ring.content.polynomials]] gives
+  $$p=[X]f=g_0h_1+g_1h_0,$$
+  where $[X]f$ denotes the coefficient of $X$. Both summands are divisible by $p^2$, contradicting $p>1$. The polynomial has positive degree and hence is a nonunit by [[ring.content.units]]. This excludes every nontrivial split in the sense of [[ring.content.criteria]]. $\blacksquare$
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Pass a zero of a possible linear factor to the product.
+- atom: ring.poly.degree
+  capability: read
+  reason: Track monicity when changing the signs of both factors.
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude units both for the combined line and for the positive-degree trinomial.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Force a constant factor in degree one and expand the linear coefficient in higher degree.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Check the unit test and exclude factors of degree zero.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: Obtain a domain in which the extremal coefficients cannot cancel.
+- atom: ring.content.maps
+  capability: apply
+  reason: Reduce the factorisation coefficient by coefficient.
+- atom: ring.reduction.monomial-product
+  capability: apply
+  reason: Locate the only surviving term of each reduced factor.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Cancel the square of the nonzero prime in the constant equation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: line
+  title: Combine the terms at exponent one
+  output: For $n=1$ the polynomial is irreducible.
+- id: reduce
+  title: Retain both degrees modulo the prime
+  output: For $n\ge2$ a nontrivial split $f=gh$ of $f=X^n+pX+p^2$ would give $\bar g=X^i$ and $\bar h=X^j$
+    with $i,j>0$.
+- id: signs
+  title: Determine the constants
+  output: Both constant terms are $p$, or both are $-p$.
+  after:
+  - reduce
+- id: roots
+  title: Exclude the exceptional degree
+  output: Both degrees are at least $2$.
+  after:
+  - reduce
+  - signs
+- id: compare
+  title: Read the coefficient of the first power
+  output: For $n\ge2$ the proposed factorisation is impossible, so the polynomial is irreducible.
+  after:
+  - reduce
+  - signs
+  - roots
+hypotheses:
+- hypothesis: The index is a positive integer.
+  used_in:
+  - line
+  - reduce
+  - roots
+  - compare
+- hypothesis: The prime is a positive integer.
+  used_in:
+  - line
+  - reduce
+  - signs
+  - roots
+  - compare
+- hypothesis: The coefficients and exponents are those of the given trinomial.
+  used_in:
+  - line
+  - reduce
+  - signs
+  - roots
+  - compare
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeSquare.lean
+  declaration: Arche.EisensteinElements.primeSquare
+  scope: For positive n and natural prime p. The n=1 branch uses the degree-one coprime-coefficient test. Otherwise
+    Monic.irreducible_iff_lt_natDegree_lt chooses monic factors. The certificate uses the single-term theorem,
+    both signed evaluations and mul_coeff_one.
+solves: x.ring.reduction.prime-square
+techniques:
+- atom: tech.work-in-a-quotient
+  span:
+  - reduce
+  citation: Reduce coefficientwise modulo p to remove both lower terms.

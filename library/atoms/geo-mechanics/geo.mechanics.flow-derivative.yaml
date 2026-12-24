@@ -1,0 +1,21 @@
+id: geo.mechanics.flow-derivative
+kind: statement
+cluster: geo-mechanics
+status: draft
+title: Solutions depend differentiably on the start
+gist: The derivative of the solution with respect to the initial value solves a linear differential equation.
+body: |-
+  Let $U\subseteq\mathbb R^m$ be open and $f:U\to\mathbb R^m$ continuously differentiable. For $x\in U$ let $\varphi_t(x)$ be the solution of $y'=f(y)$, $y(0)=x$, on its largest interval. If $\varphi_t(x_0)$ exists for $t\in[0,T]$, then $\varphi_t(x)$ exists for these $t$ and all $x$ near $x_0$. The map $\varphi_t$ is continuously differentiable near $x_0$, and $M(t)=D\varphi_t(x)$ is the solution of
+  $$M'(t)=Df(\varphi_t(x))\,M(t),\qquad M(0)=1.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.picard
+  capability: read
+  reason: Know existence and uniqueness of solutions.
+relations:
+- relation: generalises
+  target: ana.contract.dependence
+  reason: There only continuity is claimed.

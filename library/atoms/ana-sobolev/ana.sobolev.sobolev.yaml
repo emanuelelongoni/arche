@@ -1,0 +1,19 @@
+id: ana.sobolev.sobolev
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: Sobolev's inequality
+gist: If the first derivatives are integrable to some power, the function itself is integrable to a higher power.
+body: |-
+  Let $1\le p<n$ and $p^*=\frac{np}{n-p}$. There is a constant $C$ that depends only on $n$ and $p$ with
+  $$\|f\|_{p^*}\le C\,\|\nabla f\|_p\qquad\text{for all }f\in W^{1,p}(\mathbb R^n).$$
+
+  No other exponent than $p^*$ is possible: replacing $f(x)$ by $f(tx)$ multiplies the two sides by different powers of $t$ for any other one.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sobolev.weak
+  capability: read
+  reason: Know weak derivatives and Sobolev spaces.

@@ -2,8 +2,12 @@ id: grp.products.internal-semidirect-product
 kind: statement
 cluster: products
 status: draft
+title: Recognising a semidirect product
+gist: A group with a normal subgroup and a complement is the semidirect product of the two under the conjugation action, through the multiplication map, and every isomorphism from a semidirect product arises this way.
 body: |-
-  **Theorem (recognising a semidirect product).** Let $N \trianglelefteq G$ and $H \le G$ with $G = N \rtimes H$.
+  *From a decomposition to the product*
+
+  Let $N \trianglelefteq G$ and $H \le G$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$; that is, $G = N \rtimes H$ in the notation of [[grp.products.semidirect-decomposition]].
 
   1. For each $h \in H$ the map $\varphi_h : n \mapsto h n h^{-1}$ is an automorphism of $N$, and $\varphi : H \to \operatorname{Aut}(N)$, $h \mapsto \varphi_h$, is a homomorphism.
   2. The *multiplication map*
@@ -12,16 +16,36 @@ body: |-
 
   is an isomorphism of groups. It carries $\widehat{N}$ onto $N$ and $\widehat{H}$ onto $H$.
 
-  3. Conversely, let $N_0$ and $H_0$ be groups, $\psi : H_0 \to \operatorname{Aut}(N_0)$ a homomorphism and $\theta : N_0 \rtimes_\psi H_0 \to G$ an isomorphism. Then $N = \theta(\widehat{N_0})$ and $H = \theta(\widehat{H_0})$ satisfy $N \trianglelefteq G$ and $G = N \rtimes H$; the maps $n \mapsto \theta(n, e)$ and $h \mapsto \theta(e, h)$ are isomorphisms $N_0 \to N$ and $H_0 \to H$; and under them $\psi$ becomes the conjugation action:
+  *From an isomorphism back to a decomposition*
+
+  3. Conversely, let $G$ be a group, let $N_0$ and $H_0$ be groups, $\psi : H_0 \to \operatorname{Aut}(N_0)$ a homomorphism and $\theta : N_0 \rtimes_\psi H_0 \to G$ an isomorphism. Then the subgroups $N_1 = \theta(\widehat{N_0})$ and $H_1 = \theta(\widehat{H_0})$ of $G$ satisfy $N_1 \trianglelefteq G$ and $G = N_1 \rtimes H_1$; the maps $n \mapsto \theta(n, e)$ and $h \mapsto \theta(e, h)$ are isomorphisms $N_0 \to N_1$ and $H_0 \to H_1$; and under them $\psi$ becomes the conjugation action:
 
   $$\theta\bigl(\psi_h(n), e\bigr) = \theta(e, h)\, \theta(n, e)\, \theta(e, h)^{-1} .$$
 
   So $G$ is isomorphic to some semidirect product of a copy of $N_0$ by a copy of $H_0$ exactly when $G$ has a normal subgroup isomorphic to $N_0$ with a complement isomorphic to $H_0$.
+parts:
+- id: decomposition
+  title: From a decomposition to the product
+  reason: The group is given with its two subgroups, and the homomorphism $\varphi$ is read off from conjugation inside it.
+- id: converse
+  title: From an isomorphism back to a decomposition
+  reason: Here the semidirect product is given from outside, and the two subgroups are found as images of its standard factors.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 184
   last: 199
-references: []
+references:
+- grp.products.semidirect-decomposition
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: state
+  reason: The hypothesis $G = N \rtimes H$ is the pair of conditions $NH = G$ and $N \cap H = \lbrace e \rbrace$ defined there, and the converse concludes it for the two images.
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: The domain of the multiplication map is $N \rtimes_\varphi H$, with its standard subgroups $\widehat{N}$ and $\widehat{H}$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The first conclusion says that conjugation gives a homomorphism from $H$ into $\operatorname{Aut}(N)$.
 relations:
 - relation: uses
   target: grp.products.semidirect-structure
@@ -31,3 +55,8 @@ relations:
   target: grp.products.semidirect-structure
   reason: The converse half of the theorem carries the structure theorem for N ⋊_φ H across an isomorphism
     onto G.
+- relation: specialises
+  target: grp.products.multiplication-from-semidirect
+  reason: There H only normalises N, and nothing is asked of NH or of the intersection; the multiplication map is
+    then a homomorphism onto NH with kernel a copy of the intersection. The second conclusion here is the case
+    NH = G with trivial intersection.

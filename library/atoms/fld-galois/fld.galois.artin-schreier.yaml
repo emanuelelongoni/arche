@@ -1,0 +1,24 @@
+id: fld.galois.artin-schreier
+kind: statement
+cluster: fld-galois
+status: draft
+title: Cyclic extensions of degree p in characteristic p
+gist: In characteristic p the polynomial with x to the p minus x takes the place of the pure root.
+body: |-
+  Let $K$ be a field of characteristic $p>0$.
+
+  (a) If $L/K$ is a Galois extension of degree $p$, there is $a\in L$ with $L=K(a)$ and $a^p-a\in K$.
+
+  (b) Let $c\in K$, and suppose that $x^p-x-c$ has no root in $K$. Then this polynomial is irreducible over $K$, and if $a$ is a root, $K(a)/K$ is Galois with a cyclic group of order $p$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.kummer
+  capability: read
+  reason: Compare with the case of roots of unity.
+relations:
+- relation: contrasts-with
+  target: fld.galois.kummer
+  reason: Here one is the only p-th root of unity.

@@ -1,0 +1,63 @@
+id: ring.ideals.principal-sum.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Comparing two least ideals
+gist: Containing a set is equivalent to containing every principal ideal of a member.
+body: |-
+  *The idea*
+
+  The sum is the least ideal containing certain ideals. The generated ideal is the least ideal containing certain elements. Each individual principal ideal converts one kind of requirement into the other.
+
+  *The argument*
+
+  *Step 1.* The ideal $(X)$ lies in the sum $A=\sum_{x\in X}(x)$. For $x\in X$, [[ring.ideals.generated]] gives $x\in(x)$. By [[ring.ideals.join]] the sum is an ideal containing every $(x)$, so it contains every $x$. Leastness gives $(X)\subseteq A$.
+
+  *Step 2.* The sum $A$ lies in $(X)$. For each $x\in X$, the ideal $(X)$ contains $x$ and hence contains $(x)$. Since $(X)$ is now an upper bound, the join property yields
+  $$\sum_{x\in X}(x)\subseteq(X).$$
+  This gives equality, also for the empty family. Repeating an ideal in a finite list imposes no new condition on upper bounds. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.generated
+  capability: apply
+  reason: Pass between a generator and the smallest two-sided ideal that contains it.
+- atom: ring.ideals.join
+  capability: apply
+  reason: Use the sum as the least ideal containing all the principal ideals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Include every generator
+  output: The ideal $(X)$ lies in the sum $A=\sum_{x\in X}(x)$.
+  after: []
+- id: s2
+  title: Include every principal ideal
+  output: The sum $A$ lies in $(X)$. Thus $A=(X)$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: All principal ideals are two-sided ideals of the same ring.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring has an identity.
+  used_in: []
+  note: The comparison only uses leastness and inclusion of each generator.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.principalSum
+  scope: For arbitrary X its generated ideal equals total on the image of X under singleton generation.
+proves: ring.ideals.principal-sum
+techniques:
+- atom: tech.double-inclusion
+  citation: Use each of the two leastness properties once.
+  span:
+  - s1
+  - s2

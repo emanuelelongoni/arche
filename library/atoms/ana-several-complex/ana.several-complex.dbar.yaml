@@ -1,0 +1,22 @@
+id: ana.several-complex.dbar
+kind: statement
+cluster: ana-several-complex
+status: draft
+title: An equation with compact support
+gist: In at least two complex variables the inhomogeneous Cauchy–Riemann equations with compactly supported data
+  have a compactly supported solution.
+body: |-
+  For smooth $u:\mathbb C^n\to\mathbb C$ and $z_j=x_j+iy_j$ let $\frac{\partial u}{\partial\overline z_j}=\frac12\bigl(\frac{\partial u}{\partial x_j}+i\frac{\partial u}{\partial y_j}\bigr)$. All these derivatives are $0$ exactly if $u$ is holomorphic.
+
+  Let $n\ge2$, and let $g_1,\ldots,g_n:\mathbb C^n\to\mathbb C$ be smooth with compact support and $\frac{\partial g_j}{\partial\overline z_k}=\frac{\partial g_k}{\partial\overline z_j}$ for all $j,k$. There is a smooth $u$ with compact support and
+  $$\frac{\partial u}{\partial\overline z_j}=g_j\qquad\text{for all }j.$$
+
+  For $n=1$ there is in general no solution with compact support.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.several-complex.cauchy
+  capability: read
+  reason: Know holomorphic functions of several variables.

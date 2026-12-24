@@ -1,0 +1,48 @@
+id: comb.paths.objects.proof
+kind: proof
+cluster: comb-paths
+status: draft
+title: Cut at a distinguished place
+gist: Each object of size n+1 is cut at a root, a triangle or a last neighbour into two objects with total size
+  n.
+body: |-
+  *The idea*
+
+  A recursion with a start value determines a sequence. Moreover, repeating the cuts gives bijections between the families.
+
+  *The argument*
+
+  *Step 1.* $C_0=1$ and $C_{n+1}=\sum_{i=0}^nC_iC_{n-i}$. A balanced sequence with $n+1$ pairs begins with an opening bracket. Let its partner be the closing bracket at which all brackets are closed for the first time. Then the sequence is $(u)v$ with balanced $u$ and $v$, which are arbitrary with $n$ pairs in total. Use [[comb.count.catalan]].
+
+  *Step 2.* Part (a) holds. A tree with $n+1$ nodes consists of a root and two trees with $n$ nodes in total. The bijection sends $(u)v$ to the tree with the left part from $u$ and the right part from $v$.
+
+  *Step 3.* Part (b) holds. Fix one side of the polygon with $n+3$ vertices. It belongs to exactly one triangle, whose third vertex is one of the $n+1$ other vertices. On the two sides of this triangle there remain polygons with $i+2$ and $n-i+2$ vertices, where $0\le i\le n$. They are divided independently.
+
+  *Step 4.* Part (c) holds. Let $N_n$ be the number. In a noncrossing partition of $\{1,\ldots,n+1\}$ let $j$ be the greatest element smaller than $n+1$ in the block of $n+1$, and $j=0$ if there is none. No block contains an element of $\{1,\ldots,j\}$ and one of $\{j+1,\ldots,n\}$, since it would cross the block of $j$ and $n+1$. So the partition consists of a noncrossing partition of $\{j+1,\ldots,n\}$ and one of $\{1,\ldots,j\}$, where $n+1$ is added to the block of $j$. These two are arbitrary. So $N_{n+1}=\sum_{j=0}^nN_jN_{n-j}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.paths.objects
+requires:
+- atom: comb.count.catalan
+  capability: apply
+  reason: Identify the numbers that satisfy the recursion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $C_0=1$ and $C_{n+1}=\sum_{i=0}^nC_iC_{n-i}$.
+  title: Brackets
+- id: s2
+  output: Part (a) holds.
+  title: Trees
+- id: s3
+  output: Part (b) holds.
+  title: Triangulations
+- id: s4
+  output: Part (c) holds.
+  title: Partitions

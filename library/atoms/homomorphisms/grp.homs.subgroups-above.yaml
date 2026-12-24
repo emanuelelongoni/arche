@@ -3,7 +3,9 @@ kind: definition
 cluster: homomorphisms
 status: draft
 body: |-
-  **Definition (the subgroups above $N$; lattice isomorphisms).** Let $N \trianglelefteq G$. Write
+  *The interval above $N$*
+
+  Let $N \trianglelefteq G$. Write
 
   $$\operatorname{Sub}(G; N) = \lbrace H : N \le H \le G \rbrace$$
 
@@ -11,18 +13,37 @@ body: |-
 
   The lattice structure of this interval is described in [[grp.homs.subgroups-above-complete-lattice]].
 
-  *Lattice isomorphism.* Let $G'$ be a group. A bijection $f : \operatorname{Sub}(G; N) \to \operatorname{Sub}(G')$ such that
+  *Lattice isomorphism*
+
+  Let $G'$ be a group. A bijection $f : \operatorname{Sub}(G; N) \to \operatorname{Sub}(G')$ such that
 
   $$A \le B \iff f(A) \le f(B) \qquad \text{for all } A, B \in \operatorname{Sub}(G;N)$$
 
   is a *lattice isomorphism* (an order isomorphism of the two posets, [[grp.order.order-isomorphism]]). Both directions of the "if and only if" are part of the definition: an order-preserving bijection need not have an order-preserving inverse ([[grp.order.false-monotone-bijection-is-isomorphism]]).
 
-  The definition makes sense for any subgroup $N$; normality is what the correspondence theorem below needs.
+  The definition makes sense for any subgroup $N$; normality is what the correspondence theorem ([[grp.homs.correspondence]]) needs.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 187
   last: 203
 references:
+- grp.homs.correspondence
 - grp.homs.subgroups-above-complete-lattice
 - grp.order.false-monotone-bijection-is-isomorphism
 - grp.order.order-isomorphism
+title: The subgroups above a normal subgroup
+gist: Names the set of subgroups lying between $N$ and $G$, and says what it means for a bijection out of that set to be a lattice isomorphism.
+parts:
+- id: interval
+  title: The interval above $N$
+- id: isomorphism
+  title: Lattice isomorphism
+  reason: It fixes the sense the correspondence theorem gives the word, a bijection that preserves and reflects inclusion.
+requires:
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: A lattice isomorphism is defined here as an order isomorphism between two sets of subgroups.
+relations:
+- relation: illuminates
+  target: grp.homs.correspondence
+  reason: The correspondence theorem is stated on the set of subgroups above $N$ and asserts a lattice isomorphism in this sense.

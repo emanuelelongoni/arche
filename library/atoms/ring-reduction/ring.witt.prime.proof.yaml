@@ -1,0 +1,59 @@
+id: ring.witt.prime.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Cancel the factor from the trivial root
+gist: The divisor product for a prime index has just two factors.
+body: |-
+  *The idea*
+
+  For a prime index the only possible orders of the roots of unity are $1$ and the prime itself. Removing the root of order $1$ therefore leaves precisely the desired polynomial.
+
+  *The argument*
+
+  *Step 1.* $(X-1)\Phi_p(X)=X^p-1$. By the quoted product formula [[ring.witt.product]], the factors correspond to the positive divisors of $p$. These are $1$ and $p$. The only complex number of order $1$ is $1$, so [[ring.witt.cyclotomic]] gives $\Phi_1(X)=X-1$.
+
+  *Step 2.* $\Phi_p(X)=\sum_{j=0}^{p-1} X^j$. Multiplication by $X-1$ gives the telescoping sum
+  $$\sum_{j=0}^{p-1}(X^{j+1}-X^j)=X^p-1.$$
+  Both polynomials thus give the same product. Cancel the nonzero factor $X-1$ in the polynomial domain [[ring.content.domain]]. $\blacksquare$
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.product
+  capability: apply
+  reason: List the two cyclotomic factors for the prime index.
+- atom: ring.witt.cyclotomic
+  capability: apply
+  reason: Evaluate the factor for order one.
+- atom: ring.content.domain
+  capability: apply
+  reason: Cancel a nonzero polynomial over the complex numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: product
+  title: Separate the two orders
+  output: $(X-1)\Phi_p(X)=X^p-1$.
+- id: cancel
+  title: Collect the consecutive powers
+  output: $\Phi_p(X)=\sum_{j=0}^{p-1} X^j$.
+  after:
+  - product
+hypotheses:
+- hypothesis: The positive index is prime.
+  used_in:
+  - product
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeSum.lean
+  declaration: Arche.EisensteinElements.primeIdentity
+  scope: Over the complex numbers. Uses prod_cyclotomic_eq_X_pow_sub_one and geom_sum_mul, reduces the divisors
+    to one and p, and cancels X minus one.
+proves: ring.witt.prime
+annotations:
+  quoted:
+  - The product of cyclotomic polynomials indexed by the divisors of a positive integer n is Xⁿ−1.

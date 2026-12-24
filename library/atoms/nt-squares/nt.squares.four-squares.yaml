@@ -1,0 +1,19 @@
+id: nt.squares.four-squares
+kind: statement
+cluster: nt-squares
+status: draft
+title: Every natural number is a sum of four squares
+gist: Four squares are always enough, for every number without exception.
+body: |-
+  For every integer $n\ge0$ there are integers $x_1,x_2,x_3,x_4$ with
+  $$n=x_1^2+x_2^2+x_3^2+x_4^2.$$
+
+  Some of the $x_j$ may be $0$. For example $7=2^2+1^2+1^2+1^2$ and $30=5^2+2^2+1^2+0^2$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: nt.squares.not-three
+  reason: Three squares are not enough for $7,15,23,28$ and infinitely many others.

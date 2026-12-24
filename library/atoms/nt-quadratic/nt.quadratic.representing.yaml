@@ -1,0 +1,23 @@
+id: nt.quadratic.representing
+kind: statement
+cluster: nt-quadratic
+status: draft
+title: Zeros and values of quadratic forms
+gist: A form with a nontrivial zero has every value, and the question of values is a question of zeros in one more
+  variable.
+body: |-
+  Let $K$ be a field with $1+1\ne0$. Write $\langle a_1,\ldots,a_n\rangle$ for the form $a_1x_1^2+\cdots+a_nx_n^2$. A form $q$ is *isotropic* if $q(x)=0$ for some $x\ne0$. Let $q$ be nondegenerate and $t\ne0$ in $K$.
+
+  (a) If $q$ is isotropic, then for each $c\in K$ there is $x$ with $q(x)=c$.
+
+  (b) There is $x$ with $q(x)=t$ if and only if $q\perp\langle-t\rangle$ is isotropic. In this case $q\cong\langle t\rangle\perp q_1$ for some form $q_1$.
+
+  (c) If $q=q'\perp(-q'')$ with nondegenerate $q'$ and $q''$ of positive dimension is isotropic, then $q'$ and $q''$ have a common value $t\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.diagonal
+  capability: read
+  reason: Know diagonal forms.

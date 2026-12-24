@@ -1,0 +1,27 @@
+id: ring.gcd.all-pairs
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Gcd domains are exactly lcm domains
+gist: A domain has gcds for every pair if and only if it has lcms for every pair.
+body: |-
+  Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. Use the gcd and lcm tests of [[ring.gcd.extrema]]. The two domain conditions in [[ring.gcd.domains]] are equivalent.
+
+  * $R$ is a gcd domain.
+  * $R$ is an lcm domain.
+
+  Both statements include pairs containing $0$.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use divisibility in a domain, including the zero pair.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Interpret the extrema whose existence is required for every pair.
+- atom: ring.gcd.domains
+  capability: read
+  reason: Compare universal existence of gcds with universal existence of lcms.

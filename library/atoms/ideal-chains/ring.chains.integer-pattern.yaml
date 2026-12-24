@@ -1,0 +1,26 @@
+id: ring.chains.integer-pattern
+kind: statement
+cluster: ideal-chains
+status: draft
+title: Chain conditions in the integers
+gist: Integer ideals satisfy ACC, but powers of $2$ give an infinite strict descent.
+body: |-
+  The integer ring $\mathbb Z$ [[ring.forced.rationals]] is Noetherian and is not Artinian [[ring.chains.conditions]].
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.rationals
+  capability: read
+  reason: Use integer divisibility in the usual domain.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Distinguish the two assertions on all integer ideals.
+relations:
+- relation: illuminates
+  target: grp.order.eg-chain-conditions-in-groups
+  reason: Integer additive subgroups are ideals because integer multiplication is repeated addition and negation.
+- relation: illuminates
+  target: ring.chains.integer-acc
+  reason: The other ascent proof generates the union instead of comparing positive generators.

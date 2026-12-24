@@ -1,0 +1,37 @@
+id: ring.split.finite-local
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Idempotents decide whether a finite ring is local
+gist: A nonzero finite commutative ring that has no idempotents besides 0 and 1 is local, and its elements
+  are units or nilpotent.
+body: |-
+  Let $R$ be a finite commutative ring with identity, and suppose that $1\ne0$. The following are equivalent.
+
+  (a) $R$ is local [[ring.local]].
+
+  (b) The only idempotents [[ring.split.notation]] of $R$ are $0$ and $1$.
+
+  (c) Every element of $R$ is a unit or nilpotent [[ring.spec.nil]].
+
+  The hypothesis $1\ne0$ is needed. The zero ring satisfies (b) and (c), and it is not local. Finiteness is needed too. The integers satisfy (b) and are not local, as [[ring.split.false-no-idempotents-local.witness]] shows.
+
+  For example, the squares of $0,1,2,3$ in $\mathbb Z/4$ are $0,1,0,1$, so the only idempotents are $0$ and $1$. The units are $1$ and $3$, and $0$ and $2$ are nilpotent. In $\mathbb Z/6$ the element $3$ is idempotent, and it is neither a unit nor nilpotent.
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.local
+  capability: read
+  reason: Condition (a) asks for exactly one maximal ideal, which the zero ring does not have.
+- atom: ring.split.notation
+  capability: read
+  reason: Condition (b) concerns the elements equal to their own squares.
+- atom: ring.spec.nil
+  capability: read
+  reason: Condition (c) asks some positive power of each nonunit to vanish.
+relations:
+- relation: illuminates
+  target: ring.split.false-no-idempotents-local.witness
+  reason: The finiteness hypothesis marks what the integers lack.

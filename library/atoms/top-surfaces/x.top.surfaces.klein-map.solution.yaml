@@ -1,0 +1,46 @@
+id: x.top.surfaces.klein-map.solution
+kind: solution
+cluster: top-surfaces
+status: draft
+title: Orders two, three and seven
+gist: The cycles have the lengths of the orders of the two generators and of their product.
+body: |-
+  *The answer*
+
+  There are $56$ vertices, $84$ edges and $24$ faces, the genus is $3$, and there are $168$ symmetries.
+
+  *The argument*
+
+  *Step 1.* This is a map. We have $x^2=1\ne x$, so $\alpha^2=1$, and $\alpha$ has no fixed point. We have to show that $x$ and $y$ generate $\Gamma$. The product is $xy=\pm\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Let $u$ be this element. Then $xu^{-1}x^{-1}=\pm\begin{pmatrix}1&0\\1&1\end{pmatrix}$. The matrices of these two forms generate all matrices with determinant $1$ over a field with $7$ elements, by row operations.
+
+  *Step 2.* The numbers are as claimed. The order of $y$ is $3$, since $y^2=\pm\begin{pmatrix}-1&-1\\1&0\end{pmatrix}$ and $y^3=\pm1$. The permutation $\varphi=\sigma\alpha$ is $d\mapsto dxy$, and $xy$ has the order $7$. So $V=\frac{168}3=56$, $E=\frac{168}2=84$, $F=\frac{168}7=24$. So $2-2g=56-84+24=-4$ and $g=3$.
+
+  *Step 3.* There are exactly $168$ symmetries. For each $c\in\Gamma$ the map $d\mapsto cd$ commutes with $\sigma$ and $\alpha$. So there are at least $168$ symmetries. By [[top.surfaces.symmetries]] there are at most $84\cdot2=168$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.top.surfaces.klein-map
+requires:
+- atom: top.surfaces.symmetries
+  capability: apply
+  reason: Bound the number of symmetries from above.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: This is a map.
+  title: The map
+- id: s2
+  output: The numbers are as claimed.
+  title: The numbers
+  after:
+  - s1
+- id: s3
+  output: There are exactly $168$ symmetries.
+  title: The symmetries
+  after:
+  - s2

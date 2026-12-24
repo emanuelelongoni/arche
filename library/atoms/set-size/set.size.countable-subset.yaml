@@ -1,0 +1,24 @@
+id: set.size.countable-subset
+kind: statement
+cluster: set-size
+status: draft
+title: Every infinite set contains a list
+gist: Infinite sets are those that do not change their size when one element is added.
+body: |-
+  Let $X$ be an infinite set.
+
+  (a) There is an injective map $\mathbb N\to X$.
+
+  (b) For any $y$ we have $|X\cup\{y\}|=|X|$.
+
+  (c) There is a map $X\to X$ that is injective but not surjective.
+
+  No finite set has one of these properties, if $y\notin X$ in (b).
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: set.size.same-size
+  capability: read
+  reason: Know how sizes are compared.

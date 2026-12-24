@@ -1,0 +1,85 @@
+id: ring.quotient.ideals.proof
+kind: proof
+cluster: quotient-rings
+status: draft
+title: Lift both ideal absorption laws
+gist: Full preimages recover two-sided ideals and inclusion from the quotient.
+body: |-
+  *The idea*
+
+  Let $I$ be a two-sided ideal of a unital ring $R$. To test absorption in the quotient, every possible multiplier has a representative in $R$. Conversely, if multiplication works on the classes, the additive preimage contains the product itself. Neither direction calls for reversing the order of the factors.
+
+  *The argument*
+
+  *Step 1.* For a two-sided ideal $A\supseteq I$, the image $A/I$ is an ideal. It is an additive subgroup by [[ring.quotient.additive]]. By the quotient laws proved in [[ring.quotient.ring]], every class has a representative and projection preserves products. For any $r+I$ in the quotient and $a\in A$, absorption puts $ra,ar$ in $A$, so
+  $$(r+I)(a+I)=ra+I,\qquad (a+I)(r+I)=ar+I$$
+  both belong to $A/I$.
+
+  *Step 2.* Every ideal $Y$ of $R/I$ lifts to an ideal of $R$. Choose the additive lift $H\supseteq I$ with $H/I=Y$. For $a\in H$ and $r\in R$, absorption in $Y$ gives
+  $$ra+I\in H/I,\qquad ar+I\in H/I.$$
+  By [[ring.quotient.membership]] both $ra$ and $ar$ belong to $H$. This is precisely two-sided absorption.
+
+  *Step 3.* Taking images and full preimages gives an order isomorphism. Each map lands in the required family. Since they are inverse on additive subgroups, they remain inverse on these ideals. The equivalence $A\subseteq B\iff A/I\subseteq B/I$ follows by restricting the same additive comparison. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: ring.quotient.additive
+  capability: apply
+  reason: Take the unique additive lift and inherit both directions of inclusion.
+- atom: ring.quotient.membership
+  capability: apply
+  reason: Turn each product class into membership of the corresponding product.
+- atom: ring.split.ideals
+  capability: read
+  reason: Check left and right absorption separately.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Represent each multiplier by a ring element and project products in both orders.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Project the two products
+  output: For a two-sided ideal $A\supseteq I$, the image $A/I$ is an ideal.
+  after: []
+- id: s2
+  title: Recover both products
+  output: Every ideal $Y$ of $R/I$ lifts to an ideal of $R$.
+  after: []
+- id: s3
+  title: Compare ideals
+  output: Taking images and full preimages gives an order isomorphism.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.idealMaps
+  scope: Order isomorphism on TwoSidedIdeal. The image uses Ideal.map for a surjection, the inverse uses
+    comap for left absorption and checks right absorption explicitly. readIdeal applies member.
+proves: ring.quotient.ideals
+hypotheses:
+- hypothesis: The defining ideal is two-sided.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ideals being projected contain it.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The lifted ideal absorbs products on both sides.
+  used_in:
+  - s2
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: Lift the additive subgroup before checking the two absorption conditions.
+  span:
+  - s2

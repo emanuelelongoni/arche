@@ -1,0 +1,16 @@
+id: top.compact.completion-unique
+kind: statement
+cluster: top-compact
+status: draft
+title: There is only one completion
+gist: Two completions of the same space can be identified in exactly one way.
+body: Let $i:X\to Y$ and $i':X\to Y'$ be completions of a metric space $X$. There is exactly one continuous map
+  $\varphi:Y\to Y'$ with $\varphi(i(x))=i'(x)$ for all $x\in X$. It is bijective and preserves distances.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.compact.completion
+  capability: read
+  reason: Know what a completion is.

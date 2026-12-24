@@ -1,0 +1,36 @@
+id: x.ring.crt.powers
+kind: problem
+cluster: ring-crt
+status: draft
+title: Powers and generators
+gist: Determine when raising ideal generators to a power gives the power of the ideal.
+body: |-
+  Let $R$ be a ring with identity, $a,b\in R$ and $m\ge1$ an integer. Use two-sided ideals.
+
+  (a) Decide whether $(a)^m=(a^m)$ always holds. Prove the identity when $R$ is commutative.
+
+  (b) Is $(a,b)^m=(a^m,b^m)$ always true? Decide also for commutative rings. Give counterexamples for any failures.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.ordered
+  capability: read
+  reason: Distinguish an ideal power from a power of an element.
+- atom: ring.chains.span
+  capability: read
+  reason: Compare generation before and after taking powers.
+exercises:
+- atom: ring.crt.principal
+  capability: select
+- atom: ring.crt.sums
+  capability: apply
+- atom: ring.divisors.matrices
+  capability: select
+- atom: ring.content.polynomials
+  capability: select
+cue: unnamed
+difficulty:
+- idea
+- coordination

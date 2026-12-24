@@ -1,0 +1,23 @@
+id: x.geo.surfaces.flight
+kind: problem
+cluster: geo-surfaces
+status: draft
+title: The northernmost point of a flight
+gist: Find the highest latitude that a plane reaches on the shortest way between two cities.
+body: A plane starts at the latitude $\varphi_0$ and flies along a great circle. At the start its direction has
+  the angle $\alpha_0$ with the direction to the east. Which highest latitude does the great circle reach? Compute
+  it for $\varphi_0=45^\circ$ and $\alpha_0=45^\circ$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.surfaces.clairaut
+  capability: read
+  reason: Know what is constant along a geodesic.
+exercises:
+- atom: geo.surfaces.clairaut
+  capability: apply
+cue: named
+difficulty:
+- coordination

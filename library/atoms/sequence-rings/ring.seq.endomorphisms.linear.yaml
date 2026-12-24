@@ -1,0 +1,26 @@
+id: ring.seq.endomorphisms.linear
+kind: statement
+cluster: sequence-rings
+status: draft
+title: Linear endomorphisms
+gist: Linear maps from a vector space to itself form a ring under pointwise addition and composition.
+body: For a vector space $V$ over a field $F$ [[ring.witt.field]], the $F$-linear maps [[lin.maps.linear]]
+  from $V$ to $V$ form a subring [[ring.seq.roman]] of the additive endomorphism ring [[ring.seq.endomorphisms]].
+  Write it as $\operatorname{End}_F(V)$.
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Specify the scalars preserved by the maps.
+- atom: lin.maps.linear
+  capability: read
+  reason: Impose preservation of scalar multiples as well as sums.
+- atom: ring.seq.roman
+  capability: read
+  reason: Require the same identity map.
+- atom: ring.seq.endomorphisms
+  capability: read
+  reason: Use composition in the additive endomorphism ring.

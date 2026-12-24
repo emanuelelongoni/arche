@@ -14,19 +14,19 @@ theorem stage_mono {s t : Finset X} (hst : s ⊆ t) : stage s ≤ stage t := by
   rw [← closure_three_cycles_eq_alternating, MonoidHom.map_closure, Subgroup.closure_le]
   rintro _ ⟨g, hg, rfl⟩
   have hc : g.IsThreeCycle := hg
-  obtain ⟨a, ha⟩ := Finset.card_pos.mp (show 0 < g.support.card by rw [hc.card_support]; decide)
+  obtain ⟨a, ha⟩ := Finset.card_pos.mp (show 0 < g.supportFinset.card by rw [hc.card_supportFinset]; decide)
   let i : s → t := fun z => ⟨z.val, hst z.property⟩
   have hi : Function.Injective i := fun _ _ h => Subtype.ext (congrArg (fun z : t => z.val) h)
   let b := g a
   let c := g b
-  have hab : a ≠ b := Ne.symm (mem_support.mp ha)
+  have hab : a ≠ b := Ne.symm (mem_supportFinset_iff.mp ha)
   have hbc : b ≠ c := fun h => hab (g.injective h)
   let u : Perm t := swap (i a) (i b) * swap (i b) (i c)
   refine ⟨u, ?_, ?_⟩
   · change u ∈ alternatingGroup t
     rw [mem_alternatingGroup]
     simp [u, sign_swap (hi.ne hab), sign_swap (hi.ne hbc)]
-  · have hrepr := hc.eq_swap_mul_swap_iff_mem_support.mpr ha
+  · have hrepr := hc.eq_swap_mul_swap_iff_mem_supportFinset.mpr ha
     rw [hrepr]
     simp only [u, map_mul, ofSubtype_swap_eq]
     rfl

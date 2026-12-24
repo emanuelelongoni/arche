@@ -1,0 +1,31 @@
+id: ring.splitting.binary
+kind: statement
+cluster: ring-splitting
+status: draft
+title: A cubic generating its splitting field from any root
+gist: For $X^3+X+1$ over $\mathbb F_2$ each root generates the splitting field, and the other roots are
+  its square and the sum of the two.
+body: In an algebraic closure $\Omega$ [[fld.choices.splitting]] of $\mathbb F_2$ [[ring.forced.reduction]],
+  take any root $a$ of $p=X^3+X+1$. Its three distinct roots are $a,a^2,a+a^2$. The splitting field [[ring.splitting.field]]
+  of $p$ over $\mathbb F_2$ inside $\Omega$ is $\mathbb F_2(a)$.
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 6
+  last: 6
+references: []
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Place all the zeros of this cubic in one algebraically closed extension.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Use the field where adding two copies of a coefficient gives zero.
+- atom: ring.splitting.field
+  capability: read
+  reason: Identify the minimal intermediate field splitting this cubic.
+relations:
+- target: fld.finite.splits-in-multiple
+  relation: illuminates
+  reason: The finite-stage theorem uses irreducibility and cardinalities. The explicit cubic computation
+    identifies the other two roots as expressions in the first.

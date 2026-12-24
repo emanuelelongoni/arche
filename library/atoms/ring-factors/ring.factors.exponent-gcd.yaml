@@ -1,0 +1,33 @@
+id: ring.factors.exponent-gcd
+kind: statement
+cluster: ring-factors
+status: draft
+title: Minimum exponents give a gcd
+gist: A gcd of two nonzero elements in a UFD takes the smaller multiplicity in each class.
+body: |-
+  In a unique factorisation domain [[ring.content.unique]], let $a,b$ be nonzero with expressions on one base [[ring.factors.base]]
+  $$a=u\prod_i p_i^{e_i},\qquad b=v\prod_i p_i^{f_i}.$$
+  A gcd in the sense of [[ring.gcd.extrema]] is a common divisor divisible by every common divisor. With divisibility as in [[ring.content.criteria]], the product
+  $$\prod_i p_i^{\min(e_i,f_i)}$$
+  is such an element. For example $2^2\cdot3=12$ is a gcd of $60=2^2\cdot3\cdot5$ and $72=2^3\cdot3^2$.
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Read the universal property that singles out the minimum powers.
+- atom: ring.content.unique
+  capability: read
+  reason: Assume the domain in which all gcd multiplicities are intrinsic.
+- atom: ring.factors.base
+  capability: read
+  reason: Include absent classes with count zero when taking minima.
+- atom: ring.content.criteria
+  capability: read
+  reason: Read the two divisibility requirements on the gcd.
+relations:
+- target: grp.order.eg-divisors-as-exponent-vectors
+  reason: The gcd operation on positive integer divisors is the coordinatewise minimum in the product order.
+  relation: illuminates

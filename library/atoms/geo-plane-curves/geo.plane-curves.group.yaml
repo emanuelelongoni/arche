@@ -1,0 +1,27 @@
+id: geo.plane-curves.group
+kind: statement
+cluster: geo-plane-curves
+status: draft
+title: Adding points on a smooth cubic
+gist: Any point of a smooth cubic can serve as zero, and lines then define an addition that is associative because
+  of the theorem on nine points.
+body: |-
+  Let $k$ be algebraically closed, and let $C$ be the set of the zeros in $P^2(k)$ of a form of degree three whose partial derivatives have no common zero. For $P,Q\in C$ let $P*Q$ be the third common point of $C$ with the line through $P$ and $Q$, counted with multiplicity; for $P=Q$ take the tangent at $P$. Choose $O\in C$, and let $P+Q=O*(P*Q)$.
+
+  (a) With this addition $C$ is an abelian group with the neutral element $O$.
+
+  (b) If $O$ is an inflection point, that is, $O*O=O$, then $P+Q+R=O$ if and only if $P,Q,R$ are the common points of $C$ with a line, counted with multiplicity.
+
+  (c) For another choice $O'$ of the zero the two groups are isomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane-curves.bezout
+  capability: read
+  reason: Know that a line meets a cubic in three points.
+relations:
+- relation: generalises
+  target: nt.elliptic.group
+  reason: There the cubic has a special equation, and the zero is an inflection point.

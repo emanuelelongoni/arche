@@ -1,0 +1,44 @@
+id: x.comb.partitions.nuggets.solution
+kind: solution
+cluster: comb-partitions
+status: draft
+title: Remainders modulo three
+gist: Small boxes give all multiples of three except three, and the large boxes fix the remainder.
+body: |-
+  *The answer*
+
+  The largest number is $43$.
+
+  *The argument*
+
+  *Step 1.* With boxes of $6$ and $9$ one gets exactly the multiples of $3$ except $3$. This means that $2x+3y$ takes all values $n\ge0$ except $1=2\cdot3-2-3$, by [[comb.partitions.coins]].
+
+  *Step 2.* The number $43$ cannot be bought, and every larger number can. The number of large boxes can be reduced to $0$, $1$ or $2$, because three of them can be replaced by small boxes for $60$ pieces. The remainder of the total modulo $3$ determines this number, since $20\equiv2$: for the remainders $0,2,1$ it is $0,1,2$. We have $43\equiv1$, so two large boxes would be needed, and $43-40=3$ cannot be bought in small boxes. For $n>43$ the number that remains is $n$, $n-20$ or $n-40$, a multiple of $3$ that is at least $6$: in the last case $n\ge46$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.partitions.nuggets
+requires:
+- atom: comb.partitions.coins
+  capability: apply
+  reason: Know which multiples of three can be bought in small boxes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With boxes of $6$ and $9$ one gets exactly the multiples of $3$ except $3$.
+  title: The small boxes
+- id: s2
+  output: The number $43$ cannot be bought, and every larger number can.
+  title: All boxes
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Partitions/Nuggets.lean
+  declaration: Arche.Lessons.Partitions.Nuggets.nuggets
+  scope: The two-coin bound characterizes totals from sixes and nines. Reducing the number of twenties modulo three
+    excludes 43 and supplies every larger total.

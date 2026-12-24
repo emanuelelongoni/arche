@@ -1,0 +1,47 @@
+id: ana.quantum.kraus.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Test on one entangled vector
+gist: The image of a single positive matrix contains the whole map, and its eigenvectors are the operators in the
+  sum.
+body: |-
+  *The idea*
+
+  Let $\Omega=\sum_ie_i\otimes e_i$. Then $\Omega\Omega^*=\sum e_{ij}\otimes e_{ij}$, and $J=(\Phi\otimes\mathrm{id})(\Omega\Omega^*)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $\Phi$ is completely positive, then $J\ge0$, since $\Omega\Omega^*\ge0$. If $J\ge0$, then $J=\sum_rw_rw_r^*$ with $w_r\in\mathbb C^m\otimes\mathbb C^n$. Write $w_r=\sum_iK_re_i\otimes e_i$ with an $m\times n$ matrix $K_r$. Then $J=\sum_{i,j}\sum_rK_re_{ij}K_r^*\otimes e_{ij}$. Compare the coefficients of $e_{ij}$ in the second factor: $\Phi(e_{ij})=\sum_rK_re_{ij}K_r^*$. The third property implies the first one, as $(\Phi\otimes\mathrm{id})(T)=\sum_r(K_r\otimes1)T(K_r\otimes1)^*$.
+
+  *Step 2.* Part (b) holds. We have $\operatorname{tr}\Phi(T)=\operatorname{tr}\bigl(\sum_iK_i^*K_iT\bigr)$. This is $\operatorname{tr}T$ for all $T$ exactly if $\sum K_i^*K_i=1$. Let $Vv=\sum_iK_iv\otimes f_i$ with an orthonormal basis $f_i$ of $\mathbb C^r$. Then $\langle Vv,Vw\rangle=\langle v,\sum K_i^*K_iw\rangle=\langle v,w\rangle$, and $\operatorname{tr}_2(VTV^*)=\sum_iK_iTK_i^*$.
+
+  *Step 3.* The transposition is not completely positive. For it $J=\sum e_{ji}\otimes e_{ij}$, which exchanges the factors: $J(v\otimes w)=w\otimes v$. So $J(e_1\otimes e_2-e_2\otimes e_1)=-(e_1\otimes e_2-e_2\otimes e_1)$, and $J$ has the eigenvalue $-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.quantum.kraus
+requires:
+- atom: lin.spectral.positive
+  capability: apply
+  reason: Write a positive matrix as a sum of vectors times their adjoints.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The equivalence
+- id: s2
+  output: Part (b) holds.
+  title: The trace
+  after:
+  - s1
+- id: s3
+  output: The transposition is not completely positive.
+  title: The transposition
+  after:
+  - s1

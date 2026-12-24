@@ -1,0 +1,20 @@
+id: fld.galois.normal-subgroups
+kind: statement
+cluster: fld-galois
+status: draft
+title: Normal subgroups and Galois extensions
+gist: An intermediate field is Galois over the base exactly if its subgroup is normal.
+body: |-
+  Let $L/K$ be a finite Galois extension with the group $G$, and let the subgroup $H$ correspond to the field $M=L^H$.
+
+  (a) For $\sigma\in G$ the field $\sigma(M)$ corresponds to $\sigma H\sigma^{-1}$.
+
+  (b) $M/K$ is Galois if and only if $H$ is normal in $G$. In this case the restriction of automorphisms to $M$ gives an isomorphism $G/H\cong\operatorname{Aut}(M/K)$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.correspondence
+  capability: read
+  reason: Know which subgroup belongs to a field.

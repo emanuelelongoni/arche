@@ -1,0 +1,26 @@
+id: nt.modforms.j
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: The function j
+gist: One function with a simple pole at infinity distinguishes all orbits of the modular group.
+body: |-
+  Let $j=\dfrac{E_4^3}\Delta=\dfrac1q+744+\cdots$. This is a holomorphic function on $\mathbb H$ with $j(\gamma z)=j(z)$ for $\gamma\in SL_2(\mathbb Z)$.
+
+  (a) The function $j$ takes every complex value, and $j(z)=j(w)$ holds only if $w=\gamma z$ for some $\gamma\in SL_2(\mathbb Z)$.
+
+  (b) Let $F$ be holomorphic on $\mathbb H$ with $F(\gamma z)=F(z)$ for all $\gamma$, and let $q^NF$ be holomorphic at $q=0$ for some $N\ge0$. Then $F$ is a polynomial in $j$ of degree at most $N$.
+
+  (c) At a point $z$ the function $j-j(z)$ has a zero of the order $e_z$, where $e_z=2$ for $z$ in the orbit of $i$, $e_z=3$ for $z$ in the orbit of $\varrho=e^{2\pi i/3}$, and $e_z=1$ otherwise.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.structure
+  capability: read
+  reason: Know the forms E₄, E₆ and Δ.
+relations:
+- relation: illuminates
+  target: ana.elliptic.curve
+  reason: It classifies the cubic curves that come from lattices.

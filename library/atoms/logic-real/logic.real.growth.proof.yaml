@@ -1,0 +1,48 @@
+id: logic.real.growth.proof
+kind: proof
+cluster: logic-real
+status: draft
+title: One point is not open
+gist: For fixed x only one y is allowed, so some equation must hold, and roots of polynomials are bounded by the
+  coefficients.
+body: |-
+  *The idea*
+
+  A nonempty set of numbers $y$ that is given only by strict inequalities is open, and a single point is not.
+
+  *The argument*
+
+  *Step 1.* There is a polynomial $P\ne0$ with $P(x,f(x))=0$ for all $x$. By [[logic.real.elimination]] the graph is a finite union of sets, each given by equations $p=0$ and inequalities $q>0$. Let $P$ be the product of all polynomials $p\ne0$ that occur in the equations. For a given $x$ the point $(x,f(x))$ lies in one of these sets. If its equations were satisfied for every $y$, all $y$ near $f(x)$ would satisfy the whole system, but only one $y$ is allowed. So the system contains an equation $p=0$ with $p(x,\cdot)\ne0$. This $p$ is a factor of $P$, and $p(x,f(x))=0$.
+
+  *Step 2.* We have $|f(x)|\le x^N$ for large $x$. Write $P=\sum_{j=0}^da_j(x)y^j$ with $a_d\ne0$. For large $x$ we have $a_d(x)\ne0$. So $d\ge1$, since $P(x,f(x))=0$. A root $y$ of $\sum a_j(x)y^j$ satisfies $|y|\le1+\sum_{j<d}\bigl|\frac{a_j(x)}{a_d(x)}\bigr|$. The right side is at most $x^N$ for a suitable $N$ and all large $x$.
+
+  *Step 3.* The functions $e^x$ and $\sin x$ are not definable. The first one grows faster than each power. If $P(x,\sin x)=0$ for all $x$, then for each $s\in[-1,1]$ the polynomial $P(\cdot,s)$ has infinitely many roots, so it is $0$. Then all coefficients of $P$ as a polynomial in $x$ vanish for infinitely many $s$, and $P=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.growth
+requires:
+- atom: logic.real.elimination
+  capability: apply
+  reason: Write the graph with equations and inequalities.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a polynomial $P\ne0$ with $P(x,f(x))=0$ for all $x$.
+  title: An equation
+- id: s2
+  output: We have $|f(x)|\le x^N$ for large $x$.
+  title: Growth
+  after:
+  - s1
+- id: s3
+  output: The functions $e^x$ and $\sin x$ are not definable.
+  title: Two functions
+  after:
+  - s1
+  - s2

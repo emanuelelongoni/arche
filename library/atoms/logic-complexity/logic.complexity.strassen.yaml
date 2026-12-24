@@ -1,0 +1,19 @@
+id: logic.complexity.strassen
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Multiplying matrices faster
+gist: Two by two matrices can be multiplied with seven multiplications, and this makes the multiplication of large
+  matrices faster.
+body: |-
+  (a) Let $A$ be a ring that need not be commutative. The product of two $2\times2$ matrices over $A$ can be computed with $7$ multiplications and $18$ additions and subtractions in $A$.
+
+  (b) The product of two $n\times n$ matrices over a commutative ring can be computed with at most $C\,n^{\log_27}$ additions, subtractions and multiplications in the ring, for a constant $C$ and all $n\ge1$. Here $\log_27=2.807\ldots$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.sorting
+  capability: read
+  reason: Compare another count of elementary steps.

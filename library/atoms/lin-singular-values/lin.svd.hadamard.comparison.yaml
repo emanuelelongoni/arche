@@ -1,0 +1,21 @@
+id: lin.svd.hadamard.comparison
+kind: comparison
+cluster: lin-singular-values
+status: draft
+title: Heights of a box or eigenvalues with a given sum
+gist: One proof straightens the box edge by edge, and the other treats all edges at once.
+body: |-
+  The proof by perpendicular parts [[lin.svd.hadamard.proof-by-perpendicular-parts]] is the geometric one. It gives an exact formula, the product of the heights, and the inequality only compares each height with its edge. So it also shows when equality holds for columns that are not $0$: every height must equal its edge, and the columns are perpendicular.
+
+  The proof by the inequality of means [[lin.svd.hadamard.proof-by-the-inequality-of-means]] hides the geometry and shows a principle instead. The determinant and the trace are the product and the sum of the eigenvalues, and so every inequality between products and sums becomes an inequality for matrices. The scaling is necessary. Without it the inequality of means bounds $|\det A|^{2/n}$ only by the average of the squared lengths, which can be much larger than what is wanted.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.svd.hadamard.proof-by-perpendicular-parts
+- lin.svd.hadamard.proof-by-the-inequality-of-means
+requires:
+- atom: lin.svd.hadamard
+  capability: read
+  reason: Know how the lengths of the columns bound a determinant.

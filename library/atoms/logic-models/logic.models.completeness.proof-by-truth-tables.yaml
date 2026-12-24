@@ -1,0 +1,62 @@
+id: logic.models.completeness.proof-by-truth-tables
+kind: proof
+cluster: logic-models
+status: draft
+title: Turn the truth table into a derivation
+gist: Each row of a truth table can be written as a derivation, and the rows can be joined two by two.
+body: |-
+  *The idea*
+
+  For a tautology the truth table shows that it is true in each case. Copy this argument inside the calculus. This is the proof of Kalmár.
+
+  *The argument*
+
+  *Step 1.* If $\Gamma\vdash A$, then $\Gamma\models A$. The axioms are tautologies, and if $B$ and $B\to C$ are true, so is $C$.
+
+  *Step 2.* Let $v$ be a valuation, and for a formula $B$ let $B^v$ be $B$ if $B$ is true for $v$ and $\neg B$ otherwise; if the variables of $B$ are among $p_1,\ldots,p_n$, then $p_1^v,\ldots,p_n^v\vdash B^v$. Use induction on the length of $B$. For a variable it is clear. Let $B=\neg C$. If $C$ is false, $B^v=\neg C=C^v$. If $C$ is true, $B^v=\neg\neg C$, which is derived from $C$ by [[logic.models.deduction]] (b). Let $B=C\to D$. If $D$ is true, $B$ follows from $D$ by axiom (1). If $C$ is false, $B$ follows from $\neg C$ by (b). If $C$ is true and $D$ false, $\neg(C\to D)$ follows from $C$ and $\neg D$ by (c).
+
+  *Step 3.* Every tautology $A$ can be derived without premises. Let its variables be $p_1,\ldots,p_n$. By the second step $p_1^v,\ldots,p_n^v\vdash A$ for each valuation. Two valuations that differ only at $p_n$ give $\Pi,p_n\vdash A$ and $\Pi,\neg p_n\vdash A$ with $\Pi=\{p_1^v,\ldots,p_{n-1}^v\}$. By the deduction theorem $\Pi\vdash p_n\to A$ and $\Pi\vdash\neg p_n\to A$. By (d) $\Pi\vdash A$. So $p_n$ is not needed. Remove $p_{n-1},\ldots,p_1$ in the same way.
+
+  *Step 4.* If $\Gamma=\{C_1,\ldots,C_m\}\models A$, then $\Gamma\vdash A$. The formula $C_1\to(C_2\to\cdots(C_m\to A)\cdots)$ is a tautology. So it can be derived. With the premises $C_1,\ldots,C_m$ one gets $A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.completeness
+requires:
+- atom: logic.models.deduction
+  capability: apply
+  reason: Combine derivations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\Gamma\vdash A$, then $\Gamma\models A$.
+  title: Derivable formulas are true
+- id: s2
+  output: Let $v$ be a valuation, and for a formula $B$ let $B^v$ be $B$ if $B$ is true for $v$ and $\neg B$ otherwise;
+    if the variables of $B$ are among $p_1,\ldots,p_n$, then $p_1^v,\ldots,p_n^v\vdash B^v$.
+  title: One row
+- id: s3
+  output: Every tautology $A$ can be derived without premises.
+  title: Join the rows
+  after:
+  - s2
+- id: s4
+  output: If $\Gamma=\{C_1,\ldots,C_m\}\models A$, then $\Gamma\vdash A$.
+  title: Premises
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\Gamma$ is finite.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/Completeness.lean
+  declaration: Arche.Lessons.TruthInStructures.Completeness.tables
+  scope: For finite premises, derivation induction gives soundness and signed rows give derivations under each assignment.
+    Eliminating variables in pairs proves tautologies, then the nested implication discharges the finite premise
+    list.

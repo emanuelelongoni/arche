@@ -1,0 +1,53 @@
+id: ana.tauberian.cesaro.proof
+kind: proof
+cluster: ana-tauberian
+status: draft
+title: The power series is itself an average
+gist: Summing by parts twice writes the function as a mean of the averages, with weights that move to infinity.
+body: |-
+  *The idea*
+
+  Multiplying a power series by $\frac1{1-x}$ replaces the coefficients by their partial sums. Do this twice.
+
+  *The argument*
+
+  Let $S_n=s_0+\cdots+s_n$ and $\sigma_n=\frac{S_n}{n+1}$, so $\sigma_n\to s$.
+
+  *Step 1.* For $0\le x<1$ we have $f(x)=(1-x)^2\sum_{n\ge0}(n+1)\sigma_nx^n$. The numbers $\sigma_n$ are bounded, so $S_n$ and $s_n=S_n-S_{n-1}$ and $a_n=s_n-s_{n-1}$ grow at most like a multiple of $n+1$. So all the power series converge for $|x|<1$. Comparing coefficients gives $(1-x)\sum S_nx^n=\sum s_nx^n$ and $(1-x)\sum s_nx^n=\sum a_nx^n$.
+
+  *Step 2.* We have $f(x)\to s$. As $(1-x)^2\sum(n+1)x^n=1$, the first step gives
+  $$|f(x)-s|\le(1-x)^2\sum_{n\ge0}(n+1)|\sigma_n-s|x^n.$$
+  Let $\varepsilon>0$ and choose $m$ with $|\sigma_n-s|\le\varepsilon$ for $n\ge m$. The terms with $n\ge m$ contribute at most $\varepsilon$. The finitely many others tend to $0$ with $(1-x)^2$.
+
+  *Step 3.* A convergent series is $(C,1)$ summable to its sum. This is [[ana.series.cesaro]] for the partial sums. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.tauberian.cesaro
+requires:
+- atom: ana.series.cesaro
+  capability: apply
+  reason: Know that averages of a convergent sequence converge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le x<1$ we have $f(x)=(1-x)^2\sum_{n\ge0}(n+1)\sigma_nx^n$.
+  title: Two summations by parts
+- id: s2
+  output: We have $f(x)\to s$.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: A convergent series is $(C,1)$ summable to its sum.
+  title: Convergent series
+lean:
+  path: lean/Arche/Lessons/Tauberian/Cesaro.lean
+  declaration: Arche.Lessons.Tauberian.Cesaro.frobenius
+  scope: For complex series, two coefficient differences and a finite head and small tail estimate give Abel summability
+    from Cesàro summability. Ordinary convergence gives Cesàro summability by the mean lemma.

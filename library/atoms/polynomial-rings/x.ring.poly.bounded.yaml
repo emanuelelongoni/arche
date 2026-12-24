@@ -1,0 +1,33 @@
+id: x.ring.poly.bounded
+kind: problem
+cluster: polynomial-rings
+status: draft
+title: A polynomial relation with two strict degree bounds
+gist: Characterise failure of relative primality by a relation with both multipliers of small degree.
+body: |-
+  For nonzero $p,q\in F[X]$ over a field, prove that $p,q$ are not relatively prime in [[ring.poly.coprime]] exactly when some nonzero $a,b\in F[X]$ satisfy
+
+  $$ap+bq=0,\qquad \deg a<\deg q,\qquad \deg b<\deg p.$$
+
+  Use degree as in [[ring.poly.degree]] for nonzero inputs and put $\deg0=-\infty$, below every finite degree. Explain why one cannot allow a zero input.
+requires:
+- atom: ring.poly.coprime
+  capability: apply
+  reason: Use a positive-degree common divisor to build the multipliers.
+- atom: ring.poly.degree
+  capability: apply
+  reason: Compare each multiplier with the opposite input.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []
+exercises:
+- atom: ring.poly.coprime
+  capability: apply
+- atom: ring.poly.bezout
+  capability: apply
+- atom: ring.poly.degree
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

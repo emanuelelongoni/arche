@@ -1,0 +1,20 @@
+id: nt.elliptic.torsion
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: Points of finite order
+gist: A point of finite order has integer coordinates, and only finitely many second coordinates are possible.
+body: |-
+  Let $E:y^2=x^3+ax+b$ with integers $a,b$ and $D=4a^3+27b^2\ne0$. Let $P\in E(\mathbb Q)$ be a point of finite order, $P\ne O$.
+
+  (a) (Nagell and Lutz) $P=(x,y)$ with integers $x,y$, and $y=0$ or $y^2\mid D$.
+
+  (b) Let $p$ be a prime with $p\nmid2D$. Reduction of the coordinates modulo $p$ is an injective homomorphism from the group of all points of finite order in $E(\mathbb Q)$ to $E(\mathbb F_p)$. So the number of points of finite order divides $|E(\mathbb F_p)|$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.reduction
+  capability: read
+  reason: Know that points with denominators have infinite order.

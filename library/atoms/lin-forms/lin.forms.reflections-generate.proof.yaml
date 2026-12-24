@@ -1,0 +1,67 @@
+id: lin.forms.reflections-generate.proof
+kind: proof
+cluster: lin-forms
+status: draft
+title: Fixing one vector after another
+gist: At most two reflections repair the image of one vector, and the rest happens in a smaller space.
+body: |-
+  *The idea*
+
+  Choose $e$ with $q(e)\ne0$. An isometry $T$ sends it to a vector of the same value, and at most two reflections send this back to $e$. After that, $T$ has been changed into an isometry that fixes $e$.
+
+  *The argument*
+
+  Use induction on $n$. For $n=0$ the only isometry is the identity.
+
+  *Step 1.* For $n\ge1$ and an isometry $T$ there are a vector $e$ with $q(e)\ne0$ and a product $S$ of at most two reflections with $ST(e)=e$. Since $q$ is nondegenerate and $V\ne\{0\}$, $q$ is not $0$ [[lin.forms.polarisation]]. Take $e$ with $q(e)\ne0$. Then $q(Te)=q(e)$, and [[lin.forms.reflections-move]] applies.
+
+  *Step 2.* The isometry $T$ is a product of at most $2n$ reflections. $ST$ fixes $e$, so it maps $e^\perp$ to itself. The form is nondegenerate on $e^\perp$, which has dimension $n-1$ [[lin.forms.orthogonal-split]]. By induction $ST$ is on $e^\perp$ a product of at most $2(n-1)$ reflections in vectors of $e^\perp$. The reflections of $V$ in the same vectors fix $e$, so their product is $ST$ on all of $V$. Since $r_ur_u=1$, the inverse of $S$ is a product of the same reflections in the opposite order. So $T=S^{-1}(ST)$ has the form claimed. $\blacksquare$
+
+  *Remarks*
+
+  The theorem of Cartan and Dieudonné says that $n$ reflections are always enough. Its proof is longer.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.forms.reflections-generate
+requires:
+- atom: lin.forms.reflections-move
+  capability: apply
+  reason: Bring the image of a vector back.
+- atom: lin.forms.orthogonal-split
+  capability: apply
+  reason: Pass to the orthogonal space.
+- atom: lin.forms.polarisation
+  capability: apply
+  reason: Find a vector whose value is not zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $n\ge1$ and an isometry $T$ there are a vector $e$ with $q(e)\ne0$ and a product $S$ of at most two
+    reflections with $ST(e)=e$.
+  title: Repair one vector
+- id: s2
+  output: The isometry $T$ is a product of at most $2n$ reflections.
+  title: Go on in the orthogonal space
+  after:
+  - s1
+hypotheses:
+- hypothesis: $q$ is nondegenerate.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $1+1\ne0$ in $K$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Forms/Reflections.lean
+  declaration: Arche.Lessons.Forms.Reflections.generate
+  scope: Corrects one vector, restricts to its nondegenerate perpendicular space, lifts the inductive word and reverses
+    the correction to obtain at most twice the dimension in reflections. The empty word is the identity by definition.

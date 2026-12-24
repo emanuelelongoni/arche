@@ -1,6 +1,6 @@
 {
   "id": "ring.divisors",
-  "scope": "Roman III and Aluffi III.1. Left cancellation, two zero cases and the order of multiplication in a matrix exercise. First examples of rings that are not fields, and the absence of zero divisors in a field.",
+  "scope": "Roman III and Aluffi III.1. Left cancellation, two zero cases and the order of multiplication in a matrix exercise. First examples of rings that are not fields, and the absence of zero divisors in a field. Nilpotence, geometric inverses and idempotents in matrix and residue rings. Regularity, shifts, singularity, triangular matrices with a residue corner and direct products of rings.",
   "blueprint": "library/evidence/zero-divisors.md",
   "anchors": [
     {
@@ -37,7 +37,7 @@
     },
     {
       "id": "ring.divisors.right",
-      "gist": "For every a, there is no nonzero x with xa = 0 iff multiplication x ↦ xa on R is injective."
+      "gist": "Right multiplication is injective exactly when it kills no nonzero input."
     },
     {
       "id": "ring.divisors.ring",
@@ -82,16 +82,61 @@
     {
       "id": "ring.divisors.field",
       "gist": "In a field a product is zero only if one of its factors is."
+    },
+    {
+      "id": "ring.divisors.zero-index",
+      "gist": "The first positive exponent already suffices for the additive identity."
+    },
+    {
+      "id": "ring.divisors.geometric-inverse",
+      "gist": "A vanishing power lets a geometric sum undo subtraction from the identity."
+    },
+    {
+      "id": "ring.divisors.idempotents-six",
+      "gist": "Squaring fixes precisely the classes of zero, one, three and four modulo six."
+    },
+    {
+      "id": "x.ring.divisors.triangular",
+      "gist": "Find a common exponent for a family of matrices of fixed size."
+    },
+    {
+      "id": "x.ring.divisors.idempotent-matrices",
+      "gist": "Classify all solutions to a matrix equation with four real coordinates."
+    },
+    {
+      "id": "ring.divisors.regular",
+      "gist": "A zero divisor passes at least one side test. A regular element is nonzero and passes neither."
+    },
+    {
+      "id": "ring.divisors.shift",
+      "gist": "The right shift is a right zero divisor but not a left zero divisor among linear endomorphisms."
+    },
+    {
+      "id": "ring.divisors.singular",
+      "gist": "For a nonzero real square matrix, singularity is equivalent to either zero divisor test."
+    },
+    {
+      "id": "ring.divisors.pairs",
+      "gist": "Coordinatewise addition and multiplication make the Cartesian product of two rings a ring."
+    },
+    {
+      "id": "ring.divisors.mixed",
+      "gist": "Integer diagonal entries and a corner modulo two give a ring with identity under triangular multiplication."
+    },
+    {
+      "id": "ring.divisors.mixed-sides",
+      "gist": "A nonzero triple is a left zero divisor if its first diagonal entry is even or its second vanishes, and only then. The right test exchanges them."
     }
   ],
   "inventory": {
-    "witness": 3,
-    "refuted-claim": 3,
-    "definition": 5,
-    "proof": 10,
-    "statement": 10,
+    "witness": 5,
+    "refuted-claim": 5,
+    "definition": 6,
+    "proof": 21,
+    "statement": 21,
     "explanation": 2,
-    "solution": 2,
-    "problem": 2
+    "solution": 7,
+    "problem": 7,
+    "example": 1
   }
 }

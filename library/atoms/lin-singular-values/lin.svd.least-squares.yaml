@@ -1,0 +1,26 @@
+id: lin.svd.least-squares
+kind: statement
+cluster: lin-singular-values
+status: draft
+title: Least squares and the normal equations
+gist: The best approximate solution of a system without solutions solves another system that always has one.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix over $\mathbb R$ or $\mathbb C$, and let $b$ be a column of length $m$. For a column $x$ of length $n$ the following are equivalent.
+
+  (a) $\|Ax-b\|\le\|Ay-b\|$ for every $y$.
+
+  (b) $A^*Ax=A^*b$.
+
+  Such an $x$ always exists, whether or not $Ax=b$ has a solution. The vector $Ax$ is the same for all of them.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.kernel-image
+  capability: read
+  reason: Compare an operator and its adjoint.
+relations:
+- relation: generalises
+  target: lin.rail.closest
+  reason: The projection onto a line is replaced by the projection onto the image of a matrix.

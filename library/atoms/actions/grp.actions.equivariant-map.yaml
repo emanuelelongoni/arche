@@ -3,17 +3,50 @@ kind: definition
 cluster: actions
 status: draft
 body: |-
-  **Definition (equivariant map, isomorphism of actions).** Let $G$ act on sets $X$ and $Y$.
+  *Equivariant maps*
 
-  - A map $f \colon X \to Y$ is *equivariant* (or a *$G$-map*) if $f(g \cdot x) = g \cdot f(x)$ for every $g \in G$ and $x \in X$. In words: moving a point and then applying $f$ gives the same as applying $f$ and then moving.
-  - An *isomorphism of actions* is an equivariant bijection. The actions on $X$ and $Y$ are *isomorphic* (also called *equivalent*), written $X \cong Y$, if there is one. An isomorphism from $X$ to itself is an *automorphism* of the action; the automorphisms form the set $\mathrm{Aut}_G(X)$.
-  - For the permutation representations $\rho_X \colon G \to \mathrm{Sym}(X)$ and $\rho_Y \colon G \to \mathrm{Sym}(Y)$, the condition on $f$ reads $f \circ \rho_X(g) = \rho_Y(g) \circ f$ for every $g$. So a bijection $f$ is an isomorphism exactly when $\rho_Y(g) = f \circ \rho_X(g) \circ f^{-1}$ for every $g$: the two actions are the same up to renaming the points by $f$. When $X = Y = \lbrace 1, \dots, n \rbrace$, two homomorphisms $G \to S_n$ give isomorphic actions exactly when one is the other followed by conjugation by a single permutation $\sigma \in S_n$.
-  - If $G$ acts on sets $X_i$ ($i \in I$), the *disjoint union* $\bigsqcup_i X_i$ is the set of pairs $(i, x)$ with $x \in X_i$, with $g \cdot (i, x) = (i, g \cdot x)$. For a whole number $m$, $m \cdot X$ is the disjoint union of $m$ copies of $X$.
+  Let $G$ act on sets $X$ and $Y$. A map $f \colon X \to Y$ is *equivariant* (or a *$G$-map*) if $f(g \cdot x) = g \cdot f(x)$ for every $g \in G$ and $x \in X$. In words: moving a point and then applying $f$ gives the same as applying $f$ and then moving.
 
-  A coset space $G/H$ always means the action of [[grp.actions.coset-action]] on it.
+  *Isomorphisms of actions*
+
+  Let $G$ act on sets $X$ and $Y$. An *isomorphism of actions* is an equivariant bijection. The actions on $X$ and $Y$ are *isomorphic* (also called *equivalent*), written $X \cong Y$, if there is one. An isomorphism from $X$ to itself is an *automorphism* of the action; the automorphisms form the set $\mathrm{Aut}_G(X)$. A coset space $G/H$ always means the action of [[grp.actions.coset-action]] on it.
+
+  *The condition on permutation representations*
+
+  Let $G$ act on sets $X$ and $Y$ and let $f \colon X \to Y$ be a map. For the permutation representations $\rho_X \colon G \to \mathrm{Sym}(X)$ and $\rho_Y \colon G \to \mathrm{Sym}(Y)$, the condition on $f$ reads $f \circ \rho_X(g) = \rho_Y(g) \circ f$ for every $g$. So a bijection $f$ is an isomorphism exactly when $\rho_Y(g) = f \circ \rho_X(g) \circ f^{-1}$ for every $g$: the two actions are the same up to renaming the points by $f$. When $X = Y = \lbrace 1, \dots, n \rbrace$, two homomorphisms $G \to S_n$ give isomorphic actions exactly when one is the other followed by conjugation by a single permutation $\sigma \in S_n$.
+
+  *Disjoint unions*
+
+  If $G$ acts on sets $X_i$ ($i \in I$), the *disjoint union* $\bigsqcup_i X_i$ is the set of pairs $(i, x)$ with $x \in X_i$, with $g \cdot (i, x) = (i, g \cdot x)$. For a whole number $m$, $m \cdot X$ is the disjoint union of $m$ copies of $X$.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 176
   last: 185
 references:
 - grp.actions.coset-action
+title: Equivariant maps and isomorphisms of actions
+gist: A map between two sets on which one group acts is equivariant when it commutes with the action, and the
+  actions are isomorphic when some equivariant map is a bijection.
+parts:
+- id: equivariant
+  title: Equivariant maps
+  reason: The definition of a map that respects two actions of one group.
+- id: isomorphism
+  title: Isomorphisms of actions
+  reason: The notion of sameness for actions, with the convention that a coset space carries left multiplication.
+- id: as-conjugation
+  title: The condition on permutation representations
+  reason: Read on homomorphisms to symmetric groups, an isomorphism of actions is a conjugation.
+- id: disjoint-union
+  title: Disjoint unions
+  reason: Actions of one group are put side by side on a set of pairs.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Both sets carry an action of the same group, and the condition compares the two.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The third part restates the condition for the homomorphisms to the symmetric groups.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: A coset space is given the action by left multiplication whenever it is compared with another action.

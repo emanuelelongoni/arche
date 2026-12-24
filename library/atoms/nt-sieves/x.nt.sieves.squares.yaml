@@ -1,0 +1,27 @@
+id: x.nt.sieves.squares
+kind: problem
+cluster: nt-sieves
+status: draft
+title: Sifting for squares
+gist: Bound the number of integers in an interval that are squares modulo every small prime.
+body: Let $N\ge4$, and let $Z$ be a set of integers in an interval with $N$ integers. Suppose that for each odd
+  prime $p\le\sqrt N$ every element of $Z$ is a square modulo $p$, where $0$ counts as a square. Show that $|Z|\le
+  C\sqrt N\ln N$ with an absolute constant $C$. Show that $\sqrt N\ln N$ cannot be replaced by a function that is
+  smaller than $\frac12\sqrt N$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.sieves.large-arithmetic
+  capability: read
+  reason: Know the bound for sets that avoid residue classes.
+- atom: nt.functions.chebyshev-order
+  capability: read
+  reason: Know the order of the number of primes.
+exercises:
+- atom: nt.sieves.large-arithmetic
+  capability: apply
+cue: named
+difficulty:
+- idea

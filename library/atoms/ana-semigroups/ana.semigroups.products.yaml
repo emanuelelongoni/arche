@@ -1,0 +1,22 @@
+id: ana.semigroups.products
+kind: statement
+cluster: ana-semigroups
+status: draft
+title: Two formulas for an evolution
+gist: An evolution is a limit of implicit small steps, and the evolution of a sum is a limit of alternating small
+  steps.
+body: |-
+  Let $S$ and $T$ be contraction semigroups on $X$ with the generators $A$ and $B$.
+
+  (a) $\bigl(1-\frac tnA\bigr)^{-n}x\to S(t)x$ for all $x\in X$, $t\ge0$.
+
+  (b) (Trotter) Suppose that $D=D(A)\cap D(B)$ is dense and that the closure $C$ of $A+B:D\to X$ is the generator of a contraction semigroup $V$; here $D(C)$ is the set of all $x$ for which there are $x_n\in D$ with $x_n\to x$ and $(A+B)x_n\to Cx$. Then
+  $$\Bigl(S\bigl(\tfrac tn\bigr)T\bigl(\tfrac tn\bigr)\Bigr)^nx\to V(t)x\quad\text{for all }x\in X,\ t\ge0.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.semigroups.chernoff
+  capability: read
+  reason: Know how small steps approximate a semigroup.

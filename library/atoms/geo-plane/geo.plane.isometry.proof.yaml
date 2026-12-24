@@ -1,0 +1,47 @@
+id: geo.plane.isometry.proof
+kind: proof
+cluster: geo-plane
+status: draft
+title: Distances determine scalar products
+gist: After a translation the map fixes the origin, preserves scalar products, and is then determined by the images
+  of the unit vectors.
+body: |-
+  *The idea*
+
+  The scalar product can be written with lengths: $2\langle x,y\rangle=|x|^2+|y|^2-|x-y|^2$. So a map that preserves lengths and distances also preserves angles.
+
+  *The argument*
+
+  Let $b=f(0)$ and $g(x)=f(x)-b$. So $g(0)=0$, and $g$ preserves distances.
+
+  *Step 1.* We have $\langle g(x),g(y)\rangle=\langle x,y\rangle$ for all $x,y$. The distances to $0$ show $|g(x)|=|x|$. Now use the formula above for $x,y$ and for $g(x),g(y)$.
+
+  *Step 2.* There is exactly one orthogonal matrix $A$ with $g(x)=Ax$. By the first step the vectors $g(e_1),\ldots,g(e_n)$ are orthonormal, so they are an orthonormal basis. So $g(x)=\sum\langle g(x),g(e_i)\rangle g(e_i)=\sum x_ig(e_i)$. This is $Ax$ for the matrix $A$ with the columns $g(e_i)$, which is orthogonal. Conversely $b=f(0)$ and $Ae_i=f(e_i)-b$ are determined by $f$. An orthogonal matrix is invertible, so $f$ is bijective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.isometry
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\langle g(x),g(y)\rangle=\langle x,y\rangle$ for all $x,y$.
+  title: Scalar products
+- id: s2
+  output: There is exactly one orthogonal matrix $A$ with $g(x)=Ax$.
+  title: Linearity
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ preserves all distances.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/Isometry.lean
+  declaration: Arche.Lessons.PlaneGeometry.Isometry.matrixForm
+  scope: In every finite dimension, subtract f(0), recover inner products and expand in the image orthonormal basis.
+    Passing to standard coordinates gives the unique orthogonal matrix and translation, as well as bijectivity.

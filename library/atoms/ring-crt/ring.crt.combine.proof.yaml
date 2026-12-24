@@ -1,0 +1,62 @@
+id: ring.crt.combine.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Multiply two sums equal to the ring
+gist: Only the product IJ can escape K in the expansion of the two ideal sums.
+body: |-
+  *The idea*
+
+  Each sum is all of $R$, so multiplying the sums still gives $R$. In the expansion we can collect every term involving $K$ inside $K$ by absorption. This leaves only one term to account for outside $K$.
+
+  *The argument*
+
+  *Step 1.* The ring is the sum of four ideal products. Since $r=r\cdot1$, we have $RR=R$. Substituting the two sums and using [[ring.crt.distribute]] gives
+  $$R=(I+K)(J+K)=IJ+IK+KJ+K^2.$$
+  Only the first summand has no factor $K$.
+
+  *Step 2.* We have $IJ+K=R$. Each product $ik$, $kj$ and $kk'$ belongs to $K$ by absorption, and addition keeps every finite sum of these products in $K$. Thus
+  $$R=IJ+IK+KJ+K^2\subseteq IJ+K\subseteq R.$$
+  This forces the desired equality. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.distribute
+  capability: apply
+  reason: Expand a product of two ideal sums on both sides.
+- atom: ring.crt.sums
+  capability: apply
+  reason: Keep arbitrary sums of terms involving K inside K.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: expand
+  title: Distribute both sums
+  output: The ring is the sum of four ideal products.
+- id: absorb
+  title: Collect the other three terms
+  output: We have $IJ+K=R$.
+  after:
+  - expand
+hypotheses:
+- hypothesis: I, J and K are ideals of a ring with identity.
+  used_in:
+  - expand
+  - absorb
+- hypothesis: The ring is commutative.
+  used_in: []
+  note: Absorption on both sides already suffices for this expansion.
+- hypothesis: I and J are each coprime to K.
+  used_in:
+  - expand
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.combine
+  scope: Uses distribute twice and Ideal.mul_le_left or Ideal.mul_le_right for each summand involving the fixed
+    ideal.
+proves: ring.crt.combine

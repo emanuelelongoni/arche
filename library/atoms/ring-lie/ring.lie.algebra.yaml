@@ -1,0 +1,20 @@
+id: ring.lie.algebra
+kind: definition
+cluster: ring-lie
+status: draft
+title: Lie algebras
+gist: A Lie algebra records how far products are from commuting, without the products themselves.
+body: |-
+  Let $K$ be a field. A *Lie algebra* over $K$ is a vector space $L$ with a bilinear map $L\times L\to L$, $(x,y)\mapsto[x,y]$, such that $[x,x]=0$ and
+  $$[x,[y,z]]+[y,[z,x]]+[z,[x,y]]=0$$
+  for all $x,y,z$. Then $[x,y]=-[y,x]$.
+
+  If $A$ is an associative algebra, then $[x,y]=xy-yx$ makes it a Lie algebra. For $A=\operatorname{End}(V)$ we write $\mathfrak{gl}(V)$. The matrices $n\times n$ with the trace $0$ form the Lie algebra $\mathfrak{sl}_n(K)$.
+
+  A subspace $I$ is an *ideal* if $[x,y]\in I$ for $x\in L$, $y\in I$. For subspaces $A,B$ let $[A,B]$ be the span of all $[a,b]$. A *representation* of $L$ on a vector space $V$ is a linear map $\rho:L\to\mathfrak{gl}(V)$ with $\rho([x,y])=[\rho(x),\rho(y)]$. We also write $xv$ for $\rho(x)v$. By the second rule above $\operatorname{ad}x:y\mapsto[x,y]$ is a representation of $L$ on itself.
+
+  $L$ is *abelian* if $[L,L]=0$. It is *solvable* if the sequence $L,\ L'=[L,L],\ L''=[L',L'],\ldots$ arrives at $0$, and *nilpotent* if the sequence $L,\ [L,L],\ [L,[L,L]],\ldots$ arrives at $0$. It is *simple* if it is not abelian and has only the ideals $0$ and $L$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []

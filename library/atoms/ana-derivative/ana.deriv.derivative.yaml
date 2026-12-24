@@ -1,0 +1,22 @@
+id: ana.deriv.derivative
+kind: definition
+cluster: ana-derivative
+status: draft
+title: The derivative
+gist: Near a point a differentiable function is almost a linear one.
+body: |-
+  Let $I$ be an interval with more than one point, $f:I\to\mathbb R$ and $x\in I$. The function $f$ is *differentiable at* $x$ with the *derivative* $f'(x)=c$ if
+  $$\frac{f(x+h)-f(x)}h\to c\qquad\text{as }h\to0,\ h\ne0,\ x+h\in I.$$
+  At an end of the interval only the $h$ of one sign are possible. Another way to say this is
+  $$f(x+h)=f(x)+ch+r(h)\qquad\text{with}\qquad\frac{r(h)}h\to0.$$
+  For every $\varepsilon>0$ there is then $\delta>0$ with $|r(h)|\le\varepsilon|h|$ for $|h|<\delta$. In particular $f$ is continuous at $x$.
+
+  The derivative of $f'$ is written $f''$, and the $n$-th derivative $f^{(n)}$, with $f^{(0)}=f$. The same definitions serve for functions with complex values.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.cont.continuous
+  capability: read
+  reason: Know what it means that a difference becomes small.

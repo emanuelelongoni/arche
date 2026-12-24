@@ -2,8 +2,9 @@ id: lin.pivot.unique
 kind: statement
 cluster: pivots
 status: draft
-body: Two reduced matrices of the same finite rectangular shape over a field with the same row space
-  agree entry by entry.
+body: Two reduced matrices [[lin.pivot.reduced]] of the same finite rectangular shape over a field with the same
+  row space [[lin.pivot.space]] agree entry by entry. Here equality of row spaces may be given by two left multipliers
+  as in [[lin.pivot.product]].
 source:
   path: library/sources/L.p377-380.unique.json
   part: unique
@@ -22,5 +23,7 @@ requires:
 relations:
 - relation: illuminates
   target: x.grp.linear.order-of-gl.19
-  reason: The counting problem assumes existence and uniqueness over a finite field. This comparison
-    addresses only uniqueness.
+  reason: The counting problem assumes existence and uniqueness over a finite field. This comparison addresses only
+    uniqueness.
+title: Uniqueness of a reduced matrix with given row space
+gist: The row space determines all entries of a reduced matrix once the shape and field are fixed.

@@ -1,0 +1,20 @@
+id: logic.diagonal.complexity-facts
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Most words cannot be compressed
+gist: There are too few short descriptions, and no program can compute how short a description can be.
+body: |-
+  (a) For every computable partial function $V:W\rightharpoonup W$ there is a constant $c$ such that $C(V(w))\le|w|+c$ for all $w$ for which $V(w)$ is defined. In particular $C(x)\le|x|+c$ for all $x$ with a suitable $c$.
+
+  (b) For integers $0\le k\le n$ fewer than $2^{n-k}$ of the $2^n$ words $x$ of length $n$ satisfy $C(x)<n-k$.
+
+  (c) The function $C$ is not computable.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.complexity
+  capability: read
+  reason: Know the complexity of a word.

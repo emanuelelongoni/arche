@@ -1,0 +1,43 @@
+id: comb.topological.radon.proof
+kind: proof
+cluster: comb-topological
+status: draft
+title: Positive and negative parts
+gist: A point of a sphere is a pair of points in disjoint faces, and opposite points exchange the two.
+body: |-
+  *The idea*
+
+  Write a vector as the difference of its positive and its negative part.
+
+  *The argument*
+
+  Let $\Delta=\{x\in\mathbb R^{d+2}:x_i\ge0,\sum x_i=1\}$.
+
+  *Step 1.* The set $\Sigma=\{y\in\mathbb R^{d+2}:\sum y_i=0,\sum|y_i|=2\}$ is homeomorphic to $S^d$ by a map that respects $y\mapsto-y$, and for $y\in\Sigma$ the vectors $y^+=(\max(y_i,0))_i$ and $y^-=(\max(-y_i,0))_i$ lie in disjoint faces of $\Delta$. The space $\sum y_i=0$ has the dimension $d+1$. Divide by the length. The positive and the negative entries of $y$ both have the sum $1$ up to sign.
+
+  *Step 2.* There is $y\in\Sigma$ with $f(y^+)=f(y^-)$. The map $h(y)=f(y^+)-f(y^-)$ is continuous on $\Sigma$, and $h(-y)=-h(y)$. By [[geo.discrete.borsuk-ulam]] it has a zero. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.topological.radon
+requires:
+- atom: geo.discrete.borsuk-ulam
+  capability: apply
+  reason: Find a zero of an odd map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $\Sigma=\{y\in\mathbb R^{d+2}:\sum y_i=0,\sum|y_i|=2\}$ is homeomorphic to $S^d$ by a map that
+    respects $y\mapsto-y$, and for $y\in\Sigma$ the vectors $y^+=(\max(y_i,0))_i$ and $y^-=(\max(-y_i,0))_i$ lie
+    in disjoint faces of $\Delta$.
+  title: A sphere of pairs
+- id: s2
+  output: There is $y\in\Sigma$ with $f(y^+)=f(y^-)$.
+  title: The common value
+  after:
+  - s1

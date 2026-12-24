@@ -1,0 +1,31 @@
+id: prob.finite.false-pairwise.witness
+kind: witness
+cluster: prob-finite
+status: draft
+title: Two coins and their comparison
+gist: The third variable is determined by the first two, but not by one of them alone.
+body: |-
+  Let $X$ and $Y$ be independent, each $0$ or $1$ with probability $\frac12$. Let $Z=0$ if $X=Y$ and $Z=1$ otherwise. The four outcomes $(X,Y,Z)=(0,0,0),(0,1,1),(1,0,1),(1,1,0)$ have the probability $\frac14$ each. For any two of the variables all four pairs of values occur exactly once. So any two are independent.
+
+  But $P(X=Y=Z=1)=0$, while $P(X=1)P(Y=1)P(Z=1)=\frac18$.
+
+  *What is true*
+
+  Pairs are enough for the variance of a sum [[prob.finite.expectation]], and so for the weak law of large numbers. For the exponential bounds [[prob.finite.hoeffding]] full independence is used.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: prob.finite.false-pairwise
+requires:
+- atom: prob.finite.false-pairwise
+  capability: read
+  reason: Test the claim on two coins.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Paradoxes.lean
+  declaration: Arche.Lessons.FiniteChance.Paradoxes.xorWitness
+  scope: Enumerates two fair Boolean tosses and their exclusive-or, proves all three pairwise factorizations, and
+    compares zero joint mass for three ones with the product one eighth.

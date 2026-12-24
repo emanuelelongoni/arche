@@ -1,0 +1,49 @@
+id: nt.reciprocity.minus-one.proof-by-eulers-criterion
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: The power of minus one
+gist: Put minus one into Euler's criterion, and the power is a sign that can be read off.
+body: |-
+  *The idea*
+
+  Euler's criterion turns the question into a power. A power of $-1$ depends only on whether the exponent is even.
+
+  *The argument*
+
+  *Step 1.* The symbol $\bigl(\frac{-1}p\bigr)$ is equal to $(-1)^{(p-1)/2}$. The two numbers are congruent modulo $p$ by [[nt.reciprocity.euler-criterion]]. Both are $1$ or $-1$, and these are different modulo $p$ because $p>2$. So the two numbers are equal.
+
+  *Step 2.* The number $-1$ is a square modulo $p$ exactly if $p\equiv1\pmod4$. The exponent $\frac{p-1}2$ is even exactly if $4$ divides $p-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.minus-one
+requires:
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: Compute the symbol of $-1$ as a power.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The symbol $\bigl(\frac{-1}p\bigr)$ is equal to $(-1)^{(p-1)/2}$.
+  title: The formula
+- id: s2
+  output: The number $-1$ is a square modulo $p$ exactly if $p\equiv1\pmod4$.
+  title: The parity of the exponent
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is an odd prime.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Reciprocity/MinusOne.lean
+  declaration: Arche.Lessons.Reciprocity.MinusOne.byEuler
+  scope: Lifts Euler’s congruence at minus one to equality of integer signs and derives the square criterion modulo
+    four.

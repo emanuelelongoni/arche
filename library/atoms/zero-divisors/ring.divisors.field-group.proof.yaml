@@ -1,0 +1,74 @@
+id: ring.divisors.field-group.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+title: Identify the nonzero elements with the units
+gist: In a field the unit group is the whole nonzero set. Conversely that group supplies every required inverse.
+body: |-
+  *The idea*
+
+  Removing $0$ can destroy closure under multiplication. The units avoid this problem because two invertible elements have an invertible product. The issue is exactly whether the set left after removing $0$ is this group.
+
+  *The argument*
+
+  *Step 1.* In a field the units are exactly the nonzero elements. Every nonzero element has a two-sided inverse by [[ring.witt.field]] and commutativity. Because $0\ne1$, [[ring.witt.units]] applies and also rules out $0$ as a unit.
+
+  *Step 2.* The nonzero elements then form an abelian group. The ring multiplication is associative with identity, so [[grp.foundations.units-of-a-monoid]] makes its units a group under that same multiplication. The group is abelian because $R$ is commutative.
+
+  *Step 3.* Conversely the group condition makes $R$ a field. For every $a\ne0$ the group laws [[grp.foundations.group]] give a nonzero $b$ with $ab=ba=1$. Together with commutativity and $0\ne1$ this is exactly [[ring.witt.field]]. $\blacksquare$
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Identify the inverse condition in both implications.
+- atom: ring.witt.units
+  capability: apply
+  reason: Use nontriviality to identify the units with the entire proposed set.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: Inherit closure, inverses and commutativity from the unit group.
+- atom: grp.foundations.group
+  capability: read
+  reason: Read the inverse axiom in the proposed group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: units
+  title: Identify the subset
+  output: In a field the units are exactly the nonzero elements.
+- id: group
+  title: Transfer the group operations
+  output: The nonzero elements then form an abelian group.
+  after:
+  - units
+- id: return
+  title: Recover the inverses
+  output: Conversely the group condition makes $R$ a field.
+hypotheses:
+- hypothesis: $R$ is a commutative ring with identity.
+  used_in:
+  - units
+  - group
+  - return
+- hypothesis: $0\ne1$.
+  used_in:
+  - units
+  - return
+- hypothesis: $R$ is a field in the forward direction.
+  used_in:
+  - units
+- hypothesis: The nonzero elements form a group in the converse.
+  used_in:
+  - return
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroSides.lean
+  declaration: Arche.ZeroSides.field
+  scope: Spells out closure and the abelian group axioms on the nonzero subset. Uses unitsIff and multiplication
+    and inversion of units, then takes inverses for IsField.
+proves: ring.divisors.field-group

@@ -1,0 +1,55 @@
+id: lin.positive.stationary.proof-by-absolute-values
+kind: proof
+cluster: lin-positive
+status: draft
+title: A fixed row and its absolute values
+gist: Linear algebra gives a fixed row, and the total mass forces its absolute values to be fixed as well.
+body: |-
+  *The idea*
+
+  The column of ones is fixed by $P$. So $P-I$ is singular, and there is also a row that $P$ fixes. Its entries may have different signs. Taking absolute values repairs this.
+
+  *The argument*
+
+  *Step 1.* There is a real row $z\ne0$ with $zP=z$. For the column $\mathbf 1$ of ones we have $(P-I)\mathbf 1=0$, so the rank of $P-I$ is less than the number $n\ge1$ of states. By [[lin.rank.row-is-column]] its rows are dependent, and a relation between them is such a row $z$.
+
+  *Step 2.* The row $|z|=(|z_x|)$ satisfies $|z|P=|z|$. For every $y$, $|z_y|=\bigl|\sum_xz_xp_{xy}\bigr|\le\sum_x|z_x|p_{xy}$. Add over all $y$. On both sides the sum is $\sum_x|z_x|$, because the rows of $P$ have the sum $1$. So equality holds for every $y$. Dividing $|z|$ by $\|z\|_1>0$ gives a stationary distribution. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.stationary
+requires:
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: Pass from a fixed column to a fixed row.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a real row $z\ne0$ with $zP=z$.
+  title: A fixed row exists
+- id: s2
+  output: The row $|z|=(|z_x|)$ satisfies $|z|P=|z|$.
+  title: Its absolute values are fixed
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every row of $P$ has the sum $1$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The set of states is not empty.
+  used_in:
+  - s1
+- hypothesis: The entries of the matrix are not negative.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Positive/Stationary.lean
+  declaration: Arche.Lessons.Positive.Stationary.absolute
+  scope: For every finite nonempty stochastic matrix, rank equality gives a nonzero fixed row. The coordinate inequalities
+    for its absolute values are equalities by conservation of mass, so normalization gives a stationary distribution.

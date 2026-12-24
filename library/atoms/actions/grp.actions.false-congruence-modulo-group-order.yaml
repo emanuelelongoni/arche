@@ -3,11 +3,33 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "if $|G| = p^n$, then $|\operatorname{Fix}_G(X)| \equiv |X|$ modulo $|G|$."**
+  *The false claim*
 
-  *Why it is tempting.* Each non-trivial orbit has size a power of $p$, and one may forget that the power can be smaller than $p^n$.
+  The following assertion is false. If $|G| = p^n$ for a prime $p$, and $G$ acts on a finite set $X$, then $|\operatorname{Fix}_G(X)| \equiv |X|$ modulo $|G|$.
+
+  *Why it is tempting*
+
+  Each non-trivial orbit has size a power of $p$, and one may forget that the power can be smaller than $p^n$.
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 320
   last: 328
 references: []
+title: The congruence modulo the order of the group (false)
+gist: Tests whether the modulus $p$ in the fixed-point congruence can be raised to $p^n$.
+parts:
+- id: claim
+  title: The false claim
+  reason: It keeps the hypotheses of the theorem and strengthens the modulus.
+- id: temptation
+  title: Why it is tempting
+  reason: The orbit sizes are powers of $p$, and $p^n$ is the power of $p$ in sight.
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The claim counts the points fixed by the whole group.
+relations:
+- relation: contrasts-with
+  target: grp.actions.fixed-point-congruence
+  reason: The true congruence is modulo p, the smallest size a non-trivial orbit can have, and not modulo the order
+    p^n.

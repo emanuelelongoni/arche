@@ -1,0 +1,43 @@
+id: x.ring.factors.principal-chain.solution
+kind: solution
+cluster: ring-factors
+status: draft
+title: Using the factor count
+gist: The principal ideals stabilise even if the initial generators vanish.
+body: |-
+  *Answer*
+
+  The chain is constant after some index. The all-zero chain is already constant. Otherwise, among its nonzero generators choose one having the fewest irreducible factors.
+
+  *The argument*
+
+  *Step 1.* No later principal ideal can be strictly larger. The hypotheses give exactly the chain of [[ring.factors.principal-chain]]. A later generator divides the chosen one, so a nonunit cofactor would contradict minimality. Only inclusion among principal ideals matters. For example, [[ring.factors.false-maximal.witness]] shows that an irreducible need not generate a maximal ideal. $\blacksquare$
+requires:
+- atom: ring.factors.principal-chain
+  capability: apply
+  reason: Apply the minimum length argument to this sequence.
+- atom: ring.factors.false-maximal.witness
+  capability: read
+  reason: Distinguish the chain condition from maximality among arbitrary ideals.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []
+solves: x.ring.factors.principal-chain
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the length test
+  output: No later principal ideal can be strictly larger.
+hypotheses:
+- hypothesis: The ring is a unique factorisation domain and the principal ideals increase.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/FactorChains.lean
+  declaration: Arche.FactorChains.principal
+  scope: Apply the principal-chain theorem including its separate all-zero case.

@@ -1,0 +1,21 @@
+id: top.loops.lifting
+kind: statement
+cluster: top-homotopy
+status: draft
+title: Angles on squares and discs
+gist: A map from a convex compact set to the circle has a continuous angle.
+body: Let $K\subseteq\mathbb R^n$ be compact and convex, let $f:K\to S^1$ be continuous, and let $p\in K$ and $x\in\mathbb
+  R$ with $e(x)=f(p)$, where $e(t)=e^{2\pi it}$. There is exactly one continuous map $\widetilde f:K\to\mathbb R$
+  with $\widetilde f(p)=x$ and $e(\widetilde f(q))=f(q)$ for all $q\in K$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.loops.path-lifting
+  capability: read
+  reason: Know the lift of a path.
+relations:
+- relation: generalises
+  target: top.loops.path-lifting
+  reason: The interval is the case of dimension one.

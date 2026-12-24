@@ -1,0 +1,40 @@
+id: ana.duality.mazur.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: A hyperplane between a point and a set
+gist: A point outside a closed convex set is separated from it by a continuous linear function, and this is a weakly
+  open condition.
+body: |-
+  *The idea*
+
+  The separating function itself shows that the point is not a weak limit of the set.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $x\notin C$. By (c) of [[ana.duality.separation]] there are $f\in X^*$ and $c'$ with $f(x)<c'\le f(y)$ for $y\in C$. The set of all $z$ with $f(z)<c'$ is weakly open, contains $x$ and does not meet $C$.
+
+  *Step 2.* Part (b) holds. Let $C$ be the closure in the norm of the set of all convex combinations of the $x_n$. It is convex, so by (a) weakly closed. As $x$ is a weak limit of elements of $C$, $x\in C$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.duality.mazur
+requires:
+- atom: ana.duality.separation
+  capability: apply
+  reason: Separate a point from a closed convex set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Closed sets
+- id: s2
+  output: Part (b) holds.
+  title: Combinations
+  after:
+  - s1

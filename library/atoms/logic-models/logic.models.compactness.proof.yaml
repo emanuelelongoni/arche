@@ -1,0 +1,59 @@
+id: logic.models.compactness.proof
+kind: proof
+cluster: logic-models
+status: draft
+title: Multiply the models of all finite parts
+gist: Take a model for each finite part and an ultrafilter that regards large finite parts as typical.
+body: |-
+  *The idea*
+
+  Each sentence of $T$ is true in the models of all finite parts that contain it. One needs an ultrafilter for which these parts form a large set.
+
+  *The argument*
+
+  Let $I$ be the set of all finite subsets of $T$, and for $i\in I$ let $M_i$ be a model of $i$.
+
+  *Step 1.* There is an ultrafilter $\mathcal U$ on $I$ that contains all sets $I_\varphi=\{i\in I:\varphi\in i\}$ with $\varphi\in T$. Any finitely many of these sets have a common point: $\{\varphi_1,\ldots,\varphi_k\}\in I_{\varphi_1}\cap\cdots\cap I_{\varphi_k}$. Use [[top.compact.ultrafilter]].
+
+  *Step 2.* The ultraproduct of the $M_i$ with respect to $\mathcal U$ is a model of $T$. Let $\varphi\in T$. The set of all $i$ with $M_i\models\varphi$ contains $I_\varphi$, so it is in $\mathcal U$. By [[logic.models.los]] $\varphi$ is true in the ultraproduct.
+
+  *Step 3.* If $\varphi$ follows from $T$, it follows from a finite subset. The theory $T\cup\{\neg\varphi\}$ has no model. So some finite subset has no model, and one may assume that it is $T_0\cup\{\neg\varphi\}$ with a finite $T_0\subseteq T$. So $\varphi$ is true in every model of $T_0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.compactness
+requires:
+- atom: logic.models.los
+  capability: apply
+  reason: Decide which sentences hold in the ultraproduct.
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: Extend a family of sets to an ultrafilter.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an ultrafilter $\mathcal U$ on $I$ that contains all sets $I_\varphi=\{i\in I:\varphi\in i\}$
+    with $\varphi\in T$.
+  title: The ultrafilter
+- id: s2
+  output: The ultraproduct of the $M_i$ with respect to $\mathcal U$ is a model of $T$.
+  title: The model
+  after:
+  - s1
+- id: s3
+  output: If $\varphi$ follows from $T$, it follows from a finite subset.
+  title: The second claim
+hypotheses:
+- hypothesis: Every finite subset of $T$ has a model.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/Compactness.lean
+  declaration: Arche.Lessons.TruthInStructures.Compactness.compact
+  scope: An ultrafilter extending the upper cones of finite fragments gives a model by Łoś’s theorem. The companion
+    theorem consequence extracts finite entailment by adjoining the negated sentence.

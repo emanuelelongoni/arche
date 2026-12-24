@@ -1,0 +1,17 @@
+id: comb.extremal.kovari
+kind: statement
+cluster: comb-extremal
+status: draft
+title: Graphs without a complete bipartite part
+gist: If no few vertices have many common neighbours, the number of edges is of a smaller order than the square.
+body: |-
+  (Kővári, Sós and Turán) Let $s,t\ge1$. Let $G$ be a graph with $n\ge1$ vertices in which no $t$ different vertices have $s$ common neighbours. Then the number $m$ of the edges satisfies
+  $$m\le\frac12\Bigl((s-1)^{1/t}n^{2-1/t}+(t-1)n\Bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know degrees and neighbours in a graph.

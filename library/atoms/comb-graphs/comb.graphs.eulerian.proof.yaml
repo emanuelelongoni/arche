@@ -1,0 +1,58 @@
+id: comb.graphs.eulerian.proof
+kind: proof
+cluster: comb-graphs
+status: draft
+title: The longest walk
+gist: A longest walk without repeated edges must be closed, and then it must contain everything.
+body: |-
+  *The idea*
+
+  Walk on until no unused edge is left where you are. If all degrees are even, this can happen only at the start.
+
+  *The argument*
+
+  *Step 1.* If there is such a closed walk, all degrees are even. Each time the walk passes through a vertex it uses two of its edges. At the start the first and the last edge form such a pair.
+
+  *Step 2.* If all degrees are even, a longest walk $W$ without repeated edges is closed. At its last vertex $v$ all edges are used, since otherwise $W$ could be extended. If $W$ began at another vertex, it would have used an odd number of edges at $v$: two for each passage and one at the end. But $d(v)$ is even.
+
+  *Step 3.* The walk $W$ uses all edges. Suppose some edge is not used. Since $G$ is connected, there is an unused edge $xy$ such that $W$ passes through $x$: on a walk from $W$ to an unused edge take the first unused edge. Let the closed walk $W$ begin and end at $x$, and continue it to $y$. This is a longer walk without repeated edges, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  If exactly two vertices have odd degree, join them by a new path of length two. A closed walk in the new graph that uses every edge exactly once gives a walk in $G$ that begins at one of the two vertices, ends at the other and uses every edge once.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.eulerian
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If there is such a closed walk, all degrees are even.
+  title: The condition is necessary
+- id: s2
+  output: If all degrees are even, a longest walk $W$ without repeated edges is closed.
+  title: The longest walk is closed
+- id: s3
+  output: The walk $W$ uses all edges.
+  title: It uses all edges
+  after:
+  - s2
+hypotheses:
+- hypothesis: All degrees are even.
+  used_in:
+  - s2
+- hypothesis: $G$ is connected.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Graphs/Eulerian.lean
+  declaration: Arche.Lessons.Graphs.Eulerian.circuit
+  scope: For connected finite graphs, a closed Euler trail exists exactly when every degree is even. The proof counts
+    incidences and rotates a longest trail stored in reverse order, omitting the separate two-odd-vertices remark.

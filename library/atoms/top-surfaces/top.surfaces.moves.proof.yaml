@@ -1,0 +1,56 @@
+id: top.surfaces.moves.proof
+kind: proof
+cluster: top-surfaces
+status: draft
+title: One cut and one gluing
+gist: Cut the polygon along a diagonal and glue the two parts along another side.
+body: |-
+  *The idea*
+
+  If a polygon with the word $PQ$ is cut along a diagonal $c$, one gets two polygons with the words $Pc$ and $c^{-1}Q$. If $a$ occurs in one of them and $a$ or $a^{-1}$ in the other one, they can be glued along $a$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A rotation or a reflection of the polygon changes nothing in the space. In $aa^{-1}X$ glue the two neighbouring sides $a$. If $X$ is not empty, the result is a disc with the border $X$.
+
+  *Step 2.* Part (b) holds. Cut $aXaY$ into $aXc^{-1}$ and $caY$. Rotated, the first one is $Xc^{-1}a$. The inverse of the second one is $Y^{-1}a^{-1}c^{-1}$, or rotated $a^{-1}c^{-1}Y^{-1}$. Gluing along $a$ gives $Xc^{-1}c^{-1}Y^{-1}$. Its inverse is $YccX^{-1}$, a rotation of $ccX^{-1}Y$.
+
+  *Step 3.* Part (c) holds. Let $X=UV$. Cut $aUVa^{-1}Y$ into $aUc$ and $c^{-1}Va^{-1}Y$. Rotated these are $Uca$ and $a^{-1}Yc^{-1}V$. Gluing along $a$ gives $UcYc^{-1}V$, a rotation of $c^{-1}VUcY$. So $X$ can be rotated. The word $aXa^{-1}Y$ is a rotation of $a^{-1}YaX$, so $Y$ can be rotated too.
+
+  *Step 4.* Part (d) holds. By (c) for the letter $a$, whose inner word is $XbY$, we get $abYXa^{-1}Zb^{-1}T$. In this word the inner word of $b$ is $YXa^{-1}Z$. Rotating it gives $aba^{-1}ZYXb^{-1}T$. The outer word of $a$ is now $ZYXb^{-1}T$. Rotating it gives $aba^{-1}b^{-1}TZYX$.
+
+  *Step 5.* Part (e) holds. Use (b) backwards with $X^{-1}$ replaced by $ab$: $cc(ab)(a^{-1}b^{-1}X)\sim d\,b^{-1}a^{-1}d\,a^{-1}b^{-1}X$. Now each of the letters $a,b,d$ occurs twice with the same exponent. Rotated this is $b^{-1}(a^{-1}da^{-1})b^{-1}(Xd)$. By (b) it becomes $ee(ad^{-1}a)(Xd)$, a rotation of $a(d^{-1})a(Xdee)$. By (b) this becomes $ff\,d\,Xd\,ee$, a rotation of $d(X)d(eeff)$, and finally $gg\,X^{-1}eeff$, a rotation of $eeffggX^{-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.surfaces.moves
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Simple changes
+- id: s2
+  output: Part (b) holds.
+  title: Equal directions
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Opposite directions
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: Handles
+  after:
+  - s3
+- id: s5
+  output: Part (e) holds.
+  title: A handle beside a crosscap
+  after:
+  - s2

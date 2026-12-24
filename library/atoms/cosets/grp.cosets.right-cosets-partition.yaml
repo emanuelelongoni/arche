@@ -1,6 +1,9 @@
 id: grp.cosets.right-cosets-partition
 kind: statement
-body: For every subgroup H of G, the right cosets of H partition G.
+body: |-
+  *The partition*
+
+  Let $H$ be a subgroup of a group $G$. The distinct right cosets of $H$ partition $G$.
 cluster: cosets
 status: draft
 source:
@@ -8,3 +11,17 @@ source:
   first: 122
   last: 126
 references: []
+title: Right cosets partition the group
+gist: Each group element belongs to exactly one right coset.
+parts:
+- id: statement
+  title: The partition
+  reason: Right multiplication gives the companion partition to the left one.
+relations:
+- relation: specialises
+  target: grp.cosets.coset-partitions
+  reason: This is the right part alone.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The blocks are right translates of the subgroup.

@@ -1,0 +1,14 @@
+id: top.coverings.graph
+kind: definition
+cluster: top-coverings
+status: draft
+title: Graphs as spaces
+gist: A graph becomes a space if one glues an interval between two points for each edge.
+body: |-
+  Let $V$ be a set of *vertices* and $E$ a set of *edges*, and let each edge $e$ have a beginning $a(e)$ and an end $b(e)$ in $V$, which may be equal. The *space* $\Gamma$ of the graph is obtained from the points of $V$ and a copy $[0,1]_e$ of the unit interval for each edge by identifying $0$ in $[0,1]_e$ with $a(e)$ and $1$ with $b(e)$. A set is open in $\Gamma$ if its inverse image in each $[0,1]_e$ is open.
+
+  An *edge path* is a sequence of vertices in which each is joined to the next by a given edge, passed forwards or backwards. It is *reduced* if it never passes an edge and then immediately the same edge back. A *tree* is a graph in which any two vertices are joined by exactly one reduced edge path. A *spanning tree* of $\Gamma$ is a tree that consists of all vertices and some of the edges. By Zorn's lemma every connected graph with a vertex has a spanning tree.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []

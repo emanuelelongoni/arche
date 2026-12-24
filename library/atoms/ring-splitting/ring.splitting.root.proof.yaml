@@ -1,0 +1,92 @@
+id: ring.splitting.root.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Imposing one irreducible relation
+gist: Adjoining a root of a least positive-degree divisor and renaming the embedded scalars gives a root
+  over the original field.
+body: |-
+  *The idea*
+
+  For a reducible $p$ the ideal $(p)$ may leave zero divisors in the quotient. A root of just one irreducible factor already suffices for $p$, and imposing this smaller-degree relation can make the quotient a field.
+
+  *The argument*
+
+  *Step 1.* There is an irreducible factor $f$ of $p$. A positive degree excludes zero and excludes units by [[ring.content.units]]. Among the positive-degree divisors of $p$ choose one, $f$, of least degree. There is at least one choice because $p$ divides itself. If $f=uv$ with neither factor a unit, both factors would have positive degree. The product degree law [[ring.poly.product-degree]] would then give
+  $$0<\deg u<\deg f.$$
+  But $u$ also divides $p$, contrary to minimality. Thus $f$ is irreducible [[ring.content.criteria]], and we can write $p=fg$.
+
+  *Step 2.* The image of $p$ vanishes at the variable class in $E=F[X]/(f)$. Let $\iota(c)=[c]$ and $z=[X]$. The quotient theorem [[ring.splitting.quotient]] gives a field, an embedding, and $p^{\iota}(z)=[p]$. As $p=fg$ belongs to $(f)$ by [[ring.factors.associates]], this class is zero.
+
+  *Step 3.* The field $L$ containing $F$ has a root $a$ of $p$. Apply [[ring.splitting.rename]] to $\iota:F\to E$, writing $L$ for the resulting field and $h:E\to L$ for the renaming. With $a=h(z)$ the computation is
+  $$p(a)=p(h(z))=h(p^{\iota}(z))=h(0)=0.$$
+  Thus the same polynomial over the original field has the required root [[ring.reduction.root]]. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 28
+  last: 28
+references: []
+requires:
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: Rule out a split into two positive degrees by minimality.
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude a positive-degree unit before selecting the factor.
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: Turn the variable class into a root and evaluate the full polynomial there.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Use divisibility by the chosen factor to place p in its ideal.
+- atom: ring.splitting.rename
+  capability: apply
+  reason: Replace the embedded copy by the old coefficients without losing the root.
+- atom: ring.reduction.root
+  capability: apply
+  reason: Conclude from the zero value in the enlarged field.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Conclude irreducibility by ruling out a factorisation into two nonunits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose one factor
+  output: There is an irreducible factor $f$ of $p$.
+  after: []
+- id: s2
+  title: Adjoin its root
+  output: The image of $p$ vanishes at the variable class in $E=F[X]/(f)$.
+  after:
+  - s1
+- id: s3
+  title: Return to the original names
+  output: The field $L$ containing $F$ has a root $a$ of $p$.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RootCopy.lean
+  declaration: Arche.RootCopy.explicitRoot
+  scope: Uses leastFactor (Nat.find on positive degrees, natDegree_mul and the unit criterion), quotient
+    and rename. The carrier is F ⊕ T with T the complement names and the embedding agrees with Sum.inl
+    on every coefficient. The final zero test uses AdjoinRoot.mk_eq_zero.
+proves: ring.splitting.root
+hypotheses:
+- hypothesis: The coefficient ring is a field.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The polynomial has positive degree.
+  used_in:
+  - s1
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: Carry the root from the quotient to the field with the original coefficient names.
+  span:
+  - s3

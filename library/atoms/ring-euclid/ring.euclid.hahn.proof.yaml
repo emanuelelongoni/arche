@@ -1,0 +1,90 @@
+id: ring.euclid.hahn.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Arbitrarily small positive orders obstruct a generator
+gist: Order decides exact division in the series ring, but halving a positive order defeats every proposed
+  generator.
+body: |-
+  *The idea*
+
+  A quotient stays in the ring as soon as its order is nonnegative. When it would leave the ring, the dividend is already small enough to be the remainder. Yet a generator of the positive-order ideal would need the smallest positive order, and rational exponents let us halve any candidate.
+
+  *The argument*
+
+  *Step 1.* The ring $V$ is an integral domain and order satisfies the product inequality. We quote the Hahn series field construction and its order laws. Negation preserves order, a nonzero sum of nonzero terms has order at least the smaller order, and for nonzero factors
+  $$v(xy)=v(x)+v(y).$$
+  Thus $V$ is closed under negation, addition and multiplication. A zero summand leaves the other summand unchanged, and zero products and sums belong by definition. It contains $1$ of order $0$ and inherits $1\ne0$, commutativity and absence of zero divisors from the field [[ring.divisors.field]]. For nonzero $x,y\in V$ the product formula gives $v(xy)\ge v(x)$ since $v(y)\ge0$.
+
+  *Step 2.* The order gives real-valued division on $V$. For $a\ne0$ divide $b=0$ exactly with quotient $0$. If $b\ne0$ and $v(b)\ge v(a)$, the field quotient $c=b/a$ satisfies $ca=b$, so
+  $$v(c)=v(b)-v(a)\ge0.$$
+  Hence $c\in V$ and the division is exact. If $v(b)<v(a)$, take quotient $0$ and remainder $b$. With the product inequality this gives a real-valued pair [[ring.euclid.real-pair]].
+
+  *Step 3.* The set $P$ is a maximal ideal. The same sum and negation laws preserve positive order whenever the result is nonzero, and adding a nonnegative order to a positive order keeps it positive. Together with $0\in P$ these facts give the ideal conditions [[ring.split.ideals]]. Since $v(1)=0$, the ideal is proper. Any larger ideal contains some $x$ outside $P$, necessarily nonzero of order $0$. The exact division case applied to $1$ and $x$ gives $1=cx$ for $c\in V$, so this larger ideal contains every multiple of $1$ and equals $V$.
+
+  *Step 4.* No element generates $P$. For every positive rational $d$, the monomial $t^d$ has support $\{d\}$ and hence order $d$. In particular $t\in P$ is nonzero. A generator $a$ would therefore be nonzero with $d=v(a)>0$. Every nonzero multiple of $a$ in $V$ has order at least $d$, whereas
+  $$t^{d/2}\in P,\qquad v(t^{d/2})=d/2<d.$$
+  Thus the proposed generator misses an element of $P$.
+
+  *Step 5.* There is no natural-valued Euclidean pair on $V$. Otherwise [[ring.euclid.generator]] would make every ideal principal, contradicting the nonprincipal ideal $P$. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 16
+  last: 16
+references: []
+requires:
+- atom: ring.divisors.field
+  capability: apply
+  reason: Inherit the domain laws from the Hahn field.
+- atom: ring.euclid.real-pair
+  capability: apply
+  reason: Combine exact division and the smaller dividend with the product inequality.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Test closure of P and absorb multiples of the identity.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Exclude every natural-valued pair from the failure of principality.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Closure and order
+  output: The ring $V$ is an integral domain and order satisfies the product inequality.
+  after: []
+- id: s2
+  title: Division by order
+  output: The order gives real-valued division on $V$.
+  after:
+  - s1
+- id: s3
+  title: The positive-order ideal
+  output: The set $P$ is a maximal ideal.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Halving the order
+  output: No element generates $P$.
+  after:
+  - s1
+- id: s5
+  title: Natural values excluded
+  output: There is no natural-valued Euclidean pair on $V$.
+  after:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.counterexample
+  scope: IsDomain, RealPair, maximality, nonprincipality by a monomial of half the proposed order, and
+    exclusion of every natural-valued pair by generator.
+proves: ring.euclid.hahn
+annotations:
+  quoted:
+  - Mathlib HahnSeries field instance, order_mul, min_order_le_order_add, order_neg, order_one and order_single
+    for monomials.

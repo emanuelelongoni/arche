@@ -1,0 +1,76 @@
+id: x.ring.spec.integers.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+title: The positive generator of a prime integer ideal
+gist: For $m\ne0$, the ideal $(m)$ in $\mathbb Z$ is prime exactly when $|m|$ is a prime number.
+body: |-
+  *Answer*
+
+  For $m>0$ the test is primality of $m$ itself. For a nonzero signed generator it is primality of $|m|$. An ideal records all multiples of the generator, so it forgets its sign. To recover the positive divisors of $m$ from this set, test primality on a product equal to $m$ itself.
+
+  *The argument*
+
+  *Step 1.* A prime number $m$ generates a prime ideal. Since $m>1$, the integer $1$ is not a multiple of $m$. Thus $(m)$ is proper. Membership means divisibility [[ring.factors.associates]]. Since the only positive divisors of $m$ are $1$ and $m$, every positive factorisation of $m$ has a factor $1$. Thus [[ring.divisibility.positive-factors]] gives, even for signed $a,b$,
+  $$ab\in(m)\Longrightarrow m\mid ab\Longrightarrow m\mid a\ \text{or}\ m\mid b.$$
+  This puts $a$ or $b$ in $(m)$, the required test [[ring.spec.prime]].
+
+  *Step 2.* If $m>0$ and $(m)$ is prime, then $m$ is a prime number. Properness excludes $m=1$. Take any positive divisor $a$ and write $m=ab$, so $b$ is also positive. Since $ab$ belongs to the ideal, [[ring.spec.prime]] gives $m\mid a$ or $m\mid b$. But $1\le a,b\le m$, so the factor divisible by $m$ must equal $m$. Thus $a=m$ or $a=1$, and both are indeed divisors.
+
+  *Step 3.* The same equivalence for $|m|$ decides primality of $(m)$. If $m<0$, then $ma=|m|(-a)$, and negation runs through all integers. Hence $(m)=(|m|)$. For instance $(-2)=(2)$ is prime although $-2$ is not a positive prime number [[ring.spec.false-sign.witness]]. $\blacksquare$
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 40
+  last: 40
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Turn ideal membership into signed integer divisibility.
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Pass from the positive factorizations of the generator to products of signed integers.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Exclude $1$ and apply primality to a positive factorisation.
+- atom: ring.spec.false-sign.witness
+  capability: apply
+  reason: See a negative generator for a prime ideal.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: forward
+  title: From prime number to prime ideal
+  output: A prime number $m$ generates a prime ideal.
+- id: s1
+  title: Test the positive divisors
+  output: If $m>0$ and $(m)$ is prime, then $m$ is a prime number.
+- id: s2
+  title: Change the sign
+  output: The same equivalence for $|m|$ decides primality of $(m)$.
+  after:
+  - forward
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.signed
+  scope: signed identifies the two spans and applies integers. The latter uses Nat.prime_iff_prime_int for
+    the divisor law, excludes the unit ideal and tests a positive divisor and its cofactor with Nat.prime_def.
+    negativeTwo checks the example.
+solves: x.ring.spec.integers
+hypotheses:
+- hypothesis: $m$ is positive in the first assertion.
+  used_in:
+  - forward
+  - s1
+- hypothesis: $m$ is nonzero in the signed assertion.
+  used_in:
+  - s2
+relations:
+- relation: illuminates
+  target: ring.spec.integers
+  reason: The positive generator case is the prime number criterion for integer ideals.

@@ -1,0 +1,62 @@
+id: grp.symmetric.frobenius.proof
+kind: proof
+cluster: grp-symmetric
+status: draft
+title: An integer combination of length one
+gist: The formula defines a combination of permutation characters in which the wanted character occurs once, and
+  its length is one.
+body: |-
+  *The idea*
+
+  A class function $\psi=\chi^\lambda+\sum_{\mu\ne\lambda}c_\mu\chi^\mu$ with integers $c_\mu$ and $\langle\psi,\psi\rangle=1$ is $\chi^\lambda$.
+
+  *The argument*
+
+  Let $\delta=(m-1,m-2,\ldots,0)$, and take $m\ge n$ first. For a sequence $\alpha$ of $m$ integers with the sum $n$ let $\varphi^\alpha(\pi)$ be the coefficient of $x^\alpha$ in $p_{\varrho_1}\cdots p_{\varrho_l}$. It is $0$ if some $\alpha_i<0$.
+
+  *Step 1.* For a partition $\alpha$ the function $\varphi^\alpha$ is the character of $M^\alpha$, and $M^\alpha$ contains $S^\alpha$ once and otherwise only $S^\mu$ with $\mu\trianglerighteq\alpha$, $\mu\ne\alpha$. The coefficient counts the ways to distribute the cycles of $\pi$ to the $m$ rows such that row $i$ gets $\alpha_i$ numbers. These are the tabloids that are fixed by $\pi$. If $S^\mu$ occurs in $M^\alpha$, there is a homomorphism $M^\mu\to M^\alpha$ that is not $0$ on $S^\mu$. So $k_t\{s\}\ne0$ for numberings $t$ of $\mu$ and $s$ of $\alpha$, and $\mu\trianglerighteq\alpha$ by [[grp.symmetric.submodule]]. For $\mu=\alpha$ such a homomorphism sends $e_t=k_t\{t\}$ to $k_tu$ with $u\in M^\alpha$, which is a multiple of $e_t$. So the space of these homomorphisms $S^\alpha\to M^\alpha$ has the dimension $1$.
+
+  *Step 2.* The function $\psi$ given by the formula is $\chi^\lambda$ plus a combination of characters $\chi^\mu$, $\mu\ne\lambda$, with integer coefficients. We have $\Delta=\sum_{w\in S_m}\operatorname{sgn}(w)x^{w\delta}$. So $\psi=\sum_w\operatorname{sgn}(w)\varphi^{\lambda+\delta-w\delta}$. For $w=1$ this is the character of $M^\lambda$. For $w\ne1$ let $\alpha$ be $\lambda+\delta-w\delta$. If some $\alpha_i<0$, then $\varphi^\alpha=0$ and nothing is added. Otherwise the sum of its first $i$ members is at least $\lambda_1+\cdots+\lambda_i$, and it is larger for some $i$. The same holds for the partition with the members of $\alpha$ in decreasing order, which has the same function $\varphi$. So by the first step only $\chi^\mu$ with $\mu\trianglerighteq\lambda$, $\mu\ne\lambda$ occur.
+
+  *Step 3.* We have $\langle\psi,\psi\rangle=1$. Take further variables $y_1,\ldots,y_m$. The number of permutations with $c_r$ cycles of the length $r$ is $\frac{n!}{z}$ with $z=\prod_rr^{c_r}c_r!$. So the sum over all $n$ of the mean values of $\prod_ip_{\varrho_i}(x)p_{\varrho_i}(y)$ over $S_n$ is
+  $$\prod_r\sum_c\frac1{c!}\Bigl(\frac{p_r(x)p_r(y)}r\Bigr)^c=\exp\sum_{i,j}\sum_r\frac{(x_iy_j)^r}r=\prod_{i,j}\frac1{1-x_iy_j}.$$
+  So $\langle\psi,\psi\rangle$ is the coefficient of $x^{\lambda+\delta}y^{\lambda+\delta}$ in $\Delta(x)\Delta(y)\prod_{i,j}\frac1{1-x_iy_j}$. By Cauchy's identity this product is $\det\bigl(\frac1{1-x_iy_j}\bigr)$. For after multiplication by $\prod(1-x_iy_j)$ the determinant is a polynomial that changes its sign if two $x_i$ or two $y_j$ are exchanged. So it is divisible by $\Delta(x)\Delta(y)$, and it has the degree $m-1$ in each variable, as this product has. So the quotient is a constant. For $x_i=y_i^{-1}$ only the product of the members with $i=j$ remains, and it is $\prod_{i\ne j}(1-x_iy_j)=\prod_{i\ne j}\frac{y_i-y_j}{y_i}$. This is the value of $\Delta(x)\Delta(y)$ too, so the constant is $1$. In the determinant $\sum_w\operatorname{sgn}(w)\prod_i\sum_k(x_iy_{w(i)})^k$ the member $x^{\lambda+\delta}y^{\lambda+\delta}$ occurs only for $w=1$, because the exponents $\lambda_i+\delta_i$ are different. Its coefficient is $1$.
+
+  *Step 4.* The formula holds. By the second step the coefficients of the irreducible characters in $\psi$ are integers, and by the third one the sum of their squares is $1$. As the coefficient of $\chi^\lambda$ is $1$, $\psi=\chi^\lambda$. Finally let $m<n$ be at least the number of parts of $\lambda$. If $\lambda_m=0$, put $x_m=0$ in the formula for $m$. The exponent of $x_m$ in the monomial is $0$, and $\Delta$ becomes $x_1\cdots x_{m-1}$ times the same product for $m-1$ variables. So the formula for $m$ gives that for $m-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.symmetric.frobenius
+requires:
+- atom: grp.symmetric.submodule
+  capability: apply
+  reason: See which irreducible modules occur in the tabloid modules.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: Recognise an irreducible character by its length.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a partition $\alpha$ the function $\varphi^\alpha$ is the character of $M^\alpha$, and $M^\alpha$
+    contains $S^\alpha$ once and otherwise only $S^\mu$ with $\mu\trianglerighteq\alpha$, $\mu\ne\alpha$.
+  title: Tabloid modules
+- id: s2
+  output: The function $\psi$ given by the formula is $\chi^\lambda$ plus a combination of characters $\chi^\mu$,
+    $\mu\ne\lambda$, with integer coefficients.
+  title: A combination
+  after:
+  - s1
+- id: s3
+  output: We have $\langle\psi,\psi\rangle=1$.
+  title: The length
+- id: s4
+  output: The formula holds.
+  title: The conclusion
+  after:
+  - s2
+  - s3

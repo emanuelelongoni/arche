@@ -3,7 +3,11 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Theorem (order isomorphisms carry meets and joins to meets and joins).** Let $P$ and $Q$ be partially ordered sets and $f : P \to Q$ an order isomorphism. Let $S \subseteq P$ and $u \in P$. Then $u$ is the supremum of $S$ in $P$ if and only if $f(u)$ is the supremum of $f(S)$ in $Q$, and the same holds for infima ([[grp.order.supremum]]).
+  *For partially ordered sets*
+
+  Let $P$ and $Q$ be partially ordered sets and $f : P \to Q$ an order isomorphism. Let $S \subseteq P$ and $u \in P$. Then $u$ is the supremum of $S$ in $P$ if and only if $f(u)$ is the supremum of $f(S)$ in $Q$, and the same holds for infima ([[grp.order.supremum]]).
+
+  *For subgroups above a normal subgroup*
 
   Consequently, if $N \trianglelefteq G$ and $f : \operatorname{Sub}(G;N) \to \operatorname{Sub}(G')$ is a lattice isomorphism, then for every non-empty family $(H_i)_{i \in I}$ in $\operatorname{Sub}(G;N)$
 
@@ -22,3 +26,21 @@ relations:
   reason: Its first paragraph restates the clause of that theorem about suprema and infima, and its second
     specialises that clause to subgroup lattices, where suprema are joins and infima are intersections;
     it states less than that theorem, which also covers maximal elements, covers, chains and antichains.
+title: Order isomorphisms carry meets and joins
+gist: A bijection that preserves and reflects order takes least upper bounds and greatest lower bounds to the same; between lattices of subgroups these are generated subgroups and intersections.
+parts:
+- id: posets
+  title: For partially ordered sets
+- id: subgroups
+  title: For subgroups above a normal subgroup
+  reason: It is in this form, for a lattice isomorphism out of the set of subgroups above $N$, that the correspondence theorem uses the result.
+requires:
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The hypothesis is a bijection $f$ with $x \le y$ exactly when $f(x) \le f(y)$.
+- atom: grp.order.supremum
+  capability: read
+  reason: The conclusion is about suprema and infima of subsets of a partially ordered set.
+- atom: grp.homs.subgroups-above
+  capability: read
+  reason: The second part is stated for a lattice isomorphism defined on the subgroups containing $N$.

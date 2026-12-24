@@ -3,12 +3,38 @@ kind: refuted-claim
 cluster: sylow
 status: draft
 body: |-
-  **False: "a subgroup of prime index is normal."** (The word "smallest" dropped from tool 3.)
+  *The false claim*
 
-  *Why it is tempting.* Index $2$ always gives a normal subgroup ([[grp.cosets.index-two-normal]]), and $2$ is a prime.
+  A subgroup of prime index is normal. It is the third of the four sources of normal subgroups in [[grp.sylow.normal-subgroup-toolkit]], index the smallest prime, with the word "smallest" dropped.
+
+  *Why it is tempting*
+
+  Index $2$ always gives a normal subgroup ([[grp.cosets.index-two-normal]]), and $2$ is a prime.
 source:
   path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
   first: 327
   last: 335
 references:
 - grp.cosets.index-two-normal
+- grp.sylow.normal-subgroup-toolkit
+title: Prime index without the word smallest
+gist: The source of normal subgroups that asks for the smallest prime index fails for a prime index in
+  general.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+relations:
+- relation: same-idea-as
+  target: grp.actions.false-prime-index-is-normal
+  reason: It is that false claim, met here among the sources of normal subgroups and refuted by the same
+    subgroup of order 2 in the symmetric group on three letters.
+- relation: contrasts-with
+  target: grp.sylow.normal-subgroup-toolkit
+  reason: The third source listed there needs the index to be the smallest prime dividing the order; the
+    claim drops that.
+- relation: contrasts-with
+  target: grp.cosets.index-two-normal
+  reason: Index 2 gives normality in every group; the claim extends this to every prime index, and 3 already
+    fails.

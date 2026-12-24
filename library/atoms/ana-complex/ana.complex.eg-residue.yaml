@@ -1,0 +1,42 @@
+id: ana.complex.eg-residue
+kind: example
+cluster: ana-complex
+status: draft
+title: A real integral computed with one residue
+gist: A periodic real integral becomes an integral around the unit circle.
+body: |-
+  We compute $\int_0^{2\pi}\frac{dt}{2+\cos t}$.
+
+  *From the interval to the circle*
+
+  Let $z=e^{it}$. Then $\cos t=\frac12\bigl(z+\frac1z\bigr)$ and $dz=iz\,dt$. So
+  $$\int_0^{2\pi}\frac{dt}{2+\cos t}=\int_{|z|=1}\frac1{2+\frac12(z+\frac1z)}\cdot\frac{dz}{iz}=\frac2i\int_{|z|=1}\frac{dz}{z^2+4z+1}.$$
+
+  *The poles*
+
+  The denominator has the roots $a=-2+\sqrt3$ and $b=-2-\sqrt3$. Only $a$ lies inside the unit circle. Near $a$ we have $\frac1{(z-a)(z-b)}=\frac1{a-b}\cdot\frac1{z-a}+\cdots$, so the residue is $\frac1{a-b}=\frac1{2\sqrt3}$.
+
+  *The result*
+
+  $$\int_0^{2\pi}\frac{dt}{2+\cos t}=\frac2i\cdot2\pi i\cdot\frac1{2\sqrt3}=\frac{2\pi}{\sqrt3}\approx3.63.$$
+  This is plausible: the integrand lies between $\frac13$ and $1$, and the interval has the length $6.28$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.residue
+  capability: read
+  reason: Know how residues determine an integral.
+parts:
+- id: from-the-interval-to-the-circle
+  title: From the interval to the circle
+- id: the-poles
+  title: The poles
+- id: the-result
+  title: The result
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/Residue.lean
+  declaration: Arche.Lessons.ComplexAnalysis.Residue.cosineExample
+  scope: The unit-circle substitution, quadratic factorisation, pole locations and simple residue give the exact
+    real integral 2π/√3. Bounds certify both rounded values and the integrand range.

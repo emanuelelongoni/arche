@@ -1,0 +1,22 @@
+id: geo.plane-curves.eg-contact
+kind: example
+cluster: geo-plane-curves
+status: draft
+title: A cusp, a parabola and a circle
+gist: Three intersection numbers are computed by adding multiples of one equation to the other.
+body: |-
+  Let $P=(0,0)$, and let the characteristic of $k$ be $0$. For $f=x^a$ and $g=y^b$ the monomials $x^iy^j$ with $i<a$, $j<b$ are a basis of $\mathcal O_P/(f,g)$. So $I_P(x^a,y^b)=ab$.
+
+  **A cusp and its tangent.** $I_P(y^2-x^3,\,y)=I_P(-x^3,y)=3$. A line through $P$ with another direction gives $I_P(y^2-x^3,\,x)=I_P(y^2,x)=2$.
+
+  **Two cusps.** We have $(y^2-x^5)-(y^2-x^3)=x^3(1-x^2)$, and $1-x^2$ is invertible in $\mathcal O_P$. So $I_P(y^2-x^3,\,y^2-x^5)=I_P(y^2-x^3,\,x^3)=3\,I_P(y^2,x)=6$.
+
+  **A parabola and its circle of curvature.** Let $f=y-x^2$ and $g=x^2+y^2-y$. This circle has the radius $\frac12$ and touches the parabola at $P$. We have $g+f=y^2$. So $I_P(f,g)=I_P(f,y^2)=2\,I_P(x^2,y)=4$. A circle and a parabola have at most four common points. Here all of them have come together in $P$, and so the curves meet nowhere else in $k^2$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane-curves.local
+  capability: apply
+  reason: Compute with the rules for intersection numbers.

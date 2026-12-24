@@ -1,0 +1,30 @@
+id: dev.grp.actions.class-equation.conjugating-itself.check-07
+development: dev.grp.actions.class-equation.conjugating-itself
+about:
+  atom: grp.actions.normal-subgroup-is-union-of-classes
+capability: recognise
+form: choice
+question: |-
+  The conjugacy classes of $D_4$ were found in the experiment: $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$ and $\lbrace rs, r^3 s \rbrace$. Select every set below that is a normal subgroup of $D_4$.
+choice:
+  multiple: true
+  options:
+  - "$\\lbrace e,\\ r^2 \\rbrace$"
+  - "$\\lbrace e,\\ s \\rbrace$"
+  - "$\\lbrace e,\\ r,\\ r^2,\\ r^3 \\rbrace$"
+  - "$\\lbrace e,\\ r^2,\\ s,\\ r^2 s \\rbrace$"
+  - "$\\lbrace e,\\ r,\\ r^3 \\rbrace$"
+  answer: [0, 2, 3]
+explanation: |-
+  A subgroup is normal exactly when it is a union of conjugacy classes. So two things are to be checked of each set: that it is a subgroup, and that it is a union of classes.
+
+  The set $\lbrace e, r^2 \rbrace$ is a subgroup, since $r^2 r^2 = e$, and it is the union of two classes. The set $\lbrace e, r, r^2, r^3 \rbrace$ consists of the powers of $r$, so it is a subgroup, and it is the union of three classes. The set $\lbrace e, r^2, s, r^2 s \rbrace$ is the union of three classes, and it is a subgroup: by the rule $s r^k = r^{-k} s$, each of $r^2$, $s$ and $r^2 s$ has square $e$, and the product of any two of them, in either order, is the third. For instance $s \cdot r^2 s = r^{-2} s s = r^2$.
+
+  The set $\lbrace e, s \rbrace$ is a subgroup, but it contains $s$ and not the other element $r^2 s = r s r^{-1}$ of the class of $s$, so it is not a union of classes and is not normal. The set $\lbrace e, r, r^3 \rbrace$ is a union of classes, but it is not a subgroup, since it does not contain $r \cdot r = r^2$. The theorem is about subgroups: a union of classes need not be one.
+lean:
+  path: lean/Arche/Developments/ActionsClassEquationConjugatingItself/Check07.lean
+  declaration: Arche.Developments.ActionsClassEquationConjugatingItself.Check07.certificate
+  scope: "Checks identity, inverse and product closure and conjugation invariance directly on all five sets in DihedralGroup 4, with s = sr 0. Does not separately classify its conjugacy classes."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

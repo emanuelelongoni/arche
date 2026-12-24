@@ -1,0 +1,26 @@
+id: ana.quantum.schmidt
+kind: statement
+cluster: ana-quantum
+status: draft
+title: The Schmidt decomposition
+gist: Every state vector of two systems is a sum of products of orthonormal vectors with positive coefficients.
+body: |-
+  Let $H_1,H_2$ be complex inner product spaces of finite dimension and $\Psi\in H_1\otimes H_2$ a unit vector. For an operator $T$ on $H_1\otimes H_2$ let $\operatorname{tr}_2T$ be the operator on $H_1$ with $\operatorname{tr}\bigl((\operatorname{tr}_2T)E\bigr)=\operatorname{tr}(T(E\otimes1))$ for all $E$, and $\operatorname{tr}_1T$ in the same way on $H_2$.
+
+  (a) There are orthonormal vectors $u_1,\ldots,u_r\in H_1$, orthonormal vectors $v_1,\ldots,v_r\in H_2$ and numbers $\sigma_1\ge\cdots\ge\sigma_r>0$ with $\sum\sigma_i^2=1$ and
+  $$\Psi=\sum_{i=1}^r\sigma_i\,u_i\otimes v_i.$$
+
+  (b) The states $\operatorname{tr}_2\Psi\Psi^*$ and $\operatorname{tr}_1\Psi\Psi^*$ describe the measurements on the first and the second part. They have the same eigenvalues different from $0$, the numbers $\sigma_i^2$. So $r$ and the $\sigma_i$ are determined by $\Psi$, and $\Psi$ is a product $u\otimes v$ exactly if $r=1$.
+
+  (c) Every state $\rho$ on $H_1$ is $\operatorname{tr}_2\Psi\Psi^*$ for some $\Psi\in H_1\otimes H_1$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.svd.existence
+  capability: read
+  reason: Know the singular value decomposition.
+- atom: ana.quantum.state
+  capability: read
+  reason: Know pure and mixed states.

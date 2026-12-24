@@ -1,0 +1,71 @@
+id: ring.gcd.multipliers.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: An element and its multipliers
+gist: The two factors outside the ideal enlarge it in different ways, by adjoining one and allowing multiplication
+  by the other.
+body: |-
+  *The idea*
+
+  Adjoining $a$ enlarges $M$ immediately. For a second enlargement, look for multipliers that send $a$ back into $M$. The relation $ab\in M$ puts $b$ on this list, so it too goes beyond $M$.
+
+  *The argument*
+
+  *Step 1.* The ideal $H=M+(a)$ properly contains $M$ and is principal. The sums $m+da$ form an ideal by componentwise subtraction and distribution of scalar multiplication. They include $M$ by taking $d=0$ and include $a\notin M$ by taking $m=0,d=1$. Thus maximality in [[ring.gcd.max-counterexample]] forces $H$ to be principal.
+
+  *Step 2.* The set $J=\{r:ra\in M\}$ is an ideal. It contains zero. If $r,s\in J$ and $x\in R$, the ideal laws of [[ring.split.ideals]] give
+  $$(r-s)a=ra-sa\in M,\qquad(xr)a=x(ra)\in M.$$
+  These identities give additive subgroup closure and absorption, sufficient on both sides by commutativity.
+
+  *Step 3.* The ideal $J$ properly contains $M$ and is principal. For $m\in M$ we have $ma\in M$, hence $m\in J$. Also $ba=ab\in M$ puts $b$ in $J$ but $b\notin M$. Apply maximality among nonprincipal ideals in [[ring.gcd.max-counterexample]] to $J$. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.max-counterexample
+  capability: apply
+  reason: Apply maximality separately to the two strict enlargements.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Verify subtraction and scalar absorption for the multipliers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Adjoin the first factor
+  output: The ideal $H=M+(a)$ properly contains $M$ and is principal.
+- id: s2
+  title: Check the multiplier ideal
+  output: The set $J=\{r:ra\in M\}$ is an ideal.
+- id: s3
+  title: Find an extra multiplier
+  output: The ideal $J$ properly contains $M$ and is principal.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The ideal is maximal among nonprincipal ideals.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The first factor lies outside M.
+  used_in:
+  - s1
+- hypothesis: The second factor lies outside M and their product belongs to M.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.larger
+  scope: The bundled ideal factorsInto checks closure. larger proves its membership test, both strict inclusions
+    and both principal conclusions.
+proves: ring.gcd.multipliers

@@ -1,0 +1,23 @@
+id: cat.monads.descent
+kind: statement
+cluster: cat-monads
+status: draft
+title: Descent along a flat map
+gist: A module over the larger ring comes from the smaller ring exactly if it carries a certain additional structure.
+body: |-
+  Let $R\to B$ be a homomorphism of commutative rings such that $B$ is flat over $R$ and $M\otimes_RB=0$ implies $M=0$ for each $R$-module $M$. For a $B$-module $N$ let $B$ act on $N\otimes_RB$ through the second factor. A *descent structure* on $N$ is a $B$-linear map $\rho:N\to N\otimes_RB$ with
+  $$(\text{mult})\circ\rho=1_N,\qquad(\rho\otimes1)\circ\rho=\iota\circ\rho,$$
+  where $\text{mult}(n\otimes b)=nb$ and $\iota(n\otimes b)=n\otimes1\otimes b$.
+
+  For an $R$-module $M$ the $B$-module $M\otimes_RB$ has the descent structure $m\otimes b\mapsto m\otimes1\otimes b$. This is an equivalence from the category of the $R$-modules to the category of the $B$-modules with a descent structure. In the other direction one takes $\{n\in N:\rho(n)=n\otimes1\}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.monads.beck
+  capability: read
+  reason: Know that monadic functors are recognised by two conditions.
+- atom: mod.exact.flat
+  capability: read
+  reason: Know flat modules.

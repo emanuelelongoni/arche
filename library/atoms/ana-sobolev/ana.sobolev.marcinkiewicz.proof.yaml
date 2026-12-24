@@ -1,0 +1,56 @@
+id: ana.sobolev.marcinkiewicz.proof
+kind: proof
+cluster: ana-sobolev
+status: draft
+title: Cut the function at a height that moves
+gist: For each level the function is split into its large and its small values, and each part is treated with the
+  bound that suits it.
+body: |-
+  *The idea*
+
+  To estimate $\nu(|Tf|>t)$, write $f=f_t+f^t$, where $f^t$ is $f$ where $|f|>at$ and $0$ elsewhere, with a constant $a>0$.
+
+  *The argument*
+
+  *Step 1.* For $h\ge0$ measurable $\int h^p=\int_0^\infty pt^{p-1}\nu(h>t)\,dt$. Moreover $f^t\in L^1$ and $f_t\in L^r$ for $f\in L^p$, and $\nu(|Tf|>t)\le\nu(|Tf^t|>\frac t2)+\nu(|Tf_t|>\frac t2)$. The first claim is Fubini's theorem. Where $|f|>at$ we have $|f|\le(at)^{1-p}|f|^p$, and where $|f|\le at$ we have $|f|^r\le(at)^{r-p}|f|^p$. The inequality follows from $|Tf|\le|Tf^t|+|Tf_t|$.
+
+  *Step 2.* Part (a) holds for $r<\infty$. Take $a=1$. Then
+  $$\int|Tf|^p\le\int_0^\infty pt^{p-1}\Bigl(\frac{2A}t\int_{|f|>t}|f|\,d\mu+\frac{(2B)^r}{t^r}\int_{|f|\le t}|f|^r\,d\mu\Bigr)dt.$$
+  Exchange the integrals. The first term becomes $2Ap\int|f|\int_0^{|f|}t^{p-2}dt\,d\mu=\frac{2Ap}{p-1}\|f\|_p^p$. The second becomes $(2B)^rp\int|f|^r\int_{|f|}^\infty t^{p-1-r}dt\,d\mu=\frac{(2B)^rp}{r-p}\|f\|_p^p$.
+
+  *Step 3.* Part (a) holds for $r=\infty$. We may assume $B>0$. Take $a=\frac1{2B}$. Then $|Tf_t|\le\frac t2$ almost everywhere, and only the first term is left. It gives $\int|Tf|^p\le2Ap\int|f|\int_0^{2B|f|}t^{p-2}dt\,d\mu=\frac{2Ap(2B)^{p-1}}{p-1}\|f\|_p^p$.
+
+  *Step 4.* Part (b) holds. We have $M(f+g)\le Mf+Mg$ and $\|Mf\|_\infty\le\|f\|_\infty$. The weak bound with $A=3^n$ is [[ana.lebesgue.maximal]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.sobolev.marcinkiewicz
+requires:
+- atom: ana.lebesgue.maximal
+  capability: apply
+  reason: Obtain the weak bound for the maximal function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $h\ge0$ measurable $\int h^p=\int_0^\infty pt^{p-1}\nu(h>t)\,dt$.
+  title: Integrals over levels
+- id: s2
+  output: Part (a) holds for $r<\infty$.
+  title: A finite second exponent
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds for $r=\infty$.
+  title: The second exponent infinity
+  after:
+  - s1
+- id: s4
+  output: Part (b) holds.
+  title: The maximal function
+  after:
+  - s3

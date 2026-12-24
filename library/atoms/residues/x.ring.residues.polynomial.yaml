@@ -2,8 +2,9 @@ id: x.ring.residues.polynomial
 cluster: residues
 kind: problem
 status: draft
-body: Apply the construction to (x) in R[x] and identify the completion as the formal power
-  series ring R[[x]] of III.1.3.
+body: Let R be a commutative ring with identity. Apply the inverse limit construction to (x) in R[x] and
+  identify the completion as the formal power series ring R⟦x⟧. Use the reduction maps between R[x]/(xⁿ)
+  for positive n.
 source:
   path: library/sources/A.xVIII.1.17.json
   part: polynomial
@@ -16,3 +17,16 @@ requires:
 - atom: ring.residues.system
   capability: read
   reason: Use the arrows for powers of the polynomial variable.
+- atom: ring.seq.series
+  capability: read
+  reason: Identify compatible truncations with sequences and compare their multiplication.
+title: Completion at the variable
+gist: Determine what information survives reduction modulo every positive power of the variable.
+cue: named
+difficulty:
+- coordination
+exercises:
+- atom: ring.residues.system
+  capability: apply
+- atom: ring.seq.series
+  capability: apply

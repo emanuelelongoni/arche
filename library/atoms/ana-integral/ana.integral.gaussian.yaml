@@ -1,0 +1,15 @@
+id: ana.integral.gaussian
+kind: statement
+cluster: ana-integral
+status: draft
+title: The area under the bell curve
+gist: The curve that describes random errors encloses an area that involves the circle.
+body: $$\int_{-\infty}^\infty e^{-x^2}\,dx=\lim_{R\to\infty}\int_{-R}^Re^{-x^2}\,dx=\sqrt\pi.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.antiderivative
+  capability: read
+  reason: Know integrals of continuous functions.

@@ -1,0 +1,19 @@
+id: nt.analytic.false-density
+kind: refuted-claim
+cluster: nt-analytic
+status: draft
+title: Two densities for sets of primes
+gist: If a set of primes has a density measured with Dirichlet's sums, perhaps it has one measured by counting.
+body: Let $A$ be a set of primes such that $\frac{\sum_{p\in A}p^{-s}}{\ln\frac1{s-1}}$ has a limit $\delta$ for
+  $s\to1$, $s>1$. Then the part of the primes $p\le x$ that lies in $A$ tends to $\delta$ for $x\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.prime-number-theorem
+  capability: read
+  reason: Know the number of primes up to x.
+- atom: nt.analytic.dirichlet
+  capability: read
+  reason: Know how Dirichlet's sums measure a set of primes.

@@ -1,0 +1,23 @@
+id: comb.count.stirling
+kind: statement
+cluster: comb-counting
+status: draft
+title: Partitions into blocks and surjective maps
+gist: Every map is a surjection onto its image, and this expresses powers by falling products.
+body: |-
+  For $n,k\ge0$ let $S(n,k)$ be the number of ways to divide a set with $n$ elements into $k$ nonempty blocks without order.
+
+  (a) The number of surjective maps from a set with $n$ elements to one with $k$ elements is
+  $$k!\,S(n,k)=\sum_{j=0}^k(-1)^j\binom kj(k-j)^n,\qquad\text{where }0^0=1.$$
+
+  (b) As polynomials in $x$, $\displaystyle x^n=\sum_{k=0}^nS(n,k)\,x(x-1)\cdots(x-k+1)$.
+
+  (c) For $n,k\ge0$ we have $S(n+1,k+1)=S(n,k)+(k+1)S(n,k+1)$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: read
+  reason: Know the formula for elements outside several sets.

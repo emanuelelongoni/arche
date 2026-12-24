@@ -1,0 +1,47 @@
+id: prob.concentration.random-matrix.proof
+kind: proof
+cluster: prob-concentration
+status: draft
+title: Test finitely many directions
+gist: A fine net of directions decides the norm up to a factor, and for each pair of directions the bound for sums
+  applies.
+body: |-
+  *The idea*
+
+  The supremum over infinitely many directions is replaced by a maximum over finitely many. Their number is exponential in the dimension, but the probabilities are exponentially small too.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $N$ be a set of points on the sphere with distances greater than $\delta$ from each other, with as many elements as possible. Then it has the property required. The balls with radius $\frac\delta2$ around its points are disjoint and lie in the ball with radius $1+\frac\delta2$. Compare the volumes: $|N|\bigl(\frac\delta2\bigr)^n\le\bigl(1+\frac\delta2\bigr)^n$.
+
+  *Step 2.* Let $N$ and $N'$ be nets for $\delta=\frac14$ on the spheres of $\mathbb R^n$ and $\mathbb R^m$. Then $\|A\|\le2\max_{x\in N,y\in N'}\langle Ax,y\rangle$. Choose unit vectors $u,v$ with $\langle Au,v\rangle=\|A\|$, and $x\in N$, $y\in N'$ with $|u-x|,|v-y|\le\frac14$. Then $\langle Au,v\rangle-\langle Ax,y\rangle=\langle A(u-x),v\rangle+\langle Ax,v-y\rangle\le\frac12\|A\|$.
+
+  *Step 3.* Part (b) holds. For fixed unit vectors $x,y$ the number $\langle Ax,y\rangle=\sum a_{ij}x_jy_i$ is a sum of independent variables with mean $0$, and the $(i,j)$-th one lies in an interval of the length $2|x_jy_i|$. The sum of the squares of these lengths is $4$. So $P(\langle Ax,y\rangle\ge t)\le e^{-t^2/2}$; the inequality of Hoeffding for general random variables has the same proof as on finite spaces. By (a) there are at most $9^{m+n}$ pairs. So $P(\|A\|>2t)\le9^{m+n}e^{-t^2/2}$. Take $t^2=2(m+n)\ln9+2s$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.concentration.random-matrix
+requires:
+- atom: prob.finite.hoeffding
+  capability: apply
+  reason: Bound the value for one pair of directions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A net
+- id: s2
+  output: Let $N$ and $N'$ be nets for $\delta=\frac14$ on the spheres of $\mathbb R^n$ and $\mathbb R^m$.
+  title: The norm on nets
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: All directions together
+  after:
+  - s2

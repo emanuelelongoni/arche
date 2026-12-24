@@ -2,10 +2,12 @@ id: fld.choices.splitting
 kind: definition
 cluster: root-choices
 status: draft
-body: A nonconstant polynomial splits in a target if, after transporting coefficients, it factors
-  there into linear factors. Repetitions are allowed. A polynomial is separable if its roots in
-  a splitting field are simple. A field is algebraically closed if every nonconstant polynomial
-  splits there. An algebraic closure of K is an algebraically closed algebraic extension of K.
+body: |-
+  A nonconstant polynomial splits in a target field [[ring.witt.field]] if, after transporting coefficients [[fld.choices.generator]], it factors there into linear factors. Repetitions are allowed. A splitting field is generated over the coefficient field by all the roots of the polynomial in an extension where it splits.
+
+  A polynomial is separable if its roots in a splitting field are simple, meaning each root occurs just once in the factorisation. For example, $(X-1)^2$ splits over $\mathbb Q$ but is not separable because $1$ occurs twice.
+
+  A field is algebraically closed if every nonconstant polynomial over it splits there. An algebraic closure of $K$ is an algebraically closed algebraic extension of $K$, so each of its elements satisfies a nonzero polynomial over $K$.
 source:
   path: library/sources/F.p065-068.choices.json
   part: splitting
@@ -15,3 +17,9 @@ requires:
 - atom: fld.choices.generator
   capability: read
   reason: Use transported coefficients when the target is specified by a map.
+- atom: ring.witt.field
+  capability: read
+  reason: Work in a target where each nonzero leading coefficient is invertible.
+title: Splitting, separability and algebraic closure
+gist: Splitting supplies linear factors, separability excludes repeated roots and an algebraic closure
+  supplies roots for every nonconstant polynomial over it.

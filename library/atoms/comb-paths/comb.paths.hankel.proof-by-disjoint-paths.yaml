@@ -1,0 +1,47 @@
+id: comb.paths.hankel.proof-by-disjoint-paths
+kind: proof
+cluster: comb-paths
+status: draft
+title: Nested mountains
+gist: The determinant counts families of paths without common points, and there is only one such family.
+body: |-
+  *The idea*
+
+  If several paths start and end at the ground and must not meet, each one has to pass over the previous one.
+
+  *The argument*
+
+  *Step 1.* Take the points $(x,y)$ with integers $x$, $y\ge0$ as vertices and the edges $(x,y)\to(x+1,y\pm1)$, restricted to a finite part. Let $a_i=(-2i,0)$ and $b_j=(2j,0)$ for $0\le i,j<n$. The number of paths from $a_i$ to $b_j$ is $C_{i+j}$. By [[comb.tableaux.paths]] the determinant is the sum of the signs of all families of paths $p_i$ from $a_i$ to $b_{\sigma(i)}$ that are pairwise disjoint.
+
+  *Step 2.* There is exactly one such family, and its permutation is the identity. The path $p_i$ has at $x=0$ an even height $2h_i$ with $h_i\le i$ and $h_i\le\sigma(i)$. The $h_i$ are different, since the paths are disjoint. From $h_i\le i$ for all $i$ it follows that $h_0=0$, $h_1=1$, and so on. So $h_i=i$, and $i\le\sigma(i)$ for all $i$, so $\sigma$ is the identity. A path from $a_i$ that has the height $2i$ at $x=0$ goes up only, and then down only. These paths are disjoint.
+
+  *Step 3.* The second determinant is $1$ in the same way. Take $a_i=(-2i-1,0)$ and $b_j=(2j+1,0)$, with $C_{i+j+1}$ paths from $a_i$ to $b_j$. At $x=0$ the height of $p_i$ is odd, $2h_i+1$, with $h_i\le i$ and $h_i\le\sigma(i)$. Continue as before. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.paths.hankel
+requires:
+- atom: comb.tableaux.paths
+  capability: apply
+  reason: Interpret the determinant by families of disjoint paths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Take the points $(x,y)$ with integers $x$, $y\ge0$ as vertices and the edges $(x,y)\to(x+1,y\pm1)$, restricted
+    to a finite part.
+  title: The graph
+- id: s2
+  output: There is exactly one such family, and its permutation is the identity.
+  title: Only one family
+  after:
+  - s1
+- id: s3
+  output: The second determinant is $1$ in the same way.
+  title: The second determinant
+  after:
+  - s2

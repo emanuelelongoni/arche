@@ -1,0 +1,24 @@
+id: ring.splitting.all-polynomials
+kind: statement
+cluster: ring-splitting
+status: draft
+title: An algebraic closure as a splitting field
+gist: An extension is an algebraic closure exactly when it is a minimal field splitting every nonconstant polynomial over the base.
+body: |-
+  Let $E/F$ be a field extension [[fld.tower.extension]]. Then $E$ is an algebraic closure of $F$ [[fld.choices.splitting]] if and only if $E$ is a splitting field [[ring.splitting.field]] of the family
+  $$\mathcal P=\{p\in F[X]:\deg p>0\}.$$
+  Thus every member of $\mathcal P$ must split over $E$, and no proper intermediate field may split them all. The family uses coefficients in $F$, even though algebraic closedness tests polynomials with coefficients in $E$.
+source:
+  path: library/evidence/factorisation-and-closure.md
+  original: true
+references: []
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Compare the extension with its intermediate fields over the same base.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Require both algebraicity over the base and algebraic closedness of the larger field.
+- atom: ring.splitting.field
+  capability: read
+  reason: Require simultaneous splitting and minimality for the entire family.

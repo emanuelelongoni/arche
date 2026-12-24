@@ -3,12 +3,36 @@ kind: witness
 cluster: techniques
 status: draft
 body: |-
+  *The example*
+
   $G = S_3$ acting on $X = \lbrace 1, -1 \rbrace$ by $\sigma \cdot x = \operatorname{sgn}(\sigma)\, x$, with $p = 3$. A transposition exchanges the two points, so no point is fixed by all of $G$: $|\operatorname{Fix}_G(X)| = 0$, while $|X| = 2$, and $0 \not\equiv 2 \pmod 3$. This is as small as a witness can be. Each of $1, 2, 3, 4, 5$ is a power of every prime that divides it, so a group of order at most $5$ is a $p$-group for each prime $p$ dividing its order, and the congruence holds for it; and an action on a set of at most one point fixes every point, so the two sides of the congruence are equal.
 
-  *The step that breaks.* The orbit $X$ has size $2 = [S_3 : A_3]$, which divides $6$ and is not a multiple of $3$. For a $p$-group every divisor of the order other than $1$ is a multiple of $p$; for any other group some divisor is not. The repair is to restrict to a Sylow $p$-subgroup: $A_3$ fixes both points, and $2 \equiv 2 \pmod 3$.
+  *The step that breaks*
+
+  The orbit $X$ has size $2 = [S_3 : A_3]$, which divides $6$ and is not a multiple of $3$. For a $p$-group every divisor of the order other than $1$ is a multiple of $p$; for any other group some divisor is not. The repair is to restrict to a Sylow $p$-subgroup: $A_3$ fixes both points, and $2 \equiv 2 \pmod 3$.
 source:
   path: lessons/techniques/count-fixed-points-mod-p.md
   first: 183
   last: 191
 refutes: tech.count-fixed-points-mod-p.false-any-prime-divisor
 references: []
+title: $S_3$ acting through the sign, read modulo $3$
+gist: A group of order $6$ on two points with no fixed point, the smallest group and the smallest set for which
+  the congruence can fail.
+parts:
+- id: example
+  title: The example
+  reason: The action factors through the sign, so the orbit has size $2$, prime to $3$.
+- id: failure
+  title: The step that breaks
+  reason: The index of $A_3$ is a divisor of $6$ that $3$ does not divide.
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: read
+  reason: The witness is measured against the congruence, and repaired by restricting to a subgroup that satisfies
+    its hypothesis.
+relations:
+- relation: same-idea-as
+  target: grp.actions.false-congruence-for-any-group.witness
+  reason: 'Both are actions of S_3 with one orbit whose size is prime to p: here size 2 with p = 3, there size 3
+    with p = 2.'

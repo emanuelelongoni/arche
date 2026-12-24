@@ -1,0 +1,24 @@
+id: comb.tableaux.growth
+kind: statement
+cluster: comb-tableaux
+status: draft
+title: Growth diagrams
+gist: One local rule turns a permutation into two tableaux and back.
+body: |-
+  Let $w$ be a permutation of $\{1,\ldots,n\}$. In a square of $n\times n$ cells mark the cells $(i,w(i))$, where $i$ counts to the right and $j$ upwards. There is exactly one way to give each corner $(i,j)$ with $0\le i,j\le n$ a partition $\lambda(i,j)$ such that $\lambda(i,0)=\lambda(0,j)=\varnothing$ and the following rule holds in each cell. Let $\lambda$ be the partition at the lower left corner of the cell, $\mu$ and $\nu$ those at the lower right and upper left corners, and $\rho$ the one at the upper right corner.
+
+  (1) If $\mu\ne\nu$, then $\rho=\mu\cup\nu$, that is, $\rho_i=\max(\mu_i,\nu_i)$.
+
+  (2) If $\mu=\nu\ne\lambda$, then $\mu$ has one box more than $\lambda$, in some row $i$, and $\rho$ is $\mu$ with one more box in row $i+1$.
+
+  (3) If $\mu=\nu=\lambda$, then $\rho=\lambda$ for a cell without a mark, and $\rho$ is $\lambda$ with one more box in the first row for a marked cell.
+
+  Let $P(w)$ be the chain $\lambda(n,0),\lambda(n,1),\ldots,\lambda(n,n)$ on the right side and $Q(w)$ the chain $\lambda(0,n),\lambda(1,n),\ldots,\lambda(n,n)$ on the upper side. Then $w\mapsto(P(w),Q(w))$ is a bijection from the permutations to the pairs of standard tableaux with $n$ boxes of the same shape.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.tableaux.tableau
+  capability: read
+  reason: Know standard tableaux as chains of diagrams.

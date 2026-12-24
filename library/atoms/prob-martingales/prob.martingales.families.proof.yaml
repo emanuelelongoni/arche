@@ -1,0 +1,53 @@
+id: prob.martingales.families.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: A size that never settles
+gist: The size of the family cannot return to the same positive value again and again, and the normalised size is
+  a martingale.
+body: |-
+  *The idea*
+
+  If $\mu=1$, the mean size stays $1$ for ever, but almost surely the family dies out. This is possible because rare families are very large.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $q_n=P(Z_n=0)$. The descendants of the children of the founder are independent copies of the process. So $q_0=0$ and $q_{n+1}=\sum p_kq_n^k=f(q_n)$. The $q_n$ increase to $q$. As $f$ is continuous, $f(q)=q$. If $f(s)=s$ with $s\ge0$, then $q_n\le s$ for all $n$ by induction, as $f$ increases. So $q\le s$.
+
+  *Step 2.* Part (b) holds. Let $k\ge1$. If $Z_n=k$, the probability that the value $k$ never occurs later is at least some $a_k>0$ that does not depend on $n$: if $p_0>0$, all $k$ members have no children with probability $p_0^k$; if $p_0=0$, the size never decreases, and it changes in the next step with probability $1-p_1^k$. So the probability of at least $j$ returns to $k$ is at most $(1-a_k)^j$. Almost surely each $k\ge1$ occurs only finitely often. If $Z_n$ does not become $0$, it tends to $\infty$.
+
+  *Step 3.* Part (c) holds. If $\mu\le1$, then $E(Z_n)=\mu^n\le1$ for all $n$. For each $r$ we get $P(Z_n\ge r)\le\frac1r$, so $P(Z_n\to\infty)\le\frac1r$. So $P(Z_n\to\infty)=0$, and $q=1$ by (b). If $\mu>1$, then $\frac{1-f(s)}{1-s}=\sum p_k(1+s+\cdots+s^{k-1})$ tends to $\mu$ for $s\to1$. So $f(s)<s$ for some $s<1$. As $f(0)\ge0$, there is a solution of $f(t)=t$ with $0\le t<s$. So $q<1$ by (a).
+
+  *Step 4.* Part (d) holds. Let $W_n=\frac{Z_n}{\mu^n}$, and let $\sigma^2$ be the variance of the number of children. Given the first $n$ generations, $Z_{n+1}$ has the mean $\mu Z_n$ and the variance $\sigma^2Z_n$. So $(W_n)$ is a martingale and $E(W_{n+1}^2)=E(W_n^2)+\frac{\sigma^2}{\mu^{n+2}}$. These numbers are bounded. By [[prob.martingales.square]] $W_n\to W$ almost surely and in the mean square, and $E(W)=1$. Let $u=P(W=0)$. The variable $W$ is $\frac1\mu$ times the sum of the variables for the families of the children. So $u=\sum p_ku^k=f(u)$. As $E(W)=1$, $u<1$. Since $\mu>1$, some $p_k$ with $k\ge2$ is positive, and $f$ is strictly convex on $[0,1]$. So $f(s)=s$ has no solutions but $q$ and $1$. So $u=q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.martingales.families
+requires:
+- atom: prob.martingales.square
+  capability: apply
+  reason: Show that the normalised size converges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The equation
+- id: s2
+  output: Part (b) holds.
+  title: No return
+- id: s3
+  output: Part (c) holds.
+  title: The critical number
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Exponential growth
+  after:
+  - s1

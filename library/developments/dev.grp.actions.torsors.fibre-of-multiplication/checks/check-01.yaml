@@ -1,0 +1,23 @@
+id: dev.grp.actions.torsors.fibre-of-multiplication.check-01
+development: dev.grp.actions.torsors.fibre-of-multiplication
+about:
+  atom: grp.cosets.product-fibre-inverse
+capability: apply
+form: match
+question: |-
+  In $S_3$ take $H = K = A_3$, and write $c = (1\,2\,3)$, so that $c^2 = (1\,3\,2)$. The element $c$ has three expressions as a product: $(e, c)$, $(c, e)$ and $(c^2, c^2)$. The lemma labels them by $A_3$ once a starting expression $(h, k)$ is fixed, the label of $(h', k')$ being $\psi(h', k') = h^{-1}h'$. For each starting expression, find the label it gives to the one expression $(c^2, c^2)$.
+match:
+  left: ["start from $(e, c)$", "start from $(c, e)$", "start from $(c^2, c^2)$"]
+  right: ["$e$", "$(1\\,2\\,3)$", "$(1\\,3\\,2)$"]
+  answer: [2, 1, 0]
+explanation: |-
+  The label is $h^{-1}h'$ with $h' = c^2$. From $(e, c)$: $e^{-1}c^2 = c^2 = (1\,3\,2)$. From $(c, e)$: $c^{-1}c^2 = c = (1\,2\,3)$. From $(c^2, c^2)$: $c^{-2}c^2 = e$. As a check, $\varphi$ recovers the expression each time: from $(c, e)$ with $x = c$ it gives $(c \cdot c,\ c^{-1}e) = (c^2, c^2)$.
+
+  So the same expression is labelled $(1\,3\,2)$, $(1\,2\,3)$ or $e$ according to where we start, and every expression is labelled $e$ by itself.
+lean:
+  path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check01.lean
+  declaration: Arche.Developments.TorsorFibreOfMultiplication.Check01.certificate
+  scope: "Decided in Equiv.Perm (Fin 3), with A₃ = alternatingGroup: the pairs in A₃ × A₃ with product (1 2 3) are exactly the three named; the labels h⁻¹h' of (c², c²) from the three starting pairs are c², c and e; these are pairwise distinct, so the matching is the only correct one."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

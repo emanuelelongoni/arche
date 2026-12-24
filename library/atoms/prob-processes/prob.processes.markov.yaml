@@ -1,0 +1,28 @@
+id: prob.processes.markov
+kind: statement
+cluster: prob-processes
+status: draft
+title: Chains in continuous time
+gist: A chain on finitely many states that can jump at any time is described by a matrix of rates, and its transition
+  probabilities are an exponential of this matrix.
+body: |-
+  Let $S$ be a finite nonempty set. A *rate matrix* is a real matrix $Q=(q_{ij})_{i,j\in S}$ with $q_{ij}\ge0$ for $i\ne j$ and all row sums $0$.
+
+  (a) If $Q$ is a rate matrix, the matrices $P_t=e^{tQ}$, $t\ge0$, are stochastic, $P_{s+t}=P_sP_t$ and $P_t\to1$ for $t\to0$.
+
+  (b) Every family of stochastic matrices with $P_{s+t}=P_sP_t$ and $P_t\to1$ for $t\to0$ is of this form with a unique rate matrix $Q$.
+
+  (c) Let $\lambda>0$ with $\lambda\ge-q_{ii}$ for all $i$. Then $P=1+\frac1\lambda Q$ is stochastic. Let $Y_0,Y_1,\ldots$ be a chain with the matrix $P$ and $N$ a Poisson process with the rate $\lambda$, independent of the chain. Then $X_t=Y_{N_t}$ satisfies, for $0\le t_0<\cdots<t_m$ and states $i_0,\ldots,i_m$,
+  $$P(X_{t_1}=i_1,\ldots,X_{t_m}=i_m\mid X_{t_0}=i_0)=\prod_{k=1}^m\bigl(e^{(t_k-t_{k-1})Q}\bigr)_{i_{k-1}i_k}$$
+  if the condition has positive probability.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.chain
+  capability: read
+  reason: Know chains in discrete time.
+- atom: prob.processes.poisson
+  capability: read
+  reason: Use a Poisson process as a clock.

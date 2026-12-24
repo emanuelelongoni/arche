@@ -1,0 +1,52 @@
+id: ana.approx.equioscillation.proof
+kind: proof
+cluster: ana-approximation
+status: draft
+title: Improve the error where it is largest
+gist: If the signs change too rarely, a polynomial with fitting zeros can be added that makes the largest errors
+  smaller.
+body: |-
+  *The idea*
+
+  Adding $\delta q$ to $p$ reduces the error if $q$ has the sign of the error at all points where the error has its largest size.
+
+  *The argument*
+
+  *Step 1.* A best approximation exists. The polynomials $p$ of degree at most $n$ with $\|p\|\le2\|f\|$ form a closed and bounded subset of a vector space of finite dimension. So $\|f-p\|$ has a least value on it. For other $p$ we have $\|f-p\|>\|f\|=\|f-0\|$.
+
+  *Step 2.* If the points $t_i$ in (b) exist, $p$ is a best approximation. Suppose $\|f-q\|<E$ for some $q$ of degree at most $n$. Then $q-p=(f-p)-(f-q)$ has at $t_i$ the sign of $f(t_i)-p(t_i)$. So $q-p$ changes its sign $n+1$ times and has $n+1$ zeros. So $q=p$, a contradiction.
+
+  *Step 3.* If $p$ is a best approximation, the points $t_i$ exist. Let $e=f-p$, and let $A$ and $B$ be the sets of the points with $e=E$ and with $e=-E$. These sets are compact and have a positive distance. So $A\cup B$ can be divided from left to right into finitely many groups, which belong alternately to $A$ and to $B$. Suppose there are only $r\le n+1$ groups. Choose numbers $c_1<\cdots<c_{r-1}$ between the groups, and let $q=\pm\prod(x-c_i)$, with the sign such that $eq>0$ on $A\cup B$. Let $2\eta>0$ be the least value of $eq$ on $A\cup B$ and $Q=\|q\|$. Where $eq>\eta$, we have $(e-\delta q)^2\le E^2-2\delta\eta+\delta^2Q^2$. On the compact set with $eq\le\eta$ we have $|e|\le E'$ with some $E'<E$. So $\|e-\delta q\|<E$ for small $\delta>0$, and $p+\delta q$ is better than $p$. So there are at least $n+2$ groups. Take a point from each of the first $n+2$.
+
+  *Step 4.* There is only one best approximation. Let $p$ and $q$ be two of them with the error $E$. If $E=0$, both are equal to $f$. Otherwise $\frac{p+q}2$ is a best approximation too, because $\bigl|f-\frac{p+q}2\bigr|\le\frac{|f-p|+|f-q|}2\le E$. By the third step there are $n+2$ points at which the left side is $E$. There $f-p=f-q$. So $p$ and $q$ are equal at $n+2$ points. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.approx.equioscillation
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A best approximation exists.
+  title: Existence
+- id: s2
+  output: If the points $t_i$ in (b) exist, $p$ is a best approximation.
+  title: Alternating signs are enough
+- id: s3
+  output: If $p$ is a best approximation, the points $t_i$ exist.
+  title: Alternating signs are needed
+- id: s4
+  output: There is only one best approximation.
+  title: Uniqueness
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Approximation/Equioscillation.lean
+  declaration: Arche.Lessons.Approximation.Equioscillation.certificate
+  scope: Compact minimization and the midpoint argument give existence and uniqueness, and sign changes give sufficiency.
+    Necessity recursively separates successive compact extremal groups until finding n+2 alternating points or a
+    signed product giving a strict improvement.

@@ -3,12 +3,42 @@ kind: witness
 cluster: homomorphisms
 status: draft
 body: |-
+  *The witnesses*
+
   The smallest: $G = S_3$, $N$ trivial, $M = \langle (1\,2) \rangle$. With $N$ not trivial: $G = D_6$, of order $12$, $N = \langle r^3 \rangle$, the centre, and $M = \lbrace e, r^3, s, r^3 s \rbrace$. Then $M/N = \lbrace N, sN \rbrace$, and $(rN)(sN)(rN)^{-1} = rsr^{-1}N = r^2 s N$, which is not $N$ or $sN$ because $r^2 s \notin M$. No witness with $N$ non-trivial has order less than $12$: $G/N$ must be non-abelian, so $|G/N| \ge 6$ and $|G| \ge 12$.
 
-  *Where the argument fails.* In Proof A the map $aN \mapsto aM$ goes to the set of left cosets of $M$, where the quotient product is not well defined; in Proof B the first step, the image of a normal subgroup, has no normal subgroup to start from. What survives is the index: $[G : M] = [G/N : M/N]$ by part 4 of the correspondence theorem, which needs no normality of $M$; here $[D_6 : M] = 3 = [D_6/N : M/N]$.
+  *Where the argument fails*
+
+  In [[grp.homs.third-isomorphism.proof-induced-map]] the map $aN \mapsto aM$ goes to the set of left cosets of $M$, where the quotient product is not well defined; in [[grp.homs.third-isomorphism.proof-compose-projections]] the first step, the image of a normal subgroup, has no normal subgroup to start from. What survives is the index: $[G : M] = [G/N : M/N]$ by part 4 of the correspondence theorem ([[grp.homs.correspondence]]), which needs no normality of $M$; here $[D_6 : M] = 3 = [D_6/N : M/N]$.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 492
   last: 500
 refutes: grp.homs.false-third-without-normal-middle
-references: []
+references:
+- grp.homs.correspondence
+- grp.homs.third-isomorphism.proof-compose-projections
+- grp.homs.third-isomorphism.proof-induced-map
+title: A four-element subgroup of the dihedral group of order twelve
+gist: In $D_6$ modulo its centre, the image of a non-normal subgroup of order $4$ is moved by conjugation.
+parts:
+- id: witness
+  title: The witnesses
+  reason: The second witness has a non-trivial $N$, so the quotient is a different group from $G$.
+- id: failure
+  title: Where the argument fails
+  reason: Each proof of the theorem loses a different object.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conjugation is computed with cosets of the centre.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: Its part 4 gives the equality of indices that survives.
+relations:
+- relation: contrasts-with
+  target: grp.homs.third-isomorphism.proof-induced-map
+  reason: Its map would have to land in the cosets of M, which do not form a group here.
+- relation: contrasts-with
+  target: grp.homs.third-isomorphism.proof-compose-projections
+  reason: Its first step needs a normal subgroup whose image to take.

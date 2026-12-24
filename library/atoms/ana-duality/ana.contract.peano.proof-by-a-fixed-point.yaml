@@ -1,0 +1,44 @@
+id: ana.contract.peano.proof-by-a-fixed-point
+kind: proof
+cluster: ana-duality
+status: draft
+title: A fixed point without contraction
+gist: The motions with bounded speed form a compact convex set, which the integral operator maps into itself.
+body: |-
+  *The idea*
+
+  With a Lipschitz condition the integral operator is a contraction. Without it the operator is still continuous on a compact convex set, and this is enough.
+
+  *The argument*
+
+  Let $J=[t_0,t_0+h]$, and for a continuous $x:J\to B$ let $(Tx)(t)=x_0+\int_{t_0}^tF(s,x(s))\,ds$.
+
+  *Step 1.* Let $K$ be the set of all $x:J\to B$ with $x(t_0)=x_0$ and $|x(t)-x(s)|\le M|t-s|$ for all $s,t$. It is a nonempty compact convex set in the space of the continuous functions $J\to\mathbb R^n$ with the maximum norm. It contains the constant $x_0$, and it is convex, since $B$ is convex. Every sequence in $K$ has a uniformly convergent subsequence by [[ana.contract.arzela-ascoli]], and its limit satisfies the same conditions.
+
+  *Step 2.* $T$ maps $K$ continuously into $K$, and a fixed point is a solution. We have $|(Tx)(t)-(Tx)(s)|\le M|t-s|$ and $|(Tx)(t)-x_0|\le Mh\le r$. If $x_k\to x$ uniformly in $K$, then $F(s,x_k(s))\to F(s,x(s))$ uniformly in $s$, because $F$ is uniformly continuous on a compact set. So $Tx_k\to Tx$ uniformly. By [[ana.duality.schauder]] there is $x\in K$ with $Tx=x$. The integrand is continuous, so $x$ is differentiable with $x'(t)=F(t,x(t))$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.contract.peano
+requires:
+- atom: ana.duality.schauder
+  capability: apply
+  reason: Find a fixed point of the integral operator.
+- atom: ana.contract.arzela-ascoli
+  capability: apply
+  reason: Show that the set of the motions is compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $K$ be the set of all $x:J\to B$ with $x(t_0)=x_0$ and $|x(t)-x(s)|\le M|t-s|$ for all $s,t$.
+  title: A compact convex set
+- id: s2
+  output: $T$ maps $K$ continuously into $K$, and a fixed point is a solution.
+  title: The fixed point
+  after:
+  - s1

@@ -1,0 +1,47 @@
+id: x.ana.transform.sinc.solution
+kind: solution
+cluster: ana-transform
+status: draft
+title: A box and a tent
+gist: The function is the transform of a box, and its square is the transform of a tent.
+body: |-
+  *The answer*
+
+  The values are $1$ and $\frac23$.
+
+  *The argument*
+
+  *Step 1.* The first integral is $1$. Let $u=1$ on $[-\frac12,\frac12]$ and $0$ elsewhere. Then $\hat u(\xi)=\frac{\sin\pi\xi}{\pi\xi}$. By [[ana.transform.plancherel]] the integral is $\int|u|^2=1$.
+
+  *Step 2.* The second integral is $\frac23$. The function $v=u*u$ is $v(x)=1-|x|$ for $|x|\le1$ and $0$ elsewhere, and $\hat v=\hat u^2$. So the integral is $\int v^2=2\int_0^1(1-x)^2dx=\frac23$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ana.transform.sinc
+requires:
+- atom: ana.transform.plancherel
+  capability: apply
+  reason: Compute the integral on the other side.
+- atom: ana.transform.rules
+  capability: apply
+  reason: Find the transform of a convolution.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first integral is $1$.
+  title: The box
+- id: s2
+  output: The second integral is $\frac23$.
+  title: The tent
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Transform/Sinc.lean
+  declaration: Arche.Lessons.Transform.Sinc.sincPowers
+  scope: The box and its convolution tent give the integrals 1 and 2/3 by Plancherel, with the removable value at
+    zero set to one.

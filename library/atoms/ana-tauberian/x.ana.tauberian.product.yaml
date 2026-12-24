@@ -1,0 +1,28 @@
+id: x.ana.tauberian.product
+kind: problem
+cluster: ana-tauberian
+status: draft
+title: Multiply two convergent series
+gist: Show that the product series has the expected sum if one sums it by averages.
+body: |-
+  Let $\sum_{n\ge0}a_n=A$ and $\sum_{n\ge0}b_n=B$ be convergent series of complex numbers, and $c_n=a_0b_n+a_1b_{n-1}+\cdots+a_nb_0$.
+
+  (a) Show that $\sum c_n$ is $(C,1)$ summable to $AB$.
+
+  (b) Conclude that $\sum c_n=AB$ if the series $\sum c_n$ converges.
+
+  (c) Find convergent series for which $\sum c_n$ diverges.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.tauberian.methods
+  capability: read
+  reason: Use averages of partial sums.
+exercises:
+- atom: ana.tauberian.cesaro
+  capability: apply
+cue: unnamed
+difficulty:
+- notation

@@ -1,0 +1,23 @@
+id: lin.second.witt
+kind: statement
+cluster: lin-second-proofs
+status: draft
+title: Witt's extension theorem
+gist: Every isometry between subspaces of a nondegenerate quadratic space extends to the whole space, even if the
+  form vanishes on parts of the subspaces.
+body: |-
+  Let $q$ be a nondegenerate quadratic form on a space $V$ of finite dimension over a field with $1+1\ne0$. Let $U,U'\subseteq V$ be subspaces and $T:U\to U'$ a bijective linear map with $q(Tu)=q(u)$ for all $u\in U$. Then $T$ is the restriction of an isometry of $V$.
+
+  So any two subspaces of the greatest dimension on which $q$ is $0$ are carried to each other by an isometry, and every subspace on which $q$ is $0$ lies in one of these.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.extension
+  capability: read
+  reason: Know the case in which the form is nondegenerate on the subspace.
+relations:
+- relation: generalises
+  target: lin.forms.extension
+  reason: The subspaces may be degenerate here, but the whole space may not.

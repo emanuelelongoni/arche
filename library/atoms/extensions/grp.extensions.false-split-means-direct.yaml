@@ -2,12 +2,33 @@ id: grp.extensions.false-split-means-direct
 kind: refuted-claim
 cluster: extensions
 status: draft
+title: A split extension is a direct product (false)
+gist: Concludes from a homomorphic section that the middle group is the direct product of the kernel and
+  the quotient.
 body: |-
-  **False: "a split extension of $N$ by $Q$ has middle group $N \times Q$."**
+  *The false claim*
 
-  *Why it is tempting.* A homomorphic section puts a copy of $Q$ inside $G$ beside $N$, and every element is then a product of an element of $N$ and an element of the copy, as in a direct product.
+  A split extension of $N$ by $Q$ has middle group $N \times Q$.
+
+  *Why it is tempting*
+
+  A homomorphic section puts a copy of $Q$ inside $G$ beside $N$, and every element is then a product of an element of $N$ and an element of the copy, as in a direct product.
 source:
   path: lessons/groups/extensions/02-split-extensions.md
   first: 268
   last: 276
 references: []
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.extensions.split-extension
+  capability: state
+  reason: The hypothesis of the claim is that the extension has a homomorphic section.
+relations:
+- relation: same-idea-as
+  target: grp.products.false-complemented-is-direct-factor
+  reason: That claim says a normal subgroup with a complement is a direct factor; it is the same mistake
+    about one subgroup instead of about the middle group, and A_3 in S_3 refutes both.

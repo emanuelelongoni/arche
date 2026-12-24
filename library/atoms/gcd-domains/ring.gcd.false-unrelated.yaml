@@ -1,0 +1,29 @@
+id: ring.gcd.false-unrelated
+kind: refuted-claim
+cluster: gcd-domains
+status: draft
+title: What if the gcd involves an unrelated factor?
+gist: A gcd of $ab,cb$ for an unrelated $c$ need not force an irreducible divisor of $ab$ to divide either
+  factor.
+body: The following claim is false. Let $R$ be an integral domain as in [[ring.forced.domain]], let $a,b,c\in
+  R$ and let $x$ be irreducible as in [[ring.content.criteria]]. Suppose $ab,cb$ have a gcd [[ring.gcd.extrema]].
+  It is claimed that if $x\mid ab$ and $x\nmid a$ then $x\mid b$, without requiring any relation between $c$
+  and $x$.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Locate the attempted implication in a commutative domain.
+- atom: ring.content.criteria
+  capability: read
+  reason: Require the divisor to be a nonzero nonunit with no factorisation into nonunits.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Interpret the gcd requirement on ab and the unrelated cb.
+relations:
+- relation: illuminates
+  target: ring.gcd.irreducible
+  reason: Taking c equal to x reinstates the scaled gcd needed in the valid implication.

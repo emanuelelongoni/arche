@@ -2,18 +2,74 @@ id: grp.sylow.stabiliser-of-a-subset.proof-free-on-the-subset
 kind: proof
 cluster: sylow
 status: draft
+proves: grp.sylow.stabiliser-of-a-subset
+title: The stabiliser moves the subset in blocks of its own size
+gist: The right cosets of the stabiliser tile the subset, and a single tile is the whole subset exactly when the subset is a coset of a subgroup.
 body: |-
-  **Proof of the lemma.**
+  *The idea*
 
-  *Idea.* The stabiliser $H$ moves each element of $S$ around inside $S$, and it moves different elements of $S$ in blocks of exactly $|H|$: the right cosets of $H$.
+  The stabiliser $H$ moves each element of $S$ around inside $S$, and it moves different elements of $S$ in blocks of exactly $|H|$: the right cosets of $H$.
 
-  *Part 1.* The rule $g \cdot S = gS$ is an action of $G$ on the set of its subsets: $eS = S$, and $(gh)S = g(hS)$ because $(gh)s = g(hs)$. The stabiliser of a point of an action is a subgroup ([[grp.actions.stabiliser]]).
+  *The argument*
 
-  *Part 2.* Let $s \in S$ and $h \in H$. Then $hs \in hS = S$. So $Hs \subseteq S$ for every $s \in S$, and therefore $S = \bigcup_{s \in S} Hs$, since each $s = es$ lies in $Hs$. Two right cosets of $H$ are equal or disjoint, and each has $|H|$ elements, because $h \mapsto hs$ is a bijection from $H$ to $Hs$ ([[grp.cosets.coset]]). So $S$ is the disjoint union of the distinct cosets $Hs$ with $s \in S$, and $|S|$ is $|H|$ times their number.
+  Let $S$ be a finite non-empty subset of a group $G$ and $H = \lbrace g \in G : gS = S \rbrace$.
 
-  *Part 3.* If $|H| = |S|$, then for any $s \in S$ the coset $Hs$ lies in $S$ and has as many elements, so $S = Hs$, a right coset of the subgroup $H$. Conversely, suppose $S = Ls$ for a subgroup $L$. For $l \in L$ we have $lS = lLs = Ls = S$, so $L \le H$. By part 2, $|H| \le |S| = |L|$. So $H = L$ and $|H| = |S|$.
+  *Step 1.* $H$ is a subgroup of $G$. The rule $g \cdot S = gS$ is an action of $G$ on the set of its subsets: $eS = S$, and $(gh)S = g(hS)$ because $(gh)s = g(hs)$. The stabiliser of a point of an action is a subgroup ([[grp.actions.stabiliser-is-subgroup]]). This is part 1.
 
-  Now let $S = Hs$ and $K = s^{-1} H s$, a subgroup. Then $sK = s s^{-1} H s = Hs = S$. For $g \in G$, $gS = (gs)K$, and as $g$ runs over $G$ so does $gs$; so the orbit of $S$ is the set of all left cosets $xK$ of $K$. A left coset $xK$ contains $e$ exactly when $x^{-1} \in K$, that is, when $x \in K$, that is, when $xK = K$. So $K$ is the only member of the orbit that contains $e$. $\blacksquare$
+  *Step 2.* $S$ is a disjoint union of right cosets of $H$, and $|H|$ divides $|S|$. Let $s \in S$ and $h \in H$. Then $hs \in hS = S$. So $Hs \subseteq S$ for every $s \in S$, and therefore $S = \bigcup_{s \in S} Hs$, since each $s = es$ lies in $Hs$. Two right cosets of $H$ are equal or disjoint ([[grp.cosets.right-cosets-partition]]), and each has $|H|$ elements, because $h \mapsto hs$ is a bijection from $H$ to $Hs$ ([[grp.cosets.cosets-same-size]]). So $S$ is the disjoint union of the distinct cosets $Hs$ with $s \in S$, and $|S|$ is $|H|$ times their number. This is part 2.
+
+  *Step 3.* $|H| = |S|$ exactly when $S$ is a right coset $Ls$ of a subgroup $L$, and then $L = H$. If $|H| = |S|$, then for any $s \in S$ the coset $Hs$ lies in $S$ and has as many elements, so $S = Hs$, a right coset of the subgroup $H$. Conversely, suppose $S = Ls$ for a subgroup $L$. For $l \in L$ we have $lS = lLs = Ls = S$, so $L \le H$. By Step 2, $|H| \le |S| = |L|$. So $H = L$ and $|H| = |S|$.
+
+  *Step 4.* If $S = Hs$ and $K = s^{-1} H s$, then $S = sK$, the orbit of $S$ is the set of all left cosets of $K$, and $K$ is its only member containing $e$. Let $S = Hs$ and $K = s^{-1} H s$, a subgroup. Then $sK = s s^{-1} H s = Hs = S$. For $g \in G$, $gS = (gs)K$, and as $g$ runs over $G$ so does $gs$; so the orbit of $S$ is the set of all left cosets $xK$ of $K$. A left coset $xK$ contains $e$ exactly when $x^{-1} \in K$, that is, when $x \in K$, that is, when $xK = K$. So $K$ is the only member of the orbit that contains $e$. With Step 3 this is part 3. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It proves the three parts in order and takes the case of equality in two steps, first the coset and then its orbit.
+steps:
+- id: s1
+  title: The stabiliser is a subgroup
+  output: $H$ is a subgroup of $G$.
+- id: s2
+  title: Blocks of the size of the stabiliser
+  output: $Hs \subseteq S$ for every $s \in S$, the set $S$ is a disjoint union of right cosets of $H$, and $|H|$ divides $|S|$.
+  after:
+  - s1
+- id: s3
+  title: Equality means a coset
+  output: $|H| = |S|$ exactly when $S = Ls$ for a subgroup $L$ of $G$, and then $L = H$.
+  after:
+  - s2
+- id: s4
+  title: The orbit of a coset
+  output: If $S = Hs$ and $K = s^{-1} H s$, then $S = sK$, the orbit of $S$ is the set of all left cosets of $K$, and $K$ is the only member of the orbit containing $e$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $G$ is a group acting on its subsets by left translation
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: s1 checks the two axioms of an action; s2 uses that $hS = S$ for $h \in H$; s3 that an $l$ with $lS = S$ lies in $H$; s4 computes the orbit of $S$ under this action.
+- hypothesis: $S$ is finite
+  used_in:
+  - s2
+  - s3
+  note: s2 and s3 compare the whole numbers $|H|$ and $|S|$. s1 and s4 do not count.
+- hypothesis: $S$ is not empty
+  used_in:
+  - s2
+  - s3
+  - s4
+  note: s2 needs an element $s \in S$ for a coset $Hs$ to lie in $S$, which is what makes $H$ finite; s3 and s4 choose an $s \in S$.
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: The stabiliser acts on the subset by left multiplication, and its orbits there are right cosets of the stabiliser.
+  span:
+  - s2
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 186
@@ -23,21 +79,37 @@ cited_uses:
   citation: '[[grp.actions.stabiliser]], [[grp.cosets.coset]].'
 - atom: grp.cosets.coset
   citation: '[[grp.actions.stabiliser]], [[grp.cosets.coset]].'
-proves: grp.sylow.stabiliser-of-a-subset
 scope_review: reconciled
 references:
-- grp.actions.stabiliser
-- grp.cosets.coset
+- grp.actions.stabiliser-is-subgroup
+- grp.cosets.cosets-same-size
+- grp.cosets.right-cosets-partition
 annotations:
   uses_note:
   - '[[grp.actions.stabiliser]], [[grp.cosets.coset]].'
   packaging:
   - Direct.
 requires:
+- atom: grp.sylow.stabiliser-of-a-subset
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: Once translation is seen to be an action on subsets, this gives that $H$ is a subgroup.
 - atom: grp.actions.stabiliser
   capability: apply
   reason: The stabiliser of a subset under translation is a subgroup.
+- atom: grp.cosets.right-cosets-partition
+  capability: apply
+  reason: The right cosets $Hs$ inside $S$ are equal or disjoint, which makes the union in the second step a disjoint one.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Every block $Hs$ has $|H|$ elements, so the size of $S$ is a multiple of $|H|$.
 - atom: grp.cosets.coset
   capability: apply
   reason: Right cosets of the stabiliser partition the subset into blocks of the same size, and rewriting
     one as a left coset identifies its orbit.
+lean:
+  path: lean/Arche/Lessons/Sylow/WielandtCounting.lean
+  declaration: Arche.Lessons.Sylow.WielandtCounting.subsetLemma
+  scope: "Uses the translation stabilizer and its disjoint right cosets to prove divisibility, the equality criterion in both directions and uniqueness of the subgroup. For every chosen member in the equality case, identifies the conjugate subgroup, the left coset, the full orbit and its unique member containing the identity."

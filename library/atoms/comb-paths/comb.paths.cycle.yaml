@@ -1,0 +1,26 @@
+id: comb.paths.cycle
+kind: statement
+cluster: comb-paths
+status: draft
+title: The cycle lemma for larger steps
+gist: Among the rotations of a sequence with steps at most one exactly as many stay positive as the total sum says.
+body: |-
+  Let $x_1,\ldots,x_m$ be integers with the sum $s>0$. Call $j$ with $0\le j<m$ *good* if all partial sums $x_{j+1}$, $x_{j+1}+x_{j+2}$, …, of the rotation $x_{j+1},\ldots,x_m,x_1,\ldots,x_j$ are positive.
+
+  (a) If all $x_i\le1$, there are exactly $s$ good $j$.
+
+  (b) (Raney) If $s=1$, there is exactly one good $j$, whatever the size of the $x_i$.
+
+  (c) Let $m,s\ge1$ and let $m_0,m_1,m_2,\ldots\ge0$ be integers with $\sum m_d=m$ and $\sum dm_d=m-s$. The number of sequences of length $m$ that contain the number $1-d$ exactly $m_d$ times and have only positive partial sums is $\dfrac sm\cdot\dfrac{m!}{m_0!\,m_1!\,m_2!\cdots}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.cycle-lemma
+  capability: read
+  reason: Know the cycle lemma for steps of size one.
+relations:
+- relation: generalises
+  target: comb.count.cycle-lemma
+  reason: Here a sequence may go down by more than one.

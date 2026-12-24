@@ -1,0 +1,61 @@
+id: geo.plane.fermat.proof
+kind: proof
+cluster: geo-plane
+status: draft
+title: Three unit vectors with sum zero
+gist: At the best point the three directions to the vertices cancel, and then the best value can be read from scalar
+  products.
+body: |-
+  *The idea*
+
+  Imagine three strings with equal weights that pull a knot towards the vertices. In equilibrium the three unit vectors along the strings have the sum $0$. Three unit vectors with the sum $0$ make angles of $120^\circ$.
+
+  *The argument*
+
+  For a unit vector $u$ and any vector $x$ we have $|x|\ge\langle x,u\rangle$, with equality only for $x=|x|u$.
+
+  *Step 1.* If $f$ is not a vertex and the unit vectors $u_a,u_b,u_c$ from $f$ towards the vertices have the sum $0$, then $S(p)>S(f)$ for all $p\ne f$. We have
+  $$S(p)\ge\langle a-p,u_a\rangle+\langle b-p,u_b\rangle+\langle c-p,u_c\rangle=\langle a-f,u_a\rangle+\langle b-f,u_b\rangle+\langle c-f,u_c\rangle=S(f).$$
+  The middle equation holds because $\langle f-p,u_a+u_b+u_c\rangle=0$. Equality needs that $a-p$ is a multiple of $u_a$ and $b-p$ a multiple of $u_b$. So $p$ lies on the line through $f$ and $a$ and on the line through $f$ and $b$. These lines are different, because three unit vectors with the sum $0$ are not parallel. So $p=f$.
+
+  *Step 2.* Part (a) holds. The function $S$ is continuous and tends to infinity for $|p|\to\infty$. So it has a smallest value at some point $f$. Suppose $f=a$. Let $v_b$ and $v_c$ be the unit vectors from $a$ towards $b$ and $c$, and $w=v_b+v_c$. As the angle is smaller than $120^\circ$, $|w|^2=2+2\cos\angle a>1$. For small $s>0$ the point $a+s\frac w{|w|}$ has the distance $s$ from $a$, and the sum of the two other distances changes by $-s|w|$ up to terms that are small compared with $s$. So $S$ becomes smaller, a contradiction. For the same reason $f$ is not $b$ or $c$. At a point that is not a vertex $S$ is differentiable with the gradient $-(u_a+u_b+u_c)$. So this sum is $0$. From $|u_a+u_b|^2=|-u_c|^2=1$ we get $\langle u_a,u_b\rangle=-\frac12$, so the angle is $120^\circ$. By the first step $f$ is unique.
+
+  *Step 3.* Part (b) holds. Now $|v_b+v_c|\le1$. For every $p$
+  $$S(p)\ge|p-a|+\langle b-p,v_b\rangle+\langle c-p,v_c\rangle=|b-a|+|c-a|+|p-a|-\langle p-a,v_b+v_c\rangle\ge S(a).$$
+  Equality needs that $p$ lies on the line $ab$ and on the line $ac$. So $p=a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.fermat
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is not a vertex and the unit vectors $u_a,u_b,u_c$ from $f$ towards the vertices have the sum $0$,
+    then $S(p)>S(f)$ for all $p\ne f$.
+  title: A lower bound
+- id: s2
+  output: Part (a) holds.
+  title: Small angles
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: One large angle
+  after:
+  - s1
+hypotheses:
+- hypothesis: The points $a,b,c$ do not lie on one line.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/Fermat.lean
+  declaration: Arche.Lessons.PlaneGeometry.Fermat.fermat
+  scope: Cosines encode the angle tests in the Euclidean plane. Coercivity, directional derivatives along the sums
+    of unit vectors and the supporting inequalities prove both strict minima and all three angles, using equality
+    for all three terms and noncollinearity for uniqueness.

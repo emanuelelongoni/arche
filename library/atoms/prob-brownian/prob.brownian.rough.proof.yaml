@@ -1,0 +1,42 @@
+id: prob.brownian.rough.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: Three small steps in a row
+gist: A derivative would force three neighbouring increments to be very small, and this is too unlikely to happen
+  anywhere.
+body: |-
+  *The idea*
+
+  (Dvoretzky, Erdős, Kakutani) An increment over a time $\frac1n$ has the usual size $\frac1{\sqrt n}$. Near a point with a derivative it has the size $\frac1n$.
+
+  *The argument*
+
+  It is enough to treat $t\in[0,1)$, since the same argument applies to each interval $[k,k+1)$.
+
+  *Step 1.* If the path has a finite derivative from the right at some $t\in[0,1)$, there is an integer $M$ such that for all large $n$ there is $i$ with $1\le i\le n$ and
+  $$\bigl|B_{(i+j)/n}-B_{(i+j-1)/n}\bigr|\le\frac{7M}n\qquad\text{for }j=1,2,3.$$
+  There are $M$ and $\delta>0$ with $|B_{t+h}-B_t|\le Mh$ for $0\le h<\delta$. Let $\frac4n<\delta$ and let $i$ be the integer with $\frac{i-1}n\le t<\frac in$. The points $\frac in,\ldots,\frac{i+3}n$ have a distance at most $\frac4n$ from $t$, and they lie to the right of $t$. So the difference of two neighbours is at most $\frac{(3+4)M}n$.
+
+  *Step 2.* For each $M$ the probability that such an $i$ exists for all large $n$ is $0$. The density of a normal variable with variance $\frac1n$ is less than $\sqrt n$. So one increment has absolute value at most $\frac{7M}n$ with a probability at most $\frac{14M}{\sqrt n}$. The three increments are independent, and there are $n$ choices of $i$. So the event for one $n$ has a probability at most $n\bigl(\frac{14M}{\sqrt n}\bigr)^3=\frac{(14M)^3}{\sqrt n}$. This tends to $0$. Take the union over all $M$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.brownian.rough
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the path has a finite derivative from the right at some $t\in[0,1)$, there is an integer $M$ such that
+    for all large $n$ there is $i$ with $1\le i\le n$ and $\bigl|B_{(i+j)/n}-B_{(i+j-1)/n}\bigr|\le\frac{7M}n\qquad\text{for
+    }j=1,2,3$.
+  title: Three increments
+- id: s2
+  output: For each $M$ the probability that such an $i$ exists for all large $n$ is $0$.
+  title: Probabilities
+  after:
+  - s1

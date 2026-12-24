@@ -1,0 +1,18 @@
+id: ana.transform.inversion
+kind: statement
+cluster: ana-transform
+status: draft
+title: The inversion formula
+gist: A function is the sum of its waves, each one with the strength that the transform tells.
+body: |-
+  For $f\in\mathcal S$ and all $x\in\mathbb R$
+  $$f(x)=\int_{\mathbb R}\hat f(\xi)e^{2\pi ix\xi}\,d\xi.$$
+  So $f\mapsto\hat f$ is a bijection of $\mathcal S$, and four applications of it give $f$ again.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.rules
+  capability: read
+  reason: Know the rules for the transform.

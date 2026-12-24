@@ -1,0 +1,44 @@
+id: ring.split.orthogonal-family
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Orthogonal idempotents and direct sums of ideals
+gist: Splitting a ring into n ideals and splitting its identity into n orthogonal central idempotents are the
+  same thing.
+body: |-
+  Let $R$ be a ring with identity, not necessarily commutative, and let $n\ge0$.
+
+  (a) Let $e_1,\ldots,e_n$ be central idempotents [[ring.split.central]] of $R$ with $e_ie_j=0$ whenever $i\ne j$ and $e_1+\cdots+e_n=1$. Then each $Re_i$ is a two-sided ideal and $R=Re_1\oplus\cdots\oplus Re_n$ in the sense of [[ring.split.direct-sum]]. The component of $r$ in $Re_i$ is $re_i$.
+
+  (b) Let $R=I_1\oplus\cdots\oplus I_n$ with two-sided ideals $I_i$, and let $e_i$ be the component of $1$ in $I_i$. Then $e_1,\ldots,e_n$ satisfy the hypotheses of (a), and $I_i=Re_i$ for every $i$.
+
+  (c) Consequently $(e_1,\ldots,e_n)\mapsto(Re_1,\ldots,Re_n)$ is a bijection from the families of idempotents in (a) to the families of ideals in (b).
+
+  (d) In this situation each $Re_i$ is a ring with identity $e_i$ under the operations of $R$, and
+  $$R\longrightarrow Re_1\times\cdots\times Re_n,\qquad r\longmapsto(re_1,\ldots,re_n)$$
+  is an isomorphism of rings. Its inverse is $(x_1,\ldots,x_n)\mapsto x_1+\cdots+x_n$.
+
+  Some of the $e_i$ may be $0$, and $Re_i=\{0\}$ exactly when $e_i=0$. For $n=2$ the content is that of [[ring.split.outward]] and [[ring.split.product]]. For $n=0$ the empty sum is $0$, so families of either kind exist only when $R$ is the zero ring.
+
+  For example, in $\mathbb Z/30$ the elements $15,10,6$ are idempotent, the product of any two of them is $0$, and their sum is $31=1$. The ideals they generate have $2$, $3$ and $5$ elements.
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.split.direct-sum
+  capability: read
+  reason: Read the unique expression of an element, its components, and an ideal as a ring with its own identity.
+- atom: ring.split.central
+  capability: read
+  reason: Centrality is what makes the left multiples of an idempotent a two-sided ideal.
+- atom: ring.split.notation
+  capability: read
+  reason: Read the set of left multiples and the equation defining an idempotent.
+relations:
+- relation: generalises
+  target: ring.split.outward
+  reason: Part (b) for two ideals gives its central idempotents, its generators and the identity of each ideal.
+- relation: generalises
+  target: ring.split.product
+  reason: Parts (a) and (d) for the family consisting of an idempotent and its complement give its isomorphism.

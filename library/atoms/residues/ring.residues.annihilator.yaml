@@ -1,0 +1,19 @@
+id: ring.residues.annihilator
+kind: statement
+cluster: residues
+status: draft
+title: Recognising zero divisors modulo an integer
+gist: A common divisor of the representative and the modulus provides an explicit annihilator.
+body: Let $n\ge2$ and $0<a<n$ be integers. In $\mathbb Z/n$, the class $[a]$ is a zero divisor [[ring.divisors.roman]]
+  if and only if $\gcd(a,n)>1$. In this case $[n/\gcd(a,n)]$ is a nonzero class killed by $[a]$.
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: Interpret products of integer classes.
+- atom: ring.divisors.roman
+  capability: state
+  reason: Both classes in the vanishing product must be nonzero.

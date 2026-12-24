@@ -1,0 +1,38 @@
+id: top.simplicial.boundary.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Leave out two vertices
+gist: Two vertices can be left out in two orders, and the signs are different.
+body: |-
+  *The idea*
+
+  After the vertex $v_i$ is left out, the places of the later vertices change by one.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $i<j$. If $v_j$ is left out first and then $v_i$, the sign is $(-1)^{i+j}$. If $v_i$ is left out first, $v_j$ stands at the place $j-1$, and the sign is $(-1)^{i+j-1}$. For $n=1$ we have $\partial\partial[v_0,v_1]=1-1=0$.
+
+  *Step 2.* Part (b) holds. If the images of the vertices are different, it is clear. Let $\varphi(v_i)=\varphi(v_j)$ with $i<j$. Then $\varphi_*[v_0,\ldots,v_n]=0$. In $\varphi_*\partial[v_0,\ldots,v_n]$ only the members in which $v_i$ or $v_j$ is left out can be different from $0$. They have the same vertices, and one gets from one to the other by moving one vertex over $j-i-1$ places. So their sum is $(-1)^i(-1)^{j-i-1}+(-1)^j=0$ times one symbol. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.boundary
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The boundary of a boundary
+- id: s2
+  output: Part (b) holds.
+  title: Simplicial maps
+lean:
+  path: lean/Arche/Lessons/Simplicial/Boundary.lean
+  declaration: Arche.Lessons.Simplicial.Boundary.certificate
+  scope: For ordinary and augmented chains, grouping double deletions by the first vertex proves square zero. Moving
+    a repeated image past the intervening vertices cancels the surviving terms, and the chain map descends to homology.

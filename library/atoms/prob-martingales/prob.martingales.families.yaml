@@ -1,0 +1,29 @@
+id: prob.martingales.families
+kind: statement
+cluster: prob-martingales
+status: draft
+title: Families with any number of children
+gist: A family whose members have more than one child on average survives with positive probability, and then it
+  grows exponentially.
+body: |-
+  Let $p_0,p_1,\ldots\ge0$ have the sum $1$ and $p_1\ne1$. Let $Z_0=1$, and let $Z_{n+1}$ be the sum of $Z_n$ independent random variables that take the value $k$ with probability $p_k$, independently of the past. Let $f(s)=\sum p_ks^k$ for $0\le s\le1$, $\mu=\sum kp_k\in[0,\infty]$, and let $q$ be the probability that $Z_n=0$ for some $n$.
+
+  (a) $q$ is the least solution of $f(s)=s$ in $[0,1]$.
+
+  (b) Almost surely $Z_n\to0$ or $Z_n\to\infty$.
+
+  (c) $q=1$ if and only if $\mu\le1$.
+
+  (d) If $\mu>1$ and $\sum k^2p_k<\infty$, then $\frac{Z_n}{\mu^n}$ converges almost surely to a random variable $W$ with $E(W)=1$ and $P(W=0)=q$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.galton-watson
+  capability: read
+  reason: Know the process with a bounded number of children.
+relations:
+- relation: generalises
+  target: prob.finite.galton-watson
+  reason: Here there is no bound for the number of children.

@@ -1,0 +1,17 @@
+id: ana.integral.weierstrass
+kind: statement
+cluster: ana-integral
+status: draft
+title: Weierstrass's approximation theorem
+gist: Every continuous graph on a closed interval can be traced by a polynomial within any given error.
+body: Let $f:[0,1]\to\mathbb R$ be continuous and $\varepsilon>0$. There is a polynomial $p$ with real coefficients
+  and $|f(x)-p(x)|\le\varepsilon$ for all $x\in[0,1]$. By the substitution $x\mapsto a+(b-a)x$ the same holds on
+  every interval $[a,b]$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.cont.uniform
+  capability: read
+  reason: Know uniform continuity.

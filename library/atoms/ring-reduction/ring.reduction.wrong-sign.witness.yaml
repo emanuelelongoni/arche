@@ -1,0 +1,37 @@
+id: ring.reduction.wrong-sign.witness
+kind: witness
+cluster: ring-reduction
+status: draft
+title: Checking the signs at zero
+gist: At zero the proposed sides take the distinct values $1$ and $-1$.
+body: |-
+  *The idea*
+
+  Evaluation at zero isolates the one coefficient affected by squaring the negative sign.
+
+  *The argument*
+
+  *Step 1.* The proposed identity gives opposite values at zero. By substitution [[fld.indets.slots]] over the rationals, the proposed left side gives $1$ at $0$ and the right gives $0-1=-1$. They cannot agree. Removing the exponent on $-1$ gives $X^4-(-1)=X^4+1$ identically. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: fld.indets.slots
+  capability: apply
+  reason: Read the constant coefficient by substituting zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Evaluate and repair
+  output: The proposed identity gives opposite values at zero.
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.allPrimes
+  scope: The last two conjuncts refute the proposed equation by evaluation at zero and prove the corrected
+    identity by ring normalization.
+refutes: ring.reduction.wrong-sign

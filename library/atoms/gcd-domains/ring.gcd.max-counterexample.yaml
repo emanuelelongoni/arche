@@ -1,0 +1,29 @@
+id: ring.gcd.max-counterexample
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Maximal nonprincipal ideals
+gist: If a commutative ring with identity has a nonprincipal ideal, it has one maximal among such ideals.
+body: Let $R$ be a commutative ring with identity having an ideal that cannot be written as $(a)$ for any $a$,
+  with $(a)$ as in [[ring.factors.associates]]. There exists an ideal $M$ that is nonprincipal but for which
+  every strictly larger ideal is principal. Such an $M$ is called **maximal among nonprincipal ideals**. This
+  compares $M$ only with other nonprincipal ideals.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Read a principal ideal as the set of multiples of one generator.
+- atom: ring.split.ideals
+  capability: read
+  reason: Compare two-sided ideals by inclusion.
+relations:
+- target: ring.chains.union
+  reason: The ascending sequence case gives the same union construction, but the application of Zorn needs
+    arbitrary nonempty chains.
+  relation: illuminates
+- target: ring.factors.pid-chain
+  relation: illuminates
+  reason: Both chain arguments capture a generator in one member of a union.

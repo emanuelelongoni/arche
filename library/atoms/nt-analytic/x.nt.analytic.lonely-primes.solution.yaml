@@ -1,0 +1,39 @@
+id: x.nt.analytic.lonely-primes.solution
+kind: solution
+cluster: nt-analytic
+status: draft
+title: Prescribe a divisor for each neighbour
+gist: Choose for each neighbour a different prime divisor, and find a prime with the right remainders.
+body: |-
+  *The answer*
+
+  Let $q_j$, for $j=\pm1,\ldots,\pm k$, be $2k$ different primes larger than $k$, and look for $p$ with $q_j\mid p+j$.
+
+  *The argument*
+
+  *Step 1.* There is an integer $a$ coprime to $q=\prod q_j$ with $a\equiv-j$ modulo $q_j$ for all $j$. By the Chinese remainder theorem there is such an $a$. As $0<|j|\le k<q_j$, it is not divisible by $q_j$.
+
+  *Step 2.* By [[nt.analytic.dirichlet]] there are infinitely many primes $p\equiv a$ modulo $q$. For those with $p>k+\max q_j$ the number $p+j$ is divisible by $q_j$ and larger than $q_j$. So it is not prime. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.nt.analytic.lonely-primes
+requires:
+- atom: nt.analytic.dirichlet
+  capability: apply
+  reason: Find primes with prescribed remainders.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an integer $a$ coprime to $q=\prod q_j$ with $a\equiv-j$ modulo $q_j$ for all $j$.
+  title: The remainders
+- id: s2
+  output: By [[nt.analytic.dirichlet]] there are infinitely many primes $p\equiv a$ modulo $q$.
+  title: The primes
+  after:
+  - s1

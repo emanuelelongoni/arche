@@ -1,0 +1,22 @@
+id: nt.primes.legendre
+kind: statement
+cluster: nt-primes
+status: draft
+title: The power of a prime in a factorial
+gist: The exponent can be read from the digits of n without computing the factorial.
+body: |-
+  Let $p$ be a prime and let $n\ge0$ be an integer. Write $v_p(m)$ for the exponent of $p$ in the prime factorisation of an integer $m\ge1$, and write $s_p(n)$ for the sum of the digits of $n$ in base $p$, with $s_p(0)=0$.
+
+  (a) $\displaystyle v_p(n!)=\sum_{i\ge1}\Bigl\lfloor\frac n{p^i}\Bigr\rfloor$. The terms with $p^i>n$ are $0$, so the sum is finite.
+
+  (b) $\displaystyle v_p(n!)=\frac{n-s_p(n)}{p-1}$.
+
+  For $n=0$ all three expressions are $0$, since $0!=1$. For $n\ge1$ both formulas are contained in [[grp.sylow.sylow-of-sn]], with a proof that counts pairs of a number and a power of $p$ that divides it.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: grp.sylow.sylow-of-sn
+  reason: Its first part contains both formulas for $n\ge1$, where they give the order of a Sylow subgroup.

@@ -1,0 +1,22 @@
+id: ana.tauberian.cesaro
+kind: statement
+cluster: ana-tauberian
+status: draft
+title: Averages and power series
+gist: If the averages of the partial sums converge, the power series tends to the same number.
+body: |-
+  (Frobenius) If a series of complex numbers is $(C,1)$ summable to $s$, then it is Abel summable to $s$.
+
+  Every convergent series is $(C,1)$ summable to its sum.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.tauberian.methods
+  capability: read
+  reason: Know the two methods of summation.
+relations:
+- relation: generalises
+  target: ana.series.abel
+  reason: A convergent series is summable by averages, so Abel's theorem is a special case.

@@ -1,0 +1,19 @@
+id: geo.discrete.tverberg
+kind: statement
+cluster: geo-discrete
+status: draft
+title: Tverberg's theorem
+gist: Sufficiently many points can be divided into any given number of groups whose convex hulls have a common point.
+body: |-
+  Let $d\ge1$, $r\ge2$ and $N=(r-1)(d+1)+1$. Any points $x_1,\ldots,x_N$ in $\mathbb R^d$ can be divided into $r$ groups such that the convex hulls of the groups have a common point. More precisely, $\{1,\ldots,N\}$ is a disjoint union of nonempty sets $I_1,\ldots,I_r$ with
+  $$\bigcap_{j=1}^r\operatorname{conv}\{x_i:i\in I_j\}\ne\emptyset.$$
+
+  For $r=2$ this is Radon's theorem on $d+2$ points.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.caratheodory
+  capability: read
+  reason: Know convex hulls of finite sets.

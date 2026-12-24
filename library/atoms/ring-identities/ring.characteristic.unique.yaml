@@ -1,0 +1,16 @@
+id: ring.characteristic.unique
+kind: statement
+cluster: ring-identities
+status: draft
+title: Existence and uniqueness of characteristic
+gist: The least-positive rule and the zero convention cover every ring exactly once.
+body: For every ring $R$ with identity there is a unique nonnegative integer $c$ satisfying $c1=0$ and the
+  following condition. Whenever $k>0$ and $k1=0$, one has $0<c\le k$. This integer is the characteristic.
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: state
+  reason: Compare the least positive case with the no-positive-multiple case.

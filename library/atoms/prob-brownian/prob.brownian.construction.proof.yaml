@@ -1,0 +1,62 @@
+id: prob.brownian.construction.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: Random midpoints
+gist: Each new midpoint gets the average of its neighbours and a small independent error, and these errors add up
+  to a uniformly convergent series.
+body: |-
+  *The idea*
+
+  (Lévy) If the value of a Brownian motion is known at two times, its value in the middle is the average plus an independent normal error.
+
+  *The argument*
+
+  Take independent standard normal variables $Z_d$, one for each number $d=\frac j{2^n}\in[0,1]$, for example on an infinite product of copies of $\mathbb R$.
+
+  *Step 1.* Let $B_0=0$ and $B_1=Z_1$. For $n\ge1$, $h=2^{-n}$ and a new point $d=jh$ with $j$ odd let
+  $$B_d=\tfrac12(B_{d-h}+B_{d+h})+\sqrt{\tfrac h2}\,Z_d.$$
+  Then for each $n$ the $2^n$ increments between neighbouring multiples of $2^{-n}$ are independent with variance $2^{-n}$. Use induction. An increment $D$ of the previous level has variance $2h$. Its two halves are $\frac D2\pm\sqrt{\frac h2}Z_d$. Both have the variance $\frac h2+\frac h2=h$, and their covariance is $\frac h2-\frac h2=0$. Halves of different increments have covariance $0$ too. Now use (b) of [[prob.brownian.gaussian]].
+
+  *Step 2.* Let $F_n$ be the function that agrees with $B$ at the multiples of $2^{-n}$ and is linear between them. Almost surely the $F_n$ converge uniformly on $[0,1]$. We have $\max|F_n-F_{n-1}|=2^{-(n+1)/2}\max|Z_d|$ over the new points $d$. For $r\ge1$ we have $P(|Z|\ge r)\le2e^{-r^2/2}$. So the probability that some of the at most $2^n$ new $Z_d$ has $|Z_d|\ge2\sqrt n$ is at most $2^{n+1}e^{-2n}$. The sum over $n$ is finite. By the lemma of Borel and Cantelli almost surely $\max|F_n-F_{n-1}|\le2^{-(n+1)/2}\,2\sqrt n$ from some $n$ on, and the sum of these bounds is finite.
+
+  *Step 3.* The limit $B$ is a Brownian motion on $[0,1]$. It is continuous. For times $t_1,\ldots,t_m$ choose dyadic times $t_i^{(n)}\to t_i$. The values $B_{t_i^{(n)}}$ converge to $B_{t_i}$ almost surely, and they converge in mean square, because the mean square distance of $B_s$ and $B_t$ for dyadic $s,t$ is $|s-t|$. By (c) of [[prob.brownian.gaussian]] the limit vector is Gaussian, with the covariances $\min(t_i,t_j)$.
+
+  *Step 4.* To get all times take independent copies $B^{(0)},B^{(1)},\ldots$ on $[0,1]$ and put $B_t=B_1^{(0)}+\cdots+B_1^{(k-1)}+B_{t-k}^{(k)}$ for $k\le t\le k+1$. This is continuous. The increments within and between the parts are independent with the right variances. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.brownian.construction
+requires:
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: Bound all errors from some level on.
+- atom: prob.brownian.gaussian
+  capability: apply
+  reason: Pass from dyadic times to all times.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $B_0=0$ and $B_1=Z_1$.
+  title: The dyadic times
+- id: s2
+  output: Let $F_n$ be the function that agrees with $B$ at the multiples of $2^{-n}$ and is linear between them.
+  title: Uniform convergence
+  after:
+  - s1
+- id: s3
+  output: The limit $B$ is a Brownian motion on $[0,1]$.
+  title: All times in the unit interval
+  after:
+  - s2
+- id: s4
+  output: To get all times take independent copies $B^{(0)},B^{(1)},\ldots$ on $[0,1]$ and put $B_t=B_1^{(0)}+\cdots+B_1^{(k-1)}+B_{t-k}^{(k)}$
+    for $k\le t\le k+1$.
+  title: All times
+  after:
+  - s3

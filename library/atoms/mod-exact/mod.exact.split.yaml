@@ -1,0 +1,22 @@
+id: mod.exact.split
+kind: statement
+cluster: mod-exact
+status: draft
+title: When a short exact sequence splits
+gist: A map back on either side is the same as a decomposition of the middle module.
+body: |-
+  For a short exact sequence $0\to A\xrightarrow{f}B\xrightarrow{g}C\to0$ the following are equivalent. If they hold, the sequence is said to *split*.
+
+  (a) There is a linear map $s:C\to B$ with $gs=\mathrm{id}_C$.
+
+  (b) There is a linear map $r:B\to A$ with $rf=\mathrm{id}_A$.
+
+  (c) There is an isomorphism $h:B\to A\oplus C$ such that $hf(a)=(a,0)$ and $g(b)$ is the second component of $h(b)$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Know short exact sequences.

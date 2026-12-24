@@ -1,0 +1,49 @@
+id: ana.pde.liouville.proof-by-derivatives
+kind: proof
+cluster: ana-pde
+status: draft
+title: The derivatives are small
+gist: In a large ball the derivative at the centre is bounded by the value at the centre divided by the radius.
+body: |-
+  *The idea*
+
+  Averages with smooth weights can be differentiated by differentiating the weights.
+
+  *The argument*
+
+  Add a constant, so that $u\ge0$.
+
+  *Step 1.* There is a constant $C$, which depends only on $n$, with $|\partial_iu(x)|\le\frac CRu(x)$ for all $x$, $i$ and $R>0$. Let $\rho$ be a function of $|y|$ with continuous partial derivatives of all orders that is $0$ for $|y|\ge1$ and has $\int\rho=1$. Integration of [[ana.pde.mean-value]] over all spheres gives $u(x)=R^{-n}\int u(z)\,\rho\bigl(\frac{z-x}R\bigr)dz$. So
+  $$|\partial_iu(x)|=\Bigl|R^{-n-1}\int u(z)\,\partial_i\rho\Bigl(\frac{z-x}R\Bigr)dz\Bigr|\le\frac{\max|\partial_i\rho|}{R^{n+1}}\int_{B(x,R)}u\,d\lambda=\frac{v_n\max|\partial_i\rho|}Ru(x).$$
+
+  *Step 2.* The function is constant. Let $R\to\infty$ in the first step. All partial derivatives are $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.liouville
+requires:
+- atom: ana.pde.mean-value
+  capability: apply
+  reason: Write the value as a smooth average.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a constant $C$, which depends only on $n$, with $|\partial_iu(x)|\le\frac CRu(x)$ for all $x$,
+    $i$ and $R>0$.
+  title: A bound for the derivative
+- id: s2
+  output: The function is constant.
+  title: The conclusion
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Pde/LiouvilleDerivatives.lean
+  declaration: Arche.Lessons.Pde.LiouvilleDerivatives.liouville
+  scope: After shifting to a nonnegative function, the proof integrates sphere means against the smooth radial weight
+    and differentiates the weight in coordinates rescaled to the unit ball. A dimension-only derivative bound tends
+    to zero, forcing the entire function to be constant.

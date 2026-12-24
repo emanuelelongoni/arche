@@ -1,0 +1,53 @@
+id: grp.lie.homomorphisms.proof
+kind: proof
+cluster: grp-lie
+status: draft
+title: One direction at a time
+gist: On each line through zero a continuous homomorphism is an exponential, and the product formulas show that
+  the directions fit together linearly.
+body: |-
+  *The idea*
+
+  A continuous homomorphism is automatically differentiable, because an average of it is.
+
+  *The argument*
+
+  *Step 1.* Every continuous homomorphism $\gamma:\mathbb R\to\mathrm{GL}_m(\mathbb R)$ is $\gamma(t)=e^{tA}$ for exactly one matrix $A$. As $\gamma(0)=1$, the matrix $M=\int_0^a\gamma(s)\,ds$ is invertible for small $a>0$, since $\frac1aM$ is close to $1$. And $\gamma(t)M=\int_t^{t+a}\gamma(s)\,ds$ is differentiable in $t$. So $\gamma$ is differentiable, and $\gamma'(t)=\gamma'(0)\gamma(t)$. So $\gamma(t)=e^{t\gamma'(0)}$, and $A=\gamma'(0)$ is determined.
+
+  *Step 2.* Part (a) holds. For $X\in\mathfrak g$ the first step gives a unique $A=d\varphi(X)$ with $\varphi(e^{tX})=e^{tA}$, and $A\in\mathfrak h$ by definition. Clearly $d\varphi(sX)=s\,d\varphi(X)$. By [[grp.lie.products]] (a) and continuity
+  $$\varphi\bigl(e^{t(X+Y)}\bigr)=\lim_k\Bigl(\varphi(e^{tX/k})\varphi(e^{tY/k})\Bigr)^k=\lim_k\Bigl(e^{t\,d\varphi(X)/k}e^{t\,d\varphi(Y)/k}\Bigr)^k=e^{t(d\varphi(X)+d\varphi(Y))}.$$
+  In the same way part (b) of [[grp.lie.products]], used for $tX$ and $Y$, gives $\varphi(e^{t[X,Y]})=e^{t[d\varphi(X),d\varphi(Y)]}$.
+
+  *Step 3.* Part (b) holds. The homomorphisms agree on all $e^X$ with $X\in\mathfrak g$. By [[top.haar.closed-subgroups]] these contain a neighbourhood of $1$ in $G$. So the subgroup on which $\varphi=\psi$ contains with each point a neighbourhood. An open subgroup is also closed, as its complement is a union of cosets. So it contains the connected component of $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.lie.homomorphisms
+requires:
+- atom: grp.lie.products
+  capability: apply
+  reason: Express sums and commutators by products.
+- atom: top.haar.closed-subgroups
+  capability: apply
+  reason: Know that exponentials fill a neighbourhood of the identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every continuous homomorphism $\gamma:\mathbb R\to\mathrm{GL}_m(\mathbb R)$ is $\gamma(t)=e^{tA}$ for
+    exactly one matrix $A$.
+  title: Homomorphisms of the line
+- id: s2
+  output: Part (a) holds.
+  title: The linear map
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The component of the identity
+  after:
+  - s2

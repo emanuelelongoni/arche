@@ -1,0 +1,24 @@
+id: ana.duality.krein-milman
+kind: statement
+cluster: ana-duality
+status: draft
+title: The theorem of Krein and Milman
+gist: A compact convex set is determined by its corners, even in infinite dimension.
+body: |-
+  Let $K$ be a nonempty compact convex subset of a locally convex space. An *extreme point* of $K$ is a point $e\in K$ such that $e=\frac12(x+y)$ with $x,y\in K$ is possible only for $x=y=e$.
+
+  (a) $K$ is the closure of the set of all convex combinations of its extreme points. In particular there are extreme points.
+
+  (b) Let $T$ be a nonempty compact Hausdorff space, and let $P$ be the set of the linear $\varphi:C(T)\to\mathbb R$ with $\varphi(1)=1$ and $\varphi(f)\ge0$ for $f\ge0$, with the weak-star topology. This is a compact convex set. Its extreme points are the evaluations $f\mapsto f(t)$ at the points $t\in T$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.duality.separation
+  capability: read
+  reason: Know locally convex spaces and separating functions.
+relations:
+- relation: generalises
+  target: geo.convex.extreme
+  reason: In finite dimension no closure is needed.

@@ -1,0 +1,26 @@
+id: dev.grp.actions.cauchy.rotating-tuples.check-08
+development: dev.grp.actions.cauchy.rotating-tuples
+about:
+  atom: grp.actions.false-element-of-every-divisor-order.witness
+capability: explain
+form: locate
+question: |-
+  Read the proof of Cauchy's theorem once more with $G = V_4$ and with $4$ written for $p$ everywhere, so that $X$ is the set of $4$-tuples with product $e$ and $C_4$ rotates it. Each step opens with a sentence that states what the step shows. Select every step whose opening sentence becomes false.
+locate:
+  proof: grp.actions.cauchy.proof-rotate-tuples-with-product-e
+  answer: [s6]
+explanation: |-
+  Only the opening sentence of Step 6 is false: $V_4$ has no element of order $4$.
+
+  Step 1 says that $X$ has $|G|^3$ elements, a multiple of $4$: it has $64$. Steps 2, 3 and 4 are the construction for $n = 4$, which holds for every $n \ge 1$: the rotation maps $X$ to itself and its fourth power is the identity, a group of order $4$ acts, and the fixed tuples are the $(a, a, a, a)$ with $a^4 = e$.
+
+  The opening sentence of Step 5 says that the number of fixed tuples is a positive multiple of $4$. In $V_4$ that number is $4$, so the sentence is true. The argument given for it is no longer good, since an orbit may have two tuples; but the question asked which sentences are false, and this one is not.
+
+  In Step 6 a fixed tuple $(a, a, a, a)$ with $a \ne e$ gives $a^4 = e$, so the order of $a$ divides $4$ and is not $1$. For a prime that would leave one possibility. For $4$ it leaves two, and in $V_4$ the order is always $2$.
+lean:
+  path: lean/Arche/Developments/ActionsCauchyRotatingTuples/Check08.lean
+  declaration: Arche.Developments.ActionsCauchyRotatingTuples.Check08.certificate
+  scope: "For C₂ × C₂ proves the tuple count and divisibility, closure, fourth iterate, cyclic action laws, fixed-tuple characterization and positive multiple of four fixed tuples. Rules out order four. Evaluates the six opening claims only."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

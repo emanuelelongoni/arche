@@ -1,0 +1,45 @@
+id: x.geo.polytopes.cube-faces.solution
+kind: solution
+cluster: geo-polytopes
+status: draft
+title: Three possibilities for each coordinate
+gist: A face is described by the coordinates that are fixed at zero, fixed at one, or free.
+body: |-
+  *The answer*
+
+  $f_k=2^{d-k}\binom dk$ and $h_i=\binom di$.
+
+  *The argument*
+
+  *Step 1.* We have $f_k=2^{d-k}\binom dk$. By [[geo.polytopes.faces]] a face is given by equalities among $x_i\ge0$ and $x_i\le1$. So some coordinates are fixed at $0$ or $1$, and the others are free. The dimension is the number of the free ones.
+
+  *Step 2.* We have $h_i=\binom di$. Take the linear function $\sum c_ix_i$ with $c_i=2^i$. It has different values at the vertices, and an edge goes up if a coordinate changes from $0$ to $1$. So at a vertex as many edges arrive as it has coordinates $1$.
+
+  *Step 3.* Euler's formula and the symmetry hold. We have $\sum_k(-1)^k2^{d-k}\binom dk=(2-1)^d=1$ and $\binom di=\binom d{d-i}$. Also $\sum_i\binom ik\binom di=\binom dk2^{d-k}$, as the theorem says. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.geo.polytopes.cube-faces
+requires:
+- atom: geo.polytopes.faces
+  capability: apply
+  reason: Describe the faces by equalities.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $f_k=2^{d-k}\binom dk$.
+  title: The faces
+- id: s2
+  output: We have $h_i=\binom di$.
+  title: Arriving edges
+- id: s3
+  output: Euler's formula and the symmetry hold.
+  title: The checks
+  after:
+  - s1
+  - s2

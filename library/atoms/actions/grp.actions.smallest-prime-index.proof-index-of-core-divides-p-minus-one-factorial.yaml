@@ -2,14 +2,26 @@ id: grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-fac
 kind: proof
 cluster: actions
 status: draft
+lean:
+  path: lean/Arche/Lessons/Actions/SmallestPrimeIndex.lean
+  declaration: Arche.Lessons.Actions.SmallestPrimeIndex.primeCore
+  scope: "For a nontrivial finite group and index equal to the least prime divisor, s1 cancels the index from the factorial bound, s2 uses Lagrange twice, s3 excludes prime factors of the relative index, and s4 transfers normality from the core. The core is Mathlib's normalCore, which Arche.Lessons.Cosets.CoreFamily shows to be the intersection of the conjugates."
 body: |-
-  **Proof A that a subgroup of smallest prime index is normal: squeeze the index of the core.**
+  *The idea*
 
-  *Idea.* The number $[H : N]$ divides $(p-1)!$, whose prime factors are all smaller than $p$, and it divides $|G|$, whose prime factors are all at least $p$. A number with both properties is $1$.
+  The number $[H : N]$ divides $(p-1)!$, whose prime factors are all smaller than $p$, and it divides $|G|$, whose prime factors are all at least $p$. A number with both properties is $1$.
 
-  Let $N = \operatorname{core}_G(H)$ and $m = [H : N]$. By part 3 of [[grp.actions.n-factorial]] with $n = p$, the number $m$ divides $(p-1)!$. By Lagrange's theorem ([[grp.cosets.lagrange]]), $|H| = m\,|N|$ and $|H|$ divides $|G|$, so $m$ divides $|G|$.
+  *The argument*
 
-  Suppose $m > 1$, and let $q$ be a prime dividing $m$. Then $q$ divides $(p-1)! = 1 \cdot 2 \cdots (p-1)$. A prime that divides a product divides one of the factors, so $q$ divides some integer $j$ with $1 \le j \le p-1$, and therefore $q \le j < p$. But $q$ also divides $|G|$, and $p$ is the smallest prime dividing $|G|$, so $q \ge p$. The two inequalities contradict each other. So $m = 1$, that is, $H = N$. By part 1 of [[grp.actions.n-factorial]], $N$ is normal in $G$. $\blacksquare$
+  Let $N = \operatorname{core}_G(H)$ and $m = [H : N]$.
+
+  *Step 1.* The number $m$ divides $(p-1)!$. By [[grp.actions.coset-stabiliser-core-factorial-index]], the third conclusion of [[grp.actions.n-factorial]], with $n = p$, the number $m$ divides $(p-1)!$.
+
+  *Step 2.* The number $m$ divides $|G|$. By Lagrange's theorem ([[grp.cosets.lagrange]]), $|H| = m\,|N|$ and $|H|$ divides $|G|$, so $m$ divides $|G|$.
+
+  *Step 3.* $m = 1$, that is, $H = N$. Suppose $m > 1$, and let $q$ be a prime dividing $m$. Then $q$ divides $(p-1)! = 1 \cdot 2 \cdots (p-1)$. A prime that divides a product divides one of the factors, so $q$ divides some integer $j$ with $1 \le j \le p-1$, and therefore $q \le j < p$. But $q$ also divides $|G|$, and $p$ is the smallest prime dividing $|G|$, so $q \ge p$. The two inequalities contradict each other. So $m = 1$, that is, $H = N$.
+
+  *Step 4.* $H$ is normal in $G$. The core $N$ is a normal subgroup of $G$ ([[grp.cosets.core]]; it is in the first conclusion of [[grp.actions.n-factorial]]), and $H = N$. $\blacksquare$
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 228
@@ -22,7 +34,9 @@ cited_uses:
 proves: grp.actions.smallest-prime-index
 scope_review: reconciled
 references:
+- grp.actions.coset-stabiliser-core-factorial-index
 - grp.actions.n-factorial
+- grp.cosets.core
 - grp.cosets.lagrange
 - tech.show-normal-as-a-kernel
 - tech.squeeze-by-coprime-divisibility
@@ -44,3 +58,69 @@ requires:
 - atom: grp.cosets.core
   capability: apply
   reason: Conclude normality once H equals its core.
+title: Squeeze the index of the core
+gist: The index of the core in $H$ divides $(p-1)!$ and divides $|G|$, two numbers with no common prime
+  factor, so $H$ is its own core.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It finds the two divisibilities of the idea and then excludes every prime factor.
+steps:
+- id: s1
+  title: Divide the factorial
+  output: $[H:N]$ divides $(p-1)!$.
+- id: s2
+  title: Divide the order of the group
+  output: $[H:N]$ divides $|G|$.
+- id: s3
+  title: Exclude every prime
+  output: $[H:N]=1$, that is, $H=N$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Read normality from the core
+  output: $H$ is normal in $G$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: G is a finite group
+  used_in:
+  - s2
+  - s3
+  note: s2 is Lagrange's theorem for N in H and for H in G; s3 speaks of the primes dividing the order
+    of G. s1 needs only that the index of H is finite.
+- hypothesis: G has more than one element
+  used_in: []
+  note: No step uses it. It is in the statement so that a prime dividing the order of G exists, and it
+    follows from the index of H being p.
+- hypothesis: p is the smallest prime dividing the order of G
+  used_in:
+  - s3
+  note: 'Only the inequality is used: a prime dividing the order of G is at least p.'
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: s1 and s4 through the core of H; s2 through Lagrange's theorem.
+- hypothesis: The index of H in G is p
+  used_in:
+  - s1
+  note: It makes the factorial in s1 the factorial of p-1.
+techniques:
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: The number m divides two numbers with no common prime factor.
+  span:
+  - s1
+  - s3
+- atom: tech.use-the-smallest-prime-divisor
+  citation: A prime factor of m is below p and divides the order of G.
+  span:
+  - s3
+- atom: tech.show-normal-as-a-kernel
+  citation: H is shown to equal the core, which is the kernel of the action on the cosets.
+  span:
+  - s4

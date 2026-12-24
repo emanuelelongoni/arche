@@ -1,0 +1,18 @@
+id: grp.symmetric.murnaghan-nakayama
+kind: statement
+cluster: grp-symmetric
+status: draft
+title: The rule of Murnaghan and Nakayama
+gist: Values of characters are computed by removing pieces from the rim of the diagram, one for each cycle.
+body: |-
+  A *rim hook* of a partition $\lambda$ is a connected set of boxes at the lower right rim of the diagram that contains no $2$ by $2$ square and whose removal leaves the diagram of a partition. Its *height* is the number of its rows minus $1$. Let $\pi\in S_n$ have a cycle of the length $r$, and let $\pi'\in S_{n-r}$ have the other cycles of $\pi$. Then
+  $$\chi^\lambda(\pi)=\sum_H(-1)^{\operatorname{height}(H)}\chi^{\lambda\setminus H}(\pi'),$$
+  where the sum runs over all rim hooks $H$ with $r$ boxes, and $\chi^\varnothing=1$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.symmetric.frobenius
+  capability: read
+  reason: Know Frobenius's formula.

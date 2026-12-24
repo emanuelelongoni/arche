@@ -1,0 +1,60 @@
+id: lin.spectral.square-root.proof-by-interpolation
+kind: proof
+cluster: lin-spectral
+status: draft
+title: The root is a polynomial in the operator
+gist: One polynomial, chosen from the eigenvalues of T, produces every positive root there is.
+body: |-
+  *The idea*
+
+  $T$ has finitely many eigenvalues. So some polynomial takes the value $\sqrt\lambda$ at each of them. It does not depend on any root of $T$.
+
+  *The argument*
+
+  Let $p$ be a real polynomial with $p(\lambda)=\sqrt\lambda$ for every eigenvalue $\lambda$ of $T$. It exists by interpolation, since the eigenvalues are finitely many different real numbers, and they are at least $0$ by [[lin.spectral.positive]].
+
+  *Step 1.* The operator $p(T)$ is positive and $p(T)^2=T$. In an orthonormal basis with $Te_i=\lambda_ie_i$ we have $p(T)e_i=\sqrt{\lambda_i}\,e_i$.
+
+  *Step 2.* If $R$ is positive and $R^2=T$, then $R=p(T)$. Take an orthonormal basis with $Rf_i=\rho_if_i$ and $\rho_i\ge0$. Then $Tf_i=\rho_i^2f_i$, so $\rho_i^2$ is an eigenvalue of $T$, and $p(T)f_i=p(\rho_i^2)f_i=\rho_if_i=Rf_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.square-root
+requires:
+- atom: lin.spectral.positive
+  capability: apply
+  reason: Know that the eigenvalues are not negative.
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Evaluate a polynomial in a real operator on its eigenvectors.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Evaluate a polynomial in a complex operator on its eigenvectors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The operator $p(T)$ is positive and $p(T)^2=T$.
+  title: Choose the polynomial and get a root
+- id: s2
+  output: If $R$ is positive and $R^2=T$, then $R=p(T)$.
+  title: Every positive root is this one
+  after:
+  - s1
+hypotheses:
+- hypothesis: $T$ is positive.
+  used_in:
+  - s1
+- hypothesis: $R$ is positive.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Spectral/SquareRoot.lean
+  declaration: Arche.Lessons.Spectral.SquareRoot.byInterpolation
+  scope: The companion polynomialRoot constructs a real interpolant on the distinct eigenvalues, extends its coefficients
+    to the scalar field and proves positivity and the square identity. Evaluation on an arbitrary positive root’s
+    eigenbasis forces equality with that polynomial in the operator.

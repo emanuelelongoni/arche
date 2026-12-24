@@ -1,0 +1,27 @@
+id: x.ring.divisors.idempotent-matrices
+kind: problem
+cluster: zero-divisors
+status: draft
+title: Squaring a real two-by-two matrix
+gist: Classify all solutions to a matrix equation with four real coordinates.
+body: |-
+  Find every idempotent in $M_2(\mathbb R)$ and justify that your description is exhaustive.
+source:
+  path: library/evidence/ring-nilpotents.md
+  original: true
+references: []
+requires:
+- atom: ring.split.notation
+  capability: state
+  reason: Translate the term idempotent into a matrix equation.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Use the ring structure on real matrices of size two.
+exercises:
+- atom: ring.divisors.matrices
+  capability: apply
+- atom: ring.split.notation
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

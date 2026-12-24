@@ -1,0 +1,29 @@
+id: logic.sets.arithmetic
+kind: definition
+cluster: logic-sets
+status: draft
+title: Sums, products and powers of ordinals
+gist: Arithmetic of ordinals is defined by recursion in the second argument, with a limit at every limit ordinal.
+body: |-
+  For an ordinal $\alpha$ let $\alpha+1=\alpha\cup\{\alpha\}$. This is the next larger ordinal. An ordinal that is not $0$ and not of the form $\beta+1$ is called a *limit ordinal*. The smallest one is $\omega$. Let $\lambda$ always be a limit ordinal. One defines
+
+  - $\alpha+0=\alpha$, $\;\alpha+(\beta+1)=(\alpha+\beta)+1$, $\;\alpha+\lambda=\sup_{\beta<\lambda}(\alpha+\beta)$,
+  - $\alpha\cdot0=0$, $\;\alpha\cdot(\beta+1)=\alpha\cdot\beta+\alpha$, $\;\alpha\cdot\lambda=\sup_{\beta<\lambda}\alpha\cdot\beta$,
+  - $\alpha^0=1$, $\;\alpha^{\beta+1}=\alpha^\beta\cdot\alpha$, $\;\alpha^\lambda=\sup_{\beta<\lambda}\alpha^\beta$ for $\alpha>0$.
+
+  The sum $\alpha+\beta$ is the order type of $\alpha$ followed by a copy of $\beta$. The product $\alpha\cdot\beta$ is the order type of $\beta$ copies of $\alpha$, one after another.
+
+  *Rules*
+
+  By induction one shows the associative laws, $\alpha(\beta+\gamma)=\alpha\beta+\alpha\gamma$ and $\alpha^{\beta+\gamma}=\alpha^\beta\alpha^\gamma$. If $\beta<\gamma$, then $\alpha+\beta<\alpha+\gamma$, further $\alpha\beta<\alpha\gamma$ for $\alpha>0$ and $\alpha^\beta<\alpha^\gamma$ for $\alpha>1$. In the first argument the operations are increasing, but not strictly. If $\alpha\le\beta$, there is exactly one $\rho$ with $\alpha+\rho=\beta$, the order type of $\beta\setminus\alpha$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.ordinals
+  capability: read
+  reason: Know ordinals and least upper bounds.
+parts:
+- id: rules
+  title: Rules

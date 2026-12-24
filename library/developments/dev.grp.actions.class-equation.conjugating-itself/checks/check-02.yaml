@@ -1,0 +1,32 @@
+id: dev.grp.actions.class-equation.conjugating-itself.check-02
+development: dev.grp.actions.class-equation.conjugating-itself
+about:
+  atom: grp.actions.class-size-is-centraliser-index
+capability: apply
+form: table
+question: |-
+  In $S_3$ let $a = (1\,2)$, so that $C_{S_3}(a) = \lbrace e, (1\,2) \rbrace$. For each element $b$ below, count the elements $x \in S_3$ with $x a x^{-1} = b$.
+table:
+  columns: ["Number of $x$"]
+  rows:
+  - label: "$b = (1\\,2)$"
+    answers: [2]
+  - label: "$b = (2\\,3)$"
+    answers: [2]
+  - label: "$b = (1\\,3)$"
+    answers: [2]
+  - label: "$b = (1\\,2\\,3)$"
+    answers: [0]
+explanation: |-
+  The elements $x$ with $x a x^{-1} = y a y^{-1}$ are those of the coset $yC$, where $C = C_{S_3}(a)$ has two elements. So each conjugate of $a$ is reached by exactly two elements $x$.
+
+  By the renaming rule, $x (1\,2) x^{-1}$ is the transposition exchanging $x(1)$ and $x(2)$. It is $(1\,2)$ for $x = e$ and $x = (1\,2)$; it is $(2\,3)$ for $x = (1\,2\,3)$ and $x = (1\,3)$; it is $(1\,3)$ for $x = (2\,3)$ and $x = (1\,3\,2)$. That accounts for all six elements of $S_3$, so no $x$ is left to give $(1\,2\,3)$; and $(1\,2\,3)$ has order $3$, so it is not a conjugate of an element of order $2$.
+
+  The three counts add to $6$: the three cosets of $C$ partition $S_3$.
+lean:
+  path: lean/Arche/Developments/ActionsClassEquationConjugatingItself/Check02.lean
+  declaration: Arche.Developments.ActionsClassEquationConjugatingItself.Check02.certificate
+  scope: "Proves the centraliser coset criterion in any group and computes all four fibres and their counts in S₃. The first fibre is the centraliser by definition. Does not separately formalise the order argument."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

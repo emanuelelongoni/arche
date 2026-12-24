@@ -1,0 +1,21 @@
+id: comb.tableaux.hook.comparison
+kind: comparison
+cluster: comb-tableaux
+status: draft
+title: An identity or a walk
+gist: Both proofs check the same recursion, one with polynomials and one with probabilities.
+body: |-
+  The proof [[comb.tableaux.hook.proof-by-a-recursion]] replaces the hooks by the numbers $l_i$. The formula $n!\,\Delta(l)/\prod l_i!$ is useful in itself, and the recursion becomes an identity between polynomials. The hooks are only a way to write the result.
+
+  In [[comb.tableaux.hook.proof-by-a-random-walk]] the hooks themselves do the work. The proof also gives a method to choose a standard tableau at random, all with the same probability: walk to a corner, write $n$ there, remove the corner, and continue.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- comb.tableaux.hook.proof-by-a-recursion
+- comb.tableaux.hook.proof-by-a-random-walk
+requires:
+- atom: comb.tableaux.hook
+  capability: read
+  reason: Know the hook length formula.

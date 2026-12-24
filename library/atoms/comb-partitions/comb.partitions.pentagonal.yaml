@@ -1,0 +1,18 @@
+id: comb.partitions.pentagonal
+kind: statement
+cluster: comb-partitions
+status: draft
+title: Euler's pentagonal number theorem
+gist: In the product of all factors one minus a power of X almost all terms cancel.
+body: |-
+  $$\prod_{m\ge1}(1-X^m)=\sum_{n\in\mathbb Z}(-1)^nX^{n(3n+1)/2}=1-X-X^2+X^5+X^7-X^{12}-X^{15}+\cdots$$
+
+  So for $n\ge0$ there are as many partitions of $n$ into an even number of different parts as into an odd number of different parts, unless $n=\frac{k(3k\pm1)}2$ for some $k\ge0$. For these $n$ the difference of the two numbers is $(-1)^k$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.series
+  capability: read
+  reason: Know infinite products of series.

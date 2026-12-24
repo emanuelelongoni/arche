@@ -1,0 +1,32 @@
+id: dev.grp.homs.correspondence.subgroups-of-a-quotient.check-09
+development: dev.grp.homs.correspondence.subgroups-of-a-quotient
+about:
+  atom: grp.homs.false-correspondence-without-surjectivity.witness
+capability: apply
+form: table
+question: |-
+  Let $f : \mathbb{Z}/6 \to \mathbb{Z}/6$ be the homomorphism $x \mapsto 2x$ of the integers modulo $6$ under addition. It is not surjective: its image is $\lbrace 0, 2, 4 \rbrace$, and its kernel is $\lbrace 0, 3 \rbrace$. The group $\mathbb{Z}/6$ has four subgroups: $\lbrace 0 \rbrace$, $\lbrace 0, 3 \rbrace$, $\lbrace 0, 2, 4 \rbrace$ and $\mathbb{Z}/6$. Take the preimage of each of the four under $f$ and fill in the counts.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "Elements of $f^{-1}(\\lbrace 0, 3 \\rbrace)$"
+    answers: [2]
+  - label: "Elements of $f^{-1}(\\lbrace 0, 2, 4 \\rbrace)$"
+    answers: [6]
+  - label: "Different subgroups among the four preimages"
+    answers: [2]
+  - label: "Subgroups of $\\mathbb{Z}/6$ that contain the kernel $\\lbrace 0, 3 \\rbrace$"
+    answers: [2]
+  - label: "Subgroups of the image $\\lbrace 0, 2, 4 \\rbrace$"
+    answers: [2]
+explanation: |-
+  The values of $f$ are $0, 2, 4, 0, 2, 4$ at $0, 1, 2, 3, 4, 5$. So $f^{-1}(\lbrace 0 \rbrace) = \lbrace 0, 3 \rbrace$; $f^{-1}(\lbrace 0, 3 \rbrace) = \lbrace 0, 3 \rbrace$ again, since no value is $3$; $f^{-1}(\lbrace 0, 2, 4 \rbrace) = \mathbb{Z}/6$; and $f^{-1}(\mathbb{Z}/6) = \mathbb{Z}/6$. The four subgroups of the codomain have only two different preimages, so $B \mapsto f^{-1}(B)$ is not injective. This is the witness's formula $f^{-1}(B) = f^{-1}(B \cap \operatorname{im} f)$: the four intersections with the image are $\lbrace 0 \rbrace$, $\lbrace 0 \rbrace$, $\lbrace 0, 2, 4 \rbrace$, $\lbrace 0, 2, 4 \rbrace$.
+
+  Of the four subgroups of $\mathbb{Z}/6$, the ones that contain $3$ are $\lbrace 0, 3 \rbrace$ and $\mathbb{Z}/6$: two. The image has three elements, and by Lagrange's theorem a subgroup of it has order $1$ or $3$, so its subgroups are $\lbrace 0 \rbrace$ and itself: two. These two counts agree, as the repaired statement says they must: the subgroups of the domain that contain the kernel correspond to the subgroups of the image, here $\lbrace 0, 3 \rbrace$ to $\lbrace 0 \rbrace$ and $\mathbb{Z}/6$ to $\lbrace 0, 2, 4 \rbrace$.
+lean:
+  path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check09.lean
+  declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check09.certificate
+  scope: "Enumerates subgroups of Z/6 by the subtraction test on all subsets and computes all five counts for doubling. Subgroups of the image are counted as ambient subgroups contained in it."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

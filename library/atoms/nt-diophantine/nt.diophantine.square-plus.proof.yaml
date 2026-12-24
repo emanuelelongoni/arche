@@ -1,0 +1,37 @@
+id: nt.diophantine.square-plus.proof
+kind: proof
+cluster: nt-diophantine
+status: draft
+title: Compare the imaginary parts of a cube
+gist: The factor with the root is a cube, and its imaginary part is one, which leaves only a few possibilities.
+body: |-
+  *The idea*
+
+  Factor the left side in $\mathbb Z[i]$ or in $\mathbb Z[\sqrt{-2}]$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $y$ is odd, $y^2+1$ is even but not divisible by $4$, so it is no cube. So $y$ is even and $x$ is odd. A common divisor of $y+i$ and $y-i$ divides $2i$, and its norm divides the odd number $y^2+1$ and $4$. So it is a unit. By [[nt.diophantine.factor]] $y+i=\varepsilon v^3$, and since $i=(-i)^3$, every unit is a cube. So $y+i=(a+bi)^3$, and $1=b(3a^2-b^2)$. So $b=\pm1$. For $b=1$ we get $3a^2=2$, which is impossible. For $b=-1$ we get $a=0$, and $y=a^3-3ab^2=0$.
+
+  *Step 2.* Part (b) holds. If $y$ is even, $y^2+2$ is even but not divisible by $4$. So $y$ is odd. A common divisor of $y+\sqrt{-2}$ and $y-\sqrt{-2}$ divides $2\sqrt{-2}$, and its norm divides $8$ and the odd number $y^2+2$. So $y+\sqrt{-2}=(a+b\sqrt{-2})^3$, as the units $\pm1$ are cubes. So $1=b(3a^2-2b^2)$. For $b=-1$ we get $3a^2=1$, which is impossible. For $b=1$ we get $a=\pm1$, and $y=a^3-6ab^2=\mp5$, $x=a^2+2b^2=3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.diophantine.square-plus
+requires:
+- atom: nt.diophantine.factor
+  capability: apply
+  reason: Write one factor as a cube.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The first equation
+- id: s2
+  output: Part (b) holds.
+  title: The second equation

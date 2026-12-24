@@ -1,0 +1,22 @@
+id: top.simplicial.fair-division
+kind: statement
+cluster: top-simplicial
+status: draft
+title: A cake divided without envy
+gist: A cake can be cut such that each person can take a piece that they like best.
+body: |-
+  A cake $[0,1]$ is cut into $n+1$ intervals, from left to right, of the lengths $x_0,\ldots,x_n\ge0$ with the sum $1$. There are $n+1$ persons. For each division $x$ each person $j$ likes at least one piece best, and two conditions hold.
+
+  (1) Nobody likes an empty piece best.
+
+  (2) If person $j$ likes piece $i$ best for the divisions $x^{(1)},x^{(2)},\ldots$ and $x^{(k)}\to x$, then also for $x$.
+
+  There are a division $x$ and a bijection between the persons and the pieces such that each person likes their piece best.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.sperner
+  capability: read
+  reason: Know Sperner's lemma.

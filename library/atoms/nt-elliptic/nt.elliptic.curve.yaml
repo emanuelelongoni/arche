@@ -1,0 +1,24 @@
+id: nt.elliptic.curve
+kind: definition
+cluster: nt-elliptic
+status: draft
+title: Addition of points on a cubic curve
+gist: Three points of a cubic curve on one line have the sum zero, and this rule defines an addition.
+body: |-
+  Let $K$ be a field in which $2\ne0$, and let $f=x^3+ax+b$ with $a,b\in K$ have no multiple root in an extension field, that is, $4a^3+27b^2\ne0$. The *elliptic curve* $E:y^2=x^3+ax+b$ has the points
+  $$E(K)=\{(x,y)\in K^2:y^2=f(x)\}\cup\{O\},$$
+  where $O$ is one further symbol, the *point at infinity*. Addition is defined as follows. Let $P+O=O+P=P$ and $-(x,y)=(x,-y)$, $-O=O$, and let $P+(-P)=O$.
+
+  Let $P=(x_1,y_1)$ and $Q=(x_2,y_2)$ with $Q\ne-P$. If $x_1\ne x_2$, let $y=\lambda x+\mu$ be the line through $P$ and $Q$. If $x_1=x_2$, then $P=Q$ and $y_1\ne0$; let $y=\lambda x+\mu$ with $\lambda=\frac{f'(x_1)}{2y_1}$ be the tangent at $P$. In both cases
+  $$f(x)-(\lambda x+\mu)^2=(x-x_1)(x-x_2)(x-x_3)$$
+  for some $x_3\in K$. Let $R=(x_3,\lambda x_3+\mu)$ and $P+Q=-R$.
+
+  So $x_3=\lambda^2-x_1-x_2$. We say that $P$, $Q$, $R$ are the *three points of the line* $y=\lambda x+\mu$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.roots.discriminant
+  capability: read
+  reason: Know when a polynomial has a multiple root.

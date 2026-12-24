@@ -1,0 +1,41 @@
+id: nt.padic.harmonic.proof-by-powers-of-two
+kind: proof
+cluster: nt-padic
+status: draft
+title: The highest power of two stands alone
+gist: Among the numbers up to n only one is divisible by the highest power of two.
+body: |-
+  *The idea*
+
+  Measure the terms with $|\cdot|_2$. One term is larger than all others. Then it alone determines the size of the sum.
+
+  *The argument*
+
+  *Step 1.* We have $|1+\frac12+\cdots+\frac1n|_2=2^k$, where $2^k$ is the largest power of two that is at most $n$. The term $\frac1{2^k}$ has the size $2^k$. If $m\le n$ is another multiple of $2^k$, then $m\ge2\cdot2^k>n$, which is impossible. So every other term has at most the size $2^{k-1}$, and so has their sum. By [[nt.padic.ultrametric]] the whole sum has the size $2^k$. Since $n\ge2$, this is greater than $1$, but integers have at most the size $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.harmonic
+requires:
+- atom: nt.padic.ultrametric
+  capability: apply
+  reason: Conclude that the largest term decides the size of a sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|1+\frac12+\cdots+\frac1n|_2=2^k$, where $2^k$ is the largest power of two that is at most $n$.
+  title: One largest term
+hypotheses:
+- hypothesis: $n\ge2$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Padic/Harmonic.lean
+  declaration: Arche.Lessons.Padic.Harmonic.binary
+  scope: Isolates the largest power of two up to n, bounds all other reciprocal norms strictly below its norm and
+    uses ultrametric dominance to exclude integrality for n at least two.

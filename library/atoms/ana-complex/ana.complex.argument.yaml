@@ -1,0 +1,20 @@
+id: ana.complex.argument
+kind: statement
+cluster: ana-complex
+status: draft
+title: Counting zeros by an integral
+gist: Walking around a circle, one can tell how many zeros lie inside.
+body: |-
+  Let $U\subseteq\mathbb C$ be open, let a closed disc $K$ with the boundary circle $\gamma$ lie in $U$, and let $f$ be holomorphic on $U$ without zeros on $\gamma$. Then $f$ has only finitely many zeros in $K$. Let $N$ be their number, where a zero of order $m$ counts $m$ times. We have
+  $$N=\frac1{2\pi i}\int_\gamma\frac{f'(z)}{f(z)}\,dz.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.residue
+  capability: read
+  reason: Know the residue theorem.
+- atom: ana.complex.local-form
+  capability: read
+  reason: Know the order of a zero.

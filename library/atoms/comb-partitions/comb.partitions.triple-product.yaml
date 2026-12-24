@@ -1,0 +1,17 @@
+id: comb.partitions.triple-product
+kind: statement
+cluster: comb-partitions
+status: draft
+title: Jacobi's triple product
+gist: An infinite product in two variables is a sum over squares.
+body: |-
+  As power series in $q$ whose coefficients are polynomials in $z$ and $z^{-1}$,
+  $$\prod_{m\ge1}(1-q^{2m})(1+zq^{2m-1})(1+z^{-1}q^{2m-1})=\sum_{n\in\mathbb Z}z^nq^{n^2}.$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.series
+  capability: read
+  reason: Know infinite products of series.

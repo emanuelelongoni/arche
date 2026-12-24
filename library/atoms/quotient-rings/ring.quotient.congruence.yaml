@@ -1,0 +1,31 @@
+id: ring.quotient.congruence
+kind: definition
+cluster: quotient-rings
+status: draft
+title: Congruences and ideal cosets
+gist: A congruence respects every operation when inputs are replaced by equivalent ones.
+body: 'On a set with specified algebraic operations, a *congruence* is an equivalence relation for which
+  equivalent inputs in every slot give equivalent outputs. For a group this means respecting multiplication
+  and inversion, as in [[grp.order.congruence-on-group]]. For a ring, the operations to check are addition,
+  negation and multiplication.
+
+
+  Let $I$ be a two-sided ideal of a unital ring $R$, possibly noncommutative. Define
+
+  $$a\equiv b\pmod I\quad\Longleftrightarrow\quad a-b\in I.$$
+
+  The class of $a$ is the additive coset $a+I=\{a+i:i\in I\}$, denoted $[a]$. For example, $-1$ and $5$
+  name the same class modulo $3\mathbb Z$ because their difference is $-6$.'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 10
+  last: 10
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Interpret the differences that the relation treats as zero.
+- atom: grp.order.congruence-on-group
+  capability: read
+  reason: Compare the operations required for the additive group alone.

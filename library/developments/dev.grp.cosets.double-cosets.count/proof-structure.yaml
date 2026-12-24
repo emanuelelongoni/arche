@@ -1,0 +1,11 @@
+# Steps, hypothesis uses and identified technique spans are held by the corresponding proof atoms.
+# Development-specific checks and observations remain here.
+proofs:
+  grp.cosets.double-coset-fibres.proof-solve-for-the-overlap:
+    proves: grp.cosets.double-coset-fibres
+    checks:
+    - check: dev.grp.cosets.double-cosets.count.check-02
+      step: s3
+  grp.cosets.double-coset-counting.proof-sum-over-the-partition:
+    proves: grp.cosets.double-coset-counting
+    note: The step representatives uses the orbit correspondence to justify the choice of one coset per orbit.

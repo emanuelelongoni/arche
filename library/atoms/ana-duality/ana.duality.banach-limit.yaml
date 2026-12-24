@@ -1,0 +1,19 @@
+id: ana.duality.banach-limit
+kind: statement
+cluster: ana-duality
+status: draft
+title: Limits for all bounded sequences
+gist: One can assign a limit to every bounded sequence such that shifting the sequence does not change it.
+body: |-
+  Let $G$ be a nonempty set with an associative and commutative multiplication, and let $B(G)$ be the space of the bounded functions $f:G\to\mathbb R$. There is a linear $L:B(G)\to\mathbb R$ with $L(1)=1$, $L(f)\ge0$ for $f\ge0$ and $L(f_g)=L(f)$ for all $g\in G$, where $f_g(x)=f(gx)$.
+
+  (Banach) For $G=\{1,2,3,\ldots\}$ with addition, $L$ assigns to each bounded sequence $x$ a number with
+  $$\liminf x_n\le L(x)\le\limsup x_n,\qquad L(x_1,x_2,\ldots)=L(x_2,x_3,\ldots).$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.duality.markov-kakutani
+  capability: read
+  reason: Know the theorem on commuting maps.

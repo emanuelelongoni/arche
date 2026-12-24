@@ -1,0 +1,19 @@
+id: ring.gauss.conjugate
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: Gaussian primes associated to their conjugates
+gist: Only the axis primes and the four primes $\pm1\pm i$ are associated to their conjugates.
+body: For a Gaussian prime $z$ of [[ring.gauss.language]], $z$ and $\bar z$ are associates in [[ring.factors.associates]]
+  exactly when $z$ is associated to a positive prime $p\equiv3\pmod4$ or $z=\pm1\pm i$ with independent signs.
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Use complex conjugation on the Gaussian lattice.
+- atom: ring.factors.associates
+  capability: read
+  reason: Allow multiplication by a unit when comparing conjugates.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

@@ -2,7 +2,8 @@ id: ring.content.gauss
 kind: statement
 cluster: ring-content
 status: draft
-body: The product of two primitive integer polynomials is primitive.
+body: The product of two primitive integer polynomials [[ring.content.gcd]] is primitive. In particular no
+  nonunit integer divides every coefficient of their product.
 source:
   path: library/sources/R.p155-158.gauss.json
   part: gauss
@@ -12,3 +13,5 @@ requires:
 - atom: ring.content.gcd
   capability: read
   reason: Apply the common divisor test to the two factors and to their product.
+title: Gauss’s lemma over the integers
+gist: Two integer polynomials of positive content $1$ have product of positive content $1$.

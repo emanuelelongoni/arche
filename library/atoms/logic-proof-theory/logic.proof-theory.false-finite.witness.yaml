@@ -1,0 +1,30 @@
+id: logic.proof-theory.false-finite.witness
+kind: witness
+cluster: logic-proof-theory
+status: draft
+title: Every second element of a line
+gist: In a finite line the places with odd numbers are determined by two simple conditions, but a formula for them
+  would decide whether a line has an even number of elements.
+body: |-
+  Let $T$ say that $<$ is a total order, that the first element is in $P$, and that of two neighbours exactly one is in $P$. (Neighbours are elements $x<y$ without an element between them.) In a finite model $P$ must consist of the first, third, fifth, ... element. So $P$ is determined by the order.
+
+  Suppose that $\psi(x)$ is a formula with only $<$ that defines $P$ in all finite models. Then the sentence "the last element does not satisfy $\psi$" is true in a finite totally ordered set exactly if it has an even number of elements. By [[logic.models.games]] (c) there is no such sentence.
+
+  *What is true*
+
+  [[logic.proof-theory.beth]] assumes that $P$ is determined in all models, also in infinite ones. Here this fails: in the order of the integers placed after the natural numbers the two conditions leave two possibilities for $P$ on the integers. The proof used compactness, which does not hold for finite structures.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: logic.proof-theory.false-finite
+requires:
+- atom: logic.proof-theory.false-finite
+  capability: read
+  reason: Look for a property that depends on counting.
+- atom: logic.models.games
+  capability: apply
+  reason: Know that no sentence recognises lines of even length.
+parts:
+- id: what-is-true
+  title: What is true

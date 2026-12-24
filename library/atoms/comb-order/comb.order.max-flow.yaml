@@ -1,0 +1,16 @@
+id: comb.order.max-flow
+kind: statement
+cluster: comb-order
+status: draft
+title: The largest flow and the smallest cut
+gist: The amount that can be sent through a network is limited only by its narrowest cut.
+body: |-
+  Let $V$ be a finite set with two different elements $s$ and $t$, and let $c(x,y)\ge0$ be an integer, the *capacity*, for all $x,y\in V$. A *flow* is a function $f$ with $0\le f(x,y)\le c(x,y)$ for all $x,y$ and
+  $$\sum_yf(x,y)=\sum_yf(y,x)\qquad\text{for all }x\ne s,t.$$
+  Its *value* is $\sum_y\bigl(f(s,y)-f(y,s)\bigr)$. A *cut* is a set $S\subseteq V$ with $s\in S$ and $t\notin S$. Its capacity is the sum of all $c(x,y)$ with $x\in S$ and $y\notin S$.
+
+  The largest value of a flow equals the smallest capacity of a cut. There is a flow of this value whose numbers $f(x,y)$ are integers.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []

@@ -1,0 +1,39 @@
+id: comb.graphs.turan.proof-by-moving-weights
+kind: proof
+cluster: comb-extremal
+status: draft
+title: Move whole vertices
+gist: Whole numbers of vertices are moved between vertices that are not neighbours, and the result is a division
+  into groups.
+body: |-
+  *The idea*
+
+  Real weights would give the bound $\frac12(1-\frac1r)n^2$, which is not always an integer. Weights that stay integers give the exact number.
+
+  *The argument*
+
+  Let $G$ have $n$ vertices and no $r+1$ vertices any two of which are neighbours. For integers $p_x\ge0$ with $\sum p_x=n$ let $f(p)=\sum p_xp_y$ over all edges $xy$. For $p_x=1$ this is the number of edges.
+
+  *Step 1.* There are integers $p_x\ge0$ with the sum $n$ such that $f(p)$ is at least the number of edges and the vertices with $p_x>0$ are neighbours of each other. If $x$ and $y$ are not neighbours and $p_x,p_y>0$, the terms of $f$ that contain $p_x$ or $p_y$ are $p_xs_x+p_ys_y$ with numbers $s_x,s_y$ that do not contain them. Move the whole weight to the one with the larger number. The weights stay integers, $f$ does not decrease, and fewer weights are positive.
+
+  *Step 2.* $f(p)\le t_r(n)$ for these $p$. There are at most $r$ positive weights $p_1,\ldots,p_k$, and $f(p)=\sum_{i<j}p_ip_j$ is the number of edges between groups of these sizes. Add empty groups until there are $r$. If two sizes satisfy $p_i\ge p_j+2$, move one vertex from the $i$-th to the $j$-th group. The other terms do not change, as $p_i+p_j$ stays the same, and $p_ip_j$ grows by $p_i-p_j-1>0$. So the greatest value belongs to sizes that differ by at most $1$, and this is $t_r(n)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.graphs.turan
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are integers $p_x\ge0$ with the sum $n$ such that $f(p)$ is at least the number of edges and the
+    vertices with $p_x>0$ are neighbours of each other.
+  title: Whole weights
+- id: s2
+  output: $f(p)\le t_r(n)$ for these $p$.
+  title: Few groups
+  after:
+  - s1

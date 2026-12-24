@@ -1,0 +1,22 @@
+id: ring.fractions.reduced
+kind: statement
+cluster: fractions
+status: draft
+title: All names of a reduced integer fraction
+gist: Every representative of a coprime integer pair is obtained by multiplying both entries by the same nonzero
+  integer.
+body: |-
+  Let $a,b$ be coprime integers (no common positive divisor greater than $1$, as in [[ring.divisibility.coprime]]) with $b\ne0$. For any integers $c,d$ with $d\ne0$,
+  $$\frac ab=\frac cd\quad\Longleftrightarrow\quad (c,d)=(ra,rb)\text{ for some }r\in\mathbb Z\setminus\{0\}.$$
+  Thus the entire class of $(2,3)$ consists of the pairs $(2r,3r)$ for nonzero integers $r$.
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.coprime
+  capability: read
+  reason: Specify the coprimality required of the starting pair of integers.
+- atom: ring.forced.pairs
+  capability: read
+  reason: Interpret representatives as integer pairs in a prescribed class.

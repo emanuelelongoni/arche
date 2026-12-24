@@ -1,0 +1,24 @@
+id: ring.split.false-no-idempotents-local
+kind: refuted-claim
+cluster: ring-splitting
+status: draft
+title: No further idempotents, hence local
+gist: The claim drops finiteness from the criterion that recognises a local ring by its idempotents.
+body: |-
+  It is claimed that every commutative ring with $1\ne0$ whose only idempotents [[ring.split.notation]] are $0$ and $1$ is a local ring [[ring.local]].
+
+  For finite rings this is true, by [[ring.split.finite-local]]. The claim here is made without that hypothesis.
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.split.notation
+  capability: read
+  reason: The hypothesis limits the elements equal to their own squares.
+- atom: ring.local
+  capability: read
+  reason: The conclusion asks for exactly one maximal ideal.
+- atom: ring.split.finite-local
+  capability: read
+  reason: Compare the claim with the version in which the ring is finite.

@@ -1,0 +1,46 @@
+id: x.prob.processes.collector.solution
+kind: solution
+cluster: prob-processes
+status: draft
+title: Make the pictures independent
+gist: If the packets arrive in a Poisson process, the first times of the different pictures are independent.
+body: |-
+  *The answer*
+
+  Let the packets arrive in a Poisson process with the rate $1$. For $p_i=\frac1n$ the mean is $n\bigl(1+\frac12+\cdots+\frac1n\bigr)$.
+
+  *The argument*
+
+  *Step 1.* Let $\tau$ be the time at which the collection is complete. Then $E(\tau)$ is the integral. By [[prob.processes.thinning]], applied $n-1$ times, the packets with the picture $i$ form a Poisson process with the rate $p_i$, and these processes are independent. So the first times $\tau_i$ are independent and exponential with the rates $p_i$, and $\tau=\max\tau_i$. So $P(\tau>t)=1-\prod(1-e^{-p_it})$, and $E(\tau)=\int_0^\infty P(\tau>t)dt$.
+
+  *Step 2.* We have $E(\tau)=E(K)$. The number $K$ depends only on the pictures in the packets, and these are independent of the arrival times. The time $\tau$ is the sum of the first $K$ waiting times, each of which has the mean $1$. So $E(\tau)=\sum_kP(K=k)\,k=E(K)$.
+
+  *Step 3.* For $p_i=\frac1n$ the mean is $n\sum_{k=1}^n\frac1k$. Substitute $u=1-e^{-t/n}$, so $dt=\frac{n\,du}{1-u}$. The integral is $n\int_0^1\frac{1-u^n}{1-u}du=n\int_0^1(1+u+\cdots+u^{n-1})du$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.prob.processes.collector
+requires:
+- atom: prob.processes.thinning
+  capability: apply
+  reason: Split the process by the kind of picture.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\tau$ be the time at which the collection is complete.
+  title: The time
+- id: s2
+  output: We have $E(\tau)=E(K)$.
+  title: The number of packets
+  after:
+  - s1
+- id: s3
+  output: For $p_i=\frac1n$ the mean is $n\sum_{k=1}^n\frac1k$.
+  title: Equal probabilities
+  after:
+  - s2

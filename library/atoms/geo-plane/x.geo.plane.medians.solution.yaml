@@ -1,0 +1,43 @@
+id: x.geo.plane.medians.solution
+kind: solution
+cluster: geo-plane
+status: draft
+title: Compute three ratios
+gist: For medians all ratios are one, and for angle bisectors they are quotients of sides that cancel.
+body: |-
+  *The answer*
+
+  In both cases the product of the three ratios is $1$, and the lines are not parallel.
+
+  *The argument*
+
+  *Step 1.* The medians have a common point. The midpoints have $x=y=z=\frac12$, and each ratio is $1$. By [[geo.plane.ceva]] the medians have a common point or are parallel. In the coordinates of the triangle the medians have the equations $\beta=\gamma$, $\gamma=\alpha$ and $\alpha=\beta$. The solution $\alpha=\beta=\gamma=\frac13$ is a common point.
+
+  *Step 2.* The angle bisectors have a common point. Let the bisector at $A$ meet $BC$ in $D$. The triangles $ABD$ and $ADC$ have areas in the ratio $|BD|:|DC|$, because they have the same height over $BC$. With the angle $\theta$ at $A$ in both of them the areas are $\frac12|AB|\,|AD|\sin\theta$ and $\frac12|AC|\,|AD|\sin\theta$. So $\frac{|BD|}{|DC|}=\frac{|AB|}{|AC|}$. The product of the three ratios is $\frac{|AB|}{|AC|}\cdot\frac{|BC|}{|BA|}\cdot\frac{|CA|}{|CB|}=1$. All ratios are positive, so the coordinates $\alpha,\beta,\gamma$ of the solution can be chosen positive, and their sum is not $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.geo.plane.medians
+requires:
+- atom: geo.plane.ceva
+  capability: apply
+  reason: Test the product of the ratios.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The medians have a common point.
+  title: Medians
+- id: s2
+  output: The angle bisectors have a common point.
+  title: Angle bisectors
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/Medians.lean
+  declaration: Arche.Lessons.PlaneGeometry.Medians.medians
+  scope: For a real triangle, constructive Ceva gives the centroid and unique finite concurrence of the internal
+    bisectors. Equal angles are encoded by normalized signed area and dot product, and the common-height calculation
+    gives the side ratios.

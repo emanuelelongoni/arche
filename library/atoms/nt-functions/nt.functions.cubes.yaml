@@ -1,0 +1,19 @@
+id: nt.functions.cubes
+kind: statement
+cluster: nt-functions
+status: draft
+title: A square that is a sum of cubes
+gist: The identity for the first cubes holds for the divisor counts of every number.
+body: |-
+  For every integer $n\ge1$,
+  $$\Bigl(\sum_{d\mid n}\tau(d)\Bigr)^2=\sum_{d\mid n}\tau(d)^3.$$
+  For $n=2^{k}$ the numbers $\tau(d)$ are $1,2,\ldots,k+1$, and the formula is the known identity
+  $$(1+2+\cdots+(k+1))^2=1^3+2^3+\cdots+(k+1)^3.$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.divisor-functions
+  capability: read
+  reason: Know that $\tau(d)$ is the number of divisors of $d$.

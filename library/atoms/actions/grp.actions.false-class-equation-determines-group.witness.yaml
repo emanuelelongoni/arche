@@ -3,12 +3,38 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
-  $C_4$ and $V_4$ are abelian, so each has the equation $4 = 1 + 1 + 1 + 1$; but $C_4$ has an element of order $4$ and $V_4$ has none. For non-abelian groups: $D_4$ has the equation $8 = 1 + 1 + 2 + 2 + 2$ (the pair above), and so has $Q_8$, with centre $\lbrace 1, -1 \rbrace$ and classes $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$ (Exercise 1). But $D_4$ has five elements of order $2$ ($r^2$ and the four reflections) and $Q_8$ has one ($-1$), so they are not isomorphic.
+  *The example*
 
-  *Where the argument fails.* The class equation records how many elements commute with each element, not how the elements multiply. Two groups can agree on every centraliser order and still differ in the orders of their elements.
+  $C_4$ and $V_4$ are abelian, so each has the equation $4 = 1 + 1 + 1 + 1$; but $C_4$ has an element of order $4$ and $V_4$ has none. For non-abelian groups: $D_4$ has the equation $8 = 1 + 1 + 2 + 2 + 2$ ([[grp.actions.pair-s3-and-d4-under-conjugation]]), and so has $Q_8$, with centre $\lbrace 1, -1 \rbrace$ and classes $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$ (the classes of $Q_8$ are found in [[grp.zoo.q8-classes-and-centre]]). But $D_4$ has five elements of order $2$ ($r^2$ and the four reflections) and $Q_8$ has one ($-1$), so they are not isomorphic.
+
+  *Where the argument fails*
+
+  The class equation records how many elements commute with each element, not how the elements multiply. Two groups can agree on every centraliser order and still differ in the orders of their elements.
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 391
   last: 399
 refutes: grp.actions.false-class-equation-determines-group
-references: []
+references:
+- grp.actions.pair-s3-and-d4-under-conjugation
+- grp.zoo.q8-classes-and-centre
+title: Two pairs of groups with one class equation each
+gist: The cyclic group of order $4$ and the four-group share an equation, and so do the dihedral and quaternion groups of order $8$.
+parts:
+- id: example
+  title: The example
+- id: failure
+  title: Where the argument fails
+requires:
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: The class equation of each of the four groups is written down and compared.
+- atom: grp.actions.pair-s3-and-d4-under-conjugation
+  capability: read
+  reason: Its second table lists the five classes of the dihedral group of order $8$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: Supplies the centre and the three classes of two elements of the quaternion group.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The groups in each pair are told apart by counting elements of order $2$ or $4$.

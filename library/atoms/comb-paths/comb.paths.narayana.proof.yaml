@@ -1,0 +1,43 @@
+id: comb.paths.narayana.proof
+kind: proof
+cluster: comb-paths
+status: draft
+title: Rotate the mountains
+gist: A path is a list of climbs and descents, and among the rotations of such a list exactly one stays positive.
+body: |-
+  *The idea*
+
+  Add one step up at the beginning. Then the path stays strictly above the starting height, and it ends at height $1$.
+
+  *The argument*
+
+  *Step 1.* The number in question is the number of lists $(a_1,b_1,\ldots,a_k,b_k)$ of integers $\ge1$ with $\sum a_i=n+1$, $\sum b_i=n$, for which all partial sums of $x_i=a_i-b_i$ are positive. The path goes up $a_1$ steps, down $b_1$ steps, and so on. Its lowest points are at the ends of the descents. If the partial sums are positive, then $a_1\ge2$, and removing the first step gives a Dyck path with $k$ peaks. Conversely add a step.
+
+  *Step 2.* The formula holds. There are $\binom n{k-1}$ lists $(a_i)$ and $\binom{n-1}{k-1}$ lists $(b_i)$. The sum of the $x_i$ is $1$. By (b) of [[comb.paths.cycle]] exactly one of the $k$ rotations of the list of pairs has positive partial sums. So the number is $\frac1k\binom n{k-1}\binom{n-1}{k-1}$, and $\binom nk=\frac nk\binom{n-1}{k-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.paths.narayana
+requires:
+- atom: comb.paths.cycle
+  capability: apply
+  reason: Choose one of the rotations.
+- atom: comb.count.stars-and-bars
+  capability: apply
+  reason: Count the lists of climbs and of descents.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number in question is the number of lists $(a_1,b_1,\ldots,a_k,b_k)$ of integers $\ge1$ with $\sum
+    a_i=n+1$, $\sum b_i=n$, for which all partial sums of $x_i=a_i-b_i$ are positive.
+  title: One more step
+- id: s2
+  output: The formula holds.
+  title: Rotations
+  after:
+  - s1

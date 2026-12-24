@@ -1,0 +1,46 @@
+id: geo.polytopes.two-descriptions.proof
+kind: proof
+cluster: geo-polytopes
+status: draft
+title: Eliminate the coefficients
+gist: The hull is a shadow of a set given by inequalities, and shadows can be computed by eliminating one variable
+  at a time.
+body: |-
+  *The idea*
+
+  A point of the hull is $\sum t_ip_i$ with $t_i\ge0$ and $\sum t_i=1$. The conditions on $x$ and all $t_i$ together are linear equations and inequalities. One has to get rid of the $t_i$.
+
+  *The argument*
+
+  *Step 1.* If $Q\subseteq\mathbb R^{m+1}$ is given by finitely many linear inequalities, so is its projection to the first $m$ coordinates. Let $t$ be the last coordinate. Divide each inequality in which $t$ occurs by the absolute value of its coefficient. They take the forms $\ell_i(x)\le t$ and $t\le u_j(x)$. The others do not contain $t$. For a given $x$ some $t$ satisfies all of them exactly if $\ell_i(x)\le u_j(x)$ for all $i$ and $j$ and the others hold. These are finitely many linear inequalities in $x$.
+
+  *Step 2.* (a) implies (b). A linear equation is a pair of inequalities. So the set of all $(x,t_1,\ldots,t_k)$ with $x=\sum t_ip_i$, $t_i\ge0$, $\sum t_i=1$ is given by linear inequalities. Project $k$ times. The hull of finitely many points is bounded.
+
+  *Step 3.* (b) implies (a). The set $P$ is compact and convex. By [[geo.convex.extreme]] it is the convex hull of its extreme points. Let $e$ be one, and let $I$ be the set of the indices $i$ with $\langle a_i,e\rangle=b_i$. If some $v\ne0$ were perpendicular to all $a_i$ with $i\in I$, then $e\pm\varepsilon v\in P$ for small $\varepsilon>0$, and $e$ would not be extreme. So $e$ is the only solution of the equations $\langle a_i,x\rangle=b_i$, $i\in I$. So there are at most as many extreme points as sets $I$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.polytopes.two-descriptions
+requires:
+- atom: geo.convex.extreme
+  capability: apply
+  reason: Recover a compact convex set from its extreme points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Q\subseteq\mathbb R^{m+1}$ is given by finitely many linear inequalities, so is its projection to
+    the first $m$ coordinates.
+  title: Shadows
+- id: s2
+  output: (a) implies (b).
+  title: From points to half spaces
+  after:
+  - s1
+- id: s3
+  output: (b) implies (a).
+  title: From half spaces to points

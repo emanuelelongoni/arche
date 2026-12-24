@@ -1,0 +1,23 @@
+id: logic.diagonal.universal
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: One program that runs all programs
+gist: Programs can be numbered so that a single program can carry out each of them, and inputs can be built into
+  programs.
+body: |-
+  There is a list $\varphi_0,\varphi_1,\varphi_2,\ldots$ of all computable partial functions $\mathbb N\rightharpoonup\mathbb N$ with these properties.
+
+  (a) The partial function $(e,x)\mapsto\varphi_e(x)$ is computable. More precisely, there is a primitive recursive function $T$ such that $T(e,x,t)=y+1$ for all large $t$ if $\varphi_e(x)=y$, and $T(e,x,t)=0$ for all $t$ if $\varphi_e(x)$ is not defined. If $T(e,x,t)=y+1$, then $\varphi_e(x)=y$.
+
+  (b) For every computable partial function $g:\mathbb N^2\rightharpoonup\mathbb N$ there is a total computable function $s$ with $\varphi_{s(x)}(y)=g(x,y)$ for all $x,y$, where both sides are defined for the same pairs.
+
+  We say that $\varphi_e(x)$ *stops within $t$ steps* if $T(e,x,t)>0$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Know computable partial functions.

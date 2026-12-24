@@ -1,0 +1,17 @@
+id: ring.lie.clebsch-gordan
+kind: statement
+cluster: ring-lie
+status: draft
+title: Products of ladders
+gist: The tensor product of two ladders is a sum of ladders whose lengths decrease by two.
+body: |-
+  For representations $V$, $W$ of a Lie algebra $L$ the tensor product $V\otimes W$ is a representation with $x(v\otimes w)=xv\otimes w+v\otimes xw$. For $m\ge n\ge0$ the representations of $\mathfrak{sl}_2(\mathbb C)$ satisfy
+  $$V_m\otimes V_n\cong V_{m+n}\oplus V_{m+n-2}\oplus\cdots\oplus V_{m-n}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.lie.sl2-reducible
+  capability: read
+  reason: Know how to count the summands.

@@ -2,9 +2,12 @@ id: ring.forced.extension
 kind: statement
 cluster: forced-maps
 status: draft
-body: For a ring map f from a domain D to a field F and the inclusion j into the field of fractions
-  K, there is a unique ring map H from K to F with H ∘ j = f exactly when f sends every nonzero b to
-  a nonzero value.
+title: When a map extends to fractions
+gist: A unital map into a field extends uniquely to fractions exactly when every nonzero denominator survives.
+body: |-
+  For a unital ring map $f$ from an integral domain $D$ to a field $F$ and the inclusion $j$ into the field of fractions $K$ of $D$, there is a unique unital ring map $H$ from $K$ to $F$ with $H\circ j=f$ exactly when $f$ sends every nonzero $b$ to a nonzero value.
+
+  For example, reduction modulo $3$ on the integers kills $3$. An extension would have to send $3\cdot(1/3)=1$ to $0$, although it preserves $1$.
 source:
   path: library/sources/R.p109-112.maps.json
   part: extension

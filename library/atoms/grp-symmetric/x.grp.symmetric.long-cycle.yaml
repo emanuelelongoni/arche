@@ -1,0 +1,22 @@
+id: x.grp.symmetric.long-cycle
+kind: problem
+cluster: grp-symmetric
+status: draft
+title: Characters at a long cycle
+gist: Compute all irreducible characters of the symmetric group at a cycle that moves everything.
+body: Let $\pi\in S_n$ be a cycle of the length $n$. Find $\chi^\lambda(\pi)$ for all partitions $\lambda$ of $n$.
+  Check that the sum of the squares is the number of elements that commute with $\pi$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.symmetric.murnaghan-nakayama
+  capability: read
+  reason: Know the rule with rim hooks.
+exercises:
+- atom: grp.symmetric.murnaghan-nakayama
+  capability: apply
+cue: named
+difficulty:
+- idea

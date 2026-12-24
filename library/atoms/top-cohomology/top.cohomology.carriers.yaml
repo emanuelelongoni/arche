@@ -1,0 +1,20 @@
+id: top.cohomology.carriers
+kind: statement
+cluster: top-cohomology
+status: draft
+title: Maps that stay in small acyclic pieces
+gist: Two chain maps that send each simplex into the same acyclic piece induce the same maps on homology and cohomology.
+body: |-
+  Let $K$ be a finite simplicial complex and $D$ a complex of $R$-modules $\cdots\to D_1\to D_0$ with an *augmentation* $\varepsilon:D_0\to R$, a linear map with $\varepsilon\partial=0$. For each $\sigma\in K$ let $D_\sigma\subseteq D$ be a subcomplex such that $D_\sigma\subseteq D_\tau$ for $\sigma\subseteq\tau$, and such that $\cdots\to(D_\sigma)_1\to(D_\sigma)_0\xrightarrow{\varepsilon}R\to0$ is exact.
+
+  Let $\varphi,\psi:C_*(K)\to D$ be linear maps with $\partial\varphi=\varphi\partial$ and $\partial\psi=\psi\partial$ that send each oriented simplex on $\sigma$ into $D_\sigma$, with $\varepsilon\varphi[v]=\varepsilon\psi[v]=1$ for each vertex. Then there are linear maps $h:C_n(K)\to D_{n+1}$ with $\partial h+h\partial=\varphi-\psi$ that send each simplex on $\sigma$ into $D_\sigma$.
+
+  So $\varphi$ and $\psi$ induce the same maps on homology, and also on the cohomology of the linear functions.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.boundary
+  capability: read
+  reason: Know chains and boundary maps.

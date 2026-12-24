@@ -1,0 +1,23 @@
+id: nt.functions.perfect
+kind: statement
+cluster: nt-functions
+status: draft
+title: Even perfect numbers
+gist: Euclid's recipe for perfect numbers yields all the even ones.
+body: |-
+  An integer $n\ge1$ is *perfect* if it is the sum of its positive divisors smaller than $n$. In other words, $\sigma(n)=2n$.
+
+  (a) An even integer $n\ge2$ is perfect if and only if there is an integer $k\ge2$ such that $2^k-1$ is prime and
+  $$n=2^{k-1}(2^k-1).$$
+
+  (b) If $2^k-1$ is prime for an integer $k\ge2$, then $k$ is prime.
+
+  For $k=2,3,5,7$ the perfect numbers are $6,\ 28,\ 496,\ 8128$. For $k=11$ the number $2^{11}-1=2047=23\cdot89$ is not prime. No odd perfect number is known.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.divisor-functions
+  capability: read
+  reason: Know the sum of divisors $\sigma(n)$.

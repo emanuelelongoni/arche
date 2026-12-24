@@ -1,0 +1,20 @@
+id: nt.padic-analysis.not-complete
+kind: statement
+cluster: nt-padic-analysis
+status: draft
+title: The algebraic closure is not complete
+gist: Adding all algebraic numbers to the p-adic numbers creates new gaps.
+body: Let $\Omega$ be an algebraic closure of $\mathbb Q_p$, with the absolute value that extends $|\cdot|_p$. Then
+  $\Omega$ is not complete.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.padic-analysis.extension
+  capability: read
+  reason: Know the absolute value of algebraic elements.
+relations:
+- relation: contrasts-with
+  target: nt.padic.numbers
+  reason: Over the real numbers one square root is enough, and the result is complete.

@@ -1,0 +1,17 @@
+id: nt.approx.pell
+kind: statement
+cluster: nt-approximation
+status: draft
+title: Pell's equation has a solution
+gist: Whatever the number d is, unless it is a square, some square exceeds d times another square by exactly one.
+body: |-
+  Let $d\ge1$ be an integer that is not a square. There are integers $x\ge1$ and $y\ge1$ with
+  $$x^2-dy^2=1.$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.root-n
+  capability: read
+  reason: Know when a square root is irrational.

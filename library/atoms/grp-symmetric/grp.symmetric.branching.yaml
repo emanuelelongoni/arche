@@ -1,0 +1,19 @@
+id: grp.symmetric.branching
+kind: statement
+cluster: grp-symmetric
+status: draft
+title: The branching rule
+gist: If one forgets the last letter, a Specht module falls apart into the modules of all diagrams with one box
+  less.
+body: |-
+  Let $K$ be a field of characteristic $0$, $n\ge2$ and $\lambda$ a partition of $n$. As a representation of $S_{n-1}$, the permutations that fix $n$,
+  $$S^\lambda\cong\bigoplus_{\mu\lessdot\lambda}S^\mu.$$
+  So $S^\lambda$ is a direct sum of lines $L_T$, one for each standard tableau $T$ of the shape $\lambda$. Here $L_T$ lies for each $k$ in the part that belongs to the shape of the boxes with the numbers $1,\ldots,k$ if one goes down to $S_k$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.symmetric.classification
+  capability: read
+  reason: Know the Specht modules and their dimensions.

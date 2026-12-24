@@ -1,0 +1,22 @@
+id: nt.units.cyclotomic-integers
+kind: statement
+cluster: nt-units
+status: draft
+title: The integers of the cyclotomic field
+gist: Every algebraic integer in the field of the p-th roots of unity is an integer combination of these roots.
+body: |-
+  Let $p$ be an odd prime, $\zeta=e^{2\pi i/p}$, $K=\mathbb Q(\zeta)$ and $\pi=1-\zeta$. The degree of $K$ is $p-1$.
+
+  (a) The numbers $\frac{1-\zeta^a}{1-\zeta}$ with $1\le a\le p-1$ are units of $\mathbb Z[\zeta]$, and $p=u\pi^{p-1}$ with a unit $u$ of $\mathbb Z[\zeta]$.
+
+  (b) The ring of integers of $K$ is $\mathcal O=\mathbb Z[\zeta]$.
+
+  (c) $(\pi)$ is a prime ideal of $\mathcal O$, $\mathcal O/(\pi)$ has $p$ elements, and every $\alpha\in\mathcal O$ is congruent to an integer modulo $\pi$. For each $\alpha\in\mathcal O$ there is an integer $a$ with $\alpha^p\equiv a\pmod{p\mathcal O}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.units.integers
+  capability: read
+  reason: Know the ring of integers and the norm of a number field.

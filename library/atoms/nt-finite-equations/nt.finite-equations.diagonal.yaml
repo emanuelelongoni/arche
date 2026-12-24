@@ -1,0 +1,23 @@
+id: nt.finite-equations.diagonal
+kind: statement
+cluster: nt-finite-equations
+status: draft
+title: Sums of powers
+gist: The number of solutions of an equation with one power of each variable is near the expected number.
+body: |-
+  Let $n_1,\ldots,n_k\ge1$ be divisors of $q-1$, $k\ge2$, and let $a_1,\ldots,a_k,b\in F^\times$. The number $N$ of the solutions in $F$ of
+  $$a_1x_1^{n_1}+\cdots+a_kx_k^{n_k}=b$$
+  is $N=q^{k-1}+\sum\bar\chi_1(a_1)\cdots\bar\chi_k(a_k)\,J_b(\chi_1,\ldots,\chi_k)$, where the sum is over all $\chi_i\ne\epsilon$ with $\chi_i^{n_i}=\epsilon$. So
+  $$|N-q^{k-1}|\le(n_1-1)\cdots(n_k-1)\,q^{(k-1)/2}.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.finite-equations.jacobi-sums
+  capability: read
+  reason: Know Jacobi sums.
+relations:
+- relation: generalises
+  target: nt.reciprocity.sphere-count
+  reason: There all exponents are two.

@@ -1,0 +1,49 @@
+id: grp.induction.splitting.proof
+kind: proof
+cluster: grp-induction
+status: draft
+title: A difference of two representations over the field
+gist: The character is an integer combination of characters of representations over the field, and the length of
+  the character leaves room for only one of them.
+body: |-
+  *The idea*
+
+  A representation of degree $1$ has $m$-th roots of unity as values. So it is written over $K$, and so is each representation induced from it.
+
+  *The argument*
+
+  It is enough to consider an irreducible representation with the character $\chi$.
+
+  *Step 1.* We have $\chi=\sum_jn_j\varphi_j$ with integers $n_j$, where the $\varphi_j$ are the characters of the different irreducible representations $W_j$ of $G$ over $K$. By [[grp.induction.brauer]] $\chi$ is a sum with integer coefficients of characters of representations over $K$. By averaging over $G$ each of these splits into irreducible ones over $K$.
+
+  *Step 2.* $\chi$ is one of the $\varphi_j$. The number $\langle\varphi_i,\varphi_j\rangle$ is the dimension of the space of the linear maps $W_i\to W_j$ that commute with $G$, over $K$ as well as over $\mathbb C$, since it is the space of solutions of linear equations with coefficients in $K$. By Schur's lemma over $K$ it is $0$ for $i\ne j$ and at least $1$ for $i=j$. So $1=\langle\chi,\chi\rangle=\sum_jn_j^2\langle\varphi_j,\varphi_j\rangle$. So exactly one $n_j$ is not $0$, and it is $1$ or $-1$. As $\chi(1)>0$, it is $1$. Representations with the same character are isomorphic. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.induction.splitting
+requires:
+- atom: grp.induction.brauer
+  capability: apply
+  reason: Write a character with representations over the smaller field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\chi=\sum_jn_j\varphi_j$ with integers $n_j$, where the $\varphi_j$ are the characters of the
+    different irreducible representations $W_j$ of $G$ over $K$.
+  title: Characters over the field
+- id: s2
+  output: $\chi$ is one of the $\varphi_j$.
+  title: Only one term
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Induction/Splitting.lean
+  declaration: Arche.Lessons.Induction.Splitting.splitting
+  scope: K is a subfield of the complex numbers with all m-th roots of unity, and the conclusion is a basis in which
+    all matrix entries lie in K. The product of characters is computed over K only, so the equality of the dimensions
+    over K and over the complex numbers is not needed; bases of the irreducible summands are put together explicitly.

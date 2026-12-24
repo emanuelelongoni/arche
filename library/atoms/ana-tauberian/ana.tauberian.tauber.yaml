@@ -1,0 +1,19 @@
+id: ana.tauberian.tauber
+kind: statement
+cluster: ana-tauberian
+status: draft
+title: Tauber's theorem
+gist: If the terms are smaller than 1/n in the limit, Abel summability implies convergence.
+body: (Tauber) Let $\sum_{n\ge0}a_n$ be Abel summable to $s$, and let $na_n\to0$. Then the series converges to $s$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.tauberian.methods
+  capability: read
+  reason: Know what Abel summable means.
+relations:
+- relation: contrasts-with
+  target: ana.series.abel
+  reason: This is a converse of Abel's theorem under a condition on the terms.

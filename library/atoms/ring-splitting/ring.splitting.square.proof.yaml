@@ -1,0 +1,53 @@
+id: ring.splitting.square.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: The other root is a negative
+gist: Once a field contains a square root of two, closure under negation supplies the other root.
+body: |-
+  *The idea*
+
+  The two signs do not require two adjunctions. A difference of squares separates the two roots, and one field operation passes from either to the other.
+
+  *The argument*
+
+  *Step 1.* The complex root set is $\{r,-r\}$ with $r=\sqrt2$. Because $r^2=2$, we have $X^2-2=(X-r)(X+r)$. A complex product vanishes exactly when a factor does [[lin.turn.fields]], so there are no other roots.
+
+  *Step 2.* The splitting field is $\mathbb Q(r)$. By [[ring.splitting.least]] it is $\mathbb Q(r,-r)$. This equals $\mathbb Q(r)$ because every subfield containing $r$ contains its additive inverse [[fld.tower.extension]]. $\blacksquare$
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 24
+  last: 24
+references: []
+requires:
+- atom: lin.turn.fields
+  capability: apply
+  reason: Read off both zero factors from the difference of squares.
+- atom: ring.splitting.least
+  capability: apply
+  reason: Generate the splitting field from the two displayed roots.
+- atom: fld.tower.extension
+  capability: apply
+  reason: Remove the negative from the generating list.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Locate the two roots
+  output: The complex root set is $\{r,-r\}$ with $r=\sqrt2$.
+  after: []
+- id: s2
+  title: Generate the field
+  output: The splitting field is $\mathbb Q(r)$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/QuarticFields.lean
+  declaration: Arche.SplitFamily.squareField
+  scope: For any complex r with r²=2, factors the evaluation by sq_sub_sq, identifies the root set, compares
+    generated fields by adjoin_le_iff and applies single, the singleton case of least.
+proves: ring.splitting.square

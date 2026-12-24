@@ -1,0 +1,21 @@
+id: geo.plane.pappus
+kind: statement
+cluster: geo-plane
+status: draft
+title: Pappus and the commutative law
+gist: A theorem on six points on two lines holds in the plane over a division ring exactly if the multiplication
+  is commutative.
+body: |-
+  Let $K$ be a division ring and $K^2$ the space of rows, with multiplication by numbers from the left. Lines are the sets $p+Kv$ with $v\ne0$, and two lines are parallel if they have the same $Kv$. The following are equivalent.
+
+  (a) For all points $A,B,C$ on one line through $0$ and $A',B',C'$ on another line through $0$, all different from $0$: if $AB'$ is parallel to $BA'$, and $BC'$ is parallel to $CB'$, then $AC'$ is parallel to $CA'$.
+
+  (b) $K$ is commutative, so it is a field.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.simple-module
+  capability: read
+  reason: Know division rings.

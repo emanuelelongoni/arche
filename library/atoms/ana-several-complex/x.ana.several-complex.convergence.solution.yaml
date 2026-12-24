@@ -1,0 +1,41 @@
+id: x.ana.several-complex.convergence.solution
+kind: solution
+cluster: ana-several-complex
+status: draft
+title: The mean of two products
+gist: The terms at the middle point are geometric means of the terms at the two given points.
+body: |-
+  *The answer*
+
+  Use $\sqrt{xy}\le\frac{x+y}2$ for each term.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have
+  $$|c_{jk}|\sqrt{aa'}^j\sqrt{bb'}^k=\sqrt{|c_{jk}|a^jb^k\cdot|c_{jk}|a'^jb'^k}\le\tfrac12\bigl(|c_{jk}|a^jb^k+|c_{jk}|a'^jb'^k\bigr).$$
+  The sum of the right sides converges.
+
+  *Step 2.* Part (b) holds. By [[ana.several-complex.cauchy]] the series converges absolutely at $(s,s)$ for each $s$ with $0<s<1$. By (a) with $(4,\frac14)$ it converges absolutely for $|z|\le2\sqrt s$, $|w|\le\frac12\sqrt s$. Let $s\to1$. The sum is holomorphic there and agrees with $f$ near $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.ana.several-complex.convergence
+requires:
+- atom: ana.several-complex.cauchy
+  capability: apply
+  reason: Know that the series converges in the polydisc.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The middle point
+- id: s2
+  output: Part (b) holds.
+  title: The continuation
+  after:
+  - s1

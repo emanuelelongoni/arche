@@ -1,0 +1,44 @@
+id: logic.real.transfer.proof
+kind: proof
+cluster: logic-real
+status: draft
+title: Remove all quantifiers
+gist: A sentence without quantifiers speaks only about signs of constants, and these do not depend on the field.
+body: |-
+  *The idea*
+
+  Replace the sentence by an equivalent one without quantifiers.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Write $\varphi$ as $\varphi_0(c)$ with a formula $\varphi_0(y)$ and constants $c\in R^m$. By [[logic.real.elimination]] it is equivalent in $R$ and in $S$ to the same $\varphi_0^*(c)$. This is a combination of statements about the signs of $p_j(c)\in R$. The order of $S$ extends the one of $R$, as the elements $\ge0$ of $R$ are squares.
+
+  *Step 2.* Part (b) holds. Without constants the $p_j$ are integers, and an integer has the same sign in every ordered field.
+
+  *Step 3.* Part (c) holds. The proof of [[logic.real.elimination]] with Sturm's theorem describes how to compute $\varphi^*$ by finitely many operations with polynomials over $\mathbb Z$. For a sentence $\varphi$ this is a combination of statements about signs of integers. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.transfer
+requires:
+- atom: logic.real.elimination
+  capability: apply
+  reason: Replace a sentence by one without quantifiers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Sentences with constants
+- id: s2
+  output: Part (b) holds.
+  title: Sentences without constants
+- id: s3
+  output: Part (c) holds.
+  title: The algorithm
+  after:
+  - s2

@@ -1,0 +1,17 @@
+id: nt.additive.increment
+kind: statement
+cluster: nt-additive
+status: draft
+title: Progressions on which a set is denser
+gist: A set without three numbers in progression has a larger density on some long progression.
+body: |-
+  A *progression* of length $L$ is a set $\{a,a+q,\ldots,a+(L-1)q\}$ of integers with $q\ge1$. Let $0<\delta\le1$. There is $N_0$, depending only on $\delta$, with the following property. Let $N\ge N_0$, let $A\subseteq\{1,\ldots,N\}$ have at least $\delta N$ elements, and suppose that $A$ contains no $x,x+d,x+2d$ with $d\ge1$. Then there is a progression $P\subseteq\{1,\ldots,N\}$ of length at least $\frac{\delta^3}{800}\sqrt N$ with
+  $$|A\cap P|\ge\Bigl(\delta+\frac{\delta^3}{112}\Bigr)|P|.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.three-terms
+  capability: read
+  reason: Know how characters count progressions.

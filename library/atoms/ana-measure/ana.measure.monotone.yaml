@@ -1,0 +1,17 @@
+id: ana.measure.monotone
+kind: statement
+cluster: ana-measure
+status: draft
+title: Monotone convergence
+gist: For increasing sequences of nonnegative functions the limit and the integral can be exchanged.
+body: |-
+  Let $0\le f_1\le f_2\le\cdots$ be measurable functions on a measure space, and let $f=\lim f_n$, with values in $[0,\infty]$. Then
+  $$\int f\,d\mu=\lim_{n\to\infty}\int f_n\,d\mu.$$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know the integral of a nonnegative function.

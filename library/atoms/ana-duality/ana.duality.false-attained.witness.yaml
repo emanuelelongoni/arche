@@ -1,0 +1,24 @@
+id: ana.duality.false-attained.witness
+kind: witness
+cluster: ana-duality
+status: draft
+title: Coordinates that would all have to be one
+gist: The greatest value would require a constant sequence, which does not tend to zero.
+body: |-
+  Let $X=c_0$ and $f(x)=\sum_{n\ge1}2^{-n}x_n$. By [[ana.duality.sequence-spaces]] $\|f\|=\sum2^{-n}=1$. If $\|x\|_\infty\le1$, then $1-f(x)=\sum2^{-n}(1-x_n)$ is a sum of numbers $\ge0$. It is $0$ only if all $x_n=1$. But this sequence is not in $c_0$. So $f(x)<1$ for all $x$ in the unit ball.
+
+  *What is true*
+
+  In a reflexive space the claim is true: the ball is weakly compact, and $f$ is weakly continuous. A deep theorem of James says that the claim holds for all $f$ only in reflexive spaces.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: ana.duality.false-attained
+requires:
+- atom: ana.duality.false-attained
+  capability: read
+  reason: Test the claim on sequences with limit zero.
+parts:
+- id: what-is-true
+  title: What is true

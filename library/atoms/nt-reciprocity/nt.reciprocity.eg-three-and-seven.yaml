@@ -1,0 +1,63 @@
+id: nt.reciprocity.eg-three-and-seven
+kind: example
+cluster: nt-reciprocity
+status: draft
+title: The primes three and seven, counted five times
+gist: Five different computations with the numbers 3 and 7 arrive at the same minus sign.
+body: |-
+  Take $p=3$ and $q=7$. Both are $3$ modulo $4$, and the exponent $\frac{p-1}2\cdot\frac{q-1}2=1\cdot3$ is odd. Directly, $7\equiv1\pmod3$ is a square, and $3$ is not among the squares $1,2,4$ modulo $7$. So $\bigl(\frac73\bigr)=1$ and $\bigl(\frac37\bigr)=-1$, and the product is $-1$.
+
+  *Lattice points*
+
+  The rectangle consists of the points $(1,1)$, $(1,2)$ and $(1,3)$. The line $3y=7x$ passes through $x=1$ at the height $\frac73$. Two points lie under it, which gives $\bigl(\frac73\bigr)=(-1)^2$. One lies over it, which gives $\bigl(\frac37\bigr)=(-1)^1$. There are $3$ points in all.
+
+  *The Gauss sum*
+
+  The field $\mathbb Z/7$ already contains an element of order $3$, namely $\zeta=2$, since $2^3=8\equiv1$. The sum is $g=\zeta-\zeta^2=2-4=-2$. Its square is $4\equiv-3$. So $-3$ is a square modulo $7$. Since $-1$ is a nonresidue, so is $3=(-1)(-3)$. The other symbol is read from $g^7=g$, which holds because $g$ lies in $\mathbb Z/7$: it says $\bigl(\frac73\bigr)=1$.
+
+  *Dealing cards*
+
+  Multiplication by $7$ on the classes modulo $3$ is the identity, which is even. Multiplication by $3$ on the classes modulo $7$ is the cycle $(1\,3\,2\,6\,4\,5)$ of length $6$, which is odd. The passage from rows to columns of a rectangle with $3$ rows and $7$ columns has $\binom32\binom72=3\cdot21=63$ inversions, an odd number.
+
+  *Points of a sphere*
+
+  By [[nt.reciprocity.sphere-count]] the equation $x_1^2+\cdots+x_7^2=1$ modulo $3$ has $3^6+(-3)^3=729-27=702$ solutions. The rotations leave the two constant solutions $(1,\ldots,1)$ and $(-1,\ldots,-1)$ fixed, since $7\equiv1\pmod3$. The other $700$ solutions form $100$ circles of $7$.
+
+  *Two halves of a product*
+
+  The numbers from $1$ to $10$ that are divisible by neither $3$ nor $7$ are $1,2,4,5,8,10$. Their product is $3200$, which is $-1$ modulo $3$ and $1$ modulo $7$. The pairs $(i,j)$ with $i\in\{1,2\}$ and $j\in\{1,2,3\}$ have the product $\bigl((2!)^3,(3!)^2\bigr)=(8,36)$, which is again $(-1,1)$. The products agree, so the common sign is $\delta=1$. This gives $\bigl(\frac73\bigr)=1$ and $\bigl(\frac37\bigr)=\delta\cdot(-1)^3=-1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.reciprocity
+  capability: read
+  reason: Know the law that the numbers illustrate.
+- atom: nt.reciprocity.gauss-sum-square
+  capability: read
+  reason: Know the sum $g$ in the field computation.
+- atom: nt.reciprocity.sphere-count
+  capability: apply
+  reason: Compute a number of solutions.
+relations:
+- relation: illuminates
+  target: nt.reciprocity.reciprocity.comparison
+  reason: It carries out each of the five counts with small numbers.
+parts:
+- id: lattice-points
+  title: Lattice points
+- id: the-gauss-sum
+  title: The Gauss sum
+- id: dealing-cards
+  title: Dealing cards
+- id: points-of-a-sphere
+  title: Points of a sphere
+- id: two-halves-of-a-product
+  title: Two halves of a product
+lean:
+  path: lean/Arche/Lessons/Reciprocity/SmallPrimes.lean
+  declaration: Arche.Lessons.Reciprocity.SmallPrimes.threeSeven
+  scope: Checks both symbols, the three lattice points, order and Gauss sum, multiplication signs, 63 inversions
+    by the binomial formula and both products. A proved coordinate recurrence counts 702 solutions, with two constant
+    solutions, free rotations otherwise and 700 = 100 times 7.

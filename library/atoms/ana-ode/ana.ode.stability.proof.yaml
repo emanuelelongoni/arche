@@ -1,0 +1,46 @@
+id: ana.ode.stability.proof
+kind: proof
+cluster: ana-ode
+status: draft
+title: A decreasing factor and a polynomial
+gist: The nilpotent part contributes only polynomials in the time, and the eigenvalues decide.
+body: |-
+  *The idea*
+
+  If $A=D+N$ with $DN=ND$, then $\exp(tA)=\exp(tD)\exp(tN)$, and $\exp(tN)$ is a polynomial in $t$.
+
+  *The argument*
+
+  *Step 1.* (1) implies (2). By [[lin.operator.jordan-chevalley]] $A=D+N$ with a diagonalisable $D$, a nilpotent $N$ and $DN=ND$. In a basis of eigenvectors $\exp(tD)$ is diagonal with the entries $e^{\lambda_it}$. Let $\alpha>0$ be such that all real parts are less than $-2\alpha$. Then $\|\exp(tD)\|\le C_1e^{-2\alpha t}$. As $\|\exp(tN)\|$ is at most a polynomial in $t$, $e^{-\alpha t}\|\exp(tN)\|$ is bounded for $t\ge0$.
+
+  *Step 2.* (2) implies (3), and (3) implies (1). The first is clear. If $Av=\lambda v$ with $v\ne0$, then $e^{\lambda t}v$ is a solution, and it tends to $0$ only if $\operatorname{Re}\lambda<0$.
+
+  *Step 3.* The matrix $P$ has the properties. The integral converges by (2). It is symmetric, and $x^TPx=\int_0^\infty|\exp(tA)x|^2dt>0$ for $x\ne0$. We have
+  $$A^TP+PA=\int_0^\infty\frac d{dt}\bigl(\exp(tA)^T\exp(tA)\bigr)dt=0-1=-1.$$
+  Here $1$ is the unit matrix, and the integrand tends to $0$ for $t\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.ode.stability
+requires:
+- atom: lin.operator.jordan-chevalley
+  capability: apply
+  reason: Split the matrix into two parts that commute.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (1) implies (2).
+  title: The exponential is small
+- id: s2
+  output: (2) implies (3), and (3) implies (1).
+  title: The other directions
+- id: s3
+  output: The matrix $P$ has the properties.
+  title: The matrix P
+  after:
+  - s1

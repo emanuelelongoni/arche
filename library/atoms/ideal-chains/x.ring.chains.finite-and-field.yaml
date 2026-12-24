@@ -1,0 +1,28 @@
+id: x.ring.chains.finite-and-field
+kind: problem
+cluster: ideal-chains
+status: draft
+title: Two kinds of finiteness for ideals
+gist: Determine both chain conditions for finite rings and for arbitrary fields.
+body: |-
+  Prove ACC and DCC [[ring.chains.conditions]] for every finite ring with identity and for every field [[ring.witt.field]], which may be infinite.
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Test both eventual constancy statements.
+- atom: ring.witt.field
+  capability: read
+  reason: Allow the second case to have infinitely many elements.
+exercises:
+- atom: ring.chains.finite-ideals
+  capability: apply
+- atom: ring.ideals.field
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

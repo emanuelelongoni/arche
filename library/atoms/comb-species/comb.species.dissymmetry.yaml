@@ -1,0 +1,24 @@
+id: comb.species.dissymmetry
+kind: statement
+cluster: comb-species
+status: draft
+title: From rooted trees to trees
+gist: Trees with a marked vertex and trees with a marked edge differ by trees with a marked directed edge, up to
+  the trees themselves.
+body: |-
+  (Otter; Leroux) Let $a$ be the species of trees, and let $a^\bullet$, $a^{-}$ and $a^{\to}$ be the species of trees with a marked vertex, a marked edge, and a marked edge with a direction. There is an isomorphism of species
+  $$a^\bullet+a^{-}\cong a+a^{\to}.$$
+
+  With the species $A=a^\bullet$ of rooted trees $a^{\to}\cong A\cdot A$ and $a^{-}\cong E_2\circ A$, where $E_2$ has one structure on sets with two elements only. So for trees without labels
+  $$\widetilde a(x)=\widetilde A(x)-\tfrac12\widetilde A(x)^2+\tfrac12\widetilde A(x^2)=x+x^2+x^3+2x^4+3x^5+6x^6+11x^7+\cdots$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.species.species
+  capability: read
+  reason: Know isomorphisms of species.
+- atom: comb.species.plethysm
+  capability: read
+  reason: Pass to structures without labels.

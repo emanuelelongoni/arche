@@ -1,0 +1,67 @@
+id: grp.actions.sections-of-a-family-of-torsors
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  *1. A section gives a trivialisation*
+
+  Let $p:E\to B$ be a family of $D$-torsors as in [[grp.actions.family-of-torsors]]. For a section $s$, the map
+  $$\Phi_s \colon B \times D \to E, \qquad \Phi_s(b, x) = x \cdot s(b),$$
+  is a bijection. It is equivariant for the standard left action $d\cdot(b,x)=(b,dx)$ on $B\times D$, and it lies over $B$: $p(\Phi_s(b, x)) = b$.
+
+  *2. Recovering a section*
+
+  Let $p:E\to B$ be a family of $D$-torsors as in [[grp.actions.family-of-torsors]], and give $B\times D$ the standard left action $d\cdot(b,x)=(b,dx)$. For a section $s$ write $\Phi_s(b,x)=x\cdot s(b)$. Every equivariant map $\Psi \colon B \times D \to E$ with $p(\Psi(b, x)) = b$ for all $(b, x)$ equals $\Phi_s$ for exactly one section $s$, namely $s(b) = \Psi(b, e)$. In particular such a $\Psi$ is a bijection.
+
+  *3. The difference between lifts*
+
+  Let $p:E\to B$ be a family of $D$-torsors as in [[grp.actions.family-of-torsors]], let $u \colon Y \to B$ be a map, and suppose one lift $\tilde u$ of $u$ is given. The lifts of $u$ are exactly the maps $y \mapsto c(y) \cdot \tilde u(y)$ for functions $c \colon Y \to D$, and each lift arises from exactly one $c$. For $u = \mathrm{id}_B$: once one section $s$ is chosen, the sections of $p$ are the maps $b \mapsto c(b) \cdot s(b)$, one for each function $c \colon B \to D$. So the set of sections is a torsor for the group of all functions $B \to D$ under pointwise multiplication, acting by $(c \cdot s)(b) = c(b) \cdot s(b)$.
+source:
+  path: library/evidence/uniform-fibres-actions.md
+  original: true
+references:
+- cat.cancel.section
+- grp.actions.family-of-torsors
+- grp.actions.torsor
+requires:
+- atom: grp.actions.family-of-torsors
+  capability: read
+  reason: Fix the standard action and the equations for a section and a lift.
+- atom: grp.actions.torsor
+  capability: read
+  reason: Each fibre has a unique difference between two given points.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The reverse construction applies to maps respecting the two actions.
+relations:
+- relation: generalises
+  target: grp.cosets.transversal-unique-factorisation
+  reason: For H a subgroup of G, p the map G -> G/H and H acting by h·g = gh^{-1}, a section picks one element
+    of each left coset and its image is a left transversal T; conversely a left transversal gives a section.
+    Part 1 reads Φ_s(gH, x) = s(gH)x^{-1}, so it becomes the unique factorisation g = th with h = x^{-1}. The
+    clause on right transversals is the same with the projection to right cosets and H acting by left multiplication.
+- relation: illuminates
+  target: grp.sections.change
+  reason: Part 3 generalises the classification of sections in that statement, not its formula for the change
+    of factor set. For an extension with kernel A, embedded by i, acting on the middle group by left multiplication,
+    the fibres of the projection are the cosets of i(A); part 3 gives the unique function c with t(x) = i(c(x))s(x),
+    and normalisation of both sections forces c(1) = 0.
+- relation: contrasts-with
+  target: grp.products.split-iff-section
+  reason: That theorem asks for homomorphic sections of a quotient map, which need not exist; the sections
+    here are maps of sets, which always exist and are classified by functions into the acting group.
+annotations:
+  successors:
+  - The former definitions are in [[grp.actions.family-of-torsors]]. The three conclusions remain in [[grp.actions.sections-of-a-family-of-torsors]].
+title: Sections and lifts of a family of torsors
+gist: A section identifies the family with a product, and lifts differ by a unique function into the group.
+parts:
+- id: trivialise
+  title: 1. A section gives a trivialisation
+  reason: A choice of origin in each fibre supplies coordinates.
+- id: recover
+  title: 2. Recovering a section
+  reason: Evaluation at the identity reverses the construction.
+- id: lifts
+  title: 3. The difference between lifts
+  reason: Comparing two choices pointwise works over any source set.

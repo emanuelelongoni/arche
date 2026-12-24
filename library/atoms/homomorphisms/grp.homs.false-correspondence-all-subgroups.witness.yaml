@@ -3,9 +3,13 @@ kind: witness
 cluster: homomorphisms
 status: draft
 body: |-
+  *The witness*
+
   The smallest: $G = N = C_2$. The trivial subgroup and $G$ itself both go to the trivial subgroup of $G/N$. A trivial group has only one subgroup, so the claim cannot fail there. A less degenerate one: $D_4$ with $N = \langle r^2 \rangle$, which is normal because $r^2$ commutes with every element. Indeed $r^2$ commutes with $r$, and $s r = r^{-1} s$ gives $s r^2 = r^{-2} s = r^2 s$, since $r^4 = e$. Every element is a product of powers of $r$ and $s$. The elements $s$ and $r^2 s$ are two different reflections. Since $r^2 s = s r^2$, we get $\langle s \rangle N = \lbrace e, r^2, s, r^2 s \rbrace = \langle r^2 s \rangle N$. So the two different subgroups $\langle s \rangle$ and $\langle r^2 s \rangle$ of order $2$ have the same image $\lbrace N, sN \rbrace$, which is also the image of $\lbrace e, r^2, s, r^2 s \rbrace$.
 
-  *Where the argument fails.* Injectivity came from $\pi^{-1}(\pi(H)) = HN = H$, and the second equality needs $N \subseteq H$. In general the image of $H$ remembers only $HN$. What is true: $H \mapsto HN/N$ is surjective onto $\operatorname{Sub}(G/N)$, because $HN = H$ for the subgroups $H$ that contain $N$ and these already reach every subgroup of $G/N$. And $HN/N = H'N/N$ if and only if $HN = H'N$, because $HN$ and $H'N$ contain $N$ and the correspondence is injective on such subgroups ([[grp.homs.correspondence]], part 1).
+  *Where the argument fails*
+
+  Injectivity came from $\pi^{-1}(\pi(H)) = HN = H$, where $\pi : G \to G/N$ is the projection, and the second equality needs $N \subseteq H$. In general the image of $H$ remembers only $HN$. What is true: $H \mapsto HN/N$ is surjective onto $\operatorname{Sub}(G/N)$, because $HN = H$ for the subgroups $H$ that contain $N$ and these already reach every subgroup of $G/N$. And $HN/N = H'N/N$ if and only if $HN = H'N$, because $HN$ and $H'N$ contain $N$ and the correspondence is injective on such subgroups ([[grp.homs.correspondence]], part 1).
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 456
@@ -33,3 +37,11 @@ lean:
     derived from the relations of D₄. Mathlib writes s r² for the element r²s. The last two sentences of the
     body, on surjectivity and on equal images, are the theorem image_of_any_subgroup in the same file, deduced
     from part 1 of the correspondence.
+title: Two reflections of $D_4$ with one image
+gist: Two subgroups of order $2$ in $D_4$ have the same product with the centre, so the quotient by the centre cannot tell them apart.
+parts:
+- id: witness
+  title: The witness
+- id: failure
+  title: Where the argument fails
+  reason: It also says what does hold for all subgroups, namely that the image of $H$ determines $HN$ and nothing finer.

@@ -1,0 +1,21 @@
+id: geo.projective.plane-over-field
+kind: statement
+cluster: geo-projective
+status: draft
+title: The plane over a field
+gist: Two points determine a line and two lines a point, and both are computed by the same formula.
+body: |-
+  Let $K$ be a field. For $u,v\in K^3$ let
+  $$u\times v=(u_2v_3-u_3v_2,\;u_3v_1-u_1v_3,\;u_1v_2-u_2v_1).$$
+
+  (a) If $u$ and $v$ are linearly independent, then $u\times v\ne0$, and the solutions $w$ of $\langle u,w\rangle=\langle v,w\rangle=0$ are the multiples of $u\times v$. Here $\langle u,w\rangle=u_1w_1+u_2w_2+u_3w_3$.
+
+  (b) The line through two points $(u)$ and $(v)$ of $P^2(K)$ has the coefficients $u\times v$. The common point of two lines with the coefficients $a$ and $b$ is $(a\times b)$. So $P^2(K)$ is a projective plane.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.plane
+  capability: read
+  reason: Know the conditions for a projective plane.

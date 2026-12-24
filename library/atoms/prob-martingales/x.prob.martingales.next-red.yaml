@@ -1,0 +1,23 @@
+id: x.prob.martingales.next-red
+kind: problem
+cluster: prob-martingales
+status: draft
+title: Say when
+gist: Find the best moment to bet that the next card is red.
+body: A shuffled pack of $26$ red and $26$ black cards is turned over card by card. At one moment of your choice,
+  but before the last card, you say "now". You win if the next card is red. You see all cards that have been turned
+  over. If you never say it, the last card counts. Which strategy has the greatest probability of winning?
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.optional-stopping
+  capability: read
+  reason: Know that fair games stay fair at bounded stopping times.
+exercises:
+- atom: prob.finite.optional-stopping
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,20 @@
+id: prob.brownian.motion
+kind: definition
+cluster: prob-brownian
+status: draft
+title: Brownian motion
+gist: A random continuous function whose increments over disjoint intervals are independent and normal.
+body: |-
+  A *Brownian motion* is a family of random variables $(B_t)_{t\ge0}$ on a probability space such that $B_0=0$, for almost all outcomes the function $t\mapsto B_t$ is continuous, and for $0=t_0<t_1<\cdots<t_m$ the increments $B_{t_j}-B_{t_{j-1}}$ are independent and normally distributed with mean $0$ and variance $t_j-t_{j-1}$.
+
+  By [[prob.brownian.gaussian]] the last condition says: all vectors $(B_{t_1},\ldots,B_{t_m})$ are Gaussian, and $E(B_sB_t)=\min(s,t)$. In fact the covariances of the increments are then $0$.
+
+  A *Brownian motion in $\mathbb R^n$* consists of $n$ independent Brownian motions as coordinates. As the normal density of independent variables is invariant under rotations, $OB_t$ is again a Brownian motion for each orthogonal matrix $O$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.gaussian
+  capability: read
+  reason: Know Gaussian vectors.

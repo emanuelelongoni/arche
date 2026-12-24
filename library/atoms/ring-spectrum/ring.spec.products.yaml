@@ -1,0 +1,27 @@
+id: ring.spec.products
+kind: statement
+cluster: ring-spectrum
+status: draft
+title: Prime ideals and products of ideals
+gist: For a proper ideal the binary and finite ideal product tests are each equivalent to primality.
+body: |-
+  Let $P$ be a proper ideal of a commutative ring $R$ with identity. The following conditions are equivalent.
+
+  (a) $P$ is prime.
+  (b) For ideals $I,J$ of $R$, if $IJ\subseteq P$ then $I\subseteq P$ or $J\subseteq P$.
+  (c) For every $n\ge2$ and ideals $I_1,\ldots,I_n$, if $I_1\cdots I_n\subseteq P$ then $I_j\subseteq P$ for some $j$.
+
+  By [[ring.crt.sums]], the product consists of finite sums of products with one element from each ideal.
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 31
+  last: 31
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Compare the test on two elements with the tests on whole ideals.
+- atom: ring.crt.sums
+  capability: read
+  reason: Interpret membership in each finite ideal product as a sum of products.

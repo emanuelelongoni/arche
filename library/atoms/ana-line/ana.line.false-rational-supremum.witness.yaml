@@ -1,0 +1,36 @@
+id: ana.line.false-rational-supremum.witness
+kind: witness
+cluster: ana-line
+status: draft
+title: The fractions whose square is less than two
+gist: Every fraction above the set can be replaced by a smaller one, because none has the square two.
+body: |-
+  Let $S=\{x\in\mathbb Q:x\ge0,\ x^2<2\}$. It contains $1$ and has the upper bound $2$. Let $r$ be a rational upper bound of $S$. Then $r\ge1$, and $r^2\ne2$ by [[nt.approx.root-two]].
+
+  Suppose $r^2<2$. Put $r'=\frac{2r+2}{r+2}$, which is rational. Then
+  $$r'-r=\frac{2-r^2}{r+2}>0,\qquad r'^2-2=\frac{2(r^2-2)}{(r+2)^2}<0.$$
+  So $r'\in S$ is larger than $r$, and $r$ is not an upper bound. Hence $r^2>2$. Now the same formulas give $0<r'<r$ and $r'^2>2$. Every $x\ge r'$ has $x^2>2$, so $r'$ is a smaller rational upper bound. There is no least one.
+
+  *What is true*
+
+  In $\mathbb R$ the set has the least upper bound $\sqrt2$. Density does not prevent gaps. Completeness is an additional property, which $\mathbb R$ has and $\mathbb Q$ does not.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.line.false-rational-supremum
+requires:
+- atom: ana.line.false-rational-supremum
+  capability: read
+  reason: Test the claim on a set with a missing boundary.
+- atom: nt.approx.root-two
+  capability: apply
+  reason: Know that no fraction has the square two.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/RealLine/Bounds.lean
+  declaration: Arche.Lessons.RealLine.Bounds.gap
+  scope: The set contains one and is bounded by two but has no rational supremum by the fractional improvement formula.
+    Rational density also gives its real supremum √2.

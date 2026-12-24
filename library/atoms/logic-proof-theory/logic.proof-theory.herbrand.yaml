@@ -1,0 +1,23 @@
+id: logic.proof-theory.herbrand
+kind: statement
+cluster: logic-proof-theory
+status: draft
+title: Finitely many examples are enough
+gist: If an existence statement without further quantifiers is valid, finitely many terms can be named such that
+  one of them is always an example.
+body: |-
+  Consider a first-order language without equality with at least one constant.
+
+  (a) (Herbrand) Let $\varphi(x)$ with $x=(x_1,\ldots,x_k)$ be a formula without quantifiers. The sentence $\exists x\,\varphi(x)$ is true in all structures if and only if there are finitely many $k$-tuples $t^1,\ldots,t^m$ of closed terms such that
+  $$\varphi(t^1)\lor\cdots\lor\varphi(t^m)$$
+  is true for all truth values of the closed atoms that occur in it.
+
+  (b) Let $\varphi(x,y)$ be a formula without quantifiers and $f$ a new function symbol. Then $\exists x\,\forall y\,\varphi(x,y)$ is true in all structures if and only if $\exists x\,\varphi(x,f(x))$ is.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.models.compactness
+  capability: read
+  reason: Know the compactness theorem.

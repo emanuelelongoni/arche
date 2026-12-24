@@ -1,0 +1,17 @@
+id: ring.gauss.root-product
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: A modular root prevents Gaussian primality
+gist: A square root of minus one modulo a positive prime makes that prime divide a product without dividing either
+  factor.
+body: If $p$ is a positive prime and $m$ a natural number with $p\mid m^2+1$, then $p$ is not a Gaussian prime in
+  [[ring.gauss.language]].
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Use the prime product test in the larger ring.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

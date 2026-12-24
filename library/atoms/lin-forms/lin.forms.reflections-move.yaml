@@ -1,0 +1,18 @@
+id: lin.forms.reflections-move
+kind: statement
+cluster: lin-forms
+status: draft
+title: Reflections connect vectors of the same value
+gist: Two vectors on which the form agrees can be exchanged by reflecting once or twice.
+body: |-
+  Let $q$ be a quadratic form on a vector space $V$ over a field $K$ with $1+1\ne0$, with bilinear form $b$. For a vector $u$ with $q(u)\ne0$ the *reflection* in $u$ is
+  $$r_u(v)=v-\frac{2b(v,u)}{q(u)}u.$$
+  It is an isometry of $V$ with $r_u(u)=-u$, and it fixes every vector orthogonal to $u$. If $q(v)=q(w)\ne0$, then $v$ is carried to $w$ by one reflection or by a product of two.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.quadratic
+  capability: read
+  reason: Know what an isometry is.

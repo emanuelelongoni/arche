@@ -1,0 +1,32 @@
+id: top.knots.trefoil.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: Three arcs, three colours
+gist: The three arcs meet at every crossing, so three different colours are allowed.
+body: |-
+  *The idea*
+
+  Modulo $3$ the condition $2x=y+z$ means $x+y+z=0$.
+
+  *The argument*
+
+  *Step 1.* The trefoil has nine $3$-colourings. It has three crossings and three arcs. At each crossing all three arcs meet, each one once as the upper one. So the only condition is $x+y+z=0$ in $\mathbb Z/3$, and it has $9$ solutions. A circle has $3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.trefoil
+requires:
+- atom: top.knots.colouring
+  capability: apply
+  reason: Compare the numbers of colourings.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The trefoil has nine $3$-colourings.
+  title: Counting

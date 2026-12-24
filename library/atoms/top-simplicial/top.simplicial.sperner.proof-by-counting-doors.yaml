@@ -1,0 +1,42 @@
+id: top.simplicial.sperner.proof-by-counting-doors
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Walk through doors
+gist: Count the faces with all labels but one, once from inside the small simplices and once from the boundary.
+body: |-
+  *The idea*
+
+  Call a simplex of dimension $n$ in $K$ a room, and a face of dimension $n-1$ with the labels $0,\ldots,n-1$ a door.
+
+  *The argument*
+
+  *Step 1.* Each simplex $\rho$ of dimension $n-1$ in $K$ lies in exactly one room if it lies in a face of $\Delta$ of dimension $n-1$, and in exactly two rooms otherwise. Use induction on $r$; for $r=0$ it is clear. For one more subdivision let $\rho$ be given by a chain $\sigma_0\subset\cdots\subset\sigma_{n-1}$. If the dimensions are $0,\ldots,n-1$, the rooms that contain $\rho$ correspond to the old rooms that contain $\sigma_{n-1}$. And $\rho$ lies in a face of $\Delta$ exactly if $\sigma_{n-1}$ does. Otherwise the last $\sigma$ is a room, and one dimension $i<n$ is missing. The simplices between the neighbours in the chain differ from the smaller neighbour by one of two vertices. So there are exactly two possibilities, and $\rho$ does not lie in a face of $\Delta$.
+
+  *Step 2.* The number of the rooms with all labels is odd. Use induction on $n$; for $n=0$ it is clear. A room with all labels has exactly one door. A room with the labels $0,\ldots,n-1$ and one of them twice has two doors. All other rooms have no door. So the number of pairs of a room and one of its doors is odd exactly if the number of rooms with all labels is. By the first step the doors inside count twice. So we must show that the number of the doors on the boundary of $\Delta$ is odd. By the condition on the labels such a door lies in the face with the vertices $0,\ldots,n-1$. This face is subdivided in the same way, and the doors are its simplices with all labels. By induction their number is odd. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.sperner
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each simplex $\rho$ of dimension $n-1$ in $K$ lies in exactly one room if it lies in a face of $\Delta$
+    of dimension $n-1$, and in exactly two rooms otherwise.
+  title: Doors have two sides
+- id: s2
+  output: The number of the rooms with all labels is odd.
+  title: Rooms and doors
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Simplicial/SpernerDoors.lean
+  declaration: Arche.Lessons.Simplicial.SpernerDoors.sperner
+  scope: Counts fully labelled maximal flags modulo two by counting door incidences and inducting on the boundary
+    face, proving oddness and existence. The separate allDegrees theorem proves exact one-or-two incidence for nested
+    finite sets, while the parity proof cancels the two insertion orders directly in the flag enumeration.

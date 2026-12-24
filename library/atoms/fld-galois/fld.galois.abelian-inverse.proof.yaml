@@ -1,0 +1,63 @@
+id: fld.galois.abelian-inverse.proof
+kind: proof
+cluster: fld-galois
+status: draft
+title: One prime for each factor
+gist: Choose primes that leave the remainder one, so that the group of units has the cyclic group as a quotient.
+body: |-
+  *The idea*
+
+  The group of units modulo a prime $p$ is cyclic of order $p-1$. If $n$ divides $p-1$, it has a cyclic quotient of order $n$.
+
+  *The argument*
+
+  *Step 1.* There is $m$ such that $A$ is isomorphic to a quotient of $(\mathbb Z/m)^\times$. Let $A\cong\mathbb Z/n_1\times\cdots\times\mathbb Z/n_r$. By [[nt.primes.one-mod-n]] there are different primes $p_1,\ldots,p_r$ with $p_i\equiv1\pmod{n_i}$. Let $m=p_1\cdots p_r$. By the Chinese remainder theorem $(\mathbb Z/m)^\times$ is the product of the cyclic groups $(\mathbb Z/p_i)^\times$ of order $p_i-1$. As $n_i$ divides $p_i-1$, each of these has a quotient isomorphic to $\mathbb Z/n_i$.
+
+  *Step 2.* The field exists. By [[fld.galois.cyclotomic]] $\mathbb Q(e^{2\pi i/m})/\mathbb Q$ is Galois with the group $G\cong(\mathbb Z/m)^\times$. Let $H$ be a subgroup of $G$ with $G/H\cong A$. It is normal, since $G$ is abelian. By [[fld.galois.normal-subgroups]] the fixed field of $H$ is a Galois extension of $\mathbb Q$ with the group $G/H$. $\blacksquare$
+
+  *Remarks*
+
+  It is not known whether every finite group is the Galois group of an extension of $\mathbb Q$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.abelian-inverse
+requires:
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: Know the group of the field of roots of unity.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: Write the group as a product of cyclic groups.
+- atom: nt.primes.one-mod-n
+  capability: apply
+  reason: Find infinitely many suitable primes.
+- atom: fld.galois.normal-subgroups
+  capability: apply
+  reason: Realise a quotient of the group.
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: Know the units modulo a prime.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is $m$ such that $A$ is isomorphic to a quotient of $(\mathbb Z/m)^\times$.
+  title: A quotient of a group of units
+- id: s2
+  output: The field exists.
+  title: The field
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Galois/AbelianInverse.lean
+  declaration: Arche.Lessons.Galois.AbelianInverse.realize
+  scope: A cyclic decomposition, successive larger primes and the Chinese remainder theorem yield a surjection from
+    a modular unit group, including the empty product. The kernel in the cyclotomic Galois group fixes a finite
+    Galois extension with the prescribed group.

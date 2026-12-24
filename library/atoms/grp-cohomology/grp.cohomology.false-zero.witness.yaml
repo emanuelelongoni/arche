@@ -1,0 +1,33 @@
+id: grp.cohomology.false-zero.witness
+kind: witness
+cluster: grp-cohomology
+status: draft
+title: The integers
+gist: The fixed points of the integers with the trivial action are all integers.
+body: |-
+  Let $G$ have the order $2$ and act trivially on $A=\mathbb Z$. Then $H^0(G,\mathbb Z)=\mathbb Z$, and $2\mathbb Z\ne0$. By [[grp.cohomology.cyclic]] $H^2(G,\mathbb Z)\cong\mathbb Z/2$, which is not isomorphic to $\mathbb Z$.
+
+  *What is true*
+
+  Both claims hold for $n\ge1$. If one replaces $H^0(G,A)=A^G$ by $A^G/NA$, they hold for degree $0$ too. These modified groups are the beginning of Tate's cohomology.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: grp.cohomology.false-zero
+requires:
+- atom: grp.cohomology.false-zero
+  capability: read
+  reason: Test the claim on the integers.
+- atom: grp.cohomology.cyclic
+  capability: apply
+  reason: Compute the cohomology in degree two.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Cohomology/FalseZero.lean
+  declaration: Arche.Lessons.Cohomology.FalseZero.witness
+  scope: For trivial integer coefficients the fixed group is infinite cyclic and doubling is nonzero, while the
+    cyclic norm quotient in degree two is computed directly on cocycles and is Z/2. The norm calculation for fixed
+    elements is included, with no general construction of Tate cohomology.

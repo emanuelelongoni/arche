@@ -1,0 +1,72 @@
+id: lin.systems.count.proof
+kind: proof
+cluster: lin-systems
+status: draft
+title: Counting vectors by coordinates
+gist: A space of dimension d over a field with q elements has q to the power d vectors, and the fibres of a linear
+  map have equal size.
+body: |-
+  *The idea*
+
+  Coordinates in a basis turn a space of dimension $d$ into lists of $d$ scalars. So its size is $q^d$. This is applied once to the image and once to the kernel.
+
+  *The argument*
+
+  *Step 1.* A space of dimension $d$ over $K$ has $q^d$ elements. Fix a basis of $d$ vectors. Each vector has exactly one list of coordinates in $K^d$, and each list belongs to a vector [[lin.coords.basis]]. There are $q^d$ lists.
+
+  *Step 2.* Exactly $q^r$ right sides are reached. They are the elements of the image of $A$, which has dimension $r$.
+
+  *Step 3.* If $b$ is reached, then $Av=b$ has $q^{n-r}$ solutions. Fix one solution $v_0$. Then $u\mapsto v_0+u$ is a bijection from the solutions of $Av=0$ onto the solutions of $Av=b$ [[grp.actions.eg-linear-equation-as-a-torsor]]. The solutions of $Av=0$ form a space of dimension $n-r$ [[lin.systems.pivots-count-rank]], which has $q^{n-r}$ elements by the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.systems.count
+requires:
+- atom: lin.systems.pivots-count-rank
+  capability: apply
+  reason: Know that the homogeneous solutions have dimension $n-r$.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Count vectors by their coordinates.
+- atom: grp.actions.eg-linear-equation-as-a-torsor
+  capability: apply
+  reason: Compare the solutions for $b$ with those for $0$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A space of dimension $d$ over $K$ has $q^d$ elements.
+  title: Count the vectors of a space
+- id: s2
+  output: Exactly $q^r$ right sides are reached.
+  title: Count the right sides that are reached
+  after:
+  - s1
+- id: s3
+  output: If $b$ is reached, then $Av=b$ has $q^{n-r}$ solutions.
+  title: Count the solutions for one right side
+  after:
+  - s1
+hypotheses:
+- hypothesis: $K$ has $q$ elements.
+  used_in:
+  - s1
+- hypothesis: $A$ has rank $r$.
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.count-by-fibres
+  citation: All fibres over the image have the size of the kernel.
+  span:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/LinearSystems/Counts.lean
+  declaration: Arche.Lessons.LinearSystems.Counts.counts
+  scope: Basis coordinates count the image and kernel, and translation by a solution counts every reached fibre.
+    The product identity uses the pivot rank bound.

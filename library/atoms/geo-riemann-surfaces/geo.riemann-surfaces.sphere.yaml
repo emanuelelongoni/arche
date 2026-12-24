@@ -1,0 +1,28 @@
+id: geo.riemann-surfaces.sphere
+kind: statement
+cluster: geo-riemann-surfaces
+status: draft
+title: Functions and automorphisms of the sphere
+gist: The meromorphic functions on the sphere are the rational functions, and the bijective ones are the quotients
+  of linear functions.
+body: |-
+  (a) The meromorphic functions on $\widehat{\mathbb C}$ are the rational functions $\frac PQ$ with polynomials $P,Q$, $Q\ne0$.
+
+  (b) If $P$ and $Q$ have no common zero and $\frac PQ$ is not constant, the degree of this map is $\max(\deg P,\deg Q)$.
+
+  (c) The isomorphisms $\widehat{\mathbb C}\to\widehat{\mathbb C}$ are the maps $z\mapsto\dfrac{az+b}{cz+d}$ with $ad-bc\ne0$. For any three different points there is exactly one of them that sends the points to $0$, $1$, $\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.degree
+  capability: read
+  reason: Know the degree of a map.
+- atom: geo.riemann-surfaces.eg-sphere-torus
+  capability: read
+  reason: Know the sphere as a Riemann surface.
+relations:
+- relation: contrasts-with
+  target: ana.complex.disc-automorphisms
+  reason: The disc has fewer automorphisms, since they must preserve the boundary circle.

@@ -1,0 +1,76 @@
+id: nt.squares.which.proof
+kind: proof
+cluster: nt-squares
+status: draft
+title: Obstruct with one class of primes, build with the others
+gist: Primes that are three modulo four can be divided out only in pairs, and all the other primes are sums of two
+  squares.
+body: |-
+  *The idea*
+
+  If $q$ divides $x^2+y^2$ and not $y$, then $x/y$ is a square root of $-1$ modulo $q$. For $q\equiv3\pmod4$ there is none. So $q$ can enter a sum of two squares only through both squares, and then it enters twice.
+
+  *The argument*
+
+  *Step 1.* If $q\equiv3\pmod4$ is a prime that divides $x^2+y^2$, then $q$ divides $x$ and $y$. Suppose that $q$ does not divide $y$. Then there is an integer $z$ with $yz\equiv1\pmod q$, and
+  $$(xz)^2+1\equiv(xz)^2+(yz)^2=(x^2+y^2)z^2\equiv0\pmod q.$$
+  So $-1$ is a square modulo $q$, against [[nt.reciprocity.minus-one]]. Hence $q$ divides $y$. Then it divides $x^2$, and so it divides $x$. This is part (a).
+
+  *Step 2.* If $n\ge1$ is a sum of two squares and $q\equiv3\pmod4$ is a prime, then the exponent of $q$ in $n$ is even. We use induction on $n$. If $q$ does not divide $n$, the exponent is $0$. This covers $n=1$. If $q$ divides $n=x^2+y^2$, then by the first step $x=qx'$ and $y=qy'$, and $n=q^2n'$ with $n'=x'^2+y'^2$ and $1\le n'<n$. The exponent of $q$ in $n'$ is even by the induction hypothesis, and the exponent in $n$ is greater by $2$.
+
+  *Step 3.* If all primes $q\equiv3\pmod4$ have even exponents in $n$, then $n$ is a sum of two squares. Collect the prime factors of $n$ in pairs of equal primes as far as possible. This writes $n=m^2k$, where $m\ge1$ and $k$ is a product of different primes, namely of those with an odd exponent in $n$. By hypothesis each of them is $2$ or is $1$ modulo $4$. Now $2=1^2+1^2$, the primes that are $1$ modulo $4$ are sums of two squares by [[ring.gauss.fermat]], and the empty product is $1=1^2+0^2$. By [[nt.squares.brahmagupta]] the product $k$ is a sum $a^2+b^2$. Hence $n=(ma)^2+(mb)^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.which
+requires:
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Know that $-1$ is not a square modulo a prime $q\equiv3\pmod4$.
+- atom: ring.gauss.fermat
+  capability: apply
+  reason: Write a prime that is $1$ modulo $4$ as a sum of two squares.
+- atom: nt.squares.brahmagupta
+  capability: apply
+  reason: Multiply sums of two squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $q\equiv3\pmod4$ is a prime that divides $x^2+y^2$, then $q$ divides $x$ and $y$.
+  title: Such a prime divides both numbers
+- id: s2
+  output: If $n\ge1$ is a sum of two squares and $q\equiv3\pmod4$ is a prime, then the exponent of $q$ in $n$ is
+    even.
+  title: The exponents are even
+  after:
+  - s1
+- id: s3
+  output: If all primes $q\equiv3\pmod4$ have even exponents in $n$, then $n$ is a sum of two squares.
+  title: Build the sum
+hypotheses:
+- hypothesis: $q\equiv3\pmod4$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $q$ is prime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $n\ge1$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The exponents of all primes $q\equiv3\pmod4$ are even, in one direction of (b).
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/SumsOfSquares/Which.lean
+  declaration: Arche.Lessons.SumsOfSquares.Which.criterion
+  scope: For primes congruent to three modulo four, inversion in ZMod proves divisibility of both integer coordinates.
+    Strong induction gives even exponents for positive n, and the squarefree decomposition and product identity
+    give the converse.

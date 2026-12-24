@@ -1,0 +1,35 @@
+id: ring.divisibility.proper
+kind: definition
+cluster: ring-divisibility
+status: draft
+title: Proper divisibility with the unit convention
+gist: A divisor is proper when no unit takes it to the dividend.
+body: |-
+  In a commutative ring $R$ with identity, $a$ **properly divides** $b$ if $a\mid b$ and there is no unit $u$ with $b=ua$. Here the excluded relation is being unit related as in [[ring.factors.unit-related]]. Roman calls this relation association. Aluffi uses association for mutual divisibility as in [[ring.factors.associates]], which can hold even without a unit multiplier.
+
+  For example, $2$ divides $-2$ in $\mathbb Z$. The elements are different, but the divisor is not proper because $-1$ is its own inverse and $-2=(-1)2$.
+
+  In contrast, $2$ properly divides $6$ in $\mathbb Z$. Indeed $6=2\cdot3$, and cancellation makes $3$ the only multiplier. It cannot be a unit since $3x=1$ has no integer solution.
+
+  The strict inclusion test for principal ideals works for all pairs precisely in a strongly associate ring, by [[ring.divisibility.ideal-test]]. Every integral domain has this property by [[ring.factors.domain-strong]].
+requires:
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Exclude every unit multiplier when testing properness.
+- atom: ring.factors.associates
+  capability: read
+  reason: Keep ordinary divisibility separate from the two conventions for association.
+- atom: ring.factors.domain-strong
+  capability: apply
+  reason: Specialise the strict inclusion test to domains.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: ring.factors.false-unit-multiple.witness-continuous-functions
+  reason: In the interval example equal ideals can have generators that properly divide each other.
+- relation: illuminates
+  target: ring.divisibility.ideal-test
+  reason: Compare the definition by unit multiples with the test by strict containment.

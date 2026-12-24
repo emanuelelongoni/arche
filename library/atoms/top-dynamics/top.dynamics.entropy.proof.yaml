@@ -1,0 +1,53 @@
+id: top.dynamics.entropy.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Orbits become words
+gist: For sequences two orbits can be distinguished in a given time exactly if two words are different.
+body: |-
+  *The idea*
+
+  The distance of two sequences is at least $2^{-m}$ if they differ in one of the first $m+1$ places.
+
+  *The argument*
+
+  *Step 1.* The number $s_n(\varepsilon)$ is finite, and it does not decrease if $\varepsilon$ becomes smaller. So the limit exists. By continuity each point has a neighbourhood in which any two points satisfy $d(T^ix,T^iy)<\varepsilon$ for all $i<n$. Finitely many of these cover $X$, and each contains at most one of the points.
+
+  *Step 2.* Part (a) holds. Let $g:X\to Y$ be a conjugacy from $T$ to $S$ and $\varepsilon>0$. By [[top.compact.heine-cantor]] there is $\delta>0$ such that $d(gx,gy)\ge\varepsilon$ implies $d(x,y)\ge\delta$. So points that are separated for $S$ and $\varepsilon$ come from points that are separated for $T$ and $\delta$. So $h(S)\le h(T)$. Exchange the roles.
+
+  *Step 3.* Part (b) holds. Let $m\ge0$. Two sequences satisfy $d(\sigma^ix,\sigma^iy)\ge2^{-m}$ for some $i<n$ exactly if they differ in one of the first $n+m$ places. So $s_n(2^{-m})=w_{n+m}$. A word of length $n+n'$ consists of a word of length $n$ and one of length $n'$, and both occur, since $\sigma(X)\subseteq X$. So $w_{n+n'}\le w_nw_{n'}$, and by [[ana.series.fekete]] $\frac{\ln w_n}n$ has a limit. For every $m$ the limit of $\frac{\ln w_{n+m}}n$ is the same number. For all sequences $w_n=k^n$. Now use (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.dynamics.entropy
+requires:
+- atom: ana.series.fekete
+  capability: apply
+  reason: Show that the limit exists.
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: Use that a homeomorphism of compact spaces is uniformly continuous.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $s_n(\varepsilon)$ is finite, and it does not decrease if $\varepsilon$ becomes smaller.
+  title: Finite numbers
+- id: s2
+  output: Part (a) holds.
+  title: Conjugate systems
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Sequences
+lean:
+  path: lean/Arche/Lessons/Dynamics/Entropy.lean
+  declaration: Arche.Lessons.Dynamics.Entropy.entropyFormula
+  scope: Finite covers bound separated sets, and uniform continuity transports them under conjugacy. Prefix separation,
+    subadditivity and the shifted limits give subshift entropy and distinguish full shifts, with the outer limit
+    taken through decreasing positive radii.

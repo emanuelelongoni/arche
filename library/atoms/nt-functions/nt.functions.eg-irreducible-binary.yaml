@@ -1,0 +1,56 @@
+id: nt.functions.eg-irreducible-binary
+kind: example
+cluster: nt-functions
+status: draft
+title: Irreducible polynomials over the field with two elements
+gist: The formula predicts how many there are, and up to degree four a list confirms it.
+body: |-
+  *The numbers*
+
+  For $q=2$ the formula gives
+
+  - $N_1=2$,
+  - $N_2=\frac12(4-2)=1$,
+  - $N_3=\frac13(8-2)=2$,
+  - $N_4=\frac14(16-4)=3$,
+  - $N_5=\frac15(32-2)=6$,
+  - $N_6=\frac16(64-8-4+2)=9$.
+
+  For $n=4$ the divisor $4$ contributes nothing, because $\mu(4)=0$.
+
+  *The list*
+
+  - Degree $1$: $X$ and $X+1$.
+  - Degree $2$: $X^2+X+1$.
+  - Degree $3$: $X^3+X+1$ and $X^3+X^2+1$.
+  - Degree $4$: $X^4+X+1$, $X^4+X^3+1$ and $X^4+X^3+X^2+X+1$.
+
+  *One factorisation*
+
+  The degrees that divide $4$ are $1,2,4$. Over the field with two elements $X^{16}-X$ is the product
+  $$X(X+1)(X^2+X+1)(X^4+X+1)(X^4+X^3+1)(X^4+X^3+X^2+X+1).$$
+  The degrees add up to $1+1+2+4+4+4=16$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.irreducible-count
+  capability: apply
+  reason: Compute $N_n$ for $q=2$.
+relations:
+- relation: illuminates
+  target: nt.functions.irreducible-count.proof-factor-one-polynomial
+  reason: It writes out the factorisation for $n=4$.
+parts:
+- id: the-numbers
+  title: The numbers
+- id: the-list
+  title: The list
+- id: one-factorisation
+  title: One factorisation
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/IrreducibleBinary.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.IrreducibleBinary.binary
+  scope: The divisor identity gives all six counts over ZMod 2. Coefficient cases and cardinalities establish the
+    four complete lists, and expansion checks the factorisation of X^16 − X.

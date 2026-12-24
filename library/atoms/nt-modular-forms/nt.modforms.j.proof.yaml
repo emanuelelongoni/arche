@@ -1,0 +1,58 @@
+id: nt.modforms.j.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: A lattice is determined by two numbers
+gist: The numbers g₂ and g₃ determine Weierstrass's function by its differential equation, and its poles are the
+  lattice.
+body: |-
+  *The idea*
+
+  A value that is not taken would give a cusp form of weight $0$.
+
+  *The argument*
+
+  *Step 1.* Each $c\in\mathbb C$ is a value of $j$. Otherwise $E_4^3-c\Delta$ has no zero in $\mathbb H$, and its value at $\infty$ is $1$. So $\frac\Delta{E_4^3-c\Delta}$ is a modular form of weight $0$ with the value $0$ at $\infty$. By [[nt.modforms.structure]] it is $0$, a contradiction.
+
+  *Step 2.* If $j(z)=j(w)$, then $z$ and $w$ lie in the same orbit. For a lattice $\Lambda$ let $g_2(\Lambda)$ and $g_3(\Lambda)$ be as in [[ana.elliptic.equation]]. For $\Lambda_z=\mathbb Zz+\mathbb Z$ they are fixed nonzero multiples of $E_4(z)$ and $E_6(z)$. For $\mu\ne0$ we have $g_2(\mu\Lambda)=\mu^{-4}g_2(\Lambda)$ and $g_3(\mu\Lambda)=\mu^{-6}g_3(\Lambda)$. As $j(z)=j(w)$ and $\Delta\ne0$, there is $\mu$ with $\mu^{-12}=\frac{\Delta(w)}{\Delta(z)}$. Then $\mu^{-12}E_4(z)^3=E_4(w)^3$ and, by $E_6^2=E_4^3-1728\Delta$, $\mu^{-12}E_6(z)^2=E_6(w)^2$. Multiplication of $\mu$ by a $12$-th root of unity $\zeta$ multiplies $\mu^{-4}$ by any third root of unity and $\mu^{-6}$ by $\pm1$, independently of each other. So one can choose $\mu$ with $g_2(\mu\Lambda_z)=g_2(\Lambda_w)$ and $g_3(\mu\Lambda_z)=g_3(\Lambda_w)$.
+
+  These numbers determine $\wp$. Differentiation of $\wp'^2=4\wp^3-g_2\wp-g_3$ gives $\wp''=6\wp^2-\frac{g_2}2$. Write $\wp=z^{-2}+\sum_{r\ge1}c_rz^{2r}$. The first equation gives $c_1=\frac{g_2}{20}$, $c_2=\frac{g_3}{28}$, and the second one determines all further $c_r$ one after the other, because the coefficient of $z^{2r-2}$ is $(2r(2r-1)-12)c_r$ on one side and a polynomial in $c_1,\ldots,c_{r-2}$ on the other one. So both lattices have the same $\wp$ near $0$ and everywhere. The lattice is the set of its poles. So $\mu\Lambda_z=\Lambda_w$. Then $\mu z$ and $\mu$ are a basis of $\Lambda_w$, so $w=a\mu z+b\mu$ and $1=c\mu z+d\mu$ with an integer matrix of determinant $\pm1$, and $w=\frac{az+b}{cz+d}$. As $w,z\in\mathbb H$, the determinant is $1$.
+
+  *Step 3.* Part (b) holds. Subtract a suitable multiple of $j^N$, so that the pole at $q=0$ has a smaller order, and so on. In the end there remains a form of weight $0$ that is a constant.
+
+  *Step 4.* Part (c) holds. Let $z_0\in\mathbb H$, and let $r$ be the order of the zero of $j-j(z_0)$ at $z_0$. By [[ana.complex.local-form]] $j(z)=j(z_0)+(z-z_0)^rg(z)$ with a holomorphic $g$ and $g(z_0)\ne0$. Near $z_0$ the function $g$ has a holomorphic $r$-th root, and $h(z)=(z-z_0)g(z)^{1/r}$ has the derivative $h'(z_0)\ne0$. So $h$ is injective near $z_0$, and $j(z)=j(z_0)+h(z)^r$. So each value near $j(z_0)$ and different from it is taken at exactly $r$ points. These are in one orbit by the second step. Only finitely many $\gamma\in\Gamma$ move a point of a small neighbourhood of $z_0$ to a point of this neighbourhood, and for a small neighbourhood they fix $z_0$. So $r$ is at most the number of the maps $z\mapsto\gamma z$ that fix $z_0$. On the other hand let $\gamma$ be such a map and $z_1$ a point near $z_0$. The points $\gamma z_1$ are near $z_0$, have the same value of $j$ and are different for different maps, if $z_1$ is not one of the fixed points, which are isolated. So $r$ is this number. We may assume $z_0\in\mathcal F$. If $\gamma$ with the last row $(c,d)$ fixes $z_0$, then $|cz_0+d|=1$. If $c=0$, the map is the identity. Otherwise $|c|=1$, because $\operatorname{Im}z_0\ge\frac{\sqrt3}2$. Change the sign of $\gamma$ if necessary, so that $c=1$. The equation $z_0^2+(d-a)z_0-b=0$ has the two roots $z_0$ and $\overline{z_0}$. So $2\operatorname{Re}z_0=a-d$ is one of $0,1,-1$, and $|z_0|^2=-b$ is an integer. From $1=|z_0+d|^2=|z_0|^2+d(a-d)+d^2\ge|z_0|^2$ we get $|z_0|=1$. So $z_0$ is $i$, $\varrho$ or $\varrho+1$. For $i$ the maps are the identity and $S$, for $\varrho$ the powers of $z\mapsto-\frac1{z+1}$. These are $2$ and $3$ maps. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.modforms.j
+requires:
+- atom: ana.elliptic.equation
+  capability: apply
+  reason: Recover a lattice from the coefficients of its cubic.
+- atom: nt.modforms.structure
+  capability: apply
+  reason: Know that forms of weight zero are constant.
+- atom: ana.complex.local-form
+  capability: apply
+  reason: Count nearby points with the same value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each $c\in\mathbb C$ is a value of $j$.
+  title: Every value is taken
+- id: s2
+  output: If $j(z)=j(w)$, then $z$ and $w$ lie in the same orbit.
+  title: Different orbits have different values
+- id: s3
+  output: Part (b) holds.
+  title: Polynomials in j
+- id: s4
+  output: Part (c) holds.
+  title: Orders of the zeros
+  after:
+  - s2

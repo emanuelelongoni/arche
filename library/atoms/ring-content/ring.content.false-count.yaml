@@ -1,0 +1,27 @@
+id: ring.content.false-count
+kind: refuted-claim
+cluster: ring-content
+status: draft
+title: Counting primes when zero powers are allowed
+gist: Allowing a zero exponent can change the number of displayed primes even for the fraction $1$.
+body: Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]].
+  The claim is that expressions for the same nonzero fraction by a base unit and pairwise nonassociate primes
+  as in [[ring.content.fraction]] have the same number of displayed primes even if zero exponents are allowed.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Require unique factorisation even for the proposed length test.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Include the identity of the fraction field among the values.
+- atom: ring.content.fraction
+  capability: read
+  reason: Remove the nonzero exponent condition from a reduced expansion.
+relations:
+- target: ring.content.expansion
+  reason: Dropping zero powers restores the length assertion.
+  relation: illuminates

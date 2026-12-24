@@ -1,0 +1,21 @@
+id: ring.euclid.sum-bound
+kind: statement
+cluster: ring-euclid
+status: draft
+title: The norm test for unique division
+gist: Unique division is equivalent to bounding the norm of every nonzero sum by the larger summand norm.
+body: |-
+  In a Euclidean pair $(R,\delta)$ of [[ring.euclid.norm]], unique division in [[ring.euclid.unique-division]] holds exactly when
+  $$\delta(x+y)\le\max\{\delta(x),\delta(y)\}$$
+  for all $x,y$ with $x,y,x+y$ nonzero.
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: All three norms must be defined.
+- atom: ring.euclid.unique-division
+  capability: read
+  reason: Require agreement for every allowed pair.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []

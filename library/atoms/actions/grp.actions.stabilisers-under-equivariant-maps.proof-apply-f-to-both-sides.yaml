@@ -3,19 +3,33 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the proposition on equivariant maps.**
+  *The idea*
 
-  *Idea.* Apply $f$ to an equation $g \cdot x = x$, or to the set $G \cdot x$, and move $g$ out with equivariance.
+  Apply $f$ to an equation $g \cdot x = x$, or to the set $G \cdot x$, and move $g$ out with equivariance.
 
-  *Part 1.* For $g \in G$ and $x \in X$: $f'(f(g \cdot x)) = f'(g \cdot f(x)) = g \cdot f'(f(x))$, using equivariance of $f$ and then of $f'$. If $f$ is a bijection, let $y \in Y$ and $x = f^{-1}(y)$; then $f(g \cdot x) = g \cdot f(x) = g \cdot y$, and applying $f^{-1}$ gives $g \cdot f^{-1}(y) = f^{-1}(g \cdot y)$. The identity map is an isomorphism, so isomorphism of actions is reflexive; by what was just shown it is symmetric and transitive. $\mathrm{Aut}_G(X)$ contains the identity and is closed under composition and inverses, so it is a subgroup of $\mathrm{Sym}(X)$.
+  *The argument*
 
-  *Part 2.* If $g \cdot x = x$ then $g \cdot f(x) = f(g \cdot x) = f(x)$, so $G_x \le G_{f(x)}$. If $f$ is injective and $g \cdot f(x) = f(x)$, then $f(g \cdot x) = f(x)$, so $g \cdot x = x$; then the two stabilisers are equal.
+  *Step 1.* If $f' \colon Y \to W$ is equivariant, so is $f' \circ f$. For $g \in G$ and $x \in X$: $f'(f(g \cdot x)) = f'(g \cdot f(x)) = g \cdot f'(f(x))$, using equivariance of $f$ and then of $f'$.
 
-  *Part 3.* $f(G \cdot x) = \lbrace f(g \cdot x) : g \in G \rbrace = \lbrace g \cdot f(x) : g \in G \rbrace = G \cdot f(x)$. If $x \in X^L$ then $\ell \cdot f(x) = f(\ell \cdot x) = f(x)$ for every $\ell \in L$, so $f(x) \in Y^L$.
+  *Step 2.* If $f$ is a bijection, $f^{-1}$ is equivariant. Let $y \in Y$ and $x = f^{-1}(y)$; then $f(g \cdot x) = g \cdot f(x) = g \cdot y$, and applying $f^{-1}$ gives $g \cdot f^{-1}(y) = f^{-1}(g \cdot y)$.
 
-  *Part 4.* By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-index]]), $|G \cdot x| = [G : G_x]$ and $|G \cdot f(x)| = [G : G_{f(x)}]$. By part 2, $G_x \le G_{f(x)} \le G$, so $[G : G_x] = [G : G_{f(x)}]\,[G_{f(x)} : G_x]$ ([[grp.cosets.index-multiplicative]]); since the left side is finite, both factors are finite, and $[G : G_{f(x)}]$ divides $[G:G_x]$.
+  *Step 3.* Isomorphism of actions is an equivalence relation, and $\mathrm{Aut}_G(X)$ is a subgroup of $\mathrm{Sym}(X)$. The identity map is an isomorphism, so isomorphism of actions is reflexive; by Steps 1 and 2 it is symmetric and transitive. $\mathrm{Aut}_G(X)$ contains the identity and is closed under composition and inverses, so it is a subgroup of $\mathrm{Sym}(X)$. Steps 1 to 3 are part 1 of [[grp.actions.stabilisers-under-equivariant-maps]].
 
-  *Part 5.* Apply part 2 to $f$ and to $f^{-1}$, which is equivariant by part 1: $G_x \le G_{f(x)} \le G_{f^{-1}(f(x))} = G_x$. By part 3 for $f$ and $f^{-1}$, $f$ maps each orbit onto an orbit and is injective, so the two orbits have the same size. The kernel is the intersection of all the stabilisers ([[grp.actions.kernel-is-intersection-of-stabilisers]]); as $x$ runs over $X$, $f(x)$ runs over $Y$, and $G_{f(x)} = G_x$, so the two intersections are equal. By part 3, $f$ maps $X^L$ into $Y^L$ and $f^{-1}$ maps $Y^L$ into $X^L$, so $f$ restricts to a bijection between them. $\blacksquare$
+  *Step 4.* $G_x \le G_{f(x)}$, with equality if $f$ is injective. If $g \cdot x = x$ then $g \cdot f(x) = f(g \cdot x) = f(x)$, so $G_x \le G_{f(x)}$. If $f$ is injective and $g \cdot f(x) = f(x)$, then $f(g \cdot x) = f(x)$, so $g \cdot x = x$; then the two stabilisers are equal. This is part 2.
+
+  *Step 5.* $f(G \cdot x) = G \cdot f(x)$. Indeed $f(G \cdot x) = \lbrace f(g \cdot x) : g \in G \rbrace = \lbrace g \cdot f(x) : g \in G \rbrace = G \cdot f(x)$.
+
+  *Step 6.* For $L \le G$, $f$ maps $X^L$ into $Y^L$. If $x \in X^L$ then $\ell \cdot f(x) = f(\ell \cdot x) = f(x)$ for every $\ell \in L$, so $f(x) \in Y^L$. Steps 5 and 6 are part 3.
+
+  *Step 7.* If $G \cdot x$ is finite, then $G \cdot f(x)$ is finite and its size divides $|G \cdot x|$. By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-index]]), $|G \cdot x| = [G : G_x]$ and $|G \cdot f(x)| = [G : G_{f(x)}]$. By Step 4, $G_x \le G_{f(x)} \le G$, so $[G : G_x] = [G : G_{f(x)}]\,[G_{f(x)} : G_x]$ ([[grp.cosets.index-multiplicative]]); since the left side is finite, both factors are finite, and $[G : G_{f(x)}]$ divides $[G:G_x]$. This is part 4.
+
+  *Step 8.* If $f$ is an isomorphism, $G_{f(x)} = G_x$. Apply Step 4 to $f$ and to $f^{-1}$, which is equivariant by Step 2: $G_x \le G_{f(x)} \le G_{f^{-1}(f(x))} = G_x$.
+
+  *Step 9.* An isomorphism maps each orbit onto an orbit of the same size. By Step 5 for $f$ and $f^{-1}$, $f$ maps each orbit onto an orbit and is injective, so the two orbits have the same size.
+
+  *Step 10.* The two actions have the same kernel. The kernel is the intersection of all the stabilisers ([[grp.actions.kernel-is-intersection-of-stabilisers]]); as $x$ runs over $X$, $f(x)$ runs over $Y$, and $G_{f(x)} = G_x$, so the two intersections are equal.
+
+  *Step 11.* $|X^L| = |Y^L|$ for every $L \le G$. By Step 6, $f$ maps $X^L$ into $Y^L$ and $f^{-1}$ maps $Y^L$ into $X^L$, so $f$ restricts to a bijection between them. Taking for $L$ the subgroup generated by one element $g$ gives the points fixed by $g$, since a point fixed by $g$ is fixed by every power of $g$. Steps 8 to 11 are part 5. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 314
@@ -32,6 +46,7 @@ scope_review: reconciled
 references:
 - grp.actions.kernel-is-intersection-of-stabilisers
 - grp.actions.orbit-stabiliser-index
+- grp.actions.stabilisers-under-equivariant-maps
 - grp.cosets.index-multiplicative
 annotations:
   uses_note:
@@ -54,3 +69,108 @@ requires:
 - atom: grp.actions.kernel-is-intersection-of-stabilisers
   capability: apply
   reason: Use equality of all corresponding stabilisers to obtain equality of kernels.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The sets $X^L$ and the points fixed by one element are compared across the map.
+title: Applying the map to both sides
+gist: Each claim follows by applying the map to a fixing equation or to an orbit and moving the group element
+  outside; for an isomorphism the same is done with the inverse map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The five parts of the statement are taken in order, and the last is the earlier ones applied twice.
+steps:
+- id: s1
+  title: Composites
+  output: If $f' \colon Y \to W$ is equivariant then $f' \circ f$ is equivariant.
+- id: s2
+  title: Inverses
+  output: If $f$ is a bijection then $f^{-1}$ is equivariant.
+- id: s3
+  title: An equivalence relation and a group
+  output: Isomorphism of actions of $G$ is an equivalence relation, and $\mathrm{Aut}_G(X) \le \mathrm{Sym}(X)$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Stabilisers
+  output: $G_x \le G_{f(x)}$ for every $x \in X$, with equality if $f$ is injective.
+- id: s5
+  title: Orbits
+  output: $f(G \cdot x) = G \cdot f(x)$ for every $x \in X$.
+- id: s6
+  title: Fixed points
+  output: $f(X^L) \subseteq Y^L$ for every $L \le G$.
+- id: s7
+  title: Orbit sizes
+  output: If $G \cdot x$ is finite, then $G \cdot f(x)$ is finite and $|G \cdot f(x)|$ divides $|G \cdot x|$.
+  after:
+  - s4
+- id: s8
+  title: Stabilisers under an isomorphism
+  output: If $f$ is an isomorphism of actions, $G_{f(x)} = G_x$ for every $x \in X$.
+  after:
+  - s2
+  - s4
+- id: s9
+  title: Orbits under an isomorphism
+  output: If $f$ is an isomorphism of actions, it maps each orbit onto an orbit of the same size.
+  after:
+  - s2
+  - s5
+- id: s10
+  title: Kernels under an isomorphism
+  output: If $f$ is an isomorphism of actions, the actions on $X$ and $Y$ have the same kernel.
+  after:
+  - s8
+- id: s11
+  title: Fixed points under an isomorphism
+  output: If $f$ is an isomorphism of actions, $|X^L| = |Y^L|$ for every $L \le G$, and each $g \in G$ fixes
+    as many points of $X$ as of $Y$.
+  after:
+  - s2
+  - s6
+hypotheses:
+- hypothesis: G acts on X and Y, and f from X to Y is equivariant
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s5
+  - s6
+  note: These steps move a group element across f. The later steps use equivariance only through them.
+- hypothesis: G acts on W and f' from Y to W is equivariant (part 1)
+  used_in:
+  - s1
+- hypothesis: f is a bijection (second clause of part 1; part 5)
+  used_in:
+  - s2
+  - s8
+  - s9
+  - s10
+  - s11
+  note: s2 needs the inverse map to exist; s8 to s11 apply an earlier step to the inverse, and s10 also uses
+    that f(x) runs over all of Y.
+- hypothesis: f is injective (the equality in part 2)
+  used_in:
+  - s4
+  note: Only for the reverse inclusion.
+- hypothesis: The orbit of x is finite (part 4)
+  used_in:
+  - s7
+  note: It makes both factors of the tower law whole numbers.
+- hypothesis: L is a subgroup of G (parts 3 and 5)
+  used_in:
+  - s6
+  - s11
+  note: The argument of s6 uses only that L is a set of elements of G; s11 takes L to be the subgroup generated
+    by one element.
+- hypothesis: G is finite
+  used_in: []
+  note: Not assumed. s7 compares indices by the tower law, which holds for cardinals.
+lean:
+  path: lean/Arche/Lessons/Actions/TransitiveRoutes.lean
+  declaration: Arche.Lessons.Actions.TransitiveRoutes.maps
+  scope: "Steps 1–11 give composition, inverse, the equivalence laws and automorphism subgroup, stabilisers, orbits, fixed sets, finite orbit divisibility by relative index, and the isomorphism conclusions. Equal sizes are witnessed by equivalences."

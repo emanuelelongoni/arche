@@ -1,0 +1,20 @@
+id: logic.real.seventeen
+kind: statement
+cluster: logic-real
+status: draft
+title: Hilbert's seventeenth problem
+gist: A polynomial without negative values is a sum of squares of rational functions.
+body: (Artin) Let $R$ be a real closed field and let $f\in R[X_1,\ldots,X_n]$ satisfy $f(x)\ge0$ for all $x\in R^n$.
+  Then $f$ is a sum of squares in the field $R(X_1,\ldots,X_n)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.real.transfer
+  capability: read
+  reason: Know that statements can be moved between real closed fields.
+relations:
+- relation: contrasts-with
+  target: ring.roots.false-sum-squares
+  reason: Squares of polynomials are not enough for two variables.

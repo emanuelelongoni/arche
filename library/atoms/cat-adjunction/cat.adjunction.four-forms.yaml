@@ -1,0 +1,32 @@
+id: cat.adjunction.four-forms
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Four ways to say that a functor has a left adjoint
+gist: A bijection of arrows, a unit with a counit, universal arrows, and representing objects are the same information.
+body: |-
+  The arrows between two objects are assumed to form a set in all categories. Let $G:\mathcal D\to\mathcal C$ be a functor. The following are equivalent.
+
+  (a) There are a functor $F:\mathcal C\to\mathcal D$ and an adjunction $F\dashv G$, given by natural bijections $\mathcal D(FA,B)\cong\mathcal C(A,GB)$.
+
+  (b) For every object $A$ of $\mathcal C$ there is a *universal arrow* $u:A\to GX$: for every $f:A\to GB$ there is exactly one $h:X\to B$ with $f=G(h)u$.
+
+  (c) There are a functor $F:\mathcal C\to\mathcal D$ and natural transformations $\eta:1\Rightarrow GF$ and $\varepsilon:FG\Rightarrow1$ with $\varepsilon_{FA}F(\eta_A)=1_{FA}$ and $G(\varepsilon_B)\eta_{GB}=1_{GB}$.
+
+  (d) For every object $A$ of $\mathcal C$ the functor $B\mapsto\mathcal C(A,GB)$ is representable.
+
+  The bijection in (a), the unit in (c) and the universal arrow in (b) determine each other by $h\mapsto G(h)\eta_A$ and $u=\eta_A$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.adjoint.hom
+  capability: read
+  reason: Know adjunctions as bijections of arrows.
+- atom: cat.adjoint.unit-counit
+  capability: read
+  reason: Know units and counits.
+- atom: cat.yoneda.representation
+  capability: read
+  reason: Know representable functors.

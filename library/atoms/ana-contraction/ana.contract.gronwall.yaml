@@ -1,0 +1,18 @@
+id: ana.contract.gronwall
+kind: statement
+cluster: ana-contraction
+status: draft
+title: Grönwall's inequality
+gist: A quantity that is bounded by its own accumulated past grows at most exponentially.
+body: |-
+  Let $u:[a,b]\to\mathbb R$ be continuous, let $A$ be a real number and $L\ge0$. If
+  $$u(t)\le A+L\int_a^tu(s)\,ds\qquad\text{for all }t\in[a,b],$$
+  then $u(t)\le Ae^{L(t-a)}$ for all $t\in[a,b]$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.fundamental-one
+  capability: read
+  reason: Know the derivative of an integral.

@@ -1,0 +1,135 @@
+id: ring.crt.values-at-one-and-minus-one.proof
+kind: proof
+cluster: ring-crt
+status: draft
+proves: ring.crt.values-at-one-and-minus-one
+title: Replace every polynomial by a + bx
+gist: Modulo x² − 1 only the sum of the even coefficients and the sum of the odd ones matter, and the two values are their sum and difference.
+body: |-
+  *The idea*
+
+  Modulo $x^2-1$ the square of $x$ counts as $1$. So every even power of $x$ can be replaced by $1$ and every odd power by $x$, and any polynomial becomes $a+bx$. Its values at $1$ and $-1$ are $a+b$ and $a-b$. All the questions are now about these two numbers. The integers differ from the rationals at one point only: to recover $a$ and $b$ from their sum and difference we must divide by $2$.
+
+  *The argument*
+
+  Let $A$ be $\mathbb Z$ or $\mathbb Q$.
+
+  *Step 1.* The map $\varepsilon_A$ is a ring homomorphism. By [[ring.poly.evaluation]], substituting $1$ and substituting $-1$ are ring homomorphisms from $A[x]$ to $A$. They are the two coordinates of $\varepsilon_A$. Sums, products and the identity of $A\times A$ are formed in each coordinate, so $\varepsilon_A$ preserves them too.
+
+  *Step 2.* For each $f=\sum_n c_nx^n$ in $A[x]$ there is a $q\in A[x]$ with
+  $$f=a+bx+q\cdot(x^2-1),\qquad a=\sum_{n\text{ even}}c_n,\quad b=\sum_{n\text{ odd}}c_n.$$
+  Lowering an exponent by $2$ changes a power of $x$ by a multiple of $x^2-1$, because
+  $$x^{n+2}-x^n=x^n(x^2-1).$$
+  Repeat this until the exponent is $0$ or $1$. It follows that $x^n-1$ is a multiple of $x^2-1$ for every even $n$, and $x^n-x$ is one for every odd $n$. Multiply the difference for $x^n$ by $c_n$ and add over the finitely many $n$ with $c_n\ne0$. The sum is $f-(a+bx)$, and it is a multiple of $x^2-1$.
+
+  *Step 3.* In the notation of step 2, $\varepsilon_A(f)=(a+b,\ a-b)$, and the kernel of $\varepsilon_A$ is $(x^2-1)$. The polynomial $x^2-1$ has the value $0$ at $1$ and at $-1$. Since $\varepsilon_A$ is a ring homomorphism, it sends every multiple of $x^2-1$ to $(0,0)$. So $f$ and $a+bx$ have the same two values, which are $a+b$ and $a-b$, and $(x^2-1)$ is contained in the kernel. Conversely, suppose $\varepsilon_A(f)=(0,0)$. Then $a+b=0$ and $a-b=0$. Adding and subtracting gives $2a=0$ and $2b=0$, hence $a=b=0$. Then $f=q\cdot(x^2-1)$ lies in $(x^2-1)$. This proves (a).
+
+  *Step 4.* The image of $\varepsilon_{\mathbb Z}$ is $D$. By step 3 the two values of $f\in\mathbb Z[x]$ differ by $(a+b)-(a-b)=2b$, and $b$ is an integer. So the image is contained in $D$. Conversely, let $(u,v)\in D$. Then $u-v=2b$ for an integer $b$. Put $a=v+b$. The polynomial $a+bx$ has integer coefficients, and its values are $a+b=v+2b=u$ at $1$ and $a-b=v$ at $-1$. So $(u,v)$ is in the image. By [[ring.forced.image]] a ring homomorphism induces an isomorphism from the quotient by its kernel to its image. With (a) this proves (b).
+
+  *Step 5.* The only idempotents of $\mathbb Z[x]/(x^2-1)$ are the classes of $0$ and $1$. The isomorphism in (b) preserves squares, so it is enough to find the idempotents of $D$. Suppose $(u,v)\in D$ and $(u,v)^2=(u,v)$. Then $u^2=u$, so $u(u-1)=0$. A product of two nonzero integers is nonzero, so $u$ is $0$ or $1$, and in the same way $v$ is $0$ or $1$. That leaves four pairs. The pairs $(1,0)$ and $(0,1)$ are not in $D$, because their coordinates differ by an odd number. The pairs $(0,0)$ and $(1,1)$ are in $D$ and are idempotent. They are the images of the classes of $0$ and $1$. This proves (c).
+
+  *Step 6.* The map $\varepsilon_{\mathbb Q}$ is onto. Let $u,v\in\mathbb Q$, and put $a=\tfrac12(u+v)$ and $b=\tfrac12(u-v)$. Then $a+bx\in\mathbb Q[x]$ has the values $a+b=u$ and $a-b=v$. By (a) and [[ring.forced.image]], $\mathbb Q[x]/(x^2-1)\cong\mathbb Q\times\mathbb Q$. The pair $(1,0)$ gives $a=b=\tfrac12$, which is the polynomial $\tfrac12(1+x)$. The pair $(0,1)$ gives $a=\tfrac12$ and $b=-\tfrac12$, which is $\tfrac12(1-x)$. This proves (d). $\blacksquare$
+
+  *Remarks*
+
+  The representative $a+bx$ was found by lowering exponents, so division of polynomials with remainder was not needed.
+
+  Steps 1 and 2 work with coefficients in any commutative ring. The converse in step 3 needs $2a=0$ to imply $a=0$, and it fails without that. Over $\mathbb Z/2$ the points $1$ and $-1$ are the same, and $x-1$ has the value $0$ there although it is not a multiple of $x^2-1$.
+
+  The parity condition is the condition of [[ring.crt.image]] for the ideals $(x-1)$ and $(x+1)$ of $\mathbb Z[x]$ and two constants $u,v$. Their sum contains $2=(x+1)-(x-1)$, so it contains every even integer. Each of its elements has an even value at $1$, since $x-1$ has the value $0$ there and $x+1$ has the value $2$. So the constant $u-v$ lies in the sum exactly when it is even.
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Substitution at 1 and at −1 respects sums and products, which gives step 1 and the vanishing of all multiples of x² − 1 in step 3.
+- atom: ring.poly.degree
+  capability: apply
+  reason: Write a polynomial as a finite sum of coefficients times powers of x, and multiply powers of x in step 2.
+- atom: ring.ideals.principal
+  capability: apply
+  reason: Identify the ideal generated by x² − 1 with the set of its multiples in step 3.
+- atom: ring.forced.image
+  capability: apply
+  reason: Pass from the kernel and the image to the isomorphisms in steps 4 and 6.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Conclude from u(u − 1) = 0 that the integer u is 0 or 1 in step 5.
+- atom: ring.split.notation
+  capability: apply
+  reason: Test idempotence by comparing a pair with its square in step 5.
+relations:
+- relation: illuminates
+  target: ring.crt.image
+  reason: The last remark finds the parity condition a second time, as membership of a constant in the sum of (x − 1) and (x + 1).
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+  reason: They say where the number 2 matters and recover the parity condition from the sum of two ideals.
+steps:
+- id: homomorphism
+  title: Check each coordinate
+  output: The map $\varepsilon_A$ is a ring homomorphism.
+- id: reduce
+  title: Lower the exponents
+  output: Each $f=\sum_n c_nx^n$ equals $a+bx+q\cdot(x^2-1)$ for some $q\in A[x]$, where $a$ is the sum of the $c_n$ with $n$ even and $b$ the sum of those with $n$ odd.
+- id: kernel
+  title: Find the kernel
+  output: In the same notation $\varepsilon_A(f)=(a+b,\ a-b)$, and the kernel of $\varepsilon_A$ is $(x^2-1)$.
+  after:
+  - homomorphism
+  - reduce
+- id: integer-image
+  title: Find the image over the integers
+  output: The image of $\varepsilon_{\mathbb Z}$ is $D$, so $\mathbb Z[x]/(x^2-1)\cong D$.
+  after:
+  - kernel
+- id: idempotents
+  title: Test the four possible pairs
+  output: The only idempotents of $\mathbb Z[x]/(x^2-1)$ are the classes of $0$ and $1$.
+  after:
+  - integer-image
+- id: rational-image
+  title: Divide by two
+  output: The map $\varepsilon_{\mathbb Q}$ is onto, and $\tfrac12(1+x)$ and $\tfrac12(1-x)$ go to $(1,0)$ and $(0,1)$.
+  after:
+  - kernel
+hypotheses:
+- hypothesis: The coefficient ring $A$ is $\mathbb Z$ or $\mathbb Q$.
+  used_in:
+  - homomorphism
+  - reduce
+  - kernel
+  note: The first two steps use only that $A$ is commutative. The kernel step also uses that $2a=0$ implies $a=0$ in $A$.
+- hypothesis: In parts (b) and (c) the coefficients are integers.
+  used_in:
+  - integer-image
+  - idempotents
+- hypothesis: In part (d) the coefficients are rational.
+  used_in:
+  - rational-image
+  note: It is used to divide by $2$.
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: Steps 3, 4 and 6 find the kernel and the image of the map and read off the quotient.
+  span:
+  - kernel
+  - rational-image
+lean:
+  path: lean/Arche/Lessons/Rings/SeveralRemaindersValues.lean
+  declaration: Arche.Rings.SeveralRemaindersValues.evaluation
+  scope: >-
+    Parts (a) to (d), including both induced ring isomorphisms and
+    the images of the two rational classes. Two-step induction lowers
+    powers using X^(n+2) − X^n = X^n(X² − 1), then sums over the
+    support to obtain the even and odd coefficient sums. The kernel
+    argument isolates cancellation of 2. The integer range is D by
+    its proved parity criterion. Factor each coordinate equation and
+    test all four idempotent candidates. Interpolate over the rationals
+    using halves. No polynomial division is used.

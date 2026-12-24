@@ -1,0 +1,54 @@
+id: grp.symmetric.branching.proof
+kind: proof
+cluster: grp-symmetric
+status: draft
+title: Take away the last number
+gist: Removing the largest number from its row is a map of representations, and the rows are treated one after the
+  other.
+body: |-
+  *The idea*
+
+  In a standard tableau $n$ stands at the end of a row that can lose a box.
+
+  *The argument*
+
+  Let $r_1<\cdots<r_m$ be the rows of $\lambda$ from which a box can be removed, and $\lambda^i$ the partition that remains if this is done in row $r_i$. Let $\theta_i:M^\lambda\to M^{\lambda^i}$ send a tabloid to the tabloid without $n$, if $n$ is in row $r_i$, and to $0$ otherwise. This commutes with $S_{n-1}$.
+
+  *Step 1.* Let $t$ be a standard tableau with $n$ in row $r_i$, and let $t'$ be $t$ without $n$. Then $\theta_ie_t=e_{t'}$ and $\theta_je_t=0$ for $j>i$. In the tabloids $\pi\{t\}$ with $\pi\in C_t$ the number $n$ stays in its column, so it lies in row $r_i$ or above. It lies in row $r_i$ exactly if $\pi$ fixes $n$, that is, if $\pi\in C_{t'}$.
+
+  *Step 2.* The branching rule holds. Let $W_i$ be the set of all $x\in S^\lambda$ with $\theta_jx=0$ for all $j>i$. Then $0\subseteq W_1\subseteq\cdots\subseteq W_m=S^\lambda$, and these spaces are mapped to themselves by $S_{n-1}$. The kernel of $\theta_i$ on $W_i$ is $W_{i-1}$, with $W_0$ the common kernel of all $\theta_j$ in $S^\lambda$. By the first step $\theta_i(W_i)$ contains all $e_{t'}$ for standard tableaux $t'$ of $\lambda^i$, so it contains $S^{\lambda^i}$. So
+  $$\dim S^\lambda=\dim W_0+\sum_i\dim\theta_i(W_i)\ge\sum_if^{\lambda^i}=f^\lambda.$$
+  The last equation holds because $n$ is in one of the rows $r_i$ in each standard tableau. As $\dim S^\lambda=f^\lambda$, we have $W_0=0$ and $\theta_i(W_i)=S^{\lambda^i}$. By complete reducibility $S^\lambda$ is isomorphic to the direct sum of the $W_i/W_{i-1}\cong S^{\lambda^i}$.
+
+  *Step 3.* The claim on lines holds. The modules $S^\mu$ in the sum are not isomorphic to each other, so the decomposition is unique. Repeat it down to $S_1$. The parts belong to the chains $\varnothing\lessdot\lambda^{(1)}\lessdot\cdots\lessdot\lambda$, that is, to standard tableaux. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.symmetric.branching
+requires:
+- atom: grp.symmetric.classification
+  capability: apply
+  reason: Compare dimensions.
+- atom: grp.extensions.complete-reducibility
+  capability: apply
+  reason: Split the filtration.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $t$ be a standard tableau with $n$ in row $r_i$, and let $t'$ be $t$ without $n$.
+  title: Removing the number n
+- id: s2
+  output: The branching rule holds.
+  title: The dimensions
+  after:
+  - s1
+- id: s3
+  output: The claim on lines holds.
+  title: Lines
+  after:
+  - s2

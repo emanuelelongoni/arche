@@ -1,0 +1,58 @@
+id: x.ring.ideals.without-one.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Restrict the allowed multipliers
+gist: Every ideal is a subring when no identity condition is imposed.
+body: |-
+  *Answer*
+
+  Every ideal passes the subring test without an identity requirement, but a subring need not be an ideal. In a ring with identity, only the whole ring can be both an ideal and a subring containing that identity.
+
+  *The argument*
+
+  *Step 1.* The ideal is a subring under the weaker convention. An ideal $I$ already has the required additive subgroup structure. For multiplication the ideal test allows the left factor to be any element of the ambient ring. Restrict that choice to $I$ itself. Then
+  $$x,y\in I\quad\Longrightarrow\quad x\in R,\ y\in I\quad\Longrightarrow\quad xy\in I.$$
+  The converse fails even under this weaker convention. The integers form a subring of $\mathbb Q$, but multiplying their member $1$ by $1/2$ gives $1/2\notin\mathbb Z$.
+
+  *Step 2.* With the ambient identity required, only $R$ qualifies. The extra test is $1_R\in I$. By [[ring.ideals.unit]] that forces $I=R$, which does pass both tests. $\blacksquare$
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Restrict left absorption to factors from the subset.
+- atom: ring.seq.conventions
+  capability: apply
+  reason: Separate internal closure from the additional identity requirement.
+- atom: ring.ideals.unit
+  capability: apply
+  reason: Apply the unit argument at $1$ under the second convention.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+solves: x.ring.ideals.without-one
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check internal multiplication
+  output: The ideal is a subring under the weaker convention.
+- id: s2
+  title: Restore the identity requirement
+  output: With the ambient identity required, only $R$ qualifies.
+hypotheses:
+- hypothesis: I is an ideal.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Only the second convention requires the ambient identity.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/BasicIdeals.lean
+  declaration: Arche.BasicIdeals.conventions
+  scope: Constructs the nonunital subring, proves the unital subring equivalence and excludes the integer image
+    in the rationals from the ideals.

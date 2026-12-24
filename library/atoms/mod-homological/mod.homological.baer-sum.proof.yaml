@@ -1,0 +1,39 @@
+id: mod.homological.baer-sum.proof
+kind: proof
+cluster: mod-homological
+status: draft
+title: Lift to both at once
+gist: A projective module over the quotient maps to both extensions, and so to their sum.
+body: |-
+  *The idea*
+
+  Let $0\to K\to P\to C\to0$ be exact with $P$ projective. The class of $E$ is given by a lift $\varphi:P\to E$ of $P\to C$ and its restriction $u:K\to A$.
+
+  *The argument*
+
+  *Step 1.* $E+E'$ is an extension of $C$ by $A$. The map to $C$ is well defined and surjective, because $p$ and $p'$ are surjective. Let $[(e,e')]$ go to $0$. Then $e,e'\in A$, and $(e,e')-(e+e',0)=(-e',e')$. So $[(e,e')]=[(e+e',0)]$ comes from $A$. If $[(a,0)]=0$, then $(a,0)=(b,-b)$ for some $b\in A$, so $a=0$.
+
+  *Step 2.* The class of $E+E'$ is the sum of the classes. Let $\varphi:P\to E$ and $\varphi':P\to E'$ be lifts with the restrictions $u$ and $u'$ to $K$. Then $x\mapsto[(\varphi(x),\varphi'(x))]$ is a lift $P\to E+E'$. On $K$ it is $[(u(x),u'(x))]=[(u(x)+u'(x),0)]$. So it restricts to $u+u'$. The other claims follow, because $\operatorname{Ext}(C,A)$ is a group and $0$ belongs to the split extension. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: mod.homological.baer-sum
+requires:
+- atom: mod.exact.extensions
+  capability: apply
+  reason: Read off the class of an extension from a lift.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $E+E'$ is an extension of $C$ by $A$.
+  title: An extension
+- id: s2
+  output: The class of $E+E'$ is the sum of the classes.
+  title: The class
+  after:
+  - s1

@@ -2,12 +2,33 @@ id: grp.sylow.false-one-orbit-of-size-prime-to-p
 kind: refuted-claim
 cluster: sylow
 status: draft
+title: More than one orbit can have size prime to p
+gist: Wielandt's proof needs one orbit of size prime to $p$ among the subsets of size $p^n$, and there may be several.
 body: |-
-  **False: "when $G$ translates its subsets of size $p^n$, exactly one orbit has size prime to $p$."**
+  *The false claim*
 
-  *Why it is tempting.* In both cases of the pair there is exactly one, and Wielandt's proof needs only one.
+  When $G$ translates its subsets of size $p^n$, exactly one orbit has size prime to $p$.
+
+  *Why it is tempting*
+
+  In both cases of [[grp.sylow.pair-subsets-of-s3-and-c6]] there is exactly one, and Wielandt's proof ([[grp.sylow.existence.proof-wielandt-subsets]]) needs only one.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The two groups of order $6$ worked first each have a single such orbit.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 406
   last: 414
-references: []
+references:
+- grp.sylow.existence.proof-wielandt-subsets
+- grp.sylow.pair-subsets-of-s3-and-c6
+relations:
+- relation: contrasts-with
+  target: grp.sylow.existence.proof-wielandt-subsets
+  reason: The proof shows that at least one orbit has size prime to $p$; the claim turns that into exactly one.
+- relation: contrasts-with
+  target: grp.sylow.pair-subsets-of-s3-and-c6
+  reason: In both of its cases, $S_3$ with subsets of size $3$ and $C_6$ with subsets of size $2$, exactly one orbit has size prime to $p$, which is what suggests the claim.

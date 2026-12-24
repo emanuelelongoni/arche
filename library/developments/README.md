@@ -1,0 +1,74 @@
+# Readings
+
+**The word.** On 22 December 2026 the owner chose *reading* for what this folder calls a development. Pages and new prose say "reading". The IDs (`dev.*`), this folder, most tools and the Lean paths keep the old word, and so does the older part of this file. A *lesson* stays what the [glossary](../../GLOSSARY.md) says: a reading as one student actually receives it. (`lean/Arche/Lessons/` holds certificates of atoms and has nothing to do with either.)
+
+**Proposed format.** The first eight were written for the first inquiry ("uniform fibres", mapped in [docs/vision/level-2-map.md](../../docs/vision/level-2-map.md)). The format is the one the [gluing trial](../../docs/vision/gluing-trial.md) arrived at; the owner has not ruled on it and no schema validates it yet. Write a development only on a ticket.
+
+A development is a sustained piece of exposition that cites atoms and carries its own prose ([glossary](../../GLOSSARY.md)). The source is Markdown with YAML front matter (`id`, `title`, `purpose`, `assumes`) and three line directives:
+
+| Directive | Shows |
+|---|---|
+| `::atom <id>` | The atom's body |
+| `::problem <id>` | A problem, with its solution atom folded away |
+| `::check <name>` | An interactive check, read from `<id>/checks/<name>.yaml` |
+
+Beside the source, a directory named by the development's ID holds what belongs to it alone:
+
+- `checks/check-NN.yaml`: the checks, dependent atoms whose IDs extend the development's. Each records `about` (an atom, and optionally a step), `capability`, `form`, the question, the answer key under a key named by the form, an `explanation` shown after answering, and `lean` (the certificate's file, declaration, scope and status). They are never listed in a cluster.
+- `mathematics.yaml`: every mathematical claim that the reading makes in its own prose and that no atom states, with its Lean certificate (R16 of [the vision](../../docs/vision/vision.md)). One entry per claim: `id` (`m1`, `m2`, …), `place` (the heading or the first words of the passage), `claim` (the statement, complete with its hypotheses) and `lean` (`path`, `declaration`, `scope`, as on a check). A worked number, or a step that only applies an atom already cited there, needs no entry.
+- `proof-structure.yaml`: what the development observes about the proofs it shows and no atom holds. Steps, the hypotheses each step uses and technique spans now belong on the proof atom ([the contract](../CONTRACT.md)); a sidecar entry that an atom has taken over is deleted, not kept beside it.
+
+The Lean certificates of the checks and of the claims in `mathematics.yaml` are under `lean/Arche/Developments/`. A certificate of a claim follows the argument in the prose. A unit of a higher level keeps the same file beside its own source.
+
+To read one:
+
+```sh
+python3 tools/render_development.py library/developments/<id>.md
+```
+
+This writes `<id>.html` beside the source. The page loads its typesetting from a CDN, so it needs a network connection; with `--assets DIR` (holding marked 12.0.2 and KaTeX 0.16.11 files, see the tool's docstring) it inlines them and works offline. The HTML is a build product and is not committed.
+
+## The new form (prototype)
+
+The owner asked on 22 December 2026 for a new way of writing these, to be refined on prototypes. The first two are `dev.grp.cosets.lagrange.equal-cosets` and `dev.grp.cosets.product-formula.ambiguity`; the others keep the old form until the owner says otherwise. How it looks is in [web/DESIGN.md](../../web/DESIGN.md), "A reading"; read it in the web app, since `tools/render_development.py` does not know these forms.
+
+| In the source | On the page |
+|---|---|
+| `:::atom <id> \| <title>` … `:::` | The atom **in the reading's own words**. Its name is a link to the page with everything about it. |
+| `[a phrase][^name]`, and `[^name]: …` below | A note in the margin beside the phrase. A line `![figure]` in it shows `<id>/figures/figure.svg`. |
+| `:::pause` question `+++` answer `:::` | A question to stop at, with the answer folded. The answer may be left out. |
+| `::proofs <name>` | The map of proofs described in `<id>/figures/<name>.yaml` |
+| `::live <name> key=value …` | Something that computes in the page, from `web/components/study/objects.tsx`: `pairs` (all products of two subsets), `translates` (a subset of $\mathbb{Z}/n$, moved about) |
+
+**What an adapted atom may do.** Leave out, reorder, rename, and choose the case the reading needs. It may not say more than its atom proves; if it has to, the library is missing an atom, so ask for it.
+
+**How a reading goes.** It follows someone thinking, not a theorem being filed.
+
+- Begin with something one can see, and let the question come from it. A definition arrives when it is wanted.
+- At each fork say what the choices are and why this one is taken. Where a wrong turn teaches something, take it, and say what it taught.
+- A statement may come after its proof. Where the argument is how one would find the statement, argue in prose, and let the statement gather what was found. Where a reader needs to know the aim first, state it first.
+- When a proof ends, ask what it used and what it did not. When one seems too short, try it where the conclusion is false.
+- Say each thing once. What a reader must remember, they meet again in words, not by number: "a coset can be named by any of its elements", never "condition (iii)".
+- Speak of the mathematics. The page never mentions the library, its atoms, the reading itself, a book or a chapter.
+- End with what to take away, as habits and not as a summary.
+- Aim at half the length of the old form.
+
+**Check the reading, not only the mathematics.**
+
+1. `python3 tools/lint_readings.py <id>` finds references to things that are far off or not on the page, talk about the library, books, repeated sentences, and lists that run along a line.
+2. Give the page to a fresh reader, an agent that has not seen the source, as screenshots of one screen each, to be read in order and never turned back. It reports what it no longer had in mind, what it read twice, and what stuck.
+3. Look at it at 1440, 1100 and 390 px. Nothing scrolls sideways.
+4. In a map of proofs, read each strut as a claim: what stands lower must suffice for what stands on it. "The products agree when" does not carry a count that needs "exactly when".
+
+## Writing a development
+
+These rules differ from the ones for atoms in `AGENTS.md`, and win for this work.
+
+- **Branch and pull request.** Branch from the inquiry's integration branch named in your ticket (for the first inquiry, `origin/claude/inquiry-uniform-fibres`), and open the draft pull request against that branch, not `main`.
+- **Who writes what.** Opus 5.6 writes the development. The check certificates are simple and are written by Sonnet 5.6 subagents in the writer's session, briefed with [docs/agents/lean-check-brief.md](../../docs/agents/lean-check-brief.md); the writer reads each Lean statement against its check and builds the files. Lean beyond a check goes to Codex. GPT-6.3 Astra reviews the mathematics on the pull request, and the writer answers each item there.
+- **Voice.** A good textbook for a mathematically serious adult: patient, exact, motivated. There is a current question and a memory of what came before, and a definition is withheld until it is wanted. The prose is yours; in the old form atoms are shown as they stand, and in the new form they are told in the reading's words.
+- **Say no more than the atoms prove.** Every error the first reviews found was in the writer's own prose or a check's explanation: "need not" turned into "does not", a claim about later developments, a qualification dropped. Each sentence of yours that asserts mathematics is either an atom's statement, or is argued where it stands and entered with its certificate in `mathematics.yaml`.
+- **Checks.** Five to ten, where the mathematics calls for one, each with `about`, a capability from the seven, a `form`, an answer key and an explanation. The question has a determinate answer and the key accepts every correct one. Each has a Lean certificate: the keyed answer is right and each other option is wrong.
+- **Atoms are not yours to edit.** Where an atom needs changing or is missing, open one issue, "Atom requests from <development id>", and work around the gap in prose. Requests are triaged before anything is written ([an example](../../docs/commissions/uniform-fibres-atoms-round-2.md)).
+- **When an atom you show is edited**, the editor brings your development into line in the same pull request; `python3 tools/lint_atom_edits.py` lists the developments each changed atom is shown in.
+- **Before the pull request:** render the page and answer each check right and wrong; run the validators in `AGENTS.md` and the Lean build of your files. The pull request puts judgement calls first, then the mathematics you added in prose, then each place the format was awkward. Your full report goes on the pull request; a note to a coordinating session carries the link.

@@ -1,0 +1,74 @@
+id: x.ring.gcd.max-counterexample.solution
+kind: solution
+cluster: gcd-domains
+status: draft
+title: A maximal member of the nonprincipal family
+gist: A nonempty family of all nonprincipal ideals admits a maximal member, since a generator of a chain union
+  would occur in the chain.
+body: |-
+  *Answer*
+
+  There is such an $M$. The family is nonempty by assumption and unions of chains stay in it.
+
+  *The argument*
+
+  *Step 1.* The union $U$ of a nonempty chain of nonprincipal ideals is again a nonprincipal ideal. The chain theorem [[ring.ideals.chain]] makes $U$ an ideal. If $U=(u)$ then $u$ occurs in a member $K$ of the chain. Since $K$ contains every multiple of $u$ by [[ring.factors.associates]], we have $(u)\subseteq K\subseteq U$, making $K$ principal. This contradicts the choice of a chain of nonprincipal ideals. Hence $U$ is nonprincipal.
+
+  *Step 2.* Some nonprincipal $M$ has only principal strict enlargements. The family of nonprincipal ideals is nonempty and every chain in the sense of [[grp.order.chains-and-antichains]] has its union in that family. Applying [[grp.order.zorn-for-set-families]] as in [[ring.gcd.max-counterexample]] gives a maximal member of this family. Any larger nonprincipal ideal would violate maximality. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: Supply an inclusion-maximal ideal in the chosen family.
+- atom: ring.gcd.max-counterexample
+  capability: apply
+  reason: Match maximality with the required condition on larger ideals.
+- atom: ring.factors.associates
+  reason: Trap the multiples of the proposed union generator in the member containing it.
+  capability: apply
+- atom: grp.order.chains-and-antichains
+  reason: Use the nonempty chain convention in applying Zorn’s lemma to this family.
+  capability: apply
+- atom: ring.ideals.chain
+  capability: apply
+  reason: Form an ideal from the nonempty chain before testing its principality.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Keep the chain bound nonprincipal
+  output: The union $U$ of a nonempty chain of nonprincipal ideals is again a nonprincipal ideal.
+- id: s2
+  title: Choose a maximal member
+  output: Some nonprincipal $M$ has only principal strict enlargements.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  note: The ideal argument needs only a commutative ring with identity.
+- hypothesis: Every prime ideal is principal.
+  used_in: []
+  note: This assumption explains why a nonprincipal ideal fails the prime test. The chain bound does not use
+    it.
+- hypothesis: A nonprincipal ideal exists.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.maximalCounter
+  scope: Zorn on nonprincipal ideals with generator capture in each nonempty chain.
+solves: x.ring.gcd.max-counterexample
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: Check the union bound before choosing a maximal ideal in the family.
+  span:
+  - s1
+  - s2

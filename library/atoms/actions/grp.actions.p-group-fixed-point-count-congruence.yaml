@@ -4,6 +4,8 @@ cluster: actions
 status: draft
 body: |-
   If a group $G$ of order $p^n$, with $p$ prime and $n\ge0$, acts on a finite set $X$, then $|X^G|\equiv|X|\pmod p$.
+
+  Here $X^G$ is the set of points fixed by every element of $G$ ([[grp.actions.fixed-points]]). This is the congruence of [[grp.actions.fixed-point-congruence]], which states it together with the assertion that every orbit has size a power of $p$ and says where each hypothesis is used. It is a statement of its own so that a proof which reaches the congruence without finding the sizes of the orbits of $G$ has an exact target.
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 123
@@ -11,6 +13,7 @@ source:
 references:
 - grp.actions.fixed-points
 - grp.foundations.order-of-group
+- grp.actions.fixed-point-congruence
 requires:
 - atom: grp.actions.fixed-points
   capability: read
@@ -22,3 +25,5 @@ relations:
 - relation: specialises
   target: grp.actions.fixed-point-congruence
   reason: This isolates the fixed-point congruence from the separate classification of all orbit sizes.
+title: The fixed-point congruence without the orbit sizes
+gist: The congruence by itself, as the target of proofs that do not determine the orbit sizes.

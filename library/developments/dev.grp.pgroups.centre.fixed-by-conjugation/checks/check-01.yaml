@@ -1,0 +1,32 @@
+id: dev.grp.pgroups.centre.fixed-by-conjugation.check-01
+development: dev.grp.pgroups.centre.fixed-by-conjugation
+about:
+  atom: grp.actions.conjugation-action-properties
+capability: apply
+form: table
+question: |-
+  Let $D_4$ act on itself by conjugation. Conjugation by $r$ fixes each $r^i$ and sends $r^i s$ to $r^{i+2} s$; conjugation by $s$ sends $r^i$ to $r^{-i}$ and $r^i s$ to $r^{-i} s$. Every element is a product of copies of $r$ and $s$, so these rules determine every orbit. For each element below, give the number of elements in its orbit and the number of elements in its stabiliser.
+table:
+  columns: ["Elements in the orbit", "Elements in the stabiliser"]
+  rows:
+  - label: "$e$"
+    answers: [1, 8]
+  - label: "$r$"
+    answers: [2, 4]
+  - label: "$r^2$"
+    answers: [1, 8]
+  - label: "$s$"
+    answers: [2, 4]
+  - label: "$rs$"
+    answers: [2, 4]
+explanation: |-
+  The identity is fixed by every conjugation. Conjugation by $r$ fixes $r$ and conjugation by $s$ sends it to $r^{-1} = r^3$, so the orbit of $r$ is $\lbrace r, r^3 \rbrace$. Both rules fix $r^2$, since $r^{-2} = r^2$. Conjugation by $r$ sends $s$ to $r^2 s$ and conjugation by $s$ fixes it; both rules carry $r^2 s$ to $s$ or to itself, so the orbit of $s$ is $\lbrace s, r^2 s \rbrace$. In the same way the orbit of $rs$ is $\lbrace rs, r^3 s \rbrace$.
+
+  The stabiliser of $x$ is the set of elements that commute with $x$. For $e$ and $r^2$ it is all of $D_4$. The elements commuting with $r$ are the four powers of $r$. Those commuting with $s$ are $e, r^2, s, r^2 s$, and those commuting with $rs$ are $e, r^2, rs, r^3 s$. In each row the two numbers multiply to $8$.
+lean:
+  path: lean/Arche/Developments/PgroupsCentreFixedByConjugation/Check01.lean
+  declaration: Arche.Developments.PgroupsCentreFixedByConjugation.Check01.certificate
+  scope: "Computes all five orbit and stabiliser sizes by conjugation in DihedralGroup 4, with r a rotation of order four and s a reflection. The geometric interpretation as square symmetries is assumed."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

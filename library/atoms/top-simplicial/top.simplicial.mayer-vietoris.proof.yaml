@@ -1,0 +1,39 @@
+id: top.simplicial.mayer-vietoris.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Chains in two parts
+gist: Every chain of the union is a sum of chains in the two parts, and only chains in the intersection can be moved.
+body: |-
+  *The idea*
+
+  Every simplex of $K$ lies in $A$ or in $B$.
+
+  *The argument*
+
+  *Step 1.* The sequence $0\to C_n(A\cap B)\to C_n(A)\oplus C_n(B)\to C_n(K)\to0$ with the maps $c\mapsto(c,-c)$ and $(a,b)\mapsto a+b$ is exact. The second map is surjective, because each simplex lies in $A$ or $B$. If $a+b=0$, then $a=-b$ contains only simplices of $A\cap B$. The maps commute with $\partial$. Use [[mod.exact.long]]. With $C_{-1}=R$ for all four complexes the sequence in degree $-1$ is $0\to R\to R^2\to R\to0$, which is exact as well. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.mayer-vietoris
+requires:
+- atom: mod.exact.long
+  capability: apply
+  reason: Pass from chains to homology.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sequence $0\to C_n(A\cap B)\to C_n(A)\oplus C_n(B)\to C_n(K)\to0$ with the maps $c\mapsto(c,-c)$ and
+    $(a,b)\mapsto a+b$ is exact.
+  title: A short exact sequence
+lean:
+  path: lean/Arche/Lessons/Simplicial/MayerVietoris.lean
+  declaration: Arche.Lessons.Simplicial.MayerVietoris.longExact
+  scope: Face support gives the intersection and sum of chain modules, and lifting a cycle to a pair gives the connecting
+    map and exactness at all three positions. The long exact sequence argument is expanded on representatives for
+    both conventions, including empty intersections, with bottom surjectivity in endpoint.

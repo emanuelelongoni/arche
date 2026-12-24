@@ -1,0 +1,35 @@
+id: dev.grp.homs.kernel.which-subgroups.check-10
+development: dev.grp.homs.kernel.which-subgroups
+about:
+  atom: grp.homs.surjection-with-multiplying-fibres
+capability: apply
+form: blanks
+question: |-
+  Let $X = \lbrace p, q, r \rbrace$ be a set of three letters and let $f \colon \mathbb{Z}/6 \to X$ be the surjection with
+  $$f(0) = f(3) = p, \qquad f(1) = f(4) = q, \qquad f(2) = f(5) = r .$$
+  Its fibres are the cosets of the subgroup $\lbrace 0, 3 \rbrace$ of the abelian group $\mathbb{Z}/6$, so condition (c) holds, and $X$ carries exactly one operation $\ast$ with $f(a + b) = f(a) \ast f(b)$. Complete the sentence.
+blanks:
+  text: |-
+    In the group $(X, \ast)$ the product $q \ast q$ is {{1}}, the product $q \ast r$ is {{2}}, the identity is {{3}}, and the inverse of $q$ is {{4}}.
+  items:
+  - options: ["p", "q", "r"]
+    answer: 2
+  - options: ["p", "q", "r"]
+    answer: 0
+  - options: ["p", "q", "r"]
+    answer: 0
+  - options: ["p", "q", "r"]
+    answer: 2
+explanation: |-
+  Each product is computed on values of $f$, as in Step 2 of the proof. Since $q = f(1)$ and $r = f(2)$,
+  $$q \ast q = f(1 + 1) = f(2) = r, \qquad q \ast r = f(1 + 2) = f(3) = p .$$
+  The identity is $f(0) = p$ and the inverse of $q = f(1)$ is $f(-1) = f(5) = r$, by conclusion 2 of the statement.
+
+  Another choice of representatives gives the same answers, which is condition (a): for instance $q = f(4)$ and $r = f(5)$ give $q \ast r = f(4 + 5) = f(3) = p$.
+lean:
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check10.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check10.certificate
+  scope: "Numbering p,q,r by 0,1,2 proves existence and uniqueness of the operation. For any group realizing the given values proves the four answers r,p,p,r and excludes both alternatives in each blank. That the unique operation is a group operation comes from the statement and is not proved here."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

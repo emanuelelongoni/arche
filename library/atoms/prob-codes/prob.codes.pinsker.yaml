@@ -1,0 +1,17 @@
+id: prob.codes.pinsker
+kind: statement
+cluster: prob-codes
+status: draft
+title: Pinsker's inequality
+gist: If the relative entropy of two distributions is small, they give almost equal probabilities to all events.
+body: |-
+  Let $p$ and $q$ be distributions on a finite set, with $q(x)>0$ whenever $p(x)>0$. For every subset $A$ of the set
+  $$|p(A)-q(A)|\le\sqrt{\tfrac12D(p\,\|\,q)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.codes.divergence
+  capability: read
+  reason: Know relative entropy.

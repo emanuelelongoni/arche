@@ -1,0 +1,53 @@
+id: ana.lebesgue.brunn-minkowski.proof
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: Cut both bodies in the same ratio
+gist: For two boxes this is the inequality of the means, and a cut reduces many boxes to fewer boxes.
+body: |-
+  *The idea*
+
+  This is a proof of Hadwiger and Ohmann. If a hyperplane cuts $A$ and $B$ in the same ratio, the sums of the parts on each side do not overlap.
+
+  *The argument*
+
+  *Step 1.* The inequality holds for two boxes with sides $a_1,\ldots,a_n>0$ and $b_1,\ldots,b_n>0$. Then $A+B$ is a box with the sides $a_i+b_i$. By the inequality between the geometric and the arithmetic mean [[ana.ineq.amgm]]
+  $$\prod_i\Bigl(\frac{a_i}{a_i+b_i}\Bigr)^{1/n}+\prod_i\Bigl(\frac{b_i}{a_i+b_i}\Bigr)^{1/n}\le\frac1n\sum_i\frac{a_i}{a_i+b_i}+\frac1n\sum_i\frac{b_i}{a_i+b_i}=1.$$
+
+  *Step 2.* It holds if $A$ and $B$ are unions of finitely many closed boxes of positive volume without common interior points. We use induction on the number of all boxes. Let $A$ consist of at least two boxes. Two of them are separated by a hyperplane $x_i=c$. By a translation let $c=0$. Let $A^+,A^-$ be the parts of $A$ with $x_i\ge0$ and $x_i\le0$, where parts of boxes without volume are left out. Each consists of fewer boxes than $A$. Let $\lambda(A^+)=\theta\lambda(A)$, where $0<\theta<1$. Move $B$ in the direction of $x_i$ such that $\lambda(B^+)=\theta\lambda(B)$. Then $B^\pm$ have at most as many boxes as $B$. The sets $A^++B^+$ and $A^-+B^-$ lie on different sides of the hyperplane. With $q=\bigl(\frac{\lambda(B)}{\lambda(A)}\bigr)^{1/n}$ we get by induction
+  $$\lambda(A+B)\ge\sum_\pm\bigl(\lambda(A^\pm)^{1/n}+\lambda(B^\pm)^{1/n}\bigr)^n=\sum_\pm\lambda(A^\pm)(1+q)^n=\lambda(A)(1+q)^n.$$
+  This is the claim. If $A$ is one box and $B$ is not, exchange them.
+
+  *Step 3.* It holds for all compact sets. Let $A_k$ be the union of all closed cubes with side $2^{-k}$ and corners in $2^{-k}\mathbb Z^n$ that meet $A$, and define $B_k$ in the same way. These are finite unions, $A_1\supseteq A_2\supseteq\cdots$ has the intersection $A$, and the same is true for $B$. The intersection of the sets $A_k+B_k$ is $A+B$: if $x=a_k+b_k$ for all $k$, a subsequence of $(a_k,b_k)$ converges to some $(a,b)\in A\times B$ with $a+b=x$. Use the second step and [[ana.measure.continuity]] (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.brunn-minkowski
+requires:
+- atom: ana.ineq.amgm
+  capability: apply
+  reason: Compare the volumes of two boxes.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Pass from boxes to compact sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequality holds for two boxes with sides $a_1,\ldots,a_n>0$ and $b_1,\ldots,b_n>0$.
+  title: Two boxes
+- id: s2
+  output: It holds if $A$ and $B$ are unions of finitely many closed boxes of positive volume without common interior
+    points.
+  title: Finitely many boxes
+  after:
+  - s1
+- id: s3
+  output: It holds for all compact sets.
+  title: Compact sets
+  after:
+  - s2

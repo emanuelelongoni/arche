@@ -1,0 +1,23 @@
+id: x.top.simplicial.tree
+kind: problem
+cluster: top-simplicial
+status: draft
+title: Symmetries of a tree
+gist: Show that every symmetry of a finite tree fixes a vertex or an edge.
+body: A *tree* is a connected graph without closed paths of different edges, with at least one vertex. Show that
+  for every map $\varphi$ of the vertices of a finite tree to themselves that sends neighbours to neighbours there
+  is an edge $\{v,w\}$ with $\varphi(\{v,w\})=\{v,w\}$ or a vertex $v$ with $\varphi(v)=v$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.lefschetz
+  capability: read
+  reason: Know the fixed point theorem for simplicial maps.
+exercises:
+- atom: top.simplicial.lefschetz
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,30 @@
+id: x.ring.nilradical.sum
+kind: problem
+cluster: ring-spectrum
+status: draft
+title: Perturbing a unit
+gist: Determine when adding a nilpotent to an invertible element preserves invertibility.
+body: In a ring with identity [[ring.divisors.ring]] let $u$ be a unit and $r$ nilpotent [[ring.spec.nil]]. Decide
+  whether $u+r$ must be a unit. Treat a commutative ring, an arbitrary ring with $ur=ru$, and an arbitrary ring
+  without this extra hypothesis. Give a counterexample to any false assertion.
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 28
+  last: 28
+references: []
+requires:
+- atom: ring.spec.nil
+  capability: read
+  reason: Read the power hypothesis without assuming a commutative ring.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Test both sides of the inverse equation.
+exercises:
+- atom: ring.spec.powers
+  capability: apply
+- atom: ring.divisors.geometric-inverse
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

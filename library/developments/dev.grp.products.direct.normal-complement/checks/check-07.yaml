@@ -1,0 +1,34 @@
+id: dev.grp.products.direct.normal-complement.check-07
+development: dev.grp.products.direct.normal-complement
+about:
+  atom: grp.products.retraction-gives-direct-factor
+capability: apply
+form: table
+question: |-
+  In each line $N$ is a normal subgroup of $G$. Count the retractions of $G$ onto $N$. By the correspondence in the theorem this is the number of normal complements of $N$. The cyclic groups are written additively; $V_4 = \lbrace e, a, b, ab \rbrace$ is the group of order $4$ in which $a$, $b$ and $ab$ have order $2$.
+table:
+  columns: ['Retractions of $G$ onto $N$']
+  rows:
+  - label: '$G = V_4$, $N = \lbrace e, a \rbrace$'
+    answers: [2]
+  - label: '$G = C_4$, $N = \lbrace 0, 2 \rbrace$'
+    answers: [0]
+  - label: '$G = C_6$, $N = \lbrace 0, 3 \rbrace$'
+    answers: [1]
+  - label: '$G = S_3$, $N = A_3$'
+    answers: [0]
+explanation: |-
+  Line 1. A complement of $\lbrace e, a \rbrace$ has order $2$ and does not contain $a$: it is $\lbrace e, b \rbrace$ or $\lbrace e, ab \rbrace$. Both are normal, the group being abelian. So there are two retractions: one sends $b$ to $e$ and $ab$ to $a$, the other sends $ab$ to $e$ and $b$ to $a$.
+
+  Line 2. The only subgroup of order $2$ in $C_4$ is $N$ itself, so $N$ has no complement and there is no retraction. Directly: a homomorphism $r : C_4 \to N$ has $r(2) = r(1) + r(1)$, which is $0$ whether $r(1)$ is $0$ or $2$, so $r(2) \ne 2$.
+
+  Line 3. A complement has order $3$, and $\lbrace 0, 2, 4 \rbrace$ is the only subgroup of order $3$. It is a normal complement, so there is exactly one retraction; it is $x \mapsto 3x$, which sends $3$ to $9 = 3$ and has kernel $\lbrace 0, 2, 4 \rbrace$.
+
+  Line 4. Let $r : S_3 \to A_3$ be a homomorphism. A transposition $\tau$ has $\tau^2 = e$, so $r(\tau)^2 = e$; in a group of order $3$ the only element with square $e$ is $e$, so $r(\tau) = e$. Since $(1\,2\,3) = (1\,2)(2\,3)$ is a product of two transpositions, $r\bigl((1\,2\,3)\bigr) = e \ne (1\,2\,3)$. So no homomorphism $S_3 \to A_3$ fixes $A_3$, and $A_3$ has no normal complement in $S_3$.
+lean:
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check07.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check07.certificate
+  scope: "Classifies all additive retractions by functions into the indicated subset, giving exactly two distinct maps, none and exactly x ↦ 3x respectively. In S₃ no multiplicative function into the listed A₃ fixes it. Counts follow from exhaustive classification without a separate cardinality operator. The correspondence with normal complements is quoted by the question and not proved."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

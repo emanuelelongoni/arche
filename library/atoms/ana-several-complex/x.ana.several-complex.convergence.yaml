@@ -1,0 +1,26 @@
+id: x.ana.several-complex.convergence
+kind: problem
+cluster: ana-several-complex
+status: draft
+title: Where a double power series converges
+gist: Show that the region of convergence of a power series in two variables is convex in logarithmic coordinates.
+body: |-
+  Let $\sum_{j,k\ge0}c_{jk}z^jw^k$ converge absolutely at $(z,w)=(a,b)$ and at $(z,w)=(a',b')$ with positive numbers $a,b,a',b'$.
+
+  (a) Show that it converges absolutely whenever $|z|\le\sqrt{aa'}$ and $|w|\le\sqrt{bb'}$.
+
+  (b) Let $f$ be holomorphic on $D=\{|z|<1,|w|<1\}$, and suppose that its power series at $0$ converges absolutely at $(4,\frac14)$. Show that $f$ has a holomorphic continuation to $\{|z|<2,|w|<\frac12\}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.several-complex.cauchy
+  capability: read
+  reason: Know power series in several variables.
+exercises:
+- atom: ana.several-complex.cauchy
+  capability: explain
+cue: unnamed
+difficulty:
+- coordination

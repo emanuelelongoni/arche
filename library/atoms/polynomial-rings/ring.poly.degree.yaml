@@ -1,0 +1,25 @@
+id: ring.poly.degree
+kind: definition
+cluster: polynomial-rings
+status: draft
+title: Degree, leading coefficient and monic polynomials
+gist: A nonzero polynomial is monic when its highest nonzero coefficient is 1. The zero polynomial has
+  degree minus infinity.
+body: |-
+  Let $R$ be a ring with identity [[ring.divisors.ring]], possibly noncommutative or zero. In $R[X]$ take $X$ to commute with every coefficient. A polynomial is a finite sum of powers of $X$ with coefficients in $R$. Equality means equality at each coefficient, with absent terms counted as zero. Add coefficientwise and multiply by distributing in the given order, so the coefficient of $X^k$ in $pq$ is $\sum_{i+j=k}p_iq_j$.
+
+  For $p\ne0$, its **degree** $\deg p$ is the greatest index $n$ with $p_n\ne0$. Its **leading coefficient** is $p_n$, and $p$ is **monic** if $p_n=1$. For example, $X^3-2X$ over $\mathbb Z$ is monic of degree $3$, whereas $2X^3-X$ has the same degree but leading coefficient $2$.
+
+  Put $\deg 0=-\infty$. We speak of a leading term only for nonzero polynomials. For every $m\in\mathbb N$ use
+  $$-\infty<m,\qquad m+(-\infty)=(-\infty)+m=(-\infty)+(-\infty)=-\infty.$$
+  Then $\deg(0p)=\deg 0+\deg p$ even if $p=0$. In the zero ring there is only the zero polynomial.
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 6
+  last: 6
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Retain multiplication order for noncommuting coefficients and allow the zero ring.

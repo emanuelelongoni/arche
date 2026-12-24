@@ -2,8 +2,10 @@ id: ring.reduction.converse
 kind: refuted-claim
 cluster: ring-reduction
 status: draft
-body: For every positive prime p and primitive integer polynomial f whose reduction keeps degree,
-  irreducibility of f over ℤ implies irreducibility of its reduction modulo that p.
+body: The claim is that for every positive prime $p$ and primitive integer polynomial $f$ [[ring.content.gcd]]
+  whose coefficientwise [[ring.content.maps]] reduction [[ring.forced.reduction]] keeps the degree [[ring.content.polynomials]],
+  irreducibility [[ring.content.criteria]] of $f$ over $\mathbb Z$ implies irreducibility of its reduction
+  modulo $p$.
 source:
   path: library/sources/A.p310-313.reduction.json
   part: converse
@@ -29,3 +31,5 @@ relations:
 - relation: contrasts-with
   target: ring.reduction.test
   reason: Fix p and reverse only the irreducibility implication.
+title: Must an irreducible polynomial stay irreducible?
+gist: An irreducible primitive integer polynomial can have a reducible prime reduction of unchanged degree.

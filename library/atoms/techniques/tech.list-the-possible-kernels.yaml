@@ -2,8 +2,24 @@ id: tech.list-the-possible-kernels
 kind: technique
 cluster: techniques
 status: draft
-body: 'Study a homomorphism out of G by listing the normal subgroups of G: the kernel is one of them,
-  so a homomorphism out of a simple group is injective or trivial.'
+body: |-
+  *When to use it*
+
+  A homomorphism out of a simple group, or out of a group whose normal subgroups are all known. The question is usually which homomorphisms exist from $G$ into a given group, or whether a given homomorphism must be injective.
+
+  *The method*
+
+  Study a homomorphism out of $G$ by listing the normal subgroups of $G$: the kernel is one of them, so a homomorphism out of a simple group is injective or trivial. In general, let $f \colon G \to H$ be a homomorphism. Its kernel is a normal subgroup of $G$ (part 1 of [[grp.homs.kernel-normal]]), so it is one entry of the list. Take the entries $N$ one at a time. If $\ker f = N$, the non-empty fibres of $f$ are the cosets of $N$ ([[grp.homs.fibres-of-homomorphism]]), so the image of $f$ has exactly as many elements as $N$ has cosets, and it is a subgroup of $H$ ([[grp.homs.kernel-image-subgroups]]). Strike out each $N$ for which $H$ has no such subgroup. The two ends of the list are always present: $\ker f = \lbrace e \rbrace$ means that $f$ is injective ([[grp.homs.injective-iff-trivial-kernel]]), and $\ker f = G$ means that $f$ sends everything to the identity.
+
+  *What to check*
+
+  - The list must be complete. The method concludes from what is absent from the list, so if a normal subgroup is left out, any homomorphism with that kernel is missed.
+  - The list is of normal subgroups of the domain $G$. The group $H$ enters only through the subgroups it has for an image to be.
+  - An entry that survives is a possible kernel, and not yet a homomorphism into $H$: that some $f \colon G \to H$ has that kernel still has to be shown.
+
+  *An application*
+
+  A simple group has two normal subgroups, itself and the trivial subgroup, so the list has two entries and every homomorphism out of the group is injective or trivial. This is the argument of [[grp.homs.homs-from-simple.proof-the-kernel-is-normal]].
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -18,14 +34,30 @@ details:
   - grp.sylow.simple-of-order-60
   - grp.permutations.aut-of-sn
   - grp.linear.exceptional-isomorphisms
+  - grp.homs.homs-from-simple.proof-the-kernel-is-normal
   near:
   - tech.compare-the-order-with-n-factorial
   - tech.show-normal-as-a-kernel
 requires:
 - atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Part 1 is why the kernel must be one of the normal subgroups listed.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Once the kernel is fixed, it gives the number of values of the homomorphism as the number of
+    cosets of the kernel.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Translates the entry consisting of the identity alone into injectivity.
+- atom: grp.homs.kernel-image-subgroups
   capability: read
-  reason: Explains why only normal subgroups can occur as kernels.
-references: []
+  reason: The image is a subgroup of the target, which is how the target can exclude a candidate.
+references:
+- grp.homs.fibres-of-homomorphism
+- grp.homs.homs-from-simple.proof-the-kernel-is-normal
+- grp.homs.injective-iff-trivial-kernel
+- grp.homs.kernel-image-subgroups
+- grp.homs.kernel-normal
 relations:
 - relation: catalogue-instance
   target: grp.homs.simple-group
@@ -45,3 +77,24 @@ relations:
 - relation: confusable-with
   target: tech.show-normal-as-a-kernel
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.homs.homs-from-simple.proof-the-kernel-is-normal
+  reason: The proof runs the method on the two normal subgroups of a simple group.
+title: List the possible kernels
+gist: The normal subgroups of the domain are the only candidates for a kernel, so a short list of them
+  is a short list of the shapes a homomorphism can take.
+grain: strategy
+parts:
+- id: cue
+  title: When to use it
+  reason: The method pays only when the list of normal subgroups is short or already known.
+- id: method
+  title: The method
+  reason: Each candidate kernel fixes the size of the image, which is what the target group can refuse.
+- id: checks
+  title: What to check
+  reason: The conclusion is drawn from the absence of other candidates, so completeness of the list carries
+    the whole argument.
+- id: use
+  title: An application
+  reason: For a simple group the list is as short as it can be.

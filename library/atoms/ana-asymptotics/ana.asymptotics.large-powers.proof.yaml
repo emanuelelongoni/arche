@@ -1,0 +1,56 @@
+id: ana.asymptotics.large-powers.proof
+kind: proof
+cluster: ana-asymptotics
+status: draft
+title: Integrate over the right circle
+gist: On the circle through the saddle point the absolute value of the integrand has a single sharp maximum on the
+  real axis.
+body: |-
+  *The idea*
+
+  A coefficient is an integral over a circle with the centre $0$. All circles give the same number. On the circle with the radius $r$ the integrand does not oscillate near its maximum.
+
+  *The argument*
+
+  *Step 1.* The number $r$ exists and is unique. We have $\varphi(x)-x\varphi'(x)=\sum(1-k)c_kx^k$. For $x>0$ this is strictly decreasing from $c_0>0$ to $-\infty$.
+
+  *Step 2.* Let $\chi(\theta)=\frac{\varphi(re^{i\theta})}{\varphi(r)}e^{-i\theta}$. Then $|\chi(\theta)|<1$ for $0<|\theta|\le\pi$, and $\chi(\theta)=1-\frac{\sigma^2}2\theta^2+O(\theta^3)$ for $\theta\to0$. Let $w_k=\frac{c_kr^k}{\varphi(r)}$. These are weights with the sum $1$, and $\chi(\theta)=\sum w_ke^{i(k-1)\theta}$. If $|\chi(\theta)|=1$, all $e^{ik\theta}$ with $w_k>0$ are equal, and equal to $1$, since $w_0>0$. By the assumption on the common divisor $e^{i\theta}=1$. Further $\sum w_kk=\frac{r\varphi'(r)}{\varphi(r)}=1$ and $\sum w_k(k-1)^2=\sum w_kk(k-1)-\sum w_k(k-1)=\sigma^2$. This gives the expansion.
+
+  *Step 3.* The limit holds. We have
+  $$q_n=\frac1{2\pi}\int_{-\pi}^\pi\frac{\varphi(re^{i\theta})^n}{r^ne^{in\theta}}\,d\theta=\Bigl(\frac{\varphi(r)}r\Bigr)^n\frac1{2\pi}\int_{-\pi}^\pi\chi(\theta)^n\,d\theta.$$
+  By the second step the function $\frac{1-|\chi(\theta)|}{\theta^2}$ has the positive limit $\frac{\sigma^2}2$ at $0$ and is positive elsewhere. So by compactness $|\chi(\theta)|\le1-\gamma\theta^2\le e^{-\gamma\theta^2}$ for $|\theta|\le\pi$ with some $\gamma>0$. Put $\theta=\frac u{\sqrt n}$. Then $\chi(\theta)^n\to e^{-\sigma^2u^2/2}$ and $|\chi(\theta)|^n\le e^{-\gamma u^2}$. So $\sqrt n\int\chi^n\,d\theta\to\frac{\sqrt{2\pi}}\sigma$ by [[ana.measure.dominated]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.asymptotics.large-powers
+requires:
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Take the limit after a change of scale.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $r$ exists and is unique.
+  title: The radius
+- id: s2
+  output: Let $\chi(\theta)=\frac{\varphi(re^{i\theta})}{\varphi(r)}e^{-i\theta}$.
+  title: One large value
+  after:
+  - s1
+- id: s3
+  output: The limit holds.
+  title: The limit
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Asymptotics/LargePowers.lean
+  declaration: Arche.Lessons.Asymptotics.LargePowers.largePowers
+  scope: The unique positive radius, positive second-derivative variance and normalized coefficient limit hold for
+    finite nonnegative coefficients with aperiodic support. The proof uses the centered weights, exponential Taylor
+    remainder, compact Gaussian bound, Fourier coefficient integral and dominated convergence.

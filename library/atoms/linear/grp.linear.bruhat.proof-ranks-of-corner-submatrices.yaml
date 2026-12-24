@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A, second half (the permutation is determined; statement 2): the ranks of the lower left corner blocks do not change.**
+  **Proof of [[grp.linear.bruhat-corner-ranks-determine-cells]] (the permutation is determined): the ranks of the lower left corner blocks do not change.**
 
   *Idea.* The operations that $B$ allows mix the rows $i, \dots, n$ among themselves and the columns $1, \dots, j$ among themselves, as far as a lower left corner block can see. So the rank of each such block is the same for every matrix of a double coset, and on a permutation matrix these ranks count ones.
 
@@ -13,7 +13,7 @@ body: |-
 
   *Reading off $w$.* Let $g \in BP_wB$. By the two steps, $r_g(i, j) - r_g(i, j-1)$ is $1$ if $w(j) \ge i$ and $0$ otherwise. So the largest $i$ for which the difference is positive is $w(j)$. This expresses $w$ through numbers that depend only on $g$; so $g$ lies in $BP_wB$ for only one $w$, and the double cosets $BP_wB$, $w \in S_n$, are pairwise different, hence pairwise disjoint. By [[grp.linear.triangular-reduction-to-permutation]] the cells already cover the group, so this gives the disjoint partition.
 
-  If $g$ and $h$ lie in the same double coset they have the same ranks by the first step. Conversely, if $r_g = r_h$ then the formula gives the same $w$ for both, and both lie in $BP_wB$ by the first half. This proves statement 2. $\blacksquare$
+  If $g$ and $h$ lie in the same double coset they have the same ranks by the first step. Conversely, if $r_g = r_h$ then the formula gives the same $w$ for both, and both lie in $BP_wB$ by [[grp.linear.triangular-reduction-to-permutation]]. This proves statement 2 of [[grp.linear.bruhat]]. $\blacksquare$
 source:
   path: lessons/groups/linear/08-borel-and-bruhat.md
   first: 447
@@ -27,6 +27,8 @@ proves: grp.linear.bruhat-corner-ranks-determine-cells
 scope_review: reconciled
 references:
 - grp.cosets.double-coset
+- grp.linear.bruhat
+- grp.linear.bruhat-corner-ranks-determine-cells
 - grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
 - grp.linear.triangular-reduction-to-permutation
 annotations:

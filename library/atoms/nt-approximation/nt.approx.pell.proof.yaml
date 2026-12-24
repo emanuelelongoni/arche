@@ -1,0 +1,69 @@
+id: nt.approx.pell.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Dividing two numbers of the same norm
+gist: Infinitely many good approximations give the same small value, and the quotient of two of them has the value
+  one.
+body: |-
+  *The idea*
+
+  If $p/q$ is a good approximation of $\sqrt d$, then $p^2-dq^2$ is small. So one value $m$ occurs infinitely often. Two numbers $p-q\sqrt d$ with the same value $m$ and the same remainders modulo $m$ can be divided by each other, and the quotient has the value $1$.
+
+  *The argument*
+
+  *Step 1.* There is an integer $m\ne0$ for which infinitely many pairs of integers $p$ and $q\ge1$ without a common prime divisor satisfy $p^2-dq^2=m$. The number $\sqrt d$ is irrational [[nt.approx.root-n]]. By [[nt.approx.criterion]] infinitely many such pairs satisfy $|p-q\sqrt d|<\frac1q$. For them
+  $$|p^2-dq^2|=|p-q\sqrt d|\,|p+q\sqrt d|<\frac1q\Bigl(\frac1q+2q\sqrt d\Bigr)\le1+2\sqrt d.$$
+  So $p^2-dq^2$ takes finitely many values, none of which is $0$. One of them occurs infinitely often.
+
+  *Step 2.* There are two different pairs $(p,q)$ and $(p',q')$ among these and integers $x$ and $y$ with $pp'-dqq'=mx$ and $pq'-qp'=my$, and then $x^2-dy^2=1$. There are only finitely many pairs of remainders modulo $m$. So two different pairs have $p\equiv p'$ and $q\equiv q'\pmod m$. Then $pp'-dqq'\equiv p^2-dq^2\equiv0$ and $pq'-qp'\equiv pq-qp=0\pmod m$. Multiplying out shows
+  $$(pp'-dqq')^2-d(pq'-qp')^2=(p^2-dq^2)(p'^2-dq'^2)=m^2.$$
+  Divide by $m^2$.
+
+  *Step 3.* The number $y$ is not $0$, so $|x|$ and $|y|$ are as required. If $y=0$, then $pq'=qp'$, so $\frac pq=\frac{p'}{q'}$. Both fractions are reduced with positive denominators, so the pairs would be equal. Moreover $x^2=1+dy^2$ gives $x\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.pell
+requires:
+- atom: nt.approx.criterion
+  capability: apply
+  reason: Obtain infinitely many good fractions.
+- atom: nt.approx.root-n
+  capability: apply
+  reason: Know that $\sqrt d$ is irrational.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an integer $m\ne0$ for which infinitely many pairs of integers $p$ and $q\ge1$ without a common
+    prime divisor satisfy $p^2-dq^2=m$.
+  title: One value occurs infinitely often
+- id: s2
+  output: There are two different pairs $(p,q)$ and $(p',q')$ among these and integers $x$ and $y$ with $pp'-dqq'=mx$
+    and $pq'-qp'=my$, and then $x^2-dy^2=1$.
+  title: Divide two of the pairs
+  after:
+  - s1
+- id: s3
+  output: The number $y$ is not $0$, so $|x|$ and $|y|$ are as required.
+  title: The solution is not trivial
+  after:
+  - s2
+hypotheses:
+- hypothesis: $d$ is not a square.
+  used_in:
+  - s1
+- hypothesis: $d\ge1$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Approximation/Pell.lean
+  declaration: Arche.Lessons.Approximation.Pell.existsPositive
+  scope: For positive nonsquare natural d, Mathlib supplies irrationality and infinitely many reduced rational approximations.
+    A bounded nonzero norm repeats infinitely often, matching residues yield integral quotient coefficients, and
+    distinct fractions give a nonzero second coefficient before taking absolute values.

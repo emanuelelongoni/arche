@@ -2,7 +2,9 @@ id: fld.cube.complex
 kind: explanation
 cluster: cube-routes
 status: draft
-body: Quote algebraic closedness of ℂ to place the splitting field inside a common ambient field.
+body: We quote algebraic closedness of $\mathbb C$ [[fld.choices.splitting]] to place the splitting field
+  inside a common ambient field. In particular $X^3-2$ factors completely there. The separate assertion
+  that $\mathbb C$ is an algebraic closure of $\mathbb R$ is also quoted in [[ring.splitting.closures]].
 source:
   path: library/sources/F.p147-150.cube.json
   part: complex
@@ -10,13 +12,17 @@ requires:
 - atom: fld.choices.splitting
   capability: read
   reason: Interpret the split polynomial after mapping coefficients to ℂ.
+- atom: ring.splitting.closures
+  capability: read
+  reason: Distinguish algebraicity over the reals from the existence of complex roots.
 annotations:
   quoted:
-  - Complex.isAlgClosed and IsAlgClosed.splits.
+  - Algebraic closedness of the complex field and splitting there, by Complex.isAlgClosed and IsAlgClosed.splits.
 relations:
 - relation: illuminates
   target: fld.choices.real-facts
-  reason: This is the complex splitting input used among several inputs in the earlier embedding
-    count.
+  reason: This is the complex splitting input used among several inputs in the earlier embedding count.
 references:
 - F.cube.complex
+title: A complex ambient field for the cubic
+gist: Algebraic closedness of the complex numbers puts every root of the rational cubic in a common field.

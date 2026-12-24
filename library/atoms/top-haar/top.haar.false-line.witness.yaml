@@ -1,0 +1,32 @@
+id: top.haar.false-line.witness
+kind: witness
+cluster: top-haar
+status: draft
+title: Infinitely many equal parts
+gist: The line consists of countably many translates of one interval, and equal probabilities cannot add up to one.
+body: |-
+  Let $p=P([0,1))$. Then $P([k,k+1))=p$ for each integer $k$. So $1=P(\mathbb R)=\sum_{k\in\mathbb Z}p$. This sum is $0$ for $p=0$ and infinite for $p>0$.
+
+  *What is true*
+
+  On a compact group there is such a probability, by the theorem on the Haar mean. On $\mathbb R$ the length is invariant, but the whole line has infinite length. Compactness was used when finitely many translates of an open set covered the group.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: top.haar.false-line
+requires:
+- atom: top.haar.false-line
+  capability: read
+  reason: Test the claim with intervals of length one.
+- atom: ana.measure.space
+  capability: apply
+  reason: Add the probabilities of countably many sets.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Haar/FalseLine.lean
+  declaration: Arche.Lessons.Haar.FalseLine.impossible
+  scope: The half-open integer translates partition the real line, and their constant mass sums to zero or infinity,
+    contradicting probability. The contextual remarks about Haar and length measures are outside the refutation.

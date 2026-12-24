@@ -2,7 +2,23 @@ id: ring.divisors.collapse.proof
 kind: proof
 cluster: zero-divisors
 status: draft
-body: If 1 = 0, x = x · 1 = x · 0 = 0. Conversely apply the singleton condition to x = 1.
+title: What happens when zero equals one
+gist: Multiplying the equality of zero and one by any element forces that element to vanish.
+body: |-
+  *The idea*
+
+  The identity reproduces every element by multiplication, while zero sends every element to zero. If the two agree, both descriptions apply to the same product.
+
+  *The argument*
+
+  *Step 1.* Every element vanishes if $1=0$. For any $x$ we have $x=x\cdot1=x\cdot0=0$.
+
+  *Step 2.* Conversely, a singleton ring has $1=0$. Apply the assertion that every element equals zero to $x=1$. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
 source:
   path: library/sources/R.p013-016.zero.json
   part: collapse.proof

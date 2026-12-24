@@ -1,0 +1,35 @@
+id: ring.splitting.gaussian
+kind: statement
+cluster: ring-splitting
+status: draft
+title: The Gaussian rational field
+gist: The complex numbers with rational real and imaginary parts form exactly the field obtained by adjoining
+  the imaginary unit to the rationals.
+body: |-
+  In the chain $\mathbb Q\subseteq\mathbb R\subseteq\mathbb C$ [[fld.choices.real-facts]] take $i^2=-1$ [[lin.turn.fields]]. The field $\mathbb Q(i)$ of [[fld.tower.pair]] is the set of **Gaussian rationals**,
+  $$\mathbb Q(i)=\{a+bi:a,b\in\mathbb Q\}.$$
+  Here adjoining $i$ means taking the smallest subfield containing $\mathbb Q$ and $i$ [[fld.tower.extension]].
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 19
+  last: 19
+references: []
+requires:
+- atom: fld.choices.real-facts
+  capability: read
+  reason: Place the rational numbers inside the complex numbers through the reals.
+- atom: lin.turn.fields
+  capability: read
+  reason: Interpret the imaginary unit in complex arithmetic.
+- atom: fld.tower.pair
+  capability: read
+  reason: Locate the chosen simple extension.
+- atom: fld.tower.extension
+  capability: read
+  reason: Distinguish the generated field from an arbitrary field containing i.
+relations:
+- target: fld.cube.agreement
+  relation: illuminates
+  reason: An embedding fixing the rational coefficients is determined here by the image of the imaginary
+    unit.

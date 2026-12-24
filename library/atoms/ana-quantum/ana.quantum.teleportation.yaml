@@ -1,0 +1,23 @@
+id: ana.quantum.teleportation
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Teleportation
+gist: With a shared Bell state an unknown qubit can be sent by telling two classical bits.
+body: |-
+  Let $U_1=1$, $U_2=X$, $U_3=Z$, $U_4=XZ$, and let $B_j=(U_j\otimes1)\Phi\in\mathbb C^2\otimes\mathbb C^2$.
+
+  (a) $B_1,\ldots,B_4$ is an orthonormal basis, and for every $\psi\in\mathbb C^2$
+  $$\psi\otimes\Phi=\frac12\sum_{j=1}^4B_j\otimes U_j^*\psi\qquad\text{in }\mathbb C^2\otimes\mathbb C^2\otimes\mathbb C^2.$$
+
+  (b) So the following procedure sends a qubit from Alice to Bob. They share $\Phi$. Alice measures her qubit $\psi$ and her part of $\Phi$ in the basis $B_1,\ldots,B_4$. Every outcome $j$ has the probability $\frac14$, whatever $\psi$ is, and then Bob's part is in the state $U_j^*\psi$. Alice tells Bob $j$, and Bob applies $U_j$. Now his part is in the state $\psi$.
+
+  (c) If Alice's qubit is entangled with another system $R$, the state of $R$ and the qubit is also carried over.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.quantum.eg-qubit
+  capability: read
+  reason: Know the Bell state and the matrices X and Z.

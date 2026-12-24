@@ -1,0 +1,19 @@
+id: ring.divisors.false-mixed
+kind: refuted-claim
+cluster: zero-divisors
+status: draft
+title: The unrestricted parity test
+gist: The two parity tests misclassify the zero matrix when applied without the candidate restriction.
+body: |-
+  For every $A=[a,u,b]$ in [[ring.divisors.mixed]], the claim is that $A$ is a left zero divisor exactly when $2\mid a$ or $b=0$, a right zero divisor exactly when $2\mid b$ or $a=0$, and both exactly when $ab=0$ or both integers are even. Use [[ring.divisors.roman]].
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.mixed
+  capability: read
+  reason: Allow arbitrary integer diagonal entries and a residue in the corner.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Check the candidate as well as the existence of a witness.

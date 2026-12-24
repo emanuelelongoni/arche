@@ -1,0 +1,104 @@
+id: nt.functions.irreducible-count.proof-orbits-of-roots
+kind: proof
+cluster: nt-functions
+status: draft
+title: Roots permuted by the Frobenius map
+gist: The roots of an irreducible polynomial form one orbit, and the elements of a finite field are sorted into
+  such orbits.
+body: |-
+  *The idea*
+
+  Let $S$ be the map $x\mapsto x^q$ on an algebraic closure of $F$. It fixes $F$, so it permutes the roots of each polynomial over $F$. The orbits of $S$ are exactly the sets of roots of the irreducible polynomials. Counting the elements of the field with $q^n$ elements by orbits counts irreducible polynomials.
+
+  *The argument*
+
+  Let $\Omega$ be an algebraic closure of $F$, and $K(n)\subseteq\Omega$ the subfield with $q^n$ elements [[fld.finite.context]]. By [[fld.finite.fixed-field]] it consists of the $x$ with $S^n(x)=x$. The map $S$ is a field endomorphism that fixes the elements of $F$ [[fld.finite.quoted-frobenius]]. In particular it is injective.
+
+  *Step 1.* For each $x\in\Omega$ there is an integer $d\ge1$ such that $x,S(x),\ldots,S^{d-1}(x)$ are distinct, and $S^m(x)=x$ holds for $m\ge0$ exactly if $d$ divides $m$. By [[fld.finite.locate]] $x$ lies in some $K(m)$, so $S^m(x)=x$ for some $m\ge1$. Let $d$ be the least such $m$. If $S^i(x)=S^j(x)$ with $0\le i<j<d$, then $S^{j-i}(x)=x$ because $S$ is injective, and $j-i<d$ contradicts the choice of $d$. If $m=dk+r$ with $0\le r<d$, then $S^m(x)=S^r(x)$, and this is $x$ only for $r=0$. We call $d$ the orbit size of $x$.
+
+  *Step 2.* If $x$ has orbit size $d$, then $P_x=\prod_{i=0}^{d-1}\bigl(X-S^i(x)\bigr)$ is an irreducible polynomial in $F[X]$. The map $S$ permutes the factors, since $S^d(x)=x$. So it fixes every coefficient. A coefficient $c$ satisfies $c^q=c$. The polynomial $X^q-X$ has at most $q$ roots, and the $q$ elements of $F$ are roots of it. So $c\in F$. Let $A\in F[X]$ be a nonconstant divisor of $P_x$. It has a root $S^i(x)$. Applying $S$ to $A(S^i(x))=0$ shows that $S^{i+1}(x)$ is a root as well, and so on. So all $d$ elements of the orbit are roots, and $A$ has degree $d$.
+
+  *Step 3.* If $d$ divides $n$, then exactly $d\,N_d$ elements of $K(n)$ have orbit size $d$. If $x$ has orbit size $d$, it is a root of the monic irreducible polynomial $P_x$ of degree $d$. Conversely, let $P\in F[X]$ be monic and irreducible of degree $d$, and let $x\in\Omega$ be a root of $P$. The irreducible polynomials $P$ and $P_x$ have a common root. If they were different, they would have no common factor, and $UP+VP_x=1$ with $U,V\in F[X]$ would give $0=1$ at $x$. So $P=P_x$. Hence the roots of $P$ are the $d$ elements of one orbit, of size $d$. They lie in $K(n)$ because $d$ divides $n$. Different $P$ have no common root. So the $N_d$ polynomials account for $d\,N_d$ elements.
+
+  *Step 4.* Formula (a) holds. For $x\in K(n)$ we have $S^n(x)=x$, so the orbit size of $x$ divides $n$ by the first step. The field $K(n)$ has $q^n$ elements. Counting them by orbit size gives $q^n=\sum_{d\mid n}d\,N_d$.
+
+  *Step 5.* Formula (b) holds. The function $n\mapsto nN_n$ has the divisor sum $q^n$. So $nN_n=\sum_{d\mid n}\mu(d)q^{n/d}$ by [[nt.functions.mobius]], and dividing by $n$ gives (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.irreducible-count
+requires:
+- atom: nt.functions.irreducible-count
+  capability: read
+  reason: Know what $N_d$ counts.
+- atom: nt.functions.mobius
+  capability: apply
+  reason: Turn the count of all elements into a formula for $N_n$.
+- atom: fld.finite.context
+  capability: read
+  reason: Know the algebraic closure and the subfields $K(n)$ in it.
+- atom: fld.finite.fixed-field
+  capability: apply
+  reason: Describe $K(n)$ as the elements with $x^{q^n}=x$.
+- atom: fld.finite.locate
+  capability: apply
+  reason: Know that every element of the closure lies in some $K(m)$.
+- atom: fld.finite.quoted-frobenius
+  capability: apply
+  reason: Use that the $q$-th power is an endomorphism of the closure.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $x\in\Omega$ there is an integer $d\ge1$ such that $x,S(x),\ldots,S^{d-1}(x)$ are distinct, and
+    $S^m(x)=x$ holds for $m\ge0$ exactly if $d$ divides $m$.
+  title: Orbits
+- id: s2
+  output: If $x$ has orbit size $d$, then $P_x=\prod_{i=0}^{d-1}\bigl(X-S^i(x)\bigr)$ is an irreducible polynomial
+    in $F[X]$.
+  title: An orbit gives an irreducible polynomial
+  after:
+  - s1
+- id: s3
+  output: If $d$ divides $n$, then exactly $d\,N_d$ elements of $K(n)$ have orbit size $d$.
+  title: Count the elements with a given orbit size
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Formula (a) holds.
+  title: Count all elements
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Formula (b) holds.
+  title: Invert the sum
+  after:
+  - s4
+hypotheses:
+- hypothesis: $F$ is finite with $q$ elements.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $n\ge1$.
+  used_in:
+  - s3
+  - s4
+techniques:
+- atom: tech.count-by-fibres
+  citation: Sort the elements of $K(n)$ by the size of their orbit.
+  span:
+  - s4
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/IrreducibleOrbits.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.IrreducibleOrbits.formula
+  scope: The orbit product descends to the base field and is irreducible by propagation of roots. Comparing monic
+    irreducibles via the minimal polynomial and counting fixed points by period gives the divisor identity, then
+    integer and rational inversion.

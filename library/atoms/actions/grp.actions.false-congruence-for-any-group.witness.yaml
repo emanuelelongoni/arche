@@ -3,9 +3,13 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
+  *The example*
+
   $S_3$ acting on the set with elements $1, 2, 3$, and $p = 2$. There are $3$ points, one orbit and no fixed point, and $3 \not\equiv 0 \pmod 2$.
 
-  *Where the argument fails.* At statement 1 of [[grp.actions.fixed-point-congruence]]: an orbit size divides $|G|$, but a divisor of $|G|$ greater than $1$ need not be divisible by $p$ unless $|G|$ is a power of $p$. Here the orbit has size $3$, a divisor of $6$ prime to $2$.
+  *Where the argument fails*
+
+  At the assertion on orbit sizes in [[grp.actions.fixed-point-congruence]]: an orbit size divides $|G|$, but a divisor of $|G|$ greater than $1$ need not be divisible by $p$ unless $|G|$ is a power of $p$. Here the orbit has size $3$, a divisor of $6$ prime to $2$.
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 311
@@ -13,3 +17,20 @@ source:
 refutes: grp.actions.false-congruence-for-any-group
 references:
 - grp.actions.fixed-point-congruence
+object: grp.actions.natural-action-s3
+title: $S_3$ on three points, read modulo $2$
+gist: 'A group of order $6$ with a single orbit of size $3$: no fixed point, and an odd number of points.'
+parts:
+- id: example
+  title: The example
+  reason: The order $6$ is divisible by $2$ and is not a power of $2$.
+- id: failure
+  title: Where the argument fails
+  reason: The orbit of size $3$ is a divisor of the order that is prime to $2$.
+requires:
+- atom: grp.actions.natural-action-s3
+  capability: read
+  reason: The witness is this action, with its one orbit of three points.
+- atom: grp.actions.fixed-point-congruence
+  capability: read
+  reason: The failure is located at the assertion of that theorem on orbit sizes.

@@ -1,0 +1,84 @@
+id: ring.quotient.subrings.proof
+kind: proof
+cluster: quotient-rings
+status: draft
+title: Recover the identity and multiplication
+gist: A lifted additive subgroup is a subring when its image contains the identity and is closed under
+  products.
+body: |-
+  *The idea*
+
+  Let $I$ be a two-sided ideal of a unital ring $R$. In the quotient, a product of classes is the class of a product. Usually that tells us only which coset the product belongs to. Here the lifted subgroup contains every representative of each of its classes, so the information determines membership of the product itself.
+
+  *The argument*
+
+  *Step 1.* The image of a subring $A$ containing $I$ is a subring. By [[ring.quotient.additive]] its image is an additive subgroup. The quotient laws proved in [[ring.quotient.ring]] make the projection a ring map. Since $A$ contains $1$ and is closed under multiplication, its image contains $1+I$ and, for $a,b\in A$, contains
+  $$(a+I)(b+I)=ab+I.$$
+  Thus the additive map restricts to subrings.
+
+  *Step 2.* Every subring $X$ of $R/I$ is the image of a subring. Lift its additive subgroup by [[ring.quotient.additive]] to $H\supseteq I$ with $H/I=X$. Since $1+I\in X$, [[ring.quotient.membership]] gives $1\in H$. For $a,b\in H$, closure of $X$ gives
+  $$ab+I=(a+I)(b+I)\in H/I.$$
+  The same membership test gives $ab\in H$. Thus the additive lift is a subring.
+
+  *Step 3.* The restricted maps are inverse and preserve order. The lift is the full preimage, so uniqueness follows from the additive bijection. Both forward inclusion and its converse hold for all additive subgroups above $I$, hence for these subrings. This proves the order isomorphism. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 25
+  last: 25
+references: []
+requires:
+- atom: ring.quotient.additive
+  capability: apply
+  reason: Restrict the additive order isomorphism and take a full preimage.
+- atom: ring.quotient.membership
+  capability: apply
+  reason: Recover the identity and the product from membership of their classes.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Project the identity and the product of two subring elements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Restrict the additive map
+  output: The image of a subring $A$ containing $I$ is a subring.
+  after: []
+- id: s2
+  title: Lift a subring
+  output: Every subring $X$ of $R/I$ is the image of a subring.
+  after: []
+- id: s3
+  title: Restrict both directions
+  output: The restricted maps are inverse and preserve order.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.subrings
+  scope: Builds an order isomorphism with Subring.map and the additive preimage closed under one and multiplication.
+    The inverse and reflected order use member.
+proves: ring.quotient.subrings
+hypotheses:
+- hypothesis: The ring and its subrings share the identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ideal is two-sided.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The subrings being projected contain the ideal.
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: Lift the additive subgroup and verify the extra subring properties.
+  span:
+  - s2

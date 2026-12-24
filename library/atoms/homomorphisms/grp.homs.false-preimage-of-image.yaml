@@ -3,11 +3,26 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "for a subgroup $A$ of $G$, $f^{-1}(f(A)) = A$."**
+  *The false claim*
 
-  *Why it is tempting.* For bijections, $f^{-1}$ undoes $f$, and the notation suggests it always does.
+  The following assertion is false. Let $f : G \to H$ be a homomorphism. Then $f^{-1}(f(A)) = A$ for every subgroup $A$ of $G$.
+
+  *Why it is tempting*
+
+  For bijections, $f^{-1}$ undoes $f$, and the notation suggests it always does.
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 355
   last: 363
 references: []
+title: The preimage of the image is the subgroup itself (false)
+gist: Taking the image and then the preimage can return a strictly larger subgroup.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The claim misreads $f^{-1}$ of a subset as the inverse of taking the image.

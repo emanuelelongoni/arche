@@ -1,0 +1,27 @@
+id: x.ring.euclid.large-table
+kind: problem
+cluster: ring-euclid
+status: draft
+title: Divisions for $20800$ and $57760857$
+gist: Find a greatest common divisor of $20800$ and $57760857$ by successive integer divisions.
+body: |-
+  Use the Euclidean algorithm in [[ring.euclid.algorithm]] to compute the positive gcd of $20800$ and $57760857$. Show every division, starting with the larger number as dividend and using nonnegative remainders.
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.algorithm
+  capability: read
+  reason: Identify the division sequence to be recorded for these integers.
+- atom: ring.residues.division
+  capability: read
+  reason: Choose the nonnegative remainder convention for the table.
+exercises:
+- atom: ring.euclid.algorithm
+  capability: apply
+- atom: ring.residues.division
+  capability: apply
+cue: named
+difficulty:
+- length

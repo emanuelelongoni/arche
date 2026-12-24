@@ -3,9 +3,13 @@ kind: witness
 cluster: homomorphisms
 status: draft
 body: |-
-  The same $f : V_4 \to C_2$ and $A = \langle a \rangle$: $f(A) = C_2$, whose preimage is all of $V_4$, of order $4$, while $A$ has order $2$.
+  *The witness*
 
-  *Where the argument fails.* $f^{-1}(f(A))$ collects every element with the same value as some element of $A$, and $ab$ has the same value as $e$. In general $f^{-1}(f(A)) = A \ker f$ by [[grp.homs.image-preimage-formulas]], and that equals $A$ exactly when $\ker f \subseteq A$.
+  Let $V_4 = \lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$, and let $f : V_4 \to C_2 = \lbrace e, c \rbrace$ send $e, ab \mapsto e$ and $a, b \mapsto c$. It is a homomorphism with kernel $\langle ab \rangle$: a product of two elements lies in $\langle ab \rangle$ exactly when both factors lie in it or neither does. Take $A = \langle a \rangle$: $f(A) = C_2$, whose preimage is all of $V_4$, of order $4$, while $A$ has order $2$.
+
+  *Where the argument fails*
+
+  $f^{-1}(f(A))$ collects every element with the same value as some element of $A$, and $ab$ has the same value as $e$. In general $f^{-1}(f(A)) = A \ker f$ by [[grp.homs.image-preimage-formulas]], and that equals $A$ exactly when $\ker f \subseteq A$.
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 355
@@ -13,3 +17,14 @@ source:
 refutes: grp.homs.false-preimage-of-image
 references:
 - grp.homs.image-preimage-formulas
+title: A subgroup of order 2 in $V_4$ that grows
+gist: For a homomorphism from $V_4$ onto $C_2$, a subgroup of order $2$ that misses the kernel has all of $V_4$ as the preimage of its image.
+parts:
+- id: witness
+  title: The witness
+- id: failure
+  title: Where the argument fails
+requires:
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: Part 1 gives the true value of the round trip, the product of $A$ with the kernel.

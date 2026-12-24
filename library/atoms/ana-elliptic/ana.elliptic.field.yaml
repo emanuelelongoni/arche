@@ -1,0 +1,19 @@
+id: ana.elliptic.field
+kind: statement
+cluster: ana-elliptic
+status: draft
+title: All elliptic functions
+gist: Every elliptic function can be computed from Weierstrass's function and its derivative by the four operations
+  of arithmetic.
+body: |-
+  Let $f$ be an elliptic function for $\Lambda$. There are exactly one rational function $R$ and exactly one rational function $S$ of one variable with complex coefficients such that
+  $$f=R(\wp)+S(\wp)\,\wp'.$$
+  If $f(-z)=f(z)$ for all $z$, then $S=0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.elliptic.weierstrass
+  capability: read
+  reason: Know Weierstrass's function.

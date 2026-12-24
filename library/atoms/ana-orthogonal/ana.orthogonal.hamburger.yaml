@@ -1,0 +1,22 @@
+id: ana.orthogonal.hamburger
+kind: statement
+cluster: ana-orthogonal
+status: draft
+title: Hamburger's moment problem
+gist: A sequence of numbers consists of the moments of a measure exactly if certain quadratic forms are not negative.
+body: |-
+  Let $m_0,m_1,m_2,\ldots$ be real numbers. The following are equivalent.
+
+  (1) There is a finite measure $\mu$ on $\mathbb R$ with $m_k=\int x^k\,d\mu$ for all $k\ge0$.
+
+  (2) $\sum_{i,j=0}^nm_{i+j}c_ic_j\ge0$ for all $n$ and all real $c_0,\ldots,c_n$.
+
+  The measure can be chosen with infinitely many points if and only if the sum in (2) is positive whenever not all $c_i$ are $0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.orthogonal.favard
+  capability: read
+  reason: Know that recurrences belong to measures.

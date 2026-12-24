@@ -1,0 +1,22 @@
+id: ring.maximal.field
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: Fields as quotients by maximal ideals
+gist: A commutative quotient is a field exactly when its defining ideal is maximal.
+body: |-
+  Let $I$ be an ideal of a commutative ring $R$ with identity. Then the quotient $R/I$ of [[ring.residues.quotient]] is a field in the sense of [[ring.witt.field]] if and only if $I$ is maximal as in [[ring.maximal.definition]]. This includes $I=R$, when both conditions fail.
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Distinguish a maximal ideal from the whole ring.
+- atom: ring.residues.quotient
+  capability: read
+  reason: Read elements of the factor ring as cosets of I.
+- atom: ring.witt.field
+  capability: read
+  reason: Require distinct zero and identity as well as inverses.

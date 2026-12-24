@@ -1,0 +1,22 @@
+id: ring.crt.pairwise
+kind: statement
+cluster: ring-crt
+status: draft
+title: Pairwise coprimeness by omitting one factor
+gist: A finite family is pairwise coprime exactly when each ideal is coprime to the product of all the others.
+body: |-
+  Let $I_1,\ldots,I_n$ be ideals in a commutative ring $R$ with identity, $n\ge1$. For each index $k$ write $P_k=\prod_{j\ne k}I_j$, with empty product $R$. Then
+  $$I_i+I_j=R\text{ for every }i\ne j\quad\Longleftrightarrow\quad
+  P_k+I_k=R\text{ for every }k.$$
+  The indices are distinct in the pairwise test, even if an ideal occurs more than once.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.comaximal
+  capability: read
+  reason: Read both conditions as coprimeness of ideals.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Omit a position rather than deleting all equal ideals.

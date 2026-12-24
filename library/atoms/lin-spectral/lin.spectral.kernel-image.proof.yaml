@@ -1,0 +1,60 @@
+id: lin.spectral.kernel-image.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: Reading one equation from both sides
+gist: A vector is killed by the adjoint exactly when it is perpendicular to every value of the operator.
+body: |-
+  *The idea*
+
+  The equation $\langle Tv,w\rangle=\langle v,T^*w\rangle$ holds for all $v$. If $T^*w=0$, then $w$ is perpendicular to all $Tv$, and conversely.
+
+  *The argument*
+
+  *Step 1.* We have $\ker T^*=(\operatorname{im}T)^\perp$. The vector $T^*w$ is $0$ exactly when $\langle v,T^*w\rangle=0$ for all $v$. This says $\langle Tv,w\rangle=0$ for all $v$.
+
+  *Step 2.* We have $\operatorname{im}T^*=(\ker T)^\perp$. Apply the first step to $T^*$, whose adjoint is $T$. It gives $\ker T=(\operatorname{im}T^*)^\perp$. Take complements on both sides and use [[lin.spectral.orthonormal-basis]].
+
+  *Step 3.* We have $V=\operatorname{im}T\oplus\ker T^*$ and $\operatorname{rank}T=\operatorname{rank}T^*$, and $\operatorname{im}T=(\ker T^*)^\perp$. The decomposition is part (b) of [[lin.spectral.orthonormal-basis]] for the subspace $\operatorname{im}T$. So $\operatorname{rank}T=\dim V-\dim\ker T^*$, which is the rank of $T^*$. The last equation is the first step with complements taken, and it is the condition for solving $Tv=b$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.kernel-image
+requires:
+- atom: lin.spectral.adjoint
+  capability: apply
+  reason: Use the defining equation of the adjoint.
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: Take orthogonal complements twice.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\ker T^*=(\operatorname{im}T)^\perp$.
+  title: The kernel of the adjoint
+- id: s2
+  output: We have $\operatorname{im}T^*=(\ker T)^\perp$.
+  title: The image of the adjoint
+  after:
+  - s1
+- id: s3
+  output: We have $V=\operatorname{im}T\oplus\ker T^*$ and $\operatorname{rank}T=\operatorname{rank}T^*$, and $\operatorname{im}T=(\ker
+    T^*)^\perp$.
+  title: The consequences
+  after:
+  - s1
+hypotheses:
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Spectral/Adjoint.lean
+  declaration: Arche.Lessons.Spectral.Adjoint.kernelImage
+  scope: Testing the pairing gives the kernel identity, and applying it twice with orthogonal complementation gives
+    the image identities. The direct sum, rank equality and solvability criterion follow.

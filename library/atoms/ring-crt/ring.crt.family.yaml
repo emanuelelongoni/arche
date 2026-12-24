@@ -1,0 +1,25 @@
+id: ring.crt.family
+kind: statement
+cluster: ring-crt
+status: draft
+title: Chinese remainders for a finite family of ideals
+gist: Pairwise coprime two-sided ideals give a product of quotient rings by reducing modulo their intersection.
+body: |-
+  Let $I_1,\ldots,I_n$ be two-sided ideals of a ring $R$ with identity, $n\ge1$. Suppose they are pairwise coprime, meaning $I_i+I_j=R$ for $i\ne j$. The map in [[ring.crt.family-map]] is onto and induces the ring isomorphism
+  $$R/\bigcap_i I_i\ \longrightarrow\ \prod_i R/I_i,\qquad r+\bigcap_i I_i\longmapsto(r+I_i)_i.$$
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.family-map
+  capability: read
+  reason: Identify the map being factored through its kernel.
+relations:
+- relation: illuminates
+  target: ring.crt.product
+  reason: For two ideals the sum of the two ordered products gives the intersection even in a noncommutative
+    ring.
+- relation: illuminates
+  target: ring.crt.false-product-any-ring
+  reason: The intersection cannot be replaced by the product in general.

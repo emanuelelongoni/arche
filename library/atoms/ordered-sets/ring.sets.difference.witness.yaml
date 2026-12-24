@@ -1,0 +1,52 @@
+id: ring.sets.difference.witness
+kind: witness
+cluster: ordered-sets
+status: draft
+title: Recovering the minuend from a difference fails the representative test
+gist: Two presentations of $4$ have different first terms.
+body: |-
+  *The example*
+
+  Adding the same amount to both terms preserves the difference. It changes the very term we are trying to recover. Choose positive terms so that this change never introduces a forbidden zero.
+
+  *The argument*
+
+  *Step 1.* Two presentations of $4$ have different first terms. All four entries are nonzero and $$7-3=4=9-5.$$ The first presentation would require $f(4)=7$, the second $f(4)=9$.
+
+  *Step 2.* A single input would have two different images. Since $7$ and $9$ differ, the first term is not constant among presentations of $4$. By [[grp.order.well-defined-map]] the rule fails to define a function on the integers. $\blacksquare$
+requires:
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: Rule out the proposed function on integers represented by differences by comparing two lifts.
+- atom: tech.check-well-definedness
+  capability: apply
+  reason: Compare the first entries of two representatives of the same difference.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compare the inputs
+  output: Two presentations of $4$ have different first terms.
+- id: s2
+  title: Test the outputs
+  output: A single input would have two different images.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Representatives.lean
+  declaration: Arche.Representatives.difference
+  scope: Use two explicit pairs and apply the alleged function to the common input.
+refutes: ring.sets.difference
+techniques:
+- atom: tech.check-well-definedness
+  citation: Compare the first entries of two representatives of the same difference.
+  span:
+  - s1
+  - s2

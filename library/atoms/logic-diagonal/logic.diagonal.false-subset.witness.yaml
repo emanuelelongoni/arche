@@ -1,0 +1,35 @@
+id: logic.diagonal.false-subset.witness
+kind: witness
+cluster: logic-diagonal
+status: draft
+title: Everything is a part of something simple
+gist: The set of all numbers is decidable, and it contains sets that are not.
+body: |-
+  The set $\mathbb N$ is decidable: the answer is always yes. The set $K$ of all $e$ for which $\varphi_e(e)$ is defined is a subset of $\mathbb N$. It is not decidable by [[logic.diagonal.halting]].
+
+  There is also a count. There are only countably many programs, but $\mathbb N$ has uncountably many subsets. So most sets of natural numbers are not decidable.
+
+  *What is true*
+
+  Unions, intersections and complements of finitely many decidable sets are decidable, and so are all finite sets. To decide a set one needs a sharp border, not only few elements.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: logic.diagonal.false-subset
+requires:
+- atom: logic.diagonal.false-subset
+  capability: read
+  reason: Test the claim on the largest set.
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: Know a set that is not decidable.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Undecidable/Halting.lean
+  declaration: Arche.Lessons.Undecidable.Halting.witness
+  scope: Exhibits the undecidable diagonal subset of the decidable universe and proves countability of decidable
+    sets and uncountability of the power set. Includes binary union, intersection, complement and decidability of
+    finite sets.

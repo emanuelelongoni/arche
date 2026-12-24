@@ -1,0 +1,24 @@
+id: x.ana.measure.digits
+kind: problem
+cluster: ana-measure
+status: draft
+title: Every digit appears equally often
+gist: Show that in almost every number all decimal digits have the same frequency.
+body: Choose a number $x$ in $[0,1)$ at random with the Lebesgue measure, and let $d_1,d_2,\ldots$ be its decimal
+  digits, where infinitely many nines at the end are not allowed. Show that almost surely each digit $0,\ldots,9$
+  has the frequency $\frac1{10}$, that is, the number of $k\le n$ with $d_k=j$, divided by $n$, tends to $\frac1{10}$
+  for every $j$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.strong-law
+  capability: read
+  reason: Know the law of large numbers.
+exercises:
+- atom: ana.measure.strong-law
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

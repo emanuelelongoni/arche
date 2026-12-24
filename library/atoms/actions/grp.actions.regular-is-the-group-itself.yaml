@@ -2,8 +2,10 @@ id: grp.actions.regular-is-the-group-itself
 kind: statement
 cluster: actions
 status: draft
-body: For a regular left action of G on X and a chosen point x, the orbit map g ↦ gx is an equivariant
-  bijection from G with its left multiplication action onto X.
+body: |-
+  *The result*
+
+  Let $G$ act regularly on $X$ on the left and choose $x\in X$. The orbit map $\omega_x:G\to X$, $g\mapsto g\cdot x$, is a bijection equivariant for left multiplication on $G$. Thus $\omega_x(hg)=h\cdot\omega_x(g)$.
 source:
   path: migration/source/blueprint/grp.actions.yaml
 references: []
@@ -11,3 +13,9 @@ requires:
 - atom: grp.actions.regular-action
   reason: Regularity supplies both transitivity and freeness.
   capability: read
+title: A regular action in group coordinates
+gist: A chosen point identifies a regular action with left multiplication.
+parts:
+- id: statement
+  title: The result
+  reason: An origin supplies the coordinates for comparing a regular action with the group.

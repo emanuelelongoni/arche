@@ -3,7 +3,7 @@ kind: definition
 cluster: pgroups
 status: draft
 body: |-
-  **Definition ($p$-element, $p$-group, $p$-subgroup).** Let $p$ be a prime.
+  Let $p$ be a prime.
 
   1. A *$p$-element* of a group is an element of finite order $p^k$ with $k \ge 1$. The identity, of order $p^0 = 1$, is not a $p$-element.
   2. *(Element-wise formulation.)* A group $G$ is a *$p$-group* if every element of $G$ other than $e$ is a $p$-element; equivalently, every element of $G$ has finite order, and that order is a power of $p$. This formulation is the definition for every group, finite or infinite.
@@ -17,3 +17,10 @@ source:
   last: 117
 references:
 - grp.pgroups.p-group-iff-prime-power-order
+title: $p$-element, $p$-group, $p$-subgroup
+gist: A $p$-group is defined by the orders of its elements, which for a finite group comes to the same as having
+  order a power of $p$.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Every clause is a condition on the orders of elements.

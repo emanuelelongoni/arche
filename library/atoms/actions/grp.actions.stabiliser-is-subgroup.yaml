@@ -2,9 +2,22 @@ id: grp.actions.stabiliser-is-subgroup
 kind: statement
 cluster: actions
 status: draft
-body: For a group G acting on X and x ∈ X, the elements fixing x form a subgroup of G.
+body: |-
+  *The result*
+
+  Let a group $G$ act on a set $X$ on the left and let $x\in X$. Then $G_x=\{g\in G:g\cdot x=x\}\le G$.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 101
   last: 107
 references: []
+title: The stabiliser is a subgroup
+gist: The elements fixing a point form a subgroup of the acting group.
+parts:
+- id: statement
+  title: The result
+  reason: Closure makes the stabiliser available for forming cosets.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The action laws give the identity and composition checks.

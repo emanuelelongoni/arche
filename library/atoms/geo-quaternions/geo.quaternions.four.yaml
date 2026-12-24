@@ -1,0 +1,18 @@
+id: geo.quaternions.four
+kind: statement
+cluster: geo-quaternions
+status: draft
+title: Rotations of four-dimensional space
+gist: Every rotation of four-dimensional space multiplies by one quaternion from the left and by another one from
+  the right.
+body: Let $p$ and $q$ be quaternions of length $1$. The map $\sigma_{p,q}(x)=px\bar q$ of $\mathbb H=\mathbb R^4$
+  is linear, orthogonal and has the determinant $1$. Every linear map with these properties is of this form. We
+  have $\sigma_{p,q}=\sigma_{p',q'}$ exactly if $(p',q')=\pm(p,q)$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.quaternions.rotation
+  capability: read
+  reason: Know rotations of three-dimensional space.

@@ -1,0 +1,18 @@
+id: ana.contract.banach
+kind: statement
+cluster: ana-contraction
+status: draft
+title: Banach's fixed point theorem
+gist: Repeat a contraction, and every start leads to the same point at a known speed.
+body: |-
+  Let $X$ be a nonempty complete metric space, and let $T:X\to X$ be a contraction with the factor $q<1$. Then $T$ has exactly one fixed point $p$. For every $x\in X$ and $n\ge0$
+  $$d(T^nx,p)\le\frac{q^n}{1-q}\,d(x,Tx),$$
+  where $q^0=1$. In particular $T^nx\to p$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.contraction
+  capability: read
+  reason: Know complete spaces and contractions.

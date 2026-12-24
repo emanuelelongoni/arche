@@ -1,0 +1,26 @@
+id: nt.padic.expansion
+kind: statement
+cluster: nt-padic
+status: draft
+title: Digits that go on to the left
+gist: Every p-adic number has one expansion in digits, and it repeats exactly for the fractions.
+body: |-
+  Let $p$ be a prime.
+
+  (a) Every $x\ne0$ in $\mathbb Q_p$ can be written in exactly one way as
+  $$x=\sum_{n=m}^\infty a_np^n,\qquad m\in\mathbb Z,\quad a_n\in\{0,1,\ldots,p-1\},\quad a_m\ne0.$$
+  Then $|x|_p=p^{-m}$.
+
+  (b) The sequence of digits $a_n$ is periodic from some place on if and only if $x$ is rational.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.inverse-limit
+  capability: read
+  reason: Know the remainders of a p-adic integer.
+relations:
+- relation: generalises
+  target: x.ring.residues.digits.solution
+  reason: There the number is a p-adic integer.

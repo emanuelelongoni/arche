@@ -1,0 +1,37 @@
+id: lin.exterior.multiplicative.comparison
+kind: comparison
+cluster: lin-exterior
+status: draft
+title: Three views of the product rule
+gist: The rule follows from uniqueness, from one large matrix, or from small steps.
+body: |-
+  *By uniqueness*
+
+  The proof [[lin.exterior.multiplicative.proof-by-uniqueness]] is the one that explains the rule. A linear map multiplies every alternating volume by the same factor, because there is only one such volume up to a constant. The factor is the determinant.
+
+  *By a block matrix*
+
+  The proof [[lin.exterior.multiplicative.proof-by-a-block-matrix]] needs no theory beyond column operations. The same trick with rectangular blocks leads to other identities, such as [[lin.exterior.weinstein]].
+
+  *By elementary matrices*
+
+  The proof [[lin.exterior.multiplicative.proof-by-elementary-matrices]] breaks the map into shears, stretchings and exchanges, for which the change of volume can be seen. It needs a field, because over a ring an invertible matrix need not be a product of elementary matrices.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.exterior.multiplicative.proof-by-uniqueness
+- lin.exterior.multiplicative.proof-by-a-block-matrix
+- lin.exterior.multiplicative.proof-by-elementary-matrices
+requires:
+- atom: lin.exterior.multiplicative
+  capability: read
+  reason: Know the rule that is proved in three ways.
+parts:
+- id: by-uniqueness
+  title: By uniqueness
+- id: by-a-block-matrix
+  title: By a block matrix
+- id: by-elementary-matrices
+  title: By elementary matrices

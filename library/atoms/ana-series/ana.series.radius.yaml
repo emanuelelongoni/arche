@@ -1,0 +1,18 @@
+id: ana.series.radius
+kind: statement
+cluster: ana-series
+status: draft
+title: The disc in which a power series converges
+gist: A power series converges inside a circle and diverges outside it.
+body: |-
+  Let $c_0,c_1,c_2,\ldots$ be complex numbers, and let $R$ be the least upper bound of all $r\ge0$ for which the numbers $|c_n|r^n$ are bounded, with $R=\infty$ if every $r$ has this property. The power series $\sum_{n\ge0}c_nz^n$ converges absolutely for $|z|<R$ and diverges for $|z|>R$. The number $R$ is its *radius of convergence*.
+
+  If $\sqrt[n]{|c_n|}\to L$, then $R=\frac1L$, where $\frac10=\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.series.ratio-root
+  capability: read
+  reason: Know the root test.

@@ -1,0 +1,37 @@
+id: prob.entropy.cube.proof-by-entropy
+kind: proof
+cluster: prob-entropy
+status: draft
+title: Guess one coordinate from the others
+gist: Given all other coordinates of a random element of the set, a coordinate is uncertain exactly if there is
+  an edge in its direction.
+body: |-
+  *The idea*
+
+  Choose $X\in A$ at random. If all coordinates but the $i$-th are known, there are one or two possibilities.
+
+  *The argument*
+
+  *Step 1.* The bound holds. Let $X=(X_1,\ldots,X_n)$ be uniformly distributed on $A$. By the chain rule, and since further conditions do not increase entropy,
+  $$\log_2|A|=\sum_{i=1}^nH(X_i\mid X_1,\ldots,X_{i-1})\ge\sum_{i=1}^nH(X_i\mid X_j,\,j\ne i).$$
+  Given the other coordinates, $X_i$ has two equally likely values if $X$ has a neighbour in $A$ that differs from it at the place $i$, and one value otherwise. So the $i$-th term on the right is the probability that $X$ has such a neighbour. The sum is the mean number of the neighbours of $X$ in $A$, and this is $\frac{2e(A)}{|A|}$.
+
+  If $A$ is given by fixed values at $n-k$ places, $|A|=2^k$, and each element has $k$ neighbours in $A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.entropy.cube
+requires:
+- atom: prob.codes.information
+  capability: apply
+  reason: Use the chain rule for the coordinates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The bound holds.
+  title: Conditional entropies

@@ -1,0 +1,80 @@
+id: ring.artinian.two-sided-powers.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Raising the two summands in turn
+gist: A splitting of the identity by two maximal ideals gives a splitting by any two positive powers.
+body: |-
+  *The idea*
+
+  If $1=x+y$, then $x$ acts like $1$ modulo the ideal containing $y$. Its powers still act like $1$ there. This lets us raise the exponent on one side of the sum without moving factors past one another.
+
+  *The argument*
+
+  *Step 1.* When $M\ne N$, we have $M+N=R$. The sum is a two-sided ideal containing both by [[ring.ideals.join]]. If it were proper, maximality [[ring.maximal.definition]] would force it to equal each, contradicting distinctness.
+
+  *Step 2.* For two-sided ideals $A,B$ with $A+B=R$, every integer $j\ge1$ gives $A^j+B=R$. By [[ring.ideals.binary-sum]], write $1=x+y$ with $x\in A$ and $y\in B$. Then $1-x=y\in B$. Inductively $$1-x^{i+1}=(1-x^i)+x^i(1-x)\in B$$ because $B$ absorbs left multiplication [[ring.split.ideals]]. Since $x^j\in A^j$ by [[ring.crt.ordered]], the sum contains $x^j+(1-x^j)=1$ and equals $R$ by [[ring.ideals.unit]].
+
+  *Step 3.* Containment forces equality, and distinct ideals satisfy $M^k+N^l=R$. If $M\ne N$, first raise the exponent on $M$ to get $M^k+N=R$. This rules out $M^k\subseteq N$, since $N$ is proper. Now $M^k$ is itself two-sided, so applying the same argument to $N+M^k=R$ gives $N^l+M^k=R$. Only the summands of a sum have been exchanged. $\blacksquare$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 29
+  last: 29
+references: []
+requires:
+- atom: ring.ideals.join
+  capability: apply
+  reason: Show the sum is a two-sided ideal above both maximal ideals.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Exclude equality with a proper common overideal.
+- atom: ring.ideals.binary-sum
+  capability: apply
+  reason: Split the identity into one member of each ideal.
+- atom: ring.split.ideals
+  capability: read
+  reason: Keep the inductive remainder in the second ideal.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Use a product of repeated copies as an element of the powered ideal.
+- atom: ring.ideals.unit
+  capability: apply
+  reason: Conclude the sum is the whole ring once it contains the identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Split the identity
+  output: When $M\ne N$, we have $M+N=R$.
+  after: []
+- id: s2
+  title: Raise a single exponent
+  output: For two-sided ideals $A,B$ with $A+B=R$, every integer $j\ge1$ gives $A^j+B=R$.
+  after: []
+- id: s3
+  title: Compare and repeat
+  output: Containment forces equality, and distinct ideals satisfy $M^k+N^l=R$.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
+  declaration: Arche.ArtinianProducts.generalPowers
+  scope: MaxTwo is maximality among proper two-sided ideals. Checks right absorption for the sum and applies
+    raiseLeft twice using the recurrence for the complement of a power. Also handles exponent zero.
+proves: ring.artinian.two-sided-powers
+hypotheses:
+- hypothesis: $R$ has an identity.
+  used_in:
+  - s2
+- hypothesis: $M,N$ are maximal two-sided ideals.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $k,l$ are positive integers.
+  used_in:
+  - s3

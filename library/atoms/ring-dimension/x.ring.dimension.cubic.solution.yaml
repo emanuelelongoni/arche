@@ -1,0 +1,45 @@
+id: x.ring.dimension.cubic.solution
+kind: solution
+cluster: ring-dimension
+status: draft
+title: Normal forms of monomials
+gist: Modulo the three polynomials each monomial is one of a list, and different members of the list have different
+  images.
+body: |-
+  *The answer*
+
+  The image has dimension $2$, so the height is $4-2=2$.
+
+  *The argument*
+
+  *Step 1.* The kernel is $I$. The three polynomials lie in the kernel. Modulo $I$ one can replace $y^2$ by $xz$, $yz$ by $xw$ and $z^2$ by $yw$. Each replacement lowers the total exponent of $y$ and $z$. So each polynomial is modulo $I$ a combination of monomials $x^aw^b$, $x^aw^by$ and $x^aw^bz$. Their images are $s^{3a}t^{3b}$, $s^{3a+2}t^{3b+1}$ and $s^{3a+1}t^{3b+2}$. These are different monomials. So such a combination lies in the kernel only if it is $0$.
+
+  *Step 2.* The height is $2$. The image contains $s^3$ and $t^3$, which are algebraically independent, and any three elements of $K[s,t]$ are dependent. So the dimension of $K[x,y,z,w]/I$ is $2$. As $I$ is a prime ideal, use [[ring.dimension.transcendence]].
+
+  *Step 3.* Two elements do not generate $I$. Let $f$ and $g$ generate $I$. All elements of $I$ have only terms of degree at least $2$. So the terms of degree $2$ of an element $af+bg$ are $a_0f_2+b_0g_2$ with the constant terms $a_0,b_0$ and the terms of degree $2$ of $f$ and $g$. But $y^2-xz$, $yz-xw$ and $z^2-yw$ are linearly independent over $K$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ring.dimension.cubic
+requires:
+- atom: ring.dimension.transcendence
+  capability: apply
+  reason: Compute the height from the dimension of the image.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The kernel is $I$.
+  title: The kernel
+- id: s2
+  output: The height is $2$.
+  title: The height
+  after:
+  - s1
+- id: s3
+  output: Two elements do not generate $I$.
+  title: The number of generators

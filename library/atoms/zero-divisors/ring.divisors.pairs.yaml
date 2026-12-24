@@ -1,0 +1,28 @@
+id: ring.divisors.pairs
+kind: statement
+cluster: zero-divisors
+status: draft
+title: The direct product of two rings
+gist: Coordinatewise addition and multiplication make the Cartesian product of two rings a ring.
+body: |-
+  Let $R,S$ be rings with identity [[ring.divisors.ring]], possibly noncommutative. Their **direct product** is the ring on $R\times S$ with
+  $$(r,s)+(u,v)=(r+u,s+v),\qquad(r,s)(u,v)=(ru,sv).$$
+  The zero is $(0_R,0_S)$, the negative of $(r,s)$ is $(-r,-s)$ and the identity is $(1_R,1_S)$.
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Specify all laws required in the two factors and in the product.
+relations:
+- relation: illuminates
+  target: ring.crt.kernel
+  reason: The two remainders take values in the product of two quotient rings.
+- relation: illuminates
+  target: ring.maps.product
+  reason: The same coordinate rule underlies the finite product of ring maps.
+- relation: illuminates
+  target: ring.ideals.product-ring
+  reason: The two identity coordinates separate the factors in every two-sided ideal of the product.

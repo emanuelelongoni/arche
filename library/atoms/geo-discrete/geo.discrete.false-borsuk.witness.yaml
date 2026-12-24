@@ -1,0 +1,32 @@
+id: geo.discrete.false-borsuk.witness
+kind: witness
+cluster: geo-discrete
+status: draft
+title: Products of sign vectors
+gist: Squares turn orthogonal vectors into the points of the greatest distance, and few pieces would contain too
+  many vectors.
+body: |-
+  (Kahn and Kalai) Let $p=11$ and $n=44$, and let $V$ be the set of [[geo.discrete.no-right-angles]] with $2^{42}$ elements. For $x\in V$ let $x\otimes x$ be the symmetric matrix with the entries $x_ix_j$. All entries on the diagonal are $1$. So the set $X$ of these matrices lies in an affine space of dimension $d=\binom{44}2=946$. As $x_1=1$, different $x$ give different matrices.
+
+  The inner product of $x\otimes x$ and $y\otimes y$ is $\sum_{i,j}x_ix_jy_iy_j=\langle x,y\rangle^2\ge0$, and all these matrices have the same length. So their distance is the greatest exactly if $x$ and $y$ are orthogonal. There are orthogonal vectors in $V$, for instance two that differ at exactly $22$ places. A piece of $X$ with a smaller diameter than $X$ contains no two orthogonal ones. So it has at most $\sum_{i=0}^{10}\binom{43}i$ elements. The number of pieces is therefore at least
+  $$\frac{2^{42}}{\sum_{i=0}^{10}\binom{43}i}>1649.$$
+  This is more than $d+1=947$.
+
+  *What is true*
+
+  In dimension $1$, $2$ and $3$ the claim is true. It is also true in each dimension for bodies with a smooth border. The construction here even shows that the number of pieces that is needed grows faster than every power of $d$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: geo.discrete.false-borsuk
+requires:
+- atom: geo.discrete.false-borsuk
+  capability: read
+  reason: Test the claim in a high dimension.
+- atom: geo.discrete.no-right-angles
+  capability: apply
+  reason: Bound the size of a piece without two orthogonal vectors.
+parts:
+- id: what-is-true
+  title: What is true

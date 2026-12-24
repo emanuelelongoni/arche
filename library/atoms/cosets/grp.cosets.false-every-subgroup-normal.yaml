@@ -3,12 +3,27 @@ kind: refuted-claim
 cluster: cosets
 status: draft
 body: |-
-  **False: "every subgroup is normal."**
+  *The false claim*
 
-  *Why it is tempting.* In an abelian group it is true ([[grp.cosets.abelian-all-normal]]), and the first groups one meets ($\mathbb{Z}$, $\mathbb{Z}/n$, the non-zero rationals) are abelian.
+  "Every subgroup is normal."
+
+  *Why it is tempting*
+
+  In an abelian group it is true ([[grp.cosets.abelian-all-normal]]), and the first groups one meets ($\mathbb{Z}$, $\mathbb{Z}/n$, the non-zero rationals) are abelian.
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 382
   last: 390
 references:
 - grp.cosets.abelian-all-normal
+title: Every subgroup normal
+gist: Normality is a condition that some subgroups of a non-abelian group fail.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim says that the defining condition holds for every subgroup.

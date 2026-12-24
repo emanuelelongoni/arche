@@ -1,0 +1,52 @@
+id: ana.optimisation.lower-bound.proof
+kind: proof
+cluster: ana-optimisation
+status: draft
+title: A chain in which news travels one place per step
+gist: Each gradient reveals only one further coordinate, so after k steps half of the coordinates are still zero.
+body: |-
+  *The idea*
+
+  Take a quadratic function that couples only neighbouring coordinates and pulls only at the first one.
+
+  *The argument*
+
+  For $1\le r\le n$ let $q_r(x)=\frac L8\Bigl(x_1^2+\sum_{i=1}^{r-1}(x_i-x_{i+1})^2+x_r^2\Bigr)-\frac L4x_1$, and let $f=q_n$.
+
+  *Step 1.* The function $f$ is convex and $L$-smooth, and the minimum of $q_r$ is $-\frac L8\bigl(1-\frac1{r+1}\bigr)$, attained at $x_i=1-\frac i{r+1}$ for $i\le r$. The quadratic part is $\frac L8\langle x,Ax\rangle$ with $0\le\langle x,Ax\rangle\le4|x|^2$, because $(a-b)^2\le2a^2+2b^2$. So the matrix $\frac L4A$ of the second derivatives has eigenvalues between $0$ and $L$. Put $x_0=1$ and $x_{r+1}=0$. The gradient is $0$ exactly if $2x_i=x_{i-1}+x_{i+1}$ for $1\le i\le r$. So the $x_i$ fall linearly from $1$ at the place $0$ to $0$ at the place $r+1$. At a zero of the gradient of a quadratic function with the linear part $-\frac L4x_1$ the value is half of the linear part, $-\frac L8x_1$.
+
+  *Step 2.* For $j\le k$ the vector $x_j$ has only zeros after the place $j$. If $x$ has only zeros after the place $i$, then $\nabla f(x)$ has only zeros after the place $i+1$, since the second derivatives couple only neighbours. The claim follows by induction.
+
+  *Step 3.* The bound holds. As $x_k$ has zeros after the place $k$, $f(x_k)=q_k(x_k)\ge-\frac L8\bigl(1-\frac1{k+1}\bigr)$. The minimum of $f$ is $-\frac L8\bigl(1-\frac1{2k+2}\bigr)$. So the difference is at least $\frac L{16(k+1)}$. And $|x_*|^2=\sum_{i=1}^n\bigl(\frac i{n+1}\bigr)^2=\frac{n(2n+1)}{6(n+1)}\le\frac{n+1}3=\frac{2(k+1)}3$. So the quotient is at least $\frac L{16(k+1)}\cdot\frac3{2(k+1)}=\frac{3L}{32(k+1)^2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.optimisation.lower-bound
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $f$ is convex and $L$-smooth, and the minimum of $q_r$ is $-\frac L8\bigl(1-\frac1{r+1}\bigr)$,
+    attained at $x_i=1-\frac i{r+1}$ for $i\le r$.
+  title: The function
+- id: s2
+  output: For $j\le k$ the vector $x_j$ has only zeros after the place $j$.
+  title: The hidden coordinates
+  after:
+  - s1
+- id: s3
+  output: The bound holds.
+  title: The comparison
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Optimisation/LowerBound.lean
+  declaration: Arche.Lessons.Optimisation.LowerBound.chain
+  scope: The chain is written using successive differences, with the shorter chains represented by restriction to
+    vectors with zero tails. The spectral bound, stationary linear ramps including length one, span induction and
+    sum of squares give the claimed constant.

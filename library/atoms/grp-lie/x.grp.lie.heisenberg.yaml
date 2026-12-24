@@ -1,0 +1,23 @@
+id: x.grp.lie.heisenberg
+kind: problem
+cluster: grp-lie
+status: draft
+title: Multiply in the Heisenberg group
+gist: Find an exact formula for the product of exponentials when commutators commute with everything.
+body: |-
+  Let $X,Y$ be complex $n$ by $n$ matrices that both commute with $[X,Y]$. Show without convergence assumptions that
+  $$e^Xe^Y=e^{X+Y+\frac12[X,Y]},\qquad e^Xe^Y=e^{[X,Y]}e^Ye^X.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.lie.derivative
+  capability: read
+  reason: Know how conjugation acts on a matrix.
+exercises:
+- atom: grp.lie.bch
+  capability: recognise
+cue: unnamed
+difficulty:
+- length

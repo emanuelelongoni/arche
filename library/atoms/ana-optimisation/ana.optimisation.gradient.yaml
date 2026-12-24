@@ -1,0 +1,21 @@
+id: ana.optimisation.gradient
+kind: statement
+cluster: ana-optimisation
+status: draft
+title: How fast is gradient descent?
+gist: Going down along the gradient gives an error of order 1/k for convex functions, and it gives geometric decay
+  if the curvature is bounded below.
+body: |-
+  Let $f:\mathbb R^n\to\mathbb R$ be convex and $L$-smooth with a minimum at $x_*$, and let $x_{k+1}=x_k-\frac1L\nabla f(x_k)$.
+
+  (a) $f(x_k)-f(x_*)\le\dfrac{L|x_0-x_*|^2}{2k}$ for $k\ge1$.
+
+  (b) If $f$ is $m$-strongly convex with $m>0$, then $f(x_k)-f(x_*)\le\Bigl(1-\dfrac mL\Bigr)^k(f(x_0)-f(x_*))$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.optimisation.bounds
+  capability: read
+  reason: Know the two parabolas.

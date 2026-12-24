@@ -1,0 +1,61 @@
+id: ring.crt.nilpotent-test.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Test the generators of a power
+gist: Vanishing on the individual products of a fixed length forces vanishing on all their sums.
+body: |-
+  *The idea*
+
+  The distinction between an ideal power and an element power is that the factors can vary. But to test whether an entire ideal is zero, it suffices to check a generating set. The natural generators of a power are precisely the individual products of that length.
+
+  *The argument*
+
+  *Step 1.* If $I^m=\{0\}$, every ordered product of $m$ elements of $I$ is zero. Each such product lies in $I^m$ as a one-term sum, so it must equal the only element of that ideal.
+
+  *Step 2.* If all products of length $m$ vanish, then $I^m=\{0\}$. By [[ring.crt.sums]], any $z\in I^m$ has the form
+  $$z=\sum_{k=1}^t a_{k1}\cdots a_{km}=\sum_{k=1}^t 0=0.$$
+  The zero element belongs to every ideal, giving equality. Thus either condition produces the other with the very same positive exponent. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.sums
+  capability: apply
+  reason: Read a power as sums of products of a fixed length.
+- atom: ring.crt.nilpotent
+  capability: apply
+  reason: Turn vanishing of the whole ideal power into nilpotence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: necessary
+  title: Test one product
+  output: If $I^m=\{0\}$, every ordered product of $m$ elements of $I$ is zero.
+- id: sufficient
+  title: Test all sums
+  output: If all products of length $m$ vanish, then $I^m=\{0\}$.
+hypotheses:
+- hypothesis: I is a two-sided ideal of a ring with identity.
+  used_in:
+  - necessary
+  - sufficient
+- hypothesis: A single positive exponent is used for all products.
+  used_in:
+  - necessary
+  - sufficient
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.nilpotentCriterion
+  scope: nilpotence uses the least ideal property for a replicated list. Both implications in nilpotentCriterion
+    preserve the witness exponent.
+proves: ring.crt.nilpotent-test
+techniques:
+- atom: tech.check-on-generators
+  span:
+  - sufficient
+  citation: The zero subgroup contains every generating product and hence their sums.

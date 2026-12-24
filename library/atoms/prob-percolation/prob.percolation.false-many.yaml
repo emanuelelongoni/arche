@@ -1,0 +1,16 @@
+id: prob.percolation.false-many
+kind: refuted-claim
+cluster: prob-percolation
+status: draft
+title: Infinite clusters always merge
+gist: Two infinite connected parts seem to have infinitely many chances to meet, so there should be at most one.
+body: For every infinite connected graph in which all vertices have finitely many neighbours, and for every $p$,
+  there is almost surely at most one infinite cluster.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.percolation.uniqueness
+  capability: read
+  reason: Know that this is true for grids.

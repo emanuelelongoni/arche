@@ -1,0 +1,53 @@
+id: grp.chars.central-character.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: Classes multiply with integer coefficients
+gist: The numbers of all classes together form an eigenvector of an integer matrix.
+body: |-
+  *The idea*
+
+  The product of two class sums is a combination of class sums with integer coefficients. This gives equations for the numbers $\omega(C)$.
+
+  *The argument*
+
+  For a class $C$ let $z_C=\sum_{g\in C}g$ in the group algebra.
+
+  *Step 1.* The element $z_C$ acts on $V$ as the scalar $\omega(C)$. Conjugation with $h\in G$ permutes $C$, so $z_C$ commutes with $h$. By [[grp.extensions.schur-lemma]] it acts as a scalar $\lambda$. The trace is $\lambda\chi(e)=\sum_{g\in C}\chi(g)=|C|\chi(c)$.
+
+  *Step 2.* The number $\omega(C)$ is an algebraic integer. For a class $D$ let $z_Cz_D=\sum_gn_gg$. The integer $n_g$ is the number of pairs in $C\times D$ with the product $g$, and it depends only on the class of $g$. So $z_Cz_D=\sum_En_{D,E}z_E$ with integers $n_{D,E}$, where $E$ runs through the classes. Therefore $\omega(C)\omega(D)=\sum_En_{D,E}\,\omega(E)$ for all $D$. So the vector of all $\omega(E)$ is an eigenvector of the integer matrix $(n_{D,E})$ for the eigenvalue $\omega(C)$. It is not $0$, because $\omega(\{e\})=1$. Use [[grp.chars.integers]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.central-character
+requires:
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: Show that the class sum is a scalar.
+- atom: grp.chars.integers
+  capability: apply
+  reason: Recognise an eigenvalue of an integer matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The element $z_C$ acts on $V$ as the scalar $\omega(C)$.
+  title: The scalar
+- id: s2
+  output: The number $\omega(C)$ is an algebraic integer.
+  title: An eigenvector
+  after:
+  - s1
+hypotheses:
+- hypothesis: $V$ is irreducible.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Characters/CentralCharacter.lean
+  declaration: Arche.Lessons.Characters.CentralCharacter.centralCharacter
+  scope: Conjugation, Schur and trace identify the class operator for any representative. Counting product pairs
+    produces the integer eigenmatrix with nonzero central-character vector.

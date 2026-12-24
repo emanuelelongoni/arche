@@ -1,0 +1,20 @@
+id: top.compact.ultrafilter
+kind: statement
+cluster: top-compact
+status: draft
+title: Ultrafilters and compactness
+gist: An ultrafilter decides about every set whether it is large, and in a compact space it points to a place.
+body: |-
+  An *ultrafilter* on a set $X$ is a family $\mathcal U$ of subsets of $X$ such that $\varnothing\notin\mathcal U$; if $A,B\in\mathcal U$, then $A\cap B\in\mathcal U$; if $A\in\mathcal U$ and $A\subseteq B$, then $B\in\mathcal U$; and for every $A\subseteq X$ either $A\in\mathcal U$ or $X\setminus A\in\mathcal U$. If $X$ is a topological space, $\mathcal U$ *converges* to $x$ if every open set that contains $x$ belongs to $\mathcal U$.
+
+  (a) Let $\mathcal F$ be a family of subsets of a nonempty set $X$ such that any finitely many of them have a common point. Then some ultrafilter contains $\mathcal F$.
+
+  (b) A topological space is compact if and only if every ultrafilter on it converges to at least one point.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.compact.sequential
+  capability: read
+  reason: Know compact spaces.

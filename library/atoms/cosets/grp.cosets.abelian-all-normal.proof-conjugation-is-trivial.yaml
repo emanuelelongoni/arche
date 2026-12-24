@@ -3,13 +3,17 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the proposition on normal subgroups for free.**
+  *The idea*
 
-  *Idea.* Conjugating a central element does nothing.
+  Conjugating a central element does nothing.
 
-  1. For $\lbrace e \rbrace$: $g e g^{-1} = e$. For $G$: $g x g^{-1}$ is an element of $G$. So condition 2 of [[grp.cosets.normal-subgroup]] holds for both.
-  2. If $h$ is central then $g h g^{-1} = h g g^{-1} = h$ ([[grp.cosets.class-of-central-element]]). So $g H g^{-1} = H$ for every $g$ whenever every element of $H$ is central, which is condition 1. The centre and every subgroup of it consist of central elements.
-  3. In an abelian group every element is central, so part 2 applies to every subgroup. $\blacksquare$
+  *The argument*
+
+  *Step 1.* $\lbrace e \rbrace$ and $G$ are normal in $G$. For $\lbrace e \rbrace$: $g e g^{-1} = e$. For $G$: $g x g^{-1}$ is an element of $G$. So condition 2 of [[grp.cosets.normal-subgroup]] holds for both.
+
+  *Step 2.* A subgroup all of whose elements are central is normal. If $h$ is central then $g h g^{-1} = h g g^{-1} = h$ ([[grp.cosets.class-of-central-element]]). So $g H g^{-1} = H$ for every $g$ whenever every element of $H$ is central, which is condition 1. The centre and every subgroup of it consist of central elements.
+
+  *Step 3.* Every subgroup of an abelian group is normal. In an abelian group every element is central, so Step 2 applies to every subgroup. $\blacksquare$
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 258
@@ -36,3 +40,41 @@ requires:
 - atom: grp.cosets.class-of-central-element
   capability: apply
   reason: Conjugation fixes each central element individually.
+title: Conjugation does nothing to a central element
+gist: Each part is read off from what conjugation does to the elements of the subgroup.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\lbrace e \rbrace$ and $G$ are normal in $G$.
+- id: s2
+  output: A subgroup all of whose elements are central is normal; so are the centre and each of its subgroups.
+- id: s3
+  output: Every subgroup of an abelian group is normal.
+  after:
+  - s2
+hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  note: Conjugation by g uses the inverse of g, which s2 cancels against g.
+- hypothesis: Every element of H is central in G (part 2)
+  used_in:
+  - s2
+- hypothesis: G is abelian (part 3)
+  used_in:
+  - s3
+- hypothesis: H is a subgroup of G (parts 2 and 3)
+  used_in: []
+  note: The computation in s2 holds for any set of central elements. The hypothesis is there because only
+    a subgroup is called normal.
+lean:
+  path: lean/Arche/Lessons/Cosets/GroupBlocks.lean
+  declaration: Arche.Lessons.Cosets.GroupBlocks.trivialConjugation
+  scope: >-
+    Proves normality of the trivial and whole subgroups, every central subgroup including the
+    centre, and every subgroup when multiplication commutes.

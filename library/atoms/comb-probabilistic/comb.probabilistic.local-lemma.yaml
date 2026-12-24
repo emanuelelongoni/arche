@@ -1,0 +1,24 @@
+id: comb.probabilistic.local-lemma
+kind: statement
+cluster: comb-probabilistic
+status: draft
+title: The local lemma with weights
+gist: Rare events with few dependencies can all be avoided, and events of very different probabilities may be mixed.
+body: |-
+  (Erdős, Lovász) Let $A_1,\ldots,A_n$ be events in a finite probability space. For each $i$ let $D_i$ be a set of indices different from $i$ such that $A_i$ is independent of every event formed from the $A_j$ with $j\notin D_i\cup\{i\}$. Suppose that there are numbers $x_i\in[0,1)$ with
+  $$P(A_i)\le x_i\prod_{j\in D_i}(1-x_j)\qquad\text{for all }i.$$
+  Then with a probability of at least $\prod_i(1-x_i)$ none of the events happens.
+
+  For example, it is enough that $\sum_{j\in D_i}P(A_j)\le\frac14$ and $P(A_i)\le\frac14$ for all $i$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.local-lemma
+  capability: read
+  reason: Compare with the case of equal bounds.
+relations:
+- relation: generalises
+  target: prob.finite.local-lemma
+  reason: Every event has a weight of its own.

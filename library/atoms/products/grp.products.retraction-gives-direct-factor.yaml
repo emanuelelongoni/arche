@@ -2,14 +2,23 @@ id: grp.products.retraction-gives-direct-factor
 kind: statement
 cluster: products
 status: draft
+title: Retractions and direct factors
+gist: A normal subgroup is a direct factor exactly when the group retracts onto it, and the kernels of
+  the retractions are its normal complements.
 body: |-
-  **Theorem (retractions and direct factors).** Let $N \trianglelefteq G$. The following are equivalent.
+  *The equivalence*
+
+  Let $N \trianglelefteq G$. The following are equivalent.
 
   - (a) $N$ is a direct factor of $G$ ([[grp.products.direct-factor]]).
-  - (b) There is a retraction $r : G \to N$.
-  - (c) $N$ has a complement that is normal in $G$.
+  - (b) There is a retraction $r : G \to N$ ([[grp.products.retraction-onto-subgroup]]).
+  - (c) $N$ has a complement ([[grp.products.complement]]) that is normal in $G$.
+
+  *The correspondence*
 
   More precisely, $r \mapsto \ker r$ is a bijection from the retractions of $G$ onto $N$ to the normal complements of $N$; its inverse sends $K$ to the map $nk \mapsto n$ ($n \in N$, $k \in K$).
+
+  *The hypothesis of normality*
 
   The hypothesis $N \trianglelefteq G$ is used: without it a retraction exists for some subgroups that are not direct factors ([[grp.products.false-retraction-without-normality]]).
 source:
@@ -17,8 +26,10 @@ source:
   first: 212
   last: 222
 references:
+- grp.products.complement
 - grp.products.direct-factor
 - grp.products.false-retraction-without-normality
+- grp.products.retraction-onto-subgroup
 relations:
 - relation: equivalent-to
   target: grp.extensions.retraction-gives-direct-product
@@ -28,3 +39,30 @@ relations:
   target: grp.products.semidirect-by-retraction
   reason: A retraction onto the normal subgroup gives a direct product; an idempotent endomorphism with
     image the complement, that is a retraction onto the complement, gives only a semidirect product.
+- relation: illuminates
+  target: grp.products.false-retraction-without-normality
+  reason: That claim is this theorem with the hypothesis that N is normal removed, and its witness shows
+    the hypothesis is needed.
+parts:
+- id: equivalence
+  title: The equivalence
+- id: correspondence
+  title: The correspondence
+  reason: The equivalence says only that retractions and normal complements exist together; this part
+    matches them one to one.
+- id: normality
+  title: The hypothesis of normality
+requires:
+- atom: grp.products.direct-factor
+  capability: state
+  reason: Condition (a) is that $N$ is one of two subgroups forming an internal direct product.
+- atom: grp.products.retraction-onto-subgroup
+  capability: state
+  reason: Condition (b) and the correspondence are about homomorphisms $G \to N$ fixing every element
+    of $N$.
+- atom: grp.products.complement
+  capability: state
+  reason: Condition (c) and the correspondence are about complements of $N$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: The correspondence sends a retraction to its kernel.

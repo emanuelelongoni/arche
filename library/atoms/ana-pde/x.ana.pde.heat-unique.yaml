@@ -1,0 +1,25 @@
+id: x.ana.pde.heat-unique
+kind: problem
+cluster: ana-pde
+status: draft
+title: Bounded temperatures in the whole space
+gist: Show that a bounded temperature in the whole space is determined by its values at the beginning.
+body: Let $u$ be continuous and bounded on $\mathbb R^n\times[0,T]$, with continuous derivatives $\partial_tu$,
+  $\partial_i\partial_ju$ for $0<t\le T$ and $\partial_tu=\Delta u$. Let $u(x,0)=0$ for all $x$. Show that $u=0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.heat-kernel
+  capability: read
+  reason: Know one solution.
+- atom: ana.pde.maximum
+  capability: read
+  reason: Know the maximum principle for bounded sets.
+exercises:
+- atom: ana.pde.maximum
+  capability: apply
+cue: named
+difficulty:
+- idea

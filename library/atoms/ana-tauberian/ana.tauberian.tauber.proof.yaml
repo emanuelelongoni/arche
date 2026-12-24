@@ -1,0 +1,47 @@
+id: ana.tauberian.tauber.proof
+kind: proof
+cluster: ana-tauberian
+status: draft
+title: Compare the partial sum with one value of the function
+gist: At x = 1 - 1/N the power series and the N-th partial sum differ by two small sums.
+body: |-
+  *The idea*
+
+  The number $x^n$ is near $1$ for $n$ much smaller than $\frac1{1-x}$ and near $0$ for $n$ much larger. So $x=1-\frac1N$ belongs to the partial sum up to $N$.
+
+  *The argument*
+
+  *Step 1.* For $0<x<1$ and $N\ge1$ we have
+  $$\Bigl|\sum_{n\le N}a_n-f(x)\Bigr|\le(1-x)\sum_{n\le N}n|a_n|+\sum_{n>N}|a_n|x^n.$$
+  The difference is $\sum_{n\le N}a_n(1-x^n)-\sum_{n>N}a_nx^n$, and $1-x^n=(1-x)(1+x+\cdots+x^{n-1})\le n(1-x)$.
+
+  *Step 2.* For $x=1-\frac1N$ both sums tend to $0$ as $N\to\infty$. The first is $\frac1N\sum_{n\le N}n|a_n|$, which tends to $0$ by [[ana.series.cesaro]]. For the second let $\varepsilon_N=\sup_{n>N}n|a_n|$, so $\varepsilon_N\to0$. It is at most $\frac{\varepsilon_N}N\sum_{n>N}x^n\le\frac{\varepsilon_N}{N(1-x)}=\varepsilon_N$. As $f\bigl(1-\frac1N\bigr)\to s$, the partial sums tend to $s$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.tauberian.tauber
+requires:
+- atom: ana.series.cesaro
+  capability: apply
+  reason: Show that the averages of n|a_n| tend to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0<x<1$ and $N\ge1$ we have $\Bigl|\sum_{n\le N}a_n-f(x)\Bigr|\le(1-x)\sum_{n\le N}n|a_n|+\sum_{n>N}|a_n|x^n$.
+  title: The difference
+- id: s2
+  output: For $x=1-\frac1N$ both sums tend to $0$ as $N\to\infty$.
+  title: Both sums are small
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Tauberian/Tauber.lean
+  declaration: Arche.Lessons.Tauberian.Tauber.tauber
+  scope: Abel summability and convergence of n aₙ to zero imply convergence of the inclusive partial sums to the
+    Abel sum. At x = 1 − 1/N the proof uses the Cesàro mean and an eventual uniform tail bound in place of the tail
+    supremum.

@@ -1,0 +1,44 @@
+id: ring.dimension.height.proof
+kind: proof
+cluster: ring-dimension
+status: draft
+title: Exchange the generators
+gist: Move all generators except one into the next smaller prime ideal, and apply the theorem for one element.
+body: |-
+  *The idea*
+
+  Let $Q\subset P$ without a prime ideal in between. The aim is to see that $Q$ is minimal over $r-1$ elements.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Use induction on $r$. For $r=0$ the ideal $P$ is minimal over $0$ and has height $0$. Let $r\ge1$ and let $P$ be minimal over $(a_1,\ldots,a_r)$. After localisation at $P$ we may assume that $P$ is the only maximal ideal. Let $Q\subset P$ be a prime ideal without one in between. Not all $a_i$ lie in $Q$, say $a_r\notin Q$. Then $P$ is the only prime ideal that contains $Q+(a_r)$, so there is $k$ with
+  $$a_i^k=q_i+c_ia_r,\qquad q_i\in Q,\ c_i\in R,\qquad i=1,\ldots,r-1.$$
+  A prime ideal that contains $q_1,\ldots,q_{r-1},a_r$ contains all $a_i$, so it is $P$. So in $R/(q_1,\ldots,q_{r-1})$ the image of $P$ is minimal over the image of $a_r$, and by [[ring.comm.principal-ideal]] it has height at most $1$. So $Q$ is minimal over $(q_1,\ldots,q_{r-1})$, and $\operatorname{ht}Q\le r-1$ by induction. This holds for all such $Q$, so $\operatorname{ht}P\le r$. Heights are finite, since $P$ is minimal over itself and has finitely many generators.
+
+  *Step 2.* Part (b) holds. We find $a_1,\ldots,a_r\in P$ such that for each $i\le r$ every prime ideal minimal over $(a_1,\ldots,a_i)$ has height at least $i$. Let $a_1,\ldots,a_i$ be chosen, $i<r$. A Noetherian ring has only finitely many prime ideals that are minimal over a given ideal. Those over $(a_1,\ldots,a_i)$ have height $i$ by (a). So none of them contains $P$. By [[ring.comm.avoidance]] there is $a_{i+1}\in P$ outside all of them. A prime ideal that is minimal over $(a_1,\ldots,a_{i+1})$ contains one of them properly, so its height is at least $i+1$. Now $P$ contains a prime ideal that is minimal over $(a_1,\ldots,a_r)$. It has height at least $r=\operatorname{ht}P$, so it is $P$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.dimension.height
+requires:
+- atom: ring.comm.principal-ideal
+  capability: apply
+  reason: Bound the height modulo the other generators.
+- atom: ring.comm.avoidance
+  capability: apply
+  reason: Choose an element outside finitely many prime ideals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: At most r
+- id: s2
+  output: Part (b) holds.
+  title: Enough elements
+  after:
+  - s1

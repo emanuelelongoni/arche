@@ -1,0 +1,20 @@
+id: top.cohomology.universal
+kind: statement
+cluster: top-cohomology
+status: draft
+title: Cohomology from homology
+gist: Over a field cohomology is the dual of homology, and over the integers the finite parts move up by one degree.
+body: |-
+  Let $K$ be a finite simplicial complex.
+
+  (a) If $R$ is a field, $H^n(K;R)$ is the dual space of $H_n(K;R)$: the class of $f$ sends the class of a cycle $z$ to $f(z)$.
+
+  (b) Let $H_n(K;\mathbb Z)\cong\mathbb Z^{b_n}\oplus T_n$ with finite groups $T_n$, and $T_{-1}=0$. Then $H^n(K;\mathbb Z)\cong\mathbb Z^{b_n}\oplus T_{n-1}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.cohomology.cochains
+  capability: read
+  reason: Know cohomology.

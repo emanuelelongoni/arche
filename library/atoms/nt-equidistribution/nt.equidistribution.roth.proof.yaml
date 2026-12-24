@@ -1,0 +1,56 @@
+id: nt.equidistribution.roth.proof
+kind: proof
+cluster: nt-equidistribution
+status: draft
+title: Empty boxes of every shape
+gist: In boxes without points the counting function is known exactly, and boxes of different shapes give orthogonal
+  test functions.
+body: |-
+  *The idea*
+
+  If there are twice as many small boxes as points, half of them are empty. There the expected number $Nxy$ is not compensated. This happens for each of about $\log_2N$ shapes of boxes, and independently of each other.
+
+  *The argument*
+
+  Let $n$ be the integer with $2N\le2^n<4N$. For an interval $I=[a,a+\ell)$ let $h_I$ be $1$ on its left half, $-1$ on its right half and $0$ elsewhere. So $\int h_I=0$ and $\int xh_I(x)\,dx=-\frac{\ell^2}4$.
+
+  *Step 1.* For $0\le r\le n$ divide the square into the $2^n$ boxes $I\times I'$ with dyadic intervals of the lengths $2^{-r}$ and $2^{r-n}$. Let $f_r(x,y)=-\sum h_I(x)h_{I'}(y)$, where the sum is over the boxes that contain no point of $P$. There are at least $2^n-N\ge2^{n-1}$ of them. These functions take only the values $0,1,-1$.
+
+  *Step 2.* For $r<s$ we have $\iint f_rf_s=0$. Consider a product $h_I(x)h_{I'}(y)h_K(x)h_{K'}(y)$ with $|K|=2^{-s}<|I|$. On the dyadic interval $K$ the function $h_I$ is constant. So $\int h_Ih_K\,dx=0$.
+
+  *Step 3.* We have $\iint Df_r\ge\frac1{128}$ for every $r$. Let $I\times I'$ be an empty box. A point $(p,q)\in P$ contributes to the counting function the product of the indicators of $p<x$ and $q<y$. As the point is not in the box, $p\notin I$ or $q\notin I'$, so one of the two indicators is constant on $I$ or $I'$. So $\iint h_I(x)h_{I'}(y)[p<x][q<y]\,dx\,dy=0$. Therefore
+  $$-\iint D\,h_Ih_{I'}=N\int xh_I\,dx\int yh_{I'}\,dy=N\cdot\frac{2^{-2r}}4\cdot\frac{2^{2r-2n}}4=\frac{N2^{-2n}}{16}.$$
+  Add over at least $2^{n-1}$ boxes. The sum is at least $\frac{N2^{-n}}{32}>\frac1{128}$.
+
+  *Step 4.* The bound holds. Let $F=f_0+\cdots+f_n$. By the second step $\iint F^2=\sum\iint f_r^2\le n+1$. By the third step and the Cauchy–Schwarz inequality
+  $$\frac{(n+1)^2}{128^2}\le\Bigl(\iint DF\Bigr)^2\le(n+1)\iint D^2.$$
+  And $n+1\ge\log_2N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.equidistribution.roth
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le r\le n$ divide the square into the $2^n$ boxes $I\times I'$ with dyadic intervals of the lengths
+    $2^{-r}$ and $2^{r-n}$.
+  title: Test functions
+- id: s2
+  output: For $r<s$ we have $\iint f_rf_s=0$.
+  title: Orthogonality
+- id: s3
+  output: We have $\iint Df_r\ge\frac1{128}$ for every $r$.
+  title: The product with the error
+  after:
+  - s1
+- id: s4
+  output: The bound holds.
+  title: The bound
+  after:
+  - s2
+  - s3

@@ -1,0 +1,28 @@
+id: dev.grp.actions.class-equation.conjugating-itself.check-05
+development: dev.grp.actions.class-equation.conjugating-itself
+about:
+  atom: grp.actions.class-equation.proof-orbit-equation-for-conjugation
+capability: reconstruct
+form: order
+question: |-
+  Let $G$ be a finite group. The five sentences below, in the right order, prove that $|G| = |Z(G)| + \sum_{i=1}^{k} [G : C_G(a_i)]$. Give each its position.
+order:
+  items:
+  - "The stabiliser of $a_i$ under conjugation is $C_G(a_i)$, so each of these $k$ terms can be rewritten: $|\\mathrm{cl}(a_i)| = [G : C_G(a_i)]$."
+  - "Let $G$ act on itself by conjugation. The orbits are the conjugacy classes, so they partition $G$, and $|G|$ is the sum of the sizes of all the classes."
+  - "Adding the contribution of the one-element classes to the rewritten terms gives $|G| = |Z(G)| + \\sum_{i=1}^{k} [G : C_G(a_i)]$."
+  - "Choose one element from each of the remaining classes, and call the chosen elements $a_1, \\dots, a_k$; what is left of the sum is $|\\mathrm{cl}(a_1)| + \\dots + |\\mathrm{cl}(a_k)|$."
+  - "Among these classes, those with exactly one element are the sets $\\lbrace z \\rbrace$ with $z$ central, so together they contribute $|Z(G)|$ to the sum."
+  answer: [3, 0, 4, 2, 1]
+explanation: |-
+  The action and its orbits must be named before anything is said of "these classes", so the sentence that introduces them is first. The one-element classes are taken out of the sum next, and only then are there "remaining classes" from which to choose the elements $a_i$. The sentence about stabilisers rewrites "these $k$ terms", so the $a_i$ and the terms $|\mathrm{cl}(a_i)|$ must already be there. The last sentence adds "the rewritten terms" to the contribution of the centre.
+
+  This is the order of Steps 1 to 3 of the proof shown.
+lean:
+  path: lean/Arche/Developments/ActionsClassEquationConjugatingItself/Check05.lean
+  declaration: Arche.Developments.ActionsClassEquationConjugatingItself.Check05.certificate
+  reason: "The key is an order of five sentences, and it is the wording of the sentences that settles the order. The theorem in the file proves what they assert and does not state an order."
+  scope: "Proves the partition count, singleton criterion and count, remaining sum, stabiliser criterion, class indices and final equation given representatives. The key itself is assessed by reading."
+  status: uncertified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

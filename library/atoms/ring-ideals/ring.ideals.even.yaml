@@ -1,0 +1,17 @@
+id: ring.ideals.even
+kind: statement
+cluster: ring-ideals
+status: draft
+title: Ideals of the even integers
+gist: The ideals of the even integers are precisely the sets of multiples of a nonnegative even integer.
+body: Let $E=2\mathbb Z$ with inherited addition and multiplication. Write $L_m=2m\mathbb Z$ for $m\ge0$. Every
+  ideal of $E$ equals some $L_m$, and each $L_m$ is the least ideal of $E$ containing $2m$. In particular $L_0=(0)$
+  and $L_1=E$.
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.nonunital-generator
+  capability: state
+  reason: Interpret the generator as an element which the ideal must contain.

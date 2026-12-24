@@ -1,0 +1,54 @@
+id: geo.curves.frenet.proof
+kind: proof
+cluster: geo-curves
+status: draft
+title: A rotating frame
+gist: The three vectors satisfy a linear differential equation whose matrix is skew-symmetric, so they stay orthonormal.
+body: |-
+  *The idea*
+
+  First find the frame from its differential equation, then integrate $T$.
+
+  *The argument*
+
+  *Step 1.* The three equations hold. For orthonormal functions $e_1,e_2,e_3$ the matrix of the numbers $\langle e_i',e_j\rangle$ is skew-symmetric, because $\langle e_i,e_j\rangle$ is constant. By definition $T'=\kappa N$. So $\langle T',B\rangle=0$. Let $\tau=\langle N',B\rangle$.
+
+  *Step 2.* For given $\kappa,\tau$ there is exactly one solution of the equations with the given vectors at $0$, and it is orthonormal with $B=T\times N$. Let $F(s)$ be the matrix with the rows $T,N,B$. The equations say $F'=AF$ with a skew-symmetric matrix $A(s)$. For a solution $(F^\top F)'=F^\top(A^\top+A)F=0$. So $F^\top F$ is constant, equal to the unit matrix, and $\det F=1$ by continuity. So all solutions are bounded by the same number, and $|A|$ is bounded. By [[ana.contract.picard]] a solution that is known at a point can be continued in exactly one way over an interval of a fixed length. After finitely many steps one reaches $L$.
+
+  *Step 3.* Exactly one curve has the required properties. It has to be $\gamma(s)=p+\int_0^sT(u)du$ with the $T$ from the second step. This curve has $\gamma'=T$ and $\gamma''=\kappa N$ with $\kappa>0$. So its curvature is $\kappa$, its normal vector is $N$, and its torsion is $\langle N',B\rangle=\tau$. It has three continuous derivatives, because $\kappa N$ has a continuous derivative. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.curves.frenet
+requires:
+- atom: ana.contract.picard
+  capability: apply
+  reason: Solve the differential equation for the frame.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The three equations hold.
+  title: The equations
+- id: s2
+  output: For given $\kappa,\tau$ there is exactly one solution of the equations with the given vectors at $0$,
+    and it is orthonormal with $B=T\times N$.
+  title: The frame
+  after:
+  - s1
+- id: s3
+  output: Exactly one curve has the required properties.
+  title: The curve
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Curves/Frenet.lean
+  declaration: Arche.Lessons.Curves.Frenet.reconstruct
+  scope: For positive interval length, forward derives the equations from the velocity and C¹ nonzero acceleration,
+    and frame preserves orientation and solves the matrix equation by finitely many Picard steps using balls scaled
+    to the current frame norm. Integration gives the unique curve with the prescribed data, encoding C³ by two derivatives
+    and C¹ acceleration.

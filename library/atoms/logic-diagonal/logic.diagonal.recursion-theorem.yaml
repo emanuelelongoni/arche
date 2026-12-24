@@ -1,0 +1,22 @@
+id: logic.diagonal.recursion-theorem
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Programs that know their own number
+gist: Every computable change of programs leaves the behaviour of some program unchanged.
+body: |-
+  (a) For every total computable $f:\mathbb N\to\mathbb N$ there is $e$ with $\varphi_{f(e)}=\varphi_e$.
+
+  (b) For every computable partial function $g:\mathbb N^2\rightharpoonup\mathbb N$ there is $e$ with $\varphi_e(y)=g(e,y)$ for all $y$. So a program may use its own number.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.universal
+  capability: read
+  reason: Know the list of programs and how inputs are built in.
+relations:
+- relation: illuminates
+  target: cat.transpose.diagonal-scheme
+  reason: The same scheme gives a fixed point here.

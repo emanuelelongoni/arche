@@ -1,0 +1,53 @@
+id: ring.quotient.false-rational.witness
+kind: witness
+cluster: quotient-rings
+status: draft
+title: Dividing an even numerator by two
+gist: Multiplying $2$ by $1/2$ gives $1$, which has no even-over-odd expression.
+body: '*The example*
+
+
+  Take $T=\{m/d:m,d\in\mathbb Z,\ m\text{ even},\ d\text{ odd}\}$. The multiplier $1/2$ has even denominator
+  and can cancel the $2$ in an even numerator. It is available in the full rational field.
+
+
+  *The argument*
+
+
+  *Step 1.* The integer two belongs to $T$. Indeed $2=2/1$ has even numerator and odd denominator. If
+  $T$ were an ideal of the rationals, we could multiply this element by any rational.
+
+
+  *Step 2.* The product with one half is outside $T$. We get $(1/2)2=1$. If $1=m/d$ with odd $d$, multiplying
+  by $d$ gives $m=d$, an odd numerator. Thus no permitted expression for $1$ exists, so absorption in
+  $\mathbb Q$ fails. $\blacksquare$'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 13
+  last: 13
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Disprove absorption by a single rational scalar.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: An allowed fraction
+  output: The integer two belongs to $T$.
+  after: []
+- id: s2
+  title: A forbidden output
+  output: The product with one half is outside $T$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/QuotientRings.lean
+  declaration: Arche.QuotientRings.notRationalIdeal
+  scope: Exhibits two and rules out any even-over-odd expression for its product with one half.
+refutes: ring.quotient.false-rational

@@ -1,0 +1,46 @@
+id: top.haar.circle.proof
+kind: proof
+cluster: top-haar
+status: draft
+title: Characters that are perpendicular to all powers
+gist: Commuting matrices have a common eigenvector, and a further character would have all Fourier coefficients
+  zero.
+body: |-
+  *The idea*
+
+  The powers have already enough coefficients to determine every continuous function.
+
+  *The argument*
+
+  *Step 1.* The formula for the mean holds. The integral has the three properties that characterise $I$ in [[top.haar.mean]].
+
+  *Step 2.* The powers are all irreducible representations. As $\mathbb T$ is commutative, $\varrho(x)$ commutes with $\varrho$ and is a scalar by [[ring.noncomm.schur]]. So $\varrho$ has the dimension $1$. Its values are bounded together with all their powers, positive and negative, so $|\varrho|=1$. Suppose that $\varrho$ is none of the powers. By [[top.haar.orthogonality]] $\int_0^1\varrho(e^{2\pi it})e^{-2\pi int}dt=0$ for all $n$. By [[ana.fourier.unique]] $\varrho=0$, a contradiction. The last claims are [[top.haar.peter-weyl]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.haar.circle
+requires:
+- atom: ring.noncomm.schur
+  capability: apply
+  reason: See that irreducible representations of a commutative group have dimension one.
+- atom: ana.fourier.unique
+  capability: apply
+  reason: Show that there are no further characters.
+- atom: top.haar.orthogonality
+  capability: apply
+  reason: Compare with a further representation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula for the mean holds.
+  title: The mean
+- id: s2
+  output: The powers are all irreducible representations.
+  title: The representations
+  after:
+  - s1

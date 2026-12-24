@@ -2,11 +2,29 @@ id: grp.actions.power-lands-in-subgroup
 kind: statement
 cluster: actions
 status: draft
-body: '**Theorem (a power lands in the subgroup).** Let $H$ be a subgroup of finite index $n$ in a group
-  $G$. For every $g \in G$ there is an integer $k$ with $1 \le k \le n$ and $g^k \in H$; and $g^{n!}$
-  lies in the core of $H$.'
+body: |-
+  Let $H$ be a subgroup of finite index $n$ in a group $G$. For every $g \in G$ there is an integer $k$ with $1 \le k \le n$ and $g^k \in H$; and $g^{n!}$ lies in the core of $H$.
+
+  The first assertion is the first assertion of [[grp.cosets.power-lands-in-finite-index]], which goes on to describe the set of all exponents $k$ with $g^k \in H$. What is added here is the second: the one exponent $n!$ carries every element of $G$ not only into $H$ but into the core of $H$, a normal subgroup of $G$ inside $H$.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 175
   last: 177
-references: []
+references:
+- grp.cosets.power-lands-in-finite-index
+title: A power lands in the subgroup, and in its core
+gist: Some power of each element, with exponent at most the index $n$, lies in the subgroup, and the single exponent $n!$ sends every element into the core.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The bound on the exponent $k$ is the number of left cosets of $H$.
+- atom: grp.cosets.core
+  capability: read
+  reason: The second assertion places a power of $g$ in the intersection of all the conjugates of $H$.
+relations:
+- relation: same-idea-as
+  target: grp.cosets.power-lands-in-finite-index
+  reason: Both say that a power of g with exponent at most n lies in H; that statement adds the description of all such exponents, this one that the n!-th power lies in the core.
+- relation: uses
+  target: grp.actions.n-factorial
+  reason: The second assertion is Lagrange's theorem in the quotient by the core, whose order divides n! by the part on the index of the core.

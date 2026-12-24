@@ -1,0 +1,32 @@
+id: dev.grp.actions.coset-action.every-transitive-action.check-05
+development: dev.grp.actions.coset-action.every-transitive-action
+about:
+  atom: grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant
+  step: s4
+capability: explain
+form: blanks
+question: |-
+  Step 4 is the chain $\varphi(k \cdot gG_x) = \varphi(kgG_x) = (kg) \cdot x = k \cdot (g \cdot x) = k \cdot \varphi(gG_x)$. Give the reason for each of its four equalities.
+blanks:
+  text: |-
+    $\varphi(k \cdot gG_x) = \varphi(kgG_x)$ holds by {{1}}. $\varphi(kgG_x) = (kg) \cdot x$ holds by {{2}}. $(kg) \cdot x = k \cdot (g \cdot x)$ holds by {{3}}. $k \cdot (g \cdot x) = k \cdot \varphi(gG_x)$ holds by {{4}}.
+  items:
+  - options: ["the rule by which G acts on cosets", "the rule that defines φ", "the second law of the action on X", "the first law of the action on X"]
+    answer: 0
+  - options: ["the rule by which G acts on cosets", "the rule that defines φ", "the second law of the action on X", "the first law of the action on X"]
+    answer: 1
+  - options: ["the rule by which G acts on cosets", "the rule that defines φ", "the second law of the action on X", "the first law of the action on X"]
+    answer: 2
+  - options: ["the rule by which G acts on cosets", "the rule that defines φ", "the second law of the action on X", "the first law of the action on X"]
+    answer: 1
+explanation: |-
+  The first equality replaces $k \cdot gG_x$ by the coset $kgG_x$, which is the rule $a \cdot yH = ayH$ with $H = G_x$. The second and the fourth are the rule $\varphi(aG_x) = a \cdot x$, used for the names $kg$ and $g$. The third is the second law of an action, $(kg) \cdot x = k \cdot (g \cdot x)$, for the action on $X$.
+
+  The first law, $e \cdot x = x$, is not used in this step. Nor is anything about cosets being equal: that was needed earlier, in Steps 1 and 2, to know that $\varphi$ is a map at all.
+lean:
+  path: lean/Arche/Developments/ActionsCosetActionEveryTransitiveAction/Check05.lean
+  declaration: Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check05.certificate
+  scope: "Proves all four equalities for the orbit map using the quotient action, the map formula twice and the action law. Assigning and rejecting verbal reasons is a reading judgment."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

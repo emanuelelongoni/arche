@@ -1,0 +1,16 @@
+id: comb.matroids.symmetric-exchange
+kind: statement
+cluster: comb-matroids
+status: draft
+title: Exchange in both bases at once
+gist: For an element of one basis there is a partner in the other such that both bases survive the swap.
+body: Let $B$ and $B'$ be bases of a matroid and $x\in B\setminus B'$. There is $y\in B'\setminus B$ such that both
+  $B-x+y$ and $B'-y+x$ are bases.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.bases
+  capability: read
+  reason: Know the simple exchange property.

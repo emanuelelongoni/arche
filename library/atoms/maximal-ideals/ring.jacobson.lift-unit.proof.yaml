@@ -1,0 +1,63 @@
+id: ring.jacobson.lift-unit.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Correcting an inverse modulo the radical
+gist: A lifted inverse has product $1+z$ for a radical element $z$, and this product is itself invertible.
+body: |-
+  *The idea*
+
+  An inverse class need not give an exact inverse when we choose representatives. Its error belongs to the radical, which is exactly what makes the erroneous product invertible. Multiplying the proposed inverse by the inverse of that product repairs it.
+
+  *The argument*
+
+  *Step 1.* There is $y\in R$ with $z=yu-1\in J(R)$. Write $J=J(R)$ as in [[ring.jacobson]]. Choose $y$ representing the inverse of $u+J$. By [[ring.residues.quotient]] the equality
+  $$(y+J)(u+J)=1+J$$
+  means that $yu$ differs from $1$ by an element of $J$.
+
+  *Step 2.* The element $u$ is a unit. Apply [[ring.jacobson.units]] to $z$ with multiplier $-1$. This shows that
+  $$1-(-1)z=1+z=yu$$
+  is a unit. If $v$ is its inverse, then $(vy)u=v(yu)=1$. Commutativity gives $u(vy)=1$ too, so $vy$ is the required inverse. $\blacksquare$
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Translate the equation for the inverse class into a difference in the radical.
+- atom: ring.jacobson.units
+  capability: apply
+  reason: Apply the unit criterion to the error with multiplier −1.
+- atom: ring.jacobson
+  capability: read
+  reason: Recognise the error in a lifted inverse as an element of the radical.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Lift the inverse class
+  output: There is $y\in R$ with $z=yu-1\in J(R)$.
+  after: []
+- id: s2
+  title: Correct the product
+  output: The element $u$ is a unit.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ambient ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The class of u modulo the Jacobson radical is a unit.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/RadicalUnits.lean
+  declaration: Arche.RadicalUnits.liftUnit
+  scope: Choose a representative of the inverse, put its error in the kernel, apply unitTest with -1 and extract
+    a unit factor.
+proves: ring.jacobson.lift-unit

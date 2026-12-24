@@ -1,0 +1,30 @@
+id: ring.splitting.rounds
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Splitting the pure cubic in two rounds
+gist: Adjoining the real cube root of two leaves a quadratic that splits after adjoining the product of
+  that root with a primitive cube root of unity.
+body: |-
+  Use the two stages of the splitting method [[ring.splitting.one]] on $X^3-2$ over $\mathbb Q$. In $\mathbb C$ let $a=\sqrt[3]2$ be real, $K=\mathbb Q(a)$ [[fld.cube.setup]], $\zeta=\exp(2\pi i/3)$ [[fld.cube.unity]], $b=\zeta a$ and $c=\zeta^2a$. Then
+  $$X^3-2=(X-a)q,\qquad q=X^2+aX+a^2.$$
+  The root $b$ of $q$ is outside $K$. Adjoining $b$ supplies $c=-(a+b)$ and gives $q=(X-b)(X-c)$. The resulting field $\mathbb Q(a,b)$ is the field of all the roots [[fld.cube.recover]].
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 38
+  last: 38
+references: []
+requires:
+- atom: ring.splitting.one
+  capability: read
+  reason: Identify the successive roots and cofactors in the splitting method.
+- atom: fld.cube.setup
+  capability: read
+  reason: Keep the intermediate real field distinct from the final complex field.
+- atom: fld.cube.unity
+  capability: read
+  reason: Specify which nonreal root is used in the second adjunction.
+- atom: fld.cube.recover
+  capability: read
+  reason: Identify the final field by the previously recovered pair of generators.

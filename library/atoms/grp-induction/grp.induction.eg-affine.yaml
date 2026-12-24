@@ -1,0 +1,20 @@
+id: grp.induction.eg-affine
+kind: example
+cluster: grp-induction
+status: draft
+title: The affine group of a finite field
+gist: The restriction to the translations finds all irreducible representations at once.
+body: |-
+  Let $F$ be a field with $q>2$ elements, and let $G$ be the group of the maps $x\mapsto ax+b$ with $a\in F^\times$ and $b\in F$. Let $N$ be the subgroup of the translations $\tau_b:x\mapsto x+b$. For $g:x\mapsto ax+c$ we have $g\tau_bg^{-1}=\tau_{ab}$.
+
+  Let $\theta\ne1$ be a character of $N$ of degree $1$. The characters $\theta_a(\tau_b)=\theta(\tau_{ab})$ for $a\in F^\times$ are different: if $\theta(\tau_{ab})=\theta(\tau_{a'b})$ for all $b$, then $\theta$ is trivial on all $\tau_{(a-a')b}$, so $a=a'$. So they are all $q-1$ nontrivial characters of $N$. The stabiliser of $\theta$ is $N$.
+
+  An irreducible representation $V$ of $G$ therefore has one of two forms. If $N$ acts trivially, $V$ is a representation of $G/N\cong F^\times$, so it has the degree $1$, and there are $q-1$ of them. Otherwise $\operatorname{Res}V$ contains $\theta$, and $V\cong\operatorname{Ind}_N^GV_\theta$, where $V_\theta$ is irreducible for $N$, so it has the degree $1$. So there is exactly one more irreducible representation, and its degree is $q-1$. This agrees with $(q-1)\cdot1^2+(q-1)^2=q(q-1)=|G|$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.induction.clifford
+  capability: read
+  reason: Use orbits of characters of a normal subgroup.

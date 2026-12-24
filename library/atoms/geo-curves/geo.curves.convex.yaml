@@ -1,0 +1,20 @@
+id: geo.curves.convex
+kind: statement
+cluster: geo-curves
+status: draft
+title: Convex curves
+gist: A simple closed curve bends always to the same side exactly if it lies on one side of each of its tangents.
+body: |-
+  Let $\gamma:[0,L]\to\mathbb R^2$ be parametrised by arc length with two continuous derivatives, closed with $\gamma(0)=\gamma(L)$, $\gamma'(0)=\gamma'(L)$, and injective on $[0,L)$. The following are equivalent.
+
+  (1) $\kappa(s)\ge0$ for all $s$, or $\kappa(s)\le0$ for all $s$.
+
+  (2) For each $s$ the curve lies on one side of the tangent at $s$: the function $t\mapsto\langle\gamma(t)-\gamma(s),N(s)\rangle$ does not have both positive and negative values.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.rotation-index
+  capability: read
+  reason: Know that a simple closed curve turns once.

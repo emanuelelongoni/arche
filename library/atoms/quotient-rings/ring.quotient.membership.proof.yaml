@@ -1,0 +1,64 @@
+id: ring.quotient.membership.proof
+kind: proof
+cluster: quotient-rings
+status: draft
+title: Changing representatives inside a subgroup
+gist: A change of representative adds an element already in the subgroup.
+body: |-
+  *The idea*
+
+  Let $I\subseteq H$ with $I$ a two-sided ideal in a unital ring $R$ and $H$ an additive subgroup. The projection forgets exactly the differences in $I$. Those differences cannot move a point outside $H$ because translation by a member of $H$ keeps the subgroup fixed.
+
+  *The argument*
+
+  *Step 1.* $r\in H$ gives $r+I\in H/I$. The image consists of all classes with at least one representative in $H$. Here $r$ itself supplies that representative.
+
+  *Step 2.* $r+I\in H/I$ forces $r\in H$. Choose $h\in H$ with $r+I=h+I$. Since equal classes differ by an element of $I$,
+  $$r-h\in I\subseteq H,\qquad r=(r-h)+h\in H.$$
+  Thus even a representative chosen without reference to $H$ belongs to it. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 21
+  last: 21
+references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Convert equal additive classes into membership of their difference.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Read the image
+  output: $r\in H$ gives $r+I\in H/I$.
+  after: []
+- id: s2
+  title: Recover the representative
+  output: $r+I\in H/I$ forces $r\in H$.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.member
+  scope: Expands image membership, uses Ideal.Quotient.eq to recover the difference and adds the chosen
+    representative.
+proves: ring.quotient.membership
+hypotheses:
+- hypothesis: The ideal is an additive subgroup.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $H$ is an additive subgroup.
+  used_in:
+  - s2
+- hypothesis: $I\subseteq H$.
+  used_in:
+  - s2
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: Read equality in the additive quotient as membership of the difference.
+  span:
+  - s2

@@ -1,0 +1,17 @@
+id: lin.dimension.quotient
+kind: statement
+cluster: lin-dimension
+status: draft
+title: The dimension of a quotient space
+gist: Dividing by a subspace removes exactly its dimension.
+body: |-
+  Let $V$ be a finite-dimensional vector space over a field $K$ and let $W$ be a subspace of $V$. The quotient space $V/W$ consists of the classes $v+W$, with addition and scaling of representatives. Then
+  $$\dim(V/W)=\dim V-\dim W.$$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Use the dimension of a space with a finite basis.

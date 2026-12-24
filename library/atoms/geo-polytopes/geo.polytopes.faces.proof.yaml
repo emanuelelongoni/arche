@@ -1,0 +1,57 @@
+id: geo.polytopes.faces.proof
+kind: proof
+cluster: geo-polytopes
+status: draft
+title: Which inequalities are equalities?
+gist: Each point is characterised by the walls on which it lies, and near a point the polytope looks like a cone.
+body: |-
+  *The idea*
+
+  For $x\in P$ let $I(x)$ be the set of the $i$ with $\langle a_i,x\rangle=b_i$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $c=\sum_{i\in I}a_i$ the function $\langle c,\cdot\rangle$ is at most $\sum_{i\in I}b_i$ on $P$, with equality exactly on $P_I$. So $P_I$ is a face if it is not empty. Conversely let $F$ be the face of $c$, let $M$ be the largest value, and let $I$ be the set of the $i$ that belong to $I(x)$ for all $x\in F$. A mean $x_0$ of points of $F$, one with $i\notin I(x)$ for each $i\notin I$, satisfies $I(x_0)=I$. If $\langle a_i,w\rangle\le0$ for all $i\in I$, then $x_0+\varepsilon w\in P$ for small $\varepsilon>0$, so $\langle c,w\rangle\le0$. By [[geo.convex.farkas]] $c=\sum_{i\in I}\lambda_ia_i$ with $\lambda_i\ge0$. So $\langle c,x\rangle=\langle c,x_0\rangle=M$ for all $x\in P_I$. So $P_I\subseteq F\subseteq P_I$. The other claims follow, because $F$ is given by the inequalities of $P$ and the opposite ones for $i\in I$.
+
+  *Step 2.* Part (b) holds. $F=P_I$ is a polytope. If $x$ is a mean of $y,z\in P$ and $x\in F$, then $y,z\in F$, because $\langle c,\cdot\rangle$ is largest at $x$. So extreme points of $F$ are extreme in $P$. A vertex $e$ of $P$ is the only solution of the equations for $I(e)$, by the proof of [[geo.polytopes.two-descriptions]]. So $\{e\}=P_{I(e)}$.
+
+  *Step 3.* Part (c) holds. The smallest face that contains $x$ is $P_{I(x)}$.
+
+  *Step 4.* Part (d) holds. Use induction on $\dim P$. For $\dim P=1$ it is clear. By (b) choose $u$ such that $\langle u,\cdot\rangle$ is largest on $P$ only at $v$, with the value $0$ after a translation, and values at most $-1$ at the other vertices. The points $v+t(p-v)$ with $p\in P$ and small $t$ meet the plane $\langle u,x\rangle=-\delta$ for a small $\delta>0$ in a polytope $Q=\{x\in P:\langle u,x\rangle=-\delta\}$. Some vertex $w$ of $P$ has a larger value of $c$ than $v$, and the segment from $v$ to $w$ meets $Q$ in a point with a larger value than $v$. So some vertex $q$ of $Q$ has a larger value than $v$. Let $F$ be the smallest face of $P$ that contains $q$. The point $q$ is in the inner part of $F$, and it is a vertex of $F\cap Q$. If $\dim F\ge2$, a small segment around $q$ in the plane of $F$ and in $\langle u,x\rangle=-\delta$ would lie in $Q$. So $\dim F=1$, and $F$ is an edge. As $-\delta$ lies between the values of $u$ at its ends and all vertices except $v$ have values at most $-1$, one end is $v$. Along the edge from $v$ through $q$ the value of $c$ increases. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.polytopes.faces
+requires:
+- atom: geo.polytopes.two-descriptions
+  capability: apply
+  reason: Change between the two descriptions.
+- atom: geo.convex.farkas
+  capability: apply
+  reason: Write a linear function as a combination of the walls.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Faces by walls
+- id: s2
+  output: Part (b) holds.
+  title: Vertices of faces
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Inner parts
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: Edges upwards
+  after:
+  - s1
+  - s2

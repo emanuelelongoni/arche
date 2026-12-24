@@ -1,0 +1,50 @@
+id: cat.adjunction.monad.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Check the equations
+gist: The laws of a monad are the triangle identities and one square of the counit.
+body: |-
+  *The idea*
+
+  One may think of $TA$ as the set of all expressions with letters from $A$. Then $\mu$ removes brackets, and an algebra is a way to evaluate expressions.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. As $\varepsilon$ is natural, for the arrow $\varepsilon_{FA}$ we have $\varepsilon_{FA}\,FG(\varepsilon_{FA})=\varepsilon_{FA}\,\varepsilon_{FGFA}$. Apply $G$ to get the first law. The other laws are $G(\varepsilon_{FA}F(\eta_A))=1$ and $G(\varepsilon_{FA})\eta_{GFA}=1$.
+
+  *Step 2.* The functor $U$ has the left adjoint of (b). The pair $(TA,\mu_A)$ is an algebra by the laws of a monad, and $T(f)$ is an arrow of algebras, because $\mu$ is natural. We show that $\eta_A:A\to TA$ is a universal arrow. Let $(B,b)$ be an algebra and $f:A\to B$. If $h:TA\to B$ is an arrow of algebras with $h\eta_A=f$, then $h=h\,\mu_A\,T(\eta_A)=b\,T(h)\,T(\eta_A)=b\,T(f)$. Conversely $h=b\,T(f)$ is an arrow of algebras: $h\mu_A=b\,T(f)\mu_A=b\,\mu_B\,TT(f)=b\,T(b)\,TT(f)=b\,T(h)$. And $h\eta_A=b\,\eta_B\,f=f$.
+
+  *Step 3.* The adjunction gives back $T$. The composition of the two functors is $T$, and the unit is $\eta$. The counit at $(B,b)$ is the arrow that belongs to $f=1_B$, so it is $b$. At $(TA,\mu_A)$ it is $\mu_A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.monad
+requires:
+- atom: cat.adjunction.four-forms
+  capability: apply
+  reason: Use the identities for units and counits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The monad of an adjunction
+- id: s2
+  output: The functor $U$ has the left adjoint of (b).
+  title: Free algebras
+- id: s3
+  output: The adjunction gives back $T$.
+  title: The same monad
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Adjunctions/Monad.lean
+  declaration: Arche.Lessons.Adjunctions.Monad.recovery
+  scope: The induced monad uses counit naturality and both triangles, and the free algebra adjunction follows by
+    forcing and checking the extension. Recovery gives functor equality and the unit, counit action and multiplication
+    componentwise.

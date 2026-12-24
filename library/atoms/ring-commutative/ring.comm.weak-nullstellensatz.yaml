@@ -1,0 +1,24 @@
+id: ring.comm.weak-nullstellensatz
+kind: statement
+cluster: ring-commutative
+status: draft
+title: The weak Nullstellensatz
+gist: Over an algebraically closed field the maximal ideals of a polynomial ring are the points, and equations without
+  contradiction have a solution.
+body: |-
+  Let $K$ be an algebraically closed field and $n\ge0$.
+
+  (a) The maximal ideals of $K[X_1,\ldots,X_n]$ are the ideals $(X_1-a_1,\ldots,X_n-a_n)$ with $(a_1,\ldots,a_n)\in K^n$.
+
+  (b) If polynomials $f_1,\ldots,f_m$ have no common zero in $K^n$, there are polynomials $g_1,\ldots,g_m$ with $f_1g_1+\cdots+f_mg_m=1$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.zariski
+  capability: read
+  reason: Know fields that are finitely generated as rings.
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Know the common zeros of an ideal.

@@ -1,0 +1,30 @@
+id: dev.grp.actions.class-equation.conjugating-itself.check-06
+development: dev.grp.actions.class-equation.conjugating-itself
+about:
+  atom: grp.actions.false-number-of-classes-divides-order
+capability: explain
+form: choice
+question: |-
+  Select every statement that holds for every finite group $G$.
+choice:
+  multiple: true
+  options:
+  - "The number of elements of each conjugacy class divides $|G|$."
+  - "The number of conjugacy classes divides $|G|$."
+  - "The number of conjugacy classes with exactly one element divides $|G|$."
+  - "The number of elements of each conjugacy class divides $[G : Z(G)]$."
+  - "The number of conjugacy classes with more than one element divides $|G|$."
+  answer: [0, 2, 3]
+explanation: |-
+  A class is an orbit, and the size of the class of $a$ is $|G| / |C_G(a)|$, which divides $|G|$. If the class has more than one element, its size is a term of the class equation and divides $[G : Z(G)]$; if it has one element, its size is $1$, which divides everything.
+
+  The classes with exactly one element are the sets $\lbrace z \rbrace$ with $z$ central, so there are $|Z(G)|$ of them. The centre is a subgroup, so its order divides $|G|$ by Lagrange's theorem. That is a fact about a subgroup, and it is the only one of the three true statements that counts classes.
+
+  The other two statements fail in $D_4$, which has order $8$, five classes in all, and three with more than one element. The orbit–stabiliser theorem makes the size of each orbit a divisor of the order of the group. It says nothing about how many orbits there are.
+lean:
+  path: lean/Arche/Developments/ActionsClassEquationConjugatingItself/Check06.lean
+  declaration: Arche.Developments.ActionsClassEquationConjugatingItself.Check06.certificate
+  scope: "Proves the three universal divisibilities, counting singleton classes by the centre, and refutes both other divisibilities by computing the square group’s classes."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

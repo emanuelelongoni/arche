@@ -1,0 +1,45 @@
+id: comb.chromatic.six.proof
+kind: proof
+cluster: comb-chromatic
+status: draft
+title: Some vertex has at most five neighbours
+gist: Remove a vertex of small degree, colour the rest, and put the vertex back.
+body: |-
+  *The idea*
+
+  The average degree is less than $6$.
+
+  *The argument*
+
+  *Step 1.* Some vertex has at most five neighbours, if there is a vertex at all. For at most two vertices this is clear. For $n\ge3$ the sum of the degrees is at most $2(3n-6)<6n$.
+
+  *Step 2.* The colouring exists. Remove a vertex with at most five neighbours. The rest satisfies the same condition. Colour it with six colours, by induction. For the removed vertex at most five colours are forbidden. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.chromatic.six
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Some vertex has at most five neighbours, if there is a vertex at all.
+  title: A small degree
+- id: s2
+  output: The colouring exists.
+  title: Induction
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every part has few edges.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Colourings/Six.lean
+  declaration: Arche.Lessons.Colourings.Six.six
+  scope: The induced edge bound gives a vertex of degree at most five by degree summation or the small-set bound.
+    Strong induction colours the remaining set and assigns a colour absent from the neighbours.

@@ -1,0 +1,29 @@
+id: ring.divisors.axes
+kind: statement
+cluster: zero-divisors
+status: draft
+title: Zero divisors in a direct product
+gist: The product of two nonzero rings contains two nonzero elements that annihilate each other in both orders.
+body: |-
+  Let $R$ and $S$ be rings with identity, each with $1\ne0$. In the product [[ring.divisors.pairs]] the elements $e=(1,0)$ and $f=(0,1)$ are nonzero and satisfy $ef=fe=0$. Each is a two-sided zero divisor [[ring.divisors.regular]] under [[ring.divisors.roman]]. In particular the product cannot be an integral domain [[ring.forced.domain]].
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.pairs
+  capability: read
+  reason: Locate the two identities in separate coordinates.
+- atom: ring.divisors.regular
+  capability: read
+  reason: Require both side tests for each element.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Exclude zero candidates and witnesses.
+- atom: ring.forced.domain
+  capability: read
+  reason: Read the obstruction from a vanishing product.
+relations:
+- relation: illuminates
+  target: grp.products.false-product-of-fields-is-a-field.witness
+  reason: The same two elements occur over the two-element field.

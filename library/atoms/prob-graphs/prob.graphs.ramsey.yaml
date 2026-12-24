@@ -1,0 +1,28 @@
+id: prob.graphs.ramsey
+kind: statement
+cluster: prob-graphs
+status: draft
+title: Remove what disturbs
+gist: Take a random graph and delete one point from each unwanted part, and what remains shows that some Ramsey
+  numbers are large.
+body: |-
+  Let $R(s,t)$ be the least $N$ such that each graph with $N$ vertices contains $s$ vertices that are all joined or $t$ vertices no two of which are joined.
+
+  (a) For all $n\ge1$ and $0\le p\le1$ we have $R(s,t)>n-\binom nsp^{\binom s2}-\binom nt(1-p)^{\binom t2}$.
+
+  (b) There is a constant $C>0$ with $R(3,t)\ge C\Bigl(\dfrac t{\ln t}\Bigr)^{3/2}$ for all $t\ge2$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.graphs
+  capability: read
+  reason: Know Ramsey numbers.
+- atom: prob.graphs.model
+  capability: read
+  reason: Know independent edges.
+relations:
+- relation: generalises
+  target: comb.ramsey.lower
+  reason: There nothing is removed.

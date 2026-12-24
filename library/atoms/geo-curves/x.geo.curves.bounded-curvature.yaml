@@ -1,0 +1,22 @@
+id: x.geo.curves.bounded-curvature
+kind: problem
+cluster: geo-curves
+status: draft
+title: Bends that are not too sharp
+gist: Find the shortest closed curve whose curvature is at most one.
+body: A closed curve in $\mathbb R^3$, parametrised by arc length with two continuous derivatives also at the point
+  where it closes, has curvature $|\gamma''(s)|\le1$ everywhere. How short can it be?
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.fenchel
+  capability: read
+  reason: Know how much a closed curve turns.
+exercises:
+- atom: geo.curves.fenchel
+  capability: apply
+cue: named
+difficulty:
+- length

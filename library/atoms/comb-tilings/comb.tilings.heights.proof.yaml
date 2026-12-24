@@ -1,0 +1,35 @@
+id: comb.tilings.heights.proof
+kind: proof
+cluster: comb-tilings
+status: draft
+title: Once around a square
+gist: Around each square the changes add up to zero, because exactly one of its four sides is covered.
+body: |-
+  *The idea*
+
+  Going in the other direction one has the white square to the left, so the change is $-1$ or $+3$.
+
+  *The argument*
+
+  *Step 1.* There is exactly one such function. The changes along a path from $p$ determine the value at its end. The value does not depend on the path if the changes along each closed path add up to $0$. A closed path goes around squares of $R$, and its sum is the sum of the sums around these squares, up to signs, since sides between two of them are passed in both directions. Around a black square in the positive direction the square is always to the left. It lies in one domino, so exactly one of its sides is covered. The sum is $1+1+1-3=0$. Around a white square it is $-1-1-1+3=0$.
+
+  *Step 2.* The other claims hold. The height function shows which sides are covered, and so it determines $T$. The sides on the border of $R$ are not covered. The border of a region without holes is connected, and $h_T=h_{T'}=0$ at $p$. So the heights agree there. The changes for $T$ and $T'$ along a side are equal or differ by $4$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.tilings.heights
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is exactly one such function.
+  title: The function exists
+- id: s2
+  output: The other claims hold.
+  title: Comparison
+  after:
+  - s1

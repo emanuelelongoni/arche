@@ -1,0 +1,25 @@
+id: ring.spec.quotient-domain
+kind: statement
+cluster: ring-spectrum
+status: draft
+title: When a quotient is a domain
+gist: A quotient of a commutative ring is an integral domain exactly when its defining ideal is prime.
+body: |-
+  Let $I$ be an ideal of a commutative ring $R$ with identity. Then $R/I$ is an integral domain if and only if $I$ is prime, meaning $I\ne R$ and
+  $$ab\in I\implies a\in I\text{ or }b\in I\qquad(a,b\in R).$$
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 33
+  last: 33
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Include properness in the ideal condition.
+- atom: ring.forced.domain
+  capability: read
+  reason: Require a nonzero quotient as well as the product condition.
+- atom: ring.residues.quotient
+  capability: read
+  reason: Read the class of zero in R/I.

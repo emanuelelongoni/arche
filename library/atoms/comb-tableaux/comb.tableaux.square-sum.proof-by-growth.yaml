@@ -1,0 +1,37 @@
+id: comb.tableaux.square-sum.proof-by-growth
+kind: proof
+cluster: comb-tableaux
+status: draft
+title: Permutations and pairs of tableaux
+gist: The growth diagram is a bijection from permutations to pairs of tableaux of the same shape.
+body: |-
+  *The idea*
+
+  Count the pairs of standard tableaux of the same shape.
+
+  *The argument*
+
+  *Step 1.* Both sides count the same set. For each $\lambda$ there are $(f^\lambda)^2$ pairs of the shape $\lambda$. By [[comb.tableaux.growth]] all pairs together correspond to the $n!$ permutations. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.tableaux.square-sum
+requires:
+- atom: comb.tableaux.growth
+  capability: apply
+  reason: Use the bijection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both sides count the same set.
+  title: Count both sides
+lean:
+  path: lean/Arche/Lessons/TableauxAndPaths/SquareSumGrowth.lean
+  declaration: Arche.Lessons.TableauxAndPaths.SquareSumGrowth.squareSum
+  scope: Counts ordered pairs by common shape and transports the count along the growth bijection to permutations
+    of n letters.

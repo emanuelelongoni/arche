@@ -1,0 +1,50 @@
+id: top.haar.unitary.proof
+kind: proof
+cluster: top-haar
+status: draft
+title: The mean of a scalar product
+gist: Replace the sum over a finite group by the Haar mean.
+body: |-
+  *The idea*
+
+  Whatever is averaged over the group does not change under the group.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Take any scalar product $(\ ,\ )$ and let $\langle v,w\rangle=I\bigl(x\mapsto(\varrho(x)v,\varrho(x)w)\bigr)$. The function is continuous. For $v\ne0$ it is positive for $v=w$, so $\langle v,v\rangle>0$. The replacement of $v,w$ by $\varrho(g)v,\varrho(g)w$ translates the function from the right.
+
+  *Step 2.* Part (b) holds. If $U$ is mapped to itself, so is $U^\perp$ for the scalar product of (a). Use induction on the dimension.
+
+  *Step 3.* Part (c) holds. Let $P=I(\varrho)$, taken entry by entry. Then $\varrho(g)P=P$, so $P$ maps $V$ to $V^G$, and $Pv=v$ for $v\in V^G$. So $P$ is a projection onto $V^G$, and $\dim V^G=\operatorname{tr}P=I(\chi)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.haar.unitary
+requires:
+- atom: top.haar.mean
+  capability: apply
+  reason: Take means that do not change under translations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The scalar product
+- id: s2
+  output: Part (b) holds.
+  title: The decomposition
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Fixed vectors
+lean:
+  path: lean/Arche/Lessons/Haar/Unitary.lean
+  declaration: Arche.Lessons.Haar.Unitary.unitary
+  scope: Averaging a Euclidean scalar product using the inverted Haar probability gives an invariant form, and dimension
+    induction splits off invariant orthogonal complements. The operator integral projects onto the fixed subspace
+    and its trace equals the character mean.

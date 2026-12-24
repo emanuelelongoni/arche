@@ -1,0 +1,22 @@
+id: logic.real.elimination
+kind: statement
+cluster: logic-real
+status: draft
+title: Tarski's theorem
+gist: A condition on real numbers that asks for the existence of further numbers can be replaced by polynomial equations
+  and inequalities.
+body: |-
+  Consider formulas in the language with $+,\cdot,-,0,1$ and $<$. For each formula $\varphi(y_1,\ldots,y_m)$ there is a formula $\varphi^*(y_1,\ldots,y_m)$ without quantifiers such that $\varphi$ and $\varphi^*$ are true for the same $y\in R^m$ in every real closed field $R$.
+
+  A formula without quantifiers is, up to equivalence, a combination with "and" and "or" of conditions $p(y)=0$ and $p(y)>0$ with polynomials $p$ over $\mathbb Z$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.real.closed
+  capability: read
+  reason: Know real closed fields.
+- atom: logic.models.structure
+  capability: read
+  reason: Know formulas in a language.

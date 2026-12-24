@@ -1,0 +1,29 @@
+id: ring.splitting.names
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Arithmetic with two fresh field elements
+gist: Renaming the variable class modulo $X^2+X+1$ over the two-element field gives a root $k$ with $k^2=1+k$
+  and $k(1+k)=1$.
+body: |-
+  Over $\mathbb F_2$ [[ring.forced.reduction]] the polynomial $f=X^2+X+1$ is irreducible [[ring.content.criteria]]. In the field quotient [[ring.splitting.quotient]] rename the constants by $0,1$ as in [[ring.splitting.rename]]. The classes $[X]$ and $[1+X]$ receive distinct fresh names $k,l$, and
+  $$f(k)=0,\qquad 1+k=l,\qquad k^2=l,\qquad kl=1.$$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 36
+  last: 36
+references: []
+requires:
+- atom: ring.forced.reduction
+  capability: read
+  reason: Choose the field in which a sum of two equal elements vanishes.
+- atom: ring.content.criteria
+  capability: read
+  reason: Require that the binary quadratic have no factorisation into nonunits.
+- atom: ring.splitting.quotient
+  capability: read
+  reason: Interpret the two bracketed classes in the polynomial quotient.
+- atom: ring.splitting.rename
+  capability: read
+  reason: Assign new symbols only to classes outside the constant image.

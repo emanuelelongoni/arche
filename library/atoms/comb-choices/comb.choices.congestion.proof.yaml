@@ -1,0 +1,42 @@
+id: comb.choices.congestion.proof
+kind: proof
+cluster: comb-choices
+status: draft
+title: One function for all players
+gist: There is a single number that changes by exactly the same amount as the cost of the player who moves.
+body: |-
+  *The idea*
+
+  Let the players enter the roads one after another. Add what each one pays at the moment of entering. This is not the total cost, but it does not depend on the order.
+
+  *The argument*
+
+  *Step 1.* Let $\Phi=\sum_{s\in S}\sum_{j=1}^{n_s}c_s(j)$; if one player changes the route, $\Phi$ changes by the same number as the cost of this player. On a road that the player leaves, the term $c_s(n_s)$ disappears from $\Phi$. This is what the player has paid there. On a road that the player enters, the term $c_s(n_s+1)$ is added. This is what the player pays there now. For roads that belong to both routes nothing changes.
+
+  *Step 2.* The theorem holds. There are only finitely many choices of routes. With each change as in the theorem $\Phi$ becomes smaller. So no choice occurs twice, and the process ends. At the end no player can lower the own cost. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.choices.congestion
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\Phi=\sum_{s\in S}\sum_{j=1}^{n_s}c_s(j)$; if one player changes the route, $\Phi$ changes by the
+    same number as the cost of this player.
+  title: The potential
+- id: s2
+  output: The theorem holds.
+  title: The end
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Voting/Congestion.lean
+  declaration: Arche.Lessons.Voting.Congestion.convergence
+  scope: The road sums change by the moving player's cost difference, with index zero denoting the first entrant.
+    Strict descent on the finite profile space gives well-founded improvement, a reachable stable profile from every
+    start and existence.

@@ -1,0 +1,23 @@
+id: lin.dimension.grassmann
+kind: statement
+cluster: lin-dimension
+status: draft
+title: The dimension formula for two subspaces
+gist: The dimensions of two subspaces add up to those of their sum and their intersection.
+body: |-
+  Let $U$ and $W$ be finite-dimensional subspaces of a vector space over a field $K$. Then $U\cap W$ and $U+W=\{u+w:u\in U,\ w\in W\}$ are finite-dimensional, and
+  $$\dim(U+W)+\dim(U\cap W)=\dim U+\dim W.$$
+
+  For example, two different planes through $0$ in $K^3$ span $K^3$, so they meet in a space of dimension $2+2-3=1$, a line.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Use the dimension of a space with a finite basis.
+relations:
+- relation: same-idea-as
+  target: grp.cosets.product-formula
+  reason: There sizes are multiplied where dimensions are added here.

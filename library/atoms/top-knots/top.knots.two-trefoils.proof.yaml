@@ -1,0 +1,41 @@
+id: top.knots.two-trefoils.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: Eight states
+gist: Among the eight states only the number of the smoothings of one kind matters.
+body: |-
+  *The idea*
+
+  The trefoil consists of two strands with three crossings in a row, and the ends are joined.
+
+  *The argument*
+
+  *Step 1.* For the positive trefoil $\langle D\rangle=A^{-7}-A^{-3}-A^5$. The directions on both strands are parallel, so the $A$-smoothing leaves two parallel strands at the crossing. If all three smoothings are of this kind, two circles arise. If $k\ge1$ of the smoothings are $B$-smoothings, each cuts the strands across, and $k$ circles arise. So
+  $$\langle D\rangle=A^3\delta+3A+3A^{-1}\delta+A^{-3}\delta^2.$$
+  Insert $\delta=-A^2-A^{-2}$ and $\delta^2=A^4+2+A^{-4}$.
+
+  *Step 2.* The claims hold. We have $w(D)=3$ and $(-A^3)^{-3}=-A^{-9}$. So $X=-A^{-16}+A^{-12}+A^{-4}$. The mirror image has the polynomial with $A^{-1}$, which is different. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.two-trefoils
+requires:
+- atom: top.knots.jones
+  capability: apply
+  reason: Compare the polynomials of mirror images.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For the positive trefoil $\langle D\rangle=A^{-7}-A^{-3}-A^5$.
+  title: The bracket
+- id: s2
+  output: The claims hold.
+  title: The conclusion
+  after:
+  - s1

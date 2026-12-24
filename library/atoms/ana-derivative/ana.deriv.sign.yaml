@@ -1,0 +1,22 @@
+id: ana.deriv.sign
+kind: statement
+cluster: ana-derivative
+status: draft
+title: What the sign of the derivative says
+gist: Information about every single point adds up to information about the whole interval.
+body: |-
+  Let $I$ be an interval, and let $f:I\to\mathbb R$ be continuous, and differentiable at all inner points of $I$.
+
+  (a) If $f'(x)=0$ at all inner points, then $f$ is constant.
+
+  (b) If $f'(x)\ge0$ at all inner points, then $f(x)\le f(y)$ for all $x<y$ in $I$, and conversely.
+
+  (c) If $f'(x)>0$ at all inner points, then $f(x)<f(y)$ for all $x<y$ in $I$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.mean-value
+  capability: read
+  reason: Know how a difference of values is expressed by a derivative.

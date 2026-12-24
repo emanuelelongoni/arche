@@ -1,0 +1,87 @@
+id: ring.reduction.prime-sum.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Move the value at one to the constant term
+gist: Translation by $1$ makes the prime index the constant term and exposes the middle binomial coefficients.
+body: |-
+  *The idea*
+
+  The coefficients of $S_p$ are all $1$, so none of them suggests a prime divisor. Its value at $1$, however, is $p$. Translating the variable puts that value exactly where a single occurrence of the prime is most useful.
+
+  *The argument*
+
+  *Step 1.* The coefficient of $X^i$ in $T(X)=S_p(X+1)$ is $\binom{p}{i+1}$ for $0\le i<p$. The finite sum telescopes after multiplication by the variable minus $1$. Substitute $X+1$ in that identity and use the quoted binomial theorem.
+  $$XT(X)=(X+1)^p-1=\sum_{k=1}^{p}\binom pk X^k.$$
+  Multiplying by $X$ raises each exponent by one [[ring.content.polynomials]], so
+  $$T(X)=p+\binom p2 X+\cdots+X^{p-1}.$$
+  For $p=2$ this is just $2+X$.
+
+  *Step 2.* $T$ is irreducible in $\mathbb Z[X]$. Since $p$ is prime it is at least $2$. The polynomial has positive degree $p-1$ with leading coefficient $1$. Every other coefficient is divisible by $p$ by [[ring.characteristic.middle]], but $p^2\nmid p$. The leading coefficient forces primitivity [[ring.content.gcd]], so [[ring.reduction.element]] applies.
+
+  *Step 3.* $S_p$ is irreducible in $\mathbb Z[X]$. View $S_p$ first as a polynomial in $U$ with coefficients in $\mathbb Z[X]$, using the constant inclusion [[ring.content.maps]]. By [[ring.poly.evaluation]], setting $U=X+1$ preserves addition and multiplication. The resulting substitution on $\mathbb Z[X]$ has inverse $X\mapsto X-1$. It preserves units and reflects them, since applying the inverse substitution to an inverse equation gives another inverse equation. A factorisation of $S_p$ into two nonunits would therefore give one of $T$, contradicting [[ring.content.criteria]]. Nor can $S_p$ be a unit, since its image is not. $\blacksquare$
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Substitute $X+1$ for the auxiliary variable while preserving the product.
+- atom: ring.content.maps
+  capability: apply
+  reason: Regard integer coefficients as constants before evaluating at the translated variable.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Recover coefficients from the product with the indeterminate.
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: Obtain divisibility of the interior binomial entries.
+- atom: ring.content.gcd
+  capability: apply
+  reason: Certify primitivity from the top coefficient.
+- atom: ring.reduction.element
+  capability: apply
+  reason: Apply the test after translation.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Transfer the unit-factor test through inverse substitutions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: translate
+  title: Compute all shifted coefficients
+  output: The coefficient of $X^i$ in $T(X)=S_p(X+1)$ is $\binom{p}{i+1}$ for $0\le i<p$.
+- id: prime
+  title: Read the middle entries
+  output: $T$ is irreducible in $\mathbb Z[X]$.
+  after:
+  - translate
+- id: back
+  title: Undo the translation
+  output: $S_p$ is irreducible in $\mathbb Z[X]$.
+  after:
+  - prime
+hypotheses:
+- hypothesis: The index is a positive integer.
+  used_in:
+  - translate
+- hypothesis: The index is prime.
+  used_in:
+  - prime
+- hypothesis: The coefficient ring is the integers.
+  used_in:
+  - translate
+  - prime
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeSum.lean
+  declaration: Arche.EisensteinElements.primeSum
+  scope: All indices of the shifted polynomial by geom_sum_mul and coeff_X_add_one_pow. Uses RingCharacteristic.middle
+    and element, then taylorEquiv and MulEquiv.irreducible_iff for the inverse translation.
+proves: ring.reduction.prime-sum
+annotations:
+  quoted:
+  - The binomial expansion of a positive integral power of X+1.

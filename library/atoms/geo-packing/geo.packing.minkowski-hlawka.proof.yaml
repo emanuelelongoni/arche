@@ -1,0 +1,59 @@
+id: geo.packing.minkowski-hlawka.proof
+kind: proof
+cluster: geo-packing
+status: draft
+title: Average over lines modulo a prime
+gist: Each integer vector lies in the lattices of very few lines modulo a prime, so some lattice misses all short
+  vectors.
+body: |-
+  *The idea*
+
+  Points come in pairs $x,-x$. So a lattice with fewer than two points in $B$ except $0$ has none.
+
+  *The argument*
+
+  *Step 1.* Let $p$ be a prime number. For a line $\ell$ through $0$ in $\mathbb F_p^n$ let $\Lambda_\ell$ be the set of all $x\in\mathbb Z^n$ whose residue lies in $\ell$. This is a lattice with the covolume $p^{n-1}$, because it is a subgroup of $\mathbb Z^n$ of this index. The number of the lines is $\frac{p^n-1}{p-1}\ge p^{n-1}$. An $x\in\mathbb Z^n$ that is not divisible by $p$ lies in exactly one $\Lambda_\ell$.
+
+  *Step 2.* For large $p$ some $\Lambda_\ell$ has no point except $0$ in the ball $B'=p^{\frac{n-1}n}B$. For large $p$ the radius of $B'$ is less than $p$, so no $x\ne0$ in $\mathbb Z^n\cap B'$ is divisible by $p$. Let $N$ be the number of these $x$. The number of the points of $\mathbb Z^n$ in a large ball divided by its volume tends to $1$. So $\frac N{p^{n-1}}$ tends to the volume of $B$, and $N<2p^{n-1}$ for large $p$. By the first step the $\Lambda_\ell$ have together $N$ points except $0$ in $B'$. So one of them has fewer than two such points, and then none. The lattice $p^{-\frac{n-1}n}\Lambda_\ell$ has the covolume $1$ and the claimed property.
+
+  *Step 3.* The last claim holds. Choose $\eta'$ with $\max(0,\eta)<\eta'<2^{1-n}$. Let $B$ have the radius $r$ and the volume $2^n\eta'<2$. All vectors except $0$ in the lattice have at least the length $r$. So the balls of radius $\frac r2$ around its points form a packing with the density $V_n(\frac r2)^n=\eta'>\eta$. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not produce the lattice. For large $n$ nobody knows lattices that are explicitly given and as good as this.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.packing.minkowski-hlawka
+requires:
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: Compute volumes after a change of scale.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $p$ be a prime number.
+  title: A family of lattices
+- id: s2
+  output: For large $p$ some $\Lambda_\ell$ has no point except $0$ in the ball $B'=p^{\frac{n-1}n}B$.
+  title: The average
+  after:
+  - s1
+- id: s3
+  output: The last claim holds.
+  title: The density
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Packing/MinkowskiHlawka.lean
+  declaration: Arche.Lessons.Packing.MinkowskiHlawka.minkowskiHlawka
+  scope: In dimensions at least two, reduction modulo a prime, the line index, paired counting and rescaling give
+    a covolume-one lattice avoiding all nonzero points of the closed ball of volume below two. Choosing an intermediate
+    positive target gives a lattice packing of upper density above any η < 2/2^n, including nonpositive η.

@@ -1,0 +1,37 @@
+id: ring.euclid.conventions
+kind: explanation
+cluster: ring-euclid
+status: draft
+title: Which conventions change the class of Euclidean domains?
+gist: Dropping monotonicity permits a repair by minima, while allowing arbitrary real values admits new
+  domains.
+body: |-
+  Definitions of a Euclidean pair [[ring.euclid.norm]] can differ both in the comparisons imposed and in the allowed values. A survey by Agargün and Fletcher is reported to compare twelve proposals, finding seven viable and examining implications and equivalences among them.
+
+  Two choices show why the distinction matters. If only division is imposed on a natural-valued function, taking minima on multiples [[ring.euclid.repair]] recovers the missing product inequality without losing division. Allowing real values [[ring.euclid.real-pair]] can instead change the class of rings, as the Hahn series example [[ring.euclid.hahn]] shows. Finitely many values below each bound suffice to restore a natural scale [[ring.euclid.discretise]].
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 11
+  last: 11
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Identify the two requirements varied by different conventions.
+- atom: ring.euclid.repair
+  capability: read
+  reason: Explain why dropping the inequality preserves the class of rings.
+- atom: ring.euclid.real-pair
+  capability: read
+  reason: Specify the alternative real codomain.
+- atom: ring.euclid.hahn
+  capability: read
+  reason: Distinguish the class obtained by changing the value set.
+- atom: ring.euclid.discretise
+  capability: read
+  reason: State when the real convention can be reduced to the natural one.
+annotations:
+  quoted:
+  - The count of proposals and the assessment of seven are quoted from the report of the Agargün and Fletcher
+    survey.

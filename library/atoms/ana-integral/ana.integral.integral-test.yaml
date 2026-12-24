@@ -1,0 +1,22 @@
+id: ana.integral.integral-test
+kind: statement
+cluster: ana-integral
+status: draft
+title: The integral test and Euler's constant
+gist: Sums and integrals of a decreasing function differ by an amount that settles down.
+body: |-
+  Let $f:[1,\infty)\to\mathbb R$ be decreasing with $f(x)\ge0$, and let
+  $$d_n=f(1)+f(2)+\cdots+f(n)-\int_1^nf(x)\,dx\qquad(n\ge1).$$
+  Then $d_1\ge d_2\ge\cdots\ge0$, so $d_n$ converges to a number in $[0,f(1)]$. The series $\sum f(n)$ converges if and only if the integrals $\int_1^nf(x)\,dx$ are bounded.
+
+  For $f(x)=\frac1x$ the limit
+  $$\gamma=\lim_{n\to\infty}\Bigl(1+\frac12+\cdots+\frac1n-\ln n\Bigr)=0.5772\ldots$$
+  is called *Euler's constant*.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.continuous
+  capability: read
+  reason: Know that monotone functions are integrable.

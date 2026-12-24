@@ -1,0 +1,20 @@
+id: top.simplicial.brouwer
+kind: statement
+cluster: top-simplicial
+status: draft
+title: Brouwer's fixed point theorem in all dimensions
+gist: A continuous map of a compact convex set to itself has a fixed point.
+body: Let $C\subseteq\mathbb R^n$ be nonempty, compact and convex, and let $f:C\to C$ be continuous. There is $x\in
+  C$ with $f(x)=x$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.sperner
+  capability: read
+  reason: Know Sperner's lemma.
+relations:
+- relation: generalises
+  target: top.loops.brouwer
+  reason: There the set is a disc in the plane.

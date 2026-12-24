@@ -1,0 +1,17 @@
+id: ring.poly.zero-relation
+kind: refuted-claim
+cluster: polynomial-rings
+status: draft
+title: A bounded relation with a zero input
+gist: A common nonconstant factor need not yield a bounded relation if one input is zero.
+body: The following claim is false. If $p,q\in F[X]$ over a field are not relatively prime as in [[ring.poly.coprime]],
+  there are nonzero $a,b\in F[X]$ with $ap+bq=0$, $\deg a<\deg q$ and $\deg b<\deg p$, without excluding zero inputs.
+  We use $\deg0=-\infty$.
+requires:
+- atom: ring.poly.coprime
+  capability: read
+  reason: Allow a common divisor of positive degree even when one input is zero.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []

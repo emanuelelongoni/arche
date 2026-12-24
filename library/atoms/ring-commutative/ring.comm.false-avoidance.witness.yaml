@@ -1,0 +1,31 @@
+id: ring.comm.false-avoidance.witness
+kind: witness
+cluster: ring-commutative
+status: draft
+title: Every polynomial has an irreducible factor
+gist: The polynomials without a constant term are covered by the ideals of irreducible polynomials.
+body: |-
+  Let $K$ be a field, $R=K[x,y]$ and $I=(x,y)$. For every irreducible polynomial $h$ the ideal $(h)$ is prime, because $R$ has unique factorisation. An element of $I$ is $0$, or it is not constant and has an irreducible factor. So $I$ is contained in the union of all $(h)$.
+
+  If $I\subseteq(h)$, then $h$ divides both $x$ and $y$. So $h$ is constant, a contradiction.
+
+  *What is true*
+
+  The claim holds for finitely many prime ideals [[ring.comm.avoidance]]. In that theorem even two of the ideals need not be prime.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ring.comm.false-avoidance
+requires:
+- atom: ring.comm.false-avoidance
+  capability: read
+  reason: Test the claim on polynomials in two variables.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/FalseAvoidance.lean
+  declaration: Arche.Lessons.CommutativeRings.FalseAvoidance.plane
+  scope: In the polynomial ring in two variables over any field, irreducible factors give the prime cover of (x,y).
+    Divisibility of both variables by one irreducible would force x to divide y.

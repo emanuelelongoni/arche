@@ -1,0 +1,22 @@
+id: ring.comm.fraction-ideals
+kind: statement
+cluster: ring-commutative
+status: draft
+title: Ideals in a ring of fractions
+gist: Passing to fractions keeps exactly the prime ideals that avoid the denominators.
+body: |-
+  Let $S$ be a multiplicative set in a commutative ring $R$.
+
+  (a) Every ideal $J$ of $S^{-1}R$ is $S^{-1}I$ for the ideal $I=\{a\in R:\frac a1\in J\}$. So $S^{-1}R$ is Noetherian if $R$ is.
+
+  (b) The map $Q\mapsto S^{-1}Q$ is a bijection from the prime ideals of $R$ with $Q\cap S=\varnothing$ to the prime ideals of $S^{-1}R$. It preserves inclusions in both directions.
+
+  (c) If $P$ is a prime ideal, then $R_P$ has exactly one maximal ideal, namely $P_P=PR_P$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.fractions-exact
+  capability: read
+  reason: Know that ideals give ideals of fractions.

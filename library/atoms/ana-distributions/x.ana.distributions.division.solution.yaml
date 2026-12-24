@@ -1,0 +1,49 @@
+id: x.ana.distributions.division.solution
+kind: solution
+cluster: ana-distributions
+status: draft
+title: Only the origin matters
+gist: Away from zero one can divide, so the solutions differ only at the origin.
+body: |-
+  *The answer*
+
+  The solutions are $c\,\delta$, then $\sum_{k<m}c_k\delta^{(k)}$, and $\operatorname{pv}\frac1x+c\,\delta$, with arbitrary constants.
+
+  *The argument*
+
+  *Step 1.* If $x^mT=0$, the support of $T$ is contained in $\{0\}$. For $\varphi\in\mathcal D(\mathbb R\setminus\{0\})$ the function $\psi=x^{-m}\varphi$ is a test function. So $T(\varphi)=(x^mT)(\psi)=0$.
+
+  *Step 2.* $x^mT=0$ if and only if $T=\sum_{k<m}c_k\delta^{(k)}$. By [[ana.distributions.point]] $T=\sum_{k\le N}c_k\delta^{(k)}$. We have $(x^m\delta^{(k)})(\varphi)=(-1)^k(x^m\varphi)^{(k)}(0)$. This is $0$ for $k<m$. For $k\ge m$ it is $(-1)^k\frac{k!}{(k-m)!}\varphi^{(k-m)}(0)$. The values $\varphi(0),\varphi'(0),\ldots$ of a test function up to any order can be chosen freely. So $x^mT=0$ implies $c_k=0$ for $k\ge m$.
+
+  *Step 3.* $xT=1$ if and only if $T=\operatorname{pv}\frac1x+c\,\delta$. The principal value is one solution, and the difference $S$ of two solutions satisfies $xS=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ana.distributions.division
+requires:
+- atom: ana.distributions.point
+  capability: apply
+  reason: Write the solution with derivatives of the delta distribution.
+- atom: ana.distributions.principal-value
+  capability: apply
+  reason: Take the principal value as one solution.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x^mT=0$, the support of $T$ is contained in $\{0\}$.
+  title: The support
+- id: s2
+  output: $x^mT=0$ if and only if $T=\sum_{k<m}c_k\delta^{(k)}$.
+  title: The coefficients
+  after:
+  - s1
+- id: s3
+  output: $xT=1$ if and only if $T=\operatorname{pv}\frac1x+c\,\delta$.
+  title: The third equation
+  after:
+  - s2

@@ -1,0 +1,18 @@
+id: comb.order.erdos-ko-rado
+kind: statement
+cluster: comb-order
+status: draft
+title: The theorem of Erdős, Ko and Rado
+gist: The largest family of k-sets that pairwise meet consists of all sets with a common element.
+body: |-
+  Let $k\ge1$ and $n\ge2k$. Let $\mathcal F$ be a family of subsets with $k$ elements of $\{1,\ldots,n\}$, any two of which have a common element. Then
+  $$|\mathcal F|\le\binom{n-1}{k-1}.$$
+  Equality holds for the family of all these subsets that contain the element $1$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Know the numbers of subsets.

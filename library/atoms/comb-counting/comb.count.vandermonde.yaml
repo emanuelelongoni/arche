@@ -1,0 +1,20 @@
+id: comb.count.vandermonde
+kind: statement
+cluster: comb-counting
+status: draft
+title: Vandermonde's identity
+gist: Choosing from two groups together means choosing some from each.
+body: |-
+  (a) For $m,n,k\ge0$ we have $\displaystyle\sum_{i=0}^k\binom mi\binom n{k-i}=\binom{m+n}k$.
+
+  (b) For $n\ge0$ we have $\displaystyle\sum_{i=0}^n\binom ni^2=\binom{2n}n$.
+
+  (c) For all elements $x,y$ of a field of characteristic $0$ and $k\ge0$ we have $\displaystyle\sum_{i=0}^k\binom xi\binom y{k-i}=\binom{x+y}k$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Think of binomial coefficients as numbers of committees.

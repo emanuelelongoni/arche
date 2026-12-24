@@ -1,0 +1,75 @@
+id: set.size.square.proof
+kind: proof
+cluster: set-size
+status: draft
+title: A maximal part for which it holds
+gist: Take a maximal subset that has the size of its square, and show that it is as large as the whole set.
+body: |-
+  *The idea*
+
+  For countable sets the claim is known. Use Zorn's lemma to extend a bijection $Y\to Y\times Y$ as far as possible. If $Y$ were smaller than $X$, there would be room for another copy of $Y$, and the bijection could be extended.
+
+  *The argument*
+
+  *Step 1.* There is a maximal pair $(Y,f)$ of an infinite subset $Y\subseteq X$ and a bijection $f:Y\to Y\times Y$, where $(Y,f)\le(Z,g)$ means that $Y\subseteq Z$ and $g$ extends $f$. By [[set.size.countable-subset]] and [[set.size.countable-union]] there is such a pair with a countably infinite $Y$. The union of a chain of pairs is again such a pair: two elements of the union of the sets lie together in one of them. Use [[grp.order.zorn]].
+
+  *Step 2.* If $|Z|=|Y|$, then $|Y\sqcup Z|=|Y|$, and the disjoint union of three copies of $Y$ has the size of $Y$. Two or three copies of $Y$ have an injective map into $Y\times Y$, which has the size of $Y$. Use [[set.size.schroeder-bernstein]].
+
+  *Step 3.* We have $|Y|=|X|$, so (a) holds. Suppose that $|Y|<|X|$. If $|X\setminus Y|\le|Y|$ held, then $|X|\le|Y\sqcup Y|=|Y|$ by the second step. So $|Y|\le|X\setminus Y|$, and there is $Z\subseteq X\setminus Y$ with $|Z|=|Y|$. The set $(Y\cup Z)\times(Y\cup Z)$ consists of $Y\times Y$ and of the three sets $Y\times Z$, $Z\times Y$ and $Z\times Z$. Each of the three has the size of $Y$, and together they have the size of $Y$ too, and of $Z$. So $f$ can be extended by a bijection from $Z$ to their union. This contradicts the maximality.
+
+  *Step 4.* Parts (b) and (c) hold. For (b), $X\sqcup Y$ and $X\times Y$ contain copies of $X$ and have injective maps into $X\times X$. For (c), by induction $|X^k|=|X|$ for $k\ge1$. The finite sequences of positive length form a set with an injective map into $\mathbb N\times X$, and this has at most the size of $X\times X$. Every finite nonempty subset is the set of terms of such a sequence, and the empty set adds one element. Conversely $x\mapsto\{x\}$ is injective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.square
+requires:
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: Combine injective maps in both directions.
+- atom: set.size.countable-union
+  capability: apply
+  reason: Know that a countably infinite set has the size of its square.
+- atom: set.size.countable-subset
+  capability: apply
+  reason: Find a countably infinite subset.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a maximal partial solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a maximal pair $(Y,f)$ of an infinite subset $Y\subseteq X$ and a bijection $f:Y\to Y\times Y$,
+    where $(Y,f)\le(Z,g)$ means that $Y\subseteq Z$ and $g$ extends $f$.
+  title: A maximal partial solution
+- id: s2
+  output: If $|Z|=|Y|$, then $|Y\sqcup Z|=|Y|$, and the disjoint union of three copies of $Y$ has the size of $Y$.
+  title: Sums inside the partial solution
+  after:
+  - s1
+- id: s3
+  output: We have $|Y|=|X|$, so (a) holds.
+  title: It has the full size
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: The consequences
+  after:
+  - s3
+hypotheses:
+- hypothesis: $X$ is infinite.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/InfiniteSets/Square.lean
+  declaration: Arche.Lessons.InfiniteSets.Square.square
+  scope: Zorn applied to graphs gives a maximal bijection, extended over a disjoint copy by splitting the three
+    new rectangles if its domain has smaller size. Embeddings give the sum and nonempty product, and positive-length
+    tuples with a separate empty case give the finite subsets.

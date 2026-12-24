@@ -1,0 +1,20 @@
+id: comb.partitions.series
+kind: definition
+cluster: comb-partitions
+status: draft
+title: Power series as records of numbers
+gist: A sequence is stored as the coefficients of a formal series, and no question of convergence arises.
+body: |-
+  Let $R$ be a commutative ring. For a power series $A=\sum_{n\ge0}a_nX^n\in R[\![X]\!]$ we write $[X^n]A=a_n$. The *order* of $A\ne0$ is the least $n$ with $a_n\ne0$.
+
+  A sequence $A_1,A_2,\ldots$ of power series *converges* to $A$ if for every $n$ the coefficient $[X^n]A_m$ is equal to $[X^n]A$ for all large $m$. So the sum of infinitely many series converges if their orders tend to infinity, and the product of the series $1+B_m$ converges if the orders of the $B_m$ tend to infinity. Finite rules for sums and products carry over, because each coefficient depends on finitely many terms.
+
+  A *partition* of $n\ge0$ is a sequence $\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_k\ge1$ of integers with the sum $n$. The $\lambda_i$ are its *parts*, and we write $|\lambda|=n$. The empty sequence is the only partition of $0$. Let $p(n)$ be the number of partitions of $n$. A partition is drawn as a *diagram* with $\lambda_i$ squares in row $i$, all rows beginning at the left.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.series.unit
+  capability: read
+  reason: Know formal power series and their units.

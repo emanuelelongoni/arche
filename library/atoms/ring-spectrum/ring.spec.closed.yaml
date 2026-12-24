@@ -2,9 +2,12 @@ id: ring.spec.closed
 kind: explanation
 cluster: ring-spectrum
 status: draft
-body: For an ideal I write V(I) for the primes containing I. Quote the closed-set description in the
-  Zariski topology, that every closed set is some V(I). Also use V(A + B) = V(A) ∩ V(B), and V(I)
-  = ∅ exactly when I is the whole ring. The sum consists of all a + b with a in A and b in B.
+title: Closed sets of the prime spectrum
+gist: The primes containing an ideal form a closed set and ideal sums give intersections of these sets.
+body: In a commutative ring with identity, for an ideal I write V(I) for the primes containing I. Quote the
+  closed-set description in the Zariski topology, that every closed set is some V(I). Also use V(A + B) = V(A)
+  ∩ V(B), and V(I) = ∅ exactly when I is the whole ring. The sum consists of all a + b with a in A and b in
+  B.
 source:
   path: library/sources/R.p058-061.spectrum.json
   part: closed
@@ -17,3 +20,6 @@ requires:
 - atom: ring.split.ideals
   capability: read
   reason: Compare containment of entire ideals.
+- atom: ring.ideals.binary-sum
+  capability: read
+  reason: Read a binary ideal sum when comparing prime containment.

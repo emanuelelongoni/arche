@@ -1,0 +1,43 @@
+id: nt.modular.false-egz-shorter-list.witness
+kind: witness
+cluster: nt-modular
+status: draft
+title: Zeros and ones in equal number
+gist: A selection of n terms must contain a one, and it cannot contain n of them.
+body: |-
+  *The counterexample*
+
+  Let $n\ge2$ be any integer. Take $n-1$ times the number $0$ and $n-1$ times the number $1$. These are $2n-2$ integers.
+
+  *The check*
+
+  Select $n$ of them. There are only $n-1$ zeros, so at least one $1$ is selected. There are only $n-1$ ones, so at most $n-1$ are selected. The sum is the number of ones selected. It lies between $1$ and $n-1$, so it is not divisible by $n$.
+
+  *What is true*
+
+  One more integer always suffices [[nt.modular.egz]]. If the additional number is a $0$ or a $1$, then $n$ equal terms can be selected.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.modular.false-egz-shorter-list
+requires:
+- atom: nt.modular.egz
+  capability: read
+  reason: Know that one more integer is enough.
+relations:
+- relation: contrasts-with
+  target: nt.modular.egz
+  reason: It shows that the length $2n-1$ there cannot be reduced for any $n\ge2$.
+parts:
+- id: the-counterexample
+  title: The counterexample
+- id: the-check
+  title: The check
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Modular/Selections.lean
+  declaration: Arche.Lessons.Modular.Selections.shortList
+  scope: Indexes the two runs by a Boolean and a position within the run. Bounds the number of selected ones strictly
+    between zero and n and constructs n equal entries when another zero or one is appended.

@@ -1,0 +1,25 @@
+id: nt.transc.lindemann-weierstrass
+kind: statement
+cluster: nt-transcendence
+status: draft
+title: The theorem of Lindemann and Weierstrass
+gist: Exponentials of different algebraic numbers are linearly independent.
+body: |-
+  A complex number is *algebraic* if it is a root of a polynomial with rational coefficients that is not $0$. Otherwise it is *transcendental*.
+
+  (a) Let $\alpha_1,\ldots,\alpha_n$ be different algebraic numbers and $\beta_1,\ldots,\beta_n$ algebraic numbers that are not all $0$. Then
+  $$\beta_1e^{\alpha_1}+\cdots+\beta_ne^{\alpha_n}\ne0.$$
+
+  (b) If the algebraic numbers $\alpha_1,\ldots,\alpha_n$ are linearly independent over $\mathbb Q$, then $P(e^{\alpha_1},\ldots,e^{\alpha_n})\ne0$ for every polynomial $P\ne0$ in $n$ variables with algebraic coefficients.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.transc.e
+  capability: read
+  reason: Know the case of the powers of e.
+relations:
+- relation: generalises
+  target: nt.transc.e
+  reason: There the exponents are the integers from zero on.

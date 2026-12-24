@@ -1,0 +1,23 @@
+id: lin.rank.normal-form.comparison
+kind: comparison
+cluster: lin-rank
+status: draft
+title: Operations on a matrix and coordinates for a map
+gist: One proof computes the two factors, and the other says what they mean.
+body: |-
+  The proof by operations [[lin.rank.normal-form.proof-by-row-and-column-operations]] is a procedure. Carried out on an example it produces $P$ and $Q$. It starts from the array of numbers and needs no notion of a map.
+
+  The proof by adapted bases [[lin.rank.normal-form.proof-by-adapted-bases]] explains the result. The columns of $Q$ are coordinates for the source in which the last $n-r$ vectors are exactly the ones that are lost. It works in the same way for a linear map between any two finite-dimensional spaces, before any matrix has been written down.
+
+  Over the integers the second proof breaks down, because a basis of a subgroup of $\mathbb Z^m$ need not extend to a basis of $\mathbb Z^m$. The first proof survives in a changed form: the ones on the diagonal are replaced by integers [[grp.abelian.smith-normal-form]].
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.rank.normal-form.proof-by-row-and-column-operations
+- lin.rank.normal-form.proof-by-adapted-bases
+requires:
+- atom: lin.rank.normal-form
+  capability: read
+  reason: Know the normal form with an identity block.

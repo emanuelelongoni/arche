@@ -1,0 +1,51 @@
+id: mod.exact.schanuel.proof
+kind: proof
+cluster: mod-exact
+status: draft
+title: Compare both in one module
+gist: The pairs with the same image in M form a module that can be decomposed in two ways.
+body: |-
+  *The idea*
+
+  Neither presentation is better than the other. So consider the module that maps to both.
+
+  *The argument*
+
+  Let $p:P\to M$ and $q:Q\to M$ be the given maps, and let $X=\{(x,y)\in P\oplus Q:p(x)=q(y)\}$.
+
+  *Step 1.* The projection $X\to P$ is surjective with a kernel isomorphic to $L$, and $X\to Q$ is surjective with a kernel isomorphic to $K$. For $x\in P$ there is $y\in Q$ with $q(y)=p(x)$, because $q$ is surjective. The kernel consists of all $(0,y)$ with $q(y)=0$. The second claim is symmetric.
+
+  *Step 2.* $K\oplus Q\cong X\cong L\oplus P$. As $P$ is projective, $0\to L\to X\to P\to0$ splits by [[mod.exact.projective]], so $X\cong L\oplus P$. In the same way $X\cong K\oplus Q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.schanuel
+requires:
+- atom: mod.exact.projective
+  capability: apply
+  reason: Split a surjection onto a projective module.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The projection $X\to P$ is surjective with a kernel isomorphic to $L$, and $X\to Q$ is surjective with
+    a kernel isomorphic to $K$.
+  title: The module of pairs
+- id: s2
+  output: $K\oplus Q\cong X\cong L\oplus P$.
+  title: Two decompositions
+  after:
+  - s1
+hypotheses:
+- hypothesis: $P$ and $Q$ are projective.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ExactSequences/Schanuel.lean
+  declaration: Arche.Lessons.ExactSequences.Schanuel.certificate
+  scope: Forms the equal-image submodule, proves both projection sequences exact and splits each to obtain the stable
+    isomorphism.

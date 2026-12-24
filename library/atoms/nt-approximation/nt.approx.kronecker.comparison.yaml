@@ -1,0 +1,21 @@
+id: nt.approx.kronecker.comparison
+kind: comparison
+cluster: nt-approximation
+status: draft
+title: One small step or the whole group
+gist: One proof walks to the target, and the other shows that a group of this kind leaves no gaps.
+body: |-
+  The proof by small steps [[nt.approx.kronecker.proof-by-small-steps]] gives a bound. If $\frac1{N+1}<y-x$, one can say how large $n$ has to be at most, in terms of the small step.
+
+  The proof by subgroups [[nt.approx.kronecker.proof-by-subgroups]] says why irrationality is exactly the right condition: it means that $1$ and $\alpha$ have no common measure. In higher dimensions the closed subgroups of $\mathbb R^k$ take over this role, and the condition becomes that $1,\alpha_1,\ldots,\alpha_k$ are linearly independent over the rational numbers.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.approx.kronecker.proof-by-small-steps
+- nt.approx.kronecker.proof-by-subgroups
+requires:
+- atom: nt.approx.kronecker
+  capability: read
+  reason: Know that the multiples of an irrational number are dense modulo one.

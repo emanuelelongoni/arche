@@ -1,0 +1,21 @@
+id: ana.variations.energy
+kind: statement
+cluster: ana-variations
+status: draft
+title: Conservation of energy
+gist: If the integrand does not depend on time, a certain combination of the velocity and the integrand is constant
+  along a best curve.
+body: |-
+  Let $L=L(x,v)$ not depend on $t$, and let $x$ satisfy the assumption of [[ana.variations.euler-lagrange]]. Then
+  $$E=\langle x',L_v(x,x')\rangle-L(x,x')$$
+  is constant on $[a,b]$.
+
+  For $L=\frac m2|v|^2-V(x)$ this is the energy $\frac m2|x'|^2+V(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.variations.euler-lagrange
+  capability: read
+  reason: Know the variational problem.

@@ -1,0 +1,59 @@
+id: ring.lie.cartan.proof
+kind: proof
+cluster: ring-lie
+status: draft
+title: Conjugate the eigenvalues
+gist: The trace of an operator times the operator with the conjugate eigenvalues is a sum of squares.
+body: |-
+  *The idea*
+
+  It is enough to show that each $x\in[L,L]$ is nilpotent. If $a_1,\ldots,a_d$ are its eigenvalues, one looks for $y$ with $\operatorname{tr}(xy)=\sum a_i\bar a_i$.
+
+  *The argument*
+
+  Let $x\in[L,L]$, and let $x=s+n$ with a diagonalisable $s$, a nilpotent $n$ and $sn=ns$, by [[lin.operator.jordan-chevalley]]. Let $b_1,\ldots,b_d$ be a basis with $sb_i=a_ib_i$, and let $y$ be the operator with $yb_i=\bar a_ib_i$.
+
+  *Step 1.* We have $[y,L]\subseteq[L,L]$. Let $E_{ij}$ be the operator that sends $b_j$ to $b_i$ and the other basis vectors to $0$. Then $\operatorname{ad}s(E_{ij})=(a_i-a_j)E_{ij}$ and $\operatorname{ad}y(E_{ij})=\overline{(a_i-a_j)}E_{ij}$. So $\operatorname{ad}y=P(\operatorname{ad}s)$ for a polynomial $P$ with $P(0)=0$ that has the value $\bar c$ at each number $c=a_i-a_j$. The operator $\operatorname{ad}s$ is diagonalisable, $\operatorname{ad}n$ is nilpotent, they commute, and their sum is $\operatorname{ad}x$. So by [[lin.operator.jordan-chevalley]] $\operatorname{ad}s$ is the diagonalisable part of $\operatorname{ad}x$. As the proof there shows, it is a polynomial $R(\operatorname{ad}x)$. We may assume $x\ne0$. Apply this to $x$: since $[x,x]=0$ and $[s,x]=0$, we get $0=R(0)x$, so $R(0)=0$. So $\operatorname{ad}y=Q(\operatorname{ad}x)$ with $Q(0)=0$. As $\operatorname{ad}x$ maps $L$ into $[L,L]$, so does $\operatorname{ad}y$.
+
+  *Step 2.* We have $\operatorname{tr}(xy)=0$. The element $x$ is a sum of elements $[u,v]$ with $u,v\in L$, and
+  $$\operatorname{tr}([u,v]y)=\operatorname{tr}(uvy-vuy)=\operatorname{tr}(u\,[v,y]).$$
+  By the first step $[v,y]\in[L,L]$. So the trace is $0$ by assumption.
+
+  *Step 3.* So $L$ is solvable. As $y$ is a polynomial in $s$, it commutes with $n$, and $ny$ is nilpotent. So $0=\operatorname{tr}(xy)=\operatorname{tr}(sy)=\sum|a_i|^2$. So all $a_i$ are $0$, and $x$ is nilpotent. By [[ring.lie.engel]] $[L,L]$ consists of strictly triangular matrices in some basis. So $[L,L]$ is solvable, and so is $L$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.lie.cartan
+requires:
+- atom: lin.operator.jordan-chevalley
+  capability: apply
+  reason: Split an operator into a diagonalisable and a nilpotent part.
+- atom: ring.lie.engel
+  capability: apply
+  reason: Conclude from nilpotent operators.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $[y,L]\subseteq[L,L]$.
+  title: An operator with conjugate eigenvalues
+- id: s2
+  output: We have $\operatorname{tr}(xy)=0$.
+  title: The trace is zero
+  after:
+  - s1
+- id: s3
+  output: So $L$ is solvable.
+  title: Conclusion
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/LieAlgebras/Cartan.lean
+  declaration: Arche.Lessons.LieAlgebras.Cartan.cartan
+  scope: Jordan–Chevalley decomposition and conjugate interpolation on matrix units give a polynomial in the adjoint
+    with zero constant term. Cyclic trace and the sum of squared moduli force nilpotence, then Engel in module and
+    adjoint form gives solvability.

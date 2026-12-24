@@ -1,0 +1,23 @@
+id: ring.quivers.barcode
+kind: statement
+cluster: ring-quivers
+status: draft
+title: Bar codes
+gist: A growing family of spaces is described by bars that show when each class is born and when it dies.
+body: |-
+  Let $V_1\to V_2\to\cdots\to V_n$ be linear maps between spaces of finite dimension over a field $K$. Let $r(i,j)$ be the rank of the composite map $V_i\to V_j$ for $1\le i\le j\le n$, and $r(i,j)=0$ for $i=0$ or $j=n+1$.
+
+  (a) The number of the summands $[i,j]$ in the decomposition is $r(i,j)-r(i-1,j)-r(i,j+1)+r(i-1,j+1)$.
+
+  (b) Let $X$ be a finite simplicial complex with the simplices $\sigma_1,\ldots,\sigma_N$ such that $X_j=\{\sigma_1,\ldots,\sigma_j\}$ is a complex for each $j$, and let $\partial$ be the matrix of the boundary map over $K$ in this basis. By adding multiples of columns to later columns one can reach a matrix $R$ in which the last nonzero entries of different nonzero columns are in different rows. If the last nonzero entry of the column $j$ is in the row $i$, then the homology of $X_1\to X_2\to\cdots\to X_N$ contains the summand $[i,j-1]$. For each $i$ whose column in $R$ is $0$ and that does not occur as such a row, it contains $[i,N]$. These are all summands.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.quivers.interval
+  capability: read
+  reason: Know the decomposition into intervals.
+- atom: top.simplicial.boundary
+  capability: read
+  reason: Know the homology of a simplicial complex.

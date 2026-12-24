@@ -1,0 +1,55 @@
+id: ana.gamma.reflection.proof-by-an-integral
+kind: proof
+cluster: ana-gamma
+status: draft
+title: A geometric series under the integral
+gist: Expand the integral in a geometric series, and partial fractions of the sine appear.
+body: |-
+  *The idea*
+
+  On $[0,1]$ one can expand $\frac1{1+s}$ in powers of $s$. The part from $1$ to $\infty$ becomes a similar integral for $1-x$.
+
+  *The argument*
+
+  *Step 1.* We have $\Gamma(x)\Gamma(1-x)=\int_0^\infty\frac{s^{x-1}}{1+s}ds=\int_0^1\frac{s^{x-1}+s^{-x}}{1+s}ds$. The first equation is [[ana.gamma.beta]] with $t=\frac s{1+s}$. For the second one replace $s$ by $\frac1s$ in the part from $1$ to $\infty$.
+
+  *Step 2.* The integral is $\sum_{n=0}^\infty(-1)^n\bigl(\frac1{n+x}+\frac1{n+1-x}\bigr)$. We have $\frac1{1+s}=\sum_{n<N}(-s)^n+\frac{(-s)^N}{1+s}$. The first part gives the partial sum of the series. The rest is at most $\int_0^1s^N(s^{x-1}+s^{-x})ds=\frac1{N+x}+\frac1{N+1-x}$, and this tends to $0$.
+
+  *Step 3.* The sum is $\frac\pi{\sin\pi x}$. In another arrangement of the partial sums the series is $\frac1x+\sum_{n\ge1}(-1)^n\frac{2x}{x^2-n^2}$; the partial sums differ by one member, which tends to $0$. Let $C(x)=\pi\cot\pi x$ be the sum with all signs positive, by [[ana.gamma.cotangent]]. The members with even $n$, together with $\frac1x$, have the sum $\frac12C\bigl(\frac x2\bigr)$. So our sum is $2\cdot\frac12C\bigl(\frac x2\bigr)-C(x)=\pi\bigl(\cot\frac{\pi x}2-\cot\pi x\bigr)=\frac\pi{\sin\pi x}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.reflection
+requires:
+- atom: ana.gamma.beta
+  capability: apply
+  reason: Express the product by an integral.
+- atom: ana.gamma.cotangent
+  capability: apply
+  reason: Sum the partial fractions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\Gamma(x)\Gamma(1-x)=\int_0^\infty\frac{s^{x-1}}{1+s}ds=\int_0^1\frac{s^{x-1}+s^{-x}}{1+s}ds$.
+  title: An integral
+- id: s2
+  output: The integral is $\sum_{n=0}^\infty(-1)^n\bigl(\frac1{n+x}+\frac1{n+1-x}\bigr)$.
+  title: A series
+  after:
+  - s1
+- id: s3
+  output: The sum is $\frac\pi{\sin\pi x}$.
+  title: The sum
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/GammaFunction/Reflection.lean
+  declaration: Arche.Lessons.GammaFunction.Reflection.byIntegral
+  scope: For 0 < x < 1 the beta substitution and inversion give the two integrals on the unit interval. The finite
+    geometric expansion is iterated in pairs, retaining a vanishing remainder, so even partial sums directly yield
+    the cotangent difference and both reflection equalities.

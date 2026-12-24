@@ -1,0 +1,42 @@
+id: comb.species.virtual.proof
+kind: proof
+cluster: comb-species
+status: draft
+title: Cancel orbit by orbit
+gist: On a set with n elements a species is a finite set with an action of the symmetric group, and such sets can
+  be cancelled.
+body: |-
+  *The idea*
+
+  Up to isomorphism a species is a list of finite sets, the $n$-th one with an action of $S_n$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Species $F$ and $G$ are isomorphic exactly if for each $n$ the sets $F[\{1,\ldots,n\}]$ and $G[\{1,\ldots,n\}]$ are isomorphic as sets with an action of $S_n$. For, if $\alpha_n$ is such an isomorphism, choose for each $U$ with $n$ elements a bijection $\sigma:\{1,\ldots,n\}\to U$ and put $\alpha_U=G[\sigma]\alpha_nF[\sigma]^{-1}$. This does not depend on $\sigma$, as $\alpha_n$ respects the action. A finite set with an action is determined up to isomorphism by the numbers of orbits of each type. These numbers are added in a sum, so they can be cancelled. If $F-G=H-K$ and $H-K=P-Q$, then $F+K+Q\cong H+G+Q\cong P+K+G$. Cancel $K$. The product respects the relation because it distributes over the sum.
+
+  *Step 2.* Part (b) holds. On a set with $n$ elements $(F_+)^k$ has no structures for $k>n$, as each part must be nonempty. So the sum over even $k$ and the sum over odd $k$ are species, and their difference is a virtual species. We have $F=1+F_+$. In $(1+F_+)\sum_k(-1)^k(F_+)^k$ all terms except $1$ cancel. $\blacksquare$
+
+  *Remarks*
+
+  For $F=E$ the coefficients say that $\sum_k(-1)^k$ times the number of ordered partitions of $n$ elements into $k$ blocks is $(-1)^n$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.species.virtual
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Cancellation
+- id: s2
+  output: Part (b) holds.
+  title: The inverse
+  after:
+  - s1

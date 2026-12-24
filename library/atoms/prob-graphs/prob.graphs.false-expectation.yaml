@@ -1,0 +1,17 @@
+id: prob.graphs.false-expectation
+kind: refuted-claim
+cluster: prob-graphs
+status: draft
+title: A large expected number means existence
+gist: Perhaps a random graph contains something with high probability if the expected number of these things grows
+  without bound.
+body: Let $H$ be a fixed graph and let $X$ be the number of copies of $H$ in $G(n,p)$. If $E(X)\to\infty$, then
+  $P(X\ge1)\to1$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.graphs.model
+  capability: read
+  reason: Know random graphs.

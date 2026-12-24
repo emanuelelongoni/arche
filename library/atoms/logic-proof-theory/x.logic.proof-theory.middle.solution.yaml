@@ -1,0 +1,42 @@
+id: x.logic.proof-theory.middle.solution
+kind: solution
+cluster: logic-proof-theory
+status: draft
+title: Forget what the other side does not know
+gist: Look for the strongest consequence of the first formula in the common symbols.
+body: |-
+  *The answer*
+
+  (a) $\exists x\,Q(x)$. (b) $\exists x\,\exists y\,S(x,y)$.
+
+  *The argument*
+
+  *Step 1.* $\exists x\,Q(x)$ is right. The common symbol is $Q$. The constant $c$ occurs only in $A$. From $A$ follows $Q(c)$. If $Q(a)$ holds and $Q(x)$ always implies $R(x)$, then $R(a)$.
+
+  *Step 2.* $\exists x\,\exists y\,S(x,y)$ is right. It follows from $A$, since structures are not empty. For $x,y$ with $S(x,y)$ either $U(x)$ or $\neg U(x)$.
+
+  *Step 3.* Part (c) holds. A closed formula without relation symbols is built from $\top$ and $\bot$ with $\land,\lor$ and quantifiers, which have no effect in structures that are not empty. So it is equivalent to $\top$ or to $\bot$. If $I=\top$, then $B$ is valid. If $I=\bot$, then $\neg A$ is valid. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.logic.proof-theory.middle
+requires:
+- atom: logic.proof-theory.interpolation
+  capability: apply
+  reason: Use the condition on the symbols.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\exists x\,Q(x)$ is right.
+  title: The first pair
+- id: s2
+  output: $\exists x\,\exists y\,S(x,y)$ is right.
+  title: The second pair
+- id: s3
+  output: Part (c) holds.
+  title: No common symbol

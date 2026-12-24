@@ -2,13 +2,37 @@ id: grp.products.false-semidirect-twist-by-bijections
 kind: refuted-claim
 cluster: products
 status: draft
+title: A twist by bijections that are not automorphisms need not give a group
+gist: A homomorphism from $H$ into all permutations of $N$ composes correctly, yet the twisted rule on pairs can lack an identity.
 body: |-
-  **False: "it is enough that $\varphi$ be a homomorphism from $H$ to $\operatorname{Sym}(N)$" (the hypothesis that each $\varphi_h$ is an automorphism, dropped).**
+  *The false claim*
 
-  *Why it is tempting.* Proof B of [[grp.products.semidirect-product-is-a-group]] works with permutations of $N$, and a homomorphism into $\operatorname{Sym}(N)$ composes correctly.
+  Let $N$ and $H$ be groups and let $\varphi$ be a homomorphism from $H$ to $\operatorname{Sym}(N)$, the group of all bijections of the set $N$, so that the $\varphi_h$ need not be automorphisms. Then $N \times H$ is a group under the rule $(n_1, h_1)(n_2, h_2) = \bigl(n_1\, \varphi_{h_1}(n_2),\ h_1 h_2\bigr)$ of [[grp.products.semidirect-product]].
+
+  *Why it is tempting*
+
+  The proof [[grp.products.semidirect-product-is-a-group.proof-realise-as-permutations]] that the semidirect product is a group works with permutations of $N$, and a homomorphism into $\operatorname{Sym}(N)$ composes correctly.
+parts:
+- id: claim
+  title: The false claim
+  reason: The definition is kept except that each $\varphi_h$ need only be a bijection of $N$.
+- id: temptation
+  title: Why it is tempting
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 563
   last: 571
 references:
-- grp.products.semidirect-product-is-a-group
+- grp.products.semidirect-product
+- grp.products.semidirect-product-is-a-group.proof-realise-as-permutations
+requires:
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: The claim is the definition with the requirement that each $\varphi_h$ respect products in $N$ removed.
+relations:
+- relation: contrasts-with
+  target: grp.products.semidirect-product-is-a-group
+  reason: The theorem assumes that each phi_h is an automorphism of N; the claim keeps only that it is a bijection.
+- relation: illuminates
+  target: grp.products.semidirect-product-is-a-group.proof-realise-as-permutations
+  reason: That proof reads a pair as a permutation of N, which suggests that permutations are all it needs; it uses that phi_h respects products when it composes two of them.

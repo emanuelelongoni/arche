@@ -1,0 +1,35 @@
+id: mod.exact.false-projective.witness
+kind: witness
+cluster: mod-exact
+status: draft
+title: Half of a ring
+gist: The first factor of a product of two fields is a summand of the ring but too small to be free.
+body: |-
+  Let $k$ be a field, $R=k\times k$, $P=k\times0$ and $Q=0\times k$. These are ideals of $R$, and $R=P\oplus Q$. So $P$ is projective by [[mod.exact.projective]].
+
+  But $P$ is not free. The element $(0,1)\in R$ is not $0$, and it kills every element of $P$. In a free module different from $0$ no nonzero element of the ring kills a basis element.
+
+  *What is true*
+
+  Over a principal ideal domain every projective module is free. For finitely generated modules this follows from [[mod.pid.submodule-free]]. The same is true for finitely generated projective modules over a ring of polynomials over a field, which is a deep theorem of Quillen and Suslin.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: mod.exact.false-projective
+requires:
+- atom: mod.exact.false-projective
+  capability: read
+  reason: Test the claim on a product of two fields.
+- atom: mod.exact.projective
+  capability: apply
+  reason: Recognise a summand of a free module.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/ExactSequences/FalseProjective.lean
+  declaration: Arche.Lessons.ExactSequences.FalseProjective.certificate
+  scope: Splits the two coordinate ideals of the product of a field with itself and uses the second idempotent on
+    a basis coordinate to rule out freeness of the first. The subsequent PID and polynomial-ring remarks are outside
+    the witness.

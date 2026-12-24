@@ -1,0 +1,17 @@
+id: prob.processes.increments.comparison
+kind: comparison
+cluster: prob-processes
+status: draft
+title: Memory or uniform points
+gist: One proof follows the process in time, the other looks at a whole interval at once.
+body: |-
+  The proof with memory follows the process in time. It shows more than the independence of the counts: after a fixed time a new Poisson process begins. This idea leads to the theory of Markov processes. It uses the special form of the exponential distribution once, as an equation $P(T>s+t)=P(T>s)P(T>t)$.
+
+  The proof with uniform points looks at a whole interval at once. It uses the exponential distribution through the fact that a product of densities is constant. It gives a new description: choose a Poisson number of points, and throw them independently into the interval. This description has no direction of time. It remains meaningful in the plane or in any space with a finite measure, where there are no waiting times. Results on thinning and on random positions follow from it at once.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+compares:
+- prob.processes.increments.proof-by-memory
+- prob.processes.increments.proof-by-uniform-points

@@ -1,0 +1,44 @@
+id: mod.homological.syzygy.proof-by-variables
+kind: proof
+cluster: mod-homological
+status: draft
+title: Add one variable at a time
+gist: After n steps the kernel is projective for a general reason, and graded projective modules are free.
+body: |-
+  *The idea*
+
+  Begin any resolution with free graded modules and stop after $n$ steps.
+
+  *The argument*
+
+  Let $\mathfrak m=(x_1,\ldots,x_n)$. A graded module $N$ with $N=\mathfrak mN$ is $0$, since an element of the least degree in $N$ is not in $\mathfrak mN$.
+
+  *Step 1.* A graded projective module $P$ with finitely many generators has a finite basis of homogeneous elements. Choose homogeneous elements of $P$ whose classes form a basis of $P/\mathfrak mP$, and let $F$ be free on corresponding elements. The map $F\to P$ is surjective, because its cokernel $C$ satisfies $C=\mathfrak mC$. Let $N$ be its kernel. As $P$ is projective, $F\cong N\oplus P$. So $F/\mathfrak mF\cong N/\mathfrak mN\oplus P/\mathfrak mP$. The first and the last space have the same dimension. So $N=\mathfrak mN$, and $N$ is graded, so $N=0$.
+
+  *Step 2.* The theorem holds. Choose finitely many homogeneous generators of $M$ and a free graded module $F_0$ that is mapped onto $M$. By Hilbert's basis theorem the kernel is again graded with finitely many generators. Continue until $F_{n-1}$, and let $K$ be the last kernel. By [[mod.homological.polynomial]] $\operatorname{pd}M\le n$. So $K$ is projective by [[mod.homological.dimension]], and it is free by the first step. Take $F_n=K$. For $n=0$ the module $M$ itself is a vector space with a finite homogeneous basis. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: mod.homological.syzygy
+requires:
+- atom: mod.homological.polynomial
+  capability: apply
+  reason: Bound the projective dimension by the number of variables.
+- atom: mod.homological.dimension
+  capability: apply
+  reason: Conclude that the last kernel is projective.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A graded projective module $P$ with finitely many generators has a finite basis of homogeneous elements.
+  title: Projective graded modules
+- id: s2
+  output: The theorem holds.
+  title: The last kernel
+  after:
+  - s1

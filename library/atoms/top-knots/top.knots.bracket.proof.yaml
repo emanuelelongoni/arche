@@ -1,0 +1,51 @@
+id: top.knots.bracket.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: The value of the circle is forced
+gist: With the chosen value for a circle the unwanted pictures in the second move cancel, and the third move follows
+  from the second one.
+body: |-
+  *The idea*
+
+  Expand only the crossings that take part in the move.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The states of $D$ are the states of $D_A$ and those of $D_B$.
+
+  *Step 2.* The claim on move I holds. The one smoothing of the loop gives the strand and a separate circle, the other one gives only the strand. If the crossing is positive, the smoothing with the separate circle is the $A$-smoothing. So the bracket is multiplied by $A\delta+A^{-1}=-A^3$. For a negative crossing the factor is $A^{-1}\delta+A=-A^{-3}$.
+
+  *Step 3.* The bracket does not change under move II. Let $D$ have the two crossings, let $D_\parallel$ be the diagram with the two strands side by side, and $D_=$ the one in which the ends are joined in the other way. The four states of the two crossings give once $D_\parallel$ with the factor $A\cdot A^{-1}=1$, and three times $D_=$, with the factors $A^2$, $A^{-2}$ and, with an additional circle, $\delta$. The sum of these three is $0$.
+
+  *Step 4.* The bracket does not change under move III. Expand the crossing of the two strands across which the third one is moved. We may assume that the third strand lies above both or below both, because the move of a strand between two others is the same as a move of the upper one. In the one smoothing the third strand passes over two separate strands on both sides of the picture in the same way. In the other smoothing it passes over two bent strands, and by two moves II it can be moved from one side to the other. So both members are equal before and after the move. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.bracket
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The rules
+- id: s2
+  output: The claim on move I holds.
+  title: Small loops
+  after:
+  - s1
+- id: s3
+  output: The bracket does not change under move II.
+  title: The second move
+  after:
+  - s1
+- id: s4
+  output: The bracket does not change under move III.
+  title: The third move
+  after:
+  - s1
+  - s3

@@ -1,0 +1,47 @@
+id: ana.banach-algebras.wiener.proof
+kind: proof
+cluster: ana-banach-algebras
+status: draft
+title: The characters are the points of the circle
+gist: The absolutely convergent series form a Banach algebra whose characters are the evaluations at points.
+body: |-
+  *The idea*
+
+  (Gelfand) Wiener's proof was a long calculation. Here one only has to find all characters of one algebra.
+
+  *The argument*
+
+  *Step 1.* The space $\ell^1(\mathbb Z)$ of the families $a=(a_n)$ with $\|a\|=\sum|a_n|<\infty$ is a commutative Banach algebra with the product $(ab)_n=\sum_ka_kb_{n-k}$. We have $\sum_n\sum_k|a_k|\,|b_{n-k}|=\|a\|\,\|b\|$. The identity is $\delta_0$, where $\delta_k$ is $1$ at $k$ and $0$ elsewhere. The map that sends $a$ to the function $\sum a_ne^{int}$ is a homomorphism.
+
+  *Step 2.* Each character of $\ell^1(\mathbb Z)$ has the form $a\mapsto\sum_na_ne^{int}$ for some $t\in\mathbb R$. Let $z=\chi(\delta_1)$. Then $\chi(\delta_n)=z^n$ for all $n\in\mathbb Z$, since $\delta_1$ is invertible with the inverse $\delta_{-1}$. As $\|\delta_1\|=\|\delta_{-1}\|=1$, $|z|\le1$ and $|z^{-1}|\le1$. So $z=e^{it}$. Finite sums of $a_n\delta_n$ converge to $a$, and $\chi$ is continuous.
+
+  *Step 3.* The theorem holds. By assumption $\chi(a)\ne0$ for all characters. So $0\notin\sigma(a)$, and $a$ has an inverse $b$ in $\ell^1(\mathbb Z)$. The function of $ab=\delta_0$ is $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.banach-algebras.wiener
+requires:
+- atom: ana.banach-algebras.characters
+  capability: apply
+  reason: Conclude that the element is invertible.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The space $\ell^1(\mathbb Z)$ of the families $a=(a_n)$ with $\|a\|=\sum|a_n|<\infty$ is a commutative
+    Banach algebra with the product $(ab)_n=\sum_ka_kb_{n-k}$.
+  title: The algebra
+- id: s2
+  output: Each character of $\ell^1(\mathbb Z)$ has the form $a\mapsto\sum_na_ne^{int}$ for some $t\in\mathbb R$.
+  title: Its characters
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The reciprocal
+  after:
+  - s2

@@ -1,0 +1,40 @@
+id: comb.count.inclusion-exclusion.proof-by-a-product
+kind: proof
+cluster: comb-counting
+status: draft
+title: Multiplying out a product of indicators
+gist: Being outside all sets is a product of conditions, and a product can be multiplied out.
+body: |-
+  *The idea*
+
+  Let $e_i(x)$ be $1$ for $x\in A_i$ and $0$ otherwise. Then $1-e_i(x)$ says whether $x$ avoids $A_i$. The product over all $i$ says whether $x$ avoids all sets.
+
+  *The argument*
+
+  *Step 1.* For every $x\in X$ we have
+  $$\prod_{i=1}^n\bigl(1-e_i(x)\bigr)=\sum_{I\subseteq\{1,\ldots,n\}}(-1)^{|I|}\prod_{i\in I}e_i(x).$$
+  This is the distributive law. The left side is $1$ if $x$ lies in no $A_i$, and $0$ otherwise. The product on the right is $1$ if $x\in A_I$, and $0$ otherwise. Add over all $x\in X$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.inclusion-exclusion
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $x\in X$ we have $\prod_{i=1}^n\bigl(1-e_i(x)\bigr)=\sum_{I\subseteq\{1,\ldots,n\}}(-1)^{|I|}\prod_{i\in
+    I}e_i(x)$.
+  title: The product
+hypotheses:
+- hypothesis: $X$ is finite.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Counting/Signs.lean
+  declaration: Arche.Lessons.Counting.Signs.product
+  scope: Expand the product of avoidance indicators by distributivity, identify intersection indicators and sum
+    over elements, including the empty family.

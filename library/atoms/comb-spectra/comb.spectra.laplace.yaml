@@ -1,0 +1,19 @@
+id: comb.spectra.laplace
+kind: statement
+cluster: comb-spectra
+status: draft
+title: What the Laplace matrix sees
+gist: The quadratic form of the Laplace matrix adds up the squares of all changes along edges, so it vanishes exactly
+  for functions constant on each component.
+body: |-
+  Let $L$ be the Laplace matrix of a finite graph. For all functions $f$ on the vertices
+  $$f^TLf=\sum_{xy}\bigl(f(x)-f(y)\bigr)^2,$$
+  where the sum runs over all edges. So all eigenvalues of $L$ are at least $0$. The kernel of $L$ consists of the functions that are constant on each component, and the multiplicity of the eigenvalue $0$ is the number of the components.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.matrices
+  capability: read
+  reason: Know the Laplace matrix.

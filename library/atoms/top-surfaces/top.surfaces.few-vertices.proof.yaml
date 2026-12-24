@@ -1,0 +1,36 @@
+id: top.surfaces.few-vertices.proof
+kind: proof
+cluster: top-surfaces
+status: draft
+title: Count edges in two ways
+gist: The number of edges is determined by the number of vertices and the characteristic, and it is at most the
+  number of all pairs.
+body: |-
+  *The idea*
+
+  Each triangle has three edges, and each edge lies in two triangles.
+
+  *The argument*
+
+  *Step 1.* The number of edges is $E=3(n-\chi)$. From $3F=2E$ and $n-E+F=\chi$ we get $n-\frac E3=\chi$.
+
+  *Step 2.* The inequality holds. As $E\le\frac{n(n-1)}2$, $n^2-7n+6\chi\ge0$. The product of the two roots of $X^2-7X+6\chi$ is $6\chi\le12$. So the smaller root is less than $4$. Since each vertex has at least $3$ neighbours, $n\ge4$. For $\chi=2$ the roots are $3$ and $4$. In all other cases the smaller root is at most $1$. So $n$ is at least the larger root, with equality exactly for $E=\frac{n(n-1)}2$. The examples have $(n,\chi)=(4,2),(6,1),(7,0)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.surfaces.few-vertices
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number of edges is $E=3(n-\chi)$.
+  title: The number of edges
+- id: s2
+  output: The inequality holds.
+  title: The inequality
+  after:
+  - s1

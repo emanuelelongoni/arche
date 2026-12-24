@@ -1,0 +1,30 @@
+id: ring.splitting.rename
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Renaming an embedded field without moving its scalars
+gist: A field containing an embedded copy of the scalars can be renamed to contain the original scalars
+  with their operations unchanged.
+body: |-
+  Let $\iota:F\to E$ be an embedding of fields [[fld.choices.embedding]]. Take a disjoint copy $K$ of $E\setminus \iota(F)$ with one new symbol $k_z$ for each such $z$. On $S=F\cup K$ there is a field structure [[ring.witt.field]] for which
+  $$h:E\to S,\qquad h(\iota(c))=c,\qquad h(z)=k_z\quad(z\notin \iota(F))$$
+  is an isomorphism, a bijection preserving the field operations. Thus $F$ is a subfield [[fld.tower.extension]] of $S$. For $p\in F[X]$, write $p^{\iota}$ for its coefficient image [[ring.content.maps]]. Then $p(h(z))=h(p^{\iota}(z))$ for every $z\in E$, using the original coefficients in $S$.
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 27
+  last: 27
+references: []
+requires:
+- atom: fld.choices.embedding
+  capability: read
+  reason: Choose distinct images for the original field elements.
+- atom: ring.witt.field
+  capability: read
+  reason: Specify the arithmetic to be carried to the union.
+- atom: fld.tower.extension
+  capability: read
+  reason: Require literal agreement of the two sets of scalar operations.
+- atom: ring.content.maps
+  capability: read
+  reason: Distinguish the old names for the coefficients from their embedded images.

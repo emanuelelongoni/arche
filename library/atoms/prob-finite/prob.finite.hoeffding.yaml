@@ -1,0 +1,21 @@
+id: prob.finite.hoeffding
+kind: statement
+cluster: prob-finite
+status: draft
+title: Hoeffding's inequality
+gist: Large deviations of a sum of bounded independent variables are exponentially rare.
+body: |-
+  (a) Let $X$ be a random variable on a finite probability space with $a\le X\le b$ and $E(X)=0$. Then $E(e^{sX})\le e^{s^2(b-a)^2/8}$ for all real $s$.
+
+  (b) Let $X_1,\ldots,X_n$ be independent with $a_i\le X_i\le b_i$, let $S=X_1+\cdots+X_n$ and $c=\sum(b_i-a_i)^2>0$. For $t\ge0$
+  $$P(S-E(S)\ge t)\le e^{-2t^2/c}.$$
+
+  (c) If the $X_i$ are independent and take the values $1$ and $-1$ with probability $\frac12$ each, then $P(X_1+\cdots+X_n\ge t)\le e^{-t^2/2n}$ for $n\ge1$ and $t\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: read
+  reason: Know the weaker bound by the variance.

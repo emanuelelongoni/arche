@@ -2,8 +2,9 @@ id: ring.reduction.top
 kind: statement
 cluster: ring-reduction
 status: draft
-body: For nonzero f in ℤ[X] and prime p, the reduction is nonzero of the same degree exactly when
-  p does not divide the leading coefficient.
+body: For nonzero $f\in\mathbb Z[X]$ and a positive prime $p$, the reduction [[ring.forced.reduction]] obtained
+  coefficientwise [[ring.content.maps]] is nonzero of the same degree [[ring.content.polynomials]] exactly
+  when $p$ does not divide [[ring.content.criteria]] the leading coefficient.
 source:
   path: library/sources/A.p310-313.reduction.json
   part: top
@@ -22,3 +23,5 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Read p dividing the leading coefficient as an integer divisibility statement.
+title: When reduction preserves the degree
+gist: A nonzero integer polynomial keeps its degree modulo a prime exactly when the leading coefficient survives.

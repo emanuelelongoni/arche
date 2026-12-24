@@ -1,0 +1,26 @@
+id: x.ring.gauss.either
+kind: problem
+cluster: quadratic-rings
+status: draft
+title: Two possibilities for a positive prime
+gist: Show that a positive prime either remains prime or is the norm of a Gaussian prime.
+body: Let $p$ be a positive integer prime. Prove that $p$ is a Gaussian prime or that $p=N(z)=z\bar z$ for some
+  Gaussian prime $z$, with the conventions of [[ring.gauss.language]].
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Distinguish the two rings in which primes occur.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+exercises:
+- atom: ring.residues.gaussian-norm
+  capability: apply
+- atom: ring.gauss.unit-prime
+  capability: apply
+- atom: ring.content.ufd
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

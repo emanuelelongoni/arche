@@ -2,13 +2,38 @@ id: grp.sylow.maximal-has-full-order
 kind: statement
 cluster: sylow
 status: draft
-body: '**Theorem (a maximal $p$-subgroup has the full order).** Let $G$ be a finite group of order $p^n
-  m$ with $p \nmid m$. Every Sylow $p$-subgroup of $G$, that is, every $p$-subgroup contained in no larger
-  $p$-subgroup, has order $p^n$. Together with (F3): the Sylow $p$-subgroups of $G$ are exactly the subgroups
-  of order $p^n$, so formulations (A) and (B) of [[grp.sylow.sylow-subgroup]] describe the same subgroups.'
+body: |-
+  *The statement*
+
+  Let $p$ be a prime and $G$ a finite group of order $p^n m$ with $p \nmid m$. Every Sylow $p$-subgroup of $G$, that is, every $p$-subgroup contained in no larger $p$-subgroup, has order $p^n$.
+
+  *The two formulations agree*
+
+  Together with part (c) of [[grp.sylow.first-facts]]: the Sylow $p$-subgroups of $G$ are exactly the subgroups of order $p^n$, so formulations (A) and (B) of [[grp.sylow.sylow-subgroup]] describe the same subgroups.
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 153
   last: 155
 references:
+- grp.sylow.first-facts
 - grp.sylow.sylow-subgroup
+title: A maximal p-subgroup has the full order
+gist: In a finite group the p-subgroups that no larger p-subgroup contains are the subgroups whose order
+  is the whole power of p dividing the order of the group.
+parts:
+- id: statement
+  title: The statement
+- id: formulations
+  title: The two formulations agree
+  reason: With the converse already known, the theorem makes the definition by maximality and the definition
+    by order name the same subgroups.
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem is about the subgroups of formulation A, and its consequence is that formulation
+    B names the same ones.
+relations:
+- relation: uses
+  target: grp.sylow.first-facts
+  reason: Part (c) there is the converse, that a subgroup of order p^n is maximal among p-subgroups; the
+    two together identify the formulations.

@@ -1,0 +1,29 @@
+id: dev.grp.actions.fixed-point-congruence.modulo-p.check-04
+development: dev.grp.actions.fixed-point-congruence.modulo-p
+about:
+  atom: grp.actions.fixed-point-congruence
+capability: state
+form: blanks
+question: |-
+  Complete the statement of the theorem of section 2, so that it is true as completed.
+blanks:
+  text: |-
+    Let $p$ be a prime, and let $G$ be a group whose order is {{1}}, acting on a finite set $X$. Then the number of points of $X$ fixed by every element of $G$ is congruent to $|X|$ modulo {{2}}, and every orbit has size {{3}}.
+  items:
+  - options: ["p^n for some n ≥ 0", "divisible by p", "not divisible by p"]
+    answer: 0
+  - options: ["p", "the order of G", "p^2"]
+    answer: 0
+  - options: ["p^t for some t with 0 ≤ t ≤ n", "1 or p", "1 or p^n"]
+    answer: 0
+explanation: |-
+  The order of $G$ is a power $p^n$ of the prime, the modulus is $p$, and the orbit sizes are powers $p^t$ with $0 \le t \le n$.
+
+  Each other option makes the statement false. *The order.* $S_3$, of order $6$, acts on the points $1, 2, 3$ with no fixed point, and $0 \not\equiv 3 \pmod 2$ although $2$ divides $6$. A group of order $3$ acts on its own three elements by left multiplication with no fixed point, and $0 \not\equiv 3 \pmod 2$ although $2$ does not divide $3$. *The modulus.* Let $C_4 = \langle g \rangle$, of order $2^2$, act on two points with $g$ exchanging them. No point is fixed, and $0 \not\equiv 2$ modulo $4$, which is both the order of the group and $p^2$. *The orbit sizes.* The same action has an orbit of size $2$, which is not $1$ and not $2^2$; and $C_4$ acting on its own four elements by left multiplication has an orbit of size $4$, which is not $1$ and not $2$.
+lean:
+  path: lean/Arche/Developments/ActionsFixedPointCongruenceModuloP/Check04.lean
+  declaration: Arche.Developments.ActionsFixedPointCongruenceModuloP.Check04.certificate
+  scope: "Both conclusions for every such action, with counterexamples to all six alternatives using the natural S₃ action, translations modulo 3 and 4, and the two-point action modulo 4. Tests alternatives individually with the other intended hypotheses in force."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

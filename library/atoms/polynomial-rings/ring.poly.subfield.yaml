@@ -1,0 +1,28 @@
+id: ring.poly.subfield
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Testing over an infinite subfield
+gist: A polynomial with coefficients in a larger field is determined to be zero by vanishing at all tuples
+  from an infinite subfield.
+body: Let $E$ be a field [[ring.witt.field]], $K\subseteq E$ an infinite subfield [[fld.tower.extension]],
+  and $p\in E[X_1,\ldots,X_n]$ for $n\ge0$. If $p(a)=0$ at every $a\in K^n$ under substitution [[ring.poly.function]],
+  then $p=0$.
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.function
+  capability: read
+  reason: Evaluate coefficients from the extension at points from its subfield.
+- atom: ring.witt.field
+  capability: read
+  reason: Use field operations in the coefficient field.
+- atom: fld.tower.extension
+  capability: read
+  reason: View tuples from the smaller field as points over the larger field.
+relations:
+- target: ring.poly.positive
+  reason: Positive inputs illustrate that the test set need not even contain zero.
+  relation: illuminates

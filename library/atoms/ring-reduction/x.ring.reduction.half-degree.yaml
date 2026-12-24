@@ -1,0 +1,29 @@
+id: x.ring.reduction.half-degree
+kind: problem
+cluster: ring-reduction
+status: draft
+title: Bounding the degree of a factor
+gist: Bound the smaller degree in a proper rational factorisation of an integer polynomial.
+body: Let $f\in\mathbb Z[X]$ have degree $n>1$ [[ring.content.polynomials]]. Assume it is reducible [[ring.content.criteria]]
+  over $\mathbb Q$ [[ring.forced.rationals]]. Prove that $f$ has a nonconstant factor of degree at most $\lfloor
+  n/2\rfloor$. Can that factor and its quotient be chosen with integer coefficients?
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Specify the degree to halve.
+- atom: ring.content.criteria
+  capability: read
+  reason: Require two nonunit rational factors.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Compare integer and rational factors.
+exercises:
+- atom: ring.reduction.small-factor
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

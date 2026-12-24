@@ -2,7 +2,8 @@ id: ring.chains.failure
 kind: statement
 cluster: ideal-chains
 status: draft
-body: For any field K the ring K[X₀, X₁, …] is neither Noetherian nor Artinian.
+body: |-
+  For any field $K$ the ring $K[X_0,X_1,\ldots]$ [[ring.chains.variables]] is neither Noetherian nor Artinian [[ring.chains.conditions]].
 source:
   path: library/sources/R.x7.3.json
   part: failure
@@ -17,3 +18,6 @@ requires:
 - atom: ring.chains.conditions
   capability: read
   reason: Interpret the two ring properties on all ideals.
+title: Neither chain condition in countably many variables
+gist: Initial variables give a strictly ascending ideal chain, and the remaining tails give a strictly descending
+  chain.

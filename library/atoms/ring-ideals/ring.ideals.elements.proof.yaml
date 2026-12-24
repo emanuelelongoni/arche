@@ -1,0 +1,74 @@
+id: ring.ideals.elements.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Building the ideal from products
+gist: Sums of two-sided multiples contain every generator and are closed under all ideal operations.
+body: |-
+  *The idea*
+
+  Let $X$ be a subset of a ring $R$ with identity. The two absorption laws force us to include $rxs$ for every generator $x$. Further multiplication only changes the outer coefficients. This suggests that once we include all finite sums of such products no new elements are forced.
+
+  *The argument*
+
+  *Step 1.* The set $A$ of finite sums of terms $rxs$ with $x\in X$ and $r,s\in R$ lies in $(X)$. By [[ring.ideals.generated]], $(X)$ is an ideal containing $X$. Starting with $x\in X$, left absorption gives $rx$ and right absorption then gives $(rx)s$. Addition gives any finite sum of these terms, including zero. If $X$ is nonempty, we may write zero as $0x1$ with $x\in X$, so even the empty sum has a one-term replacement.
+
+  *Step 2.* The set $A$ is itself an ideal. Concatenating two lists adds their sums. Since we allow repeated generators, a generator common to both lists causes no problem. The empty list gives zero. For any term and $u\in R$,
+  $$-(rxs)=(-r)xs,\qquad u(rxs)=(ur)xs,\qquad (rxs)u=rx(su).$$
+  Applying these identities term by term gives negatives and both products in $A$.
+
+  *Step 3.* We have $(X)=A$. For each $x\in X$ the one-term expression $1x1=x$ puts $x$ in $A$. Thus leastness gives $(X)\subseteq A$. Together with the forced terms this proves equality. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.generated
+  capability: apply
+  reason: Use both absorption laws and leastness of the intersection containing X.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Force every term
+  output: The set $A$ of finite sums of terms $rxs$ with $x\in X$ and $r,s\in R$ lies in $(X)$.
+  after: []
+- id: s2
+  title: Test closure
+  output: The set $A$ is itself an ideal.
+  after: []
+- id: s3
+  title: Recover the generators
+  output: We have $(X)=A$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: All generators and coefficients lie in the same ring.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Multiplication has a two-sided identity.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.allTerms
+  scope: The generated ideal equals SumOf on all products a*x*b, with a nonempty representation for every element
+    when X is nonempty.
+proves: ring.ideals.elements
+techniques:
+- atom: tech.generate-from-above-and-from-below
+  citation: Compare the intersection construction with products and finite addition.
+  span:
+  - s1
+  - s3
+- atom: tech.double-inclusion
+  citation: Force the sums first, then use leastness to include the generated ideal.
+  span:
+  - s1
+  - s3

@@ -1,0 +1,20 @@
+id: nt.modular.warning-count
+kind: statement
+cluster: nt-modular
+status: draft
+title: The number of common zeros is divisible by the characteristic
+gist: When there are more variables than the degrees add up to, the zeros of a system can be counted modulo p.
+body: |-
+  Let $F$ be a finite field of characteristic $p$. Let $r\ge0$ and $n\ge0$, and let $f_1,\ldots,f_r$ be polynomials in $n$ variables over $F$ with
+  $$\deg f_1+\cdots+\deg f_r<n.$$
+  Here $\deg$ is the total degree, and the zero polynomial is given the degree $0$. Then the number of $x\in F^n$ with $f_1(x)=\cdots=f_r(x)=0$ is divisible by $p$.
+
+  The number may be $0$. For example, the constant polynomial $1$ has degree $0$ and no zeros.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.evaluation
+  capability: read
+  reason: Substitute a tuple of field elements into a polynomial.

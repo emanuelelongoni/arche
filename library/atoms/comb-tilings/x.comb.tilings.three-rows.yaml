@@ -1,0 +1,22 @@
+id: x.comb.tilings.three-rows
+kind: problem
+cluster: comb-tilings
+status: draft
+title: Three rows
+gist: Find a recursion for the tilings of a board with three rows.
+body: Let $t_n$ be the number of the tilings by dominoes of a board with $3$ rows and $2n$ columns. Show that $t_n=4t_{n-1}-t_{n-2}$
+  for $n\ge2$, and find $t_4$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.fibonacci
+  capability: read
+  reason: Know how a recursion counts coverings.
+exercises:
+- atom: comb.count.fibonacci
+  capability: reconstruct
+cue: unnamed
+difficulty:
+- length

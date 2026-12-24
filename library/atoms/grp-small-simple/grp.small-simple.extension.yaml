@@ -1,0 +1,22 @@
+id: grp.small-simple.extension
+kind: statement
+cluster: grp-small-simple
+status: draft
+title: Adding one point to a transitive group
+gist: A doubly transitive group can be enlarged by one point if a single permutation fits it.
+body: |-
+  (Witt) Let $k\ge2$, let $G$ be a group of permutations of a set $\Omega$ that is $k$-transitive, $a\in\Omega$, and $H=G_a$ its stabiliser. Let $\omega\notin\Omega$ be a new point; $G$ fixes $\omega$. Let $x$ be a permutation of $\Omega\cup\{\omega\}$ and $t\in G\setminus H$ such that
+
+  - $x$ exchanges $a$ and $\omega$, and $x^2=t^2=1$,
+  - $xHx=H$,
+  - $(tx)^3=1$.
+
+  Then $G^*=G\cup GxG$ is a group of permutations of $\Omega\cup\{\omega\}$ that is $(k+1)$-transitive, and the stabiliser of $\omega$ in $G^*$ is $G$. If $\Omega$ is finite, then $|G^*|=|G|\cdot(|\Omega|+1)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Know what it means that a group is transitive on lists of points.

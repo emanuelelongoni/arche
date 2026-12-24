@@ -1,0 +1,24 @@
+id: geo.mechanics.flow
+kind: statement
+cluster: geo-mechanics
+status: draft
+title: Liouville's theorem
+gist: Motions given by Hamilton's equations preserve the area form, and so they preserve the volume.
+body: Let $U\subseteq\mathbb R^{2n}$ be open and $H:U\to\mathbb R$ twice continuously differentiable. Let $\varphi_t$
+  be the flow of $q'=H_p$, $p'=-H_q$. Wherever $\varphi_t$ exists, its derivative $D\varphi_t(x)$ is a symplectic
+  matrix. If $B$ is a Borel set on which $\varphi_t$ exists, then $\varphi_t(B)$ has the same volume as $B$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.mechanics.hamilton
+  capability: read
+  reason: Know Hamilton's equations.
+- atom: geo.mechanics.symplectic-determinant
+  capability: read
+  reason: Know what a symplectic matrix is.
+relations:
+- relation: illuminates
+  target: ana.measure.recurrence
+  reason: Poincaré's theorem applies to mechanics because the volume is preserved.

@@ -1,0 +1,60 @@
+id: ana.ergodic.birkhoff.proof-by-blocks
+kind: proof
+cluster: ana-ergodic
+status: draft
+title: Cut the orbit into good blocks
+gist: From almost every point one soon finds a block with a large mean, and a long piece of the orbit can be cut
+  into such blocks.
+body: |-
+  *The idea*
+
+  If the upper limit of the means is large at a point, then a block that begins there has a large mean. After this block one is at a point with the same upper limit.
+
+  *The argument*
+
+  It is enough to treat $f\ge0$. Let $\overline f=\limsup A_nf$ and $\underline f=\liminf A_nf$. Both functions do not change under $T$, since $A_nf(Tx)=\frac{n+1}nA_{n+1}f(x)-\frac{f(x)}n$.
+
+  *Step 1.* We have $\int\overline f\,d\mu\le\int f\,d\mu$. Let $M>0$, $\varepsilon>0$ and $h=\min(\overline f,M)$. For each $x$ let $n(x)$ be the least $n\ge1$ with $A_nf(x)\ge h(x)-\varepsilon$. Choose $N$ such that the set $B$ of all $x$ with $n(x)>N$ satisfies $\mu(B)\le\frac\varepsilon M$. Let $f'=f$ and $n'=n$ outside $B$, and $f'=\max(f,M)$ and $n'=1$ on $B$. Then the sum of $f'$ over the block $x,Tx,\ldots,T^{n'(x)-1}x$ is at least $n'(x)(h(x)-\varepsilon)$, and all blocks have at most the length $N$. Cut the piece $x,\ldots,T^{L-1}x$ of the orbit into such blocks, up to a rest of fewer than $N$ points. As $h$ is constant along the orbit and $f'\ge0$,
+  $$\sum_{i=0}^{L-1}f'(T^ix)\ge L(h(x)-\varepsilon)-NM.$$
+  Integrate and divide by $L$. For $L\to\infty$ we get $\int f'\,d\mu\ge\int h\,d\mu-\varepsilon$. And $\int f'\,d\mu\le\int f\,d\mu+M\mu(B)\le\int f\,d\mu+\varepsilon$. Let $\varepsilon\to0$ and then $M\to\infty$.
+
+  *Step 2.* We have $\int\underline f\,d\mu\ge\int f\,d\mu$. If $f\le M$, use the first step for $M-f$. In general $\underline f$ is at least the lower limit for $\min(f,M)$. So $\int\underline f\,d\mu\ge\int\min(f,M)\,d\mu$, and this tends to $\int f\,d\mu$ for $M\to\infty$ by [[ana.measure.monotone]].
+
+  *Step 3.* The theorem holds. As $\underline f\le\overline f$ and $\int f\,d\mu$ is finite, the two functions are finite and equal almost everywhere. So $A_nf$ converges to a function $f^*$ with $\int f^*\,d\mu=\int f\,d\mu$ and $f^*\circ T=f^*$. For bounded $f$ the convergence in the mean follows by dominated convergence, and for general $f$ by approximation with bounded functions, because $\int|A_ng|\,d\mu\le\int|g|\,d\mu$ and $\int|g^*|\,d\mu\le\int|g|\,d\mu$. If $T$ is ergodic, the sets $\{f^*>c\}$, taken with the upper limit, have the measure $0$ or $1$, so $f^*$ is constant. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.ergodic.birkhoff
+compares:
+- ana.ergodic.birkhoff.proof
+requires:
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Pass from bounded functions to general ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\int\overline f\,d\mu\le\int f\,d\mu$.
+  title: The upper limit
+- id: s2
+  output: We have $\int\underline f\,d\mu\ge\int f\,d\mu$.
+  title: The lower limit
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The remaining claims
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Ergodic/BirkhoffBlocks.lean
+  declaration: Arche.Lessons.Ergodic.BirkhoffBlocks.byBlocks
+  scope: For real L¹ functions the least successful blocks, single-step repairs, integration and complementary truncations
+    give both limit inequalities, followed by bounded approximation and invariant level sets. The bad-set integral
+    is controlled by dominated convergence, and the common average and level-set lemmas are shared with the maximal
+    route.

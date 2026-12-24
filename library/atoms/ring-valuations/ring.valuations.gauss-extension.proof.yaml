@@ -1,0 +1,43 @@
+id: ring.valuations.gauss-extension.proof
+kind: proof
+cluster: ring-valuations
+status: draft
+title: The first coefficients of least value
+gist: In a product exactly one coefficient is the product of the two first coefficients of least value plus larger
+  terms.
+body: |-
+  *The idea*
+
+  Among the coefficients with the least value take the one with the lowest index.
+
+  *The argument*
+
+  *Step 1.* $w(fg)=w(f)+w(g)$ for polynomials $f=\sum a_iX^i$ and $g=\sum b_jX^j$. All coefficients of $fg$ have at least this value. Let $p$ be the least index with $v(a_p)=w(f)$, and $q$ the least one with $v(b_q)=w(g)$. The coefficient of $X^{p+q}$ is $a_pb_q$ plus products $a_ib_j$ with $i<p$ or $j<q$. These have larger values. So this coefficient has the value $w(f)+w(g)$.
+
+  *Step 2.* $w$ is a valuation of $K(X)$. By the first step $w(f/g)$ does not depend on the representation, and $w$ is additive on products. For polynomials $w(f+g)\ge\min(w(f),w(g))$, since this holds for each coefficient. For fractions use a common denominator. The values are those of $v$.
+
+  *Step 3.* The factors have coefficients in $R$. The highest coefficients are $1$, so $w(g)\le0$, $w(h)\le0$ and $w(f)=0$. As $w(g)+w(h)=0$, both are $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.valuations.gauss-extension
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $w(fg)=w(f)+w(g)$ for polynomials $f=\sum a_iX^i$ and $g=\sum b_jX^j$.
+  title: Products
+- id: s2
+  output: $w$ is a valuation of $K(X)$.
+  title: The valuation
+  after:
+  - s1
+- id: s3
+  output: The factors have coefficients in $R$.
+  title: Factors of a polynomial
+  after:
+  - s1

@@ -1,0 +1,135 @@
+id: grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  *The idea*
+
+  An equivariant map on a transitive set is determined by one value. A torsor also gives unique coordinates for this value.
+
+  *The argument*
+
+  *Step 1.* $\omega_{x_0}$ is an equivariant bijection taking $e$ to $x_0$. A torsor is a set with a regular action, so by [[grp.actions.regular-is-the-group-itself]] the orbit map $\omega_{x_0}$ is an equivariant bijection from $G$, acting on itself by left multiplication, to $X$. It sends $e$ to $e \cdot x_0 = x_0$.
+
+  *Step 2.* Changing the origin to $a\cdot x_0$ precomposes the map with right translation by $a$. For $g \in G$, $\omega_{x_1}(g) = g \cdot (a \cdot x_0) = (ga) \cdot x_0 = \omega_{x_0}(\rho_a(g))$, by the second law of an action. If $\omega_{x_1} = \omega_{x_0}$, then evaluating at $e$ gives $x_1 = x_0$.
+
+  *Step 3.* An equivariant map is determined by its value at one point. Let $f \colon X \to X$ be equivariant and let $x_0 \in X$. Every point is $g \cdot x_0$ for some $g$, by transitivity, and $f(g \cdot x_0) = g \cdot f(x_0)$. So two equivariant maps that agree at $x_0$ agree everywhere.
+
+  *Step 4.* $\Theta_{x_0}$ is an injective homomorphism to equivariant permutations. The map $\Theta_{x_0}(b)$ is well defined, because $\omega_{x_0}$ is a bijection, so each point is $g \cdot x_0$ for exactly one $g$. In the orbit coordinates it is right translation by $b^{-1}$, so it is already a permutation with inverse right translation by $b$. It is equivariant because $\Theta_{x_0}(b)(h \cdot (g \cdot x_0)) = (hg) b^{-1} \cdot x_0 = h \cdot \Theta_{x_0}(b)(g \cdot x_0)$. For $b, c \in G$,
+  $$\Theta_{x_0}(b) \bigl( \Theta_{x_0}(c)(g \cdot x_0) \bigr) = \Theta_{x_0}(b)(g c^{-1} \cdot x_0) = g c^{-1} b^{-1} \cdot x_0 = g (bc)^{-1} \cdot x_0 = \Theta_{x_0}(bc)(g \cdot x_0),$$
+  so $\Theta_{x_0}(b) \circ \Theta_{x_0}(c) = \Theta_{x_0}(bc)$, and $\Theta_{x_0}(e) = \mathrm{id}_X$. This also confirms that $\Theta_{x_0}(b)$ has the inverse $\Theta_{x_0}(b^{-1})$, so it is an equivariant bijection, and $\Theta_{x_0}$ is a homomorphism from $G$ to $\mathrm{Aut}_G(X)$. It is injective: if $\Theta_{x_0}(b) = \mathrm{id}_X$ then $b^{-1} \cdot x_0 = x_0$, so $b = e$ because the action is free.
+
+  *Step 5.* Every equivariant self-map occurs, giving an isomorphism. Let $f \colon X \to X$ be equivariant, and let $c = \delta(f(x_0), x_0)$, so $f(x_0) = c \cdot x_0$. Then $f$ and $\Theta_{x_0}(c^{-1})$ are equivariant and both send $x_0$ to $c \cdot x_0$, so they are equal, because an equivariant map is determined by one value. So $f$ is a bijection and lies in the image of $\Theta_{x_0}$.
+
+  *Step 6.* $\Theta_{a\cdot x_0}(b)=\Theta_{x_0}(a^{-1}ba)$. Let $x_1 = a \cdot x_0$ and $b \in G$. The map $\Theta_{x_1}(b)$ sends $x_1$ to $b^{-1} \cdot x_1 = b^{-1} a \cdot x_0$. The map $\Theta_{x_0}(a^{-1} b a)$ sends $x_1 = a \cdot x_0$ to $a (a^{-1} b a)^{-1} \cdot x_0 = a a^{-1} b^{-1} a \cdot x_0 = b^{-1} a \cdot x_0$. Both maps are equivariant and they agree at $x_1$, so they are equal. The map $b \mapsto a^{-1} b a$ is an inner automorphism of $G$. If $G$ is abelian it is the identity, so $\Theta_{a \cdot x_0} = \Theta_{x_0}$ for every $a$, and every point of $X$ is $a \cdot x_0$ for some $a$. If $a^{-1} b a \ne b$, then $\Theta_{a \cdot x_0}(b) = \Theta_{x_0}(a^{-1} b a) \ne \Theta_{x_0}(b)$ because $\Theta_{x_0}$ is injective; and $a^{-1} b a \ne b$ exactly when $a$ and $b$ do not commute. $\blacksquare$
+source:
+  path: library/evidence/uniform-fibres-actions.md
+  original: true
+references:
+- grp.actions.regular-is-the-group-itself
+proves: grp.actions.torsor-choice-of-origin
+requires:
+- atom: grp.actions.regular-is-the-group-itself
+  capability: apply
+  reason: Gives part 1, the orbit map at a chosen point as an equivariant bijection.
+- atom: grp.actions.torsor
+  capability: apply
+  reason: The difference of two points names the element relating two orbit maps and the value of an equivariant
+    map at one point; freeness gives injectivity of the isomorphism.
+- atom: grp.actions.orbit-map
+  capability: apply
+  reason: The two identifications compared are orbit maps.
+- atom: grp.actions.equivariant-map
+  capability: apply
+  reason: The argument checks equivariance of each map and uses it to extend from one point to all.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The change of point is identified as conjugation by an element.
+steps:
+- id: identify
+  output: $\omega_{x_0}$ is an equivariant bijection taking $e$ to $x_0$.
+- id: translate
+  output: Changing the origin to $a\cdot x_0$ precomposes the map with right translation by $a$.
+  after:
+  - identify
+- id: one-value
+  output: An equivariant map is determined by its value at one point.
+- id: homomorphism
+  output: $\Theta_{x_0}$ is an injective homomorphism to equivariant permutations.
+  after:
+  - identify
+- id: isomorphism
+  output: Every equivariant self-map occurs, giving an isomorphism.
+  after:
+  - one-value
+  - homomorphism
+- id: change-point
+  output: $\Theta_{a\cdot x_0}(b)=\Theta_{x_0}(a^{-1}ba)$.
+  after:
+  - one-value
+  - isomorphism
+lean:
+  declaration: Arche.Lessons.Actions.Torsors.theta
+  path: lean/Arche/Lessons/Actions/Torsors.lean
+  scope: origin, origin_translate and equivariant_ext supply the coordinates and determination by one value.
+    thetaPerm transports right translation to a permutation before computing its composition law. classify
+    and equivariant_bijective identify the self-maps. theta, theta_iso_apply, theta_change, theta_change_eq_iff
+    and theta_independent_iff give the isomorphism, conjugation formula and independence criterion.
+title: Comparing orbit maps
+gist: Changing the origin of a torsor conjugates the parametrisation of its equivariant automorphisms.
+hypotheses:
+- hypothesis: The action is transitive (every point is g·x0 for some g)
+  used_in:
+  - identify
+  - one-value
+  - homomorphism
+  - isomorphism
+  - change-point
+  note: 'In identify it gives surjectivity of the orbit map. In one-value it is the whole argument. In homomorphism
+    it is half of what makes Θ(b) well defined: every point is g·x0 for some g (and freeness makes that g unique).
+    In isomorphism it supplies the difference c of f(x0) from x0, and change-point uses it through one-value.'
+- hypothesis: The action is free (g·x0 = x0 only for g = e)
+  used_in:
+  - identify
+  - homomorphism
+  note: 'In identify it gives injectivity of the orbit map. In homomorphism it is used twice: Θ(b) is well
+    defined because each point is g·x0 for exactly one g, and Θ is injective because b⁻¹·x0 = x0 forces b =
+    e.'
+- hypothesis: The laws of an action (e·x = x and (gh)·x = g·(h·x))
+  used_in:
+  - identify
+  - translate
+  - homomorphism
+  - change-point
+  note: Step translate uses nothing else. The formula ω_{a·x0} = ω_{x0} ∘ ρ_a holds for every action, and its
+    consequence that equal orbit maps have equal base points needs only e·x = x.
+- hypothesis: X is not empty
+  used_in: []
+  note: Part of transitivity in this library; the statement begins from a given point x0.
+- hypothesis: G is nonabelian for the claim that changing the origin can change the isomorphism.
+  used_in:
+  - change-point
+- hypothesis: G or X finite
+  used_in: []
+  note: Not assumed.
+techniques:
+- atom: tech.left-and-right-translations-commute
+  citation: Right translations respect the left action by associativity.
+  span:
+  - homomorphism
+- atom: tech.determine-an-equivariant-map-at-one-point
+  span:
+  - one-value
+  citation: The images of the origin determine the values of an equivariant map along its whole orbit.
+- atom: tech.determine-an-equivariant-map-at-one-point
+  span:
+  - isomorphism
+  - change-point
+  citation: Agreement at the chosen point proves surjectivity of the parametrisation and compares the two origins.
+parts:
+- id: idea
+  title: The idea
+  reason: The orbit map converts equivariance into a condition on group coordinates.
+- id: argument
+  title: The argument
+  reason: Identifying the maps as right translations makes the effect of changing the origin computable.

@@ -3,21 +3,64 @@ kind: example
 cluster: techniques
 status: draft
 body: |-
-  **The subgroups of $D_6$ that contain the centre.** *Serves* [[grp.order.correspondence-lattice-isomorphism]].
+  *The quotient*
 
-  In $D_6$, of order $12$, the centre is $Z = \lbrace e, r^3 \rbrace$ ([[grp.zoo.dn]]). In $D_6/Z$, of order $6$, the coset $rZ$ has order $3$ (since $r^3 \in Z$ and $r, r^2 \notin Z$), $sZ$ has order $2$, and $(sZ)(rZ)(sZ)^{-1} = r^{-1}Z \ne rZ$; so $D_6/Z$ is not abelian, and it is a copy of $S_3$ ([[grp.zoo.s3]]). $S_3$ has six subgroups: the trivial one, three of order $2$, one of order $3$, and itself; the normal ones are the trivial one, the one of order $3$ and $S_3$. Their preimages are
+  *Serves* [[grp.order.correspondence-lattice-isomorphism]].
+
+  In $D_6$, of order $12$, the centre is $Z = \lbrace e, r^3 \rbrace$ ([[grp.zoo.dn-centre]]). In $D_6/Z$, of order $6$, the coset $rZ$ has order $3$ (since $r^3 \in Z$ and $r, r^2 \notin Z$), $sZ$ has order $2$, and $(sZ)(rZ)(sZ)^{-1} = r^{-1}Z \ne rZ$; so $D_6/Z$ is not abelian, and it is a copy of $S_3$, since every non-abelian group of order $6$ is ([[grp.classification.order-6]]). $S_3$ has six subgroups: the trivial one, three of order $2$, one of order $3$, and itself; the normal ones are the trivial one, the one of order $3$ and $S_3$ ([[grp.zoo.s3]]).
+
+  *The preimages*
+
+  Their preimages are
 
   $$Z, \quad \lbrace e, r^3, s, r^3 s \rbrace, \quad \lbrace e, r^3, rs, r^4 s \rbrace, \quad \lbrace e, r^3, r^2 s, r^5 s \rbrace, \quad \langle r \rangle, \quad D_6,$$
 
   of orders $2, 4, 4, 4, 6, 12$ and indices $6, 3, 3, 3, 2, 1$, the indices of the subgroups of $S_3$ they come from. Exactly three are normal: $Z$, $\langle r \rangle$ and $D_6$. The three of order $4$ are conjugate in $D_6$, since their images are conjugate in $D_6/Z$ and $g X g^{-1}$ is the preimage of $(gZ)(X/Z)(gZ)^{-1}$. The interval of subgroups from $Z$ to $D_6$ has the shape of the subgroup lattice of $S_3$: a bottom, a top, and four subgroups between them, no two of which are comparable.
 
-  The move found only the subgroups above $Z$: $D_6$ has $16$ subgroups in all. But it found all the subgroups of order $4$. A subgroup of order $4$ is a Sylow $2$-subgroup of $D_6$, and a normal $2$-subgroup lies in every Sylow $2$-subgroup ([[grp.sylow.containment]]), so each contains $Z$.
+  *What the move did not find*
+
+  The move found only the subgroups above $Z$: $D_6$ has $16$ subgroups in all ([[grp.zoo.dn-subgroup-count]]). But it found all the subgroups of order $4$. A subgroup of order $4$ is a Sylow $2$-subgroup of $D_6$, and a normal $2$-subgroup lies in every Sylow $2$-subgroup ([[grp.sylow.containment]]), so each contains $Z$.
 source:
   path: lessons/techniques/lift-from-a-quotient.md
   first: 106
   last: 116
 references:
+- grp.classification.order-6
 - grp.order.correspondence-lattice-isomorphism
 - grp.sylow.containment
-- grp.zoo.dn
+- grp.zoo.dn-centre
+- grp.zoo.dn-subgroup-count
 - grp.zoo.s3
+title: The subgroups of $D_6$ that contain the centre
+gist: The six subgroups of $D_6/Z$, a copy of $S_3$, are lifted to the six subgroups of $D_6$ above the centre, with indices, normality and conjugacy carried back.
+parts:
+- id: quotient
+  title: The quotient
+- id: preimages
+  title: The preimages
+- id: limits
+  title: What the move did not find
+  reason: The count $16$ against $6$ shows how much lies outside the interval above $Z$, and the Sylow argument shows why every subgroup of order $4$ is inside it.
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Parts 1, 4 and 5 carry the subgroups of $S_3$, their indices and their normality back to $D_6$.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: For $n = 6$ it gives the centre $\lbrace e, r^3 \rbrace$, the subgroup that is divided out.
+- atom: grp.classification.order-6
+  capability: apply
+  reason: The quotient has order $6$ and is not abelian, so it is a copy of $S_3$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The six subgroups of $S_3$, and which three of them are normal, are read off its data sheet and pulled back.
+- atom: grp.zoo.dn-subgroup-count
+  capability: apply
+  reason: For $n = 6$ the count is $\tau(6) + \sigma(6) = 4 + 12 = 16$, against the six subgroups found.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: The normal subgroup $Z$ of order $2$ lies in every subgroup of order $4$, so none of these is missed.
+relations:
+- relation: illuminates
+  target: tech.lift-from-a-quotient
+  reason: The subgroups of $D_6$ above the centre are found as preimages of the subgroups of the quotient, and the subgroups the method cannot reach are counted.

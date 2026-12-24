@@ -1,0 +1,24 @@
+id: comb.ramsey.hypergraph
+kind: statement
+cluster: comb-ramsey
+status: draft
+title: Ramsey's theorem for larger subsets
+gist: The theorem for pairs holds for triples, quadruples and so on, and also for large finite sets.
+body: |-
+  Let $r\ge1$ and $c\ge1$.
+
+  (a) If all subsets with $r$ elements of an infinite set $X$ are coloured with $c$ colours, there is an infinite $Y\subseteq X$ whose subsets with $r$ elements all have the same colour.
+
+  (b) For every $m\ge r$ there is $N$ such that for every colouring of the subsets with $r$ elements of $\{1,\ldots,N\}$ with $c$ colours there is a set $Y\subseteq\{1,\ldots,N\}$ with $m$ elements whose subsets with $r$ elements all have the same colour.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.infinite
+  capability: read
+  reason: Know the theorem for pairs.
+relations:
+- relation: generalises
+  target: comb.ramsey.infinite
+  reason: There the coloured subsets have two elements.

@@ -1,0 +1,16 @@
+id: ring.maximal.prime
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: The prime modulus case
+gist: The zero ideal is the unique maximal ideal modulo a prime.
+body: |-
+  If $p$ is a positive prime, the only maximal ideal of $\mathbb Z/p$ is $\{[0]\}$.
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Allow the zero ideal among proper candidates.

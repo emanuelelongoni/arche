@@ -1,0 +1,18 @@
+id: comb.count.zeckendorf
+kind: statement
+cluster: comb-counting
+status: draft
+title: Zeckendorf's theorem
+gist: Every positive number is a sum of Fibonacci numbers without neighbours, in only one way.
+body: |-
+  Every whole number $n\ge0$ can be written in exactly one way as
+  $$n=F_{k_1}+F_{k_2}+\cdots+F_{k_r}$$
+  with $r\ge0$, $k_r\ge2$ and $k_i\ge k_{i+1}+2$ for $1\le i<r$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.fibonacci
+  capability: read
+  reason: Know the Fibonacci numbers.

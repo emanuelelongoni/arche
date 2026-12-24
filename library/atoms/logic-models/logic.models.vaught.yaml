@@ -1,0 +1,18 @@
+id: logic.models.vaught
+kind: statement
+cluster: logic-models
+status: draft
+title: When a theory decides everything
+gist: If a theory has only infinite models and only one of some infinite size, it is complete.
+body: |-
+  Let $T$ be a theory in a language $L$ that has a model but no finite model. Suppose that for some infinite cardinal $\kappa\ge|L|$ any two models of $T$ with $\kappa$ elements are isomorphic. Then $T$ is complete.
+
+  So the theory of dense orders without ends is complete, and so is the theory of graphs with the extension property.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.models.lowenheim-skolem
+  capability: read
+  reason: Know models of prescribed size.

@@ -1,0 +1,62 @@
+id: ring.euclid.proper.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Divide the smaller factor by its multiple
+gist: Dividing a proper divisor by its multiple leaves a nonzero remainder still divisible by the smaller factor.
+body: |-
+  *The idea*
+
+  Monotonicity alone gives only a weak inequality. Dividing $a$ by $b$ introduces a remainder strictly below $b$ unless division is exact. Properness rules out that exception, and $a$ divides every possible remainder, so this remainder sits between the two norms.
+
+  *The argument*
+
+  *Step 1.* There is a nonzero remainder $r$ with $\delta(r)<\delta(b)$. By [[ring.euclid.norm]] divide $a=qb+r$, using $b\ne0$. If $r=0$ we would have $b\mid a$, contrary to properness. Thus the strict alternative applies.
+
+  *Step 2.* The strict bound also holds for $a$. Write $b=ax$. Commutativity gives $qax=aqx$, so distributivity gives
+  $$r=a-qb=a(1-qx).$$
+  The second factor cannot vanish since $r\ne0$. Monotonicity in [[ring.euclid.norm]] now gives $\delta(a)\le\delta(r)<\delta(b)$, as required. $\blacksquare$
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Use division for the strict upper bound and monotonicity for the lower bound.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: divide
+  title: Exclude exact division
+  output: There is a nonzero remainder $r$ with $\delta(r)<\delta(b)$.
+- id: compare
+  title: Keep the common factor
+  output: The strict bound also holds for $a$.
+  after:
+  - divide
+hypotheses:
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - compare
+- hypothesis: $b\ne0$ and $b\nmid a$.
+  used_in:
+  - divide
+- hypothesis: $a\ne0$ and $a\mid b$.
+  used_in:
+  - compare
+- hypothesis: The norm has the division property.
+  used_in:
+  - divide
+- hypothesis: The norm is monotone under nonzero multiplication.
+  used_in:
+  - compare
+lean:
+  path: lean/Arche/Lessons/Rings/EuclideanSteps.lean
+  declaration: Arche.Rings.EuclideanSteps.proper
+  scope: Use the failure of reverse divisibility to exclude zero, then dvd_sub and divides to bound the remainder
+    from below.
+proves: ring.euclid.proper

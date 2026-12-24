@@ -1,0 +1,56 @@
+id: ring.localisation.collapse.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Compare the two constant classes
+gist: Identifying zero with the identity forces a permitted multiplier to annihilate $1$.
+body: |-
+  *The idea*
+
+  Every allowed multiplier kills zero, but only zero kills $1$. Testing the two constant fractions detects exactly whether that multiplier is available.
+
+  *The argument*
+
+  *Step 1.* If the localisation is zero, then $0\in M$. The constants $1/1$ and $0/1$ of [[ring.localisation.arithmetic]] coincide. By [[ring.localisation.relation]], some $s\in M$ satisfies
+  $$0=s(1\cdot1-0\cdot1)=s.$$
+  Thus zero itself is allowed.
+
+  *Step 2.* If $0\in M$, every class equals zero. For any two pairs, $0(an-bm)=0$. Taking $0$ as witness in [[ring.localisation.relation]] relates all pairs, leaving just the zero class. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Identify the two constant fractions that coincide in a zero ring.
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Recover zero from a comparison witness and conversely use zero for all comparisons.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: necessary
+  title: Test the constants
+  output: If the localisation is zero, then $0\in M$.
+- id: sufficient
+  title: Kill every comparison
+  output: If $0\in M$, every class equals zero.
+hypotheses:
+- hypothesis: The source is a commutative ring with identity.
+  used_in:
+  - necessary
+  - sufficient
+- hypothesis: The set contains $1$ and is closed under products.
+  used_in:
+  - necessary
+  - sufficient
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationClasses.lean
+  declaration: Arche.Rings.LocalisationClasses.collapse
+  scope: Equality of the constant fractions gives an element of M equal to zero. Conversely the zero witness
+    equates arbitrary classes.
+proves: ring.localisation.collapse

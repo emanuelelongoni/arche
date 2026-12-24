@@ -1,0 +1,18 @@
+id: comb.tableaux.square-sum
+kind: statement
+cluster: comb-tableaux
+status: draft
+title: The squares add up to n!
+gist: If one counts tableaux of each shape, the sum of the squares of these numbers is the number of permutations.
+body: |-
+  For $n\ge0$
+  $$\sum_\lambda(f^\lambda)^2=n!,$$
+  where the sum runs over all partitions $\lambda$ of $n$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.tableaux.tableau
+  capability: read
+  reason: Know the number of standard tableaux.

@@ -1,0 +1,19 @@
+id: comb.extremal.sidorenko
+kind: statement
+cluster: comb-extremal
+status: draft
+title: Random graphs have the fewest four-cycles
+gist: Among all graphs with a given density the number of closed walks of length four is smallest if the graph is
+  as even as possible.
+body: Let $G$ be a graph with the vertex set $V$, $|V|=n\ge1$. Let $p=\frac{2m}{n^2}$, where $m$ is the number of
+  the edges; this is the probability that two vertices chosen independently at random are neighbours. Then the number
+  of the families $(x_1,x_2,x_3,x_4)\in V^4$ in which each of $x_1x_2$, $x_2x_3$, $x_3x_4$, $x_4x_1$ is an edge
+  is at least $p^4n^4$. The $x_i$ need not be different.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs and their edges.

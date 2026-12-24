@@ -1,0 +1,51 @@
+id: ana.banach-algebras.c-star.proof
+kind: proof
+cluster: ana-banach-algebras
+status: draft
+title: The norm is a spectral radius
+gist: The identity for the norm makes the norm of a normal element equal to its spectral radius, and then density
+  gives everything.
+body: |-
+  *The idea*
+
+  For $a=a^*$ we have $\|a^2\|=\|a\|^2$, so $\|a^{2^k}\|=\|a\|^{2^k}$.
+
+  *The argument*
+
+  We have $\|a\|^2=\|a^*a\|\le\|a^*\|\,\|a\|$, so $\|a\|\le\|a^*\|$, and by symmetry $\|a^*\|=\|a\|$. Also $1^*=1$.
+
+  *Step 1.* If $aa^*=a^*a$, then $r(a)=\|a\|$. For $h=a^*a=h^*$ we get $\|h^{2^k}\|=\|h\|^{2^k}$. So $\|a^{2^k}\|^2=\|(a^{2^k})^*a^{2^k}\|=\|h^{2^k}\|=\|h\|^{2^k}=\|a\|^{2\cdot2^k}$. Taking roots for $k\to\infty$ gives the claim.
+
+  *Step 2.* If $a=a^*$, then $\sigma(a)\subset\mathbb R$. Let $\lambda=\alpha+i\beta\in\sigma(a)$ with real $\alpha,\beta$. For $t\in\mathbb R$ the number $\lambda+it$ is in the spectrum of $a+it$. So $\alpha^2+(\beta+t)^2\le\|a+it\|^2=\|(a-it)(a+it)\|=\|a^2+t^2\|\le\|a\|^2+t^2$. So $\alpha^2+\beta^2+2\beta t\le\|a\|^2$ for all real $t$, and $\beta=0$.
+
+  *Step 3.* Part (b) holds. Each $a$ has the form $h+ik$ with $h=\frac{a+a^*}2$ and $k=\frac{a-a^*}{2i}$, and $h=h^*$, $k=k^*$. By the second step characters have real values at $h$ and $k$. So $\chi(a^*)=\chi(h-ik)=\overline{\chi(a)}$. By the first step $\max|\hat a|=r(a)=\|a\|$. So the image of the transform is a complete, hence closed, subalgebra of $C(X_A)$. It contains the constants and with each function its conjugate, and it separates the points of $X_A$, since different characters differ at some $a$. By the theorem of Stone and Weierstrass it is all of $C(X_A)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.banach-algebras.c-star
+requires:
+- atom: ana.banach-algebras.characters
+  capability: apply
+  reason: Compute the spectral radius with characters.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Show that the transforms are dense in the continuous functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $aa^*=a^*a$, then $r(a)=\|a\|$.
+  title: Normal elements
+- id: s2
+  output: If $a=a^*$, then $\sigma(a)\subset\mathbb R$.
+  title: Real values
+- id: s3
+  output: Part (b) holds.
+  title: The isomorphism
+  after:
+  - s1
+  - s2

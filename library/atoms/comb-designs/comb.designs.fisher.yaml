@@ -1,0 +1,20 @@
+id: comb.designs.fisher
+kind: statement
+cluster: comb-designs
+status: draft
+title: At least as many blocks as points
+gist: A design needs at least as many blocks as it has points.
+body: Let a $2$-design have the parameters $(v,k,\lambda)$ with $2\le k<v$. Let $b$ be the number of its blocks.
+  Then $b\ge v$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.designs.parameters
+  capability: read
+  reason: Know the relations between the parameters.
+relations:
+- relation: illuminates
+  target: comb.algebraic.fisher
+  reason: That is the same inequality with points and blocks exchanged.

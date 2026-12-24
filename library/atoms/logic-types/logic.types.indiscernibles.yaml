@@ -1,0 +1,24 @@
+id: logic.types.indiscernibles
+kind: statement
+cluster: logic-types
+status: draft
+title: Elements that cannot be told apart
+gist: Every theory with infinite models has models that contain a prescribed ordered set whose elements differ only
+  by their order, and all its symmetries extend.
+body: |-
+  (Ehrenfeucht, Mostowski) Let $T$ be a theory with an infinite model, and let $I$ be a totally ordered set. A family $(a_i)_{i\in I}$ of different elements of a structure is *indiscernible* if for each formula $\varphi(x_1,\ldots,x_n)$ and all $i_1<\cdots<i_n$ and $j_1<\cdots<j_n$ in $I$ the statements $\varphi(a_{i_1},\ldots,a_{i_n})$ and $\varphi(a_{j_1},\ldots,a_{j_n})$ are both true or both false.
+
+  (a) $T$ has a model with an indiscernible family $(a_i)_{i\in I}$.
+
+  (b) The model and the family can be chosen such that for each bijection $\pi:I\to I$ that preserves the order there is an automorphism of the model with $a_i\mapsto a_{\pi(i)}$ for all $i$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.types.type
+  capability: read
+  reason: Know types.
+- atom: comb.ramsey.hypergraph
+  capability: read
+  reason: Know Ramsey’s theorem for sets of k elements.

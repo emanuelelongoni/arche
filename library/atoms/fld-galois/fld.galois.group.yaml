@@ -1,0 +1,22 @@
+id: fld.galois.group
+kind: definition
+cluster: fld-galois
+status: draft
+title: The automorphisms over a base field
+gist: The group of an extension consists of the symmetries of the larger field that leave the smaller one alone.
+body: |-
+  Let $L/K$ be an extension of fields. $\operatorname{Aut}(L/K)$ is the group of all automorphisms $\sigma$ of the field $L$ with $\sigma(a)=a$ for all $a\in K$. For a group $G$ of automorphisms of $L$ let
+  $$L^G=\{a\in L:\sigma(a)=a\text{ for all }\sigma\in G\}.$$
+  This is a field, the *fixed field* of $G$.
+
+  A polynomial over $K$ is called *separable* if it has no multiple root in any extension of $K$. An element of $L$ is separable over $K$ if it is algebraic and its minimal polynomial is separable. In characteristic $0$ every irreducible polynomial $f$ is separable, because $f'$ is not $0$ and has a smaller degree, so $f$ and $f'$ have no common divisor and no common root.
+
+  A finite extension $L/K$ is called *Galois* if $K=L^{\operatorname{Aut}(L/K)}$. Then $\operatorname{Aut}(L/K)$ is called its *Galois group*.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Know extensions of fields.

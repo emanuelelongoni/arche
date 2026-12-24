@@ -1,0 +1,23 @@
+id: comb.count.derangements.comparison
+kind: comparison
+cluster: comb-counting
+status: draft
+title: Exclusion or recursion
+gist: One proof counts all cases at once, and the other reduces the size step by step.
+body: |-
+  The proof by inclusion and exclusion [[comb.count.derangements.proof-by-inclusion-exclusion]] explains the alternating sum. It also counts the permutations with exactly $k$ fixed points: there are $\binom nkD_{n-k}$.
+
+  The proof by recursion [[comb.count.derangements.proof-by-recursion]] works directly with the permutations. The relation $D_n=nD_{n-1}+(-1)^n$ is the fastest way to compute the numbers $1,0,1,2,9,44,265,\ldots$
+
+  The sum in the formula is the beginning of the series for $e^{-1}$. For $n\ge1$ the error is less than $\frac1{(n+1)!}$, so $D_n$ is the integer closest to $\frac{n!}e$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.count.derangements.proof-by-inclusion-exclusion
+- comb.count.derangements.proof-by-recursion
+requires:
+- atom: comb.count.derangements
+  capability: read
+  reason: Know the formula for these permutations.

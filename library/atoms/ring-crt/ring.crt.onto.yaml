@@ -1,0 +1,26 @@
+id: ring.crt.onto
+kind: statement
+cluster: ring-crt
+status: draft
+title: When every tuple of residues lifts
+gist: Simultaneous reduction is onto exactly when each ideal and the intersection of all the others sum to
+  the ring.
+body: |-
+  Let $I_1,\ldots,I_n$ be two-sided ideals of a ring $R$ with identity, $n\ge1$. Let $\Phi$ be the reduction map of [[ring.crt.family-map]]. For each index $k$ put $J_k=\bigcap_{j\ne k}I_j$, with $J_k=R$ if there is no other index. Then
+  $$\Phi\text{ is onto}\iff I_k+J_k=R\quad\text{for every }k.$$
+  When this holds, choose $e_k\in J_k$ with $1-e_k\in I_k$. For arbitrary representatives $a_i\in R$, the element $\sum_k a_ke_k$ maps to $(a_i+I_i)_i$.
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.family-map
+  capability: read
+  reason: Read simultaneous reduction and its target.
+- atom: ring.split.ideals
+  capability: read
+  reason: Interpret the omitted intersection as the elements common to every other ideal.
+relations:
+- relation: illuminates
+  target: ring.crt.preimage
+  reason: For two ideals the two summands in a splitting of the identity play the roles of the two chosen elements.

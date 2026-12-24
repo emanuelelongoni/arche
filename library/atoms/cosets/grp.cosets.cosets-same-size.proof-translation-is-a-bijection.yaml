@@ -3,11 +3,21 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof that every coset has the size of $H$.**
+  *The idea*
 
-  *Idea.* Multiplying by $g^{-1}$ undoes multiplying by $g$.
+  Let $H$ be a subgroup of a group $G$ and $g\in G$. Multiplying by $g^{-1}$ undoes multiplying by $g$.
 
-  Let $\lambda \colon H \to gH$ be $\lambda(h) = gh$, and $\mu \colon gH \to H$ be $\mu(x) = g^{-1} x$. The map $\mu$ does land in $H$: every $x \in gH$ is $gh$ for some $h \in H$, and $g^{-1}(gh) = h$. For $h \in H$, $\mu(\lambda(h)) = g^{-1} g h = h$; for $x \in gH$, $\lambda(\mu(x)) = g g^{-1} x = x$. So $\lambda$ and $\mu$ are inverse to each other, and $\lambda$ is a bijection. For right cosets use $h \mapsto hg$ and $x \mapsto x g^{-1}$. $\blacksquare$
+  *The argument*
+
+  *Step 1.* $\lambda(h)=gh$ maps $H$ to $gH$ and $\mu(x)=g^{-1}x$ maps $gH$ to $H$. The first holds by the definition of $gH$. The map $\mu$ does land in $H$: every $x \in gH$ is $gh$ for some $h \in H$, and $g^{-1}(gh) = h$.
+
+  *Step 2.* $\mu(\lambda(h))=h$. For $h \in H$, $\mu(\lambda(h)) = g^{-1} g h = h$.
+
+  *Step 3.* $\lambda(\mu(x))=x$. For $x \in gH$, $\lambda(\mu(x)) = g g^{-1} x = x$.
+
+  *Step 4.* $H$ and $gH$ are in bijection. By Steps 2 and 3, $\lambda$ and $\mu$ are inverse to each other, so $\lambda$ is a bijection. Nothing was counted, so $H$ may be infinite.
+
+  *Step 5.* $H$ and $Hg$ are also in bijection. For right cosets use $h \mapsto hg$ and $x \mapsto x g^{-1}$: on $x=hg$ the second returns $h$, and $(xg^{-1})g=x$. $\blacksquare$
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 265
@@ -28,3 +38,51 @@ requires:
 - atom: grp.cosets.coset
   capability: read
   reason: Left and right multiplication have the specified cosets as images.
+title: Translating the subgroup
+gist: Translation and its inverse pair every coset bijectively with the subgroup.
+steps:
+- id: s1
+  output: $\lambda(h)=gh$ maps $H$ to $gH$ and $\mu(x)=g^{-1}x$ maps $gH$ to $H$.
+- id: s2
+  output: $\mu(\lambda(h))=h$.
+  after:
+  - s1
+- id: s3
+  output: $\lambda(\mu(x))=x$.
+  after:
+  - s1
+- id: s4
+  output: $H$ and $gH$ are in bijection.
+  after:
+  - s2
+  - s3
+- id: s5
+  output: $H$ and $Hg$ are also in bijection.
+hypotheses:
+- hypothesis: G is a group (g has an inverse; associativity)
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+- hypothesis: H is a subgroup
+  used_in: []
+  note: Not used. The same proof shows that gS is in bijection with S for every subset S of G.
+- hypothesis: H finite
+  used_in: []
+  note: Needed only to read the bijection as the equation |gH| = |H| between whole numbers.
+techniques:
+- atom: tech.translate-by-an-element
+  citation: Multiplication by the representative sends the subgroup onto its translate.
+  span: whole
+parts:
+- id: idea
+  title: The idea
+  reason: Multiplication by the representative has a natural inverse.
+- id: argument
+  title: The argument
+  reason: Checking the two maps on the indicated sets justifies counting by translation.
+lean:
+  path: lean/Arche/Lessons/Cosets/Cosets.lean
+  declaration: Arche.Lessons.Cosets.BasicCosets.leftCosetFromTranslation
+  scope: The left and right equivalences leftCosetFromTranslation and rightCosetFromTranslation precede cosetSizesByTranslation.

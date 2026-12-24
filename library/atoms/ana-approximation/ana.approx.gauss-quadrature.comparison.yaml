@@ -1,0 +1,21 @@
+id: ana.approx.gauss-quadrature.comparison
+kind: comparison
+cluster: ana-approximation
+status: draft
+title: Division or diagonalisation
+gist: Division proves the formula in a few lines, and the matrix explains it and is used to compute the points.
+body: |-
+  In [[ana.approx.gauss-quadrature.proof-by-division]] the points are chosen such that the quotient does not matter. This is a short argument with polynomials.
+
+  In [[ana.approx.gauss-quadrature.proof-by-eigenvalues]] the points and the weights have a meaning. The measure $w(x)\,dx$ is replaced by a measure on $n$ points, which has the same first $2n$ moments. It is the measure that belongs to a symmetric matrix and a vector. Computers find the points in this way, because eigenvalues of symmetric matrices can be computed more reliably than zeros of polynomials.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+compares:
+- ana.approx.gauss-quadrature.proof-by-division
+- ana.approx.gauss-quadrature.proof-by-eigenvalues
+requires:
+- atom: ana.approx.gauss-quadrature
+  capability: read
+  reason: Know the formula of Gauss.

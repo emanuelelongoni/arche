@@ -1,0 +1,40 @@
+id: x.top.knots.hopf.solution
+kind: solution
+cluster: top-knots
+status: draft
+title: Four states
+gist: The bracket has four states, and it differs from the bracket of two separate circles.
+body: |-
+  *The answer*
+
+  The linking number is $\pm1$, and the bracket is $-A^4-A^{-4}$.
+
+  *The argument*
+
+  *Step 1.* The linking number is $1$ or $-1$, depending on the directions. Between the two crossings both the direction of crossing and the upper strand change, so both crossings have the same sign. So the link is not split.
+
+  *Step 2.* The bracket is $A^2\delta+2+A^{-2}\delta=-A^4-A^{-4}$. Two equal smoothings give two circles, and two different ones give one circle. For the diagram of two separate circles the bracket is $\delta=-A^2-A^{-2}$. The brackets of equivalent diagrams differ only by a factor $\pm A^{3k}$, so the spans $8$ and $4$ would be equal. This shows again that the Hopf link is not equivalent to two separate circles. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.top.knots.hopf
+requires:
+- atom: top.knots.bracket
+  capability: apply
+  reason: Compute with the four states.
+- atom: top.knots.linking
+  capability: apply
+  reason: Compute the linking number.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The linking number is $1$ or $-1$, depending on the directions.
+  title: The linking number
+- id: s2
+  output: The bracket is $A^2\delta+2+A^{-2}\delta=-A^4-A^{-4}$.
+  title: The bracket

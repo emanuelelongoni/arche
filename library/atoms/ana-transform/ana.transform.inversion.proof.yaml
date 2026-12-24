@@ -1,0 +1,48 @@
+id: ana.transform.inversion.proof
+kind: proof
+cluster: ana-transform
+status: draft
+title: Damp the integral with a Gaussian function
+gist: With a damping factor the integral is a mean of the function near the point, and the damping can be removed.
+body: |-
+  *The idea*
+
+  The transform of a wide Gaussian function is a narrow one.
+
+  *The argument*
+
+  *Step 1.* For $\varepsilon>0$ we have $\int\hat f(\xi)e^{2\pi ix\xi}e^{-\pi\varepsilon^2\xi^2}d\xi=\int f(x+\varepsilon y)e^{-\pi y^2}dy$. By [[ana.transform.rules]] the transform of $g(\xi)=e^{2\pi ix\xi}e^{-\pi\varepsilon^2\xi^2}$ is $\hat g(y)=\frac1\varepsilon e^{-\pi(y-x)^2/\varepsilon^2}$. So $\int\hat fg=\int f\hat g$ is the claim, after a substitution.
+
+  *Step 2.* The formula holds. For $\varepsilon\to0$ the left side tends to $\int\hat f(\xi)e^{2\pi ix\xi}d\xi$, because $\hat f$ is integrable. The right side tends to $f(x)\int e^{-\pi y^2}dy=f(x)$, because $f$ is bounded and continuous. Both limits exist by [[ana.measure.dominated]]. The formula says that the second transform of $f$ is $f(-x)$. This gives the last claims. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.transform.inversion
+requires:
+- atom: ana.transform.rules
+  capability: apply
+  reason: Compute the transform of a damped wave.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Remove the damping factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $\varepsilon>0$ we have $\int\hat f(\xi)e^{2\pi ix\xi}e^{-\pi\varepsilon^2\xi^2}d\xi=\int f(x+\varepsilon
+    y)e^{-\pi y^2}dy$.
+  title: The damped integral
+- id: s2
+  output: The formula holds.
+  title: Without damping
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Transform/Inversion.lean
+  declaration: Arche.Lessons.Transform.Inversion.inversion
+  scope: Modulate and scale the self-dual Gaussian, exchange the integrals and substitute before taking both limits
+    by dominated convergence. Reflection gives the fourth power and bijectivity on Schwartz functions.

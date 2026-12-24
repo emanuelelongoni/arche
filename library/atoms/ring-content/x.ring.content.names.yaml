@@ -1,0 +1,36 @@
+id: x.ring.content.names
+kind: problem
+cluster: ring-content
+status: draft
+title: Changing the name of a fraction
+gist: Compare prime expansions obtained from two numerator and denominator pairs.
+body: Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]].
+  Suppose $a/b=c/d\ne0$ with $a,b,c,d\in R$, $b,d\ne0$. Using a common choice of representatives for the primes
+  [[ring.content.criteria]], show that factoring numerator and denominator and subtracting counts gives the
+  same reduced expansion [[ring.content.fraction]] from either name. Include the outside unit for the fixed
+  representatives.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Factor both displayed names in the same domain.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Read the equality of the two quotients.
+- atom: ring.content.criteria
+  capability: read
+  reason: Choose prime representatives in the base.
+- atom: ring.content.fraction
+  capability: read
+  reason: Specify all data of the reduced expansion.
+exercises:
+- atom: ring.content.reduced
+  capability: select
+- atom: ring.forced.arithmetic
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

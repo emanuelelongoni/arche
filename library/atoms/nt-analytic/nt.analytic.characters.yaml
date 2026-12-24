@@ -1,0 +1,25 @@
+id: nt.analytic.characters
+kind: statement
+cluster: nt-analytic
+status: draft
+title: Dirichlet characters and their series
+gist: Characters of the residues give series like the zeta function, and all but one of them have no pole.
+body: |-
+  Let $q\ge1$, and let $\chi:(\mathbb Z/q)^\times\to\mathbb C^\times$ be a homomorphism. Put $\chi(n)=\chi(n+q\mathbb Z)$ for integers $n$ coprime to $q$, and $\chi(n)=0$ for the others. This is called a *Dirichlet character* modulo $q$. If $\chi(n)=1$ for all $n$ coprime to $q$, it is the *principal* one, $\chi_0$. Let $L(s,\chi)=\sum_{n\ge1}\frac{\chi(n)}{n^s}$.
+
+  (a) For $\operatorname{Re}s>1$ the series converges absolutely, and $L(s,\chi)=\prod_p\frac1{1-\chi(p)p^{-s}}\ne0$.
+
+  (b) If $\chi\ne\chi_0$, the series converges for $\operatorname{Re}s>0$, and $L(s,\chi)$ is holomorphic there.
+
+  (c) $L(s,\chi_0)=\zeta(s)\prod_{p\mid q}(1-p^{-s})$. So it is holomorphic for $\operatorname{Re}s>0$ except for a simple pole at $1$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.orthogonality-relations
+  capability: read
+  reason: Know the characters of a finite abelian group.
+- atom: nt.analytic.zeta
+  capability: read
+  reason: Know the product over the primes.

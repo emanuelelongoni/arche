@@ -1,0 +1,29 @@
+id: ring.factors.collect
+kind: statement
+cluster: ring-factors
+status: draft
+title: Uniqueness after collecting associates
+gist: Two irreducible products match up to order and associates exactly when their reduced bases match with
+  equal exponents.
+body: In an integral domain [[ring.forced.domain]], every irreducible factorisation of a nonzero nonunit [[ring.factors.decomposition]]
+  gives a reduced power expression [[ring.factors.base]]. Two lists of factors match after reordering up to
+  associates [[ring.factors.associates]] exactly when their reduced bases have the same size and can be ordered
+  so that paired elements are associates with equal exponents. Thus essential uniqueness of a given factorisation
+  is equivalent to this test against every reduced expression of the same element.
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Require commutative multiplication for collecting classes.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Read essential uniqueness as a comparison with every alternative list.
+- atom: ring.factors.base
+  capability: read
+  reason: Include only classes of positive multiplicity in the size comparison.
+- atom: ring.factors.associates
+  capability: read
+  reason: Match bases by associate class.

@@ -1,0 +1,31 @@
+id: ring.content.fraction-degree
+kind: statement
+cluster: ring-content
+status: draft
+title: Degreewise irreducibility and the fraction field
+gist: A nonconstant polynomial over a unique factorisation domain is degreewise irreducible exactly when it
+  is irreducible over the fraction field.
+body: Let $R$ be a unique factorisation domain [[ring.content.unique]] and $K$ its fraction field [[ring.forced.arithmetic]].
+  Let $f\in R[X]$ be nonconstant. Its image under the coefficient map [[ring.content.maps]] is irreducible
+  [[ring.content.criteria]] in $K[X]$ if and only if $f$ is degreewise irreducible [[ring.content.degreewise]]
+  over $R$.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Enable content shifting for a proposed split.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Compare the original factors with their images in the field.
+- atom: ring.content.maps
+  capability: read
+  reason: Use the polynomial obtained by coefficient inclusion.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret irreducibility over the field.
+- atom: ring.content.degreewise
+  capability: read
+  reason: Test strictly smaller degrees over the base.

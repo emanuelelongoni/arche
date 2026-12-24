@@ -1,0 +1,99 @@
+id: ring.artinian.plan
+kind: explanation
+cluster: artinian-rings
+status: draft
+title: From descending chains to local factors
+gist: The nilpotent radical permits a finite local decomposition of a commutative Artinian ring, which
+  yields unit multipliers for mutual divisors.
+body: |-
+  Why keep powers of maximal ideals rather than only the maximal ideals themselves? In a commutative Artinian ring $R$ with identity [[ring.chains.conditions]], reduction modulo all maximal ideals may still kill a nonzero element. In [[ring.artinian.twelve]], $6$ modulo $12$ maps to $(0,0)$ modulo $2$ and $3$ but to $(2,0)$ modulo $4$ and $3$.
+
+  Start with the partition in [[ring.artinian.partition]]. For $1\ne0$, every element is either $0$, a unit [[ring.local]] or a nonzero zero divisor [[ring.divisors.roman]], with these three cases disjoint. In the zero ring $0=1$ is a unit, so that separation fails. By [[ring.artinian.primes]] an ideal is prime [[ring.spec.prime]] exactly when it is maximal [[ring.maximal.definition]], and there are only finitely many maximal ideals [[ring.artinian.finite]]. By [[ring.artinian.radicals]] their intersection, the Jacobson radical [[ring.jacobson]], equals the nilradical [[ring.nilradical]], the intersection of the prime ideals or equivalently the set of nilpotent elements [[ring.spec.radical]], and is nilpotent [[ring.crt.nilpotent]] by [[ring.artinian.nilpotent]].
+
+  Thus a single power of the intersection vanishes. The reduction in [[ring.artinian.decomposition]] uses that exponent on every maximal ideal, giving local Artinian factors without losing any element. The local argument [[ring.artinian.local-associate]] and the product rule [[ring.artinian.product-associate]] then give [[ring.artinian.associate]], so mutual divisors differ by a unit.
+
+  Another route to the local result uses the Jacobson radical criterion [[ring.jacobson.strong]]. In a commutative local ring with identity the intersection of all maximal ideals is just the unique maximal ideal. By [[ring.local.nonunits]] it contains all nonunits and hence every zero divisor, since a unit cannot annihilate a nonzero element. The criterion gives a unit multiplier whenever all zero divisors lie in that intersection.
+
+  The failure of [[ring.factors.false-unit-multiple]] shows why a hypothesis matters. In the ring of [[ring.factors.false-unit-multiple.witness]], with additive group $\mathbb Z\times\mathbb Z/5$ and multiplication $(m,x)(n,y)=(mn,my+nx)$, the elements $(0,1)$ and $(0,2)$ divide each other by multipliers $(2,0)$ and $(3,0)$, but a unit must have integer coordinate $\pm1$ and neither sign takes $1$ to $2$ modulo $5$.
+
+  A further consequence is that $R$ is Noetherian by [[ring.artinian.noetherian]]. This reverses the direction of chains under control, from descending to ascending, without assuming that $R$ has finitely many elements.
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 15
+  last: 15
+references: []
+requires:
+- atom: ring.artinian.noetherian
+  capability: read
+  reason: See why ascending chains also stabilise in this commutative setting.
+- atom: ring.jacobson.strong
+  capability: apply
+  reason: Deduce the unit multiplier criterion from containment of all zero divisors.
+- atom: ring.artinian.nilpotent
+  capability: read
+  reason: Obtain a single exponent for the whole radical.
+- atom: ring.artinian.radicals
+  capability: read
+  reason: Compare the two intersections under the descending condition.
+- atom: ring.nilradical
+  capability: read
+  reason: Read the intersection over prime ideals.
+- atom: ring.jacobson
+  capability: read
+  reason: Read the intersection over maximal ideals.
+- atom: ring.artinian.finite
+  capability: read
+  reason: Explain why a finite product suffices.
+- atom: ring.artinian.primes
+  capability: read
+  reason: Identify the prime and maximal ideal families.
+- atom: ring.artinian.partition
+  capability: read
+  reason: Separate zero, units and zero divisors in the nonzero case.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Compare the directions of the two chain conditions.
+- atom: ring.local
+  capability: read
+  reason: Distinguish units in the partition.
+- atom: ring.divisors.roman
+  capability: read
+  reason: State the nonzero convention for the partition.
+- atom: ring.spec.prime
+  capability: read
+  reason: Read primality in the equivalence with maximality.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Interpret maximality in the comparison with prime ideals.
+- atom: ring.crt.nilpotent
+  capability: read
+  reason: Explain why one exponent suffices.
+- atom: ring.artinian.decomposition
+  capability: read
+  reason: Follow the passage to quotients by powers.
+- atom: ring.artinian.twelve
+  capability: read
+  reason: See the recovery of twelve residue classes.
+- atom: ring.artinian.local-associate
+  capability: read
+  reason: Locate the local unit argument.
+- atom: ring.artinian.product-associate
+  capability: read
+  reason: Follow the return from the factors.
+- atom: ring.artinian.associate
+  capability: read
+  reason: Identify the global divisibility conclusion.
+- atom: ring.spec.radical
+  capability: read
+  reason: Identify the intersection of primes with the nilpotent elements.
+- atom: ring.local.nonunits
+  capability: apply
+  reason: Locate all zero divisors in the unique maximal ideal for the radical criterion.
+relations:
+- relation: illuminates
+  target: ring.factors.false-unit-multiple.witness
+  reason: The ring of integer and residue pairs exhibits the obstruction.
+- relation: illuminates
+  target: ring.factors.false-unit-multiple
+  reason: Removing all hypotheses on the commutative ring gives this false generalisation.

@@ -1,0 +1,40 @@
+id: top.dynamics.tent.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: The double angle
+gist: The parabola is the formula for the sine of the double angle.
+body: |-
+  *The idea*
+
+  We have $\sin^22\alpha=4\sin^2\alpha\,(1-\sin^2\alpha)$.
+
+  *The argument*
+
+  *Step 1.* We have $h\circ\Lambda=L\circ h$. The function $h$ is continuous and strictly increasing from $0$ to $1$. By the formula for the double angle $L(h(x))=\sin^2\pi x$. For $x\le\frac12$ we have $\Lambda(x)=2x$ and $h(2x)=\sin^2\pi x$. For $x\ge\frac12$ we have $\Lambda(x)=2-2x$ and $h(2-2x)=\sin^2(\pi-\pi x)=\sin^2\pi x$.
+
+  *Step 2.* The number of points is $2^n$. By the first step it is enough to count the points with $\Lambda^n(x)=x$. By induction $\Lambda^n$ maps each interval $\bigl[\frac j{2^n},\frac{j+1}{2^n}\bigr]$ linearly onto $[0,1]$, with the slope $2^n$ or $-2^n$. So there is exactly one fixed point in each of these $2^n$ intervals. A common end of two intervals $\frac j{2^n}$ with $0<j<2^n$ has the image $0$ or $1$, so it is not fixed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.dynamics.tent
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $h\circ\Lambda=L\circ h$.
+  title: The conjugacy
+- id: s2
+  output: The number of points is $2^n$.
+  title: Periodic points
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Dynamics/Tent.lean
+  declaration: Arche.Lessons.Dynamics.Tent.tent
+  scope: The sine-square homeomorphism intertwines the maps by the double-angle identity. The two affine branch
+    formulas yield one root per dyadic cell, with shared endpoints excluded before transferring the count.

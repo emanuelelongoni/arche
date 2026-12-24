@@ -1,0 +1,71 @@
+id: ring.content.prime-constant.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Reduction modulo a constant prime
+gist: Modulo the prime the polynomial quotient is a domain, while in the field the constant has an inverse.
+body: |-
+  *The idea*
+
+  A constant divides a polynomial exactly when it divides every coefficient. Reduction modulo a prime therefore detects divisibility by this constant through a polynomial ring without zero divisors.
+
+  *The argument*
+
+  *Step 1.* The constant prime remains prime in the polynomial ring. Its constant image is nonzero and a nonunit by [[ring.content.units]]. Because $r$ is prime [[ring.content.criteria]], the quotient $R/(r)$ is a domain. Indeed $1$ survives since $r$ is a nonunit, and a zero product means $r\mid ab$, forcing $r\mid a$ or $r\mid b$. Reduce coefficients [[ring.content.maps]]. A polynomial maps to zero precisely when all coefficients are divisible by $r$, equivalently when the polynomial is a multiple of the constant $r$. Since $(R/(r))[X]$ is a domain by [[ring.content.domain]], a product mapping to zero has a factor mapping to zero. This proves primality.
+
+  *Step 2.* This irreducible constant becomes a unit and ceases to be irreducible. The polynomial ring over $R$ is a domain [[ring.content.domain]], so primality implies irreducibility by [[ring.factors.prime-is-irreducible]]. In the fraction field [[ring.forced.arithmetic]], $r$ has inverse $1/r$ since $r\ne0$. The inverse also works for the constant polynomial, and [[ring.content.criteria]] excludes units from irreducibility. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Recognise the prime constant as a polynomial nonunit.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Use the prime product test and exclude units from irreducibility.
+- atom: ring.content.maps
+  capability: apply
+  reason: Reduce products coefficientwise.
+- atom: ring.content.domain
+  capability: apply
+  reason: Exclude zero divisors both over the base and over its residue domain.
+- atom: ring.factors.prime-is-irreducible
+  capability: apply
+  reason: Pass from primality of the constant to its irreducibility.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Invert the nonzero constant after inclusion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Reduce the product
+  output: The constant prime remains prime in the polynomial ring.
+- id: s2
+  title: Change to the field
+  output: This irreducible constant becomes a unit and ceases to be irreducible.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The base ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The constant is a base prime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The extension is the field of fractions.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.primeConstant
+  scope: Mathlib prime_C_iff supplies constant primality, then prime implies irreducible and the embedded constant
+    is a unit. The internal reduction argument of the imported theorem is not replayed separately.
+proves: ring.content.prime-constant

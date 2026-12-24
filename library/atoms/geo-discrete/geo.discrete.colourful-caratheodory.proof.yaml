@@ -1,0 +1,41 @@
+id: geo.discrete.colourful-caratheodory.proof
+kind: proof
+cluster: geo-discrete
+status: draft
+title: The nearest choice
+gist: Among all choices take the one whose hull comes nearest to the origin, and exchange a point that is not needed.
+body: |-
+  *The idea*
+
+  If the hull of a choice misses the origin, one of the chosen points does not matter for the nearest point. This one can be replaced by a better one of the same colour.
+
+  *The argument*
+
+  There are finitely many choices. Take one for which the distance from $0$ to $C=\operatorname{conv}\{x_1,\ldots,x_{d+1}\}$ is as small as possible. Suppose that it is not $0$, and let $z\in C$ be the point nearest to $0$.
+
+  *Step 1.* There is an index $i$ such that $z$ lies in the convex hull of the points $x_j$ with $j\ne i$. For all $x\in C$ we have $\langle x,z\rangle\ge|z|^2$, since otherwise the segment from $z$ to $x$ would contain points nearer to $0$. So in a convex combination that gives $z$ only points $x_j$ with $\langle x_j,z\rangle=|z|^2$ occur. They lie in a hyperplane, a space of dimension $d-1$. By Carathéodory's theorem $d$ of them are enough.
+
+  *Step 2.* The choice was not the best one. As $0\in\operatorname{conv}S_i$, there is $y\in S_i$ with $\langle y,z\rangle\le0$. Replace $x_i$ by $y$. The new hull contains $z$ and $y$, so it contains $z+t(y-z)$ for $0\le t\le1$. The square of its length is $|z|^2+2t(\langle y,z\rangle-|z|^2)+t^2|y-z|^2$. This is less than $|z|^2$ for small $t>0$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.discrete.colourful-caratheodory
+requires:
+- atom: geo.convex.caratheodory
+  capability: apply
+  reason: Leave out one point inside a hyperplane.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an index $i$ such that $z$ lies in the convex hull of the points $x_j$ with $j\ne i$.
+  title: A superfluous point
+- id: s2
+  output: The choice was not the best one.
+  title: An exchange
+  after:
+  - s1

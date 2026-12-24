@@ -1,0 +1,18 @@
+id: comb.tableaux.paths
+kind: statement
+cluster: comb-tableaux
+status: draft
+title: Paths that do not meet
+gist: A determinant counts families of paths without common vertices, because all other families cancel.
+body: |-
+  Let $G$ be a finite directed graph without directed cycles, and let each edge have a weight in a commutative ring. The weight of a path is the product of the weights of its edges. Let $a_1,\ldots,a_k$ and $b_1,\ldots,b_k$ be vertices, and let $m_{ij}$ be the sum of the weights of all paths from $a_i$ to $b_j$. Paths without edges are allowed. Then
+  $$\det(m_{ij})=\sum_{\sigma}\operatorname{sgn}(\sigma)\sum_{(p_1,\ldots,p_k)}w(p_1)\cdots w(p_k),$$
+  where $\sigma$ runs over all permutations and the inner sum over all families of paths $p_i$ from $a_i$ to $b_{\sigma(i)}$ of which no two have a common vertex.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant as a sum over permutations.

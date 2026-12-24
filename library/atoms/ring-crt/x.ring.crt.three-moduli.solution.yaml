@@ -1,0 +1,67 @@
+id: x.ring.crt.three-moduli.solution
+kind: solution
+cluster: ring-crt
+status: draft
+title: Use three Bézout weights
+gist: The simultaneous solutions form the class of $86$ modulo $210$.
+body: |-
+  *The answer*
+
+  All solutions are $x=86+210t$ with $t\in\mathbb Z$. The task is to produce a multiple of each pair of moduli that leaves residue $1$ at the remaining modulus. For the middle position the convenient multiplier is negative.
+
+  *The argument*
+
+  *Step 1.* The weights for $3,5,14$ are $70,-84,15$ respectively. Since $14=2\cdot7$, the three moduli are pairwise coprime. Their product is $210$, and omitting them in turn leaves $70,42,15$. To make the weights required by [[ring.crt.bezout-formula]], use
+  $$70-23\cdot3=1,\qquad (-2)\cdot42+17\cdot5=1,\qquad15-14=1.$$
+  Thus $70$, $(-2)\cdot42$ and $15$ each leave residue $1$ at the chosen modulus. Each is divisible by both other moduli.
+
+  *Step 2.* The required class is $86$ modulo $210$. Weighting the three prescribed values gives
+  $$5\cdot70+1\cdot(-84)+2\cdot15=296=210+86.$$
+  Indeed $86-5=81$, $86-1=85$ and $86-2=84$ are divisible by $3,5,14$ respectively. By uniqueness modulo the product, adding multiples of $210$ gives all and only the solutions. $\blacksquare$
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.bezout-formula
+  capability: apply
+  reason: Build the three weights from the omitted products and use uniqueness modulo 210.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: weights
+  title: Compute the three multipliers
+  output: The weights for $3,5,14$ are $70,-84,15$ respectively.
+- id: sum
+  title: Select the representative
+  output: The required class is $86$ modulo $210$.
+  after:
+  - weights
+hypotheses:
+- hypothesis: The moduli are 3, 5 and 14.
+  used_in:
+  - weights
+  - sum
+- hypothesis: The prescribed residues in order are 5, 1 and 2.
+  used_in:
+  - sum
+lean:
+  path: lean/Arche/Lessons/Rings/SeveralRemainders.lean
+  declaration: Arche.Rings.SeveralRemainders.numerical
+  scope: The Fin 3 instance checks pairwise coprimeness, all three coefficient equations, the weighted sum
+    and reduction by decide. formula identifies all solutions via an equivalence for arbitrary integers.
+solves: x.ring.crt.three-moduli
+techniques:
+- atom: tech.bezout-idempotents
+  span:
+  - weights
+  - sum
+  citation: Multiply the omitted products by 1, −2 and 1 before weighting the three residues.
+relations:
+- relation: illuminates
+  target: grp.products.eg-solve-by-idempotents
+  reason: The Sun Zi calculation uses the same three-position construction with different moduli and target
+    values.

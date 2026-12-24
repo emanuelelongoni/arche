@@ -1,0 +1,18 @@
+id: prob.brownian.quadratic
+kind: statement
+cluster: prob-brownian
+status: draft
+title: The sum of the squares of the steps
+gist: The squares of the increments over finer and finer partitions add up to the elapsed time, without any randomness.
+body: |-
+  Let $t>0$ and $Q_n=\sum_{j=1}^{2^n}\bigl(B_{jt/2^n}-B_{(j-1)t/2^n}\bigr)^2$. Then almost surely $Q_n\to t$.
+
+  So almost surely $\sum_j|B_{jt/2^n}-B_{(j-1)t/2^n}|\to\infty$: the path has infinite length on each interval.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.motion
+  capability: read
+  reason: Know Brownian motion.

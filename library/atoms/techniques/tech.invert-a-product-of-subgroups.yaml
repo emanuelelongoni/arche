@@ -1,0 +1,64 @@
+id: tech.invert-a-product-of-subgroups
+kind: technique
+cluster: techniques
+status: draft
+title: Reversing factors by inversion
+gist: Inverting every element reverses a subgroup product and preserves inclusions between sets.
+requires:
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Subgroups are invariant under inversion.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The order of factors reverses.
+relations:
+- relation: catalogue-instance
+  target: grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors
+  reason: Inversion identifies a subgroup product with its reverse.
+- relation: catalogue-instance
+  target: grp.cosets.factorisation-reverses.proof-invert
+  reason: Inverting the whole group reverses a factorisation.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+grain: move
+details:
+  cue: An equality or inclusion involves $HK$ for $H,K\le G$, but the desired expression involves $KH$.
+  instances:
+  - grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors
+  - grp.cosets.factorisation-reverses.proof-invert
+  near: []
+annotations:
+  source_comparison:
+  - Roman, RG.t5.8, gives the permutability criterion. This move isolates inversion for reuse without assuming
+    closure of the product.
+parts:
+- id: cue
+  title: When to use it
+  reason: The order of the factors suggests an operation reversing products.
+- id: method
+  title: The method
+  reason: The inverse of an individual product determines the operation on sets.
+- id: use
+  title: In use
+  reason: Both applications use a set that is fixed by inversion.
+body: |-
+  *When to use it*
+
+  An equality or inclusion involves $HK$ for $H,K\le G$, but the desired expression involves $KH$.
+
+  *The method*
+
+  Write $S^{-1}=\{s^{-1}:s\in S\}$. This operation preserves inclusion and applying it twice gives back $S$. Since $(hk)^{-1}=k^{-1}h^{-1}$ and each subgroup contains the inverses of all its elements,
+  $$(HK)^{-1}=K^{-1}H^{-1}=KH.$$
+  The order changes inside the product. The direction of a set inclusion stays the same. In a nonabelian group inversion is not a homomorphism.
+
+  *In use*
+
+  In [[grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors]], a subgroup $HK$ equals its inverse, hence equals $KH$. Even $HK\subseteq KH$ suffices for $HK=KH$, since inversion gives $KH\subseteq HK$. In [[grp.cosets.factorisation-reverses.proof-invert]], $HK=G$ gives $KH=G$ because $G^{-1}=G$.
+steps:
+- id: invert
+  output: Inversion replaces $HK$ by $KH$ throughout a set comparison.
+references:
+- grp.cosets.factorisation-reverses.proof-invert
+- grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors

@@ -1,0 +1,20 @@
+id: ring.poly.false-double
+kind: refuted-claim
+cluster: polynomial-rings
+status: draft
+title: A proposed division by twice the variable
+gist: In $(\mathbb Z/4)[X]$ the polynomial $X$ does not admit division by $2X$ with a constant remainder.
+body: |-
+  In the polynomial ring [[ring.poly.degree]] over the residues [[ring.residues.classes]] modulo $4$, it is claimed that some polynomial $q$ and some constant $r$ satisfy
+  $$X=q(X)(2X)+r.$$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Specify equality of formal coefficients.
+- atom: ring.residues.classes
+  capability: read
+  reason: Compute these coefficients modulo four.

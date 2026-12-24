@@ -1,0 +1,64 @@
+id: comb.partitions.gaussian.proof
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Is the first column full?
+gist: A partition in a rectangle either has fewer rows than allowed, or a full first column can be removed.
+body: |-
+  *The idea*
+
+  All four descriptions come from the picture of a diagram in a rectangle with $k$ rows and $n-k$ columns.
+
+  *The argument*
+
+  *Step 1.* For $1\le k\le n-1$ we have $\genfrac[]{0pt}{}nk=\genfrac[]{0pt}{}{n-1}{k-1}+q^k\genfrac[]{0pt}{}{n-1}k$. The partitions with at most $k-1$ parts of size at most $n-k$ give the first term. The others have exactly $k$ parts. Subtract $1$ from each part, which removes $k$ squares. What remains has at most $k$ parts of size at most $n-1-k$.
+
+  *Step 2.* Part (a) holds. For $k=0$ and $k=n$ both sides are $1$. Let $[m]=1+q+\cdots+q^{m-1}$. By the first step and induction
+  $$\genfrac[]{0pt}{}nk=\frac{[n-1]!}{[k]!\,[n-k]!}\bigl([k]+q^k[n-k]\bigr),$$
+  and $[k]+q^k[n-k]=[n]$.
+
+  *Step 3.* Part (b) holds. For each letter $1$ in the word count the letters $0$ after it. Read from left to right, these $k$ numbers do not increase, and they are at most $n-k$. Without the zeros they form a partition of the number of inversions. Every partition in the rectangle arises from exactly one word.
+
+  *Step 4.* Part (c) holds. The number of subspaces is $\prod_{i=0}^{k-1}\frac{q^{n-i}-1}{q^{i+1}-1}$ by [[grp.linear.counting-subspaces]]. This is (a), since $[m]=\frac{q^m-1}{q-1}$.
+
+  *Step 5.* Part (d) holds. The coefficient of $t^k$ in the product is the sum of $q^{i_1+\cdots+i_k}$ over all $0\le i_1<\cdots<i_k\le n-1$. The numbers $i_j-(j-1)$ do not decrease and lie between $0$ and $n-k$. In reversed order and without the zeros they form a partition in the rectangle. Conversely one fills up a partition with zeros to get $k$ numbers. The sum of the $j-1$ is $\frac{k(k-1)}2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.gaussian
+requires:
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: Know the number of subspaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $1\le k\le n-1$ we have $\genfrac[]{0pt}{}nk=\genfrac[]{0pt}{}{n-1}{k-1}+q^k\genfrac[]{0pt}{}{n-1}k$.
+  title: A recursion
+- id: s2
+  output: Part (a) holds.
+  title: The product formula
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Words
+- id: s4
+  output: Part (c) holds.
+  title: Subspaces
+  after:
+  - s2
+- id: s5
+  output: Part (d) holds.
+  title: The product
+lean:
+  path: lean/Arche/Lessons/Partitions/Gaussian.lean
+  declaration: Arche.Lessons.Partitions.Gaussian.gaussian
+  scope: Proves all four descriptions with zero-padded rows in increasing order and words read from the right, clearing
+    factorial denominators. The proof removes full columns, counts inversions, derives the cited subspace formula
+    by counting independent frames, and subtracts the staircase from selected positions.

@@ -1,0 +1,22 @@
+id: x.logic.automata.halves
+kind: problem
+cluster: logic-automata
+status: draft
+title: The first halves of the words
+gist: Take the first half of each word of even length in a regular language and decide whether the result is regular.
+body: Let $L$ be a regular language. Show that the set $H$ of all words $u$ for which there is a word $v$ with $|v|=|u|$
+  and $uv\in L$ is regular.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.closure
+  capability: read
+  reason: Know operations on regular languages.
+exercises:
+- atom: logic.automata.determinise
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

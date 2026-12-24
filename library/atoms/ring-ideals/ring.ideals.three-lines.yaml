@@ -1,0 +1,33 @@
+id: ring.ideals.three-lines
+kind: example
+cluster: ring-ideals
+status: draft
+title: Three ideals in a ring of integer triples
+gist: Two coordinate axes and their diagonal give three ideals whose pairwise intersections are zero.
+body: |-
+  Here are three ideals that intersect pairwise in zero, yet each is contained in the sum of the others.
+
+  Consider the ring of triples $(m,u,v)$ of integers with coordinatewise addition and product
+  $$(m,u,v)(n,s,t)=(mn,ms+nu,mt+nv).$$
+  For instance, $(2,3,4)(0,1,1)=(0,2,2)$. These rules come from ordinary matrix operations on
+  $$\begin{pmatrix}m&u&v\\0&m&0\\0&0&m\end{pmatrix}.$$
+  They preserve this shape under addition, negatives and multiplication and give identity $(1,0,0)$. The product formula is symmetric, so the ring is commutative.
+
+  Write $e=(0,1,0)$ and $f=(0,0,1)$. Consider
+  $$H=\mathbb Z e,\qquad V=\mathbb Z f,\qquad D=\mathbb Z(e+f).$$
+  Each set is an additive subgroup. Since $(m,u,v)(0,s,t)=(0,ms,mt)$, multiplication on either side simply scales its last two coordinates by the same integer. Thus each subgroup is an ideal. A point on both axes has both coordinates zero. On the diagonal, if either coordinate vanishes then both do. Hence each pair of distinct ideals intersects in $\{0\}$.
+
+  Indeed $e+f$ is a sum of the two axis generators. Conversely $e=(e+f)-f$ and $f=(e+f)-e$, so each axis generator belongs to the sum of the other two ideals. The same holds for all their integer multiples.
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check ideal absorption by scaling the two variable coordinates.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.axisClosed
+  scope: For the trivial square-zero extension of the integers by integer pairs, each linear condition a*u=b*v
+    in the zero scalar part defines a two-sided ideal.

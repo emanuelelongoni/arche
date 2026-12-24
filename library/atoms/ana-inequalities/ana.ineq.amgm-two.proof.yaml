@@ -1,0 +1,45 @@
+id: ana.ineq.amgm-two.proof
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: Comparing two squares
+gist: The square of a sum and the square of a difference differ by four products.
+body: |-
+  *The idea*
+
+  The squares of $a+b$ and $a-b$ have the same terms $a^2$ and $b^2$. Only the middle terms differ.
+
+  *The argument*
+
+  *Step 1.* The difference $(a+b)^2-(a-b)^2$ is $4ab$. The first square is $a^2+2ab+b^2$ and the second is $a^2-2ab+b^2$. Dividing by $4$ and rearranging gives the identity.
+
+  *Step 2.* The product is at most the square of the mean, with equality exactly for $a=b$. The right side of the identity is a square of a real number. It is never negative, and it is zero only if $a-b=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.amgm-two
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The difference $(a+b)^2-(a-b)^2$ is $4ab$.
+  title: Expand both squares
+- id: s2
+  output: The product is at most the square of the mean, with equality exactly for $a=b$.
+  title: Read off the inequality
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a$ and $b$ are real numbers.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Inequalities/Means.lean
+  declaration: Arche.Lessons.Inequalities.Means.two
+  scope: Expanding both squares gives the exact difference, the product bound and equality precisely for equal real
+    inputs.

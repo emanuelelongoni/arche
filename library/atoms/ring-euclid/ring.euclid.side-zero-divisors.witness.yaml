@@ -1,0 +1,43 @@
+id: ring.euclid.side-zero-divisors.witness
+kind: witness
+cluster: ring-euclid
+status: draft
+title: The class of two modulo six
+gist: Modulo $6$, the class of $2$ allows remainders $0,1$ but factors as $2\cdot4$.
+body: |-
+  *The example*
+
+  Use $\mathbb Z/6\mathbb Z$. The even classes and their translates by $1$ exhaust the ring, yet multiplication by $2$ loses information.
+
+  *The argument*
+
+  *Step 1.* $2$ is a universal side divisor. It is nonzero and annihilates the nonzero class $3$, so it cannot have an inverse. For $q=0,1,2$ the pairs $2q,2q+1$ cover all classes. The allowed remainders $0,1$ suffice by [[ring.euclid.side]].
+
+  *Step 2.* The factorisation $2=2\cdot4$ violates the claim. The equality holds because $8-2=6$. The class $4$ also annihilates $3$, so neither factor is a unit. $\blacksquare$
+requires:
+- atom: ring.euclid.side
+  capability: apply
+  reason: Recognise the remainder choices for every residue class.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: All six classes
+  output: $2$ is a universal side divisor.
+- id: s2
+  title: Two nonunits
+  output: The factorisation $2=2\cdot4$ violates the claim.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/SideDivisors.lean
+  declaration: Arche.Division.six
+  scope: Exhibit each of the six quotient and remainder pairs and check both nonunits and the failure of irreducibility.
+refutes: ring.euclid.side-zero-divisors

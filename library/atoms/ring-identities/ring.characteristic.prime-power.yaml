@@ -1,0 +1,17 @@
+id: ring.characteristic.prime-power
+kind: statement
+cluster: ring-identities
+status: draft
+title: Additivity at every prime-power exponent in characteristic p
+gist: Repeated application of the pth power map preserves sums in characteristic p.
+body: |-
+  Let $R$ be a commutative ring with identity of prime characteristic $p$. For all $a,b\in R$ and every integer $n\ge0$,
+  $$(a+b)^{p^n}=a^{p^n}+b^{p^n}.$$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: state
+  reason: Interpret the prime p as a count that kills the identity.

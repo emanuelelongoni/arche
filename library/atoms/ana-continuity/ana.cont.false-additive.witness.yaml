@@ -1,0 +1,42 @@
+id: ana.cont.false-additive.witness
+kind: witness
+cluster: ana-continuity
+status: draft
+title: Coordinates over the rational numbers
+gist: Seen as a vector space over the fractions, the line has room for many linear maps.
+body: |-
+  Regard $\mathbb R$ as a vector space over $\mathbb Q$. The numbers $1$ and $\sqrt2$ are independent, because $\sqrt2$ is irrational [[nt.approx.root-two]]. The axiom of choice allows one to extend them to a basis. Let $f:\mathbb R\to\mathbb R$ be the $\mathbb Q$-linear map with $f(1)=1$ that sends all other elements of the basis to $0$. Then $f$ is additive. If $f(x)=cx$, then $c=f(1)=1$, but $f(\sqrt2)=0$.
+
+  *How wild it is*
+
+  The points $(x,f(x))$ are dense in the plane. For rational $r$ and $s$ the point of the graph over $r+s\sqrt2$ is $(r+s\sqrt2,r)$. Given a point $(u,v)$, choose $r$ close to $v$ and then $s$ close to $\frac{u-r}{\sqrt2}$, which is possible by [[ana.line.dense]].
+
+  *What is true*
+
+  An additive function that is continuous at one point, monotone, or bounded above on an interval of positive length has the form $cx$ [[ana.cont.additive]]. The example uses a basis whose existence was derived from the axiom of choice.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.cont.false-additive
+requires:
+- atom: ana.cont.false-additive
+  capability: read
+  reason: Test the claim with the axiom of choice.
+- atom: nt.approx.root-two
+  capability: apply
+  reason: Know two numbers that are independent over $\mathbb Q$.
+- atom: ana.line.dense
+  capability: apply
+  reason: Approximate real numbers by rational ones.
+parts:
+- id: how-wild-it-is
+  title: How wild it is
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/ContinuousFunctions/Additive.lean
+  declaration: Arche.Lessons.ContinuousFunctions.Additive.wild
+  scope: Extending one and the square root of two to a rational basis gives an additive coordinate projection that
+    is not scalar multiplication, with dense graph by two rational approximations. The construction uses choice
+    and makes no claim about its necessity or explicit definability.

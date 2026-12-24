@@ -2,16 +2,25 @@ id: grp.cosets.eg-partition-of-multiplicative-integers
 kind: example
 cluster: cosets
 status: draft
-body: '**Example (a partition whose blocks cannot be multiplied).** The integers under multiplication
-  form a monoid. Split them into three blocks: $B_- = \lbrace z : z \le -2 \rbrace$, $B_0 = \lbrace -1,
-  0, 1 \rbrace$ and $B_+ = \lbrace z : z \ge 2 \rbrace$. Try to multiply the block $B_0$ by the block
-  $B_+$ through representatives. With $0$ and $2$ the product is $0 \in B_0$; with $1$ and $2$ it is $2
-  \in B_+$. So "$B_0$ times $B_+$" has no single value, and the partition is not compatible with multiplication
-  ([[grp.cosets.compatible-partition]]). Splitting a set with an operation into pieces does not by itself
-  give an operation on the pieces.'
+body: 'The integers under multiplication form a monoid. Split them into three blocks: $B_- = \lbrace z
+  : z \le -2 \rbrace$, $B_0 = \lbrace -1, 0, 1 \rbrace$ and $B_+ = \lbrace z : z \ge 2 \rbrace$. Try to
+  multiply the block $B_0$ by the block $B_+$ through representatives. With $0$ and $2$ the product is
+  $0 \in B_0$; with $1$ and $2$ it is $2 \in B_+$. So "$B_0$ times $B_+$" has no single value, and the
+  partition is not compatible with multiplication ([[grp.cosets.compatible-partition]]). Splitting a set
+  with an operation into pieces does not by itself give an operation on the pieces.'
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 442
   last: 444
 references:
 - grp.cosets.compatible-partition
+title: A partition whose blocks cannot be multiplied
+gist: Three blocks of the integers for which the product of two blocks depends on the members chosen.
+requires:
+- atom: grp.cosets.compatible-partition
+  capability: read
+  reason: The example is a partition tested against the condition of compatibility.
+relations:
+- relation: non-example-of
+  target: grp.cosets.compatible-partition
+  reason: The pairs 0, 2 and 1, 2 lie in the same two blocks and their products lie in different blocks.

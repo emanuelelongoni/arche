@@ -2,16 +2,16 @@ id: fld.finite.quoted-power-identity
 cluster: finite-fields
 kind: statement
 status: draft
-body: |-
-  Each element of a finite field of size N satisfies xᴺ = x.
+body: Let $F$ be a finite field as in [[fld.finite.context]] and write $N=q$ for its size. Each element
+  $x$ of $F$ satisfies $x^N=x$.
 source:
   path: library/sources/F.x11.19.json
   part: quoted-power-identity
-references: [arche.finite.directed-union]
+references:
+- arche.finite.directed-union
 requires:
-  - atom: fld.finite.context
-    capability: read
-    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."
-annotations:
-  quoted:
-    - "Assumed at this point. See the pinned Mathlib declaration FiniteField.pow_card."
+- atom: fld.finite.context
+  capability: read
+  reason: Use the fixed base F, its cardinality q and the chosen closure Ω.
+title: Raising to the size of a finite field
+gist: The $N$th power map fixes every element of a field of size $N$.

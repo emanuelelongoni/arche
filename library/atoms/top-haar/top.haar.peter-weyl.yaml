@@ -1,0 +1,25 @@
+id: top.haar.peter-weyl
+kind: statement
+cluster: top-haar
+status: draft
+title: The theorem of Peter and Weyl
+gist: Every continuous function on a compact group can be approximated by matrix entries of irreducible representations.
+body: |-
+  Let $G$ be a compact group.
+
+  (a) The matrix coefficients of the irreducible representations of $G$ span a subspace that is dense in $C(G)$ for the norm $\|\cdot\|$, and so also in $L^2(G)$.
+
+  (b) Choose one unitary representation $\varrho$ from each class of irreducible representations. Then the functions $\sqrt{\dim\varrho}\,\varrho_{ij}$ are an orthonormal basis of $L^2(G)$.
+
+  (c) For each $x\ne1$ in $G$ there is an irreducible representation $\varrho$ with $\varrho(x)\ne1$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.haar.orthogonality
+  capability: read
+  reason: Know the relations between matrix entries.
+- atom: ana.hilbert.spectral
+  capability: read
+  reason: Know the spectral theorem for compact operators.

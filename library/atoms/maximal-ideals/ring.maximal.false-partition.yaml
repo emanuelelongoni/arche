@@ -1,0 +1,19 @@
+id: ring.maximal.false-partition
+kind: refuted-claim
+cluster: maximal-ideals
+status: draft
+title: Dropping commutativity from the unit partition
+gist: In a matrix ring a nonunit can lie outside every maximal two-sided ideal.
+body: |-
+  **False.** In every ring with identity each element is either a unit or a member of some maximal two-sided ideal.
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Use maximality for two-sided ideals.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Allow multiplication in the ring to depend on order.

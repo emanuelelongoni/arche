@@ -1,0 +1,39 @@
+id: ana.semigroups.duhamel.proof
+kind: proof
+cluster: ana-semigroups
+status: draft
+title: Move the solution back in time
+gist: Applying the remaining evolution to a solution gives a function with a known derivative.
+body: |-
+  *The idea*
+
+  For a solution $u$ consider $w(s)=T(t-s)u(s)$ for $0\le s\le t$.
+
+  *The argument*
+
+  *Step 1.* A solution is given by the formula. We have $w'(s)=-T(t-s)Au(s)+T(t-s)u'(s)=T(t-s)f(s)$. Integrate from $0$ to $t$.
+
+  *Step 2.* The formula gives a solution. The part $T(t)x$ is one for $f=0$. Let $v(t)=\int_0^tT(s)f(t-s)\,ds$, which is the other part. It is continuously differentiable with $v'(t)=T(t)f(0)+\int_0^tT(s)f'(t-s)\,ds$. On the other hand for $h>0$
+  $$\frac{T(h)v(t)-v(t)}h=\frac{v(t+h)-v(t)}h-\frac1h\int_t^{t+h}T(t+h-s)f(s)\,ds,$$
+  since $T(h)v(t)=\int_0^tT(t+h-s)f(s)\,ds$. The right side tends to $v'(t)-f(t)$. So $v(t)\in D(A)$ and $Av(t)=v'(t)-f(t)$. Also $v(0)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.semigroups.duhamel
+requires:
+- atom: ana.semigroups.semigroup
+  capability: apply
+  reason: Differentiate orbits, and use that the generator is closed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A solution is given by the formula.
+  title: Uniqueness
+- id: s2
+  output: The formula gives a solution.
+  title: Existence

@@ -1,0 +1,24 @@
+id: lin.positive.stationary.comparison-excursions-and-trees
+kind: comparison
+cluster: prob-chains
+status: draft
+title: Averages, excursions and trees
+gist: An average shows existence, excursions show the meaning, and trees give a formula.
+body: |-
+  The proof by averaging [[lin.positive.stationary.proof-by-averaging]] is the shortest. It uses only that the distributions form a compact convex set, and it extends to many other situations. It gives no formula. The proof by absolute values [[lin.positive.stationary.proof-by-absolute-values]] is similar in this respect.
+
+  The proof by return times [[lin.positive.stationary.proof-by-return-times]] says what the numbers mean: $\pi_y$ is the share of time that the chain spends at $y$. It also works for infinitely many states if the expected return time is finite.
+
+  The proof by trees [[lin.positive.stationary.proof-by-trees]] is pure algebra. It gives $\pi$ as a quotient of polynomials in the entries of the matrix with positive coefficients. For the walk on a graph, trees occur here for the same reason as in the matrix-tree theorem.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- lin.positive.stationary.proof-by-averaging
+- lin.positive.stationary.proof-by-return-times
+- lin.positive.stationary.proof-by-trees
+requires:
+- atom: lin.positive.stationary
+  capability: read
+  reason: Know the theorem on stationary distributions.

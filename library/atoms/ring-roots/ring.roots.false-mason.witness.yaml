@@ -1,0 +1,30 @@
+id: ring.roots.false-mason.witness
+kind: witness
+cluster: ring-roots
+status: draft
+title: The power of a sum
+gist: In characteristic p a sum may be raised to the power p term by term, and this gives a sum with very few roots.
+body: |-
+  Let $K$ have the characteristic $p>0$. Then $X^p+1=(X+1)^p$, because the binomial coefficients $\binom pk$ with $0<k<p$ are divisible by $p$. For $a=X^p$, $b=1$ and $c=(X+1)^p$ no two have a common root. The product $abc$ has the two roots $0$ and $-1$. So $N-1=1$, but the largest degree is $p\ge2$.
+
+  *What is true*
+
+  The proof works in every characteristic as long as $ab'-a'b\ne0$. This is the case if the derivatives of $a$, $b$ and $c$ are not all $0$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: ring.roots.false-mason
+requires:
+- atom: ring.roots.false-mason
+  capability: read
+  reason: Test the claim in positive characteristic.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/PolynomialRoots/MasonStothers.lean
+  declaration: Arche.Lessons.PolynomialRoots.MasonStothers.counter
+  scope: In characteristic p greater than zero the Frobenius identity gives the stated triple with pairwise disjoint
+    roots, exactly two product roots and maximum degree p at least two. The companion theorem corrected proves the
+    nonvanishing Wronskian and bound when the derivatives are not all zero.

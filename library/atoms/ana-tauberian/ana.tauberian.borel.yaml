@@ -1,0 +1,21 @@
+id: ana.tauberian.borel
+kind: statement
+cluster: ana-tauberian
+status: draft
+title: Borel's method
+gist: Dividing the terms by factorials and integrating against an exponential function keeps the sums of convergent
+  series and sums the geometric series in a half-plane.
+body: |-
+  Let $\sum_{n\ge0}a_n$ be a series of complex numbers such that $B(t)=\sum_{n\ge0}a_n\frac{t^n}{n!}$ converges for all $t\ge0$. The series is *Borel summable* to $s$ if $\int_0^Te^{-t}B(t)\,dt\to s$ for $T\to\infty$.
+
+  (a) If $\sum a_n$ converges to $s$, it is Borel summable to $s$.
+
+  (b) The series $\sum_{n\ge0}z^n$ with $z\in\mathbb C$ is Borel summable if and only if $\operatorname{Re}z<1$, and then to $\frac1{1-z}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.tauberian.methods
+  capability: read
+  reason: Compare with other methods of summation.

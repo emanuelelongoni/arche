@@ -1,0 +1,48 @@
+id: ring.fractions.integers.proof
+kind: proof
+cluster: fractions
+status: draft
+title: All rational numbers occur
+gist: The extension of the integer inclusion reaches every rational number because each is a quotient of integers.
+body: |-
+  *The idea*
+
+  The abstract construction allows all integer pairs with nonzero denominator. Ordinary rational numbers already have exactly such names, so the extension has nowhere to miss.
+
+  *The argument*
+
+  *Step 1.* The class map is a field embedding. The ordinary inclusion of $\mathbb Z$ into the field $\mathbb Q$ preserves $1$ and distinguishes integers. Applying [[ring.fractions.smallest]] gives an injective extension with value $a/b$ on the class of $(a,b)$.
+
+  *Step 2.* The embedding is onto, hence an isomorphism. Any rational number $q$ is by definition $a/b$ with $a,b\in\mathbb Z$ and $b\ne0$. The class of this pair maps to $q$. For instance, $-5/7$ is reached by $(-5,7)$ and also by $(10,-14)$. $\blacksquare$
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.fractions.smallest
+  capability: apply
+  reason: Extend the integer inclusion and identify the image by its quotient formula.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: extend
+  title: Read classes as quotients
+  output: The class map is a field embedding.
+- id: onto
+  title: Obtain every rational number
+  output: The embedding is onto, hence an isomorphism.
+  after:
+  - extend
+hypotheses:
+- hypothesis: The given field is the ordinary rational field with its integer inclusion.
+  used_in:
+  - extend
+  - onto
+lean:
+  path: lean/Arche/Lessons/Rings/FractionImages.lean
+  declaration: Arche.Rings.FractionImages.integers
+  scope: full uses smallest and RingEquiv.ofBijective. Rat.num_div_den supplies a name for each rational number.
+proves: ring.fractions.integers

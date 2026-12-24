@@ -1,0 +1,62 @@
+id: nt.squares.pythagorean.proof-factorise-the-even-side
+kind: proof
+cluster: nt-squares
+status: draft
+title: Factorising the square of the even side
+gist: The square of the even side is a product of two numbers without a common factor, so each is a square.
+body: |-
+  *The idea*
+
+  Write the equation as $y^2=z^2-x^2=(z+x)(z-x)$. After a factor $2$ is removed from each, the two factors have nothing in common. Coprime factors of a square are squares.
+
+  *The argument*
+
+  *Step 1.* The numbers $u=\frac{z+x}2$ and $v=\frac{z-x}2$ are positive integers without a common divisor greater than $1$, and $uv=\bigl(\frac y2\bigr)^2$. By [[nt.squares.triples]] $z$ is odd, and $x$ is odd because $y$ is even. So $u$ and $v$ are integers. They are positive, since $z^2=x^2+y^2>x^2$. A prime that divides both divides $u+v=z$ and $u-v=x$, and no prime divides two numbers of a primitive triple. Finally $4uv=z^2-x^2=y^2$.
+
+  *Step 2.* There are integers $m>n\ge1$ with $u=m^2$ and $v=n^2$, and they have all the required properties. The squares exist by [[nt.squares.coprime-factors]]. Then $x=u-v=m^2-n^2$ and $z=u+v=m^2+n^2$. From $\bigl(\frac y2\bigr)^2=m^2n^2$ we get $y=2mn$. Since $x>0$, we have $m>n$. A common divisor of $m$ and $n$ divides $u$ and $v$, so it is $1$. If both were odd, $z$ would be even.
+
+  *Step 3.* The pair $(m,n)$ is the only one. This is part (c) of [[nt.squares.triples]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.pythagorean
+requires:
+- atom: nt.squares.triples
+  capability: apply
+  reason: Use the parities, the missing common factors and the uniqueness of the pair.
+- atom: nt.squares.coprime-factors
+  capability: apply
+  reason: Conclude that two coprime factors of a square are squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $u=\frac{z+x}2$ and $v=\frac{z-x}2$ are positive integers without a common divisor greater
+    than $1$, and $uv=\bigl(\frac y2\bigr)^2$.
+  title: Two coprime factors
+- id: s2
+  output: There are integers $m>n\ge1$ with $u=m^2$ and $v=n^2$, and they have all the required properties.
+  title: Their square roots are the pair
+  after:
+  - s1
+- id: s3
+  output: The pair $(m,n)$ is the only one.
+  title: There is only one pair
+hypotheses:
+- hypothesis: The triple is primitive.
+  used_in:
+  - s1
+- hypothesis: $y$ is even.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/SumsOfSquares/Triples.lean
+  declaration: Arche.Lessons.SumsOfSquares.Triples.factorise
+  scope: For every positive primitive triple with even second leg, the half-sum and half-difference are coprime
+    factors of a square. Their gcd roots give the unique ordered positive coprime pair of opposite parity with all
+    three prescribed coordinates.

@@ -1,0 +1,54 @@
+id: prob.finite.expectation.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Rearranging finite sums
+gist: The expectation is a sum over outcomes, so it is linear, and independence splits a double sum.
+body: |-
+  *The idea*
+
+  Everything is a finite sum. Linearity uses only the first formula for the expectation, the sum over all outcomes.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $\sum_\omega(aX(\omega)+bY(\omega))P(\omega)=a\sum_\omega X(\omega)P(\omega)+b\sum_\omega Y(\omega)P(\omega)$.
+
+  *Step 2.* Part (b) holds. Collect the outcomes by the values of $X$ and $Y$:
+  $$E(XY)=\sum_{x,y}xy\,P(X=x,Y=y)=\sum_xx\,P(X=x)\sum_yy\,P(Y=y).$$
+
+  *Step 3.* Part (c) holds. Let $Z_i=X_i-E(X_i)$, so $E(Z_i)=0$. By (a) the variance of the sum is $E\bigl((\sum Z_i)^2\bigr)=\sum_iE(Z_i^2)+\sum_{i\ne j}E(Z_iZ_j)$. For $i\ne j$ the variables $Z_i$ and $Z_j$ are independent, so $E(Z_iZ_j)=0$ by (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.expectation
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Linearity
+- id: s2
+  output: Part (b) holds.
+  title: Products
+- id: s3
+  output: Part (c) holds.
+  title: Variances
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $X$ and $Y$ are independent.
+  used_in:
+  - s2
+- hypothesis: Any two of the $X_i$ are independent.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Expectation.lean
+  declaration: Arche.Lessons.FiniteChance.Expectation.laws
+  scope: Finite sums give linearity and factoring the joint masses gives the product law. Centering and expanding
+    the square cancels every off-diagonal term under pairwise independence.

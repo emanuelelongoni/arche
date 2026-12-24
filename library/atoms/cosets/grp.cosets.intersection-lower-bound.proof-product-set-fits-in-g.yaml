@@ -3,14 +3,25 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof that large subgroups meet.**
+  *The idea*
 
-  *Idea.* The product set $HK$ is a subset of $G$, and the product formula says how large it is.
+  Let $H,K$ be subgroups of a finite group $G$. The product set $HK$ is a subset of $G$, and the product formula says how large it is: the smaller the intersection, the larger the product. Comparing that size with the room available in $G$ bounds the intersection from below.
 
-  Let $G$ be finite. $HK \subseteq G$, so $|HK| \le |G|$. By the product formula [[grp.cosets.product-formula]], $|H| \cdot |K| / |H \cap K| \le |G|$, that is, $|H \cap K| \ge |H| \cdot |K| / |G|$. If $|H| \cdot |K| > |G|$, the right side is greater than $1$, so $H \cap K$ has more than one element. $\blacksquare$
+  *The argument*
 
+  *Step 1.* $|HK|\le |G|$. Every product $hk$ belongs to $G$, so $HK\subseteq G$.
 
-  No second proof with a different idea is given. The natural alternative, the injection $h(H \cap K) \mapsto hK$ of [[grp.cosets.index-of-intersection]], gives $|H| / |H \cap K| \le |G| / |K|$; that is the argument of Proof B of the product formula, read as an inequality.
+  *Step 2.* $|H|\,|K|/|H\cap K|\le |G|$. By [[grp.cosets.product-formula]] the left side of Step 1 is $|H|\,|K|/|H\cap K|$.
+
+  *Step 3.* $|H\cap K|\ge |H|\,|K|/|G|$. Multiply the inequality of Step 2 by $|H\cap K|$ and divide by $|G|$. Both orders are positive, because $H\cap K$ and $G$ contain $e$, so the inequality is preserved.
+
+  *Step 4.* If $|H|\,|K|>|G|$, then $H\cap K\ne\lbrace e\rbrace$. The right side of Step 3 is then greater than $1$, so $H \cap K$ has more than one element. $\blacksquare$
+
+  *Remarks*
+
+  The same bound can be read from the injection $h(H\cap K)\mapsto hK$ of [[grp.cosets.index-of-intersection]]. For a finite group $G$ it gives $|H|/|H\cap K|\le |G|/|K|$. This is the coset count in [[grp.cosets.product-formula.proof-count-cosets-of-k-in-hk]] read as an inequality.
+
+  The last sentence of the statement can also be seen directly. If $H \cap K = \lbrace e \rbrace$, then $hk = h'k'$ gives $h^{-1} h' = k k'^{-1} \in H \cap K$, so $h = h'$ and $k = k'$: multiplication is an injection from $H \times K$ into $G$, which is impossible when $|H|\,|K| > |G|$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 264
@@ -23,6 +34,7 @@ scope_review: reconciled
 references:
 - grp.cosets.index-of-intersection
 - grp.cosets.product-formula
+- grp.cosets.product-formula.proof-count-cosets-of-k-in-hk
 annotations:
   uses_note:
   - '[[grp.cosets.product-formula]].'
@@ -32,3 +44,54 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: Computes the size of the product set inside the ambient finite group.
+title: Fitting the product inside the group
+gist: The product fits inside the group, giving a lower bound for the intersection order.
+steps:
+- id: s1
+  output: $|HK|\le |G|$.
+- id: s2
+  output: $|H|\,|K|/|H\cap K|\le |G|$.
+  after:
+  - s1
+- id: s3
+  output: $|H\cap K|\ge |H|\,|K|/|G|$.
+  after:
+  - s2
+- id: s4
+  output: If $|H|\,|K|>|G|$, the intersection is nontrivial.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $H,K\subseteq G$.
+  used_in:
+  - s1
+- hypothesis: $H,K$ are subgroups of $G$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $G$ is finite.
+  used_in:
+  - s1
+  - s2
+  - s3
+parts:
+- id: idea
+  title: The idea
+  reason: The product formula trades a smaller overlap for a larger product.
+- id: argument
+  title: The argument
+  reason: The ambient order limits the product before any division is made.
+- id: remarks
+  title: Remarks
+  reason: The injection of cosets gives the same bound without the product formula, and trivial intersection
+    gives the strict case by hand.
+lean:
+  path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
+  declaration: Arche.Lessons.Cosets.SubgroupProducts.intersectionLowerBoundByFitsInGroup
+  scope: Subset bound, product count and strict consequence.
+techniques:
+- atom: tech.product-set-too-big
+  span:
+  - s1
+  - s4
+  citation: The product must fit in the ambient group.

@@ -1,0 +1,20 @@
+id: ana.cont.intermediate
+kind: statement
+cluster: ana-continuity
+status: draft
+title: The intermediate value theorem
+gist: A continuous function cannot jump over a value.
+body: Let $a<b$, let $f:[a,b]\to\mathbb R$ be continuous, and let $c$ be a number between $f(a)$ and $f(b)$. There
+  is $x\in[a,b]$ with $f(x)=c$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.cont.continuous
+  capability: read
+  reason: Know what it means that a function does not jump.
+relations:
+- relation: specialises
+  target: top.loops.interval
+  reason: There connected spaces take the place of an interval.

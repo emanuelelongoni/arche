@@ -3,17 +3,19 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of the formulas: two elements have the same value exactly when they differ by the kernel.**
+  *The idea*
 
-  *Idea.* $f(x) = f(a)$ if and only if $x \in aK$ (part 3 of [[grp.homs.kernel-normal]]). So $x$ has the same value as some element of $X$ exactly when $x$ lies in $aK$ for some $a \in X$.
+  Let $f : G \to H$ be a homomorphism with kernel $K$. Then $f(x) = f(a)$ if and only if $x \in aK$ (part 3 of [[grp.homs.kernel-normal]]). So $x$ has the same value as some element of $X$ exactly when $x$ lies in $aK$ for some $a \in X$.
 
-  *Part 1.* For $x \in G$: $x \in f^{-1}(f(X))$ iff $f(x) = f(a)$ for some $a \in X$ iff $x \in aK$ for some $a \in X$ (part 3 of [[grp.homs.kernel-normal]]) iff $x \in XK$. Since $K$ is normal, $aK = Ka$ for every $a$, and taking the union over $a \in X$ gives $XK = KX$.
+  *The argument*
 
-  *Part 2.* This is part 3 of [[grp.homs.image-preimage-set-rules]], with $f(S) = \operatorname{im} f$.
+  *Step 1.* For every subset $X$ of $G$, $f^{-1}(f(X)) = XK = KX$, which is part 1. For $x \in G$: $x \in f^{-1}(f(X))$ iff $f(x) = f(a)$ for some $a \in X$ iff $x \in aK$ for some $a \in X$ (part 3 of [[grp.homs.kernel-normal]]) iff $x \in XK$. Since $K$ is normal, $aK = Ka$ for every $a$, and taking the union over $a \in X$ gives $XK = KX$.
 
-  *Part 3.* If $A = f^{-1}(Y)$ for some $Y \subseteq H$, then $e \in A$ since $A$ is a subgroup, so $e = f(e) \in Y$, and every $k \in K$ has $f(k) = e \in Y$; so $K \subseteq A$. If $K \subseteq A$ then $AK \subseteq A$, because $A$ is closed under products, and $A = Ae \subseteq AK$; so $A = AK = f^{-1}(f(A))$ by part 1. If $A = f^{-1}(f(A))$ then $A$ is the preimage of the subset $f(A)$, which closes the cycle. The subset $f(A)$ is a subgroup by [[grp.homs.image-of-normal-subgroup]].
+  *Step 2.* For every subset $Y$ of $H$, $f(f^{-1}(Y)) = Y \cap \operatorname{im} f$, which is part 2. This is part 3 of [[grp.homs.image-preimage-set-rules]], with $f(G) = \operatorname{im} f$.
 
-  *Part 4.* By part 1, $AK = f^{-1}(f(A))$; $f(A)$ is a subgroup of $H$ ([[grp.homs.image-of-normal-subgroup]]), so its preimage $AK$ is a subgroup of $G$ ([[grp.homs.preimage-of-subgroup]]). It contains $A = Ae$ and $K = eK$. Any subgroup containing $A$ and $K$ contains every product $ak$, so it contains $AK$. $\blacksquare$
+  *Step 3.* For a subgroup $A$ of $G$, the three conditions of part 3 are equivalent, and then $A$ is the preimage of the subgroup $f(A)$. If $A = f^{-1}(Y)$ for some $Y \subseteq H$, then $e \in A$ since $A$ is a subgroup, so $e = f(e) \in Y$, and every $k \in K$ has $f(k) = e \in Y$; so $K \subseteq A$. If $K \subseteq A$ then $AK \subseteq A$, because $A$ is closed under products, and $A = Ae \subseteq AK$; so $A = AK = f^{-1}(f(A))$ by Step 1. If $A = f^{-1}(f(A))$ then $A$ is the preimage of the subset $f(A)$, which closes the cycle. The subset $f(A)$ is a subgroup by part 1 of [[grp.homs.image-of-normal-subgroup]].
+
+  *Step 4.* For every subgroup $A$ of $G$, the set $AK$ is the preimage of $f(A)$ and is the smallest subgroup containing $A$ and $K$, which is part 4. By Step 1, $AK = f^{-1}(f(A))$; $f(A)$ is a subgroup of $H$ ([[grp.homs.image-of-normal-subgroup]]), so its preimage $AK$ is a subgroup of $G$ ([[grp.homs.preimage-of-subgroup]]). It contains $A = Ae$ and $K = eK$. Any subgroup containing $A$ and $K$ contains every product $ak$, so it contains $AK$. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 286
@@ -55,9 +57,62 @@ requires:
   capability: apply
   reason: Force a subset with subgroup preimage to contain the target identity and hence to have the kernel
     in its preimage.
-- atom: grp.homs.kernel-image-subgroups
+- atom: grp.homs.image-of-normal-subgroup
   capability: apply
-  reason: Know the subgroup image used to express the saturated subgroup and its enlargement by the kernel.
+  reason: Its part 1 makes f(A) a subgroup, in Step 3 for a subgroup containing the kernel and in Step 4 for any subgroup.
 - atom: grp.homs.preimage-of-subgroup
   capability: apply
   reason: Recognise the preimage of that subgroup image as a subgroup when proving minimality.
+title: Same value, same coset of the kernel
+gist: All four formulas are read off from one fact, that two elements have the same value exactly when they lie in one coset of the kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Each step reads the one fact about equal values for a different kind of set.
+steps:
+- id: s1
+  title: Down and back up
+  output: For every subset $X$ of $G$, $f^{-1}(f(X)) = XK = KX$.
+- id: s2
+  title: Up and back down
+  output: For every subset $Y$ of $H$, $f(f^{-1}(Y)) = Y \cap \operatorname{im} f$.
+- id: s3
+  title: The subgroups that are preimages
+  output: A subgroup $A$ is a preimage exactly when $K \subseteq A$, exactly when $A = f^{-1}(f(A))$; then $A$ is the preimage of the subgroup $f(A)$.
+  after:
+  - s1
+- id: s4
+  title: The subgroup $AK$
+  output: For a subgroup $A$, $AK$ is the preimage of $f(A)$ and the smallest subgroup containing $A$ and $K$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: f is a homomorphism
+  used_in:
+  - s1
+  - s3
+  - s4
+  note: s1 through grp.homs.kernel-normal, for the fibres and for aK = Ka; s3 uses f(e) = e and f(k) = e on the kernel; s4 through the two results on images and preimages of subgroups. s2 holds for any map of sets.
+- hypothesis: X is a subset of G and Y a subset of H, with no further condition
+  used_in: []
+  note: s1 and s2 use nothing about X and Y; in particular they need not be subgroups.
+- hypothesis: A is a subgroup of G
+  used_in:
+  - s3
+  - s4
+  note: s3 uses e ∈ A and closure under products; s4 needs f(A) to be a subgroup, and the last sentence concerns subgroups containing A.
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: The fibre through a is the coset aK, which turns "same value as an element of X" into membership in XK.
+  span:
+  - s1
+- atom: tech.chase-one-element
+  citation: Step 1 proves the equality of sets by following one element x through the definitions.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/CorrespondenceRoutes.lean
+  declaration: Arche.Lessons.Homomorphisms.CorrespondenceRoutes.fibers
+  scope: "Both set identities, the three equivalent subgroup conditions and the kernel product as the least subgroup containing both factors."

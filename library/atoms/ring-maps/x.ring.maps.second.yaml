@@ -1,0 +1,30 @@
+id: x.ring.maps.second
+kind: problem
+cluster: ring-maps
+status: draft
+title: A subring and an ideal
+gist: Prove the second isomorphism theorem by comparing the quotients formed from a sum and an intersection.
+body: |-
+  Let $R$ be a ring with identity, $S$ a subring containing $1_R$ and $I$ a two-sided ideal of $R$. Prove that $S+I$ is a subring containing $I$ as an ideal, $S\cap I$ is an ideal of $S$, and
+  $$(S+I)/I\cong S/(S\cap I).$$
+  Specify the isomorphism in either direction.
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.roman
+  capability: read
+  reason: Read the subring condition on S.
+- atom: ring.split.ideals
+  capability: read
+  reason: Use both absorption laws in forming quotient rings.
+exercises:
+- atom: ring.maps.second
+  capability: reconstruct
+- atom: ring.forced.image
+  capability: apply
+cue: named
+difficulty:
+- idea
+- coordination

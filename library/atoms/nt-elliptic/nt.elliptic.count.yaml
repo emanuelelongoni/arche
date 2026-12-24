@@ -1,0 +1,16 @@
+id: nt.elliptic.count
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: Counting points modulo a prime
+gist: For half of all primes the curve y² = x³ − cx has exactly p + 1 points modulo p.
+body: Let $p$ be a prime with $p\equiv3$ modulo $4$, and let $c\in\mathbb F_p^\times$. The elliptic curve $E:y^2=x^3-cx$
+  has exactly $p$ points in $\mathbb F_p^2$, so $|E(\mathbb F_p)|=p+1$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.curve
+  capability: read
+  reason: Know the points over a field.

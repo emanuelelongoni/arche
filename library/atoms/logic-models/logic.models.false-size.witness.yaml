@@ -1,0 +1,33 @@
+id: logic.models.false-size.witness
+kind: witness
+cluster: logic-models
+status: draft
+title: A countable field with the same true sentences
+gist: The field of real numbers has a countable elementary substructure.
+body: |-
+  By [[logic.models.lowenheim-skolem]] with $\kappa=\aleph_0$ there is a countable elementary substructure $N$ of $\mathbb R$. Every sentence that is true in $\mathbb R$ is true in $N$. But $\mathbb R$ is not countable, so $N$ is not isomorphic to $\mathbb R$. An example of such an $N$ is the field of all real numbers that are algebraic over $\mathbb Q$.
+
+  *What is true*
+
+  The real numbers are determined up to isomorphism as an ordered field in which every nonempty bounded *subset* has a least upper bound. This condition speaks about all subsets, and not only about all elements.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: logic.models.false-size
+requires:
+- atom: logic.models.false-size
+  capability: read
+  reason: Test the claim on a countable model.
+- atom: logic.models.lowenheim-skolem
+  capability: apply
+  reason: Find a countable elementary substructure.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/FalseSize.lean
+  declaration: Arche.Lessons.TruthInStructures.FalseSize.countermodel
+  scope: Downward Löwenheim–Skolem gives a countable elementary ordered-ring substructure of the reals satisfying
+    the given theory, and cardinality excludes an isomorphism. The real algebraic example and the characterization
+    by completeness are omitted.

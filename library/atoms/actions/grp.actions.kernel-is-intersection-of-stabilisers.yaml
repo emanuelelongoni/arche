@@ -3,11 +3,17 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Proposition (the kernel is the intersection of the stabilisers).** Let $G$ act on $X$ with kernel $K$, and for $x \in X$ let $G_x = \lbrace g \in G : g \cdot x = x \rbrace$. Then
+  *The intersection*
+
+  Let $G$ act on $X$ with kernel $K$, and for $x \in X$ let $G_x = \lbrace g \in G : g \cdot x = x \rbrace$. Then
 
   $$K = \bigcap_{x \in X} G_x ,$$
 
-  where the intersection over the empty set is read as $G$. The kernel $K$ is a normal subgroup of $G$.
+  where the intersection over the empty set is read as $G$.
+
+  *Normality*
+
+  Let $G$ act on $X$ with kernel $K$. The kernel $K$ is a normal subgroup of $G$.
 source:
   path: lessons/groups/actions/01-actions.md
   first: 145
@@ -16,9 +22,30 @@ references: []
 relations:
 - relation: uses
   target: grp.homs.kernel-normal
-  reason: Proof A gets the normality of the kernel of an action from its being the kernel of the permutation
-    representation.
+  reason: The proof by unwinding the definitions gets the normality of the kernel of an action from its
+    being the kernel of the permutation representation.
 - relation: contrasts-with
   target: grp.actions.stabilisers-conjugate
   reason: A single stabiliser is carried to another by conjugation and need not be normal; the intersection
-    of all of them is carried to itself, and that is why the kernel is normal (Proof B).
+    of all of them is carried to itself, and that is why the kernel is normal, as the proof by direct
+    conjugation shows.
+title: The kernel is the intersection of the stabilisers
+gist: An element moves no point exactly when it lies in every point stabiliser, and the subgroup of such
+  elements is normal.
+parts:
+- id: intersection
+  title: The intersection
+  reason: It computes the kernel from the stabilisers, one point at a time.
+- id: normal
+  title: Normality
+  reason: No single stabiliser need be normal; their intersection always is.
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The kernel of an action is defined there as the set of elements fixing every point.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Each term of the intersection is the stabiliser of one point.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The second conclusion says that the kernel is a normal subgroup.

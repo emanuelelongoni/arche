@@ -1,0 +1,17 @@
+id: lin.positive.neumann
+kind: statement
+cluster: lin-positive
+status: draft
+title: Inverting a matrix near the identity
+gist: The geometric series works for matrices whose norm is less than one.
+body: |-
+  Let $\|\cdot\|$ be a norm on the complex $n$ by $n$ matrices with $\|AB\|\le\|A\|\|B\|$ for all $A,B$. If $\|A\|<1$, then $I-A$ is invertible, the series $I+A+A^2+\cdots$ converges, and
+  $$(I-A)^{-1}=\sum_{k=0}^\infty A^k.$$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Know what an invertible matrix is.

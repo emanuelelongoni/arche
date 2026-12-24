@@ -1,0 +1,57 @@
+id: comb.graphs.girth.proof
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Choose at random and repair
+gist: A random graph with few edges has few short cycles and no large set without edges. Destroy the short cycles.
+body: |-
+  *The idea*
+
+  This proof is due to Erdős. With a suitable number of edges both bad events are unlikely: too many short cycles, and a large set without edges. So some graph avoids both. A few short cycles can be destroyed by removing vertices.
+
+  *The argument*
+
+  Let $V$ have $n$ elements, and let each pair be an edge with probability $p=n^{\theta-1}$, independently, where $\theta=\frac1{2l}$.
+
+  *Step 1.* The probability that there are at least $\frac n2$ cycles of length at most $l$ tends to $0$ for $n\to\infty$. There are at most $n^i$ sequences $v_1,\ldots,v_i$ of different vertices, and each one is a cycle with probability $p^i$. So the expected number of cycles of length at most $l$ is at most $\sum_{i=3}^l(np)^i\le l\,n^{\theta l}=l\sqrt n$. By [[prob.finite.markov-chebyshev]] the probability is at most $\frac{2l}{\sqrt n}$.
+
+  *Step 2.* Let $a$ be the least integer with $a\ge\frac{3\ln n}p$; the probability that there are $a$ vertices without edges between them tends to $0$. There are at most $n^a$ sets of $a$ vertices. For each one the probability is $(1-p)^{a(a-1)/2}\le e^{-pa(a-1)/2}$. So the probability in question is at most $\bigl(n\,e^{-p(a-1)/2}\bigr)^a$. Here $\frac{p(a-1)}2\ge\frac32\ln n-\frac12$, so the number in brackets is at most $\sqrt{\frac en}$.
+
+  *Step 3.* For large $n$ there is a graph as claimed. If both probabilities are less than $\frac12$, there is a graph with fewer than $\frac n2$ short cycles and without $a$ vertices that have no edges between them. Remove one vertex from each short cycle. At least $\frac n2$ vertices remain, and there is no short cycle any more. By [[comb.graphs.colouring]] the chromatic number of the rest is at least $\frac n{2a}$. For large $n$ we have $a\le\frac{4\ln n}p$, so this is at least $\frac{np}{8\ln n}=\frac{n^\theta}{8\ln n}$, which tends to infinity. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.girth
+requires:
+- atom: comb.graphs.colouring
+  capability: apply
+  reason: Bound the chromatic number from below.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Bound the number of short cycles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The probability that there are at least $\frac n2$ cycles of length at most $l$ tends to $0$ for $n\to\infty$.
+  title: Few short cycles
+- id: s2
+  output: Let $a$ be the least integer with $a\ge\frac{3\ln n}p$; the probability that there are $a$ vertices without
+    edges between them tends to $0$.
+  title: No large set without edges
+- id: s3
+  output: For large $n$ there is a graph as claimed.
+  title: Repair the graph
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Graphs/Girth.lean
+  declaration: Arche.Lessons.Graphs.Girth.existence
+  scope: Proves existence by counting injective cyclic sequences and independent subsets in the Bernoulli graph,
+    combining the two first-moment bounds and deleting one vertex per short sequence before counting colour classes.
+    Explicit large orders n = u^(4l) with p = u²/n suffice in place of separate limit statements.

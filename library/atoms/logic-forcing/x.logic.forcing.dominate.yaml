@@ -1,0 +1,23 @@
+id: x.logic.forcing.dominate
+kind: problem
+cluster: logic-forcing
+status: draft
+title: A function that grows faster than many
+gist: Under Martin's axiom find one function that is eventually larger than each of a given set of functions.
+body: Let $\kappa$ be a cardinal number for which $\mathrm{MA}_\kappa$ holds, and let $F$ be a set of at most $\kappa$
+  functions $\mathbb N\to\mathbb N$. Show that there is a function $g:\mathbb N\to\mathbb N$ such that for every
+  $f\in F$ we have $g(n)\ge f(n)$ for all but finitely many $n$. For countable $F$ give a proof without $\mathrm{MA}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.martin
+  capability: read
+  reason: Know what the axiom says about dense sets.
+exercises:
+- atom: logic.forcing.almost-disjoint
+  capability: reconstruct
+cue: unnamed
+difficulty:
+- idea

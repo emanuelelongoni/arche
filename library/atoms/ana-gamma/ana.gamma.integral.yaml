@@ -1,0 +1,22 @@
+id: ana.gamma.integral
+kind: statement
+cluster: ana-gamma
+status: draft
+title: The Gamma function
+gist: An integral extends the factorials to all positive real numbers.
+body: |-
+  For $x>0$ let
+  $$\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\,dt.$$
+  The integral converges, and $\Gamma$ is positive.
+
+  (a) $\Gamma(x+1)=x\Gamma(x)$ and $\Gamma(1)=1$. So $\Gamma(n+1)=n!$ for integers $n\ge0$.
+
+  (b) $\ln\Gamma$ is convex: $\Gamma\bigl((1-\lambda)x+\lambda y\bigr)\le\Gamma(x)^{1-\lambda}\Gamma(y)^\lambda$ for $x,y>0$ and $0\le\lambda\le1$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.parts
+  capability: read
+  reason: Know integration by parts.

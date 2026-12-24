@@ -1,0 +1,53 @@
+id: nt.frobenius.discriminant.proof
+kind: proof
+cluster: nt-frobenius
+status: draft
+title: The trace form modulo p
+gist: The discriminant modulo p belongs to the trace form of a finite ring, which is degenerate exactly if the ring
+  has nilpotent elements.
+body: |-
+  *The idea*
+
+  $d$ is the determinant of the form $(x,y)\mapsto\operatorname{tr}(xy)$ on $\mathcal O$. Reduce it modulo $p$.
+
+  *The argument*
+
+  *Step 1.* The number $d$ modulo $p$ is the determinant of the trace form of the ring $A=\mathcal O/p\mathcal O$ over $\mathbb F_p$. A basis of $\mathcal O$ over $\mathbb Z$ gives a basis of $A$, and the matrix of the multiplication with an element is reduced modulo $p$.
+
+  *Step 2.* If $p\mathcal O$ is divisible by $Q^2$, the form is degenerate. By unique factorisation there is $x\in\mathcal O$ that is contained in all prime ideals above $p$ but not in $p\mathcal O$. A power of $x$ lies in $p\mathcal O$. So the class of $x$ is nilpotent and not $0$. For every $y\in A$ the element $xy$ is nilpotent, so its trace is $0$.
+
+  *Step 3.* If $p\mathcal O$ is a product of different prime ideals, the form is not degenerate. Then $A$ is a product of finite fields, and the form is the sum of the trace forms of these fields. For a finite field $\ell$ with $p^k$ elements $\operatorname{tr}(x)=x+x^p+\cdots+x^{p^{k-1}}$ is a polynomial of a degree less than $p^k$, so it is not $0$ everywhere. If $x\ne0$, then $\operatorname{tr}(xy)\ne0$ for some $y$.
+
+  *Step 4.* Parts (a) and (b) hold. Part (a) is the content of the first three steps. If $K\ne\mathbb Q$, then $|d|>1$ by [[nt.units.minkowski]] (c), so $d$ has a prime divisor. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.frobenius.discriminant
+requires:
+- atom: nt.units.minkowski
+  capability: apply
+  reason: Know that the discriminant is not one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $d$ modulo $p$ is the determinant of the trace form of the ring $A=\mathcal O/p\mathcal O$
+    over $\mathbb F_p$.
+  title: Reduction
+- id: s2
+  output: If $p\mathcal O$ is divisible by $Q^2$, the form is degenerate.
+  title: Nilpotent elements
+- id: s3
+  output: If $p\mathcal O$ is a product of different prime ideals, the form is not degenerate.
+  title: Products of fields
+- id: s4
+  output: Parts (a) and (b) hold.
+  title: The conclusion
+  after:
+  - s1
+  - s2
+  - s3

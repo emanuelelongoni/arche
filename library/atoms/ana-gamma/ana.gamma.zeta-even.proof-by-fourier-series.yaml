@@ -1,0 +1,50 @@
+id: ana.gamma.zeta-even.proof-by-fourier-series
+kind: proof
+cluster: ana-gamma
+status: draft
+title: The Fourier series of a Bernoulli polynomial
+gist: Integration by parts gives the coefficients of a Bernoulli polynomial, and its value at zero is the sum.
+body: |-
+  *The idea*
+
+  Each integration by parts goes from $B_n(x)$ to $B_{n-1}(x)$ and divides by $2\pi im$.
+
+  *The argument*
+
+  *Step 1.* For $n\ge1$ and an integer $m\ne0$ we have $\int_0^1B_n(x)e^{-2\pi imx}dx=-\frac{n!}{(2\pi im)^n}$. For $n=1$ integrate $\bigl(x-\frac12\bigr)e^{-2\pi imx}$ by parts: the boundary term is $-\frac1{2\pi im}$, and the remaining integral is $0$. For $n\ge2$ we have $B_n(1)=B_n(0)$. So there is no boundary term, and the integral is $\frac n{2\pi im}$ times the one for $n-1$.
+
+  *Step 2.* The formula holds. Let $n=2k$. The function with period $1$ that is $B_{2k}(x)$ on $[0,1]$ is continuous. Its coefficient for $m=0$ is $0$, and the sum of the absolute values of the others converges. By [[ana.fourier.smooth]] (a), at $x=0$,
+  $$B_{2k}=-\sum_{m\ne0}\frac{(2k)!}{(2\pi im)^{2k}}=-(-1)^k\frac{2\,(2k)!}{(2\pi)^{2k}}\sum_{m\ge1}\frac1{m^{2k}}.$$
+  Solve for the sum. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.zeta-even
+requires:
+- atom: ana.gamma.bernoulli
+  capability: apply
+  reason: Integrate a Bernoulli polynomial by parts.
+- atom: ana.fourier.smooth
+  capability: apply
+  reason: Know that the series converges to the function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge1$ and an integer $m\ne0$ we have $\int_0^1B_n(x)e^{-2\pi imx}dx=-\frac{n!}{(2\pi im)^n}$.
+  title: The coefficients
+- id: s2
+  output: The formula holds.
+  title: The value at zero
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/GammaFunction/ZetaEven.lean
+  declaration: Arche.Lessons.GammaFunction.ZetaEven.byFourier
+  scope: Integration by parts gives the Fourier coefficients, then absolute convergence, inversion and pairing opposite
+    frequencies give the sum at zero for every positive even exponent. The zero index contributes zero by Lean division,
+    and squareSum, fourthSum and sixthSum evaluate the three examples.

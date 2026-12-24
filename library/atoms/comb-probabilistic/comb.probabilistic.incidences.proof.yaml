@@ -1,0 +1,43 @@
+id: comb.probabilistic.incidences.proof
+kind: proof
+cluster: comb-probabilistic
+status: draft
+title: Draw the lines as a graph
+gist: Neighbouring points on a line are joined, and two lines cross at most once.
+body: |-
+  *The idea*
+
+  (Székely) The points are the vertices, and the pieces of the lines between neighbouring points are the edges.
+
+  *The argument*
+
+  *Step 1.* The bound holds. Omit the lines without points; this does not change $I$ and only makes the bound stronger. Join two points by an edge if they are neighbours on a line of $L$. A line with $k\ge1$ points gives $k-1$ edges, so $e=I-m$. Two edges can cross only if they lie on different lines, and two lines have at most one common point. So $\operatorname{cr}\le\binom m2\le\frac{m^2}2$. Edges with a common end do not cross. If $e<4n$, then $I<m+4n$. Otherwise $\frac{e^3}{64n^2}\le\frac{m^2}2$ by [[comb.probabilistic.crossing]], so $e\le(32m^2n^2)^{1/3}\le4(mn)^{2/3}$.
+
+  *Step 2.* The example has the stated numbers. For each of the $k^3$ lines and each $x$ from $1$ to $k$ the number $y=sx+t$ is between $1$ and $2k^2$. So each line contains exactly $k$ of the points. $\blacksquare$
+
+  *Remarks*
+
+  The straight lines of the real plane matter. In the plane over a field with $q$ elements there are $q^2$ points and $q^2+q$ lines with $q^3+q^2$ incidences, which is far more.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.probabilistic.incidences
+requires:
+- atom: comb.probabilistic.crossing
+  capability: apply
+  reason: Bound the number of edges by the number of crossings.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The bound holds.
+  title: The graph
+- id: s2
+  output: The example has the stated numbers.
+  title: The example

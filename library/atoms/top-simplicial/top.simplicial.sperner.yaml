@@ -1,0 +1,22 @@
+id: top.simplicial.sperner
+kind: statement
+cluster: top-simplicial
+status: draft
+title: Sperner's lemma
+gist: If the corners of all small simplices are labelled in a certain way, some small simplex has all labels.
+body: |-
+  Let $\Delta$ be a simplex with the vertices $0,1,\ldots,n$. The *barycentric subdivision* of a complex divides each simplex: the new vertices are the centres $b_\sigma$ of the old simplices $\sigma$, and $b_{\sigma_0},\ldots,b_{\sigma_k}$ form a simplex if $\sigma_0\subset\cdots\subset\sigma_k$ after a change of the order. Let $K$ be obtained from $\Delta$ by $r\ge0$ barycentric subdivisions.
+
+  Let each vertex $x$ of $K$ have a label $\lambda(x)\in\{0,\ldots,n\}$ that is a vertex of the smallest face of $\Delta$ containing $x$. Then the number of simplices of dimension $n$ in $K$ that have all $n+1$ labels is odd. In particular there is one.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: Know simplices and their faces.
+relations:
+- relation: generalises
+  target: top.loops.three-colours
+  reason: There the simplex is a triangle.

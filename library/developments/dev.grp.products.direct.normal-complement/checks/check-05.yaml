@@ -1,0 +1,29 @@
+id: dev.grp.products.direct.normal-complement.check-05
+development: dev.grp.products.direct.normal-complement
+about:
+  atom: grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-complement
+  step: s1
+capability: apply
+form: table
+question: |-
+  Let $N = \mathbb{Z}/3$ and $H = \mathbb{Z}/2$, written additively, and let the generator of $H$ act on $N$ by $x \mapsto -x$. In $N \rtimes_\varphi H$ the product is $(x, j)(y, k) = (x + (-1)^j y,\ j + k)$, and the identity is $(0, 0)$. For each $n \in N$, conjugate $(0, 1)$ by $(n, 0)$ and give the first coordinate of the result as $0$, $1$ or $2$.
+table:
+  columns: ['First coordinate of $(n, 0)(0, 1)(n, 0)^{-1}$']
+  rows:
+  - label: '$n = 0$'
+    answers: [0]
+  - label: '$n = 1$'
+    answers: [2]
+  - label: '$n = 2$'
+    answers: [1]
+explanation: |-
+  Step 1 of the proof gives the conjugate as $\bigl(n\,\varphi_h(n)^{-1}, h\bigr)$. In additive notation, with $h = 1$ and $\varphi_1(n) = -n$, the first coordinate is $n - (-n) = 2n$ modulo $3$: that is $0$, $2$, $1$ for $n = 0, 1, 2$. Directly for $n = 1$: $(1, 0)(0, 1) = (1, 1)$, the inverse of $(1, 0)$ is $(2, 0)$, and $(1, 1)(2, 0) = (1 - 2, 1) = (2, 1)$.
+
+  The copy of $H$ is $\widehat{H} = \lbrace (0, 0), (0, 1) \rbrace$. The conjugates $(2, 1)$ and $(1, 1)$ are not in it, so $\widehat{H}$ is not normal. By Step 2 the conjugate stays in $\widehat{H}$ exactly for the $n$ with $\varphi_1(n) = n$, and here that is $n = 0$ only.
+lean:
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check05.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check05.certificate
+  scope: "With the stated additive multiplication checks both inverse identities, the full conjugate, when its first coordinate vanishes and all three entries. Does not reprove group axioms."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

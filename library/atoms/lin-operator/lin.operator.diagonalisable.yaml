@@ -1,0 +1,18 @@
+id: lin.operator.diagonalisable
+kind: statement
+cluster: lin-operator
+status: draft
+title: When an operator is diagonalisable
+gist: An operator has a basis of eigenvectors exactly when its minimal polynomial splits without repeated factors.
+body: |-
+  Let $T$ be an operator on a vector space $V$ of finite dimension over a field $K$. $T$ is called *diagonalisable* if $V$ has a basis of eigenvectors of $T$. This holds if and only if the minimal polynomial of $T$ is a product $(t-\lambda_1)\cdots(t-\lambda_k)$ with different $\lambda_1,\ldots,\lambda_k\in K$.
+
+  So $T$ is diagonalisable as soon as some product of different linear factors vanishes at $T$. In that case the restriction of $T$ to an invariant subspace is diagonalisable as well.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Name the minimal polynomial.

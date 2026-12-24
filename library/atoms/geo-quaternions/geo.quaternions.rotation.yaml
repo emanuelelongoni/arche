@@ -1,0 +1,22 @@
+id: geo.quaternions.rotation
+kind: statement
+cluster: geo-quaternions
+status: draft
+title: Quaternions turn space
+gist: Conjugation with a quaternion of length one is a rotation by twice its angle.
+body: |-
+  For a quaternion $q$ with $|q|=1$ and a pure $v$ let $\rho_q(v)=qvq^{-1}$.
+
+  (a) $\rho_q$ is a rotation of the space $\mathbb R^3$ of the pure quaternions. If $q=\cos\frac\theta2+\sin\frac\theta2\,n$ with a pure $n$ of length $1$, it is the rotation about the axis $n$ by the angle $\theta$, in the positive sense if one looks against the direction of $n$.
+
+  (b) Every rotation of $\mathbb R^3$ around an axis through $0$ is of this form. We have $\rho_{pq}=\rho_p\rho_q$, and $\rho_p=\rho_q$ exactly for $p=\pm q$.
+
+  So the rotations form the group of the quaternions of length $1$ modulo $\{1,-1\}$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.quaternions.algebra
+  capability: read
+  reason: Know the multiplication of quaternions.

@@ -1,0 +1,51 @@
+id: ana.line.monotone.proof
+kind: proof
+cluster: ana-line
+status: draft
+title: The ceiling is the limit
+gist: Some term is close to the least upper bound, and all later terms are at least as close.
+body: |-
+  *The idea*
+
+  Below the least upper bound there is no other bound, so the sequence comes as close as one likes. It cannot go away again, since it does not decrease.
+
+  *The argument*
+
+  *Step 1.* An increasing bounded sequence converges to $s=\sup\{x_n\}$. Let $\varepsilon>0$. Since $s-\varepsilon$ is not an upper bound, there is $N$ with $x_N>s-\varepsilon$. For $n\ge N$ we have $s-\varepsilon<x_N\le x_n\le s$.
+
+  *Step 2.* A decreasing sequence with a lower bound converges to $\inf\{x_n\}$. Apply the first step to $-x_1,-x_2,\ldots$ $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.monotone
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: Find a term close to the least upper bound.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An increasing bounded sequence converges to $s=\sup\{x_n\}$.
+  title: Increasing sequences
+- id: s2
+  output: A decreasing sequence with a lower bound converges to $\inf\{x_n\}$.
+  title: Decreasing sequences
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sequence is increasing.
+  used_in:
+  - s1
+- hypothesis: The sequence is bounded above.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/RealLine/Sequences.lean
+  declaration: Arche.Lessons.RealLine.Sequences.monotoneLimits
+  scope: An epsilon argument at the supremum proves increasing convergence, then negation gives decreasing convergence
+    to the infimum.

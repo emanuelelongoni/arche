@@ -1,0 +1,62 @@
+id: lin.forms.finite-classification.proof
+kind: proof
+cluster: lin-forms
+status: draft
+title: Splitting off the value one
+gist: As long as two variables are left, the form takes the value one and a square can be split off.
+body: |-
+  *The idea*
+
+  A vector $e$ with $q(e)=1$ splits off the form $x^2$. This can be repeated until one variable is left. What remains is a number, and it matters only up to squares.
+
+  *The argument*
+
+  *Step 1.* The form $q$ is isometric to $x_1^2+\cdots+x_{n-1}^2+dx_n^2$ for some $d\ne0$. Use induction on $n$. For $n=1$ the form is $dx^2$, and $d\ne0$. For $n\ge2$ there is $e$ with $q(e)=1$ by [[lin.forms.finite-values]]. By [[lin.forms.orthogonal-split]] $V=Ke\oplus e^\perp$, and $q$ is nondegenerate on $e^\perp$, which has dimension $n-1$. Apply the induction hypothesis to it.
+
+  *Step 2.* If the forms for $d$ and $d'$ are isometric, then $d'/d$ is a square. Their matrices $A$ and $A'$ satisfy $A'=P^{\mathsf T}AP$ with $P$ invertible, so $d'=(\det P)^2d$.
+
+  *Step 3.* If $d'/d$ is a square, the forms are isometric, and there are exactly two classes. If $d'=dt^2$, replace $x_n$ by $tx_n$. The nonzero squares are half of the nonzero elements of $K$. So $d$ falls into one of two classes. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.forms.finite-classification
+requires:
+- atom: lin.forms.finite-values
+  capability: apply
+  reason: Find a vector with the value one.
+- atom: lin.forms.orthogonal-split
+  capability: apply
+  reason: Split off its line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The form $q$ is isometric to $x_1^2+\cdots+x_{n-1}^2+dx_n^2$ for some $d\ne0$.
+  title: Reach the normal form
+- id: s2
+  output: If the forms for $d$ and $d'$ are isometric, then $d'/d$ is a square.
+  title: The determinant modulo squares
+- id: s3
+  output: If $d'/d$ is a square, the forms are isometric, and there are exactly two classes.
+  title: Two classes
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ is finite of odd order.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $q$ is nondegenerate.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Forms/FiniteFields.lean
+  declaration: Arche.Lessons.Forms.FiniteFields.classification
+  scope: Splits off vectors of value one inductively in dimension n + 1 and compares diagonal models by the determinant
+    of the congruence and last-coordinate scaling. Counting squares and using quadraticChar gives two nondegenerate,
+    inequivalent representatives covering all normal forms.

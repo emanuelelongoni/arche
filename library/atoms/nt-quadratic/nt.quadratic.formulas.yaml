@@ -1,0 +1,25 @@
+id: nt.quadratic.formulas
+kind: statement
+cluster: nt-quadratic
+status: draft
+title: Formulas for the Hilbert symbol
+gist: The symbol is computed from remainders, and it is multiplicative in each argument.
+body: |-
+  Let $a=p^\alpha u$ and $b=p^\beta w$ with units $u,w$ of $\mathbb Z_p$.
+
+  (a) For odd $p$ we have $(a,b)_p=(-1)^{\alpha\beta\frac{p-1}2}\Bigl(\dfrac up\Bigr)^\beta\Bigl(\dfrac wp\Bigr)^\alpha$, where $\bigl(\frac up\bigr)=1$ if $u$ is a square modulo $p$, and $-1$ otherwise.
+
+  (b) For $p=2$ let $\varepsilon(u)=0$ for $u\equiv1\pmod4$ and $1$ otherwise, and $\omega(u)=0$ for $u\equiv\pm1\pmod8$ and $1$ otherwise. Then $(a,b)_2=(-1)^{\varepsilon(u)\varepsilon(w)+\alpha\omega(w)+\beta\omega(u)}$.
+
+  (c) For every place $v$ we have $(aa',b)_v=(a,b)_v(a',b)_v$. If $a$ is not a square in $\mathbb Q_v$, there is $b$ with $(a,b)_v=-1$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.quadratic.symbol
+  capability: read
+  reason: Know the definition of the symbol.
+- atom: nt.padic.squares
+  capability: read
+  reason: Know the squares among the p-adic numbers.

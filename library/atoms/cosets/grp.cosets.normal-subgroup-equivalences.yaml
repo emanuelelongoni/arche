@@ -2,36 +2,33 @@ id: grp.cosets.normal-subgroup-equivalences
 kind: statement
 cluster: cosets
 status: draft
-body: 'For a subgroup H of G, the following seven conditions are equivalent.
+body: |-
+  Let $H$ be a subgroup of a group $G$. The seven conditions on $H$ that are listed, and numbered 1 to 7, in [[grp.cosets.normal-subgroup]] are equivalent: if $H$ satisfies one of them, it satisfies all seven. No finiteness is assumed.
 
+  In brief, and with the same numbers, the conditions are:
 
-  1. $g H g^{-1} = H$ for every $g \in G$.
+  1. every conjugate $g H g^{-1}$ equals $H$;
+  2. every conjugate $g H g^{-1}$ lies in $H$;
+  3. $gH = Hg$ for every $g \in G$;
+  4. every left coset of $H$ is a right coset of $H$ (and, equivalently, every right coset is a left coset);
+  5. $H$ is a union of conjugacy classes of $G$;
+  6. $ab \in H$ if and only if $ba \in H$, for all $a, b \in G$;
+  7. the set product of any two left cosets of $H$ is a left coset of $H$.
 
-  2. $g H g^{-1} \subseteq H$ for every $g \in G$; that is, $g h g^{-1} \in H$ for all $g \in G$ and $h
-  \in H$.
-
-  3. $gH = Hg$ for every $g \in G$.
-
-  4. Every left coset of $H$ is a right coset of $H$; and, equivalently, every right coset of $H$ is a
-  left coset of $H$.
-
-  5. $H$ is a union of conjugacy classes of $G$: with each of its elements it contains the whole class
-  of that element.
-
-  6. For all $a, b \in G$: $ab \in H$ if and only if $ba \in H$.
-
-  7. The set product of any two left cosets of $H$ is a left coset of $H$. (When this holds, $(aH)(bH)
-  = abH$ for all $a, b \in G$.)'
+  This atom is the statement that the seven are equivalent, and it is what the cycle of implications proves. The definition is where the conditions are set out in full and where another atom cites one of them by its number.
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 151
   last: 165
-references: []
+references:
+- grp.cosets.normal-subgroup
 requires:
 - atom: grp.cosets.normal-subgroup
   capability: read
-  reason: Provides the terminology used in the assertion.
+  reason: The seven conditions are set out in full there, with the numbers used here.
 relations:
 - relation: illuminates
   target: grp.cosets.normal-subgroup
   reason: Isolates the mathematical assertion accompanying the definition.
+title: The seven forms of normality are equivalent
+gist: The statement that the conditions listed in the definition of a normal subgroup stand or fall together.

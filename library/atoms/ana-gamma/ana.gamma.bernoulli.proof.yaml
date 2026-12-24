@@ -1,0 +1,57 @@
+id: ana.gamma.bernoulli.proof
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Derivatives and one value
+gist: Each formula holds for one index because its derivative is the formula for the index before.
+body: |-
+  *The idea*
+
+  A polynomial is determined by its derivative and one value, or by its derivative and its integral.
+
+  *The argument*
+
+  *Step 1.* We have $B_n'=nB_{n-1}$, because $\binom nk(n-k)=n\binom{n-1}k$.
+
+  *Step 2.* Part (b) holds. Let $D_n(x)=B_n(x+1)-B_n(x)-nx^{n-1}$. For $n=1$ we have $B_1(x)=x-\frac12$ and $D_1=0$. For $n\ge2$ we have $D_n'=nD_{n-1}$, so $D_n$ is constant by induction. Its value at $0$ is $B_n(1)-B_n(0)=\sum_{k<n}\binom nkB_k=0$. For the sum of powers add the equations for $n=k+1$ and $x=0,1,\ldots,N-1$.
+
+  *Step 3.* For $n\ge1$ we have $\int_0^1B_n=\frac{B_{n+1}(1)-B_{n+1}(0)}{n+1}=0$, by the two steps before.
+
+  *Step 4.* Part (c) holds. Let $E_n(x)=B_n(1-x)-(-1)^nB_n(x)$. Then $E_0=0$ and $E_n'=-nE_{n-1}$. So by induction $E_n$ is constant. Its integral over $[0,1]$ is $0$ for $n\ge1$. So $E_n=0$. For odd $n\ge3$ this gives $B_n(1)=-B_n(0)$, and by (b) $B_n(1)=B_n(0)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.bernoulli
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $B_n'=nB_{n-1}$, because $\binom nk(n-k)=n\binom{n-1}k$.
+  title: The derivative
+- id: s2
+  output: Part (b) holds.
+  title: Differences
+  after:
+  - s1
+- id: s3
+  output: For $n\ge1$ we have $\int_0^1B_n=\frac{B_{n+1}(1)-B_{n+1}(0)}{n+1}=0$, by the two steps before.
+  title: Integrals
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Symmetry
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/GammaFunction/Bernoulli.lean
+  declaration: Arche.Lessons.GammaFunction.Bernoulli.identities
+  scope: The coefficient identity gives differentiation, and the difference and reflection polynomials are constant
+    by induction, with constants fixed by an endpoint and the mean respectively. This includes the telescoping power
+    sum, zero mean and odd vanishing.

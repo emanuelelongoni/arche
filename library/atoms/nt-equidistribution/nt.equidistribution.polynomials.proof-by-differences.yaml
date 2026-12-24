@@ -1,0 +1,43 @@
+id: nt.equidistribution.polynomials.proof-by-differences
+kind: proof
+cluster: nt-equidistribution
+status: draft
+title: Differences lower the degree
+gist: The difference of a polynomial and its translate has a smaller degree, so induction works, after rational
+  leading coefficients are removed by residue classes.
+body: |-
+  *The idea*
+
+  Van der Corput's theorem allows us to replace $p(n)$ by $p(n+h)-p(n)$.
+
+  *The argument*
+
+  *Step 1.* The theorem holds if the leading coefficient $c_k$ is irrational. Use induction on $k$. For $k=1$ this is [[nt.approx.equidistribution]], and a constant does not matter by Weyl's criterion. Let $k>1$ and $h\ge1$. Then $p(n+h)-p(n)$ is a polynomial in $n$ of degree $k-1$ with the leading coefficient $khc_k$, which is irrational. So it is equidistributed. By [[ana.fourier.differences]] (b) $p(n)$ is.
+
+  *Step 2.* The theorem holds in general. Let $j\ge1$ be the largest index for which $c_j$ is irrational, and let $q\ge1$ be an integer for which all $qc_i$ with $i>j$ are integers. Fix $r\in\{1,\ldots,q\}$. For $i>j$ we have $c_i(qm+r)^i-c_ir^i\in\mathbb Z$, since $(qm+r)^i-r^i$ is divisible by $q$. So modulo $1$ the number $p(qm+r)$ is the value at $m$ of a polynomial of degree $j$ with the leading coefficient $c_jq^j$, which is irrational. By the first step the sequence $p(qm+r)$ for $m=1,2,\ldots$ is equidistributed. This holds for each of the $q$ classes, and each contains the same share of all integers. So the whole sequence is equidistributed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.equidistribution.polynomials
+requires:
+- atom: ana.fourier.differences
+  capability: apply
+  reason: Pass from a sequence to its differences.
+- atom: nt.approx.equidistribution
+  capability: apply
+  reason: Begin with degree one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The theorem holds if the leading coefficient $c_k$ is irrational.
+  title: Irrational leading coefficient
+- id: s2
+  output: The theorem holds in general.
+  title: The general case
+  after:
+  - s1

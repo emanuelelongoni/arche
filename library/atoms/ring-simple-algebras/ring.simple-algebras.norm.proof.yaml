@@ -1,0 +1,52 @@
+id: ring.simple-algebras.norm.proof
+kind: proof
+cluster: ring-simple-algebras
+status: draft
+title: Two isomorphisms differ by a conjugation
+gist: Applying a symmetry of the field to the matrices gives another isomorphism, and conjugate matrices have the
+  same characteristic polynomial.
+body: |-
+  *The idea*
+
+  All isomorphisms to $M_n(L)$ are conjugate.
+
+  *The argument*
+
+  *Step 1.* $\chi_a$ does not depend on $\varphi$ and $L$. For two isomorphisms $\varphi$ and $\psi$ the map $\psi\varphi^{-1}$ is an automorphism of $M_n(L)$ over $L$. By [[ring.noncomm.skolem-noether]] it is a conjugation. If $L'\supseteq L$, one can extend $\varphi$ to $L'$ without changing the matrices of elements $a\otimes1$. Two fields $L_1$ and $L_2$ are contained in a common Galois extension.
+
+  *Step 2.* The coefficients lie in $K$. Let $\sigma$ be an automorphism of $L$ over $K$. Let $\psi(x)=\sigma\bigl(\varphi((1\otimes\sigma^{-1})(x))\bigr)$, where $\sigma$ acts on the entries of matrices. This is again an isomorphism of $L$-algebras, and $\psi(a\otimes1)=\sigma(\varphi(a\otimes1))$. By the first step $\sigma(\chi_a)=\chi_a$ for all $\sigma$.
+
+  *Step 3.* Part (b) holds. The first two claims hold for matrices. If $ab=1$, then $\operatorname{Nrd}(a)\operatorname{Nrd}(b)=1$. Let $c_0=\pm\operatorname{Nrd}(a)$ be the constant term of $\chi_a$. By the theorem of Cayley and Hamilton $\chi_a(a)=0$, so $a\,h(a)=-c_0$ for a polynomial $h$. If $c_0\ne0$, $a$ is a unit.
+
+  *Step 4.* Part (c) holds. The characteristic polynomial does not change by an extension of the field. So one may take $A=M_n(L)$. As a module over itself this is the direct sum of the $n$ columns, and on each of them $a$ acts by its matrix. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.simple-algebras.norm
+requires:
+- atom: ring.noncomm.skolem-noether
+  capability: apply
+  reason: Compare two isomorphisms to a matrix algebra.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\chi_a$ does not depend on $\varphi$ and $L$.
+  title: Independence
+- id: s2
+  output: The coefficients lie in $K$.
+  title: Coefficients in the ground field
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The properties
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Multiplication as a linear map

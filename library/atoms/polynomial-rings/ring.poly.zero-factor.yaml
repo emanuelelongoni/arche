@@ -1,0 +1,16 @@
+id: ring.poly.zero-factor
+kind: refuted-claim
+cluster: polynomial-rings
+status: draft
+title: Descent without a nonzero factor
+gist: Knowing the product and one factor over a subfield need not locate the other factor if the known factor vanishes.
+body: The following claim is false. For every extension $F\subseteq E$ as in [[fld.tower.extension]], if $f=gh$
+  in $E[X]$ with $f,g\in F[X]$, then $h\in F[X]$.
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Allow the unknown factor to start in a strictly larger field.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []

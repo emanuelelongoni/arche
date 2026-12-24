@@ -1,0 +1,24 @@
+id: comb.games.sprague-grundy
+kind: statement
+cluster: comb-games
+status: draft
+title: Every impartial game is a heap of stones
+gist: Each position has a number, and a sum of games is played like Nim with these numbers.
+body: |-
+  Consider impartial games under the normal rule in which every position has finitely many moves and every play ends after a bounded number of moves. For a finite set $M$ of integers at least $0$ let $\operatorname{mex}M$ be the least integer at least $0$ that is not in $M$. For a position $G$ define step by step
+  $$g(G)=\operatorname{mex}\{g(G'):G\text{ has a move to }G'\}.$$
+  In the *sum* $G+H$ of two games a player makes a move in one of them, and the other one remains as it is.
+
+  (a) The player to move in $G$ has a winning strategy if and only if $g(G)\ne0$.
+
+  (b) $g(G+H)=g(G)\oplus g(H)$, where $\oplus$ adds binary digits without carrying.
+
+  A heap of $a$ stones in Nim has the number $a$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.games.nim
+  capability: read
+  reason: Know how heaps are combined.

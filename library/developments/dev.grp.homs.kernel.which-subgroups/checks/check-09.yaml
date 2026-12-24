@@ -1,0 +1,36 @@
+id: dev.grp.homs.kernel.which-subgroups.check-09
+development: dev.grp.homs.kernel.which-subgroups
+about:
+  atom: grp.homs.surjection-with-multiplying-fibres
+capability: recognise
+form: choice
+question: |-
+  Each line describes a surjection $f$ from a group $G$ onto a set $X$ by listing its fibres; $X$ has one point for each fibre. For which of them is there a binary operation $\ast$ on $X$ with $f(ab) = f(a) \ast f(b)$ for all $a, b \in G$? Select all. The group $\mathbb{Z}/6$ is taken under addition, and in $S_3$ products are composed from right to left.
+choice:
+  multiple: true
+  options:
+  - '$G = \mathbb{Z}/6$, with fibres $\lbrace 0, 2, 4 \rbrace$ and $\lbrace 1, 3, 5 \rbrace$'
+  - '$G = \mathbb{Z}/6$, with fibres $\lbrace 0, 1 \rbrace$, $\lbrace 2, 3 \rbrace$ and $\lbrace 4, 5 \rbrace$'
+  - '$G = S_3$, with fibres $\lbrace e, (1\,2) \rbrace$, $\lbrace (1\,3), (1\,2\,3) \rbrace$ and $\lbrace (2\,3), (1\,3\,2) \rbrace$'
+  - '$G = S_3$, with fibres $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and $\lbrace (1\,2), (1\,3), (2\,3) \rbrace$'
+  - '$G = \mathbb{Z}/6$, with fibres $\lbrace 0 \rbrace$ and $\lbrace 1, 2, 3, 4, 5 \rbrace$'
+  answer: [0, 3]
+explanation: |-
+  The question asks for condition (b), and (b) is equivalent to (c): the fibre containing the identity is a normal subgroup and the fibres are its cosets.
+
+  First line: $\lbrace 0, 2, 4 \rbrace$ is a subgroup of the abelian group $\mathbb{Z}/6$, so it is normal, and its cosets are itself and $\lbrace 1, 3, 5 \rbrace$. Condition (c) holds.
+
+  Second line: the fibre containing $0$ is $\lbrace 0, 1 \rbrace$, which is not a subgroup, since $1 + 1 = 2$. Condition (c) fails. Condition (a) shows the failure directly: $0$ and $1$ lie in one fibre, but $0 + 0 = 0$ and $1 + 1 = 2$ do not.
+
+  Third line: the fibre containing $e$ is $T = \lbrace e, (1\,2) \rbrace$, which is a subgroup and is not normal, as the witness of section 5 showed. Condition (c) fails. The fibres are the left cosets $T$, $(1\,3)T$ and $(2\,3)T$, so being the cosets of a subgroup is not enough.
+
+  Fourth line: the fibre containing $e$ is $A_3$, the kernel of the sign and therefore normal, and the other fibre is its coset $(1\,2)A_3$. Condition (c) holds.
+
+  Fifth line: the fibre containing $0$ is $\lbrace 0 \rbrace$, a normal subgroup, but its cosets are the six one-element sets, and $\lbrace 1, 2, 3, 4, 5 \rbrace$ is not one of them. Condition (c) fails. Directly: $1$ and $2$ lie in one fibre, but $1 + 5 = 0$ and $2 + 5 = 1$ do not. So a normal subgroup as the fibre of the identity is not enough either.
+lean:
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check09.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check09.certificate
+  scope: "For any surjective labelling of each listed partition, proves existence of a compatible operation for rows 1 and 4 and impossibility for rows 2, 3 and 5. Uses compatibility directly, not condition (c), which the explanation also uses."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

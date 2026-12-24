@@ -1,0 +1,50 @@
+id: lin.exterior.vandermonde.proof-by-monic-polynomials
+kind: proof
+cluster: lin-exterior
+status: draft
+title: Replacing the powers by better polynomials
+gist: Powers can be exchanged for products of linear factors, and then half of the matrix becomes zero.
+body: |-
+  *The idea*
+
+  Column $j$ contains the values of $t^{j-1}$ at $x_1,\ldots,x_n$. Any monic polynomial of the same degree may be used instead. Choose one that vanishes at $x_1,\ldots,x_{j-1}$.
+
+  *The argument*
+
+  *Step 1.* If $p_1,\ldots,p_n$ are monic polynomials with $p_j$ of degree $j-1$, then $\det V$ is the determinant of the matrix with the entries $p_j(x_i)$. The polynomial $p_j$ is $t^{j-1}$ plus a combination of lower powers. So column $j$ of the new matrix is column $j$ of $V$ plus a combination of earlier columns of $V$. Change the columns from the last to the first. Each change adds multiples of other columns.
+
+  *Step 2.* With $p_j=(t-x_1)\cdots(t-x_{j-1})$ the determinant is $\prod_{i<j}(x_j-x_i)$. For $i<j$ we have $p_j(x_i)=0$. So the matrix is lower triangular, and its determinant is the product of the diagonal entries $p_j(x_j)=\prod_{i<j}(x_j-x_i)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.vandermonde
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Change columns without changing the determinant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $p_1,\ldots,p_n$ are monic polynomials with $p_j$ of degree $j-1$, then $\det V$ is the determinant
+    of the matrix with the entries $p_j(x_i)$.
+  title: Exchange the columns
+- id: s2
+  output: With $p_j=(t-x_1)\cdots(t-x_{j-1})$ the determinant is $\prod_{i<j}(x_j-x_i)$.
+  title: Choose the polynomials
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Exterior/Vandermonde.lean
+  declaration: Arche.Lessons.Exterior.Vandermonde.monicProof
+  scope: Descending monic column replacements preserve the determinant and Newton polynomials give the triangular
+    product over any commutative ring. The companion invertible gives the field criterion.

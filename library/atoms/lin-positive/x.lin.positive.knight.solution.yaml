@@ -1,0 +1,55 @@
+id: x.lin.positive.knight.solution
+kind: solution
+cluster: lin-positive
+status: draft
+title: Counting the moves
+gist: The probability of a square is its number of moves divided by the number of all moves.
+body: |-
+  *The answer*
+
+  The probability of a square is its number of moves divided by $336$. For a corner it is $\frac2{336}=\frac1{168}$.
+
+  *The argument*
+
+  *Step 1.* The stationary distribution is unique, and the probability of a square is its number of moves divided by the sum of these numbers over all squares. Join two squares if a knight can move from one to the other. The knight walks at random on this connected graph. Use [[lin.positive.graph-walk]].
+
+  *Step 2.* The sum of the numbers of moves over all squares is $336$. A move by $(1,2)$ is possible from the squares from which one can go one column to the right and two rows up, and there are $7\cdot6=42$ of them. The same holds for each of the $8$ kinds of moves. So the sum is $8\cdot42=336$.
+
+  *Step 3.* The probability of a corner is $\frac1{168}$. From a corner there are $2$ moves. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+solves: x.lin.positive.knight
+requires:
+- atom: lin.positive.graph-walk
+  capability: apply
+  reason: Read the distribution from the degrees.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The stationary distribution is unique, and the probability of a square is its number of moves divided
+    by the sum of these numbers over all squares.
+  title: Recognise a walk on a graph
+- id: s2
+  output: The sum of the numbers of moves over all squares is $336$.
+  title: Count all moves
+- id: s3
+  output: The probability of a corner is $\frac1{168}$.
+  title: The corner
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The board is connected under the knight's moves.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Positive/Knight.lean
+  declaration: Arche.Lessons.Positive.Knight.knight
+  scope: A decreasing path to a corner proves connectivity for the graph-walk theorem. Counting both signs of each
+    coordinate displacement gives total degree 336, unique stationary mass degree/336, and 1/168 at every corner.

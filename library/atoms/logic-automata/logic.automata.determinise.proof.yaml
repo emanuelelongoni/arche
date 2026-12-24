@@ -1,0 +1,33 @@
+id: logic.automata.determinise.proof
+kind: proof
+cluster: logic-automata
+status: draft
+title: Keep all possible states
+gist: Instead of guessing one path, remember the set of all states that can have been reached.
+body: |-
+  *The idea*
+
+  After reading a word one needs to know only which states are possible. There are finitely many such sets.
+
+  *The argument*
+
+  *Step 1.* The following deterministic automaton accepts the same words. Its states are the subsets of $Q$, the initial state is $I$, and a subset is accepting if it contains an element of $F$. For $S\subseteq Q$ let $S\cdot a$ be the set of all $q$ for which there is an arrow $p\xrightarrow{a}q$ with $p\in S$. By induction on the length $I\cdot u$ is the set of the ends of all paths with the letters of $u$ that begin in $I$. So $I\cdot u$ contains an element of $F$ exactly if $u$ is accepted by the nondeterministic automaton. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: logic.automata.determinise
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The following deterministic automaton accepts the same words.
+  title: The set of reachable states
+lean:
+  path: lean/Arche/Lessons/Automata/Determinise.lean
+  declaration: Arche.Lessons.Automata.Determinise.cert
+  scope: Induction identifies the reachable subset with all path endpoints from the initial set. Acceptance is stated
+    by existence of an accepting path and the full powerset has at most 2^n states.

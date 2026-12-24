@@ -1,0 +1,23 @@
+id: top.cohomology.cup
+kind: statement
+cluster: top-cohomology
+status: draft
+title: The cup product
+gist: Cochains can be multiplied by evaluating them on the front and on the back part of a simplex.
+body: |-
+  Let $K$ be a finite simplicial complex. Give each edge a direction such that the vertices of each simplex are totally ordered by it, for example by a total order of all vertices. For $f\in C^p(K)$ and $g\in C^q(K)$ and a simplex with the vertices $v_0<v_1<\cdots<v_{p+q}$ let
+  $$(f\cup g)[v_0,\ldots,v_{p+q}]=f[v_0,\ldots,v_p]\;g[v_p,\ldots,v_{p+q}].$$
+
+  (a) $\delta(f\cup g)=\delta f\cup g+(-1)^pf\cup\delta g$, and $(f\cup g)\cup h=f\cup(g\cup h)$. So there is an associative product $H^p(K)\times H^q(K)\to H^{p+q}(K)$ with the class of the constant function $1$ as unit.
+
+  (b) This product of classes does not depend on the directions. We have $y\cup x=(-1)^{pq}x\cup y$ for $x\in H^p(K)$, $y\in H^q(K)$.
+
+  (c) $\varphi^*(x\cup y)=\varphi^*x\cup\varphi^*y$ for each simplicial map $\varphi:L\to K$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.cohomology.cochains
+  capability: read
+  reason: Know cochains and cocycles.

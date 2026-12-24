@@ -1,0 +1,25 @@
+id: logic.forcing.linked
+kind: statement
+cluster: logic-forcing
+status: draft
+title: Many compatible conditions
+gist: Under Martin's axiom for the first uncountable cardinal, among uncountably many conditions there are uncountably
+  many that fit together in pairs.
+body: |-
+  Assume $\mathrm{MA}_{\aleph_1}$. Let $P$ be a partially ordered set with the countable chain condition.
+
+  (a) Every uncountable family $(p_\alpha)_{\alpha<\omega_1}$ of conditions has an uncountable subfamily whose members are pairwise compatible.
+
+  (b) If $Q$ also satisfies the countable chain condition, then so does $P\times Q$, where $(p',q')\le(p,q)$ means $p'\le p$ and $q'\le q$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.martin
+  capability: read
+  reason: Know Martin's axiom for a cardinal number.
+relations:
+- relation: generalises
+  target: logic.forcing.ccc
+  reason: For finite functions this holds without any axiom.

@@ -1,0 +1,24 @@
+id: comb.species.eg-equations
+kind: example
+cluster: comb-species
+status: draft
+title: Equations between species
+gist: Structures described in words become equations, and the equations become series.
+body: |-
+  *Permutations.* A permutation is a set of disjoint cycles. So $S\cong E\circ C$, where $C[U]$ is the set of cyclic permutations of $U\ne\emptyset$. As $S(x)=\frac1{1-x}$, we get $C(x)=\log\frac1{1-x}$.
+
+  *Fixed points.* A permutation is a set of fixed points together with a permutation without fixed points. So $S\cong E\cdot D$ and $D(x)=\frac{e^{-x}}{1-x}$.
+
+  *Partitions.* A partition of $U$ is a set of nonempty sets. With $E_+[U]=E[U]$ for $U\ne\emptyset$ and $E_+[\emptyset]=\emptyset$, partitions are $E\circ E_+$, and their series is $e^{e^x-1}$.
+
+  *Rooted trees.* A rooted tree is a root together with a set of rooted trees on the other points. So the species $A$ of rooted trees satisfies $A\cong X\cdot(E\circ A)$ and $A(x)=xe^{A(x)}$.
+
+  *Orders.* A nonempty linear order has a first element. So $L\cong1+X\cdot L$, where $1$ has one structure on $\emptyset$ only. Removing a point $*$ from a linear order leaves two orders, so $L'\cong L\cdot L$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.species.operations
+  capability: read
+  reason: Translate between constructions and series.

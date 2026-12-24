@@ -1,0 +1,69 @@
+id: ring.gcd.prime-criterion.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Why a maximal obstruction must be prime
+gist: A maximal nonprincipal ideal failing the prime test would be the product of two principal ideals and
+  hence principal.
+body: |-
+  *The idea*
+
+  Instead of trying to find a generator for each ideal directly, enlarge a counterexample until every strict enlargement has a generator. If two outside factors have product inside, they supply two such enlargements whose product reconstructs the counterexample.
+
+  *The argument*
+
+  *Step 1.* A maximal nonprincipal ideal $M$ would admit $a,b\notin M$ with $ab\in M$. Suppose some ideal is nonprincipal. Take $M$ by [[ring.gcd.max-counterexample]]. It is proper since $R=(1)$. It cannot be prime by hypothesis. Thus the product test of [[ring.spec.prime]] fails, giving the required pair.
+
+  *Step 2.* Every ideal is principal, so $R$ is a principal ideal domain. By [[ring.gcd.multipliers]], $H=M+(a)$ and $J=\{r:ra\in M\}$ are principal. But [[ring.gcd.product-reverse]] now gives
+  $$M=HJ=(\alpha j)$$
+  for generators $\alpha,j$ of $H,J$. This contradicts nonprincipality. Thus every ideal has a single generator. The original domain already has $1\ne0$, commutative multiplication and no zero divisors, giving the definition in [[ring.ideals.pid]]. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.max-counterexample
+  capability: apply
+  reason: Choose a maximal obstruction to principality.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Obtain an offending product from failure of primality.
+- atom: ring.gcd.multipliers
+  capability: apply
+  reason: Produce two principal enlargements of the obstruction.
+- atom: ring.gcd.product-reverse
+  capability: apply
+  reason: Reconstruct the obstruction as a principal ideal.
+- atom: ring.ideals.pid
+  capability: read
+  reason: Combine principality with the domain hypothesis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find outside factors
+  output: A maximal nonprincipal ideal $M$ would admit $a,b\notin M$ with $ab\in M$.
+- id: s2
+  title: Force principality
+  output: Every ideal is principal, so $R$ is a principal ideal domain.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+  note: The ideal argument uses a commutative identity ring. The domain assumption supplies the domain clause
+    of the conclusion.
+- hypothesis: Every prime ideal is principal.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.domainCriterion
+  scope: primeCriterion proves principality for any commutative ring through the maximal obstruction. domainCriterion
+    includes the domain clause.
+proves: ring.gcd.prime-criterion

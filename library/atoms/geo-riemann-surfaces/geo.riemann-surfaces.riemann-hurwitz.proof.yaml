@@ -1,0 +1,52 @@
+id: geo.riemann-surfaces.riemann-hurwitz.proof
+kind: proof
+cluster: geo-riemann-surfaces
+status: draft
+title: Count vertices, edges and triangles above
+gist: Edges and triangles have as many copies above as the degree says, and only vertices can have fewer.
+body: |-
+  *The idea*
+
+  Away from the vertices $f$ is a covering with $d$ sheets, and edges and triangles are simply connected.
+
+  *The argument*
+
+  *Step 1.* The preimages of the triangles divide $X$ into triangles, with $d$ copies of each triangle and of each edge. Let $S\subseteq Y$ be the set of the vertices. The map $X\setminus f^{-1}(S)\to Y\setminus S$ is a covering with $d$ sheets, by the local form of $f$ and the count in the proof of the theorem on the degree. A triangle without its vertices is simply connected and locally path connected. So its inclusion lifts to $d$ disjoint copies. Near a vertex $q$ and a point $p$ over $q$ the map is $z\mapsto z^{e_p}$. The corner of a triangle at $q$ is lifted to $e_p$ corners at $p$. So each lifted copy extends to its vertices.
+
+  *Step 2.* The formula holds. Let $Y$ have $v$ vertices, $k$ edges and $t$ triangles. $X$ has $dk$ edges and $dt$ triangles. Over a vertex $q$ there are $\sum_{f(p)=q}1=d-\sum_{f(p)=q}(e_p-1)$ vertices. So $\chi(X)=dv-\sum(e_p-1)-dk+dt$.
+
+  *Step 3.* The last claim holds. Let $f:X\to\widehat{\mathbb C}$ be a nonconstant meromorphic function of degree $d$. The sphere can be divided into triangles with prescribed vertices, and $\chi(\widehat{\mathbb C})=2=-k(\widehat{\mathbb C})$. By the second step and [[geo.riemann-surfaces.canonical]] (c)
+  $$k(X)=-2d+\sum(e_p-1)=-\chi(X).$$
+  So $k(X)=2g-2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.riemann-surfaces.riemann-hurwitz
+requires:
+- atom: geo.riemann-surfaces.canonical
+  capability: apply
+  reason: Compare the Euler number with the degree of a form.
+- atom: top.coverings.criterion
+  capability: apply
+  reason: Lift edges and triangles to the surface above.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The preimages of the triangles divide $X$ into triangles, with $d$ copies of each triangle and of each
+    edge.
+  title: Lifting the division
+- id: s2
+  output: The formula holds.
+  title: Counting
+  after:
+  - s1
+- id: s3
+  output: The last claim holds.
+  title: Forms
+  after:
+  - s2

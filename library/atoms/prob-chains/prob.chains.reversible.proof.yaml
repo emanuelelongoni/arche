@@ -1,0 +1,61 @@
+id: prob.chains.reversible.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: A symmetric operator
+gist: Detailed balance is exactly the statement that the matrix can be moved to the other side of the inner product.
+body: |-
+  *The idea*
+
+  We have $\langle f,Pg\rangle=\sum_{x,y}\pi_xp_{xy}f(x)g(y)$. Detailed balance says that this expression is symmetric in $f$ and $g$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. As all $\pi_x$ are positive, $\langle\ ,\ \rangle$ is an inner product, and by the formula above $P$ is symmetric for it. We have $P1=1$ and $\langle1,1\rangle=1$. So $P$ sends the functions perpendicular to $1$ to such functions. By [[lin.spectral.real-spectral]] there is an orthonormal basis of eigenvectors that begins with $1$. If $Pf=\lambda f$ and $|f(x)|$ is the largest absolute value, then $|\lambda||f(x)|\le\sum_yp_{xy}|f(y)|\le|f(x)|$. So $|\lambda|\le1$.
+
+  *Step 2.* Part (b) holds. Let $\delta_y$ be the function that is $1$ at $y$ and $0$ elsewhere. We have $\langle\delta_y,f_j\rangle=\pi_yf_j(y)$. So $\delta_y=\sum_j\pi_yf_j(y)f_j$. Apply $P^k$ and take the value at $x$: $(P^k\delta_y)(x)=(P^k)_{xy}$.
+
+  *Step 3.* Part (c) holds. The term for $j=1$ in (b) is $\pi_y$. By the inequality of Cauchy and Schwarz the rest is at most $\pi_y\lambda^k\bigl(\sum_jf_j(x)^2\bigr)^{1/2}\bigl(\sum_jf_j(y)^2\bigr)^{1/2}$. For $k=0$ and $x=y$ (b) says $\sum_jf_j(x)^2=\frac1{\pi_x}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.chains.reversible
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Find an orthonormal basis of eigenvectors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Eigenfunctions
+- id: s2
+  output: Part (b) holds.
+  title: The powers
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The speed
+  after:
+  - s2
+hypotheses:
+- hypothesis: All $\pi_x$ are positive.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Detailed balance holds.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MarkovChains/Reversible.lean
+  declaration: Arche.Lessons.MarkovChains.Reversible.reversible
+  scope: Constructs the weighted orthonormal eigenbasis via the invariant complement of constants, bounds eigenvalues
+    at a maximum and expands a point mass. Cauchy–Schwarz gives the estimate for any nonnegative bound on the remaining
+    absolute eigenvalues, including zero in dimension one.

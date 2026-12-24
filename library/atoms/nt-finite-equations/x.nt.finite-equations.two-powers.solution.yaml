@@ -1,0 +1,37 @@
+id: x.nt.finite-equations.two-powers.solution
+kind: solution
+cluster: nt-finite-equations
+status: draft
+title: The main term wins
+gist: For large q the possible error is smaller than q.
+body: |-
+  *The answer*
+
+  For $b\ne0$ the number of solutions is at least $q-(n-1)^2\sqrt q>0$.
+
+  *The argument*
+
+  *Step 1.* Every $b\in F$ is a sum of two $n$-th powers. For $b=0$ take $0+0$. Let $b\ne0$ and let $m$ be the greatest common divisor of $n$ and $q-1$. The $n$-th powers in $F$ are the $m$-th powers, because $F^\times$ is cyclic. By [[nt.finite-equations.diagonal]] with $k=2$ the number of the solutions of $x^m+y^m=b$ is at least $q-(m-1)^2\sqrt q$. This is positive for $\sqrt q>(m-1)^2$.
+
+  *Step 2.* For $n=3$ and $q=7$ the claim is false. The cubes modulo $7$ are $0,1,6$. Their sums of two are $0,1,2,5,6$. So $3$ and $4$ are missing. Here $7<16$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.nt.finite-equations.two-powers
+requires:
+- atom: nt.finite-equations.diagonal
+  capability: apply
+  reason: Bound the number of solutions from below.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $b\in F$ is a sum of two $n$-th powers.
+  title: Large fields
+- id: s2
+  output: For $n=3$ and $q=7$ the claim is false.
+  title: Seven elements

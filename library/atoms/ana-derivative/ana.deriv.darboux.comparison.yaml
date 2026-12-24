@@ -1,0 +1,23 @@
+id: ana.deriv.darboux.comparison
+kind: comparison
+cluster: ana-derivative
+status: draft
+title: An extreme value or a moving chord
+gist: One proof tilts the graph, and the other moves a chord from tangent to tangent.
+body: |-
+  The proof by an extreme value [[ana.deriv.darboux.proof-by-an-extreme-value]] is the shorter one. It uses that a derivative vanishes at a lowest point, and nothing about values in between.
+
+  The proof by chords [[ana.deriv.darboux.proof-by-chords]] explains why the theorem holds although $f'$ may be discontinuous. The slope of a chord depends continuously on its ends. The derivative takes the same values as the chord slopes, together with some limits of them.
+
+  Both show that a function with a jump, such as the sign of $x$, is not a derivative.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.deriv.darboux.proof-by-an-extreme-value
+- ana.deriv.darboux.proof-by-chords
+requires:
+- atom: ana.deriv.darboux
+  capability: read
+  reason: Know that a derivative takes all values in between.

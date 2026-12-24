@@ -1,0 +1,27 @@
+id: x.ring.residues.outside
+kind: problem
+cluster: residues
+status: draft
+title: Two tests for a ring element
+gist: Test invertibility and annihilation separately for an element in a ring of your choice.
+body: Find a ring with identity and a nonzero element of it that is neither a unit nor a zero divisor. Verify
+  both exclusions.
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: state
+  reason: Recognise that the annihilated element must be nonzero.
+- atom: grp.foundations.units-of-a-monoid
+  capability: state
+  reason: Test the existence of an inverse inside the chosen ring.
+exercises:
+- atom: ring.residues.dichotomy
+  capability: select
+- atom: ring.divisors.roman
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

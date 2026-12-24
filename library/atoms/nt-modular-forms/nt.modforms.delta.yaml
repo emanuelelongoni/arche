@@ -1,0 +1,18 @@
+id: nt.modforms.delta
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: A cusp form that is a product
+gist: An infinite product gives a cusp form of weight twelve that has no zeros in the half-plane.
+body: |-
+  For $z\in\mathbb H$ let
+  $$\Delta(z)=q\prod_{n=1}^\infty(1-q^n)^{24}.$$
+  Then $\Delta$ is a cusp form of weight $12$, and $\Delta(z)\ne0$ for all $z\in\mathbb H$. Its expansion $\Delta=\sum_{n\ge1}\tau(n)q^n=q-24q^2+252q^3-\cdots$ has integer coefficients.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.eisenstein-two
+  capability: read
+  reason: Know the function E₂.

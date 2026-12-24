@@ -2,19 +2,90 @@ id: grp.pgroups.class-sizes-powers-of-p.proof-centraliser-index
 kind: proof
 cluster: pgroups
 status: draft
+title: Class sizes from the index of a centraliser
+gist: The three statements come from Lagrange's theorem for a centraliser, the class equation modulo $p$,
+  and the chain $Z(G) < C_G(x) \le G$ for a non-central $x$.
 body: |-
-  **Proof of the theorem on class sizes.**
+  *The idea*
 
-  *Idea.* A class has the size of the index of a centraliser. A non-central centraliser sits strictly between the centre and $G$, and the centre already has at least $p$ elements, so the centraliser has at least $p^2$ elements.
+  A class has the size of the index of a centraliser. A non-central centraliser sits strictly between the centre and $G$, and the centre already has at least $p$ elements, so the centraliser has at least $p^2$ elements.
 
-  *Statement 1.* As in Proof A of the centre theorem: the class of $x$ has $[G : C_G(x)]$ elements, a divisor of $p^n$, so it is $p^k$ with $0 \le k \le n$, and it has one element exactly when $x$ commutes with everything.
+  *The argument*
 
-  *Statement 2.* For $n = 0$ both sides are $1$. For $n \ge 1$, the class equation reduced modulo $p$ gives $|Z(G)| \equiv 0 \equiv |G|$, as in Proof A of [[grp.pgroups.centre-nontrivial]].
+  *Step 1.* Statement 1 holds: every class has size $p^k$ with $0 \le k \le n$, and size $1$ exactly for a central element. As in [[grp.pgroups.centre-nontrivial.proof-class-equation]]: the class of $x$ has $[G : C_G(x)]$ elements, a divisor of $p^n$, so it is $p^k$ with $0 \le k \le n$, and it has one element exactly when $x$ commutes with everything.
 
-  *Statement 3.* Let $x \notin Z(G)$; then $n \ge 1$, since the trivial group has no element outside its centre. The class of $x$ has size $p^k$ with $k \ge 1$, by statement 1. For the upper bound, $C_G(x)$ is a subgroup that contains $Z(G)$, because central elements commute with $x$, and contains $x$, which is not in $Z(G)$. So $Z(G)$ is a proper subgroup of $C_G(x)$. Both have order a power of $p$, and $|Z(G)|$ divides $|C_G(x)|$ by Lagrange's theorem, so $|C_G(x)| \ge p \cdot |Z(G)|$. By [[grp.pgroups.centre-nontrivial]], $|Z(G)| \ge p$. So $|C_G(x)| \ge p^2$ and the class of $x$ has size $p^n / |C_G(x)| \le p^{n-2}$. $\blacksquare$
+  *Step 2.* Statement 2 holds: $|Z(G)| \equiv |G| \pmod p$. For $n = 0$ both sides are $1$. For $n \ge 1$, the class equation reduced modulo $p$ gives $|Z(G)| \equiv 0 \equiv |G|$, as in [[grp.pgroups.centre-nontrivial.proof-class-equation]].
 
+  *Step 3.* A class of more than one element has size $p^k$ with $k \ge 1$. Let $x \notin Z(G)$; then $n \ge 1$, since the trivial group has no element outside its centre. The class of $x$ has size $p^k$ with $k \ge 1$, by statement 1.
 
-  **A remark on $n = 2$.** For $n \le 2$ statement 3 asks for $1 \le k \le n - 2 \le 0$, which no $k$ satisfies. So a group of order $p^2$ has no non-central class: it is abelian. That is the theorem of [[grp.pgroups.order-p-squared]], reached here as a by-product.
+  *Step 4.* The centraliser of a non-central element $x$ has order at least $p \cdot |Z(G)|$. For the upper bound, $C_G(x)$ is a subgroup that contains $Z(G)$, because central elements commute with $x$, and contains $x$, which is not in $Z(G)$. So $Z(G)$ is a proper subgroup of $C_G(x)$. Both have order a power of $p$, and $|Z(G)|$ divides $|C_G(x)|$ by Lagrange's theorem ([[grp.cosets.lagrange]]), so $|C_G(x)| \ge p \cdot |Z(G)|$.
+
+  *Step 5.* Statement 3 holds: the class of $x$ has size at most $p^{n-2}$. By [[grp.pgroups.centre-nontrivial]], $|Z(G)| \ge p$. So $|C_G(x)| \ge p^2$ and the class of $x$ has size $p^n / |C_G(x)| \le p^{n-2}$. This gives the closing sentence of the statement too. By Step 3 the size is at least $p$, so $n - 2 \ge 1$, that is, $n \ge 3$. A central class has size $1$, which is then less than $p^{n-1}$, so no class has size $p^{n-1}$ or $p^n$. $\blacksquare$
+
+  *A remark on $n = 2$*
+
+  For $n \le 2$ statement 3 asks for $1 \le k \le n - 2 \le 0$, which no $k$ satisfies. So a group of order $p^2$ has no non-central class: it is abelian. That is the theorem of [[grp.pgroups.order-p-squared]], reached here as a by-product.
+parts:
+- id: idea
+  title: The idea
+  reason: The upper bound is the new part, and it comes from squeezing a centraliser between the centre
+    and the group.
+- id: argument
+  title: The argument
+  reason: The statements are proved in order, because the third uses the first.
+- id: remarks
+  title: A remark on $n = 2$
+  reason: The bound with $n = 2$ leaves no exponent for a non-central class.
+steps:
+- id: s1
+  title: Statement 1
+  output: Every class has size $p^k$ with $0 \le k \le n$, and size $1$ exactly when its element is central.
+- id: s2
+  title: Statement 2
+  output: $|Z(G)| \equiv |G| \pmod p$.
+  after:
+  - s1
+- id: s3
+  title: The lower bound
+  output: For $x \notin Z(G)$, $n \ge 1$ and the class of $x$ has size $p^k$ with $k \ge 1$.
+  after:
+  - s1
+- id: s4
+  title: The centraliser
+  output: For $x \notin Z(G)$, $|C_G(x)| \ge p \cdot |Z(G)|$.
+- id: s5
+  title: The upper bound
+  output: For $x \notin Z(G)$, the class of $x$ has size at most $p^{n-2}$.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: p is a prime
+  used_in:
+  - s1
+  - s4
+  - s5
+  note: s1 and s4 need the divisors of p^n to be the powers of p, so that a class size is a power of p
+    and a subgroup properly containing Z(G) has at least p times its order; s5 through grp.pgroups.centre-nontrivial.
+- hypothesis: G has order p^n with n ≥ 0
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  note: s1 and s4 through Lagrange's theorem in a group of order p^n; s2 treats n = 0 apart and reads the
+    class equation modulo p for n ≥ 1; s3 excludes n = 0 and takes the class size from s1; s5 through grp.pgroups.centre-nontrivial, which applies because
+    s3 gives n ≥ 1.
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: The class of $x$ is an orbit of conjugation with stabiliser $C_G(x)$, so its size is an index.
+  span:
+  - s1
+- atom: tech.class-equation
+  citation: The class equation is read modulo $p$.
+  span:
+  - s2
 source:
   path: lessons/groups/pgroups/01-centre.md
   first: 212
@@ -39,6 +110,7 @@ references:
 - grp.cosets.centraliser
 - grp.cosets.lagrange
 - grp.pgroups.centre-nontrivial
+- grp.pgroups.centre-nontrivial.proof-class-equation
 - grp.pgroups.order-p-squared
 annotations:
   uses_note:
@@ -60,3 +132,18 @@ requires:
 - atom: grp.pgroups.centre-nontrivial
   capability: apply
   reason: A nontrivial finite p-group has at least p central elements.
+relations:
+- relation: uses
+  target: grp.pgroups.centre-nontrivial.proof-class-equation
+  reason: 's1 and s2 repeat its argument: class sizes divide p^n, and the class equation is read modulo
+    p.'
+- relation: illuminates
+  target: grp.pgroups.order-p-squared
+  reason: With n = 2 the upper bound leaves no non-central class, so a group of order p^2 is abelian.
+lean:
+  path: lean/Arche/Lessons/PGroups/PCentre.lean
+  declaration: Arche.Lessons.PGroups.PCentre.classSizes
+  scope: >-
+    All three claims for arbitrary natural n, including the singleton criterion, the centre
+    congruence and the bounds 1 ≤ k and k + 2 ≤ n for every noncentral class. The closing
+    consequence for n ≥ 3 and the remark on n = 2 are not stated separately.

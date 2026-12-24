@@ -1,0 +1,25 @@
+id: lin.systems.system
+kind: definition
+cluster: lin-systems
+status: draft
+title: A system of linear equations
+gist: One matrix and one column of right sides carry all the equations at once.
+body: |-
+  Let $K$ be a field and let $m,n\ge0$ be integers. A *system of $m$ linear equations in $n$ unknowns* over $K$ is
+  $$a_{i1}x_1+a_{i2}x_2+\cdots+a_{in}x_n=b_i\qquad(i=1,\ldots,m),$$
+  with all $a_{ij}$ and $b_i$ in $K$. Collect the coefficients in the $m$ by $n$ matrix $A=(a_{ij})$ and the right sides in the column $b\in K^m$. With the product of [[lin.pivot.product]], the system is the single equation $Av=b$ for a column $v\in K^n$.
+
+  A *solution* is a column $v\in K^n$ with $Av=b$. The set of all solutions is written $S(b)$. The *homogeneous system* of $A$ is $Av=0$, and its set of solutions is written $N$. It always contains $v=0$.
+
+  The map $v\mapsto Av$ from $K^n$ to $K^m$ is linear [[lin.maps.linear]]. In its terms, $N$ is the kernel, $S(b)$ is the fibre over $b$, and $b$ is a right side with a solution exactly when it lies in the image.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.pivot.product
+  capability: read
+  reason: Write all the equations as one product of a matrix and a column.
+- atom: lin.maps.linear
+  capability: recognise
+  reason: See that the left side depends linearly on the unknowns.

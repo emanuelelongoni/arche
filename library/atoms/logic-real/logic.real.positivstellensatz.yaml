@@ -1,0 +1,28 @@
+id: logic.real.positivstellensatz
+kind: statement
+cluster: logic-real
+status: draft
+title: A certificate for having no solution
+gist: If a system of polynomial inequalities has no solution, this can be proved by one identity.
+body: |-
+  (Krivine, Stengle) Let $R$ be a real closed field, $A=R[X_1,\ldots,X_n]$, $g_1,\ldots,g_m\in A$ and
+  $$W=\{x\in R^n:g_1(x)\ge0,\ldots,g_m(x)\ge0\}.$$
+  Let $T$ be the set of all sums $\sum_e s_e\,g_1^{e_1}\cdots g_m^{e_m}$ over $e\in\{0,1\}^m$, where each $s_e$ is a sum of squares in $A$. Let $f\in A$.
+
+  (a) $W$ is empty if and only if $-1\in T$.
+
+  (b) $f>0$ on $W$ if and only if $pf=1+q$ for some $p,q\in T$.
+
+  (c) $f\ge0$ on $W$ if and only if $pf=f^{2k}+q$ for some $p,q\in T$ and $k\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.real.transfer
+  capability: read
+  reason: Know that statements can be moved between real closed fields.
+relations:
+- relation: illuminates
+  target: logic.real.seventeen
+  reason: It gives a denominator and a representation at the same time.

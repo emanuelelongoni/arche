@@ -1,0 +1,21 @@
+id: prob.processes.ito-formula
+kind: statement
+cluster: prob-processes
+status: draft
+title: Itô's formula
+gist: In the chain rule for Brownian motion a second derivative appears, because the squares of the steps do not
+  disappear.
+body: |-
+  Let $B$ be a Brownian motion with continuous paths, and let $f:\mathbb R\to\mathbb R$ be twice continuously differentiable with bounded $f'$ and $f''$. For $T>0$ almost surely
+  $$f(B_T)=f(0)+\int_0^Tf'(B_t)\,dB_t+\frac12\int_0^Tf''(B_t)\,dt.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.processes.ito
+  capability: read
+  reason: Know the stochastic integral.
+- atom: prob.brownian.quadratic
+  capability: read
+  reason: Know that the squares of the steps add up to the time.

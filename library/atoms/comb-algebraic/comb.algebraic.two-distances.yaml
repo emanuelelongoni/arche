@@ -1,0 +1,18 @@
+id: comb.algebraic.two-distances
+kind: statement
+cluster: comb-algebraic
+status: draft
+title: Points with only two distances
+gist: In a space of dimension n, a set in which only two distances occur has at most quadratically many points.
+body: |-
+  Let $n\ge1$, and let $p_1,\ldots,p_m\in\mathbb R^n$ be different points. If there are only two numbers that occur as distances $|p_i-p_j|$ with $i\ne j$, then $m\le\frac{(n+1)(n+4)}2$.
+
+  For comparison, the $\frac{n(n+1)}2$ points in $\mathbb R^{n+1}$ with two coordinates $1$ and the others $0$ lie in a hyperplane, so in a space of dimension $n$, and only two distances occur for $n\ge3$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Know dimension and independence.

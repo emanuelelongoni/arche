@@ -2,13 +2,14 @@ id: grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partit
 kind: comparison
 cluster: cosets
 status: draft
-body: '**Comparing the two proofs.** Proof A is short and shows exactly which instance of the condition
-  forces normality: one coset ($H$ itself) with two representatives ($e$ and $h$), multiplied by one element
-  $b$. Proof B hides the computation inside the theorem on compatible partitions, whose proof (below)
+body: 'The proof [[grp.cosets.coset-multiplication-well-defined.proof-change-representatives]] is short
+  and shows exactly which instance of the condition forces normality: one coset ($H$ itself) with two
+  representatives ($e$ and $h$), multiplied by one element $b$. The proof [[grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions]]
+  hides the computation inside the theorem on compatible partitions, whose proof ([[grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity]])
   makes the same computation in another form: there, $n \sim e$ gives $g n g^{-1} \sim g e g^{-1} = e$.
-  What Proof B shows that Proof A hides is that the coset partition is not special: any partition of a
-  group that respects multiplication is of this kind. The two proofs rest on one idea, compatibility tested
-  on the block of $e$.'
+  What the proof through compatible partitions shows, and the proof by changing representatives hides,
+  is that the coset partition is not special: any partition of a group that respects multiplication is
+  of this kind. The two proofs rest on one idea, compatibility tested on the block of $e$.'
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 258
@@ -16,4 +17,20 @@ source:
 source_proof_group:
 - grp.cosets.coset-multiplication-well-defined.proof-change-representatives
 - grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions
-references: []
+references:
+- grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity
+- grp.cosets.coset-multiplication-well-defined.proof-change-representatives
+- grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions
+title: Changing representatives and compatible partitions
+gist: One proof shows which single instance forces normality; the other shows that no other partition
+  of a group could have worked.
+requires:
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: state
+  reason: The two proofs compared prove this theorem, and the comparison speaks of its condition and its
+    special case.
+relations:
+- relation: uses
+  target: grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity
+  reason: The second proof quotes the theorem that proof establishes, and the comparison points to its
+    step showing that the block of the identity is normal.

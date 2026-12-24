@@ -1,0 +1,47 @@
+id: ring.valuations.valuation-ring.proof
+kind: proof
+cluster: ring-valuations
+status: draft
+title: The group of divisibility
+gist: The nonzero elements of the field modulo the units form an ordered group, and the valuation is the projection
+  to it.
+body: |-
+  *The idea*
+
+  Two elements have the same value exactly if they differ by a unit. So the value group has to be $K^\times/R^\times$.
+
+  *The argument*
+
+  *Step 1.* (a) implies (c). Let $I\not\subseteq J$, and let $x\in I$ with $x\notin J$. For $y\in J$ with $y\ne0$ we have $v(y)>v(x)$, since otherwise $x/y\in R$ and $x\in J$. So $y/x\in R$ and $y\in I$.
+
+  *Step 2.* (c) implies (b). Let $x=a/b$ with nonzero $a,b\in R$. If $(a)\subseteq(b)$, then $x\in R$, and if $(b)\subseteq(a)$, then $x^{-1}\in R$.
+
+  *Step 3.* (b) implies (a). Let $\Gamma=K^\times/R^\times$, written with $+$, let $v:K^\times\to\Gamma$ be the projection, and let $v(x)\le v(y)$ mean $y/x\in R$. This does not depend on the choice of representatives. It is a partial order that is compatible with the addition, and it is total by (b). Let $x,y,x+y\ne0$ and $v(x)\le v(y)$. Then $(x+y)/x=1+y/x\in R$, so $v(x+y)\ge v(x)$. We have $v(x)\ge0$ exactly if $x\in R$.
+
+  *Step 4.* The other properties hold. By (c) there is only one maximal ideal. Among finitely many generators of an ideal one with the least value divides all others. Let $x\in K$ satisfy $x^n+a_{n-1}x^{n-1}+\cdots+a_0=0$ with $a_i\in R$. If $x\notin R$, then $x^{-1}\in R$, and $x=-(a_{n-1}+a_{n-2}x^{-1}+\cdots+a_0x^{-(n-1)})\in R$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.valuations.valuation-ring
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (c).
+  title: From a valuation to ideals
+- id: s2
+  output: (c) implies (b).
+  title: From ideals to elements
+- id: s3
+  output: (b) implies (a).
+  title: From elements to a valuation
+- id: s4
+  output: The other properties hold.
+  title: The other properties
+  after:
+  - s1
+  - s2

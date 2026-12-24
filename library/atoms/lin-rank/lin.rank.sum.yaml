@@ -1,0 +1,19 @@
+id: lin.rank.sum
+kind: statement
+cluster: lin-rank
+status: draft
+title: The rank of a sum
+gist: Adding two matrices cannot create more independent directions than the two have together.
+body: |-
+  Let $A$ and $B$ be $m$ by $n$ matrices over a field. Then
+  $$|\operatorname{rank}A-\operatorname{rank}B|\le\operatorname{rank}(A+B)\le\operatorname{rank}A+\operatorname{rank}B.$$
+
+  So changing a matrix by a matrix of rank $1$ changes its rank by at most $1$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Compare the rank of a sum with two ranks.

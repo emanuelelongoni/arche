@@ -1,0 +1,24 @@
+id: x.comb.species.alkanes
+kind: problem
+cluster: comb-species
+status: draft
+title: Trees with at most four neighbours
+gist: Count the rooted trees that chemists need for alcohols.
+body: |-
+  Let $b_n$ be the number of unlabelled rooted trees with $n$ vertices in which every vertex has at most three children. Let $B(x)=1+\sum_{n\ge1}b_nx^n$. Show that
+  $$B(x)=1+\frac x6\bigl(B(x)^3+3B(x)B(x^2)+2B(x^3)\bigr),$$
+  and compute $b_1,\ldots,b_5$. (These are the numbers of alcohols $C_nH_{2n+1}OH$ if positions in space are ignored.)
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.species.plethysm
+  capability: read
+  reason: Know cycle index series of substitutions.
+exercises:
+- atom: comb.species.plethysm
+  capability: apply
+cue: named
+difficulty:
+- length

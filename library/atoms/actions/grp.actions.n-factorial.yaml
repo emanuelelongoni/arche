@@ -3,14 +3,19 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (the $n!$ theorem).** Let $H$ be a subgroup of a group $G$, and let $N = \operatorname{core}_G(H)$ be the intersection of all the conjugates of $H$ in $G$.
+  *1. The kernel of the action*
 
-  1. $N$ is the kernel of the action of $G$ on the set $G/H$ of left cosets of $H$. It is a normal subgroup of $G$ contained in $H$, and the quotient group $G/N$ is isomorphic to a subgroup of $\mathrm{Sym}(G/H)$, namely to the group of permutations of the cosets that the elements of $G$ produce. That group of permutations is transitive on $G/H$.
+  Let $H$ be a subgroup of a group $G$, and let $N = \operatorname{core}_G(H)$ be the intersection of all the conjugates of $H$ in $G$. Then $N$ is the kernel of the action of $G$ on the set $G/H$ of left cosets of $H$. It is a normal subgroup of $G$ contained in $H$, and the quotient group $G/N$ is isomorphic to a subgroup of $\mathrm{Sym}(G/H)$, namely to the group of permutations of the cosets that the elements of $G$ produce. That group of permutations is transitive on $G/H$.
 
-  Suppose now that the index $[G : H] = n$ is finite. Then:
+  *2. The index of the core*
 
-  2. $G/N$ is isomorphic to a subgroup of $S_n$. So the index $[G : N]$ is finite, $n$ divides $[G : N]$, and $[G : N]$ divides $n!$.
-  3. $[H : N]$ divides $(n-1)!$.
+  Let $H$ be a subgroup of a group $G$, let $N = \operatorname{core}_G(H)$, and suppose now that the index $[G : H] = n$ is finite. Numbering the $n$ left cosets of $H$ by $1, \dots, n$ turns the action of $G$ on them into a homomorphism $\psi \colon G \to S_n$ whose kernel is $N$ and whose image $\psi(G)$ is a transitive subgroup of $S_n$. Then $G/N$ is isomorphic to a subgroup of $S_n$, namely to $\psi(G)$. So the index $[G : N] = |\psi(G)|$ is finite, $n$ divides $[G : N]$, and $[G : N]$ divides $n!$.
+
+  *3. The index of the core in the subgroup*
+
+  Let $H$ be a subgroup of a group $G$ whose index $[G : H] = n$ is finite, and let $N = \operatorname{core}_G(H)$. Then $[H : N]$ divides $(n-1)!$.
+
+  *Which parts need finiteness*
 
   Part 1 needs no finiteness at all. Parts 2 and 3 need only that the index of $H$ is finite; $G$ itself may be infinite. Since $[G : N] = n\,[H : N]$, the divisibility in part 3 and the divisibility "$[G:N]$ divides $n!$" in part 2 say the same thing.
 source:
@@ -26,7 +31,7 @@ relations:
 - relation: uses
   target: grp.actions.coset-action
   reason: The n! theorem applies the first isomorphism theorem to the homomorphism from G to the symmetric
-    group of G/H, whose kernel is the core of H by part 5.
+    group of G/H, whose kernel is the core of H (grp.actions.kernel-of-left-coset-action).
 - relation: uses
   target: grp.actions.coset-action
   reason: The theorem is the first isomorphism theorem applied to the homomorphism from G to the symmetric
@@ -34,13 +39,43 @@ relations:
     S_n.
 - relation: generalises
   target: grp.permutations.cayley
-  reason: For H the trivial subgroup the set of cosets is G itself and the core is trivial, so part 1
-    says that G is isomorphic to a subgroup of the symmetric group of the set G.
+  reason: For H the trivial subgroup the set of cosets is G itself and the core is trivial, so the part on the kernel
+    of the action says that G is isomorphic to a subgroup of the symmetric group of the set G.
 - relation: illuminates
   target: grp.cosets.poincare
   reason: A subgroup of index n has at most n conjugates, so Poincaré's theorem bounds the index of the
-    core by n^n; part 2 improves the bound to n! and adds that the index divides n!.
+    core by n^n; the part on the index of the core improves the bound to n! and adds that the index divides n!.
 - relation: illuminates
   target: grp.order.finite-index-sublattice
   reason: It bounds by n! the index of the normal subgroup found inside a subgroup of index n, which is
-    Proof B.
+    the proof grp.order.finite-index-sublattice.proof-kernel-of-the-action-on-cosets.
+title: The $n!$ theorem
+gist: The core of a subgroup of index $n$ is the kernel of the action on its cosets, so its index is a multiple of $n$ that divides $n!$.
+parts:
+- id: kernel
+  title: 1. The kernel of the action
+  reason: Nothing here is counted, so this part holds for a subgroup of any index.
+- id: index-of-the-core
+  title: 2. The index of the core
+  reason: A finite index makes the symmetric group finite, and only then can Lagrange's theorem be used in it.
+- id: index-in-h
+  title: 3. The index of the core in the subgroup
+  reason: The subgroup fixes one of the $n$ cosets, which is why the factorial drops to that of $n-1$.
+- id: remarks
+  title: Which parts need finiteness
+requires:
+- atom: grp.cosets.core
+  capability: read
+  reason: The subgroup $N$ of every part is the core of $H$, the intersection of its conjugates.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The action whose kernel is computed is left multiplication on the left cosets of $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts 2 and 3 are divisibility statements about the indices of $N$ in $G$ and in $H$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts 1 and 2 describe the quotient of $G$ by the normal subgroup $N$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The quotient is placed inside the group of all permutations of the cosets, and inside $S_n$ once they are numbered.

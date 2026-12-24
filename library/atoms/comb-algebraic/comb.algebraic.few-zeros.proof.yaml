@@ -1,0 +1,44 @@
+id: comb.algebraic.few-zeros.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: One variable at a time
+gist: Either the leading coefficient vanishes, which is rare, or a polynomial in one variable has few roots.
+body: |-
+  *The idea*
+
+  Regard $f$ as a polynomial in the last variable. Its coefficients are polynomials in the other variables.
+
+  *The argument*
+
+  *Step 1.* The bound holds for every $n\ge1$. For $n=1$ a polynomial of degree $d$ has at most $d$ roots. Let $n\ge2$, and let $f=g_0+g_1X_n+\cdots+g_kX_n^k$ with $g_i\in F[X_1,\ldots,X_{n-1}]$ and $g_k\ne0$. The degree of $g_k$ is at most $d-k$. By induction $g_k$ has at most $(d-k)|S|^{n-2}$ zeros in $S^{n-1}$. Over each of them there are at most $|S|$ zeros of $f$. Over each of the other points of $S^{n-1}$ there are at most $k$. Together these are at most $(d-k)|S|^{n-1}+k|S|^{n-1}$ zeros. $\blacksquare$
+
+  *Remarks*
+
+  This gives a fast test of whether two complicated polynomials are equal: compare them at a random point of a large grid.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.few-zeros
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The bound holds for every $n\ge1$.
+  title: Induction on the number of variables
+hypotheses:
+- hypothesis: $f\ne0$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CountingAlgebra/FewZeros.lean
+  declaration: Arche.Lessons.CountingAlgebra.FewZeros.few
+  scope: The grid zero count follows by induction on the number of variables, splitting fibres by the leading coefficient
+    and counting univariate roots. The distinguished variable is indexed first and the induction starts at zero
+    variables with the bound multiplied by the grid side length.

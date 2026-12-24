@@ -3,17 +3,42 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Lemma (counting the fixing pairs).** Let a finite group $G$ act on a finite set $X$, and let
+  *1. Rows*
 
-  $$F = \lbrace (g, x) \in G \times X : g \cdot x = x \rbrace$$
+  Let a finite group $G$ act on a finite set $X$. Put $F=\{(g,x)\in G\times X:g\cdot x=x\}$. Then $|F|=\sum_{g\in G}|\mathrm{Fix}(g)|$.
 
-  be the set of pairs in which the element fixes the point. Then
+  *2. Columns*
 
-  1. $|F| = \sum_{g \in G} |\mathrm{Fix}(g)|$;
-  2. $|F| = \sum_{x \in X} |G_x|$;
-  3. $|F| = |G| \sum_{x \in X} \dfrac{1}{|G \cdot x|}$.
+  Let a finite group $G$ act on a finite set $X$ and set $F=\{(g,x)\in G\times X:g\cdot x=x\}$. For each $x$, let $G_x$ denote its stabiliser. Then $|F|=\sum_{x\in X}|G_x|$.
+
+  *3. Reciprocal weights*
+
+  Let a finite group $G$ act on a finite set $X$ and set $F=\{(g,x)\in G\times X:g\cdot x=x\}$. Weight each point by the reciprocal of its orbit size. Then $$|F|=|G|\sum_{x\in X}\frac{1}{|G\cdot x|}.$$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 114
   last: 124
 references: []
+title: Counting fixing pairs
+gist: Rows count fixed points and columns count stabilisers, which can also be measured by reciprocal orbit
+  sizes.
+parts:
+- id: rows
+  title: 1. Rows
+  reason: Fix the group element to read a row.
+- id: columns
+  title: 2. Columns
+  reason: Changing the fixed coordinate reads a column.
+- id: reciprocal-weight
+  title: 3. Reciprocal weights
+  reason: Orbit–stabiliser expresses the column size in terms of its orbit.
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: A row records the fixed points of one element.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: A column lists every element fixing one point.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The reciprocal weight uses the size of the orbit through the point.

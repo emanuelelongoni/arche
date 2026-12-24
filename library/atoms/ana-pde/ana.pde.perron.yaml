@@ -1,0 +1,24 @@
+id: ana.pde.perron
+kind: statement
+cluster: ana-pde
+status: draft
+title: Dirichlet's problem
+gist: If each border point allows a barrier, every continuous temperature on the border belongs to an equilibrium
+  inside.
+body: |-
+  Let $n\ge2$ and let $U\subseteq\mathbb R^n$ be open, bounded and not empty. A *barrier* at $b\in\partial U$ is a continuous function $w$ on $\overline U$ with $w(b)=0$ and $w>0$ elsewhere, such that for each $x\in U$ and all small $r$ the value $w(x)$ is at least the average of $w$ over the sphere around $x$ with the radius $r$.
+
+  (a) If there is a barrier at each point of $\partial U$, then for each continuous $g:\partial U\to\mathbb R$ there is exactly one continuous $u$ on $\overline U$ that is harmonic in $U$ and equal to $g$ on $\partial U$.
+
+  (b) If there is a closed ball of positive radius that meets $\overline U$ only in $b$, there is a barrier at $b$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.poisson-ball
+  capability: read
+  reason: Know the solution for the ball.
+- atom: ana.pde.harnack
+  capability: read
+  reason: Know Harnack's inequality.

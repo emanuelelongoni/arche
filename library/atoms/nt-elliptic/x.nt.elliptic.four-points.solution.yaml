@@ -1,0 +1,45 @@
+id: x.nt.elliptic.four-points.solution
+kind: solution
+cluster: nt-elliptic
+status: draft
+title: Count modulo many primes
+gist: The number of points of finite order divides p + 1 for infinitely many primes, and this leaves only four points.
+body: |-
+  *The answer*
+
+  There are exactly four: $O$, $(0,0)$, $(n,0)$ and $(-n,0)$.
+
+  *The argument*
+
+  *Step 1.* The number $N$ of points of finite order is $4$. The four points have the order $1$ or $2$, so $4\mid N$. By [[nt.elliptic.torsion]] and [[nt.elliptic.count]] $N\mid p+1$ for all primes $p\equiv3$ modulo $4$ that do not divide $2D$ with $D=-4n^6$. If $8\mid N$, take a large prime $p\equiv3$ modulo $8$, by [[nt.analytic.dirichlet]]. Then $8\nmid p+1$. If an odd prime $l$ divides $N$, take a large prime $p$ with $p\equiv3$ modulo $4$ and $p\equiv1$ modulo $l$. Then $l\nmid p+1$. So $N=4$.
+
+  *Step 2.* One triangle gives infinitely many. By [[nt.elliptic.congruent]] there is a point $P$ with $y\ne0$. By the first step it has infinite order. All its odd multiples have $y\ne0$, since $2kP\ne O$ for $k\ne0$. A triangle comes from at most finitely many points: from $A$, $B$, $C$ one finds $x$ up to finitely many possibilities, because $\frac{2nx}{x^2+n^2}=\pm\frac BC$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.nt.elliptic.four-points
+requires:
+- atom: nt.elliptic.torsion
+  capability: apply
+  reason: Bound the number of points of finite order.
+- atom: nt.elliptic.count
+  capability: apply
+  reason: Count the points modulo p.
+- atom: nt.analytic.dirichlet
+  capability: apply
+  reason: Choose suitable primes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $N$ of points of finite order is $4$.
+  title: The number
+- id: s2
+  output: One triangle gives infinitely many.
+  title: Triangles
+  after:
+  - s1

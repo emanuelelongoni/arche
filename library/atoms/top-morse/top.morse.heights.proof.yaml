@@ -1,0 +1,35 @@
+id: top.morse.heights.proof
+kind: proof
+cluster: top-morse
+status: draft
+title: Give each simplex to its highest vertex
+gist: Sort the simplices by their highest vertex and count.
+body: |-
+  *The idea*
+
+  Each simplex has exactly one highest vertex.
+
+  *The argument*
+
+  *Step 1.* The formula holds. The simplices with the highest vertex $v$ are $\{v\}$ and the sets $\sigma\cup\{v\}$ with $\sigma\in K_v$. The dimension of $\sigma\cup\{v\}$ is one larger than the one of $\sigma$. So these simplices contribute $1-\chi(K_v)$ to the alternating sum $\chi(K)$.
+
+  *Step 2.* The claim on surfaces holds. The complex $K_v$ consists of the lower neighbours and the edges between consecutive ones in the cycle around $v$. For a pit it is empty, and the contribution is $1$. For a peak it is the whole cycle with $\chi=0$, and the contribution is $1$. Otherwise it consists of $r_v$ separate paths, each with $\chi=1$, and the contribution is $1-r_v$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.morse.heights
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: The formula
+- id: s2
+  output: The claim on surfaces holds.
+  title: Surfaces
+  after:
+  - s1

@@ -1,0 +1,44 @@
+id: ring.groebner.well-order.proof
+kind: proof
+cluster: ring-groebner
+status: draft
+title: Finitely many candidates
+gist: The smallest element can be found among the finitely many monomials that divide all the others.
+body: |-
+  *The idea*
+
+  A monomial is never larger than its multiples.
+
+  *The argument*
+
+  *Step 1.* If $a\le b$, then $a\preceq b$. Write $b=a+c$ with $c\in\mathbb N^n$. From $0\preceq c$ we get $a\preceq a+c$.
+
+  *Step 2.* Let $M$ be a nonempty set; it has a smallest element. Take $F\subseteq M$ as in [[ring.groebner.dickson]]. The smallest element of the finite set $F$ is a smallest one of $M$ by the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.groebner.well-order
+requires:
+- atom: ring.groebner.dickson
+  capability: apply
+  reason: Find finitely many candidates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $a\le b$, then $a\preceq b$.
+  title: Divisors are smaller
+- id: s2
+  output: Let $M$ be a nonempty set; it has a smallest element.
+  title: A smallest element
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/GroebnerBases/WellOrder.lean
+  declaration: Arche.Lessons.GroebnerBases.WellOrder.certify
+  scope: For a linear order with zero least and translation monotonicity, divisibility implies comparison by adding
+    the difference. Minimising on the finite Dickson set yields a least element of every nonempty subset.

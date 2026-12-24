@@ -3,11 +3,17 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  (a) Let $A$ be an abelian group, $n \ge 1$ and $c \in A$. Put $A[n] = \lbrace x \in A : x^n = e \rbrace$. Show that $A[n]$ is a subgroup, and that the set of solutions of $x^n = c$ in $A$ is either empty or a coset of $A[n]$.
+  *(a)*
 
-  (b) Find all solutions of $4x = 4$ in $\mathbb{Z}/12$, and the coset they form.
+  Let $A$ be an abelian group, $n \ge 1$ and $c \in A$. Put $A[n] = \lbrace x \in A : x^n = e \rbrace$. Show that $A[n]$ is a subgroup, and that the set of solutions of $x^n = c$ in $A$ is either empty or a coset of $A[n]$.
 
-  (c) Show that in $S_3$ the set of solutions of $x^2 = e$ is not a coset of any subgroup.
+  *(b)*
+
+  Find all solutions of $4x = 4$ in $\mathbb{Z}/12$, and the coset they form.
+
+  *(c)*
+
+  Show that in $S_3$ the set of solutions of $x^2 = e$ is not a coset of any subgroup.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 848
@@ -17,3 +23,34 @@ task:
   marking: judged
   form: prove
 references: []
+title: Roots in an abelian group
+gist: Describe a nonempty solution set of a power equation and test the role of commutativity.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+- atom: grp.actions.torsor
+  capability: recognise
+relations:
+- relation: illuminates
+  target: grp.actions.torsor
+  reason: Only a nonempty solution set is a torsor for the kernel.
+parts:
+- id: task-a
+  title: (a)
+- id: task-b
+  title: (b)
+  reason: Test the description on a cyclic group.
+- id: task-c
+  title: (c)
+  reason: A noncommutative example tests the hypothesis.
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) is set in an abelian group, and part (c) asks what is lost in $S_3$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The solution set is to be shown to be a coset of $A[n]$ in (a) and (b), and not a coset of anything in (c).

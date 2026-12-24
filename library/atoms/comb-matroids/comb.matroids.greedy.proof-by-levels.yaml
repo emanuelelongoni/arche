@@ -1,0 +1,49 @@
+id: comb.matroids.greedy.proof-by-levels
+kind: proof
+cluster: comb-matroids
+status: draft
+title: Cut the weights into layers
+gist: The greedy set contains as many elements as possible above every weight level at the same time.
+body: |-
+  *The idea*
+
+  The weight of a set is the sum over all levels $t$ of the number of its elements with weight at least $t$. The greedy set is best on each level.
+
+  *The argument*
+
+  Let $t_1>t_2>\cdots>t_s\ge0$ be the different weights and $t_{s+1}=0$. Let $E_j=\{e:w(e)\ge t_j\}$.
+
+  *Step 1.* For every $j$ we have $|A\cap E_j|=r(E_j)$. The elements of $E_j$ are examined first. After this the set is $A\cap E_j$. No other element of $E_j$ can be added to it, since it did not fit to a subset. So it is a largest independent subset of $E_j$.
+
+  *Step 2.* We have $w(C)\le w(A)$ for each independent set $C$. For every $X\subseteq E$
+  $$w(X)=\sum_{j=1}^s(t_j-t_{j+1})\,|X\cap E_j|,$$
+  because an element with the weight $t_i$ is counted in the terms with $j\ge i$, and $\sum_{j\ge i}(t_j-t_{j+1})=t_i$. The numbers $t_j-t_{j+1}$ are not negative, and $|C\cap E_j|\le r(E_j)=|A\cap E_j|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.greedy
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $j$ we have $|A\cap E_j|=r(E_j)$.
+  title: Every level is filled
+- id: s2
+  output: We have $w(C)\le w(A)$ for each independent set $C$.
+  title: Add the levels
+  after:
+  - s1
+hypotheses:
+- hypothesis: The weights are not negative.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Matroids/Greedy.lean
+  declaration: Arche.Lessons.Matroids.Greedy.byLevels
+  scope: The scan is specified by the insertion decision at each element in a linear order of nonincreasing weight.
+    Augmentation bounds every threshold count, then telescoping gaps over the weights occurring in the two sets
+    give optimality.

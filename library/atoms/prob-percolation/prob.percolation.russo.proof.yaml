@@ -1,0 +1,35 @@
+id: prob.percolation.russo.proof
+kind: proof
+cluster: prob-percolation
+status: draft
+title: A separate probability for each edge
+gist: If each edge has its own probability, the derivative with respect to one of them is easy.
+body: |-
+  *The idea*
+
+  Let $e_i$ be open with the probability $p_i$. Then $P(A)$ is a polynomial in $p_1,\ldots,p_n$.
+
+  *The argument*
+
+  *Step 1.* We have $\frac{\partial}{\partial p_i}P(A)=P(e_i\text{ is pivotal for }A)$. Let $A^+$ be the event that $A$ holds after $e_i$ is opened, and $A^-$ the event that it holds after $e_i$ is closed. Neither of them depends on $e_i$, and $A^-\subseteq A^+$. So $P(A)=p_iP(A^+)+(1-p_i)P(A^-)$, and the derivative is $P(A^+)-P(A^-)=P(A^+\setminus A^-)$.
+
+  *Step 2.* The formula holds. By the chain rule the derivative along $p_1=\cdots=p_n=p$ is the sum of the partial derivatives. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.percolation.russo
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\frac{\partial}{\partial p_i}P(A)=P(e_i\text{ is pivotal for }A)$.
+  title: One edge
+- id: s2
+  output: The formula holds.
+  title: All edges
+  after:
+  - s1

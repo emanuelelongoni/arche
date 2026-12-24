@@ -1,0 +1,18 @@
+id: nt.reciprocity.local-global-square
+kind: statement
+cluster: nt-reciprocity
+status: draft
+title: A square modulo every prime is a square
+gist: An integer that looks like a square to every prime is the square of an integer.
+body: |-
+  Let $a$ be an integer. If for every prime $p$ there is an integer $x$ with $x^2\equiv a\pmod p$, then $a=b^2$ for some integer $b$.
+
+  The converse holds as well, with $x=b$ for every $p$. So a statement about one equation in integers is equivalent to a list of finite questions, one for each prime.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: Know what a square modulo a prime is.

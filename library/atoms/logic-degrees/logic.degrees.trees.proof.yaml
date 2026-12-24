@@ -1,0 +1,48 @@
+id: logic.degrees.trees.proof
+kind: proof
+cluster: logic-degrees
+status: draft
+title: Separating sets are the paths of a tree
+gist: A tree collects all sequences that do not yet contradict the separation of two sets, and a low path is found
+  by thinning a tree until each question about halting is decided.
+body: |-
+  *The idea*
+
+  A finite sequence cannot know which programs will stop, but it can respect all those that have stopped within its length.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $A$ and $B$ be the sets of the $e$ with $\varphi_e(e)=0$ and with $\varphi_e(e)=1$. Let $T$ be the set of the sequences $\sigma$ such that for each $e<|\sigma|$: if $\varphi_e(e)$ stops within $|\sigma|$ steps with the value $0$, then $\sigma(e)=1$, and if it stops within $|\sigma|$ steps with the value $1$, then $\sigma(e)=0$. This is a decidable tree. It is infinite, since it contains all beginnings of $\chi_A$. If $P$ is a path, the set $C$ of the places with the entry $1$ contains $A$ and is disjoint from $B$. By [[logic.diagonal.inseparable]] $C$ is not decidable.
+
+  *Step 2.* Let $T$ be an infinite decidable tree and $e\in\mathbb N$. The set $U$ of the $\sigma\in T$ for which $\varphi_e^\sigma(e)$ is not defined is a decidable tree. If $U$ is infinite, then $\varphi_e^P(e)$ is not defined for every path $P$ of $U$. If $U$ is finite, then $\varphi_e^P(e)$ is defined for every path $P$ of $T$. All this follows from [[logic.degrees.oracle]] (a). Whether $U$ is finite can be decided with $\varnothing'$: it is finite if there is a length for which $U$ has no sequence, and this is a question on a listable set.
+
+  *Step 3.* Part (b) holds. Let $T_0=T$. Given $T_e$, let $U$ be as in the second step, and let $T_{e+1}=U$ if $U$ is infinite and $T_{e+1}=T_e$ otherwise. The $T_e$ are infinite and decreasing. For each length there is a sequence of this length that lies in all $T_e$, since there are only finitely many of one length. So the intersection of all $T_e$ is an infinite tree, and it has a path $P$. By the second step $e\in P'$ if and only if in the step $e$ the tree $U$ was finite. With $\varnothing'$ one can carry out all steps one after the other, since programs for the trees $T_e$ are computed. So $P'\le_T\varnothing'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.degrees.trees
+requires:
+- atom: logic.diagonal.inseparable
+  capability: apply
+  reason: Exclude decidable separating sets.
+- atom: logic.degrees.jump
+  capability: apply
+  reason: Decide with the halting problem whether a tree is finite.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A tree without computable paths
+- id: s2
+  output: Let $T$ be an infinite decidable tree and $e\in\mathbb N$.
+  title: One question about the jump
+- id: s3
+  output: Part (b) holds.
+  title: A path with a simple jump
+  after:
+  - s2

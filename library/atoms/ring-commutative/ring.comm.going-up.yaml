@@ -1,0 +1,25 @@
+id: ring.comm.going-up
+kind: statement
+cluster: ring-commutative
+status: draft
+title: Prime ideals in integral extensions
+gist: Above every prime ideal there is one in an integral extension, and there are no inclusions between those above
+  the same one.
+body: |-
+  Let $A\subseteq B$ be commutative rings with the same $1$, and let $B$ be integral over $A$.
+
+  (a) If $B$ has no zero divisors, then $B$ is a field if and only if $A$ is a field.
+
+  (b) A prime ideal $Q$ of $B$ is maximal if and only if $Q\cap A$ is maximal in $A$.
+
+  (c) If $Q\subseteq Q'$ are prime ideals of $B$ with $Q\cap A=Q'\cap A$, then $Q=Q'$.
+
+  (d) Let $J$ be an ideal of $B$ and $P$ a prime ideal of $A$ with $J\cap A\subseteq P$. Then there is a prime ideal $Q\supseteq J$ of $B$ with $Q\cap A=P$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.integral-closure
+  capability: read
+  reason: Know integral extensions.

@@ -3,7 +3,7 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Theorem (going down and back up).** Let $f : G \to H$ be a homomorphism with kernel $K$.
+  Let $f : G \to H$ be a homomorphism with kernel $K$.
 
   1. For every subset $X$ of $G$, $\ f^{-1}(f(X)) = XK = KX$, where $XK = \lbrace xk : x \in X,\ k \in K \rbrace$.
   2. For every subset $Y$ of $H$, $\ f(f^{-1}(Y)) = Y \cap \operatorname{im} f$.
@@ -21,3 +21,15 @@ relations:
   target: grp.cosets.subgroup-times-normal
   reason: With f the projection onto G/N, the first formula says that AN is the preimage of the subgroup
     π(A), so AN is a subgroup for every subgroup A, without a computation with products.
+title: Going down and back up
+gist: The two round trips through a homomorphism, image then preimage and preimage then image, are computed, and the subgroups the first leaves unchanged are identified.
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Both formulas are written with $f(X)$ and $f^{-1}(Y)$ for subsets, where $f$ need not be invertible.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel $K$ and the image of $f$ are the two sets the round trips add and cut down to.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Part 1 writes the answer as the set of products $XK$.

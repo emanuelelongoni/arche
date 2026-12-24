@@ -1,0 +1,39 @@
+id: x.prob.graphs.diameter.solution
+kind: solution
+cluster: prob-graphs
+status: draft
+title: Count the pairs without a common neighbour
+gist: For one pair the probability is a high power, and there are only about n squared pairs.
+body: |-
+  *The answer*
+
+  Yes, for each $C>\sqrt2$.
+
+  *The argument*
+
+  *Step 1.* The probability that some pair has no common neighbour is at most $\binom n2(1-p^2)^{n-2}$. A vertex $w$ is a common neighbour of $u$ and $v$ with the probability $p^2$, and this is independent for the $n-2$ different $w$. For fixed $p>0$ the bound tends to $0$.
+
+  *Step 2.* For $p^2=\frac{C^2\ln n}n$ with $C^2>2$ the bound tends to $0$ too. It is at most $\frac{n^2}2e^{-p^2(n-2)}\le n^{2-C^2}$ for large $n$, because $e^{2p^2}\to1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.prob.graphs.diameter
+requires:
+- atom: prob.graphs.model
+  capability: apply
+  reason: Use that different pairs are independent.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The probability that some pair has no common neighbour is at most $\binom n2(1-p^2)^{n-2}$.
+  title: The bound
+- id: s2
+  output: For $p^2=\frac{C^2\ln n}n$ with $C^2>2$ the bound tends to $0$ too.
+  title: Smaller probabilities
+  after:
+  - s1

@@ -1,0 +1,32 @@
+id: logic.automata.false-counting.witness
+kind: witness
+cluster: logic-automata
+status: draft
+title: One word for each even length
+gist: The numbers do not say which words belong to the language.
+body: |-
+  Let $L=\{a^nb^n:n\ge0\}$. It has one word of each even length and none of odd length. So the series is $\sum X^{2n}=\frac1{1-X^2}$. By [[logic.automata.eg-equal-numbers]] $L$ is not regular.
+
+  *What is true*
+
+  The language $\{a^{2n}:n\ge0\}$ has the same numbers and is regular.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: logic.automata.false-counting
+requires:
+- atom: logic.automata.false-counting
+  capability: read
+  reason: Test the claim on a language with few words.
+- atom: logic.automata.eg-equal-numbers
+  capability: apply
+  reason: Know a language that is not regular.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Automata/Counting.lean
+  declaration: Arche.Lessons.Automata.Counting.witness
+  scope: Counts both languages over two letters, proves the series identity after multiplication by 1−X², separates
+    infinitely many left quotients and constructs a parity automaton for the regular comparison.

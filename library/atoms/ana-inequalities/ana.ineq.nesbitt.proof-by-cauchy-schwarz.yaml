@@ -1,0 +1,55 @@
+id: ana.ineq.nesbitt.proof-by-cauchy-schwarz
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: One use of the Cauchy–Schwarz inequality
+gist: Adding one to each fraction makes all numerators equal.
+body: |-
+  *The idea*
+
+  The fraction $\frac a{b+c}$ plus $1$ is $\frac{a+b+c}{b+c}$. After this step the three numerators agree, and only reciprocals are left.
+
+  *The argument*
+
+  *Step 1.* With $x=b+c$, $y=c+a$, $z=a+b$ the sum plus $3$ equals $\frac12(x+y+z)\bigl(\frac1x+\frac1y+\frac1z\bigr)$. Each fraction plus $1$ has the numerator $a+b+c=\frac12(x+y+z)$.
+
+  *Step 2.* We have $(x+y+z)\bigl(\frac1x+\frac1y+\frac1z\bigr)\ge9$, with equality only for $x=y=z$. This is [[ana.ineq.cauchy-schwarz]] for the lists $\sqrt x,\sqrt y,\sqrt z$ and $\frac1{\sqrt x},\frac1{\sqrt y},\frac1{\sqrt z}$, whose products are $1$. Equality means that the lists are proportional, so $\frac{\sqrt x}{\sqrt y}=\frac{\sqrt y}{\sqrt x}$, which gives $x=y$, and likewise $y=z$.
+
+  *Step 3.* The sum is at least $\frac92-3=\frac32$, with equality only for $a=b=c$. This combines the first two steps. If $x=y=z$, then $a=b=c$, and for $a=b=c$ each fraction is $\frac12$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.nesbitt
+requires:
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Bound the product of a sum and the sum of the reciprocals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $x=b+c$, $y=c+a$, $z=a+b$ the sum plus $3$ equals $\frac12(x+y+z)\bigl(\frac1x+\frac1y+\frac1z\bigr)$.
+  title: Add one to each fraction
+- id: s2
+  output: We have $(x+y+z)\bigl(\frac1x+\frac1y+\frac1z\bigr)\ge9$, with equality only for $x=y=z$.
+  title: A sum times the sum of the reciprocals
+- id: s3
+  output: The sum is at least $\frac92-3=\frac32$, with equality only for $a=b=c$.
+  title: Put both together
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $a,b,c>0$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Inequalities/Nesbitt.lean
+  declaration: Arche.Lessons.Inequalities.Nesbitt.byCS
+  scope: Adding three reduces the bound to Cauchy–Schwarz on square roots and reciprocal roots. The equality minors
+    force identical denominators and equal positive inputs, which attain 3/2.

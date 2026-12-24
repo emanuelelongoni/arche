@@ -1,0 +1,22 @@
+id: nt.elliptic.height
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: The height of a point
+gist: The number of digits of the coordinates grows by a factor of about four if a point is doubled.
+body: |-
+  Let $E:y^2=x^3+ax+b$ with integers $a,b$ and $4a^3+27b^2\ne0$. For $P=(\frac me,y)\in E(\mathbb Q)$ with coprime integers $m$ and $e\ge1$ let $h(P)=\ln\max(|m|,e)$, and let $h(O)=0$.
+
+  (a) For each $c$ there are only finitely many $P\in E(\mathbb Q)$ with $h(P)\le c$.
+
+  (b) For each $P_0\in E(\mathbb Q)$ there is $c_0$ with $h(P+P_0)\le2h(P)+c_0$ for all $P\in E(\mathbb Q)$.
+
+  (c) There is $c_1$ with $|h(2P)-4h(P)|\le c_1$ for all $P\in E(\mathbb Q)$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.two-torsion
+  capability: read
+  reason: Know the formula for doubling.

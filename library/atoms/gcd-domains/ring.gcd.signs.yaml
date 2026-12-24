@@ -1,0 +1,31 @@
+id: ring.gcd.signs
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Gcd and lcm of signed integers
+gist: Taking absolute values preserves all common divisors and common multiples, so every pair of integers
+  has a nonnegative gcd and lcm.
+body: |-
+  For $a,b\in\mathbb Z$, take the nonnegative values
+  $$g=\gcd(|a|,|b|),\qquad l=\operatorname{lcm}(|a|,|b|)$$
+  of [[grp.foundations.lattice-of-z]]. Then $g$ is a gcd and $l$ an lcm of $a,b$ under divisibility [[ring.gcd.extrema]]. For $b=0$ these values are $|a|$ and $0$, and similarly with the arguments exchanged. In particular both values are $0$ for $(0,0)$.
+
+  For instance $(-12,18)$ gives $g=6$ and $l=36$. The common divisors all divide $18-12=6$, and the multiples of both $12=2^2\cdot3$ and $18=2\cdot3^2$ are exactly the multiples of $2^2\cdot3^2$.
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: read
+  reason: Specify which nonnegative representatives to take, including zero.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Interpret greatest and least in the divisibility order.
+source:
+  path: library/evidence/arithmetic-and-order.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: ring.divisibility.duality
+  reason: For two nonzero inputs the complementary factors can also be taken with either sign.
+- relation: illuminates
+  target: ring.gcd.existence-survey
+  reason: The integer example gives both extrema for any signs and also covers zero inputs.

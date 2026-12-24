@@ -1,0 +1,22 @@
+id: ana.asymptotics.watson
+kind: statement
+cluster: ana-asymptotics
+status: draft
+title: Watson's lemma
+gist: The expansion of a function at zero gives, term by term, the expansion of its Laplace transform at infinity.
+body: |-
+  Let $f:(0,\infty)\to\mathbb C$ be measurable and integrable on $(0,1)$, with $|f(t)|\le Ke^{\beta t}$ for $t\ge1$ and constants $K,\beta$. Let $-1<\alpha_0<\alpha_1<\cdots$, and suppose that for every $N$
+  $$f(t)=\sum_{k<N}c_kt^{\alpha_k}+O(t^{\alpha_N})\qquad(t\to0).$$
+  Then
+  $$\int_0^\infty f(t)e^{-\lambda t}\,dt\sim\sum_{k\ge0}c_k\frac{\Gamma(\alpha_k+1)}{\lambda^{\alpha_k+1}}\qquad(\lambda\to\infty).$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.asymptotics.expansion
+  capability: read
+  reason: Know asymptotic expansions.
+- atom: ana.gamma.integral
+  capability: read
+  reason: Know the integral for the gamma function.

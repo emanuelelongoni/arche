@@ -1,0 +1,19 @@
+id: ring.jacobson.lift-unit
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: Lifting a unit modulo the Jacobson radical
+gist: If a class modulo the Jacobson radical is a unit, every representative is already a unit.
+body: Let $R$ be a commutative ring with identity and $J=J(R)$ its Jacobson radical [[ring.jacobson]]. If $u+J$
+  is a unit of $R/J$, then $u$ is a unit of $R$.
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.quotient
+  capability: read
+  reason: Read equality of classes modulo an ideal.
+- atom: ring.jacobson
+  capability: read
+  reason: Identify the ideal modulo which the given class has an inverse.

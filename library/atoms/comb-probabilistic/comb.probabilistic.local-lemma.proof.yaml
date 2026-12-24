@@ -1,0 +1,46 @@
+id: comb.probabilistic.local-lemma.proof
+kind: proof
+cluster: comb-probabilistic
+status: draft
+title: The weight bounds the conditional probability
+gist: Under the condition that other events are avoided, the probability of an event is still at most its weight.
+body: |-
+  *The idea*
+
+  Show more than is needed: the bound $x_i$ holds whatever other events have been avoided.
+
+  *The argument*
+
+  For a set $S$ of indices let $B_S$ be the event that no $A_j$ with $j\in S$ happens.
+
+  *Step 1.* For every $S$ and every $i\notin S$ we have $P(B_S)>0$ and $P(A_i\mid B_S)\le x_i$. Use induction on $|S|$. For $j\in S$ and $S'=S\setminus\{j\}$ we have $P(B_S)=P(B_{S'})(1-P(A_j\mid B_{S'}))\ge P(B_{S'})(1-x_j)>0$. Let $S_1=S\cap D_i=\{j_1,\ldots,j_r\}$ and $S_2=S\setminus D_i$. Then
+  $$P(A_i\mid B_S)\le\frac{P(A_i\mid B_{S_2})}{P(B_{S_1}\mid B_{S_2})}.$$
+  The numerator is $P(A_i)$. The denominator is the product of the numbers $1-P(A_{j_k}\mid B_{S_2\cup\{j_1,\ldots,j_{k-1}\}})$, which are at least $1-x_{j_k}$ by induction. So the quotient is at most $x_i$.
+
+  *Step 2.* We have $P(B_{\{1,\ldots,n\}})\ge\prod_i(1-x_i)$. Write this probability as the product of the numbers $1-P(A_i\mid B_{\{1,\ldots,i-1\}})$.
+
+  *Step 3.* The condition in the example is sufficient. Let $x_i=2P(A_i)\le\frac12$. For numbers in $[0,1]$ we have $\prod(1-x_j)\ge1-\sum x_j$. So $x_i\prod_{j\in D_i}(1-x_j)\ge2P(A_i)\bigl(1-2\cdot\frac14\bigr)=P(A_i)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.probabilistic.local-lemma
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $S$ and every $i\notin S$ we have $P(B_S)>0$ and $P(A_i\mid B_S)\le x_i$.
+  title: Conditional probabilities
+- id: s2
+  output: We have $P(B_{\{1,\ldots,n\}})\ge\prod_i(1-x_i)$.
+  title: The conclusion
+  after:
+  - s1
+- id: s3
+  output: The condition in the example is sufficient.
+  title: The example
+  after:
+  - s2

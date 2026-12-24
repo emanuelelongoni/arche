@@ -1,0 +1,47 @@
+id: ring.sets.strict-reflects.witness
+kind: witness
+cluster: ordered-sets
+status: draft
+title: Adding coordinates in the product order
+gist: Coordinate sum increases strictly along comparable distinct pairs but identifies two incomparable points.
+body: |-
+  *The example*
+
+  Order $\mathbb N^2$ coordinatewise and take $w(a,b)=a+b$ with the usual order on $\mathbb N$. Raising either coordinate without lowering the other increases the sum. Exchanging the coordinates can leave the sum unchanged.
+
+  *The argument*
+
+  *Step 1.* The weight $w$ is strictly order-preserving. If $(a,b)<(c,d)$ in [[grp.order.product-order]], then $a\le c$, $b\le d$ and at least one inequality is strict. Hence $a+b<c+d$, exactly the test in [[ring.sets.strict]].
+
+  *Step 2.* The map fails to reflect order. We have $w(1,0)=1=w(0,1)$, yet $(1,0)\nleq(0,1)$ because $1\nleq0$. The image comparison therefore fails the reflection test of [[grp.order.order-preserving-map]]. $\blacksquare$
+requires:
+- atom: grp.order.product-order
+  capability: read
+  reason: Separate the coordinate comparisons before adding them.
+- atom: ring.sets.strict
+  capability: apply
+  reason: Check the hypothesis on every strictly ordered pair.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Test reflection on equal sums.
+source:
+  path: library/evidence/lattice-examples.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check all strict pairs
+  output: The weight $w$ is strictly order-preserving.
+- id: s2
+  title: Find an extra comparison
+  output: The map fails to reflect order.
+lean:
+  path: lean/Arche/Lessons/Rings/StrictMaps.lean
+  declaration: Arche.StrictMaps.collapsed
+  scope: Show strict monotonicity on the full product and disprove reflection at the two unit vectors.
+refutes: ring.sets.strict-reflects

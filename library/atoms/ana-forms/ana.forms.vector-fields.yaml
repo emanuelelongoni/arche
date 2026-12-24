@@ -1,0 +1,23 @@
+id: ana.forms.vector-fields
+kind: statement
+cluster: ana-forms
+status: draft
+title: Gradient, rotation and divergence
+gist: The three operators for fields in space are one operator, applied to forms of degree zero, one and two.
+body: |-
+  Let $U\subseteq\mathbb R^3$ be open. For a smooth vector field $F=(F_1,F_2,F_3)$ on $U$ let
+  $$\omega_F^1=F_1dx+F_2dy+F_3dz,\qquad\omega_F^2=F_1\,dy\wedge dz+F_2\,dz\wedge dx+F_3\,dx\wedge dy.$$
+  Let $\operatorname{grad}f$ be the vector of the partial derivatives of $f$, and
+  $$\operatorname{rot}F=\Bigl(\frac{\partial F_3}{\partial y}-\frac{\partial F_2}{\partial z},\ \frac{\partial F_1}{\partial z}-\frac{\partial F_3}{\partial x},\ \frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\Bigr).$$
+
+  (a) $df=\omega^1_{\operatorname{grad}f}$, $d\omega_F^1=\omega^2_{\operatorname{rot}F}$ and $d\omega_F^2=\operatorname{div}F\;dx\wedge dy\wedge dz$. So $\operatorname{rot}\operatorname{grad}f=0$ and $\operatorname{div}\operatorname{rot}F=0$.
+
+  (b) Let $tx\in U$ for $x\in U$ and $0\le t\le1$. If $\operatorname{rot}F=0$, then $F=\operatorname{grad}f$ with $f(x)=\int_0^1\langle F(tx),x\rangle\,dt$. If $\operatorname{div}F=0$, then $F=\operatorname{rot}A$ with $A(x)=\int_0^1t\,F(tx)\times x\,dt$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.poincare
+  capability: read
+  reason: Know Poincaré's lemma.

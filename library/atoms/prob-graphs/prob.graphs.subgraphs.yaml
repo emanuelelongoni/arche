@@ -1,0 +1,23 @@
+id: prob.graphs.subgraphs
+kind: statement
+cluster: prob-graphs
+status: draft
+title: When does a given small graph appear?
+gist: The densest part of a small graph decides when it appears in a random graph.
+body: |-
+  Let $H$ be a graph with $v(H)$ vertices and $e(H)\ge1$ edges, and let
+  $$m(H)=\max\Bigl\{\frac{e(J)}{v(J)}:J\subseteq H,\ v(J)\ge1\Bigr\}.$$
+  Then $n^{-1/m(H)}$ is a threshold for the property that $G(n,p)$ contains a copy of $H$.
+
+  For example $\frac1n$ is the threshold for a triangle, and $n^{-2/3}$ for four vertices that are all joined.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.graphs.model
+  capability: read
+  reason: Know random graphs and thresholds.
+- atom: prob.finite.second-moment
+  capability: read
+  reason: Know the bound by the variance.

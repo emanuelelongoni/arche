@@ -1,0 +1,24 @@
+id: ana.variations.jacobi
+kind: statement
+cluster: ana-variations
+status: draft
+title: Jacobi's conjugate points
+gist: A solution of the equation is a minimum for small changes only as long as no neighbouring solution from the
+  same starting point meets it again.
+body: |-
+  Let $P$ be continuously differentiable and positive and $R$ continuous on $[a,b]$. For continuous, piecewise continuously differentiable $\eta$ with $\eta(a)=\eta(b)=0$ let
+  $$Q(\eta)=\int_a^b(P\eta'^2+R\eta^2)\,dt.$$
+  Let $u$ be the solution of $(Pu')'=Ru$ with $u(a)=0$, $u'(a)=1$. The zeros of $u$ in $(a,b]$ are the points *conjugate* to $a$.
+
+  We have $Q(\eta)>0$ for all $\eta\ne0$ if and only if there is no conjugate point in $(a,b]$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.variations.euler-lagrange
+  capability: read
+  reason: Know the first variation.
+- atom: ana.contract.picard
+  capability: read
+  reason: Know linear differential equations.

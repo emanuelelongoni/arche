@@ -2,12 +2,33 @@ id: grp.products.false-semidirect-needs-only-a-map
 kind: refuted-claim
 cluster: products
 status: draft
+title: A map into $\operatorname{Aut}(N)$ that is not a homomorphism need not give a group
+gist: The twisted rule on pairs can fail to be associative when the automorphisms are assigned to the elements of $H$ without respecting products.
 body: |-
-  **False: "any map $\varphi$ from $H$ to $\operatorname{Aut}(N)$ gives a group" (the hypothesis that $\varphi$ is a homomorphism, dropped).**
+  *The false claim*
 
-  *Why it is tempting.* The product formula only uses the automorphisms $\varphi_h$ one at a time, and each is a perfectly good automorphism.
+  Let $N$ and $H$ be groups and let $\varphi$ be any map from $H$ to $\operatorname{Aut}(N)$, not required to be a homomorphism. Then $N \times H$ is a group under the rule $(n_1, h_1)(n_2, h_2) = \bigl(n_1\, \varphi_{h_1}(n_2),\ h_1 h_2\bigr)$ of [[grp.products.semidirect-product]].
+
+  *Why it is tempting*
+
+  The product formula only uses the automorphisms $\varphi_h$ one at a time, and each is a perfectly good automorphism.
+parts:
+- id: claim
+  title: The false claim
+  reason: The definition is kept except that $\varphi$ need no longer turn products in $H$ into composites.
+- id: temptation
+  title: Why it is tempting
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 554
   last: 562
-references: []
+references:
+- grp.products.semidirect-product
+requires:
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: The claim is the definition with one of its hypotheses on $\varphi$ removed, so the reader must know which hypotheses it has.
+relations:
+- relation: contrasts-with
+  target: grp.products.semidirect-product-is-a-group
+  reason: The theorem assumes that phi is a homomorphism from H to Aut(N); the claim drops exactly that.

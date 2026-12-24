@@ -1,0 +1,22 @@
+id: ring.gcd.scale-lcm
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Scaling least common multiples
+gist: Nonzero scaling preserves existence and nonexistence of an lcm and scales the whole lcm set.
+body: |-
+  For a nonempty finite family $A$ in an integral domain $R$ and $0\ne r\in R$,
+  $$\operatorname{lcm}(rA)=r\operatorname{lcm}(A).$$
+  No existence assumption is needed. If either lcm set is empty then both are.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Allow the least common multiple set on either side to be empty.
+relations:
+- target: ring.gcd.zero
+  reason: Scaling the empty lcm set by zero cannot produce the new lcm zero.
+  relation: illuminates

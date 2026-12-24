@@ -1,0 +1,18 @@
+id: ring.noncomm.skolem-noether
+kind: statement
+cluster: ring-noncommutative
+status: draft
+title: The theorem of Skolem and Noether
+gist: Two ways to put a simple algebra into a central simple one differ only by a conjugation.
+body: |-
+  Let $A$ be a central simple algebra of finite dimension over a field $K$ and $B$ a simple $K$-algebra. Let $f,g:B\to A$ be homomorphisms of rings that are the identity on $K$. Then there is a unit $u\in A$ with $g(b)=uf(b)u^{-1}$ for all $b\in B$.
+
+  In particular every automorphism of $A$ that is the identity on $K$ has the form $a\mapsto uau^{-1}$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.central-tensor
+  capability: read
+  reason: Know central simple algebras.

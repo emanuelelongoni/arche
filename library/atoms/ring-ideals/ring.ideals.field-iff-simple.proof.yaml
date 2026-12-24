@@ -1,0 +1,76 @@
+id: ring.ideals.field-iff-simple.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Find an inverse among the multiples
+gist: In a simple commutative ring the multiples of every nonzero element include $1$.
+body: |-
+  *The idea*
+
+  To divide by a nonzero $a$, we want to solve $ra=1$. The hypothesis tells us about ideals, so collect every possible left side in a single set. If this set is an ideal, the presence of $a$ rules out one of the only two possibilities for it. The other possibility puts the desired right side in the set.
+
+  *The argument*
+
+  *Step 1.* If $R$ is a field then it is simple. By [[ring.ideals.field]], a nonzero ideal in a field contains a unit and is therefore the whole field. This accounts for every ideal except the zero ideal.
+
+  *Step 2.* For $a\ne0$, the set $Ra$ is a nonzero two-sided ideal. For the converse suppose $R$ is simple. We have $0=0a$ and $a=1a$. The first identity supplies zero and the second supplies a nonzero member. For $r,s,t\in R$,
+  $$ra-sa=(r-s)a,\qquad t(ra)=(tr)a,\qquad (ra)t=t(ra).$$
+  The first two calculations handle subtraction and left absorption. The last uses commutativity to supply right absorption.
+
+  *Step 3.* If $R$ is simple then it is a field. Simplicity leaves only $Ra=R$. In particular
+  $$1\in Ra\quad\Longrightarrow\quad ra=1\ \text{for some }r\in R.$$
+  Since $ar=ra$, this gives a two-sided inverse for each nonzero $a$. The separate assumption $1\ne0$ supplies the remaining field requirement. Without it the zero ring would pass the simplicity test. $\blacksquare$
+requires:
+- atom: ring.ideals.field
+  capability: apply
+  reason: Dispose of the field direction by the classification of its ideals.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Use subtraction and both product tests for the multiples.
+- atom: ring.ideals.simple
+  capability: apply
+  reason: Force the nonzero ideal of multiples to contain $1$.
+- atom: ring.witt.field
+  capability: apply
+  reason: Combine the inverse equation with nontriviality.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+proves: ring.ideals.field-iff-simple
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Start from a field
+  output: If $R$ is a field then it is simple.
+- id: s2
+  title: Collect the multiples
+  output: For $a\ne0$, the set $Ra$ is a nonzero two-sided ideal.
+- id: s3
+  title: Solve the inverse equation
+  output: If $R$ is simple then it is a field.
+  after:
+  - s2
+hypotheses:
+- hypothesis: R is commutative with identity.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The identity differs from zero.
+  used_in:
+  - s3
+- hypothesis: In the forward direction R is a field.
+  used_in:
+  - s1
+- hypothesis: In the reverse direction R is simple.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/BasicIdeals.lean
+  declaration: Arche.BasicIdeals.criterion
+  scope: States the field axioms remaining in a nontrivial commutative ring. The reverse implication constructs
+    the ideal of multiples and extracts an inverse.

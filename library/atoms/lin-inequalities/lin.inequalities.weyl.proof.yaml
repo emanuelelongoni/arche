@@ -1,0 +1,49 @@
+id: lin.inequalities.weyl.proof
+kind: proof
+cluster: lin-inequalities
+status: draft
+title: Three subspaces with a common vector
+gist: Subspaces on which the three matrices are controlled are so large that they have a vector in common.
+body: |-
+  *The idea*
+
+  On the span of the eigenvectors for the smaller eigenvalues of $A$ the form $\langle Av,v\rangle$ is small. Find one vector that is good for $A$, $B$ and $A+B$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $U_A$ be the span of eigenvectors of $A$ for $\lambda_i(A),\ldots,\lambda_n(A)$, from an orthonormal basis of eigenvectors. For unit vectors $v\in U_A$ we have $\langle Av,v\rangle\le\lambda_i(A)$. Let $U_B$ be the corresponding space for $\lambda_j(B),\ldots,\lambda_n(B)$, and let $U$ be the span of eigenvectors of $A+B$ for its first $i+j-1$ eigenvalues. For unit vectors $v\in U$ we have $\langle(A+B)v,v\rangle\ge\lambda_{i+j-1}(A+B)$. The dimensions are $n-i+1$, $n-j+1$ and $i+j-1$, with the sum $2n+1$. So the intersection of the three spaces has at least the dimension $2n+1-2n=1$. A unit vector in it gives the inequality.
+
+  *Step 2.* Part (b) holds. Apply part (a) to $-A$ and $-B$, with $\lambda_k(-A)=-\lambda_{n+1-k}(A)$. For the indices $i'=n+1-i$ and $j'=n+1-j$ we have $i'+j'\le n+1$, and $n+1-(i'+j'-1)=i+j-n$.
+
+  *Step 3.* Part (c) holds. Take $j=1$ in part (a) and $j=n$ in part (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: lin.inequalities.weyl
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Upper bounds
+- id: s2
+  output: Part (b) holds.
+  title: Lower bounds
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The special cases
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Inequalities/Weyl.lean
+  declaration: Arche.Lessons.Inequalities.Weyl.weyl
+  scope: Three intersecting spectral subspaces give the upper bound, and reversed bases for the negatives give the
+    lower bound. Endpoint indices yield both special bounds, positive semidefinite monotonicity and the absolute
+    estimate, with zero-based indexing.

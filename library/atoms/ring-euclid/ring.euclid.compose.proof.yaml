@@ -1,0 +1,71 @@
+id: ring.euclid.compose.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Which comparisons determine division?
+gist: Strict increase preserves and reflects all comparisons of norm values, leaving the same quotients
+  and remainders available.
+body: |-
+  *The idea*
+
+  The product test compares two values weakly and the remainder test compares two values strictly. Gaps between consecutive values play no role in either test, so even a map that skips infinitely many integers can work.
+
+  *The argument*
+
+  *Step 1.* Both kinds of comparison survive in both directions. If $m\le n$, equality or strict increase gives $f(m)\le f(n)$. Conversely $m>n$ would give $f(m)>f(n)$. Negating the reverse weak inequality now gives
+  $$m<n\quad\Longleftrightarrow\quad f(m)<f(n).$$
+  When applying these equivalences to $\delta$, we need them only for the values that $\delta$ attains.
+
+  *Step 2.* The product tests are equivalent. Put $\epsilon=f\circ\delta$. For nonzero $a,b$, the domain condition [[ring.forced.domain]] ensures $ab\ne0$, so the weak comparison gives
+  $$\delta(a)\le\delta(ab)\quad\Longleftrightarrow\quad\epsilon(a)\le\epsilon(ab),$$
+  so each function is a norm whenever the other is.
+
+  *Step 3.* Each admissible division for either function works for the other. For $a\ne0$ and arbitrary $b$, a representation $b=qa+r$ with $r=0$ works unchanged. For $r\ne0$ the strict comparison gives
+  $$\delta(r)<\delta(a)\quad\Longleftrightarrow\quad\epsilon(r)<\epsilon(a).$$
+  Hence the same $q,r$ witness division either way. Together with the product test this proves the pair equivalence [[ring.euclid.norm]]. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 9
+  last: 9
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Separate exact division from strict decrease for a nonzero remainder.
+- atom: ring.forced.domain
+  reason: Evaluate both functions on the nonzero product ab.
+  capability: apply
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Recover the order
+  output: Both kinds of comparison survive in both directions.
+  after: []
+- id: s2
+  title: Products
+  output: The product tests are equivalent.
+  after:
+  - s1
+- id: s3
+  title: Remainders
+  output: Each admissible division for either function works for the other.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.compose
+  scope: Both directions via reindex, preserving weak comparisons and reflecting their negations.
+proves: ring.euclid.compose
+hypotheses:
+- hypothesis: The map f is strictly increasing.
+  used_in:
+  - s1
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s2

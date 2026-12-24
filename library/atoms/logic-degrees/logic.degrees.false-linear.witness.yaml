@@ -1,0 +1,27 @@
+id: logic.degrees.false-linear.witness
+kind: witness
+cluster: logic-degrees
+status: draft
+title: Two sets built against each other
+gist: A pair of sets that defeats all programs in both directions cannot be ranked.
+body: |-
+  Take $A$ and $B$ from [[logic.degrees.incomparable]]. Then $A\not\le_TB$ and $B\not\le_TA$. By [[logic.degrees.friedberg-muchnik]] there are even two listable sets with this property.
+
+  *What is true*
+
+  Any two degrees have a least upper bound, given by the set $\{2x:x\in A\}\cup\{2x+1:x\in B\}$: both sets are computable from it, and it is computable from each set from which both are. The claim is also close to experience, since the undecidable problems of ordinary mathematics that are listable have so far usually turned out to have the degree of the halting problem.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: logic.degrees.false-linear
+requires:
+- atom: logic.degrees.false-linear
+  capability: read
+  reason: Ask for two sets that do not help each other.
+- atom: logic.degrees.incomparable
+  capability: apply
+  reason: Take two sets that cannot be computed from each other.
+parts:
+- id: what-is-true
+  title: What is true

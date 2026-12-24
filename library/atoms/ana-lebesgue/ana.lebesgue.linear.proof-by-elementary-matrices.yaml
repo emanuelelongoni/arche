@@ -1,0 +1,50 @@
+id: ana.lebesgue.linear.proof-by-elementary-matrices
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: Three simple kinds of maps
+gist: The factor is multiplicative, so it is enough to compute it for row operations.
+body: |-
+  *The idea*
+
+  The map $E\mapsto\lambda(AE)$ is a translation invariant measure.
+
+  *The argument*
+
+  *Step 1.* For each invertible $A$ there is $c(A)$ with $\lambda(AE)=c(A)\lambda(E)$ for all $E$, and $c(AB)=c(A)c(B)$. We have $A(E+x)=AE+Ax$, and $A[0,1)^n$ is bounded. Use [[ana.lebesgue.unique]].
+
+  *Step 2.* We have $c(A)=|\det A|$. Both sides are multiplicative, and $A$ is a product of elementary matrices. So let $A$ be elementary, and let $Q=[0,1)^n$. If $A$ exchanges two coordinates, $AQ=Q$, and $c(A)=1$. If $A$ multiplies one coordinate by $a\ne0$, $AQ$ is a box with the volume $|a|$. The other matrices, which add a multiple of one coordinate to another one, are products of such matrices and of $S(x)=(x_1+x_2,x_2,\ldots,x_n)$. Divide $SQ$ into the parts with $x_1<1$ and $x_1\ge1$, and move the second part by $-1$ in the first coordinate. Together they fill $Q$ exactly once. So $c(S)=1=\det S$.
+
+  *Step 3.* If $A$ is not invertible, $V=A\mathbb R^n$ is a subspace different from $\mathbb R^n$. Let $e\notin V$, and let $K$ be the part of $V$ in a ball. The sets $K+\frac1me$ for $m=1,2,\ldots$ are disjoint, have the same measure, and lie in one ball. So $\lambda(K)=0$. As $V$ is a countable union of such $K$, $\lambda(V)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.linear
+requires:
+- atom: ana.lebesgue.unique
+  capability: apply
+  reason: Show that there is one factor for all sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each invertible $A$ there is $c(A)$ with $\lambda(AE)=c(A)\lambda(E)$ for all $E$, and $c(AB)=c(A)c(B)$.
+  title: One factor
+- id: s2
+  output: We have $c(A)=|\det A|$.
+  title: Elementary matrices
+  after:
+  - s1
+- id: s3
+  output: If $A$ is not invertible, $V=A\mathbb R^n$ is a subspace different from $\mathbb R^n$.
+  title: Subspaces
+lean:
+  path: lean/Arche/Lessons/LebesgueMeasure/LinearElementary.lean
+  declaration: Arche.Lessons.LebesgueMeasure.LinearElementary.elementary
+  scope: Uniqueness gives the multiplier, computed by interval lengths and cutting and translating a unit shear,
+    with diagonal conjugation for arbitrary shears. Diagonal-transvection induction needs no swaps, which are checked
+    separately, and bounded disjoint translates give null singular range.

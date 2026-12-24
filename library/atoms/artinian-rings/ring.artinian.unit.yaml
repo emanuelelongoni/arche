@@ -1,0 +1,23 @@
+id: ring.artinian.unit
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Zero divisors are nonunits
+gist: A unit cannot annihilate a nonzero element on either side.
+body: Let $a$ be a unit [[ring.multiples-and-powers]] in a ring with identity [[ring.divisors.ring]], possibly
+  noncommutative. For every $b\ne0$, both $ab\ne0$ and $ba\ne0$. Thus every left or right zero divisor [[ring.divisors.roman]]
+  is a nonunit.
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.multiples-and-powers
+  capability: read
+  reason: Require a two-sided inverse for the proposed unit.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Allow different left and right multiplication maps.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Test each order of multiplication against a nonzero element.

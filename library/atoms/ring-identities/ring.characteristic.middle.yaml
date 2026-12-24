@@ -1,0 +1,17 @@
+id: ring.characteristic.middle
+kind: statement
+cluster: ring-identities
+status: draft
+title: Prime divisibility of the middle binomial coefficients
+gist: Every interior entry in a prime row of Pascal’s triangle is a multiple of that prime.
+body: Let $p$ be prime and $k$ an integer with $0<k<p$. Then $p\mid\binom{p}{k}$.
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires: []
+relations:
+- relation: illuminates
+  target: grp.sylow.binomial-congruence.proof-freshman-power
+  reason: The coefficient comparison for powers of one plus an indeterminate uses the same divisibility via
+    factorials.

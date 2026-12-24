@@ -1,0 +1,31 @@
+id: ana.ode.false-sum.witness
+kind: witness
+cluster: ana-ode
+status: draft
+title: Two matrices with one entry
+gist: Two nilpotent matrices have simple exponentials, but their sum does not.
+body: |-
+  Let $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$. Then $A^2=B^2=0$, so
+  $$\exp(A)\exp(B)=\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&0\\1&1\end{pmatrix}=\begin{pmatrix}2&1\\1&1\end{pmatrix}.$$
+  The matrix $A+B$ is symmetric with $(A+B)^2=1$, and $\exp(A+B)$ has equal entries on the diagonal. So the two are different.
+
+  *What is true*
+
+  The formula holds for $AB=BA$ [[ana.ode.exponential]]. In general $\exp(A)\exp(B)$ and $\exp(A+B)$ have the same determinant [[ana.ode.determinant]].
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: ana.ode.false-sum
+requires:
+- atom: ana.ode.false-sum
+  capability: read
+  reason: Test the claim on two small matrices.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/LinearOde/FalseSum.lean
+  declaration: Arche.Lessons.LinearOde.FalseSum.counterexample
+  scope: Truncates both square-zero exponentials and computes their product. Commutation with the coordinate swap
+    forces equal diagonal entries for the exponential of the sum while the product has unequal diagonal entries.

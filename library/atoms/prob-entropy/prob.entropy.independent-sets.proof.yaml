@@ -1,0 +1,46 @@
+id: prob.entropy.independent-sets.proof
+kind: proof
+cluster: prob-entropy
+status: draft
+title: One question for each vertex
+gist: Each vertex on one side asks whether all its neighbours are unoccupied, and the entropy is estimated with
+  this single bit.
+body: |-
+  *The idea*
+
+  Choose an independent set $I$ at random. Whether a vertex $v\in A$ may be in $I$ depends only on whether $I$ contains a neighbour of $v$.
+
+  *The argument*
+
+  Let $I$ be uniformly distributed among all independent sets, and let $I_v$ be $1$ if $v\in I$ and $0$ otherwise. For a set $M$ of vertices let $I_M$ consist of the $I_v$ with $v\in M$. Let $N(v)$ be the set of the neighbours of $v$.
+
+  *Step 1.* $H(I)\le\sum_{v\in A}\bigl(\frac1dH(I_{N(v)})+H(I_v\mid I_{N(v)})\bigr)$. We have $H(I)=H(I_B)+H(I_A\mid I_B)$. Every vertex of $B$ lies in exactly $d$ of the sets $N(v)$ with $v\in A$. By Shearer's inequality $H(I_B)\le\frac1d\sum_vH(I_{N(v)})$. Moreover $H(I_A\mid I_B)\le\sum_vH(I_v\mid I_B)\le\sum_vH(I_v\mid I_{N(v)})$.
+
+  *Step 2.* For each $v\in A$ the summand is at most $\frac1d\log_2(2^{d+1}-1)$. Let $q$ be the probability that $I$ contains no neighbour of $v$. If it contains one, $I_v=0$. So $H(I_v\mid I_{N(v)})\le q$. First tell whether $I_{N(v)}$ is $0$ everywhere, and then which of the other $2^d-1$ values it has. So $H(I_{N(v)})\le h(q)+(1-q)\log_2(2^d-1)$ with $h(q)=q\log_2\frac1q+(1-q)\log_2\frac1{1-q}$. So $d$ times the summand is at most
+  $$q\log_2\frac{2^d}q+(1-q)\log_2\frac{2^d-1}{1-q}\le\log_2\bigl(2^d+2^d-1\bigr),$$
+  since the logarithm is concave. There are $n$ summands, and $H(I)$ is the logarithm of the number of the independent sets.
+
+  A complete bipartite graph with $d$ vertices on each side has $2^d+2^d-1$ independent sets. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.entropy.independent-sets
+requires:
+- atom: prob.finite.shearer
+  capability: apply
+  reason: Distribute the entropy of one side to the neighbourhoods.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $H(I)\le\sum_{v\in A}\bigl(\frac1dH(I_{N(v)})+H(I_v\mid I_{N(v)})\bigr)$.
+  title: Divide the entropy
+- id: s2
+  output: For each $v\in A$ the summand is at most $\frac1d\log_2(2^{d+1}-1)$.
+  title: One vertex
+  after:
+  - s1

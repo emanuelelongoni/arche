@@ -1,0 +1,23 @@
+id: ring.ideals.zero-product-rationals
+kind: example
+cluster: ring-ideals
+status: draft
+title: Rational addition with zero multiplication
+gist: The rationals with every product zero form a nonzero commutative ring without identity.
+body: |-
+  Keep ordinary addition on $\mathbb Q$ and set $s*t=0$ for every $s,t\in\mathbb Q$. This is an example of a ring without identity. For instance, $(2/3)*(3/2)=0$, even though the usual rational product is $1$.
+
+  The additive group is unchanged. Multiplication is symmetric and every triple product is zero, so it is associative. In either distributive law the product on one side is zero and the sum on the other is $0+0$. No element can act as an identity because $u*1=0\ne1$ for every $u$.
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.nonunital-generator
+  capability: read
+  reason: Recognise the nonunital convention before asking about ideals.
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalExamples.lean
+  declaration: Arche.PrincipalExamples.zeroRingLaws
+  scope: The constant zero operation on the additive rationals is associative, commutative and distributive
+    on both sides, with no identity and a proper zero subgroup.

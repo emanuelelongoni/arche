@@ -1,0 +1,53 @@
+id: x.ana.gamma.largest-ball.solution
+kind: solution
+cluster: ana-gamma
+status: draft
+title: Two dimensions at a time
+gist: The quotient of volumes two dimensions apart is very simple.
+body: |-
+  *The answer*
+
+  It is largest for $n=5$, and the limit is $0$.
+
+  *The argument*
+
+  *Step 1.* For $n\ge3$ we have $\frac{V_n}{V_{n-2}}=\frac{2\pi}n$, because $\Gamma\bigl(\frac n2+1\bigr)=\frac n2\Gamma\bigl(\frac n2\bigr)$.
+
+  *Step 2.* The largest value is $V_5$. The quotient is greater than $1$ for $n\le6$ and less than $1$ for $n\ge7$. So $V_1<V_3<V_5>V_7>\cdots$ and $V_2<V_4<V_6>V_8>\cdots$. Finally $V_5=\frac{8\pi^2}{15}>5.2$ and $V_6=\frac{\pi^3}6<5.2$.
+
+  *Step 3.* For $n\ge13$ the quotient is less than $\frac12$. So $V_n\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ana.gamma.largest-ball
+requires:
+- atom: ana.gamma.ball
+  capability: apply
+  reason: Compute the quotient of two volumes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge3$ we have $\frac{V_n}{V_{n-2}}=\frac{2\pi}n$, because $\Gamma\bigl(\frac n2+1\bigr)=\frac n2\Gamma\bigl(\frac
+    n2\bigr)$.
+  title: Quotients
+- id: s2
+  output: The largest value is $V_5$.
+  title: The largest value
+  after:
+  - s1
+- id: s3
+  output: For $n\ge13$ the quotient is less than $\frac12$.
+  title: The limit
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/GammaFunction/LargestBall.lean
+  declaration: Arche.Lessons.GammaFunction.LargestBall.largestVolume
+  scope: The cited volume formula gives the two-step ratios, the comparison of the peaks in dimensions five and
+    six, and a geometric tail bound. Dimension five is the unique maximizer among positive dimensions and the volumes
+    tend to zero.

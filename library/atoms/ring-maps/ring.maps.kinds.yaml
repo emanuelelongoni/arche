@@ -1,0 +1,36 @@
+id: ring.maps.kinds
+kind: definition
+cluster: ring-maps
+status: draft
+title: Kinds of ring maps
+gist: Injectivity, surjectivity and bijectivity distinguish embeddings, surjections and isomorphisms.
+body: |-
+  Let $f:R\to S$ be a ring homomorphism [[ring.forced.map]].
+
+  - If $f$ is injective [[ring.divisors.injective]], call it a **monomorphism** or **embedding**. Then $R$ embeds in $S$.
+  - If every element of $S$ occurs as $f(r)$, call $f$ **surjective**. In the terminology used here for elementary algebra this is also called an **epimorphism**.
+  - A bijective $f$ is an **isomorphism**, written $f:R\cong S$. Its existence means $R$ and $S$ are isomorphic, written $R\cong S$.
+  - If $S=R$, then $f$ is an **endomorphism** of $R$. A bijective endomorphism is an **automorphism**.
+
+  These names parallel [[grp.homs.kinds-of-homomorphism]]. To avoid ambiguity, use *surjective* for the condition on values. The categorical meaning of epimorphism [[cat.cancel.epi]] asks instead whether maps out of $S$ can be distinguished after composition with $f$.
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Require the same three preservation rules in each class of maps.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Read injectivity as the absence of collisions.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Distinguish cancellation under composition from hitting every element.
+relations:
+- target: grp.homs.kinds-of-homomorphism
+  relation: illuminates
+  reason: The corresponding group names impose the same conditions on the underlying functions.
+- target: ring.maps.epic
+  relation: illuminates
+  reason: The inclusion of the integers in the rationals separates the two senses of epimorphism.

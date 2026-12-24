@@ -1,0 +1,33 @@
+id: x.nt.squares.two-representations
+kind: problem
+cluster: nt-squares
+status: draft
+title: Factorising with two representations
+gist: An odd number that is a sum of two squares in two ways reveals its factors.
+body: |-
+  Let $n$ be an odd integer with
+  $$n=a^2+b^2=c^2+d^2,$$
+  where $a,b,c,d\ge0$, the numbers $a$ and $c$ are odd, $b$ and $d$ are even, and $(a,b)\ne(c,d)$.
+
+  (a) By [[nt.squares.unique]] the number $n$ is not prime. Show more: the greatest common divisor of $n$ and $ad-bc$ is a divisor $g$ of $n$ with $1<g<n$.
+
+  (b) Use $1000009=3^2+1000^2=235^2+972^2$ to factorise $1000009$ by hand.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.squares.brahmagupta
+  capability: read
+  reason: Multiply the two representations.
+- atom: nt.squares.unique
+  capability: read
+  reason: Know what two representations say about a prime.
+exercises:
+- atom: nt.squares.unique.proof
+  capability: reconstruct
+- atom: nt.squares.brahmagupta
+  capability: apply
+cue: hinted
+difficulty:
+- idea

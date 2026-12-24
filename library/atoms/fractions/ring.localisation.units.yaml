@@ -1,0 +1,19 @@
+id: ring.localisation.units
+kind: statement
+cluster: fractions
+status: draft
+title: Inverting permitted denominators
+gist: The image of every denominator is a unit with inverse given by the reversed pair.
+body: |-
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a multiplicative set [[ring.spec.multiplicative]]. Use the classes $a/m$ in the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]]. If $m\in M$, then $m/1$ is a unit, meaning an element with a two-sided multiplicative inverse. Its inverse is $1/m$.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Allow both $m$ and $1$ as denominators when interchanging the entries of a fraction.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Interpret the two classes and their product.

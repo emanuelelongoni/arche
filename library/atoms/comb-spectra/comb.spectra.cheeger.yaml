@@ -1,0 +1,19 @@
+id: comb.spectra.cheeger
+kind: statement
+cluster: comb-spectra
+status: draft
+title: Cheeger's inequality for graphs
+gist: The second eigenvalue of the Laplace matrix is small exactly if the graph has a narrow bottleneck.
+body: |-
+  Let $G$ be regular of degree $d\ge1$ with $n\ge2$ vertices, and let $\nu=\frac{\mu_2}d$, where $0=\mu_1\le\mu_2\le\cdots$ are the eigenvalues of the Laplace matrix. For a set $S$ of vertices let $\partial S$ be the set of the edges with exactly one end in $S$. Let
+  $$h=\min\Bigl\{\frac{|\partial S|}{d\,|S|}:0<|S|\le\frac n2\Bigr\}.$$
+  Then
+  $$\frac\nu2\le h\le\sqrt{2\nu}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.laplace
+  capability: read
+  reason: Know the quadratic form of the Laplace matrix.

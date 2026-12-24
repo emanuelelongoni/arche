@@ -1,0 +1,18 @@
+id: ana.integral.uniform-limit
+kind: statement
+cluster: ana-integral
+status: draft
+title: Uniform limits pass through the integral
+gist: If the graphs come close everywhere at once, so do the areas.
+body: |-
+  Let $f_1,f_2,\ldots$ be integrable functions on $[a,b]$ that converge *uniformly* to $f$: for every $\varepsilon>0$ there is $N$ with $|f_n(x)-f(x)|\le\varepsilon$ for all $n\ge N$ and all $x\in[a,b]$. Then $f$ is integrable and
+  $$\int_a^bf_n(x)\,dx\to\int_a^bf(x)\,dx.$$
+  If all $f_n$ are continuous, so is $f$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.rules
+  capability: read
+  reason: Know how integrals respect inequalities.

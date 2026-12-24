@@ -1,0 +1,22 @@
+id: fld.galois.primitive.comparison
+kind: comparison
+cluster: fld-galois
+status: draft
+title: A computation or a count of fields
+gist: One proof finds a generator with a greatest common divisor, and the other shows that the bad elements do not
+  fill the field.
+body: |-
+  The proof by exceptions [[fld.galois.primitive.proof-by-exceptions]] can be carried out by hand. It says exactly which numbers $c$ must be avoided. It does not use Galois theory, so it may be used to build this theory.
+
+  The proof by intermediate fields [[fld.galois.primitive.proof-by-intermediate-fields]] uses the correspondence, which must then be proved without primitive elements. It shows the true reason: a finite extension has a primitive element if and only if it has finitely many intermediate fields. This was found by Steinitz, and it is also correct for extensions that are not separable.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- fld.galois.primitive.proof-by-exceptions
+- fld.galois.primitive.proof-by-intermediate-fields
+requires:
+- atom: fld.galois.primitive
+  capability: read
+  reason: Know primitive elements.

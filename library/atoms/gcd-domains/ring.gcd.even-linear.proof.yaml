@@ -1,0 +1,110 @@
+id: ring.gcd.even-linear.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: A missing linear coefficient obstructs leastness
+gist: The bounded multiples are $\pm4X$, yet neither divides the common multiple $2X^3$.
+body: |-
+  *The idea*
+
+  The missing polynomial $X$ blocks division of $2X$ by $2$. Its square and cube are allowed, so $2X^3$ is a new common multiple. An lcm would have to divide the product $4X$ as well, and there are so few divisors of that product that the two requirements can be tested exhaustively.
+
+  *The argument*
+
+  *Step 1.* The set $S$ is a subring and an integral domain. The linear coefficient of a product is $p_0q_1+p_1q_0$ by formal multiplication in [[ring.content.polynomials]], so evenness is preserved. Addition and negatives preserve it too, and $0,1$ have zero linear coefficient. This gives a subring by [[ring.seq.roman]]. It inherits $1\ne0$ and absence of zero divisors from [[ring.content.domain]] over the integer domain [[ring.forced.domain]].
+
+  *Step 2.* The divisors of $4X$ in $S$ are $\pm1,\pm2,\pm2X,\pm4X$. The constant coefficient of a product is the product of the constant coefficients, so at least one factor has constant term zero because the integers form a domain by [[ring.forced.domain]]. This factor contains $X$. Cancelling $X$ by [[ring.quadratic.cancellation]] in the domain [[ring.content.domain]] leaves a product equal to $4$. Since degrees add by [[ring.content.polynomials]], both remaining factors must be constants. The original factors are therefore $c$ and $dX$. Thus $cd=4$ and $d$ must be even. Up to simultaneous sign change the only possibilities are
+  $$4X=1\cdot4X=2\cdot2X.$$
+  Both orders are allowed, so the list includes the two units.
+
+  *Step 3.* Neither $2$ nor $2X$ divides the other. In $\mathbb Z[X]$ the quotient of $2X$ by $2$ can only be $X$ by [[ring.quadratic.cancellation]]. Its linear coefficient is odd. Conversely $2X$ cannot divide $2$ since any product with $2X$ has zero constant coefficient.
+
+  *Step 4.* The two entries are irreducible. They are nonzero and neither is a unit, since a unit divides everything. A divisor of either entry divides $4X$. By the list and the failed divisibilities, a nonunit divisor can only be the entry itself or its negative. In any factorization with this first factor, cancellation by [[ring.quadratic.cancellation]] forces the second factor to be $1$ or $-1$. This gives irreducibility by [[ring.content.criteria]].
+
+  *Step 5.* The gcd can be $1$ and the bounded common multiples are exactly $\pm4X$. By irreducibility a nonunit common divisor would differ from each entry by multiplication by a unit. The entries would then divide each other, contrary to $2\nmid2X$. Thus only units are common divisors, giving gcd $1$. For the bounded multiples, a multiple of both entries cannot divide $2$ because $2X\nmid2$. Nor can it divide $2X$ because $2\nmid2X$. Only $\pm4X$ remain, and each is a common multiple dividing the other. Both are therefore restricted least by [[ring.gcd.restricted]].
+
+  *Step 6.* There is no lcm. An lcm must divide the common multiple $4X$, so it must be $4X$ or $-4X$. But
+  $$2X^3=2\cdot X^3=(2X)X^2$$
+  uses two allowed cofactors. In $4Xq$ the cubic coefficient is divisible by $4$, whereas here it is $2$. Neither candidate divides this common multiple. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Check the two nonunits against the factorisation test.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Use the product coefficient formula and the degree sum for the divisor list.
+- atom: ring.seq.roman
+  capability: apply
+  reason: Test subring closure and both constants.
+- atom: ring.content.domain
+  capability: apply
+  reason: Cancel X in the product and nonzero factors in the irreducibility tests.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Start from the integer domain.
+- atom: ring.gcd.restricted
+  capability: read
+  reason: Apply the restricted least test to both signs of the product.
+- atom: ring.quadratic.cancellation
+  capability: apply
+  reason: Cancel the indeterminate and the nonzero constant inside the ambient polynomial domain.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: ring
+  title: Check the coefficient restriction
+  output: The set $S$ is a subring and an integral domain.
+- id: list
+  title: List the complementary factors
+  output: The divisors of $4X$ in $S$ are $\pm1,\pm2,\pm2X,\pm4X$.
+  after:
+  - ring
+- id: separate
+  title: Test the smaller factors
+  output: Neither $2$ nor $2X$ divides the other.
+  after:
+  - ring
+- id: atoms
+  title: Recognise the irreducibles
+  output: The two entries are irreducible.
+  after:
+  - list
+  - separate
+- id: bounds
+  title: Compute both bounds
+  output: The gcd can be $1$ and the bounded common multiples are exactly $\pm4X$.
+  after:
+  - list
+  - separate
+  - atoms
+- id: obstruct
+  title: Test an unbounded multiple
+  output: There is no lcm.
+  after:
+  - bounds
+hypotheses:
+- hypothesis: The coefficients are integers.
+  used_in:
+  - ring
+  - list
+  - obstruct
+- hypothesis: The coefficient of X is even.
+  used_in:
+  - ring
+  - list
+  - separate
+  - obstruct
+lean:
+  path: lean/Arche/Lessons/Rings/EvenLinear.lean
+  declaration: Arche.Rings.EvenLinear.classification
+  scope: S gives the subring. prime_X locates the factor containing X and natDegree_le_of_dvd identifies the
+    two remaining constants. The eight signed possibilities, irreducibility, gcd, bounded set, extra multiple
+    and failure of the lcm are checked.
+proves: ring.gcd.even-linear

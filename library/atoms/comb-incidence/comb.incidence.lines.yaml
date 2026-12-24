@@ -1,0 +1,17 @@
+id: comb.incidence.lines
+kind: statement
+cluster: comb-incidence
+status: draft
+title: Points and lines in any plane
+gist: Because two points have only one common line, n points and n lines cannot meet in all pairs.
+body: |-
+  Let $P$ be a finite set of points and $\mathcal L$ a finite set of lines in the plane $F^2$ over a field $F$. Let $I$ be the number of pairs $(p,\ell)$ with $p\in P$, $\ell\in\mathcal L$ and $p\in\ell$. Then
+  $$I\le|\mathcal L|+|P|\sqrt{|\mathcal L|}\qquad\text{and}\qquad I\le|P|+|\mathcal L|\sqrt{|P|}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.handshake
+  capability: read
+  reason: Know how to count pairs in two ways.

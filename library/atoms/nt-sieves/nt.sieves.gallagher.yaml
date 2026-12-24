@@ -1,0 +1,22 @@
+id: nt.sieves.gallagher
+kind: statement
+cluster: nt-sieves
+status: draft
+title: The larger sieve
+gist: A set that lies in few classes modulo many primes has very few elements, because the differences of its elements
+  have too many divisors.
+body: |-
+  (Gallagher) Let $A$ be a nonempty set of integers in an interval with $N$ integers, $N\ge2$. Let $\mathcal S$ be a finite set of primes, and suppose that for each $p\in\mathcal S$ the elements of $A$ lie in at most $\nu(p)\ge1$ classes modulo $p$. If $\sum_{p\in\mathcal S}\frac{\ln p}{\nu(p)}>\ln N$, then
+  $$|A|\le\frac{\sum_{p\in\mathcal S}\ln p-\ln N}{\sum_{p\in\mathcal S}\frac{\ln p}{\nu(p)}-\ln N}.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.legendre
+  capability: read
+  reason: Know how to count prime factors of products.
+relations:
+- relation: contrasts-with
+  target: nt.sieves.large-arithmetic
+  reason: That bound is better if about half of the classes are allowed, and this one if only few are.

@@ -1,0 +1,26 @@
+id: grp.cosets.factorisation
+kind: definition
+cluster: cosets
+status: draft
+title: Factorisations of a group
+gist: A factorisation expresses every element as a product from two prescribed subgroups.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Interpret the product of two subsets.
+relations:
+- relation: illuminates
+  target: grp.cosets.product-set
+  reason: This separates factorisation from permutability.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: definition
+  title: Covering the group
+  reason: The extra condition distinguishes exact factorisations.
+body: |-
+  *Covering the group*
+
+  Let $H,K$ be subgroups of a group $G$. A *factorisation* $G=HK$ means that for every $g\in G$ there exist $h\in H$ and $k\in K$ with $g=hk$. It is *exact* when also $H\cap K=\{e\}$.
+references: []

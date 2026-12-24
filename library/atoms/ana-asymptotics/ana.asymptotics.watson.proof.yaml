@@ -1,0 +1,55 @@
+id: ana.asymptotics.watson.proof
+kind: proof
+cluster: ana-asymptotics
+status: draft
+title: Only the beginning counts
+gist: The remainder is bounded by a power near zero and by an exponential function further out, and both are easy
+  to integrate.
+body: |-
+  *The idea*
+
+  For large $\lambda$ the factor $e^{-\lambda t}$ lets only small $t$ count.
+
+  *The argument*
+
+  Fix $N$ and let $r(t)=f(t)-\sum_{k<N}c_kt^{\alpha_k}$. There are $\delta\in(0,1]$ and $M$ with $|r(t)|\le Mt^{\alpha_N}$ for $0<t\le\delta$.
+
+  *Step 1.* We have $\int_0^\delta|r(t)|e^{-\lambda t}\,dt\le M\Gamma(\alpha_N+1)\lambda^{-\alpha_N-1}$. Extend the integral of $Mt^{\alpha_N}e^{-\lambda t}$ to $(0,\infty)$ and substitute $s=\lambda t$.
+
+  *Step 2.* There is $K'$ with $\int_\delta^\infty|r(t)|e^{-\lambda t}\,dt\le K'e^{-\lambda\delta}$ for all large $\lambda$. For $t\ge1$ we have $|r(t)|\le K_1e^{\beta_1t}$ with constants $K_1$ and $\beta_1>0$, and $r$ is integrable on $(\delta,1)$. So the integral is at most $e^{-\lambda\delta}\int_\delta^1|r|\,dt+\frac{K_1e^{\beta_1-\lambda}}{\lambda-\beta_1}$ for $\lambda>\beta_1$, and $\delta\le1$.
+
+  *Step 3.* The expansion holds. The terms $c_kt^{\alpha_k}$ have the integrals $c_k\Gamma(\alpha_k+1)\lambda^{-\alpha_k-1}$. By the first two steps the integral of $r(t)e^{-\lambda t}$ is at most a constant times $\lambda^{-\alpha_N-1}$, because $e^{-\lambda\delta}$ is smaller than every power of $\lambda$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.asymptotics.watson
+requires:
+- atom: ana.gamma.integral
+  capability: apply
+  reason: Integrate powers against an exponential function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\int_0^\delta|r(t)|e^{-\lambda t}\,dt\le M\Gamma(\alpha_N+1)\lambda^{-\alpha_N-1}$.
+  title: The remainder near zero
+- id: s2
+  output: There is $K'$ with $\int_\delta^\infty|r(t)|e^{-\lambda t}\,dt\le K'e^{-\lambda\delta}$ for all large
+    $\lambda$.
+  title: The remainder further out
+- id: s3
+  output: The expansion holds.
+  title: The expansion
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Asymptotics/Watson.lean
+  declaration: Arche.Lessons.Asymptotics.Watson.watson
+  scope: For a measurable extension of the complex function, every truncation has the stated gamma coefficients,
+    eventual integrability and the next-power error bound. The proof splits the remainder at the local cutoff and
+    one, integrates the exponential tail and uses exponential decay.

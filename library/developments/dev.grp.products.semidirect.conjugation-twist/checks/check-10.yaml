@@ -1,0 +1,30 @@
+id: dev.grp.products.semidirect.conjugation-twist.check-10
+development: dev.grp.products.semidirect.conjugation-twist
+about:
+  atom: grp.extensions.false-kernel-and-quotient-determine-group
+capability: explain
+form: table
+question: |-
+  Both rows are semidirect products of $\mathbb{Z}/3$ by $\mathbb{Z}/2$, with pairs $(x, j)$, $x \in \mathbb{Z}/3$, $j \in \mathbb{Z}/2$. In $C_3 \rtimes_{-1} C_2$ the product is $(x, j)(y, k) = (x + (-1)^j y,\ j + k)$. In $C_3 \rtimes_{1} C_2$ the action is trivial and the product is $(x, j)(y, k) = (x + y,\ j + k)$. For each group, count the elements of order $2$, of order $3$ and of order $6$.
+table:
+  columns: ['Order $2$', 'Order $3$', 'Order $6$']
+  rows:
+  - label: '$C_3 \rtimes_{-1} C_2$'
+    answers: [3, 2, 0]
+  - label: '$C_3 \rtimes_{1} C_2$'
+    answers: [1, 2, 2]
+explanation: |-
+  In both groups $(1, 0)$ and $(2, 0)$ have order $3$: they lie in $\widehat{N}$, where the product is that of $\mathbb{Z}/3$. The difference is in the three elements $(x, 1)$.
+
+  In $C_3 \rtimes_{-1} C_2$, $(x, 1)(x, 1) = (x - x,\ 0) = (0, 0)$ for every $x$. So $(0, 1)$, $(1, 1)$ and $(2, 1)$ all have order $2$, and with the identity that accounts for all six elements. None has order $6$.
+
+  In $C_3 \rtimes_{1} C_2$, $(x, 1)^k = (kx,\ k)$. So $(0, 1)$ has order $2$, and $(1, 1)$ and $(2, 1)$ have order $6$, the least $k$ divisible by both $3$ and $2$.
+
+  An isomorphism preserves the order of each element, so two isomorphic groups have the same number of elements of each order. The two groups are therefore not isomorphic. Each has a normal subgroup $\widehat{N}$ isomorphic to $\mathbb{Z}/3$ with a complement $\widehat{H}$ isomorphic to $\mathbb{Z}/2$, by the statement on the factors inside a semidirect product. So the two factors, taken as groups, do not determine the semidirect product: here the two homomorphisms from $\mathbb{Z}/2$ to $\operatorname{Aut}(\mathbb{Z}/3)$ give groups that are not isomorphic. This is one example. Nothing in this development says that two different homomorphisms always give groups that are not isomorphic.
+lean:
+  path: lean/Arche/Developments/ProductsSemidirectConjugationTwist/Check10.lean
+  declaration: Arche.Developments.ProductsSemidirectConjugationTwist.Check10.certificate
+  scope: "Counts all six entries by finding the first positive power equal to the identity up to each requested order on all six pairs under each given law. Does not separately prove nonisomorphism."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

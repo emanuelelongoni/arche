@@ -1,0 +1,32 @@
+id: ring.local.prime-power
+kind: example
+cluster: maximal-ideals
+status: draft
+title: Residues modulo a positive power of a prime
+gist: In the integers modulo a positive power of a prime, the multiples of that prime form the unique maximal
+  ideal.
+body: |-
+  Let $p$ be prime and $n\ge1$. In $R=\mathbb Z/p^n\mathbb Z$ a class represented by $a$ is a unit precisely when $a$ is coprime to the modulus by [[grp.foundations.units-mod-n-form-a-group]]. Indeed $ab\equiv1\pmod{p^n}$ is equivalent to $ab+cp^n=1$ for some integer $c$, the Bézout condition. Since the only prime factor of $p^n$ is $p$,
+  $$\gcd(a,p^n)=1\quad\Longleftrightarrow\quad p\nmid a.$$
+  Changing representatives adds a multiple of $p^n$, so divisibility by $p$ is well defined. Thus $N(R)=pR$, an ideal because differences and products by arbitrary classes preserve the factor $p$. By [[ring.local.nonunits]], $R$ is local with maximal ideal $pR$.
+
+  For example, modulo eight the nonunits are $0,2,4,6$. At exponent zero the modulus would be $1$, and the zero ring has no maximal ideal.
+requires:
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Interpret congruences as equations of residue classes.
+- atom: ring.local.nonunits
+  capability: apply
+  reason: Use the ideal of classes divisible by p as the nonunit set.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Convert the unit test modulo a positive integer into a gcd condition.
+source:
+  path: library/evidence/local-criteria.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/LocalCriteria.lean
+  declaration: Arche.LocalCriteria.primeCase
+  scope: ZMod.isUnit_iff_coprime supplies the general residue unit criterion. The proof reduces coprimality
+    with a positive power to coprimality with its prime base, then identifies the ideal of multiples.

@@ -1,0 +1,18 @@
+id: ring.content.field-primes
+kind: statement
+cluster: ring-content
+status: draft
+title: Fields have no prime elements
+gist: Every nonzero element of a field is a unit, ruling out prime elements.
+body: In a field [[ring.witt.field]] $K$ there is no prime element [[ring.content.criteria]].
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Require inverses for all nonzero elements.
+- atom: ring.content.criteria
+  capability: read
+  reason: Exclude zero and units from primality.

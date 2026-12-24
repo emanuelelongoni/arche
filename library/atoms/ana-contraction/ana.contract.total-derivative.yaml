@@ -1,0 +1,26 @@
+id: ana.contract.total-derivative
+kind: definition
+cluster: ana-contraction
+status: draft
+title: The derivative of a map between spaces
+gist: Near a point a differentiable map is almost linear.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open, $f:U\to\mathbb R^m$ and $x\in U$. The map $f$ is *differentiable* at $x$ if there is a linear map $Df(x):\mathbb R^n\to\mathbb R^m$ with
+  $$f(x+h)=f(x)+Df(x)h+r(h),\qquad\frac{|r(h)|}{|h|}\to0\ \text{ as }h\to0.$$
+  It is unique. Its matrix consists of the partial derivatives $\frac{\partial f_i}{\partial x_j}(x)$. The map $f$ is *continuously differentiable* if it is differentiable at every $x\in U$ and the entries of the matrix are continuous functions of $x$.
+
+  The chain rule holds as in one variable, with the same proof: $D(g\circ f)(x)=Dg(f(x))\,Df(x)$.
+
+  If the segment from $x$ to $y$ lies in $U$ and $\|Df\|\le M$ on it, then $|f(y)-f(x)|\le M|y-x|$. This is [[ana.deriv.mean-inequality]] for the function $t\mapsto f(x+t(y-x))$ on $[0,1]$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Know the derivative in one variable.
+relations:
+- relation: generalises
+  target: ana.deriv.derivative
+  reason: There both spaces are the line.

@@ -1,0 +1,18 @@
+id: nt.primes.prime-divisor
+kind: statement
+cluster: nt-primes
+status: draft
+title: Every number from two on has a prime divisor
+gist: The smallest divisor greater than one has no room for a factor of its own.
+body: |-
+  A *prime number* is an integer $p>1$ whose only positive divisors are $1$ and $p$. Let $n\ge2$ be an integer, and let $d$ be the least divisor of $n$ that is greater than $1$.
+
+  (a) The number $d$ is prime. In particular $n$ has a prime divisor.
+
+  (b) If $n$ is not prime, then $d^2\le n$.
+
+  Part (b) limits the search. To decide whether $n$ is prime it is enough to try the divisors up to $\sqrt n$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []

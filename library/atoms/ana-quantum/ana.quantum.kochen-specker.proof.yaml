@@ -1,0 +1,38 @@
+id: ana.quantum.kochen-specker.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Nine is odd
+gist: Each line lies in exactly two frames, so the number of ones counted by frames is even, but it should be nine.
+body: |-
+  *The idea*
+
+  Count the ones over all nine frames.
+
+  *The argument*
+
+  *Step 1.* In the table each row consists of four pairwise orthogonal vectors, and each of the $18$ lines that occur appears in exactly two rows. Here $\bar1$ stands for $-1$.
+  $$\begin{array}{llll}0001&0010&1100&1\bar100\\0001&0100&1010&10\bar10\\1\bar11\bar1&1\bar1\bar11&1100&0011\\1\bar11\bar1&1111&10\bar10&010\bar1\\0010&0100&1001&100\bar1\\1\bar1\bar11&1111&100\bar1&01\bar10\\11\bar11&111\bar1&1\bar100&0011\\11\bar11&\bar1111&1010&010\bar1\\111\bar1&\bar1111&1001&01\bar10\end{array}$$
+  This is checked directly.
+
+  *Step 2.* The function $f$ does not exist. The sum of the values of $f$ over all rows of the table would be $9$. But each line is counted twice, so the sum is even. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.quantum.kochen-specker
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In the table each row consists of four pairwise orthogonal vectors, and each of the $18$ lines that occur
+    appears in exactly two rows.
+  title: The table
+- id: s2
+  output: The function $f$ does not exist.
+  title: Parity
+  after:
+  - s1

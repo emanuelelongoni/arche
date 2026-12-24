@@ -1,0 +1,28 @@
+id: top.knots.diagram
+kind: definition
+cluster: top-knots
+status: draft
+title: Knots and links as diagrams
+gist: A knot is studied through its shadow in the plane, in which each crossing tells which strand lies above.
+body: |-
+  A *link diagram* consists of finitely many closed polygons in the plane, the *components*, which meet each other and themselves only in finitely many points. In each of these points exactly two sides cross, at inner points of both. At each of these *crossings* one of the two sides is marked as the *upper* one. A diagram with one component is a *knot diagram*. It is *oriented* if a direction is chosen on each component. An *arc* is a piece of a component that goes from one lower passage to the next one. A component that never passes below counts as one arc.
+
+  Two diagrams are *equivalent* if one becomes the other by finitely many steps of the following kinds. First, a continuous deformation of the plane, during which the crossings remain. Then *Reidemeister's moves*, which change a diagram only inside a small disc:
+
+  (I) A strand gets or loses a small loop with one crossing.
+
+  (II) Two strands that lie side by side are pushed over each other, so that one lies above the other at two crossings, or the reverse.
+
+  (III) A strand that passes above two others, which cross each other, or below both or between them, is moved across this crossing.
+
+  A *link* is a class of equivalent diagrams, and a *knot* is a class of knot diagrams. The *trivial knot* is the class of a circle without crossings. A diagram is *split* if a closed curve that does not meet it separates two of its components, and a link is split if it has a split diagram.
+
+  Reidemeister proved that two diagrams are equivalent exactly if the closed curves in space that they describe can be deformed into each other. This explains the definition, but we use it nowhere in a proof.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.euler
+  capability: read
+  reason: Know Euler's formula for the faces of a plane figure.

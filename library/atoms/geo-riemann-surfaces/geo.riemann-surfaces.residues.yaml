@@ -1,0 +1,22 @@
+id: geo.riemann-surfaces.residues
+kind: statement
+cluster: geo-riemann-surfaces
+status: draft
+title: The residues add up to zero
+gist: On a compact surface there is no outside, so the residues of a form cancel.
+body: |-
+  Let $\omega$ be a meromorphic one-form on a compact Riemann surface. The sum of its residues is $0$.
+
+  So a function $f\ne0$ that is meromorphic on a compact Riemann surface has as many zeros as poles, counted with orders. And no form has exactly one pole of order one and no other pole.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.form
+  capability: read
+  reason: Know forms and their residues.
+relations:
+- relation: generalises
+  target: ana.elliptic.liouville
+  reason: For a torus this is the theorem on the residues of an elliptic function.

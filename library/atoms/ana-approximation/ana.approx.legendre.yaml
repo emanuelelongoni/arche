@@ -1,0 +1,24 @@
+id: ana.approx.legendre
+kind: statement
+cluster: ana-approximation
+status: draft
+title: Legendre's polynomials
+gist: For the constant weight the orthogonal polynomials are derivatives of the powers of x² − 1.
+body: |-
+  For $n\ge0$ let
+  $$P_n(x)=\frac1{2^nn!}\,\frac{d^n}{dx^n}(x^2-1)^n.$$
+  Then $P_n$ has the degree $n$, $P_n(1)=1$, and
+  $$\int_{-1}^1P_m(x)P_n(x)\,dx=\begin{cases}0&(m\ne n),\\\frac2{2n+1}&(m=n).\end{cases}$$
+  For $n\ge1$ we have $(n+1)P_{n+1}=(2n+1)xP_n-nP_{n-1}$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.approx.orthogonal
+  capability: read
+  reason: Know orthogonal polynomials.
+relations:
+- relation: specialises
+  target: ana.approx.orthogonal
+  reason: This is the interval from −1 to 1 with the weight 1.

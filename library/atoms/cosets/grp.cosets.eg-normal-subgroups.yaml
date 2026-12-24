@@ -3,8 +3,6 @@ kind: example
 cluster: cosets
 status: draft
 body: |-
-  **Example (five normal subgroups).**
-
   - *$A_n$ in $S_n$, for $n \ge 2$.* The sign is multiplicative ([[grp.permutations.sign]]), so $\operatorname{sgn}(\sigma \tau \sigma^{-1}) = \operatorname{sgn}\sigma \cdot \operatorname{sgn}\tau \cdot \operatorname{sgn}(\sigma)^{-1} = \operatorname{sgn}\tau$. A conjugate of an even permutation is even: condition 2 of [[grp.cosets.normal-subgroup]].
   - *The rotations in $D_n$, for $n \ge 3$.* $D_n = \langle r, s \rangle$ and $R = \langle r \rangle$. The two conjugates of the generator $r$ by the generators are $r r r^{-1} = r$ and $s r s^{-1} = r^{-1}$, both in $R$. The group $D_n$ is finite, so by part 2 of [[grp.cosets.normality-on-generators]] nothing else needs checking.
   - *$SL_n(F)$ in $GL_n(F)$, for a field $F$.* The determinant is multiplicative, so $\det(P A P^{-1}) = \det P \cdot \det A \cdot (\det P)^{-1} = \det A$. A conjugate of a matrix of determinant $1$ has determinant $1$.
@@ -14,8 +12,6 @@ body: |-
   $$g t_b g^{-1} : q \mapsto \alpha\bigl(\alpha^{-1}(q - \beta) + b\bigr) + \beta = q + \alpha b ,$$
 
   so $g t_b g^{-1} = t_{\alpha b}$, again a translation. Conjugation does not fix each translation: it rescales it. The set of translations is fixed.
-
-  The check script tests instances of the first four (for $n = 3, 4, 5$; for $3 \le n \le 12$; for $GL_2$ over the field with three elements; and $V_4$) and the formula $g t_b g^{-1} = t_{\alpha b}$ for three choices of $g$ and $b$.
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 342
@@ -26,3 +22,25 @@ references:
 - grp.cosets.normality-on-generators
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.sign
+title: Five normal subgroups
+gist: 'Each is shown normal by a different means: an invariant that conjugation preserves, a check on
+  generators, a union of classes, a direct computation.'
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conditions 2 and 5 of the definition are verified in five groups.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: For the rotations of a dihedral group only the conjugates of a generator by the generators are
+    computed.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Shows that the three double transpositions form a whole conjugacy class of the symmetric group
+    on four letters.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign of a product is the product of the signs, so a conjugate has the sign of the original.
+relations:
+- relation: example-of
+  target: grp.cosets.normal-subgroup
+  reason: Five subgroups for which the defining condition, or its form as a union of classes, is verified.

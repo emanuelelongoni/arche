@@ -1,0 +1,147 @@
+id: ring.quotient.ring.proof
+kind: proof
+cluster: quotient-rings
+status: draft
+title: Changing representatives in a product
+gist: Two-sided absorption makes the product independent of both choices of representative.
+body: '*The idea*
+
+
+  In a ring $R$ take a two-sided ideal $I$ and write $[a]=a+I$. A change of representative adds an error
+  from $I$. In a product an error in the first factor is multiplied on the right, whereas an error in
+  the second is multiplied on the left. Changing one factor at a time separates those two demands. Once
+  all operations respect classes, the same computation can be done in $R$ and then projected.
+
+
+  *The argument*
+
+
+  *Step 1.* The relation partitions the ring into additive cosets. The additive subgroup $I$ contains
+  $a-a=0$, contains $b-a$ when it contains $a-b$, and contains $(a-b)+(b-c)=a-c$ when it contains both
+  summands. These are reflexivity, symmetry and transitivity. Since
+
+  $$x-a\in I\quad\Longleftrightarrow\quad x=a+i\text{ for some }i\in I,$$
+
+  the resulting equivalence classes are exactly the cosets.
+
+
+  *Step 2.* Sums and negatives are independent of the representatives. Suppose $a-b,c-d\in I$. The additive
+  group is abelian, so we can collect the two errors.
+
+  $$(a+c)-(b+d)=(a-b)+(c-d),\qquad (-a)-(-b)=-(a-b).$$
+
+  Both right sides lie in $I$, which gives the required equalities of classes.
+
+
+  *Step 3.* Products are independent of the representatives. For $a-b,c-d\in I$, insert $bc$ between the
+  products so each difference has a factor in $I$.
+
+  $$ac-bd=(a-b)c+b(c-d).$$
+
+  The first summand belongs to $I$ by right absorption and the second by left absorption. Their sum lies
+  in $I$, so $[ac]=[bd]$.
+
+
+  *Step 4.* The coset operations satisfy the ring axioms. Each operation now places brackets around the
+  corresponding computation on representatives. Both sides of any ring identity therefore name the same
+  class. For example,
+
+  $$[a]([b]+[c])=[a(b+c)]=[ab+ac]=[a][b]+[a][c].$$
+
+  The other distributive law and both associative laws pass through the brackets in just this way, as
+  does additive commutativity. The classes $[0]$ and $[1]$ act as the additive and two-sided multiplicative
+  identities, and $[a]+[-a]=[0]$. If $I=R$, both identities coincide and this is the zero ring.
+
+
+  *Step 5.* Every ideal is the kernel of its quotient projection. The defining formulas preserve sums,
+  products and the identity under $\pi(a)=[a]$. Every coset has such a name, so $\pi$ is onto. To find
+  the kernel compare with the zero representative.
+
+  $$\pi(a)=[0]\iff a-0\in I\iff a\in I.$$
+
+  This realizes $I$ as a kernel. The converse, that kernels are ideals, is the property in [[ring.ideals.kernel]].
+  $\blacksquare$'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 22
+  last: 22
+references: []
+requires:
+- atom: ring.quotient.congruence
+  capability: apply
+  reason: Test equivalent inputs separately for each ring operation.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Transfer both distributive laws and both unit laws to classes.
+- atom: ring.ideals.kernel
+  capability: apply
+  reason: Deduce the converse from the two-sided ideal property of every kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Cosets
+  output: The relation partitions the ring into additive cosets.
+  after: []
+- id: s2
+  title: Additive operations
+  output: Sums and negatives are independent of the representatives.
+  after:
+  - s1
+- id: s3
+  title: Multiplication
+  output: Products are independent of the representatives.
+  after:
+  - s1
+- id: s4
+  title: Identities
+  output: The coset operations satisfy the ring axioms.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Projection
+  output: Every ideal is the kernel of its quotient projection.
+  after:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rings/QuotientRings.lean
+  declaration: Arche.QuotientRings.classes
+  scope: The classes theorem combines cosets and congruence with the Mathlib quotient operations, explicitly
+    checking negation, both distributive laws, the other ring identities and the projection kernel.
+proves: ring.quotient.ring
+hypotheses:
+- hypothesis: R is a unital ring.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: I is an additive subgroup.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+- hypothesis: I absorbs ring factors on the left.
+  used_in:
+  - s3
+- hypothesis: I absorbs ring factors on the right.
+  used_in:
+  - s3
+techniques:
+- atom: tech.check-well-definedness
+  citation: Replace inputs in both binary operations and the additive inverse.
+  span:
+  - s2
+  - s3
+- atom: tech.turn-coset-equality-into-membership
+  citation: Compare a class with the zero class.
+  span:
+  - s5

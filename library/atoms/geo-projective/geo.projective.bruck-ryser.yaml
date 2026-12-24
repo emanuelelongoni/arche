@@ -1,0 +1,18 @@
+id: geo.projective.bruck-ryser
+kind: statement
+cluster: geo-projective
+status: draft
+title: The theorem of Bruck and Ryser
+gist: For many numbers there is no projective plane of this order, because a certain quadratic equation has no solution.
+body: |-
+  Let there be a projective plane of order $n$, where $n$ leaves the remainder $1$ or $2$ after division by $4$. Then $n$ is a sum of two squares of integers.
+
+  So there is no plane of order $6$, and none of order $14$, $21$ or $22$. For $n=10=1+9$ the theorem says nothing. A computer search has shown that there is no plane of order $10$ either.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.order
+  capability: read
+  reason: Know the order of a plane.

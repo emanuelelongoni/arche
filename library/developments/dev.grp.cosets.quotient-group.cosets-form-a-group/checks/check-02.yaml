@@ -1,0 +1,25 @@
+id: dev.grp.cosets.quotient-group.cosets-form-a-group.check-02
+development: dev.grp.cosets.quotient-group.cosets-form-a-group
+about:
+  atom: grp.cosets.quotient-group.proof-axioms-descend
+capability: explain
+form: locate
+question: |-
+  Here is the proof, step by step. Select every step whose own reasoning appeals to the hypothesis that $N$ is normal in $G$. A step that only uses what an earlier step established does not count.
+locate:
+  proof: grp.cosets.quotient-group.proof-axioms-descend
+  answer: [s1]
+explanation: |-
+  Only step 1. It is the step that says the rule $(aN)(bN) = abN$ is an operation, and it gets this from the theorem on multiplying cosets, whose hypothesis is that the subgroup is normal.
+
+  Steps 2, 3 and 4 use the rule as an operation and an axiom of $G$. Step 5 uses the operation and the inverses of step 4. Step 6 counts the cosets of $N$ and quotes Lagrange's theorem, and both the index and that theorem are about an arbitrary subgroup. Step 7 quotes the criterion for equal cosets, which also holds for every subgroup, and the fact from step 3 that the identity is $N$.
+
+  So normality is spent once, before any axiom is checked. For a subgroup that is not normal the argument stops at step 1: there is no operation for steps 2 to 5 to be about.
+lean:
+  path: lean/Arche/Developments/CosetsQuotientGroupCosetsFormAGroup/Check02.lean
+  declaration: Arche.Developments.CosetsQuotientGroupCosetsFormAGroup.Check02.certificate
+  reason: "The key says which steps of the written proof appeal to normality. That is a reading of a text, and the theorem in the file proves the mathematics of the steps without saying anything about the text."
+  scope: "For any subgroup, the representative rule defines an operation iff the subgroup is normal. Given the rule, the three axioms on representatives follow without a normality premise. Integer powers are preserved by any multiplicative map between groups. The index count (Nat.card), Lagrange product and coset criterion hold for arbitrary subgroups. The key itself is assessed by reading."
+  status: uncertified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -1,0 +1,23 @@
+id: dev.grp.actions.coset-action.every-transitive-action.check-06
+development: dev.grp.actions.coset-action.every-transitive-action
+about:
+  atom: grp.actions.transitive-is-coset-action
+capability: apply
+form: match
+question: |-
+  Let $D_4$ be the group of the eight symmetries of a square with corners $1, 2, 3, 4$ in order, written as permutations of the corners: $e$, $(1\,2\,3\,4)$, $(1\,3)(2\,4)$, $(1\,4\,3\,2)$, $(2\,4)$, $(1\,3)$, $(1\,2)(3\,4)$, $(1\,4)(2\,3)$. It acts transitively on the corners. Take $x$ to be the corner $2$. Its stabiliser is $G_2 = \lbrace e, (1\,3) \rbrace$, and the four left cosets of $G_2$ are listed below. To which corner does the isomorphism $\varphi(gG_2) = g \cdot 2$ send each coset?
+match:
+  left: ['$\lbrace (1\,2\,3\,4),\ (1\,4)(2\,3) \rbrace$', '$\lbrace (1\,3)(2\,4),\ (2\,4) \rbrace$', '$\lbrace e,\ (1\,3) \rbrace$', '$\lbrace (1\,4\,3\,2),\ (1\,2)(3\,4) \rbrace$']
+  right: ["1", "2", "3", "4"]
+  answer: [2, 3, 1, 0]
+explanation: |-
+  The value of $\varphi$ on a coset is found by applying either of its elements to the corner $2$; that the two elements agree is the well-definedness of $\varphi$. Both $(1\,2\,3\,4)$ and $(1\,4)(2\,3)$ send $2$ to $3$. Both $(1\,3)(2\,4)$ and $(2\,4)$ send $2$ to $4$. Both $e$ and $(1\,3)$ send $2$ to $2$. Both $(1\,4\,3\,2)$ and $(1\,2)(3\,4)$ send $2$ to $1$.
+
+  Each coset is the set of all elements that send $2$ to one given corner, so each row has one correct answer.
+lean:
+  path: lean/Arche/Developments/ActionsCosetActionEveryTransitiveAction/Check06.lean
+  declaration: Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check06.certificate
+  scope: "Tests both listed permutations per coset at corner 2 against all four corners, taking the listed cosets as given."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

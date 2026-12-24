@@ -1,0 +1,59 @@
+id: ring.gcd.false-unrelated.witness
+kind: witness
+cluster: gcd-domains
+status: draft
+title: A zero multiplier gives a gcd for free
+gist: In $\mathbb Z[\sqrt{-5}]$, the irreducible $2$ divides $(1+\sqrt{-5})(1-\sqrt{-5})$ but neither factor.
+body: |-
+  *The idea*
+
+  An arbitrary $c$ can make the hypothesis automatic. Taking $c=0$ gives the pair $ab,0$, with gcd $ab$ whatever its irreducible divisors do. A quadratic norm will certify irreducibility, while the two integer coordinates test division by $2$.
+
+  *The argument*
+
+  *Step 1.* For $t^2=-5$ in $\mathbb C$, the element $2$ is irreducible in $R=\mathbb Z[t]$. The elements $u+vt$ with integer coordinates form a domain by [[ring.forced.domain]] because the product rule uses $t^2=-5$, the ring contains $0,1$, and zero products are inherited from $\mathbb C$. Apply [[ring.quadratic.norm]] with $n=5$. The norm $N(u+vt)=u^2+5v^2$ is multiplicative and is positive away from zero. By [[ring.factors.minus-five]], its value is $1$ exactly on the units. Thus $N(2)=4$ makes $2$ a nonzero nonunit. Two nonunit factors would both have norm $2$, but $u^2+5v^2=2$ would give $v=0$ and $u^2=2$. This proves irreducibility by [[ring.content.criteria]].
+
+  *Step 2.* For $a=1+t,b=1-t,c=0$ the pair $ab,cb$ has gcd $6$. Indeed $ab=1-t^2=6$ and $cb=0$. The element $6$ divides both entries and every common divisor divides the first entry $6$.
+
+  *Step 3.* The claimed divisibility fails. The irreducible $2$ divides $ab=6$, but every multiple $2(u+vt)=2u+2vt$ has even real part. Both $a$ and $b$ have real part $1$. Thus $2\nmid a$ and $2\nmid b$ despite the existence of the stated gcd. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: Multiply the positive integral norms of two proposed nonunit factors of $2$.
+- atom: ring.forced.domain
+  capability: read
+  reason: Check the quadratic integer subring satisfies the domain hypotheses.
+- atom: ring.content.criteria
+  capability: read
+  reason: Use the factor test after excluding norm two.
+- atom: ring.factors.minus-five
+  capability: apply
+  reason: Recognise the units by their norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: norm
+  title: Certify irreducibility
+  output: For $t^2=-5$ in $\mathbb C$, the element $2$ is irreducible in $R=\mathbb Z[t]$.
+- id: pair
+  title: Supply the irrelevant gcd
+  output: For $a=1+t,b=1-t,c=0$ the pair $ab,cb$ has gcd $6$.
+- id: miss
+  title: Test the factors
+  output: The claimed divisibility fails.
+  after:
+  - norm
+  - pair
+lean:
+  path: lean/Arche/Lessons/Rings/IncompatibleFactors.lean
+  declaration: Arche.Rings.IncompatibleFactors.unrelated
+  scope: The declaration proves nontriviality and the domain property, rules out norm two for factors of 2,
+    supplies a gcd of the pair with zero and tests divisibility by the real coordinate.
+refutes: ring.gcd.false-unrelated

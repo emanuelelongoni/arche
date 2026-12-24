@@ -1,0 +1,52 @@
+id: ana.cont.extreme.proof-by-sequences
+kind: proof
+cluster: ana-continuity
+status: draft
+title: Following better and better points
+gist: Choose points whose values approach the best possible, and let them converge.
+body: |-
+  *The idea*
+
+  Choose points $x_n$ whose values come as close as possible to the upper bound. The points need not converge, but some of them do. At their limit the bound is reached.
+
+  *The argument*
+
+  *Step 1.* There are points $x_n\in[a,b]$ such that for every $y\in[a,b]$ we have $f(x_n)>f(y)-\frac1n$ for all large $n$. If the values of $f$ have an upper bound, let $M$ be the least one and choose $x_n$ with $f(x_n)>M-\frac1n$. If they have none, choose $x_n$ with $f(x_n)>n$.
+
+  *Step 2.* A subsequence of the $x_n$ converges to a point $x$ with $f(y)\le f(x)$ for all $y$. By [[ana.line.bolzano-weierstrass]] a subsequence converges to some $x\in[a,b]$. Then the values $f(x_{n_k})$ converge to $f(x)$. Passing to the limit in $f(x_{n_k})>f(y)-\frac1{n_k}$ gives $f(x)\ge f(y)$. For the least value apply this to $-f$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.cont.extreme
+requires:
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Choose a convergent subsequence of points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are points $x_n\in[a,b]$ such that for every $y\in[a,b]$ we have $f(x_n)>f(y)-\frac1n$ for all large
+    $n$.
+  title: Points with large values
+- id: s2
+  output: A subsequence of the $x_n$ converges to a point $x$ with $f(y)\le f(x)$ for all $y$.
+  title: The limit is a maximum
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s2
+- hypothesis: The interval is closed and bounded.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ContinuousFunctions/Extreme.lean
+  declaration: Arche.Lessons.ContinuousFunctions.Extreme.sequences
+  scope: Choose values approaching the supremum or exceeding successive integers, then pass to a convergent subsequence
+    and compare limits. Negation gives the minimum and both bounds follow.

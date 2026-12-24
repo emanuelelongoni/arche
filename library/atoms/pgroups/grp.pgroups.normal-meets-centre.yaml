@@ -2,24 +2,65 @@ id: grp.pgroups.normal-meets-centre
 kind: statement
 cluster: pgroups
 status: draft
+title: A normal subgroup of a finite $p$-group meets the centre
+gist: A non-trivial normal subgroup of a finite $p$-group contains at least $p$ central elements.
 body: |-
-  **Theorem (normal subgroups meet the centre).** Let $G$ be a finite $p$-group and let $N$ be a normal subgroup of $G$ with $N \ne 1$. Then $N \cap Z(G) \ne 1$. More precisely, $p$ divides $|N \cap Z(G)|$.
+  *The statement*
 
-  All three hypotheses are used: that $N$ is normal (so that it is a union of conjugacy classes), that $G$ is a $p$-group (so that every non-central class has size divisible by the one prime $p$), and that $G$ is finite. Dropping any one of them makes the statement false; see the false statements below.
+  Let $p$ be a prime, let $G$ be a finite $p$-group and let $N$ be a normal subgroup of $G$ with $N \ne 1$. Then $N \cap Z(G) \ne 1$. More precisely, $p$ divides $|N \cap Z(G)|$.
+
+  *The hypotheses*
+
+  All four hypotheses are used: that $N$ is normal (so that it is a union of conjugacy classes), that $G$ is a $p$-group (so that every non-central class has size divisible by the one prime $p$), that $G$ is finite, and that $N \ne 1$ (so that $p$ divides $|N|$). Dropping any one of them makes the statement false.
+
+  (a) Without normality of $N$: [[grp.pgroups.false-every-subgroup-meets-centre]].
+
+  (b) Without $G$ being a $p$-group: [[grp.pgroups.false-normal-meets-centre-in-general]].
+
+  (c) Without finiteness of $G$: [[grp.pgroups.false-normal-meets-centre-infinite]].
+
+  (d) Without $N \ne 1$: for $N = 1$ the intersection $N \cap Z(G)$ has one element, and $p$ does not divide $1$.
+parts:
+- id: statement
+  title: The statement
+  reason: The non-trivial intersection is a consequence of a divisibility, as in the theorem for $N = G$.
+- id: hypotheses
+  title: The hypotheses
+  reason: Says what each hypothesis does in the count and what refutes the statement when it is dropped.
 source:
   path: lessons/groups/pgroups/03-normal-meets-centre.md
   first: 145
   last: 149
-references: []
+references:
+- grp.pgroups.false-every-subgroup-meets-centre
+- grp.pgroups.false-normal-meets-centre-in-general
+- grp.pgroups.false-normal-meets-centre-infinite
 relations:
 - relation: uses
   target: grp.actions.fixed-point-congruence
-  reason: The proof given here lets G act on a normal subgroup N by conjugation; the fixed points are
-    N ∩ Z(G), whose size is then a multiple of p and at least 1.
-- relation: generalises
-  target: grp.pgroups.centre-nontrivial
-  reason: Taking N = G in "a non-trivial normal subgroup N of a finite p-group G meets Z(G) non-trivially"
-    gives Z(G) non-trivial; Exercise 9(c) proves the general statement by the same congruence.
+  reason: grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation lets G act on N by conjugation;
+    the fixed points are N ∩ Z(G), whose number is then a multiple of p and at least 1.
 - relation: generalises
   target: grp.pgroups.centre-nontrivial
   reason: Taking N = G in the theorem gives that a non-trivial finite p-group has non-trivial centre.
+- relation: contrasts-with
+  target: grp.pgroups.false-every-subgroup-meets-centre
+  reason: The same statement without normality of N, which is false.
+- relation: contrasts-with
+  target: grp.pgroups.false-normal-meets-centre-in-general
+  reason: The same statement for a finite group with non-trivial centre that is not a p-group, which is
+    false.
+- relation: contrasts-with
+  target: grp.pgroups.false-normal-meets-centre-infinite
+  reason: The same statement for a group, possibly infinite, all of whose elements have p-power order,
+    which is false.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis on N is that it is carried to itself by every conjugation of G.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion concerns the elements of N that commute with every element of G.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis on G is that it is a finite p-group.

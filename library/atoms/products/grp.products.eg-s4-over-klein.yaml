@@ -15,9 +15,9 @@ body: |-
 
   $$\varphi_\sigma(y_j) = y_{\sigma(j)} .$$
 
-  So $P$ permutes the three involutions of $V$ exactly as it permutes the labels $1, 2, 3$. Only $e$ fixes all three labels, so $\varphi$ is injective; and $\operatorname{Aut}(V_4)$ has six elements ([[grp.homs.aut-of-v4]]), so $\varphi : P \to \operatorname{Aut}(V)$ is an isomorphism. By the recognition theorem $S_4 \cong V \rtimes_\varphi P$. Relabelling $P$ by $\beta = \varphi$ and keeping $\alpha$ the identity of $V$ ([[grp.products.semidirect-relabel-factors]]) turns the action into $\psi_{\varphi_\sigma} = \varphi_\sigma$: each automorphism of $V$ acts as itself. Thus $S_4 \cong V_4 \rtimes \operatorname{Aut}(V_4)$ with the natural action, the holomorph of $V_4$ ([[grp.products.holomorph]]).
+  So $P$ permutes the three involutions of $V$ exactly as it permutes the labels $1, 2, 3$. Only $e$ fixes all three labels, so $\varphi$ is injective; and $\operatorname{Aut}(V_4)$ has six elements ([[grp.homs.aut-of-v4]]), so $\varphi : P \to \operatorname{Aut}(V)$ is an isomorphism. By the recognition theorem ([[grp.products.internal-semidirect-product]]) $S_4 \cong V \rtimes_\varphi P$. Relabelling $P$ by $\beta = \varphi$ and keeping $\alpha$ the identity of $V$ ([[grp.products.semidirect-relabel-factors]]) turns the action into $\psi_{\varphi_\sigma} = \varphi_\sigma$: each automorphism of $V$ acts as itself. Thus $S_4 \cong V_4 \rtimes \operatorname{Aut}(V_4)$ with the natural action, the holomorph of $V_4$ ([[grp.products.holomorph]]).
 
-  *Inside $A_4$.* Since $V \le A_4 \le S_4$, the theorem on intermediate subgroups gives $A_4 = V \rtimes (A_4 \cap P)$, and $A_4 \cap P$ is the group of even permutations of $1, 2, 3$, namely $\langle c \rangle$ with $c = (1\,2\,3)$. By the rule above, $c$ cycles $y_1 \mapsto y_2 \mapsto y_3 \mapsto y_1$. So, relabelling $\langle c \rangle$ as $C_3$ by the same theorem, $A_4 \cong V_4 \rtimes C_3$ with the generator of $C_3$ cycling the three involutions.
+  *Inside $A_4$.* Since $V \le A_4 \le S_4$, the theorem on intermediate subgroups ([[grp.products.semidirect-intermediate-subgroups]]) gives $A_4 = V \rtimes (A_4 \cap P)$, and $A_4 \cap P$ is the group of even permutations of $1, 2, 3$, namely $\langle c \rangle$ with $c = (1\,2\,3)$. By the rule above, $c$ cycles $y_1 \mapsto y_2 \mapsto y_3 \mapsto y_1$. So, relabelling $\langle c \rangle$ as $C_3$ by the relabelling theorem again, $A_4 \cong V_4 \rtimes C_3$ with the generator of $C_3$ cycling the three involutions.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 444
@@ -26,6 +26,8 @@ references:
 - grp.homs.aut-of-v4
 - grp.permutations.conjugacy-is-cycle-type
 - grp.products.holomorph
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-intermediate-subgroups
 - grp.products.semidirect-relabel-factors
 - grp.zoo.s4
 relations:

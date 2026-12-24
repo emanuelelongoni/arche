@@ -1,0 +1,39 @@
+id: comb.chromatic.expansions.proof
+kind: proof
+cluster: comb-chromatic
+status: draft
+title: Sets of equal colour, and violated edges
+gist: Sort proper colourings by their colour classes, and all colourings by the edges whose ends agree.
+body: |-
+  *The idea*
+
+  Both formulas count maps from $V$ to the set of colours. The first one looks only at proper colourings. The second one starts with all maps.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A proper colouring that uses exactly $k$ colours divides $V$ into $k$ sets without edges. Conversely, for such a division one can choose different colours for the $k$ sets in $q(q-1)\cdots(q-k+1)$ ways.
+
+  *Step 2.* Part (b) holds. For a map $f$ from $V$ to the colours let $E_f$ be the set of the edges whose two ends have the same colour. The number of maps $f$ with $S\subseteq E_f$ is $q^{c(S)}$, because they are constant on the components. So the right side is $\sum_f\sum_{S\subseteq E_f}(-1)^{|S|}$. The inner sum is $1$ if $E_f$ is empty and $0$ otherwise. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.chromatic.expansions
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Colour classes
+- id: s2
+  output: Part (b) holds.
+  title: Violated edges
+lean:
+  path: lean/Arche/Lessons/Colourings/Expansions.lean
+  declaration: Arche.Lessons.Colourings.Expansions.expansions
+  scope: For finite vertex and edge types with endpoint maps and any natural palette size, proper maps are counted
+    by independent kernel partitions and injections of their blocks. The second count descends maps to component
+    quotients and sums alternating signs over subsets of violated edges.

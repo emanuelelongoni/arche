@@ -1,0 +1,45 @@
+id: comb.spectra.wilf.proof
+kind: proof
+cluster: comb-spectra
+status: draft
+title: Remove a vertex of small degree
+gist: Every part of the graph has a vertex with few neighbours, so colour the vertices in the reverse order of removal.
+body: |-
+  *The idea*
+
+  To colour one vertex after another, only the neighbours that are already coloured matter.
+
+  *The argument*
+
+  *Step 1.* There is an order $x_1,\ldots,x_n$ of the vertices such that each $x_j$ has at most $\lambda_1$ neighbours among $x_1,\ldots,x_{j-1}$. By [[comb.spectra.largest]] the average degree of $G$ is at most $\lambda_1$. So some vertex has at most $\lambda_1$ neighbours. Let it be $x_n$. The remaining graph has again an average degree of at most $\lambda_1$. Continue in this way.
+
+  *Step 2.* The colouring exists. Let $m$ be the largest integer with $m\le\lambda_1$. Colour $x_1,x_2,\ldots$ one after another with the colours $1,\ldots,m+1$. At most $m$ colours are forbidden for $x_j$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.spectra.wilf
+requires:
+- atom: comb.spectra.largest
+  capability: apply
+  reason: Find vertices of small degree in every part.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an order $x_1,\ldots,x_n$ of the vertices such that each $x_j$ has at most $\lambda_1$ neighbours
+    among $x_1,\ldots,x_{j-1}$.
+  title: An order of the vertices
+- id: s2
+  output: The colouring exists.
+  title: Colour them
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/GraphSpectra/Wilf.lean
+  declaration: Arche.Lessons.GraphSpectra.Wilf.wilf
+  scope: Zero extension bounds every induced average by the largest eigenvalue. Recursive removal of a low-degree
+    vertex and colouring on return use at most one plus its floor.

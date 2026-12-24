@@ -1,0 +1,47 @@
+id: comb.extremal.erdos-stone.proof
+kind: proof
+cluster: comb-extremal
+status: draft
+title: Add one group at a time
+gist: Large groups for a smaller number are given by induction, and enough other vertices have many neighbours in
+  each of them.
+body: |-
+  *The idea*
+
+  After removing vertices of small degree one may assume that every vertex has many neighbours. Then in a structure with $r$ large groups most other vertices are joined to many vertices of every group.
+
+  *The argument*
+
+  We may assume that $\varepsilon<\frac1r$, since otherwise there is no such graph.
+
+  *Step 1.* It is enough to show (a) for graphs in which each degree is at least $\bigl(1-\frac1r+\frac\varepsilon2\bigr)n$. Let $c=1-\frac1r+\frac\varepsilon2$. As long as there is a vertex whose degree is less than $c$ times the present number of vertices, remove it. If $k$ vertices are left, fewer than $\sum_{j=k+1}^ncj\le c\frac{n^2+n}2$ edges have been removed. So at least $\frac\varepsilon4n^2-\frac n2$ edges are left, and this is at most $\frac{k^2}2$. So $k^2\ge\frac\varepsilon2n^2-n$. For large $n$ the process stops with a graph that has a large number of vertices, all of large degree.
+
+  *Step 2.* Part (a) holds if each degree is at least $\bigl(1-\frac1r+\varepsilon\bigr)n$. Use induction on $r$. Let $u\ge\frac{2t}\varepsilon$ be an integer. For large $n$ there are disjoint sets $A_1,\ldots,A_r$ with $u$ elements such that vertices in different sets are neighbours: for $r=1$ take any set, and for $r>1$ use the induction hypothesis with $1-\frac1r=1-\frac1{r-1}+\varepsilon'$. Let $A$ be their union, and let $W$ be the set of the vertices outside $A$ that have at least $t$ neighbours in each $A_i$. A vertex that lies neither in $A$ nor in $W$ has more than $u-t\ge(1-\frac\varepsilon2)u$ vertices in $A$ that are not its neighbours. On the other hand each vertex in $A$ is not joined to at most $\bigl(\frac1r-\varepsilon\bigr)n$ vertices. So
+  $$(n-ru-|W|)\Bigl(1-\frac\varepsilon2\Bigr)u\le ru\Bigl(\frac1r-\varepsilon\Bigr)n=(1-r\varepsilon)un,$$
+  and $|W|\ge n-ru-\frac{1-r\varepsilon}{1-\varepsilon/2}n$. This tends to infinity with $n$, because $r\varepsilon>\frac\varepsilon2$. Choose for each $w\in W$ sets $T_i\subseteq A_i$ of $t$ neighbours of $w$. There are at most $\binom ut^r$ possibilities. So for large $n$ some $t$ elements of $W$ have the same choice $T_1,\ldots,T_r$. These $t$ elements and $T_1,\ldots,T_r$ are the sets required.
+
+  *Step 3.* Part (b) holds. Let $r=\chi-1$. Turán's graph with $r$ groups can be coloured with $r$ colours, so it does not contain $H$. It has $\bigl(1-\frac1r\bigr)\frac{n^2}2$ edges, up to an error that is at most a multiple of $n$. Conversely let $t$ be the number of the vertices of $H$. The $r+1$ sets in (a) with all edges between them contain $H$, since a colouring of $H$ with $r+1$ colours tells where to put the vertices. So for each $\varepsilon>0$ and large $n$ we have $\operatorname{ex}(n,H)<\bigl(1-\frac1r+\varepsilon\bigr)\frac{n^2}2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.extremal.erdos-stone
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to show (a) for graphs in which each degree is at least $\bigl(1-\frac1r+\frac\varepsilon2\bigr)n$.
+  title: Large degrees
+- id: s2
+  output: Part (a) holds if each degree is at least $\bigl(1-\frac1r+\varepsilon\bigr)n$.
+  title: Another group
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Forbidden subgraphs
+  after:
+  - s2

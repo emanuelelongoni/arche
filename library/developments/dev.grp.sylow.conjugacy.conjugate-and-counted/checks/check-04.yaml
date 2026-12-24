@@ -1,0 +1,27 @@
+id: dev.grp.sylow.conjugacy.conjugate-and-counted.check-04
+development: dev.grp.sylow.conjugacy.conjugate-and-counted
+about:
+  atom: grp.sylow.conjugacy.proof-fixed-coset
+capability: reconstruct
+form: order
+question: |-
+  Let $G$ be a group of order $p^n m$ with $p \nmid m$, and let $S$ and $T$ be Sylow $p$-subgroups of $G$. The five sentences below, in the right order, prove that $T$ is a conjugate of $S$. Give each its position.
+order:
+  items:
+  - 'Take $H = S$: then $S \le gPg^{-1}$, which is a $p$-subgroup, and $S$ is contained in no larger $p$-subgroup, so $S = gPg^{-1}$.'
+  - 'Since $P = g^{-1}Sg$, this gives $T = (ag^{-1})\,S\,(ag^{-1})^{-1}$.'
+  - 'By the existence theorem there is a subgroup $P$ of $G$ of order $p^n$; it has $m$ left cosets, and $p \nmid m$.'
+  - 'In the same way, $T = aPa^{-1}$ for some $a \in G$.'
+  - 'So a $p$-subgroup $H$ of $G$, multiplying these cosets on the left, fixes one of them, say $gP$; and then $H \le gPg^{-1}$.'
+  answer: [2, 4, 0, 3, 1]
+explanation: |-
+  The subgroup $P$ and its cosets come first, since every other sentence speaks of them. The sentence about a $p$-subgroup $H$ needs the number of cosets to be prime to $p$, and it supplies the inclusion that the sentence beginning "Take $H = S$" uses. "In the same way" repeats that sentence for $T$, and the last sentence needs both $S = gPg^{-1}$ and $T = aPa^{-1}$.
+
+  The inclusion $H \le gPg^{-1}$ holds for every $p$-subgroup $H$. Maximality is used only to turn the inclusion into an equality, once for $S$ and once for $T$.
+lean:
+  path: lean/Arche/Developments/SylowConjugacyConjugateAndCounted/Check04.lean
+  declaration: Arche.Developments.SylowConjugacyConjugateAndCounted.Check04.certificate
+  scope: "Constructs the full order subgroup, obtains containment by a fixed coset, uses maximality twice and composes the conjugations. Does not decide uniqueness of the sentence order."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

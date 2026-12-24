@@ -1,0 +1,46 @@
+id: top.dynamics.recurrent.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: The orbit without its beginning
+gist: In a minimal set the orbit of the next point is already dense.
+body: |-
+  *The idea*
+
+  Leave out the first point of the orbit. What is left is still dense.
+
+  *The argument*
+
+  Let $M$ be a minimal set and $x\in M$.
+
+  *Step 1.* For every $\varepsilon>0$ there is $n\ge1$ with $d(T^n(x),x)<\varepsilon$. The orbit of $T(x)$ is dense in $M$ by [[top.dynamics.minimal]].
+
+  *Step 2.* There is a sequence as claimed. If $T^n(x)=x$ for some $n\ge1$, take the multiples of $n$. Otherwise all distances $d(T^n(x),x)$ with $n\ge1$ are positive. Choose $n_{k+1}$ for a number $\varepsilon\le\frac1{k+1}$ that is smaller than all distances for $n\le n_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.dynamics.recurrent
+requires:
+- atom: top.dynamics.minimal
+  capability: apply
+  reason: Find a minimal set and use its dense orbits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\varepsilon>0$ there is $n\ge1$ with $d(T^n(x),x)<\varepsilon$.
+  title: Return once
+- id: s2
+  output: There is a sequence as claimed.
+  title: Return again and again
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Dynamics/Recurrent.lean
+  declaration: Arche.Lessons.Dynamics.Recurrent.recurrence
+  scope: The orbit starting at the next point gives a positive return. Periodic multiples or radii excluding every
+    earlier positive time give strictly increasing returns converging to each minimal point, hence to some point.

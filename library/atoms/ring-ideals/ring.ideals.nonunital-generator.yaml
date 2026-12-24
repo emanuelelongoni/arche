@@ -1,0 +1,21 @@
+id: ring.ideals.nonunital-generator
+kind: definition
+cluster: ring-ideals
+status: draft
+title: Generation without a multiplicative identity
+gist: A principal ideal in a ring without identity is the least ideal containing its generator.
+body: |-
+  Let $R$ be a commutative ring whose multiplication need not have an identity. An ideal is an additive subgroup closed under multiplication by every element of $R$. Write $(a)$ for the **least** such ideal containing $a$. It exists because the intersection of all candidates contains $a$ and inherits addition, negatives and absorption from each candidate. The whole ring is a candidate. An ideal is **principal** if it equals $(a)$ for some $a\in R$.
+
+  A **maximal ideal** is a proper ideal with no strictly larger proper ideal. For example, in $2\mathbb Z$ any ideal containing $2$ contains every integer multiple of $2$ by addition and negation. Thus $(2)=2\mathbb Z$, even though multiplying $2$ by an even integer always gives a multiple of $4$.
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Retain additive closure and absorption when the ambient identity is absent.
+- atom: ring.chains.span
+  capability: read
+  reason: Compare leastness with generation in the unital setting.

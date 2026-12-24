@@ -1,0 +1,48 @@
+id: ring.maps.subring-test.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Recovering addition from differences
+gist: The identity provides a starting point even when nonemptiness is not given.
+body: |-
+  *The idea*
+
+  For a subset $S$ of a ring with identity, subtraction does more work than addition. Once we have a single element, subtracting it from itself gives zero. This lets us form negatives, and subtracting a negative gives a sum. The identity requirement supplies the starting element.
+
+  *The argument*
+
+  *Step 1.* Every subring satisfies the three tests. It contains the ambient identity and inherits multiplication. Given $x,y$ in the subring, additive inverses and sums stay inside it, so $x-y=x+(-y)$ belongs as well.
+
+  *Step 2.* Conversely the three tests give a subring. Suppose $1\in S$ and $S$ is closed under differences and products. For $x,y\in S$, apply the difference test successively to obtain
+  $$0=1-1,\qquad -y=0-y,\qquad x+y=x-(-y).$$
+  Thus the additive group operations restrict to $S$. Products stay inside by assumption. Associativity and distributivity are equalities in the ambient ring and continue to hold for entries from $S$. The ambient $1$ acts as an identity on both sides, as required. $\blacksquare$
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.roman
+  capability: apply
+  reason: Check each inherited operation in both directions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: necessary
+  title: Read off closure
+  output: Every subring satisfies the three tests.
+- id: sufficient
+  title: Reconstruct the operations
+  output: Conversely the three tests give a subring.
+hypotheses:
+- hypothesis: S is a subset of the unital ring R.
+  used_in:
+  - necessary
+  - sufficient
+lean:
+  path: lean/Arche/Lessons/Rings/Subrings.lean
+  declaration: Arche.Subrings.test
+  scope: The reverse implication constructs the subring after deriving zero, negation and addition from differences.
+proves: ring.maps.subring-test

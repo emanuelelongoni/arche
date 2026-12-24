@@ -3,15 +3,23 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of part 2: the preimage is a kernel.**
+  *The idea*
 
-  *Idea.* A normal subgroup $L$ of $H$ is the kernel of the projection $H \to H/L$. Follow $f$ by that projection: the elements of $G$ killed by the composite are those whose image lies in $L$.
+  A normal subgroup $L$ of $H$ is the kernel of the projection $H \to H/L$. Follow $f$ by that projection: the elements of $G$ killed by the composite are those whose image lies in $L$.
 
-  Let $L \trianglelefteq H$ and let $\pi_L : H \to H/L$ be the projection, a homomorphism with kernel $L$ by [[grp.homs.canonical-projection]]. The composite $\pi_L \circ f : G \to H/L$ is a homomorphism, since $\pi_L(f(xy)) = \pi_L(f(x) f(y)) = \pi_L(f(x))\, \pi_L(f(y))$. Its kernel is
+  *The argument*
+
+  Let $f : G \to H$ be a homomorphism and $L \trianglelefteq H$.
+
+  *Step 1.* The composite of $f$ with the projection onto $H/L$ is a homomorphism. Let $\pi_L : H \to H/L$ be the projection, a homomorphism with kernel $L$ by [[grp.homs.canonical-projection]]. The composite $\pi_L \circ f : G \to H/L$ is a homomorphism, since $\pi_L(f(xy)) = \pi_L(f(x) f(y)) = \pi_L(f(x))\, \pi_L(f(y))$.
+
+  *Step 2.* The kernel of the composite is $f^{-1}(L)$. Its kernel is
 
   $$\lbrace x \in G : f(x) L = L \rbrace = \lbrace x \in G : f(x) \in L \rbrace = f^{-1}(L),$$
 
-  the first equality by the definition of the kernel and the second because $hL = L$ if and only if $h \in L$ ([[grp.cosets.coset-equality]]). A kernel is normal by [[grp.homs.kernel-normal]], so $f^{-1}(L) \trianglelefteq G$. $\blacksquare$
+  the first equality by the definition of the kernel and the second because $hL = L$ if and only if $h \in L$ ([[grp.cosets.coset-equality]]).
+
+  *Step 3.* $f^{-1}(L)$ is normal in $G$. A kernel is normal by [[grp.homs.kernel-normal]], so $f^{-1}(L) \trianglelefteq G$. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 252
@@ -41,3 +49,44 @@ requires:
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Apply normality of kernels to the composite after identifying its kernel as the preimage.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The coset $f(x)L$ is the identity coset exactly when $f(x)$ lies in $L$.
+title: The preimage is a kernel
+gist: The preimage of a normal subgroup $L$ is exhibited as the kernel of a homomorphism into $H/L$, and kernels are normal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A homomorphism into the quotient
+  output: The composite $G \to H \to H/L$ is a homomorphism.
+- id: s2
+  title: Its kernel
+  output: The kernel of the composite is $f^{-1}(L)$.
+  after:
+  - s1
+- id: s3
+  title: Kernels are normal
+  output: $f^{-1}(L)$ is a normal subgroup of $G$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: f is a homomorphism
+  used_in:
+  - s1
+- hypothesis: L is normal in H
+  used_in:
+  - s1
+  - s2
+  note: s1 needs the quotient group H/L and its projection; s2 uses that the identity of H/L is the coset L. For a subgroup L that is not normal there is no such projection, and this proof says nothing.
+techniques:
+- atom: tech.show-normal-as-a-kernel
+  citation: The subgroup is proved normal by exhibiting a homomorphism of which it is the kernel.
+  span: whole
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/KernelsAndProjections.lean
+  declaration: Arche.Lessons.Homomorphisms.KernelsAndProjections.preimageNormalByCompositeKernel
+  scope: "Normality of the preimage of a normal subgroup via the kernel of the composite with the quotient projection."

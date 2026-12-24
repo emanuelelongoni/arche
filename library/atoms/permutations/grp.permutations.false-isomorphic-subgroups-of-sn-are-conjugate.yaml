@@ -3,11 +3,36 @@ kind: refuted-claim
 cluster: permutations
 status: draft
 body: |-
-  **False statement.** "Two isomorphic subgroups of $S_n$ are conjugate in $S_n$."
+  *The false claim*
 
-  *Why it is tempting.* Conjugation in $S_n$ is relabelling the points, and Cayley's theorem suggests that a group sits in a symmetric group in an essentially unique way.
+  Two isomorphic subgroups of $S_n$ are conjugate in $S_n$.
+
+  *Why it is tempting*
+
+  Conjugation in $S_n$ is relabelling the points, and Cayley's theorem suggests that a group sits in a symmetric group in an essentially unique way.
 source:
   path: lessons/groups/permutations/07-cayley.md
   first: 488
   last: 496
 references: []
+title: Isomorphic subgroups of a symmetric group need not be conjugate
+gist: A group can lie inside $S_n$ in ways that no relabelling of the points carries to one another.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: One embedding of a group in a symmetric group is canonical, and it is easy to take it for the
+    only one.
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Both subgroups and the conjugating permutation lie in one symmetric group.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The conclusion claimed is that a permutation conjugates one subgroup onto the other.
+relations:
+- relation: specialises
+  target: grp.actions.false-isomorphic-subgroups-are-conjugate
+  reason: It is that claim for the finite group $S_n$; the witness of that claim inside $S_4$, a normal
+    and a non-normal four-group, refutes this one too.

@@ -1,0 +1,37 @@
+id: comb.species.operations.proof
+kind: proof
+cluster: comb-species
+status: draft
+title: Count the choices
+gist: Each construction chooses a decomposition of the set and then structures on its parts.
+body: |-
+  *The idea*
+
+  A binomial coefficient counts the ways to split the set, and it is absorbed by the factorials.
+
+  *The argument*
+
+  That the transports respect composition holds because each of them only renames elements.
+
+  *Step 1.* The formulas for sum, product and derivative hold. The first one is clear. For $|U|=n$ there are $\binom nk$ sets $U_1$ with $k$ elements. The transport along a bijection shows that $|F[U_1]|=f_k$. So $(FG)[U]$ has $\sum_k\binom nkf_kg_{n-k}$ elements. This is $n!$ times the coefficient of $x^n$ in $F(x)G(x)$. And $F'[U]$ has $f_{n+1}$ elements, which is $n!$ times the coefficient of $x^n$ in $F'(x)$.
+
+  *Step 2.* The formula for the substitution holds. The number of ways to choose an ordered list $(B_1,\ldots,B_k)$ of disjoint nonempty blocks with union $U$ and structures $b_i\in G[B_i]$ is $n!$ times the coefficient of $x^n$ in $G(x)^k$. This follows from the first step, applied $k-1$ times, as $G[\emptyset]=\emptyset$. The blocks are different, so each partition with $k$ blocks belongs to $k!$ lists. On a partition with $k$ blocks there are $f_k$ structures. So $(F\circ G)[U]$ has as many elements as $n!$ times the coefficient of $x^n$ in $\sum_kf_k\frac{G(x)^k}{k!}=F(G(x))$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.species.operations
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formulas for sum, product and derivative hold.
+  title: Sum, product and derivative
+- id: s2
+  output: The formula for the substitution holds.
+  title: Substitution
+  after:
+  - s1

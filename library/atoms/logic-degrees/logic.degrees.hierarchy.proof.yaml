@@ -1,0 +1,50 @@
+id: logic.degrees.hierarchy.proof
+kind: proof
+cluster: logic-degrees
+status: draft
+title: An oracle answers one block of quantifiers
+gist: A list with an oracle asks finitely many questions, and each answer yes or no is one more quantifier.
+body: |-
+  *The idea*
+
+  Use induction on $n$. For $n=0$ part (a) says that listable sets are the sets $\{x:\exists y\,R(x,y)\}$ with decidable $R$: let $R(x,y)$ say that a program stops on $x$ within $y$ steps.
+
+  *The argument*
+
+  Let $n\ge1$ and suppose that (a) holds for $n-1$.
+
+  *Step 1.* If $B$ is $\Sigma_{n+1}$, it is listable in $\varnothing^{(n)}$. We have $x\in B\iff\exists y\,(x,y)\in P$, where $P$ is $\Pi_n$ (pairs are coded by numbers). The complement of $P$ is listable in $\varnothing^{(n-1)}$ by induction. By [[logic.degrees.jump]] (b) $P\le_T\varnothing^{(n)}$. Search for $y$ with this oracle.
+
+  *Step 2.* If $B$ is listable in $C=\varnothing^{(n)}$, it is $\Sigma_{n+1}$. Let $B$ be the domain of $\varphi_e^C$. By [[logic.degrees.oracle]] (a) $x\in B$ if and only if there is $\sigma$ such that $\varphi_e^\sigma(x)$ is defined, $i\in C$ for all $i<|\sigma|$ with $\sigma(i)=1$, and $i\notin C$ for all $i<|\sigma|$ with $\sigma(i)=0$. The first condition is decidable. $C$ is listable in $\varnothing^{(n-1)}$, so it is $\Sigma_n$. A finite conjunction of $\Sigma_n$ conditions is $\Sigma_n$: a sequence of $y_1$, one for each $i$, is coded by one number, and the quantifier "for all $i<|\sigma|$" can be included in the following quantifiers. The same holds for $\Pi_n$. So the second condition is $\Sigma_n$ and the third $\Pi_n$. Both can be written with the quantifiers $\exists\forall\cdots$ of length $n+1$, adding unused variables, and the quantifier over $\sigma$ joins the first one.
+
+  *Step 3.* Parts (b) and (c) hold. Part (b) follows from (a) and [[logic.degrees.oracle]] (c). By [[logic.degrees.jump]] (a) $\varnothing^{(n+1)}$ is listable in $\varnothing^{(n)}$ but not computable from it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.degrees.hierarchy
+requires:
+- atom: logic.degrees.jump
+  capability: apply
+  reason: Reduce listable sets to the jump.
+- atom: logic.degrees.oracle
+  capability: apply
+  reason: Express a computation by a finite table.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $B$ is $\Sigma_{n+1}$, it is listable in $\varnothing^{(n)}$.
+  title: From quantifiers to lists
+- id: s2
+  output: If $B$ is listable in $C=\varnothing^{(n)}$, it is $\Sigma_{n+1}$.
+  title: From lists to quantifiers
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: The other parts
+  after:
+  - s1
+  - s2

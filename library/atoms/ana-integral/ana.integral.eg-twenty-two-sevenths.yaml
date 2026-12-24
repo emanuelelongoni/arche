@@ -1,0 +1,42 @@
+id: ana.integral.eg-twenty-two-sevenths
+kind: example
+cluster: ana-integral
+status: draft
+title: Why 22/7 is slightly larger than pi
+gist: An integral with a positive integrand equals the difference of the two numbers.
+body: |-
+  *The integrand*
+
+  Consider $\int_0^1\frac{x^4(1-x)^4}{1+x^2}\,dx$. We have $x^4(1-x)^4=x^8-4x^7+6x^6-4x^5+x^4$. Division by $1+x^2$ gives
+  $$\frac{x^4(1-x)^4}{1+x^2}=x^6-4x^5+5x^4-4x^2+4-\frac4{1+x^2}.$$
+
+  *The integral*
+
+  An antiderivative of $\frac1{1+x^2}$ is $\arctan x$, and $\arctan1=\frac\pi4$. So the integral is
+  $$\frac17-\frac46+\frac55-\frac43+4-\pi=\frac{22}7-\pi.$$
+
+  *The conclusion*
+
+  The integrand is positive for $0<x<1$. So $\frac{22}7>\pi$. Since $1\le1+x^2\le2$, the integral lies between $\frac12$ and $1$ times $\int_0^1x^4(1-x)^4\,dx=\frac1{630}$. Hence
+  $$\frac{22}7-\frac1{630}\le\pi\le\frac{22}7-\frac1{1260},$$
+  that is, $3.1412<\pi<3.1421$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.fundamental-two
+  capability: read
+  reason: Know how to integrate with an antiderivative.
+parts:
+- id: the-integrand
+  title: The integrand
+- id: the-integral
+  title: The integral
+- id: the-conclusion
+  title: The conclusion
+lean:
+  path: lean/Arche/Lessons/RiemannIntegral/Tests.lean
+  declaration: Arche.Lessons.RiemannIntegral.Tests.piBounds
+  scope: Polynomial division and an arctangent primitive give the identity, then positivity and denominator bounds
+    give the rational and decimal estimates.

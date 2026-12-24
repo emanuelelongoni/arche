@@ -1,0 +1,27 @@
+id: x.ring.splitting.unity
+kind: problem
+cluster: ring-splitting
+status: draft
+title: A field for the cube roots of unity
+gist: Find a simple description of the rational splitting field of $X^3-1$.
+body: Inside $\mathbb C$ [[lin.turn.fields]], give a simple expression for the splitting field [[ring.splitting.field]]
+  of $X^3-1$ over $\mathbb Q$. Justify why your proposed field is the smallest possible there.
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 29
+  last: 29
+references: []
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: Work with all the complex cube roots of unity in one field.
+- atom: ring.splitting.field
+  capability: read
+  reason: Interpret the requested field as minimal for this one polynomial.
+exercises:
+- atom: ring.splitting.least
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

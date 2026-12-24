@@ -1,0 +1,16 @@
+id: prob.martingales.false-stopping
+kind: refuted-claim
+cluster: prob-martingales
+status: draft
+title: A fair game cannot be beaten
+gist: It seems that no rule for stopping can turn a fair game into a profitable one.
+body: Let $(M_n)$ be a martingale and $\tau$ a stopping time with $\tau<\infty$ almost surely, such that $M_\tau$
+  is integrable. Then $E(M_\tau)=E(M_0)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.martingales.stopping
+  capability: read
+  reason: Know when a fair game stays fair.

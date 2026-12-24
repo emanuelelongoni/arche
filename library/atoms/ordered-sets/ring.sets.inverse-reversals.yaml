@@ -1,0 +1,27 @@
+id: ring.sets.inverse-reversals
+kind: statement
+cluster: ordered-sets
+status: draft
+title: Inverse order-reversing maps
+gist: Two mutually inverse order-reversing maps of posets are both order anti-isomorphisms.
+body: |-
+  Let $P,Q$ be posets [[grp.order.poset]] and let $f:P\to Q$ and $g:Q\to P$ be order-reversing maps [[grp.order.order-preserving-map]]. If the maps are mutual inverses [[grp.order.one-sided-inverses]], meaning $g\circ f=\mathrm{id}_P$ and $f\circ g=\mathrm{id}_Q$, both are order anti-isomorphisms [[grp.order.order-isomorphism]]. In particular both are bijective, and
+  $$x\le y\iff f(y)\le f(x),\qquad u\le v\iff g(v)\le g(u)$$
+  for $x,y\in P$ and $u,v\in Q$.
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Keep the two comparisons in their respective orders.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Specify the direction of each reversed inequality.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: Require both bijectivity and the reverse implication in an anti-isomorphism.
+- atom: grp.order.one-sided-inverses
+  capability: read
+  reason: Interpret the two identities as inverse maps with the indicated domains.
+source:
+  path: library/evidence/lattice-examples.md
+  original: true
+references: []

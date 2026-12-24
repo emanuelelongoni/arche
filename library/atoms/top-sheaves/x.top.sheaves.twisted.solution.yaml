@@ -1,0 +1,36 @@
+id: x.top.sheaves.twisted.solution
+kind: solution
+cluster: top-sheaves
+status: draft
+title: A system of three equations
+gist: The complex has only two groups, and the map between them is a three by three matrix.
+body: |-
+  *The answer*
+
+  $\check H^0(\mathcal U,F)=0$ and $\check H^1(\mathcal U,F)\cong\mathbb Z/2$, while for $\mathbb Z_X$ both groups are $\mathbb Z$.
+
+  *The argument*
+
+  *Step 1.* The complex is $\mathbb Z^3\to\mathbb Z^3$, $(g_1,g_2,g_3)\mapsto(g_2-g_1,\;g_3-g_2,\;-g_1-g_3)$, with the components for $U_1\cap U_2$, $U_2\cap U_3$, $U_3\cap U_1$. There are no cochains of degree $2$, since the three arcs have no common point. The last component is the restriction of $g_1$ minus that of $g_3$.
+
+  *Step 2.* The kernel is $0$ and the cokernel is $\mathbb Z/2$. In the kernel $g_1=g_2=g_3$ and $g_1=-g_3$, so all are $0$. The sum of the components of an image is $-2g_1$. Conversely let $(a,b,c)$ have an even sum. Then $g_1=-\frac{a+b+c}2$, $g_2=g_1+a$, $g_3=g_2+b$ is a preimage, because $-g_1-g_3=-2g_1-a-b=c$. So the class is the sum modulo $2$. For the constant sheaf the last component is $g_1-g_3$, the kernel consists of the constants, and the image is given by the sum $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.top.sheaves.twisted
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The complex is $\mathbb Z^3\to\mathbb Z^3$, $(g_1,g_2,g_3)\mapsto(g_2-g_1,\;g_3-g_2,\;-g_1-g_3)$, with
+    the components for $U_1\cap U_2$, $U_2\cap U_3$, $U_3\cap U_1$.
+  title: The complex
+- id: s2
+  output: The kernel is $0$ and the cokernel is $\mathbb Z/2$.
+  title: Kernel and cokernel
+  after:
+  - s1

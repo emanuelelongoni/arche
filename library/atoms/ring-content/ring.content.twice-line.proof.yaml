@@ -1,0 +1,59 @@
+id: ring.content.twice-line.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Testing all splits of a line
+gist: The factor $2$ gives a proper integer split, while degree $1$ rules out any proper rational split.
+body: |-
+  *The idea*
+
+  A factor can stop being a nonunit after extending coefficients. Checking that this happens to $2$ disposes of a single factorisation. The degree rules out every other possible obstruction over the rationals.
+
+  *The argument*
+
+  *Step 1.* The integer polynomial is reducible. In $2X+4=2(X+2)$ the integer $2$ has no integer inverse, and $X+2$ has positive degree. Both are nonunits by [[ring.content.units]], so the displayed product is a nonzero nonunit with a proper split [[ring.content.criteria]].
+
+  *Step 2.* The same polynomial is irreducible over the rationals. The scalar $2$ has inverse $1/2$ by [[ring.forced.rationals]]. The leading coefficient remains nonzero, so the polynomial has degree $1$. By [[ring.content.linear]] every factorisation over the rationals has a unit factor. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude inverses for the integer scalar and the nonconstant line.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Recognise the proper split as reducibility.
+- atom: ring.forced.rationals
+  capability: apply
+  reason: Invert the scalar in the larger ring.
+- atom: ring.content.linear
+  capability: apply
+  reason: Settle all rational splittings of the line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Factor in integers
+  output: The integer polynomial is reducible.
+- id: s2
+  title: Test the rational line
+  output: The same polynomial is irreducible over the rationals.
+hypotheses:
+- hypothesis: The polynomial has integer coefficients $2$ and $4$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The larger coefficient field is the rationals.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/TransferExamples.lean
+  declaration: Arche.TransferExamples.line
+  scope: Both nonunits, integer factorisation and reducibility, then rational scalar invertibility and the
+    degree-one criterion.
+proves: ring.content.twice-line

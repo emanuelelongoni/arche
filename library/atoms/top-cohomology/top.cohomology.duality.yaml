@@ -1,0 +1,22 @@
+id: top.cohomology.duality
+kind: statement
+cluster: top-cohomology
+status: draft
+title: Poincaré duality on surfaces
+gist: On a closed surface with an orientation the product of classes of degree one is a pairing without degenerate
+  directions.
+body: |-
+  Let $K$ be a connected finite simplicial complex of dimension $2$ in which the neighbours of each vertex $v$, joined by an edge if they form a triangle with $v$, form a cycle. Let $R$ be a field. Suppose that there is a cycle $[K]=\sum_t\varepsilon_t\,t$ in $C_2(K;R)$ in which every triangle has a coefficient $\varepsilon_t=\pm1$. If $R$ has the characteristic $2$, this is always so. Then
+  $$\langle x,y\rangle=(x\cup y)[K]$$
+  is a bilinear form on $H^1(K;R)$ such that for each $x\ne0$ there is $y$ with $\langle x,y\rangle\ne0$. If the characteristic is not $2$, then $\dim H^1(K;R)$ is even.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.cohomology.cup
+  capability: read
+  reason: Know the cup product.
+- atom: top.morse.surfaces
+  capability: read
+  reason: Know closed triangulated surfaces.

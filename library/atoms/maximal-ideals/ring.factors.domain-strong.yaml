@@ -1,0 +1,19 @@
+id: ring.factors.domain-strong
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: Domains are strongly associate
+gist: In an integral domain two elements dividing each other are unit related, including the pair of zeros.
+body: Let $R$ be an integral domain. If $a,b\in R$ satisfy $a\mid b$ and $b\mid a$, then there is a unit $u$
+  with $b=ua$. Thus $R$ is strongly associate.
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.strongly-associate
+  capability: state
+  reason: Interpret the universal conclusion for the domain.
+- atom: ring.forced.domain
+  capability: read
+  reason: Read the no zero product condition.

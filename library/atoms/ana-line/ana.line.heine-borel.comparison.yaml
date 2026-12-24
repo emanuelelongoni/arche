@@ -1,0 +1,24 @@
+id: ana.line.heine-borel.comparison
+kind: comparison
+cluster: ana-line
+status: draft
+title: Creeping, halving or cutting evenly
+gist: One proof goes from left to right, one searches for a bad point, and one finds a uniform length.
+body: |-
+  The proof by a supremum [[ana.line.heine-borel.proof-by-a-supremum]] is a kind of induction along the line. The same scheme proves that continuous functions on $[a,b]$ take all values in between and that intervals are connected. It needs the order.
+
+  The proof by bisection [[ana.line.heine-borel.proof-by-bisection]] works for squares and cubes as well. It is indirect and does not say how many sets are needed.
+
+  The proof by sequences [[ana.line.heine-borel.proof-by-sequences]] gives a number $\delta$ that serves everywhere, called a Lebesgue number of the covering. It shows for every metric space that compactness follows from convergent subsequences, once the cutting into equal pieces is replaced by a finite number of small balls.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.line.heine-borel.proof-by-a-supremum
+- ana.line.heine-borel.proof-by-bisection
+- ana.line.heine-borel.proof-by-sequences
+requires:
+- atom: ana.line.heine-borel
+  capability: read
+  reason: Know what a family of open sets does to a closed interval.

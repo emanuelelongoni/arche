@@ -1,0 +1,29 @@
+id: top.coverings.fibre-action
+kind: statement
+cluster: top-coverings
+status: draft
+title: Loops permute the points of a fibre
+gist: The fundamental group acts on each fibre, and the number of sheets is the index of a subgroup.
+body: |-
+  Let $p:E\to X$ be a covering and $x\in X$. For $e\in p^{-1}(x)$ and $[\gamma]\in\pi_1(X,x)$ let $e\cdot[\gamma]$ be the end of the lift of $\gamma$ that begins at $e$.
+
+  (a) This is an action of $\pi_1(X,x)$ on the fibre from the right: $(e\cdot g)\cdot h=e\cdot(gh)$.
+
+  (b) The homomorphism $p_*:\pi_1(E,e)\to\pi_1(X,x)$ is injective, and its image is the stabiliser of $e$.
+
+  (c) If $E$ is path connected, the action is transitive. So the fibre corresponds to the set of cosets of $p_*\pi_1(E,e)$, and the number of sheets is the index of this subgroup.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.homotopy-lifting
+  capability: read
+  reason: Know how paths are lifted.
+- atom: grp.actions.orbit-stabiliser-bijection
+  capability: read
+  reason: Know orbits and stabilisers.
+relations:
+- relation: generalises
+  target: top.gear.motion
+  reason: There the covering is the threefold covering of a circle.

@@ -1,0 +1,21 @@
+id: nt.analytic.theta-integral
+kind: statement
+cluster: nt-analytic
+status: draft
+title: A convergent integral over the primes
+gist: The weighted number of primes up to x stays so close to x that an integral of the difference converges.
+body: |-
+  For $x\ge1$ let $\vartheta(x)=\sum_{p\le x}\ln p$, where the sum is over the primes. Then $\vartheta(x)\le x\ln4$, and the limit
+  $$\lim_{X\to\infty}\int_1^X\frac{\vartheta(x)-x}{x^2}\,dx$$
+  exists.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.chebyshev-upper
+  capability: read
+  reason: Know the product of the primes up to n.
+- atom: nt.analytic.line-one
+  capability: read
+  reason: Know that the zeta function has no zeros on the line.

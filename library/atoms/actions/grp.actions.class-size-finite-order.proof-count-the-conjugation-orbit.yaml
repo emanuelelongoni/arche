@@ -3,7 +3,11 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  For the conjugation action ([[grp.actions.conjugation-action]]), the orbit of $a$ is $\mathrm{cl}(a)$ and the stabiliser of $a$ is $C_G(a)$. Thus $|\mathrm{cl}(a)|=[G:C_G(a)]$ by [[grp.actions.orbit-stabiliser-index]]. Since $G$ is finite, [[grp.actions.orbit-stabiliser-finite-count]] gives $|G|=|\mathrm{cl}(a)|\,|C_G(a)|$. The centraliser contains the identity, so dividing by $|C_G(a)|$ gives the quotient formula. The product identity gives the divisibility. $\blacksquare$
+  *Step 1.* The class of $a$ has $[G:C_G(a)]$ elements. For the conjugation action ([[grp.actions.conjugation-action-properties]]), the orbit of $a$ is $\mathrm{cl}(a)$ and the stabiliser of $a$ is $C_G(a)$. Thus $|\mathrm{cl}(a)|=[G:C_G(a)]$ by [[grp.actions.orbit-stabiliser-index]].
+
+  *Step 2.* $|G|=|\mathrm{cl}(a)|\,|C_G(a)|$. Since $G$ is finite, [[grp.actions.orbit-stabiliser-finite-count]] gives $|G|=|\mathrm{cl}(a)|\,|C_G(a)|$.
+
+  *Step 3.* $|\mathrm{cl}(a)| = |G| / |C_G(a)|$, and $|\mathrm{cl}(a)|$ divides $|G|$. The centraliser contains the identity, so dividing by $|C_G(a)|$ gives the quotient formula. The product identity gives the divisibility. $\blacksquare$
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 250
@@ -16,11 +20,11 @@ cited_uses:
 proves: grp.actions.class-size-finite-order
 scope_review: reconciled
 references:
-- grp.actions.conjugation-action
+- grp.actions.conjugation-action-properties
 - grp.actions.orbit-stabiliser-index
 - grp.actions.orbit-stabiliser-finite-count
 requires:
-- atom: grp.actions.conjugation-action
+- atom: grp.actions.conjugation-action-properties
   capability: apply
   reason: Identifies the orbit and stabiliser of a with its class and centraliser.
 - atom: grp.actions.orbit-stabiliser-index
@@ -33,3 +37,29 @@ lean:
   path: lean/Arche/Lessons/Cosets/ClassSize.lean
   declaration: Arche.Lessons.Cosets.ClassSize.finiteClassSizeByOrbitStabiliser
   scope: Specialises orbit–stabiliser to conjugation and proves the finite group index, product, quotient and divisibility formulas.
+title: The class size by counting the conjugation orbit
+gist: The finite orbit–stabiliser count, which already contains Lagrange's theorem, gives the product formula when it is read for conjugation.
+steps:
+- id: s1
+  output: '$|\mathrm{cl}(a)| = [G : C_G(a)]$.'
+- id: s2
+  output: '$|G| = |\mathrm{cl}(a)|\,|C_G(a)|$.'
+  after:
+  - s1
+- id: s3
+  output: '$|\mathrm{cl}(a)| = |G| / |C_G(a)|$, and $|\mathrm{cl}(a)|$ divides $|G|$.'
+  after:
+  - s2
+hypotheses:
+- hypothesis: '$a$ is an element of a group $G$'
+  used_in:
+  - s1
+- hypothesis: '$G$ is finite'
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: The first sentence, which reads the class as an orbit and the centraliser as a stabiliser.
+  span:
+  - s1

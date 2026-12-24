@@ -1,0 +1,23 @@
+id: logic.diagonal.listable
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Sets that a program can list
+gist: A set can be listed exactly if a program can confirm membership, and it can be decided exactly if it and its
+  complement can be listed.
+body: |-
+  A set $S\subseteq\mathbb N$ is called *listable* if it is empty or the set of all values of a total computable function $\mathbb N\to\mathbb N$.
+
+  (a) $S$ is listable if and only if it is the domain of a computable partial function $\mathbb N\rightharpoonup\mathbb N$.
+
+  (b) $S$ is listable if and only if there is a decidable set $R$ of pairs such that $x\in S$ exactly if $(x,t)\in R$ for some $t$.
+
+  (c) $S$ is decidable if and only if $S$ and $\mathbb N\setminus S$ are listable.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.universal
+  capability: read
+  reason: Know how to run a program for a given number of steps.

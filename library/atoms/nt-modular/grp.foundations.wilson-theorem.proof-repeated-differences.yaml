@@ -1,0 +1,74 @@
+id: grp.foundations.wilson-theorem.proof-repeated-differences
+kind: proof
+cluster: nt-modular
+status: draft
+title: Taking differences until a factorial appears
+gist: The m-th difference of the m-th power is m factorial, and modulo p the power p-1 is almost constant.
+body: |-
+  *The idea*
+
+  Take the function $x\mapsto x^m$, and replace a function repeatedly by the differences of its consecutive values. After $m$ rounds only the constant $m!$ is left. For $m=p-1$ the values of the function are, modulo $p$, all $1$ except the value at $0$. So its differences can also be computed directly.
+
+  *The argument*
+
+  For a polynomial $f$ with integer coefficients put $(\Delta f)(x)=f(x+1)-f(x)$.
+
+  *Step 1.* For every $m\ge0$, applying $\Delta$ to $x^m$ a total of $m$ times gives the constant $m!$. Let $f$ have degree $d\ge1$ and leading coefficient $c$. In $f(x+1)-f(x)$ the terms of degree $d$ cancel. A term of degree $d-1$ arises from $c(x+1)^d$, namely $cd\,x^{d-1}$, while the contributions of the lower terms of $f$ to this degree cancel. So $\Delta f$ has degree $d-1$ and leading coefficient $cd$. Starting from $x^m$, the leading coefficients are $1$, $m$, $m(m-1)$, and so on. After $m$ rounds the degree is $0$ and the coefficient is $m!$.
+
+  *Step 2.* For every $m\ge0$ and every polynomial $f$, applying $\Delta$ to $f$ a total of $m$ times and then putting $x=0$ gives $\sum_{k=0}^m(-1)^{m-k}\binom mkf(k)$. Let $E$ be the shift $(Ef)(x)=f(x+1)$ and $I$ the identity. Then $\Delta=E-I$, and $E$ and $I$ commute. The binomial theorem gives $\Delta^m=\sum_k(-1)^{m-k}\binom mkE^k$, and $(E^kf)(0)=f(k)$.
+
+  *Step 3.* We have $(p-1)!\equiv-(-1)^{p-1}\pmod p$. Put $m=p-1\ge1$ and $f(x)=x^m$. The first two steps give
+  $$(p-1)!=\sum_{k=0}^{m}(-1)^{m-k}\binom mk\,k^{m}.$$
+  The term with $k=0$ is $0$. For $1\le k\le p-1$ we have $k^{p-1}\equiv1$ [[grp.cosets.fermat-euler]]. So modulo $p$ the sum is $\sum_{k=1}^m(-1)^{m-k}\binom mk$. With the term $k=0$ added, this would be $(1-1)^m=0$. Without it, the sum is $-(-1)^m$.
+
+  *Step 4.* It follows that $(p-1)!\equiv-1\pmod p$. For odd $p$ the number $(-1)^{p-1}$ is $1$. For $p=2$ it is $-1$, which is congruent to $1$ modulo $2$. $\blacksquare$
+
+  *Remarks*
+
+  The first two steps give the identity $m!=\sum_k(-1)^{m-k}\binom mkk^m$ for every $m\ge0$, with $0^0=1$. The prime enters only through Fermat's theorem.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: grp.foundations.wilson-theorem
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Replace $k^{p-1}$ by $1$ for $1\le k\le p-1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $m\ge0$, applying $\Delta$ to $x^m$ a total of $m$ times gives the constant $m!$.
+  title: Differences lower the degree
+- id: s2
+  output: For every $m\ge0$ and every polynomial $f$, applying $\Delta$ to $f$ a total of $m$ times and then putting
+    $x=0$ gives $\sum_{k=0}^m(-1)^{m-k}\binom mkf(k)$.
+  title: Write the last difference as a sum
+- id: s3
+  output: We have $(p-1)!\equiv-(-1)^{p-1}\pmod p$.
+  title: Reduce the sum modulo p
+  after:
+  - s1
+  - s2
+- id: s4
+  output: It follows that $(p-1)!\equiv-1\pmod p$.
+  title: Remove the sign
+  after:
+  - s3
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Modular/WilsonDifferences.lean
+  declaration: Arche.Lessons.Modular.WilsonDifferences.wilson
+  scope: Tracking degree and leading coefficient under translation and subtraction gives the factorial sum for all
+    natural exponents, including zero, by the shift formula. Fermat and omission of the zero index give Wilson’s
+    congruence, including at 2.

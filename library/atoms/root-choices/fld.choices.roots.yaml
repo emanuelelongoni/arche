@@ -2,9 +2,11 @@ id: fld.choices.roots
 kind: statement
 cluster: root-choices
 status: draft
-body: For a nonconstant polynomial m over K splitting after transport to L, the distinct root count
-  in L equals its separable degree, measured in a splitting field. It equals the ordinary degree
-  exactly if m is separable.
+body: We quote this count. For a nonconstant polynomial $m$ over a field $K$ splitting after coefficient
+  transport to a field $L$ [[fld.choices.splitting]], the distinct root count in $L$ equals its **separable
+  degree**, measured by counting distinct roots in a splitting field. It equals the ordinary degree exactly
+  if $m$ is separable. For example, $(X-1)^2$ over $\mathbb Q$ has a repeated factor and only one distinct
+  root, so its separable degree is $1$ and its degree is $2$.
 source:
   path: library/sources/F.p065-068.choices.json
   part: roots
@@ -21,3 +23,6 @@ relations:
 - relation: illuminates
   target: fld.finite.quoted-root-count
   reason: The finite-field argument uses the forward count with a fixed closure of a finite field.
+title: Distinct roots and separable degree
+gist: In a field where a nonconstant polynomial splits, the number of distinct roots is its separable
+  degree, which reaches the full degree exactly for separable polynomials.

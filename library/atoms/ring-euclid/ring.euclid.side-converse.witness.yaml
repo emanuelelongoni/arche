@@ -1,0 +1,46 @@
+id: ring.euclid.side-converse.witness
+kind: witness
+cluster: ring-euclid
+status: draft
+title: A larger integer divisor
+gist: $3$ is a universal side divisor of the integers even though $|2|<|3|$.
+body: |-
+  *The example*
+
+  Every integer differs from a multiple of $3$ by $0$, $1$ or $-1$. This gives the required representatives even though the nonunit $2$ has smaller absolute value than $3$.
+
+  *The argument*
+
+  *Step 1.* Absolute value gives a Euclidean pair on $\mathbb Z$ by [[ring.euclid.absolute]].
+
+  *Step 2.* $3$ fails the minimum test. By [[ring.euclid.side-integers]], $3$ is a universal side divisor. Yet $2$ is a nonzero nonunit because no integer multiple of $2$ equals $1$, and $|2|=2<3=|3|$. $\blacksquare$
+requires:
+- atom: ring.euclid.absolute
+  capability: apply
+  reason: Fix the absolute value norm when comparing the side divisor with two.
+- atom: ring.euclid.side-integers
+  capability: apply
+  reason: Supply the side divisor of larger absolute value.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Euclidean pair
+  output: Absolute value gives a Euclidean pair on $\mathbb Z$.
+- id: s2
+  title: Compare two sizes
+  output: $3$ fails the minimum test.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/DivisionClassification.lean
+  declaration: Arche.Division.notLeast
+  scope: Prove the Euclidean pair conditions by integer division, then give the divisor and its smaller competitor.
+refutes: ring.euclid.side-converse

@@ -1,0 +1,23 @@
+id: nt.units.class-number-formula
+kind: statement
+cluster: nt-units
+status: draft
+title: The class number formula for imaginary quadratic fields
+gist: The number of ideal classes can be read off from an infinite series of signs over the integers.
+body: |-
+  Let $D<0$ be the discriminant of an imaginary quadratic field $K$, let $h$ be its class number, and let $w$ be the number of its roots of unity; $w=4$ for $D=-4$, $w=6$ for $D=-3$, and $w=2$ otherwise. For a prime $p$ let $\chi(p)$ be $1$, $-1$ or $0$, if $(p)$ is a product of two different prime ideals, a prime ideal, or the square of a prime ideal. Let $\chi(1)=1$ and $\chi(mn)=\chi(m)\chi(n)$.
+
+  (a) $\displaystyle\lim_{s\to1,\,s>1}\sum_{n\ge1}\frac{\chi(n)}{n^s}=\frac{2\pi h}{w\sqrt{|D|}}.$
+
+  (b) If $D$ is odd, $\chi(n)$ is the Jacobi symbol $\bigl(\frac n{|D|}\bigr)$, and $\displaystyle\sum_{n\ge1}\Bigl(\frac n{|D|}\Bigr)\frac1n=\frac{2\pi h}{w\sqrt{|D|}}.$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.classes
+  capability: read
+  reason: Know ideal classes and the class number.
+- atom: nt.ideals.split
+  capability: read
+  reason: Know how prime numbers factor in a quadratic field.

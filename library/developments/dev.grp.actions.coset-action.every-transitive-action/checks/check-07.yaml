@@ -1,0 +1,31 @@
+id: dev.grp.actions.coset-action.every-transitive-action.check-07
+development: dev.grp.actions.coset-action.every-transitive-action
+about:
+  atom: grp.actions.transitive-is-coset-action
+capability: recognise
+form: choice
+question: |-
+  The group $S_4$ acts on the set $X$ of the six subsets of $\lbrace 1, 2, 3, 4 \rbrace$ that have two elements, by $g \cdot \lbrace i, j \rbrace = \lbrace g(i), g(j) \rbrace$. This action is transitive. To which one of these coset spaces is it isomorphic?
+choice:
+  multiple: false
+  options:
+  - '$S_4/H$, where $H = \lbrace e,\ (1\,2),\ (3\,4),\ (1\,2)(3\,4) \rbrace$'
+  - '$S_4/C$, where $C = \lbrace e,\ (1\,2\,3\,4),\ (1\,3)(2\,4),\ (1\,4\,3\,2) \rbrace$'
+  - '$S_4/V$, where $V = \lbrace e,\ (1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3) \rbrace$'
+  - '$S_4/K$, where $K$ is the stabiliser of the point $4$, a subgroup of order $6$'
+  answer: 0
+explanation: |-
+  A permutation carries the subset $\lbrace 1, 2 \rbrace$ to itself exactly when it carries $\lbrace 3, 4 \rbrace$ to itself, and there are $2 \cdot 2 = 4$ of these: the elements of $H$. So $H$ is the stabiliser of the point $\lbrace 1, 2 \rbrace$ of $X$, and $X \cong S_4/H$ by the theorem.
+
+  The space $S_4/K$ has $24/6 = 4$ points, and $X$ has six.
+
+  The spaces $S_4/C$ and $S_4/V$ have six points, so counting does not exclude them. Stabilisers do. An isomorphism of actions preserves stabilisers, so the stabiliser of every point of a space isomorphic to $X$ is the stabiliser of some two-element subset $\lbrace i, j \rbrace$; with $\lbrace k, l \rbrace$ the other two points, that is $\lbrace e, (i\,j), (k\,l), (i\,j)(k\,l) \rbrace$. The stabiliser of the point $C$ of $S_4/C$ is $C$, which contains $(1\,2\,3\,4)$, and no stabiliser of a two-element subset contains an element that moves all four points in one cycle. The stabiliser of the point $V$ of $S_4/V$ is $V$, which contains no transposition, and every stabiliser of a two-element subset contains two.
+
+  So three subgroups of order $4$ in one group give three coset spaces of six points, and the action on the two-element subsets is isomorphic to only one of them.
+lean:
+  path: lean/Arche/Developments/ActionsCosetActionEveryTransitiveAction/Check07.lean
+  declaration: Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check07.certificate
+  scope: "Constructs the equivariant bijection for H on representatives with exactly the coset fibres. Rules out C, V and K by testing possible stabilisers of every pair."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

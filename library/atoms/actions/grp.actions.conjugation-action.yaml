@@ -2,31 +2,54 @@ id: grp.actions.conjugation-action
 kind: definition
 cluster: actions
 status: draft
+title: The conjugation action
+gist: A group acts on its own elements by sending $x$ to $g x g^{-1}$.
 body: |-
-  **Definition and proposition (the conjugation action).** For $g, x \in G$ put
+  *The definition*
+
+  For $g, x \in G$ put
 
   $$g \cdot x = g x g^{-1} .$$
 
-  This is an action of $G$ on the set $G$, called the *conjugation action*. For it:
+  This is an action of $G$ on the set $G$, called the *conjugation action*. That the rule is an action, and what its orbits, stabilisers, fixed points and kernel are, is the statement [[grp.actions.conjugation-action-properties]]: the orbit of $x$ is the conjugacy class of $x$ ([[grp.actions.conjugacy-class]]), the stabiliser of $x$ is the centraliser $C_G(x)$, and the set of fixed points and the kernel are both $Z(G)$.
 
-  1. the orbit of $x$ is $\lbrace g x g^{-1} : g \in G \rbrace$, the *conjugacy class* of $x$ ([[grp.actions.conjugacy-class]]);
-  2. the stabiliser of $x$ is the centraliser $C_G(x)$;
-  3. $x$ is a fixed point exactly when $x \in Z(G)$, so the set of fixed points is $Z(G)$;
-  4. the kernel of the action, the set of $g \in G$ with $g \cdot x = x$ for every $x \in G$, is also $Z(G)$. So the action is faithful exactly when $Z(G) = \lbrace e \rbrace$.
+  *Inner automorphisms*
 
-  In items 2 and 3 the element $x$ is a point of the set; in item 4 the element $g$ is a member of the acting group. Items 3 and 4 name the same subset of $G$, in its two parts.
-
-  *Remark.* Each map $x \mapsto g x g^{-1}$ is an automorphism of $G$, an *inner automorphism* ([[grp.homs.inner-automorphisms]]). The homomorphism $G \to \mathrm{Sym}(G)$ sending $g$ to this map has kernel $Z(G)$ by item 4, so by [[grp.homs.first-isomorphism]] the inner automorphisms form a group isomorphic to $G / Z(G)$.
+  Each map $x \mapsto g x g^{-1}$ is an automorphism of $G$, an *inner automorphism* ([[grp.homs.inner-automorphisms]]). The homomorphism $G \to \mathrm{Sym}(G)$ sending $g$ to this map has kernel $Z(G)$ by (d) of [[grp.actions.conjugation-action-properties]], so by [[grp.homs.first-isomorphism]] the inner automorphisms form a group isomorphic to $G / Z(G)$.
+parts:
+- id: definition
+  title: The definition
+- id: inner
+  title: Inner automorphisms
+  reason: The permutations by which the conjugation action moves the elements are homomorphisms of the group, which is not so for a general action.
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 144
   last: 159
 references:
 - grp.actions.conjugacy-class
+- grp.actions.conjugation-action-properties
 - grp.homs.first-isomorphism
 - grp.homs.inner-automorphisms
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The rule is defined as an action of the group on the set of its own elements.
+- atom: grp.actions.conjugation-action-properties
+  capability: state
+  reason: Its part (d) gives the kernel $Z(G)$ of the homomorphism in the paragraph on inner automorphisms.
+- atom: grp.homs.inner-automorphisms
+  capability: read
+  reason: The maps $x \mapsto g x g^{-1}$ are named as the inner automorphisms, which form a group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It turns the kernel $Z(G)$ into an isomorphism from $G / Z(G)$ to the group of inner automorphisms.
 relations:
 - relation: illuminates
   target: grp.homs.inner-automorphisms
   reason: The permutation representation of the conjugation action has kernel Z(G) and image the inner
     automorphisms, so the first isomorphism theorem gives Inn(G) isomorphic to G/Z(G).
+- relation: illuminates
+  target: grp.actions.conjugation-action-properties
+  reason: That statement asserts and proves what this definition names, namely that the rule is an action,
+    and it identifies the orbits, stabilisers, fixed points and kernel.

@@ -1,0 +1,18 @@
+id: nt.finite-equations.kloosterman
+kind: statement
+cluster: nt-finite-equations
+status: draft
+title: Kloosterman sums
+gist: A sum over all x of waves in x and one over x is much smaller than the number of its terms.
+body: |-
+  Let $p$ be a prime, $e(t)=e^{2\pi it/p}$, and for integers $a,b$ let
+  $$K(a,b)=\sum_{x=1}^{p-1}e(ax+bx^{-1}),$$
+  where $x^{-1}$ is the inverse modulo $p$. If $p$ divides neither $a$ nor $b$, then $|K(a,b)|<2p^{3/4}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.finite-equations.gauss-sums
+  capability: read
+  reason: Know sums of additive characters.

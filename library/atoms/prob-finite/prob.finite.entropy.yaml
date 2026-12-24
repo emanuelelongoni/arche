@@ -1,0 +1,27 @@
+id: prob.finite.entropy
+kind: statement
+cluster: prob-finite
+status: draft
+title: Entropy
+gist: The entropy measures the uncertainty of a result, and joint uncertainty is at most the sum.
+body: |-
+  For a random variable $X$ on a finite probability space, with values in any set, let
+  $$H(X)=\sum_xP(X=x)\log_2\frac1{P(X=x)},$$
+  where the sum runs over all $x$ with $P(X=x)>0$. The pair $(X,Y)$ is a random variable too, and we write $H(X,Y)$ for its entropy and $H(X\mid Y)=H(X,Y)-H(Y)$.
+
+  (a) If $X$ takes at most $n$ values with positive probability, then $0\le H(X)\le\log_2n$. The upper bound is reached exactly if $X$ takes $n$ values with the same probability.
+
+  (b) $0\le H(X\mid Y)\le H(X)$, and $H(X\mid Y)=H(X)$ exactly if $X$ and $Y$ are independent.
+
+  (c) $H(X\mid Y,Z)\le H(X\mid Y)$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know random variables and independence.
+- atom: ana.ineq.jensen
+  capability: read
+  reason: Know the inequality for concave functions.

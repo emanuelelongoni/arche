@@ -1,0 +1,50 @@
+id: ana.measure.riesz.proof-by-minimising
+kind: proof
+cluster: ana-measure
+status: draft
+title: The bottom of a paraboloid
+gist: The function one half of the squared norm minus f has a lowest point, and there its derivative is zero.
+body: |-
+  *The idea*
+
+  The graph of $F(x)=\frac12\|x\|^2-\operatorname{Re}f(x)$ looks like a paraboloid. At its lowest point all directional derivatives are $0$, and this is the equation $f(x)=\langle x,u\rangle$.
+
+  *The argument*
+
+  *Step 1.* The function $F$ has a smallest value, at some point $u$. As $f$ is continuous, there is $B$ with $|f(x)|\le B\|x\|$. So $F(x)\ge\frac12\|x\|^2-B\|x\|\ge-\frac{B^2}2$. Let $I$ be the infimum of $F$, and choose $x_n$ with $F(x_n)\le I+\frac1n$. The terms $\operatorname{Re}f$ are linear, so the parallelogram identity gives
+  $$\tfrac14\|x_n-x_m\|^2=F(x_n)+F(x_m)-2F\Big(\frac{x_n+x_m}2\Big)\le\frac1n+\frac1m.$$
+  So $(x_n)$ is a Cauchy sequence. Let $u$ be its limit. As $F$ is continuous, $F(u)=I$.
+
+  *Step 2.* We have $f(x)=\langle x,u\rangle$ for all $x$, and $u$ is unique. For real $t$ the number $F(u+tx)-F(u)=t\operatorname{Re}\langle x,u\rangle+\frac{t^2}2\|x\|^2-t\operatorname{Re}f(x)$ is never negative. So the factor of $t$ is $0$: $\operatorname{Re}f(x)=\operatorname{Re}\langle x,u\rangle$. Over $\mathbb C$ replace $x$ by $ix$ to get the imaginary parts. If $u'$ is another such vector, then $\langle u-u',u-u'\rangle=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.riesz
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $F$ has a smallest value, at some point $u$.
+  title: The lowest point
+- id: s2
+  output: We have $f(x)=\langle x,u\rangle$ for all $x$, and $u$ is unique.
+  title: The derivative
+  after:
+  - s1
+hypotheses:
+- hypothesis: $H$ is complete.
+  used_in:
+  - s1
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/Riesz.lean
+  declaration: Arche.Lessons.MeasureTheory.Riesz.byMinimising
+  scope: The lower bound and parallelogram identity give a convergent minimizing sequence for the real energy. Nonnegativity
+    of the directional quadratic forces the linear coefficient to vanish, and testing the imaginary direction and
+    the difference gives full representation and uniqueness.

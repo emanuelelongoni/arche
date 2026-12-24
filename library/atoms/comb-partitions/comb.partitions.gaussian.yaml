@@ -1,0 +1,28 @@
+id: comb.partitions.gaussian
+kind: statement
+cluster: comb-partitions
+status: draft
+title: Gaussian binomial coefficients
+gist: One polynomial counts partitions in a rectangle, words by inversions, choices of numbers and subspaces.
+body: |-
+  For $0\le k\le n$ let $\displaystyle\genfrac[]{0pt}{}nk=\sum_\lambda q^{|\lambda|}$, summed over all partitions $\lambda$ with at most $k$ parts, all of size at most $n-k$. This is a polynomial in the variable $q$. Let $[m]!=\prod_{i=1}^m(1+q+\cdots+q^{i-1})$.
+
+  (a) $\displaystyle\genfrac[]{0pt}{}nk=\frac{[n]!}{[k]!\,[n-k]!}$.
+
+  (b) The coefficient of $q^j$ in $\genfrac[]{0pt}{}nk$ is the number of words with $k$ letters $1$ and $n-k$ letters $0$ that have exactly $j$ inversions, that is, pairs of places where a $1$ stands before a $0$.
+
+  (c) If $q$ is replaced by the number of elements of a finite field, $\genfrac[]{0pt}{}nk$ becomes the number of subspaces of dimension $k$ in a space of dimension $n$.
+
+  (d) $\displaystyle\prod_{i=0}^{n-1}(1+q^it)=\sum_{k=0}^nq^{k(k-1)/2}\genfrac[]{0pt}{}nkt^k$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.series
+  capability: read
+  reason: Know partitions and their diagrams.
+relations:
+- relation: generalises
+  target: comb.count.binomial
+  reason: For q = 1 it gives the ordinary binomial coefficients.

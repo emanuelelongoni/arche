@@ -1,0 +1,21 @@
+id: logic.proof-theory.intuitionistic
+kind: definition
+cluster: logic-proof-theory
+status: draft
+title: Constructive rules for quantifiers
+gist: Intuitionistic predicate logic adds four rules for quantifiers, and one more principle gives classical logic.
+body: |-
+  Consider a first-order language without equality with at least one constant. Formulas are built from atoms and $\bot$ with $\land,\lor,\to,\forall,\exists$, and $\neg A$ is $A\to\bot$. *Intuitionistic* deduction $\Gamma\vdash_iA$ uses the rules for $\land,\lor,\to,\bot$ in [[logic.lambda.kripke]] and:
+
+  - From $\Gamma\vdash A(y)$ follows $\Gamma\vdash\forall x\,A(x)$, if the variable $y$ is not free in $\Gamma$ or $\forall x\,A(x)$. From $\Gamma\vdash\forall x\,A(x)$ follows $\Gamma\vdash A(t)$ for each term $t$.
+  - From $\Gamma\vdash A(t)$ follows $\Gamma\vdash\exists x\,A(x)$. From $\Gamma\vdash\exists x\,A(x)$ and $\Gamma,A(y)\vdash C$ follows $\Gamma\vdash C$, if $y$ is not free in $\Gamma$, $C$ or $\exists x\,A(x)$.
+
+  *Classical* deduction $\Gamma\vdash_cA$ has the additional rule that $\Gamma\vdash A$ follows from $\Gamma\vdash\neg\neg A$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.kripke
+  capability: read
+  reason: Know intuitionistic deduction for propositions.

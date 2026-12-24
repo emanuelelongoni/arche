@@ -1,0 +1,18 @@
+id: comb.games.solitaire
+kind: statement
+cluster: comb-games
+status: draft
+title: Where the last peg can be
+gist: A colouring with the elements of a group of four shows where a game of peg solitaire can end.
+body: |-
+  *Peg solitaire* is played on the $33$ points $(x,y)\in\mathbb Z^2$ with $|x|,|y|\le3$ and $|x|\le1$ or $|y|\le1$. At the beginning there is a peg on every point except $(0,0)$. A move takes three neighbouring points in a row or column of which the first two have pegs and the third is empty. The first peg jumps to the third point, and the second peg is removed.
+
+  If only one peg is left at the end, it is on one of the points $(0,0),(3,0),(-3,0),(0,3),(0,-3)$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.games.game
+  capability: read
+  reason: Know what a move in a game is.

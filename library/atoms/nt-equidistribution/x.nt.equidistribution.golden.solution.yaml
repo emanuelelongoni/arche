@@ -1,0 +1,42 @@
+id: x.nt.equidistribution.golden.solution
+kind: solution
+cluster: nt-equidistribution
+status: draft
+title: Geometric sums
+gist: Each exponential sum is a geometric one and bounded by the reciprocal of a distance, and the frequency bound
+  is chosen as the root of N.
+body: |-
+  *The answer*
+
+  Use the frequencies up to $\sqrt N$.
+
+  *The argument*
+
+  *Step 1.* For $h\ge1$ we have $\Bigl|\frac1N\sum_{n=1}^Ne^{2\pi ihn\alpha}\Bigr|\le\frac h{2\kappa N}$. The geometric sum is at most $\frac2{|e^{2\pi ih\alpha}-1|}=\frac1{|\sin\pi h\alpha|}$. If $\delta$ is the distance of $h\alpha$ from the next integer, then $|\sin\pi h\alpha|\ge2\delta\ge\frac{2\kappa}h$.
+
+  *Step 2.* The bound holds. By [[nt.equidistribution.erdos-turan]] and the first step
+  $$D_N\le\frac{168}{H+1}+\frac4\pi\sum_{h=1}^H\frac1{2\kappa N}=\frac{168}{H+1}+\frac{2H}{\pi\kappa N}.$$
+  For $H=\lfloor\sqrt N\rfloor$ this is at most $\frac1{\sqrt N}\Bigl(168+\frac2{\pi\kappa}\Bigr)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.nt.equidistribution.golden
+requires:
+- atom: nt.equidistribution.erdos-turan
+  capability: apply
+  reason: Bound the discrepancy by exponential sums.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $h\ge1$ we have $\Bigl|\frac1N\sum_{n=1}^Ne^{2\pi ihn\alpha}\Bigr|\le\frac h{2\kappa N}$.
+  title: One frequency
+- id: s2
+  output: The bound holds.
+  title: The discrepancy
+  after:
+  - s1

@@ -1,0 +1,63 @@
+id: ana.complex.open-mapping.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: A missed value would be too large inside
+gist: If a value near f(a) were missed, a reciprocal would be larger at the centre than on the circle.
+body: |-
+  *The idea*
+
+  Let $f(a)=0$. On a small circle around $a$ the function stays away from $0$. If a small number $w$ is not taken inside, $\frac1{f-w}$ is holomorphic. It is very large at $a$, but only moderate on the circle. This contradicts that the value at $a$ is an average.
+
+  *The argument*
+
+  *Step 1.* Let $a\in U$; there are $r>0$ and $m>0$ such that the closed disc around $a$ with the radius $r$ lies in $U$ and $|f(z)-f(a)|\ge m$ for $|z-a|=r$. Otherwise there would be, on every small circle around $a$, a point $z$ with $f(z)=f(a)$, because $|f-f(a)|$ has a least value on the circle. By [[ana.complex.identity]] $f$ would be constant.
+
+  *Step 2.* Every $w$ with $|w-f(a)|<\frac m2$ is a value of $f$. Suppose not. Then $h=\frac1{f-w}$ is holomorphic on $U$. On the circle $|f(z)-w|\ge m-\frac m2=\frac m2$, so $|h|\le\frac2m$ there. By [[ana.complex.cauchy-formula]] $h(a)$ is the average of the values on the circle, so $|h(a)|\le\frac2m$. But $|h(a)|=\frac1{|f(a)-w|}>\frac2m$ (if $w=f(a)$, then $w$ is a value). So $f(U)$ is open.
+
+  *Step 3.* The function $|f|$ has no largest value. By the second step $f(U)$ contains with every value $c$ a disc around $c$, and there are points of larger absolute value in it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.open-mapping
+requires:
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Bound the value at the centre by those on a circle.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Find a circle on which the value at the centre is not taken.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $a\in U$; there are $r>0$ and $m>0$ such that the closed disc around $a$ with the radius $r$ lies
+    in $U$ and $|f(z)-f(a)|\ge m$ for $|z-a|=r$.
+  title: A circle that avoids the value
+- id: s2
+  output: Every $w$ with $|w-f(a)|<\frac m2$ is a value of $f$.
+  title: Nearby values are taken
+  after:
+  - s1
+- id: s3
+  output: The function $|f|$ has no largest value.
+  title: No largest value
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is holomorphic.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f$ is not constant and $U$ is connected.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/OpenMapping.lean
+  declaration: Arche.Lessons.ComplexAnalysis.OpenMapping.openImage
+  scope: The identity theorem and a circle minimum give separation, then the reciprocal circle average forces nearby
+    values into the image. Openness excludes a largest modulus.

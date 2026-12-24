@@ -1,0 +1,53 @@
+id: ring.simple-algebras.splitting.proof
+kind: proof
+cluster: ring-simple-algebras
+status: draft
+title: The division algebra as a space over a subfield
+gist: A division algebra acts on itself from the left and a maximal subfield from the right, and for inseparable
+  elements a commutator leads to a contradiction.
+body: |-
+  *The idea*
+
+  Regard $D$ as a vector space over $L$ by multiplication from the right.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $n=\dim_KL$. By [[ring.noncomm.maximal-subfield]] $\dim_KD=n^2$, so $D$ has the dimension $n$ over $L$. The algebra $D\otimes L$ acts on it by $(d\otimes l)x=dxl$, and this is linear over $L$. As $D\otimes L$ is simple, the homomorphism $D\otimes L\to M_n(L)$ is injective. Both sides have the dimension $n^2$ over $L$.
+
+  *Step 2.* If $D\ne K$, some element of $D\setminus K$ is separable over $K$. In characteristic $0$ this is clear. In characteristic $p$ suppose the contrary. Then each $v\in D$ satisfies $v^q\in K$ for some power $q$ of $p$: some such power is separable. So there is $a\in D\setminus K$ with $a^p\in K$. Let $\partial(x)=ax-xa$. Then $\partial\ne0$ and $\partial^p(x)=a^px-xa^p=0$. So there is $u$ with $w=\partial(u)\ne0$ and $\partial(w)=0$. Let $v=uw^{-1}a$. As $w$ commutes with $a$, $av-va=ww^{-1}a=a$, so $ava^{-1}=v+1$. Let $v^q\in K$. Then $v^q=av^qa^{-1}=(v+1)^q=v^q+1$, a contradiction.
+
+  *Step 3.* Part (b) holds. Let $L$ be a largest commutative subfield of $D$ that is separable over $K$, and let $C$ be its centraliser. By [[ring.simple-algebras.centraliser]] the centre of $C$ is $L$. If $C\ne L$, the division algebra $C$ contains an element outside $L$ that is separable over $L$, by the second step. It generates with $L$ a larger separable field. So $C=L$, and $L$ is a maximal commutative subfield.
+
+  *Step 4.* Part (c) holds. Let $A\cong M_r(D)$, and let $L$ be as in (b), contained in a finite Galois extension $L'$. Then $A\otimes L'\cong M_r(D\otimes L\otimes_LL')\cong M_n(L')$ for some $n$. The dimension does not change by an extension of the field, so $\dim_KA=n^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.simple-algebras.splitting
+requires:
+- atom: ring.simple-algebras.centraliser
+  capability: apply
+  reason: Know the centre of a centraliser.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Maximal subfields
+- id: s2
+  output: If $D\ne K$, some element of $D\setminus K$ is separable over $K$.
+  title: A separable element
+- id: s3
+  output: Part (b) holds.
+  title: A separable maximal subfield
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Galois extensions
+  after:
+  - s1
+  - s3

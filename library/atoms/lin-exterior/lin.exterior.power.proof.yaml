@@ -1,0 +1,70 @@
+id: lin.exterior.power.proof
+kind: proof
+cluster: lin-exterior
+status: draft
+title: Minors as coordinates
+gist: The coordinates of a product are the determinants of the square pieces of the coordinate matrix.
+body: |-
+  *The idea*
+
+  Take a space with one basis vector $e_S$ for each set $S$ of $k$ indices. Define the product of $k$ vectors by its coordinates: the coordinate at $S$ is the determinant of the rows in $S$.
+
+  *The argument*
+
+  Fix a basis $e_1,\ldots,e_n$ of $V$. For a list $v_1,\ldots,v_k$ let $M$ be the $n$ by $k$ matrix of its coordinates, and let $M_S$ consist of the rows with numbers in $S$.
+
+  *Step 1.* Let $\Lambda$ be a space with a basis of vectors $e_S$, one for each set $S$ of $k$ elements of $\{1,\ldots,n\}$; the map $v_1\wedge\cdots\wedge v_k=\sum_S\det(M_S)\,e_S$ to $\Lambda$ is alternating and multilinear, and $e_{s_1}\wedge\cdots\wedge e_{s_k}=e_S$ for $S=\{s_1<\cdots<s_k\}$. Each determinant is alternating and multilinear in the columns [[lin.exterior.characterised]]. For the vectors $e_{s_1},\ldots,e_{s_k}$ the matrix $M_S$ is the identity, and for $S'\ne S$ the matrix $M_{S'}$ has a zero row.
+
+  *Step 2.* Every alternating multilinear $f\colon V^k\to X$ is $\bar f$ after this map, for exactly one linear $\bar f$. If $\bar f$ exists, $\bar f(e_S)=f(e_{s_1},\ldots,e_{s_k})$, so it is unique. Define $\bar f$ in this way. Expand $f(v_1,\ldots,v_k)$ in all arguments and collect the terms by the set $S$ of the indices used, as in the Cauchy–Binet formula. This gives $f(v_1,\ldots,v_k)=\sum_S\det(M_S)f(e_{s_1},\ldots,e_{s_k})$, which is $\bar f(v_1\wedge\cdots\wedge v_k)$.
+
+  *Step 3.* Two pairs with the property are connected by a unique isomorphism that respects the products. Each of the two maps factors through the other. The composites respect the products, and so does the identity, so by uniqueness the composites are the identity.
+
+  *Step 4.* For every basis of $V$ the ordered products of its members form a basis of $\Lambda^kV$. The construction can be made with this basis. By the third step the result is isomorphic to $\Lambda^kV$, and products correspond to products. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.power
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Know that determinants are alternating, and expand an alternating map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\Lambda$ be a space with a basis of vectors $e_S$, one for each set $S$ of $k$ elements of $\{1,\ldots,n\}$;
+    the map $v_1\wedge\cdots\wedge v_k=\sum_S\det(M_S)\,e_S$ to $\Lambda$ is alternating and multilinear, and $e_{s_1}\wedge\cdots\wedge
+    e_{s_k}=e_S$ for $S=\{s_1<\cdots<s_k\}$.
+  title: Construct the space and the map
+- id: s2
+  output: Every alternating multilinear $f\colon V^k\to X$ is $\bar f$ after this map, for exactly one linear $\bar
+    f$.
+  title: The universal property
+  after:
+  - s1
+- id: s3
+  output: Two pairs with the property are connected by a unique isomorphism that respects the products.
+  title: Uniqueness
+  after:
+  - s2
+- id: s4
+  output: For every basis of $V$ the ordered products of its members form a basis of $\Lambda^kV$.
+  title: Any basis
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $V$ has the finite dimension $n$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Exterior/Powers.lean
+  declaration: Arche.Lessons.Exterior.Powers.power
+  scope: On functions on k-subsets, minors give the alternating product and the unique factorization for every target,
+    by multilinear expansion on basis tuples, eliminating repeats and sorting by permutation. Mutual factorization
+    gives the unique product-preserving isomorphism and transports the ordered basis for every input basis, yielding
+    the binomial dimension.

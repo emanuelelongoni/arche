@@ -1,0 +1,32 @@
+id: dev.grp.actions.cauchy.rotating-tuples.check-05
+development: dev.grp.actions.cauchy.rotating-tuples
+about:
+  atom: grp.actions.eg-rotation-proof-in-s3
+capability: apply
+form: table
+question: |-
+  Do for $A_4$ what the example did for $S_3$. The group $A_4$ has $12$ elements: $e$, three elements of order $2$ and eight of order $3$. For each of the primes $2$ and $3$, a group of order $p$ rotates the $p$-tuples of elements of $A_4$ with product $e$.
+table:
+  columns: ["$p = 2$", "$p = 3$"]
+  rows:
+  - label: "Tuples with product $e$"
+    answers: [12, 144]
+  - label: "Tuples fixed by the rotation"
+    answers: [4, 9]
+  - label: "Orbits, those of one tuple included"
+    answers: [8, 54]
+explanation: |-
+  The number of tuples is $|A_4|^{p-1}$: $12$ pairs and $12^2 = 144$ triples.
+
+  The fixed tuples are the $(a, \dots, a)$ with $a^p = e$, one for each solution. The solutions of $x^2 = e$ are $e$ and the three elements of order $2$, so $4$ pairs are fixed. The solutions of $x^3 = e$ are $e$ and the eight elements of order $3$, so $9$ triples are fixed.
+
+  The group that rotates has order $p$, so every orbit has $1$ or $p$ tuples, and the orbits of one tuple are the fixed tuples. For $p = 2$ the other $12 - 4 = 8$ pairs form $4$ orbits of two, which makes $4 + 4 = 8$ orbits. For $p = 3$ the other $144 - 9 = 135$ triples form $45$ orbits of three, which makes $9 + 45 = 54$ orbits.
+
+  In both columns the number of fixed tuples is congruent to the number of all tuples modulo $p$: $4 \equiv 12 \pmod 2$ and $9 \equiv 144 \pmod 3$.
+lean:
+  path: lean/Arche/Developments/ActionsCauchyRotatingTuples/Check05.lean
+  declaration: Arche.Developments.ActionsCauchyRotatingTuples.Check05.certificate
+  scope: "Computes the size and both root counts in the alternating group on four letters. Proves both tuple and fixed counts and both orbit counts for rotation, using Burnside’s lemma for the orbit totals."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

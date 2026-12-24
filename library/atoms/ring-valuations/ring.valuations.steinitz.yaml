@@ -1,0 +1,25 @@
+id: ring.valuations.steinitz
+kind: statement
+cluster: ring-valuations
+status: draft
+title: Modules over Dedekind domains
+gist: A finitely generated module without torsion is free except for one summand, and this summand is an ideal whose
+  class is determined.
+body: |-
+  Let $R$ be a Dedekind domain with the field of fractions $K$.
+
+  (a) (Steinitz) Every finitely generated torsion-free $R$-module $M\ne0$ is isomorphic to $R^{r-1}\oplus I$ for some $r\ge1$ and an ideal $I\ne0$.
+
+  (b) $R^{r-1}\oplus I\cong R^{s-1}\oplus J$ if and only if $r=s$ and $J=cI$ for some $c\in K$ with $c\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.two-generators
+  capability: read
+  reason: Know how to choose ideals without common factors.
+relations:
+- relation: generalises
+  target: mod.pid.torsion-free
+  reason: Over a principal ideal domain the remaining ideal is free too.

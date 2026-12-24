@@ -3,13 +3,23 @@ kind: solution
 cluster: actions
 status: draft
 body: |-
-  Let $D$ be the number of elements fixing no point. The identity fixes $n$ points; each of the other $|G| - 1$ elements fixes $0$ or $1$; so the elements other than $e$ that fix a point number $|G| - 1 - D$, and each fixes exactly one. By [[grp.actions.orbit-counting]], with one orbit,
+  *Answer*
+
+  Exactly $n - 1$ elements of $G$ fix no point. In $A_4$ on four points they are the three products of two transpositions. Among the maps $x \mapsto ax + b$ on $\mathbb{F}_5$ they are the four translations $x \mapsto x + b$ with $b \ne 0$.
+
+  *The idea*
+
+  Because there is one orbit, [[grp.actions.orbit-counting]] fixes the total number of fixed points at $|G|$. The identity contributes $n$ of them and every other element at most one, so the total tells us how many elements contribute nothing.
+
+  *The argument*
+
+  *Step 1.* Exactly $n - 1$ elements fix no point. Write $D$ for their number. The identity fixes $n$ points; each of the other $|G| - 1$ elements fixes $0$ or $1$; so the elements other than $e$ that fix a point number $|G| - 1 - D$, and each fixes exactly one. By [[grp.actions.orbit-counting]], with one orbit,
 
   $$|G| = \sum_{g \in G} |\mathrm{Fix}(g)| = n + (|G| - 1 - D) \cdot 1 ,$$
 
-  so $D = n - 1$. $\blacksquare$
+  so $D = n - 1$.
 
-  *Checks.* In $A_4$ on four points every element other than $e$ is a $3$-cycle, fixing one point, or a product of two transpositions, fixing none; the elements fixing no point are the $3 = 4 - 1$ products of two transpositions. For the maps $x \mapsto ax + b$ on the $5$ points of $\mathbb{F}_5$, a map other than the identity fixes one point if $a \ne 1$ and none if $a = 1$ (Exercise 7(c)); the elements fixing no point are the $4 = 5 - 1$ translations $x \mapsto x + b$ with $b \ne 0$.
+  *Step 2.* Both examples satisfy the hypothesis and have exactly $n - 1$ elements without a fixed point. In $A_4$ on four points every element other than $e$ is a $3$-cycle, fixing one point, or a product of two transpositions, fixing none; the elements fixing no point are the $3 = 4 - 1$ products of two transpositions. For the maps $x \mapsto ax + b$ on the $5$ points of $\mathbb{F}_5$, a map other than the identity fixes one point if $a \ne 1$ and none if $a = 1$ ([[x.grp.actions.orbit-counting.07.solution]] part (c)); the elements fixing no point are the $4 = 5 - 1$ translations $x \mapsto x + b$ with $b \ne 0$. For the lower bound without the restriction on fixed points see [[x.grp.actions.orbit-counting.16]]. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 831
@@ -17,15 +27,53 @@ source:
 solves: x.grp.actions.orbit-counting.15
 techniques:
 - atom: tech.count-orbits-by-averaging
-  citation: '[[tech.count-orbits-by-averaging]].'
+  citation: The group has just one orbit.
+  span:
+  - s1
 references:
 - grp.actions.derangement-exists
 - grp.actions.orbit-counting
 - tech.count-orbits-by-averaging
+- x.grp.actions.orbit-counting.07.solution
+- x.grp.actions.orbit-counting.16
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'
   related_uses:
-  - In both checks the $n - 1$ elements with no fixed point, together with $e$, form a normal subgroup;
-    that this always happens is Frobenius's theorem, whose proof needs character theory. [[grp.actions.derangement-exists]]
-    is the weaker statement $D \ge 1$, and Exercise 16 bounds $D$ from below in general.
+  - In both checks the $n - 1$ elements with no fixed point, together with $e$, form a normal subgroup; that
+    this always happens is Frobenius's theorem, whose proof needs character theory. [[grp.actions.derangement-exists]]
+    is the weaker statement $D \ge 1$, and [[x.grp.actions.orbit-counting.16]] bounds $D$ from below in general.
+title: Exactly one fewer derangement than points
+gist: Exactly $n-1$ elements fix no point, as illustrated by $A_4$ and the affine group over $\mathbb F_5$.
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: A single orbit prescribes the total number of fixed points.
+steps:
+- id: s1
+  output: The number $D$ of derangements is $n-1$.
+- id: s2
+  output: The alternating and affine examples attain this count.
+hypotheses:
+- hypothesis: The action is finite and transitive
+  used_in:
+  - s1
+- hypothesis: Each nonidentity element fixes at most one point
+  used_in:
+  - s1
+parts:
+- id: answer
+  title: Answer
+- id: idea
+  title: The idea
+  reason: The identity has a different fixed count from every other element.
+- id: argument
+  title: The argument
+  reason: Removing its contribution leaves a count that the two actions illustrate.
+relations:
+- relation: uses
+  target: x.grp.actions.orbit-counting.07.solution
+  reason: Part (c) there finds the fixed points of the maps $x\mapsto ax+b$.
+- relation: contrasts-with
+  target: x.grp.actions.orbit-counting.16
+  reason: There the hypothesis on fixed points is dropped and only a lower bound remains.

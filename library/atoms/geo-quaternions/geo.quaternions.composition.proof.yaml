@@ -1,0 +1,61 @@
+id: geo.quaternions.composition.proof
+kind: proof
+cluster: geo-quaternions
+status: draft
+title: Matrices that anticommute
+gist: A formula gives many matrices that anticommute, and these force the dimension to be divisible by a high power
+  of two.
+body: |-
+  *The idea*
+
+  Write $z(x,y)=(x_1A_1+\cdots+x_nA_n)y$. The condition says how the matrices $A_i$ are multiplied.
+
+  *The argument*
+
+  *Step 1.* There are such maps for $n=1,2,4,8$. For $n=1,2,4$ take the product of real numbers, complex numbers and quaternions. For $n=8$ take pairs of quaternions and
+  $$z\bigl((a,b),(c,d)\bigr)=(ac-\bar db,\ da+b\bar c).$$
+  We have $|ac-\bar db|^2=|a|^2|c|^2+|d|^2|b|^2-2\operatorname{Re}(ac\bar bd)$ and $|da+b\bar c|^2=|d|^2|a|^2+|b|^2|c|^2+2\operatorname{Re}(dac\bar b)$. As $\operatorname{Re}(pq)=\operatorname{Re}(qp)$, the last terms cancel. The sum is $(|a|^2+|b|^2)(|c|^2+|d|^2)$.
+
+  *Step 2.* Let $z$ be such a map and $n\ge2$; then there are $n-1$ complex $n\times n$ matrices $B_1,\ldots,B_{n-1}$ with $B_i^2=-1$ and $B_iB_j=-B_jB_i$ for $i\ne j$, and $n$ is even. Let $A(x)=\sum x_iA_i$ be the matrix of $y\mapsto z(x,y)$. The condition is $A(x)^TA(x)=|x|^2$. Compare the coefficients: $A_i^TA_i=1$ and $A_i^TA_j+A_j^TA_i=0$ for $i\ne j$. Let $B_i=A_n^TA_i$ for $i<n$. As $A_n$ is orthogonal, these matrices satisfy the same equations. The equation for $A_n$ and $A_i$ says $B_i^T=-B_i$. So $B_i^2=-1$ and $B_iB_j=-B_jB_i$. From $\det(B_1)=\det(-B_1)$ and $\det B_1\ne0$ we see that $n$ is even.
+
+  *Step 3.* If $B_1,\ldots,B_{2r}$ are complex $n\times n$ matrices with $B_i^2=-1$ that anticommute in pairs, then $2^r$ divides $n$. For $1\le l\le r$ let $C_l=\sqrt{-1}\,B_{2l-1}B_{2l}$. We have $C_l^2=1$, and the $C_l$ commute with each other. So $\mathbb C^n$ is the direct sum of the common eigenspaces $V_\varepsilon$ for the $2^r$ families $\varepsilon$ of eigenvalues $\pm1$. The matrix $B_{2l}$ anticommutes with $C_l$ and commutes with the other ones. So it maps $V_\varepsilon$ bijectively to the space in which the sign with the index $l$ is changed. So all $V_\varepsilon$ have the same dimension.
+
+  *Step 4.* The number $n$ is $1,2,4$ or $8$. Let $n\ge2$. By the second step $n$ is even, and there are $n-2$ matrices as in the third step. So $2^{(n-2)/2}$ divides $n$. For $n=6$ this is $4$, which does not divide $6$. For $n\ge10$ it is greater than $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: geo.quaternions.composition
+requires:
+- atom: geo.quaternions.algebra
+  capability: apply
+  reason: Build the formula for eight squares from quaternions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are such maps for $n=1,2,4,8$.
+  title: Formulas
+- id: s2
+  output: Let $z$ be such a map and $n\ge2$; then there are $n-1$ complex $n\times n$ matrices $B_1,\ldots,B_{n-1}$
+    with $B_i^2=-1$ and $B_iB_j=-B_jB_i$ for $i\ne j$, and $n$ is even.
+  title: Matrices
+- id: s3
+  output: If $B_1,\ldots,B_{2r}$ are complex $n\times n$ matrices with $B_i^2=-1$ that anticommute in pairs, then
+    $2^r$ divides $n$.
+  title: A power of two
+- id: s4
+  output: The number $n$ is $1,2,4$ or $8$.
+  title: The possible numbers
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Quaternions/Composition.lean
+  declaration: Arche.Lessons.Quaternions.Composition.composition
+  scope: For positive n, a real bilinear product multiplies Euclidean lengths exactly in dimensions 1, 2, 4 and
+    8. The proof constructs all four products, derives skew anticommuting matrices and evenness, then splits common
+    eigenspaces recursively over the complex numbers using the second matrix of each pair to exchange signs.

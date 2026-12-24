@@ -1,0 +1,46 @@
+id: comb.games.integer-side.proof-by-a-chessboard
+kind: proof
+cluster: comb-games
+status: draft
+title: Lay it on a fine chessboard
+gist: On a board with squares of side one half every small rectangle has as much white as black.
+body: |-
+  *The idea*
+
+  Take a chessboard whose squares have the side $\frac12$. Moving by $\frac12$ exchanges the colours. So a rectangle with an integer side has equal areas of both colours.
+
+  *The argument*
+
+  Put the lower left corner of $R$ on a corner of the board. Let $s(x)=1$ if $\lfloor2x\rfloor$ is even, and $s(x)=-1$ otherwise. The point $(x,y)$ is white if $s(x)s(y)=1$ and black if $s(x)s(y)=-1$.
+
+  *Step 1.* Every small rectangle has equal white and black areas, and so has $R$. The integral of $s$ over an interval of integer length is $0$. So the difference of the two areas, which is a product of two such integrals, is $0$ for each small rectangle. Add these.
+
+  *Step 2.* $R=[0,a]\times[0,b]$ has an integer side. The difference of the areas is $S(a)S(b)$ with $S(a)=\int_0^as(x)\,dx$. If $a$ has the fractional part $t$, then $S(a)$ is $t$ for $t\le\frac12$ and $1-t$ for $t\ge\frac12$. So $S(a)=0$ only if $a$ is an integer. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.integer-side
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every small rectangle has equal white and black areas, and so has $R$.
+  title: Balanced rectangles
+- id: s2
+  output: $R=[0,a]\times[0,b]$ has an integer side.
+  title: The large rectangle
+  after:
+  - s1
+hypotheses:
+- hypothesis: Each small rectangle has an integer side.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Games/IntegerSide.lean
+  declaration: Arche.Lessons.Games.IntegerSide.byChess
+  scope: Signed area is expressed as the product of stripe integrals relative to the outer lower left corner. Periodicity,
+    the triangular primitive on one period and additivity give an integer side.

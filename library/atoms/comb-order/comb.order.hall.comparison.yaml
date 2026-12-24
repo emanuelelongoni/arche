@@ -1,0 +1,24 @@
+id: comb.order.hall.comparison
+kind: comparison
+cluster: comb-order
+status: draft
+title: Three ways to find a matching
+gist: One proof divides the problem, one repairs a partial solution, and one removes what is not needed.
+body: |-
+  The proof by critical groups [[comb.order.hall.proof-by-critical-groups]], due to Halmos and Vaughan, is an induction on the number of elements. It shows where the condition is tight.
+
+  The proof by alternating paths [[comb.order.hall.proof-by-alternating-paths]] is an algorithm. It needs few steps even for large sets. If there is no matching, it names a group that proves this.
+
+  The proof by removing candidates [[comb.order.hall.proof-by-removing-candidates]], due to Rado, uses only the inequality $|N(S\cup T)|+|N(S\cap T)|\le|N(S)|+|N(T)|$. So it also applies when the number of candidates is replaced by the dimension of a span: one can choose *independent* vectors $f(a)\in N(a)$ exactly when the span of $N(S)$ always has dimension at least $|S|$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.order.hall.proof-by-critical-groups
+- comb.order.hall.proof-by-alternating-paths
+- comb.order.hall.proof-by-removing-candidates
+requires:
+- atom: comb.order.hall
+  capability: read
+  reason: Know the condition on groups.

@@ -1,0 +1,18 @@
+id: comb.matroids.greedy
+kind: statement
+cluster: comb-matroids
+status: draft
+title: Greedy is best
+gist: In a matroid one finds the heaviest independent set by always taking the heaviest element that still fits.
+body: |-
+  Let $M$ be a matroid on $E$ with weights $w(e)\ge0$ for $e\in E$. For $X\subseteq E$ let $w(X)$ be the sum of the weights of its elements. Go through the elements in an order $e_1,\ldots,e_m$ with $w(e_1)\ge\cdots\ge w(e_m)$. Begin with the empty set, and add $e_i$ whenever the set stays independent. For the resulting set $A$ and every independent set $C$ we have $w(C)\le w(A)$.
+
+  For a connected graph with positive weights this finds a heaviest spanning tree.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.matroid
+  capability: read
+  reason: Know independent sets.

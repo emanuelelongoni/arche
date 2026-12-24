@@ -1,0 +1,60 @@
+id: ring.poly.product-degree.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: The coefficient that cannot cancel
+gist: Only the two leading terms can contribute to the sum of the degrees, and their product is nonzero
+  over a domain.
+body: |-
+  *The idea*
+
+  Distribution produces many terms of the same degree, so cancellation is usually possible. At the highest possible degree both indices must be as large as they can be. That leaves a single term, and the domain hypothesis keeps it nonzero.
+
+  *The argument*
+
+  *Step 1.* If either factor vanishes, both sides are $-\infty$. The product is then zero, while addition of degrees [[ring.poly.degree]] absorbs $-\infty$ even when the other factor vanishes too.
+
+  *Step 2.* For nonzero factors the largest possible exponent actually occurs. Let $m=\deg p$ and $n=\deg q$. Every exponent in a product of terms is at most $m+n$. In the coefficient formula [[ring.poly.degree]], a nonzero contribution with $i+j=m+n$ requires $i\le m$ and $j\le n$, forcing $i=m$ and $j=n$. Consequently
+  $$[X^{m+n}](pq)=p_mq_n\ne0,$$
+  where $[X^k]$ means the coefficient of $X^k$. The inequality follows from [[ring.forced.domain]] because both leading coefficients are nonzero. Thus the product has degree $m+n$. The same coefficient rules out zero products in [[ring.seq.leading-product]]. $\blacksquare$
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 22
+  last: 22
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: apply
+  reason: Use absorbing addition for zero and the coefficient sum for nonzero factors.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude vanishing of the unique highest contribution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Zero factors
+  output: If either factor vanishes, both sides are $-\infty$.
+  after: []
+- id: s2
+  title: Highest possible degree
+  output: For nonzero factors the largest possible exponent actually occurs.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
+  declaration: Arche.PolyInheritance.productDegree
+  scope: WithBot degree including zero, degree_mul_le bounds the product and coeff_mul_degree_add_degree
+    identifies the nonzero top coefficient.
+proves: ring.poly.product-degree
+hypotheses:
+- hypothesis: The coefficient ring is an integral domain.
+  used_in:
+  - s2
+relations:
+- relation: illuminates
+  target: ring.seq.leading-product
+  reason: Compare the argument that the product is nonzero with the sharper determination of its degree.

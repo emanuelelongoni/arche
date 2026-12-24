@@ -1,0 +1,23 @@
+id: nt.quadratic.invariant
+kind: statement
+cluster: nt-quadratic
+status: draft
+title: Hasse's invariant
+gist: The product of the symbols of all pairs of coefficients does not depend on how the form is made diagonal.
+body: |-
+  Let $K$ be a field with $1+1\ne0$. Two diagonal forms $\langle a_1,\ldots,a_n\rangle$ and $\langle b_1,\ldots,b_n\rangle$ over $K$ with nonzero coefficients differ by a *binary step* if they differ only at two places $i$ and $j$ and $\langle a_i,a_j\rangle\cong\langle b_i,b_j\rangle$, or if they differ by the order.
+
+  (a) (Witt) Isometric diagonal forms are connected by finitely many binary steps.
+
+  (b) For $K=\mathbb Q_v$ the number $\varepsilon_v(q)=\prod_{i<j}(a_i,a_j)_v$ depends only on the class of the form $q\cong\langle a_1,\ldots,a_n\rangle$ under isometry. The class of the *determinant* $d(q)=a_1\cdots a_n$ modulo squares does so too.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.quadratic.formulas
+  capability: read
+  reason: Know that the symbol is multiplicative.
+- atom: nt.quadratic.representing
+  capability: read
+  reason: Know the notation for diagonal forms.

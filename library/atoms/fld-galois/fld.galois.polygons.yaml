@@ -1,0 +1,21 @@
+id: fld.galois.polygons
+kind: statement
+cluster: fld-galois
+status: draft
+title: Which regular polygons can be drawn?
+gist: Ruler and compass suffice for the regular n-gon exactly if Euler's function of n is a power of two.
+body: |-
+  Let $n\ge3$. The length $\cos\frac{2\pi}n$ can be constructed with ruler and compass from a segment of length $1$ if and only if $\varphi(n)$ is a power of $2$. (Gauss and Wantzel)
+
+  So the regular $17$-gon can be constructed, and the regular $7$-gon and $9$-gon cannot.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: fld.draw.criterion
+  capability: read
+  reason: Know which lengths can be constructed.
+- atom: fld.galois.cyclotomic
+  capability: read
+  reason: Know the field of the roots of unity.

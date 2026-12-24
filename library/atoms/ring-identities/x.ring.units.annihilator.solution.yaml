@@ -1,0 +1,56 @@
+id: x.ring.units.annihilator.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: A left inverse would recover the lost factor
+gist: No left zero divisor can be a unit.
+body: |-
+  *Answer*
+
+  The element $a$ is a nonunit. Even a left inverse alone would be impossible.
+
+  *The argument*
+
+  *Step 1.* The left zero divisor condition implies the nonunit condition of [[ring.units.left-divisor]]. The equation $ab=1$ provides the required right inverse, so the implication applies directly.
+
+  *Step 2.* In fact no $v$ satisfies $va=1$. Take $x\ne0$ with $ax=0$. By [[ring.divisors.laws]] such a $v$ would give $x=(va)x=v0=0$, contradicting the choice of $x$. This rules out a unit in particular. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.units.left-divisor
+  capability: apply
+  reason: Pass from the second condition to the third.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Reduce v times zero in the direct argument.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the criterion
+  output: The left zero divisor condition implies the nonunit condition of [[ring.units.left-divisor]].
+- id: s2
+  title: Stronger obstruction
+  output: In fact no $v$ satisfies $va=1$.
+hypotheses:
+- hypothesis: The ring has an identity and need not be commutative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The equation ab = 1 holds.
+  used_in:
+  - s1
+- hypothesis: The element a is a left zero divisor.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
+  declaration: Arche.OneSidedUnits.problemB
+  scope: Applies cycle, excludes a unit from the zero product alone, using only the left inverse equation.
+solves: x.ring.units.annihilator

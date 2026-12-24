@@ -1,0 +1,40 @@
+id: ring.invariants.molien.proof
+kind: proof
+cluster: ring-invariants
+status: draft
+title: The trace on polynomials of one degree
+gist: In a basis of eigenvectors every monomial is an eigenvector, and the sum of the eigenvalues is a coefficient
+  of a product of geometric series.
+body: |-
+  *The idea*
+
+  Each $g$ has finite order, so it has a basis of eigenvectors.
+
+  *The argument*
+
+  *Step 1.* Let $\chi_d(g)$ be the trace of $g$ on the homogeneous polynomials of degree $d$. Then $\sum_d\chi_d(g)t^d=\frac1{\det(1-tg^{-1})}$. Choose coordinates $x_i$ with $gx_i=\mu_ix_i$. The $\mu_i$ are the eigenvalues of $g^{-1}$ on $V$. The monomial $x^a$ has the eigenvalue $\mu^a$. So the sum is $\prod_i(1+\mu_it+\mu_i^2t^2+\cdots)$.
+
+  *Step 2.* The formula holds. By [[grp.extensions.fixed-space-dimension]] $a_d=\frac1{|G|}\sum_g\chi_d(g)$. With $g$ also $g^{-1}$ runs through $G$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.invariants.molien
+requires:
+- atom: grp.extensions.fixed-space-dimension
+  capability: apply
+  reason: Compute the dimension as an average of traces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\chi_d(g)$ be the trace of $g$ on the homogeneous polynomials of degree $d$.
+  title: Traces
+- id: s2
+  output: The formula holds.
+  title: The average
+  after:
+  - s1

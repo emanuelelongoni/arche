@@ -1,0 +1,44 @@
+id: logic.degrees.jump.proof
+kind: proof
+cluster: logic-degrees
+status: draft
+title: The diagonal with an oracle
+gist: The proof for the ordinary halting problem never opens the oracle, so it holds for each oracle.
+body: |-
+  *The idea*
+
+  Repeat the diagonal argument with $A$ in the background.
+
+  *The argument*
+
+  *Step 1.* Part (b) holds. If $B$ is the domain of $\varphi_i^A$, let $h(x)$ be a program that ignores its input and computes $\varphi_i^A(x)$. The text of this program is computable from $x$ without the oracle. Then $h(x)\in A'\iff x\in B$. Conversely, given $h$, let a program compute $\varphi^A_{h(x)}(h(x))$ on the input $x$.
+
+  *Step 2.* Part (a) holds. $A'$ is the domain of $e\mapsto\varphi^A_e(e)$. As $A$ is listable in $A$, (b) gives $A\le_TA'$. If $A'\le_TA$, there would be a program $e$ with oracle $A$ that stops on $x$ exactly if $\varphi^A_x(x)$ is not defined. For $x=e$ this is a contradiction.
+
+  *Step 3.* Part (c) holds. If $A\le_TB$, then $A'$, which is listable in $A$, is listable in $B$. By (b) $A'\le_TB'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.degrees.jump
+requires:
+- atom: logic.degrees.oracle
+  capability: apply
+  reason: Compute with oracles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (b) holds.
+  title: Listing with the jump
+- id: s2
+  output: Part (a) holds.
+  title: Not computable
+- id: s3
+  output: Part (c) holds.
+  title: Monotone
+  after:
+  - s1

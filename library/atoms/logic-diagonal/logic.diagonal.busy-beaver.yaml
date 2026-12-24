@@ -1,0 +1,17 @@
+id: logic.diagonal.busy-beaver
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Faster than everything computable
+gist: The largest output of small programs grows faster than every computable function.
+body: For $n\in\mathbb N$ let $B(n)$ be the largest of the numbers $\varphi_e(0)$ for all $e\le n$ for which $\varphi_e(0)$
+  is defined, and $B(n)=0$ if there are none. For every total computable function $f:\mathbb N\to\mathbb N$ there
+  are infinitely many $n$ with $B(n)>f(n)$. So $B$ is not computable.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.recursion-theorem
+  capability: read
+  reason: Know that programs can use their own number.

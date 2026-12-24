@@ -1,0 +1,16 @@
+id: comb.games.game
+kind: definition
+cluster: comb-games
+status: draft
+title: Games without chance
+gist: Two players move in turn, both see everything, and every play comes to an end.
+body: |-
+  A *game* here consists of a set of *positions*, for each position a set of *moves* to other positions, and a rule that names the winner for each position without moves. Two players, the first and the second, move in turn, and both know the position. We assume that there is a number $N$ such that every play ends after at most $N$ moves.
+
+  A *strategy* for a player tells for every position in which it is this player's turn which move to make, if there is one. It is a *winning strategy* from a position if the player wins every play from there in which the strategy is followed, whatever the other player does.
+
+  A game is *impartial* if both players have the same moves in every position. It is played under the *normal rule* if a player who cannot move loses.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []

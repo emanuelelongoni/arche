@@ -1,0 +1,62 @@
+id: ana.series.dirichlet-test.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: Summation by parts
+gist: Write the terms as differences of partial sums and move the differences to the other factor.
+body: |-
+  *The idea*
+
+  This is the discrete form of integration by parts. The $a_n$ are differences of the bounded numbers $A_n=a_1+\cdots+a_n$. After the change the factors $b_n-b_{n+1}$ occur. They are not negative, and their sum collapses.
+
+  *The argument*
+
+  Let $A_0=0$ and $A_n=a_1+\cdots+a_n$.
+
+  *Step 1.* We have $\sum_{n=1}^Na_nb_n=A_Nb_N+\sum_{n=1}^{N-1}A_n(b_n-b_{n+1})$. Put $a_n=A_n-A_{n-1}$ on the left side and collect the terms with $A_n$.
+
+  *Step 2.* Part (a) holds. We have $|A_Nb_N|\le Mb_N\to0$, since $b_N\ge0$. The series $\sum A_n(b_n-b_{n+1})$ converges absolutely by [[ana.series.comparison-test]], because its terms have absolute value at most $M(b_n-b_{n+1})$, and $\sum(b_n-b_{n+1})=b_1$.
+
+  *Step 3.* Part (b) holds. The partial sums of $1-1+1-\cdots$ are $1$ and $0$, so the series converges by the second step. The error is $\pm(b_{n+1}-b_{n+2}+b_{n+3}-\cdots)$. Grouping the terms as $(b_{n+1}-b_{n+2})+(b_{n+3}-b_{n+4})+\cdots$ shows that the sum in brackets is at least $0$, and grouping them as $b_{n+1}-(b_{n+2}-b_{n+3})-\cdots$ shows that it is at most $b_{n+1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.dirichlet-test
+requires:
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Know that absolutely convergent series converge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_{n=1}^Na_nb_n=A_Nb_N+\sum_{n=1}^{N-1}A_n(b_n-b_{n+1})$.
+  title: Move the differences
+- id: s2
+  output: Part (a) holds.
+  title: The general test
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The error for alternating signs
+  after:
+  - s2
+hypotheses:
+- hypothesis: The $b_n$ decrease and tend to $0$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The partial sums of the $a_n$ are bounded.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Series/Dirichlet.lean
+  declaration: Arche.Lessons.Series.Dirichlet.dirichlet
+  scope: Finite summation by parts, a vanishing boundary term and absolute comparison with telescoping differences
+    give ordered convergence. The alternating specialization uses the two partial-sum values and pairs the tail
+    from each of two successive starting indices to bound the absolute error by the first omitted term.

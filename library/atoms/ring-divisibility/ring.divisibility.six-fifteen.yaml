@@ -1,0 +1,22 @@
+id: ring.divisibility.six-fifteen
+cluster: ring-divisibility
+kind: example
+title: Which multiples of six and fifteen have partners?
+gist: Two common multiples show the role of divisibility by the proposed partner.
+status: draft
+body: |-
+  For 6 and 15 the product is 90. The common divisor 3 gives $90/3=30$. This is both $6\cdot5$ and $15\cdot2$, and the return map gives $90/30=3$.
+
+  Now try $180=6\cdot30=15\cdot12$. Although it is a common multiple, the quotient $90/180=1/2$ is not an integer. Thus a common multiple outside the divisors of 90 has no partner.
+requires:
+- atom: ring.divisibility.duality
+  capability: apply
+  reason: Test the extra divisibility condition on two common multiples.
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/IntegerDivisibility.lean
+  declaration: Arche.IntegerDivisibility.examplePair
+  scope: The two divisions exchange 3 and 30, and 180 is a common multiple that does not divide 90.

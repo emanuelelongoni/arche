@@ -1,0 +1,18 @@
+id: geo.discrete.prekopa
+kind: statement
+cluster: geo-discrete
+status: draft
+title: The inequality of Prékopa and Leindler
+gist: An inequality for the values of three functions at intermediate points implies one for their integrals.
+body: |-
+  Let $0<t<1$, and let $f,g,h:\mathbb R^n\to[0,\infty)$ be measurable with
+  $$h\bigl((1-t)x+ty\bigr)\ge f(x)^{1-t}g(y)^t\quad\text{for all }x,y\in\mathbb R^n.$$
+  Then $\displaystyle\int h\ge\Bigl(\int f\Bigr)^{1-t}\Bigl(\int g\Bigr)^t$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.fubini
+  capability: read
+  reason: Know how to integrate one variable after another.

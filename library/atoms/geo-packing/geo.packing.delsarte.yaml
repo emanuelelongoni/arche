@@ -1,0 +1,22 @@
+id: geo.packing.delsarte
+kind: statement
+cluster: geo-packing
+status: draft
+title: Delsarte's bound and the kissing number in dimension eight
+gist: One polynomial with the right signs bounds the number of balls that can touch a given ball, and in dimension
+  eight the bound is exact.
+body: |-
+  (a) Let $n\ge3$ and $-1\le s<1$, and let $x_1,\ldots,x_N$ be points of the unit sphere in $\mathbb R^n$ with $\langle x_i,x_j\rangle\le s$ for $i\ne j$. Let $f=\sum_{k=0}^mc_kP_k$ with $c_0>0$, $c_k\ge0$ and $f(t)\le0$ for $-1\le t\le s$. Then $N\le\frac{f(1)}{c_0}$.
+
+  (b) (Odlyzko, Sloane and Levenshtein) At most $240$ unit balls with disjoint interiors can touch a given unit ball in $\mathbb R^8$. This number is attained.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.packing.positive-polynomials
+  capability: read
+  reason: Know the polynomials with nonnegative sums.
+- atom: nt.modforms.e8
+  capability: read
+  reason: Know the lattice with two hundred and forty shortest vectors.

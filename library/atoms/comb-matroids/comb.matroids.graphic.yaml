@@ -1,0 +1,21 @@
+id: comb.matroids.graphic
+kind: statement
+cluster: comb-matroids
+status: draft
+title: Matroids from graphs
+gist: The sets of edges without a cycle form a matroid.
+body: |-
+  Let $G$ be a finite graph with $n$ vertices and the set $E$ of edges. Call $A\subseteq E$ independent if the edges in $A$ contain no cycle. This gives a matroid on $E$. If the graph with all $n$ vertices and the edges in $X$ has $c(X)$ components, then $r(X)=n-c(X)$.
+
+  So for a connected graph the bases are the spanning trees.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.matroid
+  capability: read
+  reason: Know the three rules.
+- atom: comb.graphs.tree
+  capability: read
+  reason: Know trees and their number of edges.

@@ -1,0 +1,38 @@
+id: x.ana.quantum.dense.solution
+kind: solution
+cluster: ana-quantum
+status: draft
+title: Four orthogonal vectors from one side
+gist: Operations on one qubit carry the shared state to four orthogonal states, while a single qubit has room for
+  only two.
+body: |-
+  *The answer*
+
+  Alice applies one of the four matrices $U_1,\ldots,U_4$.
+
+  *The argument*
+
+  *Step 1.* Alice can send one of four messages. She applies $U_j$ to her qubit. The state becomes $B_j=(U_j\otimes1)\Phi$. When Bob has both qubits, he measures in the basis $B_1,\ldots,B_4$, which is orthonormal by [[ana.quantum.teleportation]], and finds $j$.
+
+  *Step 2.* One qubit alone carries at most two messages with certainty. Let the message $j$ be sent as the state $\rho_j$ on $\mathbb C^2$, and let Bob's measurement be $(E_j)$ with $\operatorname{tr}(\rho_jE_j)=1$ for $j=1,\ldots,m$. As $E_j\le1$ and $E_j\ge0$, the largest eigenvalue of $E_j$ must be $1$. So $\operatorname{tr}E_j\ge1$. The sum of the $E_j$ is at most $1$, which has the trace $2$. So $m\le2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.ana.quantum.dense
+requires:
+- atom: ana.quantum.teleportation
+  capability: apply
+  reason: Use that the four Bell vectors are orthonormal.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Alice can send one of four messages.
+  title: Two bits
+- id: s2
+  output: One qubit alone carries at most two messages with certainty.
+  title: One qubit alone

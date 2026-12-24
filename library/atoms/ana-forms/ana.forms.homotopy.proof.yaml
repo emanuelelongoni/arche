@@ -1,0 +1,50 @@
+id: ana.forms.homotopy.proof
+kind: proof
+cluster: ana-forms
+status: draft
+title: The moving loop is a square
+gist: Apply Stokes' theorem to the square swept out by the loops.
+body: |-
+  *The idea*
+
+  Two sides of the square are the loops, and the other two sides are equal.
+
+  *The argument*
+
+  *Step 1.* The first claim holds. By [[ana.forms.stokes]] $0=\int_\Gamma d\omega=\int_{\gamma_1}\omega-\int_{\gamma_0}\omega-\int_{\Gamma(\cdot,1)}\omega+\int_{\Gamma(\cdot,0)}\omega$. The last two members cancel.
+
+  *Step 2.* The second claim holds. Let $f=u+iv$. Then $f\,dz=(u\,dx-v\,dy)+i(v\,dx+u\,dy)$, and
+  $$d(f\,dz)=\Bigl(-\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\Bigr)dx\wedge dy+i\Bigl(\frac{\partial u}{\partial x}-\frac{\partial v}{\partial y}\Bigr)dx\wedge dy=0$$
+  by [[ana.complex.cauchy-riemann]]. Use the first step for the real and the imaginary part. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.forms.homotopy
+requires:
+- atom: ana.forms.stokes
+  capability: apply
+  reason: Compare the integrals over the four sides.
+- atom: ana.complex.cauchy-riemann
+  capability: apply
+  reason: Show that f(z)dz is closed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first claim holds.
+  title: Closed forms
+- id: s2
+  output: The second claim holds.
+  title: Holomorphic functions
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Forms/Homotopy.lean
+  declaration: Arche.Lessons.Forms.Homotopy.certificate
+  scope: Square Stokes and cancellation on the equal sides prove loop invariance for real closed one-forms, with
+    closedness expressed as symmetry of the derivative along the image. Complex linearity of the holomorphic derivative
+    gives the Cauchy–Riemann cancellation for both real projections of f dz.

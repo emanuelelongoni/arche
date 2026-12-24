@@ -1,0 +1,20 @@
+id: ana.quantum.no-cloning
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Unknown states cannot be copied
+gist: No physical operation makes two copies of each of two states that are neither equal nor orthogonal.
+body: |-
+  Let $H$ and $K$ be complex inner product spaces of finite dimension, and let $v,w\in H$ be unit vectors with $0<|\langle v,w\rangle|<1$. There is no linear map $U:H\to H\otimes H\otimes K$ that preserves inner products such that
+  $$Uv=v\otimes v\otimes k,\qquad Uw=w\otimes w\otimes k'$$
+  with unit vectors $k,k'\in K$.
+
+  For an orthonormal basis $e_1,\ldots,e_n$ there is a map that copies the basis vectors, $Ue_i=e_i\otimes e_i$. It does not copy $\frac{e_1+e_2}{\sqrt2}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.quantum.state
+  capability: read
+  reason: Know pure states and systems with two parts.

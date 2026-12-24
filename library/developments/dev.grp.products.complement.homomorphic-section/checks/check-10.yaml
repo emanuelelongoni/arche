@@ -1,0 +1,32 @@
+id: dev.grp.products.complement.homomorphic-section.check-10
+development: dev.grp.products.complement.homomorphic-section
+about:
+  atom: grp.products.semidirect-by-retraction
+capability: apply
+form: table
+question: |-
+  Let $G = \mathbb{Z}/12$ under addition. An endomorphism $r$ of $G$ is determined by $r(1)$, so the endomorphisms of $G$ are the twelve maps $x \mapsto kx$ with $k = 0, 1, \dots, 11$. For each subgroup $N$ below, count the idempotent endomorphisms of $G$ with kernel $N$, and the complements of $N$ in $G$.
+table:
+  columns: ['Idempotent endomorphisms with kernel $N$', 'Complements of $N$']
+  rows:
+  - label: '$N = \lbrace 0, 4, 8 \rbrace$'
+    answers: [1, 1]
+  - label: '$N = \lbrace 0, 6 \rbrace$'
+    answers: [0, 0]
+  - label: '$N = \lbrace 0, 3, 6, 9 \rbrace$'
+    answers: [1, 1]
+  - label: '$N = \lbrace 0, 2, 4, 6, 8, 10 \rbrace$'
+    answers: [0, 0]
+explanation: |-
+  The map $x \mapsto kx$ is idempotent exactly when $k^2 - k$ is a multiple of $12$. The values of $k^2 - k$ for $k = 0, \dots, 11$ are $0, 0, 2, 6, 12, 20, 30, 42, 56, 72, 90, 110$, and the multiples of $12$ among them are those for $k = 0, 1, 4, 9$. So $G$ has four idempotent endomorphisms.
+
+  Their kernels: $x \mapsto 0$ has kernel $G$; the identity has kernel $\lbrace 0 \rbrace$; $4x = 0$ in $\mathbb{Z}/12$ exactly when $x$ is a multiple of $3$, so $x \mapsto 4x$ has kernel $\lbrace 0, 3, 6, 9 \rbrace$, and its image is $\lbrace 0, 4, 8 \rbrace$; $9x = 0$ exactly when $x$ is a multiple of $4$, so $x \mapsto 9x$ has kernel $\lbrace 0, 4, 8 \rbrace$, and its image is $\lbrace 0, 9, 6, 3 \rbrace$. No idempotent endomorphism has kernel $\lbrace 0, 6 \rbrace$ or $\lbrace 0, 2, 4, 6, 8, 10 \rbrace$.
+
+  For a fixed $N$ the theorem puts the idempotent endomorphisms with kernel $N$ in bijection with the complements of $N$, so the second column repeats the first. The subgroups $\lbrace 0, 4, 8 \rbrace$ and $\lbrace 0, 3, 6, 9 \rbrace$ are complements of each other, and neither has another complement. The subgroups $\lbrace 0, 6 \rbrace$ and $\lbrace 0, 2, 4, 6, 8, 10 \rbrace$ have none. This agrees with the count of lifts in section 3, where the same subgroups $\lbrace 0, 4, 8 \rbrace$, $\lbrace 0, 6 \rbrace$ and $\lbrace 0, 3, 6, 9 \rbrace$ had one, no and one complement.
+lean:
+  path: lean/Arche/Developments/ProductsComplementHomomorphicSection/Check10.lean
+  declaration: Arche.Developments.ProductsComplementHomomorphicSection.Check10.certificate
+  scope: "Counts idempotent multipliers modulo 12 with each specified kernel, using the question’s parametrisation of endomorphisms. Independently proves uniqueness or nonexistence of subgroup transversals for the four moduli. Does not reprove the parametrisation."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

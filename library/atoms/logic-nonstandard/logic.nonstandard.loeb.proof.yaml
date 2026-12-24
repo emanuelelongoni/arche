@@ -1,0 +1,55 @@
+id: logic.nonstandard.loeb.proof
+kind: proof
+cluster: logic-nonstandard
+status: draft
+title: Countable unions of internal sets are finite ones
+gist: If an internal set is a disjoint union of countably many internal sets, only finitely many of them are not
+  empty, so countable additivity is automatic.
+body: |-
+  *The idea*
+
+  Countable additivity is the difficult condition for a measure. Saturation makes it empty.
+
+  *The argument*
+
+  *Step 1.* The internal subsets of $\Omega$ form an algebra on which $P$ is finitely additive, with $P(\Omega)=1$. Unions, intersections and complements can be formed in each coordinate, and so can the numbers of elements. $\operatorname{st}$ is additive.
+
+  *Step 2.* Part (a) holds. Let an internal $A$ be the disjoint union of internal sets $A^1,A^2,\ldots$. The internal sets $A\setminus(A^1\cup\cdots\cup A^k)$ decrease, and their intersection is empty. By [[logic.nonstandard.internal]] (c) one of them is empty. So from some $k$ on all $A^k$ are empty, and $P(A)=\sum P(A^k)$ is a finite sum. By [[ana.lebesgue.caratheodory]] $P$ extends to a measure.
+
+  *Step 3.* Part (b) holds. For real $0\le a\le b\le1$
+  $$\pi^{-1}([a,b])=\bigcap_{m\ge1}\Bigl\{k\in\Omega:a-\frac1m\le\frac kH\le b+\frac1m\Bigr\}.$$
+  The sets on the right are internal, and $P$ of them is the length of $[a-\frac1m,b+\frac1m]\cap[0,1]$, since the number of the integers $k$ with $\alpha H\le k\le\beta H$ differs from $(\beta-\alpha)H$ by at most $1$. So $P(\pi^{-1}([a,b]))=b-a$. The Borel sets $B$ for which $\pi^{-1}(B)$ is in the $\sigma$-algebra form a $\sigma$-algebra that contains the intervals, so they are all Borel sets. And $B\mapsto P(\pi^{-1}(B))$ is a measure that agrees with the length on intervals, so it is Lebesgue measure. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.nonstandard.loeb
+requires:
+- atom: logic.nonstandard.internal
+  capability: apply
+  reason: Use saturation.
+- atom: ana.lebesgue.caratheodory
+  capability: apply
+  reason: Extend from an algebra to a σ-algebra.
+- atom: ana.lebesgue.unique
+  capability: read
+  reason: Know that intervals determine Lebesgue measure.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The internal subsets of $\Omega$ form an algebra on which $P$ is finitely additive, with $P(\Omega)=1$.
+  title: Finite additivity
+- id: s2
+  output: Part (a) holds.
+  title: Countable additivity
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Intervals
+  after:
+  - s2

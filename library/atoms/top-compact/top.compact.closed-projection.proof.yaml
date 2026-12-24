@@ -1,0 +1,55 @@
+id: top.compact.closed-projection.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Add one point at infinity
+gist: A family of closed sets without a common point defines a space in which the projection is not closed.
+body: |-
+  *The idea*
+
+  Let closed sets be given, any finitely many of which have a common point. Build a space $Y$ from the points of $X$ and one new point $\infty$, whose neighbourhoods are made from these sets. Then a point of $X$ that is close to $\infty$ along the diagonal lies in all of them.
+
+  *The argument*
+
+  *Step 1.* If $X$ is compact, the projections are closed. This is [[top.tube.projection]].
+
+  *Step 2.* Let all projections be closed, and let $\mathcal F$ be a nonempty family of closed subsets of $X$ any finitely many of which have a common point; then the point $\infty$ lies in the closure of $X$ in the following space $Y$. Let $Y=X\cup\{\infty\}$. A subset of $Y$ is open if it does not contain $\infty$, or if it contains $\infty$ and a finite intersection of sets of $\mathcal F$. This is a topology. Every open set that contains $\infty$ meets $X$.
+
+  *Step 3.* The sets of $\mathcal F$ have a common point, so $X$ is compact by [[top.tube.fip]]. Let $D$ be the closure of the set of all $(x,x)$ with $x\in X$ in $X\times Y$. Its image in $Y$ is closed and contains $X$. So it contains $\infty$, and there is $x$ with $(x,\infty)\in D$. Let $F\in\mathcal F$ and let $U$ be an open set with $x\in U$. Then $U\times(F\cup\{\infty\})$ is an open set around $(x,\infty)$. So it contains some $(z,z)$ with $z\in X$, and $z\in U\cap F$. Since $F$ is closed, $x\in F$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.closed-projection
+requires:
+- atom: top.tube.projection
+  capability: apply
+  reason: Know one direction.
+- atom: top.tube.fip
+  capability: apply
+  reason: Describe compactness by closed sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $X$ is compact, the projections are closed.
+  title: One direction is known
+- id: s2
+  output: Let all projections be closed, and let $\mathcal F$ be a nonempty family of closed subsets of $X$ any
+    finitely many of which have a common point; then the point $\infty$ lies in the closure of $X$ in the following
+    space $Y$.
+  title: A space made for the family
+- id: s3
+  output: The sets of $\mathcal F$ have a common point, so $X$ is compact by [[top.tube.fip]].
+  title: A common point
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/ClosedProjection.lean
+  declaration: Arche.Lessons.CompactSpaces.ClosedProjection.criterion
+  scope: The compact direction uses the closed projection lemma. Conversely the topology at an added point and projection
+    of the diagonal closure give the closed family intersection criterion, testing spaces in the same universe as
+    X.

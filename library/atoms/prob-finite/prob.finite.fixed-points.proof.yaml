@@ -1,0 +1,51 @@
+id: prob.finite.fixed-points.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: One question for each place
+gist: Each place is fixed with probability 1/n, and there are n places.
+body: |-
+  *The idea*
+
+  The number of fixed points is complicated. But it is a sum of simple variables, one for each place. They are not independent, and this does not matter for the expectation.
+
+  *The argument*
+
+  Let $X_i=1$ if $i$ is a fixed point and $X_i=0$ otherwise, and let $X=X_1+\cdots+X_n$.
+
+  *Step 1.* We have $E(X)=1$. There are $(n-1)!$ permutations that fix $i$, so $E(X_i)=\frac{(n-1)!}{n!}=\frac1n$. Use part (a) of [[prob.finite.expectation]].
+
+  *Step 2.* For $n\ge2$ we have $\operatorname{Var}(X)=1$. For $i\ne j$ there are $(n-2)!$ permutations that fix both, so $E(X_iX_j)=\frac1{n(n-1)}$. Since $X_i^2=X_i$, we get $E(X^2)=n\cdot\frac1n+n(n-1)\cdot\frac1{n(n-1)}=2$, and $2-1^2=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.fixed-points
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Add the expectations of indicator variables.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $E(X)=1$.
+  title: The expectation
+- id: s2
+  output: For $n\ge2$ we have $\operatorname{Var}(X)=1$.
+  title: The variance
+  after:
+  - s1
+hypotheses:
+- hypothesis: All permutations have the same probability.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/FiniteChance/FixedPoints.lean
+  declaration: Arche.Lessons.FiniteChance.FixedPoints.moments
+  scope: Counts permutations fixing one or two prescribed places, then sums indicators and ordered products. The
+    mean is one for positive n and the variance is one for n at least two.

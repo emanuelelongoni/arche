@@ -1,0 +1,45 @@
+id: ring.factors.unit-ideal.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Testing for the identity
+gist: An expression for $1$ as a multiple of the generator displays its inverse.
+body: |-
+  *The idea*
+
+  An ideal containing $1$ contains every element, since each element is a multiple of $1$. In the ideal of multiples of $a$, membership of $1$ says exactly that $a$ has an inverse.
+
+  *The argument*
+
+  *Step 1.* The ideal $(a)$ equals $R$ exactly when $a$ has an inverse. By [[ring.factors.associates]], $(a)$ consists of all multiples of $a$. Therefore
+  $$(a)=R\iff 1\in(a)\iff \exists b\in R,\quad ab=1.$$
+  The last equality gives a two-sided inverse by commutativity. Conversely that inverse produces $1$ in the ideal. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Write membership of the identity as a product.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Identify the cofactor as an inverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test a single multiple
+  output: The ideal $(a)$ equals $R$ exactly when $a$ has an inverse.
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in: []
+  note: Only commutativity and the identity are needed.
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalTests.lean
+  declaration: Arche.PrincipalTests.unitTest
+  scope: Test equality with the top ideal by membership of the identity and then by divisibility.
+proves: ring.factors.unit-ideal

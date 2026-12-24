@@ -1,0 +1,22 @@
+id: x.prob.concentration.many-directions
+kind: problem
+cluster: prob-concentration
+status: draft
+title: Many almost orthogonal directions
+gist: Find exponentially many unit vectors that are nearly orthogonal to each other.
+body: Let $0<\varepsilon<1$ and $n\ge1$. Show that in $\mathbb R^n$ there are at least $\frac12e^{\varepsilon^2n/4}$
+  unit vectors such that $|\langle u,v\rangle|\le\varepsilon$ for any two different ones.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.hoeffding
+  capability: read
+  reason: Know the bound for a sum of random signs.
+exercises:
+- atom: prob.finite.hoeffding
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

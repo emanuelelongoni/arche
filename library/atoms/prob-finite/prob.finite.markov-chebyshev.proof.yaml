@@ -1,0 +1,58 @@
+id: prob.finite.markov-chebyshev.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Compare with a step
+gist: The variable is at least a on the event, and the second inequality applies this to a square.
+body: |-
+  *The idea*
+
+  If $X\ge a$ happened too often, the mean of $X$ would be too large. For the deviation from the mean, use its square.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. In the sum $E(X)=\sum X(\omega)P(\omega)$ keep only the outcomes with $X(\omega)\ge a$. The others contribute at least $0$. So $E(X)\ge a\,P(X\ge a)$.
+
+  *Step 2.* Part (b) holds. Apply (a) to $(X-E(X))^2$ and $a^2$.
+
+  *Step 3.* Part (c) holds. Let $M$ be the mean of the $X_i$. By [[prob.finite.expectation]] $E(M)=\mu$ and $\operatorname{Var}(M)=\frac1{n^2}\sum\operatorname{Var}(X_i)\le\frac{\sigma^2}n$. Use (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.markov-chebyshev
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Compute the variance of a sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Markov
+- id: s2
+  output: Part (b) holds.
+  title: Chebyshev
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The law of large numbers
+  after:
+  - s2
+hypotheses:
+- hypothesis: $X\ge0$, in part (a).
+  used_in:
+  - s1
+- hypothesis: The $X_i$ are independent.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Deviations.lean
+  declaration: Arche.Lessons.FiniteChance.Deviations.bounds
+  scope: Bounds the contribution of the tail, applies the bound to squared deviations, and computes the mean and
+    variance bound for a positive sample size. Pairwise independence suffices for the stated quantitative weak law.

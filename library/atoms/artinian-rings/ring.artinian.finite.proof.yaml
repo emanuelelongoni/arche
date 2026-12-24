@@ -1,0 +1,96 @@
+id: ring.artinian.finite.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Intersect a sequence of different maximal ideals
+gist: A stationary intersection would force a supposedly new maximal ideal to repeat.
+body: |-
+  *The idea*
+
+  If a new maximal ideal did not shrink the intersection, it would contain that intersection. A product inside a prime reveals a single contained factor. Maximality would then identify the new ideal with an old one.
+
+  *The argument*
+
+  *Step 1.* If infinitely many maximal ideals exist, some $M_{k+1}$ contains $\bigcap_{i=1}^{k}M_i$ for distinct $M_1,\ldots,M_{k+1}$. After any finite list of distinct maximal ideals, infinitely many remain. Dependent choice therefore supplies a sequence $M_1,M_2,\ldots$ without repetitions. The intersections $B_j=\bigcap_{i=1}^j M_i$ descend because adding a condition can only remove elements. By [[ring.chains.conditions]], for some $k\ge1$,
+  $$B_k=B_{k+1}=B_k\cap M_{k+1}.$$
+  This equality puts $B_k$ inside $M_{k+1}$.
+
+  *Step 2.* $M_1\cdots M_k\subseteq M_{k+1}$. By [[ring.artinian.comaximal]] the distinct maximal ideals are pairwise coprime. For $k\ge2$ the commutative intersection formula [[ring.crt.intersection]] gives
+  $$M_1\cdots M_k=B_k\subseteq M_{k+1}.$$
+  When $k=1$ this is simply the containment already obtained.
+
+  *Step 3.* The maximal ideals form a finite set. The maximal ideal $M_{k+1}$ is prime by [[ring.spec.maximal]]. For $k\ge2$ the finite-product test [[ring.spec.products]] shows that some $M_i$ with $1\le i\le k$ lies inside $M_{k+1}$. For a single factor the product itself is that factor. Maximality [[ring.maximal.definition]] and properness force
+  $$M_i=M_{k+1},$$
+  contradicting the choice of distinct ideals. The assumed infinite family cannot exist. $\blacksquare$
+
+  *Remarks*
+
+  The product equality explains the role of coprimality, but the inclusion $M_1\cdots M_k\subseteq B_k$ suffices. For arbitrary ideals each generating product belongs to each factor by absorption, so the entire product lies in the intersection [[ring.crt.ordered]].
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Stop the descending intersections of the chosen sequence.
+- atom: ring.artinian.comaximal
+  capability: apply
+  reason: Apply pairwise coprimeness to the distinct maximal ideals.
+- atom: ring.crt.intersection
+  capability: apply
+  reason: Write the stationary finite intersection as a product.
+- atom: ring.maximal.definition
+  capability: apply
+  reason: Turn containment in a proper ideal into equality.
+- atom: ring.spec.maximal
+  capability: apply
+  reason: Recognise the next maximal ideal as a prime without a chain hypothesis.
+- atom: ring.spec.products
+  capability: apply
+  reason: Find a factor inside the next prime when the product has at least two factors.
+- atom: ring.crt.ordered
+  capability: apply
+  reason: Use the generators to see why the weaker inclusion holds for arbitrary factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Stabilise the intersections
+  output: If infinitely many maximal ideals exist, some $M_{k+1}$ contains $\bigcap_{i=1}^{k}M_i$ for distinct
+    $M_1,\ldots,M_{k+1}$.
+- id: s2
+  title: Expose a product
+  output: $M_1\cdots M_k\subseteq M_{k+1}$.
+  after:
+  - s1
+- id: s3
+  title: Force a repetition
+  output: The maximal ideals form a finite set.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ring is Artinian.
+  used_in:
+  - s1
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.finitelyMany
+  scope: Set.Infinite.natEmbedding gives the sequence. Uses IsArtinian.monotone_stabilizes on range intersections,
+    the pairwise product formula, IsPrime.prod_le and maximality. The empty initial product is also allowed.
+proves: ring.artinian.finite
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: Stop the sequence of finite intersections.
+  span:
+  - s1

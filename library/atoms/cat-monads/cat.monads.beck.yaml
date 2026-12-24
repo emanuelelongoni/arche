@@ -1,0 +1,24 @@
+id: cat.monads.beck
+kind: statement
+cluster: cat-monads
+status: draft
+title: Beck's theorem
+gist: A right adjoint functor describes algebras exactly if it recognises isomorphisms and handles certain quotients
+  well.
+body: |-
+  Let $F\dashv G$ with $G:\mathcal D\to\mathcal C$. Two arrows $f,g:X\to Y$ in $\mathcal D$ are called a *$G$-split pair* if $G(f)$ and $G(g)$ have a split coequaliser in $\mathcal C$. The functor $G$ is monadic if and only if
+
+  (1) an arrow $k$ of $\mathcal D$ is an isomorphism if $G(k)$ is one, and
+
+  (2) every $G$-split pair has a coequaliser in $\mathcal D$, and $G$ sends it to a coequaliser.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.to-algebras
+  capability: read
+  reason: Know monadic functors.
+- atom: cat.monads.split
+  capability: read
+  reason: Know split coequalisers.

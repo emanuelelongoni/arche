@@ -1,0 +1,23 @@
+id: prob.limits.weak
+kind: statement
+cluster: prob-limits
+status: draft
+title: Convergence of distributions
+gist: Distribution functions converge at the points where the limit is continuous exactly if the means of bounded
+  continuous functions converge.
+body: |-
+  For a real random variable $X$ let $F_X(t)=P(X\le t)$ be its *distribution function*. Let $X,X_1,X_2,\ldots$ be random variables, possibly on different probability spaces. The following are equivalent. One then says that $X_n$ *converges in distribution* to $X$.
+
+  (1) $F_{X_n}(t)\to F_X(t)$ for every $t$ at which $F_X$ is continuous.
+
+  (2) $E(g(X_n))\to E(g(X))$ for every bounded continuous $g:\mathbb R\to\mathbb R$.
+
+  (3) $E(g(X_n))\to E(g(X))$ for every bounded $g$ with three bounded continuous derivatives.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Know random variables and their expectations.

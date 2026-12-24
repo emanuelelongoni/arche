@@ -1,0 +1,39 @@
+id: ana.variations.lemma.proof
+kind: proof
+cluster: ana-variations
+status: draft
+title: Choose the test function that the claim suggests
+gist: Take a small bump where the function is positive, and in the second case integrate the function minus its
+  mean.
+body: |-
+  *The idea*
+
+  In (b) one would like to take $\eta'=h-c$. This is possible exactly for the right constant $c$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $h(t_0)>0$ for some $t_0$, then $h>0$ on some interval $(c,d)$ in $(a,b)$. Let $\eta(t)=(t-c)^2(d-t)^2$ there and $0$ elsewhere. Then $\int h\eta>0$. For $h(t_0)<0$ use $-h$.
+
+  *Step 2.* Part (b) holds. Let $c=\frac1{b-a}\int_a^bh$ and $\eta(t)=\int_a^t(h(s)-c)\,ds$. This is a test function with $\eta'=h-c$. So $\int(h-c)^2=\int h\eta'-c\int\eta'=0$, and $h=c$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.variations.lemma
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A bump
+- id: s2
+  output: Part (b) holds.
+  title: The mean value
+lean:
+  path: lean/Arche/Lessons/Variations/Lemma.lean
+  declaration: Arche.Lessons.Variations.Lemma.both
+  scope: For a < b, the quartic bump detects either sign and the primitive of the mean-centred function gives the
+    constant conclusion by a zero square integral. Both tests use derivatives within the closed interval.

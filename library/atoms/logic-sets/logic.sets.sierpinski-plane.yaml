@@ -1,0 +1,21 @@
+id: logic.sets.sierpinski-plane
+kind: statement
+cluster: logic-sets
+status: draft
+title: The continuum hypothesis in the plane
+gist: The plane can be divided into a part that is thin vertically and one that is thin horizontally exactly if
+  there is no size between the integers and the real numbers.
+body: |-
+  The following are equivalent.
+
+  (1) Every uncountable subset of $\mathbb R$ has the same size as $\mathbb R$. This is the *continuum hypothesis*.
+
+  (2) There are $A,B\subseteq\mathbb R^2$ with $A\cup B=\mathbb R^2$ such that $A$ meets every vertical line and $B$ meets every horizontal line in only countably many points.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.omega-one
+  capability: read
+  reason: Know the first uncountable ordinal.

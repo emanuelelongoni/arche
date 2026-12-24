@@ -1,0 +1,22 @@
+id: grp.trees.baumslag-solitar
+kind: statement
+cluster: grp-trees
+status: draft
+title: A group that is isomorphic to a proper quotient of itself
+gist: The Baumslag–Solitar group for two and three has a surjective map to itself that is not injective.
+body: |-
+  Let $G$ be the group with the generators $a,t$ and the single relation $ta^2t^{-1}=a^3$. There is a homomorphism $f:G\to G$ with $f(t)=t$ and $f(a)=a^2$. It is surjective but not injective.
+
+  So a group with two generators and one relation need not be *Hopfian*, which means that every surjective homomorphism to itself is injective.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.trees.hnn
+  capability: read
+  reason: Know extensions by a conjugating element.
+relations:
+- relation: contrasts-with
+  target: grp.free.hopfian
+  reason: Finitely generated free groups do not allow this.

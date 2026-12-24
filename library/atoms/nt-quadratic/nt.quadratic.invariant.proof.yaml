@@ -1,0 +1,39 @@
+id: nt.quadratic.invariant.proof
+kind: proof
+cluster: nt-quadratic
+status: draft
+title: Produce the first coefficient step by step
+gist: Express the wanted coefficient by as few of the present ones as possible, and join two of them to one.
+body: |-
+  *The idea*
+
+  If $b_1=a_1x_1^2+\cdots+a_nx_n^2$, combine two of the summands into one coefficient.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Use induction on $n$. For $n\le2$ it is clear. Let $\langle a_1,\ldots,a_n\rangle\cong\langle b_1,\ldots,b_n\rangle$. Among all forms $\langle a_1',\ldots,a_n'\rangle$ that are connected with the first one choose one for which $b_1=a_1'x_1^2+\cdots+a_k'x_k^2$ with the least possible $k$. Suppose $k\ge2$. The number $c=a_1'x_1^2+a_2'x_2^2$ is not $0$, since otherwise fewer summands would be enough. By [[nt.quadratic.representing]] and the determinant $\langle a_1',a_2'\rangle\cong\langle c,a_1'a_2'c\rangle$. After this step $b_1$ is a sum of $k-1$ such terms, a contradiction. So $k=1$, and $a_1'\sim b_1$. By [[lin.forms.cancellation]] $\langle a_2',\ldots,a_n'\rangle\cong\langle b_2,\ldots,b_n\rangle$. Use induction.
+
+  *Step 2.* Part (b) holds. By (a) it is enough to look at a binary step from $a,b$ to $a',b'$. The determinants give $ab\sim a'b'$. We have $(a,b)_v=1$ exactly if $\langle a,b\rangle$ has the value $1$, by [[nt.quadratic.representing]]. So $(a,b)_v=(a',b')_v$. For another coefficient $c$ we have $(a,c)_v(b,c)_v=(ab,c)_v=(a'b',c)_v$. So the product does not change. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.quadratic.invariant
+requires:
+- atom: lin.forms.cancellation
+  capability: apply
+  reason: Remove a common first coefficient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The chain
+- id: s2
+  output: Part (b) holds.
+  title: The invariant
+  after:
+  - s1

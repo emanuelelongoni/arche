@@ -1,0 +1,39 @@
+id: comb.species.connected.proof
+kind: proof
+cluster: comb-species
+status: draft
+title: Look at the component of one point
+gist: The derivative of the exponential equation marks one point and with it the component that contains the point.
+body: |-
+  *The idea*
+
+  A structure on $U\sqcup\{*\}$ consists of the component of $*$ and a structure on the rest.
+
+  *The argument*
+
+  *Step 1.* The formulas hold. By [[comb.species.operations]] $F(x)=e^{G(x)}$. So $F'(x)=G'(x)F(x)$. Compare the coefficients of $\frac{x^n}{n!}$. In terms of structures, $F'\cong G'\cdot F$: the block that contains $*$ is one factor, and the other blocks form the second one.
+
+  *Step 2.* The statement on graphs holds. A graph is a set of connected graphs on the blocks of a partition. So the first step applies with $f_n=2^{\binom n2}$. We get $c_1=1$, then $2=c_1\cdot1+c_2$, so $c_2=1$. Then $8=1\cdot2+2\cdot1+c_3$, so $c_3=4$. Then $64=8+3\cdot2+3\cdot4+c_4$, so $c_4=38$. And $1024=64+4\cdot8+6\cdot4\cdot2+4\cdot38+c_5$, so $c_5=728$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.species.connected
+requires:
+- atom: comb.species.operations
+  capability: apply
+  reason: Differentiate an equation between species.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formulas hold.
+  title: The recursion
+- id: s2
+  output: The statement on graphs holds.
+  title: Graphs
+  after:
+  - s1

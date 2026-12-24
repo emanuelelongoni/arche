@@ -1,0 +1,25 @@
+id: logic.types.type
+kind: statement
+cluster: logic-types
+status: draft
+title: Types
+gist: A type is a complete description of a possible element, and the types of a theory form a compact space.
+body: |-
+  Let $T$ be a theory with a model, in the language $L$, and $n\ge1$. A set $p$ of $L$-formulas with free variables among $x_1,\ldots,x_n$ is *consistent with $T$* if there are a model $M$ of $T$ and $a\in M^n$ with $M\models\varphi(a)$ for all $\varphi\in p$. Then $a$ *realises* $p$, and $p$ is called an *$n$-type* of $T$. A model without such an $a$ *omits* $p$. The type is *complete* if for every formula $\varphi$ in these variables $\varphi\in p$ or $\neg\varphi\in p$. For $a\in M^n$ the set $\operatorname{tp}(a)$ of all formulas that are true for $a$ in $M$ is a complete type. Let $S_n(T)$ be the set of the complete $n$-types.
+
+  (a) A set $p$ is an $n$-type of $T$ if each finite subset of $p$ is one.
+
+  (b) For a formula $\varphi$ let $[\varphi]=\{p\in S_n(T):\varphi\in p\}$. With the unions of these sets as open sets, $S_n(T)$ is a compact Hausdorff space, and the sets $[\varphi]$ are exactly those that are open and closed.
+
+  (c) Let $M$ be a structure, $A\subseteq M$, and let $T_A$ be the set of the sentences that are true in $M$ in the language with a constant for each element of $A$. Types of $T_A$ are called types *over $A$*. For each set of types over $M$ there is a structure $N$ of which $M$ is an elementary substructure and in which all these types are realised.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.models.compactness
+  capability: read
+  reason: Know that finite consistency is enough for a model.
+- atom: logic.models.stone
+  capability: read
+  reason: Know the space of the ultrafilters of a Boolean algebra.

@@ -1,0 +1,30 @@
+id: dev.grp.actions.orbit-map.fibres-are-cosets.check-06
+development: dev.grp.actions.orbit-map.fibres-are-cosets
+about:
+  atom: grp.actions.orbit-stabiliser-finite-count
+capability: apply
+form: table
+question: |-
+  The rotations of a cube form a group of order $24$. It acts on the $6$ faces, on the $8$ vertices, on the $12$ edges, and on the $4$ long diagonals of the cube, and each of these four actions has a single orbit. Find the order of the stabiliser of one face, one vertex, one edge and one long diagonal.
+table:
+  columns: ["Order of the stabiliser"]
+  rows:
+  - label: "a face (orbit of $6$)"
+    answers: [4]
+  - label: "a vertex (orbit of $8$)"
+    answers: [3]
+  - label: "an edge (orbit of $12$)"
+    answers: [2]
+  - label: "a long diagonal (orbit of $4$)"
+    answers: [6]
+explanation: |-
+  In each case $24 = |G \cdot x| \cdot |G_x|$, so the stabiliser has order $24/6 = 4$, $24/8 = 3$, $24/12 = 2$ and $24/4 = 6$. These can be seen in the cube. The rotations fixing a face are the four turns about the axis through its centre; those fixing a vertex are the three turns about the long diagonal through it; those fixing an edge are the identity and the half turn about the axis through its midpoint; and those carrying a long diagonal to itself are the three turns about it together with three half turns that exchange its ends.
+
+  Used in the other direction, the same formula finds the order of the group: one orbit and one stabiliser, $6 \times 4$, give $24$ without listing the rotations.
+lean:
+  path: lean/Arche/Developments/OrbitMapFibres/Check06.lean
+  declaration: Arche.Developments.OrbitMapFibres.Check06.certificate
+  scope: "Abstract groups, not the cube: for any group of order 24 acting on a set, |orbit| · |stabiliser| = 24, and if the action is transitive on a set of 6, 8, 12 or 4 points the stabiliser of a point has order 4, 3, 2 or 6. That the rotations of a cube form a group of order 24 acting transitively on faces, vertices, edges and long diagonals is given in the question and is not formalised; nor is the geometric description of the stabilisers in the explanation."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

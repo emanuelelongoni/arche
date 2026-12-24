@@ -1,0 +1,18 @@
+id: comb.count.ballot
+kind: statement
+cluster: comb-counting
+status: draft
+title: The ballot theorem
+gist: The chance that the winner leads during the whole count is the lead divided by the number of votes.
+body: |-
+  In an election candidate $A$ gets $a$ votes and candidate $B$ gets $b$ votes, with $a>b\ge0$. Among the $\binom{a+b}a$ orders in which the votes for $A$ and $B$ can be counted,
+  $$\frac{a-b}{a+b}\binom{a+b}a$$
+  are such that $A$ is strictly ahead of $B$ after every vote.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.cycle-lemma
+  capability: read
+  reason: Know how many rotations stay positive.

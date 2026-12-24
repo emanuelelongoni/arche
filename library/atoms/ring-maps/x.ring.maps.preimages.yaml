@@ -1,0 +1,33 @@
+id: x.ring.maps.preimages
+kind: problem
+cluster: ring-maps
+status: draft
+title: Pulling two subsets back along a map
+gist: Check the two kinds of closure under inverse image.
+body: Let $f:R\to S$ be a unital map of rings with identity. For a subring $B$ of $S$ containing $1_S$ and a two-sided
+  ideal $J$ of $S$, prove that $f^{-1}(B)$ is a subring containing $1_R$ and $f^{-1}(J)$ is a two-sided ideal of
+  $R$.
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Interpret both inverse images without assuming bijectivity.
+- atom: ring.seq.roman
+  capability: read
+  reason: Check the source identity.
+- atom: ring.split.ideals
+  capability: read
+  reason: Test arbitrary source multipliers.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+exercises:
+- atom: grp.homs.image-and-preimage
+  capability: apply
+- atom: ring.seq.roman
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

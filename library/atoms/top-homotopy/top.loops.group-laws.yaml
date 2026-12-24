@@ -1,0 +1,22 @@
+id: top.loops.group-laws
+kind: statement
+cluster: top-homotopy
+status: draft
+title: Why loops form a group
+gist: Changing the speed along a path does not change its class, and going back undoes a path.
+body: |-
+  Let $\alpha$, $\beta$, $\gamma$ be paths in $X$ such that $\alpha\cdot\beta$ and $\beta\cdot\gamma$ are defined. Let $c_a$ and $c_b$ be the constant paths at the beginning $a$ and the end $b$ of $\alpha$.
+
+  (a) If $\alpha\simeq\alpha'$ and $\beta\simeq\beta'$, then $\alpha\cdot\beta\simeq\alpha'\cdot\beta'$.
+
+  (b) $(\alpha\cdot\beta)\cdot\gamma\simeq\alpha\cdot(\beta\cdot\gamma)$, $\ c_a\cdot\alpha\simeq\alpha\simeq\alpha\cdot c_b$, and $\alpha\cdot\overline\alpha\simeq c_a$.
+
+  So $\pi_1(X,b)$ is a group.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: Know homotopic paths and their products.

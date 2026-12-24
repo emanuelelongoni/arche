@@ -1,0 +1,72 @@
+id: ring.quadratic.cancellation.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: From a collision to a zero product
+gist: A failure to cancel a nonzero factor gives a nonzero element killed by it, and conversely.
+body: |-
+  *The idea*
+
+  Equal products are hard to compare separately. Their difference is a single product, and a failure of cancellation makes both its factors nonzero. Conversely a nonzero element killed by multiplication has the same image as $0$.
+
+  *The argument*
+
+  *Step 1.* In a domain each nonzero $a$ cancels. Given $ab=ac$ we get
+  $$a(b-c)=ab-ac=0.$$
+  As $a\ne0$, the domain law in [[ring.forced.domain]] forces $b-c=0$, so $b=c$.
+
+  *Step 2.* Cancellation forces the domain law. If $ab=0$ and $a\ne0$, then $ab=a0$ gives $b=0$. Thus no nonzero element is a zero divisor. Together with commutativity and $1\ne0$ this gives an integral domain by [[ring.forced.domain]]. $\blacksquare$
+
+  *Remarks*
+
+  For a fixed $a$, [[ring.divisors.left]] tests injectivity of $x\mapsto ax$ by its fibre over $0$. For $a\ne0$ this is exactly the cancellation test in [[ring.divisors.repair]]. Commutativity makes the right multiplication test of [[ring.divisors.right]] identical.
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 7
+  last: 7
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use the nonzero product law on the difference and recover it from cancellation in a nonzero commutative ring.
+relations:
+- target: ring.divisors.left
+  relation: illuminates
+  reason: The left multiplication test examines the fibre over zero for one multiplier, while the domain criterion ranges over every nonzero multiplier.
+- target: ring.divisors.repair
+  relation: illuminates
+  reason: The two conventions for zero divisors give the same cancellation test on the nonzero multipliers used here.
+- target: ring.divisors.right
+  relation: illuminates
+  reason: Commutativity identifies the right multiplication test with the left cancellation law in this criterion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Subtract
+  output: In a domain each nonzero $a$ cancels.
+  after: []
+- id: s2
+  title: Cancel against zero
+  output: Cancellation forces the domain law.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.cancelCriterion
+  scope: Expands isDomain_iff_noZeroDivisors_and_nontrivial for commutative nontrivial rings, then uses
+    subtraction and cancellation against zero.
+proves: ring.quadratic.cancellation
+hypotheses:
+- hypothesis: $R$ is a ring.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Multiplication is commutative and $1\ne0$.
+  used_in:
+  - s2

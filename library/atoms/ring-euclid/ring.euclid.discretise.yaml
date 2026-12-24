@@ -1,0 +1,23 @@
+id: ring.euclid.discretise
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Counting smaller attained values
+gist: Real-valued division becomes natural-valued division by counting smaller values when only finitely
+  many lie below each bound.
+body: Let $(R,v)$ be a real-valued Euclidean pair [[ring.euclid.real-pair]]. Suppose $B(t)=\{v(x):x\ne0,\
+  v(x)<t\}$ is finite for every real $t$. Then $d(a)=|B(v(a))|$ for $a\ne0$ gives a Euclidean pair [[ring.euclid.norm]]
+  on $R$ with natural values.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 13
+  last: 13
+references: []
+requires:
+- atom: ring.euclid.real-pair
+  capability: read
+  reason: Start with comparisons of real values.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Require both pair conditions after counting.

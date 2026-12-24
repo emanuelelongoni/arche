@@ -1,0 +1,21 @@
+id: nt.elliptic.two-torsion
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: Doubling and points of order two
+gist: The points of order two are the points on the x-axis, and doubling is given by a quotient of two polynomials.
+body: |-
+  Let $E:y^2=f(x)=x^3+ax+b$ be an elliptic curve over $K$.
+
+  (a) The points $P\in E(K)$ with $2P=O$ are $O$ and the points $(e,0)$ with $e\in K$, $f(e)=0$. So they form a group with $1$, $2$ or $4$ elements.
+
+  (b) For $P=(x,y)$ with $y\ne0$ the first coordinate of $2P$ is
+  $$\frac{F(x)}{4f(x)},\qquad F(x)=x^4-2ax^2-8bx+a^2=f'(x)^2-8xf(x).$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.group
+  capability: read
+  reason: Know the group of points.

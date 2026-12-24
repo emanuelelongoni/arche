@@ -1,0 +1,27 @@
+id: nt.reciprocity.gauss-sum-square
+kind: statement
+cluster: nt-reciprocity
+status: draft
+title: The square of the quadratic Gauss sum
+gist: A sum of roots of unity, weighted with the Legendre symbols, is a square root of p or of -p.
+body: |-
+  Let $p$ be an odd prime, let $K$ be a field, and let $\zeta\in K$ satisfy $\zeta^p=1$ and $\zeta\ne1$. For an integer $a$ put
+  $$g_a=\sum_{t}\Bigl(\frac tp\Bigr)\zeta^{at},$$
+  where $t$ runs through the classes modulo $p$, and write $g=g_1$.
+
+  (a) For every integer $a$ we have $g_a=\bigl(\frac ap\bigr)\,g$.
+
+  (b) In $K$ we have
+  $$g^2=(-1)^{(p-1)/2}\,p.$$
+
+  The power $\zeta^{at}$ depends only on the classes of $a$ and $t$, because $\zeta^p=1$. The symbols and the number $p$ are read in $K$ through the multiples of $1$.
+
+  For $p=3$ we have $g=\zeta-\zeta^2$ and $g^2=\zeta^2-2+\zeta=-3$, since $1+\zeta+\zeta^2=0$. For $p\equiv1\pmod4$ and $K=\mathbb C$ the sum $g$ is $\sqrt p$ or $-\sqrt p$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: Know the coefficients of the sum.

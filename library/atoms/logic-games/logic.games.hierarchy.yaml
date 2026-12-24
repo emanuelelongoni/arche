@@ -1,0 +1,23 @@
+id: logic.games.hierarchy
+kind: statement
+cluster: logic-games
+status: draft
+title: The hierarchy of Borel sets never stops
+gist: Countable unions and complements give new sets at every countable stage.
+body: |-
+  For a Polish space $X$ and countable ordinals $\alpha\ge1$ define families of sets. $\Sigma_1(X)$ is the family of the open sets. $\Pi_\alpha(X)$ is the family of the complements of the sets in $\Sigma_\alpha(X)$. For $\alpha>1$ let $\Sigma_\alpha(X)$ be the family of all countable unions of sets each of which belongs to some $\Pi_\beta(X)$ with $1\le\beta<\alpha$.
+
+  (a) $\Sigma_\alpha(X)\cup\Pi_\alpha(X)\subseteq\Sigma_\beta(X)\cap\Pi_\beta(X)$ for $\alpha<\beta$, and the union of all $\Sigma_\alpha(X)$ is the family of the Borel sets.
+
+  (b) For each countable $\alpha\ge1$ there is a set in $\Pi_\alpha(\mathcal N)$ that is not in $\Sigma_\alpha(\mathcal N)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.games.space
+  capability: read
+  reason: Know Borel sets.
+- atom: logic.sets.omega-one
+  capability: read
+  reason: Know the countable ordinals.

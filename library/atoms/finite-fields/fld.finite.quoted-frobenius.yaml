@@ -2,7 +2,10 @@ id: fld.finite.quoted-frobenius
 cluster: finite-fields
 kind: statement
 status: draft
+title: Frobenius over a finite base field
+gist: The field size selects a power map that leaves the base field fixed.
 body: |-
+  Let F be a finite field with q elements and let Ω be an algebraic closure of F.
   Raising to the qth power on Ω is a field endomorphism fixing F.
 source:
   path: library/sources/F.x11.19.json
@@ -15,3 +18,7 @@ requires:
 annotations:
   quoted:
     - "Assumed at this point. See the pinned Mathlib declaration FiniteField.frobeniusAlgHom."
+relations:
+  - relation: illuminates
+    target: ring.characteristic.prime-power
+    reason: For q = p^n in characteristic p, the power law accounts for additivity on the closure. Fixing the base field requires a further argument.

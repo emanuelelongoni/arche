@@ -1,0 +1,18 @@
+id: lin.positive.gershgorin
+kind: statement
+cluster: lin-positive
+status: draft
+title: Gershgorin's discs
+gist: The eigenvalues cannot be far from the diagonal entries if the other entries are small.
+body: |-
+  Let $A=(a_{ij})$ be a complex $n$ by $n$ matrix, and for each $i$ let $r_i=\sum_{j\ne i}|a_{ij}|$. Every eigenvalue of $A$ lies in at least one of the discs
+  $$\{z\in\mathbb C:|z-a_{ii}|\le r_i\}\qquad(i=1,\ldots,n).$$
+  The same holds with the sums over columns in place of rows.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Know the characteristic polynomial, whose roots are the eigenvalues.

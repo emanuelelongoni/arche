@@ -1,0 +1,41 @@
+id: x.mod.homological.torsion.solution
+kind: solution
+cluster: mod-homological
+status: draft
+title: Make division possible
+gist: An element of a group becomes zero after allowing fractions exactly if it has finite order.
+body: |-
+  *The answer*
+
+  Use the sequence $0\to\mathbb Z\to\mathbb Q\to\mathbb Q/\mathbb Z\to0$.
+
+  *The argument*
+
+  *Step 1.* $\operatorname{Tor}_1(\mathbb Q/\mathbb Z,A)$ is the kernel of $A\to\mathbb Q\otimes A$, $a\mapsto1\otimes a$, and this consists of the elements of finite order. An ideal of $\mathbb Z$ has the form $m\mathbb Z$, and $m\mathbb Z\otimes\mathbb Q\to\mathbb Q$ is injective. So $\mathbb Q$ is flat, and $\operatorname{Tor}_1(\mathbb Q,A)\cong\operatorname{Tor}_1(A,\mathbb Q)=0$. The long sequence gives the first claim. If $ma=0$ with $m\ge1$, then $1\otimes a=\frac1m\otimes ma=0$. Conversely let $a$ have infinite order. Then $\mathbb Z\to A$, $j\mapsto ja$, is injective. As $\mathbb Q$ is flat, $\mathbb Q=\mathbb Q\otimes\mathbb Z\to\mathbb Q\otimes A$ is injective, and it sends $1$ to $1\otimes a$. So $1\otimes a\ne0$.
+
+  *Step 2.* $\operatorname{Tor}_n(B,A)=0$ for $n\ge2$. The group $B$ is a quotient of a free abelian group, and the kernel is free as a subgroup of a free abelian group. So $B$ has a resolution of length $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.mod.homological.torsion
+requires:
+- atom: mod.homological.flat
+  capability: apply
+  reason: Know that Tor vanishes for a flat module.
+- atom: mod.homological.balance
+  capability: apply
+  reason: Exchange the two places in Tor.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\operatorname{Tor}_1(\mathbb Q/\mathbb Z,A)$ is the kernel of $A\to\mathbb Q\otimes A$, $a\mapsto1\otimes
+    a$, and this consists of the elements of finite order.
+  title: The first Tor
+- id: s2
+  output: $\operatorname{Tor}_n(B,A)=0$ for $n\ge2$.
+  title: Higher degrees

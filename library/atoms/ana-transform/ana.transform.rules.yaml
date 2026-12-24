@@ -1,0 +1,23 @@
+id: ana.transform.rules
+kind: statement
+cluster: ana-transform
+status: draft
+title: Derivatives become multiplications
+gist: The Fourier transform exchanges differentiation with multiplication by the variable, and it leaves the Gaussian
+  function as it is.
+body: |-
+  (a) For $f\in\mathcal S$ also $\hat f\in\mathcal S$. The transform of $f'$ is $2\pi i\xi\hat f(\xi)$, and that of $-2\pi ixf(x)$ is $\hat f'$.
+
+  (b) Let $a\in\mathbb R$, $\varepsilon>0$ and $f\in L^1(\mathbb R)$. The transform of $f(x-a)$ is $e^{-2\pi ia\xi}\hat f(\xi)$, that of $e^{2\pi iax}f(x)$ is $\hat f(\xi-a)$, and that of $f(\varepsilon x)$ is $\frac1\varepsilon\hat f\bigl(\frac\xi\varepsilon\bigr)$.
+
+  (c) For $\gamma(x)=e^{-\pi x^2}$ we have $\hat\gamma=\gamma$.
+
+  (d) For $f,g\in L^1(\mathbb R)$ we have $\int\hat f(x)g(x)\,dx=\int f(x)\hat g(x)\,dx$. The *convolution* $(f*g)(x)=\int f(x-y)g(y)\,dy$ is defined for almost every $x$ and integrable, and its transform is $\hat f\cdot\hat g$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.schwartz
+  capability: read
+  reason: Know the Fourier transform and Schwartz functions.

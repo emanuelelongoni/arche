@@ -1,0 +1,19 @@
+id: ana.semigroups.hille-yosida
+kind: statement
+cluster: ana-semigroups
+status: draft
+title: The theorem of Hille and Yosida
+gist: Exactly those closed operators generate an evolution without growth for which all resolvents satisfy a simple
+  bound.
+body: |-
+  Let $A$ be a linear map from a dense subspace $D(A)$ of a Banach space $X$ to $X$. Suppose that $A$ is closed and that for each $\lambda>0$ the map $\lambda-A:D(A)\to X$ is bijective with an inverse $R(\lambda)$ that satisfies $\|R(\lambda)\|\le\frac1\lambda$. Then $A$ is the generator of exactly one contraction semigroup.
+
+  Conversely every generator has these properties, by [[ana.semigroups.semigroup]].
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.semigroups.semigroup
+  capability: read
+  reason: Know contraction semigroups and generators.

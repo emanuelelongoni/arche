@@ -1,0 +1,69 @@
+id: tech.determine-an-equivariant-map-at-one-point
+kind: technique
+cluster: techniques
+status: draft
+title: An equivariant map from one value
+gist: On a transitive set one value determines an equivariant map, and stabilisers decide which values are
+  possible.
+requires:
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Every argument is a translate of the chosen point.
+- atom: grp.actions.equivariant-map
+  capability: apply
+  reason: The image of a translate is the corresponding translate of the image.
+relations:
+- relation: catalogue-instance
+  target: grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps
+  reason: Equivariant automorphisms agreeing at the origin agree everywhere.
+- relation: uses
+  target: grp.actions.maps-between-coset-spaces
+  reason: Its stabiliser condition makes the proposed map independent of the representative.
+- relation: confusable-with
+  target: tech.pin-down-a-map-by-generator-images
+  reason: Generators determine homomorphisms through products. Here translates determine an equivariant map.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+grain: move
+details:
+  cue: Let $X$ be a nonempty transitive left $G$-set and $Y$ any left $G$-set. To compare two equivariant maps
+    $X\to Y$, choose a single $x_0\in X$.
+  instances:
+  - grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps
+  near:
+  - tech.pin-down-a-map-by-generator-images
+parts:
+- id: cue
+  title: When to use it
+  reason: Transitivity makes the one chosen point sufficient.
+- id: method
+  title: The method
+  reason: The forced formula for a map also reveals the obstruction to its existence.
+- id: use
+  title: In use
+  reason: The torsor case explains what changes when the stabiliser is trivial.
+body: |-
+  *When to use it*
+
+  Let $X$ be a nonempty transitive left $G$-set and $Y$ any left $G$-set. To compare two equivariant maps $X\to Y$, choose a single $x_0\in X$.
+
+  *The method*
+
+  For any $x\in X$ choose $g$ with $x=gx_0$. An equivariant map $f$ must satisfy $f(x)=gf(x_0)$. Hence two such maps agreeing at $x_0$ agree everywhere.
+
+  For existence, ask whether $f(x_0)=y$ is possible. Every element fixing $x_0$ must fix $y$, so $G_{x_0}\le G_y$. Conversely this inclusion suffices. If $gx_0=hx_0$, then $h^{-1}g$ fixes $x_0$ and therefore $y$, giving $gy=hy$. Thus $gx_0\mapsto gy$ is well defined, and multiplying both sides by any group element shows equivariance.
+
+  *In use*
+
+  In [[grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps]] the stabiliser of the origin is trivial. Every value is allowed, and comparing automorphisms at the origin proves uniqueness. For a general transitive domain, [[grp.actions.maps-between-coset-spaces]] retains the stabiliser test.
+steps:
+- id: extend
+  output: Equivariance forces every value from the chosen one.
+- id: test
+  output: The forced formula is well defined exactly under stabiliser inclusion.
+  after:
+  - extend
+references:
+- grp.actions.maps-between-coset-spaces
+- grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps

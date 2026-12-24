@@ -1,0 +1,17 @@
+id: nt.sieves.brun-titchmarsh
+kind: statement
+cluster: nt-sieves
+status: draft
+title: Primes in progressions in short intervals
+gist: In any interval a residue class contains at most a constant times the expected number of primes.
+body: |-
+  There is an absolute constant $C$ such that for all coprime integers $a$ and $q\ge1$, all $x\ge0$ and all real $y\ge2q$ the number of primes $p$ with $x<p\le x+y$ and $p\equiv a\pmod q$ is at most
+  $$\frac{C\,y}{\varphi(q)\ln(y/q)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.sieves.large-arithmetic
+  capability: read
+  reason: Know the bound for sets that avoid residue classes.

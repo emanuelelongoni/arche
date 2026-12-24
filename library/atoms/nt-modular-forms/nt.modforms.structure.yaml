@@ -1,0 +1,22 @@
+id: nt.modforms.structure
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: All modular forms
+gist: Every modular form is a polynomial in the two Eisenstein series of weights four and six.
+body: |-
+  (a) $M_k=0$ for $k<0$ and for $k=2$, and $M_0$ consists of the constants.
+
+  (b) For even $k\ge0$ the products $E_4^aE_6^b$ with integers $a,b\ge0$ and $4a+6b=k$ are a basis of $M_k$.
+
+  (c) $\Delta=\dfrac{E_4^3-E_6^2}{1728}$, and $S_k=\Delta\cdot M_{k-12}$ for all $k$.
+
+  So $\dim M_k$ for even $k\ge0$ is the integer part of $\frac k{12}$ if $k\equiv2$ modulo $12$, and one more otherwise.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.delta
+  capability: read
+  reason: Know the form Δ.

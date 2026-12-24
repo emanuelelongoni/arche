@@ -1,0 +1,88 @@
+id: nt.reciprocity.reciprocity.proof-one-product-from-two-halves
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: One product computed from two halves
+gist: Choose one of each pair of opposite elements in two natural ways, and the two products can differ only by
+  a sign.
+body: |-
+  *The idea*
+
+  Consider pairs of units, one modulo $p$ and one modulo $q$. Every element $u$ has an opposite $-u$. Choose one from each two opposites and multiply all chosen elements. Another choice changes the product at most by a sign, and it is the same sign in both coordinates. One choice comes from the coordinates. Another comes from the numbers below $\frac{pq}2$. The first gives signs that depend on $p$ and $q$ modulo $4$, and the second gives the two symbols.
+
+  *The argument*
+
+  Put $h=\frac{p-1}2$ and $l=\frac{q-1}2$. Let $G$ be the set of pairs $(x,y)$ of a nonzero class $x$ modulo $p$ and a nonzero class $y$ modulo $q$. It is an abelian group under multiplication in each coordinate. Write $-u=(-x,-y)$ for $u=(x,y)$. Call a subset of $G$ a *half* if it contains exactly one of $u$ and $-u$ for every $u\in G$.
+
+  *Step 1.* If $H$ and $H'$ are two halves, then the product of the elements of $H'$ is the product of the elements of $H$, or its opposite. Each element of $H'$ is $u$ or $-u$ for exactly one $u\in H$. If $-u$ occurs $m$ times, the products differ by the factor $(-1,-1)^m$.
+
+  *Step 2.* The pairs $(i,j)$ with $1\le i\le p-1$ and $1\le j\le l$ form a half, and its product is $\bigl((-1)^l,\ (-1)^h(-1)^{hl}\bigr)$. It is a half, because exactly one of $j$ and $-j$ is represented by a number from $1$ to $l$. In the first coordinate each $i$ occurs $l$ times, so the product is $((p-1)!)^l\equiv(-1)^l$ by [[grp.foundations.wilson-theorem]]. In the second coordinate it is $(l!)^{p-1}=((l!)^2)^h$. The numbers $l+1,\ldots,q-1$ are $-l,\ldots,-1$ modulo $q$, so $(q-1)!\equiv(-1)^l(l!)^2$. With $(q-1)!\equiv-1$ this gives $(l!)^2\equiv-(-1)^l$. The power with exponent $h$ is $(-1)^h(-1)^{hl}$.
+
+  *Step 3.* The numbers $k$ with $1\le k\le\frac{pq-1}2$ that are divisible by neither prime give a half, and its product is $\bigl((-1)^l\bigl(\frac qp\bigr),\ (-1)^h\bigl(\frac pq\bigr)\bigr)$. By [[grp.products.crt-congruences]] the elements of $G$ correspond to the numbers from $1$ to $pq-1$ that are divisible by neither prime. The number $pq-k$ represents the opposite of $k$, and exactly one of the two is at most $\frac{pq-1}2$. So this is a half. Let $A$ be the product of these $k$ modulo $p$. We have $\frac{pq-1}2=lp+h$. So the numbers from $1$ to $\frac{pq-1}2$ that are not divisible by $p$ consist of $l$ complete runs of $p-1$ nonzero classes and of $h$ further numbers with the classes $1,\ldots,h$. Their product is $((p-1)!)^l\,h!$. Among them are the multiples of $q$. Since also $\frac{pq-1}2=hq+l$, these are $q,2q,\ldots,hq$, and their product is $q^h\,h!$. So
+  $$A\,q^h\,h!\equiv((p-1)!)^l\,h!\pmod p.$$
+  Cancel $h!$, use $(p-1)!\equiv-1$, and use $q^h\equiv\bigl(\frac qp\bigr)$ from [[nt.reciprocity.euler-criterion]]. This gives $A\equiv(-1)^l\bigl(\frac qp\bigr)$. The second coordinate follows by exchanging $p$ and $q$.
+
+  *Step 4.* The product of the two symbols is $(-1)^{hl}$. By the first step there is one sign $\delta=\pm1$ such that the product in the third step is $\delta$ times the product in the second, in both coordinates. All entries are $1$ or $-1$, and these are different modulo $p$ and modulo $q$. The first coordinate gives $\bigl(\frac qp\bigr)=\delta$. The second gives $\bigl(\frac pq\bigr)=\delta(-1)^{hl}$. Their product is $(-1)^{hl}$, since $\delta^2=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.reciprocity
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Represent a pair of units by one number modulo $pq$.
+- atom: grp.foundations.wilson-theorem
+  capability: apply
+  reason: Evaluate the factorials $(p-1)!$ and $(q-1)!$.
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: Recognise $q^{(p-1)/2}$ as a symbol.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $H$ and $H'$ are two halves, then the product of the elements of $H'$ is the product of the elements
+    of $H$, or its opposite.
+  title: Two halves have the same product up to sign
+- id: s2
+  output: The pairs $(i,j)$ with $1\le i\le p-1$ and $1\le j\le l$ form a half, and its product is $\bigl((-1)^l,\
+    (-1)^h(-1)^{hl}\bigr)$.
+  title: The product over a rectangle
+- id: s3
+  output: The numbers $k$ with $1\le k\le\frac{pq-1}2$ that are divisible by neither prime give a half, and its
+    product is $\bigl((-1)^l\bigl(\frac qp\bigr),\ (-1)^h\bigl(\frac pq\bigr)\bigr)$.
+  title: The product over the first half of the numbers
+- id: s4
+  output: The product of the two symbols is $(-1)^{hl}$.
+  title: Compare
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $p$ and $q$ are odd primes.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $p\ne q$.
+  used_in:
+  - s1
+  - s3
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: The product of one element from each pair is known up to a common sign.
+  span:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/Reciprocity/TwoHalves.lean
+  declaration: Arche.Lessons.Reciprocity.TwoHalves.reciprocity
+  scope: For distinct odd primes, matches the two halves up to one common sign and evaluates the rectangle by Wilson.
+    Complete runs and the removed multiples give the CRT product by cancellation and Euler’s criterion, yielding
+    the law.

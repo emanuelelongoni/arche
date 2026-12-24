@@ -1,0 +1,19 @@
+id: ana.gamma.stirling
+kind: statement
+cluster: ana-gamma
+status: draft
+title: Stirling's formula for all large numbers
+gist: The growth of the factorial is the growth of the Gamma function, also between the integers.
+body: $$\frac{\Gamma(x+1)}{\sqrt{2\pi x}\,(x/e)^x}\to1\qquad\text{for real }x\to\infty.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.gamma.integral
+  capability: read
+  reason: Know the Gamma function for real arguments.
+relations:
+- relation: generalises
+  target: ana.series.stirling
+  reason: There the variable is an integer.

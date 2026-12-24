@@ -1,0 +1,41 @@
+id: x.nt.padic-analysis.factorials.solution
+kind: solution
+cluster: nt-padic-analysis
+status: draft
+title: Sums that telescope
+gist: Write each term as a difference of consecutive terms of a sequence that tends to zero.
+body: |-
+  *The answer*
+
+  The sums are $-1$ and $2$, for every $p$.
+
+  *The argument*
+
+  As $|n!|_p\to0$, both series converge.
+
+  *Step 1.* The first sum is $-1$. We have $n\cdot n!=(n+1)!-n!$. So the sum up to $N$ is $(N+1)!-1\to-1$.
+
+  *Step 2.* The second sum is $2$. Let $c_n=(n-2)(n+1)!$. Then
+  $$c_{n+1}-c_n=\bigl((n-1)(n+2)-(n-2)\bigr)(n+1)!=n^2(n+1)!.$$
+  So the sum up to $N$ is $c_{N+1}-c_1$, and $c_1=-2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.nt.padic-analysis.factorials
+requires:
+- atom: nt.padic.ultrametric
+  capability: apply
+  reason: Know that factorials tend to zero.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first sum is $-1$.
+  title: The first series
+- id: s2
+  output: The second sum is $2$.
+  title: The second series

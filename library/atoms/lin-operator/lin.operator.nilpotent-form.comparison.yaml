@@ -1,0 +1,21 @@
+id: lin.operator.nilpotent-form.comparison
+kind: comparison
+cluster: lin-operator
+status: draft
+title: Building chains from their ends or splitting off the longest
+gist: One proof grows all chains at the same time, and the other finds them one by one, the longest first.
+body: |-
+  The proof through the image [[lin.operator.nilpotent-form.proof-through-the-image]] is a recipe. Going from $N(V)$ to $V$ makes every chain one vector longer and adds chains of length one. It uses only solving $Nv=w$ and extending a basis.
+
+  The proof by duality [[lin.operator.nilpotent-form.proof-by-duality]] answers a different question: why does the span of a longest chain have an invariant complement? A shorter chain may have none. For $Ne_1=e_2$ and $Ne_2=0$, the span of $e_2$ is invariant, but no invariant line is a complement of it. The function $\varphi$ turns the chain around: $\varphi,\varphi N,\ldots,\varphi N^{m-1}$ is a chain of the same length in the space of linear functions, and $W$ is what this chain kills. The same argument splits off a cyclic subgroup of largest order from a finite abelian $p$-group.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.operator.nilpotent-form.proof-through-the-image
+- lin.operator.nilpotent-form.proof-by-duality
+requires:
+- atom: lin.operator.nilpotent-form
+  capability: read
+  reason: Know the chains of a nilpotent operator.

@@ -1,0 +1,21 @@
+id: prob.entropy.typical
+kind: statement
+cluster: prob-entropy
+status: draft
+title: Typical sequences
+gist: Long random sequences almost surely belong to a set of about two to the power of the entropy that are all
+  about equally likely.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent random variables with the same distribution $p$ on a finite set $S$, where $p(a)>0$ for all $a\in S$, and let $H=H(X_1)$. For $x\in S^n$ let $p(x)=p(x_1)\cdots p(x_n)$. Let $\varepsilon>0$, and let $T_n$ be the set of all $x\in S^n$ with $2^{-n(H+\varepsilon)}\le p(x)\le2^{-n(H-\varepsilon)}$.
+
+  (a) $P((X_1,\ldots,X_n)\in T_n)\to1$ for $n\to\infty$, and $|T_n|\le2^{n(H+\varepsilon)}$.
+
+  (b) If $A_n\subseteq S^n$ has at most $2^{n(H-2\varepsilon)}$ elements, then $P((X_1,\ldots,X_n)\in A_n)\to0$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Know the entropy of a random variable.

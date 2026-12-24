@@ -1,0 +1,64 @@
+id: ring.maps.inverse.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Lifting inputs through a bijection
+gist: Writing the two inputs as images turns the preservation laws for the inverse into those for the original
+  map.
+body: |-
+  *The idea*
+
+  A product in the target can be transported backwards if it is already written as the image of a product. Surjectivity supplies the factors and injectivity ensures the inverse returns precisely the product we chose. The same choice handles addition.
+
+  *The argument*
+
+  *Step 1.* The inverse preserves addition and multiplication. Write $g=f^{-1}$. For arbitrary $s,t\in S$, choose $a,b\in R$ with $s=f(a)$ and $t=f(b)$. The two operation rules in [[ring.forced.map]] give
+  $$\begin{aligned}
+  g(s+t)&=g(f(a+b))=a+b=g(s)+g(t),\\
+  g(st)&=g(f(ab))=ab=g(s)g(t).
+  \end{aligned}$$
+  Injectivity of $f$ ensures that applying $g$ undoes $f$ in both calculations.
+
+  *Step 2.* The inverse is a ring isomorphism. Since $f(1_R)=1_S$, applying $g$ gives $g(1_S)=1_R$. This completes the ring map test. The equations $gf=\mathrm{id}_R$ and $fg=\mathrm{id}_S$ show that $g$ is bijective, hence an isomorphism [[ring.maps.kinds]]. $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.map
+  capability: apply
+  reason: Rewrite sums and products of images as single images.
+- atom: ring.maps.kinds
+  capability: apply
+  reason: Conclude from bijectivity and the three preservation laws.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Sums and products
+  output: The inverse preserves addition and multiplication.
+  after: []
+- id: s2
+  title: The identity
+  output: The inverse is a ring isomorphism.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring map is bijective.
+  used_in:
+  - s1
+  - s2
+- hypothesis: It preserves the two operations.
+  used_in:
+  - s1
+- hypothesis: It preserves the identity.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.inverse
+  scope: Builds the inverse ring map using arbitrary preimages. Checks its two inverse equations and bijectivity.
+proves: ring.maps.inverse

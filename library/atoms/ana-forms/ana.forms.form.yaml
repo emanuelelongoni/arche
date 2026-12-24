@@ -1,0 +1,23 @@
+id: ana.forms.form
+kind: definition
+cluster: ana-forms
+status: draft
+title: Differential forms
+gist: A form of degree k assigns a number to k small steps at each point, and this number changes its sign if two
+  steps are exchanged.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open. All functions here have continuous partial derivatives of all orders; we call them *smooth*. A *form of degree $k$* on $U$ is an expression
+  $$\omega=\sum_{i_1<\cdots<i_k}f_{i_1\cdots i_k}\,dx_{i_1}\wedge\cdots\wedge dx_{i_k}$$
+  with smooth functions $f_{i_1\cdots i_k}:U\to\mathbb R$. For $x\in U$ and $v_1,\ldots,v_k\in\mathbb R^n$ the value $(dx_{i_1}\wedge\cdots\wedge dx_{i_k})(v_1,\ldots,v_k)$ is the determinant of the $k$ by $k$ matrix of the coordinates $i_1,\ldots,i_k$ of $v_1,\ldots,v_k$. So $\omega_x$ is an alternating function of $k$ vectors, and the functions $f_{i_1\cdots i_k}$ are determined by $\omega$. A form of degree $0$ is a function.
+
+  The product $\omega\wedge\eta$ is computed with the distributive law, $dx_i\wedge dx_j=-dx_j\wedge dx_i$ and $dx_i\wedge dx_i=0$. The *derivative* of a function is $df=\sum\frac{\partial f}{\partial x_i}dx_i$, and
+  $$d\Bigl(\sum f_I\,dx_I\Bigr)=\sum df_I\wedge dx_I.$$
+  For a smooth map $\varphi:V\to U$ the form $\varphi^*\omega$ on $V$ arises if one inserts the coordinates $\varphi_i$ for $x_i$ and $d\varphi_i$ for $dx_i$. So $(\varphi^*\omega)_y(v_1,\ldots,v_k)=\omega_{\varphi(y)}(D\varphi(y)v_1,\ldots,D\varphi(y)v_k)$. A form is *closed* if $d\omega=0$ and *exact* if $\omega=d\eta$ for some form $\eta$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know derivatives of maps between open sets.

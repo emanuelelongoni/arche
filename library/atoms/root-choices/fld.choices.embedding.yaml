@@ -2,8 +2,10 @@ id: fld.choices.embedding
 kind: definition
 cluster: root-choices
 status: draft
-body: An embedding is an injective unital field map. Given σ from K to L and an extension E of K,
-  an extension of σ to E is an embedding E → L agreeing with σ on every element of K.
+body: |-
+  An **embedding** is an injective [[ring.divisors.injective]] unital field map [[ring.forced.map]]. Write $\operatorname{hom}(E,L)$ for the set of embeddings $E\to L$. Given an embedding $\sigma:F\to L$ and an extension $E$ of $F$ [[fld.tower.extension]], an extension of $\sigma$ to $E$ is an embedding agreeing with $\sigma$ on every element of $F$. Thus
+  $$\operatorname{hom}_\sigma(E,L)=\{\tau\in\operatorname{hom}(E,L):\tau|_F=\sigma\}.$$
+  With the target $L$ understood, one also writes $\operatorname{Ext}_\sigma(F,E)$ for this set of extensions. When $L$ also contains $F$, write $\operatorname{hom}_F(E,L)$ for the maps extending the inclusion. For $L=E$ the bijective members form $\operatorname{Aut}_F(E)$, the group of automorphisms of $E$ fixing $F$ pointwise, with composition as product. For example, complex conjugation fixes every real number and is its own inverse, so it belongs to $\operatorname{Aut}_{\mathbb R}(\mathbb C)$.
 source:
   path: library/sources/F.p065-068.choices.json
   part: embedding
@@ -19,3 +21,6 @@ requires:
 - atom: ring.divisors.injective
   capability: read
   reason: Require distinct inputs to have distinct images.
+title: Embeddings and automorphisms over a base field
+gist: An embedding extending a prescribed map has fixed values on the base field, while a relative automorphism
+  is a bijective self-embedding fixing that field pointwise.

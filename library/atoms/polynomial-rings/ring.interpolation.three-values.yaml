@@ -1,0 +1,34 @@
+id: ring.interpolation.three-values
+kind: example
+cluster: polynomial-rings
+status: draft
+title: Interpolating the values $2,5,4$
+gist: The polynomial $-2x^2+9x-5$ has values $2,5,4$ at $1,2,3$ respectively.
+body: |-
+  To see [[ring.interpolation.lagrange]] at work, take the three real points $1,2,3$ with respective target values $2,5,4$. For each node the denominator is the product of its differences from the other two nodes, so the denominators are
+  $$(1-2)(1-3)=2,\quad(2-1)(2-3)=-1,\quad(3-1)(3-2)=2.$$
+  Dividing the target values by these numbers gives coefficients $1,-5,2$ for the products omitting the corresponding node. Thus
+  $$\begin{aligned}
+  p(x)&=(x-2)(x-3)-5(x-1)(x-3)+2(x-1)(x-2)\\
+  &=(1-5+2)x^2+(-5+20-6)x+(6-15+4)\\
+  &=-2x^2+9x-5.
+  \end{aligned}$$
+  Direct substitution checks the expanded polynomial.
+  $$p(1)=-2+9-5=2,\quad p(2)=-8+18-5=5,\quad p(3)=-18+27-5=4.$$
+  The degree is $2<3$, so [[ring.interpolation.unique]] rules out any other polynomial of degree at most $2$ with these values.
+source:
+  path: library/evidence/interpolation.md
+  original: true
+references: []
+requires:
+- atom: ring.interpolation.lagrange
+  capability: apply
+  reason: Calculate each weight by dividing a prescribed value by the product of its node differences.
+- atom: ring.interpolation.unique
+  capability: apply
+  reason: Recognise the computed quadratic as the unique small representative.
+lean:
+  path: lean/Arche/Lessons/Rings/Interpolation.lean
+  declaration: Arche.Interpolation.firstExample
+  scope: Over the real numbers compute the three denominators, identify the weighted expansion and verify all
+    three evaluations. The general uniqueness statement is interpolate.

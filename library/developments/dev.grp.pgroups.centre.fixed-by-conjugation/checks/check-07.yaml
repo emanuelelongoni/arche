@@ -1,0 +1,32 @@
+id: dev.grp.pgroups.centre.fixed-by-conjugation.check-07
+development: dev.grp.pgroups.centre.fixed-by-conjugation
+about:
+  atom: grp.pgroups.normal-meets-centre
+capability: apply
+form: table
+question: |-
+  In $D_4$ the conjugacy classes are $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$ and $\lbrace rs, r^3 s \rbrace$, and the centre is $\lbrace e, r^2 \rbrace$. For each subgroup below, count the elements of the subgroup that have a conjugate outside the subgroup, and the elements of the subgroup that are central in $D_4$.
+table:
+  columns: ["Elements with a conjugate outside the subgroup", "Elements that are central in $D_4$"]
+  rows:
+  - label: "$\\lbrace e, r, r^2, r^3 \\rbrace$"
+    answers: [0, 2]
+  - label: "$\\lbrace e, r^2, s, r^2 s \\rbrace$"
+    answers: [0, 2]
+  - label: "$\\lbrace e, r^2 \\rbrace$"
+    answers: [0, 2]
+  - label: "$\\lbrace e, s \\rbrace$"
+    answers: [1, 1]
+explanation: |-
+  The conjugates of an element are the elements of its class. Each of the first three subgroups is a union of classes: $\lbrace e \rbrace \cup \lbrace r^2 \rbrace \cup \lbrace r, r^3 \rbrace$, then $\lbrace e \rbrace \cup \lbrace r^2 \rbrace \cup \lbrace s, r^2 s \rbrace$, then $\lbrace e \rbrace \cup \lbrace r^2 \rbrace$. So no element of any of them has a conjugate outside, each is normal, and each contains both central elements.
+
+  In $\lbrace e, s \rbrace$ the element $s$ has the conjugate $r^2 s$, which is outside. The subgroup is not normal, and its only central element is $e$.
+
+  The three normal subgroups are not trivial, and each meets the centre in $2$ elements, a multiple of $p = 2$, as the theorem says. The theorem says nothing about the fourth.
+lean:
+  path: lean/Arche/Developments/PgroupsCentreFixedByConjugation/Check07.lean
+  declaration: Arche.Developments.PgroupsCentreFixedByConjugation.Check07.certificate
+  scope: "Counts members with a conjugate outside and central members for each of the four listed subsets of DihedralGroup 4. Their subgroup status is given."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

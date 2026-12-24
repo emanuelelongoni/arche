@@ -1,0 +1,95 @@
+id: ring.fractions.smallest.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Why the extension has the smallest possible image
+gist: Every containing subfield must include each quotient in the image of the extension.
+body: |-
+  *The idea*
+
+  A subfield containing $f(D)$ must allow division by the images of nonzero denominators. That forces all the proposed quotients into every candidate. To see that no further elements are needed, it suffices to recognise those quotients as the image of a field under an embedding.
+
+  *The argument*
+
+  *Step 1.* There is a unique extension $H$, and it is an embedding. Since $f$ is injective, [[ring.forced.denominators]] gives $f(b)\ne0$ whenever $b\ne0$. Thus [[ring.forced.extension]] supplies exactly one unital $H$ with $H\circ j=f$. By [[ring.forced.embedding]] this map is injective and
+  $$H(a/b)=f(a)/f(b)=f(a)f(b)^{-1}.$$
+  For an inclusion the formula becomes $ab^{-1}$ inside $F$.
+
+  *Step 2.* The image is precisely $S$, a subfield containing $f(D)$. Every element of $K$ has a name by [[ring.forced.arithmetic]], so every image is a displayed quotient. Conversely, each displayed quotient is the image of its class. Since $H$ is a unital map, its image contains $0,1$ and is closed under differences and products. For $H(x)\ne0$, we have $x\ne0$ and
+  $$H(x)H(x^{-1})=H(1)=1.$$
+  This supplies inverses in the image. Also $H(j(a))=f(a)$, so $S$ contains the embedded domain.
+
+  *Step 3.* The field $S$ is the least such subfield. Let $T$ be any subfield of $F$ containing $f(D)$. It contains $f(a)$ and $f(b)$, and for $b\ne0$ it also contains $f(b)^{-1}$ since $f$ is injective. Multiplication in $T$ puts every element of $S$ in $T$, so $S\subseteq T$.
+
+  *Step 4.* The map onto $S$ is an isomorphism over $D$. Restricting the target of $H$ to its image makes it surjective and retains injectivity. This bijective unital map identifies $K$ with $S$ and still sends $j(a)$ to $f(a)$. For the inclusion it therefore fixes each $a\in D$. $\blacksquare$
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.denominators
+  capability: apply
+  reason: Ensure every nonzero denominator has nonzero image.
+- atom: ring.forced.extension
+  capability: apply
+  reason: Obtain existence and uniqueness of the extension.
+- atom: ring.forced.embedding
+  capability: apply
+  reason: Identify each image value and retain injectivity when restricting the codomain.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Exhaust the fraction field by names when identifying the image.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: extend
+  title: Existence and uniqueness
+  output: There is a unique extension $H$, and it is an embedding.
+- id: image
+  title: Identify the image
+  output: The image is precisely $S$, a subfield containing $f(D)$.
+  after:
+  - extend
+- id: least
+  title: Compare containing subfields
+  output: The field $S$ is the least such subfield.
+  after:
+  - image
+- id: iso
+  title: Isomorphism over the domain
+  output: The map onto $S$ is an isomorphism over $D$.
+  after:
+  - extend
+  - image
+hypotheses:
+- hypothesis: The source is an integral domain with fraction field $K$.
+  used_in:
+  - extend
+  - image
+- hypothesis: $F$ is a field.
+  used_in:
+  - extend
+  - image
+  - least
+- hypothesis: $f$ is a unital ring map.
+  used_in:
+  - extend
+- hypothesis: $f$ is injective.
+  used_in:
+  - extend
+  - least
+lean:
+  path: lean/Arche/Lessons/Rings/FractionImages.lean
+  declaration: Arche.Rings.FractionImages.smallest
+  scope: Arche.ForcedMaps.embedding supplies injectivity and the quotient formula for H. extensionTest supplies uniqueness. smallest gives both properties for the restricted isomorphism. fieldRange packages closure, names
+    and the formula give the two inclusions, and div_mem proves minimality. RingEquiv.ofBijective restricts
+    the map to the image.
+proves: ring.fractions.smallest
+techniques:
+- atom: tech.double-inclusion
+  span:
+  - image
+  citation: Identify the range by showing each fraction gives an image and every image has such a name.

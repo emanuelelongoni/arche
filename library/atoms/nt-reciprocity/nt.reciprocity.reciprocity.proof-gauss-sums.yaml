@@ -1,0 +1,114 @@
+id: nt.reciprocity.reciprocity.proof-gauss-sums
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: A square root that is raised to the power q
+gist: Work in characteristic q with p-th roots of unity, and compute the q-th power of a Gauss sum in two ways.
+body: |-
+  *The idea*
+
+  A Gauss sum $g$ is a square root of $p^*=\pm p$, built from $p$-th roots of unity. Ask whether this square root lies in the field with $q$ elements. As in the proof for the number $2$, the $q$-th power decides. On the one hand, the power multiplies the exponents of the roots of unity by $q$, and this brings out the symbol of $q$ modulo $p$. On the other hand, it is a power of $g^2=p^*$, and this brings out the symbol of $p^*$ modulo $q$.
+
+  *The argument*
+
+  Put $p^*=(-1)^{(p-1)/2}p$. It is an integer that is not divisible by $q$.
+
+  *Step 1.* There is a field $K$ that contains $\mathbb Z/q$ and an element $\zeta\ne1$ with $\zeta^p=1$. Over some field $K$ containing $\mathbb Z/q$ the polynomial $X^p-1$ is a product of linear factors [[ring.splitting.one]]. Since $p\ne0$ in $K$, its $p$ roots are different [[fld.unity.separable-iff]]. As $p\ge2$, one of them is not $1$.
+
+  *Step 2.* The sum $g=\sum_t\bigl(\frac tp\bigr)\zeta^t$ satisfies $g^q=\bigl(\frac qp\bigr)g$. In characteristic $q$ the $q$-th power of a sum is the sum of the $q$-th powers [[ring.characteristic.additive-power]]. The exponent $q$ is odd, so $1$, $-1$ and $0$ do not change. Hence $g^q=\sum_t\bigl(\frac tp\bigr)\zeta^{qt}=g_q$, and this is $\bigl(\frac qp\bigr)g$ by part (a) of [[nt.reciprocity.gauss-sum-square]].
+
+  *Step 3.* In $K$ we have $g\ne0$ and $g^{q-1}=\bigl(\frac{p^*}q\bigr)$. By part (b) of [[nt.reciprocity.gauss-sum-square]], $g^2=p^*$, which is not $0$ in $K$. So $g^{q-1}=(g^2)^{(q-1)/2}=(p^*)^{(q-1)/2}$. By [[nt.reciprocity.euler-criterion]] modulo $q$ this is $\bigl(\frac{p^*}q\bigr)$.
+
+  *Step 4.* We have $\bigl(\frac qp\bigr)=\bigl(\frac{p^*}q\bigr)$. Divide the equation of the second step by $g$ and compare with the third. The two signs are equal in $K$. Since $q$ is odd, $1\ne-1$ in $K$, so they are equal as integers.
+
+  *Step 5.* We have $\bigl(\frac pq\bigr)\bigl(\frac qp\bigr)=(-1)^{\frac{p-1}2\cdot\frac{q-1}2}$. By [[nt.reciprocity.half]] and [[nt.reciprocity.minus-one]],
+  $$\Bigl(\frac{p^*}q\Bigr)=\Bigl(\frac{-1}q\Bigr)^{(p-1)/2}\Bigl(\frac pq\Bigr)=(-1)^{\frac{q-1}2\cdot\frac{p-1}2}\Bigl(\frac pq\Bigr).$$
+  Insert this in the fourth step and multiply by $\bigl(\frac pq\bigr)$, whose square is $1$. $\blacksquare$
+
+  *Remarks*
+
+  The fourth step is the most natural form of the law: $q$ is a square modulo $p$ if and only if $p^*$ is a square modulo $q$. In this form there is no exceptional case.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.reciprocity
+requires:
+- atom: nt.reciprocity.gauss-sum-square
+  capability: apply
+  reason: Know the square of the sum $g$ and the twisted sums $g_a$.
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: Recognise a power with exponent $\frac{q-1}2$ as a symbol modulo $q$.
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Split the symbol of a product.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Evaluate the symbol of $-1$ modulo $q$.
+- atom: ring.splitting.one
+  capability: apply
+  reason: Adjoin the $p$-th roots of unity to $\mathbb Z/q$.
+- atom: fld.unity.separable-iff
+  capability: apply
+  reason: Know that $X^p-1$ has no repeated root in characteristic $q$.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: Take the $q$-th power of a sum term by term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a field $K$ that contains $\mathbb Z/q$ and an element $\zeta\ne1$ with $\zeta^p=1$.
+  title: A field with p-th roots of unity
+- id: s2
+  output: The sum $g=\sum_t\bigl(\frac tp\bigr)\zeta^t$ satisfies $g^q=\bigl(\frac qp\bigr)g$.
+  title: The power as a twisted sum
+  after:
+  - s1
+- id: s3
+  output: In $K$ we have $g\ne0$ and $g^{q-1}=\bigl(\frac{p^*}q\bigr)$.
+  title: The power from the square
+  after:
+  - s1
+- id: s4
+  output: We have $\bigl(\frac qp\bigr)=\bigl(\frac{p^*}q\bigr)$.
+  title: Compare
+  after:
+  - s2
+  - s3
+- id: s5
+  output: We have $\bigl(\frac pq\bigr)\bigl(\frac qp\bigr)=(-1)^{\frac{p-1}2\cdot\frac{q-1}2}$.
+  title: Remove the sign
+  after:
+  - s4
+hypotheses:
+- hypothesis: $p$ and $q$ are odd primes.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: $p\ne q$.
+  used_in:
+  - s1
+  - s3
+  - s5
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: The power $g^q$ is computed from the sum and from its square.
+  span:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/Reciprocity/GaussSums.lean
+  declaration: Arche.Lessons.Reciprocity.GaussSums.reciprocity
+  scope: Separability supplies a nontrivial root in an algebraic closure, and Frobenius and Euler’s criterion give
+    the two evaluations for the same sum. Cancellation and comparison of signs give the product law, with both residue
+    cases in squareCases.

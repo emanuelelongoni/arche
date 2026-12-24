@@ -1,0 +1,33 @@
+id: x.ring.divisors.mixed-sides
+kind: problem
+cluster: zero-divisors
+status: draft
+title: Find the zero divisors of the mixed triangular ring
+gist: Classify candidates on each side and identify the intersection.
+body: |-
+  In [[ring.divisors.mixed]] let $A=[a,u,b]$ with $a,b\in\mathbb Z$ and $u\in\mathbb Z/2$. For the convention [[ring.divisors.roman]], classify all left zero divisors, all right zero divisors and the two-sided zero divisors [[ring.divisors.regular]]. Give witnesses when they exist and explain what happens at $A=0$.
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.mixed
+  capability: read
+  reason: Use the given triangular multiplication.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Fix the nonzero convention before classifying matrices.
+- atom: ring.divisors.regular
+  capability: read
+  reason: Read two-sided as membership in both sets.
+exercises:
+- atom: ring.divisors.mixed
+  capability: apply
+- atom: ring.divisors.roman
+  capability: apply
+- atom: ring.divisors.regular
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

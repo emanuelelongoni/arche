@@ -1,0 +1,55 @@
+id: nt.sieves.large.proof-by-duality
+kind: proof
+cluster: nt-sieves
+status: draft
+title: Exchange points and coefficients
+gist: The dual inequality sums over the integers, where a smooth weight makes different points orthogonal.
+body: |-
+  *The idea*
+
+  A matrix and its transpose have the same norm. So one can study $\sum_n\bigl|\sum_rc_re(n\alpha_r)\bigr|^2$ instead. This proof gives $c=\frac{\pi^2}4$.
+
+  *The argument*
+
+  *Step 1.* If $\sum_n\bigl|\sum_rc_re(n\alpha_r)\bigr|^2\le K\sum|c_r|^2$ for all complex $c_1,\ldots,c_R$, then $\sum_r|S(\alpha_r)|^2\le K\sum|a_n|^2$. Let $c_r=\overline{S(\alpha_r)}$. Then $\sum_r|S(\alpha_r)|^2=\sum_na_n\sum_rc_re(n\alpha_r)$. By the inequality of Cauchy and Schwarz its square is at most $\sum|a_n|^2\cdot K\sum|S(\alpha_r)|^2$. Divide.
+
+  *Step 2.* Let $\varphi(x)=\bigl(\frac{\sin\pi\delta x}{\pi\delta x}\bigr)^2$ with $\varphi(0)=1$, and let $\Lambda(t)=\frac1\delta\max\bigl(0,1-\frac{|t|}\delta\bigr)$. For real $x_0$ and $\beta$ we have
+  $$\sum_{n\in\mathbb Z}\varphi(n-x_0)e(n\beta)=\sum_{k\in\mathbb Z}\Lambda(\beta+k)\,e(x_0(\beta+k)).$$
+  An integration by parts gives $\int\Lambda(t)e(-xt)\,dt=\varphi(x)$. The right side is a continuous function of $\beta$ with the period $1$. Its $n$-th Fourier coefficient is $\int\Lambda(t)e(x_0t)e(-nt)\,dt=\varphi(n-x_0)$. These coefficients have a finite sum, so the Fourier series converges to a continuous function with the same coefficients, and [[ana.fourier.unique]] applies.
+
+  *Step 3.* For all $x_0$ and $c_r$ we have $\sum_{n\in\mathbb Z}\varphi(n-x_0)\bigl|\sum_rc_re(n\alpha_r)\bigr|^2=\frac1\delta\sum_r|c_r|^2$. Expand the square, and use the second step with $\beta=\alpha_r-\alpha_s$. For $r\ne s$ all numbers $\beta+k$ have an absolute value of at least $\delta$, so the sum is $0$. For $r=s$ only $k=0$ contributes, since $\delta\le\frac12$, and it contributes $\Lambda(0)=\frac1\delta$.
+
+  *Step 4.* The inequality holds with $c=\frac{\pi^2}4$. For $|x|\le\frac1{2\delta}$ we have $\varphi(x)\ge\frac4{\pi^2}$, since $\sin u\ge\frac{2u}\pi$ for $0\le u\le\frac\pi2$. The interval from $M+1$ to $M+N$ can be covered by at most $(N-1)\delta+1$ intervals of the length $\frac1\delta$ with centres $x_j$. So $\frac{\pi^2}4\sum_j\varphi(n-x_j)\ge1$ for all $n$ in it. Add the third step over $j$. The factor is $K=\frac{\pi^2}4\cdot\frac{(N-1)\delta+1}\delta\le\frac{\pi^2}4\bigl(N+\frac1\delta\bigr)$. Use the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.sieves.large
+requires:
+- atom: ana.fourier.unique
+  capability: apply
+  reason: Recognise a function by its Fourier coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\sum_n\bigl|\sum_rc_re(n\alpha_r)\bigr|^2\le K\sum|c_r|^2$ for all complex $c_1,\ldots,c_R$, then
+    $\sum_r|S(\alpha_r)|^2\le K\sum|a_n|^2$.
+  title: The dual inequality
+- id: s2
+  output: Let $\varphi(x)=\bigl(\frac{\sin\pi\delta x}{\pi\delta x}\bigr)^2$ with $\varphi(0)=1$, and let $\Lambda(t)=\frac1\delta\max\bigl(0,1-\frac{|t|}\delta\bigr)$.
+  title: A weight
+- id: s3
+  output: For all $x_0$ and $c_r$ we have $\sum_{n\in\mathbb Z}\varphi(n-x_0)\bigl|\sum_rc_re(n\alpha_r)\bigr|^2=\frac1\delta\sum_r|c_r|^2$.
+  title: Orthogonality
+  after:
+  - s2
+- id: s4
+  output: The inequality holds with $c=\frac{\pi^2}4$.
+  title: Many weights
+  after:
+  - s1
+  - s3

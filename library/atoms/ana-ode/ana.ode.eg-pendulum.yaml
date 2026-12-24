@@ -1,0 +1,18 @@
+id: ana.ode.eg-pendulum
+kind: example
+cluster: ana-ode
+status: draft
+title: The pendulum
+gist: The energy tells how a pendulum moves, although the equation has no simple solution.
+body: |-
+  The angle $\theta$ of a pendulum satisfies $\theta''=-\sin\theta$ in suitable units. The energy $E=\frac12\theta'^2-\cos\theta$ is constant, since $E'=\theta'(\theta''+\sin\theta)=0$. Let the pendulum be let go at the angle $\theta_0$ with $0<\theta_0<\pi$. Then $E=-\cos\theta_0$, and $\cos\theta\ge\cos\theta_0$ always. So $|\theta|\le\theta_0$. If $\theta_0$ is small, it swings almost like $\theta''=-\theta$, with the period $2\pi$.
+
+  For larger $\theta_0$ the period is longer. Write the equation as $\theta''+Q(t)\theta=0$ with $Q=\frac{\sin\theta}\theta$ and $Q=1$ for $\theta=0$. We have $Q\le1$. Compare it with $y''+y=0$ by [[ana.ode.sturm]] (b): between two neighbouring zeros of $\theta$ each solution $\sin(t-c)$ has a zero, except if $Q=1$ everywhere. So the time between two zeros of $\theta$ is greater than $\pi$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.sturm
+  capability: read
+  reason: Know how zeros of solutions are compared.

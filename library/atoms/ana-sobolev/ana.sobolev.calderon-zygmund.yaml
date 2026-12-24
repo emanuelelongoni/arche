@@ -1,0 +1,23 @@
+id: ana.sobolev.calderon-zygmund
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: The decomposition of Calderón and Zygmund
+gist: An integrable function is the sum of a bounded function and of pieces with mean zero on cubes with small total
+  volume.
+body: |-
+  Let $f\in L^1(\mathbb R^n)$ and $t>0$. There are finitely or countably many disjoint half-open cubes $Q_1,Q_2,\ldots$ and a decomposition $f=g+\sum_jb_j$ with the following properties.
+
+  (a) $\sum_j\lambda(Q_j)\le\frac1t\|f\|_1$.
+
+  (b) $|g|\le2^nt$ almost everywhere, and $\|g\|_1\le\|f\|_1$.
+
+  (c) $b_j$ is $0$ outside of $Q_j$, $\int b_j=0$, and $\sum_j\|b_j\|_1\le2\|f\|_1$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.differentiation
+  capability: read
+  reason: Know that means over small sets converge almost everywhere.

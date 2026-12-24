@@ -1,0 +1,30 @@
+id: dev.grp.products.complement.homomorphic-section.check-01
+development: dev.grp.products.complement.homomorphic-section
+about:
+  atom: grp.products.section-of-quotient-map
+capability: apply
+form: table
+question: |-
+  For each group $G$ and normal subgroup $N$, count the sections of the projection $\pi : G \to G/N$, and the normalised sections among them.
+table:
+  columns: ['Sections', 'Normalised sections']
+  rows:
+  - label: '$G = \lbrace e, a, a^2, a^3 \rbrace$ cyclic of order $4$, $N = \lbrace e, a^2 \rbrace$'
+    answers: [4, 2]
+  - label: '$G = S_3$, $N = A_3$'
+    answers: [9, 3]
+  - label: '$G = \mathbb{Z}/6$ under addition, $N = \lbrace 0, 3 \rbrace$'
+    answers: [8, 4]
+  - label: '$G = S_3$, $N = \lbrace e \rbrace$'
+    answers: [1, 1]
+explanation: |-
+  A section chooses one element from each coset, and the choices are independent, so the number of sections is the product of the sizes of the cosets. A normalised section must choose $e$ from the coset $N$ and is free on the other cosets.
+
+  In the cyclic group of order $4$ there are two cosets of two elements, so $2 \cdot 2 = 4$ sections, of which $2$ are normalised. In $S_3$ the two cosets of $A_3$ have three elements each: $3 \cdot 3 = 9$ sections and $3$ normalised ones. In $\mathbb{Z}/6$ the cosets of $\lbrace 0, 3 \rbrace$ are $\lbrace 0, 3 \rbrace$, $\lbrace 1, 4 \rbrace$ and $\lbrace 2, 5 \rbrace$: $2 \cdot 2 \cdot 2 = 8$ sections and $2 \cdot 2 = 4$ normalised ones. The cosets of $\lbrace e \rbrace$ are the six one-element sets, so there is one section, and it sends the coset $\lbrace e \rbrace$ to $e$.
+lean:
+  path: lean/Arche/Developments/ProductsComplementHomomorphicSection/Check01.lean
+  declaration: Arche.Developments.ProductsComplementHomomorphicSection.Check01.certificate
+  scope: "Counts sections and normalised sections as tuples with one entry per fibre, using residues for C₄ and C₆ and sign for S₃. For the trivial subgroup the projection is represented by the identity. All eight counts are covered."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

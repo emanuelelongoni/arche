@@ -1,0 +1,16 @@
+id: ring.gauss.one-prime
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: The integer prime below a Gaussian prime
+gist: Each Gaussian prime divides exactly one positive integer prime.
+body: For each Gaussian prime $z$ of [[ring.gauss.language]], there is exactly one positive prime $p$ with $z\mid
+  p$ in $\mathbb Z[i]$.
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Demand uniqueness among positive primes, without their negative associates.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

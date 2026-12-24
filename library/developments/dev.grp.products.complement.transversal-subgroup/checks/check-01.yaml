@@ -1,0 +1,27 @@
+id: dev.grp.products.complement.transversal-subgroup.check-01
+development: dev.grp.products.complement.transversal-subgroup
+about:
+  atom: grp.products.pair-c4-and-s3-over-c2
+capability: recognise
+form: choice
+question: |-
+  In the group $\mathbb{Z}/6$ under addition let $N = \lbrace 0, 3 \rbrace$. Its cosets are $N$, $1 + N = \lbrace 1, 4 \rbrace$ and $2 + N = \lbrace 2, 5 \rbrace$, so the quotient has three elements. Which one of the following sets is a successful choice: a subgroup of $\mathbb{Z}/6$ that contains exactly one element of each coset of $N$?
+choice:
+  multiple: false
+  options:
+  - '$\lbrace 0, 1, 2 \rbrace$'
+  - '$\lbrace 0, 2, 4 \rbrace$'
+  - '$\lbrace 0, 4, 5 \rbrace$'
+  - '$\lbrace 0, 3 \rbrace$'
+  answer: [1]
+explanation: |-
+  The set $\lbrace 0, 2, 4 \rbrace$ is a subgroup: it consists of the multiples of $2$. It contains $0$ from $N$, $4$ from $1 + N$ and $2$ from $2 + N$, one element from each coset.
+
+  The sets $\lbrace 0, 1, 2 \rbrace$ and $\lbrace 0, 4, 5 \rbrace$ also contain one element from each coset, but they are not subgroups: $1 + 2 = 3$ is not in the first, and $4 + 4 = 2$ is not in the second. The set $\lbrace 0, 3 \rbrace$ is a subgroup, but it is $N$ itself: it has two elements in the coset $N$ and none in the other two.
+lean:
+  path: lean/Arche/Developments/ProductsComplementTransversalSubgroup/Check01.lean
+  declaration: Arche.Developments.ProductsComplementTransversalSubgroup.Check01.certificate
+  scope: "In ZMod 6, tests zero and subtraction closure and counts hits in all three cosets for each option. Only {0,2,4} passes both tests."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

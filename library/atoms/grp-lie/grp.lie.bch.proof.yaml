@@ -1,0 +1,51 @@
+id: grp.lie.bch.proof
+kind: proof
+cluster: grp-lie
+status: draft
+title: Elements that split like a sum
+gist: The logarithm behaves like a letter under the map that doubles the letters, and an operator that produces
+  commutators multiplies such elements by their degree.
+body: |-
+  *The idea*
+
+  (Friedrichs, Dynkin) Find a property of the letters that commutators inherit, that survives the logarithm, and that characterises Lie polynomials.
+
+  *The argument*
+
+  Let $\Delta:A\to A\hat\otimes A$ be the homomorphism of algebras with $\Delta(X)=X\otimes1+1\otimes X$ and $\Delta(Y)=Y\otimes1+1\otimes Y$, where $\hat\otimes$ means that infinite sums of terms of growing degree are allowed.
+
+  *Step 1.* We have $\Delta(Z)=Z\otimes1+1\otimes Z$, and the same for each $Z_n$. As $X\otimes1$ and $1\otimes X$ commute, $\Delta(e^X)=e^{X\otimes1+1\otimes X}=e^X\otimes e^X$. So $g=e^Xe^Y$ satisfies $\Delta(g)=g\otimes g=(g\otimes1)(1\otimes g)$. The two factors commute, so the logarithm of the product is the sum of the logarithms. As $\Delta$ keeps the degree, the parts of degree $n$ agree.
+
+  *Step 2.* Let $D:A\to A$ be the linear map with $D(1)=0$, $D(x)=x$ and $D(x_1x_2\cdots x_n)=[x_1,[x_2,\ldots,[x_{n-1},x_n]\ldots]]$ for letters $x_i$. If $\Delta(a)=\sum a'\otimes a''$ for a word $a$ of length $n$, then $\sum D(a')a''=na$. Use induction on $n$. For $n=0$ both sides are $0$. Let $a=xw$ with a letter $x$. Then $\Delta(a)=\sum xw'\otimes w''+\sum w'\otimes xw''$. For $w'\ne1$ we have $D(xw')=xD(w')-D(w')x$, and for the term with $w'=1$, $w''=w$ we have $D(x)w=xw$. So
+  $$\sum D(a')a''=xw+\sum\bigl(xD(w')w''-D(w')xw''\bigr)+\sum D(w')xw''=xw+x\sum D(w')w''=xw+(n-1)xw.$$
+
+  *Step 3.* Part (a) holds. By the first step and the second step, extended linearly, $D(Z_n)\cdot1+D(1)Z_n=nZ_n$. So $Z_n=\frac1nD(Z_n)$, and the values of $D$ are Lie polynomials. For the first terms compute $Z$ up to degree $3$. In degree $2$ the part is $\frac{X^2}2+XY+\frac{Y^2}2-\frac12(X+Y)^2=\frac12(XY-YX)$. In degree $3$ the words $X^2Y$, $XYX$, $YX^2$ have the coefficients $\frac1{12},-\frac16,\frac1{12}$, and the same holds with $X$ and $Y$ exchanged. As $[X,[X,Y]]=X^2Y-2XYX+YX^2$, this is the formula.
+
+  *Step 4.* Part (b) holds. Let $s=\|X\|+\|Y\|$. If all words in $e^Xe^Y-1$ are replaced by the products of the norms, one obtains at most $e^s-1<1$. So the double series for $Z$, written out in words, converges absolutely with a sum of at most $-\ln(2-e^s)$, and it may be ordered by degree. For matrices with $\|u\|<1$ we have $e^{\ln(1+u)}=1+u$, as this is an identity between power series in one variable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.lie.bch
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\Delta(Z)=Z\otimes1+1\otimes Z$, and the same for each $Z_n$.
+  title: Doubling the letters
+- id: s2
+  output: Let $D:A\to A$ be the linear map with $D(1)=0$, $D(x)=x$ and $D(x_1x_2\cdots x_n)=[x_1,[x_2,\ldots,[x_{n-1},x_n]\ldots]]$
+    for letters $x_i$.
+  title: An operator that makes commutators
+- id: s3
+  output: Part (a) holds.
+  title: Lie polynomials
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Convergence

@@ -3,18 +3,60 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (coset spaces are isomorphic exactly when the subgroups are conjugate).** Let $H, K \le G$.
+  *1. Coset spaces*
 
-  1. $G/H \cong G/K$ if and only if $K = a^{-1}Ha$ for some $a \in G$. When $K = a^{-1}Ha$, the map $gH \mapsto gaK$ is an isomorphism.
-  2. Two transitive actions of $G$ are isomorphic if and only if a point stabiliser of the one is conjugate to a point stabiliser of the other (and then every point stabiliser of the one is conjugate to every point stabiliser of the other).
-  3. So $H \mapsto G/H$ induces a bijection from the set of conjugacy classes of subgroups of $G$ to the set of isomorphism classes of transitive actions of $G$. For every $G$, finite or not, the transitive actions on $n$ points, up to isomorphism, correspond to the conjugacy classes of subgroups of index $n$.
+  Let $H, K \le G$, let $G$ act on the coset spaces $G/H$ and $G/K$ by left multiplication ([[grp.actions.coset-action]]), and write $\cong$ for an isomorphism of actions ([[grp.actions.equivariant-map]]). Then $G/H \cong G/K$ if and only if $K = a^{-1}Ha$ for some $a \in G$. When $K = a^{-1}Ha$, the map $gH \mapsto gaK$ is an isomorphism.
+
+  *2. Transitive actions*
+
+  Let $G$ act transitively on a set $X$ and on a set $Y$. The two actions are isomorphic if and only if a point stabiliser of the one is conjugate to a point stabiliser of the other (and then every point stabiliser of the one is conjugate to every point stabiliser of the other).
+
+  *3. The classification*
+
+  Let $G$ be a group. The rule $H \mapsto G/H$ induces a bijection from the set of conjugacy classes of subgroups of $G$ to the set of isomorphism classes of transitive actions of $G$. For every $G$, finite or not, the transitive actions on $n$ points, up to isomorphism, correspond to the conjugacy classes of subgroups of index $n$.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 202
   last: 208
-references: []
+references:
+- grp.actions.coset-action
+- grp.actions.equivariant-map
 relations:
 - relation: uses
   target: grp.actions.stabilisers-conjugate
   reason: The stabilisers of the points of G/H are the conjugates of H, and an isomorphism of actions
     keeps stabilisers, so isomorphic coset spaces have conjugate subgroups.
+title: Transitive actions and conjugacy classes of subgroups
+gist: The action on the cosets of a subgroup remembers the subgroup up to conjugacy and nothing more,
+  so the subgroups of a group, taken up to conjugacy, list its transitive actions.
+parts:
+- id: coset-spaces
+  title: 1. Coset spaces
+  reason: Two subgroups are compared directly, and the isomorphism is written down.
+- id: transitive-actions
+  title: 2. Transitive actions
+  reason: 'No subgroup is given here: the stabilisers of the points play the part of the two subgroups.'
+- id: classification
+  title: 3. The classification
+  reason: The two earlier conclusions are read as one bijection, and the number of points is matched with
+    the index.
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The sets compared are coset spaces with the group acting by left multiplication.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Every conclusion is about isomorphism of actions, which is an equivariant bijection.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The criterion is that one subgroup is a conjugate of the other, and the classification is by
+    conjugacy classes of subgroups.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The second and third conclusions are about actions with a single orbit.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The second conclusion compares the stabilisers of points of two actions.
+- atom: grp.cosets.index
+  capability: read
+  reason: The classification matches the number of points of an action with the index of a subgroup.

@@ -1,0 +1,23 @@
+id: grp.lie.homomorphisms
+kind: statement
+cluster: grp-lie
+status: draft
+title: Continuous homomorphisms are linear in the exponent
+gist: A continuous homomorphism between closed groups of matrices comes from a linear map that respects commutators,
+  and near the identity it is determined by it.
+body: |-
+  Let $G\le\mathrm{GL}_n(\mathbb R)$ and $H\le\mathrm{GL}_m(\mathbb R)$ be closed subgroups with the Lie algebras $\mathfrak g$ and $\mathfrak h$ as in [[top.haar.closed-subgroups]]. Let $\varphi:G\to H$ be a continuous homomorphism.
+
+  (a) There is exactly one map $d\varphi:\mathfrak g\to\mathfrak h$ with $\varphi(e^{tX})=e^{t\,d\varphi(X)}$ for all $X\in\mathfrak g$ and $t\in\mathbb R$. It is linear, and $d\varphi([X,Y])=[d\varphi(X),d\varphi(Y)]$.
+
+  (b) If $\psi:G\to H$ is another continuous homomorphism with $d\psi=d\varphi$, then $\varphi$ and $\psi$ are equal on the connected component of $1$ in $G$.
+
+  Closed groups of complex matrices are included, as $\mathrm{GL}_n(\mathbb C)$ is a closed subgroup of $\mathrm{GL}_{2n}(\mathbb R)$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.haar.closed-subgroups
+  capability: read
+  reason: Know the Lie algebra of a closed group of matrices.

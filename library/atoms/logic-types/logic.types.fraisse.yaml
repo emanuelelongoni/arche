@@ -1,0 +1,32 @@
+id: logic.types.fraisse
+kind: statement
+cluster: logic-types
+status: draft
+title: Fraïssé's theorem
+gist: A class of finite structures that can be glued together is the class of the finite parts of one very symmetric
+  countable structure.
+body: |-
+  Let $L$ be a language with countably many relation symbols and no function symbols. Here the empty structure is allowed. Let $\mathcal K$ be a nonempty class of finite $L$-structures that contains with a structure all isomorphic ones and has only countably many structures up to isomorphism. Suppose:
+
+  - If $B\in\mathcal K$ and $A\subseteq B$ is a substructure, then $A\in\mathcal K$.
+  - (*Amalgamation*) If $f:A\to B$ and $g:A\to C$ are embeddings of structures in $\mathcal K$, there are $D\in\mathcal K$ and embeddings $f':B\to D$, $g':C\to D$ with $f'f=g'g$.
+
+  (a) There is a finite or countable structure $F$ with two properties: the finite structures that can be embedded in $F$ are exactly those in $\mathcal K$, and every isomorphism between finite substructures of $F$ extends to an automorphism of $F$.
+
+  (b) Any two such structures are isomorphic.
+
+  (c) If $L$ is finite and $F$ is infinite, all countably infinite models of the theory of $F$ are isomorphic to $F$.
+
+  The structure $F$ is called the *Fraïssé limit* of $\mathcal K$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.models.structure
+  capability: read
+  reason: Know structures and substructures.
+relations:
+- relation: generalises
+  target: logic.models.random-graph
+  reason: That is the case of the class of all finite graphs.

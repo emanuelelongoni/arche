@@ -1,0 +1,30 @@
+id: ring.splitting.one
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Splitting a polynomial by adjoining roots
+gist: Every positive-degree polynomial over a field becomes a product of linear factors and a scalar in
+  some extension.
+body: |-
+  Let $F$ be a field [[ring.witt.field]] and let $p\in F[X]$ have degree $n>0$ [[ring.content.polynomials]]. In some field extension $L$ of $F$ [[fld.tower.extension]] it splits [[fld.choices.splitting]], meaning that
+  $$p=c(X-a_1)\cdots(X-a_n)$$
+  in $L[X]$ with $c$ the leading coefficient of $p$ and $a_j\in L$. The factors may repeat.
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 23
+  last: 23
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Use field coefficients at every stage.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Count the powers of X contributing to the degree.
+- atom: fld.tower.extension
+  capability: read
+  reason: Allow coefficients and roots to lie in the same larger field.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Interpret splitting with repeated linear factors.

@@ -1,0 +1,28 @@
+id: x.ring.chains.functions
+kind: problem
+cluster: ideal-chains
+status: draft
+title: Ideals in a ring of continuous functions
+gist: Determine the chain conditions for continuous functions on the real line.
+body: |-
+  Let $C(\mathbb R)$ be the ring of continuous functions $\mathbb R\to\mathbb R$ with pointwise operations as in [[ring.divisors.functions]]. Prove that $C(\mathbb R)$ is neither Artinian nor Noetherian [[ring.chains.conditions]].
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.functions
+  capability: read
+  reason: Restrict the real function ring to its continuous members.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Test ideal inclusions in both directions.
+exercises:
+- atom: ring.split.ideals
+  capability: apply
+- atom: ring.chains.conditions
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

@@ -1,0 +1,25 @@
+id: top.knots.group
+kind: statement
+cluster: top-knots
+status: draft
+title: The group of a knot
+gist: Each arc gives a generator and each crossing a relation, and the group is the same for all diagrams of a link.
+body: |-
+  For an oriented diagram $D$ let $\pi(D)$ be the group with one generator for each arc and one relation for each crossing. If $x$ is the upper arc, and the lower strand comes from the arc $y$ and goes on as $z$, the relation is $z=xyx^{-1}$ at a positive and $z=x^{-1}yx$ at a negative crossing.
+
+  (a) Equivalent diagrams have isomorphic groups.
+
+  (b) For odd $n\ge3$ the $n$-colourings of $D$ correspond to the homomorphisms from $\pi(D)$ to the dihedral group of order $2n$ that send all generators to reflections.
+
+  (c) The group of the trefoil is $\langle x,y\mid xyx=yxy\rangle$. It is not commutative. The group of a circle is $\mathbb Z$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.knots.colouring
+  capability: read
+  reason: Compare with colourings.
+- atom: grp.free.presentation
+  capability: read
+  reason: Know groups given by generators and relations.

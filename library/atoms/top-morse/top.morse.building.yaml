@@ -1,0 +1,23 @@
+id: top.morse.building
+kind: statement
+cluster: top-morse
+status: draft
+title: Building a complex from its critical simplices
+gist: A complex with an acyclic matching can be built by adding critical simplices and pairs that do not matter.
+body: |-
+  Let $K$ be a finite simplicial complex with an acyclic matching.
+
+  (a) There are subcomplexes $\emptyset=K_0\subset K_1\subset\cdots\subset K_r=K$ such that $K_i$ arises from $K_{i-1}$ by adding either one critical simplex, or a pair $\{\sigma,\tau\}$, and then $K_i$ collapses to $K_{i-1}$ by removing $\sigma$ and $\tau$.
+
+  (b) Let $L\subseteq K$ be a subcomplex that contains all critical simplices and with one member of each pair also the other one. Then $K$ collapses to $L$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.morse.matching
+  capability: read
+  reason: Know acyclic matchings.
+- atom: top.simplicial.collapse
+  capability: read
+  reason: Know collapses.

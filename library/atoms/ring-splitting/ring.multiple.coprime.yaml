@@ -1,0 +1,32 @@
+id: ring.multiple.coprime
+kind: statement
+cluster: ring-splitting
+status: draft
+title: The common divisor test for multiple roots
+gist: A nonzero polynomial has only simple roots in every extension exactly when $f$ and $f'$ are relatively
+  prime.
+body: Let $F$ be a field [[ring.witt.field]] and $0\ne f\in F[X]$. Then $f$ is separable [[ring.multiple.simple]]
+  if and only if $f$ and its derivative [[ring.multiple.derivative]] are relatively prime [[ring.poly.coprime]], meaning every
+  common divisor is a unit [[ring.content.criteria]].
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 9
+  last: 9
+references: []
+requires:
+- atom: ring.poly.coprime
+  capability: read
+  reason: Test the derivative and the polynomial for a common nonunit divisor.
+- atom: ring.multiple.simple
+  capability: read
+  reason: Quantify over roots in all extensions.
+- atom: ring.multiple.derivative
+  capability: read
+  reason: Form the second input to the divisor test.
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify the permissible common divisors.
+- atom: ring.witt.field
+  capability: read
+  reason: Use field coefficients for the common divisor test.

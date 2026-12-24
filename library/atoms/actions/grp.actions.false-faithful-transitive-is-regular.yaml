@@ -3,9 +3,13 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "a faithful transitive action is regular."**
+  *The false claim*
 
-  *Why it is tempting.* It holds for abelian groups ([[grp.actions.abelian-faithful-transitive-is-regular]]), and every regular action is faithful and transitive, so it looks like a converse.
+  Every faithful transitive action of a group is regular.
+
+  *Why it is tempting*
+
+  It holds for abelian groups ([[grp.actions.abelian-faithful-transitive-is-regular]]), and every regular action is faithful and transitive, so it looks like a converse.
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 363
@@ -17,3 +21,22 @@ relations:
   target: grp.actions.abelian-faithful-transitive-is-regular
   reason: S_3 acting on three points is faithful and transitive and not regular, so the hypothesis that
     the group is abelian cannot be dropped.
+title: A faithful transitive action is regular
+gist: Faithful says that no element but the identity fixes every point, and it is mistaken for free, which
+  says that none fixes any point.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The converse is true, and so is the claim itself for abelian groups.
+requires:
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The claim concludes that the action is regular, that is, transitive and free.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: 'Faithful is defined there: only the identity fixes every point.'
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Transitivity is one of the two hypotheses of the claim.

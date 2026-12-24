@@ -1,0 +1,45 @@
+id: top.coverings.sheets.proof
+kind: proof
+cluster: top-coverings
+status: draft
+title: The number is locally constant
+gist: Over an evenly covered set every fibre has one point in each sheet.
+body: |-
+  *The idea*
+
+  A function that does not change near any point is constant on a connected space.
+
+  *The argument*
+
+  *Step 1.* Over an evenly covered set $U$ all fibres have the same cardinality. The fibre over $x\in U$ contains exactly one point of each sheet. So it corresponds to the set of sheets.
+
+  *Step 2.* All fibres have the same cardinality. Let $x\in X$, and let $W$ be the set of all points whose fibre has the same cardinality as that over $x$. By the first step $W$ and its complement are open. As $X$ is connected and $W$ is not empty, $W=X$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.coverings.sheets
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Over an evenly covered set $U$ all fibres have the same cardinality.
+  title: Locally constant
+- id: s2
+  output: All fibres have the same cardinality.
+  title: Constant
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is connected.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Coverings/Sheets.lean
+  declaration: Arche.Lessons.Coverings.Sheets.sheets
+  scope: The same local product chart identifies every nearby fibre with its sheet set, including empty fibres.
+    The locus of equipotent fibres and its complement are open, so connectedness gives an equivalence for any two
+    fibres.

@@ -1,0 +1,47 @@
+id: ring.roots.descartes.proof
+kind: proof
+cluster: ring-roots
+status: draft
+title: Each positive root adds a change
+gist: Multiplication by X − c creates at least one new change of sign, and always an odd number of them.
+body: |-
+  *The idea*
+
+  Build the polynomial from its positive roots, one factor after another.
+
+  *The argument*
+
+  *Step 1.* If $c>0$, then $v\bigl((X-c)f\bigr)-v(f)$ is positive and odd. We may assume that the leading coefficient of $f=\sum a_iX^i$ is positive. Let $b_i=a_{i-1}-ca_i$ be the coefficients of $(X-c)f$. Go from the highest power downwards. Let $i_0=\deg f$, and let $i_1>i_2>\cdots>i_v$ be the indices at which a nonzero coefficient has another sign than the one before, with $v=v(f)$. So $a_{i_k}$ has the sign $(-1)^k$, and $a_{i_k+1}$ is $0$ or has the opposite sign. So $b_{i_k+1}=a_{i_k}-ca_{i_k+1}$ has the sign $(-1)^k$. Let $a_l$ be the last nonzero coefficient. It has the sign $(-1)^v$, and $b_l=-ca_l$ has the sign $(-1)^{v+1}$. So in the order $i_0+1>i_1+1>\cdots>i_v+1>l$ the signs of the $b_i$ alternate. There are at least $v+1$ changes. The number of changes is even or odd according to the signs of the first and the last nonzero coefficient. So it has the same parity as $v+1$.
+
+  *Step 2.* If $f$ has no positive root, $v(f)$ is even. Divide by a power of $X$ such that $f(0)\ne0$. For large $x$ the sign of $f(x)$ is that of the leading coefficient. As $f$ has no zero for $x>0$, this is also the sign of $f(0)$, by the intermediate value theorem. So the first and the last nonzero coefficient have the same sign.
+
+  *Step 3.* The rule holds. Write $f=(X-c_1)\cdots(X-c_p)g$ with $p=p(f)$, all $c_i>0$ and $g$ without positive roots. By the second step $v(g)$ is even. By the first step each factor adds a positive odd number. So $v(f)\ge p$, and $v(f)-p$ is even. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.roots.descartes
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $c>0$, then $v\bigl((X-c)f\bigr)-v(f)$ is positive and odd.
+  title: One more root
+- id: s2
+  output: If $f$ has no positive root, $v(f)$ is even.
+  title: No positive roots
+- id: s3
+  output: The rule holds.
+  title: All roots
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/PolynomialRoots/Descartes.lean
+  declaration: Arche.Lessons.PolynomialRoots.Descartes.rule
+  scope: For every nonzero real polynomial the positive root count with multiplicities is bounded by the coefficient
+    sign changes and the difference is even. A descending scan tracks the alternating shifted coefficients and endpoint
+    parity, then division by X and the intermediate value theorem settle the residual polynomial.

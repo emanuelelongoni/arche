@@ -1,0 +1,64 @@
+id: lin.charpoly.cayley-hamilton.proof-by-the-adjugate
+kind: proof
+cluster: lin-charpoly
+status: draft
+title: Comparing coefficients with the adjugate
+gist: The identity between a matrix and its adjugate is an identity of polynomials, and its coefficients telescope.
+body: |-
+  *The idea*
+
+  A square matrix times its adjugate is its determinant times $I$. Use this for $tI-A$. Both sides are polynomials in $t$ whose coefficients are matrices over $R$. Comparing the coefficients gives $n+1$ equations, and a weighted sum of them is the theorem.
+
+  *The argument*
+
+  *Step 1.* There are matrices $B_0,\ldots,B_{n-1}$ over $R$ with $(tI-A)(B_0+B_1t+\cdots+B_{n-1}t^{n-1})=\chi_A(t)I$. Let $B(t)$ be the adjugate of $tI-A$ over the commutative ring $R[t]$, so that $(tI-A)B(t)=\det(tI-A)I$. The entries of $B(t)$ are, up to sign, determinants of size $n-1$ of parts of $tI-A$. So they are polynomials of degree at most $n-1$. Collect the coefficients of each power of $t$ into a matrix.
+
+  *Step 2.* With $c_n=1$ and $B_{-1}=B_n=0$ we have $B_{i-1}-AB_i=c_iI$ for $i=0,1,\ldots,n$. This compares the coefficients of $t^i$ on the two sides. The variable $t$ commutes with all matrices, so the coefficients can be compared.
+
+  *Step 3.* The sum of the terms $c_iA^i$ is $0$. Multiply the equation for $i$ on the left by $A^i$ and add:
+  $$\sum_{i=0}^nc_iA^i=\sum_{i=0}^n\bigl(A^iB_{i-1}-A^{i+1}B_i\bigr)=A^0B_{-1}-A^{n+1}B_n=0.$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.charpoly.cayley-hamilton
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Expand the characteristic polynomial by powers of $t$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are matrices $B_0,\ldots,B_{n-1}$ over $R$ with $(tI-A)(B_0+B_1t+\cdots+B_{n-1}t^{n-1})=\chi_A(t)I$.
+  title: An identity with matrix coefficients
+- id: s2
+  output: With $c_n=1$ and $B_{-1}=B_n=0$ we have $B_{i-1}-AB_i=c_iI$ for $i=0,1,\ldots,n$.
+  title: Compare the coefficients
+  after:
+  - s1
+- id: s3
+  output: The sum of the terms $c_iA^i$ is $0$.
+  title: Add the equations
+  after:
+  - s2
+hypotheses:
+- hypothesis: The scalars commute.
+  used_in:
+  - s1
+techniques:
+- atom: tech.translate-the-sum
+  citation: Neighbouring equations share a term, which cancels in the weighted sum.
+  span:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/CharPoly/CayleyHamilton.lean
+  declaration: Arche.Lessons.CharPoly.CayleyHamilton.byAdjugate
+  scope: Over any commutative ring, the adjugate minor bound, coefficient equations and weighted telescoping sum
+    prove annihilation. The two-dimensional trace and determinant identity is expanded in byAdjugateTwo.

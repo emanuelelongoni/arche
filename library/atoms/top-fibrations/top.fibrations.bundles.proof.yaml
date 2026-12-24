@@ -1,0 +1,36 @@
+id: top.fibrations.bundles.proof
+kind: proof
+cluster: top-fibrations
+status: draft
+title: Small cubes, one after the other
+gist: Over a small cube the bundle is a product, and a map to the fibre can be extended from the bottom and the
+  sides of the cube.
+body: |-
+  *The idea*
+
+  A cube can be pushed onto its bottom and its sides, by a projection from a point above it.
+
+  *The argument*
+
+  *Step 1.* The statement holds if $H$ maps the whole cube into an open set $U$ over which $p$ is a product. The lift on $J$ is then given by $H$ and a continuous map $u:J\to F$. Let $r:I^n\times I\to J$ be the projection from the point $(\frac12,\ldots,\frac12,2)$. It is continuous, and $r=1$ on $J$. So $u\circ r$ extends $u$, and $(H,u\circ r)$ is the lift.
+
+  *Step 2.* The statement holds in general. By compactness one can divide $I^n$ into equal small cubes $Q$ and $I$ into equal small intervals $[s_j,s_{j+1}]$ such that $H$ maps each $Q\times[s_j,s_{j+1}]$ into a set $U$ of this kind. Work through $j=0,1,\ldots$ in this order. For a fixed $j$ extend the lift to the sets $P\times[s_j,s_{j+1}]$, where $P$ runs through the faces of the cubes $Q$ of dimension $0$, then of dimension $1$, and so on, up to the cubes $Q$ themselves. Leave out the faces in $\partial I^n$, where the lift is given. When $P$ is reached, the lift is known on $P\times\{s_j\}\cup\partial P\times[s_j,s_{j+1}]$, and the first step applies with the dimension of $P$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.fibrations.bundles
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The statement holds if $H$ maps the whole cube into an open set $U$ over which $p$ is a product.
+  title: One small cube
+- id: s2
+  output: The statement holds in general.
+  title: All small cubes
+  after:
+  - s1

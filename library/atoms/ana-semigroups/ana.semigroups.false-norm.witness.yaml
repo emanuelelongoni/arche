@@ -1,0 +1,30 @@
+id: ana.semigroups.false-norm.witness
+kind: witness
+cluster: ana-semigroups
+status: draft
+title: Faster and faster rotations
+gist: In each coordinate the rotation is slow, but there are coordinates with arbitrarily high speed.
+body: |-
+  Let $X=\ell^2$ be the space of the complex sequences $x=(x_n)_{n\ge1}$ with $\sum|x_n|^2<\infty$, and let $(T(t)x)_n=e^{int}x_n$. The maps preserve lengths, and $T(s+t)=T(s)T(t)$. For fixed $x$
+  $$\|T(t)x-x\|^2=\sum_n|e^{int}-1|^2|x_n|^2\to0\quad(t\to0),$$
+  since each term tends to $0$ and is at most $4|x_n|^2$. So $T$ is a contraction semigroup.
+
+  Let $e_n$ be the sequence with $1$ at the place $n$ and $0$ elsewhere. For $t=\frac\pi n$ we have $T(t)e_n=-e_n$, so $\|T(t)e_n-e_n\|=2$. So the supremum is $2$ for arbitrarily small $t$.
+
+  The generator is $(Ax)_n=inx_n$, defined for the $x$ with $\sum n^2|x_n|^2<\infty$. The sequence with $x_n=\frac1n$ is in $X$ but not in this set.
+
+  *What is true*
+
+  If $\|T(t)-1\|\to0$, then the generator is bounded and defined everywhere: for small $t$ the operator $V=\frac1t\int_0^tT(s)ds$ satisfies $\|V-1\|<1$, so it is invertible. Its values lie in $D(A)$, so $D(A)=X$, and $A$ is bounded by the theorem on the closed graph.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: ana.semigroups.false-norm
+requires:
+- atom: ana.semigroups.false-norm
+  capability: read
+  reason: Test the claim on a diagonal group.
+parts:
+- id: what-is-true
+  title: What is true

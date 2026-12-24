@@ -1,0 +1,30 @@
+id: x.ring.reduction.even-quartic
+kind: problem
+cluster: ring-reduction
+status: draft
+title: An integer quartic over the rationals
+gist: Decide whether a given monic quartic factors over the rationals.
+body: |-
+  Prove that the polynomial [[ring.content.polynomials]]
+  $$X^4+8X^3+28X^2+48X+34$$
+  is irreducible [[ring.content.criteria]] over $\mathbb Q$.
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Interpret all four powers in a rational polynomial ring.
+- atom: ring.content.criteria
+  capability: read
+  reason: Understand irreducibility over the specified coefficient field.
+exercises:
+- atom: ring.reduction.element
+  capability: apply
+- atom: ring.content.transfer
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

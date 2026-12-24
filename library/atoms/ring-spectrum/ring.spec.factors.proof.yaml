@@ -2,11 +2,22 @@ id: ring.spec.factors.proof
 kind: proof
 cluster: ring-spectrum
 status: draft
-body: Write one digit at a time. Modulo 15, 10² = 10 and 1 − 10 = 6, so these complementary idempotents
-  are orthogonal. C is a pair of ring maps. Reading 10 gives (1,0) and reading 6 gives (0,1), so the
-  readings of 10u + 6v are 1·u + 0·v = u modulo 3 and 0·u + 1·v = v modulo 5. Conversely on 0 through
-  14 the multiples of 10 repeat 0,10,5 and those of 6 repeat 0,6,12,3,9. So recombination gives 10r
-  + 6r = r. Multiplying pairs by the two selectors gives the claimed projections.
+body: |-
+  *The idea*
+
+  Work with one remainder at a time. The class $10$ reads as $1$ modulo $3$ and as $0$ modulo $5$, and for $6$ the two readings are exchanged. So a sum $10u + 6v$ can carry any two prescribed remainders.
+
+  *The argument*
+
+  *Step 1.* The classes $10$ and $6$ are complementary orthogonal idempotents, and $C$ reads them as $(1, 0)$ and $(0, 1)$. Modulo $15$ we have $10^2 = 100 = 10$ and $1 - 10 = 6$. The calculation with a complement in [[ring.split.product.proof]] then shows that $6$ is idempotent and orthogonal to $10$. Since $3$ and $5$ divide $15$, both reductions are ring maps by [[ring.residues.full.proof]], and so $C$ is a ring map. Reading $10$ gives $(1, 0)$, and reading $6$ gives $(0, 1)$.
+
+  *Step 2.* Recombining two remainders and then reading them returns the same remainders. Let $u$ be one of $0, 1, 2$ and $v$ one of $0, 1, 2, 3, 4$, the least representatives of [[ring.residues.division]]. By Step 1 the readings of $10u + 6v$ are $1 \cdot u + 0 \cdot v = u$ modulo $3$ and $0 \cdot u + 1 \cdot v = v$ modulo $5$.
+
+  *Step 3.* Reading a class and then recombining returns the same class. As $r$ runs through $0, \dots, 14$, the multiples $10r$ repeat the cycle $0, 10, 5$, and the multiples $6r$ repeat the cycle $0, 6, 12, 3, 9$. So $10r$ depends only on $r$ modulo $3$, and $6r$ only on $r$ modulo $5$. Recombining the two readings of $r$ therefore gives $10r + 6r$, which is $r$ by the equality $r = re + rf$ of [[ring.split.additive.proof]] for $e = 10$ and $f = 6$. With Step 2 this makes $C$ a ring isomorphism with the stated inverse.
+
+  *Step 4.* Multiplying by $10$ or by $6$ keeps one coordinate and removes the other. Since $C$ is a ring map, Step 1 gives
+  $$C(r \cdot 10) = (\pi_3(r), \pi_5(r))(1, 0) = (\pi_3(r), 0), \qquad C(r \cdot 6) = (\pi_3(r), \pi_5(r))(0, 1) = (0, \pi_5(r)) .$$
+  $\blacksquare$
 source:
   path: library/sources/R.p058-061.spectrum.json
   part: factors.proof
@@ -33,16 +44,30 @@ lean:
     back via rejoin, coordinates and axes. The two maps are the actual castHom reductions.
 steps:
 - id: digits
-  output: Read 10 and 6 as the two coordinate units.
+  title: Read the two idempotents
+  output: 10 and 6 are complementary orthogonal idempotents, C is a ring map, and C(10) = (1, 0) and C(6)
+    = (0, 1).
 - id: forward
-  output: Read every weighted sum back.
+  title: Recombine, then read
+  output: The readings of 10u + 6v are u modulo 3 and v modulo 5.
   after:
   - digits
 - id: back
-  output: Check the two cycles and rejoin.
+  title: Read, then recombine
+  output: Recombining the two readings of r gives 10r + 6r = r, so C is a ring isomorphism with the stated
+    inverse.
   after:
+  - digits
   - forward
 - id: axes
-  output: Multiply coordinates by each selector.
+  title: Project onto one coordinate
+  output: C(r·10) = (π₃(r), 0) and C(r·6) = (0, π₅(r)).
   after:
-  - back
+  - digits
+title: Read one remainder at a time
+gist: Two cycles of multiples show that recombining the remainders recovers every class modulo $15$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument

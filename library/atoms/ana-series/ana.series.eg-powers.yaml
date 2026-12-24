@@ -1,0 +1,39 @@
+id: ana.series.eg-powers
+kind: example
+cluster: ana-series
+status: draft
+title: Sums of powers of the reciprocals
+gist: Just above the exponent one the sum becomes finite.
+body: |-
+  *The series with exponent s*
+
+  Let $s>0$ and $a_n=n^{-s}$. The terms decrease. By [[ana.series.condensation]] the series behaves like
+  $$\sum_k2^k\cdot2^{-ks}=\sum_k\bigl(2^{1-s}\bigr)^k.$$
+  This is a geometric series. It converges exactly for $2^{1-s}<1$, that is, for $s>1$. So $\sum\frac1{n^{1.01}}$ converges and $\sum\frac1n$ diverges.
+
+  *A finer distinction*
+
+  Let $a_n=\frac1{n\log_2n}$ for $n\ge2$. The condensed series is $\sum\frac{2^k}{2^kk}=\sum\frac1k$, which diverges. For $\frac1{n(\log_2n)^2}$ the condensed series is $\sum\frac1{k^2}$, which converges. No power of $n$ separates the convergent series from the divergent ones exactly.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.series.condensation
+  capability: read
+  reason: Know the test with powers of two.
+- atom: ana.series.ratio-root
+  capability: read
+  reason: Know the geometric series.
+parts:
+- id: the-series-with-exponent-s
+  title: The series with exponent s
+- id: a-finer-distinction
+  title: A finer distinction
+lean:
+  path: lean/Arche/Lessons/Series/Condensation.lean
+  declaration: Arche.Lessons.Series.Condensation.examples
+  scope: Condensation gives the exact positive exponent criterion, the cases 1.01 and 1, and both base-two logarithmic
+    tests starting at two. Separation means an eventual upper bound for every convergent positive series and an
+    eventual lower bound for every divergent one, ruled out by the first logarithmic example or an intermediate
+    power.

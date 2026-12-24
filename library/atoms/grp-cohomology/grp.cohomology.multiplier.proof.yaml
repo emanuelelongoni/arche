@@ -1,0 +1,52 @@
+id: grp.cohomology.multiplier.proof
+kind: proof
+cluster: grp-cohomology
+status: draft
+title: Associativity is the cocycle condition
+gist: Compute a product of three matrices in two ways, and let the group act on its own group algebra with twisted
+  factors.
+body: |-
+  *The idea*
+
+  The associative law of matrices is the only condition on the factors.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. From $(\varrho(g)\varrho(h))\varrho(k)=\varrho(g)(\varrho(h)\varrho(k))$ we get $\alpha(g,h)\alpha(gh,k)=\alpha(h,k)\alpha(g,hk)$. This is $d\alpha=1$. Conversely let $\alpha$ be a cocycle. On the space with the basis $e_x$, $x\in G$, let $\varrho(g)e_x=\alpha(g,x)e_{gx}$. Then $\varrho(g)\varrho(h)e_x=\alpha(h,x)\alpha(g,hx)e_{ghx}=\alpha(g,h)\alpha(gh,x)e_{ghx}$. The claim on scalar factors is clear. The factor set can be made $1$ exactly if $\alpha$ is a coboundary.
+
+  *Step 2.* Part (b) holds. Let $n=|G|$ and let $\alpha$ be a cocycle. By [[grp.cohomology.order]] $\alpha^n=dc$ for a function $c:G\to\mathbb C^\times$. Choose $b(g)$ with $b(g)^n=c(g)$. Then $\alpha\cdot(db)^{-1}$ is in the same class, and its $n$-th power is $1$. There are only finitely many functions $G^2\to\{z:z^n=1\}$.
+
+  *Step 3.* Part (c) holds. Let $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, so $X^2=Z^2=1$ and $XZ=-ZX$. Then $\varrho(x^iz^j)=X^iZ^j$ for $i,j\in\{0,1\}$ is a projective representation of $C_2\times C_2=\{x^iz^j\}$. After multiplication by scalars the matrices of $x$ and $z$ still do not commute. So $\varrho$ cannot be made a representation. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.cohomology.multiplier
+requires:
+- atom: grp.cohomology.order
+  capability: apply
+  reason: Take roots of the factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Factor sets
+- id: s2
+  output: Part (b) holds.
+  title: Roots of unity
+- id: s3
+  output: Part (c) holds.
+  title: Pauli's matrices
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Cohomology/Multiplier.lean
+  declaration: Arche.Lessons.Cohomology.Multiplier.multiplier
+  scope: Associativity, twisted translation and scalar rescaling are proved for linear operators, and summing multiplicatively
+    over the last argument gives root-valued representatives and finiteness. The companion pauliClass proves nontriviality
+    by the asymmetric sign of the swap and diagonal operators, and roots satisfy z^n = 1 for n the group order without
+    a primitivity requirement.

@@ -1,0 +1,21 @@
+id: lin.exterior.vandermonde.comparison
+kind: comparison
+cluster: lin-exterior
+status: draft
+title: Good polynomials or forced factors
+gist: One proof simplifies the matrix, and the other deduces the answer without computing the matrix at all.
+body: |-
+  The proof by monic polynomials [[lin.exterior.vandermonde.proof-by-monic-polynomials]] shows where the determinant comes from: it compares two bases of the space of polynomials of degree less than $n$. The good basis is the one used in Newton's interpolation. It works at once over every commutative ring.
+
+  The proof by divisibility [[lin.exterior.vandermonde.proof-by-divisibility]] finds the answer from its zeros and its degree. The same reasoning evaluates many other determinants whose entries depend on letters, as soon as one knows when they vanish.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.exterior.vandermonde.proof-by-monic-polynomials
+- lin.exterior.vandermonde.proof-by-divisibility
+requires:
+- atom: lin.exterior.vandermonde
+  capability: read
+  reason: Know the formula that is proved in two ways.

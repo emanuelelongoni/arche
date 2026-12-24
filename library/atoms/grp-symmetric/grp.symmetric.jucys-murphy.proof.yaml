@@ -1,0 +1,45 @@
+id: grp.symmetric.jucys-murphy.proof
+kind: proof
+cluster: grp-symmetric
+status: draft
+title: Count pairs in rows and in columns
+gist: The sum of all transpositions is central, so it is enough to look at one coefficient, and differences of such
+  sums are the elements in question.
+body: |-
+  *The idea*
+
+  A transposition of two numbers in one row does not change a tabloid, and in one column it changes the sign of a polytabloid.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The element $z$ commutes with $S_n$, and $S^\lambda$ is irreducible over every extension of $K$. So $z$ acts by a number $c$. This is the coefficient of $\{t\}$ in $ze_t$, which is the sum over all transpositions $\tau$ of the coefficient of $\tau\{t\}$ in $e_t$. If $\tau$ exchanges two numbers in one row, $\tau\{t\}=\{t\}$ and the coefficient is $1$. If it exchanges two numbers in one column, it is $\operatorname{sgn}\tau=-1$. Otherwise let $i$ in row $a$ and $j$ in a lower row $b$ be exchanged, in different columns $p\ne q$. In $\tau\{t\}$ row $a$ contains the number $j$ of column $q$ and no number of column $p$. But in each $\pi\{t\}$ with $\pi\in C_t$ row $a$ contains exactly one number of column $p$. So the coefficient is $0$. The number of pairs in one row is the sum of $b-1$ over all boxes $(a,b)$, and in one column it is the sum of $a-1$. So $c=\sum(b-a)$.
+
+  *Step 2.* Part (b) holds. The element $X_k$ is the sum of all transpositions of $S_k$ minus that of $S_{k-1}$. The line $L_T$ lies in a part of $S^\lambda$ that is isomorphic to $S^\mu$ for $S_k$, where $\mu$ is the shape of the boxes with $1,\ldots,k$, and similarly for $k-1$. By (a) the difference is the content of the one box more.
+
+  *Step 3.* Part (c) holds. By (b) the elements act on each $S^\lambda$ by diagonal matrices in a common basis. So their commutators act as $0$ on all irreducible representations, and so on $K[S_n]$. If the shape of the boxes with $1,\ldots,k-1$ is known, at most one box can be added on each diagonal. So the sequence of the contents determines $T$ step by step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.symmetric.jucys-murphy
+requires:
+- atom: grp.symmetric.branching
+  capability: apply
+  reason: Go down from one symmetric group to the next smaller one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One coefficient
+- id: s2
+  output: Part (b) holds.
+  title: Differences
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The sequence determines the tableau

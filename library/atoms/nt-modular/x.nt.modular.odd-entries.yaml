@@ -1,0 +1,28 @@
+id: x.nt.modular.odd-entries
+kind: problem
+cluster: nt-modular
+status: draft
+title: Odd numbers in Pascal's triangle
+gist: Counting the entries of one row that a given prime does not divide.
+body: |-
+  Row $m$ of Pascal's triangle consists of the $m+1$ numbers $\binom m0,\binom m1,\ldots,\binom mm$.
+
+  (a) Let $p$ be a prime, and let $m\ge0$ have the digits $m_0,m_1,\ldots,m_k$ in base $p$. How many numbers in row $m$ are not divisible by $p$?
+
+  (b) How many numbers in row $100$ are odd?
+
+  (c) For which $m\ge0$ are all numbers in row $m$ odd?
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.modular.lucas
+  capability: read
+  reason: Decide from the digits whether a prime divides a binomial coefficient.
+exercises:
+- atom: nt.modular.lucas
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

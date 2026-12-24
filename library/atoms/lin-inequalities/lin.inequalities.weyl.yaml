@@ -1,0 +1,24 @@
+id: lin.inequalities.weyl
+kind: statement
+cluster: lin-inequalities
+status: draft
+title: Eigenvalues of a sum
+gist: The eigenvalues of a sum of two Hermitian matrices are bounded by sums of eigenvalues of the two matrices.
+body: |-
+  For a Hermitian $n$ by $n$ matrix $A$ let $\lambda_1(A)\ge\cdots\ge\lambda_n(A)$ be its eigenvalues, listed with multiplicities.
+
+  (Weyl) Let $A$ and $B$ be Hermitian $n$ by $n$ matrices and $1\le i,j\le n$.
+
+  (a) If $i+j\le n+1$, then $\lambda_{i+j-1}(A+B)\le\lambda_i(A)+\lambda_j(B)$.
+
+  (b) If $i+j\ge n+1$, then $\lambda_{i+j-n}(A+B)\ge\lambda_i(A)+\lambda_j(B)$.
+
+  (c) For all $k$ we have $\lambda_k(A)+\lambda_n(B)\le\lambda_k(A+B)\le\lambda_k(A)+\lambda_1(B)$. So if $B\ge0$, no eigenvalue becomes smaller when $B$ is added. And $|\lambda_k(A+B)-\lambda_k(A)|\le\max_l|\lambda_l(B)|$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.orthonormal-basis
+  capability: read
+  reason: Know that Hermitian matrices have orthonormal bases of eigenvectors.

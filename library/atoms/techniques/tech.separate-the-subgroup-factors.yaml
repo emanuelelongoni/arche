@@ -1,0 +1,86 @@
+id: tech.separate-the-subgroup-factors
+kind: technique
+cluster: techniques
+status: draft
+title: Separating the subgroup factors
+gist: Two expressions for the same product differ by a unique element of an intersection.
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Each ratio stays in its own subgroup.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Solving for the second factor reverses the order on inversion.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The middle element changes the subgroup in which the right ratio lies.
+relations:
+- relation: catalogue-instance
+  target: grp.cosets.product-fibres.proof-solve-for-the-overlap
+  reason: The ratio belongs to both original subgroups.
+- relation: catalogue-instance
+  target: grp.cosets.double-coset-fibres.proof-solve-for-the-overlap
+  reason: The fixed middle factor conjugates the second subgroup.
+- relation: same-idea-as
+  target: tech.fibres-are-cosets
+  reason: Both compare a second solution with a fixed one. Here the correction acts on two coordinates and
+    the fibre need not be a coset.
+- relation: same-idea-as
+  target: tech.undo-one-solution
+  reason: Undoing one transporter leaves a stabiliser. Comparing two subgroup factorisations instead coordinates
+    the changes in both factors by one element of their intersection.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+grain: tactic
+details:
+  cue: Two products $hgk=h'gk'$ have the same middle element $g\in G$, with $h,h'\in H$ and $k,k'\in K$ for
+    subgroups $H,K\le G$. How much freedom is there in the outer factors?
+  instances:
+  - grp.cosets.product-fibres.proof-solve-for-the-overlap
+  - grp.cosets.double-coset-fibres.proof-solve-for-the-overlap
+  near: []
+annotations:
+  source_comparison:
+  - Roman, RG.n5.product-fibres, solves the untwisted equation. The fixed middle element accounts for both
+    conjugations here.
+parts:
+- id: cue
+  title: When to use it
+  reason: Fixing the middle element leaves just two pairs of factors to compare.
+- id: method
+  title: The method
+  reason: Solving the equality reveals where the correction lies.
+- id: use
+  title: In use
+  reason: Putting the middle element equal to the identity isolates the effect of conjugation.
+body: |-
+  *When to use it*
+
+  Two products $hgk=h'gk'$ have the same middle element $g\in G$, with $h,h'\in H$ and $k,k'\in K$ for subgroups $H,K\le G$. How much freedom is there in the outer factors?
+
+  *The method*
+
+  To bring the two elements of $H$ together, multiply on the left by $h^{-1}$. To remove the tail $gk'$ on the right, multiply there by $k'^{-1}g^{-1}$. This gives
+  $$t=h^{-1}h'=g(kk'^{-1})g^{-1}\in H\cap gKg^{-1}.$$
+  The expression on the left determines $t$ uniquely. The one on the right tells us how to compensate for it. In fact
+  $$h'=ht,\qquad k'=(g^{-1}t^{-1}g)k.$$
+  Every $t$ in the intersection works. The new factors lie in their prescribed subgroups, and $(ht)g(g^{-1}t^{-1}g)k=hgk$. The correction in the second coordinate must act on the left.
+
+  *In use*
+
+  For $g=e$, [[grp.cosets.product-fibres.proof-solve-for-the-overlap]] obtains all pairs $(ht,t^{-1}k)$ from $t\in H\cap K$. In [[grp.cosets.double-coset-fibres.proof-solve-for-the-overlap]] the same comparison parametrises a whole fibre by $H\cap gKg^{-1}$. This comparison alone gives no group law on the fibre.
+steps:
+- id: separate
+  output: The common ratio lies in $H\cap gKg^{-1}$.
+- id: solve
+  output: The ratio determines both new factors.
+  after:
+  - separate
+- id: check
+  output: Every element of the intersection gives a solution.
+  after:
+  - solve
+references:
+- grp.cosets.double-coset-fibres.proof-solve-for-the-overlap
+- grp.cosets.product-fibres.proof-solve-for-the-overlap

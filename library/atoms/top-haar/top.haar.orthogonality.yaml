@@ -1,0 +1,27 @@
+id: top.haar.orthogonality
+kind: statement
+cluster: top-haar
+status: draft
+title: Schur's orthogonality relations
+gist: Matrix entries of different irreducible representations are perpendicular, and those of one representation
+  are too.
+body: |-
+  Let $\varrho$ and $\sigma$ be irreducible representations of a compact group on $V$ and $W$, given by unitary matrices.
+
+  (a) If they are not isomorphic, $\langle\varrho_{ij},\sigma_{kl}\rangle=0$ for all indices.
+
+  (b) $\langle\varrho_{ij},\varrho_{kl}\rangle=\dfrac{1}{\dim V}$ if $i=k$ and $j=l$, and it is $0$ otherwise.
+
+  (c) So the characters of irreducible representations that are not isomorphic are orthonormal. A representation with the character $\chi$ is irreducible if and only if $\langle\chi,\chi\rangle=1$, and two representations with the same character are isomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.haar.unitary
+  capability: read
+  reason: Know invariant scalar products.
+relations:
+- relation: generalises
+  target: grp.extensions.character-orthogonality
+  reason: This is the case of characters of a finite group.

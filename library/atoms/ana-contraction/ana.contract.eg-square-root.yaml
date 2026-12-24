@@ -1,0 +1,45 @@
+id: ana.contract.eg-square-root
+kind: example
+cluster: ana-contraction
+status: draft
+title: Computing the square root of two
+gist: The old Babylonian rule is a contraction, and three steps give an error below $0.0000022$.
+body: |-
+  *The map*
+
+  Let $T(x)=\frac12\bigl(x+\frac2x\bigr)$ on the interval $[1,2]$. A positive $x$ is a fixed point exactly when $x^2=2$.
+
+  *It is a contraction*
+
+  We have $T'(x)=\frac12-\frac1{x^2}$, and this lies between $-\frac12$ and $\frac14$ on $[1,2]$. So $|T(x)-T(y)|\le\frac12|x-y|$ by [[ana.deriv.mean-value]]. Also $T(x)\ge\sqrt2$, because $x+\frac2x\ge2\sqrt2$, and $|T(x)-\frac32|=|T(x)-T(1)|\le\frac12$, so $T$ maps $[1,2]$ to itself.
+
+  *The numbers*
+
+  From $x_0=1$ we get $\frac32$, $\frac{17}{12}=1.41666\ldots$ and $\frac{577}{408}=1.4142156\ldots$, while $\sqrt2=1.4142135\ldots$ The theorem promises only that the error is at most halved in each step. Here it is much better, because $T'(\sqrt2)=0$.
+
+  *Completeness matters*
+
+  The map $T$ also takes the rational numbers in $[1,2]$ to rational numbers in $[1,2]$, and it is a contraction there. But it has no fixed point among them.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.banach
+  capability: read
+  reason: Know the fixed point and the estimate.
+parts:
+- id: the-map
+  title: The map
+- id: it-is-a-contraction
+  title: It is a contraction
+- id: the-numbers
+  title: The numbers
+- id: completeness-matters
+  title: Completeness matters
+lean:
+  path: lean/Arche/Lessons/Contractions/Banach.lean
+  declaration: Arche.Lessons.Contractions.Banach.exampleBounds
+  scope: The derivative and mean value theorem give the contraction, interval preservation and error halving, with
+    zero derivative at the positive fixed point. Exact iterates, decimal intervals, error below 0.0000022 and the
+    absence of a rational fixed point are proved, with the rational interval represented by its real embedding.

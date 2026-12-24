@@ -1,0 +1,21 @@
+id: top.sheaves.partition
+kind: statement
+cluster: top-sheaves
+status: draft
+title: Flexible sheaves have no cohomology
+gist: Continuous functions can be cut into pieces, and so every compatible family of differences is a family of
+  differences.
+body: Let $X$ be a metric space, $\mathcal U=(U_1,\ldots,U_m)$ a cover by open sets, and $\mathcal C$ the sheaf
+  of continuous functions to $\mathbb R$ or to $\mathbb C$. Then $\check H^n(\mathcal U,\mathcal C)=0$ for all $n\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.sheaves.cech
+  capability: read
+  reason: Know the cohomology of a cover.
+relations:
+- relation: contrasts-with
+  target: top.sheaves.nerve
+  reason: Locally constant functions cannot be cut into pieces, and their cohomology is not zero.

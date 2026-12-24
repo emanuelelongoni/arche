@@ -1,0 +1,26 @@
+id: grp.reflections.rotations
+kind: statement
+cluster: grp-reflections
+status: draft
+title: Finite groups of rotations of space
+gist: Counting the ends of the axes leaves two families and three exceptional cases.
+body: |-
+  Let $G$ be a finite group of rotations of $\mathbb R^3$ with $N\ge2$ elements. A *pole* is a point of the unit sphere that is fixed by some element of $G$ other than the identity. $G$ permutes the poles. Let $n_1\le n_2\le\cdots$ be the orders of the stabilisers of poles, one for each orbit of poles. Then these numbers are one of the following.
+
+  | orders | $N$ |
+  |---|---|
+  | $n,\ n$ | $n$ |
+  | $2,\ 2,\ n$ | $2n$ |
+  | $2,\ 3,\ 3$ | $12$ |
+  | $2,\ 3,\ 4$ | $24$ |
+  | $2,\ 3,\ 5$ | $60$ |
+
+  In the first case $G$ is cyclic and consists of the rotations about one axis. In the second case with $n\ge3$ $G$ is a dihedral group.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.orbit-counting
+  capability: read
+  reason: Know how to count orbits by fixed points.

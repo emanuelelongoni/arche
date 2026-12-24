@@ -1,0 +1,31 @@
+id: ring.factors.exponent-order
+kind: statement
+cluster: ring-factors
+status: draft
+title: Divisibility by comparing exponents
+gist: One nonzero element of a UFD divides another exactly when every irreducible occurs at least as often
+  in the second.
+body: |-
+  In a unique factorisation domain [[ring.content.unique]], let $a,b$ be nonzero with expressions on one base [[ring.factors.base]]
+  $$a=u\prod_i p_i^{e_i},\qquad b=v\prod_i p_i^{f_i}.$$
+  Then divisibility [[ring.content.criteria]] is given by
+  $$a\mid b\iff e_i\le f_i\ \text{for every }i.$$
+  For example $-12\mid60$ because the vectors on $2,3,5$ are $(2,1,0)$ and $(2,1,1)$. The quotient is $-5$.
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Require uniqueness for the multiplicities used in the comparison.
+- atom: ring.factors.base
+  capability: read
+  reason: Compare the same prime class at each position of the two lists.
+- atom: ring.content.criteria
+  capability: read
+  reason: Read divisibility with a quotient in the domain itself.
+relations:
+- target: grp.order.eg-divisors-as-exponent-vectors
+  reason: For positive integer divisors this comparison is the order on a product of finite chains.
+  relation: illuminates

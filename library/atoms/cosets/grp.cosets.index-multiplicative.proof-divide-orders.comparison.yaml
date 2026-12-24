@@ -2,17 +2,26 @@ id: grp.cosets.index-multiplicative.proof-divide-orders.comparison
 kind: comparison
 cluster: cosets
 status: draft
-body: '**Comparing the two proofs.** Proof B is shorter, but its idea is hidden inside Lagrange''s theorem,
-  which was itself proved by cutting $G$ into cosets of equal size. Proof A makes the cutting visible:
-  it cuts each coset of $H$ into cosets of $K$, so it is the proof of Lagrange''s theorem carried out
-  one level up, and Lagrange''s theorem is its case $K = \lbrace e \rbrace$ (statement 3). Proof B needs
-  $G$ finite and says nothing about Case 1 of the pair, where $6\mathbb{Z} \le 2\mathbb{Z} \le \mathbb{Z}$
-  has finite indices and infinite orders; Proof A covers every group, and also infinite indices. Proof
-  A needs a choice of representatives, which Proof B does not. [[grp.cosets.transversal-product]] is Proof
-  A with the representatives kept: the coset $\Phi(C, hK)$ is named by $\sigma(C) t$, where $t$ is the
-  representative of $hK$ in a transversal of $K$ in $H$. By the standard of this library that is the same
-  idea in other packaging, so the lesson has two ideas for the tower law, not three. Exercise 4 asks for
-  Proof A again with the cosets listed, for finite indices, where no axiom of choice is needed.'
+body: |-
+  *Dividing finite orders*
+
+  For $K\le H\le G$ with $G$ finite, [[grp.cosets.index-multiplicative.proof-divide-orders]] inserts $|H|$ into $|G|/|K|$ to give $(|G|/|H|)(|H|/|K|)$. Even finite indices do not guarantee that this calculation makes sense. In the chain $6\mathbb Z\le 2\mathbb Z\le\mathbb Z$ of [[grp.cosets.pair-two-towers-of-index-six]], all three groups are infinite.
+
+  *What the numerical proof hides*
+
+  Dividing orders is short because [[grp.cosets.lagrange]] has already done the counting. Its proof by equal cosets cuts $G$ into copies of $H$. Now ask how many copies of $K$ occur inside each of those copies; [[grp.cosets.index-multiplicative.proof-refine-the-partition]] makes this cutting visible. The partition of $H$ into $K$-cosets supplies the answer, provided we can carry it to every translate of $H$. This is Lagrange's argument repeated at a finer scale. Taking $K=\{e\}$ recovers Lagrange's count itself (statement 3 of [[grp.cosets.index-multiplicative]]).
+
+  Dividing finite orders requires no representatives. To exhibit a single bijection from all the separate translations we must select one representative per coarse coset. In return the bijection works for infinite groups and even infinite indices.
+
+  *Two directions of one bijection*
+
+  For any $G$, choose a representative $\sigma(C)$ of each $H$-coset $C$. In [[grp.cosets.index-multiplicative.proof-refine-the-partition]] the refining map is $\Phi(C,hK)=\sigma(C)hK$. In [[grp.cosets.index-multiplicative.proof-uniform-fibres]], a fine coset $B$ gives $(\rho(B),\sigma(\rho(B))^{-1}B)$, where $\rho$ is [[grp.cosets.coset-map-through-a-subgroup]].
+
+  The two maps undo each other. Start from a pair $(C,hK)$. The fine coset $B=\Phi(C,hK)=\sigma(C)hK$ lies in $\sigma(C)H=C$, so $\rho(B)=C$, and $\sigma(C)^{-1}B=hK$: the pair is recovered. Start instead from a fine coset $B$ with $\rho(B)=C$. Its second coordinate is $\sigma(C)^{-1}B$, and $\Phi$ sends the pair back to $\sigma(C)\sigma(C)^{-1}B=B$.
+
+  [[grp.cosets.transversal-product]] is the refining proof with the representatives kept: the coset $\Phi(C, hK)$ is named by $\sigma(C) t$, where $t$ is the representative of $hK$ in a transversal of $K$ in $H$. For finitely many coarse cosets the representatives can be chosen one at a time, as in [[x.grp.cosets.index.04]]. For an arbitrary coset space choosing them uses the axiom of choice ([[grp.order.axiom-of-choice]]), which dividing orders never needs.
+
+  So the three proofs offer two ideas, not three. One divides orders. Refinement and uniform fibres read one bijection in opposite directions.
 source:
   path: lessons/groups/cosets/03-index.md
   first: 184
@@ -21,4 +30,57 @@ source_proof_group:
 - grp.cosets.index-multiplicative.proof-refine-the-partition
 - grp.cosets.index-multiplicative.proof-divide-orders
 references:
+- grp.cosets.coset-map-through-a-subgroup
+- grp.cosets.index-multiplicative
+- grp.cosets.index-multiplicative.proof-divide-orders
+- grp.cosets.index-multiplicative.proof-refine-the-partition
+- grp.cosets.index-multiplicative.proof-uniform-fibres
+- grp.cosets.lagrange
+- grp.cosets.pair-two-towers-of-index-six
 - grp.cosets.transversal-product
+- grp.order.axiom-of-choice
+- x.grp.cosets.index.04
+title: Three routes to the tower law
+gist: Refining a partition and coordinating its fibres give inverse bijections, while dividing orders needs
+  a finite group.
+compares:
+- grp.cosets.index-multiplicative.proof-refine-the-partition
+- grp.cosets.index-multiplicative.proof-divide-orders
+- grp.cosets.index-multiplicative.proof-uniform-fibres
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: read
+  reason: This is the common conclusion.
+- atom: grp.cosets.coset-map-through-a-subgroup
+  capability: apply
+  reason: Identify the fibre over each coarse coset.
+- atom: grp.cosets.index-multiplicative.proof-refine-the-partition
+  capability: read
+  reason: Compare the direction of the displayed bijection.
+- atom: grp.cosets.index-multiplicative.proof-uniform-fibres
+  capability: read
+  reason: Interpret the second coordinate.
+- atom: grp.cosets.index-multiplicative.proof-divide-orders
+  capability: read
+  reason: Distinguish the role of finiteness.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Dividing orders rests on it, and the refining proof repeats its argument at a finer scale.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Names what choosing representatives costs when there are infinitely many coarse cosets.
+parts:
+- id: division
+  title: Dividing finite orders
+  reason: The shortest calculation makes the restriction on the group visible.
+- id: refinement
+  title: What the numerical proof hides
+  reason: The count hidden in each quotient of orders suggests a construction that still works at infinite
+    index.
+- id: maps
+  title: Two directions of one bijection
+  reason: Writing both maps with the same representatives explains their agreement.
+annotations:
+  revision:
+  - The original comparison supplies the division and refinement arguments. The inverse coordinate comparison
+    is an extension for W12.

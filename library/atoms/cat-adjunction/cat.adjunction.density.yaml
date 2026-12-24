@@ -1,0 +1,23 @@
+id: cat.adjunction.density
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Presheaves are glued from representable ones
+gist: A functor to sets is the colimit of the representable functors that map to it.
+body: |-
+  Let $\mathcal C$ be a small category. A *presheaf* on $\mathcal C$ is a functor $P:\mathcal C^{\mathrm{op}}\to\mathbf{Set}$. For $f:c\to c'$ and $x'\in P(c')$ we write $x'f=P(f)(x')\in P(c)$. The arrows of presheaves are the natural transformations. For an object $c$ let $y(c)=\mathcal C(-,c)$. By the lemma of Yoneda the arrows $y(c)\to P$ correspond to the elements $x\in P(c)$; write $\hat x$ for the arrow with $\hat x(1_c)=x$.
+
+  The *category of elements* of $P$ has as objects the pairs $(c,x)$ with $x\in P(c)$, and as arrows $(c,x)\to(c',x')$ the arrows $f:c\to c'$ with $x=x'f$.
+
+  Then $P$ with the arrows $\hat x:y(c)\to P$ is a colimit of the diagram $(c,x)\mapsto y(c)$ over the category of elements.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.yoneda.core
+  capability: read
+  reason: Know the lemma of Yoneda.
+- atom: cat.limits.colimit
+  capability: read
+  reason: Know colimits.

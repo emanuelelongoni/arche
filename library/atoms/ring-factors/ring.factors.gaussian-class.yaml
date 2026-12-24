@@ -1,0 +1,21 @@
+id: ring.factors.gaussian-class
+kind: statement
+cluster: ring-factors
+status: draft
+title: Associate classes in the Gaussian integers
+gist: A Gaussian integer has as associates its four quarter turns, with all four coinciding at zero.
+body: |-
+  In $\mathbb Z[i]$ let $z=a+bi$. By [[ring.residues.gaussian-units]] the units are $1,-1,i,-i$. By [[ring.factors.classes]] the associate class of $z$ is therefore
+  $$[z]=\{z,-z,iz,-iz\}=\{a+bi,-a-bi,-b+ai,b-ai\}.$$
+  For example $1+2i$ has associates $1+2i,-1-2i,-2+i,2-i$.
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.classes
+  capability: read
+  reason: Interpret the class as the orbit under multiplication by units.
+- atom: ring.residues.gaussian-units
+  capability: apply
+  reason: Identify the four available multipliers.

@@ -1,0 +1,30 @@
+id: lin.svd.false-absolute-eigenvalues.witness
+kind: witness
+cluster: lin-singular-values
+status: draft
+title: A matrix that only shifts
+gist: All eigenvalues are zero, although a unit vector is sent to a unit vector.
+body: |-
+  Let $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$. Its characteristic polynomial is $t^2$, so both eigenvalues are $0$. But $A^*A=\begin{pmatrix}0&0\\0&1\end{pmatrix}$ has the eigenvalues $1$ and $0$. So the singular values are $1$ and $0$.
+
+  *What is true*
+
+  If $A$ is normal, it has an orthonormal basis of eigenvectors $v_i$ with $Av_i=\lambda_iv_i$ [[lin.channels.spectral]]. Then $A^*Av_i=|\lambda_i|^2v_i$, and the claim holds. For every square matrix the product of the singular values is $|\det A|$, which is also the product of the $|\lambda_i|$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.svd.false-absolute-eigenvalues
+requires:
+- atom: lin.svd.uniqueness
+  capability: apply
+  reason: Find the singular values from $A^*A$.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/SingularValues/Gram.lean
+  declaration: Arche.Lessons.SingularValues.Gram.witness
+  scope: Computes both characteristic polynomials and the two multisets for the shift, representing singular values
+    by square roots of moduli of Gram roots. An orthonormal eigenbasis proves the normal case, and determinant products
+    give both general product identities.

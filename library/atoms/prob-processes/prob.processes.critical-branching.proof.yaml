@@ -1,0 +1,45 @@
+id: prob.processes.critical-branching.proof
+kind: proof
+cluster: prob-processes
+status: draft
+title: Look at the reciprocal
+gist: The reciprocal of the probability of survival grows by nearly the same amount in every generation.
+body: |-
+  *The idea*
+
+  A recursion $x_{n+1}\approx x_n-cx_n^2$ becomes simple for $\frac1{x_n}$.
+
+  *The argument*
+
+  Let $f(s)=\sum p_ks^k$ for $0\le s\le1$, and $q_n=P(Z_n=0)$. The family dies out within $n+1$ generations exactly if the families of all children die out within $n$. So $q_{n+1}=f(q_n)$ and $q_0=0$.
+
+  *Step 1.* For $s\to1$ from below $\frac1{1-f(s)}-\frac1{1-s}\to\frac{\sigma^2}2$. We have $f(1)=f'(1)=1$ and $f''(s)\to\sum k(k-1)p_k=\sigma^2$, because all terms increase with $s$ and $\sum k^2p_k=\sigma^2+1$. So by Taylor's formula $f(s)=s+\frac{\sigma^2}2(1-s)^2+o((1-s)^2)$. In particular $\frac{1-f(s)}{1-s}\to1$. The difference is $\frac{f(s)-s}{(1-f(s))(1-s)}$.
+
+  *Step 2.* We have $q_n<1$ and $q_n\to1$. As $\sigma^2>0$, some $p_k$ with $k\ge2$ is positive. So $f$ is strictly convex, and $f(s)>s$ for $0\le s<1$. As the mean is $1$, also $p_0>0$, and $f(s)<1$ for $s<1$. So the $q_n$ increase, and their limit $q$ satisfies $f(q)=q$. So $q=1$.
+
+  *Step 3.* The two limits hold. By the first two steps $\frac1{1-q_{n+1}}-\frac1{1-q_n}\to\frac{\sigma^2}2$. The means of a convergent sequence converge to the same limit. So $\frac1{n(1-q_n)}\to\frac{\sigma^2}2$, where $1-q_n=P(Z_n>0)$. The mean of $Z_n$ is $1$ for all $n$. So $E(Z_n\mid Z_n>0)=\frac1{P(Z_n>0)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: prob.processes.critical-branching
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $s\to1$ from below $\frac1{1-f(s)}-\frac1{1-s}\to\frac{\sigma^2}2$.
+  title: The generating function near one
+- id: s2
+  output: We have $q_n<1$ and $q_n\to1$.
+  title: Extinction
+  after:
+  - s1
+- id: s3
+  output: The two limits hold.
+  title: The speed
+  after:
+  - s1
+  - s2

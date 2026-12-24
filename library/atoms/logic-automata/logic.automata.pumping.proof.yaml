@@ -1,0 +1,37 @@
+id: logic.automata.pumping.proof
+kind: proof
+cluster: logic-automata
+status: draft
+title: Some state comes twice
+gist: Reading the first letters of a long word, the automaton must return to a state, and the loop can be repeated.
+body: |-
+  *The idea*
+
+  With $n$ letters the automaton passes through $n+1$ states. Two of them are equal.
+
+  *The argument*
+
+  *Step 1.* The word can be divided as claimed. Let $u_j$ be the word of the first $j$ letters of $w$. Among the $n+1$ states $i\cdot u_0,\ldots,i\cdot u_n$ two are equal, say $i\cdot u_j=i\cdot u_l=q$ with $j<l\le n$. Let $x=u_j$, $u_l=xy$ and $w=xyz$. Then $q\cdot y=q$. So $i\cdot xy^kz=q\cdot z=i\cdot w$ for all $k\ge0$. This is an accepting state. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: logic.automata.pumping
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The word can be divided as claimed.
+  title: A loop
+hypotheses:
+- hypothesis: The word has at least $n$ letters.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Automata/Pumping.lean
+  declaration: Arche.Lessons.Automata.Pumping.cert
+  scope: Uses a collision among the first n+1 prefix states to extract a nonempty loop ending by position n. Induction
+    on repetitions proves acceptance for all exponents including zero.

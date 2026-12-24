@@ -1,0 +1,67 @@
+id: nt.reciprocity.sphere-count.proof
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: Two more squares at a time
+gist: Adding two variables multiplies the correction by plus or minus p.
+body: |-
+  *The idea*
+
+  Fix the last two variables. What remains is a sum of $n$ squares with a prescribed value. The two variables take each nonzero value equally often, and only the value $0$ is special. So the new count is almost free of information, except for one term that contains the old count.
+
+  *The argument*
+
+  For $m\ge1$ let $A_m$ be the number of $m$-tuples with $x_1^2+\cdots+x_m^2=1$.
+
+  *Step 1.* For every $m\ge1$ we have $A_{m+2}=(p-\varepsilon)p^m+\varepsilon p\,A_m$. Let $c$ be the value of $x_{m+1}^2+x_{m+2}^2$. By [[nt.reciprocity.circle-count]] the number of pairs with this value is $p-\varepsilon$, and for $c=0$ it is larger by $\varepsilon p$. The first $m$ entries then have the sum of squares $1-c$. When $c$ runs through all classes, each of the $p^m$ tuples $(x_1,\ldots,x_m)$ occurs for exactly one $c$. This gives the term $(p-\varepsilon)p^m$. The additional $\varepsilon p$ for $c=0$ is multiplied by the number $A_m$ of tuples with sum of squares $1$.
+
+  *Step 2.* For odd $n\ge1$ we have $A_n=p^{n-1}+(\varepsilon p)^{(n-1)/2}$. For $n=1$ both sides are $2$, since $x^2=1$ has the two solutions $\pm1$. If the formula holds for $n$, then by the first step
+  $$A_{n+2}=p^{n+1}-\varepsilon p^n+\varepsilon p\cdot p^{n-1}+(\varepsilon p)(\varepsilon p)^{(n-1)/2}=p^{n+1}+(\varepsilon p)^{(n+1)/2}.$$
+  So it holds for all odd $n$. $\blacksquare$
+
+  *Remarks*
+
+  The first step is true for even $m$ as well. Starting from two squares it gives the count for an even number of variables, which has a different form.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.sphere-count
+requires:
+- atom: nt.reciprocity.circle-count
+  capability: apply
+  reason: Count the choices for the two new variables.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $m\ge1$ we have $A_{m+2}=(p-\varepsilon)p^m+\varepsilon p\,A_m$.
+  title: From n to n+2
+- id: s2
+  output: For odd $n\ge1$ we have $A_n=p^{n-1}+(\varepsilon p)^{(n-1)/2}$.
+  title: Solve the recursion
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is an odd prime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $n$ is odd.
+  used_in:
+  - s2
+techniques:
+- atom: tech.count-by-fibres
+  citation: The solutions are sorted by the value of the last two squares.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Reciprocity/Spheres.lean
+  declaration: Arche.Lessons.Reciprocity.Spheres.sphereCount
+  scope: Counts unit spheres in every positive odd dimension by the two-coordinate recurrence and induction from
+    dimension one. The sum groups each remaining tuple with its unique required pair value.

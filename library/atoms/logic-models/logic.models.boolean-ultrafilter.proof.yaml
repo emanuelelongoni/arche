@@ -1,0 +1,51 @@
+id: logic.models.boolean-ultrafilter.proof
+kind: proof
+cluster: logic-models
+status: draft
+title: A filter that cannot be enlarged
+gist: In a maximal filter every undecided element could be added, and so there is none.
+body: |-
+  *The idea*
+
+  If neither $a$ nor $a'$ is in $F$, one can add one of them.
+
+  *The argument*
+
+  *Step 1.* Every filter $F_0$ is contained in a filter $F$ that is not contained in a larger one. The union of a nonempty chain of filters is a filter. Use [[grp.order.zorn]].
+
+  *Step 2.* The filter $F$ is an ultrafilter. Both $a$ and $a'$ cannot be in $F$, since $a\wedge a'=0$. Suppose $a\notin F$. The set $G=\{x:x\ge a\wedge f\text{ for some }f\in F\}$ contains $F$ and $a$ and satisfies all conditions of a filter except possibly $0\notin G$. As $F$ is a maximal filter, $0\in G$. So $a\wedge f=0$ for some $f\in F$. Then $f\le a'$, and $a'\in F$.
+
+  *Step 3.* If $a\not\le b$, some ultrafilter contains $a$ and not $b$. Let $c=a\wedge b'$. If $c$ were $0$, then $a\le b$. So $\{x:x\ge c\}$ is a filter. An ultrafilter that contains it contains $a$ and $b'$, so not $b$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.boolean-ultrafilter
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a maximal filter.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every filter $F_0$ is contained in a filter $F$ that is not contained in a larger one.
+  title: A maximal filter
+- id: s2
+  output: The filter $F$ is an ultrafilter.
+  title: It decides every element
+  after:
+  - s1
+- id: s3
+  output: If $a\not\le b$, some ultrafilter contains $a$ and not $b$.
+  title: Two elements
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/BooleanUltrafilter.lean
+  declaration: Arche.Lessons.TruthInStructures.BooleanUltrafilter.ultrafilter
+  scope: Chain unions and Zorn yield a maximal proper filter, and adjoining an omitted element forces its complement.
+    Extending the principal filter of the meet with a complement separates a noninequality.

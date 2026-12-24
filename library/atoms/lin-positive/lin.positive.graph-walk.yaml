@@ -1,0 +1,18 @@
+id: lin.positive.graph-walk
+kind: statement
+cluster: lin-positive
+status: draft
+title: A walk on a graph visits vertices in proportion to their degree
+gist: The more neighbours a vertex has, the more often a random walker is found there.
+body: Let $G$ be a finite graph without loops or multiple edges in which every vertex has at least one neighbour,
+  and let $G$ have at least one vertex. A walker moves in each step from a vertex $x$ to one of its $d(x)$ neighbours,
+  each with probability $1/d(x)$. If $e$ is the number of edges, then $\pi_x=d(x)/2e$ is a stationary distribution.
+  If $G$ is connected, it is the only one.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.markov
+  capability: read
+  reason: Know stationary distributions.

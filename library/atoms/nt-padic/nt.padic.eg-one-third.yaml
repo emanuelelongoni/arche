@@ -1,0 +1,40 @@
+id: nt.padic.eg-one-third
+kind: example
+cluster: nt-padic
+status: draft
+title: One third and minus one in base five
+gist: Long division from the right writes a fraction with infinitely many digits and a negative number without a
+  sign.
+body: |-
+  *Minus one*
+
+  In $\mathbb Q_5$ we have $4+4\cdot5+4\cdot25+\cdots=\frac4{1-5}=-1$. One can see this by adding $1$: every place gives $0$ and a carry to the next place, and nothing is ever left over.
+
+  *One third*
+
+  Let $x=\frac13$. We look for a digit $a_0$ with $3a_0\equiv1\pmod5$, so $a_0=2$. The rest is $\frac15(\frac13-2)=-\frac13$. For the next digit $3a_1\equiv-1$, so $a_1=3$, and the rest is $\frac15(-\frac13-3)=-\frac23$. Then $3a_2\equiv-2$, so $a_2=1$, and the rest is $\frac15(-\frac23-1)=-\frac13$. This rest occurred before. So
+  $$\frac13=2+3\cdot5+1\cdot5^2+3\cdot5^3+1\cdot5^4+\cdots$$
+
+  *Check*
+
+  The part after the first digit is $(15+25)(1+25+25^2+\cdots)=\frac{40}{-24}=-\frac53$, and $2-\frac53=\frac13$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.expansion
+  capability: read
+  reason: Know expansions in digits.
+parts:
+- id: minus-one
+  title: Minus one
+- id: one-third
+  title: One third
+- id: check
+  title: Check
+lean:
+  path: lean/Arche/Lessons/Padic/Expansion.lean
+  declaration: Arche.Lessons.Padic.Expansion.examples
+  scope: Sums the constant fours in base five, checks the three digit congruences, computes the recurring remainders
+    for one third and sums the alternating tail geometrically.

@@ -1,0 +1,17 @@
+id: prob.percolation.russo
+kind: statement
+cluster: prob-percolation
+status: draft
+title: Russo's formula
+gist: The derivative of a probability with respect to p is the expected number of edges that decide the event.
+body: |-
+  Let $A$ be an increasing event that depends on finitely many edges $e_1,\ldots,e_n$. An edge $e_i$ is *pivotal* for $A$ if $A$ holds when $e_i$ is opened and fails when $e_i$ is closed, with all other edges unchanged. Then
+  $$\frac d{dp}P_p(A)=\sum_{i=1}^nP_p(e_i\text{ is pivotal for }A).$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.percolation.harris
+  capability: read
+  reason: Know increasing events.

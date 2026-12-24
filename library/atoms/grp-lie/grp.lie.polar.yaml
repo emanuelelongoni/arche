@@ -1,0 +1,21 @@
+id: grp.lie.polar
+kind: statement
+cluster: grp-lie
+status: draft
+title: The shape of the general linear group
+gist: Every invertible matrix is a unitary one times the exponential of a Hermitian one, so the group contracts
+  to the unitary group.
+body: |-
+  Let $\mathcal H_n$ be the real vector space of the Hermitian $n$ by $n$ matrices. The map
+  $$U(n)\times\mathcal H_n\to\mathrm{GL}_n(\mathbb C),\qquad(U,H)\mapsto Ue^H$$
+  is a homeomorphism, and so is $O(n)\times\{\text{real symmetric matrices}\}\to\mathrm{GL}_n(\mathbb R)$.
+
+  So $U(n)$ is a deformation retract of $\mathrm{GL}_n(\mathbb C)$, and $O(n)$ is one of $\mathrm{GL}_n(\mathbb R)$. In particular $\mathrm{GL}_n(\mathbb C)$ is path-connected, and $\mathrm{GL}_n(\mathbb R)$ has exactly two path components.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.svd.polar
+  capability: read
+  reason: Know the polar decomposition of one matrix.

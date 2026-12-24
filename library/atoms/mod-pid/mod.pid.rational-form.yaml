@@ -1,0 +1,28 @@
+id: mod.pid.rational-form
+kind: statement
+cluster: mod-pid
+status: draft
+title: A normal form over every field
+gist: Every operator has a block matrix built from polynomials, each dividing the next, and this decides whether
+  two matrices are similar.
+body: |-
+  Let $K$ be a field, $V$ a vector space over $K$ of finite dimension $n\ge1$, and $T:V\to V$ linear. For a polynomial $f=x^d+c_{d-1}x^{d-1}+\cdots+c_0$ with $d\ge1$ let $C(f)$ be the $d\times d$ matrix of the map that sends $e_i$ to $e_{i+1}$ for $i<d$ and $e_d$ to $-c_0e_1-\cdots-c_{d-1}e_d$.
+
+  (a) There is exactly one list of polynomials $f_1,\ldots,f_k$ with leading coefficient $1$ and positive degrees, where $f_i$ divides $f_{i+1}$, such that $T$ has in some basis the block diagonal matrix with the blocks $C(f_1),\ldots,C(f_k)$. The minimal polynomial of $T$ is $f_k$, and the characteristic polynomial is $f_1\cdots f_k$.
+
+  (b) Two $n\times n$ matrices over $K$ are similar if and only if they have the same list.
+
+  (c) If two matrices over $K$ are similar over a larger field, they are similar over $K$.
+
+  (d) Every matrix over $K$ is similar to its transpose.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.pid.structure
+  capability: read
+  reason: Know modules over a principal ideal domain.
+- atom: mod.operator.structure
+  capability: read
+  reason: Know how an operator makes a space a module over polynomials.

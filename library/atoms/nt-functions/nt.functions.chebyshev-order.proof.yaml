@@ -1,0 +1,74 @@
+id: nt.functions.chebyshev-order.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: The middle binomial coefficient and the product of the primes
+gist: A large binomial coefficient needs many prime powers, and a bounded product allows few large primes.
+body: |-
+  *The idea*
+
+  The number $\binom{2n}n$ is at least $\frac{4^n}{2n}$, and each prime contributes to it a factor of at most $2n$. So many primes are needed. In the other direction, the product of the primes up to $x$ is at most $4^x$. Most of these primes are larger than $\sqrt x$, so there cannot be many.
+
+  *The argument*
+
+  *Step 1.* For every integer $n\ge1$, $\ 2n\ln2\le\bigl(\pi(2n)+1\bigr)\ln(2n)$. All primes that divide $\binom{2n}n$ divide $(2n)!$, so they are at most $2n$. By part (b) of [[nt.primes.central-binomial]] each prime power in the factorisation of $\binom{2n}n$ is at most $2n$. So $\binom{2n}n\le(2n)^{\pi(2n)}$. By part (a) of the same statement $4^n\le2n\binom{2n}n\le(2n)^{\pi(2n)+1}$. Take logarithms.
+
+  *Step 2.* For every $x\ge2$, $\ \pi(x)\ge\frac16\cdot\frac x{\ln x}$. Put $n=\lfloor\frac x2\rfloor\ge1$, so $2n\le x$. Also $2n\ge\frac x2$: for $x<4$ we have $2n=2>\frac x2$, and for $x\ge4$ we have $2n>x-2\ge\frac x2$. By the first step
+  $$\pi(x)+1\ge\pi(2n)+1\ge\frac{2n\ln2}{\ln(2n)}\ge\frac{\ln2}2\cdot\frac x{\ln x}.$$
+  Since $\pi(x)\ge1$, we have $2\pi(x)\ge\pi(x)+1$, and so $\pi(x)\ge\frac{\ln2}4\cdot\frac x{\ln x}$. Finally $\ln2>\frac23$, because $e^2<8$.
+
+  *Step 3.* For every $x\ge2$ there are at most $4\ln2\cdot\frac x{\ln x}$ primes $p$ with $\sqrt x<p\le x$. Let $k$ be their number. Their product is larger than or equal to $(\sqrt x)^k$, and it is at most $4^x$ by [[nt.primes.chebyshev-upper]]. So $\frac k2\ln x\le x\ln4=2x\ln2$.
+
+  *Step 4.* For every $x\ge2$, $\ \pi(x)\le5\cdot\frac x{\ln x}$. At most $\sqrt x$ primes are at most $\sqrt x$. By [[ana.ineq.exponential-tangent]] $t<e^t$ for every real $t$. For $t=\ln\sqrt x$ this says $\ln x=2\ln\sqrt x<2\sqrt x$, so $\sqrt x<\frac{2x}{\ln x}$. With the third step $\pi(x)\le(2+4\ln2)\frac x{\ln x}$, and $4\ln2<3$ because $\ln2<\frac34$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.chebyshev-order
+requires:
+- atom: nt.functions.chebyshev-order
+  capability: read
+  reason: Know the two bounds for $\pi(x)$.
+- atom: nt.primes.central-binomial
+  capability: apply
+  reason: Know that $\binom{2n}n$ is large and that its prime powers are small.
+- atom: nt.primes.chebyshev-upper
+  capability: apply
+  reason: Bound the product of the primes up to $x$.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Compare the logarithm with the square root.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every integer $n\ge1$, $\ 2n\ln2\le\bigl(\pi(2n)+1\bigr)\ln(2n)$.
+  title: A lower bound at even numbers
+- id: s2
+  output: For every $x\ge2$, $\ \pi(x)\ge\frac16\cdot\frac x{\ln x}$.
+  title: The lower bound
+  after:
+  - s1
+- id: s3
+  output: For every $x\ge2$ there are at most $4\ln2\cdot\frac x{\ln x}$ primes $p$ with $\sqrt x<p\le x$.
+  title: Few primes are larger than the square root
+- id: s4
+  output: For every $x\ge2$, $\ \pi(x)\le5\cdot\frac x{\ln x}$.
+  title: The upper bound
+  after:
+  - s3
+hypotheses:
+- hypothesis: $x\ge2$.
+  used_in:
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/ChebyshevOrder.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.ChebyshevOrder.chebyshevOrder
+  scope: For real x ≥ 2 the prime count through floor x lies between 1/6 and 5 times x / log x. The lower bound
+    counts prime powers in the central binomial coefficient at twice floor(x/2), and the upper bound splits primes
+    at the square root and compares the large-prime product with the primorial.

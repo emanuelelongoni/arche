@@ -1,0 +1,49 @@
+id: comb.count.stars-and-bars.proof
+kind: proof
+cluster: comb-counting
+status: draft
+title: A row with dividers
+gist: The dividers cut the row into pieces whose lengths are the numbers.
+body: |-
+  *The idea*
+
+  Write $n$ stars in a row. Dividers between them cut the row into pieces. The lengths of the pieces are the numbers $x_1,\ldots,x_k$.
+
+  *The argument*
+
+  *Step 1.* Part (b) holds. There are $n-1$ gaps between neighbouring stars. A solution corresponds to the choice of $k-1$ of these gaps.
+
+  *Step 2.* Part (a) holds. Put $y_i=x_i+1$. The solutions correspond to the solutions of $y_1+\cdots+y_k=n+k$ with $y_i\ge1$. By the first step there are $\binom{n+k-1}{k-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.stars-and-bars
+requires:
+- atom: comb.count.binomial
+  capability: apply
+  reason: Count the positions of the dividers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (b) holds.
+  title: Positive numbers
+- id: s2
+  output: Part (a) holds.
+  title: Numbers from zero on
+  after:
+  - s1
+hypotheses:
+- hypothesis: $k\ge1$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Counting/Dividers.lean
+  declaration: Arche.Lessons.Counting.Dividers.dividers
+  scope: Positive solutions are ordered compositions of fixed length. Restrict the boundary bijection to exactly
+    k minus one interior gaps, then shift each entry of a nonnegative list by one.

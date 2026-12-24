@@ -1,0 +1,62 @@
+id: ring.maps.units.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Transporting both inverse equations
+gist: Mapping the two products equal to $1$ exhibits an inverse on each side.
+body: |-
+  *The idea*
+
+  An inverse is determined by equations involving only products and the identity. Both are preserved. Reversing the order of the factors gives a separate equation, which matters when multiplication is noncommutative.
+
+  *The argument*
+
+  *Step 1.* The proposed inverse works on both sides. Use the two equations for a unit [[grp.foundations.invertible-element]] and the multiplication and identity rules [[ring.forced.map]]:
+  $$\begin{aligned}
+   f(u)f(u^{-1})&=f(uu^{-1})=f(1_R)=1_S,\\
+   f(u^{-1})f(u)&=f(u^{-1}u)=f(1_R)=1_S.
+  \end{aligned}$$
+
+  *Step 2.* The element $f(u)$ is a unit with inverse $f(u^{-1})$. Both equations concern multiplication in $S$. They exhibit the required two-sided inverse. By [[grp.foundations.inverse-in-a-monoid-unique]] any other left inverse $v$ must equal it, since
+  $$v=v(f(u)f(u^{-1}))=(vf(u))f(u^{-1})=f(u^{-1}).$$ $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.map
+  capability: apply
+  reason: Carry both products equal to unity into the target.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Use each order of the inverse equations.
+- atom: grp.foundations.inverse-in-a-monoid-unique
+  capability: apply
+  reason: Identify the exhibited inverse uniquely.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two products
+  output: The proposed inverse works on both sides.
+  after: []
+- id: s2
+  title: Uniqueness
+  output: The element $f(u)$ is a unit with inverse $f(u^{-1})$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The map preserves products and the identity.
+  used_in:
+  - s1
+- hypothesis: The source element is a unit.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.units
+  scope: Applies map_mul and map_one twice, constructs a target unit, and identifies any left inverse by associativity.
+proves: ring.maps.units

@@ -2,8 +2,11 @@ id: grp.products.semidirect-direct-iff-trivial-action
 kind: statement
 cluster: products
 status: draft
+title: When a semidirect product is direct
+gist: Four conditions on an external semidirect product, each saying that the twist does nothing, are
+  equivalent.
 body: |-
-  **Theorem (when the product is direct).** For $G = N \rtimes_\varphi H$ the following are equivalent.
+  Let $N$ and $H$ be groups, $\varphi : H \to \operatorname{Aut}(N)$ a homomorphism and $G = N \rtimes_\varphi H$ ([[grp.products.semidirect-product]]). Write $\widehat{N} = \lbrace (n, e) : n \in N \rbrace$ and $\widehat{H} = \lbrace (e, h) : h \in H \rbrace$ for the copies of the two groups in $G$ ([[grp.products.semidirect-structure]]). The following are equivalent.
 
   1. The action is trivial: $\varphi_h = \mathrm{id}_N$ for every $h \in H$.
   2. The identity map of the set $N \times H$ is a homomorphism from the direct product $N \times H$ to $N \rtimes_\varphi H$; that is, the two multiplications agree on every pair of elements.
@@ -15,4 +18,23 @@ source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 225
   last: 234
-references: []
+references:
+- grp.products.semidirect-product
+- grp.products.semidirect-structure
+requires:
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: Conditions 1 and 2 are about the homomorphism $\varphi$ and the multiplication it defines on
+    $N \times H$.
+- atom: grp.products.semidirect-structure
+  capability: read
+  reason: Conditions 3 and 4 are about the copies $\widehat{N}$ and $\widehat{H}$ of the two groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Condition 2 and the last sentence compare with the coordinatewise multiplication.
+relations:
+- relation: same-idea-as
+  target: grp.products.normal-complement-criteria
+  reason: That statement gives the same conditions for a complement H of a normal subgroup N inside a
+    group, with conjugation in the place of φ; the recognition theorem grp.products.internal-semidirect-product
+    carries one to the other.

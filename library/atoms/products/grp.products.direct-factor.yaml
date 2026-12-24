@@ -2,16 +2,51 @@ id: grp.products.direct-factor
 kind: definition
 cluster: products
 status: draft
+title: Internal direct product of two subgroups; direct factor
+gist: Says when a group is built from two of its subgroups as a direct product, and names a subgroup that
+  occurs as one of the two.
 body: |-
-  **Definition (internal direct product of two subgroups; direct factor).** $G$ is the *internal direct product* of its subgroups $H$ and $K$ if
+  *The internal direct product of two subgroups*
+
+  A group $G$ is the *internal direct product* of its subgroups $H$ and $K$ if
 
   1. $H \trianglelefteq G$ and $K \trianglelefteq G$,
   2. $HK = G$, and
   3. $H \cap K = \lbrace e \rbrace$.
 
-  One then writes $G = H \times K$ and says *internally* where the reading could be in doubt. $H$ and $K$ are *direct factors* of $G$, and each is a *direct complement* of the other. A subgroup $H$ is a direct factor of $G$ if some $K$ makes $G$ the internal direct product of $H$ and $K$. When the group is abelian and written additively, one writes $G = H \oplus K$, calls $G$ the *direct sum* of $H$ and $K$ and calls $H$ and $K$ *direct summands*.
+  One then writes $G = H \times K$ and says *internally* where the reading could be in doubt.
+
+  *Direct factors*
+
+  When $G$ is the internal direct product of $H$ and $K$, the subgroups $H$ and $K$ are *direct factors* of $G$, and each is a *direct complement* of the other. A subgroup $H$ is a direct factor of $G$ if some $K$ makes $G$ the internal direct product of $H$ and $K$.
+
+  *Additive notation*
+
+  When the group is abelian and written additively, one writes $G = H \oplus K$, calls $G$ the *direct sum* of $H$ and $K$ and calls $H$ and $K$ *direct summands*.
 source:
   path: lessons/groups/products/02-internal-direct-product.md
   first: 146
   last: 154
 references: []
+parts:
+- id: internal-direct-product
+  title: The internal direct product of two subgroups
+  reason: The three conditions are on a pair of subgroups, and the other two parts only name things in
+    terms of them.
+- id: direct-factor
+  title: Direct factors
+  reason: A direct factor is one subgroup, and the definition hides a second one that must be found.
+- id: additive
+  title: Additive notation
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Condition 1 asks both subgroups to be normal.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Condition 2 is about the set $HK$ of products.
+relations:
+- relation: specialises
+  target: grp.products.complement
+  reason: A direct complement K of H is a complement of the normal subgroup H, since HK = G and H ∩ K
+    = {e}, with the further condition that K is normal as well.

@@ -1,0 +1,52 @@
+id: comb.graphs.ore.proof
+kind: proof
+cluster: comb-graphs
+status: draft
+title: One edge is missing
+gist: In an extreme counterexample there is a path through all vertices, and it can be closed by exchanging one
+  edge.
+body: |-
+  *The idea*
+
+  Add edges to a counterexample as long as it remains one. Then a single missing edge separates it from a round trip. Now use the many edges at the two ends of this missing edge.
+
+  *The argument*
+
+  *Step 1.* If (a) is false, there is a counterexample $G$ with a path $v_1,\ldots,v_n$ through all vertices such that $v_1$ and $v_n$ are not neighbours. Add edges to a counterexample as long as no cycle through all vertices arises. The condition on the degrees remains true. The complete graph with $n\ge3$ vertices has a cycle through all vertices. So the process ends with two vertices $x$ and $y$ that are not neighbours, and adding $xy$ gives a cycle through all vertices. This cycle uses $xy$. Without $xy$ it is a path from $x$ to $y$.
+
+  *Step 2.* The path can be changed into a cycle through all vertices, a contradiction. Among the numbers $i$ with $1\le i\le n-1$ there are $d(v_1)$ with $v_1v_{i+1}\in E$ and $d(v_n)$ with $v_iv_n\in E$. Together these are at least $n$, so some $i$ has both properties. Then
+  $$v_1,v_{i+1},v_{i+2},\ldots,v_n,v_i,v_{i-1},\ldots,v_1$$
+  is a cycle through all vertices. This proves (a), and (b) is a special case. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.ore
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (a) is false, there is a counterexample $G$ with a path $v_1,\ldots,v_n$ through all vertices such
+    that $v_1$ and $v_n$ are not neighbours.
+  title: An extreme counterexample
+- id: s2
+  output: The path can be changed into a cycle through all vertices, a contradiction.
+  title: Close the path
+  after:
+  - s1
+hypotheses:
+- hypothesis: $d(x)+d(y)\ge n$ for vertices that are not neighbours.
+  used_in:
+  - s2
+- hypothesis: $n\ge3$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Graphs/Ore.lean
+  declaration: Arche.Lessons.Graphs.Ore.both
+  scope: For order at least three, a maximal non-Hamiltonian extension yields a spanning path by cutting the added
+    edge. Counting consecutive positions and reversing the prefix proves Ore’s condition sufficient, with Dirac’s
+    as a special case.

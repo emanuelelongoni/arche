@@ -1,0 +1,18 @@
+id: prob.codes.huffman
+kind: statement
+cluster: prob-codes
+status: draft
+title: Huffman's code
+gist: The best prefix code is found by joining the two least probable signs again and again.
+body: |-
+  Let $n\ge2$ and $p_1\ge p_2\ge\cdots\ge p_n>0$. For a list $p$ of positive numbers let $L(p)$ be the least value of $\sum p_il_i$ for all prefix codes with the letters $0$ and $1$ and word lengths $l_i$. It exists. Let $p'=(p_1,\ldots,p_{n-2},p_{n-1}+p_n)$. Then
+  $$L(p)=L(p')+p_{n-1}+p_n.$$
+  If $w_1,\ldots,w_{n-1}$ is a best prefix code for $p'$, then $w_1,\ldots,w_{n-2},w_{n-1}0,w_{n-1}1$ is a best one for $p$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.source-coding
+  capability: read
+  reason: Know prefix codes and their average length.

@@ -1,0 +1,24 @@
+id: ana.series.harmonic.comparison
+kind: comparison
+cluster: ana-series
+status: draft
+title: Counting blocks, measuring areas or splitting in two
+gist: Two proofs show how fast the sum grows, and the third shows only that it cannot exist.
+body: |-
+  The proof by blocks [[ana.series.harmonic.proof-by-blocks]] uses only fractions. It is the oldest one, found by Nicole Oresme in the fourteenth century. The condensation test makes it into a general method [[ana.series.condensation]].
+
+  The proof by logarithms [[ana.series.harmonic.proof-by-logarithms]] gives the right size. The partial sum up to $N$ is at least $\ln(N+1)$, and in fact it differs from $\ln N$ by a bounded amount. To reach the sum $100$ one needs more than $10^{42}$ terms.
+
+  The proof by odd and even terms [[ana.series.harmonic.proof-by-odd-and-even-terms]] says nothing about the growth. It is a proof by contradiction that treats the sum as a number and finds that the number would be larger than itself.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.series.harmonic.proof-by-blocks
+- ana.series.harmonic.proof-by-logarithms
+- ana.series.harmonic.proof-by-odd-and-even-terms
+requires:
+- atom: ana.series.harmonic
+  capability: read
+  reason: Know that the reciprocals of the natural numbers have no finite sum.

@@ -1,0 +1,18 @@
+id: comb.incidence.sum-product
+kind: statement
+cluster: comb-incidence
+status: draft
+title: Sums or products
+gist: From the bound for incidences in the real plane it follows that a set of numbers has many sums or many products.
+body: |-
+  Suppose that $C\ge1$ is a number such that the number of incidences of finite sets $P$ of points and $\mathcal L$ of lines in $\mathbb R^2$ is always at most $C\bigl(|P|^{2/3}|\mathcal L|^{2/3}+|P|+|\mathcal L|\bigr)$. Then there is $c>0$, which depends only on $C$, such that for every finite set $A\subseteq\mathbb R$ with $|A|\ge2$
+  $$\max\bigl(|A+A|,|A\cdot A|\bigr)\ge c\,|A|^{5/4},$$
+  where $A\cdot A$ is the set of all products $ab$ with $a,b\in A$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.incidence.lines
+  capability: read
+  reason: Know incidences of points and lines.

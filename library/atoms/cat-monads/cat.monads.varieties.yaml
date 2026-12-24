@@ -1,0 +1,19 @@
+id: cat.monads.varieties
+kind: statement
+cluster: cat-monads
+status: draft
+title: Structures given by equations
+gist: Groups, rings, modules and all other structures that are given by operations and equations are the algebras
+  of a monad on sets.
+body: Let a set of symbols for operations be given, each with a finite number of arguments, and a set of equations
+  between expressions in them. Let $\mathcal V$ be the category of the sets with such operations that satisfy all
+  the equations, with the maps that preserve the operations as arrows. Then the forgetful functor $G:\mathcal V\to\mathbf{Set}$
+  is monadic.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.monads.beck
+  capability: read
+  reason: Know when a functor is monadic.

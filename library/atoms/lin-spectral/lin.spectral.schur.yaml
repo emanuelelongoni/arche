@@ -1,0 +1,20 @@
+id: lin.spectral.schur
+kind: statement
+cluster: lin-spectral
+status: draft
+title: Schur's triangular form
+gist: Every complex operator becomes triangular without giving up right angles.
+body: Let $T$ be an operator on a complex inner product space $V$ of finite dimension. There is an orthonormal basis
+  of $V$ in which the matrix of $T$ is upper triangular.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.adjoint
+  capability: read
+  reason: Work with an inner product.
+relations:
+- relation: same-idea-as
+  target: lin.charpoly.triangular
+  reason: The same conclusion with an arbitrary basis over an arbitrary field.

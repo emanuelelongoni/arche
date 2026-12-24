@@ -1,0 +1,21 @@
+id: ana.measure.dominated.comparison
+kind: comparison
+cluster: ana-measure
+status: draft
+title: An inequality or a division of the space
+gist: Fatou's lemma gives the shortest proof, and the division of the space shows where the bound is needed.
+body: |-
+  The proof by Fatou's lemma [[ana.measure.dominated.proof-by-fatou]] is two lines long, but one does not see where mass could be lost.
+
+  The proof by Egorov's theorem [[ana.measure.dominated.proof-by-egorov]] shows the two ways: mass can move to places of small measure, where the functions become large, or away to infinity, where they are spread out. The bound $g$ closes both ways. This proof also works with a weaker condition than a common bound: it is enough that all $f_n$ together have small integrals over sets of small measure and outside a set of finite measure.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- ana.measure.dominated.proof-by-fatou
+- ana.measure.dominated.proof-by-egorov
+requires:
+- atom: ana.measure.dominated
+  capability: read
+  reason: Know the theorem on dominated convergence.

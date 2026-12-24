@@ -1,27 +1,53 @@
 id: ring.witt.units.proof
-cluster: wedderburn
 kind: proof
+cluster: wedderburn
 status: draft
+title: Why the zero element cannot join the units
+gist: A multiplicative inverse of zero would force the two identities to coincide.
 body: |-
-  Under 0 ≠ 1 use the standard fact that units in a nontrivial ring are nonzero.
-  The reverse implication is the inverse condition itself.
+  *The idea*
+
+  The inverse condition supplies all the expected units but does not say whether $0$ could also have an inverse. Its product with every element gives the same answer, namely $0$.
+
+  *The argument*
+
+  *Step 1.* A unit in a nontrivial ring is nonzero. To see why this standard fact needs $0\ne1$, suppose $uv=1$ and $u=0$. Then $1=0v=0$ by [[ring.divisors.laws]], a contradiction.
+
+  *Step 2.* Every nonzero element is a unit by assumption. The reverse implication is the inverse condition itself [[ring.witt.division-literal]]. If $u\ne0$ there is a $v$ with $uv=vu=1$. Thus exactly the nonzero elements are units. $\blacksquare$
 source:
   path: library/sources/A.p146-149.wedderburn.json
   part: units-proof
 references:
 - arche.witt.units
-proves: ring.witt.units
 requires:
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Rule out a product of zero with its proposed inverse equal to the identity.
 - atom: ring.witt.division-literal
   capability: read
-  reason: Use the inverse condition exactly as printed in III.1.13.
+  reason: Supply the inverse for each nonzero candidate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
 steps:
 - id: forward
+  title: Exclude zero
   output: A unit in a nontrivial ring is nonzero.
 - id: reverse
+  title: Apply the inverse condition
   output: Every nonzero element is a unit by assumption.
+hypotheses:
+- hypothesis: The ring has identity and $0\ne1$.
+  used_in:
+  - forward
+- hypothesis: Every nonzero element has a two-sided inverse.
+  used_in:
+  - reverse
 lean:
   declaration: Arche.Witt.unitsIff
   path: lean/Arche/Lessons/Rings/WittConventions.lean
-  scope: Both directions in an arbitrary unital ring, using IsUnit.ne_zero and the explicit
-    nonzero-element condition.
+  scope: Both directions in an arbitrary unital ring, using IsUnit.ne_zero and the explicit nonzero-element
+    condition.
+proves: ring.witt.units

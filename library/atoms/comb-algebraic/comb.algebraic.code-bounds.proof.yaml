@@ -1,0 +1,49 @@
+id: comb.algebraic.code-bounds.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: Forget letters, draw balls, add distances
+gist: Each bound comes from one simple count.
+body: |-
+  *The idea*
+
+  For (a), different words stay different when $d-1$ letters are deleted. For (b), balls around the words do not overlap. For (c), compare the average distance of two words with its largest possible value.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Delete the last $d-1$ letters of every word of $C$. Two different words differ in at least $d$ places, so they still differ. The shortened words have $n-d+1$ letters, so there are at most $q^{n-d+1}$.
+
+  *Step 2.* Part (b) holds. The words that differ from a given word in exactly $i$ places are $\binom ni(q-1)^i$ in number. So a ball of radius $e$ has the size given by the sum. If two balls around different words of $C$ had a common element, these words would have a distance of at most $2e<d$. So the balls are disjoint.
+
+  *Step 3.* Part (c) holds. Add the distances of all ordered pairs of words in $C$. Each of the $M(M-1)$ pairs of different words contributes at least $d$. On the other hand, if $z$ words have the letter $0$ at a given place, this place contributes $2z(M-z)\le\frac{M^2}2$. So $M(M-1)d\le\frac{nM^2}2$. Divide by $M$ to get $(2d-n)M\le2d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.code-bounds
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Delete coordinates
+- id: s2
+  output: Part (b) holds.
+  title: Disjoint balls
+- id: s3
+  output: Part (c) holds.
+  title: The sum of all distances
+hypotheses:
+- hypothesis: Different words of $C$ have at least the distance $d$.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/CountingAlgebra/CodeBounds.lean
+  declaration: Arche.Lessons.CountingAlgebra.CodeBounds.bounds
+  scope: Puncturing, counting disjoint balls by their changed coordinates, and summing binary distances over ordered
+    pairs prove all three bounds. Separation by at least d suffices and the Plotkin inequality is cross-multiplied.

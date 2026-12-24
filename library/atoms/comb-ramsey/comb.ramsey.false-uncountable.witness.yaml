@@ -1,0 +1,32 @@
+id: comb.ramsey.false-uncountable.witness
+kind: witness
+cluster: comb-ramsey
+status: draft
+title: Two orders on the line
+gist: Compare the usual order of the real numbers with a well-ordering.
+body: |-
+  By the axiom of choice there is a well-ordering $\prec$ of the real numbers: every nonempty set has a first element for $\prec$. For real numbers $x<y$ colour the pair red if $x\prec y$, and blue if $y\prec x$.
+
+  Let $Y$ be a set whose pairs are all red. Then $Y$ is well-ordered by the usual order $<$. For every $y\in Y$ that is not the largest element there is a next element $y'\in Y$, and we choose a rational number between $y$ and $y'$. Different $y$ give different rational numbers. So $Y$ is countable. If all pairs of $Y$ are blue, the same argument works for the reverse order.
+
+  *What is true*
+
+  There is always a countably infinite part of one colour [[comb.ramsey.infinite]]. For uncountable parts the set has to be much larger. A theorem of Erdős and Rado says that a set with more elements than $\mathbb R$ is enough. The example is due to Sierpiński.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: comb.ramsey.false-uncountable
+requires:
+- atom: comb.ramsey.false-uncountable
+  capability: read
+  reason: Test the claim on a colouring that compares two orders.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Ramsey/Sierpinski.lean
+  declaration: Arche.Lessons.Ramsey.Sierpinski.sierpinski
+  scope: Comparing a well-order with the real order gives a symmetric Boolean colouring whose homogeneous sets are
+    countable. Rational gaps in the direct or negated coordinate distinguish nonfinal points, with a separate label
+    for a possible last point.

@@ -1,0 +1,55 @@
+id: ana.ergodic.mixing.proof
+kind: proof
+cluster: ana-ergodic
+status: draft
+title: Test it on intervals
+gist: For dyadic intervals the condition holds exactly after finitely many steps.
+body: |-
+  *The idea*
+
+  The points whose binary digits number $n+1,\ldots,n+k$ are given, are independent of the first $n$ digits.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $T^{-1}(A)=A$, take $B=A$. Then $\mu(A)=\mu(A)^2$.
+
+  *Step 2.* Part (b) holds. The condition is additive in $A$ and in $B$ for disjoint unions. So it holds for finite unions $A',B'$. If $A$ and $B$ are replaced by $A'$ and $B'$, the numbers $\mu(T^{-n}A\cap B)$ and $\mu(A)\mu(B)$ change by at most $2\varepsilon$ each, for all $n$.
+
+  *Step 3.* The map $D$ is mixing. The preimage of an interval $[a,b)$ with $0\le a<b\le1$ consists of $[\frac a2,\frac b2)$ and $[\frac{a+1}2,\frac{b+1}2)$, with the same total length. So $D$ preserves the measure. Let $\mathcal E$ be the set of the intervals $[\frac j{2^k},\frac{j+1}{2^k})$. By [[ana.measure.regular]] it satisfies the condition in (b). Let $B\in\mathcal E$ have the length $2^{-m}$ and $n\ge m$. Then $D^n$ maps $B$ onto the circle $2^{n-m}$ times with the constant factor $2^n$. So $\lambda(D^{-n}A\cap B)=\lambda(A)\lambda(B)$ for every interval $A$.
+
+  *Step 4.* A rotation is not mixing. There are arbitrarily large $n$ for which $n\alpha$ is as close to $0$ modulo $1$ as we like. For an interval $A$ of the length $\frac12$ and such $n$ the number $\lambda(T^{-n}A\cap A)$ is close to $\frac12$, and not to $\frac14$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.ergodic.mixing
+requires:
+- atom: ana.measure.regular
+  capability: apply
+  reason: Approximate sets by finite unions of intervals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Mixing maps are ergodic
+- id: s2
+  output: Part (b) holds.
+  title: Approximation
+- id: s3
+  output: The map $D$ is mixing.
+  title: Doubling
+  after:
+  - s2
+- id: s4
+  output: A rotation is not mixing.
+  title: Rotations
+lean:
+  path: lean/Arche/Lessons/Ergodic/Mixing.lean
+  declaration: Arche.Lessons.Ergodic.Mixing.doubling
+  scope: Theorems zeroOne, approximation, doubling and rotation cover all parts by invariant self-intersection,
+    disjoint unions with uniform error bounds, dyadic substitution and late returns of a half-circle. Cells are
+    left-open and right-closed, and the two branches give preservation by substitution.

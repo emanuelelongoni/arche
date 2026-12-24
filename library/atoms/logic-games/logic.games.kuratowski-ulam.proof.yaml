@@ -1,0 +1,43 @@
+id: logic.games.kuratowski-ulam.proof
+kind: proof
+cluster: logic-games
+status: draft
+title: Test the slices with a countable basis
+gist: A slice is nowhere dense if it leaves room in each basic open set, and for each of them this holds for most
+  points.
+body: |-
+  *The idea*
+
+  Let $V_1,V_2,\ldots$ be the nonempty sets of a countable basis of $Y$.
+
+  *The argument*
+
+  *Step 1.* Let $F\subseteq X\times Y$ be closed without a nonempty open subset. Then $F_x$ is nowhere dense for all $x$ outside a meagre set. Let $G_n$ be the set of the $x$ for which some $y\in V_n$ satisfies $(x,y)\notin F$. It is the projection of an open set, so it is open. It is dense, because for each nonempty open $U$ the set $U\times V_n$ is not contained in $F$. For $x\in\bigcap G_n$ the closed set $F_x$ contains no $V_n$.
+
+  *Step 2.* If $A$ is meagre, $A_x$ is meagre for all $x$ outside a meagre set. The set $A$ is contained in a countable union of closed sets as in the first step.
+
+  *Step 3.* If $A$ is not meagre, the set of the $x$ with $A_x$ not meagre is not meagre. Let $A$ differ from the open set $O$ only by points of a meagre set $M$. Then $O$ is not meagre. It is a countable union of sets $U\times V$ with open $U$ and $V$. So one of these is not meagre. If $U$ or $V$ were meagre, $U\times V$ would be meagre. So both are not. For all $x\in U$ outside a meagre set $M_x$ is meagre by the second step, and $A_x\supseteq V\setminus M_x$ is not meagre. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.games.kuratowski-ulam
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $F\subseteq X\times Y$ be closed without a nonempty open subset.
+  title: Nowhere dense sets
+- id: s2
+  output: If $A$ is meagre, $A_x$ is meagre for all $x$ outside a meagre set.
+  title: Meagre sets
+  after:
+  - s1
+- id: s3
+  output: If $A$ is not meagre, the set of the $x$ with $A_x$ not meagre is not meagre.
+  title: The converse
+  after:
+  - s2

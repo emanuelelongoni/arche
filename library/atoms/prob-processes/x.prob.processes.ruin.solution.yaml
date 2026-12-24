@@ -1,0 +1,52 @@
+id: x.prob.processes.ruin.solution
+kind: solution
+cluster: prob-processes
+status: draft
+title: Turn the drift around
+gist: With the opposite drift the level is reached with certainty, and at the moment of reaching it the density
+  between the two drifts is a constant.
+body: |-
+  *The answer*
+
+  Compare the drift $-c$ with the drift $c$. When the level $a$ is reached, the density is $e^{-2ca}$.
+
+  *The argument*
+
+  Let $X_t=B_t+ct$ and $Y_t=B_t-ct$, and let $\tau$ and $\tau'$ be the first times at which $X$ and $Y$ reach $a$.
+
+  *Step 1.* For $T>0$ we have $P(\tau'\le T)=E\bigl(1_{\{\tau\le T\}}D_T\bigr)$ with $D_t=e^{-2cX_t}=e^{-2cB_t-2c^2t}$. Use [[prob.processes.girsanov]] with $\theta=-2c$: for the probability $Q$ with the density $D_T$ the process $B_t+2ct$ is a Brownian motion on $[0,T]$. So $X_t=(B_t+2ct)-ct$ has for $Q$ the distribution of $Y$.
+
+  *Step 2.* $E(1_{\{\tau\le T\}}D_T)=e^{-2ca}P(\tau\le T)$. On the event $\tau\le T$ we have $D_T=D_\tau\cdot e^{-2c(B_T-B_\tau)-2c^2(T-\tau)}$ and $D_\tau=e^{-2ca}$. By [[prob.brownian.markov]], applied to $\min(\tau,T)$, the motion after $\tau$ is a Brownian motion independent of $\mathcal F_\tau$. So given $\mathcal F_\tau$ the second factor has the mean $1$, since $E(e^{-2cB_s-2c^2s})=1$ for every $s\ge0$.
+
+  *Step 3.* The formula holds. As $\frac{B_t}t\to0$ almost surely, $X_t\to\infty$, and so $\tau<\infty$ almost surely. Let $T\to\infty$ in $P(\tau'\le T)=e^{-2ca}P(\tau\le T)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.prob.processes.ruin
+requires:
+- atom: prob.processes.girsanov
+  capability: apply
+  reason: Write one drift as a density with respect to the other.
+- atom: prob.brownian.markov
+  capability: apply
+  reason: Restart the motion when the level is reached.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $T>0$ we have $P(\tau'\le T)=E\bigl(1_{\{\tau\le T\}}D_T\bigr)$ with $D_t=e^{-2cX_t}=e^{-2cB_t-2c^2t}$.
+  title: The density
+- id: s2
+  output: $E(1_{\{\tau\le T\}}D_T)=e^{-2ca}P(\tau\le T)$.
+  title: The density at the level
+  after:
+  - s1
+- id: s3
+  output: The formula holds.
+  title: The limit
+  after:
+  - s2

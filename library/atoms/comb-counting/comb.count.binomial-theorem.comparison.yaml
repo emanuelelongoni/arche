@@ -1,0 +1,21 @@
+id: comb.count.binomial-theorem.comparison
+kind: comparison
+cluster: comb-counting
+status: draft
+title: All factors at once or one after another
+gist: One proof explains the coefficients, and the other checks them.
+body: |-
+  The proof by choosing [[comb.count.binomial-theorem.proof-by-choosing]] shows why numbers of subsets appear. It extends without change to $(x_1+\cdots+x_r)^n$ and to products $\prod_i(1+x_i)$ of different factors.
+
+  The proof by induction [[comb.count.binomial-theorem.proof-by-induction]] needs the formula in advance. It uses only Pascal's rule. So it also works for other operations with a similar rule, for example for higher derivatives of a product.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.count.binomial-theorem.proof-by-choosing
+- comb.count.binomial-theorem.proof-by-induction
+requires:
+- atom: comb.count.binomial-theorem
+  capability: read
+  reason: Know the formula for a power of a sum.

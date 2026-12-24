@@ -1,0 +1,58 @@
+id: nt.padic-analysis.von-staudt.proof
+kind: proof
+cluster: nt-padic-analysis
+status: draft
+title: Sums of powers over all remainders
+gist: Sums of powers over all remainders modulo a power of p are compared for consecutive exponents of p, and multiplied
+  by a fixed number.
+body: |-
+  *The idea*
+
+  Let $S_n(m)=\sum_{0\le j<m}j^n$. The formula $S_n(m)=\sum_{i=0}^n\binom ni\frac{B_{n-i}}{i+1}m^{i+1}$ shows that $\frac{S_n(m)}m$ is nearly $B_n$ if $m$ is near $0$ in $\mathbb Q_p$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. In the formula for $\frac{S_n(p^k)}{p^k}$ only the member $B_n$ with $i=0$ does not tend to $0$.
+
+  *Step 2.* Part (b) holds. Let $k\ge1$. Writing $j=i+p^kl$ with $0\le i<p^k$ and $0\le l<p$ we get $S_n(p^{k+1})\equiv pS_n(p^k)+np^kS_{n-1}(p^k)\frac{p(p-1)}2\pmod{p^{2k}}$. For odd $p$ the second member is divisible by $p^{k+1}$, and for $p=2$ it is, because $n$ is even. So $\frac{S_n(p^{k+1})}{p^{k+1}}-\frac{S_n(p^k)}{p^k}\in\mathbb Z_p$, and in the limit $B_n-\frac{S_n(p)}p\in\mathbb Z_p$. Now $S_n(p)=\sum_{j=1}^{p-1}j^n$ is $-1$ modulo $p$ if $p-1$ divides $n$, and $0$ otherwise, since the nonzero remainders form a cyclic group. So $B_n+\frac1p$ or $B_n$ is in $\mathbb Z_p$. The sum in (b) lies in $\mathbb Z_p$ for all $p$, so it is an integer.
+
+  *Step 3.* Let $p$ be odd, $c$ an integer that is not divisible by $p$, and $m=p^k$. For $0<j<m$ let $jc=q_jm+r_j$ with $0\le r_j<m$. Let $S^*$ be the sum of the $j^n$ over the $j$ with $0<j<m$, $p\nmid j$. Then
+  $$(c^n-1)\frac{S^*}{nm}\equiv\sum_{0<j<m,\ p\nmid j}q_j(jc)^{n-1}\pmod{p^k\mathbb Z_p}.$$
+  The $r_j$ run through the same numbers as the $j$. We have $r_j^n=(jc-q_jm)^n=(jc)^n-nq_jm(jc)^{n-1}+\sum_{i\ge2}\binom ni(jc)^{n-i}(-q_jm)^i$. For $i\ge2$ the number $\binom nim^i=n\binom{n-1}{i-1}\frac{m^i}i$ is in $nm^2\mathbb Z_p$, because $\frac{m^{i-2}}i\in\mathbb Z_p$ for $p\ge3$. Sum over $j$ and divide by $nm$.
+
+  *Step 4.* Part (c) holds. Removing the multiples of $p$ gives $S^*=S_n(p^k)-p^nS_n(p^{k-1})$. So $\frac{S^*}m\to(1-p^{n-1})B_n$ for $k\to\infty$ by the first step. Let $c$ be an integer whose powers give all nonzero remainders modulo $p$. For $k\ge a$ the right sides in the third step for $n$ and $n'$ agree modulo $p^a$, because $x^{n-1}\equiv x^{n'-1}\pmod{p^a}$ if $p\nmid x$. In the limit
+  $$(c^n-1)(1-p^{n-1})\tfrac{B_n}n\equiv(c^{n'}-1)(1-p^{n'-1})\tfrac{B_{n'}}{n'}\pmod{p^a\mathbb Z_p}.$$
+  Both sides lie in $\mathbb Z_p$. We have $c^n\equiv c^{n'}\pmod{p^a}$, and $c^n-1$ is not divisible by $p$, because $p-1$ does not divide $n$. So both quotients lie in $\mathbb Z_p$, and one can divide. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.padic-analysis.von-staudt
+requires:
+- atom: ana.gamma.bernoulli
+  capability: apply
+  reason: Use the formula for sums of powers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The limit
+- id: s2
+  output: Part (b) holds.
+  title: Denominators
+  after:
+  - s1
+- id: s3
+  output: Let $p$ be odd, $c$ an integer that is not divisible by $p$, and $m=p^k$.
+  title: Multiplication by a number
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Kummer's congruences
+  after:
+  - s3

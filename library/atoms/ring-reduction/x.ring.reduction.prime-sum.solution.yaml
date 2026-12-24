@@ -1,0 +1,70 @@
+id: x.ring.reduction.prime-sum.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Bring the shifted test back to the original variable
+gist: The prime geometric sum is irreducible for every prime index.
+body: |-
+  *The answer*
+
+  The sum is irreducible over the integers for every prime $p$. Translation lets the value $p$ at $1$ serve as the constant term.
+
+  *The argument*
+
+  *Step 1.* The shifted sum is irreducible in $\mathbb Z[X]$. Put $S_p(X)=\sum_{j=0}^{p-1}X^j$. The prime sum theorem [[ring.reduction.prime-sum]] tests $S_p(X+1)$ by moving the value $S_p(1)=p$ to the constant term. For instance,
+  $$S_3(X+1)=1+(X+1)+(X+1)^2=1+X+1+X^2+2X+1=X^2+3X+3.$$
+  Here $3\mid3$ but $9\nmid3$. For general prime $p$, the shifted coefficient of $X^{k-1}$ is $\binom pk$ for $1\le k\le p$ by the quoted binomial expansion of $X S_p(X+1)=(1+X)^p-1$. Thus the degree is $p-1>0$. The leading $1$ is indivisible by $p$ and makes every common coefficient divisor a unit. All lower coefficients are multiples of $p$ by [[ring.characteristic.middle]]. The constant is $p$ and $p^2\nmid p$ since cancelling $p$ would make it a unit [[ring.content.criteria]]. These are all the hypotheses of [[ring.reduction.element]].
+
+  *Step 2.* The original sum is irreducible. The return argument in [[ring.reduction.prime-sum]] uses the inverse substitution $X\mapsto X-1$. A product of two nonunits would still be a product of two nonunits after translation, since any inverse equation could be translated back. This contradicts irreducibility of the shifted sum. Also $S_p$ has degree $p-1>0$, so it is a nonunit by [[ring.content.units]]. $\blacksquare$
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Exclude a unit prime when testing the constant coefficient of the translated sum.
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: Recognise the divisibilities after shifting.
+- atom: ring.reduction.element
+  capability: apply
+  reason: Test the translated polynomial.
+- atom: ring.content.units
+  capability: apply
+  reason: Use positive degree to exclude invertibility.
+- atom: ring.reduction.prime-sum
+  capability: apply
+  reason: Apply the result to the original consecutive powers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: shift
+  title: Match the shifted sum
+  output: The shifted sum is irreducible in $\mathbb Z[X]$.
+- id: return
+  title: Use the inverse substitution
+  output: The original sum is irreducible.
+  after:
+  - shift
+hypotheses:
+- hypothesis: The index is a positive prime integer.
+  used_in:
+  - shift
+  - return
+- hypothesis: The polynomial has the specified integer coefficients.
+  used_in:
+  - shift
+  - return
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeSum.lean
+  declaration: Arche.EisensteinElements.sumExercise
+  scope: Uses primeSum for the shifted coefficients, primitivity, square exclusion and both irreducibility
+    conclusions. Expands the translated polynomial at prime index three.
+solves: x.ring.reduction.prime-sum
+annotations:
+  quoted:
+  - The binomial expansion of (1+X) to the pth power.

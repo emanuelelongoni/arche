@@ -1,0 +1,35 @@
+id: ring.reduction.kronecker
+kind: statement
+cluster: ring-reduction
+status: draft
+title: Kronecker’s factorisation method
+gist: A finite search through divisor values and exact divisions factors every nonzero rational polynomial
+  into irreducibles up to a scalar.
+body: |-
+  Given a polynomial over $\mathbb Q$ [[ring.forced.rationals]], first recognise the zero polynomial separately. For any nonzero input a finite procedure produces a nonzero rational scalar and a list of irreducible [[ring.content.criteria]] rational polynomials whose product, times the scalar, is the input. The list is empty for a constant.
+
+  1. Detect zero before clearing denominators. Otherwise multiply by a common positive denominator, keeping its reciprocal in the scalar.
+  2. Absorb a nonzero constant into the scalar. Output a linear polynomial as one irreducible factor.
+  3. For an integer polynomial $f$ of degree $n>1$ [[ring.content.polynomials]], put $d=\lfloor n/2\rfloor$ and evaluate at $0,\ldots,d$. If $f(i)=0$, split off $X-i$ immediately. Every integer divides zero, so listing all divisors at that node would never finish.
+  4. Otherwise take every tuple of signed divisors of the respective values. Interpolate over $\mathbb Q$ by [[ring.reduction.divisor-values]]. Retain only integer polynomials of degree between $1$ and $d$ whose division into $f$ gives zero remainder and an integer quotient.
+  5. If none survives, $f$ is irreducible over $\mathbb Q$ by [[ring.reduction.small-factor]]. After any split, repeat on both factors. Their degrees are strictly smaller than $n$.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.rationals
+  capability: read
+  reason: Allow nonzero rational constants as the outside scalar.
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify when the factorisation is complete.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use degrees to bound and terminate the search.
+- atom: ring.reduction.divisor-values
+  capability: read
+  reason: Describe the sampled values that determine the finite list.
+- atom: ring.reduction.small-factor
+  capability: apply
+  reason: Ensure that exhausting the degree bound certifies irreducibility.

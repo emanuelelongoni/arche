@@ -1,0 +1,24 @@
+id: x.ana.integral.mirror
+kind: problem
+cluster: ana-integral
+status: draft
+title: An integral that does not depend on the exponent
+gist: A reflection of the interval shows the value at once.
+body: |-
+  Let $s\ge0$ be a real number. Compute
+  $$\int_0^{\pi/2}\frac{(\sin x)^s}{(\sin x)^s+(\cos x)^s}\,dx,$$
+  where $0^0=1$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.parts
+  capability: read
+  reason: Know integration by substitution.
+exercises:
+- atom: ana.integral.parts
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

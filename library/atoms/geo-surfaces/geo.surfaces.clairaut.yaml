@@ -1,0 +1,18 @@
+id: geo.surfaces.clairaut
+kind: statement
+cluster: geo-surfaces
+status: draft
+title: Geodesics on surfaces of revolution
+gist: On a surface of revolution the product of the distance from the axis and the cosine of the angle with the
+  circles does not change.
+body: Let $X(u,v)=(r(v)\cos u,r(v)\sin u,z(v))$ be a patch with $r>0$. Let $\gamma=X(u(t),v(t))$ be a geodesic with
+  $|\gamma'|=1$, and let $\alpha(t)$ be the angle between $\gamma'(t)$ and the direction $X_u$ of the circle around
+  the axis. Then $r(v(t))\cos\alpha(t)$ is constant.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.surfaces.geodesics
+  capability: read
+  reason: Know geodesics.

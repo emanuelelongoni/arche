@@ -1,0 +1,16 @@
+id: set.size.same-size
+kind: definition
+cluster: set-size
+status: draft
+title: Sets of the same size
+gist: Two sets have the same size if their elements can be paired, and no counting is needed.
+body: |-
+  Two sets $X$ and $Y$ have the *same size*, written $|X|=|Y|$, if there is a bijection $X\to Y$. We write $|X|\le|Y|$ if there is an injective map $X\to Y$, and $|X|<|Y|$ if $|X|\le|Y|$ but not $|X|=|Y|$.
+
+  A set is *countably infinite* if it has the same size as $\mathbb N=\{0,1,2,\ldots\}$. It is *countable* if it is finite or countably infinite, and *uncountable* otherwise. Every subset of a countable set is countable. If $X$ is not empty and there is a surjective map $\mathbb N\to X$, then $X$ is countable: assign to each element the least number that is sent to it.
+
+  By the axiom of choice there is an injective map $Y\to X$ whenever there is a surjective map $X\to Y$, and of any two sets $X$ and $Y$ at least one satisfies $|X|\le|Y|$ or $|Y|\le|X|$. The second fact is shown in [[x.grp.order.zorn-equivalents.15.solution]].
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []

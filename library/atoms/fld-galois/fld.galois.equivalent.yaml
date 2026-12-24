@@ -1,0 +1,28 @@
+id: fld.galois.equivalent
+kind: statement
+cluster: fld-galois
+status: draft
+title: Four ways to say Galois
+gist: Being the splitting field of a separable polynomial, having enough automorphisms, and having the right fixed
+  field are the same.
+body: |-
+  For a finite extension $L/K$ always $|\operatorname{Aut}(L/K)|\le[L:K]$, and the following are equivalent.
+
+  (a) $L/K$ is Galois.
+
+  (b) $|\operatorname{Aut}(L/K)|=[L:K]$.
+
+  (c) Every element of $L$ is separable over $K$, and its minimal polynomial splits into linear factors over $L$.
+
+  (d) $L$ is a splitting field over $K$ of a separable polynomial.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.group
+  capability: read
+  reason: Know the definition of a Galois extension.
+- atom: ring.splitting.field
+  capability: read
+  reason: Know splitting fields.

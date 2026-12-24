@@ -1,0 +1,39 @@
+id: prob.brownian.quadratic.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: Small variance
+gist: The variance of the sum is so small that Chebyshev's inequality gives convergence along the dyadic partitions.
+body: |-
+  *The idea*
+
+  Each square has the mean $t2^{-n}$. The sum has the mean $t$, and by independence its variance is small.
+
+  *The argument*
+
+  *Step 1.* We have $Q_n\to t$ almost surely. For a normal $X$ with variance $h$ the variance of $X^2$ is $E(X^4)-h^2=2h^2$. So $Q_n$ has the mean $t$ and the variance $2^n\cdot2(t2^{-n})^2=2t^22^{-n}$. By Chebyshev's inequality $P(|Q_n-t|>\varepsilon)\le\frac{2t^2}{\varepsilon^2}2^{-n}$. The sum over $n$ is finite. By the lemma of Borel and Cantelli $|Q_n-t|\le\varepsilon$ from some $n$ on, almost surely, for each $\varepsilon=\frac1m$.
+
+  *Step 2.* The sums of the absolute values tend to $\infty$. If $V_n$ is this sum and $\delta_n$ the largest absolute value of an increment, then $Q_n\le\delta_nV_n$. As the path is uniformly continuous on $[0,t]$, $\delta_n\to0$. This holds for all intervals with rational ends at the same time. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.brownian.quadratic
+requires:
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: Get convergence from a convergent series of probabilities.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $Q_n\to t$ almost surely.
+  title: Convergence
+- id: s2
+  output: The sums of the absolute values tend to $\infty$.
+  title: Length
+  after:
+  - s1

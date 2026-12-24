@@ -3,17 +3,23 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof B of the class-size theorem: the chain of equivalences, by hand.**
+  *The idea*
 
-  *Idea.* Two elements conjugate $a$ to the same place exactly when one followed by the inverse of the other commutes with $a$.
+  Two elements conjugate $a$ to the same place exactly when one followed by the inverse of the other commutes with $a$.
 
-  Let $x, y \in G$. Multiply the equation $x a x^{-1} = y a y^{-1}$ on the left by $y^{-1}$ and on the right by $x$; multiply the result on the left by $y$ and on the right by $x^{-1}$ to go back. So
+  *The argument*
+
+  *Step 1.* For $x, y \in G$, the equation $x a x^{-1} = y a y^{-1}$ holds exactly when $y^{-1} x \in C_G(a)$, and exactly when $xC = yC$. Let $x, y \in G$. Multiply the equation $x a x^{-1} = y a y^{-1}$ on the left by $y^{-1}$ and on the right by $x$; multiply the result on the left by $y$ and on the right by $x^{-1}$ to go back. So
 
   $$x a x^{-1} = y a y^{-1} \iff y^{-1} x a = a y^{-1} x \iff y^{-1} x \in C_G(a) .$$
 
   The centraliser $C = C_G(a)$ is a subgroup ([[grp.cosets.centraliser]]), and two left cosets $xC$ and $yC$ of a subgroup $C$ are equal exactly when $y^{-1} x \in C$ ([[grp.cosets.coset-equality]]). That completes the chain.
 
-  Now define $\psi(xC) = x a x^{-1}$ on left cosets of $C = C_G(a)$. Read from right to left, the chain says that $xC = yC$ forces $x a x^{-1} = y a y^{-1}$, so $\psi$ does not depend on the element chosen to name the coset. Read from left to right, it says $\psi$ is injective. Every element of $\mathrm{cl}(a)$ is $x a x^{-1} = \psi(xC)$ for some $x$, so $\psi$ is surjective. The number of left cosets of $C$ is $[G : C]$ by definition ([[grp.cosets.index]]), so $|\mathrm{cl}(a)| = [G : C]$. The class is finite exactly when the set of cosets is finite. $\blacksquare$
+  *Step 2.* The rule $\psi(xC) = x a x^{-1}$ is a well-defined bijection from the left cosets of $C$ onto $\mathrm{cl}(a)$. Define $\psi(xC) = x a x^{-1}$ on left cosets of $C = C_G(a)$. Read from right to left, the chain says that $xC = yC$ forces $x a x^{-1} = y a y^{-1}$, so $\psi$ does not depend on the element chosen to name the coset. Read from left to right, it says $\psi$ is injective. Every element of $\mathrm{cl}(a)$ is $x a x^{-1} = \psi(xC)$ for some $x$, so $\psi$ is surjective.
+
+  *Step 3.* The class has $[G : C]$ elements. The number of left cosets of $C$ is $[G : C]$ by definition ([[grp.cosets.index]]), so $|\mathrm{cl}(a)| = [G : C]$.
+
+  *Step 4.* The class is finite exactly when $C$ has finite index. By the bijection of Step 2, the class is finite exactly when the set of cosets is finite. $\blacksquare$
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 255
@@ -68,3 +74,18 @@ lean:
   scope: Formalises the direct coset construction, the formula on representatives and the equivalences
     for equal conjugates and equal cosets. The cardinal equality and the finite-index criterion
     hold for every group.
+title: The cosets of the centraliser, by hand
+gist: Multiplying one equation on both sides shows which elements conjugate $a$ to the same place, and the bijection follows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+hypotheses:
+- hypothesis: '$a$ is an element of a group $G$'
+  used_in:
+  - centraliser
+  - bijection
+- hypothesis: '$G$ is finite'
+  used_in: []
+  note: Not assumed. The steps index and finite-index compare cardinals through the bijection.

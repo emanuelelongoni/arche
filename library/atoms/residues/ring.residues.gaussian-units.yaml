@@ -1,0 +1,18 @@
+id: ring.residues.gaussian-units
+kind: statement
+cluster: residues
+status: draft
+title: The four Gaussian units
+gist: The invertible Gaussian integers are the four points at distance one from zero.
+body: In $\mathbb Z[i]$ the units are exactly $1,-1,i,-i$.
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.gaussian-norm
+  capability: read
+  reason: Interpret the integer coordinates and the imaginary generator.
+- atom: grp.foundations.units-of-a-monoid
+  capability: state
+  reason: A Gaussian inverse must itself have integer coordinates.

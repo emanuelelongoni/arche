@@ -1,0 +1,48 @@
+id: ring.gauss.signed-test.witness
+kind: witness
+cluster: quadratic-rings
+status: draft
+title: Two negative representatives
+gist: $-3$ is Gaussian prime but $-5$ is not, although $-5\equiv3\pmod4$.
+body: |-
+  *The example*
+
+  Negation preserves Gaussian primality by [[ring.gauss.unit-prime]] because $-1$ is a unit. It interchanges the two odd residue classes modulo $4$.
+
+  *The argument*
+
+  *Step 1.* $-3$ remains prime. By [[ring.gauss.axes]], $-3$ is among the associates of the positive prime $3$. Yet $-3\equiv1\pmod4$. Thus even a signed integer outside the convention of positive primes can be Gaussian prime.
+
+  *Step 2.* $-5$ is composite in the Gaussian ring. We have $-5\equiv3\pmod4$, but $5=2^2+1^2$, so [[ring.gauss.split]] rules out $5$ and hence its negative. Indeed $-5=(-2-i)(2-i)$ and both factors have norm $5$. $\blacksquare$
+requires:
+- atom: ring.gauss.axes
+  capability: apply
+  reason: Retain all unit multiples of the positive prime three.
+- atom: ring.gauss.split
+  capability: apply
+  reason: Exclude the represented positive prime five before changing sign.
+- atom: ring.gauss.unit-prime
+  capability: apply
+  reason: Pass from each positive representative to its negative.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The sign of three
+  output: $-3$ remains prime.
+- id: s2
+  title: The sign of five
+  output: $-5$ is composite in the Gaussian ring.
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.signedExamples
+  scope: Both absolute values prime, both signed residues, the explicit factorisation and norms, and both primality
+    decisions.
+refutes: ring.gauss.signed-test

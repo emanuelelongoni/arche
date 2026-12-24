@@ -1,0 +1,24 @@
+id: ana.elliptic.false-prescribed.witness
+kind: witness
+cluster: ana-elliptic
+status: draft
+title: One zero and one pole
+gist: A function with one simple pole would have residues whose sum is not zero.
+body: |-
+  Let $n=1$. An elliptic function with one simple pole in $P_a$ would have exactly one residue there, and it would not be $0$. By [[ana.elliptic.liouville]] (b) the sum of the residues is $0$. So there is no such function.
+
+  *What is true*
+
+  The condition $\sum a_i-\sum b_i\in\Lambda$ is needed and is enough. For $n=1$ it says that $a_1$ and $b_1$ are equivalent.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: ana.elliptic.false-prescribed
+requires:
+- atom: ana.elliptic.false-prescribed
+  capability: read
+  reason: Test the claim with one zero and one pole.
+parts:
+- id: what-is-true
+  title: What is true

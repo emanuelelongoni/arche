@@ -1,0 +1,62 @@
+id: comb.ramsey.hindman.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: An ultrafilter that is its own sum
+gist: Ultrafilters can be added, and one of them does not change when it is added to itself.
+body: |-
+  *The idea*
+
+  Let $p$ be an ultrafilter on the positive integers with $p+p=p$. If a set $A$ is large for $p$, then for most $m$ also most $n$ satisfy $m+n\in A$. So one can choose numbers one after another and keep all sums in $A$.
+
+  *The argument*
+
+  Let $S$ be the set of ultrafilters on $P=\{1,2,3,\ldots\}$. For $A\subseteq P$ and $m\in P$ let $A-m$ be the set of $n\in P$ with $m+n\in A$. A subset of $S$ is called closed if it consists of all $p\in S$ that contain every member of some family of subsets of $P$. If closed sets have the property that any finitely many of them have a common element, then all of them do, because the families together lie in an ultrafilter.
+
+  *Step 1.* For $p,q\in S$ the sets $A$ with $\{m:A-m\in q\}\in p$ form an ultrafilter $p+q$; this addition is associative, and for fixed $q$ the map $p\mapsto p+q$ is continuous, that is, the preimage of a closed set is closed. The rules for an ultrafilter pass from $q$ and $p$ to $p+q$. Both $(p+q)+r$ and $p+(q+r)$ contain $A$ exactly when for most $\ell$ in the sense of $p$, for most $m$ in the sense of $q$ and for most $n$ in the sense of $r$ the sum $\ell+m+n$ lies in $A$. The condition $A\in p+q$ says that $p$ contains the set $\{m:A-m\in q\}$.
+
+  *Step 2.* There is $p\in S$ with $p+p=p$. By Zorn's lemma there is a smallest nonempty closed set $T\subseteq S$ with $T+T\subseteq T$, meaning that no smaller one has these properties. Let $p\in T$. The set $T+p$ is the image of $T$ under a continuous map, so it is closed. It is nonempty and lies in $T$, and it is closed under addition. So $T+p=T$. Hence the set of $q\in T$ with $q+p=p$ is not empty. It is closed, and it is closed under addition. So it is $T$ too, and $p+p=p$.
+
+  *Step 3.* There are numbers as claimed. One of the colours forms a set $A\in p$. For $B\in p$ let $B^*$ be the set of $m\in B$ with $B-m\in p$. Since $p+p=p$, $B^*\in p$. For $m\in B^*$ we have $B^*-m\in p$: apply the last statement to $B-m$ in place of $B$ and use associativity; the numbers $n$ in $(B-m)\cap(B-m)^*$ satisfy $m+n\in B$ and $B-(m+n)\in p$. The ultrafilter $p$ contains no finite set, because a set $\{m\}\in p$ would give $\{2m\}\in p$.
+
+  Choose $x_1\in A^*$. Suppose that $x_1<\cdots<x_n$ are chosen and all their sums lie in $A^*$. The intersection of $A^*$ with the finitely many sets $A^*-s$, where $s$ is one of these sums, belongs to $p$, so it is infinite. Choose $x_{n+1}>x_n$ in it. Then all sums of $x_1,\ldots,x_{n+1}$ lie in $A^*$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.hindman
+requires:
+- atom: comb.ramsey.infinite.proof-by-an-ultrafilter
+  capability: read
+  reason: Know how an ultrafilter decides what most elements do.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $p,q\in S$ the sets $A$ with $\{m:A-m\in q\}\in p$ form an ultrafilter $p+q$; this addition is associative,
+    and for fixed $q$ the map $p\mapsto p+q$ is continuous, that is, the preimage of a closed set is closed.
+  title: Adding ultrafilters
+- id: s2
+  output: There is $p\in S$ with $p+p=p$.
+  title: An idempotent ultrafilter
+  after:
+  - s1
+- id: s3
+  output: There are numbers as claimed.
+  title: Choose the numbers
+  after:
+  - s2
+hypotheses:
+- hypothesis: The number of colours is finite.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Ramsey/Hindman.lean
+  declaration: Arche.Lessons.Ramsey.Hindman.hindman
+  scope: For every finite colouring of the positive integers, a strictly increasing sequence has all nonempty finite
+    index sums in one colour. Using Mathlib’s compact ultrafilter space and addition, the proof checks associativity
+    and continuity, applies Zorn and two minimality arguments, then recursively extends the finite sums in the starred
+    set.

@@ -2,13 +2,33 @@ id: grp.products.false-inner-action-gives-direct-product
 kind: refuted-claim
 cluster: products
 status: draft
+title: An action by inner automorphisms gives the direct product (false)
+gist: Asks only that each element act as some conjugation, without a homomorphism choosing the conjugating
+  elements.
 body: |-
-  **False: "if every $\varphi_h$ is an inner automorphism of $N$, then $N \rtimes_\varphi H \cong N \times H$"** ([[grp.products.inner-action-gives-direct-product]] with the homomorphism $t$ dropped).
+  *The false claim*
 
-  *Why it is tempting.* Each $\varphi_h$ is $c_{n}$ for some $n \in N$, so it looks as if $H$ could be absorbed into $N$ one element at a time.
+  Let $N$ and $H$ be groups and $\varphi : H \to \operatorname{Aut}(N)$ a homomorphism. If every $\varphi_h$ is an inner automorphism of $N$, then $N \rtimes_\varphi H \cong N \times H$. This is [[grp.products.inner-action-gives-direct-product]] with the homomorphism $t$ dropped.
+
+  *Why it is tempting*
+
+  Each $\varphi_h$ is conjugation by some $n \in N$, so it looks as if $H$ could be absorbed into $N$ one element at a time.
 source:
   path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
   first: 528
   last: 540
 references:
 - grp.products.inner-action-gives-direct-product
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: It is the true theorem read one element of $H$ at a time.
+requires:
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: The claim compares $N \rtimes_\varphi H$ with the direct product.
+- atom: grp.homs.inner-automorphisms
+  capability: read
+  reason: The hypothesis is that each $\varphi_h$ is an inner automorphism.

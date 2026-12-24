@@ -1,0 +1,42 @@
+id: logic.diagonal.inseparable.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Ask the separating program about itself
+gist: The program that decides the separating set would have to give itself the wrong answer.
+body: |-
+  *The idea*
+
+  A program that separates $A$ from $B$ answers $0$ or $1$ about every number, also about its own.
+
+  *The argument*
+
+  *Step 1.* $A$ and $B$ are listable. $A$ is the domain of the computable partial function that computes $\varphi_e(e)$ and then stops if the result is $0$ and searches forever otherwise. For $B$ the argument is the same. Use [[logic.diagonal.listable]].
+
+  *Step 2.* No decidable $C$ separates them. Otherwise the function that is $1$ on $C$ and $0$ outside is $\varphi_e$ for some $e$. If $e\in C$, then $\varphi_e(e)=1$, so $e\in B$, which contradicts $B\cap C=\varnothing$. If $e\notin C$, then $\varphi_e(e)=0$, so $e\in A\subseteq C$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.inseparable
+requires:
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: Recognise listable sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $A$ and $B$ are listable.
+  title: Listable sets
+- id: s2
+  output: No decidable $C$ separates them.
+  title: No separation
+lean:
+  path: lean/Arche/Lessons/Undecidable/Inseparable.lean
+  declaration: Arche.Lessons.Undecidable.Inseparable.inseparable
+  scope: Lists the two diagonal output sets by filtering evaluation with divergence on mismatch, proves disjointness
+    by uniqueness and contradicts a separator at its indicator’s index.

@@ -1,0 +1,57 @@
+id: ring.euclid.positive.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: A positive integer factor cannot shrink the value
+gist: Multiplication by the value of the second factor can only increase or preserve the first value.
+body: |-
+  *The idea*
+
+  The crucial feature of a positive integer here is the lower bound $1$. A positive real factor such as $1/2$ could shrink a product.
+
+  *The argument*
+
+  *Step 1.* The product has at least the value of its first factor. For nonzero $a,b$ the product $ab$ is nonzero by [[ring.forced.domain]], so $d(ab)$ is defined. We have $d(b)\ge1$ by positivity. Multiplicativity [[ring.euclid.multiplicative]] therefore gives
+  $$d(ab)=d(a)d(b)\ge d(a)\cdot1=d(a),$$
+  which is the required norm inequality [[ring.euclid.norm]]. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 25
+  last: 25
+references: []
+requires:
+- atom: ring.euclid.multiplicative
+  capability: apply
+  reason: Replace the value of ab by a product to use the lower bound on d(b).
+- atom: ring.forced.domain
+  reason: Ensure the product remains an input for the multiplicative function.
+  capability: apply
+- atom: ring.euclid.norm
+  reason: Recognise the resulting lower bound as the norm inequality.
+  capability: apply
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The lower bound
+  output: The product has at least the value of its first factor.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.positive
+  scope: Natural multiplication by a positive factor bounds the first factor.
+proves: ring.euclid.positive
+hypotheses:
+- hypothesis: All values are positive integers.
+  used_in:
+  - s1
+- hypothesis: The function is multiplicative.
+  used_in:
+  - s1
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1

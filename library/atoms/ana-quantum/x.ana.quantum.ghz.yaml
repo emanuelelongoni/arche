@@ -1,0 +1,26 @@
+id: x.ana.quantum.ghz
+kind: problem
+cluster: ana-quantum
+status: draft
+title: Three players without a plan
+gist: Show that three players win a game with a shared quantum state that they cannot always win by agreement.
+body: |-
+  Three players are separated. Each one receives a letter $X$ or $Y$, and all together they receive $XXX$, $XYY$, $YXY$ or $YYX$. Each answers with $1$ or $-1$. They win if the product of the answers is $1$ for $XXX$ and $-1$ in the other three cases.
+
+  (a) Show that they cannot win in all four cases if each answer depends only on the own letter.
+
+  (b) Let them share the state $\frac1{\sqrt2}(e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1)$, and let each measure the observable $X$ or $Y$ according to the letter. Show that they always win.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.quantum.bell
+  capability: read
+  reason: Know how outcomes fixed in advance are excluded.
+exercises:
+- atom: ana.quantum.bell
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

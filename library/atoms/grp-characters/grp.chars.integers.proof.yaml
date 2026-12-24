@@ -1,0 +1,46 @@
+id: grp.chars.integers.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: Eigenvalues of integer matrices
+gist: Combine two matrices into a larger one whose eigenvalues are the sums or the products.
+body: |-
+  *The idea*
+
+  It is hard to write down a polynomial for $\alpha+\beta$. But it is easy to write down a matrix.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The characteristic polynomial of an integer matrix has integer coefficients and the leading coefficient $1$. Conversely let $\alpha^n=c_{n-1}\alpha^{n-1}+\cdots+c_0$ with integers $c_i$. Multiplication by $\alpha$ sends each entry of the vector $(1,\alpha,\ldots,\alpha^{n-1})$ to an integer combination of the entries. So this vector, which is not $0$, is an eigenvector of an integer matrix for the eigenvalue $\alpha$.
+
+  *Step 2.* Part (b) holds. Let $Mv=\alpha v$ and $Nw=\beta w$ with integer matrices $M$ and $N$ and vectors $v,w\ne0$. Consider the vector $u$ with the entries $v_iw_j$, which is not $0$. The matrix with the entries $M_{ik}N_{jl}$ in the row $(i,j)$ and the column $(k,l)$ sends $u$ to $\alpha\beta u$. The matrix with the entries $M_{ik}\delta_{jl}+\delta_{ik}N_{jl}$, where $\delta$ is $1$ for equal indices and $0$ otherwise, sends $u$ to $(\alpha+\beta)u$.
+
+  *Step 3.* Part (c) holds. Let $\frac ab$ be a root of $x^n+c_{n-1}x^{n-1}+\cdots+c_0$ with coprime integers $a$ and $b>0$. Multiply by $b^n$. Then $b$ divides $a^n$, so $b=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.integers
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Polynomials and matrices
+- id: s2
+  output: Part (b) holds.
+  title: Sums and products
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Rational numbers
+lean:
+  path: lean/Arche/Lessons/Characters/Integers.lean
+  declaration: Arche.Lessons.Characters.Integers.integers
+  scope: Proves the integer-matrix criterion by the characteristic polynomial and the power vector, then closure
+    by the product vector and two tensor matrices. The rational case uses the denominator divisibility lemma for
+    a polynomial root.

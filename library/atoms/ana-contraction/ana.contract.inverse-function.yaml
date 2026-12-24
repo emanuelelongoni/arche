@@ -1,0 +1,24 @@
+id: ana.contract.inverse-function
+kind: statement
+cluster: ana-contraction
+status: draft
+title: The inverse function theorem
+gist: If the linear approximation at a point can be inverted, so can the map near this point.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open with $n\ge1$, let $f:U\to\mathbb R^n$ be continuously differentiable, and let $a\in U$ be a point at which $Df(a)$ is invertible. There are open sets $W\subseteq U$ with $a\in W$ and $V$ with $f(a)\in V$ such that $f$ maps $W$ bijectively onto $V$. The inverse map $g:V\to W$ is continuously differentiable, and
+  $$Dg(f(x))=Df(x)^{-1}\qquad\text{for all }x\in W.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know the derivative as a linear map.
+- atom: ana.contract.banach
+  capability: read
+  reason: Know the fixed point theorem.
+relations:
+- relation: generalises
+  target: ana.deriv.inverse
+  reason: There the map has one variable.

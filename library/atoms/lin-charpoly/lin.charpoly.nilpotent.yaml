@@ -1,0 +1,24 @@
+id: lin.charpoly.nilpotent
+kind: statement
+cluster: lin-charpoly
+status: draft
+title: Nilpotent matrices and their characteristic polynomial
+gist: A matrix has a vanishing power exactly when its characteristic polynomial is the plainest possible.
+body: |-
+  Let $A$ be an $n$ by $n$ matrix over a field. The following are equivalent.
+
+  (a) $A^k=0$ for some $k\ge1$, that is, $A$ is nilpotent.
+
+  (b) $\chi_A(t)=t^n$.
+
+  (c) $A^n=0$, where for $n=0$ this holds trivially.
+
+  So a nilpotent matrix of size $n$ vanishes at the power $n$ at the latest.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Name the characteristic polynomial.

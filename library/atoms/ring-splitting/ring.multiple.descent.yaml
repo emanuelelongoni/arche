@@ -1,0 +1,29 @@
+id: ring.multiple.descent
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Removing a common factor from all exponents
+gist: An irreducible polynomial with zero derivative in characteristic $p$ comes from an irreducible of
+  smaller degree by substituting $X^p$.
+body: Let $F$ be a field [[ring.witt.field]] of prime characteristic $p$ [[ring.characteristic]]. Let
+  $f\in F[X]$ be irreducible [[ring.content.criteria]]. If $f'=0$ [[ring.multiple.derivative]], there
+  exists an irreducible $g\in F[X]$ with $f=g(X^p)$ and $\deg g<\deg f$.
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 14
+  last: 14
+references: []
+requires:
+- atom: ring.characteristic
+  capability: read
+  reason: Determine the factor by which to divide exponents.
+- atom: ring.content.criteria
+  capability: read
+  reason: Demand irreducibility before and after the contraction.
+- atom: ring.multiple.derivative
+  capability: read
+  reason: Identify the zero-derivative hypothesis allowing contraction.
+- atom: ring.witt.field
+  capability: read
+  reason: Keep the original coefficient field during contraction.

@@ -1,0 +1,21 @@
+id: lin.rank.normal-form
+kind: statement
+cluster: lin-rank
+status: draft
+title: Every matrix is an identity block with zeros around it
+gist: With free choice of coordinates on both sides, a linear map keeps only one number.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix over a field $K$, of rank $r$ [[lin.systems.rank]]. There are an invertible $m$ by $m$ matrix $P$ and an invertible $n$ by $n$ matrix $Q$ with
+  $$PAQ=J_r,$$
+  where $J_r$ is the $m$ by $n$ matrix whose entries at the positions $(1,1),\ldots,(r,r)$ are $1$ and whose other entries are $0$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Name the size of the identity block.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Allow only changes that can be undone.

@@ -1,0 +1,57 @@
+id: nt.units.pell-fraction.proof
+kind: proof
+cluster: nt-units
+status: draft
+title: The denominators of the complete quotients
+gist: The value of the quadratic form at a convergent is, up to sign, the denominator of the next complete quotient,
+  and it is one only at the end of a period.
+body: |-
+  *The idea*
+
+  Write $\alpha_k=\frac{P_k+\sqrt d}{Q_k}$ with rational $P_k,Q_k$. The numbers $Q_k$ are the values of $x^2-dy^2$, up to sign.
+
+  *The argument*
+
+  *Step 1.* $\alpha_1$ is reduced, so $a_1,a_2,\ldots$ is periodic from the beginning. We have $\alpha_1=\frac1{\sqrt d-a_0}>1$, and $\bar\alpha_1=-\frac1{\sqrt d+a_0}$ lies between $-1$ and $0$. Use (b) of [[nt.units.periodic]].
+
+  *Step 2.* For $k\ge0$ we have $p_k^2-dq_k^2=(-1)^{k+1}Q_{k+1}$. Let $P=P_{k+1}$ and $Q=Q_{k+1}$. From $\sqrt d\,(\alpha_{k+1}q_k+q_{k-1})=\alpha_{k+1}p_k+p_{k-1}$ we get, comparing rational and irrational parts, $dq_k=Pp_k+Qp_{k-1}$ and $Pq_k+Qq_{k-1}=p_k$. So
+  $$p_k^2-dq_k^2=p_k(Pq_k+Qq_{k-1})-q_k(Pp_k+Qp_{k-1})=Q(p_kq_{k-1}-p_{k-1}q_k)=(-1)^{k-1}Q.$$
+
+  *Step 3.* For $k\ge1$ we have $Q_k=1$ if and only if $l$ divides $k$, and never $Q_k=-1$. As $\alpha_k$ is reduced, $\alpha_k-\bar\alpha_k=\frac{2\sqrt d}{Q_k}>0$. If $Q_k=1$, then $-1<P_k-\sqrt d<0$, so $P_k=a_0$ and $\alpha_{k+1}=\frac1{\sqrt d-a_0}=\alpha_1$. So $l$ divides $k$. If $l$ divides $k$, then $\alpha_{k+1}=\alpha_1$ and $\alpha_k=a_k+\frac1{\alpha_1}=a_k-a_0+\sqrt d$, so $Q_k=1$.
+
+  *Step 4.* The theorem holds. By the second and the third step the pairs $(p_{jl-1},q_{jl-1})$ are solutions with the sign $(-1)^{jl}$, and no other convergents are solutions. Let $x,y\ge1$ with $x^2-dy^2=\pm1$. Then $x^2\ge dy^2-1\ge y^2$ and $\bigl|\sqrt d-\frac xy\bigr|=\frac1{y(x+y\sqrt d)}<\frac1{2y^2}$. By [[nt.units.half-square]] $\frac xy$ is a convergent, and $x,y$ have no common divisor. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.units.pell-fraction
+requires:
+- atom: nt.units.periodic
+  capability: apply
+  reason: Show that the sequence is periodic.
+- atom: nt.units.half-square
+  capability: apply
+  reason: Show that every solution is a convergent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\alpha_1$ is reduced, so $a_1,a_2,\ldots$ is periodic from the beginning.
+  title: The period
+- id: s2
+  output: For $k\ge0$ we have $p_k^2-dq_k^2=(-1)^{k+1}Q_{k+1}$.
+  title: Values at convergents
+- id: s3
+  output: For $k\ge1$ we have $Q_k=1$ if and only if $l$ divides $k$, and never $Q_k=-1$.
+  title: Denominators equal to one
+  after:
+  - s1
+- id: s4
+  output: The theorem holds.
+  title: All solutions
+  after:
+  - s2
+  - s3

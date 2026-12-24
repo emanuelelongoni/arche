@@ -1,0 +1,20 @@
+id: ring.ideals.divides
+kind: statement
+cluster: ring-ideals
+status: draft
+title: Divisibility and inclusion of principal ideals
+gist: Divisibility reverses inclusion of principal ideals, with equality for mutual divisors.
+body: |-
+  For $a,b$ in a commutative ring $R$ with identity,
+  $$a\mid b\iff(b)\subseteq(a),\qquad (a\mid b\text{ and }b\mid a)\iff(a)=(b).$$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.principal
+  capability: state
+  reason: Interpret the ideals of the two divisors.
+- atom: ring.factors.associates
+  capability: read
+  reason: Read divisibility and mutual divisibility without assuming cancellation.

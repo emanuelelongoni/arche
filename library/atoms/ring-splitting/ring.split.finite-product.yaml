@@ -1,0 +1,29 @@
+id: ring.split.finite-product
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Finite commutative rings are products of local rings
+gist: Splitting a finite commutative ring as far as possible leaves finitely many ideals, each of which is
+  a local ring.
+body: |-
+  Let $R$ be a finite commutative ring with identity. Then there are an integer $n\ge0$ and ideals $I_1,\ldots,I_n$ of $R$ with
+  $$R=I_1\oplus\cdots\oplus I_n,$$
+  such that each $I_i$ is a local ring [[ring.local]] under the operations of $R$, with an identity of its own [[ring.split.direct-sum]]. Consequently $R\cong I_1\times\cdots\times I_n$ as rings, so $R$ is a product of finitely many finite local rings.
+
+  Here $n=0$ exactly when $R$ is the zero ring, which is the product of no rings. A local ring is nonzero, so the zero ring cannot be written with one or more local factors.
+
+  For example, in $\mathbb Z/360$ the elements $225,280,216$ are idempotent, the product of any two of them is $0$, and their sum is $721=1$. The ideals they generate are isomorphic to $\mathbb Z/8$, $\mathbb Z/9$ and $\mathbb Z/5$, which are local by [[ring.local.prime-power]].
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.local
+  capability: read
+  reason: Recognise the pieces, and note that the zero ring is not one of them.
+- atom: ring.split.direct-sum
+  capability: read
+  reason: Read an ideal as a ring with its own identity, and allow a direct sum of no ideals.
+- atom: ring.local.prime-power
+  capability: read
+  reason: Recognise the three pieces of the integers modulo 360 as local rings.

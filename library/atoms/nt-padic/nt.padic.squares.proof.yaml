@@ -1,0 +1,52 @@
+id: nt.padic.squares.proof
+kind: proof
+cluster: nt-padic
+status: draft
+title: Hensel's lemma for a square root
+gist: The derivative of x² is 2x, which is a unit for odd p and has size one half for p = 2.
+body: |-
+  *The idea*
+
+  Look for a root of $X^2-u$. The derivative at $a$ is $2a$. For $p=2$ it is small, so the approximation has to be better.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $u=b^2$ with $b\in\mathbb Z_p$, the remainder of $u$ is the square of the remainder of $b$. Conversely let $a$ be an integer with $a^2\equiv u\pmod p$, and let $f=X^2-u$. Then $|f(a)|_p<1$. Since $p$ is odd and does not divide $a$, $|f'(a)|_p=|2a|_p=1$. By [[nt.padic.hensel]] there is a root.
+
+  *Step 2.* Part (b) holds. If $u=b^2$ with $b\in\mathbb Z_2$, then $b$ is a unit, so $b=1+2y$ with $y\in\mathbb Z_2$ and $u=1+4y(y+1)$. One of $y$ and $y+1$ has an even remainder, so $u\equiv1\pmod8$. Conversely let $u\equiv1\pmod8$, and take $a=1$. Then $|f(1)|_2\le\frac18<\frac14=|f'(1)|_2^2$. By [[nt.padic.hensel]] there is a root.
+
+  *Step 3.* Part (c) holds. The number $n$ is determined by $|x|_p=p^{-n}$, and then $u=p^{-n}x$. If $n=2k$ and $u=b^2$, then $x=(p^kb)^2$. Conversely if $x=y^2$ with $y=p^kb$ and a unit $b$, then $n=2k$ and $u=b^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.squares
+requires:
+- atom: nt.padic.hensel
+  capability: apply
+  reason: Find a root near an approximate one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Odd primes
+- id: s2
+  output: Part (b) holds.
+  title: The prime two
+- id: s3
+  output: Part (c) holds.
+  title: All numbers
+hypotheses:
+- hypothesis: $u$ is a unit.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Padic/Squares.lean
+  declaration: Arche.Lessons.Padic.Squares.squares
+  scope: Reduction and Newton lifting give both unit criteria, including necessity modulo eight by evenness of consecutive
+    factors. The norm determines the unique exponent and unit, yielding the field square criterion.

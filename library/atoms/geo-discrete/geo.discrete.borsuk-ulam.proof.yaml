@@ -1,0 +1,43 @@
+id: geo.discrete.borsuk-ulam.proof
+kind: proof
+cluster: geo-discrete
+status: draft
+title: Label by a large coordinate
+gist: A counterexample gives labels on a fine division that contradict the combinatorial lemma.
+body: |-
+  *The idea*
+
+  Tucker's lemma is a discrete form of this theorem.
+
+  *The argument*
+
+  Suppose that $f(x)\ne f(-x)$ for all $x$.
+
+  *Step 1.* With $n=d+1$ there are a continuous function $g:\Diamond\to\mathbb R^d$ with $g(-y)=-g(y)$ and a number $\varepsilon>0$ such that for each $y\in\Diamond$ some coordinate of $g(y)$ has an absolute value of at least $\varepsilon$. Let $g(y)=f\bigl(\frac y{|y|}\bigr)-f\bigl(-\frac y{|y|}\bigr)$. The largest absolute value of a coordinate of $g(y)$ is a continuous positive function on a compact set.
+
+  *Step 2.* This is impossible. As $g$ is uniformly continuous, there is a repeated barycentric subdivision $K$ such that the coordinates of $g$ at neighbouring vertices differ by less than $2\varepsilon$. For a vertex $v$ let $i$ be the smallest index with $|g_i(v)|\ge\varepsilon$, and let $\lambda(v)=i$ if $g_i(v)>0$ and $\lambda(v)=-i$ otherwise. Then $\lambda(-v)=-\lambda(v)$. If neighbours $v,w$ had the labels $i$ and $-i$, then $g_i(v)-g_i(w)\ge2\varepsilon$. So the assumptions of Tucker's lemma hold with $m=d$ and $n=d+1$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.discrete.borsuk-ulam
+requires:
+- atom: geo.discrete.tucker
+  capability: apply
+  reason: Find an edge with opposite labels.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $n=d+1$ there are a continuous function $g:\Diamond\to\mathbb R^d$ with $g(-y)=-g(y)$ and a number
+    $\varepsilon>0$ such that for each $y\in\Diamond$ some coordinate of $g(y)$ has an absolute value of at least
+    $\varepsilon$.
+  title: An odd function without zeros
+- id: s2
+  output: This is impossible.
+  title: The labels
+  after:
+  - s1

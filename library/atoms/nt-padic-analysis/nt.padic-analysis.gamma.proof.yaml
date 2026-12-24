@@ -1,0 +1,43 @@
+id: nt.padic-analysis.gamma.proof
+kind: proof
+cluster: nt-padic-analysis
+status: draft
+title: Wilson's theorem for prime powers
+gist: The product over all units modulo a power of p is minus one, so moving the argument by this power changes
+  the product only a little.
+body: |-
+  *The idea*
+
+  A function on the integers $n\ge2$ extends continuously to $\mathbb Z_p$ if $n\equiv n'\pmod{p^k}$ implies that the values are congruent modulo $p^k$.
+
+  *The argument*
+
+  *Step 1.* The product of $p^k$ consecutive integers, without the multiples of $p$, is $-1$ modulo $p^k$. The factors run through all units modulo $p^k$ once. Each unit cancels with its inverse, except for those with $u^2=1$. As $p$ is odd, only one of $u-1$ and $u+1$ can be divisible by $p$, so $u=\pm1$.
+
+  *Step 2.* The function exists and is unique. Let $g(n)$ be the given value for $n\ge2$. For $n'=n+p^k$ the product has additional factors with the product $-1$ modulo $p^k$, and the sign changes, since $p^k$ is odd. So $g(n')\equiv g(n)\pmod{p^k}$. This also holds for $n'=n+lp^k$. So $g$ is uniformly continuous for the $p$-adic distance, and the integers $n\ge2$ are dense in the compact space $\mathbb Z_p$.
+
+  *Step 3.* The equations hold. For integers $x\ge2$ the first one is clear from the definition. By continuity it holds for all $x\in\mathbb Z_p$, since the units form an open and closed set. From $\Gamma_p(2)=1$ one gets $\Gamma_p(1)=-1$ and $\Gamma_p(0)=1$. Let $h(x)=\Gamma_p(x)\Gamma_p(1-x)$. If $x$ is a unit, then $\Gamma_p(1-x)=x\,\Gamma_p(-x)$, so $h(x+1)=-x\,\Gamma_p(x)\Gamma_p(-x)=-h(x)$. If $x$ is not a unit, then $\Gamma_p(1-x)=-\Gamma_p(-x)$ and $\Gamma_p(x+1)=-\Gamma_p(x)$, so $h(x+1)=h(x)$. From $h(1)=\Gamma_p(1)\Gamma_p(0)=-1$ follows (b) for all integers $x\ge1$: the sign changes in each step from $x$ to $x+1$ except if $x$ is divisible by $p$, and $(-1)^r$ does the same, since $(-1)^p=-1=(-1)^1$. Both sides of (b) are continuous. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.padic-analysis.gamma
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The product of $p^k$ consecutive integers, without the multiples of $p$, is $-1$ modulo $p^k$.
+  title: Products over a full period
+- id: s2
+  output: The function exists and is unique.
+  title: The continuous extension
+  after:
+  - s1
+- id: s3
+  output: The equations hold.
+  title: The equations
+  after:
+  - s2

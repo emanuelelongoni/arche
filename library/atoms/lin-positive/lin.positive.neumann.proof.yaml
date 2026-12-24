@@ -1,0 +1,53 @@
+id: lin.positive.neumann.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: The geometric series
+gist: The partial sums form a Cauchy sequence, and multiplying by I − A leaves a term that tends to zero.
+body: |-
+  *The idea*
+
+  For numbers $(1-a)(1+a+\cdots+a^k)=1-a^{k+1}$. The same calculation holds for a matrix, because its powers commute.
+
+  *The argument*
+
+  *Step 1.* The partial sums $S_k=I+A+\cdots+A^k$ converge. For $l<k$ we have $\|S_k-S_l\|\le\sum_{i=l+1}^k\|A\|^i$, which tends to $0$ as $l$ grows. The matrices form a space of finite dimension, so a Cauchy sequence converges.
+
+  *Step 2.* The limit $S$ satisfies $(I-A)S=S(I-A)=I$. We have $(I-A)S_k=S_k(I-A)=I-A^{k+1}$, and $\|A^{k+1}\|\le\|A\|^{k+1}$ tends to $0$. Multiplication by a fixed matrix is continuous. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.neumann
+requires:
+- atom: lin.positive.neumann
+  capability: read
+  reason: Know the condition on the norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The partial sums $S_k=I+A+\cdots+A^k$ converge.
+  title: The series converges
+- id: s2
+  output: The limit $S$ satisfies $(I-A)S=S(I-A)=I$.
+  title: The sum is the inverse
+  after:
+  - s1
+hypotheses:
+- hypothesis: The norm is submultiplicative.
+  used_in:
+  - s1
+- hypothesis: $\|A\|<1$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Positive/Powers.lean
+  declaration: Arche.Lessons.Positive.Powers.neumann
+  scope: In any finite-dimensional complex normed algebra, geometric comparison from exponent one gives convergence
+    by completeness. Both finite telescoping identities pass to the limit, giving a unit whose inverse is the series
+    sum.

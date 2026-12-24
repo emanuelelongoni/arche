@@ -1,0 +1,16 @@
+id: ring.maximal.existence
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: When maximal ideals exist
+gist: A commutative ring with identity has a maximal ideal exactly when it is nonzero.
+body: |-
+  For a commutative ring $R$ with identity, there exists a maximal ideal of $R$ if and only if $1\ne0$ in $R$.
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Exclude the whole ring even when it is a singleton.

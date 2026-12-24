@@ -1,0 +1,35 @@
+id: geo.surfaces.polyhedra.proof
+kind: proof
+cluster: geo-surfaces
+status: draft
+title: Count the angles triangle by triangle
+gist: The sum of all angles is π times the number of triangles, and the number of sides is three halves of this
+  number.
+body: |-
+  *The idea*
+
+  Add all angles in two ways: by corners and by triangles.
+
+  *The argument*
+
+  *Step 1.* The formula holds. The sum of all angles is $\pi F$. So $\sum_p\delta(p)=2\pi V-\pi F$. Each triangle has three sides and each side belongs to two triangles, so $3F=2E$. So $-\pi F=2\pi F-3\pi F=2\pi F-2\pi E$. For the surface of a convex polyhedron, whose faces are first divided into triangles, $V-E+F=2$ by Euler's formula. $\blacksquare$
+
+  *Remarks*
+
+  The surface need not lie in space. The statement concerns only the triangles and the way in which they are glued. The number $\delta(p)$ plays the role of the Gauss curvature: it can be measured inside the surface.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.surfaces.polyhedra
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The formula holds.
+  title: Counting

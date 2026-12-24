@@ -1,0 +1,46 @@
+id: prob.limits.zero-one.proof
+kind: proof
+cluster: prob-limits
+status: draft
+title: Independent of itself
+gist: A tail event is independent of all variables together, and so of itself.
+body: |-
+  *The idea*
+
+  If $A$ is independent of $A$, then $P(A)=P(A)^2$.
+
+  *The argument*
+
+  Let $A\in\mathcal T$.
+
+  *Step 1.* $A$ is independent of every event of the form $B=\{X_1\in B_1,\ldots,X_n\in B_n\}$. The events $\{X_{n+1}\in C_1,\ldots,X_{n+m}\in C_m\}$ are independent of $B$. They form a family that is closed under intersections and generates $\mathcal T_n$. Both $C\mapsto P(B\cap C)$ and $C\mapsto P(B)P(C)$ are finite measures on $\mathcal T_n$ that agree on this family and on the whole space. So by [[ana.measure.generator]] they are equal. And $A\in\mathcal T_n$.
+
+  *Step 2.* $A$ is independent of itself. The events $B$ of the first step, for all $n$, are closed under intersections and generate the smallest $\sigma$-algebra for which all $X_i$ are measurable. The same argument for the measures $B\mapsto P(A\cap B)$ and $B\mapsto P(A)P(B)$ shows that they are equal on it. This $\sigma$-algebra contains $A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.zero-one
+requires:
+- atom: ana.measure.generator
+  capability: apply
+  reason: Extend independence from simple events to all events.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $A$ is independent of every event of the form $B=\{X_1\in B_1,\ldots,X_n\in B_n\}$.
+  title: Independent of finitely many
+- id: s2
+  output: $A$ is independent of itself.
+  title: Independent of all
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LimitTheorems/ZeroOne.lean
+  declaration: Arche.Lessons.LimitTheorems.ZeroOne.tailEvent
+  scope: Independent coordinate σ-fields generate the tails. Extending cylinder independence first on the tail and
+    then on the full generated σ-field gives self-independence and the zero-one conclusion.

@@ -1,0 +1,30 @@
+id: dev.grp.actions.n-factorial.small-index.check-05
+development: dev.grp.actions.n-factorial.small-index
+about:
+  atom: grp.actions.n-factorial
+capability: apply
+form: table
+question: |-
+  In each row $G$ is a finite group of the given order, $H$ is a subgroup of the given order, $n = [G : H]$, and $N$ is the core of $H$. The index $[H : N]$ divides $(n-1)!$ and divides $|H|$, so it divides their greatest common divisor. Fill in the three numbers.
+table:
+  columns: ["$n$", "$(n-1)!$", "Greatest common divisor of $(n-1)!$ and $|H|$"]
+  rows:
+  - label: "$|G| = 12$, $|H| = 4$"
+    answers: [3, 2, 2]
+  - label: "$|G| = 36$, $|H| = 9$"
+    answers: [4, 6, 3]
+  - label: "$|G| = 75$, $|H| = 25$"
+    answers: [3, 2, 1]
+  - label: "$|G| = 56$, $|H| = 8$"
+    answers: [7, 720, 8]
+explanation: |-
+  The index is $|G| / |H|$: $3$, $4$, $3$ and $7$. The factorials are $2! = 2$, $3! = 6$, $2! = 2$ and $6! = 720$. The greatest common divisors are $\gcd(2, 4) = 2$, $\gcd(6, 9) = 3$, $\gcd(2, 25) = 1$ and $\gcd(720, 8) = 8$.
+
+  So in the first row $[H:N]$ is $1$ or $2$, and section 1 showed both: $1$ for $V$ in $A_4$ and $2$ for $K$ in $D_6$. In the second row $[H:N]$ is $1$ or $3$, so the core has order $9$ or $3$; the table does not say whether both occur. In the third row $[H:N] = 1$. In the fourth the bound is $|H|$ itself.
+lean:
+  path: lean/Arche/Developments/ActionsNFactorialSmallIndex/Check05.lean
+  declaration: Arche.Developments.ActionsNFactorialSmallIndex.Check05.certificate
+  scope: "All twelve entries, the index formula and divisibility of the relative core index by the stated gcd for every finite group. The examples of attainment in the explanation are outside the table."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

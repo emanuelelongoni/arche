@@ -1,0 +1,43 @@
+id: lin.inequalities.ky-fan.proof
+kind: proof
+cluster: lin-inequalities
+status: draft
+title: Weights between zero and one
+gist: The sum is a weighted sum of all eigenvalues with weights at most one and total weight k, and such a sum is
+  largest if the first k get full weight.
+body: |-
+  *The idea*
+
+  Each vector distributes the weight $1$ over the eigenvalues. Because the vectors are orthonormal, no eigenvalue gets more than $1$ in total.
+
+  *The argument*
+
+  *Step 1.* The formula for the maximum holds. Let $e_1,\ldots,e_n$ be an orthonormal basis with $Ae_j=\lambda_je_j$, and let $w_j=\sum_{i\le k}|\langle u_i,e_j\rangle|^2$. Then $\sum_i\langle Au_i,u_i\rangle=\sum_jw_j\lambda_j$. We have $0\le w_j\le|e_j|^2=1$ by Bessel's inequality, and $\sum_jw_j=\sum_i|u_i|^2=k$. So
+  $$\sum_jw_j\lambda_j-k\lambda_k=\sum_jw_j(\lambda_j-\lambda_k)\le\sum_{j\le k}(\lambda_j-\lambda_k).$$
+  For $u_i=e_i$ there is equality.
+
+  *Step 2.* The two inequalities hold. For a fixed orthonormal system the sum $\sum\langle(A+B)u_i,u_i\rangle$ is the sum of the ones for $A$ and $B$. Take a system for which the left side is the maximum. The second inequality is the first one for $tA$ and $(1-t)B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: lin.inequalities.ky-fan
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula for the maximum holds.
+  title: Weights
+- id: s2
+  output: The two inequalities hold.
+  title: Convexity
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Inequalities/KyFan.lean
+  declaration: Arche.Lessons.Inequalities.KyFan.fan
+  scope: Bessel and Parseval bound the weights, and the leading eigenvectors attain the maximum. A maximising system
+    for the sum gives subadditivity, then nonnegative scaling gives convexity.

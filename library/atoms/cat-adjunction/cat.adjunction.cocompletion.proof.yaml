@@ -1,0 +1,65 @@
+id: cat.adjunction.cocompletion.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: There is only one possible formula
+gist: The value on a presheaf must be a colimit of values of F, and this formula is a left adjoint.
+body: |-
+  *The idea*
+
+  As $P$ is the colimit of the $y(c)$ over its elements, $L(P)$ must be the colimit of the $F(c)$ over the same diagram.
+
+  *The argument*
+
+  *Step 1.* The functor $N$ has a left adjoint $L$, with $L(P)$ the colimit of $(c,x)\mapsto F(c)$ over the category of elements of $P$. An arrow $L(P)\to E$ is a family of arrows $g_{(c,x)}:F(c)\to E$ with $g_{(c,x'f)}=g_{(c',x')}F(f)$ for all $f:c\to c'$ and $x'\in P(c')$. This is the same as a natural transformation $P\to N(E)$, which sends $x\in P(c)$ to $g_{(c,x)}\in\mathcal E(Fc,E)$. The bijection is natural in $E$. So $L(P)$ represents the functor $E\mapsto\operatorname{Hom}(P,N(E))$. Use [[cat.adjunction.four-forms]]. By [[cat.adjunction.limits]] $L$ preserves colimits.
+
+  *Step 2.* We have $Ly\cong F$. By the lemma of Yoneda the arrows $L(y(c))\to E$ correspond to the arrows $y(c)\to N(E)$ and so to the elements of $N(E)(c)=\mathcal E(Fc,E)$, naturally in $E$ and in $c$. So $L(y(c))\cong F(c)$, naturally in $c$.
+
+  *Step 3.* $L$ is unique up to isomorphism. Let $L'$ preserve small colimits and $L'y\cong F$. By [[cat.adjunction.density]] $L'(P)$ is a colimit of the diagram $(c,x)\mapsto L'y(c)\cong F(c)$. So there is an isomorphism $L(P)\to L'(P)$ that respects the arrows from all $F(c)$. For an arrow $\alpha:P\to P'$ both ways from $L(P)$ to $L'(P')$ agree on every $F(c)$, so the isomorphism is natural. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.cocompletion
+requires:
+- atom: cat.adjunction.density
+  capability: apply
+  reason: Write a presheaf as a colimit.
+- atom: cat.adjunction.four-forms
+  capability: apply
+  reason: Build a left adjoint from representing objects.
+- atom: cat.adjunction.limits
+  capability: apply
+  reason: Know that a left adjoint preserves colimits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functor $N$ has a left adjoint $L$, with $L(P)$ the colimit of $(c,x)\mapsto F(c)$ over the category
+    of elements of $P$.
+  title: A left adjoint
+- id: s2
+  output: We have $Ly\cong F$.
+  title: The values on representable presheaves
+  after:
+  - s1
+- id: s3
+  output: $L$ is unique up to isomorphism.
+  title: Uniqueness
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\mathcal E$ has all small colimits.
+  used_in:
+  - s1
+- hypothesis: $\mathcal C$ is small.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Adjunctions/Cocompletion.lean
+  declaration: Arche.Lessons.Adjunctions.Cocompletion.cocompletion
+  scope: The elements colimits represent maps into the nerve, giving the adjunction and preservation of small colimits.
+    Yoneda identifies the restriction, and transporting the density cocone proves uniqueness naturally in the presheaf.

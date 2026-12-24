@@ -1,0 +1,23 @@
+id: comb.probabilistic.random-choice
+kind: statement
+cluster: comb-probabilistic
+status: draft
+title: Dependent random choice
+gist: In a dense graph the common neighbours of a few random vertices form a set in which all small groups have
+  many common neighbours.
+body: |-
+  Let $G$ be a graph with $n\ge1$ vertices and $e$ edges, and let $d=\frac{2e}n$ be the mean degree.
+
+  (a) Let $a\ge0$ be real and let $r,t,m\ge1$ be integers with
+  $$\frac{d^t}{n^{t-1}}-\binom nr\Bigl(\frac mn\Bigr)^t\ge a.$$
+  Then there is a set $U$ of at least $a$ vertices such that every $r$ elements of $U$ have at least $m$ common neighbours.
+
+  (b) (Füredi) Let $H$ be a bipartite graph with the sides $A$ and $B$ in which each vertex of $B$ has at most $r$ neighbours, and $|A|\ge r\ge1$. There is a constant $c$ such that every graph with $n$ vertices and mean degree at least $c\,n^{1-1/r}$ contains $H$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.expectation
+  capability: read
+  reason: Use means of counts.

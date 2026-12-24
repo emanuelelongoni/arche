@@ -1,0 +1,40 @@
+id: x.top.haar.clebsch-gordan.solution
+kind: solution
+cluster: top-haar
+status: draft
+title: Multiply the characters
+gist: Characters determine representations, and a product of a sum of exponentials with a quotient of sines can
+  be added up.
+body: |-
+  *The answer*
+
+  The formula holds, and $V_n$ comes from the quotient group exactly for even $n$.
+
+  *The argument*
+
+  *Step 1.* We have $V_m\otimes V_n\cong\bigoplus_{k=0}^nV_{m+n-2k}$. The character of the tensor product is the product. For $0<\theta<\pi$
+  $$\chi_m\chi_n=\frac{e^{i(m+1)\theta}-e^{-i(m+1)\theta}}{2i\sin\theta}\sum_{k=0}^ne^{i(n-2k)\theta}=\sum_{k=0}^n\frac{\sin(m+n-2k+1)\theta}{\sin\theta}.$$
+  For the second equation replace $k$ by $n-k$ in the part with $e^{-i(m+1)\theta}$. All indices $m+n-2k$ are at least $m-n\ge0$. By [[top.haar.orthogonality]] representations with equal characters are isomorphic.
+
+  *Step 2.* The matrix $-1$ acts on $V_n$ by $(-1)^n$. So $V_n$ is a representation of the quotient exactly if $n$ is even. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.top.haar.clebsch-gordan
+requires:
+- atom: top.haar.orthogonality
+  capability: apply
+  reason: Conclude from equal characters.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $V_m\otimes V_n\cong\bigoplus_{k=0}^nV_{m+n-2k}$.
+  title: The product
+- id: s2
+  output: The matrix $-1$ acts on $V_n$ by $(-1)^n$.
+  title: The quotient group

@@ -3,15 +3,26 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  Let $H\le G$. The rule $a\cdot xH=axH$ is a well-defined transitive left action on $G/H$. The stabiliser of $xH$ is $xHx^{-1}$, and the permutation acting by $a$ has inverse the one acting by $a^{-1}$.
+  Let $H$ be a subgroup of a group $G$, and let $G/H$ be the set of left cosets of $H$ ([[grp.cosets.coset-space]]). An element $a$ of $G$ is made to move a coset by multiplying it on the left: $a \cdot xH = axH$. A coset can have several names $xH$, so the first thing to be said is that the rule does not depend on the name.
+
+  (a) *The rule is well defined.* If $xH = yH$, then $axH = ayH$ for every $a \in G$.
+
+  (b) *It is a left action of $G$ on $G/H$.* For all $a, b, x \in G$, $e \cdot xH = xH$ and $a \cdot (b \cdot xH) = (ab) \cdot xH$. The permutation of $G/H$ by which $a$ acts has as its inverse the one by which $a^{-1}$ acts.
+
+  (c) *It is transitive* ([[grp.actions.transitive-action]]). Every coset is $xH = x \cdot H$, so the orbit of the coset $H$ is all of $G/H$.
+
+  (d) *The stabilisers are the conjugates of $H$.* The stabiliser of the coset $xH$ is $xHx^{-1}$ ([[grp.actions.stabiliser]]); in particular the stabiliser of the coset $H$ is $H$.
+
+  These are the conclusions of [[grp.actions.coset-action]] apart from the one about the kernel of the action.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 156
   last: 166
 references:
-- grp.cosets.coset-space
-- grp.actions.transitive-action
+- grp.actions.coset-action
 - grp.actions.stabiliser
+- grp.actions.transitive-action
+- grp.cosets.coset-space
 requires:
 - atom: grp.cosets.coset-space
   capability: read
@@ -22,7 +33,13 @@ requires:
 - atom: grp.actions.stabiliser
   capability: read
   reason: The formula identifies which elements fix a coset.
+- atom: grp.actions.action
+  capability: read
+  reason: The rule is asserted to satisfy the two laws of a left action.
 relations:
 - relation: specialises
   target: grp.actions.coset-action
   reason: This records the action and stabilisers without the separate kernel calculation.
+title: Left multiplication on cosets is a transitive action
+gist: Multiplying a representative on the left moves the left cosets of a subgroup transitively, and the stabiliser
+  of a coset is a conjugate of the subgroup.

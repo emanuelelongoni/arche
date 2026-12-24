@@ -1,0 +1,55 @@
+id: logic.degrees.randomness.proof
+kind: proof
+cluster: logic-degrees
+status: draft
+title: Collect all tests with small weights
+gist: List all candidates for tests, stop each one before it becomes too large, and take the union with a shifted
+  index.
+body: |-
+  *The idea*
+
+  One cannot decide whether a listable set gives a test. But one can force it to be one.
+
+  *The argument*
+
+  *Step 1.* There is a listable set of triples $(e,n,\sigma)$ such that for each $e$ the sets $V_n^e=\bigcup[\sigma]$ form a test and each test is one of them. List the pairs $(n,\sigma)$ in the $e$-th listable set. Accept a new pair only if the measure of the union of the $[\sigma]$ accepted so far for this $n$ remains at most $2^{-n}$. This is a computation with finitely many fractions. If the $e$-th set gives a test, all pairs are accepted.
+
+  *Step 2.* Part (a) holds. Let $U_n=\bigcup_{e\ge0}V^e_{n+e+1}$. This is a test, since the measure of $U_n$ is at most $\sum_e2^{-n-e-1}=2^{-n}$. If a sequence is in $V^e_n$ for all $n$, it is in all $U_n$.
+
+  *Step 3.* Part (b) holds. The set $\bigcap U_n$ has the measure $0$, and by (a) the random sequences are those outside it. If $x$ is computable, let $V_n=[\sigma]$ with the beginning $\sigma$ of $x$ of length $n$. This is a test, and $x$ lies in all $V_n$.
+
+  *Step 4.* Part (c) holds. The set $U_1$ has at most the measure $\frac12$. Let $T$ be the set of the $\sigma$ such that no $[\tau]$ with $\tau$ a beginning of $\sigma$ is listed for $U_1$ within $|\sigma|$ steps. This is a decidable tree. Its paths are the sequences outside $U_1$. There are some, so $T$ is infinite, and all of them are random. Use [[logic.degrees.trees]] (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.degrees.randomness
+requires:
+- atom: logic.degrees.trees
+  capability: apply
+  reason: Find a simple path in a tree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a listable set of triples $(e,n,\sigma)$ such that for each $e$ the sets $V_n^e=\bigcup[\sigma]$
+    form a test and each test is one of them.
+  title: A list of all tests
+- id: s2
+  output: Part (a) holds.
+  title: The universal test
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Measure and computable sequences
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: A simple random sequence
+  after:
+  - s2

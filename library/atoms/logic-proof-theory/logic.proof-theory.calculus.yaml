@@ -1,0 +1,30 @@
+id: logic.proof-theory.calculus
+kind: statement
+cluster: logic-proof-theory
+status: draft
+title: Proofs without detours
+gist: Every valid formula has a proof in which only parts of the formula occur, so lemmas that are later cancelled
+  are never needed.
+body: |-
+  Consider a countable first-order language without equality. Formulas are built from atoms $R(t_1,\ldots,t_k)$ and negated atoms with $\land,\lor,\forall,\exists$. The *negation* $\neg A$ of any formula is formed by exchanging atoms with negated atoms, $\land$ with $\lor$ and $\forall$ with $\exists$. There are infinitely many additional constants, the *parameters*. A *sequent* $\Gamma$ is a finite set of closed formulas, read as their disjunction. $\Gamma,A$ means $\Gamma\cup\{A\}$. The rules are:
+
+  - $\Gamma,P,\neg P$ is provable for closed atoms $P$.
+  - From $\Gamma,A$ and $\Gamma,B$ follows $\Gamma,A\land B$. From $\Gamma,A,B$ follows $\Gamma,A\lor B$.
+  - From $\Gamma,A(c)$ follows $\Gamma,\forall x\,A(x)$, if the parameter $c$ does not occur in $\Gamma$ or $A(x)$.
+  - From $\Gamma,A(t)$ follows $\Gamma,\exists x\,A(x)$ for each closed term $t$.
+
+  The *cut* is the further rule: from $\Gamma,A$ and $\Gamma,\neg A$ follows $\Gamma$.
+
+  (a) A sequent is true in all structures if and only if it is provable without the cut.
+
+  (b) (Gentzen) Every sequent that is provable with cuts is provable without them.
+
+  (c) In a proof without cuts of $\Gamma$ there occur only formulas that arise from parts of formulas in $\Gamma$ by inserting closed terms for variables.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.models.structure
+  capability: read
+  reason: Know formulas and structures.

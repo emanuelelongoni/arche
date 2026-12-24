@@ -1,0 +1,41 @@
+id: x.comb.count.no-neighbours.solution
+kind: solution
+cluster: comb-counting
+status: draft
+title: A long tile for each chosen number
+gist: Each chosen number together with the free place behind it is a tile of length two.
+body: |-
+  *The answer*
+
+  We have $a_n=F_{n+2}$. For $n=0,1,2,3,4$ this gives $1,2,3,5,8$.
+
+  *The argument*
+
+  *Step 1.* The subsets correspond to the tilings of a strip of length $n+1$ with tiles of length $1$ and $2$. For each $i$ in the subset put a tile of length $2$ on the places $i$ and $i+1$. Since there are no neighbours, these tiles do not overlap, and the last one ends at $n+1$ at most. Fill the rest with tiles of length $1$. The first places of the long tiles give back the subset. By [[comb.count.fibonacci]] there are $F_{n+2}$ tilings. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.count.no-neighbours
+requires:
+- atom: comb.count.fibonacci
+  capability: apply
+  reason: Count tilings of a strip.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The subsets correspond to the tilings of a strip of length $n+1$ with tiles of length $1$ and $2$.
+  title: From subsets to tilings
+hypotheses:
+- hypothesis: The subset contains no neighbours.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Counting/Fibonacci.lean
+  declaration: Arche.Lessons.Counting.Fibonacci.subsets
+  scope: Zero-based independent subsets are the domino-start encoding of tilings of length n+1. The count and all
+    five initial values follow.

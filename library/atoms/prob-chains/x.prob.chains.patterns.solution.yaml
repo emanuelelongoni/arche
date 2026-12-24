@@ -1,0 +1,45 @@
+id: x.prob.chains.patterns.solution
+kind: solution
+cluster: prob-chains
+status: draft
+title: Remember the last throw
+gist: A chain with three states describes how much of the pattern is already there.
+body: |-
+  *The answer*
+
+  It takes $6$ throws for two heads, and $4$ throws for heads and tails.
+
+  *The argument*
+
+  Let the states be: nothing useful yet; the last throw was heads; the pattern has appeared. Let $u$ and $v$ be the expected numbers of further throws in the first two states. They are finite, as the pattern can be completed from each state. Use [[prob.chains.hitting]].
+
+  *Step 1.* For two heads $u=6$. We have $u=1+\frac12v+\frac12u$ and $v=1+\frac12u$, because tails leads back to the beginning. So $u=2+v=3+\frac12u$.
+
+  *Step 2.* For heads and tails $u=4$. Now $u=1+\frac12v+\frac12u$ and $v=1+\frac12v$, because after heads another heads loses nothing. So $v=2$ and $u=4$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.prob.chains.patterns
+requires:
+- atom: prob.chains.hitting
+  capability: apply
+  reason: Solve the equations for the expected times.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For two heads $u=6$.
+  title: Two heads
+- id: s2
+  output: For heads and tails $u=4$.
+  title: Heads and tails
+lean:
+  path: lean/Arche/Lessons/MarkovChains/Patterns.lean
+  declaration: Arche.Lessons.MarkovChains.Patterns.patterns
+  scope: The three-state fair-coin chains encode the two possible resets after a failed second toss. Reachability
+    gives finite tail sums and the first-step equations yield means six and four, taking the suffix-state encoding
+    as the model.

@@ -1,0 +1,41 @@
+id: ana.sobolev.poincare.proof
+kind: proof
+cluster: ana-sobolev
+status: draft
+title: Integrate the derivative along lines
+gist: The difference of two values is an integral of derivatives along segments parallel to the axes.
+body: |-
+  *The idea*
+
+  A function that starts at zero can become large only if its derivative is large somewhere.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $f\in\mathcal D(U)$, extended by $0$. For $x\in U$ we have $|f(x)|^p=\bigl|\int_a^{x_1}\partial_1f(t,x_2,\ldots)\,dt\bigr|^p\le d^{p-1}\int_a^{a+d}|\partial_1f(t,x_2,\ldots)|^p\,dt$. Integrate over $x_1$ from $a$ to $a+d$ and over the other coordinates. This gives $\|f\|_p^p\le d^p\|\partial_1f\|_p^p$, which passes to limits in $W^{1,p}$.
+
+  *Step 2.* Part (b) holds. For $x,y\in Q$ go from $y$ to $x$ by changing one coordinate after the other. This gives
+  $$|f(x)-f(y)|\le\sum_{i=1}^n\int|\partial_if(x_1,\ldots,x_{i-1},t,y_{i+1},\ldots,y_n)|\,dt,$$
+  where $t$ runs through the interval of length $d$ for the $i$-th coordinate. So $|f(x)-f(y)|^p\le n^{p-1}d^{p-1}\sum_i\int|\partial_if(\ldots)|^p\,dt$. Integrate over $x$ and $y$. In the $i$-th term the integrand does not depend on the $n+1$ variables $x_i,\ldots,x_n,y_1,\ldots,y_i$. So
+  $$\int_Q\int_Q|f(x)-f(y)|^p\,dx\,dy\le n^{p-1}d^{p-1}\,d^{n+1}\sum_i\int_Q|\partial_if|^p.$$
+  As $|f(x)-m|^p\le\frac1{d^n}\int_Q|f(x)-f(y)|^p\,dy$, divide by $d^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.sobolev.poincare
+requires:
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Bound the power of an integral by the integral of the power.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Zero at the boundary
+- id: s2
+  output: Part (b) holds.
+  title: Mean zero

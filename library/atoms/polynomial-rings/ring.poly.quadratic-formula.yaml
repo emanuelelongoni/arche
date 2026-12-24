@@ -1,0 +1,19 @@
+id: ring.poly.quadratic-formula
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: The quadratic formula with every square root
+gist: When $2$ and the leading coefficient are units, solutions correspond bijectively to all square roots
+  of the discriminant.
+body: |-
+  Let $R$ be a commutative ring with identity [[ring.divisors.ring]], and $a,b,c\in R$. Assume $2$ and $a$ are units, meaning each has a multiplicative inverse. Then $2a$ is a unit. With $\Delta=b^2-4ac$, we have
+  $$ax^2+bx+c=0\quad\Longleftrightarrow\quad (2ax+b)^2=\Delta.$$
+  The map $x\mapsto 2ax+b$ gives a bijection from solutions to all $s$ with $s^2=\Delta$. Its inverse sends $s$ to $(2a)^{-1}(s-b)$.
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Work with an identity and assume multiplication also commutes.

@@ -1,0 +1,37 @@
+id: x.nt.transc.e-plus-pi.solution
+kind: solution
+cluster: nt-transcendence
+status: draft
+title: A quadratic equation
+gist: If both numbers were algebraic, e would be the root of a quadratic equation with algebraic coefficients.
+body: |-
+  *The answer*
+
+  Look at the polynomial with the roots $e$ and $\pi$.
+
+  *The argument*
+
+  *Step 1.* The two numbers are not both algebraic. The number $e$ is a root of $(x-e)(x-\pi)=x^2-(e+\pi)x+e\pi$. A root of a polynomial with algebraic leading coefficient $1$ and algebraic coefficients is algebraic, because algebraic extensions of algebraic extensions are algebraic. So if both coefficients were algebraic, $e$ would be algebraic, against [[nt.transc.e]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.nt.transc.e-plus-pi
+requires:
+- atom: nt.transc.e
+  capability: apply
+  reason: Exclude that e is algebraic.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two numbers are not both algebraic.
+  title: The equation
+lean:
+  path: lean/Arche/Lessons/Transcendence/EPlusPi.lean
+  declaration: Arche.Lessons.Transcendence.EPlusPi.sumOrProduct
+  scope: If the sum and product were algebraic, their monic quadratic would make e algebraic over the field of real
+    algebraic numbers. Transitivity contradicts Hermite’s result.

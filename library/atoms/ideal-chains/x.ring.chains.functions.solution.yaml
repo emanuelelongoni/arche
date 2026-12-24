@@ -1,0 +1,87 @@
+id: x.ring.chains.functions.solution
+kind: solution
+cluster: ideal-chains
+status: draft
+title: Move a vanishing half-line
+gist: Continuous functions vanishing on right half-lines give strict ascent, and left half-lines give strict
+  descent.
+body: |-
+  *The answer*
+
+  Neither condition holds. The smaller the set where every function must vanish, the larger the ideal. To prove strictness we need a continuous function that starts rising exactly at a chosen endpoint. Taking the positive part of a line achieves this without a jump.
+
+  *The argument*
+
+  *Step 1.* For $S\subseteq\mathbb R$, $V(S)=\{f\in C(\mathbb R): f(x)=0\text{ for every }x\in S\}$ is a two-sided ideal. Pointwise sums, negatives and products [[ring.divisors.functions]] preserve continuity, and the identity is the constant function $1$. Vanishing on $S$ is preserved by sums and negatives and holds for the zero function. For $f\in V(S)$ and arbitrary $g\in C(\mathbb R)$, each $x\in S$ gives $g(x)f(x)=f(x)g(x)=0$. This verifies both absorption laws [[ring.split.ideals]]. If $S\subseteq T$, vanishing on $T$ implies vanishing on $S$, so $V(T)\subseteq V(S)$.
+
+  *Step 2.* $I_n=V([n,\infty))$ increases strictly with $n$. We quote that the maximum of two continuous real functions is continuous. Fix natural numbers $i<j$. Since $[j,\infty)\subseteq[i,\infty)$ we have $I_i\subseteq I_j$. The continuous function $u(x)=\max\{j-x,0\}$ satisfies
+  $$u(x)=0\quad(x\ge j),\qquad u(i)=j-i>0.$$
+  Thus $u\in I_j\setminus I_i$. For example, from $2$ to $3$ the function $\max\{3-x,0\}$ vanishes from $3$ onwards but has value $1$ at $2$.
+
+  *Step 3.* $J_n=V((-\infty,n])$ decreases strictly with $n$. Now $(-\infty,i]\subseteq(-\infty,j]$ for $i<j$, giving $J_j\subseteq J_i$. The function $v(x)=\max\{x-i,0\}$ satisfies
+  $$v(x)=0\quad(x\le i),\qquad v(j)=j-i>0.$$
+  Thus $v\in J_i\setminus J_j$.
+
+  *Step 4.* $C(\mathbb R)$ fails ACC and DCC. At any proposed stopping index $i$, take $j=i+1$. The first witness rules out equality of successive $I$ terms and the second rules it out for the $J$ terms. This contradicts each stabilisation test [[ring.chains.conditions]]. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.functions
+  capability: read
+  reason: Use the pointwise product to verify absorption.
+- atom: ring.split.ideals
+  capability: read
+  reason: Check all ideal conditions on the vanishing set.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Translate strict changes of the two sequences into failures of ACC and DCC.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: vanish
+  title: Verify ideal closure
+  output: 'For $S\subseteq\mathbb R$, $V(S)=\{f\in C(\mathbb R): f(x)=0\text{ for every }x\in S\}$ is a two-sided
+    ideal.'
+- id: right
+  title: Move the right half-line
+  output: $I_n=V([n,\infty))$ increases strictly with $n$.
+  after:
+  - vanish
+- id: left
+  title: Move the left half-line
+  output: $J_n=V((-\infty,n])$ decreases strictly with $n$.
+  after:
+  - vanish
+- id: fail
+  title: Test stabilisation
+  output: $C(\mathbb R)$ fails ACC and DCC.
+  after:
+  - right
+  - left
+hypotheses:
+- hypothesis: The operations on continuous real functions are pointwise.
+  used_in:
+  - vanish
+- hypothesis: The domain and codomain are the real line with the usual topology.
+  used_in:
+  - right
+  - left
+- hypothesis: All natural numbers are allowed as endpoints.
+  used_in:
+  - right
+  - left
+  - fail
+lean:
+  path: lean/Arche/Lessons/Rings/ExtremalIdeals.lean
+  declaration: Arche.ExtremalIdeals.functions
+  scope: vanish builds two-sided ideals. functions proves both strict orders with continuous maxima and rules
+    out both chain conditions.
+solves: x.ring.chains.functions
+annotations:
+  quoted:
+  - Pointwise sums, negatives, products and maxima of continuous real functions are continuous.

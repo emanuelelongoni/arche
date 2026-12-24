@@ -1,0 +1,62 @@
+id: logic.lambda.numerals.proof
+kind: proof
+cluster: logic-lambda
+status: draft
+title: Follow the definition of computable functions
+gist: Successor, pairs and a test for zero are easy terms, recursion is iteration on pairs, and search is a fixed
+  point.
+body: |-
+  *The idea*
+
+  The number $c_n$ applied to $f$ and $x$ gives $f$ applied $n$ times to $x$. So numbers are loops.
+
+  *The argument*
+
+  *Step 1.* There are terms for the successor, for pairs and for the test for zero. Let $S=\lambda nfx.f(nfx)$. Then $Sc_n=_\beta c_{n+1}$. Let $[M,N]=\lambda z.zMN$, $T=\lambda xy.x$ and $U=\lambda xy.y$. Then $[M,N]T=_\beta M$ and $[M,N]U=_\beta N$. Let $Z=\lambda nab.n(\lambda x.b)a$. Then $Zc_0MN=_\beta M$ and $Zc_{n+1}MN=_\beta N$. Constants, projections and composition are clear.
+
+  *Step 2.* If $G$ and $H$ are terms for $g$ and $h$, there is one for the function with $f(x,0)=g(x)$ and $f(x,n+1)=h(x,n,f(x,n))$. The pair $[c_n,c_{f(x,n)}]$ becomes the next one by $J=\lambda p.[S(pT),Hx(pT)(pU)]$. So take $\lambda xn.\,n\,J\,[c_0,Gx]\,U$.
+
+  *Step 3.* If $G$ is a term for $g$, there is one for the search for the least $n$ with $g(x,n)=0$. Let $V=Y\bigl(\lambda vxn.\,Z(Gxn)\,n\,(vx(Sn))\bigr)$. Then $Vc_xc_n=_\beta c_n$ if $g(x,n)=0$, and $Vc_xc_n=_\beta Vc_xc_{n+1}$ if $g(x,n)>0$. So if the least zero $m$ exists and all earlier values are defined, $Vc_xc_0=_\beta c_m$ after finitely many of these equations. Take $\lambda x.Vxc_0$. $\blacksquare$
+
+  *Remarks*
+
+  Conversely each step of a reduction can be computed, so a function that is given by a term in this way is computable. If one is careful about the order of evaluation, one can also arrange that $Fc_n$ has no normal form when $\varphi(n)$ is not defined.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.lambda.numerals
+requires:
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: Use the three constructions of computable functions.
+- atom: logic.lambda.fixed-point
+  capability: apply
+  reason: Write a search as a fixed point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are terms for the successor, for pairs and for the test for zero.
+  title: Simple terms
+- id: s2
+  output: If $G$ and $H$ are terms for $g$ and $h$, there is one for the function with $f(x,0)=g(x)$ and $f(x,n+1)=h(x,n,f(x,n))$.
+  title: Primitive recursion
+  after:
+  - s1
+- id: s3
+  output: If $G$ is a term for $g$, there is one for the search for the least $n$ with $g(x,n)=0$.
+  title: Search
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Lambda/Numerals.lean
+  declaration: Arche.Lessons.Lambda.Numerals.numerals
+  scope: For every arity, induction on the generating clauses for computable graphs constructs a closed representative
+    using iteration on pairs and fixed-point search. Only defined values are specified, with no converse or divergence
+    claim.

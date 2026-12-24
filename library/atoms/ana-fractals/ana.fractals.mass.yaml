@@ -1,0 +1,17 @@
+id: ana.fractals.mass
+kind: statement
+cluster: ana-fractals
+status: draft
+title: The mass distribution principle
+gist: If a set carries mass that is nowhere too concentrated, its dimension cannot be small.
+body: |-
+  Let $\mu$ be a measure on $\mathbb R^d$ and $E$ a Borel set with $0<\mu(E)<\infty$. Suppose that there are $s\ge0$, $c>0$ and $\delta>0$ with $\mu(U)\le c|U|^s$ for all closed sets $U$ with $|U|\le\delta$. Then
+  $$H^s(E)\ge\frac{\mu(E)}c>0,\qquad\text{so}\quad\dim E\ge s.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fractals.measure
+  capability: read
+  reason: Know what has to be bounded from below.

@@ -1,0 +1,22 @@
+id: x.ring.ideals.evaluation
+kind: problem
+cluster: ring-ideals
+status: draft
+title: A prescribed value of a continuous function
+gist: Test ideal membership for a family of functions specified at a single real input.
+body: Let $a,b\in\mathbb R$. In the ring $C(\mathbb R)$ of continuous real-valued functions on the real line, with
+  pointwise operations, determine all pairs $(a,b)$ for which $I=\{f:f(a)=b\}$ is an ideal.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Interpret multiplication by an arbitrary continuous function as a test of absorption.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+exercises:
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

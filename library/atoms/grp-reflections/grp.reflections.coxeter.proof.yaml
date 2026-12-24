@@ -1,0 +1,48 @@
+id: grp.reflections.coxeter.proof
+kind: proof
+cluster: grp-reflections
+status: draft
+title: Shorten a word without leaving the group
+gist: A word that is not reduced can be changed by braid moves until two equal letters stand next to each other.
+body: |-
+  *The idea*
+
+  A braid move is a consequence of the relations. So is the cancellation of two equal neighbours. It is enough to show that these two operations bring every trivial word to the empty word.
+
+  *The argument*
+
+  *Step 1.* Every word that is not reduced can be changed by braid moves into a word with two equal neighbouring letters. Let $s_1\cdots s_k$ be such a word, and let $j$ be the least index for which $s_1\cdots s_j$ is not reduced. Let $w=s_1\cdots s_{j-1}$, which is reduced. Then $\ell(ws_j)=j-2$ by [[grp.reflections.length]]. So $w=(ws_j)s_j$ has a reduced word with the last letter $s_j$. By [[grp.reflections.matsumoto]] braid moves transform $s_1\cdots s_{j-1}$ into this word. The next letter is also $s_j$.
+
+  *Step 2.* The presentation defines $W$. The relations hold in $W$, and $S$ generates $W$. Let a word in the letters $S$ have the value $e$ in $W$. If it is not empty, it is not reduced. By the first step and the relations $s^2=e$ it is equal to a shorter word in the group with this presentation. Repeat this until the word is empty. The relation $(st)^m=e$ together with $s^2=t^2=e$ gives $sts\cdots=tst\cdots$ with $m$ letters, so braid moves are allowed. Inverses are not needed, because $s^{-1}=s$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.reflections.coxeter
+requires:
+- atom: grp.reflections.matsumoto
+  capability: apply
+  reason: Connect two reduced words.
+- atom: grp.reflections.length
+  capability: apply
+  reason: Find a reduced word with a given last letter.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every word that is not reduced can be changed by braid moves into a word with two equal neighbouring letters.
+  title: The word can be shortened
+- id: s2
+  output: The presentation defines $W$.
+  title: The presentation
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Reflections/Coxeter.lean
+  declaration: Arche.Lessons.Reflections.Coxeter.coxeter
+  scope: The first nonreduced prefix exposes equal neighbours by braid moves, and cancellation shortens trivial
+    words. The presentation is expressed by generation, the relations and unique extension of every assignment satisfying
+    them to a group homomorphism.

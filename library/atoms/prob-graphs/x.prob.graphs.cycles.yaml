@@ -1,0 +1,22 @@
+id: x.prob.graphs.cycles
+kind: problem
+cluster: prob-graphs
+status: draft
+title: Few cycles below the critical point
+gist: Bound the probability that a sparse random graph contains a closed path.
+body: Let $0<c<1$ and $p=\frac cn$. Show that $G(n,p)$ contains a cycle with a probability at most $\sum_{k\ge3}\frac{c^k}{2k}$,
+  and that the expected number of the vertices on cycles is at most $\frac{c^3}{2(1-c)}$, for all $n$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.graphs.giant
+  capability: read
+  reason: Know what happens for a mean number of neighbours below one.
+exercises:
+- atom: prob.graphs.giant
+  capability: explain
+cue: unnamed
+difficulty:
+- length

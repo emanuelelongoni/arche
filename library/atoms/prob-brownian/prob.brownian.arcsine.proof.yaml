@@ -1,0 +1,45 @@
+id: prob.brownian.arcsine.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: An angle in the plane
+gist: The event compares two independent normal variables, and their quotient is the tangent of a uniformly distributed
+  angle.
+body: |-
+  *The idea*
+
+  After the time $t$ the path must not go back the distance $|B_t|$ within the time $1-t$.
+
+  *The argument*
+
+  Let $0<t<1$.
+
+  *Step 1.* $P(L\le t)=P\bigl(\sqrt{1-t}\,|Y|\le\sqrt t\,|X|\bigr)$ for independent standard normal $X,Y$. Let $W_s=B_{t+s}-B_t$. Up to events of probability $0$ we have $L\le t$ if and only if there is no zero in $[t,1]$. By symmetry of $W$, which is independent of $B_t$, this has the same probability as $\max_{s\le1-t}W_s<|B_t|$. By [[prob.brownian.reflection]] the maximum has the distribution of $|W_{1-t}|$. Here $B_t$ has the distribution of $\sqrt tX$ and $W_{1-t}$ the one of $\sqrt{1-t}\,Y$.
+
+  *Step 2.* The probability is $\frac2\pi\arcsin\sqrt t$. The density of $(X,Y)$ is invariant under rotations. So the angle $\theta\in[0,\frac\pi2]$ with $\tan\theta=\frac{|Y|}{|X|}$ is uniformly distributed. The event is $\tan\theta\le\sqrt{\frac t{1-t}}$, that is, $\sin\theta\le\sqrt t$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.brownian.arcsine
+requires:
+- atom: prob.brownian.reflection
+  capability: apply
+  reason: Replace a maximum by an absolute value.
+- atom: prob.brownian.markov
+  capability: apply
+  reason: Separate the time before and after t.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $P(L\le t)=P\bigl(\sqrt{1-t}\,|Y|\le\sqrt t\,|X|\bigr)$ for independent standard normal $X,Y$.
+  title: Two normal variables
+- id: s2
+  output: The probability is $\frac2\pi\arcsin\sqrt t$.
+  title: The angle
+  after:
+  - s1

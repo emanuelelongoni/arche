@@ -1,0 +1,34 @@
+id: ring.poly.full
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: When every nonzero polynomial permits division
+gist: Full polynomial division characterises division rings, and over a field degree is a Euclidean norm with
+  division.
+body: |-
+  Let $R$ be a nonzero ring with identity [[ring.divisors.ring]]. The polynomial ring $R[X]$ has full division [[ring.poly.full-division]] exactly when $R$ is a division ring, meaning every nonzero element is a two-sided unit [[ring.witt.division-literal]].
+
+  In particular, for a field $K$ [[ring.witt.field]], the polynomial ring $K[X]$ is an integral domain [[ring.forced.domain]] and degree on its nonzero elements makes it a Euclidean pair [[ring.euclid.norm]].
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Use a multiplicative identity without assuming commutativity.
+- atom: ring.poly.full-division
+  capability: read
+  reason: Require a quotient and remainder for every nonzero divisor.
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Identify the inverse property in the nonzero ring.
+- atom: ring.witt.field
+  capability: read
+  reason: Impose the extra commutativity for the field case.
+- atom: ring.forced.domain
+  capability: read
+  reason: Read the domain conclusion for the polynomial ring.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Require both degree monotonicity and division.

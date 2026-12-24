@@ -1,0 +1,19 @@
+id: nt.transc.e
+kind: statement
+cluster: nt-transcendence
+status: draft
+title: The number e is transcendental
+gist: No polynomial with integer coefficients, except zero, has e as a root.
+body: If $a_0,a_1,\ldots,a_n$ are integers with $a_0+a_1e+\cdots+a_ne^n=0$, then all $a_k$ are $0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.e
+  capability: read
+  reason: Know that e is irrational.
+relations:
+- relation: generalises
+  target: nt.approx.e
+  reason: An irrational number can still be a root of a polynomial.

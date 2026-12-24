@@ -1,0 +1,16 @@
+id: ana.deriv.false-taylor
+kind: refuted-claim
+cluster: ana-derivative
+status: draft
+title: Do its derivatives at one point determine a smooth function?
+gist: Infinitely many derivatives seem to contain all information about a function near the point.
+body: Let $f:\mathbb R\to\mathbb R$ have derivatives of every order, and let the series $\sum_{k\ge0}\frac{f^{(k)}(0)}{k!}x^k$
+  converge for all $x$. Then the series has the sum $f(x)$ for all $x$ near $0$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.taylor
+  capability: read
+  reason: Know the approximation by finitely many derivatives.

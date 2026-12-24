@@ -1,0 +1,51 @@
+id: nt.primes.eg-carries
+kind: example
+cluster: nt-primes
+status: draft
+title: The prime factors of 120 from carries
+gist: Adding 3 and 7 in four bases gives the factorisation of a binomial coefficient.
+body: |-
+  *The number*
+
+  Take $m=3$ and $n=7$, so the binomial coefficient is $\binom{10}3=120$. A prime greater than $10$ does not divide $10!$, so only $2,3,5,7$ can occur.
+
+  *The additions*
+
+  - Base $2$: $0011+0111=1010$. The last three positions carry, so the exponent of $2$ is $3$.
+  - Base $3$: $010+021=101$. Only the second position from the right carries, so the exponent of $3$ is $1$.
+  - Base $5$: $03+12=20$. Only the last position carries, so the exponent of $5$ is $1$.
+  - Base $7$: $03+10=13$. Nothing is carried, so the exponent of $7$ is $0$.
+
+  Together this gives $2^3\cdot3\cdot5=120$.
+
+  *A check with factorials*
+
+  The exponent of $2$ in $10!$ is $\lfloor\frac{10}2\rfloor+\lfloor\frac{10}4\rfloor+\lfloor\frac{10}8\rfloor=5+2+1=8$. From the digits $1010$ it is $\frac{10-2}{2-1}=8$ as well. In $3!=6$ the exponent is $1$, and in $7!$ it is $3+1=4$. The difference is $8-1-4=3$, in agreement with the three carries.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.kummer
+  capability: apply
+  reason: Count carries to find exponents.
+- atom: nt.primes.legendre
+  capability: apply
+  reason: Compute one exponent a second time from factorials.
+relations:
+- relation: illuminates
+  target: nt.primes.kummer
+  reason: It carries out the additions in the bases $2$, $3$, $5$ and $7$.
+parts:
+- id: the-number
+  title: The number
+- id: the-additions
+  title: The additions
+- id: a-check-with-factorials
+  title: A check with factorials
+lean:
+  path: lean/Arche/Lessons/Primes/Legendre.lean
+  declaration: Arche.Lessons.Primes.Legendre.exampleCarries
+  scope: Checks the padded additions and carry columns in four bases, computes the exponents by local Kummer and
+    checks the product and factorial calculations by local Legendre. The exclusion of primes above ten is stated
+    for the factorial.

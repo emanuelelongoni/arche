@@ -1,0 +1,45 @@
+id: grp.actions.transporter-is-right-coset
+kind: statement
+cluster: actions
+status: draft
+title: A transporter as a right coset
+gist: The elements carrying one point to another form a right coset of the stabiliser of the destination.
+requires:
+- atom: grp.actions.transporter-is-coset
+  capability: read
+  reason: The familiar description uses the starting point.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The position of the subgroup distinguishes left from right cosets.
+relations:
+- relation: equivalent-to
+  target: grp.actions.transporter-is-coset
+  reason: Conjugacy of the stabilisers converts either description into the other.
+- relation: contrasts-with
+  target: tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser
+  reason: A right coset uses the target stabiliser, which may differ from the source stabiliser.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: data
+  title: A chosen transporter
+  reason: One element reaching the destination gives a representative for both cosets.
+- id: cosets
+  title: Two descriptions
+  reason: Where the adjustment is made determines which point it must fix.
+body: |-
+  *A chosen transporter*
+
+  Let $G$ act on the left on $X$. Choose $x\in X$ and $h\in G$, and write $y=h\cdot x$. Let $G_x$ and $G_y$ denote the stabilisers of the two points.
+
+  *Two descriptions*
+
+  The entire set of elements carrying $x$ to $y$ is
+  $$\{g\in G:g\cdot x=y\}=hG_x=G_yh.$$
+  In $hG_x$ we first fix $x$ and then apply $h$. In $G_yh$ we apply $h$ first and then fix $y$. The subgroup on the left of $h$ is therefore $G_y$. Replacing it by $G_x$ can change the set.
+annotations:
+  source_comparison:
+  - Roman, RG.t12.6.3, gives the conjugacy of stabilisers. The two coset descriptions are extracted together
+    here.
+references: []

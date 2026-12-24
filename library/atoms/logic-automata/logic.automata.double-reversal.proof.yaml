@@ -1,0 +1,46 @@
+id: logic.automata.double-reversal.proof
+kind: proof
+cluster: logic-automata
+status: draft
+title: Reachable turns into distinguishable
+gist: If each state can be reached by some word, then after reversal different subsets have different futures.
+body: |-
+  *The idea*
+
+  A deterministic automaton is smallest if all states can be reached and any two have different futures. The construction $D$ takes care of the first condition, and the reversal of an automaton of this kind of the second.
+
+  *The argument*
+
+  *Step 1.* If $B$ is deterministic and all its states can be reached, then $D(B^r)$ is the smallest deterministic automaton for the reversed language. All states of $D(B^r)$ can be reached. Let $S$ be one of them, a set of states of $B$. The word $w$ leads from $S$ to an accepting subset exactly if in $B^r$ a path with the letters of $w$ leads from an element of $S$ to the initial state $i$ of $B$. In $B$ this means $i\cdot w^r\in S$, where $w^r$ is $w$ read backwards. Every state $q$ of $B$ has the form $i\cdot w^r$. So the set of these words $w$ determines $S$. So different states have different futures, and the number of states is the number of the languages in [[logic.automata.myhill-nerode]].
+
+  *Step 2.* The theorem holds. The automaton $B=D(A^r)$ is deterministic, all its states can be reached, and its language is $L^r$. By the first step $D(B^r)$ is the smallest automaton for $L$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: logic.automata.double-reversal
+requires:
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: Recognise the smallest automaton by its different futures.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $B$ is deterministic and all its states can be reached, then $D(B^r)$ is the smallest deterministic
+    automaton for the reversed language.
+  title: One reversal
+- id: s2
+  output: The theorem holds.
+  title: Two reversals
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Automata/DoubleReversal.lean
+  declaration: Arche.Lessons.Automata.DoubleReversal.cert
+  scope: Restricts each powerset machine to reachable subsets and proves that reversed words distinguish subsets
+    when the preceding machine is reachable. The double reversal accepts the original language and its state count
+    is bounded by that of every equivalent DFA.

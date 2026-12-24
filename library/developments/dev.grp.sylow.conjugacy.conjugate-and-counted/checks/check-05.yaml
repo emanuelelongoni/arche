@@ -1,0 +1,27 @@
+id: dev.grp.sylow.conjugacy.conjugate-and-counted.check-05
+development: dev.grp.sylow.conjugacy.conjugate-and-counted
+about:
+  atom: grp.sylow.false-same-order-means-conjugate
+capability: explain
+form: choice
+question: |-
+  In $V_4 = \lbrace e, a, b, ab \rbrace$ take $p = 2$, so that $p^n = 4$ and $m = 1$. Try to run the proof of conjugacy with the subgroup $P = \lbrace e, a \rbrace$, of order $2$, in the place of a subgroup of order $p^n$, and let $H = \lbrace e, b \rbrace$ act on the left cosets of $P$. Which of these is true?
+choice:
+  multiple: false
+  options:
+  - '$H$ fixes neither of the two cosets of $P$. The number of cosets is a multiple of $p$, and the congruence $0 \equiv 2 \pmod 2$ holds.'
+  - '$H$ fixes exactly one of the two cosets of $P$, but the conjugate of $P$ that this coset names does not contain $H$.'
+  - '$H$ fixes both cosets of $P$, but neither of them names a conjugate of $P$ that contains $H$.'
+  - '$H$ fixes neither of the two cosets of $P$, and so the fixed-point congruence fails for this action.'
+  answer: [0]
+explanation: |-
+  The cosets of $P$ are $P = \lbrace e, a \rbrace$ and $bP = \lbrace b, ab \rbrace$. The element $b$ carries $P$ to $bP$ and $bP$ to $b^2P = P$, so it fixes neither. The number of fixed cosets is $0$ and the number of cosets is $2$, and $0 \equiv 2 \pmod 2$: the congruence holds, and with a set whose size is a multiple of $p$ it does not give a fixed point. That is where the proof stops. Its Steps 1 and 2 need $P$ to have order $p^n$, so that the number of cosets is $m$, which $p$ does not divide.
+
+  The second and third options are excluded by the count, and also by statement 1 of the theorem of section 1: a coset fixed by $H$ always names a conjugate of $P$ that contains $H$. The fourth is false because the congruence holds here, as it does for every group of order a power of $p$ acting on a finite set.
+lean:
+  path: lean/Arche/Developments/SylowConjugacyConjugateAndCounted/Check05.lean
+  declaration: Arche.Developments.SylowConjugacyConjugateAndCounted.Check05.certificate
+  scope: "Computes all translates of P in the additive Klein four-group, checks two distinct cosets and zero fixed by H, and verifies divisibility and the congruence, ruling out all three alternatives."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

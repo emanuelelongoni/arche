@@ -1,0 +1,25 @@
+id: ana.transform.schwartz
+kind: definition
+cluster: ana-transform
+status: draft
+title: The Fourier transform on the line
+gist: A function on the line is described by the strength of each wave in it, and rapidly decreasing functions are
+  the ones for which everything converges.
+body: |-
+  For $f\in L^1(\mathbb R)$ let
+  $$\hat f(\xi)=\int_{\mathbb R}f(x)e^{-2\pi ix\xi}\,dx\qquad(\xi\in\mathbb R),$$
+  the *Fourier transform* of $f$. We have $|\hat f(\xi)|\le\|f\|_1$.
+
+  A *Schwartz function* is a function $f:\mathbb R\to\mathbb C$ with derivatives of all orders for which every function $x^kf^{(m)}(x)$ with $k,m\ge0$ is bounded. The set $\mathcal S$ of these functions is a vector space. With $f$ also $f'$ and $xf$ belong to $\mathcal S$. Schwartz functions are integrable, because $(1+x^2)|f(x)|$ is bounded. An example is $e^{-\pi x^2}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know functions whose absolute value has a finite integral.
+relations:
+- relation: contrasts-with
+  target: ana.fourier.coefficients
+  reason: A periodic function needs only waves with integer frequencies.

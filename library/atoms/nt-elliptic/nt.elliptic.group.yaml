@@ -1,0 +1,22 @@
+id: nt.elliptic.group
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: The points form a group
+gist: The addition of points on an elliptic curve is associative.
+body: |-
+  With the addition of [[nt.elliptic.curve]] the set $E(K)$ is an abelian group with the neutral element $O$.
+
+  If $L$ is a field that contains $K$, then $E(K)$ is a subgroup of $E(L)$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.curve
+  capability: read
+  reason: Know the addition of points.
+relations:
+- relation: contrasts-with
+  target: ana.elliptic.addition
+  reason: Over the complex numbers this follows from Weierstrass's function.

@@ -1,0 +1,67 @@
+id: ring.ideals.simple-matrices.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Classify the ideals and test commutativity
+gist: The coefficient ring has only two ideals, but reversing two matrix units changes the product.
+body: |-
+  *The idea*
+
+  A nonzero ideal in the division ring contains a unit, so there are only two choices for the coefficient ideal. The matrix ideal correspondence preserves those two choices. Multiplication still depends on order because a pair of matrix units can send a coordinate to another and back, and reversing the order changes the starting coordinate.
+
+  *The argument*
+
+  *Step 1.* Every two-sided ideal of $M_n(D)$ is zero or the whole ring. By [[ring.ideals.matrix-lattice]] the ideal is $M_n(I)$ for some two-sided ideal $I$ of $D$. If $I$ has no nonzero element then all matrix entries vanish. Otherwise choose $a\ne0$ in $I$. By [[ring.witt.division-literal]] this is a unit. The ideal test [[ring.ideals.unit]] gives $a^{-1}a=1\in I$, hence $d=d1\in I$ for every $d$. Now every matrix is allowed. The two ideals differ because $n\ge1$ gives a first diagonal position and $1_D\ne0_D$ makes the matrix with $1_D$ there and zeros elsewhere nonzero.
+
+  *Step 2.* For $n>1$ the matrix ring cannot be a field. Write $E_{ij}$ for the matrix with a single $1$ at $(i,j)$. Two distinct indices give
+  $$E_{12}E_{21}=E_{11},\qquad E_{21}E_{12}=E_{22}.$$
+  Their first diagonal entries are respectively $1$ and $0$. These differ by nontriviality of $D$, contradicting the commutativity required of a field [[ring.witt.field]]. $\blacksquare$
+requires:
+- atom: ring.ideals.matrix-lattice
+  capability: apply
+  reason: Transfer the two-sided ideal question to the division ring.
+- atom: ring.witt.division-literal
+  capability: apply
+  reason: Obtain an inverse for the nonzero scalar in the ideal.
+- atom: ring.witt.field
+  capability: apply
+  reason: Noncommutativity excludes the field axioms.
+- atom: ring.ideals.unit
+  capability: apply
+  reason: An invertible coefficient in a two-sided ideal forces the entire coefficient ring.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []
+proves: ring.ideals.simple-matrices
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Use scalar inverses
+  output: Every two-sided ideal of $M_n(D)$ is zero or the whole ring.
+- id: s2
+  title: Reverse a pair of matrix units
+  output: For $n>1$ the matrix ring cannot be a field.
+hypotheses:
+- hypothesis: Every nonzero element of D has a two-sided inverse.
+  used_in:
+  - s1
+- hypothesis: $1_D\ne0_D$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: There is at least one matrix position.
+  used_in:
+  - s1
+- hypothesis: There are two distinct indices in the second assertion.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/MatrixIdeals.lean
+  declaration: Arche.MatrixIdeals.simpleCase
+  scope: Combines the bottom or top classification with noncommuting matrix units for any two distinct indices.
+    A single diagonal entry distinguishes the two ideals.

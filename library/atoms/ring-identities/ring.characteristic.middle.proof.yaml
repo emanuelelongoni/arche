@@ -1,0 +1,59 @@
+id: ring.characteristic.middle.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Marking one selected element
+gist: Marking one member of a subset exposes the prime factor in each interior binomial coefficient.
+body: |-
+  *The idea*
+
+  Count the same pairs in two orders. Choosing the mark first introduces a factor of $p$. Choosing the subset first puts the coefficient we want next to a much smaller factor.
+
+  *The argument*
+
+  *Step 1.* We have $\binom pk k=p\binom{p-1}{k-1}$. Fix a set of $p$ objects. Form pairs $(A,x)$ with $A$ a subset of size $k$ and $x\in A$. For each of the $\binom pk$ subsets there are $k$ possible marks. Alternatively, fix one of the $p$ possible marks. Removing it from $A$ gives a subset of size $k-1$ among the other $p-1$ objects. Reinserting it recovers $A$ uniquely. Hence
+  $$\binom pk k=\#\{(A,x): |A|=k,\ x\in A\}=p\binom{p-1}{k-1}.$$
+
+  *Step 2.* Therefore $p\mid\binom pk$. The right side of the count is a multiple of $p$. Since $p$ is prime it divides at least one of the two factors on the left. A positive multiple of $p$ is at least $p$, whereas $0<k<p$. This leaves only the binomial coefficient. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: tech.count-two-ways
+  capability: apply
+  reason: Count a subset together with a chosen member in the two possible orders.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Count the marked subsets
+  output: We have $\binom pk k=p\binom{p-1}{k-1}$.
+  after: []
+- id: s2
+  title: Remove the small factor
+  output: Therefore $p\mid\binom pk$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The row index p is prime.
+  used_in:
+  - s2
+- hypothesis: The index k lies strictly between zero and p.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.middle
+  scope: For natural numbers 0 < k < p with p prime, p divides p.choose k. The local marked lemma counts incidences
+    using Finset.card_powersetCard.
+techniques:
+- atom: tech.count-two-ways
+  citation: First choose the subset or first choose its mark.
+  span:
+  - s1
+proves: ring.characteristic.middle

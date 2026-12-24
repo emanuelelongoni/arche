@@ -1,0 +1,54 @@
+id: ring.content.associates.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Testing both ratios
+gist: Equal exponent lists put both the quotient and its inverse in the base ring.
+body: |-
+  *The idea*
+
+  A quotient with all exponents zero passes the base membership test, and so does its inverse. This is exactly what makes the quotient a base unit.
+
+  *The argument*
+
+  *Step 1.* Equal exponents give a unit multiplier. By [[ring.content.laws]], $v_p(x/y)=v_p(y/x)=0$ for each prime. Thus [[ring.content.integral]] puts both ratios in $R$. Their product is $1$, so $u=x/y$ is a unit of $R$ and $x=yu$.
+
+  *Step 2.* A base unit leaves all exponents unchanged. By [[ring.content.laws]] the exponent of $u$ is $0$, giving $v_p(yu)=v_p(y)+0=v_p(y)$ at every prime. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.laws
+  capability: apply
+  reason: Subtract the two counts and add the count of a unit.
+- atom: ring.content.integral
+  capability: apply
+  reason: Test both ratios for base membership.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compare both directions
+  output: Equal exponents give a unit multiplier.
+- id: s2
+  title: Discard the unit factor
+  output: A base unit leaves all exponents unchanged.
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Both fractions are nonzero.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.units
+  scope: Equal counts allow both ratios to be lifted and made into an R-unit. Conversely normalizedFactors_of_isUnit
+    removes it.
+proves: ring.content.associates

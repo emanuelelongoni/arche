@@ -1,0 +1,17 @@
+id: ana.elliptic.addition
+kind: statement
+cluster: ana-elliptic
+status: draft
+title: The addition theorem
+gist: The value at a sum can be computed from the values and derivatives at the two summands.
+body: |-
+  Let $u,v\in\mathbb C$ be such that $u,v,u+v,u-v$ are not in $\Lambda$. Then
+  $$\wp(u+v)=\frac14\Bigl(\frac{\wp'(u)-\wp'(v)}{\wp(u)-\wp(v)}\Bigr)^2-\wp(u)-\wp(v).$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.elliptic.equation
+  capability: read
+  reason: Know the differential equation.

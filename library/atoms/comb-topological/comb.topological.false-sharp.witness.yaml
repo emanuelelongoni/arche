@@ -1,0 +1,39 @@
+id: comb.topological.false-sharp.witness
+kind: witness
+cluster: comb-topological
+status: draft
+title: Graphs without cycles of length four
+gist: Without a cycle of length four one of two opposite points always sees a single vertex, and then the sphere
+  could be mapped to a circle.
+body: |-
+  By [[comb.graphs.girth]] there is a finite graph $G$ without cycles of length at most $4$ that cannot be coloured with $3$ colours. We show that there is no such covering with $d=2$.
+
+  Suppose that there is one. There are continuous $\varphi_v:S^2\to[0,1]$ with $\sum_v\varphi_v=1$ and $\varphi_v(x)=0$ for $x\notin U_v$, for example the distances from the complements, divided by their sum. Let $V(x)$ be the set of the $v$ with $\varphi_v(x)>0$. Each vertex in $V(x)$ is a neighbour of each vertex in $V(-x)$. If both sets had two elements, there would be a cycle of length $4$. So one of the two sets has only one element.
+
+  Let $a(x)=\max_v\varphi_v(x)$. Then $a(x)=1$ or $a(-x)=1$. Let $q(x)=\max(0,2a(x)-1)$ and
+  $$\theta(x)=\frac\pi2\bigl(1+q(-x)-q(x)\bigr)\in[0,\pi].$$
+  If $q(x)>0$ and $q(-x)>0$, there are unique $v,w$ with $\varphi_v(x)>\frac12$ and $\varphi_w(-x)>\frac12$. They are neighbours, so $v\ne w$. Number the vertices, and let $\varepsilon(x)=1$ for $v<w$ and $\varepsilon(x)=-1$ for $v>w$. The function $\varepsilon$ is locally constant where it is defined, and $\varepsilon(-x)=-\varepsilon(x)$. Elsewhere one of $q(x),q(-x)$ is $0$ and the other is $1$, so $\sin\theta(x)=0$. So
+  $$F(x)=\bigl(\cos\theta(x),\varepsilon(x)\sin\theta(x)\bigr)$$
+  with the second coordinate $0$ where $\varepsilon$ is not defined is a continuous map $S^2\to\mathbb R^2$ with $|F(x)|=1$. As $\theta(-x)=\pi-\theta(x)$, $F(-x)=-F(x)$. By [[geo.discrete.borsuk-ulam]] $F$ has a zero, a contradiction.
+
+  *What is true*
+
+  The bound in [[comb.topological.sphere-bound]] is sharp for Kneser graphs, where counting arguments fail. For graphs without cycles of length four it never gives more than $3$ colours, and there one needs others, such as the size of the largest set without edges.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: comb.topological.false-sharp
+requires:
+- atom: comb.topological.false-sharp
+  capability: read
+  reason: Look at the vertices that opposite points see.
+- atom: comb.graphs.girth
+  capability: apply
+  reason: Take a graph without short cycles that needs many colours.
+- atom: geo.discrete.borsuk-ulam
+  capability: apply
+  reason: Exclude an odd map to a circle.
+parts:
+- id: what-is-true
+  title: What is true

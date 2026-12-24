@@ -1,0 +1,21 @@
+id: logic.types.ultrapower
+kind: statement
+cluster: logic-types
+status: draft
+title: Ultrapowers are saturated
+gist: In an ultraproduct over the natural numbers countably many conditions, any finitely many of which can be satisfied,
+  can be satisfied at once.
+body: Let the language be countable, let $M_0,M_1,\ldots$ be structures, and let $\mathcal U$ be an ultrafilter
+  on $\mathbb N$ that contains no finite set. Then the ultraproduct $M$ of the $M_i$ realises every type over every
+  countable subset of $M$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.models.los
+  capability: read
+  reason: Know ultraproducts and which formulas are true in them.
+- atom: logic.types.type
+  capability: read
+  reason: Know types over a set.

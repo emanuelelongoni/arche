@@ -2,38 +2,43 @@ id: grp.products.inner-action-gives-direct-product.proof-shear-the-complement
 kind: proof
 cluster: products
 status: draft
+title: Shearing the complement
+gist: The copy of $H$ is replaced by the pairs $(t(h)^{-1}, h)$, which form a normal complement commuting
+  with the copy of $N$.
 body: |-
-  **Proof A of the theorem on inner actions: shear the complement.**
+  *The idea*
 
-  *Idea.* Inside $G = N \rtimes_\varphi H$ the element $(e, h)$ acts on $\widehat{N}$ as conjugation by $t(h)$. Multiply it on the left by $(t(h)^{-1}, e)$ to cancel that: the elements $(t(h)^{-1}, h)$ commute with $\widehat{N}$, and because $t$ is a homomorphism they form a subgroup. A complement that commutes with $\widehat{N}$ makes the product direct.
+  Inside $G = N \rtimes_\varphi H$ the element $(e, h)$ acts on $\widehat{N}$ as conjugation by $t(h)$. Multiply it on the left by $(t(h)^{-1}, e)$ to cancel that: the elements $(t(h)^{-1}, h)$ commute with $\widehat{N}$, and because $t$ is a homomorphism they form a subgroup. A complement that commutes with $\widehat{N}$ makes the product direct.
 
-  *Part 1.* Define $s : H \to G$ by $s(h) = (t(h)^{-1}, h)$, and $K = s(H)$.
+  *The argument*
 
-  *$s$ is an injective homomorphism.* For $h, k \in H$,
+  Steps 1 to 5 prove statement 1. Define $s : H \to G$ by $s(h) = (t(h)^{-1}, h)$, and $K = s(H)$.
 
-  $$s(h)\, s(k) = \bigl(t(h)^{-1}\, \varphi_h(t(k)^{-1}),\ hk\bigr) = \bigl(t(h)^{-1}\, t(h)\, t(k)^{-1}\, t(h)^{-1},\ hk\bigr) = \bigl((t(h)\, t(k))^{-1},\ hk\bigr) = \bigl(t(hk)^{-1},\ hk\bigr) = s(hk) ,$$
+  *Step 1.* $s$ is an injective homomorphism, so $K$ is a subgroup of $G$ isomorphic to $H$. For $h, h' \in H$,
 
-  where the second step is the definition $\varphi_h = c_{t(h)}$ and the fourth uses that $t$ is a homomorphism. It is injective because the second coordinate of $s(h)$ is $h$. So $K$ is a subgroup of $G$ isomorphic to $H$.
+  $$s(h)\, s(h') = \bigl(t(h)^{-1}\, \varphi_h(t(h')^{-1}),\ hh'\bigr) = \bigl(t(h)^{-1}\, t(h)\, t(h')^{-1}\, t(h)^{-1},\ hh'\bigr) = \bigl((t(h)\, t(h'))^{-1},\ hh'\bigr) = \bigl(t(hh')^{-1},\ hh'\bigr) = s(hh') ,$$
 
-  *$K$ commutes elementwise with $\widehat{N}$.* For $n \in N$ and $h \in H$,
+  where the second equality is the definition $\varphi_h = c_{t(h)}$ and the fourth uses that $t$ is a homomorphism. It is injective because the second coordinate of $s(h)$ is $h$. So $K$ is a subgroup of $G$ isomorphic to $H$.
+
+  *Step 2.* $K$ commutes elementwise with $\widehat{N}$. For $n \in N$ and $h \in H$,
 
   $$s(h)(n, e) = \bigl(t(h)^{-1}\, \varphi_h(n),\ h\bigr) = \bigl(t(h)^{-1}\, t(h)\, n\, t(h)^{-1},\ h\bigr) = \bigl(n\, t(h)^{-1},\ h\bigr) = (n, e)\, s(h) ,$$
 
-  the last step because $(n, e)(m, h) = (n \varphi_e(m), h) = (nm, h)$.
+  the last equality because $(n, e)(m, h) = (n \varphi_e(m), h) = (nm, h)$.
 
-  *$K$ is a complement of $\widehat{N}$.* An element of $K \cap \widehat{N}$ is $s(h)$ with second coordinate $e$, so $h = e$ and the element is $s(e) = (e, e)$. And every $(n, h)$ is $(n\, t(h), e)\, s(h)$, since $(n\, t(h), e)(t(h)^{-1}, h) = (n, h)$. So $\widehat{N} K = G$.
+  *Step 3.* $K$ is a complement of $\widehat{N}$. An element of $K \cap \widehat{N}$ is $s(h)$ with second coordinate $e$, so $h = e$ and the element is $s(e) = (e, e)$, since $t(e) = e$. And every $(n, h)$ is $(n\, t(h), e)\, s(h)$, since $(n\, t(h), e)(t(h)^{-1}, h) = (n, h)$. So $\widehat{N} K = G$.
 
-  *$K$ is normal.* Every element of $G$ is $ak$ with $a \in \widehat{N}$ and $k \in K$. Conjugation by $k$ maps $K$ to itself, and conjugation by $a$ fixes every element of $K$, as $a$ commutes with it. So $gKg^{-1} = K$ for all $g$.
+  *Step 4.* $K$ is normal. Every element of $G$ is $ak$ with $a \in \widehat{N}$ and $k \in K$. Conjugation by $k$ maps $K$ to itself, and conjugation by $a$ fixes every element of $K$, as $a$ commutes with it. So $gKg^{-1} = K$ for all $g$.
 
-  So $\widehat{N}$ and $K$ are normal subgroups of $G$ with $\widehat{N} \cap K = \lbrace e \rbrace$ and $\widehat{N} K = G$. By [[grp.products.internal-direct-product]], $(a, k) \mapsto ak$ is an isomorphism $\widehat{N} \times K \to G$. Composing with the isomorphisms $n \mapsto (n, e)$ and $s$ gives an isomorphism
+  *Step 5.* $\theta$ is an isomorphism and $K = \theta^{-1}(1 \times H)$. So $\widehat{N}$ and $K$ are normal subgroups of $G$ with $\widehat{N} \cap K = \lbrace e \rbrace$ and $\widehat{N} K = G$. By [[grp.products.internal-direct-product]], $(a, k) \mapsto ak$ is an isomorphism $\widehat{N} \times K \to G$. Composing with the isomorphisms $n \mapsto (n, e)$ and $s$ gives an isomorphism
 
   $$\mu : N \times H \to G, \qquad \mu(n, h) = (n, e)\, s(h) = \bigl(n\, t(h)^{-1},\ h\bigr) .$$
 
   The map $\theta(n, h) = (n\, t(h), h)$ satisfies $\mu(\theta(n, h)) = (n\, t(h)\, t(h)^{-1}, h) = (n, h)$ and $\theta(\mu(n, h)) = (n\, t(h)^{-1} t(h), h) = (n, h)$, so $\theta = \mu^{-1}$ is an isomorphism $G \to N \times H$, and $K = \mu(1 \times H) = \theta^{-1}(1 \times H)$.
 
-  *Part 2.* Take $N = H = G$ and $t = \mathrm{id}_G$, a homomorphism. Then $\varphi_h = c_h$ and $\theta(n, h) = (nh, h)$.
+  *Step 6.* Statement 2 holds. Take $N = H = G$ and $t = \mathrm{id}_G$, a homomorphism. Then $\varphi_h = c_h$ and $\theta(n, h) = (nh, h)$.
 
-  *Part 3.* The map $c : N \to \operatorname{Inn}(N)$, $n \mapsto c_n$, is a surjective homomorphism with kernel $Z(N)$ ([[grp.homs.inner-automorphisms]]). If $Z(N) = \lbrace e \rbrace$ it is an isomorphism. If every $\varphi_h$ is inner, $\varphi$ is a homomorphism from $H$ into $\operatorname{Inn}(N)$, and $t = c^{-1} \circ \varphi$ is a homomorphism $H \to N$ with $c_{t(h)} = \varphi_h$. Apply part 1. $\blacksquare$
+  *Step 7.* Statement 3 holds. The map $c : N \to \operatorname{Inn}(N)$, $m \mapsto c_m$, is a surjective homomorphism with kernel $Z(N)$ ([[grp.homs.inner-automorphisms]]). If $Z(N) = \lbrace e \rbrace$ it is an isomorphism. If every $\varphi_h$ is inner, $\varphi$ is a homomorphism from $H$ into $\operatorname{Inn}(N)$, and $t = c^{-1} \circ \varphi$ is a homomorphism $H \to N$ with $c_{t(h)} = \varphi_h$. Apply statement 1. $\blacksquare$
 source:
   path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
   first: 353
@@ -82,3 +87,90 @@ requires:
 - atom: grp.homs.inner-automorphisms
   capability: apply
   reason: Identify the homomorphism to inner automorphisms and invert it when the centre is trivial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The new complement is built and tested in four steps before any isomorphism is written down.
+steps:
+- id: s1
+  title: The sheared copy is a subgroup
+  output: $s(h) = (t(h)^{-1}, h)$ is an injective homomorphism $H \to G$, so $K = s(H)$ is a subgroup
+    isomorphic to $H$.
+- id: s2
+  title: It commutes with the normal factor
+  output: Every element of $K$ commutes with every element of $\widehat{N}$.
+- id: s3
+  title: It is a complement
+  output: $K \cap \widehat{N}$ is trivial and $\widehat{N} K = G$.
+  after:
+  - s1
+- id: s4
+  title: It is normal
+  output: $K$ is normal in $G$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: The isomorphism
+  output: $\theta$ is an isomorphism $G \to N \times H$ and $K = \theta^{-1}(1 \times H)$.
+  after:
+  - s1
+  - s3
+  - s4
+- id: s6
+  title: A group acting on itself
+  output: $G \rtimes G$ for the conjugation action is isomorphic to $G \times G$ by $(n, h) \mapsto (nh,
+    h)$.
+  after:
+  - s5
+- id: s7
+  title: Trivial centre
+  output: If $Z(N)$ is trivial and every $\varphi_h$ is inner, a homomorphism $t$ with $\varphi_h = c_{t(h)}$
+    exists.
+  after:
+  - s5
+hypotheses:
+- hypothesis: '$t : H \to N$ is a homomorphism'
+  used_in:
+  - s1
+  - s3
+  note: The fourth equality of s1 uses it, and s3 uses $t(e) = e$ to see that $K$ meets $\widehat{N}$ only
+    in the identity. s2, and the equality $\widehat{N} K = G$ of s3, hold for any map $t$ with $\varphi_h
+    = c_{t(h)}$. s4 and s5 use it through s1 and s3, since they need $K$ to be a subgroup and a complement.
+- hypothesis: $\varphi_h = c_{t(h)}$ for every $h \in H$
+  used_in:
+  - s1
+  - s2
+- hypothesis: 'In statement 2: $N = H = G$ and $t$ is the identity'
+  used_in:
+  - s6
+- hypothesis: 'In statement 3: $Z(N) = \lbrace e \rbrace$'
+  used_in:
+  - s7
+  note: It makes $m \mapsto c_m$ injective, so that it can be inverted.
+- hypothesis: 'In statement 3: every $\varphi_h$ is an inner automorphism of $N$'
+  used_in:
+  - s7
+techniques:
+- atom: tech.shear-the-complement
+  citation: Steps 1 to 3 replace the copy of $H$ by the elements $(t(h)^{-1}, h)$ and check that they
+    form a complement.
+  span:
+  - s1
+  - s3
+- atom: tech.recognise-a-product-from-inside
+  citation: Steps 4 and 5 recognise the direct product from the normal factor and the new normal complement.
+  span:
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/Products/DirectFactorRoutes.lean
+  declaration: Arche.Lessons.Products.DirectFactorRoutes.shearRoute
+  scope: >-
+    Steps 1–7 prove the explicit isomorphism, commuting normal complement and preimage formula, then
+    the conjugation and centreless cases. The action is taken as a given homomorphism with the
+    stated formula. The closing remarks of the target, that the standard complement is not normal
+    for a nontrivial action and that the claim fails for some N with a centre, are cited there and
+    not covered.

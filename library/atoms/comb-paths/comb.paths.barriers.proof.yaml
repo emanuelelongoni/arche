@@ -1,0 +1,40 @@
+id: comb.paths.barriers.proof
+kind: proof
+cluster: comb-paths
+status: draft
+title: Reflect after the first touch
+gist: Paths that touch a wall are paired with opposite signs by reflecting everything after the first touch.
+body: |-
+  *The idea*
+
+  (André) Reflecting the rest of a path in the wall it touches changes only its end point.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The paths from $a$ to $b$ that touch $0$ correspond to all paths from $a$ to $-b$: reflect in $0$ the part after the first touch. Every path from $a$ to $-b$ touches $0$. So there are $N(n,-b-a)=N(n,a+b)$ of them.
+
+  *Step 2.* Let $E$ be the set of all numbers $b+2kh$, with the sign $+$, and $-b+2kh$, with the sign $-$. The reflections $x\mapsto-x$ and $x\mapsto2h-x$ map $E$ to itself and change the signs. The only element of $E$ between $0$ and $h$ is $b$, and $0,h\notin E$. This is immediate. The numbers $b+2kh$ and $-b+2lh$ are different, because $b$ is not a multiple of $h$.
+
+  *Step 3.* Part (b) holds. The sum in (b) counts all paths of $n$ steps from $a$ to points of $E$, with the sign of the end point. Pair the paths that touch $0$ or $h$: reflect the part after the first touch in the wall that is touched. The first touch is the same for the new path, so this is an involution, and it changes the sign. So these paths cancel. The others stay between $0$ and $h$, and so they end in $b$ with the sign $+$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.paths.barriers
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One wall
+- id: s2
+  output: Let $E$ be the set of all numbers $b+2kh$, with the sign $+$, and $-b+2kh$, with the sign $-$.
+  title: Images of the end point
+- id: s3
+  output: Part (b) holds.
+  title: Two walls
+  after:
+  - s2

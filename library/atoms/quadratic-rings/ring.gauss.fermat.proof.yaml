@@ -1,0 +1,67 @@
+id: ring.gauss.fermat.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: From a square root to two squares
+gist: Wilson supplies a modular square root, which forces a Gaussian factorisation and hence an integer norm equal
+  to the prime.
+body: |-
+  *The idea*
+
+  The modular calculation need not produce the two coordinates directly. It is enough to prevent $p$ from staying prime in the Gaussian ring. The norm calculation will then produce a representation.
+
+  *The argument*
+
+  *Step 1.* An odd sum of two squares is one modulo four. An even square $(2a)^2$ is divisible by $4$, while $(2b+1)^2=4b(b+1)+1$. Oddness forces one square of each kind.
+
+  *Step 2.* If $p\equiv1\pmod4$ then $p$ is not a Gaussian prime. Set $m=((p-1)/2)!$. By [[ring.gauss.half-factorial]], $p\mid m^2+1$. Apply [[ring.gauss.root-product]] to the two conjugates.
+
+  *Step 3.* If $p\equiv1\pmod4$, there exist integers $x,y$ with $p=x^2+y^2$. By [[ring.gauss.split]], failure of Gaussian primality for the positive prime $p$ forces the required representation. $\blacksquare$
+requires:
+- atom: ring.gauss.half-factorial
+  capability: apply
+  reason: Choose the explicit square root of minus one.
+- atom: ring.gauss.root-product
+  capability: apply
+  reason: Use that root to disprove Gaussian primality.
+- atom: ring.gauss.split
+  capability: apply
+  reason: Extract the two squares from a proper factorisation.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.fermat
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Parity
+  output: An odd sum of two squares is one modulo four.
+- id: s2
+  title: A modular root
+  output: If $p\equiv1\pmod4$ then $p$ is not a Gaussian prime.
+- id: s3
+  title: The representation
+  output: If $p\equiv1\pmod4$, there exist integers $x,y$ with $p=x^2+y^2$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The integer is odd.
+  used_in:
+  - s1
+- hypothesis: The integer is a positive prime.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The reverse implication assumes residue one modulo four.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.fermat
+  scope: Use square residues for necessity and half, rootSplit and split for sufficiency. Include the explicit factorial
+    divisibility.

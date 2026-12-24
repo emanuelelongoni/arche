@@ -3,7 +3,11 @@ kind: statement
 cluster: sylow
 status: draft
 body: |-
-  **Theorem (conjugacy of Sylow subgroups).** Let $G$ be a finite group and $p$ a prime. If $S$ and $T$ are Sylow $p$-subgroups of $G$, then $T = gSg^{-1}$ for some $g \in G$. Equivalently: $G$ acts on $\operatorname{Syl}_p(G)$ by conjugation, and this action is transitive.
+  *The statement*
+
+  Let $G$ be a finite group and $p$ a prime. If $S$ and $T$ are Sylow $p$-subgroups of $G$, then $T = gSg^{-1}$ for some $g \in G$. Equivalently: $G$ acts on $\operatorname{Syl}_p(G)$ by conjugation, and this action is transitive.
+
+  *The hypotheses*
 
   Both hypotheses are needed: $G$ finite ([[grp.sylow.false-conjugacy-in-infinite-groups]]) and $S$, $T$ maximal among $p$-subgroups ([[grp.sylow.false-same-order-means-conjugate]]).
 source:
@@ -20,8 +24,15 @@ relations:
     (b) shows to be Sylow p-subgroups again.
 - relation: uses
   target: grp.actions.fixed-point-congruence
-  reason: Both proofs find a fixed point of a p-subgroup, among the conjugates of S in Proof A and among
-    the cosets of P in Proof B, by counting fixed points modulo p.
+  reason: 'Both proofs find a fixed point of a p-subgroup by counting fixed points modulo p: among the
+    conjugates of S in grp.sylow.conjugacy.proof-fixed-point-among-conjugates, and among the cosets of
+    a subgroup of order p^n in grp.sylow.conjugacy.proof-fixed-coset.'
+- relation: contrasts-with
+  target: grp.sylow.false-conjugacy-in-infinite-groups
+  reason: The same sentence for an infinite group, which is false.
+- relation: contrasts-with
+  target: grp.sylow.false-same-order-means-conjugate
+  reason: The same sentence for two p-subgroups of one order that are not maximal, which is false.
 requires:
 - atom: grp.sylow.sylow-subgroup
   capability: read
@@ -29,3 +40,11 @@ requires:
 - atom: grp.cosets.conjugate-subgroup
   capability: read
   reason: The conclusion identifies them by conjugation inside the ambient group.
+title: Conjugacy of Sylow subgroups
+gist: Any two maximal p-subgroups of a finite group are carried to one another by conjugation.
+parts:
+- id: statement
+  title: The statement
+- id: hypotheses
+  title: The hypotheses
+  reason: Each of the two hypotheses is paired with the false statement obtained by dropping it.

@@ -1,0 +1,22 @@
+id: ana.duality.sequence-spaces
+kind: statement
+cluster: ana-duality
+status: draft
+title: Dual spaces of sequence spaces
+gist: The continuous linear functions on a space of summable sequences are again given by sequences.
+body: |-
+  For $1\le p<\infty$ let $\ell^p$ be the space of the real sequences $x=(x_n)$ with $\|x\|_p=(\sum|x_n|^p)^{1/p}<\infty$, $\ell^\infty$ the space of the bounded sequences with $\|x\|_\infty=\sup|x_n|$, and $c_0\subset\ell^\infty$ the space of the sequences with the limit $0$. For $y$ let $\varphi_y(x)=\sum_nx_ny_n$.
+
+  (a) If $1\le p<\infty$ and $\frac1p+\frac1q=1$, with $q=\infty$ for $p=1$, then $y\mapsto\varphi_y$ is a linear bijection from $\ell^q$ to $(\ell^p)^*$ with $\|\varphi_y\|=\|y\|_q$.
+
+  (b) In the same way $\ell^1$ corresponds to $(c_0)^*$.
+
+  (c) There is $\varphi\in(\ell^\infty)^*$ that is not of the form $\varphi_y$ with $y\in\ell^1$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know Hölder's inequality.

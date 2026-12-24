@@ -1,0 +1,56 @@
+id: ana.contract.dependence.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: The distance and its past
+gist: The distance is at most the first distance plus an integral of the distance.
+body: |-
+  *The idea*
+
+  The speeds of the two solutions differ by at most $L$ times their distance. Add this up over time.
+
+  *The argument*
+
+  *Step 1.* The function $u(t)=|x(t)-y(t)|$ satisfies $u(t)\le u(a)+L\int_a^tu(s)\,ds$. By [[ana.integral.antiderivative]] $x(t)-y(t)=x(a)-y(a)+\int_a^t\bigl(F(s,x(s))-F(s,y(s))\bigr)ds$. The integrand has absolute value at most $Lu(s)$; here we may take $L\ge0$. Now [[ana.contract.gronwall]] gives the claim. $\blacksquare$
+
+  *Remarks*
+
+  In particular two solutions with the same value at $a$ agree. The bound allows small errors at the start to grow like $e^{L(t-a)}$. In the weather such growth really happens, and this limits forecasts.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.dependence
+requires:
+- atom: ana.contract.gronwall
+  capability: apply
+  reason: Bound the distance by an exponential function.
+- atom: ana.integral.antiderivative
+  capability: apply
+  reason: Write the solutions as integrals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The function $u(t)=|x(t)-y(t)|$ satisfies $u(t)\le u(a)+L\int_a^tu(s)\,ds$.
+  title: An inequality for the distance
+hypotheses:
+- hypothesis: $x$ and $y$ are solutions.
+  used_in:
+  - s1
+- hypothesis: $F$ has the Lipschitz constant $L$.
+  used_in:
+  - s1
+- hypothesis: $F$ is continuous.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Contractions/Gronwall.lean
+  declaration: Arche.Lessons.Contractions.Gronwall.dependence
+  scope: For two solutions in an arbitrary subset of a real Banach space, integrates their derivative difference
+    and applies Grönwall. A negative L forces pointwise equality directly.

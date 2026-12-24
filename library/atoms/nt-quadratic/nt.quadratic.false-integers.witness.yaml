@@ -1,0 +1,31 @@
+id: nt.quadratic.false-integers.witness
+kind: witness
+cluster: nt-quadratic
+status: draft
+title: A half that cannot be avoided
+gist: An equation has a solution with halves, and one with odd denominators, but none in integers.
+body: |-
+  Let $q(x,y)=x^2+11y^2$ and $n=3$. There is no integer solution, because $y=0$ gives $x^2=3$ and $|y|\ge1$ gives values of at least $11$.
+
+  We have $\bigl(\frac12\bigr)^2+11\bigl(\frac12\bigr)^2=3$. So there is a solution in $\mathbb R$ and in $\mathbb Z_p$ for each odd $p$, since $\frac12\in\mathbb Z_p$.
+
+  For $p=2$ let $k\in\mathbb Z_2$ be the solution of $11k=-3$. Then $1+8k\equiv1\pmod8$ is a square $y^2$ in $\mathbb Z_2$, and $3-11y^2=-8-88k=-8+24=16$. So $(4,y)$ is a solution.
+
+  *What is true*
+
+  The equation has rational solutions, as the theorem of Hasse and Minkowski says. The form $3x^2+2xy+4y^2$ has the same determinant, and it is isometric to $q$ over all $\mathbb Z_p$. It has the value $3$. In general the principle holds for a finite set of such forms together, the *genus*, and not for each of them.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: nt.quadratic.false-integers
+requires:
+- atom: nt.quadratic.false-integers
+  capability: read
+  reason: Test the claim on a form in two variables.
+- atom: nt.padic.squares
+  capability: apply
+  reason: Find a square root in the two-adic integers.
+parts:
+- id: what-is-true
+  title: What is true

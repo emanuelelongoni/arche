@@ -1,0 +1,49 @@
+id: nt.finite-equations.kloosterman.proof
+kind: proof
+cluster: nt-finite-equations
+status: draft
+title: The fourth power on average
+gist: The sum of the fourth powers over all pairs counts solutions of two simple equations, and each value occurs
+  many times.
+body: |-
+  *The idea*
+
+  One large value would make many values large, since $K(a,b)=K(at,bt^{-1})$ for all $t$ not divisible by $p$.
+
+  *The argument*
+
+  *Step 1.* We have $\sum_{a,b}|K(a,b)|^4=p^2E$, where $a,b$ run through all remainders and $E$ is the number of the $(x,y,z,w)$ with nonzero entries, $x+y=z+w$ and $x^{-1}+y^{-1}=z^{-1}+w^{-1}$. Write $|K|^4=K^2\overline K^2$ as a sum of the terms $e(a(x+y-z-w)+b(x^{-1}+y^{-1}-z^{-1}-w^{-1}))$, and sum over $a$ and $b$.
+
+  *Step 2.* We have $E\le3(p-1)^2$. If $x+y=0$, then $z+w=0$, and there are $(p-1)^2$ such solutions. If $x+y\ne0$, divide: $xy=\frac{x+y}{x^{-1}+y^{-1}}=zw$. So $\{z,w\}=\{x,y\}$, and there are at most $2(p-1)^2$ solutions.
+
+  *Step 3.* The bound holds. Replacing $x$ by $tx$ gives $K(a,b)=K(at,bt^{-1})$. For $p-1$ values of $t$ these are different pairs. So $(p-1)|K(a,b)|^4\le3p^2(p-1)^2$, and $|K(a,b)|^4<3p^3<16p^3$. $\blacksquare$
+
+  *Remarks*
+
+  Weil proved $|K(a,b)|\le2\sqrt p$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.finite-equations.kloosterman
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\sum_{a,b}|K(a,b)|^4=p^2E$, where $a,b$ run through all remainders and $E$ is the number of the
+    $(x,y,z,w)$ with nonzero entries, $x+y=z+w$ and $x^{-1}+y^{-1}=z^{-1}+w^{-1}$.
+  title: The fourth moment
+- id: s2
+  output: We have $E\le3(p-1)^2$.
+  title: Two equations
+- id: s3
+  output: The bound holds.
+  title: Repetition
+  after:
+  - s1
+  - s2

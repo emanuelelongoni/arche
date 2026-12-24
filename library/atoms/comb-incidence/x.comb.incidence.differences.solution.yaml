@@ -1,0 +1,45 @@
+id: x.comb.incidence.differences.solution
+kind: solution
+cluster: comb-incidence
+status: draft
+title: Choose the third set
+gist: The triangle inequality with the negative set as the middle point gives the first claim.
+body: |-
+  *The answer*
+
+  Use the sets $-A$, $A$, $A$ in the triangle inequality, and for the second claim take $B=-A$ in Plünnecke's inequality.
+
+  *The argument*
+
+  *Step 1.* By [[comb.incidence.ruzsa]] (a), $|-A|\,|A-A|\le|-A-A|^2=|A+A|^2\le K^2|A|^2$. Divide by $|A|$.
+
+  *Step 2.* We have $|A+(-A)|\le K|A|$. By [[comb.incidence.plunnecke]] with $B=-A$, $m=2$ and $n=0$ the set $2(-A)=-(A+A)$ has at most $K^2|A|$ elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.comb.incidence.differences
+requires:
+- atom: comb.incidence.ruzsa
+  capability: apply
+  reason: Compare differences through a third set.
+- atom: comb.incidence.plunnecke
+  capability: apply
+  reason: Pass from differences to sums.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: By [[comb.incidence.ruzsa]] (a), $|-A|\,|A-A|\le|-A-A|^2=|A+A|^2\le K^2|A|^2$.
+  title: Sums to differences
+- id: s2
+  output: We have $|A+(-A)|\le K|A|$.
+  title: Differences to sums
+lean:
+  path: lean/Arche/Lessons/Incidence/Differences.lean
+  declaration: Arche.Lessons.Incidence.Differences.both
+  scope: Ruzsa’s triangle inequality through −A gives the first implication independently of Plünnecke. Applying
+    Plünnecke to −A with indices 2 and 0 gives the reverse implication.

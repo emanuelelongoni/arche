@@ -1,0 +1,49 @@
+id: x.logic.lambda.inhabitants.solution
+kind: solution
+cluster: logic-lambda
+status: draft
+title: Build the term from outside
+gist: At each stage the type allows only an abstraction or a variable at the head, so one can list all possibilities.
+body: |-
+  *The answer*
+
+  (a) $\lambda xy.x$ and $\lambda xy.y$. (b) The numerals $c_0,c_1,c_2,\ldots$ and $\lambda f.f$. (c) There is none.
+
+  *The argument*
+
+  A normal term is an abstraction or begins with a variable that is applied to normal terms.
+
+  *Step 1.* The type $a\to a\to a$ has the two terms given. A closed normal term is no application, so it is $\lambda x.M$ with $M:a\to a$. In the context $x:a$ the term $M$ cannot begin with $x$, because $x$ has the type $a$ and cannot be applied. So $M=\lambda y.P$ with $P:a$, and $P$ is $x$ or $y$.
+
+  *Step 2.* The type $(a\to a)\to a\to a$ has the numerals and $\lambda f.f$. The term is $\lambda f.M$ with $M:a\to a$. If $M$ begins with $f$, it is $f$, since $f$ applied to one argument has the type $a$. Otherwise $M=\lambda x.P$ with $P:a$. Then $P=x$ or $P=fP'$ with a normal $P':a$. So $P=f(f(\cdots x))$.
+
+  *Step 3.* The type $(a\to b)\to a$ has no closed term. A normal one would be $\lambda f.M$ with $M:a$. As $a$ is basic, $M$ would begin with $f$, and then its type would be $a\to b$ or $b$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.logic.lambda.inhabitants
+requires:
+- atom: logic.lambda.curry-howard
+  capability: apply
+  reason: Use the form of normal terms.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The type $a\to a\to a$ has the two terms given.
+  title: Two terms
+- id: s2
+  output: The type $(a\to a)\to a\to a$ has the numerals and $\lambda f.f$.
+  title: The numerals
+- id: s3
+  output: The type $(a\to b)\to a$ has no closed term.
+  title: No term
+lean:
+  path: lean/Arche/Lessons/Lambda/Inhabitants.lean
+  declaration: Arche.Lessons.Lambda.Inhabitants.inhabitants
+  scope: Head inversion classifies both families of closed normal terms modulo bound names, including the unexpanded
+    identity. Normalisation and inversion exclude any closed term of the third type.

@@ -1,0 +1,27 @@
+id: nt.diophantine.false-congruence.witness
+kind: witness
+cluster: nt-diophantine
+status: draft
+title: One plus a very small cube is a cube
+gist: For every prime a number close enough to one in the p-adic sense has a cube root.
+body: |-
+  Let $p$ be a prime, $x=1$ and $y=p^2$. We show that $1+p^6$ is a cube in $\mathbb Z_p$. Let $f(t)=t^3-1-p^6$. Then $f(1)=-p^6$ and $f'(1)=3$. For $p\ne3$ the number $3$ is a unit, and $f(1)\equiv0$ modulo $p$. For $p=3$ we have $|f(1)|=3^{-6}<3^{-2}=|f'(1)|^2$. So in both cases [[nt.padic.hensel]] gives a zero $z$ of $f$ close to $1$. Then $1^3+(p^2)^3=z^3$, and all three numbers are different from $0$.
+
+  *What is true*
+
+  There are no solutions in integers by [[nt.diophantine.three]], but the proof needs a descent. Congruences give weaker statements: modulo $7$ the cubes are $0,1,-1$, so in each solution one of the numbers is divisible by $7$. The same happens for other exponents, and for this reason the general theorem of Wiles needed quite different means.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: nt.diophantine.false-congruence
+requires:
+- atom: nt.diophantine.false-congruence
+  capability: read
+  reason: Look for a solution near the trivial one.
+- atom: nt.padic.hensel
+  capability: apply
+  reason: Take a cube root of a number close to one.
+parts:
+- id: what-is-true
+  title: What is true

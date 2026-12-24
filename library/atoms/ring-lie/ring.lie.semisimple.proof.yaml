@@ -1,0 +1,63 @@
+id: ring.lie.semisimple.proof
+kind: proof
+cluster: ring-lie
+status: draft
+title: Perpendicular ideals
+gist: The elements perpendicular to an ideal form an ideal, and the common part is solvable by Cartan's criterion.
+body: |-
+  *The idea*
+
+  The form satisfies $\kappa([x,y],z)=\kappa(x,[y,z])$. So the perpendicular space of an ideal is an ideal.
+
+  *The argument*
+
+  *Step 1.* If $I$ is an ideal of $L$ with $\kappa(x,y)=0$ for all $x,y\in I$, then $I$ is solvable. Use [[ring.lie.cartan]] for $\operatorname{ad}I\subseteq\mathfrak{gl}(L)$. So $\operatorname{ad}I\cong I/(I\cap Z)$ is solvable, where $Z=\{x:\operatorname{ad}x=0\}$ is abelian. So $I$ is solvable.
+
+  *Step 2.* (1) implies (2). The set of all $x$ with $\kappa(x,L)=0$ is an ideal. By the first step it is solvable, so it is $0$.
+
+  *Step 3.* (2) implies (1). If there is a solvable ideal $\ne0$, take the last nonzero member $A$ of the sequence $I,I',I'',\ldots$. It is an abelian ideal of $L$, since brackets of ideals are ideals. For $a\in A$ and $y\in L$ the map $t=\operatorname{ad}a\operatorname{ad}y$ sends $L$ to $A$ and $A$ to $0$. So $t^2=0$, and $\kappa(a,y)=0$. This contradicts (2).
+
+  *Step 4.* (2) implies (3). Let $I$ be an ideal and $I^\perp$ the set of all $x$ with $\kappa(x,I)=0$. By the first step $I\cap I^\perp$ is solvable, so it is $0$ by the third step. As $\kappa$ is nondegenerate, $\dim I+\dim I^\perp=\dim L$. So $L=I\oplus I^\perp$. Here $[I,I^\perp]\subseteq I\cap I^\perp=0$. So ideals of $I$ are ideals of $L$. The same is true for $I^\perp$. The condition (1) holds for $I$ and $I^\perp$, and by the second step so does (2). Continue until the parts have no ideals except $0$ and themselves. They are not abelian by (1).
+
+  *Step 5.* (3) implies (1). Let $L=L_1\oplus\cdots\oplus L_r$ with simple ideals and let $S$ be a solvable ideal. As $[L_i,L_i]$ is an ideal $\ne0$ of $L_i$, it is $L_i$. So $L_i$ is not solvable, and $S\cap L_i=0$. So $[S,L_i]=0$ for all $i$. If $x=x_1+\cdots+x_r\in S$, then $[x_i,L_i]=[x,L_i]=0$. The elements of $L_i$ with this property form an ideal of $L_i$ different from $L_i$, so $x_i=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.lie.semisimple
+requires:
+- atom: ring.lie.cartan
+  capability: apply
+  reason: Show that an ideal on which the form vanishes is solvable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $I$ is an ideal of $L$ with $\kappa(x,y)=0$ for all $x,y\in I$, then $I$ is solvable.
+  title: Ideals and the form
+- id: s2
+  output: (1) implies (2).
+  title: From (1) to (2)
+  after:
+  - s1
+- id: s3
+  output: (2) implies (1).
+  title: From (2) to (1)
+- id: s4
+  output: (2) implies (3).
+  title: From (2) to (3)
+  after:
+  - s1
+  - s3
+- id: s5
+  output: (3) implies (1).
+  title: From (3) to (1)
+lean:
+  path: lean/Arche/Lessons/LieAlgebras/Semisimple.lean
+  declaration: Arche.Lessons.LieAlgebras.Semisimple.equivalence
+  scope: The adjoint image criterion and abelian kernel settle isotropic ideals, and square-zero products detect
+    the last abelian derived ideal. Orthogonal splitting gives finite internal sums encoded by binary joins of disjoint
+    ideals, and the converse checks components in each simple summand.

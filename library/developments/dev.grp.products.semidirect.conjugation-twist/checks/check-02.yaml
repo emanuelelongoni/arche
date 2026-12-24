@@ -1,0 +1,35 @@
+id: dev.grp.products.semidirect.conjugation-twist.check-02
+development: dev.grp.products.semidirect.conjugation-twist
+about:
+  atom: grp.products.semidirect-product
+capability: state
+form: blanks
+question: |-
+  Complete the definition of the semidirect product from memory. Four candidates for the first coordinate of a product are
+
+  $$\text{A: } n_1 n_2 \qquad \text{B: } n_1\,\varphi_{h_1}(n_2) \qquad \text{C: } n_1\,\varphi_{h_2}(n_2) \qquad \text{D: } \varphi_{h_1}(n_1)\,n_2 .$$
+blanks:
+  text: |-
+    Let $N$ and $H$ be groups and let $\varphi$ be a {{1}} from $H$ to {{2}}, with $\varphi_h$ written for $\varphi(h)$. The semidirect product $N \rtimes_\varphi H$ is the set $N \times H$ with the multiplication in which the first coordinate of $(n_1, h_1)(n_2, h_2)$ is {{3}} and the second coordinate is $h_1 h_2$. The action is called trivial when {{4}}.
+  items:
+  - options: ["map", "homomorphism", "bijection"]
+    answer: 1
+  - options: ["Sym(N), the group of all bijections of N", "Aut(H)", "Aut(N)"]
+    answer: 2
+  - options: ["A", "B", "C", "D"]
+    answer: 1
+  - options: ["φ is injective", "N is abelian", "every φ(h) is the identity of N"]
+    answer: 2
+explanation: |-
+  The definition asks for a homomorphism $\varphi : H \to \operatorname{Aut}(N)$ and sets $(n_1, h_1)(n_2, h_2) = \bigl(n_1\,\varphi_{h_1}(n_2),\ h_1 h_2\bigr)$, which is candidate B. The action is trivial when $\varphi_h = \mathrm{id}_N$ for every $h$.
+
+  The second coordinate of the left-hand pair twists the first coordinate of the right-hand pair. In $C_3 \rtimes_{-1} C_2$ the product $(0, 1)(1, 0)$ is $(0 - 1,\ 1) = (2, 1)$ by the definition, while candidates A, C and D all give first coordinate $1$: for A, $0 + 1$; for C, $0 + \varphi_0(1)$; for D, $\varphi_1(0) + 1$.
+
+  "Homomorphism" and "$\operatorname{Aut}(N)$" are both part of the definition, and section 2 shows what each is for: with a map into $\operatorname{Aut}(N)$ that is not a homomorphism, or a homomorphism into the bijections of $N$, the same rule can fail to give a group.
+lean:
+  path: lean/Arche/Developments/ProductsSemidirectConjugationTwist/Check02.lean
+  declaration: Arche.Developments.ProductsSemidirectConjugationTwist.Check02.certificate
+  scope: "For all groups and actions proves the product formula and the pointwise criterion for triviality. On residues modulo 3 and 2 separates B from A, C and D, exhibits an injective nontrivial action on an abelian group, a noninjective trivial action, a bijective assignment failing composition and a permutation action moving zero. Every automorphism of C₂ fixes both elements. The wording and the type mismatch of Aut(H) acting on N are matters of reading."
+  status: certified
+  axioms: [propext, Quot.sound]
+  written_by: "GPT-6.3 Astra"

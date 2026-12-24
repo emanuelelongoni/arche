@@ -1,0 +1,47 @@
+id: ana.measure.riesz.proof-by-projection
+kind: proof
+cluster: ana-measure
+status: draft
+title: The kernel has one orthogonal direction
+gist: The vector must be orthogonal to the kernel, and there is only one such direction.
+body: |-
+  *The idea*
+
+  If $f(x)=\langle x,u\rangle$, then $u$ is orthogonal to all $x$ with $f(x)=0$.
+
+  *The argument*
+
+  *Step 1.* The vector $u$ exists. If $f=0$, take $u=0$. Otherwise $M=\ker f$ is a subspace different from $H$, and it is closed because $f$ is continuous. By [[ana.measure.projection]] there is $n\in M^\perp$ with $n\ne0$, and $f(n)\ne0$, since otherwise $n\in M\cap M^\perp$. Let $u=\frac{\overline{f(n)}}{\|n\|^2}n$. For $x\in H$ the vector $x-\frac{f(x)}{f(n)}n$ is in $M$. So $\langle x,n\rangle=\frac{f(x)}{f(n)}\|n\|^2$, and $\langle x,u\rangle=\frac{f(n)}{\|n\|^2}\langle x,n\rangle=f(x)$.
+
+  *Step 2.* The vector $u$ is unique. If $\langle x,u\rangle=\langle x,u'\rangle$ for all $x$, take $x=u-u'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.riesz
+requires:
+- atom: ana.measure.projection
+  capability: apply
+  reason: Find a vector orthogonal to the kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The vector $u$ exists.
+  title: Existence
+- id: s2
+  output: The vector $u$ is unique.
+  title: Uniqueness
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/Riesz.lean
+  declaration: Arche.Lessons.MeasureTheory.Riesz.byProjection
+  scope: For a nonzero continuous functional, projecting off its kernel and scaling the residual gives the representing
+    vector. The zero case and uniqueness by testing the difference are included, with the inner arguments reversed
+    for Lean’s convention.

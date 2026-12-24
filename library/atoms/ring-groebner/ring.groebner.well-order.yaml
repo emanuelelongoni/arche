@@ -1,0 +1,16 @@
+id: ring.groebner.well-order
+kind: statement
+cluster: ring-groebner
+status: draft
+title: No infinite descent
+gist: Every order of monomials that respects multiplication is a well-order.
+body: Let $\preceq$ be a monomial order on $\mathbb N^n$. If $a\le b$ in every coordinate, then $a\preceq b$. Every
+  nonempty subset of $\mathbb N^n$ has a smallest element for $\preceq$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.groebner.order
+  capability: read
+  reason: Know monomial orders.

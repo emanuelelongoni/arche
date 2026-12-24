@@ -1,0 +1,24 @@
+id: logic.complexity.false-search.witness
+kind: witness
+cluster: logic-complexity
+status: draft
+title: Fix one variable after the other
+gist: Ask for each variable whether the formula can still be made true if the variable is true.
+body: |-
+  Suppose that SAT is in $\mathbf P$. Let a set of clauses with the variables $v_1,\ldots,v_n$ be given that can be made true. For $i=1,\ldots,n$ ask whether it can still be made true if $v_i$ is true and the earlier variables have the values already chosen. To insert a value, delete the clauses that contain a true literal, and delete the false literals from the other ones. If the answer is yes, let $v_i$ be true, otherwise false. By induction the set can be made true after each choice. After $n$ questions about sets of clauses that are not longer than the first one, all values are found. So the algorithm needs polynomial time.
+
+  *What is true*
+
+  For SAT, and so for every NP-complete problem, finding a certificate is not essentially harder than deciding. For other problems this is not known. For instance one can decide in polynomial time whether a number is a prime, but no algorithm is known that finds a factor of a composite number in polynomial time.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: logic.complexity.false-search
+requires:
+- atom: logic.complexity.false-search
+  capability: read
+  reason: Test the claim with an algorithm that asks many questions.
+parts:
+- id: what-is-true
+  title: What is true

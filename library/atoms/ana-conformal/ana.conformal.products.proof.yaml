@@ -1,0 +1,46 @@
+id: ana.conformal.products.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: Compare with the exponential
+gist: The differences of the partial products are bounded by differences of exponentials.
+body: |-
+  *The idea*
+
+  For complex $z_i$ we have $\bigl|\prod(1+z_i)-1\bigr|\le\prod(1+|z_i|)-1\le e^{\sum|z_i|}-1$, as one sees by expanding the product.
+
+  *The argument*
+
+  *Step 1.* The products converge uniformly on $K$. Let $P_N$ be the partial products and $M=\sum M_n$. For $N<N'$ we have
+  $$|P_{N'}-P_N|=|P_N|\Bigl|\prod_{n=N+1}^{N'}(1+f_n)-1\Bigr|\le e^M\bigl(e^{\sum_{n>N}M_n}-1\bigr)\to0.$$
+  By [[ana.complex.morera]] the limit is holomorphic.
+
+  *Step 2.* The claims on zeros hold. Let $K$ be a closed disc around $a$ in $U$. Choose $N$ with $e^{\sum_{n>N}M_n}-1<\frac12$. The product of the factors with $n>N$ has values at a distance of at most $\frac12$ from $1$ on $K$. So it has no zero on $K$, and $F$ is $P_N$ times a function without zeros near $a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.conformal.products
+requires:
+- atom: ana.complex.morera
+  capability: apply
+  reason: Show that a uniform limit is holomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The products converge uniformly on $K$.
+  title: Convergence
+- id: s2
+  output: The claims on zeros hold.
+  title: Zeros
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Conformal/Products.lean
+  declaration: Arche.Lessons.Conformal.Products.products
+  scope: Exponential tail bounds give uniform convergence on closed discs and holomorphy of the limit. A tail within
+    half a unit of one reduces the zero criterion and the sum of analytic orders to a finite product.

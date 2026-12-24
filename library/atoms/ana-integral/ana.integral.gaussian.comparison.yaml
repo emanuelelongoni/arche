@@ -1,0 +1,24 @@
+id: ana.integral.gaussian.comparison
+kind: comparison
+cluster: ana-integral
+status: draft
+title: The plane, a parameter or a sandwich
+gist: Three ways to compute an integral whose antiderivative has no formula.
+body: |-
+  The proof by polar coordinates [[ana.integral.gaussian.proof-by-polar-coordinates]] shows why the circle appears. The product of two bell curves is symmetric under rotations. In dimension $n$ the same calculation gives the area of the sphere.
+
+  The proof by a parameter [[ana.integral.gaussian.proof-by-a-parameter]] stays on the line and uses nothing about areas in the plane. One has to guess the auxiliary function. Behind it are polar coordinates on a triangle.
+
+  The proof by Wallis's product [[ana.integral.gaussian.proof-by-wallis]] encloses the bell curve between curves that arise from powers. It shows the bell curve as a limit of $(1-\frac{x^2}n)^n$. The same limit leads from coin tosses to the normal distribution.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.integral.gaussian.proof-by-polar-coordinates
+- ana.integral.gaussian.proof-by-a-parameter
+- ana.integral.gaussian.proof-by-wallis
+requires:
+- atom: ana.integral.gaussian
+  capability: read
+  reason: Know the area under the bell curve.

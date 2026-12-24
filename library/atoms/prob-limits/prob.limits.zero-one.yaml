@@ -1,0 +1,17 @@
+id: prob.limits.zero-one
+kind: statement
+cluster: prob-limits
+status: draft
+title: Kolmogorov's zero-one law
+gist: An event that does not depend on any finite number of independent variables is certain or impossible.
+body: Let $X_1,X_2,\ldots$ be independent random variables. Let $\mathcal T_n$ be the smallest $\sigma$-algebra
+  for which $X_{n+1},X_{n+2},\ldots$ are measurable, and let $\mathcal T=\bigcap_n\mathcal T_n$. The events in $\mathcal
+  T$ are called *tail events*. Each tail event has the probability $0$ or $1$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Know what it means that infinitely many variables are independent.

@@ -7,7 +7,7 @@ body: |-
 
   The exponent $k \ge 1$ is needed: every group has the class $\lbrace e \rbrace$ of size $1 = p^0$. A group of prime order is simple and all its classes have size $1$.
 
-  *What a proof needs.* The known proof uses characters and four facts from algebraic number theory, **none of which is proved in this library**. An *algebraic integer* is a complex number that is a root of a polynomial with integer coefficients and leading coefficient $1$.
+  *What a proof needs.* The full proof belongs to this theorem as a separate atom. It uses characters and four facts from algebraic number theory, which are proved in other places of the library. An *algebraic integer* is a complex number that is a root of a polynomial with integer coefficients and leading coefficient $1$.
 
   - (Q1) Sums and products of algebraic integers are algebraic integers. Every root of unity is one, being a root of $x^n - 1$.
   - (Q2) A rational number that is an algebraic integer is an integer.
@@ -16,7 +16,7 @@ body: |-
 
   From this lesson the proof needs three things, all proved here: a character value $\chi(g)$ is a sum of $\chi(e)$ roots of unity, so $\chi(g)/\chi(e)$ is an average of roots of unity and $\chi(g)$ is an algebraic integer by (Q1) ([[grp.extensions.character-values]], part 1); $|\chi(g)| = \chi(e)$ only when $g$ acts as a scalar (the same unit, part 3); and $\sum_i \chi_i(e)\chi_i(g) = 0$ for $g \ne e$ ([[grp.extensions.permutation-character]], part 4).
 
-  *Outline of the deduction from (Q1) to (Q4).* This is an outline resting on the four quoted facts; it is not counted as a proof. Suppose $G$ is simple and $g \in C$ with $|C| = p^k$, $k \ge 1$. Then $g \ne e$, and $G$ is not abelian, since in an abelian group every class has one element. The centre $Z(G)$ is a normal subgroup other than $G$, so $Z(G) = 1$.
+  *Outline of the deduction from (Q1) to (Q4).* This is an outline resting on the four facts; the details are in the proof itself. Suppose $G$ is simple and $g \in C$ with $|C| = p^k$, $k \ge 1$. Then $g \ne e$, and $G$ is not abelian, since in an abelian group every class has one element. The centre $Z(G)$ is a normal subgroup other than $G$, so $Z(G) = 1$.
 
   *Step 1.* Let $\chi$ be an irreducible character other than $1_G$, afforded by $\rho$. The kernel of $\rho$ is a normal subgroup ([[grp.homs.kernel-normal]]) and is not $G$: an irreducible representation on which every element acts as the identity is one-dimensional, because every subspace is then invariant, and it is trivial, with character $1_G$. So $\ker\rho = 1$. If $\rho(g)$ were a scalar it would commute with every $\rho(h)$; as $\rho$ is injective, $g$ would commute with every $h$, so $g \in Z(G) = 1$, which is false. So $\rho(g)$ is not a scalar, and $|\chi(g)| < \chi(e)$ by part 3 of [[grp.extensions.character-values]].
 

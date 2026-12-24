@@ -1,0 +1,44 @@
+id: nt.squares.false-three.witness
+kind: witness
+cluster: nt-squares
+status: draft
+title: The number seven
+gist: A handful of additions rules out three squares for seven.
+body: |-
+  *The counterexample*
+
+  The number $7$ is not a sum of three squares.
+
+  *The check*
+
+  In a sum with the value $7$ each square is at most $7$, so it is $0$, $1$ or $4$. If $4$ occurs at least twice, the sum is at least $8$. If it occurs once, the other two squares add up to at most $2$, and the sum is at most $6$. If it does not occur, the sum is at most $3$. So the value $7$ is never reached.
+
+  The smaller numbers are sums of three squares: $0=0+0+0$, $1=1+0+0$, $2=1+1+0$, $3=1+1+1$, $4=4+0+0$, $5=4+1+0$ and $6=4+1+1$.
+
+  *What is true*
+
+  No number $4^a(8b+7)$ with $a,b\ge0$ is a sum of three squares [[nt.squares.not-three]]. Four squares are enough for every natural number [[nt.squares.four-squares]]. For $7$ they are $4+1+1+1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.squares.false-three
+requires:
+- atom: nt.squares.not-three
+  capability: read
+  reason: See seven as the first of infinitely many exceptions.
+- atom: nt.squares.four-squares
+  capability: read
+  reason: Know how many squares are enough.
+parts:
+- id: the-counterexample
+  title: The counterexample
+- id: the-check
+  title: The check
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/SumsOfSquares/ThreeSquares.lean
+  declaration: Arche.Lessons.SumsOfSquares.ThreeSquares.seven
+  scope: Bounding the individual squares excludes seven by cases, with explicit representations of zero through
+    six and a four-square representation of seven. The two general theorems cited for context are certified separately.

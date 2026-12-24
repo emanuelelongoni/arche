@@ -2,7 +2,8 @@ id: ring.seq.limited-identity
 kind: statement
 cluster: sequence-rings
 status: draft
-body: For F = ℝ or ℂ, ℓ∞(F) contains 𝟙, an identity on both sides for all its elements.
+body: |-
+  Use pointwise operations on the bounded sequences ℓ∞(F), and let 𝟙 denote the constant sequence of ones. For F = ℝ or ℂ, ℓ∞(F) contains 𝟙, an identity on both sides for all its elements.
 source:
   path: library/sources/R.x1.8.json
   part: limited-identity
@@ -12,13 +13,15 @@ references:
 requires:
 - atom: ring.seq.scalars
   capability: read
-  reason: Use ordinary arithmetic in either ℝ or ℂ.
+  reason: Both scalar fields have an identity of absolute value one.
 - atom: ring.seq.ambient
   capability: read
-  reason: Read the coordinate formulae and the constant sequences.
+  reason: Pointwise multiplication by the constant sequence 𝟙 preserves every bounded sequence.
 - atom: ring.one-sided-identity
   capability: read
-  reason: Interpret the left and right laws quantified over the restricted set.
+  reason: Verify that the same bounded sequence acts on the left and on the right.
 - atom: ring.seq.limited
   capability: read
-  reason: Test the membership condition for ℓ∞(F).
+  reason: Use one as a bound independent of the index for the constant sequence 𝟙.
+title: Identities for bounded sequences
+gist: A uniform bound of one keeps the ambient identity inside the bounded sequences.

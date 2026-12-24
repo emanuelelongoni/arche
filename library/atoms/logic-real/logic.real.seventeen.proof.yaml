@@ -1,0 +1,45 @@
+id: logic.real.seventeen.proof
+kind: proof
+cluster: logic-real
+status: draft
+title: The variables as a point
+gist: If the polynomial were no sum of squares, it would be negative at a point with coordinates in a larger field.
+body: |-
+  *The idea*
+
+  In the field $K=R(X_1,\ldots,X_n)$ the variables themselves are the coordinates of a point, and $f$ is the value at this point.
+
+  *The argument*
+
+  *Step 1.* If $f$ is no sum of squares in $K$, there is an order of $K$ with $f<0$. In $K$ the element $-1$ is no sum of squares, because at a point where no denominator is $0$ the values would give a contradiction in $R$. So the sums of squares form a cone that does not contain $f$. Use (a) of [[logic.real.orders]].
+
+  *Step 2.* This contradicts the assumption on $f$. Let $S$ be a real closure of $K$ with this order. The order of $S$ extends the one of $R$, since elements $\ge0$ of $R$ are squares. In $S$ the sentence $\exists x_1\cdots\exists x_n\ f(x_1,\ldots,x_n)<0$ with constants from $R$ is true: take $x_j=X_j$. By [[logic.real.transfer]] it is true in $R$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.seventeen
+requires:
+- atom: logic.real.orders
+  capability: apply
+  reason: Find an order with a negative value.
+- atom: logic.real.closure
+  capability: apply
+  reason: Embed the ordered field in a real closed one.
+- atom: logic.real.transfer
+  capability: apply
+  reason: Return to the smaller field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is no sum of squares in $K$, there is an order of $K$ with $f<0$.
+  title: An order
+- id: s2
+  output: This contradicts the assumption on $f$.
+  title: A negative value
+  after:
+  - s1

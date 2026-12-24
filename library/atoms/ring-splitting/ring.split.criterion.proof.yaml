@@ -2,10 +2,23 @@ id: ring.split.criterion.proof
 kind: proof
 cluster: ring-splitting
 status: draft
-body: If both ideals are two-sided, the additive splitting has 1 = e + f with e in Re and f in
-  Rf. Apply the calculation on the actual pieces of 1 in the outward proof. This gives er = re
-  for all r. Conversely f = 1 − e, so fr = r − er = r − re = rf. For g equal to e or f we have
-  (rg)s = r(gs) = (rs)g, giving the missing absorption.
+body: |-
+  *The idea*
+
+  If both ideals are two-sided, a product of an element of one with an element of the other lies in both, and so it vanishes. Multiplying by $e$ on either side then picks out the same piece of an element. In the other direction, a central $e$ can be moved past any factor that appears on its right.
+
+  *The argument*
+
+  *Step 1.* The ring is the direct sum of $Re$ and $Rf$, and the pieces of $1$ are $e$ and $f$. The calculation in [[ring.split.coordinates.proof]], which allows zero generators, gives $r = re + rf$ for every $r$. It also gives $xe = x$ for $x$ in $Re$ and $ye = 0$ for $y$ in $Rf$, so an element $z$ of both satisfies $z = ze = 0$. Finally $1 = e + f$ with $e = 1e$ in $Re$ and $f = 1f$ in $Rf$.
+
+  *Step 2.* If $Re$ and $Rf$ are both two-sided, then $e$ is central. We apply the calculation of [[ring.split.outward.proof]] to $e$ and $f$ themselves, the pieces of $1$ found in Step 1. Write $r = x + y$ with $x$ in $Re$ and $y$ in $Rf$. Products of elements of different ideals lie in the intersection, so $xf = fx = 0$ and $ey = ye = 0$. Multiplying $x$ by $1 = e + f$ on either side gives $xe = x = ex$. Hence $er = x = re$ for every $r$.
+
+  *Step 3.* Conversely, if $e$ is central, then $f$ is central. Since $f = 1 - e$, distributing on both sides [[ring.divisors.laws]] gives
+  $$fr = r - er = r - re = rf .$$
+
+  *Step 4.* If $e$ is central, then $Re$ and $Rf$ are both two-sided. They are left ideals by [[ring.split.coordinates.proof]], so only right absorption is missing. Let $g$ be $e$ or $f$. It is central, so
+  $$(rg)s = r(gs) = r(sg) = (rs)g ,$$
+  which lies in $Rg$. $\blacksquare$
 source:
   path: library/sources/R.x2.25.json
   part: criterion.proof
@@ -14,8 +27,8 @@ references:
 requires:
 - atom: ring.split.coordinates.proof
   capability: apply
-  reason: Use the direct sum calculation for arbitrary generators including zero before invoking
-    the outward calculation.
+  reason: Use the direct sum calculation for arbitrary generators including zero before invoking the outward
+    calculation.
 - atom: ring.split.outward.proof
   capability: apply
   reason: Use recover on the given generators, since existence of some central pair would not identify
@@ -29,17 +42,50 @@ lean:
   scope: Necessity for this pair by recover. Sufficiency uses otherCentral and absorb on both ideals.
 steps:
 - id: pair
-  output: Use the additive splitting and the given decomposition of 1.
+  title: Split the ring and its identity
+  output: R is the direct sum of Re and Rf, and 1 = e + f with e in Re and f in Rf.
 - id: necessary
-  output: Evaluate the given selector on either side.
+  title: Evaluate the idempotent on either side
+  output: If Re and Rf are both two-sided, then er = re for every r.
   after:
   - pair
 - id: other
-  output: Express f as a difference.
-  after:
-  - necessary
+  title: Pass to the complement
+  output: If e is central, then f = 1 − e is central.
 - id: absorb
-  output: Commute each selector past the new right factor.
+  title: Move the idempotent past a right factor
+  output: If e is central, then Re and Rf absorb multiplication on the right.
   after:
   - other
 proves: ring.split.criterion
+title: Compare multiplication by the idempotent on both sides
+gist: The pieces of the identity force centrality, and a central idempotent moves past a new right factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+hypotheses:
+- hypothesis: R is a ring with identity.
+  used_in:
+  - pair
+  - necessary
+  - other
+- hypothesis: e and f are orthogonal idempotents.
+  used_in:
+  - pair
+- hypothesis: e + f = 1.
+  used_in:
+  - pair
+  - necessary
+  - other
+- hypothesis: For necessity, Re and Rf are both two-sided.
+  used_in:
+  - necessary
+- hypothesis: For sufficiency, e is central.
+  used_in:
+  - other
+  - absorb
+- hypothesis: e and f are nonzero.
+  used_in: []
+  note: Not assumed. The direct sum calculation allows a zero generator.

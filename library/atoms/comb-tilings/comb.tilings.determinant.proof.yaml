@@ -1,0 +1,39 @@
+id: comb.tilings.determinant.proof
+kind: proof
+cluster: comb-tilings
+status: draft
+title: A flip changes the sign twice
+gist: A flip changes the sign of a permutation and also the product of the weights by the factor minus one.
+body: |-
+  *The idea*
+
+  The terms of a determinant belong to permutations, and a tiling pairs the black squares with the white ones.
+
+  *The argument*
+
+  *Step 1.* The terms of $\det K$ that are not $0$ correspond to the tilings of $R$. The term $\operatorname{sgn}(\pi)\prod_bK_{b,\pi(b)}$ is not $0$ exactly if $b$ and $\pi(b)$ are neighbours for each $b$. Then the pairs are the dominoes of a tiling. The term has the absolute value $1$.
+
+  *Step 2.* All these terms are equal. By [[comb.tilings.flips]] it is enough to compare two tilings that differ by a flip. The two black squares of the block exchange their partners. So the sign of $\pi$ changes. The two factors $1\cdot1$ of the lying dominoes are replaced by $i\cdot i=-1$ of the upright ones, or conversely. So the term does not change. If there are $N$ tilings, $|\det K|=N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.tilings.determinant
+requires:
+- atom: comb.tilings.flips
+  capability: apply
+  reason: Pass from one tiling to any other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The terms of $\det K$ that are not $0$ correspond to the tilings of $R$.
+  title: Terms and tilings
+- id: s2
+  output: All these terms are equal.
+  title: All terms agree
+  after:
+  - s1

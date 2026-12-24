@@ -1,0 +1,74 @@
+id: ring.crt.intersection.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Separate the last factor before applying induction
+gist: The omitted-product criterion makes the last ideal coprime to the whole preceding product.
+body: |-
+  *The idea*
+
+  The two-ideal result can combine the last ideal with the product of all the others only after we check that these two ideals are coprime. Pairwise coprimeness supplies this through the omitted-product criterion. Then induction converts the shorter product to the shorter intersection.
+
+  *The argument*
+
+  *Step 1.* For two coprime ideals $P,J$, their product is $P\cap J$. Indeed [[ring.crt.product]] gives the equality. Its key step uses $1=a+b$ with $a\in P,b\in J$. If $x\in P\cap J$, then
+  $$x=ax+xb\in PJ.$$
+  The other inclusion holds by absorption. Commutativity allows the two terms to be written in the indicated order, a point illustrated by [[ring.crt.false-product-any-ring.witness]].
+
+  *Step 2.* For $P=I_1\cdots I_{n-1}$ we have $P+I_n=R$. This is exactly the omitted-product condition in [[ring.crt.pairwise]] for the index $n$, since the original family is pairwise coprime.
+
+  *Step 3.* The full product equals the full intersection. The two-factor case starts the induction. For $n>2$ the first $n-1$ ideals are still pairwise coprime, so induction gives $P=\bigcap_{j<n}I_j$. Applying the two-ideal result to $P,I_n$ gives
+  $$PI_n=P\cap I_n=\left(\bigcap_{j<n}I_j\right)\cap I_n=\bigcap_{j=1}^n I_j.$$
+  Every reordering has the same pairwise condition and the same intersection, so the product has the same value in every order. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.product
+  capability: apply
+  reason: Identify the product and intersection in the two-factor case.
+- atom: ring.crt.pairwise
+  capability: apply
+  reason: Check coprimeness of the last ideal with the entire shorter product.
+- atom: ring.crt.false-product-any-ring.witness
+  capability: read
+  reason: See why a single order may fail in a triangular matrix ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: pair
+  title: Check the two-factor step
+  output: For two coprime ideals $P,J$, their product is $P\cap J$.
+- id: omit
+  title: Group all but one ideal
+  output: For $P=I_1\cdots I_{n-1}$ we have $P+I_n=R$.
+- id: induct
+  title: Insert the last factor
+  output: The full product equals the full intersection.
+  after:
+  - pair
+  - omit
+hypotheses:
+- hypothesis: The ideals are in a commutative ring with identity.
+  used_in:
+  - pair
+  - omit
+  - induct
+- hypothesis: The family is pairwise coprime.
+  used_in:
+  - omit
+  - induct
+- hypothesis: The family has n at least two members.
+  used_in:
+  - omit
+  - induct
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.meetMany
+  scope: meetTwo implements the splitting argument. Finset induction applies byIdeals to each insertion. Finsets
+    of positions permit repetitions of an ideal and disregard order.
+proves: ring.crt.intersection

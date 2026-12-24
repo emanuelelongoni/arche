@@ -1,0 +1,22 @@
+id: ring.artinian.false-proper
+kind: refuted-claim
+cluster: artinian-rings
+status: draft
+title: Can every member of a proper ideal be a zero divisor?
+gist: A proper ideal need not consist entirely of zero divisors under the nonzero convention.
+body: False claim. Every member of every proper ideal [[ring.split.ideals]] of a nonzero commutative Artinian
+  ring [[ring.chains.conditions]] is a zero divisor [[ring.divisors.roman]].
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Test the assertion even on the least ideal.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Retain the descending chain condition in the proposed assertion.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Require the element itself to be nonzero.

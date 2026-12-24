@@ -2,8 +2,9 @@ id: ring.reduction.content
 kind: refuted-claim
 cluster: ring-reduction
 status: draft
-body: For every integer polynomial and positive prime, an irreducible reduction of the same degree
-  implies irreducibility over the integers.
+body: For every integer polynomial [[ring.content.polynomials]] and positive prime, the claim is that an irreducible
+  reduction [[ring.forced.reduction]] of the same degree implies irreducibility [[ring.content.criteria]] over
+  the integers. Reduction acts on each coefficient and keeps the variable fixed [[ring.content.maps]].
 source:
   path: library/sources/A.p310-313.reduction.json
   part: content
@@ -18,7 +19,9 @@ requires:
   reason: Keep X fixed in the coefficient change.
 - atom: ring.forced.reduction
   capability: read
-  reason: Use a prime field as the target.
+  reason: Reduce the integer coefficients modulo the chosen positive prime.
 - atom: ring.content.criteria
   capability: read
   reason: Test irreducibility in each polynomial ring.
+title: Does degree-preserving reduction suffice?
+gist: An irreducible reduction of unchanged degree need not certify irreducibility over the integers.

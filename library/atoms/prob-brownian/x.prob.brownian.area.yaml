@@ -1,0 +1,22 @@
+id: x.prob.brownian.area
+kind: problem
+cluster: prob-brownian
+status: draft
+title: The area under a random path
+gist: Find the distribution of the integral of a Brownian motion.
+body: Let $B$ be a real Brownian motion and $A=\int_0^1B_t\,dt$. Find the distribution of $A$. Find the number $c$
+  for which $A-cB_1$ is independent of $B_1$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.gaussian
+  capability: read
+  reason: Know limits of Gaussian vectors.
+exercises:
+- atom: prob.brownian.gaussian
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

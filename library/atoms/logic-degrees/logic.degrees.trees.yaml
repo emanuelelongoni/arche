@@ -1,0 +1,24 @@
+id: logic.degrees.trees
+kind: statement
+cluster: logic-degrees
+status: draft
+title: Infinite trees and their paths
+gist: A computable infinite binary tree need not have a computable path, but it always has one that is barely more
+  complicated.
+body: |-
+  A *tree* is a set $T$ of finite sequences of zeros and ones that contains with each sequence all its beginnings. A *path* is an infinite sequence all of whose finite beginnings are in $T$. Every infinite tree has a path (Kőnig).
+
+  (a) (Kleene) There is a decidable infinite tree without a computable path.
+
+  (b) (Jockusch, Soare) Every decidable infinite tree has a path $P$ with $P'\le_T\varnothing'$, where $P$ is read as the set of the places with the entry $1$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.inseparable
+  capability: read
+  reason: Know two listable sets that no decidable set separates.
+- atom: logic.degrees.jump
+  capability: read
+  reason: Know the jump.

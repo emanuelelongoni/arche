@@ -19,7 +19,7 @@ body: |-
 
   *Step 3: $3 \Rightarrow 4$.* A splitting field of $f$ is one of the extensions in condition 3.
 
-  *Step 4: $4 \Rightarrow 1$.* Suppose that $n = 0$ in $F$. Then $f' = nX^{n-1} = 0$. Since $f(1) = 0$, the factor theorem lets us write $f = (X - 1)g$ with $g \in F[X]$. Differentiate this equation to get
+  *Step 4: $4 \Rightarrow 1$.* Suppose that $n = 0$ in $F$. Then $f' = nX^{n-1} = 0$. Since $f(1) = 0$, the factor theorem [[geo.vanish.factor]] lets us write $f = (X - 1)g$ with $g \in F[X]$. Differentiate this equation to get
   $$0 = f' = g + (X - 1)g'.$$
   At $X = 1$ it says $g(1) = 0$. So $X - 1$ divides $g$, and $(X - 1)^2$ divides $f$ already in $F[X]$. In particular condition 3 fails for $K = F$. The same divisibility holds over a splitting field, where $1$ is therefore a multiple root. Hence $f$ is not separable. $\blacksquare$
 
@@ -31,6 +31,9 @@ proves: fld.unity.separable-iff
 references:
 - arche.unity.criterion
 requires:
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Split off the second linear factor when the first quotient vanishes at the identity.
 - atom: geo.vanish.factor
   capability: apply
   reason: Step 4 splits off the factor X − 1, because 1 is a root.
@@ -55,7 +58,6 @@ steps:
 annotations:
   quoted:
   - 'The power rule and the product rule for formal derivatives. See Polynomial.derivative_X_pow and Polynomial.derivative_mul.'
-  - 'The factor theorem: X − a divides g exactly when g(a) = 0. See Polynomial.dvd_iff_isRoot.'
 lean:
   path: lean/Arche/Lessons/RootsOfUnity.lean
   declaration: Arche.RootsOfUnity.separable_iff

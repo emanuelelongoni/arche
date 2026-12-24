@@ -1,0 +1,17 @@
+id: ana.ineq.jensen
+kind: statement
+cluster: ana-inequalities
+status: draft
+title: Jensen's inequality for finite weights
+gist: A convex function of a weighted mean is at most the weighted mean of its values.
+body: |-
+  Let $I$ be an interval of real numbers and let $f\colon I\to\mathbb R$ be convex, which means that $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in I$ and $0\le t\le1$. Let $n\ge1$, let $x_1,\ldots,x_n\in I$, and let $w_1,\ldots,w_n\ge0$ with $w_1+\cdots+w_n=1$. Then $w_1x_1+\cdots+w_nx_n$ lies in $I$, and
+  $$f\Bigl(\sum_{i=1}^nw_ix_i\Bigr)\le\sum_{i=1}^nw_if(x_i).$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: ana.ineq.power-convex
+  reason: The power functions are convex on the nonnegative numbers.

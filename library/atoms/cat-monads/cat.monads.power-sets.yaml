@@ -1,0 +1,19 @@
+id: cat.monads.power-sets
+kind: statement
+cluster: cat-monads
+status: draft
+title: Algebras for the power set
+gist: A rule that assigns to every subset an element in a consistent way is the same thing as an order in which
+  every subset has a supremum.
+body: For a set $X$ let $PX$ be the set of its subsets, and let $P(f)(A)=f(A)$ for a map $f$. With $\eta_X(x)=\{x\}$
+  and $\mu_X(\mathcal A)=\bigcup\mathcal A$ this is a monad on $\mathbf{Set}$. For a partially ordered set $X$ in
+  which every subset has a supremum, $a(A)=\sup A$ makes $X$ an algebra. In this way the category of the algebras
+  is isomorphic to the category of these ordered sets, with the maps that preserve all suprema as arrows.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.monad
+  capability: read
+  reason: Know monads and their algebras.

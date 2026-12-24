@@ -1,0 +1,36 @@
+id: dev.grp.products.complements.no-copy-inside.check-09
+development: dev.grp.products.complements.no-copy-inside
+about:
+  atom: grp.products.complements-in-intermediate-and-quotient
+capability: apply
+form: table
+question: |-
+  In $D_4$, with $r$ a quarter turn and $s$ a reflection, let $N = \langle r \rangle$, $M = \langle r^2 \rangle = \lbrace e, r^2 \rbrace$ and $L = \lbrace e, r^2, s, r^2 s \rbrace$. Then $L$ is a subgroup containing $\langle s \rangle$, and $L \cap N = M$. Count the complements in each row.
+table:
+  columns: ['Number of complements']
+  rows:
+  - label: 'Complements of $N$ in $D_4$'
+    answers: [4]
+  - label: 'Complements of $M = L \cap N$ in $L$'
+    answers: [2]
+  - label: 'Complements of $M$ in $N$'
+    answers: [0]
+  - label: 'Complements of $M$ in $D_4$'
+    answers: [0]
+explanation: |-
+  *Row 1.* $N$ has order $4$ and $D_4$ has order $8$, so a complement has order $2$ and is $\lbrace e, t \rbrace$ with $t$ of order $2$ and $t \notin N$. The elements of order $2$ outside $N$ are the four reflections $s, rs, r^2 s, r^3 s$, and each gives a complement, since $\lbrace e, t \rbrace$ then has one element in each of the two cosets of $N$. So there are four. One of them is $H = \langle s \rangle$.
+
+  *Row 2.* Part 2 of the statement, with this $H$ and $L$, says that $H$ is a complement of $L \cap N = M$ in $L$. To count them all: $L$ has order $4$ and every element of it other than $e$ has order $2$, so its subgroups of order $2$ are $\lbrace e, r^2 \rbrace$, $\lbrace e, s \rbrace$ and $\lbrace e, r^2 s \rbrace$. A complement of $M$ in $L$ has order $2$ and is not $M$, which leaves $\lbrace e, s \rbrace$ and $\lbrace e, r^2 s \rbrace$, and each of them meets $M$ only in $e$ and has one element in each coset of $M$ in $L$.
+
+  *Row 3.* $N$ is cyclic of order $4$ and its only subgroup of order $2$ is $M$.
+
+  *Row 4.* By part 1 of the statement, applied to the normal subgroup $M$ and the subgroup $N$ containing it, a complement of $M$ in $D_4$ would give one in $N$, and row 3 says there is none.
+
+  So $M$ has a complement in $L$ and none in $N$ or in $D_4$, while $N$, which contains $M$, has four in $D_4$.
+lean:
+  path: lean/Arche/Developments/ProductsComplementsNoCopyInside/Check09.lean
+  declaration: Arche.Developments.ProductsComplementsNoCopyInside.Check09.certificate
+  scope: "Counts all four families by enumerating subsets of the indicated ambient lists and testing subgroup closure, trivial intersection and full product. Checks the whole list exhausts D₄ without repeats and L ∩ N = M. Takes the named subgroups as given and does not formalise the alternative deductions by inheritance."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

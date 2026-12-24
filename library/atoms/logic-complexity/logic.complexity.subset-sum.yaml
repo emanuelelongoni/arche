@@ -1,0 +1,18 @@
+id: logic.complexity.subset-sum
+kind: statement
+cluster: logic-complexity
+status: draft
+title: The problem of the exact sum
+gist: It is NP-complete to decide whether some of the given numbers add up to a given number.
+body: |-
+  SUBSET-SUM is the problem whether for given positive integers $a_1,\ldots,a_r$ and $s$, written in binary form, there is $I\subseteq\{1,\ldots,r\}$ with $\sum_{i\in I}a_i=s$. It is NP-complete.
+
+  It can be decided with $C\,r\,s$ additions and comparisons. This is no polynomial bound, because $s$ is exponential in the number of its digits.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.three-sat
+  capability: read
+  reason: Know that 3-SAT is NP-complete.

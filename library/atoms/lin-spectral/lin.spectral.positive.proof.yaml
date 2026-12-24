@@ -1,0 +1,54 @@
+id: lin.spectral.positive.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: From the form to the eigenvalues to a factorisation
+gist: Square roots of the eigenvalues give the factor.
+body: |-
+  *The idea*
+
+  On an eigenvector the form gives the eigenvalue. If no eigenvalue is negative, take the square root of each of them.
+
+  *The argument*
+
+  *Step 1.* If $\langle Tv,v\rangle\ge0$ for all $v$, then every eigenvalue is at least $0$. If $Tv=\lambda v$ and $\|v\|=1$, then $\lambda=\langle Tv,v\rangle\ge0$.
+
+  *Step 2.* If every eigenvalue is at least $0$, then $T=S^*S$ for some $S$. Take an orthonormal basis with $Te_i=\lambda_ie_i$, by [[lin.spectral.real-spectral]] or [[lin.channels.spectral]]. Let $Se_i=\sqrt{\lambda_i}\,e_i$. The matrix of $S$ is real and diagonal, so $S^*=S$, and $S^*Se_i=\lambda_ie_i$.
+
+  *Step 3.* If $T=S^*S$, then $\langle Tv,v\rangle\ge0$ for all $v$. We have $\langle S^*Sv,v\rangle=\langle Sv,Sv\rangle\ge0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.positive
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Write the form as a sum of squares in a basis of eigenvectors, over $\mathbb R$.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Write the form as a sum of squares in a basis of eigenvectors, over $\mathbb C$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\langle Tv,v\rangle\ge0$ for all $v$, then every eigenvalue is at least $0$.
+  title: From (a) to (b)
+- id: s2
+  output: If every eigenvalue is at least $0$, then $T=S^*S$ for some $S$.
+  title: From (b) to (c)
+- id: s3
+  output: If $T=S^*S$, then $\langle Tv,v\rangle\ge0$ for all $v$.
+  title: From (c) to (a)
+hypotheses:
+- hypothesis: $T$ is self-adjoint.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Spectral/Positive.lean
+  declaration: Arche.Lessons.Spectral.Positive.positive
+  scope: The cyclic equivalence uses unit eigenvectors, a real diagonal square-root factor and the adjoint identity.
+    The form places the operator in Lean’s linear second slot.

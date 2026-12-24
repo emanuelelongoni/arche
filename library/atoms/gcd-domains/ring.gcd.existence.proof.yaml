@@ -1,0 +1,53 @@
+id: ring.gcd.existence.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Find the complementary gcd
+gist: The product is a common multiple, so every lcm divides it and has a complementary factor.
+body: |-
+  *The idea*
+
+  The inverse of the division bijection already produces a gcd from an lcm. Its only obstruction is division by zero. In that case the common divisors can be read directly from the other input.
+
+  *The argument*
+
+  *Step 1.* If $a=0$ we can take $d=b$, and if $b=0$ we can take $d=a$. A multiple of $0$ is $0$, so $m=0$. Every element divides $0$, making the divisors of the other input exactly the common divisors. The other input divides itself and is divisible by each of these divisors. This includes $a=b=0$ and gives $dm=0=ab$.
+
+  *Step 2.* For nonzero inputs $ab/m$ is a gcd. Both inputs divide $ab$, so $m\mid ab$. By [[ring.gcd.duality]] the complementary divisor $d=ab/m$ satisfies $dm=ab$. Since $m$ is an lcm, [[ring.gcd.paired-extrema]] makes $d$ a gcd. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.duality
+  capability: apply
+  reason: Recover the common divisor from a bounded common multiple.
+- atom: ring.gcd.paired-extrema
+  capability: apply
+  reason: Identify the complementary divisor of an lcm as a gcd.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: zero
+  title: Read the zero case directly
+  output: If $a=0$ we can take $d=b$, and if $b=0$ we can take $d=a$.
+- id: nonzero
+  title: Divide into the product
+  output: For nonzero inputs $ab/m$ is a gcd.
+hypotheses:
+- hypothesis: The entries are in a domain.
+  used_in:
+  - nonzero
+- hypothesis: An lcm m exists.
+  used_in:
+  - zero
+  - nonzero
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.existsG
+  scope: Handle each zero entry first and then apply the complementary-factor equivalence to an lcm dividing
+    the product.
+proves: ring.gcd.existence

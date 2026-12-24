@@ -1,0 +1,29 @@
+id: ring.comm.false-nakayama.witness
+kind: witness
+cluster: ring-commutative
+status: draft
+title: Rational numbers over fractions with odd denominators
+gist: Every rational number is twice another one, although two is not a unit in the ring.
+body: |-
+  Let $R$ be the ring of all fractions $\frac ab$ with $a,b\in\mathbb Z$ and $b$ odd. Its units are the fractions with an odd numerator. So $\mathfrak m=2R$ contains all other elements, and it is the only maximal ideal. Let $M=\mathbb Q$. For every $x\in\mathbb Q$ we have $x=2\cdot\frac x2$. So $\mathfrak mM=M$, but $M\ne0$.
+
+  *What is true*
+
+  The claim holds if $M$ is finitely generated [[ring.comm.nakayama]], or if some power of $\mathfrak m$ is $0$: then $M=\mathfrak mM=\mathfrak m^2M=\cdots=0$. The example shows that $\mathbb Q$ is not finitely generated over $R$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ring.comm.false-nakayama
+requires:
+- atom: ring.comm.false-nakayama
+  capability: read
+  reason: Test the claim on a module that is not finitely generated.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/FalseNakayama.lean
+  declaration: Arche.Lessons.CommutativeRings.FalseNakayama.witness
+  scope: Localizes the integers at (2), characterizes units by odd numerators and identifies the unique maximal
+    ideal. Division by two gives mℚ = ℚ, and Nakayama excludes finite generation of the nonzero module.

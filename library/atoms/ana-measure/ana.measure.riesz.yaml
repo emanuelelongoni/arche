@@ -1,0 +1,20 @@
+id: ana.measure.riesz
+kind: statement
+cluster: ana-measure
+status: draft
+title: Functionals on a Hilbert space
+gist: Every continuous linear function on a Hilbert space is the scalar product with a fixed vector.
+body: Let $H$ be a Hilbert space and $f:H\to K$ linear and continuous. Then there is exactly one $u\in H$ with $f(x)=\langle
+  x,u\rangle$ for all $x\in H$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: Know Hilbert spaces.
+relations:
+- relation: generalises
+  target: lin.spectral.riesz
+  reason: There the space has finite dimension.

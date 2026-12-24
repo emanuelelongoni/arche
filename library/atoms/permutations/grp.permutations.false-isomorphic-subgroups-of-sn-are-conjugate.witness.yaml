@@ -3,9 +3,13 @@ kind: witness
 cluster: permutations
 status: draft
 body: |-
+  *The two subgroups*
+
   In $S_4$, $\langle (1\,2) \rangle$ and $\langle (1\,2)(3\,4) \rangle$ both have order $2$, so both are isomorphic to $C_2$. Conjugation preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so no conjugate of $(1\,2)$ is $(1\,2)(3\,4)$, and the two subgroups are not conjugate.
 
-  *Where the argument fails.* An isomorphism between two subgroups is a bijection between their elements; nothing makes it come from a bijection of the points. Cayley's theorem gives one particular embedding, and other embeddings of the same group can look quite different (Exercise 19).
+  *Where the argument fails*
+
+  An isomorphism between two subgroups is a bijection between their elements; nothing makes it come from a bijection of the points. Cayley's theorem gives one particular embedding, and other embeddings of the same group can look quite different ([[x.grp.permutations.cayley.19]] compares three copies of $S_3$ inside $S_6$).
 source:
   path: lessons/groups/permutations/07-cayley.md
   first: 488
@@ -13,3 +17,25 @@ source:
 refutes: grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate
 references:
 - grp.permutations.conjugacy-is-cycle-type
+- x.grp.permutations.cayley.19
+title: A transposition and a double transposition
+gist: Two subgroups of order two in $S_4$ whose generators have different cycle types are isomorphic and
+  not conjugate.
+parts:
+- id: object
+  title: The two subgroups
+  reason: Order two is the smallest order at which two elements of a symmetric group can have different
+    cycle types.
+- id: failure
+  title: Where the argument fails
+  reason: The isomorphism is between the subgroups as abstract groups and does not see the points they
+    permute.
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: It shows that no conjugate of a transposition is a product of two disjoint transpositions.
+relations:
+- relation: same-idea-as
+  target: x.grp.permutations.cayley.19
+  reason: The problem asks which of three copies of $S_3$ inside $S_6$ are conjugate, and cycle type separates
+    two of them as it separates the two subgroups here.

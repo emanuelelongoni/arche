@@ -1,0 +1,18 @@
+id: ring.quadratic.false-trivial
+kind: refuted-claim
+cluster: quadratic-rings
+status: draft
+title: Cancellation without nontriviality
+gist: A commutative ring with cancellation by nonzero elements need not be a domain.
+body: Suppose $R$ is a commutative ring and $ab=ac$ implies $b=c$ whenever $a\ne0$. The claim is that
+  $R$ must be an integral domain in the sense of [[ring.forced.domain]].
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Test whether cancellation alone forces distinct identities.

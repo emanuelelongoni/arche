@@ -1,0 +1,23 @@
+id: ring.divisors.field-group
+kind: statement
+cluster: zero-divisors
+status: draft
+title: Recognising a field by its multiplicative group
+gist: A nonzero commutative ring is a field exactly when its nonzero elements form an abelian group under multiplication.
+body: |-
+  Let $R$ be a commutative ring with identity and $0\ne1$. Then $R$ is a field [[ring.witt.field]] if and only if $R\setminus\{0\}$ with the inherited multiplication and identity $1$ is an abelian group [[grp.foundations.abelian-group]].
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Read the field condition on a nonzero commutative ring.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Include commutativity among the multiplicative group laws.
+relations:
+- relation: illuminates
+  target: ring.divisors.field
+  reason: Closure of the nonzero elements under products excludes zero divisors.

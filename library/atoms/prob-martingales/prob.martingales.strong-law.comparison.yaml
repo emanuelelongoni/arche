@@ -1,0 +1,17 @@
+id: prob.martingales.strong-law.comparison
+kind: comparison
+cluster: prob-martingales
+status: draft
+title: Symmetry or estimates
+gist: One proof uses that the variables can be exchanged, and the other one needs only that pairs are independent.
+body: |-
+  In the first proof there is no calculation. The mean $\frac{S_n}n$ is recognised as an estimate of $X_1$, and the general theorem on decreasing information gives the convergence. Then one has to show that the limit is a constant. The proof works for every sequence whose distribution does not change under exchanges, and there the limit can really depend on chance.
+
+  The second proof uses only Chebyshev's inequality and the lemma of Borel and Cantelli. It needs less: the variables have to be independent only in pairs. The price is a careful choice of the values that are cut off and of the times that are looked at.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+compares:
+- prob.martingales.strong-law.proof-by-losing-information
+- prob.martingales.strong-law.proof-by-truncation

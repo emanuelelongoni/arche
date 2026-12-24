@@ -1,0 +1,51 @@
+id: logic.lambda.curry-howard.proof
+kind: proof
+cluster: logic-lambda
+status: draft
+title: The rules are the same
+gist: The three rules for types become the three rules for deductions if the terms are left out.
+body: |-
+  *The idea*
+
+  A term records which rule was used at each place.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If one deletes the terms in the three rules for types, one gets the three rules of natural deduction. In the other direction one writes the terms in, from the assumptions downwards.
+
+  *Step 2.* Part (b) holds. By [[logic.lambda.normalisation]] and since reduction preserves types there is a normal term with the same type. A normal term that is not an abstraction has the form $xN_1\cdots N_r$ with a variable $x$. A closed term of a basic type is no abstraction, so its normal form would begin with a free variable.
+
+  *Step 3.* Part (c) holds. A closed normal term of this type is an abstraction $\lambda f.M$ with $f:(a\to b)\to a$ and $M:a$, since it cannot begin with a variable. As $a$ is basic, $M=fN$ with $N:a\to b$. A normal $N$ that begins with the only variable $f$ has the type $(a\to b)\to a$ or $a$, so $N=\lambda x.P$ with $x:a$ and $P:b$. As $b$ is basic, $P$ begins with $f$ or $x$, and then its type is one of $(a\to b)\to a$ and $a$. So it is not $b$. If $a$ is false, $a\to b$ is true, so $(a\to b)\to a$ is false. So the formula is always true. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.lambda.curry-howard
+requires:
+- atom: logic.lambda.normalisation
+  capability: apply
+  reason: Pass to a normal term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Terms and deductions
+- id: s2
+  output: Part (b) holds.
+  title: Normal terms
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Peirce's formula
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Lambda/CurryHoward.lean
+  declaration: Arche.Lessons.Lambda.CurryHoward.curryHoward
+  scope: Erasing and decorating derivations gives the equivalence. Normalisation and preservation yield normal deductions,
+    and head inversion excludes closed basic types and Peirce’s classically valid formula.

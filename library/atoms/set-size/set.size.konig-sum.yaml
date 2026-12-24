@@ -1,0 +1,22 @@
+id: set.size.konig-sum
+kind: statement
+cluster: set-size
+status: draft
+title: König's inequality for infinite sums and products
+gist: If each term is smaller than the corresponding factor, the whole sum is smaller than the whole product.
+body: |-
+  Let $I$ be a set, and let $X_i$ and $Y_i$ be sets with $|X_i|<|Y_i|$ for each $i\in I$. Then
+  $$\Bigl|\bigsqcup_{i\in I}X_i\Bigr|<\Bigl|\prod_{i\in I}Y_i\Bigr|.$$
+  In particular $\mathbb R$ is not a union of countably many sets that are all smaller than $\mathbb R$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: set.size.same-size
+  capability: read
+  reason: Know how sizes are compared.
+relations:
+- relation: generalises
+  target: cat.transpose.cantor
+  reason: There every term has one element and every factor has two.

@@ -1,0 +1,39 @@
+id: x.nt.diophantine.lebesgue.solution
+kind: solution
+cluster: nt-diophantine
+status: draft
+title: Add one
+gist: One more than the square factors, and one factor has a prime divisor that cannot divide a square plus one.
+body: |-
+  *The answer*
+
+  Look at $y^2+1=x^3+8$.
+
+  *The argument*
+
+  *Step 1.* The number $x$ is odd. If $x$ is even, $y^2\equiv7$ modulo $8$, but the squares modulo $8$ are $0,1,4$.
+
+  *Step 2.* There is no solution. We have $y^2+1=(x+2)(x^2-2x+4)$, and $x^2-2x+4=(x-1)^2+3$ is congruent to $3$ modulo $4$, because $x-1$ is even. It is positive and odd. So it has a prime divisor $q\equiv3$ modulo $4$, since a product of primes that are $1$ modulo $4$ is $1$ modulo $4$. Then $y^2\equiv-1$ modulo $q$, which contradicts [[nt.reciprocity.minus-one]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.nt.diophantine.lebesgue
+requires:
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Exclude prime divisors that are 3 modulo 4.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $x$ is odd.
+  title: The number x is odd
+- id: s2
+  output: There is no solution.
+  title: A forbidden divisor
+  after:
+  - s1

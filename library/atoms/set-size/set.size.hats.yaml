@@ -1,0 +1,18 @@
+id: set.size.hats
+kind: statement
+cluster: set-size
+status: draft
+title: Guessing hats with the axiom of choice
+gist: Infinitely many people guess independently, and only finitely many are wrong.
+body: |-
+  Let $C$ be a set of colours. The people $0,1,2,\ldots$ each wear a hat with a colour in $C$. Each sees the colours of all others but not the own one. Then everybody names a colour, without hearing the others. There is a strategy, agreed in advance, for which only finitely many people name a wrong colour, whatever the colours are.
+
+  In other words, there are functions $G_n:C^{\mathbb N}\to C$ for $n\in\mathbb N$ such that $G_n(x)$ does not depend on $x_n$ and, for every $x\in C^{\mathbb N}$, $G_n(x)=x_n$ for all but finitely many $n$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: grp.order.choice-formulations
+  capability: read
+  reason: Know the axiom of choice.

@@ -1,0 +1,46 @@
+id: prob.finite.independent-set.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Choose those who come before their neighbours
+gist: In a random order a vertex comes before all its neighbours with probability one over the size of the group.
+body: |-
+  *The idea*
+
+  Put the vertices in a random order. Take every vertex that comes before all its neighbours.
+
+  *The argument*
+
+  *Step 1.* For every order of the vertices the set $S$ of all vertices that come before all their neighbours contains no two neighbours. Of two neighbours one comes later than the other.
+
+  *Step 2.* For some order $S$ has the claimed size. Choose the order uniformly at random. Among the $d(v)+1$ vertices that consist of $v$ and its neighbours each one is equally likely to be the first. So $v\in S$ with probability $\frac1{d(v)+1}$. By [[prob.finite.expectation]] the expected size of $S$ is the sum of these numbers. Some order reaches it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.independent-set
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Compute the expected size of the set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every order of the vertices the set $S$ of all vertices that come before all their neighbours contains
+    no two neighbours.
+  title: A set from an order
+- id: s2
+  output: For some order $S$ has the claimed size.
+  title: Its average size
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/FiniteChance/IndependentSet.lean
+  declaration: Arche.Lessons.FiniteChance.IndependentSet.bound
+  scope: Selects vertices first in their closed neighbourhoods under a uniform order, proves independence, and swaps
+    vertices to prove equal first-place probabilities. Some order attains at least the sum of reciprocal neighbourhood
+    sizes.

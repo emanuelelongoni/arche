@@ -1,0 +1,51 @@
+id: fld.frobenius.finite.proof
+kind: proof
+cluster: fld-galois
+status: draft
+title: The powers of one automorphism
+gist: The powering map has the full order, and there is no room for other automorphisms.
+body: |-
+  *The idea*
+
+  A polynomial of degree $q^k$ has at most $q^k$ roots. So a small power of $\varphi$ cannot be the identity.
+
+  *The argument*
+
+  Let $F$ have $q$ elements, $n=[L:F]$, and $\varphi(x)=x^q$ on $L$, which has $q^n$ elements.
+
+  *Step 1.* The map $\varphi$ is an automorphism of $L$ that fixes $F$. The number $q$ is a power of the characteristic $p$, and $(x+y)^p=x^p+y^p$. So $\varphi$ is a homomorphism. It is injective, so it is bijective, because $L$ is finite. For $x\in F$ with $x\ne0$ we have $x^{q-1}=1$, so $x^q=x$.
+
+  *Step 2.* The order of $\varphi$ is $n$. In the same way $x^{q^n}=x$ for all $x\in L$. If $\varphi^k=\mathrm{id}$ with $k\ge1$, then the polynomial $x^{q^k}-x$ has $q^n$ roots. So $k\ge n$.
+
+  *Step 3.* The powers of $\varphi$ are all automorphisms of $L$ over $F$. There are $n$ of them, and by [[fld.galois.equivalent]] there are at most $n$ automorphisms. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.frobenius.finite
+requires:
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: Bound the number of automorphisms by the degree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\varphi$ is an automorphism of $L$ that fixes $F$.
+  title: The map is an automorphism
+- id: s2
+  output: The order of $\varphi$ is $n$.
+  title: Its order
+- id: s3
+  output: The powers of $\varphi$ are all automorphisms of $L$ over $F$.
+  title: There are no others
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Galois/FiniteFields.lean
+  declaration: Arche.Lessons.Galois.FiniteFields.powers
+  scope: The characteristic power gives a base-fixing automorphism, and the polynomial root bound gives its exact
+    order. The degree bound makes its first n powers a bijective enumeration of the group.

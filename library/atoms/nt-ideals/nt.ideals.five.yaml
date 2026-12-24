@@ -1,0 +1,21 @@
+id: nt.ideals.five
+kind: statement
+cluster: nt-ideals
+status: draft
+title: Two classes and two kinds of primes
+gist: Whether a prime is a square plus five times a square is decided by the class of an ideal.
+body: |-
+  (a) The ring $\mathbb Z[\sqrt{-5}]$ has exactly two ideal classes, that of the principal ideals and that of $T=(2,1+\sqrt{-5})$.
+
+  (b) Let $p\ne2,5$ be a prime number. There are integers $x,y$ with $p=x^2+5y^2$ if and only if $p\equiv1$ or $9\pmod{20}$. There are integers $x,y$ with $2p=x^2+5y^2$ if and only if $p\equiv3$ or $7\pmod{20}$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.split
+  capability: read
+  reason: Know how primes split.
+- atom: nt.ideals.small-elements
+  capability: read
+  reason: Know the bound for ideal classes.

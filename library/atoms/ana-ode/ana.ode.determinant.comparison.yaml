@@ -1,0 +1,21 @@
+id: ana.ode.determinant.comparison
+kind: comparison
+cluster: ana-ode
+status: draft
+title: Eigenvalues or volumes
+gist: One proof shows where the formula comes from in algebra, and the other one shows its meaning for motion.
+body: |-
+  The proof [[ana.ode.determinant.proof-by-triangular-form]] reduces the formula to $e^{a+b}=e^ae^b$ for the eigenvalues. It needs a field in which all eigenvalues exist.
+
+  The proof [[ana.ode.determinant.proof-by-a-differential-equation]] needs no eigenvalues. It extends to equations $x'=A(t)x$ with changing coefficients: there the volume has the factor $e^{\int\operatorname{tr}A(t)\,dt}$. A motion with trace $0$ preserves all volumes.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- ana.ode.determinant.proof-by-triangular-form
+- ana.ode.determinant.proof-by-a-differential-equation
+requires:
+- atom: ana.ode.determinant
+  capability: read
+  reason: Know the formula for the determinant.

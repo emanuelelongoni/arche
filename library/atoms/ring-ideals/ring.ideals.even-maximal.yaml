@@ -1,0 +1,20 @@
+id: ring.ideals.even-maximal
+kind: statement
+cluster: ring-ideals
+status: draft
+title: Maximal ideals of the even integers
+gist: The maximal ideals of the even integers are precisely the multiples of twice a prime, and they cover
+  every proper ideal by inclusion.
+body: Let $E=2\mathbb Z$ and $L_m=2m\mathbb Z$ for integers $m\ge0$. An ideal $L_m$ is maximal in $E$ exactly
+  when $m$ is prime. Every proper ideal of $E$ is contained in some maximal ideal.
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.even
+  capability: state
+  reason: Read the description of all ideals and the whole-ring case.
+- atom: ring.ideals.nonunital-generator
+  capability: state
+  reason: Test maximality among proper ideals.

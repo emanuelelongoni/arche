@@ -1,0 +1,63 @@
+id: ring.gcd.signs.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Changing a sign leaves divisibility unchanged
+gist: Changing the sign of one factor can be absorbed into the other, so the two extremal divisibility tests
+  pass from absolute values to integers.
+body: |-
+  *The idea*
+
+  The two tests run in opposite directions. A common divisor must divide $g$, whereas a common multiple must be divisible by $l$. A sign can occur on either side of either test, but every change of sign can be absorbed into the integer quotient.
+
+  *The argument*
+
+  *Step 1.* For integers $x,y$, $x\mid y$ exactly when $|x|\mid |y|$. If $y=xk$, taking absolute values gives $|y|=|x||k|$. Conversely choose $\epsilon,\delta\in\{1,-1\}$ with $x=\epsilon|x|$ and $y=\delta|y|$. If $|y|=|x|h$, then $y=x(\epsilon\delta h)$. Because we never divide by $x$, this also works when $x=0$.
+
+  *Step 2.* The nonnegative $g$ and $l$ are a gcd and an lcm of $a,b$. By [[grp.foundations.lattice-of-z]], $g$ divides both absolute values and $l$ is divisible by both. The sign calculation gives the corresponding facts for $a,b$. Any integer common divisor $d$ gives a nonnegative common divisor $|d|$, so $|d|\mid g$ and $d\mid g$. Likewise for a common multiple $m$ we have $l\mid |m|$, hence $l\mid m$. These are exactly the tests of [[ring.gcd.extrema]].
+
+  *Step 3.* With one input zero the gcd is the absolute value of the other input and the lcm is $0$. Every integer divides $0$, and $0$ divides only $0$. Thus for $a,0$ the common divisors are precisely the divisors of $a$ and the only common multiple is $0$. This also explains the convention at $(0,0)$, where there is no largest positive common divisor but every common divisor divides $0$. $\blacksquare$
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Apply the gcd and lcm divisibility properties to the two absolute values.
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Use the opposite comparison directions for divisors and multiples.
+source:
+  path: library/evidence/arithmetic-and-order.md
+  original: true
+references: []
+proves: ring.gcd.signs
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Remove signs
+  output: For integers $x,y$, $x\mid y$ exactly when $|x|\mid |y|$.
+  after: []
+- id: s2
+  title: Transfer both tests
+  output: The nonnegative $g$ and $l$ are a gcd and an lcm of $a,b$.
+  after:
+  - s1
+- id: s3
+  title: Include zero
+  output: With one input zero the gcd is the absolute value of the other input and the lcm is $0$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: Both inputs are integers.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/ArithmeticAndOrder.lean
+  declaration: Arche.ArithmeticAndOrder.signs
+  scope: The equivalence for Int.natAbs transfers Nat.gcd_dvd_left, Nat.gcd_dvd_right, Nat.dvd_gcd and the
+    dual Nat.lcm lemmas. Both zero specialisations are included.

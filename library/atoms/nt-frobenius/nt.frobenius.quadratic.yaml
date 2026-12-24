@@ -1,0 +1,23 @@
+id: nt.frobenius.quadratic
+kind: statement
+cluster: nt-frobenius
+status: draft
+title: Every quadratic field is cyclotomic
+gist: Square roots of integers are sums of roots of unity, so the splitting of a prime in a quadratic field depends
+  only on a residue.
+body: |-
+  Let $d\ne1$ be an integer that is not divisible by a square greater than $1$, and let $n=|d|$ for $d\equiv1$ modulo $4$ and $n=4|d|$ otherwise.
+
+  (a) $\mathbb Q(\sqrt d)\subseteq\mathbb Q(e^{2\pi i/n})$.
+
+  (b) There is a homomorphism $\chi:(\mathbb Z/n)^\times\to\{1,-1\}$ with $\bigl(\frac dp\bigr)=\chi(p)$ for all odd primes $p\nmid n$. So whether $d$ is a square modulo $p$ depends only on the residue of $p$ modulo $n$.
+
+  (Kronecker, Weber) More generally every finite Galois extension of $\mathbb Q$ with an abelian group is contained in a cyclotomic field. This is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.frobenius.cyclotomic
+  capability: read
+  reason: Know the splitting in cyclotomic fields.

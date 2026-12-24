@@ -1,0 +1,27 @@
+id: ring.artinian.false-whole
+kind: refuted-claim
+cluster: artinian-rings
+status: draft
+title: Do the variable classes generate the whole quotient?
+gist: The class of $1$ need not be a combination of the variable classes.
+body: |-
+  Let $A=\mathbb R[x_1,x_2,\ldots]$ be the polynomial ring [[ring.seq.variables]] in countably many variables. Form the ideal [[ring.chains.span]]
+  $$J=(x_1,x_2^2,x_3^3,\ldots)\quad\text{and the quotient}\quad R=A/J$$
+  as in [[ring.quotient.ring]]. Put $y_i=x_i+J$ and $I=(y_2,y_3,\ldots)\subseteq R$. The false claim is that every $a\in R$ is a finite linear combination [[ring.ideals.linear]] of these generators of $I$.
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.variables
+  capability: read
+  reason: Include the constant polynomial among the possible representatives of a class.
+- atom: ring.chains.span
+  capability: read
+  reason: Separate the ideal of relations from the ideal whose generation is in question.
+- atom: ring.quotient.ring
+  capability: read
+  reason: Ask about every residue class after imposing the truncations.
+- atom: ring.ideals.linear
+  capability: read
+  reason: Test whether every class admits the asserted finite sum.

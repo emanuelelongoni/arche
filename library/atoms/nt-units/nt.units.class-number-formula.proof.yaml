@@ -1,0 +1,67 @@
+id: nt.units.class-number-formula.proof
+kind: proof
+cluster: nt-units
+status: draft
+title: Count ideals in two ways
+gist: The ideals of bounded norm are counted by lattice points in discs, class by class, and by a sum over divisors.
+body: |-
+  *The idea*
+
+  Let $a(n)$ be the number of the ideals with the norm $n$. The mean of the $a(n)$ is known if one can count the ideals in each class. On the other hand $a(n)=\sum_{d\mid n}\chi(d)$.
+
+  *The argument*
+
+  *Step 1.* $\sum_{n\le X}a(n)=cX+O(\sqrt X)$ with $c=\frac{2\pi h}{w\sqrt{|D|}}$. Fix a class, and let $J$ be an ideal in the inverse class. The ideals $I$ of the class correspond to the principal ideals $(\alpha)=IJ$ with $0\ne\alpha\in J$, and $N(I)\le X$ means $|\alpha|^2\le X\,N(J)$. Each principal ideal has $w$ generators. The ring $\mathcal O$ is a lattice in $\mathbb C$ with the covolume $\frac{\sqrt{|D|}}2$, so $J$ is one with the covolume $\frac{\sqrt{|D|}}2N(J)$. A disc of radius $R$ contains $\frac{\pi R^2}{\text{covolume}}+O(R)$ lattice points, as one sees by attaching a copy of a fundamental parallelogram to each point. With $R^2=X\,N(J)$ this is $\frac{2\pi X}{\sqrt{|D|}}+O(\sqrt X)$. Divide by $w$ and add over the $h$ classes.
+
+  *Step 2.* $a(n)=\sum_{d\mid n}\chi(d)$, and so $\sum\frac{a(n)}{n^s}=\sum\frac1{n^s}\cdot\sum\frac{\chi(n)}{n^s}$ for $s>1$. By the unique factorisation of ideals $a(mn)=a(m)a(n)$ for coprime $m,n$, and the sum over divisors has the same property. For $n=p^k$ there are $k+1$ ideals $P^i\bar P^{k-i}$ if $\chi(p)=1$. There is one or none for even or odd $k$ if $\chi(p)=-1$, and one if $\chi(p)=0$. In each case this is $1+\chi(p)+\cdots+\chi(p)^k$. Multiply the two absolutely convergent series.
+
+  *Step 3.* Part (a) holds. Let $A(X)=\sum_{n\le X}a(n)$. For $s>1$ we have $\sum\frac{a(n)}{n^s}=s\int_1^\infty\frac{A(X)}{X^{s+1}}dX$. With the first step this is $\frac{cs}{s-1}$ plus a function that stays bounded for $s\to1$. The case $a(n)=1$ shows that $(s-1)\sum\frac1{n^s}\to1$. Divide.
+
+  *Step 4.* Part (b) holds. Let $m=|D|$, which is odd, $m\equiv3\pmod4$ and not divisible by a square greater than $1$. For an odd prime $p$ that does not divide $m$ [[nt.ideals.split]] and [[nt.reciprocity.jacobi]] give
+  $$\chi(p)=\Bigl(\frac{-m}p\Bigr)=(-1)^{\frac{p-1}2}\Bigl(\frac mp\Bigr)=(-1)^{\frac{p-1}2}(-1)^{\frac{p-1}2\cdot\frac{m-1}2}\Bigl(\frac pm\Bigr)=\Bigl(\frac pm\Bigr),$$
+  since $\frac{m-1}2$ is odd. For $p=2$ both sides are $1$ exactly if $m\equiv7\pmod8$. If $p$ divides $m$, both are $0$. So $\chi(n)=\bigl(\frac nm\bigr)$ for all $n$, which depends only on $n$ modulo $m$. This symbol takes the value $-1$ for some $b$: choose $b$ to be a nonresidue for one prime divisor of $m$ and $1$ for the others. Multiplication by $b$ permutes the classes modulo $m$, so the sum of $\chi$ over a period is $0$. So the sums $S(N)=\sum_{n\le N}\chi(n)$ are bounded, and $\sum_{n\ge1}\frac{\chi(n)}{n^s}=\sum_{n\ge1}S(n)\bigl(\frac1{n^s}-\frac1{(n+1)^s}\bigr)$ converges for $s>0$, uniformly for $s\ge1$. So the limit for $s\to1$ is the value at $s=1$. $\blacksquare$
+
+  *Remarks*
+
+  For $D=-4$ the character is $1$ for $n\equiv1$ and $-1$ for $n\equiv3\pmod4$, and the formula says $1-\frac13+\frac15-\frac17+\cdots=\frac\pi4$. For $D=-3$ it says $1-\frac12+\frac14-\frac15+\frac17-\frac18+\cdots=\frac\pi{3\sqrt3}$. As $h\ge1$, the sum is never $0$. This is the fact that is needed for Dirichlet's theorem on primes in progressions.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.units.class-number-formula
+requires:
+- atom: nt.ideals.split
+  capability: apply
+  reason: Count the ideals of a given norm.
+- atom: nt.ideals.norm
+  capability: apply
+  reason: Compute norms of ideals and of elements.
+- atom: nt.reciprocity.jacobi
+  capability: apply
+  reason: Express the splitting of primes by a residue class.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $\sum_{n\le X}a(n)=cX+O(\sqrt X)$ with $c=\frac{2\pi h}{w\sqrt{|D|}}$.
+  title: Lattice points
+- id: s2
+  output: $a(n)=\sum_{d\mid n}\chi(d)$, and so $\sum\frac{a(n)}{n^s}=\sum\frac1{n^s}\cdot\sum\frac{\chi(n)}{n^s}$
+    for $s>1$.
+  title: Divisors
+- id: s3
+  output: Part (a) holds.
+  title: The limit
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Odd discriminants
+  after:
+  - s3

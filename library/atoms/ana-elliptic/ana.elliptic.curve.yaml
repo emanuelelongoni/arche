@@ -1,0 +1,21 @@
+id: ana.elliptic.curve
+kind: statement
+cluster: ana-elliptic
+status: draft
+title: The torus and the cubic curve
+gist: The two functions together give each point of a cubic curve exactly once, and lines correspond to sums that
+  are zero.
+body: |-
+  Let $E$ be the set of all $(x,y)\in\mathbb C^2$ with $y^2=4x^3-g_2x-g_3$, together with one further point $O$.
+
+  (a) The map that sends the class of $z\notin\Lambda$ to $(\wp(z),\wp'(z))$ and the class of $0$ to $O$ is a bijection $\mathbb C/\Lambda\to E$.
+
+  (b) Let $u,v,w\notin\Lambda$ be not equivalent to each other. The three points of $E$ lie on one line in $\mathbb C^2$ if and only if $u+v+w\in\Lambda$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.elliptic.equation
+  capability: read
+  reason: Know the cubic equation.

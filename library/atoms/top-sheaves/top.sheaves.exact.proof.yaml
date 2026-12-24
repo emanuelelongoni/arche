@@ -1,0 +1,47 @@
+id: top.sheaves.exact.proof
+kind: proof
+cluster: top-sheaves
+status: draft
+title: Lift locally and compare
+gist: Local lifts differ by sections of the kernel, and they can be corrected exactly if these differences form
+  a coboundary.
+body: |-
+  *The idea*
+
+  A section of $H$ can be lifted near each point. The question is whether the lifts can be chosen so that they fit together.
+
+  *The argument*
+
+  *Step 1.* For every open $U$ the sequence $0\to F(U)\to G(U)\to H(U)$ is exact. In particular (a) holds. By [[top.sheaves.stalks]] $\iota$ is injective on sections. We have $\pi\iota=0$ on germs and so on sections. Let $g\in G(U)$ with $\pi(g)=0$. Each germ $g_x$ is $\iota_x$ of a germ of $F$. So $U$ is covered by open sets $V$ with $s_V\in F(V)$, $\iota(s_V)=g|_V$. As $\iota$ is injective, these agree on intersections, so they are glued to $s\in F(U)$ with $\iota(s)=g$.
+
+  *Step 2.* The cocycle $f$ exists and is unique, and its class does not depend on the $g_i$. On $U_i\cap U_j$ we have $\pi(g_j-g_i)=0$. By the first step there is exactly one $f_{ij}$. From $(g_j-g_i)+(g_k-g_j)=g_k-g_i$ we get the cocycle condition. Other lifts are $g_i+\iota(s_i)$ with $s_i\in F(U_i)$. Then $f_{ij}$ is replaced by $f_{ij}+s_j-s_i$.
+
+  *Step 3.* $h$ comes from $G(X)$ exactly if $\partial h=0$. If $h=\pi(g)$, take $g_i=g|_{U_i}$, and $f=0$. Conversely let $f_{ij}=s_j-s_i$. The sections $g_i-\iota(s_i)$ agree on the intersections, so they are glued to $g\in G(X)$, and $\pi(g)=h$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: top.sheaves.exact
+requires:
+- atom: top.sheaves.stalks
+  capability: apply
+  reason: Pass from stalks to sections.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every open $U$ the sequence $0\to F(U)\to G(U)\to H(U)$ is exact.
+  title: Kernels
+- id: s2
+  output: The cocycle $f$ exists and is unique, and its class does not depend on the $g_i$.
+  title: The class
+  after:
+  - s1
+- id: s3
+  output: $h$ comes from $G(X)$ exactly if $\partial h=0$.
+  title: The obstruction
+  after:
+  - s2

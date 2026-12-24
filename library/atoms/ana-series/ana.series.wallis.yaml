@@ -1,0 +1,15 @@
+id: ana.series.wallis
+kind: statement
+cluster: ana-series
+status: draft
+title: Wallis's product
+gist: A product of simple fractions gives half of pi.
+body: $$\lim_{n\to\infty}\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}=\lim_{n\to\infty}\frac{2\cdot2}{1\cdot3}\cdot\frac{4\cdot4}{3\cdot5}\cdots\frac{2n\cdot2n}{(2n-1)(2n+1)}=\frac\pi2.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Know limits of sequences.

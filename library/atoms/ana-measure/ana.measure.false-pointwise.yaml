@@ -1,0 +1,16 @@
+id: ana.measure.false-pointwise
+kind: refuted-claim
+cluster: ana-measure
+status: draft
+title: Convergence at every point
+gist: If functions converge to zero at every point of an interval, their integrals might also converge to zero.
+body: Let $f_1,f_2,\ldots$ be nonnegative integrable functions on $[0,1]$ with $f_n(x)\to0$ for every $x$. Then
+  $\int_0^1f_n(x)\,dx\to0$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.dominated
+  capability: read
+  reason: Know the theorem with a common bound.

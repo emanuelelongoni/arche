@@ -1,0 +1,50 @@
+id: x.ana.hilbert.shift.solution
+kind: solution
+cluster: ana-hilbert
+status: draft
+title: A vector perpendicular to the image
+gist: For each point inside the disc the powers of its conjugate form a vector that is perpendicular to the image.
+body: |-
+  *The answer*
+
+  For $|\lambda|<1$ the operator $S-\lambda$ is not surjective.
+
+  *The argument*
+
+  *Step 1.* There are no eigenvalues. Let $Sa=\lambda a$. For $\lambda=0$ we get $a=0$. For $\lambda\ne0$ we get $0=\lambda a_1$, so $a_1=0$, then $a_1=\lambda a_2$, so $a_2=0$, and so on.
+
+  *Step 2.* Every $\lambda$ with $|\lambda|<1$ is in the spectrum. Let $b=(1,\bar\lambda,\bar\lambda^2,\ldots)\in\ell^2$. Then $\langle Sa,b\rangle=\sum a_n\lambda^n=\lambda\sum a_n\lambda^{n-1}=\lambda\langle a,b\rangle$, where the sums run over $n\ge1$. So $b\ne0$ is perpendicular to the image of $S-\lambda$, and this operator is not surjective.
+
+  *Step 3.* The spectrum is the disc $|\lambda|\le1$. By [[ana.hilbert.spectrum]] it is closed and contained in the disc $|\lambda|\le\|S\|=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ana.hilbert.shift
+requires:
+- atom: ana.hilbert.spectrum
+  capability: apply
+  reason: Use that the spectrum is closed and bounded.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are no eigenvalues.
+  title: No eigenvalues
+- id: s2
+  output: Every $\lambda$ with $|\lambda|<1$ is in the spectrum.
+  title: The open disc
+- id: s3
+  output: The spectrum is the disc $|\lambda|\le1$.
+  title: The spectrum
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/HilbertSpaces/Shift.lean
+  declaration: Arche.Lessons.HilbertSpaces.Shift.disc
+  scope: For the bounded shift specified by its coordinates, recursion excludes eigenvalues and conjugate powers
+    obstruct surjectivity on the open disc. Closedness and the norm bound give the closed disc, with indices starting
+    at zero.

@@ -1,0 +1,50 @@
+id: comb.order.common-representatives.proof
+kind: proof
+cluster: comb-order
+status: draft
+title: Matching left with right cosets
+gist: Some left cosets cannot be covered by fewer right cosets, because all cosets have the same size.
+body: |-
+  *The idea*
+
+  A common representative of $aH$ and $Hb$ exists exactly when the two cosets meet. So we need a matching between left and right cosets that meet. Compare sizes.
+
+  *The argument*
+
+  *Step 1.* There is a normal subgroup $K$ of $G$ of finite index with $K\subseteq H$. The group $G$ acts on the $n$ left cosets of $H$. Let $K$ be the kernel of this action. It has finite index, because there are only finitely many permutations of the cosets, and it lies in the stabiliser $H$ of the coset $H$.
+
+  *Step 2.* There are $g_1,\ldots,g_n$ as claimed. All left and all right cosets of $H$ are unions of $m=|H:K|$ cosets of $K$. Let $k$ left cosets be given, and let them meet $\ell$ right cosets. The $k$ left cosets consist of $km$ cosets of $K$. They are covered by the $\ell$ right cosets, which consist of $\ell m$. So $k\le\ell$. By [[comb.order.hall]] the left cosets can be matched with different right cosets that meet them. There are $n$ left cosets, and also $n$ right cosets, since $g\mapsto g^{-1}$ exchanges the two kinds. Choose $g_i$ in the intersection of the $i$-th pair. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.common-representatives
+requires:
+- atom: comb.order.hall
+  capability: apply
+  reason: Match left cosets with right cosets that meet them.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a normal subgroup $K$ of $G$ of finite index with $K\subseteq H$.
+  title: Reduce to a finite group
+- id: s2
+  output: There are $g_1,\ldots,g_n$ as claimed.
+  title: The matching
+  after:
+  - s1
+hypotheses:
+- hypothesis: $H$ has finite index.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Matchings/Representatives.lean
+  declaration: Arche.Lessons.Matchings.Representatives.representatives
+  scope: The coset action kernel gives equally sized finite blocks of kernel cosets, and inversion carries each
+    collection into the right blocks it meets. Hall and intersection choices give both bijections, indexing representatives
+    by left cosets and labelling right cosets by inversion.

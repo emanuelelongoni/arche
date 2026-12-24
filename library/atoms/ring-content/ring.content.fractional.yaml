@@ -1,0 +1,43 @@
+id: ring.content.fractional
+kind: definition
+cluster: ring-content
+status: draft
+title: Content over a fraction field
+gist: The content of a polynomial is the whole class of relative gcds of its coefficients. Primitivity means
+  this class contains $1$.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. For a polynomial $f\in K[X]$ [[ring.content.polynomials]] let $c(f)$ be the set of gcds [[ring.content.fraction-extrema]] of its coefficients relative to $R$. Each $\alpha\in c(f)$ is a **content**. Use only nonzero coefficients for $f\ne0$, and put $c(0)=\{0\}$. A polynomial is **primitive** over $R$ when $1\in c(f)$. For $f\ne0$ and $\alpha\in c(f)$ call $\alpha^{-1}f$ a **primitive part**. No division by a content is prescribed for zero.
+
+  For instance over the integers the coefficients of $2+4X^2$ have gcds $2,-2$. Taking $2$ gives $1+2X^2$, which is primitive since its constant coefficient is $1$.
+
+  For polynomials already in $R[X]$, [[ring.content.agreement]] identifies this class with the coefficient gcds. Thus $1\in c(f)$ recovers [[ring.content.primitive]]. Over the integers [[ring.content.gcd]] chooses the positive gcd when $f\ne0$.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Keep the base fixed when measuring coefficients.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Allow denominators among the coefficients.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the finite list of nonzero coefficients.
+- atom: ring.content.fraction-extrema
+  capability: read
+  reason: Use the relative gcd convention even for the zero polynomial.
+- atom: ring.content.primitive
+  capability: read
+  reason: Compare primitivity in the fraction field with the coefficient test over the base.
+relations:
+- target: ring.content.agreement
+  reason: Computing in the fraction field preserves coefficient gcds over the base.
+  relation: illuminates
+- target: ring.content.primitive-part
+  reason: Dividing by a nonzero content does produce a primitive polynomial.
+  relation: illuminates
+- relation: illuminates
+  target: ring.content.gcd
+  reason: The integer convention singles out one member of a nonzero content class.

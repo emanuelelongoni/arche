@@ -1,0 +1,16 @@
+id: comb.ramsey.subset-sum
+kind: statement
+cluster: comb-ramsey
+status: draft
+title: A block whose sum is divisible by n
+gist: Among n integers in a row, some consecutive ones add up to a multiple of n.
+body: Let $n\ge1$ and let $a_1,\ldots,a_n$ be integers. There are $0\le i<j\le n$ such that $a_{i+1}+a_{i+2}+\cdots+a_j$
+  is divisible by $n$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: read
+  reason: Know how to find two objects in one box.

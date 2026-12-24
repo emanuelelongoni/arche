@@ -1,0 +1,22 @@
+id: x.ana.ode.damped
+kind: problem
+cluster: ana-ode
+status: draft
+title: A door that closes quickly
+gist: Find the damping with which a door comes to rest without swinging.
+body: For a damping $c>0$ the angle $y$ of a door satisfies $y''+2cy'+y=0$. Find the solution with $y(0)=1$ and
+  $y'(0)=0$ for $c=1$. For which $c>0$ do the solutions different from $0$ have infinitely many zeros?
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.constant-coefficients
+  capability: read
+  reason: Know the solutions for equal roots.
+exercises:
+- atom: ana.ode.constant-coefficients
+  capability: apply
+cue: named
+difficulty:
+- notation

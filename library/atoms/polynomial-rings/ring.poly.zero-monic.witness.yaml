@@ -1,0 +1,36 @@
+id: ring.poly.zero-monic.witness
+kind: witness
+cluster: polynomial-rings
+status: draft
+title: The common divisor zero
+gist: For two zero polynomials, the greatest divisor condition forces the proposed gcd to vanish.
+body: |-
+  *The example*
+
+  The exceptional divisor to test is $0$ itself. Every polynomial divides zero, but zero divides only zero.
+
+  *The argument*
+
+  *Step 1.* The pair $(0,0)$ has no monic greatest common divisor. We have $0=0\cdot0$, so $0$ is a common divisor. Any proposed gcd $d$ must therefore satisfy $0\mid d$, forcing $d=0$. Its leading coefficient cannot be $1$. The convention in [[ring.poly.gcd-convention]] retains the divisibility property by setting the gcd to zero. $\blacksquare$
+requires:
+- atom: ring.poly.gcd-convention
+  capability: apply
+  reason: Separate the zero convention from the monic requirement.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test divisibility by zero
+  output: The pair $(0,0)$ has no monic greatest common divisor.
+lean:
+  path: lean/Arche/Lessons/Rings/MonicGCD.lean
+  declaration: Arche.MonicGCD.bothZero
+  scope: Over every field the zero pair has gcd zero and admits no monic greatest divisor.
+refutes: ring.poly.zero-monic

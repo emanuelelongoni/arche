@@ -1,0 +1,20 @@
+id: nt.squares.euler-four
+kind: statement
+cluster: nt-squares
+status: draft
+title: Products of sums of four squares
+gist: Four bilinear expressions show that sums of four squares multiply to sums of four squares.
+body: |-
+  For all integers $a_1,\ldots,a_4$ and $b_1,\ldots,b_4$,
+  $$(a_1^2+a_2^2+a_3^2+a_4^2)(b_1^2+b_2^2+b_3^2+b_4^2)=z_1^2+z_2^2+z_3^2+z_4^2$$
+  with
+  $$\begin{aligned}z_1&=a_1b_1-a_2b_2-a_3b_3-a_4b_4,\\z_2&=a_1b_2+a_2b_1+a_3b_4-a_4b_3,\\z_3&=a_1b_3-a_2b_4+a_3b_1+a_4b_2,\\z_4&=a_1b_4+a_2b_3-a_3b_2+a_4b_1.\end{aligned}$$
+  So a product of two sums of four squares of integers is again a sum of four squares of integers.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: nt.squares.brahmagupta
+  reason: With $a_3=a_4=b_3=b_4=0$ it becomes that identity for $n=1$.

@@ -1,0 +1,21 @@
+id: grp.presentations.relations
+kind: statement
+cluster: grp-presentations
+status: draft
+title: A finite p-group needs many relations
+gist: The number of relations of a finite p-group is more than a quarter of the square of the number of its generators.
+body: |-
+  (Golod, Shafarevich; the constant by Vinberg and Gaschütz) Let $G\ne1$ be a finite group whose order is a power of the prime $p$. Let $d$ be the least number of elements that generate $G$. If $G$ has a presentation with $d$ generators and $r$ relators, then
+  $$r>\frac{d^2}4.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.presentations.inequality
+  capability: read
+  reason: Know the inequality for algebras.
+relations:
+- relation: contrasts-with
+  target: grp.free.golod-infinite-p-groups
+  reason: The same inequality gives infinite groups there and excludes finite ones here.

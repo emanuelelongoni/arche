@@ -1,0 +1,21 @@
+id: lin.spectral.orthogonal-form
+kind: statement
+cluster: lin-spectral
+status: draft
+title: What an orthogonal operator looks like
+gist: Every motion of a real space that fixes the origin is made of turns in perpendicular planes and changes of
+  sign.
+body: |-
+  Let $V$ be an inner product space of finite dimension over $\mathbb R$, and let $T$ be an operator on $V$ with $T^*T=1$. Then $V$ is the direct sum of invariant subspaces that are perpendicular to each other, each of one of these kinds:
+
+  (a) a line on which $T$ is $1$ or $-1$,
+
+  (b) a plane with an orthonormal basis in which $T$ has the matrix $\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$ for some real $\theta$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.adjoint
+  capability: read
+  reason: Express that lengths are kept.

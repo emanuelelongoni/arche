@@ -1,0 +1,22 @@
+id: nt.padic.squares
+kind: statement
+cluster: nt-padic
+status: draft
+title: Which p-adic numbers are squares?
+gist: For odd p the first digit decides, and for p = 2 the first three do.
+body: |-
+  Let $u$ be a unit of $\mathbb Z_p$.
+
+  (a) If $p$ is odd, $u$ is a square in $\mathbb Z_p$ if and only if its remainder modulo $p$ is a square modulo $p$.
+
+  (b) If $p=2$, $u$ is a square in $\mathbb Z_2$ if and only if $u\equiv1\pmod8$.
+
+  (c) Every $x\ne0$ in $\mathbb Q_p$ can be written in exactly one way as $x=p^nu$ with $n\in\mathbb Z$ and a unit $u$. It is a square in $\mathbb Q_p$ if and only if $n$ is even and $u$ is a square in $\mathbb Z_p$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.numbers
+  capability: read
+  reason: Know units of the p-adic integers.

@@ -1,0 +1,18 @@
+id: geo.plane.ceva
+kind: statement
+cluster: geo-plane
+status: draft
+title: The theorem of Ceva
+gist: Three lines from the vertices of a triangle to the opposite sides meet exactly if the product of three ratios
+  is one.
+body: |-
+  Let $A,B,C$ be the vertices of a triangle in the plane $K^2$ over a field $K$, for example $K=\mathbb R$. Let $D=(1-x)B+xC$, $E=(1-y)C+yA$ and $F=(1-z)A+zB$ with $x,y,z$ different from $0$ and $1$. The lines $AD$, $BE$ and $CF$ have a common point or are all parallel if and only if
+  $$\frac x{1-x}\cdot\frac y{1-y}\cdot\frac z{1-z}=1.$$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: geo.plane.menelaus
+  reason: There the points on the sides lie on one line, and the product is minus one.

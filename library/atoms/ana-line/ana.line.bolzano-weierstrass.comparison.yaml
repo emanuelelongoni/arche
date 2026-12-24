@@ -1,0 +1,24 @@
+id: ana.line.bolzano-weierstrass.comparison
+kind: comparison
+cluster: ana-line
+status: draft
+title: Halving, climbing or measuring levels
+gist: The three proofs find an accumulation point by geometry, by order and by a definition.
+body: |-
+  The proof by bisection [[ana.line.bolzano-weierstrass.proof-by-bisection]] carries over to the plane and to $\mathbb R^n$, where a square is divided into four parts. It does not need the order of the numbers.
+
+  The proof by peaks [[ana.line.bolzano-weierstrass.proof-by-peaks]] is the shortest. Its first step holds in every totally ordered set and has nothing to do with convergence. In the plane it works only one coordinate at a time.
+
+  The proof by a supremum [[ana.line.bolzano-weierstrass.proof-by-a-supremum]] finds a particular limit, namely the largest limit of any convergent subsequence. This number is called the limit superior of the sequence.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.line.bolzano-weierstrass.proof-by-bisection
+- ana.line.bolzano-weierstrass.proof-by-peaks
+- ana.line.bolzano-weierstrass.proof-by-a-supremum
+requires:
+- atom: ana.line.bolzano-weierstrass
+  capability: read
+  reason: Know what a bounded sequence must contain.

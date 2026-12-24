@@ -2,8 +2,8 @@ id: ring.divisors.single
 kind: statement
 cluster: zero-divisors
 status: draft
-body: If 1 = 0, every a equals zero, fails both left zero divisor tests and acts injectively by left
-  multiplication.
+body: In a ring with identity, suppose 1 = 0. Every element a equals zero, fails both left zero divisor tests
+  and acts injectively by left multiplication.
 source:
   path: library/sources/R.p021-024.divisors.json
   part: single
@@ -19,3 +19,5 @@ requires:
 - atom: ring.divisors.injective
   capability: read
   reason: Interpret cancellation as equality of inputs with equal outputs.
+title: Multiplication in a singleton ring
+gist: The unique element acts injectively even though it is zero.

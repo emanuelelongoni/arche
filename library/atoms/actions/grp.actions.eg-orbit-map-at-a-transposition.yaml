@@ -1,0 +1,64 @@
+id: grp.actions.eg-orbit-map-at-a-transposition
+kind: example
+cluster: actions
+status: draft
+title: Conjugating one transposition
+gist: Conjugating a fixed transposition gives three coset fibres even though the orbit map fails to preserve
+  the identity.
+requires:
+- atom: grp.actions.conjugation-action
+  capability: read
+  reason: Conjugation is the specified action.
+- atom: grp.actions.eg-conjugation-in-s3
+  capability: apply
+  reason: The centraliser has two elements.
+- atom: grp.actions.conjugator-fibre
+  capability: apply
+  reason: The centraliser gives the entire fibre.
+- atom: grp.homs.homomorphism
+  capability: recognise
+  reason: A homomorphism must preserve the identity.
+relations:
+- relation: example-of
+  target: grp.actions.orbit-map
+  reason: The point is a fixed transposition.
+- relation: specialises
+  target: grp.actions.conjugator-fibre
+  reason: The centraliser has order two in this example.
+- relation: contrasts-with
+  target: grp.actions.homomorphism-as-orbit-map
+  reason: The chosen action does not give a homomorphism to the usual permutation group.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: map
+  title: The chosen point
+  reason: The value at the identity tests the proposed homomorphism immediately.
+- id: fibres
+  title: The three fibres
+  reason: Relabelling gives the images and the centraliser gives all the inputs.
+body: |-
+  *The chosen point*
+
+  Let $S_3$ act on itself by conjugation and put $t=(1\,2)$. The orbit map $\omega(g)=gtg^{-1}$ has $\omega(e)=t\ne e$. It cannot be a homomorphism into $S_3$ with its usual group law.
+
+  *The three fibres*
+
+  Conjugation replaces $1,2$ by $g(1),g(2)$. Exactly $e$ and $t$ preserve their unordered pair, so $C=\{e,t\}$ is the centraliser. By [[grp.actions.conjugator-fibre]], each representative $g$ supplies the whole fibre $gC$.
+
+  (a) $eC$ maps to $(1\,2)$.
+
+  (b) $(1\,3)C$ maps to $(2\,3)$.
+
+  (c) $(2\,3)C$ maps to $(1\,3)$.
+
+  These distinct fibres have two elements each and exhaust the six permutations. Conjugating $t$ by $(1\,3)$ takes it outside $C$, so $C$ is not normal. By [[grp.actions.homomorphism-as-orbit-map]] no group law on the six points, or even on the three transpositions alone, makes $\omega$ a homomorphism.
+references:
+- grp.actions.conjugator-fibre
+- grp.actions.homomorphism-as-orbit-map
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitCoordinates.lean
+  declaration: Arche.Lessons.Actions.OrbitCoordinates.transposition
+  scope: All three images, the complete image set, all fibres as translates, and the obstruction at the identity
+    in permutations of Fin 3.

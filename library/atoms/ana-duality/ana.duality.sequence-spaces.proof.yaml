@@ -1,0 +1,49 @@
+id: ana.duality.sequence-spaces.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: Test with the best sequence
+gist: The values at the unit sequences determine the function, and a well chosen finite sequence shows that they
+  are summable.
+body: |-
+  *The idea*
+
+  Let $e_n$ be the sequence with $1$ at the place $n$ and $0$ elsewhere. If $\varphi=\varphi_y$, then $y_n=\varphi(e_n)$.
+
+  *The argument*
+
+  *Step 1.* If $\varphi$ is a continuous linear function on $\ell^p$ or on $c_0$ and $y_n=\varphi(e_n)$, then $\|y\|\le\|\varphi\|$ in $\ell^q$ or in $\ell^1$. For $p=1$ we have $|y_n|=|\varphi(e_n)|\le\|\varphi\|$. For $1<p<\infty$ let $x_n=|y_n|^{q-1}\operatorname{sgn}y_n$ for $n\le N$ and $0$ for $n>N$. Then $\varphi(x)=\sum_{n\le N}|y_n|^q$, and $\|x\|_p=\bigl(\sum_{n\le N}|y_n|^q\bigr)^{1/p}$, since $(q-1)p=q$. So $\bigl(\sum_{n\le N}|y_n|^q\bigr)^{1/q}\le\|\varphi\|$ for all $N$. For $c_0$ take $x_n=\operatorname{sgn}y_n$ for $n\le N$ and $0$ for $n>N$. Then $\sum_{n\le N}|y_n|\le\|\varphi\|$.
+
+  *Step 2.* Parts (a) and (b) hold. By Hölder's inequality $\varphi_y$ is defined with $\|\varphi_y\|\le\|y\|$. Let $\varphi$ be continuous, and let $y$ be as in the first step. Then $\varphi$ and $\varphi_y$ agree on the finite sequences. These are dense in $\ell^p$ for $p<\infty$ and in $c_0$. So $\varphi=\varphi_y$, and $\|y\|\le\|\varphi\|$.
+
+  *Step 3.* Part (c) holds. On the space of the convergent sequences the limit is a linear function with $|\lim x_n|\le\|x\|_\infty$. Let $\varphi$ be an extension to $\ell^\infty$. It is $0$ on all $e_n$. So $\varphi=\varphi_y$ would give $y=0$, but $\varphi(1,1,1,\ldots)=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.duality.sequence-spaces
+requires:
+- atom: ana.measure.lp
+  capability: apply
+  reason: Bound a sum of products.
+- atom: ana.duality.extension
+  capability: apply
+  reason: Extend the limit to all bounded sequences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\varphi$ is a continuous linear function on $\ell^p$ or on $c_0$ and $y_n=\varphi(e_n)$, then $\|y\|\le\|\varphi\|$
+    in $\ell^q$ or in $\ell^1$.
+  title: Finite sequences
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: The dual spaces
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Bounded sequences

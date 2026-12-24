@@ -1,0 +1,70 @@
+id: ring.lie.sl2-reducible.proof
+kind: proof
+cluster: ring-lie
+status: draft
+title: The Casimir element
+gist: The operator ef+fe+h²/2 has a different value on each irreducible representation.
+body: |-
+  *The idea*
+
+  First separate the $V_m$ with different $m$. If only one $m$ is left, all ladders begin at the same height, and one can take a basis of the space of the tops.
+
+  *The argument*
+
+  *Step 1.* The operator $C=ef+fe+\frac12h^2$ commutes with $e,f,h$, and it is $\frac{m(m+2)}2$ on $V_m$. We have $[h,ef]=2ef-2ef=0$, and the same for $fe$. Further $[e,ef+fe]=eh+he$ and $[e,h^2]=-2(eh+he)$. For $f$ the calculation is the same. On $V_m$ we have $C=2fe+h+\frac12h^2$. So $Cv_0=\bigl(m+\frac{m^2}2\bigr)v_0$, and $C$ has the same value at each $f^kv_0$.
+
+  *Step 2.* We may assume that there is one $m$ such that in a chain $0=U_0\subset U_1\subset\cdots\subset U_r=V$ of invariant subspaces with irreducible quotients all quotients are $V_m$. By [[lin.operator.primary]] $V$ is the direct sum of the generalised eigenspaces of $C$. They are invariant, since $C$ commutes with $e,f,h$. If $V$ is one of them, all quotients have the same value of $C$, and $m\mapsto\frac{m(m+2)}2$ is injective for $m\ge0$.
+
+  *Step 3.* Let $W$ be the generalised eigenspace of $h$ for $m$; then $\dim W=r$, and $ew=0$ and $hw=mw$ for $w\in W$. The eigenvalues of $h$ on $V$, with multiplicities, are those of the quotients. So $\dim W=r$, and $m+2$ and $-m-2$ are no eigenvalues. So $eW=0$ and $f^{m+1}W=0$, because $e$ and $f$ shift generalised eigenspaces by $2$ and $-2$. As in the proof of [[ring.lie.sl2]] for $ew=0$ one finds
+  $$ef^{k+1}w=(k+1)f^k(h-k)w.$$
+  For $k=m$ the left side is $0$. So $f^mw'=0$ for $w'=(h-m)w\in W$. Applying $e$ repeatedly, $0=e^mf^mw'=m!\,h(h-1)\cdots(h-m+1)w'$. On $W$ the operators $h,h-1,\ldots,h-m+1$ are invertible, since $m$ is the only eigenvalue of $h$ there. So $w'=0$.
+
+  *Step 4.* If $w_1,\ldots,w_r$ is a basis of $W$, then $V$ is the direct sum of the spaces spanned by $w_i,fw_i,\ldots,f^mw_i$, each isomorphic to $V_m$. By [[ring.lie.sl2]] each of them is isomorphic to $V_m$. Consider the map from the direct sum of $r$ copies of $V_m$ to $V$. If its kernel is not $0$, it contains $u\ne0$ with $eu=0$ and $hu=\mu u$. So $u$ is a combination of the top vectors, and $\mu=m$. But the top vectors go to the linearly independent $w_i$. So the map is injective. Both spaces have the dimension $r(m+1)$.
+
+  *Step 5.* In $V_l$ the number $m$ is an eigenvalue of $h$ exactly if $l\ge m$ and $l-m$ is even, and its eigenspace has the dimension $1$. For $m+2$ the condition is $l\ge m+2$ and the same parity. So the difference of the dimensions counts the $V_m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.lie.sl2-reducible
+requires:
+- atom: ring.lie.sl2
+  capability: apply
+  reason: Know the ladders and their eigenvalues.
+- atom: lin.operator.primary
+  capability: apply
+  reason: Split the space into generalised eigenspaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The operator $C=ef+fe+\frac12h^2$ commutes with $e,f,h$, and it is $\frac{m(m+2)}2$ on $V_m$.
+  title: An operator that commutes with all others
+- id: s2
+  output: We may assume that there is one $m$ such that in a chain $0=U_0\subset U_1\subset\cdots\subset U_r=V$
+    of invariant subspaces with irreducible quotients all quotients are $V_m$.
+  title: Only one kind of ladder
+  after:
+  - s1
+- id: s3
+  output: Let $W$ be the generalised eigenspace of $h$ for $m$; then $\dim W=r$, and $ew=0$ and $hw=mw$ for $w\in
+    W$.
+  title: The top is an eigenspace
+  after:
+  - s2
+- id: s4
+  output: If $w_1,\ldots,w_r$ is a basis of $W$, then $V$ is the direct sum of the spaces spanned by $w_i,fw_i,\ldots,f^mw_i$,
+    each isomorphic to $V_m$.
+  title: The sum is direct
+  after:
+  - s2
+  - s3
+- id: s5
+  output: In $V_l$ the number $m$ is an eigenvalue of $h$ exactly if $l\ge m$ and $l-m$ is even, and its eigenspace
+    has the dimension $1$.
+  title: The numbers
+  after:
+  - s4

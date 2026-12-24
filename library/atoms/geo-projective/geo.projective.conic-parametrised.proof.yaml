@@ -1,0 +1,56 @@
+id: geo.projective.conic-parametrised.proof
+kind: proof
+cluster: geo-projective
+status: draft
+title: Project from the known point
+gist: On a line through the known point the equation of the conic is linear, so it has exactly one solution.
+body: |-
+  *The idea*
+
+  A quadratic equation with one known solution is a linear equation for the other solution.
+
+  *The argument*
+
+  *Step 1.* We may assume $p=(0:0:1)$. Then $Q=z\,\ell(x,y)+q(x,y)$ with a linear form $\ell\ne0$ and a form $q$ of degree two. The point can be moved to $(0:0:1)$ by an invertible linear map. The coefficient of $z^2$ is $Q(p)=0$. The partial derivatives at $p$ are the coefficients of $\ell$, and $0$. So $\ell\ne0$.
+
+  *Step 2.* The map $\varphi:(s:t)\mapsto(s\,\ell(s,t):t\,\ell(s,t):-q(s,t))$ is defined, and its values are points with $Q=0$. We have to see that the three coordinates are not all $0$. If they were, $\ell(s,t)=0$ and $q(s,t)=0$ with $(s,t)\ne0$. Then $\ell$ would divide $q$, because $\ell$ is up to a factor the only linear form that is $0$ at $(s:t)$. So $\ell$ would divide $Q$, against the assumption. Now $Q(\varphi(s,t))=-q\,\ell(s\ell,t\ell)+q(s\ell,t\ell)=-q\,\ell^2+\ell^2q=0$.
+
+  *Step 3.* The map $\varphi$ is a bijection onto the points with $Q=0$. Let $(x:y:z)$ be such a point. If $\ell(x,y)\ne0$, then $z=-\frac{q(x,y)}{\ell(x,y)}$, so the point is $\varphi(x:y)$. If $\ell(x,y)=0$, then $q(x,y)=0$, so $(x,y)=0$ by the argument of the second step. So the point is $p$. It is the image of the one point $(s:t)$ with $\ell(s,t)=0$. If $\ell(s,t)\ne0$, the image has the first two coordinates $(s:t)$ and is not $p$. So $\varphi$ is injective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.projective.conic-parametrised
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume $p=(0:0:1)$.
+  title: Coordinates
+- id: s2
+  output: The map $\varphi:(s:t)\mapsto(s\,\ell(s,t):t\,\ell(s,t):-q(s,t))$ is defined, and its values are points
+    with $Q=0$.
+  title: The map
+  after:
+  - s1
+- id: s3
+  output: The map $\varphi$ is a bijection onto the points with $Q=0$.
+  title: It is a bijection
+  after:
+  - s2
+hypotheses:
+- hypothesis: $Q$ is not a product of linear forms.
+  used_in:
+  - s2
+- hypothesis: Not all partial derivatives of $Q$ at $p$ are $0$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ProjectivePlanes/ConicParametrised.lean
+  declaration: Arche.Lessons.ProjectivePlanes.ConicParametrised.conic
+  scope: Constructs a frame from the polar functional at the smooth point, taking the tangent form as x, and proves
+    the quadratic triple induces a bijection in normalised projective charts. Nonfactorisation prevents a common
+    zero of the tangent and binary quadratic.

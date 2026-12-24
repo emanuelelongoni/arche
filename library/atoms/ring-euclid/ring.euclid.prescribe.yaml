@@ -1,0 +1,23 @@
+id: ring.euclid.prescribe
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Prescribing the norm of every unit
+gist: A translation of the attained values can make any given natural number the value of exactly the
+  units.
+body: Let $(R,\delta)$ be a Euclidean pair [[ring.euclid.norm]] and $n\in\mathbb N$, allowing $0$. For
+  $a\ne0$ put $\epsilon(a)=\delta(a)-\delta(1)+n$. Then $(R,\epsilon)$ is a Euclidean pair and $\epsilon(a)=n$
+  holds exactly for the units [[ring.content.criteria]] of $R$.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 28
+  last: 28
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Require the original division property for the given function.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret the specified level set in terms of invertibility.

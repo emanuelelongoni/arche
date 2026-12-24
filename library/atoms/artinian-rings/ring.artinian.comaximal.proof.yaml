@@ -1,0 +1,54 @@
+id: ring.artinian.comaximal.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: A common proper upper bound forces equality
+gist: A proper sum would have to equal each maximal summand.
+body: |-
+  *The idea*
+
+  The sum contains both summands. Maximality leaves no room between either summand and the whole ring, so a proper sum would identify them.
+
+  *The argument*
+
+  *Step 1.* $M+N=R$. The ideal sum [[ring.ideals.join]] contains $M$ and $N$. If it were proper, maximality [[ring.maximal.definition]] would force
+  $$M=M+N=N,$$
+  contrary to distinctness. Its equality with $R$ is precisely coprimeness by [[ring.crt.comaximal]]. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.join
+  capability: apply
+  reason: Regard the sum as an ideal above each summand.
+- atom: ring.maximal.definition
+  capability: apply
+  reason: A proper upper bound must equal a maximal ideal.
+- atom: ring.crt.comaximal
+  capability: apply
+  reason: Convert equality with the full ring to the stated coprimeness.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test the sum
+  output: $M+N=R$.
+hypotheses:
+- hypothesis: Both ideals are maximal.
+  used_in:
+  - s1
+- hypothesis: They are distinct.
+  used_in:
+  - s1
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.comaximal
+  scope: Rewrites coprimeness by Ideal.isCoprime_iff_sup_eq and applies IsMaximal.eq_of_le to both inclusions.
+proves: ring.artinian.comaximal

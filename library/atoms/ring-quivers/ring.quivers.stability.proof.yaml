@@ -1,0 +1,48 @@
+id: ring.quivers.stability.proof
+kind: proof
+cluster: ring-quivers
+status: draft
+title: Move from one function to the other
+gist: On the way from one function to the other the order changes only at finitely many moments, and between them
+  the bars move slowly.
+body: |-
+  *The idea*
+
+  The functions $f_t=(1-t)f+tg$ with $0\le t\le1$ satisfy the condition for all $t$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $X(s)=\{\sigma:f(\sigma)\le s\}$, and let $s_1<\cdots<s_m$ be the values of $f$. The stages $X(s_1)\subseteq\cdots\subseteq X(s_m)$ do not depend on the order. The bars of positive length are the summands of the homology of these stages: a bar $[f(\sigma_i),f(\sigma_j))$ contains the value $s_k$ exactly if the class of $[i,j-1]$ lives in $X(s_k)$. By [[ring.quivers.krull-schmidt]] these summands are determined.
+
+  *Step 2.* If one order of the simplices fits to $f_t$ for all $t$ with $a\le t\le b$, then the bars of $B(f_a)$ and $B(f_b)$ can be matched with the bound $(b-a)\varepsilon$ in the place of $\varepsilon$. The pairs $(\sigma_i,\sigma_j)$ are the same for all these $t$. The ends $f_t(\sigma_i)$ and $f_t(\sigma_j)$ change by at most $(b-a)\varepsilon$. A pair whose bar has length $0$ for one of the two functions gives a bar of length at most $2(b-a)\varepsilon$ for the other one.
+
+  *Step 3.* Part (b) holds. For two simplices the difference $f_t(\sigma)-f_t(\tau)$ is a linear function of $t$. So there are $0=t_0<t_1<\cdots<t_q=1$ such that between $t_{k-1}$ and $t_k$ no difference changes its sign. There one order fits, including both ends. Put the matchings of the second step together. Follow a bar of $B(f)$ as long as it is matched. If it is matched up to the end, its ends move at most by $\varepsilon$. If it is not matched after $t_{k}$, it had at most the length $2(t_{k+1}-t_k)\varepsilon$ at $t_k$, and so at most $2(t_{k+1}-t_k)\varepsilon+2t_k\varepsilon\le2\varepsilon$ at the beginning. The same holds for the bars of $B(g)$ in the other direction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.quivers.stability
+requires:
+- atom: ring.quivers.barcode
+  capability: apply
+  reason: Compute the bars from ranks.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The order does not matter
+- id: s2
+  output: If one order of the simplices fits to $f_t$ for all $t$ with $a\le t\le b$, then the bars of $B(f_a)$
+    and $B(f_b)$ can be matched with the bound $(b-a)\varepsilon$ in the place of $\varepsilon$.
+  title: Between two changes
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The whole way
+  after:
+  - s2

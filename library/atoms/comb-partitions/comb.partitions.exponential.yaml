@@ -1,0 +1,17 @@
+id: comb.partitions.exponential
+kind: statement
+cluster: comb-partitions
+status: draft
+title: The exponential formula
+gist: If structures consist of connected pieces, their series is the exponential of the series of the pieces.
+body: |-
+  Let $R$ be a commutative ring that contains $\mathbb Q$, and let $c_1,c_2,\ldots\in R$. Let $a_0=1$, and for $n\ge1$ let $a_n$ be the sum of the products $c_{|B_1|}c_{|B_2|}\cdots c_{|B_k|}$ over all ways to divide the set $\{1,\ldots,n\}$ into disjoint nonempty blocks $B_1,\ldots,B_k$, where the order of the blocks does not matter. Then
+  $$\sum_{n\ge0}a_n\frac{X^n}{n!}=\exp\Bigl(\sum_{n\ge1}c_n\frac{X^n}{n!}\Bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.exp-log
+  capability: read
+  reason: Know the formal exponential.

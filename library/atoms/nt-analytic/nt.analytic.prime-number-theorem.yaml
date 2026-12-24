@@ -1,0 +1,21 @@
+id: nt.analytic.prime-number-theorem
+kind: statement
+cluster: nt-analytic
+status: draft
+title: The prime number theorem
+gist: Near a large number x about one integer in ln x is prime.
+body: |-
+  Let $\pi(x)$ be the number of primes $p\le x$. Then
+  $$\lim_{x\to\infty}\frac{\pi(x)\ln x}x=1,\qquad\lim_{x\to\infty}\frac1x\sum_{p\le x}\ln p=1.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.chebyshev-order
+  capability: read
+  reason: Know the order of the number of primes.
+relations:
+- relation: generalises
+  target: nt.functions.chebyshev-order
+  reason: There only bounds with constants are shown.

@@ -1,0 +1,17 @@
+id: top.simplicial.nerve
+kind: statement
+cluster: top-simplicial
+status: draft
+title: The nerve of a cover
+gist: If all intersections in a cover have no holes, the pattern of the intersections has the homology of the whole.
+body: Let $K$ be the union of subcomplexes $K_1,\ldots,K_m$, and suppose that for each nonempty $I\subseteq\{1,\ldots,m\}$
+  the intersection $K_I=\bigcap_{i\in I}K_i$ is empty or acyclic. Let the *nerve* $N$ be the complex of all nonempty
+  $I$ with $K_I\ne\emptyset$, where each $K_i\ne\emptyset$. Then $H_n(K)\cong H_n(N)$ for all $n$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.cone
+  capability: read
+  reason: Know acyclic complexes.

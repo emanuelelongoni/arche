@@ -1,0 +1,59 @@
+id: geo.convex.helly.proof-by-radon
+kind: proof
+cluster: geo-convex
+status: draft
+title: Combining points that each miss one set
+gist: From common points of all sets but one, Radon's theorem makes a common point of all.
+body: |-
+  *The idea*
+
+  For $n+2$ sets choose for each $i$ a point $x_i$ that lies in all sets except perhaps $C_i$. A point that is a combination of some of the $x_i$, and also of the others, lies in every set.
+
+  *The argument*
+
+  *Step 1.* Let $k\ge n+2$ and suppose that any $k-1$ of the convex sets $C_1,\ldots,C_k$ have a common point; then all $k$ have a common point. Choose $x_i$ in all $C_j$ with $j\ne i$. By [[geo.convex.radon]], applied to $n+2$ of these points, there are disjoint nonempty sets $I$ and $J$ of indices and a point $z$ in the hulls of $\{x_i:i\in I\}$ and of $\{x_j:j\in J\}$. Take any $C_m$. If $m\notin I$, all $x_i$ with $i\in I$ lie in $C_m$, so $z\in C_m$. If $m\in I$, then $m\notin J$, and all $x_j$ with $j\in J$ lie in $C_m$, so again $z\in C_m$.
+
+  *Step 2.* Part (a) holds. If any $n+1$ of the sets have a common point, the first step shows this for any $n+2$ of them, then for any $n+3$, and so on up to $k$.
+
+  *Step 3.* Part (b) holds. By part (a) any finite number of members of $\mathcal F$ have a common point. Fix a member $C$. The sets $C\cap D$ with $D\in\mathcal F$ are closed subsets of the compact set $C$, and finitely many of them always have a common point. So all of them have one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: geo.convex.helly
+requires:
+- atom: geo.convex.radon
+  capability: apply
+  reason: Divide $n+2$ points into two sets whose hulls meet.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $k\ge n+2$ and suppose that any $k-1$ of the convex sets $C_1,\ldots,C_k$ have a common point; then
+    all $k$ have a common point.
+  title: One set more
+- id: s2
+  output: Part (a) holds.
+  title: Finitely many sets
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Infinitely many compact sets
+  after:
+  - s2
+hypotheses:
+- hypothesis: The sets are convex.
+  used_in:
+  - s1
+- hypothesis: The sets are compact, in part (b).
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Convex/Helly.lean
+  declaration: Arche.Lessons.Convex.Helly.hellyRadon
+  scope: Induction chooses points omitting one set each and applies Radon to exactly n+2 of them. The finite intersection
+    property inside one compact member gives the arbitrary compact family case.

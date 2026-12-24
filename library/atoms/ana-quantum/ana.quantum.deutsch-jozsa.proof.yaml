@@ -1,0 +1,33 @@
+id: ana.quantum.deutsch-jozsa.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: All signs added up
+gist: The amplitude of the outcome zero is the mean of all signs.
+body: |-
+  *The idea*
+
+  $We_0$ is the sum of all $e_x$ with equal coefficients. So the function is used at all places at once, and $W$ adds up the signs.
+
+  *The argument*
+
+  *Step 1.* The coefficient of $e_0$ in $WO_fWe_0$ is $\frac1N\sum_x(-1)^{f(x)}$. We have $O_fWe_0=\frac1{\sqrt N}\sum_x(-1)^{f(x)}e_x$, and the coefficient of $e_0$ in each $We_x$ is $\frac1{\sqrt N}$. For constant $f$ the sum is $\pm1$, and for balanced $f$ it is $0$. The operator $W$ preserves inner products, because $\sum_y(-1)^{(x+x')\cdot y}=0$ for $x\ne x'$. So the squares of the coefficients are probabilities.
+
+  *Step 2.* An ordinary method needs $\frac N2+1$ values. If it has asked for at most $\frac N2$ values and always received $0$, then $f$ can still be constant or balanced. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.quantum.deutsch-jozsa
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The coefficient of $e_0$ in $WO_fWe_0$ is $\frac1N\sum_x(-1)^{f(x)}$.
+  title: The amplitude
+- id: s2
+  output: An ordinary method needs $\frac N2+1$ values.
+  title: Ordinary methods

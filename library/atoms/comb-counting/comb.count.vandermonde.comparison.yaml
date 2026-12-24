@@ -1,0 +1,21 @@
+id: comb.count.vandermonde.comparison
+kind: comparison
+cluster: comb-counting
+status: draft
+title: People or powers
+gist: The same sum describes a choice from two groups and a product of two polynomials.
+body: |-
+  The proof by counting [[comb.count.vandermonde.proof-by-counting]] gives each term a meaning. To reach arbitrary numbers it uses that a polynomial with infinitely many zeros vanishes.
+
+  The proof by polynomials [[comb.count.vandermonde.proof-by-polynomials]] treats the whole sequence as one object. The identity becomes the rule $B_xB_y=B_{x+y}$ for powers. It is found without guessing. It also introduces the power series $(1+t)^x$ for arbitrary exponents.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.count.vandermonde.proof-by-counting
+- comb.count.vandermonde.proof-by-polynomials
+requires:
+- atom: comb.count.vandermonde
+  capability: read
+  reason: Know the identity.

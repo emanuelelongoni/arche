@@ -4,7 +4,7 @@ cluster: root-choices
 status: draft
 body: |-
   Reduce the length before evaluating. Let d be the degree of m, so d ≥ 1. Divide p by m with
-  remainder r. Either r = 0 or r has degree below d. The multiple of m disappears at a and the
+  remainder r by [[ring.poly.division]]. Either r = 0 or r has degree below d. The multiple of m disappears at a and the
   corresponding multiple of m^σ disappears at b. Hence p(a) = r(a) and p^σ(b) = r^σ(b).
 
   Now evaluate the short polynomial. Write r as the sum of the terms rᵢXⁱ for 0 ≤ i < d, where
@@ -20,6 +20,9 @@ source:
 references:
 - arche.choices.extension
 requires:
+- atom: ring.poly.division
+  capability: apply
+  reason: Obtain a remainder of degree smaller than the minimal polynomial.
 - atom: fld.choices.substitute
   capability: apply
   reason: Evaluate the remainder using the prescribed basis images.

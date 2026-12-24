@@ -1,0 +1,28 @@
+id: dev.grp.actions.smallest-prime-index.image-or-orbits.check-05
+development: dev.grp.actions.smallest-prime-index.image-or-orbits
+about:
+  atom: grp.actions.orbits-partition
+capability: apply
+form: table
+question: |-
+  In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$, and let $H$ act on the left cosets of $H$ by $h \cdot aH = haH$. Products are composed from right to left, so $(1\,3)(1\,2) = (1\,2\,3)$. Fill in the three numbers.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "The left cosets of $H$ in $S_3$"
+    answers: [3]
+  - label: "The orbits of $H$ on these cosets"
+    answers: [2]
+  - label: "The cosets in the largest orbit"
+    answers: [2]
+explanation: |-
+  The cosets are $H$, $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ and $(2\,3)H = \lbrace (2\,3), (1\,3\,2) \rbrace$. Both elements of $H$ fix the coset $H$. The element $(1\,2)$ carries $(1\,3)H$ to the coset of $(1\,2)(1\,3) = (1\,3\,2)$, which is $(2\,3)H$, and carries $(2\,3)H$ to the coset of $(1\,2)(2\,3) = (1\,2\,3)$, which is $(1\,3)H$. So the orbits are $\lbrace H \rbrace$ and $\lbrace (1\,3)H,\ (2\,3)H \rbrace$.
+
+  The orbit of two cosets has a size that divides $|H| = 2$ and is smaller than the index $3$.
+lean:
+  path: lean/Arche/Developments/ActionsSmallestPrimeIndexImageOrOrbits/Check05.lean
+  declaration: Arche.Developments.ActionsSmallestPrimeIndexImageOrOrbits.Check05.certificate
+  scope: "Enumerates the subgroup and all left cosets as finite sets of permutations, proves the stated partition under left multiplication and counts three cosets, two orbits and maximum size two."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

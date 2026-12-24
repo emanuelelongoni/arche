@@ -1,0 +1,48 @@
+id: ring.poly.involution.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Squaring a linear polynomial modulo four
+gist: The cross term and the square of the linear term both have coefficient 4 and vanish together.
+body: |-
+  *The idea*
+
+  The leading coefficient $2$ is nonzero modulo $4$, yet it kills itself. Choosing constant term $1$ also makes the mixed coefficient a multiple of $4$, so only the constant term can survive.
+
+  *The argument*
+
+  *Step 1.* The polynomial has degree $1$. Indeed $2\ne0$ in $\mathbb Z/4\mathbb Z$, so $2X$ is the leading term by [[ring.poly.degree]].
+
+  *Step 2.* Squaring gives the identity. By distributivity the two mixed products contribute $2X$ each, giving
+  $$f^2=1+4X+4X^2=1.$$
+  Both variable coefficients vanish modulo $4$. Thus $f$ is its own inverse, and $\deg(f^2)=0$ differs from $\deg f+\deg f=2$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 15
+  last: 15
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: apply
+  reason: Read the two degrees before and after the variable coefficients disappear.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The linear term
+  output: The polynomial has degree $1$.
+  after: []
+- id: s2
+  title: An inverse of positive degree
+  output: Squaring gives the identity.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
+  declaration: Arche.PolyInheritance.modFour
+  scope: ZMod 4 coefficient calculation, degree one, square, invertibility and failure of degree addition.
+proves: ring.poly.involution

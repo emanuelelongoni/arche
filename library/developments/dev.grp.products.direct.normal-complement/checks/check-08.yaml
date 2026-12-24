@@ -1,0 +1,29 @@
+id: dev.grp.products.direct.normal-complement.check-08
+development: dev.grp.products.direct.normal-complement
+about:
+  atom: grp.products.false-retraction-without-normality.witness
+capability: explain
+form: choice
+question: |-
+  Let $G = S_3$ and $N = \lbrace e, (1\,2) \rbrace$, and let $r : G \to N$ send every even permutation to $e$ and every odd permutation to $(1\,2)$. It is a retraction of $G$ onto $N$, and its kernel is $K = A_3$. Select every statement that is true.
+choice:
+  multiple: true
+  options:
+  - "$K$ is normal in $G$"
+  - "$N \\cap K = \\lbrace e \\rbrace$"
+  - "$NK = G$"
+  - "$N$ is normal in $G$"
+  - "$G$ is the internal direct product of $N$ and $K$"
+  - "$N$ is a complement of the normal subgroup $K$"
+  answer: [0, 1, 2, 5]
+explanation: |-
+  The first three statements are what Steps 2 and 3 of the kernel proof give for any subgroup with a retraction: the kernel $K$ is normal, an element of $N \cap K$ is $r$ of itself and so is $e$, and every $g$ is $r(g) \cdot r(g)^{-1} g$ with the second factor in $K$. Together they say that $N$ is a complement of the normal subgroup $K$, which is the last statement.
+
+  $N$ is not normal: $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$. An internal direct product needs both subgroups normal, so $G$ is not the internal direct product of $N$ and $K$. This is where Step 4 of the proof stops when $N$ is not normal.
+lean:
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check08.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check08.certificate
+  scope: "In S₃ using the explicit even and transposition subgroups proves closure, normality of A₃, trivial intersection, both product orders, nonnormality of N, failure of internal direct product and the retraction and kernel claims."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

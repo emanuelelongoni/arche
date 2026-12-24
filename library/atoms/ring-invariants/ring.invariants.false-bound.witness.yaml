@@ -1,0 +1,36 @@
+id: ring.invariants.false-bound.witness
+kind: witness
+cluster: ring-invariants
+status: draft
+title: Exchange three pairs in characteristic two
+gist: For a group with two elements an invariant of degree three is needed, because sums of products of smaller
+  ones contain an even number of orbits.
+body: |-
+  Let $K$ have the characteristic $2$, and let the element $\sigma\ne1$ of a group with two elements exchange $x_i$ and $y_i$ for $i=1,2,3$. The polynomial $F=x_1x_2x_3+y_1y_2y_3$ is invariant. Suppose that $F$ is a polynomial in invariants of degree at most $2$. We may take invariants that are homogeneous in each pair $(x_i,y_i)$, and only products of the degree $1$ in each pair matter. The invariants of such degrees are the combinations of the sums over orbits of monomials: $x_i+y_i$ in one pair, and $x_ix_j+y_iy_j$ and $x_iy_j+y_ix_j$ in two pairs. In the degree $1$ in all three pairs there are four sums over orbits, $F$ among them. For $\{i,j,k\}=\{1,2,3\}$ each product
+  $$(x_k+y_k)(x_ix_j+y_iy_j)\qquad\text{and}\qquad(x_k+y_k)(x_iy_j+y_ix_j)$$
+  is a sum of two different ones of them. The product of all three $x_i+y_i$ is the sum of all four. So each polynomial in the invariants of degree at most $2$ has in this degree four coefficients with the sum $0$. But the coefficients of $F$ are $1,0,0,0$.
+
+  *What is true*
+
+  The bound holds if $|G|\ne0$ in $K$. In the other case the ring is still finitely generated, but with more and more pairs there is no bound that depends only on $G$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: ring.invariants.false-bound
+requires:
+- atom: ring.invariants.false-bound
+  capability: read
+  reason: Test the claim on three pairs of variables.
+- atom: ring.invariants.noether.proof-by-a-vanishing-product
+  capability: read
+  reason: See where the order of the group is inverted.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Invariants/FalseBound.lean
+  declaration: Arche.Lessons.Invariants.FalseBound.witness
+  scope: For the three simultaneous swaps in characteristic two, the invariant cubic lies outside the algebra generated
+    in degree at most two. Mixed derivatives at zero sum the four orbit coefficients and the product rule implements
+    the multidegree argument without listing the products individually.

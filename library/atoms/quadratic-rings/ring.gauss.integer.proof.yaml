@@ -1,0 +1,48 @@
+id: ring.gauss.integer.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Separate the even prime
+gist: The even prime splits, and the two odd residue classes are distinguished by representability as a norm.
+body: |-
+  *The idea*
+
+  The sum-of-squares criterion applies to every positive prime, whereas the residue test for a sum of squares assumes oddness. The only possible even prime needs its own calculation.
+
+  *The argument*
+
+  *Step 1.* $2$ is not Gaussian prime. Since $2=1^2+1^2$, [[ring.gauss.split]] excludes it. Its residue modulo $4$ is $2$.
+
+  *Step 2.* The remaining primes stay prime precisely in residue class three. An even prime must equal $2$ since it is divisible by $2$. An odd prime has residue $1$ or $3$ modulo $4$. By [[ring.gauss.fermat]] only the first class admits a sum of two squares. Now [[ring.gauss.split]] gives exactly the second class. $\blacksquare$
+requires:
+- atom: ring.gauss.split
+  capability: apply
+  reason: Test the even case and exclude exactly the represented odd primes.
+- atom: ring.gauss.fermat
+  capability: apply
+  reason: Determine which odd residue class gives a sum of squares.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.integer
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two
+  output: $2$ is not Gaussian prime.
+- id: s2
+  title: Odd primes
+  output: The remaining primes stay prime precisely in residue class three.
+hypotheses:
+- hypothesis: The candidate is a positive prime.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianSplitting.lean
+  declaration: Arche.Gauss.integer
+  scope: Separate two before using the odd-prime criterion.

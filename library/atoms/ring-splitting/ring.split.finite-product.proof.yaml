@@ -1,0 +1,121 @@
+id: ring.split.finite-product.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Split by an idempotent until the pieces are local
+gist: A finite ring that is neither zero nor local has an idempotent that cuts it into two smaller rings, so
+  induction on the number of elements applies.
+body: |-
+  *The idea*
+
+  A nonzero finite commutative ring that is not local has an idempotent other than $0$ and $1$, and such an idempotent splits the ring into two nonzero pieces. Each piece has fewer elements than the ring. So the splitting can be repeated only finitely often, and it stops when every piece is local.
+
+  *The argument*
+
+  We prove by strong induction on the number of elements of $R$ that $R$ is a direct sum of finitely many ideals which are local rings under its operations.
+
+  *Step 1.* The claim holds when $R$ is the zero ring and when $R$ is local. The zero ring is the direct sum of no ideals. If $R$ is local, take $n=1$ and $I_1=R$.
+
+  *Step 2.* If $R$ is neither zero nor local, there are nonzero ideals $S$ and $T$ with $R=S\oplus T$, each a ring with identity and with fewer elements than $R$. By [[ring.split.finite-local]] there is an idempotent $e$ different from $0$ and $1$. Put $f=1-e$, which is not $0$. By [[ring.split.product]] the ideals $S=Re$ and $T=Rf$ are rings with identities $e$ and $f$, and $r\mapsto(re,rf)$ is a bijection from $R$ to $S\times T$ whose inverse is addition. This says that $R=S\oplus T$, and also that $|R|=|S|\,|T|$. Since $e\in S$ and $f\in T$ are not zero, $|S|\ge2$ and $|T|\ge2$. Hence $|S|<|R|$ and $|T|<|R|$.
+
+  *Step 3.* An ideal of the ring $S$ is an ideal of $R$, and the same holds for $T$. Let $I$ be an ideal of $S$, let $x\in I$ and $r\in R$. Since $x\in S$ we have $x=ex$, and so
+  $$rx=r(ex)=(re)x.$$
+  Here $re\in S$, so the product lies in $I$. The set $I$ is closed under subtraction already as an ideal of $S$. For $T$, replace $e$ by $f$.
+
+  *Step 4.* $R$ is a direct sum of finitely many ideals that are local rings. The rings $S$ and $T$ are commutative and finite and have fewer elements than $R$. By the induction hypothesis
+  $$S=I_1\oplus\cdots\oplus I_k,\qquad T=I_{k+1}\oplus\cdots\oplus I_n,$$
+  where each $I_i$ is an ideal of $S$ or of $T$ and is a local ring under the operations of $S$ or $T$, which are those of $R$. Each $I_i$ is an ideal of $R$, because ideals of $S$ and of $T$ are. An element $r$ has exactly one expression $r=s+t$ with $s\in S$ and $t\in T$, and $s$ and $t$ each have exactly one expression as a sum of components. So $r$ has exactly one expression as a sum of elements of $I_1,\ldots,I_n$, that is, $R=I_1\oplus\cdots\oplus I_n$. This completes the induction.
+
+  *Step 5.* $R\cong I_1\times\cdots\times I_n$ as rings, and $n=0$ exactly when $R$ is the zero ring. The isomorphism is part (d) of [[ring.split.orthogonal-family]]. Its idempotents are the components of $1$, and $I_i$ has only one identity, so the ring structure on $I_i$ is the same in both places. If $n=0$ then $R$ has one element. If $n\ge1$ then $R$ contains the local ring $I_1$, which is nonzero. $\blacksquare$
+
+  *Remarks*
+
+  Finiteness was used twice: to find an idempotent when the ring is not local, and to make the process stop. The number of elements serves as the measure of progress. In [[ring.split.eg-sequences-never-finish]] a ring is split again and again without the remaining piece becoming simpler.
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.split.finite-local
+  capability: apply
+  reason: Obtain an idempotent other than 0 and 1 from the failure of locality.
+- atom: ring.split.product
+  capability: apply
+  reason: Split the ring by that idempotent and its complement, and count the elements of the two factors.
+- atom: ring.split.direct-sum
+  capability: apply
+  reason: Combine unique expressions in the two pieces into one unique expression in the ring.
+- atom: ring.split.orthogonal-family
+  capability: apply
+  reason: Pass from the direct sum of ideals to an isomorphism with their product.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check absorption by the whole ring for an ideal of one piece.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The cases with nothing to split
+  output: The claim holds when $R$ is the zero ring and when $R$ is local.
+- id: s2
+  title: Split into two smaller rings
+  output: If $R$ is neither zero nor local, there are nonzero ideals $S$ and $T$ with $R=S\oplus T$, each a
+    ring with identity and with fewer elements than $R$.
+- id: s3
+  title: Ideals of a piece
+  output: An ideal of the ring $S$ is an ideal of $R$, and the same holds for $T$.
+  after:
+  - s2
+- id: s4
+  title: Combine the two decompositions
+  output: $R$ is a direct sum of finitely many ideals that are local rings.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: Pass to the product
+  output: $R\cong I_1\times\cdots\times I_n$ as rings, and $n=0$ exactly when $R$ is the zero ring.
+  after:
+  - s4
+hypotheses:
+- hypothesis: $R$ is finite.
+  used_in:
+  - s2
+  - s4
+- hypothesis: $R$ is commutative with identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+techniques:
+- atom: tech.induct-on-the-order
+  citation: Use strong induction on the number of elements, for rings instead of groups, and apply the claim
+    to two smaller rings.
+  span:
+  - s1
+  - s4
+proves: ring.split.finite-product
+relations:
+- relation: contrasts-with
+  target: ring.split.eg-sequences-never-finish
+  reason: The number of elements falls at each splitting here, while the binary sequences keep a piece isomorphic
+    to the whole ring.
+lean:
+  path: lean/Arche/Lessons/Rings/SplittingFinite.lean
+  declaration: Arche.RingSplitting.FiniteFamily.finiteProduct
+  scope: >-
+    Internal direct sum of ideals with local ring structures inherited
+    from the ambient operations, the product ring isomorphism, and n = 0
+    exactly when 1 = 0. Strong induction measures the cardinality of
+    the current ideal Au inside the original ring. Split its identity
+    into complementary idempotents and concatenate the recursive families.
+    Strict containment proves the cardinality decrease in place of
+    multiplying the factor sizes. No Artinian decomposition theorem.

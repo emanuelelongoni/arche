@@ -1,0 +1,51 @@
+id: geo.polytopes.euler.proof-by-additivity
+kind: proof
+cluster: geo-polytopes
+status: draft
+title: A measure that counts one for each convex body
+gist: There is a way to measure sets that is additive and gives one for every polytope, and it gives a sign for
+  the inner part of a polytope.
+body: |-
+  *The idea*
+
+  Consider all functions on $\mathbb R^n$ that are finite sums $f=\sum c_i1_{K_i}$ with real $c_i$ and compact convex sets $K_i$. We want a linear $\chi$ on them with $\chi(1_K)=1$ for each compact convex $K\ne\varnothing$.
+
+  *The argument*
+
+  *Step 1.* (Hadwiger) There is such a linear $\chi$. Use induction on $n$. For $n=0$ let $\chi(f)$ be the value at the point. For $n\ge1$ let $f_t$ be the restriction of $f$ to the hyperplane $x_n=t$, let $g(t)=\chi(f_t)$ and
+  $$\chi(f)=\sum_t\Bigl(g(t)-\lim_{s\downarrow t}g(s)\Bigr).$$
+  For $f=1_K$ the function $g$ is $1$ on a closed interval $[a,b]$ and $0$ elsewhere, by induction. So the only member different from $0$ is $1$, at $t=b$. So for all sums $f$ the function $g$ is a finite combination of such functions, the limits exist, only finitely many members are not $0$, and $\chi$ is linear in $f$.
+
+  *Step 2.* Let $F$ be a polytope of dimension $k$ with the inner part $F^\circ$. Then $\chi(1_{F^\circ})=(-1)^k$. By [[geo.polytopes.faces]] $1_{F^\circ}$ is $1_F$ minus the sum over the smaller faces, so by induction it is a permitted function. The construction may be made in the space spanned by $F$, because the values on compact convex sets are the same. So let $n=k$. For $k=0$ the claim is clear. For $k\ge1$ the section of $F^\circ$ by $x_k=t$ is empty or the inner part of a polytope of dimension $k-1$. It is nonempty exactly for $a<t<b$. So $g(t)=(-1)^{k-1}$ there, and $0$ elsewhere. The only $t$ with a contribution is $t=a$, and it is $-(-1)^{k-1}$.
+
+  *Step 3.* The formula holds. We have $1_P=\sum_F1_{F^\circ}$ over all faces, by [[geo.polytopes.faces]]. Apply $\chi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.polytopes.euler
+compares:
+- geo.polytopes.euler.proof
+requires:
+- atom: geo.polytopes.faces
+  capability: apply
+  reason: Divide a polytope into the inner parts of its faces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (Hadwiger) There is such a linear $\chi$.
+  title: The measure
+- id: s2
+  output: Let $F$ be a polytope of dimension $k$ with the inner part $F^\circ$.
+  title: Inner parts
+  after:
+  - s1
+- id: s3
+  output: The formula holds.
+  title: The formula
+  after:
+  - s2

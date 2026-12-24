@@ -2,7 +2,8 @@ id: geo.vanish.prime-generator
 kind: statement
 cluster: vanishing
 status: draft
-body: An irreducible polynomial in K[X] for a field K generates a prime ideal.
+body: An irreducible polynomial in $K[X]$ for a field $K$ generates a prime ideal. Irreducibility is as in
+  [[ring.content.criteria]], and primality of the ideal is as in [[ring.spec.prime]].
 source:
   path: library/sources/A.p432-435.vanishing.json
   part: prime-generator
@@ -21,10 +22,13 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Use irreducibility in a domain, excluding units.
-annotations:
-  quoted:
-  - Irreducible.prime for a polynomial ring over a field and Ideal.span_singleton_prime.
 relations:
 - relation: illuminates
   target: ring.content.ufd
   reason: That criterion compares elements. Here the conclusion concerns the ideal of multiples.
+- target: ring.factors.pid-prime
+  reason: Over a field, principal ideal arithmetic in one indeterminate gives the prime element test.
+  relation: illuminates
+title: The ideal of an irreducible polynomial
+gist: A product of polynomials over a field belongs to the ideal of an irreducible polynomial exactly when
+  a factor belongs.

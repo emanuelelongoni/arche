@@ -1,0 +1,38 @@
+id: cat.monads.split.proof
+kind: proof
+cluster: cat-monads
+status: draft
+title: Go back along the section
+gist: An arrow that treats both arrows alike is determined by its composition with the section.
+body: |-
+  *The idea*
+
+  The four equations contain no word like "exactly one". So functors preserve them.
+
+  *The argument*
+
+  *Step 1.* The arrow $h$ is a coequaliser. Let $k:Y\to W$ satisfy $kf=kg$. Then $k=kft=kgt=ksh$. So $k$ factors through $h$ as $(ks)h$. If $k=k'h$, then $ks=k'hs=k'$.
+
+  *Step 2.* For an algebra the four equations hold. With $f=\mu_A$, $g=T(a)$ and $h=a$ the first one is the law $a\,\mu_A=a\,T(a)$, the second one is $a\eta_A=1$, the third one is $\mu_A\eta_{TA}=1$, and the last one is $T(a)\eta_{TA}=\eta_Aa$, because $\eta$ is natural. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: cat.monads.split
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The arrow $h$ is a coequaliser.
+  title: A coequaliser
+- id: s2
+  output: For an algebra the four equations hold.
+  title: The example
+lean:
+  path: lean/Arche/Lessons/Monads/Split.lean
+  declaration: Arche.Lessons.Monads.Split.certificate
+  scope: Factors each equalising arrow through the section, proves uniqueness, maps the four equations and supplies
+    the two unit sections for an algebra. Mathlib lists the retracted arrow second.

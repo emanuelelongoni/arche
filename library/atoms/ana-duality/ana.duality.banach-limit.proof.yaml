@@ -1,0 +1,42 @@
+id: ana.duality.banach-limit.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: A fixed point among the means
+gist: The means form a compact convex set on which the translations act as commuting maps.
+body: |-
+  *The idea*
+
+  A translation of $G$ moves functions, and so it moves means.
+
+  *The argument*
+
+  *Step 1.* There is $L$ as claimed. Let $K$ be the set of all linear $L:B(G)\to\mathbb R$ with $L(1)=1$ and $L(f)\ge0$ for $f\ge0$. It is a closed subset of the unit ball of the dual of $B(G)$ with the norm $\sup|f|$. So it is compact in the weak-star topology. It is convex, and it contains the evaluations at the points of $G$. For $g\in G$ let $(T_gL)(f)=L(f_g)$. These are continuous maps $K\to K$ that respect convex combinations. We have $(f_g)_h=f_{gh}$, since $f_g(hx)=f(ghx)$. As $gh=hg$, the maps commute. Use [[ana.duality.markov-kakutani]].
+
+  *Step 2.* The claims on sequences hold. For $g=1$ the function $f_g$ is the shifted sequence. If $x_n\le c$ for all $n>N$, shift $N$ times. Then $L(x)\le L(c)=c$. So $L(x)\le\limsup x_n$. Apply this to $-x$ too. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.duality.banach-limit
+requires:
+- atom: ana.duality.markov-kakutani
+  capability: apply
+  reason: Find a mean that is fixed by all translations.
+- atom: ana.duality.alaoglu
+  capability: apply
+  reason: Show that the set of means is compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $L$ as claimed.
+  title: An invariant mean
+- id: s2
+  output: The claims on sequences hold.
+  title: Sequences
+  after:
+  - s1

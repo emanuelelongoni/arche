@@ -1,0 +1,27 @@
+id: ring.content.expansion
+kind: statement
+cluster: ring-content
+status: draft
+title: Uniqueness of reduced prime expansions
+gist: Reduced expansions have equal lengths and match prime classes and signed exponents uniquely.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. Suppose
+  $$u\prod_{p\in B}p^{e_p}=w\prod_{q\in D}q^{f_q}$$
+  are expressions in $K$ with base units and finite bases of pairwise nonassociate primes as in [[ring.content.fraction]]. Require every displayed exponent to be a nonzero integer. Then $|B|=|D|$ and each $p\in B$ has exactly one associate [[ring.factors.associates]] $q\in D$ with $e_p=f_q$.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Obtain well-defined multiplicities for prime classes.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Compare products that allow negative exponents.
+- atom: ring.content.fraction
+  capability: read
+  reason: Require reduced expansions with base units and class representatives.
+- atom: ring.factors.associates
+  capability: read
+  reason: Use association to state the matching independently of normalizations.

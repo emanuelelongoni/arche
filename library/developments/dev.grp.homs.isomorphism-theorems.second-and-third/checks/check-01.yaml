@@ -1,0 +1,32 @@
+id: dev.grp.homs.isomorphism-theorems.second-and-third.check-01
+development: dev.grp.homs.isomorphism-theorems.second-and-third
+about:
+  atom: grp.homs.restriction-of-projection
+capability: apply
+form: table
+question: |-
+  Let $D_6$ be the group of the twelve symmetries of a regular hexagon: $r$ is a rotation of order $6$, $s$ is a reflection, $srs^{-1} = r^{-1}$, and the elements are $r^i$ and $r^i s$ for $0 \le i \le 5$. The half turn $r^3$ commutes with $r$ and with $s$, so $N = \lbrace e, r^3 \rbrace$ is a normal subgroup. Let $\rho : H \to D_6/N$, $\rho(h) = hN$. For each subgroup $H$, give the number of elements of $\ker \rho$, of the preimage in $D_6$ of $\rho(H)$, and of $\rho(H)$.
+table:
+  columns: ['$\lvert \ker\rho \rvert$', '$\lvert \pi^{-1}(\rho(H)) \rvert$', '$\lvert \rho(H) \rvert$']
+  rows:
+  - label: '$H = \langle s \rangle = \lbrace e, s \rbrace$'
+    answers: [1, 4, 2]
+  - label: '$H = \langle r \rangle$, of order $6$'
+    answers: [2, 6, 3]
+  - label: '$H = \langle r^2 \rangle = \lbrace e, r^2, r^4 \rbrace$'
+    answers: [1, 6, 3]
+  - label: '$H = \lbrace e, r^3, s, r^3 s \rbrace$'
+    answers: [2, 4, 2]
+explanation: |-
+  By part 1 the kernel is $H \cap N$, by part 2 the preimage of $\rho(H)$ is $HN$, and by part 3 the image is $HN/N$, which has $|HN|/2$ elements.
+
+  For $H = \langle s \rangle$: $r^3 \notin H$, so $H \cap N = \lbrace e \rbrace$, and $HN = \lbrace e, s, r^3, sr^3 \rbrace = \lbrace e, r^3, s, r^3 s \rbrace$, since $sr^3 = r^{-3}s = r^3 s$. For $H = \langle r \rangle$: $N \subseteq H$, so $H \cap N = N$ and $HN = H$. For $H = \langle r^2 \rangle$: $r^3 \notin H$, so $H \cap N = \lbrace e \rbrace$, and $HN$ consists of the six elements $r^{2i}$ and $r^{2i+3}$, which are all the powers of $r$. For $H = \lbrace e, r^3, s, r^3 s \rbrace$: $N \subseteq H$, so $H \cap N = N$ and $HN = H$.
+
+  The first and last rows have the same image, and so have the second and third. In each pair the larger subgroup is $HN$ for both: it is the one subgroup containing $N$ with that image.
+lean:
+  path: lean/Arche/Developments/HomsIsomorphismTheoremsSecondAndThird/Check01.lean
+  declaration: Arche.Developments.HomsIsomorphismTheoremsSecondAndThird.Check01.certificate
+  scope: "Computes the four rows in DihedralGroup 6 using actual left cosets, including normality, intersection and preimage as product. Takes the listed subgroup carriers as given."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

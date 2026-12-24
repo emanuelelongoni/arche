@@ -3,9 +3,9 @@ kind: refuted-claim
 cluster: roots-of-unity
 status: draft
 body: |-
-  For every field $F$ and every integer $n \ge 1$, the polynomial $X^n - 1$ has $n$ distinct roots in an algebraic closure of $F$.
+  For every field $F$ [[ring.witt.field]] and every integer $n \ge 1$, the polynomial $X^n - 1$ [[ring.content.polynomials]] has $n$ distinct roots in an algebraic closure of $F$ [[fld.choices.splitting]].
 
-  The claim holds when $n \ne 0$ in $F$. There $X^n - 1$ is a product of $n$ linear factors over the algebraic closure, and no factor occurs twice by [[fld.unity.separable-iff]]. It fails for every $n$ divisible by the characteristic of $F$, when that is a prime $p$. Then $X^n - 1$ has at most $n - 1$ distinct roots, by step 4 of [[fld.unity.false-n-roots.witness]].
+  The claim holds when $n \ne 0$ in $F$. There $X^n - 1$ is a product of $n$ linear factors over the algebraic closure, and no factor occurs twice by [[fld.unity.separable-iff]]. It fails for every $n$ divisible by the characteristic of $F$, when that is a prime $p$. Then $X^n - 1$ has at most $n - 1$ distinct roots, by [[fld.unity.false-n-roots.witness]].
 source:
   path: library/sources/F.x6.3.json
   part: n-roots
@@ -26,3 +26,9 @@ requires:
 - atom: fld.choices.splitting
   capability: read
   reason: The roots are counted in an algebraic closure of F.
+title: Counting distinct roots of unity
+gist: The proposed count of $n$ distinct roots of unity fails when the characteristic divides $n$.
+relations:
+- target: fld.unity.false-n-roots.witness
+  relation: illuminates
+  reason: Count the roots after removing a power of the characteristic from the exponent.

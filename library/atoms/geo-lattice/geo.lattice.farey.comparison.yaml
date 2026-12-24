@@ -1,0 +1,21 @@
+id: geo.lattice.farey.comparison
+kind: comparison
+cluster: geo-lattice
+status: draft
+title: An equation or a picture
+gist: One proof computes the neighbour, and the other sees that there is no room for further points.
+body: |-
+  The proof by the next fraction [[geo.lattice.farey.proof-by-the-next-fraction]] is also a method: from a fraction and $N$ it computes the following one.
+
+  The proof by empty triangles [[geo.lattice.farey.proof-by-empty-triangles]] explains the number $1$: it is twice the smallest possible area of a triangle with integer vertices. It is not enough that the triangle has no interior points. Here also the sides contain no other points, and this uses that the fractions are in lowest terms and that the denominators are bounded.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- geo.lattice.farey.proof-by-the-next-fraction
+- geo.lattice.farey.proof-by-empty-triangles
+requires:
+- atom: geo.lattice.farey
+  capability: read
+  reason: Know the rule for neighbours.

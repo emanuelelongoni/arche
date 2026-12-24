@@ -1,0 +1,24 @@
+id: lin.positive.perron-dominant
+kind: statement
+cluster: lin-positive
+status: draft
+title: The Perron eigenvalue dominates all others
+gist: A positive matrix has a single leading eigenvalue, and its direction is unique.
+body: |-
+  Let $A$ be a real $n$ by $n$ matrix with positive entries, $n\ge1$, and let $Av=\rho v$ with $\rho>0$ and all entries of $v$ positive. Then
+
+  (a) every complex eigenvalue $\lambda\ne\rho$ of $A$ satisfies $|\lambda|<\rho$,
+
+  (b) every complex eigenvector for $\rho$ is a multiple of $v$,
+
+  (c) $\rho$ is a simple root of the characteristic polynomial of $A$.
+
+  So $\rho$ is determined by $A$, and $v$ is determined up to a factor.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.perron
+  capability: read
+  reason: Know that a positive eigenvector exists.

@@ -1,0 +1,20 @@
+id: ring.quotient.false-trivial
+kind: refuted-claim
+cluster: quotient-rings
+status: draft
+title: Ignoring the zero quotient
+gist: Maximality is claimed to follow from the absence of intermediate quotient ideals, even for the zero
+  quotient.
+body: Consider the following claim. Suppose $I$ is a two-sided ideal of a ring $R$ with identity and every
+  two-sided ideal of $R/I$ is zero or the whole quotient. Then $I$ is maximal, even if those two ideals
+  coincide.
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 14
+  last: 14
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Permit equality between the defining ideal and the whole ring.

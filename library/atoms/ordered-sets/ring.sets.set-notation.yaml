@@ -1,0 +1,60 @@
+id: ring.sets.set-notation
+kind: explanation
+cluster: ordered-sets
+status: draft
+title: Index sets, choices and order notation
+gist: A component function chooses one value per index. In a poset, lub and glb denote join and meet, and isotone means order-preserving.
+body: |-
+  For $n\in\mathbb N$ let $I_n=\{i\in\mathbb Z:1\le i\le n\}$. This is the set written $[n]$ in [[grp.order.family]]. A family indexed by it has $n$ positions even when some values repeat, and $I_0=\varnothing$.
+
+  The disjoint union $A\sqcup B$ keeps the two sources separate. Model it by the pairs $(0,a)$ for $a\in A$ and $(1,b)$ for $b\in B$, using [[grp.order.cartesian-product]]. When $A$ and $B$ are already disjoint we can forget the tags, as in [[grp.order.disjoint-and-ordinal-sum]]. The power set $\mathcal P(A)$ consists of all subsets of $A$ [[grp.order.eg-power-set]].
+
+  For $A=\{u\}$ the union $A\sqcup A$ has two tagged points, while $\mathcal P(A)=\{\varnothing,\{u\}\}$ has two comparable subsets. The power set of the empty set contains just $\varnothing$, so it too is totally ordered. With two distinct points the corresponding singletons are incomparable.
+
+  The same small cases matter for partial functions [[grp.order.eg-partial-functions]]. On the empty set only the empty graph is possible. On $\{u\}$ the empty graph lies below the graph $\{(u,u)\}$ and these exhaust the possibilities. For a partial map into a set $Y$, specifying $Y$ restricts the allowed values without requiring that every value occur.
+
+  A **component function** for $(X_i)_{i\in I}$ is the choice function $f$ representing a point of the Cartesian product, with $f(i)\in X_i$. For a partition take the blocks themselves as indices. Then $f(B)\in B$ and distinct blocks give distinct values because the blocks are disjoint. The image is a **system of distinct representatives** (SDR), also called a transversal [[grp.order.transversal]].
+
+  In a partially ordered set, $m$ is maximal exactly when every $x$ satisfies $x\le m$ or is incomparable with $m$ [[grp.order.extremal-elements]]. Indeed, the only other possibility is $m<x$, precisely what maximality excludes. Reversing the order, $m$ is minimal exactly when every $x$ satisfies $m\le x$ or is incomparable with $m$. An **isotone** map is an order-preserving map [[grp.order.order-preserving-map]], so $x\le y$ implies $f(x)\le f(y)$.
+
+  Write the least upper bound and greatest lower bound of $S$, when they exist [[grp.order.supremum]], as joins and meets [[grp.foundations.meet-and-join]].
+  $$\operatorname{lub}(S)=\sup S=\bigvee S,\qquad \operatorname{glb}(S)=\inf S=\bigwedge S.$$
+  For example, in the **substructure lattice** of an algebraic structure, substructures are ordered by inclusion. When the family is closed under arbitrary intersections, the meet is the intersection and the join is the smallest substructure containing the union [[grp.foundations.intersection-closed-family-is-complete-lattice]].
+requires:
+- atom: grp.order.family
+  capability: read
+  reason: Interpret the positions before counting repeated values.
+- atom: grp.order.cartesian-product
+  capability: read
+  reason: Use pairs to distinguish the two copies.
+- atom: grp.order.disjoint-and-ordinal-sum
+  capability: read
+  reason: Recognise why tags are unnecessary for disjoint carriers.
+- atom: grp.order.eg-power-set
+  capability: read
+  reason: Read inclusion on the power sets with at most one underlying point.
+- atom: grp.order.eg-partial-functions
+  capability: read
+  reason: List the possible domains and graphs of a partial self-map.
+- atom: grp.order.transversal
+  capability: read
+  reason: Read the choice from each block as a representative.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Translate maximality and minimality into alternatives for each comparison.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Identify the inequality an isotone map preserves.
+- atom: grp.order.supremum
+  capability: read
+  reason: Interpret the two abbreviations for bounds.
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: Match the large lattice symbols to the bound notation.
+- atom: grp.foundations.intersection-closed-family-is-complete-lattice
+  capability: read
+  reason: Interpret both bounds in a lattice of substructures.
+source:
+  path: library/evidence/order-notation.md
+  original: true
+references: []

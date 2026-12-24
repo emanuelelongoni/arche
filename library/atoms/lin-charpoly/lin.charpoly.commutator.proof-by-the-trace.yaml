@@ -1,0 +1,48 @@
+id: lin.charpoly.commutator.proof-by-the-trace
+kind: proof
+cluster: lin-charpoly
+status: draft
+title: One number that both products share
+gist: The trace of a commutator is zero, and the trace of the identity is not.
+body: |-
+  *The idea*
+
+  Taking the trace turns an equation between matrices into an equation between numbers, and it does not see the order of a product.
+
+  *The argument*
+
+  *Step 1.* If $AB-BA=I$, then $0=n$ in $K$, which is false. By [[lin.charpoly.ab-ba]], $\operatorname{tr}(AB)=\operatorname{tr}(BA)$, so the left side has trace $0$. The identity matrix has trace $n$, and $n\ne0$ in characteristic $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.charpoly.commutator
+requires:
+- atom: lin.charpoly.ab-ba
+  capability: apply
+  reason: Know that both products have the same trace.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $AB-BA=I$, then $0=n$ in $K$, which is false.
+  title: Take the trace
+hypotheses:
+- hypothesis: $K$ has characteristic $0$.
+  used_in:
+  - s1
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+techniques:
+- atom: tech.take-the-trace
+  citation: An equation between matrices is reduced to one between numbers.
+  span: whole
+lean:
+  path: lean/Arche/Lessons/CharPoly/Commutator.lean
+  declaration: Arche.Lessons.CharPoly.Commutator.byTrace
+  scope: Cyclic invariance gives zero commutator trace, whereas the identity has nonzero trace in positive dimension
+    and characteristic zero.

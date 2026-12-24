@@ -1,0 +1,26 @@
+id: grp.amenable.intermediate
+kind: statement
+cluster: grp-amenable
+status: draft
+title: Growth between polynomial and exponential
+gist: In Grigorchuk's group the number of elements of bounded length grows faster than each power and slower than
+  each exponential function.
+body: |-
+  Let $\gamma(n)$ be the number of the elements of Grigorchuk's group $\Gamma$ that are products of at most $n$ of the generators $a,b,c,d$.
+
+  (a) $\lim_{n\to\infty}\gamma(n)^{1/n}=1$.
+
+  (b) There are no constants $C$ and $D$ with $\gamma(n)\le Cn^D$ for all $n\ge1$.
+
+  (c) $\Gamma$ is amenable.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.amenable.grigorchuk
+  capability: read
+  reason: Know the group and its action on two halves.
+- atom: grp.geometric.growth
+  capability: read
+  reason: Know the growth of groups.

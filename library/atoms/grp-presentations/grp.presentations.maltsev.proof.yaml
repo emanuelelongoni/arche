@@ -1,0 +1,65 @@
+id: grp.presentations.maltsev.proof
+kind: proof
+cluster: grp-presentations
+status: draft
+title: Reduce the entries modulo a maximal ideal
+gist: The entries lie in a finitely generated ring, whose residue fields are finite, and two different characteristics
+  exclude all torsion.
+body: |-
+  *The idea*
+
+  $G$ has finitely many generators, so only finitely many numbers occur in them and their inverses. The ring $R\subseteq K$ that these numbers generate contains all entries of all elements of $G$.
+
+  *The argument*
+
+  *Step 1.* If $\mathfrak m$ is a maximal ideal of a finitely generated ring $R'$, the field $F=R'/\mathfrak m$ is finite. $F$ is finitely generated as a ring. If it has the characteristic $p$, it has finite degree over $\mathbb F_p$ by [[ring.comm.zariski]]. Suppose that the characteristic is $0$. Then $F$ has finite degree over $\mathbb Q$. The finitely many generators of the ring $F$ satisfy equations over $\mathbb Q$ with the leading coefficient $1$. Let $m$ be a common denominator of the coefficients. Then $F$ is integral over $\mathbb Z[\frac1m]$. Let $q$ be a prime that does not divide $m$. Then $\frac1q\in F$ is integral over $\mathbb Z[\frac1m]$. Multiply its equation of degree $k$ by $q^{k-1}$. This gives $\frac1q\in\mathbb Z[\frac1m]$, a contradiction.
+
+  *Step 2.* Part (a) holds. Let $a\ne0$ be an entry of $g-E$, and let $\mathfrak m$ be a maximal ideal of $R[\frac1a]$. The reduction of the entries is a homomorphism $G\to GL_n(R[\frac1a]/\mathfrak m)$ to a finite group. The image of $a$ is invertible, so it is not $0$, and the image of $g$ is not $E$.
+
+  *Step 3.* Let $\mathfrak m$ be a maximal ideal of $R$ whose residue field has the characteristic $p$, and let $g\in G$, $g\ne1$, have finite order and reduce to $E$ modulo $\mathfrak m$. Then the order of $g$ is a power of $p$. Otherwise a power of $g$ has a prime order $\ell\ne p$ and also reduces to $E$. Call it $g$ again, and let $g=E+N$ with $N\ne0$. In the local ring $R_{\mathfrak m}$ with the maximal ideal $\mathfrak n$ the number $\ell$ is invertible. By [[ring.comm.krull-intersection]] there is $k\ge1$ such that all entries of $N$ are in $\mathfrak n^k$ but not all in $\mathfrak n^{k+1}$. From $E=(E+N)^\ell$ we get $\ell N=-\binom\ell2N^2-\cdots-N^\ell$, whose entries are in $\mathfrak n^{2k}\subseteq\mathfrak n^{k+1}$. So the entries of $N$ are in $\mathfrak n^{k+1}$, a contradiction.
+
+  *Step 4.* Part (b) holds. By the first step $R$ has a maximal ideal $\mathfrak m_1$ with a finite residue field, of the characteristic $p$. As $K$ has the characteristic $0$, $p\ne0$ in $R$. The ring $R[\frac1p]$ also has a maximal ideal with a finite residue field, whose characteristic $q$ is not $p$. Its intersection $\mathfrak m_2$ with $R$ is maximal, since $R/\mathfrak m_2$ is a finite ring without zero divisors and so a field. Let $G_0$ be the kernel of the reduction modulo $\mathfrak m_1$ and modulo $\mathfrak m_2$. It has finite index. By the third step the order of an element of finite order in $G_0$ is a power of $p$ and of $q$, so it is $1$.
+
+  *Step 5.* Part (c) holds. The subgroup in (b) is trivial, as all its elements have finite order. So $G$ is finite. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.presentations.maltsev
+requires:
+- atom: ring.comm.zariski
+  capability: apply
+  reason: Show that residue fields are finite.
+- atom: ring.comm.krull-intersection
+  capability: apply
+  reason: Know that no element lies in all powers of an ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\mathfrak m$ is a maximal ideal of a finitely generated ring $R'$, the field $F=R'/\mathfrak m$ is
+    finite.
+  title: Finite residue fields
+- id: s2
+  output: Part (a) holds.
+  title: Residual finiteness
+  after:
+  - s1
+- id: s3
+  output: Let $\mathfrak m$ be a maximal ideal of $R$ whose residue field has the characteristic $p$, and let $g\in
+    G$, $g\ne1$, have finite order and reduce to $E$ modulo $\mathfrak m$.
+  title: Torsion in a kernel
+- id: s4
+  output: Part (b) holds.
+  title: Two characteristics
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Torsion groups
+  after:
+  - s4

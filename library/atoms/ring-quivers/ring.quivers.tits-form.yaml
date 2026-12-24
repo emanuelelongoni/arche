@@ -1,0 +1,21 @@
+id: ring.quivers.tits-form
+kind: statement
+cluster: ring-quivers
+status: draft
+title: A quadratic form decides about finiteness
+gist: If there are only finitely many indecomposable representations, a quadratic form that belongs to the drawing
+  is positive.
+body: |-
+  For a quiver $Q$ and $d\in\mathbb Z^n$, with a coordinate for each of the $n$ vertices, let
+  $$q(d)=\sum_id_i^2-\sum_{a:i\to j}d_id_j.$$
+  It does not depend on the directions of the arrows.
+
+  Suppose that $Q$ has only finitely many indecomposable representations over some finite field $K$, up to isomorphism. Then $q(d)>0$ for all $d\ne0$ in $\mathbb Z^n$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.quivers.krull-schmidt
+  capability: read
+  reason: Know the decomposition into indecomposable parts.

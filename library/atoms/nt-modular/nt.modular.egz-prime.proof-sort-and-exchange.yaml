@@ -1,0 +1,73 @@
+id: nt.modular.egz-prime.proof-sort-and-exchange
+kind: proof
+cluster: nt-modular
+status: draft
+title: Sort the residues and exchange one at a time
+gist: Pair each residue with the one p-1 places later, and every pair makes one more sum available.
+body: |-
+  *The idea*
+
+  Only the residues of the integers matter. If one residue occurs $p$ times, these $p$ terms will do. If not, there are $p-1$ separate pairs of different residues. Choosing from each pair gives sums, and each pair adds at least one new class to them. After $p-1$ pairs every class is reached, also the one that is needed.
+
+  *The argument*
+
+  The order of the integers does not matter. So let $b_1\le b_2\le\cdots\le b_{2p-1}$ be their remainders on division by $p$, with $0\le b_i\le p-1$. It is enough to find $p$ positions for which the sum of the $b_i$ is divisible by $p$.
+
+  *Step 1.* If $B$ is a nonempty subset of $\mathbb Z/p$ with $B\ne\mathbb Z/p$, and if $d\ne0$ in $\mathbb Z/p$, then $B\cup(B+d)$ has more elements than $B$. Otherwise $B+d$ is contained in $B$. Then with one element $b$ the set $B$ contains $b,b+d,b+2d,\ldots$. Since $p$ is prime and $d\ne0$, these are all the classes modulo $p$, against $B\ne\mathbb Z/p$.
+
+  *Step 2.* If $b_i=b_{i+p-1}$ for some $i$ with $1\le i\le p$, there are $p$ positions as required. The remainders are sorted, so the $p$ numbers $b_i,b_{i+1},\ldots,b_{i+p-1}$ are all equal. Their sum is $p\,b_i$.
+
+  *Step 3.* If $b_i\ne b_{i+p-1}$ for every $i$ with $1\le i\le p-1$, then every class modulo $p$ is a sum of $p-1$ terms, one from each pair $b_i,b_{i+p-1}$ with $1\le i\le p-1$. The difference $d_i=b_{i+p-1}-b_i$ lies between $1$ and $p-1$, so it is not $0$ modulo $p$. Let $B_0$ contain only the class of $b_1+\cdots+b_{p-1}$. For $1\le i\le p-1$ let $B_i=B_{i-1}\cup(B_{i-1}+d_i)$. Passing from $B_{i-1}$ to $B_{i-1}+d_i$ means exchanging $b_i$ for $b_{i+p-1}$. So $B_{p-1}$ consists of the sums described. By the first step each $B_i$ has at least one more element than $B_{i-1}$, unless $B_{i-1}$ is already $\mathbb Z/p$. Starting from one element, after $p-1$ exchanges all $p$ classes are reached.
+
+  *Step 4.* In every case there are $p$ positions for which the sum is divisible by $p$. If the second step does not apply, the third one does. It provides one term from each of $p-1$ pairs, with sum congruent to $-b_{2p-1}$. The pairs use the positions $1,\ldots,2p-2$, each once. So the position $2p-1$ is free, and adding $b_{2p-1}$ gives $p$ terms with sum $0$ modulo $p$. $\blacksquare$
+
+  *Remarks*
+
+  The proof is a procedure. It finds the selection after sorting and at most $p-1$ rounds of additions.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.egz-prime
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $B$ is a nonempty subset of $\mathbb Z/p$ with $B\ne\mathbb Z/p$, and if $d\ne0$ in $\mathbb Z/p$,
+    then $B\cup(B+d)$ has more elements than $B$.
+  title: A shifted set is a new set
+- id: s2
+  output: If $b_i=b_{i+p-1}$ for some $i$ with $1\le i\le p$, there are $p$ positions as required.
+  title: Many equal residues
+- id: s3
+  output: If $b_i\ne b_{i+p-1}$ for every $i$ with $1\le i\le p-1$, then every class modulo $p$ is a sum of $p-1$
+    terms, one from each pair $b_i,b_{i+p-1}$ with $1\le i\le p-1$.
+  title: Exchanges reach every class
+  after:
+  - s1
+- id: s4
+  output: In every case there are $p$ positions for which the sum is divisible by $p$.
+  title: Complete the selection
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s1
+  - s3
+- hypothesis: There are $2p-1$ integers.
+  used_in:
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Modular/SelectionsPrime.lean
+  declaration: Arche.Lessons.Modular.SelectionsPrime.sortExchange
+  scope: Sorts residues by a permutation of positions and handles an equal block directly. Otherwise iterated translation
+    proves growth, and exchanges realize the negative of the unused final residue.

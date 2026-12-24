@@ -1,0 +1,21 @@
+id: nt.modforms.eisenstein-two
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: The series of weight two
+gist: For weight two the double sum does not converge absolutely, and an error term appears.
+body: |-
+  Let $E_2(z)=1-24\sum_{n=1}^\infty\sigma_1(n)q^n$ for $z\in\mathbb H$. Then $E_2(z+1)=E_2(z)$ and
+  $$E_2\Bigl(-\frac1z\Bigr)=z^2E_2(z)+\frac{6z}{\pi i}.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.eisenstein
+  capability: read
+  reason: Know the series for larger weights.
+relations:
+- relation: contrasts-with
+  target: nt.modforms.eisenstein
+  reason: This function is not a modular form.

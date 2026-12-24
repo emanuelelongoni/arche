@@ -1,0 +1,26 @@
+id: ring.content.associates
+kind: statement
+cluster: ring-content
+status: draft
+title: When two fractions differ by a base unit
+gist: Two nonzero fractions have the same prime exponents exactly when their quotient is a unit in the base.
+body: Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]].
+  For nonzero $x,y\in K$ the equalities $v_p(x)=v_p(y)$ of [[ring.content.exponent]] at every prime are equivalent
+  to $x=yu$ for some unit $u$ of $R$ [[ring.content.criteria]]. Call such fractions $R$-associates.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Identify base units through prime exponents.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Permit fractions with negative exponents.
+- atom: ring.content.exponent
+  capability: read
+  reason: Compare every class, including classes absent on one side.
+- atom: ring.content.criteria
+  capability: read
+  reason: Require the multiplier to be invertible already in the base.

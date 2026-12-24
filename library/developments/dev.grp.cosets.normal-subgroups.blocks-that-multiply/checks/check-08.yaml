@@ -1,0 +1,31 @@
+id: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-08
+development: dev.grp.cosets.normal-subgroups.blocks-that-multiply
+about:
+  atom: grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity
+capability: reconstruct
+form: blanks
+question: |-
+  Let a partition of a group $G$ be compatible with multiplication, and let $N$ be the block that contains $e$. By the line marked $(\ast)$ in the proof, a relation may be multiplied on either side by any element. Without looking back, say which element is used at each point of the proof.
+blanks:
+  text: |-
+    *Inverses.* If $x \in N$ then $x \sim e$, and multiplying on the left by {{1}} gives $e \sim x^{-1}$. *Normality.* If $x \in N$ and $g \in G$, then multiplying $x \sim e$ on the left by {{2}} and then on the right by {{3}} gives $g x g^{-1} \sim e$. *The blocks.* If $a \sim b$, then multiplying on the left by {{4}} gives $e \sim a^{-1}b$.
+  items:
+  - options: ['$x$', '$x^{-1}$', '$g$', '$g^{-1}$', '$a$', '$a^{-1}$']
+    answer: 1
+  - options: ['$x$', '$x^{-1}$', '$g$', '$g^{-1}$', '$a$', '$a^{-1}$']
+    answer: 2
+  - options: ['$x$', '$x^{-1}$', '$g$', '$g^{-1}$', '$a$', '$a^{-1}$']
+    answer: 3
+  - options: ['$x$', '$x^{-1}$', '$g$', '$g^{-1}$', '$a$', '$a^{-1}$']
+    answer: 5
+explanation: |-
+  Multiplying $x \sim e$ on the left by $x^{-1}$ gives $x^{-1}x \sim x^{-1}e$, that is $e \sim x^{-1}$. Multiplying $x \sim e$ on the left by $g$ gives $gx \sim g$, and multiplying that on the right by $g^{-1}$ gives $g x g^{-1} \sim g g^{-1} = e$. Multiplying $a \sim b$ on the left by $a^{-1}$ gives $e \sim a^{-1}b$.
+
+  Each of the three multiplies by an inverse: of $x$, of $g$, of $a$. These are the three places the remark after the proof lists.
+lean:
+  path: lean/Arche/Developments/CosetsNormalSubgroupsBlocksThatMultiply/Check08.lean
+  declaration: Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check08.certificate
+  scope: "For every compatible equivalence on a group derives the displayed relations by the keyed multipliers. Proves uniqueness for the literal products at each stage and separates the six choices in the additive integers. Does not require distinct values in every group or exclude other derivations of equivalent relations."
+  status: certified
+  axioms: [propext, Quot.sound]
+  written_by: "GPT-6.3 Astra"

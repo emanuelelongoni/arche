@@ -1,0 +1,20 @@
+id: grp.geometric.amenable
+kind: definition
+cluster: grp-geometric
+status: draft
+title: Amenable groups
+gist: A group is amenable if it has finite subsets that are hardly moved by any given elements.
+body: |-
+  A group $G$ is *amenable* if for every finite set $K\subseteq G$ and every $\varepsilon>0$ there is a finite nonempty set $F\subseteq G$ with
+  $$|kF\setminus F|\le\varepsilon|F|\qquad\text{for all }k\in K.$$
+  Such a set is called a *Følner set* for $K$ and $\varepsilon$. As $|kF|=|F|$, the sets $kF\setminus F$ and $F\setminus kF$ have the same size.
+
+  There are other definitions, for example by means that are invariant under translation. Their equivalence is a theorem, which is not needed here.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.geometric.growth
+  capability: read
+  reason: Compare how much of a ball lies near its border.

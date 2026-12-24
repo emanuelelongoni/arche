@@ -1,0 +1,51 @@
+id: comb.partitions.pentagonal.proof-by-an-involution
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Move the smallest row to the slope
+gist: One operation changes the number of parts by one and pairs up almost all partitions.
+body: |-
+  *The idea*
+
+  The coefficient of $X^n$ counts partitions of $n$ into different parts, with the sign $+$ for an even and $-$ for an odd number of parts. Pair each with one of the opposite sign. Franklin does this by moving a few squares of the diagram.
+
+  *The argument*
+
+  *Step 1.* The coefficient of $X^n$ in the product is the number of partitions of $n$ into an even number of different parts minus the number of those into an odd number of different parts. From each factor choose $1$ or $-X^m$.
+
+  *Step 2.* Let $\lambda_1>\lambda_2>\cdots>\lambda_r$ with $r\ge1$, let $s=\lambda_r$ be the smallest part, and let $t$ be the largest number with $\lambda_t=\lambda_1-t+1$; so the first $t$ parts are consecutive numbers. If $s\le t$, remove the smallest part and add $1$ to each of the first $s$ parts. If $s>t$, subtract $1$ from each of the first $t$ parts and add a new smallest part $t$. This operation, when it is possible, changes the number of parts by $1$ and is its own inverse. After the first kind of move the new partition has $t'=s$ and a smallest part larger than $s$, so the second kind follows and undoes it. After the second kind the smallest part is $t$ and the first $t$ parts are consecutive, so the first kind follows and undoes it.
+
+  *Step 3.* The operation is impossible only for one partition of each $n=\frac{k(3k\pm1)}2$ with $k\ge1$, and this one has $k$ parts. The first kind fails only if the smallest part belongs to the first $s$ parts. As $s\le t\le r$, this means $s=t=r$. The parts are $r,r+1,\ldots,2r-1$ with the sum $\frac{r(3r-1)}2$. The second kind fails only if the smallest part belongs to the first $t$ parts and becomes $s-1\le t$. So $t=r$ and $s=r+1$. The parts are $r+1,\ldots,2r$ with the sum $\frac{r(3r+1)}2$. All these numbers are different for different $r$ and signs. All other partitions into different parts cancel in pairs. The empty partition gives the coefficient $1$ for $n=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.pentagonal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The coefficient of $X^n$ in the product is the number of partitions of $n$ into an even number of different
+    parts minus the number of those into an odd number of different parts.
+  title: What the coefficients count
+- id: s2
+  output: Let $\lambda_1>\lambda_2>\cdots>\lambda_r$ with $r\ge1$, let $s=\lambda_r$ be the smallest part, and let
+    $t$ be the largest number with $\lambda_t=\lambda_1-t+1$; so the first $t$ parts are consecutive numbers.
+  title: The operation
+  after:
+  - s1
+- id: s3
+  output: The operation is impossible only for one partition of each $n=\frac{k(3k\pm1)}2$ with $k\ge1$, and this
+    one has $k$ parts.
+  title: The exceptions
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Partitions/Pentagonal.lean
+  declaration: Arche.Lessons.Partitions.Pentagonal.byFranklin
+  scope: Expands the signed distinct-part count and implements Franklin’s involution by replacing the smallest part
+    and the bottom of the consecutive slope by their sum, or reversing that move. The unpaired intervals give the
+    two pentagonal families and the empty partition, with parity and the individual coefficients proved separately.

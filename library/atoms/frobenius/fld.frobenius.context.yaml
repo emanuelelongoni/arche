@@ -2,11 +2,10 @@ id: fld.frobenius.context
 kind: definition
 cluster: frobenius
 status: draft
-body: Fix a finite field F of size q and an algebraic closure Ω of F. Take a nonempty family
-  of positive degrees directed by divisibility and let E be the union of their K(d) in Ω. Write
-  G(E) for the group of F-automorphisms of E with composition as product. Write φ for the q-power
-  map. An instruction a assigns a class a(d) modulo d to every listed degree d. It is compatible
-  when a(e) reduces to a(d) for d dividing e.
+body: |-
+  Fix a finite field $F$ of size $q$ and an algebraic closure $\Omega$ of $F$. Take a nonempty family of positive degrees directed by divisibility and let $E$ be the union of their $K(d)$ in $\Omega$ [[fld.finite.context]]. Write $G(E)=\operatorname{Aut}_F(E)$ for the group of $F$-automorphisms of $E$ [[fld.choices.embedding]] with composition as product. Write $\varphi$ for the $q$-power map.
+
+  An instruction $a$ assigns a class $a(d)$ modulo $d$ to every listed degree $d$. It is compatible when $a(e)$ reduces to $a(d)$ whenever $d$ divides $e$ [[ring.residues.quotient]]. For example, $5$ modulo $6$ reduces to $2$ modulo $3$.
 source:
   path: library/evidence/frobenius.md
   original: true
@@ -18,8 +17,14 @@ requires:
 - atom: ring.residues.quotient
   capability: read
   reason: Reduce an integer representative along a divisibility arrow.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Read the relative automorphism notation for the union with its base fixed.
 lean:
   declaration: Arche.Frobenius.Tower
   path: lean/Arche/Lessons/Frobenius.lean
-  scope: Tower records finite stages, their exact degrees and coverage. Degrees records the
-    comparison arrows and common stages. Limit uses the indicated reductions.
+  scope: Tower records finite stages, their exact degrees and coverage. Degrees records the comparison
+    arrows and common stages. Limit uses the indicated reductions.
+title: Compatible powers of Frobenius in a union of fields
+gist: A compatible assignment of exponents gives a residue modulo each listed degree and agrees on reduction
+  whenever one degree divides another.

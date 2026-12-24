@@ -1,0 +1,15 @@
+id: ring.roots.sturm
+kind: statement
+cluster: ring-roots
+status: draft
+title: Sturm's theorem
+gist: Division with remainder gives a list of polynomials whose signs at two points count the real roots between
+  them.
+body: |-
+  Let $f$ be a real polynomial of positive degree without multiple complex roots. Let $f_0=f$, $f_1=f'$, and divide with remainder:
+  $$f_{i-1}=q_if_i-f_{i+1},\qquad\deg f_{i+1}<\deg f_i,$$
+  until $f_r$ is a constant different from $0$. For a real number $x$ let $V(x)$ be the number of changes of sign in the list $f_0(x),\ldots,f_r(x)$, where zeros are left out. If $a<b$ and $f(a)\ne0$, $f(b)\ne0$, then $f$ has exactly $V(a)-V(b)$ roots between $a$ and $b$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []

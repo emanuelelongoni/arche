@@ -1,0 +1,27 @@
+id: ring.reduction.everywhere-split
+kind: statement
+cluster: ring-reduction
+status: draft
+title: A quartic that splits modulo every prime
+gist: $X^4+1$ is irreducible over $\mathbb Z$ although every prime reduction is a product of two quadratics.
+body: Let $f=X^4+1$. It is irreducible [[ring.content.criteria]] in $\mathbb Z[X]$. For every positive prime
+  $p$, its reduction [[ring.forced.reduction]] in $\mathbb F_p[X]$ still has degree $4$ [[ring.content.polynomials]]
+  but factors into two quadratics. For odd $p$ at least one of $-1,2,-2$ is a square in $\mathbb F_p$.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish a proper split from multiplication by a unit.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Test the very same quartic at every prime.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Specify the degrees of the two modular factors.
+relations:
+- target: ring.reduction.converse
+  reason: One polynomial defeats the converse at every prime.
+  relation: illuminates

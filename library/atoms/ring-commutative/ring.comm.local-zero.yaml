@@ -1,0 +1,22 @@
+id: ring.comm.local-zero
+kind: statement
+cluster: ring-commutative
+status: draft
+title: What can be seen locally
+gist: A module is zero, and a map is injective or surjective, if this is so at every maximal ideal.
+body: |-
+  Let $R$ be a commutative ring with $1$ and $M$ an $R$-module.
+
+  (a) An element $x\in M$ is $0$ if and only if $\frac x1=0$ in $M_P$ for every maximal ideal $P$. In particular $M=0$ if and only if $M_P=0$ for all maximal ideals $P$.
+
+  (b) A linear map $f:M\to N$ is injective, or surjective, if and only if $f_P$ is so for all maximal ideals $P$.
+
+  (c) Two submodules $N,N'$ of $M$ are equal if and only if $N_P=N'_P$ in $M_P$ for all maximal ideals $P$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.fractions
+  capability: read
+  reason: Know modules of fractions at a prime ideal.

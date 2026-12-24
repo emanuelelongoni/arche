@@ -1,0 +1,45 @@
+id: x.nt.frobenius.symmetric.solution
+kind: solution
+cluster: nt-frobenius
+status: draft
+title: A cycle of length four and one of length three
+gist: The factorisations give two cycles, and no smaller group of permutations of four objects contains both.
+body: |-
+  *The answer*
+
+  Modulo $2$ the polynomial is irreducible. Modulo $3$ it is $(x-1)(x^3+x^2+x+2)$.
+
+  *The argument*
+
+  *Step 1.* The group contains a cycle of length $4$. Modulo $2$ there is no root. The only irreducible polynomial of degree $2$ is $x^2+x+1$, and its square is $x^4+x^2+1\ne f$. So $f$ is irreducible modulo $2$. It has no double root, as irreducible polynomials over $\mathbb F_2$ have none. Use [[nt.frobenius.cycle-type]].
+
+  *Step 2.* The group contains a cycle of length $3$. Modulo $3$ multiply out the product above. The factor of degree $3$ has the values $2,2,1$ at $0,1,2$. So it has no root and is irreducible.
+
+  *Step 3.* The group is $S_4$. Its order is divisible by $4$ and by $3$, so it is $12$ or $24$. The only subgroup of $S_4$ with $12$ elements is $A_4$, which contains no cycle of length $4$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.nt.frobenius.symmetric
+requires:
+- atom: nt.frobenius.cycle-type
+  capability: apply
+  reason: Read off cycle lengths.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The group contains a cycle of length $4$.
+  title: Modulo 2
+- id: s2
+  output: The group contains a cycle of length $3$.
+  title: Modulo 3
+- id: s3
+  output: The group is $S_4$.
+  title: The group
+  after:
+  - s1
+  - s2

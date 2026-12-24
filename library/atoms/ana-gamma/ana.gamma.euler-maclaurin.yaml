@@ -1,0 +1,17 @@
+id: ana.gamma.euler-maclaurin
+kind: statement
+cluster: ana-gamma
+status: draft
+title: The formula of Euler and Maclaurin
+gist: A sum differs from the integral by corrections at the two ends and a small rest.
+body: |-
+  Let $a<b$ be integers, $m\ge1$, and let $f:[a,b]\to\mathbb R$ have $m$ continuous derivatives. Let $\{x\}$ be the fractional part of $x$. Then
+  $$\sum_{k=a+1}^bf(k)=\int_a^bf(x)\,dx+\sum_{j=1}^m\frac{(-1)^jB_j}{j!}\bigl(f^{(j-1)}(b)-f^{(j-1)}(a)\bigr)+\frac{(-1)^{m+1}}{m!}\int_a^bB_m(\{x\})f^{(m)}(x)\,dx.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.gamma.bernoulli
+  capability: read
+  reason: Know Bernoulli polynomials.

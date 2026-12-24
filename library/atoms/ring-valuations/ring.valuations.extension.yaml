@@ -1,0 +1,29 @@
+id: ring.valuations.extension
+kind: statement
+cluster: ring-valuations
+status: draft
+title: How prime ideals split in a larger ring
+gist: In a finite extension a prime ideal becomes a product of prime ideals, and the exponents and degrees add up
+  to the degree of the extension.
+body: |-
+  Let $R$ be a Dedekind domain with the field of fractions $K$, let $L$ be a separable extension of $K$ of finite degree $n$, and let $S$ be the integral closure of $R$ in $L$.
+
+  (a) $S$ is a finitely generated $R$-module and a Dedekind domain with the field of fractions $L$.
+
+  (b) Let $P\ne0$ be a prime ideal of $R$ and $PS=Q_1^{e_1}\cdots Q_g^{e_g}$ with different prime ideals $Q_i$ of $S$. Then $Q_1,\ldots,Q_g$ are the prime ideals of $S$ with $Q_i\cap R=P$. With $f_i=[S/Q_i:R/P]$ we have
+  $$e_1f_1+\cdots+e_gf_g=n.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.dedekind
+  capability: read
+  reason: Know Dedekind domains.
+- atom: ring.comm.integral-closure
+  capability: read
+  reason: Know elements that are integral over a ring.
+relations:
+- relation: generalises
+  target: nt.ideals.split
+  reason: That is the case of quadratic number fields.

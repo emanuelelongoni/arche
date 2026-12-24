@@ -1,0 +1,23 @@
+id: nt.squares.triples
+kind: statement
+cluster: nt-squares
+status: draft
+title: Pythagorean triples and a formula for them
+gist: Two coprime numbers that are not both odd produce a right triangle with coprime integer sides, and can be
+  read off from it.
+body: |-
+  A *Pythagorean triple* $(x,y,z)$ consists of positive integers with $x^2+y^2=z^2$. It is *primitive* if no prime divides all three numbers. Every Pythagorean triple is a multiple of a primitive one, by the greatest common divisor of its three numbers.
+
+  (a) If $(x,y,z)$ is a primitive Pythagorean triple, then no prime divides two of the three numbers. The number $z$ is odd, and exactly one of $x$ and $y$ is even.
+
+  (b) Let $m>n\ge1$ be integers without a common divisor greater than $1$ that are not both odd. Then
+  $$x=m^2-n^2,\qquad y=2mn,\qquad z=m^2+n^2$$
+  is a primitive Pythagorean triple, and $y$ is even.
+
+  (c) The pair $(m,n)$ in (b) is determined by the triple.
+
+  The pairs $(2,1)$, $(3,2)$, $(4,1)$ and $(4,3)$ give $(3,4,5)$, $(5,12,13)$, $(15,8,17)$ and $(7,24,25)$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []

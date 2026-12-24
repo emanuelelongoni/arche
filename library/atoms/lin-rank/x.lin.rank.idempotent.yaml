@@ -1,0 +1,29 @@
+id: x.lin.rank.idempotent
+kind: problem
+cluster: lin-rank
+status: draft
+title: A matrix equal to its square
+gist: Rank relations that detect projections.
+body: |-
+  Let $A$ be an $n$ by $n$ matrix over a field, and let $I$ be the identity matrix of the same size. Show that $A^2=A$ if and only if
+  $$\operatorname{rank}(A)+\operatorname{rank}(I-A)=n.$$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.rank.product
+  capability: read
+  reason: Bound the rank of a product.
+- atom: lin.rank.sum
+  capability: read
+  reason: Bound the rank of a sum.
+exercises:
+- atom: lin.rank.sum
+  capability: apply
+- atom: lin.rank.product
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

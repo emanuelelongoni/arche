@@ -1,0 +1,20 @@
+id: ana.fourier.isoperimetric
+kind: statement
+cluster: ana-fourier
+status: draft
+title: The isoperimetric inequality
+gist: Among all closed curves of a given length the circle encloses the largest area.
+body: |-
+  Let $z:\mathbb R\to\mathbb C$ be periodic with a continuous derivative and constant speed $|z'(x)|=L$. So $z$ describes a closed curve of length $L$. Let
+  $$A=\frac12\int_0^1\operatorname{Im}\bigl(\overline{z(x)}z'(x)\bigr)dx.$$
+  Then $4\pi A\le L^2$. If $L>0$, equality holds if and only if $z(x)=c+re^{2\pi ix}$ with $c\in\mathbb C$ and $|r|=\frac L{2\pi}$, a circle that is run through once counterclockwise.
+
+  For a curve without crossings that runs counterclockwise around a region, $A$ is the area of the region.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.parseval
+  capability: read
+  reason: Know the identity for mean squares.

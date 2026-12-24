@@ -1,0 +1,31 @@
+id: ring.gcd.extrema
+kind: definition
+cluster: gcd-domains
+status: draft
+title: Greatest common divisors and least common multiples
+gist: A gcd is divisible by every common divisor and an lcm divides every common multiple.
+body: |-
+  For a nonempty family $A$ in a domain, write
+  $$\begin{aligned}
+  \gcd(A)&=\{d\in\operatorname{cd}(A):\forall e\in\operatorname{cd}(A),\ e\mid d\},\\
+  \operatorname{lcm}(A)&=\{m\in\operatorname{cm}(A):\forall c\in\operatorname{cm}(A),\ m\mid c\}.
+  \end{aligned}$$
+  Their members are **greatest common divisors** and **least common multiples**. We compare by divisibility, so neither definition chooses a preferred sign. Even for a finite family, where [[ring.gcd.bounds]] supplies a common divisor and a common multiple, either set of extrema may be empty. For the singleton $a$, both tests say exactly that the candidate and $a$ divide each other.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.common
+  capability: read
+  reason: Identify the sets from which the two types of extremum are chosen.
+relations:
+- target: ring.gcd.bounds
+  reason: Existence of common bounds does not ensure existence of extrema.
+  relation: illuminates
+- target: grp.foundations.lattice-of-z
+  reason: In the integers, subgroup sum and intersection select nonnegative representatives.
+  relation: illuminates
+- target: ring.content.gcd
+  reason: Content uses a positive gcd of a nonzero integer polynomial’s coefficients.
+  relation: illuminates

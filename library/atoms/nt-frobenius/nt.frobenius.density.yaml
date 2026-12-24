@@ -1,0 +1,23 @@
+id: nt.frobenius.density
+kind: statement
+cluster: nt-frobenius
+status: draft
+title: Every symmetry is a Frobenius element
+gist: In subfields of cyclotomic fields each element of the Galois group belongs to equally many primes.
+body: |-
+  Let $L$ be a Galois extension of $\mathbb Q$ that is contained in a cyclotomic field, and let $G$ be its group. For $\sigma\in G$ let $M_\sigma$ be the set of the unramified primes with $\operatorname{Fr}_p=\sigma$. For real $s\to1$, $s>1$
+  $$\sum_{p\in M_\sigma}\frac1{p^s}\Big/\ln\frac1{s-1}\to\frac1{|G|}.$$
+  In particular infinitely many primes split completely in $L$. If an integer $d$ is not a square, then $d$ is a square modulo $p$ for half of the primes in this sense.
+
+  (Chebotarev) For each finite Galois extension the primes whose Frobenius elements form a conjugacy class $C$ have the density $\frac{|C|}{|G|}$. This is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.frobenius.cyclotomic
+  capability: read
+  reason: Know the Frobenius element of a prime.
+- atom: nt.analytic.dirichlet
+  capability: read
+  reason: Know the theorem on primes in progressions.

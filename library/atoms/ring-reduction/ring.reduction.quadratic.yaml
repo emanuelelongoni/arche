@@ -2,8 +2,9 @@ id: ring.reduction.quadratic
 kind: statement
 cluster: ring-reduction
 status: draft
-body: Over a field, a polynomial of degree two is irreducible exactly when it has no root in that
-  field.
+body: Over a field, a polynomial of degree two is irreducible exactly when it has no root in that field. Here [[ring.witt.field]]
+  specifies the coefficient operations, [[ring.content.polynomials]] defines degree, and [[ring.content.criteria]]
+  and [[ring.reduction.root]] give the factorisation and evaluation tests respectively.
 source:
   path: library/sources/A.p302-305.binary.json
   part: quadratic
@@ -19,7 +20,8 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Ask about factorisation in the polynomial ring.
-annotations:
-  quoted:
-  - Aluffi V, Proposition 5.3, restricted to quadratics. Polynomial.irreducible_of_degree_le_three_of_not_isRoot
-    supplies the direction used.
+- atom: ring.witt.field
+  capability: read
+  reason: Work over the coefficient field itself.
+title: The root test for quadratics
+gist: A quadratic over a field factors into linear terms if and only if it has a root there.

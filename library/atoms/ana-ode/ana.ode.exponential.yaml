@@ -1,0 +1,24 @@
+id: ana.ode.exponential
+kind: statement
+cluster: ana-ode
+status: draft
+title: The exponential of a matrix
+gist: The exponential series solves every linear differential equation with constant coefficients.
+body: |-
+  Let $A$ be a complex $n\times n$ matrix. The series $\exp(A)=\sum_{k\ge0}\frac{A^k}{k!}$ converges absolutely in each entry.
+
+  (a) $\frac d{dt}\exp(tA)=A\exp(tA)=\exp(tA)A$ for real $t$.
+
+  (b) For each $x_0\in\mathbb C^n$ and $t_0\in\mathbb R$ the function $x(t)=\exp((t-t_0)A)x_0$ is the only differentiable function on $\mathbb R$ with $x'=Ax$ and $x(t_0)=x_0$.
+
+  (c) If $AB=BA$, then $\exp(A+B)=\exp(A)\exp(B)$. In particular $\exp(A)$ is invertible with the inverse $\exp(-A)$.
+
+  (d) $\exp(SAS^{-1})=S\exp(A)S^{-1}$ for an invertible matrix $S$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.gronwall
+  capability: read
+  reason: Know how to bound a function by its own integral.

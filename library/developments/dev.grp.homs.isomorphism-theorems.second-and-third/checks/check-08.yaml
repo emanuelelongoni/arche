@@ -1,0 +1,33 @@
+id: dev.grp.homs.isomorphism-theorems.second-and-third.check-08
+development: dev.grp.homs.isomorphism-theorems.second-and-third
+about:
+  atom: grp.homs.third-isomorphism
+capability: recognise
+form: match
+question: |-
+  The third isomorphism theorem has three hypotheses on a pair of subgroups $N$ and $M$ of $G$: $N \le M$, $M \trianglelefteq G$ and $N \trianglelefteq G$. For each triple, say which of them fails, or that none does. In $D_4$ and $D_6$, $r$ is a rotation of order $4$ and $6$ respectively, $s$ is a reflection and $srs^{-1} = r^{-1}$; $C_6 = \langle a \rangle$ is cyclic of order $6$.
+match:
+  left:
+  - '$G = D_6$, $N = \langle r^3 \rangle$, $M = \lbrace e, r^3, s, r^3 s \rbrace$'
+  - '$G = C_6$, $N = \langle a^3 \rangle$, $M = \langle a^2 \rangle$'
+  - '$G = D_6$, $N = \langle r^3 \rangle$, $M = \langle r \rangle$'
+  - '$G = D_4$, $N = \langle s \rangle$, $M = \lbrace e, r^2, s, r^2 s \rbrace$'
+  right:
+  - '$N$ is not contained in $M$'
+  - '$M$ is not normal in $G$'
+  - '$N$ is not normal in $G$'
+  - 'none fails'
+  answer: [1, 0, 3, 2]
+explanation: |-
+  In $D_6$ the subgroup $\langle r^3 \rangle$ is normal, because $r^3$ commutes with $r$ and with $s$, and it lies in both of the subgroups $M$ offered. The subgroup $\lbrace e, r^3, s, r^3 s \rbrace$ is not normal: $rsr^{-1} = r^2 s$, which is not one of its elements. This is the witness against dropping $M \trianglelefteq G$. The subgroup $\langle r \rangle$ has index $2$, so it is normal, and no hypothesis fails.
+
+  In $C_6$ every subgroup is normal, and $a^3$ is not in $\langle a^2 \rangle = \lbrace e, a^2, a^4 \rbrace$: the containment fails. In $D_4$, $N = \langle s \rangle$ lies in $M$, and $M$ has index $2$, so $M$ is normal; but $rsr^{-1} = r^2 s \notin N$, so $N$ is not normal in $D_4$. It is normal in $M$, which is the chain $N \trianglelefteq M \trianglelefteq G$ of the third false claim.
+
+  In each triple at most one hypothesis fails, so the answer is determined.
+lean:
+  path: lean/Arche/Developments/HomsIsomorphismTheoremsSecondAndThird/Check08.lean
+  declaration: Arche.Developments.HomsIsomorphismTheoremsSecondAndThird.Check08.certificate
+  scope: "Tests containment and both conjugation conditions in every row by exhaustion in the named groups using explicit subgroup carriers. Does not rederive the carriers from generators."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

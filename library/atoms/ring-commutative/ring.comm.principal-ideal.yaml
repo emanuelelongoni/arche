@@ -1,0 +1,19 @@
+id: ring.comm.principal-ideal
+kind: statement
+cluster: ring-commutative
+status: draft
+title: Krull's principal ideal theorem
+gist: One equation lowers the dimension by at most one.
+body: Let $R$ be a commutative Noetherian ring, $a\in R$, and $P$ a prime ideal that contains $a$ and is minimal
+  among the prime ideals that contain $a$. Then the height of $P$ is at most $1$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.dimension
+  capability: read
+  reason: Know the height of a prime ideal.
+- atom: ring.comm.fraction-ideals
+  capability: read
+  reason: Know ideals of fractions.

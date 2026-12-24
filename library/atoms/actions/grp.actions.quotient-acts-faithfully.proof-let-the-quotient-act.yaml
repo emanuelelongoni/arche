@@ -3,17 +3,25 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof B: let the quotient act, and check everything by hand.**
+  *The idea*
 
-  *Idea.* Elements in one coset of $K$ act in the same way, so a coset can act; dividing by $K$ removes exactly the elements that do nothing, so the quotient acts faithfully.
+  Elements in one coset of $K$ act in the same way, so a coset can act; dividing by $K$ removes exactly the elements that do nothing, so the quotient acts faithfully.
 
-  *The rule is well defined.* A coset can be named as $gK$ in many ways. Suppose $gK = hK$. Then $h = gk$ for some $k \in K$, and for every $x \in X$, $h \cdot x = (gk) \cdot x = g \cdot (k \cdot x) = g \cdot x$ by (A2) and because $k$ fixes $x$. So $(gK) \cdot x = g \cdot x$ does not depend on the element chosen to name the coset.
+  *The argument*
 
-  *The laws.* The identity of $G/K$ is $eK = K$, and $(eK) \cdot x = e \cdot x = x$ by (A1). The product in $G/K$ is $(gK)(hK) = ghK$ ([[grp.cosets.quotient-group]]; this is where the normality of $K$ is used), so $((gK)(hK)) \cdot x = (gh) \cdot x = g \cdot (h \cdot x) = (gK) \cdot ((hK) \cdot x)$ by (A2) for $G$.
+  Let $G$ act on $X$ with kernel $K$ and permutation representation $\rho$. The two laws of an action are used under the names they have in [[grp.actions.action]]: (A1) is $e \cdot x = x$, and (A2) is $(gh) \cdot x = g \cdot (h \cdot x)$.
 
-  *Faithful.* Suppose $gK$ fixes every point: $g \cdot x = (gK) \cdot x = x$ for every $x \in X$. Then $g \in K$, so $gK = K$, the identity of $G/K$. So the kernel of the action of $G/K$ is trivial, and its permutation representation $\bar\rho \colon G/K \to \mathrm{Sym}(X)$, which sends $gK$ to $\rho(g)$, is injective ([[grp.actions.permutation-representation]]).
+  *Step 1.* The rule $(gK) \cdot x = g \cdot x$ is well defined. A coset can be named as $gK$ in many ways. Suppose $gK = hK$. Then $h = gk$ for some $k \in K$, and for every $x \in X$, $h \cdot x = (gk) \cdot x = g \cdot (k \cdot x) = g \cdot x$ by (A2) and because $k$ fixes $x$. So $(gK) \cdot x = g \cdot x$ does not depend on the element chosen to name the coset.
 
-  *Divisibility.* If $X$ has $n$ elements, $\bar\rho$ is a bijection from $G/K$ onto its image, a subgroup of $\mathrm{Sym}(X)$, which has $n!$ elements. So $[G:K]$ is finite and divides $n!$ by [[grp.cosets.lagrange]]. If the original action is faithful, $K=\{e\}$ and the quotient map is bijective, so $|G|=[G:K]$ divides $n!$. The two permutation representations have the same image, since $\bar\rho(gK)=\rho(g)$ and every coset has a representative. $\blacksquare$
+  *Step 2.* The rule satisfies the two laws, so it is an action of $G/K$ on $X$. The identity of $G/K$ is $eK = K$, and $(eK) \cdot x = e \cdot x = x$ by (A1). The product in $G/K$ is $(gK)(hK) = ghK$ ([[grp.cosets.quotient-group]]; this is where the normality of $K$ is used), so $((gK)(hK)) \cdot x = (gh) \cdot x = g \cdot (h \cdot x) = (gK) \cdot ((hK) \cdot x)$ by (A2) for $G$.
+
+  *Step 3.* The action of $G/K$ is faithful. Suppose $gK$ fixes every point: $g \cdot x = (gK) \cdot x = x$ for every $x \in X$. Then $g \in K$, so $gK = K$, the identity of $G/K$. So the kernel of the action of $G/K$ is trivial, and its permutation representation $\bar\rho \colon G/K \to \mathrm{Sym}(X)$, which sends $gK$ to $\rho(g)$, is injective ([[grp.actions.permutation-representation]]).
+
+  *Step 4.* If $X$ has $n$ elements, $[G:K]$ is finite and divides $n!$. If $X$ has $n$ elements, $\bar\rho$ is a bijection from $G/K$ onto its image, a subgroup of $\mathrm{Sym}(X)$, which has $n!$ elements. So $[G:K]$ is finite and divides $n!$ by [[grp.cosets.lagrange]].
+
+  *Step 5.* If moreover the action of $G$ is faithful, $|G|$ divides $n!$. If the original action is faithful, $K=\{e\}$ and the quotient map is bijective, so $|G|=[G:K]$ divides $n!$.
+
+  *Step 6.* The homomorphism $gK \mapsto \rho(g)$ has the same image as $\rho$. The two permutation representations have the same image, since $\bar\rho(gK)=\rho(g)$ and every coset has a representative. $\blacksquare$
 source:
   path: lessons/groups/actions/01-actions.md
   first: 231
@@ -71,3 +79,74 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Conclude divisibility from the quotient’s image being a subgroup of the finite symmetric group.
+title: Let the quotient act
+gist: 'The cosets of the kernel are made to act directly, and each requirement is checked by hand: that
+  the rule does not depend on a representative, the two laws, and that nothing but the identity coset
+  fixes every point.'
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Each requirement on the action of the quotient is met by a separate property of the kernel,
+    so they are checked one at a time.
+steps:
+- id: s1
+  title: Well defined
+  output: If gK = hK then g·x = h·x for every x, so (gK)·x = g·x does not depend on the representative.
+- id: s2
+  title: The two laws
+  output: (gK)·x = g·x is an action of the quotient group G/K on X.
+  after:
+  - s1
+- id: s3
+  title: Faithful
+  output: Only the identity coset fixes every point, so gK ↦ ρ(g) is injective.
+  after:
+  - s2
+- id: s4
+  title: The index divides n!
+  output: If X has n elements, [G:K] is finite and divides n!.
+  after:
+  - s3
+- id: s5
+  title: The faithful case
+  output: If X has n elements and the action of G is faithful, |G| divides n!.
+  after:
+  - s4
+- id: s6
+  title: The same image
+  output: gK ↦ ρ(g) and ρ have the same image in Sym(X).
+  after:
+  - s3
+hypotheses:
+- hypothesis: G acts on X with kernel K
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: s1 uses that every element of K fixes every point; s2 uses that K is normal, so that G/K is a
+    group, and the two laws for G; s3 uses that K contains every element fixing every point.
+- hypothesis: X is finite with n elements (for the second and third parts)
+  used_in:
+  - s4
+  - s5
+  note: s4 needs Sym(X) to have n! elements; s1, s2, s3 and s6 need nothing finite.
+- hypothesis: The action is faithful (for the third part)
+  used_in:
+  - s5
+  note: Used only to make K trivial.
+techniques:
+- atom: tech.check-well-definedness
+  citation: Two names gK = hK of one coset are shown to give the same point g·x = h·x.
+  span:
+  - s1
+- atom: tech.compare-the-order-with-n-factorial
+  citation: The quotient by the kernel embeds in a symmetric group on n points, so its order divides n!.
+  span:
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/Actions/KernelQuotient.lean
+  declaration: Arche.Lessons.Actions.KernelQuotient.direct
+  scope: "Steps s1–s6. Descends the permutations by representative independence, checks both laws and trivial kernel, derives both finite bounds and proves image equality. The action is expressed as a permutation homomorphism."

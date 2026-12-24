@@ -1,0 +1,29 @@
+id: nt.functions.poset-inversion
+kind: statement
+cluster: nt-functions
+status: draft
+title: Inversion on a finite partially ordered set
+gist: On every finite ordered set, sums over all smaller elements can be undone by fixed integer coefficients.
+body: |-
+  Let $P$ be a finite partially ordered set.
+
+  (a) There is exactly one way to assign an integer $\mu_P(x,y)$ to each pair $x\le y$ in $P$ such that, for all $x\le y$,
+  $$\sum_{x\le z\le y}\mu_P(x,z)=\begin{cases}1&\text{if }x=y,\\0&\text{if }x<y.\end{cases}$$
+  The function $\mu_P$ is the *Möbius function of $P$*.
+
+  (b) For all $x\le y$, also $\sum_{x\le z\le y}\mu_P(z,y)$ is $1$ if $x=y$ and $0$ if $x<y$.
+
+  (c) Let $f$ and $g$ be functions from $P$ to a commutative ring with identity. Then
+  $$g(y)=\sum_{x\le y}f(x)\ \text{ for all }y\in P\iff f(y)=\sum_{x\le y}\mu_P(x,y)\,g(x)\ \text{ for all }y\in P.$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Know the axioms of a partial order.
+relations:
+- relation: generalises
+  target: nt.functions.mobius
+  reason: The positive divisors of a number, ordered by divisibility, are one such set.

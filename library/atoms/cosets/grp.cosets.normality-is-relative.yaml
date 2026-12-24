@@ -3,8 +3,6 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Theorem (normality is relative to the ambient group).**
-
   1. If $N \trianglelefteq G$ and $N \le H \le G$, then $N \trianglelefteq H$.
   2. Equivalently: if $K \le H \le G$ and $K$ is not normal in $H$, then $K$ is not normal in $G$.
   3. The reverse passage fails: $K \trianglelefteq N$ and $N \trianglelefteq G$ do not give $K \trianglelefteq G$ ([[grp.cosets.false-normality-transitive]]).
@@ -16,3 +14,13 @@ source:
   last: 223
 references:
 - grp.cosets.false-normality-transitive
+title: Normality is relative to the ambient group
+gist: A normal subgroup stays normal in every intermediate subgroup, and normality cannot be extended up a chain.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each part compares normality of one subgroup in two different groups.
+relations:
+- relation: contrasts-with
+  target: grp.cosets.false-normality-transitive
+  reason: Part 3 is the statement that this claim is false.

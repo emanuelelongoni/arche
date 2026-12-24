@@ -1,0 +1,36 @@
+id: x.ring.gcd.coprime-product
+kind: problem
+cluster: gcd-domains
+status: draft
+title: A relatively prime pair and its lcm
+gist: Compare the lcm with the product under a restriction on common divisors.
+body: Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. Write $u\sim v$ when each divides
+  the other, as in [[ring.factors.associates]]. Use relative primality as in [[ring.gcd.relative]] and lcms
+  as in [[ring.gcd.extrema]]. Suppose $a,b\in R$ are relatively prime and have an lcm $m$. Prove $m\sim ab$,
+  including any possible zero input.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Set the ambient domain for the two inputs.
+- atom: ring.factors.associates
+  capability: read
+  reason: Interpret the requested comparison as mutual divisibility.
+- atom: ring.gcd.relative
+  capability: read
+  reason: Read the assumption on the common divisors of the two inputs.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Specify the leastness property of m, including for a zero input.
+exercises:
+- atom: ring.gcd.existence
+  capability: apply
+- atom: ring.factors.associates
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

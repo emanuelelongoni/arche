@@ -3,7 +3,7 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (every transitive action is an action on cosets).** Let $G$ act on $X$ and let $x \in X$. The rule
+  Let $G$ act on $X$ and let $x \in X$. The rule
 
   $$\varphi \colon G/G_x \to X, \qquad \varphi(gG_x) = g \cdot x ,$$
 
@@ -13,3 +13,24 @@ source:
   first: 195
   last: 201
 references: []
+title: Every transitive action is an action on cosets
+gist: The orbit of a point, with the group acting on it, is the coset space of the stabiliser of that point.
+requires:
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The conclusion is that a certain map is equivariant and is an isomorphism of actions.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The set $G/G_x$ carries the action by left multiplication, and the converse clause is about that
+    action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup whose cosets are used is the stabiliser of the chosen point.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The last sentence is the case in which the orbit is the whole set.
+relations:
+- relation: same-idea-as
+  target: grp.actions.orbit-stabiliser-bijection
+  reason: The map is the same one; that statement says it is a bijection of sets and this one adds that it
+    respects the action of G.

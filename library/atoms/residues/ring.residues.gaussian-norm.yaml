@@ -1,0 +1,16 @@
+id: ring.residues.gaussian-norm
+kind: statement
+cluster: residues
+status: draft
+title: The Gaussian norm
+gist: An integer-valued measure of size converts multiplication of Gaussian integers into ordinary multiplication.
+body: For integers $a,b$ write $z=a+bi$, where $i^2=-1$. These numbers form the commutative ring $\mathbb Z[i]$.
+  Its norm $N(z)=|z|^2=a^2+b^2$ satisfies $N(zw)=N(z)N(w)$ for all Gaussian integers $z,w$.
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: state
+  reason: Identify the operations and identities to inherit from the complex numbers.

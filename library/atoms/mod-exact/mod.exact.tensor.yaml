@@ -1,0 +1,21 @@
+id: mod.exact.tensor
+kind: statement
+cluster: mod-exact
+status: draft
+title: Tensor products preserve the other half
+gist: Tensoring with a fixed module keeps cokernels.
+body: |-
+  Let $R$ be commutative, $M$ an $R$-module and $A\xrightarrow fB\xrightarrow gC\to0$ exact. Then
+  $$A\otimes M\xrightarrow{f\otimes1}B\otimes M\xrightarrow{g\otimes1}C\otimes M\to0$$
+  is exact.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Know exact sequences.
+- atom: mod.tensor.balanced
+  capability: read
+  reason: Know maps that are linear in both arguments.

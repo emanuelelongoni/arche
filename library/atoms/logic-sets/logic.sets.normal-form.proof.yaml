@@ -1,0 +1,45 @@
+id: logic.sets.normal-form.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: Split off the largest power
+gist: The largest power below an ordinal and its factor are determined, and the rest is smaller.
+body: |-
+  *The idea*
+
+  This is division with remainder, as for decimal digits. It ends, because there is no infinite decreasing sequence of ordinals.
+
+  *The argument*
+
+  *Step 1.* If $\beta>\beta_1>\cdots>\beta_k$, then $\rho=\omega^{\beta_1}c_1+\cdots+\omega^{\beta_k}c_k<\omega^\beta$. We use induction on $k$. The sum of the later members is less than $\omega^{\beta_1}$. So $\rho<\omega^{\beta_1}(c_1+1)<\omega^{\beta_1}\omega=\omega^{\beta_1+1}\le\omega^\beta$.
+
+  *Step 2.* A normal form exists. By induction $\gamma\le\omega^\gamma$. So there is a smallest $\gamma$ with $\alpha<\omega^\gamma$. It is not $0$. It is not a limit ordinal, because then $\omega^\gamma$ is the least upper bound of the $\omega^\delta$ with $\delta<\gamma$, which are all at most $\alpha$. So $\gamma=\beta_1+1$ and $\omega^{\beta_1}\le\alpha<\omega^{\beta_1}\omega$. Let $c_1$ be the largest integer with $\omega^{\beta_1}c_1\le\alpha$, and $\alpha=\omega^{\beta_1}c_1+\rho$. Then $\rho<\omega^{\beta_1}$, so $\rho<\alpha$. If $\rho>0$, treat it in the same way. Its exponents are smaller than $\beta_1$. As $\alpha>\rho>\cdots$, the process ends.
+
+  *Step 3.* The rule for the order holds. This gives uniqueness, because then different normal forms have different values. The equal members at the beginning may be left out, since $\sigma+\rho<\sigma+\rho'$ for $\rho<\rho'$. If one form has ended, the claim is clear. If the first exponents are $\beta_1>\beta_1'$, the second form is less than $\omega^{\beta_1}$ by the first step. If they are equal and $c_1>c_1'$, the second form is less than $\omega^{\beta_1}(c_1'+1)\le\omega^{\beta_1}c_1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.sets.normal-form
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\beta>\beta_1>\cdots>\beta_k$, then $\rho=\omega^{\beta_1}c_1+\cdots+\omega^{\beta_k}c_k<\omega^\beta$.
+  title: The rest is small
+- id: s2
+  output: A normal form exists.
+  title: Existence
+- id: s3
+  output: The rule for the order holds.
+  title: Order and uniqueness
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/OrdinalSets/NormalForm.lean
+  declaration: Arche.Lessons.OrdinalSets.NormalForm.normalForm
+  scope: Proves unique nonempty finite normal forms for positive ordinals and first-difference comparison. Bounds
+    tails, takes the least strict power bound, divides by the preceding power and recurses on the remainder.

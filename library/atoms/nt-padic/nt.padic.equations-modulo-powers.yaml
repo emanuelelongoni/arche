@@ -1,0 +1,16 @@
+id: nt.padic.equations-modulo-powers
+kind: statement
+cluster: nt-padic
+status: draft
+title: Solvable modulo every power
+gist: An equation has a p-adic solution as soon as it can be solved modulo each power of p.
+body: Let $f$ be a polynomial in $k$ variables with integer coefficients, and let $p$ be a prime. There is an $x\in\mathbb
+  Z_p^k$ with $f(x)=0$ if and only if for every $n\ge1$ there is a $y\in\mathbb Z^k$ with $f(y)\equiv0\pmod{p^n}$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.inverse-limit
+  capability: read
+  reason: Know that the p-adic integers are compact.

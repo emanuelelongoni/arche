@@ -15,7 +15,7 @@ body: |-
 
   *Step 4: every exponent divisible by the characteristic.* The choice $n = p$ is not special. Let $F$ be any field of characteristic $p$, let $n \ge 1$ be divisible by $p$, and let $K$ be any extension of $F$. Then $n = 0$ in $F$, and step 4 of [[fld.unity.separable-iff.proof]] gives
   $$X^n - 1 = (X - 1)^2 g, \qquad \deg g = n - 2.$$
-  A root $a \ne 1$ in $K$ satisfies $(a - 1)^2 g(a) = 0$ with $a - 1 \ne 0$, so it is a root of $g$. The nonzero polynomial $g$ has at most $n - 2$ roots in $K$. Together with $1$ this makes at most $n - 1$ distinct roots, which is less than $n$. In particular the count $n$ is never reached in an algebraic closure. $\blacksquare$
+  A root $a \ne 1$ in $K$ satisfies $(a - 1)^2 g(a) = 0$ with $a - 1 \ne 0$, so it is a root of $g$. The nonzero polynomial $g$ has at most $n - 2$ roots in $K$ by [[ring.poly.too-many]]. Together with $1$ this makes at most $n - 1$ distinct roots, which is less than $n$. In particular the count $n$ is never reached in an algebraic closure. $\blacksquare$
 
   *What fails.* The polynomial still splits into $p$ linear factors, and they are all equal. The smallest case is $X^2 - 1 = (X - 1)^2$ over $\mathbb{F}_2$, where $-1 = 1$.
 source:
@@ -27,6 +27,9 @@ references:
 - fld.unity.separable-iff
 - fld.unity.separable-iff.proof
 requires:
+- atom: ring.poly.too-many
+  capability: apply
+  reason: Bound the distinct roots left after the double factor is removed.
 - atom: fld.unity.separable-iff
   capability: read
   reason: Identify the condition n ≠ 0 in F, which this example violates.
@@ -65,7 +68,6 @@ relations:
 annotations:
   quoted:
   - 'The power rule for formal derivatives and the binomial theorem. See Polynomial.derivative_X_pow and add_pow.'
-  - 'A nonzero polynomial of degree m over a field has at most m roots. See Polynomial.card_roots_le_degree.'
   - 'A prime dividing a product of integers divides one of the factors. See Nat.Prime.dvd_mul.'
 lean:
   path: lean/Arche/Lessons/RootsOfUnity.lean

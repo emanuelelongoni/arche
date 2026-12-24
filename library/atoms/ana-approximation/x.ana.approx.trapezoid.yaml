@@ -1,0 +1,22 @@
+id: x.ana.approx.trapezoid
+kind: problem
+cluster: ana-approximation
+status: draft
+title: Equal steps for periodic functions
+gist: Show that the simple average of equally spaced values integrates periodic functions with great precision.
+body: Let $f(x)=\sum_{n\in\mathbb Z}c_ne^{2\pi inx}$ with $\sum|c_n|<\infty$, and let $M_N=\frac1N\sum_{k=0}^{N-1}f\bigl(\frac
+  kN\bigr)$. Compute $M_N-\int_0^1f(x)\,dx$. For which trigonometric polynomials is $M_N$ exact?
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know Fourier coefficients.
+exercises:
+- atom: ana.fourier.coefficients
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

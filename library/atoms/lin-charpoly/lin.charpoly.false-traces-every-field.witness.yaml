@@ -1,0 +1,29 @@
+id: lin.charpoly.false-traces-every-field.witness
+kind: witness
+cluster: lin-charpoly
+status: draft
+title: The identity matrix of size p
+gist: In characteristic p the identity of size p has trace zero and never vanishes.
+body: |-
+  Let $K$ be a field of characteristic $p>0$ and let $A=I$ be the identity matrix of size $p$. For every $k\ge1$, $A^k=I$ has trace $p\cdot1=0$ in $K$. But $A^k=I\ne0$ for every $k$, so $A$ is not nilpotent.
+
+  *What is true*
+
+  The theorem [[lin.charpoly.nilpotent-traces]] needs that the numbers $1,2,\ldots,n$ are not $0$ in $K$. The matrix here has the smallest size at which this condition fails.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.charpoly.false-traces-every-field
+requires:
+- atom: lin.charpoly.false-traces-every-field
+  capability: read
+  reason: Test the claim.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/CharPoly/Nilpotent.lean
+  declaration: Arche.Lessons.CharPoly.Nilpotent.identityWitness
+  scope: In positive characteristic p every power of the size-p identity is nonzero with zero trace. All positive
+    integers smaller than p remain nonzero in the field.

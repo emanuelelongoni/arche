@@ -1,0 +1,33 @@
+id: ring.quivers.four-lines.proof
+kind: proof
+cluster: ring-quivers
+status: draft
+title: Three lines fix the coordinates
+gist: A linear map that preserves three different lines is a multiple of the identity.
+body: |-
+  *The idea*
+
+  The position of the fourth line in the coordinates given by the first three cannot be changed.
+
+  *The argument*
+
+  *Step 1.* If $V(\lambda)\cong V(\mu)$, then $\lambda=\mu$. An isomorphism is a linear bijection $g:K^2\to K^2$ that sends each of the four lines to the corresponding one. From the first two lines $g(x,y)=(ax,by)$, and from the third one $a=b$. So $g$ preserves all lines, and $(1,\lambda)$ and $(1,\mu)$ generate the same line.
+
+  *Step 2.* $V(\lambda)$ is indecomposable. Let $V(\lambda)=X\oplus Y$. If $X_0=0$, then $X=0$, since the maps are injective. So for $X,Y\ne0$ both $X_0$ and $Y_0$ are lines. Each $V_i$ is contained in $X_0$ or in $Y_0$. But the first three lines are different, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.quivers.four-lines
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $V(\lambda)\cong V(\mu)$, then $\lambda=\mu$.
+  title: Isomorphisms
+- id: s2
+  output: $V(\lambda)$ is indecomposable.
+  title: Decompositions

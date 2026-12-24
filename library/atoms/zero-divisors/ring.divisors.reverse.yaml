@@ -2,8 +2,8 @@ id: ring.divisors.reverse
 kind: refuted-claim
 cluster: zero-divisors
 status: draft
-body: For P = [1, 0] [0, 0] and N = [0, 0] [1, 0] in the integer matrix ring, the same N witnesses
-  P on both sides.
+body: It is claimed that for P = [1, 0] [0, 0] and N = [0, 0] [1, 0] in the integer matrix ring, the same
+  N witnesses P on both sides.
 source:
   path: library/sources/R.p021-024.divisors.json
   part: reverse
@@ -12,10 +12,12 @@ references:
 requires:
 - atom: ring.divisors.aluffi
   capability: read
-  reason: Check for a nonzero witness on the correct side.
+  reason: Test the order of the candidate and the annihilator independently.
 - atom: ring.divisors.roman
   capability: read
-  reason: Check the additional condition on the candidate.
+  reason: Check whether both specified matrices are nonzero.
 - atom: ring.divisors.rows
   capability: read
-  reason: Keep the two products separate.
+  reason: Read the four bracketed rows of the two matrices.
+title: Reversing a zero matrix product
+gist: A witness to a zero product need not work on the opposite side.

@@ -1,0 +1,22 @@
+id: x.ring.poly.quadratic
+kind: problem
+cluster: polynomial-rings
+status: draft
+title: A quadratic over a commutative ring
+gist: Determine when the ordinary quadratic formula can be used and what its square roots represent.
+body: |-
+  In a commutative ring with identity [[ring.divisors.ring]], suppose $a\ne0$. Under what conditions can the usual quadratic formula be used to solve $ax^2+bx+c=0$? Explain how to obtain all solutions, even when a square root is not unique.
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Take coefficients in a commutative ring which may have zero divisors.
+exercises:
+- atom: ring.poly.quadratic-formula
+  capability: apply
+cue: named
+difficulty:
+- idea

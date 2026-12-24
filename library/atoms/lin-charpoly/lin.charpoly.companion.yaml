@@ -1,0 +1,18 @@
+id: lin.charpoly.companion
+kind: statement
+cluster: lin-charpoly
+status: draft
+title: The companion matrix of a polynomial
+gist: Every monic polynomial is both the characteristic and the minimal polynomial of some matrix.
+body: |-
+  Let $K$ be a field, let $k\ge1$, and let $f(t)=t^k+a_{k-1}t^{k-1}+\cdots+a_1t+a_0$ be a polynomial over $K$. Let $C$ be the $k$ by $k$ matrix with
+  $$Ce_i=e_{i+1}\quad(1\le i<k),\qquad Ce_k=-a_0e_1-a_1e_2-\cdots-a_{k-1}e_k,$$
+  where $e_1,\ldots,e_k$ are the unit columns. It is called the *companion matrix* of $f$. Then $\chi_C=f$ and $\mu_C=f$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Name the two polynomials to be computed.

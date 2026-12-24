@@ -1,0 +1,44 @@
+id: x.ana.gamma.raabe.solution
+kind: solution
+cluster: ana-gamma
+status: draft
+title: Use the symmetry of the interval
+gist: The integral does not change under x to 1 − x, and the reflection formula leaves an integral of a sine.
+body: |-
+  *The answer*
+
+  The integral is $\frac12\ln(2\pi)$. For the proof use that $\Gamma(x)$ and $\Gamma(1-x)$ give the same integral.
+
+  *The argument*
+
+  *Step 1.* The integral $J$ is $\frac12\ln\pi-\frac12S$ with $S=\int_0^1\ln\sin\pi x\,dx$. Near $0$ we have $\ln\Gamma(x)=\ln\Gamma(x+1)-\ln x$, so the integral converges. Near $0$ and $1$ also $\ln\sin\pi x$ has an integral. By [[ana.gamma.reflection]] $2J=\int_0^1\ln\bigl(\Gamma(x)\Gamma(1-x)\bigr)dx=\ln\pi-S$.
+
+  *Step 2.* We have $S=-\ln2$. As $\sin\pi x=2\sin\frac{\pi x}2\cos\frac{\pi x}2$,
+  $$S=\ln2+\int_0^1\ln\sin\frac{\pi x}2dx+\int_0^1\ln\cos\frac{\pi x}2dx.$$
+  The two integrals are equal, by $x\mapsto1-x$. The first one is $2\int_0^{1/2}\ln\sin\pi u\,du=S$, since $\sin\pi u=\sin\pi(1-u)$. So $S=\ln2+2S$, and $J=\frac12\ln\pi+\frac12\ln2=\frac12\ln(2\pi)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ana.gamma.raabe
+requires:
+- atom: ana.gamma.reflection
+  capability: apply
+  reason: Add the integral to its mirror image.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The integral $J$ is $\frac12\ln\pi-\frac12S$ with $S=\int_0^1\ln\sin\pi x\,dx$.
+  title: Reduction to a sine
+- id: s2
+  output: We have $S=-\ln2$.
+  title: The integral of the sine
+lean:
+  path: lean/Arche/Lessons/GammaFunction/Raabe.lean
+  declaration: Arche.Lessons.GammaFunction.Raabe.raabe
+  scope: The proof establishes integrability by the Gamma recurrence and evaluates the mean of log Γ as log(2π)/2.
+    Reflection reduces it to the log-sine integral, evaluated by doubling, symmetry and rescaling.

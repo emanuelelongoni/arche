@@ -1,0 +1,17 @@
+id: prob.entropy.false-condition
+kind: refuted-claim
+cluster: prob-entropy
+status: draft
+title: More knowledge, less dependence
+gist: Conditions reduce entropy, so it seems that they reduce the information that two variables have about each
+  other.
+body: For random variables $X$ and $Y$ on a finite probability space let $I(X;Y)=H(X)-H(X\mid Y)$, and let $I(X;Y\mid
+  Z)=H(X\mid Z)-H(X\mid Y,Z)$. Then always $I(X;Y\mid Z)\le I(X;Y)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Know that a condition does not increase entropy.

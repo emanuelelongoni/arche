@@ -1,0 +1,22 @@
+id: dev.grp.sylow.conjugacy.conjugate-and-counted.check-06
+development: dev.grp.sylow.conjugacy.conjugate-and-counted
+about:
+  atom: grp.sylow.counting.proof-orbit-stabiliser-on-sylows
+capability: explain
+form: locate
+question: |-
+  Here is the proof of the count, step by step. Select every step whose conclusion is reached by means of the conjugacy theorem: either the step cites that theorem, or it uses a formula which an earlier step obtained by citing it.
+locate:
+  proof: grp.sylow.counting.proof-orbit-stabiliser-on-sylows
+  answer: [s1, s3]
+explanation: |-
+  Step 1 cites the conjugacy theorem, to say that the orbit of $S$ under $G$ is all of $\operatorname{Syl}_p(G)$; that is what makes the size of the orbit equal to $n_p$. Step 3 writes $[G : N_G(S)] = n_p$ "using Step 1", so it rests on conjugacy through that step. Step 2 does not: the proof it reports lets only $S$ act on the set of all Sylow $p$-subgroups, and the step says in so many words that it does not use that the action of $G$ is transitive.
+
+  This agrees with what the statement says of its own parts: part 2 does not need the conjugacy theorem, and parts 1 and 3 do.
+lean:
+  path: lean/Arche/Developments/SylowConjugacyConjugateAndCounted/Check06.lean
+  declaration: Arche.Developments.SylowConjugacyConjugateAndCounted.Check06.certificate
+  scope: "Uses conjugacy to identify the orbit with the whole set and carries its index into the tower formula. Proves the congruence separately using the unique fixed point. Does not classify textual citations or prove that no alternative argument exists."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

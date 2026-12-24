@@ -1,0 +1,24 @@
+id: ring.poly.field-independent
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Extending the coefficient field preserves the gcd
+gist: The monic gcd computed in a smaller field is still the gcd after any field extension.
+body: |-
+  Let $F\subseteq E$ be a field extension as in [[fld.tower.extension]]. For $f,g\in F[X]$ write $\iota$ for the coefficient inclusion of [[ring.content.maps]]. With the zero convention of [[ring.poly.gcd-convention]],
+
+  $$\gcd_{E}(\iota f,\iota g)=\iota(\gcd_{F}(f,g)).$$
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Compare the smaller and larger polynomial rings.
+- atom: ring.content.maps
+  capability: read
+  reason: Transport the input coefficients into the extension.
+- atom: ring.poly.gcd-convention
+  capability: read
+  reason: Use the same normalisation in both fields.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []

@@ -1,0 +1,31 @@
+id: dev.grp.actions.n-factorial.small-index.check-02
+development: dev.grp.actions.n-factorial.small-index
+about:
+  atom: grp.actions.n-factorial
+capability: state
+form: blanks
+question: |-
+  Complete the statement so that it holds for every group $G$, every subgroup $H$ of finite index $n$ in $G$, and $N$ the core of $H$.
+blanks:
+  text: |-
+    The index $[G : N]$ is a multiple of {{1}} and divides {{2}}. The index $[H : N]$ divides {{3}}. In all of this the group $G$ {{4}}.
+  items:
+  - options: ["$n - 1$", "$n$", "$|H|$", "$n!$"]
+    answer: 1
+  - options: ["$n$", "$(n-1)!$", "$n!$", "$n^n$"]
+    answer: 2
+  - options: ["$n - 1$", "$n$", "$(n-1)!$", "$|N|$"]
+    answer: 2
+  - options: ["must be finite", "may be infinite"]
+    answer: 1
+explanation: |-
+  These are parts 2 and 3 of the theorem and its closing paragraph: $[G:N]$ is a multiple of $n$ and divides $n!$; $[H:N]$ divides $(n-1)!$; and only the index of $H$ is required to be finite.
+
+  The other options fail in small groups. In a cyclic group of order $3$ the trivial subgroup has $n = 3$ and is its own core, so $[G:N] = 3$, which is not a multiple of $n - 1 = 2$ and not a multiple of $n! = 6$. In $S_3$ the subgroup $A_3$ is normal of index $2$, so it is its own core and $[G:N] = 2$, which is not a multiple of $|H| = 3$. In $S_3$ the subgroup $\lbrace e, (1\,2) \rbrace$ has $n = 3$ and trivial core, because its conjugate by $(1\,3)$ is $\lbrace e, (2\,3) \rbrace$; so $[G:N] = 6$, which divides none of $n = 3$, $(n-1)! = 2$ and $n^n = 27$. In $S_4$ the permutations fixing the point $4$ form a subgroup with $n = 4$ and trivial core, so $[H:N] = 6$, which divides none of $n - 1 = 3$, $n = 4$ and $|N| = 1$.
+lean:
+  path: lean/Arche/Developments/ActionsNFactorialSmallIndex/Check02.lean
+  declaration: Arche.Developments.ActionsNFactorialSmallIndex.Check02.certificate
+  scope: "All three divisibilities for arbitrary finite index. Refutes every wrong numerical option using the trivial subgroup of C3, A3 in S3, and point stabilisers in S3 and S4. The whole subgroup of the infinite group of integers witnesses finite index."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

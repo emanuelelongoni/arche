@@ -1,0 +1,70 @@
+id: comb.matroids.bases.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: Bring two bases closer together
+gist: Exchanges make two members of the family more and more similar without changing their sizes.
+body: |-
+  *The idea*
+
+  Among all pairs that might violate the claim take one in which the two sets are as similar as possible. An exchange makes them more similar, a contradiction.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $|B|<|B'|$, one could enlarge $B$ by the third rule. So all bases have the same size. The set $B-x$ is independent and smaller than $B'$. So there is $y\in B'\setminus(B-x)$ such that $B-x+y$ is independent. As $x\notin B'$, we have $y\ne x$ and $y\notin B$. The set has as many elements as $B$, so it is a basis.
+
+  *Step 2.* All members of $\mathcal B$ in (b) have the same number of elements. Otherwise choose $B,B'\in\mathcal B$ with $|B|>|B'|$ such that $|B\setminus B'|$ is as small as possible. There is $x\in B\setminus B'$. Take $y$ as in the condition. The set $B-x+y$ has as many elements as $B$, and fewer of them are outside $B'$. This is a contradiction.
+
+  *Step 3.* The subsets of members of $\mathcal B$ satisfy the exchange rule (3). Let $A$ and $C$ be such subsets with $|A|<|C|$, and suppose that no $A+c$ with $c\in C\setminus A$ is such a subset. Choose $B_1,B_2\in\mathcal B$ with $A\subseteq B_1$ and $C\subseteq B_2$ such that $|B_2\setminus(C\cup B_1)|$ is as small as possible.
+
+  An element of $C\cap B_1$ is in $A$, because otherwise it could be added to $A$ inside $B_1$. So $C\setminus B_1=C\setminus A$.
+
+  The set $B_2\setminus(C\cup B_1)$ is empty. For an element $x$ of it there would be $y\in B_1\setminus B_2$ with $B_2-x+y\in\mathcal B$. This set contains $C$ and is a better choice. So $B_2\setminus B_1=C\setminus A$.
+
+  The set $B_1\setminus(A\cup B_2)$ is empty too. For an element $x$ of it there would be $y\in B_2\setminus B_1=C\setminus A$ with $B_1-x+y\in\mathcal B$. This set contains $A+y$, a contradiction. So $B_1\setminus B_2=A\setminus B_2\subseteq A\setminus C$.
+
+  By the second step $|B_1\setminus B_2|=|B_2\setminus B_1|$. So $|C\setminus A|\le|A\setminus C|$ and $|C|\le|A|$, a contradiction.
+
+  *Step 4.* The family $\mathcal B$ belongs to exactly one matroid. The subsets of its members satisfy the first two rules, since $\mathcal B$ is not empty, and the third one by the third step. As all members have the same size, none is contained in another one. So the bases are the members of $\mathcal B$. In every matroid the independent sets are the subsets of the bases. So there is only one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.bases
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Bases of a matroid
+- id: s2
+  output: All members of $\mathcal B$ in (b) have the same number of elements.
+  title: Equal sizes
+- id: s3
+  output: The subsets of members of $\mathcal B$ satisfy the exchange rule (3).
+  title: The exchange rule
+  after:
+  - s2
+- id: s4
+  output: The family $\mathcal B$ belongs to exactly one matroid.
+  title: One matroid
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The family $\mathcal B$ is not empty.
+  used_in:
+  - s4
+- hypothesis: The exchange condition holds in $\mathcal B$.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Matroids/Bases.lean
+  declaration: Arche.Lessons.Matroids.Bases.bases
+  scope: Augmentation gives equal basis sizes and exchange. Conversely, minimizing the two specified differences
+    gives equal sizes and augmentation for subsets of family members, then maximality and extension give the prescribed
+    bases and uniqueness.

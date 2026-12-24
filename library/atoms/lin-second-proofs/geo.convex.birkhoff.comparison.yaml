@@ -1,0 +1,18 @@
+id: geo.convex.birkhoff.comparison
+kind: comparison
+cluster: lin-second-proofs
+status: draft
+title: Cycles or a matching
+gist: One proof moves a matrix that is not a permutation in two directions, the other one removes permutations one
+  by one.
+body: |-
+  [[geo.convex.birkhoff.proof]] looks for the extreme points of the set of all doubly stochastic matrices. If some entry lies strictly between $0$ and $1$, there is a cycle of such entries, along which one can add and subtract a small number. So the matrix is not extreme. The decomposition then comes from the general theory of convex sets.
+
+  [[geo.convex.birkhoff.proof-by-hall]] does not use convexity. It gives the decomposition directly, with at most $n^2$ permutations, and it works for integers too: a matrix of integers $\ge0$ whose rows and columns all have the sum $r$ is a sum of $r$ permutation matrices. For matrices with the entries $0$ and $1$ this is the theorem that a regular bipartite graph splits into matchings.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+compares:
+- geo.convex.birkhoff.proof
+- geo.convex.birkhoff.proof-by-hall

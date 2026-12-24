@@ -1,0 +1,20 @@
+id: ring.quivers.dynkin
+kind: statement
+cluster: ring-quivers
+status: draft
+title: The graphs with a positive form
+gist: Only two series and three single graphs are possible.
+body: |-
+  Let $\Gamma$ be a connected finite graph, where several edges between two vertices and edges from a vertex to itself are admitted, and let $q(x)=\sum x_i^2-\sum_{\{i,j\}}x_ix_j$, where the second sum is over all edges. Then $q(x)>0$ for all real $x\ne0$ if and only if $\Gamma$ is one of the following graphs.
+
+  $A_n$ with $n\ge1$: a path with $n$ vertices.
+
+  $D_n$ with $n\ge4$, $E_6$, $E_7$, $E_8$: three paths with $p$, $q$ and $r$ vertices that have exactly one common vertex, an end of each, where $(p,q,r)$ is $(2,2,n-2)$, $(2,3,3)$, $(2,3,4)$ or $(2,3,5)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.quivers.tits-form
+  capability: read
+  reason: Know the quadratic form of a graph.

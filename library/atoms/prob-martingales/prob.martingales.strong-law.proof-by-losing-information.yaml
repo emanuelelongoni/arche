@@ -1,0 +1,44 @@
+id: prob.martingales.strong-law.proof-by-losing-information
+kind: proof
+cluster: prob-martingales
+status: draft
+title: Forget the order
+gist: The mean of the first variables is the best estimate of the first one if one knows only the sums.
+body: |-
+  *The idea*
+
+  (Doob) If only the sum $S_n$ is known, all $n$ variables have the same estimate, and the estimates add up to $S_n$.
+
+  *The argument*
+
+  Let $S_n=X_1+\cdots+X_n$, and let $\mathcal F_n$ be the smallest $\sigma$-algebra for which $S_n,S_{n+1},\ldots$ are measurable. This is also the one for $S_n,X_{n+1},X_{n+2},\ldots$. Clearly $\mathcal F_{n+1}\subseteq\mathcal F_n$.
+
+  *Step 1.* $E(X_1\mid\mathcal F_n)=\frac{S_n}n$. The sequences $(X_i,S_n,X_{n+1},X_{n+2},\ldots)$ for $i=1,\ldots,n$ all have the same distribution, since the $X_j$ can be exchanged. So $E(X_i1_A)=E(X_11_A)$ for $A\in\mathcal F_n$, and $E(X_i\mid\mathcal F_n)=E(X_1\mid\mathcal F_n)$. The sum of these for $i\le n$ is $E(S_n\mid\mathcal F_n)=S_n$.
+
+  *Step 2.* $\frac{S_n}n\to E(X_1)$ almost surely. By [[prob.martingales.reverse]] $\frac{S_n}n$ converges almost surely and in the mean to some $Y$. For each $m$ also $\frac{X_{m+1}+\cdots+X_n}n\to Y$. So the events $\{Y\le y\}$ are tail events, up to events of probability $0$, and have the probability $0$ or $1$. So $Y$ is almost surely a constant. As the convergence is one in the mean, the constant is $\lim E\bigl(\frac{S_n}n\bigr)=E(X_1)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.martingales.strong-law
+requires:
+- atom: prob.martingales.reverse
+  capability: apply
+  reason: Let the information decrease.
+- atom: prob.limits.zero-one
+  capability: apply
+  reason: Show that the limit is a constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $E(X_1\mid\mathcal F_n)=\frac{S_n}n$.
+  title: The mean as an estimate
+- id: s2
+  output: $\frac{S_n}n\to E(X_1)$ almost surely.
+  title: The limit
+  after:
+  - s1

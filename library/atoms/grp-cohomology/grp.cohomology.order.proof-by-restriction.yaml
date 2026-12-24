@@ -1,0 +1,39 @@
+id: grp.cohomology.order.proof-by-restriction
+kind: proof
+cluster: grp-cohomology
+status: draft
+title: Go to the trivial subgroup and back
+gist: The trivial group has no cohomology in positive degrees, and going there and back multiplies by the index.
+body: |-
+  *The idea*
+
+  Multiplication by $|G|$ goes through a group that is zero.
+
+  *The argument*
+
+  *Step 1.* The claim holds. Let $H=1$. Its index is $|G|$, and $H^n(1,A)=0$ for $n\ge1$. By [[grp.cohomology.corestriction]] $|G|c=\operatorname{cor}(\operatorname{res}c)=\operatorname{cor}(0)=0$ for $c\in H^n(G,A)$. If multiplication by $|G|$ is a bijection of $A$, it is also one of $H^n(G,A)$, so $H^n(G,A)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.cohomology.order
+compares:
+- grp.cohomology.order.proof
+requires:
+- atom: grp.cohomology.corestriction
+  capability: apply
+  reason: Compose restriction and corestriction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds.
+  title: The trivial subgroup
+lean:
+  path: lean/Arche/Lessons/Cohomology/OrderByRestriction.lean
+  declaration: Arche.Lessons.Cohomology.OrderByRestriction.byRestriction
+  scope: Restriction to the trivial subgroup forgets equivariance in the Shapiro model. Corestricting a primitive
+    gives the index multiple as a boundary, and bijective scalar multiplication allows division.

@@ -1,0 +1,68 @@
+id: ana.deriv.newton.proof
+kind: proof
+cluster: ana-derivative
+status: draft
+title: The error of the tangent
+gist: Taylor's formula with centre at the current point gives the new error exactly.
+body: |-
+  *The idea*
+
+  One step follows the tangent at $x$ to its zero. The tangent differs from $f$ by a term with $(z-x)^2$. So the new point misses $z$ by a multiple of $(z-x)^2$.
+
+  *The argument*
+
+  *Step 1.* There are $\delta_0>0$, $m>0$ and $M$ with $|f'(x)|\ge m$ and $|f''(x)|\le M$ for $|x-z|\le\delta_0$. The function $f'$ is continuous with $f'(z)\ne0$, so $|f'(x)|\ge\frac12|f'(z)|$ near $z$. On a closed interval around $z$ the continuous function $f''$ is bounded [[ana.cont.extreme]].
+
+  *Step 2.* If $|x-z|\le\delta_0$ and $x'=x-\frac{f(x)}{f'(x)}$, then $|x'-z|\le K|x-z|^2$ with $K=\frac{M+1}{2m}$. For $x=z$ we have $x'=z$. For $x\ne z$ [[ana.deriv.taylor]] with the centre $x$ gives $\xi$ with
+  $$0=f(z)=f(x)+f'(x)(z-x)+\tfrac12f''(\xi)(z-x)^2.$$
+  Divide by $f'(x)$. This gives $x'-z=\frac{f''(\xi)}{2f'(x)}(z-x)^2$.
+
+  *Step 3.* With $\delta=\min\bigl(\delta_0,\frac1{2K}\bigr)$ all $x_k$ stay within $\delta$ of $z$ and converge to $z$. If $|x_k-z|\le\delta$, the second step gives $|x_{k+1}-z|\le K\delta|x_k-z|\le\frac12|x_k-z|$. So by induction $|x_k-z|\le2^{-k}\delta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.deriv.newton
+requires:
+- atom: ana.deriv.taylor
+  capability: apply
+  reason: Write the value at the zero with the centre at the current point.
+- atom: ana.cont.extreme
+  capability: apply
+  reason: Bound the second derivative near the zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $\delta_0>0$, $m>0$ and $M$ with $|f'(x)|\ge m$ and $|f''(x)|\le M$ for $|x-z|\le\delta_0$.
+  title: Bounds near the zero
+- id: s2
+  output: If $|x-z|\le\delta_0$ and $x'=x-\frac{f(x)}{f'(x)}$, then $|x'-z|\le K|x-z|^2$ with $K=\frac{M+1}{2m}$.
+  title: One step
+  after:
+  - s1
+- id: s3
+  output: With $\delta=\min\bigl(\delta_0,\frac1{2K}\bigr)$ all $x_k$ stay within $\delta$ of $z$ and converge to
+    $z$.
+  title: All steps
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f(z)=0$.
+  used_in:
+  - s2
+- hypothesis: $f'(z)\ne0$.
+  used_in:
+  - s1
+- hypothesis: $f''$ is continuous.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Derivatives/Newton.lean
+  declaration: Arche.Lessons.Derivatives.Newton.newton
+  scope: For a simple zero of a C² function on an open set, compact local bounds and Taylor’s formula with Lagrange
+    remainder give the quadratic error estimate. The geometric bound keeps every iterate in the domain with nonzero
+    derivative and proves convergence, covering open intervals in particular.

@@ -1,0 +1,16 @@
+id: lin.positive.powers-vanish
+kind: statement
+cluster: lin-positive
+status: draft
+title: When the powers of a matrix tend to zero
+gist: Repeating a linear map makes everything disappear exactly when all eigenvalues lie inside the unit circle.
+body: Let $A$ be a complex $n$ by $n$ matrix. All entries of $A^k$ tend to $0$ as $k\to\infty$ if and only if every
+  eigenvalue $\lambda$ of $A$ satisfies $|\lambda|<1$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Know the characteristic polynomial, whose roots are the eigenvalues.

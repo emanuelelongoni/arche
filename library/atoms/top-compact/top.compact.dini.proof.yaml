@@ -1,0 +1,49 @@
+id: top.compact.dini.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: The good sets grow
+gist: The sets on which the error is small are open, grow and cover the space, so one of them is everything.
+body: |-
+  *The idea*
+
+  At each point the error is small from some index on. Because the errors decrease, a finite covering by good sets is a single good set.
+
+  *The argument*
+
+  *Step 1.* The number $N$ exists. Let $U_n$ be the set of all $x$ with $f(x)-f_n(x)<\varepsilon$. It is open, because $f$ and $f_n$ are continuous. We have $U_1\subseteq U_2\subseteq\cdots$, since the $f_n$ increase. These sets cover $X$, because $f_n(x)\to f(x)$. Finitely many of them cover $X$, so $U_N=X$ for some $N$. For $n\ge N$ we have $U_n\supseteq U_N$. $\blacksquare$
+
+  *Remarks*
+
+  All conditions are needed. On $[0,1]$ the functions $-x^n$ increase to a limit that is not continuous at $1$, and the errors do not become uniformly small.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.dini
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $N$ exists.
+  title: An increasing covering
+hypotheses:
+- hypothesis: $X$ is compact.
+  used_in:
+  - s1
+- hypothesis: The sequence increases.
+  used_in:
+  - s1
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/Dini.lean
+  declaration: Arche.Lessons.CompactSpaces.Dini.uniformError
+  scope: The supremum of the indices in a finite subcover by increasing open error sets gives the uniform bound,
+    including on the empty space. The separate remark about discontinuous limits is outside the certificate.

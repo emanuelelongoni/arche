@@ -1,0 +1,22 @@
+id: logic.forcing.ccc
+kind: statement
+cluster: logic-forcing
+status: draft
+title: Finite functions satisfy the chain condition
+gist: Among uncountably many finite functions with values zero and one there are always two that agree where both
+  are defined.
+body: |-
+  Let $I$ be a set and $J$ a countable set. Every uncountable subset of $\operatorname{Fn}(I,J)$ contains an uncountable subset whose elements are pairwise compatible. In particular $\operatorname{Fn}(I,J)$ satisfies the countable chain condition, however large $I$ is.
+
+  If $J$ is uncountable and $I\ne\emptyset$, this is false: the functions defined only at one point $i\in I$ are an uncountable antichain.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.order
+  capability: read
+  reason: Know antichains and the order of finite functions.
+- atom: set.size.delta-system
+  capability: read
+  reason: Know uncountable families of finite sets with a common root.

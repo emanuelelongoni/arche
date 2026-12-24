@@ -1,0 +1,22 @@
+id: ring.fractions.gaussian
+kind: statement
+cluster: fractions
+status: draft
+title: The Gaussian rationals
+gist: Dividing Gaussian integers inside the complex numbers gives precisely the numbers with rational real
+  and imaginary parts.
+body: |-
+  Inside $\mathbb C$ let $i^2=-1$ and let $\mathbb Z[i]=\{a+bi:a,b\in\mathbb Z\}$ be the Gaussian integers [[ring.residues.gaussian-norm]]. Their smallest containing subfield is
+  $$\mathbb Q[i]=\{x+yi:x,y\in\mathbb Q\}.$$
+  On the fraction classes of [[ring.fractions.field]], complex division gives an isomorphism $\operatorname{Frac}(\mathbb Z[i])\to\mathbb Q[i]$ fixing the Gaussian integers.
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.gaussian-norm
+  capability: read
+  reason: Identify the subring of complex numbers with integral real and imaginary parts.
+- atom: ring.fractions.field
+  capability: read
+  reason: Use the abstract fraction field of the Gaussian integer domain.

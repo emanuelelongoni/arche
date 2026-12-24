@@ -1,0 +1,28 @@
+id: dev.grp.cosets.product-formula.size.check-08
+development: dev.grp.cosets.product-formula.size
+about:
+  atom: grp.cosets.product-is-subgroup
+capability: recognise
+form: match
+question: |-
+  In each case $H$ and $K$ are subgroups of a finite group $G$, and only four numbers are known. Match each case with what the numbers allow you to conclude.
+match:
+  left:
+  - "$|G| = 24$, $|H| = 8$, $|K| = 6$, $|H \\cap K| = 2$"
+  - "$|G| = 24$, $|H| = 6$, $|K| = 6$, $|H \\cap K| = 2$"
+  - "$|G| = 8$, $|H| = 2$, $|K| = 2$, $|H \\cap K| = 1$"
+  right: ["HK is not a subgroup", "the numbers do not decide", "HK is all of G"]
+  answer: [2, 0, 1]
+explanation: |-
+  First case: $|HK| = 8 \cdot 6 / 2 = 24 = |G|$, so $HK = G$.
+
+  Second case: $|HK| = 6 \cdot 6 / 2 = 18$, which does not divide $24$. By Lagrange's theorem $HK$ is not a subgroup.
+
+  Third case: $|HK| = 4$, which divides $8$, so divisibility raises no objection; and these four numbers settle nothing. In $D_4$ take $H = \lbrace e, s \rbrace$. With $K = \lbrace e, sr^2 \rbrace$ the set $HK = \lbrace e, s, sr^2, r^2 \rbrace$ is a subgroup. With $K = \lbrace e, sr \rbrace$ the set $HK = \lbrace e, s, sr, r \rbrace$ is not, since it contains $r$ and not $r^2$. The four numbers are the same in both.
+lean:
+  path: lean/Arche/Developments/ProductFormulaSize/Check08.lean
+  declaration: Arche.Developments.ProductFormulaSize.Check08.certificate
+  scope: "Case 1: for every group of order 24 and subgroups with |H| = 8, |K| = 6, |H ⊓ K| = 2, HK is the whole group. Case 2: with |H| = |K| = 6, |H ⊓ K| = 2 in a group of order 24, HK is the carrier of no subgroup. Case 3: in DihedralGroup 4, H = {1, sr 0} with K = {1, sr 2} and with K = {1, sr 1} both have the four numbers 8, 2, 2, 1; HK = {1, sr 0, sr 2, r 2} is a subgroup in the first and HK = {1, sr 0, sr 1, r 1} is the carrier of none in the second. So each case has exactly one of the three verdicts."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

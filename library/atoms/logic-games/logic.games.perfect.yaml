@@ -1,0 +1,25 @@
+id: logic.games.perfect
+kind: statement
+cluster: logic-games
+status: draft
+title: Closed sets are countable or as large as the continuum
+gist: A closed set consists of a countable part and a part without isolated points, and the second part contains
+  a copy of Cantor's set.
+body: |-
+  Let $X$ be a Polish space. A closed set $P\subseteq X$ is *perfect* if it has no isolated points.
+
+  (a) (Cantor and Bendixson) Every closed $F\subseteq X$ is a union $P\cup C$ of a perfect set $P$ and a countable set $C$ without common points.
+
+  (b) If $P$ is perfect and not empty, there is a continuous injective map $\{0,1\}^{\mathbb N}\to P$. So each closed set is countable or has as many elements as $\mathbb R$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.games.space
+  capability: read
+  reason: Know Polish spaces.
+relations:
+- relation: contrasts-with
+  target: logic.sets.sierpinski-plane
+  reason: For general subsets of the line the question for sizes in between cannot be decided.

@@ -1,0 +1,24 @@
+id: top.trace.interval-uncountable.comparison
+kind: comparison
+cluster: ana-line
+status: draft
+title: Points, digits or lengths
+gist: The interval is too large in three different senses.
+body: |-
+  The proof by nested intervals [[top.trace.interval-uncountable.proof-nested-intervals]] was Cantor's first, in 1874, in a slightly different form. It uses only the order and completeness. Baire's theorem generalises it: points are replaced by closed sets without interior.
+
+  The diagonal proof [[top.trace.interval-uncountable.proof-diagonal]] is mainly a statement about sequences of zeros and ones. The same change of the diagonal shows that every set has more subsets than elements. The real numbers enter only through their digits.
+
+  The proof by total length [[top.trace.interval-uncountable.proof-total-length]] says more than that a point is missing. The points of a list can be covered by intervals of arbitrarily small total length. So a countable set is negligible for measuring lengths. This is the beginning of measure theory.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- top.trace.interval-uncountable.proof-nested-intervals
+- top.trace.interval-uncountable.proof-diagonal
+- top.trace.interval-uncountable.proof-total-length
+requires:
+- atom: top.trace.interval-uncountable
+  capability: read
+  reason: Know that no list contains all numbers of an interval.

@@ -2,8 +2,10 @@ id: ring.reduction.root
 kind: definition
 cluster: ring-reduction
 status: draft
-body: To evaluate a polynomial at a field element, substitute it for X and perform the indicated
-  operations. A root is an input giving zero.
+body: To evaluate a polynomial [[ring.content.polynomials]] at an element of a field [[ring.witt.field]]
+  containing the coefficients, substitute it for $X$ and perform the indicated operations. A **root**
+  is an input giving zero. For instance, for $p=X^2-4$ we have $p(-2)=(-2)^2-4=0$, so $-2$ is a root over
+  $\mathbb Q$.
 source:
   path: library/sources/A.p302-305.binary.json
   part: root
@@ -16,3 +18,5 @@ requires:
 - atom: ring.content.polynomials
   capability: read
   reason: Read the formal coefficients and exponents before substitution.
+title: Evaluation and roots in a field
+gist: A field element is a root precisely when substituting it gives zero.

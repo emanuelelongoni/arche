@@ -1,0 +1,49 @@
+id: cat.monads.power-sets.proof
+kind: proof
+cluster: cat-monads
+status: draft
+title: The order is contained in the suprema of pairs
+gist: Define the order by saying that the supremum of two elements is the larger one, and check that the given rule
+  is a supremum for it.
+body: |-
+  *The idea*
+
+  In an order $x\le y$ means $\sup\{x,y\}=y$.
+
+  *The argument*
+
+  *Step 1.* The laws of a monad are the rules $\bigcup_i\bigcup\mathcal A_i=\bigcup\bigcup_i\mathcal A_i$ and $\bigcup_{x\in A}\{x\}=A=\bigcup\{A\}$. For an order with all suprema $\sup\{x\}=x$, and the supremum of the suprema of sets $A_i$ is the supremum of $\bigcup A_i$. So $\sup$ is a structure of an algebra.
+
+  *Step 2.* Let $a:PX\to X$ be a structure of an algebra, and let $x\le y$ mean $a(\{x,y\})=y$. This is a partial order, and $a(A)$ is the supremum of $A$. We use the law $a(\{a(A_i):i\in I\})=a(\bigcup A_i)$ and $a(\{x\})=x$. The relation is reflexive and antisymmetric. If $x\le y\le z$, then $a(\{x,z\})=a(\{a\{x\},a\{y,z\}\})=a(\{x,y,z\})=a(\{a\{x,y\},a\{z\}\})=a(\{y,z\})=z$. For $x\in A$ we have $a(\{x,a(A)\})=a(\{x\}\cup A)=a(A)$, so $x\le a(A)$. If $x\le y$ for all $x\in A$, then $a(A\cup\{y\})=a\bigl(\{y\}\cup\bigcup_{x\in A}\{x,y\}\bigr)=a(\{y\})=y$, because each of the sets has the value $y$. So $a(\{a(A),y\})=y$ and $a(A)\le y$.
+
+  *Step 3.* The categories are isomorphic. By the second step an algebra comes from its order. An order with all suprema is the one defined by $\sup$. A map $f$ is an arrow of algebras exactly if $f(\sup A)=\sup f(A)$ for all $A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: cat.monads.power-sets
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The laws of a monad are the rules $\bigcup_i\bigcup\mathcal A_i=\bigcup\bigcup_i\mathcal A_i$ and $\bigcup_{x\in
+    A}\{x\}=A=\bigcup\{A\}$.
+  title: From orders to algebras
+- id: s2
+  output: Let $a:PX\to X$ be a structure of an algebra, and let $x\le y$ mean $a(\{x,y\})=y$.
+  title: From algebras to orders
+- id: s3
+  output: The categories are isomorphic.
+  title: Both ways
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Monads/PowerSets.lean
+  declaration: Arche.Lessons.Monads.PowerSets.certificate
+  scope: Checks direct image, singleton and union laws and recovers the order from pairs, including the empty supremum.
+    The concrete isomorphism is expressed by inverse structure assignments on each carrier and identical morphism
+    predicates, without bundled category objects.

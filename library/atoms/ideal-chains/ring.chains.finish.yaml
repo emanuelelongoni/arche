@@ -2,7 +2,8 @@ id: ring.chains.finish
 kind: statement
 cluster: ideal-chains
 status: draft
-body: In a Noetherian ring every two-sided ideal is finitely generated.
+body: |-
+  In a Noetherian ring [[ring.chains.conditions]] every two-sided ideal is finitely generated [[ring.chains.generation]]. The generators may depend on the ideal.
 source:
   path: library/sources/R.p183-186.chains.json
   part: finish
@@ -19,3 +20,5 @@ relations:
 - relation: same-idea-as
   target: grp.series.max-iff-subgroups-finitely-generated
   reason: The missing element must enlarge a generated subobject. Here it generates an ideal.
+title: Noetherian rings have finite ideal generators
+gist: ACC forces every two-sided ideal to have a finite generating set.

@@ -1,0 +1,24 @@
+id: ring.seq.interval
+kind: statement
+cluster: sequence-rings
+status: draft
+title: Continuous functions on a closed interval
+gist: Continuous real functions on a closed interval form a commutative subring of the full pointwise function
+  ring.
+body: Let $a,b\in\mathbb R$ with $a\le b$. In the pointwise ring [[ring.divisors.functions]] of all functions
+  $[a,b]\to\mathbb R$, the continuous functions form a commutative [[ring.commutative]] subring [[ring.seq.roman]]
+  with the same identity. Denote it by $C([a,b])$.
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.functions
+  capability: read
+  reason: Use pointwise products on the interval.
+- atom: ring.commutative
+  capability: read
+  reason: Check that products commute as real products.
+- atom: ring.seq.roman
+  capability: read
+  reason: Keep the constant function $1$ in the subring.

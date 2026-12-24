@@ -1,0 +1,24 @@
+id: dev.grp.homs.correspondence.subgroups-of-a-quotient.check-08
+development: dev.grp.homs.correspondence.subgroups-of-a-quotient
+about:
+  atom: grp.homs.correspondence-for-surjections.proof-image-preimage-formulas
+capability: explain
+form: locate
+question: |-
+  Here is the proof of the theorem on surjections, step by step. Select each step whose own argument uses that $f$ maps $G$ onto the whole of $Q$. Do not select a step only because it relies on an earlier step that does. Note also that the map from $K$ to $f(K)$ in Step 8 is onto whatever $f$ is.
+locate:
+  proof: grp.homs.correspondence-for-surjections.proof-image-preimage-formulas
+  answer: [s3, s9]
+explanation: |-
+  Step 3 uses it: $f(f^{-1}(B)) = B \cap \operatorname{im} f$ for every homomorphism, and this is $B$ because $\operatorname{im} f = Q$. Step 9 uses it for its second claim: the normality clause is applied with $K = G$, and $f(G) = Q$ is what turns "normal in $f(G)$" into "normal in $Q$".
+
+  No other step calls on it. Step 1 holds for every homomorphism. Step 2 uses that $A$ contains the kernel, which is the other hypothesis. Step 4 puts Steps 2 and 3 together. Step 5 uses that $A \mapsto f(A)$ is injective and reflects inclusion on the subgroups containing $N$, which comes from Step 2. Step 6 applies the fact about order isomorphisms to the lattice isomorphism of part 1; it relies on Step 3 through Step 4 and adds no use of its own. Steps 7 and 8 work with $(\ast)$, which is $H = f^{-1}(f(H))$ and comes from Step 2; in Step 8 the homomorphism $f_K : K \to f(K)$ is onto its codomain by the way it is defined, and the projection $\rho$ is onto as every projection is.
+
+  So in part 1 surjectivity is spent once, on the round trip that starts in $Q$. That is the round trip the witness of the next claim breaks.
+lean:
+  path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check08.lean
+  declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check08.certificate
+  scope: "For any group homomorphism, preimages contain the kernel, the source round trip fixes subgroups above it, and relative coset spaces and normality correspond there. The target round trip fixes every subgroup iff the map is onto, equivalently its range is top. Does not assign uses to prose steps or certify the entire nine-step proof."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

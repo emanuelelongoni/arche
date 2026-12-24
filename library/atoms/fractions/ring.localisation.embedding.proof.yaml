@@ -1,0 +1,81 @@
+id: ring.localisation.embedding.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Detect lost elements before division
+gist: A denominator annihilating a nonzero difference identifies two distinct inputs under the canonical map.
+body: |-
+  *The idea*
+
+  The denominator $1$ gives an immediate candidate for the map. Whether it loses information depends on the witnesses for equality. In comparing two images, the cross-product difference is exactly the difference of the original elements. Thus one denominator killing that difference is enough to identify them.
+
+  *The argument*
+
+  *Step 1.* The function $\phi$ is a unital ring map. With both denominators equal to $1$, [[ring.localisation.arithmetic]] gives
+  $$\phi(a\pm b)=\frac{a\pm b}1=\phi(a)\pm\phi(b),\qquad \phi(ab)=\frac{ab}1=\phi(a)\phi(b).$$
+  The images of $0,1$ are $0/1,1/1$, the target constants. This verifies [[ring.forced.map]].
+
+  *Step 2.* The kernel consists of the elements killed by at least one member of $M$. By [[ring.forced.kernel]] the test is equality with zero. Applying [[ring.localisation.relation]] gives
+  $$a\in\ker\phi\iff a/1=0/1\iff(\exists s\in M)\ sa=0.$$
+  By [[ring.maps.injective]], $\phi$ is injective exactly when this kernel contains only zero.
+
+  *Step 3.* Injectivity holds precisely under the stated alternatives. A map from the zero ring has a single input, so it is injective. Otherwise $1\ne0$. If $0\in M$, it kills $1$. A zero divisor in $M$ also kills a nonzero element by [[ring.divisors.roman]]. In either case the kernel is nontrivial. Conversely, if $sa=0$ for $s\in M$ and $a\ne0$, then either $s=0$ or $s$ is a zero divisor. Excluding both possibilities makes the kernel trivial, as required. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.injective
+  capability: apply
+  reason: Test the unital ring map for injectivity by its kernel.
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Compute the constants, sums, products and differences with denominator $1$.
+- atom: ring.forced.map
+  capability: apply
+  reason: Recognise the unital ring map from the preservation laws.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Identify the kernel with the inputs whose image is zero.
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Read the witness equation when both denominators equal $1$.
+- atom: ring.divisors.roman
+  capability: apply
+  reason: Separate the zero multiplier from nonzero elements that annihilate a nonzero input.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: laws
+  title: Preserve the ring operations
+  output: The function $\phi$ is a unital ring map.
+- id: kernel
+  title: Identify the zero fibre
+  output: The kernel consists of the elements killed by some member of $M$. Injectivity means this kernel is zero.
+  after:
+  - laws
+- id: characterise
+  title: Separate zero from the zero divisors
+  output: Injectivity holds precisely under the stated alternatives.
+  after:
+  - kernel
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - laws
+  - kernel
+  - characterise
+- hypothesis: The denominator set contains $1$ and is closed under products.
+  used_in:
+  - laws
+  - kernel
+  - characterise
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationTests.lean
+  declaration: Arche.Rings.LocalisationTests.canonical
+  scope: natural gives the ring homomorphism, killed identifies its kernel and criterion treats both the subsingleton
+    source and the nontrivial case using Arche.RingMapTests.injective.
+proves: ring.localisation.embedding

@@ -1,0 +1,16 @@
+id: prob.concentration.false-pairwise
+kind: refuted-claim
+cluster: prob-concentration
+status: draft
+title: Independence in pairs is enough
+gist: Chebyshev's inequality needs only pairs, so perhaps the much better exponential bounds do too.
+body: There is $c>0$ such that for all $n\ge1$ and all random variables $X_1,\ldots,X_n$ with the values $1$ and
+  $-1$, mean $0$ and any two of them independent, $P(X_1+\cdots+X_n\ge t)\le e^{-ct^2/n}$ for all $t\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.hoeffding
+  capability: read
+  reason: Know the exponential bound for independent variables.

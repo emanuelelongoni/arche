@@ -1,0 +1,45 @@
+id: x.comb.tableaux.two-walkers.solution
+kind: solution
+cluster: comb-tableaux
+status: draft
+title: Remove the first and the last step
+gist: The first steps and the last steps are determined, and in between there are two paths that do not meet.
+body: |-
+  *The answer*
+
+  There are $\displaystyle\binom{2n-2}{n-1}^2-\binom{2n-2}n^2$ pairs.
+
+  *The argument*
+
+  *Step 1.* The upper walk begins with a step to $(0,1)$ and ends with one from $(n-1,n)$. The lower one goes over $(1,0)$ and $(n,n-1)$. So one has to count the pairs of paths from $a_1=(0,1)$ to $b_1=(n-1,n)$ and from $a_2=(1,0)$ to $b_2=(n,n-1)$ without common points. A path from $a_1$ to $b_2$ always meets a path from $a_2$ to $b_1$: on the diagonals $x+y=s$ the first one begins above and ends below the second one, and with each step the distance on the diagonal changes by $0$ or $\pm1$ places. So for some $s$ it is $0$.
+
+  *Step 2.* By [[comb.tableaux.paths]] the number is the determinant. From $a_1$ to $b_1$ one makes $n-1$ steps in each direction, and the same from $a_2$ to $b_2$. From $a_1$ to $b_2$ one makes $n$ steps to the right and $n-2$ upwards, and from $a_2$ to $b_1$ it is the other way round. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.comb.tableaux.two-walkers
+requires:
+- atom: comb.tableaux.paths
+  capability: apply
+  reason: Count families of two paths by a determinant.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The upper walk begins with a step to $(0,1)$ and ends with one from $(n-1,n)$.
+  title: The new ends
+- id: s2
+  output: By [[comb.tableaux.paths]] the number is the determinant.
+  title: The determinant
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/TableauxAndPaths/TwoWalkers.lean
+  declaration: Arche.Lessons.TableauxAndPaths.TwoWalkers.certificate
+  scope: Interior step subsets encode walks with the forced first steps and a possible final step. Diagonal order
+    forces the final steps and excludes crossed pairs, then the cited signed path formula, taken as a premise, gives
+    the binomial difference.

@@ -1,0 +1,43 @@
+id: x.ana.asymptotics.bessel.solution
+kind: solution
+cluster: ana-asymptotics
+status: draft
+title: Two points stand still
+gist: The phase is stationary at the two ends of a diameter, and the two contributions are complex conjugates.
+body: |-
+  *The answer*
+
+  Divide the circle smoothly into two parts, each with one stationary point.
+
+  *The argument*
+
+  *Step 1.* We have $2\pi J(r)=\int g_1(\theta)e^{ir\cos\theta}\,d\theta+\int g_2(\theta)e^{ir\cos\theta}\,d\theta$ with infinitely often differentiable functions, where $g_1$ is $0$ outside $\bigl(-\frac{3\pi}4,\frac{3\pi}4\bigr)$ and $1$ near $0$, and $g_2$ is $0$ outside $\bigl(\frac\pi4,\frac{7\pi}4\bigr)$ and $1$ near $\pi$. Choose $g_1$ even and $1$ on $\bigl[-\frac\pi4,\frac\pi4\bigr]$, and let $g_2(\theta)=1-g_1(\theta)$ for $\frac\pi4\le\theta\le\pi$ and $g_2(\theta)=1-g_1(\theta-2\pi)$ for $\pi\le\theta\le\frac{7\pi}4$. The integrand has the period $2\pi$.
+
+  *Step 2.* The formula holds. The derivative of $\cos\theta$ is zero only at $0$ and $\pi$ in the two intervals. At $0$ the phase is $1$ and its second derivative is $-1$. At $\pi$ they are $-1$ and $1$. So by [[ana.asymptotics.stationary-phase]]
+  $$2\pi J(r)=\sqrt{\frac{2\pi}r}\bigl(e^{ir-i\pi/4}+e^{-ir+i\pi/4}\bigr)+O\Bigl(\frac1r\Bigr)=2\sqrt{\frac{2\pi}r}\cos\Bigl(r-\frac\pi4\Bigr)+O\Bigl(\frac1r\Bigr).$$
+  Divide by $2\pi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.ana.asymptotics.bessel
+requires:
+- atom: ana.asymptotics.stationary-phase
+  capability: apply
+  reason: Compute each contribution.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $2\pi J(r)=\int g_1(\theta)e^{ir\cos\theta}\,d\theta+\int g_2(\theta)e^{ir\cos\theta}\,d\theta$
+    with infinitely often differentiable functions, where $g_1$ is $0$ outside $\bigl(-\frac{3\pi}4,\frac{3\pi}4\bigr)$
+    and $1$ near $0$, and $g_2$ is $0$ outside $\bigl(\frac\pi4,\frac{7\pi}4\bigr)$ and $1$ near $\pi$.
+  title: Two integrals
+- id: s2
+  output: The formula holds.
+  title: Two contributions
+  after:
+  - s1

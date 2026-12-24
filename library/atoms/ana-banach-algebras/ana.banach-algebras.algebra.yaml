@@ -1,0 +1,24 @@
+id: ana.banach-algebras.algebra
+kind: statement
+cluster: ana-banach-algebras
+status: draft
+title: Banach algebras and their units
+gist: In a complete normed algebra everything near the identity has an inverse, given by a geometric series.
+body: |-
+  A *Banach algebra* is here an algebra $A\ne0$ over $\mathbb C$ with an identity $1$ and a norm with $\|ab\|\le\|a\|\,\|b\|$ and $\|1\|=1$ for which $A$ is complete. Examples are the continuous functions $C(K)$ on a compact space $K\ne\emptyset$ with the maximum norm, and the bounded linear maps of a Banach space $\ne0$ into itself.
+
+  (a) If $\|x\|<1$, then $1-x$ is invertible with the inverse $\sum_{n\ge0}x^n$.
+
+  (b) The set $A^\times$ of the invertible elements is open, and $a\mapsto a^{-1}$ is continuous on it.
+
+  (c) The limit $r(a)=\lim_{n\to\infty}\|a^n\|^{1/n}$ exists for each $a\in A$ and is equal to $\inf_{n\ge1}\|a^n\|^{1/n}$. If $|\lambda|>r(a)$, then $\lambda-a$ is invertible.
+
+  The *spectrum* of $a$ is $\sigma(a)=\{\lambda\in\mathbb C:\lambda-a\text{ is not invertible}\}$. By (b) and (c) it is closed and lies in the disc $|\lambda|\le r(a)\le\|a\|$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.open-mapping
+  capability: read
+  reason: Know complete normed spaces and continuous linear maps.

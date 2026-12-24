@@ -1,0 +1,66 @@
+id: geo.plane.pascal.proof
+kind: proof
+cluster: geo-plane
+status: draft
+title: Two products that agree on the parabola
+gist: The products of alternate sides are equal on the whole parabola, and their difference contains the equation
+  of the line.
+body: |-
+  *The idea*
+
+  Take the equations of the six sides, and multiply every second one. The two products are polynomials of degree three. On the parabola both have the same six zeros.
+
+  *The argument*
+
+  For $s\ne t$ the line through $(s,s^2)$ and $(t,t^2)$ has the equation $\ell_{st}=0$ with $\ell_{st}=y-(s+t)x+st$. Write $\ell_{ij}$ for $\ell_{t_it_j}$.
+
+  *Step 1.* The polynomials $f=\ell_{12}\ell_{34}\ell_{56}$ and $g=\ell_{23}\ell_{45}\ell_{61}$ become equal if one inserts $y=x^2$. We have $\ell_{st}(x,x^2)=x^2-(s+t)x+st=(x-s)(x-t)$. So both $f(x,x^2)$ and $g(x,x^2)$ are $(x-t_1)(x-t_2)\cdots(x-t_6)$.
+
+  *Step 2.* There is a polynomial $m=\alpha x+\beta y+\gamma\ne0$ with $f-g=(y-x^2)m$. Divide $f-g$ by $y-x^2$ as a polynomial in $y$. The remainder is a polynomial in $x$ alone, and by the first step it is $0$. As $f-g$ has degree at most $3$, $m$ has degree at most $1$. If $m$ were $0$, then $f=g$. By unique factorisation $\ell_{12}$ would be one of the factors of $g$ up to a constant, so the line $P_1P_2$ would contain a third point $P_i$. But a line of this form meets the parabola in only two points.
+
+  *Step 3.* The points $X,Y,Z$ lie on the line $m=0$. At $X$ the factors $\ell_{12}$ of $f$ and $\ell_{45}$ of $g$ vanish. So $(y-x^2)m$ vanishes at $X$. The line $P_1P_2$ meets the parabola only in $P_1$ and $P_2$, and the line $P_4P_5$ only in $P_4$ and $P_5$. So $X$ is not on the parabola, and $m(X)=0$. For $Y$ use $\ell_{23}$ and $\ell_{56}$, and for $Z$ use $\ell_{34}$ and $\ell_{61}$. As $m$ has a zero, it is not constant. So $m=0$ is a line. $\blacksquare$
+
+  *Remarks*
+
+  A central projection sends lines to lines and the parabola to any other conic section, for example a circle. So the theorem holds for these too, where the points of intersection exist.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.pascal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The polynomials $f=\ell_{12}\ell_{34}\ell_{56}$ and $g=\ell_{23}\ell_{45}\ell_{61}$ become equal if one
+    inserts $y=x^2$.
+  title: The sides on the parabola
+- id: s2
+  output: There is a polynomial $m=\alpha x+\beta y+\gamma\ne0$ with $f-g=(y-x^2)m$.
+  title: The difference
+  after:
+  - s1
+- id: s3
+  output: The points $X,Y,Z$ lie on the line $m=0$.
+  title: The three points
+  after:
+  - s2
+hypotheses:
+- hypothesis: The six points are different.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The three pairs of opposite sides have common points.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/Pascal.lean
+  declaration: Arche.Lessons.PlaneGeometry.Pascal.pascal
+  scope: For the stated parabola and chord equations, synthetic division gives the affine quotient and restriction
+    to the first chord tests divisibility in place of invoking unique factorisation. The three off-parabola intersections
+    annihilate this nonconstant quotient.

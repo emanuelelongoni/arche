@@ -1,0 +1,29 @@
+id: x.ring.quadratic.ideal
+kind: problem
+cluster: quadratic-rings
+status: draft
+title: Zero divisors and ideals
+gist: Test the ideal conditions for the set of zero divisors with and without zero.
+body: In a commutative ring $R$ let $T$ consist of nonzero $a$ for which $ab=0$ for some nonzero $b$.
+  Must $T$ be an ideal? What if we include $0$? Test the sum of $[2]$ and $[3]$ in $\mathbb Z/6$.
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 28
+  last: 28
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Fix the nonzero convention before changing the set.
+- atom: ring.split.ideals
+  capability: read
+  reason: Test additive subgroup closure as part of the ideal condition.
+exercises:
+- atom: ring.divisors.roman
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+cue: hinted
+difficulty:
+- idea

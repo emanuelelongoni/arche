@@ -1,0 +1,70 @@
+id: lin.systems.line.proof
+kind: proof
+cluster: lin-systems
+status: draft
+title: Moving along the difference of two solutions
+gist: The difference of two solutions is a direction in which nothing changes on the left side.
+body: |-
+  *The idea*
+
+  Two solutions have the same left side, so their difference contributes nothing. Any multiple of that difference can be added to $u$ without disturbing the equations.
+
+  *The argument*
+
+  *Step 1.* Every column $u+t(v-u)$ is a solution. The map $w\mapsto Aw$ is linear [[lin.maps.linear]], so
+  $$A\bigl(u+t(v-u)\bigr)=Au+t(Av-Au)=b+t(b-b)=b.$$
+  This is part (a).
+
+  *Step 2.* If $u+s(v-u)=u+t(v-u)$, then $s=t$. Subtracting gives $(s-t)(v-u)=0$. Since $v\ne u$, some entry $d$ of $v-u$ is not zero, and $(s-t)d=0$ in the field $K$. Hence $s-t=0$. So $t\mapsto u+t(v-u)$ is an injective map from $K$ into the set of solutions, which is part (b).
+
+  *Step 3.* Over an infinite field, a system with at least two solutions has infinitely many. Two different solutions give an injective map from the infinite set $K$ into the set of solutions, by the first two steps. The only other possibilities are no solution and exactly one, so part (c) holds. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.systems.line
+requires:
+- atom: lin.systems.system
+  capability: apply
+  reason: Test a column by putting it into the equation.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Take the sum and the scalar out of the product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every column $u+t(v-u)$ is a solution.
+  title: Every point of the line solves the system
+- id: s2
+  output: If $u+s(v-u)=u+t(v-u)$, then $s=t$.
+  title: Different parameters give different points
+- id: s3
+  output: Over an infinite field, a system with at least two solutions has infinitely many.
+  title: Count the solutions over an infinite field
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $u$ and $v$ are solutions of the system.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $u\ne v$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $K$ is a field.
+  used_in:
+  - s2
+- hypothesis: $K$ is infinite, in part (c).
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/LinearSystems/Lines.lean
+  declaration: Arche.Lessons.LinearSystems.Lines.lineAndCases
+  scope: Linearity preserves the affine line and cancellation in a nonzero coordinate proves injectivity. Applying
+    this injection to any two distinct solutions gives the infinite-field trichotomy.

@@ -1,0 +1,26 @@
+id: prob.concentration.differences
+kind: statement
+cluster: prob-concentration
+status: draft
+title: Functions that depend little on each variable
+gist: If changing one of many independent variables changes a function only a little, the function is almost constant.
+body: |-
+  (a) Let $(M_t)_{0\le t\le n}$ be a martingale for $\sigma$-algebras $\mathcal F_0\subseteq\cdots\subseteq\mathcal F_n$, and let $M_0$ be a constant. Suppose that there are numbers $c_t\ge0$ and variables $A_t$ measurable for $\mathcal F_{t-1}$ with $A_t\le M_t-M_{t-1}\le A_t+c_t$, and let $c=\sum c_t^2>0$. Then $P(M_n-M_0\ge r)\le e^{-2r^2/c}$ for $r\ge0$.
+
+  (b) (McDiarmid) Let $X_1,\ldots,X_n$ be independent with values in sets $\Omega_1,\ldots,\Omega_n$, and let $f:\Omega_1\times\cdots\times\Omega_n\to\mathbb R$ be bounded and measurable. Suppose that $|f(x)-f(y)|\le c_i$ if $x$ and $y$ differ only at the place $i$, and $c=\sum c_i^2>0$. Then for $Y=f(X_1,\ldots,X_n)$ and $r\ge0$
+  $$P(Y-E(Y)\ge r)\le e^{-2r^2/c}.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.martingales.conditional
+  capability: read
+  reason: Know conditional expectations.
+- atom: prob.finite.hoeffding
+  capability: read
+  reason: Know the exponential estimate for bounded variables.
+relations:
+- relation: generalises
+  target: prob.finite.azuma
+  reason: The range of a step counts here, and the space need not be finite.

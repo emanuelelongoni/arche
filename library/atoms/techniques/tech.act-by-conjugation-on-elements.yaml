@@ -2,8 +2,18 @@ id: tech.act-by-conjugation-on-elements
 kind: technique
 cluster: techniques
 status: draft
-body: 'Let the group act on its own elements by conjugation: the orbits are the conjugacy classes, the
-  stabilisers are the centralisers, and the fixed points are the elements of the centre.'
+body: |-
+  *When to use it*
+
+  A question about the centre, about the elements that commute with a given one, or about the sizes of conjugacy classes.
+
+  *The method*
+
+  Let the group act on its own elements by conjugation: the orbits are the conjugacy classes, the stabilisers are the centralisers, and the fixed points are the elements of the centre. These three identifications are [[grp.actions.conjugation-action-properties]].
+
+  *In use*
+
+  In [[grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation]] the input is one element $a$ of a group, and the output is that $\mathrm{cl}(a)$ is an orbit with stabiliser $C_G(a)$, so that the orbit–stabiliser bijection counts the class. In [[grp.actions.class-equation.proof-orbit-equation-for-conjugation]] the input is a finite group, and the output is its partition into orbits, the one-point orbits making up the centre and each other orbit having as many elements as the index of a centraliser.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -14,6 +24,8 @@ details:
   cue: A question about the centre, about the elements that commute with a given one, or about the sizes
     of conjugacy classes.
   instances:
+  - grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation
+  - grp.actions.class-equation.proof-orbit-equation-for-conjugation
   - grp.actions.class-equation
   - grp.pgroups.centre-nontrivial
   - grp.cosets.centraliser
@@ -32,8 +44,23 @@ requires:
 - atom: grp.actions.orbit-stabiliser-index
   capability: read
   reason: Turns the stabiliser of an element into the size of its conjugacy class.
-references: []
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Supplies the identifications the move consists of, orbits with classes, stabilisers with centralisers
+    and fixed points with the centre.
+references:
+- grp.actions.class-equation.proof-orbit-equation-for-conjugation
+- grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation
+- grp.actions.conjugation-action-properties
 relations:
+- relation: catalogue-instance
+  target: grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation
+  reason: Its first step reads the class of an element as an orbit and the centraliser as the stabiliser,
+    which is the whole of the move.
+- relation: catalogue-instance
+  target: grp.actions.class-equation.proof-orbit-equation-for-conjugation
+  reason: The proof partitions a finite group into the orbits of conjugation and counts each orbit by
+    the index of a centraliser.
 - relation: catalogue-instance
   target: grp.actions.cauchy
   reason: The technique author lists this mathematical unit as an instance of the move.
@@ -64,3 +91,14 @@ relations:
 - relation: confusable-with
   target: tech.rule-out-cyclic-central-quotient
   reason: The technique catalogue identifies these moves as easily confused.
+title: Acting by conjugation on elements
+gist: Questions about commuting become questions about the orbits, stabilisers and fixed points of one action.
+grain: setup
+parts:
+- id: cue
+  title: When to use it
+- id: method
+  title: The method
+- id: use
+  title: In use
+  reason: One occurrence takes a single element as input and the other a whole finite group.

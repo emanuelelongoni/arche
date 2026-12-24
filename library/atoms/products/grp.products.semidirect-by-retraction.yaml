@@ -2,8 +2,10 @@ id: grp.products.semidirect-by-retraction
 kind: statement
 cluster: products
 status: draft
+title: The retraction criterion for a semidirect decomposition
+gist: An endomorphism that equals its own square splits the group into its kernel and its image, and every way of writing the group as $N \rtimes H$ comes from exactly one such endomorphism.
 body: |-
-  **Theorem (the retraction criterion).** Let $N$ and $H$ be subgroups of $G$. Then $N \trianglelefteq G$ and $G = N \rtimes H$ if and only if there is an endomorphism $r : G \to G$ with
+  Let $N$ and $H$ be subgroups of $G$. Then $N \trianglelefteq G$ and $G = N \rtimes H$ if and only if there is an endomorphism $r : G \to G$ with
 
   $$r \circ r = r, \qquad \ker r = N, \qquad r(G) = H .$$
 
@@ -19,3 +21,15 @@ relations:
   reason: An idempotent endomorphism whose image is the complement H and whose kernel is N gives only
     G = N ⋊ H; a homomorphism onto N that is the identity on N gives a normal complement, so a direct
     product.
+- relation: illuminates
+  target: grp.products.retraction-onto-subgroup
+  reason: The endomorphism r of the criterion, read as a map onto its image H, is a retraction of G onto H
+    as defined there, since an idempotent endomorphism fixes each element of its image; and a retraction
+    onto H followed by the inclusion of H is an idempotent endomorphism with image H.
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The conclusion is written $G = N \rtimes H$, which that atom defines as $N$ normal with complement $H$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: The subgroups $N$ and $H$ enter the criterion as the kernel and the image of the endomorphism $r$.

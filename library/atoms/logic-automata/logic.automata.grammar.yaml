@@ -1,0 +1,20 @@
+id: logic.automata.grammar
+kind: definition
+cluster: logic-automata
+status: draft
+title: Context-free languages
+gist: A grammar produces words by replacing single symbols according to fixed rules.
+body: |-
+  A *context-free grammar* consists of a finite alphabet $\Sigma$, a finite set $V$ of *variables* disjoint from it, a variable $S\in V$ for the beginning, and a finite set of *rules* $X\to\alpha$, where $X\in V$ and $\alpha$ is a word over $\Sigma\cup V$. In a step one replaces one variable $X$ in a word by $\alpha$ for some rule $X\to\alpha$. The language of the grammar consists of all words over $\Sigma$ that one can get from $S$ in finitely many steps. Such a language is called *context-free*.
+
+  A *derivation tree* shows the steps without their order. Its root is $S$. If a node carries the variable $X$, a rule $X\to\alpha$ is used there, and its children carry the letters of $\alpha$ in this order. The leaves give the word from left to right.
+
+  For example the rules $S\to aSb$ and $S\to\varepsilon$ produce the words $a^nb^n$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know words and languages.

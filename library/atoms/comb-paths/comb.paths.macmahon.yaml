@@ -1,0 +1,18 @@
+id: comb.paths.macmahon
+kind: statement
+cluster: comb-paths
+status: draft
+title: Boxes full of cubes
+gist: The number of ways to stack cubes in the corner of a box is a simple product over all cubes of the box.
+body: |-
+  (MacMahon) Let $a,b,c\ge1$. A *plane partition* in the $a\times b\times c$ box is an $a\times b$ array of integers $\pi_{ij}$ with $0\le\pi_{ij}\le c$ that do not increase along rows and columns. One can see $\pi_{ij}$ as the height of a stack of unit cubes in a corner. Their number is
+  $$\prod_{i=1}^a\prod_{j=1}^b\prod_{k=1}^c\frac{i+j+k-1}{i+j+k-2}.$$
+  For $a=b=c=2$ this is $20$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.tableaux.paths
+  capability: read
+  reason: Know that a determinant counts disjoint families of paths.

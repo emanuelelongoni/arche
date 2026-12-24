@@ -1,0 +1,18 @@
+id: comb.probabilistic.beck-fiala
+kind: statement
+cluster: comb-probabilistic
+status: draft
+title: Colouring sets evenly
+gist: If no element lies in many sets, the elements can be coloured with two colours such that every set is nearly
+  balanced.
+body: |-
+  (Beck, Fiala) Let $S_1,\ldots,S_m$ be subsets of a finite set $V$, and let each element of $V$ lie in at most $t\ge1$ of them. There is a function $c:V\to\{1,-1\}$ with
+  $$\Bigl|\sum_{v\in S_i}c(v)\Bigr|\le2t-1\qquad\text{for all }i.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Know that a system with fewer equations than unknowns has nonzero solutions.

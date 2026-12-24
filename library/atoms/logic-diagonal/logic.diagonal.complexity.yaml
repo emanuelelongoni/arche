@@ -1,0 +1,20 @@
+id: logic.diagonal.complexity
+kind: definition
+cluster: logic-diagonal
+status: draft
+title: The length of the shortest description
+gist: The complexity of a word is the length of the shortest program that prints it.
+body: |-
+  Let $W$ be the set of all finite words in the letters $0$ and $1$, and let $|w|$ be the length of $w$. Words are represented by numbers, so one can speak of computable partial functions $W\rightharpoonup W$. Let $V_0,V_1,\ldots$ be the list of these functions that belongs to $\varphi_0,\varphi_1,\ldots$
+
+  Let $U:W\rightharpoonup W$ be defined by $U(1^e0w)=V_e(w)$, where $1^e$ stands for $e$ letters $1$. If the word contains no $0$, the value is not defined. The function $U$ is computable.
+
+  The *complexity* $C(x)$ of a word $x$ is the length of a shortest word $w$ with $U(w)=x$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.universal
+  capability: read
+  reason: Know the list of all computable functions.

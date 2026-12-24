@@ -1,0 +1,26 @@
+id: ring.content.descend
+kind: statement
+cluster: ring-content
+status: draft
+title: A primitive divisor gives an integral quotient
+gist: Dividing a base polynomial by a primitive base polynomial cannot introduce denominators in an exact quotient.
+body: Let $R$ be a unique factorisation domain [[ring.content.unique]] and $K$ its fraction field [[ring.forced.arithmetic]].
+  Let $f,g\in R[X]$ with $g$ primitive [[ring.content.primitive]]. If $h\in K[X]$ and $f=gh$ over $K$ [[ring.content.over]],
+  then $h\in R[X]$.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Measure all coefficient gcds over a fixed base.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Test whether a quotient over the field returns to the base.
+- atom: ring.content.primitive
+  capability: read
+  reason: Require the divisor to have no common nonunit coefficient factor.
+- atom: ring.content.over
+  capability: read
+  reason: Interpret the equality after inclusion into the field.

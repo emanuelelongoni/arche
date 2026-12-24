@@ -1,0 +1,47 @@
+id: set.size.hats.proof
+kind: proof
+cluster: set-size
+status: draft
+title: Agreeing on a representative
+gist: Everybody sees the same class of sequences, and all follow the representative they agreed on.
+body: |-
+  *The idea*
+
+  Call two sequences similar if they differ in only finitely many places. Each person sees all colours but one, and so knows the class of the actual sequence. Before the game a representative of each class was chosen.
+
+  *The argument*
+
+  *Step 1.* There are functions $G_n$ as claimed. Call $x,y\in C^{\mathbb N}$ similar if $x_n\ne y_n$ for only finitely many $n$. This is an equivalence relation. Choose a representative $r(K)$ in every class $K$. For $x\in C^{\mathbb N}$ let $G_n(x)$ be the $n$-th term of the representative of the class of $x$. Changing $x_n$ does not change the class. So $G_n(x)$ does not depend on $x_n$. The representative is similar to $x$, so $G_n(x)=x_n$ for all but finitely many $n$. $\blacksquare$
+
+  *Remarks*
+
+  Let there be two colours, chosen by independent throws of a fair coin. Suppose that for every $n$ the event that person $n$ is right were measurable. It would have probability $\frac12$, because the guess does not depend on the own colour. So the event that all people from $n$ on are right would have probability at most $\frac12$. But these events grow with $n$, and together they contain every sequence of colours, so their probabilities would have to tend to $1$. So some of these events are not measurable, just like the set in [[set.size.vitali]].
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.hats
+requires:
+- atom: grp.order.choice-formulations
+  capability: apply
+  reason: Choose a representative in every class.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are functions $G_n$ as claimed.
+  title: The strategy
+hypotheses:
+- hypothesis: The axiom of choice holds.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/InfiniteSets/Hats.lean
+  declaration: Arche.Lessons.InfiniteSets.Hats.hats
+  scope: For arbitrary colours the guesses use a representative modulo finite disagreement, ignore each player’s
+    own coordinate and make only finitely many errors. The probability remark is excluded.

@@ -1,0 +1,59 @@
+id: ring.factors.prime-is-irreducible.proof-by-divisibility
+kind: proof
+cluster: ring-factors
+status: draft
+title: Why the other factor must be a unit
+gist: The prime divides a factor of its own factorisation, leaving a product that cancels to $1$.
+body: |-
+  *The idea*
+
+  In a factorisation $p=bc$ of a nonzero prime, the prime divides at least one of $b,c$. Writing that factor as a multiple of $p$ puts the same nonzero element on both sides. The remaining factors must multiply to $1$.
+
+  *The argument*
+
+  *Step 1.* If $p=bc$, then $p\mid b$ or $p\mid c$. Since $p$ divides itself, the prime test of [[ring.content.criteria]] applies to $bc$. By commutativity we can exchange $b$ and $c$, so suppose $b=pd$ for some $d$.
+
+  *Step 2.* The other factor $c$ is a unit. Substitution gives
+  $$p=(pd)c,\qquad p(1-dc)=0.$$
+  As $p\ne0$, the domain law in [[ring.forced.domain]] forces $1-dc=0$. Thus $dc=1$, so $c$ is invertible. If the prime divided $c$ instead, the same computation would make $b$ invertible. A prime is a nonzero nonunit by [[ring.content.criteria]], and every factorisation has a unit factor. This is irreducibility. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Apply the prime product implication and conclude the irreducibility test.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use that the nonzero prime cannot annihilate the complementary difference.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Locate the prime divisor
+  output: If $p=bc$, then $p\mid b$ or $p\mid c$.
+- id: s2
+  title: Produce the inverse
+  output: The other factor $c$ is a unit.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s2
+- hypothesis: The element is prime in the product sense.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The prime is nonzero.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalTests.lean
+  declaration: Arche.PrincipalTests.byDivisibility
+  scope: Apply Prime.dvd_or_dvd directly to a factorisation and use the domain law on the complementary difference.
+proves: ring.factors.prime-is-irreducible

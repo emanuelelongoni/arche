@@ -1,0 +1,59 @@
+id: prob.brownian.recurrence.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: The logarithm and its relatives
+gist: A harmonic function that depends only on the distance gives the probability of hitting a small sphere before
+  a large one.
+body: |-
+  *The idea*
+
+  Let $g(s)=-\ln s$ for $n=2$ and $g(s)=s^{2-n}$ for $n\ge3$. Then $g(|x|)$ is harmonic for $x\ne0$.
+
+  *The argument*
+
+  *Step 1.* Let $0<r<|x|<R$. The path $x+B_t$ hits the sphere of radius $r$ around $0$ before the one of radius $R$ with the probability
+  $$\frac{g(|x|)-g(R)}{g(r)-g(R)}.$$
+  Apply [[prob.brownian.dirichlet]] to the ring and $u(x)=g(|x|)$. If $\pi$ is the probability, $g(|x|)=\pi g(r)+(1-\pi)g(R)$.
+
+  *Step 2.* Part (a) holds. Let $n=2$ and $R\to\infty$. Then $g(R)\to-\infty$ and the probability tends to $1$. So a path from any point hits each disc around $0$ almost surely, and by translation each disc. By [[prob.brownian.markov]] this also holds after each integer time. Apply it to the countably many discs with rational centres and radii.
+
+  *Step 3.* Part (b) holds. First let $y$ be different from the start; by translation let $y=0$ and let the path start at $x\ne0$. For fixed $R$ and $r\to0$ we have $g(r)\to\infty$, and the probability tends to $0$. So almost surely $0$ is not hit before the sphere of radius $R$ is reached. As $R$ is arbitrary and the path is bounded on bounded intervals, $0$ is never hit. If $y$ is the start, consider the path from a time $\varepsilon>0$ on. Almost surely $B_\varepsilon\ne y$. Let $\varepsilon\to0$.
+
+  *Step 4.* Part (c) holds. Let $n\ge3$. For $R\to\infty$ the probability tends to $\bigl(\frac r{|x|}\bigr)^{n-2}$. Let $\tau_k$ be the first time with $|B|=4^k$. The probability that $|B|$ takes the value $2^k$ after $\tau_k$ is $2^{-k(n-2)}$. The sum over $k$ is finite. So almost surely for all large $k$ we have $|B_t|>2^k$ for all $t\ge\tau_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.brownian.recurrence
+requires:
+- atom: prob.brownian.dirichlet
+  capability: apply
+  reason: Compute exit probabilities of a ring.
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: Exclude infinitely many returns.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $0<r<|x|<R$.
+  title: A ring
+- id: s2
+  output: Part (a) holds.
+  title: The plane
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Points
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Space
+  after:
+  - s1

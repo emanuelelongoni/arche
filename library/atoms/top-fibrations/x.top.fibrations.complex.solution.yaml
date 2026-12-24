@@ -1,0 +1,45 @@
+id: x.top.fibrations.complex.solution
+kind: solution
+cluster: top-fibrations
+status: draft
+title: Make one coordinate positive
+gist: Where one coordinate is not zero, there is exactly one point in each fibre at which it is positive.
+body: |-
+  *The answer*
+
+  $\pi_2\cong\mathbb Z$, $\pi_{2n+1}\cong\mathbb Z$, and the other groups with $1\le k\le2n$ are trivial.
+
+  *The argument*
+
+  *Step 1.* The projection $p$ is locally trivial. Let $U_i$ be the set of the classes with $z_i\ne0$. It is open. For a class in $U_i$ let $s$ be its representative with $z_i>0$, that is, $\frac{\overline{z_i}}{|z_i|}z$. This is continuous on the quotient. So $(x,\lambda)\mapsto\lambda s(x)$ is a homeomorphism from $U_i\times S^1$ to $p^{-1}(U_i)$, with the inverse $z\mapsto\bigl(p(z),\frac{z_i}{|z_i|}\bigr)$.
+
+  *Step 2.* The groups are as claimed. In $\pi_k(S^{2n+1})\to\pi_k(P^n(\mathbb C))\to\pi_{k-1}(S^1)\to\pi_{k-1}(S^{2n+1})$ the first and the last term are trivial for $1\le k\le2n$. For $k=1$ the third term is the set of the components of a circle, with one element. So $\pi_k(P^n(\mathbb C))\cong\pi_{k-1}(S^1)$, which is $\mathbb Z$ for $k=2$ and trivial for the other $k\le2n$. For $k=2n+1\ge3$ both groups $\pi_k(S^1)$ and $\pi_{k-1}(S^1)$ are trivial. So $\pi_{2n+1}(P^n(\mathbb C))\cong\pi_{2n+1}(S^{2n+1})\cong\mathbb Z$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.top.fibrations.complex
+requires:
+- atom: top.fibrations.sequence
+  capability: apply
+  reason: Compare projective space with the sphere above it.
+- atom: top.fibrations.low-spheres
+  capability: apply
+  reason: Know the vanishing groups of a sphere.
+- atom: top.fibrations.pi-n
+  capability: apply
+  reason: Know the first group of a sphere that does not vanish.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The projection $p$ is locally trivial.
+  title: Locally a product
+- id: s2
+  output: The groups are as claimed.
+  title: The groups
+  after:
+  - s1

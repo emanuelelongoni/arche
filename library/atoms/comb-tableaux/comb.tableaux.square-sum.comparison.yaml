@@ -1,0 +1,24 @@
+id: comb.tableaux.square-sum.comparison
+kind: comparison
+cluster: comb-tableaux
+status: draft
+title: A local rule, a procedure and an algebra
+gist: Growth, insertion and operators show the same identity from three sides.
+body: |-
+  Insertion [[comb.tableaux.square-sum.proof-by-insertion]] is quick to carry out by hand. But it treats the two tableaux differently, and the symmetry between $w$ and $w^{-1}$ looks like a miracle.
+
+  Growth diagrams [[comb.tableaux.square-sum.proof-by-growth]] make the symmetry visible. One can show that they give the same two tableaux as insertion.
+
+  The operators [[comb.tableaux.square-sum.proof-by-up-and-down]] give no bijection. They show what is behind it: the relation $DU-UD=1$. The local rule is a bijective form of this relation.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- comb.tableaux.square-sum.proof-by-growth
+- comb.tableaux.square-sum.proof-by-insertion
+- comb.tableaux.square-sum.proof-by-up-and-down
+requires:
+- atom: comb.tableaux.square-sum
+  capability: read
+  reason: Know the identity for squares.

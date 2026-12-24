@@ -1,0 +1,19 @@
+id: ring.gcd.classes
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Extrema up to associates
+gist: Each nonempty set of gcds or of lcms is exactly one associate class.
+body: For a nonempty finite family $A$ in a domain let $[d]=\{e:d\mid e,\ e\mid d\}$. If $d\in\gcd(A)$ then
+  $\gcd(A)=[d]$. If $d\in\operatorname{lcm}(A)$ then $\operatorname{lcm}(A)=[d]$.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Read the two extremal properties.
+- atom: ring.factors.associates
+  capability: read
+  reason: Interpret each class as the mutual divisors of a representative.

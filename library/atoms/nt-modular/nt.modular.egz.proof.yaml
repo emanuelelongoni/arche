@@ -1,0 +1,63 @@
+id: nt.modular.egz.proof
+kind: proof
+cluster: nt-modular
+status: draft
+title: From two numbers to their product
+gist: Select groups with sums divisible by one factor, then select among the groups with the other factor.
+body: |-
+  *The idea*
+
+  Let $n=km$. First collect groups of $m$ terms whose sums are divisible by $m$. Each group is then treated as a single number, its sum divided by $m$. Among enough groups one can select $k$ whose numbers have a sum divisible by $k$.
+
+  *The argument*
+
+  Say that $n$ is *good* if the statement holds for $n$ and all lists of $2n-1$ integers.
+
+  *Step 1.* If $m$ is good and $k\ge1$, then among $2km-1$ positions there are $2k-1$ disjoint sets of $m$ positions, each with a sum divisible by $m$. Choose the sets one after another. Suppose $j\le2k-2$ sets have been chosen. The number of positions left is
+  $$2km-1-jm\ge2km-1-(2k-2)m=2m-1.$$
+  Since $m$ is good, $m$ of these positions have a sum divisible by $m$. They form the next set.
+
+  *Step 2.* If $m$ and $k$ are good, then $km$ is good. Take sets $I_1,\ldots,I_{2k-1}$ as in the first step, and let the sum over $I_j$ be $m\,s_j$ with an integer $s_j$. Since $k$ is good, there are $k$ of the numbers $s_1,\ldots,s_{2k-1}$ whose sum is divisible by $k$. The union of the corresponding sets $I_j$ has $km$ positions, since the sets are disjoint. The sum over it is $m$ times the sum of these $s_j$, so it is divisible by $km$.
+
+  *Step 3.* Every $n\ge1$ is good. The number $1$ is good, because every integer is divisible by $1$. Every prime is good by [[nt.modular.egz-prime]]. Every other $n$ is a product of primes, and the second step applies to one factor after another. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.egz
+requires:
+- atom: nt.modular.egz-prime
+  capability: apply
+  reason: Start from the primes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $m$ is good and $k\ge1$, then among $2km-1$ positions there are $2k-1$ disjoint sets of $m$ positions,
+    each with a sum divisible by $m$.
+  title: Many separate groups
+- id: s2
+  output: If $m$ and $k$ are good, then $km$ is good.
+  title: Select among the groups
+  after:
+  - s1
+- id: s3
+  output: Every $n\ge1$ is good.
+  title: All numbers
+  after:
+  - s2
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s3
+- hypothesis: There are $2n-1$ integers.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Modular/Selections.lean
+  declaration: Arche.Lessons.Modular.Selections.egz
+  scope: Chooses disjoint blocks successively, applies the smaller selection theorem to their integer quotients
+    and takes the union. Induction by prime multiplication uses the two-equation proof.

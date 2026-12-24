@@ -1,0 +1,21 @@
+id: ring.euclid.integer-division
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Signed integer division with a nonnegative remainder
+gist: Every integer has a unique quotient and nonnegative remainder below the absolute value of any fixed
+  nonzero integer divisor.
+body: |-
+  For integers $a,b$ with $a\ne0$, exactly one pair of integers $q,r$ satisfies
+  $$b=qa+r,\qquad 0\le r<|a|.$$
+  This extends the convention for natural numbers [[ring.residues.division]] to negative dividends and divisors.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 19
+  last: 19
+references: []
+requires:
+- atom: ring.residues.division
+  capability: read
+  reason: Compare the nonnegative remainder convention for positive moduli.

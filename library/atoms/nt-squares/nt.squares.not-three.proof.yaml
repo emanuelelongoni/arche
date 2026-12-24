@@ -1,0 +1,59 @@
+id: nt.squares.not-three.proof
+kind: proof
+cluster: nt-squares
+status: draft
+title: Squares modulo eight
+gist: Odd squares are one modulo eight, and a factor four can be taken out of all three squares together.
+body: |-
+  *The idea*
+
+  Squares have few remainders modulo $8$, and three of them never add up to $7$. A factor $4$ does not help, because a sum of three squares can be divisible by $4$ only if all three numbers are even.
+
+  *The argument*
+
+  *Step 1.* A sum of three squares is not $7$ modulo $8$. The square of an even number is $0$ or $4$ modulo $8$. The square of an odd number $2k+1$ is $4k(k+1)+1\equiv1\pmod8$. So a sum of three squares with $r$ odd terms is congruent to $r$ or $r+4$ modulo $8$, where $0\le r\le3$. If this is $7$, then $r=3$. But then there is no even term, and the sum is $3$.
+
+  *Step 2.* If $x^2+y^2+z^2$ is divisible by $4$, then $x$, $y$ and $z$ are even. Even squares are $0$ and odd squares are $1$ modulo $4$. So the number of odd terms is divisible by $4$. It is at most $3$, so it is $0$.
+
+  *Step 3.* For all $a\ge0$ the number $4^a(8b+7)$ is not a sum of three squares. We use induction on $a$. For $a=0$ this is the first step. Let $a\ge1$ and suppose $4^a(8b+7)=x^2+y^2+z^2$. By the second step $x$, $y$ and $z$ are even, and dividing by $4$ writes $4^{a-1}(8b+7)$ as a sum of three squares. This contradicts the case $a-1$. $\blacksquare$
+
+  *Remarks*
+
+  Every other integer $n\ge0$ is a sum of three squares. This theorem of Legendre and Gauss lies much deeper than the theorems on two and on four squares. One reason is that there is no identity for products. The numbers $3=1^2+1^2+1^2$ and $5=2^2+1^2+0^2$ are sums of three squares, and their product $15$ is not.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.not-three
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: A sum of three squares is not $7$ modulo $8$.
+  title: Seven modulo eight is impossible
+- id: s2
+  output: If $x^2+y^2+z^2$ is divisible by $4$, then $x$, $y$ and $z$ are even.
+  title: Take out a factor four
+- id: s3
+  output: For all $a\ge0$ the number $4^a(8b+7)$ is not a sum of three squares.
+  title: All numbers of the form
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $b$ is an integer.
+  used_in:
+  - s1
+- hypothesis: $a\ge0$.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/SumsOfSquares/ThreeSquares.lean
+  declaration: Arche.Lessons.SumsOfSquares.ThreeSquares.obstruction
+  scope: For all natural a and b, counting odd terms excludes seven modulo eight and forces even coordinates for
+    a multiple of four. Induction excludes every integer triple for 4^a(8b+7).

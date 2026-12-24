@@ -1,0 +1,19 @@
+id: comb.graphs.girth
+kind: statement
+cluster: comb-graphs
+status: draft
+title: Many colours without short cycles
+gist: A graph can look like a tree near every vertex and still need many colours.
+body: For all $k,l\ge3$ there is a graph without cycles of length at most $l$ whose chromatic number is greater
+  than $k$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.colouring
+  capability: read
+  reason: Know how sets without edges bound the chromatic number.
+- atom: prob.finite.markov-chebyshev
+  capability: read
+  reason: Know Markov's inequality.

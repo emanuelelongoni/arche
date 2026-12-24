@@ -1,0 +1,34 @@
+id: prob.entropy.submodular.proof
+kind: proof
+cluster: prob-entropy
+status: draft
+title: Knowing more leaves less to learn
+gist: The new information in the second group is smaller if one already knows the whole first group.
+body: |-
+  *The idea*
+
+  Compare what the variables with an index in $T$ but not in $S$ add to $X_S$ and what they add to $X_{S\cap T}$.
+
+  *The argument*
+
+  *Step 1.* Both inequalities hold. Let $R=T\setminus S$. As $S\cap T\subseteq S$, a further condition does not increase entropy:
+  $$H(X_{S\cup T})-H(X_S)=H(X_R\mid X_S)\le H(X_R\mid X_{S\cap T})=H(X_T)-H(X_{S\cap T}).$$
+  If $S\subseteq T$, then $H(X_T)-H(X_S)=H(X_T\mid X_S)\ge0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.entropy.submodular
+requires:
+- atom: prob.finite.entropy
+  capability: apply
+  reason: Use that a condition does not increase entropy.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both inequalities hold.
+  title: Both inequalities

@@ -1,0 +1,18 @@
+id: ana.hilbert.uncertainty
+kind: statement
+cluster: ana-hilbert
+status: draft
+title: Heisenberg's inequality
+gist: A function and its derivative cannot both be small if the function is concentrated near one point.
+body: |-
+  Let $f:\mathbb R\to\mathbb C$ be continuously differentiable, and let the functions $f(x)$, $xf(x)$ and $f'(x)$ be square integrable. Then
+  $$\int|f|^2dx\le2\Bigl(\int x^2|f(x)|^2dx\Bigr)^{1/2}\Bigl(\int|f'(x)|^2dx\Bigr)^{1/2}.$$
+  For $f(x)=e^{-x^2/2}$ there is equality.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: Know the inequality of Cauchy and Schwarz for integrals.

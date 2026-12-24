@@ -1,0 +1,78 @@
+id: nt.modular.chevalley-warning.proof-reduced-polynomials
+kind: proof
+cluster: nt-modular
+status: draft
+title: The degree needed to single out a point
+gist: A polynomial that is nonzero at one point only has a large degree, and a system with enough variables would
+  give one of smaller degree.
+body: |-
+  *The idea*
+
+  Suppose $0$ is the only common zero. Then the $f_i$ give a polynomial that is $1$ at $0$ and $0$ at every other point. There is another polynomial with the same values, and it can be written down directly. It has degree $n(q-1)$, and no polynomial of smaller degree can do the same.
+
+  *The argument*
+
+  Let $q$ be the number of elements of $F$. Suppose that $0$ is the only common zero of the $f_i$. Call a polynomial *reduced* if each variable occurs in it with exponents at most $q-1$ only.
+
+  *Step 1.* The polynomials $P=\prod_{i=1}^r(1-f_i^{q-1})$ and $D=\prod_{j=1}^n(1-X_j^{q-1})$ both have the value $1$ at $0$ and the value $0$ at every other point of $F^n$. For $y\in F$ the number $1-y^{q-1}$ is $1$ if $y=0$ and $0$ if $y\ne0$ [[fld.finite.quoted-power-identity]]. So $P(x)=1$ exactly if all $f_i(x)$ are $0$, and $D(x)=1$ exactly if all $x_j$ are $0$. The point $0$ is a common zero because the constant terms are $0$, and by assumption it is the only one.
+
+  *Step 2.* There is a reduced polynomial $P^*$ with the same values as $P$ and with $\deg P^*\le\deg P$. If a monomial contains $X_j^k$ with $k\ge q$, replace this power by $X_j^{k-(q-1)}$. The values do not change, because $y^q=y$ for all $y\in F$ [[fld.finite.quoted-power-identity]]. The degree of the monomial becomes smaller, so this ends after finitely many replacements.
+
+  *Step 3.* A reduced polynomial $h$ in $n$ variables that vanishes at every point of $F^n$ is the zero polynomial. Use induction on $n$. For $n=0$ the polynomial is a constant equal to its value. For $n\ge1$ write $h=\sum_{k=0}^{q-1}h_kX_n^k$, where the $h_k$ are reduced polynomials in the other variables. Fix values $y\in F^{n-1}$ for these. Then $\sum_kh_k(y)X_n^k$ is a polynomial in one variable of degree at most $q-1$, and all $q$ elements of $F$ are roots. So it is zero [[ring.poly.too-many]], and $h_k(y)=0$ for every $k$. This holds for all $y$. By the induction hypothesis every $h_k$ is the zero polynomial.
+
+  *Step 4.* The $f_i$ have a common zero other than $0$, because the assumption leads to a contradiction. The polynomial $D$ is reduced. By the first two steps the reduced polynomial $P^*-D$ vanishes at every point, so $P^*=D$ by the third step. The degree of $D$ is $n(q-1)$, because the term $(-1)^nX_1^{q-1}\cdots X_n^{q-1}$ occurs in it. But
+  $$\deg P^*\le\deg P\le(q-1)(\deg f_1+\cdots+\deg f_r)<n(q-1),$$
+  so $D$ and $P^*$ have different degrees. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.chevalley-warning
+requires:
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Replace $X_j^q$ by $X_j$ without changing any value.
+- atom: ring.poly.too-many
+  capability: apply
+  reason: Show that a polynomial of small degree in each variable is determined by its values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomials $P=\prod_{i=1}^r(1-f_i^{q-1})$ and $D=\prod_{j=1}^n(1-X_j^{q-1})$ both have the value
+    $1$ at $0$ and the value $0$ at every other point of $F^n$.
+  title: Two polynomials with the same values
+- id: s2
+  output: There is a reduced polynomial $P^*$ with the same values as $P$ and with $\deg P^*\le\deg P$.
+  title: Lower the exponents
+- id: s3
+  output: A reduced polynomial $h$ in $n$ variables that vanishes at every point of $F^n$ is the zero polynomial.
+  title: Reduced polynomials are determined by their values
+- id: s4
+  output: The $f_i$ have a common zero other than $0$, because the assumption leads to a contradiction.
+  title: Compare the degrees
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The constant terms are $0$.
+  used_in:
+  - s1
+- hypothesis: $\deg f_1+\cdots+\deg f_r<n$.
+  used_in:
+  - s4
+- hypothesis: $F$ is a finite field.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Modular/ReducedPolynomials.lean
+  declaration: Arche.Lessons.Modular.ReducedPolynomials.reducedChevalley
+  scope: Reduces exponents by repeated subtraction and proves uniqueness by induction on variables using the univariate
+    root bound. The degree of the origin detector follows from multiplication of leading terms via total-degree
+    additivity.

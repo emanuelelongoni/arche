@@ -1,0 +1,29 @@
+id: top.fibrations.false-section.witness
+kind: witness
+cluster: top-fibrations
+status: draft
+title: The Hopf map has no section
+gist: A section would make the three-sphere a product with a circle, but it is simply connected.
+body: |-
+  Take the Hopf map $h:S^3\to S^2$ with $h(q)=qi\bar q$. Its fibres are circles. Suppose that $s:S^2\to S^3$ is continuous with $h(s(x))=x$. Then
+  $$S^2\times S^1\to S^3,\qquad(x,z)\mapsto s(x)z$$
+  is continuous and bijective, because the fibre over $x$ is $\{s(x)z:z\in S^1\}$. The inverse map $q\mapsto(h(q),s(h(q))^{-1}q)$ is continuous too. So $S^3$ is homeomorphic to $S^2\times S^1$. But in $S^2\times S^1$ the loop $z\mapsto(x_0,z)$ is not homotopic to a constant loop, as its projection to $S^1$ is not. In $S^3$ every loop can be contracted. This is a contradiction.
+
+  *What is true*
+
+  There is a section over $S^2$ without one point. If the base is a cube, a section always exists: lift the identity of the cube by [[top.fibrations.bundles]].
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: top.fibrations.false-section
+requires:
+- atom: top.fibrations.false-section
+  capability: read
+  reason: Test the claim on the Hopf map.
+- atom: top.loops.sphere
+  capability: apply
+  reason: Know that the three-sphere is simply connected.
+parts:
+- id: what-is-true
+  title: What is true

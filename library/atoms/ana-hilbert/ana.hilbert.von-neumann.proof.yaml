@@ -1,0 +1,61 @@
+id: ana.hilbert.von-neumann.proof
+kind: proof
+cluster: ana-hilbert
+status: draft
+title: A mean with positive weights
+gist: The operator p(T) is a mean of the values of p on the circle, where the weights are positive operators.
+body: |-
+  *The idea*
+
+  For a number $T$ in the unit disc the value $p(T)$ is a mean of the values on the circle, with the weights of Poisson's formula. The same weights make sense for an operator.
+
+  *The argument*
+
+  First let $\|T\|<1$. Let $T^*$ be the operator with $\langle Tx,y\rangle=\langle x,T^*y\rangle$.
+
+  *Step 1.* For $|w|=1$ let $K(w)=\sum_{k\ge0}\bar w^kT^k+\sum_{k\ge1}w^kT^{*k}$; then $\langle K(w)x,x\rangle\ge0$ for all $x$. The sums are $(1-\bar wT)^{-1}$ and $(1-wT^*)^{-1}-1$. With $A=1-\bar wT$ and $A^*=1-wT^*$ we have
+  $$K(w)=A^{*-1}\bigl(A^*+A-A^*A\bigr)A^{-1}=A^{*-1}(1-T^*T)A^{-1}.$$
+  So $\langle K(w)x,x\rangle=\|u\|^2-\|Tu\|^2\ge0$ with $u=A^{-1}x$.
+
+  *Step 2.* We have $\langle p(T)x,y\rangle=\frac1{2\pi}\int_0^{2\pi}p(w)\langle K(w)x,y\rangle\,dt$ with $w=e^{it}$. The series converges uniformly in $w$. The integral of $w^j\bar w^k$ over the circle is $0$ for $j\ne k$, and so is that of $w^jw^k$ for $k\ge1$ and $j\ge0$. So only the terms $p_jT^j$ are left.
+
+  *Step 3.* The inequality holds for $\|T\|<1$. Let $m$ be the maximum of $|p|$ on the circle. For the positive form $\langle K(w)x,y\rangle$ the inequality of Cauchy and Schwarz says $|\langle K(w)x,y\rangle|\le\langle K(w)x,x\rangle^{1/2}\langle K(w)y,y\rangle^{1/2}$. Use it once more for the integral:
+  $$|\langle p(T)x,y\rangle|\le m\Bigl(\frac1{2\pi}\int\langle K(w)x,x\rangle\,dt\Bigr)^{1/2}\Bigl(\frac1{2\pi}\int\langle K(w)y,y\rangle\,dt\Bigr)^{1/2}=m\|x\|\|y\|.$$
+  The last equation is the second step for the polynomial $1$.
+
+  *Step 4.* If $\|T\|=1$, use the result for $rT$ with $0<r<1$, and let $r\to1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.hilbert.von-neumann
+requires:
+- atom: ana.contract.perturbation
+  capability: apply
+  reason: Invert operators near the identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $|w|=1$ let $K(w)=\sum_{k\ge0}\bar w^kT^k+\sum_{k\ge1}w^kT^{*k}$; then $\langle K(w)x,x\rangle\ge0$
+    for all $x$.
+  title: Positive weights
+- id: s2
+  output: We have $\langle p(T)x,y\rangle=\frac1{2\pi}\int_0^{2\pi}p(w)\langle K(w)x,y\rangle\,dt$ with $w=e^{it}$.
+  title: The mean
+  after:
+  - s1
+- id: s3
+  output: The inequality holds for $\|T\|<1$.
+  title: The inequality
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $\|T\|=1$, use the result for $rT$ with $0<r<1$, and let $r\to1$.
+  title: Norm one
+  after:
+  - s3

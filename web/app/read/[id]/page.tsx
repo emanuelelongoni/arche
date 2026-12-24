@@ -1,0 +1,108 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { GatheredAtoms } from "../../../components/Gathered";
+import { Reading } from "../../../components/Reading";
+import { Header } from "../../../components/Mark";
+import { MemberLink } from "../../../components/Members";
+import { Sheet } from "../../../components/Sheet";
+import { Way } from "../../../components/Way";
+import { developments, readingOf } from "../../../lib/developments";
+import { gathered, nextOf, placeOf, type Member } from "../../../lib/inquiries";
+import { inline, plainText } from "../../../lib/render";
+
+type Props = { params: Promise<{ id: string }> };
+
+export const generateStaticParams = () => [...developments().keys(), ...gathered().keys()].map((id) => ({ id }));
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const plan = gathered().get(id);
+  return { title: developments().get(id)?.title ?? (plan ? plainText(plan.title) : "Not found") };
+}
+
+function Row({ m, lead }: { m: Member; lead?: boolean }) {
+  return (
+    <li>
+      <MemberLink m={m} lead={lead} />
+    </li>
+  );
+}
+
+export default async function Read({ params }: Props) {
+  const { id } = await params;
+  const dev = developments().get(id);
+  const plan = gathered().get(id);
+  if (!dev && !plan) notFound();
+  const place = placeOf(id);
+  const next = place && nextOf(place.inquiry, place.member.handle);
+  const back = `/?at=${id}`;
+  const reading = dev && readingOf(dev);
+  const certified = reading?.blocks.flatMap((b) => (b.type === "check" && b.check.lean ? [b.check] : [])) ?? [];
+  return (
+    <>
+      <Header home={back}>
+        <nav className="crumbs" aria-label="Where you are">
+          <Link href={back}>Back to the tree</Link>
+          {place && (
+            <>
+              <i aria-hidden="true" className="crumbs__last" />
+              <Link href={`/inquiry/${place.inquiry.name}`} className="crumbs__last">
+                {place.inquiry.title}
+              </Link>
+            </>
+          )}
+        </nav>
+      </Header>
+      {reading && <Way title={inline(dev.title)} parts={reading.sections} />}
+      <main className="page page--reading" id="top">
+        <header className="page__head">
+          <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(dev?.title ?? plan!.title) }} />
+        </header>
+        {plan && <GatheredAtoms dev={plan} />}
+        {reading && <Reading blocks={reading.blocks} id={id} />}
+        {next && (
+          <nav className="onward" aria-label="Where to go from here">
+            {next.spine.length > 0 && (
+              <>
+                <h2>{next.spine.length > 1 ? "Where to go next, either way" : "Where to go next"}</h2>
+                <ul className="rows">
+                  {next.spine.map((m) => (
+                    <Row key={m.handle} m={m} lead />
+                  ))}
+                </ul>
+              </>
+            )}
+            {next.side.length > 0 && (
+              <>
+                <h2>Side paths from here</h2>
+                <ul className="rows">
+                  {next.side.map((m) => (
+                    <Row key={m.handle} m={m} />
+                  ))}
+                </ul>
+              </>
+            )}
+            {!next.spine.length && !next.side.length && <h2>This path ends here for now</h2>}
+          </nav>
+        )}
+        <footer className="colophon">
+          <p>{plan ? "This reading is still to be written; its statements and proofs are drafts." : dev!.status === "draft" ? "This reading is a draft." : `Status: ${dev!.status}.`}</p>
+          {certified.length > 0 && (
+            <details className="lean">
+              <summary>Which answers a computer has proved</summary>
+              <ul>
+                {certified.map((c) => (
+                  <li key={c.id}>
+                    <a href={`#${c.id}`}>Exercise {c.n}.</a> {c.lean!.scope} <code>{c.lean!.declaration}</code>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </footer>
+      </main>
+      <Sheet />
+    </>
+  );
+}

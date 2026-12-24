@@ -1,0 +1,21 @@
+id: prob.percolation.crossing
+kind: statement
+cluster: prob-percolation
+status: draft
+title: Crossing a rectangle
+gist: Either an open path crosses a rectangle from left to right, or a closed path in the dual grid crosses it from
+  top to bottom, and at one half both have the same probability.
+body: |-
+  Let $n\ge0$, let $R$ be the part of the square grid with the vertices $(x,y)$, $0\le x\le n+1$, $0\le y\le n$, and let $R^*$ be the part of the dual grid with the vertices $(x,y)$, $\frac12\le x\le n+\frac12$, $-\frac12\le y\le n+\frac12$. A dual edge is called closed if the edge that it crosses is closed.
+
+  (a) In each configuration exactly one of the following holds: there is an open path in $R$ from the left side to the right side; there is a path of closed dual edges in $R^*$ from the bottom to the top.
+
+  (b) For $p=\frac12$ the probability of an open path in $R$ from the left side to the right side is $\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.percolation.contours
+  capability: read
+  reason: Know the dual grid.

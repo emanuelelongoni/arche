@@ -1,0 +1,18 @@
+id: top.knots.linking
+kind: statement
+cluster: top-knots
+status: draft
+title: The linking number
+gist: Count with signs how often one closed curve passes through another one.
+body: |-
+  A crossing of an oriented diagram is *positive* if the direction of the upper strand has to be turned counterclockwise by less than $180^\circ$ to get the direction of the lower strand, and otherwise *negative*. The *sign* is $+1$ or $-1$. For two components $K,L$ of an oriented diagram let $\operatorname{lk}(K,L)$ be half the sum of the signs of all crossings between $K$ and $L$.
+
+  This is an integer, it does not change under Reidemeister's moves, and it is $0$ if a closed curve that does not meet the diagram separates $K$ from $L$. If the direction of $K$ is reversed, its sign changes.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.knots.diagram
+  capability: read
+  reason: Know oriented diagrams.

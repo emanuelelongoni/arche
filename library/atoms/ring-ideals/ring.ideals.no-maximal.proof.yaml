@@ -1,0 +1,56 @@
+id: ring.ideals.no-maximal.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: When absorption imposes no condition
+gist: With zero multiplication every additive subgroup of the rationals is an ideal and none is maximal.
+body: |-
+  *The idea*
+
+  Every subgroup already contains the only possible product, namely zero. Consequently any attempt to enlarge an additive subgroup to a larger one also enlarges an ideal. This lets the subgroup theorem rule out maximal ideals.
+
+  *The argument*
+
+  *Step 1.* The ideals are exactly the additive subgroups of $\mathbb Q$. In [[ring.ideals.zero-product-rationals]], an ideal must be an additive subgroup. Conversely for any such subgroup $H$, $h\in H$ and $r\in\mathbb Q$, we have $r*h=0\in H$, which supplies absorption.
+
+  *Step 2.* The proper zero ideal has no maximal ideal over it. Because $1\ne0$, zero is a proper subgroup. A maximal ideal would be a maximal additive subgroup, but [[grp.foundations.q-no-maximal-subgroup]] excludes one. Thus this ring has no maximal ideals at all. $\blacksquare$
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.zero-product-rationals
+  capability: apply
+  reason: Verify absorption by the modified product.
+- atom: grp.foundations.q-no-maximal-subgroup
+  capability: apply
+  reason: Exclude a maximal additive subgroup after identifying the two orders.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Identify the ideals
+  output: The ideals are exactly the additive subgroups of $\mathbb Q$.
+  after: []
+- id: s2
+  title: Transfer maximality
+  output: The proper zero ideal has no maximal ideal over it.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The additive group is the rationals.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Every product is zero.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalExamples.lean
+  declaration: Arche.PrincipalExamples.rational
+  scope: Every additive subgroup absorbs zero products. A proposed maximal ideal contradicts the imported rationalMaximalImpossibleA
+    for the same subgroup.
+proves: ring.ideals.no-maximal

@@ -1,0 +1,39 @@
+id: x.prob.brownian.area.solution
+kind: solution
+cluster: prob-brownian
+status: draft
+title: A limit of sums
+gist: The integral is a limit of Gaussian variables, so only covariances are needed.
+body: |-
+  *The answer*
+
+  $A$ is normally distributed with mean $0$ and variance $\frac13$, and $c=\frac12$.
+
+  *The argument*
+
+  *Step 1.* The vector $(A,B_1)$ is Gaussian. Let $A_n=\frac1n\sum_{j=1}^nB_{j/n}$. The vectors $(A_n,B_1)$ are Gaussian. As $E|B_s-B_t|^2=|s-t|$, the mean square distance satisfies $\sqrt{E|A_n-A|^2}\le\frac1{\sqrt n}\to0$. Use (c) of [[prob.brownian.gaussian]].
+
+  *Step 2.* The numbers are as claimed. We have $E(A^2)=\int_0^1\int_0^1\min(s,t)\,ds\,dt=2\int_0^1\int_0^ts\,ds\,dt=\int_0^1t^2dt=\frac13$ and $E(AB_1)=\int_0^1t\,dt=\frac12$. So $E((A-cB_1)B_1)=\frac12-c$, and by (b) of [[prob.brownian.gaussian]] independence holds exactly for $c=\frac12$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.prob.brownian.area
+requires:
+- atom: prob.brownian.gaussian
+  capability: apply
+  reason: Recognise the limit and test independence.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The vector $(A,B_1)$ is Gaussian.
+  title: The integral is Gaussian
+- id: s2
+  output: The numbers are as claimed.
+  title: Covariances
+  after:
+  - s1

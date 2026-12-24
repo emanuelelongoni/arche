@@ -1,0 +1,26 @@
+id: x.ana.transform.both-bounded
+kind: problem
+cluster: ana-transform
+status: draft
+title: Short signals contain all frequencies
+gist: Show that a signal that lasts only a finite time cannot have only finitely many frequencies in an interval.
+body: Let $f\in L^1(\mathbb R)$ be $0$ outside a bounded interval, and let $\hat f$ be $0$ outside a bounded interval.
+  Show that $f=0$ almost everywhere.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.schwartz
+  capability: read
+  reason: Know the Fourier transform.
+relations:
+- relation: illuminates
+  target: ana.hilbert.uncertainty
+  reason: It is a qualitative form of the uncertainty principle.
+exercises:
+- atom: ana.transform.integrable
+  capability: explain
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,37 @@
+id: x.lin.second.lazy-reflections.solution
+kind: solution
+cluster: lin-second-proofs
+status: draft
+title: Work in the complement of the fixed vectors
+gist: Fixed vectors can be ignored, and too few reflections would fix too many vectors.
+body: |-
+  *The answer*
+
+  $n-\dim F$ is the dimension of $F^\perp$.
+
+  *The argument*
+
+  *Step 1.* $T$ is a product of at most $n-\dim F$ reflections. $T$ maps $F$ to itself, and so it maps $F^\perp$ to itself. By [[lin.second.reflections]] the restriction to $F^\perp$ is a product of at most $\dim F^\perp$ reflections in vectors of $F^\perp$. The same reflections of $\mathbb R^n$ fix $F$. So their product is $T$.
+
+  *Step 2.* Fewer reflections are not enough. A product of $k$ reflections in $u_1,\ldots,u_k$ fixes all vectors orthogonal to $u_1,\ldots,u_k$. These form a space of dimension at least $n-k$, which is contained in $F$. So $k\ge n-\dim F$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.lin.second.lazy-reflections
+requires:
+- atom: lin.second.reflections
+  capability: apply
+  reason: Bound the number of reflections on the complement.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $T$ is a product of at most $n-\dim F$ reflections.
+  title: Enough reflections
+- id: s2
+  output: Fewer reflections are not enough.
+  title: Not fewer

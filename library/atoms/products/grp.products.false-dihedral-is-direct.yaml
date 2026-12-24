@@ -2,13 +2,34 @@ id: grp.products.false-dihedral-is-direct
 kind: refuted-claim
 cluster: products
 status: draft
+title: Every dihedral group is $C_n \times C_2$ (false)
+gist: Reads a normal cyclic subgroup and a subgroup of order two with trivial intersection as the two
+  factors of a direct product.
 body: |-
-  **False statement.** *For every $n \ge 1$, $D_n$ is isomorphic to $C_n \times C_2$.*
+  *The false claim*
 
-  *Why it is tempting.* $D_n$ has a cyclic normal subgroup $\langle r \rangle$ of order $n$ and a subgroup $\langle s \rangle$ of order $2$; they meet only in $e$ and their orders multiply to $|D_n|$. That is almost the description of an internal direct product ([[grp.products.internal-direct-product]]).
+  For every $n \ge 1$, $D_n$ is isomorphic to $C_n \times C_2$.
+
+  *Why it is tempting*
+
+  $D_n$ has a cyclic normal subgroup $\langle r \rangle$ of order $n$ and a subgroup $\langle s \rangle$ of order $2$; they meet only in $e$ and their orders multiply to $|D_n|$. That is almost the description of an internal direct product ([[grp.products.internal-direct-product]]).
 source:
   path: lessons/groups/products/10-semidirect-families.md
   first: 611
   last: 619
 references:
 - grp.products.internal-direct-product
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: It lists what does hold of the rotations and one reflection.
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The claim is about the dihedral group $D_n$ of order $2n$, with a rotation $r$ and a reflection
+    $s$.
+- atom: grp.products.direct-factor
+  capability: state
+  reason: The description that almost fits is that of an internal direct product.

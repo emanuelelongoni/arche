@@ -1,0 +1,67 @@
+id: x.ring.poly.nonunit.solution
+kind: solution
+cluster: polynomial-rings
+status: draft
+title: Reduce the equation modulo three and five
+gist: The two solutions are $2$ and $11$, although the denominator $6$ has no inverse.
+body: |-
+  *The answer*
+
+  The solutions are $2,11$. The discriminant $4$ has square roots $2,7,8,13$, but the quadratic formula cannot recover the solutions by division. Reducing the original equation modulo $3$ first makes the quadratic term vanish. That shortens the search modulo $15$.
+
+  *The argument*
+
+  *Step 1.* The denominator is not a unit even though the discriminant has four square roots. In [[ring.residues.classes]] modulo $15$ we have $3\cdot5=6\cdot5=0$ with $5\ne0$. Thus neither $3$ nor $6$ can be invertible, since multiplying by the inverse would give $5=0$. The test in [[ring.poly.quadratic-formula]] fails. The discriminant is $1-12\equiv4$. The squares of $0,1,\ldots,7$ are $0,1,4,9,1,10,6,4$. Negation supplies the rest, giving $2,7,-7,-2$ as the roots of $4$.
+
+  *Step 2.* Any solution is $2$ modulo $3$ and either $1$ or $2$ modulo $5$. A multiple of $15$ is a multiple of both $3$ and $5$, so reducing the same sum and products [[ring.residues.classes]] gives $x+1=0$ modulo $3$. Modulo $5$ the full table is
+  $$\begin{array}{c|rrrrr}x&0&1&2&3&4\\\hline 3x^2+x+1&1&0&0&1&3\end{array}$$
+  This leaves exactly the stated possibilities.
+
+  *Step 3.* Precisely $2$ and $11$ solve the original equation. The representatives $2,5,8,11,14$ meet the condition modulo $3$. Their residues modulo $5$ are $2,0,3,1,4$, so only $2,11$ survive. Direct substitution gives
+  $$3\cdot2^2+2+1=15,\qquad 3\cdot11^2+11+1=375=25\cdot15.$$
+  Both therefore solve the equation. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: apply
+  reason: Test the zero products and reduce the polynomial in both smaller rings.
+- atom: ring.poly.quadratic-formula
+  capability: apply
+  reason: Check the two unit hypotheses before attempting the inverse formula.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: test
+  title: Check invertibility before dividing
+  output: The denominator is not a unit even though the discriminant has four square roots.
+- id: reduce
+  title: Keep the two smaller moduli
+  output: Any solution is $2$ modulo $3$ and either $1$ or $2$ modulo $5$.
+- id: lift
+  title: Test the remaining representatives
+  output: Precisely $2$ and $11$ solve the original equation.
+  after:
+  - reduce
+hypotheses:
+- hypothesis: All operations are taken modulo fifteen.
+  used_in:
+  - test
+  - reduce
+  - lift
+- hypothesis: The coefficients are $3,1,1$.
+  used_in:
+  - test
+  - reduce
+  - lift
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticResidues.lean
+  declaration: Arche.QuadraticResidues.second
+  scope: Both failed unit tests, the discriminant and all its roots, reductions via castHom, finite lift and
+    both substitutions. The conclusion is an equivalence for all residues.
+solves: x.ring.poly.nonunit

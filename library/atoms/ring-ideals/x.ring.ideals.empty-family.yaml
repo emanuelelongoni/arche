@@ -1,0 +1,27 @@
+id: x.ring.ideals.empty-family
+kind: problem
+cluster: ring-ideals
+status: draft
+title: Meet and join of no ideals
+gist: Determine both bounds of the empty family in the inclusion order on ideals.
+body: |-
+  Order the two-sided ideals of a ring $R$ with identity by inclusion. Let $\mathcal F$ contain no ideals at all. What are $\bigwedge\mathcal F$ and $\bigvee\mathcal F$? Justify each answer from the bound it must give.
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Specify the objects ordered by inclusion.
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: Interpret the two symbols as greatest lower bound and least upper bound.
+exercises:
+- atom: grp.order.supremum
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+cue: named
+difficulty:
+- idea

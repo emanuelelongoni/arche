@@ -1,0 +1,20 @@
+id: lin.inequalities.numerical-range
+kind: statement
+cluster: lin-inequalities
+status: draft
+title: The numerical range is convex
+gist: The values of a matrix on complex unit vectors fill a convex set in the plane.
+body: |-
+  (Toeplitz, Hausdorff) Let $A$ be a complex $n$ by $n$ matrix. The set
+  $$W(A)=\{\langle v,Av\rangle:v\in\mathbb C^n,\ |v|=1\}$$
+  is convex, compact, and it contains all eigenvalues of $A$. If $A$ is normal, it is the smallest convex set that contains the eigenvalues.
+
+  For the matrix $\begin{pmatrix}0&2\\0&0\end{pmatrix}$ it is the closed disc with the radius $1$ around $0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.orthonormal-basis
+  capability: read
+  reason: Work with inner products and orthonormal bases.

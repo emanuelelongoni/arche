@@ -1,0 +1,32 @@
+id: logic.automata.false-same-size.witness
+kind: witness
+cluster: logic-automata
+status: draft
+title: The letter at a fixed distance from the end
+gist: A guess finds the right place at once, but without a guess one must remember all the last letters.
+body: |-
+  For $k\ge1$ let $L_k$ be the set of all words with the letters $a,b$ in which the letter at place $k$ from the end is $a$. A nondeterministic automaton with $k+1$ states $0,1,\ldots,k$ accepts it: in state $0$ it reads any letters, at some $a$ it goes to state $1$, and then with each letter to the next state. State $k$ is accepting and has no arrows out.
+
+  A deterministic automaton for $L_k$ has at least $2^k$ states. Let $u\ne v$ be words of length $k$. They differ at some place $j$. After $j-1$ further letters this place is the $k$-th from the end. So one of the words $ub^{j-1}$ and $vb^{j-1}$ is in $L_k$ and the other is not. So $u$ and $v$ lead to different states. For large $k$ we have $2^k>c(k+1)$.
+
+  *What is true*
+
+  The bound $2^n$ always suffices [[logic.automata.determinise]].
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: logic.automata.false-same-size
+requires:
+- atom: logic.automata.false-same-size
+  capability: read
+  reason: Test the claim on a family of languages.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Automata/FalseSameSize.lean
+  declaration: Arche.Lessons.Automata.FalseSameSize.cert
+  scope: For every real constant the guessing automaton has k+1 states and recognizes the kth letter from the end.
+    Appending a block of b’s distinguishes all length-k prefixes, forcing at least 2^k states beyond the proposed
+    bound.

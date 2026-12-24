@@ -1,0 +1,32 @@
+id: ana.orthogonal.false-determinate.witness
+kind: witness
+cluster: ana-orthogonal
+status: draft
+title: The logarithm has a bell curve
+gist: A sine wave in the logarithm does not change any moment of this distribution.
+body: |-
+  (Stieltjes) For $x>0$ let $w(x)=\frac1{\sqrt{2\pi}\,x}e^{-\frac12(\ln x)^2}$. Let $\mu$ have the density $w(x)$ and $\nu$ the density $w(x)\bigl(1+\sin(2\pi\ln x)\bigr)\ge0$ on $(0,\infty)$. These measures are different. For an integer $k\ge0$ substitute $x=e^{u+k}$:
+  $$\int_0^\infty x^kw(x)\sin(2\pi\ln x)\,dx=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty e^{k(u+k)-\frac12(u+k)^2}\sin(2\pi(u+k))\,du=\frac{e^{k^2/2}}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-u^2/2}\sin(2\pi u)\,du=0,$$
+  because $\sin(2\pi(u+k))=\sin(2\pi u)$, and this function is odd. So $\mu$ and $\nu$ have the same moments, namely $e^{k^2/2}$. For $k=0$ this also shows that the mass of $\nu$ is $1$.
+
+  *What is true*
+
+  On a bounded interval the moments determine the measure, by [[ana.orthogonal.hausdorff]]. On the whole line it is enough that $\int e^{c|x|}\,d\mu$ is finite for some $c>0$. Then the Fourier transform of $\mu$ is analytic near the real line, and its derivatives at $0$ are given by the moments. The moments $e^{k^2/2}$ grow too quickly for that.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: ana.orthogonal.false-determinate
+requires:
+- atom: ana.orthogonal.false-determinate
+  capability: read
+  reason: Change a density without changing the moments.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Orthogonal/FalseDeterminate.lean
+  declaration: Arche.Lessons.Orthogonal.FalseDeterminate.witness
+  scope: The two densities give distinct probability measures with all powers integrable and equal moments exp(k²/2)
+    by exponential substitution, translation and oddness. The supplementary determinacy criteria are outside the
+    witness.

@@ -21,8 +21,14 @@ references:
 - grp.products.eg-non-coprime-system
 annotations:
   technique_note:
-  - None from the registry. The existence half writes a solution from Bezout coefficients; the uniqueness
-    half is a statement about common multiples.
+  - None from the registry. The existence half writes a solution from Bezout coefficients; the uniqueness half is
+    a statement about common multiples.
   related_uses:
-  - '[[grp.products.crt-general-gcd]], which says the same thing as "the image of $\mathbb{Z}$ is the
-    set of pairs congruent modulo $g$"; [[grp.products.eg-non-coprime-system]]; Exercise 1(b) and (c).'
+  - '[[grp.products.crt-general-gcd]], which says the same thing as "the image of $\mathbb{Z}$ is the set of pairs
+    congruent modulo $g$"; [[grp.products.eg-non-coprime-system]]; Exercise 1(b) and (c).'
+lean:
+  path: lean/Arche/Lessons/IterationOne/BezoutSystem.lean
+  declaration: Arche.Lessons.IterationOne.BezoutSystem.system
+  scope: The argument follows A through F, using Bézout coefficients to construct the solution and the common divisibilities
+    to recover its residue class. The pair two and four refutes X and the premise of Y, with the editorial ordering
+    represented by proof order.

@@ -1,0 +1,43 @@
+id: x.prob.finite.airplane.solution
+kind: solution
+cluster: prob-finite
+status: draft
+title: Only two seats matter
+gist: The last free seat can only be that of the first or that of the last passenger.
+body: |-
+  *The answer*
+
+  $\frac12$, for every $n\ge2$.
+
+  *The argument*
+
+  Number the seats like the passengers who own them.
+
+  *Step 1.* When the last passenger comes, the free seat is seat $1$ or seat $n$. If seat $i$ with $1<i<n$ were free, passenger $i$ would have found it free and would have taken it.
+
+  *Step 2.* Both seats are equally likely to remain. As long as seats $1$ and $n$ are both free, every passenger who chooses at random chooses each of the two with the same probability. The passengers who take their own seat take neither. The first time one of the two seats is taken, it is therefore seat $1$ or seat $n$ with equal probability. By the first step one of the two is taken before the last passenger comes. After this the other one remains free until the end: if seat $1$ was taken, all following passengers find their own seats, and if seat $n$ was taken, seat $1$ remains by the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.prob.finite.airplane
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: When the last passenger comes, the free seat is seat $1$ or seat $n$.
+  title: Which seats can remain
+- id: s2
+  output: Both seats are equally likely to remain.
+  title: Symmetry
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Airplane.lean
+  declaration: Arche.Lessons.FiniteChance.Airplane.airplane
+  scope: Models boarding recursively for distinct end seats and any duplicate-free list of intervening seats disjoint
+    from them. The last free seat is an endpoint, and averaging over random choices preserves equal chances while
+    both endpoints are free.

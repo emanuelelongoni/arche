@@ -1,0 +1,21 @@
+id: ana.gamma.ball.comparison
+kind: comparison
+cluster: ana-gamma
+status: draft
+title: All directions at once or one after another
+gist: One proof treats the whole space with its symmetry, and the other one goes up dimension by dimension.
+body: |-
+  The proof [[ana.gamma.ball.proof-by-a-bell-curve]] explains why powers of $\sqrt\pi$ appear: there is one factor for each coordinate. It works because $e^{-|x|^2}$ is a product and has the symmetry of the ball.
+
+  The proof [[ana.gamma.ball.proof-by-slices]] is what one would try first. It needs the Beta integral, and the powers of $\sqrt\pi$ come one by one. It also shows how the volume is distributed over the heights $t$: in high dimensions almost all of it lies near $t=0$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- ana.gamma.ball.proof-by-a-bell-curve
+- ana.gamma.ball.proof-by-slices
+requires:
+- atom: ana.gamma.ball
+  capability: read
+  reason: Know the volume of the unit ball.

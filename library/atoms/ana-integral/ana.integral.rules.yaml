@@ -1,0 +1,22 @@
+id: ana.integral.rules
+kind: statement
+cluster: ana-integral
+status: draft
+title: Rules for integrals
+gist: Integrals respect sums, multiples, inequalities and the cutting of intervals.
+body: |-
+  Let $f$ and $g$ be integrable on $[a,b]$ and let $c$ be a real number.
+
+  (a) The functions $f+g$ and $cf$ are integrable, $\int_a^b(f+g)=\int_a^bf+\int_a^bg$ and $\int_a^bcf=c\int_a^bf$.
+
+  (b) If $f(x)\le g(x)$ for all $x$, then $\int_a^bf\le\int_a^bg$. The function $|f|$ is integrable and $\bigl|\int_a^bf\bigr|\le\int_a^b|f|$.
+
+  (c) For $a<d<b$ a bounded function is integrable on $[a,b]$ if and only if it is integrable on $[a,d]$ and on $[d,b]$, and then $\int_a^bf=\int_a^df+\int_d^bf$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.riemann
+  capability: read
+  reason: Know lower and upper sums.

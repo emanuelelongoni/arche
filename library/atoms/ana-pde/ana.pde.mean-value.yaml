@@ -1,0 +1,23 @@
+id: ana.pde.mean-value
+kind: statement
+cluster: ana-pde
+status: draft
+title: Harmonic functions and mean values
+gist: A function is harmonic exactly if its value at each point is the average over every ball around this point.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open, $n\ge1$. For $\overline{B(x,r)}\subseteq U$ let $M_u(x,r)=\frac1{v_nr^n}\int_{B(x,r)}u\,d\lambda$ and $m_u(x,r)=\frac1{nv_n}\int_Su(x+r\theta)\,d\sigma(\theta)$ be the averages over the ball and the sphere.
+
+  (a) If $u$ is harmonic, $u(x)=M_u(x,r)=m_u(x,r)$ for all closed balls in $U$.
+
+  (b) Let $u:U\to\mathbb R$ be continuous with $u(x)=M_u(x,r)$ for all closed balls in $U$. Then $u$ has continuous partial derivatives of all orders and is harmonic.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.harmonic
+  capability: read
+  reason: Know harmonic functions.
+- atom: ana.lebesgue.polar
+  capability: read
+  reason: Know the measure σ on the unit sphere.

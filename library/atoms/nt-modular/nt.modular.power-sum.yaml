@@ -1,0 +1,17 @@
+id: nt.modular.power-sum
+kind: statement
+cluster: nt-modular
+status: draft
+title: The sum of all k-th powers in a finite field
+gist: Adding one power of every element gives zero, unless the power is constantly one on the nonzero elements.
+body: |-
+  Let $F$ be a field with $q$ elements and let $k\ge0$ be an integer. Put $0^0=1$. Then, in $F$,
+  $$\sum_{x\in F}x^k=\begin{cases}-1&\text{if }k\ge1\text{ and }q-1\text{ divides }k,\\0&\text{otherwise.}\end{cases}$$
+
+  In particular the sum is $0$ for every $k$ with $0\le k<q-1$.
+
+  For $F=\mathbb Z/5$ and $k=2$ the sum is $0+1+4+4+1=10=0$. For $k=4$ it is $0+1+1+1+1=4=-1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []

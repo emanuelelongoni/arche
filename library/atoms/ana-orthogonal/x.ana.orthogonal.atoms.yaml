@@ -1,0 +1,26 @@
+id: x.ana.orthogonal.atoms
+kind: problem
+cluster: ana-orthogonal
+status: draft
+title: Read off a point mass
+gist: Bound the mass of a single point by the values of the orthogonal polynomials there.
+body: |-
+  Let $\mu$, $p_n$ and $h_n$ be as in [[ana.orthogonal.recurrence]], and $y\in\mathbb R$.
+
+  (a) Show that $\mu(\{y\})\le\Bigl(\sum_{k=0}^n\frac{p_k(y)^2}{h_k}\Bigr)^{-1}$ for every $n$.
+
+  (b) Let $\mu$ be a measure on a bounded interval. Show that $\mu(\{y\})$ is the limit of the right side for $n\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.orthogonal.christoffel
+  capability: read
+  reason: Know the smallest integral of a square with a given value.
+exercises:
+- atom: ana.orthogonal.christoffel
+  capability: select
+cue: unnamed
+difficulty:
+- idea

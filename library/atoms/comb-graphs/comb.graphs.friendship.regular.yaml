@@ -1,0 +1,17 @@
+id: comb.graphs.friendship.regular
+kind: statement
+cluster: comb-graphs
+status: draft
+title: Without a common friend all have equally many friends
+gist: If nobody is everybody's friend, every person has the same number d of friends, and there are d(d − 1) + 1
+  people.
+body: Let $G$ be a graph with $n\ge1$ vertices in which any two different vertices have exactly one common neighbour.
+  If no vertex is a neighbour of all others, then all vertices have the same degree $d$, and $d\ge3$ and $n=d(d-1)+1$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.friendship
+  capability: read
+  reason: Know the condition on common neighbours.

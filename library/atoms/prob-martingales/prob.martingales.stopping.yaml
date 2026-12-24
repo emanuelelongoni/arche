@@ -1,0 +1,29 @@
+id: prob.martingales.stopping
+kind: statement
+cluster: prob-martingales
+status: draft
+title: Fair games with an unbounded duration
+gist: A fair game stays fair if one stops at a random time, provided the stakes do not grow too much before.
+body: |-
+  Let $(M_n)$ be a martingale for $(\mathcal F_n)$, and let $\tau$ be a stopping time, that is, a random variable with values in $\{0,1,2,\ldots\}\cup\{\infty\}$ such that $\{\tau\le n\}\in\mathcal F_n$ for all $n$. Suppose that $\tau<\infty$ almost surely and that the variables $M_{\min(n,\tau)}$ are uniformly integrable. Then $M_\tau$ is integrable and
+  $$E(M_\tau)=E(M_0).$$
+  The second assumption holds if one of the following is true:
+
+  (a) there is $c$ with $|M_{\min(n,\tau)}|\le c$ for all $n$;
+
+  (b) $E(\tau)<\infty$, and there is $c$ with $|M_{n+1}-M_n|\le c$ for all $n$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.optional-stopping
+  capability: read
+  reason: Know stopping times with a bound.
+- atom: prob.martingales.closed
+  capability: read
+  reason: Know uniformly integrable martingales.
+relations:
+- relation: generalises
+  target: prob.finite.optional-stopping
+  reason: There the time has a bound and the space is finite.

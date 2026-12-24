@@ -1,0 +1,63 @@
+id: ring.maps.preimage-subring.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Testing products and the identity in the target
+gist: Multiplicativity puts the image of a product in the target subring, and unitality does the same for the identity.
+body: |-
+  *The idea*
+
+  The test for $x$ to belong takes place in $S$, where we already know how to multiply two elements of $B$. The same test works for the identity because a unital map takes the source identity to the target identity.
+
+  *The argument*
+
+  *Step 1.* $f^{-1}(B)$ is an additive subgroup of $R$. Apply [[grp.homs.preimage-of-subgroup]] to the additive homomorphism underlying $f$ and the additive subgroup $B$ of $S$.
+
+  *Step 2.* The preimage contains $1_R$ and is closed under products. Because $B$ contains $1_S$, we have $f(1_R)=1_S\in B$. For $x,y$ with $f(x),f(y)\in B$, closure in $B$ gives
+
+  $$f(xy)=f(x)f(y)\in B.$$
+
+  Thus $1_R$ and each such $xy$ pass the membership test. $\blacksquare$
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Rewrite products in the preimage test for subring closure.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Translate subring membership into a condition on the mapped element.
+- atom: ring.seq.roman
+  capability: read
+  reason: Use closure of the target subring under multiplication.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: Pull back the additive subgroup of $B$.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+proves: ring.maps.preimage-subring
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Additive preimage
+  output: $f^{-1}(B)$ is an additive subgroup of $R$.
+- id: s2
+  title: Test products in the target
+  output: The preimage contains $1_R$ and is closed under products.
+hypotheses:
+- hypothesis: $f$ is a unital ring map.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $B$ is a subring containing the ambient identity.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/MapImages.lean
+  declaration: Arche.MapImages.subPre
+  scope: Take the additive comap and test identity and multiplication.

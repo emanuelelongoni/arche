@@ -1,0 +1,52 @@
+id: lin.second.witt.proof
+kind: proof
+cluster: lin-second-proofs
+status: draft
+title: Give each null vector a partner
+gist: The part on which the form vanishes is completed by partners to a nondegenerate space, and the isometry is
+  extended to the partners.
+body: |-
+  *The idea*
+
+  Let $R=\{u\in U:b(u,U)=0\}$. If $R=0$, the theorem is known. Otherwise enlarge $U$ until the form is nondegenerate.
+
+  *The argument*
+
+  Let $r_1,\ldots,r_k$ be a basis of $R$, and let $U_0$ be a complement of $R$ in $U$. The form is nondegenerate on $U_0$, because a vector in $U_0$ that is orthogonal to $U_0$ is orthogonal to $U$.
+
+  *Step 1.* There are $s_1,\ldots,s_k\in U_0^\perp$ with $b(r_i,s_j)=\delta_{ij}$ and $b(s_i,s_j)=0$ for all $i,j$. Let $V_0=U_0^\perp$. By [[lin.forms.orthogonal-split]] $V=U_0\oplus V_0$, and the form is nondegenerate on $V_0$, which contains $R$. So every linear map from $V_0$ to $K$ is $b(\cdot,s)$ for some $s\in V_0$. So there are $t_j\in V_0$ with $b(r_i,t_j)=\delta_{ij}$. Put $s_j=t_j-\frac12\sum_ib(t_i,t_j)r_i$. As $b(r_i,r_l)=0$, we still have $b(r_i,s_j)=\delta_{ij}$, and $b(s_i,s_j)=b(t_i,t_j)-\frac12b(t_i,t_j)-\frac12b(t_j,t_i)=0$.
+
+  *Step 2.* $T$ extends to an isometry of $V$. The space $E=U\oplus\langle s_1,\ldots,s_k\rangle$ is nondegenerate, since it is the orthogonal sum of $U_0$ and of the space of the $r_i,s_i$, whose matrix is $\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Apply the first step to $U'=TU_0\oplus TR$ with the basis $Tr_i$. This gives $s_i'$. Then $T$ together with $s_i\mapsto s_i'$ is an isometry between nondegenerate subspaces. Use [[lin.forms.extension]].
+
+  *Step 3.* The last claims hold. Let $q$ be $0$ on $U$ and on $M$, where $M$ has the greatest possible dimension. Choose an injective linear map $U\to M$. It preserves $q$, so it extends to an isometry $S$ of $V$. Then $q$ is $0$ on $S^{-1}M$, which contains $U$ and has the dimension of $M$. If $\dim U=\dim M$, then $U=S^{-1}M$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: lin.second.witt
+requires:
+- atom: lin.forms.extension
+  capability: apply
+  reason: Extend an isometry between nondegenerate subspaces.
+- atom: lin.forms.orthogonal-split
+  capability: apply
+  reason: Split off a nondegenerate part.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $s_1,\ldots,s_k\in U_0^\perp$ with $b(r_i,s_j)=\delta_{ij}$ and $b(s_i,s_j)=0$ for all $i,j$.
+  title: Partners
+- id: s2
+  output: $T$ extends to an isometry of $V$.
+  title: Extension
+  after:
+  - s1
+- id: s3
+  output: The last claims hold.
+  title: Null spaces
+  after:
+  - s2

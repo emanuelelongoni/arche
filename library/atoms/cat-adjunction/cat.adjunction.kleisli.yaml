@@ -1,0 +1,19 @@
+id: cat.adjunction.kleisli
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Arrows with an effect
+gist: Arrows from A to TB can be composed with the help of the monad, and they describe the arrows between free
+  algebras.
+body: |-
+  Let $T$ be a monad on $\mathcal C$. The *Kleisli category* $\mathcal C_T$ has the objects of $\mathcal C$. An arrow $A\rightsquigarrow B$ in it is an arrow $f:A\to TB$ in $\mathcal C$. The composition of $f:A\to TB$ and $g:B\to TC$ is $g\bullet f=\mu_C\,T(g)\,f$, and the identity of $A$ is $\eta_A$.
+
+  This is a category, and $A\mapsto(TA,\mu_A)$, $f\mapsto\mu_B\,T(f)$ is a full and faithful functor from $\mathcal C_T$ to the category $\mathcal C^T$ of algebras.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.monad
+  capability: read
+  reason: Know monads and free algebras.

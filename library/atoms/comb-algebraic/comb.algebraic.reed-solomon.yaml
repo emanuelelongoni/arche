@@ -1,0 +1,18 @@
+id: comb.algebraic.reed-solomon
+kind: statement
+cluster: comb-algebraic
+status: draft
+title: Reed–Solomon codes
+gist: Polynomials of small degree, read off at many points, form a code of the largest possible size.
+body: Let $F$ be a field with $q$ elements, let $1\le k\le n\le q$, and let $a_1,\ldots,a_n\in F$ be different.
+  The words $(f(a_1),\ldots,f(a_n))$ for all polynomials $f\in F[X]$ of degree less than $k$, with $f=0$ included,
+  form a linear code of dimension $k$ in $F^n$. For different words the distance is at least $n-k+1$, and this value
+  occurs. So the Singleton bound is reached.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.algebraic.code-bounds
+  capability: read
+  reason: Know the Singleton bound.

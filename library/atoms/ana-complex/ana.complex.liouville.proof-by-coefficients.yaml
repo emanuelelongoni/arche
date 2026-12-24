@@ -1,0 +1,44 @@
+id: ana.complex.liouville.proof-by-coefficients
+kind: proof
+cluster: ana-complex
+status: draft
+title: Circles of growing radius
+gist: The bound for each coefficient tends to zero as the circle grows.
+body: |-
+  *The idea*
+
+  On the whole plane one may use circles as large as one likes. A coefficient $a_k$ is at most $\frac M{r^k}$.
+
+  *The argument*
+
+  *Step 1.* In $f(z)=\sum_{k\ge0}a_kz^k$ all $a_k$ with $k\ge1$ are $0$. By [[ana.complex.analytic]] the series represents $f$ on every disc around $0$, and $|a_k|\le\frac M{r^k}$ for every $r>0$. Let $r\to\infty$. So $f=a_0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.liouville
+requires:
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Bound the coefficients of the power series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In $f(z)=\sum_{k\ge0}a_kz^k$ all $a_k$ with $k\ge1$ are $0$.
+  title: The coefficients vanish
+hypotheses:
+- hypothesis: $f$ is holomorphic on the whole plane.
+  used_in:
+  - s1
+- hypothesis: $f$ is bounded.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/Liouville.lean
+  declaration: Arche.Lessons.ComplexAnalysis.Liouville.coefficients
+  scope: The entire Taylor series reduces to its constant term by the Cauchy estimates at arbitrarily large radii.
+    The estimate is shared with the growth solution at degree zero.

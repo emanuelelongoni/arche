@@ -1,0 +1,50 @@
+id: ring.seq.composition.witness
+kind: witness
+cluster: sequence-rings
+status: draft
+title: A constant map breaks distributivity
+gist: The constant function $1$ sends a sum to $1$, but adding its two outputs gives $1+1$.
+body: |-
+  *The example*
+
+  Fix any ring $R$ with $1\ne0$. Let $c(x)=1$ and $i(x)=x$ for every $x\in R$. Both are self-maps. The constant map forgets its input, so it cannot distinguish a single summand from a sum.
+
+  *The argument*
+
+  *Step 1.* Right distributivity holds for all self-maps. Pointwise addition [[ring.divisors.functions]] tells us to add outputs at the same input. Here that input is $h(x)$, so for arbitrary $f,g,h$,
+  $$((f+g)\circ h)(x)=f(h(x))+g(h(x))=((f\circ h)+(g\circ h))(x).$$
+
+  *Step 2.* Left distributivity fails, so these operations do not give a ring. Using $c$ on the outside gives
+  $$(c\circ(i+i))(0)=c(0+0)=1,\qquad ((c\circ i)+(c\circ i))(0)=1+1.$$
+  Equality would give $0=1$ after cancelling $1$ from $1+0=1+1$. This violates the hypothesis, so one of the laws required by [[ring.divisors.ring]] fails. If products are written in reverse order, the two distributive laws exchange roles, so the same example still rules out a ring. $\blacksquare$
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.functions
+  capability: read
+  reason: Evaluate the sum at the common argument supplied by the inner map.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Use failure of a single distributive law to exclude a ring.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A common inner map
+  output: Right distributivity holds for all self-maps.
+  after: []
+- id: s2
+  title: A constant outer map
+  output: Left distributivity fails, so these operations do not give a ring.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/FunctionExamples.lean
+  declaration: Arche.FunctionExamples.composition
+  scope: For any nontrivial ring evaluates at zero with the constant 1 and two identity maps, and checks the
+    other distributive law by evaluation.
+refutes: ring.seq.composition

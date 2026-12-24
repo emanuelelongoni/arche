@@ -1,0 +1,99 @@
+id: ring.maximal.separation.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Unions of chains of separators
+gist: The union of a nonempty chain of separating ideals is again a separator, so Zorn applies.
+body: |-
+  *The idea*
+
+  Two elements in a union can come from different ideals, so it is usually unsafe to add them. Along a chain one of those ideals contains the other. We can therefore add inside a single ideal, while any forbidden element appearing in the union would already appear in one member.
+
+  *The argument*
+
+  *Step 1.* The family $\mathcal F$ of separators contains $I$. Indeed $I\subseteq I$ and $I\cap X=\varnothing$. This also supplies an upper bound for the empty chain, whose empty union would fail to be an ideal.
+
+  *Step 2.* For a nonempty chain $\mathcal C$ in $\mathcal F$, its union $U$ is an ideal. There is a member to supply zero. If $a\in J$ and $b\in K$ for $J,K\in\mathcal C$, write $L$ for the larger member. Both $a$ and $b$ belong to $L$, so for each $r\in R$
+  $$a-b\in L\subseteq U,\qquad ra,ar\in L\subseteq U.$$
+  These are the additive subgroup and absorption tests for $U$.
+
+  *Step 3.* The union $U$ separates $I$ from $X$. Every member contains $I$, and there is at least one member. Also
+  $$U\cap X=\bigcup_{J\in\mathcal C}(J\cap X)=\varnothing.$$
+  Since $X$ is nonempty, $U$ is proper. It contains every member and is therefore an upper bound in the family.
+
+  *Step 4.* Some $M\in\mathcal F$ has no strict enlargement in $\mathcal F$. Apply [[grp.order.zorn-for-set-families]] to the separators ordered by inclusion, using the nonempty chain unions and the starting ideal for the empty chain. A larger ideal would still contain $I$, so only meeting $X$ could prevent it from being a separator. Thus every strict enlargement meets $X$. $\blacksquare$
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.separating
+  capability: apply
+  reason: Identify the constraints on the union of a chain.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check subtraction and absorption inside a common chain member.
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: Pass from closure under nonempty chain unions to a maximal member containing I.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: start
+  title: Start the family
+  output: The family $\mathcal F$ of separators contains $I$.
+- id: union
+  title: Check the ideal laws
+  output: For a nonempty chain $\mathcal C$ in $\mathcal F$, its union $U$ is an ideal.
+- id: avoid
+  title: Keep the constraints
+  output: The union $U$ separates $I$ from $X$.
+  after:
+  - union
+- id: zorn
+  title: Obtain a maximal separator
+  output: Some $M\in\mathcal F$ has no strict enlargement in $\mathcal F$.
+  after:
+  - start
+  - avoid
+hypotheses:
+- hypothesis: I is an ideal of R.
+  used_in:
+  - start
+- hypothesis: R is a ring.
+  used_in:
+  - union
+- hypothesis: R has an identity.
+  used_in: []
+  note: The union test uses differences and absorption, which require no identity.
+- hypothesis: R is commutative.
+  used_in: []
+  note: The chain argument works for two-sided ideals without commuting factors.
+- hypothesis: I misses X.
+  used_in:
+  - start
+- hypothesis: X is nonempty.
+  used_in:
+  - avoid
+- hypothesis: I is proper.
+  used_in: []
+  note: It follows already from missing the nonempty set X.
+lean:
+  path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
+  declaration: Arche.Rings.MaximalIdeals.separation
+  scope: The upper bound is an explicit ideal on the union. zorn_le_nonempty₀ applies to the family ordered
+    by inclusion. Properness of I follows from the set hypotheses.
+proves: ring.maximal.separation
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  span:
+  - start
+  - zorn
+  citation: Start at I and use unions as bounds for chains of ideals.
+- atom: tech.finitely-many-elements-lie-in-one-member
+  span:
+  - union
+  citation: Place both summands in the larger of their two ideals.

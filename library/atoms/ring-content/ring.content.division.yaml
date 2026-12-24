@@ -1,0 +1,30 @@
+id: ring.content.division
+kind: statement
+cluster: ring-content
+status: draft
+title: Dividing a polynomial by a base constant
+gist: A base constant divides a base polynomial if and only if it divides every content in the base ring.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. For $r\in R$ and $f\in R[X]$,
+  $$r\mid f\text{ in }R[X]\iff (\forall a\in c(f))\ r\mid a\text{ in }R.$$
+  Here divisibility is by multiplication [[ring.content.criteria]], and every content [[ring.content.fractional]] lies in $R$ by [[ring.content.membership]].
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Relate polynomial divisibility to all base content representatives.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: View the polynomial inside the extension to compute content.
+- atom: ring.content.criteria
+  capability: read
+  reason: Take the quotient by the constant in the stated ring.
+- atom: ring.content.fractional
+  capability: read
+  reason: Quantify over the entire content class.
+- atom: ring.content.membership
+  capability: apply
+  reason: Keep the divisibility test on contents in the base.

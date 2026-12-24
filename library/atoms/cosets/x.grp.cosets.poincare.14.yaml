@@ -2,9 +2,7 @@ id: x.grp.cosets.poincare.14
 kind: problem
 cluster: cosets
 status: draft
-body: Let $H$ be a subgroup of finite index $n$ in $G$, and let $N$ be the intersection of all the subgroups
-  $gHg^{-1}$, for $g \in G$. Show that $N$ is a normal subgroup of $G$, contained in $H$, of index at
-  most $n^n$.
+body: Let $H$ be a subgroup of finite index $n$ in $G$, and let $N$ be the intersection of all the subgroups $gHg^{-1}$, for $g \in G$. Show that $N$ is a normal subgroup of $G$, contained in $H$, of index at most $n^n$.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 754
@@ -14,3 +12,24 @@ task:
   marking: judged
   form: prove
 references: []
+title: Intersecting the conjugates
+gist: Construct a normal subgroup of finite index inside a prescribed subgroup.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.cosets.poincare-several-subgroups
+  capability: select
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: $H$ has finite index $n$, and the bound $n^n$ is on the index of $N$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: $N$ is the intersection of the conjugates $gHg^{-1}$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The first thing to show is that $N$ is normal in $G$.

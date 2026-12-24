@@ -2,8 +2,10 @@ id: fld.cube.unity
 kind: definition
 cluster: cube-routes
 status: draft
-body: A primitive cube root of unity ζ in ℂ is a number of multiplicative order three. Use ζ = exp(2πi/3),
-  with i² = −1, and number the candidates xⱼ = ζʲa for j = 0,1,2.
+body: A primitive cube root of unity $\zeta$ in $\mathbb C$ is a number of multiplicative order three
+  [[grp.foundations.order-of-element]]. Use $\zeta=\exp(2\pi i/3)$ with $i^2=-1$. With $a=\sqrt[3]2$ from
+  [[fld.cube.setup]], number the candidates $x_j=\zeta^j a$ for $j=0,1,2$. In order these are $a,\zeta
+  a,\zeta^2a$.
 source:
   path: library/sources/F.p147-150.cube.json
   part: unity
@@ -24,3 +26,6 @@ lean:
 references:
 - F.cube.unity
 - arche.cube.missing.answer
+title: Labelling roots by a cube root of unity
+gist: Multiplying the real cube root of two by successive powers of a primitive cube root of unity gives
+  three labelled candidates.

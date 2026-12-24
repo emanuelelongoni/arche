@@ -1,0 +1,52 @@
+id: cat.adjunction.unique.proof-by-units
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Write the isomorphism down
+gist: The unit of one adjunction and the counit of the other can be combined to an arrow.
+body: |-
+  *The idea*
+
+  The only way to get from $FA$ to $F'A$ with the given data is $FA\to FGF'A\to F'A$.
+
+  *The argument*
+
+  Let $\varepsilon$ and $\varepsilon'$ be the counits. Define $\alpha_A=\varepsilon_{F'A}F(\eta'_A):FA\to F'A$ and $\beta_A=\varepsilon'_{FA}F'(\eta_A):F'A\to FA$. As compositions of natural transformations they are natural.
+
+  *Step 1.* We have $G(\alpha_A)\eta_A=\eta'_A$ and $G(\beta_A)\eta'_A=\eta_A$. As $\eta$ is natural,
+  $$G(\varepsilon_{F'A})\,GF(\eta'_A)\,\eta_A=G(\varepsilon_{F'A})\,\eta_{GF'A}\,\eta_A'=\eta_A'.$$
+  The other equation is symmetric.
+
+  *Step 2.* $\alpha$ and $\beta$ are inverse to each other, and $\alpha$ is unique. We have $G(\beta_A\alpha_A)\eta_A=G(\beta_A)\eta_A'=\eta_A$. By [[cat.adjunction.four-forms]] an arrow $h$ out of $FA$ is determined by $G(h)\eta_A$. So $\beta_A\alpha_A=1$, and $\alpha_A$ is the only arrow with $G(\alpha_A)\eta_A=\eta_A'$. In the same way $\alpha_A\beta_A=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.unique
+requires:
+- atom: cat.adjunction.four-forms
+  capability: apply
+  reason: Compare arrows after composition with the unit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $G(\alpha_A)\eta_A=\eta'_A$ and $G(\beta_A)\eta'_A=\eta_A$.
+  title: The effect on the units
+- id: s2
+  output: $\alpha$ and $\beta$ are inverse to each other, and $\alpha$ is unique.
+  title: Inverse to each other
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both adjunctions have the same right adjoint $G$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Adjunctions/Unique.lean
+  declaration: Arche.Lessons.Adjunctions.Unique.units
+  scope: The two composites of units and counits satisfy the unit equations by naturality and the triangle identities.
+    Transposition proves they are inverse and the unit-compatible transformation is unique.

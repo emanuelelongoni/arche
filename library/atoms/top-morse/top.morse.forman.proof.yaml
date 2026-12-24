@@ -1,0 +1,40 @@
+id: top.morse.forman.proof
+kind: proof
+cluster: top-morse
+status: draft
+title: Values that decrease along arrows
+gist: The function decreases along all arrows, and conversely an order of the simplices gives a function.
+body: |-
+  *The idea*
+
+  A simplex that is smaller than one of its faces cannot also be larger than one of its cofaces.
+
+  *The argument*
+
+  *Step 1.* The pairs are disjoint. By the definition each simplex lies in at most one pair as the smaller one and in at most one pair as the larger one. Suppose that $\nu\prec\sigma\prec\tau$ with $f(\nu)\ge f(\sigma)\ge f(\tau)$. There is exactly one other $\sigma'$ with $\nu\prec\sigma'\prec\tau$. As $\sigma$ is the only exception for $\nu$ and for $\tau$, $f(\nu)<f(\sigma')<f(\tau)$. So $f(\nu)<f(\tau)\le f(\sigma)\le f(\nu)$, a contradiction.
+
+  *Step 2.* There is no closed path. Along an arrow $\tau\to\sigma$ that is not a pair $f(\tau)>f(\sigma)$. Along an arrow $\sigma\to\tau$ of a pair $f(\sigma)\ge f(\tau)$. So $f$ never increases. A closed path must contain arrows of the first kind, since after $\sigma\to\tau$ the next arrow goes down. So it is impossible.
+
+  *Step 3.* Part (b) holds. If there are no closed paths, one can number the simplices such that the number decreases along each arrow. Let $f$ be the number. Then for $\sigma\prec\tau$ we have $f(\sigma)>f(\tau)$ exactly if they form a pair. So each simplex has at most one exception, and $f$ is a discrete Morse function with these pairs. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.morse.forman
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The pairs are disjoint.
+  title: Pairs are disjoint
+- id: s2
+  output: There is no closed path.
+  title: No closed paths
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: From a matching to a function

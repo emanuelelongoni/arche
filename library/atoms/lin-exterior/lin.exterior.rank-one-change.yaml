@@ -1,0 +1,17 @@
+id: lin.exterior.rank-one-change
+kind: statement
+cluster: lin-exterior
+status: draft
+title: Changing a matrix by a column times a row
+gist: The determinant reacts linearly to a change of rank one.
+body: |-
+  Let $A$ be an $n$ by $n$ matrix over a commutative ring, with $n\ge1$, and let $u$ and $v$ be columns of length $n$. Then
+  $$\det(A+uv^{\mathsf T})=\det A+v^{\mathsf T}\operatorname{adj}(A)\,u.$$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.adjugate
+  capability: read
+  reason: Know the adjugate matrix.

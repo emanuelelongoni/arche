@@ -1,0 +1,44 @@
+id: geo.projective.quadrilateral.proof
+kind: proof
+cluster: geo-projective
+status: draft
+title: Move the points to a standard position
+gist: In good coordinates the diagonal points have only zeros and ones, and one determinant decides.
+body: |-
+  *The idea*
+
+  An invertible linear map sends points to points and lines to lines. So the four points may be the simplest ones.
+
+  *The argument*
+
+  *Step 1.* The diagonal points can be taken as $(1:1:0)$, $(1:0:1)$ and $(0:1:1)$. By [[grp.linear.projective-frames]] we may assume $a=(1:0:0)$, $b=(0:1:0)$, $c=(0:0:1)$ and $d=(1:1:1)$. The line $ab$ consists of the points with $z=0$, and $cd$ of those with $x=y$. So the common point is $(1:1:0)$. The others are found in the same way.
+
+  *Step 2.* They lie on one line if and only if $1+1=0$. Three points lie on one line exactly if their vectors are linearly dependent. The determinant of the rows $(1,1,0)$, $(1,0,1)$, $(0,1,1)$ is $-2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.projective.quadrilateral
+requires:
+- atom: grp.linear.projective-frames
+  capability: apply
+  reason: Choose the coordinates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The diagonal points can be taken as $(1:1:0)$, $(1:0:1)$ and $(0:1:1)$.
+  title: Coordinates
+- id: s2
+  output: They lie on one line if and only if $1+1=0$.
+  title: The determinant
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ProjectivePlanes/Quadrilateral.lean
+  declaration: Arche.Lessons.ProjectivePlanes.Quadrilateral.certificate
+  scope: For arbitrary frame representatives the three double cross products have the standard diagonal rows up
+    to signs in a rescaled basis. Their determinant vanishes exactly when one plus one is zero.

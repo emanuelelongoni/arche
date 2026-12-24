@@ -1,0 +1,57 @@
+id: top.morse.surfaces.proof
+kind: proof
+cluster: top-morse
+status: draft
+title: Two trees
+gist: A tree of triangles and a tree of vertices use up all simplices except for a few edges.
+body: |-
+  *The idea*
+
+  Match triangles with edges along a tree that connects the triangles, and vertices with the remaining edges along a tree that connects the vertices.
+
+  *The argument*
+
+  *Step 1.* All triangles except for one can be matched with edges, and the remaining edges still connect all vertices. Consider the graph whose vertices are the triangles and whose edges are the edges of $K$. It is connected. Choose a tree in it that contains all triangles, and a triangle $\rho$ as the root. Match each triangle $\tau\ne\rho$ with the edge through which one leaves $\tau$ in the direction of $\rho$. If one removes $\rho$ and then the pairs in the order of their distance from $\rho$, each step is a collapse, since the edge lies in no other remaining triangle. So the graph $G$ of the remaining edges and all vertices is connected. Removing the triangle $\rho$ alone changes no vertices and edges.
+
+  *Step 2.* All vertices except for one can be matched with edges of $G$. Choose a tree in $G$ that contains all vertices, and a root. Match each other vertex with the first edge on its way to the root. If there are $V$ vertices, $E$ edges and $F$ triangles, then $E-(F-1)-(V-1)=2-\chi(K)$ edges remain.
+
+  *Step 3.* The matching is acyclic. In a closed path the dimensions alternate between two consecutive numbers. A path $\tau_1\to e_1\to\tau_2\to\cdots$ of triangles and edges with pairs $e_i,\tau_{i+1}$: here $\tau_{i+1}$ is the triangle for which $e_i$ leads towards the root, and $e_i$ is also an edge of $\tau_i$. So the distance from the root increases at each step. A path of vertices and edges goes one step towards the root in the second tree each time. So neither is closed.
+
+  *Step 4.* The matching is best possible. Over the field with two elements the sum of all triangles is a cycle, so $b_2\ge1$. As $K$ is connected, $b_0=1$. By [[top.morse.inequalities]] each acyclic matching has $c_0\ge1$, $c_2\ge1$ and $c_1=c_0+c_2-\chi(K)\ge2-\chi(K)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.morse.surfaces
+requires:
+- atom: top.morse.inequalities
+  capability: apply
+  reason: Show that one cannot do better.
+- atom: top.simplicial.collapse
+  capability: apply
+  reason: Know that a collapse keeps a complex connected.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All triangles except for one can be matched with edges, and the remaining edges still connect all vertices.
+  title: A tree of triangles
+- id: s2
+  output: All vertices except for one can be matched with edges of $G$.
+  title: A tree of vertices
+  after:
+  - s1
+- id: s3
+  output: The matching is acyclic.
+  title: No closed path
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The matching is best possible.
+  title: No better matching
+  after:
+  - s2

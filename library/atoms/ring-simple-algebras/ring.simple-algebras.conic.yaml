@@ -1,0 +1,18 @@
+id: ring.simple-algebras.conic
+kind: statement
+cluster: ring-simple-algebras
+status: draft
+title: Quaternion algebras and conics
+gist: A quaternion algebra is a matrix algebra exactly if a conic has a point.
+body: |-
+  Let $K$ be a field with $2\ne0$, let $a,b\in K^\times$, and let $(a,b)_K$ be the algebra with the basis $1,i,j,ij$ and $i^2=a$, $j^2=b$, $ij=-ji$. Then $(a,b)_K\cong M_2(K)$ if and only if the equation
+  $$ax^2+by^2=z^2$$
+  has a solution $(x,y,z)\ne(0,0,0)$ in $K$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.quaternions.general
+  capability: read
+  reason: Know general quaternion algebras.

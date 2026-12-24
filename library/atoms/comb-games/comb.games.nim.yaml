@@ -1,0 +1,18 @@
+id: comb.games.nim
+kind: statement
+cluster: comb-games
+status: draft
+title: Nim
+gist: The player to move loses exactly if the binary digits of the heaps cancel.
+body: |-
+  In *Nim* there are $n$ heaps with $a_1,\ldots,a_n\ge0$ stones. In turn each player takes at least one stone from a single heap. A player who cannot move loses. For integers $a,b\ge0$ let $a\oplus b$ be the number that is obtained by adding the binary digits without carrying: a digit of $a\oplus b$ is $1$ exactly if the digits of $a$ and $b$ at this place are different.
+
+  The player to move has a winning strategy if and only if $a_1\oplus\cdots\oplus a_n\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.games.game
+  capability: read
+  reason: Know impartial games.

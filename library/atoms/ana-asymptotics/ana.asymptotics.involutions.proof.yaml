@@ -1,0 +1,60 @@
+id: ana.asymptotics.involutions.proof
+kind: proof
+cluster: ana-asymptotics
+status: draft
+title: Follow the highest point
+gist: The logarithm of the integrand is concave with a curvature that tends to a constant, so after a translation
+  the integrand tends to a fixed bell curve.
+body: |-
+  *The idea*
+
+  The moments of the bell curve count the ways to divide a set into pairs.
+
+  *The argument*
+
+  *Step 1.* The formula for $I_n$ holds. An involution is given by a set of $2k$ elements that are divided into $k$ pairs. There are $\frac{(2k)!}{2^kk!}$ ways to divide them. So $I_n=\sum_k\binom n{2k}\frac{(2k)!}{2^kk!}$. By integration by parts $\frac1{\sqrt{2\pi}}\int x^{2k}e^{-x^2/2}\,dx=(2k-1)(2k-3)\cdots1=\frac{(2k)!}{2^kk!}$, and the integrals with odd powers are $0$. Expand $(1+x)^n$.
+
+  *Step 2.* Let $h(x)=n\ln(1+x)-\frac{x^2}2$ for $x>-1$, and let $r>0$ be the number with $r(1+r)=n$. Then $e^{-h(r)}\int_{-1}^\infty(1+x)^ne^{-x^2/2}\,dx\to\sqrt\pi$. We have $h'(x)=\frac n{1+x}-x$, so $h'(r)=0$, and $h''(x)=-\frac n{(1+x)^2}-1\le-1$. So $h(r+u)-h(r)\le-\frac{u^2}2$. For fixed $u$ and $n\to\infty$ we have $r\to\infty$, and $h''(r+v)=-\frac{r(1+r)}{(1+r+v)^2}-1\to-2$ uniformly for $|v|\le|u|$. So $h(r+u)-h(r)\to-u^2$. By [[ana.measure.dominated]] the integral of $e^{h(r+u)-h(r)}$ over $u>-1-r$ tends to $\int e^{-u^2}\,du=\sqrt\pi$.
+
+  *Step 3.* The part of the integral over $x<-1$ is small compared with $e^{h(r)}$. With $x=-1-w$ its absolute value is at most $\int_0^\infty w^ne^{-(1+w)^2/2}\,dw$. As $(1+w)^2=(w-1)^2+4w$, this is $\int_0^\infty w^ne^{-(w-1)^2/2}e^{-2w}\,dw=\int_{-1}^\infty e^{h(x)}e^{-2(1+x)}\,dx$. With $x=r+u$ it is at most $e^{h(r)}\int_{-\infty}^\infty e^{-u^2/2}e^{-2(1+r+u)}\,du$, and the last integral is a constant times $e^{-2r}$.
+
+  *Step 4.* We have $h(r)=\frac n2\ln n-\frac n2+\sqrt n-\frac14+o(1)$. From $r=\sqrt{n+\frac14}-\frac12$ we get $r=\sqrt n-\frac12+O(n^{-1/2})$ and $1+r=\sqrt n\,(1+y)$ with $y=\frac1{2\sqrt n}+\frac1{8n}+O(n^{-2})$. So $\ln(1+y)=y-\frac{y^2}2+O(y^3)=\frac1{2\sqrt n}+O(n^{-3/2})$, and $n\ln(1+r)=\frac n2\ln n+\frac{\sqrt n}2+o(1)$. And $\frac{r^2}2=\frac{n-r}2=\frac n2-\frac{\sqrt n}2+\frac14+o(1)$. By the second and third step $I_n$ divided by $\frac1{\sqrt{2\pi}}\sqrt\pi\,e^{h(r)}$ tends to $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.asymptotics.involutions
+requires:
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Take the limit under the integral.
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: Compute the limiting integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula for $I_n$ holds.
+  title: The integral
+- id: s2
+  output: Let $h(x)=n\ln(1+x)-\frac{x^2}2$ for $x>-1$, and let $r>0$ be the number with $r(1+r)=n$.
+  title: The positive part
+- id: s3
+  output: The part of the integral over $x<-1$ is small compared with $e^{h(r)}$.
+  title: The negative part
+- id: s4
+  output: We have $h(r)=\frac n2\ln n-\frac n2+\sqrt n-\frac14+o(1)$.
+  title: The value at the maximum
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Asymptotics/Involutions.lean
+  declaration: Arche.Lessons.Asymptotics.Involutions.involutions
+  scope: Both the exact identity and the asymptotic ratio hold for permutations of Fin n. Support fibres are counted
+    by the cycle-type formula specialized to pairs, then matched to Gaussian moments by integration by parts before
+    the translated maximum, reflected tail and logarithmic expansion are evaluated.

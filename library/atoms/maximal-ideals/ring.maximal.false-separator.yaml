@@ -1,0 +1,19 @@
+id: ring.maximal.false-separator
+kind: refuted-claim
+cluster: maximal-ideals
+status: draft
+title: Maximal separators versus maximal ideals
+gist: A maximal separator need not be maximal among all proper ideals.
+body: |-
+  **False.** In every commutative ring with identity, for each proper ideal $I$ and nonempty set $X$ disjoint from $I$, every maximal separator of $I$ from $X$ is a maximal ideal.
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.separating
+  capability: read
+  reason: Identify the restricted maximality hypothesis.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Compare with unrestricted maximality among proper ideals.

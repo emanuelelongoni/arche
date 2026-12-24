@@ -1,0 +1,20 @@
+id: grp.chars.frobenius
+kind: statement
+cluster: grp-characters
+status: draft
+title: Frobenius reciprocity
+gist: Inducing from a subgroup and restricting to it are two sides of one operation.
+body: |-
+  Let $H$ be a subgroup of a finite group $G$, let $\chi$ be the character of a representation $V$ of $G$, and $\psi$ the character of a representation $W$ of $H$. Then
+  $$\langle\chi,\operatorname{Ind}\psi\rangle_G=\langle\operatorname{Res}\chi,\psi\rangle_H,$$
+  where $\langle a,b\rangle_G=\frac1{|G|}\sum_{g\in G}a(g)\overline{b(g)}$, and in the same way for $H$.
+
+  For irreducible $V$ and $W$ this says: $V$ occurs in $\operatorname{Ind}W$ as often as $W$ occurs in $\operatorname{Res}V$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.induced
+  capability: read
+  reason: Know induction and restriction.

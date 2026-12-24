@@ -1,0 +1,23 @@
+id: ring.maximal.definition
+kind: definition
+cluster: maximal-ideals
+status: draft
+title: Maximal ideal
+gist: A maximal ideal is proper and every strictly larger ideal is the whole ring.
+body: |-
+  An ideal $M$ in a ring $R$ with identity is **proper** if $M\ne R$. It is **maximal** if it is proper and for every ideal $J$,
+  $$M\subsetneq J\ \Longrightarrow\ J=R.$$
+  Ideals here are two-sided. The family in [[ring.chains.extremes]] matters. If we allowed $R$ itself as a candidate, it would contain every ideal and be the only maximal member.
+
+  For instance, $\{0\}$ is maximal in $\mathbb Z/2$. A larger ideal would contain the only other element, $1$, and hence both elements.
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.extremes
+  capability: read
+  reason: Restrict the family ordered by inclusion to proper ideals.
+- atom: ring.split.ideals
+  capability: read
+  reason: Use two-sided ideals even for a noncommutative example.

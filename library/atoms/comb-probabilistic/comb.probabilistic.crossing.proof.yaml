@@ -1,0 +1,37 @@
+id: comb.probabilistic.crossing.proof
+kind: proof
+cluster: comb-probabilistic
+status: draft
+title: Apply the weak bound to a random part
+gist: In a random part of the drawing crossings disappear much faster than edges, so the weak bound becomes strong.
+body: |-
+  *The idea*
+
+  A vertex survives with the probability $p$, an edge with $p^2$, but a crossing only with $p^4$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Remove from each crossing pair one edge. At most $\operatorname{cr}$ edges are removed, and no crossing is left. So $e-\operatorname{cr}\le3n$. For $n\le2$ this is clear, since then $e\le1$.
+
+  *Step 2.* Part (b) holds. Keep each vertex independently with the probability $p=\frac{4n}e\le1$, and with them the edges between kept vertices. Part (a) holds for the drawing that remains. Take the mean on both sides. A crossing pair has four different ends. So $p^4\operatorname{cr}\ge p^2e-3pn$, and
+  $$\operatorname{cr}\ge\frac e{p^2}-\frac{3n}{p^3}=\frac{e^3}{16n^2}-\frac{3e^3}{64n^2}=\frac{e^3}{64n^2}.$$
+  This is the assertion. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.probabilistic.crossing
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The weak bound
+- id: s2
+  output: Part (b) holds.
+  title: A random part
+  after:
+  - s1

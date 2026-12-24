@@ -1,0 +1,20 @@
+id: grp.amenable.free-action
+kind: statement
+cluster: grp-amenable
+status: draft
+title: The free group makes paradoxes
+gist: Whenever a free group with two generators acts without fixed points, the set can be doubled.
+body: Let $G$ be a free group with the basis $x,y$ that acts on a nonempty set $X$ such that $gp\ne p$ for all $p\in
+  X$ and all $g\ne1$. Then $X$ is paradoxical.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.amenable.equidecomposable
+  capability: read
+  reason: Know paradoxical sets.
+relations:
+- relation: generalises
+  target: grp.geometric.free-not-amenable
+  reason: For the group acting on itself one obtains that it is not amenable.

@@ -1,0 +1,20 @@
+id: top.loops.group
+kind: definition
+cluster: top-homotopy
+status: draft
+title: Loops and their products
+gist: Loops at a point are added by running through one after the other.
+body: |-
+  A *path* in a space $X$ from $a$ to $b$ is a continuous map $\alpha:[0,1]\to X$ with $\alpha(0)=a$ and $\alpha(1)=b$. Two paths from $a$ to $b$ are *homotopic*, written $\alpha\simeq\beta$, if there is a continuous map $H:[0,1]\times[0,1]\to X$ with $H(s,0)=\alpha(s)$, $H(s,1)=\beta(s)$, $H(0,t)=a$ and $H(1,t)=b$ for all $s,t$. So the ends remain fixed.
+
+  If $\alpha$ leads from $a$ to $b$ and $\beta$ from $b$ to $c$, the path $\alpha\cdot\beta$ runs first through $\alpha$ and then through $\beta$, each at double speed. The path $\overline\alpha(s)=\alpha(1-s)$ runs back.
+
+  A *loop* at $b$ is a path from $b$ to $b$. The set of the classes $[\alpha]$ of homotopic loops at $b$ is $\pi_1(X,b)$. With $[\alpha][\beta]=[\alpha\cdot\beta]$ it is a group [[top.loops.group-laws]], the *fundamental group*. A continuous map $f:X\to Y$ gives a homomorphism $f_*:\pi_1(X,b)\to\pi_1(Y,f(b))$ by $f_*[\alpha]=[f\circ\alpha]$. The space is *simply connected* if any two points are joined by a path and $\pi_1(X,b)$ has only one element.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.homotopy.equivalence
+  capability: read
+  reason: Know what a homotopy is.

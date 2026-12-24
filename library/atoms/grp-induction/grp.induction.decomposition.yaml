@@ -1,0 +1,30 @@
+id: grp.induction.decomposition
+kind: statement
+cluster: grp-induction
+status: draft
+title: Restrict an induced representation
+gist: Restricted to another subgroup, an induced representation splits into induced ones, one for each double coset.
+body: |-
+  (Mackey) Let $H$ and $K$ be subgroups of a finite group $G$ and $W$ a representation of $H$ with the character $\psi$. All representations are complex and of finite dimension. For $g\in G$ let $K_g=K\cap g^{-1}Hg$, and let $W^g$ be the space $W$ on which $y\in K_g$ acts as $gyg^{-1}$. Its character is $\psi^g(y)=\psi(gyg^{-1})$.
+
+  (a) If $g$ runs through representatives of the double cosets $HgK$, then as representations of $K$
+  $$\operatorname{Res}_K\operatorname{Ind}_H^GW\cong\bigoplus_g\operatorname{Ind}_{K_g}^KW^g.$$
+
+  (b) For a character $\chi$ of $G$ we have $\chi\cdot\operatorname{Ind}\psi=\operatorname{Ind}(\operatorname{Res}\chi\cdot\psi)$. For $H\le L\le G$ we have $\operatorname{Ind}_L^G\operatorname{Ind}_H^L\psi=\operatorname{Ind}_H^G\psi$.
+
+  (c) If $1_H$ is the character of the trivial representation of $H$, the product of $\operatorname{Ind}1_H$ and $\operatorname{Ind}1_K$ is the sum of the characters $\operatorname{Ind}_{K_g}^G1$ over the double cosets.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.induced
+  capability: read
+  reason: Know induced representations as functions.
+- atom: grp.chars.induced-formula
+  capability: read
+  reason: Know the character of an induced representation.
+relations:
+- relation: generalises
+  target: grp.chars.mackey
+  reason: The test for irreducibility follows from the case of equal subgroups.

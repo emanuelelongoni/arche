@@ -1,0 +1,28 @@
+id: grp.foundations.totient-multiplicative.comparison
+kind: comparison
+cluster: nt-functions
+status: draft
+title: Three ways to compute the totient
+gist: A bijection, a signed count and an inverted sum lead to the same product.
+body: |-
+  *Pairs of residues.* The proof [[grp.foundations.totient-multiplicative.proof-residue-pairs]] explains the rule $\varphi(mn)=\varphi(m)\varphi(n)$ by a bijection. It says which residue modulo $mn$ belongs to which pair. This is more than a count, since the bijection respects multiplication. The product formula comes last.
+
+  *Inclusion and exclusion.* The proof [[grp.foundations.totient-multiplicative.proof-inclusion-exclusion]] finds the product formula first and reads the other two rules from it. It counts the numbers up to $n$ that avoid the primes of $n$. The method also applies to other ranges and other finite sets of primes, though then the counts of multiples need rounding.
+
+  *Möbius inversion.* The proof [[grp.foundations.totient-multiplicative.proof-mobius-inversion]] does not count anything new. It starts from the sum of $\varphi$ over divisors and solves for $\varphi$. Written out, its formula $\sum_{d\mid n}\mu(d)\frac nd$ is the signed sum of the second proof, because the divisors with $\mu(d)\ne0$ are the products of distinct primes of $n$. What it adds is a method. Any function with a simple divisor sum can be treated in this way, for example the number of irreducible polynomials of each degree over a finite field [[nt.functions.irreducible-count]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- grp.foundations.totient-multiplicative.proof-residue-pairs
+- grp.foundations.totient-multiplicative.proof-inclusion-exclusion
+- grp.foundations.totient-multiplicative.proof-mobius-inversion
+requires:
+- atom: grp.foundations.totient-multiplicative
+  capability: read
+  reason: Know the three rules for computing $\varphi$.
+relations:
+- relation: illuminates
+  target: nt.functions.irreducible-count
+  reason: It names that count as a second use of solving a divisor sum.

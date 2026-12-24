@@ -1,0 +1,18 @@
+id: fld.galois.independence
+kind: statement
+cluster: fld-galois
+status: draft
+title: Different characters are independent
+gist: No nontrivial linear combination of different multiplicative maps into a field is zero.
+body: |-
+  Let $M$ be a set with an associative multiplication and an identity, let $L$ be a field, and let $\chi_1,\ldots,\chi_n:M\to L$ be different maps with $\chi_i(xy)=\chi_i(x)\chi_i(y)$ and $\chi_i(1)=1$. If $c_1,\ldots,c_n\in L$ satisfy $c_1\chi_1(x)+\cdots+c_n\chi_n(x)=0$ for all $x\in M$, then all $c_i$ are $0$.
+
+  In particular different automorphisms of a field $L$ are linearly independent over $L$. (Dedekind)
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.group
+  capability: read
+  reason: Know automorphisms of a field.

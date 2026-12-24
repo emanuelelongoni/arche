@@ -3,40 +3,43 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the seven equivalences.**
+  *The idea*
 
-  *Idea.* Conjugating the inclusion for $g^{-1}$ by $g$ turns inclusion into equality; multiplying $g H g^{-1} = H$ on the right by $g$ gives $gH = Hg$; and a left coset that is a right coset must be the right coset through its own representative. Conditions 5 and 6 are condition 2 in other words, and condition 7 is condition 3 put to work.
+  Conjugating the inclusion for $g^{-1}$ by $g$ turns inclusion into equality; multiplying $g H g^{-1} = H$ on the right by $g$ gives $gH = Hg$; and a left coset that is a right coset must be the right coset through its own representative. Conditions 5 and 6 are condition 2 in other words, and condition 7 is condition 3 put to work.
 
-  Let $H \le G$. The proof shows $1 \Rightarrow 2 \Rightarrow 1$, then $1 \Rightarrow 3 \Rightarrow 4 \Rightarrow 3 \Rightarrow 2$, then $2 \Leftrightarrow 5$, $2 \Leftrightarrow 6$ and $3 \Rightarrow 7 \Rightarrow 2$.
+  *The argument*
 
-  *$1 \Rightarrow 2$.* Equality implies inclusion.
+  Let $H \le G$. The conditions are cited by the numbers they have in [[grp.cosets.normal-subgroup]]. The proof shows $1 \Rightarrow 2 \Rightarrow 1$, then $1 \Rightarrow 3 \Rightarrow 4 \Rightarrow 3 \Rightarrow 2$, then $2 \Leftrightarrow 5$, $2 \Leftrightarrow 6$ and $3 \Rightarrow 7 \Rightarrow 2$.
 
-  *$2 \Rightarrow 1$.* Let $g \in G$. Condition 2 for $g$ gives $g H g^{-1} \subseteq H$. Condition 2 for the element $g^{-1}$ gives $g^{-1} H g \subseteq H$. Conjugating a subset by $g$ preserves inclusions (see the opening paragraph), and conjugating by $g^{-1}$ and then by $g$ is conjugating by $g g^{-1} = e$ ([[grp.cosets.conjugation-preserves-structure]], part 7). So conjugating $g^{-1} H g \subseteq H$ by $g$ gives $H \subseteq g H g^{-1}$. With the first inclusion, $g H g^{-1} = H$.
+  *Step 1.* Condition 1 implies condition 2. Equality implies inclusion.
 
-  *$1 \Rightarrow 3$.* Multiply both sides of $g H g^{-1} = H$ on the right by $g$, as set products: $(g H g^{-1}) g = g H (g^{-1} g) = gH$ by associativity of set products ([[grp.cosets.set-product-laws]]), and the right side becomes $Hg$. So $gH = Hg$.
+  *Step 2.* Condition 2 implies condition 1. Let $g \in G$. Condition 2 for $g$ gives $g H g^{-1} \subseteq H$. Condition 2 for the element $g^{-1}$ gives $g^{-1} H g \subseteq H$. Conjugating a subset by $g$ preserves inclusions (if $S \subseteq T$, then each $g s g^{-1}$ with $s \in S$ is a $g t g^{-1}$ with $t \in T$), and conjugating by $g^{-1}$ and then by $g$ is conjugating by $g g^{-1} = e$ ([[grp.cosets.conjugation-preserves-structure]], part 7). So conjugating $g^{-1} H g \subseteq H$ by $g$ gives $H \subseteq g H g^{-1}$. With the first inclusion, $g H g^{-1} = H$.
 
-  *$3 \Rightarrow 4$.* Under condition 3, the left coset $gH$ is the right coset $Hg$, and the right coset $Hg$ is the left coset $gH$.
+  *Step 3.* Condition 1 implies condition 3. Multiply both sides of $g H g^{-1} = H$ on the right by $g$, as set products: $(g H g^{-1}) g = g H (g^{-1} g) = gH$ by associativity of set products ([[grp.cosets.set-product-laws]]), and the right side becomes $Hg$. So $gH = Hg$.
 
-  *$4 \Rightarrow 3$.* Suppose every left coset is a right coset, and let $g \in G$. Then $gH = Hk$ for some $k \in G$. Since $g = ge \in gH = Hk$, the right cosets $Hk$ and $Hg$ both contain $g$, so they are equal, because two right cosets with a common element coincide ([[grp.cosets.coset]], [[grp.cosets.coset-equality]]). So $gH = Hg$. If instead every right coset is a left coset, the same argument with sides exchanged gives $Hg = gH$ for every $g$. Either half of condition 4 therefore gives condition 3, which gives both halves.
+  *Step 4.* Condition 3 implies condition 4. Under condition 3, the left coset $gH$ is the right coset $Hg$, and the right coset $Hg$ is the left coset $gH$.
 
-  *$3 \Rightarrow 2$.* Let $g \in G$ and $h \in H$. Then $gh \in gH = Hg$, so $gh = h' g$ for some $h' \in H$, and $g h g^{-1} = h' \in H$.
+  *Step 5.* Condition 4 implies condition 3. Suppose every left coset is a right coset, and let $g \in G$. Then $gH = Hk$ for some $k \in G$. Since $g = ge \in gH = Hk$, the right cosets $Hk$ and $Hg$ both contain $g$, so they are equal, because two right cosets with a common element coincide ([[grp.cosets.coset]], [[grp.cosets.coset-equality]]). So $gH = Hg$. If instead every right coset is a left coset, the same argument with sides exchanged gives $Hg = gH$ for every $g$. Either half of condition 4 therefore gives condition 3, which gives both halves.
 
-  *$2 \Leftrightarrow 5$.* The class of $h$ is $\lbrace g h g^{-1} : g \in G \rbrace$ ([[grp.cosets.conjugate]]). "$H$ contains the class of each of its elements" says that $g h g^{-1} \in H$ for all $h \in H$ and $g \in G$, which is condition 2 word for word. A set that contains the class of each of its elements is the union of those classes, since each element lies in its own class.
+  *Step 6.* Condition 3 implies condition 2. Let $g \in G$ and $h \in H$. Then $gh \in gH = Hg$, so $gh = h' g$ for some $h' \in H$, and $g h g^{-1} = h' \in H$.
 
-  *$2 \Rightarrow 6$.* Let $ab \in H$. Then $ba = a^{-1}(ab)a$, which is the conjugate of $ab$ by $a^{-1}$, so it lies in $H$ by condition 2. Exchanging the names $a$ and $b$ gives the converse.
+  *Step 7.* Conditions 2 and 5 are equivalent. The class of $h$ is $\lbrace g h g^{-1} : g \in G \rbrace$ ([[grp.cosets.conjugate]]). "$H$ contains the class of each of its elements" says that $g h g^{-1} \in H$ for all $h \in H$ and $g \in G$, which is condition 2 word for word. A set that contains the class of each of its elements is the union of those classes, since each element lies in its own class.
 
-  *$6 \Rightarrow 2$.* Let $g \in G$ and $h \in H$. Put $a = h g^{-1}$ and $b = g$. Then $ab = h \in H$, so by condition 6 also $ba = g h g^{-1} \in H$.
+  *Step 8.* Condition 2 implies condition 6. Let $ab \in H$. Then $ba = a^{-1}(ab)a$, which is the conjugate of $ab$ by $a^{-1}$, so it lies in $H$ by condition 2. Exchanging the names $a$ and $b$ gives the converse.
 
-  *$3 \Rightarrow 7$.* For $a, b \in G$, using associativity of set products, then $Hb = bH$, then $HH = H$ (a subgroup is closed under products and contains $e$):
+  *Step 9.* Condition 6 implies condition 2. Let $g \in G$ and $h \in H$. Put $a = h g^{-1}$ and $b = g$. Then $ab = h \in H$, so by condition 6 also $ba = g h g^{-1} \in H$.
+
+  *Step 10.* Condition 3 implies condition 7. For $a, b \in G$, using associativity of set products, then $Hb = bH$, then $HH = H$ (a subgroup is closed under products and contains $e$):
 
   $$(aH)(bH) = a(Hb)H = a(bH)H = ab(HH) = abH .$$
 
-  The same computation element by element: for $h, h' \in H$, [[grp.cosets.move-past-normal]] gives $a h\, b h' = a b\, (b^{-1} h b) h' \in abH$, and conversely $ab h = (a e)(b h) \in (aH)(bH)$. Condition 3 gives condition 2 as shown above, so the proposition applies.
+  The same computation element by element: for $h, h' \in H$, [[grp.cosets.move-past-normal]] gives $a h\, b h' = a b\, (b^{-1} h b) h' \in abH$, and conversely $ab h = (a e)(b h) \in (aH)(bH)$. Condition 3 gives condition 2 by Step 6, and the proof of that proposition uses condition 2 only, so the proposition applies.
 
-  *$7 \Rightarrow 2$.* Let $a \in G$. By condition 7 the set $(aH)(a^{-1}H)$ is a left coset of $H$. It contains $a e \cdot a^{-1} e = e$, and the only left coset containing $e$ is $eH = H$. So $(aH)(a^{-1}H) = H$. For $h \in H$ it contains $(ah)(a^{-1} e) = a h a^{-1}$; so $a h a^{-1} \in H$. $\blacksquare$
+  *Step 11.* Condition 7 implies condition 2. Let $a \in G$. By condition 7 the set $(aH)(a^{-1}H)$ is a left coset of $H$. It contains $a e \cdot a^{-1} e = e$, and the only left coset containing $e$ is $eH = H$. So $(aH)(a^{-1}H) = H$. For $h \in H$ it contains $(ah)(a^{-1} e) = a h a^{-1}$; so $a h a^{-1} \in H$. Every condition now implies condition 2 and follows from it, so the seven are equivalent. $\blacksquare$
 
+  *The same step for a finite subgroup*
 
-  **On the step $2 \Rightarrow 1$.** When $H$ is finite there is a second argument for one $g$ at a time: $g H g^{-1}$ has as many elements as $H$ ([[grp.cosets.conjugate-subgroup]]), so an inclusion $g H g^{-1} \subseteq H$ between finite sets of the same size is an equality. That argument needs the inclusion for one $g$ only, but it needs $H$ finite. The argument in the proof needs the inclusion for $g$ and for $g^{-1}$, but nothing finite. The two arguments have different ideas: one counts, the other uses that inverses exist in $G$. Only the second survives in every group, and [[grp.cosets.false-one-sided-containment]] shows that the counting idea cannot be stretched to infinite $H$.
+  When $H$ is finite there is a second argument for Step 2, for one $g$ at a time: $g H g^{-1}$ has as many elements as $H$ ([[grp.cosets.conjugate-subgroup]]), so an inclusion $g H g^{-1} \subseteq H$ between finite sets of the same size is an equality. That argument needs the inclusion for one $g$ only, but it needs $H$ finite. The argument in the proof needs the inclusion for $g$ and for $g^{-1}$, but nothing finite. The two arguments have different ideas: one counts, the other uses that inverses exist in $G$. Only the second survives in every group, and [[grp.cosets.false-one-sided-containment]] shows that the counting idea cannot be stretched to infinite $H$.
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 210
@@ -76,6 +79,7 @@ references:
 - grp.cosets.coset-equality
 - grp.cosets.false-one-sided-containment
 - grp.cosets.move-past-normal
+- grp.cosets.normal-subgroup
 - grp.cosets.set-product-laws
 annotations:
   uses_note:
@@ -94,3 +98,112 @@ requires:
 - atom: grp.cosets.conjugate
   capability: read
   reason: Interprets a union of classes.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The seven conditions are cited by the numbers they carry in the definition.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Its part 7 says that conjugating a subset by the inverse of g and then by g returns the subset.
+- atom: grp.cosets.move-past-normal
+  capability: apply
+  reason: Carries an element of H past b in the element-by-element form of the step from condition 3 to
+    condition 7.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The fourth and seventh conditions are about left and right cosets and the partition they form.
+title: A cycle of implications through condition 2
+gist: Each of the seven conditions is joined to the condition on conjugates of elements, by arguments
+  that use inverses and nothing finite.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Eleven implications, arranged so that each condition is tied to condition 2 in both directions.
+- id: remarks
+  title: The same step for a finite subgroup
+  reason: Counting gives equality from inclusion for a single g, which the argument by inverses cannot
+    do and which fails for an infinite subgroup.
+steps:
+- id: s1
+  output: Condition 1 implies condition 2.
+- id: s2
+  output: Condition 2 implies condition 1.
+- id: s3
+  output: Condition 1 implies condition 3.
+- id: s4
+  output: Condition 3 implies condition 4.
+- id: s5
+  output: Either half of condition 4 implies condition 3.
+- id: s6
+  output: Condition 3 implies condition 2.
+- id: s7
+  output: Conditions 2 and 5 are equivalent.
+- id: s8
+  output: Condition 2 implies condition 6.
+- id: s9
+  output: Condition 6 implies condition 2.
+- id: s10
+  output: Condition 3 implies condition 7, with $(aH)(bH) = abH$.
+  after:
+  - s6
+- id: s11
+  output: Condition 7 implies condition 2, so the seven conditions are equivalent.
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+  - s7
+  - s8
+  - s9
+  - s10
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s5
+  - s10
+  - s11
+  note: 's5: two right cosets with a common element coincide; s10: HH = H, from closure and e ∈ H; s11:
+    e ∈ H puts e and a h a^{-1} in the product, and H is the only left coset containing e. The other steps
+    hold for any subset H.'
+- hypothesis: G is a group
+  used_in:
+  - s2
+  - s3
+  - s5
+  - s6
+  - s8
+  - s9
+  - s10
+  - s11
+  note: 'Each of these steps uses an inverse: s2 applies condition 2 at g^{-1}; s3 cancels g^{-1} g; s5
+    through grp.cosets.coset-equality; s6 multiplies by g^{-1}; s8 and s9 conjugate by a^{-1} and write
+    h g^{-1}; s10 through grp.cosets.move-past-normal; s11 forms the coset of a^{-1}.'
+- hypothesis: H or G is finite
+  used_in: []
+  note: Not assumed. The remarks give the counting argument that finiteness of H would allow in place
+    of s2.
+techniques:
+- atom: tech.double-inclusion
+  citation: The inclusion for g and the conjugated inclusion for the inverse of g together give equality.
+  span:
+  - s2
+relations:
+- relation: uses
+  target: grp.cosets.conjugate-subgroup
+  reason: The remarks use that a conjugate of H has as many elements as H.
+- relation: contrasts-with
+  target: grp.cosets.false-one-sided-containment
+  reason: The step from condition 2 to condition 1 needs the inclusion for g and for its inverse; the
+    refuted claim keeps the inclusion for one g only, and fails for an infinite subgroup.
+lean:
+  path: lean/Arche/Lessons/Cosets/NormalSubgroups.lean
+  declaration: Arche.Lessons.Cosets.NormalSubgroups.normalityByCycleOfImplications
+  scope: >-
+    Proves all seven conditions equivalent, testing both directions of coset matching separately
+    and expressing union of classes by containment of each member’s conjugacy class. Uses the
+    elementwise product argument of step 10, not the set-product computation. The closing remark
+    on finite subgroups is not covered.

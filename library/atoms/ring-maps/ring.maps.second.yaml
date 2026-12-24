@@ -1,0 +1,26 @@
+id: ring.maps.second
+kind: statement
+cluster: ring-maps
+status: draft
+title: Second isomorphism theorem for rings
+gist: Quotienting a subring by its intersection with an ideal gives the same ring as adding the ideal and then
+  killing it.
+body: |-
+  Let $R$ be a ring with identity, $S$ a subring containing $1_R$ and $I$ a two-sided ideal of $R$. Then $S+I$ is a subring, $I$ is an ideal of $S+I$ and $S\cap I$ is an ideal of $S$. The formula
+  $$S/(S\cap I)\longrightarrow (S+I)/I,\qquad s+(S\cap I)\longmapsto s+I$$
+  defines a ring isomorphism.
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.subring-sum
+  capability: read
+  reason: Interpret the larger subring before taking its quotient.
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Read elements of both quotients as classes.
+relations:
+- relation: illuminates
+  target: grp.homs.second-isomorphism
+  reason: Under addition the group product becomes a sum and the group intersection gives the same kernel.

@@ -1,0 +1,62 @@
+id: ana.fourier.divergence.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: The weights of the partial sums are too heavy
+gist: The partial sum at zero is an integral against a weight whose absolute value has a growing integral.
+body: |-
+  *The idea*
+
+  The map $f\mapsto S_Nf(0)$ is linear. Its norm is the integral of the absolute value of a weight that oscillates. This integral grows like $\log N$. By the principle of uniform boundedness the values cannot be bounded for every $f$.
+
+  *The argument*
+
+  *Step 1.* We have $S_Nf(0)=\int_{-1/2}^{1/2}f(t)D_N(t)\,dt$ with $D_N(t)=\sum_{n=-N}^Ne^{2\pi int}=\frac{\sin(2N+1)\pi t}{\sin\pi t}$. The first formula follows from the definition of the coefficients, because $D_N(-t)=D_N(t)$. The second one is a geometric sum. It holds for every $t$ that is not an integer, and for integers $D_N(t)=2N+1$.
+
+  *Step 2.* We have $\displaystyle\int_{-1/2}^{1/2}|D_N(t)|\,dt\ge\frac4{\pi^2}\sum_{k=1}^N\frac1k$. Use $|\sin\pi t|\le\pi|t|$ and substitute $s=(2N+1)t$:
+  $$\int_{-1/2}^{1/2}|D_N|\ge\frac2\pi\int_0^{N+1/2}\frac{|\sin\pi s|}s\,ds\ge\frac2\pi\sum_{k=1}^N\frac1k\int_{k-1}^k|\sin\pi s|\,ds=\frac2\pi\sum_{k=1}^N\frac1k\cdot\frac2\pi.$$
+
+  *Step 3.* For every $\varepsilon>0$ there is a continuous periodic $g$ with $|g|\le1$ and $S_Ng(0)\ge\int|D_N|-\varepsilon$. Let $g=\frac{D_N}{|D_N|+\varepsilon}$. For real $y$ we have $\frac{y^2}{|y|+\varepsilon}\ge|y|-\varepsilon$. Integrate this with $y=D_N(t)$.
+
+  *Step 4.* The function $f$ exists. Let $X$ be the space of continuous periodic functions with the largest value of $|f|$ as the norm. It is complete by [[ana.contract.sup-norm]], since the limit of periodic functions is periodic. The maps $T_N:f\mapsto S_Nf(0)$ are linear and continuous, because $|S_Nf(0)|\le\int|D_N|\cdot\max|f|$. By the second and third steps their norms are not bounded. By [[ana.fourier.uniform-boundedness]] there is an $f\in X$ for which the values $T_Nf$ are not bounded. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.divergence
+requires:
+- atom: ana.fourier.uniform-boundedness
+  capability: apply
+  reason: Find one function that is bad for all partial sums.
+- atom: ana.contract.sup-norm
+  capability: apply
+  reason: Know that continuous functions with the largest value as a norm are complete.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $S_Nf(0)=\int_{-1/2}^{1/2}f(t)D_N(t)\,dt$ with $D_N(t)=\sum_{n=-N}^Ne^{2\pi int}=\frac{\sin(2N+1)\pi
+    t}{\sin\pi t}$.
+  title: The weight
+- id: s2
+  output: We have $\displaystyle\int_{-1/2}^{1/2}|D_N(t)|\,dt\ge\frac4{\pi^2}\sum_{k=1}^N\frac1k$.
+  title: Its integral grows
+- id: s3
+  output: For every $\varepsilon>0$ there is a continuous periodic $g$ with $|g|\le1$ and $S_Ng(0)\ge\int|D_N|-\varepsilon$.
+  title: The norm of the partial sums
+- id: s4
+  output: The function $f$ exists.
+  title: Conclusion
+  after:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Divergence.lean
+  declaration: Arche.Lessons.FourierSeries.Divergence.divergence
+  scope: On AddCircle 1 the paired Fourier sums at zero of a continuous real function are unbounded and divergent.
+    The geometric identity is telescoped in real form without division, then the harmonic lower bound, regularised
+    sign and uniform boundedness give the witness.

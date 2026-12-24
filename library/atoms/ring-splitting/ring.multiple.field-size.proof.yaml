@@ -1,0 +1,70 @@
+id: ring.multiple.field-size.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Counting coordinates over the prime field
+gist: An element has one of $p$ choices at each of its $n$ coordinates.
+body: |-
+  *The idea*
+
+  The smallest field visible in $F$ consists of the integer multiples of $1$. A basis over this smaller field turns the count of elements into a count of coordinate lists.
+
+  *The argument*
+
+  *Step 1.* The integer multiples of $1$ form a copy of $\mathbb F_p$. Finiteness forces positive characteristic by [[ring.characteristic.finite]]. Since a field is a domain, [[ring.characteristic.domain]] makes this characteristic a prime $p$. Two integers give the same multiple of $1$ precisely when their difference is divisible by $p$ by [[ring.characteristic.divisibility]]. Thus reduction identifies these scalars with the field $\mathbb Z/p$ [[ring.residues.prime-field]].
+
+  *Step 2.* The field has size $p^n$ for some $n>0$. The elements of $F$ span it over these scalars. Since this list is finite, removing dependent entries leaves a basis [[fld.tower.degree-notation]] of finite length $n$, positive since $1\ne0$. Each element has exactly one coordinate list, so $$|F|=\underbrace{p\cdot p\cdots p}_{n\text{ factors}}=p^n.$$ $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 21
+  last: 21
+references: []
+requires:
+- atom: ring.characteristic.finite
+  capability: apply
+  reason: Obtain a positive additive order for the identity.
+- atom: ring.characteristic.domain
+  capability: apply
+  reason: Exclude composite orders in a field.
+- atom: ring.characteristic.divisibility
+  capability: apply
+  reason: Determine when two integer multiples coincide.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: Recognize the residues as a field of scalars.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Count positions in a basis over the prime subfield.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Scalars
+  output: The integer multiples of $1$ form a copy of $\mathbb F_p$.
+  after: []
+- id: s2
+  title: Coordinates
+  output: The field has size $p^n$ for some $n>0$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/DerivativeTest.lean
+  declaration: Arche.Multiple.fieldSize
+  scope: FiniteField.card' packages CharP.exists and FiniteField.card, which introduces the prime field
+    module, uses VectorSpace.card_fintype and excludes dimension zero.
+proves: ring.multiple.field-size
+hypotheses:
+- hypothesis: Finite field
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: Regard the additive group as a vector space over the residues to count its elements.
+  span:
+  - s1
+  - s2

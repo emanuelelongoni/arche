@@ -1,0 +1,16 @@
+id: ana.integral.antiderivative
+kind: statement
+cluster: ana-integral
+status: draft
+title: Continuous functions have antiderivatives
+gist: Every continuous function is a derivative, and any function with this derivative computes its integrals.
+body: Let $f:[a,b]\to\mathbb R$ be continuous. There is a differentiable $F:[a,b]\to\mathbb R$ with $F'=f$. Two
+  such functions differ by a constant, and for each of them $\int_a^bf(x)\,dx=F(b)-F(a)$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.fundamental-one
+  capability: read
+  reason: Know the derivative of an integral.

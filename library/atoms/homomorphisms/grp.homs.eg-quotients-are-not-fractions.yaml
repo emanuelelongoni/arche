@@ -3,11 +3,17 @@ kind: example
 cluster: homomorphisms
 status: draft
 body: |-
-  **Example (quotients are not fractions).** Written as
+  *The analogy and its hypotheses*
+
+  Written as
 
   $$\frac{HN}{N} \cong \frac{H}{H \cap N}, \qquad \frac{HK}{K} \cong H \ \text{ when } H \cap K = \lbrace e \rbrace, \qquad \frac{G/N}{M/N} \cong \frac{G}{M} \ \text{ when } N \le M ,$$
 
-  the second and third isomorphism theorems ([[grp.homs.third-isomorphism]] is the third) look like rules for cancelling fractions. That is a fair way to remember them. But each cancellation needs hypotheses that fractions do not: normality, so that the quotients exist; a trivial intersection for the middle rule ([[grp.homs.false-hn-over-n-is-h]]); and containment for the third. Other rules of arithmetic do not carry over at all. Here are three that fail, all inside $C_4 \times C_2 = \langle a \rangle \times \langle b \rangle$, with $a$ of order $4$ and $b$ of order $2$. This group is abelian, so each of its subgroups is normal in every subgroup that contains it. In the first two, $G = C_4 \times C_2$.
+  the second and third isomorphism theorems ([[grp.homs.third-isomorphism]] is the third) look like rules for cancelling fractions. That is a fair way to remember them. But each cancellation needs hypotheses that fractions do not: normality, so that the quotients exist; a trivial intersection for the middle rule ([[grp.homs.false-hn-over-n-is-h]]); and containment for the third.
+
+  *Three rules that fail*
+
+  Other rules of arithmetic do not carry over at all. Here are three that fail, all inside $C_4 \times C_2 = \langle a \rangle \times \langle b \rangle$, with $a$ of order $4$ and $b$ of order $2$. This group is abelian, so each of its subgroups is normal in every subgroup that contains it. In the first two, $G = C_4 \times C_2$.
 
   1. *"Equal quotients have equal denominators": if $G/H \cong G/K$ then $H \cong K$.* False: $H = \langle a \rangle$ is cyclic of order $4$, while $K = \langle a^2, b \rangle$ has three elements of order $2$ and so is a copy of $V_4$. Both have index $2$, so both quotients have order $2$ and are isomorphic.
   2. *"Equal denominators give equal quotients": if $H \cong K$ then $G/H \cong G/K$.* False: $\langle a^2 \rangle$ and $\langle b \rangle$ both have order $2$. In $G/\langle a^2 \rangle$ every element has order at most $2$, so it is a copy of $V_4$. In $G/\langle b \rangle$ the coset of $a$ has order $4$, so it is cyclic of order $4$.
@@ -22,3 +28,33 @@ references:
 - grp.homs.false-diamond-other-side
 - grp.homs.false-hn-over-n-is-h
 - grp.homs.third-isomorphism
+title: Quotients are not fractions
+gist: The isomorphism theorems read like rules for cancelling, but each has hypotheses that fractions lack, and
+  three further rules of fractions fail inside one abelian group of order $8$.
+parts:
+- id: analogy
+  title: The analogy and its hypotheses
+  reason: The three true cancellations are set side by side with what each costs.
+- id: failures
+  title: Three rules that fail
+  reason: One group of order eight refutes all three.
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: state
+  reason: The first displayed formula is its part 4.
+- atom: grp.homs.third-isomorphism
+  capability: state
+  reason: The third displayed formula is its part 2.
+- atom: grp.homs.complement-copies-quotient
+  capability: read
+  reason: The middle formula is this corollary.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Each of the three failures is settled by computing orders of elements in a quotient.
+relations:
+- relation: illuminates
+  target: grp.homs.false-hn-over-n-is-h
+  reason: The middle cancellation is displayed with the hypothesis whose omission gives that false claim.
+- relation: illuminates
+  target: grp.homs.false-diamond-other-side
+  reason: It is named as a fourth cancellation that fails.

@@ -1,0 +1,24 @@
+id: nt.functions.divisor-functions
+kind: statement
+cluster: nt-functions
+status: draft
+title: The number and the sum of the divisors
+gist: Both divisor functions are computed prime by prime.
+body: |-
+  For $n\ge1$ let $\tau(n)$ be the number of positive divisors of $n$, and let $\sigma(n)$ be their sum.
+
+  (a) $\tau=\mathbf 1*\mathbf 1$ and $\sigma=\mathrm{id}*\mathbf 1$, and both functions are multiplicative.
+
+  (b) If $p$ is a prime and $k\ge0$, then
+  $$\tau(p^k)=k+1\qquad\text{and}\qquad\sigma(p^k)=1+p+\cdots+p^k=\frac{p^{k+1}-1}{p-1}.$$
+
+  (c) If $n=p_1^{k_1}\cdots p_r^{k_r}$ with distinct primes $p_i$ and $k_i\ge1$, then
+  $$\tau(n)=\prod_{i=1}^r(k_i+1)\qquad\text{and}\qquad\sigma(n)=\prod_{i=1}^r\frac{p_i^{k_i+1}-1}{p_i-1}.$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.multiplicative
+  capability: read
+  reason: Know what multiplicative means.

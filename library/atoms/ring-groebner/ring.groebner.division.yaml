@@ -1,0 +1,22 @@
+id: ring.groebner.division
+kind: statement
+cluster: ring-groebner
+status: draft
+title: Division by several polynomials
+gist: One can divide by a list of polynomials until no term of the rest can be reduced any more.
+body: |-
+  Let $g_1,\ldots,g_s\in R$ be different from $0$ and $f\in R$. There are $q_1,\ldots,q_s,r\in R$ with
+  $$f=q_1g_1+\cdots+q_sg_s+r$$
+  such that no monomial of $r$ is divisible by a leading monomial of a $g_i$, and $\operatorname{le}(q_ig_i)\preceq\operatorname{le}(f)$ whenever $q_i\ne0$. We call $r$ a *remainder* of $f$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.groebner.order
+  capability: read
+  reason: Know leading terms.
+relations:
+- relation: generalises
+  target: ring.euclid.field-division
+  reason: For one variable and one divisor this is the usual division.

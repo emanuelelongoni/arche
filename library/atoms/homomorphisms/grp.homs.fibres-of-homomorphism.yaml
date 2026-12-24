@@ -3,9 +3,13 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Theorem (the fibres are the cosets of the kernel).** Let $f \colon G \to H$ be a homomorphism and put $N = \ker f$. For $a, b \in G$,
+  *When two elements have the same value*
+
+  Let $f \colon G \to H$ be a homomorphism and put $N = \ker f$. For $a, b \in G$,
 
   $$f(a) = f(b) \iff a^{-1} b \in N \iff b a^{-1} \in N .$$
+
+  *The fibre through an element*
 
   Consequently the fibre of $f$ over $f(a)$ is
 
@@ -23,3 +27,21 @@ relations:
   reason: Both say that the elements of G with a given effect form a left coset of the subgroup of elements
     with no effect (the kernel here, the stabiliser there); the proof here multiplies by f(a)^{-1} where
     the proof there acts by h^{-1}.
+title: The fibres are the cosets of the kernel
+gist: Two elements of the domain have the same value exactly when they differ by an element of the kernel,
+  on either side.
+parts:
+- id: criterion
+  title: When two elements have the same value
+  reason: The test compares two elements through one element of the kernel, with the inverse on the left
+    or on the right.
+- id: fibre
+  title: The fibre through an element
+  reason: Read for a fixed first element, the criterion names the whole fibre as a coset on each side.
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel and the fibre over a value are the sets defined there.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The fibre is named as a left coset and as a right coset of the kernel.

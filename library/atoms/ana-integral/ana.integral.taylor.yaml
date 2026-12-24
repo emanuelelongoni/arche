@@ -1,0 +1,21 @@
+id: ana.integral.taylor
+kind: statement
+cluster: ana-integral
+status: draft
+title: Taylor's theorem with an integral
+gist: The error of the Taylor polynomial is an average of the next derivative.
+body: |-
+  Let $n\ge0$, and let $f$ be a real or complex function on an interval that has a continuous $(n+1)$-st derivative. For $a$ and $x$ in the interval
+  $$f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k+\int_a^x\frac{(x-t)^n}{n!}f^{(n+1)}(t)\,dt.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.parts
+  capability: read
+  reason: Know integration by parts.
+relations:
+- relation: illuminates
+  target: ana.deriv.taylor
+  reason: It gives the error exactly, and the other form follows for a continuous derivative.

@@ -1,0 +1,24 @@
+id: ring.dimension.regular
+kind: statement
+cluster: ring-dimension
+status: draft
+title: Regular local rings have no zero divisors
+gist: If the maximal ideal has as few generators as the dimension allows, the ring is a domain.
+body: |-
+  Let $R$ be a commutative Noetherian ring with exactly one maximal ideal $\mathfrak m$, and let $d=\dim R$. By [[ring.dimension.height]] $\mathfrak m$ has at least $d$ generators. The ring is called *regular* if $\mathfrak m$ has $d$ generators.
+
+  (a) A regular ring $R$ is a domain.
+
+  (b) If $R$ is regular and $\mathfrak m=(x_1,\ldots,x_d)$, then each of the ideals $(x_1,\ldots,x_i)$ is a prime ideal, and the quotient is regular of dimension $d-i$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.dimension.height
+  capability: read
+  reason: Know that at least as many generators as the dimension are needed.
+relations:
+- relation: generalises
+  target: ring.comm.valuation
+  reason: In dimension one these are the rings described there.

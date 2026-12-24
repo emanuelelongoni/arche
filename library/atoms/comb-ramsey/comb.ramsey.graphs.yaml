@@ -1,0 +1,21 @@
+id: comb.ramsey.graphs
+kind: statement
+cluster: comb-ramsey
+status: draft
+title: Ramsey's theorem for two colours
+gist: In a large enough party there are many mutual friends or many mutual strangers.
+body: |-
+  Let $s,t\ge1$ and $n\ge\binom{s+t-2}{s-1}$. Let every pair of different elements of a set with $n$ elements be coloured red or blue. Then there are $s$ elements with only red pairs among them, or $t$ elements with only blue pairs among them.
+
+  The least number $n$ with this property is written $R(s,t)$. So $R(s,t)\le\binom{s+t-2}{s-1}$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: read
+  reason: Know how to find a large box.
+- atom: comb.count.pascal
+  capability: read
+  reason: Know the recursion for binomial coefficients.

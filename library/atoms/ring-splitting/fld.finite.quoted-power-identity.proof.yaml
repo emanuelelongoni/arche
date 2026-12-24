@@ -1,0 +1,55 @@
+id: fld.finite.quoted-power-identity.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: The field-size power fixes the field
+gist: Each nonzero element raised to the order of the multiplicative group gives $1$.
+body: |-
+  *The idea*
+
+  The field has one element more than its multiplicative group. The extra factor returns the original element after the group power has given $1$.
+
+  *The argument*
+
+  *Step 1.* For $x\ne0$ we have $x^N=x$. Let $N$ be the size of the finite field $F$. Its nonzero elements form a group under multiplication [[ring.witt.field]], with exactly $N-1$ elements. By [[grp.foundations.order-divides-group-order]], $$x^{N-1}=1,\qquad x^N=x^{N-1}x=x.$$
+
+  *Step 2.* The identity holds for every element. The field contains $1$, so $N>0$ and $0^N=0$. This covers the only element outside the group. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 5
+  last: 5
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Use inverses to form the group of all nonzero elements.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Raise each nonzero element to the order of the multiplicative group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Nonzero elements
+  output: For $x\ne0$ we have $x^N=x$.
+  after: []
+- id: s2
+  title: Zero
+  output: The identity holds for every element.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/DerivativeTest.lean
+  declaration: Arche.Multiple.powerIdentity
+  scope: Separates zero. FiniteField.pow_card_sub_one_eq_one applies pow_card_eq_one in the units group
+    and uses Fintype.card_units.
+proves: fld.finite.quoted-power-identity
+hypotheses:
+- hypothesis: Finite field of size $N$
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,46 @@
+id: prob.graphs.chromatic.proof
+kind: proof
+cluster: prob-graphs
+status: draft
+title: Reveal the graph vertex by vertex
+gist: The edges from one vertex to the earlier ones can change the number of colours by at most one.
+body: |-
+  *The idea*
+
+  One vertex can always get a colour of its own.
+
+  *The argument*
+
+  *Step 1.* Let $E_i$ be the set of the edges from the vertex $i$ to the vertices $1,\ldots,i-1$. For $1\le i\le n$ let $M_i$ be the conditional expectation of $\chi$ if $E_2,\ldots,E_i$ are known. This is a martingale with $M_1=E(\chi)$ and $M_n=\chi$. The sets $E_2,\ldots,E_n$ are independent and determine the graph.
+
+  *Step 2.* We have $|M_i-M_{i-1}|\le1$. Let two graphs differ only in the edges at one vertex $i$. Their chromatic numbers differ by at most $1$, because both lie between the chromatic number $\chi_0$ of the graph without $i$ and $\chi_0+1$. For known $E_2,\ldots,E_{i-1}$ let $h(E)$ be the expectation of $\chi$ over $E_{i+1},\ldots,E_n$ for $E_i=E$. The values of $h$ differ by at most $1$. Now $M_i=h(E_i)$, and $M_{i-1}$ is the mean of the values of $h$.
+
+  *Step 3.* The bound holds. Apply [[prob.finite.azuma]] to the $n-1$ steps of $M_1,\ldots,M_n$ and of $-M_1,\ldots,-M_n$, with all $c_i=1$ and $r\sqrt{n-1}$ in the place of $r$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.graphs.chromatic
+requires:
+- atom: prob.finite.azuma
+  capability: apply
+  reason: Bound the deviation of the last value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $E_i$ be the set of the edges from the vertex $i$ to the vertices $1,\ldots,i-1$.
+  title: The martingale
+- id: s2
+  output: We have $|M_i-M_{i-1}|\le1$.
+  title: Small steps
+  after:
+  - s1
+- id: s3
+  output: The bound holds.
+  title: The bound
+  after:
+  - s2

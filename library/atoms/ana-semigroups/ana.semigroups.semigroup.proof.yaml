@@ -1,0 +1,54 @@
+id: ana.semigroups.semigroup.proof
+kind: proof
+cluster: ana-semigroups
+status: draft
+title: Averages over a short time
+gist: The mean of an orbit over a short time lies in the domain of the generator, and an exponentially weighted
+  mean gives the inverse.
+body: |-
+  *The idea*
+
+  One cannot differentiate $T(t)x$ for every $x$. But one can differentiate its integral.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $h>0$ we have $\|T(t+h)x-T(t)x\|\le\|T(h)x-x\|$, and for $h\le t$ also $\|T(t-h)x-T(t)x\|\le\|x-T(h)x\|$. So the orbit is continuous. Let $x\in D(A)$. Then $\frac{T(t+h)x-T(t)x}h=T(t)\frac{T(h)x-x}h\to T(t)Ax$. This is also $\frac{T(h)-1}hT(t)x$, so $T(t)x\in D(A)$. For the derivative from the left write $\frac{T(t)x-T(t-h)x}h=T(t-h)\frac{T(h)x-x}h$, which tends to $T(t)Ax$ too.
+
+  *Step 2.* Part (b) holds. Let $x_t=\int_0^tT(s)x\,ds$. Then
+  $$\frac{T(h)x_t-x_t}h=\frac1h\int_t^{t+h}T(s)x\,ds-\frac1h\int_0^hT(s)x\,ds\to T(t)x-x.$$
+  So $x_t\in D(A)$, and $\frac1tx_t\to x$ for $t\to0$. Let now $x_n\to x$, $Ax_n\to y$. By (a) $T(t)x_n-x_n=\int_0^tT(s)Ax_n\,ds$. For $n\to\infty$ we get $T(t)x-x=\int_0^tT(s)y\,ds$. Divide by $t$.
+
+  *Step 3.* Part (c) holds. The integral converges, and its norm is at most $\int_0^\infty e^{-\lambda t}\|x\|dt=\frac{\|x\|}\lambda$. We have
+  $$\frac{T(h)-1}hR(\lambda)x=\frac{e^{\lambda h}-1}hR(\lambda)x-\frac{e^{\lambda h}}h\int_0^he^{-\lambda t}T(t)x\,dt\to\lambda R(\lambda)x-x.$$
+  So $R(\lambda)x\in D(A)$ and $(\lambda-A)R(\lambda)x=x$. For $x\in D(A)$ the sums that approximate the integral show, since $A$ is closed, that $AR(\lambda)x=R(\lambda)Ax$. So $R(\lambda)(\lambda-A)x=x$.
+
+  *Step 4.* Part (d) holds. Let $S$ and $T$ have the generator $A$, and let $x\in D(A)$. The function $s\mapsto T(t-s)S(s)x$ on $[0,t]$ has the derivative $-T(t-s)AS(s)x+T(t-s)AS(s)x=0$. So $T(t)x=S(t)x$. $D(A)$ is dense. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.semigroups.semigroup
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Orbits
+- id: s2
+  output: Part (b) holds.
+  title: The domain
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The inverse
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Uniqueness
+  after:
+  - s1

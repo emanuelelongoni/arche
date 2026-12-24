@@ -1,0 +1,24 @@
+id: nt.units.real-quadratic
+kind: statement
+cluster: nt-units
+status: draft
+title: Units of real quadratic fields
+gist: The units are powers of one unit up to sign, and the solutions of Pell's equation are either all units of
+  norm one or only every third power.
+body: |-
+  Let $d\ge2$ be an integer that is not divisible by a square greater than $1$, $K=\mathbb Q(\sqrt d)\subset\mathbb R$, and let $\mathcal O$ be the ring of integers of $K$.
+
+  (a) There is exactly one unit $\varepsilon>1$ with $\mathcal O^\times=\{\pm\varepsilon^k:k\in\mathbb Z\}$. It is called the *fundamental unit*. It is the least unit greater than $1$.
+
+  (b) If $d\equiv5\pmod8$, the units in $\mathbb Z[\sqrt d]$ are either all units, or exactly the numbers $\pm\varepsilon^{3k}$. If $d\not\equiv5\pmod8$, all units lie in $\mathbb Z[\sqrt d]$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.units.dirichlet
+  capability: read
+  reason: Know the structure of the unit group.
+- atom: nt.ideals.integers
+  capability: read
+  reason: Know the integers of a quadratic field.

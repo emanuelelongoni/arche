@@ -1,0 +1,46 @@
+id: comb.games.open-games.proof
+kind: proof
+cluster: comb-games
+status: draft
+title: Avoid being lost
+gist: If the first player cannot force a win, the second player can keep it that way forever.
+body: |-
+  *The idea*
+
+  Suppose the first player has no winning strategy. The second player need not have a plan for winning. It is enough never to enter a position from which the first player can force a win.
+
+  *The argument*
+
+  Call a finite sequence of moves *lost* if the first player has a winning strategy from this position. Suppose the empty sequence is not lost.
+
+  *Step 1.* The second player can play such that no position is ever lost. Let a position not be lost. If it is the turn of the first player, no move leads to a lost position, since otherwise the first player could make this move and then win. If it is the turn of the second player, some move leads to a position that is not lost. If all moves led to lost positions, the first player could wait for the move and then follow a winning strategy, so the position would be lost already. For each such position the second player chooses a move that does not lead to a lost position.
+
+  *Step 2.* With this strategy the second player wins. Suppose the play $x_1,x_2,\ldots$ belongs to $W$. As $W$ is open, there is $n$ such that every continuation of $x_1,\ldots,x_n$ belongs to $W$. So in this position the first player wins by any moves, and the position is lost. This contradicts the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.open-games
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The second player can play such that no position is ever lost.
+  title: Staying safe
+- id: s2
+  output: With this strategy the second player wins.
+  title: The second player wins
+  after:
+  - s1
+hypotheses:
+- hypothesis: $W$ is open.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Games/OpenGames.lean
+  declaration: Arche.Lessons.Games.OpenGames.cert
+  scope: For any nonempty move type, strategies on finite histories are combined after each possible reply to obtain
+    a policy avoiding first-player wins. An open winning set would force a lost prefix, proving determinacy.

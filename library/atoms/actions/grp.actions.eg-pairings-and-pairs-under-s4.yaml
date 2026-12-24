@@ -1,0 +1,60 @@
+id: grp.actions.eg-pairings-and-pairs-under-s4
+kind: example
+cluster: actions
+status: draft
+title: Pairings and pairs of four points under S4
+gist: Two actions of the symmetric group on four points show a stabiliser taking up all three factors $2$ of the group order, and then all but one.
+body: |-
+  *The group and the prime*
+
+  Let $G = S_4$, the group of all permutations of $1, 2, 3, 4$. Its order is $24 = 2^3 \cdot 3$. Take $p = 2$, so that $n = 3$ in the notation of [[grp.actions.orbit-of-size-prime-to-p]].
+
+  *Three pairings*
+
+  There are three ways to split the four points into two pairs:
+
+  $$\lbrace 1, 2 \rbrace \mid \lbrace 3, 4 \rbrace , \qquad \lbrace 1, 3 \rbrace \mid \lbrace 2, 4 \rbrace , \qquad \lbrace 1, 4 \rbrace \mid \lbrace 2, 3 \rbrace .$$
+
+  Let $X$ be the set of these three pairings. A permutation acts on a pairing by being applied to the four points. Since $|X| = 3$ is odd, [[grp.actions.orbit-of-size-prime-to-p]] says that some pairing has an orbit of odd size, and that the stabiliser of such a pairing has order divisible by $2^3 = 8$.
+
+  Both can be checked directly. The transposition $(2\,3)$ sends the first pairing to the second, and $(2\,4)$ sends the first to the third, so there is one orbit, of size $3$. By [[grp.actions.orbit-stabiliser-finite-count]] the stabiliser of the first pairing has $24 / 3 = 8$ elements. They are
+
+  $$e, \quad (1\,2), \quad (3\,4), \quad (1\,2)(3\,4), \quad (1\,3)(2\,4), \quad (1\,4)(2\,3), \quad (1\,3\,2\,4), \quad (1\,4\,2\,3) :$$
+
+  the first four send each of the two pairs to itself, and the last four exchange them.
+
+  *Six pairs*
+
+  Let $Y$ be the set of the six subsets of $\lbrace 1, 2, 3, 4 \rbrace$ with two elements, with $S_4$ acting in the same way. Now $2$ divides $|Y| = 6$, so the first form of the statement does not apply; but $4$ does not divide $6$, so the graded form applies with $k = 1$. It says that some pair has an orbit of size not divisible by $4$, and that the stabiliser of such a pair has order divisible by $2^{3 - 1} = 4$.
+
+  Again this can be checked. Any pair can be sent to any other by a permutation, so there is one orbit, of size $6$, and $4$ does not divide $6$. A permutation sends $\lbrace 1, 2 \rbrace$ to itself exactly when it also sends $\lbrace 3, 4 \rbrace$ to itself, so the stabiliser of $\lbrace 1, 2 \rbrace$ consists of $e$, $(1\,2)$, $(3\,4)$ and $(1\,2)(3\,4)$. Its order is $4 = 24 / 6$. It is not divisible by $8$, so in the graded form the power $p^{n-k}$ cannot be replaced by a higher one.
+parts:
+- id: setting
+  title: The group and the prime
+- id: pairings
+  title: Three pairings
+  reason: The set has odd size, and the stabiliser has order exactly $8$.
+- id: pairs
+  title: Six pairs
+  reason: The size of the set has one factor $2$, and the stabiliser lacks exactly one factor $2$.
+requires:
+- atom: grp.actions.orbit-of-size-prime-to-p
+  capability: apply
+  reason: Both of its forms are applied with $p = 2$, to a set of size $3$ and to a set of size $6$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The order of each stabiliser is found by dividing $24$ by the size of the orbit.
+relations:
+- relation: illuminates
+  target: grp.actions.orbit-of-size-prime-to-p
+  reason: The pairings realise the case of a set of odd size and the pairs realise the graded form with $k = 1$, where the bound on the stabiliser is attained.
+source:
+  path: docs/vision/maps/orbit-sums.md
+  original: true
+references:
+- grp.actions.orbit-of-size-prime-to-p
+- grp.actions.orbit-stabiliser-finite-count
+lean:
+  path: lean/Arche/Lessons/Actions/PairingsAndPairs.lean
+  declaration: Arche.Lessons.Actions.PairingsAndPairs.certificate
+  scope: "Enumerates S₄ on Fin 4 with labels shifted down by one. Checks both orbit sets and sizes, the two transpositions, the preserving and exchanging permutations, both stabiliser lists and orders, and failure of divisibility by eight for the pair. The comparison with the bounds of the general statement is left to the prose."

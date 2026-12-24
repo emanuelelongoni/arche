@@ -1,0 +1,21 @@
+id: ana.fractals.frostman
+kind: statement
+cluster: ana-fractals
+status: draft
+title: Frostman's lemma
+gist: Every compact set of positive content carries a measure that is spread as evenly as its dimension allows.
+body: |-
+  Let $E\subseteq[0,1]^d$ be compact and $s>0$ with $H^s(E)>0$. There are a measure $\mu$ with $0<\mu(E)<\infty$ and $\mu(\mathbb R^d\setminus E)=0$, and a constant $c$ with
+  $$\mu(U)\le c|U|^s\qquad\text{for all Borel sets }U.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fractals.mass
+  capability: read
+  reason: Know that such measures bound the dimension from below.
+relations:
+- relation: contrasts-with
+  target: ana.fractals.mass
+  reason: This is the converse of the mass distribution principle for compact sets.

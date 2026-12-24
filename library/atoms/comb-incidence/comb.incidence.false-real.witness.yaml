@@ -1,0 +1,30 @@
+id: comb.incidence.false-real.witness
+kind: witness
+cluster: comb-incidence
+status: draft
+title: Take the whole finite plane
+gist: In a finite plane all points and all lines together have as many incidences as the simple bound allows.
+body: |-
+  Let $F$ have $q$ elements, and take all points and all lines. There are $q^2$ points and $q^2+q$ lines, and each line has $q$ points. So $I=q^3+q^2$. As $|P|,|\mathcal L|\le2q^2$, the bound in the claim is at most $C\bigl(4q^{8/3}+4q^2\bigr)$. For large $q$ this is smaller than $q^3$, a contradiction.
+
+  *What is true*
+
+  Over the real numbers the bound is true. This is the theorem of Szemerédi and Trotter, and its proofs use the order of the real numbers. Over a general field the bound in [[comb.incidence.lines]] has the right order: here $|P|+|\mathcal L|\sqrt{|P|}=q^3+2q^2$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: comb.incidence.false-real
+requires:
+- atom: comb.incidence.false-real
+  capability: read
+  reason: Test the claim on finite planes.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Incidence/FalseReal.lean
+  declaration: Arche.Lessons.Incidence.FalseReal.falseReal
+  scope: For every real constant a sufficiently large prime field gives a counterexample using all points and lines,
+    counting each line by its free coordinate and comparing cubes. The real-plane theorem in the remarks is outside
+    the certificate.

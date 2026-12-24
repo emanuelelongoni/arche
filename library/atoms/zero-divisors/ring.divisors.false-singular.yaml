@@ -1,0 +1,25 @@
+id: ring.divisors.false-singular
+kind: refuted-claim
+cluster: zero-divisors
+status: draft
+title: Singularity without a nonzero hypothesis
+gist: The zero matrix prevents singularity alone from implying either zero divisor test.
+body: |-
+  For $n\ge1$, every singular matrix in $M_n(\mathbb R)$ [[ring.divisors.matrices]], meaning one with zero determinant [[grp.linear.determinant-laws]], is claimed to be a two-sided zero divisor [[ring.divisors.regular]] under [[ring.divisors.roman]].
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Include every matrix of a positive size.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: Interpret the singularity hypothesis.
+- atom: ring.divisors.regular
+  capability: read
+  reason: Read the simultaneous conclusion.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Keep the candidate restriction when testing the claim.

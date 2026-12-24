@@ -1,0 +1,22 @@
+id: ring.content.field-degree
+kind: statement
+cluster: ring-content
+status: draft
+title: Degreewise and ordinary irreducibility over fields
+gist: For nonconstant polynomials over a field the two irreducibility tests coincide.
+body: Let $K$ be a field [[ring.witt.field]]. A nonconstant $f\in K[X]$ is irreducible [[ring.content.criteria]]
+  if and only if it is degreewise irreducible [[ring.content.degreewise]].
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Require all nonzero constants to be invertible.
+- atom: ring.content.criteria
+  capability: read
+  reason: Test for products of nonunits over the field.
+- atom: ring.content.degreewise
+  capability: read
+  reason: Compare with factorisations into lower degrees.

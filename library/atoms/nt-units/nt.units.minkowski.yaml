@@ -1,0 +1,31 @@
+id: nt.units.minkowski
+kind: statement
+cluster: nt-units
+status: draft
+title: Minkowski's bound for ideal classes
+gist: Every ideal contains an element of small norm, so there are finitely many ideal classes, and every larger
+  field has a discriminant greater than one.
+body: |-
+  Let $K$ be a number field of degree $n$ with the discriminant $d$ and with $r_2$ pairs of homomorphisms to $\mathbb C$ that are not real. Let
+  $$M=\Bigl(\frac4\pi\Bigr)^{r_2}\frac{n!}{n^n}\sqrt{|d|}.$$
+
+  (a) Every ideal $I\ne0$ of $\mathcal O$ contains $\alpha\ne0$ with $|N(\alpha)|\le M\,N(I)$.
+
+  (b) Call two ideals $I,J\ne0$ equivalent if $\alpha I=\beta J$ with $\alpha,\beta\ne0$. The classes form a finite group under multiplication, and each class contains an ideal of norm at most $M$. The order $h$ of this *class group* is the *class number* of $K$.
+
+  (c) If $n>1$, then $|d|>1$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.units.integers
+  capability: read
+  reason: Know the lattice of the integers of a number field.
+- atom: geo.lattice.minkowski-compact
+  capability: read
+  reason: Know when a convex body contains a lattice point.
+relations:
+- relation: generalises
+  target: nt.ideals.small-elements
+  reason: There the field is quadratic.

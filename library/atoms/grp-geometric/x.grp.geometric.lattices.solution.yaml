@@ -1,0 +1,46 @@
+id: x.grp.geometric.lattices.solution
+kind: solution
+cluster: grp-geometric
+status: draft
+title: Compare the growth
+gist: A quasi-isometry maps balls into balls and sends only boundedly many points to the same point.
+body: |-
+  *The answer*
+
+  Only for $k=l$.
+
+  *The argument*
+
+  *Step 1.* If $f:G\to H$ is a quasi-isometry of finitely generated groups, then there are constants $M$ and $D$ with $b_G(n)\le M\,b_H(Dn+D)$ for all $n$. Let $C$ be the constant of $f$. If $f(g)=f(g')$, then $\frac1Cd(g,g')\le C$. So at most $M=b_G(C^2)$ elements, rounding $C^2$ up, have the same image as $g$. If $|g|\le n$, then $|f(g)|\le Cn+C+|f(e)|$.
+
+  *Step 2.* If there is a quasi-isometry $\mathbb Z^k\to\mathbb Z^l$, then $k=l$. By the first step and [[grp.geometric.growth]] a constant times $n^k$ is at most $M(2Dn+2D+1)^l$ for large $n$. So $k\le l$. A quasi-isometry $f$ has a counterpart in the other direction: send $y$ to some $x$ such that $f(x)$ has a distance of at most $C$ from $y$. So also $l\le k$. For $k=l$ take the identity. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.grp.geometric.lattices
+requires:
+- atom: grp.geometric.growth
+  capability: apply
+  reason: Compare the numbers of points in balls.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f:G\to H$ is a quasi-isometry of finitely generated groups, then there are constants $M$ and $D$ with
+    $b_G(n)\le M\,b_H(Dn+D)$ for all $n$.
+  title: Balls and fibres
+- id: s2
+  output: If there is a quasi-isometry $\mathbb Z^k\to\mathbb Z^l$, then $k=l$.
+  title: The exponents
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Geometric/Lattices.lean
+  declaration: Arche.Lessons.Geometric.Lattices.classification
+  scope: Bounds ball sizes by encoding each point by its image and displacement from a chosen fibre representative,
+    then compares powers in both directions using a coarse inverse. Uses standard lattice ℓ¹ distances and the identity
+    in equal dimensions.

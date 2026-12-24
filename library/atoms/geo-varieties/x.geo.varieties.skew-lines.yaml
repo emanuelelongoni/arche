@@ -1,0 +1,26 @@
+id: x.geo.varieties.skew-lines
+kind: problem
+cluster: geo-varieties
+status: draft
+title: Lines that meet four lines
+gist: Find how many lines in space meet four given lines in general position.
+body: |-
+  Let $K$ be algebraically closed. Let $L$ be a line in $\mathbb P^3$ with the Plücker coordinates $p_{ij}(L)$.
+
+  (a) Show that $L$ and $L'$ meet if and only if $p_{12}p'_{34}-p_{13}p'_{24}+p_{14}p'_{23}+p_{23}p'_{14}-p_{24}p'_{13}+p_{34}p'_{12}=0$.
+
+  (b) Let $L_1,\ldots,L_4$ be lines whose coordinates are linearly independent. Show that at least one line and, unless there are infinitely many, at most two lines meet all four.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.varieties.grassmannian
+  capability: read
+  reason: Know the lines in space as points of a quadric.
+exercises:
+- atom: geo.varieties.grassmannian
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

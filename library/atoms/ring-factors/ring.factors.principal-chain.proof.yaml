@@ -1,0 +1,68 @@
+id: ring.factors.principal-chain.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: The shortest nonzero generator in a chain
+gist: A strict enlargement of a nonzero principal ideal shortens the irreducible factorisation of its generator.
+body: |-
+  *The idea*
+
+  In the integers, passing from $(12)$ to $(6)$ removes a factor of $2$. In any unique factorisation domain a nonzero generator has a well-defined number of irreducible factors, counted with multiplicity. A proper divisor must lose at least one of them. Zero has no such count, so it needs separate treatment.
+
+  *The argument*
+
+  *Step 1.* Unless the chain is constantly zero, there is a nonzero generator with the smallest factor count. If every $a_i$ vanishes then every ideal equals $(0)$. Otherwise write $\ell(a)$ for the number of irreducibles in a factorisation of a nonzero $a$, with $\ell(a)=0$ for units. By [[ring.content.unique]] the count is independent of the factorisation. Choose $i$ attaining its least value among the nonzero generators.
+
+  *Step 2.* Every ideal from $(a_i)$ onward equals $(a_i)$. For $j\ge i$, inclusion gives $a_i=a_jc$ by [[ring.factors.associates]]. Both factors are nonzero. Concatenating their factorisations and using minimality gives
+
+  $$\ell(a_i)=\ell(a_j)+\ell(c)\ge\ell(a_i)+\ell(c).$$
+
+  It follows that $\ell(c)=0$. Thus $c$ is a unit, so $a_j=a_ic^{-1}$ and the inclusion reverses. $\blacksquare$
+requires:
+- atom: ring.content.unique
+  capability: apply
+  reason: Make the lengths independent of factorisation and additive under multiplication.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Recover the cofactor from inclusion of the two ideals.
+- atom: tech.choose-an-extremal-object
+  capability: apply
+  reason: Choose a nonzero generator of minimum factor count to exclude later strict inclusions.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []
+proves: ring.factors.principal-chain
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A minimum
+  output: Unless the chain is constantly zero, there is a nonzero generator with the smallest factor count.
+- id: s2
+  title: Compare the tail
+  output: Every ideal from $(a_i)$ onward equals $(a_i)$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring has unique factorisation.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The principal ideals form an ascending chain.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FactorChains.lean
+  declaration: Arche.FactorChains.principal
+  scope: Use a least natural number among the normalized factor counts of nonzero generators and the multiplication
+    formula for these multisets.
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Choose a nonzero generator of minimum factor count to exclude later strict inclusions.
+  span:
+  - s1
+  - s2

@@ -1,0 +1,18 @@
+id: ring.valuations.gauss-extension
+kind: statement
+cluster: ring-valuations
+status: draft
+title: Valuations of polynomials
+gist: The least value of the coefficients is again a valuation, and this is the lemma of Gauss in its general form.
+body: |-
+  Let $v$ be a valuation of a field $K$. For a polynomial $f=\sum a_iX^i\ne0$ over $K$ let $w(f)=\min_iv(a_i)$, and let $w(f/g)=w(f)-w(g)$. This is a valuation of the field $K(X)$ with the same value group as $v$. In particular $w(fg)=w(f)+w(g)$ for polynomials.
+
+  If $R$ is the ring of $v$ and a polynomial $f\in R[X]$ with highest coefficient $1$ is a product $gh$ of two polynomials over $K$ with highest coefficient $1$, then $g,h\in R[X]$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.valuation
+  capability: read
+  reason: Know valuations.

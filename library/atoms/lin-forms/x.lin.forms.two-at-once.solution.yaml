@@ -1,0 +1,54 @@
+id: x.lin.forms.two-at-once.solution
+kind: solution
+cluster: lin-forms
+status: draft
+title: Use one form to measure angles for the other
+gist: A positive definite form is an inner product, and the spectral theorem holds for every inner product.
+body: |-
+  *The answer*
+
+  (a) First turn $A$ into the identity matrix, then rotate. (b) A common basis would give a real eigenvector of a quarter turn.
+
+  *The argument*
+
+  *Step 1.* In part (a) such a $P$ exists. By [[lin.forms.diagonal]] there is an invertible $P_1$ with $P_1^{\mathsf T}AP_1$ diagonal. Its entries are values of the form at nonzero vectors, so they are positive. Dividing the columns of $P_1$ by the square roots of these entries we get $P_2$ with $P_2^{\mathsf T}AP_2=I$. The matrix $P_2^{\mathsf T}BP_2$ is symmetric. By [[lin.spectral.real-spectral]] there is $Q$ with $Q^{\mathsf T}Q=I$ for which $Q^{\mathsf T}P_2^{\mathsf T}BP_2Q$ is diagonal. Put $P=P_2Q$.
+
+  *Step 2.* In part (b) there is no common basis. The matrices are $A=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ and $\frac12B$ with $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Suppose $P^{\mathsf T}AP=D$ and $P^{\mathsf T}BP=E$ are diagonal. Then $D$ is invertible and $P^{-1}(A^{-1}B)P=D^{-1}E$ is diagonal. So $A^{-1}B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ would have a real eigenvalue. Its square is $-I$, so this is impossible. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+solves: x.lin.forms.two-at-once
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Diagonalise a symmetric matrix by an orthogonal one.
+- atom: lin.forms.diagonal
+  capability: apply
+  reason: Turn the positive definite form into a sum of squares.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In part (a) such a $P$ exists.
+  title: Both matrices at once
+- id: s2
+  output: In part (b) there is no common basis.
+  title: An example without a positive form
+hypotheses:
+- hypothesis: $A$ is positive definite, in part (a).
+  used_in:
+  - s1
+- hypothesis: The field is $\mathbb R$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Forms/Diagonal.lean
+  declaration: Arche.Lessons.Forms.Diagonal.twoAtOnce
+  scope: Normalizes the positive diagonal by inverse square roots and orthogonally diagonalizes the transformed
+    second matrix. For the two binary forms, a diagonal conjugate of the quarter turn would square to minus the
+    identity.

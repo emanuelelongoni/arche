@@ -1,0 +1,24 @@
+id: ring.euclid.repair
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Recovering monotonicity from division
+gist: Taking the minimum over nonzero multiples turns any natural-valued division function on a domain
+  into the norm of a Euclidean pair.
+body: |-
+  Let $R$ be an integral domain [[ring.forced.domain]] and $N:R\setminus\{0\}\to\mathbb N$ have the division property [[ring.euclid.norm]], with no product inequality assumed. For every $s\ne0$ the minimum
+  $$\delta(s)=\min\{N(xs):x\in R,\ x\ne0\}$$
+  exists and $(R,\delta)$ is a Euclidean pair.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 33
+  last: 33
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Keep the multiples in the domain of N.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Assume only the division clause and conclude both clauses for the minimum.

@@ -1,0 +1,61 @@
+id: x.ring.maps.injective.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Subtracting two preimages
+gist: The zero fibre detects precisely the differences of inputs that share a value.
+body: |-
+  *Answer*
+
+  The ring map $f$ is injective exactly when $\ker f=\{0_R\}$.
+
+  *The argument*
+
+  *Step 1.* Injectivity leaves just zero in the kernel. By [[ring.forced.map]], $f(0_R)=0_S$. Thus $0_R$ belongs to the kernel and any member $x$ satisfies $f(x)=f(0_R)$. Injectivity forces $x=0_R$.
+
+  *Step 2.* A trivial kernel implies injectivity. If $f(x)=f(y)$ then $f(x-y)=f(x)-f(y)=0_S$. Hence $x-y$ is in the kernel [[ring.forced.kernel]], so the hypothesis gives $x-y=0_R$ and $x=y$. This is injectivity [[ring.divisors.injective]], proving both directions. $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Compute the image of zero and of a difference.
+- atom: ring.forced.kernel
+  capability: read
+  reason: Test whether the difference lies in the zero fibre.
+- atom: ring.divisors.injective
+  capability: apply
+  reason: Conclude from equal inputs whenever values agree.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Injective maps
+  output: Injectivity leaves just zero in the kernel.
+  after: []
+- id: s2
+  title: Trivial kernel
+  output: A trivial kernel implies injectivity.
+  after: []
+hypotheses:
+- hypothesis: The ring map preserves zero and differences.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.injective
+  scope: The ring kernel criterion checks exactly the two implications in this exercise.
+solves: x.ring.maps.injective
+relations:
+- target: x.grp.homs.homomorphisms.05
+  relation: illuminates
+  reason: The group exercise orders the lines of the corresponding argument.
+- target: ring.maps.injective
+  relation: illuminates
+  reason: The criterion stated separately is the equivalence established by this exercise.

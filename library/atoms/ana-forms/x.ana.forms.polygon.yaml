@@ -1,0 +1,23 @@
+id: x.ana.forms.polygon
+kind: problem
+cluster: ana-forms
+status: draft
+title: The area of a polygon
+gist: Compute the area of a polygon from the coordinates of its corners.
+body: Let $p_i=(x_i,y_i)$, $1\le i\le N$, be the corners of a convex polygon in counterclockwise order, and $p_{N+1}=p_1$.
+  Show that its area is $\frac12\sum_{i=1}^N(x_iy_{i+1}-x_{i+1}y_i)$, by integrating the form $\frac12(x\,dy-y\,dx)$
+  along the border. How can one measure the area of a lake by walking around it?
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.stokes
+  capability: read
+  reason: Know Stokes' theorem.
+exercises:
+- atom: ana.forms.stokes
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,37 @@
+id: nt.sieves.false-parity.witness
+kind: witness
+cluster: nt-sieves
+status: draft
+title: Only numbers with an even number of factors
+gist: The numbers with an even number of prime factors are as evenly distributed as all numbers, but no prime is
+  among them.
+body: |-
+  Let $\lambda(n)=(-1)^{\Omega(n)}$, where $\Omega(n)$ is the number of prime factors with multiplicity, and let $w_x(n)=1+\lambda(n)$. This is $2$ or $0$. For every prime $p$ we have $w_x(p)=0$.
+
+  *The mean of $\lambda$ is zero.* Let $L(u)=\sum_{n\le u}\lambda(n)$. For $\operatorname{Re}s>1$ the Euler products give
+  $$s\int_1^\infty\frac{L(u)}{u^{s+1}}du=\sum_n\frac{\lambda(n)}{n^s}=\prod_p\frac1{1+p^{-s}}=\frac{\zeta(2s)}{\zeta(s)}.$$
+  By [[nt.analytic.line-one]] the quotient is holomorphic on an open set that contains all $s$ with $\operatorname{Re}s\ge1$; at $s=1$ it is $0$. With $u=e^t$ and $s=z+1$ [[nt.analytic.newman]] applies to the bounded function $L(e^t)e^{-t}$. So $\int_1^\infty\frac{L(u)}{u^2}du$ converges. If $L(y)\ge\eta y$ with $0<\eta<1$ for arbitrarily large $y$, then $L(u)\ge\frac\eta3y$ for $y\le u\le\bigl(1+\frac\eta2\bigr)y$ and large $y$, since $|L(u)-L(y)|\le u-y+1$. The integral over this interval would be at least a positive constant that depends only on $\eta$. This is impossible for large $y$. The case $L(y)\le-\eta y$ is the same. So $\frac{L(y)}y\to0$.
+
+  *The assumption holds.* For $d\le\sqrt x$ we have $\sum_{n\le x,\,d\mid n}w_x(n)=\bigl\lfloor\frac xd\bigr\rfloor+\lambda(d)L\bigl(\frac xd\bigr)$. As $\frac xd\ge\sqrt x$ is large, this differs from $\frac xd$ by at most $1+\frac\varepsilon2\cdot\frac xd$.
+
+  *What is true*
+
+  A method that uses only the sums over multiples of $d$ cannot distinguish the weight $1$ from the weights $1+\lambda$ and $1-\lambda$. The second one contains no primes, and the third one contains them twice. So such a method cannot prove a lower bound for primes, and an upper bound that it proves must be too large by a factor of at least $2$. This is the *parity problem* of sieve theory. It concerns the approximate information. The exact formula of Legendre, with all divisors $d$ and the exact sums, does give the number of primes. With an additional bound for sums of the form $\sum\sum a_mb_nw(mn)$ Friedlander and Iwaniec proved that there are infinitely many primes of the form $x^2+y^4$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: nt.sieves.false-parity
+requires:
+- atom: nt.sieves.false-parity
+  capability: read
+  reason: Test the claim on a weight.
+- atom: nt.analytic.newman
+  capability: apply
+  reason: Show that the Liouville function has mean zero.
+- atom: nt.analytic.line-one
+  capability: apply
+  reason: Continue a quotient of zeta functions to the line.
+parts:
+- id: what-is-true
+  title: What is true

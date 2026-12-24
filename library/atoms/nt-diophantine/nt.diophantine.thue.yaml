@@ -1,0 +1,21 @@
+id: nt.diophantine.thue
+kind: statement
+cluster: nt-diophantine
+status: draft
+title: From approximation to finitely many solutions
+gist: If algebraic numbers of degree n cannot be approximated quite as well as Liouville's bound allows, a form
+  of degree n takes each value only finitely often.
+body: |-
+  Let $F(x,y)=c_nx^n+c_{n-1}x^{n-1}y+\cdots+c_0y^n$ be a form with integer coefficients and degree $n\ge3$ that is irreducible over $\mathbb Q$, and let $m\ne0$ be an integer. Suppose that for each real zero $\theta$ of $F(t,1)$ there are $\kappa<n$ and $C>0$ with
+  $$\Bigl|\theta-\frac pq\Bigr|\ge\frac C{q^\kappa}\qquad\text{for all integers }p,q\text{ with }q\ge1.$$
+  Then the equation $F(x,y)=m$ has only finitely many solutions in integers.
+
+  (Thue) The assumption is always true, for every $\kappa>\frac n2+1$. This is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.liouville
+  capability: read
+  reason: Know Liouville's bound for approximations.

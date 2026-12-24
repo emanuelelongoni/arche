@@ -1,0 +1,23 @@
+id: lin.positive.perron.comparison
+kind: comparison
+cluster: lin-positive
+status: draft
+title: A best vector or a largest eigenvalue
+gist: One proof optimises over vectors, and the other begins with the eigenvalues that exist anyway.
+body: |-
+  The two proofs share one step: an inequality $Ax\ge\rho x$ that is not an equality becomes strict in every coordinate after one more application of $A$. This is where positive entries are used.
+
+  The proof by a best ratio [[lin.positive.perron.proof-by-a-best-ratio]] stays with real numbers and needs only a maximum on a compact set. It gives useful bounds. For every positive $x$ the least of the ratios $(Ax)_i/x_i$ is at most $\rho$.
+
+  The proof by the spectral radius [[lin.positive.perron.proof-by-the-spectral-radius]] says more about $\rho$ at once. It is the largest modulus of all complex eigenvalues. In return it needs the theorem on powers that tend to zero.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.positive.perron.proof-by-a-best-ratio
+- lin.positive.perron.proof-by-the-spectral-radius
+requires:
+- atom: lin.positive.perron
+  capability: read
+  reason: Know the positive eigenvector of a positive matrix.

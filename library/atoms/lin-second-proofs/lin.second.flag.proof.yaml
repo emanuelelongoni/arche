@@ -1,0 +1,36 @@
+id: lin.second.flag.proof
+kind: proof
+cluster: lin-second-proofs
+status: draft
+title: A common eigenvector, then the quotient
+gist: A smallest invariant subspace consists of common eigenvectors, and the quotient by one of them is treated
+  in the same way.
+body: |-
+  *The idea*
+
+  An eigenspace of one operator is mapped to itself by all operators that commute with it.
+
+  *The argument*
+
+  *Step 1.* All operators in $\mathcal F$ have a common eigenvector. Let $W\ne0$ be a subspace of least dimension that is mapped to itself by all $T\in\mathcal F$. The characteristic polynomial of $T$ on $W$ divides that on $V$, so it has a root $\lambda\in K$. The space $\{w\in W:Tw=\lambda w\}$ is not $0$, and all operators in $\mathcal F$ map it to itself, as they commute with $T$. So it is $W$. So every $T\in\mathcal F$ is a multiple of the identity on $W$.
+
+  *Step 2.* The theorem holds, by induction on $n$. Let $v_1$ be a common eigenvector. The operators act on $V/\langle v_1\rangle$, where they commute, and their characteristic polynomials divide the original ones. By induction there are $v_2,\ldots,v_n$ whose classes are a basis of the quotient in which all matrices are upper triangular. In the basis $v_1,\ldots,v_n$ the operators have upper triangular matrices. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: lin.second.flag
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All operators in $\mathcal F$ have a common eigenvector.
+  title: A common eigenvector
+- id: s2
+  output: The theorem holds, by induction on $n$.
+  title: The quotient
+  after:
+  - s1

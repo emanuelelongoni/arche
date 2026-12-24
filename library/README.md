@@ -2,9 +2,11 @@
 
 Author mathematical content under `atoms/<cluster>/<id>.yaml`. The ID survives a file move. Give each distinct mathematical conclusion and each argument for it its own record. A cluster describes scope and coverage. Cross-cluster links use the same IDs as local links.
 
-Writers (Fable, in Claude Code) use the [group atom skill](../.claude/skills/write-group-atoms/SKILL.md) and [technique skill](../.claude/skills/write-technique-atoms/SKILL.md). A local writer hands evidence to Sol with the [delegation skill](../.claude/skills/delegate-verification/SKILL.md). Reviewers and curators (Sol and Astra, in Codex) use the [review skill](../.claude/skills/review-group-atoms/SKILL.md) on each mathematical slice. [AGENTS.md](../AGENTS.md) has the rules all of them share: roles, branches and worktrees, and the shared files where parallel work collides.
+Writers (Opus 5.6 in Claude Code) use the [group atom skill](../.claude/skills/write-group-atoms/SKILL.md) and [technique skill](../.claude/skills/write-technique-atoms/SKILL.md). A local writer hands evidence to the verifier with the [delegation skill](../.claude/skills/delegate-verification/SKILL.md). Reviewers and curators use the [review skill](../.claude/skills/review-group-atoms/SKILL.md) on each mathematical slice. [AGENTS.md](../AGENTS.md) has the rules all of them share: roles, branches and worktrees, and the shared files where parallel work collides.
 
 ## Reading a record
+
+A new atom follows [the contract](CONTRACT.md): a title and gist, a body that stands alone, named parts, and for a proof its steps, the hypotheses each step uses and its techniques with their spans. The inherited records below mostly predate it.
 
 - `kind`, `id`, `cluster`, `body` and `source` identify the item and its origin. All records from this migration are drafts. For extracted material the inclusive line range locates the parent passage at the revision in [the source manifest](migration/revision.json). Several children can share a parent passage. A source marked `original: true` is Archē’s own writing; its path names the evidence note that describes it, and it has no `part`.
 - `proves`, `solves` and `refutes` have exact target IDs. A witness can name the reusable mathematical object it uses. A comparison can name several proofs. Each local proof step can name preceding steps and a technique occurrence.

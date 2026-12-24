@@ -1,0 +1,41 @@
+id: geo.mechanics.virial.proof
+kind: proof
+cluster: geo-mechanics
+status: draft
+title: Differentiate position times momentum
+gist: The average of a derivative is small if the function itself does not grow.
+body: |-
+  *The idea*
+
+  Euler's identity for homogeneous functions says $\sum q_j\frac{\partial V}{\partial q_j}=kV$. It comes from differentiating $V(sq)=s^kV(q)$ at $s=1$.
+
+  *The argument*
+
+  *Step 1.* We have $G'=2K-kV$. Indeed $G'=\sum m_jq_j'^2+\sum q_jm_jq_j''=2K-\sum q_j\frac{\partial V}{\partial q_j}$.
+
+  *Step 2.* The claims hold. The average of $2K-kV$ over $[0,T]$ is $\frac{G(T)-G(0)}T\to0$. The energy $E$ is constant, so $2K-kV=(k+2)K-kE$. Divide by $k+2$. The average of $V=E-K$ follows. $\blacksquare$
+
+  *Remarks*
+
+  For springs $k=2$, and both averages are $\frac E2$. For gravitation $k=-1$, and the average of $K$ is $-E$. So a system that loses energy moves faster on average. Astronomers estimate masses of clusters of galaxies in this way.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.mechanics.virial
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $G'=2K-kV$.
+  title: The derivative
+- id: s2
+  output: The claims hold.
+  title: Averages
+  after:
+  - s1

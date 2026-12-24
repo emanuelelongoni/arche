@@ -2,16 +2,10 @@ id: grp.products.eg-affine-maps
 kind: example
 cluster: products
 status: draft
-body: '**Example (affine maps of a line).** Let $F$ be a field and $\operatorname{Aff}(F)$ the group of
-  maps $f_{a,b} : x \mapsto ax + b$ of $F$ with $a \ne 0$, under composition ([[grp.products.affine-group]]).
-  Since $f_{a,b} \circ f_{c,d}(x) = a(cx + d) + b = ac\,x + (ad + b)$, the map $f_{a,b} \mapsto f_{a,0}$
-  is an idempotent endomorphism. Its kernel is the group $N$ of translations $x \mapsto x + b$, isomorphic
-  to $(F, +)$, and its image is the group $H$ of multiplications $x \mapsto ax$, isomorphic to $F^\ast$.
-  By the retraction criterion ([[grp.products.semidirect-by-retraction]]), $\operatorname{Aff}(F) = N
-  \rtimes H$, and $f_{a,0} \circ f_{1,b} \circ f_{a,0}^{-1}$ is $x \mapsto a(a^{-1}x + b) = x + ab$: the
-  multiplications act on the translations by multiplication. Relabelling $N$ as $F$ by $f_{1,b} \mapsto
-  b$ and $H$ as $F^\ast$ by $f_{a,0} \mapsto a$ ([[grp.products.semidirect-relabel-factors]]), $\operatorname{Aff}(F)
-  \cong F \rtimes F^\ast$ with $F^\ast$ acting on $F$ by multiplication; this family is [[grp.products.affine-group]].'
+title: Affine maps of a line
+gist: The affine group of a field is the semidirect product of its translations by its multiplications, found from an idempotent endomorphism, and the multiplications act on the translations by multiplying.
+body: |-
+  Let $F$ be a field and $\operatorname{Aff}(F)$ the group of maps $f_{a,b} : x \mapsto ax + b$ of $F$ with $a \ne 0$, under composition ([[grp.products.affine-group]]). Since $f_{a,b} \circ f_{c,d}(x) = a(cx + d) + b = ac\,x + (ad + b)$, the map $f_{a,b} \mapsto f_{a,0}$ is an idempotent endomorphism. Its kernel is the group $N$ of translations $x \mapsto x + b$, isomorphic to $(F, +)$, and its image is the group $H$ of multiplications $x \mapsto ax$, isomorphic to $F^\ast$. By the retraction criterion ([[grp.products.semidirect-by-retraction]]), $\operatorname{Aff}(F) = N \rtimes H$, and $f_{a,0} \circ f_{1,b} \circ f_{a,0}^{-1}$ is $x \mapsto a(a^{-1}x + b) = x + ab$: the multiplications act on the translations by multiplication. Relabelling $N$ as $F$ by $f_{1,b} \mapsto b$ and $H$ as $F^\ast$ by $f_{a,0} \mapsto a$ ([[grp.products.semidirect-relabel-factors]]), $\operatorname{Aff}(F) \cong F \rtimes F^\ast$ with $F^\ast$ acting on $F$ by multiplication; this family is [[grp.products.affine-group]].
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 487
@@ -20,3 +14,17 @@ references:
 - grp.products.affine-group
 - grp.products.semidirect-by-retraction
 - grp.products.semidirect-relabel-factors
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The example works in the group of maps $x \mapsto ax + b$ defined there and ends at the family it names.
+- atom: grp.products.semidirect-by-retraction
+  capability: apply
+  reason: The decomposition into translations and multiplications is read off from the idempotent endomorphism $f_{a,b} \mapsto f_{a,0}$.
+- atom: grp.products.semidirect-relabel-factors
+  capability: apply
+  reason: It replaces the two subgroups of maps by $(F, +)$ and $F^\ast$ and carries the conjugation action to multiplication.
+relations:
+- relation: example-of
+  target: grp.products.semidirect-decomposition
+  reason: The translations are a normal subgroup of Aff(F) and the multiplications a complement of it.

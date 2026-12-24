@@ -1,0 +1,57 @@
+id: nt.elliptic.descent.proof
+kind: proof
+cluster: nt-elliptic
+status: draft
+title: Three squares give half a point
+gist: The products along a line are squares, and if all three numbers are squares the tangent through the point
+  can be written down.
+body: |-
+  *The idea*
+
+  At $x=e_i$ the equation $f(x)-(\lambda x+\mu)^2=\prod(x-x_j)$ says that $\prod_j(x_j-e_i)$ is a square.
+
+  *The argument*
+
+  Let $f=(x-e_1)(x-e_2)(x-e_3)$. For every $P\ne O$ we have $\varphi_1(P)\varphi_2(P)\varphi_3(P)=1$: for $y\ne0$ the product is $y^2$, and for $(e_i,0)$ it is a square too.
+
+  *Step 1.* The map $\varphi$ is a homomorphism. As $\varphi(-P)=\varphi(P)$ and all squares are trivial, it is enough to show $\varphi_i(P_1)\varphi_i(P_2)\varphi_i(P_3)=1$ for the three points of a line $y=\lambda x+\mu$. If no $P_j$ is $(e_i,0)$, this holds because $\prod_j(x_j-e_i)=(\lambda e_i+\mu)^2$. If $(e_i,0)$ occurs for only one index $i$, the claim holds for the two other indices, and so for $i$, because the product over $i$ is $1$ for each point. If the points for two different indices occur, the line contains two of the points $(e_i,0)$, so it is the axis $y=0$. Then the points are $(e_1,0),(e_2,0),(e_3,0)$, and for example $\varphi_1$ has the product $(e_1-e_2)(e_1-e_3)(e_2-e_1)(e_3-e_1)$, a square.
+
+  *Step 2.* The kernel is $2E(\mathbb Q)$. It contains all $2Q$, since $\varphi(Q)^2=1$. Let $P=(x_0,y_0)$ be in the kernel. Then $x_0-e_i=z_i^2$ with rational $z_i$. This holds also for $P=(e_i,0)$: then $z_i=0$, and the other two are squares by assumption. Choose the signs such that $y_0=-z_1z_2z_3$. Let $s_1=z_1+z_2+z_3$, $s_2=z_1z_2+z_1z_3+z_2z_3$, $s_3=z_1z_2z_3$, and write $x=x_0+X$. Then
+  $$f=\prod(X+z_i^2)=X^3+(s_1^2-2s_2)X^2+(s_2^2-2s_1s_3)X+s_3^2,\qquad f-(-s_1X+s_3)^2=X(X-s_2)^2.$$
+  So the line $y=-s_1X+s_3$ contains $(x_0,s_3)=-P$, and it is the tangent at the point $Q$ with $X=s_2$, or $Q=-P$ if $s_2=0$ and the root is triple. So $2Q+(-P)=O$.
+
+  *Step 3.* The image is finite. Let $P=(x,y)$ with $y\ne0$. Then $x=\frac m{d^2}$ and $y=\frac n{d^3}$ with integers, where $d$ is coprime to $m$ and $n$, by part (a) of [[nt.elliptic.reduction]]. So $n^2=\prod(m-e_id^2)$, and $\varphi_i(P)$ is the class of $m-e_id^2$. If a prime $p$ has an odd exponent in $m-e_1d^2$, it divides also $m-e_2d^2$ or $m-e_3d^2$. So it divides $(e_1-e_j)d^2$ for some $j$. As $p\mid d$ would imply $p\mid m$, it divides $e_1-e_j$. The same holds for the other indices. So only finitely many classes occur, given by a sign and a set of primes that divide $(e_1-e_2)(e_1-e_3)(e_2-e_3)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.elliptic.descent
+requires:
+- atom: nt.elliptic.group
+  capability: apply
+  reason: Know that three points of a line have the sum O.
+- atom: nt.elliptic.reduction
+  capability: apply
+  reason: Compare a point with its image modulo a prime.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\varphi$ is a homomorphism.
+  title: A homomorphism
+- id: s2
+  output: The kernel is $2E(\mathbb Q)$.
+  title: The kernel
+  after:
+  - s1
+- id: s3
+  output: The image is finite.
+  title: The image
+hypotheses:
+- hypothesis: The numbers $e_i$ are integers and different.
+  used_in:
+  - s1
+  - s3

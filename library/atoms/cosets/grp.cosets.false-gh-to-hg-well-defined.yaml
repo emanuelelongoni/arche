@@ -3,11 +3,26 @@ kind: refuted-claim
 cluster: cosets
 status: draft
 body: |-
-  **False: "the rule $gH \mapsto Hg$ defines a map from left cosets to right cosets."**
+  *The false claim*
 
-  *Why it is tempting.* It looks simpler than the true bijection $gH \mapsto H g^{-1}$, and in an abelian group it is the identity map.
+  "The rule $gH \mapsto Hg$ defines a map from left cosets to right cosets."
+
+  *Why it is tempting*
+
+  It looks simpler than the true bijection $gH \mapsto H g^{-1}$, and in an abelian group it is the identity map.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 408
   last: 416
 references: []
+title: Sending a left coset to the right coset of the same element
+gist: The rule uses a representative, and two representatives of one left coset can give two right cosets.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The rule sends a left coset, named by an element, to a right coset.

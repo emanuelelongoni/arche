@@ -1,0 +1,47 @@
+id: lin.spectral.riesz.proof-by-a-basis
+kind: proof
+cluster: lin-spectral
+status: draft
+title: Collecting the values on an orthonormal basis
+gist: The coordinates of the vector are the conjugated values of the functional.
+body: |-
+  *The idea*
+
+  A functional is known from its values on a basis. So it is enough to find $w$ with the right inner products against $e_1,\ldots,e_n$.
+
+  *The argument*
+
+  *Step 1.* For an orthonormal basis $e_1,\ldots,e_n$, the vector $w=\sum_i\overline{f(e_i)}\,e_i$ satisfies $f(v)=\langle v,w\rangle$ for all $v$. The inner product is conjugate linear in the second place, so $\langle e_j,w\rangle=f(e_j)$ for every $j$. Both sides are linear in $v$ and agree on a basis.
+
+  *Step 2.* There is only one such vector. If $w$ and $w'$ have the property, $\langle v,w-w'\rangle=0$ for all $v$. For $v=w-w'$ this gives $w=w'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.riesz
+requires:
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: Choose an orthonormal basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For an orthonormal basis $e_1,\ldots,e_n$, the vector $w=\sum_i\overline{f(e_i)}\,e_i$ satisfies $f(v)=\langle
+    v,w\rangle$ for all $v$.
+  title: Existence
+- id: s2
+  output: There is only one such vector.
+  title: Uniqueness
+hypotheses:
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Spectral/Riesz.lean
+  declaration: Arche.Lessons.Spectral.Riesz.byBasis
+  scope: The sum with conjugated functional values agrees with the functional on a basis. Testing the difference
+    of two representatives against itself proves uniqueness.

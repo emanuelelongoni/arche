@@ -1,0 +1,81 @@
+id: ring.divisibility.regular.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: When a multiplier has an inverse
+gist: If multiplication by a nonzero mutual divisor kills only zero, the two multipliers must be inverses.
+body: |-
+  *The idea*
+
+  Following a divisibility in one direction and then back fixes $b$. The product of the multipliers therefore acts like the identity on $b$. To deduce that the product equals the identity, it suffices to know that only zero annihilates this particular $b$. At zero the calculation cannot force anything about the multipliers, so we choose a new one.
+
+  *The argument*
+
+  By [[ring.factors.associates]] choose $u,v$ with $b=ua$ and $a=vb$.
+
+  *Step 1.* If $b=0$, then $a=0$ and $b=1a$. When $b=0$, [[ring.divisors.laws]] gives $a=v0=0$. The identity is its own inverse.
+
+  *Step 2.* If multiplication by $b$ kills only zero, then $u$ is a unit. Substitution gives $b=u(vb)$. Hence
+  $$b(1-uv)=b-uvb=0.$$
+  Our hypothesis gives $1-uv=0$. By commutativity $uv=vu=1$, so $v$ is an inverse for $u$ as in [[grp.foundations.invertible-element]].
+
+  *Step 3.* There is a unit taking $a$ to $b$ even when the condition is on $a$. The first two cases give a unit multiplier when $b$ is zero or regular. If instead $a$ is zero or regular, apply those cases with the variables exchanged. They give a unit $w$ with $a=wb$. Multiplying by its inverse gives
+  $$w^{-1}a=(w^{-1}w)b=b.$$
+  Thus in every case $a,b$ are unit related as in [[ring.factors.unit-related]]. $\blacksquare$
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Write the two directions of divisibility as successive multiplications.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Deduce that the other mutual divisor of zero vanishes.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Check both products of the proposed inverses.
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Read the inverse multiplier in the orientation required by the conclusion.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+proves: ring.divisibility.regular
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Treat the zero pair
+  output: If $b=0$, then $a=0$ and $b=1a$.
+- id: s2
+  title: Test the discrepancy from the identity
+  output: If multiplication by $b$ kills only zero, then $u$ is a unit.
+- id: s3
+  title: Reverse the unit relation
+  output: There is a unit taking $a$ to $b$ even when the condition is on $a$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The two elements divide each other.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: At least one of the two elements is zero or regular.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/UnitMultiples.lean
+  declaration: Arche.UnitMultiples.regular
+  scope: Uses regularRight for zero or a trivial annihilator on the second element and symmetry by the inverse unit
+    for the exchanged pair.

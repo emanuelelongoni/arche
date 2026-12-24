@@ -1,0 +1,37 @@
+id: mod.homological.long.proof
+kind: proof
+cluster: mod-homological
+status: draft
+title: A resolution in the middle
+gist: Resolutions of the two outer modules can be combined into one of the middle module.
+body: |-
+  *The idea*
+
+  A short exact sequence of complexes gives a long exact sequence of homology.
+
+  *The argument*
+
+  *Step 1.* The sequences for the first place exist. Let $P'_\bullet$ and $P''_\bullet$ be resolutions of $M'$ and $M''$. We construct a resolution $P_\bullet$ of $M$ with $P_i=P'_i\oplus P''_i$ such that $P'_\bullet\to P_\bullet\to P''_\bullet$ consists of the inclusions and projections. Lift $P''_0\to M''$ to a map $P''_0\to M$. Together with $P'_0\to M'\to M$ it gives $P_0\to M$, which is surjective. By the snake lemma the kernels of $P'_0\to M'$, $P_0\to M$, $P''_0\to M''$ form a short exact sequence again. Repeat the construction with it. The sequences $0\to P'_i\to P_i\to P''_i\to0$ split. So they remain exact after $-\otimes N$ and $\operatorname{Hom}(-,N)$, and the long sequences of homology are the claimed ones.
+
+  *Step 2.* The sequences for the second place exist. Let $P_\bullet$ be a resolution of $M$. A projective module is a direct summand of a free one. So $P_i\otimes-$ and $\operatorname{Hom}(P_i,-)$ preserve short exact sequences. This gives short exact sequences of complexes. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: mod.homological.long
+requires:
+- atom: mod.exact.long
+  capability: apply
+  reason: Obtain a long sequence from a short one of complexes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sequences for the first place exist.
+  title: The first place
+- id: s2
+  output: The sequences for the second place exist.
+  title: The second place

@@ -2,10 +2,12 @@ id: fld.choices.generator
 kind: definition
 cluster: root-choices
 status: draft
-body: Write K(a) for the least field containing K and a. Assume a is algebraic, so a nonzero polynomial
-  over K vanishes there. Its minimal polynomial m is the monic one of least degree vanishing there.
-  Irreducible means nonconstant with no factorisation over K into two lower-degree polynomials.
-  Write p^σ for p with each coefficient carried by σ.
+body: Write $K(a)$ for the least field containing $K$ and $a$. Assume $a$ is algebraic, so a nonzero polynomial
+  over $K$ vanishes there. Its minimal polynomial $m$ is the monic one of least degree vanishing there, where
+  monic means leading coefficient $1$. Irreducible means nonconstant with no factorisation over $K$ [[ring.content.over]]
+  into two lower-degree polynomials, as in [[ring.content.field-degree]]. Write $p^\sigma$ for $p$ with each
+  coefficient carried by the embedding $\sigma$ [[fld.choices.embedding]]. For example, $2$ over $\mathbb Q$
+  has minimal polynomial $X-2$, since this monic line vanishes at $2$ and no nonzero constant does.
 source:
   path: library/sources/F.p065-068.choices.json
   part: generator
@@ -15,3 +17,11 @@ requires:
 - atom: fld.choices.embedding
   capability: read
   reason: Keep the action on coefficients fixed throughout substitution.
+- atom: ring.content.over
+  capability: apply
+  reason: Fix the field containing the coefficients of both proposed factors.
+- atom: ring.content.field-degree
+  capability: apply
+  reason: Identify ordinary field irreducibility with the smaller-degree test.
+title: Adjoining an algebraic element
+gist: The minimal polynomial is monic of least degree among polynomials vanishing at the generator.

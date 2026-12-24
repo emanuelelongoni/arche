@@ -1,0 +1,46 @@
+id: nt.analytic.prime-number-theorem.proof
+kind: proof
+cluster: nt-analytic
+status: draft
+title: A convergent integral leaves no room
+gist: If the sum over primes were often much larger than x, the integral would change by a fixed amount again and
+  again.
+body: |-
+  *The idea*
+
+  This is an argument of Newman. The function $\vartheta$ is increasing. So if it is too large at $x$, it stays too large for a while.
+
+  *The argument*
+
+  Let $\vartheta(x)=\sum_{p\le x}\ln p$.
+
+  *Step 1.* We have $\frac{\vartheta(x)}x\to1$. Suppose that there is $c>1$ with $\vartheta(x)\ge cx$ for arbitrarily large $x$. For these $x$
+  $$\int_x^{cx}\frac{\vartheta(t)-t}{t^2}dt\ge\int_x^{cx}\frac{cx-t}{t^2}dt=\int_1^c\frac{c-u}{u^2}du>0.$$
+  The right side does not depend on $x$. But by [[nt.analytic.theta-integral]] the left side tends to $0$ for $x\to\infty$, a contradiction. If $0<c<1$ and $\vartheta(x)\le cx$ for arbitrarily large $x$, then in the same way $\int_{cx}^x\frac{\vartheta(t)-t}{t^2}dt\le\int_c^1\frac{c-u}{u^2}du<0$, a contradiction.
+
+  *Step 2.* We have $\frac{\pi(x)\ln x}x\to1$. Clearly $\vartheta(x)\le\pi(x)\ln x$. For $0<\varepsilon<1$ the primes between $x^{1-\varepsilon}$ and $x$ give
+  $$\vartheta(x)\ge(1-\varepsilon)\ln x\,\bigl(\pi(x)-x^{1-\varepsilon}\bigr).$$
+  So $\frac{\vartheta(x)}x\le\frac{\pi(x)\ln x}x\le\frac1{1-\varepsilon}\cdot\frac{\vartheta(x)}x+\frac{\ln x}{x^\varepsilon}$. Let $x\to\infty$ and then $\varepsilon\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.analytic.prime-number-theorem
+requires:
+- atom: nt.analytic.theta-integral
+  capability: apply
+  reason: Know that the integral of the difference converges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\frac{\vartheta(x)}x\to1$.
+  title: The weighted sum
+- id: s2
+  output: We have $\frac{\pi(x)\ln x}x\to1$.
+  title: The number of primes
+  after:
+  - s1

@@ -1,0 +1,19 @@
+id: ana.elliptic.weierstrass
+kind: statement
+cluster: ana-elliptic
+status: draft
+title: Weierstrass's function
+gist: Adding a double pole at each lattice point gives an elliptic function if constants are subtracted that make
+  the sum converge.
+body: |-
+  Let $\Lambda$ be a lattice. The series
+  $$\wp(z)=\frac1{z^2}+\sum_{\omega\in\Lambda,\ \omega\ne0}\Bigl(\frac1{(z-\omega)^2}-\frac1{\omega^2}\Bigr)$$
+  converges absolutely for all $z\notin\Lambda$. The function $\wp$ is elliptic for $\Lambda$, it satisfies $\wp(-z)=\wp(z)$, and it has a pole of order $2$ at each point of $\Lambda$ and no other poles. Its derivative is $\wp'(z)=-2\sum_{\omega\in\Lambda}\frac1{(z-\omega)^3}$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.elliptic.liouville
+  capability: read
+  reason: Know that the order of an elliptic function is at least two.

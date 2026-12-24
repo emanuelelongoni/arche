@@ -1,0 +1,24 @@
+id: x.lin.exterior.lagrange
+kind: problem
+cluster: lin-exterior
+status: draft
+title: An identity for two vectors
+gist: How far the inequality of Cauchy and Schwarz is from being an equality.
+body: |-
+  Let $x_1,\ldots,x_n$ and $y_1,\ldots,y_n$ be elements of a commutative ring. Show that
+  $$\Bigl(\sum_ix_i^2\Bigr)\Bigl(\sum_iy_i^2\Bigr)-\Bigl(\sum_ix_iy_i\Bigr)^2=\sum_{i<j}(x_iy_j-x_jy_i)^2.$$
+  For real numbers, deduce when $\bigl(\sum x_iy_i\bigr)^2=\sum x_i^2\sum y_i^2$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.cauchy-binet
+  capability: read
+  reason: Know the formula for a product of rectangular matrices.
+exercises:
+- atom: lin.exterior.cauchy-binet
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,76 @@
+id: ring.gauss.off-axis.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: A composite norm would put the point on an axis
+gist: Off the axes, a Gaussian integer is prime precisely when its norm is a positive prime.
+body: |-
+  *The idea*
+
+  The norm factors in two rings. In the Gaussian ring its factors are $z$ and $\bar z$, both prime when $z$ is prime. An integer factorisation would have to match those factors up to units. The cancellation below makes that matching explicit.
+
+  *The argument*
+
+  *Step 1.* A prime norm implies Gaussian primality. This is [[ring.gauss.prime-norm]], which does not require either coordinate to be nonzero.
+
+  *Step 2.* If $z$ is prime then $\bar z$ is prime as well. Conjugation preserves sums and products by the coordinate formulas of [[ring.residues.gaussian-norm]], and applying it twice is the identity. It takes inverses to inverses. Conjugating a divisibility of a product, applying the prime test to $z$ and conjugating back gives that test for $\bar z$.
+
+  *Step 3.* A composite norm forces an axis point. By [[ring.gauss.language]], a prime has norm greater than $1$. Suppose $N(z)=mn$ with integers $m,n>1$. Since $z\bar z=mn$, primality gives $z\mid m$ or $z\mid n$. Exchange the factors if needed and write $m=z\beta$. Then
+    $$z\bar z=z\beta n,\qquad \bar z=\beta n,$$
+    where cancellation holds because $z\ne0$ and the Gaussian integers lie in the complex field. The element to examine now is $\bar z$. It is prime by the second step, hence irreducible by [[ring.factors.prime-is-irreducible]]. In $\bar z=\beta n$ the factor $n$ cannot be a unit because $N(n)=n^2>1$. Consequently $\beta$ must be a unit. Thus $z=m\beta^{-1}$ lies on an axis by [[ring.residues.gaussian-units]], contrary to both coordinates being nonzero. The positive factor test [[ring.divisibility.positive-factors]] proves primality of the norm. $\blacksquare$
+requires:
+- atom: ring.gauss.prime-norm
+  capability: apply
+  reason: Deduce primality from the integer norm.
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Use conjugation as an involution preserving multiplication.
+- atom: ring.gauss.language
+  capability: apply
+  reason: Compare the norm with the product of conjugates.
+- atom: ring.factors.prime-is-irreducible
+  capability: apply
+  reason: Force the leftover Gaussian multiplier to be invertible.
+- atom: ring.residues.gaussian-units
+  capability: apply
+  reason: An integer times any unit lies on an axis.
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Exclude every composite factorisation of the positive norm.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.off-axis
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The easy direction
+  output: A prime norm implies Gaussian primality.
+- id: s2
+  title: Conjugate primes
+  output: If $z$ is prime then $\bar z$ is prime as well.
+- id: s3
+  title: Compare two products
+  output: A composite norm forces an axis point.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The norm is prime for sufficiency.
+  used_in:
+  - s1
+- hypothesis: The Gaussian integer is prime for necessity.
+  used_in:
+  - s2
+  - s3
+- hypothesis: Both coordinates are nonzero.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.offAxis
+  scope: Use conjugation as a ring automorphism and cancel one prime in factorAxis to force a unit multiplier.

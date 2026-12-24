@@ -1,0 +1,39 @@
+id: x.nt.finite-equations.consecutive-cubes.solution
+kind: solution
+cluster: nt-finite-equations
+status: draft
+title: Nine solutions for each pair
+gist: Each pair belongs to nine solutions of the equation, and six solutions have a zero.
+body: |-
+  *The answer*
+
+  There are none exactly for $p=7$ and $p=13$.
+
+  *The argument*
+
+  *Step 1.* The number is $\frac{p-8+A}9$. If $c$ and $c+1$ are nonzero cubes, then $-c$ is a cube too, and $(-c)+(c+1)=1$. So the pairs correspond to the solutions of $u+v=1$ with nonzero cubes $u=-c$ and $v=c+1$. Each of these comes from $3\cdot3$ solutions of $x^3+y^3=1$ with $xy\ne0$. The solutions with $xy=0$ are $(0,y)$ with $y^3=1$ and $(x,0)$ with $x^3=1$, and these are $6$. So the number is $\frac{N-6}9$ with $N=p-2+A$.
+
+  *Step 2.* The number is $0$ exactly for $p=7$ and $p=13$. As $A^2<4p$, the number $p-8+A$ is larger than $p-8-2\sqrt p=(\sqrt p-4)(\sqrt p+2)$, and this is positive for $p>16$. For $p=7$ we have $28=1^2+27$ and $A=1$, and for $p=13$ we have $52=5^2+27$ and $A=-5$. In both cases $p-8+A=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.nt.finite-equations.consecutive-cubes
+requires:
+- atom: nt.finite-equations.cubic
+  capability: apply
+  reason: Insert the number of solutions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number is $\frac{p-8+A}9$.
+  title: The number of pairs
+- id: s2
+  output: The number is $0$ exactly for $p=7$ and $p=13$.
+  title: No pairs
+  after:
+  - s1

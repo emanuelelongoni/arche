@@ -1,0 +1,21 @@
+id: logic.sets.hydra
+kind: statement
+cluster: logic-sets
+status: draft
+title: Hercules and the hydra
+gist: A many-headed monster that grows new heads after every blow still loses, whatever both sides do.
+body: |-
+  A *hydra* is a finite tree with a root. A vertex different from the root without a vertex above it is a *head*. In each round Hercules chooses a head $h$ and cuts it off. Let $p$ be the vertex directly below $h$.
+
+  - If $p$ is the root, nothing else happens.
+  - Otherwise let $g$ be the vertex directly below $p$. The hydra chooses an integer $n\ge0$, and $n$ new copies of the part of the tree from $p$ upwards, as it is without $h$, grow out of $g$.
+
+  Hercules wins if only the root is left. He wins after finitely many rounds, whatever heads he chooses and whatever numbers the hydra chooses.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.normal-form
+  capability: read
+  reason: Know how normal forms are compared.

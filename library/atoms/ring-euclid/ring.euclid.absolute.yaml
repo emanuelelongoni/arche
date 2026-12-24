@@ -1,0 +1,25 @@
+id: ring.euclid.absolute
+kind: statement
+cluster: ring-euclid
+status: draft
+title: The absolute value on the integers
+gist: Absolute value gives a multiplicative Euclidean pair on the integers.
+body: For $a\in\mathbb Z\setminus\{0\}$ put $\delta(a)=|a|$. Then $(\mathbb Z,\delta)$ is a Euclidean
+  pair [[ring.euclid.norm]] and $\delta$ is multiplicative [[ring.euclid.multiplicative]].
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 8
+  last: 8
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Specify both tests for the absolute value.
+- atom: ring.euclid.multiplicative
+  capability: read
+  reason: Specify the extra equality for products of integers.
+relations:
+- target: ring.euclid.false-any-norm.witness
+  relation: illuminates
+  reason: Compare this pair with a different norm on the same ring that fails division.

@@ -1,0 +1,31 @@
+id: x.ring.divisors.mixed
+kind: problem
+cluster: zero-divisors
+status: draft
+title: Does the corner arithmetic give a ring?
+gist: Test the ring laws with integer diagonal entries and a corner reduced modulo two.
+body: |-
+  Write $[a,u,b]$ for $\begin{pmatrix}a&u\\0&b\end{pmatrix}$ with $a,b\in\mathbb Z$ and $u\in\mathbb Z/2$. Write $\bar a$ for the class of $a$ modulo $2$ [[ring.residues.classes]]. Define
+  $$[a,u,b]+[c,v,d]=[a+c,u+v,b+d],$$
+  $$[a,u,b][c,v,d]=[ac,\bar a v+u\bar d,bd].$$
+  Determine whether these operations make the set a ring with identity [[ring.divisors.ring]]. Check associativity and each distributive law explicitly.
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: Read a barred integer as a residue acting on the corner.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Identify the required additive and multiplicative laws.
+exercises:
+- atom: ring.divisors.ring
+  capability: apply
+- atom: ring.residues.classes
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

@@ -1,0 +1,25 @@
+id: ring.poly.gcd-one
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Relative primality and the monic gcd
+gist: Polynomials are relatively prime exactly when their gcd equals $1$, and this test is independent
+  of the field.
+body: Let $f,g\in F[X]$ over a field $F$. They are relatively prime [[ring.poly.coprime]] exactly when
+  $\gcd_F(f,g)=1$, using the monic and zero conventions of [[ring.poly.gcd-convention]]. For any field
+  extension $F\subseteq E$ as in [[fld.tower.extension]], they are relatively prime in $F[X]$ if and only
+  if they are relatively prime in $E[X]$.
+requires:
+- atom: ring.poly.coprime
+  capability: read
+  reason: Compare the absence of a common nonconstant factor with a normalised value.
+- atom: ring.poly.gcd-convention
+  capability: read
+  reason: Interpret the exceptional pair in the numerical test.
+- atom: fld.tower.extension
+  capability: read
+  reason: Compare the original coefficient field with an extension using its inclusion.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []

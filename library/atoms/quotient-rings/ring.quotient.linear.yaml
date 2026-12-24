@@ -1,0 +1,22 @@
+id: ring.quotient.linear
+kind: statement
+cluster: quotient-rings
+status: draft
+title: Remainders modulo a monic quadratic
+gist: Every class modulo a monic quadratic has exactly one representative of the form ax + b.
+body: Let $D$ be a nonzero commutative ring with identity and $q\in D[x]$ of degree two with leading coefficient
+  $1$. Write $[p]=p+(q)$ in $D[x]/(q)$. Each class is $[ax+b]$ for exactly one ordered pair $(a,b)\in
+  D^2$. Here $(q)$ consists of the polynomial multiples of $q$.
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 19
+  last: 19
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Interpret degree two and the leading coefficient of the divisor.
+- atom: ring.quotient.ring
+  capability: read
+  reason: Regard a multiple of the quadratic as zero in the quotient.

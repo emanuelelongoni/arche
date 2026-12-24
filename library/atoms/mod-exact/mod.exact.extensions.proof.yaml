@@ -1,0 +1,74 @@
+id: mod.exact.extensions.proof
+kind: proof
+cluster: mod-exact
+status: draft
+title: Push the relations into A
+gist: A map from the relations to A says to what the relations should be equal in the new module.
+body: |-
+  *The idea*
+
+  In an extension $E$ one can try to lift the generators of $C$. The relations between them then need not hold any more. They give elements of $A$. This is a map $K\to A$.
+
+  *The argument*
+
+  We consider $K$ as a submodule of $P$ and $A$ as a submodule of every extension. Let $\pi:P\to C$ be the given map.
+
+  *Step 1.* Each extension $E$ defines a class in $\operatorname{Ext}(C,A)$ that depends only on its equivalence class. Lift $\pi$ to a map $w:P\to E$. It sends $K$ into $A$. Let $u=w|_K:K\to A$. Another lift differs from $w$ by a map $v:P\to A$, so $u$ changes by $v|_K$. If $h:E\to E'$ is an equivalence, then $hw$ is a lift for $E'$ with the same $u$.
+
+  *Step 2.* Each $u:K\to A$ defines an extension $E_u=(A\oplus P)/\{(u(k),-k):k\in K\}$. The map $a\mapsto(a,0)$ is injective, because $(a,0)=(u(k),-k)$ implies $k=0$ and $a=0$. The map $(a,x)\mapsto\pi(x)$ to $C$ is well defined and surjective. If $\pi(x)=0$, then $x\in K$, and $(a,x)$ has the same class as $(a+u(x),0)$.
+
+  *Step 3.* The two constructions are inverse to each other on classes. The map $P\to E_u$ with $x\mapsto(0,x)$ is a lift of $\pi$, and it sends $k\in K$ to $(0,k)$, which has the class of $(u(k),0)$. So $E_u$ defines the class of $u$. Conversely let $E$ and $w$ be as in the first step. The map $A\oplus P\to E$ with $(a,x)\mapsto a+w(x)$ vanishes on $(u(k),-k)$. So it gives a map $E_u\to E$ that commutes with the maps from $A$ and to $C$. By [[mod.exact.five]] it is an isomorphism. In particular, if $E$ and $E'$ define the same class, one can choose the lifts such that $u$ is the same, and both are equivalent to $E_u$.
+
+  *Step 4.* An extension $E$ splits if and only if its class is $0$. If $s:C\to E$ is a section, then $w=s\pi$ is a lift with $u=0$. Conversely, if the class is $0$, choose $w$ with $w|_K=0$. Then $w$ defines a map $P/K\cong C\to E$, which is a section. $\blacksquare$
+
+  *Remarks*
+
+  The set $\operatorname{Ext}(C,A)$ is an abelian group. So extensions can be added. This addition was described by Baer directly, without a projective module.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.extensions
+requires:
+- atom: mod.exact.projective
+  capability: apply
+  reason: Lift the map from the projective module.
+- atom: mod.exact.five
+  capability: apply
+  reason: Recognise an isomorphism between extensions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Each extension $E$ defines a class in $\operatorname{Ext}(C,A)$ that depends only on its equivalence class.
+  title: From an extension to a map
+- id: s2
+  output: Each $u:K\to A$ defines an extension $E_u=(A\oplus P)/\{(u(k),-k):k\in K\}$.
+  title: From a map to an extension
+- id: s3
+  output: The two constructions are inverse to each other on classes.
+  title: The two constructions are inverse
+  after:
+  - s1
+  - s2
+- id: s4
+  output: An extension $E$ splits if and only if its class is $0$.
+  title: Split extensions
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $P$ is projective.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ExactSequences/Extensions.lean
+  declaration: Arche.Lessons.ExactSequences.Extensions.classify
+  scope: Theorems lift and realize supply representatives and quotient extensions, classify identifies equivalence
+    with equality modulo restrictions via the common quotient model, and split identifies the zero class. These
+    give the bijection by existence and equality of classes without bundling a type of all extensions.

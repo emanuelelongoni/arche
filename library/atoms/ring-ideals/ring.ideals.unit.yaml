@@ -1,0 +1,19 @@
+id: ring.ideals.unit
+kind: statement
+cluster: ring-ideals
+status: draft
+title: A unit in an ideal
+gist: A proper two-sided ideal cannot contain an invertible element.
+body: Let $I$ be a two-sided ideal of a ring $R$ with identity. If $I$ contains a unit $u$, then $1\in I$ and $I=R$.
+  In particular, under the ambient identity convention no proper ideal is a subring.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: The inverse can be taken from anywhere in the ambient ring.
+- atom: ring.seq.roman
+  capability: read
+  reason: A unital subring must contain the ambient identity.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []

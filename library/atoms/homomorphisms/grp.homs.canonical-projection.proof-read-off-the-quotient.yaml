@@ -3,17 +3,19 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof that the projection is a surjective homomorphism with kernel $N$.**
+  *The idea*
 
-  *Idea.* The product in $G/N$ was defined so that this map preserves products; the kernel is read off the criterion for a coset to equal $N$.
+  The product in $G/N$ was defined so that this map preserves products; the kernel is read off the criterion for a coset to equal $N$.
 
-  *Homomorphism.* For $a, b \in G$, $\pi(a)\pi(b) = (aN)(bN) = abN = \pi(ab)$, by the definition of the product in $G/N$ ([[grp.cosets.quotient-group]]).
+  *The argument*
 
-  *Surjective.* Every element of $G/N$ is a coset $aN$ for some $a \in G$, and $aN = \pi(a)$.
+  *Step 1.* $\pi$ is a homomorphism. For $a, b \in G$, $\pi(a)\pi(b) = (aN)(bN) = abN = \pi(ab)$, by the definition of the product in $G/N$ ([[grp.cosets.quotient-group]]).
 
-  *Kernel.* The identity of $G/N$ is the coset $eN = N$. For $a \in G$, $aN = N$ holds if and only if $a \in N$, by the criterion for equality of cosets ([[grp.cosets.coset-equality]]): $aN = eN$ if and only if $e^{-1}a = a \in N$. So $\ker \pi = N$.
+  *Step 2.* $\pi$ is surjective. Every element of $G/N$ is a coset $aN$ for some $a \in G$, and $aN = \pi(a)$.
 
-  *Fibres.* For $a, b \in G$, $\pi(b) = \pi(a)$ means $bN = aN$, which holds if and only if $b \in aN$, again by [[grp.cosets.coset-equality]]. So the fibre over $aN$ is $aN$. $\blacksquare$
+  *Step 3.* $\ker \pi = N$. The identity of $G/N$ is the coset $eN = N$. For $a \in G$, $aN = N$ holds if and only if $a \in N$, by the criterion for equality of cosets ([[grp.cosets.coset-equality]]): $aN = eN$ if and only if $e^{-1}a = a \in N$. So $\ker \pi = N$.
+
+  *Step 4.* The fibre of $\pi$ over $aN$ is $aN$. For $a, b \in G$, $\pi(b) = \pi(a)$ means $bN = aN$, which holds if and only if $b \in aN$, again by [[grp.cosets.coset-equality]]. So the fibre over $aN$ is $aN$. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 168
@@ -42,3 +44,47 @@ requires:
   capability: apply
   reason: Translate equality with the identity coset or with any fixed coset into the corresponding element-membership
     condition.
+title: Reading the projection off the quotient
+gist: Each of the four claims about the projection is a definition or the criterion for equal cosets,
+  read for the map $a \mapsto aN$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Homomorphism
+  output: $\pi(a)\pi(b) = \pi(ab)$ for all $a, b \in G$.
+- id: s2
+  title: Surjective
+  output: Every element of $G/N$ is $\pi(a)$ for some $a \in G$.
+- id: s3
+  title: Kernel
+  output: $\ker \pi = N$.
+- id: s4
+  title: Fibres
+  output: The fibre of $\pi$ over $aN$ is $aN$.
+hypotheses:
+- hypothesis: N is a subgroup of G
+  used_in:
+  - s3
+  - s4
+  note: Both steps use the criterion for two left cosets to be equal, which holds for any subgroup. s2
+    uses only that the elements of G/N are the left cosets.
+- hypothesis: N is normal in G
+  used_in:
+  - s1
+  - s3
+  note: s1 uses the product of G/N and s3 its identity; grp.cosets.quotient-group supplies both, and needs
+    normality for the product to be well defined.
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: An equality of cosets, with N or with aN, becomes the membership of one element.
+  span:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/KernelRoutes.lean
+  declaration: Arche.Lessons.Homomorphisms.KernelRoutes.readOffQuotient
+  scope: Constructs the coset homomorphism, proves surjectivity by representatives, and identifies its kernel and each fibre by coset equality.

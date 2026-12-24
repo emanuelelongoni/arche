@@ -1,0 +1,48 @@
+id: geo.convex.radon.proof
+kind: proof
+cluster: geo-convex
+status: draft
+title: Separating a relation by signs
+gist: A linear relation with coefficient sum zero is moved to two sides of an equation.
+body: |-
+  *The idea*
+
+  The $n+2$ points satisfy a relation whose coefficients add up to $0$. Put the positive coefficients on one side and the negative ones on the other.
+
+  *The argument*
+
+  *Step 1.* There are real numbers $c_1,\ldots,c_{n+2}$, not all $0$, with $\sum c_i=0$ and $\sum c_ix_i=0$. The map $c\mapsto(\sum c_i,\sum c_ix_i)$ from $\mathbb R^{n+2}$ to $\mathbb R^{n+1}$ is linear, so by [[grp.linear.rank-nullity]] its kernel is not $\{0\}$.
+
+  *Step 2.* The hulls of the points with $c_i>0$ and of those with $c_i\le0$ have a common point. Let $I$ and $J$ be these sets of indices, and let $s=\sum_{i\in I}c_i=\sum_{j\in J}(-c_j)$. Since the $c_i$ are not all $0$ and have the sum $0$, $s>0$. The point $\sum_{i\in I}\frac{c_i}sx_i=\sum_{j\in J}\frac{-c_j}sx_j$ is a convex combination of both kinds. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: geo.convex.radon
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Find a relation between more vectors than the dimension allows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are real numbers $c_1,\ldots,c_{n+2}$, not all $0$, with $\sum c_i=0$ and $\sum c_ix_i=0$.
+  title: A relation with sum zero
+- id: s2
+  output: The hulls of the points with $c_i>0$ and of those with $c_i\le0$ have a common point.
+  title: Two convex combinations
+  after:
+  - s1
+hypotheses:
+- hypothesis: There are $n+2$ points in $\mathbb R^n$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Convex/Hull.lean
+  declaration: Arche.Lessons.Convex.Hull.radon
+  scope: Dependence of the lifted columns gives the nonzero kernel vector for at least n+2 points. The positive
+    and nonpositive coefficients give equal normalized centers in complementary hulls.

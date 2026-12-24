@@ -1,0 +1,69 @@
+id: ring.quotient.false-left.witness
+kind: witness
+cluster: quotient-rings
+status: draft
+title: A vanishing column that reappears
+gist: Right multiplication can move a nonzero column into a position required to vanish.
+body: '*The example*
+
+
+  In the ring of two by two integer matrices let $L$ consist of matrices with zero first column. Use the
+  matrices from [[ring.split.two-sided.witness]],
+
+  $$Q=\begin{pmatrix}0&0\\0&1\end{pmatrix},\qquad N=\begin{pmatrix}0&0\\1&0\end{pmatrix}.$$
+
+
+  *The argument*
+
+
+  *Step 1.* The set $L$ is a left ideal containing $Q$. The zero matrix belongs and differences preserve
+  a zero first column. The first column of $AB$ is $A$ times the first column of $B$, so it vanishes whenever
+  $B\in L$. This proves left absorption, and inspection gives $Q\in L$.
+
+
+  *Step 2.* The representatives $Q$ and $0$ give different products with $N$. Right multiplication by
+  $N$ makes the second column the new first column.
+
+  $$QN=N,\qquad 0N=0.$$
+
+  Since $N\notin L$, these products are in distinct cosets although $Q+L=0+L$. The product therefore depends
+  on the representative. $\blacksquare$'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 11
+  last: 11
+references: []
+requires:
+- atom: ring.split.two-sided.witness
+  capability: read
+  reason: Use the same matrices to compare two names for the zero class.
+- atom: ring.divisors.rows
+  capability: apply
+  reason: Track the first column after left and right multiplication.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Left absorption
+  output: The set $L$ is a left ideal containing $Q$.
+  after: []
+- id: s2
+  title: Two outputs
+  output: The representatives $Q$ and $0$ give different products with $N$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/QuotientRings.lean
+  declaration: Arche.QuotientRings.columnFailure
+  scope: Constructs the left ideal of matrices with first column zero and tests the two differences before
+    and after multiplication.
+refutes: ring.quotient.false-left
+techniques:
+- atom: tech.check-well-definedness
+  citation: Test two members of the zero coset against a fixed right factor.
+  span:
+  - s2

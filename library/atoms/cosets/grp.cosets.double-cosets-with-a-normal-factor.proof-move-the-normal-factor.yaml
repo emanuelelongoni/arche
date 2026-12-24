@@ -1,0 +1,83 @@
+id: grp.cosets.double-cosets-with-a-normal-factor.proof-move-the-normal-factor
+kind: proof
+cluster: cosets
+status: draft
+title: Passing the representative through the normal factor
+gist: Moving the normal subgroup across the middle element leaves an ordinary translate of the product.
+requires:
+- atom: grp.cosets.double-cosets-with-a-normal-factor
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The set product is a subgroup when one factor is normal.
+- atom: grp.cosets.normal-subgroup-equivalences
+  capability: apply
+  reason: Normality identifies left and right cosets of that factor.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Translation is a bijection even for infinite sets.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.cosets.double-cosets-with-a-normal-factor
+steps:
+- id: left
+  output: If $H$ is normal, $HK$ is a subgroup and $HgK=gHK$.
+- id: right
+  output: If $K$ is normal, $HK$ is a subgroup and $HgK=HKg$.
+- id: size
+  output: In either case $|HgK|=|HK|$ as cardinals.
+  after:
+  - left
+  - right
+hypotheses:
+- hypothesis: $H,K\le G$ and $g\in G$.
+  used_in:
+  - left
+  - right
+  - size
+- hypothesis: $H$ is normal in the first case.
+  used_in:
+  - left
+- hypothesis: $K$ is normal in the second case.
+  used_in:
+  - right
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: Use the normal factor to form the subgroup product.
+  span:
+  - left
+  - right
+- atom: tech.translate-by-an-element
+  citation: Translate the product on the appropriate side.
+  span:
+  - size
+parts:
+- id: idea
+  title: The idea
+  reason: The side of the normal factor determines which move to try.
+- id: argument
+  title: The argument
+  reason: Once both translations are identified the same cardinality argument applies.
+body: |-
+  *The idea*
+
+  Let $H,K$ be subgroups of a group $G$ and $g\in G$. To make the two subgroup factors adjacent in $HgK$, it suffices to move $g$ past one of them. Normality tells us which move is justified.
+
+  *The argument*
+
+  *Step 1.* If $H$ is normal, $HK$ is a subgroup and $HgK=gHK$. The subgroup assertion follows from [[grp.cosets.subgroup-times-normal]]. By [[grp.cosets.normal-subgroup-equivalences]], $Hg=gH$. Multiplying these equal sets by $K$ on the right gives the result.
+
+  *Step 2.* If $K$ is normal, $HK$ is a subgroup and $HgK=HKg$. Again [[grp.cosets.subgroup-times-normal]] gives the subgroup. Now $gK=Kg$, so left multiplication by the set $H$ gives $H(gK)=H(Kg)$.
+
+  *Step 3.* In either case $|HgK|=|HK|$ as cardinals. By [[grp.cosets.cosets-same-size]], translation by $g$ on the indicated side carries $HK$ bijectively to $HgK$. Translation on that same side by $g^{-1}$ is the inverse. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Cosets/DoubleConsequences.lean
+  declaration: Arche.Lessons.Cosets.DoubleConsequences.left
+  scope: left and right separately identify the product as the join, move the normal factor via conjugation
+    in both inclusions and compare cardinals by translation.
+references:
+- grp.cosets.cosets-same-size
+- grp.cosets.normal-subgroup-equivalences
+- grp.cosets.subgroup-times-normal

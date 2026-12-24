@@ -1,0 +1,31 @@
+id: dev.grp.actions.class-equation.conjugating-itself.check-08
+development: dev.grp.actions.class-equation.conjugating-itself
+about:
+  atom: grp.actions.false-any-sum-of-divisors-is-a-class-equation
+capability: apply
+form: choice
+question: |-
+  Each sum below writes $8$ as a sum of positive integers. Select every one that is the list of the sizes of all the conjugacy classes of some group of order $8$.
+choice:
+  multiple: true
+  options:
+  - "$1 + 1 + 2 + 2 + 2$"
+  - "$1 + 1 + 1 + 1 + 1 + 1 + 1 + 1$"
+  - "$1 + 1 + 1 + 1 + 2 + 2$"
+  - "$1 + 1 + 2 + 4$"
+  - "$1 + 3 + 4$"
+  - "$2 + 2 + 2 + 2$"
+  answer: [0, 1]
+explanation: |-
+  The first is the list for $D_4$. The second is the list for any abelian group of order $8$, for instance a cyclic one: every element is central, so every class has one element.
+
+  In a list of all the class sizes, the number of terms equal to $1$ is $|Z(G)|$, and the class of a non-central element has at most $[G : Z(G)]/2$ elements. In $1 + 1 + 1 + 1 + 2 + 2$ the centre would have order $4$ and index $2$, so no class could have more than one element. In $1 + 1 + 2 + 4$ the centre would have order $2$ and index $4$, so no class could have more than two elements.
+
+  In $1 + 3 + 4$ the term $3$ does not divide $8$, and every class size divides the order of the group. In $2 + 2 + 2 + 2$ there is no term $1$, but the class of $e$ is $\lbrace e \rbrace$. (Read as $|Z(G)|$ followed by three indices, $2 + 2 + 2 + 2$ is the class equation of $D_4$; the question asks for the list of all the class sizes.)
+lean:
+  path: lean/Arche/Developments/ActionsClassEquationConjugatingItself/Check08.lean
+  declaration: Arche.Developments.ActionsClassEquationConjugatingItself.Check08.certificate
+  scope: "Computes the class size multisets of DihedralGroup 4 and multiplicative ZMod 8 and excludes all four other multisets for every group of order eight using the centre count, divisibility and the noncentral bound. Does not classify groups of order eight."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

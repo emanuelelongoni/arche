@@ -3,11 +3,13 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A that every subgroup of $Q_8$ is normal: index two or central.**
+  **Proof of [[grp.zoo.q8-hamiltonian]]: index two or central.**
 
   *Idea.* Go through the six subgroups of [[grp.zoo.q8-subgroup-lattice]]; each is normal for a reason that has nothing to do with $Q_8$ in particular.
 
-  $\lbrace I \rbrace$ and $Q_8$ are normal in any group. $\lbrace \pm I \rbrace$ lies in the centre, since $-I$ commutes with every matrix; a subgroup $H$ inside the centre is normal, because $g h g^{-1} = h g g^{-1} = h$ for $h \in H$ ([[grp.cosets.centre]]). Each of $\langle A \rangle, \langle B \rangle, \langle C \rangle$ has $4$ elements, so index $2$, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]). Finally $AB = C \ne -C = BA$, so $Q_8$ is not abelian. $\blacksquare$
+  $\lbrace I \rbrace$ and $Q_8$ are normal in any group. $\lbrace \pm I \rbrace$ lies in the centre, since $-I$ commutes with every matrix; a subgroup $H$ inside the centre is normal, because $g h g^{-1} = h g g^{-1} = h$ for $h \in H$ ([[grp.cosets.centre]]). Each of $\langle A \rangle, \langle B \rangle, \langle C \rangle$ has $4$ elements, so index $2$, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]). Finally $AB = C \ne -C = BA$, so $Q_8$ is not abelian.
+
+  For the stronger form, let $g, x \in Q_8$. The subgroup $\langle x \rangle$ is normal, so $g x g^{-1} \in \langle x \rangle$; and $g x g^{-1}$ has the same order as $x$, so it generates $\langle x \rangle$. Every element of $Q_8$ has order $1$, $2$ or $4$, and a cyclic group of order $1$ or $2$ has the single generator $x = x^{-1}$, while a cyclic group of order $4$ has the two generators $x$ and $x^3 = x^{-1}$. So $g x g^{-1}$ is $x$ or $x^{-1}$. $\blacksquare$
 source:
   path: lessons/groups/zoo/07-quaternion-group.md
   first: 269
@@ -24,6 +26,7 @@ scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.index-two-normal
+- grp.zoo.q8-hamiltonian
 - grp.zoo.q8-subgroup-lattice
 annotations:
   uses_note:

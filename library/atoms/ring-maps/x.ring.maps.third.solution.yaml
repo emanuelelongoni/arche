@@ -1,0 +1,66 @@
+id: x.ring.maps.third.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Reduce the original representative
+gist: Sending the class of a class to the original representative modulo the larger ideal is a ring isomorphism.
+body: |-
+  *The answer*
+
+  The ideal $J/I$ is the kernel of the onto map $r+I\mapsto r+J$. The resulting isomorphism sends $(r+I)+(J/I)$ to $r+J$. It works because every change of representative allowed in the first quotient is also allowed in the second.
+
+  *The argument*
+
+  *Step 1.* The map $p(r+I)=r+J$ is onto with kernel $J/I$. Since $I\subseteq J$, changing $r$ by an element of $I$ preserves its class modulo $J$. Thus $p$ is the ring map in [[ring.maps.quotient-ideal]]. Every $r+J$ has preimage $r+I$, and $p(r+I)=0$ holds exactly for $r\in J$. This identifies $J/I$ as the kernel, hence a two-sided ideal.
+
+  *Step 2.* The class map is a ring isomorphism onto $R/J$. By [[ring.forced.image]], factoring $p$ through its kernel preserves its range and gives an injection. The range is all of $R/J$, so we obtain the isomorphism of [[ring.maps.third]],
+  $$(R/I)/(J/I)\longrightarrow R/J,\qquad (r+I)+(J/I)\longmapsto r+J.$$ $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.quotient-ideal
+  capability: apply
+  reason: Form the reduction map and identify the denominator of the second quotient.
+- atom: ring.forced.image
+  capability: apply
+  reason: Factor the surjection through the computed kernel.
+- atom: ring.maps.third
+  capability: recognise
+  reason: Identify the natural map on the double classes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: kernel
+  title: Describe the reduction
+  output: The map $p(r+I)=r+J$ is onto with kernel $J/I$.
+- id: factor
+  title: Apply the first theorem
+  output: The class map is a ring isomorphism onto $R/J$.
+  after:
+  - kernel
+hypotheses:
+- hypothesis: I and J are two-sided ideals of a ring with identity.
+  used_in:
+  - kernel
+  - factor
+- hypothesis: I is contained in J.
+  used_in:
+  - kernel
+  - factor
+lean:
+  path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
+  declaration: Arche.Rings.IsomorphismFamily.third
+  scope: The same factor map, representative lift and quotient-by-kernel equivalence give the requested map
+    on every double class.
+solves: x.ring.maps.third
+techniques:
+- atom: tech.factor-through-the-quotient
+  span:
+  - kernel
+  - factor
+  citation: Descend the original projection in two stages.

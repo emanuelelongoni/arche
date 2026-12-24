@@ -1,0 +1,18 @@
+id: comb.algebraic.nullstellensatz
+kind: statement
+cluster: comb-algebraic
+status: draft
+title: Alon's combinatorial Nullstellensatz
+gist: A polynomial with a suitable leading term cannot vanish on a whole grid.
+body: |-
+  Let $F$ be a field, and let $f\in F[X_1,\ldots,X_n]$ have total degree at most $t_1+\cdots+t_n$ with integers $t_i\ge0$. Let $S_1,\ldots,S_n\subseteq F$ with $|S_i|=t_i+1$. For $s\in S_i$ let $w_i(s)=\prod_{s'\in S_i,\,s'\ne s}(s-s')$. The coefficient of $X_1^{t_1}\cdots X_n^{t_n}$ in $f$ is
+  $$\sum_{s_1\in S_1}\cdots\sum_{s_n\in S_n}\frac{f(s_1,\ldots,s_n)}{w_1(s_1)\cdots w_n(s_n)}.$$
+  So if this coefficient is not $0$, there is a point of $S_1\times\cdots\times S_n$ at which $f$ is not $0$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.cauchy-davenport.proof-by-polynomials
+  capability: read
+  reason: See the case of two variables at work.

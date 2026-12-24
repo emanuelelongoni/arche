@@ -1,0 +1,19 @@
+id: ana.fourier.pointwise
+kind: statement
+cluster: ana-fourier
+status: draft
+title: Convergence where the function has a derivative
+gist: At a point where the function has a tangent, its Fourier series converges to its value.
+body: Let $f$ be continuous and periodic, and let $f$ be differentiable at the point $x$. Then $S_Nf(x)\to f(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the partial sums.
+relations:
+- relation: contrasts-with
+  target: ana.fourier.divergence
+  reason: There the function is only continuous at the point.

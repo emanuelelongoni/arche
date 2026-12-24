@@ -2,8 +2,10 @@ id: ring.seq.ambient
 kind: object
 cluster: sequence-rings
 status: draft
-body: For a field F, Seq(F) consists of all sequences indexed by the natural numbers starting at
-  zero. Add and multiply at matching indices. Zero and one are the corresponding constant sequences.
+body: |-
+  For a field $F$ [[ring.witt.field]], $\operatorname{Seq}(F)$ consists of all sequences indexed by the natural numbers starting at zero [[lin.coords.labels]]. Add and multiply at matching indices:
+  $$(s+t)_n=s_n+t_n,\qquad(st)_n=s_nt_n.$$
+  Zero and the multiplicative identity are the corresponding constant sequences. These operations satisfy the ring laws [[ring.divisors.ring]] because they give the function ring [[ring.divisors.functions]] with $X=\mathbb N$ and $R=F$, so multiplication is commutative.
 source:
   path: library/sources/R.p017-020.sequence.json
   part: ambient
@@ -13,9 +15,14 @@ requires:
 - atom: ring.divisors.ring
   capability: read
   reason: Interpret the ambient additive and multiplicative identities.
+- atom: ring.divisors.functions
+  capability: apply
+  reason: Use the function ring with a natural number for each argument.
+- atom: ring.witt.field
+  capability: read
+  reason: Use commutativity of the scalar product in each position.
 - atom: lin.coords.labels
   capability: read
   reason: Use the position n as a label for xₙ.
-annotations:
-  entry:
-  - Assume field arithmetic, natural numbers and the pointwise ring laws.
+title: The ring of sequences
+gist: Sequences over a field form a commutative ring under termwise addition and multiplication.

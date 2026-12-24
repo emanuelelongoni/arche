@@ -1,0 +1,26 @@
+id: nt.modforms.form
+kind: definition
+cluster: nt-modular-forms
+status: draft
+title: Modular forms
+gist: A modular form is a function on the upper half-plane that changes in a simple way under all integer matrices
+  with determinant one.
+body: |-
+  Let $\mathbb H$ be the upper half-plane, $\Gamma=SL_2(\mathbb Z)$, and let $k$ be an integer. For $\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma$ and $f:\mathbb H\to\mathbb C$ let
+  $$(f|_k\gamma)(z)=(cz+d)^{-k}f\Bigl(\frac{az+b}{cz+d}\Bigr).$$
+  Then $(f|_k\gamma)|_k\delta=f|_k(\gamma\delta)$.
+
+  Let $q=e^{2\pi iz}$. If $f$ is holomorphic on $\mathbb H$ and $f(z+1)=f(z)$, then $f$ is a holomorphic function of $q$ for $0<|q|<1$. A *modular form of weight $k$* is a holomorphic $f:\mathbb H\to\mathbb C$ with $f|_k\gamma=f$ for all $\gamma\in\Gamma$ such that this function of $q$ can be extended holomorphically to $q=0$. So there is an expansion
+  $$f(z)=\sum_{n=0}^\infty a_nq^n\qquad(z\in\mathbb H).$$
+  One writes $f(\infty)=a_0$. If $a_0=0$, $f$ is called a *cusp form*. Let $M_k$ and $S_k$ be the vector spaces of the modular forms and of the cusp forms of weight $k$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.half-plane
+  capability: read
+  reason: Know the action of integer matrices on the half-plane.
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Know holomorphic functions.

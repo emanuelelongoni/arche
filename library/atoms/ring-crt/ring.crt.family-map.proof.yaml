@@ -1,0 +1,66 @@
+id: ring.crt.family-map.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Test each quotient projection
+gist: An element maps to zero in every coordinate exactly when it belongs to every ideal.
+body: |-
+  *The idea*
+
+  Each coordinate of $\Phi$ forgets precisely the elements of its own ideal. A tuple records every coordinate, so the information lost by the whole map consists of the elements lost by all projections at once.
+
+  *The argument*
+
+  *Step 1.* The simultaneous reduction is a ring homomorphism. For each $i$, projection to $R/I_i$ preserves the ring operations and the identity by [[ring.forced.classeslaw]]. Since the target operations act coordinatewise, for $r,s\in R$ we obtain
+  $$\Phi(r+s)=\Phi(r)+\Phi(s),\qquad \Phi(rs)=\Phi(r)\Phi(s),\qquad \Phi(1)=(1+I_i)_i.$$
+  The last tuple is the product identity, as required by [[ring.forced.map]].
+
+  *Step 2.* We have $\ker\Phi=\bigcap_i I_i$. By [[ring.forced.kernel]] an element belongs to the kernel precisely when its image is zero. Testing the zero class in each quotient gives
+  $$\Phi(r)=0\iff (\forall i)\ r+I_i=I_i\iff(\forall i)\ r\in I_i.$$
+  The final condition is membership in the intersection. $\blacksquare$
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Use that quotient projections are homomorphisms and test equality to the zero class.
+- atom: ring.forced.map
+  capability: apply
+  reason: Check the laws of a ring map with target a product.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Translate the simultaneous zero test into a kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: laws
+  title: Check the coordinate maps
+  output: The simultaneous reduction is a ring homomorphism.
+- id: zero
+  title: Intersect the zero tests
+  output: We have $\ker\Phi=\bigcap_i I_i$.
+hypotheses:
+- hypothesis: R is a ring with identity and the ideals are two-sided.
+  used_in:
+  - laws
+  - zero
+- hypothesis: The family is finite and nonempty.
+  used_in: []
+  note: The same coordinate tests apply to any family, including the empty product with its single element.
+lean:
+  path: lean/Arche/Lessons/Rings/SeveralRemainders.lean
+  declaration: Arche.Rings.SeveralRemainders.kernel
+  scope: residues checks the ring laws coordinate by coordinate. kernel uses Ideal.Quotient.eq_zero_iff_mem
+    and Submodule.mem_iInf for arbitrary index types.
+proves: ring.crt.family-map
+techniques:
+- atom: tech.map-into-a-product-by-components
+  span:
+  - laws
+  - zero
+  citation: Assemble the quotient projections and intersect their kernels.

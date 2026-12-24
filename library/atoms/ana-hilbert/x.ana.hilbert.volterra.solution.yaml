@@ -1,0 +1,48 @@
+id: x.ana.hilbert.volterra.solution
+kind: solution
+cluster: ana-hilbert
+status: draft
+title: Factorials in the kernel
+gist: The powers of the operator have explicit kernels with a factorial in the denominator.
+body: |-
+  *The answer*
+
+  The spectrum of $V$ consists only of $0$.
+
+  *The argument*
+
+  *Step 1.* For $n\ge1$ we have $\|V^n\|\le\frac1{(n-1)!}$. By induction $(V^nf)(s)=\int_0^s\frac{(s-t)^{n-1}}{(n-1)!}f(t)\,dt$: exchange the order of integration in $V(V^nf)$. The kernel is at most $\frac1{(n-1)!}$. Use [[ana.hilbert.integral-operators]].
+
+  *Step 2.* The spectrum is $\{0\}$. We have $\|V^n\|^{1/n}\le\bigl(\frac1{(n-1)!}\bigr)^{1/n}\to0$. By [[ana.hilbert.spectrum]] the spectrum is not empty and contains no $\lambda\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ana.hilbert.volterra
+requires:
+- atom: ana.hilbert.spectrum
+  capability: apply
+  reason: Compute the radius of the spectrum.
+- atom: ana.hilbert.integral-operators
+  capability: apply
+  reason: Bound an integral operator by its kernel.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge1$ we have $\|V^n\|\le\frac1{(n-1)!}$.
+  title: The powers
+- id: s2
+  output: The spectrum is $\{0\}$.
+  title: The spectrum
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/HilbertSpaces/Volterra.lean
+  declaration: Arche.Lessons.HilbertSpaces.Volterra.singleton
+  scope: For the operator specified by its almost-everywhere integral formula, triangular Fubini gives the iterated
+    kernels and their factorial bound. The unit interval L¹ bound by L² gives the operator estimate directly, and
+    the spectral bound on powers, vanishing roots and nonemptiness give the singleton spectrum.

@@ -1,0 +1,50 @@
+id: top.morse.inequalities.proof
+kind: proof
+cluster: top-morse
+status: draft
+title: One simplex at a time
+gist: A new critical simplex either creates a class in its dimension or destroys one in the dimension below.
+body: |-
+  *The idea*
+
+  Follow the difference of both sides while the complex is built.
+
+  *The argument*
+
+  *Step 1.* If a complex $K'$ arises from $K''$ by adding one simplex $\tau$ of dimension $m$, then either $b_m$ increases by $1$ or $b_{m-1}$ decreases by $1$, and nothing else changes. The boundary $\partial\tau$ is a cycle in $K''$. If $\partial\tau=\partial c$ for a chain $c$ in $K''$, then $\tau-c$ is a new cycle. The space of cycles of dimension $m$ grows by one dimension, and the boundaries stay the same. Otherwise no new cycle arises, and the space of boundaries of dimension $m-1$ grows by one dimension.
+
+  *Step 2.* The inequalities hold. Let $s_n=\sum_{i\le n}(-1)^{n-i}(c_i-b_i)$. For the empty complex all $s_n=0$. Build $K$ as in [[top.morse.building]]. Pairs change neither the $c_i$ nor the $b_i$. For a critical simplex of dimension $m$ let first $b_m$ increase by $1$. Then $c_m-b_m$ does not change, and no $s_n$ changes. Now let $b_{m-1}$ decrease by $1$. Then $c_m-b_m$ and $c_{m-1}-b_{m-1}$ both increase by $1$. So $s_{m-1}$ increases by $1$, and in all other $s_n$ the changes cancel or do not occur. So $s_n\ge0$ at the end.
+
+  *Step 3.* The other claims hold. $c_n-b_n=s_n+s_{n-1}\ge0$. For $n>\dim K$ we have $c_n=b_n=0$, so $s_n=-s_{n-1}$. As both are $\ge0$, they are $0$. This is the last equation. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.morse.inequalities
+requires:
+- atom: top.morse.building
+  capability: apply
+  reason: Build the complex step by step.
+- atom: top.simplicial.collapse
+  capability: apply
+  reason: Know that pairs do not change homology.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If a complex $K'$ arises from $K''$ by adding one simplex $\tau$ of dimension $m$, then either $b_m$ increases
+    by $1$ or $b_{m-1}$ decreases by $1$, and nothing else changes.
+  title: The effect of one simplex
+- id: s2
+  output: The inequalities hold.
+  title: The sums
+  after:
+  - s1
+- id: s3
+  output: The other claims hold.
+  title: Consequences
+  after:
+  - s2

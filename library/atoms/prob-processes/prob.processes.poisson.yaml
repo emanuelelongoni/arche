@@ -1,0 +1,23 @@
+id: prob.processes.poisson
+kind: definition
+cluster: prob-processes
+status: draft
+title: The Poisson process
+gist: Events that arrive after independent exponential waiting times are counted.
+body: |-
+  Let $\lambda>0$. A random variable $T\ge0$ is *exponential* with the rate $\lambda$ if $P(T>t)=e^{-\lambda t}$ for $t\ge0$. Its density is $\lambda e^{-\lambda t}$, and its mean is $\frac1\lambda$. It has *no memory*: $P(T>s+t\mid T>s)=P(T>t)$.
+
+  Let $T_1,T_2,\ldots$ be independent exponential variables with the rate $\lambda$, and $S_n=T_1+\cdots+T_n$. The *Poisson process* with the rate $\lambda$ is
+  $$N_t=|\{n\ge1:S_n\le t\}|\qquad(t\ge0).$$
+
+  Almost surely all $T_n$ are positive and $S_n\to\infty$. So $N_0=0$, all $N_t$ are finite, and the paths are constant apart from jumps of height $1$ at the times $S_n$, where they are continuous from the right.
+
+  A variable $N$ has the *Poisson distribution* with the mean $a\ge0$ if $P(N=k)=e^{-a}\frac{a^k}{k!}$ for $k\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.martingales.strong-law
+  capability: read
+  reason: Know that sums of independent positive variables tend to infinity.

@@ -3,11 +3,26 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "the number of conjugacy classes of a finite group divides its order."**
+  *The false claim*
 
-  *Why it is tempting.* The size of every class divides $|G|$, and in every abelian group the number of classes is $|G|$ itself. In $S_3$ there are $3$ classes and $3$ divides $6$.
+  The number of conjugacy classes of a finite group divides its order.
+
+  *Why it is tempting*
+
+  The size of every class divides $|G|$, and in every abelian group the number of classes is $|G|$ itself. In $S_3$ there are $3$ classes and $3$ divides $6$.
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 400
   last: 408
 references: []
+title: The number of classes need not divide the order
+gist: Divisibility constrains the size of each conjugacy class of a finite group and says nothing about how many classes there are.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.actions.class-size-finite-order
+  capability: state
+  reason: The true divisibility, of each class size into the order, is what the claim carries over to the number of classes.

@@ -1,0 +1,31 @@
+id: cat.adjunction.false-isomorphic.witness
+kind: witness
+cluster: cat-adjunction
+status: draft
+title: Two copies of one object
+gist: A category with two isomorphic objects and nothing else is equivalent to a category with one object.
+body: |-
+  Let $\mathbf1$ have one object and only its identity. Let $\mathcal I$ have two objects $0$ and $1$, their identities, and one arrow in each direction between them. These are inverse to each other, because there is only one arrow from each object to itself.
+
+  The functor $\mathcal I\to\mathbf1$ is full and faithful, because all sets of arrows have exactly one element. It is surjective on objects. So it is an equivalence. But $\mathcal I$ has two objects, and $\mathbf1$ has one. So no functor between them is bijective on objects.
+
+  *What is true*
+
+  The skeletons of equivalent categories are isomorphic [[cat.adjunction.skeleton]].
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: cat.adjunction.false-isomorphic
+requires:
+- atom: cat.adjunction.false-isomorphic
+  capability: read
+  reason: Test the claim on two very small categories.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Adjunctions/FalseIsomorphic.lean
+  declaration: Arche.Lessons.Adjunctions.FalseIsomorphic.witness
+  scope: The singleton-hom categories on two objects and one object are equivalent by collapse. Neither direction
+    admits a functor bijective on objects.

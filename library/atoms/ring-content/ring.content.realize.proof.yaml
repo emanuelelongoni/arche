@@ -1,0 +1,70 @@
+id: ring.content.realize.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Taking extrema on a finite union
+gist: A finite union of prime lists suffices for both products of powers.
+body: |-
+  *The idea*
+
+  The prime attaining a nonzero count can vary from entry to entry. Outside the union of their lists every count is already zero, so there is no need to multiply infinitely many powers.
+
+  *The argument*
+
+  *Step 1.* A finite set of representative primes covers every nonzero count. Use [[ring.content.fraction]] on each member and collect one representative of every class appearing. There are finitely many entries and each list is finite. Outside the resulting set $B$ all counts are zero, so both extrema there equal zero by [[ring.content.fraction-extrema]].
+
+  *Step 2.* Both products realise their prescribed values. For each $p\in B$ take the minimum $m_p$ and maximum $M_p$ of its counts. They exist as integers because the family is finite, nonempty and contains no zero. Form
+  $$g=\prod_{p\in B}p^{m_p},\qquad l=\prod_{p\in B}p^{M_p}.$$
+  Both products are nonzero. For $q\in B$, [[ring.content.laws]] gives
+  $$v_q(g)=\sum_{p\in B}m_p v_q(p)=m_q,\qquad v_q(l)=\sum_{p\in B}M_p v_q(p)=M_q.$$
+  Only $p=q$ contributes, since the representatives are pairwise nonassociate. For a class outside $B$ every summand vanishes, giving the required zero counts. This includes the empty base, giving $g=l=1$. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.fraction
+  capability: apply
+  reason: Cover the occurring classes by finite lists.
+- atom: ring.content.fraction-extrema
+  capability: read
+  reason: Identify the minimum and maximum for classes absent throughout.
+- atom: ring.content.laws
+  capability: apply
+  reason: Read the selected exponent of each product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Gather the primes
+  output: A finite set of representative primes covers every nonzero count.
+- id: s2
+  title: Choose exponents separately
+  output: Both products realise their prescribed values.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The family is finite.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The family is nonempty.
+  used_in:
+  - s2
+- hypothesis: Every entry is nonzero.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.finiteExtrema
+  scope: Use the finite union of the numerator and denominator supports, choose witnesses for both extrema,
+    and realize their products. The lemma works on the integer component and is applied only to nonzero entries.
+proves: ring.content.realize

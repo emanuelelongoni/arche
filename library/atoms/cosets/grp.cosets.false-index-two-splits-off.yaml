@@ -2,12 +2,28 @@ id: grp.cosets.false-index-two-splits-off
 kind: refuted-claim
 cluster: cosets
 status: draft
+title: A subgroup of index two splits off a factor of order two (false)
+gist: Expects an element of order two outside every subgroup of index two, and a direct product with the
+  group it generates.
 body: |-
-  **False: "if $[G:H] = 2$, then some element outside $H$ has order 2, and $G$ is isomorphic to $H \times C_2$."**
+  *The false claim*
 
-  *Why it is tempting.* In $S_n$ a transposition lies outside $A_n$, and in $D_n$ a reflection lies outside the rotations; both have order $2$. And $G$ looks like "$H$ and a sign".
+  If $[G:H] = 2$, then some element outside $H$ has order $2$, and $G$ is isomorphic to $H \times C_2$.
+
+  *Why it is tempting*
+
+  In $S_n$ a transposition lies outside $A_n$, and in $D_n$ a reflection lies outside the rotations; both have order $2$. And $G$ looks like "$H$ and a sign".
 source:
   path: lessons/groups/cosets/10-index-two.md
   first: 451
   last: 459
 references: []
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that $H$ has exactly two cosets in $G$.

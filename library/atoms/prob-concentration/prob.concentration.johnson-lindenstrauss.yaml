@@ -1,0 +1,20 @@
+id: prob.concentration.johnson-lindenstrauss
+kind: statement
+cluster: prob-concentration
+status: draft
+title: Few dimensions are enough for the distances
+gist: Any finite set of points in a space of high dimension can be mapped to a space of small dimension with almost
+  the same distances.
+body: |-
+  (Johnson and Lindenstrauss) Let $0<\varepsilon<1$, let $X\subset\mathbb R^d$ be a set of $N\ge2$ points, and let $k\ge\frac{24\ln N}{\varepsilon^2}$ be an integer. There is a linear map $A:\mathbb R^d\to\mathbb R^k$ with
+  $$(1-\varepsilon)|x-y|^2\le|Ax-Ay|^2\le(1+\varepsilon)|x-y|^2\quad\text{for all }x,y\in X.$$
+
+  The number $k$ does not depend on $d$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.concentration.chi-square
+  capability: read
+  reason: Know how sharply the length of a Gaussian vector is determined.

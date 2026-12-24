@@ -1,0 +1,48 @@
+id: nt.analytic.dirichlet.proof
+kind: proof
+cluster: nt-analytic
+status: draft
+title: Pick out one residue by characters
+gist: A combination of characters is one at the residue a and zero elsewhere, and only the principal character contributes
+  a large term.
+body: |-
+  *The idea*
+
+  By [[grp.abelian.orthogonality-relations]] $\frac1m\sum_\chi\overline{\chi(a)}\chi(n)$ is $1$ for $n\equiv a$ and $0$ for the other $n$.
+
+  *The argument*
+
+  For $1<s\le2$ let $P(s,\chi)=\sum_p\frac{\chi(p)}{p^s}$.
+
+  *Step 1.* We have $P(s,\chi_0)=\ln\frac1{s-1}+O(1)$, and $P(s,\chi)=O(1)$ for $\chi\ne\chi_0$. Let $\ell(s,\chi)=\sum_p\sum_{k\ge1}\frac{\chi(p)^k}{kp^{ks}}$. By [[nt.analytic.characters]] (a) $e^{\ell(s,\chi)}=L(s,\chi)$. The members with $k\ge2$ have a sum of at most $\sum_p\frac1{p(p-1)}\le1$ in absolute value. So $|\ell(s,\chi)-P(s,\chi)|\le1$. For $\chi_0$ the number $\ell(s,\chi_0)$ is real, so it is $\ln L(s,\chi_0)$, and $(s-1)L(s,\chi_0)$ has a positive limit for $s\to1$. For $\chi\ne\chi_0$ the function $L(s,\chi)$ is continuous on the interval $[1,2]$ and has no zeros there by [[nt.analytic.l-one]] and (a). So $L=e^h$ with a continuous $h$ on $[1,2]$. On $(1,2]$ the function $\ell-h$ is continuous with values in $2\pi i\mathbb Z$, so it is constant. So $\ell(s,\chi)$ is bounded.
+
+  *Step 2.* The theorem holds. We have $\sum_{p\equiv a}\frac1{p^s}=\frac1m\sum_\chi\overline{\chi(a)}P(s,\chi)$. By the first step this is $\frac1m\ln\frac1{s-1}+O(1)$. If there were only finitely many such primes, the left side would be bounded for $s\to1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.analytic.dirichlet
+requires:
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: Write the indicator of a residue with characters.
+- atom: nt.analytic.characters
+  capability: apply
+  reason: Write the sums over primes with logarithms.
+- atom: nt.analytic.l-one
+  capability: apply
+  reason: Show that the other characters give bounded terms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $P(s,\chi_0)=\ln\frac1{s-1}+O(1)$, and $P(s,\chi)=O(1)$ for $\chi\ne\chi_0$.
+  title: One character
+- id: s2
+  output: The theorem holds.
+  title: One residue
+  after:
+  - s1

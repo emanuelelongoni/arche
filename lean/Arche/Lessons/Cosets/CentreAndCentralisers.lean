@@ -3144,8 +3144,8 @@ theorem centreExercise19SymmetricCentreViaRelabelledTranspositions {n : ℕ} (si
     have commute := (Subgroup.mem_center_iff.mp central (Equiv.swap a d)).symm
     have relabel : Equiv.swap (σ a) (σ d) = Equiv.swap a d := by
       rw [Equiv.swap_apply_apply, commute, mul_inv_cancel_right]
-    have ends := congrArg Equiv.Perm.support relabel
-    rw [Equiv.Perm.support_swap (σ.injective.ne ad), Equiv.Perm.support_swap ad] at ends
+    have ends := congrArg Equiv.Perm.supportFinset relabel
+    rw [Equiv.Perm.supportFinset_swap (σ.injective.ne ad), Equiv.Perm.supportFinset_swap ad] at ends
     rw [← ends]
     exact Finset.mem_insert_self _ _
   have intoB := preserves b ab

@@ -1,0 +1,55 @@
+id: ring.crt.as-one-equation.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Writing one number in two ways
+gist: The two unknowns are the two quotients of the same number.
+body: |-
+  *The idea*
+
+  A number with remainder $r$ is $r+mu$, and a number with remainder $s$ is $s+nv$. The two congruences ask for one number that can be written in both ways, that is, for $r+mu=s+nv$.
+
+  *The argument*
+
+  *Step 1.* If $mu-nv=s-r$, then $x=r+mu$ satisfies both congruences. Clearly $x\equiv r\pmod m$. The equation says $r+mu=s+nv$, so $x=s+nv\equiv s\pmod n$.
+
+  *Step 2.* Every $x$ with both congruences comes from exactly one pair. Since $m$ divides $x-r$ and $n$ divides $x-s$ [[ring.crt.integer-congruence]], and $m,n\ne0$, there are unique integers $u=(x-r)/m$ and $v=(x-s)/n$. Then $r+mu=x=s+nv$, so $mu-nv=s-r$. A pair that is sent to $x$ satisfies $r+mu=x$ and $s+nv=x$, so it is this one. This proves (a).
+
+  *Step 3.* The equation $mu-nv=s-r$ is solvable in integers if and only if $d=\gcd(m,n)$ divides $s-r$. If it is solvable, then $d$ divides $mu-nv=s-r$. Conversely, Bézout's identity gives integers $p,q$ with $mp+nq=d$. If $s-r=dk$, then $u=kp$ and $v=-kq$ satisfy $mu-nv=k(mp+nq)=s-r$. With part (a) this proves (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: ring.crt.as-one-equation
+requires:
+- atom: ring.crt.integer-congruence
+  capability: apply
+  reason: Replace each congruence by a multiple of the modulus.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $mu-nv=s-r$, then $x=r+mu$ satisfies both congruences.
+  title: Pairs give solutions
+- id: s2
+  output: Every $x$ with both congruences comes from exactly one pair.
+  title: Solutions give pairs
+- id: s3
+  output: The equation $mu-nv=s-r$ is solvable in integers if and only if $d=\gcd(m,n)$ divides $s-r$.
+  title: The condition for existence
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $m$ and $n$ are positive.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/LinearSystems/Lines.lean
+  declaration: Arche.Lessons.LinearSystems.Lines.congruences
+  scope: Divisibility and cancellation prove the bijection with the stated quotient inverse. Common divisibility
+    and scaled Bézout coefficients give both directions of the gcd criterion.

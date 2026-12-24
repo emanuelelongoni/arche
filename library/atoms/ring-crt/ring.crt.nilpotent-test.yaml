@@ -1,0 +1,18 @@
+id: ring.crt.nilpotent-test
+kind: statement
+cluster: ring-crt
+status: draft
+title: Testing nilpotence on ordered products
+gist: An ideal is nilpotent exactly when all products of one fixed positive length in it vanish.
+body: |-
+  Let $I$ be a two-sided ideal in a ring with identity. It is nilpotent if and only if there is an integer $m\ge1$ such that
+  $$a_1\cdots a_m=0\qquad\text{for every }a_1,\ldots,a_m\in I.$$
+  The same $m$ works for all choices, which need not be equal.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.nilpotent
+  capability: read
+  reason: Require a single exponent for the entire ideal.

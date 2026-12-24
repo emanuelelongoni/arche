@@ -1,0 +1,20 @@
+id: comb.graphs.ore
+kind: statement
+cluster: comb-graphs
+status: draft
+title: Cycles through all vertices
+gist: If vertices that are not neighbours have large degrees, there is a round trip through all vertices.
+body: |-
+  Let $G$ be a graph with $n\ge3$ vertices.
+
+  (a) (Ore) If $d(x)+d(y)\ge n$ for any two different vertices $x,y$ that are not neighbours, then $G$ has a cycle through all vertices.
+
+  (b) (Dirac) This holds in particular if all degrees are at least $\frac n2$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know cycles and degrees.

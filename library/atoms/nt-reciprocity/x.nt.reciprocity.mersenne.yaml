@@ -1,0 +1,31 @@
+id: x.nt.reciprocity.mersenne
+kind: problem
+cluster: nt-reciprocity
+status: draft
+title: A divisor of a power of two minus one
+gist: A pair of primes q and p with q one more than twice p, and the number obtained from the p-th power of two.
+body: |-
+  Let $p$ be a prime with $p\equiv3\pmod4$, and suppose that $q=2p+1$ is also a prime.
+
+  (a) Prove that $q$ divides $2^p-1$.
+
+  (b) Deduce that $2^p-1$ is not a prime if $p>3$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.two
+  capability: read
+  reason: Decide whether $2$ is a square modulo $q$.
+- atom: nt.reciprocity.euler-criterion
+  capability: read
+  reason: Connect squares with a power.
+exercises:
+- atom: nt.reciprocity.euler-criterion
+  capability: select
+- atom: nt.reciprocity.two
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

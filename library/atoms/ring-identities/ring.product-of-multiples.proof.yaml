@@ -1,0 +1,71 @@
+id: ring.product-of-multiples.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Move coefficients through multiplication
+gist: Each fixed factor makes multiplication additive in the other variable.
+body: |-
+  *Idea*
+
+  A fixed right factor allows sums to be collected on the left. A fixed left factor gives the other distributive law. Using one at a time leaves the ring factors in their original order.
+
+  *Argument*
+
+  *Step 1.* $(ma)(nb)=m(a(nb))$. Fix $c=nb$. For positive $m$, each copy of $a$ contributes one copy of $ac$ by distributivity. For instance,
+
+  $$(a+a+a)c=ac+ac+ac.$$
+
+  For count zero, $(0+0)c=0c+0c$ also equals $0c$, so cancellation gives $0c=0$. For a negative count write $m=-k$ with $k>0$. To see what the minus sign does, add back the positive product:
+
+  $$(-(ka))c+(ka)c=(-(ka)+ka)c=0c=0.$$
+
+  Thus $(-(ka))c=-((ka)c)=-(k(ac))$, as required.
+
+  *Step 2.* The product equals $(mn)(ab)$. Now keep $a$ fixed. The law $a(x+y)=ax+ay$ expands every positive count in the second factor. The calculation $a(0+0)=a0+a0$ gives $a0=0$ by cancellation. Then $a(-x)+ax=a0=0$ deals with negative counts. Hence $a(nb)=n(ab)$ and
+
+  $$(ma)(nb)=m(a(nb))=m(n(ab))=(mn)(ab).$$
+
+  The final equality uses the third law of [[grp.foundations.laws-of-exponents]] on the additive group, with inner count $n$ and outer count $m$. $\blacksquare$
+requires:
+- atom: ring.multiples-and-powers
+  capability: apply
+  reason: Combine signed repetitions of the same product in the additive group.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Use the power-of-a-power law additively to multiply the two signed counts.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: Idea
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Extract the first coefficient
+  output: $(ma)(nb)=m(a(nb))$.
+- id: s2
+  title: Extract the second coefficient
+  output: The product equals $(mn)(ab)$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: R is a ring
+  used_in:
+  - s1
+  - s2
+- hypothesis: m is an integer
+  used_in:
+  - s1
+  - s2
+- hypothesis: n is an integer
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.multiples
+  scope: Move the two scalar actions out in order and combine them.
+proves: ring.product-of-multiples

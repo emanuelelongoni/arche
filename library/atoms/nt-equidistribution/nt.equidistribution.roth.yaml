@@ -1,0 +1,21 @@
+id: nt.equidistribution.roth
+kind: statement
+cluster: nt-equidistribution
+status: draft
+title: No set of points in the square is perfectly even
+gist: For every choice of N points in the unit square the counting error in boxes at the origin is on average at
+  least a constant times the root of ln N.
+body: |-
+  (Roth) Let $P$ be a set of $N\ge1$ points in $[0,1)^2$. For $0\le x,y\le1$ let $D(x,y)$ be the number of points of $P$ in $[0,x)\times[0,y)$ minus $Nxy$. Then
+  $$\int_0^1\int_0^1D(x,y)^2\,dx\,dy\ge\frac{\log_2N}{128^2}.$$
+  So there is a box $[0,x)\times[0,y)$ whose number of points differs from $Nxy$ by at least $\frac{\sqrt{\log_2N}}{128}$.
+
+  On an interval nothing similar is true: for the points $\frac nN$ with $0\le n<N$ the error is always less than $1$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.equidistribution.koksma
+  capability: read
+  reason: Know the discrepancy on an interval.

@@ -1,0 +1,18 @@
+id: comb.tilings.rectangle
+kind: statement
+cluster: comb-tilings
+status: draft
+title: The number of domino tilings of a rectangle
+gist: The number of tilings of a rectangle is a product of cosines.
+body: |-
+  (Kasteleyn, Temperley and Fisher) Let $m,n\ge1$. The number of the tilings of a rectangle with $m$ rows and $n$ columns by dominoes is
+  $$\prod_{j=1}^n\prod_{k=1}^m\left(4\cos^2\frac{\pi j}{n+1}+4\cos^2\frac{\pi k}{m+1}\right)^{1/4}.$$
+  For the chessboard with $m=n=8$ this is $12\,988\,816$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.tilings.determinant
+  capability: read
+  reason: Know the determinant that counts tilings.

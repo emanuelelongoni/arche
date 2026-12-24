@@ -1,0 +1,40 @@
+id: prob.entropy.cube.proof-by-halves
+kind: proof
+cluster: prob-entropy
+status: draft
+title: Cut the cube into halves
+gist: The set is divided by the last coordinate, and an inequality for two numbers takes care of the edges between
+  the halves.
+body: |-
+  *The idea*
+
+  Between the two halves there are at most as many edges as the smaller part has elements.
+
+  *The argument*
+
+  Let $g(m)=\frac12m\log_2m$ for $m>0$ and $g(0)=0$.
+
+  *Step 1.* $g(a)+g(b)+b\le g(a+b)$ for $0\le b\le a$, $a>0$. For $b=0$ this is clear. Let $t=\frac b{a+b}\le\frac12$. Twice the difference of the right side and $g(a)+g(b)$ is $a\log_2\frac{a+b}a+b\log_2\frac{a+b}b=(a+b)h(t)$ with $h(t)=t\log_2\frac1t+(1-t)\log_2\frac1{1-t}$. This function is concave with $h(0)=0$ and $h(\frac12)=1$. So $h(t)\ge2t$, and $(a+b)h(t)\ge2b$.
+
+  *Step 2.* The bound holds by induction on $n$. For $n=1$ there is at most one edge, and only if $|A|=2$, where $g(2)=1$. For $n>1$ let $A_0$ and $A_1$ be the sets of the elements with the last coordinate $0$ and $1$, without this coordinate, and let $a\ge b$ be their sizes. An edge in the last direction belongs to an element that lies in both. So $e(A)\le e(A_0)+e(A_1)+b\le g(a)+g(b)+b\le g(a+b)$.
+
+  For a set given by fixed values at $n-k$ places both sides are $\frac12\cdot2^kk$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.entropy.cube
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $g(a)+g(b)+b\le g(a+b)$ for $0\le b\le a$, $a>0$.
+  title: Two numbers
+- id: s2
+  output: The bound holds by induction on $n$.
+  title: Induction
+  after:
+  - s1

@@ -1,0 +1,27 @@
+id: x.ring.divisibility.given-factor
+kind: problem
+cluster: ring-divisibility
+status: draft
+title: The status of a given multiplier
+gist: Determine what unit relatedness tells you about a specified factor in a domain.
+body: In an integral domain as in [[ring.forced.domain]], suppose $r\ne0$, $r$ and $s$ are unit related as in [[ring.factors.unit-related]]
+  and $s=xr$. Prove that $x$ is a unit.
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use the domain condition on the common nonzero factor.
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Separate the given multiplier from the one provided by the relation.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+exercises:
+- atom: ring.forced.domain
+  capability: apply
+- atom: ring.factors.unit-related
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,50 @@
+id: nt.analytic.characters.proof
+kind: proof
+cluster: nt-analytic
+status: draft
+title: Bounded sums of characters
+gist: Over a full period the values of a nonprincipal character add up to zero, so the partial sums are bounded.
+body: |-
+  *The idea*
+
+  The proof of the product formula for $\zeta$ uses only $\chi(mn)=\chi(m)\chi(n)$.
+
+  *The argument*
+
+  *Step 1.* Parts (a) and (c) hold. As $|\chi(n)|\le1$ and $\chi(mn)=\chi(m)\chi(n)$ for all $m,n$, the proof of [[nt.analytic.zeta]] (b) works with $\chi(n)n^{-s}$ in place of $n^{-s}$. For $\chi_0$ the factors with $p\mid q$ are $1$ instead of $\frac1{1-p^{-s}}$. Use [[nt.analytic.zeta-strip]], and note that $1-p^{-1}\ne0$.
+
+  *Step 2.* Part (b) holds. Let $S(x)=\sum_{n\le x}\chi(n)$. By [[grp.abelian.orthogonality-relations]] the sum over $q$ consecutive integers is $0$. So $|S(x)|\le q$. As in the proof for the zeta function $\sum_{n\le N}\frac{\chi(n)}{n^s}=\frac{S(N)}{N^s}+s\int_1^NS(x)x^{-s-1}dx$. For $\operatorname{Re}s\ge\sigma>0$ and $|s|\le r$ this converges uniformly to $s\int_1^\infty S(x)x^{-s-1}dx$, because the rest of the integral is at most $\frac{qN^{-\sigma}}\sigma$. Use [[ana.complex.morera]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.analytic.characters
+requires:
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: Compute the sum over one period.
+- atom: nt.analytic.zeta-strip
+  capability: apply
+  reason: Know the pole of the zeta function.
+- atom: ana.complex.morera
+  capability: apply
+  reason: Know that uniform limits are holomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Parts (a) and (c) hold.
+  title: The product
+- id: s2
+  output: Part (b) holds.
+  title: Continuation
+lean:
+  path: lean/Arche/Lessons/AnalyticPrimes/Characters.lean
+  declaration: Arche.Lessons.AnalyticPrimes.Characters.characters
+  scope: Proves absolute convergence and the nonzero Euler product, removes the principal character’s missing factors
+    and exhibits a nonzero residue, and proves ordered convergence and holomorphy for nonprincipal characters. The
+    Abel integral freezes the summatory function past N, giving a uniform tail bound with constant 2q after division
+    by s.

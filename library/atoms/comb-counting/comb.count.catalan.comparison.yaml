@@ -1,0 +1,24 @@
+id: comb.count.catalan.comparison
+kind: comparison
+cluster: comb-counting
+status: draft
+title: Reflection, rotation or an equation
+gist: Three proofs explain the formula as a difference, as a quotient and as a square root.
+body: |-
+  The proof by reflection [[comb.count.catalan.proof-by-reflection]] gives $C_n$ as a difference of two binomial coefficients. The same trick counts walks that stay between two walls, and it returns in probability for random walks.
+
+  The proof by rotation [[comb.count.catalan.proof-by-rotation]] is the only one that explains the factor $\frac1{n+1}$: the sequences fall into groups, and each group contains one good sequence. No division is left over at the end.
+
+  The proof by generating functions [[comb.count.catalan.proof-by-generating-functions]] needs no idea about brackets except the decomposition. It works for many kinds of trees and words. If an object satisfies the same recursion, it is counted by the same numbers, for example the ways to cut a polygon with $n+2$ corners into triangles.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.count.catalan.proof-by-reflection
+- comb.count.catalan.proof-by-rotation
+- comb.count.catalan.proof-by-generating-functions
+requires:
+- atom: comb.count.catalan
+  capability: read
+  reason: Know the formula for balanced sequences.

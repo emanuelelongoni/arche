@@ -1,0 +1,27 @@
+id: prob.concentration.false-pairwise.witness
+kind: witness
+cluster: prob-concentration
+status: draft
+title: All products of a few signs
+gist: From a few independent signs one makes many products that are independent in pairs but are all equal to one
+  quite often.
+body: |-
+  Let $\varepsilon_1,\ldots,\varepsilon_k$ be independent and equal to $1$ or $-1$ with probability $\frac12$ each. For each nonempty $A\subseteq\{1,\ldots,k\}$ let $X_A=\prod_{i\in A}\varepsilon_i$. These are $n=2^k-1$ variables. Each has the mean $0$. For $A\ne B$ the product $X_AX_B$ is $X_C$, where $C\ne\emptyset$ consists of the elements of exactly one of the two sets. So $E(X_AX_B)=0$. For variables with the values $\pm1$ and mean $0$ this means that they are independent.
+
+  With probability $2^{-k}=\frac1{n+1}$ all $\varepsilon_i$ are $1$, and then the sum is $n$. The claim would give $\frac1{n+1}\le e^{-cn}$, which is false for large $n$.
+
+  *What is true*
+
+  For pairwise independence Chebyshev's inequality gives $P(\sum X_i\ge t)\le\frac n{t^2}$, and the example shows that for $t=n$ this has the right order. Independence of larger groups gives higher powers, and independence of all gives the exponential bound.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: prob.concentration.false-pairwise
+requires:
+- atom: prob.concentration.false-pairwise
+  capability: read
+  reason: Test the bound on dependent signs.
+parts:
+- id: what-is-true
+  title: What is true

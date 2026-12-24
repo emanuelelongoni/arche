@@ -1,0 +1,30 @@
+id: dev.grp.homs.correspondence.subgroups-of-a-quotient.check-10
+development: dev.grp.homs.correspondence.subgroups-of-a-quotient
+about:
+  atom: tech.lift-from-a-quotient
+capability: apply
+form: table
+question: |-
+  Let $G$ be a group of order $120$ with a normal subgroup $N$ of order $6$, and suppose that $\mathcal{S}$ is a subgroup of $G/N$ of order $4$. Let $H = \pi^{-1}(\mathcal{S})$ be its preimage under the projection $\pi : G \to G/N$. Fill in the numbers.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "The order of $G/N$"
+    answers: [20]
+  - label: "The number of cosets of $N$ whose union is $H$"
+    answers: [4]
+  - label: "The order of $H$"
+    answers: [24]
+  - label: "The index $[G : H]$"
+    answers: [5]
+explanation: |-
+  $G/N$ is the set of cosets of $N$, so by Lagrange's theorem it has $120/6 = 20$ elements. The preimage $H$ is the union of the cosets that are elements of $\mathcal{S}$, and $\mathcal{S}$ has $4$ elements. Different cosets are disjoint and each has $|N| = 6$ elements, so $|H| = 4 \cdot 6 = 24$; this is check (b) of the technique, that the order of what comes back is $|\mathcal{S}|\,|N|$ and not $|\mathcal{S}|$. By part 4 of the theorem, $[G : H] = [G/N : \mathcal{S}] = 20/4 = 5$, which agrees with $120/24$.
+
+  What the method gives is a subgroup of order $24$ that contains $N$. It does not give a subgroup of $G$ of order $4$.
+lean:
+  path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check10.lean
+  declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check10.certificate
+  scope: "For every group of order 120, normal subgroup of order 6 and quotient subgroup of order 4, proves all four counts. Counts cosets in the preimage by its image under the projection."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

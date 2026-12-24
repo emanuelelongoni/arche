@@ -1,0 +1,60 @@
+id: nt.approx.liouville-number.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Cutting off the decimal fraction
+gist: The finite decimal fractions are better approximations than any algebraic number allows.
+body: |-
+  *The idea*
+
+  Cut the series after $n$ terms. The result is a fraction with the denominator $10^{n!}$, and the error is about $10^{-(n+1)!}$, which is the power $n+1$ of $1/10^{n!}$. No fixed exponent $d$ allows this for all $n$.
+
+  *The argument*
+
+  For $n\ge1$ let $q_n=10^{n!}$ and $p_n=q_n\sum_{k=1}^n10^{-k!}$. These are integers.
+
+  *Step 1.* We have $0<L-\frac{p_n}{q_n}<\frac2{q_n^{n+1}}$. The rest of the series begins with $10^{-(n+1)!}=q_n^{-(n+1)}$, and all its terms together are less than $10^{-(n+1)!}(1+\frac1{10}+\frac1{100}+\cdots)$, which is less than $2\cdot10^{-(n+1)!}$.
+
+  *Step 2.* The number $L$ is irrational. If $L=\frac ab$ with $b\ge1$, then $L-\frac{p_n}{q_n}$ is a positive fraction with the denominator $bq_n$, so it is at least $\frac1{bq_n}$. By the first step $q_n^n<2b$ for all $n$. This is false for large $n$.
+
+  *Step 3.* The number $L$ is transcendental. Otherwise it is a root of a nonzero polynomial with integer coefficients. Take one of least degree $d$. It has no rational root $r$, since otherwise one could divide it by $X-r$, and $L\ne r$ would be a root of the quotient, which has integer coefficients after multiplication by a common denominator. By [[nt.approx.liouville]] there is $c>0$ with $\frac c{q_n^d}\le\frac2{q_n^{n+1}}$ for all $n$. So $q_n^{n+1-d}\le\frac2c$ for all $n$, which is false for large $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.liouville-number
+requires:
+- atom: nt.approx.liouville
+  capability: apply
+  reason: Exclude very good approximations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $0<L-\frac{p_n}{q_n}<\frac2{q_n^{n+1}}$.
+  title: Good approximations
+- id: s2
+  output: The number $L$ is irrational.
+  title: L is irrational
+  after:
+  - s1
+- id: s3
+  output: The number $L$ is transcendental.
+  title: L is transcendental
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The exponents grow like factorials.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Approximation/Liouville.lean
+  declaration: Arche.Lessons.Approximation.Liouville.decimal
+  scope: The factorial series starting at 1 is transcendental over the integers. Mathlib's partial sum and geometric
+    tail estimates are adjusted for the omitted zeroth term, then the integer gap excludes rationals and division
+    by a rational linear factor contradicts minimality over the rationals before clearing denominators and applying
+    the inequality.

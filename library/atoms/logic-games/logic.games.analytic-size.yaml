@@ -1,0 +1,20 @@
+id: logic.games.analytic-size
+kind: statement
+cluster: logic-games
+status: draft
+title: Analytic sets have no size in between
+gist: An uncountable analytic set contains a copy of Cantor's set.
+body: (Suslin) Let $A$ be an uncountable analytic subset of a Polish space. There is a continuous injective map
+  $\{0,1\}^{\mathbb N}\to A$. So $A$ has as many elements as $\mathbb R$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.games.analytic
+  capability: read
+  reason: Know analytic sets.
+relations:
+- relation: generalises
+  target: logic.games.perfect
+  reason: That is the case of closed sets.

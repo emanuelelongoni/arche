@@ -1,0 +1,20 @@
+id: prob.chains.kac
+kind: statement
+cluster: prob-chains
+status: draft
+title: Kac's formula
+gist: The more often a chain visits a state in the long run, the shorter is the time to come back to it.
+body: |-
+  An irreducible chain has exactly one stationary distribution $\pi$. If $T$ is the first $t\ge1$ with $X_t=x$, then
+  $$\pi_x=\frac1{E_x(T)}>0\qquad\text{for every state }x.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.stationary
+  capability: read
+  reason: Know stationary distributions.
+- atom: prob.chains.chain
+  capability: read
+  reason: Know irreducible chains.

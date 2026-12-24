@@ -1,0 +1,23 @@
+id: x.logic.automata.divisible
+kind: problem
+cluster: logic-automata
+status: draft
+title: Divisible by seven
+gist: Decide by an automaton whether a number written in binary form is divisible by a given number.
+body: Let $m\ge1$ be odd. For a word $u$ with the letters $0$ and $1$ let $[u]$ be the number with this binary form,
+  and $[\varepsilon]=0$. Show that the set $L$ of all $u$ with $m\mid[u]$ is regular, and that the smallest deterministic
+  automaton for it has exactly $m$ states.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.myhill-nerode
+  capability: read
+  reason: Know the smallest automaton.
+exercises:
+- atom: logic.automata.myhill-nerode
+  capability: apply
+cue: named
+difficulty:
+- idea

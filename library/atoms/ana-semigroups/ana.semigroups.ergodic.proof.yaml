@@ -1,0 +1,45 @@
+id: ana.semigroups.ergodic.proof
+kind: proof
+cluster: ana-semigroups
+status: draft
+title: Fixed vectors and differences
+gist: On the fixed vectors the mean does nothing, on differences it tends to zero, and these two parts span the
+  space.
+body: |-
+  *The idea*
+
+  For a contraction $C$ of a Hilbert space $Cx=x$ holds exactly if $C^*x=x$.
+
+  *The argument*
+
+  If $Ax=0$, then $\frac d{dt}T(t)x=T(t)Ax=0$, so $x\in F$. The converse is clear.
+
+  *Step 1.* $F$ is also the set of all $x$ with $T(t)^*x=x$ for all $t$. Let $C=T(t)$ and $Cx=x$. Then $\|C^*x-x\|^2=\|C^*x\|^2-2\operatorname{Re}\langle C^*x,x\rangle+\|x\|^2\le2\|x\|^2-2\operatorname{Re}\langle x,Cx\rangle=0$. The converse follows by exchanging $C$ and $C^*$.
+
+  *Step 2.* The orthogonal complement of $F$ is the closure $G$ of the span of all $T(r)y-y$ with $r\ge0$, $y\in H$. A vector $x$ is orthogonal to all of these exactly if $\langle y,T(r)^*x-x\rangle=0$ for all $r,y$, that is, if $x\in F$ by the first step. So $G^\perp=F$, and $F^\perp=G$ as $G$ is closed.
+
+  *Step 3.* The means converge to $Px$. Let $M_tx=\frac1t\int_0^tT(s)x\,ds$, so $\|M_t\|\le1$. For $x\in F$ $M_tx=x$. For $x=T(r)y-y$ and $t\ge r$ we have $M_tx=\frac1t\Bigl(\int_t^{t+r}T(s)y\,ds-\int_0^rT(s)y\,ds\Bigr)$, whose norm is at most $\frac{2r}t\|y\|$. So $M_tx\to0$ for these $x$, for their linear combinations, and by $\|M_t\|\le1$ for all $x\in G$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.semigroups.ergodic
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $F$ is also the set of all $x$ with $T(t)^*x=x$ for all $t$.
+  title: Fixed vectors
+- id: s2
+  output: The orthogonal complement of $F$ is the closure $G$ of the span of all $T(r)y-y$ with $r\ge0$, $y\in H$.
+  title: Differences
+  after:
+  - s1
+- id: s3
+  output: The means converge to $Px$.
+  title: Convergence
+  after:
+  - s2

@@ -3,12 +3,14 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
-  Let any group act on a set with two elements by $g \cdot x = x$ for all $g$ and $x$. Both points have stabiliser $G$ and each is an orbit on its own. The grid example gives a less degenerate witness: a corner cell and a side cell both have trivial stabiliser and lie in different orbits.
+  Let any group act on a set with two elements by $g \cdot x = x$ for all $g$ and $x$. Both points have stabiliser $G$ and each is an orbit on its own. [[grp.actions.eg-grid-under-quarter-turns]] gives a less degenerate witness: a corner cell and a side cell both have trivial stabiliser and lie in different orbits.
 
-  *Where the argument fails.* The stabiliser of $x$ determines the orbit of $x$ only up to a bijection that respects the action, by Proof A. It does not say where in $X$ the orbit sits.
+  *Where the argument fails.* The stabiliser of $x$ determines the orbit of $x$ only up to a bijection that respects the action, the map $gG_x \mapsto g \cdot x$ of [[grp.actions.orbit-stabiliser-bijection]]. It does not say where in $X$ the orbit sits.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 298
   last: 306
 refutes: grp.actions.false-equal-stabilisers-same-orbit
-references: []
+references:
+- grp.actions.eg-grid-under-quarter-turns
+- grp.actions.orbit-stabiliser-bijection

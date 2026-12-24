@@ -1,0 +1,20 @@
+id: mod.pid.torsion-free
+kind: statement
+cluster: mod-pid
+status: draft
+title: Without torsion there is a basis
+gist: A finitely generated module in which nothing is killed by a nonzero number is free.
+body: 'Let $R$ be a principal ideal domain and $M$ a finitely generated $R$-module that is *torsion-free*: if $ax=0$
+  with $a\in R$ and $x\in M$, then $a=0$ or $x=0$. Then $M$ is free with a finite basis.'
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.pid.submodule-free
+  capability: read
+  reason: Know the case of submodules of a free module.
+relations:
+- relation: generalises
+  target: grp.abelian.finitely-generated-torsion-free-is-free
+  reason: The case of the integers.

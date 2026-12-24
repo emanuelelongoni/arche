@@ -1,0 +1,52 @@
+id: prob.martingales.closed.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: The limit is the variable
+gist: The limit of the martingale is itself a variable of which all members are estimates.
+body: |-
+  *The idea*
+
+  The means over an event $A\in\mathcal F_n$ do not change after the time $n$. So they are the means of the limit.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b). By (a) there is $r$ with $E|X_n|\le r+1$ for all $n$. So the martingale converges almost surely and in the mean by [[prob.limits.martingale]].
+
+  *Step 2.* (b) implies (c). Let $X$ be the limit and $A\in\mathcal F_n$. For $m\ge n$ we have $E(X_n1_A)=E(X_m1_A)$, and this tends to $E(X1_A)$.
+
+  *Step 3.* (c) implies (a). By Jensen's inequality $|X_n|\le E(|X|\mid\mathcal F_n)$. The event $|X_n|>r$ is in $\mathcal F_n$, and its probability is at most $\frac{E|X_n|}r\le\frac{E|X|}r$. So for each $s>0$
+  $$E(|X_n|1_{\{|X_n|>r\}})\le E(|X|1_{\{|X_n|>r\}})\le E(|X|1_{\{|X|>s\}})+\frac{s\,E|X|}r.$$
+  Choose $s$ first and then $r$.
+
+  *Step 4.* The limit is $E(X\mid\mathcal F_\infty)$. Let $Y$ be the limit, which can be chosen measurable for $\mathcal F_\infty$. For $A\in\mathcal F_n$ we have $E(Y1_A)=E(X_n1_A)=E(X1_A)$, as in the second step. The events $A$ with $E(Y1_A)=E(X1_A)$ contain with $A\subseteq B$ also $B\setminus A$, and with an increasing sequence its union. They contain the union of all $\mathcal F_n$, which contains with two events their intersection. By Dynkin's lemma they contain $\mathcal F_\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.martingales.closed
+requires:
+- atom: prob.limits.martingale
+  capability: apply
+  reason: Obtain a limit almost surely and in the mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: From (a) to (b)
+- id: s2
+  output: (b) implies (c).
+  title: From (b) to (c)
+- id: s3
+  output: (c) implies (a).
+  title: From (c) to (a)
+- id: s4
+  output: The limit is $E(X\mid\mathcal F_\infty)$.
+  title: The limit
+  after:
+  - s1
+  - s3

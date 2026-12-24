@@ -1,0 +1,44 @@
+id: x.logic.degrees.total.solution
+kind: solution
+cluster: logic-degrees
+status: draft
+title: Search for each witness in turn
+gist: A program that looks for a witness for each number stops always exactly if every number has a witness.
+body: |-
+  *The answer*
+
+  For $B=\{x:\forall y\,\exists z\,R(x,y,z)\}$ let $h(x)$ be a program that on the input $y$ searches for $z$ with $R(x,y,z)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $e\in T$ if and only if for all $x$ there is $s$ such that $\varphi_e(x)$ stops within $s$ steps, and this last condition is decidable.
+
+  *Step 2.* Part (b) holds. The program $h(x)$ stops on all inputs $y$ exactly if for each $y$ there is $z$ with $R(x,y,z)$.
+
+  *Step 3.* Part (c) holds. Suppose $T\le_T\varnothing'$. By (b) every $\Pi_2$ set would be computable from $\varnothing'$, in particular the complement of $\varnothing''$. This contradicts [[logic.degrees.hierarchy]] (c) with (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.logic.degrees.total
+requires:
+- atom: logic.degrees.hierarchy
+  capability: apply
+  reason: Know that the second level is not computable from the first jump.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The form of the definition
+- id: s2
+  output: Part (b) holds.
+  title: Every such set reduces to it
+- id: s3
+  output: Part (c) holds.
+  title: The conclusion
+  after:
+  - s2

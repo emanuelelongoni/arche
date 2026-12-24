@@ -1,0 +1,28 @@
+id: ring.multiple.zero-example
+kind: statement
+cluster: ring-splitting
+status: draft
+title: A nonconstant polynomial with zero derivative
+gist: In characteristic $p$, $X^p+1$ has degree $p$, derivative zero and a proper factorization.
+body: Let $F$ be a field [[ring.witt.field]] of prime characteristic $p$ [[ring.characteristic]]. In $F[X]$
+  the polynomial $f=X^p+1$ has degree $p$, derivative $0$ [[ring.multiple.derivative]] and factorization
+  $f=(X+1)^p$. It is reducible [[ring.content.criteria]].
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 49
+  last: 49
+references: []
+requires:
+- atom: ring.characteristic
+  capability: read
+  reason: Identify the exponent with the prime that vanishes in the field.
+- atom: ring.multiple.derivative
+  capability: read
+  reason: Read zero derivative as vanishing of every differentiated term.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish a repeated factor from an irreducible example.
+- atom: ring.witt.field
+  capability: read
+  reason: Calculate the derivative in a field of positive characteristic.

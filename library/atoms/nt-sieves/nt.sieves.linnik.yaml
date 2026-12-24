@@ -1,0 +1,22 @@
+id: nt.sieves.linnik
+kind: statement
+cluster: nt-sieves
+status: draft
+title: Linnik's theorem on least nonresidues
+gist: Only a bounded number of primes up to N can have a least quadratic nonresidue that is larger than a small
+  power of N.
+body: For an odd prime $p$ let $n(p)$ be the least positive integer that is a quadratic nonresidue modulo $p$. For
+  every $\varepsilon>0$ there is a constant $C$ such that for every $N\ge2$ there are at most $C$ odd primes $p\le
+  N$ with $n(p)>N^\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.sieves.large-arithmetic
+  capability: read
+  reason: Know the bound for sets that avoid residue classes.
+relations:
+- relation: contrasts-with
+  target: nt.reciprocity.least-nonresidue
+  reason: That bound holds for every prime but is much weaker.

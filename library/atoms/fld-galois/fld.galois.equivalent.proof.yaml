@@ -1,0 +1,61 @@
+id: fld.galois.equivalent.proof
+kind: proof
+cluster: fld-galois
+status: draft
+title: Around the circle
+gist: The theorem on fixed fields gives one half, and extending isomorphisms root by root gives the other.
+body: |-
+  *The idea*
+
+  The way from (d) to (b) is the important one. An isomorphism of fields can be extended by sending a root to a root, and one counts how many choices there are.
+
+  *The argument*
+
+  *Step 1.* The inequality holds, and (a) and (b) are equivalent. The first step of [[fld.galois.artin.proof-by-equations]] shows that a finite set of automorphisms has at most $[L:K]$ elements. So $G=\operatorname{Aut}(L/K)$ is finite. By [[fld.galois.artin]] $[L:L^G]=|G|$. As $K\subseteq L^G$, we have $|G|=[L:K]$ exactly if $L^G=K$.
+
+  *Step 2.* (a) implies (c). Let $\alpha\in L$, and let $\alpha_1,\ldots,\alpha_r$ be the different images of $\alpha$ under $G$. The coefficients of $(x-\alpha_1)\cdots(x-\alpha_r)$ are fixed by $G$, so they are in $K$. The minimal polynomial of $\alpha$ divides this product. So it splits over $L$ and has no multiple root.
+
+  *Step 3.* (c) implies (d). Let $L$ be generated over $K$ by finitely many elements, and take the product of their different minimal polynomials. It splits over $L$, and its roots generate $L$. Different irreducible polynomials with leading coefficient $1$ have no common root. So the product is separable.
+
+  *Step 4.* (d) implies (b). We show more: let $\varphi:K\to K'$ be an isomorphism, let $f$ be a separable polynomial over $K$ with the splitting field $L$, and $L'$ a splitting field of the image $f'$ of $f$. Then exactly $[L:K]$ isomorphisms $L\to L'$ extend $\varphi$. Use induction on $[L:K]$. If all roots of $f$ are in $K$, then $L=K$, $L'=K'$, and $\varphi$ is the only one. Otherwise let $\alpha\in L$ be a root of $f$ that is not in $K$, with the minimal polynomial $g$ of degree $d\ge2$. As $g$ divides $f$, its image $g'$ has $d$ different roots in $L'$. For each root $\alpha'$ there is exactly one isomorphism $K(\alpha)\to K'(\alpha')$ that extends $\varphi$ and sends $\alpha$ to $\alpha'$. By induction it has $[L:K(\alpha)]$ extensions to $L$. Every extension of $\varphi$ sends $\alpha$ to one of the roots. So there are $d\cdot[L:K(\alpha)]=[L:K]$ in total, by [[fld.tower.degree]]. Take $\varphi=\mathrm{id}$ and $L'=L$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.equivalent
+requires:
+- atom: fld.galois.artin
+  capability: apply
+  reason: Compare the degree with the order of the group.
+- atom: fld.galois.artin.proof-by-equations
+  capability: apply
+  reason: Bound the number of automorphisms by the degree.
+- atom: fld.tower.degree
+  capability: apply
+  reason: Multiply degrees in a tower.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequality holds, and (a) and (b) are equivalent.
+  title: Fixed fields and orders
+- id: s2
+  output: (a) implies (c).
+  title: Minimal polynomials
+- id: s3
+  output: (c) implies (d).
+  title: A splitting field
+  after:
+  - s2
+- id: s4
+  output: (d) implies (b).
+  title: Counting isomorphisms
+lean:
+  path: lean/Arche/Lessons/Galois/Equivalent.lean
+  declaration: Arche.Lessons.Galois.Equivalent.equivalent
+  scope: Artin’s degree formula, the orbit polynomial, the product of distinct minimal polynomials and induction
+    on degree give the bound and all four equivalent conditions. The companion theorem extensions counts isomorphisms
+    with the base identification encoded by the target algebra structure.

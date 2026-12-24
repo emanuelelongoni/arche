@@ -1,0 +1,53 @@
+id: geo.quaternions.four.proof
+kind: proof
+cluster: geo-quaternions
+status: draft
+title: Bring one back to its place
+gist: After a multiplication the rotation fixes the number one, and then it is a rotation of the pure quaternions.
+body: |-
+  *The idea*
+
+  A rotation of $\mathbb R^4$ that fixes $1$ maps the perpendicular space of the pure quaternions to itself.
+
+  *The argument*
+
+  *Step 1.* The map $\sigma_{p,q}$ is orthogonal and has the determinant $1$. It is linear, and it preserves lengths. The determinant is $\pm1$ and depends continuously on $p$ and $q$. Every quaternion of length $1$ can be joined to $1$ by a path $\cos t+\sin t\,n$. So the determinant is $1$.
+
+  *Step 2.* Let $A$ be orthogonal with the determinant $1$, and let $p=A(1)$. The map $x\mapsto\bar pA(x)$ is orthogonal with the determinant $1$ and fixes $1$. So it maps the space of the pure quaternions to itself, with the determinant $1$. By [[lin.spectral.orthogonal-form]] it is a rotation about an axis there. By [[geo.quaternions.rotation]] it is $x\mapsto qxq^{-1}$ on this space, and also for $x\in\mathbb R$. So $A(x)=pq\,x\,\bar q$.
+
+  *Step 3.* If $\sigma_{p,q}=\sigma_{p',q'}$, the values at $1$ give $p\bar q=p'\bar q'$. So $r=p'^{-1}p=q'^{-1}q$. Then $rx=xr$ for all $x$. So $r$ is real, and $r=\pm1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: geo.quaternions.four
+requires:
+- atom: geo.quaternions.rotation
+  capability: apply
+  reason: Describe the rotations that fix the number one.
+- atom: lin.spectral.orthogonal-form
+  capability: apply
+  reason: Know that a rotation of space has an axis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\sigma_{p,q}$ is orthogonal and has the determinant $1$.
+  title: The maps are rotations
+- id: s2
+  output: Let $A$ be orthogonal with the determinant $1$, and let $p=A(1)$.
+  title: Every rotation
+  after:
+  - s1
+- id: s3
+  output: If $\sigma_{p,q}=\sigma_{p',q'}$, the values at $1$ give $p\bar q=p'\bar q'$.
+  title: The pairs
+lean:
+  path: lean/Arche/Lessons/Quaternions/Four.lean
+  declaration: Arche.Lessons.Quaternions.Four.four
+  scope: A path from the identity gives determinant one, normalization at one reduces surjectivity to a pure rotation,
+    and evaluation at one and commutation give simultaneous signs. The fixed-axis and plane argument is proved directly
+    using the adjoint determinant and an adapted orthonormal frame.

@@ -2,10 +2,21 @@ id: grp.extensions.false-split-means-direct.witness
 kind: witness
 cluster: extensions
 status: draft
+title: $S_3$ splits over $A_3$ and is not $A_3 \times C_2$
+gist: The smallest split extension whose middle group is not the direct product, with the conjugation
+  that makes the difference.
 body: |-
-  $S_3$ with $N = A_3 = \langle (1\,2\,3) \rangle$. The subgroup $\langle (1\,2) \rangle$ is a complement (there are three, one for each transposition), so the extension splits. But $S_3$ is not abelian, while $C_3 \times C_2$ is; so $S_3 \not\cong A_3 \times C_2$. Order $6$ is the least possible: every group of order at most $5$ is abelian ([[grp.classification.order-up-to-7]]), and in an abelian group every complement is normal, so by [[grp.extensions.retraction-gives-direct-product]] a split extension with abelian middle group is equivalent to the direct-product one.
+  *The example*
 
-  *Where the argument fails.* Products $nk$ multiply as $(nk)(n'k') = n (k n' k^{-1}) \cdot k k'$. The factor $k n' k^{-1}$ equals $n'$ only if the complement centralises $N$. In $S_3$ conjugation by $(1\,2)$ inverts $A_3$. The extra hypothesis that the complement is normal is exactly what [[grp.extensions.retraction-gives-direct-product]] adds.
+  $S_3$ with $N = A_3 = \langle (1\,2\,3) \rangle$. The subgroup $\langle (1\,2) \rangle$ is a complement (there are three, one for each transposition), so the extension splits. But $S_3$ is not abelian, while $C_3 \times C_2$ is; so $S_3 \not\cong A_3 \times C_2$.
+
+  *No smaller witness*
+
+  Order $6$ is the least possible: every group of order at most $5$ is abelian ([[grp.classification.order-up-to-7]]), and in an abelian group every complement is normal, so by [[grp.extensions.retraction-gives-direct-product]] a split extension with abelian middle group is equivalent to the direct-product one.
+
+  *Where the argument fails*
+
+  Products $nk$ multiply as $(nk)(n'k') = n (k n' k^{-1}) \cdot k k'$. The factor $k n' k^{-1}$ equals $n'$ for every $k$ in the complement and every $n' \in N$ exactly when the complement centralises $N$. In $S_3$ conjugation by $(1\,2)$ inverts $A_3$. The extra hypothesis that the complement is normal is exactly what [[grp.extensions.retraction-gives-direct-product]] adds.
 source:
   path: lessons/groups/extensions/02-split-extensions.md
   first: 268
@@ -14,3 +25,23 @@ refutes: grp.extensions.false-split-means-direct
 references:
 - grp.classification.order-up-to-7
 - grp.extensions.retraction-gives-direct-product
+parts:
+- id: example
+  title: The example
+- id: minimal
+  title: No smaller witness
+  reason: Minimality is a separate argument, about abelian groups.
+- id: failure
+  title: Where the argument fails
+  reason: The product of two elements written $nk$ shows the conjugation that a direct product does not
+    have.
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness is $S_3$ with its subgroup $A_3$.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: Every group of order at most $5$ is abelian, which rules out a smaller witness.
+- atom: grp.extensions.retraction-gives-direct-product
+  capability: apply
+  reason: A normal complement makes the extension equivalent to the direct-product extension.

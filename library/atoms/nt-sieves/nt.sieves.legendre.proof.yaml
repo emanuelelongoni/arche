@@ -1,0 +1,52 @@
+id: nt.sieves.legendre.proof
+kind: proof
+cluster: nt-sieves
+status: draft
+title: The Möbius function detects common divisors
+gist: A sum of the Möbius function over the common divisors is one or zero, and the order of summation is exchanged.
+body: |-
+  *The idea*
+
+  $\sum_{d\mid\gcd(n,P)}\mu(d)$ is $1$ if $\gcd(n,P)=1$, and $0$ otherwise.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Multiply the identity above by $w(n)$, add over $n$, and exchange the sums. The coefficient of $\mu(d)$ is $\sum_{d\mid n}w(n)=A_d$.
+
+  *Step 2.* Part (b) holds. Insert $A_d=Xg(d)+r_d$ and use $\sum_{d\mid P}\mu(d)g(d)=\prod_{p\mid P}(1-g(p))$.
+
+  *Step 3.* Part (c) holds. Let $w(n)=1$ for $n\le x$ and $0$ otherwise, and let $P$ be the product of the primes up to $z=\ln x$. A prime $p\le x$ is at most $z$ or coprime to $P$. Here $g(p)=\frac1p$ and $|r_d|\le1$, and $P$ has at most $2^z=x^{\ln2}$ divisors. So $\pi(x)\le z+x\prod_{p\le z}\bigl(1-\frac1p\bigr)+x^{\ln2}$, and $z\le2^z$. We have $\prod_{p\le z}\bigl(1-\frac1p\bigr)^{-1}\ge\sum_{n\le z}\frac1n\ge\ln z$, because every $n\le z$ is a product of primes up to $z$. $\blacksquare$
+
+  *Remarks*
+
+  The bound in (c) is far from the truth. The number of terms grows so fast that only very small primes can be used. All other sieves keep the main term and reduce the number of terms.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.sieves.legendre
+requires:
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: Detect the numbers coprime to P.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The formula
+- id: s2
+  output: Part (b) holds.
+  title: The main term
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Primes
+  after:
+  - s2

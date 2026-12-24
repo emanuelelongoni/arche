@@ -1,0 +1,61 @@
+id: x.ring.zero-products.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: A product equal to its own double
+gist: Distributing over two copies of zero makes a summand available for cancellation.
+body: |-
+  *Answer*
+
+  Zero absorbs every factor on either side.
+
+  *Argument*
+
+  *Step 1.* $a0=0$. To make a cancellable term appear, replace zero by $0+0$ inside the product. Distributing gives
+
+  $$a0+a0=a(0+0)=a0=0+a0.$$
+
+  Both ends have the same last summand. In the additive group [[grp.foundations.cancellation-right]] removes it, leaving $a0=0$.
+
+  *Step 2.* $0a=0$. There is no reason to exchange the factors. Instead, put the doubled zero in the first factor and use the other distributive law:
+
+  $$0a+0a=(0+0)a=0a=0+0a.$$
+
+  Cancelling $0a$ on the right proves the second assertion. $\blacksquare$
+requires:
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Remove the repeated product from each sum after distribution.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Expand a sum of zeros in each factor separately.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Put zero on the right
+  output: $a0=0$.
+- id: s2
+  title: Put zero on the left
+  output: $0a=0$.
+hypotheses:
+- hypothesis: R has both distributive laws and an additive group
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.absorb
+  scope: Distribute over zero plus zero and use additive cancellation in each orientation.
+solves: x.ring.zero-products
+relations:
+- relation: illuminates
+  target: ring.divisors.laws
+  reason: This proves the two absorption identities used when simplifying products of differences.

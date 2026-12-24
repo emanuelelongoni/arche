@@ -1,0 +1,20 @@
+id: geo.mechanics.squeezing
+kind: statement
+cluster: geo-mechanics
+status: draft
+title: A ball does not fit into a thin tube
+gist: A linear symplectic map cannot make a ball thin in the plane of a position and its momentum.
+body: Let $A$ be a symplectic matrix, $b\in\mathbb R^{2n}$, and $r,R>0$. Suppose that $x\mapsto Ax+b$ maps the ball
+  $\{|x|\le r\}$ into the tube $\{(q,p):q_1^2+p_1^2\le R^2\}$. Then $r\le R$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.mechanics.symplectic-determinant
+  capability: read
+  reason: Know symplectic matrices.
+relations:
+- relation: contrasts-with
+  target: geo.mechanics.symplectic-determinant
+  reason: Maps that only preserve the volume can squeeze a ball into any tube.

@@ -1,0 +1,28 @@
+id: x.nt.functions.coprime-pairs
+kind: problem
+cluster: nt-functions
+status: draft
+title: How often two numbers have no common factor
+gist: Count the pairs in a square grid whose coordinates have no common factor.
+body: |-
+  For an integer $N\ge1$ let $C(N)$ be the number of pairs $(a,b)$ of integers with $1\le a,b\le N$ that have no common divisor greater than $1$.
+
+  (a) Find a formula for $C(N)$ with $N$ terms, and use it to compute $C(10)$.
+
+  (b) Does the share $\frac{C(N)}{N^2}$ of such pairs have a limit as $N$ grows? If so, express it by $Z=\sum_{n\ge1}\frac1{n^2}$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.reciprocal-squares
+  capability: read
+  reason: Know the number $Z=\sum\frac1{n^2}$.
+exercises:
+- atom: nt.functions.mobius-sum
+  capability: apply
+- atom: nt.functions.squarefree-density.proof
+  capability: reconstruct
+cue: unnamed
+difficulty:
+- idea

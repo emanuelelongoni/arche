@@ -1,0 +1,24 @@
+id: top.sheaves.exponential
+kind: statement
+cluster: top-sheaves
+status: draft
+title: The exponential sequence
+gist: Every function without zeros is locally an exponential, and on the punctured plane exactly the winding number
+  prevents a global logarithm.
+body: |-
+  Let $X\subseteq\mathbb C$ be open, $\mathcal O$ the sheaf of holomorphic functions on $X$, and $\mathcal O^*$ the sheaf of holomorphic functions without zeros, with multiplication. Let $\mathbb Z_X$ be the sheaf of locally constant functions to $\mathbb Z$.
+
+  (a) The sequence $0\to\mathbb Z_X\to\mathcal O\to\mathcal O^*\to0$ with the maps $n\mapsto2\pi in$ and $f\mapsto e^f$ is exact.
+
+  (b) Let $X=\mathbb C\setminus\{0\}$. The function $z\in\mathcal O^*(X)$ is not $e^f$ for any $f\in\mathcal O(X)$. More precisely, for every $h\in\mathcal O^*(X)$ there is exactly one $n\in\mathbb Z$ such that $h=z^ne^f$ with $f\in\mathcal O(X)$. So the cokernel of $\mathcal O(X)\to\mathcal O^*(X)$ is $\mathbb Z$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.sheaves.exact
+  capability: read
+  reason: Know exact sequences of sheaves.
+- atom: top.sheaves.nerve
+  capability: read
+  reason: Know cohomology with integer coefficients.

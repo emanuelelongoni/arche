@@ -1,0 +1,29 @@
+id: ana.ergodic.entropy
+kind: statement
+cluster: ana-ergodic
+status: draft
+title: Entropy of a map
+gist: The entropy measures how much one learns per step if one watches the motion through a rough instrument, and
+  it does not depend on the name of the points.
+body: |-
+  Let $T$ preserve $\mu$ with $\mu(X)=1$. An *observation* is a measurable map $\xi:X\to S$ to a finite set, regarded as a random variable, with the entropy $H(\xi)$. Let
+  $$h(T,\xi)=\lim_{n\to\infty}\frac1nH(\xi,\xi\circ T,\ldots,\xi\circ T^{n-1}),\qquad h(T)=\sup_\xi h(T,\xi).$$
+
+  (a) The limit exists, and it is equal to $\inf_n\frac1nH(\xi,\ldots,\xi\circ T^{n-1})$.
+
+  (b) (Kolmogorov and Sinai) Suppose that the sets that can be described by finitely many of the observations $\xi,\xi\circ T,\xi\circ T^2,\ldots$ generate all measurable sets, up to sets of measure $0$. Then $h(T)=h(T,\xi)$.
+
+  (c) Let $p$ be a probability on a finite set $S$, and let $\sigma$ be the shift on $S^{\mathbb N}$ with the product measure $p^{\mathbb N}$. Then $h(\sigma)=H(p)$.
+
+  (d) Let $T$ and $T'$ be maps that preserve $\mu$ and $\mu'$. If there is a bijection $\Phi$ between them up to sets of measure $0$ that is measurable in both directions, transports $\mu$ to $\mu'$ and satisfies $\Phi T=T'\Phi$, then $h(T)=h(T')$. So the shifts for $(\frac12,\frac12)$ and $(\frac13,\frac13,\frac13)$ are essentially different.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Know the entropy of random variables with finitely many values.
+- atom: ana.ergodic.birkhoff
+  capability: read
+  reason: Know maps that preserve a measure.

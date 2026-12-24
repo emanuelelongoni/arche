@@ -1,0 +1,25 @@
+id: lin.spectral.positive
+kind: statement
+cluster: lin-spectral
+status: draft
+title: Positive operators
+gist: A quadratic form without negative values, eigenvalues without negative ones, and a factorisation S*S are the
+  same thing.
+body: |-
+  Let $T$ be a self-adjoint operator on an inner product space $V$ of finite dimension over $\mathbb R$ or $\mathbb C$. The following are equivalent.
+
+  (a) $\langle Tv,v\rangle\ge0$ for all $v\in V$.
+
+  (b) All eigenvalues of $T$ are at least $0$.
+
+  (c) $T=S^*S$ for some operator $S$ on $V$.
+
+  Such an operator is called *positive*.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.adjoint
+  capability: read
+  reason: Know what self-adjoint means.

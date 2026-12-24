@@ -1,0 +1,37 @@
+id: prob.finite.max-cut.proof-by-chance
+kind: proof
+cluster: prob-finite
+status: draft
+title: Toss a coin for each vertex
+gist: Each edge is separated with probability one half, so some division reaches the average.
+body: |-
+  *The idea*
+
+  Do not look for a good division. Compute the average over all divisions. Some division is at least as good as the average.
+
+  *The argument*
+
+  *Step 1.* Some division separates at least $\frac m2$ edges. Put each vertex into one of the two sets with probability $\frac12$, independently. The two ends of an edge lie in different sets with probability $\frac12$. By [[prob.finite.expectation]] the expected number of separated edges is $\frac m2$. A variable takes a value that is at least its expectation. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.max-cut
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Add the expectations over the edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Some division separates at least $\frac m2$ edges.
+  title: The expected number of separated edges
+lean:
+  path: lean/Arche/Lessons/FiniteChance/MaxCut.lean
+  declaration: Arche.Lessons.FiniteChance.MaxCut.chance
+  scope: For edges given by distinct endpoints, flipping one endpoint pairs uniform Boolean colourings with opposite
+    edge outcomes. Summing the half probabilities and taking a colouring reaching the mean gives the cut.

@@ -1,0 +1,21 @@
+id: ana.fourier.riemann-lebesgue.comparison
+kind: comparison
+cluster: ana-fourier
+status: draft
+title: Cancel neighbours or approximate
+gist: One proof gives a rate for a given function, and the other covers all integrable functions.
+body: |-
+  The proof by a shift [[ana.fourier.riemann-lebesgue.proof-by-a-shift]] compares $f$ with itself at the distance $\frac1{2|t|}$. If $|f(x)-f(y)|\le C|x-y|^\alpha$, it shows that the integral is at most a multiple of $|t|^{-\alpha}$.
+
+  The proof by steps [[ana.fourier.riemann-lebesgue.proof-by-steps]] gives no rate, but it needs less. It works for every function that can be approximated by step functions in the sense of $\int|f-g|$. These are all integrable functions, even in the sense of Lebesgue.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.fourier.riemann-lebesgue.proof-by-a-shift
+- ana.fourier.riemann-lebesgue.proof-by-steps
+requires:
+- atom: ana.fourier.riemann-lebesgue
+  capability: read
+  reason: Know the claim on fast waves.

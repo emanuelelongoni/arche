@@ -1,0 +1,30 @@
+id: dev.grp.actions.cauchy.rotating-tuples.check-06
+development: dev.grp.actions.cauchy.rotating-tuples
+about:
+  atom: grp.actions.solutions-of-x-to-the-p
+capability: apply
+form: choice
+question: |-
+  A finite group has order divisible by $3$. Select every number that can be the number of its elements of order $3$.
+choice:
+  multiple: true
+  options:
+  - '$2$'
+  - '$5$'
+  - '$6$'
+  - '$8$'
+  - '$11$'
+  answer: [0, 3]
+explanation: |-
+  Two conditions hold. By statement 2 of the theorem, the number is congruent to $-1$, that is to $2$, modulo $3$. And it is $(3 - 1) = 2$ times the number of subgroups of order $3$, so it is even.
+
+  The number $6$ is not congruent to $2$ modulo $3$. The numbers $5$ and $11$ are, but they are odd. So none of these three occurs.
+
+  The numbers $2$ and $8$ pass both tests, which does not yet show that they occur. They do: $C_3$ has $2$ elements of order $3$, and $A_4$ has $8$, as the table shows.
+lean:
+  path: lean/Arche/Developments/ActionsCauchyRotatingTuples/Check06.lean
+  declaration: Arche.Developments.ActionsCauchyRotatingTuples.Check06.certificate
+  scope: "For every finite group of order divisible by 3, the order-three count is even and is 2 modulo 3, excluding 5, 6 and 11. C₃ and A₄ realize 2 and 8. Uses rotation of triples and inversion instead of subgroup counting."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

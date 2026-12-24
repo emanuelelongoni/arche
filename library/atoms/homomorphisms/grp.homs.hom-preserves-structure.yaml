@@ -3,11 +3,15 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Theorem (a homomorphism preserves the identity, inverses and powers).** Let $f \colon G \to H$ be a homomorphism. Then
+  *The three rules*
+
+  Let $f \colon G \to H$ be a homomorphism. Then
 
   1. $f(e_G) = e_H$;
   2. $f(a^{-1}) = f(a)^{-1}$ for every $a \in G$;
   3. $f(a^k) = f(a)^k$ for every $a \in G$ and every integer $k$.
+
+  *What the rules save*
 
   So a group has three pieces of structure (the product, the inverse, the identity), and a map between groups that respects the product respects the other two as well. To show that a map between groups is a homomorphism, only the product rule has to be checked.
 source:
@@ -22,3 +26,12 @@ requires:
 - atom: grp.foundations.integer-powers
   capability: read
   reason: The power assertion includes zero and negative exponents.
+title: A homomorphism preserves the identity, inverses and powers
+gist: 'Respecting the product is enough: the identity, the inverses and all integer powers are carried
+  along with it.'
+parts:
+- id: rules
+  title: The three rules
+- id: consequence
+  title: What the rules save
+  reason: It is why the definition of a homomorphism asks for the product rule alone.

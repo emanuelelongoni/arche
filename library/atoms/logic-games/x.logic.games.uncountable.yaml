@@ -1,0 +1,24 @@
+id: x.logic.games.uncountable
+kind: problem
+cluster: logic-games
+status: draft
+title: A game that shows that the line is uncountable
+gist: Use a game with two bounds to prove a famous theorem of Cantor.
+body: Let $A\subseteq[0,1]$. Two players choose in turn real numbers with $0=a_0<a_1<a_2<\cdots<b_2<b_1<b_0=1$,
+  where the first player chooses $a_1,a_2,\ldots$ and the second one $b_1,b_2,\ldots$ The first player wins if $\lim
+  a_n\in A$. Show that the second player has a winning strategy if $A$ is countable. Conclude that $[0,1]$ is not
+  countable.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.games.space
+  capability: read
+  reason: Know games with infinitely many moves.
+exercises:
+- atom: logic.games.banach-mazur
+  capability: explain
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,45 @@
+id: mod.pid.solve-integers.proof-by-smith
+kind: proof
+cluster: mod-pid
+status: draft
+title: The diagonal case is clear
+gist: After a change of bases each equation contains only one unknown, and one modulus decides it.
+body: |-
+  *The idea*
+
+  Whether $dy=c$ can be solved is decided by the remainder of $c$ modulo $d$.
+
+  *The argument*
+
+  *Step 1.* The claim holds if $A$ is diagonal. The equations are $d_iy_i=c_i$, or $0=c_i$. If $d_i\ne0$, a solution modulo $N=|d_i|$ shows that $d_i$ divides $c_i$. If the left side is $0$, then $c_i$ is divisible by every $N$, so $c_i=0$. So all equations can be solved, one by one.
+
+  *Step 2.* The claim holds in general. Let $PAQ=D$ be diagonal with invertible integer matrices $P$ and $Q$. With $x=Qy$ the equation $Ax=b$ is equivalent to $Dy=Pb$. This is also true modulo $N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.pid.solve-integers
+requires:
+- atom: grp.abelian.smith-normal-form
+  capability: apply
+  reason: Bring the matrix to diagonal form.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds if $A$ is diagonal.
+  title: Diagonal systems
+- id: s2
+  output: The claim holds in general.
+  title: All systems
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ModulesPid/SolveIntegers.lean
+  declaration: Arche.Lessons.ModulesPid.SolveIntegers.smith
+  scope: For any rectangular integer matrix, solvability modulo every positive integer is equivalent to integral
+    solvability. Smith bases of the image and ambient lattice replace explicit change-of-basis matrices, with each
+    diagonal equation and missing row treated separately.

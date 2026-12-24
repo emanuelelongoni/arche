@@ -1,0 +1,25 @@
+id: ring.gcd.scale
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Scaling greatest common divisors
+gist: If a nonzero multiple of a family has a gcd, its gcds are exactly the scalar times the original gcds.
+body: |-
+  Let $A$ be a nonempty finite family in an integral domain $R$, and let $0\ne r\in R$. If $\gcd(rA)\ne\varnothing$, then $\gcd(A)\ne\varnothing$ and
+  $$\gcd(rA)=r\gcd(A).$$
+  The existence condition concerns the scaled family. A gcd before scaling alone does not ensure a gcd afterwards.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Distinguish existence of a scaled gcd from existence before scaling.
+relations:
+- target: ring.gcd.scaled-example
+  reason: An original gcd does not ensure existence of a scaled gcd.
+  relation: illuminates
+- target: ring.gcd.zero
+  reason: Cancellation would lose the exceptional zero family.
+  relation: illuminates

@@ -1,0 +1,20 @@
+id: ana.distributions.weyl
+kind: statement
+cluster: ana-distributions
+status: draft
+title: Harmonic distributions are functions
+gist: A distribution that solves Laplace's equation is a smooth function in the usual sense.
+body: Let $U\subseteq\mathbb R^n$ be open, and let $T$ be a distribution on $U$ with $\Delta T=0$. Then there is
+  a harmonic function $h$ on $U$ with $T(\varphi)=\int_Uh\varphi$ for all $\varphi\in\mathcal D(U)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.distributions.smoothing
+  capability: read
+  reason: Know how to average a distribution.
+relations:
+- relation: generalises
+  target: ana.pde.weyl-lemma
+  reason: There the solution is assumed to be an integrable function.

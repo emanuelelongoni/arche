@@ -1,0 +1,46 @@
+id: x.ana.measure.digits.solution
+kind: solution
+cluster: ana-measure
+status: draft
+title: Digits are independent
+gist: The numbers with given first digits form an interval whose length is a product, so the digits behave like
+  throws of a die with ten sides.
+body: |-
+  *The answer*
+
+  The digits are independent random variables, each with the probability $\frac1{10}$ for each value.
+
+  *The argument*
+
+  *Step 1.* The digits $d_1,d_2,\ldots$ are independent, and $P(d_k=j)=\frac1{10}$. The numbers with given digits $d_1=j_1,\ldots,d_n=j_n$ form a half-open interval of length $10^{-n}$. Adding over the free digits one gets for any places $k_1<\cdots<k_r$ that $P(d_{k_1}=j_1,\ldots,d_{k_r}=j_r)=10^{-r}$. This is the product of the single probabilities.
+
+  *Step 2.* The frequencies tend to $\frac1{10}$ almost surely. Let $X_k=1$ if $d_k=j$, and $X_k=0$ otherwise. These variables are independent with $E(X_k)=\frac1{10}$ and $E(X_k^4)\le1$. By [[ana.measure.strong-law]] $\frac{X_1+\cdots+X_n}n\to\frac1{10}$ almost surely. For the ten values of $j$ together one excludes ten sets of probability $0$, and their union has probability $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.ana.measure.digits
+requires:
+- atom: ana.measure.strong-law
+  capability: apply
+  reason: Compute the limit of the frequencies.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The digits $d_1,d_2,\ldots$ are independent, and $P(d_k=j)=\frac1{10}$.
+  title: Independence
+- id: s2
+  output: The frequencies tend to $\frac1{10}$ almost surely.
+  title: Frequencies
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/Digits.lean
+  declaration: Arche.Lessons.MeasureTheory.Digits.frequencies
+  scope: Floor and remainder define the terminating convention, cylinder identifies the half-open prefixes and uniform
+    sums over free digits by recursive interval scaling. The indicator means and fourth-moment bounds are proved,
+    and Mathlib’s identically distributed strong law gives all ten frequencies simultaneously.

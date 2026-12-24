@@ -1,0 +1,82 @@
+id: ring.maps.second.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Restrict projection to the subring
+gist: Projection kills exactly the intersection and every class of the sum has a subring representative.
+body: |-
+  *The idea*
+
+  Adding $I$ seems to enlarge the source, but projection modulo $I$ erases every extra summand. Starting with $S$ already gives every class, and the only elements lost from $S$ are the ones it shares with $I$.
+
+  *The argument*
+
+  *Step 1.* $I$ is an ideal of $S+I$ and $S\cap I$ is an ideal of $S$. The set $S+I$ is a subring by [[ring.maps.subring-sum]]. The additive subgroup $I$ lies in that subring because every $i\in I$ belongs to it as $0+i$. Absorption by $R$ gives absorption by $S+I$ on both sides. The intersection $S\cap I$ is an additive subgroup of $S$. For $s\in S$ and $x\in S\cap I$, both $sx$ and $xs$ lie in $S$ by closure and in $I$ by absorption, as required by [[ring.split.ideals]].
+
+  *Step 2.* The ring map $p\colon S\to(S+I)/I$, $p(s)=s+I$, is onto. It is the inclusion followed by the quotient projection of [[ring.forced.classeslaw]]. Every class has a representative $s+i$ with $s\in S$, $i\in I$, and
+  $$(s+i)+I=s+I=p(s).$$
+  Thus the restriction retains every value of the projection.
+
+  *Step 3.* The induced map $S/(S\cap I)\to(S+I)/I$ is an isomorphism. For $s\in S$, the value $p(s)$ is zero precisely when $s\in I$. Hence $\ker p=S\cap I$. The first isomorphism theorem [[ring.forced.image]] identifies the quotient by this kernel with the full target, sending the class of $s$ to $s+I$. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.subring-sum
+  capability: apply
+  reason: Construct the ambient subring for the quotient by I.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Restrict the two absorption laws to the two subrings.
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Project onto classes and remove the ideal summand.
+- atom: ring.forced.image
+  capability: apply
+  reason: Identify the quotient of S by the kernel with the image of the restricted projection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: ideals
+  title: Identify the two ideals
+  output: $I$ is an ideal of $S+I$ and $S\cap I$ is an ideal of $S$.
+- id: project
+  title: Restrict the quotient projection
+  output: The ring map $p\colon S\to(S+I)/I$, $p(s)=s+I$, is onto.
+  after:
+  - ideals
+- id: kernel
+  title: Identify what the restriction kills
+  output: The induced map $S/(S\cap I)\to(S+I)/I$ is an isomorphism.
+  after:
+  - project
+hypotheses:
+- hypothesis: S is a subring containing the identity of R.
+  used_in:
+  - ideals
+  - project
+  - kernel
+- hypothesis: I is a two-sided ideal of R.
+  used_in:
+  - ideals
+  - project
+  - kernel
+lean:
+  path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
+  declaration: Arche.Rings.IsomorphismFamily.second
+  scope: joined and the two comap ideals give the subring and ideal assertions. onto removes the ideal summand.
+    second computes the kernel and uses RingHom.quotientKerEquivOfSurjective and Ideal.quotEquivOfEq.
+proves: ring.maps.second
+techniques:
+- atom: tech.work-in-a-quotient
+  span:
+  - project
+  citation: Discard the ideal summand after passing to its quotient.
+- atom: tech.factor-through-the-quotient
+  span:
+  - kernel
+  citation: Descend the restricted projection through the intersection.

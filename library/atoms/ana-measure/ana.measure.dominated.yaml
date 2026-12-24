@@ -1,0 +1,17 @@
+id: ana.measure.dominated
+kind: statement
+cluster: ana-measure
+status: draft
+title: Dominated convergence
+gist: If all functions of a convergent sequence lie below one integrable function, the integrals converge too.
+body: |-
+  Let $f_1,f_2,\ldots$ be measurable functions with values in $\mathbb C$ that converge at almost every point to a measurable function $f$. Suppose that there is an integrable function $g\ge0$ with $|f_n|\le g$ almost everywhere, for every $n$. Then $f$ is integrable, and
+  $$\int|f_n-f|\,d\mu\to0,\qquad\int f_n\,d\mu\to\int f\,d\mu.$$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know integrable functions.

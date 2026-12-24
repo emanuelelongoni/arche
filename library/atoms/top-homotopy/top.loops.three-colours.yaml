@@ -1,0 +1,19 @@
+id: top.loops.three-colours
+kind: statement
+cluster: top-homotopy
+status: draft
+title: Sperner's lemma for a triangle
+gist: If the corners have three colours and the sides use only the colours of their ends, some small triangle has
+  all three colours.
+body: Let $n\ge1$. Divide a triangle with the corners $c_1,c_2,c_3$ into $n^2$ congruent small triangles by lines
+  parallel to its sides. Give each corner of a small triangle one of the colours $1,2,3$ such that $c_i$ has the
+  colour $i$, and each point on the side from $c_i$ to $c_j$ has the colour $i$ or $j$. Then the number of small
+  triangles whose corners have three different colours is odd.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know that the degrees of a graph have an even sum.

@@ -3,7 +3,7 @@ kind: definition
 cluster: actions
 status: draft
 body: |-
-  **Definition (fixed points).** Let $G$ act on $X$, let $g \in G$ and $x \in X$. The element $g$ *fixes* $x$ if $g \cdot x = x$, and *moves* $x$ otherwise. The set of points fixed by $g$ is
+  Let $G$ act on $X$, let $g \in G$ and $x \in X$. The element $g$ *fixes* $x$ if $g \cdot x = x$, and *moves* $x$ otherwise. The set of points fixed by $g$ is
 
   $$\mathrm{Fix}(g) = \lbrace x \in X : g \cdot x = x \rbrace .$$
 
@@ -18,3 +18,15 @@ source:
   last: 144
 references:
 - grp.actions.stabiliser
+title: Fixed points
+gist: Names the points that one element leaves in place and the points that every element leaves in place.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The condition defining a fixed point is an equation in the action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The last paragraph reads the same condition from the side of the point, where it defines the stabiliser.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The kernel in the last sentence is the kernel of the action, defined there as the elements that fix every point.

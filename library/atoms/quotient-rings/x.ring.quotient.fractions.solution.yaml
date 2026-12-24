@@ -1,0 +1,115 @@
+id: x.ring.quotient.fractions.solution
+kind: solution
+cluster: quotient-rings
+status: draft
+title: Parity of a fraction
+gist: Numerator parity gives the quotient of the odd-denominator ring by its even-numerator ideal.
+body: '*Answer*
+
+
+  The odd-denominator fractions form a unital subring $S$ of $\mathbb Q$. The even-numerator fractions
+  $T$ form an ideal of $S$ but fail absorption in $\mathbb Q$. An odd denominator reduces to $1$ modulo
+  $2$, suggesting that only the numerator matters. For $[m/d]=m/d+T$, the map $[m/d]\mapsto m\bmod 2$
+  gives $S/T\cong\mathbb Z/2\mathbb Z$.
+
+
+  *The argument*
+
+
+  *Step 1.* The set $S$ contains zero and $1$ and is closed under the ring operations. The issue is whether
+  forming sums or products forces an even denominator. Integers already use denominator $1$, and negation
+  changes only the numerator. For odd denominators $d,e$ the product $de$ stays odd, so
+
+  $$\frac md+\frac ne=\frac{me+nd}{de},\qquad \frac md\frac ne=\frac{mn}{de}$$
+
+  are allowed expressions. No reduction to lowest terms is required. This proves subring closure.
+
+
+  *Step 2.* Numerator parity depends only on the rational number in $S$. Two presentations $m/d=n/e$ give
+  $me=nd$. Both denominators reduce to $1$ modulo two, so reduction gives $m\equiv n\pmod 2$. Thus $\rho(m/d)=m\bmod
+  2$ is a function even if a fraction is left unreduced.
+
+
+  *Step 3.* The subset $T$ is an ideal of $S$ but not of the field. Because both denominators are odd,
+  the addition and product formulas give
+
+  $$\rho(m/d+n/e)=\bar m+\bar n,\qquad \rho((m/d)(n/e))=\bar m\bar n,$$
+
+  where bars mean reduction modulo two. Since $\rho(1)=1$, this is a ring map. It vanishes exactly for
+  even numerators, so $T=\ker\rho$ is an ideal by [[ring.ideals.kernel]]. In particular multiplying by
+  $n/e\in S$ keeps the numerator even. In the field, [[ring.quotient.false-rational.witness]] gives the
+  failure $(1/2)2=1\notin T$.
+
+
+  *Step 4.* The two classes correspond to zero and $1$ with arithmetic modulo two. The integers zero and
+  $1$ already reach both residues. Thus [[ring.forced.image]] identifies the quotient by $\ker\rho$ with
+  the entire binary ring, carrying each class to its numerator parity. For instance $[5/3]=[1]$ because
+  $5/3-1=2/3\in T$. $\blacksquare$'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 26
+  last: 26
+references: []
+requires:
+- atom: ring.ideals.kernel
+  capability: apply
+  reason: Deduce ideal closure from vanishing of the parity map.
+- atom: ring.quotient.false-rational.witness
+  capability: apply
+  reason: Test the larger field with the scalar one half.
+- atom: ring.forced.image
+  capability: apply
+  reason: Obtain the two-element quotient from the kernel and image of parity.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Subring
+  output: The set $S$ contains zero and $1$ and is closed under the ring operations.
+  after: []
+- id: s2
+  title: Independence
+  output: Numerator parity depends only on the rational number in $S$.
+  after: []
+- id: s3
+  title: Kernel
+  output: The subset $T$ is an ideal of $S$ but not of the field.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Quotient
+  output: The two classes correspond to zero and $1$ with arithmetic modulo two.
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/QuotientRings.lean
+  declaration: Arche.QuotientRings.fractions
+  scope: Constructs a rational subring and a parity homomorphism on presentations, identifies its kernel
+    and gives the equivalence on every fraction. The field failure is notRationalIdeal.
+solves: x.ring.quotient.fractions
+hypotheses:
+- hypothesis: S consists of fractions with odd integer denominators.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: T additionally requires an even numerator.
+  used_in:
+  - s3
+  - s4
+techniques:
+- atom: tech.check-well-definedness
+  citation: Cross multiply to check the parity of the chosen numerator.
+  span:
+  - s2
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: Recognise the quotient by the parity kernel.
+  span:
+  - s3
+  - s4

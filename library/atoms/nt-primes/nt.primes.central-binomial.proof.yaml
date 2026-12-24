@@ -1,0 +1,76 @@
+id: nt.primes.central-binomial.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: Comparing two factorials term by term
+gist: For each power of p the numerator can win by at most one.
+body: |-
+  *The idea*
+
+  The $2n+1$ binomial coefficients of $2n$ add up to $4^n$, and the middle one is the largest, so it cannot be small. Legendre's formula shows that each power $p^i$ contributes at most $1$ to the exponent of $p$, and nothing as soon as $p^i>2n$.
+
+  *The argument*
+
+  *Step 1.* We have $4^n\le2n\binom{2n}n$. For $0\le k<n$ the quotient of $\binom{2n}{k+1}$ by $\binom{2n}k$ is $\frac{2n-k}{k+1}\ge1$. So the coefficients $\binom{2n}k$ increase up to $k=n$, and by symmetry they decrease after it. The middle one is the largest. In
+  $$4^n=(1+1)^{2n}=\binom{2n}0+\binom{2n}{2n}+\sum_{k=1}^{2n-1}\binom{2n}k$$
+  the first two terms add up to $2\le\binom{2n}n$, and each of the other $2n-1$ terms is at most $\binom{2n}n$. This proves (a).
+
+  *Step 2.* The exponent is $e=\sum_{i\ge1}e_i$ with $e_i=\lfloor\frac{2n}{p^i}\rfloor-2\lfloor\frac n{p^i}\rfloor$. Each $e_i$ is $0$ or $1$, and $e_i=0$ if $p^i>2n$. The formula follows from $(2n)!=\binom{2n}n(n!)^2$ and [[nt.primes.legendre]]. For every real $x\ge0$, $\lfloor2x\rfloor-2\lfloor x\rfloor$ is $0$ or $1$, according to whether the fractional part of $x$ is less than $\frac12$ or not. If $p^i>2n$, both quotients are $0$.
+
+  *Step 3.* We have $p^e\le2n$, and $e\le1$ if $p^2>2n$. By the second step $e$ is at most the number of $i\ge1$ with $p^i\le2n$. These $i$ are $1,2,\ldots,r$ for some $r\ge0$ with $p^r\le2n$. So $e\le r$ and $p^e\le p^r\le2n$. If $p^2>2n$, then $r\le1$. This proves (b) and (c).
+
+  *Step 4.* If $n\ge3$ and $\frac23n<p\le n$, then $e=0$. From $n\ge3$ we get $p>2$, so $p\ge3$ and $p^2\ge3p>2n$. By the second step only $e_1$ can be different from $0$. The assumption gives $p\le n<\frac32p$ and $2p\le2n<3p$. So $\lfloor\frac np\rfloor=1$ and $\lfloor\frac{2n}p\rfloor=2$, and $e_1=2-2=0$. $\blacksquare$
+
+  *Remarks*
+
+  In (d) the prime $p$ does occur in the numerator $(2n)!$, as a factor of $p$ and of $2p$. It occurs equally often in the denominator $(n!)^2$. This cancellation is what the proof of Bertrand's postulate depends on [[nt.primes.bertrand]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.central-binomial
+requires:
+- atom: nt.primes.legendre
+  capability: apply
+  reason: Write the exponents of $p$ in the factorials as sums of quotients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $4^n\le2n\binom{2n}n$.
+  title: The middle term is the largest
+- id: s2
+  output: The exponent is $e=\sum_{i\ge1}e_i$ with $e_i=\lfloor\frac{2n}{p^i}\rfloor-2\lfloor\frac n{p^i}\rfloor$.
+  title: Write the exponent as a sum of zeros and ones
+- id: s3
+  output: We have $p^e\le2n$, and $e\le1$ if $p^2>2n$.
+  title: Bound the prime power
+  after:
+  - s2
+- id: s4
+  output: If $n\ge3$ and $\frac23n<p\le n$, then $e=0$.
+  title: Primes just under n do not occur
+  after:
+  - s2
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $p^2>2n$, in part (c).
+  used_in:
+  - s3
+- hypothesis: $n\ge3$ and $\frac23n<p\le n$, in part (d).
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Primes/CentralBinomial.lean
+  declaration: Arche.Lessons.Primes.CentralBinomial.central
+  scope: All four estimates follow by the adjacent coefficient ratio, symmetry and endpoint pairing, then by the
+    local Legendre quotient differences through Kummer. The integer logarithm counts eligible powers and the first
+    quotients cancel in the stated interval.

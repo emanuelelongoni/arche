@@ -1,0 +1,28 @@
+id: comb.graphs.tree
+kind: statement
+cluster: comb-graphs
+status: draft
+title: What makes a graph a tree?
+gist: Among connected, without cycles, and one edge fewer than vertices, any two properties imply the third.
+body: |-
+  Let $G$ be a graph with $n\ge1$ vertices.
+
+  (a) $G$ has at least $n-|E|$ components, and exactly this number if and only if it has no cycle.
+
+  (b) These statements are equivalent: $G$ is a tree; $G$ is connected and has $n-1$ edges; $G$ has no cycle and has $n-1$ edges; any two vertices of $G$ are joined by exactly one path.
+
+  (c) A tree with $n\ge2$ vertices has at least two leaves.
+
+  (d) Every connected graph has a spanning tree.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know paths, cycles and components.
+relations:
+- relation: illuminates
+  target: grp.free.spanning-tree
+  reason: There spanning trees give free generators.

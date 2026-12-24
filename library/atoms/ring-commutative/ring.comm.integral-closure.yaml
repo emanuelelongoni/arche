@@ -1,0 +1,22 @@
+id: ring.comm.integral-closure
+kind: statement
+cluster: ring-commutative
+status: draft
+title: Integral elements form a ring
+gist: Sums and products of integral elements are integral, and integrality can be passed on.
+body: |-
+  Let $A\subseteq B$ be commutative rings with the same $1$. The ring $B$ is called *integral* over $A$ if all its elements are.
+
+  (a) If $b_1,\ldots,b_k\in B$ are integral over $A$, then $A[b_1,\ldots,b_k]$ is a finitely generated $A$-module and integral over $A$.
+
+  (b) The elements of $B$ that are integral over $A$ form a ring. It is called the *integral closure* of $A$ in $B$.
+
+  (c) If $B$ is integral over $A$ and an element $c$ of a larger commutative ring $C$ is integral over $B$, then $c$ is integral over $A$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.integral
+  capability: read
+  reason: Know integral elements.

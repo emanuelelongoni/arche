@@ -1,0 +1,60 @@
+id: top.coverings.free-quotient.proof
+kind: proof
+cluster: top-coverings
+status: draft
+title: The end of a lift is a group element
+gist: The fibre is one orbit, and as nothing fixes a point, its members are the group elements.
+body: |-
+  *The idea*
+
+  A path from $e$ to $ge$ becomes a loop in the quotient. Loops one after the other give products.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $V$ be as in the assumption and $U=q(V)$. The inverse image of $U$ is the union of all $gV$, which are open. So $U$ is open. These sets are disjoint: if $gV\cap hV\ne\varnothing$, then $h^{-1}gV\cap V\ne\varnothing$ and $g=h$. The map $q:gV\to U$ is continuous and surjective. It is injective, since two points of $gV$ in one orbit are equal. It maps open sets to open sets, because $q^{-1}(q(W))=\bigcup_hhW$. So it is a homeomorphism.
+
+  *Step 2.* For a loop $\gamma$ at $q(e)$ let $\varphi(\gamma)$ be the $g\in G$ such that the lift from $e$ ends at $ge$; this defines a homomorphism $\varphi:\pi_1(E/G,q(e))\to G$. There is exactly one such $g$, because only $1$ fixes a point. By [[top.coverings.homotopy-lifting]] it depends only on the class. Let $\widetilde\gamma$ and $\widetilde\delta$ be the lifts from $e$, with the ends $ge$ and $he$. The path $s\mapsto g\,\widetilde\delta(s)$ is the lift of $\delta$ from $ge$, and it ends at $ghe$. So $\varphi(\gamma\cdot\delta)=gh$.
+
+  *Step 3.* Part (b) holds. For $g\in G$ there is a path from $e$ to $ge$, and its image is a loop with $\varphi=g$. If $\varphi(\gamma)=1$, the lift of $\gamma$ is a loop in $E$. It is homotopic to a constant loop, and so is its image $\gamma$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.coverings.free-quotient
+requires:
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Lift loops in a unique way.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A covering
+- id: s2
+  output: For a loop $\gamma$ at $q(e)$ let $\varphi(\gamma)$ be the $g\in G$ such that the lift from $e$ ends at
+    $ge$; this defines a homomorphism $\varphi:\pi_1(E/G,q(e))\to G$.
+  title: A homomorphism
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: An isomorphism
+  after:
+  - s2
+hypotheses:
+- hypothesis: Neighbourhoods are moved away from themselves.
+  used_in:
+  - s1
+- hypothesis: $E$ is simply connected.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Coverings/FreeQuotient.lean
+  declaration: Arche.Lessons.Coverings.FreeQuotient.endpointIso
+  scope: For a quotient map with orbit fibres and separated translates, covering constructs the open sheets and
+    endpointIso identifies the opposite of Mathlib’s fundamental group with the acting group by translating lifts,
+    projecting joining paths and contracting closed lifts. The opposite group reads products in travel order.

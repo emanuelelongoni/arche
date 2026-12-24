@@ -1,0 +1,24 @@
+id: ana.pde.heat-kernel
+kind: statement
+cluster: ana-pde
+status: draft
+title: The heat equation in the whole space
+gist: A temperature spreads by averaging with bell curves that become wider like the square root of the time.
+body: |-
+  Let $K_t(x)=(4\pi t)^{-n/2}e^{-|x|^2/(4t)}$ for $x\in\mathbb R^n$ and $t>0$. Let $f:\mathbb R^n\to\mathbb R$ be continuous and bounded and
+  $$u(x,t)=\int_{\mathbb R^n}K_t(x-y)f(y)\,dy.$$
+  Then $u$ has continuous partial derivatives of all orders for $t>0$, $\frac{\partial u}{\partial t}=\Delta u$, and $|u(x,t)|\le\sup|f|$. For $t\to0$ the functions $u(\cdot,t)$ converge to $f$ uniformly on every bounded set.
+
+  If $f\ge0$ and $f\ne0$, then $u(x,t)>0$ for all $x$ and all $t>0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.harmonic
+  capability: read
+  reason: Know the heat equation.
+relations:
+- relation: contrasts-with
+  target: ana.fourier.heat
+  reason: That is the case of a ring, solved by Fourier series.

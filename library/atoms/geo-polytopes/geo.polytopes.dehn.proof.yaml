@@ -1,0 +1,57 @@
+id: geo.polytopes.dehn.proof
+kind: proof
+cluster: geo-polytopes
+status: draft
+title: Lengths times angles
+gist: A sum over the edges, with the angles measured by a strange additive function, does not change when a solid
+  is cut.
+body: |-
+  *The idea*
+
+  Cutting an edge divides its length, and cutting along an edge divides its angle. New edges have angles with the sum $\pi$ or $2\pi$. So one wants a function of the angle that is additive and $0$ at $\pi$.
+
+  *The argument*
+
+  *Step 1.* Let $\theta$ be the angle between two faces of a regular tetrahedron. Then $\cos\theta=\frac13$, and $\frac\theta\pi$ is irrational. The heights of two faces on a common edge have the length $\frac{\sqrt3}2$ for the side $1$, and their upper ends have the distance $1$. The cosine theorem gives $\cos\theta=\frac{\frac34+\frac34-1}{2\cdot\frac34}=\frac13$. By $\cos(n+1)\theta=2\cos\theta\cos n\theta-\cos(n-1)\theta$ we have $\cos n\theta=\frac{c_n}{3^n}$ with $c_0=c_1=1$ and $c_{n+1}=2c_n-9c_{n-1}$. So $c_n$ is not divisible by $3$ for $n\ge1$, and $\cos n\theta\ne\pm1$. So no multiple of $\theta$ is a multiple of $\pi$.
+
+  *Step 2.* Let $M$ be a finite set of real numbers that contains $\pi$ and $\theta$. There is a function $f$ on the space $W$ of the rational combinations of the elements of $M$, with rational values, that is linear over $\mathbb Q$, with $f(\pi)=0$ and $f(\theta)=1$. By the first step $\pi$ and $\theta$ are linearly independent over $\mathbb Q$. Extend them to a basis of $W$.
+
+  *Step 3.* For a polytope $P$ whose edge angles lie in $M$ let $D(P)=\sum_e|e|\,f(\alpha_e)$, where $|e|$ is the length of the edge $e$ and $\alpha_e$ the angle between the faces at $e$. If $P$ is the union of $P_1,\ldots,P_k$ without common inner points and $M$ contains all angles that occur, then $D(P)=\sum D(P_i)$. Divide all edges of all $P_i$ and of $P$ by all vertices that lie on them and by all points where two edges cross. Let $s$ be one of the small segments. Around $s$ lie some of the $P_i$. If $s$ is on an edge of $P$, their angles at $s$ have the sum $\alpha_e$. If $s$ lies in the inner part of a face of $P$, the sum is $\pi$, and if it lies inside $P$, it is $2\pi$. Some of the angles may be $\pi$, where $s$ lies in a face of $P_i$, and these contribute $0$ to both sides. So the sum of $|s|f(\text{angle})$ over all $P_i$ is $|s|f(\alpha_e)$ in the first case and $0$ in the others.
+
+  *Step 4.* The theorem holds. Congruent polytopes have the same $D$. So equidecomposable polytopes have the same $D$ for a set $M$ that contains all angles in both decompositions. For a cube all angles are $\frac\pi2$, so $D=0$. For a regular tetrahedron with the side $a$ we get $D=6a\ne0$. $\blacksquare$
+
+  *Remarks*
+
+  In the plane two polygons with the same area are always equidecomposable. In space Sydler proved in 1965 that polytopes with the same volume and the same value of $D$ for all functions $f$ are equidecomposable.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.polytopes.dehn
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $\theta$ be the angle between two faces of a regular tetrahedron.
+  title: The angle of the tetrahedron
+- id: s2
+  output: Let $M$ be a finite set of real numbers that contains $\pi$ and $\theta$.
+  title: An additive function
+  after:
+  - s1
+- id: s3
+  output: For a polytope $P$ whose edge angles lie in $M$ let $D(P)=\sum_e|e|\,f(\alpha_e)$, where $|e|$ is the
+    length of the edge $e$ and $\alpha_e$ the angle between the faces at $e$.
+  title: The invariant
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: The comparison
+  after:
+  - s3

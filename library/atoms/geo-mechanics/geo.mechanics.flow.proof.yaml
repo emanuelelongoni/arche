@@ -1,0 +1,47 @@
+id: geo.mechanics.flow.proof
+kind: proof
+cluster: geo-mechanics
+status: draft
+title: The derivative of the area form
+gist: The change of the area form is zero because the matrix of the second derivatives is symmetric.
+body: |-
+  *The idea*
+
+  Write the equations as $x'=J\nabla H(x)$ with the matrix $J$ of the form $\omega$.
+
+  *The argument*
+
+  *Step 1.* The matrix $M(t)=D\varphi_t(x)$ satisfies $M^TJM=J$. Let $S(t)$ be the symmetric matrix of the second derivatives of $H$ at $\varphi_t(x)$. By [[geo.mechanics.flow-derivative]] $M'=JSM$. As $J^T=-J$ and $J^2=-1$,
+  $$(M^TJM)'=M^TSJ^TJM+M^TJJSM=M^TSM-M^TSM=0.$$
+  At $t=0$ the value is $J$.
+
+  *Step 2.* The volume is preserved. By [[geo.mechanics.symplectic-determinant]] $\det M=1$. The map $\varphi_t$ is injective, since solutions are unique. So the volume of $\varphi_t(B)$ is $\int_B|\det D\varphi_t|\,dx$, the volume of $B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.mechanics.flow
+requires:
+- atom: geo.mechanics.flow-derivative
+  capability: apply
+  reason: Differentiate the flow.
+- atom: geo.mechanics.symplectic-determinant
+  capability: apply
+  reason: Conclude that the determinant is one.
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: Compute the volume of the image.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrix $M(t)=D\varphi_t(x)$ satisfies $M^TJM=J$.
+  title: The area form
+- id: s2
+  output: The volume is preserved.
+  title: The volume
+  after:
+  - s1

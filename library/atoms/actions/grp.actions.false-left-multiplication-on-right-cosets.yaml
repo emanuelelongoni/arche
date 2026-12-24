@@ -3,11 +3,39 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "$g \cdot Ha = Hga$ is a well-defined action of $G$ on the right cosets of $H$."**
+  *The false claim*
 
-  *Why it is tempting.* It is the formula for left cosets with the coset written on the other side, and for normal $H$ it is correct.
+  For every subgroup $H$ of a group $G$, the rule $g \cdot Ha = Hga$ is a well-defined action of $G$ on the right cosets of $H$.
+
+  *Why it is tempting*
+
+  It is the formula for left cosets with the coset written on the other side, and for normal $H$ it is correct.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 520
   last: 528
 references: []
+title: Left multiplication on right cosets
+gist: Multiplying the representative of a right coset on the left does not give a rule on cosets unless the
+  subgroup is normal.
+parts:
+- id: claim
+  title: The false claim
+  reason: The claim copies the action on left cosets with the subgroup written on the left.
+- id: temptation
+  title: Why it is tempting
+  reason: For a normal subgroup the two kinds of coset coincide and the formula is the usual one.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The claim is about right cosets and their representatives.
+- atom: grp.actions.action
+  capability: read
+  reason: The claim says that a rule is an action.
+relations:
+- relation: contrasts-with
+  target: grp.actions.left-coset-action-transitive
+  reason: The same formula with the cosets on the other side is a well-defined action.
+- relation: illuminates
+  target: grp.actions.right-cosets-need-the-inverse
+  reason: 'Part 3 of that theorem says exactly when the rule of this claim is well defined: when H is normal.'

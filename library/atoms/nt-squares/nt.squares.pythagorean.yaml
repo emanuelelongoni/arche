@@ -1,0 +1,19 @@
+id: nt.squares.pythagorean
+kind: statement
+cluster: nt-squares
+status: draft
+title: All primitive Pythagorean triples
+gist: The formula with two parameters leaves out no right triangle with coprime integer sides.
+body: |-
+  Let $(x,y,z)$ be a primitive Pythagorean triple with $y$ even. Then there is exactly one pair of integers $m>n\ge1$ without a common divisor greater than $1$ and not both odd, for which
+  $$x=m^2-n^2,\qquad y=2mn,\qquad z=m^2+n^2.$$
+
+  In a primitive triple exactly one of $x$ and $y$ is even [[nt.squares.triples]]. So after exchanging $x$ and $y$ if necessary, every primitive triple is given by the formula. For $(45,28,53)$ the pair is $m=7$, $n=2$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.squares.triples
+  capability: read
+  reason: Know what a primitive triple is and what the formula gives.

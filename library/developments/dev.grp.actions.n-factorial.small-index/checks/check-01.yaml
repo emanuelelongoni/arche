@@ -1,0 +1,21 @@
+id: dev.grp.actions.n-factorial.small-index.check-01
+development: dev.grp.actions.n-factorial.small-index
+about:
+  atom: grp.homs.first-isomorphism
+capability: apply
+form: number
+question: |-
+  A group $G$ with twelve elements acts on the three left cosets of a subgroup with four elements, and $K$ is the kernel of the action. Two elements $g$ and $h$ produce the same permutation of the cosets exactly when $gK = hK$, so the number of different permutations produced is $12 / |K|$. There are only $3! = 6$ permutations of three things. What is the least value of $|K|$ that this allows?
+number:
+  answer: 2
+explanation: |-
+  The number of permutations produced is $12 / |K|$, and it is at most $6$. So $|K| \ge 2$, and $|K| = 2$ gives exactly six permutations, which is allowed. The value $|K| = 1$ is not: it would need twelve different permutations of three things.
+
+  This count shows only that $2$ is the least value not excluded. That it occurs is seen in the second of the two cases that follow.
+lean:
+  path: lean/Arche/Developments/ActionsNFactorialSmallIndex/Check01.lean
+  declaration: Arche.Developments.ActionsNFactorialSmallIndex.Check01.certificate
+  scope: "For every group of order 12 and subgroup of order 4 the coset image has size 12 divided by the kernel order and at most 6. The kernel order is at least 2 and 2 meets the inequality. Actual attainment is outside this numerical question."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

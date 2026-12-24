@@ -1,0 +1,48 @@
+id: ana.banach-algebras.algebra.proof
+kind: proof
+cluster: ana-banach-algebras
+status: draft
+title: The geometric series
+gist: The geometric series converges in every complete algebra, and all claims follow from it.
+body: |-
+  *The idea*
+
+  $(1-x)(1+x+\cdots+x^n)=1-x^{n+1}$ holds in every ring.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The series converges, since $\|x^n\|\le\|x\|^n$. Let $n\to\infty$ in the formula above, and in the one with the factors exchanged.
+
+  *Step 2.* Part (b) holds. Let $a$ be invertible and $\|h\|\le\frac1{2\|a^{-1}\|}$. Then $a-h=a(1-a^{-1}h)$ is invertible with the inverse $\sum_n(a^{-1}h)^na^{-1}$. It differs from $a^{-1}$ by at most $\sum_{n\ge1}\|a^{-1}h\|^n\|a^{-1}\|\le2\|a^{-1}\|^2\|h\|$.
+
+  *Step 3.* The limit in (c) exists and is the infimum. Let $r$ be the infimum and $\varepsilon>0$. Choose $m$ with $\|a^m\|\le(r+\varepsilon)^m$. For $n=qm+s$ with $0\le s<m$ we have $\|a^n\|\le(r+\varepsilon)^{qm}\|a\|^s$. The $n$-th root of the right side tends to $r+\varepsilon$.
+
+  *Step 4.* If $|\lambda|>r(a)$, the series $\sum\lambda^{-n-1}a^n$ converges, since $\|a^n\|\le\rho^n$ for large $n$ with some $\rho<|\lambda|$. Its sum is the inverse of $\lambda-a$, as in the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.banach-algebras.algebra
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Near the identity
+- id: s2
+  output: Part (b) holds.
+  title: Near an invertible element
+  after:
+  - s1
+- id: s3
+  output: The limit in (c) exists and is the infimum.
+  title: The radius
+- id: s4
+  output: If $|\lambda|>r(a)$, the series $\sum\lambda^{-n-1}a^n$ converges, since $\|a^n\|\le\rho^n$ for large
+    $n$ with some $\rho<|\lambda|$.
+  title: Large numbers
+  after:
+  - s3

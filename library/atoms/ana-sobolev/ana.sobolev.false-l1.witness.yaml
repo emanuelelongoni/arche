@@ -1,0 +1,26 @@
+id: ana.sobolev.false-l1.witness
+kind: witness
+cluster: ana-sobolev
+status: draft
+title: One bump
+gist: Far away the transform of a positive bump decreases only like one over the distance, and this is not integrable.
+body: |-
+  Let $f\in\mathcal D(\mathbb R)$ with $f\ge0$, $f(y)=0$ for $|y|\ge1$ and $\int f=1$. For $x>1$
+  $$Hf(x)=\frac1\pi\int\frac{f(y)}{x-y}\,dy\ge\frac1{\pi(x+1)},$$
+  since $0<x-y\le x+1$ for $|y|\le1$. So $\int_1^\infty|Hf|=\infty$.
+
+  *What is true*
+
+  $\|Hf\|_1$ is infinite for every $f\in\mathcal D(\mathbb R)$ with $\int f\ne0$, since $x\,Hf(x)\to\frac1\pi\int f$ for $x\to\infty$. For $\int f=0$ the function $Hf$ decreases like $\frac1{x^2}$ and is integrable. For all integrable functions there is the weak bound with $\frac{13}t\|f\|_1$. The number $\frac1{\pi(x+1)}$ shows that it is of the right order: the set where $|Hf|>t$ has a length of at least about $\frac1{\pi t}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: ana.sobolev.false-l1
+requires:
+- atom: ana.sobolev.false-l1
+  capability: read
+  reason: Test the claim on one function.
+parts:
+- id: what-is-true
+  title: What is true

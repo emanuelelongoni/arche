@@ -1,0 +1,63 @@
+id: nt.approx.liouville.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: A nonzero fraction with a bounded denominator
+gist: At a fraction the polynomial has a value of at least one over the power of the denominator, and near its root
+  it is small.
+body: |-
+  *The idea*
+
+  The number $f(p/q)$ is a fraction with the denominator $q^d$ and is not $0$. So it cannot be smaller than $1/q^d$. If $p/q$ is close to the root $\alpha$, then $f(p/q)$ is at most a constant times the distance.
+
+  *The argument*
+
+  *Step 1.* We have $|f(\frac pq)|\ge\frac1{q^d}$ for all integers $p$ and $q\ge1$. The number $q^df(\frac pq)$ is an integer, because $f$ has integer coefficients and degree $d$. It is not $0$, because $f$ has no rational root.
+
+  *Step 2.* There is $K\ge1$ with $|f(x)|\le K|x-\alpha|$ for all $x$ with $|x-\alpha|\le1$. Let $K\ge1$ be a bound for $|f'|$ on the interval from $\alpha-1$ to $\alpha+1$, and use the mean value theorem with $f(\alpha)=0$.
+
+  *Step 3.* The claim holds with $c=\frac1K$. If $|\alpha-\frac pq|>1$, the claim is clear, since $\frac c{q^d}\le1$. Otherwise the first two steps give $\frac1{q^d}\le|f(\frac pq)|\le K|\alpha-\frac pq|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.liouville
+requires:
+- atom: nt.approx.liouville
+  capability: read
+  reason: Know the conditions on the polynomial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|f(\frac pq)|\ge\frac1{q^d}$ for all integers $p$ and $q\ge1$.
+  title: A lower bound for the value
+- id: s2
+  output: There is $K\ge1$ with $|f(x)|\le K|x-\alpha|$ for all $x$ with $|x-\alpha|\le1$.
+  title: An upper bound for the value
+- id: s3
+  output: The claim holds with $c=\frac1K$.
+  title: Combine the bounds
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The coefficients of $f$ are integers.
+  used_in:
+  - s1
+- hypothesis: $f$ has no rational root.
+  used_in:
+  - s1
+- hypothesis: $f(\alpha)=0$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Approximation/Liouville.lean
+  declaration: Arche.Lessons.Approximation.Liouville.inequality
+  scope: Clearing denominators bounds the nonzero polynomial value below, and a derivative bound on the interval
+    of radius one about the root gives the mean-value estimate and reciprocal constant for every integer numerator
+    and positive integer denominator. The companion theorem algebraicBound clears the minimal polynomial's denominators
+    for the degree at least two corollary.

@@ -2,12 +2,26 @@ id: ring.left-identity.false-inference.witness
 kind: witness
 cluster: ring-identities
 status: draft
+title: The last inference fails modulo two
+gist: Modulo two, $be-b-e=e$ can hold even when $be$ is zero and $e$ is one.
 refutes: ring.left-identity.false-inference
 body: |-
-  **Make the earlier step succeed.** In the ring of residues modulo two,
-  1 is a left identity and any left identity u satisfies u = u·1 = 1.
-  Take e = 1 and b = 0. Then be − b − e = −1 = 1, so the proposed element
-  really does fix every a on the left. Yet be = 0 ≠ 1 = e.
+  *The idea*
+
+  To test the inference separately, make the earlier identity test succeed. Modulo two the minus sign has no effect, but zero still differs from one.
+
+  *The argument*
+
+  *Step 1.* The ring $\mathbb Z/2\mathbb Z$ has a unique left identity. The element $1$ works and any left identity $u$ satisfies $u=u\cdot1=1$.
+
+  *Step 2.* The premise holds. For $e=1$ and $b=0$ we obtain $be-b-e=-1=1=e$, so the proposed element fixes every $a$ on the left.
+
+  *Step 3.* The conclusion fails because $be=0\ne1=e$. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
 steps:
 - id: uniqueness
   output: Modulo two, 1 fixes everything on the left and any left identity fixes 1.

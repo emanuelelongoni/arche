@@ -1,0 +1,38 @@
+id: x.ana.approx.table.solution
+kind: solution
+cluster: ana-approximation
+status: draft
+title: One eighth of the square of the step
+gist: The product of the distances from two neighbouring nodes is at most a quarter of the square of the step.
+body: |-
+  *The answer*
+
+  The error is at most $0.000039$. For $10^{-6}$ steps of $0.16^\circ$ are small enough.
+
+  *The argument*
+
+  *Step 1.* The error is at most $\frac{h^2}8$, where $h$ is the step in radians. By [[ana.approx.interpolation]] for $n=1$ it is at most $\frac12\max|\sin''|\cdot(x-x_0)(x_1-x)$, and the product is at most $\frac{h^2}4$. For $h=\frac\pi{180}=0.017453$ this is $0.0000381$. The condition $\frac{h^2}8\le10^{-6}$ is $h\le0.002828$, that is $0.162^\circ$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.ana.approx.table
+requires:
+- atom: ana.approx.interpolation
+  capability: apply
+  reason: Bound the error by the second derivative.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The error is at most $\frac{h^2}8$, where $h$ is the step in radians.
+  title: The error
+lean:
+  path: lean/Arche/Lessons/Approximation/Table.lean
+  declaration: Arche.Lessons.Approximation.Table.table
+  scope: Two Rolle steps specialize linear interpolation to sine, giving the squared radian step divided by eight
+    and both stated error guarantees. The exact cutoff for this bound is the square root of 0.000008 radians, with
+    rounded decimal equalities omitted.

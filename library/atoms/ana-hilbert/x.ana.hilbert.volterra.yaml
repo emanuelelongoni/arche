@@ -1,0 +1,22 @@
+id: x.ana.hilbert.volterra
+kind: problem
+cluster: ana-hilbert
+status: draft
+title: An operator that dies out
+gist: Show that repeated integration makes every function small faster than any power.
+body: On the complex space $L^2([0,1])$ let $(Vf)(s)=\int_0^sf(t)\,dt$. Show that $V-\lambda$ has a bounded inverse
+  for each $\lambda\ne0$, but not for $\lambda=0$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hilbert.spectrum
+  capability: read
+  reason: Know the formula for the radius of the spectrum.
+exercises:
+- atom: ana.hilbert.spectrum
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

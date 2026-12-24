@@ -1,0 +1,26 @@
+id: geo.projective.moulton
+kind: statement
+cluster: geo-projective
+status: draft
+title: The Moulton plane
+gist: Lines with negative slope that are broken at the vertical axis give a plane in which the theorem of Desargues
+  is false.
+body: |-
+  Take the points of $\mathbb R^2$, and as lines the vertical lines and for $m,b\in\mathbb R$ the sets of all $(x,y)$ with $y=b+g_m(x)$, where
+  $$g_m(x)=\begin{cases}mx&\text{if }m\ge0\text{ or }x\le0,\\2mx&\text{if }m<0\text{ and }x>0.\end{cases}$$
+  So lines with a negative slope become twice as steep where they cross the vertical axis.
+
+  (a) This is an affine plane.
+
+  (b) The theorem of Desargues is false in this plane, and also in its completion. So the completion is a projective plane that is not a plane over a field.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.completion
+  capability: read
+  reason: Know affine planes and their completion.
+- atom: geo.plane.desargues
+  capability: read
+  reason: Know the theorem of Desargues.

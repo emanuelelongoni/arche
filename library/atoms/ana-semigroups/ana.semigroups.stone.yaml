@@ -1,0 +1,22 @@
+id: ana.semigroups.stone
+kind: statement
+cluster: ana-semigroups
+status: draft
+title: Stone's theorem
+gist: Continuous groups of unitary operators correspond exactly to self-adjoint operators.
+body: |-
+  Let $H$ be a complex Hilbert space. A linear map $A$ from a dense subspace $D(A)$ to $H$ is *self-adjoint* if $D(A)$ is the set of all $y\in H$ for which there is $z\in H$ with $\langle Ax,y\rangle=\langle x,z\rangle$ for all $x\in D(A)$, and $z=Ay$ for these $y$.
+
+  A *unitary group* is a family of unitary maps $U(t):H\to H$, $t\in\mathbb R$, with $U(s+t)=U(s)U(t)$ and $U(t)x\to x$ for $t\to0$, for all $x$.
+
+  (a) If $U$ is a unitary group, there is exactly one self-adjoint $A$ such that $iA$ is the generator of $U(t)$, $t\ge0$.
+
+  (b) For each self-adjoint $A$ there is exactly one unitary group for which $iA$ is the generator. One writes $U(t)=e^{itA}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.semigroups.hille-yosida
+  capability: read
+  reason: Know generators and their characterisation.

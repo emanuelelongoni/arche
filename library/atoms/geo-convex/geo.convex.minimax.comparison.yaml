@@ -1,0 +1,21 @@
+id: geo.convex.minimax.comparison
+kind: comparison
+cluster: geo-convex
+status: draft
+title: Computing the strategies or proving that they exist
+gist: One proof hands the game to linear programming, and the other finds a strategy as the normal vector of a hyperplane.
+body: |-
+  The proof by duality [[geo.convex.minimax.proof-by-duality]] shows that solving a game is the same as solving a linear program. The strategies come out of the calculation, and for a matrix of rational numbers they are rational.
+
+  The proof by separation [[geo.convex.minimax.proof-by-separation]] uses little about the function $p^{\mathsf T}Aq$. It carries over to games with infinitely many pure strategies, where there is no finite system of inequalities to solve. It also gives the best picture of why mixing helps: the set of lists that can be enforced becomes convex.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- geo.convex.minimax.proof-by-duality
+- geo.convex.minimax.proof-by-separation
+requires:
+- atom: geo.convex.minimax
+  capability: read
+  reason: Know what the value of a matrix game is.

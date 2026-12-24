@@ -1,0 +1,26 @@
+id: ana.several-complex.cauchy
+kind: statement
+cluster: ana-several-complex
+status: draft
+title: Holomorphic functions of several variables
+gist: A continuous function that is holomorphic in each variable is given by an integral over a torus and by a power
+  series.
+body: |-
+  Let $U\subseteq\mathbb C^n$ be open. A function $f:U\to\mathbb C$ is *holomorphic* if it is continuous and holomorphic in each variable when the others are fixed. For $a\in\mathbb C^n$ and $r>0$ let $\overline D=\{z:|z_j-a_j|\le r\text{ for all }j\}$ be a closed polydisc in $U$, and $D$ its interior.
+
+  (a) (Cauchy) For $z\in D$
+  $$f(z)=\frac1{(2\pi i)^n}\int_{|\zeta_1-a_1|=r}\cdots\int_{|\zeta_n-a_n|=r}\frac{f(\zeta)}{(\zeta_1-z_1)\cdots(\zeta_n-z_n)}\,d\zeta_n\cdots d\zeta_1.$$
+
+  (b) In $D$ the function is the sum of a power series $\sum_{k\in\mathbb N^n}c_k(z-a)^k$, which converges absolutely, where $(z-a)^k=\prod(z_j-a_j)^{k_j}$. If $|f|\le M$ on $\overline D$, then $|c_k|\le Mr^{-|k|}$ with $|k|=k_1+\cdots+k_n$. So $f$ is smooth.
+
+  (c) If $U$ is connected and $f=0$ on a nonempty open subset of $U$, then $f=0$.
+
+  (Hartogs showed that the continuity follows from the other condition. This is not used here.)
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.cauchy-formula
+  capability: read
+  reason: Know the formula in one variable.

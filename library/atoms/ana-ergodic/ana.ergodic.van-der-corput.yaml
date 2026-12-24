@@ -1,0 +1,18 @@
+id: ana.ergodic.van-der-corput
+kind: statement
+cluster: ana-ergodic
+status: draft
+title: Van der Corput's lemma
+gist: If a sequence of vectors is on average perpendicular to each of its shifts, its means tend to zero.
+body: |-
+  Let $u_1,u_2,\ldots$ be a bounded sequence in a Hilbert space. Suppose that for every $h\ge1$
+  $$\frac1N\sum_{n=1}^N\langle u_{n+h},u_n\rangle\to0\qquad(N\to\infty).$$
+  Then $\frac1N\sum_{n=1}^Nu_n\to0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: Know the scalar product and the norm of a Hilbert space.

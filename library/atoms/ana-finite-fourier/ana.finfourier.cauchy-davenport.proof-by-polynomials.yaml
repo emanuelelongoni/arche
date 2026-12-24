@@ -1,0 +1,56 @@
+id: ana.finfourier.cauchy-davenport.proof-by-polynomials
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: A polynomial that vanishes too often
+gist: If there were few sums, a polynomial of small degree would vanish on the whole grid, although its leading
+  coefficient is not zero.
+body: |-
+  *The idea*
+
+  Suppose all sums lie in a small set $C$. The polynomial $\prod_{c\in C}(x+y-c)$ vanishes for all $x\in A$ and $y\in B$. Its coefficients at the highest powers are binomial coefficients. An interpolation formula computes one of them from the values on $A\times B$, so it would be $0$.
+
+  *The argument*
+
+  We calculate in the field $F=\mathbb Z/p$.
+
+  *Step 1.* Let $|A|=k$ and $|B|=l$, and let $h\in F[x,y]$ have total degree at most $k+l-2$; then the coefficient of $x^{k-1}y^{l-1}$ in $h$ is
+  $$\sum_{a\in A}\sum_{b\in B}\frac{h(a,b)}{\prod_{a'\in A,\,a'\ne a}(a-a')\,\prod_{b'\in B,\,b'\ne b}(b-b')}.$$
+  By Lagrange interpolation a polynomial $g(x)$ of degree less than $k$ is the sum of $g(a)\prod_{a'\ne a}\frac{x-a'}{a-a'}$ over $a\in A$. Compare the coefficients of $x^{k-1}$: the sum of $\frac{a^i}{\prod_{a'\ne a}(a-a')}$ over $a\in A$ is $0$ for $0\le i<k-1$ and $1$ for $i=k-1$. The same holds for $B$. So for $h=x^iy^j$ the double sum is $1$ for $(i,j)=(k-1,l-1)$, and it is $0$ if $i<k-1$ or $j<l-1$. No other monomials occur, because $i+j\le k+l-2$.
+
+  *Step 2.* The inequality holds. We may assume $|A|+|B|\le p+1$, since otherwise we can remove elements from $B$ until $|A|+|B|=p+1$; as $|A|\le p$, an element remains. Suppose $|A+B|\le|A|+|B|-2=k+l-2$. Choose $C\subseteq F$ with $A+B\subseteq C$ and $|C|=k+l-2$, and let $h=\prod_{c\in C}(x+y-c)$. It vanishes on $A\times B$. By the first step the coefficient of $x^{k-1}y^{l-1}$ is $0$. But the terms of the highest degree in $h$ are those of $(x+y)^{k+l-2}$, so the coefficient is $\binom{k+l-2}{k-1}$. It is not divisible by $p$, because $k+l-2<p$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.cauchy-davenport
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $|A|=k$ and $|B|=l$, and let $h\in F[x,y]$ have total degree at most $k+l-2$; then the coefficient
+    of $x^{k-1}y^{l-1}$ in $h$ is $\sum_{a\in A}\sum_{b\in B}\frac{h(a,b)}{\prod_{a'\in A,\,a'\ne a}(a-a')\,\prod_{b'\in
+    B,\,b'\ne b}(b-b')}$.
+  title: Extract a coefficient from values
+- id: s2
+  output: The inequality holds.
+  title: Too few sums are impossible
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A$ and $B$ are not empty.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/FiniteFourier/SumsetPolynomial.lean
+  declaration: Arche.Lessons.FiniteFourier.SumsetPolynomial.sumset
+  scope: Lagrange moments extract the top coefficient of the vanishing product by expanding powers of x+y, and the
+    factorial identity excludes divisibility by p after trimming B. The lemma intervals proves equality for nonempty
+    initial intervals.

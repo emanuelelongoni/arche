@@ -1,0 +1,22 @@
+id: ring.maps.preimage-ideal
+kind: statement
+cluster: ring-maps
+status: draft
+title: Pulling back a two-sided ideal
+gist: Inverse images of two-sided ideals are two-sided ideals.
+body: Let $f:R\to S$ be a unital map of rings with identity. If $J$ is a two-sided ideal in $S$, then $f^{-1}(J)=\{x\in
+  R:f(x)\in J\}$ is a two-sided ideal in $R$.
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Use the ring laws to test membership after mapping into $J$.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Read the inverse image of $J$ as a subset of the source.
+- atom: ring.split.ideals
+  capability: read
+  reason: Specify the closure tests on $J$.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []

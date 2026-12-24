@@ -1,0 +1,22 @@
+id: x.lin.inequalities.determinant
+kind: problem
+cluster: lin-inequalities
+status: draft
+title: Determinant and diagonal
+gist: Compare the product of the eigenvalues of a positive matrix with the product of its diagonal entries.
+body: Let $A$ be a positive definite Hermitian matrix with the diagonal entries $d_1,\ldots,d_n$. Show that $\det
+  A\le d_1\cdots d_n$, and that $\sum_i\frac1{d_i}\le\operatorname{tr}(A^{-1})$. When is there equality?
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.inequalities.schur-horn
+  capability: read
+  reason: Compare diagonal and eigenvalues.
+exercises:
+- atom: lin.inequalities.schur-horn
+  capability: select
+cue: unnamed
+difficulty:
+- idea

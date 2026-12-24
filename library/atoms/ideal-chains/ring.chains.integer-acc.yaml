@@ -2,7 +2,8 @@ id: ring.chains.integer-acc
 kind: statement
 cluster: ideal-chains
 status: draft
-body: The ring of integers satisfies ACC on ideals.
+body: The ring of integers satisfies ACC on ideals. That is, for $I_0\subseteq I_1\subseteq\cdots$ in $\mathbb Z$
+  there exists $n$ such that $I_m=I_n$ whenever $m\ge n$.
 source:
   path: library/sources/R.p183-186.chains.json
   part: integer-acc
@@ -12,3 +13,5 @@ requires:
 - atom: ring.chains.conditions
   capability: read
   reason: Interpret ACC on the ideals of ℤ.
+title: Ascending chains of integer ideals
+gist: Each ascending sequence of ideals in the integers has a constant tail.

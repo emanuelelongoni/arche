@@ -1,0 +1,55 @@
+id: top.sheaves.spec.proof
+kind: proof
+cluster: top-sheaves
+status: draft
+title: A partition of unity made of powers
+gist: If the sets cover everything, one is a combination of powers of the given elements, and this combination glues.
+body: |-
+  *The idea*
+
+  For continuous functions one glues with functions $\chi_i$ that add up to $1$. Here elements $b_if_i^N$ with the sum $1$ play this role.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $D(g)\subseteq D(f)$, every prime ideal that contains $f$ contains $g$. So $g^k=af$ for some $k\ge1$ and $a\in R$. So $f$ has an inverse in $R_g$, and the map $R\to R_g$ extends in exactly one way to $R_f$.
+
+  *Step 2.* Part (b) holds. We may replace $R$ by $R_f$, so let $f=1$ and $X=\bigcup D(f_i)$. For every $N$ we have $X=\bigcup D(f_i^N)$, so no prime ideal contains all $f_i^N$. So $1=\sum_ib_if_i^N$ with $b_i\in R$. For the uniqueness let $s\in R$ have the image $0$ in all $R_{f_i}$. Then $f_i^Ns=0$ for a common $N$, and $s=\sum b_if_i^Ns=0$. For the existence let $s_i=\frac{a_i}{f_i^n}$ with a common $n$. As $s_i$ and $s_j$ agree in $R_{f_if_j}$, there is a common $k$ with $(f_if_j)^k(f_j^na_i-f_i^na_j)=0$. Put $a_i'=f_i^ka_i$ and $N=n+k$. Then $s_i=\frac{a_i'}{f_i^N}$ and $f_j^Na_i'=f_i^Na_j'$. With $1=\sum b_jf_j^N$ let $s=\sum_jb_ja_j'$. Then
+  $$f_i^Ns=\sum_jb_jf_i^Na_j'=\sum_jb_jf_j^Na_i'=a_i'.$$
+  So $s$ has the image $s_i$ in $R_{f_i}$.
+
+  *Step 3.* The sheaf in (c) exists and is unique. For open $U$ let $\mathcal O(U)$ be the set of all families $(s_D)$ with $s_D\in\mathcal O(D)=R_f$, one for each $D=D(f)\subseteq U$, that are compatible with the restrictions in (a). For $U=D(f)$ the family is determined by $s_U$. A cover of $D(f)$ by sets $D(f_i)$ always has a finite part that is a cover, because $1$ is a finite combination in $R_f$. So by (b) the sheaf condition holds for covers of sets $D(f)$ by such sets, and so for all covers, since the $D(f)$ form a base with $D(f)\cap D(g)=D(fg)$. In every sheaf with the given values the sections over $U$ correspond to these families.
+
+  *Step 4.* The stalk at $P$ is $R_P$. The sets $D(f)$ with $f\notin P$ are the small neighbourhoods of $P$. A germ is given by $\frac a{f^n}$ with $f\notin P$, and it defines an element of $R_P$. This map is surjective. If $\frac a{f^n}=0$ in $R_P$, then $ga=0$ with $g\notin P$, and the section is $0$ on $D(fg)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: top.sheaves.spec
+requires:
+- atom: ring.spec.closed
+  capability: apply
+  reason: Turn a cover into a combination that gives one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Restriction
+- id: s2
+  output: Part (b) holds.
+  title: Gluing
+  after:
+  - s1
+- id: s3
+  output: The sheaf in (c) exists and is unique.
+  title: The sheaf
+  after:
+  - s2
+- id: s4
+  output: The stalk at $P$ is $R_P$.
+  title: Stalks
+  after:
+  - s3

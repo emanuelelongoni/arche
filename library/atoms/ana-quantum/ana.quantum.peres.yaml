@@ -1,0 +1,22 @@
+id: ana.quantum.peres
+kind: statement
+cluster: ana-quantum
+status: draft
+title: A test for entanglement
+gist: Transposing only one part of a state can reveal that the state is not a mixture of product states.
+body: |-
+  (Peres) A state $\rho$ on $\mathbb C^m\otimes\mathbb C^n$ is *separable* if $\rho=\sum_kp_k\,\rho_k\otimes\tau_k$ with states $\rho_k,\tau_k$ and $p_k\ge0$; otherwise it is *entangled*. Let $\rho^\Gamma$ be the image of $\rho$ under the map that transposes the second factor, $S\otimes T\mapsto S\otimes T^{\mathsf T}$.
+
+  (a) If $\rho$ is separable, then $\rho^\Gamma\ge0$.
+
+  (b) For $0\le p\le1$ let $\rho_p=p\,\Phi\Phi^*+\frac{1-p}4$ on $\mathbb C^2\otimes\mathbb C^2$. If $p>\frac13$, then $\rho_p$ is entangled.
+
+  The converse of (a) is true for $m=2$, $n\le3$, but not in general. This is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.quantum.kraus
+  capability: read
+  reason: Know that the transposition is not completely positive.

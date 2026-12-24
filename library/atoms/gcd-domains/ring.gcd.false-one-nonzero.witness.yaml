@@ -1,0 +1,50 @@
+id: ring.gcd.false-one-nonzero.witness
+kind: witness
+cluster: gcd-domains
+status: draft
+title: Two gcds with the same complement
+gist: Both integer gcds of $2,0$ are sent to zero.
+body: |-
+  *The idea*
+
+  A nonzero divisor of a zero product has only one possible complement. Keeping one input nonzero guarantees the divisor can be cancelled but does nothing to keep the complement nonzero.
+
+  *The argument*
+
+  *Step 1.* By the gcd test [[ring.gcd.extrema]], $2$ and $-2$ are distinct gcds of $2,0$ in the integers. The integers form a domain by [[ring.forced.domain]] and $2\ne0$. Every integer divides $0$, so the common divisors are just the divisors of $2$, namely $1,-1,2,-2$. Indeed, a nonzero integer factor of $2$ has absolute value at most $2$. All four divide both $2$ and $-2$.
+
+  *Step 2.* The map fails to be injective even on gcds. By [[ring.gcd.inside-product]] the target contains only $0$, since every multiple of $0$ equals $0$. Both $2\cdot0$ and $(-2)\cdot0$ are zero, so both complements are $0$. The proposed inverse would have to divide $0$ by $0$, for which no unique quotient exists. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use the integers as a nontrivial domain.
+- atom: ring.gcd.inside-product
+  capability: read
+  reason: Evaluate the image set using the zero product bound.
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Test both signs of the gcd for the pair with a zero entry.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: source
+  title: Find two gcds
+  output: $2$ and $-2$ are distinct gcds of $2,0$ in the integers.
+- id: collapse
+  title: Compute the complements
+  output: The map identifies those two gcds.
+  after:
+  - source
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.zeroPair
+  scope: The declaration checks the nonzero input, the full divisor and target sets, two gcds and failure of
+    injectivity on both the divisor and gcd subtypes.
+refutes: ring.gcd.false-one-nonzero

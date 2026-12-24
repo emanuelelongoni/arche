@@ -1,0 +1,22 @@
+id: ana.integral.riemann
+kind: definition
+cluster: ana-integral
+status: draft
+title: The Riemann integral
+gist: Enclose the area under a graph between sums of rectangles from below and from above.
+body: |-
+  Let $a<b$ and let $f:[a,b]\to\mathbb R$ be bounded. A *partition* $P$ of $[a,b]$ consists of points $a=x_0<x_1<\cdots<x_n=b$. Let $m_i$ and $M_i$ be the greatest lower and the least upper bound of $f$ on $[x_{i-1},x_i]$. The *lower sum* and the *upper sum* are
+  $$L(f,P)=\sum_{i=1}^nm_i(x_i-x_{i-1}),\qquad U(f,P)=\sum_{i=1}^nM_i(x_i-x_{i-1}).$$
+  A further point in the partition does not decrease the lower sum and does not increase the upper sum. Two partitions have a common refinement, so $L(f,P)\le U(f,Q)$ for all $P$ and $Q$.
+
+  The function $f$ is *integrable* if the least upper bound of all lower sums equals the greatest lower bound of all upper sums. This number is the *integral* $\int_a^bf(x)\,dx$. Equivalently, for every $\varepsilon>0$ there is a partition with $U(f,P)-L(f,P)<\varepsilon$. A number that lies between $L(f,P)$ and $U(f,P)$ for every $P$ is then the integral.
+
+  One also puts $\int_a^af=0$ and $\int_b^af=-\int_a^bf$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.line.supremum
+  capability: read
+  reason: Know least upper and greatest lower bounds.

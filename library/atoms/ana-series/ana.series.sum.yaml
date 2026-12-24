@@ -1,0 +1,20 @@
+id: ana.series.sum
+kind: definition
+cluster: ana-series
+status: draft
+title: Infinite series
+gist: An infinite sum is the limit of its finite beginnings.
+body: |-
+  Let $a_1,a_2,a_3,\ldots$ be real or complex numbers. The *partial sums* are $S_n=a_1+a_2+\cdots+a_n$. The series $\sum a_n$ *converges* to $S$ if $S_n\to S$, and then we write $\sum_{n=1}^\infty a_n=S$. Otherwise it *diverges*. A series may also begin with another index.
+
+  By Cauchy's criterion [[ana.line.cauchy]] the series converges if and only if for every $\varepsilon>0$ there is $N$ with $|a_{m+1}+\cdots+a_n|<\varepsilon$ for all $n>m\ge N$. In particular $a_n\to0$ if the series converges.
+
+  The series *converges absolutely* if $\sum|a_n|$ converges. If all $a_n\ge0$, the partial sums increase, and the series converges exactly when they are bounded.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.line.cauchy
+  capability: read
+  reason: Know Cauchy's criterion for sequences.

@@ -1,0 +1,68 @@
+id: lin.operator.diagonalisable.proof-by-interpolation
+kind: proof
+cluster: lin-operator
+status: draft
+title: Projections from interpolation
+gist: The polynomials that pick out one of several points pick out one of several eigenspaces.
+body: |-
+  *The idea*
+
+  For different numbers $\lambda_1,\ldots,\lambda_k$ there is a polynomial that is $1$ at $\lambda_i$ and $0$ at the others. Evaluated at $T$ it gives the projection onto the eigenspace of $\lambda_i$. So the components of a vector can be written down.
+
+  *The argument*
+
+  *Step 1.* If $V$ has a basis of eigenvectors, the minimal polynomial is a product of different linear factors. The product of the factors $t-\lambda$, taken once for each eigenvalue of a basis vector, kills the basis. The minimal polynomial divides it.
+
+  *Step 2.* For $k\ge1$ and different $\lambda_1,\ldots,\lambda_k$, the polynomials $L_i=\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j}$ satisfy $L_1+\cdots+L_k=1$. The difference $L_1+\cdots+L_k-1$ has degree less than $k$. It vanishes at $\lambda_1,\ldots,\lambda_k$, because $L_i(\lambda_i)=1$ and $L_i(\lambda_j)=0$ for $j\ne i$. A nonzero polynomial has at most as many roots as its degree, so the difference is $0$.
+
+  *Step 3.* If $f=(t-\lambda_1)\cdots(t-\lambda_k)$ vanishes at $T$ and the $\lambda_i$ are different, then $V$ has a basis of eigenvectors. For $k=0$ we have $f=1$, so $V=\{0\}$ and the empty basis will do. Let $k\ge1$. For every $v$ the second step gives $v=L_1(T)v+\cdots+L_k(T)v$. The polynomial $(t-\lambda_i)L_i$ is a constant multiple of $f$, so $(T-\lambda_i)L_i(T)v=0$. So each summand is $0$ or an eigenvector. The eigenvectors span $V$, and a basis can be chosen among them.
+
+  *Step 4.* It is enough that some product of different linear factors vanishes, and diagonalisability passes to invariant subspaces. Both follow from the third step, since a polynomial that vanishes at $T$ vanishes at every restriction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.diagonalisable
+requires:
+- atom: lin.charpoly.polynomials
+  capability: apply
+  reason: Compute with polynomials in $T$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $V$ has a basis of eigenvectors, the minimal polynomial is a product of different linear factors.
+  title: A basis of eigenvectors gives different factors
+- id: s2
+  output: For $k\ge1$ and different $\lambda_1,\ldots,\lambda_k$, the polynomials $L_i=\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j}$
+    satisfy $L_1+\cdots+L_k=1$.
+  title: The interpolation polynomials
+- id: s3
+  output: If $f=(t-\lambda_1)\cdots(t-\lambda_k)$ vanishes at $T$ and the $\lambda_i$ are different, then $V$ has
+    a basis of eigenvectors.
+  title: Every vector is a sum of eigenvectors
+  after:
+  - s2
+- id: s4
+  output: It is enough that some product of different linear factors vanishes, and diagonalisability passes to invariant
+    subspaces.
+  title: The two additions
+  after:
+  - s3
+hypotheses:
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The numbers $\lambda_i$ are different.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Operator/Diagonal.lean
+  declaration: Arche.Lessons.Operator.Diagonal.byInterpolation
+  scope: After the basis argument, degree and values give the Lagrange identity. Evaluating it and extracting a
+    basis proves the converse for any annihilating product, including the empty product, and restriction preserves
+    the criterion.

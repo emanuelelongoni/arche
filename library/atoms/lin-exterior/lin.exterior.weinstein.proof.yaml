@@ -1,0 +1,59 @@
+id: lin.exterior.weinstein.proof
+kind: proof
+cluster: lin-exterior
+status: draft
+title: Clearing either corner
+gist: One block matrix is made triangular in two ways.
+body: |-
+  *The idea*
+
+  The matrix $\begin{pmatrix}I&-A\\B&I\end{pmatrix}$ contains both products. Clearing the lower left block leaves $I+BA$, and clearing the upper right block leaves $I+AB$.
+
+  *The argument*
+
+  *Step 1.* We have $\det(I_m+AB)=\det(I_n+BA)$. Let $M=\begin{pmatrix}I_m&-A\\B&I_n\end{pmatrix}$. Then
+  $$\begin{pmatrix}I&0\\-B&I\end{pmatrix}M=\begin{pmatrix}I&-A\\0&I+BA\end{pmatrix},\qquad\begin{pmatrix}I&A\\0&I\end{pmatrix}M=\begin{pmatrix}I+AB&0\\B&I\end{pmatrix}.$$
+  The factors on the left have determinant $1$. By [[lin.exterior.multiplicative]] and [[lin.exterior.block-triangular]] both sides of the claim are $\det M$.
+
+  *Step 2.* We have $t^n\det(tI_m+AB)=t^m\det(tI_n+BA)$ in $R[t]$. Work first in the ring of polynomials in $t$ and $t^{-1}$, where $t$ is invertible. There $\det(tI_m+AB)=t^m\det(I_m+(t^{-1}A)B)$ and $\det(tI_n+BA)=t^n\det(I_n+B(t^{-1}A))$. By the first step the two determinants on the right are equal. The ring $R[t]$ is contained in the larger ring. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.weinstein
+requires:
+- atom: lin.exterior.block-triangular
+  capability: apply
+  reason: Evaluate triangular block matrices.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Multiply by matrices of determinant one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\det(I_m+AB)=\det(I_n+BA)$.
+  title: The first identity
+- id: s2
+  output: We have $t^n\det(tI_m+AB)=t^m\det(tI_n+BA)$ in $R[t]$.
+  title: The identity with a variable
+  after:
+  - s1
+hypotheses:
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: The determinant of one block matrix is found by clearing either corner.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Exterior/Exchange.lean
+  declaration: Arche.Lessons.Exterior.Exchange.weinstein
+  scope: Performs both unit triangular eliminations and applies the resulting rectangular identity after inverting
+    the indeterminate in Laurent polynomials. Injectivity of the polynomial embedding gives the weighted identity.

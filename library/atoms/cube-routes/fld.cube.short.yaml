@@ -2,14 +2,16 @@ id: fld.cube.short
 kind: refuted-claim
 cluster: cube-routes
 status: draft
-body: The one-step radical field K already contains the full splitting field E.
+body: Let $a=\sqrt[3]2$ be real and $K=\mathbb Q(a)$ inside $\mathbb C$ [[fld.cube.setup]]. The claim
+  is that the one-step radical field [[fld.cube.radical]] $K$ already contains the full splitting field
+  $E$ of $X^3-2$ over $\mathbb Q$ [[fld.cube.closure]].
 source:
   path: library/sources/F.p147-150.cube.json
   part: short
 requires:
 - atom: fld.cube.setup
   capability: read
-  reason: Use the cubic, ambient complex numbers and real K.
+  reason: Keep K inside the real numbers when testing containment of the complex roots.
 - atom: fld.cube.radical
   capability: read
   reason: Read a³ = 2 as a single step.
@@ -18,3 +20,5 @@ requires:
   reason: Identify what generation by all three roots would require.
 references:
 - arche.cube.missing.answer
+title: Does the real radical supply all the cubic roots?
+gist: Adjoining the real cube root of two alone does not give the splitting field of its cubic.

@@ -1,0 +1,44 @@
+id: ring.maps.false-sum-ideal.witness
+kind: witness
+cluster: ring-maps
+status: draft
+title: The diagonal in a product of integer rings
+gist: The diagonal remains a proper subring after adding the zero ideal.
+body: |-
+  *The idea*
+
+  Adding zero leaves a subring unchanged. The diagonal has to use the same integer in both coordinates, while the ambient ring permits independent choices. That makes the diagonal a proper subring containing the identity.
+
+  *The argument*
+
+  *Step 1.* In $R=\mathbb Z\times\mathbb Z$ the sum of the diagonal $S$ and $I=\{(0,0)\}$ is $S$. The integer multiples of $1_R=(1,1)$ are exactly the pairs $(a,a)$ with $a\in\mathbb Z$. These pairs form a subring because all operations act coordinatewise. Adding the zero ideal changes no pair.
+
+  *Step 2.* The sum is not an ideal. The element $(1,0)$ lies outside the diagonal, so $S+I\ne R$. By [[ring.maps.subring-sum]] this rules out the ideal property. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.subring-sum
+  capability: apply
+  reason: Rule out absorption for a proper sum containing the identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: sum
+  title: Choose the smallest unital subring
+  output: In $R=\mathbb Z\times\mathbb Z$ the sum of the diagonal $S$ and $I=\{(0,0)\}$ is $S$.
+- id: proper
+  title: Separate the two coordinates
+  output: The sum is not an ideal.
+  after:
+  - sum
+lean:
+  path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
+  declaration: Arche.Rings.IsomorphismFamily.diagonal
+  scope: failure uses Subring.mem_bot to represent the diagonal by integer casts and excludes the pair (1,0).
+    diagonal applies subringSum.
+refutes: ring.maps.false-sum-ideal

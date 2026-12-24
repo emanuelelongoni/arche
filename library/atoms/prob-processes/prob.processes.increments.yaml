@@ -1,0 +1,21 @@
+id: prob.processes.increments
+kind: statement
+cluster: prob-processes
+status: draft
+title: Independent increments
+gist: The numbers of events in disjoint intervals are independent and have Poisson distributions, and this describes
+  the process completely.
+body: |-
+  Let $\lambda>0$.
+
+  (a) For the Poisson process with the rate $\lambda$ and $0=t_0<t_1<\cdots<t_m$ the variables $N_{t_j}-N_{t_{j-1}}$ are independent, and $N_{t_j}-N_{t_{j-1}}$ has the Poisson distribution with the mean $\lambda(t_j-t_{j-1})$.
+
+  (b) Conversely, let $(M_t)_{t\ge0}$ have the property in (a), and let its paths be increasing, continuous from the right, with values in $\{0,1,2,\ldots\}$ and $M_0=0$. Then almost surely all jumps have the height $1$, and the waiting times between the jumps are independent and exponential with the rate $\lambda$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.processes.poisson
+  capability: read
+  reason: Know the process built from waiting times.

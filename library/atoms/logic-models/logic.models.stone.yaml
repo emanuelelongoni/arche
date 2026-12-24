@@ -1,0 +1,22 @@
+id: logic.models.stone
+kind: statement
+cluster: logic-models
+status: draft
+title: Stone's theorem
+gist: Every Boolean algebra is the algebra of the sets that are both open and closed in a compact space.
+body: |-
+  Let $B$ be a Boolean algebra with $0\ne1$, and let $S$ be the set of all ultrafilters in $B$. For $a\in B$ let $S_a=\{F\in S:a\in F\}$. Take all unions of sets $S_a$ as the open sets of $S$.
+
+  (a) $S$ is a compact Hausdorff space, and the sets that are both open and closed are exactly the $S_a$.
+
+  (b) The map $a\mapsto S_a$ is an isomorphism from $B$ to the Boolean algebra of the subsets of $S$ that are both open and closed.
+
+  So every Boolean algebra is isomorphic to an algebra of subsets of some set.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.models.boolean-ultrafilter
+  capability: read
+  reason: Know ultrafilters in Boolean algebras.

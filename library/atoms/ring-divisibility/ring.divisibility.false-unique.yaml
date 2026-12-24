@@ -1,0 +1,16 @@
+id: ring.divisibility.false-unique
+kind: refuted-claim
+cluster: ring-divisibility
+status: draft
+title: Is the multiplier always unique when the divisor is nonzero?
+gist: Uniqueness can fail for a nonzero multiplier in a commutative ring with zero divisors.
+body: In every commutative ring $R$ with identity, whenever $b\ne0$ and $b\mid a$ as in [[ring.factors.associates]],
+  the equation $bx=a$ has only one solution.
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Separate the existence of a multiplier from the proposed uniqueness.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []

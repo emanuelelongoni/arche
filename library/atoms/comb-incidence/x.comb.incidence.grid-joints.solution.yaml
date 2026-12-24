@@ -1,0 +1,33 @@
+id: x.comb.incidence.grid-joints.solution
+kind: solution
+cluster: comb-incidence
+status: draft
+title: The lines of a grid
+gist: Take all lines through the points of a cube in the three directions of the axes.
+body: |-
+  *The answer*
+
+  Take the lines parallel to the axes through the points of a cubic grid.
+
+  *The argument*
+
+  *Step 1.* Let $m\ge1$, and take all lines parallel to an axis through points of $\{1,\ldots,m\}^3$. There are $L=3m^2$ lines. Each of the $m^3$ points of the grid lies on three lines in the directions of the axes. So there are at least $m^3=\bigl(\frac L3\bigr)^{3/2}$ joints. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.comb.incidence.grid-joints
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $m\ge1$, and take all lines parallel to an axis through points of $\{1,\ldots,m\}^3$.
+  title: The grid
+lean:
+  path: lean/Arche/Lessons/Incidence/GridJoints.lean
+  declaration: Arche.Lessons.Incidence.GridJoints.gridJoints
+  scope: Axis lines are encoded by their free coordinate and the other two values. The grid supplies m³ joints with
+    independent coordinate directions on 3m² lines, yielding infinitely many line counts.

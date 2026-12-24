@@ -2,21 +2,38 @@ id: grp.actions.eg-centre-of-a-p-group
 kind: example
 cluster: actions
 status: draft
+title: The class equation of a group of order $p^n$, read modulo $p$
+gist: Every term of the class equation of a group of order $p^n$, $n \ge 1$, except $|Z(G)|$ is divisible
+  by $p$, which is the centre theorem as an application of the class equation.
 body: |-
-  **Example (the centre of a $p$-group, from the class equation).** This is the proof of [[grp.pgroups.centre-nontrivial]] that the $p$-groups cluster gives as [[grp.pgroups.centre-nontrivial.proof-class-equation]], worked here as an application of the class equation.
+  *What this is*
 
-  *Idea.* In a group of order $p^n$, every term of the class equation except $|Z(G)|$ is divisible by $p$, and so is $|G|$. So $p$ divides $|Z(G)|$, which is at least $1$.
+  This is the proof of [[grp.pgroups.centre-nontrivial]] that the $p$-groups cluster gives as [[grp.pgroups.centre-nontrivial.proof-class-equation]], worked here as an application of the class equation.
+
+  In a group of order $p^n$ with $n \ge 1$, every term of the class equation except $|Z(G)|$ is divisible by $p$, and so is $|G|$. So $p$ divides $|Z(G)|$, which is at least $1$.
+
+  *The computation*
 
   Let $p$ be a prime and $G$ a group of order $p^n$ with $n \ge 1$. Write the class equation ([[grp.actions.class-equation]]):
 
   $$p^n = |Z(G)| + \sum_{i=1}^{k} [G : C_G(a_i)] .$$
 
-  Each term $[G : C_G(a_i)]$ divides $p^n$ and is greater than $1$, so it is a power $p^{t}$ with $t \ge 1$, and $p$ divides it. Also $p$ divides $p^n$, because $n \ge 1$. So $p$ divides $|Z(G)| = p^n - \sum_i [G : C_G(a_i)]$. Since $e \in Z(G)$, $|Z(G)| \ge 1$, and a positive multiple of $p$ is at least $p$. So $Z(G)$ has at least $p$ elements, and in particular an element other than $e$. $\blacksquare$
+  Each term $[G : C_G(a_i)]$ divides $p^n$ and is greater than $1$, so it is a power $p^{t}$ with $t \ge 1$, and $p$ divides it. Also $p$ divides $p^n$, because $n \ge 1$. So $p$ divides $|Z(G)| = p^n - \sum_i [G : C_G(a_i)]$. Since $e \in Z(G)$, $|Z(G)| \ge 1$, and a positive multiple of $p$ is at least $p$. So $Z(G)$ has at least $p$ elements, and in particular an element other than $e$.
 
-  *Uses.* [[grp.actions.class-equation]].
-  *Packaging.* Direct: a divisibility read off a sum.
+  *The same count as a fixed-point congruence*
 
-  The fixed points of the conjugation action are the central elements, so this proof is a case of the fixed-point congruence ([[grp.actions.fixed-point-congruence]]): $|Z(G)| \equiv |G| \equiv 0$ modulo $p$.
+  The fixed points of the conjugation action are the central elements, so this is a case of the fixed-point congruence ([[grp.actions.fixed-point-congruence]]): $|Z(G)| \equiv |G| \equiv 0$ modulo $p$.
+parts:
+- id: what
+  title: What this is
+  reason: The argument is a proof recorded elsewhere; here it is an instance of reading the class equation.
+- id: computation
+  title: The computation
+  reason: 'The class equation supplies both facts used: each term divides $p^n$ and each is greater than
+    $1$.'
+- id: congruence
+  title: The same count as a fixed-point congruence
+  reason: The terms removed modulo $p$ are the orbits of conjugation with more than one point.
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 345
@@ -26,3 +43,21 @@ references:
 - grp.actions.fixed-point-congruence
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.centre-nontrivial.proof-class-equation
+requires:
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: The equation is written for a group of order p^n and each of its terms is read modulo p.
+relations:
+- relation: illuminates
+  target: grp.actions.class-equation
+  reason: It is the class equation applied to a group of order p^n, where every term but |Z(G)| is a multiple
+    of p.
+- relation: same-idea-as
+  target: grp.pgroups.centre-nontrivial.proof-class-equation
+  reason: The same argument, recorded there as a proof of the centre theorem with its steps and hypotheses.
+- relation: illuminates
+  target: grp.pgroups.centre-nontrivial
+  reason: The conclusion reached is that theorem.
+- relation: specialises
+  target: grp.actions.fixed-point-congruence
+  reason: For conjugation the congruence reads |Z(G)| ≡ |G| modulo p.

@@ -1,0 +1,58 @@
+id: geo.lattice.minkowski-compact.proof
+kind: proof
+cluster: geo-lattice
+status: draft
+title: Make the body a little larger
+gist: Every slightly larger body contains a lattice point, and one lattice point serves for infinitely many of them.
+body: |-
+  *The idea*
+
+  The theorem for volumes above the bound applies to $(1+\frac1k)C$ for every $k$. Then let $k$ grow.
+
+  *The argument*
+
+  *Step 1.* For every $k\ge1$ there is a point $x_k\ne0$ of $L$ in $(1+\frac1k)C$. This set is convex and symmetric, and its volume is $(1+\frac1k)^n\operatorname{vol}(C)>2^n\Delta$. Use [[nt.squares.minkowski]].
+
+  *Step 2.* One of the points $x_k$ is in $C$. As $C$ is convex and contains $0$, all $x_k$ are in the bounded set $2C$. By [[geo.lattice.discrete]] it contains only finitely many points of $L$. So one point $x$ is equal to $x_k$ for infinitely many $k$. For these $k$ the point $\frac k{k+1}x$ is in $C$. These points tend to $x$, and $C$ is closed. So $x\in C$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.lattice.minkowski-compact
+requires:
+- atom: nt.squares.minkowski
+  capability: apply
+  reason: Find points in the larger bodies.
+- atom: geo.lattice.discrete
+  capability: apply
+  reason: Know that only finitely many points are candidates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $k\ge1$ there is a point $x_k\ne0$ of $L$ in $(1+\frac1k)C$.
+  title: The larger bodies
+- id: s2
+  output: One of the points $x_k$ is in $C$.
+  title: One point for all
+  after:
+  - s1
+hypotheses:
+- hypothesis: $C$ is bounded.
+  used_in:
+  - s2
+- hypothesis: $C$ is closed.
+  used_in:
+  - s2
+- hypothesis: $\operatorname{vol}(C)\ge2^n\Delta$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LatticePoints/MinkowskiCompact.lean
+  declaration: Arche.Lessons.LatticePoints.MinkowskiCompact.cert
+  scope: For positive dimension and the integer span of a real basis, covolume is the Lebesgue volume of its half-open
+    fundamental domain. Strict Minkowski on dilations by 1+1/k, finiteness in twice the body and closedness at a
+    recurring point give the nonzero point at equality or above.

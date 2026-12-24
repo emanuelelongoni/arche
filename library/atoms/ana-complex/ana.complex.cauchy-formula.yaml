@@ -1,0 +1,18 @@
+id: ana.complex.cauchy-formula
+kind: statement
+cluster: ana-complex
+status: draft
+title: Cauchy's theorem and formula for a disc
+gist: The values on a circle determine all values inside.
+body: |-
+  Let $U\subseteq\mathbb C$ be open, let $f:U\to\mathbb C$ be holomorphic, and let the closed disc with the centre $a$ and the radius $r>0$ lie in $U$. Then
+  $$\int_{|w-a|=r}f(w)\,dw=0,\qquad f(z)=\frac1{2\pi i}\int_{|w-a|=r}\frac{f(w)}{w-z}\,dw\quad\text{for }|z-a|<r.$$
+  In particular $f(a)=\frac1{2\pi}\int_0^{2\pi}f(a+re^{it})\,dt$ is the average of the values on the circle.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Know integrals along circles.

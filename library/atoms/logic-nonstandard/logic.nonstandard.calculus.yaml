@@ -1,0 +1,23 @@
+id: logic.nonstandard.calculus
+kind: statement
+cluster: logic-nonstandard
+status: draft
+title: Limits without epsilon
+gist: Limits, continuity and compactness mean that infinitely near points have infinitely near values or stay infinitely
+  near the set.
+body: |-
+  (a) Real numbers $a_n$ converge to $a\in\mathbb R$ if and only if $a_N\approx a$ for every infinite $N\in{}^*\mathbb N$.
+
+  (b) Let $A\subseteq\mathbb R$ and $f:A\to\mathbb R$. The function is continuous at $x\in A$ if and only if $f(y)\approx f(x)$ for all $y\in{}^*A$ with $y\approx x$. It is uniformly continuous on $A$ if and only if $f(y)\approx f(z)$ for all $y,z\in{}^*A$ with $y\approx z$.
+
+  (c) (Robinson) A set $K\subseteq\mathbb R$ is compact if and only if every $x\in{}^*K$ is finite with $\operatorname{st}(x)\in K$.
+
+  The same holds in $\mathbb R^d$, with coordinates.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.nonstandard.hyperreals
+  capability: read
+  reason: Know what infinitely near means.

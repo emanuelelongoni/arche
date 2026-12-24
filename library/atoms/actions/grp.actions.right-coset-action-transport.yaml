@@ -3,15 +3,22 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  Let $H\le G$. The rule $g\cdot Ha=Hag^{-1}$ defines a transitive left action on the right cosets, with stabiliser $a^{-1}Ha$ at $Ha$ and kernel $\operatorname{core}_G(H)$. The map $aH\mapsto Ha^{-1}$ is an equivariant bijection from the usual action on left cosets.
+  Let $H$ be a subgroup of a group $G$, and write $H \backslash G$ for the set of right cosets $Ha$ of $H$ and $G/H$ for the set of left cosets ([[grp.cosets.coset-space]]).
+
+  (a) *An action on right cosets.* The rule $g \cdot Ha = Hag^{-1}$ is a well-defined left action of $G$ on $H \backslash G$. It is transitive, the stabiliser of $Ha$ is $a^{-1}Ha$, and its kernel is $\operatorname{core}_G(H)$ ([[grp.cosets.core]]).
+
+  (b) *It is the action on left cosets under other names.* The map $aH \mapsto Ha^{-1}$ is a well-defined bijection from $G/H$ to $H \backslash G$, and it is equivariant ([[grp.actions.equivariant-map]]) from the action $g \cdot aH = gaH$ on left cosets to the action of (a).
+
+  These are parts 1 and 2 of [[grp.actions.right-cosets-need-the-inverse]], whose part 3 says when multiplying the representative on the left gives a rule on right cosets.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 167
   last: 175
 references:
-- grp.cosets.coset-space
 - grp.actions.equivariant-map
+- grp.actions.right-cosets-need-the-inverse
 - grp.cosets.core
+- grp.cosets.coset-space
 requires:
 - atom: grp.cosets.coset-space
   capability: read
@@ -22,8 +29,14 @@ requires:
 - atom: grp.cosets.core
   capability: read
   reason: The kernel is identified with the core of H.
+- atom: grp.actions.left-coset-action-transitive
+  capability: read
+  reason: The action on left cosets is the one the bijection starts from.
 relations:
 - relation: specialises
   target: grp.actions.right-cosets-need-the-inverse
-  reason: This isolates the transported action and equivariant bijection from the separate criterion for
-    multiplying a representative on the left.
+  reason: This isolates the transported action and equivariant bijection from the separate criterion for multiplying
+    a representative on the left.
+title: The action on right cosets
+gist: Right multiplication by the inverse is a transitive action on the right cosets, and inversion identifies
+  it with the action on the left cosets.

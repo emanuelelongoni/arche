@@ -1,0 +1,17 @@
+id: lin.svd.gram
+kind: statement
+cluster: lin-singular-values
+status: draft
+title: The Gram determinant
+gist: One determinant built from inner products decides whether vectors are independent.
+body: Let $a_1,\ldots,a_k$ be vectors in an inner product space over $\mathbb R$ or $\mathbb C$, and let $G$ be
+  the $k$ by $k$ matrix with the entry $\langle a_j,a_i\rangle$ in row $i$ and column $j$. Then $\det G$ is a real
+  number with $\det G\ge0$, and $\det G=0$ if and only if $a_1,\ldots,a_k$ are dependent.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.positive
+  capability: read
+  reason: Know when a symmetric matrix is positive.

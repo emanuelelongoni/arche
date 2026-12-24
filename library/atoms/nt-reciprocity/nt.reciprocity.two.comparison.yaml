@@ -1,0 +1,26 @@
+id: nt.reciprocity.two.comparison
+kind: comparison
+cluster: nt-reciprocity
+status: draft
+title: Three ways to see the number eight
+gist: The eight comes from halving twice, from the eighth roots of unity, or from the symmetries of a square.
+body: |-
+  The answer depends on $p$ modulo $8$, and each proof finds the $8$ in a different place.
+
+  *Halving.* In [[nt.reciprocity.two.proof-count-the-large-even-numbers]] one counts the numbers up to a quarter of $p$, and then only the parity of this count matters. The proof uses nothing but Gauss's lemma. For another integer $a$ in place of $2$ the same count can be made, but it has more cases, one for each interval between multiples of $\frac p2$.
+
+  *Roots of unity.* In [[nt.reciprocity.two.proof-an-eighth-root-of-unity]] the square root of $2$ is written with eighth roots of unity, and their $p$-th powers repeat with period $8$ in $p$. This explains best why a remainder should decide the question at all. With $p$-th roots of unity in place of eighth roots, the same idea proves the law of reciprocity [[nt.reciprocity.reciprocity.proof-gauss-sums]].
+
+  *Symmetries.* In [[nt.reciprocity.two.proof-points-on-a-circle]] the $8$ is the number of symmetries of the figure $x^2+y^2=1$ that permute the coordinates and change their signs. The proof needs the number of points of the circle. In higher dimension, with a rotation of the coordinates as the symmetry, it becomes another proof of reciprocity [[nt.reciprocity.reciprocity.proof-points-on-a-sphere]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.reciprocity.two.proof-count-the-large-even-numbers
+- nt.reciprocity.two.proof-an-eighth-root-of-unity
+- nt.reciprocity.two.proof-points-on-a-circle
+requires:
+- atom: nt.reciprocity.two
+  capability: read
+  reason: Know for which primes two is a square.

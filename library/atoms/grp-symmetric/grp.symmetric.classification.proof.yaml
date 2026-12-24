@@ -1,0 +1,62 @@
+id: grp.symmetric.classification.proof
+kind: proof
+cluster: grp-symmetric
+status: draft
+title: Count squares instead of straightening
+gist: The standard polytabloids are independent, and the identity for the sum of the squares leaves no room for
+  anything else.
+body: |-
+  *The idea*
+
+  The dimensions are at least $f^\lambda$. The sum of the squares of the dimensions is at most $n!$, and $\sum(f^\lambda)^2=n!$. So there is equality everywhere.
+
+  *The argument*
+
+  *Step 1.* The module $S^\lambda$ is irreducible, over every field of characteristic $0$. Let first $K=\mathbb Q$. The form is positive definite, so $S^\lambda\cap(S^\lambda)^\perp=0$. The vectors $e_t$ have integer coordinates, so $S^\lambda$ and its perpendicular space over a larger field $K$ have bases over $\mathbb Q$, and the intersection is $0$ there too. A subspace $U\subseteq S^\lambda$ that is mapped to itself contains $S^\lambda$ or lies in $S^\lambda\cap(S^\lambda)^\perp=0$, by [[grp.symmetric.submodule]].
+
+  *Step 2.* For $\lambda\ne\mu$ the modules are not isomorphic. Let $\varphi:S^\lambda\to S^\mu$ be an isomorphism. As $M^\lambda=S^\lambda\oplus(S^\lambda)^\perp$, it can be extended by $0$ to a homomorphism $M^\lambda\to M^\mu$. Then $0\ne\varphi(e_t)=k_t\varphi(\{t\})$. So $k_t\{s\}\ne0$ for some numbering $s$ of $\mu$, and $\lambda\trianglerighteq\mu$ by [[grp.symmetric.submodule]]. In the same way $\mu\trianglerighteq\lambda$, so $\lambda=\mu$.
+
+  *Step 3.* The vectors $e_t$ for the standard tableaux $t$ are linearly independent. For a tabloid $\{s\}$ let $r_s(j)$ be the row of the number $j$. Order the tabloids by the last $j$ for which the rows are different: $\{s\}<\{s'\}$ if $r_s(j)<r_{s'}(j)$ for the largest $j$ with $r_s(j)\ne r_{s'}(j)$. If $t$ is standard, $\{t\}$ is the largest tabloid in $e_t$. For let $\pi\in C_t$, $\pi\ne1$, and let $j$ be the largest number whose place is changed. In its column the larger numbers stay where they are below $j$, so $j$ moves upwards. Different standard tableaux have different tabloids. So in a linear relation the coefficient of the $e_t$ with the largest $\{t\}$ is $0$.
+
+  *Step 4.* The remaining claims hold. Let first $K$ be algebraically closed. If $V_1,\ldots,V_r$ are irreducible and no two are isomorphic, the regular representation contains each $V_i$ with the multiplicity $\dim V_i$. So $\sum(\dim V_i)^2\le n!$. By the first three steps
+  $$n!\ge\sum_\lambda(\dim S^\lambda)^2\ge\sum_\lambda(f^\lambda)^2=n!.$$
+  So $\dim S^\lambda=f^\lambda$, and there is no further irreducible representation. The dimension is the same over every $K$, because $S^\lambda$ has a basis over $\mathbb Q$. For general $K$ the group algebra $K[S_n]$ is a direct sum of irreducible modules. The representation $S^\lambda$ occurs in it at least $f^\lambda$ times, since the number $\dim\operatorname{Hom}(S^\lambda,K[S_n])$ does not change if $K$ is enlarged. These parts have together the dimension $\sum(f^\lambda)^2=n!$. Each irreducible representation is an image of $K[S_n]$, so it is some $S^\lambda$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.symmetric.classification
+requires:
+- atom: grp.symmetric.submodule
+  capability: apply
+  reason: Show irreducibility and compare different partitions.
+- atom: comb.tableaux.square-sum
+  capability: apply
+  reason: Know that the squares add up to n!.
+- atom: grp.extensions.complete-reducibility
+  capability: apply
+  reason: Decompose the regular representation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The module $S^\lambda$ is irreducible, over every field of characteristic $0$.
+  title: Irreducible
+- id: s2
+  output: For $\lambda\ne\mu$ the modules are not isomorphic.
+  title: Not isomorphic
+  after:
+  - s1
+- id: s3
+  output: The vectors $e_t$ for the standard tableaux $t$ are linearly independent.
+  title: Independent vectors
+- id: s4
+  output: The remaining claims hold.
+  title: Nothing is left
+  after:
+  - s1
+  - s2
+  - s3

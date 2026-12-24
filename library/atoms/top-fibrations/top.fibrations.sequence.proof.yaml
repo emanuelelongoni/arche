@@ -1,0 +1,53 @@
+id: top.fibrations.sequence.proof
+kind: proof
+cluster: top-fibrations
+status: draft
+title: Lift the cube and look at its last face
+gist: A cube in the base has a lift that is constant on all faces but one, and this face gives a cube in the fibre.
+body: |-
+  *The idea*
+
+  Let $f:I^n\to B$ represent an element of $\pi_n(B,b)$, and regard $I^n$ as $I^{n-1}\times I$. On $J=I^{n-1}\times\{0\}\cup\partial I^{n-1}\times I$ the constant map $e$ lifts $f$.
+
+  *The argument*
+
+  *Step 1.* Let $\widetilde f$ be a lift of $f$ with $\widetilde f(J)=\{e\}$. Then $\partial[f]=[\widetilde f(\cdot,1)]\in\pi_{n-1}(F,e)$ is well defined, and it is a homomorphism for $n\ge2$. The lift exists by [[top.fibrations.bundles]]. As $f(\cdot,1)=b$, the last face is a map to $F$. Let $\widetilde f_0$ and $\widetilde f_1$ be such lifts of $f_0$ and $f_1$, and let $H$ be a homotopy from $f_0$ to $f_1$. On $I^{n-1}\times I\times I$ a lift of $H(t,s,u)$ is given for $u=0$ and $u=1$ by $\widetilde f_0$ and $\widetilde f_1$, for $s=0$ and for $t\in\partial I^{n-1}$ by $e$. These are all faces except $s=1$. So there is a lift on the whole cube, and on the face $s=1$ it is a homotopy in $F$ between the last faces. If $n\ge2$, lifts can be composed in the first coordinate.
+
+  *Step 2.* The sequence is exact at $\pi_n(E,e)$. The composition $p\circ i$ is constant. Conversely let $p\circ f$ be homotopic to the constant map by $H$, with $f:I^n\to E$. Lift $H$ with $f$ at the beginning and $e$ on $\partial I^n\times I$. At the end the lift has its values in $F$. So $[f]$ comes from $\pi_n(F,e)$. For $n=0$ nothing is claimed.
+
+  *Step 3.* The sequence is exact at $\pi_n(B,b)$. For $f=p\circ g$ one can take $\widetilde f=g$, and the last face is constant. Conversely let the last face of $\widetilde f$ be homotopic to the constant map $e$ in $F$ by $G$. Put $G$ on top of $\widetilde f$, that is, take $\widetilde f(t,2s)$ for $s\le\frac12$ and $G(t,2s-1)$ for $s\ge\frac12$. This represents an element of $\pi_n(E,e)$. Its image is $f$ followed by a constant map, which is homotopic to $f$. For $n=1$ the homotopy $G$ is a path in $F$.
+
+  *Step 4.* The sequence is exact at $\pi_{n-1}(F,e)$. The lift $\widetilde f$ is a homotopy in $E$ from the constant map to its last face. So $i_*\partial=1$. Conversely let $g:I^{n-1}\to F$ be homotopic in $E$ to the constant map by $G:I^{n-1}\times I\to E$ with $G(\cdot,0)=e$ and $G(\cdot,1)=g$. Then $f=p\circ G$ represents an element of $\pi_n(B,b)$, and $\widetilde f=G$. So $\partial[f]=[g]$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.fibrations.sequence
+requires:
+- atom: top.fibrations.bundles
+  capability: apply
+  reason: Lift cubes and homotopies of cubes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\widetilde f$ be a lift of $f$ with $\widetilde f(J)=\{e\}$.
+  title: The map to the fibre
+- id: s2
+  output: The sequence is exact at $\pi_n(E,e)$.
+  title: Exactness at the total space
+  after:
+  - s1
+- id: s3
+  output: The sequence is exact at $\pi_n(B,b)$.
+  title: Exactness at the base
+  after:
+  - s1
+- id: s4
+  output: The sequence is exact at $\pi_{n-1}(F,e)$.
+  title: Exactness at the fibre
+  after:
+  - s1

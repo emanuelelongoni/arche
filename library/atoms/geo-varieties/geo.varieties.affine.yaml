@@ -1,0 +1,22 @@
+id: geo.varieties.affine
+kind: definition
+cluster: geo-varieties
+status: draft
+title: Closed sets, polynomial functions and polynomial maps
+gist: A closed set in affine space comes with the ring of all polynomial functions on it.
+body: |-
+  Let $K$ be an algebraically closed field. A set $X\subseteq K^n$ is *closed* if $X=V(J)$ for a set $J$ of polynomials in $K[X_1,\ldots,X_n]$. These are the closed sets of a topology, the *Zariski topology*: intersections of closed sets are closed, and $V(J)\cup V(L)=V(\{fg:f\in J,g\in L\})$.
+
+  The *coordinate ring* of a closed set $X$ is $K[X]=K[X_1,\ldots,X_n]/I(X)$. It is the ring of all functions $X\to K$ that are given by polynomials. It is generated over $K$ by finitely many elements, and $f^m=0$ holds in it only for $f=0$.
+
+  A *polynomial map* $\varphi:X\to Y\subseteq K^m$ is a map given by $m$ elements of $K[X]$. It is continuous, and it gives the homomorphism of $K$-algebras $\varphi^*:K[Y]\to K[X]$, $g\mapsto g\circ\varphi$. It is an *isomorphism* if it has an inverse that is a polynomial map.
+
+  A nonempty space is *irreducible* if it is not the union of two closed proper subsets. The *dimension* $\dim X$ of a closed set $X\ne\emptyset$ is the dimension of the ring $K[X]$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Know the operations V and I.

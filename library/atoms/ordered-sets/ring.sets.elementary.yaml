@@ -1,0 +1,21 @@
+id: ring.sets.elementary
+kind: statement
+cluster: ordered-sets
+status: draft
+title: Elementary operations and invertible left multiplication
+gist: A finite sequence of elementary row operations connects two matrices exactly when an invertible left
+  multiplier connects them.
+body: Let $A,B$ be $m$ by $n$ matrices over a field $K$, with $m,n\ge0$. There is a finite sequence of elementary
+  row operations [[lin.pivot.rows]] taking $A$ to $B$ if and only if $A\sim B$ in [[ring.sets.row-equivalence]],
+  that is, $B=PA$ for an invertible $m$ by $m$ matrix $P$. The empty sequence is allowed.
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: Specify swaps, nonzero scalings and additions of a multiple of another row.
+- atom: ring.sets.row-equivalence
+  capability: read
+  reason: Read the left multiplier condition with the given dimensions.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []

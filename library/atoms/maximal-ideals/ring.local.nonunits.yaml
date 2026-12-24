@@ -1,0 +1,19 @@
+id: ring.local.nonunits
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: The nonunit ideal criterion
+gist: A nonzero commutative ring is local exactly when its nonunits form an ideal.
+body: Let $R$ be a commutative ring with $1\ne0$. Then $R$ is local if and only if $N(R)$ is an ideal. In either
+  case $N(R)$ is the unique maximal ideal.
+requires:
+- atom: ring.local
+  capability: read
+  reason: Compare the complement of the units with the maximal ideals.
+- atom: ring.split.ideals
+  capability: read
+  reason: The condition on nonunits includes addition and absorption.
+source:
+  path: library/evidence/local-criteria.md
+  original: true
+references: []

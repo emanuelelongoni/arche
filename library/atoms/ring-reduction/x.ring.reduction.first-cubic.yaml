@@ -1,0 +1,26 @@
+id: x.ring.reduction.first-cubic
+kind: problem
+cluster: ring-reduction
+status: draft
+title: Testing a cubic with constant coefficient $2$
+gist: Determine the irreducibility of $X^3+3X^2+5X+2$ over the rationals.
+body: Prove that $X^3+3X^2+5X+2$ is irreducible [[ring.content.criteria]] over $\mathbb Q$ [[ring.forced.rationals]].
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Identify the factorisation test required of this cubic.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Fix the field over which factors are sought.
+exercises:
+- atom: ring.reduction.cubic
+  capability: apply
+- atom: ring.reduction.monic-lift
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

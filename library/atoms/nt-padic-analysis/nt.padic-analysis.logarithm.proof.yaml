@@ -1,0 +1,52 @@
+id: nt.padic-analysis.logarithm.proof
+kind: proof
+cluster: nt-padic-analysis
+status: draft
+title: Identities of power series
+gist: The known identities hold for formal series, and small terms allow one to insert numbers.
+body: |-
+  *The idea*
+
+  For $n\ge1$ the number $n!$ is divisible by $p$ at most $\frac{n-1}{p-1}$ times. So $\bigl|\frac{x^n}{n!}\bigr|\le|x|\bigl(\frac{|x|}\rho\bigr)^{n-1}$.
+
+  *The argument*
+
+  *Step 1.* The series converge as claimed, and the equations for the absolute values hold. As $|n|\ge\frac1n$, we have $\bigl|\frac{x^n}n\bigr|\le n|x|^n\to0$ for $|x|<1$. For $0<|x|<\rho$ and $n\ge2$ the bound in the idea is less than $|x|$, and it tends to $0$. As $|n|\ge|n!|$, the same bound holds for $\frac{x^n}n$. So in both series the first term is the largest one.
+
+  *Step 2.* The other claims in (b) hold. The identities $\log(\exp(X))=X$ and $\exp(\log(1+X))=1+X$ hold for formal power series over $\mathbb Q$, as in real analysis. Insert $x$ with $|x|<\rho$. If all products are multiplied out, each term has a size at most $|x|\bigl(\frac{|x|}\rho\bigr)^{N-1}$, where $N$ is the total exponent of $x$: a product of $k$ terms of exponents $n_1,\ldots,n_k$, divided by $k!$ or $k$, has at most the size $\rho\bigl(\frac{|x|}\rho\bigr)^{\sum n_i}$, since $\frac{|x|^{n_i}}{|n_i!|}\le\rho\bigl(\frac{|x|}\rho\bigr)^{n_i}$ and $\frac{\rho^k}{|k!|}\le\rho$. For each $N$ there are finitely many terms. So [[nt.padic-analysis.sums]] allows us to sum by $N$.
+
+  *Step 3.* Part (a) holds. For formal power series in two variables $\log((1+X)(1+Y))=\log(1+X)+\log(1+Y)$. The left side is $\sum\frac{(-1)^{n-1}}n(X+Y+XY)^n$. Insert $x$ and $y$ with $r=\max(|x|,|y|)<1$. The terms that belong to $n$ have a size at most $n\,r^n$. So for each $\varepsilon$ only finitely many are larger, and the order may be changed.
+
+  *Step 4.* Part (c) holds. If $u^{p^k}=1$, then $p^k\log u=0$. Conversely let $\log u=0$ and $u=1+x$ with $|x|<1$. We have $(1+x)^p-1=x^p+px(\cdots)$, so its size is at most $\max(|x|^p,p^{-1}|x|)$. So $u^{p^k}\to1$, and for some $k$ the element $w=u^{p^k}$ satisfies $|w-1|<\rho$. By (b) $w=\exp(\log w)=\exp(0)=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.padic-analysis.logarithm
+requires:
+- atom: nt.padic-analysis.sums
+  capability: apply
+  reason: Insert one series into another one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The series converge as claimed, and the equations for the absolute values hold.
+  title: Convergence and sizes
+- id: s2
+  output: The other claims in (b) hold.
+  title: The exponential and the logarithm
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Products
+- id: s4
+  output: Part (c) holds.
+  title: Zeros
+  after:
+  - s2
+  - s3

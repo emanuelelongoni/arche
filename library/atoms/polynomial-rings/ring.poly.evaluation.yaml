@@ -1,0 +1,26 @@
+id: ring.poly.evaluation
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Substitution at a fixed tuple
+gist: Over a commutative ring, evaluation is a ring map fixing constants and taking variables to coordinates.
+body: Let $R$ be a commutative ring [[ring.commutative]], $n\ge0$ and $a\in R^n$. Evaluation [[ring.poly.function]]
+  at $a$ is a ring map [[ring.forced.map]] from the polynomial ring [[ring.seq.variables]] $R[X_1,\ldots,X_n]$
+  to $R$ with $r\mapsto r$ on constants and $X_i\mapsto a_i$.
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.function
+  capability: read
+  reason: Use the finite sum defining the value at a fixed tuple.
+- atom: ring.commutative
+  capability: read
+  reason: Allow reordering of the factors in a product of monomials.
+- atom: ring.forced.map
+  capability: read
+  reason: Specify all operations that substitution preserves.
+- atom: ring.seq.variables
+  capability: read
+  reason: Specify the source ring of the substitution map.

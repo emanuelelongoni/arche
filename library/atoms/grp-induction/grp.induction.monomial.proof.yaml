@@ -1,0 +1,56 @@
+id: grp.induction.monomial.proof
+kind: proof
+cluster: grp-induction
+status: draft
+title: An abelian normal subgroup that is not central
+gist: Such a subgroup cannot act by scalars, so the representation is induced from a proper subgroup.
+body: |-
+  *The idea*
+
+  Use induction on the order of the group. It is enough to find a proper subgroup from which $V$ is induced.
+
+  *The argument*
+
+  *Step 1.* If $\dim V>1$ and $G$ acts faithfully on $V$, then $V\cong\operatorname{Ind}_T^GU$ with a proper subgroup $T$ and an irreducible $U$. As irreducible representations of abelian groups have the degree $1$, $G$ is not abelian. Let $A$ be a maximal abelian normal subgroup. By [[grp.nilpotent.abelian-normal-self-centralising]] it contains all elements that commute with $A$. So $A$ is not contained in the centre: otherwise all elements of $G$ commute with $A$, and $G=A$. Let $\theta$ be a character that occurs in $\operatorname{Res}_AV$, and let $T$ be its stabiliser. If $T=G$, then $A$ acts on $V$ by the scalars $\theta(a)$ by [[grp.induction.clifford]]. These commute with all elements of $G$. As $V$ is faithful, $A$ would be central. So $T\ne G$, and $V$ is induced from $V_\theta$.
+
+  *Step 2.* The theorem holds. Use induction on $|G|$. For $\dim V=1$ take $H=G$. If the kernel $K$ of $V$ is not trivial, $G/K$ is nilpotent and smaller, so $V$ is induced from a representation $L$ of a subgroup $H/K$ with degree $1$. The functions in $\operatorname{Ind}_H^GL$ are constant on the cosets of $K$, as $K$ is normal in $G$ and acts trivially on $L$. So this is the same representation of $G$. If $V$ is faithful, use the first step. The group $T$ is nilpotent and smaller, so $U$ is induced from a representation of degree $1$. Induction in stages is allowed by [[grp.induction.decomposition]] (b).
+
+  *Step 3.* The statement on matrices holds. Choose one element $g_i$ from each coset $Hg_i$, and let $f_i\in\operatorname{Ind}L$ be the function that vanishes outside $Hg_i$ and has the value $1$ at $g_i$. An element $x$ sends $f_i$ to a function that vanishes outside $Hg_ix^{-1}$. So it is a multiple of one $f_j$, and the cosets are permuted. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.induction.monomial
+requires:
+- atom: grp.nilpotent.abelian-normal-self-centralising
+  capability: apply
+  reason: Find a normal subgroup that does not act by scalars.
+- atom: grp.induction.decomposition
+  capability: apply
+  reason: Induce in stages.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\dim V>1$ and $G$ acts faithfully on $V$, then $V\cong\operatorname{Ind}_T^GU$ with a proper subgroup
+    $T$ and an irreducible $U$.
+  title: A proper stabiliser
+- id: s2
+  output: The theorem holds.
+  title: Induction
+  after:
+  - s1
+- id: s3
+  output: The statement on matrices holds.
+  title: The matrices
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Induction/Monomial.lean
+  declaration: Arche.Lessons.Induction.Monomial.monomial
+  scope: The proof is by induction on the order of the group with a maximal abelian normal subgroup and Clifford's
+    theorem; `monomialMatrices` gives the basis with monomial matrices. Induction in stages is used for characters,
+    and representations with the same irreducible character are isomorphic.

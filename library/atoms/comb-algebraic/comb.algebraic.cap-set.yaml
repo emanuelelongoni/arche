@@ -1,0 +1,19 @@
+id: comb.algebraic.cap-set
+kind: statement
+cluster: comb-algebraic
+status: draft
+title: Sets without lines over the field with three elements
+gist: A set of vectors modulo three without three points on a line is exponentially smaller than the whole space.
+body: |-
+  Let $n\ge1$, and let $A\subseteq\mathbb F_3^n$ contain no three different elements $x,y,z$ with $x+y+z=0$. Let $N$ be the number of $e\in\{0,1,2\}^n$ with $e_1+\cdots+e_n\le\frac{2n}3$. Then
+  $$|A|\le3N\le3\cdot(2.76)^n.$$
+
+  Three different elements of $\mathbb F_3^n$ have the sum $0$ exactly when they form a line.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: lin.rank.sum
+  capability: read
+  reason: Know how the rank of a sum is bounded.

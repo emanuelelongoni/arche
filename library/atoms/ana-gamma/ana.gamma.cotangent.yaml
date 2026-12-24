@@ -1,0 +1,17 @@
+id: ana.gamma.cotangent
+kind: statement
+cluster: ana-gamma
+status: draft
+title: Partial fractions of the cotangent
+gist: The cotangent is the sum of one simple fraction for each of its poles.
+body: |-
+  For every real $x$ that is not an integer
+  $$\pi\cot\pi x=\frac1x+\sum_{n=1}^\infty\frac{2x}{x^2-n^2}=\lim_{N\to\infty}\sum_{n=-N}^N\frac1{x+n}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Know infinite series.

@@ -1,0 +1,35 @@
+id: mod.exact.false-exact.witness
+kind: witness
+cluster: mod-exact
+status: draft
+title: Multiplication by two
+gist: The injective map that doubles integers becomes zero after tensoring, and the identity of a quotient cannot
+  be lifted.
+body: |-
+  Let $0\to\mathbb Z\xrightarrow2\mathbb Z\to\mathbb Z/2\to0$ and $M=\mathbb Z/2$.
+
+  *Tensor products.* We have $\mathbb Z\otimes\mathbb Z/2\cong\mathbb Z/2$, and the first map becomes multiplication by $2$ on $\mathbb Z/2$. This is $0$, so it is not injective.
+
+  *Linear maps.* We have $\operatorname{Hom}(\mathbb Z/2,\mathbb Z)=0$, because $\mathbb Z$ has no element of order $2$. But $\operatorname{Hom}(\mathbb Z/2,\mathbb Z/2)$ contains the identity. So the last map is not surjective.
+
+  *What is true*
+
+  The claims hold for every short exact sequence if $M$ is flat, for the tensor product, and if $M$ is projective, for linear maps [[mod.exact.projective]]. They hold for every $M$ if the given sequence splits.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: mod.exact.false-exact
+requires:
+- atom: mod.exact.false-exact
+  capability: read
+  reason: Test both claims on one sequence.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/ExactSequences/FalseExact.lean
+  declaration: Arche.Lessons.ExactSequences.FalseExact.failures
+  scope: For multiplication by two and reduction modulo two, tensoring with the residue group kills the first map
+    and Hom from it misses the identity. Both failures and short exactness of the input are proved, excluding the
+    general closing remarks.

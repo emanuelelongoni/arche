@@ -1,0 +1,23 @@
+id: x.ana.distributions.spring
+kind: problem
+cluster: ana-distributions
+status: draft
+title: A blow to a spring
+gist: Find the motion of a spring after a unit impulse and derive the motion under any force.
+body: Let $\omega>0$. Find a fundamental solution $E$ of $P(\partial)=\partial^2+\omega^2$ that is $0$ for $x<0$,
+  and use it to solve $u''+\omega^2u=f$ for a test function $f$ such that $u=0$ before $f$ begins to act. Are there
+  other fundamental solutions?
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.distributions.fundamental
+  capability: read
+  reason: Know fundamental solutions of ordinary operators.
+exercises:
+- atom: ana.distributions.fundamental
+  capability: apply
+cue: named
+difficulty:
+- notation

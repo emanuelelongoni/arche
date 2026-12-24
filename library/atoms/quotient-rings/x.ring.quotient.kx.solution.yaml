@@ -1,0 +1,145 @@
+id: x.ring.quotient.kx.solution
+kind: solution
+cluster: quotient-rings
+status: draft
+title: A constant and a reduced polynomial
+gist: Modulo kx the constant is an integer and every higher coefficient is a residue modulo k.
+body: '*Answer*
+
+
+  Write $[p]=p+(kx)$ and $B=\mathbb Z/k\mathbb Z$. The quotient is the ring
+
+  $$\{(c,f)\in\mathbb Z\times B[x]: f(0)=\bar c\}$$
+
+  with componentwise addition and multiplication. The map is
+  $$[p]\longmapsto(p(0),\bar p),$$
+  where the bar reduces coefficients modulo $k$. Every multiple of $kx$ has zero constant term,
+  so the first coordinate retains the original integer constant. As each higher coefficient of a
+  multiple of $kx$ is divisible by $k$, the second coordinate records the residues of the coefficients.
+  Classes agree exactly when constants agree in $\mathbb Z$ and all higher coefficients agree modulo $k$.
+  For $k=1$ only the integer constant remains.
+
+
+  *The argument*
+
+
+  *Step 1.* Only positive powers permit reduction of their coefficients. For an integer coefficient $a$
+  and $m\ge1$ write $a=kq+r$ with $0\le r<k$. The difference
+
+  $$ax^m-rx^m=(kx)qx^{m-1}$$
+
+  lies in the ideal. This calculation needs $m-1\ge0$, and every element of the ideal has zero constant
+  term. Thus for $k=3$ we have $[7+8x]=[7+2x]$ while $[7+2x]\ne[1+2x]$. See [[ring.quotient.false-reduction.witness]]
+  for the obstruction to reducing everything.
+
+
+  *Step 2.* Recording the constant and the reduced polynomial defines a ring map. Evaluation at zero takes
+  sums to sums and products to products. Coefficient reduction does the same because each product coefficient
+  is a sum of products of integers. Both maps preserve the identity, so
+
+  $$\Phi(p)=(p(0),\bar p)$$
+
+  preserves the ring operations componentwise. The pair satisfies $\bar p(0)=\overline{p(0)}$.
+
+
+  *Step 3.* The kernel of $\Phi$ is precisely $(kx)$. Each multiple of $kx$ maps to zero. Conversely,
+  if $\Phi(p)=0$, then $p(0)=0$ allows us to write $p=xt$. Multiplying by $x$ only shifts coefficients,
+  so $\bar p=0$ forces $\bar t=0$. Each coefficient of $t$ is divisible by $k$, hence
+
+  $$t=kg,\qquad p=kxg.$$
+
+  This proves the kernel equality. By [[ring.quotient.ring]] two classes agree exactly when their difference
+  is zero. Applying the kernel equality to the difference of the representatives gives the stated test.
+
+
+  *Step 4.* Every compatible pair occurs. Given $(c,f)$ with $f(0)=\bar c$, choose integer representatives
+  of the finitely many coefficients of $f$ to make a lift $u$. Its constant may differ from $c$, but both
+  reduce to $f(0)$. Thus changing that coefficient to $c$ leaves the reduction unchanged. Set
+
+  $$p=u-u(0)+c.$$
+
+  Then $p(0)=c$ and $\bar p=f$ because the correction reduces to zero. Therefore the compatible pairs
+  form exactly the image subring.
+
+
+  *Step 5.* The pair map induces the required isomorphism, including at $k=1$. By [[ring.forced.descent]]
+  the map is well defined on the quotient because it kills $(kx)$. By [[ring.forced.image]] factoring
+  by this entire kernel gives an injection onto the image just computed. For $k=1$ the polynomial coordinate
+  must vanish, so projection $(c,0)\mapsto c$ identifies the ring with $\mathbb Z$. $\blacksquare$'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 28
+  last: 28
+references: []
+requires:
+- atom: ring.quotient.false-reduction.witness
+  capability: read
+  reason: See why the constant needs its own integer coordinate.
+- atom: ring.forced.descent
+  capability: apply
+  reason: Descend the pair map through the vanishing ideal.
+- atom: ring.forced.image
+  capability: apply
+  reason: Identify the quotient with the compatible pairs once the kernel is known.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Test equality modulo kx on the difference of the polynomials.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Positive degrees
+  output: Only positive powers permit reduction of their coefficients.
+  after: []
+- id: s2
+  title: Pair map
+  output: Recording the constant and the reduced polynomial defines a ring map.
+  after: []
+- id: s3
+  title: Kernel
+  output: The kernel of $\Phi$ is precisely $(kx)$.
+  after:
+  - s2
+- id: s4
+  title: Image
+  output: Every compatible pair occurs.
+  after:
+  - s2
+- id: s5
+  title: Identification
+  output: The pair map induces the required isomorphism, including at $k=1$.
+  after:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rings/QuotientRings.lean
+  declaration: Arche.QuotientRings.pairs
+  scope: The positiveTerm lemma reduces coefficients of positive degree. The pair map has range given
+    by constant compatibility. Coefficient lifting and division by X give the equivalence. The kOne lemma
+    checks the integral constant map.
+solves: x.ring.quotient.kx
+hypotheses:
+- hypothesis: k is a positive integer.
+  used_in:
+  - s1
+- hypothesis: The coefficient ring is the integers.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: Determine both the kernel and the image of the pair homomorphism.
+  span:
+  - s2
+  - s5
+- atom: tech.factor-through-the-quotient
+  citation: Factor through the ideal of multiples of kx.
+  span:
+  - s5

@@ -1,0 +1,42 @@
+id: ring.artinian.two-factors
+kind: explanation
+cluster: artinian-rings
+status: draft
+title: Why split at the product NI?
+gist: If $MNI=0$, then $M$ kills $NI$ and $N$ kills the remaining classes in $I/NI$.
+body: |-
+  Suppose $M,N$ are maximal ideals [[ring.maximal.definition]] of a commutative Artinian ring $R$ with identity, and $I$ is an ideal with $MNI=0$. Neither factor is required to kill $I$ on its own. Put $J=NI$. Each product $na$ with $n\in N$ and $a\in I$ belongs to both ideals, so $J\subseteq N\cap I$. Regrouping [[ring.crt.sums]] gives $MJ=0$, so [[ring.artinian.single]] controls ascending chains inside $J$.
+
+  What about elements of $I$ outside $J$? Keep only their classes modulo $J$. Every $n\in N$ sends every $a\in I$ into $J$, so in the ideal $I/J$ of $R/J$ [[ring.quotient.over]] we have
+  $$(n+J)(a+J)=na+J=0+J.$$
+  Thus $N/J$ kills $I/J$. The quotient is Artinian and $N/J$ is maximal, since lifting ideals preserves strict inclusions. Applying [[ring.artinian.single]] in $R/J$ stops the images of every ascending chain inside $I$. Its intersections with $J$ have already stopped. The reconstruction in [[ring.artinian.product-acc]] then gives the ascending condition for $I$, so $I$ is Noetherian.
+
+  For example, take $R=\mathbb Z/12$ and $I=(2)$. This finite ring is Artinian because it has only finitely many subsets. Killing $2$ requires $12\mid 2r$, or $6\mid r$, so $\operatorname{Ann}_R(I)=(6)$ by [[ring.artinian.annihilator]]. The only maximal ideals are $M=(2)$ and $N=(3)$ by [[ring.maximal.residues]]. Neither kills $I$, since $2\cdot2=4$ and $3\cdot2=6$ are nonzero. Yet
+  $$J=NI=(6),\qquad MJ=(12)=0,\qquad (N/J)(I/J)=0.$$
+  Indeed $3\cdot2$ becomes zero modulo $J$. The lower piece $J=\{0,6\}$ and the upper piece $I/J=\{J,2+J,4+J\}$ each need only one maximal ideal to kill them. Hence the two applications above show that $I$ is Noetherian.
+requires:
+- atom: ring.crt.sums
+  capability: apply
+  reason: Regroup the two maximal factors around the intermediate ideal.
+- atom: ring.artinian.single
+  capability: apply
+  reason: Control the terms inside the intermediate ideal.
+- atom: ring.quotient.over
+  capability: apply
+  reason: Place the surviving classes in their quotient ring.
+- atom: ring.artinian.product-acc
+  capability: read
+  reason: Locate the reconstruction argument for the two pieces.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Check maximality separately for the lower and upper pieces.
+- atom: ring.maximal.residues
+  capability: apply
+  reason: Exhaust the two possible maximal ideals in the computation modulo $12$.
+- atom: ring.artinian.annihilator
+  capability: read
+  reason: Compute which residues kill the multiples of $2$.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []

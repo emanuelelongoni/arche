@@ -2,34 +2,144 @@ id: tech.count-by-fibres
 kind: technique
 cluster: techniques
 status: draft
-body: The size of a finite domain is the sum over the image of the sizes of the fibres of a map.
+body: |-
+  *Counting the domain*
+
+  To count a finite set $D$, choose a map $f \colon D \to Y$ and add up the sizes of its non-empty fibres. The fibres partition $D$ ([[grp.order.kernel-of-a-map]]), so
+
+  $$|D| = \sum_{y \in f(D)} |f^{-1}(y)| .$$
+
+  When $D$ is non-empty and every non-empty fibre has the same size $m$, then $m \ge 1$ and the sum has $|f(D)|$ equal terms and becomes a product, $|D| = |f(D)| \cdot m$. Read one way this counts $D$; read the other way it counts the image, $|f(D)| = |D| / m$, or shows that $m$ divides $|D|$.
+
+  The product is precisely the finite count in part 2 of [[grp.order.uniform-fibres]].
+
+  *Recognising the situation*
+
+  A set to be counted, often a group or a set of pairs, with a natural map out of it whose fibres can be recognised. A formula of the form "size of the domain $=$ size of the image $\times$ size of a fibre": Lagrange's theorem, orbit–stabiliser, the order of the image of a homomorphism, the product formula $|HK| \cdot |H \cap K| = |H| \cdot |K|$.
+
+  *Checking that the fibres have one size*
+
+  That the fibres have one size is not part of the move. It is proved separately when it holds. For an orbit map or a homomorphism each fibre is a coset of one subgroup ([[tech.fibres-are-cosets]]), and one coset is translated onto another ([[tech.translate-by-an-element]]); for the multiplication map of two subgroups $H$ and $K$, which need not be a homomorphism, each fibre is put in bijection with $H \cap K$ directly. Without equal fibres the move still gives the sum, but no product.
+
+  *Applications*
+
+  - [[grp.actions.orbit-stabiliser.proof-count-fibres]] counts a finite group $G$ by the map $g \mapsto g \cdot x$ onto the orbit of $x$; each fibre is a coset $hG_x$, so $|G| = |G \cdot x| \cdot |G_x|$.
+  - [[grp.homs.order-of-image.proof-count-the-fibres]] counts a finite group by a homomorphism $f$; each fibre is a coset of $\ker f$, so $|G| = |\operatorname{im} f| \cdot |\ker f|$.
+  - [[grp.cosets.product-formula.proof-fibres-of-multiplication]] counts $H \times K$ by the multiplication map onto $HK$; each fibre has $|H \cap K|$ elements, so $|H| \cdot |K| = |HK| \cdot |H \cap K|$.
+  - [[grp.cosets.lagrange.proof-cosets-equal-size]] counts $G$ by the map $g \mapsto gH$ to the set of left cosets; its fibres are the cosets themselves, each with $|H|$ elements, so $|G| = [G : H] \cdot |H|$.
+  - [[grp.actions.orbit-counting.proof-reduce-to-one-orbit]] counts fixing pairs over each point of a single orbit. The stabilisers there have equal sizes.
+  - [[grp.actions.fixing-pairs-over-an-orbit.proof-choose-transporters]] sends a fixing pair to the orbit of its point. Each fibre has one element for each group element once the transporters are chosen.
+
+  *Related counts*
+
+  [[tech.partition-and-compare-sizes]] starts from a partition rather than a map; the partition into fibres of a map is one source of such partitions, and the two moves coincide for Lagrange's theorem. [[tech.count-two-ways]] counts one set by two different maps, or two different partitions, and equates the totals; counting by fibres is one of the two counts in many such arguments.
 source:
   path: lessons/groups/order/proposals.yaml
 details:
   id: tech.count-by-fibres
   name: Count by fibres
-  move: The size of a finite domain is the sum over the image of the sizes of the fibres of a map.
+  move: Count a finite set by the fibres of a map out of it, |D| = sum over the image of the fibre sizes; when
+    D is non-empty and every non-empty fibre has the same size m, |D| = |image| · m.
+  cue: A set to be counted, often a group or a set of pairs, with a natural map out of it whose fibres can
+    be recognised, typically as cosets of one subgroup; a formula domain = image × fibre.
   instances:
   - x.grp.order.sets-families-multisets.06
-  - x.grp.order.sets-families-multisets.08
+  - grp.actions.orbit-stabiliser.proof-count-fibres
+  - grp.homs.order-of-image.proof-count-the-fibres
+  - grp.cosets.product-formula.proof-fibres-of-multiplication
+  - grp.cosets.lagrange.proof-cosets-equal-size
+  - grp.actions.orbit-counting.proof-reduce-to-one-orbit
+  - grp.actions.fixing-pairs-over-an-orbit.proof-choose-transporters
   near:
   - tech.fibres-are-cosets
   - tech.count-two-ways
+  - tech.partition-and-compare-sizes
 requires:
 - atom: grp.order.kernel-of-a-map
   capability: read
   reason: Identifies the fibres as the parts of a partition of the domain.
-references: []
+references:
+- grp.actions.fixing-pairs-over-an-orbit.proof-choose-transporters
+- grp.actions.orbit-counting.proof-reduce-to-one-orbit
+- grp.actions.orbit-stabiliser.proof-count-fibres
+- grp.cosets.lagrange.proof-cosets-equal-size
+- grp.cosets.product-formula.proof-fibres-of-multiplication
+- grp.homs.order-of-image.proof-count-the-fibres
+- grp.order.kernel-of-a-map
+- grp.order.uniform-fibres
+- tech.count-two-ways
+- tech.fibres-are-cosets
+- tech.partition-and-compare-sizes
+- tech.translate-by-an-element
+steps:
+- id: partition
+  output: The non-empty fibres of f partition D, so |D| is the sum of their sizes over the image.
+- id: equal
+  output: If it holds, each non-empty fibre has the same size m, shown by a separate argument, for example
+    as cosets of one subgroup for an orbit map or a homomorphism. Without it the move stops at the sum.
+- id: product
+  after:
+  - partition
+  - equal
+  output: When D is non-empty and the fibres have equal size m, the sum has |f(D)| terms equal to m, so |D|
+    = |f(D)| · m.
 relations:
 - relation: catalogue-instance
-  target: x.grp.order.sets-families-multisets.06
-  reason: The technique author lists this mathematical unit as an instance of the move.
+  target: grp.actions.orbit-stabiliser.proof-count-fibres
+  reason: The proof counts a finite group by the map g ↦ g·x; its fibres are the cosets of the stabiliser,
+    recorded at the proof's step count.
 - relation: catalogue-instance
-  target: x.grp.order.sets-families-multisets.08
-  reason: The technique author lists this mathematical unit as an instance of the move.
+  target: grp.cosets.lagrange.proof-cosets-equal-size
+  reason: The proof counts G by the cosets of H, which are the fibres of g ↦ gH, each with |H| elements.
+- relation: catalogue-instance
+  target: grp.cosets.product-formula.proof-fibres-of-multiplication
+  reason: The proof counts H × K by the multiplication map onto HK, whose fibres each have |H ∩ K| elements.
+- relation: catalogue-instance
+  target: grp.homs.order-of-image.proof-count-the-fibres
+  reason: The proof counts a finite group by a homomorphism, whose fibres are the cosets of the kernel.
+- relation: catalogue-instance
+  target: x.grp.order.sets-families-multisets.06
+  reason: In part (b), map each surjection from 4 points onto 3 to the unique point whose fibre has two elements;
+    each of the three fibres of this map has 6 · 2 = 12 surjections, so there are 3 · 12 = 36.
 - relation: confusable-with
   target: tech.count-two-ways
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
   target: tech.fibres-are-cosets
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.partition-and-compare-sizes
+  reason: Both count a set by cutting it into pieces of one size; this move gets the pieces as the fibres of
+    a map, that one starts from a given partition and compares the pieces by bijections.
+- relation: uses
+  target: grp.order.uniform-fibres
+  reason: When the summands coincide, the finite fibre formula turns their sum into a product.
+- relation: catalogue-instance
+  target: grp.actions.orbit-counting.proof-reduce-to-one-orbit
+  reason: The fibres over points in one orbit have equal size.
+- relation: catalogue-instance
+  target: grp.actions.fixing-pairs-over-an-orbit.proof-choose-transporters
+  reason: Project a fixing pair to the orbit of its point. Every fibre is in bijection with the group.
+- relation: contrasts-with
+  target: tech.trivialise-uniform-fibres
+  reason: Identifying all fibres simultaneously gives product coordinates, while a finite count needs only
+    equal sizes.
+title: Count by fibres
+gist: Adding fibre sizes counts the domain, and equal sizes give a product.
+grain: strategy
+parts:
+- id: sum
+  title: Counting the domain
+  reason: The partition explains the sum and when it simplifies.
+- id: cue
+  title: Recognising the situation
+  reason: The formula suggests which map to look for.
+- id: equal-fibres
+  title: Checking that the fibres have one size
+  reason: The extra hypothesis must be justified before multiplication.
+- id: applications
+  title: Applications
+  reason: Different maps give different reasons for equal sizes.
+- id: neighbours
+  title: Related counts
+  reason: Comparing the inputs distinguishes adjacent techniques.

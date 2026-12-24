@@ -3,13 +3,42 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
-  $V_4$ with $p = 2$ has three subgroups of order $2$: $\lbrace e, a \rbrace$, $\lbrace e, b \rbrace$, $\lbrace e, ab \rbrace$. So does $S_3$. With $p$ odd, $C_3 \times C_3$, the pairs $(x, y)$ of elements of $C_3$ multiplied componentwise ([[grp.products.direct-product]]), has four subgroups of order $3$ (Exercise 16).
+  *The witness*
 
-  *Where the argument fails.* The count in Proof A gives the number of solutions of $x^p = e$ only modulo $p$, so the number of subgroups of order $p$ is known only modulo $p$: it is $1$, or $p + 1$, or $2p + 1$, and so on. For $V_4$ it is $3 = 2 + 1$.
+  $V_4$ with $p = 2$ has three subgroups of order $2$: $\lbrace e, a \rbrace$, $\lbrace e, b \rbrace$, $\lbrace e, ab \rbrace$. So does $S_3$. With $p$ odd, $C_3 \times C_3$, the pairs $(x, y)$ of elements of $C_3$ multiplied componentwise ([[grp.products.direct-product]]), has four subgroups of order $3$ ([[x.grp.actions.cauchy.16]]).
+
+  *Where the argument fails*
+
+  The count in [[grp.actions.cauchy.proof-rotate-tuples-with-product-e]] gives the number of solutions of $x^p = e$ only modulo $p$, so the number of subgroups of order $p$ is known only modulo $p$: it is $1$, or $p + 1$, or $2p + 1$, and so on. For $V_4$ it is $3 = 2 + 1$.
 source:
   path: lessons/groups/actions/09-cauchy.md
   first: 434
   last: 442
 refutes: grp.actions.false-unique-subgroup-of-order-p
 references:
+- grp.actions.cauchy.proof-rotate-tuples-with-product-e
 - grp.products.direct-product
+- x.grp.actions.cauchy.16
+title: Three subgroups of order $2$ in the Klein four-group
+gist: Small groups with $p + 1$ subgroups of order $p$, for $p = 2$ and for $p = 3$.
+parts:
+- id: witness
+  title: The witness
+- id: failure
+  title: Where the argument fails
+  reason: A congruence modulo p leaves room for p + 1 subgroups.
+requires:
+- atom: grp.actions.false-unique-subgroup-of-order-p
+  capability: read
+  reason: Each group named has order divisible by p and more than one subgroup of order p.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness for an odd prime is a direct product of two groups of order 3.
+- atom: grp.actions.cauchy.proof-rotate-tuples-with-product-e
+  capability: read
+  reason: The second part says what the count in that proof does and does not determine.
+relations:
+- relation: illuminates
+  target: x.grp.actions.cauchy.16
+  reason: The problem asks for the smallest group with more than one subgroup of order p for an odd p; its
+    answer is the group of order 9 named here, with four subgroups of order 3.

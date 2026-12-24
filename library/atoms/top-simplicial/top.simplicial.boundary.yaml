@@ -1,0 +1,18 @@
+id: top.simplicial.boundary
+kind: statement
+cluster: top-simplicial
+status: draft
+title: A boundary has no boundary
+gist: Each face of codimension two appears twice with opposite signs, and simplicial maps respect boundaries.
+body: |-
+  (a) $\partial\partial=0$, also with $C_{-1}=R$.
+
+  (b) For a simplicial map $\varphi:K\to L$ let $\varphi_*[v_0,\ldots,v_n]=[\varphi(v_0),\ldots,\varphi(v_n)]$, or $0$ if two of these vertices are equal. Then $\partial\varphi_*=\varphi_*\partial$. So $\varphi$ induces maps $H_n(K)\to H_n(L)$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: Know the boundary of a simplex.

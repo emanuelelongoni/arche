@@ -1,0 +1,46 @@
+id: x.ana.complex.zeros-in-discs.solution
+kind: solution
+cluster: ana-complex
+status: draft
+title: A different leading term on each circle
+gist: On the unit circle the linear term dominates, and on the circle of radius two the fifth power.
+body: |-
+  *The answer*
+
+  One root satisfies $|z|<1$, and the other four satisfy $1<|z|<2$.
+
+  *The argument*
+
+  *Step 1.* Exactly one root satisfies $|z|\le1$, and it satisfies $|z|<1$. For $|z|=1$ we have $|z^5+1|\le2<3=|3z|$. By [[ana.complex.rouche]] $p$ has as many zeros in the closed unit disc as $3z$, that is, one. The inequality shows that no zero has $|z|=1$.
+
+  *Step 2.* All five roots satisfy $|z|<2$. For $|z|=2$ we have $|3z+1|\le7<32=|z^5|$. So $p$ has as many zeros in the closed disc of radius $2$ as $z^5$, that is, five, and none on the circle. Four of them are not in the unit disc. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.ana.complex.zeros-in-discs
+requires:
+- atom: ana.complex.rouche
+  capability: apply
+  reason: Compare the polynomial with one of its terms.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Exactly one root satisfies $|z|\le1$, and it satisfies $|z|<1$.
+  title: The unit circle
+- id: s2
+  output: All five roots satisfy $|z|<2$.
+  title: The circle of radius two
+hypotheses:
+- hypothesis: The polynomial has degree five.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/Rouche.lean
+  declaration: Arche.Lessons.ComplexAnalysis.Rouche.discs
+  scope: Compares with 3z and z⁵ on the two circles and subtracts multiplicity sums to obtain one and four, excluding
+    both boundaries. A direct norm bound also excludes exterior zeros.

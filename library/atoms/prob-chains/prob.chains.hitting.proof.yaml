@@ -1,0 +1,45 @@
+id: prob.chains.hitting.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: Look one step ahead
+gist: After one step the chain starts afresh, and stopping the clock early gives lower bounds for every solution.
+body: |-
+  *The idea*
+
+  Outside $A$ one needs one step and then the time from the new state.
+
+  *The argument*
+
+  *Step 1.* The function $h$ satisfies the equations. For $x\in A$ we have $T=0$. For $x\notin A$ and $t\ge0$ we have $P_x(T>t+1)=\sum_yp_{xy}P_y(T>t)$ by [[prob.chains.steps]]. Add this over all $t\ge0$, and add $P_x(T>0)=1$.
+
+  *Step 2.* We have $h\le g$. Let $h_n(x)=\sum_{t<n}P_x(T>t)$. This is the expected time if the clock is stopped at time $n$. We have $h_0=0\le g$. As in the first step $h_{n+1}(x)=1+\sum_yp_{xy}h_n(y)$ for $x\notin A$. So by induction $h_{n+1}\le g$. Let $n\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.chains.hitting
+requires:
+- atom: prob.chains.steps
+  capability: apply
+  reason: Start the chain afresh after one step.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $h$ satisfies the equations.
+  title: The equations
+- id: s2
+  output: We have $h\le g$.
+  title: The smallest solution
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MarkovChains/Hitting.lean
+  declaration: Arche.Lessons.MarkovChains.Hitting.leastMean
+  scope: The extended nonnegative tail sum satisfies the first-step equations and is least by induction on stopped
+    sums and passage to their supremum. The proof works for arbitrary nonnegative extended weights, including stochastic
+    matrices.

@@ -1,0 +1,38 @@
+id: nt.quadratic.triangular.proof
+kind: proof
+cluster: nt-quadratic
+status: draft
+title: Multiply by eight and add three
+gist: The numbers that are three modulo eight are sums of three odd squares.
+body: |-
+  *The idea*
+
+  We have $8\cdot\frac{k(k+1)}2+1=(2k+1)^2$.
+
+  *The argument*
+
+  *Step 1.* The number $m$ is a sum of three triangular numbers. The number $8m+3$ does not have the form $4^a(8b+7)$. So $8m+3=x^2+y^2+z^2$. Modulo $4$ the squares are $0$ or $1$, so all three are odd. Write $x=2i+1$, $y=2j+1$, $z=2k+1$ with $i,j,k\ge0$, after changing signs. Then $8m+3=8\bigl(\frac{i(i+1)}2+\frac{j(j+1)}2+\frac{k(k+1)}2\bigr)+3$. $\blacksquare$
+
+  *Remarks*
+
+  The theorem on three squares also gives Lagrange's theorem. If $n$ has the form $4^a(8b+7)$, then $n-4^a=4^a(8b+6)$ is a sum of three squares.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.quadratic.triangular
+requires:
+- atom: nt.quadratic.three-squares
+  capability: apply
+  reason: Write a number as a sum of three squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $m$ is a sum of three triangular numbers.
+  title: Odd squares

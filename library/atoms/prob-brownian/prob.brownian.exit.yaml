@@ -1,0 +1,21 @@
+id: prob.brownian.exit
+kind: statement
+cluster: prob-brownian
+status: draft
+title: Leaving an interval
+gist: The probability to leave an interval on one side is given by a proportion, and the expected time is a product.
+body: |-
+  Let $a,b>0$, and let $\tau$ be the first time at which a real Brownian motion $B$ is $-a$ or $b$. Then
+  $$P(B_\tau=b)=\frac a{a+b},\qquad E(\tau)=ab.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.stopping
+  capability: read
+  reason: Know how to stop a martingale.
+relations:
+- relation: generalises
+  target: prob.finite.ruin
+  reason: This is the game of ruin without steps.

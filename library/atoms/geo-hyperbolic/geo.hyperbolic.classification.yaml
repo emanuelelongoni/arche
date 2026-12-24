@@ -1,0 +1,23 @@
+id: geo.hyperbolic.classification
+kind: statement
+cluster: geo-hyperbolic
+status: draft
+title: Three kinds of motions
+gist: A motion of the hyperbolic plane that preserves orientation is a rotation, a limit rotation or a shift along
+  a line, and the trace tells which.
+body: |-
+  Let $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ be real with $\det A=1$ and $A\ne\pm1$, let $g(z)=\frac{az+b}{cz+d}$ and $t=|a+d|$.
+
+  (a) If $t<2$, $g$ has exactly one fixed point in $\mathbb H$. It is called *elliptic*.
+
+  (b) If $t=2$, $g$ has no fixed point in $\mathbb H$, and there are points $z$ with $d(z,g(z))$ as small as one likes. It is called *parabolic*.
+
+  (c) If $t>2$, there is exactly one hyperbolic line that $g$ maps to itself. On this line $d(z,g(z))=\lambda$ with $2\cosh\frac\lambda2=t$, and $d(z,g(z))>\lambda$ for all other $z$. The map is called *hyperbolic*.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.hyperbolic.geodesics
+  capability: read
+  reason: Know hyperbolic lines and distances.

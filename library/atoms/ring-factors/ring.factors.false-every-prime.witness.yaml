@@ -4,15 +4,21 @@ cluster: ring-factors
 status: draft
 refutes: ring.factors.false-every-prime
 body: |-
+  *The example*
+
   Take $a = 0$ in any integral domain $R$, for instance in $\mathbb{Z}$.
 
-  *Step 1: $0$ is not a unit.* For every $d \in R$ we have $0 \cdot d = 0$, and $0 \ne 1$ in an integral domain.
+  *The argument*
 
-  *Step 2: $0$ is prime.* The ideal $(0)$ is $\lbrace 0 \rbrace$, which does not contain $1$, so it is proper. If $bc \in (0)$ then $bc = 0$, and since $R$ is an integral domain $b = 0$ or $c = 0$. So $b \in (0)$ or $c \in (0)$, and $(0)$ is a prime ideal.
+  *Step 1.* $0$ is not a unit. For every $d \in R$ we have $0 \cdot d = 0$, and $0 \ne 1$ in an integral domain.
 
-  *Step 3: $0$ is not irreducible.* We have $0 = 0 \cdot 0$, and by step 1 neither factor is a unit. $\blacksquare$
+  *Step 2.* $0$ is prime. The ideal $(0)$ is $\lbrace 0 \rbrace$, which does not contain $1$, so it is proper. If $bc \in (0)$ then $bc = 0$, and since $R$ is an integral domain $b = 0$ or $c = 0$. So $b \in (0)$ or $c \in (0)$, and $(0)$ is a prime ideal.
 
-  *What fails.* Step 4 of [[ring.factors.prime-is-irreducible.proof]] reaches $a(1 - dc) = 0$ with $a \ne 0$ and cancels $a$. For $a = 0$ this equation is $0 = 0$, whatever $c$ and $d$ are, and nothing follows about $dc$.
+  *Step 3.* $0$ is not irreducible. We have $0 = 0 \cdot 0$, and because zero is not a unit neither factor is a unit. $\blacksquare$
+
+  *What fails*
+
+  The proof in [[ring.factors.prime-is-irreducible.proof]] reaches $a(1 - dc) = 0$ with $a \ne 0$ and cancels $a$. For $a = 0$ this equation is $0 = 0$, whatever $c$ and $d$ are, and nothing follows about $dc$.
 source:
   path: library/sources/A.p270-273.prime-irreducible.json
   part: every-prime.witness
@@ -43,16 +49,34 @@ requires:
 steps:
 - id: nonunit
   output: 0 is not a unit, because 0 · d = 0 ≠ 1 for every d.
+  title: No inverse
 - id: prime
   output: The ideal (0) = {0} is proper and contains a product only if it contains a factor, so 0 is prime.
+  title: The zero ideal
 - id: reducible
   output: 0 = 0 · 0 is a factorisation into two nonunits, so 0 is not irreducible.
   after:
   - nonunit
+  title: A factorisation
 lean:
   path: lean/Arche/Lessons/Rings/PrimeIrreducible.lean
   declaration: Arche.PrimeElements.every_prime_fails
-  scope: In every integral domain 0 is a nonunit, is prime and is not irreducible, where nonunitZero, primeZero and
-    reducible in zero_witness are steps 1 to 3. Includes the case of the integers and the negation of the claim
-    quantified over all integral domains, in every universe. That the claim fails only at 0 is the separate theorem
-    prime_is_irreducible.
+  scope: In zero_witness the clauses nonunitZero, primeZero and reducible certify the nonunit, prime ideal
+    and factorisation steps. The declaration every_prime_fails includes the integers and refutes the claim
+    quantified over all domains in every universe. That only zero can fail is the separate theorem prime_is_irreducible.
+title: Zero in a domain
+gist: Zero generates a prime ideal but factors into two nonunits in every domain.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: What fails
+relations:
+- relation: contrasts-with
+  target: ring.factors.prime-is-irreducible.proof
+  reason: That argument cancels the very element set equal to zero here.
+- relation: illuminates
+  target: ring.spec.zero
+  reason: The prime step uses the domain-to-prime implication of the zero ideal criterion.

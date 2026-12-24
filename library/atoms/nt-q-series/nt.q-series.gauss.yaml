@@ -1,0 +1,17 @@
+id: nt.q-series.gauss
+kind: statement
+cluster: nt-q-series
+status: draft
+title: Two products of Gauss
+gist: The series over the squares and over the triangular numbers are quotients of simple products.
+body: |-
+  As power series in $q$
+  $$\sum_{n\in\mathbb Z}(-1)^nq^{n^2}=\prod_{m\ge1}\frac{1-q^m}{1+q^m},\qquad\sum_{n\ge0}q^{n(n+1)/2}=\prod_{m\ge1}\frac{1-q^{2m}}{1-q^{2m-1}}.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.triple-product
+  capability: read
+  reason: Know the triple product.

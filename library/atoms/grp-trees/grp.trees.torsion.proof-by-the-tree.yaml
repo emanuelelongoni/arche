@@ -1,0 +1,42 @@
+id: grp.trees.torsion.proof-by-the-tree
+kind: proof
+cluster: grp-trees
+status: draft
+title: Find a fixed vertex
+gist: A finite group on the tree of the amalgam fixes a vertex, and the groups of the vertices are the conjugates
+  of the factors.
+body: |-
+  *The idea*
+
+  The question about words becomes a question about symmetries of a tree. There it has a short answer.
+
+  *The argument*
+
+  *Step 1.* Every finite subgroup $F$ of $P=G*_AH$ is contained in a conjugate of $G$ or of $H$. By [[grp.trees.amalgam-tree]] $F$ acts on a tree without reversing an edge. By [[grp.trees.finite-fixes]] it fixes a vertex $xG$ or $xH$. So $F$ is contained in $xGx^{-1}$ or $xHx^{-1}$. For an element of finite order take the subgroup that it generates. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.trees.torsion
+requires:
+- atom: grp.trees.amalgam-tree
+  capability: apply
+  reason: Let the amalgam act on a tree.
+- atom: grp.trees.finite-fixes
+  capability: apply
+  reason: Find a vertex that does not move.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every finite subgroup $F$ of $P=G*_AH$ is contained in a conjugate of $G$ or of $H$.
+  title: A fixed vertex
+lean:
+  path: lean/Arche/Lessons/Trees/Torsion.lean
+  declaration: Arche.Lessons.Trees.Torsion.byTree
+  scope: Applies the fixed-vertex principle to each finite subgroup and then to the cyclic subgroup of a torsion
+    element. The standalone theorem takes the cited tree and fixed-point results explicitly, both supplied by the
+    corresponding certificates.

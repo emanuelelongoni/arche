@@ -1,0 +1,23 @@
+id: nt.approx.dirichlet.comparison
+kind: comparison
+cluster: nt-approximation
+status: draft
+title: Existence or construction
+gist: The pigeonholes show that a good fraction exists, and the mediants find it.
+body: |-
+  The proof by pigeonholes [[nt.approx.dirichlet.proof-by-pigeonholes]] does not say which multiple is good. In return it carries over to several numbers at once. For $\alpha_1,\ldots,\alpha_k$ one divides a cube instead of a segment, and one $q$ serves for all of them.
+
+  The proof by mediants [[nt.approx.dirichlet.proof-by-mediants]] is a method of calculation, and the fractions it produces are closely related to continued fractions. It also shows that only two candidates have to be compared. There is no equally simple version for several numbers.
+
+  A third way uses the geometry of numbers. The points with integer coordinates are a lattice in the plane, and the conditions on $p$ and $q$ describe a parallelogram that is symmetric about $0$. Minkowski's theorem [[nt.squares.minkowski]] then finds a lattice point in it.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.approx.dirichlet.proof-by-pigeonholes
+- nt.approx.dirichlet.proof-by-mediants
+requires:
+- atom: nt.approx.dirichlet
+  capability: read
+  reason: Know how well a real number can be approximated.

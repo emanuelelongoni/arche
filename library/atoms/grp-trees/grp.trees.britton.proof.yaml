@@ -1,0 +1,71 @@
+id: grp.trees.britton.proof
+kind: proof
+cluster: grp-trees
+status: draft
+title: Again an action on normal forms
+gist: Define the action of the new element on normal forms and check that it carries out the isomorphism.
+body: |-
+  *The idea*
+
+  With $ta=\varphi(a)t$ one can move elements of $A$ to the left past $t$, and with $t^{-1}b=\varphi^{-1}(b)t^{-1}$ elements of $B$ past $t^{-1}$. So after each $t$ only a representative of a coset has to stay.
+
+  *The argument*
+
+  Let $S_A\subseteq G$ contain $e$ and one element of each other coset $Ag$, and let $S_B$ be such a set for $B$.
+
+  *Step 1.* Let $N$ be the set of all sequences $(g;t^{\varepsilon_1},s_1,\ldots,t^{\varepsilon_n},s_n)$ with $n\ge0$ and $g\in G$, where $s_i\in S_A$ if $\varepsilon_i=1$ and $s_i\in S_B$ if $\varepsilon_i=-1$, and where $t^{\varepsilon},e,t^{-\varepsilon}$ never occur one after another; the group $G$ acts on $N$ by multiplication of the first entry from the left.
+
+  *Step 2.* A permutation $\tau$ of $N$ is defined as follows. Let the first entry be $g=as$ with $a\in A$ and $s\in S_A$. If $s=e$ and $\varepsilon_1=-1$, let
+  $$\tau(a;t^{-1},s_1,t^{\varepsilon_2},\ldots)=(\varphi(a)s_1;t^{\varepsilon_2},\ldots).$$
+  Otherwise let $\tau(as;t^{\varepsilon_1},\ldots)=(\varphi(a);t,s,t^{\varepsilon_1},\ldots)$. Define $\sigma$ in the same way with $B$, $\varphi^{-1}$ and $t^{-1}$ in place of $A$, $\varphi$ and $t$. We check $\sigma\tau=\mathrm{id}$. In the second case the first entry $\varphi(a)$ of the image is in $B$ and is followed by $t$. So $\sigma$ gives $(\varphi^{-1}(\varphi(a))s;t^{\varepsilon_1},\ldots)$, which is where we started. In the first case the image has the first entry $\varphi(a)s_1$ with $s_1\in S_B$. If $s_1=e$, the next letter is not $t$, by the condition on the sequences. So $\sigma$ gives $(a;t^{-1},s_1,\ldots)$. By symmetry $\tau\sigma=\mathrm{id}$.
+
+  *Step 3.* The group $G*_\varphi$ acts on $N$, where $t$ acts as $\tau$. For $a'\in A$ the first entry $a'as$ has the same $s$ as $as$. So $\tau$ applied to $a'x$ is $\varphi(a')\tau(x)$ for all $x\in N$. This is the relation $ta'=\varphi(a')t$.
+
+  *Step 4.* Part (a) holds. The element $g\in G$ sends the sequence $(e;)$ to $(g;)$.
+
+  *Step 5.* Part (b) holds. We show by induction on $n$ that a word without a pinch sends $(e;)$ to a sequence with $n$ letters $t^{\pm1}$, in which the first entry is $g_0b$ with $b\in B$ if $\varepsilon_1=1$, and $g_0a$ with $a\in A$ if $\varepsilon_1=-1$. An element of $G$ sends $(e;)$ to a sequence without such letters. For the induction let $x$ be the sequence that belongs to $g_1t^{\varepsilon_2}\cdots g_n$, and let $\varepsilon_1=1$. The case $\varepsilon_1=-1$ is similar. The number of letters would decrease under $\tau$ only if $\varepsilon_2=-1$ and the first entry of $x$ were in $A$. This entry is $g_1a$ with $a\in A$, so $g_1$ would be in $A$, and $tg_1t^{-1}$ would be a pinch. So the second rule applies. It adds one letter, and its first entry is in $B$. Multiply it by $g_0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.trees.britton
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $N$ be the set of all sequences $(g;t^{\varepsilon_1},s_1,\ldots,t^{\varepsilon_n},s_n)$ with $n\ge0$
+    and $g\in G$, where $s_i\in S_A$ if $\varepsilon_i=1$ and $s_i\in S_B$ if $\varepsilon_i=-1$, and where $t^{\varepsilon},e,t^{-\varepsilon}$
+    never occur one after another; the group $G$ acts on $N$ by multiplication of the first entry from the left.
+  title: Normal forms
+- id: s2
+  output: A permutation $\tau$ of $N$ is defined as follows.
+  title: The new element acts
+- id: s3
+  output: The group $G*_\varphi$ acts on $N$, where $t$ acts as $\tau$.
+  title: The relation
+  after:
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: The group embeds
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Words without a pinch
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\varphi$ is an isomorphism from $A$ to $B$.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Trees/Britton.lean
+  declaration: Arche.Lessons.Trees.Britton.britton
+  scope: Proves base injectivity and the contrapositive of the pinch assertion for every reduced word. Using Mathlib’s
+    normal-word operations, it rederives cancellation, inverse permutations and the defining relation, then tracks
+    the signs and leading subgroup on the empty sequence.

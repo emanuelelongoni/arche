@@ -1,0 +1,22 @@
+id: ring.maps.image-subring
+kind: statement
+cluster: ring-maps
+status: draft
+title: Subrings under a ring map
+gist: The image of a subring contains the target identity and is a subring.
+body: Let $f:R\to S$ be a unital map of rings with identity. If $A$ is a subring of $R$ containing $1_R$, then $f(A)$
+  is a subring of $S$ containing $1_S$.
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Transport the subring operations through the unital map.
+- atom: ring.seq.roman
+  capability: read
+  reason: Specify which identity belongs to the source subring.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Interpret membership in the image of $A$.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []

@@ -1,0 +1,28 @@
+id: ana.measure.fubini
+kind: statement
+cluster: ana-measure
+status: draft
+title: The theorems of Tonelli and Fubini
+gist: An integral over a product can be computed one variable at a time, in either order, if the function is nonnegative
+  or integrable.
+body: |-
+  Let $\mu$ and $\nu$ be $\sigma$-finite measures on $X$ and $Y$. A subset of $X\times Y$ is called measurable if it belongs to $\sigma(\mathcal E)$, where $\mathcal E$ is the set of all $A\times B$ with measurable $A$ and $B$.
+
+  (a) There is exactly one measure $\mu\times\nu$ on these sets with $(\mu\times\nu)(A\times B)=\mu(A)\nu(B)$ for all measurable $A,B$.
+
+  (b) (Tonelli) For every measurable $f:X\times Y\to[0,\infty]$ the inner integrals are measurable functions, and
+  $$\int f\,d(\mu\times\nu)=\int\Big(\int f(x,y)\,d\nu(y)\Big)d\mu(x)=\int\Big(\int f(x,y)\,d\mu(x)\Big)d\nu(y).$$
+
+  (c) (Fubini) The same equations hold for every integrable $f:X\times Y\to\mathbb C$. Here the inner integrals exist for almost every value of the other variable.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know measures and integrals.
+relations:
+- relation: generalises
+  target: ana.integral.fubini
+  reason: There the functions are continuous on a rectangle.

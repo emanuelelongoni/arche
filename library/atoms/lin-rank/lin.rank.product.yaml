@@ -1,0 +1,22 @@
+id: lin.rank.product
+kind: statement
+cluster: lin-rank
+status: draft
+title: Bounds for the rank of a product
+gist: A product has at most the rank of each factor, and cannot lose more than the middle dimension allows.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix and $B$ an $n$ by $p$ matrix over a field. Then
+
+  (a) $\operatorname{rank}(AB)\le\min(\operatorname{rank}A,\operatorname{rank}B)$,
+
+  (b) $\operatorname{rank}A+\operatorname{rank}B-n\le\operatorname{rank}(AB)$.
+
+  Part (b) is called Sylvester's inequality.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Compare the ranks of a product and its factors.

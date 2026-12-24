@@ -1,0 +1,21 @@
+id: nt.reciprocity.gauss-lemma
+kind: statement
+cluster: nt-reciprocity
+status: draft
+title: Gauss's lemma on quadratic residues
+gist: Multiply the first half of the classes by a and count how many land in the second half.
+body: |-
+  Let $p$ be an odd prime, and let $a$ be an integer that is not divisible by $p$. Every integer is congruent modulo $p$ to exactly one integer between $-\frac{p-1}2$ and $\frac{p-1}2$, its *least absolute residue*. Let $\mu$ be the number of $k$ with $1\le k\le\frac{p-1}2$ for which the least absolute residue of $ka$ is negative. Then
+  $$\Bigl(\frac ap\Bigr)=(-1)^\mu.$$
+
+  Equivalently, $\mu$ counts the $k$ in this range for which the remainder of $ka$ on division by $p$ is greater than $\frac p2$.
+
+  For $p=7$ and $a=3$ the multiples $3,6,9$ have the least absolute residues $3,-1,2$. So $\mu=1$, and $3$ is a nonresidue.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: Know the symbol that the lemma computes.

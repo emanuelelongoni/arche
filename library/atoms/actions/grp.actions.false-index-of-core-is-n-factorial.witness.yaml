@@ -3,9 +3,13 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
+  *The subgroup*
+
   In $C_3$ the trivial subgroup has index $3$ and is its own core, of index $3$, not $3! = 6$.
 
-  *Where the argument fails.* Part 2 of [[grp.actions.n-factorial]] gives two divisibilities, $n \mid [G : N]$ and $[G : N] \mid n!$, and nothing more: the index of the core can be any value allowed by them that some group realises (Exercise 10).
+  *Where the argument fails*
+
+  [[grp.actions.n-factorial]], in its part on the index of the core, gives two divisibilities, $n \mid [G : N]$ and $[G : N] \mid n!$, and nothing more: the index of the core can be any value allowed by them that some group realises. The problem [[x.grp.actions.n-factorial.10]] asks for all such values when $n = 4$.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 418
@@ -13,3 +17,22 @@ source:
 refutes: grp.actions.false-index-of-core-is-n-factorial
 references:
 - grp.actions.n-factorial
+- x.grp.actions.n-factorial.10
+title: The trivial subgroup of $C_3$
+gist: In a group of order three the identity subgroup has index three and is normal, so its core has index three, half of $3!$.
+parts:
+- id: object
+  title: The subgroup
+- id: failure
+  title: Where the argument fails
+requires:
+- atom: grp.actions.n-factorial
+  capability: read
+  reason: Its two divisibilities are compared with the claimed equality.
+- atom: grp.cosets.core
+  capability: read
+  reason: The trivial subgroup is normal and so equal to its own core.
+relations:
+- relation: illuminates
+  target: x.grp.actions.n-factorial.10
+  reason: The problem carries out for index 4 the search for the values of the index of the core that this witness begins at index 3.

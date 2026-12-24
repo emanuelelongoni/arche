@@ -1,0 +1,61 @@
+id: x.ring.gcd.polynomial-ideal.solution
+kind: solution
+cluster: gcd-domains
+status: draft
+title: The gcd of all members of a polynomial ideal
+gist: In a polynomial ring over a field the generators of an ideal coincide with the gcds of its elements.
+body: |-
+  *Answer*
+
+  The equivalence holds, including $I=(0)$ with $p=0$. A generator divides every member and is itself available as a test entry. To go back from a gcd, compare it with a generator supplied by polynomial division.
+
+  *The argument*
+
+  *Step 1.* If $I=(p)$ then $p$ is a gcd of $I$. By [[ring.factors.associates]] every member is divisible by $p$. Every common divisor divides $p$ since $p\in I$. These are both conditions in [[ring.gcd.extrema]].
+
+  *Step 2.* If $p$ is a gcd of $I$ then $I=(p)$. By [[ring.ideals.polynomial-pid]] write $I=(q)$. Since $q$ is a member, $p\mid q$. Since $p\in I$, we have $q\mid p$. Hence
+  $$(p)=(q)=I$$
+  by [[ring.factors.associates]]. This is the generator comparison of [[ring.gcd.pid-gcd]] for a family that is already an ideal. For $I=(0)$ the only possibility is $p=0$, which divides itself and is divisible by every polynomial. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Identify polynomial divisibility with membership in the principal ideal.
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Use every element of the ideal as a test entry.
+- atom: ring.gcd.pid-gcd
+  capability: apply
+  reason: Specialize the generator comparison to a family closed under ideal operations.
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+  reason: Obtain a single generator even when the polynomial ideal is zero.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Start from a generator
+  output: If $I=(p)$ then $p$ is a gcd of $I$.
+- id: s2
+  title: Start from a gcd
+  output: If $p$ is a gcd of $I$ then $I=(p)$.
+hypotheses:
+- hypothesis: The coefficient ring is a field.
+  used_in:
+  - s2
+- hypothesis: The polynomial belongs to the ideal.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.polynomial
+  scope: Applies gcdTest to the ideal as an indexed family, then identifies its span with itself. No membership
+    restriction on the candidate is required.
+solves: x.ring.gcd.polynomial-ideal

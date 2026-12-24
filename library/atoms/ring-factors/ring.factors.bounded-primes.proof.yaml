@@ -1,0 +1,93 @@
+id: ring.factors.bounded-primes.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Removing a common prime or avoiding old primes
+gist: A prime shared infinitely often reduces the bound by one. Otherwise every finite list of used primes excludes
+  only finitely many choices.
+body: |-
+  *The idea*
+
+  One recurring prime is useful because dividing it out shortens every factorisation in an infinite family. If no prime occurs that often, a finite selection has used only finitely many primes, and together they obstruct only finitely many further choices. This alternative yields coprime pairs directly.
+
+  *The argument*
+
+  *Step 1.* A bound of zero is impossible for an infinite set. The integers are a principal ideal domain by [[ring.chains.integers]], so [[ring.factors.pid-unique]] gives unique factorisation. Every irreducible is prime by [[ring.factors.pid-prime]], and we choose the positive sign for each prime. Thus the only nonzero integers with no prime factors are the units $1$ and $-1$. This gives the base for induction.
+
+  *Step 2.* If infinitely many members share a prime $p$, a smaller bound suffices. Assume the assertion for bound $n$ and consider bound $n+1$. The set $U=\{a:pa\in S\}$ is infinite in this case. Each absolute value in $U$ has at most $n$ factors, because multiplication by $p$ adds exactly one. No member of $U$ is zero, since $0\notin S$. By the induction hypothesis choose an infinite $V\subseteq U$ with pairwise gcd $e$ on distinct members. Multiplication by $p$ is injective, and for distinct $a,b\in V$
+
+  $$\gcd(pa,pb)=p\gcd(a,b)=pe.$$
+
+  Thus $pV$ is the required infinite subset of $S$. Its common gcd is positive because both entries of any distinct pair are nonzero.
+
+  *Step 3.* In the remaining case we can choose infinitely many pairwise coprime members. For each prime $p$ the set $S_p$ of multiples of $p$ in $S$ is finite. Given a finite selection $A$, let $P$ contain every prime dividing the absolute value of any member of $A$. Each selected integer is nonzero, so $P$ is finite. Choose the next member in
+
+  $$S\setminus\left(A\cup\bigcup_{p\in P}S_p\right).$$
+
+  Only finitely many integers have been excluded. Recursion gives distinct members, and any common prime of two of them would have excluded the later one. Any gcd greater than $1$ would have a prime divisor by integer factorisation, with the prime convention in [[ring.divisibility.positive-factors]]. All distinct pairs therefore have gcd $1$. $\blacksquare$
+
+  *Remarks*
+
+  Even at bound $1$ both $p$ and $-p$ can belong to the set for a prime $p$. Their gcd is $p$, so one cannot simply take the entire set to get coprime pairs. The units $\pm1$ are also allowed.
+requires:
+- atom: ring.factors.pid-prime
+  capability: apply
+  reason: Interpret the irreducible factors of an integer as primes.
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Count prime factors with multiplicity independently of the chosen factorisation.
+- atom: ring.chains.integers
+  capability: apply
+  reason: Obtain principality for the ring in which we count factors.
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Use positive primes in the factorizations of absolute values.
+- atom: tech.induct-along-a-well-ordering
+  capability: apply
+  reason: Build a sequence by choosing outside all earlier prime fibres at each finite stage.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []
+proves: ring.factors.bounded-primes
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Start the induction
+  output: A bound of zero is impossible for an infinite set.
+- id: s2
+  title: A recurring prime
+  output: If infinitely many members share a prime $p$, a smaller bound suffices.
+- id: s3
+  title: No recurring prime
+  output: In the remaining case we can choose infinitely many pairwise coprime members.
+hypotheses:
+- hypothesis: The set is infinite.
+  used_in:
+  - s1
+  - s3
+- hypothesis: Every member is nonzero.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The number of prime factors with multiplicity is bounded.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/CommonGCD.lean
+  declaration: Arche.CommonGCD.positive
+  scope: Induct on primeFactorsList length for signed integers, lifting a common prime or recursively avoiding the
+    finite union of the previous prime fibres. The gcd is positive because the selected entries are nonzero.
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Build a sequence by choosing outside all earlier prime fibres at each finite stage.
+  span:
+  - s3

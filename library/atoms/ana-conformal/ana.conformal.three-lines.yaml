@@ -1,0 +1,17 @@
+id: ana.conformal.three-lines
+kind: statement
+cluster: ana-conformal
+status: draft
+title: The three lines theorem
+gist: In a strip a bounded function is controlled by its bounds on the two border lines.
+body: |-
+  Let $S=\{z:0\le\operatorname{Re}z\le1\}$, and let $f:S\to\mathbb C$ be bounded and continuous, and holomorphic in the interior. Let $|f(iy)|\le M_0$ and $|f(1+iy)|\le M_1$ for all real $y$, with $M_0,M_1>0$. Then for $0\le x\le1$
+  $$|f(x+iy)|\le M_0^{1-x}M_1^x.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.open-mapping
+  capability: read
+  reason: Know that the absolute value has no largest value inside.

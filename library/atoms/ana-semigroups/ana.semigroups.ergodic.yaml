@@ -1,0 +1,21 @@
+id: ana.semigroups.ergodic
+kind: statement
+cluster: ana-semigroups
+status: draft
+title: Means over a long time
+gist: In a Hilbert space the time means of an evolution without growth converge to the part that does not move.
+body: |-
+  Let $T$ be a contraction semigroup on a Hilbert space $H$ with the generator $A$, and let $P$ be the orthogonal projection to $F=\{x:T(t)x=x\text{ for all }t\ge0\}$. Then $F=\{x\in D(A):Ax=0\}$, and for all $x\in H$
+  $$\frac1t\int_0^tT(s)x\,ds\to Px\qquad(t\to\infty).$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.semigroups.semigroup
+  capability: read
+  reason: Know contraction semigroups on a Banach space.
+relations:
+- relation: generalises
+  target: ana.measure.mean-ergodic
+  reason: Time is continuous here, and the maps may shorten vectors.

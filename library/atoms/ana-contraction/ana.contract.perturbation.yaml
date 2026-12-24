@@ -1,0 +1,20 @@
+id: ana.contract.perturbation
+kind: statement
+cluster: ana-contraction
+status: draft
+title: Operators near an invertible one
+gist: An invertible linear map stays invertible after a small change.
+body: |-
+  Let $V\ne0$ be a real or complex vector space with a norm in which it is complete. For a linear map $A:V\to V$ let $\|A\|$ be the least upper bound of $|Ax|$ for $|x|\le1$, and consider only maps with $\|A\|<\infty$. Let $A$ have an inverse $A^{-1}$ of this kind. If $B$ satisfies
+  $$q=\|A^{-1}\|\,\|B-A\|<1,$$
+  then $B$ has an inverse of this kind too, and
+  $$\|B^{-1}-A^{-1}\|\le\frac{\|A^{-1}\|^2\|B-A\|}{1-q}.$$
+  So the invertible operators form an open set, on which $B\mapsto B^{-1}$ is continuous.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.banach
+  capability: read
+  reason: Know the fixed point theorem.

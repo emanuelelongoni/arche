@@ -1,0 +1,18 @@
+id: ana.gamma.ball
+kind: statement
+cluster: ana-gamma
+status: draft
+title: The volume of a ball in all dimensions
+gist: The volume of the unit ball is a power of π divided by a value of the Gamma function.
+body: |-
+  For $n\ge1$ the volume of the unit ball in $\mathbb R^n$ is
+  $$V_n=\frac{\pi^{n/2}}{\Gamma\bigl(\frac n2+1\bigr)}.$$
+  So $V_1=2$, $V_2=\pi$, $V_3=\frac43\pi$, $V_4=\frac{\pi^2}2$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.gamma.integral
+  capability: read
+  reason: Know Gamma values at half integers.

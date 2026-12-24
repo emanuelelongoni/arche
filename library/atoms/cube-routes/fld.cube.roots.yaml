@@ -2,16 +2,21 @@ id: fld.cube.roots
 kind: statement
 cluster: cube-routes
 status: draft
-body: The values x₀, x₁, x₂ are distinct and exhaust the complex roots of f.
+body: Let $f=X^3-2$ and let $a=\sqrt[3]2$ be real [[fld.cube.setup]]. With $\zeta=\exp(2\pi i/3)$ and
+  $x_j=\zeta^j a$ [[fld.cube.unity]], the values $x_0,x_1,x_2$ are distinct and exhaust the complex roots
+  of $f$.
 source:
   path: library/sources/F.p147-150.cube.json
   part: roots
 requires:
 - atom: fld.cube.setup
   capability: read
-  reason: Use the cubic, ambient complex numbers and real K.
+  reason: Fix the specific cubic and the positive real root whose rotations are tested.
 - atom: fld.cube.unity
   capability: read
-  reason: Read the three labels in increasing powers of ζ.
+  reason: Index the three candidates by powers of the primitive cube root.
 references:
 - arche.cube.missing.answer
+title: The three complex roots of the pure cubic
+gist: The real cube root of two and its multiples by the two nontrivial cube roots of unity are precisely
+  the three distinct complex roots of the cubic.

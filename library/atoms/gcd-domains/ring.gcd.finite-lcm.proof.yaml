@@ -1,0 +1,67 @@
+id: ring.gcd.finite-lcm.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Replacing a family by its lcm
+gist: The common multiples of a family are exactly the multiples of any lcm of that family.
+body: |-
+  *The idea*
+
+  Reversing divisibility exchanges the search for a greatest common divisor with the search for a least common multiple. The candidate $e$ must now be divisible by the intermediate result $d$. It must also absorb the new entry $b$, so the next comparison is exactly the lcm test for $d,b$.
+
+  *The argument*
+
+  *Step 1.* For $d\in\operatorname{lcm}(A)$ the families $(A,b)$ and $(d,b)$ have identical common multiples. The definition in [[ring.gcd.extrema]] gives
+  $$\bigl(\forall a\in A,\ a\mid e\bigr)\iff d\mid e.$$
+  If every entry of $A$ divides $e$, leastness gives $d\mid e$. Conversely $d\mid e$ gives $a\mid d\mid e$ for every $a\in A$. In both descriptions we also require $e$ to be a multiple of $b$. The sets are identical, so their least elements under divisibility are identical too.
+
+  *Step 2.* Every nonempty finite family admits an lcm. For the singleton $\{a\}$, $a$ divides itself and divides every multiple of $a$, so it is an lcm. For a longer family, induction gives an lcm $d$ of all but one entry $b$. By the pair hypothesis $d,b$ have an lcm, which is an lcm for the whole family by the equality of sets. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Compare all common multiples before selecting their least members.
+- atom: ring.gcd.domains
+  capability: apply
+  reason: Use the lcm domain hypothesis on the intermediate representative and the new entry.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Retain the common multiples
+  output: For $d\in\operatorname{lcm}(A)$ the families $(A,b)$ and $(d,b)$ have identical common multiples.
+- id: s2
+  title: Adjoin one entry
+  output: Every nonempty finite family admits an lcm.
+  after:
+  - s1
+hypotheses:
+- hypothesis: An intermediate lcm is given.
+  used_in:
+  - s1
+- hypothesis: The family is finite and nonempty.
+  used_in:
+  - s2
+- hypothesis: Each pair has an lcm.
+  used_in:
+  - s2
+- hypothesis: The ring is an integral domain.
+  used_in: []
+  note: No cancellation enters the multiple test or the induction with pairwise lcms.
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.finiteLCM
+  scope: finiteL establishes existence. foldL identifies the full lcm set after adjoining one more entry.
+proves: ring.gcd.finite-lcm
+techniques:
+- atom: tech.dualise-the-statement
+  citation: Reverse the divisibility test for a new entry and iterate it using pairwise lcms.
+  span:
+  - s1
+  - s2

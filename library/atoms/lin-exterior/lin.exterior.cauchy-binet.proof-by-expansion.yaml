@@ -1,0 +1,53 @@
+id: lin.exterior.cauchy-binet.proof-by-expansion
+kind: proof
+cluster: lin-exterior
+status: draft
+title: Expanding the columns of the product
+gist: Each column of the product is a combination of columns of A, and terms are collected by the set of columns
+  used.
+body: |-
+  *The idea*
+
+  Column $j$ of $AB$ is $\sum_kb_{kj}a_k$. Multiply out, as in the proof that the determinant is unique. Now there are more columns than places, so each choice of $m$ of them contributes.
+
+  *The argument*
+
+  Let $a_1,\ldots,a_n$ be the columns of $A$.
+
+  *Step 1.* We have $\det(AB)=\sum_\varphi b_{\varphi(1)1}\cdots b_{\varphi(m)m}\det(a_{\varphi(1)},\ldots,a_{\varphi(m)})$, where $\varphi$ runs through the injective maps from $\{1,\ldots,m\}$ to $\{1,\ldots,n\}$. This is linearity in each column. Maps that are not injective give two equal columns.
+
+  *Step 2.* The terms for which $\varphi$ has the image $S$ add up to $\det A_S\det B_S$. If $S=\{s_1<\cdots<s_m\}$, these are the maps $\varphi(j)=s_{\sigma(j)}$ for the permutations $\sigma$ of $\{1,\ldots,m\}$. Sorting the columns gives $\det(a_{\varphi(1)},\ldots,a_{\varphi(m)})=\operatorname{sgn}(\sigma)\det A_S$. The sum $\sum_\sigma\operatorname{sgn}(\sigma)\prod_jb_{s_{\sigma(j)}j}$ is $\det B_S$. Add over all $S$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.cauchy-binet
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Expand and sort an alternating function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\det(AB)=\sum_\varphi b_{\varphi(1)1}\cdots b_{\varphi(m)m}\det(a_{\varphi(1)},\ldots,a_{\varphi(m)})$,
+    where $\varphi$ runs through the injective maps from $\{1,\ldots,m\}$ to $\{1,\ldots,n\}$.
+  title: Expand
+- id: s2
+  output: The terms for which $\varphi$ has the image $S$ add up to $\det A_S\det B_S$.
+  title: Collect the terms of one set
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Exterior/CauchyBinet.lean
+  declaration: Arche.Lessons.Exterior.CauchyBinet.expansion
+  scope: Expanding the column sums kills repeated choices and partitions injections by image. Permuting each increasing
+    enumeration recovers both determinants, with an empty sum for m greater than n.

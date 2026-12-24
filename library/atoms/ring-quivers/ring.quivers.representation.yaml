@@ -1,0 +1,20 @@
+id: ring.quivers.representation
+kind: definition
+cluster: ring-quivers
+status: draft
+title: Quivers and their representations
+gist: Draw points and arrows, and put a vector space at each point and a linear map on each arrow.
+body: |-
+  A *quiver* $Q$ consists of a finite set of *vertices* and a finite set of *arrows*, each from a vertex to a vertex. A *representation* $V$ of $Q$ over a field $K$ consists of a vector space $V_i$ over $K$ of finite dimension for each vertex $i$ and a linear map $V_a:V_i\to V_j$ for each arrow $a:i\to j$. Its *dimension vector* is $(\dim V_i)_i$.
+
+  A *homomorphism* $f:V\to W$ consists of linear maps $f_i:V_i\to W_i$ with $W_af_i=f_jV_a$ for each arrow $a:i\to j$. It is an *isomorphism* if all $f_i$ are bijective. The *direct sum* $V\oplus W$ has the spaces $V_i\oplus W_i$ and the maps $V_a\oplus W_a$. A representation is *indecomposable* if it is not $0$ and not isomorphic to a direct sum of two representations different from $0$.
+
+  For the quiver with one arrow $1\to2$ a representation is a linear map, and an isomorphism is a change of both bases. For one vertex with one arrow to itself a representation is a linear map $V\to V$, and an isomorphism is a conjugation.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.rank-nullity
+  capability: read
+  reason: Know linear maps, their kernels and images.

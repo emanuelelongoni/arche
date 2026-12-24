@@ -1,0 +1,44 @@
+id: x.prob.codes.huffman.solution
+kind: solution
+cluster: prob-codes
+status: draft
+title: Join four times
+gist: The average length is the sum of the probabilities that arise when signs are joined.
+body: |-
+  *The answer*
+
+  The average length is $\frac{11}5$, for example with the words $11$, $00$, $01$, $100$, $101$.
+
+  *The argument*
+
+  *Step 1.* The average length is $\frac{11}5$. In tenths the list is $4,2,2,1,1$. Join $1$ and $1$ to $2$. Now the list is $4,2,2,2$. Join $2$ and $2$ to $4$: $4,4,2$. Join $4$ and $2$ to $6$: $6,4$. Join these to $10$. A code with one word, the empty one, has the length $0$. By [[prob.codes.huffman]] the average length is the sum of the joined numbers, $2+4+6+10=22$ tenths.
+
+  *Step 2.* The given words form such a code. None of them begins with another one. Their average length in tenths is $4\cdot2+2\cdot2+2\cdot2+1\cdot3+1\cdot3=22$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.prob.codes.huffman
+requires:
+- atom: prob.codes.huffman
+  capability: apply
+  reason: Join the two least probable signs repeatedly.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The average length is $\frac{11}5$.
+  title: The average length
+- id: s2
+  output: The given words form such a code.
+  title: The words
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CodesAndInformation/HuffmanExample.lean
+  declaration: Arche.Lessons.CodesAndInformation.HuffmanExample.exampleBest
+  scope: Merges the least weights four times down to the empty word, then checks the five specified words for prefix
+    freedom and optimal cost 11/5.

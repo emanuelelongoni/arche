@@ -1,0 +1,55 @@
+id: ring.split.direct-sum
+kind: definition
+cluster: ring-splitting
+status: draft
+title: Direct sums of several ideals, and ideals as rings
+gist: A ring is the direct sum of finitely many ideals when each element has one component in each of them,
+  and an ideal can be a ring with an identity of its own.
+body: |-
+  Let $R$ be a ring with identity.
+
+  *Several ideals*
+
+  Let $n\ge0$ and let $I_1,\ldots,I_n$ be two-sided ideals [[ring.split.ideals]] of $R$. Write
+  $$R=I_1\oplus\cdots\oplus I_n$$
+  when every $r\in R$ can be written as $r=x_1+\cdots+x_n$ with $x_i\in I_i$ for each $i$, in exactly one way. The element $x_i$ is then called the component of $r$ in $I_i$.
+
+  For two ideals this agrees with [[ring.split.notation]], which asks that $R=I+J$ and that $I\cap J$ contain only zero. Indeed, if $x+y=x'+y'$ with $x,x'\in I$ and $y,y'\in J$, then $x-x'=y'-y$ lies in both ideals. So if the intersection is zero the two expressions are the same. Conversely, an element $z$ of the intersection can be written as $z+0$ and as $0+z$, and if these expressions are the same then $z=0$.
+
+  When $n=0$ there are no terms and the sum is $0$. So $R$ is the direct sum of no ideals exactly when it is the zero ring.
+
+  *Products of several rings*
+
+  For rings $A_1,\ldots,A_n$ with identity, $A_1\times\cdots\times A_n$ is the set of tuples $(a_1,\ldots,a_n)$ with $a_i\in A_i$, added and multiplied entry by entry. For $n=2$ it is the ring of [[ring.divisors.pairs]]. For $n=0$ there is one tuple, the empty one, and the product is the zero ring.
+
+  *An ideal as a ring*
+
+  A two-sided ideal $I$ of $R$ is closed under the addition and multiplication of $R$. It may contain an element $\varepsilon$ with $\varepsilon x=x\varepsilon=x$ for every $x\in I$. If so, $I$ is a ring with identity $\varepsilon$ under the operations of $R$. There is at most one such element, since two of them, $\varepsilon$ and $\varepsilon'$, satisfy $\varepsilon=\varepsilon\varepsilon'=\varepsilon'$. When we say that an ideal is a local ring, or a field, we mean this ring. Its units and its idempotents are then judged with $\varepsilon$ in the place of $1$.
+
+  Such an ideal is usually not a subring of $R$, because a subring must contain the identity of $R$ [[ring.seq.roman]]. An ideal that contains $1$ is the whole of $R$.
+
+  For example, in $\mathbb Z/6$ the ideal $\{0,3\}$ has identity $3$, since $3\cdot3=9=3$. The ideal $\{0,2,4\}$ has identity $4$, since $4\cdot2=8=2$ and $4\cdot4=16=4$. We have $\mathbb Z/6=\{0,3\}\oplus\{0,2,4\}$. Not every ideal has an identity: in $\mathbb Z/4$ the only product of two elements of $\{0,2\}$ is $0$.
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Each summand must absorb multiplication on both sides, which also makes it closed under multiplication.
+- atom: ring.split.notation
+  capability: read
+  reason: Compare the unique expression with the sum and intersection conditions for two ideals.
+- atom: ring.divisors.pairs
+  capability: read
+  reason: Extend the entrywise operations from pairs to tuples of any finite length.
+- atom: ring.seq.roman
+  capability: read
+  reason: See which condition for a subring an ideal with its own identity usually fails.
+parts:
+- id: ideals
+  title: Several ideals
+- id: products
+  title: Products of several rings
+- id: internal
+  title: An ideal as a ring

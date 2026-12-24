@@ -1,0 +1,42 @@
+id: top.knots.jones.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: Two errors cancel
+gist: The first move changes the bracket and the sum of the signs, and the factor repairs this.
+body: |-
+  *The idea*
+
+  The number $w(D)$ changes by the sign of the crossing in move I, and it does not change in the other moves.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. In move II the two crossings have opposite signs, and in move III all signs are kept. So $w$ and the bracket do not change. If move I adds a crossing with the sign $\varepsilon$, the bracket is multiplied by $-A^{3\varepsilon}=(-A^3)^\varepsilon$, and $w$ grows by $\varepsilon$. If all directions of a diagram are reversed, no sign changes.
+
+  *Step 2.* Part (b) holds. In the mirror image the $A$-smoothing becomes the $B$-smoothing and all signs change.
+
+  *Step 3.* Part (c) holds. The $A$-smoothing of a positive crossing respects the directions. Let $D_\infty$ be the other smoothing. Then $\langle D_+\rangle=A\langle D_0\rangle+A^{-1}\langle D_\infty\rangle$ and $\langle D_-\rangle=A^{-1}\langle D_0\rangle+A\langle D_\infty\rangle$. So $A\langle D_+\rangle-A^{-1}\langle D_-\rangle=(A^2-A^{-2})\langle D_0\rangle$. Let $w=w(D_0)$. Then $\langle D_\pm\rangle=(-A^3)^{w\pm1}X_{D_\pm}$. Divide by $(-A^3)^w$ to get $-A^4X_{D_+}+A^{-4}X_{D_-}=(A^2-A^{-2})X_{D_0}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.jones
+requires:
+- atom: top.knots.bracket
+  capability: apply
+  reason: Use the behaviour under the moves.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Invariance
+- id: s2
+  output: Part (b) holds.
+  title: Mirror images
+- id: s3
+  output: Part (c) holds.
+  title: Three diagrams

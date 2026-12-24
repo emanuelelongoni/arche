@@ -1,0 +1,45 @@
+id: ana.distributions.constant.proof-by-smoothing
+kind: proof
+cluster: ana-distributions
+status: draft
+title: Average first
+gist: The averages of a distribution with derivative zero are constant functions, and so is their limit.
+body: |-
+  *The idea*
+
+  This proves (a) for a smooth function in the usual way and passes to the limit.
+
+  *The argument*
+
+  *Step 1.* Each $T_\varepsilon$ is constant on the interval $J_\varepsilon$. By [[ana.distributions.smoothing]] $T_\varepsilon'=(T')_\varepsilon=0$. Let $c_\varepsilon$ be the constant.
+
+  *Step 2.* The numbers $c_\varepsilon$ converge, and $T(\varphi)=c\int\varphi$ with their limit $c$. Choose $\rho\in\mathcal D(J)$ with $\int\rho=1$. For small $\varepsilon$ we have $c_\varepsilon=\int T_\varepsilon\rho\to T(\rho)$. For each $\varphi\in\mathcal D(J)$ we get $T(\varphi)=\lim c_\varepsilon\int\varphi=T(\rho)\int\varphi$. $\blacksquare$
+
+  *Remarks*
+
+  The same argument shows for each connected open set $U\subseteq\mathbb R^n$ that a distribution whose partial derivatives all vanish is constant. For part (b) one can use the smooth primitives of $S_\varepsilon$ with a suitable constant.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.distributions.constant
+requires:
+- atom: ana.distributions.smoothing
+  capability: apply
+  reason: Replace the distribution by smooth functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Each $T_\varepsilon$ is constant on the interval $J_\varepsilon$.
+  title: The averages
+- id: s2
+  output: The numbers $c_\varepsilon$ converge, and $T(\varphi)=c\int\varphi$ with their limit $c$.
+  title: The limit
+  after:
+  - s1

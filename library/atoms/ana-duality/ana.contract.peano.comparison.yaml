@@ -1,0 +1,20 @@
+id: ana.contract.peano.comparison
+kind: comparison
+cluster: ana-duality
+status: draft
+title: Build a solution or know that there is one
+gist: One proof constructs approximate motions step by step, and the other one leaves the construction to a fixed
+  point theorem.
+body: |-
+  Both proofs need the compactness of a set of functions with bounded speed, and in both the solution is found as a limit that is not unique.
+
+  The proof with a delay is concrete. The approximate motions can be computed, and nothing deeper than compactness is used. It depends on the fact that time has a direction: the past is known before the future.
+
+  The proof with a fixed point does not use this fact. So it also works for equations in which the value at one point depends on all others, for example for boundary value problems. It rests on Brouwer's theorem, and it does not tell how to compute a solution.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+compares:
+- ana.contract.peano.proof
+- ana.contract.peano.proof-by-a-fixed-point

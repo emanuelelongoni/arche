@@ -1,0 +1,50 @@
+id: lin.exterior.permanent.proof
+kind: proof
+cluster: lin-exterior
+status: draft
+title: One permutation for each way to pair
+gist: A matching pairs the two parts, and a product counts the edges that realise the pairing.
+body: |-
+  *The idea*
+
+  First decide which vertex is paired with which. Then choose an edge for each pair.
+
+  *The argument*
+
+  *Step 1.* For each perfect matching there is exactly one permutation $\sigma$ such that $c_j$ is joined to $r_{\sigma(j)}$ by an edge of the matching for every $j$. Each $c_j$ belongs to exactly one edge of the matching, and its other end is some $r_{\sigma(j)}$. Different $c_j$ have different partners, so $\sigma$ is injective, and hence a permutation.
+
+  *Step 2.* The number of perfect matchings is $\sum_\sigma\prod_ja_{\sigma(j)j}$. A perfect matching that belongs to $\sigma$ consists of one edge between $r_{\sigma(j)}$ and $c_j$ for each $j$, and these edges can be chosen independently. So $\prod_ja_{\sigma(j)j}$ matchings belong to $\sigma$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.permanent
+requires:
+- atom: lin.exterior.permanent
+  capability: read
+  reason: Know both sides of the claim.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each perfect matching there is exactly one permutation $\sigma$ such that $c_j$ is joined to $r_{\sigma(j)}$
+    by an edge of the matching for every $j$.
+  title: A matching gives a permutation
+- id: s2
+  output: The number of perfect matchings is $\sum_\sigma\prod_ja_{\sigma(j)j}$.
+  title: Count the matchings of one permutation
+  after:
+  - s1
+hypotheses:
+- hypothesis: The two parts have the same number of vertices.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Exterior/Permanent.lean
+  declaration: Arche.Lessons.Exterior.Permanent.count
+  scope: For a finite edge type with two endpoint maps, sets meeting each vertex exactly once correspond bijectively
+    to a partner permutation and independent choices of edges over its pairs. Counting these choices gives the permanent,
+    including for parallel edges and empty parts.

@@ -1,0 +1,27 @@
+id: ana.several-complex.cartan
+kind: statement
+cluster: ana-several-complex
+status: draft
+title: A map is known from its linear part
+gist: A holomorphic map of a bounded domain to itself that looks like the identity at a fixed point is the identity,
+  so maps between round domains that fix the centre are linear.
+body: |-
+  A map to $\mathbb C^n$ is holomorphic if its coordinates are.
+
+  (a) (Cartan) Let $\Omega\subseteq\mathbb C^n$ be open, connected and bounded, $a\in\Omega$, and let $\varphi:\Omega\to\Omega$ be holomorphic with $\varphi(a)=a$ and $D\varphi(a)=E$. Then $\varphi(z)=z$ for all $z\in\Omega$.
+
+  (b) Let $\Omega_1,\Omega_2\subseteq\mathbb C^n$ be open, connected and bounded with $0\in\Omega_j$ and $e^{i\theta}\Omega_j=\Omega_j$ for all real $\theta$. Let $\varphi:\Omega_1\to\Omega_2$ be holomorphic and bijective with a holomorphic inverse and $\varphi(0)=0$. Then $\varphi$ is the restriction of a linear map.
+
+  (c) (Poincaré) For $n\ge2$ there is no bijective holomorphic map with a holomorphic inverse between the ball $\{|z_1|^2+\cdots+|z_n|^2<1\}$ and the polydisc $\{|z_j|<1\text{ for all }j\}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.several-complex.cauchy
+  capability: read
+  reason: Know power series in several variables.
+relations:
+- relation: generalises
+  target: ana.complex.schwarz
+  reason: The first part replaces the case of equality in Schwarz's lemma.

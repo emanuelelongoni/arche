@@ -1,0 +1,46 @@
+id: x.geo.lattice.midpoint.solution
+kind: solution
+cluster: geo-lattice
+status: draft
+title: Even and odd
+gist: Only the parities of the coordinates matter, and there are four possibilities in the plane.
+body: |-
+  *The answer*
+
+  In $\mathbb Z^n$ one needs $2^n+1$ points.
+
+  *The argument*
+
+  *Step 1.* Among five points of $\mathbb Z^2$ there are two whose midpoint is in $\mathbb Z^2$. The midpoint of $p$ and $q$ is an integer point exactly if $p$ and $q$ have the same parity in each coordinate. There are four classes of parities, so two of five points are in the same class.
+
+  *Step 2.* In $\mathbb Z^n$ the number $2^n+1$ is enough and best possible. There are $2^n$ classes. The $2^n$ points with coordinates $0$ and $1$ are in different classes.
+
+  *Step 3.* A convex polygon with at least five integer vertices contains an integer point that is not a vertex. By the first step there are two vertices whose midpoint is an integer point. It lies in the polygon, because the polygon is convex. A vertex of a convex polygon is not the midpoint of two other points of it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.geo.lattice.midpoint
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Among five points of $\mathbb Z^2$ there are two whose midpoint is in $\mathbb Z^2$.
+  title: Five points
+- id: s2
+  output: In $\mathbb Z^n$ the number $2^n+1$ is enough and best possible.
+  title: Any dimension
+- id: s3
+  output: A convex polygon with at least five integer vertices contains an integer point that is not a vertex.
+  title: Polygons
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LatticePoints/Midpoint.lean
+  declaration: Arche.Lessons.LatticePoints.Midpoint.cert
+  scope: Coordinate parity proves the five-point case and the sharp threshold in every dimension using the binary
+    cube. Five distinct integral extreme points of a convex set suffice for the polygon conclusion, with the integer
+    midpoint shown to be nonextreme.

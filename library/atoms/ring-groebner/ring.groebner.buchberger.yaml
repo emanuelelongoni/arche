@@ -1,0 +1,18 @@
+id: ring.groebner.buchberger
+kind: statement
+cluster: ring-groebner
+status: draft
+title: Buchberger's criterion
+gist: To recognise a Gröbner basis it is enough to check finitely many cancellations.
+body: |-
+  For $f,g\in R$, both $\ne0$, let $x^c$ be the least common multiple of their leading monomials and
+  $$S(f,g)=\frac{x^c}{\operatorname{lt}(f)}f-\frac{x^c}{\operatorname{lt}(g)}g.$$
+  Let $g_1,\ldots,g_s$ be generators $\ne0$ of an ideal $I$. They form a Gröbner basis of $I$ if and only if for all $i<j$ the polynomial $S(g_i,g_j)$ has $0$ as a remainder.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.groebner.basis
+  capability: read
+  reason: Know Gröbner bases.

@@ -1,0 +1,19 @@
+id: ring.quivers.interval
+kind: statement
+cluster: ring-quivers
+status: draft
+title: Representations of a line
+gist: On a row of points with arrows in any directions every representation is a sum of the simplest ones, each
+  living on an interval.
+body: |-
+  Let $Q$ have the vertices $1,\ldots,n$ and exactly one arrow between $i$ and $i+1$ for each $i<n$, in any direction. For $1\le i\le j\le n$ let $[i,j]$ be the representation with the space $K$ at the vertices $i,\ldots,j$, the space $0$ at the others, and the identity on all arrows between $i,\ldots,j$.
+
+  The representations $[i,j]$ are indecomposable, no two of them are isomorphic, and every representation of $Q$ is a direct sum of representations of this form.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.quivers.krull-schmidt
+  capability: read
+  reason: Know indecomposable representations.

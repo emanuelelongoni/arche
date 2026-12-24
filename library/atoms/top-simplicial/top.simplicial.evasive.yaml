@@ -1,0 +1,18 @@
+id: top.simplicial.evasive
+kind: statement
+cluster: top-simplicial
+status: draft
+title: Complexes that need not be asked completely
+gist: If a vertex can be removed twice in a good way again and again, the complex is collapsible.
+body: |-
+  For a vertex $v$ of $K$ let $\operatorname{del}(v)$ be the complex of all simplices without $v$, and $\operatorname{lk}(v)$ the complex of all $\sigma$ with $v\notin\sigma$ and $\sigma\cup\{v\}\in K$. The class of the *nonevasive* complexes is defined by recursion: a single vertex is nonevasive, and a complex with more vertices is nonevasive if there is a vertex $v$ such that $\operatorname{del}(v)$ and $\operatorname{lk}(v)$ are nonevasive.
+
+  Every nonevasive complex is collapsible. In particular it is acyclic and $\chi(K)=1$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.collapse
+  capability: read
+  reason: Know collapsible complexes.

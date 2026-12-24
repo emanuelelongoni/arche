@@ -1,0 +1,22 @@
+id: nt.functions.convolution
+kind: statement
+cluster: nt-functions
+status: draft
+title: The ring of arithmetic functions
+gist: Convolution obeys the usual laws of multiplication, and one value decides whether a function can be inverted.
+body: |-
+  Let $A$ be a commutative ring with identity.
+
+  (a) The arithmetic functions with values in $A$ form a commutative ring under addition and convolution. Its identity is $\varepsilon$.
+
+  (b) There is an arithmetic function $g$ with $f*g=\varepsilon$ if and only if $f(1)$ is a unit of $A$. This $g$ is then unique.
+
+  If $A$ is a field, the condition in (b) says $f(1)\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.arithmetic-function
+  capability: read
+  reason: Know the convolution and the function $\varepsilon$.

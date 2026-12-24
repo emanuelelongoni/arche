@@ -1,0 +1,45 @@
+id: ana.semigroups.dissipative.proof
+kind: proof
+cluster: ana-semigroups
+status: draft
+title: From one number to all
+gist: The inequality bounds all inverses that exist, and the set of the numbers for which they exist can be extended
+  step by step.
+body: |-
+  *The idea*
+
+  $\frac d{dt}\|T(t)x\|^2=2\operatorname{Re}\langle AT(t)x,T(t)x\rangle$. So the sign says that lengths do not grow.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b). For $x\in D(A)$ we have $\operatorname{Re}\langle T(t)x-x,x\rangle\le\|T(t)x\|\|x\|-\|x\|^2\le0$. Divide by $t$. The second condition is (c) of [[ana.semigroups.semigroup]].
+
+  *Step 2.* If (b) holds, then $\|(\lambda-A)x\|\ge\lambda\|x\|$ for $\lambda>0$ and $x\in D(A)$, and $A$ is closed. We have $\|(\lambda-A)x\|\|x\|\ge\operatorname{Re}\langle(\lambda-A)x,x\rangle\ge\lambda\|x\|^2$. So $1-A$ is bijective with an inverse $R$ of norm at most $1$. If $x_n\to x$ and $Ax_n\to y$, then $x_n=R(x_n-Ax_n)\to R(x-y)$. So $x=R(x-y)\in D(A)$ and $x-Ax=x-y$.
+
+  *Step 3.* (b) implies (a). Let $\mu>0$ be such that $\mu-A$ is surjective. By the second step its inverse $R(\mu)$ has the norm at most $\frac1\mu$. For $0<\lambda<2\mu$ we have $\lambda-A=\bigl(1-(\mu-\lambda)R(\mu)\bigr)(\mu-A)$, and the first factor is invertible by the geometric series, as $\frac{|\mu-\lambda|}\mu<1$. So $\lambda-A$ is surjective. Beginning with $\mu=1$ one reaches all $\lambda>0$. By the second step $\|R(\lambda)\|\le\frac1\lambda$. Use [[ana.semigroups.hille-yosida]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.semigroups.dissipative
+requires:
+- atom: ana.semigroups.hille-yosida
+  capability: apply
+  reason: Obtain the semigroup from the bounds.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: From (a) to (b)
+- id: s2
+  output: If (b) holds, then $\|(\lambda-A)x\|\ge\lambda\|x\|$ for $\lambda>0$ and $x\in D(A)$, and $A$ is closed.
+  title: A bound from below
+- id: s3
+  output: (b) implies (a).
+  title: All positive numbers
+  after:
+  - s2

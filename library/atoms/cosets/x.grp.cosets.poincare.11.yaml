@@ -3,10 +3,17 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   Let $A$, $B$, $C$ be subgroups of finite index in $G$.
 
-  (a) Show that $[G : A \cap B \cap C] \le [G:A]\,[G:B]\,[G:C]$.
-  (b) Show that equality holds if and only if $AB = G$ and $(A \cap B)C = G$.
+  *(a)*
+
+  Show that $[G : A \cap B \cap C] \le [G:A]\,[G:B]\,[G:C]$.
+
+  *(b)*
+
+  Show that equality holds if and only if $AB = G$ and $(A \cap B)C = G$.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 671
@@ -16,3 +23,31 @@ task:
   marking: judged
   form: prove
 references: []
+title: Equality for three subgroups
+gist: Determine when three successive index bounds give equality.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.cosets.poincare
+  capability: apply
+- atom: grp.cosets.index-of-intersection-equality
+  capability: apply
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+parts:
+- id: setting
+  title: The setting
+- id: task-a
+  title: (a)
+  reason: Establish the bound before testing equality.
+- id: task-b
+  title: (b)
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The inequality of part (a) is between the index of $A\cap B\cap C$ and the product of three indices.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The condition for equality in part (b) is that two product sets are all of $G$.

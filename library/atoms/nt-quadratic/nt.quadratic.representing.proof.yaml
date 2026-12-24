@@ -1,0 +1,46 @@
+id: nt.quadratic.representing.proof
+kind: proof
+cluster: nt-quadratic
+status: draft
+title: A line through a zero
+gist: Along a suitable line through a zero the form is a linear function, so it takes every value.
+body: |-
+  *The idea*
+
+  If $q(e)=0$, then $q(x+se)=q(x)+s\,B(x,e)$ with the bilinear form $B(x,y)=q(x+y)-q(x)-q(y)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $q(e)=0$, $e\ne0$. As $q$ is nondegenerate, there is $x$ with $B(x,e)\ne0$. Then $s=\frac{c-q(x)}{B(x,e)}$ gives $q(x+se)=c$.
+
+  *Step 2.* Part (b) holds. If $q(x)=t$, then $(x,1)$ is a zero of $q\perp\langle-t\rangle$. Conversely let $q(x)=ts^2$ with $(x,s)\ne0$. If $s\ne0$, then $q(x/s)=t$. If $s=0$, $q$ is isotropic and has the value $t$ by (a). If $q(x)=t\ne0$, the space is the orthogonal sum of $Kx$ and its orthogonal complement.
+
+  *Step 3.* Part (c) holds. There is $(x,y)\ne0$ with $q'(x)=q''(y)$. If this value is not $0$, it is suitable. Otherwise $x\ne0$ or $y\ne0$, so one of the forms is isotropic and has all values. So it has each value $\ne0$ of the other one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.quadratic.representing
+requires:
+- atom: lin.forms.orthogonal-split
+  capability: apply
+  reason: Split off a vector on which the form is not zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: All values
+- id: s2
+  output: Part (b) holds.
+  title: One more variable
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Common values
+  after:
+  - s1

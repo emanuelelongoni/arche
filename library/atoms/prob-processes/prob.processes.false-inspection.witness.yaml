@@ -1,0 +1,29 @@
+id: prob.processes.false-inspection.witness
+kind: witness
+cluster: prob-processes
+status: draft
+title: Long gaps are hit more often
+gist: The time until the next bus alone has the full mean, and the time since the last bus is added to it.
+body: |-
+  Let $S$ be the last event before or at $t$, or $0$ if there is none, and $S'$ the first event after $t$. For $r\ge0$ the event $S'-t>r$ means that there is no event in $(t,t+r]$. By [[prob.processes.increments]] its probability is $e^{-\lambda r}$. So the mean of $S'-t$ is $\frac1\lambda$. For $0\le r<t$ the event $t-S>r$ means that there is no event in $[t-r,t]$, which has the probability $e^{-\lambda r}$, and for $r\ge t$ it is impossible. So the mean of $t-S$ is $\int_0^te^{-\lambda r}dr=\frac{1-e^{-\lambda t}}\lambda$. Together the mean length of the gap around $t$ is
+  $$\frac{2-e^{-\lambda t}}\lambda>\frac1\lambda.$$
+  For large $t$ it is nearly twice the mean of a waiting time.
+
+  *What is true*
+
+  Each waiting time $T_n$ with a fixed number $n$ has the mean $\frac1\lambda$. But the number of the gap around $t$ is random and depends on the lengths: a long gap contains $t$ more easily. For large $t$ the length of this gap has nearly the density $\lambda x\cdot\lambda e^{-\lambda x}$, in which each length is weighted by itself. A passenger has to wait $\frac1\lambda$ on average, and not half of it.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: prob.processes.false-inspection
+requires:
+- atom: prob.processes.false-inspection
+  capability: read
+  reason: Compute the mean length of the gap.
+- atom: prob.processes.increments
+  capability: apply
+  reason: Find the distribution of the time since the last event.
+parts:
+- id: what-is-true
+  title: What is true

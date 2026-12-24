@@ -1,0 +1,45 @@
+id: ana.distributions.constant.proof
+kind: proof
+cluster: ana-distributions
+status: draft
+title: Which test functions are derivatives
+gist: A test function is the derivative of a test function exactly if its integral is zero.
+body: |-
+  *The idea*
+
+  $T'=0$ means that $T$ is $0$ on all derivatives of test functions.
+
+  *The argument*
+
+  Choose $\rho\in\mathcal D(J)$ with $\int\rho=1$.
+
+  *Step 1.* For $\varphi\in\mathcal D(J)$ the function $(P\varphi)(x)=\int_{-\infty}^x\bigl(\varphi(t)-\rho(t)\int\varphi\bigr)dt$ is a test function on $J$. It is smooth. Let $[a,b]\subset J$ be an interval outside of which $\varphi$ and $\rho$ are $0$. Then $P\varphi$ is $0$ for $x<a$, and for $x>b$, because the whole integral is $\int\varphi-\int\varphi=0$.
+
+  *Step 2.* Part (a) holds with $c=T(\rho)$. We have $\varphi=(P\varphi)'+\rho\int\varphi$. So $T(\varphi)=-T'(P\varphi)+T(\rho)\int\varphi=c\int\varphi$.
+
+  *Step 3.* Part (b) holds with $T(\varphi)=-S(P\varphi)$. For a compact set $K$ all $P\varphi$ with $\varphi\in\mathcal D_K$ are $0$ outside of one compact interval, and $\|P\varphi\|_N\le C\|\varphi\|_N$. So $T$ is a distribution. We have $\int\varphi'=0$, so $P(\varphi')=\varphi$ and $T'(\varphi)=-T(\varphi')=S(P(\varphi'))=S(\varphi)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.distributions.constant
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $\varphi\in\mathcal D(J)$ the function $(P\varphi)(x)=\int_{-\infty}^x\bigl(\varphi(t)-\rho(t)\int\varphi\bigr)dt$
+    is a test function on $J$.
+  title: Derivatives of test functions
+- id: s2
+  output: Part (a) holds with $c=T(\rho)$.
+  title: Constants
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds with $T(\varphi)=-S(P\varphi)$.
+  title: Primitives
+  after:
+  - s1

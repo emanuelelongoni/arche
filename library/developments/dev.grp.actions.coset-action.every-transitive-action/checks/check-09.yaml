@@ -1,0 +1,31 @@
+id: dev.grp.actions.coset-action.every-transitive-action.check-09
+development: dev.grp.actions.coset-action.every-transitive-action
+about:
+  atom: grp.actions.right-cosets-need-the-inverse
+capability: explain
+form: choice
+question: |-
+  Four rules are proposed for letting an element $g$ of $G$ move a right coset $Ha$. Select every rule that, for every group $G$ and every subgroup $H$, is well defined and satisfies both laws of a left action: $e \cdot Ha = Ha$ and $g \cdot (k \cdot Ha) = (gk) \cdot Ha$.
+choice:
+  multiple: true
+  options:
+  - '$g \cdot Ha = Hga$'
+  - '$g \cdot Ha = Hag^{-1}$'
+  - '$g \cdot Ha = Hag$'
+  - '$g \cdot Ha = Hg^{-1}a$'
+  answer: [1]
+explanation: |-
+  The second rule is the action of part 1 of the theorem, for every $G$ and $H$.
+
+  The first is not well defined in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ and $g = (1\,3)$: that is the witness. The fourth fails in the same place, because $(1\,3)$ is its own inverse, so for $g = (1\,3)$ the fourth rule is the first.
+
+  The third rule is well defined for every $G$ and $H$: if $Ha = Hb$ then $(ag)(bg)^{-1} = ab^{-1} \in H$. It satisfies the first law. But $g \cdot (k \cdot Ha) = Hakg$, which is $(kg) \cdot Ha$, while the second law asks for $(gk) \cdot Ha = Hagk$. In $S_3$ with $H = \lbrace e \rbrace$, where each coset is a single element, take $a = e$, $g = (1\,2)$ and $k = (1\,3)$: then $kg = (1\,3)(1\,2) = (1\,2\,3)$ and $gk = (1\,2)(1\,3) = (1\,3\,2)$, which are different. So the third rule fails the second law in that group.
+
+  Each of the three rejected rules does give an action for some $G$ and $H$, for instance whenever $G$ is abelian in the case of the third. The question asked for every $G$ and $H$.
+lean:
+  path: lean/Arche/Developments/ActionsCosetActionEveryTransitiveAction/Check09.lean
+  declaration: Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check09.certificate
+  scope: "Proves descent and both left action laws for right multiplication by the inverse, and descent without inversion. S3 witnesses refute both left rules and the composition law without inversion."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

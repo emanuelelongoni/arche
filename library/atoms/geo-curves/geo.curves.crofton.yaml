@@ -1,0 +1,20 @@
+id: geo.curves.crofton
+kind: statement
+cluster: geo-curves
+status: draft
+title: Crofton's formula
+gist: The length of a curve is, up to a factor, the average number of its intersections with a line.
+body: |-
+  For $0\le\theta<\pi$ and $p\in\mathbb R$ let $\ell_{\theta,p}$ be the line of all $x\in\mathbb R^2$ with $\langle x,u_\theta\rangle=p$, where $u_\theta=(\cos\theta,\sin\theta)$. These are all lines of the plane, each exactly once. Let $\gamma:[a,b]\to\mathbb R^2$ have a continuous derivative, and let $n(\theta,p)$ be the number of $t\in[a,b]$ with $\gamma(t)\in\ell_{\theta,p}$, where $\infty$ is allowed. The length $L$ of $\gamma$ is
+  $$L=\int_a^b|\gamma'(t)|\,dt=\frac12\int_0^\pi\int_{-\infty}^\infty n(\theta,p)\,dp\,d\theta.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.curvature
+  capability: read
+  reason: Know curves in the plane.
+- atom: ana.measure.fubini
+  capability: read
+  reason: Know integrals over two variables.

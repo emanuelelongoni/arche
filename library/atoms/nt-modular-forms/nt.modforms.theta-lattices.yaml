@@ -1,0 +1,26 @@
+id: nt.modforms.theta-lattices
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: Even unimodular lattices
+gist: The numbers of vectors of each length in a special lattice are the coefficients of a modular form, and the
+  dimension must be a multiple of eight.
+body: |-
+  Let $L\subseteq\mathbb R^n$ be a lattice, $L=A\mathbb Z^n$ with an invertible matrix $A$. Suppose that $|\det A|=1$, and that $\langle x,y\rangle$ is an integer and $|x|^2$ an even integer for all $x,y\in L$. Let $r_L(m)$ be the number of $x\in L$ with $|x|^2=2m$. Then $8\mid n$, and
+  $$\Theta_L(z)=\sum_{x\in L}e^{\pi iz|x|^2}=\sum_{m\ge0}r_L(m)q^m$$
+  is a modular form of weight $\frac n2$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.form
+  capability: read
+  reason: Know modular forms.
+- atom: geo.lattice.discrete
+  capability: read
+  reason: Know lattices.
+relations:
+- relation: generalises
+  target: ana.gamma.theta
+  reason: That is the lattice of the integers.

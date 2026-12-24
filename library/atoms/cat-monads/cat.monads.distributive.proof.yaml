@@ -1,0 +1,61 @@
+id: cat.monads.distributive.proof
+kind: proof
+cluster: cat-monads
+status: draft
+title: Lift one monad to the algebras of the other
+gist: The law makes the second monad act on the algebras of the first one, and two adjunctions one after the other
+  give the composite.
+body: |-
+  *The idea*
+
+  One need not check the associative law of $TS$ by a large diagram. Every adjunction gives a monad.
+
+  *The argument*
+
+  *Step 1.* $\widehat T(A,s)=(TA,\,T(s)\lambda_A)$ defines a monad on $\mathcal C^S$ with $\eta^T$ and $\mu^T$. The third law gives $T(s)\lambda_A\eta^S_{TA}=T(s)T(\eta^S_A)=1$. With the fourth law and $s\mu^S=sS(s)$ one gets
+  $$T(s)\lambda_A\mu^S_{TA}=T(s)T(\mu^S_A)\lambda_{SA}S(\lambda_A)=T(s)TS(s)\lambda_{SA}S(\lambda_A)=T(s)\lambda_A\,S(T(s)\lambda_A).$$
+  So $\widehat T(A,s)$ is an algebra for $S$. For an arrow $f$ of algebras $T(f)$ is one, since $\lambda$ is natural. The first two laws say in the same way that $\eta^T_A$ and $\mu^T_A$ are arrows of algebras for $S$.
+
+  *Step 2.* $TS$ is a monad with the given unit and multiplication. The functors $\mathcal C\to\mathcal C^S\to(\mathcal C^S)^{\widehat T}$ that form free algebras are left adjoint to the forgetful functors. The composite adjunction gives a monad on $\mathcal C$. It sends $A$ to the object of $\widehat T(SA,\mu^S_A)$, which is $TSA$. The unit is $\eta^T_{SA}\eta^S_A$. The multiplication is the counit at the free object $TSA$: first the structure for $S$ is applied inside $T$, which is $T(T(\mu^S_A)\lambda_{SA})$, and then $\mu^T$. This is the given composition.
+
+  *Step 3.* The algebras are as described. An object of $(\mathcal C^S)^{\widehat T}$ is an algebra $(A,s)$ with a structure $t:TA\to A$ for $T$ that is an arrow $\widehat T(A,s)\to(A,s)$, and this is the equation $tT(s)\lambda_A=sS(t)$. The forgetful functor from this category to $\mathcal C$ satisfies the conditions of [[cat.monads.beck]]. An arrow with an inverse in $\mathcal C$ has one here. For a pair that has a split coequaliser $h:B\to Z$ in $\mathcal C$ both structures pass to $Z$ in exactly one way, as for each monad alone, and the equation between them holds in $Z$, because $ST(h)$ is an epimorphism. $\blacksquare$
+
+  *Remarks*
+
+  Let $SX$ be the set of the words in $X$ and $TX$ the free abelian group on $X$. The rule that a product of sums is the sum of all products is a map $\lambda_X:STX\to TSX$. The four laws are easily checked, the composite sends $X$ to the free ring on $X$, and the algebras are the rings. The equation between $s$ and $t$ is the distributive law of a ring. This explains the name.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: cat.monads.distributive
+requires:
+- atom: cat.monads.beck
+  capability: apply
+  reason: Recognise the algebras of the composite.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $\widehat T(A,s)=(TA,\,T(s)\lambda_A)$ defines a monad on $\mathcal C^S$ with $\eta^T$ and $\mu^T$.
+  title: The lifted monad
+- id: s2
+  output: $TS$ is a monad with the given unit and multiplication.
+  title: The composite monad
+  after:
+  - s1
+- id: s3
+  output: The algebras are as described.
+  title: The algebras
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Monads/Distributive.lean
+  declaration: Arche.Lessons.Monads.Distributive.certificate
+  scope: Lifts T to S-algebras, computes the composite adjunction and identifies compatible structures via Beck.
+    Successive creation of split quotients supplies the comparison equivalence, with epimorphism cancellation proved
+    separately in descendEquation.

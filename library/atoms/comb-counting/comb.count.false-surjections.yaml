@@ -1,0 +1,20 @@
+id: comb.count.false-surjections
+kind: refuted-claim
+cluster: comb-counting
+status: draft
+title: Can one count surjections with dividers?
+gist: Write the elements in a row, cut the row into pieces, and give the pieces names.
+body: 'Let $1\le k\le n$. The number of surjective maps from a set with $n$ elements to a set with $k$ elements
+  is $k!\binom{n-1}{k-1}$: write the $n$ elements in a row, cut the row into $k$ nonempty pieces in one of $\binom{n-1}{k-1}$
+  ways, and assign the pieces to the elements of the target in one of $k!$ ways.'
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.stirling
+  capability: read
+  reason: Know what surjective maps have to do with blocks.
+- atom: comb.count.stars-and-bars
+  capability: read
+  reason: Know how dividers count sums.

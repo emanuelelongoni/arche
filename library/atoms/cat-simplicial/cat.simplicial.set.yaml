@@ -1,0 +1,20 @@
+id: cat.simplicial.set
+kind: definition
+cluster: cat-simplicial
+status: draft
+title: Simplicial sets
+gist: A simplicial set consists of sets of simplices of all dimensions with rules for taking faces and for repeating
+  corners.
+body: |-
+  Let $\Delta$ be the category of the ordered sets $[n]=\{0,1,\ldots,n\}$ for $n\ge0$ with the maps $\alpha$ for which $i\le j$ implies $\alpha(i)\le\alpha(j)$. A *simplicial set* $X$ is a functor $\Delta^{op}\to\mathbf{Set}$. The elements of $X_n=X([n])$ are its *$n$-simplices*. For $\alpha:[m]\to[n]$ write $\alpha^*:X_n\to X_m$. The *faces* $d_i=(\delta^i)^*:X_n\to X_{n-1}$ belong to the injective maps $\delta^i:[n-1]\to[n]$ that omit $i$, and the *degeneracies* $s_i=(\sigma^i)^*:X_n\to X_{n+1}$ to the surjective maps $\sigma^i:[n+1]\to[n]$ that take the value $i$ twice. Every map in $\Delta$ is a composition of such maps, and
+  $$d_id_j=d_{j-1}d_i\ (i<j),\quad d_is_j=s_{j-1}d_i\ (i<j),\quad d_js_j=d_{j+1}s_j=1,\quad d_is_j=s_jd_{i-1}\ (i>j+1).$$
+
+  Let $\Delta[n]$ be the functor $\operatorname{Hom}(\cdot,[n])$. By Yoneda's lemma the maps $\Delta[n]\to X$ are the $n$-simplices of $X$. For $n\ge1$ and $0\le k\le n$ the *horn* $\Lambda_k[n]\subseteq\Delta[n]$ consists of the maps to $[n]$ whose image does not contain $\{0,\ldots,n\}\setminus\{k\}$. A map $\Lambda_k[n]\to X$ is the same as a family of $(n-1)$-simplices $y_i$ for $i\ne k$ with $d_iy_j=d_{j-1}y_i$ for $i<j$. A *filler* is $x\in X_n$ with $d_ix=y_i$ for $i\ne k$. The horn is *inner* if $0<k<n$. $X$ is a *Kan complex* if every horn has a filler.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.kan
+  capability: read
+  reason: Know functors and colimits.

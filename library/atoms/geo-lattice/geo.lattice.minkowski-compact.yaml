@@ -1,0 +1,20 @@
+id: geo.lattice.minkowski-compact
+kind: statement
+cluster: geo-lattice
+status: draft
+title: Minkowski's theorem with equality
+gist: For closed bounded bodies the critical volume itself is enough.
+body: Let $n\ge1$, let $L$ be a lattice in $\mathbb R^n$ with the covolume $\Delta$, and let $C\subseteq\mathbb
+  R^n$ be compact and convex with $-C=C$. If $\operatorname{vol}(C)\ge2^n\Delta$, then $C$ contains a point of $L$
+  different from $0$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: nt.squares.minkowski
+  capability: read
+  reason: Know the theorem for volumes above the bound.
+- atom: geo.lattice.basis-change
+  capability: read
+  reason: Know lattices and their covolume.

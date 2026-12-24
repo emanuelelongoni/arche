@@ -1,0 +1,22 @@
+id: x.ring.equal-columns
+kind: problem
+cluster: ring-identities
+status: draft
+title: Left multiplication with equal columns
+gist: Test whether a fixed matrix can preserve every member of an equal-column family.
+body: Take all real two by two matrices whose columns coincide, with ordinary addition and multiplication.
+  Show that this ring has no left identity.
+requires:
+- atom: ring.one-sided-identity
+  capability: read
+  reason: A single candidate must preserve two independently chosen columns.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+exercises:
+- atom: ring.one-sided-identity
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

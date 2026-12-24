@@ -1,0 +1,41 @@
+id: grp.cosets.double-coset-size-divisibility
+kind: statement
+cluster: cosets
+status: draft
+title: Divisibility of a double coset size
+gist: A finite double coset has size divisible by both subgroup orders and dividing their product.
+requires:
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The size refers to one part of the partition.
+- atom: grp.cosets.double-coset-fibres
+  capability: apply
+  reason: The formula for the size of a double coset expresses the product of the orders using the overlap.
+relations:
+- relation: specialises
+  target: grp.cosets.double-coset-fibres
+  reason: The common fibre size supplies the divisibilities.
+- relation: contrasts-with
+  target: grp.cosets.false-double-coset-size-divides-order
+  reason: There is no general divisibility by the double coset size of the ambient group order.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: setting
+  title: Finite factors
+  reason: The size of the ambient group plays no role.
+- id: bounds
+  title: Two divisibilities
+  reason: A common multiple is conveniently expressed using the least common multiple.
+body: |-
+  *Finite factors*
+
+  Let $H$ and $K$ be finite subgroups of a group $G$ and let $g\in G$. Then $HgK$ is finite.
+
+  *Two divisibilities*
+
+  For finite subgroups $H,K$ of a group $G$ and $g\in G$, the size of $HgK$ satisfies
+  $$\operatorname{lcm}(|H|,|K|)\mid |HgK|\mid |H||K|.$$
+  Thus $|HgK|$ is a multiple of each subgroup order, and $|H||K|$ is a multiple of $|HgK|$. Even when $G$ is finite this does not say that $|HgK|$ divides $|G|$.
+references: []

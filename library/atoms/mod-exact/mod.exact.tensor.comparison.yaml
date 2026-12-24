@@ -1,0 +1,21 @@
+id: mod.exact.tensor.comparison
+kind: comparison
+cluster: mod-exact
+status: draft
+title: Elements or maps
+gist: One proof constructs an inverse map, and the other shows that every left adjoint preserves cokernels.
+body: |-
+  The proof by elements [[mod.exact.tensor.proof-by-elements]] is concrete. It shows the relations that generate the kernel of $B\otimes M\to C\otimes M$: the elements $f(a)\otimes m$.
+
+  The proof by adjunction [[mod.exact.tensor.proof-by-adjunction]] never looks into the tensor product. It uses only that maps out of it are maps into $\operatorname{Hom}(M,N)$. So the same argument works for every construction that has such a partner, and it explains why tensor products behave well with quotients and not with submodules.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- mod.exact.tensor.proof-by-elements
+- mod.exact.tensor.proof-by-adjunction
+requires:
+- atom: mod.exact.tensor
+  capability: read
+  reason: Know which half of exactness is preserved.

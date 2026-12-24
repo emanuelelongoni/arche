@@ -1,0 +1,59 @@
+id: ring.euclid.field-division.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Every nonzero element divides every other
+gist: A constant norm on nonzero field elements rules out nonzero remainders, and the zero remainder determines
+  the quotient.
+body: |-
+  *The idea*
+
+  The norm can distinguish two sizes only when divisibility fails in at least one direction. In a field every nonzero element divides the identity.
+
+  *The argument*
+
+  *Step 1.* All nonzero elements have norm $\delta(1)$. If $a\ne0$, the inverse from [[ring.witt.field]] gives $1=a^{-1}a$, and $a=a\cdot1$. Applying [[ring.euclid.norm]] in both directions gives equality.
+
+  *Step 2.* The remainder must vanish and the quotient is unique. Given a divisor $a\ne0$ and any dividend $b$, division exists by [[ring.euclid.norm]]. A nonzero remainder $r$ would have to satisfy $\delta(r)<\delta(a)$, impossible since both equal $\delta(1)$. Thus two admissible divisions $b=qa+r=ta+s$ have $r=s=0$, so [[ring.euclid.matching]] gives $q=t$. Both entries are unique. $\blacksquare$
+requires:
+- atom: ring.witt.field
+  capability: apply
+  reason: Divide the identity by each nonzero field element.
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Turn mutual divisibility into equality of norms.
+- atom: ring.euclid.matching
+  reason: Recover equality of the two quotients from the forced zero remainders.
+  capability: apply
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.field-division
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One norm value
+  output: All nonzero elements have norm $\delta(1)$.
+- id: s2
+  title: Unique division
+  output: The remainder must vanish and the quotient is unique.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is a field.
+  used_in:
+  - s1
+- hypothesis: The norm gives a Euclidean pair.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/DivisionClassification.lean
+  declaration: Arche.Division.fieldCase
+  scope: Compare each nonzero element with the identity by mutual divisibility. Force both remainders to vanish,
+    then cancel to identify the quotients.

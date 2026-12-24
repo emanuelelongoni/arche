@@ -1,0 +1,51 @@
+id: top.trace.interval-uncountable.proof-total-length
+kind: proof
+cluster: ana-line
+status: draft
+title: A countable set takes up no room
+gist: The numbers of a list can be covered by intervals whose total length is as small as one likes.
+body: |-
+  *The idea*
+
+  Put a small interval around each number of a list, and choose the lengths so that their sum is small. The intervals cannot cover $(a,b)$, so the list does not contain all its points.
+
+  *The argument*
+
+  Let $x_1,x_2,\ldots$ be any sequence of real numbers and let $\delta=\frac{b-a}3$.
+
+  *Step 1.* The numbers $x_n$ are covered by open intervals of total length $\delta$. Take for $x_n$ the open interval of length $\delta/2^n$ with the midpoint $x_n$. The sum of the lengths is $\delta(\frac12+\frac14+\cdots)=\delta$.
+
+  *Step 2.* Some point of $(a,b)$ is different from all $x_n$. The interval $[a+\delta,b-\delta]$ has the length $\delta$ and lies in $(a,b)$. By [[ana.line.length-cover]] the intervals of the first step do not cover it. A point that is not covered is not one of the $x_n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.trace.interval-uncountable
+requires:
+- atom: ana.line.length-cover
+  capability: apply
+  reason: Know that short intervals cannot cover a long one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $x_n$ are covered by open intervals of total length $\delta$.
+  title: Cover the list
+- id: s2
+  output: Some point of $(a,b)$ is different from all $x_n$.
+  title: Something remains
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a<b$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/RealLine/Uncountable.lean
+  declaration: Arche.Lessons.RealLine.Uncountable.totalLength
+  scope: For a < b centered intervals of geometric lengths around a list cannot cover the closed middle third of
+    equal length. This proves uncountability and omission by every countable set.

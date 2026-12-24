@@ -1,0 +1,48 @@
+id: grp.lie.derivative.proof
+kind: proof
+cluster: grp-lie
+status: draft
+title: Follow the exponential from zero to one
+gist: A second parameter that multiplies the exponent turns the question into an integral.
+body: |-
+  *The idea*
+
+  Compare $e^{sX(t)}$ for $0\le s\le1$. For $s=0$ nothing depends on $t$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Both $Z(s)=e^{sX}Ye^{-sX}$ and $Z(s)=e^{s\operatorname{ad}X}(Y)$ satisfy $Z'=[X,Z]$ and $Z(0)=Y$. By [[ana.ode.exponential]] (b) they are equal.
+
+  *Step 2.* Part (b) holds. Let $F(s)=e^{-sX}\frac\partial{\partial t}e^{sX}$. As $\frac\partial{\partial s}e^{sX}=Xe^{sX}$, we get
+  $$F'(s)=-e^{-sX}X\frac\partial{\partial t}e^{sX}+e^{-sX}\frac\partial{\partial t}\bigl(Xe^{sX}\bigr)=e^{-sX}X'e^{sX}=e^{-s\operatorname{ad}X}(X').$$
+  Here the last equation is the first step. As $F(0)=0$, $F(1)=\int_0^1e^{-s\operatorname{ad}X}(X')\,ds$. Integrate the series term by term.
+
+  *Step 3.* Part (c) holds. By the second step the derivative at $X$ is $Y\mapsto e^X\varphi(\operatorname{ad}X)(Y)$ with $\varphi(z)=\int_0^1e^{-sz}\,ds$, that is $\varphi(z)=\frac{1-e^{-z}}z$ for $z\ne0$ and $\varphi(0)=1$. In a basis in which $X$ is triangular with the diagonal $\lambda_1,\ldots,\lambda_n$, the map $\operatorname{ad}X$ is triangular for a suitable order of the matrices with one entry $1$, with the diagonal entries $\lambda_i-\lambda_j$. So $\varphi(\operatorname{ad}X)$ has the eigenvalues $\varphi(\lambda_i-\lambda_j)$. And $\varphi(z)=0$ exactly for $z=2\pi ik$ with $k\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.lie.derivative
+requires:
+- atom: ana.ode.exponential
+  capability: apply
+  reason: Use that a linear equation has only one solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Conjugation
+- id: s2
+  output: Part (b) holds.
+  title: The integral
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Invertibility
+  after:
+  - s2

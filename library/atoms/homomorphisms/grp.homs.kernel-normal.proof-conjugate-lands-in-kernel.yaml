@@ -3,21 +3,27 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A that kernels are exactly the normal subgroups: conjugate an element of the kernel.**
+  *The idea*
 
-  *Idea.* A homomorphism sends a conjugate $g k g^{-1}$ to the conjugate $f(g) f(k) f(g)^{-1}$; if $f(k) = e$, that conjugate is $f(g) f(g)^{-1} = e$.
+  A homomorphism sends a conjugate $g k g^{-1}$ to the conjugate $f(g) f(k) f(g)^{-1}$; if $f(k) = e$, that conjugate is $f(g) f(g)^{-1} = e$.
 
-  *Part 1.* Write $K = \ker f$. It is a subgroup of $G$ ([[grp.homs.homomorphism]]); the proof is also the case $L = \lbrace e \rbrace$ of [[grp.homs.preimage-of-subgroup]], whose proof does not use this theorem for the subgroup part. Let $g \in G$ and $k \in K$. Since $f$ is a homomorphism, applied twice,
+  *The argument*
+
+  *Step 1.* The kernel is a subgroup of $G$. Write $K = \ker f$ ([[grp.homs.homomorphism]]). It is a subgroup of $G$ by part 1 of [[grp.homs.kernel-image-subgroups]]; this is also the case $L = \lbrace e \rbrace$ of [[grp.homs.preimage-of-subgroup]], whose proof does not use this theorem for the subgroup part.
+
+  *Step 2.* $g K g^{-1} \subseteq K$ for every $g \in G$, so $K \trianglelefteq G$; this is part 1. Let $g \in G$ and $k \in K$. Since $f$ is a homomorphism, applied twice,
 
   $$f(g k g^{-1}) = f(g)\, f(k)\, f(g^{-1}) = f(g)\, e\, f(g)^{-1} = e ,$$
 
   where the middle step uses $f(k) = e$ and $f(g^{-1}) = f(g)^{-1}$, which holds because $f(g) f(g^{-1}) = f(g g^{-1}) = f(e) = e$. So $g k g^{-1} \in K$. Since $g$ and $k$ were arbitrary, $g K g^{-1} \subseteq K$ for every $g \in G$, and this is one of the descriptions of a normal subgroup in [[grp.cosets.normal-subgroup]]. (Applying it with $g^{-1}$ in place of $g$ gives $g^{-1} K g \subseteq K$, that is $K \subseteq g K g^{-1}$, so in fact $g K g^{-1} = K$.)
 
-  *Part 2.* Let $N \trianglelefteq G$. By [[grp.homs.canonical-projection]], $\pi : G \to G/N$ is a homomorphism with kernel $N$.
+  *Step 3.* Every normal subgroup of $G$ is the kernel of its projection; this is part 2. Let $N \trianglelefteq G$. By [[grp.homs.canonical-projection]], $\pi : G \to G/N$ is a homomorphism with kernel $N$.
 
-  *Part 3.* Let $a, x \in G$. Multiplying $f(x) = f(a)$ on the left by $f(a)^{-1}$, and the result on the left by $f(a)$ for the converse, shows that $f(x) = f(a)$ if and only if $f(a)^{-1} f(x) = e$. Since $f(a)^{-1} f(x) = f(a^{-1}) f(x) = f(a^{-1} x)$, this says $a^{-1} x \in K$, that is $x \in aK$. By part 1, $K$ is normal, so $aK = Ka$.
+  *Step 4.* $f(x) = f(a)$ if and only if $x \in aK$. Let $a, x \in G$. Multiplying $f(x) = f(a)$ on the left by $f(a)^{-1}$, and the result on the left by $f(a)$ for the converse, shows that $f(x) = f(a)$ if and only if $f(a)^{-1} f(x) = e$. Since $f(a)^{-1} f(x) = f(a^{-1}) f(x) = f(a^{-1} x)$, this says $a^{-1} x \in K$, that is $x \in aK$.
 
-  *The final sentence.* Part 1 says every kernel of a homomorphism on $G$ is normal, and part 2 that every normal subgroup is such a kernel. $\blacksquare$
+  *Step 5.* $aK = Ka$, so the fibre over $f(a)$ is a coset of $K$ on either side; this is part 3. By part 1, $K$ is normal, so $aK = Ka$.
+
+  *Step 6.* A subgroup of $G$ is normal if and only if it is the kernel of a homomorphism defined on $G$. Part 1 says every kernel of a homomorphism on $G$ is normal, and part 2 that every normal subgroup is such a kernel. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 184
@@ -36,6 +42,7 @@ references:
 - grp.homs.canonical-projection
 - grp.homs.homomorphism
 - grp.homs.preimage-of-subgroup
+- grp.homs.kernel-image-subgroups
 annotations:
   uses_note:
   - '[[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.canonical-projection]].'
@@ -47,12 +54,77 @@ requires:
   reason: Start with the kernel as a subgroup before testing conjugation invariance.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Cancel the image of a conjugating element with the image of its inverse and translate image equality
-    to a kernel condition.
+  reason: Cancel the image of a conjugating element with the image of its inverse and translate image
+    equality to a kernel condition.
 - atom: grp.cosets.normal-subgroup
   capability: apply
-  reason: Recognise conjugation invariance as normality and deduce that the two cosets through a fixed representative
-    agree.
+  reason: Recognise conjugation invariance as normality and deduce that the two cosets through a fixed
+    representative agree.
 - atom: grp.homs.canonical-projection
   capability: apply
   reason: Exhibit each normal subgroup as the kernel of its quotient projection.
+title: Conjugating an element of the kernel
+gist: The value of a conjugate of a kernel element is a conjugate of the identity, which gives normality
+  first and the two-sided fibres after it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Normality is proved before the fibres are found, and the right-coset form of a fibre is then
+    deduced from it.
+steps:
+- id: s1
+  title: The kernel is a subgroup
+  output: $K = \ker f$ is a subgroup of $G$.
+- id: s2
+  title: A conjugate of a kernel element
+  output: $g K g^{-1} \subseteq K$ for every $g \in G$, so $K \trianglelefteq G$.
+  after:
+  - s1
+- id: s3
+  title: A normal subgroup as a kernel
+  output: 'Every $N \trianglelefteq G$ is the kernel of $\pi : G \to G/N$.'
+- id: s4
+  title: The fibre as a left coset
+  output: $f(x) = f(a)$ if and only if $x \in aK$.
+- id: s5
+  title: The fibre as a right coset
+  output: The fibre over $f(a)$ is $aK = Ka$.
+  after:
+  - s2
+  - s4
+- id: s6
+  title: The equivalence
+  output: A subgroup of $G$ is normal if and only if it is the kernel of a homomorphism on $G$.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: f is a homomorphism from G to H (parts 1 and 3)
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: s1 through grp.homs.kernel-image-subgroups; s2 and s4 apply the product rule and the rule for
+    inverses.
+- hypothesis: N is a normal subgroup of G (part 2)
+  used_in:
+  - s3
+  note: Normality is what makes G/N a group, and it enters through grp.homs.canonical-projection.
+- hypothesis: G and H are groups
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: s1 through grp.homs.kernel-image-subgroups; s2 conjugates by g in G and cancels f(g) against its inverse in H; s4 multiplies by the inverse
+    of f(a) in H.
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: Multiply by the inverse of f(a) to turn equality of values into membership of the kernel.
+  span:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/KernelRoutes.lean
+  declaration: Arche.Lessons.Homomorphisms.KernelRoutes.conjugateLandsInKernel
+  scope: Proves normality by conjugation for arbitrary target groups, realizes normal subgroups by quotient projections, and obtains right fibres from normality. The existential characterization uses a target in the domain universe.

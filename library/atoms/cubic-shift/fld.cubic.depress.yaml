@@ -2,6 +2,8 @@ id: fld.cubic.depress
 kind: statement
 cluster: cubic-shift
 status: draft
+title: Removing the quadratic term of a cubic
+gist: A translation of the indeterminate removes the quadratic coefficient when three is invertible.
 body: |-
   Let $K$ be a field in which $3 \ne 0$, that is, a field whose characteristic is not $3$. Let $F = X^3 + bX^2 + cX + d$ in $K[X]$. Then
   $$F\left(Y - \tfrac{b}{3}\right) = Y^3 + pY + q, \qquad p = c - \frac{b^2}{3}, \qquad q = \frac{2b^3}{27} - \frac{bc}{3} + d.$$
@@ -12,6 +14,9 @@ source:
 references:
 - F.p188-191.cubic-shift
 requires:
+- atom: ring.characteristic.divisibility
+  capability: read
+  reason: Interpret the restriction on the characteristic through the nonvanishing of three copies of one.
 - atom: ring.witt.field
   capability: read
   reason: Divide by 3, 9 and 27, which are nonzero because 3 is.

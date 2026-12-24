@@ -1,0 +1,39 @@
+id: ring.gcd.false-exhaustion.witness
+kind: witness
+cluster: gcd-domains
+status: draft
+title: Extra common divisors after scaling
+gist: Scaling the conjugate pair adds both signs of $2$ and both signs of the second conjugate beyond the divisor
+  products.
+body: |-
+  *The idea*
+
+  The original pair shares only units, so the proposed products can only reproduce divisors of the scalar. But the square of the scalar has a second factorization which supplies two other divisors shared with the scaled second entry.
+
+  *The argument*
+
+  *Step 1.* The product set is strictly smaller than the new common divisor set. In $\mathbb Z[\sqrt{-3}]$ put $\alpha=1+\sqrt{-3}$, $\beta=1-\sqrt{-3}$ and $A=(\alpha,\beta)$. For $r=\alpha$, [[ring.gcd.scaled-example]] gives
+  $$\{\pm1,\pm\alpha\}\subsetneq\{\pm1,\pm2,\pm\alpha,\pm\beta\}.$$
+  In particular $2$ and $\beta$ divide both $-2\beta$ and $4$ but neither divides $\alpha$. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.scaled-example
+  capability: apply
+  reason: Compare the exact scaled and product lists for the same pair.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compare the two lists
+  output: The product set is strictly smaller than the new common divisor set.
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.strictGrowth
+  scope: Use oldProducts and scaledList to certify inclusion and the two missing divisors.
+refutes: ring.gcd.false-exhaustion

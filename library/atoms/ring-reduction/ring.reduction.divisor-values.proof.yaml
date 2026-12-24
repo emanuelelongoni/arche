@@ -1,0 +1,77 @@
+id: ring.reduction.divisor-values.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Why divisor samples work
+gist: Evaluation gives divisibility at every integer, and interpolation makes each finite list specify at most
+  one bounded-degree factor.
+body: |-
+  *The idea*
+
+  A polynomial can have large coefficients that cancel at a sample point. Its value there must nevertheless divide the corresponding input value. Enough points convert these separate numerical restrictions into a finite search for a whole polynomial.
+
+  *The argument*
+
+  *Step 1.* At each integer $i$, the value $g(i)$ divides $f(i)$. Write $f=gh$ with $h\in\mathbb Z[X]$ by [[ring.content.criteria]]. The product rule [[ring.poly.evaluation]] gives $f(i)=g(i)h(i)$ with $h(i)$ still integral.
+
+  *Step 2.* Nonzero samples give finitely many lists. A zero sample gives a linear divisor instead. For $f(i)\ne0$, every divisor has absolute value between $1$ and $|f(i)|$. Choosing one signed divisor at each of $d+1$ points therefore gives finitely many lists. If $f(i)=0$ every integer divides it, so there is no such bound. By the remainder theorem [[ring.poly.remainder]] $f=(X-i)h_1$ for some integer polynomial $h_1$.
+
+  *Step 3.* There is at most one polynomial of the prescribed degree bound per list. For values $v_i=g(i)$ the Lagrange formula [[ring.interpolation.lagrange]] in the rational field [[ring.forced.rationals]] gives
+  $$g(X)=\sum_{i=0}^d v_i\prod_{\substack{0\le j\le d\\j\ne i}}\frac{X-j}{i-j}.$$
+  Each product equals $1$ at its own node and $0$ at the others. The nodes are distinct and $\deg g\le d$, so the formula recovers $g$ uniquely. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.interpolation.lagrange
+  capability: apply
+  reason: Recover a candidate polynomial from its prescribed values at distinct arguments.
+- atom: ring.poly.remainder
+  capability: apply
+  reason: Split off a linear divisor when a sampled value is zero.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Evaluate a product at an integer to obtain divisibility of the values.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Write the proposed integer divisor with its polynomial quotient.
+- atom: ring.forced.rationals
+  capability: apply
+  reason: Embed the distinct integer nodes in a field for interpolation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Evaluate a product
+  output: At each integer $i$, the value $g(i)$ divides $f(i)$.
+- id: s2
+  title: Distinguish zero samples
+  output: Nonzero samples give finitely many lists. A zero sample gives a linear divisor instead.
+- id: s3
+  title: Interpolate the values
+  output: There is at most one polynomial of the prescribed degree bound per list.
+hypotheses:
+- hypothesis: The divisor and quotient have integer coefficients.
+  used_in:
+  - s1
+- hypothesis: The integer nodes are $0$ through $d$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The candidate degree is at most $d$.
+  used_in:
+  - s3
+- hypothesis: The input has integer coefficients.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/KroneckerSearch.lean
+  declaration: Arche.KroneckerSearch.samples
+  scope: values proves pointwise divisibility for every integer. reconstruct applies Lagrange interpolation,
+    finiteChoices proves finiteness for nonzero samples, and dvd_iff_isRoot supplies the zero case as used
+    by rootStep.
+proves: ring.reduction.divisor-values

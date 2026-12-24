@@ -1,0 +1,37 @@
+id: x.top.loops.fixed-points.solution
+kind: solution
+cluster: top-homotopy
+status: draft
+title: Divide by the identity
+gist: The quotient f(z)/z avoids the point one, so it cannot run around the circle.
+body: |-
+  *The answer*
+
+  Every rotation $z\mapsto cz$ with $|c|=1$ and $c\ne1$ is an example. The identity has degree $1$, and all its points are fixed.
+
+  *The argument*
+
+  *Step 1.* We have $\deg f=1$. Let $g(z)=\frac{f(z)}z$. Then $g(z)\ne1$ for all $z$. A lift of $g$ never has an integer value. So it stays between two neighbouring integers, and $|\deg g|<1$. Hence $\deg g=0$. Since $f(z)=z\,g(z)$, we have $\deg f=1+0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.top.loops.fixed-points
+requires:
+- atom: top.loops.degree
+  capability: apply
+  reason: Compute the degree of a quotient.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\deg f=1$.
+  title: The quotient
+lean:
+  path: lean/Arche/Lessons/Loops/FixedPoints.lean
+  declaration: Arche.Lessons.Loops.FixedPoints.solution
+  scope: The quotient lift lies between consecutive integers, so its increment vanishes and adding the identity
+    lift gives degree one. Every nonidentity rotation is fixed-point free and the identity fixes every point.

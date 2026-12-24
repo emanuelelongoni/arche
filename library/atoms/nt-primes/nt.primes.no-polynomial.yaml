@@ -1,0 +1,18 @@
+id: nt.primes.no-polynomial
+kind: statement
+cluster: nt-primes
+status: draft
+title: No polynomial takes only prime values
+gist: A prime value of a polynomial returns as a divisor at regular distances.
+body: |-
+  Let $f$ be a polynomial with integer coefficients that is not constant. Then there are infinitely many integers $n\ge0$ for which $|f(n)|$ is not a prime number.
+
+  In particular the values $f(0),f(1),f(2),\ldots$ are not all prime.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Say when a polynomial is not constant.

@@ -1,0 +1,25 @@
+id: geo.plane-curves.no-parametrisation
+kind: statement
+cluster: geo-plane-curves
+status: draft
+title: Smooth curves of higher degree have no parametrisation
+gist: No smooth plane curve of degree at least three can be described by polynomials or quotients of polynomials
+  in one variable.
+body: Let $k$ be algebraically closed of characteristic $0$, and let $F\in k[x,y,z]$ be a form of degree $d\ge3$
+  whose partial derivatives have no common zero except $0$. If $u,v,w\in k[t]$ are polynomials without a common
+  zero and $F(u,v,w)=0$, then $u,v,w$ are constant.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.line-and-curve
+  capability: read
+  reason: Know forms and their zeros in the projective plane.
+relations:
+- relation: generalises
+  target: ring.roots.fermat
+  reason: That is the case of the equation of Fermat.
+- relation: contrasts-with
+  target: nt.elliptic.singular
+  reason: Cubics with a singular point can be parametrised.

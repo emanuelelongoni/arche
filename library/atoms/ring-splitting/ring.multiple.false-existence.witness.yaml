@@ -1,0 +1,60 @@
+id: ring.multiple.false-existence.witness
+kind: witness
+cluster: ring-splitting
+status: draft
+title: A root that cannot be made simple
+gist: Every polynomial over $\mathbb F_2(t)$ vanishing at a square root of $t$ contains the entire quadratic
+  factor.
+body: |-
+  *The example*
+
+  Take $f=X^2-t$ over $K=\mathbb F_2(t)$, with $b^2=t$ in its algebraic closure. Keeping $b$ forces every candidate to contain the minimal polynomial, and that polynomial already supplies two copies of the linear factor.
+
+  *The argument*
+
+  *Step 1.* The minimal polynomial of $b$ is $f$. By [[ring.multiple.double]], $f=X^2-t$ is irreducible. Since $t$ is not a square [[fld.choices.no-square]], $b$ does not lie in $K$. A linear polynomial over $K$ has its root in $K$, so no nonzero polynomial of lower degree vanishes at $b$. The monic $f$ therefore meets the definition [[fld.choices.generator]].
+
+  *Step 2.* No nonzero candidate can have a simple root at $b$. For $q\in K[X]$ vanishing at $b$, divide by $f$ to obtain $q=uf+r$ with $r=0$ or $\deg r<2$. Evaluating at $b$ gives $r(b)=0$, so minimality forces $r=0$ and $f\mid q$. Thus in the closure
+  $$(X-b)^2=X^2-t\mid q.$$
+  For $q\ne0$ this gives multiplicity at least $2$ [[ring.multiple.simple]], contradicting simplicity. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: ring.multiple.double
+  capability: apply
+  reason: Obtain the irreducible quadratic with the double root.
+- atom: fld.choices.generator
+  capability: read
+  reason: Exclude a lower-degree nonzero vanishing remainder.
+- atom: ring.multiple.simple
+  capability: apply
+  reason: Translate divisibility into a lower bound for multiplicity.
+- atom: fld.choices.no-square
+  capability: apply
+  reason: Exclude a lower-degree polynomial by showing the root lies outside the base.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Minimal polynomial
+  output: The minimal polynomial of $b$ is $f$.
+  after: []
+- id: s2
+  title: Unavoidable repetition
+  output: No nonzero candidate can have a simple root at $b$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/SimpleRoots.lean
+  declaration: Arche.Multiple.impossible
+  scope: Impossible negates existence of a nonzero polynomial over Base with the same roots in Ω all simple.
+    obstruction uses double, minpoly.eq_of_irreducible_of_monic, minpoly.dvd by the remainder argument
+    and doubleFactor.
+refutes: ring.multiple.false-existence

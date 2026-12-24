@@ -1,0 +1,53 @@
+id: comb.graphs.cayley.proof-by-counting-twice
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Build a rooted tree edge by edge
+gist: Count the ways to grow a rooted tree, once by the result and once by the choices.
+body: |-
+  *The idea*
+
+  This proof is due to Pitman. A rooted tree has arrows that lead away from the root. Begin with $n$ separate vertices, and add one arrow after another. In how many ways can one reach a rooted tree?
+
+  *The argument*
+
+  Let $T_n$ be the number of trees. A rooted tree is a tree with a chosen vertex, the root, whose edges are directed away from it.
+
+  *Step 1.* There are $T_n\cdot n!$ sequences of $n-1$ arrows that form a rooted tree. Choose the tree, one of the $n$ roots and one of the $(n-1)!$ orders of the arrows.
+
+  *Step 2.* There are $n^{n-1}(n-1)!$ such sequences. At each moment the arrows form a set of separate rooted trees. In the beginning there are $n$ of them, and each arrow reduces the number by $1$. Suppose there are $k$ trees. The next arrow can begin at any of the $n$ vertices. It must end at the root of one of the $k-1$ other trees, since every vertex has at most one arrow that ends in it. So there are $n(k-1)$ choices. Multiply over $k=n,n-1,\ldots,2$.
+
+  *Step 3.* The formula holds. From $T_n\,n!=n^{n-1}(n-1)!$ we get $T_n=n^{n-2}$ for $n\ge2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.cayley
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Know how many edges a tree has.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $T_n\cdot n!$ sequences of $n-1$ arrows that form a rooted tree.
+  title: Count by the result
+- id: s2
+  output: There are $n^{n-1}(n-1)!$ such sequences.
+  title: Count by the choices
+- id: s3
+  output: The formula holds.
+  title: Compare
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Graphs/Pitman.lean
+  declaration: Arche.Lessons.Graphs.Pitman.cayley
+  scope: Marking the last arrow recursively counts orders of rooted forests by the N(k−1) choices with k components,
+    then cancels the orders and the root. Parent maps store each arrow by its child, and singletonCount treats N
+    = 1.

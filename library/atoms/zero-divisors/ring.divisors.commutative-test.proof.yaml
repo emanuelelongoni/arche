@@ -1,0 +1,43 @@
+id: ring.divisors.commutative-test.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+title: Keep the same annihilating factor
+gist: Commutativity lets the very same witness certify either side.
+body: |-
+  *The idea*
+
+  The inequalities in the two tests are identical. Only the order of the product could distinguish them.
+
+  *The argument*
+
+  *Step 1.* The two tests agree for every $a$. If $a=0$ both fail by [[ring.divisors.roman]]. Otherwise for every nonzero $x$ we have $ax=xa$ by [[ring.commutative]]. Either vanishing equation therefore gives the other with the same $x$, proving both implications. $\blacksquare$
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Exclude the zero candidate in both tests.
+- atom: ring.commutative
+  capability: apply
+  reason: Move the same witness across the candidate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: exchange
+  title: Reverse the product
+  output: The two tests agree for every $a$.
+hypotheses:
+- hypothesis: $R$ is commutative.
+  used_in:
+  - exchange
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroSides.lean
+  declaration: Arche.ZeroSides.commutative
+  scope: Exchanges the factors under the existential quantifier.
+proves: ring.divisors.commutative-test

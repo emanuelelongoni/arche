@@ -1,0 +1,23 @@
+id: ring.artinian.finite
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Finitely many maximal ideals
+gist: A commutative Artinian ring has only finitely many maximal ideals.
+body: Let $R$ be a commutative ring with identity [[ring.commutative]] satisfying the descending chain condition
+  on ideals [[ring.chains.conditions]]. Then the set of maximal ideals [[ring.maximal.definition]] of $R$ is
+  finite.
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.commutative
+  capability: read
+  reason: Use the setting in which maximal ideals are prime.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Impose stationarity on successive intersections.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Count only the maximal proper ideals.

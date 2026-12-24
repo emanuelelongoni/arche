@@ -1,0 +1,32 @@
+id: dev.grp.actions.orbit-equation.size-and-orbits.check-06
+development: dev.grp.actions.orbit-equation.size-and-orbits
+about:
+  atom: grp.actions.orbit-equation
+capability: apply
+form: table
+question: |-
+  Let $\mathbb{Z}$ act on the points $1, 2, \dots, 7$ by $n \cdot x = g^n(x)$, where $g = (1\,2)(3\,4\,5)$. Write $\mathbb{Z}_x$ for the stabiliser of $x$. Give the index $[\mathbb{Z} : \mathbb{Z}_x]$ for three of the four orbit representatives $1, 3, 6, 7$.
+table:
+  columns: ["Index of the stabiliser in $\\mathbb{Z}$"]
+  rows:
+  - label: "The point $1$"
+    answers: [2]
+  - label: "The point $3$"
+    answers: [3]
+  - label: "The point $6$"
+    answers: [1]
+explanation: |-
+  The permutation $g^n$ fixes $1$ exactly when $n$ is even, because $g$ exchanges $1$ and $2$. So the stabiliser of $1$ is the subgroup of even integers, whose cosets are the even and the odd integers: index $2$.
+
+  The permutation $g^n$ fixes $3$ exactly when $n$ is a multiple of $3$, because $g$ carries $3$ to $4$, $4$ to $5$ and $5$ to $3$. So the stabiliser of $3$ is the subgroup of multiples of $3$, with three cosets: index $3$.
+
+  Every $g^n$ fixes $6$, so the stabiliser of $6$ is $\mathbb{Z}$ and the index is $1$. The same holds for $7$.
+
+  Each index is the number of points of the orbit, and $2 + 3 + 1 + 1 = 7$. The three stabilisers are infinite groups; the equation is about their indices.
+lean:
+  path: lean/Arche/Developments/ActionsOrbitEquationSizeAndOrbits/Check06.lean
+  declaration: Arche.Developments.ActionsOrbitEquationSizeAndOrbits.Check06.certificate
+  scope: "Constructs the integer action by powers on Fin 7 with labels shifted down by one. Proves that the three stabilisers are 2ℤ, 3ℤ and ℤ and their indices are 2, 3 and 1."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -1,0 +1,40 @@
+id: x.ana.sobolev.hausdorff-young.solution
+kind: solution
+cluster: ana-sobolev
+status: draft
+title: Between two corners
+gist: Interpolate between the trivial bound and Plancherel's theorem, and test the reverse case on rotating Gaussian
+  functions.
+body: |-
+  *The answer*
+
+  The Fourier transform has the bound $1$ from $L^1$ to $L^\infty$ and from $L^2$ to $L^2$. The exponents $p$ and $p'$ lie between them.
+
+  *The argument*
+
+  *Step 1.* The inequality holds for $1\le p\le2$. For $p=1$ and $p=2$ it is known. For $1<p<2$ take $p_0=1$, $q_0=\infty$, $p_1=q_1=2$ and $M_0=M_1=1$. With $\frac1p=1-\frac\theta2$ we get $\frac1q=\frac\theta2=1-\frac1p$. Use [[ana.sobolev.riesz-thorin]].
+
+  *Step 2.* For $p>2$ there is no constant. Let $f_s(x)=e^{-\pi(1+is)x^2}$ for $s>0$. Then $|f_s(x)|=e^{-\pi x^2}$ does not depend on $s$. The transform is $\hat f_s(\xi)=(1+is)^{-1/2}e^{-\pi\xi^2/(1+is)}$. As $\operatorname{Re}\frac1{1+is}=\frac1{1+s^2}$, we have $|\hat f_s(\xi)|=(1+s^2)^{-1/4}e^{-\pi\xi^2/(1+s^2)}$. So
+  $$\|\hat f_s\|_{p'}=(1+s^2)^{-\frac14+\frac1{2p'}}\,\|e^{-\pi\xi^2}\|_{p'}.$$
+  For $p>2$ we have $p'<2$, so the exponent is positive and the norm tends to infinity for $s\to\infty$. These functions are limits, in $L^1$, $L^2$ and $L^p$, of functions $h_j$ with finitely many values that are $0$ outside of bounded sets. Then $\hat h_j\to\hat f_s$ uniformly, and by Fatou's lemma an inequality for the $h_j$ would hold for $f_s$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.ana.sobolev.hausdorff-young
+requires:
+- atom: ana.sobolev.riesz-thorin
+  capability: apply
+  reason: Interpolate between the exponents one and two.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequality holds for $1\le p\le2$.
+  title: The inequality
+- id: s2
+  output: For $p>2$ there is no constant.
+  title: Other exponents

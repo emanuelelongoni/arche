@@ -1,0 +1,29 @@
+id: ana.banach-algebras.false-subalgebra.witness
+kind: witness
+cluster: ana-banach-algebras
+status: draft
+title: Series with and without negative powers
+gist: The shift has an inverse among the series with all powers but not among those without negative powers.
+body: |-
+  Let $A=\ell^1(\mathbb Z)$ and let $B$ be the closed subalgebra of the families with $a_n=0$ for $n<0$. Let $b=\delta_1\in B$. In $A$ it has the inverse $\delta_{-1}$, so $0$ is not in its spectrum there. An inverse of $b$ in $B$ would also be an inverse in $A$, and there is only one. But $\delta_{-1}\notin B$. So $0$ is in the spectrum of $b$ in $B$.
+
+  In fact the spectrum in $A$ is the circle $|\lambda|=1$, and in $B$ it is the whole disc $|\lambda|\le1$: for $|\lambda|\le1$ the map $a\mapsto\sum_{n\ge0}a_n\lambda^n$ is a character of $B$ with the value $\lambda$ at $b$.
+
+  *What is true*
+
+  The spectrum in $B$ contains the one in $A$. If $A$ is a $C^*$-algebra and $B$ contains with each element its adjoint, both are equal, by the first step in [[ana.banach-algebras.calculus.proof]].
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: ana.banach-algebras.false-subalgebra
+requires:
+- atom: ana.banach-algebras.false-subalgebra
+  capability: read
+  reason: Test the claim on absolutely convergent series.
+- atom: ana.banach-algebras.wiener
+  capability: read
+  reason: Know the algebra of absolutely convergent series.
+parts:
+- id: what-is-true
+  title: What is true

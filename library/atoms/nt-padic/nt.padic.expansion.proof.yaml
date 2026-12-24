@@ -1,0 +1,59 @@
+id: nt.padic.expansion.proof
+kind: proof
+cluster: nt-padic
+status: draft
+title: Finitely many tails
+gist: After each digit of a fraction a number with the same denominator remains, and only finitely many can occur.
+body: |-
+  *The idea*
+
+  This is long division. Subtract the first digit, divide by $p$, and continue with the rest. If $x$ is a fraction with the denominator $b$, all rests have this denominator, and their numerators remain bounded.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The value $|x|_p$ is a power of $p$: for rational $q$ with $|x-q|_p<|x|_p$ we have $|q|_p=|x|_p$. Let $|x|_p=p^{-m}$. Then $p^{-m}x$ is a unit of $\mathbb Z_p$. By [[nt.padic.inverse-limit]] and [[x.ring.residues.digits.solution]] it has exactly one expansion $\sum_{n\ge0}b_np^n$ with digits $b_n$, and $b_0\ne0$ because it is not divisible by $p$. Multiply by $p^m$. In any expansion of $x$ as in (a) the first term has the value $p^{-m}$ and the others have smaller values, so $m$ is determined by $x$.
+
+  *Step 2.* If the digits are periodic from some place on, $x$ is rational. Let the period be $k$, beginning at the place $N$. Then $x$ is the sum of a rational number and of
+  $$p^N(a_N+a_{N+1}p+\cdots+a_{N+k-1}p^{k-1})(1+p^k+p^{2k}+\cdots).$$
+  The last factor is $\frac1{1-p^k}$, since $(1-p^k)(1+p^k+\cdots+p^{(j-1)k})=1-p^{jk}\to1$.
+
+  *Step 3.* If $x$ is rational, the digits are periodic from some place on. After multiplication by a power of $p$ let $x=\frac ab\in\mathbb Z_p$ with $b\ge1$ and $p\nmid b$. Let $S_n=a_0+a_1p+\cdots+a_{n-1}p^{n-1}$, so $0\le S_n<p^n$, and let $x=S_n+p^nx_n$ with $x_n\in\mathbb Z_p$. The digits of $x_n$ are $a_n,a_{n+1},\ldots$ The number $c_n=bx_n=\frac{a-bS_n}{p^n}$ lies in $\mathbb Z_p$, and only $p$ could divide its denominator. So $c_n$ is an integer. Moreover $|c_n|\le|a|+b$ in the usual sense. So there are only finitely many possible $c_n$, and $x_n=x_k$ for some $n<k$. Then the digits from the place $n$ on agree with those from the place $k$ on. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.expansion
+requires:
+- atom: x.ring.residues.digits.solution
+  capability: apply
+  reason: Expand a p-adic integer in digits.
+- atom: nt.padic.inverse-limit
+  capability: apply
+  reason: Identify p-adic integers with systems of remainders.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The expansion
+- id: s2
+  output: If the digits are periodic from some place on, $x$ is rational.
+  title: Periodic digits give a fraction
+- id: s3
+  output: If $x$ is rational, the digits are periodic from some place on.
+  title: Fractions have periodic digits
+  after:
+  - s1
+hypotheses:
+- hypothesis: $x\ne0$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Padic/Expansion.lean
+  declaration: Arche.Lessons.Padic.Expansion.expansion
+  scope: Normalizes by the norm exponent, constructs the unique digit series from compatible remainders, and identifies
+    the leading norm. Repeated blocks give a geometric series and bounded integer tail numerators force repetition
+    in the converse direction.

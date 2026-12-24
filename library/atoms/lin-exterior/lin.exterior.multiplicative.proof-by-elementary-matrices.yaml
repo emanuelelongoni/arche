@@ -1,0 +1,69 @@
+id: lin.exterior.multiplicative.proof-by-elementary-matrices
+kind: proof
+cluster: lin-exterior
+status: draft
+title: One elementary step at a time
+gist: Over a field a matrix is singular or a product of elementary matrices, and both cases are easy.
+body: |-
+  *The idea*
+
+  Multiplying on the left by an elementary matrix is a row operation. Its effect on the determinant is known. Any invertible matrix is reached by such operations.
+
+  *The argument*
+
+  Let the entries lie in a field $K$.
+
+  *Step 1.* If $E$ is an elementary matrix, then $\det(EB)=\det E\det B$ for every $B$. The rows of $EB$ arise from the rows of $B$ by exchanging two of them, by multiplying one by $c\ne0$, or by adding a multiple of one to another. This multiplies the determinant by $-1$, by $c$ or by $1$. For $B=I$ we see that the factor is $\det E$.
+
+  *Step 2.* If $A$ is invertible, then $\det(AB)=\det A\det B$. By [[ring.sets.elimination]] row operations turn $A$ into the identity matrix. So $A=E_1\cdots E_k$ with elementary matrices. Using the first step again and again, $\det(AB)=\det E_1\cdots\det E_k\det B$. For $B=I$ the product of the $\det E_i$ is $\det A$.
+
+  *Step 3.* If $A$ is not invertible, both sides are $0$. By [[lin.pivot.unit]] $\det A=0$. If $AB$ were invertible, $A$ would have the right inverse $B(AB)^{-1}$ and so be invertible. So $\det(AB)=0$ as well. $\blacksquare$
+
+  *Remarks*
+
+  The formula for commutative rings follows from the one for fields. Both sides are polynomials with integer coefficients in the entries. If they agree for matrices of letters, over the field of fractions of $\mathbb Z[a_{ij},b_{ij}]$, they agree everywhere.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.multiplicative
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Know how the determinant reacts to row operations.
+- atom: ring.sets.elimination
+  capability: apply
+  reason: Write an invertible matrix as a product of elementary ones.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: Recognise singular matrices by their determinant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $E$ is an elementary matrix, then $\det(EB)=\det E\det B$ for every $B$.
+  title: One elementary factor
+- id: s2
+  output: If $A$ is invertible, then $\det(AB)=\det A\det B$.
+  title: Invertible matrices
+  after:
+  - s1
+- id: s3
+  output: If $A$ is not invertible, both sides are $0$.
+  title: Singular matrices
+hypotheses:
+- hypothesis: The entries lie in a field.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Exterior/Product.lean
+  declaration: Arche.Lessons.Exterior.Product.elementary
+  scope: Checks the elementary row factors, uses elimination into shears and a diagonal scaling, and excludes invertible
+    products for singular left factors by a right inverse. The field formula descends from the fraction field of
+    the integer polynomial ring and specializes to every commutative ring.

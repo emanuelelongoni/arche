@@ -1,0 +1,18 @@
+id: comb.spectra.walks
+kind: statement
+cluster: comb-spectra
+status: draft
+title: Powers count walks
+gist: The entries of the powers of the adjacency matrix say how many walks lead from one vertex to another.
+body: |-
+  Let $A$ be the adjacency matrix of a finite graph and $k\ge0$. The entry of $A^k$ at $(x,y)$ is the number of sequences $x=v_0,v_1,\ldots,v_k=y$ of vertices with $v_{j-1}\sim v_j$ for all $j$.
+
+  So if $\lambda_1,\ldots,\lambda_n$ are the eigenvalues of $A$, then $\sum\lambda_i^k$ is the number of closed walks of length $k$, with a marked beginning. In particular $\sum\lambda_i=0$, $\sum\lambda_i^2$ is twice the number of edges, and $\sum\lambda_i^3$ is six times the number of triangles.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.matrices
+  capability: read
+  reason: Know the adjacency matrix.

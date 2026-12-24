@@ -2,6 +2,8 @@ id: fld.finite.quoted-characteristic
 kind: statement
 cluster: finite-fields
 status: draft
+title: Characteristic and prime subfield of a finite field
+gist: The prime in the field size determines the additive order of one.
 body: A field of order pⁿ with p prime and n positive has characteristic p. The copy of 𝔽ₚ given by
   residues acting on 1 consists of the multiples of 1.
 source:
@@ -10,6 +12,9 @@ source:
 references:
 - arche.finite.count
 requires:
+- atom: ring.characteristic
+  capability: read
+  reason: Read the prime p as the least positive number of copies of one summing to zero.
 - atom: fld.tower.extension
   capability: read
   reason: Count subsets closed under the inherited operations with the same zero and one.

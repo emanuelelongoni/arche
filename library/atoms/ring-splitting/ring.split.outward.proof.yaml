@@ -1,13 +1,27 @@
 id: ring.split.outward.proof
 kind: proof
+title: Write one as a sum of two parts
+gist: The parts of the element one in the two ideals are idempotents, and multiplication by them gives the parts of every element.
 cluster: ring-splitting
 status: draft
-body: Split 1 = e + f in I + J. For x in I and y in J, right and left absorption put xy in both
-  ideals. Reversing the tests does the same for yx. Thus both vanish. In particular ef = fe = 0,
-  so e = e(e + f) = e² and similarly f² = f. Now xe = ex = x by expanding on both sides, hence
-  I ⊆ Re. Left absorption gives Re ⊆ I. Exchange the parts for f. On r = x + y we have er = x =
-  re and fr = y = rf. Finally g = 1g lies in Rg, while r0 = 0 for all r. This settles both zero
-  tests.
+body: |-
+  *The idea*
+
+  Write $1 = e + f$ with $e \in I$ and $f \in J$. Products of elements of the two ideals lie in both of them, so they are $0$. Everything else follows by multiplying with $1 = e + f$.
+
+  *The argument*
+
+  *Step 1.* There are $e \in I$ and $f \in J$ with $e + f = 1$, because $R = I \oplus J$.
+
+  *Step 2.* For $x \in I$ and $y \in J$ we have $xy = yx = 0$. Both ideals are two-sided. So $xy$ and $yx$ lie in $I \cap J = \lbrace 0 \rbrace$.
+
+  *Step 3.* The elements $e$ and $f$ are orthogonal idempotents. By the second step $ef = fe = 0$. So $e = e(e + f) = e^2$, and in the same way $f^2 = f$.
+
+  *Step 4.* We have $I = Re$ and $J = Rf$, and $e$ and $f$ act as identities on $I$ and $J$. For $x \in I$ we get $x = x(e + f) = xe$ and $x = (e + f)x = ex$. So $I \subseteq Re$. As $e \in I$ and $I$ is a left ideal, $Re \subseteq I$. For $J$ exchange the two ideals.
+
+  *Step 5.* The elements $e$ and $f$ are central. Let $r = x + y$ with $x \in I$ and $y \in J$. Then $er = ex + ey = x$ and $re = xe + ye = x$. In the same way $fr = y = rf$.
+
+  *Step 6.* We have $e = 0$ exactly if $I = \lbrace 0 \rbrace$, and $f = 0$ exactly if $J = \lbrace 0 \rbrace$. The element $e$ is in $I = Re$, and $R \cdot 0 = \lbrace 0 \rbrace$. For $f$ the argument is the same. $\blacksquare$
 source:
   path: library/sources/R.x2.25.json
   part: outward.proof
@@ -52,3 +66,8 @@ steps:
   after:
   - central
 proves: ring.split.outward
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument

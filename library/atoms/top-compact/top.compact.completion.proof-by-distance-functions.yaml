@@ -1,0 +1,49 @@
+id: top.compact.completion.proof-by-distance-functions
+kind: proof
+cluster: top-compact
+status: draft
+title: Replace each point by its distances
+gist: A point is known by its distances from all others, and functions form a complete space.
+body: |-
+  *The idea*
+
+  Send $x$ to the function $y\mapsto d(x,y)$. The bounded functions form a complete space, so the limits exist there. The function need not be bounded, but it becomes bounded when one subtracts a fixed one. This proof is due to Kuratowski.
+
+  *The argument*
+
+  If $X$ is empty, take $Y=X$. Let $a\in X$.
+
+  *Step 1.* The space $B(X)$ of all bounded functions $f:X\to\mathbb R$ with the distance $\sup_y|f(y)-g(y)|$ is complete. If $(f_n)$ is a Cauchy sequence, the numbers $f_n(y)$ form a Cauchy sequence for each $y$, with a limit $f(y)$. For $\varepsilon>0$ and large $n$ and $m$ we have $|f_n(y)-f_m(y)|\le\varepsilon$ for all $y$. Let $m\to\infty$. So $|f_n(y)-f(y)|\le\varepsilon$ for all $y$. Hence $f$ is bounded, and $f_n\to f$ in $B(X)$.
+
+  *Step 2.* The map $i:X\to B(X)$ with $i(x)(y)=d(x,y)-d(a,y)$ preserves distances. The function $i(x)$ is bounded by $d(x,a)$. For $x,x'\in X$ we have $|i(x)(y)-i(x')(y)|=|d(x,y)-d(x',y)|\le d(x,x')$, with equality for $y=x'$.
+
+  *Step 3.* The closure $Y$ of $i(X)$ in $B(X)$ is a completion. A closed subset of a complete space is complete, and $i(X)$ is dense in its closure. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.completion
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The space $B(X)$ of all bounded functions $f:X\to\mathbb R$ with the distance $\sup_y|f(y)-g(y)|$ is complete.
+  title: Bounded functions
+- id: s2
+  output: The map $i:X\to B(X)$ with $i(x)(y)=d(x,y)-d(a,y)$ preserves distances.
+  title: The embedding
+- id: s3
+  output: The closure $Y$ of $i(X)$ in $B(X)$ is a completion.
+  title: Take the closure
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/Completion.lean
+  declaration: Arche.Lessons.CompactSpaces.Completion.byFunctions
+  scope: Pointwise limits and uniform estimates prove completeness of bounded real functions on a discrete copy
+    of the domain. The normalized distance embedding is isometric and its closure gives the completion, with the
+    empty case handled separately.

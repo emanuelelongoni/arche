@@ -1,0 +1,21 @@
+id: ana.measure.space
+kind: definition
+cluster: ana-measure
+status: draft
+title: Measures and integrals
+gist: A measure assigns a size to sets, and the integral of a function is built from the sizes of the sets on which
+  it is large.
+body: |-
+  Let $X$ be a set and $\mathcal A$ a set of subsets of $X$ that contains $X$ and is closed under complements and countable unions. A *measure* is a map $\mu:\mathcal A\to[0,\infty]$ with $\mu(\varnothing)=0$ and $\mu(A_1\cup A_2\cup\cdots)=\mu(A_1)+\mu(A_2)+\cdots$ for all sequences of pairwise disjoint sets in $\mathcal A$. The members of $\mathcal A$ are called *measurable*. The measure is *finite* if $\mu(X)<\infty$, and *$\sigma$-finite* if $X$ is a countable union of measurable sets of finite measure.
+
+  A function $f:X\to[-\infty,\infty]$ is *measurable* if $\{x:f(x)>t\}$ is measurable for every real $t$. Sums, products, suprema and limits of sequences of measurable functions are measurable, where they are defined.
+
+  A *simple function* is a measurable function $s=\sum_{i=1}^kc_i1_{A_i}$ with finitely many values $c_i\ge0$ on disjoint sets $A_i$, and $\int s\,d\mu=\sum c_i\mu(A_i)$ with $0\cdot\infty=0$. For a measurable $f\ge0$
+  $$\int f\,d\mu=\sup\Big\{\int s\,d\mu:s\text{ simple},\ s\le f\Big\}\in[0,\infty].$$
+  A measurable function $f$ with values in $\mathbb R$ or $\mathbb C$ is *integrable* if $\int|f|\,d\mu<\infty$. Then its integral is defined by splitting $f$ into the positive and negative parts of its real and imaginary parts. A property holds *almost everywhere* if the points where it fails are contained in a set of measure $0$.
+
+  The *Borel sets* of a metric space are the smallest such $\mathcal A$ that contains all open sets. We use without proof that on the Borel sets of $\mathbb R$ there is exactly one measure that assigns to every interval its length, the *Lebesgue measure*. We write $|A|$ for the measure of $A$ and $\int f(x)\,dx$ for the integral.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []

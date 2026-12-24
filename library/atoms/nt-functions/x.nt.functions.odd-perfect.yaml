@@ -1,0 +1,26 @@
+id: x.nt.functions.odd-perfect
+kind: problem
+cluster: nt-functions
+status: draft
+title: The shape of an odd perfect number
+gist: Nobody knows whether odd perfect numbers exist, but remainders modulo four already say how one would look.
+body: |-
+  Suppose that $n$ is an odd perfect number. Consider the equation $\sigma(n)=2n$ modulo $4$.
+
+  (a) Show that $n=p^am^2$ with a prime $p$, an integer $a\ge1$ and an integer $m\ge1$ that $p$ does not divide, where $p$ and $a$ both leave the remainder $1$ on division by $4$.
+
+  (b) Which remainder does $n$ leave on division by $4$?
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.perfect
+  capability: read
+  reason: Know that perfect means $\sigma(n)=2n$.
+exercises:
+- atom: nt.functions.divisor-functions
+  capability: apply
+cue: hinted
+difficulty:
+- idea

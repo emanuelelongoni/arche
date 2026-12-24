@@ -1,0 +1,40 @@
+id: x.ana.banach-algebras.product.solution
+kind: solution
+cluster: ana-banach-algebras
+status: draft
+title: An inverse from another one
+gist: The geometric series suggests a formula for the inverse in the other order, and a shift of the spectrum gives
+  a contradiction.
+body: |-
+  *The answer*
+
+  If $c$ is the inverse of $1-ab$, then $1+bca$ is the inverse of $1-ba$.
+
+  *The argument*
+
+  *Step 1.* $\sigma(ab)\setminus\{0\}=\sigma(ba)\setminus\{0\}$. Formally $(1-ba)^{-1}=1+ba+baba+\cdots=1+b(1+ab+\cdots)a$. This suggests the formula, and it can be checked directly: $(1-ba)(1+bca)=1-ba+bca-babca=1-ba+b(1-ab)ca=1-ba+ba=1$, and similarly in the other order. For $\lambda\ne0$ apply this to $\frac a\lambda$ and $b$.
+
+  *Step 2.* $ab-ba=1$ is impossible. It would give $\sigma(ab)=\sigma(1+ba)=\{1+\lambda:\lambda\in\sigma(ba)\}$. Let $M$ be the largest and $m$ the smallest real part of the numbers in $\sigma(ba)$, which is compact and not empty. Then for $\sigma(ab)$ they are $M+1$ and $m+1$. The two sets differ at most by $0$. If $M\ge0$, then $M+1>0$ belongs to a number $\ne0$ in $\sigma(ab)$, so also in $\sigma(ba)$, against the choice of $M$. If $M<0$, then $m<0$ belongs to a number $\ne0$ in $\sigma(ba)$, so also in $\sigma(ab)$, where the smallest real part is $m+1>m$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.ana.banach-algebras.product
+requires:
+- atom: ana.banach-algebras.spectrum
+  capability: apply
+  reason: Use that the spectrum is bounded and not empty.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\sigma(ab)\setminus\{0\}=\sigma(ba)\setminus\{0\}$.
+  title: The spectra
+- id: s2
+  output: $ab-ba=1$ is impossible.
+  title: The commutator
+  after:
+  - s1

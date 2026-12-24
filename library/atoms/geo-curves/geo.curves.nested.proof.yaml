@@ -1,0 +1,41 @@
+id: geo.curves.nested.proof
+kind: proof
+cluster: geo-curves
+status: draft
+title: The path of the centres
+gist: The centres move along a curved path whose length is the decrease of the radius.
+body: |-
+  *The idea*
+
+  This is a theorem of Kneser. A circle with the radius $r'$ lies inside a circle with the radius $r$ if the distance of the centres is less than $r-r'$.
+
+  *The argument*
+
+  *Step 1.* We have $c'=\rho'N$ with $\rho'<0$. For $c'=T+\rho'N+\rho N'=T+\rho'N-\rho\kappa T=\rho'N$, and $\rho'=-\frac{\kappa'}{\kappa^2}$.
+
+  *Step 2.* For $s<t$ we have $|c(t)-c(s)|<\rho(s)-\rho(t)$. By the first step $c(t)-c(s)=\int_s^t\rho'(u)N(u)du$. For a unit vector $e$ in the direction of $c(t)-c(s)$ (any unit vector if this is $0$) the length is $\int_s^t|\rho'(u)|\langle-N(u),e\rangle du$. This is less than $\int_s^t|\rho'|=\rho(s)-\rho(t)$, because $N$ is not constant and so $\langle-N(u),e\rangle<1$ for some $u$. If a point has a distance of at most $\rho(t)$ from $c(t)$, its distance from $c(s)$ is less than $\rho(s)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.curves.nested
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $c'=\rho'N$ with $\rho'<0$.
+  title: The centres
+- id: s2
+  output: For $s<t$ we have $|c(t)-c(s)|<\rho(s)-\rho(t)$.
+  title: The distance
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Curves/Nested.lean
+  declaration: Arche.Lessons.Curves.Nested.nested
+  scope: On the selected subarc, unit speed and curvature are expressed by the tangent angle and its derivative,
+    with positive C¹ curvature and positive derivative. Differentiating the centre and integrating its scalar projection
+    gives strict separation of the centres and inclusion of the entire later closed disc in the earlier open disc.

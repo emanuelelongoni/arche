@@ -1,0 +1,18 @@
+id: ana.finfourier.cauchy-davenport
+kind: statement
+cluster: ana-finite-fourier
+status: draft
+title: The theorem of Cauchy and Davenport
+gist: The sums of two sets modulo a prime are at least as many as for two intervals.
+body: |-
+  Let $p$ be a prime, and let $A,B\subseteq\mathbb Z/p$ be nonempty. For $A+B=\{a+b:a\in A,b\in B\}$ we have
+  $$|A+B|\ge\min(p,|A|+|B|-1).$$
+  Equality holds for $A=\{0,\ldots,k-1\}$ and $B=\{0,\ldots,l-1\}$ with $k,l\le p$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.transform
+  capability: read
+  reason: Know the transform on the integers modulo a number.

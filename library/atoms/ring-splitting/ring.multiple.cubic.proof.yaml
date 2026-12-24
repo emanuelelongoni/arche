@@ -1,0 +1,73 @@
+id: ring.multiple.cubic.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Certifying the common factor of a cubic
+gist: A linear combination equal to $2X$ rules out any larger common divisor.
+body: |-
+  *The idea*
+
+  Both polynomials visibly contain a factor $X$. To see why this is enough, a combination cancelling the two highest terms leaves just that factor times a nonzero scalar.
+
+  *The argument*
+
+  *Step 1.* Both polynomials have a factor $X$. By [[ring.multiple.derivative]], $$f=X^2(X-1),\qquad f'=3X^2-2X=X(3X-2).$$
+
+  *Step 2.* Every common divisor divides $X$. To obtain the combination, first subtract $Xf'/3$ from $f$, leaving $-X^2/3$. Subtracting $-f'/9$ next leaves $-2X/9$. Thus
+  $$f=\left(\tfrac13X-\tfrac19\right)f'-\tfrac29X,\qquad
+  f'=\left(9-\tfrac{27}2X\right)\left(-\tfrac29X\right).$$
+  The second division has zero remainder. Multiplying the first equation by $-9$ and rearranging shows that every common divisor divides
+  $$-9f+(3X-1)f'=(-9X^3+9X^2)+(9X^3-9X^2+2X)=2X.$$
+  The scalar $2$ is a unit over $\mathbb Q$ by [[ring.content.units]]. Cancelling it proves that $X$ is a gcd.
+
+  *Step 3.* The quotient is $X(X-1)$. Dividing the displayed factorization of $f$ by $X$ removes exactly one copy of $X$. Thus the procedure [[ring.multiple.remove]] keeps the two roots $0,1$ once each. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 10
+  last: 10
+references: []
+requires:
+- atom: ring.multiple.derivative
+  capability: apply
+  reason: Compute both terms of the derivative.
+- atom: ring.content.units
+  capability: apply
+  reason: Remove the scalar in the linear combination.
+- atom: ring.multiple.remove
+  capability: apply
+  reason: Interpret the computed quotient as removal of repetitions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Common divisibility
+  output: Both polynomials have a factor $X$.
+  after: []
+- id: s2
+  title: Maximality
+  output: Every common divisor divides $X$.
+  after:
+  - s1
+- id: s3
+  title: Divide
+  output: The quotient is $X(X-1)$.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/SimpleRoots.lean
+  declaration: Arche.Multiple.cubic
+  scope: CubicClaim checks both original root orders, the derivative and exact quotient, the first division
+    with denominators cleared, and both common divisibilities including f′ = X(3X−2). The combination
+    proves maximality.
+proves: ring.multiple.cubic
+hypotheses:
+- hypothesis: The given rational cubic
+  used_in:
+  - s1
+  - s2
+  - s3

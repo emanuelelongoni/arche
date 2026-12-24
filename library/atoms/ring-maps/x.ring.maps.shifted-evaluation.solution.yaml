@@ -1,0 +1,85 @@
+id: x.ring.maps.shifted-evaluation.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Evaluate at a shifted root
+gist: The class of $p$ goes to $p(1+\sqrt{-5})$ under the required isomorphism.
+body: |-
+  *The answer*
+
+  The isomorphism is $p+(f)\mapsto p(1+w)$. Subtracting $1$ recovers $w$ from the chosen root. The key kernel check uses the other root as well, since the coefficients are rational.
+
+  *The argument*
+
+  *Step 1.* Evaluation at $1+w$ maps $\mathbb Q[X]$ onto $\mathbb Q(w)$. It is a ring homomorphism by the evaluation laws in [[fld.choices.rules]]. Every target element has the form $a+bw$ by [[ring.maps.quadratic-field]], so the rational polynomial $a+b(X-1)$ maps to it.
+
+  *Step 2.* The polynomials vanishing at $1+w$ form $(f)$. Since conjugation fixes rational coefficients, $p(1+w)=0$ implies $p(1-w)=0$. For a polynomial $p$ vanishing at $1+w$, [[geo.vanish.factor]] gives $p=(X-(1+w))h$ in $\mathbb C[X]$. At the conjugate root this becomes
+  $$0=p(1-w)=-2w\,h(1-w).$$
+  Because $w^2=-5$, the factor $-2w$ is nonzero. Thus $h(1-w)=0$ and [[geo.vanish.factor]] gives $X-(1-w)\mid h$. Consequently $p$ is divisible by
+  $$(X-(1+w))(X-(1-w))=(X-1)^2-w^2=X^2-2X+6=f.$$
+  Divide $p$ by the monic $f$ in $\mathbb Q[X]$ using [[fld.choices.rules]]. The quotient and remainder still give a division in $\mathbb C[X]$. Any two remainders differ by a multiple of $f$. A nonzero such multiple has degree at least $2$, while a difference of remainders has degree below $2$ if nonzero. Hence the remainders agree. Complex divisibility gives remainder zero, so the rational remainder is zero as well. Conversely any multiple of $f$ vanishes at $1+w$. This gives the kernel computation of [[ring.maps.shifted-evaluation]].
+
+  *Step 3.* The induced map is an isomorphism. By [[ring.forced.image]] factoring through the kernel gives an injection with the same image. We have found the whole field as the image and $(f)$ as the kernel, so
+  $$\mathbb Q[X]/(f)\cong\mathbb Q(w),\qquad p+(f)\longmapsto p(1+w).$$ $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Extract a linear factor at the first root and a second one from the remaining polynomial.
+- atom: fld.choices.rules
+  capability: apply
+  reason: Use evaluation as a ring map and divide by a monic polynomial.
+- atom: ring.maps.quadratic-field
+  capability: apply
+  reason: Choose a linear representative for any target element.
+- atom: ring.maps.shifted-evaluation
+  capability: recognise
+  reason: Recognise the computed kernel as the ideal in the evaluation theorem.
+- atom: ring.forced.image
+  capability: apply
+  reason: Identify the image with the quotient by that kernel.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: onto
+  title: Represent a target element
+  output: Evaluation at $1+w$ maps $\mathbb Q[X]$ onto $\mathbb Q(w)$.
+- id: kernel
+  title: Identify all vanishing polynomials
+  output: The polynomials vanishing at $1+w$ form $(f)$.
+- id: factor
+  title: Pass to classes
+  output: The induced map is an isomorphism.
+  after:
+  - onto
+  - kernel
+hypotheses:
+- hypothesis: The coefficients are rational.
+  used_in:
+  - onto
+  - kernel
+- hypothesis: The chosen number w is i times the positive square root of 5.
+  used_in:
+  - onto
+  - kernel
+- hypothesis: The defining polynomial is X² − 2X + 6.
+  used_in:
+  - kernel
+  - factor
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticEvaluation.lean
+  declaration: Arche.Rings.QuadraticEvaluation.evaluation
+  scope: onto uses the shifted linear representative, shiftedKer extracts the factors successively and uses map_modByMonic,
+    and evaluation gives the isomorphism on representatives.
+solves: x.ring.maps.shifted-evaluation
+techniques:
+- atom: tech.factor-through-the-quotient
+  span:
+  - factor
+  citation: Descend evaluation through the kernel just computed.

@@ -1,0 +1,21 @@
+id: ana.fourier.unique.comparison
+kind: comparison
+cluster: ana-fourier
+status: draft
+title: A formula or a detector
+gist: One proof reconstructs the function, and the other shows that a nonzero function cannot hide.
+body: |-
+  The proof by averages [[ana.fourier.unique.proof-by-averages]] is immediate after Fejér's theorem. It also shows how to compute $f$ from its coefficients.
+
+  The proof by peaks [[ana.fourier.unique.proof-by-peaks]], due to Lebesgue, needs nothing in advance. It uses only that products of trigonometric polynomials are trigonometric polynomials and that they can separate a point from the rest of the circle. The same reasons stand behind the theorem of Stone and Weierstrass.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.fourier.unique.proof-by-averages
+- ana.fourier.unique.proof-by-peaks
+requires:
+- atom: ana.fourier.unique
+  capability: read
+  reason: Know that the coefficients determine the function.

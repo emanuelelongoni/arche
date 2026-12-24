@@ -1,0 +1,46 @@
+id: ana.hilbert.compact.proof
+kind: proof
+cluster: ana-hilbert
+status: draft
+title: Project to finitely many directions
+gist: The image of the unit ball is close to a space of finite dimension, and projecting to it changes little.
+body: |-
+  *The idea*
+
+  In a space of finite dimension every bounded sequence has a convergent subsequence. A compact operator behaves like this up to any given error.
+
+  *The argument*
+
+  *Step 1.* A compact operator is bounded. Otherwise there are $x_n$ with $\|x_n\|\le1$ and $\|Tx_n\|\ge n$, and no subsequence of $(Tx_n)$ converges.
+
+  *Step 2.* If $T$ is compact, there are such $F$. There are finitely many $y_1,\ldots,y_m$ such that for each $x$ with $\|x\|\le1$ some $y_i$ has $\|Tx-y_i\|\le\varepsilon$. Otherwise one could choose $x_1,x_2,\ldots$ one after another with $\|Tx_n-Tx_m\|>\varepsilon$ for $m<n$, and no subsequence would converge. Let $P$ be the perpendicular projection to the span of the $y_i$. As $PTx$ is the point of this span nearest to $Tx$, $\|Tx-PTx\|\le\varepsilon$ for $\|x\|\le1$. Take $F=PT$.
+
+  *Step 3.* If there are such $F$ for all $\varepsilon$, then $T$ is compact. Let $\|x_n\|\le c$, and let $\|T-F_k\|\le\frac1k$. By choosing subsequences one after another and taking the diagonal sequence one finds a subsequence $(u_n)$ such that $(F_ku_n)_n$ converges for every $k$. Then $\|Tu_n-Tu_m\|\le\frac{2c}k+\|F_ku_n-F_ku_m\|$. So $(Tu_n)$ is a Cauchy sequence. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.hilbert.compact
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A compact operator is bounded.
+  title: Compact operators are bounded
+- id: s2
+  output: If $T$ is compact, there are such $F$.
+  title: Approximation
+  after:
+  - s1
+- id: s3
+  output: If there are such $F$ for all $\varepsilon$, then $T$ is compact.
+  title: Limits
+lean:
+  path: lean/Arche/Lessons/HilbertSpaces/CompactOperators.lean
+  declaration: Arche.Lessons.HilbertSpaces.CompactOperators.characterization
+  scope: The declaration bounded proves boundedness by contradiction on the unit ball. A separated sequence argument
+    and nearest projection give finite-rank approximation, and diagonal extraction for the approximants gives a
+    Cauchy subsequence for the operator.

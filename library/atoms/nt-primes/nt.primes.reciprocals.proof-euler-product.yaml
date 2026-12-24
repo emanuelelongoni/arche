@@ -1,0 +1,66 @@
+id: nt.primes.reciprocals.proof-euler-product
+kind: proof
+cluster: nt-primes
+status: draft
+title: Euler's product and the logarithm
+gist: Each factor of the product is at most an exponential, so the product is bounded by the exponential of the
+  sum.
+body: |-
+  *The idea*
+
+  The product over the primes is at least the harmonic sum, which grows without bound. A logarithm turns the product into a sum, and each term of this sum is at most twice the reciprocal of its prime.
+
+  *The argument*
+
+  *Step 1.* For every prime $p$, $\;\frac1{1-1/p}\le e^{2/p}$. We have
+  $$\frac1{1-\frac1p}=1+\frac1{p-1}\le e^{1/(p-1)}$$
+  by [[ana.ineq.exponential-tangent]]. Since $p\ge2$, we have $p\le2(p-1)$, so $\frac1{p-1}\le\frac2p$.
+
+  *Step 2.* For every integer $k\ge0$, $\;\sum_{p\le2^k}\frac1p\ge\frac12\ln\bigl(1+\frac k2\bigr)$, where the sum is over primes. Take $N=2^k$ and the set $P$ of the primes $p\le N$ in [[nt.primes.euler-product]]. With the first step,
+  $$1+\frac k2\le\sum_{n=1}^{2^k}\frac1n\le\prod_{p\le2^k}\frac1{1-\frac1p}\le\prod_{p\le2^k}e^{2/p}=\exp\Bigl(2\sum_{p\le2^k}\frac1p\Bigr).$$
+  Taking logarithms gives the claim.
+
+  *Step 3.* For every real $C$ some finite set of primes has a sum of reciprocals greater than $C$. Choose $k\ge0$ so large that $1+\frac k2>e^{2C}$. By the second step the primes up to $2^k$ have a sum of reciprocals greater than $C$. $\blacksquare$
+
+  *Remarks*
+
+  The bound is explicit. For $N=2^k$ it is $\frac12\ln\bigl(1+\frac12\log_2N\bigr)$, which grows like half of the logarithm of the logarithm of $N$. The sum itself grows as slowly as that, apart from the factor $\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.reciprocals
+requires:
+- atom: nt.primes.euler-product
+  capability: apply
+  reason: Bound the harmonic sum by the product over the primes, and see it grow.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Replace a number $1+x$ by $e^x$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every prime $p$, $\;\frac1{1-1/p}\le e^{2/p}$.
+  title: Bound one factor by an exponential
+- id: s2
+  output: For every integer $k\ge0$, $\;\sum_{p\le2^k}\frac1p\ge\frac12\ln\bigl(1+\frac k2\bigr)$, where the sum
+    is over primes.
+  title: Bound the sum over primes from below
+  after:
+  - s1
+- id: s3
+  output: For every real $C$ some finite set of primes has a sum of reciprocals greater than $C$.
+  title: Conclude
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Primes/EulerProduct.lean
+  declaration: Arche.Lessons.Primes.EulerProduct.reciprocals
+  scope: Bounds the Euler factors by exponentials and takes logarithms to obtain the explicit dyadic lower bound
+    and hence unbounded finite prime reciprocal sums. The asymptotic remark is outside the proof.

@@ -1,0 +1,17 @@
+id: ana.approx.false-interpolation
+kind: refuted-claim
+cluster: ana-approximation
+status: draft
+title: Better nodes
+gist: Perhaps there is a choice of nodes for which the interpolating polynomials of every continuous function converge.
+body: For each $n\ge0$ one can choose $n+1$ different points of $[-1,1]$ such that for every continuous function
+  $f:[-1,1]\to\mathbb R$ the polynomials $L_nf$ of degree at most $n$ that are equal to $f$ at these points converge
+  uniformly to $f$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.approx.runge
+  capability: read
+  reason: Know that equal steps are not good enough.

@@ -1,0 +1,56 @@
+id: ring.poly.too-many.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Pass from multiplicities to distinct roots
+gist: Each distinct root needs at least one place among the roots counted with multiplicity.
+body: |-
+  *The idea*
+
+  A bound that counts repeated roots is already strong enough for a list of distinct ones. Even for an infinite set of roots, just one finite selection will contradict the degree bound.
+
+  *The argument*
+
+  *Step 1.* More than $d$ distinct roots imply $f=0$. If $f\ne0$, its root multiset contains every distinct root at least once. For any finite set $S$ of distinct roots, [[ring.poly.root-bound]] gives
+  $$|S|\le\text{size of the root multiset}\le\deg f\le d.$$
+  This excludes a choice of more than $d$ roots.
+
+  *Step 2.* Infinitely many roots also force $f=0$. Otherwise take $d=\deg f$. From an infinite set we can choose $d+1$ distinct roots because removing finitely many never exhausts it. This contradicts the finite bound. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Compare a finite set of roots with the multiset bound.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: finite
+  title: Compare the counts
+  output: More than $d$ distinct roots imply $f=0$.
+- id: infinite
+  title: Select a finite subset
+  output: Infinitely many roots also force $f=0$.
+  after:
+  - finite
+hypotheses:
+- hypothesis: The coefficient ring is an integral domain.
+  used_in:
+  - finite
+- hypothesis: The given degree bound is $d$.
+  used_in:
+  - finite
+- hypothesis: The root set is infinite in the second assertion.
+  used_in:
+  - infinite
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialRootCount.lean
+  declaration: Arche.RightDivision.tooMany
+  scope: Uses toFinset_card_le to remove repetitions and Set.Infinite.exists_subset_card_eq to choose d+1 roots.
+    A bound on natDegree includes zero for every natural d.
+proves: ring.poly.too-many

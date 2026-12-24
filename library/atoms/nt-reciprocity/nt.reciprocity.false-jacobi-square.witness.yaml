@@ -1,0 +1,42 @@
+id: nt.reciprocity.false-jacobi-square.witness
+kind: witness
+cluster: nt-reciprocity
+status: draft
+title: Two modulo fifteen
+gist: Two is a nonsquare modulo three and modulo five, and the two signs cancel.
+body: |-
+  *The counterexample*
+
+  Take $n=15$ and $a=2$. The number $15$ is odd and positive, and $2$ is coprime to it.
+
+  *The check*
+
+  Modulo $3$ the only nonzero square is $1$, and modulo $5$ the nonzero squares are $1$ and $4$. So $2$ is a nonresidue for both primes, and $\bigl(\frac2{15}\bigr)=(-1)(-1)=1$.
+
+  The number $2$ is not a square modulo $15$. If $x^2\equiv2\pmod{15}$, then also $x^2\equiv2\pmod3$, and this has no solution.
+
+  *What is true*
+
+  If $a$ is coprime to $n$ and a square modulo $n$, then it is a square modulo every prime factor of $n$, and the symbol is $1$. So the value $-1$ does prove that $a$ is not a square modulo $n$. The value $1$ says only that the number of prime factors for which $a$ is a nonresidue is even, where repeated factors are counted repeatedly. If $n$ is itself a square, the symbol is $1$ for every $a$ coprime to $n$. For $n=9$ and $a=2$ it is $(-1)^2=1$, and $2$ is not a square modulo $9$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.reciprocity.false-jacobi-square
+requires:
+- atom: nt.reciprocity.jacobi-symbol
+  capability: apply
+  reason: Compute the symbol from the prime factors of $15$.
+parts:
+- id: the-counterexample
+  title: The counterexample
+- id: the-check
+  title: The check
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Reciprocity/LocalGlobal.lean
+  declaration: Arche.Lessons.Reciprocity.LocalGlobal.fifteen
+  scope: Checks positivity, oddness and coprimality for 2 modulo 15, multiplies the two negative prime symbols and
+    rules out a square by reduction modulo 3. Also checks 9, leaving the general commentary on parity of the number
+    of negative factors outside the certificate.

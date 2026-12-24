@@ -1,0 +1,32 @@
+id: ana.banach-algebras.gelfand-mazur.proof
+kind: proof
+cluster: ana-banach-algebras
+status: draft
+title: Subtract a spectral value
+gist: An element minus a spectral value is not invertible, so it is zero.
+body: |-
+  *The idea*
+
+  A finite-dimensional complex algebra has this property because every matrix has an eigenvalue. Here a spectral value takes its place.
+
+  *The argument*
+
+  *Step 1.* Each $a\in A$ has the form $\lambda\cdot1$. Choose $\lambda\in\sigma(a)$. Then $\lambda-a$ is not invertible, so it is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.banach-algebras.gelfand-mazur
+requires:
+- atom: ana.banach-algebras.spectrum
+  capability: apply
+  reason: Choose a spectral value of the element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each $a\in A$ has the form $\lambda\cdot1$.
+  title: Every element is a number

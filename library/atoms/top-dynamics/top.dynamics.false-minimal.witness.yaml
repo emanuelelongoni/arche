@@ -1,0 +1,29 @@
+id: top.dynamics.false-minimal.witness
+kind: witness
+cluster: top-dynamics
+status: draft
+title: Walk to infinity
+gist: If all points move away to the right, one can always remove the first point of an orbit.
+body: |-
+  Let $X=\mathbb R$ and $T(x)=x+1$. Let $M$ be a nonempty closed set with $T(M)\subseteq M$, and let $x\in M$. The set $\{x+1,x+2,\ldots\}$ is closed, $T$ maps it to itself, and it is contained in $M$ without $x$. So $M$ contains another set of this kind.
+
+  *What is true*
+
+  It is enough that some nonempty compact set $K$ satisfies $T(K)\subseteq K$. Then [[top.dynamics.minimal]] applies to $K$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: top.dynamics.false-minimal
+requires:
+- atom: top.dynamics.false-minimal
+  capability: read
+  reason: Test the claim on the real line.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Dynamics/FalseMinimal.lean
+  declaration: Arche.Lessons.Dynamics.FalseMinimal.translation
+  scope: Translation by one is a real homeomorphism whose closed positive orbit tail strictly shrinks any nonempty
+    closed forward-invariant set. The companion theorem compactCore proves the compact invariant subset correction.

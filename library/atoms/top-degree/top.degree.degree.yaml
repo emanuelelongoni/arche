@@ -1,0 +1,27 @@
+id: top.degree.degree
+kind: statement
+cluster: top-degree
+status: draft
+title: The degree of a map on a domain
+gist: Solutions of an equation in space can be counted with signs in such a way that the number does not change
+  when the equation is deformed.
+body: |-
+  Let $\Omega\subseteq\mathbb R^n$ be bounded and open with the border $\partial\Omega$, let $f:\overline\Omega\to\mathbb R^n$ be continuous and $p\in\mathbb R^n\setminus f(\partial\Omega)$. To each such triple one can assign an integer $\deg(f,\Omega,p)$ with the following properties.
+
+  (a) If $f$ is the restriction of a smooth map $\mathbb R^n\to\mathbb R^n$ and $\det Df(x)\ne0$ for all $x\in\Omega$ with $f(x)=p$, there are finitely many such $x$, and the degree is the sum of the signs of these determinants. So the identity has the degree $1$ for $p\in\Omega$.
+
+  (b) (Homotopy) If $H:[0,1]\times\overline\Omega\to\mathbb R^n$ and $p:[0,1]\to\mathbb R^n$ are continuous with $H(t,x)\ne p(t)$ for all $t$ and all $x\in\partial\Omega$, then $\deg(H(t,\cdot),\Omega,p(t))$ does not depend on $t$. So the degree is determined by $p$ and the values of $f$ on $\partial\Omega$.
+
+  (c) (Excision) If $\Omega_1,\Omega_2\subseteq\Omega$ are open and disjoint and $p\notin f(\overline\Omega\setminus(\Omega_1\cup\Omega_2))$, then $\deg(f,\Omega,p)=\deg(f,\Omega_1,p)+\deg(f,\Omega_2,p)$. In particular $p\in f(\Omega)$ if $\deg(f,\Omega,p)\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.morse.sard
+  capability: read
+  reason: Know that most values are regular.
+relations:
+- relation: illuminates
+  target: top.loops.degree
+  reason: For the circle the degree counts how often a loop goes around.

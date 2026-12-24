@@ -1,0 +1,18 @@
+id: ana.finfourier.fast
+kind: statement
+cluster: ana-finite-fourier
+status: draft
+title: The fast Fourier transform
+gist: A transform of even length consists of two transforms of half the length.
+body: |-
+  Let $n=2m$ with $m\ge1$, let $\zeta=e^{2\pi i/n}$, and let $f:\mathbb Z/n\to\mathbb C$. Let $e(y)=f(2y)$ and $o(y)=f(2y+1)$ for $0\le y<m$ be the values at the even and the odd places, as functions on $\mathbb Z/m$. For $0\le k<m$
+  $$\hat f(k)=\hat e(k)+\zeta^{-k}\hat o(k),\qquad\hat f(k+m)=\hat e(k)-\zeta^{-k}\hat o(k).$$
+  If one uses this again and again for $n=2^r$, then $\hat f$ is computed with at most $r2^{r-1}$ multiplications by roots of unity and $r2^r$ additions and subtractions.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.transform
+  capability: read
+  reason: Know the transform on the integers modulo a number.

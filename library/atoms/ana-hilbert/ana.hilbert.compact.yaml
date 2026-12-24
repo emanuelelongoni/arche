@@ -1,0 +1,17 @@
+id: ana.hilbert.compact
+kind: statement
+cluster: ana-hilbert
+status: draft
+title: Compact operators
+gist: On a Hilbert space the compact operators are the limits of operators with a finite-dimensional image.
+body: Let $H$ be a Hilbert space. A linear map $T:H\to H$ is a *compact operator* if for each bounded sequence $(x_n)$
+  the sequence $(Tx_n)$ has a convergent subsequence. Such a map is bounded. A bounded operator $T$ is compact if
+  and only if for each $\varepsilon>0$ there is a bounded operator $F$ with an image of finite dimension and $\|T-F\|\le\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hilbert.orthonormal
+  capability: read
+  reason: Know orthonormal families.

@@ -1,0 +1,49 @@
+id: ring.comm.normalisation-linear.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: A direction in which the top part does not vanish
+gist: Tilt the coordinates so that the terms of highest degree contain a pure power of the last variable.
+body: |-
+  *The idea*
+
+  Over an algebraically closed field the equation $xy=1$ describes a hyperbola. The projection to the $x$-axis misses the point $0$. For all but two directions of projection all points are reached. We look for a good direction.
+
+  *The argument*
+
+  *Step 1.* If $x_1,\ldots,x_n$ are not algebraically independent, there are $c_1,\ldots,c_{n-1}\in K$ such that $A$ is integral over $K[z_1,\ldots,z_{n-1}]$ with $z_i=x_i-c_ix_n$. Let $f\ne0$ be a polynomial with $f(x_1,\ldots,x_n)=0$. It has a degree $m\ge1$, as $A\ne0$. Let $F$ be the sum of its terms of degree $m$. The polynomial $F(X_1,\ldots,X_{n-1},1)$ is not $0$, because different monomials of degree $m$ stay different. As $K$ is infinite, there are $c_i\in K$ with $F(c_1,\ldots,c_{n-1},1)\ne0$. In $f(z_1+c_1x_n,\ldots,z_{n-1}+c_{n-1}x_n,x_n)=0$ the highest power of $x_n$ is $x_n^m$, and its coefficient is $F(c_1,\ldots,c_{n-1},1)$. So $x_n$ is integral over $K[z_1,\ldots,z_{n-1}]$, and so are all $x_i=z_i+c_ix_n$.
+
+  *Step 2.* The claim holds by induction on $n$. If the $x_i$ are algebraically independent, take $y_i=x_i$. Otherwise apply the induction to $K[z_1,\ldots,z_{n-1}]$. Linear combinations of the $z_i$ are linear combinations of the $x_i$. By [[ring.comm.integral-closure]] $A$ is integral over $K[y_1,\ldots,y_d]$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.normalisation-linear
+requires:
+- atom: ring.comm.integral-closure
+  capability: apply
+  reason: Put integral extensions on top of each other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x_1,\ldots,x_n$ are not algebraically independent, there are $c_1,\ldots,c_{n-1}\in K$ such that $A$
+    is integral over $K[z_1,\ldots,z_{n-1}]$ with $z_i=x_i-c_ix_n$.
+  title: A monic relation
+- id: s2
+  output: The claim holds by induction on $n$.
+  title: Induction
+  after:
+  - s1
+hypotheses:
+- hypothesis: $K$ is infinite.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/NormalisationLinear.lean
+  declaration: Arche.Lessons.CommutativeRings.NormalisationLinear.normalise
+  scope: Proves linear normalisation over an infinite field by separating the top monomials after setting one variable
+    to one, choosing a direction and computing the leading coefficient. Induction preserves linear span and integrality.

@@ -3,7 +3,9 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (the number of conjugates of a subgroup).** Let $H \le G$. The number of conjugates of $H$ is the index of its normaliser:
+  *The statement*
+
+  Let $H \le G$. The number of conjugates of $H$ is the index of its normaliser:
 
   $$\bigl|\lbrace aHa^{-1} : a \in G \rbrace\bigr| = [G : N_G(H)] .$$
 
@@ -12,6 +14,8 @@ body: |-
   1. If $G$ is finite, the number of conjugates of $H$ is $|G| / |N_G(H)|$, which divides $|G|$.
   2. If $[G : H]$ is finite, the number of conjugates of $H$ divides $[G : H]$. It is at most $[G : H]$, with equality exactly when $N_G(H) = H$.
   3. $H$ has exactly one conjugate, itself, exactly when $H$ is normal.
+
+  *What the index measures*
 
   The index of the normaliser measures how far $H$ is from being normal: it is $1$ for a normal subgroup and as large as $[G:H]$ for a subgroup that is its own normaliser.
 source:
@@ -25,3 +29,22 @@ relations:
   reason: Both are the orbit–stabiliser theorem for a conjugation action. On elements the stabiliser of
     a is the centraliser and the class of a has [G:C_G(a)] elements, which the class equation adds up;
     on subgroups the stabiliser of H is the normaliser and H has [G:N_G(H)] conjugates.
+title: The number of conjugates of a subgroup
+gist: A subgroup has as many conjugates as its normaliser has cosets, so their number divides the index
+  of the subgroup.
+parts:
+- id: statement
+  title: The statement
+- id: meaning
+  title: What the index measures
+  reason: The two extreme values of the count are a normal subgroup and a subgroup equal to its normaliser.
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The set counted is the set of subgroups aHa^{-1}.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The count is the index of N_G(H).
+- atom: grp.cosets.index
+  capability: read
+  reason: The formula is an equality between a number of conjugates and an index, possibly infinite.

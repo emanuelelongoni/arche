@@ -1,0 +1,29 @@
+id: x.ring.poly.zeros
+kind: problem
+cluster: polynomial-rings
+status: draft
+title: Zeros in several variables
+gist: Compare vanishing everywhere with the size of the zero set in several variables.
+body: Let $R$ be an infinite integral domain [[ring.forced.domain]], $n\ge1$ and $p\in R[X_1,\ldots,X_n]$.
+  Prove that $p=0$ if its polynomial function [[ring.poly.function]] is zero on $R^n$. For $n\ge2$, decide
+  whether infinitely many zeros suffice in general. Explain exactly what happens to the argument when the hypothesis
+  is changed.
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Specify the coefficient hypothesis for the exercise on vanishing.
+- atom: ring.poly.function
+  capability: read
+  reason: Distinguish a whole Cartesian power from an infinite set of tuples.
+exercises:
+- atom: ring.poly.grid
+  capability: select
+- atom: ring.poly.evaluation
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

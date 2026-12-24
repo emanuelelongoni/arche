@@ -1,0 +1,17 @@
+id: comb.algebraic.lines
+kind: statement
+cluster: comb-algebraic
+status: draft
+title: Points determine at least as many lines
+gist: If n points do not all lie on one line, the lines through pairs of them are at least n.
+body: Let $V$ be a set of $n\ge2$ points, and let $\mathcal L$ be a set of subsets of $V$, called lines, such that
+  every line has at least two points and is different from $V$, and any two different points lie together in exactly
+  one line. Then $|\mathcal L|\ge n$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.algebraic.fisher
+  capability: read
+  reason: Know the bound for sets with equal intersections.

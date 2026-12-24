@@ -1,0 +1,21 @@
+id: grp.induction.monomial
+kind: statement
+cluster: grp-induction
+status: draft
+title: Representations of nilpotent groups
+gist: For a nilpotent group every irreducible representation is induced from a representation of degree one.
+body: |-
+  Let $G$ be a finite nilpotent group, for example a finite $p$-group. For every irreducible complex representation $V$ of $G$ there are a subgroup $H$ and a representation $L$ of $H$ of degree $1$ with $V\cong\operatorname{Ind}_H^GL$.
+
+  In a suitable basis every element of $G$ then acts on $V$ by a matrix with exactly one entry different from $0$ in each row and each column.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.induction.clifford
+  capability: read
+  reason: Know that a representation is induced from a stabiliser.
+- atom: grp.nilpotent.abelian-normal-self-centralising
+  capability: read
+  reason: Know large abelian normal subgroups.

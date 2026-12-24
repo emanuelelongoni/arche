@@ -1,0 +1,23 @@
+id: top.compact.tychonoff.comparison
+kind: comparison
+cluster: top-compact
+status: draft
+title: Limits or coverings
+gist: Both proofs treat each coordinate separately, one with limits and one with uncovered points.
+body: |-
+  The proof by ultrafilters [[top.compact.tychonoff.proof-by-ultrafilters]] repeats the argument with subsequences. For infinitely many factors sequences are not enough, and ultrafilters take their place.
+
+  The proof by a subbase [[top.compact.tychonoff.proof-by-a-subbase]] stays with coverings. The work is hidden in Alexander's lemma.
+
+  Both use the axiom of choice twice: for a maximal family, and for the choice of a point in each factor. This cannot be avoided [[top.compact.tychonoff-choice]]. For countably many metric spaces a diagonal sequence is enough [[top.compact.countable-product]].
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- top.compact.tychonoff.proof-by-ultrafilters
+- top.compact.tychonoff.proof-by-a-subbase
+requires:
+- atom: top.compact.tychonoff
+  capability: read
+  reason: Know the theorem on products.

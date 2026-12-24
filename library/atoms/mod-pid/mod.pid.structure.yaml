@@ -1,0 +1,25 @@
+id: mod.pid.structure
+kind: statement
+cluster: mod-pid
+status: draft
+title: Finitely generated modules over a principal ideal domain
+gist: Such a module is a sum of cyclic modules, and the numbers that belong to them are determined.
+body: |-
+  Let $R$ be a principal ideal domain and $M$ a finitely generated $R$-module.
+
+  (a) There are $r\ge0$ and elements $a_1,\ldots,a_k\in R$ that are neither $0$ nor units, where $a_i$ divides $a_{i+1}$, with
+  $$M\cong R^r\oplus R/(a_1)\oplus\cdots\oplus R/(a_k).$$
+
+  (b) The number $r$ and the ideals $(a_1),\ldots,(a_k)$ are determined by $M$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.pid.smith
+  capability: read
+  reason: Know the normal form.
+relations:
+- relation: generalises
+  target: grp.abelian.finitely-generated-structure
+  reason: Abelian groups are the modules over the integers.

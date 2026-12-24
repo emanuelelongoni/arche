@@ -1,0 +1,37 @@
+id: comb.graphs.cayley.proof-by-a-determinant
+kind: proof
+cluster: comb-graphs
+status: draft
+title: One determinant
+gist: The number of spanning trees of the complete graph is the determinant of a very simple matrix.
+body: |-
+  *The idea*
+
+  Every tree on $1,\ldots,n$ is a spanning tree of the graph in which all vertices are joined. The matrix-tree theorem counts these.
+
+  *The argument*
+
+  *Step 1.* The number of trees is $n^{n-2}$ for $n\ge2$. In [[comb.graphs.matrix-tree]] let all $w_{xy}=1$. The matrix has size $n-1$, with $n-1$ on the diagonal and $-1$ elsewhere. So it is $M=nI-J$, where all entries of $J$ are $1$. Add all other rows to the first row. Its entries become $(n-1)-(n-2)=1$. Now add the first row to each of the others. They become $n$ on the diagonal and $0$ elsewhere, so the matrix is triangular with the diagonal $1,n,\ldots,n$. The determinant is $n^{n-2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.cayley
+requires:
+- atom: comb.graphs.matrix-tree
+  capability: apply
+  reason: Express the number of trees as a determinant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number of trees is $n^{n-2}$ for $n\ge2$.
+  title: The determinant
+lean:
+  path: lean/Arche/Lessons/Graphs/CayleyDeterminant.lean
+  declaration: Arche.Lessons.Graphs.CayleyDeterminant.cayley
+  scope: Unit weights give the complete graph minor over the integers for N ≥ 2. Summing the rows into the first
+    and adding it to the others gives an upper triangular determinant of N^(N−2).

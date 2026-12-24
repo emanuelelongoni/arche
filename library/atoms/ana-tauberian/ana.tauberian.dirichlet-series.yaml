@@ -1,0 +1,22 @@
+id: ana.tauberian.dirichlet-series
+kind: statement
+cluster: ana-tauberian
+status: draft
+title: From a pole to an average
+gist: A Dirichlet series with positive coefficients whose only singularity on the line is a simple pole at 1 has
+  coefficients with a definite average.
+body: |-
+  Let $a_n\ge0$ for $n\ge1$, and let $S(x)=\sum_{n\le x}a_n\le Kx$ for all $x\ge1$ with a constant $K$. So $F(z)=\sum_{n\ge1}a_nn^{-z}$ converges for $\operatorname{Re}z>1$. Suppose that for some number $A\ge0$ the function $F(z)-\frac A{z-1}$ is the restriction of a holomorphic function on an open set that contains all $z$ with $\operatorname{Re}z\ge1$. Then
+  $$\frac{S(x)}x\to A\qquad(x\to\infty).$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.newman
+  capability: read
+  reason: Know Newman's theorem on integrals.
+relations:
+- relation: generalises
+  target: nt.analytic.prime-number-theorem
+  reason: The prime numbers with the weights ln p are an example.

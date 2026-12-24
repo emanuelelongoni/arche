@@ -1,0 +1,24 @@
+id: ring.sets.constant
+kind: example
+cluster: ordered-sets
+status: draft
+title: A monotone map that loses every strict comparison
+gist: The constant zero map on the naturals preserves weak inequalities and fails the strict test at zero and one.
+body: Let $f:\mathbb N\to\mathbb N$ send each input to zero. For $a\le b$ the required comparison in [[grp.order.order-preserving-map]]
+  becomes $0\le0$, so $f$ is monotone. But $0<1$ would require $f(0)<f(1)$ in [[ring.sets.strict]], and $0<0$ is
+  false.
+requires:
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Check monotonicity on all pairs by equality of the outputs.
+- atom: ring.sets.strict
+  capability: apply
+  reason: Disprove strict preservation on a consecutive pair.
+source:
+  path: library/evidence/lattice-examples.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/StrictMaps.lean
+  declaration: Arche.StrictMaps.constant
+  scope: Check monotonicity directly and disprove strictness at zero and one.

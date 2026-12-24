@@ -1,0 +1,22 @@
+id: logic.forcing.baire
+kind: statement
+cluster: logic-forcing
+status: draft
+title: More than countably many dense open sets
+gist: Under Martin's axiom fewer than continuum many dense open sets of real numbers still have a dense intersection.
+body: |-
+  Let $\kappa$ be a cardinal number for which $\mathrm{MA}_\kappa$ holds. Let $U_\alpha\subseteq\mathbb R$, $\alpha<\kappa$, be dense open sets. Then $\bigcap_{\alpha<\kappa}U_\alpha$ is dense in $\mathbb R$.
+
+  So $\mathbb R$ is not a union of $\kappa$ closed sets without interior points.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.martin
+  capability: read
+  reason: Know the axiom that is assumed.
+relations:
+- relation: generalises
+  target: top.baire.nested
+  reason: Baire's theorem is the case of countably many sets and needs no axiom.

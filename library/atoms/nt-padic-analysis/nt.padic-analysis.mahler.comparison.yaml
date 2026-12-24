@@ -1,0 +1,18 @@
+id: nt.padic-analysis.mahler.comparison
+kind: comparison
+cluster: nt-padic-analysis
+status: draft
+title: A basis or a recursion
+gist: The first proof explains the theorem by linear algebra over a finite field, and the second one estimates the
+  coefficients directly.
+body: |-
+  The first proof shows more: any sequence of continuous functions with values in $\mathbb Z_p$ whose remainders modulo $p$ form a basis of the functions $\mathbb Z_p\to\mathbb F_p$ can replace the binomial coefficients. No formula for the coefficients is needed.
+
+  The second proof starts from the formula and shows that it works. It gives a bound: if a shift by $p^t$ changes $f$ by at most $p^{-s}$, then $|a_n|\le p^{-s}$ for $n\ge sp^t$, provided $|f|\le1$. So smoothness of the function can be read from the coefficients.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+compares:
+- nt.padic-analysis.mahler.proof
+- nt.padic-analysis.mahler.proof-by-differences

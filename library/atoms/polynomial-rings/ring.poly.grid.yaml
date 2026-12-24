@@ -1,0 +1,20 @@
+id: ring.poly.grid
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Vanishing on an infinite grid
+gist: A polynomial over a domain is zero if it vanishes on the full Cartesian power of an infinite subset.
+body: Let $R$ be an integral domain [[ring.forced.domain]], $S\subseteq R$ infinite, and $p\in R[X_1,\ldots,X_n]$
+  with $n\ge0$. If the zero set [[ring.poly.function]] contains $S^n$, then $p=0$. There is no closure requirement
+  on $S$.
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.function
+  capability: read
+  reason: Require the zero set to include every combination of grid entries.
+- atom: ring.forced.domain
+  capability: read
+  reason: Specify the coefficient class where the line root bound holds.

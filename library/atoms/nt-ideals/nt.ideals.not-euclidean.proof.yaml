@@ -1,0 +1,49 @@
+id: nt.ideals.not-euclidean.proof
+kind: proof
+cluster: nt-ideals
+status: draft
+title: The smallest element that is not a unit
+gist: Modulo such an element there could be only the remainders 0, 1 and −1, but every residue ring is larger.
+body: |-
+  *The idea*
+
+  If one divides by an element with the smallest value of $\delta$ among all that are not units, every remainder is $0$ or a unit.
+
+  *The argument*
+
+  The first claim is [[nt.ideals.rabinowitsch]] for $q=5$.
+
+  *Step 1.* The units of $\mathcal O$ are $1$ and $-1$, and no element has the norm $2$ or $3$. We have $4N(x+y\eta)=(2x+y)^2+19y^2$. For $y\ne0$ the norm is at least $\frac{19}4>4$. For $y=0$ it is $x^2$. A unit has the norm $1$.
+
+  *Step 2.* There is no function $\delta$ with these properties. Suppose that there is one. Among all elements that are neither $0$ nor units let $\beta$ be one with the smallest $\delta(\beta)$. Every $\alpha$ is congruent modulo $\beta$ to $0$ or to an element $\rho$ with $\delta(\rho)<\delta(\beta)$, so to a unit. So $|\mathcal O/(\beta)|\le3$. This number is $N(\beta)$ by [[nt.ideals.norm]], and $N(\beta)\ne1$. So $N(\beta)$ is $2$ or $3$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: nt.ideals.not-euclidean
+requires:
+- atom: nt.ideals.rabinowitsch
+  capability: apply
+  reason: Know that every ideal is principal here.
+- atom: nt.ideals.norm
+  capability: apply
+  reason: Count residue classes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The units of $\mathcal O$ are $1$ and $-1$, and no element has the norm $2$ or $3$.
+  title: Units and small norms
+- id: s2
+  output: There is no function $\delta$ with these properties.
+  title: The smallest element
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/QuadraticIdeals/NotEuclidean.lean
+  declaration: Arche.Lessons.QuadraticIdeals.NotEuclidean.principalNotEuclidean
+  scope: Applies Rabinowitsch at q = 5, bounds small norms and uses a least nonunit to give a surjection from three
+    residues onto the quotient, contradicting its norm.

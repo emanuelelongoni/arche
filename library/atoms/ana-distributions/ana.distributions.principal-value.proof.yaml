@@ -1,0 +1,39 @@
+id: ana.distributions.principal-value.proof
+kind: proof
+cluster: ana-distributions
+status: draft
+title: Even and odd parts
+gist: Positive and negative values cancel near zero, and the imaginary part is a narrow peak of fixed area.
+body: |-
+  *The idea*
+
+  For $\varepsilon>0$ we have $\dfrac1{x+i\varepsilon}=\dfrac x{x^2+\varepsilon^2}-i\,\dfrac\varepsilon{x^2+\varepsilon^2}$.
+
+  *The argument*
+
+  Let $\varphi\in\mathcal D(\mathbb R)$ be $0$ for $|x|\ge R$.
+
+  *Step 1.* Part (a) holds. We have $\int_{|x|>\varepsilon}\frac{\varphi(x)}xdx=\int_\varepsilon^R\frac{\varphi(x)-\varphi(-x)}xdx$. The function under the last integral is bounded by $2\|\varphi\|_1$. So the limit exists, and it is at most $2R\|\varphi\|_1$. The function $\log|x|$ is integrable over each bounded interval. Partial integration gives
+  $$-\int_{|x|>\varepsilon}\log|x|\,\varphi'(x)\,dx=\bigl(\varphi(\varepsilon)-\varphi(-\varepsilon)\bigr)\log\varepsilon+\int_{|x|>\varepsilon}\frac{\varphi(x)}xdx.$$
+  The first term on the right is at most $2\varepsilon|\log\varepsilon|\,\|\varphi\|_1$ and tends to $0$. For $x\varphi$ in place of $\varphi$ the limit is $\int\varphi$.
+
+  *Step 2.* Part (b) holds. The real part gives $\int\frac{x}{x^2+\varepsilon^2}\varphi(x)\,dx=\int_0^R\frac{x^2}{x^2+\varepsilon^2}\cdot\frac{\varphi(x)-\varphi(-x)}x\,dx$. The first factor is at most $1$ and tends to $1$ for $x>0$. So the integral tends to $\operatorname{pv}\frac1x(\varphi)$. In the other part substitute $x=\varepsilon t$: $\int\frac{\varepsilon}{x^2+\varepsilon^2}\varphi(x)\,dx=\int\frac{\varphi(\varepsilon t)}{1+t^2}\,dt\to\pi\varphi(0)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.distributions.principal-value
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The principal value
+- id: s2
+  output: Part (b) holds.
+  title: The limits from both sides
+  after:
+  - s1

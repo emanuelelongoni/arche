@@ -1,0 +1,28 @@
+id: x.ring.maps.quadratic-polynomial
+kind: problem
+cluster: ring-maps
+status: draft
+title: A quadratic quotient over the rationals
+gist: Test irreducibility of a specific polynomial and determine whether its quotient is a field.
+body: Let $f=X^2-2X+6\in\mathbb Q[X]$. Prove that $f$ is irreducible and that $\mathbb Q[X]/(f)$ is a field.
+  You may use that $\mathbb Q[X]$ is a principal ideal domain [[ring.ideals.pid]].
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.prime-irreducible
+  capability: read
+  reason: Interpret the unit alternative for factors of the quadratic.
+- atom: ring.ideals.pid
+  capability: read
+  reason: Read what the principal ideal domain assumption grants.
+exercises:
+- atom: ring.maps.quadratic-polynomial
+  capability: reconstruct
+- atom: ring.reduction.quadratic
+  capability: select
+cue: hinted
+difficulty:
+- idea
+- coordination

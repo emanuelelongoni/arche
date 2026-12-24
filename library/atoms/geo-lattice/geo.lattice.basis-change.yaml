@@ -1,0 +1,16 @@
+id: geo.lattice.basis-change
+kind: statement
+cluster: geo-lattice
+status: draft
+title: Bases of a lattice
+gist: A lattice has many bases, and they differ by integer matrices with determinant plus or minus one.
+body: |-
+  Let $v_1,\ldots,v_n$ be a basis of the vector space $\mathbb R^n$. The set
+  $$L=\{k_1v_1+\cdots+k_nv_n:k_1,\ldots,k_n\in\mathbb Z\}$$
+  is called a *lattice*, and $v_1,\ldots,v_n$ a *basis* of $L$. Let $V$ be the matrix with the columns $v_1,\ldots,v_n$.
+
+  Vectors $w_1,\ldots,w_n$, the columns of a matrix $W$, are a basis of the same lattice if and only if $W=VU$ with an integer matrix $U$ of determinant $1$ or $-1$. So the number $\Delta(L)=|\det V|$ depends only on $L$. It is called the *covolume* of $L$. It is the volume of the box $\{t_1v_1+\cdots+t_nv_n:0\le t_i<1\}$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []

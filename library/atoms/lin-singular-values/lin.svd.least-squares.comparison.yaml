@@ -1,0 +1,21 @@
+id: lin.svd.least-squares.comparison
+kind: comparison
+cluster: lin-singular-values
+status: draft
+title: A picture and a calculation
+gist: One proof sees a perpendicular and the other sees a quadratic function with its lowest point.
+body: |-
+  The proof by projection [[lin.svd.least-squares.proof-by-projection]] separates the problem into two parts. First find the nearest point $c$ of the image, which does not involve the columns of $A$ but only the subspace they span. Then solve $Ax=c$. It shows at once that $Ax$ is unique even when $x$ is not.
+
+  The proof by completing the square [[lin.svd.least-squares.proof-by-completing-the-square]] treats the squared error as a function of $x$. The vector $2A^*(Ax-b)$ is its gradient, and the normal equations say that the gradient is zero. This view leads to methods that approach the solution step by step by moving against the gradient.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.svd.least-squares.proof-by-projection
+- lin.svd.least-squares.proof-by-completing-the-square
+requires:
+- atom: lin.svd.least-squares
+  capability: read
+  reason: Know the normal equations of a least-squares problem.

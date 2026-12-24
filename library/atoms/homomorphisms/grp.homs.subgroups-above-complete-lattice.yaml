@@ -3,7 +3,7 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proposition (the subgroups above a normal subgroup form a complete lattice).** Let $N \trianglelefteq G$ and write $\operatorname{Sub}(G;N)$ for the subgroups of $G$ containing $N$, ordered by inclusion ([[grp.homs.subgroups-above]]).
+  Let $N \trianglelefteq G$ and write $\operatorname{Sub}(G;N)$ for the subgroups of $G$ containing $N$, ordered by inclusion ([[grp.homs.subgroups-above]]).
 
   For any nonempty family $(H_i)_{i \in I}$ in $\operatorname{Sub}(G;N)$, its meet is $\bigcap_i H_i$ and its join is $\big\langle \bigcup_i H_i \big\rangle$. These agree with the meet and join of the same family in $\operatorname{Sub}(G)$. The empty family has meet $G$ and join $N$.
 source:
@@ -20,8 +20,10 @@ relations:
   reason: Uses the interval of subgroups containing N to state its arbitrary meets and joins.
 requires:
 - atom: grp.homs.subgroups-above
-  capability: interpret
+  capability: read
   reason: Identify which subgroups belong to the interval and how it is ordered.
 - atom: grp.order.complete-lattice
-  capability: interpret
+  capability: read
   reason: Read meet and join as greatest lower bound and least upper bound, including for the empty family.
+title: The subgroups above a normal subgroup form a complete lattice
+gist: Meets and joins of non-empty families of subgroups containing $N$ are computed as in the full subgroup lattice; only the empty join differs.

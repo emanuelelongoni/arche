@@ -1,0 +1,32 @@
+id: ana.tauberian.false-converse.witness
+kind: witness
+cluster: ana-tauberian
+status: draft
+title: The alternating series of the natural numbers
+gist: Its power series tends to one quarter, but the averages of its partial sums jump between two values.
+body: |-
+  Let $a_n=(-1)^n(n+1)$. For $0\le x<1$ we have $\sum_{n\ge0}a_nx^n=\frac1{(1+x)^2}$, and this tends to $\frac14$ for $x\to1$. So the series is Abel summable to $\frac14$.
+
+  The partial sums are $1,-1,2,-2,3,-3,\ldots$, that is $s_{2m}=m+1$ and $s_{2m+1}=-(m+1)$. The sum of the first $2m$ of them is $0$, and the sum of the first $2m+1$ is $m+1$. So the averages are $0$ for even numbers and $\frac{m+1}{2m+1}\to\frac12$ for odd ones. They do not converge.
+
+  *What is true*
+
+  If the averages converge, the series is Abel summable to the same number, by [[ana.tauberian.cesaro]]. The converse holds if the partial sums are bounded below, by [[ana.tauberian.karamata]]. In the witness they are not. If one averages the averages here, one obtains the limit $\frac14$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: ana.tauberian.false-converse
+requires:
+- atom: ana.tauberian.false-converse
+  capability: read
+  reason: Compute partial sums and their averages.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Tauberian/FalseConverse.lean
+  declaration: Arche.Lessons.Tauberian.FalseConverse.certificate
+  scope: The weighted alternating series has Abel sum 1/4 by the binomial geometric series, while pairing partial
+    sums yields incompatible even and odd means. The partial sums are unbounded below and a second averaging gives
+    1/4.

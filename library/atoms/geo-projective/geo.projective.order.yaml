@@ -1,0 +1,22 @@
+id: geo.projective.order
+kind: statement
+cluster: geo-projective
+status: draft
+title: The number of points
+gist: In a finite projective plane all lines have the same number of points, and this number determines all others.
+body: |-
+  Let a projective plane have only finitely many points. Then there is an integer $n\ge2$, the *order* of the plane, such that every line has exactly $n+1$ points and through every point pass exactly $n+1$ lines. There are exactly $n^2+n+1$ points and as many lines.
+
+  The plane over a field with $q$ elements has the order $q$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.plane
+  capability: read
+  reason: Know what a projective plane is.
+relations:
+- relation: generalises
+  target: grp.linear.counting-subspaces
+  reason: There the points and lines are subspaces over a finite field.

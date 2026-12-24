@@ -1,0 +1,23 @@
+id: x.geo.convex.transversal
+kind: problem
+cluster: geo-convex
+status: draft
+title: A line through many parallel segments
+gist: How a question about lines becomes a question about convex sets.
+body: In the plane let $s_1,\ldots,s_k$ be vertical segments with $k\ge3$, where $s_i$ consists of the points $(x_i,y)$
+  with $a_i\le y\le b_i$. The numbers $x_i$ are different. Suppose that for any three of the segments there is a
+  line that meets all three. Show that there is a line that meets all $k$ segments.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.helly
+  capability: read
+  reason: Know Helly's theorem.
+exercises:
+- atom: geo.convex.helly
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

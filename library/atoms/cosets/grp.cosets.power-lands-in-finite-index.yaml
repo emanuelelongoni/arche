@@ -3,7 +3,7 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Theorem (powers land in a subgroup of finite index).** Let $[G:H] = n$ be finite and let $g \in G$. Then $g^k \in H$ for some $k$ with $1 \le k \le n$. Consequently $g^{n!} \in H$. More precisely, the set of integers $k$ with $g^k \in H$ is $d\mathbb{Z}$, where $d$ is the number of distinct cosets among $H, gH, g^2 H, \dots$, and $1 \le d \le n$.
+  Let $[G:H] = n$ be finite and let $g \in G$. Then $g^k \in H$ for some $k$ with $1 \le k \le n$. Consequently $g^{n!} \in H$. More precisely, the set of integers $k$ with $g^k \in H$ is $d\mathbb{Z}$, where $d$ is the number of distinct cosets among $H, gH, g^2 H, \dots$, and $1 \le d \le n$.
 
   Here $H$ is not assumed normal, and $g^n$ itself need not lie in $H$ ([[grp.cosets.false-index-power-lands]]).
 source:
@@ -12,3 +12,19 @@ source:
   last: 144
 references:
 - grp.cosets.false-index-power-lands
+title: Powers land in a subgroup of finite index
+gist: The exponents that carry an element into a subgroup of index $n$ are the multiples of one number, which is at most $n$.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that $H$ has $n$ left cosets, and $d$ counts the cosets met by the powers of $g$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The number $d$ is defined by the left cosets $g^iH$ of the powers of $g$.
+relations:
+- relation: contrasts-with
+  target: grp.cosets.false-index-power-lands
+  reason: The exponent n itself can fail, although some exponent at most n and the exponent n! always work.
+- relation: illuminates
+  target: grp.actions.power-lands-in-subgroup
+  reason: There the exponent n! is shown to carry g into the core of H, a normal subgroup inside H, by the action on the cosets.

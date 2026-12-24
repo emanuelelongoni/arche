@@ -1,0 +1,56 @@
+id: ring.splitting.gaussian.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Arithmetic with two rational coordinates
+gist: Multiplication and inversion stay in the rational span of $1$ and $i$, and every field containing
+  the rationals and $i$ contains that span.
+body: |-
+  *The idea*
+
+  Powers of $i$ reduce to two coordinates because $i^2=-1$. The possible obstruction to obtaining a field is division. Multiplying by the complex conjugate makes the denominator rational.
+
+  *The argument*
+
+  *Step 1.* The displayed set is a subfield containing the rationals and $i$. It contains every $a+0i$ and also $0+1i$. Adding or subtracting works coordinatewise. For multiplication use [[lin.turn.fields]] to obtain
+  $$(a+bi)(c+di)=(ac-bd)+(ad+bc)i.$$
+  If $a+bi\ne0$, one of the squares $a^2,b^2$ is positive, so their sum is nonzero. The inverse is
+  $$(a+bi)^{-1}=\frac{a}{a^2+b^2}-\frac{b}{a^2+b^2}i.$$
+  Both coordinates are rational. These operations therefore never leave the set.
+
+  *Step 2.* The subfield is precisely $\mathbb Q(i)$. By minimality [[fld.tower.extension]], the generated field lies inside this subfield. Conversely it contains $a,b$ and $i$, so it contains every sum $a+bi$. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 18
+  last: 18
+references: []
+requires:
+- atom: lin.turn.fields
+  capability: apply
+  reason: Reduce a product using the square of i and use positivity in the real coordinates.
+- atom: fld.tower.extension
+  capability: apply
+  reason: Compare a subfield containing the generators with the smallest one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Keep both coordinates rational
+  output: The displayed set is a subfield containing the rationals and $i$.
+  after: []
+- id: s2
+  title: Compare fields
+  output: The subfield is precisely $\mathbb Q(i)$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/RootExamples.lean
+  declaration: Arche.RootCopy.gaussian
+  scope: IntermediateField.adjoin_induction for rational scalars, the generator, sums, products and inverses.
+    Complex.inv_re and inv_im give the two rational coordinates. The reverse implication uses the generators
+    and closure.
+proves: ring.splitting.gaussian

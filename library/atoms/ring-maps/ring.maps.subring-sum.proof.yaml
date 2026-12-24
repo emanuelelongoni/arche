@@ -1,0 +1,72 @@
+id: ring.maps.subring-sum.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Separate the term with no ideal factor
+gist: Every term with an ideal factor falls in the ideal, leaving the product of the two subring terms in the subring.
+body: |-
+  *The idea*
+
+  The difficult closure test is multiplication. Every expanded term containing an ideal factor returns to the ideal, regardless of which side that factor occupies. The only other term multiplies two members of the subring. The identity, inherited from the subring, then prevents any proper sum from being an ideal.
+
+  *The argument*
+
+  *Step 1.* The sum is closed under multiplication. For $s,t\in S$ and $i,j\in I$ distribute without changing factor order,
+  $$(s+i)(t+j)=st+(sj+it+ij).$$
+  Here $st\in S$. By [[ring.split.ideals]] the terms $sj$ and $ij$ lie in $I$ by left absorption, while $it$ uses right absorption. Their sum belongs to $I$, which gives the required form.
+
+  *Step 2.* The sum is a unital subring. The additive group is commutative, so the two contributions separate,
+  $$(s+i)+(t+j)=(s+t)+(i+j),\qquad -(s+i)=(-s)+(-i).$$
+  Each new term belongs to its original set. Since $0=0+0$ and $1=1+0$ also belong to the sum, multiplication completes the subring test in [[ring.seq.roman]].
+
+  *Step 3.* The sum is an ideal exactly when $S+I=R$. If it is an ideal, the presence of $1$ puts $r=r1$ in the sum for every $r\in R$. Conversely, the whole ring absorbs multiplication on both sides and is an additive subgroup of itself. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Absorb the three products containing an ideal factor and test the full ideal property.
+- atom: ring.seq.roman
+  capability: apply
+  reason: Use the additive and multiplicative subring tests with the ambient identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: multiply
+  title: Group the mixed terms
+  output: The sum is closed under multiplication.
+- id: add
+  title: Check the additive laws and identity
+  output: The sum is a unital subring.
+  after:
+  - multiply
+- id: whole
+  title: Test absorption by the ambient ring
+  output: The sum is an ideal exactly when $S+I=R$.
+  after:
+  - add
+hypotheses:
+- hypothesis: S is a subring containing the identity of R.
+  used_in:
+  - multiply
+  - add
+- hypothesis: I is a two-sided ideal of R.
+  used_in:
+  - multiply
+  - add
+- hypothesis: R is a ring with identity.
+  used_in:
+  - multiply
+  - add
+  - whole
+lean:
+  path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
+  declaration: Arche.Rings.IsomorphismFamily.subringSum
+  scope: joined proves each subring law on the displayed set of sums. subringSum uses Ideal.eq_top_iff_one
+    to test when this set is a two-sided ideal.
+proves: ring.maps.subring-sum

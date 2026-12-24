@@ -1,0 +1,51 @@
+id: ring.divisibility.zero.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Putting zero on either side of divisibility
+gist: Zero works as a multiplier for any divisor, but as a divisor it forces the result to vanish.
+body: |-
+  *The idea*
+
+  To test $a\mid0$ we can choose a multiplier. To test $0\mid a$ the divisor is fixed at zero, so changing the multiplier cannot change the product. This difference accounts for the two directions of the rule.
+
+  *The argument*
+
+  *Step 1.* Every $a$ divides $0$. By [[ring.divisors.laws]], $a\cdot0=0$. Thus $0$ supplies the multiplier required by [[ring.factors.associates]], even when $a=0$.
+
+  *Step 2.* The only multiple of $0$ is $0$. If $0\mid a$, some $x$ satisfies $a=0\cdot x=0$. Conversely the first step with $a=0$ gives $0\mid0$. $\blacksquare$
+requires:
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Evaluate the products with zero in both positions.
+- atom: ring.factors.associates
+  capability: read
+  reason: Test divisibility by exhibiting a multiplier or examining an arbitrary one.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+proves: ring.divisibility.zero
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose the multiplier
+  output: Every $a$ divides $0$.
+- id: s2
+  title: Fix the divisor
+  output: The only multiple of $0$ is $0$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The operations are those of a commutative ring with identity.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.zero
+  scope: Gives the multiplier zero and evaluates every multiple of zero in a commutative ring.

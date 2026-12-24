@@ -1,0 +1,47 @@
+id: x.ring.factors.exponents
+kind: problem
+cluster: ring-factors
+status: draft
+title: Arithmetic on two exponent lists
+gist: Determine the divisibility test, gcd and lcm on a shared base and decide how many divisor classes can
+  occur.
+body: |-
+  In a unique factorisation domain [[ring.content.unique]], let $a,b$ be nonzero with expressions on one base [[ring.factors.base]]
+  $$a=u\prod_i p_i^{e_i},\qquad b=v\prod_i p_i^{f_i}.$$
+  For divisibility [[ring.content.criteria]], prove that $a\mid b$ exactly when $e_i\le f_i$ for all $i$. Show that the products
+  $$\prod_i p_i^{\min(e_i,f_i)},\qquad \prod_i p_i^{\max(e_i,f_i)}$$
+  are respectively a gcd and an lcm. A gcd is a common divisor divisible by all common divisors. An lcm is a common multiple dividing every common multiple. Finally show that $a$ has finitely many divisors up to associates [[ring.factors.associates]].
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Work in a domain where multiplicities are intrinsic.
+- atom: ring.factors.base
+  capability: read
+  reason: Read each power with a separate unit and allow absent factors.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret divisibility of the two products.
+- atom: ring.factors.associates
+  capability: read
+  reason: Count divisors up to mutual divisibility.
+exercises:
+- atom: ring.factors.exponent-order
+  capability: reconstruct
+- atom: ring.factors.exponent-gcd
+  capability: apply
+- atom: ring.factors.exponent-lcm
+  capability: apply
+- atom: ring.factors.finite-divisors
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination
+relations:
+- target: grp.order.eg-divisors-as-exponent-vectors
+  reason: For positive integers the finite chain product predicts the general formulas.
+  relation: illuminates

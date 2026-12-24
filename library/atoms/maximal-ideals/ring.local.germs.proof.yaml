@@ -1,0 +1,64 @@
+id: ring.local.germs.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Invert a function on a smaller neighbourhood
+gist: Continuity keeps a function away from zero near any point where its value is nonzero.
+body: |-
+  *The idea*
+
+  A reciprocal can fail to exist far away from zero without causing any difficulty for a germ. For example $f(t)=1-t$ vanishes at $1$, but $1/(1-t)$ is continuous for $|t|<1/2$. Only the behaviour on a small interval around zero matters. Continuity supplies such an interval whenever the value at zero permits inversion.
+
+  *The argument*
+
+  *Step 1.* A unit $[f]$ must satisfy $f(0)\ne0$. If $[g]$ is its inverse, the equation $f(t)g(t)=1$ holds on some neighbourhood of zero. Substituting $t=0$ gives $f(0)g(0)=1$, which rules out $f(0)=0$.
+
+  *Step 2.* If $f(0)\ne0$, the germ has a continuous inverse. Continuity lets us restrict to an interval on which $f$ is continuous and
+  $$|f(t)-f(0)|<\tfrac12|f(0)|.$$
+  Then $|f(t)|\ge |f(0)|-|f(t)-f(0)|>|f(0)|/2$. On this interval put $g(t)=1/f(t)$. The reciprocal is continuous there and $f(t)g(t)=1$, so $[f][g]=[1]$.
+
+  *Step 3.* The germs vanishing at zero form the unique maximal ideal. By the inverse test just proved these are exactly the nonunits. Their sums still vanish, since $(f+g)(0)=f(0)+g(0)$. The constant germs $0$ and $1$ differ at $0$, so the germ ring is nonzero. Thus the addition test in [[ring.local.criteria]] gives locality and [[ring.local.nonunits]] identifies the maximal ideal. $\blacksquare$
+requires:
+- atom: ring.local.criteria
+  capability: apply
+  reason: Use closure under addition after testing vanishing at zero.
+- atom: ring.local.nonunits
+  capability: apply
+  reason: Read off the maximal ideal as the noninvertible germs.
+source:
+  path: library/evidence/local-criteria.md
+  original: true
+references: []
+proves: ring.local.germs
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Evaluate a product
+  output: A unit $[f]$ must satisfy $f(0)\ne0$.
+- id: s2
+  title: Choose a smaller interval
+  output: If $f(0)\ne0$, the germ has a continuous inverse.
+- id: s3
+  title: Identify the nonunits
+  output: The germs vanishing at zero form the unique maximal ideal.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: Germs use equality on a neighbourhood of zero.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Representatives are continuous on a neighbourhood of zero.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/LocalCriteria.lean
+  declaration: Arche.LocalCriteria.germCase
+  scope: Filter.Germ represents eventual agreement. The subring requires continuity near zero. germUnit constructs
+    the reciprocal using eventual nonvanishing and germCase identifies the maximal ideal.

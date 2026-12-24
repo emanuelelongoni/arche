@@ -1,0 +1,24 @@
+id: ring.quotient.additive
+kind: statement
+cluster: quotient-rings
+status: draft
+title: The additive correspondence behind the two ring correspondences
+gist: Additive subgroups containing the ideal correspond in both inclusion directions to additive subgroups
+  of the quotient.
+body: |-
+  Let $I$ be a two-sided ideal of a ring $R$ with identity, write $\pi(r)=r+I$, and put $H/I=\pi(H)$ for each additive subgroup $H$ containing $I$. The maps
+  $$H\longmapsto H/I,\qquad X\longmapsto \pi^{-1}(X)$$
+  are inverse between those subgroups and the additive subgroups of $R/I$. They preserve inclusion in both directions. Thus $H\subseteq K$ if and only if $H/I\subseteq K/I$ for additive subgroups $H,K$ containing $I$.
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 7
+  last: 7
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: View the two-sided ideal as an additive subgroup of the ring.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Read the projection as the additive quotient map.

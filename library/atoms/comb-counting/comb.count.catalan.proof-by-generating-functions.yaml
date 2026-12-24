@@ -1,0 +1,55 @@
+id: comb.count.catalan.proof-by-generating-functions
+kind: proof
+cluster: comb-counting
+status: draft
+title: A quadratic equation for a power series
+gist: Splitting a sequence at the partner of its first bracket gives an equation, and it can be solved.
+body: |-
+  *The idea*
+
+  The first bracket has a partner. Between them and after them there are balanced sequences. So the power series $C(t)=\sum C_nt^n$ satisfies $C=1+tC^2$. This is a quadratic equation.
+
+  *The argument*
+
+  *Step 1.* We have $C=1+tC^2$. A nonempty balanced sequence begins with an opening bracket. Take its shortest nonempty initial part with equally many brackets of both kinds. It has the form $(u)$ with a balanced $u$, and after it comes a balanced $v$. The pair $(u,v)$ is arbitrary. So $C_{n+1}=\sum_{i=0}^nC_iC_{n-i}$.
+
+  *Step 2.* We have $1-2tC=\sum_{k\ge0}\binom{1/2}k(-4t)^k$. By the first step $(1-2tC)^2=1-4t(C-tC^2)=1-4t$. The series $R$ on the right satisfies $R^2=1-4t$ too, by part (c) of [[comb.count.vandermonde]] with $x=y=\frac12$. From $(1-2tC-R)(1-2tC+R)=0$ it follows that one factor is $0$. The second has the constant term $2$, so it is the first.
+
+  *Step 3.* We have $C_n=\frac1{n+1}\binom{2n}n$. Compare the coefficients of $t^{n+1}$: $C_n=-\frac12\binom{1/2}{n+1}(-4)^{n+1}$. Here $\binom{1/2}{n+1}=\frac{(-1)^n\,1\cdot3\cdots(2n-1)}{2^{n+1}(n+1)!}$. So $C_n=\frac{2^n\cdot1\cdot3\cdots(2n-1)}{(n+1)!}=\frac{(2n)!}{n!\,(n+1)!}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.catalan
+requires:
+- atom: comb.count.vandermonde
+  capability: apply
+  reason: Find a power series whose square is 1 - 4t.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $C=1+tC^2$.
+  title: The equation
+- id: s2
+  output: We have $1-2tC=\sum_{k\ge0}\binom{1/2}k(-4t)^k$.
+  title: Solve it
+  after:
+  - s1
+- id: s3
+  output: We have $C_n=\frac1{n+1}\binom{2n}n$.
+  title: The coefficients
+  after:
+  - s2
+hypotheses:
+- hypothesis: The numbers $C_n$ count balanced sequences.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Counting/Catalan.lean
+  declaration: Arche.Lessons.Counting.Catalan.generating
+  scope: First-return decomposition of Dyck words gives the quadratic series equation. Vandermonde identifies its
+    square root, and the factorial calculation cancels odd and even factors inductively.

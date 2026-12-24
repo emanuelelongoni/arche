@@ -1,0 +1,28 @@
+id: ring.artinian.single
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Ascending chains inside an ideal killed by a maximal ideal
+gist: In a commutative Artinian ring, annihilation by one maximal ideal forces ascending chains inside the
+  annihilated ideal to stop.
+body: Let $R$ be a commutative Artinian ring with identity [[ring.chains.conditions]]. If a maximal ideal $M$
+  [[ring.maximal.definition]] annihilates an ideal $I$ [[ring.artinian.annihilator]], then every ascending
+  sequence of ideals of $R$ contained in $I$ is eventually constant. In other words, $I$ is Noetherian in the
+  sense of [[ring.chains.relative]].
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Distinguish the descending hypothesis on the ring from the ascending conclusion inside the ideal.
+- atom: ring.artinian.annihilator
+  capability: read
+  reason: Read the restriction on the product of the two ideals.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Read maximality of the ideal that annihilates $I$.
+- atom: ring.chains.relative
+  capability: read
+  reason: Test only ambient ideals contained in the given ideal.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []

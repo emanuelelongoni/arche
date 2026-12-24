@@ -1,0 +1,27 @@
+id: ring.content.class
+kind: statement
+cluster: ring-content
+status: draft
+title: Contents form a single associate class
+gist: Every polynomial has a content, and all its contents differ by units of the base.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. For each $f\in K[X]$, the set $c(f)$ from [[ring.content.fractional]] is nonempty. For any $\alpha\in c(f)$,
+  $$c(f)=\{\alpha u:u\in R^\times\},$$
+  where $R^\times$ denotes the units [[ring.content.criteria]]. In particular $c(0)=\{0\}$.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Specify base units rather than arbitrary nonzero scalars.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Consider polynomials with fractional coefficients.
+- atom: ring.content.fractional
+  capability: read
+  reason: Interpret the coefficient minima and the separate zero case.
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify the allowed change of representative.

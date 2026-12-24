@@ -1,0 +1,18 @@
+id: ring.divisibility.subset
+kind: definition
+cluster: ring-divisibility
+status: draft
+title: Divisibility of a set of ring elements
+gist: A divisor of a set must divide every member, with a possibly different multiplier for each.
+body: |-
+  Let $R$ be a commutative ring with identity. For $a\in R$ and $S\subseteq R$, write $a\mid S$ when $a\mid s$ for every $s\in S$, using [[ring.factors.associates]] for divisibility of individual elements.
+
+  For example, $3\mid\{6,15\}$ in $\mathbb Z$ because $6=3\cdot2$ and $15=3\cdot5$. The multipliers are different. If $S$ is empty then every element divides $S$, since there is no member to test.
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Apply divisibility separately to each member of the given subset.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []

@@ -1,0 +1,18 @@
+id: ana.optimisation.nesterov
+kind: statement
+cluster: ana-optimisation
+status: draft
+title: Nesterov's acceleration
+gist: If one also remembers the last movement, the error falls like the square of the reciprocal number of steps.
+body: |-
+  Let $f:\mathbb R^n\to\mathbb R$ be convex and $L$-smooth with a minimum at $x_*$. Let $t_0=1$ and $t_{k+1}=\frac{1+\sqrt{1+4t_k^2}}2$, let $y_0=x_0$ and
+  $$x_{k+1}=y_k-\frac1L\nabla f(y_k),\qquad y_{k+1}=x_{k+1}+\frac{t_k-1}{t_{k+1}}(x_{k+1}-x_k).$$
+  Then $f(x_k)-f(x_*)\le\dfrac{2L|x_0-x_*|^2}{(k+1)^2}$ for $k\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.optimisation.gradient
+  capability: read
+  reason: Compare the speed of gradient descent.

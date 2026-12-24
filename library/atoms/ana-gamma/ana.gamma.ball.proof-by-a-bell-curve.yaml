@@ -1,0 +1,47 @@
+id: ana.gamma.ball.proof-by-a-bell-curve
+kind: proof
+cluster: ana-gamma
+status: draft
+title: The bell in all directions
+gist: The function exp(−|x|²) is a product in coordinates and depends only on the distance, and both ways give its
+  integral.
+body: |-
+  *The idea*
+
+  Compute $I=\int_{\mathbb R^n}e^{-|x|^2}dx$ twice.
+
+  *The argument*
+
+  *Step 1.* We have $I=\pi^{n/2}$, because $e^{-|x|^2}=\prod e^{-x_i^2}$. Use [[ana.integral.gaussian]].
+
+  *Step 2.* We have $I=V_n\Gamma\bigl(\frac n2+1\bigr)$. Write $e^{-|x|^2}=\int_{|x|^2}^\infty e^{-s}ds$, and exchange the integrals by [[ana.measure.fubini]]. For fixed $s$ the points with $|x|^2<s$ form a ball of radius $\sqrt s$ with the volume $V_ns^{n/2}$. So $I=\int_0^\infty V_ns^{n/2}e^{-s}ds$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.ball
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over the space in two ways.
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: Integrate over each coordinate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $I=\pi^{n/2}$, because $e^{-|x|^2}=\prod e^{-x_i^2}$.
+  title: Coordinates
+- id: s2
+  output: We have $I=V_n\Gamma\bigl(\frac n2+1\bigr)$.
+  title: Layers
+lean:
+  path: lean/Arche/Lessons/GammaFunction/Ball.lean
+  declaration: Arche.Lessons.GammaFunction.Ball.bell
+  scope: For every positive dimension the Lebesgue volume of the Euclidean unit ball follows by evaluating the Gaussian
+    in coordinates and exchanging its exponential layers by Tonelli. The companion bellValues gives the first four
+    volumes.

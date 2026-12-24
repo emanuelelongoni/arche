@@ -1,0 +1,21 @@
+id: ana.gamma.zeta-even.comparison
+kind: comparison
+cluster: ana-gamma
+status: draft
+title: One value or all values
+gist: The Fourier series treats one exponent at a time, and the cotangent holds all values in one function.
+body: |-
+  The proof [[ana.gamma.zeta-even.proof-by-fourier-series]] shows what the Bernoulli polynomials are: up to a factor the functions whose Fourier coefficients are $m^{-n}$. It also explains why odd exponents fail: for odd $n$ the members for $m$ and $-m$ cancel at $0$.
+
+  The proof [[ana.gamma.zeta-even.proof-by-the-cotangent]] is close to Euler's own way. The numbers $\zeta(2k)$ are the coefficients of one function that is also known by other means.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- ana.gamma.zeta-even.proof-by-fourier-series
+- ana.gamma.zeta-even.proof-by-the-cotangent
+requires:
+- atom: ana.gamma.zeta-even
+  capability: read
+  reason: Know the values of the zeta function.

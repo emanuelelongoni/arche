@@ -1,0 +1,40 @@
+id: ring.divisors.zero-index.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+title: Why zero has index one
+gist: The positivity condition rules out any earlier exponent.
+body: |-
+  *The idea*
+
+  Check the first permitted power before looking for higher ones.
+
+  *The argument*
+
+  *Step 1.* The least positive vanishing exponent is one. Indeed $0^1=0$, and every positive integer is at least one, even when the ring itself has just one element. $\blacksquare$
+source:
+  path: library/evidence/ring-nilpotents.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.nil
+  capability: apply
+  reason: Use positivity to exclude exponent zero even in the zero ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: first
+  title: Test the minimum
+  output: The least positive vanishing exponent is one.
+hypotheses:
+- hypothesis: The element is the zero of a ring.
+  used_in:
+  - first
+lean:
+  path: lean/Arche/Lessons/Rings/Nilpotents.lean
+  declaration: Arche.Nilpotents.zeroIndex
+  scope: The exponent one belongs to the defining set and is least.
+proves: ring.divisors.zero-index

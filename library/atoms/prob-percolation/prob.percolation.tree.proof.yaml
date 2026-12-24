@@ -1,0 +1,37 @@
+id: prob.percolation.tree.proof
+kind: proof
+cluster: prob-percolation
+status: draft
+title: A family tree
+gist: The cluster of the root is the family tree of a random population.
+body: |-
+  *The idea*
+
+  Call the children that are connected by an open edge the descendants. Their number has a binomial distribution with mean $dp$.
+
+  *The argument*
+
+  *Step 1.* Let $d\ge2$. The root has an infinite cluster with positive probability if and only if $dp>1$. The generations of the cluster of the root are a random population in which each member has $k$ children with the probability $\binom dkp^k(1-p)^{d-k}$. For $0<p<1$ the probability $p_1$ is not $1$. By [[prob.finite.galton-watson]] the population dies out almost surely if and only if $dp\le1$. As the vertices have finitely many children, an infinite cluster has members in each generation.
+
+  *Step 2.* Let $d=1$. Then $G$ is a half line, and the root has an infinite cluster only if all edges are open. For $p<1$ this has the probability $0$. So $p_c=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.percolation.tree
+requires:
+- atom: prob.finite.galton-watson
+  capability: apply
+  reason: Decide when the population survives.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $d\ge2$.
+  title: At least two children
+- id: s2
+  output: Let $d=1$.
+  title: The line

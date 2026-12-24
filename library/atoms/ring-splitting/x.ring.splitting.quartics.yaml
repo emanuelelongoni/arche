@@ -1,0 +1,29 @@
+id: x.ring.splitting.quartics
+kind: problem
+cluster: ring-splitting
+status: draft
+title: Changing the sign of a quartic constant
+gist: Compare the rational splitting fields of $X^4+2$ and $X^4-2$ in the complex numbers.
+body: Let $S$ be the splitting field [[ring.splitting.field]] of $X^4-2$ over $\mathbb Q$ inside $\mathbb
+  C$ [[lin.turn.fields]]. Prove that $S$ is also a splitting field of $X^4+2$ over $\mathbb Q$.
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 27
+  last: 27
+references: []
+requires:
+- atom: ring.splitting.field
+  capability: read
+  reason: Ask for minimality for the second quartic in addition to splitting.
+- atom: lin.turn.fields
+  capability: read
+  reason: Keep both lists of roots in the same ambient field.
+exercises:
+- atom: ring.splitting.quartic
+  capability: apply
+- atom: ring.splitting.least
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -2,17 +2,34 @@ id: grp.sylow.false-element-of-full-p-power-order
 kind: refuted-claim
 cluster: sylow
 status: draft
+title: No element need have order p^n
+gist: The existence theorem gives a subgroup of the full power of $p$, and that subgroup need not be cyclic.
 body: |-
-  **False: "if $|G| = p^n m$ with $p \nmid m$, then $G$ has an element of order $p^n$."**
+  *The false claim*
 
-  *Why it is tempting.* For $n = 1$ it is Cauchy's theorem. The existence theorem gives a subgroup of order $p^n$, and in the first examples ($C_{p^n}$, the rotations of a polygon) that subgroup is cyclic.
+  If $|G| = p^n m$ with $p \nmid m$, then $G$ has an element of order $p^n$.
+
+  *Why it is tempting*
+
+  For $n = 1$ it is Cauchy's theorem ([[grp.actions.cauchy]]). The existence theorem ([[grp.sylow.existence]]) gives a subgroup of order $p^n$, and in the first examples ($C_{p^n}$, the rotations of a polygon) that subgroup is cyclic.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The claim is true for $n = 1$ and in every cyclic example, which are the cases met first.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 388
   last: 396
-references: []
+references:
+- grp.actions.cauchy
+- grp.sylow.existence
 relations:
 - relation: contrasts-with
   target: grp.sylow.existence
   reason: The theorem gives a subgroup of order p^n, not an element of that order; V_4 has the first and
     not the second.
+- relation: contrasts-with
+  target: grp.actions.cauchy
+  reason: For $n = 1$ the claim is Cauchy's theorem and is true; it fails from $n = 2$ on.

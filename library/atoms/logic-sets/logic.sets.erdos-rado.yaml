@@ -1,0 +1,19 @@
+id: logic.sets.erdos-rado
+kind: statement
+cluster: logic-sets
+status: draft
+title: The theorem of Erdős and Rado
+gist: In a set larger than the real numbers every colouring of the pairs has an uncountable set of one colour.
+body: Let $X$ be a set with $|X|>|\mathbb R|$, and let every pair of different elements of $X$ have one of countably
+  many colours. There is an uncountable $Y\subseteq X$ such that all pairs from $Y$ have the same colour.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.sierpinski-colouring
+  capability: read
+  reason: Know why the real numbers are not enough.
+- atom: set.size.square
+  capability: read
+  reason: Know the sizes of products of infinite sets.

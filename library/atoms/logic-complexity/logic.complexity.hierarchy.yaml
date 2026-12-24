@@ -1,0 +1,22 @@
+id: logic.complexity.hierarchy
+kind: statement
+cluster: logic-complexity
+status: draft
+title: More time, more problems
+gist: With clearly more time a machine can decide problems that cannot be decided with less.
+body: |-
+  Let $t:\mathbb N\to\mathbb N$ with $t(n)\ge n$ be such that some machine writes $t(n)$ marks on a work tape in at most $C\,t(n)$ steps for each input of length $n$. Let $r:\mathbb N\to\mathbb N$ with $r(n)\ge n+1$ and $\frac{r(n)^2}{t(n)}\to0$. Then there is a problem that can be decided in time $C'\,t(n)$ for some constant $C'$, but not in time $r(n)$.
+
+  So $\mathbf P\ne\mathbf{EXP}$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.machine
+  capability: read
+  reason: Know time bounds.
+relations:
+- relation: illuminates
+  target: logic.diagonal.halting
+  reason: The proof is a version of the halting problem with a clock.

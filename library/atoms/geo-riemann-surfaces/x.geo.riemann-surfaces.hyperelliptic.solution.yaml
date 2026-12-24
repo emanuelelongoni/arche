@@ -1,0 +1,42 @@
+id: x.geo.riemann-surfaces.hyperelliptic.solution
+kind: solution
+cluster: geo-riemann-surfaces
+status: draft
+title: Count the ramified points
+gist: The surface has two sheets, which are joined at each zero of the polynomial and, for odd degree, at infinity.
+body: |-
+  *The answer*
+
+  The genus is $g=\frac{m-1}2$ for odd $m$ and $g=\frac{m-2}2$ for even $m$. It is $0$ for $m=1,2$ and $1$ for $m=3,4$.
+
+  *The argument*
+
+  *Step 1.* The map $x:X\to\widehat{\mathbb C}$ has the degree $2$. It is ramified over the $m$ zeros of $P$, and over $\infty$ exactly if $m$ is odd. The polynomial $y^2-P$ is irreducible, because $P$ is not a square. Outside the zeros of $P$ and $\infty$ there are two sheets $\pm y$. If one goes once around a zero of $P$, which is simple, then $y$ becomes $-y$. On a large circle all $m$ zeros are inside, and $y$ is multiplied by $(-1)^m$. So the two sheets are exchanged exactly in the cases above, and then there is one point with $e=2$.
+
+  *Step 2.* The genus is as stated. The number $r$ of the ramified points is $m$ for even $m$ and $m+1$ for odd $m$. By [[geo.riemann-surfaces.riemann-hurwitz]] $2-2g=2\cdot2-r$. So $g=\frac r2-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.geo.riemann-surfaces.hyperelliptic
+requires:
+- atom: geo.riemann-surfaces.riemann-hurwitz
+  capability: apply
+  reason: Compute the Euler number from the ramification.
+- atom: geo.riemann-surfaces.punctures
+  capability: apply
+  reason: Find the points over a value from a small loop.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $x:X\to\widehat{\mathbb C}$ has the degree $2$.
+  title: Ramification
+- id: s2
+  output: The genus is as stated.
+  title: The genus
+  after:
+  - s1

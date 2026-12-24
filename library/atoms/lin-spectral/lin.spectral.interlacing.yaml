@@ -1,0 +1,17 @@
+id: lin.spectral.interlacing
+kind: statement
+cluster: lin-spectral
+status: draft
+title: Interlacing eigenvalues
+gist: Removing one row and the same column moves each eigenvalue down, but not past the next one.
+body: |-
+  Let $A$ be a real symmetric or complex Hermitian matrix of size $n\ge2$, and let $B$ be obtained from $A$ by removing one row and the column with the same number. Let $\lambda_1\ge\cdots\ge\lambda_n$ and $\mu_1\ge\cdots\ge\mu_{n-1}$ be the eigenvalues of $A$ and $B$. Then
+  $$\lambda_1\ge\mu_1\ge\lambda_2\ge\mu_2\ge\cdots\ge\mu_{n-1}\ge\lambda_n.$$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.courant-fischer
+  capability: read
+  reason: Know how the eigenvalues are ordered.

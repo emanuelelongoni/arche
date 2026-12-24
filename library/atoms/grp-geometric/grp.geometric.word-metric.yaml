@@ -1,0 +1,24 @@
+id: grp.geometric.word-metric
+kind: definition
+cluster: grp-geometric
+status: draft
+title: Distances in a group
+gist: The distance between two elements is the number of generators needed to get from one to the other.
+body: |-
+  Let $G$ be a group with a finite generating set $S$. The *length* $|g|_S$ of $g\in G$ is the least $n$ such that $g$ is a product of $n$ elements that belong to $S$ or have their inverse in $S$. The *word metric* is
+  $$d_S(g,h)=|g^{-1}h|_S.$$
+  It satisfies $d_S(xg,xh)=d_S(g,h)$ for all $x\in G$. If $d_S(g,h)=n$, one can go from $g$ to $h$ in $n$ steps of length $1$.
+
+  Let $b_S(n)$ be the number of elements of $G$ with a length of at most $n$. The function $b_S$ is called the *growth* of $G$ with respect to $S$.
+
+  A map $f:X\to Y$ between metric spaces is a *quasi-isometry* if there is a number $C\ge1$ such that
+  $$\tfrac1Cd(x,x')-C\le d(f(x),f(x'))\le C\,d(x,x')+C\qquad\text{for all }x,x'\in X,$$
+  and every point of $Y$ has a distance of at most $C$ from some point $f(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.free.cayley-graph
+  capability: read
+  reason: See the graph whose paths are measured here.

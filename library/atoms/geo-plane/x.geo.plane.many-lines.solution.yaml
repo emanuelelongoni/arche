@@ -1,0 +1,43 @@
+id: x.geo.plane.many-lines.solution
+kind: solution
+cluster: geo-plane
+status: draft
+title: Remove one point
+gist: Take away a point on a line with only two points, and one line disappears.
+body: |-
+  *The answer*
+
+  There are at least $n$ lines, and $n-1$ points on a line with one point outside give exactly $n$.
+
+  *The argument*
+
+  *Step 1.* At least $n$ lines contain two or more of the points. For $n=3$ there are three lines. Let $n\ge4$. By [[geo.plane.sylvester-gallai]] there is a line that contains exactly two of the points, $P$ and $Q$. Remove $P$. If the remaining $n-1$ points are not on one line, they determine at least $n-1$ lines by induction. The line $PQ$ is not among them, because $Q$ is the only remaining point on it. So there are at least $n$ lines. If the remaining $n-1$ points lie on a line, then $P$ is not on it, and the $n-1$ lines from $P$ to these points together with this line are $n$ lines.
+
+  *Step 2.* The number $n$ occurs. Take $n-1$ points on a line and one point outside. The lines are the first line and the $n-1$ lines through the point outside. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.geo.plane.many-lines
+requires:
+- atom: geo.plane.sylvester-gallai
+  capability: apply
+  reason: Find a line with exactly two of the points.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: At least $n$ lines contain two or more of the points.
+  title: Induction
+- id: s2
+  output: The number $n$ occurs.
+  title: The number is best possible
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/ManyLines.lean
+  declaration: Arche.Lessons.PlaneGeometry.ManyLines.many
+  scope: Strong induction removes one endpoint of an ordinary line and counts distinct lines as sets, with the collinear
+    remainder covering the three-point base case. Consecutive real integers and the point i attain equality for
+    every size at least three.

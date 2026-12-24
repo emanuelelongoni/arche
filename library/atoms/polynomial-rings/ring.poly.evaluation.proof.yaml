@@ -1,0 +1,63 @@
+id: ring.poly.evaluation.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Multiplication after substitution
+gist: Commuting values let products of evaluated monomials be collected by total exponent vector.
+body: |-
+  *The idea*
+
+  Addition combines coefficients already attached to the same powers. Multiplication first puts a coefficient between two strings of powers. Commutativity lets it pass through the first string, which is why the formal product in [[ring.seq.variables]] has the desired value.
+
+  *The argument*
+
+  *Step 1.* Substitution respects constants, variables and sums. In [[ring.poly.function]] write $a^d=\prod_i a_i^{d_i}$. The all-zero exponent gives $1$, so a constant $r$ evaluates to $r$, including $0,1$. The exponent with a single $1$ in position $i$ gives $a_i$. For sums, distributivity gives $(c_d+b_d)a^d=c_da^d+b_da^d$, so summing yields $p(a)+q(a)$.
+
+  *Step 2.* Substitution also preserves products. By commutativity [[ring.commutative]] each pair of terms satisfies
+  $$(c_da^d)(b_ea^e)=c_db_ea^{d+e}.$$
+  Summing over pairs and grouping by $d+e$ gives exactly the coefficients of the formal product in [[ring.seq.variables]] evaluated at $a$. Together these laws give the ring map [[ring.forced.map]] with the asserted values. $\blacksquare$
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.function
+  capability: apply
+  reason: Expand evaluation into a finite sum of monomials.
+- atom: ring.commutative
+  capability: apply
+  reason: Reorder evaluated factors to collect equal powers.
+- atom: ring.forced.map
+  capability: read
+  reason: Recognize the sum, product and identity laws as the ring map conditions.
+- atom: ring.seq.variables
+  capability: read
+  reason: Identify the product obtained by grouping pairs of monomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Evaluate the generators
+  output: Substitution respects constants, variables and sums.
+- id: s2
+  title: Collect equal powers
+  output: Substitution also preserves products.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficient ring is commutative.
+  used_in:
+  - s2
+- hypothesis: The tuple has entries in the coefficient ring.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
+  declaration: Arche.PolynomialFunctions.functions
+  scope: Distribute both polynomials into monomials by additive induction. Add exponents and use pow_add in
+    each coordinate. Use Mathlib for generator values, additivity and the finite sum formula.
+proves: ring.poly.evaluation

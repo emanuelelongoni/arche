@@ -1,0 +1,62 @@
+id: prob.processes.renewal.proof
+kind: proof
+cluster: prob-processes
+status: draft
+title: Laws of large numbers and a maximal limit
+gist: The first two parts follow from the law of large numbers and a cut-off, the third one from a sequence of shifts
+  along which the probabilities are as large as possible.
+body: |-
+  *The idea*
+
+  In part (c) take times along which $u_n$ is close to its upper limit. As $u_n$ is a mean of earlier values, these must be large too.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By the strong law $\frac{S_n}n\to\mu$; for $\mu=\infty$ apply the law to $\min(T_i,c)$ and let $c\to\infty$. So $S_n\to\infty$, all $N_t$ are finite, and $N_t\to\infty$, as all $S_n$ are finite. From $S_{N_t}\le t<S_{N_t+1}$ we get $\frac{S_{N_t}}{N_t}\le\frac t{N_t}<\frac{S_{N_t+1}}{N_t}$. Both sides tend to $\mu$.
+
+  *Step 2.* Part (b) holds. By Fatou's lemma and the first step $\liminf\frac{E(N_t)}t\ge\frac1\mu$. For $c>0$ let $T_i^c=\min(T_i,c)$, $\mu_c$ its mean, and $S^c_n$, $N^c_t$ the corresponding sums and numbers. Then $N_t\le N_t^c$. The event $N_t^c+1\ge k$ means $S^c_{k-1}\le t$, so it is independent of $T_k^c$. So
+  $$E(S^c_{N_t^c+1})=\sum_{k\ge1}E(T_k^c1_{\{N_t^c+1\ge k\}})=\mu_c\sum_{k\ge1}P(N_t^c+1\ge k)=\mu_cE(N^c_t+1).$$
+  The left side is at most $t+c$. So $\limsup\frac{E(N_t)}t\le\frac1{\mu_c}$. For $c\to\infty$ we have $\mu_c\to\mu$.
+
+  *Step 3.* Let $p_k=P(T_1=k)$, $r_k=P(T_1>k)$ and $u_n=0$ for $n<0$. Then $u_n=\sum_{k\ge1}p_ku_{n-k}$ for $n\ge1$, and $\sum_{k=0}^nr_ku_{n-k}=1$ for $n\ge0$. For the first equation consider the value of $T_1$. For the second consider the last of the numbers $0,S_1,\ldots$ that is at most $n$. It is $n-k$ with the probability $u_{n-k}r_k$. Note that $\sum_{k\ge0}r_k=\mu$.
+
+  *Step 4.* Let $\alpha=\limsup u_n$ and $u_{n_j}\to\alpha$ with $n_j\to\infty$. Then $u_{n_j-k}\to\alpha$ for every integer $k\ge0$. If not, there is a subsequence along which all limits $w_k=\lim u_{n_j-k}$, $k\in\mathbb Z$, exist and some $w_k$ with $k\ge0$ is not $\alpha$. We have $0\le w_k\le\alpha$, $w_0=\alpha$, and by the third step $w_k=\sum_ip_iw_{k+i}$, since $\sum p_i=1$ allows the limit under the sum. If $w_k=\alpha$, then $w_{k+i}=\alpha$ for all $i$ with $p_i>0$. So $w_k=\alpha$ for all sums $k$ of such numbers $i$. As they have no common divisor, these sums contain all integers from some $k_0$ on. If $w_l=\alpha$ for all $l>k$, then $w_k=\sum p_iw_{k+i}=\alpha$. So $w_k=\alpha$ for all $k$, a contradiction.
+
+  *Step 5.* Part (c) holds. In $\sum_{k\ge0}r_ku_{n_j-k}=1$ let $j\to\infty$. As $\sum r_k=\mu<\infty$, the limit under the sum is allowed, and $\alpha\mu=1$. With the lower limit in the place of the upper limit the same argument works, with all inequalities reversed. So the lower limit is $\frac1\mu$ too. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: prob.processes.renewal
+requires:
+- atom: prob.martingales.strong-law
+  capability: apply
+  reason: Find the growth of the sums.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Almost sure convergence
+- id: s2
+  output: Part (b) holds.
+  title: Means
+  after:
+  - s1
+- id: s3
+  output: Let $p_k=P(T_1=k)$, $r_k=P(T_1>k)$ and $u_n=0$ for $n<0$.
+  title: Two equations
+- id: s4
+  output: Let $\alpha=\limsup u_n$ and $u_{n_j}\to\alpha$ with $n_j\to\infty$.
+  title: The largest limit
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: The limit
+  after:
+  - s3
+  - s4

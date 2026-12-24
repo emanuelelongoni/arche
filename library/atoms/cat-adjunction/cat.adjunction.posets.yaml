@@ -1,0 +1,25 @@
+id: cat.adjunction.posets
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Adjoints between ordered sets
+gist: A monotone map from a complete lattice has a left adjoint exactly if it preserves all infima, and then there
+  is a formula.
+body: |-
+  An ordered set is a category with exactly one arrow $x\to y$ if $x\le y$, and none otherwise. Functors between ordered sets are monotone maps.
+
+  (a) For monotone maps $f:P\to Q$ and $g:Q\to P$ there is an adjunction $f\dashv g$ if and only if for all $x\in P$ and $y\in Q$: $f(x)\le y$ is equivalent to $x\le g(y)$.
+
+  (b) Let every subset of $Q$ have an infimum. A monotone map $g:Q\to P$ has a left adjoint if and only if $g(\inf S)$ is an infimum of $g(S)$ for every $S\subseteq Q$. Then
+  $$f(x)=\inf\{y\in Q:x\le g(y)\}.$$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.order.galois-adjoints-preserve-bounds
+  capability: read
+  reason: Know what adjoint monotone maps preserve.
+- atom: cat.adjunction.four-forms
+  capability: read
+  reason: Know adjunctions of functors.

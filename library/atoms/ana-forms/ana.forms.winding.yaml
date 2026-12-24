@@ -1,0 +1,24 @@
+id: ana.forms.winding
+kind: statement
+cluster: ana-forms
+status: draft
+title: The angular form
+gist: On the plane without a point there is essentially one closed form that is not a derivative, and its integral
+  counts turns.
+body: |-
+  On $U=\mathbb R^2\setminus\{0\}$ let $\alpha=\dfrac{x\,dy-y\,dx}{2\pi(x^2+y^2)}$. This form is closed.
+
+  (a) For every loop $\gamma:[0,1]\to U$ that is composed of finitely many smooth pieces, $\int_\gamma\alpha$ is the winding number of $\gamma$ around $0$.
+
+  (b) For every closed form $\omega$ of degree $1$ on $U$ there are exactly one real $c$ and a smooth function $f$ on $U$ with $\omega=c\,\alpha+df$. Here $c=\int_{\gamma_1}\omega$ for the unit circle $\gamma_1$, run through once counterclockwise.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.homotopy
+  capability: read
+  reason: Know closed forms and loops.
+- atom: top.loops.winding
+  capability: read
+  reason: Know the winding number of a loop.

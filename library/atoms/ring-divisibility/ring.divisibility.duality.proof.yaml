@@ -1,0 +1,66 @@
+id: ring.divisibility.duality.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Exchanging complementary factors
+gist: Factoring the same product in two ways exchanges common divisors and common multiples.
+body: |-
+  *The idea*
+
+  For nonzero integers $a$ and $b$, think of a factorisation $ab=dm$. If $d$ divides each input, the remaining factor $m$ must contain a copy of each. In the reverse direction, those two copies let us cancel $a$ and $b$ separately.
+
+  *The argument*
+
+  *Step 1.* A common divisor $d$ gives a common multiple $m$ dividing $ab$. Since $ab$ is nonzero, its divisor $d$ is nonzero. Put
+  $$m=\frac{ab}{d}=a\frac{b}{d}=b\frac{a}{d}.$$
+  Both smaller quotients are integers, so $a$ and $b$ divide $m$. Also $md=ab$, which is exactly the required divisibility of $ab$ by $m$.
+
+  *Step 2.* A common multiple $m$ dividing $ab$ gives a common divisor $d$. The restriction on $m$ ensures $d=ab/m$ is an integer. Write $m=ax=by$. Substituting these two expressions gives
+  $$ab=dax,\qquad ab=dby.$$
+  Cancel $a$ from the first equality and $b$ from the second. This gives $b=dx$ and $a=dy$, so $d$ divides both inputs.
+
+  *Step 3.* The two maps undo one another. Whenever $st=ab$, neither factor is zero. By [[ring.divisibility.quotient]] the equations $s=ab/t$ and $t=ab/s$ determine each factor uniquely. Thus exchanging the two factors twice returns the starting value on either set. $\blacksquare$
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.quotient
+  capability: apply
+  reason: Recognise the second quotient from the product of the complementary factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Forward
+  output: A common divisor d gives a common multiple m dividing ab.
+  after: []
+- id: s2
+  title: Backward
+  output: A common multiple m dividing ab gives a common divisor d.
+  after: []
+- id: s3
+  title: Inverse
+  output: The two maps undo one another.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: a is nonzero
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: b is nonzero
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/IntegerDivisibility.lean
+  declaration: Arche.IntegerDivisibility.duality
+  scope: Both maps on signed integers, Set.BijOn and Set.InvOn.
+proves: ring.divisibility.duality

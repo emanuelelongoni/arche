@@ -1,0 +1,63 @@
+id: x.ring.maps.determinant.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Two diagonal matrices with complementary zeros
+gist: In every size at least two, two singular diagonal matrices can add to the identity.
+body: |-
+  *Answer*
+
+  For every field $F$, including $\mathbb R$, the determinant is a ring map precisely for $n=1$. Then identifying a matrix with its sole entry makes it the identity map. For $n\ge2$ additivity fails.
+
+  *The argument*
+
+  *Step 1.* The determinant is the identity in size $1$ under the entry identification. The diagonal formula in [[grp.linear.determinant-laws]] gives $\det([a])=a$. By the matrix rules [[ring.divisors.matrices]], $[a]+[b]=[a+b]$ and $[a][b]=[ab]$. Thus taking the sole entry preserves both operations and sends $[1]$ to $1$.
+
+  *Step 2.* In every larger size the determinant fails the sum rule. Because products and the identity already pass the tests in [[ring.forced.map]], look for a sum whose determinant cannot be the sum of the two determinants. For $n\ge2$ choose
+  $$A=\operatorname{diag}(1,0,\ldots,0),\qquad B=\operatorname{diag}(0,1,\ldots,1).$$
+  Each diagonal contains a zero, so its product is zero by [[grp.linear.determinant-laws]]. But $A+B=I_n$, giving
+  $$\det(A+B)=1\ne0=\det(A)+\det(B).$$
+  This excludes a ring map over every field, including the reals. $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Take the product of the diagonal entries, also in size one.
+- atom: ring.forced.map
+  capability: apply
+  reason: Reject a multiplicative function missing additivity.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Apply the entry rule to two complementary diagonal matrices.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Single entry
+  output: The determinant is the identity in size $1$ under the entry identification.
+  after: []
+- id: s2
+  title: A split identity
+  output: In every larger size the determinant fails the sum rule.
+  after: []
+hypotheses:
+- hypothesis: Entries lie in a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The size is a positive integer.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.determinant
+  scope: Uses det_fin_one, det_one, det_mul and det_diagonal. Checks additivity in size one and constructs
+    two zero products of diagonal entries whose matrix sum is the identity in every larger size.
+solves: x.ring.maps.determinant

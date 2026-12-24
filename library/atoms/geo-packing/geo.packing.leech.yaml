@@ -1,0 +1,21 @@
+id: geo.packing.leech
+kind: statement
+cluster: geo-packing
+status: draft
+title: The Leech lattice
+gist: The Golay code tells how to choose integer vectors in dimension twenty-four such that no two are too near.
+body: Let $G\subset\mathbb F_2^{24}$ be the Golay code. Let $L$ be the set of all $x\in\mathbb Z^{24}$ for which
+  there is $m\in\{0,1\}$ such that all $x_i-m$ are even, the places with odd $\frac{x_i-m}2$ form a word of $G$,
+  and $\sum x_i-4m$ is divisible by $8$. Let $\Lambda=\frac1{\sqrt8}L$. Then $\Lambda$ is a lattice with the covolume
+  $1$, all scalar products in $\Lambda$ are integers, all $|x|^2$ are even, and $|x|^2\ge4$ for all $x\ne0$ in $\Lambda$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.designs.golay
+  capability: read
+  reason: Know the Golay code and its weights.
+- atom: nt.modforms.theta-lattices
+  capability: read
+  reason: Know even unimodular lattices.

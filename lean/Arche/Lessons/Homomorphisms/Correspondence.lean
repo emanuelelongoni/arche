@@ -2528,8 +2528,8 @@ theorem correspondenceEx08C6Counterexample :
     rw [mem_zpowers_iff_mem_range_orderOf, mOrd]
     decide
   have both : correspondenceEx08M ⊔ correspondenceEx08N = ⊤ := by
-    have h₂ : correspondenceEx08a ^ 2 ∈ correspondenceEx08M ⊔ correspondenceEx08N := mem_sup_left (mem_zpowers _)
-    have h₃ : correspondenceEx08a ^ 3 ∈ correspondenceEx08M ⊔ correspondenceEx08N := mem_sup_right (mem_zpowers _)
+    have h₂ : correspondenceEx08a ^ 2 ∈ correspondenceEx08M ⊔ correspondenceEx08N := Subgroup.mem_sup_left (mem_zpowers _)
+    have h₃ : correspondenceEx08a ^ 3 ∈ correspondenceEx08M ⊔ correspondenceEx08N := Subgroup.mem_sup_right (mem_zpowers _)
     have a : correspondenceEx08a ∈ correspondenceEx08M ⊔ correspondenceEx08N := by
       convert (correspondenceEx08M ⊔ correspondenceEx08N).div_mem h₃ h₂ using 1
       decide

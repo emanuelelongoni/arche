@@ -3020,10 +3020,10 @@ private theorem holExercise04OrbitSubgroups (n : ℕ) [NeZero n] (large : 1<n) :
     refine ⟨0,fun h => oneNe (by simpa [c,holExerciseCycle] using h),fun x _ => ?_⟩
     obtain ⟨k,rfl⟩ := ZMod.intCast_surjective x
     exact ⟨k,by rw [step,holExerciseTranslationApply,zero_add]⟩
-  have hsize : c.support.card=n := by
-    have e : c.support=Finset.univ := by
+  have hsize : c.supportFinset.card=n := by
+    have e : c.supportFinset=Finset.univ := by
       ext x
-      simp only [mem_support,Finset.mem_univ,iff_true]
+      simp only [mem_supportFinset_iff,Finset.mem_univ,iff_true]
       change (1 : ZMod n)*x+1≠x
       rw [one_mul]
       exact fun h => oneNe (add_eq_left.mp h)

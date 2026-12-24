@@ -1,0 +1,21 @@
+id: ana.deriv.mean-inequality
+kind: statement
+cluster: ana-derivative
+status: draft
+title: A bound for the derivative bounds the growth
+gist: Whoever never exceeds a speed cannot get farther than this speed allows, in any dimension.
+body: |-
+  Let $V$ be a real vector space with a norm, for example $\mathbb C$ or $\mathbb R^n$. Let $a\le b$, let $f:[a,b]\to V$ be continuous, and differentiable at all $x$ with $a<x<b$. If $\|f'(x)\|\le M$ for all these $x$, then
+  $$\|f(b)-f(a)\|\le M(b-a).$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Know the derivative as a linear approximation.
+relations:
+- relation: contrasts-with
+  target: ana.deriv.mean-value
+  reason: An inequality survives where the equation fails.

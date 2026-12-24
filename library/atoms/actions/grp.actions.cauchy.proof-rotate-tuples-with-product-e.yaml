@@ -3,33 +3,37 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A of Cauchy's theorem: rotate the $p$-tuples with product $e$.**
+  *The idea*
 
-  *Idea.* Build a set on which a group of order $p$ acts, chosen so that the fixed points are exactly the solutions of $x^p = e$. The set has a multiple of $p$ elements, so the number of fixed points is a multiple of $p$ too, and the identity cannot be the only solution.
+  Build a set on which a group of order $p$ acts, chosen so that the fixed points are exactly the solutions of $x^p = e$. The set has a multiple of $p$ elements, so the number of fixed points is a multiple of $p$ too, and the identity cannot be the only solution.
+
+  *The argument*
 
   Let
 
   $$X = \lbrace (x_1, x_2, \dots, x_p) \in G^p : x_1 x_2 \cdots x_p = e \rbrace ,$$
 
-  the set of $p$-tuples of elements of $G$ whose product, taken in order, is $e$.
+  the set of $p$-tuples of elements of $G$ whose product, taken in order, is $e$. It is the set $X_p$ of [[grp.actions.rotation-of-tuples-with-product-e]], which makes the same construction for tuples of any length $n$; Steps 1 to 4 are that construction with $n = p$, written out.
 
-  *The size of $X$.* Given any $x_1, \dots, x_{p-1} \in G$ there is exactly one $x_p \in G$ with $x_1 \cdots x_{p-1} x_p = e$, namely $x_p = (x_1 \cdots x_{p-1})^{-1}$. So forgetting the last entry is a bijection from $X$ to $G^{p-1}$, and $|X| = |G|^{p-1}$. Since $p$ divides $|G|$ and $p - 1 \ge 1$, $p$ divides $|X|$.
+  *Step 1.* The set $X$ has $|G|^{p-1}$ elements, a multiple of $p$. Given any $x_1, \dots, x_{p-1} \in G$ there is exactly one $x_p \in G$ with $x_1 \cdots x_{p-1} x_p = e$, namely $x_p = (x_1 \cdots x_{p-1})^{-1}$. So forgetting the last entry is a bijection from $X$ to $G^{p-1}$, and $|X| = |G|^{p-1}$. Since $p$ divides $|G|$ and $p - 1 \ge 1$, $p$ divides $|X|$.
 
-  *The rotation keeps $X$.* Let $\rho(x_1, x_2, \dots, x_p) = (x_2, \dots, x_p, x_1)$. If $x_1 x_2 \cdots x_p = e$, then
+  *Step 2.* The rotation maps $X$ to itself, and its $p$-th power is the identity. Let $\rho(x_1, x_2, \dots, x_p) = (x_2, \dots, x_p, x_1)$. If $x_1 x_2 \cdots x_p = e$, then
 
   $$x_2 \cdots x_p x_1 = x_1^{-1} (x_1 x_2 \cdots x_p) x_1 = x_1^{-1} e \, x_1 = e ,$$
 
   where the first equality inserts $x_1^{-1} x_1 = e$ at the front and uses associativity. So $\rho$ maps $X$ to $X$. Applying $\rho$ $p$ times moves every entry once round the tuple and back to its place, so $\rho^p$ is the identity map of $X$.
 
-  *An action of a group of order $p$.* Let $C_p = \langle c \rangle$ be a cyclic group of order $p$, and put $c^k \cdot t = \rho^k(t)$ for $t \in X$. This is well defined: if $c^k = c^l$ then $p$ divides $k - l$, and $\rho^p$ is the identity, so $\rho^k = \rho^l$. It is an action ([[grp.actions.action]]): $c^0 \cdot t = t$, and $c^k \cdot (c^l \cdot t) = \rho^k(\rho^l(t)) = \rho^{k+l}(t) = (c^k c^l) \cdot t$.
+  *Step 3.* A group of order $p$ acts on $X$ by rotation. Let $C_p = \langle c \rangle$ be a cyclic group of order $p$, and put $c^k \cdot t = \rho^k(t)$ for $t \in X$. This is well defined: if $c^k = c^l$ then $p$ divides $k - l$, and $\rho^p$ is the identity, so $\rho^k = \rho^l$. It is an action ([[grp.actions.action]]): $c^0 \cdot t = t$, and $c^k \cdot (c^l \cdot t) = \rho^k(\rho^l(t)) = \rho^{k+l}(t) = (c^k c^l) \cdot t$.
 
-  *The fixed points.* A tuple fixed by every element of $C_p$ is fixed by $c$, so $(x_2, \dots, x_p, x_1) = (x_1, x_2, \dots, x_p)$. Comparing entries gives $x_1 = x_2$, $x_2 = x_3$, ..., $x_{p-1} = x_p$, so the tuple is $(a, a, \dots, a)$ for some $a \in G$, and it lies in $X$ exactly when $a^p = e$. Conversely every such constant tuple is fixed by $\rho$, hence by every power of $\rho$. So
+  *Step 4.* The fixed tuples are the constant tuples $(a, \dots, a)$ with $a^p = e$. A tuple fixed by every element of $C_p$ is fixed by $c$, so $(x_2, \dots, x_p, x_1) = (x_1, x_2, \dots, x_p)$. Comparing entries gives $x_1 = x_2$, $x_2 = x_3$, ..., $x_{p-1} = x_p$, so the tuple is $(a, a, \dots, a)$ for some $a \in G$, and it lies in $X$ exactly when $a^p = e$. Conversely every such constant tuple is fixed by $\rho$, hence by every power of $\rho$. So
 
   $$\operatorname{Fix}_{C_p}(X) = \lbrace (a, a, \dots, a) : a \in G,\ a^p = e \rbrace ,$$
 
   which is in bijection with the set of solutions of $a^p = e$ in $G$.
 
-  *The count.* $C_p$ has order $p = p^1$, so by [[grp.actions.fixed-point-congruence]] every orbit has size $1$ or $p$, and $|\operatorname{Fix}_{C_p}(X)| \equiv |X| \equiv 0 \pmod p$. The tuple $(e, e, \dots, e)$ is fixed, so the number of fixed tuples is a positive multiple of $p$, hence at least $p \ge 2$. So there is a fixed tuple $(a, \dots, a)$ with $a \ne e$ and $a^p = e$. The order of $a$ divides $p$ and is not $1$, so it is $p$, and $\langle a \rangle$ is a subgroup of order $p$. $\blacksquare$
+  *Step 5.* The number of fixed tuples is a positive multiple of $p$. $C_p$ has order $p = p^1$, so by [[grp.actions.fixed-point-congruence]] every orbit has size $1$ or $p$, and $|\operatorname{Fix}_{C_p}(X)| \equiv |X| \equiv 0 \pmod p$. The tuple $(e, e, \dots, e)$ is fixed, so the number of fixed tuples is a positive multiple of $p$, hence at least $p \ge 2$.
+
+  *Step 6.* Some element of $G$ has order $p$. By Step 5 there is a fixed tuple $(a, \dots, a)$ with $a \ne e$ and $a^p = e$. The order of $a$ divides $p$ and is not $1$, so it is $p$, and $\langle a \rangle$ is a subgroup of order $p$. $\blacksquare$
 source:
   path: lessons/groups/actions/09-cauchy.md
   first: 190
@@ -53,6 +57,7 @@ references:
 - grp.actions.action
 - grp.actions.fixed-point-congruence
 - grp.actions.fixed-points
+- grp.actions.rotation-of-tuples-with-product-e
 - grp.foundations.order-of-element
 annotations:
   uses_note:
@@ -65,6 +70,10 @@ relations:
   reason: A group of order p rotates the p-tuples with product e; the number of fixed tuples is congruent
     to |G|^(p-1), hence to 0, modulo p.
 requires:
+- atom: grp.actions.rotation-of-tuples-with-product-e
+  capability: recognise
+  reason: The set X, the rotation, the action and the fixed tuples are that construction with n = p, which
+    the proof writes out again.
 - atom: grp.foundations.cancellation-solve-left
   capability: apply
   reason: Choose the unique last entry making the ordered tuple product equal the identity.
@@ -86,3 +95,87 @@ requires:
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: Give the subgroup generated by that entry order p.
+title: Rotating the $p$-tuples with product $e$
+gist: A group of order $p$ rotates the tuples $(x_1, \dots, x_p)$ with product $e$; the fixed tuples are the
+  solutions of $x^p = e$, and their number is a multiple of $p$.
+parts:
+- id: idea
+  title: The idea
+  reason: 'The set is made for the purpose: its fixed points are to be the solutions of x^p = e.'
+- id: argument
+  title: The argument
+  reason: Four steps build the set and the action, one counts, and one reads off the element.
+steps:
+- id: s1
+  title: The size of $X$
+  output: $|X| = |G|^{p-1}$, and $p$ divides $|X|$.
+- id: s2
+  title: The rotation keeps $X$
+  output: $\rho$ maps $X$ to $X$, and $\rho^p$ is the identity map of $X$.
+- id: s3
+  title: An action of a group of order $p$
+  output: $c^k \cdot t = \rho^k(t)$ is a well-defined action of $C_p = \langle c \rangle$ on $X$.
+  after:
+  - s2
+- id: s4
+  title: The fixed points
+  output: '$\operatorname{Fix}_{C_p}(X) = \lbrace (a, \dots, a) : a^p = e \rbrace$, in bijection with the
+    solutions of $a^p = e$ in $G$.'
+  after:
+  - s3
+- id: s5
+  title: The count
+  output: The number of fixed tuples is a positive multiple of $p$.
+  after:
+  - s1
+  - s3
+  - s4
+- id: s6
+  title: An element of order $p$
+  output: Some $a \ne e$ in $G$ has $a^p = e$, so $a$ has order $p$ and $\langle a \rangle$ has order $p$.
+  after:
+  - s4
+  - s5
+hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s6
+  note: s1 solves for the last entry and s2 inserts the inverse of the first entry; s6 speaks of the order
+    of an element.
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s5
+  note: s1 counts X as |G|^(p-1); s5 applies grp.actions.fixed-point-congruence, which needs the set acted
+    on to be finite.
+- hypothesis: p divides |G|
+  used_in:
+  - s1
+  note: It makes |X| a multiple of p; s5 uses it only through s1.
+- hypothesis: p is prime
+  used_in:
+  - s1
+  - s5
+  - s6
+  note: s1 needs p − 1 ≥ 1; s5 needs the acting group, of order p, to have prime-power order; s6 needs the
+    only divisors of p to be 1 and p. s2 to s4 hold for tuples of any length.
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: No action given with G has the solutions of x^p = e as its fixed points, so the set of tuples
+    is made for the purpose.
+  span: whole
+- atom: tech.cyclic-shift-on-tuples
+  citation: Rotate a set of tuples that rotation maps to itself; the fixed tuples are the constant ones.
+  span:
+  - s2
+  - s4
+- atom: tech.count-fixed-points-mod-p
+  citation: A group of order p acts, so the fixed tuples and all the tuples agree in number modulo p.
+  span:
+  - s5
+lean:
+  path: lean/Arche/Lessons/Actions/RotationOfTuplesWithProductE.lean
+  declaration: Arche.Lessons.Actions.RotationOfTuplesWithProductE.cauchyByRotation
+  scope: "For a finite group and a prime divisor p of its order, proves existence of an element and its generated subgroup both of order p. Steps 1–4 use the tuple construction above, step 5 counts fixed tuples via the root bijection and step 6 selects a nonidentity root."

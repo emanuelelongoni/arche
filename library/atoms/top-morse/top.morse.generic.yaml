@@ -1,0 +1,18 @@
+id: top.morse.generic
+kind: statement
+cluster: top-morse
+status: draft
+title: Almost every function has only simple critical points
+gist: Tilting the graph of a function a little makes all its critical points nondegenerate.
+body: Let $U\subseteq\mathbb R^n$ be open and $f:U\to\mathbb R$ twice continuously differentiable. A point $x$ with
+  $\nabla f(x)=0$ is a *critical point* of $f$. It is *nondegenerate* if the matrix of the second derivatives at
+  $x$ is invertible. For almost all $a\in\mathbb R^n$ the function $f_a(x)=f(x)-a\cdot x$ has only nondegenerate
+  critical points. These are then isolated.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.morse.sard
+  capability: read
+  reason: Know that critical values are rare.

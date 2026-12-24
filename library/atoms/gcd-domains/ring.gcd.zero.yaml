@@ -1,0 +1,18 @@
+id: ring.gcd.zero
+kind: statement
+cluster: gcd-domains
+status: draft
+title: What scaling by zero does to extrema
+gist: A nonempty family scaled by zero always has gcd and lcm zero, even when the original extrema are absent.
+body: |-
+  For a nonempty finite family $A$ in an integral domain,
+  $$\gcd(0A)=\operatorname{lcm}(0A)=\{0\}.$$
+  Consequently the equalities $\gcd(0A)=0\gcd(A)$ and $\operatorname{lcm}(0A)=0\operatorname{lcm}(A)$ can each fail. The first fails precisely when there was no gcd and the second precisely when there was no lcm.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Distinguish the singleton containing zero from the absence of an extremum.

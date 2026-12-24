@@ -1,0 +1,26 @@
+id: ring.content.primitive-degree
+kind: statement
+cluster: ring-content
+status: draft
+title: Separating constant factors from smaller degrees
+gist: Over a domain, a nonconstant polynomial is irreducible exactly when it is primitive and degreewise irreducible.
+body: Let $R$ be an integral domain [[ring.forced.domain]] and $f\in R[X]$ nonconstant. Use primitivity over
+  $R$ in the sense of [[ring.content.primitive]]. Then $f$ is irreducible [[ring.content.criteria]] if and
+  only if $f$ is primitive and degreewise irreducible [[ring.content.degreewise]].
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use degree additivity and the description of units over a domain.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret common divisors and ordinary irreducibility.
+- atom: ring.content.degreewise
+  capability: read
+  reason: Distinguish a smaller-degree split from a scalar factor.
+- atom: ring.content.primitive
+  capability: read
+  reason: Use primitivity over any domain without assuming unique factorisation.

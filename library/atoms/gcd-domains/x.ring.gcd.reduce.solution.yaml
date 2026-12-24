@@ -1,0 +1,73 @@
+id: x.ring.gcd.reduce.solution
+kind: solution
+cluster: gcd-domains
+status: draft
+title: Scaling back the exact quotients
+gist: The quotients have gcd set equal to the units because the chosen gcd cancels from its own factorization.
+body: |-
+  *Answer*
+
+  Write $x=da$, $y=db$. The quotients are relatively prime and $\gcd(a,b)=R^\times$. Multiplying $a,b$ by $d$ recovers $x,y$, whose gcd $d$ we know. The scaling theorem can therefore be used in reverse.
+
+  *The argument*
+
+  *Step 1.* There are unique $a,b$ with $x=da$, $y=db$. Existence follows from divisibility. Since $d=0$ would force $x=y=0$, cancellation by [[ring.divisors.left]] in the domain gives uniqueness. If both entries vanished, $d=0$ would indeed be a gcd and the quotients would be undefined.
+
+  *Step 2.* We have $\gcd(x/d,y/d)=R^\times$. Since $d\ne0$ and the scaled pair has a gcd, [[ring.gcd.scale]] gives
+  $$d\in\gcd(da,db)=d\gcd(a,b).$$
+  Membership means that
+  $$d=dc,\qquad c\in\gcd(a,b).$$
+  Cancel $d$ by [[ring.divisors.left]] to obtain $c=1$. Every common divisor therefore divides $1$ and is a unit. Conversely any unit divides both quotients, giving relative primality by [[ring.gcd.relative]]. All gcds are the associates of $1$ by [[ring.gcd.classes]], hence exactly the units. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Extract the two divisibilities from gcd membership.
+- atom: ring.gcd.scale
+  capability: apply
+  reason: Express the chosen gcd of the recovered pair as a scalar times a gcd of the quotients.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Cancel the original gcd in the equation for the recovered pair and in the quotient comparisons.
+- atom: ring.gcd.relative
+  capability: apply
+  reason: Read the absence of common nonunits as the required relative primality of the quotients.
+- atom: ring.gcd.classes
+  capability: apply
+  reason: Recover all possible gcds from the identity representative.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Justify the division
+  output: There are unique $a,b$ with $x=da$, $y=db$.
+- id: s2
+  title: Recover the gcd set
+  output: We have $\gcd(x/d,y/d)=R^\times$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: At least one entry is nonzero.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The element d is a gcd.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.reduction
+  scope: Combines exactQuotients and reducePair for nonvanishing, existence and uniqueness of exact quotients,
+    relative primality and the entire gcd class.
+solves: x.ring.gcd.reduce

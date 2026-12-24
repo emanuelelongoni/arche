@@ -1,0 +1,25 @@
+id: cat.adjunction.monad
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Monads and their algebras
+gist: Every adjunction gives a monad, and every monad comes from the adjunction with its algebras.
+body: |-
+  A *monad* on a category $\mathcal C$ is a functor $T:\mathcal C\to\mathcal C$ with natural transformations $\eta:1\Rightarrow T$ and $\mu:TT\Rightarrow T$ such that for all $A$
+  $$\mu_A\,T(\mu_A)=\mu_A\,\mu_{TA},\qquad\mu_A\,T(\eta_A)=1_{TA}=\mu_A\,\eta_{TA}.$$
+  An *algebra* for $T$ is an object $A$ with an arrow $a:TA\to A$ such that $a\eta_A=1_A$ and $a\,T(a)=a\,\mu_A$. An arrow of algebras $(A,a)\to(B,b)$ is an arrow $f:A\to B$ with $fa=b\,T(f)$. The algebras form a category $\mathcal C^T$, with the functor $U(A,a)=A$ to $\mathcal C$.
+
+  (a) If $F\dashv G$ with $G:\mathcal D\to\mathcal C$, then $T=GF$ with $\eta$ and $\mu_A=G(\varepsilon_{FA})$ is a monad.
+
+  (b) For every monad $T$ the functor $U:\mathcal C^T\to\mathcal C$ has the left adjoint $A\mapsto(TA,\mu_A)$, and this adjunction gives back the monad $T$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.polarity.monad-data
+  capability: read
+  reason: Compare with the data of a monad in the library.
+- atom: cat.adjunction.four-forms
+  capability: read
+  reason: Know units and counits.

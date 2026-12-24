@@ -1,0 +1,40 @@
+id: x.ring.euclid.rename
+kind: problem
+cluster: ring-euclid
+status: draft
+title: Changing the indeterminate
+gist: Prove that replacing the chosen side divisor by a formal variable gives a well-defined ring isomorphism.
+body: Let $(R,\delta)$ be a Euclidean pair of [[ring.euclid.norm]] with unique division as in [[ring.euclid.unique-division]].
+  Write $K=U_0$ for the field of [[ring.euclid.unit-field]] and let $z$ be a universal side divisor as in [[ring.euclid.side]].
+  Let $K[z]=\{p(z):p\in K[X]\}$ using [[ring.content.polynomials]]. Prove that $K[z]$ is a subring and that $\sigma:K[z]\to
+  K[X]$, $\sigma(\sum_i c_i z^i)=\sum_i c_i X^i$, is a well-defined ring isomorphism.
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Obtain an ambient domain for evaluating the formal products.
+- atom: ring.euclid.unique-division
+  capability: read
+  reason: Specify the division condition on the ring containing the chosen side divisor.
+- atom: ring.euclid.unit-field
+  capability: read
+  reason: Recognise the coefficient field on both sides of the proposed isomorphism.
+- atom: ring.euclid.side
+  capability: read
+  reason: Restrict the substitution to an element admitting the independence test.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use finite coefficient lists for both expressions.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+exercises:
+- atom: ring.content.polynomials
+  capability: apply
+- atom: ring.euclid.side-independent
+  capability: apply
+- atom: tech.check-well-definedness
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

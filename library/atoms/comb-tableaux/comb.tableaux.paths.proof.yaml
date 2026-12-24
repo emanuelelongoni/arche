@@ -1,0 +1,45 @@
+id: comb.tableaux.paths.proof
+kind: proof
+cluster: comb-tableaux
+status: draft
+title: Exchange the tails
+gist: Where two paths meet, one can exchange what follows, and this changes the sign and nothing else.
+body: |-
+  *The idea*
+
+  This is the lemma of Lindström, Gessel and Viennot. If two paths meet in a vertex, exchange their parts after this vertex. All edges together stay the same, but two ends are exchanged.
+
+  *The argument*
+
+  *Step 1.* The determinant is the sum on the right side taken over all families of paths, also those with common vertices. Multiply out the products in $\sum\operatorname{sgn}(\sigma)\prod m_{i\sigma(i)}$. All sums are finite, since a path in $G$ visits no vertex twice.
+
+  *Step 2.* The families in which some paths meet can be divided into pairs whose terms cancel. Take the smallest $i$ such that $p_i$ meets another path. Let $v$ be the first vertex on $p_i$ that lies on another path, and let $j$ be the smallest index different from $i$ such that $p_j$ contains $v$. Exchange the parts of $p_i$ and $p_j$ after $v$. The product of the weights does not change, and $\sigma$ is multiplied by a transposition. For the new family one finds the same $i$, $v$ and $j$: each vertex lies on as many paths as before, and the paths through $v$ have the same indices. The part of $p_i$ before $v$ is the same, and no other path contains a vertex of it. For $p_j$ this is so because the old tail of $p_i$ after $v$ does not return to vertices before $v$. So the same exchange leads back. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.tableaux.paths
+requires:
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: Expand the determinant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The determinant is the sum on the right side taken over all families of paths, also those with common
+    vertices.
+  title: All families
+- id: s2
+  output: The families in which some paths meet can be divided into pairs whose terms cancel.
+  title: Families that meet cancel
+  after:
+  - s1
+hypotheses:
+- hypothesis: There are no directed cycles.
+  used_in:
+  - s1
+  - s2

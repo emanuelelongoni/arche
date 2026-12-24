@@ -1,0 +1,42 @@
+id: ana.quantum.grover.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Two reflections in a plane
+gist: Everything happens in a real plane, where the product of two reflections is a rotation by twice the angle
+  between their axes.
+body: |-
+  *The idea*
+
+  Let $m$ and $l$ be the unit vectors $\frac1{\sqrt{|M|}}\sum_{x\in M}e_x$ and $\frac1{\sqrt{N-|M|}}\sum_{x\notin M}e_x$. Then $s=\cos\theta\,l+\sin\theta\,m$.
+
+  *The argument*
+
+  *Step 1.* We have $(DO)^rs=\cos((2r+1)\theta)\,l+\sin((2r+1)\theta)\,m$. In the real plane spanned by $l$ and $m$ the map $O$ is the reflection in the line of $l$, and $D$ is the reflection in the line of $s$. The angle from $l$ to $s$ is $\theta$. So $DO$ is the rotation by $2\theta$. The probability of an outcome in $M$ is the square of the coefficient of $m$.
+
+  *Step 2.* The bound holds. Let $r=\lfloor\frac\pi{4\theta}\rfloor$. Then $(2r+1)\theta$ differs from $\frac\pi2$ by at most $\theta$, because $\frac\pi{2\theta}-1<2r+1\le\frac\pi{2\theta}+1$; the left inequality follows from $r>\frac\pi{4\theta}-1$. So $\sin^2((2r+1)\theta)\ge\cos^2\theta=1-\frac{|M|}N$. And $\theta\ge\sin\theta$. $\blacksquare$
+
+  *Remarks*
+
+  Too many steps are harmful: the vector turns past $m$. If $M$ is empty or everything, $s$ only changes its sign. If the number $|M|$ is not known, one can choose $r$ at random.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.quantum.grover
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $(DO)^rs=\cos((2r+1)\theta)\,l+\sin((2r+1)\theta)\,m$.
+  title: The plane
+- id: s2
+  output: The bound holds.
+  title: The number of steps
+  after:
+  - s1

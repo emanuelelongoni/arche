@@ -1,0 +1,22 @@
+id: logic.complexity.machine
+kind: definition
+cluster: logic-complexity
+status: draft
+title: Time and space
+gist: The time of a computation is the number of its steps, and its space is the number of cells that it uses.
+body: |-
+  A *machine* here is a Turing machine with a finite set of states, a finite set of symbols, one input tape that is only read, and a fixed number of work tapes. In each step it reads one cell on each tape, and depending on the state and these symbols it writes on the work tapes, moves each head by at most one cell and changes its state. It stops in an accepting or in a rejecting state.
+
+  *Words* are finite sequences of the symbols $0$ and $1$, and $|x|$ is the length of the word $x$. A *problem* is a set $L$ of words. A machine *decides* $L$ if it stops for each word $x$ and accepts exactly if $x\in L$. Let $t,s:\mathbb N\to\mathbb N$ be functions. The machine runs in *time* $t$ if it makes at most $t(|x|)$ steps for each $x$, and in *space* $s$ if it visits at most $s(|x|)$ cells on each work tape. Numbers are written in binary form, and graphs, formulas and pairs of words are written as words in a fixed simple way.
+
+  $\mathbf P$ is the set of all problems that can be decided in time $C(n+1)^k$ for some constants $C,k$. $\mathbf{EXP}$ is the same with $2^{C(n+1)^k}$.
+
+  A *nondeterministic* machine may have several possible next steps. It *accepts* $x$ if at least one of the possible computations accepts. It runs in time $t$ or in space $s$ if every possible computation does.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Know what a computable function is.

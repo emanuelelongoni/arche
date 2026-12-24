@@ -1,0 +1,27 @@
+id: ring.reduction.reciprocal
+kind: definition
+cluster: ring-reduction
+status: draft
+title: Reciprocal and self-reciprocal polynomials
+gist: A reciprocal reverses the coefficient list through the actual degree. A self-reciprocal polynomial is
+  unchanged.
+body: |-
+  Over an integral domain [[ring.forced.domain]] $D$, take a nonzero polynomial [[ring.content.polynomials]] $f=\sum_{i=0}^n a_iX^i$ with $a_n\ne0$ [[ring.poly.degree]]. Its **reciprocal** is
+  $$f_R=\sum_{i=0}^n a_iX^{n-i}.$$
+  Equivalently $f_R=X^n f(X^{-1})$. Indeed the term $a_iX^{-i}$ becomes $a_iX^{n-i}$ on multiplication by $X^n$, so no negative powers remain. Every nonzero constant has $n=0$ and is its own reciprocal. Set $0_R=0$. Call $f$ **self-reciprocal** if $f_R=f$. For nonzero $f$ this means $a_i=a_{n-i}$ throughout the list. Call $f$ **anti-reciprocal** if $f_R=-f$. Over $\mathbb Q$ the line $X-1$ reverses to $1-X$, so it is anti-reciprocal and is not self-reciprocal. In characteristic $2$ the two conditions coincide.
+
+  For example, over the integers $3X+2X^2$ has list $(0,3,2)$. Reversing gives $(2,3,0)$, so the reciprocal is $2+3X$. Its degree is only $1$, so reversing again gives $3+2X$. By contrast, the list $(2,5,2)$ reads the same in either direction, so $2+5X+2X^2$ is self-reciprocal.
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Take the degree before reversing the coefficient list.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Locate the last nonzero coefficient before reversing the list.
+- atom: ring.forced.domain
+  capability: read
+  reason: Reverse lists over a coefficient domain.

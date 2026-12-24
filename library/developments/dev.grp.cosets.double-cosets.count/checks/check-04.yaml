@@ -1,0 +1,31 @@
+id: dev.grp.cosets.double-cosets.count.check-04
+development: dev.grp.cosets.double-cosets.count
+about:
+  atom: grp.actions.stabilisers-conjugate
+capability: apply
+form: choice
+question: |-
+  Let $g' = agb$ with $a \in H$ and $b \in K$, so that $Hg'K = HgK$. Which subgroup is $H \cap g'Kg'^{-1}$, in every group and for all such $g$, $a$ and $b$?
+choice:
+  multiple: false
+  options:
+  - "$a\\,(H \\cap gKg^{-1})\\,a^{-1}$"
+  - "$H \\cap gKg^{-1}$, unchanged"
+  - "$b\\,(H \\cap gKg^{-1})\\,b^{-1}$"
+  - "$H \\cap aKa^{-1}$"
+  answer: [0]
+explanation: |-
+  Since $b \in K$ we have $bKb^{-1} = K$, so
+  $$g'Kg'^{-1} = a\,g\,(bKb^{-1})\,g^{-1}a^{-1} = a\,(gKg^{-1})\,a^{-1} .$$
+  Since $a \in H$ we have $H = aHa^{-1}$, and conjugation by $a$ is a bijection of $G$, so it carries an intersection to the intersection of the images:
+  $$H \cap g'Kg'^{-1} = aHa^{-1} \cap a\,(gKg^{-1})\,a^{-1} = a\,(H \cap gKg^{-1})\,a^{-1} .$$
+  The factor $b$ from $K$ has no effect, and the factor $a$ from $H$ conjugates the overlap inside $H$.
+
+  The overlap is not unchanged in general: in $S_3$ with $H = S_3$, $K = \lbrace e, (1\,2) \rbrace$, $g = e$ and $a = (1\,3)$, $b = e$, it moves from $\lbrace e, (1\,2) \rbrace$ to $\lbrace e, (2\,3) \rbrace$. The same instance refutes the third option, where conjugation by $b = e$ would leave it fixed. The fourth forgets $g$: with $a = b = e$ and $g = (1\,3)$ it gives $H \cap K = \lbrace e, (1\,2) \rbrace$ where the overlap is $\lbrace e, (2\,3) \rbrace$.
+lean:
+  path: lean/Arche/Developments/DoubleCosetsCount/Check04.lean
+  declaration: Arche.Developments.DoubleCosetsCount.Check04.certificate
+  scope: "Any group: for a in H and b in K, an element y lies in H ⊓ (agb)K(agb)⁻¹ if and only if y = a x a⁻¹ for some x in H ⊓ gKg⁻¹. Each of the three other options is refuted as an equality of sets by an instance in Equiv.Perm (Fin 3)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

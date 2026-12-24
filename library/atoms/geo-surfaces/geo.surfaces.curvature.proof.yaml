@@ -1,0 +1,48 @@
+id: geo.surfaces.curvature.proof
+kind: proof
+cluster: geo-surfaces
+status: draft
+title: Differentiate the normal
+gist: The derivatives of the unit normal lie in the tangent plane, and their products with the tangent vectors are
+  the second fundamental form.
+body: |-
+  *The idea*
+
+  From $\langle N,X_u\rangle=0$ one gets by differentiation $\langle N_u,X_u\rangle=-L$.
+
+  *The argument*
+
+  *Step 1.* The map $A$ exists and is self-adjoint. As $|N|=1$, $N_u$ and $N_v$ are perpendicular to $N$, so they lie in the tangent plane. Differentiation of $\langle N,X_u\rangle=0$ and $\langle N,X_v\rangle=0$ gives
+  $$\langle AX_u,X_u\rangle=L,\quad\langle AX_u,X_v\rangle=M=\langle AX_v,X_u\rangle,\quad\langle AX_v,X_v\rangle=P.$$
+
+  *Step 2.* The formulas for $K$ and $H$ hold. Let $a$ be the matrix of $A$ in the basis $X_u,X_v$. The first step says $\begin{pmatrix}E&F\\F&G\end{pmatrix}a=\begin{pmatrix}L&M\\M&P\end{pmatrix}$. Take determinants to get $K$. Multiply by the inverse matrix $\frac1{EG-F^2}\begin{pmatrix}G&-F\\-F&E\end{pmatrix}$ and take the trace to get $2H$.
+
+  *Step 3.* The claims on curves hold. Along $\gamma$ we have $\langle\gamma',N\rangle=0$ and $N'=-A\gamma'$. So $\langle\gamma'',N\rangle=-\langle\gamma',N'\rangle=\langle A\gamma',\gamma'\rangle$. By [[lin.spectral.real-spectral]] there are perpendicular unit eigenvectors $e_1,e_2$. Insert $\gamma'=e_1\cos\varphi+e_2\sin\varphi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.surfaces.curvature
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Find the principal directions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $A$ exists and is self-adjoint.
+  title: The shape operator
+- id: s2
+  output: The formulas for $K$ and $H$ hold.
+  title: The formulas
+  after:
+  - s1
+- id: s3
+  output: The claims on curves hold.
+  title: Curves
+  after:
+  - s1

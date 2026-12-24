@@ -1,0 +1,46 @@
+id: x.ana.optimisation.zigzag.solution
+kind: solution
+cluster: ana-optimisation
+status: draft
+title: The same picture on a smaller scale
+gist: After one step the point has the same form with one changed sign, so the course is a zigzag with a constant
+  factor.
+body: |-
+  *The answer*
+
+  With $q=\frac{L-m}{L+m}$ the points are $\bigl(\frac{q^k}m,\frac{(-q)^k}L\bigr)$, and $f$ falls by the factor $q^2$ in each step.
+
+  *The argument*
+
+  *Step 1.* If $(x,y)=c\bigl(\frac1m,\pm\frac1L\bigr)$, the next point is $qc\bigl(\frac1m,\mp\frac1L\bigr)$. The gradient is $c(1,\pm1)$. With the step $s$ the function is $\frac{c^2}2\Bigl(\frac{(1-sm)^2}m+\frac{(1-sL)^2}L\Bigr)$. Its derivative in $s$ is $\frac{c^2}2(-4+2s(m+L))$, so $s=\frac2{m+L}$. Then $1-sm=q$ and $1-sL=-q$.
+
+  *Step 2.* Conjugate gradients reach the minimum in two steps, because $n=2$. If $\frac Lm$ is large, $q$ is near $1$, and the zigzag needs about $\frac L{2m}$ steps to make the error $f$ smaller by the factor $e^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ana.optimisation.zigzag
+requires:
+- atom: ana.optimisation.conjugate
+  capability: read
+  reason: Compare conjugate gradients.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $(x,y)=c\bigl(\frac1m,\pm\frac1L\bigr)$, the next point is $qc\bigl(\frac1m,\mp\frac1L\bigr)$.
+  title: One step
+- id: s2
+  output: Conjugate gradients reach the minimum in two steps, because $n=2$.
+  title: Comparison
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Optimisation/Zigzag.lean
+  declaration: Arche.Lessons.Optimisation.Zigzag.zigzag
+  scope: Derives the exact ray minimizer, coordinates and objective ratio for the diagonal gradient (mx,Ly). Theorems
+    cg and count compute two conjugate-gradient updates directly and bound the real step threshold within one half
+    of L/(2m).

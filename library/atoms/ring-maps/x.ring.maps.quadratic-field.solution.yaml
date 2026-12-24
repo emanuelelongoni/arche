@@ -1,0 +1,73 @@
+id: x.ring.maps.quadratic-field.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Reduce to two rational coefficients
+gist: The values form the subfield of complex numbers $a+b\sqrt{-5}$ with rational $a,b$.
+body: |-
+  *The answer*
+
+  The set $K$ equals $\{a+bw:a,b\in\mathbb Q\}$ and is a subfield of $\mathbb C$. The essential check is division. Changing the sign of the $w$ term in a denominator makes the product of the two denominators rational and nonzero.
+
+  *The argument*
+
+  *Step 1.* Every value in $K$ is a quotient $(a+bw)/(c+dw)$ with rational coefficients and nonzero denominator. Since $w^2=-5$, each even power $w^{2n}$ equals $(-5)^n$ and each odd power $w^{2n+1}$ equals $(-5)^nw$. Summing terms of the two kinds reduces the numerator and denominator separately.
+
+  *Step 2.* The quotients are exactly the values $r+sw$ with rational $r,s$. Since $c,d$ cannot both vanish, $c^2+5d^2>0$. Multiplying numerator and denominator by $c-dw$ as in [[ring.maps.quadratic-field]] gives
+  $$\frac{a+bw}{c+dw}=\frac{ac+5bd}{c^2+5d^2}+\frac{bc-ad}{c^2+5d^2}w.$$
+  Conversely $r+sw$ comes from $r+sX$ divided by $1$.
+
+  *Step 3.* The values form a subfield of $\mathbb C$. Taking numerator $1$ in the same calculation puts the inverse of every nonzero value in $K$. Subtraction keeps both coefficients rational and
+  $$(a+bw)(c+dw)=(ac-5bd)+(ad+bc)w$$
+  gives closure under multiplication. The inherited laws include commutativity, and the distinct constants $0,1$ are in $K$, completing [[ring.witt.field]]. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.quadratic-field
+  capability: apply
+  reason: Use the conjugate calculation that gives rational coefficients for a quotient.
+- atom: ring.witt.field
+  capability: apply
+  reason: Close the subfield check with inverses and distinct constants.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: powers
+  title: Reduce polynomials
+  output: Every value in $K$ is a quotient $(a+bw)/(c+dw)$ with rational coefficients and nonzero denominator.
+- id: divide
+  title: Multiply by the conjugate
+  output: The quotients are exactly the values $r+sw$ with rational $r,s$.
+  after:
+  - powers
+- id: field
+  title: Check inverses and the ring laws
+  output: The values form a subfield of $\mathbb C$.
+  after:
+  - divide
+hypotheses:
+- hypothesis: The square of w is −5.
+  used_in:
+  - powers
+  - divide
+  - field
+- hypothesis: The coefficients are rational.
+  used_in:
+  - powers
+  - divide
+  - field
+- hypothesis: The denominator does not vanish at w.
+  used_in:
+  - divide
+  - field
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticEvaluation.lean
+  declaration: Arche.Rings.QuadraticEvaluation.quadraticField
+  scope: polynomialValue reduces monomials by parity. rationalize treats a general fraction, and fieldOfPairs
+    verifies the subfield axioms including inversion.
+solves: x.ring.maps.quadratic-field

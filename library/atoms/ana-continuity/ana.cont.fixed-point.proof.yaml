@@ -1,0 +1,44 @@
+id: ana.cont.fixed-point.proof
+kind: proof
+cluster: ana-continuity
+status: draft
+title: The graph crosses the diagonal
+gist: The difference between a point and its image changes its sign from one end to the other.
+body: |-
+  *The idea*
+
+  At the left end the image can only lie to the right, and at the right end only to the left. In between it must agree with the point.
+
+  *The argument*
+
+  *Step 1.* The function $g(x)=f(x)-x$ has a zero in $[a,b]$. It is continuous, $g(a)=f(a)-a\ge0$ and $g(b)=f(b)-b\le0$. If $a<b$, use [[ana.cont.intermediate]] with the value $0$. If $a=b$, both inequalities concern the same number, so $g(a)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.cont.fixed-point
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find a zero of the difference.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $g(x)=f(x)-x$ has a zero in $[a,b]$.
+  title: Look at the difference
+hypotheses:
+- hypothesis: The values of $f$ lie in $[a,b]$.
+  used_in:
+  - s1
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ContinuousFunctions/Intermediate.lean
+  declaration: Arche.Lessons.ContinuousFunctions.Intermediate.fixedPoint
+  scope: The difference from the identity has opposite weak endpoint signs for a continuous interval self-map. The
+    supremum proof gives a zero on a nondegenerate interval and the endpoint inequalities settle the singleton.

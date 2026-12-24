@@ -1,0 +1,38 @@
+id: top.sheaves.partition.proof
+kind: proof
+cluster: top-sheaves
+status: draft
+title: Average over the first index
+gist: Functions that add up to one turn a family of local solutions into a global formula.
+body: |-
+  *The idea*
+
+  Let $n=1$. We look for $g_i$ with $f_{ij}=g_j-g_i$. For each fixed $k$ the functions $f_{ki}$ would do on $U_k$, since $f_{kj}-f_{ki}=f_{ij}$ there. Take a weighted average over $k$.
+
+  *The argument*
+
+  *Step 1.* There are continuous functions $\chi_k:X\to[0,1]$ with $\sum_k\chi_k=1$ such that $\chi_k$ is $0$ on a neighbourhood of every point outside $U_k$. Let $a_k(x)=\min(1,d(x,X\setminus U_k))$, with $a_k=1$ if $U_k=X$. Then $a=\max_ka_k>0$ everywhere. Let $b_k=\max(0,a_k-\frac12a)$. If $a_k(x)=0$, then $b_k=0$ near $x$. At each point some $b_k$ is positive. Let $\chi_k=\frac{b_k}{\sum_lb_l}$.
+
+  *Step 2.* Every cocycle $f$ of degree $n\ge1$ is $\delta g$ with $g_{i_1\ldots i_n}=\sum_k\chi_kf_{ki_1\ldots i_n}$. The function $\chi_kf_{ki_1\ldots i_n}$ is defined on $U_k\cap U_{i_1\ldots i_n}$, and extended by $0$ it is continuous on $U_{i_1\ldots i_n}$ by the first step. From $\delta f=0$ for the indices $k,i_0,\ldots,i_n$ we get
+  $$f_{i_0\ldots i_n}=\sum_{l=0}^n(-1)^lf_{ki_0\ldots\widehat{i_l}\ldots i_n}\quad\text{on }U_k\cap U_{i_0\ldots i_n}.$$
+  Multiply by $\chi_k$ and add over $k$. On the left we get $f_{i_0\ldots i_n}$, and on the right $(\delta g)_{i_0\ldots i_n}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: top.sheaves.partition
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are continuous functions $\chi_k:X\to[0,1]$ with $\sum_k\chi_k=1$ such that $\chi_k$ is $0$ on a
+    neighbourhood of every point outside $U_k$.
+  title: A partition of unity
+- id: s2
+  output: Every cocycle $f$ of degree $n\ge1$ is $\delta g$ with $g_{i_1\ldots i_n}=\sum_k\chi_kf_{ki_1\ldots i_n}$.
+  title: The formula
+  after:
+  - s1

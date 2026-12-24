@@ -2,8 +2,9 @@ id: ring.forced.descent
 kind: statement
 cluster: forced-maps
 status: draft
-body: For a two-sided ideal I of R and a ring map f from R to S there exists a unique ring map g from
-  R/I to S with g ∘ π = f exactly when I ⊆ ker f.
+body: For a two-sided ideal I of R and a ring map f from R to S there exists a unique ring map g from R/I to S with
+  g ∘ π = f exactly when I ⊆ ker f. Here $R$ and $S$ have identities, both maps preserve identities, and $\pi(r)=r+I$
+  is the quotient projection. Thus the condition says that every element of $I$ goes to $0_S$.
 source:
   path: library/sources/R.p073-076.maps.json
   part: descent
@@ -19,3 +20,8 @@ requires:
 - atom: cat.quotients.triangle
   capability: read
   reason: Read the equality of composites.
+- atom: ring.forced.map
+  capability: read
+  reason: Require preservation of the identity by the proposed factor.
+title: Factoring a ring map through a quotient
+gist: A ring map factors uniquely through the quotient by an ideal exactly when it kills that ideal.

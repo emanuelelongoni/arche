@@ -1,0 +1,22 @@
+id: nt.approx.convergents
+kind: statement
+cluster: nt-approximation
+status: draft
+title: How close the convergents are
+gist: Each convergent is nearer than one over the product of its own denominator and the next.
+body: |-
+  Let $\alpha$ be irrational, with the notation of [[nt.approx.continued-fraction]]. For every $k\ge0$:
+
+  (a) $p_kq_{k-1}-p_{k-1}q_k=(-1)^{k-1}$. In particular $p_k$ and $q_k$ have no common prime divisor.
+
+  (b) $\alpha=\dfrac{\alpha_{k+1}p_k+p_{k-1}}{\alpha_{k+1}q_k+q_{k-1}}$.
+
+  (c) $\Bigl|\alpha-\dfrac{p_k}{q_k}\Bigr|<\dfrac1{q_kq_{k+1}}$. The convergents are smaller than $\alpha$ for even $k$ and larger for odd $k$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: Know the convergents.

@@ -1,0 +1,68 @@
+id: lin.operator.primary.proof
+kind: proof
+cluster: lin-operator
+status: draft
+title: Splitting off one prime at a time
+gist: Powers of different primes are coprime, so the case of two factors can be repeated.
+body: |-
+  *The idea*
+
+  The powers $p_i^{e_i}$ are coprime in pairs, and one of them is coprime to the product of the others. So the space can be cut once for each prime.
+
+  *The argument*
+
+  *Step 1.* The space is $V_1\oplus\cdots\oplus V_k$ and each $V_i$ is invariant under $T$. More generally $\ker f(T)=V_1\oplus\cdots\oplus V_k$, by induction on $k$. For $k=0$ we have $f=1$, and both sides are $\{0\}$. For $k\ge1$ the polynomials $p_1^{e_1}\cdots p_{k-1}^{e_{k-1}}$ and $p_k^{e_k}$ have no common irreducible factor, so they are coprime. By [[lin.operator.coprime-kernels]] the kernel of $f(T)$ is the direct sum of the kernels that belong to them, and $V_k$ is one of these. The induction hypothesis splits the other. Here $f(T)=0$, so the kernel is $V$.
+
+  *Step 2.* If $f$ is the minimal polynomial, the restriction of $T$ to $V_i$ has the minimal polynomial $p_i^{e_i}$. This polynomial vanishes at the restriction, so the minimal polynomial there is $p_i^{d_i}$ with $0\le d_i\le e_i$. The product $p_1^{d_1}\cdots p_k^{d_k}$ vanishes at $T$, because it kills every $V_i$. So it is divisible by $f$, and $d_i=e_i$ for all $i$. Since $e_i\ge1$, the minimal polynomial on $V_i$ is not $1$, and $V_i\ne\{0\}$. $\blacksquare$
+
+  *Remarks*
+
+  This is the Chinese remainder theorem seen from the side of the operator. The remainders of a polynomial modulo the $p_i^{e_i}$ determine what it does on the pieces $V_i$, and they can be prescribed independently [[ring.crt.family]].
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.primary
+requires:
+- atom: lin.operator.coprime-kernels
+  capability: apply
+  reason: Split off the kernel belonging to one prime.
+- atom: lin.charpoly.polynomials
+  capability: apply
+  reason: Use that the minimal polynomial divides every polynomial that vanishes at $T$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The space is $V_1\oplus\cdots\oplus V_k$ and each $V_i$ is invariant under $T$.
+  title: Decompose the space
+- id: s2
+  output: If $f$ is the minimal polynomial, the restriction of $T$ to $V_i$ has the minimal polynomial $p_i^{e_i}$.
+  title: The minimal polynomial on a piece
+  after:
+  - s1
+hypotheses:
+- hypothesis: The $p_i$ are different monic irreducible polynomials.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The exponents $e_i$ are at least $1$.
+  used_in:
+  - s2
+- hypothesis: $f(T)=0$.
+  used_in:
+  - s1
+- hypothesis: $f$ is the minimal polynomial, in part (b).
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Operator/Coprime.lean
+  declaration: Arche.Lessons.Operator.Coprime.primary
+  scope: Induction on the finite product gives independent invariant kernels spanning the whole space. The product
+    of the restricted minimal polynomials annihilates the space, forcing each full prime power by divisibility and
+    proving nonvanishing of every piece.

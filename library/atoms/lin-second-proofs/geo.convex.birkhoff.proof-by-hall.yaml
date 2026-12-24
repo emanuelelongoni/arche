@@ -1,0 +1,41 @@
+id: geo.convex.birkhoff.proof-by-hall
+kind: proof
+cluster: lin-second-proofs
+status: draft
+title: Take out one permutation after the other
+gist: Hall's theorem finds a permutation at whose places all entries are positive, and a multiple of its matrix
+  is subtracted.
+body: |-
+  *The idea*
+
+  A doubly stochastic matrix has so many positive entries that one can choose one in each row, in different columns.
+
+  *The argument*
+
+  *Step 1.* Let $A=(a_{ij})$ be an $n\times n$ matrix with entries $\ge0$ in which all rows and columns have the same sum $r>0$. There is a permutation $\sigma$ with $a_{i\sigma(i)}>0$ for all $i$. For a row $i$ let $N(i)$ be the set of the columns $j$ with $a_{ij}>0$. Let $S$ be a set of rows. The sum of all entries in these rows is $r|S|$. All of it stands in the columns of $N(S)$, whose entries have the sum $r|N(S)|$. So $|N(S)|\ge|S|$. By [[comb.order.hall]] one can choose different columns $\sigma(i)\in N(i)$.
+
+  *Step 2.* $A$ is a sum $\sum_kt_kP_k$ of permutation matrices $P_k$ with factors $t_k>0$. For $r=1$ this is the theorem, since the sum of a row gives $\sum t_k=1$. We use induction on the number of positive entries. Let $\sigma$ be as in the first step, $P$ its matrix, and $t=\min_ia_{i\sigma(i)}$. Then $A-tP$ has entries $\ge0$, all rows and columns have the sum $r-t$, and there is at least one more entry $0$. If $r=t$, then $A=tP$. Otherwise the induction hypothesis applies to $A-tP$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.convex.birkhoff
+requires:
+- atom: comb.order.hall
+  capability: apply
+  reason: Find a permutation in the positive entries.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $A=(a_{ij})$ be an $n\times n$ matrix with entries $\ge0$ in which all rows and columns have the same
+    sum $r>0$.
+  title: A permutation in the positive entries
+- id: s2
+  output: $A$ is a sum $\sum_kt_kP_k$ of permutation matrices $P_k$ with factors $t_k>0$.
+  title: Subtraction
+  after:
+  - s1

@@ -1,0 +1,26 @@
+id: mod.homological.false-order.witness
+kind: witness
+cluster: mod-homological
+status: draft
+title: A plane and a line
+gist: Three polynomials form a regular sequence in one order but not in another one.
+body: |-
+  Let $k$ be a field and $M=S=k[x,y,z]$. The sequence $x,\ y(1-x),\ z(1-x)$ is regular: $x$ is not a zero divisor in $S$; modulo $x$ the ring is $k[y,z]$, and the other two elements become $y$ and $z$.
+
+  The sequence $y(1-x),\ z(1-x),\ x$ is not regular. We have $z(1-x)\cdot y=z\cdot y(1-x)$, which is $0$ modulo $y(1-x)$. But $y$ is not a multiple of $y(1-x)$. So the second element is a zero divisor modulo the first one.
+
+  *What is true*
+
+  The Koszul complexes for both orders are isomorphic, so its homology vanishes in positive degrees for both. If $S$ is graded, $M$ is a graded module with finitely many generators and the $x_i$ are homogeneous of positive degree, then conversely the vanishing implies that the sequence is regular. So in this case the order does not matter.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: mod.homological.false-order
+requires:
+- atom: mod.homological.false-order
+  capability: read
+  reason: Test the claim on polynomials in three variables.
+parts:
+- id: what-is-true
+  title: What is true

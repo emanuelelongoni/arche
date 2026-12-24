@@ -1,0 +1,43 @@
+id: comb.count.binomial-theorem.proof-by-induction
+kind: proof
+cluster: comb-counting
+status: draft
+title: One factor at a time
+gist: Another factor x + y combines neighbouring coefficients by Pascal's rule.
+body: |-
+  *The idea*
+
+  Multiply the formula for $n$ by $x+y$. Each power of $x$ now arises in two ways.
+
+  *The argument*
+
+  *Step 1.* The formula for $n$ implies the formula for $n+1$; for $n=0$ it says $1=1$. We have
+  $$(x+y)^{n+1}=\sum_{k=0}^n\binom nkx^{k+1}y^{n-k}+\sum_{k=0}^n\binom nkx^ky^{n+1-k}.$$
+  For $1\le k\le n$ the coefficient of $x^ky^{n+1-k}$ is $\binom n{k-1}+\binom nk=\binom{n+1}k$ by [[comb.count.pascal]]. The coefficients of $x^{n+1}$ and $y^{n+1}$ are $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.binomial-theorem
+requires:
+- atom: comb.count.pascal
+  capability: apply
+  reason: Add two neighbouring binomial coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula for $n$ implies the formula for $n+1$; for $n=0$ it says $1=1$.
+  title: One more factor
+hypotheses:
+- hypothesis: $xy=yx$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Counting/Binomial.lean
+  declaration: Arche.Lessons.Counting.Binomial.inductionFormula
+  scope: Multiply the induction formula for commuting ring elements by the next factor, separate the endpoints and
+    combine adjacent terms by Pascal’s recurrence.

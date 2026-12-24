@@ -1,0 +1,35 @@
+id: logic.complexity.polynomials.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: Values instead of coefficients
+gist: A product of values needs only one multiplication for each point.
+body: |-
+  *The idea*
+
+  A polynomial of degree less than $n$ is determined by its values at the $n$-th roots of unity.
+
+  *The argument*
+
+  *Step 1.* The bound holds. Let $n=2^r$ be the smallest power of two with $n\ge2m$, so $n\le4m$. Regard the coefficients of $f$, $g$ and $h=fg$ as functions on $\mathbb Z/n$, filled up with zeros. Then $\hat f(k)=f(\zeta^{-k})$ with $\zeta=e^{2\pi i/n}$, and similarly for $g$ and $h$. So $\hat h(k)=\hat f(k)\hat g(k)$. By [[ana.finfourier.fast]] the computation of $\hat f$ and $\hat g$ needs at most $3r2^r$ operations together. Then one needs $n$ multiplications. By [[ana.finfourier.transform]] $h(x)=\frac1n\sum_k\hat h(k)\zeta^{kx}$. This is the transform of $\hat h$ at $-x$, divided by $n$. It needs at most $\frac32r2^r+n$ operations. Altogether there are at most $\frac92rn+2n$ operations, and $r\le2+\log_2m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.complexity.polynomials
+requires:
+- atom: ana.finfourier.fast
+  capability: apply
+  reason: Compute values at roots of unity quickly.
+- atom: ana.finfourier.transform
+  capability: apply
+  reason: Recover the coefficients from the values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The bound holds.
+  title: Three transforms

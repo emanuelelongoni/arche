@@ -1,0 +1,52 @@
+id: prob.brownian.dirichlet.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: From sphere to sphere
+gist: Watch the path only when it leaves a ball around the last watched point, where the exit point is uniformly
+  distributed.
+body: |-
+  *The idea*
+
+  A Brownian motion that starts at the centre of a ball leaves it at a uniformly distributed point of the sphere, since all directions are equal. This fits the mean value property.
+
+  *The argument*
+
+  As the first coordinate leaves each bounded interval, $\tau<\infty$ almost surely.
+
+  *Step 1.* Let $\sigma$ be the first time with $|B_\sigma|=r$. Then $\frac1rB_\sigma$ is uniformly distributed on the unit sphere. For orthogonal $O$ the process $OB$ is a Brownian motion with the same $\sigma$. So the distribution of $B_\sigma$ is invariant under all rotations, and there is only one such probability measure on the sphere.
+
+  *Step 2.* Let $S_0=x$ and $\sigma_0=0$. If $S_k=x+B_{\sigma_k}$ is defined, let $r_k$ be half of its distance from the complement of $U$, and let $\sigma_{k+1}$ be the first time after $\sigma_k$ at which the path has the distance $r_k$ from $S_k$. Then $E\,u(S_k)=u(x)$ for all $k$. By [[prob.brownian.markov]] and the first step, given the path up to $\sigma_k$, the point $S_{k+1}$ is uniformly distributed on the sphere with the centre $S_k$ and the radius $r_k$. By the mean value property the mean of $u(S_{k+1})$ under this condition is $u(S_k)$.
+
+  *Step 3.* We have $S_k\to x+B_\tau$ almost surely. The $\sigma_k$ increase and are at most $\tau$, so they converge to some $\sigma\le\tau$, and $S_k\to x+B_\sigma$. As $|S_{k+1}-S_k|=r_k$, $r_k\to0$. So $x+B_\sigma\notin U$, and $\sigma=\tau$. As $u$ is bounded and continuous on $\overline U$, $E\,u(S_k)\to E\,u(x+B_\tau)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.brownian.dirichlet
+requires:
+- atom: prob.brownian.markov
+  capability: apply
+  reason: Start afresh at each observation.
+- atom: ana.pde.mean-value
+  capability: apply
+  reason: Replace mean values over spheres by the value in the centre.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\sigma$ be the first time with $|B_\sigma|=r$.
+  title: The exit from a ball
+- id: s2
+  output: Let $S_0=x$ and $\sigma_0=0$.
+  title: A chain of points
+  after:
+  - s1
+- id: s3
+  output: We have $S_k\to x+B_\tau$ almost surely.
+  title: The limit
+  after:
+  - s2

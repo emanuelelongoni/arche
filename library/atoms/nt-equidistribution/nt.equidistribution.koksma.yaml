@@ -1,0 +1,21 @@
+id: nt.equidistribution.koksma
+kind: statement
+cluster: nt-equidistribution
+status: draft
+title: Discrepancy and numerical integration
+gist: The error of an average over points is at most the unevenness of the points times the variation of the function.
+body: |-
+  Let $x_1,\ldots,x_N\in[0,1)$. For $0\le x\le1$ let $\Delta(x)=\frac1N\#\{n:x_n<x\}-x$. The *discrepancy* of the points is
+  $$D_N=\sup_{0\le a<b\le1}\Bigl|\frac1N\#\{n:a\le x_n<b\}-(b-a)\Bigr|=\sup_{a<b}|\Delta(b)-\Delta(a)|.$$
+
+  (Koksma) For every continuously differentiable $f:[0,1]\to\mathbb R$
+  $$\Bigl|\frac1N\sum_{n=1}^Nf(x_n)-\int_0^1f(x)\,dx\Bigr|\le\sup|\Delta|\cdot\int_0^1|f'(x)|\,dx\le D_N\int_0^1|f'(x)|\,dx.$$
+  A sequence in $[0,1)$ is equidistributed modulo $1$ if and only if the discrepancy of its first $N$ points tends to $0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.parts
+  capability: read
+  reason: Know integration by parts.

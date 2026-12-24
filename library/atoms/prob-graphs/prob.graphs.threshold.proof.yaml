@@ -1,0 +1,44 @@
+id: prob.graphs.threshold.proof
+kind: proof
+cluster: prob-graphs
+status: draft
+title: Put several random graphs on top of each other
+gist: The union of independent random graphs is a random graph, and it has the property if one of them has it.
+body: |-
+  *The idea*
+
+  A union of $m$ independent copies of $G(n,p)$ is a random graph $G(n,q)$ with $1-q=(1-p)^m$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $p\le q<1$ and $1-q=(1-p)(1-r)$. The union of independent $G(n,p)$ and $G(n,r)$ is $G(n,q)$. If the first graph has the property, so has the union. For $q=1$ the graph is complete, and it has $A$ if any graph has.
+
+  *Step 2.* If $m\ge1$ is an integer and $mp\le1$, then $P(G(n,mp)\notin A)\le P(G(n,p)\notin A)^m$. The union of $m$ independent copies of $G(n,p)$ is $G(n,q)$ with $q=1-(1-p)^m\le mp$. If it does not have $A$, none of the copies has $A$. Use (a).
+
+  *Step 3.* Part (b) holds. The probability $P(G(n,p)\in A)$ is a polynomial in $p$ with the value $0$ at $p=0$ and $1$ at $p=1$, since $A$ is nontrivial. So $p^*$ exists. Let $m\ge1$. If $p\ge mp^*$, then $P(G(n,p)\notin A)\le2^{-m}$ by the second step. If $p\le\frac{p^*}m$, then
+  $$\tfrac12=P(G(n,p^*)\notin A)\le P(G(n,p)\notin A)^m,$$
+  so $P(G(n,p)\notin A)\ge2^{-1/m}$. For $m\to\infty$ the bounds tend to $0$ and $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.graphs.threshold
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: More edges
+- id: s2
+  output: If $m\ge1$ is an integer and $mp\le1$, then $P(G(n,mp)\notin A)\le P(G(n,p)\notin A)^m$.
+  title: Unions
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The threshold
+  after:
+  - s2

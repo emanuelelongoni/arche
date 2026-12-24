@@ -1,0 +1,69 @@
+id: ring.artinian.product-associate.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Assembling a tuple of units
+gist: Choosing a unit multiplier in each coordinate yields a unit multiplier in the whole product.
+body: |-
+  *The idea*
+
+  The multipliers witnessing divisibility need not themselves be units. Each factor lets us replace its multiplier independently because multiplying tuples never mixes coordinates.
+
+  *The argument*
+
+  *Step 1.* $a_i$ and $b_i$ divide each other in every $R_i$. By [[ring.factors.associates]] write $b=ra$ and $a=sb$. Multiplication is coordinatewise, hence $$b_i=r_i a_i,\qquad a_i=s_i b_i.$$
+
+  *Step 2.* A unit $u$ satisfies $b=ua$. Because $R_i$ is strongly associate [[ring.factors.strongly-associate]], choose $u_i\in R_i^\times$ with $b_i=u_i a_i$. Taking $u=(u_i)_i$ gives $b=ua$, and $$u(u_i^{-1})_i=(1_{R_i})_i$$ in either order, so $u$ is a unit [[ring.local]]. For no factors the unique empty tuple serves as both unit and inverse. $\blacksquare$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 18
+  last: 18
+references: []
+requires:
+- atom: ring.factors.strongly-associate
+  capability: apply
+  reason: Choose a unit multiplier for each coordinate pair.
+- atom: ring.factors.associates
+  capability: read
+  reason: Project the two multiplier equations separately.
+- atom: ring.local
+  capability: read
+  reason: Check that a tuple of inverses gives an inverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Project the equations
+  output: $a_i$ and $b_i$ divide each other in every $R_i$.
+  after: []
+- id: s2
+  title: Assemble the inverses
+  output: A unit $u$ satisfies $b=ua$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
+  declaration: Arche.ArtinianProducts.productStrong
+  scope: Projects via congrFun, chooses factor units, then Pi.isUnit_iff and funext assemble the result.
+    Also valid for arbitrary index types.
+proves: ring.artinian.product-associate
+hypotheses:
+- hypothesis: Mutual divisibility in the coordinatewise product of commutative rings with identity.
+  used_in:
+  - s1
+- hypothesis: Each factor is strongly associate.
+  used_in:
+  - s2
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: Project both divisibility equations onto each factor.
+  span:
+  - s1
+- atom: tech.read-invariants-of-a-product-factorwise
+  citation: Combine units using their coordinate inverses.
+  span:
+  - s2

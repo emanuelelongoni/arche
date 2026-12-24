@@ -3,15 +3,23 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the factorisation through a transversal.**
+  *The idea*
 
-  *Idea.* The coset containing $g$ picks out $t$; then $h = t^{-1} g$ is forced.
+  Let $H$ be a subgroup of a group $G$ and $T$ a subset of $G$. The coset containing $g$ picks out $t$; then $h = t^{-1} g$ is forced.
 
-  *(i) implies (ii).* Let $T$ be a left transversal and $g \in G$. The element $g$ lies in exactly one left coset $C$ ([[grp.cosets.coset]]), and $T$ contains exactly one element $t$ of $C$. Then $C = tH$, since $t \in C$ ([[grp.cosets.coset-equality]]), so $g = th$ for some $h \in H$. If also $g = t'h'$ with $t' \in T$ and $h' \in H$, then $g$ lies in $tH$ and in $t'H$, so these cosets are equal; then $t$ and $t'$ are elements of $T$ in one left coset, so $t = t'$, and cancelling $t$ from $th = th'$ gives $h = h'$.
+  *The argument*
 
-  *(ii) implies (i).* Let $C = gH$ be a left coset. Write $g = th$; then $t = g h^{-1} \in gH = C$, so $T$ meets $C$. If $t, t' \in T$ both lie in $C$, then $t' \in tH$, say $t' = t k$ with $k \in H$. Then $t'$ has the two factorisations $t' \cdot e$ and $t \cdot k$, so by uniqueness $t' = t$. So $T$ meets each left coset exactly once.
+  *Step 1.* For a left transversal $T$, every $g \in G$ is $th$ with $t\in T$ and $h\in H$. The element $g$ lies in exactly one left coset $C$ ([[grp.cosets.coset-partitions]]), and $T$ contains exactly one element $t$ of $C$. Then $C = tH$, since $t \in C$ ([[grp.cosets.coset-equality]]), so $g = th$ for some $h \in H$.
 
-  The map $t \mapsto tH$ from $T$ to $G/H$ is surjective because $T$ meets every coset, and injective because distinct elements of $T$ lie in distinct cosets. The statement for right transversals is the mirror image. $\blacksquare$
+  *Step 2.* This factorisation is unique. If also $g = t'h'$ with $t' \in T$ and $h' \in H$, then $g$ lies in $tH$ and in $t'H$, so these cosets are equal. Then $t$ and $t'$ are elements of $T$ in one left coset, so $t = t'$, and cancelling $t$ from $th = th'$ gives $h = h'$.
+
+  *Step 3.* Conversely, suppose every $g \in G$ is $th$ with $t \in T$ and $h \in H$ in exactly one way. Then $T$ meets every left coset. Let $C = gH$ be a left coset and write $g = th$; then $t = g h^{-1} \in gH = C$.
+
+  *Step 4.* Under the same assumption, $T$ meets each left coset in only one element. Let $t' \in T$ also lie in $C = gH$. Then $t'^{-1} g \in H$ ([[grp.cosets.coset-equality]]), so $g = t' \cdot (t'^{-1} g)$ is a factorisation of $g$ with first factor $t'$. Since $g = th$ is another, uniqueness forces $t' = t$.
+
+  *Step 5.* For a left transversal $T$, the map $t\mapsto tH$ is a bijection from $T$ onto $G/H$. It is surjective because $T$ meets every coset, and injective because distinct elements of $T$ lie in distinct cosets.
+
+  *Step 6.* A subset $T$ is a right transversal exactly when every $g \in G$ is $ht$ with $h \in H$ and $t \in T$ in exactly one way. This is the mirror image of Steps 1 to 4: take $t$ in $Hg$ and put $h = g t^{-1}$; conversely each expression $g = ht$ gives $t = h^{-1} g \in Hg$, and two elements of $T$ in $Hg$ would give two expressions of $g$. $\blacksquare$
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 305
@@ -26,6 +34,7 @@ scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.coset-equality
+- grp.cosets.coset-partitions
 annotations:
   uses_note:
   - '[[grp.cosets.coset]], [[grp.cosets.coset-equality]].'
@@ -38,3 +47,69 @@ requires:
 - atom: grp.cosets.coset-partitions
   capability: apply
   reason: Each group element belongs to precisely one left or right coset.
+title: Reading coordinates from representatives
+gist: One point per coset is equivalent to a unique expression as a representative times a subgroup element.
+steps:
+- id: s1
+  output: For a left transversal $T$ every $g$ is $th$ with $t\in T$, $h\in H$.
+- id: s2
+  output: If $T$ is a left transversal and $th=t'h'$ with $t,t'\in T$ and $h,h'\in H$, then $t=t'$ and $h=h'$.
+  after:
+  - s1
+- id: s3
+  output: If every $g\in G$ is uniquely $th$ with $t\in T$ and $h\in H$, then $T$ meets every left coset.
+- id: s4
+  output: Unique factorisation in $TH$ implies that $T$ meets each left coset in at most one element.
+  after:
+  - s3
+- id: s5
+  output: For a left transversal $T$, the map $t\mapsto tH$ is a bijection from $T$ onto $G/H$.
+  after:
+  - s3
+  - s4
+- id: s6
+  output: $T$ is a right transversal exactly when every $g\in G$ is uniquely $ht$ with $h\in H$ and $t\in T$.
+hypotheses:
+- hypothesis: $H$ is a subgroup of $G$.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+- hypothesis: $G$ is a group.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s6
+- hypothesis: $T$ meets each left coset once in the forward implication.
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: Each element has a unique factorisation in the reverse implication.
+  used_in:
+  - s3
+  - s4
+- hypothesis: Finiteness of the group or index.
+  used_in: []
+  note: Neither is assumed.
+techniques:
+- atom: tech.choose-a-transversal
+  citation: The unique point in each coset is the first coordinate of the factorisation.
+  span: whole
+parts:
+- id: idea
+  title: The idea
+  reason: Membership of the coset determines the candidate representative.
+- id: argument
+  title: The argument
+  reason: The two uniqueness arguments establish the equivalence before the bijection is read off.
+lean:
+  path: lean/Arche/Lessons/Cosets/Cosets.lean
+  declaration: Arche.Lessons.Cosets.BasicCosets.leftTransversalIffFactorisation
+  scope: Both directions on the left, rightTransversalIffFactorisation on the right, and transversalToLeftCosets
+    for the bijection.

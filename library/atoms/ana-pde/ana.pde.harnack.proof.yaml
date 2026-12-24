@@ -1,0 +1,45 @@
+id: ana.pde.harnack.proof
+kind: proof
+cluster: ana-pde
+status: draft
+title: Bound the weights
+gist: The largest and the smallest weight in Poisson's formula give the two bounds, and a chain of balls connects
+  distant points.
+body: |-
+  *The idea*
+
+  For $|x|=r<1$ the distance $|x-\theta|$ lies between $1-r$ and $1+r$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $a=0$ first, and let $r<R'<R$. The function $u(R'y)$ is continuous for $|y|\le1$ and harmonic for $|y|<1$. For $|y|=s=\frac r{R'}$ we have $\frac{1-s^2}{(1+s)^n}\le nv_nP(y,\theta)\le\frac{1-s^2}{(1-s)^n}$. Multiply by $u(R'\theta)\ge0$ and integrate. By the formula for $y=0$ the average of $u(R'\theta)$ is $u(0)$. So $\frac{1-s}{(1+s)^{n-1}}u(0)\le u(x)\le\frac{1+s}{(1-s)^{n-1}}u(0)$. Insert $s=\frac r{R'}$ and let $R'\to R$.
+
+  *Step 2.* Part (b) holds. For each $a\in U$ choose $R_a>0$ with $B(a,R_a)\subseteq U$, and let $B_a=B(a,\frac{R_a}2)$. By (a) there is a constant $c$, which depends only on $n$, with $u(x)\le c\,u(y)$ for all $x,y\in B_a$. Finitely many of these balls cover $K$. Their centres can be connected by paths in $U$, and each path is covered by finitely many balls $B_a$. So there is a finite connected set of such balls that contains $K$. Any two points of $K$ are connected by a chain of at most $N$ of these balls, in which neighbours have a common point. So $u(x)\le c^N u(y)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.harnack
+requires:
+- atom: ana.pde.poisson-ball
+  capability: apply
+  reason: Bound a value by the value at the centre.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One ball
+- id: s2
+  output: Part (b) holds.
+  title: Chains of balls
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Pde/Harnack.lean
+  declaration: Arche.Lessons.Pde.Harnack.harnack
+  scope: Both sharp inequalities and the uniform compact comparison. The proof integrates the kernel bounds on smaller
+    balls, passes to the radius limit and chains comparisons along finitely covered paths between centres.

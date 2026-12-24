@@ -1,0 +1,20 @@
+id: ring.characteristic.divisibility
+kind: statement
+cluster: ring-identities
+status: draft
+title: Which integers annihilate one?
+gist: The multiples of the characteristic describe every integer that kills one.
+body: Let $R$ be a ring of characteristic $c$ and $n$ any integer. Then $n1=0$ if and only if $c\mid n$, with
+  $0\mid n$ meaning $n=0$.
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: state
+  reason: Use the positive minimum or the zero convention according to the characteristic.
+relations:
+- relation: specialises
+  target: grp.foundations.exponent-divisibility-criterion
+  reason: Use the additive group of the ring and take the element to be one.

@@ -1,0 +1,21 @@
+id: lin.positive.markov
+kind: definition
+cluster: lin-positive
+status: draft
+title: Stochastic matrices and stationary distributions
+gist: A matrix of transition probabilities moves a distribution one step, and some distributions stay where they
+  are.
+body: |-
+  Let $S$ be a finite nonempty set, whose elements are called *states*. A *stochastic matrix* on $S$ is a real matrix $P=(p_{xy})_{x,y\in S}$ with $p_{xy}\ge0$ and $\sum_yp_{xy}=1$ for every $x$. The number $p_{xy}$ is the probability to go from $x$ to $y$ in one step.
+
+  A *distribution* on $S$ is a row $\mu=(\mu_x)$ of numbers $\mu_x\ge0$ with $\sum_x\mu_x=1$. After one step it becomes the distribution $\mu P$, and after $k$ steps $\mu P^k$. A distribution $\pi$ is *stationary* if $\pi P=\pi$.
+
+  For a real row $z$ let $\|z\|_1=\sum_x|z_x|$. Then $\|zP\|_1\le\|z\|_1$, because $\sum_y\bigl|\sum_xz_xp_{xy}\bigr|\le\sum_x|z_x|\sum_yp_{xy}$. Products of stochastic matrices are stochastic.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.pivot.product
+  capability: read
+  reason: Multiply a row by a matrix.

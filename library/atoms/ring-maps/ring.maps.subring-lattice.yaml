@@ -1,0 +1,19 @@
+id: ring.maps.subring-lattice
+kind: statement
+cluster: ring-maps
+status: draft
+title: Subrings ordered by inclusion
+gist: Intersections give both the meet and a way to construct the join.
+body: |-
+  For a ring $R$ with identity, its subrings ordered by inclusion form a complete lattice. The meet of any family is its intersection, with empty intersection $R$. Its join is the intersection of all subrings containing every member of the family.
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.roman
+  capability: read
+  reason: Specify which subrings occur in the inclusion order.
+- atom: grp.order.intersection-structure
+  capability: read
+  reason: Read the meet and join of a family of subsets.

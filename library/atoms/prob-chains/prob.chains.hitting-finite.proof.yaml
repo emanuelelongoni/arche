@@ -1,0 +1,45 @@
+id: prob.chains.hitting-finite.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: A chance in every block of steps
+gist: In each block of a fixed length there is a positive chance to arrive, whatever has happened before.
+body: |-
+  *The idea*
+
+  If one fails in one block, the next block offers the same chance again.
+
+  *The argument*
+
+  *Step 1.* There are $n\ge1$ and $\varepsilon>0$ with $P_x(T\le n)\ge\varepsilon$ for all $x$. For each of the finitely many $x$ there is a time at which $A$ is reached with positive probability. Let $n$ be the largest of these times, but at least $1$, and $\varepsilon$ the least of the probabilities.
+
+  *Step 2.* We have $P_x(T>jn)\le(1-\varepsilon)^j$, and the claim follows. By [[prob.chains.steps]] (b) $P_x(T>(j+1)n)\le(1-\varepsilon)P_x(T>jn)$: sum over the state at time $jn$. For $jn\le t<(j+1)n$ use $P_x(T>t)\le P_x(T>jn)$. For $\varepsilon<1$ let $\theta=(1-\varepsilon)^{1/n}$ and $c=\frac1{1-\varepsilon}$. For $\varepsilon=1$ any $\theta$ with $0<\theta<1$ and $c=\theta^{-n}$ will do. The sum of $c\,\theta^t$ is finite. For the first $t\ge1$ make one step and start afresh. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.chains.hitting-finite
+requires:
+- atom: prob.chains.steps
+  capability: apply
+  reason: Start the chain afresh at the beginning of each block.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $n\ge1$ and $\varepsilon>0$ with $P_x(T\le n)\ge\varepsilon$ for all $x$.
+  title: One block
+- id: s2
+  output: We have $P_x(T>jn)\le(1-\varepsilon)^j$, and the claim follows.
+  title: Many blocks
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MarkovChains/HittingFinite.lean
+  declaration: Arche.Lessons.MarkovChains.HittingFinite.geometric
+  scope: Positive paths give a uniform block bound, iterated by cutting the avoidance sum, then converted to geometric
+    decay and summability for both time conventions. The block length is at least one even when all starting states
+    are targets.

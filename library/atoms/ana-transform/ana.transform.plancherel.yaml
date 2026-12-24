@@ -1,0 +1,22 @@
+id: ana.transform.plancherel
+kind: statement
+cluster: ana-transform
+status: draft
+title: Plancherel's theorem
+gist: The Fourier transform preserves the mean square, so it can be extended to all square integrable functions.
+body: |-
+  (a) For $f,g\in\mathcal S$ we have $\int f\overline g=\int\hat f\,\overline{\hat g}$.
+
+  (b) There is exactly one continuous linear map $F:L^2(\mathbb R)\to L^2(\mathbb R)$ with $Ff=\hat f$ for $f\in\mathcal S$. It is bijective, and $\|Ff\|_2=\|f\|_2$. For $f\in L^1\cap L^2$ we have $Ff=\hat f$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.inversion
+  capability: read
+  reason: Know the inversion formula.
+relations:
+- relation: contrasts-with
+  target: ana.fourier.parseval
+  reason: That is the case of periodic functions.

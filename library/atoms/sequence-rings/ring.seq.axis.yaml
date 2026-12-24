@@ -2,9 +2,8 @@ id: ring.seq.axis
 kind: statement
 cluster: sequence-rings
 status: draft
-body: For F = ℝ or ℂ the set A in F × F is closed under the ring operations without a unit requirement.
-  It has identity (1, 0), excludes the ambient identity and lacks the second coordinate pulse (0,
-  1).
+body: |-
+  Write A = {(t, 0) | t ∈ F} with coordinatewise operations. For F = ℝ or ℂ the set A in F × F is closed under the ring operations without a unit requirement. It has identity (1, 0), excludes the ambient identity and lacks the second coordinate pulse (0, 1).
 source:
   path: library/sources/R.x1.8.json
   part: axis
@@ -13,10 +12,12 @@ references:
 requires:
 - atom: ring.seq.scalars
   capability: read
-  reason: Use ordinary arithmetic in either ℝ or ℂ.
+  reason: Use a field whose second coordinate distinguishes zero from one.
 - atom: ring.seq.lines
   capability: read
-  reason: Read the coordinate formulae and the allowed pairs in A and B.
+  reason: Locate the axis by setting the second coordinate equal to zero.
 - atom: ring.seq.conventions
   capability: read
-  reason: Separate closure from the two possible identity demands.
+  reason: Separate the internal identity on the axis from the identity on the product.
+title: A coordinate axis as a ring
+gist: On one axis an element can act as a unit without acting as a unit on the whole plane.

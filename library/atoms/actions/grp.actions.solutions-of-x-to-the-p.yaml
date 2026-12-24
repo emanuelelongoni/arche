@@ -3,11 +3,15 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (the solutions of $x^p = e$).** Let $G$ be a finite group and $p$ a prime that divides $|G|$. Then:
+  *The result*
+
+  Let $G$ be a finite group and $p$ a prime that divides $|G|$. Then:
 
   1. the number of elements $x \in G$ with $x^p = e$ is a multiple of $p$;
   2. the number of elements of order $p$ is congruent to $-1$ modulo $p$; in particular $G$ has at least $p - 1$ elements of order $p$;
   3. the number of subgroups of order $p$ is congruent to $1$ modulo $p$.
+
+  *What it says and does not say*
 
   The bound $p - 1$ in statement 2 is attained, by the cyclic group $C_p$, so statement 2 is the sharp form of Cauchy's theorem. Statement 3 does not say that the subgroup of order $p$ is unique: that is false ([[grp.actions.false-unique-subgroup-of-order-p]]).
 source:
@@ -16,3 +20,22 @@ source:
   last: 177
 references:
 - grp.actions.false-unique-subgroup-of-order-p
+title: The solutions of $x^p = e$
+gist: In a finite group whose order a prime $p$ divides, the solutions of $x^p = e$, the elements of order
+  $p$ and the subgroups of order $p$ are each counted modulo $p$.
+parts:
+- id: result
+  title: The result
+- id: reading
+  title: What it says and does not say
+  reason: Statement 2 is sharp, and statement 3 is a congruence and not a uniqueness claim.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Statements 2 and 3 count elements and subgroups of order exactly p, while statement 1 counts the
+    elements whose order divides p.
+relations:
+- relation: generalises
+  target: grp.actions.cauchy
+  reason: Statement 2 gives at least p − 1 ≥ 1 elements of order p, which is the conclusion of that theorem
+    under the same hypotheses, and adds their number modulo p.

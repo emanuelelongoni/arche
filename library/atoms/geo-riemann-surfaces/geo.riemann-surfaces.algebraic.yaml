@@ -1,0 +1,23 @@
+id: geo.riemann-surfaces.algebraic
+kind: statement
+cluster: geo-riemann-surfaces
+status: draft
+title: The Riemann surface of a polynomial
+gist: The solutions of an irreducible equation in two unknowns form a compact Riemann surface once finitely many
+  points are repaired.
+body: |-
+  Let $F\in\mathbb C[x,y]$ be an irreducible polynomial that has the degree $d\ge1$ in $y$, and let $C=\{(a,b)\in\mathbb C^2:F(a,b)=0\}$.
+
+  (a) There are a compact Riemann surface $X$ and meromorphic functions $x,y$ on $X$ with $F(x,y)=0$, such that $P\mapsto(x(P),y(P))$ is a bijection from $X$ without a finite set to $C$ without a finite set.
+
+  (b) The function $x:X\to\widehat{\mathbb C}$ has the degree $d$.
+
+  (c) Every meromorphic function on $X$ is a rational function of $x$ and $y$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.punctures
+  capability: read
+  reason: Know how missing points are filled in.

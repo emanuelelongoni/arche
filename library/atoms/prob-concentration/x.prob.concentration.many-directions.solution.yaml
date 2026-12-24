@@ -1,0 +1,39 @@
+id: x.prob.concentration.many-directions.solution
+kind: solution
+cluster: prob-concentration
+status: draft
+title: Random sign vectors
+gist: Two random sign vectors are almost orthogonal with a probability that is exponentially close to one.
+body: |-
+  *The answer*
+
+  Independent random vectors with coordinates $\pm\frac1{\sqrt n}$ do it with positive probability.
+
+  *The argument*
+
+  *Step 1.* For two independent vectors $u,v$ of this kind $P(|\langle u,v\rangle|>\varepsilon)\le2e^{-\varepsilon^2n/2}$. The products $nu_iv_i$ are independent and equal to $\pm1$ with probability $\frac12$ each. Their sum is $n\langle u,v\rangle$. Apply the bound with $t=\varepsilon n$, for the sum and for its negative.
+
+  *Step 2.* Let $N$ be the smallest integer with $N\ge\frac12e^{\varepsilon^2n/4}$. There are $N$ vectors as required. For $N=1$ this is clear. Let $N\ge2$, and take $N$ independent random vectors. There are $\frac{N(N-1)}2$ pairs. So the probability that some pair fails is at most $N(N-1)e^{-\varepsilon^2n/2}$. We have $N-1<\frac12e^{\varepsilon^2n/4}$ and $N\le2(N-1)<e^{\varepsilon^2n/4}$. So this probability is less than $\frac12$. If no pair fails, the vectors are different, since $\varepsilon<1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.prob.concentration.many-directions
+requires:
+- atom: prob.finite.hoeffding
+  capability: apply
+  reason: Bound the inner product of two sign vectors.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For two independent vectors $u,v$ of this kind $P(|\langle u,v\rangle|>\varepsilon)\le2e^{-\varepsilon^2n/2}$.
+  title: Two vectors
+- id: s2
+  output: Let $N$ be the smallest integer with $N\ge\frac12e^{\varepsilon^2n/4}$.
+  title: Many vectors
+  after:
+  - s1

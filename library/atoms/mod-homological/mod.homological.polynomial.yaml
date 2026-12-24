@@ -1,0 +1,18 @@
+id: mod.homological.polynomial
+kind: statement
+cluster: mod-homological
+status: draft
+title: One more variable, one more step
+gist: Passing from a ring to polynomials in one variable raises the projective dimension of modules by at most one.
+body: |-
+  Let $R$ be a commutative ring, $S=R[x]$, and let $M$ be an $S$-module. Then $\operatorname{pd}_SM\le\operatorname{pd}_RM+1$, where $\operatorname{pd}_RM$ is the projective dimension of $M$ regarded as an $R$-module.
+
+  So every module over $k[x_1,\ldots,x_n]$, where $k$ is a field, has a projective resolution of length $n$. For the module $k=k[x_1,\ldots,x_n]/(x_1,\ldots,x_n)$ there is no shorter one.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.dimension
+  capability: read
+  reason: Know projective dimension.

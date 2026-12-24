@@ -1,0 +1,25 @@
+id: ana.pde.eigenvalues
+kind: statement
+cluster: ana-pde
+status: draft
+title: The tones of a box
+gist: The possible frequencies of a vibrating box can be listed, and their number up to a bound shows the volume
+  of the box.
+body: |-
+  Let $Q=(0,L_1)\times\cdots\times(0,L_n)$. An *eigenvalue* is a number $\lambda$ for which there is a function $u\ne0$ with continuous partial derivatives up to the second order on $\overline Q$, with $-\Delta u=\lambda u$ in $Q$ and $u=0$ on $\partial Q$. For $k=(k_1,\ldots,k_n)$ with integers $k_i\ge1$ let
+  $$e_k(x)=\prod_{i=1}^n\sin\frac{k_i\pi x_i}{L_i},\qquad\lambda_k=\pi^2\sum_{i=1}^n\frac{k_i^2}{L_i^2}.$$
+
+  (a) The eigenvalues are exactly the numbers $\lambda_k$. The solutions $u$ for $\lambda$ are the linear combinations of the $e_k$ with $\lambda_k=\lambda$.
+
+  (b) (Weyl) Let $N(\lambda)$ be the number of the $k$ with $\lambda_k\le\lambda$. Then $\displaystyle\frac{N(\lambda)}{\lambda^{n/2}}\to\frac{v_n}{(2\pi)^n}\,L_1\cdots L_n$ for $\lambda\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.harmonic
+  capability: read
+  reason: Know the operator Δ.
+- atom: ana.fourier.unique
+  capability: read
+  reason: Know that Fourier coefficients determine a function.

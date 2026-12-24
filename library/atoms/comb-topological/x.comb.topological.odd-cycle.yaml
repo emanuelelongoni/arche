@@ -1,0 +1,24 @@
+id: x.comb.topological.odd-cycle
+kind: problem
+cluster: comb-topological
+status: draft
+title: The smallest stable graphs
+gist: Find out what the graph of the stable sets looks like if there is one element more than twice the size of
+  the sets.
+body: Let $k\ge2$, and place the numbers $1,\ldots,2k+1$ on a circle. Consider the sets of $k$ of these numbers
+  without two neighbours on the circle. Join two of the sets if they are disjoint. Show that the graph is a cycle
+  of length $2k+1$, and determine the least number of colours for which neighbours can have different colours.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.topological.schrijver
+  capability: read
+  reason: Know stable sets.
+exercises:
+- atom: comb.topological.schrijver
+  capability: recognise
+cue: unnamed
+difficulty:
+- length

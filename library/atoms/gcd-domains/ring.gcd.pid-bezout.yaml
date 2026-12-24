@@ -1,0 +1,42 @@
+id: ring.gcd.pid-bezout
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Bézout identity in a principal ideal domain
+gist: A finite family in a principal ideal domain is relatively prime exactly when it generates the unit ideal,
+  or equivalently when a linear combination is $1$.
+body: |-
+  For $a_1,\ldots,a_n$ in a principal ideal domain $R$ as in [[ring.ideals.pid]], with $n\ge1$, use relative primality in the sense of [[ring.gcd.relative]] and the generated ideal of [[ring.chains.span]]. The following are equivalent.
+
+  (a) Every common divisor of the entries is a unit.
+
+  (b) $(a_1,\ldots,a_n)=R$.
+
+  (c) There are $c_1,\ldots,c_n\in R$ with $\sum_i c_i a_i=1$.
+
+  For example, $6,10,15$ are relatively prime in $\mathbb Z$ since $6+10-15=1$, although every pair shares a nonunit divisor.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.relative
+  capability: read
+  reason: Use the common divisor meaning of relatively prime.
+- atom: ring.chains.span
+  capability: read
+  reason: Interpret generation by the entire list.
+- atom: ring.ideals.pid
+  capability: read
+  reason: Specify why a common generator exists.
+relations:
+- target: ring.spec.bezout
+  reason: The power rule starts from an identity for two elements. It does not itself produce that identity
+    from a divisor test.
+  relation: illuminates
+- target: ring.divisibility.coprime
+  reason: The integer test uses a positive gcd representative in place of arbitrary associates.
+  relation: illuminates
+- target: ring.gcd.false-bezout
+  relation: illuminates
+  reason: Outside principal ideal domains, relative primality alone need not supply a Bézout identity.

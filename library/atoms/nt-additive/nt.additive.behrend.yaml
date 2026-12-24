@@ -1,0 +1,23 @@
+id: nt.additive.behrend
+kind: statement
+cluster: nt-additive
+status: draft
+title: Behrend's construction
+gist: There are surprisingly large sets without three numbers in progression, much larger than any power N^c with
+  c less than one.
+body: |-
+  There is a constant $c>0$ such that for all large $N$ there is a set $A\subseteq\{1,\ldots,N\}$ with
+  $$|A|\ge N\,e^{-c\sqrt{\ln N}}$$
+  that contains no $x,x+d,x+2d$ with $d\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.additive.roth
+  capability: read
+  reason: Know that such a set has density zero.
+relations:
+- relation: contrasts-with
+  target: nt.additive.roth
+  reason: Roth's theorem bounds these sets from above.

@@ -3,26 +3,78 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
-  **Answer.** (a) $HK = KH = \lbrace e, s, sr^2, r^2 \rbrace$, a subgroup. (b) $HK = \lbrace e, s, sr, r \rbrace$ and $KH = \lbrace e, s, sr, r^3 \rbrace$; $HK$ is not a subgroup.
+  *Answer*
 
-  Use $s^2 = e$ and $r^a s = s r^{-a}$.
+  (a) $HK = KH = \lbrace e, s, sr^2, r^2 \rbrace$, a subgroup.
 
-  (a) The products are $e$, $sr^2$, $s$ and $s \cdot sr^2 = r^2$. In the other order, $sr^2 \cdot s = s (r^2 s) = s s r^{-2} = r^{2}$, since $r^{-2} = r^2$. So $HK = KH$, and by [[grp.cosets.product-is-subgroup]] $HK$ is a subgroup; it is the four-group $\lbrace e, r^2, s, sr^2 \rbrace$.
+  (b) $HK = \lbrace e, s, sr, r \rbrace$ and $KH = \lbrace e, s, sr, r^3 \rbrace$; $HK$ is not a subgroup.
 
-  (b) The products are $e$, $sr$, $s$ and $s \cdot sr = r$. In the other order, $sr \cdot s = s (rs) = s s r^{-1} = r^3$. So $HK \ne KH$, and $HK$ is not a subgroup; for instance $r \in HK$ but $r^2 \notin HK$.
+  *The idea*
+
+  Both intersections are trivial, so [[grp.cosets.product-formula]] gives $2\cdot2/1=4$ elements in each product. Four divides eight, so divisibility alone decides neither case. Compare each product with its reverse. Throughout use $s^2 = e$ and $r^a s = s r^{-a}$.
+
+  *The argument*
+
+  **(a)**
+
+  *Step 1.* $HK = KH$, so $HK$ is a subgroup. The products are $e$, $sr^2$, $s$ and $s \cdot sr^2 = r^2$. In the other order, $sr^2 \cdot s = s (r^2 s) = s s r^{-2} = r^{2}$, since $r^{-2} = r^2$. So $HK = KH$, and by [[grp.cosets.product-is-subgroup]] $HK$ is a subgroup; it is the four-group $\lbrace e, r^2, s, sr^2 \rbrace$.
+
+  **(b)**
+
+  *Step 2.* $HK \ne KH$, so $HK$ is not a subgroup. The products are $e$, $sr$, $s$ and $s \cdot sr = r$. In the other order, $sr \cdot s = s (rs) = s s r^{-1} = r^3$. So $HK \ne KH$, and $HK$ is not a subgroup; for instance $r \in HK$ but $r^2 \notin HK$. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 409
   last: 431
 solves: x.grp.cosets.product-of-subgroups.01
-techniques: []
+techniques:
+- atom: tech.chase-an-element
+  citation: List all products in both orders.
+  span:
+  - s1
+  - s2
+- atom: tech.test-a-subgroup-product-by-its-size
+  span:
+  - s1
+  - s2
+  citation: Both products have four elements, a proper divisor of eight, so the size decides neither case. Comparing $HK$ with $KH$ is the step the size test leaves open.
 references:
+- grp.cosets.product-formula
 - grp.cosets.product-is-subgroup
 - grp.zoo.dn
+- x.grp.cosets.product-of-subgroups.18
 annotations:
-  technique_note:
-  - None from the registry. The products are computed from the relations of $D_4$ and the theorem on when
-    $HK$ is a subgroup is applied to them.
   related_uses:
-  - Exercise 18 does the same computation in every $D_n$ and finds the rule. The structure of $D_n$ is
-    collected in [[grp.zoo.dn]].
+  - '[[x.grp.cosets.product-of-subgroups.18]] does the same computation in every $D_n$ and finds the rule.
+    The structure of $D_n$ is collected in [[grp.zoo.dn]].'
+title: Reflection products in both orders
+gist: The two products have four elements each, but only the first is a subgroup.
+steps:
+- id: s1
+  output: The first product is the four-group.
+- id: s2
+  output: The second product misses $r^2$.
+hypotheses:
+- hypothesis: $r,s$ are a quarter-turn and a reflection of the square
+  used_in:
+  - s1
+  - s2
+parts:
+- id: answer
+  title: Answer
+- id: idea
+  title: The idea
+  reason: Equal sizes cannot settle these two cases.
+- id: argument
+  title: The argument
+  reason: Reversing the products distinguishes them.
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Supplies $s^2=e$ and $rs=sr^{-1}$, from which every product is computed.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: $HK$ is a subgroup exactly when $HK=KH$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: With trivial intersections each product has $2\cdot2/1=4$ elements.

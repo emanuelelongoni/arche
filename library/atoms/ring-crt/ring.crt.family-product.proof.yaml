@@ -1,0 +1,73 @@
+id: ring.crt.family-product.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Replace the intersection by an equal ideal
+gist: The intersection theorem identifies the kernel with the product without changing the map on representatives.
+body: |-
+  *The idea*
+
+  The intersection controls which representatives give the same tuple in every ring. Commutativity matters in identifying that ideal with the product. Once the ideals agree, the very same cosets can be used to describe the domain.
+
+  *The argument*
+
+  *Step 1.* The quotient by $\bigcap_i I_i$ is isomorphic to $\prod_i R/I_i$. The pairwise sum condition allows us to apply [[ring.crt.family]]. The isomorphism sends the class of each $r$ to the tuple $(r+I_i)_i$.
+
+  *Step 2.* The quotient by the product gives the same isomorphism. For $n\ge2$ the ideals are pairwise coprime and the ring is commutative, so [[ring.crt.intersection]] gives
+  $$I_1\cdots I_n=\bigcap_i I_i.$$
+  For $n=1$ both sides equal $I_1$. Consequently $r+I_1\cdots I_n=r+\bigcap_i I_i$ for every $r$. This identifies both the source and the value on each class. In the noncommutative example of [[ring.crt.false-product-any-ring]], a nonzero class modulo the product is already zero in all the target quotients, so the same substitution would destroy injectivity. $\blacksquare$
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.intersection
+  capability: apply
+  reason: Replace the intersection by the product when the family has at least two members.
+- atom: ring.crt.family
+  capability: apply
+  reason: Apply the isomorphism with the intersection as denominator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: intersection
+  title: Find the isomorphism
+  output: The quotient by $\bigcap_i I_i$ is isomorphic to $\prod_i R/I_i$.
+- id: product
+  title: Identify the classes
+  output: The quotient by the product gives the same isomorphism.
+  after:
+  - intersection
+hypotheses:
+- hypothesis: R is a ring with identity and the ideals are two-sided.
+  used_in:
+  - intersection
+  - product
+- hypothesis: Distinct positions have coprime ideals.
+  used_in:
+  - intersection
+  - product
+- hypothesis: The family of ideals is finite.
+  used_in:
+  - intersection
+  - product
+- hypothesis: R is commutative.
+  used_in:
+  - product
+- hypothesis: There is at least one ideal.
+  used_in: []
+  note: For the empty family both product and intersection are the whole ring, and the target is a one-element
+    ring.
+lean:
+  path: lean/Arche/Lessons/Rings/SeveralRemainders.lean
+  declaration: Arche.Rings.SeveralRemainders.productCRT
+  scope: The product-intersection theorem is the library call Ideal.prod_eq_iInf_of_pairwise_isCoprime. Ideal.quotEquivOfEq
+    transports intersectionCRT and the formula for the image of each class.
+proves: ring.crt.family-product
+relations:
+- relation: illuminates
+  target: ring.crt.false-product-any-ring
+  reason: Explain why the equal-ideal substitution fails without commutativity.

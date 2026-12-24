@@ -1,0 +1,51 @@
+id: comb.matroids.symmetric-exchange.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: The elements that x can replace
+gist: Consider all elements of the second basis that x can replace, and show that they cannot all depend on the
+  rest of the first basis.
+body: |-
+  *The idea*
+
+  For vectors write $x$ as a combination of the elements of $B'$. Those that occur are the ones that $x$ can replace. They span $x$, so not all of them lie in the span of $B-x$.
+
+  *The argument*
+
+  Let $D$ be the set of all $y\in B'$ for which $B'-y+x$ is a basis.
+
+  *Step 1.* We have $r(D+x)=r(D)=|D|$. Call $S\subseteq B'$ good if $r(S+x)=|S|$. The set $B'$ is good, since it is a basis. If $y\in B'\setminus D$, then $B'-y+x$ is not independent, so $r(B'-y+x)=|B'|-1$ and $B'-y$ is good. If $S$ and $T$ are good, so is $S\cap T$: by [[comb.matroids.rank]]
+  $$r(S\cap T+x)\le r(S+x)+r(T+x)-r(S\cup T+x)\le|S|+|T|-|S\cup T|=|S\cap T|,$$
+  and $r(S\cap T+x)\ge|S\cap T|$, since $S\cap T$ is independent. The set $D$ is the intersection of $B'$ with all $B'-y$ for $y\in B'\setminus D$. So it is good.
+
+  *Step 2.* There is $y\in D\setminus B$ such that $B-x+y$ is a basis. Let $F=B-x$. Suppose that $r(F+y)=r(F)$ for all $y\in D$. By [[comb.matroids.rank]] (c) $r(F\cup D)=r(F)$. Since $x\notin F\cup D$, the sets $F\cup D$ and $D+x$ have the intersection $D$. So
+  $$r(B)\le r(F\cup D+x)\le r(F\cup D)+r(D+x)-r(D)=r(F)=|B|-1,$$
+  a contradiction. So there is $y\in D$ with $r(B-x+y)=|B|$. Then $y\notin B-x$, and $y\ne x$ because $x\notin B'$. By the definition of $D$ the set $B'-y+x$ is a basis too. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.symmetric-exchange
+requires:
+- atom: comb.matroids.rank
+  capability: apply
+  reason: Use the inequality for unions and intersections.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $r(D+x)=r(D)=|D|$.
+  title: What x depends on
+- id: s2
+  output: There is $y\in D\setminus B$ such that $B-x+y$ is a basis.
+  title: The partner
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Matroids/SymmetricExchange.lean
+  declaration: Arche.Lessons.Matroids.SymmetricExchange.certificate
+  scope: In the finite rank formulation, the intersection of good subsets is good by submodularity. Applying the
+    flat argument to the first basis with one element deleted yields both exchanges.

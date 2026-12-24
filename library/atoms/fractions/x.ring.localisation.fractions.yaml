@@ -1,0 +1,39 @@
+id: x.ring.localisation.fractions
+kind: problem
+cluster: fractions
+status: draft
+title: Compare two constructions of fractions
+gist: Relate the general localisation to ordinary fractions over a domain.
+body: |-
+  For an integral domain $R$ [[ring.forced.domain]], take $M=R\setminus\{0\}$. Show this is a multiplicative set [[ring.spec.multiplicative]]. Compare the classes and operations of [[ring.localisation.arithmetic]] with those of [[ring.fractions.field]], using the embedding [[ring.fractions.inclusion]]. Prove the localisation is a field and give an isomorphism respecting the copy of $R$ to any field $K$ with an injective unital map $j:R\to K$ in which every element is $j(a)/j(m)$ for some $a,m\in R$ with $m\ne0$.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.fractions.inclusion
+  capability: read
+  reason: Specify which copy of the domain the requested field isomorphism must preserve.
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Check membership of the identity and closure under multiplication for the proposed set.
+- atom: ring.forced.domain
+  capability: read
+  reason: Decide whether the nonzero elements satisfy the conditions for a denominator set.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Read the localisation arithmetic.
+- atom: ring.fractions.field
+  capability: read
+  reason: Know the corresponding rules in the ordinary fraction field.
+- atom: ring.localisation.domain
+  capability: read
+  reason: Use the simpler equality test available for a domain.
+exercises:
+- atom: ring.localisation.domain
+  capability: apply
+- atom: ring.localisation.arithmetic
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

@@ -1,0 +1,21 @@
+id: comb.ramsey.infinite.comparison
+kind: comparison
+cluster: comb-ramsey
+status: draft
+title: Many choices or one
+gist: One proof chooses again and again, and the other chooses an ultrafilter once and for all.
+body: |-
+  The proof by successive choices [[comb.ramsey.infinite.proof-by-successive-choices]] uses only the pigeonhole principle. At each step it depends on what was kept before.
+
+  The proof by an ultrafilter [[comb.ramsey.infinite.proof-by-an-ultrafilter]] needs a strong form of the axiom of choice at the beginning. After that all questions of the form "what do most elements do?" have an answer. This pays off in harder problems, for example for sums in place of pairs [[comb.ramsey.hindman]].
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.ramsey.infinite.proof-by-successive-choices
+- comb.ramsey.infinite.proof-by-an-ultrafilter
+requires:
+- atom: comb.ramsey.infinite
+  capability: read
+  reason: Know the theorem about pairs.

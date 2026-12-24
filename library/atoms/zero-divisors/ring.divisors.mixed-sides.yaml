@@ -1,0 +1,30 @@
+id: ring.divisors.mixed-sides
+kind: statement
+cluster: zero-divisors
+status: draft
+title: The two side tests for a mixed triangular matrix
+gist: A nonzero triple is a left zero divisor if its first diagonal entry is even or its second vanishes, and
+  only then. The right test exchanges them.
+body: |-
+  Let $A=[a,u,b]\ne[0,0,0]$ in the triangular ring [[ring.divisors.mixed]], so $a,b$ are integers and $u$ is a residue modulo $2$. Under the nonzero convention [[ring.divisors.roman]],
+  * $A$ is a left zero divisor exactly when $2\mid a$ or $b=0$.
+  * $A$ is a right zero divisor exactly when $2\mid b$ or $a=0$.
+  * $A$ is a two-sided zero divisor [[ring.divisors.regular]] exactly when $ab=0$ or both $a$ and $b$ are even.
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.mixed
+  capability: read
+  reason: Locate the integer entries and the residue in the product.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Name the side on which the proposed divisor occurs.
+- atom: ring.divisors.regular
+  capability: read
+  reason: Distinguish simultaneous membership from the union.
+relations:
+- relation: illuminates
+  target: ring.divisors.shift
+  reason: Parity and the empty first coordinate give different ways for just one side to have an annihilator.

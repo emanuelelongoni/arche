@@ -1,0 +1,56 @@
+id: ana.series.abel.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: A weighted mean of the partial sums
+gist: The value of the power series is an average of partial sums in which late ones gain more and more weight.
+body: |-
+  *The idea*
+
+  Summation by parts gives $f(x)=(1-x)\sum s_nx^n$ with the partial sums $s_n$. The weights $(1-x)x^n$ have the sum $1$. As $x\to1$, each single weight tends to $0$. So the average is dominated by late partial sums, which are close to $s$.
+
+  *The argument*
+
+  Let $s_n=a_0+\cdots+a_n$. These numbers are bounded, and so are the $a_n$.
+
+  *Step 1.* For $0\le x<1$ both series converge absolutely and $f(x)-s=(1-x)\sum_{n\ge0}(s_n-s)x^n$. The terms are bounded by a constant times $x^n$. With $s_{-1}=0$ we have
+  $$f(x)=\sum_{n\ge0}(s_n-s_{n-1})x^n=\sum_{n\ge0}s_nx^n-x\sum_{n\ge0}s_nx^n=(1-x)\sum_{n\ge0}s_nx^n.$$
+  Subtract $s=(1-x)\sum sx^n$.
+
+  *Step 2.* For every $\varepsilon>0$ we have $|f(x)-s|<2\varepsilon$ for all $x<1$ close to $1$. Choose $N$ with $|s_n-s|\le\varepsilon$ for $n>N$, and let $C=\sum_{n=0}^N|s_n-s|$. By the first step
+  $$|f(x)-s|\le(1-x)C+\varepsilon(1-x)\sum_{n>N}x^n\le(1-x)C+\varepsilon.$$
+  For $x$ close to $1$ the first term is less than $\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.abel
+requires:
+- atom: ana.series.abel
+  capability: read
+  reason: Know what is to be compared.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le x<1$ both series converge absolutely and $f(x)-s=(1-x)\sum_{n\ge0}(s_n-s)x^n$.
+  title: Write the value with partial sums
+- id: s2
+  output: For every $\varepsilon>0$ we have $|f(x)-s|<2\varepsilon$ for all $x<1$ close to $1$.
+  title: Split the average
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\sum a_n$ converges to $s$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Series/Abel.lean
+  declaration: Arche.Lessons.Series.Abel.abel
+  scope: Ordinary convergence of the complex partial sums suffices. Geometric domination gives absolute convergence
+    on the half-open unit interval, and summation by parts followed by finite head and geometric tail estimates
+    gives the left limit.

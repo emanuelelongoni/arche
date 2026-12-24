@@ -1,0 +1,29 @@
+id: nt.units.integers
+kind: statement
+cluster: nt-units
+status: draft
+title: The integers of a number field as a lattice
+gist: The algebraic integers of a number field form a lattice in a real space, and its covolume measures the field.
+body: |-
+  Let $K\supseteq\mathbb Q$ be a field of finite degree $n$, and let $\mathcal O$ be the ring of the elements of $K$ that are integral over $\mathbb Z$. There are exactly $n$ homomorphisms $K\to\mathbb C$. Let $\sigma_1,\ldots,\sigma_{r_1}$ be those with real values, and choose one from each of the $r_2$ pairs of conjugate other ones, $\sigma_{r_1+1},\ldots,\sigma_{r_1+r_2}$. So $n=r_1+2r_2$. Let $N(\alpha)\in\mathbb Q$ be the product of the values of $\alpha$ under all $n$ homomorphisms.
+
+  (a) $\mathcal O$ has a basis $\omega_1,\ldots,\omega_n$ over $\mathbb Z$, which is also a basis of $K$ over $\mathbb Q$. The *discriminant* $d=\det(\operatorname{tr}(\omega_i\omega_j))$ is a nonzero integer that does not depend on the basis.
+
+  (b) $\alpha\mapsto(\sigma_1(\alpha),\ldots,\sigma_{r_1+r_2}(\alpha))$ maps $\mathcal O$ to a lattice in $\mathbb R^{r_1}\times\mathbb C^{r_2}=\mathbb R^n$ with the covolume $2^{-r_2}\sqrt{|d|}$.
+
+  (c) For an ideal $I\ne0$ let $N(I)=|\mathcal O/I|$. This is finite, $N(IJ)=N(I)N(J)$, and $N((\alpha))=|N(\alpha)|$ for $\alpha\ne0$. The image of $I$ is a lattice with the covolume $2^{-r_2}\sqrt{|d|}\,N(I)$. For each $m$ there are only finitely many ideals with $N(I)=m$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.extension
+  capability: read
+  reason: Know that the integers of a number field form a Dedekind domain.
+- atom: geo.lattice.basis-change
+  capability: read
+  reason: Know lattices and their covolume.
+relations:
+- relation: generalises
+  target: nt.ideals.integers
+  reason: There the degree is two.

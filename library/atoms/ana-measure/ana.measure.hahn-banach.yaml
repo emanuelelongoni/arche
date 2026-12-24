@@ -1,0 +1,18 @@
+id: ana.measure.hahn-banach
+kind: statement
+cluster: ana-measure
+status: draft
+title: The theorem of Hahn and Banach
+gist: A linear function on a subspace can be extended to the whole space without breaking a given bound.
+body: |-
+  Let $V$ be a vector space over $\mathbb R$ and $p:V\to\mathbb R$ a function with $p(x+y)\le p(x)+p(y)$ and $p(tx)=tp(x)$ for $t\ge0$. Let $U\subseteq V$ be a subspace and $f:U\to\mathbb R$ linear with $f(x)\le p(x)$ for $x\in U$. Then there is a linear $F:V\to\mathbb R$ with $F=f$ on $U$ and $F(x)\le p(x)$ for all $x\in V$.
+
+  In particular for every vector $x\ne0$ of a real normed space there is a linear $F$ with $|F(y)|\le\|y\|$ for all $y$ and $F(x)=\|x\|$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.order.zorn
+  capability: read
+  reason: Know Zorn's lemma.

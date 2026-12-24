@@ -1,0 +1,29 @@
+id: ring.split.finite-unique
+kind: statement
+cluster: ring-splitting
+status: draft
+title: The local pieces are determined
+gist: Two decompositions of a commutative ring into finitely many local ideals consist of the same ideals.
+body: |-
+  Let $R$ be a commutative ring with identity and let $m,n\ge0$. Suppose that
+  $$R=I_1\oplus\cdots\oplus I_m\qquad\text{and}\qquad R=J_1\oplus\cdots\oplus J_n,$$
+  where every $I_i$ and every $J_j$ is an ideal of $R$ that is a local ring under the operations of $R$ [[ring.split.direct-sum]]. Then $m=n$, and there is a permutation $\sigma$ of $\{1,\ldots,n\}$ with $I_i=J_{\sigma(i)}$ for every $i$.
+
+  The conclusion is that the ideals are equal, which is more than being isomorphic in some order. The ring $R$ need not be finite. If it is finite, such a decomposition exists by [[ring.split.finite-product]].
+
+  The hypothesis that the pieces are local cannot be left out. The ring $\mathbb Z/6$ is the direct sum of the single ideal $\mathbb Z/6$ and also of the two ideals $\{0,3\}$ and $\{0,2,4\}$.
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.split.direct-sum
+  capability: read
+  reason: Read each piece as a ring with its own identity, and allow a decomposition into no pieces.
+- atom: ring.local
+  capability: read
+  reason: Every piece has exactly one maximal ideal and is therefore not zero.
+relations:
+- relation: illuminates
+  target: ring.split.finite-product
+  reason: The decomposition that exists for a finite ring is the only one of its kind.

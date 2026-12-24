@@ -1,0 +1,27 @@
+id: geo.mechanics.velocity-circle
+kind: statement
+cluster: geo-mechanics
+status: draft
+title: The velocity moves on a circle
+gist: Under an attracting force with the inverse square of the distance the velocity runs on a circle, whatever
+  the energy is, and the shape of the orbit can be read from it.
+body: |-
+  (Hamilton) Let $\mu>0$, let $I$ be an interval, and let $x:I\to\mathbb R^3\setminus\{0\}$ satisfy $x''=-\mu\frac x{|x|^3}$. Let $\ell=|x\times x'|$, which is constant, and suppose $\ell>0$. The motion takes place in a plane.
+
+  (a) The velocities $x'(t)$ lie on a circle in this plane with the radius $\frac\mu\ell$ and some centre $c$.
+
+  (b) Let $e=\frac{|c|\ell}\mu$. In polar coordinates $(r,\theta)$ with a suitable direction $\theta=0$ the orbit satisfies $r\,(1+e\cos\theta)=\frac{\ell^2}\mu$. So it lies on an ellipse, a parabola or a branch of a hyperbola for $e<1$, $e=1$ and $e>1$.
+
+  (c) The energy $E=\frac12|x'|^2-\frac\mu{|x|}$ satisfies $e^2=1+\frac{2E\ell^2}{\mu^2}$. So the point $0$ lies inside the circle if and only if $E<0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.kepler
+  capability: read
+  reason: Know the motion of a planet.
+relations:
+- relation: illuminates
+  target: ana.ode.kepler
+  reason: The conserved vector there is, up to a turn and a factor, the centre of the circle.

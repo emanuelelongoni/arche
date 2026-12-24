@@ -1,0 +1,57 @@
+id: prob.limits.poisson.proof-by-coupling
+kind: proof
+cluster: prob-limits
+status: draft
+title: Two variables that seldom differ
+gist: Each trial is put on the same space as a Poisson variable that differs from it only with a tiny probability.
+body: |-
+  *The idea*
+
+  This is a proof of Le Cam with an explicit error. If $S$ and $Y$ are defined on the same space, then $|P(S\in A)-P(Y\in A)|\le P(S\ne Y)$ for every set $A$.
+
+  *The argument*
+
+  *Step 1.* For $0\le p\le1$ there are $X$ and $Y$ on one space such that $P(X=1)=p$, $P(X=0)=1-p$, $Y$ is Poisson distributed with the parameter $p$, and $P(X\ne Y)\le p^2$. Let the pair $(X,Y)$ have the values $(0,0)$, $(1,0)$ and $(1,k)$ with $k\ge1$ with the probabilities $1-p$, $e^{-p}-(1-p)$ and $e^{-p}\frac{p^k}{k!}$. They are not negative, since $e^{-p}\ge1-p$, and their sum is $1$. We have $P(X=Y)=1-p+pe^{-p}$, so $P(X\ne Y)=p(1-e^{-p})\le p^2$.
+
+  *Step 2.* If $Y_1,Y_2$ are independent and Poisson distributed with the parameters $\lambda_1,\lambda_2$, then $Y_1+Y_2$ has the parameter $\lambda_1+\lambda_2$. We have $\sum_{j=0}^ke^{-\lambda_1}\frac{\lambda_1^j}{j!}e^{-\lambda_2}\frac{\lambda_2^{k-j}}{(k-j)!}=e^{-\lambda_1-\lambda_2}\frac{(\lambda_1+\lambda_2)^k}{k!}$ by the binomial theorem.
+
+  *Step 3.* Let $S$ be a sum of independent variables with the values $0,1$ and the probabilities $p_1,\ldots,p_m$ for the value $1$, and let $Y$ have the Poisson distribution with the parameter $p_1+\cdots+p_m$. Then $|P(S\in A)-P(Y\in A)|\le\sum p_i^2$ for every $A$. Take independent pairs $(X_i,Y_i)$ as in the first step. If $\sum X_i\ne\sum Y_i$, then $X_i\ne Y_i$ for some $i$.
+
+  *Step 4.* The theorem follows. The bound $\sum_ip_{n,i}^2$ tends to $0$, and $e^{-\mu}\frac{\mu^k}{k!}$ is continuous in $\mu$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.poisson
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le p\le1$ there are $X$ and $Y$ on one space such that $P(X=1)=p$, $P(X=0)=1-p$, $Y$ is Poisson
+    distributed with the parameter $p$, and $P(X\ne Y)\le p^2$.
+  title: One trial
+- id: s2
+  output: If $Y_1,Y_2$ are independent and Poisson distributed with the parameters $\lambda_1,\lambda_2$, then $Y_1+Y_2$
+    has the parameter $\lambda_1+\lambda_2$.
+  title: Sums of Poisson variables
+- id: s3
+  output: Let $S$ be a sum of independent variables with the values $0,1$ and the probabilities $p_1,\ldots,p_m$
+    for the value $1$, and let $Y$ have the Poisson distribution with the parameter $p_1+\cdots+p_m$.
+  title: The bound
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The theorem follows.
+  title: The limit
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/LimitTheorems/PoissonCoupling.lean
+  declaration: Arche.Lessons.LimitTheorems.PoissonCoupling.trials
+  scope: The joint weights give both marginals and the agreement probability, and binomial convolution adds Poisson
+    parameters. Integrating out one pair at a time gives the sum of mismatch bounds for every event and hence the
+    pointwise limit, without building a separate product sample space.

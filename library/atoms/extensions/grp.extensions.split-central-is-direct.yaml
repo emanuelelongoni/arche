@@ -2,8 +2,11 @@ id: grp.extensions.split-central-is-direct
 kind: statement
 cluster: extensions
 status: draft
+title: A split central extension is a direct product
+gist: For a central kernel, a homomorphic section already forces the direct product, because every complement
+  of a central subgroup is normal.
 body: |-
-  **Theorem (a split central extension is a direct product).** Let $E = (G, \iota, \pi)$ be a central extension of $A$ by $Q$. The following are equivalent.
+  Let $E = (G, \iota, \pi)$ be a central extension of $A$ by $Q$. The following are equivalent.
 
   - (a) $E$ splits.
   - (b) $E$ is equivalent to the direct-product extension $1 \to A \to A \times Q \to Q \to 1$, with $a \mapsto (a, e)$ and $(a, x) \mapsto x$.
@@ -21,5 +24,18 @@ references:
 relations:
 - relation: uses
   target: grp.extensions.retraction-gives-direct-product
-  reason: Proof A shows that a complement of a central kernel is normal and then applies the step from
-    a normal complement to the direct-product extension.
+  reason: A complement of a central kernel is normal, and that theorem passes from a normal complement
+    to the direct-product extension.
+- relation: contrasts-with
+  target: grp.extensions.false-split-means-direct
+  reason: That claim is this theorem without centrality, and S_3 over A_3 refutes it.
+requires:
+- atom: grp.extensions.central-extension
+  capability: state
+  reason: The theorem is about an extension whose kernel lies in the centre of the middle group.
+- atom: grp.extensions.split-extension
+  capability: state
+  reason: Condition (a) is that the extension has a homomorphic section.
+- atom: grp.products.complement
+  capability: state
+  reason: The last statement is about every complement of the kernel.

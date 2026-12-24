@@ -1,0 +1,22 @@
+id: ring.poly.many
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Integral domains in finitely many variables
+gist: Adjoining any finite number of commuting indeterminates to a domain gives a domain, including the
+  empty list.
+body: Let $R$ be an integral domain [[ring.forced.domain]]. For every natural number $n$ the polynomial
+  ring [[ring.seq.variables]] $R[X_1,\ldots,X_n]$ is an integral domain. For $n=0$ the ring is $R$.
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 19
+  last: 19
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Specify nontriviality and the product condition to preserve.
+- atom: ring.seq.variables
+  capability: read
+  reason: Allow the empty list as well as an arbitrary finite list of variables.

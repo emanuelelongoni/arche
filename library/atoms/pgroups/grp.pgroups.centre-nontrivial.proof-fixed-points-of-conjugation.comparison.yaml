@@ -2,15 +2,31 @@ id: grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation.comparison
 kind: comparison
 cluster: pgroups
 status: draft
-body: '**Comparing the two proofs.** These are one idea in two packagings, not two ideas. The fixed-point
-  congruence is itself proved by splitting the set into orbits, each of size $1$ or a multiple of $p$;
-  for the conjugation action the orbits are the classes, and that is exactly Proof A. Proof A keeps the
-  count in view, and so gives more for free: it shows which classes have size $1$ and that the others
-  have sizes that are positive powers of $p$, which the bound on class sizes and the count of classes
-  below both use. Proof B shows that the theorem is one case of a statement about any action of a $p$-group,
-  and that is the form that generalises: Exercise 9 lets a $p$-group act by automorphisms on another $p$-group,
-  and gets a fixed element other than $e$ by the same congruence. A proof that does not count the elements
-  of $G$ modulo $p$ in some form is not given in this lesson.'
+title: The class equation and the fixed-point count are one proof
+gist: Two proofs of the centre theorem count the same orbits; one leaves the class sizes in view and the
+  other is the form that carries over to any action of a $p$-group.
+body: |-
+  *One idea*
+
+  [[grp.pgroups.centre-nontrivial.proof-class-equation]] and [[grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation]] are one idea in two packagings, not two ideas. The fixed-point congruence is itself proved by splitting the set into orbits, each of size $1$ or a multiple of $p$ ([[grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p]]); for the conjugation action the orbits are the classes, and that is exactly the proof by the class equation.
+
+  *What each form gives*
+
+  The proof by the class equation keeps the count in view, and so gives more for free: it shows which classes have size $1$ and that the others have sizes that are positive powers of $p$, which [[grp.pgroups.class-sizes-powers-of-p]] and [[grp.pgroups.class-number-congruence]] both use. The proof by fixed points shows that the theorem is one case of a statement about any action of a $p$-group, and that is the form that generalises: [[x.grp.pgroups.centre.09]] lets a $p$-group act by automorphisms on another $p$-group, and gets a fixed element other than $e$ by the same congruence.
+
+  *A proof of another shape*
+
+  Both proofs count the elements of $G$ modulo $p$. [[grp.pgroups.centre-nontrivial.proof-induct-through-a-maximal-subgroup]] does not: it applies the congruence to the centre of a maximal subgroup, acted on by one element outside that subgroup.
+parts:
+- id: one-idea
+  title: One idea
+  reason: The orbits of conjugation are the classes, which is what makes the two proofs the same count.
+- id: gives
+  title: What each form gives
+  reason: The class sizes are visible in one form and the generality in the other.
+- id: another
+  title: A proof of another shape
+  reason: 'Marks the limit of the comparison: a third proof counts a different set.'
 source:
   path: lessons/groups/pgroups/01-centre.md
   first: 200
@@ -18,4 +34,42 @@ source:
 source_proof_group:
 - grp.pgroups.centre-nontrivial.proof-class-equation
 - grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
-references: []
+references:
+- grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+- grp.pgroups.centre-nontrivial.proof-class-equation
+- grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+- grp.pgroups.centre-nontrivial.proof-induct-through-a-maximal-subgroup
+- grp.pgroups.class-number-congruence
+- grp.pgroups.class-sizes-powers-of-p
+- x.grp.pgroups.centre.09
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: state
+  reason: Both proofs compared are proofs of this theorem.
+- atom: grp.actions.fixed-point-congruence
+  capability: state
+  reason: One proof quotes the congruence and the other is its proof carried out for conjugation.
+relations:
+- relation: illuminates
+  target: grp.pgroups.centre-nontrivial.proof-class-equation
+  reason: 'It is one of the two proofs compared: the one that leaves the class sizes in view.'
+- relation: illuminates
+  target: grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+  reason: 'It is one of the two proofs compared: the one that quotes the congruence for an arbitrary action.'
+- relation: uses
+  target: grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+  reason: The proof of the congruence by orbits is what turns into the class-equation proof when the action
+    is conjugation.
+- relation: illuminates
+  target: grp.pgroups.class-sizes-powers-of-p
+  reason: Its first two statements are what the class-equation proof establishes on the way.
+- relation: illuminates
+  target: grp.pgroups.class-number-congruence
+  reason: The count of classes reads the same class sizes modulo p - 1.
+- relation: illuminates
+  target: x.grp.pgroups.centre.09
+  reason: The problem is the fixed-point form of the proof with the set changed to another p-group.
+- relation: contrasts-with
+  target: grp.pgroups.centre-nontrivial.proof-induct-through-a-maximal-subgroup
+  reason: That proof applies the congruence to the centre of a maximal subgroup and never counts the classes
+    of G.

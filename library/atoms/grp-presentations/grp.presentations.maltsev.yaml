@@ -1,0 +1,27 @@
+id: grp.presentations.maltsev
+kind: statement
+cluster: grp-presentations
+status: draft
+title: Finitely generated groups of matrices
+gist: Finitely generated groups of matrices over a field can be recognised by finite groups, and in characteristic
+  zero almost all of such a group is without torsion.
+body: |-
+  Let $K$ be a field, $n\ge1$ and $G$ a finitely generated subgroup of $GL_n(K)$.
+
+  (a) (Mal'cev) $G$ is residually finite: for each $g\in G$ with $g\ne1$ there is a homomorphism from $G$ to a finite group that does not send $g$ to $1$.
+
+  (b) (Selberg) If $K$ has the characteristic $0$, then $G$ has a normal subgroup of finite index in which only $1$ has finite order.
+
+  (c) (Schur) If $K$ has the characteristic $0$ and each element of $G$ has finite order, then $G$ is finite.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.geometric.residually-finite
+  capability: read
+  reason: Know residually finite groups and integral matrices.
+relations:
+- relation: generalises
+  target: grp.geometric.residually-finite
+  reason: Integral matrices are the first case.

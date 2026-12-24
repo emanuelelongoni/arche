@@ -1,0 +1,23 @@
+id: lin.systems.same-solutions
+kind: statement
+cluster: lin-systems
+status: draft
+title: An invertible change of the equations keeps the solutions
+gist: Replacing the equations by invertible combinations of them loses nothing and adds nothing.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix over a field $K$, let $b\in K^m$, and let $P$ be an invertible $m$ by $m$ matrix over $K$ [[lin.pivot.invertible]]. For every $v\in K^n$,
+  $$Av=b\iff (PA)v=Pb.$$
+  So the two systems have the same solutions.
+
+  Each row of $PA$ is a combination of the rows of $A$, and the corresponding entry of $Pb$ is the same combination of the entries of $b$. The right side has to be changed together with the matrix.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.system
+  capability: read
+  reason: Compare the solutions of two systems.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Require a matrix that undoes the change.

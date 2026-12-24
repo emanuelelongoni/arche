@@ -2,10 +2,22 @@ id: grp.sylow.existence
 kind: statement
 cluster: sylow
 status: draft
+title: Existence of a subgroup of the full power of p
+gist: A finite group has a subgroup whose order is the largest power of $p$ dividing the order of the group.
 body: |-
-  **Theorem (existence).** Let $G$ be a finite group and $p$ a prime, and write $|G| = p^n m$ with $p \nmid m$. Then $G$ has a subgroup of order $p^n$.
+  *The theorem*
 
-  By part (c) of [[grp.sylow.first-facts]] such a subgroup is a Sylow $p$-subgroup of $G$ in formulation (A): no larger $p$-subgroup contains it. The theorem gives a subgroup, not an element: $G$ need not have an element of order $p^n$ ([[grp.sylow.false-element-of-full-p-power-order]]). For $n = 0$ the subgroup is $\lbrace e \rbrace$. That every maximal $p$-subgroup has order $p^n$ is a further theorem, [[grp.sylow.maximal-has-full-order]].
+  Let $G$ be a finite group and $p$ a prime, and write $|G| = p^n m$ with $p \nmid m$. Then $G$ has a subgroup of order $p^n$.
+
+  *What the theorem gives and what it does not*
+
+  By part (c) of [[grp.sylow.first-facts]] such a subgroup is a Sylow $p$-subgroup of $G$ in formulation A of [[grp.sylow.sylow-subgroup]]: no larger $p$-subgroup contains it. The theorem gives a subgroup, not an element: $G$ need not have an element of order $p^n$ ([[grp.sylow.false-element-of-full-p-power-order]]). For $n = 0$ the subgroup is $\lbrace e \rbrace$. That every maximal $p$-subgroup has order $p^n$ is a further theorem, [[grp.sylow.maximal-has-full-order]].
+parts:
+- id: theorem
+  title: The theorem
+- id: scope
+  title: What the theorem gives and what it does not
+  reason: It separates a subgroup of order $p^n$ from an element of order $p^n$ and from the statement that every maximal $p$-subgroup has that order.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 163
@@ -14,8 +26,25 @@ references:
 - grp.sylow.false-element-of-full-p-power-order
 - grp.sylow.first-facts
 - grp.sylow.maximal-has-full-order
+- grp.sylow.sylow-subgroup
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The conclusion is the existence of a subgroup of a stated order.
 relations:
 - relation: uses
   target: grp.actions.stabiliser-of-subset-under-translation
   reason: Wielandt's proof lets G act by left translation on its subsets of size p^k and needs that the
     stabiliser of such a subset has order dividing p^k, which is this theorem.
+- relation: uses
+  target: grp.sylow.first-facts
+  reason: Its part (c) is what makes a subgroup of order $p^n$ a maximal $p$-subgroup, so that the theorem gives a Sylow $p$-subgroup.
+- relation: uses
+  target: grp.sylow.sylow-subgroup
+  reason: The subgroup found is a Sylow $p$-subgroup in both formulations of that definition, the second at once and the first by maximality.
+- relation: contrasts-with
+  target: grp.sylow.false-element-of-full-p-power-order
+  reason: The theorem asserts a subgroup of order $p^n$; the false claim asks for an element of that order.
+- relation: illuminates
+  target: grp.sylow.maximal-has-full-order
+  reason: That theorem is the converse of part (c) of the first facts, that a maximal $p$-subgroup has order $p^n$; with it the subgroups of order $p^n$ are exactly the maximal $p$-subgroups.

@@ -1,0 +1,21 @@
+id: comb.matroids.dual-linear
+kind: statement
+cluster: comb-matroids
+status: draft
+title: The dual of a linear matroid
+gist: The vectors perpendicular to the rows of a matrix describe the dual matroid.
+body: |-
+  Let $K$ be a field, $E$ a finite set and $U\subseteq K^E$ a subspace with a basis $u_1,\ldots,u_k$. Let $M(U)$ be the matroid on $E$ of the vectors $v_e=(u_1(e),\ldots,u_k(e))\in K^k$. Let $U^\perp$ be the set of all $w\in K^E$ with $\sum_{e\in E}u(e)w(e)=0$ for all $u\in U$. Then
+  $$M(U)^*=M(U^\perp).$$
+  So the dual of a linear matroid over $K$ is linear over $K$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.dual
+  capability: read
+  reason: Know the dual matroid.
+- atom: comb.matroids.linear
+  capability: read
+  reason: Know linear matroids.

@@ -1,0 +1,60 @@
+id: x.ring.ideals.empty-family.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Every ideal bounds the empty family
+gist: The empty meet of ideals is the whole ring and the empty join is the zero ideal.
+body: |-
+  *Answer*
+
+  The meet is $R$ and the join is $\{0\}$. An empty family gives no inclusion tests for a candidate bound to fail. So every ideal is a candidate on both sides. The choice between the two extremes comes from asking which bound is greatest and which is least [[grp.order.supremum]].
+
+  *The argument*
+
+  *Step 1.* The empty meet is $R$. To lie below every member of $\mathcal F$, an ideal $J$ must satisfy $J\subseteq I$ for every $I\in\mathcal F$. There is no $I$ to exclude even a single element of $R$. Thus
+  $$\bigcap\mathcal F=\{x\in R:\forall I\in\mathcal F,\ x\in I\}=R.$$
+  The whole ring is itself an ideal and contains every other ideal, so it is the greatest lower bound.
+
+  *Step 2.* The empty join is $\{0\}$. An upper bound must contain $\bigcup\mathcal F=\varnothing$, so the least upper bound is the smallest ideal containing the empty set. Every ideal contains $0$ because it is an additive subgroup [[ring.split.ideals]]. The singleton $\{0\}$ is closed under addition and negation, and $r0=0r=0$ for every $r\in R$. It is itself an ideal. Hence the intersection of all the upper bounds is exactly $\{0\}$. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: grp.order.supremum
+  capability: apply
+  reason: Choose the greatest lower bound for the meet and the least upper bound for the join.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check both extreme subsets and locate zero in every ideal.
+relations:
+- relation: illuminates
+  target: ring.ideals.lattice
+  reason: The two empty bounds are the boundary cases of the general intersection formulas.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Remove every membership restriction
+  output: The empty meet is $R$.
+  after: []
+- id: s2
+  title: Intersect all ideals
+  output: The empty join is $\{0\}$.
+  after: []
+hypotheses:
+- hypothesis: The family of two-sided ideals is empty.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring has an identity.
+  used_in: []
+  note: Neither bound requires an identity.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.lattice
+  scope: The final two conjuncts give the empty intersection and the least ideal containing the empty union in a unital ring.
+solves: x.ring.ideals.empty-family

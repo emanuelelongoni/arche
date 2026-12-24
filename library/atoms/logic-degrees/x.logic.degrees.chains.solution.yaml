@@ -1,0 +1,38 @@
+id: x.logic.degrees.chains.solution
+kind: solution
+cluster: logic-degrees
+status: draft
+title: Everything below is countable
+gist: A linear order in which each element has only countably many below it cannot be larger than the first uncountable
+  cardinal.
+body: |-
+  *The answer*
+
+  Below each degree there are at most countably many others.
+
+  *The argument*
+
+  *Step 1.* There are $2^{\aleph_0}$ degrees. By [[logic.degrees.oracle]] (b) each degree consists of countably many sets. There are $2^{\aleph_0}$ sets of natural numbers. So there are $\kappa$ degrees with $\kappa\cdot\aleph_0=2^{\aleph_0}$, and $\kappa=2^{\aleph_0}$.
+
+  *Step 2.* A set $\mathcal C$ as in the problem has at most $\aleph_1$ elements. Suppose that it has more. Choose a subset $\mathcal D\subseteq\mathcal C$ with exactly $\aleph_1$ elements. The degrees below some element of $\mathcal D$ are at most $\aleph_1\cdot\aleph_0=\aleph_1$ many. So there is $c\in\mathcal C$ that is not below any element of $\mathcal D$. Then all elements of $\mathcal D$ are below $c$. But only countably many degrees are below $c$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.logic.degrees.chains
+requires:
+- atom: logic.degrees.oracle
+  capability: apply
+  reason: Know that each set has countably many below it.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $2^{\aleph_0}$ degrees.
+  title: All degrees
+- id: s2
+  output: A set $\mathcal C$ as in the problem has at most $\aleph_1$ elements.
+  title: Lines

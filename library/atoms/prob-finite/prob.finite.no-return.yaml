@@ -1,0 +1,17 @@
+id: prob.finite.no-return
+kind: statement
+cluster: prob-finite
+status: draft
+title: The chance of not coming back
+gist: A walk of 2n steps avoids its starting point exactly as often as it is there at the end.
+body: |-
+  Let $n\ge0$. A walk on $\mathbb Z$ starts at $0$ and makes $2n$ steps, each $1$ or $-1$ with probability $\frac12$, independently. Then
+  $$P(\text{it is at }0\text{ after }2n\text{ steps})=P(\text{it is never at }0\text{ after the start})=\binom{2n}n\frac1{4^n}.$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.ballot
+  capability: read
+  reason: Know how paths are counted by reflection.

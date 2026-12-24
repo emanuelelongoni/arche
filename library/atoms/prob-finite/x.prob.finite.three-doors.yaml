@@ -1,0 +1,26 @@
+id: x.prob.finite.three-doors
+kind: problem
+cluster: prob-finite
+status: draft
+title: Three doors
+gist: A door without the prize is opened, and one may change the choice.
+body: |-
+  A prize is hidden behind one of three doors, each with probability $\frac13$. You choose door $1$. The host, who knows where the prize is, now opens one of the other two doors. The rules are: the host always opens a door, never your door and never the door with the prize; if both other doors are empty, the host takes each of them with probability $\frac12$.
+
+  (a) The host opens door $3$. With which probability does the prize lie behind door $2$?
+
+  (b) How does the answer change if the host does not know where the prize is, opens door $2$ or $3$ with probability $\frac12$ each, and by chance the opened door $3$ is empty?
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.bayes
+  capability: read
+  reason: Know conditional probabilities.
+exercises:
+- atom: prob.finite.bayes
+  capability: apply
+cue: named
+difficulty:
+- notation

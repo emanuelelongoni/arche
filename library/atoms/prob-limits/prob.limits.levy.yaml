@@ -1,0 +1,23 @@
+id: prob.limits.levy
+kind: statement
+cluster: prob-limits
+status: draft
+title: Characteristic functions
+gist: The mean of a rotating number determines a distribution, and convergence of these means gives convergence
+  of distributions.
+body: |-
+  The *characteristic function* of a real random variable $X$ is $\varphi_X(t)=E(e^{itX})$ for $t\in\mathbb R$.
+
+  (a) $\varphi_X$ is continuous, $\varphi_X(0)=1$ and $|\varphi_X|\le1$. For independent $X,Y$ we have $\varphi_{X+Y}=\varphi_X\varphi_Y$.
+
+  (b) If $\varphi_X=\varphi_Y$, then $F_X=F_Y$.
+
+  (c) (Lévy) If $\varphi_{X_n}(t)\to\varphi(t)$ for every $t$ and $\varphi$ is continuous at $0$, then $\varphi$ is the characteristic function of a random variable $X$, and $X_n$ converges in distribution to $X$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.helly
+  capability: read
+  reason: Know tight sequences.

@@ -1,0 +1,20 @@
+id: comb.choices.voting
+kind: definition
+cluster: comb-choices
+status: draft
+title: Rules for voting
+gist: A voting rule turns the preferences of all voters into one common order.
+body: |-
+  Let $N$ be a finite nonempty set of *voters* and $X$ a finite set of *alternatives*. A *preference* is a total order on $X$. We write $x>_iy$ if voter $i$ prefers $x$ to $y$. A *profile* contains one preference for each voter.
+
+  A *voting rule* gives for each profile a total order on $X$, the common preference. We write $x\succ y$ if $x$ is preferred to $y$ in it. We consider these properties.
+
+  *Unanimity*: if all voters prefer $x$ to $y$, then $x\succ y$.
+
+  *Independence*: whether $x\succ y$ depends only on the set of the voters who prefer $x$ to $y$.
+
+  A voter $d$ is a *dictator* if $x>_dy$ always implies $x\succ y$, for all $x,y$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []

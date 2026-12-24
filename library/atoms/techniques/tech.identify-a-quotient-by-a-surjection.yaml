@@ -2,8 +2,32 @@ id: tech.identify-a-quotient-by-a-surjection
 kind: technique
 cluster: techniques
 status: draft
-body: 'To prove that G/N is isomorphic to H, do not build a map on cosets: build a surjective homomorphism
-  from G to H and show that its kernel is N.'
+body: |-
+  *When to use it*
+
+  The claim is an isomorphism with a quotient group on one side: $G/N \cong H$, for a subgroup $N$ of $G$ and a group $H$ that is known or has been guessed.
+
+  *The method*
+
+  To prove that $G/N$ is isomorphic to $H$, do not build a map on cosets: build a surjective homomorphism from $G$ to $H$ and show that its kernel is $N$. Then [[grp.homs.first-isomorphism]] gives the isomorphism $aN \mapsto f(a)$ from $G/N$ to $H$, where $f$ is the homomorphism built. The map $f$ is defined on elements of $G$ and no representative of a coset of $N$ is chosen, so there is no rule on the cosets of $N$ whose well-definedness has to be checked. Nor does $N$ have to be shown normal beforehand: it is a kernel, and a kernel is normal ([[grp.homs.kernel-normal]]).
+
+  *What to check*
+
+  (a) $f(ab) = f(a) f(b)$ for all $a, b \in G$.
+
+  (b) Every element of $H$ is a value of $f$.
+
+  (c) $\ker f = N$. This is two inclusions: every element of $N$ goes to the identity, and every element that goes to the identity lies in $N$.
+
+  Each check guards against a different mistake. If only the first inclusion of (c) is proved, $N$ is not yet known to be a kernel, and its normality has to be shown separately, since a subgroup inside a kernel need not be normal. When $N$ is normal, [[grp.homs.quotient-universal-property]] still gives a homomorphism from $G/N$ onto $H$, and it need not be injective: the sign of a permutation sends $V_4$ to $1$, and the map it induces on $S_4/V_4$ sends $6$ cosets onto $2$ values ([[tech.check-well-definedness.eg-induced-map]]). If (b) fails, the theorem gives $G/N \cong \operatorname{im} f$, and it does not give $G/N \cong H$ ([[grp.homs.false-quotient-is-codomain]]); then find the image and take it as $H$.
+
+  *An application*
+
+  [[grp.homs.eg-define-on-the-group-not-the-cosets]] sets the checks out as four steps and carries them out for $G = \mathbb{Z} \times \mathbb{Z}$ and $N = \langle (1, 1) \rangle$: the map $f(x, y) = x - y$ is a homomorphism onto $\mathbb{Z}$ with kernel $N$, so $(\mathbb{Z} \times \mathbb{Z})/\langle (1, 1) \rangle \cong \mathbb{Z}$. [[grp.homs.eg-quotients-by-surjections]] is a table of seven quotients found in this way.
+
+  *What it is not*
+
+  [[tech.factor-through-the-quotient]] produces a homomorphism out of $G/N$ and asks only that $N$ lie in the kernel. The present method identifies $G/N$, and for that it needs equality in (c) and surjectivity in (b).
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -25,9 +49,20 @@ details:
   - tech.show-normal-as-a-kernel
 requires:
 - atom: grp.homs.first-isomorphism
-  capability: read
+  capability: apply
   reason: Turns the image and the kernel of the chosen map into the required quotient isomorphism.
-references: []
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: Explains why normality of $N$ needs no separate check once $N$ is shown to be a kernel.
+references:
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.homs.quotient-universal-property
+- tech.check-well-definedness.eg-induced-map
+- grp.homs.false-quotient-is-codomain
+- grp.homs.eg-define-on-the-group-not-the-cosets
+- grp.homs.eg-quotients-by-surjections
+- tech.factor-through-the-quotient
 relations:
 - relation: catalogue-instance
   target: grp.homs.first-isomorphism
@@ -56,3 +91,45 @@ relations:
 - relation: confusable-with
   target: tech.show-normal-as-a-kernel
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: uses
+  target: grp.homs.quotient-universal-property
+  reason: 'It describes what is left when $N$ is normal and only the inclusion $N \subseteq \ker f$ has been checked: a homomorphism
+    on $G/N$ whose kernel is $(\ker f)/N$.'
+- relation: illuminates
+  target: grp.homs.eg-define-on-the-group-not-the-cosets
+  reason: That example sets the method out as four steps and identifies $(\mathbb{Z} \times \mathbb{Z})/\langle
+    (1, 1) \rangle$ with $\mathbb{Z}$.
+- relation: illuminates
+  target: grp.homs.eg-quotients-by-surjections
+  reason: Each row of that table is one use of the method.
+- relation: contrasts-with
+  target: grp.homs.false-quotient-is-codomain
+  reason: Skipping the check of surjectivity is the mistake that refuted claim records.
+- relation: uses
+  target: tech.check-well-definedness.eg-induced-map
+  reason: Supplies the instance, the sign on $S_4$ with $V_4$, in which the kernel is larger than the subgroup
+    divided out.
+title: Identify a quotient by a surjection
+gist: A quotient is identified with a known group by a homomorphism written on the group itself, with the
+  subgroup as its kernel.
+grain: strategy
+parts:
+- id: cue
+  title: When to use it
+  reason: The quotient stands on one side of an isomorphism to be proved, and the other side is a group
+    one can map onto.
+- id: method
+  title: The method
+  reason: The first isomorphism theorem does the passage to cosets once and for all, so the user never names
+    a coset.
+- id: checks
+  title: What to check
+  reason: Half of (c) alone gives, for a normal $N$, a map that need not be injective, and a failure of (b) changes which group
+    the quotient is.
+- id: use
+  title: An application
+  reason: The difference of the coordinates is constant on the cosets of the diagonal, which is how the
+    map is guessed.
+- id: contrast
+  title: What it is not
+  reason: Its neighbour builds a map out of a quotient from an inclusion in the kernel; this one needs equality.

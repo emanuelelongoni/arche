@@ -1,0 +1,35 @@
+id: prob.finite.false-simpson.witness
+kind: witness
+cluster: prob-finite
+status: draft
+title: The difficult cases got the better treatment
+gist: The total rate also depends on who was given which treatment.
+body: |-
+  These are the successes in a study.
+
+  For small stones $A$ was successful for $81$ of $87$ patients, and $B$ for $234$ of $270$. That is $93\%$ against $87\%$.
+
+  For large stones $A$ was successful for $192$ of $263$ patients, and $B$ for $55$ of $80$. That is $73\%$ against $69\%$.
+
+  Together $A$ was successful for $273$ of $350$ patients, and $B$ for $289$ of $350$. That is $78\%$ against $83\%$. So $B$ seems better.
+
+  *What is true*
+
+  The total rate is a weighted mean of the two rates [[prob.finite.bayes]]. The weights are the shares of small and large stones among the patients of each treatment. Doctors gave $A$ mostly to the difficult cases. If the shares are equal for both treatments, the claim holds. If the treatments are assigned by chance, the shares are equal on average, and for many patients nearly equal.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: prob.finite.false-simpson
+requires:
+- atom: prob.finite.false-simpson
+  capability: read
+  reason: Test the claim on numbers from a medical study.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Paradoxes.lean
+  declaration: Arche.Lessons.FiniteChance.Paradoxes.reversal
+  scope: Checks both subgroup inequalities, pooled counts, reversal and treatment-specific weighted averages with
+    exact fractions. The companion equalShares proves preservation under common weights.

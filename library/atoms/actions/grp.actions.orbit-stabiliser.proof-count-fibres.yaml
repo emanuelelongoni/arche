@@ -3,17 +3,19 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof B of statement 2: count $G$ by where its elements send $x$.**
+  *The idea*
 
-  *Idea.* Sort the elements of a finite group $G$ into piles according to the point they send $x$ to, as in the table of Case 1. There is one pile for each point of the orbit, and every pile has $|G_x|$ elements.
+  Let a finite group $G$ act on a set $X$ on the left and let $x\in X$. Sort the elements of $G$ into piles according to the point they send $x$ to, as in the table for the symmetries of a square in [[grp.actions.pair-square-vertices-and-two-subsets]]. There is one pile for each point of the orbit, and every pile has $|G_x|$ elements.
 
-  Let $G$ be finite. For each point $y$ of the orbit $G \cdot x$ let $T_y = \lbrace g \in G : g \cdot x = y \rbrace$. Every $g \in G$ lies in exactly one of these sets, namely $T_{g \cdot x}$. So $G$ is the disjoint union of the sets $T_y$ as $y$ runs over the orbit, and
+  *The argument*
 
+  *Step 1.* The elements of $G$ are sorted into one pile for each point of the orbit. For each point $y$ of the orbit $G \cdot x$ let $T_y = \lbrace g \in G : g \cdot x = y \rbrace$. Every $g \in G$ lies in exactly one of these sets, namely $T_{g \cdot x}$. So $G$ is the disjoint union of the sets $T_y$ as $y$ runs over the orbit.
+
+  *Step 2.* Every pile has $|G_x|$ elements. Fix $y$ in the orbit and choose $h \in G$ with $h \cdot x = y$. By [[grp.actions.transporter-is-coset]], $T_y = h G_x$. The map $k \mapsto hk$ from $G_x$ to $h G_x$ is surjective by the definition of $h G_x$ and injective because $hk = hk'$ implies $k = k'$ on multiplying by $h^{-1}$. So $|T_y| = |G_x|$ for every $y$ in the orbit.
+
+  *Step 3.* Adding the piles gives the count. Let $G$ be finite. The orbit is the image of $G$ under $g\mapsto g\cdot x$, so it is finite even if $X$ is infinite. By Step 1 the finite set $G$ is the disjoint union of the finitely many piles $T_y$, so
   $$|G| = \sum_{y \in G \cdot x} |T_y| .$$
-
-  Fix $y$ in the orbit and choose $h \in G$ with $h \cdot x = y$. By the lemma [[grp.actions.transporter-is-coset]], $T_y = h G_x$. The map $k \mapsto hk$ from $G_x$ to $h G_x$ is surjective by the definition of $h G_x$ and injective because $hk = hk'$ implies $k = k'$ on multiplying by $h^{-1}$. So $|T_y| = |G_x|$ for every $y$ in the orbit. The sum therefore has $|G \cdot x|$ terms, each equal to $|G_x|$:
-
-  $$|G| = |G \cdot x| \cdot |G_x| . \qquad \blacksquare$$
+  The sum has $|G \cdot x|$ terms, each equal to $|G_x|$ by Step 2. Hence $|G| = |G \cdot x| \cdot |G_x|$. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 200
@@ -30,6 +32,8 @@ cited_uses:
   citation: '[[grp.actions.transporter-is-coset]] and nothing else; in particular not [[grp.cosets.lagrange]].'
 scope_review: reconciled
 references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.pair-square-vertices-and-two-subsets
 - grp.actions.transporter-is-coset
 - grp.cosets.lagrange
 annotations:
@@ -37,3 +41,61 @@ annotations:
   - '[[grp.actions.transporter-is-coset]] and nothing else; in particular not [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a count of one set, sorted into equal piles.'
+steps:
+- id: partition
+  output: The sets $T_y=\{g\in G:g\cdot x=y\}$ for $y\in G\cdot x$ partition $G$.
+- id: fibres
+  output: Each $T_y$ is in bijection with $G_x$.
+  after:
+  - partition
+- id: count
+  output: $|G|=|G\cdot x|\,|G_x|$.
+  after:
+  - partition
+  - fibres
+title: Counting the fibres of an orbit map
+gist: Equal transporter fibres give the finite orbit count without using Lagrange.
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - count
+  note: So that the sizes of the piles are numbers that can be added. Steps partition and fibres hold for any group; only count needs G finite.
+- hypothesis: G acts on X on the left
+  used_in:
+  - fibres
+  note: Through the lemma grp.actions.transporter-is-coset.
+- hypothesis: G is a group (h has an inverse)
+  used_in:
+  - fibres
+  note: 'Twice: inside the lemma, and to cancel h from hk = hk'', which makes k ↦ hk injective. Both fail for
+    a monoid (grp.actions.false-monoid-orbit-stabiliser.witness).'
+- hypothesis: X finite
+  used_in: []
+  note: Not assumed. The orbit is finite because G is.
+- hypothesis: Lagrange's theorem
+  used_in: []
+  note: Not used. This is what lets the proof be used to derive Lagrange's theorem.
+techniques:
+- atom: tech.count-by-fibres
+  citation: Add the sizes of the fibres of the orbit map.
+  span: whole
+- atom: tech.fibres-are-cosets
+  citation: Transporters to one destination are translates of the stabiliser.
+  span:
+  - fibres
+- atom: tech.translate-by-an-element
+  citation: Multiplication by one transporter bijects the stabiliser with its fibre.
+  span:
+  - fibres
+parts:
+- id: idea
+  title: The idea
+  reason: It describes the piles into which the group is sorted before any of them is counted.
+- id: argument
+  title: The argument
+  reason: The piles are shown to cover the group once, then to have equal size, and only the last step counts.
+lean:
+  path: lean/Arche/Lessons/Actions/Projection.lean
+  declaration: Arche.Lessons.Actions.Projection.orbitStabiliserCountByFibres
+  scope: The sum over the actual fibres of the orbit map uses an explicit translation equivalence for each
+    fibre, independently of Lagrange.

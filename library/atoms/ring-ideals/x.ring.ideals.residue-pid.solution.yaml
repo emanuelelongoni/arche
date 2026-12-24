@@ -1,0 +1,62 @@
+id: x.ring.ideals.residue-pid.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Checking the modulus
+gist: Prime moduli and only prime moduli give principal ideal domains.
+body: |-
+  *Answer*
+
+  The required moduli are exactly the primes. All the ideals are principal whatever the positive modulus, so the decisive test is whether nonzero classes can multiply to zero. A factorisation into smaller positive integers produces just such a product.
+
+  *The argument*
+
+  *Step 1.* Every modulus here gives principal ideals. Apply [[ring.ideals.residues]]. For a nonzero ideal divide representatives by the least positive integer whose class belongs to it. A smaller positive remainder in the ideal would contradict the choice. The zero ideal has generator $[0]$.
+
+  *Step 2.* The remaining domain condition holds exactly for primes. For $n=1$ every integer represents the same class, so the ring fails the requirement $[1]\ne[0]$.
+
+  If $n$ is composite, write $n=ab$ with $1<a,b<n$. Neither factor is divisible by $n$, so both classes are nonzero. Yet
+  $$[a][b]=[n]=[0],$$
+  which excludes a domain.
+
+  If $n$ is prime it exceeds $1$, so $[1]\ne[0]$. Whenever $[a][b]=[0]$, the product test of [[ring.divisibility.positive-factors]] gives
+  $$n\mid ab\quad\Longrightarrow\quad n\mid a\ \text{or}\ n\mid b.$$
+  Thus one class must already be zero, proving the domain property. This proves the criterion in [[ring.ideals.residue-pid]]. $\blacksquare$
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Apply prime divisibility before passing from integer representatives back to classes.
+- atom: ring.ideals.residues
+  capability: apply
+  reason: Separate the classification of ideals from the domain test.
+- atom: ring.ideals.residue-pid
+  capability: recognise
+  reason: Recognise the criterion recovered from primality and the ideal classification.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Account for all ideals
+  output: Every modulus here gives principal ideals.
+  after: []
+- id: s2
+  title: Test nontriviality and products
+  output: The remaining domain condition holds exactly for primes.
+  after: []
+hypotheses:
+- hypothesis: The modulus is positive.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalExamples.lean
+  declaration: Arche.PrincipalExamples.residuePID
+  scope: The two domain obstructions and the prime case combine with the residue generator calculation.
+solves: x.ring.ideals.residue-pid

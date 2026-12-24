@@ -1,0 +1,184 @@
+{
+  "edition": "R",
+  "chapter": "F",
+  "expected": {
+    "results": [],
+    "examples": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "ticket": 424,
+      "id": "R.nF.recurring-themes",
+      "kind": "remark",
+      "pdf": [
+        7,
+        8
+      ],
+      "about": "The common programme for an algebraic structure: substructures, maps, quotients, isomorphism theorems, correspondence; a vector space can be divided by any subspace, a group by normal subgroups, a ring by ideals.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.algebraic-structure",
+        "ring.forced.classeslaw",
+        "ring.forced.descent",
+        "ring.poly.quotients",
+        "ring.ideals.unit"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "Under the identity convention on PDF 26, {0} in the integers is an ideal but omits 1. A subring that is an ideal already contains 1 and therefore equals the whole ring.",
+        "where": "claim",
+        "corrected": [
+          "ring.poly.quotients",
+          "ring.ideals.unit"
+        ]
+      }
+    },
+    {
+      "ticket": 473,
+      "id": "R.nF.number-symbols",
+      "kind": "remark",
+      "pdf": [
+        8,
+        8
+      ],
+      "about": "Notation for the number systems: the natural numbers contain 0, and the positive integers have their own symbol.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-number-orders",
+        "grp.order.multiset",
+        "ring.euclid.norm",
+        "ring.sets.number-orders"
+      ]
+    },
+    {
+      "ticket": 425,
+      "id": "R.nF.polynomial-domain-papers",
+      "kind": "remark",
+      "pdf": [
+        219,
+        219
+      ],
+      "about": "Cited papers whose titles name two results: a characterisation of polynomial domains over a field, and a principal ideal ring that is not Euclidean.",
+      "status": "exact",
+      "atoms": [
+        "ring.poly.papers"
+      ],
+      "note": "The bibliography lists four papers. Two titles identify mathematical results, one on uniqueness in polynomial domains and one on division norms in principal ideal domains. No arguments are printed there."
+    },
+    {
+      "ticket": 464,
+      "id": "R.nF.symbols-rings",
+      "kind": "remark",
+      "pdf": [
+        221,
+        222
+      ],
+      "about": "Ring symbols: common divisors and multiples, gcd and lcm as sets, Jacobson radical, nilradical, units with zero adjoined, field of fractions, direct product.",
+      "status": "exact",
+      "atoms": [
+        "ring.content.symbols",
+        "ring.forced.arithmetic",
+        "ring.factors.associates",
+        "ring.spec.radical",
+        "ring.content.gcd"
+      ],
+      "print": {
+        "fault": "misprint",
+        "where": "claim",
+        "note": "Restore the comma in lcm(a,b ∣ ab). By PDF 102 the restriction on lcms is redundant because ab is a common multiple. The distinct bracket notation takes least elements after restricting common multiples to divisors of ab. The product definition and Exercise 1.19 use ⊗ where the symbol list uses ⊕. Both denote coordinatewise operations on pairs.",
+        "corrected": [
+          "ring.content.symbols"
+        ]
+      },
+      "note": "F_R and Fract(R) are synonyms. Write R^× for R*, U_0 for the units with zero, and retain cd, cm, gcd, lcm, J, nil and the direct product sign. The bracket notation on PDF 102 distinguishes the two orders of the tests, as the example 2,2X shows."
+    },
+    {
+      "ticket": 468,
+      "id": "R.nF.symbols-fields",
+      "kind": "remark",
+      "pdf": [
+        221,
+        222
+      ],
+      "about": "Field symbols: automorphisms of E over F, embeddings of E in L, those extending a given embedding of F, and those fixing F.",
+      "status": "exact",
+      "atoms": [
+        "fld.choices.embedding",
+        "fld.frobenius.context",
+        "fld.cube.maps",
+        "ring.maps.epic",
+        "cat.cancel.decorations",
+        "ring.content.symbols"
+      ],
+      "note": "The special automorphism groups did not supply the general notation. The embedding definition now includes hom(E,L), hom_σ(E,L) or Ext_σ(F,E), hom_F(E,L) and Aut_F(E). The identity map is ι. A hooked arrow marks a field embedding. A two-headed arrow here promises surjectivity. In categorical notation it may assert only right cancellation, which even the inclusion of the integers into the rationals satisfies among unital rings."
+    },
+    {
+      "ticket": 473,
+      "id": "R.nF.symbols-order-and-sets",
+      "kind": "remark",
+      "pdf": [
+        221,
+        222
+      ],
+      "about": "Symbols for covering, disjoint union, Cartesian product, power set, equivalence class, support, the set {1,...,n}, systems of representatives.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.covering-and-hasse",
+        "grp.order.cartesian-product",
+        "grp.order.equivalence-relation",
+        "grp.order.multiset",
+        "grp.order.transversal",
+        "grp.order.family",
+        "ring.sets.set-notation",
+        "ring.sets.number-orders",
+        "grp.order.eg-power-set",
+        "grp.order.disjoint-and-ordinal-sum",
+        "grp.products.support"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The list says that the sign ≺ means \"is covered by\", but Appendix B uses it for \"strictly below\" (for instance along a path of several steps in a Hasse diagram, and for the chain c1 ≺ ... ≺ cn). The two readings differ: 1 ≺ 4 in the divisors of 4 holds strictly but 2 lies between.",
+        "corrected": [
+          "ring.sets.number-orders"
+        ]
+      },
+      "note": "Read ≺ as strictly below and ⋖ as covered by. For a function into an additive group its support consists of the inputs with nonzero value. SDR means a transversal."
+    },
+    {
+      "ticket": 473,
+      "id": "R.nF.symbols-groups",
+      "kind": "remark",
+      "pdf": [
+        221,
+        222
+      ],
+      "about": "Group symbols: index, conjugates, normality, subgroup and normal subgroup lattices, Sylow subgroups, fixed points, cyclic group of order n, smallest exponent, units modulo n.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroup-conventions",
+        "grp.foundations.additive-and-multiplicative-notation",
+        "grp.order.subgroup-lattice",
+        "grp.abelian.exponent-of-a-group",
+        "grp.cosets.index",
+        "grp.cosets.conjugate",
+        "grp.cosets.conjugate-subset",
+        "grp.cosets.normal-subgroup",
+        "grp.order.normal-subgroup-lattice",
+        "grp.sylow.sylow-subgroup",
+        "grp.actions.fixed-points",
+        "grp.foundations.cyclic-group",
+        "grp.foundations.units-mod-n-form-a-group",
+        "grp.homs.subgroups-above",
+        "grp.cosets.lagrange",
+        "grp.cosets.coset-equality",
+        "grp.products.unique-representation-iff-trivial-intersection",
+        "grp.products.independent-family",
+        "grp.foundations.laws-of-exponents",
+        "ring.content.symbols"
+      ],
+      "note": "Read (G : H) as the index, sub(G) and nor(G) as the subgroup and normal subgroup lattices, and sub(G; N) as the interval of subgroups containing N. The symbols for conjugates use the indicated multiplier and its inverse. For a finite group minexpof(G) is the least positive common exponent. For n positive the modular units are exactly the classes prime to n. The symbol list uses ◁ for a proper normal subgroup. The catalogue states properness separately. Read a ≡ b mod H as congruence modulo H, H • K as a product with trivial intersection, H₍ᵢ₎ as the join omitting Hᵢ and aᴹ as the set of powers with exponents in M. The letter Y with subscript p denotes Sylow p-subgroups."
+    }
+  ]
+}

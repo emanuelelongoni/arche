@@ -1,0 +1,44 @@
+id: ana.ergodic.torus.proof
+kind: proof
+cluster: ana-ergodic
+status: draft
+title: Waves are sent to other waves
+gist: The map permutes the waves on the torus, and no wave except the constant one ever returns.
+body: |-
+  *The idea*
+
+  For $m\in\mathbb Z^2$ let $e_m(x)=e^{2\pi i\langle m,x\rangle}$. Then $e_m\circ T=e_{M^{\mathsf T}m}$.
+
+  *The argument*
+
+  *Step 1.* For $m\ne0$ the vectors $(M^{\mathsf T})^nm$, $n\ge0$, are all different. The eigenvalues of $M$ are $\mu>1$ and $\mu^{-1}$. So no power of $M^{\mathsf T}$ has the eigenvalue $1$, and $(M^{\mathsf T})^nm=(M^{\mathsf T})^km$ is impossible for $n\ne k$, because $M^{\mathsf T}$ is invertible.
+
+  *Step 2.* $T$ is mixing. The map preserves the measure, because $M$ has the determinant $1$ and is bijective on the torus. For $f=e_m$ and $g=e_l$ the integral $\int f(T^nx)\overline{g(x)}\,dx$ is $1$ if $(M^{\mathsf T})^nm=l$ and $0$ otherwise. So for large $n$ it is $\int f\cdot\int\overline g$. This extends to finite sums of waves. These are dense in $L^2$, as in [[ana.measure.continuous-dense]] for each variable. By the inequality of Cauchy and Schwarz $\int(f\circ T^n)\overline g\to\int f\int\overline g$ for all $f,g\in L^2$. Take indicator functions. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.ergodic.torus
+requires:
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Approximate by finite sums of waves.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $m\ne0$ the vectors $(M^{\mathsf T})^nm$, $n\ge0$, are all different.
+  title: Waves
+- id: s2
+  output: $T$ is mixing.
+  title: Mixing
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Ergodic/Torus.lean
+  declaration: Arche.Lessons.Ergodic.Torus.torus
+  scope: For every integer matrix of determinant one and trace greater than two, eigen-coordinates separate the
+    dual iterates. Haar preservation and Fourier orthogonality give mixing by density and Cauchy–Schwarz, then ergodicity.

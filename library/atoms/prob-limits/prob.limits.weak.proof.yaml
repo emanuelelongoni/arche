@@ -1,0 +1,43 @@
+id: prob.limits.weak.proof
+kind: proof
+cluster: prob-limits
+status: draft
+title: Between two smooth steps
+gist: The jump function lies between two smooth functions that differ only on a short interval.
+body: |-
+  *The idea*
+
+  The function that is $1$ up to $t$ and then $0$ is not continuous. Smooth functions approximate it from both sides.
+
+  *The argument*
+
+  *Step 1.* (1) implies (2). Let $|g|\le c$ and $\varepsilon>0$. As $F_X$ is increasing, it has only countably many jumps. So there are points $a<b$ of continuity with $P(X\le a)+P(X>b)<\varepsilon$. For large $n$ the same sum for $X_n$ is less than $2\varepsilon$. As $g$ is uniformly continuous on $[a,b]$, one can divide this interval by points $a=t_0<\cdots<t_m=b$ of continuity such that $g$ varies by less than $\varepsilon$ on each part. Let $s$ be the function with the value $g(t_i)$ on $(t_{i-1},t_i]$ and $0$ outside $(a,b]$. Then $E(s(X_n))=\sum_ig(t_i)\bigl(F_{X_n}(t_i)-F_{X_n}(t_{i-1})\bigr)\to E(s(X))$. The errors $|E(g(X_n))-E(s(X_n))|$ and $|E(g(X))-E(s(X))|$ are at most $\varepsilon+2c\varepsilon$.
+
+  *Step 2.* (2) implies (3), because there are fewer functions in (3).
+
+  *Step 3.* (3) implies (1). There is a decreasing function $h$ with three continuous derivatives, $h=1$ on $(-\infty,0]$ and $h=0$ on $[1,\infty)$. Let $t$ be a point of continuity and $\delta>0$. With $g(x)=h\bigl(\frac{x-t}\delta\bigr)$ we get $F_{X_n}(t)\le E(g(X_n))\to E(g(X))\le F_X(t+\delta)$. With $g(x)=h\bigl(\frac{x-t}\delta+1\bigr)$ we get $F_{X_n}(t)\ge E(g(X_n))\to E(g(X))\ge F_X(t-\delta)$. Let $\delta\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.weak
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (1) implies (2).
+  title: From distribution functions to continuous functions
+- id: s2
+  output: (2) implies (3), because there are fewer functions in (3).
+  title: Fewer functions
+- id: s3
+  output: (3) implies (1).
+  title: Back to distribution functions
+lean:
+  path: lean/Arche/Lessons/LimitTheorems/Weak.lean
+  declaration: Arche.Lessons.LimitTheorems.Weak.weak
+  scope: Proves all three implications for real probability laws using continuity-point partitions, tail bounds,
+    restriction of tests and two smooth cutoffs. The partition recursion accumulates step integrals directly.

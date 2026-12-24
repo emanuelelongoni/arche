@@ -1,0 +1,18 @@
+id: geo.convex.minimax
+kind: statement
+cluster: geo-convex
+status: draft
+title: Von Neumann's minimax theorem
+gist: In a finite game between two opponents, it does not matter who has to announce a mixed strategy first.
+body: |-
+  Let $A$ be a real $m$ by $n$ matrix with $m,n\ge1$. Let $P$ be the set of columns $p\ge0$ of length $m$ with $\sum p_i=1$, and let $Q$ be the set of columns $q\ge0$ of length $n$ with $\sum q_j=1$. Then
+  $$\max_{p\in P}\min_{q\in Q}p^{\mathsf T}Aq=\min_{q\in Q}\max_{p\in P}p^{\mathsf T}Aq.$$
+  In other words, there are $p\in P$, $q\in Q$ and a number $v$ with $p^{\mathsf T}Aq'\ge v$ for all $q'\in Q$ and $p'^{\mathsf T}Aq\le v$ for all $p'\in P$. The number $v$ is called the *value* of the game.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: Know convex combinations.

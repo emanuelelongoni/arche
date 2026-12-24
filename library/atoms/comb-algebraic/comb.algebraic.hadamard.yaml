@@ -1,0 +1,22 @@
+id: comb.algebraic.hadamard
+kind: statement
+cluster: comb-algebraic
+status: draft
+title: Hadamard matrices
+gist: Tables of plus and minus ones with perpendicular rows exist only for sizes one, two and multiples of four.
+body: |-
+  A *Hadamard matrix* of order $n\ge1$ is an $n$ by $n$ matrix $H$ with entries $1$ and $-1$ and $HH^T=nI$. So any two different rows agree in exactly half of the places.
+
+  (a) If there is a Hadamard matrix of order $n$, then $n=1$, $n=2$ or $4$ divides $n$.
+
+  (b) If $H$ is a Hadamard matrix of order $n$, then $\begin{pmatrix}H&H\\H&-H\end{pmatrix}$ is one of order $2n$. So there are Hadamard matrices of all orders $2^k$.
+
+  (c) Let $F$ be a finite field with $q$ elements and $q\equiv3\pmod4$. Then there is a Hadamard matrix of order $q+1$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Know matrices.

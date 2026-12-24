@@ -1,0 +1,58 @@
+id: comb.algebraic.graham-pollak.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: A sum of squares that would vanish
+gist: The products of all pairs become a sum of few products of linear forms, and too few of them have a common
+  zero.
+body: |-
+  *The idea*
+
+  Give each point a real number $x_i$. The sum of all products $x_ix_j$ is then a sum of $m$ products of two linear forms. If $m$ is small, one can make all of them zero, and in addition the sum of all $x_i$. This forces a sum of squares to vanish.
+
+  *The argument*
+
+  *Step 1.* For all real $x_1,\ldots,x_n$
+  $$(x_1+\cdots+x_n)^2=\sum_{i=1}^nx_i^2+2\sum_{k=1}^m\Bigl(\sum_{i\in A_k}x_i\Bigr)\Bigl(\sum_{j\in B_k}x_j\Bigr).$$
+  Each product $x_ix_j$ with $i<j$ occurs exactly once in the sum over $k$.
+
+  *Step 2.* We have $m\ge n-1$. Suppose $m+1<n$. The $m+1$ homogeneous linear equations $x_1+\cdots+x_n=0$ and $\sum_{i\in A_k}x_i=0$ for $1\le k\le m$ have $n>m+1$ unknowns. So there is a solution $x\ne0$. For it the identity says $0=\sum x_i^2$, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  The proof is due to Tverberg. No proof is known that works by counting alone in a natural way. The linear equation can be replaced by the pigeonhole principle for integer vectors, but the sum of squares remains.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.graham-pollak
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For all real $x_1,\ldots,x_n$ $(x_1+\cdots+x_n)^2=\sum_{i=1}^nx_i^2+2\sum_{k=1}^m\Bigl(\sum_{i\in A_k}x_i\Bigr)\Bigl(\sum_{j\in
+    B_k}x_j\Bigr)$.
+  title: An identity
+- id: s2
+  output: We have $m\ge n-1$.
+  title: Too few equations
+  after:
+  - s1
+hypotheses:
+- hypothesis: Each pair is separated by exactly one $k$.
+  used_in:
+  - s1
+- hypothesis: The two parts of each graph are disjoint.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CountingAlgebra/GrahamPollak.lean
+  declaration: Arche.Lessons.CountingAlgebra.GrahamPollak.bound
+  scope: Summing the two orientations of each rectangle gives the square identity, then a nonzero solution annihilating
+    the total and the left sums contradicts positivity. GrahamPollak.sharp also constructs the optimal partition
+    by smaller endpoint.

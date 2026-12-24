@@ -1,0 +1,99 @@
+id: x.ring.factors.exponents.solution
+kind: solution
+cluster: ring-factors
+status: draft
+title: Removing a prime from a divisibility test
+gist: Cancelling common powers gives the exponent inequalities and hence the minimum, maximum and finite divisor
+  formulas.
+body: |-
+  *Answer*
+
+  Divisibility is equivalent to $e_i\le f_i$ for every $i$. A gcd is $\prod_i p_i^{\min(e_i,f_i)}$ and an lcm is $\prod_i p_i^{\max(e_i,f_i)}$. The divisors of $a$ have finitely many classes, represented by products with exponents between $0$ and $e_i$. To force the inequality at one prime, separate its entire power from the second element. No further copy can come from the remaining factor.
+
+  *The argument*
+
+  *Step 1.* For a base element $p=p_i$ we have $b=p^{f_i}x$ with $p\nmid x$. Here $x=v\prod_{j\ne i}p_j^{f_j}$. By [[ring.content.ufd]], $p$ is prime. It cannot divide a unit. If it divided the remaining product, repeated application of the prime test [[ring.content.criteria]] would make it divide some $p_j$ with $j\ne i$. Irreducibility of $p_j$ would then make it associate to $p$, excluded by [[ring.factors.base]].
+
+  *Step 2.* Divisibility is equivalent to all the stated inequalities. If $a\mid b$, then
+  $$p^{e_i}\mid a=u\prod_j p_j^{e_j}\mid b=p^{f_i}x.$$
+  While both exponents are positive, cancel $p\ne0$ from the equality with a quotient by [[ring.divisors.left]]. If $e_i>f_i$, this gives $p^{e_i-f_i}\mid x$, contradicting $p\nmid x$. Conversely the quotient $vu^{-1}\prod_j p_j^{f_j-e_j}$ works when every difference is nonnegative, because multiplication by $a$ cancels $u^{-1}$ and adds $e_j$ to each difference. This recovers [[ring.factors.exponent-order]].
+
+  *Step 3.* The minimum gives a gcd and the maximum an lcm. The minimum lies below both exponents and above every common lower bound, giving the gcd by [[ring.factors.exponent-gcd]]. Dually the maximum is above both and below every common upper bound, giving the lcm by [[ring.factors.exponent-lcm]]. These tests allow extra classes by padding with zeros, and the proposed lcm divides the zero multiple as well.
+
+  *Step 4.* The divisors up to associates form a finite set. By the exponent inequalities and zero padding, a representative can be taken from the partial products $\prod_i p_i^{h_i}$ with $0\le h_i\le e_i$. Indeed any other class in a divisor would exceed the zero exponent of that class in $a$. The stated intervals give only $\prod_i(e_i+1)$ possible vectors, giving the conclusion of [[ring.factors.finite-divisors]]. $\blacksquare$
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.content.ufd
+  capability: apply
+  reason: Turn the fixed irreducible into a prime for the residual product.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Find one base element divisible by the chosen prime.
+- atom: ring.factors.base
+  capability: apply
+  reason: Rule out two distinct positions from one class.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Remove matching copies of the nonzero prime.
+- atom: ring.factors.exponent-order
+  capability: recognise
+  reason: Identify the two directions of the comparison recovered by cancellation.
+- atom: ring.factors.exponent-gcd
+  capability: apply
+  reason: Apply greatestness of the minimum product.
+- atom: ring.factors.exponent-lcm
+  capability: apply
+  reason: Include all common multiples, also zero.
+- atom: ring.factors.finite-divisors
+  capability: recognise
+  reason: Identify the finite set of classes obtained from the exponent ranges.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Isolate a prime
+  output: For a base element $p=p_i$ we have $b=p^{f_i}x$ with $p\nmid x$.
+- id: s2
+  title: Cancel common powers
+  output: Divisibility is equivalent to all the stated inequalities.
+  after:
+  - s1
+- id: s3
+  title: Test the bounds
+  output: The minimum gives a gcd and the maximum an lcm.
+  after:
+  - s2
+- id: s4
+  title: List the divisor classes
+  output: The divisors up to associates form a finite set.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The domain has unique factorisation.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: Both elements are nonzero.
+  used_in:
+  - s3
+  - s4
+- hypothesis: Both expressions use the given base.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rings/FactorPowers.lean
+  declaration: Arche.FactorPowers.exercise
+  scope: For arbitrary representatives, units and natural exponents, removePower splits off the prime power
+    and rules out divisibility of the remainder by primality and nonassociation. strip cancels copies. Includes
+    both extrema and the finite representative equivalence.
+solves: x.ring.factors.exponents

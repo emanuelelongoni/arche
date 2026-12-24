@@ -1,0 +1,40 @@
+id: ana.approx.power-iteration.proof
+kind: proof
+cluster: ana-approximation
+status: draft
+title: The other part becomes small
+gist: Split the vector into its part in the direction of the eigenvector and a rest, which grows more slowly.
+body: |-
+  *The idea*
+
+  Divide by $\lambda^k$. Then the first part stays the same and the other one tends to $0$.
+
+  *The argument*
+
+  *Step 1.* We have $\mathbb C^n=\mathbb Cv\oplus W$, $AW\subseteq W$, and all eigenvalues of $A$ on $W$ have absolute values less than $|\lambda|$. As $A$ commutes with $A-\lambda I$, $AW\subseteq W$. The kernel of $A-\lambda I$ has the dimension $1$, because $\lambda$ is a simple zero, so $\dim W=n-1$. If $v=(A-\lambda I)u$, then in a basis that begins with $v,u$ the characteristic polynomial would be divisible by $(t-\lambda)^2$. So $v\notin W$. The characteristic polynomial of $A$ is $t-\lambda$ times that of $A$ on $W$, so $\lambda$ is no eigenvalue on $W$.
+
+  *Step 2.* The limits hold. Let $x=cv+w$ with $w\in W$. As $x\notin W$, $c\ne0$. Then $\lambda^{-k}A^kx=cv+(\lambda^{-1}A)^kw$. On $W$ all eigenvalues of $\lambda^{-1}A$ have absolute values less than $1$. By [[lin.positive.powers-vanish]] the second member tends to $0$. The quotient does not change if $x_k$ is replaced by $\lambda^{-k}x_k$, and for $cv$ it is $\lambda$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.approx.power-iteration
+requires:
+- atom: lin.positive.powers-vanish
+  capability: apply
+  reason: Show that the rest tends to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\mathbb C^n=\mathbb Cv\oplus W$, $AW\subseteq W$, and all eigenvalues of $A$ on $W$ have absolute
+    values less than $|\lambda|$.
+  title: The two parts
+- id: s2
+  output: The limits hold.
+  title: The limit
+  after:
+  - s1

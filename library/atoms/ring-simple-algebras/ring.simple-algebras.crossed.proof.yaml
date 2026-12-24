@@ -1,0 +1,57 @@
+id: ring.simple-algebras.crossed.proof
+kind: proof
+cluster: ring-simple-algebras
+status: draft
+title: Conjugation by an element induces a symmetry
+gist: Inside a central simple algebra every symmetry of a subfield comes from a conjugation, and the elements that
+  do this multiply up to factors from the field.
+body: |-
+  *The idea*
+
+  In $A_c$ we have $u_\sigma xu_\sigma^{-1}=\sigma(x)$ for $x\in L$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The condition on $c$ is exactly the associative law, and $c_{1,1}^{-1}u_1$ is the identity. Each $u_\sigma$ is a unit. An element $\sum x_\sigma u_\sigma$ commutes with all $y\in L$ exactly if $x_\sigma(\sigma(y)-y)=0$ for all $\sigma$ and $y$, so exactly if it lies in $L$. An element of $L$ that commutes with all $u_\sigma$ is in $K$. Let $I\ne0$ be a two-sided ideal and $z=\sum x_\sigma u_\sigma\ne0$ an element of it with the least number of nonzero $x_\sigma$. After multiplication by some $u_\tau$ we may assume $x_1\ne0$. If $x_\tau\ne0$ for some $\tau\ne1$, choose $y\in L$ with $\tau(y)\ne y$. Then $yz-zy\in I$ is not $0$ and has fewer nonzero coefficients, since the one at $1$ vanishes. So $z\in L^\times u_1$ is a unit, and $I=A_c$.
+
+  *Step 2.* Part (b) holds. Let $A\supseteq L$ be central simple of dimension $n^2$. By [[ring.noncomm.skolem-noether]] there are units $u_\sigma\in A$ with $u_\sigma xu_\sigma^{-1}=\sigma(x)$ for $x\in L$. By [[ring.simple-algebras.centraliser]] $L$ is its own centraliser. The element $u_\sigma u_\tau u_{\sigma\tau}^{-1}$ commutes with $L$, so it is some $c_{\sigma,\tau}\in L^\times$. The associative law gives the condition on $c$. So there is a homomorphism $A_c\to A$. It is injective, since $A_c$ is simple, and the dimensions agree. If $u_\sigma'$ is another choice, $u'_\sigma=b_\sigma u_\sigma$ with $b_\sigma\in L^\times$, and this changes $c$ as described. An isomorphism $A_c\to A_d$ can be changed by a conjugation such that it is the identity on $L$. This gives the last claim.
+
+  *Step 3.* The algebras $A_c$ are split by $L$, and each class that is split by $L$ contains some $A_c$. The algebra $A_c\otimes L$ acts on $A_c$ by multiplication from the left and by $L$ from the right. As in the proof of [[ring.simple-algebras.splitting]] it is $M_n(L)$. Conversely let $A\otimes L\cong M_m(L)$, and let $B=A^{op}$, so $B\otimes L\cong M_m(L)$. It acts on $V=L^m$, and $V$ has the dimension $mn$ over $K$. Let $E\cong M_{mn}(K)$ be the algebra of the $K$-linear maps of $V$. It contains $B$ and $L$. The centraliser $C$ of $B$ in $E$ contains $L$. By [[ring.simple-algebras.centraliser]] $E\cong B\otimes C$ and $\dim C=\frac{m^2n^2}{m^2}=n^2$. So $[C]=[B]^{-1}=[A]$, and $C$ is some $A_c$ by (b).
+
+  *Step 4.* Part (c) holds. Let $R=A_c\otimes A_d$ with the symbols $u_\sigma$ and $v_\sigma$. As $L$ is a separable extension of degree $n$, $L\otimes L$ is the product of $n$ copies of $L$. Let $e\in L\otimes L$ be the idempotent with $(x\otimes1)e=(1\otimes x)e$ for $x\in L$ and $e\ne0$, belonging to the multiplication $L\otimes L\to L$. The $n$ idempotents are $(\sigma\otimes1)(e)=(u_\sigma\otimes1)e(u_\sigma\otimes1)^{-1}$. They are conjugate, their products are $0$ and their sum is $1$. So $R\cong M_n(eRe)$, and $\dim_KeRe=n^2$. The element $u_\sigma\otimes v_\sigma$ commutes with $e$. Let $w_\sigma=(u_\sigma\otimes v_\sigma)e\in eRe$. For $x\in L$ identified with $(x\otimes1)e$ we have $w_\sigma x=\sigma(x)w_\sigma$ and $w_\sigma w_\tau=c_{\sigma,\tau}d_{\sigma,\tau}w_{\sigma\tau}$. So there is an injective homomorphism $A_{cd}\to eRe$, and the dimensions agree. So $R\cong M_n(A_{cd})$. With (b) and the third step the map from classes of factor sets to classes of algebras is injective and has the described image. For injectivity note that similar algebras of the same dimension are isomorphic. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.simple-algebras.crossed
+requires:
+- atom: ring.noncomm.skolem-noether
+  capability: apply
+  reason: Extend symmetries of the field to conjugations.
+- atom: ring.simple-algebras.centraliser
+  capability: apply
+  reason: Compute dimensions of centralisers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Crossed products are simple
+- id: s2
+  output: Part (b) holds.
+  title: All algebras that contain the field
+  after:
+  - s1
+- id: s3
+  output: The algebras $A_c$ are split by $L$, and each class that is split by $L$ contains some $A_c$.
+  title: Splitting
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Products
+  after:
+  - s1

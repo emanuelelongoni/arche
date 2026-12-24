@@ -1,0 +1,28 @@
+id: lin.inequalities.majorisation
+kind: statement
+cluster: lin-inequalities
+status: draft
+title: Majorisation
+gist: Four descriptions of what it means that one list of numbers is more even than another with the same sum.
+body: |-
+  For $x\in\mathbb R^n$ let $x_1^\downarrow\ge\cdots\ge x_n^\downarrow$ be the coordinates in decreasing order. For $x,y\in\mathbb R^n$ we write $x\prec y$, and say that $y$ *majorises* $x$, if
+  $$\sum_{i\le k}x_i^\downarrow\le\sum_{i\le k}y_i^\downarrow\quad(1\le k<n),\qquad\sum_ix_i=\sum_iy_i.$$
+  A *transfer* replaces two coordinates $y_j$ and $y_k$ of $y$ by $ty_j+(1-t)y_k$ and $(1-t)y_j+ty_k$ with some $t\in[0,1]$. A matrix is *doubly stochastic* if its entries are at least $0$ and all row and column sums are $1$.
+
+  (Hardy, Littlewood, Pólya) The following are equivalent.
+
+  (1) $x\prec y$.
+
+  (2) $x$ is obtained from $y$ by at most $n-1$ transfers and a permutation of the coordinates.
+
+  (3) $x=Dy$ with a doubly stochastic matrix $D$.
+
+  (4) $\sum_if(x_i)\le\sum_if(y_i)$ for every convex function $f:\mathbb R\to\mathbb R$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.birkhoff
+  capability: read
+  reason: Compare with the description of doubly stochastic matrices by permutations.

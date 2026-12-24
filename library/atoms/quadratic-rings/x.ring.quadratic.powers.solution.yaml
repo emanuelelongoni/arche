@@ -1,0 +1,88 @@
+id: x.ring.quadratic.powers.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: Making the exponents nonnegative
+gist: Coprime positive exponents distinguish elements of an integral domain.
+body: |-
+  *Answer*
+
+  Yes, $a=b$. A positive power detects zero in a domain, and exponent $1$ gives the conclusion immediately. Otherwise Bézout gives two multiples differing by $1$. This lets us isolate a single copy of each base without assuming either base has an inverse.
+
+  *The argument*
+
+  *Step 1.* If either base vanishes then both do. By [[ring.forced.domain]], a product of nonzero elements stays nonzero. Inductively every positive power of a nonzero base is nonzero. Thus $a^m=b^m$ rules out exactly one zero base. If both are zero they are equal, so it remains to consider two nonzero bases.
+
+  *Step 2.* There exist nonnegative integers $r,s$ with $mr=1+ns$. By Bézout as proved in [[ring.divisibility.coprime]], choose integers $x,y$ with $mx+ny=1$. To avoid negative powers, put $k=|x|+|y|$, $r=x+nk$ and $s=mk-y$. Both are nonnegative since $m,n\ge1$, and the added multiples cancel:
+  $$mr-ns=mx+mnk-nmk+ny=1.$$
+
+  *Step 3.* The two bases coincide. Raise $a^m=b^m$ to the power $r$ and $a^n=b^n$ to the power $s$. Since $mr=1+ns$, we obtain
+  $$a b^{ns}=a a^{ns}=a^{mr}=b^{mr}=b b^{ns}.$$
+  The common factor $b^{ns}$ is nonzero, including when $s=0$ since $b^0=1$. Commutativity places it on the left, so [[ring.quadratic.cancellation]] gives $a=b$. $\blacksquare$
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 31
+  last: 31
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude a zero power of a nonzero base.
+- atom: ring.divisibility.coprime
+  capability: apply
+  reason: Write the gcd as an integer combination before shifting the coefficients.
+- atom: ring.quadratic.cancellation
+  capability: apply
+  reason: Cancel a nonzero power without requiring the base to be a unit.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Separate zero
+  output: If either base vanishes then both do.
+  after: []
+- id: s2
+  title: Shift the coefficients
+  output: There exist nonnegative integers $r,s$ with $mr=1+ns$.
+  after: []
+- id: s3
+  title: Cancel the extra power
+  output: The two bases coincide.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.powers
+  scope: Uses eq_zero_of_pow_eq_zero, then shift with Nat.gcd_eq_gcd_ab and an explicit absolute value
+    bound. Uses pow_mul and mul_right_cancel₀ with pow_ne_zero. Applies also to exponent 1.
+solves: x.ring.quadratic.powers
+hypotheses:
+- hypothesis: The bases lie in an integral domain.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $m,n$ are positive.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\gcd(m,n)=1$.
+  used_in:
+  - s2
+- hypothesis: $a^m=b^m$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $a^n=b^n$.
+  used_in:
+  - s3
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: Shift the coefficients in the exponent identity before cancellation.
+  span:
+  - s2
+  - s3

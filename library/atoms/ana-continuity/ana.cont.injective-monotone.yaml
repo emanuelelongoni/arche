@@ -1,0 +1,20 @@
+id: ana.cont.injective-monotone
+kind: statement
+cluster: ana-continuity
+status: draft
+title: Continuous injective functions are monotone
+gist: A continuous function that never repeats a value can only go up or only go down.
+body: |-
+  Let $a<b$ and let $f:[a,b]\to\mathbb R$ be continuous and injective.
+
+  (a) Either $f(x)<f(y)$ for all $x<y$, or $f(x)>f(y)$ for all $x<y$.
+
+  (b) The image of $f$ is the closed interval between $f(a)$ and $f(b)$, and the inverse function $f^{-1}$ from this interval to $[a,b]$ is continuous.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.cont.intermediate
+  capability: read
+  reason: Know that values are taken on the way from one point to another.

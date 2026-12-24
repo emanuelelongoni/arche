@@ -2,8 +2,10 @@ id: grp.classification.split-data-determine-group
 kind: statement
 cluster: classification
 status: draft
+title: Two parts and an action determine the group
+gist: Two groups, each with a normal subgroup and a complement, are isomorphic as soon as the normal subgroups and the complements correspond by isomorphisms that respect the conjugation actions.
 body: |-
-  **Lemma (two parts and an action determine the group).** Let $G$ and $G'$ be groups. Suppose that $G$ has a normal subgroup $N$ and a subgroup $H$ with $N \cap H = \lbrace e \rbrace$ and $NH = G$, and that $G'$ has a normal subgroup $N'$ and a subgroup $H'$ with $N' \cap H' = \lbrace e \rbrace$ and $N'H' = G'$. Let $\varphi : N \to N'$ and $\psi : H \to H'$ be isomorphisms such that
+  Let $G$ and $G'$ be groups. Suppose that $G$ has a normal subgroup $N$ and a subgroup $H$ with $N \cap H = \lbrace e \rbrace$ and $NH = G$, and that $G'$ has a normal subgroup $N'$ and a subgroup $H'$ with $N' \cap H' = \lbrace e \rbrace$ and $N'H' = G'$. Let $\varphi : N \to N'$ and $\psi : H \to H'$ be isomorphisms such that
 
   $$\varphi(h n h^{-1}) = \psi(h)\, \varphi(n)\, \psi(h)^{-1} \qquad \text{for all } n \in N \text{ and } h \in H. \qquad (\dagger)$$
 
@@ -17,6 +19,13 @@ source:
   first: 185
   last: 195
 references: []
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: recognise
+  reason: The hypotheses on each of $G$ and $G'$ are the two conditions of an internal semidirect product, written out without the name.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The data are two isomorphisms of subgroups and the conclusion is an isomorphism of the groups.
 relations:
 - relation: specialises
   target: grp.products.semidirect-isomorphism-criterion

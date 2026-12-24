@@ -1,0 +1,24 @@
+id: lin.second.transpose
+kind: statement
+cluster: lin-second-proofs
+status: draft
+title: A matrix as a product of two symmetric ones
+gist: Every square matrix is a product of two symmetric matrices, and this explains why it is similar to its transpose.
+body: |-
+  (Frobenius) Let $K$ be a field and $A$ an $n\times n$ matrix over $K$ with $n\ge1$.
+
+  (a) There is an invertible symmetric matrix $S$ with $SA=A^{\mathsf T}S$. So $A$ is similar to $A^{\mathsf T}$, and a symmetric matrix provides the similarity.
+
+  (b) $A=S_1S_2$ with symmetric matrices $S_1,S_2$ over $K$, of which $S_1$ is invertible.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.pid.rational-form
+  capability: read
+  reason: Know the decomposition of a space into cyclic parts.
+relations:
+- relation: illuminates
+  target: mod.pid.rational-form
+  reason: Similarity to the transpose is seen there from a normal form, and here from a bilinear form.

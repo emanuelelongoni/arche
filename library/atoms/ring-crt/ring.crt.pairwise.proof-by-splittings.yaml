@@ -1,0 +1,71 @@
+id: ring.crt.pairwise.proof-by-splittings
+kind: proof
+cluster: ring-crt
+status: draft
+title: Multiply splittings of the identity
+gist: Multiplying splittings of $1$ makes the omitted product coprime to the fixed ideal.
+body: |-
+  *The idea*
+
+  Pairwise coprimeness gives a splitting of $1$ between $I_k$ and each other ideal. Multiplying all these equations gives $1$ again. Once a term uses even one summand from $I_k$ it lies in $I_k$, leaving a single product in the remaining ideals to pair with that error term.
+
+  *The argument*
+
+  *Step 1.* If $P_k+I_k=R$ for every $k$, the ideals are pairwise coprime. Fix $j\ne k$. Each summand of an element of $P_k$ has a factor from $I_j$, so by absorption and addition $P_k\subseteq I_j$. Consequently
+  $$R=P_k+I_k\subseteq I_j+I_k\subseteq R.$$
+  This proves the pairwise condition for every distinct pair, and there is nothing to check for a singleton family.
+
+  *Step 2.* Under pairwise coprimeness, for each $j\ne k$ there are $x_j\in I_j$ and $y_j\in I_k$ with $x_j+y_j=1$. Fix $k$. The assumption $I_j+I_k=R$ puts $1$ in this sum, so [[ring.crt.comaximal]] supplies the two summands.
+
+  *Step 3.* The product of all the splittings gives $P_k+I_k=R$. Suppose the splittings used so far have product $a+b=1$ with $a$ the product of their $x$ terms and $b\in I_k$. Initially $a=1,b=0$. Adding a new factor gives
+  $$(x_j+y_j)(a+b)=x_ja+\bigl(x_jb+y_j(a+b)\bigr).$$
+  Both terms in parentheses lie in $I_k$. Thus all the splittings together give
+  $$1=\prod_{j\ne k}(x_j+y_j)=\prod_{j\ne k}x_j+b'\qquad(b'\in I_k).$$
+  The first term belongs to $P_k$ by construction, so the two ideals split $1$ for every $k$. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.sums
+  capability: apply
+  reason: Put the omitted product inside each factor in the converse.
+- atom: ring.crt.comaximal
+  capability: apply
+  reason: Choose the individual splittings and recognise the final one.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Absorb the two error terms after each multiplication.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: recover
+  title: Recover each pair
+  output: If $P_k+I_k=R$ for every $k$, the ideals are pairwise coprime.
+- id: split
+  title: Choose one splitting per index
+  output: Under pairwise coprimeness, for each $j\ne k$ there are $x_j\in I_j$ and $y_j\in I_k$ with $x_j+y_j=1$.
+- id: multiply
+  title: Track the exceptional term
+  output: The product of all the splittings gives $P_k+I_k=R$.
+  after:
+  - split
+hypotheses:
+- hypothesis: The family of ideals is finite.
+  used_in:
+  - recover
+  - split
+  - multiply
+- hypothesis: R is commutative with identity.
+  used_in:
+  - split
+  - multiply
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.byElements
+  scope: The reverse direction shares recover. splitProduct builds a pair of summands by expanding one further
+    splitting, keeping the exceptional term explicit.
+proves: ring.crt.pairwise

@@ -1,0 +1,52 @@
+id: prob.concentration.semicircle.proof
+kind: proof
+cluster: prob-concentration
+status: draft
+title: Moments determine the limit
+gist: The half circle has the Catalan numbers as its moments, and polynomials are enough to test intervals.
+body: |-
+  *The idea*
+
+  $\frac1n\operatorname{tr}(p(W_n))$ is the mean of the values of the polynomial $p$ at the eigenvalues.
+
+  *The argument*
+
+  *Step 1.* With $\varrho(x)=\frac1{2\pi}\sqrt{4-x^2}$ on $[-2,2]$ we have $\int x^k\varrho(x)dx=m_k$. For odd $k$ both sides are $0$. For $k=2l$ let $I_l$ be the integral, and substitute $x=2\sin\theta$. It becomes $\frac{2^{2l+1}}\pi\int_{-\pi/2}^{\pi/2}\sin^{2l}\theta\cos^2\theta\,d\theta$. With $J_l=\int_{-\pi/2}^{\pi/2}\sin^{2l}\theta\,d\theta$ and $J_{l+1}=\frac{2l+1}{2l+2}J_l$ this is $\frac{2^{2l+1}}\pi\cdot\frac{J_l}{2l+2}$. So $I_0=1$ and $\frac{I_{l+1}}{I_l}=4\cdot\frac{2l+1}{2l+4}=\frac{2(2l+1)}{l+2}$. The numbers $m_{2l}$ satisfy the same recursion.
+
+  *Step 2.* Almost surely for every continuous $g:\mathbb R\to\mathbb R$ that vanishes outside a bounded interval the mean $\mu_n(g)$ of the values of $g$ at the eigenvalues of $W_n$ tends to $\int g\varrho$. Almost surely $\mu_n(x^k)\to m_k$ for all $k$. Fix such an event. Let $R\ge3$ be so large that $g=0$ outside $[-R,R]$, and let $p$ be a polynomial with $|g-p|\le\varepsilon$ on $[-R,R]$, of a degree at most $2j$. For $|x|>R$ we have $|p(x)|\le Cx^{2j}$ with some $C$. So
+  $$|\mu_n(g)-\mu_n(p)|\le\varepsilon+C\mu_n\bigl(x^{2j}1_{\{|x|>R\}}\bigr),$$
+  and for each $i\ge0$ the last mean is at most $R^{-2i}\mu_n(x^{2j+2i})\to R^{-2i}m_{2j+2i}\le R^{-2i}2^{2j+2i}$. Since $R\ge3$, this is as small as we like for a large $i$. So $\limsup|\mu_n(g)-\mu_n(p)|\le\varepsilon$. As $\mu_n(p)\to\int p\varrho$ and $|\int p\varrho-\int g\varrho|\le\varepsilon$, the claim follows.
+
+  *Step 3.* The theorem holds. For $a<b$ and $\eta>0$ there are continuous functions $g\le1_{[a,b]}\le h$ with values in $[0,1]$ that vanish outside a bounded interval and with $\int(h-g)\varrho\le\eta$, since $\varrho$ is bounded. The proportion lies between $\mu_n(g)$ and $\mu_n(h)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.concentration.semicircle
+requires:
+- atom: prob.concentration.wigner-moments
+  capability: apply
+  reason: Know the limits of the means of all polynomials.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Approximate continuous functions by polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $\varrho(x)=\frac1{2\pi}\sqrt{4-x^2}$ on $[-2,2]$ we have $\int x^k\varrho(x)dx=m_k$.
+  title: The moments of the half circle
+- id: s2
+  output: Almost surely for every continuous $g:\mathbb R\to\mathbb R$ that vanishes outside a bounded interval
+    the mean $\mu_n(g)$ of the values of $g$ at the eigenvalues of $W_n$ tends to $\int g\varrho$.
+  title: Continuous functions
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: Intervals
+  after:
+  - s2

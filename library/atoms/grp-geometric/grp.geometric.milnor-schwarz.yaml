@@ -1,0 +1,23 @@
+id: grp.geometric.milnor-schwarz
+kind: statement
+cluster: grp-geometric
+status: draft
+title: A group looks like the space on which it acts
+gist: If a group acts on a connected space with bounded gaps and without crowding, it is finitely generated and
+  has the shape of the space.
+body: |-
+  Let $X$ be a metric space in which any two points $x,y$ are joined by a chain $x=x_0,x_1,\ldots,x_n=y$ with $d(x_{i-1},x_i)\le1$ and $n\le d(x,y)+1$. Let a group $G$ act on $X$ by isometries, let $o\in X$, and suppose:
+
+  there is $R\ge0$ such that every point of $X$ has a distance of at most $R$ from some $go$ with $g\in G$;
+
+  for every $r$ there are only finitely many $g\in G$ with $d(o,go)\le r$.
+
+  Then $G$ is finitely generated, and for every finite generating set the map $g\mapsto go$ from $G$ to $X$ is a quasi-isometry. (Milnor and Schwarz)
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.geometric.word-metric
+  capability: read
+  reason: Know quasi-isometries.

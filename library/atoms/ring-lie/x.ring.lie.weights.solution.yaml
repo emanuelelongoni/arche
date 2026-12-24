@@ -1,0 +1,40 @@
+id: x.ring.lie.weights.solution
+kind: solution
+cluster: ring-lie
+status: draft
+title: Take off the longest ladder
+gist: The largest eigenvalue belongs to a ladder, and after its removal the same argument is repeated.
+body: |-
+  *The answer*
+
+  It is $V_4\oplus V_2\oplus V_0$, and the space has the dimension $1$.
+
+  *The argument*
+
+  *Step 1.* The multiplicities of $0,2,4,6$ are $3,2,1,0$. By [[ring.lie.sl2-reducible]] there are $3-2=1$ summand $V_0$, $2-1=1$ summand $V_2$ and $1$ summand $V_4$. The multiplicities of $1$ and $3$ are $0$, so there are no others. The dimensions $5+3+1$ have the sum $9$.
+
+  *Step 2.* The vectors sent to $0$ form a subrepresentation on which everything acts as $0$, so a sum of copies of $V_0$. In $V_2$ and $V_4$ there is no such vector except $0$, since they are irreducible and not of dimension $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ring.lie.weights
+requires:
+- atom: ring.lie.sl2-reducible
+  capability: apply
+  reason: Count the summands by differences of multiplicities.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The multiplicities of $0,2,4,6$ are $3,2,1,0$.
+  title: The summands
+- id: s2
+  output: The vectors sent to $0$ form a subrepresentation on which everything acts as $0$, so a sum of copies of
+    $V_0$.
+  title: Vectors sent to zero
+  after:
+  - s1

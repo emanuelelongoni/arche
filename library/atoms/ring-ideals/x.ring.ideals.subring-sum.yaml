@@ -1,0 +1,29 @@
+id: x.ring.ideals.subring-sum
+kind: problem
+cluster: ring-ideals
+status: draft
+title: Adding an ideal to a subring
+gist: Determine which closure properties pass to sums of two different kinds of subsets.
+body: |-
+  In a ring $R$ with identity let $S$ be a subring containing $1_R$ and $I$ a two-sided ideal. Prove that
+  $$S+I=\{s+i:s\in S,\ i\in I\}$$
+  is a subring. Must it be an ideal? Justify your answer.
+requires:
+- atom: ring.seq.roman
+  capability: read
+  reason: The sum must pass the ambient identity test.
+- atom: ring.split.ideals
+  capability: read
+  reason: Products involving the ideal can occur in either order.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+exercises:
+- atom: ring.seq.roman
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

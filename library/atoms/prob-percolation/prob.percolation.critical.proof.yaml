@@ -1,0 +1,45 @@
+id: prob.percolation.critical.proof
+kind: proof
+cluster: prob-percolation
+status: draft
+title: One random number for each edge
+gist: All values of p can be realised on the same space, and finitely many edges do not decide whether an infinite
+  cluster exists.
+body: |-
+  *The idea*
+
+  Give each edge $e$ an independent random number $U_e$ that is uniformly distributed in $[0,1]$, and call $e$ open for $p$ if $U_e\le p$.
+
+  *The argument*
+
+  *Step 1.* $\theta_v(p)$ does not decrease. For $p\le p'$ each edge that is open for $p$ is open for $p'$. So the cluster of $v$ for $p$ is a part of its cluster for $p'$.
+
+  *Step 2.* If $p>0$ and $\theta_v(p)>0$, then $\theta_w(p)>0$ for all $w$. Let $P$ be a path from $v$ to $w$ with $k$ edges. Let $A$ be the event that $v$ has an infinite cluster after all edges of $P$ have been declared open. It does not depend on the edges of $P$, and its probability is at least $\theta_v(p)$. If $A$ holds and all edges of $P$ are open, $w$ has an infinite cluster. So $\theta_w(p)\ge p^k\theta_v(p)$.
+
+  *Step 3.* Part (b) holds. If finitely many edges are changed, an infinite cluster can be cut into finitely many parts, one of which is infinite, and no infinite cluster can arise from finitely many finite ones. So the existence of an infinite cluster is a tail event of the independent variables of the edges. Its probability is $0$ or $1$. It is at least $\theta_v(p)$ for each $v$, and at most $\sum_v\theta_v(p)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.percolation.critical
+requires:
+- atom: prob.limits.zero-one
+  capability: apply
+  reason: Conclude that the probability is zero or one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\theta_v(p)$ does not decrease.
+  title: Monotonicity
+- id: s2
+  output: If $p>0$ and $\theta_v(p)>0$, then $\theta_w(p)>0$ for all $w$.
+  title: All vertices
+- id: s3
+  output: Part (b) holds.
+  title: Zero or one
+  after:
+  - s2

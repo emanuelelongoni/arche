@@ -1,0 +1,48 @@
+id: comb.partitions.diagrams.proof
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Reflect, bend and cut
+gist: Three simple operations on diagrams.
+body: |-
+  *The idea*
+
+  A diagram can be read by rows or by columns. The same squares give two partitions.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Reflect the diagram in the diagonal, so that rows become columns. The result is again a diagram: the lengths of the columns do not increase from left to right. The number of rows becomes the length of the first row. The reflection is its own inverse.
+
+  *Step 2.* Part (b) holds. Divide a self-conjugate diagram into hooks. The $i$-th hook consists of the diagonal square in row $i$ and of all squares to the right of it in its row and below it in its column. By symmetry it has an odd number $2r_i+1$ of squares, where $r_i$ is the number to the right. We have $r_1>r_2>\cdots$, because row $i+1$ is not longer than row $i$ and its diagonal square lies one place further to the right. Conversely different odd numbers $2r_i+1$ can be bent into symmetric hooks that fit together.
+
+  *Step 3.* Part (c) holds. The left side has the coefficients $p(n)$. For a partition let $k$ be the largest number such that the diagram contains the square of $k$ rows and $k$ columns at the upper left. To the right of this square there are at most $k$ rows, which form any partition with at most $k$ parts. Below the square the rows have at most $k$ squares, so they form any partition with parts of size at most $k$. Partitions with parts of size at most $k$ have the generating function $\prod_{m=1}^k\frac1{1-X^m}$. By (a), summed over the numbers up to $k$, the same is true for partitions with at most $k$ parts. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.diagrams
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Reflection
+- id: s2
+  output: Part (b) holds.
+  title: Hooks
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The largest square
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Partitions/Diagrams.lean
+  declaration: Arche.Lessons.Partitions.Diagrams.diagrams
+  scope: Reflection exchanges height and width, symmetric diagrams correspond to strict arm lengths encoding odd
+    parts, and cutting and reassembling the maximal square gives the power series sum. The two side factors use
+    geometric series for each allowed size.

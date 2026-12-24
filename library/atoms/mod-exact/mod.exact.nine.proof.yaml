@@ -1,0 +1,43 @@
+id: mod.exact.nine.proof
+kind: proof
+cluster: mod-exact
+status: draft
+title: Kernels or cokernels
+gist: The third row consists of the cokernels of the maps between the first two, and the first row consists of the
+  kernels of the maps between the others.
+body: |-
+  *The idea*
+
+  Two neighbouring rows are the situation of the snake lemma. The remaining row appears in its result.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Apply [[mod.exact.snake]] to the first two rows and the maps between them. These maps are injective, so all kernels are $0$. The cokernels are $A_3$, $B_3$ and $C_3$, with the maps of the third row. So the sequence $0\to A_3\to B_3\to C_3\to0$ is exact.
+
+  *Step 2.* Part (b) holds. The maps from the second row to the third are surjective, so all cokernels are $0$. The kernels are $A_1$, $B_1$ and $C_1$. By [[mod.exact.snake]] the sequence $0\to A_1\to B_1\to C_1\to0$ is exact. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.nine
+requires:
+- atom: mod.exact.snake
+  capability: apply
+  reason: Compare two rows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The third row
+- id: s2
+  output: Part (b) holds.
+  title: The first row
+lean:
+  path: lean/Arche/Lessons/ExactSequences/Nine.lean
+  declaration: Arche.Lessons.ExactSequences.Nine.nine
+  scope: For short exact columns and a short exact middle row, either outer row being short exact implies the other
+    is. The snake sequence uses the bottom row as cokernels and the top row as kernels in the respective applications.

@@ -1,0 +1,18 @@
+id: comb.tableaux.schur
+kind: statement
+cluster: comb-tableaux
+status: draft
+title: Schur polynomials
+gist: Adding one term for each tableau of a shape gives a symmetric polynomial.
+body: |-
+  Let $\lambda$ be a partition and $m\ge1$. For a semistandard tableau $T$ of the shape $\lambda$ with entries in $\{1,\ldots,m\}$ let $x^T$ be the product of the variables $x_t$ over all entries $t$ of $T$. Then
+  $$s_\lambda(x_1,\ldots,x_m)=\sum_Tx^T$$
+  is a symmetric polynomial. For $\lambda=(k)$ it is the sum $h_k$ of all monomials of degree $k$. For a single column with $k$ boxes it is the $k$-th elementary symmetric polynomial $e_k$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.tableaux.tableau
+  capability: read
+  reason: Know semistandard tableaux.

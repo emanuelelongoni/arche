@@ -1,0 +1,23 @@
+id: ring.noncomm.wedderburn
+kind: statement
+cluster: ring-noncommutative
+status: draft
+title: The theorem of Artin and Wedderburn
+gist: Rings that are sums of simple left ideals are products of matrix rings over division rings.
+body: |-
+  A ring $R$ is called *semisimple* if it is semisimple as a left module over itself.
+
+  (a) A ring $R$ is semisimple if and only if there are $k\ge0$, numbers $n_1,\ldots,n_k\ge1$ and division rings $D_1,\ldots,D_k$ with
+  $$R\cong M_{n_1}(D_1)\times\cdots\times M_{n_k}(D_k).$$
+
+  (b) In this case $R$ has exactly $k$ simple modules up to isomorphism, namely the column spaces $S_i=D_i^{n_i}$, on which $R$ acts through the $i$-th factor. Every $R$-module is semisimple.
+
+  (c) The number $k$ and the pairs $(n_i,D_i)$ are determined by $R$ up to their order and up to isomorphism of the $D_i$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.semisimple
+  capability: read
+  reason: Know semisimple modules.

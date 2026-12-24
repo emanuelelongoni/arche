@@ -1,0 +1,65 @@
+id: top.coverings.classification.proof
+kind: proof
+cluster: top-coverings
+status: draft
+title: Divide the universal covering
+gist: Every subgroup acts on the universal covering, and the quotient is the covering that belongs to it.
+body: |-
+  *The idea*
+
+  In the construction of the universal covering a point is a class of paths. Identify two classes if they differ by a loop in $H$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\widetilde X$ be the space of the classes $[\gamma]$ of paths from $x$, as constructed in the proof of [[top.coverings.universal]]. Let $[\gamma]\sim[\gamma']$ if both have the same end and $[\gamma\cdot\overline{\gamma'}]\in H$. This is an equivalence relation, because $H$ is a subgroup. Let $E$ be the quotient, with the map $p$ to $X$ that gives the end. Let $U$ be good and $x'\in U$. If $[\gamma]\sim[\gamma']$ for two paths that end at $x'$, then $[\gamma\cdot\eta]\sim[\gamma'\cdot\eta]$ for every path $\eta$ in $U$ from $x'$. So the images of $U_{[\gamma]}$ and $U_{[\gamma']}$ in $E$ are equal, and otherwise they are disjoint. Two different points of one $U_{[\gamma]}$ have different ends and are not equivalent. So $p^{-1}(U)$ is a disjoint union of copies of $U$, and $p:E\to X$ is a covering. $E$ is path connected as an image of $\widetilde X$. Let $e$ be the class of the constant path. The lift of a loop $\gamma$ from $e$ ends at the class of $[\gamma]$. It is equal to $e$ exactly for $[\gamma]\in H$. By [[top.coverings.fibre-action]] $p_*\pi_1(E,e)=H$.
+
+  *Step 2.* For $g\in\pi_1(X,x)$ the subgroup that belongs to the point $e\cdot g$ is $g^{-1}Hg$, where $H$ belongs to $e$. The stabiliser of $e\cdot g$ consists of all $h$ with $e\cdot gh=e\cdot g$, so with $ghg^{-1}\in H$. If $E$ is path connected, every point of the fibre is $e\cdot g$ for some $g$.
+
+  *Step 3.* Part (b) holds. An isomorphism $\varphi$ sends $e$ to a point $\varphi(e)$ over $x$ with the same subgroup, and by the second step this subgroup is conjugate to that of $e'$. Conversely let the subgroups be conjugate. By the second step we may change $e'$ such that they are equal. The spaces $E$ and $E'$ are locally path connected, because $X$ is. By [[top.coverings.criterion]] there are lifts $\varphi:E\to E'$ of $p$ and $\psi:E'\to E$ of $p'$ with $\varphi(e)=e'$ and $\psi(e')=e$. The map $\psi\circ\varphi$ and the identity are lifts of $p$ that agree at $e$. So they are equal, and in the same way $\varphi\circ\psi$ is the identity. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.coverings.classification
+requires:
+- atom: top.coverings.universal
+  capability: apply
+  reason: Begin with the universal covering.
+- atom: top.coverings.criterion
+  capability: apply
+  reason: Compare two coverings.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: Compute how the subgroup depends on the point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The covering of a subgroup
+- id: s2
+  output: For $g\in\pi_1(X,x)$ the subgroup that belongs to the point $e\cdot g$ is $g^{-1}Hg$, where $H$ belongs
+    to $e$.
+  title: Another point of the fibre
+- id: s3
+  output: Part (b) holds.
+  title: Isomorphic coverings
+  after:
+  - s2
+hypotheses:
+- hypothesis: $X$ is path connected and small loops can be contracted in $X$.
+  used_in:
+  - s1
+- hypothesis: $X$ is locally path connected.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Coverings/Classification.lean
+  declaration: Arche.Lessons.Coverings.Classification.classification
+  scope: The quotient by prepended subgroup loops realizes each subgroup as the induced image, and moving the fibre
+    point followed by mutual based lifts proves the conjugacy criterion for isomorphism. The prose product gh is
+    h * g in Lean, so the stabilizer test ghg⁻¹ ∈ H reads g⁻¹ * h * g ∈ H.

@@ -1,0 +1,73 @@
+id: grp.homs.false-iso-subgroups-iso-quotients.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+title: Subgroups of $\mathbb{Z}$, and of $C_4 \times C_2$
+gist: In an infinite cyclic group two isomorphic subgroups have different indices, and in $C_4 \times
+  C_2$ two subgroups of order $2$ have quotients $C_2 \times C_2$ and $C_4$.
+body: |-
+  *An infinite witness*
+
+  Let $G = \langle a \rangle$ be an infinite cyclic group. The subgroups $\langle a^2 \rangle$ and $\langle a^3 \rangle$ are both infinite cyclic, so they are isomorphic to each other (and to $G$). But $G/\langle a^2 \rangle$ has $2$ elements and $G/\langle a^3 \rangle$ has $3$. In additive notation: $2\mathbb{Z} \cong 3\mathbb{Z}$, while $\mathbb{Z}/2\mathbb{Z}$ and $\mathbb{Z}/3\mathbb{Z}$ have different orders. Isomorphic subgroups can even have different indices.
+
+  *A finite witness*
+
+  Let $G = C_4 \times C_2$ with $C_4 = \langle a \rangle$ and $C_2 = \langle b \rangle$, and put $N = \langle (a^2, e) \rangle$ and $M = \langle (e, b) \rangle$. Both have order $2$, so $N \cong M$, and both are normal because $G$ is abelian. By [[grp.homs.quotient-of-product]], $G/N \cong (C_4/\langle a^2 \rangle) \times C_2 \cong C_2 \times C_2$ and $G/M \cong C_4 \times (C_2/C_2) \cong C_4$. These are not isomorphic: in $G/N$ every square is the identity, and in $G/M$ the coset of $(a, e)$ has order $4$. No group of order less than $8$ is a witness (checked by a computer search against the list of [[grp.classification.order-up-to-7]]).
+
+  *Where the argument fails*
+
+  An isomorphism $\theta : N \to M$ knows only the elements of $N$. The quotient $G/N$ is made of the cosets $aN$ with $a$ anywhere in $G$, so it depends on how $N$ sits inside $G$, not only on $N$ as a group. The conclusion does hold when some automorphism of $G$ carries $N$ onto $M$ ([[x.grp.homs.first-isomorphism.11]]); in $\mathbb{Z}$ the only automorphisms are $x \mapsto x$ and $x \mapsto -x$, and neither carries $2\mathbb{Z}$ onto $3\mathbb{Z}$.
+parts:
+- id: infinite
+  title: An infinite witness
+  reason: Here even the orders of the two quotients differ.
+- id: finite
+  title: A finite witness
+  reason: In a finite group the two quotients have the same order, so they must be told apart by structure.
+- id: failure
+  title: Where the argument fails
+  reason: 'It gives the condition under which the conclusion does hold: an automorphism of $G$ carrying
+    $N$ onto $M$.'
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 516
+  last: 526
+refutes: grp.homs.false-iso-subgroups-iso-quotients
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/IsomorphicSubgroupsDifferentQuotients.lean
+  declaration: Arche.Lessons.Homomorphisms.IsomorphicSubgroupsDifferentQuotients.infiniteWitness
+  scope: >-
+    For the infinite witness, constructs an additive isomorphism between 2ℤ and 3ℤ,
+    counts the two quotients of ℤ and rules out an additive isomorphism between them.
+    The isomorphism of these subgroups with ℤ itself is used but not stated.
+    Does not cover the finite example, its minimality or the automorphism discussion.
+references:
+- grp.classification.order-up-to-7
+- grp.homs.quotient-of-product
+- x.grp.homs.first-isomorphism.11
+requires:
+- atom: grp.homs.false-iso-subgroups-iso-quotients
+  capability: read
+  reason: Both witnesses satisfy its hypothesis, two normal subgroups isomorphic to each other, and fail
+    its conclusion.
+- atom: grp.homs.quotient-of-product
+  capability: apply
+  reason: It computes both quotients of $C_4 \times C_2$, since $N = \langle a^2 \rangle \times \lbrace
+    e \rbrace$ and $M = \lbrace e \rbrace \times C_2$ are products of normal subgroups of the factors.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: The quotient of an infinite cyclic group by $\langle a^m \rangle$ has order $m$, used for $m
+    = 2$ and $m = 3$, and $C_4/\langle a^2 \rangle$ has order $2$.
+relations:
+- relation: uses
+  target: grp.classification.order-up-to-7
+  reason: The claim that no group of order less than 8 is a witness is a check against the list of those
+    groups.
+- relation: same-idea-as
+  target: grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients.witness
+  reason: The same two witnesses, the group of order 8 written additively there, with the two quotients
+    told apart by the order of a coset.
+- relation: illuminates
+  target: x.grp.homs.first-isomorphism.11
+  reason: That problem proves the conclusion when an automorphism of G carries N onto M and shows that
+    C_4 x C_2 has no such automorphism for these two subgroups.

@@ -1,0 +1,61 @@
+id: ring.maps.product.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Comparing tuples at each index
+gist: The product map preserves sums, products and the identity in every coordinate.
+body: |-
+  *The idea*
+
+  Two tuples agree exactly when all their coordinates agree. Since a product ring combines entries only at the same index, each equality reduces to a law for a single $f_i$.
+
+  *The argument*
+
+  *Step 1.* $F$ preserves both binary operations. Fix input tuples $x,y$ and an index $i$. The definitions of the product operations let us use additivity and multiplicativity of $f_i$ directly.
+
+  $$\begin{aligned}F(x+y)_i&=f_i(x_i+y_i)=f_i(x_i)+f_i(y_i),\\ F(xy)_i&=f_i(x_i y_i)=f_i(x_i)f_i(y_i).\end{aligned}$$
+
+  These are the entries of $F(x)+F(y)$ and $F(x)F(y)$ at every index, so the tuples agree.
+
+  *Step 2.* $F$ sends the source identity to the target identity. Each input entry is the identity of its own ring, so unitality gives
+
+  $$F(1)_i=f_i(1_{R_i})=1_{S_i}.$$
+
+  The tuple with these entries is the identity of the target product. $\blacksquare$
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Apply the map laws to the two entries at a fixed index.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Apply the ring identity law to each coordinate of a tuple.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Addition and multiplication
+  output: $F$ preserves both binary operations.
+- id: s2
+  title: Identity
+  output: $F$ sends the source identity to the target identity.
+hypotheses:
+- hypothesis: The product operations and map are coordinatewise.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Each component map is a unital ring map.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/MapImages.lean
+  declaration: Arche.MapImages.product
+  scope: Construct the product homomorphism by function extensionality, checking the two operations and both constants.
+proves: ring.maps.product

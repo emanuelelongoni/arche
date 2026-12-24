@@ -1,0 +1,56 @@
+id: nt.diophantine.markov.proof
+kind: proof
+cluster: nt-diophantine
+status: draft
+title: The middle number lies between the two roots
+gist: The sign of a quadratic polynomial at the middle number shows that the other root is smaller than it.
+body: |-
+  *The idea*
+
+  For fixed $x$ and $y$ the equation is quadratic in $z$. Its two roots have the sum $3xy$ and the product $x^2+y^2$.
+
+  *The argument*
+
+  *Step 1.* Neighbours of solutions are solutions in positive integers. The second root is $z'=3xy-z=\frac{x^2+y^2}z>0$.
+
+  *Step 2.* Let $x\le y\le z$ be a solution different from $(1,1,1)$ and $(1,1,2)$. Then $x<y<z$ and $z'<y$. Let $f(t)=t^2-3xyt+x^2+y^2=(t-z)(t-z')$. Then $f(y)=2y^2+x^2-3xy^2\le3y^2(1-x)\le0$. If $f(y)=0$, then $x=1$ and $x=y$, so $y=1$, and $f(t)=t^2-3t+2$ gives $z\in\{1,2\}$. So $f(y)<0$, and $y$ lies strictly between $z'$ and $z$. If $x=y$, then $x^2$ divides $z^2$, so $z=kx$, and $2+k^2=3kx$. So $k$ divides $2$, which gives $k=1,x=1$ or $k=2,x=1$. These are the excluded solutions.
+
+  *Step 3.* Part (a) holds. By the second step the neighbour with $z'$ instead of $z$ has the largest number $y<z$. This cannot go on for ever. So one reaches $(1,1,2)$ or $(1,1,1)$ up to order, and the neighbour of $(1,1,2)$ is $(1,1,1)$.
+
+  *Step 4.* Part (b) holds. If $x$ is replaced by $x'=3yz-x$, then $x'\ge3yz-z>z$. In the same way $y'=3xz-y>z$, since $y<z$ and $3xz\ge3z$. So the largest number grows. Therefore each solution with different numbers has exactly one way down, and there are no closed paths.
+
+  *Step 5.* The numbers are coprime in pairs. A common divisor of two of them divides the square of the third by the equation. A prime divisor of $x$ and $y$ therefore divides $z$ and all neighbours. So it would divide the numbers of $(1,1,1)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.diophantine.markov
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Neighbours of solutions are solutions in positive integers.
+  title: Neighbours
+- id: s2
+  output: Let $x\le y\le z$ be a solution different from $(1,1,1)$ and $(1,1,2)$.
+  title: The largest number
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Descent
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The two other neighbours
+  after:
+  - s2
+- id: s5
+  output: The numbers are coprime in pairs.
+  title: Common divisors
+  after:
+  - s3

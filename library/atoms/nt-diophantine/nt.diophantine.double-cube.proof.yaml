@@ -1,0 +1,49 @@
+id: nt.diophantine.double-cube.proof
+kind: proof
+cluster: nt-diophantine
+status: draft
+title: The same descent without the factor two
+gist: The substitution with half sums removes the factor two, and the rest of the descent for Fermat's equation
+  remains.
+body: |-
+  *The idea*
+
+  With $x=p+q$ and $y=p-q$ the equation becomes $p(p^2+3q^2)=z^3$. A solution with $p,q\ne0$ gives a smaller one.
+
+  *The argument*
+
+  Suppose that there is a solution with $x\ne\pm y$, and choose one with the smallest $|z|$. Then $z\ne0$.
+
+  *Step 1.* We have $x=p+q$, $y=p-q$ with coprime $p,q$ different from $0$, exactly one of them even, and $p(p^2+3q^2)=z^3$. A common prime divisor of $x$ and $y$ divides $z$, since for $\ell=2$ we have $8\mid2z^3$, and could be removed. So $x$ and $y$ are coprime, and both are odd, because their sum of cubes is even. The rest follows as $x\ne\pm y$.
+
+  *Step 2.* The case $3\nmid p$ is impossible. The factors $p$ and $p^2+3q^2$ are coprime, so they are cubes. By [[nt.diophantine.cube-form]] $p=a(a-3b)(a+3b)$ and $q=3b(a^2-b^2)$. The three factors of $p$ are coprime in pairs, so $a-3b=\alpha^3$, $a+3b=\beta^3$, $a=\gamma^3$ and $\alpha^3+\beta^3=2\gamma^3$. As $q\ne0$, $b\ne0$ and $\alpha\ne\beta$. As $a\ne0$, $\alpha\ne-\beta$. And $|\gamma|^3\le|p|<|z|^3$.
+
+  *Step 3.* The case $3\mid p$ is impossible. Let $p=3r$. Then $z^3=9r(q^2+3r^2)$ with coprime factors, so both are cubes. By [[nt.diophantine.cube-form]] $q=a(a^2-9b^2)$ and $9r=27b(a-b)(a+b)$. So $b,a-b,a+b$ are cubes $\gamma^3,\alpha^3,\beta^3$, and $\beta^3+(-\alpha)^3=2\gamma^3$. As $q\ne0$ and $r\ne0$, we have $a\ne0$ and $b\ne0$, so $\beta\ne\alpha$ and $\beta\ne-\alpha$. And $|\gamma|^3\le|r|<|z|^3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.diophantine.double-cube
+requires:
+- atom: nt.diophantine.cube-form
+  capability: apply
+  reason: Resolve the second factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $x=p+q$, $y=p-q$ with coprime $p,q$ different from $0$, exactly one of them even, and $p(p^2+3q^2)=z^3$.
+  title: Preparation
+- id: s2
+  output: The case $3\nmid p$ is impossible.
+  title: The first case
+  after:
+  - s1
+- id: s3
+  output: The case $3\mid p$ is impossible.
+  title: The second case
+  after:
+  - s1

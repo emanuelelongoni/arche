@@ -1,0 +1,57 @@
+id: ring.residues.gaussian-norm.proof
+kind: proof
+cluster: residues
+status: draft
+title: Multiplying integer coordinates
+gist: Multiply the complex numbers in coordinates and watch the mixed terms cancel in the sum of squares.
+body: |-
+  *The idea*
+
+  Write each complex number as two integer coordinates. The product formula tells us both why the coordinates stay integral and why the norm behaves so simply.
+
+  *The argument*
+
+  *Step 1.* The Gaussian integers form a commutative ring. They contain $0,1$ and are closed under addition and negation coordinate by coordinate. For $z=a+bi$ and $w=c+di$, expanding with $i^2=-1$ gives
+  $$zw=(ac-bd)+(ad+bc)i.$$
+  Both new coordinates are integers. Since these are the usual complex operations, their associativity, distributivity and commutativity carry over.
+
+  *Step 2.* The norm is multiplicative. The real and imaginary parts of the product contribute opposite mixed terms, $-2abcd$ and $2abcd$. The remaining four squares give
+  $$\begin{aligned}
+  N(zw)&=(ac-bd)^2+(ad+bc)^2\\
+  &=a^2c^2+b^2d^2+a^2d^2+b^2c^2\\
+  &=(a^2+b^2)(c^2+d^2)=N(z)N(w).
+  \end{aligned}$$
+  Thus the norm turns multiplication of Gaussian integers into multiplication of nonnegative integers. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Check that the restricted operations still have both identities and remain closed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check closure
+  output: The Gaussian integers form a commutative ring.
+  after: []
+- id: s2
+  title: Expand the squares
+  output: The norm is multiplicative.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both numbers have integer coordinates.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.gaussian
+  scope: Integer pairs have the displayed product law. Mathlib supplies the injective ring map into the complex
+    numbers. The sum of squares equals the squared complex norm and is multiplicative.
+proves: ring.residues.gaussian-norm

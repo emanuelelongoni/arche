@@ -1,0 +1,58 @@
+id: x.ring.quadratic.ideal.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: Two zero divisors with invertible sum
+gist: Zero divisors omit zero and adjoining it need not restore additive closure.
+body: |-
+  *Answer*
+
+  The set $T$ is never an ideal because it omits $0$. Even $T\cup\{0\}$ need not be an ideal. Modulo $6$ the zero divisors $[2]$ and $[3]$ add to the unit $[5]$.
+
+  *The argument*
+
+  *Step 1.* The first set cannot be an ideal. Every ideal contains the additive identity by [[ring.split.ideals]]. But [[ring.divisors.roman]] excludes $0$ from $T$, even when the ring has no other element.
+
+  *Step 2.* The enlarged set can fail closure under addition. In $\mathbb Z/6$ both classes are nonzero and $[2][3]=[0]$, so each kills the other. Yet
+  $$[2]+[3]=[5],\qquad [5]^2=[25]=[1].$$
+  If $[5]x=[0]$, multiplying again by $[5]$ gives $x=[0]$. Thus the sum is neither zero nor a zero divisor, ruling out an ideal even after adjoining $0$. [[grp.foundations.units-mod-n-form-a-group]] gives the same unit test by $\gcd(5,6)=1$. $\blacksquare$
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 27
+  last: 27
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Require the additive identity and closure under sums for both proposed ideals.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Check the two exclusions before using the pair modulo six.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Confirm that the sum represents a unit by its gcd.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test the identity
+  output: The first set cannot be an ideal.
+  after: []
+- id: s2
+  title: Test the sum
+  output: The enlarged set can fail closure under addition.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.nonideal
+  scope: Uses Ideal.zero_mem for the original set and Ideal.add_mem to exclude every ideal with carrier
+    the enlarged set in ZMod 6. residues checks both factors and the explicit inverse of their sum.
+solves: x.ring.quadratic.ideal
+hypotheses:
+- hypothesis: $R$ is a commutative ring.
+  used_in:
+  - s1

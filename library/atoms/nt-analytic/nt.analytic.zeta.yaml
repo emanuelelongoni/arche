@@ -1,0 +1,22 @@
+id: nt.analytic.zeta
+kind: statement
+cluster: nt-analytic
+status: draft
+title: The zeta function and the primes
+gist: A sum over all integers is a product over all primes, and its logarithmic derivative counts prime powers.
+body: |-
+  For complex $s$ with $\operatorname{Re}s>1$ let $\zeta(s)=\sum_{n\ge1}n^{-s}$, where $n^{-s}=e^{-s\ln n}$. Let $\Lambda(n)=\ln p$ if $n=p^k$ with a prime $p$ and $k\ge1$, and $\Lambda(n)=0$ otherwise.
+
+  (a) The series converges absolutely, and $\zeta$ is holomorphic for $\operatorname{Re}s>1$.
+
+  (b) (Euler) $\zeta(s)=\prod_p\frac1{1-p^{-s}}$, where the product is over all primes. In particular $\zeta(s)\ne0$ for $\operatorname{Re}s>1$.
+
+  (c) $\displaystyle-\frac{\zeta'(s)}{\zeta(s)}=\sum_{n\ge1}\frac{\Lambda(n)}{n^s}$ for $\operatorname{Re}s>1$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.morera
+  capability: read
+  reason: Know when a limit of holomorphic functions is holomorphic.

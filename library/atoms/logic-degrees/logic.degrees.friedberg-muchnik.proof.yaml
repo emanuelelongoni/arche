@@ -1,0 +1,50 @@
+id: logic.degrees.friedberg-muchnik.proof
+kind: proof
+cluster: logic-degrees
+status: draft
+title: Promises that are broken finitely often
+gist: Each requirement makes a promise to protect a computation, a more important one may destroy it, but this happens
+  only finitely often.
+body: |-
+  *The idea*
+
+  Without the halting problem we cannot ask whether a computation will ever stop. We wait. If it stops later, we act and protect it. Rank the requirements by importance.
+
+  *The argument*
+
+  The requirements are $R_{2e}$: $\chi_A\ne\varphi_e^B$, and $R_{2e+1}$: $\chi_B\ne\varphi_e^A$. Smaller indices are more important.
+
+  *Step 1.* We list $A$ and $B$ in stages $s=0,1,2,\ldots$. Let $A_s,B_s$ be the finite sets listed before the stage $s$. At each time a requirement may have a number, its *candidate*, and it may be marked as *done*. In the stage $s$ first give each $R_i$ with $i\le s$ that has no candidate a new one, which is larger than $s$ and than all numbers used before, different ones for different requirements. Then look for the smallest $i\le s$ such that $R_i$ is not done and, for $i=2e$ with the candidate $x$, the computation $\varphi_e^{B_s}(x)$ stops within $s$ steps with the value $0$. If there is one, put $x$ into $A$, mark $R_i$ as done, and take from all $R_j$ with $j>i$ their candidates and marks. For $i=2e+1$ exchange the roles of $A$ and $B$. This is a computable procedure. So $A$ and $B$ are listable.
+
+  *Step 2.* Each $R_i$ acts only finitely often. Suppose that this holds for all more important requirements. After their last action $R_i$ keeps its candidate, and it acts at most once more, since then it stays done.
+
+  *Step 3.* Each requirement holds. Let $i=2e$. After some stage no $R_j$ with $j<i$ acts, and $R_i$ has a final candidate $x$. Suppose first that $R_i$ never acts with this candidate. Then $x\notin A$, since only $R_i$ would put its candidate into $A$. If $\varphi_e^B(x)=0$, the computation uses only finitely many answers. They are the same for $B_s$ with large $s$, so $R_i$ would act at some time. So $\varphi_e^B(x)\ne0=\chi_A(x)$ or it is not defined. Suppose now that $R_i$ acts in the stage $s$ with the candidate $x$. Then $\chi_A(x)=1$ and $\varphi_e^{B_s}(x)=0$, and the computation asks only about numbers smaller than $s$, as we may assume that a question about $y$ takes more than $y$ steps. Afterwards only less important requirements put numbers into $B$, and their candidates are chosen after the stage $s$ and are larger than $s$. So $\varphi_e^B(x)=\varphi_e^{B_s}(x)=0\ne\chi_A(x)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.degrees.friedberg-muchnik
+requires:
+- atom: logic.degrees.oracle
+  capability: apply
+  reason: Know that a computation uses a finite part of the oracle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We list $A$ and $B$ in stages $s=0,1,2,\ldots$.
+  title: The construction
+- id: s2
+  output: Each $R_i$ acts only finitely often.
+  title: Finitely many actions
+  after:
+  - s1
+- id: s3
+  output: Each requirement holds.
+  title: All requirements hold
+  after:
+  - s1
+  - s2

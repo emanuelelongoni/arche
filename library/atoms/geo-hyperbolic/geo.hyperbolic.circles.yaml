@@ -1,0 +1,20 @@
+id: geo.hyperbolic.circles
+kind: statement
+cluster: geo-hyperbolic
+status: draft
+title: Circles grow exponentially
+gist: A hyperbolic circle is also a Euclidean circle, but its length and its area grow exponentially with the radius.
+body: Let $z_0=x_0+iy_0\in\mathbb H$ and $r>0$. The set $\{z:d(z,z_0)=r\}$ is the Euclidean circle with the centre
+  $x_0+iy_0\cosh r$ and the radius $y_0\sinh r$. Its hyperbolic length is $2\pi\sinh r$, and the disc $\{z:d(z,z_0)\le
+  r\}$ has the hyperbolic area $2\pi(\cosh r-1)$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.hyperbolic.geodesics
+  capability: read
+  reason: Know distances in the hyperbolic plane.
+- atom: geo.hyperbolic.area
+  capability: read
+  reason: Know hyperbolic area.

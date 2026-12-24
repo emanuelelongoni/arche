@@ -1,0 +1,22 @@
+id: nt.analytic.dirichlet
+kind: statement
+cluster: nt-analytic
+status: draft
+title: Dirichlet's theorem on primes in progressions
+gist: The primes are divided equally among all residues that are possible at all.
+body: |-
+  Let $q\ge1$ and let $a$ be an integer coprime to $q$. Let $m$ be the number of residues modulo $q$ that are coprime to $q$. For real $s>1$, $s\to1$,
+  $$\sum_{p\equiv a\ (q)}\frac1{p^s}=\frac1m\ln\frac1{s-1}+O(1),$$
+  where the sum is over the primes with $p\equiv a$ modulo $q$, and $O(1)$ is bounded for $1<s\le2$. In particular there are infinitely many such primes.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.l-one
+  capability: read
+  reason: Know that the values at one are not zero.
+relations:
+- relation: generalises
+  target: nt.primes.one-mod-n
+  reason: That theorem is about the residue one.

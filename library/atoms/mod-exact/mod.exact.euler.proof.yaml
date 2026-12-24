@@ -1,0 +1,39 @@
+id: mod.exact.euler.proof
+kind: proof
+cluster: mod-exact
+status: draft
+title: Each rank is counted twice
+gist: The rank of every map occurs with both signs and disappears.
+body: |-
+  *The idea*
+
+  The dimension of $C_n$ is the dimension of the homology plus the ranks of the two maps next to it.
+
+  *The argument*
+
+  *Step 1.* The formula holds. Let $z_n=\dim Z_n(C)$ and $b_n=\dim B_n(C)$. Then $\dim C_n=z_n+b_{n-1}$, because $B_{n-1}(C)$ is the image of $C_n$, and $\dim H_n(C)=z_n-b_n$. So $\dim C_n-\dim H_n(C)=b_n+b_{n-1}$. In the alternating sum over $n$ these terms cancel. For an exact sequence all $H_n(C)$ are $0$.
+
+  *Step 2.* The last claim holds. We have $\dim B_n=\dim A_n+\dim C_n$ for all $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.euler
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: Dimensions and ranks
+- id: s2
+  output: The last claim holds.
+  title: Three complexes
+lean:
+  path: lean/Arche/Lessons/ExactSequences/Euler.lean
+  declaration: Arche.Lessons.ExactSequences.Euler.certificate
+  scope: Rank-nullity and quotient dimension give the telescoping formula and exact case on any finite interval
+    with zero outer maps, reindexed from its lowest degree. The companion additive sums the dimensions of the short
+    exact rows.

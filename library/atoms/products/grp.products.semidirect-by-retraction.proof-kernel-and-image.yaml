@@ -2,20 +2,28 @@ id: grp.products.semidirect-by-retraction.proof-kernel-and-image
 kind: proof
 cluster: products
 status: draft
+title: Split each element by kernel and image
+gist: Shows that an idempotent endomorphism fixes its image, deduces that kernel and image meet trivially and together give the group, and reads the endomorphism back off a decomposition as the projection onto the complement.
 body: |-
-  **Proof of the retraction criterion.**
+  *The idea*
 
-  *Idea.* An idempotent endomorphism is the identity on its image, so it splits every $g$ as $\bigl(g\, r(g)^{-1}\bigr) \cdot r(g)$, a piece in the kernel times a piece in the image.
+  An idempotent endomorphism is the identity on its image, so it splits every $g$ as $\bigl(g\, r(g)^{-1}\bigr) \cdot r(g)$, a piece in the kernel times a piece in the image.
 
-  *If $G = N \rtimes H$.* Let $\pi : G \to H$ be the projection of [[grp.products.semidirect-unique-factorisation]], part 3, and let $r$ be $\pi$ followed by the inclusion of $H$ in $G$, so $r(nh) = h$. It is an endomorphism of $G$ with kernel $N$ and image $H$, and $r(r(nh)) = r(h) = h = r(nh)$.
+  *The argument*
 
-  *Conversely,* let $r$ be an endomorphism with $r \circ r = r$, kernel $N$ and image $H$. The kernel of a homomorphism is normal ([[grp.homs.kernel-normal]]), so $N \trianglelefteq G$, and the image $H$ is a subgroup. For $x \in H$, say $x = r(y)$, we have $r(x) = r(r(y)) = r(y) = x$; so $r$ is the identity on $H$. If $x \in N \cap H$ then $x = r(x) = e$, so $N \cap H = \lbrace e \rbrace$. For $g \in G$, $r(g) \in H$, so $r(r(g)) = r(g)$ and
+  Let $N$ and $H$ be subgroups of $G$.
+
+  *Step 1.* If $N \trianglelefteq G$ and $G = N \rtimes H$, then $r(nh) = h$ defines an endomorphism of $G$ with $r \circ r = r$, kernel $N$ and image $H$. Let $\pi : G \to H$, $\pi(nh) = h$, be the projection of [[grp.products.semidirect-unique-factorisation]], the surjective homomorphism with kernel $N$ that [[grp.products.semidirect-projection-and-quotient]] states on its own, and let $r$ be $\pi$ followed by the inclusion of $H$ in $G$, so $r(nh) = h$. It is an endomorphism of $G$ with kernel $N$ and image $H$, and $r(r(nh)) = r(h) = h = r(nh)$.
+
+  *Step 2.* An endomorphism $r$ of $G$ with $r \circ r = r$ and image $H$ is the identity on $H$. For the converse, let $r$ be an endomorphism with $r \circ r = r$, kernel $N$ and image $H$. For $x \in H$, say $x = r(y)$, we have $r(x) = r(r(y)) = r(y) = x$; so $r$ is the identity on $H$.
+
+  *Step 3.* For this $r$, $N \trianglelefteq G$ and $G = N \rtimes H$. The kernel of a homomorphism is normal ([[grp.homs.kernel-normal]]), so $N \trianglelefteq G$, and the image $H$ is a subgroup. If $x \in N \cap H$ then $x = r(x) = e$, so $N \cap H = \lbrace e \rbrace$. For $g \in G$, $r(g) \in H$, so $r(r(g)) = r(g)$ and
 
   $$r\bigl(g\, r(g)^{-1}\bigr) = r(g)\, r\bigl(r(g)\bigr)^{-1} = r(g)\, r(g)^{-1} = e .$$
 
   So $g\, r(g)^{-1} \in N$ and $g = \bigl(g\, r(g)^{-1}\bigr)\, r(g) \in NH$. Hence $G = N \rtimes H$.
 
-  *Uniqueness.* If $r$ has kernel $N$ and image $H$ and is idempotent, then $r$ is the identity on $H$, as shown, so $r(nh) = r(n) r(h) = e \cdot h = h$. So $r$ is determined by the pair $(N, H)$, and different pairs give different $r$, since the pair is $(\ker r, r(G))$. $\blacksquare$
+  *Step 4.* The endomorphism is determined by the pair $(N, H)$, and the pair by the endomorphism. If $r$ has kernel $N$ and image $H$ and is idempotent, then $r$ is the identity on $H$, by Step 2, so $r(nh) = r(n) r(h) = e \cdot h = h$. So $r$ is determined by the pair $(N, H)$, and different pairs give different $r$, since the pair is $(\ker r, r(G))$. $\blacksquare$
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 381
@@ -29,6 +37,7 @@ proves: grp.products.semidirect-by-retraction
 scope_review: reconciled
 references:
 - grp.homs.kernel-normal
+- grp.products.semidirect-projection-and-quotient
 - grp.products.semidirect-unique-factorisation
 annotations:
   uses_note:
@@ -48,3 +57,57 @@ requires:
 - atom: grp.products.semidirect-decomposition
   capability: apply
   reason: Recognise the image as a complement to the kernel by proving full product and trivial intersection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The first step builds the endomorphism from a decomposition; the other three start from the endomorphism, and the product in the idea is the display of the third.
+steps:
+- id: s1
+  title: From a decomposition
+  output: If $N \trianglelefteq G$ and $G = N \rtimes H$, then $r(nh) = h$ is an endomorphism of $G$ with $r \circ r = r$, kernel $N$ and image $H$.
+- id: s2
+  title: Fixed on the image
+  output: An endomorphism $r$ of $G$ with $r \circ r = r$ and image $H$ is the identity on $H$.
+- id: s3
+  title: From an endomorphism
+  output: If $r$ is an endomorphism of $G$ with $r \circ r = r$, kernel $N$ and image $H$, then $N \trianglelefteq G$ and $G = N \rtimes H$.
+  after:
+  - s2
+- id: s4
+  title: Uniqueness
+  output: An endomorphism with $r \circ r = r$, kernel $N$ and image $H$ satisfies $r(nh) = h$, so it is determined by the pair $(N, H)$ and determines it.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $N$ and $H$ are subgroups of $G$
+  used_in: []
+  note: Never used as a separate assumption. In s1 it is part of $G = N \rtimes H$, and in s3 the kernel and the image of an endomorphism are subgroups whatever they are called.
+- hypothesis: For one direction, $N \trianglelefteq G$ and $G = N \rtimes H$
+  used_in:
+  - s1
+- hypothesis: For the other direction, $r$ is an endomorphism of $G$
+  used_in:
+  - s3
+  - s4
+  note: The step s2 uses $r$ only as a map that equals its own square; s3 needs a homomorphism for the normal kernel, the subgroup $H$ and the computation of $r(g\, r(g)^{-1})$, and s4 for $r(nh) = r(n)\, r(h)$.
+- hypothesis: $r \circ r = r$
+  used_in:
+  - s2
+  - s3
+  note: The step s4 uses it only through s2.
+- hypothesis: $\ker r = N$
+  used_in:
+  - s3
+  - s4
+- hypothesis: $r(G) = H$
+  used_in:
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Products/SectionProofs.lean
+  declaration: Arche.Lessons.Products.SectionProofs.retraction
+  scope: "Projects to the H factor and includes it, then uses fixed points on the image to recover normality, full product and trivial intersection. Proves the factor formula, uniqueness and both extreme pairs. The correspondence is expressed by kernel and range."

@@ -1,0 +1,61 @@
+id: ana.fourier.pointwise.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: A sum that telescopes
+gist: Divide by a function with a simple zero, and the partial sum collapses to two coefficients.
+body: |-
+  *The idea*
+
+  After a shift, the function vanishes at $0$. So does $e_1-1$, and it has no other zero in a period. The quotient $g$ is continuous. The coefficients of $f=g\cdot(e_1-1)$ are differences of neighbouring coefficients of $g$.
+
+  *The argument*
+
+  *Step 1.* We may assume $x=0$ and $f(0)=0$. Replacing $f$ by $f(\cdot+x)-f(x)$ replaces $S_Nf(x)$ by $S_Nf(x)-f(x)$, taken at $0$.
+
+  *Step 2.* There is a continuous periodic $g$ with $f=(e_1-1)g$. For $t$ not an integer let $g(t)=\frac{f(t)}{e^{2\pi it}-1}$. For $t\to0$
+  $$g(t)=\frac{f(t)}t\cdot\frac t{e^{2\pi it}-1}\to\frac{f'(0)}{2\pi i}.$$
+  So $g$ becomes continuous if it gets this value at the integers.
+
+  *Step 3.* We have $S_Nf(0)=\hat g(-N-1)-\hat g(N)\to0$. The coefficient of $e_1g$ at $n$ is $\hat g(n-1)$. So $\hat f(n)=\hat g(n-1)-\hat g(n)$. In the sum over $n=-N,\ldots,N$ all but two terms cancel. By [[ana.fourier.bessel]] the coefficients of $g$ tend to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.pointwise
+requires:
+- atom: ana.fourier.bessel
+  capability: apply
+  reason: Know that coefficients tend to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume $x=0$ and $f(0)=0$.
+  title: Move the point to zero
+- id: s2
+  output: There is a continuous periodic $g$ with $f=(e_1-1)g$.
+  title: Divide
+  after:
+  - s1
+- id: s3
+  output: We have $S_Nf(0)=\hat g(-N-1)-\hat g(N)\to0$.
+  title: The sum collapses
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is differentiable at $x$.
+  used_in:
+  - s2
+- hypothesis: $f$ is continuous and periodic.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Pointwise.lean
+  declaration: Arche.Lessons.FourierSeries.Pointwise.pointwise
+  scope: Translates the point to zero on AddCircle 1, extends the quotient by the first wave minus one using the
+    derivative of the real lift, then telescopes the coefficients and applies their decay.

@@ -1,0 +1,24 @@
+id: ana.ergodic.invariant-mean
+kind: statement
+cluster: ana-ergodic
+status: draft
+title: Every system has an invariant mean
+gist: The means along longer and longer pieces of an orbit have a limit that does not notice the motion.
+body: |-
+  Let $X$ be a nonempty compact metric space, $T:X\to X$ continuous and $C(X)$ the space of the continuous real functions on $X$ with the maximum norm. An *invariant mean* is a linear map $I:C(X)\to\mathbb R$ with $I(1)=1$, $I(f)\ge0$ for $f\ge0$ and $I(f\circ T)=I(f)$.
+
+  (a) (Krylov and Bogolyubov) There is an invariant mean. More precisely, for all points $x_k\in X$ and numbers $n_k\to\infty$ there is a subsequence along which $A_{n_k}f(x_k)=\frac1{n_k}\sum_{i<n_k}f(T^ix_k)$ converges for every $f\in C(X)$, and the limit is an invariant mean.
+
+  (b) There is exactly one invariant mean if and only if for each $f\in C(X)$ the functions $A_nf$ converge uniformly to a constant. Then the system is called *uniquely ergodic*.
+
+  (c) The rotation $x\mapsto x+\alpha$ of $\mathbb R/\mathbb Z$ with irrational $\alpha$ is uniquely ergodic, and the mean is $\int_0^1f(x)\,dx$.
+
+  By Riesz's theorem invariant means belong to invariant measures on the Borel sets of $X$. We do not use this here.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.compact.stone-weierstrass
+  capability: read
+  reason: Know the space of continuous functions on a compact space.

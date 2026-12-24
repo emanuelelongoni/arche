@@ -1,0 +1,28 @@
+id: ring.content.homogeneity
+kind: statement
+cluster: ring-content
+status: draft
+title: Scaling polynomial content
+gist: Multiplication by any field scalar multiplies the whole content set by that scalar.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. For $f\in K[X]$ and $\alpha\in K$, the content [[ring.content.fractional]] satisfies
+  $$c(\alpha f)=\alpha c(f)=\{\alpha b:b\in c(f)\}.$$
+  This includes $\alpha=0$ and $f=0$.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Track the prime classes used to measure a scalar.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Allow zero as well as fractional scaling factors.
+- atom: ring.content.fractional
+  capability: read
+  reason: Multiply the full set of possible contents.
+relations:
+- target: ring.content.false-distinct
+  reason: Distinct prime elements may shift the same count.
+  relation: illuminates

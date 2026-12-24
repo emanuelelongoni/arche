@@ -3,18 +3,48 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (commuting pairs and the number of classes).** Let $G$ be a finite group with $k$ conjugacy classes. Then the number of ordered pairs $(x, y) \in G \times G$ with $xy = yx$ is $k|G|$. Equivalently, $k$ is the average order of a centraliser:
+  *Counting ordered pairs*
 
+  Let $G$ be a finite group with $k$ conjugacy classes. Then the number of ordered pairs $(x, y) \in G \times G$ with $xy = yx$ is $k|G|$. Equivalently, $k$ is the average order of a centraliser:
   $$k = \frac{1}{|G|} \sum_{x \in G} |C_G(x)| .$$
+  The two forms agree because, for a fixed $x$, the elements $y$ with $xy=yx$ are the elements of $C_G(x)$ ([[grp.cosets.centraliser]]).
 
-  So the probability that two elements of $G$, chosen independently and uniformly, commute is $k / |G|$. How large that probability can be for a non-abelian group (at most $5/8$) is left to a later lesson of this cluster, on classes and subgroups.
+  *Commuting probability*
+
+  Let $G$ be a finite group with $k$ conjugacy classes. There are $|G|^2$ ordered pairs in all, so the probability that two elements of $G$, chosen independently and uniformly, commute is $k|G|/|G|^2 = k / |G|$. How large that probability can be for a non-abelian group (at most $5/8$) is the subject of [[grp.actions.commuting-probability-bound]].
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 166
   last: 172
-references: []
+references:
+- grp.actions.commuting-probability-bound
+- grp.cosets.centraliser
 relations:
 - relation: specialises
   target: grp.actions.orbit-counting
-  reason: For G acting on itself by conjugation the orbits are the conjugacy classes and Fix(g) is the
-    centraliser of g, so the lemma says that the number of classes is the average order of a centraliser.
+  reason: For G acting on itself by conjugation the orbits are the conjugacy classes and Fix(g) is the centraliser
+    of g, so the lemma says that the number of classes is the average order of a centraliser.
+- relation: illuminates
+  target: grp.actions.commuting-probability-bound
+  reason: The bound is on the probability k/|G| computed here, so it is a bound on the number of classes.
+title: Counting commuting pairs
+gist: Each conjugacy class accounts for one group order of commuting pairs.
+parts:
+- id: count
+  title: Counting ordered pairs
+  reason: Sorting the pairs by their first entry turns the count into a sum of centraliser orders.
+- id: probability
+  title: Commuting probability
+  reason: Dividing the count by the number of all ordered pairs gives the chance that two elements commute.
+lean:
+  path: lean/Arche/Lessons/Cosets/CentreAndCentralisers.lean
+  declaration: Arche.Lessons.Cosets.CentreAndCentralisers.centreExercise17CommutingPairsByClasses
+  scope: Counts commuting pairs by centraliser fibres and class contributions for finite G. The rational average
+    and probability are consequences, not separate conclusions of this declaration.
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The number of classes is one factor in the count.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: A centraliser lists all possible second entries for a fixed first entry.

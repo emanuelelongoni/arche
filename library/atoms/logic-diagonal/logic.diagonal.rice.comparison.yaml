@@ -1,0 +1,21 @@
+id: logic.diagonal.rice.comparison
+kind: comparison
+cluster: logic-diagonal
+status: draft
+title: Reduce or refer to oneself
+gist: One proof carries the halting problem over, and the other repeats its idea directly.
+body: |-
+  The proof by reduction [[logic.diagonal.rice.proof-by-reduction]] is the pattern for most proofs that something cannot be decided. It also gives more than the theorem says: the question about $S$ is at least as hard as the halting problem.
+
+  The proof by self-reference [[logic.diagonal.rice.proof-by-self-reference]] does not mention the halting problem. All self-reference is contained in the recursion theorem, and after that one line is enough.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- logic.diagonal.rice.proof-by-reduction
+- logic.diagonal.rice.proof-by-self-reference
+requires:
+- atom: logic.diagonal.rice
+  capability: read
+  reason: Know that behaviour cannot be decided.

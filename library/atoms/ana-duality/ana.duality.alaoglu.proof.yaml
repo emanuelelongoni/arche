@@ -1,0 +1,37 @@
+id: ana.duality.alaoglu.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: A closed subset of a product of intervals
+gist: A function in the dual ball is a family of numbers in bounded intervals, and linearity is a closed condition.
+body: |-
+  *The idea*
+
+  An element of $B^*$ is a function on $X$ with $|f(x)|\le\|x\|$ that is linear.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $Y=\prod_{x\in X}[-\|x\|,\|x\|]$ with the product topology. It is compact. Its elements are the functions $f:X\to\mathbb R$ with $|f(x)|\le\|x\|$, and $B^*$ is the set of the linear ones among them. The topology that $B^*$ inherits from $Y$ is the weak-star topology. The conditions $f(x+y)=f(x)+f(y)$ and $f(tx)=tf(x)$ concern finitely many coordinates each. So they define closed sets, and $B^*$ is closed in $Y$.
+
+  *Step 2.* Part (b) holds. Let $x_1,x_2,\ldots$ be dense in $X$. By a diagonal choice there is a subsequence $(f_k)$ such that $f_k(x_i)$ converges for each $i$. Let $x\in X$ and $\varepsilon>0$, and choose $i$ with $\|x-x_i\|\le\varepsilon$. Then $|f_k(x)-f_l(x)|\le2\varepsilon+|f_k(x_i)-f_l(x_i)|$. So $f_k(x)$ is a Cauchy sequence. The limit $f(x)$ is linear in $x$, and $|f(x)|\le\|x\|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.duality.alaoglu
+requires:
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: Use that a product of intervals is compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The product
+- id: s2
+  output: Part (b) holds.
+  title: Subsequences

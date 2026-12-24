@@ -3,14 +3,25 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the class equation: sort $G$ into orbits under conjugation.**
+  *The idea*
 
-  *Idea.* The classes partition $G$. Count the one-element classes together, as the centre, and the others one by one, each as the index of a centraliser.
+  The classes partition $G$. Count the one-element classes together, as the centre, and the others one by one, each as the index of a centraliser.
 
-  Let $G$ be finite. The conjugacy classes are the orbits of the conjugation action, so they partition $G$ ([[grp.actions.orbits-partition]]), and $|G|$ is the sum of their sizes. By [[grp.actions.conjugacy-class]], a class has one element exactly when it is $\lbrace z \rbrace$ with $z \in Z(G)$, and every $z \in Z(G)$ gives such a class. So the one-element classes are disjoint, their union is $Z(G)$, and together they contribute $|Z(G)|$. The other classes are $\mathrm{cl}(a_1), \dots, \mathrm{cl}(a_k)$, each listed once, and $|\mathrm{cl}(a_i)| = [G : C_G(a_i)]$ by [[grp.actions.orbit-stabiliser-index]] for the conjugation action. Adding up gives the equation. There are no nonsingleton classes exactly when every element is central, which says that $G$ is abelian.
+  *The argument*
 
-  Each term is the size of a class with more than one element, so it is greater than $1$; it divides $|G|$ by [[grp.actions.orbit-stabiliser-finite-count]]. For the last claim: $Z(G) \le C_G(a_i)$, because a central element commutes with $a_i$. So $[G : Z(G)] = [G : C_G(a_i)] \cdot [C_G(a_i) : Z(G)]$ ([[grp.cosets.index-multiplicative]]), and $[G : C_G(a_i)]$ divides $[G : Z(G)]$. $\blacksquare$
+  *Step 1.* The order of $G$ is the sum of the sizes of its conjugacy classes. Let $G$ be finite. The conjugacy classes are the orbits of the conjugation action, so they partition $G$ ([[grp.actions.orbits-partition]]), and $|G|$ is the sum of their sizes.
 
+  *Step 2.* The classes with one element together contribute $|Z(G)|$. By [[grp.actions.conjugacy-class-properties]], a class has one element exactly when it is $\lbrace z \rbrace$ with $z \in Z(G)$, and every $z \in Z(G)$ gives such a class. So the one-element classes are disjoint, their union is $Z(G)$, and together they contribute $|Z(G)|$.
+
+  *Step 3.* The other classes contribute the terms $[G : C_G(a_i)]$, which gives the equation. The other classes are $\mathrm{cl}(a_1), \dots, \mathrm{cl}(a_k)$, each listed once, and $|\mathrm{cl}(a_i)| = [G : C_G(a_i)]$ by [[grp.actions.orbit-stabiliser-index]] for the conjugation action. Adding up gives the equation.
+
+  *Step 4.* There are no terms in the sum exactly when $G$ is abelian. There are no nonsingleton classes exactly when every element is central, which says that $G$ is abelian.
+
+  *Step 5.* Each term is greater than $1$ and divides $|G|$. Each term is the size of a class with more than one element, so it is greater than $1$; it divides $|G|$ by [[grp.actions.orbit-stabiliser-finite-count]].
+
+  *Step 6.* Each term divides $[G : Z(G)]$. $Z(G) \le C_G(a_i)$, because a central element commutes with $a_i$. So $[G : Z(G)] = [G : C_G(a_i)] \cdot [C_G(a_i) : Z(G)]$ ([[grp.cosets.index-multiplicative]]), and $[G : C_G(a_i)]$ divides $[G : Z(G)]$. $\blacksquare$
+
+  *Remarks*
 
   The class equation has one idea, and this is it. Other derivations found in the literature write the same partition in other words.
 source:
@@ -34,7 +45,7 @@ proves: grp.actions.class-equation
 scope_review: reconciled
 references:
 - grp.actions.class-size-is-centraliser-index
-- grp.actions.conjugacy-class
+- grp.actions.conjugacy-class-properties
 - grp.actions.orbits-partition
 - grp.cosets.index-multiplicative
 annotations:
@@ -62,3 +73,68 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: Compare the centraliser index with the index of the centre lying inside it.
+title: Sorting the group into classes
+gist: The classes are the orbits of conjugation; the orbits of one point are counted together and the others by orbit–stabiliser.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The partition
+  output: '$|G|$ is the sum of the sizes of the conjugacy classes.'
+- id: s2
+  title: The classes with one element
+  output: The one-element classes are the sets $\lbrace z \rbrace$ with $z$ central, and together they contribute $|Z(G)|$.
+- id: s3
+  title: The other classes
+  output: '$|G| = |Z(G)| + \sum_{i=1}^{k} [G : C_G(a_i)]$.'
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The abelian case
+  output: '$k = 0$ exactly when $G$ is abelian.'
+  after:
+  - s2
+- id: s5
+  title: Size and divisibility of a term
+  output: 'Each $[G : C_G(a_i)]$ is greater than $1$ and divides $|G|$.'
+  after:
+  - s3
+- id: s6
+  title: Divisibility of the index of the centre
+  output: 'Each $[G : C_G(a_i)]$ divides $[G : Z(G)]$.'
+hypotheses:
+- hypothesis: '$G$ is finite'
+  used_in:
+  - s1
+  - s5
+  - s6
+- hypothesis: '$a_1, \dots, a_k$ are one element from each conjugacy class with more than one element'
+  used_in:
+  - s3
+  - s4
+  - s5
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: The classes are read as the orbits of the conjugation action, and their sizes as indices of stabilisers.
+  span:
+  - s1
+  - s3
+- atom: tech.sum-over-orbits
+  citation: The order of the group is added up class by class, each class counted by orbit–stabiliser.
+  span:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Actions/PClasses.lean
+  declaration: Arche.Lessons.Actions.PClasses.classEquation
+  scope: >-
+    For finite G and any chosen a_1, ..., a_k whose classes cover exactly the noncentral elements
+    without overlap (Lists). That such a choice exists is not stated. Steps s1–s6 give the singleton
+    criterion, both sums, the abelian criterion and all term bounds. The target's section on the
+    list of all class sizes, with its D4 example, is outside the proof and not covered.

@@ -2,9 +2,9 @@ id: grp.permutations.cayley
 kind: statement
 cluster: permutations
 status: draft
-body: '**Theorem (Cayley).** For every group $G$ the left regular representation $\lambda : G \to \mathrm{Sym}(G)$
-  is an injective homomorphism. So every group is isomorphic to a group of permutations of some set, namely
-  $\lambda(G) \le \mathrm{Sym}(G)$; and a group of finite order $n$ is isomorphic to a subgroup of $S_n$.'
+body: 'For every group $G$ the left regular representation $\lambda : G \to \mathrm{Sym}(G)$ is an injective
+  homomorphism. So every group is isomorphic to a group of permutations of some set, namely $\lambda(G)
+  \le \mathrm{Sym}(G)$; and a group of finite order $n$ is isomorphic to a subgroup of $S_n$.'
 source:
   path: lessons/groups/permutations/07-cayley.md
   first: 134
@@ -30,15 +30,14 @@ relations:
 - relation: specialises
   target: grp.actions.quotient-acts-faithfully
   reason: Cayley's theorem is the faithful case of the theorem for the action of a group on itself by
-    left translation, whose kernel is trivial (Exercise 3).
+    left translation, whose kernel is trivial.
 - relation: uses
   target: grp.foundations.translations-are-bijections
   reason: Cayley's theorem sends g to the left translation x -> gx, which is a permutation of G by this
     theorem.
 - relation: uses
   target: grp.permutations.symmetric-group
-  reason: Cayley's theorem embeds a group G in Sym(G) by sending g to left multiplication by g; Exercise
-    17 finds the cycles of that permutation.
+  reason: Cayley's theorem embeds a group G in Sym(G) by sending g to left multiplication by g.
 - relation: specialises
   target: grp.actions.coset-action
   reason: The map g -> lambda(g) is the action of G by left multiplication on the left cosets of the trivial
@@ -48,3 +47,9 @@ relations:
   target: grp.homs.inner-automorphisms
   reason: Conjugation is also a homomorphism from G to Sym(G), but its kernel is the centre, so it is
     injective only when Z(G) is trivial.
+- relation: specialises
+  target: grp.actions.faithful-transitive-iff-trivial-core
+  reason: The trivial subgroup has trivial core and index the order of the group, and the faithful transitive
+    action it gives is left multiplication on the group itself.
+title: Cayley's theorem
+gist: 'Every group is a group of permutations: of its own elements, each moved by left multiplication.'

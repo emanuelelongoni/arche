@@ -1,0 +1,52 @@
+id: prob.brownian.markov.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: Round the time up
+gist: Replace the stopping time by slightly later times with countably many values, where independence can be checked
+  value by value.
+body: |-
+  *The idea*
+
+  For a fixed time $s$ the motion $B_{s+t}-B_s$ is independent of $\mathcal F_s$, since the increments are independent.
+
+  *The argument*
+
+  *Step 1.* Let $\tau_k$ be the smallest multiple of $2^{-k}$ that is larger than $\tau$, and let $A\in\mathcal F_\tau$. For $W^{(k)}_t=B_{\tau_k+t}-B_{\tau_k}$, times $t_1,\ldots,t_m$ and a bounded continuous $g$ we have
+  $$E\bigl(1_A\,g(W^{(k)}_{t_1},\ldots,W^{(k)}_{t_m})\bigr)=P(A)\,E\,g(B_{t_1},\ldots,B_{t_m}).$$
+  For $s=j2^{-k}$ the event $A\cap\{\tau_k=s\}=A\cap\{\tau<s\}\setminus\{\tau<s-2^{-k}\}$ lies in $\mathcal F_s$. On it $W^{(k)}_t=B_{s+t}-B_s$. So its contribution is $P(A\cap\{\tau_k=s\})\,E\,g(B_{t_1},\ldots,B_{t_m})$. Sum over $j$.
+
+  *Step 2.* Part (a) holds. For $k\to\infty$ we have $\tau_k\to\tau$, and by continuity $W^{(k)}_t\to W_t$. So the equation holds for $W$ instead of $W^{(k)}$. For the whole space as $A$ it says that $W$ is a Brownian motion, and in general that it is independent of $A$.
+
+  *Step 3.* Part (b) holds. Let $A\in\bigcap_{t>0}\mathcal F_t$. For $\tau=0$ we have $A\in\mathcal F_\tau$. So by (a) $A$ is independent of all $B_t$, $t\ge0$. As $A$ belongs to the $\sigma$-algebra that these generate, it is independent of itself, and $P(A)=P(A)^2$.
+
+  *Step 4.* Part (c) holds. Let $A$ be the event that $B$ takes positive values in each interval $(0,\frac1m)$. It lies in all $\mathcal F_t$, $t>0$. The event that this happens in $(0,\frac1m)$ has at least the probability $P(B_{1/2m}>0)=\frac12$, and these events decrease to $A$. So $P(A)\ge\frac12$, and $P(A)=1$. For negative values use $-B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.brownian.markov
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\tau_k$ be the smallest multiple of $2^{-k}$ that is larger than $\tau$, and let $A\in\mathcal F_\tau$.
+  title: Countably many values
+- id: s2
+  output: Part (a) holds.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The beginning
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Positive and negative values
+  after:
+  - s3

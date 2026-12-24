@@ -1,0 +1,44 @@
+id: comb.algebraic.lines.proof-by-fishers-inequality
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: Exchange points and lines
+gist: Two pencils of lines have exactly one line in common.
+body: |-
+  *The idea*
+
+  Two lines may be disjoint, so Fisher's inequality does not apply to the lines. But it applies to the points, if each point is replaced by the set of lines through it.
+
+  *The argument*
+
+  *Step 1.* We have $n\le|\mathcal L|$. For $x\in V$ let $P_x\subseteq\mathcal L$ be the set of all lines through $x$. For $x\ne y$ we have $|P_x\cap P_y|=1$. The sets $P_x$ are different: if $P_x=P_y$ for some $x\ne y$, there is only one line through $x$. This line contains every other point, so it is $V$, which is excluded. By [[comb.algebraic.fisher]], applied to subsets of $\mathcal L$, the number $n$ of the sets $P_x$ is at most $|\mathcal L|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.lines
+requires:
+- atom: comb.algebraic.fisher
+  capability: apply
+  reason: Bound the number of pencils by the number of lines.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $n\le|\mathcal L|$.
+  title: The pencils
+hypotheses:
+- hypothesis: Two points lie in exactly one line.
+  used_in:
+  - s1
+- hypothesis: No line contains all points.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CountingAlgebra/Lines.lean
+  declaration: Arche.Lessons.CountingAlgebra.Lines.byFisher
+  scope: Point pencils meet in one line and equality of two pencils would force a universal line. Applying the incidence
+    Gram proof of Fisher gives the bound.

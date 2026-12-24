@@ -1,0 +1,16 @@
+id: ana.asymptotics.false-derivative
+kind: refuted-claim
+cluster: ana-asymptotics
+status: draft
+title: Asymptotic formulas may be differentiated
+gist: One may think that if two functions are close at infinity, so are their derivatives.
+body: If $F$ is infinitely often differentiable on $(0,\infty)$ and $F(\lambda)\sim\sum_{k\ge0}c_k\lambda^{-k}$,
+  then $F'(\lambda)\sim\sum_{k\ge1}(-k)c_k\lambda^{-k-1}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.asymptotics.expansion
+  capability: read
+  reason: Know asymptotic expansions.

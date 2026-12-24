@@ -1,0 +1,18 @@
+id: prob.codes.gilbert-varshamov
+kind: statement
+cluster: prob-codes
+status: draft
+title: Good codes exist
+gist: Choosing the columns of a matrix one after another, one finds linear codes with a prescribed distance.
+body: |-
+  Let $K$ be a finite field with $q$ elements, and let $2\le d\le n$ and $r\ge1$ be integers with
+  $$\sum_{i=0}^{d-2}\binom{n-1}i(q-1)^i<q^r.$$
+  There is a subspace $C$ of $K^n$ with $\dim C\ge n-r$ in which every element different from $0$ has at least $d$ places different from $0$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algebraic.code-bounds
+  capability: read
+  reason: Know upper bounds for codes.

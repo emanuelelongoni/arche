@@ -1,0 +1,53 @@
+id: comb.count.cassini.proof-by-tilings
+kind: proof
+cluster: comb-counting
+status: draft
+title: Exchanging the ends of two strips
+gist: Put two tiled strips side by side, shifted by one, and exchange everything after their last common cut.
+body: |-
+  *The idea*
+
+  Compare pairs of tiled strips of the lengths $n,n$ with pairs of the lengths $n+1,n-1$. If the two strips have a common cut, their ends behind it can be exchanged. Only pairs without a common cut are left over, and there is at most one.
+
+  *The argument*
+
+  Let $n\ge1$. We show $F_{n+1}^2-F_{n+2}F_n=(-1)^n$. This is the claim for $n+1$, and for the index $1$ the claim says $F_2F_0-F_1^2=-1$.
+
+  Let $P$ be the set of pairs of tilings of the strips $[0,n]$ and $[1,n+1]$, and $Q$ the set of pairs of tilings of $[0,n+1]$ and $[1,n]$. By [[comb.count.fibonacci]] $|P|=F_{n+1}^2$ and $|Q|=F_{n+2}F_n$. A *common cut* of a pair is an integer $i$ with $1\le i\le n$ at which no tile of either strip has its interior.
+
+  *Step 1.* There are as many pairs with a common cut in $P$ as in $Q$. Exchange the parts of the two strips to the right of their last common cut. This turns a pair in $P$ into one in $Q$, and conversely, and it does not change the common cuts.
+
+  *Step 2.* If $n$ is even, there is exactly one pair without a common cut in $P$ and none in $Q$; if $n$ is odd, it is the other way round. In both sets the second strip begins at $1$. So the first strip has no cut at $1$, and its first tile is $[0,2]$. If $n\ge2$, the second strip then has no cut at $2$, and its first tile is $[1,3]$, and so on. All tiles are long, the first strip has its cuts at even numbers and the second at odd ones. The first strip ends at an even number, and the second at an odd one. This fits $P$ exactly for even $n$ and $Q$ exactly for odd $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.cassini
+requires:
+- atom: comb.count.fibonacci
+  capability: apply
+  reason: Read products of Fibonacci numbers as numbers of pairs of tilings.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are as many pairs with a common cut in $P$ as in $Q$.
+  title: Exchange the ends
+- id: s2
+  output: If $n$ is even, there is exactly one pair without a common cut in $P$ and none in $Q$; if $n$ is odd,
+    it is the other way round.
+  title: Pairs without a common cut
+hypotheses:
+- hypothesis: The tiles have the lengths $1$ and $2$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Counting/Cassini.lean
+  declaration: Arche.Lessons.Counting.Cassini.tilings
+  scope: Pairs are encoded recursively by the last common cut and a forced suffix, with prefix tilings indexed by
+    their known Fibonacci counts. Exchanging suffixes preserves those indices, and parity determines the unmatched
+    pair.

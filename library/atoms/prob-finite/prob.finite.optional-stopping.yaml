@@ -1,0 +1,16 @@
+id: prob.finite.optional-stopping
+kind: statement
+cluster: prob-finite
+status: draft
+title: No rule for stopping beats a fair game
+gist: Whenever a player decides to stop, the expected fortune is the initial one.
+body: Let $M_0,\ldots,M_n$ be a martingale on a finite probability space, and let $\tau$ be a stopping time with
+  values in $\{0,\ldots,n\}$. Then $E(M_\tau)=E(M_0)$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.martingale
+  capability: read
+  reason: Know martingales and stopping times.

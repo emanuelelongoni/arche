@@ -1,0 +1,45 @@
+id: x.grp.presentations.free-quotients.solution
+kind: solution
+cluster: grp-presentations
+status: draft
+title: Finite quotients count
+gist: Groups of matrices are residually finite, and such groups have no surjective maps to themselves with a kernel.
+body: |-
+  *The answer*
+
+  The group of matrices is residually finite, and this gives the claim.
+
+  *The argument*
+
+  *Step 1.* The map $\varphi$ is injective. By [[grp.presentations.maltsev]] (a) $G$ is residually finite, and it is finitely generated. So [[grp.free.hopfian]] applies.
+
+  *Step 2.* The conclusion holds. By [[grp.trees.baumslag-solitar]] the group in question has a surjective homomorphism to itself that is not injective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.grp.presentations.free-quotients
+requires:
+- atom: grp.presentations.maltsev
+  capability: apply
+  reason: Recognise the group as residually finite.
+- atom: grp.free.hopfian
+  capability: apply
+  reason: Exclude a kernel.
+- atom: grp.trees.baumslag-solitar
+  capability: apply
+  reason: Know a group that is isomorphic to a proper quotient.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\varphi$ is injective.
+  title: Injectivity
+- id: s2
+  output: The conclusion holds.
+  title: The example
+  after:
+  - s1

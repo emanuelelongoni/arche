@@ -1,0 +1,46 @@
+id: logic.proof-theory.beth.proof
+kind: proof
+cluster: logic-proof-theory
+status: draft
+title: Two names for the same relation
+gist: Write the theory twice with two names for the relation; the first copy implies the second, and an interpolant
+  knows neither name.
+body: |-
+  *The idea*
+
+  The assumption says that $T(P)$ and $T(P')$ together imply that $P$ and $P'$ are the same.
+
+  *The argument*
+
+  Let $P'$ be a new relation symbol with $k$ places and $c=(c_1,\ldots,c_k)$ new constants.
+
+  *Step 1.* There is a finite conjunction $\tau(P)$ of sentences in $T$ such that $\tau(P)\land P(c)\to(\tau(P')\to P'(c))$ is valid. By assumption the sentences of $T$, the same sentences with $P'$ instead of $P$, and $P(c)$, $\neg P'(c)$ have no common model. By [[logic.models.compactness]] finitely many of them have none. Let $\tau$ be the conjunction of the sentences that are used in one of the two versions.
+
+  *Step 2.* The formula exists. Let $\psi(c)$ be the formula from [[logic.proof-theory.interpolation]] for this implication. It contains neither $P$ nor $P'$. In models of $T$ we have $P(c)\to\psi(c)$. The second implication $\psi(c)\to(\tau(P')\to P'(c))$ is valid, and one may write $P$ for $P'$. So $\psi(c)\to P(c)$ in models of $T$. As the $c_i$ are arbitrary, this holds for all elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.proof-theory.beth
+requires:
+- atom: logic.proof-theory.interpolation
+  capability: apply
+  reason: Find a formula in the common symbols.
+- atom: logic.models.compactness
+  capability: apply
+  reason: Use only finitely many sentences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a finite conjunction $\tau(P)$ of sentences in $T$ such that $\tau(P)\land P(c)\to(\tau(P')\to
+    P'(c))$ is valid.
+  title: A valid implication
+- id: s2
+  output: The formula exists.
+  title: The definition
+  after:
+  - s1

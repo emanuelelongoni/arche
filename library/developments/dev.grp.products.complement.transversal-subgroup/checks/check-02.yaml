@@ -1,0 +1,31 @@
+id: dev.grp.products.complement.transversal-subgroup.check-02
+development: dev.grp.products.complement.transversal-subgroup
+about:
+  atom: grp.products.complement
+capability: state
+form: blanks
+question: |-
+  Complete the definition, as it was just given.
+blanks:
+  text: |-
+    Let $N$ be {{1}} $G$. A complement of $N$ in $G$ is a {{2}} $H$ of $G$ with {{3}} and {{4}}.
+  items:
+  - options: ["a subgroup of", "a normal subgroup of", "a subset of"]
+    answer: 1
+  - options: ["subgroup", "normal subgroup", "subset"]
+    answer: 0
+  - options: ["$NH = N$", "$NH = H$", "$NH = G$"]
+    answer: 2
+  - options: ["$N \\cap H = N$", "$N \\cap H = \\lbrace e \\rbrace$", "$N \\cap H = H$"]
+    answer: 1
+explanation: |-
+  The definition is made for a normal subgroup $N$, and asks of $H$ only that it be a subgroup: $H$ is not required to be normal. The two conditions are $NH = G$ and $N \cap H = \lbrace e \rbrace$.
+
+  The rejected conditions say other things. For subgroups $N$ and $H$, $NH = N$ holds exactly when $H \subseteq N$, and so does $N \cap H = H$; $NH = H$ holds exactly when $N \subseteq H$, and so does $N \cap H = N$.
+lean:
+  path: lean/Arche/Developments/ProductsComplementTransversalSubgroup/Check02.lean
+  declaration: Arche.Developments.ProductsComplementTransversalSubgroup.Check02.certificate
+  scope: "Proves the four containment equivalences for arbitrary subgroups. The two orders of A₃ and a transposition subgroup give full product and trivial intersection, distinguish all four rejected equalities and exhibit nonnormality of the transposition subgroup. The set {0,1} in ZMod 4 witnesses failure of subgroup closure despite both conditions. The wording of the definition is read from the atom."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

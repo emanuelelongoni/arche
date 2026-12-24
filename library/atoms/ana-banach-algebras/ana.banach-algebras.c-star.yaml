@@ -1,0 +1,23 @@
+id: ana.banach-algebras.c-star
+kind: statement
+cluster: ana-banach-algebras
+status: draft
+title: Commutative C*-algebras are algebras of functions
+gist: A commutative Banach algebra with a suitable conjugation is the algebra of all continuous functions on a compact
+  space.
+body: |-
+  A *$C^*$-algebra* is here a Banach algebra $A$ with a map $a\mapsto a^*$ such that $(a+b)^*=a^*+b^*$, $(\lambda a)^*=\overline\lambda a^*$, $(ab)^*=b^*a^*$, $a^{**}=a$ and
+  $$\|a^*a\|=\|a\|^2.$$
+  Examples are $C(K)$ with $f^*=\overline f$, and all bounded operators on a Hilbert space $\ne0$ with the adjoint operator.
+
+  (a) If $aa^*=a^*a$, then $r(a)=\|a\|$. If $a=a^*$, then $\sigma(a)\subset\mathbb R$.
+
+  (b) (Gelfand and Naimark) If $A$ is commutative, the Gelfand transform $A\to C(X_A)$ is bijective with $\|\hat a\|=\|a\|$ and $\widehat{a^*}=\overline{\hat a}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.banach-algebras.characters
+  capability: read
+  reason: Know the Gelfand transform.

@@ -1,0 +1,48 @@
+id: x.prob.martingales.drift.solution
+kind: solution
+cluster: prob-martingales
+status: draft
+title: Two martingales for one walk
+gist: Subtracting the drift gives one martingale and a suitable power gives another.
+body: |-
+  *The answer*
+
+  (a) $E(\tau)=\frac a{p-q}$. (b) The probability is $\bigl(\frac qp\bigr)^b$.
+
+  *The argument*
+
+  Let $S_n$ be the position after $n$ steps. Both $S_n-(p-q)n$ and $R_n=\bigl(\frac qp\bigr)^{S_n}$ are martingales, since $p\cdot\frac qp+q\cdot\frac pq=1$. Let $\sigma$ be the first time at which the walk is at $a$ or at $-b$.
+
+  *Step 1.* $E(\sigma)<\infty$. From each place between, $a+b$ steps upwards lead out of the interval. So in each block of $a+b$ steps the walk leaves with a probability of at least $p^{a+b}$, whatever happened before.
+
+  *Step 2.* $E(\tau)=\frac a{p-q}$. Let $\tau_n=\min(\tau,n)$. This is a bounded stopping time. So $(p-q)E(\tau_n)=E(S_{\tau_n})\le a$, and $E(\tau)\le\frac a{p-q}<\infty$ for $n\to\infty$. So condition (b) of the theorem holds for $\tau$ and the first martingale. It gives $(p-q)E(\tau)=E(S_\tau)=a$.
+
+  *Step 3.* The probability of ever reaching $-b$ is $\varrho^b$ with $\varrho=\frac qp<1$. Until the time $\sigma$ the martingale $R$ is bounded. So $1=E(R_\sigma)=P(S_\sigma=-b)\varrho^{-b}+P(S_\sigma=a)\varrho^a$. For $a\to\infty$ the last term tends to $0$, and the events $S_\sigma=-b$ increase to the event that $-b$ is ever reached. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.prob.martingales.drift
+requires:
+- atom: prob.martingales.stopping
+  capability: apply
+  reason: Stop at the ends of an interval.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $E(\sigma)<\infty$.
+  title: Leaving an interval
+- id: s2
+  output: $E(\tau)=\frac a{p-q}$.
+  title: The time
+  after:
+  - s1
+- id: s3
+  output: The probability of ever reaching $-b$ is $\varrho^b$ with $\varrho=\frac qp<1$.
+  title: The depth
+  after:
+  - s1

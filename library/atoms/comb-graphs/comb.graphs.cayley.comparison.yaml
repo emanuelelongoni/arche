@@ -1,0 +1,27 @@
+id: comb.graphs.cayley.comparison
+kind: comparison
+cluster: comb-graphs
+status: draft
+title: Four ways to count trees
+gist: A code, a bijection with maps, a double count and a determinant each show something different.
+body: |-
+  The proof by words [[comb.graphs.cayley.proof-by-words]] knows the degrees. The number of trees with given degrees $d_1,\ldots,d_n$ is the number of words in which $i$ occurs $d_i-1$ times, a multinomial coefficient.
+
+  The proof by functions [[comb.graphs.cayley.proof-by-functions]] explains $n^n$ directly. Its key is that a set has as many orders as permutations.
+
+  The proof by counting twice [[comb.graphs.cayley.proof-by-counting-twice]] is the shortest. It also counts forests with a given number of roots.
+
+  The proof by a determinant [[comb.graphs.cayley.proof-by-a-determinant]] works for spanning trees of every graph. It needs more theory, but no idea for the special case.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.graphs.cayley.proof-by-words
+- comb.graphs.cayley.proof-by-functions
+- comb.graphs.cayley.proof-by-counting-twice
+- comb.graphs.cayley.proof-by-a-determinant
+requires:
+- atom: comb.graphs.cayley
+  capability: read
+  reason: Know the number of labelled trees.

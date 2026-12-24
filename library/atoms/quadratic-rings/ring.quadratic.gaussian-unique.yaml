@@ -1,0 +1,25 @@
+id: ring.quadratic.gaussian-unique
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: Unique factorisation in the Gaussian integers
+gist: Gaussian integers factor uniquely up to units and order.
+body: Every nonzero nonunit in the Gaussian ring $\mathbb Z[i]$ of [[ring.residues.gaussian-norm]] is
+  a product of irreducibles in the sense of [[ring.content.criteria]]. As in [[ring.content.unique]],
+  two such factorisations agree up to reordering and multiplication of factors by units.
+source:
+  path: library/evidence/quadratic-norm.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Fix the meaning of uniqueness for a product of Gaussian irreducibles.
+- atom: ring.residues.gaussian-norm
+  capability: read
+  reason: Identify the ring of integer pairs in the complex plane.
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify which nonzero nonunits count as irreducible factors.

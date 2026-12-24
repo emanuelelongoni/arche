@@ -1,0 +1,18 @@
+id: lin.rank.factorisation
+kind: statement
+cluster: lin-rank
+status: draft
+title: The rank is the least width of a factorisation
+gist: The rank says how narrow a passage the matrix can be led through.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix over a field, and let $k\ge0$. Then $A=BC$ for some matrices $B$ of size $m\times k$ and $C$ of size $k\times n$ if and only if the rank of $A$ is at most $k$.
+
+  For $k=1$ this says that the matrices of rank at most $1$ are the products $uv^{\mathsf T}$ of a column and a row. For $k=0$ the product of an $m\times0$ and a $0\times n$ matrix is the zero matrix.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Compare the width with the rank.

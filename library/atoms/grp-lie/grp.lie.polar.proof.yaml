@@ -1,0 +1,56 @@
+id: grp.lie.polar.proof
+kind: proof
+cluster: grp-lie
+status: draft
+title: The logarithm of a positive matrix is continuous
+gist: The two factors depend continuously on the matrix, because a positive matrix has exactly one Hermitian logarithm.
+body: |-
+  *The idea*
+
+  Only the continuity of the inverse map needs an argument. Compactness provides it.
+
+  *The argument*
+
+  *Step 1.* The exponential is a homeomorphism from $\mathcal H_n$ to the set of positive definite matrices. A positive definite $P$ is $e^H$ for the Hermitian $H$ that has the same eigenvectors and the logarithms of the eigenvalues. If $e^H=P$ with a Hermitian $H$, the eigenspaces of $H$ for $\mu$ are those of $P$ for $e^\mu$. So $H$ is unique. Let $e^{H_k}\to e^H$. The eigenvalues of $e^{H_k}$ stay in a compact subset of $(0,\infty)$, so the $H_k$ are bounded. Each limit point $H'$ satisfies $e^{H'}=e^H$, so $H'=H$. So $H_k\to H$.
+
+  *Step 2.* The map is a homeomorphism. By [[lin.svd.polar]] an invertible $M$ is $UP$ with exactly one unitary $U$ and positive definite $P$. Let $P=e^H$. Then $e^{2H}=M^*M$. By the first step $H$ depends continuously on $M$, and so does $U=Me^{-H}$. If $M$ is real, so are $P$, $H$ and $U$.
+
+  *Step 3.* The unitary group is a deformation retract. Let $r_s(Ue^H)=Ue^{(1-s)H}$ for $0\le s\le1$. This is continuous, $r_0$ is the identity, $r_1$ has values in $U(n)$, and all $r_s$ are the identity on $U(n)$.
+
+  *Step 4.* The statements on path components hold. A unitary matrix is $S\operatorname{diag}(e^{i\theta_1},\ldots,e^{i\theta_n})S^{-1}$, and one can let all $\theta_j$ go to $0$. An orthogonal matrix with the determinant $1$ is, in a suitable orthonormal basis, composed of rotations of planes and an identity, and the angles can go to $0$. The determinant separates the two halves of $O(n)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.lie.polar
+requires:
+- atom: lin.svd.polar
+  capability: apply
+  reason: Decompose one matrix.
+- atom: lin.spectral.normal-commuting
+  capability: read
+  reason: Diagonalise with orthonormal bases.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The exponential is a homeomorphism from $\mathcal H_n$ to the set of positive definite matrices.
+  title: Logarithms
+- id: s2
+  output: The map is a homeomorphism.
+  title: The homeomorphism
+  after:
+  - s1
+- id: s3
+  output: The unitary group is a deformation retract.
+  title: The contraction
+  after:
+  - s2
+- id: s4
+  output: The statements on path components hold.
+  title: Path components
+  after:
+  - s3

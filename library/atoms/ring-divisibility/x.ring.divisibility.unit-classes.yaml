@@ -1,0 +1,27 @@
+id: x.ring.divisibility.unit-classes
+kind: problem
+cluster: ring-divisibility
+status: draft
+title: Comparing elements by unit factors
+gist: Check the relation laws for unit multiples in a commutative ring.
+body: Let $R$ be a commutative ring with identity. Prove that being unit related as in [[ring.factors.unit-related]]
+  is an equivalence relation as in [[grp.order.equivalence-relation]] on $R$.
+requires:
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Use unit multipliers to compare two ring elements.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: State the tests the proposed relation must meet.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+exercises:
+- atom: ring.factors.unit-related
+  capability: apply
+- atom: grp.order.equivalence-relation
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

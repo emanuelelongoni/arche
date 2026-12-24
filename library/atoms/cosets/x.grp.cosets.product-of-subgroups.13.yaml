@@ -3,11 +3,21 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   Let $p$ be a prime.
 
-  (a) Let $G$ have order $pm$ with $m < p$. Prove that $G$ has at most one subgroup of order $p$.
-  (b) Let $G$ have order $p^2$ and let $P$ and $Q$ be distinct subgroups of order $p$. Prove that $G = PQ$.
-  (c) Is the hypothesis $m < p$ needed in (a)? Prove your answer.
+  *(a)*
+
+  Let $G$ have order $pm$ with $m < p$. Prove that $G$ has at most one subgroup of order $p$.
+
+  *(b)*
+
+  Let $G$ have order $p^2$ and let $P$ and $Q$ be distinct subgroups of order $p$. Prove that $G = PQ$.
+
+  *(c)*
+
+  Is the hypothesis $m < p$ needed in (a)? Prove your answer.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 677
@@ -17,3 +27,32 @@ task:
   marking: judged
   form: prove
 references: []
+title: Uniqueness for a large prime
+gist: Decide when a subgroup of prime order must be unique.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.cosets.intersection-lower-bound
+  capability: select
+- atom: grp.cosets.product-formula
+  capability: apply
+- atom: grp.cosets.lagrange
+  capability: apply
+parts:
+- id: setting
+  title: The setting
+  reason: Primality is shared by the three questions.
+- id: task-a
+  title: (a)
+- id: task-b
+  title: (b)
+  reason: Examine the boundary order.
+- id: task-c
+  title: (c)
+  reason: Decide how far the first conclusion extends.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Part (b) asserts that the product set $PQ$ is all of $G$.

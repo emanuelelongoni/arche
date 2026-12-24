@@ -1,0 +1,55 @@
+id: logic.diagonal.rice.proof-by-reduction
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Hide the halting problem in the question
+gist: Build a program that shows a certain behaviour only if another program stops.
+body: |-
+  *The idea*
+
+  Let a program first wait until $\varphi_x(x)$ is found, and then behave in a certain way. If one could decide its behaviour, one could decide whether $\varphi_x(x)$ is defined.
+
+  *The argument*
+
+  Suppose $S$ is neither empty nor all of $\mathbb N$.
+
+  *Step 1.* We may assume that $S$ contains no number of the function that is nowhere defined. Otherwise replace $S$ by its complement, which has the same properties. Choose $a\in S$.
+
+  *Step 2.* This leads to a contradiction. By [[logic.diagonal.universal]] there is a total computable $s$ such that $\varphi_{s(x)}(y)$ is computed as follows: first compute $\varphi_x(x)$; when this has ended, compute $\varphi_a(y)$. If $x\in K$, then $\varphi_{s(x)}=\varphi_a$, so $s(x)\in S$. If $x\notin K$, then $\varphi_{s(x)}$ is nowhere defined, so $s(x)\notin S$. So one could decide whether $x\in K$ by deciding whether $s(x)\in S$. This contradicts [[logic.diagonal.halting]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.rice
+requires:
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: Know that the halting set is not decidable.
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: Build an input into a program.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that $S$ contains no number of the function that is nowhere defined.
+  title: Choose two programs
+- id: s2
+  output: This leads to a contradiction.
+  title: A program that waits
+  after:
+  - s1
+hypotheses:
+- hypothesis: $S$ depends only on what programs do.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Undecidable/Rice.lean
+  declaration: Arche.Lessons.Undecidable.Rice.byReduction
+  scope: Complements the set if needed to exclude divergence, then specializes a program waiting for diagonal halting
+    before running a chosen member. Includes the examples of totality, attaining zero and equality to a fixed partial
+    computable function.

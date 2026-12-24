@@ -1,0 +1,75 @@
+id: tech.factor-an-index-through-a-subgroup
+kind: technique
+cluster: techniques
+status: draft
+title: Factoring an index through a subgroup
+gist: Choosing an intermediate subgroup can leave only one relative index to estimate.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The factors count coset spaces.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law gives the product even for infinite indices.
+relations:
+- relation: catalogue-instance
+  target: grp.cosets.poincare.proof-tower-then-inject
+  reason: Factoring through the first subgroup leaves a relative index bounded by injection.
+- relation: catalogue-instance
+  target: grp.cosets.index-of-intersection-divides.proof-two-towers
+  reason: The product subgroup provides a second tower with a matching factor.
+- relation: contrasts-with
+  target: tech.bound-the-index-of-an-intersection
+  reason: The pair injection bounds the full index in one comparison.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+grain: strategy
+details:
+  cue: An index $[G:K]$ is unknown, but there is a subgroup $H$ between $K$ and $G$ whose index is known or
+    particularly easy to estimate.
+  instances:
+  - grp.cosets.poincare.proof-tower-then-inject
+  - grp.cosets.index-of-intersection-divides.proof-two-towers
+  near: []
+annotations:
+  source_comparison:
+  - Roman, RG.t8.1.tower, divides finite orders and uses a tower in the Poincare argument. The cardinal version
+    here uses the library tower law.
+parts:
+- id: cue
+  title: When to use it
+  reason: An intermediate subgroup is useful only when one can do more with the factors.
+- id: method
+  title: The method
+  reason: The tower law isolates the factor left to estimate.
+- id: use
+  title: In use
+  reason: Two choices of intermediate subgroup turn an inequality into an identity.
+body: |-
+  *When to use it*
+
+  An index $[G:K]$ is unknown, but there is a subgroup $H$ between $K$ and $G$ whose index is known or particularly easy to estimate.
+
+  *The method*
+
+  For $K\le H\le G$, group the $K$-cosets according to their containing $H$-coset. By [[grp.cosets.index-multiplicative]],
+  $$[G:K]=[G:H][H:K].$$
+  Choose $H$ so that the remaining coset space $H/K$ admits a useful injection or bijection. The equality is one of cardinals, with the representative choices of the tower law. If both factors are finite they are positive integers and either can be cancelled. An infinite common factor need not cancel.
+
+  *In use*
+
+  For $A,B\le G$, [[grp.cosets.poincare.proof-tower-then-inject]] factors through $A$. The injection $a(A\cap B)\mapsto aB$ bounds the remaining factor by $[G:B]$.
+
+  When $AB$ is a subgroup, [[grp.cosets.index-of-intersection-divides.proof-two-towers]] also factors $[G:B]$ through $AB$. The same map now fills $(AB)/B$, identifying the two relative factors.
+steps:
+- id: tower
+  output: The ambient index is the product of two indices.
+- id: compare
+  output: A comparison of relative coset spaces bounds or identifies the second factor.
+  after:
+  - tower
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.index-of-intersection-divides.proof-two-towers
+- grp.cosets.poincare.proof-tower-then-inject

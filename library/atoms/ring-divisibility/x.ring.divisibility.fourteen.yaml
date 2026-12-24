@@ -1,0 +1,27 @@
+id: x.ring.divisibility.fourteen
+kind: problem
+cluster: ring-divisibility
+status: draft
+title: Proper divisibility modulo fourteen
+gist: Find two residues that distinguish divisibility from multiplication by a unit.
+body: Find elements $a,b$ of $\mathbb Z/14\mathbb Z$ as in [[ring.residues.classes]] such that $a$ properly divides
+  $b$ in the sense of [[ring.divisibility.proper]]. Justify both parts of the definition.
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: Compute with products of residues modulo fourteen.
+- atom: ring.divisibility.proper
+  capability: read
+  reason: Check both existence of a factor and absence of unit factors.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+exercises:
+- atom: ring.residues.classes
+  capability: apply
+- atom: ring.divisibility.proper
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,113 @@
+id: ring.primary.matlis.proof
+kind: proof
+cluster: ring-primary
+status: draft
+title: From finite length to the limit
+gist: For modules of finite length one counts, and completeness carries the result over to the ring itself.
+body: |-
+  *The idea*
+
+  The functor $M\mapsto M^\vee$ is exact and turns $k$ into $k$. So it preserves the length. This settles modules of finite length. The ring $R$ is a limit of the modules $R/\mathfrak m^n$ of finite length, and $E$ is the union of their duals.
+
+  *The argument*
+
+  *Step 1.* The functor $M\mapsto M^\vee$ turns exact sequences into exact sequences, $k^\vee\cong k$, and $\varepsilon_M$ is injective for every $M$. In particular $M^\vee=0$ only for $M=0$. The exactness is the injectivity of $E$. A linear map $k\to E$ is given by an element $e$ with $\mathfrak me=0$. If $e\ne0$, then $Re\cong k$ is simple and meets $k\subseteq E$, so $Re=k$. So $e\in k$ in all cases, and $k^\vee\cong k$. Let $0\ne x\in M$. The module $Rx$ is isomorphic to $R/J$ for an ideal $J\subseteq\mathfrak m$, so there is a surjective map $Rx\to k$. As a map to $E$ it extends to $f:M\to E$ with $f(x)\ne0$.
+
+  *Step 2.* If $M$ has the finite length $l$, then $M^\vee$ has the length $l$, and $\varepsilon_M$ is an isomorphism. The only simple module is $k$. By the first step and induction on the length $M^\vee$ has the length $l$. So $M^{\vee\vee}$ has this length as well, and the injective map $\varepsilon_M$ between modules of the same length is bijective. For example $R/\mathfrak m^n$ has finite length, because each $\mathfrak m^i/\mathfrak m^{i+1}$ is a finitely generated module over $k$.
+
+  *Step 3.* Let $E_n=\{e\in E:\mathfrak m^ne=0\}$. Then $E=\bigcup_nE_n$. Let $0\ne e\in E$. By [[ring.comm.artin-rees]], applied to $k\subseteq Re$, there is $n$ with $\mathfrak m^nRe\cap k\subseteq\mathfrak mk=0$. As every nonzero submodule of $E$ meets $k$, $\mathfrak m^ne=0$.
+
+  *Step 4.* Part (a) holds. A linear map $R/\mathfrak m^n\to E$ is given by the image of $1$, so $E_n\cong(R/\mathfrak m^n)^\vee$. By the second step $R/\mathfrak m^n\to(E_n)^\vee$ is an isomorphism, where $a$ goes to the multiplication by $a$. A linear map $\varphi:E\to E$ sends $E_n$ to $E_n$. So on $E_n$ it is the multiplication by exactly one $a_n\in R/\mathfrak m^n$. As $E_n\subseteq E_{n+1}$, the element $a_{n+1}$ is mapped to $a_n$. As $R$ is complete, there is exactly one $a\in R$ with the classes $a_n$. By the third step $\varphi$ is the multiplication by $a$. The equation $R^\vee\cong E$ is clear. These two isomorphisms show that $\varepsilon_R$ and $\varepsilon_E$ are isomorphisms.
+
+  *Step 5.* $E$ is Artinian. Let $N_1\supseteq N_2\supseteq\cdots$ be submodules of $E$. By the first step $(E/N_i)^\vee$ is a submodule of $E^\vee\cong R$, the ideal of all $a$ with $aN_i=0$. These ideals ascend, so $(E/N_i)^\vee=(E/N_{i+1})^\vee$ for all large $i$. By exactness $(N_i/N_{i+1})^\vee=0$ for these $i$. By the first step $N_i=N_{i+1}$.
+
+  *Step 6.* Part (b) holds. Let $M$ be finitely generated. By [[ring.comm.noetherian-modules]] there is an exact sequence $R^a\to R^b\to M\to0$. So $M^\vee$ is isomorphic to a submodule of $(R^b)^\vee\cong E^b$. A finite sum of Artinian modules is Artinian, so $M^\vee$ is Artinian. Apply the functor twice. The maps $\varepsilon$ go from the sequence $R^a\to R^b\to M\to0$ to an exact sequence, and they are isomorphisms for $R^a$ and $R^b$ by the fourth step. By [[mod.exact.five]] $\varepsilon_M$ is an isomorphism.
+
+  *Step 7.* Parts (c) and (d) hold. Let $M$ be Artinian. Let $T=\{x\in M:\mathfrak mx=0\}$. This is a vector space over $k$, and it has finite dimension $s$, because otherwise it would contain an infinite descending sequence of subspaces. The map $T\cong k^s\subseteq E^s$ extends to $g:M\to E^s$. If $\ker g\ne0$, take $0\ne x\in\ker g$. The module $Rx$ is Artinian, and the descending sequence $\mathfrak m^nx$ becomes constant. By [[ring.comm.nakayama]] $\mathfrak m^nx=0$ for some $n$. With the least such $n\ge1$ the module $\mathfrak m^{n-1}x$ is a nonzero submodule of $T\cap\ker g=0$. This is impossible, so $g$ is injective. The quotient $E^s/g(M)$ is Artinian too. So there is an exact sequence $0\to M\to E^s\to E^t$. As in the sixth step the five lemma shows that $\varepsilon_M$ is an isomorphism. The module $M^\vee$ is a quotient of $(E^s)^\vee\cong R^s$, so it is finitely generated. Part (d) is the second step. $\blacksquare$
+
+  *Remarks*
+
+  Without completeness the endomorphisms of $E$ form the completion of $R$. For example let $R$ be the ring of the fractions $\frac ab$ with $p\nmid b$ for a prime number $p$. Then $E$ is the group of all fractions $\frac a{p^n}$ modulo $1$, and its endomorphisms are the $p$-adic integers.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: ring.primary.matlis
+requires:
+- atom: ring.primary.injective-hull
+  capability: apply
+  reason: Use that every nonzero submodule contains the residue field.
+- atom: ring.comm.artin-rees
+  capability: apply
+  reason: Show that each element of the hull is killed by a power of the maximal ideal.
+- atom: ring.comm.noetherian-modules
+  capability: apply
+  reason: Present a finitely generated module by finitely many relations.
+- atom: mod.exact.five
+  capability: apply
+  reason: Pass from free modules to their quotients.
+- atom: ring.comm.nakayama
+  capability: apply
+  reason: Show that a module generated by one element and Artinian is killed by a power of the maximal ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The functor $M\mapsto M^\vee$ turns exact sequences into exact sequences, $k^\vee\cong k$, and $\varepsilon_M$
+    is injective for every $M$.
+  title: Exactness and separation
+- id: s2
+  output: If $M$ has the finite length $l$, then $M^\vee$ has the length $l$, and $\varepsilon_M$ is an isomorphism.
+  title: Finite length
+  after:
+  - s1
+- id: s3
+  output: Let $E_n=\{e\in E:\mathfrak m^ne=0\}$.
+  title: Elements of the hull are killed by powers
+- id: s4
+  output: Part (a) holds.
+  title: Endomorphisms of the hull
+  after:
+  - s2
+  - s3
+- id: s5
+  output: $E$ is Artinian.
+  title: The hull is Artinian
+  after:
+  - s1
+  - s4
+- id: s6
+  output: Part (b) holds.
+  title: Finitely generated modules
+  after:
+  - s1
+  - s4
+  - s5
+- id: s7
+  output: Parts (c) and (d) hold.
+  title: Artinian modules
+  after:
+  - s1
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $R$ is Noetherian.
+  used_in:
+  - s2
+  - s3
+  - s5
+  - s6
+  - s7
+- hypothesis: $R$ is complete.
+  used_in:
+  - s4
+- hypothesis: $R$ is local.
+  used_in:
+  - s1
+  - s2
+  - s3

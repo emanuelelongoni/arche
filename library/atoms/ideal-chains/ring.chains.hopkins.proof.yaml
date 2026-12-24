@@ -1,0 +1,85 @@
+id: ring.chains.hopkins.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: Layers of the radical
+gist: The powers of the radical cut the ring into finitely many layers, and each layer is a finite sum of simple
+  modules.
+body: |-
+  *The idea*
+
+  For a direct sum of simple modules both chain conditions say the same, namely that there are only finitely many summands. The ring $R$ itself need not be such a sum. But it consists of finitely many layers $J^i/J^{i+1}$ that are, where $J$ is the Jacobson radical.
+
+  *The argument*
+
+  Let the left ideals of $R$ satisfy DCC. If $R=0$, nothing is to be shown. Let $R\ne0$, and let $J$ be the intersection of all maximal left ideals. By [[ring.noncomm.radical]] it is a two-sided ideal. All modules are left modules.
+
+  *Step 1.* There is $m\ge1$ with $J^m=0$. The powers of $J$ form a descending sequence, so $I=J^m$ satisfies $J^{m+1}=I$ for some $m\ge1$, and then $I^2=I$. Suppose $I\ne0$. Among the left ideals $L$ with $IL\ne0$, such as $R$, there is a minimal one. Choose $x\in L$ with $Ix\ne0$. The left ideal $Ix$ is contained in $L$, and $I(Ix)=Ix\ne0$. So $Ix=L$ and $x=ax$ with some $a\in I\subseteq J$. By [[ring.noncomm.radical]] $1-a$ has a left inverse. So $(1-a)x=0$ gives $x=0$, a contradiction.
+
+  *Step 2.* $R/J$ is a semisimple $R$-module. By DCC there is a minimal member among the intersections of finitely many maximal left ideals, say $M_1\cap\cdots\cap M_r$. For each maximal left ideal $M$ the intersection with $M$ is not smaller, so it is contained in $M$. So $J=M_1\cap\cdots\cap M_r$. The map $R/J\to\bigoplus_iR/M_i$ is injective, and the right side is a sum of simple modules. By [[ring.noncomm.semisimple]] submodules of semisimple modules are semisimple.
+
+  *Step 3.* Each $J^i/J^{i+1}$ is a direct sum of finitely many simple modules, where $J^0=R$. For $x\in J^i$ the map $R\to J^i/J^{i+1}$, $r\mapsto rx+J^{i+1}$ vanishes on $J$. So $J^i/J^{i+1}$ is a sum of quotients of $R/J$, and it is semisimple by the second step and [[ring.noncomm.semisimple]]. If it were a direct sum of infinitely many simple modules, one could leave out one summand after another. This would give an infinite strictly descending sequence of submodules, and hence of left ideals between $J^i$ and $J^{i+1}$.
+
+  *Step 4.* The left ideals of $R$ satisfy ACC. By the first and the third step there is a finite sequence $R=L_0\supset L_1\supset\cdots\supset L_l=0$ of left ideals with simple quotients $L_{i-1}/L_i$: refine the sequence of the powers of $J$. Let $N_1\subseteq N_2\subseteq\cdots$ be left ideals. For each $i$ the image of $N_n\cap L_{i-1}$ in the simple module $L_{i-1}/L_i$ is $0$ or everything, and it grows with $n$. So there is one $n_0$ after which none of these $l$ images changes. For $n\ge n_0$ we have $N_n=N_{n_0}$. For let $x\in N_n$, $x\in L_{i-1}$. There is $y\in N_{n_0}\cap L_{i-1}$ with $x-y\in L_i$, and $x-y\in N_n$. After finitely many such steps $x$ is a sum of elements of $N_{n_0}$.
+
+  *Step 5.* If the right ideals satisfy DCC, they satisfy ACC. The right ideals of $R$ are the left ideals of the opposite ring, which has the products in the other order. So this is the result for left ideals. $\blacksquare$
+
+  *Remarks*
+
+  The identity is needed. In the additive group of the fractions $\frac a{p^n}$ modulo $1$ with the product $xy=0$ every subgroup is an ideal. The subgroups satisfy DCC and do not satisfy ACC.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: ring.chains.hopkins
+requires:
+- atom: ring.noncomm.radical
+  capability: apply
+  reason: Use that the radical kills simple modules and that one minus a radical element has a left inverse.
+- atom: ring.noncomm.semisimple
+  capability: apply
+  reason: Decompose each layer into simple modules.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: Pass between chain conditions and minimal members of families.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is $m\ge1$ with $J^m=0$.
+  title: The radical is nilpotent
+- id: s2
+  output: $R/J$ is a semisimple $R$-module.
+  title: The quotient by the radical is semisimple
+- id: s3
+  output: Each $J^i/J^{i+1}$ is a direct sum of finitely many simple modules, where $J^0=R$.
+  title: The layers are finite sums of simple modules
+  after:
+  - s2
+- id: s4
+  output: The left ideals of $R$ satisfy ACC.
+  title: Ascending chains stop
+  after:
+  - s1
+  - s3
+- id: s5
+  output: If the right ideals satisfy DCC, they satisfy ACC.
+  title: Right ideals
+  after:
+  - s4
+hypotheses:
+- hypothesis: The left ideals satisfy DCC.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $R$ has an identity.
+  used_in:
+  - s1
+  - s2
+  - s4

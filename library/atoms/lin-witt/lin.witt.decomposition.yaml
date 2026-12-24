@@ -1,0 +1,29 @@
+id: lin.witt.decomposition
+kind: statement
+cluster: lin-witt
+status: draft
+title: Witt's decomposition
+gist: Every quadratic form splits into pairs of null directions and a rest without null vectors, and this rest does
+  not depend on the choices.
+body: |-
+  Let $K$ be a field with $1+1\ne0$. A quadratic form $q$ on $V$ is *anisotropic* if $q(v)\ne0$ for all $v\ne0$ in $V$. The *hyperbolic plane* $H$ is $K^2$ with the form $q(x,y)=xy$. It is isometric to $\langle1,-1\rangle$.
+
+  Let $(V,q)$ be a space of finite dimension with a nondegenerate quadratic form.
+
+  (a) There are an integer $r\ge0$ and an anisotropic space $V_{an}$, possibly $0$, such that $V$ is isometric to
+  $$H\perp\cdots\perp H\perp V_{an}$$
+  with $r$ copies of $H$.
+
+  (b) The number $r$ is determined by $V$, and $V_{an}$ is determined up to isometry.
+
+  (c) The number $r$ is the greatest dimension of a subspace of $V$ on which $q$ is $0$.
+
+  Here $\perp$ is the direct sum in which the two summands are orthogonal. The number $r$ is called the *Witt index*.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.quadratic
+  capability: read
+  reason: Know quadratic forms, orthogonality and isometries.

@@ -1,0 +1,77 @@
+id: fld.galois.correspondence.proof-by-split-algebras
+kind: proof
+cluster: fld-galois
+status: draft
+title: Subfields are quotients of the group as a set
+gist: Turn the inclusion of an intermediate field around, and it becomes a surjection from the group to a set with
+  one orbit.
+body: |-
+  *The idea*
+
+  (Grothendieck) An algebra $A$ over $K$ that is split by $L$ is the same as the finite set $X(A)$ of its homomorphisms to $L$, with the action of $G$. Under this translation the field $L$ is the set $G$, and a field between $K$ and $L$ is a quotient of $G$. The quotients of $G$ with an action of $G$ are the sets of cosets of its subgroups.
+
+  *The argument*
+
+  We use [[fld.descent.split-algebras]] with $k=K$ and $E=L$. It says that $A\mapsto X(A)$ turns the algebras that are split by $L$ into finite sets with an action of $G$, and that it reverses arrows.
+
+  *Step 1.* The field $L$ is split by $L$, and $X(L)=G$, where $G$ acts by multiplication from the left. Let $X=G$ with this action. A function $f:G\to L$ with $f(\sigma x)=\sigma(f(x))$ is determined by $f(1)$, which can be any element of $L$. So $f\mapsto f(1)$ is an isomorphism $A(G)\cong L$. So $L$ is split. Under it the point $\sigma\in G$ is the homomorphism $f(1)\mapsto f(\sigma)=\sigma(f(1))$, that is, $\sigma$ itself.
+
+  *Step 2.* Every subring $M$ with $K\subseteq M\subseteq L$ is an algebra that is split by $L$. The algebra $L\otimes_KM$ is a subalgebra of $L\otimes_KL\cong L^n$ over $L$. Consider a subalgebra $B$ of the ring $L^n$ of all functions on $\{1,\ldots,n\}$ that contains the constants. Call two points equivalent if all functions in $B$ agree on them. For points $i$ and $j$ that are not equivalent some $b\in B$ has $b(i)\ne b(j)$, and $\frac{b-b(j)}{b(i)-b(j)}\in B$ is $1$ at $i$ and $0$ at $j$. A product of such functions is $1$ on the class of $i$ and $0$ on all other classes. So $B$ consists of all functions that are constant on the classes, and $B\cong L^r$.
+
+  *Step 3.* The subrings $M$ of $L$ that contain $K$ correspond to the equivalence relations on the set $G$ that are preserved by multiplication from the left. By the second step the inclusion $M\to L$ is an injective homomorphism of split algebras. It corresponds to a surjective map $X(L)=G\to X(M)$, $\sigma\mapsto\sigma|_M$, that commutes with $G$. Conversely let $G\to Y$ be a surjective map that commutes with $G$. It gives an injective homomorphism $A(Y)\to L$, and its image is a subring. Two such surjections give the same subring exactly if they differ by a bijection of the sets $Y$ that commutes with $G$, that is, if they have the same classes in $G$. Each set $Y$ has one orbit, as an image of $G$. So all these subrings are fields.
+
+  *Step 4.* The equivalence relations on $G$ that are preserved by multiplication from the left correspond to the subgroups $H$ of $G$, where the classes are the cosets $\sigma H$. Let $H$ be the class of $1$. Then $\sigma H$ is the class of $\sigma$. For $\sigma\in H$ the class $\sigma H$ contains $\sigma$, so it is $H$. So $H$ is closed under products and inverses. Conversely the left cosets of a subgroup are preserved.
+
+  *Step 5.* The correspondence holds with all its claims. By the third and the fourth step the fields $M$ correspond to the subgroups $H$. The subgroup of $M$ is the class of $1$: the set of all $\sigma$ with $\sigma|_M=1$, so $H=\operatorname{Aut}(L/M)$. The field of $H$ consists of the $f(1)$ for functions $f\in A(G)$ that are constant on the cosets $\sigma H$. For $f(\sigma)=\sigma(a)$ this means $\sigma\tau(a)=\sigma(a)$ for all $\tau\in H$, so $a\in L^H$. So the two maps of the correspondence are inverse bijections. They reverse inclusions, by their definition. As $M=L^H$ and $H=\operatorname{Aut}(L/M)$, the extension $L/M$ is Galois with the group $H$. The set $X(M)$ is $G/H$, so $[M:K]=|G/H|=[G:H]$. With $[L:K]=|X(L)|=|G|$ this gives $[L:M]=|H|$. $\blacksquare$
+
+  *Remarks*
+
+  The usual proof shows for each subgroup $H$ that $[L:L^H]=|H|$, and uses a primitive element or a count of extensions of homomorphisms for the other direction. Here both directions come from one translation. The same argument works for coverings of a space, where the fibre plays the role of the set $X(A)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: fld.galois.correspondence
+requires:
+- atom: fld.descent.split-algebras
+  capability: apply
+  reason: Translate subalgebras of the large field into quotients of the group as a set with an action.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The field $L$ is split by $L$, and $X(L)=G$, where $G$ acts by multiplication from the left.
+  title: The large field belongs to the group itself
+- id: s2
+  output: Every subring $M$ with $K\subseteq M\subseteq L$ is an algebra that is split by $L$.
+  title: Subalgebras are split
+  after:
+  - s1
+- id: s3
+  output: The subrings $M$ of $L$ that contain $K$ correspond to the equivalence relations on the set $G$ that are
+    preserved by multiplication from the left.
+  title: Subalgebras and quotient sets
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The equivalence relations on $G$ that are preserved by multiplication from the left correspond to the
+    subgroups $H$ of $G$, where the classes are the cosets $\sigma H$.
+  title: Quotient sets and subgroups
+- id: s5
+  output: The correspondence holds with all its claims.
+  title: The correspondence
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $L/K$ is a finite Galois extension.
+  used_in:
+  - s1
+  - s2
+  - s3

@@ -1,0 +1,93 @@
+id: lin.multilinear.schur-dimension.proof
+kind: proof
+cluster: lin-multilinear
+status: draft
+title: Take traces of an exchange and a diagonal matrix together
+gist: The trace on the tensor power is a product of power sums, and Frobenius's formula says how these consist of
+  Schur polynomials.
+body: |-
+  *The idea*
+
+  Let a permutation $\pi$ and an operator $g$ act together on $V^{\otimes n}$. The trace can be computed in a basis of $V^{\otimes n}$. It can also be computed from the decomposition into irreducible representations of $S_n$. Both results are known polynomials in the eigenvalues of $g$.
+
+  *The argument*
+
+  *Step 1.* Part (c) holds. By [[ring.noncomm.maschke]] and [[grp.symmetric.classification]] $V^{\otimes n}$ is a direct sum of copies of Specht modules. The claimed map respects direct sums, so it is enough to check it for $S^\mu$ in the place of $V^{\otimes n}$. For $\lambda\ne\mu$ there is no homomorphism $S^\lambda\to S^\mu$ except $0$. For $\lambda=\mu$ all homomorphisms are multiples of the identity. This holds over $K$, because it holds over an algebraic closure, where $S^\mu$ is irreducible as well, and the dimension of the solutions of a system of linear equations does not depend on the field. So the map is $S^\mu\otimes K\to S^\mu$, an isomorphism. The formula for $m^n$ follows by counting dimensions, since $\dim S^\lambda=f^\lambda$.
+
+  *Step 2.* If $\pi\in S_n$ has the cycle lengths $\varrho_1,\ldots,\varrho_l$, then the trace of $\pi\,g^{\otimes n}$ on $V^{\otimes n}$ is $p_{\varrho_1}\cdots p_{\varrho_l}$ with $p_r=x_1^r+\cdots+x_m^r$. Let $(g_{ij})$ be the matrix of $g$ in a basis $e_1,\ldots,e_m$. The coefficient of $e_{i_1}\otimes\cdots\otimes e_{i_n}$ in its own image under $\pi g^{\otimes n}$ is $\prod_kg_{i_{\pi(k)}i_k}$. The sum over all $(i_1,\ldots,i_n)$ is a product over the cycles of $\pi$, and a cycle of the length $r$ gives $\operatorname{tr}(g^r)$. In a triangular form of $g$, which exists by [[lin.charpoly.triangular]], one sees $\operatorname{tr}(g^r)=p_r$.
+
+  For a sequence $\alpha=(\alpha_1,\ldots,\alpha_m)$ of integers $\ge0$ let $a_\alpha=\det(x_i^{\alpha_j})$, now with variables $x_1,\ldots,x_m$. Let $\delta=(m-1,\ldots,1,0)$. So $a_\delta=\prod_{i<j}(x_i-x_j)$.
+
+  *Step 3.* For a partition $\lambda$ with at most $m$ parts $a_{\lambda+\delta}=a_\delta\,s_\lambda(x_1,\ldots,x_m)$. For $1\le k\le m$ let $e_r^{(k)}$ be the elementary symmetric polynomial of degree $r$ in the variables without $x_k$. From
+  $$\sum_rh_rt^r\cdot\sum_r(-1)^re_r^{(k)}t^r=\prod_i\frac1{1-x_it}\prod_{i\ne k}(1-x_it)=\frac1{1-x_kt}$$
+  we get $x_k^a=\sum_{j=1}^mh_{a-m+j}\,(-1)^{m-j}e^{(k)}_{m-j}$ for all $a\ge0$. Take $a=\lambda_i+m-i$. This says that the matrix $\bigl(x_k^{\lambda_i+m-i}\bigr)_{i,k}$ is the product of $H_\lambda=\bigl(h_{\lambda_i-i+j}\bigr)_{i,j}$ and a matrix $E$ that does not depend on $\lambda$. By [[comb.tableaux.jacobi-trudi]], and since a matrix and its transpose have the same determinant, $\det H_\lambda=s_\lambda$. For $\lambda=0$ the matrix $H_0$ is triangular with ones on the diagonal, so $\det E=a_\delta$. This gives the claim.
+
+  *Step 4.* The trace of $\mathbb S_\lambda(g)$ is $s_\lambda(x_1,\ldots,x_m)$ if $\lambda$ has at most $m$ parts, and $0$ otherwise. By the first and the second step
+  $$p_{\varrho_1}\cdots p_{\varrho_l}=\sum_\lambda\chi^\lambda(\pi)\operatorname{tr}\mathbb S_\lambda(g).$$
+  On the other hand $a_\delta\,p_{\varrho_1}\cdots p_{\varrho_l}$ changes its sign when two variables are exchanged. So it is the sum of its coefficients at $x^{\lambda+\delta}$ times $a_{\lambda+\delta}$, over all partitions $\lambda$ of $n$ with at most $m$ parts. By [[grp.symmetric.frobenius]] this coefficient is $\chi^\lambda(\pi)$. With the third step
+  $$p_{\varrho_1}\cdots p_{\varrho_l}=\sum_{\lambda}\chi^\lambda(\pi)\,s_\lambda(x_1,\ldots,x_m),$$
+  where $\lambda$ runs through the partitions with at most $m$ parts. The characters $\chi^\lambda$ are linearly independent by [[grp.extensions.character-orthogonality]]. So the coefficients in the two formulas agree.
+
+  *Step 5.* Parts (a) and (b) hold. A semistandard tableau with more than $m$ rows needs more than $m$ different numbers in its first column. So for a partition $\lambda$ with more than $m$ parts there is no tableau with entries in $\{1,\ldots,m\}$, and $s_\lambda(x_1,\ldots,x_m)=0$. With the fourth step this gives (b). Take $g=1$, so all $x_i=1$. The trace of the identity is the dimension, and $s_\lambda(1,\ldots,1)$ is the number of the tableaux. If $\lambda$ has at most $m$ parts, the tableau with the number $i$ in all boxes of row $i$ shows that this number is not $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: lin.multilinear.schur-dimension
+requires:
+- atom: grp.symmetric.frobenius
+  capability: apply
+  reason: Write products of power sums in terms of irreducible characters.
+- atom: grp.symmetric.classification
+  capability: apply
+  reason: Decompose the tensor power into Specht modules.
+- atom: comb.tableaux.jacobi-trudi
+  capability: apply
+  reason: Compare the quotient of two determinants with the sum over tableaux.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: Isolate one irreducible character by a mean value over the symmetric group.
+- atom: lin.charpoly.triangular
+  capability: apply
+  reason: Put the operator into triangular form.
+- atom: ring.noncomm.maschke
+  capability: apply
+  reason: Split the tensor power into irreducible representations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (c) holds.
+  title: The tensor power splits
+- id: s2
+  output: If $\pi\in S_n$ has the cycle lengths $\varrho_1,\ldots,\varrho_l$, then the trace of $\pi\,g^{\otimes
+    n}$ on $V^{\otimes n}$ is $p_{\varrho_1}\cdots p_{\varrho_l}$ with $p_r=x_1^r+\cdots+x_m^r$.
+  title: The trace of both actions
+- id: s3
+  output: For a partition $\lambda$ with at most $m$ parts $a_{\lambda+\delta}=a_\delta\,s_\lambda(x_1,\ldots,x_m)$.
+  title: Quotients of alternating sums
+- id: s4
+  output: The trace of $\mathbb S_\lambda(g)$ is $s_\lambda(x_1,\ldots,x_m)$ if $\lambda$ has at most $m$ parts,
+    and $0$ otherwise.
+  title: The trace on the Schur functor
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: Parts (a) and (b) hold.
+  title: The dimension
+  after:
+  - s4
+hypotheses:
+- hypothesis: The characteristic of $K$ is $0$.
+  used_in:
+  - s1
+  - s4
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s2
+  - s4

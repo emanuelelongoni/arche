@@ -1,0 +1,27 @@
+id: lin.further.qr
+kind: statement
+cluster: lin-further
+status: draft
+title: The QR iteration
+gist: Split a matrix into an orthogonal and a triangular factor, multiply them in the other order, repeat, and the
+  eigenvalues appear on the diagonal.
+body: |-
+  Let $A$ be a complex $n\times n$ matrix with eigenvalues $|\lambda_1|>|\lambda_2|>\cdots>|\lambda_n|>0$. Every invertible complex matrix is in exactly one way a product $QR$ of a unitary matrix $Q$ and an upper triangular matrix $R$ with positive diagonal entries. Put $A_1=A$ and for $k\ge1$
+  $$A_k=Q_kR_k,\qquad A_{k+1}=R_kQ_k$$
+  with these factors. Then all matrices $A_k$ are unitarily equivalent to $A$, and the following holds for $k\to\infty$.
+
+  (a) All entries of $A_k$ below the diagonal tend to $0$.
+
+  (b) There is a permutation $\pi$ of $\{1,\ldots,n\}$ such that the diagonal entries $(A_k)_{ii}$ tend to $\lambda_{\pi(i)}$.
+
+  (c) Let $A=X\Lambda X^{-1}$, where $\Lambda$ is diagonal with the entries $\lambda_1,\ldots,\lambda_n$ in this order. If all upper left square blocks of $X^{-1}$ are invertible, then $(A_k)_{ii}\to\lambda_i$ for all $i$.
+
+  The entries above the diagonal need not converge.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.orthonormal-basis
+  capability: read
+  reason: Know orthonormal bases and unitary matrices.

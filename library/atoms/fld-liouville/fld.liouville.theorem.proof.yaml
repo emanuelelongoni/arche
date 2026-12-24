@@ -1,0 +1,76 @@
+id: fld.liouville.theorem.proof
+kind: proof
+cluster: fld-liouville
+status: draft
+title: Remove one function after the other
+gist: The formula is shown to survive when the last algebraic function, logarithm or exponential is taken away.
+body: |-
+  *The idea*
+
+  (The argument is due to Rosenlicht.) In $E$ the formula is true, with $v=y$ and no logarithms. Go down the tower one step at a time. The function $\alpha$ does not contain the function $t$ that is removed, so $t$ can occur in the formula only in a very simple way.
+
+  *The argument*
+
+  *Step 1.* It is enough to show the following for one step $F(t)\supseteq F$ of the three kinds: if $\alpha\in F$ and $\alpha=v'+\sum c_i\frac{u_i'}{u_i}$ with $v,u_i\in F(t)$ and constants $c_i\in F$, then there is such a formula with elements of $F$. Let $E=F(t_1,\ldots,t_N)$. The formula holds in $E$ with $v=y$ and $n=0$. All constants of the fields $F_i=F(t_1,\ldots,t_i)$ are in $F$. Apply the claim to $F_N\supseteq F_{N-1}$, then to $F_{N-1}\supseteq F_{N-2}$, and so on.
+
+  *Step 2.* The claim holds if $t$ is algebraic over $F$. By [[fld.galois.equivalent]] there is a finite Galois extension $M/F$ that contains $F(t)$. The derivative extends to $M$ in exactly one way. For let $M=F(\theta)$ and let $m$ be the minimal polynomial of $\theta$. Differentiating $m(\theta)=0$ gives $m^*(\theta)+m'(\theta)\theta'=0$, where $m^*$ has the differentiated coefficients and $m'$ is the usual derivative of the polynomial. As $m'(\theta)\ne0$, this determines $\theta'$, and hence the derivative on $M$. Conversely this value of $\theta'$ defines a derivative, because the rule $g(\theta)\mapsto g^*(\theta)+g'(\theta)\theta'$ sends multiples of $m$ to $0$. It agrees with the given one on $F(t)$, by the uniqueness for $F(t)/F$. For $\sigma\in\operatorname{Gal}(M/F)$ the map $a\mapsto\sigma^{-1}(\sigma(a)')$ is a derivative that extends that of $F$. So it is the same one, and $\sigma(a')=\sigma(a)'$. Apply all $\sigma$ to the formula and add. With $k=[M:F]$, $V=\sum_\sigma\sigma(v)$ and $U_i=\prod_\sigma\sigma(u_i)$
+  $$k\,\alpha=V'+\sum_ic_i\frac{U_i'}{U_i}.$$
+  $V$ and the $U_i$ are fixed by the group, so they lie in $F$. Divide by $k$.
+
+  Now let $t$ be transcendental over $F$.
+
+  *Step 3.* The claim holds if $t'=\frac{a'}a$ with $a\in F$. By [[fld.liouville.poles]] $\alpha=w'+\sum d_j\frac{q_j'}{q_j}$ with $w\in F[t]$ and $q_j\in F$. So $w'\in F$. Let $w=b_kt^k+\cdots+b_0$ with $b_k\ne0$ and suppose $k\ge1$. The coefficient of $w'$ at $t^k$ is $b_k'$. It is $0$. If $k\ge2$, the coefficient at $t^{k-1}$ is $kb_kt'+b_{k-1}'=0$. Then $(kb_kt+b_{k-1})'=0$, so $kb_kt+b_{k-1}$ is a constant. It lies in $F$, which contradicts the transcendence of $t$. So $k\le1$, and $w=ct+b_0$ with a constant $c$. This gives $w'=c\,\frac{a'}a+b_0'$, a formula with elements of $F$.
+
+  *Step 4.* The claim holds if $\frac{t'}t=b'$ with $b\in F$. By [[fld.liouville.poles]] $\alpha=w'+\sum d_j\frac{q_j'}{q_j}$ with $w=\sum_kb_kt^k\in F[t,t^{-1}]$ and $q_j\in F$. We have $w'=\sum_k(b_k'+kb_kb')\,t^k$. As $\alpha\in F$, comparing the coefficients at $t^0$ gives $\alpha=b_0'+\sum d_j\frac{q_j'}{q_j}$. $\blacksquare$
+
+  *Remarks*
+
+  The assumption on the constants is needed for this form of the theorem. Over $F=\mathbb R(x)$ the function $\frac1{x^2+1}$ has the elementary antiderivative $\arctan x=\frac1{2i}\log\frac{x-i}{x+i}+c$. It uses the constant $i$, and there is no formula with real constants $c_i$ and functions in $\mathbb R(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: fld.liouville.theorem
+requires:
+- atom: fld.liouville.poles
+  capability: apply
+  reason: Reduce to polynomials in the new function.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: Embed an algebraic extension into a Galois extension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: 'It is enough to show the following for one step $F(t)\supseteq F$ of the three kinds: if $\alpha\in F$
+    and $\alpha=v''+\sum c_i\frac{u_i''}{u_i}$ with $v,u_i\in F(t)$ and constants $c_i\in F$, then there is such
+    a formula with elements of $F$.'
+  title: Reduction to one step
+- id: s2
+  output: The claim holds if $t$ is algebraic over $F$.
+  title: An algebraic function
+  after:
+  - s1
+- id: s3
+  output: The claim holds if $t'=\frac{a'}a$ with $a\in F$.
+  title: A logarithm
+  after:
+  - s1
+- id: s4
+  output: The claim holds if $\frac{t'}t=b'$ with $b\in F$.
+  title: An exponential
+  after:
+  - s1
+hypotheses:
+- hypothesis: The constants of $E$ lie in $F$.
+  used_in:
+  - s3
+  - s4
+- hypothesis: $E$ is an elementary extension of $F$.
+  used_in:
+  - s1

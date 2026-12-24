@@ -1,0 +1,26 @@
+id: fld.descent.brauer-cohomology
+kind: statement
+cluster: fld-descent
+status: draft
+title: The Brauer group as a cohomology group
+gist: All central simple algebras together are described by continuous factor sets of the absolute Galois group.
+body: |-
+  Let $K$ be a field, $K_s$ a separable closure of $K$, that is, the field of all separable elements in an algebraic closure, and $\Gamma$ the group of all automorphisms of $K_s$ over $K$. Let $K_s^\times$ be the group of the nonzero elements. A map from $\Gamma\times\Gamma$ or $\Gamma$ to $K_s^\times$ is *continuous* if there is a finite Galois extension $L/K$ in $K_s$ such that its value depends only on the restrictions of the arguments to $L$. Let $H^2(\Gamma,K_s^\times)$ be the group of the continuous cocycles of degree $2$ modulo the coboundaries of continuous maps $\Gamma\to K_s^\times$.
+
+  (a) Let $L\subseteq L'$ be finite Galois extensions of $K$ with the groups $G$ and $G'$, and let $c:G\times G\to L^\times$ be a factor set. Let $c'(\sigma,\tau)=c(\sigma|_L,\tau|_L)$ for $\sigma,\tau\in G'$. Then the crossed products $A_c$ and $A_{c'}$ have the same class in $\operatorname{Br}(K)$.
+
+  (b) There is an isomorphism $H^2(\Gamma,K_s^\times)\cong\operatorname{Br}(K)$. It sends the class of a cocycle that comes from a factor set $c$ of a finite Galois extension to the class of $A_c$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.simple-algebras.brauer
+  capability: read
+  reason: Know the group of the classes of central simple algebras.
+- atom: ring.simple-algebras.crossed
+  capability: read
+  reason: Know crossed products and factor sets for one extension.
+- atom: grp.cohomology.cochains
+  capability: read
+  reason: Know cocycles and coboundaries of degree two.

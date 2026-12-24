@@ -1,0 +1,66 @@
+id: fld.liouville.poles.proof
+kind: proof
+cluster: fld-liouville
+status: draft
+title: Count the order at an irreducible polynomial
+gist: Differentiation raises the order of a pole by exactly one, and a logarithmic derivative has only simple poles.
+body: |-
+  *The idea*
+
+  A pole of $v$ of order $r$ gives a pole of $v'$ of order $r+1\ge2$. A logarithmic derivative has poles of order one only. So neither can remove the other.
+
+  *The argument*
+
+  The derivative maps $F[t]$ to itself in both cases. Call a monic irreducible polynomial $p\in F[t]$ of positive degree *admissible*, except for $p=t$ in the case of an exponential.
+
+  *Step 1.* An admissible $p$ does not divide $p'$. Let $m=\deg p\ge1$. In the case of a logarithm $(at^k)'=a't^k+kat'\,t^{k-1}$, so $\deg p'<m$, as $p$ is monic. If $p$ divides $p'$, then $p'=0$. So $p$ is a constant, and it lies in $F$, which contradicts $m\ge1$. In the case of an exponential $(at^k)'=(a'+kab')t^k$. So $p'$ has the degree at most $m$ and the coefficient $mb'$ at $t^m$. If $p$ divides $p'$, then $p'=mb'p$. As also $(t^m)'=mb't^m$, the quotient $\frac p{t^m}$ has the derivative $0$. So it is a constant $c\in F$ and $p=ct^m$. As $p$ is monic and irreducible, $p=t$, which was excluded.
+
+  For $g\ne0$ in $F(t)$ let $\operatorname{ord}_p(g)$ be the exponent of $p$ in the factorisation of $g$.
+
+  *Step 2.* Let $p$ be admissible. If $\operatorname{ord}_p(g)=k\ne0$, then $\operatorname{ord}_p(g')=k-1$. If $\operatorname{ord}_p(g)=0$, then $g'=0$ or $\operatorname{ord}_p(g')\ge0$. Write $g=p^k\frac AB$ with $A,B\in F[t]$ not divisible by $p$. Then
+  $$g'=p^{k-1}\Bigl(kp'\,\frac AB+p\,\frac{A'B-AB'}{B^2}\Bigr).$$
+  For $k\ne0$ the first summand in parentheses has the order $0$ by the first step, as the characteristic is $0$, and the second one is $0$ or has an order of at least $1$. For $k=0$ only the second one remains, and it gives $g'=\frac{A'B-AB'}{B^2}$.
+
+  *Step 3.* The claim holds. Factor each $u_i$ into an element of $F$ and powers of different monic irreducible polynomials. By the rules for products
+  $$\sum_ic_i\frac{u_i'}{u_i}=\sum_jd_j\frac{q_j'}{q_j}+\sum_pd_p\frac{p'}p$$
+  with $q_j\in F$, constants $d_j$, $d_p$ and different monic irreducible $p$. Let $p$ be admissible. By the second step $\frac{p'}p$ has the order $-1$ at $p$, and the other logarithmic derivatives in this sum are $0$ or have an order $\ge0$ at $p$. If $\operatorname{ord}_p(v)=-r<0$, then $v'$ has the order $-r-1\le-2$ and $h$ too, which is impossible for $h\in P$. So $\operatorname{ord}_p(v)\ge0$ or $v=0$. Then $v'$ has no pole at $p$ either, so $d_p=0$. So $v\in P$, and the only $p$ that can remain is $t$ in the case of an exponential, where $\frac{t'}t=b'$. Put $w=v+d_tb$ in this case and $w=v$ otherwise. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: fld.liouville.poles
+requires:
+- atom: fld.liouville.elementary
+  capability: apply
+  reason: Use the rules for logarithmic derivatives of products.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An admissible $p$ does not divide $p'$.
+  title: Which polynomials divide their derivative
+- id: s2
+  output: Let $p$ be admissible.
+  title: Orders of derivatives
+  after:
+  - s1
+- id: s3
+  output: The claim holds.
+  title: The poles vanish
+  after:
+  - s2
+hypotheses:
+- hypothesis: Every constant of $F(t)$ lies in $F$.
+  used_in:
+  - s1
+- hypothesis: $t$ is transcendental over $F$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $t$ is a logarithm or an exponential.
+  used_in:
+  - s1
+  - s3

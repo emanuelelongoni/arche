@@ -1,0 +1,25 @@
+id: lin.multilinear.tensor-basis
+kind: statement
+cluster: lin-multilinear
+status: draft
+title: Bases of tensor products
+gist: The products of basis vectors form a basis, and tensors with a dual space are linear maps of finite rank.
+body: |-
+  Let $V$ and $W$ be vector spaces over a field $K$ with bases $(v_i)_{i\in I}$ and $(w_j)_{j\in J}$.
+
+  (a) The vectors $v_i\otimes w_j$ with $(i,j)\in I\times J$ are a basis of $V\otimes W$. So $\dim(V\otimes W)=\dim V\cdot\dim W$ if both dimensions are finite.
+
+  (b) There is exactly one linear map $\Phi:V^*\otimes W\to\operatorname{Hom}(V,W)$ with $\Phi(f\otimes w)(v)=f(v)w$. It is injective. Its image is the set of all linear maps $V\to W$ whose image has finite dimension.
+
+  (c) $\Phi$ is an isomorphism if $V$ or $W$ has finite dimension, and only then.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.tensor.quotient
+  capability: read
+  reason: Know the tensor product and its elementary tensors.
+- atom: lin.maps.functional
+  capability: read
+  reason: Know the dual space.

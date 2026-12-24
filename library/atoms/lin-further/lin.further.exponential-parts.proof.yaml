@@ -1,0 +1,83 @@
+id: lin.further.exponential-parts.proof
+kind: proof
+cluster: lin-further
+status: draft
+title: The nilpotent part of the exponential has the same kernels
+gist: The exponential of a nilpotent operator is the identity plus an invertible multiple of the operator.
+body: |-
+  *The idea*
+
+  For a nilpotent $N$ the series of $e^N-1$ is finite, and it is $N$ times an invertible operator. So $e^N-1$ is as nilpotent as $N$ is.
+
+  *The argument*
+
+  If $A$ and $B$ commute, then $e^{A+B}=e^Ae^B$, by the binomial formula and because the series converge absolutely. In particular $e^A$ is invertible with the inverse $e^{-A}$.
+
+  *Step 1.* The operator $e^D$ is diagonalisable, and it has the eigenvalue $e^\lambda$ on each eigenvector of $D$ for $\lambda$. If $Dv=\lambda v$, then $D^kv=\lambda^kv$, so $e^Dv=e^\lambda v$. A basis of eigenvectors of $D$ is one for $e^D$.
+
+  *Step 2.* We have $e^N-1=NP$ with an invertible operator $P$ that is a polynomial in $N$. Let $N^r=0$. Then $e^N-1=N\bigl(1+\frac N2+\frac{N^2}{6}+\cdots+\frac{N^{r-1}}{r!}\bigr)$. The second factor $P$ is $1+Q$ with a nilpotent $Q$, and the inverse of $1+Q$ is the finite sum $1-Q+Q^2-\cdots$.
+
+  *Step 3.* Part (a) holds. As $D$ and $N$ commute, $e^T=e^De^N=e^D+e^D(e^N-1)$. The two summands are series in $D$ and $N$, so they commute. The first is diagonalisable by the first step. By the second step the second one is $e^DPN$, a product of commuting operators, and its $r$-th power contains $N^r=0$. By [[lin.operator.jordan-chevalley]] the splitting is the only one of this kind.
+
+  *Step 4.* Part (b) holds. An operator is diagonalisable if and only if its nilpotent part is $0$, because of the uniqueness of the splitting. The nilpotent part of $e^T$ is $e^DPN$. As $e^D$ and $P$ are invertible, it is $0$ if and only if $N=0$.
+
+  *Step 5.* Part (c) holds. By [[lin.operator.jordan]] $V$ is a direct sum of blocks $U$ of $T$. Consider one of size $m$ for $\lambda$. It is mapped to itself by $T$, so also by $e^T$. On $U$ we have $D=\lambda$, because $T=\lambda+(T-\lambda)$ is the splitting there. So on $U$ the operator $e^T-e^\lambda=e^\lambda NP$ has the same powers as $N$ up to invertible factors that commute with it. The rank of $N^{m-1}$ on $U$ is $1$ and $N^m=0$. So $(e^T-e^\lambda)^{m-1}\ne0$ on the space $U$ of dimension $m$, and $U$ is one Jordan block of size $m$ of $e^T$ for $e^\lambda$. So the blocks of $T$ are the blocks of $e^T$. By [[lin.operator.jordan]] their numbers do not depend on the choice of the decomposition. $\blacksquare$
+
+  *Remarks*
+
+  Different eigenvalues of $T$ can give the same eigenvalue of $e^T$. For example $e^T=1$ for $T$ with the diagonal entries $0$ and $2\pi i$. So $e^T$ does not determine $T$, but it determines the sizes of its blocks.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: lin.further.exponential-parts
+requires:
+- atom: lin.operator.jordan-chevalley
+  capability: apply
+  reason: Recognise the two parts by their properties.
+- atom: lin.operator.jordan
+  capability: apply
+  reason: Count the blocks by the ranks of powers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The operator $e^D$ is diagonalisable, and it has the eigenvalue $e^\lambda$ on each eigenvector of $D$
+    for $\lambda$.
+  title: Diagonalisable part
+- id: s2
+  output: We have $e^N-1=NP$ with an invertible operator $P$ that is a polynomial in $N$.
+  title: Nilpotent part
+- id: s3
+  output: Part (a) holds.
+  title: The splitting
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Diagonalisable operators
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Blocks
+  after:
+  - s2
+hypotheses:
+- hypothesis: The scalars are the complex numbers.
+  used_in:
+  - s1
+  - s3
+  - s5
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1
+  - s2
+  - s5

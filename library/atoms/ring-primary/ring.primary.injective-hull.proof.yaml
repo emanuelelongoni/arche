@@ -1,0 +1,55 @@
+id: ring.primary.injective-hull.proof
+kind: proof
+cluster: ring-primary
+status: draft
+title: A largest essential extension
+gist: Inside any injective module that contains the simple one, a largest submodule that always meets it is again
+  injective.
+body: |-
+  *The idea*
+
+  Call $N\supseteq S$ *essential* over $S$ if every nonzero submodule of $N$ meets $S$ in a nonzero module. Such modules cannot grow without end inside an injective module.
+
+  *The argument*
+
+  *Step 1.* Let $J$ be an injective module that contains $S$. There is a submodule $E$ of $J$ that is essential over $S$ and not contained in a larger one with this property. A module $J$ exists by [[mod.exact.enough-injectives]]. The union of a chain of essential submodules is essential: a nonzero element of a submodule lies in one of the members of the chain. So Zorn's lemma [[grp.order.zorn]] applies.
+
+  *Step 2.* There is a submodule $C$ with $J=E\oplus C$, so $E$ is injective. By Zorn's lemma choose a submodule $C$ of $J$ that is as large as possible with $C\cap E=0$. The map $E\to J/C$ is injective. Each nonzero submodule of $J/C$ meets its image $\bar E$: it is $C'/C$ with $C'\supsetneq C$, and $C'\cap E\ne0$ by the choice of $C$. The inverse map $\bar E\to E\subseteq J$ extends to a linear map $g:J/C\to J$, since $J$ is injective. The kernel of $g$ meets $\bar E$ only in $0$, so $g$ is injective. The image of $g$ contains $E$. Each nonzero submodule of the image meets $E$, and so it meets $S$. By the choice of $E$ the image is $E$. So $\bar E=J/C$, which means $J=E+C$. A linear map from a submodule $A\subseteq B$ to $E$ extends to a map $B\to J$, and its composition with the projection to $E$ is an extension with values in $E$.
+
+  *Step 3.* If $E$ and $E'$ both have the properties, there is an isomorphism $E\to E'$ that is the identity on $S$. The inclusion $S\to E'$ extends to $h:E\to E'$. Its kernel does not meet $S$, so it is $0$. The image $h(E)$ is injective, so the identity of $h(E)$ extends to a map $E'\to h(E)$ and $E'=h(E)\oplus C$. As $C\cap S\subseteq C\cap h(E)=0$, we get $C=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: ring.primary.injective-hull
+requires:
+- atom: mod.exact.enough-injectives
+  capability: apply
+  reason: Start from some injective module that contains the simple one.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Choose largest submodules with a given property.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $J$ be an injective module that contains $S$.
+  title: A largest essential extension
+- id: s2
+  output: There is a submodule $C$ with $J=E\oplus C$, so $E$ is injective.
+  title: It is a direct summand
+  after:
+  - s1
+- id: s3
+  output: If $E$ and $E'$ both have the properties, there is an isomorphism $E\to E'$ that is the identity on $S$.
+  title: Uniqueness
+  after:
+  - s2
+hypotheses:
+- hypothesis: $S$ is simple.
+  used_in:
+  - s1
+  - s3

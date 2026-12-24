@@ -1,0 +1,90 @@
+id: lin.further.commuting-bound.proof
+kind: proof
+cluster: lin-further
+status: draft
+title: Cut off the first or the last index
+gist: If the space were too large, the matrices with one nonzero row and those with one nonzero column would have
+  too little room to annihilate each other.
+body: |-
+  *The idea*
+
+  In triangular form one can delete the first row and the first column, and commuting matrices remain. The kernel of this map consists of matrices with only one nonzero row. In the same way one obtains matrices with only one nonzero column. A row times a column is a number, and commuting forces it to be $0$.
+
+  *The argument*
+
+  Let $a_n=\lfloor n^2/4\rfloor+1$. We have $a_n-a_{n-1}=\lfloor n/2\rfloor$: for $n=2m$ this is $m^2-(m^2-m)=m$, and for $n=2m+1$ it is $(m^2+m)-m^2=m$.
+
+  *Step 1.* We may assume that $K$ is algebraically closed and that all matrices in $A$ are upper triangular. Let $C$ be an algebraic closure of $K$. A basis of $A$ remains linearly independent over $C$ by [[lin.rank.extension-field]], applied to the matrix whose rows are the entries of the basis elements. Its combinations over $C$ still commute. So we may replace $K$ by $C$. By [[lin.second.flag]] there is an invertible $S$ such that all $S^{-1}XS$ with $X\in A$ are upper triangular. They commute, and they form a space of the same dimension.
+
+  We prove the bound by induction on $n$. For $n=1$ it says $\dim A\le1$. Let $n\ge2$, and suppose that $\dim A\ge a_n+1$.
+
+  *Step 2.* The subspace $R\subseteq A$ of the matrices whose rows $2,\ldots,n$ are $0$ and the subspace $C'\subseteq A$ of the matrices whose columns $1,\ldots,n-1$ are $0$ both have a dimension of at least $\lfloor n/2\rfloor+1$. Delete the first row and the first column of each matrix in $A$. For upper triangular matrices this is a linear map that respects products, because the entries $2,\ldots,n$ of the first column are $0$. So the images commute, and by induction the image has at most the dimension $a_{n-1}$. The kernel is $R$. So $\dim R\ge a_n+1-a_{n-1}=\lfloor n/2\rfloor+1$. If one deletes the last row and the last column instead, the kernel is $C'$, and the same count applies.
+
+  *Step 3.* If $x$ is the first row of a matrix $X\in R$ and $y$ is the last column of a matrix $Y\in C'$, then $xy=0$. The matrix $XY$ has the entry $xy$ in the upper right corner and $0$ elsewhere. The matrix $YX$ is $0$, because each of its entries is an entry of $y$ times an entry of the last row of $X$, and this row is $0$ as $n\ge2$. So $XY=YX$ gives $xy=0$.
+
+  *Step 4.* The bound $\dim A\le a_n$ holds. A row $x$ is a functional on the columns. By the third step the space of the rows from $R$ annihilates the space of the columns from $C'$. By [[lin.further.annihilators]] the sum of their dimensions is at most $n$. By the second step it is at least $2\lfloor n/2\rfloor+2>n$. This contradiction shows that $\dim A\ge a_n+1$ is impossible.
+
+  *Step 5.* There is a commutative subalgebra of dimension $a_n$. Let $k=\lfloor n/2\rfloor$. Take all matrices $c\,1+\begin{pmatrix}0&B\\0&0\end{pmatrix}$ with $c\in K$ and an arbitrary $k\times(n-k)$ block $B$. The product of any two of the block matrices is $0$, so this is a commutative algebra. Its dimension is $1+k(n-k)=1+\lfloor n^2/4\rfloor$. $\blacksquare$
+
+  *Remarks*
+
+  The matrices were not assumed to be diagonalisable. Commuting diagonalisable matrices share a basis of eigenvectors, and a space of them has at most the dimension $n$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: lin.further.commuting-bound
+requires:
+- atom: lin.second.flag
+  capability: apply
+  reason: Make all matrices of the space triangular at once.
+- atom: fld.galois.closure
+  capability: apply
+  reason: Pass to a field in which all eigenvalues exist.
+- atom: lin.further.annihilators
+  capability: apply
+  reason: Bound two spaces of rows and columns whose products all vanish.
+- atom: lin.rank.extension-field
+  capability: apply
+  reason: Keep the dimension of the space when the field grows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We may assume that $K$ is algebraically closed and that all matrices in $A$ are upper triangular.
+  title: Triangular form
+- id: s2
+  output: The subspace $R\subseteq A$ of the matrices whose rows $2,\ldots,n$ are $0$ and the subspace $C'\subseteq
+    A$ of the matrices whose columns $1,\ldots,n-1$ are $0$ both have a dimension of at least $\lfloor n/2\rfloor+1$.
+  title: Two large subspaces
+  after:
+  - s1
+- id: s3
+  output: If $x$ is the first row of a matrix $X\in R$ and $y$ is the last column of a matrix $Y\in C'$, then $xy=0$.
+  title: They annihilate each other
+  after:
+  - s2
+- id: s4
+  output: The bound $\dim A\le a_n$ holds.
+  title: The bound
+  after:
+  - s2
+  - s3
+- id: s5
+  output: There is a commutative subalgebra of dimension $a_n$.
+  title: Equality
+hypotheses:
+- hypothesis: Any two matrices in $A$ commute.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $A$ is a subspace.
+  used_in:
+  - s1
+  - s2
+  - s4

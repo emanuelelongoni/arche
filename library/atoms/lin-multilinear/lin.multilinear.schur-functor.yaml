@@ -1,0 +1,50 @@
+id: lin.multilinear.schur-functor
+kind: construction
+cluster: lin-multilinear
+status: draft
+title: Schur functors
+gist: Each partition turns a vector space into a new one, with symmetric and exterior powers as the two extreme
+  cases.
+body: |-
+  *The idea*
+
+  On $V^{\otimes n}$ the group $S_n$ exchanges the factors. The irreducible representation that belongs to a partition occurs there a certain number of times. The Schur functor is the space that counts how often.
+
+  *The construction*
+
+  Let $K$ be a field of characteristic $0$, $n\ge0$, and $\lambda$ a partition of $n$ with the Specht module $S^\lambda$ over $K$. For $n=0$ let $S^\lambda=K$ and $V^{\otimes0}=K$. For a vector space $V$ over $K$ the group $S_n$ acts on $V^{\otimes n}$ by exchanging the factors: $\pi$ moves the factor at the place $i$ to the place $\pi(i)$. Let
+  $$\mathbb S_\lambda(V)=\operatorname{Hom}_{S_n}(S^\lambda,V^{\otimes n}),$$
+  the space of the linear maps $\alpha:S^\lambda\to V^{\otimes n}$ with $\alpha\pi=\pi\alpha$ for all $\pi\in S_n$.
+
+  A linear map $T:V\to W$ gives $T^{\otimes n}:V^{\otimes n}\to W^{\otimes n}$, which commutes with the exchanges. So $\alpha\mapsto T^{\otimes n}\alpha$ is a linear map $\mathbb S_\lambda(T):\mathbb S_\lambda(V)\to\mathbb S_\lambda(W)$. We have $\mathbb S_\lambda(T'T)=\mathbb S_\lambda(T')\mathbb S_\lambda(T)$ and $\mathbb S_\lambda(1)=1$. So $\mathbb S_\lambda$ is a functor. In particular $\operatorname{GL}(V)$ acts on $\mathbb S_\lambda(V)$.
+
+  *The two extreme cases*
+
+  For $\lambda=(n)$ the module $S^\lambda$ is the trivial one. A homomorphism is given by the image of $1$, so $\mathbb S_{(n)}(V)$ is the space of the symmetric tensors in $V^{\otimes n}$, those that no exchange changes. For $\lambda=(1,\ldots,1)$ the module is the sign, and $\mathbb S_\lambda(V)$ is the space of the tensors that each $\pi$ multiplies by its sign. In characteristic $0$ these spaces are isomorphic to the symmetric power and the exterior power of $V$, by the maps $V^{\otimes n}\to\operatorname{Sym}^nV$ and $V^{\otimes n}\to\Lambda^nV$. An inverse of the first one is the mean value over all exchanges, and for the second one the exchanges are weighted with their signs.
+
+  *A part of the tensor power*
+
+  There is another description. Let $c\in K[S_n]$ be an element with $c^2=c$ for which $K[S_n]c\cong S^\lambda$ as a left module. Then $\alpha\mapsto\alpha(c)$ is an isomorphism from $\operatorname{Hom}_{S_n}(K[S_n]c,V^{\otimes n})$ to $c\,V^{\otimes n}$. For $\alpha(c)=\alpha(c\cdot c)=c\,\alpha(c)$ lies in $cV^{\otimes n}$, and for $x\in cV^{\otimes n}$ the map $ac\mapsto acx=ax$ is well defined. So $\mathbb S_\lambda(V)$ can be regarded as a subspace of $V^{\otimes n}$, but this depends on the choice of $c$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: grp.symmetric.specht
+  capability: read
+  reason: Know the Specht module of a partition.
+- atom: grp.symmetric.classification
+  capability: apply
+  reason: Use that these modules are all irreducible representations.
+- atom: lin.multilinear.tensor-basis
+  capability: read
+  reason: Know a basis of the tensor powers.
+parts:
+- id: idea
+  title: The idea
+- id: the-construction
+  title: The construction
+- id: the-two-extreme-cases
+  title: The two extreme cases
+- id: a-part-of-the-tensor-power
+  title: A part of the tensor power

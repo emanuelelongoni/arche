@@ -1,0 +1,33 @@
+id: ring.ore.eg-triangular
+kind: example
+cluster: ring-ore
+status: draft
+title: Two orders in a ring of matrices
+gist: Different rings can have the same matrix ring of fractions, but triangular matrices do not have a simple one.
+body: |-
+  *Integer matrices*
+
+  Let $R=M_2(\mathbb Z)$. A matrix is regular exactly if its determinant is not $0$. Every rational matrix is $\frac1mA=(m1)^{-1}A$ with an integer $m\ne0$ and $A\in R$. So the ring of left fractions is $M_2(\mathbb Q)$.
+
+  *A smaller ring*
+
+  Let $R'$ be the ring of all integer matrices $\begin{pmatrix}a&b\\5c&d\end{pmatrix}$. It contains $5M_2(\mathbb Z)$. So every rational matrix is $(m1)^{-1}A$ with $A\in R'$, and the ring of left fractions is $M_2(\mathbb Q)$ again.
+
+  *Triangular matrices*
+
+  Let $T$ be the ring of all matrices $\begin{pmatrix}a&b\\0&d\end{pmatrix}$ with integers $a,b,d$. The rational triangular matrices are its ring of left fractions. It is not isomorphic to a ring $M_n(D)$, because the matrices with $a=d=0$ form a two-sided ideal. In the language of Goldie's theorem $T$ is not prime: for $e=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ we have $eTe=0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.ore.goldie
+  capability: apply
+  reason: Test whether a ring of fractions is a matrix ring.
+parts:
+- id: integer-matrices
+  title: Integer matrices
+- id: a-smaller-ring
+  title: A smaller ring
+- id: triangular-matrices
+  title: Triangular matrices

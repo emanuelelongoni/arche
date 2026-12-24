@@ -1,0 +1,48 @@
+id: ring.ore.eg-free-and-weyl
+kind: example
+cluster: ring-ore
+status: draft
+title: A ring without fractions and a ring with them
+gist: Two free letters have no common multiple, while in the Weyl algebra a count of dimensions forces common multiples.
+body: |-
+  *Two free letters*
+
+  Let $K$ be a field and $R=K\langle x,y\rangle$ the ring of the polynomials in two letters that do not commute. Its basis are all words in $x$ and $y$, and words are multiplied by writing one after the other. The product of the longest words of two elements shows that $R$ has no zero divisors. Every word in an element of $Rx$ ends with $x$, and every word in an element of $Ry$ ends with $y$. So
+  $$Rx\cap Ry=0.$$
+  By [[ring.ore.condition]] $R$ has no division ring of left fractions. In the same way $xR\cap yR=0$.
+
+  *The Weyl algebra*
+
+  Let $A=A_n$ be the Weyl algebra over a field $K$ of characteristic $0$. It has no zero divisors. Let $a,b\in A$ be nonzero of degree at most $m$. The spaces $B_ka$ and $B_kb$ are contained in $B_{k+m}$, and each has the dimension $\binom{2n+k}{2n}$, because multiplication by $a$ or $b$ is injective. The quotient
+  $$\binom{2n+k+m}{2n}\Big/\binom{2n+k}{2n}$$
+  tends to $1$ as $k$ grows. So for large $k$ it is smaller than $2$. Then $B_ka$ and $B_kb$ cannot be independent subspaces of $B_{k+m}$, and $Aa\cap Ab\ne0$. So $A$ has a division ring of left fractions.
+
+  *A common multiple*
+
+  For $n=1$, $a=x$ and $b=\partial$ one finds from $\partial x=x\partial+1$
+  $$(x\partial-1)\,x=x(x\partial+1)-x=x^2\,\partial .$$
+  So in the division ring of fractions $x\,\partial^{-1}=(x\partial-1)^{-1}x^2$: a denominator on the right has been moved to the left.
+
+  *What makes the difference*
+
+  In the free ring the number of words of length at most $k$ is $2^{k+1}-1$. It grows so fast that $B_kx$ and $B_ky$ find room beside each other. The spaces of the Weyl algebra grow like a power of $k$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.ore.condition
+  capability: apply
+  reason: Test whether two left ideals meet.
+- atom: ring.ore.weyl-size
+  capability: apply
+  reason: Count operators of bounded degree.
+parts:
+- id: two-free-letters
+  title: Two free letters
+- id: the-weyl-algebra
+  title: The Weyl algebra
+- id: a-common-multiple
+  title: A common multiple
+- id: what-makes-the-difference
+  title: What makes the difference

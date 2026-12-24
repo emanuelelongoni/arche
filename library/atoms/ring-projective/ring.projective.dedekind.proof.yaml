@@ -1,0 +1,78 @@
+id: ring.projective.dedekind.proof
+kind: proof
+cluster: ring-projective
+status: draft
+title: Replace two ideals by their product
+gist: Two coprime ideals add up to the whole ring, and this moves the entire class into one summand.
+body: |-
+  *The idea*
+
+  Steinitz's theorem says that rank and class determine a module. It remains to see that the classes multiply when modules are added.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A projective module is a submodule of a free one, so it is torsion-free. For the converse it is enough by [[ring.valuations.steinitz]] that each ideal $I\ne0$ is projective. By [[ring.valuations.dedekind]] there are $a_i\in I$ and $b_i\in I^{-1}$ with $\sum_{i=1}^na_ib_i=1$. The map $R^n\to I$, $(r_i)\mapsto\sum r_ia_i$ and the map $I\to R^n$, $x\mapsto(xb_i)$ satisfy $\sum xb_ia_i=x$. So $I$ is isomorphic to a direct summand of $R^n$.
+
+  *Step 2.* For nonzero ideals $I$ and $J$ we have $I\oplus J\cong R\oplus IJ$. First let $I+J=R$. The map $I\oplus J\to R$, $(x,y)\mapsto x-y$ is surjective with the kernel $I\cap J$. As $R$ is projective, $I\oplus J\cong R\oplus(I\cap J)$ by [[mod.exact.projective]]. And $I\cap J=(I\cap J)(I+J)\subseteq IJ$, so $I\cap J=IJ$. In general choose $c\ne0$ with $J'=cJ^{-1}\subseteq R$. By [[ring.valuations.two-generators]] there is $b\in J'$ with $(b)=J'L$, where $L$ is an ideal that is contained in none of the finitely many prime ideals that contain $I$. So $I+L=R$. We have $L=bJ'^{-1}=bc^{-1}J$, so $L\cong J$ and $IL\cong IJ$ as modules.
+
+  *Step 3.* There is a homomorphism $\Theta:K_0(R)\to\mathbb Z\oplus\operatorname{Cl}(R)$ with $[R^{r-1}\oplus I]\mapsto(r,[I])$ and $[0]\mapsto(0,0)$. By [[ring.valuations.steinitz]] the pair $(r,[I])$ is determined by the isomorphism class of the module. By the second step
+  $$(R^{r-1}\oplus I)\oplus(R^{s-1}\oplus J)\cong R^{r+s-1}\oplus IJ.$$
+  So the pair of a direct sum is the sum of the pairs.
+
+  *Step 4.* $\Theta$ is an isomorphism. The element $[I]-[R]$ is sent to $(0,[I])$ and $[R]$ to $(1,0)$, and every class contains an ideal in $R$. So $\Theta$ is surjective. Every element of $K_0(R)$ is $[P]-[Q]$, and after adding $[R]$ to both we may assume $P\ne0\ne Q$. If its image is $0$, then $P$ and $Q$ have the same pair. By [[ring.valuations.steinitz]] $P\cong Q$, and the element is $0$. For the last claim of the statement: all $R^{r-1}\oplus I$ are free exactly if $\operatorname{Cl}(R)=0$. $\blacksquare$
+
+  *Remarks*
+
+  The proof shows more than the statement about $K_0$. Over a Dedekind domain stably isomorphic modules are isomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: ring.projective.dedekind
+requires:
+- atom: ring.valuations.steinitz
+  capability: apply
+  reason: Write a torsion-free module as a free module and one ideal, and compare two of them.
+- atom: ring.valuations.two-generators
+  capability: apply
+  reason: Move an ideal within its class away from finitely many prime ideals.
+- atom: ring.valuations.dedekind
+  capability: apply
+  reason: Use inverses of ideals.
+- atom: mod.exact.projective
+  capability: apply
+  reason: Split a surjection onto the ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Projective means torsion-free
+- id: s2
+  output: For nonzero ideals $I$ and $J$ we have $I\oplus J\cong R\oplus IJ$.
+  title: The sum of two ideals
+  after:
+  - s1
+- id: s3
+  output: There is a homomorphism $\Theta:K_0(R)\to\mathbb Z\oplus\operatorname{Cl}(R)$ with $[R^{r-1}\oplus I]\mapsto(r,[I])$
+    and $[0]\mapsto(0,0)$.
+  title: The map is defined and additive
+  after:
+  - s2
+- id: s4
+  output: $\Theta$ is an isomorphism.
+  title: It is bijective
+  after:
+  - s3
+hypotheses:
+- hypothesis: $R$ is a Dedekind domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

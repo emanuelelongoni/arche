@@ -1,0 +1,55 @@
+id: fld.descent.forms.proof
+kind: proof
+cluster: fld-descent
+status: draft
+title: Twist the action of the group
+gist: A cocycle changes the action on the extended space, and the fixed vectors of the new action are the form.
+body: |-
+  *The idea*
+
+  An isomorphism $\varphi:V_L\to W_L$ need not commute with $G$. The cocycle measures by how much it fails.
+
+  *The argument*
+
+  For a linear map $\varphi:V_L\to W_L$ let $\sigma(\varphi)=\sigma\varphi\sigma^{-1}$, where $\sigma$ acts on $V_L$ and $W_L$ through the factor $L$. This is linear over $L$ again. It respects compositions, and it is an isomorphism of structures if $\varphi$ is one, because the maps $t_j$ are defined over $K$ and commute with $\sigma$.
+
+  *Step 1.* The class of $a_\sigma=\varphi^{-1}\sigma(\varphi)$ in $H^1(G,A)$ depends only on the isomorphism class of $W$. We have $a_{\sigma\tau}=\varphi^{-1}\sigma(\varphi)\cdot\sigma\bigl(\varphi^{-1}\tau(\varphi)\bigr)=a_\sigma\,\sigma(a_\tau)$. Another isomorphism $V_L\to W_L$ is $\varphi b$ with $b\in A$, and it gives $b^{-1}\varphi^{-1}\sigma(\varphi)\sigma(b)=b^{-1}a_\sigma\sigma(b)$. If $\psi:W\to W'$ is an isomorphism over $K$, then $\psi\varphi$ gives the same cocycle as $\varphi$, since $\sigma(\psi)=\psi$.
+
+  *Step 2.* If two forms $W$ and $W'$ give the same class, they are isomorphic over $K$. After changing one of the isomorphisms by some $b$ the cocycles of $\varphi:V_L\to W_L$ and $\varphi':V_L\to W'_L$ are equal. Then $\psi=\varphi'\varphi^{-1}$ satisfies $\sigma(\psi)=\sigma(\varphi')\sigma(\varphi)^{-1}=\varphi'a_\sigma a_\sigma^{-1}\varphi^{-1}=\psi$. So $\psi:W_L\to W'_L$ commutes with $G$. By [[fld.descent.vector-spaces]] it comes from a linear bijection $W\to W'$. This respects the maps $t_j$, because $\psi$ does and $W^{\otimes p}\to(W_L)^{\otimes p}$ is injective.
+
+  *Step 3.* Every cocycle $a$ is the cocycle of a form. Define a new action of $G$ on the space $V_L$ by $\sigma*v=a_\sigma(\sigma(v))$. It is an action, because $\sigma*(\tau*v)=a_\sigma\sigma a_\tau\tau(v)=a_\sigma\,\sigma(a_\tau)\,\sigma\tau(v)=a_{\sigma\tau}\,\sigma\tau(v)$. It is semilinear. Let $W$ be the space of the fixed vectors. By [[fld.descent.vector-spaces]] the map $\iota:W_L\to V_L$ is an isomorphism. The new action extends to the tensor powers of $V_L$, and the fixed elements there are the tensor powers of $W$, by the same theorem and a comparison of bases. The maps $t_j$ of $V_L$ commute with $\sigma$ and with $a_\sigma$. So they map fixed elements to fixed elements, and $W$ is a structure over $K$ with $W_L\cong V_L$. Let $\varphi=\iota^{-1}$. The action of $\sigma$ on $W_L$ corresponds under $\iota$ to the new action, so $\iota\sigma\iota^{-1}=a_\sigma\sigma$. So $\varphi^{-1}\sigma\varphi\sigma^{-1}=\iota\sigma\iota^{-1}\sigma^{-1}=a_\sigma$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: fld.descent.forms
+requires:
+- atom: fld.descent.vector-spaces
+  capability: apply
+  reason: Obtain a space over the small field from a twisted action, and descend maps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The class of $a_\sigma=\varphi^{-1}\sigma(\varphi)$ in $H^1(G,A)$ depends only on the isomorphism class
+    of $W$.
+  title: The class of a form
+- id: s2
+  output: If two forms $W$ and $W'$ give the same class, they are isomorphic over $K$.
+  title: Forms with the same class
+  after:
+  - s1
+- id: s3
+  output: Every cocycle $a$ is the cocycle of a form.
+  title: Every class occurs
+hypotheses:
+- hypothesis: $L/K$ is a finite Galois extension.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The structure is given by linear maps between tensor powers.
+  used_in:
+  - s3

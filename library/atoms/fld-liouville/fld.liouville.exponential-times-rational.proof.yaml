@@ -1,0 +1,60 @@
+id: fld.liouville.exponential-times-rational.proof
+kind: proof
+cluster: fld-liouville
+status: draft
+title: Compare the coefficients of the exponential
+gist: The exponential is transcendental over the rational functions, so both sides of Liouville's formula can be
+  compared term by term.
+body: |-
+  *The idea*
+
+  In the field $\mathbb C(x)(t)$ with $t=e^g$ the integrand is $ft$, a polynomial of degree one in $t$. Liouville's theorem says what an antiderivative looks like, and the coefficient of $t$ gives the equation.
+
+  *The argument*
+
+  Work with meromorphic functions on a disc. All constants of such fields are complex numbers, so they lie in $\mathbb C(x)$.
+
+  *Step 1.* The function $t=e^g$ is transcendental over $\mathbb C(x)$. Suppose not, and let $t^m+a_{m-1}t^{m-1}+\cdots+a_0=0$ be the minimal equation over $\mathbb C(x)$, with $a_0\ne0$. Differentiate it and subtract $mg'$ times it. As $t'=g't$, the terms $t^m$ cancel, and
+  $$\sum_{k<m}\bigl(a_k'+(k-m)g'a_k\bigr)t^k=0.$$
+  All coefficients are $0$, since the degree is smaller than $m$. For $k=0$ this gives $m\,g'=\frac{a_0'}{a_0}$. Write $a_0=c\prod(x-x_i)^{k_i}$. Then $\frac{a_0'}{a_0}=\sum\frac{k_i}{x-x_i}$ has only simple poles and tends to $0$ for $x\to\infty$. But a derivative $g'$ of a rational function has no simple poles: a pole of $g$ of order $r$ gives one of $g'$ of order $r+1$. So $g'$ has no pole and tends to $0$, so $g'=0$ and $g$ is constant. This was excluded.
+
+  *Step 2.* If $f\,e^g$ has an elementary antiderivative, then $f=a'+ag'$ for some $a\in\mathbb C(x)$. Let $F=\mathbb C(x)(t)$. An elementary antiderivative lies in an elementary extension of $\mathbb C(x)$. After adjoining $t$ to it, which is one more exponential step, it lies in an elementary extension of $F$. By [[fld.liouville.theorem]] $ft=v'+\sum c_i\frac{u_i'}{u_i}$ with $v,u_i\in F$. The left side lies in $\mathbb C(x)[t,t^{-1}]$. By [[fld.liouville.poles]] for $F$ over $\mathbb C(x)$ we get $ft=w'+h$ with $w=\sum_ka_kt^k\in\mathbb C(x)[t,t^{-1}]$ and $h\in\mathbb C(x)$. The coefficient of $w'$ at $t$ is $a_1'+g'a_1$. By the first step the powers of $t$ are independent over $\mathbb C(x)$. So $f=a_1'+g'a_1$.
+
+  *Step 3.* If $f=a'+ag'$, then $(a\,e^g)'=(a'+ag')e^g=f\,e^g$. The function $a\,e^g$ is elementary. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: fld.liouville.exponential-times-rational
+requires:
+- atom: fld.liouville.theorem
+  capability: apply
+  reason: Write the integrand as a derivative and logarithmic derivatives.
+- atom: fld.liouville.poles
+  capability: apply
+  reason: Remove all denominators that contain the exponential.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $t=e^g$ is transcendental over $\mathbb C(x)$.
+  title: The exponential is transcendental
+- id: s2
+  output: If $f\,e^g$ has an elementary antiderivative, then $f=a'+ag'$ for some $a\in\mathbb C(x)$.
+  title: The equation is necessary
+  after:
+  - s1
+- id: s3
+  output: If $f=a'+ag'$, then $(a\,e^g)'=(a'+ag')e^g=f\,e^g$.
+  title: The equation is sufficient
+hypotheses:
+- hypothesis: $g$ is not constant.
+  used_in:
+  - s1
+- hypothesis: $f$ and $g$ are rational.
+  used_in:
+  - s1
+  - s2

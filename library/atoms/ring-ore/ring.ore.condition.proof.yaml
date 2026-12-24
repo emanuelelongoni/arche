@@ -1,0 +1,84 @@
+id: ring.ore.condition.proof
+kind: proof
+cluster: ring-ore
+status: draft
+title: A fraction is a partial map
+gist: Instead of adding and multiplying symbols one composes linear maps that are defined on some nonzero left ideal.
+body: |-
+  *The idea*
+
+  The fraction $a^{-1}b$ should be the map that sends $a$ to $b$ when it is applied from the right: $a\cdot a^{-1}b=b$. It is a linear map from the left ideal $Ra$ to $R$. If one works with such maps, the associative and the distributive laws need no computation.
+
+  *The argument*
+
+  *Step 1.* If $R$ has a division ring $D$ of left fractions, then $Ra\cap Rb\ne0$ for all $a,b\ne0$. The element $ab^{-1}\in D$ is $c^{-1}d$ with $c,d\in R$, $c\ne0$. So $ca=db$. This is a nonzero element of $Ra\cap Rb$.
+
+  Now suppose that any two nonzero left ideals of $R$ have a nonzero intersection. Then this holds for finitely many of them too. A *partial map* is a homomorphism of left modules $f:I\to R$ on a nonzero left ideal $I$. We write maps on the right, so $(rx)f=r\,(xf)$.
+
+  *Step 2.* A partial map $f:I\to R$ is $0$ or injective. Let $xf=0$ with $x\ne0$ in $I$, and let $y\in I$, $y\ne0$. There are $r,s\in R$ with $rx=sy\ne0$. So $s\,(yf)=r\,(xf)=0$ and $s\ne0$. So $yf=0$.
+
+  *Step 3.* Call $f:I\to R$ and $g:J\to R$ equivalent if they agree on some nonzero left ideal in $I\cap J$. The classes form a ring $D$ with
+  $$x(f+g)=xf+xg,\qquad x(fg)=(xf)g$$
+  wherever the right sides are defined. The relation is transitive, because two nonzero left ideals meet. The sum is defined on $I\cap J\ne0$. The product is defined on $I'=\{x\in I:xf\in J\}$. This is not $0$: if $f=0$, it is $I$, and otherwise the left ideal $If$ is not $0$, so it meets $J$. Restricting $f$ or $g$ to a smaller nonzero left ideal changes sum and product only to equivalent ones, for the same reason. The laws of a ring hold, because they hold at each $x$ at which all terms are defined. For $r\in R$ let $\varrho_r:R\to R$ be the map $x\mapsto xr$. Then $\varrho_{r+s}=\varrho_r+\varrho_s$ and $\varrho_r\varrho_s=\varrho_{rs}$. If $\varrho_r$ is equivalent to $0$, then $xr=0$ for some $x\ne0$, so $r=0$. So $r\mapsto\varrho_r$ embeds $R$ in $D$.
+
+  *Step 4.* $D$ is a division ring. The class of a partial map $f:I\to R$ is $0$ or $f$ is injective, by the second step. In the second case the inverse map $If\to I\subseteq R$ is a partial map, and both products with $f$ are identities on nonzero left ideals.
+
+  *Step 5.* Every element of $D$ is a left fraction. Let $f:I\to R$ be a partial map, $0\ne a\in I$ and $b=af$. For $x\in R$ we have $(xa)f=xb$, so $\varrho_af=\varrho_b$ and $f=\varrho_a^{-1}\varrho_b$. This proves (a). The condition on two left ideals follows from the one on two elements, since each nonzero left ideal contains some $Ra$ with $a\ne0$.
+
+  *Step 6.* Part (b) holds. Let $D$ and $D'$ be division rings of left fractions of $R$. In $D$ we have $a^{-1}b=c^{-1}d$ if and only if for some $r,s\in R$ with $ra=sc\ne0$ also $rb=sd$, and such $r,s$ exist by the first step. For $a^{-1}b=(ra)^{-1}rb$ and $c^{-1}d=(sc)^{-1}sd$. This condition speaks only of $R$. So $a^{-1}b\mapsto a^{-1}b$ is a well defined bijection $D\to D'$. After passing to a common denominator, sums are preserved. For products write $ba'^{-1}=c^{-1}d$ with $cb=da'$ in $R$. Then $a^{-1}b\cdot a'^{-1}b'=(ca)^{-1}db'$ in both rings. There is only one homomorphism with the identity on $R$, because it must send $a^{-1}b$ to $a^{-1}b$. $\blacksquare$
+
+  *Remarks*
+
+  The condition for fractions $ba^{-1}$ with denominators on the right is $aR\cap bR\ne0$. There are domains that satisfy only one of the two conditions.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: ring.ore.condition
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $R$ has a division ring $D$ of left fractions, then $Ra\cap Rb\ne0$ for all $a,b\ne0$.
+  title: The condition is necessary
+- id: s2
+  output: A partial map $f:I\to R$ is $0$ or injective.
+  title: Partial maps are zero or injective
+- id: s3
+  output: Call $f:I\to R$ and $g:J\to R$ equivalent if they agree on some nonzero left ideal in $I\cap J$.
+  title: They form a ring
+  after:
+  - s2
+- id: s4
+  output: $D$ is a division ring.
+  title: Every nonzero class is invertible
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Every element of $D$ is a left fraction.
+  title: Every class is a fraction
+  after:
+  - s3
+  - s4
+- id: s6
+  output: Part (b) holds.
+  title: Uniqueness
+  after:
+  - s1
+hypotheses:
+- hypothesis: $R$ has no zero divisors.
+  used_in:
+  - s2
+  - s3
+  - s5
+- hypothesis: Any two nonzero left ideals meet.
+  used_in:
+  - s2
+  - s3
+  - s4

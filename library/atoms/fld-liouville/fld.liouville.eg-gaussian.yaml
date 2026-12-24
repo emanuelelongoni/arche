@@ -1,0 +1,36 @@
+id: fld.liouville.eg-gaussian
+kind: example
+cluster: fld-liouville
+status: draft
+title: Integrals without a formula
+gist: The bell curve and the logarithmic integral have no elementary antiderivatives, although similar functions
+  do.
+body: |-
+  *The bell curve*
+
+  Let $f=1$ and $g=-x^2$. The function $e^{-x^2}$ has an elementary antiderivative if and only if there is a rational function $a$ with
+  $$1=a'-2x\,a.$$
+  Suppose that $a$ has a pole at $x_0$ of order $r\ge1$. Then $a'$ has a pole of order $r+1$ there, and $2xa$ one of order at most $r$. So the right side has a pole, but the left side has none. So $a$ is a polynomial, and $a\ne0$. If $a$ has the degree $k$, then $2xa$ has the degree $k+1\ge1$ and $a'$ a smaller one. So the right side is not constant. So there is no such $a$, and $\int e^{-x^2}dx$ has no elementary formula.
+
+  *A neighbour that works*
+
+  For $f=x$ the equation is $x=a'-2xa$, and $a=-\frac12$ solves it. Indeed $\int xe^{-x^2}dx=-\frac12e^{-x^2}$. For $f=x^2$ the equation $x^2=a'-2xa$ would need a polynomial of degree $1$, $a=-\frac x2+c$. Then $a'-2xa=-\frac12+x^2-2cx$, which is never $x^2$. So $x^2e^{-x^2}$ has no elementary antiderivative either. But the difference of the two hard cases is easy: $(2x^2-1)e^{-x^2}$ is the derivative of $-xe^{-x^2}$.
+
+  *The logarithmic integral*
+
+  For $f=\frac1x$ and $g=x$ the equation is $\frac1x=a'+a$. If $a$ has a pole of order $r$ at some point, then $a'+a$ has one of order $r+1\ge2$. So $a$ has no pole. But then $a'+a$ has no pole, and $\frac1x$ has one. So $\int\frac{e^x}xdx$ is not elementary. With $x=\log y$ this integral becomes $\int\frac{dy}{\log y}$. So this function, which approximates the number of primes up to $y$, is not elementary.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.liouville.exponential-times-rational
+  capability: apply
+  reason: Reduce each question to a differential equation for rational functions.
+parts:
+- id: the-bell-curve
+  title: The bell curve
+- id: a-neighbour-that-works
+  title: A neighbour that works
+- id: the-logarithmic-integral
+  title: The logarithmic integral

@@ -1,0 +1,47 @@
+id: ring.primary.eg-two-decompositions
+kind: example
+cluster: ring-primary
+status: draft
+title: An ideal with many minimal decompositions
+gist: A line with a thick point at the origin can be described by infinitely many different primary ideals.
+body: |-
+  Let $K$ be a field, $R=K[x,y]$ and $I=(x^2,xy)$.
+
+  *Two decompositions*
+
+  We have
+  $$I=(x)\cap(x^2,xy,y^2)=(x)\cap(x^2,y).$$
+  The inclusions from left to right are clear. A polynomial in $(x)\cap(x^2,y)$ has the form $f=x^2a+yb$ and is divisible by $x$. So $x$ divides $yb$, hence $b$, and $f\in(x^2,xy)$. As $(x^2,xy,y^2)\subseteq(x^2,y)$, the first equality follows too.
+
+  *They are minimal*
+
+  The ideal $(x)$ is prime, so it is primary. The ideals $(x^2,xy,y^2)$ and $(x^2,y)$ have the radical $(x,y)$. In the quotient ring each element is a constant plus a nilpotent element. So it is nilpotent or a unit. If $ab=0$ there and $b$ is not nilpotent, then $a=0$. So both ideals are primary. The two radicals $(x)$ and $(x,y)$ are different. Neither component can be left out, because $x\notin I$ and $y^2\notin I$.
+
+  *Infinitely many*
+
+  For $c\in K$ the substitution $y\mapsto y+cx$ is an automorphism of $R$ that maps $(x)$ to itself. It also maps $I$ to itself, because $x(y+cx)=xy+cx^2$. So
+  $$I=(x)\cap(x^2,y+cx)\qquad\text{for every }c\in K.$$
+  These ideals are different for different $c$. If $y+cx$ and $y+c'x$ were in the same one, $(c-c')x$ would be in it. But the quotient by $(x^2,y+cx)$ has the basis $1,x$.
+
+  *What does not change*
+
+  The associated prime ideals are $(x)$ and $(x,y)$ in all cases. Indeed $(I:y)=(x)$ and $(I:x)=(x,y)$. The component for $(x)$ is always $(x)$, since $(x)$ does not contain $(x,y)$. The component for $(x,y)$ is embedded, because $(x)\subseteq(x,y)$, and only this one varies.
+
+  The solutions of $x^2=xy=0$ in the plane are the points of the line $x=0$. The second component says that near the origin functions are remembered to one order more, also in a direction that leaves the line.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.primary.decomposition
+  capability: apply
+  reason: Compare different minimal decompositions of one ideal.
+parts:
+- id: two-decompositions
+  title: Two decompositions
+- id: they-are-minimal
+  title: They are minimal
+- id: infinitely-many
+  title: Infinitely many
+- id: what-does-not-change
+  title: What does not change

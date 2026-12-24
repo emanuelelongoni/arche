@@ -1,0 +1,23 @@
+id: ring.ore.condition
+kind: statement
+cluster: ring-ore
+status: draft
+title: Ore's condition
+gist: A domain has a division ring of fractions with denominators on the left exactly if any two nonzero elements
+  have a common left multiple.
+body: |-
+  Let $R$ be a ring with $1\ne0$ without zero divisors, not necessarily commutative. A *division ring of left fractions* of $R$ is a division ring $D$ that contains $R$ and in which every element has the form $a^{-1}b$ with $a,b\in R$, $a\ne0$.
+
+  (a) $R$ has a division ring of left fractions if and only if $Ra\cap Rb\ne0$ for all nonzero $a,b\in R$. Equivalently, any two nonzero left ideals of $R$ have a nonzero intersection.
+
+  (b) If it exists, it is unique: for two of them there is exactly one isomorphism that is the identity on $R$.
+
+  This is called the *left Ore condition*. It holds in every commutative domain, because $ab=ba\in Ra\cap Rb$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.simple-module
+  capability: read
+  reason: Know division rings.

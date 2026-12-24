@@ -1,0 +1,82 @@
+id: lin.further.annihilators.proof
+kind: proof
+cluster: lin-further
+status: draft
+title: Extend a basis and count
+gist: A basis adapted to the subspace gives the dimension, and equal dimensions turn inclusions into equalities.
+body: |-
+  *The idea*
+
+  Some inclusions hold because of the definitions. The dimensions show that they are equalities.
+
+  *The argument*
+
+  Let $n=\dim V$.
+
+  *Step 1.* We have $\dim U^0=n-\dim U$. Let $e_1,\ldots,e_r$ be a basis of $U$ and $e_1,\ldots,e_n$ a basis of $V$ that contains it. Let $e_1^*,\ldots,e_n^*$ be the dual basis of $V^*$. A functional $f=\sum_ia_ie_i^*$ has the values $f(e_i)=a_i$. So $f\in U^0$ if and only if $a_1=\cdots=a_r=0$. So $e_{r+1}^*,\ldots,e_n^*$ is a basis of $U^0$.
+
+  *Step 2.* We have $\dim F_0=n-\dim F$. Let $f_1,\ldots,f_s$ be a basis of $F$, and let $T:V\to K^s$ be the map $v\mapsto(f_1(v),\ldots,f_s(v))$. Its kernel is $F_0$. If $T$ were not surjective, its image would lie in the kernel of a functional $(x_1,\ldots,x_s)\mapsto\sum c_ix_i$ with some $c_i\ne0$, by the first step for the image as a subspace of $K^s$. Then $\sum c_if_i=0$, which is impossible. So $\dim F_0=n-s$.
+
+  *Step 3.* We have $(U^0)_0=U$ and $(F_0)^0=F$. By definition $U\subseteq(U^0)_0$ and $F\subseteq(F_0)^0$. By the first two steps the dimensions of the two sides are equal in both cases. This gives (c).
+
+  *Step 4.* We have $U\subseteq W$ if and only if $W^0\subseteq U^0$. If $U\subseteq W$, then a functional that vanishes on $W$ vanishes on $U$. If $W^0\subseteq U^0$, then every vector on which all of $U^0$ vanishes is one on which all of $W^0$ vanishes. So $U=(U^0)_0\subseteq(W^0)_0=W$.
+
+  *Step 5.* We have $(U+W)^0=U^0\cap W^0$ and $(U\cap W)^0=U^0+W^0$. A functional vanishes on $U+W$ exactly if it vanishes on $U$ and on $W$. This is the first claim. By the fourth step $U^0$ and $W^0$ are contained in $(U\cap W)^0$, so their sum is. By [[lin.dimension.grassmann]] and the first claim
+  $$\dim(U^0+W^0)=\dim U^0+\dim W^0-\dim(U+W)^0=n-\dim U-\dim W+\dim(U+W)=n-\dim(U\cap W).$$
+  This is $\dim(U\cap W)^0$. So the two spaces are equal. $\blacksquare$
+
+  *Remarks*
+
+  The first claim of (d), and the implication from $U\subseteq W$ to $W^0\subseteq U^0$, hold in every vector space. The equation $(F_0)^0=F$ can fail if $V$ has infinite dimension: there it may happen that $F\ne V^*$ has no common zero except $0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: lin.further.annihilators
+requires:
+- atom: lin.maps.dual
+  capability: apply
+  reason: Write each functional in the dual basis.
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Compute the dimension of a sum of two annihilators.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\dim U^0=n-\dim U$.
+  title: The dimension of the annihilator
+- id: s2
+  output: We have $\dim F_0=n-\dim F$.
+  title: The dimension of the common zeros
+  after:
+  - s1
+- id: s3
+  output: We have $(U^0)_0=U$ and $(F_0)^0=F$.
+  title: The two maps are inverse
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $U\subseteq W$ if and only if $W^0\subseteq U^0$.
+  title: The order is reversed
+  after:
+  - s3
+- id: s5
+  output: We have $(U+W)^0=U^0\cap W^0$ and $(U\cap W)^0=U^0+W^0$.
+  title: Sums and intersections
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5

@@ -1,0 +1,45 @@
+id: lin.witt.eg-small-fields
+kind: example
+cluster: lin-witt
+status: draft
+title: The Witt rings of some fields
+gist: Over the complex numbers the ring has two elements, over the real numbers it is the integers, and over a finite
+  field it has four elements.
+body: |-
+  *Complex numbers*
+
+  Every number is a square, so every nondegenerate form is $\langle1,\ldots,1\rangle$. The form $\langle1,1\rangle\cong\langle1,-1\rangle$ is a hyperbolic plane. So the anisotropic forms are $0$ and $\langle1\rangle$, and $W(\mathbb C)\cong\mathbb Z/2$. The class of a form tells whether its dimension is odd.
+
+  *Real numbers*
+
+  Each nondegenerate form consists of $r$ coefficients $1$ and $s$ coefficients $-1$. Pairs $\langle1,-1\rangle$ can be removed. So the class is determined by $r-s$, the *signature*. The anisotropic forms are the definite ones. The map $[V]\mapsto r-s$ is an isomorphism $W(\mathbb R)\cong\mathbb Z$. By [[lin.forms.inertia]] it is well defined on forms.
+
+  *Finite fields*
+
+  Let $K$ have $q$ elements, $q$ odd, and let $d$ be an element that is not a square. A nondegenerate form in two or more variables takes every value different from $0$ by [[lin.forms.finite-values]]. So in three or more variables there is a null vector: write the form as $\langle a\rangle\perp\varphi$, where $\varphi$ takes the value $-a$. So an anisotropic form has at most two variables. In one variable there are $\langle1\rangle$ and $\langle d\rangle$. By [[lin.forms.finite-classification]] there are two forms in two variables, and one of them is $H$. The other one, $\langle1,-d\rangle$, is anisotropic, since $x^2=dy^2$ has only the solution $0$. With the zero form these are four classes.
+
+  If $q\equiv1$ modulo $4$, then $-1$ is a square, so $\langle a,a\rangle\cong\langle a,-a\rangle\cong H$. Every element satisfies $2x=0$, and the additive group is $\mathbb Z/2\times\mathbb Z/2$. If $q\equiv3$ modulo $4$, then $-1$ is not a square, so $\langle1,1\rangle$ is anisotropic and $2[\langle1\rangle]\ne0$. The additive group is $\mathbb Z/4$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.witt.ring
+  capability: apply
+  reason: Find the anisotropic forms of a field and add them.
+- atom: lin.forms.inertia
+  capability: apply
+  reason: List the forms over the real numbers.
+- atom: lin.forms.finite-classification
+  capability: apply
+  reason: List the forms over a finite field.
+- atom: lin.forms.finite-values
+  capability: apply
+  reason: Show that forms in three variables over a finite field have null vectors.
+parts:
+- id: complex-numbers
+  title: Complex numbers
+- id: real-numbers
+  title: Real numbers
+- id: finite-fields
+  title: Finite fields

@@ -1,0 +1,64 @@
+id: ring.ore.bernstein.proof
+kind: proof
+cluster: ring-ore
+status: draft
+title: No operator of degree k kills all vectors of degree k
+gist: Commutators with the variables reduce the degree of an operator that kills too much, until a constant is left.
+body: |-
+  *The idea*
+
+  If operators of degree at most $k$ are determined by what they do on a space $\Gamma_k$, then there cannot be more of them than linear maps from $\Gamma_k$ to $\Gamma_{2k}$.
+
+  *The argument*
+
+  (The argument is due to Joseph.) Let $V$ and $\Gamma_k=B_kV$ be as in [[ring.ore.dimension]]. The upper bound is contained there.
+
+  *Step 1.* If $0\ne D\in B_k$, then $D\Gamma_k\ne0$. Use induction on $k$. For $k=0$ the operator $D$ is a constant and $\Gamma_0=V\ne0$. Let $k\ge1$ and suppose that $D\Gamma_k=0$. Then $D$ is not a constant, since $\Gamma_k\supseteq V\ne0$. So some $x_i$ or some $\partial_i$ occurs in $D=\sum c_{\alpha\beta}x^\alpha\partial^\beta$. From $[\partial_i,x_i^a]=ax_i^{a-1}$ and $[\partial_i^b,x_i]=b\,\partial_i^{b-1}$ we get
+  $$[\partial_i,D]=\sum c_{\alpha\beta}\,\alpha_i\,x^{\alpha-e_i}\partial^\beta,\qquad[D,x_i]=\sum c_{\alpha\beta}\,\beta_i\,x^\alpha\partial^{\beta-e_i},$$
+  where $e_i$ has the entry $1$ at the place $i$ and $0$ elsewhere. As the characteristic is $0$, one of these commutators $D'$ is not $0$, and $D'\in B_{k-1}$. Let $y$ be the variable or derivative that was used. As $y\Gamma_{k-1}\subseteq\Gamma_k$, both $Dy$ and $yD$ kill $\Gamma_{k-1}$. So $D'\Gamma_{k-1}=0$, which contradicts the induction hypothesis.
+
+  *Step 2.* We have $d(M)\ge n$. By the first step the map that sends $D\in B_k$ to the linear map $\Gamma_k\to\Gamma_{2k}$, $m\mapsto Dm$ is injective. So
+  $$\binom{2n+k}{2n}\le\dim\Gamma_k\cdot\dim\Gamma_{2k}.$$
+  For large $k$ the left side is a polynomial of degree $2n$ in $k$ and the right side one of degree $2d(M)$. So $2n\le2d(M)$. $\blacksquare$
+
+  *Remarks*
+
+  For $n=1$ the weaker claim that $M$ cannot have finite dimension over $K$ follows from traces: the trace of $\partial x-x\partial$ would be $0$, and the trace of the identity is not. In characteristic $p$ there are modules of finite dimension, such as $K[x]/(x^p)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: ring.ore.bernstein
+requires:
+- atom: ring.ore.weyl-size
+  capability: apply
+  reason: Use the basis of the operators and the dimension of the operators of bounded degree.
+- atom: ring.ore.dimension
+  capability: apply
+  reason: Compare the degrees of two counting polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $0\ne D\in B_k$, then $D\Gamma_k\ne0$.
+  title: An operator acts without loss
+- id: s2
+  output: We have $d(M)\ge n$.
+  title: Compare dimensions
+  after:
+  - s1
+hypotheses:
+- hypothesis: The characteristic of $K$ is $0$.
+  used_in:
+  - s1
+- hypothesis: $M\ne0$.
+  used_in:
+  - s1
+- hypothesis: $M$ is finitely generated.
+  used_in:
+  - s2

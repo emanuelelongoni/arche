@@ -1,0 +1,25 @@
+id: fld.liouville.poles
+kind: statement
+cluster: fld-liouville
+status: draft
+title: Derivatives keep poles
+gist: In a field with one new logarithm or exponential, a pole of a function can never cancel against a logarithmic
+  derivative.
+body: |-
+  Let $F$ be a differential field, and let $F(t)$ be an extension in which $t$ is transcendental over $F$ and every constant lies in $F$. Let one of the following hold.
+
+  - (Logarithm) $t'\in F$. Put $P=F[t]$.
+  - (Exponential) $t'=b't$ with $b\in F$. Put $P=F[t,t^{-1}]$.
+
+  Let $v\in F(t)$, let $u_1,\ldots,u_n$ be nonzero elements of $F(t)$ and $c_1,\ldots,c_n$ constants. If
+  $$h=v'+\sum_{i=1}^nc_i\frac{u_i'}{u_i}$$
+  lies in $P$, then there are $w\in P$, nonzero $q_j\in F$ and constants $d_j$ with
+  $$h=w'+\sum_jd_j\frac{q_j'}{q_j}.$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.liouville.elementary
+  capability: read
+  reason: Know derivatives, constants, logarithms and exponentials in a field.

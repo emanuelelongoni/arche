@@ -7,7 +7,7 @@ gist: The four primitive eighth roots of unity have a square discriminant, but t
 body: |-
   *The example*
 
-  Let $f=x^4+1$. The polynomial $f(x+1)=x^4+4x^3+6x^2+4x+2$ is irreducible over $\mathbb Q$ by [[ring.reduction.eisenstein]] with the prime $2$. So $f$ is irreducible.
+  Let $f=x^4+1$. The polynomial $f(x+1)=x^4+4x^3+6x^2+4x+2$ has no factors of lower degree with integer coefficients by [[ring.reduction.eisenstein]] with the prime $2$. Its leading coefficient is $1$, so by [[ring.content.transfer]] it is irreducible over $\mathbb Q$. So $f$ is irreducible.
 
   Let $\zeta=e^{2\pi i/8}$. The roots of $f$ are $\alpha_1=\zeta$, $\alpha_2=\zeta^3$, $\alpha_3=\zeta^5$ and $\alpha_4=\zeta^7$. For each root $f'(\alpha_i)=\prod_{j\ne i}(\alpha_i-\alpha_j)$. In the product over all $i$ each pair $i<j$ occurs twice, with the factors $\alpha_i-\alpha_j$ and $\alpha_j-\alpha_i$. There are six pairs, so
   $$D=\prod_{i=1}^4f'(\alpha_i)=\prod_{i=1}^44\alpha_i^3=4^4(\alpha_1\alpha_2\alpha_3\alpha_4)^3=256=16^2.$$
@@ -26,6 +26,9 @@ requires:
 - atom: fld.inverse-galois.discriminant
   capability: apply
   reason: Know what a square discriminant does say.
+- atom: ring.content.transfer
+  capability: apply
+  reason: Pass from integer factors to rational factors.
 - atom: ring.reduction.eisenstein
   capability: apply
   reason: Show that the polynomial is irreducible.

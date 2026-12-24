@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* We have $g^+=abbb\ldots$ and $g^-=ab^{-1}b^{-1}\ldots$, and $(\xi|\eta)$ is the length of the longest common beginning of the two infinite words. By [[grp.hyperbolic.free]] $F$ is $0$-hyperbolic, and $(x|y)_e$ is the length of the longest common beginning of the reduced words of $x$ and $y$. By part (a) of [[grp.hyperbolic.boundary-topology]] with $\delta=0$ one can calculate $(\xi|\eta)$ with the beginnings of the two infinite words. If the words are different, the product of long beginnings is the length of the common beginning. The reduced word of $g^n$ is $ab^na^{-1}$. For $n\ge0$ it has the first $n+1$ letters in common with $abbb\ldots$, so the sequence $(g^n)$ is equivalent to the sequence of the beginnings of this word. The same holds for $g^{-1}$ and $ab^{-1}b^{-1}\ldots$.
+  *Step 1.* We have $g^+=abbb\ldots$ and $g^-=ab^{-1}b^{-1}\ldots$, and $(\xi|\eta)$ is the length of the longest common beginning of the two infinite words. By [[grp.hyperbolic.free]] $F$ is $0$-hyperbolic, and $(x|y)_e$ is the length of the longest common beginning of the reduced words of $x$ and $y$. By part (a) of [[grp.hyperbolic.boundary-topology]] with $\delta=0$ one can calculate $(\xi|\eta)$ with the beginnings of the two infinite words. If the words are different, the product of long beginnings is the length of the common beginning. The reduced word of $g^n$ is $ab^na^{-1}$. For $n\ge1$ it has the first $n+1$ letters in common with $abbb\ldots$, so the sequence $(g^n)$ is equivalent to the sequence of the beginnings of this word. The same holds for $g^{-1}$ and $ab^{-1}b^{-1}\ldots$.
 
   *Step 2.* If $n\ge2r-2$ and $(\xi|g^-)\le r$, then $(g^n\xi|g^+)\ge r$. Let $s=(\xi|g^-)\le r$. As $r\ge2$, we have $n\ge r$. The word $g^{-n}=ab^{-n}a^{-1}$ has the first $n+1>s$ letters in common with $g^-$. So each long beginning $x$ of $\xi$ satisfies $(x|g^{-n})=s$. As $|g^n|=n+2$, we get as in [[grp.hyperbolic.north-south]]
   $$(g^nx|g^n)=|g^n|-(x|g^{-n})=n+2-s\ge n+2-r\ge r.$$
@@ -31,6 +31,10 @@ requires:
 - atom: grp.hyperbolic.boundary-topology
   capability: apply
   reason: With the constant zero every choice of sequences gives the product.
+relations:
+- relation: illuminates
+  target: grp.hyperbolic.north-south
+  reason: It gives the least number of steps in one example.
 parts:
 - id: answer
   title: The answer
@@ -51,3 +55,10 @@ steps:
   title: One step less
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/Shift.lean
+  declaration: Arche.Lessons.HyperbolicGroups.Shift.certificate
+  scope: Both parts for the free group on two letters a, b with δ = 0. Points of the boundary are infinite reduced
+    words by the certified bijection of Free.lean; g⁺ = abbb… and g⁻ = ab⁻¹b⁻¹…, and the product of two words is
+    infinite if they are equal and otherwise the number of letters before the first difference. For every integer
+    r ≥ 2 the number 2r-2 is the least N, with the word ab^{-(r-1)}aaa… of the text as the example for n = 2r-3.

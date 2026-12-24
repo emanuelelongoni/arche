@@ -1,0 +1,26 @@
+id: top.characterisations.sorgenfrey
+kind: statement
+cluster: top-characterisations
+status: draft
+title: The line with half-open intervals
+gist: A line that is separable and normal but has no metric, and whose square is not normal.
+body: |-
+  Let $S$ be the set $\mathbb R$ with the following topology: a set $O$ is open if for each $x\in O$ there is $\varepsilon>0$ with $[x,x+\varepsilon)\subseteq O$. This space is called the *Sorgenfrey line*. A space is *normal* if for any two disjoint closed sets $A$ and $B$ there are disjoint open sets $U\supseteq A$ and $V\supseteq B$.
+
+  (a) Every interval $[x,y)$ is open and closed in $S$. The space $S$ is a normal Hausdorff space.
+
+  (b) $\mathbb Q$ is dense in $S$, and every family of open sets with the union $S$ contains countably many sets with the union $S$. But there is no countable base. So the topology of $S$ does not come from a metric.
+
+  (c) The product $S\times S$ is not normal. It has open coverings from which no countable covering can be chosen.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.compact.metrisation
+  capability: read
+  reason: Know what it means that a topology comes from a metric.
+relations:
+- relation: contrasts-with
+  target: top.compact.metrisation
+  reason: Without a countable base a regular space need not have a metric.

@@ -1,0 +1,27 @@
+id: x.ana.plane-flows.competition
+kind: problem
+cluster: ana-plane-flows
+status: draft
+title: Two species that compete
+gist: Two species live on the same food, and it is asked whether their numbers can oscillate forever.
+body: |-
+  Let $a,b>0$. The sizes $x,y$ of two populations satisfy
+  $$x'=x(1-x-ay),\qquad y'=y(1-bx-y).$$
+
+  (a) Show that there is no closed orbit in the open quadrant $x>0,\ y>0$.
+
+  (b) Show that every solution that starts in this quadrant exists for all $t\ge0$ and has an equilibrium in its limit set.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.flow
+  capability: read
+  reason: Know closed orbits and limit sets.
+exercises:
+- atom: ana.plane-flows.bendixson
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

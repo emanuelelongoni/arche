@@ -1,0 +1,27 @@
+id: x.ana.plane-flows.damped-pendulum
+kind: problem
+cluster: ana-plane-flows
+status: draft
+title: A pendulum with friction
+gist: A pendulum that loses energy by friction is let go with too little energy to turn over.
+body: |-
+  Let $c>0$. The angle $\theta$ of a pendulum with friction satisfies $\theta''=-\sin\theta-c\,\theta'$. Let $E=\frac12\theta'^2-\cos\theta$.
+
+  Suppose that $|\theta(0)|<\pi$ and $E(0)<1$. Show that the solution exists for all $t\ge0$ and that $\theta(t)\to0$ and $\theta'(t)\to0$ for $t\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.lyapunov
+  capability: recognise
+  reason: See why the energy alone does not give convergence at once.
+- atom: ana.ode.eg-pendulum
+  capability: read
+  reason: Know the energy of a pendulum without friction.
+exercises:
+- atom: ana.plane-flows.lasalle
+  capability: apply
+cue: hinted
+difficulty:
+- idea

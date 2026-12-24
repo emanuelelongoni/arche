@@ -17,7 +17,7 @@ body: |-
 
   *Step 2.* $P\le(n-s)N_s+(s^2-1)N_{s+1}$. For fixed $A$ and a vertex $v\notin A$ count the sets $C\subset A$ with $s-1$ elements such that $C\cup\{v\}$ is a clique. If $v$ is a neighbour of all vertices of $A$, there are $s$ of them, otherwise at most one. So there are at most $n-s$ pairs with this $A$, and $s-1$ more for each $v$ of the first kind. The number of the pairs $(A,v)$ of the first kind is $(s+1)N_{s+1}$.
 
-  *Step 3.* The claims hold. Combine both steps and divide by $N_s$. For $s=2$ we have $N_1=n$, $N_2=m$, so $3N_3\ge m\bigl(\frac{4m}n-n\bigr)$. $\blacksquare$
+  *Step 3.* The claims hold. Combine both steps and divide by $N_s$. The second claim is clear for $m=0$. For $m>0$ take $s=2$. Then $N_1=n$, $N_2=m$, so $3N_3\ge m\bigl(\frac{4m}n-n\bigr)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -41,3 +41,10 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Extremal/Cliques.lean
+  declaration: Arche.Lessons.Extremal.Cliques.moonMoser
+  scope: The inequality for all s ≥ 2 with N_s > 0, and the lower bound for the number of triangles for all graphs
+    with at least one vertex, including those without edges. The ordered pairs of cliques with s−1 common vertices
+    are counted by the common part and by the first clique with one new vertex, as in the prose. Step 1 is proved
+    multiplied by N_(s−1).

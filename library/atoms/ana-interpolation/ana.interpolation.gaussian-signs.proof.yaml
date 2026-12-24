@@ -1,0 +1,63 @@
+id: ana.interpolation.gaussian-signs.proof
+kind: proof
+cluster: ana-interpolation
+status: draft
+title: Two half-planes
+gist: Only the plane of the two vectors matters, and there the signs differ on two opposite sectors whose angle
+  is the angle between the vectors.
+body: |-
+  *The idea*
+
+  The two signs differ exactly if the line orthogonal to $g$ separates $u$ and $v$.
+
+  *The argument*
+
+  Let $\langle u,v\rangle=\cos\varphi$ with $0\le\varphi\le\pi$. If $\varphi=0$, then $u=v$ and both sides are $1$. If $\varphi=\pi$, then $v=-u$. The product of the signs is $-1$ except on the null set $\langle g,u\rangle=0$, and both sides are $-1$. Let $0<\varphi<\pi$. Then $N\ge2$.
+
+  *Step 1.* The integral is equal to the integral of $\operatorname{sgn}(a)\operatorname{sgn}(a\cos\varphi+b\sin\varphi)$ over $(a,b)\in\mathbb R^2$ with the density $\frac1{2\pi}e^{-(a^2+b^2)/2}$. There is an orthonormal basis of $\mathbb R^N$ that begins with $e_1=u$ and $e_2$, where $v=\cos\varphi\,e_1+\sin\varphi\,e_2$. The orthogonal map that carries the standard basis to this basis has a determinant of absolute value $1$ and preserves $|g|$. By [[ana.lebesgue.linear]] it preserves $\gamma$. So we may compute with the coordinates of $g$ in the new basis. The integrand depends only on the first two, $a$ and $b$. By [[ana.measure.fubini]] and since the one-dimensional normal density has the integral $1$, the other coordinates can be integrated out.
+
+  *Step 2.* The integral is $\frac2\pi\arcsin\langle u,v\rangle$. Use polar coordinates $a=\rho\cos\tau$, $b=\rho\sin\tau$. The integrand is $\operatorname{sgn}(\cos\tau)\operatorname{sgn}(\cos(\tau-\varphi))$, which does not depend on $\rho$. So the integral is $\frac1{2\pi}$ times the integral over $\tau$ in an interval of length $2\pi$. Up to finitely many points, $\cos\tau>0$ on an interval of length $\pi$ modulo $2\pi$, and $\cos(\tau-\varphi)>0$ on the same interval moved by $\varphi$. So the signs differ on two intervals of length $\varphi$. The integral is
+  $$\frac{(2\pi-2\varphi)-2\varphi}{2\pi}=1-\frac{2\varphi}\pi=\frac2\pi\Bigl(\frac\pi2-\varphi\Bigr)=\frac2\pi\arcsin(\cos\varphi).$$
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.interpolation.gaussian-signs
+requires:
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: Use that the normal density is invariant under rotations.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over the coordinates that do not matter.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Reduce an integral over the plane to an integral over angles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The integral is equal to the integral of $\operatorname{sgn}(a)\operatorname{sgn}(a\cos\varphi+b\sin\varphi)$
+    over $(a,b)\in\mathbb R^2$ with the density $\frac1{2\pi}e^{-(a^2+b^2)/2}$.
+  title: Reduction to the plane
+- id: s2
+  output: The integral is $\frac2\pi\arcsin\langle u,v\rangle$.
+  title: The sectors
+  after:
+  - s1
+hypotheses:
+- hypothesis: u and v are unit vectors
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Interpolation/GaussianSigns.lean
+  declaration: Arche.Lessons.Interpolation.GaussianSigns.gaussianSigns
+  scope: 'The formula for all unit vectors of R^N, N >= 1, for the measure with the density of the text, and the
+    total mass 1. As in the text: the cases of angle 0 and pi, an orthonormal basis that begins with u and e_2,
+    invariance of volume and density, integration over the other coordinates, polar coordinates, and the count of
+    the angles on four intervals. Mathlib supplies the Gaussian integral, invariance of volume under isometries,
+    Fubini for products and polar coordinates. Sheppard''s formula in TauCeti is not used.'

@@ -1,0 +1,32 @@
+id: prob.mixing.colourings
+kind: statement
+cluster: prob-mixing
+status: draft
+title: Random colourings with more than twice as many colours as neighbours
+gist: Recolouring one vertex at a time gives an almost uniform colouring after about n log n steps.
+body: |-
+  Let $H$ be a finite graph with $n\ge1$ vertices, each with at most $\Delta$ neighbours, and let $q>2\Delta$ be a number of colours, $q\ge1$. A *colouring* gives every vertex one of the $q$ colours. It is *proper* if neighbours have different colours.
+
+  Consider this chain on the set $S$ of all colourings, proper or not. In each step choose a vertex $v$ and a colour $c$, both uniformly and independently. If no neighbour of $v$ has the colour $c$, give $v$ the colour $c$. Otherwise change nothing.
+
+  (a) There are proper colourings, and the uniform distribution $\pi$ on the set of the proper colourings is stationary.
+
+  (b) For all $t\ge0$
+  $$d(t)\le n\Bigl(1-\frac{q-2\Delta}{nq}\Bigr)^t\le n\,e^{-t(q-2\Delta)/(nq)}.$$
+
+  So $t\ge\frac{q}{q-2\Delta}\,n\log\frac n\varepsilon$ steps are enough for $d(t)\le\varepsilon$, although the number of proper colourings is in general exponential in $n$. The first colouring may be any one, for example the one with a single colour.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.mixing.path-coupling
+  capability: read
+  reason: Know the bound that is applied.
+- atom: prob.mixing.time
+  capability: read
+  reason: Know the distance to the stationary distribution.
+relations:
+- relation: illuminates
+  target: prob.mixing.path-coupling
+  reason: It is the first use of the method.

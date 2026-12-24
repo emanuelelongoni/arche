@@ -1,0 +1,28 @@
+id: x.comb.hypergeometric.companion
+kind: problem
+cluster: comb-hypergeometric
+status: draft
+title: A second identity for free
+gist: A proof that the squares of binomial coefficients add up to a central binomial coefficient also gives the
+  value of an infinite series.
+body: |-
+  For $n,k\ge0$ let
+  $$F(n,k)=\frac{\binom nk^2}{\binom{2n}n},\qquad G(n,k)=-\frac{3n+3-2k}{2(2n+1)}\cdot\frac{\binom n{k-1}^2}{\binom{2n}n}.$$
+
+  (a) Show that $F(n+1,k)-F(n,k)=G(n,k+1)-G(n,k)$, and derive $\sum_k\binom nk^2=\binom{2n}n$ again.
+
+  (b) Show that $\displaystyle\sum_{n=0}^\infty\frac{3n+1}{(2n+1)\binom{2n}n}=2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.vandermonde
+  capability: recognise
+  reason: Know the sum of the squares of binomial coefficients.
+exercises:
+- atom: comb.hypergeometric.wz
+  capability: apply
+cue: hinted
+difficulty:
+- length

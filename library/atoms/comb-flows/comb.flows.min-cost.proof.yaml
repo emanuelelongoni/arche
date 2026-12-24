@@ -1,0 +1,84 @@
+id: comb.flows.min-cost.proof
+kind: proof
+cluster: comb-flows
+status: draft
+title: Prices from cheapest ways
+gist: Without negative cycles each point has a cheapest way that leads to it, and its cost is a price that proves
+  the flow optimal.
+body: |-
+  *The idea*
+
+  A cycle with a negative cost shows that $f$ is not cheapest. The interesting direction needs a reason that excludes every cheaper function at once. The numbers $p(x)$ are such a reason. Think of $p(x)$ as the price of one unit at the point $x$. Then no free step is worth its cost.
+
+  *The argument*
+
+  *Step 1.* If there is a free cycle with a negative cost $w$, then some admissible function with the balances $b$ is cheaper than $f$. The steps of the cycle belong to different pairs of $V\times V$. For $k\ge3$ this is clear, because no two steps join the same two points. For $k=2$ the two steps could belong to the same pair $(x,y)$ only if one raises $f(x,y)$ and the other one lowers it, and then the cost is $0$. So for a small $\delta>0$ one can raise $f(x,y)$ by $\delta$ for the free steps of the first kind and lower it by $\delta$ for those of the second kind. The result is admissible. At each point of the cycle one step arrives and one leaves, so the balances stay the same. The cost changes by $\delta w<0$.
+
+  *Step 2.* If no free cycle has a negative cost, there are numbers $p(x)$ as in (c). A *way* to $y$ is a sequence of different points that ends in $y$, with a free step from each point to the next one. It may start anywhere, and the point $y$ alone is a way with the cost $0$. There are finitely many ways. Let $p(y)$ be the smallest cost of a way to $y$. We show that $p(y)\le p(x)+w$ for each free step from $x$ to $y$ with the cost $w$. Here $x\ne y$, since $c(x,x)=0$. Let $W$ be a way to $x$ with the cost $p(x)$. If $y$ is not on $W$, then $W$ and the step form a way to $y$ with the cost $p(x)+w$. If $y$ is on $W$, cut $W$ at $y$ into a way $W_1$ to $y$ and the rest $W_2$ from $y$ to $x$. The rest and the step form a free cycle. Its cost is not negative, so $p(y)\le\operatorname{cost}(W_1)\le\operatorname{cost}(W_1)+\operatorname{cost}(W_2)+w=p(x)+w$. If $f(x,y)<c(x,y)$, this says $p(y)\le p(x)+a(x,y)$. If $f(x,y)>0$, there is a free step from $y$ to $x$, and it says $p(x)\le p(y)-a(x,y)$. For $x=y$ both conditions in (c) are empty.
+
+  *Step 3.* If there are numbers $p(x)$ as in (c), then every admissible $g$ with $\partial g=b$ costs at least as much as $f$. Let $h=g-f$. Then $\partial h=0$, so
+  $$\sum_{x,y}\bigl(p(x)-p(y)\bigr)h(x,y)=\sum_xp(x)\,\partial h(x)=0.$$
+  So the difference of the costs is
+  $$\sum_{x,y}a(x,y)h(x,y)=\sum_{x,y}\bigl(a(x,y)+p(x)-p(y)\bigr)h(x,y).$$
+  If $h(x,y)>0$, then $f(x,y)<g(x,y)\le c(x,y)$, and the first factor is at least $0$. If $h(x,y)<0$, then $f(x,y)>g(x,y)\ge0$, and it is at most $0$. So no term of the sum is negative.
+
+  *Step 4.* A function $f$ is cheapest if and only if it has no free cycle with a negative cost, and if and only if there are numbers $p(x)$ as in (c). By the first step (a) implies (b), by the second step (b) implies (c), and by the third step (c) implies (a). $\blacksquare$
+
+  *Remarks*
+
+  If there is any admissible function with the balances $b$, there is a cheapest one, because the cost is continuous and these functions form a closed and bounded set.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.flows.min-cost
+requires:
+- atom: comb.flows.network
+  capability: apply
+  reason: Admissible functions and their balances are compared pair by pair.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If there is a free cycle with a negative cost $w$, then some admissible function with the balances $b$
+    is cheaper than $f$.
+  title: A negative cycle lowers the cost
+- id: s2
+  output: If no free cycle has a negative cost, there are numbers $p(x)$ as in (c).
+  title: Prices
+- id: s3
+  output: If there are numbers $p(x)$ as in (c), then every admissible $g$ with $\partial g=b$ costs at least as
+    much as $f$.
+  title: Prices prove that the flow is cheapest
+- id: s4
+  output: A function $f$ is cheapest if and only if it has no free cycle with a negative cost, and if and only if
+    there are numbers $p(x)$ as in (c).
+  title: The three conditions
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $c(x,x)=0$ for all $x$
+  used_in:
+  - s2
+  note: So a free step leads to a different point.
+- hypothesis: $V$ is finite
+  used_in:
+  - s2
+  - s3
+  note: There are only finitely many ways without repeated points.
+lean:
+  path: lean/Arche/Lessons/NetworkFlows/MinCost.lean
+  declaration: Arche.Lessons.NetworkFlows.MinCost.certificate
+  scope: The equivalence of (a), (b) and (c) for an admissible function with given balances, for all real costs.
+    Free steps carry their kind, so that a raising and a lowering step between the same points are distinguished.
+    As in the prose, a negative cycle uses different pairs (with the case of two steps treated separately) and is
+    used to lower the cost; p(y) is the smallest cost of a way of different points to y, and a cheapest way through
+    y is cut there to give a free cycle; prices prove optimality by summing against the difference of the two functions.
+    The existence of a cheapest function, mentioned in the remarks, is not formalised.

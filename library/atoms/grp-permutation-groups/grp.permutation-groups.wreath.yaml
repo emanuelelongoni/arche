@@ -1,0 +1,26 @@
+id: grp.permutation-groups.wreath
+kind: statement
+cluster: grp-permutation-groups
+status: draft
+title: Every imprimitive group lies in a wreath product
+gist: A transitive group of permutations that preserves a partition with finitely many parts is contained, up to
+  isomorphism, in the wreath product of the group on one part with the group on the set of parts.
+body: |-
+  (a) Let $K$ act on a nonempty set $Y$ and $H$ on a nonempty finite set $I$. The sets $\{i\}\times Y$ form a partition of $I\times Y$ that is invariant under the imprimitive action of $K^I\rtimes H$. This action is transitive if and only if $K$ is transitive on $Y$ and $H$ is transitive on $I$.
+
+  (b) Let $G$ act transitively on $X$, and let $I$ be an invariant partition of $X$ with finitely many parts. Let $Y\in I$ be one part. Let $H\le\operatorname{Sym}(I)$ be the group of the permutations of $I$ induced by $G$, and let $K\le\operatorname{Sym}(Y)$ be the group of the permutations of $Y$ induced by the elements $g\in G$ with $gY=Y$. Then there are a bijection $\beta:I\times Y\to X$ and a homomorphism $\alpha:G\to K^I\rtimes H$ with
+  $$\beta(\alpha(g)\cdot(i,y))=g\,\beta(i,y)\qquad\text{for all }g\in G,\ i\in I,\ y\in Y,$$
+  and $\beta$ carries $\{i\}\times Y$ onto the part $i$. The kernel of $\alpha$ consists of the elements of $G$ that fix every point of $X$.
+
+  So a transitive group of permutations of $n=rq$ points that preserves a partition into $r$ parts with $q$ points each has at most $(q!)^r\,r!$ elements.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.wreath-actions
+  capability: read
+  reason: Know the imprimitive action.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Know invariant partitions.

@@ -1,0 +1,29 @@
+id: grp.modular-representations.projective-characters
+kind: statement
+cluster: grp-modular-representations
+status: draft
+title: Characters of projective modules
+gist: Projective modules lift to characteristic zero, their characters vanish off the p-regular elements, and they
+  are dual to the Brauer characters.
+body: |-
+  Let $p$, $K$, $O$, $F$ and $G$ be as in [[grp.modular-representations.brauer-characters]]. Let $\mathfrak m$ be the maximal ideal of $O$, and let $P$ be a projective $K[G]$-module of finite dimension.
+
+  (a) There is a finitely generated projective $O[G]$-module $\hat P$ with $\hat P/\mathfrak m\hat P\cong P$. It is a free $O$-module of the rank $\dim_KP$.
+
+  (b) For every such $\hat P$ and $g\in G$ let $\Phi_P(g)\in O$ be the trace of $g$ on $\hat P$. If $g$ is $p$-regular, $\Phi_P(g)=\varphi_P(g)$. If $g$ is not $p$-regular, $\Phi_P(g)=0$.
+
+  (c) For every $K[G]$-module $M$ of finite dimension
+  $$\dim_K\operatorname{Hom}_{K[G]}(P,M)=\frac1{|G|}\sum_{g\ p\text{-regular}}\varphi_P(g^{-1})\varphi_M(g).$$
+
+  In particular let $S_1,\ldots,S_k$ be the simple modules and $P_1,\ldots,P_k$ their projective covers. Then the sum for $P_i$ and $S_j$ is $1$ for $i=j$ and $0$ for $i\ne j$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.modular-representations.brauer-characters
+  capability: read
+  reason: Know Brauer characters.
+- atom: grp.modular-representations.projective
+  capability: read
+  reason: Know projective covers.

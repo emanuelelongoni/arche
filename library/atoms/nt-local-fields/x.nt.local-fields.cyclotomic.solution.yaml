@@ -1,0 +1,83 @@
+id: x.nt.local-fields.cyclotomic.solution
+kind: solution
+cluster: nt-local-fields
+status: draft
+title: Values of differences of roots of unity
+gist: An automorphism multiplies the root by another root of unity, and the value of this root minus one depends
+  only on its order.
+body: |-
+  *Answer*
+
+  $G_0=G$ is isomorphic to the group of units modulo $p^2$. For $1\le i\le p-1$ the group $G_i$ consists of the automorphisms $\zeta\mapsto\zeta^a$ with $a\equiv1\pmod p$ and has $p$ elements. For $i\ge p$ it is trivial. The number is $d=p(2p-3)$.
+
+  *The argument*
+
+  *Step 1.* The extension $L/\mathbb Q_p$ is totally ramified of degree $p(p-1)$, $\pi=\zeta-1$ is a uniformiser, and for every $a$ with $p\nmid a$ there is exactly one $\sigma_a\in G$ with $\sigma_a(\zeta)=\zeta^a$. The element $\zeta$ is a root of $\Phi=1+X^p+X^{2p}+\cdots+X^{(p-1)p}$, since $\zeta^p\ne1$. The polynomial $\Phi(X+1)$ is monic of degree $p(p-1)$. Modulo $p$ it is a power of $X$, and its constant term is $\Phi(1)=p$: both are shown in the first step of [[ring.roots.cyclotomic-prime-power.proof]]. So it is an Eisenstein polynomial. By [[nt.local-fields.totally]] the first two assertions hold. All roots of $\Phi$ are the powers $\zeta^a$ with $p\nmid a$, so $L/\mathbb Q_p$ is Galois and all these powers are conjugates of $\zeta$.
+
+  *Step 2.* A root of unity $\eta\in L$ of order $p^2$ satisfies $v_L(\eta-1)=1$, and one of order $p$ satisfies $v_L(\eta-1)=p$. The first assertion is the first step for $\eta$ in place of $\zeta$. For the second one the $p-1$ roots of unity $\eta$ of order $p$ are the roots of $1+X+\cdots+X^{p-1}$. So the product of all $1-\eta$ is $p$. They are conjugates of each other, as powers of $\zeta^p$, so all $1-\eta$ have the same value. It is $\frac{v_L(p)}{p-1}=\frac{p(p-1)}{p-1}=p$.
+
+  *Step 3.* We have $G_0=G$, for $1\le i\le p-1$ the group $G_i$ is $\{\sigma_a:a\equiv1\pmod p\}$ and has $p$ elements, and $G_i=1$ for $i\ge p$. The extension is totally ramified, so $G_0=G$. Since $\mathcal O_L=\mathbb Z_p[\pi]$ [[nt.local-fields.totally]], $\sigma_a\in G_i$ if and only if $v_L(\sigma_a(\pi)-\pi)\ge i+1$. We have $\sigma_a(\pi)-\pi=\zeta^a-\zeta=\zeta(\zeta^{a-1}-1)$. If $p\nmid a-1$, then $\zeta^{a-1}$ has order $p^2$, and the value is $1$. If $p\mid a-1$ and $p^2\nmid a-1$, then the order is $p$, and the value is $p$. If $p^2\mid a-1$, then $\sigma_a=1$. There are $p$ classes $a$ modulo $p^2$ with $a\equiv1\pmod p$.
+
+  *Step 4.* We have $d(L/\mathbb Q_p)=p(2p-3)$. By [[nt.local-fields.different]] and the third step
+  $$d=\bigl(p(p-1)-1\bigr)+(p-1)(p-1)=2p^2-3p.$$
+  For $p=2$ this is $d=2$ for the extension $\mathbb Q_2(i)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.nt.local-fields.cyclotomic
+requires:
+- atom: nt.local-fields.totally
+  capability: apply
+  reason: See that the cyclotomic polynomial gives a totally ramified extension.
+- atom: nt.local-fields.ramification-groups
+  capability: apply
+  reason: Decide membership in $G_i$ from the uniformiser.
+- atom: nt.local-fields.different
+  capability: apply
+  reason: Add up the orders of the groups.
+- atom: ring.roots.cyclotomic-prime-power.proof
+  capability: apply
+  reason: Know the cyclotomic polynomial modulo $p$ and its value at $1$.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The extension $L/\mathbb Q_p$ is totally ramified of degree $p(p-1)$, $\pi=\zeta-1$ is a uniformiser,
+    and for every $a$ with $p\nmid a$ there is exactly one $\sigma_a\in G$ with $\sigma_a(\zeta)=\zeta^a$.
+  title: The extension
+- id: s2
+  output: A root of unity $\eta\in L$ of order $p^2$ satisfies $v_L(\eta-1)=1$, and one of order $p$ satisfies $v_L(\eta-1)=p$.
+  title: Roots of unity near 1
+  after:
+  - s1
+- id: s3
+  output: We have $G_0=G$, for $1\le i\le p-1$ the group $G_i$ is $\{\sigma_a:a\equiv1\pmod p\}$ and has $p$ elements,
+    and $G_i=1$ for $i\ge p$.
+  title: The ramification groups
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $d(L/\mathbb Q_p)=p(2p-3)$.
+  title: The different
+  after:
+  - s3
+hypotheses:
+- hypothesis: ζ has order p²
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/LocalFields/Cyclotomic.lean
+  declaration: Arche.Lessons.LocalFields.Cyclotomic.cyclotomic
+  scope: 'For every prime p, p = 2 included, and a root of unity ζ of order p² in any extension field of ℚ_p: L
+    = ℚ_p(ζ) is Galois and totally ramified of degree p(p-1), ζ - 1 is a uniformiser, the automorphisms σ_a and
+    the isomorphism of G with the units modulo p², all groups G_i with their orders, and d = p(2p-3) as the only
+    exponent of the different. The four steps follow the text; that Φ(X+1) satisfies Eisenstein''s condition is
+    taken from Mathlib, as the text cites it. That G_i has p elements for 1 ≤ i ≤ p-1 is proved as the order of
+    the kernel of the reduction from units modulo p² to units modulo p.'

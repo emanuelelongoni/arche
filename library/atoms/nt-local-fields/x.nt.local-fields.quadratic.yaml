@@ -1,0 +1,29 @@
+id: x.nt.local-fields.quadratic
+kind: problem
+cluster: nt-local-fields
+status: draft
+title: Quadratic extensions
+gist: How many quadratic extensions does a local field have, and how are they ramified?
+body: |-
+  (a) Let $K$ be a local field with an odd residue characteristic. Let $\pi$ be a uniformiser and $\varepsilon$ a unit whose class is not a square in the residue field. Show that $K$ has exactly three quadratic extensions in an algebraic closure, namely $K(\sqrt\varepsilon)$, $K(\sqrt\pi)$ and $K(\sqrt{\varepsilon\pi})$. Which of them are unramified?
+
+  (b) Show that $\mathbb Q_2$ has exactly seven quadratic extensions. Which of them is unramified? (Which roots of unity generate the unramified quadratic extension?)
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.units
+  capability: read
+  reason: Know the decomposition of the multiplicative group.
+- atom: nt.padic.squares
+  capability: read
+  reason: Know the squares in $\mathbb Q_2$.
+exercises:
+- atom: nt.local-fields.units
+  capability: apply
+- atom: nt.local-fields.hensel
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -1,0 +1,21 @@
+id: geo.convex-bodies.cube-distance
+kind: statement
+cluster: geo-convex-bodies
+status: draft
+title: The cube is as far from a ball as possible
+gist: The norm whose unit ball is a cube has exactly the distance root n from the Euclidean length.
+body: Let $n\ge1$. Let $\ell_\infty^n$ be $\mathbb R^n$ with the norm $\|x\|_\infty=\max_i|x_i|$, whose unit ball
+  is the cube $[-1,1]^n$, and let $\ell_2^n$ be $\mathbb R^n$ with the Euclidean length. Then $d(\ell_\infty^n,\ell_2^n)=\sqrt
+  n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex-bodies.distance
+  capability: state
+  reason: Know the distance of two normed spaces.
+relations:
+- relation: illuminates
+  target: geo.convex-bodies.john-bound
+  reason: The cube shows that the general bound by the root of n cannot be improved.

@@ -1,0 +1,41 @@
+id: grp.hyperbolic.space
+kind: definition
+cluster: grp-hyperbolic
+status: draft
+title: Hyperbolic spaces and hyperbolic groups
+gist: One inequality for four points says that a space looks like a tree from far away.
+body: |-
+  Let $X$ be a metric space. For $x,y,w\in X$ the *Gromov product* is
+  $$(x|y)_w=\tfrac12\bigl(d(x,w)+d(y,w)-d(x,y)\bigr).$$
+  By the triangle inequality $0\le(x|y)_w\le d(x,w)$. In a tree this is the length of the common part of the ways from $w$ to $x$ and to $y$.
+
+  Let $\delta\ge0$. The space $X$ is called *$\delta$-hyperbolic* if for all $x,y,z,w\in X$
+  $$(x|y)_w\ge\min\bigl((x|z)_w,(z|y)_w\bigr)-\delta.$$
+  If one multiplies out, this says that for all four points
+  $$d(x,y)+d(z,w)\le\max\bigl(d(x,z)+d(y,w),\;d(y,z)+d(x,w)\bigr)+2\delta.$$
+  The space is *hyperbolic* if it is $\delta$-hyperbolic for some $\delta$.
+
+  *Geodesics*
+
+  Let $L=d(x,y)$, and let $T\subseteq[0,L]$ be a set that contains $0$ and $L$ and meets every closed interval of length $1$ in $[0,L]$. A map $\gamma:T\to X$ with $\gamma(0)=x$, $\gamma(L)=y$ and $d(\gamma(s),\gamma(t))=|s-t|$ for all $s,t\in T$ is called a *geodesic* from $x$ to $y$. We say that $X$ *has geodesics* if there is one from each point to each other point. In the hyperbolic plane one takes $T=[0,L]$. In a group with a word metric one takes $T=\{0,1,\ldots,L\}$. So a group has geodesics.
+
+  *Groups*
+
+  A group $G$ with a finite generating set $S$ is called *hyperbolic* if it is a hyperbolic space with the word metric $d_S$. By [[grp.hyperbolic.invariant]] this does not depend on $S$. We write $|g|$ for $|g|_S=d_S(e,g)$ and $b(r)$ for the number of the $g\in G$ with $|g|\le r$. Left multiplication does not change distances.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.geometric.word-metric
+  capability: read
+  reason: Know the word metric of a finitely generated group.
+relations:
+- relation: illuminates
+  target: grp.hyperbolic.invariant
+  reason: There it is shown that the choice of the generators does not matter.
+parts:
+- id: geodesics
+  title: Geodesics
+- id: groups
+  title: Groups

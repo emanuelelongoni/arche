@@ -1,0 +1,53 @@
+id: x.geo.schemes.cusp.solution
+kind: solution
+cluster: geo-schemes
+status: draft
+title: One linear equation, which can be trivial
+gist: The equation for the direction has coefficients that vanish only at the cusp.
+body: |-
+  *The answer*
+
+  The dimension is $2$ for $t=0$ and $1$ for $t\ne0$, for every field $K$.
+
+  *The argument*
+
+  *Step 1.* The tangent vectors of $C$ at $P_t$ correspond to the pairs $(\alpha,\beta)\in K^2$ with $2t^3\beta=3t^4\alpha$, and this correspondence is linear. The ring map to $K$ that belongs to $P_t$ is the identity on $K$, and it induces an isomorphism $\kappa(P_t)\to K$. So $P_t$ is rational over $K$. By (b) of [[geo.schemes.nilpotent]] tangent vectors are morphisms $\operatorname{Spec}K[\varepsilon]\to C$ over $K$ with the image $P_t$. By [[geo.schemes.functor]] morphisms to $C$ over $K$ correspond to ring maps $K[x,y]/(y^2-x^3)\to K[\varepsilon]$ that are the identity on $K$. They are given by the values of $x$ and $y$, which must be $t^2+\alpha\varepsilon$ and $t^3+\beta\varepsilon$ and must satisfy the equation of $C$. Since $\varepsilon^2=0$,
+  $$(t^3+\beta\varepsilon)^2-(t^2+\alpha\varepsilon)^3=\bigl(2t^3\beta-3t^4\alpha\bigr)\varepsilon.$$
+  By the formula in (b) of the theorem $\alpha$ and $\beta$ are the values of the linear map $\ell$ at the classes of $x-t^2$ and $y-t^3$. So they depend linearly on $\ell$.
+
+  *Step 2.* The dimension is $2$ for $t=0$ and $1$ for $t\ne0$. For $t=0$ the equation is $0=0$. Let $t\ne0$. The elements $2$ and $3$ of $K$ are not both $0$, because $3-2=1$. So $2t^3$ and $3t^4$ are not both $0$, and the solutions of the linear equation form a space of dimension $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.schemes.cusp
+requires:
+- atom: geo.schemes.nilpotent
+  capability: apply
+  reason: Identify tangent vectors with solutions in dual numbers.
+- atom: geo.schemes.functor
+  capability: apply
+  reason: Write morphisms as solutions of an equation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The tangent vectors of $C$ at $P_t$ correspond to the pairs $(\alpha,\beta)\in K^2$ with $2t^3\beta=3t^4\alpha$,
+    and this correspondence is linear.
+  title: The equation for a direction
+- id: s2
+  output: The dimension is $2$ for $t=0$ and $1$ for $t\ne0$.
+  title: The dimension
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Schemes/Cusp.lean
+  declaration: Arche.Lessons.Schemes.Cusp.cusp
+  scope: 'For every field K and every t in K: the point P_t of Spec K[x,y]/(y^2 - x^3) is rational over K; l ->
+    (l(x - t^2), l(y - t^3)) is a linear isomorphism from the tangent space at P_t, the space of K-linear maps m/m^2
+    -> K, to the space of the pairs (a,b) with 2t^3 b = 3t^4 a; the dimension is 2 for t = 0 and 1 for t not 0,
+    in every characteristic. Tangent vectors are turned into morphisms from Spec K[e] by the certificate of geo.schemes.nilpotent
+    and into values of x and y in K[e] that satisfy the equation, as in the prose.'

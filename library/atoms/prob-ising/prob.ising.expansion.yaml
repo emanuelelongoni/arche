@@ -1,0 +1,21 @@
+id: prob.ising.expansion
+kind: statement
+cluster: prob-ising
+status: draft
+title: The expansion in hyperbolic tangents
+gist: Without fields the averages of products of spins are quotients of two sums over sets of pairs with prescribed
+  odd points.
+body: |-
+  Let $V$ be a finite set with an Ising model without fields, and with arbitrary real couplings $J_{xy}$. Let $t_{xy}=\tanh J_{xy}$. For a set $F$ of pairs $\{x,y\}$ of different points let $t^F$ be the product of the $t_{xy}$ over the pairs in $F$. Let $\partial F$ be the set of the points that lie in an odd number of pairs of $F$. Then for every $A\subseteq V$
+  $$\sum_\sigma\sigma^Aw(\sigma)=2^{|V|}\prod_{\{x,y\}}\cosh J_{xy}\sum_{F:\ \partial F=A}t^F.$$
+  So
+  $$\langle\sigma^A\rangle=\frac{\sum_{\partial F=A}t^F}{\sum_{\partial F=\varnothing}t^F},$$
+  and the denominator is positive.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.model
+  capability: read
+  reason: Know couplings, weights and averages.

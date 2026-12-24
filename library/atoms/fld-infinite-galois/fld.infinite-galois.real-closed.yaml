@@ -1,0 +1,31 @@
+id: fld.infinite-galois.real-closed
+kind: statement
+cluster: fld-infinite-galois
+status: draft
+title: Fields that are almost algebraically closed
+gist: If an algebraically closed field is a finite proper extension of a subfield, then the subfield behaves like
+  the real numbers.
+body: |-
+  Let $C$ be an algebraically closed field, and let $R\subsetneq C$ be a subfield with $[C:R]$ finite. Then the following hold.
+
+  (a) $R$ has characteristic $0$, $-1$ is not a square in $R$, and $C=R(i)$ with $i^2=-1$. In particular $[C:R]=2$.
+
+  (b) For every $a\ne0$ in $R$ exactly one of $a$ and $-a$ is a square in $R$. The relation $x\le y$, defined by "$y-x$ is a square in $R$", is an order of the field $R$, and it is the only one.
+
+  So $R$ is real closed. The theorem is due to Artin and Schreier.
+
+  For $C=\mathbb C$ the field $R$ need not be $\mathbb R$. Let $k$ be the field of the algebraic numbers, let $t$ be a real number that is transcendental over $k$, and extend $t$ to a transcendence basis $B$ of $\mathbb C$ over $k$ [[fld.indets.basis-test]]. The automorphism of $k(B)$ that sends $t$ to $t+i$ and fixes $k$ and all other elements of $B$ extends to an automorphism $\theta$ of $\mathbb C$, because $\mathbb C$ is an algebraic closure of $k(B)$. The field $R=\theta(\mathbb R)$ has $[\mathbb C:R]=2$ and contains $t+i$. So $R\ne\mathbb R$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.real.closed
+  capability: recognise
+  reason: See the conclusion as the definition of a real closed field.
+- atom: logic.real.orders
+  capability: read
+  reason: Know what an order of a field is.
+- atom: fld.indets.basis-test
+  capability: recognise
+  reason: Know what a transcendence basis is, for the example at the end.

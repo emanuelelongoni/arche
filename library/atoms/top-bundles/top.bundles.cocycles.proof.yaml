@@ -1,0 +1,62 @@
+id: top.bundles.cocycles.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Glue products along matrices
+gist: In frames a bundle map is a continuous family of matrices, and products over the open sets are glued by the
+  given matrices.
+body: |-
+  *The argument*
+
+  *Step 1.* If $E$ and $F$ have frames $\varphi$ and $\varphi'$ over $U$, a bundle map $\psi:E\to F$ satisfies $\psi(\varphi(x,v))=\varphi'(x,A(x)v)$ with a continuous family $A$ of matrices; and if $\psi$ is bijective on each fibre, it is an isomorphism. The column with the number $l$ of $A(x)$ is the second component of $\varphi'^{-1}(\psi(\varphi(x,e_l)))$ with the standard basis vector $e_l$. It is continuous in $x$. If $\psi$ is bijective on each fibre, all $A(x)$ are invertible. The entries of $A(x)^{-1}$ are quotients of polynomials in those of $A(x)$. So $\psi^{-1}$, which is $(x,w)\mapsto(x,A(x)^{-1}w)$ in the frames, is continuous over $U$. Around each point there is such a $U$.
+
+  *Step 2.* The frames of $E$ give exactly one cocycle. For $x\in U_i\cap U_j$ the map $v\mapsto\varphi_i(x,\cdot)^{-1}(\varphi_j(x,v))$ is linear and bijective. Let $g_{ij}(x)$ be its matrix. It is continuous in $x$ by the first step for the identity of $E$. From $\varphi_l(x,v)=\varphi_j(x,g_{jl}(x)v)=\varphi_i(x,g_{ij}(x)g_{jl}(x)v)$ we get the condition for a cocycle.
+
+  *Step 3.* Every cocycle belongs to a vector bundle with frames. The condition gives $g_{ii}=1$ and $g_{ji}=g_{ij}^{-1}$. On the disjoint union of the sets $U_i\times K^k$ let $(x,v)$ in the set with the number $j$ be equivalent to $(x,g_{ij}(x)v)$ in the set with the number $i$, if $x\in U_i\cap U_j$. By the condition this is an equivalence relation. Let $E$ be the set of the classes with the quotient topology, and let $\pi$ send the class of $(x,v)$ to $x$. The map $\varphi_i:U_i\times K^k\to\pi^{-1}(U_i)$ that sends a pair to its class is continuous and bijective. It is open: if $W\subseteq U_i\times K^k$ is open, the pairs in the set with the number $j$ whose class is in $\varphi_i(W)$ are those with $x\in U_i\cap U_j$ and $(x,g_{ij}(x)v)\in W$, and they form an open set. The fibre $\pi^{-1}(x)$ gets the structure of a vector space by $\varphi_i(x,\cdot)$, and this does not depend on $i$, because the $g_{ij}(x)$ are linear. So the $\varphi_i$ are frames, and $\varphi_j(x,v)=\varphi_i(x,g_{ij}(x)v)$.
+
+  *Step 4.* Two bundles are isomorphic if and only if their cocycles are related as in (c). Let $\varphi_i$ and $\varphi_i'$ be the frames of $E$ and $F$. If $\psi:E\to F$ is an isomorphism, let $\psi(\varphi_i(x,v))=\varphi_i'(x,a_i(x)v)$ as in the first step. Compute $\psi(\varphi_j(x,v))$ in two ways:
+  $$\varphi_i'(x,h_{ij}(x)a_j(x)v)=\varphi_j'(x,a_j(x)v)=\psi(\varphi_i(x,g_{ij}(x)v))=\varphi_i'(x,a_i(x)g_{ij}(x)v).$$
+  So $h_{ij}a_j=a_ig_{ij}$. Conversely, if the $a_i$ are given, the maps $\varphi_i(x,v)\mapsto\varphi_i'(x,a_i(x)v)$ agree over $U_i\cap U_j$ by the same computation. Together they give a bundle map that is bijective on each fibre. By the first step it is an isomorphism. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.bundles.cocycles
+requires:
+- atom: top.bundles.bundle
+  capability: apply
+  reason: Compute with frames.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $E$ and $F$ have frames $\varphi$ and $\varphi'$ over $U$, a bundle map $\psi:E\to F$ satisfies $\psi(\varphi(x,v))=\varphi'(x,A(x)v)$
+    with a continuous family $A$ of matrices; and if $\psi$ is bijective on each fibre, it is an isomorphism.
+  title: Maps in frames
+- id: s2
+  output: The frames of $E$ give exactly one cocycle.
+  title: The cocycle of a bundle
+  after:
+  - s1
+- id: s3
+  output: Every cocycle belongs to a vector bundle with frames.
+  title: The bundle of a cocycle
+- id: s4
+  output: Two bundles are isomorphic if and only if their cocycles are related as in (c).
+  title: Isomorphic bundles
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The map is bijective on each fibre
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/VectorBundles/Cocycles.lean
+  declaration: Arche.Lessons.VectorBundles.Cocycles.cocycles
+  scope: 'Parts (a), (b) and (c) for bundles over any topological space, over ℝ or ℂ. A bundle is a family of finite-dimensional
+    vector spaces with a topology on the disjoint union of the fibres and local frames that are homeomorphisms,
+    so the rank may vary (Shared.lean). The four steps are followed: continuous matrices in frames with the inverse
+    by the adjugate, the cocycle of the identity, the quotient of the disjoint union of the sets U_i × K^k with
+    the frames shown to be open, and the comparison of two cocycles.'

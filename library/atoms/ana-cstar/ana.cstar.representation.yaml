@@ -1,0 +1,24 @@
+id: ana.cstar.representation
+kind: statement
+cluster: ana-cstar
+status: draft
+title: Every C*-algebra is an algebra of operators
+gist: An abstract C*-algebra can be placed inside the bounded operators of a Hilbert space without changing any
+  norm.
+body: |-
+  (Gelfand and Naimark) Let $A$ be a $C^*$-algebra. Then there are a Hilbert space $H\ne0$ and a representation $\pi$ of $A$ on $H$ with
+  $$\|\pi(a)\|=\|a\|\qquad\text{for all }a\in A.$$
+  So $A$ is isomorphic to the algebra $\pi(A)$ of bounded operators on $H$. This algebra is closed for the operator norm, and it contains with $T$ also the adjoint $T^*$.
+
+  If $A$ has finite dimension, then $H$ can be chosen with finite dimension.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.banach-algebras.states
+  capability: read
+  reason: Know representations and the Hilbert space of a state.
+- atom: ana.cstar.enough-states
+  capability: read
+  reason: Know that there are enough states.

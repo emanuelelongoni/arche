@@ -1,0 +1,24 @@
+id: ring.differentials.regular
+kind: statement
+cluster: ring-differentials
+status: draft
+title: The dimension of the cotangent space
+gist: The maximal ideal modulo its square is a vector space whose dimension is at least that of the ring, with equality
+  for regular rings.
+body: |-
+  Let $R$ be a commutative Noetherian ring with exactly one maximal ideal $\mathfrak m$, and let $k=R/\mathfrak m$. Then $\mathfrak m/\mathfrak m^2$ is a vector space over $k$, the *cotangent space*.
+
+  (a) Elements $x_1,\ldots,x_r\in\mathfrak m$ generate $\mathfrak m$ if and only if their classes generate $\mathfrak m/\mathfrak m^2$. So $\dim_k\mathfrak m/\mathfrak m^2$ is the smallest number of generators of $\mathfrak m$.
+
+  (b) $\dim_k\mathfrak m/\mathfrak m^2\ge\dim R$, and equality holds if and only if $R$ is regular.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.dimension.regular
+  capability: read
+  reason: Know regular local rings.
+- atom: ring.dimension.height
+  capability: read
+  reason: Know the bound for the height of an ideal with a given number of generators.

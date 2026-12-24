@@ -1,0 +1,36 @@
+id: ana.cstar.false-bicommutant.witness
+kind: witness
+cluster: ana-cstar
+status: draft
+title: Matrices that vanish on one coordinate
+gist: The diagonal matrices with second entry zero have a bicommutant that also contains the identity.
+body: |-
+  Let $H=\mathbb C^2$, and let $M$ be the set of all matrices $\begin{pmatrix}s&0\\0&0\end{pmatrix}$ with $s\in\mathbb C$. It is closed under sums, products, adjoints and multiples.
+
+  *The bicommutant is larger*
+
+  The identity matrix commutes with every matrix, so it is in $M''$. It is not in $M$. So $M''\ne M$.
+
+  *What the bicommutant is*
+
+  A matrix $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ commutes with $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ if and only if $b=c=0$. So $M'$ consists of the diagonal matrices. A matrix that commutes with all diagonal matrices is diagonal, and diagonal matrices commute with each other. So $M''=M'$ is the set of all diagonal matrices. It is the set of all sums of an element of $M$ and a multiple of the identity.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.cstar.false-bicommutant
+requires:
+- atom: ana.cstar.false-bicommutant
+  capability: read
+  reason: Know the claim that is tested.
+parts:
+- id: the-bicommutant-is-larger
+  title: The bicommutant is larger
+- id: what-the-bicommutant-is
+  title: What the bicommutant is
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/FalseBicommutant.lean
+  declaration: Arche.Lessons.CStarAlgebras.FalseBicommutant.witness
+  scope: The operators on C^2 given by the matrices (s, 0; 0, 0) satisfy the hypotheses of the claim; 1 is in M''
+    and not in M; M' and M'' are both the set of the diagonal matrices, which are the sums of an element of M and
+    a multiple of 1.

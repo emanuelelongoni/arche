@@ -4,7 +4,7 @@
 const SITE = "https://www.arche.academy";
 const STORE = "arche-teaching-prototype";
 const mem = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
-mem.piles = mem.piles || {}; mem.answers = mem.answers || {};
+mem.piles = mem.piles || {}; mem.answers = mem.answers || {}; mem.log = mem.log || []; mem.seen = mem.seen || {};
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(mem)); } catch { /* private window: nothing is kept */ } };
 
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
@@ -23,14 +23,19 @@ function tx(src) {
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
   return s.replace(/\u0001(\d+)\u0001/g, (_, i) => kept[i]);
 }
-// Paragraphs, lists and quotations.
+const fig = (name) => `<span class="figure">${TEXT.figures[name] || ""}</span>`;
+// Paragraphs, lists, quotations, and pictures by name.
 function md(src) {
   return src.trim().split(/\n\s*\n/).map((b) => {
+    const f = b.match(/^!\[([\w-]+)\]$/); if (f) return fig(f[1]);
     if (/^> /.test(b) || b === ">") return `<blockquote>${tx(b.replace(/^> ?/gm, ""))}</blockquote>`;
     if (/^(- |\d+\. )/.test(b)) { const t = b[0] === "-" ? "ul" : "ol"; return `<${t}>${b.split(/\n(?=- |\d+\. )/).map((l) => `<li>${tx(l.replace(/^(- |\d+\. )/, ""))}</li>`).join("")}</${t}>`; }
     return `<p>${tx(b)}</p>`;
   }).join("");
 }
+// A note in the margin, beside the line where it stands in the text. `own` is a note that a phrase of the text calls.
+const side = (src, own) => `<span class="side${own ? "" : " teach"}" role="note">${src.trim().replace(/^!\[([\w-]+)\]\s*/, (_, n) => fig(n)).split(/(?<=<\/svg>\s*<\/span>)|\n\s*\n/).filter((t) => t.trim()).map((t) => (t.startsWith("<span") ? t : `<span class="p">${tx(t.trim())}</span>`)).join("")}</span>`;
+
 // For the options of a select, which can hold no typeset mathematics.
 const flat = (s) => s.replace(/\$/g, "").replace(/\\,/g, " ").replace(/\\pi/g, "π").replace(/\\mathbb\{(\w)\}/g, "$1");
 
@@ -43,18 +48,51 @@ function fromCheck(name) {
   return { ...base, form: "order", items: c.order.items, key: c.order.answer };
 }
 
+const YESNO = ["Yes", "No", "Not sure"];
+// The words of a family with one of its cases. A brace that is no slot, as in ^{-1}, stays.
+const fill = (t, s) => t.replace(/\{([A-Za-z]+)\}/g, (m, k) => (k in s ? s[k] : m));
+const rand = (list) => list[Math.floor(Math.random() * list.length)];
+const mixed = (list) => list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+
+// A drill whose numbers change: one of the cases that Lean has written, not met before as long as there are any.
+function deal(name) {
+  const f = DRILLS.families[name], met = (mem.seen[name] = mem.seen[name] || []);
+  let left = f.cases.filter((c) => !met.includes(c.case));
+  if (!left.length) { met.length = 0; left = f.cases; }
+  if (f.draw === "variant") { const v = rand([...new Set(left.map((c) => c.variant))]); left = left.filter((c) => c.variant === v); }
+  const c = rand(left); met.push(c.case);
+  const say = (t) => fill(typeof t === "string" ? t : t[c.variant], c.slots);
+  return card({ ...f, question: [say(f.question), (f.world_notes || {})[c.world], f.question_end].filter(Boolean).join(" "), explanation: say(f.explanation),
+    options: c.options || f.options, notes: c.notes, rows: f.rows && f.rows.map((t) => fill(t, c.slots)), answer: c.answer }, { drill: name, case: c.case });
+}
+// A drill of the library, in the words of this file.
+function card(d, from) {
+  const c = { from, q: d.question, why: d.explanation, options: d.options, notes: d.notes, many: d.many, lines: d.lines, make: d.make, key: d.answer, form: d.form };
+  if (d.form === "numbers") return { ...c, form: "num", rows: d.rows.map((label, i) => ({ label, key: d.answer[i] })) };
+  if (d.form === "tool") return { ...c, form: "choice", q: d.question + " Which fact opens this?" };
+  if (d.form === "yesno") return { ...c, options: YESNO, key: d.answer ? 0 : 1 };
+  return { ...c, wide: d.many && d.options && d.options.length > 5 };
+}
+function drill(entry) {
+  if (entry.family) return deal(entry.family);
+  if (entry.check) return { ...fromCheck(entry.check.split(".").pop()), from: { drill: entry.check } };
+  const id = entry.id || entry.use; return card(DRILLS.items[id], { drill: id });
+}
+
 /* One exercise. done(result) is called once with "right", "helped" or "wrong". */
 function exercise(card, done) {
   const box = el("div", "ex"), work = el("div", "work"), act = el("div", "act"), after = el("div", "after");
   after.hidden = true; after.setAttribute("aria-live", "polite");
   box.append(el("div", "q", md(card.q)), work, act, after);
-  let over = false, read = () => null, mark = () => {};
+  let over = false, read = () => null, mark = () => {}, given = () => null;
   const finish = (result, extra = "") => {
     if (over) return; over = true;
+    if (card.from) { mem.log.push({ ...card.from, result, given: result === "helped" ? null : given(), at: Date.now() }); mem.log.splice(0, mem.log.length - 1000); save(); }
     mark(result);
     work.querySelectorAll("button,input,select").forEach((x) => (x.disabled = true));
     act.remove(); after.hidden = false;
     const word = { right: "Right.", wrong: "Not yet.", helped: "The answer." }[result];
+    box.classList.add("over");
     after.innerHTML = `<p><span class="verdict ${result}">${word}</span> ${extra ? tx(extra) : ""}</p>${md(card.why || "")}`;
     done(result);
   };
@@ -63,6 +101,11 @@ function exercise(card, done) {
   const ready = () => (go.disabled = !read());
   act.append(go, btn("Show me", "link", () => finish("helped")));
 
+  // Yes, no, or not sure: one press, and the answer opens.
+  if (card.form === "yesno") {
+    act.remove();
+    work.append(bubble((i) => { given = () => i; finish(i === 2 ? "helped" : i === card.key ? "right" : "wrong", i === 2 ? `${YESNO[card.key]}.` : ""); }, card.key));
+  }
   if (card.form === "choice") {
     const brief = card.options.every((o) => flat(o).length < 16);
     const list = el("div", "opts" + (card.wide ? " wide" : brief && !card.short ? " two" : card.short ? " short" : "")), on = new Set(), keys = [].concat(card.key);
@@ -75,6 +118,7 @@ function exercise(card, done) {
     });
     if (card.many && !/Select all|Mark every/.test(card.q)) work.append(el("p", "tip", "Mark all that apply."));
     work.append(list);
+    given = () => [...on];
     read = () => on.size && { ok: on.size === keys.length && keys.every((k) => on.has(k)), say: !card.many && card.notes ? card.notes[[...on][0]] : "" };
     mark = () => bs.forEach((b, i) => { if (keys.includes(i)) b.classList.add("key"); else if (on.has(i)) b.classList.add("miss"); });
   }
@@ -85,6 +129,7 @@ function exercise(card, done) {
       n.addEventListener("keydown", (e) => { if (e.key === "Enter" && !go.disabled) go.click(); });
       l.append(el("span", "", t), n); work.append(l); return n;
     });
+    given = () => ins.map(val);
     const val = (n) => parseInt(n.value.replace(/[−–]/g, "-").trim(), 10);
     read = () => ins.every((n) => !Number.isNaN(val(n))) && { ok: ins.every((n, i) => val(n) === card.rows[i].key) };
     mark = (res) => ins.forEach((n, i) => { const ok = val(n) === card.rows[i].key; n.classList.add(ok ? "key" : "miss"); if (!ok) n.after(el("span", "true", tx(`$${card.rows[i].key}$`))); });
@@ -114,6 +159,7 @@ function exercise(card, done) {
     let at = -1;
     const ol = el("ol", "lines"), bs = card.lines.map((t, i) => { const li = el("li"), b = btn(t, "opt line", () => { at = i; bs.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); ready(); }); b.setAttribute("aria-pressed", "false"); li.append(b); ol.append(li); return b; });
     work.append(ol);
+    given = () => at;
     read = () => at >= 0 && { ok: at === card.key, say: at < card.key ? "That line is sound." : at > card.key ? "That line follows from the ones before it. The fault is earlier." : "" };
     mark = () => { bs[card.key].classList.add("key"); if (at >= 0 && at !== card.key) bs[at].classList.add("miss"); };
   }
@@ -122,6 +168,17 @@ function exercise(card, done) {
     read = m.read;
   }
   return box;
+}
+
+// The small bubble for a yes or no. What is pressed stays, and the right one is ringed.
+function bubble(then, key) {
+  const b = el("div", "bubble"); b.setAttribute("role", "group"); b.setAttribute("aria-label", "Your answer");
+  const bs = YESNO.map((t, i) => btn(t, i === 2 ? "unsure" : "", () => {
+    bs.forEach((x, j) => { x.setAttribute("aria-pressed", j === i); x.disabled = true; if (j === key) { x.classList.add("key"); x.setAttribute("aria-label", t === YESNO[j] ? `${YESNO[j]}, right` : `${YESNO[j]}, the answer`); } else if (j === i && i !== 2) x.classList.add("miss"); });
+    then(i);
+  }));
+  bs.forEach((x) => { x.setAttribute("aria-pressed", "false"); b.append(x); });
+  return b;
 }
 
 /* Things to make. Any answer that has the property is right; the computer tests it. */
@@ -135,6 +192,7 @@ function tilings(S) { // four translates of S that cover Z/12, or null
   };
   return go(new Set(), []);
 }
+const set = (S) => `\\lbrace ${S.join(", ")} \\rbrace`;
 const isSub12 = (S) => S.includes(0) && S.every((a) => S.every((b) => S.includes((a - b + 12) % 12)));
 function clock(work, onChange, start = [0]) {
   const S = new Set(start), row = el("div", "clock");
@@ -188,18 +246,18 @@ const MAKE = {
 
 /* A pile: one exercise at a time, the next one behind it. A circle is full when the exercise was
    right without help, half when it needed help or missed. When the pile is done it closes to a line. */
-function pile(p) {
-  const st = (mem.piles[p.stack] = mem.piles[p.stack] || { r: [] }), box = el("section", "pile");
+function pile(name) {
+  const p = DRILLS.piles[name], need = p.show, st = (mem.piles[name] = mem.piles[name] || { r: [] }), box = el("section", "pile");
   const head = el("header"), dots = el("span", "dots"), slot = el("div", "slot"), foot = el("div", "next");
-  head.append(el("span", "about", tx(p.about)), dots); box.append(head, slot, foot);
-  const first = p.first || [], more = p.more || [];
-  const card = (n) => { const c = n < first.length ? first[n] : more.length ? F[more[(n - first.length) % more.length]]() : first[n % first.length]; return typeof c === "function" ? c() : c; };
+  head.append(el("span", "about", tx(p.title)), dots); box.append(head, slot, foot);
+  const first = p.items.filter((x) => !x.family), more = p.items.filter((x) => x.family);
+  const card = (n) => drill(n < first.length ? first[n] : more.length ? more[(n - first.length) % more.length] : first[n % first.length]);
   const circles = () => {
-    const n = Math.max(p.need, st.r.length);
+    const n = Math.max(need, st.r.length);
     dots.innerHTML = [...Array(Math.min(n, 12)).keys()].map((i) => `<i class="${st.r[i] ? (st.r[i] === "right" ? "full" : "half") : ""}"></i>`).join("");
     dots.setAttribute("role", "img");
-    dots.setAttribute("aria-label", `${st.r.length} of ${p.need} done, ${st.r.filter((x) => x === "right").length} without help`);
-    box.classList.toggle("last", !more.length && st.r.length >= p.need - 1);
+    dots.setAttribute("aria-label", `${st.r.length} of ${need} done, ${st.r.filter((x) => x === "right").length} without help`);
+    box.classList.toggle("last", !more.length && st.r.length >= need - 1);
   };
   const shut = () => {
     slot.innerHTML = ""; foot.innerHTML = ""; box.classList.add("shut");
@@ -209,13 +267,13 @@ function pile(p) {
     foot.innerHTML = ""; slot.innerHTML = "";
     slot.append(exercise(card(n), (res) => {
       if (!again) { st.r.push(res); st.last = Date.now(); save(); circles(); }
-      const done = again ? n + 1 >= first.length : st.r.length >= p.need;
+      const done = again ? n + 1 >= first.length : st.r.length >= need;
       if (!done || more.length) foot.append(btn(done ? "Another one" : "Next", done ? "link" : "go", () => { deal(n + 1, again); slot.querySelector(".q").scrollIntoView({ block: "nearest" }); }));
       if (done) foot.append(btn("Close", "go", shut));
     }));
   };
   circles();
-  st.r.length >= p.need ? shut() : deal(st.r.length);
+  st.r.length >= need ? shut() : deal(st.r.length);
   return box;
 }
 

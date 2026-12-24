@@ -1,21 +1,8 @@
-"""Work the exercises out a second time, from the definitions, with none of the page's own code.
+"""Work out a second time, from the definitions, what the prototype's prose says about finite groups and counts.
 
-    python3 check.py        needs node, which only prints the exercises as the page makes them
+    python3 check.py        the drills have their own second computation: python3 tools/drills.py
 """
 import itertools as it
-import json
-import math
-import pathlib
-import subprocess
-
-HERE = pathlib.Path(__file__).parent
-N = 300
-JS = """
-globalThis.G=require('./groups.js');const F=require('./families.js');
-const out=[];for(const k in F)for(let i=0;i<%d;i++){const c=F[k]();out.push({k,key:c.key,rows:c.rows&&c.rows.map(r=>r.key),options:c.options,data:c.data});}
-process.stdout.write(JSON.stringify(out));
-""" % N
-cards = json.loads(subprocess.check_output(["node", "-e", JS], cwd=HERE))
 
 # Permutations as tuples of images of 0, 1, …; mul(a, b) does b first.
 mul = lambda a, b: tuple(a[b[i]] for i in range(len(b)))
@@ -37,76 +24,9 @@ GROUPS = {"S3": S(3), "S4": S(4), "A4": {p for p in S(4) if sign(p) == 1},
           "D4": {p for p in S(4) if all((p[i] - p[(i + 1) % 4]) % 4 in (1, 3) for i in range(4))}}
 
 
-def tex(p):
-    out, seen = "", set()
-    for i in range(len(p)):
-        c, j = [], i
-        while j not in seen:
-            seen.add(j); c.append(str(j + 1)); j = p[j]
-        if len(c) > 1:
-            out += "(" + "\\,".join(c) + ")"
-    return out or "e"
-
-
 def subgroup(H, G):
     return H <= G and all(mul(a, inv(b)) in H for a in H for b in H)
 
-
-T = lambda xs: {tuple(x) for x in xs}
-count = {}
-for c in cards:
-    k, d = c["k"], c["data"]
-    key = set(c["key"]) if isinstance(c.get("key"), list) else c.get("key")
-    if "H" in d:
-        G, H = GROUPS[d["name"]], T(d["H"])
-        assert subgroup(H, G) and 1 < len(H) < len(G)
-    if k == "members":
-        g = tuple(d["g"])
-        C = {mul(g, h) if d["side"] == "left" else mul(h, g) for h in H}
-        assert {c["options"][i].strip("$") for i in key} == {tex(x) for x in C} and len(c["options"]) == len(G)
-    elif k == "count":
-        H = {x for x in range(d["n"]) if x % d["d"] == 0}
-        cs = {frozenset((x + h) % d["n"] for h in H) for x in range(d["n"])}
-        assert c["rows"] == [len(cs), len(H)]
-    elif k == "same":
-        a, b = tuple(d["a"]), tuple(d["b"])
-        assert ({mul(a, h) for h in H} == {mul(b, h) for h in H}) == (key == 0)
-    elif k == "apart":
-        g = tuple(d["g"])
-        sets = [{mul(g, h) for h in H}, {mul(h, g) for h in H}, {mul(mul(g, h), inv(g)) for h in H}]
-        shown = [set(o.strip("$").replace("\\lbrace ", "").replace(" \\rbrace", "").split(", ")) for o in c["options"]]
-        want = {tex(x) for x in sets[d["want"]]}
-        assert [s == want for s in shown] == [i == key for i in range(3)]
-    elif k == "relation":
-        n, R = d["n"], {(a, b) for a in range(6) for b in range(6) if (b - a) % 6 in d["S"]}
-        holds = [all((a, a) in R for a in range(n)), all((b, a) in R for a, b in R), all((a, z) in R for a, b in R for y, z in R if b == y)]
-        assert key == ({i for i in range(3) if holds[i]} or {3}), d
-    elif k == "missed":
-        f = [i // d["m"] for i in range(d["m"] * d["im"])]
-        assert c["rows"] == [d["im"] + d["miss"] - len(set(f))]
-    elif k == "uniform":
-        n = d["n"]
-        if "prime to" in d["text"]:
-            dom, f = [x for x in range(1, n) if math.gcd(x, n) == 1], lambda x: x * x % n
-        elif "x^2" in d["text"]:
-            dom, f = range(n), lambda x: x * x % n
-        else:
-            dom, f = range(n), lambda x: d["k"] * x % n
-        vals = [f(x) for x in dom]
-        assert (len({vals.count(v) for v in vals}) == 1) == (key == 0)
-    elif k == "squeeze":
-        ok = {m for m in range(1, d["n"] + 1) if d["n"] % m == 0 and m % d["a"] == 0 and m % d["b"] == 0}
-        assert {int(c["options"][i].strip("$")) for i in key} == ok
-    elif k == "tower":
-        a, b = d["a"], d["b"]
-        assert c["rows"] == [len({x % (a * b) for x in range(-300, 300) if x % a == 0}), len({x % (a * b) for x in range(-300, 300) if x % a == 1 % a})]
-    elif k == "place":
-        t, h = c["rows"]
-        assert t in d["T"] and h % d["m"] == 0 and t + h == d["g"] and len({x % d["m"] for x in d["T"]}) == len(d["T"]) == d["m"]
-    else:
-        raise SystemExit("no check for " + k)
-    count[k] = count.get(k, 0) + 1
-print(len(cards), "generated exercises agree:", ", ".join(count))
 
 # What the fixed texts say about finite groups.
 S3, S4, A4, e3 = GROUPS["S3"], GROUPS["S4"], GROUPS["A4"], (0, 1, 2)

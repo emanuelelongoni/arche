@@ -4,9 +4,9 @@ piles:
   title: Cosets by hand
   show: 4
   place: after the statement "The sets we are looking at"
-  note: 'The opening gives the three sets without the work. A learner nods, and discovers the order of composition
-    only when an exercise goes wrong three pages later. Two minutes of multiplying here prevents that. The second
-    card is about the commonest wrong picture: that cosets are smaller subgroups.'
+  note: '*By hand, once.* The three sets above were given without the work. Do one yourself, now: the order of composition
+    is better met here than three pages on. The second question is about the commonest wrong picture, that cosets
+    are smaller subgroups.'
   items:
   - id: dev.grp.cosets.lagrange.equal-cosets/coset-by-hand
     marks:
@@ -89,8 +89,8 @@ piles:
   title: What needs a subgroup
   show: 2
   place: after the question "And what about H?"
-  note: 'The pairing $h \mapsto gh$ is easy to follow and easy to misplace. The second card asks for the same idea
-    with neither coset at $e$, where the side on which one multiplies begins to matter.'
+  note: '*On which side?* That $h \mapsto gh$ can be undone is easy to follow, and easy to misplace. In the second
+    question neither coset is at $e$, and then the side on which one multiplies begins to matter.'
   items:
   - check: dev.grp.cosets.lagrange.equal-cosets.check-04
     marks:
@@ -135,9 +135,8 @@ piles:
   title: Make one yourself
   show: 2
   place: after the live translates
-  note: 'The live figure asks the learner to choose a set, but gives them no reason to choose one rather than another.
-    A task supplies the reason. It also heads off a wrong conclusion the text invites: that sets which are no subgroups
-    can never tile.'
+  note: '*Now with a purpose.* A set chosen at random shows little. A task gives a reason to choose, and this one
+    also corrects a hasty conclusion: that a set which is no subgroup can never tile.'
   items:
   - id: dev.grp.cosets.lagrange.equal-cosets/make-a-tile
     marks:
@@ -154,9 +153,10 @@ piles:
     question: 'Find a set $S$ of three elements of $\mathbb{Z}/12$, containing $0$, that is *not* a subgroup, and
       four of whose translates still cover $\mathbb{Z}/12$ without overlap.'
     make: tile
-    explanation: '$\lbrace 0, 1, 2 \rbrace$, moved by $0, 3, 6, 9$, does it. So *some* translates of $S$ may cut
-      the group neatly although $S$ is no subgroup. What only a subgroup can do, among the sets that contain $0$,
-      is this: *any* two of its translates are equal or apart, with nothing to choose.'
+    explanation: |-
+      $\lbrace 0, 1, 2 \rbrace$, moved by $0, 3, 6, 9$, does it. So *some* translates of $S$ may cut the group neatly although $S$ is no subgroup. What only a subgroup can do, among the sets that contain $0$, is this: *any* two of its translates are equal or apart, with nothing to choose.
+
+      ![tiles]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
@@ -191,10 +191,9 @@ piles:
   title: One product decides
   show: 5
   place: after "Until now all we had asked of H"
-  note: The criterion is the tool that every later page uses. It has to become quick, and the inverse has to land
-    on the correct side without thought. This is the one place in the reading where repetition is the point, so
-    it gets the longest pile. When the test on the wrong side would have given the other answer, the explanation
-    says so.
+  note: '*This one has to become quick.* Every later page uses the criterion, and the inverse should land on the
+    right side without thought. It is the one place in this reading where repetition is the point. Where the test
+    on the other side would have misled you, the answer says so.'
   items:
   - check: dev.grp.cosets.lagrange.equal-cosets.check-02
     marks:
@@ -208,6 +207,9 @@ piles:
   title: What do the elements of a coset share?
   show: 4
   place: after the pile "criterion" and the passage on circles
+  note: '*With less help each time.* The circles were done for you. Here the group changes and the work is the same:
+    turn “$a^{-1}b \in H$” into a question that $a$ and $b$ answer separately. A question with answers is a map,
+    and its fibres are the cosets. That is where the next section begins.'
   items:
   - id: dev.grp.cosets.lagrange.equal-cosets/share-determinant
     marks:
@@ -304,8 +306,10 @@ piles:
     - 'Look at what $a^{-1}b$ does to $4$.'
     - 'That is the criterion for $H = A_4$.'
     answer: 1
-    explanation: '$a^{-1}b$ fixes $4$ exactly when $b(4) = a(4)$. So the four cosets are four answers to one question:
-      where does $4$ go?'
+    explanation: |-
+      $a^{-1}b$ fixes $4$ exactly when $b(4) = a(4)$. So the four cosets are four answers to one question: where does $4$ go?
+
+      ![where4]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ReadingShare.lean
@@ -338,8 +342,10 @@ piles:
     - 'Then both cosets are $H$. The other cosets are missed.'
     - 'Try $v = (1, 0)$ and $w = (2, 0)$: their difference is $(1, 0)$.'
     answer: 1
-    explanation: '$w - v$ is on the line exactly when $y - 2x$ takes the same value at both. The cosets are the
-      lines parallel to $H$.'
+    explanation: |-
+      $w - v$ is on the line exactly when $y - 2x$ takes the same value at both. The cosets are the lines parallel to $H$.
+
+      ![line]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ReadingShare.lean
@@ -351,8 +357,8 @@ piles:
   title: Find the line that fails
   show: 2
   place: after "The short proof is a good one"
-  note: The passage above has just shown how to test a proof on a case where its conclusion is false. Here the learner
-    does the same to two proofs that look sound. Both faults are ones that learners really make.
+  note: '*Try a proof where its conclusion is false.* You have just seen this done once. Both proofs here look sound,
+    and both faults are ones that people really make.'
   items:
   - id: dev.grp.cosets.lagrange.equal-cosets/fault-closed-is-not-enough
     marks:
@@ -402,8 +408,10 @@ piles:
     - 'Since $h$ is in $H$, it is absorbed: $Hah = Ha$.'
     - 'So $Hb = Ha$.'
     answer: 2
-    explanation: '$H$ absorbs only what stands next to it, and here $a$ is in the way. With $H = \lbrace e, (1\,2)
-      \rbrace$, $a = (1\,3)$ and $b = (1\,2\,3)$ in $S_3$, the left cosets are equal and the right ones are not.'
+    explanation: |-
+      $H$ absorbs only what stands next to it, and here $a$ is in the way. With $H = \lbrace e, (1\,2) \rbrace$, $a = (1\,3)$ and $b = (1\,2\,3)$ in $S_3$, the left cosets are equal and the right ones are not.
+
+      ![sides]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
@@ -415,8 +423,8 @@ piles:
   title: Three properties, three conditions
   show: 3
   place: after "The work has not gone away"
-  note: One example of a broken property does not teach which condition pays for which property. Several sets do,
-    when each breaks a different one.
+  note: |-
+    *Which pays for which?* One broken example does not show it. Several do, when each breaks a different property.
   items:
   - check: dev.grp.cosets.lagrange.equal-cosets.check-03
     marks:
@@ -429,8 +437,9 @@ piles:
   title: Counting by fibres
   show: 3
   place: after the statement "Counting by uniform fibres"
-  note: 'The rule is short, so it seems to be known. Two things go wrong when it is used: counting $Y$ in place
-    of the image, and assuming equal fibres because the map has a tidy formula.'
+  note: |-
+    ![uneven]
+    *Short, so it seems known.* Two things go wrong when the rule is used: one counts $Y$ in place of the image, or takes equal fibres for granted because the map has a tidy formula. Here nothing can be multiplied; one can only add $1 + 4 + 2$.
   items:
   - family: missed
   - family: uniform
@@ -438,14 +447,18 @@ piles:
   title: What orders are left?
   show: 3
   place: after Lagrange's theorem and the passage on prime order
+  note: |-
+    ![divisors]
+    *Collect conditions until few numbers are left.* The divisors of $24$; the marked ones are multiples of both $4$ and $6$. An order that has to be such a number has only two choices.
   items:
   - family: squeeze
 - name: index-two
   title: What was special about two?
   show: 2
   place: after the statement "A divisor without a subgroup"
-  note: 'The learner can check every line of this argument and still not see what carries it. Changing the two to
-    a three is the quickest way to find out. The true statement for index $n$ is among the problems.'
+  note: '*Change the number.* One can check every line of the argument above and still not see what carries it.
+    Putting three in the place of two is the quickest way to find out. The true statement for index $n$ is among
+    the problems.'
   items:
   - id: dev.grp.cosets.lagrange.equal-cosets/cube-outside
     marks:
@@ -492,8 +505,10 @@ piles:
     - ''
     - They have, for any index.
     answer: 1
-    explanation: With two cosets, not being one of them means being the other. With three there is a choice. The
-      proof used the number two in the word “so”.
+    explanation: |-
+      With two cosets, not being one of them means being the other. With three there is a choice. The proof used the number two in the word “so”.
+
+      ![twothree]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
@@ -505,8 +520,8 @@ piles:
   title: Which coset, and where in it
   show: 3
   place: after "this is division with remainder"
-  note: Most learners expect the transversal to be the remainders. The generated sets are deliberately odd ones,
-    so that the definition has to be used.
+  note: '*Any choice will do.* Most of us expect $T$ to be the remainders. The sets here are odd ones on purpose,
+    so that only the definition helps.'
   items:
   - check: dev.grp.cosets.lagrange.equal-cosets.check-07
     marks:
@@ -520,6 +535,7 @@ piles:
   title: Without finiteness
   show: 1
   place: after "Can the sizes still tell us the index"
+  note: '*What survives?* Go through what we proved and ask of each fact whether it counts anything.'
   items:
   - check: dev.grp.cosets.lagrange.equal-cosets.check-08
     marks:
@@ -532,6 +548,8 @@ piles:
   title: A cut inside a cut
   show: 2
   place: after the tower law
+  note: '*The copy brings its cut along.* It is tempting to think that only $H$ itself is cut evenly by the cosets
+    of $K$. You will be asked about another coset, too.'
   items:
   - check: dev.grp.cosets.lagrange.equal-cosets.check-09
     marks:

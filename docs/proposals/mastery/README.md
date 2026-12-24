@@ -1,6 +1,6 @@
 # What helps a learner here? One reading and six connected pages
 
-A teaching prototype by Opus 5.6, 24 December 2026. It asks what a learner needs at each place of a reading, and on a level-0 page to which they may have come from anywhere. To study it, open `prototype/index.html` through a local web server. *Teacher's notes*, at the top, shows why each thing stands where it stands.
+A teaching prototype by Opus 5.6, 24 December 2026. It asks what a learner needs at each place of a reading, and on a level-0 page to which they may have come from anywhere. To study it, open `prototype/index.html` through a local web server. The notes in the margin say why each thing stands where it stands.
 
 It replaces the comparison of three page designs that stood here first (in the history of this branch).
 
@@ -11,6 +11,16 @@ It replaces the comparison of three page designs that stood here first (in the h
 - Written input is received and stored in one way on the whole platform. That is the component `Answer` of the site (PR 1219); what is used here is a stand-in with the same sizes (`line`, `short`, `proof`), the same kind of ids and the same data, `{source, hand}`.
 - Level-0 pages need the techniques, a comparison of the proofs, and related concepts sorted by kind. Definitions need the reason why they are right, and how one may find them.
 - Drills inside a reading take little height: the next one lies behind the present one, and small circles show how many are done.
+
+Later the same day, after studying the prototype:
+
+- Every reading is written together with such drills. Everything is certified in Lean and reviewed by GPT-6.3 Astra.
+- Everything is illustrated.
+- Teaching notes are always on, as sidenotes.
+- Drills carry marks that the reader does not see, for later personalisation.
+- A question answered by yes or no gets a bubble with yes, no and not sure, and shows the answer only when pressed. Only where that is natural.
+
+The drills therefore live in the library now, in [library/drills](../../../library/drills/README.md), and the rules for writers in [library/developments/README.md](../../../library/developments/README.md).
 
 ## The reading
 
@@ -70,10 +80,11 @@ Coset, same size, when equal, partition, uniform fibres, Lagrange. They need eac
 
 ## What was checked, and what was not
 
-`prototype/check.py` works out again, with its own code, 300 exercises from each of the ten generated families, 22 further statements about finite groups and counts, and the tilings of $\mathbb{Z}/12$. All agree. All exercises were answered once through the page itself.
-
-Not checked by anyone else: the added mathematics, which needs the independent review, and Lean certificates, which none of the additions has. The remark that 72 is the smallest $n$ for which the tiling question has the answer no is quoted, not proved.
+- **Lean.** All 41 fixed drills, the 10 families with changing numbers (1848 cases) and the 25 claims in [claims.yaml](claims.yaml) have certificates in `lean/Arche/Drills/`, written by Opus 5.6 subagents. Each `scope` says what the theorem covers. The printed text of a case is not part of a theorem.
+- **A second computation.** `tools/drills.py` works out every case again from the definitions. `prototype/check.py` does so for 22 statements in the prose and for the tilings of $\mathbb{Z}/12$.
+- **On the page.** Every fixed drill and 1846 of the 1848 cases were answered through the page, at 1280 and at 390 pixels, and every key was accepted.
+- **Not done.** Nobody but the writer and its subagents has read the mathematics: the independent review is open. No learner has tried it. That 72 is the smallest $n$ for which the tiling question has the answer no is quoted, not proved.
 
 ## Files
 
-`reading.js` what is added to the reading and why; `assignments.js` the end of the inquiry; `pages.js` the six pages; `families.js` exercises with changing numbers; `engine.js` the exercise, the pile, the input; `app.js` the rooms; `text.js` written by `build.py`; `check.py` the second computation.
+`claims.yaml` the claims of the prose; in `prototype/`: `reading.js` what is added to the reading; `assignments.js` the end of the inquiry; `pages.js` the six pages; `engine.js` the exercise, the pile, the bubble, the input; `app.js` the rooms and the margin; `text.js` and `drills.js` written by `build.py`; `check.py` the second computation for the prose. The figures are drawn by `tools/drill_figures.py`.

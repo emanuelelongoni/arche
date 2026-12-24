@@ -3,13 +3,15 @@ piles:
 - name: use
   title: What orders are left?
   show: 4
+  note: |-
+    ![divisors]
+    *Collect conditions until few numbers are left.* The divisors of $24$; the marked ones are multiples of both $4$ and $6$.
   items:
   - family: squeeze
 - name: limits
   title: What it does not say
   show: 4
-  note: The theorem is so convenient that it is quoted for things it does not say. These four are the ones that
-    turn up in written work.
+  note: '*It is quoted for things it does not say,* because it is so convenient. These four turn up in written work.'
   items:
   - id: grp.cosets.lagrange/twelve-and-six
     marks:
@@ -119,6 +121,8 @@ piles:
 - name: carry
   title: Which proof would you take along?
   show: 3
+  note: '*What is a second proof good for?* The statement is no truer for having three. But each proof can do something
+    that the others cannot, and here is where one finds out.'
   items:
   - id: grp.cosets.lagrange/seven-elements-move
     marks:
@@ -138,8 +142,10 @@ piles:
     - Moving the cosets
     - Moving the elements
     answer: 2
-    explanation: 'There is no larger group here of which the seven elements are a subgroup. The set is cut into
-      orbits, and each has $7$ points: the third proof, word for word.'
+    explanation: |-
+      There is no larger group here of which the seven elements are a subgroup. The set is cut into orbits, and each has $7$ points: the third proof, word for word.
+
+      ![moveelements]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Lagrange.lean
@@ -165,16 +171,18 @@ piles:
     - Moving the cosets
     - Moving the elements
     answer: 1
-    explanation: 'They are one orbit: $G$ moves its subgroups by $K \mapsto gKg^{-1}$. In the second proof the size
-      of an orbit times the size of a stabiliser is $|G|$, whatever is moved.'
+    explanation: |-
+      They are one orbit: $G$ moves its subgroups by $K \mapsto gKg^{-1}$. In the second proof the size of an orbit times the size of a stabiliser is $|G|$, whatever is moved.
+
+      ![movecosets]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Lagrange.lean
       declaration: Arche.Drills.Items.Lagrange.conjugates_of_h
       scope: 'For every finite group G and subgroup H, the number of conjugates of H times the number of g with
         gHg^{-1} = H is |G|, so the number of conjugates divides |G|. It is proved by the action on subgroups, and
-        uses that G is finite, as the question says. That this option is the right choice of tool or
-        proof is a judgement and is not proved.'
+        uses that G is finite, as the question says. That this option is the right choice of tool or proof is a
+        judgement and is not proved.'
   - id: grp.cosets.lagrange/infinite-coordinates
     marks:
       purpose: choose-the-proof
@@ -193,9 +201,10 @@ piles:
     - Moving the cosets
     - Moving the elements
     answer: 0
-    explanation: 'Choose one element $t$ in each left coset. Every $g$ is $th$ in exactly one way. The first proof
-      uses finiteness only to turn this into numbers. (The third would give $g = ht$, with one element from each
-      right coset.)'
+    explanation: |-
+      Choose one element $t$ in each left coset. Every $g$ is $th$ in exactly one way. The first proof uses finiteness only to turn this into numbers. (The third would give $g = ht$, with one element from each right coset.)
+
+      ![pieces]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Lagrange.lean

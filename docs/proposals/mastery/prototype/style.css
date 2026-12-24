@@ -1,4 +1,4 @@
-:root{color-scheme:light;--air:#FAFCF7;--white:#fff;--air3:#F0F4EA;--air4:#E2E9D5;--ink:#15241B;--ink3:#4A6253;--ink4:#5F7466;--moss:#80A26B;--canopy:#4A6B3F;--deep:#2F4527;--tint:#DDE7CD;--miss:#8B3A2A;--misssoft:#F2DED5;--rule:rgba(33,51,40,.14);--rule2:rgba(33,51,40,.3)}
+:root{color-scheme:light;--air:#FAFCF7;--white:#fff;--air3:#F0F4EA;--air4:#E2E9D5;--ink:#15241B;--ink3:#4A6253;--ink4:#5F7466;--moss:#80A26B;--canopy:#4A6B3F;--deep:#2F4527;--tint:#DDE7CD;--miss:#8B3A2A;--misssoft:#F2DED5;--rule:rgba(33,51,40,.14);--rule2:rgba(33,51,40,.3);--moss-soft:var(--tint);--sage:#6B8A5E;--rule-strong:var(--rule2);--ink-3:var(--ink3);--canopy-deep:var(--deep);--font-body:Newsreader,Georgia,serif;--aside:256px;--gap:52px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:72px}
@@ -22,8 +22,7 @@ summary{cursor:pointer;color:var(--canopy);min-height:32px}
 .top nav a{display:inline-flex;align-items:center;min-height:40px;padding:4px 11px;font-size:16px;color:var(--ink3);text-decoration:none}
 .top nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--moss);text-decoration-thickness:2px;text-underline-offset:7px}
 .top nav a.gap{margin-left:12px}
-#notes{margin-left:auto;min-height:38px;padding:3px 14px;border:1px solid var(--rule2);border-radius:99px;font-size:15.5px}
-#notes[aria-pressed=true]{background:var(--tint);border-color:var(--canopy)}
+
 .foot{padding:32px max(16px,3vw);color:var(--ink3);font-size:15.5px;border-top:1px solid var(--rule);margin-top:80px}
 .foot button{text-decoration:underline;text-underline-offset:3px;min-height:32px}
 
@@ -33,18 +32,29 @@ summary{cursor:pointer;color:var(--canopy);min-height:32px}
 .needs{color:var(--ink3);font-size:17px;border-top:1px solid var(--rule);padding-top:12px}
 .from{margin-top:60px;color:var(--ink3)}
 .reading h1{margin-bottom:28px}
-.para{position:relative}.para sup{color:var(--canopy);line-height:0}
-.note{font-size:16px;line-height:1.5;color:var(--ink3);margin:0 0 14px;padding-left:14px;border-left:1px solid var(--moss)}.note p{margin:0 0 .4em}
 .atom,.claim{margin:26px 0;padding:18px 24px 8px;background:var(--air3);border-radius:4px 34px 4px 34px}
 .atom h3,.claim h3{margin-top:0}
 .pause,.keep{margin:24px 0;padding:4px 0 4px 20px;border-left:3px solid var(--moss)}
 .kept{margin:20px 0;padding-left:20px}.kept blockquote{font-style:italic}
 
-/* Teacher's notes, and where the reading was added to */
-.teacher{display:none;font-size:16px;line-height:1.5;color:#3C4A57;background:#EAF0F4;border-radius:8px;padding:11px 15px;margin:-6px 0 26px}
-.notes .teacher{display:block}.teacher b{font-weight:600}
-.notes .added.new{padding-left:15px}
-.notes .new:not(.teacher){box-shadow:-14px 0 0 -11px #6F8DA3}
+/* Notes stand in the margin, on the line of the phrase or the paragraph they belong to. They float past the
+   column, and one waits for the one before it, so they never cover each other. */
+.side{display:block;font-size:15.5px;line-height:1.45;color:var(--ink3);font-style:normal;font-weight:400;text-align:left}
+.side .p{display:block}.side .p+.p,.side .figure+.p{margin-top:9px}
+.side .katex{font-size:1.02em}
+.teach .p:first-child>em:first-child,.teach .figure+.p>em:first-child{color:var(--canopy);font-size:16.5px}
+.cue{text-decoration:underline dotted var(--moss);text-decoration-thickness:1.5px;text-underline-offset:4px;transition:background .15s}
+.figure{display:block}.figure svg{display:block;width:100%;max-width:256px;height:auto;overflow:visible}
+.after .figure,.model .figure{margin:14px 0 4px}
+
+/* Yes, no, not sure */
+.bubble{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--rule2);border-radius:99px;background:var(--white)}
+.bubble button{min-height:38px;min-width:58px;padding:2px 16px;border-radius:99px;font-size:17px}
+.bubble .unsure{color:var(--ink3);font-style:italic}
+.bubble button:hover:enabled{background:var(--air4)}.bubble button:disabled{cursor:default}
+.bubble [aria-pressed=true]{background:var(--air4)}
+.bubble .key{background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--canopy);color:var(--deep)}.bubble .miss{background:var(--misssoft);color:var(--miss)}
+.pause .after{border:0;padding-top:0}
 
 /* A pile */
 .pile{position:relative;background:var(--white);border:1px solid var(--rule2);border-radius:12px;padding:15px 20px 16px;margin:26px 6px 34px 0}
@@ -111,24 +121,174 @@ textarea:focus{outline:none}.input:focus-within{border-color:var(--canopy);box-s
 table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.4}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-top:1px solid var(--rule);font-weight:400;min-width:112px}
 thead th{border:0;color:var(--ink3);font-size:16px}tbody th{min-width:130px}
-.proofs section{border-top:1px solid var(--rule)}.proofs h3{margin-top:16px}
+.ways section{border-top:1px solid var(--rule)}.ways h3{margin-top:16px}
 dl{margin:0 0 10px}dt{margin-top:14px}dd{margin:2px 0 0}
 .tech dt{font-size:19.5px}
 .near dt b,.tech dt b{font-weight:500}.how{color:var(--canopy);font-size:16px;margin-left:8px}
 .near h3{border-top:1px solid var(--rule);padding-top:16px;margin-top:22px}
 .problem{border-top:1px solid var(--rule)}.problem summary{padding:12px 0;font-size:19.5px;color:var(--ink)}.problem[open]{padding-bottom:20px}.problem .write{margin:4px 0 0}
 
-@media(min-width:1180px){
- .reading .note{position:absolute;left:calc(100% + 34px);top:0;width:min(220px,calc(50vw - 400px));margin:0}
- .reading .para:has(.note+.note) .note{position:relative;left:0;width:auto;margin:0 0 14px}
+@media(min-width:1000px){
+ .page{--aside:clamp(228px,24vw,256px);--gap:clamp(32px,4vw,52px);width:min(660px,calc(100vw - var(--aside) - var(--gap) - 56px));left:calc(-.5*(var(--aside) + var(--gap)))}
+ .side{float:right;clear:right;width:var(--aside);margin:5px calc(-1*(var(--aside) + var(--gap) + var(--in,0px))) 28px 0}
+ .atom{--in:24px}
+ .cue:hover,.cue:has(+.side:hover){background:var(--tint)}.cue:hover+.side,.side:hover{color:var(--ink)}
+ .proofs__in--wide{margin-right:calc(-1*(var(--gap) + var(--aside)))}
+}
+@media(max-width:999.98px){
+ .side{margin:12px 0 18px;padding:1px 0 1px 16px;border-left:2px solid var(--tint);font-size:16.5px}
 }
 @media(max-width:640px){
  body{font-size:17.5px}.page{padding-top:28px}
  .top{position:static}.top nav a{padding:4px 8px}.top nav a.gap{margin-left:0}
- #notes{margin-left:0}
  .pile{padding:13px 14px}.atom,.claim{padding:16px 16px 6px}
  .clock{grid-template-columns:repeat(6,minmax(0,1fr))}
  .strip{grid-template-columns:44px repeat(12,minmax(0,1fr));font-size:12.5px}
  th,td{min-width:140px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* From the site (web/app/reading.css): figures, and the map of proofs. */
+.fig {
+  --a: var(--canopy);
+  --b: var(--moss);
+}
+.fig .a {
+  fill: var(--canopy);
+}
+.fig .b {
+  fill: var(--moss);
+}
+.fig .c {
+  fill: var(--air);
+  stroke: var(--sage);
+  stroke-width: 1.3;
+}
+.fig .m {
+  fill: var(--canopy);
+}
+.fig .wash {
+  fill: var(--moss-soft);
+}
+.fig .l {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+.fig .h {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+.fig .x {
+  fill: none;
+  stroke: var(--miss);
+  stroke-width: 1.3;
+}
+.fig text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  fill: var(--ink-3);
+}
+.fig .i {
+  font-family: KaTeX_Math, var(--font-body);
+  font-style: italic;
+  font-size: 14.5px;
+}
+
+.proofs {
+  margin: 52px 0;
+}
+.proofs__in {
+  position: relative;
+  line-height: 1.3;
+}
+.proofs__in svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.proofs__in--narrow {
+  display: none;
+}
+.proofs__body {
+  fill: color-mix(in srgb, var(--moss-soft) 62%, var(--air));
+  stroke: var(--sage);
+  stroke-width: 1.1;
+}
+.proofs__line {
+  fill: none;
+  stroke: var(--moss);
+  stroke-width: 0.7;
+}
+.proofs__soil {
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+}
+.proofs__room {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0 12px;
+  box-sizing: border-box;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 16px;
+}
+.proofs__room svg {
+  position: static;
+  display: block;
+  width: 330px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 4px;
+}
+.proofs__room br {
+  line-height: 1.55;
+}
+.proofs__room[data-tone="goal"] {
+  font-size: 18px;
+}
+.proofs__room[data-tone="shared"] {
+  color: var(--canopy-deep);
+}
+.proofs__room small,
+.proofs__room em {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.proofs__route {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--canopy);
+  white-space: nowrap;
+}
+.proofs figcaption{margin-top:14px;font-size:15.5px;line-height:1.45;color:var(--ink3)}
+@media (max-width: 999.98px) {
+  .proofs__in--wide {
+    display: none;
+  }
+  .proofs__in--narrow {
+    display: block;
+    margin-inline: auto;
+  }
+  .proofs__in--narrow .proofs__room {
+    font-size: 14px;
+    padding: 0 6px;
+  }
+  .proofs__in--narrow .proofs__room[data-tone="goal"] {
+    font-size: 15.5px;
+  }
+  .proofs__in--narrow .proofs__room :is(small, em) {
+    font-size: 12.5px;
+  }
+  .proofs__in--narrow .proofs__route {
+    font-size: 16px;
+  }
+}
+
+#main{display:flow-root}

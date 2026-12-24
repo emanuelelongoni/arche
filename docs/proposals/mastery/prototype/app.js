@@ -1,8 +1,8 @@
-// The three rooms: the reading with what is added to it, the pages, and coming back.
+// The three rooms: the reading, the pages, and coming back.
 const KIND = { same: "The same, said differently", strong: "More general", weak: "A special case", next: "What rests on it", else: "The same thing in another setting", mixup: "Easily confused with it" };
 const main = document.getElementById("main");
 
-const teacher = (why) => { const n = el("aside", "teacher", `<b>Why this is here.</b> ${tx(why)}`); return n; };
+const beside = (src) => el("div", "beside", side(src));
 const tableOf = (t) => { const w = el("div", "scroll"); w.tabIndex = 0; w.innerHTML = `<table>${t.head ? `<thead><tr>${t.head.map((h) => `<th>${tx(h)}</th>`).join("")}</tr></thead>` : ""}<tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${tx(c)}</td>` : `<th scope="row">${tx(c)}</th>`)).join("")}</tr>`).join("")}</tbody></table>`; return w; };
 const linked = (id, name) => (id ? `<a href="${PAGES.some((p) => p.id === id) ? "#" + id : `${SITE}/atom/${id}`}">${tx(name)}</a>` : `<b>${tx(name)}</b>`);
 
@@ -10,6 +10,7 @@ function near(groups) {
   const box = el("div", "near");
   for (const k of ["same", "strong", "weak", "else", "mixup", "next"]) {
     if (!groups[k]) continue;
+    if (groups.beside && groups.beside[k]) box.append(beside(groups.beside[k]));
     box.append(el("h3", "", KIND[k]));
     const dl = el("dl");
     for (const n of groups[k]) {
@@ -42,39 +43,52 @@ function problem(p) {
   return d;
 }
 
+// The proofs of one statement as one body, drawn by the site's own program when text.js is built.
+function proofMap(view) {
+  const f = el("figure", "proofs");
+  for (const s of view.sizes) {
+    const d = el("div", "proofs__in proofs__in--" + s.name, `<svg viewBox="0 0 ${s.width} ${s.height}" width="${s.width}" height="${s.height}" aria-hidden="true"><path class="proofs__soil" d="M0 ${s.ground}H${s.width}"/><path class="proofs__body" d="${s.body}" fill-rule="evenodd"/>${s.lines.map((l, i) => `<path class="proofs__line" d="${l}" style="opacity:${0.75 - i * 0.22}"/>`).join("")}</svg>`);
+    d.style.cssText = `width:${s.width}px;height:${s.height}px`; d.setAttribute("role", "img"); d.setAttribute("aria-label", view.alt);
+    const room = (r, cls) => { const i = r.html.indexOf("</svg>") + 1 && r.html.indexOf("</svg>") + 6, n = el("div", cls, r.html.slice(0, i) + tx(r.html.slice(i)).replace(/&lt;(\/?)(br|small|em)( ?\/?)&gt;/g, "<$1$2$3>")); n.style.left = r.left + "px"; n.style.top = r.top + "px"; if (r.width) n.style.width = r.width + "px"; if (r.tone) n.dataset.tone = r.tone; d.append(n); };
+    s.rooms.forEach((r) => room(r, "proofs__room")); s.routes.forEach((r) => room(r, "proofs__route")); f.append(d);
+  }
+  if (view.caption) f.append(el("figcaption", "", tx(view.caption)));
+  return f;
+}
+
 function block(b) {
-  const out = [];
+  const out = [], note = b.drills ? DRILLS.piles[b.drills].note : b.why || b.side;
+  if (note) out.push(beside(note));
+  if (b.side) return out;
   if (b.h) out.push(el("h2", "", tx(b.h)));
-  else if (b.stack) out.push(pile(b));
+  else if (b.drills) out.push(pile(b.drills));
+  else if (b.map) out.push(proofMap(TEXT.map));
   else if (b.write) out.push(written(b));
   else if (b.table) out.push(tableOf(b.table));
   else if (b.near) out.push(near(b.near));
   else if (b.live) out.push(translates());
   else if (b.problem) out.push(problem(b.problem));
   else if (b.claim) out.push(el("section", "claim", `<h3>${tx(b.claim)}</h3>${md(b.say)}<details><summary>Proof</summary>${md(b.proof)}</details>`));
-  else if (b.proofs) { const w = el("div", "proofs"); b.proofs.forEach(([t, p]) => w.append(el("section", "", `<h3>${tx(t)}</h3>${md(p)}`))); out.push(w); }
+  else if (b.proofs) { const w = el("div", "ways"); b.proofs.forEach(([t, p]) => { const f = p.match(/^!\[([\w-]+)\]\s*/); w.append(el("section", "", `${f ? `<div class="beside">${side(f[0])}</div>` : ""}<h3>${tx(t)}</h3>${md(f ? p.slice(f[0].length) : p)}`)); }); out.push(w); }
   else if (b.tech) { const dl = el("dl", "tech"); b.tech.forEach(([id, n, t]) => dl.append(el("dt", "", linked(id, n)), el("dd", "", tx(t)))); out.push(dl); }
   else if (b.keep) { const s = el("section", "keep", md(b.q)); s.append(input({ id: b.keep, size: "line", title: "Your guess", onChange: () => document.querySelectorAll(".kept").forEach((k) => k.fill()) })); out.push(s); }
   else if (b.kept) { const s = el("section", "kept"); s.fill = () => { const v = mem.answers[b.kept]; s.hidden = !(v && v.source.trim()); if (!s.hidden) s.innerHTML = `<p class="tip">${tx(b.say)}</p><blockquote>${md(v.source)}</blockquote>`; }; s.fill(); out.push(s); }
   else if (b.cover) { const s = el("section", "keep", `<p>${tx(b.cover)}</p>`); s.append(btn(b.button, "go", () => { document.querySelectorAll(`[data-under="${b.covers}"]`).forEach((n) => (n.hidden = false)); s.lastChild.remove(); })); out.push(s); }
   else if (b.say) { const d = el("div", "added", md(b.say)); out.push(d); }
-  if (b.why) out.push(teacher(b.why));
   return out;
 }
 
 /* The reading. Its own text is laid out as written; ADD says what stands where. */
 function reading() {
   const page = el("article", "page reading"), notes = {};
-  let src = TEXT.body.replace(/^\[\^([\w-]+)\]: ([\s\S]*?)(?=\n\n(?! )|\n*$(?![\s\S]))/gm, (_, k, t) => { notes[k] = t.replace(/!\[\w+\]\n?\s*/g, "").replace(/\n\s+/g, "\n"); return ""; });
-  page.append(el("p", "kind", "A reading, with what was added to it"), el("h1", "", tx(TEXT.title)));
-  const put = (key) => { const a = ADD[key]; if (a) a.forEach((b) => block(b).forEach((n) => add(n, true))); return !!a; };
+  let src = TEXT.body.replace(/^\[\^([\w-]+)\]: ([\s\S]*?)(?=\n\n(?! )|\n*$(?![\s\S]))/gm, (_, k, t) => { notes[k] = (NOTE_FIGURES[k] ? `![${NOTE_FIGURES[k]}]\n` : "") + t.replace(/\n[ \t]+/g, "\n"); return ""; });
+  page.append(el("p", "kind", "A reading"), el("h1", "", tx(TEXT.title)));
+  const put = (key) => { const a = ADD[key]; if (a) a.forEach((b) => block(b).forEach((n) => add(n))); return !!a; };
   let under = "", pauses = 0, dest = page;
-  const add = (n, own) => { if (own) n.classList.add("new"); if (under) { n.dataset.under = under; n.hidden = true; } dest.append(n); };
+  const add = (n) => { if (under) { n.dataset.under = under; n.hidden = true; } dest.append(n); };
   const para = (text) => {
-    const used = [], html = md(text.replace(/\[([^\]]+)\]\[\^([\w-]+)\]/g, (_, t, k) => { used.push(k); return t + `\u0002${k}\u0002`; }));
-    const d = el("div", "para", html.replace(/\u0002([\w-]+)\u0002/g, () => `<sup>∘</sup>`));
-    used.forEach((k) => d.append(el("aside", "note", md(notes[k] || ""))));
-    return d;
+    const html = md(text.replace(/\[([^\]]+)\]\[\^([\w-]+)\]/g, (_, t, k) => `\u0002${t}\u0003${k}\u0004`));
+    return el("div", "para", html.replace(/\u0002([\s\S]*?)\u0003([\w-]+)\u0004/g, (_, t, k) => `<span class="cue">${t}</span>${side(notes[k] || "", true)}`));
   };
   const chunks = src.trim().split(/\n(?=:::(?:atom|pause))|(?<=\n:::)\n/).flatMap((c) => (/^:::(atom|pause)/.test(c) ? [c] : c.split(/\n\s*\n/)));
   for (const raw of chunks) {
@@ -87,7 +101,8 @@ function reading() {
       pauses++;
       if (put("pause:" + pauses)) continue;
       const [q, a] = m[1].split("\n+++\n"), s = el("section", "pause", md(q));
-      if (a) s.append(el("details", "", `<summary>An answer</summary>${md(a)}`));
+      if (a && ASK[pauses]) { const open = el("div", "after", md(a)); open.hidden = true; s.append(bubble(() => { open.hidden = false; }, 0), open); }
+      else if (a) s.append(el("details", "", `<summary>An answer</summary>${md(a)}`));
       add(s);
     } else if ((m = c.match(/^::(\w+) (\S+)/))) {
       if (m[1] === "problem") add(problem(m[2]));
@@ -99,17 +114,18 @@ function reading() {
       add(el(m[1].length === 2 ? "h2" : "h3", "", tx(m[2])));
     } else {
       const key = Object.keys(ADD).find((k) => k.startsWith("p:") && c.startsWith(k.slice(2)));
-      add(para(c)); if (key) put(key);
+      const with_ = (key && ADD[key]) || [];
+      with_.filter((b) => b.side).forEach((b) => block(b).forEach(add));
+      add(para(c)); with_.filter((b) => !b.side).forEach((b) => block(b).forEach(add));
     }
   }
-  add(el("h3", "", "Three more"), true);
-  PROPOSED.forEach((p) => add(problem(p), true));
-  add(teacher("The reading’s own problems practise the criterion, transversals and the index. None of them asks whether the learner can do what the reading promises: say what becomes of each half of the proof for a set that is no subgroup. The first of these does, and the second repairs a statement that the reading only refutes."), true);
-  page.append(el("h2", "new", "At the end of the inquiry"), el("p", "new", "These belong after the last reading of the inquiry, not after this one. They have no single answer. What good work looks like is said below each."));
+  add(beside("*Two that keep the promise.* This reading set out to teach what becomes of each half of the proof for a set that is no subgroup. The first of these asks for it. The second repairs a statement that the text only refutes."));
+  PROPOSED.forEach((p) => add(problem(p)));
+  page.append(el("h2", "", "At the end of the inquiry"), el("p", "", "These belong after the last reading of the inquiry, not after this one. They have no single answer. What good work looks like is said below each."));
   ASSIGN.forEach((a) => {
-    const d = el("details", "problem new"), s = el("summary", "", tx(a.title)); d.append(s);
-    d.addEventListener("toggle", () => { if (!d.open || d.childElementCount > 1) return; d.append(el("div", "", md(a.q)), input({ id: a.id, size: "proof", title: a.title }), el("h4", "", "What good work does"), el("ul", "", a.good.map((g) => `<li>${tx(g)}</li>`).join("")), ...(a.note ? [el("div", "", md(a.note))] : [])); });
-    page.append(d, teacher(a.why));
+    const d = el("details", "problem"), s = el("summary", "", tx(a.title)); d.append(s);
+    d.addEventListener("toggle", () => { if (!d.open || d.childElementCount > 1) return; d.append(beside(a.why), el("div", "", md(a.q)), input({ id: a.id, size: "proof", title: a.title }), el("h4", "", "What good work does"), el("ul", "", a.good.map((g) => `<li>${tx(g)}</li>`).join("")), ...(a.note ? [el("div", "", md(a.note))] : [])); });
+    page.append(d);
   });
   return page;
 }
@@ -124,31 +140,38 @@ function atomPage(p) {
 
 /* Coming back: one exercise at a time, from everything that was practised, and which tool to take. */
 function back() {
-  const page = el("article", "page"), all = [...Object.values(ADD).flat(), ...PAGES.flatMap((p) => p.blocks)].filter((b) => b.stack);
-  const met = all.filter((b) => (mem.piles[b.stack] || { r: [] }).r.length);
-  page.append(el("p", "kind", "Coming back"), el("h1", "", "Practise"),
-    el("p", "", "One exercise at a time, from different pages and in no order. The page an exercise belongs to is named only afterwards. Every second one asks only which fact to use: that cannot be practised on the page of the fact itself."));
-  const from = met.length ? met : all, slot = el("div"), chosen = mix(CHOOSE); let n = 0;
-  const cards = (b) => [...(b.first || []), ...(b.more || []).map((m) => F[m])];
-  const deal = () => {
-    const box = el("section", "pile last"), foot = el("div", "next"), b = pick(from), odd = n % 2 === 1; let c = odd ? chosen[((n - 1) / 2) % chosen.length] : pick(cards(b)); if (typeof c === "function") c = c();
-    n++;
-    box.append(exercise(c, () => { if (!odd) foot.append(el("span", "tip", tx("From: " + b.about))); foot.append(btn("Next", "go", deal)); }), foot);
+  const page = el("article", "page"), all = Object.keys(DRILLS.piles).filter((k) => !k.startsWith("practise")), met = all.filter((k) => (mem.piles[k] || { r: [] }).r.length);
+  page.append(beside("*Why mixed?* On a page one knows which fact to use, because the page is about it. Here one has to find out, and that is a skill of its own. Every second question asks for nothing else."),
+    el("p", "kind", "Coming back"), el("h1", "", "Practise"),
+    el("p", "", "One question at a time, from different pages and in no order. The page it belongs to is named only afterwards."));
+  const from = met.length ? met : all, slot = el("div"), tools = mixed(DRILLS.piles["practise#tools"].items); let n = 0;
+  const next = () => {
+    const box = el("section", "pile last"), foot = el("div", "next"), k = rand(from), odd = n % 2 === 1, c = drill(odd ? tools[((n - 1) / 2) % tools.length] : rand(DRILLS.piles[k].items)); n++;
+    box.append(exercise(c, () => { if (!odd) foot.append(el("span", "tip", tx("From: " + DRILLS.piles[k].title))); foot.append(btn("Next", "go", next)); }), foot);
     slot.replaceChildren(box);
   };
-  deal(); page.append(slot); return page;
+  next(); page.append(slot); return page;
 }
+
+// With no margin beside the text, a note that a phrase calls stands after the paragraph and not inside it.
+const wide = matchMedia("(min-width:1000px)");
+function settle() {
+  main.querySelectorAll(".para .side").forEach((n) => {
+    const cue = (n.cue = n.cue || n.previousElementSibling), p = cue.closest("p,ul,ol") || cue.parentElement;
+    if (wide.matches) return cue.after(n);
+    let at = p; while (at.nextElementSibling && at.nextElementSibling.classList.contains("side")) at = at.nextElementSibling;
+    at.after(n);
+  });
+}
+wide.addEventListener("change", settle);
 
 const ROOMS = [["reading", "The reading"], ...PAGES.map((p) => [p.id, p.nav]), ["back", "Practise"]];
 function route() {
   const at = decodeURIComponent(location.hash.slice(1)) || "reading", known = ROOMS.some(([k]) => k === at) ? at : "reading";
   document.getElementById("rooms").replaceChildren(...ROOMS.map(([k, t], i) => { const a = el("a", i === 1 ? "gap" : "", t); a.href = "#" + k; if (k === known) a.setAttribute("aria-current", "page"); return a; }));
   main.replaceChildren(known === "reading" ? reading() : known === "back" ? back() : atomPage(PAGES.find((p) => p.id === known)));
-  window.scrollTo(0, 0);
+  settle(); window.scrollTo(0, 0);
 }
-const notes = document.getElementById("notes");
-const setNotes = (on) => { document.body.classList.toggle("notes", on); notes.setAttribute("aria-pressed", on); mem.notes = on; save(); };
-notes.addEventListener("click", () => setNotes(!mem.notes));
-document.getElementById("clear").addEventListener("click", () => { mem.piles = {}; mem.answers = {}; save(); route(); });
+document.getElementById("clear").addEventListener("click", () => { mem.piles = {}; mem.answers = {}; mem.log = []; mem.seen = {}; save(); route(); });
 addEventListener("hashchange", route);
-setNotes(!!mem.notes); route();
+route();

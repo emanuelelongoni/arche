@@ -3,8 +3,8 @@ piles:
 - name: which
   title: Is it a partition?
   show: 4
-  note: Examples of partitions alone would not show the learner what the word excludes. Three of the five are near
-    misses.
+  note: '*Near misses.* Examples of partitions alone would not show what the word excludes. In each case ask two
+    things: is everything covered, and is no element in two different pieces?'
   items:
   - id: grp.cosets.left-cosets-partition/conjugates-overlap
     marks:
@@ -21,7 +21,10 @@ piles:
     question: '$G$ is a group and $H$ a subgroup, neither equal to $G$ nor to $\lbrace e \rbrace$. Do the different
       subgroups $gHg^{-1}$ partition $G$?'
     answer: false
-    explanation: 'They all contain $e$. If $H$ is normal there is only one of them, and it is not all of $G$.'
+    explanation: |-
+      They all contain $e$. If $H$ is normal there is only one of them, and it is not all of $G$.
+
+      ![conjugates]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Partition.lean
@@ -89,8 +92,10 @@ piles:
     form: yesno
     question: 'In $\mathbb{Z}$, do the translates of the set of odd integers partition $\mathbb{Z}$?'
     answer: true
-    explanation: 'There are two: the odd and the even integers. The odd integers are not a subgroup, but they are
-      a coset of one, and their translates are the cosets of the even integers.'
+    explanation: |-
+      There are two: the odd and the even integers. The odd integers are not a subgroup, but they are a coset of one, and their translates are the cosets of the even integers.
+
+      ![odds]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Partition.lean
@@ -114,8 +119,10 @@ piles:
     question: '$H = \lbrace e, (1\,2) \rbrace$ in $S_3$. Take all left cosets and all right cosets together, repeated
       sets counted once. Is this a partition of $S_3$?'
     answer: false
-    explanation: '$(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ and $H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$
-      overlap and are different. Each family is a partition by itself.'
+    explanation: |-
+      $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ and $H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$ overlap and are different. Each family is a partition by itself.
+
+      ![sides]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Partition.lean

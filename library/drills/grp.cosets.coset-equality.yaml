@@ -3,12 +3,15 @@ piles:
 - name: test
   title: One product decides
   show: 5
-  note: This is a tool, so it has to be quick. The groups change, and the elements are not listed as cosets.
+  note: '*A tool, so it has to be quick.* The groups change, and no coset is written out. If you find yourself listing
+    elements, stop and compute one product.'
   items:
   - family: same
 - name: share
   title: What do they share?
   show: 4
+  note: '*One way of asking, many worlds.* What do two elements of the same coset have in common? Do not list the
+    cosets. In most of these nobody could.'
   items:
   - id: grp.cosets.coset-equality/share-circle
     marks:
@@ -35,8 +38,10 @@ piles:
     - 'Then they are in one coset, but $z$ and $\mathrm{i}z$ are too.'
     - 'The operation here is multiplication, so the test is made with $z^{-1}w$.'
     answer: 0
-    explanation: '$z^{-1}w$ is on the circle exactly when $|w|/|z| = 1$. The cosets are the circles around $0$,
-      and what the elements of one coset share is their distance from $0$.'
+    explanation: |-
+      $z^{-1}w$ is on the circle exactly when $|w|/|z| = 1$. The cosets are the circles around $0$, and what the elements of one coset share is their distance from $0$.
+
+      ![circles]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ReadingShare.lean
@@ -86,6 +91,8 @@ piles:
 - name: fault
   title: Find the line that fails
   show: 2
+  note: '*Both look sound.* Each line seems to follow from the one before. Ask of every line which fact it uses,
+    and whether that fact was about this coset or about another.'
   items:
   - id: grp.cosets.coset-equality/fault-cancel
     marks:
@@ -105,8 +112,10 @@ piles:
     - 'Since $h$ was any element of $H$, we may take $h'' = h$.'
     - 'Then $ah = bh$, and cancelling $h$ gives $a = b$.'
     answer: 2
-    explanation: '$h''$ depends on $h$, and we do not get to choose it. Equal sets need not match element by element
-      under the same name. In $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ take $a = e$ and $b = (1\,2)$.'
+    explanation: |-
+      $h'$ depends on $h$, and we do not get to choose it. Equal sets need not match element by element under the same name. In $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ take $a = e$ and $b = (1\,2)$.
+
+      ![names]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Equality.lean
@@ -145,6 +154,8 @@ piles:
 - name: welldefined
   title: Is it a rule?
   show: 2
+  note: '*A coset has many names.* A rule that is given by one of them must not notice which. Put $b = ah$, and
+    see whether the $h$ comes to stand next to $H$, where it disappears.'
   items:
   - id: grp.cosets.coset-equality/rules-on-cosets
     marks:

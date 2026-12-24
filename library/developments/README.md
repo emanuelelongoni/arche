@@ -67,10 +67,35 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 These rules differ from the ones for atoms in `AGENTS.md`, and win for this work.
 
 - **Branch and pull request.** Branch from the inquiry's integration branch named in your ticket (for the first inquiry, `origin/claude/inquiry-uniform-fibres`), and open the draft pull request against that branch, not `main`.
-- **Who writes what.** Opus 5.6 writes the development. The check certificates are simple and are written by Sonnet 5.6 subagents in the writer's session, briefed with [docs/agents/lean-check-brief.md](../../docs/agents/lean-check-brief.md); the writer reads each Lean statement against its check and builds the files. Lean beyond a check goes to Codex. GPT-6.3 Astra reviews the mathematics on the pull request, and the writer answers each item there.
+- **Who writes what.** Opus 5.6 writes the development. The certificates of the drills and of the claims in `mathematics.yaml` are written by Opus 5.6 subagents in the writer's session, briefed as in [docs/agents/lean-check-brief.md](../../docs/agents/lean-check-brief.md); the writer reads each Lean statement against its drill or claim and builds the files. GPT-6.3 Astra reviews the mathematics on the pull request, and the writer answers each item there.
 - **Voice.** A good textbook for a mathematically serious adult: patient, exact, motivated. There is a current question and a memory of what came before, and a definition is withheld until it is wanted. The prose is yours; in the old form atoms are shown as they stand, and in the new form they are told in the reading's words.
 - **Say no more than the atoms prove.** Every error the first reviews found was in the writer's own prose or a check's explanation: "need not" turned into "does not", a claim about later developments, a qualification dropped. Each sentence of yours that asserts mathematics is either an atom's statement, or is argued where it stands and entered with its certificate in `mathematics.yaml`.
-- **Checks.** Five to ten, where the mathematics calls for one, each with `about`, a capability from the seven, a `form`, an answer key and an explanation. The question has a determinate answer and the key accepts every correct one. Each has a Lean certificate: the keyed answer is right and each other option is wrong.
+- **Drills.** A reading is written together with its drills, in the same pull request (next section). They replace the checks of the old kind. Write no new files in `checks/`.
 - **Atoms are not yours to edit.** Where an atom needs changing or is missing, open one issue, "Atom requests from <development id>", and work around the gap in prose. Requests are triaged before anything is written ([an example](../../docs/commissions/uniform-fibres-atoms-round-2.md)).
 - **When an atom you show is edited**, the editor brings your development into line in the same pull request; `python3 tools/lint_atom_edits.py` lists the developments each changed atom is shown in.
-- **Before the pull request:** render the page and answer each check right and wrong; run the validators in `AGENTS.md` and the Lean build of your files. The pull request puts judgement calls first, then the mathematics you added in prose, then each place the format was awkward. Your full report goes on the pull request; a note to a coordinating session carries the link.
+- **Before the pull request:** render the page and answer each drill right and wrong; run `python3 tools/drills.py`, the validators in `AGENTS.md` and the Lean build of your files. The pull request puts judgement calls first, then the mathematics you added in prose, then each place the format was awkward. Your full report goes on the pull request; a note to a coordinating session carries the link.
+
+## Drills, notes and pictures
+
+The owner ruled on 24 December 2026, after the prototype on cosets: every reading gets such drills, everything is illustrated, teaching notes are always on in the margin, and everything is certified in Lean and reviewed by GPT-6.3 Astra. The file format is in [library/drills/README.md](../drills/README.md); [the proposal](../../docs/proposals/mastery/README.md) shows the first reading done this way, with the reason for each drill.
+
+**Finding the drills.** Read the page as a learner would and stop wherever one may stall, guess wrong or believe too soon. A drill stands where you can name the wrong belief. Then:
+
+- repeat only a tool, in this reading perhaps one, and make that one a family with changing numbers;
+- after a tool is proved, show once what a master sees with it, then take the help away step by step;
+- ask for a guess early, and show it again after the proof;
+- after a proof, change a number or a hypothesis and ask which line breaks;
+- once, let the reader make an example, if a program can test any answer;
+- end with one proof from memory, and with problems that test what the reading promises.
+
+**Where they are written.** In `library/drills/<reading id>.yaml`, in piles. Each pile says its `place` in the reading, so the Markdown need not change. Every drill has its marks.
+
+**The old checks.** One that still teaches something becomes an entry `check: <id>` in a pile and keeps its file, its id and its certificate. One that only asks the reader to recall what stands a few lines above is left out of the piles.
+
+**Teaching notes.** A note on why a pile stands where it does is the pile's `note`. A note that hangs on a phrase is a margin note `[a phrase][^name]`, as before. Both are always shown. On a narrow screen a note follows its paragraph.
+
+**Pictures.** Each idea that can be seen is drawn: the opening example, each construction, each count, each counterexample. Look at every note and long explanation and ask whether a picture would carry it.
+
+**Yes, no, not sure.** Where a `:::pause` asks a question that is naturally answered by yes or no, the reader presses one of three, and only then sees the answer. In the source this will be `:::pause yes` or `:::pause no`, naming the right answer. Other pauses stay as they are.
+
+**The site does not show these yet.** Until it does, write the drill files, and leave `:::pause` lines as they are; list on the pull request which pauses are to become yes or no.

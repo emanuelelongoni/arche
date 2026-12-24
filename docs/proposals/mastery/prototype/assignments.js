@@ -16,7 +16,8 @@ Here are five quotients.
 3. What must be true of a quotient for there to be such a map? Write a page for someone who has read what you have read. Say where you are certain and where you are guessing.`,
     good: ["Every map is given with its domain, its target and a proof that the fibres are equal, or two fibres of different sizes are shown.", "It separates two failures: the fibres are unequal, or the quotient is not even a whole number.", "The answer to the third part says something that could be wrong, and tests it on the five examples.", "It says what is proved and what is conjecture."],
     note: R`One thing you can check yourself against: there are $6$ necklaces, and $2^4/4$ is $4$.`,
-    why: "The inquiry ends by saying that a quotient in a formula suggests a map but does not yet give one. This assignment makes the learner live in that gap. It trains the choice of a tool, which no single page can train, because each page names its own tool." },
+    why: R`![necklaces]
+*No page can train this,* because each page names its own tool. A quotient in a formula suggests a map, and does not yet give one. Under each necklace stands the number of strings that make it.` },
   { id: "inquiry.uniform-fibres/tiles", title: "Which sets tile?",
     q: R`Say that a subset $S$ of a finite group $G$ *tiles* $G$ if some of its left translates cover $G$ without overlapping. Subgroups tile, but $\lbrace 0, 1, 2 \rbrace$ tiles $\mathbb{Z}/12$ and is no subgroup.
 
@@ -26,11 +27,12 @@ Here are five quotients.
 4. Choose the question of this kind that interests you most, and go as far as you can. Write down what you tried and did not succeed in.`,
     good: ["The list in the first part is complete, and there is a reason why.", "A pattern is stated precisely enough that one example could refute it.", "It reports what failed as well as what worked."],
     note: R`The third question has a history. The answer is yes for $\mathbb{Z}/12$ and for many other $n$, and the smallest $n$ for which it is no is $72$. The name to look for is Hajós.`,
-    why: "The reading shows that a set containing $e$ whose different translates never overlap is a subgroup. Dropping one word, *all*, opens a question that was studied for decades. The learner has every tool needed to begin." },
+    why: R`![tiles]
+*One word dropped.* If *all* translates of a set with $e$ are equal or apart, it is a subgroup. If only some have to fit, there is a question that was studied for decades. You have every tool needed to begin.` },
   { id: "inquiry.uniform-fibres/teach", title: "Teach it to someone",
     q: R`Someone knows remainders and has never heard of a group. Write one page after which they could tell you why $|H|$ divides $|G|$, in one example of your choice that is not about whole numbers.
 
 Then write three lines to yourself: what did you leave out, what did you put first, and which sentence was the hardest to write?`,
     good: ["The example comes before the general statement.", "Nothing is used that the reader does not have.", "The two halves, equal sizes and no overlap, are kept apart.", "The three lines name a real difficulty."],
-    why: "To choose what comes first, one has to know what depends on what." },
+    why: R`*Teaching is a test.* To choose what comes first one has to know what depends on what.` },
 ];

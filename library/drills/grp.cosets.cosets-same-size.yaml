@@ -3,6 +3,8 @@ piles:
 - name: moves
   title: Move one coset onto another
   show: 3
+  note: '*What is certain, and what only looks so.* Sizes survive every translation. That the pieces do not overlap
+    is another matter, and nothing on this page promises it.'
   items:
   - id: grp.cosets.cosets-same-size/carry-a-right-coset
     marks:
@@ -89,7 +91,10 @@ piles:
     - 'There is even a bijection between $2\mathbb{Z}$ and all of $\mathbb{Z}$, so “half as many” would tell nothing
       apart here.'
     answer: 1
-    explanation: '$h \mapsto 1 + h$ is one.'
+    explanation: |-
+      $h \mapsto 1 + h$ is one.
+
+      ![half]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SameSize.lean

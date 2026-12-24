@@ -401,6 +401,9 @@ def check_files():
                 fail(where, f"needs {b}, and no other drill has the purpose {m['purpose']} without it")
     for path in DRILLS.rglob("*.yaml"):
         for t in texts(load(path)):
+            for f in re.findall(r"!\[([\w-]+)\]", t):
+                if not (DRILLS / f"figures/{f}.svg").is_file() and not list((ROOT / "library/developments").glob(f"*/figures/{f}.svg")):
+                    fail(path.name, f"no figure {f}")
             if t.count("$") % 2:
                 fail(path.name, f"odd number of dollar signs: {t[:60]}")
     return families, drills, waiting

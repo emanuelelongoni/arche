@@ -14,7 +14,7 @@ body: |-
 
   *Step 2.* Part (b) holds. For $t\in[-1,1]$ let $Q_t=\sum_{n\ge1}\frac{t^nT^{n-1}}{n!}$. The series converges for the norm of operators, and $e^{tT}-1=TQ_t$. So this is a trace class operator. We have
   $$\|Q_t-t\|\le\sum_{n\ge2}\frac{|t|^n\|T\|^{n-1}}{n!}\le t^2e^{\|T\|}.$$
-  So $\|(e^{tT}-1)-tT\|_1\le t^2\|T\|_1e^{\|T\|}$. Let $\varphi(t)=\det(e^{tT})$ for $t\in\mathbb R$. By [[ana.fredholm.determinant]] (e) there is a constant $C$ with $|\varphi(t)-D(t)|\le Ct^2$ for $|t|\le1$. So $\varphi$ is differentiable at $0$ with $\varphi(0)=1$ and $\varphi'(0)=D'(0)=\operatorname{tr}T$. As $e^{(s+t)T}=e^{sT}e^{tT}$, we have $\varphi(s+t)=\varphi(s)\varphi(t)$ by [[ana.fredholm.determinant]] (d). So $\varphi'(s)=\varphi(s)\operatorname{tr}T$ for all $s$. The derivative of $\varphi(s)e^{-s\operatorname{tr}T}$ is $0$, and $\varphi(s)=e^{s\operatorname{tr}T}$. Let $s=1$.
+  So $\|(e^{tT}-1)-tT\|_1\le t^2\|T\|_1e^{\|T\|}$. For every $t\in\mathbb R$ the operator $tT$ is a trace class operator, and the factorisation for $tT$ and the number $1$ shows that $e^{tT}-1$ is one too. So we may define $\varphi(t)=\det(e^{tT})$ for $t\in\mathbb R$. By [[ana.fredholm.determinant]] (e) there is a constant $C$ with $|\varphi(t)-D(t)|\le Ct^2$ for $|t|\le1$. So $\varphi$ is differentiable at $0$ with $\varphi(0)=1$ and $\varphi'(0)=D'(0)=\operatorname{tr}T$. As $e^{(s+t)T}=e^{sT}e^{tT}$, we have $\varphi(s+t)=\varphi(s)\varphi(t)$ by [[ana.fredholm.determinant]] (d). So $\varphi'(s)=\varphi(s)\operatorname{tr}T$ for all $s$. The derivative of $\varphi(s)e^{-s\operatorname{tr}T}$ is $0$, and $\varphi(s)=e^{s\operatorname{tr}T}$. Let $s=1$.
 
   *Step 3.* Part (c) holds. By [[ana.fredholm.trace]] (b) the series $\sum_j\langle Te_j,e_j\rangle=\sum_j\lambda_j$ converges absolutely. If the basis is infinite, then by [[ana.fredholm.determinant]] (c)
   $$D(z)=\lim_{n\to\infty}\det(\delta_{ij}+z\lambda_j\delta_{ij})_{i,j\le n}=\lim_{n\to\infty}\prod_{j\le n}(1+z\lambda_j).$$
@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  For every trace class operator $\operatorname{tr}T$ is the sum of the eigenvalues, counted with multiplicities. This is Lidskii's theorem. It is not proved here, and nothing in this proof uses it.
+  For every trace class operator $\operatorname{tr}T$ is the sum of the eigenvalues, each counted with its algebraic multiplicity. This is Lidskii's theorem. The algebraic multiplicity of $\lambda\ne0$ is the dimension of the space of all $x$ with $(T-\lambda)^nx=0$ for some $n$, and it can be larger than the dimension of the eigenspace. The theorem is not proved here, and nothing in this proof uses it.
 source:
   path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
   original: true

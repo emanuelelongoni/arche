@@ -1,0 +1,40 @@
+id: x.ana.wavelets.step.solution
+kind: solution
+cluster: ana-wavelets
+status: draft
+title: One interval on each level
+gist: On each level only the interval that contains the jump gives a coefficient, and there the jump sits at one
+  third or at two thirds.
+body: |-
+  *The answer*
+
+  The coefficient of $1$ is $\frac13$. On each level $j\ge0$ exactly one coefficient is different from $0$, and its absolute value is $\frac13\,2^{-j/2}$. The distance is $\frac{\sqrt2}3\,2^{-J/2}$, and $J+1$ terms are different from $0$, although the part contains $2^J$ functions.
+
+  *The argument*
+
+  *Step 1.* On the level $j$ exactly one coefficient is different from $0$, and its absolute value is $\frac13\,2^{-j/2}$. If $f$ is constant on the interval $I=[2^{-j}k,2^{-j}(k+1))$, the coefficient is $0$. The only other interval of this level is the one with $k<\frac{2^j}3<k+1$. Here $\frac{2^j}3$ is not an integer. Let $\theta=\frac{2^j}3-k$. The remainder of $2^j$ on division by $3$ is $1$ or $2$, so $\theta=\frac13$ or $\theta=\frac23$. The function $f$ is $1$ on the part of $I$ with the length $\theta2^{-j}$ on the left. If $\theta=\frac13$, this part lies in the left half, and $\int f\psi_{j,k}=2^{j/2}\cdot\frac132^{-j}$. If $\theta=\frac23$, it covers the left half and $\frac16$ of $I$ on the right, and $\int f\psi_{j,k}=2^{j/2}\bigl(\frac12-\frac16\bigr)2^{-j}$. Both are $\frac13\,2^{-j/2}$.
+
+  *Step 2.* The distance is $\frac{\sqrt2}3\,2^{-J/2}$, and $J+1$ of the terms are different from $0$. The coefficient of $1$ is $\int f=\frac13$. By [[ana.wavelets.haar]] the square of the distance is $\sum_{j\ge J}\frac19\,2^{-j}=\frac29\,2^{-J}$. For $J=0$ this is $\frac13-\frac19$, as it should be. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.wavelets.step
+requires:
+- atom: ana.wavelets.haar
+  capability: apply
+  reason: The square of the distance is the sum of the squares of the other coefficients.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: On the level $j$ exactly one coefficient is different from $0$, and its absolute value is $\frac13\,2^{-j/2}$.
+  title: The coefficients
+- id: s2
+  output: The distance is $\frac{\sqrt2}3\,2^{-J/2}$, and $J+1$ of the terms are different from $0$.
+  title: The distance
+  after:
+  - s1

@@ -1,0 +1,55 @@
+id: ana.wavelets.compression.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: Keep the large coefficients of each level
+gist: On fine levels only a few coefficients can be large, because their sum is bounded by the variation.
+body: |-
+  *The idea*
+
+  A Haar coefficient compares the two halves of an interval. A function with one jump differs much only on one interval of each level.
+
+  *The argument*
+
+  For $I=[2^{-j}k,2^{-j}(k+1))$ and $\eta=2^{-j-1}$ we have, with the left half $I'$ of $I$,
+  $$c_{j,k}=2^{j/2}\int_{I'}\bigl(f(x)-f(x+\eta)\bigr)dx.$$
+
+  *Step 1.* If $|f(x)-f(y)|\le C|x-y|^\alpha$, then $|c_{j,k}|\le\frac C2\,2^{-\alpha(j+1)}2^{-j/2}$. The function under the integral is at most $C\eta^\alpha$, and $I'$ has the length $\eta$. So $|c_{j,k}|\le2^{j/2}\cdot2^{-j-1}\cdot C2^{-\alpha(j+1)}$.
+
+  *Step 2.* If $f$ has the variation $V$, then $\sum_k|c_{j,k}|\le\frac V2\,2^{-j/2}$. Write $x=2^{-j}k+t$ with $0\le t<\eta$. Then
+  $$\sum_k|c_{j,k}|\le2^{j/2}\int_0^\eta\sum_k\bigl|f(2^{-j}k+t)-f(2^{-j}k+t+\eta)\bigr|\,dt.$$
+  For fixed $t$ the points under the sum increase, so the sum is at most $V$. The integral is at most $\eta V$.
+
+  *Step 3.* For $J\ge0$ there is a set $\Lambda$ with at most $5\cdot2^J$ elements and $\|f-f_\Lambda\|\le V2^{-J}$. Let $\Lambda$ contain $1$ and all $\psi_{j,k}$ with $j<J$. These are $2^J$ functions. For $j\ge J$ let $n_j$ be the integer part of $2^{J-(j-J)/2}$, and let $\Lambda$ contain the $\psi_{j,k}$ with the $n_j$ greatest numbers $|c_{j,k}|$ of this level. As $\sum_{i\ge0}2^{-i/2}=\frac1{1-2^{-1/2}}<4$, there are at most $5\cdot2^J$ functions in $\Lambda$. Let $S_j=\frac V2\,2^{-j/2}$. A coefficient of the level $j$ that is left out is at most $\frac{S_j}{n_j+1}$, since it and $n_j$ others are at least as large and their sum is at most $S_j$. So the sum of the squares that are left out on this level is at most $\frac{S_j}{n_j+1}\cdot S_j\le\frac{V^2}4\,2^{-j}\,2^{-J+(j-J)/2}=\frac{V^2}4\,2^{-2J}\,2^{-(j-J)/2}$. By [[ana.wavelets.haar]] $\|f-f_\Lambda\|^2$ is the sum of these numbers for $j\ge J$, and this is at most $V^22^{-2J}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.compression
+requires:
+- atom: ana.wavelets.haar
+  capability: apply
+  reason: The square of an error is the sum of the squares of the coefficients that are left out.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $|f(x)-f(y)|\le C|x-y|^\alpha$, then $|c_{j,k}|\le\frac C2\,2^{-\alpha(j+1)}2^{-j/2}$.
+  title: Smooth functions
+- id: s2
+  output: If $f$ has the variation $V$, then $\sum_k|c_{j,k}|\le\frac V2\,2^{-j/2}$.
+  title: Bounded variation
+- id: s3
+  output: For $J\ge0$ there is a set $\Lambda$ with at most $5\cdot2^J$ elements and $\|f-f_\Lambda\|\le V2^{-J}$.
+  title: A choice of coefficients
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ has bounded variation
+  used_in:
+  - s2
+  - s3
+  note: For arbitrary square integrable functions the coefficients can decay as slowly as one likes.

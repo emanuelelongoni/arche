@@ -1,0 +1,78 @@
+id: ana.wavelets.balian-low.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: Position and derivative would commute
+gist: Expansion in the basis makes the inner product of position and derivative symmetric, but integration by parts
+  says that it is not.
+body: |-
+  *The idea*
+
+  (Battle) Let $k$ be the derivative of $g$. Integration by parts gives $2\operatorname{Re}\langle xg,k\rangle=-\|g\|^2$. The symmetry of the family under $(m,n)\mapsto(-m,-n)$ gives $\operatorname{Re}\langle xg,k\rangle=0$.
+
+  *The argument*
+
+  *Step 1.* For the function that is $1$ on $[0,1)$ and $0$ elsewhere the $g_{m,n}$ are an orthonormal basis. For fixed $n$ they are $0$ outside $[n,n+1)$, and they are orthonormal. By [[ana.fourier.parseval]] their combinations come near to each continuous periodic function, and these are dense in the space of the square integrable functions on this interval by [[ana.measure.continuous-dense]]. So they are an orthonormal basis of this space. For different $n$ the supports are disjoint. A function that is perpendicular to all of them is $0$ on each interval.
+
+  *Step 2.* Suppose that the $g_{m,n}$ are orthonormal and that $\int x^2|g|^2$ and $\int\xi^2|\hat g|^2$ are finite; then, with the continuous representative of $g$ and the function $k$ of [[ana.wavelets.derivative]] and $p(x)=xg(x)$,
+  $$\langle p,g_{m,n}\rangle=\langle g_{-m,-n},p\rangle,\qquad\langle g_{m,n},k\rangle=-\langle k,g_{-m,-n}\rangle\qquad\text{for all }m,n\in\mathbb Z.$$
+  In the first product substitute $x=t+n$ and use $e^{-2\pi imn}=1$:
+  $$\int xg(x)\overline{g(x-n)}e^{-2\pi imx}dx=\int(t+n)\,g(t+n)e^{-2\pi imt}\,\overline{g(t)}\,dt=\langle g_{-m,-n},p\rangle+n\langle g_{-m,-n},g\rangle.$$
+  The last term is $0$: either $n=0$, or $g_{-m,-n}$ is perpendicular to $g=g_{0,0}$. For the second product integrate by parts. The function $g_{m,n}\overline g$ tends to $0$ at infinity, and $g_{m,n}$ is an integral of $2\pi im\,g_{m,n}+k_{m,n}$ with $k_{m,n}(x)=e^{2\pi imx}k(x-n)$. So
+  $$\langle g_{m,n},k\rangle=-2\pi im\langle g_{m,n},g\rangle-\langle k_{m,n},g\rangle.$$
+  The first term is $0$, since $m=0$ or $g_{m,n}$ is perpendicular to $g$. The substitution $x=t+n$ gives $\langle k_{m,n},g\rangle=\langle k,g_{-m,-n}\rangle$.
+
+  *Step 3.* If the $g_{m,n}$ are an orthonormal basis, then $\int x^2|g|^2$ and $\int\xi^2|\hat g|^2$ are not both finite. Suppose that they are. Then $p$ and $k$ lie in $L^2(\mathbb R)$. Expand in the basis and use the second step:
+  $$\langle p,k\rangle=\sum_{m,n}\langle p,g_{m,n}\rangle\langle g_{m,n},k\rangle=-\sum_{m,n}\langle k,g_{-m,-n}\rangle\langle g_{-m,-n},p\rangle=-\langle k,p\rangle.$$
+  So $\operatorname{Re}\langle p,k\rangle=0$. On the other side integration by parts, as in [[ana.wavelets.uncertainty]], gives $\int|g|^2=-2\operatorname{Re}\int xg(x)\overline{k(x)}dx=0$. This contradicts $\|g\|=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.balian-low
+requires:
+- atom: ana.wavelets.uncertainty
+  capability: read
+  reason: Its proof contains the integration by parts that is used at the end.
+- atom: ana.fourier.parseval
+  capability: apply
+  reason: The waves with integer frequencies approximate continuous periodic functions.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Continuous functions on a circle are dense among the square integrable ones.
+- atom: ana.wavelets.derivative
+  capability: apply
+  reason: It gives the derivative of the window.
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: An inner product is the sum of the products of the coefficients.
+- atom: ana.lebesgue.absolutely-continuous
+  capability: apply
+  reason: Integrals of integrable functions can be integrated by parts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For the function that is $1$ on $[0,1)$ and $0$ elsewhere the $g_{m,n}$ are an orthonormal basis.
+  title: The box
+- id: s2
+  output: Suppose that the $g_{m,n}$ are orthonormal and that $\int x^2|g|^2$ and $\int\xi^2|\hat g|^2$ are finite;
+    then, with the continuous representative of $g$ and the function $k$ of [[ana.wavelets.derivative]] and $p(x)=xg(x)$,
+    $\langle p,g_{m,n}\rangle=\langle g_{-m,-n},p\rangle,\qquad\langle g_{m,n},k\rangle=-\langle k,g_{-m,-n}\rangle\qquad\text{for
+    all }m,n\in\mathbb Z$.
+  title: Coefficients of position and derivative
+- id: s3
+  output: If the $g_{m,n}$ are an orthonormal basis, then $\int x^2|g|^2$ and $\int\xi^2|\hat g|^2$ are not both
+    finite.
+  title: The contradiction
+  after:
+  - s2
+hypotheses:
+- hypothesis: The $g_{m,n}$ are an orthonormal basis
+  used_in:
+  - s2
+  - s3
+  note: For closer shifts there are good windows that give frames.

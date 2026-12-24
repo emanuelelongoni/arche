@@ -1,0 +1,64 @@
+id: ana.wavelets.uncertainty.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: Integrate by parts once
+gist: The integral of the square of the function is the integral of a product of position and derivative.
+body: |-
+  *The idea*
+
+  This is the proof of [[ana.hilbert.uncertainty]] with the derivative that the transform provides.
+
+  *The argument*
+
+  *Step 1.* It is enough to prove the inequality for $a=b=0$. Let $h(x)=e^{-2\pi ibx}f(x+a)$. Then $|h(x)|=|f(x+a)|$, and the transform of $h$ at $\xi$ has the absolute value $|\hat f(\xi+b)|$. This holds for $f\in L^1\cap L^2$ by [[ana.transform.rules]] and for all $f\in L^2(\mathbb R)$ by continuity. So the inequality for $h$ with $a=b=0$ is that for $f$ with $a$ and $b$.
+
+  *Step 2.* If $\int x^2|f|^2$ and $\int\xi^2|\hat f|^2$ are finite, then $\int|f|^2\le4\pi(\int x^2|f|^2)^{1/2}(\int\xi^2|\hat f|^2)^{1/2}$. By [[ana.wavelets.derivative]] we may assume that $f$ is continuous and an integral of $k\in L^2(\mathbb R)$. Integration by parts gives for $r>0$
+  $$\int_{-r}^r|f|^2dx=r\bigl(|f(r)|^2+|f(-r)|^2\bigr)-2\operatorname{Re}\int_{-r}^rx\,f(x)\,\overline{k(x)}\,dx.$$
+  There is a sequence $r_n\to\infty$ with $r_n(|f(r_n)|^2+|f(-r_n)|^2)\to0$. Otherwise $|f(r)|^2+|f(-r)|^2\ge\frac cr$ would hold for some $c>0$ and all large $r$, and $|f|^2$ would not be integrable. So
+  $$\int|f|^2\le2\int|x\,f(x)\,k(x)|\,dx\le2\Bigl(\int x^2|f|^2\Bigr)^{1/2}\Bigl(\int|k|^2\Bigr)^{1/2},$$
+  and $\int|k|^2=4\pi^2\int\xi^2|\hat f|^2$.
+
+  *Step 3.* For $f(x)=e^{-\pi x^2}$ there is equality. By [[ana.transform.rules]] $\hat f=f$. Integration by parts gives $\int x^2e^{-2\pi x^2}dx=\frac1{4\pi}\int e^{-2\pi x^2}dx$. So the right side is $4\pi\cdot\frac1{4\pi}\int|f|^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.uncertainty
+requires:
+- atom: ana.wavelets.derivative
+  capability: apply
+  reason: It gives a derivative whose size is measured by the transform.
+- atom: ana.hilbert.uncertainty
+  capability: read
+  reason: Know the inequality with the derivative.
+- atom: ana.lebesgue.absolutely-continuous
+  capability: apply
+  reason: Integrals of integrable functions can be integrated by parts.
+- atom: ana.transform.rules
+  capability: apply
+  reason: Shifts of the function and of the transform correspond to each other, and the Gauss function is its own
+    transform.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to prove the inequality for $a=b=0$.
+  title: Reduction to the origin
+- id: s2
+  output: If $\int x^2|f|^2$ and $\int\xi^2|\hat f|^2$ are finite, then $\int|f|^2\le4\pi(\int x^2|f|^2)^{1/2}(\int\xi^2|\hat
+    f|^2)^{1/2}$.
+  title: The inequality
+  after:
+  - s1
+- id: s3
+  output: For $f(x)=e^{-\pi x^2}$ there is equality.
+  title: The Gauss function
+hypotheses:
+- hypothesis: Both integrals on the right side are finite
+  used_in:
+  - s2
+  note: Otherwise there is nothing to prove for $f\ne0$.

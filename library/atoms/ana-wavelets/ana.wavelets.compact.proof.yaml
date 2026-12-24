@@ -1,0 +1,79 @@
+id: ana.wavelets.compact.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: The projections are local averages
+gist: The projection to a fine level compares a function with its average over a small neighbourhood, and the projection
+  to a coarse level spreads it thin.
+body: |-
+  *The idea*
+
+  The projection to $V_j$ is $P_jf=\sum_k\langle f,\varphi_{j,k}\rangle\varphi_{j,k}$. Each term sees only an interval of length $N2^{-j}$.
+
+  *The argument*
+
+  Let $|\varphi|\le M$. By the second assumption $\int\varphi=\int_0^1\sum_k\varphi(x-k)\,dx=1$.
+
+  *Step 1.* The $V_j$ increase and scale into each other, and the $\varphi(x-k)$ are an orthonormal basis of $V_0$. The last statement is the third assumption and the definition of $V_0$. The map $f(x)\mapsto\sqrt2f(2x)$ preserves the inner product and sends $\varphi_{j,k}$ to $\varphi_{j+1,k}$. So it maps $V_j$ onto $V_{j+1}$. The first assumption gives $\varphi_{j,k}=\frac1{\sqrt2}\sum_nc_n\varphi_{j+1,2k+n}$. So $V_j\subseteq V_{j+1}$.
+
+  *Step 2.* The union of the $V_j$ is dense in $L^2(\mathbb R)$. Let $f$ be continuous and $0$ outside $[-r,r]$, and let $\omega(t)$ be the least upper bound of $|f(x)-f(y)|$ for $|x-y|\le t$. For almost all $x$ the sum of the $\varphi(2^jx-k)$ is $1$, and $2^j\int\overline{\varphi(2^jy-k)}\,dy=1$. So
+  $$P_jf(x)-f(x)=\sum_k\varphi(2^jx-k)\cdot2^j\int\bigl(f(y)-f(x)\bigr)\overline{\varphi(2^jy-k)}\,dy.$$
+  In a term that is not $0$ both $2^jx$ and $2^jy$ lie in $[k,k+N]$, so $|x-y|\le N2^{-j}$. There are at most $N+1$ such $k$, and each integral with its factor is at most $NM\,\omega(N2^{-j})$. So $|P_jf-f|\le(N+1)NM^2\,\omega(N2^{-j})$ almost everywhere. For $j\ge0$ both functions are $0$ outside $[-r-N,r+N]$. As $f$ is uniformly continuous, $\|P_jf-f\|\to0$ for $j\to\infty$. Such $f$ are dense in $L^2(\mathbb R)$: cut a function off outside a large interval, approximate it there by [[ana.measure.continuous-dense]], and let the continuous function go to $0$ linearly on a very short interval at each end.
+
+  *Step 3.* The intersection of the $V_j$ is $\{0\}$. Let $f$ be continuous and $0$ outside $[-r,r]$. Then $\langle f,\varphi_{j,k}\rangle\ne0$ only if $[k,k+N]$ meets $[-2^jr,2^jr]$. For $j\le0$ these are at most $2r+N+1$ values of $k$. Each product is at most $2^{j/2}M\int|f|$. So $\|P_jf\|^2=\sum_k|\langle f,\varphi_{j,k}\rangle|^2\le(2r+N+1)\,2^jM^2\bigl(\int|f|\bigr)^2$, and $\|P_jf\|\to0$ for $j\to-\infty$. Let $u$ lie in all $V_j$, let $\varepsilon>0$, and choose such an $f$ with $\|u-f\|\le\varepsilon$. Then $\|u\|=\|P_ju\|\le\|P_j(u-f)\|+\|P_jf\|\le\varepsilon+\|P_jf\|$ for all $j$. So $\|u\|\le\varepsilon$.
+
+  *Step 4.* The $V_j$ are a multiresolution analysis, and $\psi$ is a wavelet that is $0$ outside a bounded interval. The five properties hold by the first three steps. The numbers $h_n$ of [[ana.wavelets.multiresolution]] are $c_n/\sqrt2$. So the function $\psi$ there is the one here. It is a sum of finitely many functions with bounded support. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.compact
+requires:
+- atom: ana.wavelets.scaling
+  capability: apply
+  reason: Check the five properties.
+- atom: ana.wavelets.multiresolution
+  capability: apply
+  reason: It gives the wavelet.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Continuous functions with bounded support are dense.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The $V_j$ increase and scale into each other, and the $\varphi(x-k)$ are an orthonormal basis of $V_0$.
+  title: Nested spaces
+- id: s2
+  output: The union of the $V_j$ is dense in $L^2(\mathbb R)$.
+  title: Fine levels
+  after:
+  - s1
+- id: s3
+  output: The intersection of the $V_j$ is $\{0\}$.
+  title: Coarse levels
+  after:
+  - s1
+- id: s4
+  output: The $V_j$ are a multiresolution analysis, and $\psi$ is a wavelet that is $0$ outside a bounded interval.
+  title: The wavelet
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $\varphi$ is bounded and $0$ outside $[0,N]$
+  used_in:
+  - s2
+  - s3
+  note: So at each point at most $N+1$ of the translates are different from $0$.
+- hypothesis: The sum of the translates is $1$
+  used_in:
+  - s2
+  note: So constants are reproduced.
+- hypothesis: The equation for $\varphi$ with the $c_n$
+  used_in:
+  - s1

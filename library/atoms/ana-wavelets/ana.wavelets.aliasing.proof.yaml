@@ -1,0 +1,56 @@
+id: ana.wavelets.aliasing.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: Integers do not see integer shifts of the frequency
+gist: At integers the waves with frequencies that differ by an integer have the same values.
+body: |-
+  *The idea*
+
+  For integers $n$ and $m$ we have $e^{2\pi in(\xi+m)}=e^{2\pi in\xi}$.
+
+  *The argument*
+
+  *Step 1.* The series for $f^*$ converges uniformly to $\int_{-1/2}^{1/2}G(\xi)e^{2\pi ix\xi}\,d\xi$, and $f^*(n)=f(n)$ for integers $n$. We have $\int_{-1/2}^{1/2}\sum_m|g(\xi+m)|\,d\xi=\int_{\mathbb R}|g|<\infty$. So the series for $G$ converges absolutely almost everywhere, and one can integrate term by term:
+  $$f(n)=\sum_m\int_{-1/2}^{1/2}g(\xi+m)e^{2\pi in(\xi+m)}d\xi=\int_{-1/2}^{1/2}G(\xi)e^{2\pi in\xi}d\xi.$$
+  Let $\tilde f(x)=\int_{-1/2}^{1/2}G(\xi)e^{2\pi ix\xi}d\xi$. So $\tilde f(n)=f(n)$. By [[ana.transform.sampling]] for the function that is $G$ on $[-\frac12,\frac12]$ and $0$ elsewhere, $\sum\tilde f(n)s(x-n)$ converges uniformly to $\tilde f(x)$. This series is that of $f^*$.
+
+  *Step 2.* We have $|f(x)-f^*(x)|\le2\int_{|\xi|>1/2}|g|$. By the first step
+  $$f(x)-f^*(x)=\sum_m\int_{-1/2}^{1/2}g(\xi+m)\bigl(e^{2\pi ix(\xi+m)}-e^{2\pi ix\xi}\bigr)d\xi.$$
+  The term with $m=0$ is $0$. In the others the bracket has an absolute value of at most $2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.aliasing
+requires:
+- atom: ana.transform.sampling
+  capability: apply
+  reason: It reconstructs the function with the frequencies moved into the band.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the sum over the shifts and the integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The series for $f^*$ converges uniformly to $\int_{-1/2}^{1/2}G(\xi)e^{2\pi ix\xi}\,d\xi$, and $f^*(n)=f(n)$
+    for integers $n$.
+  title: Moving the frequencies
+- id: s2
+  output: We have $|f(x)-f^*(x)|\le2\int_{|\xi|>1/2}|g|$.
+  title: The error
+  after:
+  - s1
+hypotheses:
+- hypothesis: $g$ is integrable
+  used_in:
+  - s1
+  - s2
+- hypothesis: $G$ is square integrable on $[-\frac12,\frac12]$
+  used_in:
+  - s1
+  note: Then the sampling theorem applies to it.

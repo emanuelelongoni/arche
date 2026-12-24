@@ -1,0 +1,59 @@
+id: ana.wavelets.haar.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: Boxes that split into halves
+gist: A box is the sum of its two halves, and this is all that is needed.
+body: |-
+  *The idea*
+
+  The space $V_j$ consists of the functions that are constant on the intervals $[2^{-j}k,2^{-j}(k+1))$, and $P_jf$ is the average of $f$ over them.
+
+  *The argument*
+
+  *Step 1.* The $\psi_{j,k}$ with $j,k\in\mathbb Z$ are an orthonormal basis of $L^2(\mathbb R)$. We have $\varphi(x)=\varphi(2x)+\varphi(2x-1)$, the sum of the translates of $\varphi$ is $1$, and different translates have disjoint supports, so they are orthonormal. By [[ana.wavelets.compact]] with $N=1$ and $c_0=c_1=1$ the function $\varphi(2x)-\varphi(2x-1)=\psi(x)$ is a wavelet.
+
+  *Step 2.* The function $1$ and the $\psi_{j,k}$ with $j\ge0$, $0\le k<2^j$ are an orthonormal basis of $L^2([0,1])$. By part (a) of [[ana.wavelets.multiresolution]] they are orthonormal, since on $[0,1)$ the function $1$ is $\varphi$. Let $f\in L^2(\mathbb R)$ be $0$ outside $[0,1]$ and perpendicular to all of them. Then $f$ is perpendicular to all other $\varphi_{0,k}$ and to all other $\psi_{j,k}$ with $j\ge0$, because these are $0$ on $[0,1)$. So $P_0f=0$ and $P_{j+1}f=P_jf$ for $j\ge0$, where $P_j$ is the projection to $V_j$. As the union of the $V_j$ is dense, $f=\lim P_jf=0$.
+
+  *Step 3.* For $f\in L^2(\mathbb R)$ the series converges to $f$ in every order, and with changed signs it converges to a function with the same norm. The first statement is part (a) and (b) of [[ana.hilbert.orthonormal]]. The coefficients with changed signs have the same sum of squares $\|f\|^2$, so they are the coefficients of a function with this norm. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.haar
+requires:
+- atom: ana.wavelets.compact
+  capability: apply
+  reason: Its three conditions are clear for a box.
+- atom: ana.wavelets.multiresolution
+  capability: apply
+  reason: The coarsest box and the finer details give a basis of all functions.
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: A series with respect to an orthonormal system converges in every order.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The $\psi_{j,k}$ with $j,k\in\mathbb Z$ are an orthonormal basis of $L^2(\mathbb R)$.
+  title: The line
+- id: s2
+  output: The function $1$ and the $\psi_{j,k}$ with $j\ge0$, $0\le k<2^j$ are an orthonormal basis of $L^2([0,1])$.
+  title: The interval
+  after:
+  - s1
+- id: s3
+  output: For $f\in L^2(\mathbb R)$ the series converges to $f$ in every order, and with changed signs it converges
+    to a function with the same norm.
+  title: Orders and signs
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\varphi$ is the box on $[0,1)$
+  used_in:
+  - s1
+  - s2
+  note: Its translates do not overlap.

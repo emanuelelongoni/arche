@@ -1,0 +1,71 @@
+id: ana.wavelets.oversampling.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: A kernel with a trapezoid as its transform
+gist: The free space between the copies of the band allows a window without jumps, and its transform decays like
+  the inverse square.
+body: |-
+  *The idea*
+
+  Expand each wave $e^{2\pi ix\xi}$ on the band $|\xi|\le\frac12$ into waves with the period $\lambda$ in $\xi$. Outside the band one is free to change the function, so that the coefficients become small.
+
+  *The argument*
+
+  *Step 1.* Let $\kappa(\xi)$ be the length of $[\xi-\frac{\lambda-1}2,\xi+\frac{\lambda-1}2]\cap[-\frac\lambda2,\frac\lambda2]$ divided by $\lambda-1$; then $\kappa$ is continuous, $1$ for $|\xi|\le\frac12$, $0$ for $|\xi|\ge\lambda-\frac12$, and $K(x)=\int\kappa(\xi)e^{2\pi ix\xi}\,d\xi$. The first statements are clear. The function $\kappa$ is $\frac1{\lambda-1}$ times the convolution of the functions that are $1$ on $[-\frac{\lambda-1}2,\frac{\lambda-1}2]$ and on $[-\frac\lambda2,\frac\lambda2]$ and $0$ elsewhere. For $x\ne0$ their transforms at $-x$ are $\frac{\sin\pi(\lambda-1)x}{\pi x}$ and $\frac{\sin\pi\lambda x}{\pi x}$. So the transform of $\kappa$ is as stated by [[ana.transform.rules]], and at $0$ it is $\int\kappa=\lambda$.
+
+  *Step 2.* For $|\xi|\le\frac12$ and all $x$ we have $e^{2\pi ix\xi}=\frac1\lambda\sum_nK(x-\frac n\lambda)e^{2\pi in\xi/\lambda}$, and $\sum_n|K(x-\frac n\lambda)|<\infty$. Let $q(\xi)=\sum_{m\in\mathbb Z}\kappa(\xi+m\lambda)e^{2\pi ix(\xi+m\lambda)}$. Near each point only finitely many terms are different from $0$. So $q$ is continuous, and it has the period $\lambda$. Its Fourier coefficients are
+  $$\frac1\lambda\int_0^\lambda q(\xi)e^{-2\pi in\xi/\lambda}d\xi=\frac1\lambda\int_{\mathbb R}\kappa(\xi)e^{2\pi i(x-n/\lambda)\xi}d\xi=\frac1\lambda K\Bigl(x-\frac n\lambda\Bigr).$$
+  They are absolutely summable, since $|K(y)|\le\frac1{\pi^2(\lambda-1)y^2}$. So $q$ is the sum of its Fourier series. For $|\xi|\le\frac12$ and $m\ne0$ we have $|\xi+m\lambda|\ge\lambda-\frac12$, so $q(\xi)=\kappa(\xi)e^{2\pi ix\xi}=e^{2\pi ix\xi}$.
+
+  *Step 3.* For $f$ as in (a) we have $f(x)=\frac1\lambda\sum_nf(\frac n\lambda)K(x-\frac n\lambda)$. Multiply the equation of the second step by $g(\xi)$ and integrate over $[-\frac12,\frac12]$. The function $g$ is integrable there, and the series converges uniformly in $\xi$. So one can integrate term by term, and $\int g(\xi)e^{2\pi in\xi/\lambda}d\xi=f(\frac n\lambda)$. The numbers $f(\frac n\lambda)$ are bounded, so the series converges absolutely.
+
+  *Step 4.* The numbers $\frac1\lambda\sum_n|K(x-\frac n\lambda)|$ have a bound $C_\lambda$ that does not depend on $x$. The sum does not change if $x$ is replaced by $x+\frac1\lambda$. So let $0\le x\le\frac1\lambda$. For $|n|\ge2$ we have $|x-\frac n\lambda|\ge\frac{|n|-1}\lambda$, so $|K(x-\frac n\lambda)|\le\frac{\lambda^2}{\pi^2(\lambda-1)(|n|-1)^2}$. For the other three $n$ use $|K|\le\int\kappa=\lambda$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.oversampling
+requires:
+- atom: ana.transform.rules
+  capability: apply
+  reason: The transform of a convolution is the product of the transforms.
+- atom: ana.fourier.unique
+  capability: apply
+  reason: A continuous periodic function with summable Fourier coefficients is the sum of its Fourier series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\kappa(\xi)$ be the length of $[\xi-\frac{\lambda-1}2,\xi+\frac{\lambda-1}2]\cap[-\frac\lambda2,\frac\lambda2]$
+    divided by $\lambda-1$; then $\kappa$ is continuous, $1$ for $|\xi|\le\frac12$, $0$ for $|\xi|\ge\lambda-\frac12$,
+    and $K(x)=\int\kappa(\xi)e^{2\pi ix\xi}\,d\xi$.
+  title: The window
+- id: s2
+  output: For $|\xi|\le\frac12$ and all $x$ we have $e^{2\pi ix\xi}=\frac1\lambda\sum_nK(x-\frac n\lambda)e^{2\pi
+    in\xi/\lambda}$, and $\sum_n|K(x-\frac n\lambda)|<\infty$.
+  title: The waves in the band
+  after:
+  - s1
+- id: s3
+  output: For $f$ as in (a) we have $f(x)=\frac1\lambda\sum_nf(\frac n\lambda)K(x-\frac n\lambda)$.
+  title: Reconstruction
+  after:
+  - s2
+- id: s4
+  output: The numbers $\frac1\lambda\sum_n|K(x-\frac n\lambda)|$ have a bound $C_\lambda$ that does not depend on
+    $x$.
+  title: Stability
+hypotheses:
+- hypothesis: $\lambda>1$
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: For $\lambda=1$ the window would be a box, and the kernel would decay only like the inverse of the distance.
+- hypothesis: $g$ is $0$ outside $[-\frac12,\frac12]$
+  used_in:
+  - s3

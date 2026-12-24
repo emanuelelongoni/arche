@@ -1,0 +1,66 @@
+id: ana.wavelets.frames.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: Analysis, synthesis and their product
+gist: Taking coefficients and forming combinations are adjoint maps, and their product is an invertible operator.
+body: |-
+  *The idea*
+
+  Let $T:H\to\ell^2(I)$, $Tx=(\langle x,e_i\rangle)_i$. The frame condition says $A\|x\|^2\le\|Tx\|^2\le B\|x\|^2$.
+
+  *The argument*
+
+  *Step 1.* The series $Sx=\sum\langle x,e_i\rangle e_i$ converges in every order, and $S$ is linear, continuous, self-adjoint and bijective with $A\|x\|^2\le\langle Sx,x\rangle\le B\|x\|^2$. The map $T$ is linear and continuous. Let $T^*:\ell^2(I)\to H$ be its adjoint. For the unit vector $u_i$ of $\ell^2(I)$ we have $\langle x,T^*u_i\rangle=\langle Tx,u_i\rangle=\langle x,e_i\rangle$, so $T^*u_i=e_i$. As $a=\sum a_iu_i$ converges in every order, $T^*a=\sum a_ie_i$ does so too. So $S=T^*T$. It is self-adjoint, and $\langle Sx,x\rangle=\|Tx\|^2$. From $A\|x\|^2\le\langle Sx,x\rangle\le\|Sx\|\|x\|$ we get $\|Sx\|\ge A\|x\|$. So $S$ is injective, and its image is closed. A vector $y$ perpendicular to the image satisfies $0=\langle Sy,y\rangle\ge A\|y\|^2$. So the image is $H$.
+
+  *Step 2.* The vectors $\tilde e_i=S^{-1}e_i$ are a frame with the bounds $\frac1B$ and $\frac1A$, and $x=\sum\langle x,\tilde e_i\rangle e_i=\sum\langle x,e_i\rangle\tilde e_i$. The inverse $S^{-1}$ is continuous and self-adjoint. So $\langle x,\tilde e_i\rangle=\langle S^{-1}x,e_i\rangle$, and $\sum\langle x,\tilde e_i\rangle e_i=S(S^{-1}x)=x$. Apply $S^{-1}$ to $Sx=\sum\langle x,e_i\rangle e_i$ to get the other formula. We have $\sum|\langle x,\tilde e_i\rangle|^2=\|TS^{-1}x\|^2=\langle SS^{-1}x,S^{-1}x\rangle=\langle x,S^{-1}x\rangle$. Let $y=S^{-1}x$. Then $\langle x,S^{-1}x\rangle=\langle Sy,y\rangle\ge A\|y\|^2$ and $\langle x,y\rangle\le\|x\|\|y\|$. So $\|y\|\le\frac1A\|x\|$ and $\langle x,y\rangle\le\frac1A\|x\|^2$. For the lower bound, $\|x\|^2=\|T^*Ty\|^2\le B\|Ty\|^2=B\langle x,y\rangle$, since $\|T^*\|=\|T\|\le\sqrt B$.
+
+  *Step 3.* If $x=\sum a_ie_i$ with $\sum|a_i|^2<\infty$ and $b_i=\langle x,\tilde e_i\rangle$, then $\sum|a_i|^2=\sum|b_i|^2+\sum|a_i-b_i|^2$. We have $T^*a=x=T^*b$ and $b=T(S^{-1}x)$. So $\langle a-b,b\rangle=\langle T^*(a-b),S^{-1}x\rangle=0$, and the claim is the theorem of Pythagoras.
+
+  *Step 4.* If $A=B=1$ and all $\|e_i\|=1$, then $(e_i)$ is an orthonormal basis. For each $j$ we have $1=\|e_j\|^2=\sum_i|\langle e_j,e_i\rangle|^2=1+\sum_{i\ne j}|\langle e_j,e_i\rangle|^2$. So $\langle e_j,e_i\rangle=0$ for $i\ne j$. Now $\sum|\langle x,e_i\rangle|^2=\|x\|^2$ for all $x$ is one of the properties of a basis in [[ana.hilbert.orthonormal]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.frames
+requires:
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: The space of square summable families is a Hilbert space with the unit vectors as a basis.
+- atom: ana.hilbert.lax-milgram
+  capability: apply
+  reason: A self-adjoint operator that is bounded below is bijective.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The series $Sx=\sum\langle x,e_i\rangle e_i$ converges in every order, and $S$ is linear, continuous,
+    self-adjoint and bijective with $A\|x\|^2\le\langle Sx,x\rangle\le B\|x\|^2$.
+  title: The frame operator
+- id: s2
+  output: The vectors $\tilde e_i=S^{-1}e_i$ are a frame with the bounds $\frac1B$ and $\frac1A$, and $x=\sum\langle
+    x,\tilde e_i\rangle e_i=\sum\langle x,e_i\rangle\tilde e_i$.
+  title: The dual frame
+  after:
+  - s1
+- id: s3
+  output: If $x=\sum a_ie_i$ with $\sum|a_i|^2<\infty$ and $b_i=\langle x,\tilde e_i\rangle$, then $\sum|a_i|^2=\sum|b_i|^2+\sum|a_i-b_i|^2$.
+  title: The smallest coefficients
+  after:
+  - s2
+- id: s4
+  output: If $A=B=1$ and all $\|e_i\|=1$, then $(e_i)$ is an orthonormal basis.
+  title: Frames that are bases
+hypotheses:
+- hypothesis: The upper bound $B$
+  used_in:
+  - s1
+  note: It makes the coefficient map continuous.
+- hypothesis: The lower bound $A>0$
+  used_in:
+  - s1
+  - s2
+  note: It makes the frame operator invertible.

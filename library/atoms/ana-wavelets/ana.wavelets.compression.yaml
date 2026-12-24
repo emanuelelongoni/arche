@@ -1,0 +1,28 @@
+id: ana.wavelets.compression
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: Few coefficients for functions with jumps
+gist: The Haar coefficients of a smooth function are small on fine levels, and those of a function of bounded variation
+  are small except for a few.
+body: |-
+  Let $\psi_{j,k}$ be the Haar functions, $f\in L^2([0,1])$, and $c_{j,k}=\int_0^1f\,\psi_{j,k}$ for $j\ge0$, $0\le k<2^j$. For a set $\Lambda$ of functions of the Haar basis of $L^2([0,1])$ let $f_\Lambda$ be the part of the series of $f$ with the functions in $\Lambda$.
+
+  (a) Let $C\ge0$, $0<\alpha\le1$ and $|f(x)-f(y)|\le C|x-y|^\alpha$ for all $x,y\in[0,1]$. Then
+  $$|c_{j,k}|\le\tfrac C2\,2^{-\alpha(j+1)}\,2^{-j/2}.$$
+
+  (b) Let $f$ have bounded variation $V$ on $[0,1]$, that is, $V$ is the least upper bound of $\sum_i|f(x_i)-f(x_{i-1})|$ for all $0\le x_0<x_1<\cdots<x_m\le1$. Then $\sum_{k}|c_{j,k}|\le\frac V2\,2^{-j/2}$ for each $j\ge0$.
+
+  (c) Let $f$ be as in (b). For each $J\ge0$ there is a set $\Lambda$ with at most $5\cdot2^J$ elements and $\|f-f_\Lambda\|\le V\,2^{-J}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.wavelets.haar
+  capability: read
+  reason: Know the Haar basis of the unit interval.
+relations:
+- relation: illuminates
+  target: x.ana.wavelets.step
+  reason: There the gain can be seen for a single jump.

@@ -1,0 +1,46 @@
+id: x.ana.wavelets.three-vectors.solution
+kind: solution
+cluster: ana-wavelets
+status: draft
+title: The frame operator is a multiple of the identity
+gist: The three vectors make equal angles, so they treat all directions alike.
+body: |-
+  *The answer*
+
+  The solutions are $a_i=\frac23\langle x,e_i\rangle+c$ with any real $c$, and $c=0$ gives the least sum of squares. The lost number is minus the sum of the other two, so $x$ can still be found.
+
+  *The argument*
+
+  *Step 1.* We have $\sum_i\langle x,e_i\rangle e_i=\frac32x$ and $\sum_i\langle x,e_i\rangle^2=\frac32\|x\|^2$. From $\|e_3\|^2=\|e_1+e_2\|^2=2+2\langle e_1,e_2\rangle$ we get $\langle e_1,e_2\rangle=-\frac12$, and the same for the other pairs. So $\sum_i\langle e_1,e_i\rangle e_i=e_1-\frac12(e_2+e_3)=\frac32e_1$, and the same holds for $e_2$. As $e_1$ and $e_2$ span the plane, the first formula holds for all $x$. The product with $x$ gives the second.
+
+  *Step 2.* The solutions are $a_i=\frac23\langle x,e_i\rangle+c$, and the least sum of squares belongs to $c=0$. By the first step these are solutions, since $e_1+e_2+e_3=0$. If $a$ and $b$ are two solutions, then $\sum(a_i-b_i)e_i=0$. As $e_3=-e_1-e_2$ and $e_1,e_2$ are linearly independent, all $a_i-b_i$ are equal. The dual frame is $\tilde e_i=\frac23e_i$. So by part (c) of [[ana.wavelets.frames]] the sum of the squares is $\sum\frac49\langle x,e_i\rangle^2+3c^2$.
+
+  *Step 3.* If one of the numbers $\langle x,e_i\rangle$ is lost, $x$ can still be found. The sum of the three numbers is $\langle x,e_1+e_2+e_3\rangle=0$. So the lost one is minus the sum of the other two, and the first step gives $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.wavelets.three-vectors
+requires:
+- atom: ana.wavelets.frames
+  capability: apply
+  reason: Its third part finds the smallest coefficients.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_i\langle x,e_i\rangle e_i=\frac32x$ and $\sum_i\langle x,e_i\rangle^2=\frac32\|x\|^2$.
+  title: The frame bounds
+- id: s2
+  output: The solutions are $a_i=\frac23\langle x,e_i\rangle+c$, and the least sum of squares belongs to $c=0$.
+  title: All coefficients
+  after:
+  - s1
+- id: s3
+  output: If one of the numbers $\langle x,e_i\rangle$ is lost, $x$ can still be found.
+  title: A lost number
+  after:
+  - s1

@@ -39,6 +39,10 @@ requires:
 - atom: top.singular.homology
   capability: read
   reason: It contains the chains of a pair and of a point.
+relations:
+- relation: uses
+  target: top.singular.homotopy.proof
+  reason: The homotopy of chains from that proof is dualised.
 parts:
 - id: argument
   title: The argument

@@ -24,6 +24,10 @@ requires:
 - atom: top.simplicial.euler
   capability: apply
   reason: The Euler characteristic of the surface is counted from its pieces.
+relations:
+- relation: uses
+  target: top.knots.diagram
+  reason: The surface is built from a diagram.
 parts:
 - id: argument
   title: The argument

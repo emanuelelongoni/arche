@@ -51,3 +51,14 @@ hypotheses:
 - hypothesis: $G$ is residually finite.
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Geometric/WordProblem.lean
+  declaration: Arche.Lessons.Geometric.WordProblem.decision
+  scope: 'The whole statement, for the group given by k generators and a finite set of relations, if it is residually
+    finite: the set of the words in the letters x_i^{±1} that are e in the group is decidable (Mathlib''s ComputablePred).
+    Same route: a word is e exactly if in the free group it is a product of conjugates of relations and their inverses,
+    and it is not e exactly if for some m at least its length permutations of m points satisfy the relations and
+    move a point under it (the finite group acts on itself, with additional fixed points). Both tests are shown
+    to be primitive recursive on lists and on tables of permutations, and part (c) of logic.diagonal.listable gives
+    the decision after numbering the words. That cancelling and reversing words is computable is taken from TauCeti.GroupTheory.FreeGroup.Computability.
+    The program depends on the group.'

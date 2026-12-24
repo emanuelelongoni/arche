@@ -2,12 +2,14 @@ id: comb.choices.arrow.comparison
 kind: comparison
 cluster: comb-choices
 status: draft
-title: Groups or a single voter
-gist: One proof studies all groups at once, and the other one follows a single alternative.
+title: Groups, a single voter or a mean value
+gist: One proof studies all groups at once, one follows a single alternative, and one computes a mean over random preferences.
 body: |-
   The proof by decisive sets [[comb.choices.arrow.proof-by-decisive-sets]] shows where finiteness is used: only when one passes from strong groups to a single voter. For infinitely many voters an ultrafilter that belongs to no single voter gives a voting rule without a dictator.
 
   The proof by a pivotal voter [[comb.choices.arrow.proof-by-a-pivotal-voter]] finds the dictator by an experiment. It needs no preparation, but one does not see the structure behind it.
+
+  The proof by Fourier analysis [[comb.choices.arrow.proof-by-fourier-analysis]] begins like the first one: the rule treats all pairs of alternatives alike. Then it lets the voters choose at random. As the common preference has no cycles, one gets an equation for the coefficients of one function. Its solutions are $v_d$ and $-v_d$ for a single voter $d$, and unanimity excludes the second one, in which every preference of $d$ is reversed. The same computation says more if three alternatives are compared only in pairs, each pair by the same function $f$ with $f(-v)=-f(v)$. Then cycles can occur, and one gets their probability for voters who choose their preferences independently, with the same probability for each of the six orders. The proof uses that there are finitely many voters from the beginning.
 source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
@@ -15,6 +17,7 @@ references: []
 compares:
 - comb.choices.arrow.proof-by-decisive-sets
 - comb.choices.arrow.proof-by-a-pivotal-voter
+- comb.choices.arrow.proof-by-fourier-analysis
 requires:
 - atom: comb.choices.arrow
   capability: read

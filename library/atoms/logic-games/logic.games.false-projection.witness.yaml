@@ -11,7 +11,7 @@ body: |-
 
   *What is true*
 
-  Projections of open sets are open, and projections of compact sets are compact. If the map is injective on the Borel set, its image is a Borel set. Projections of Borel sets are always analytic, so they are measurable.
+  Projections of open sets are open, and projections of compact sets are compact. A theorem of Lusin and Suslin, not proved here, says that the image is a Borel set if the map is injective on the Borel set. Projections of Borel sets are always analytic, so they are measurable by [[logic.games.measurable]].
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -24,6 +24,18 @@ requires:
 - atom: logic.games.analytic
   capability: apply
   reason: Find an analytic set that is no Borel set.
+- atom: logic.games.measurable
+  capability: apply
+  reason: Measure projections of Borel sets.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Games/FalseProjection.lean
+  declaration: Arche.Lessons.Games.FalseProjection.falseProjection
+  scope: 'A closed subset of ℕ^ℕ × ℕ^ℕ whose projection is no Borel set, from the analytic set of logic.games.analytic
+    as in the prose, so the claim for all Polish spaces is false; also the failure of the rule on decreasing sets
+    for {(x,y) : y > n}. What is true is included for the projection of a product: open and compact sets, Borel
+    sets on which the projection is injective (from Mathlib''s theorem of Lusin and Suslin, which the prose states
+    without proof), and projections of Borel sets are analytic and measurable for each finite Borel measure. The
+    remarks on history are not formalised.'

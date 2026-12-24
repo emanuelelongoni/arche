@@ -2,7 +2,7 @@ import Mathlib
 
 namespace Arche.Lessons.GroebnerBases.WellOrder
 
-private lemma dickson {α : Type*} [PartialOrder α] [WellQuasiOrderedLE α]
+lemma dickson {α : Type*} [PartialOrder α] [WellQuasiOrderedLE α]
     (M : Set α) :
     {a | Minimal (· ∈ M) a}.Finite ∧ ∀ b ∈ M, ∃ a ≤ b, Minimal (· ∈ M) a := by
   constructor

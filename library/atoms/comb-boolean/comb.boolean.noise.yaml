@@ -1,0 +1,29 @@
+id: comb.boolean.noise
+kind: statement
+cluster: comb-boolean
+status: draft
+title: Random errors in the input
+gist: Averaging over random changes of the signs multiplies each coefficient by a power of one number.
+body: |-
+  Let $-1\le\rho\le1$. Let $w=(w_1,\ldots,w_n)$ be a random point of the cube $\{-1,1\}^n$ with independent coordinates, each of which is $1$ with probability $\frac{1+\rho}2$ and $-1$ with probability $\frac{1-\rho}2$. The *noise operator* $T_\rho$ maps a function $f:\{-1,1\}^n\to\mathbb R$ to the function
+  $$T_\rho f(x)=E_w\bigl(f(xw)\bigr).$$
+  So each sign of $x$ is changed with probability $\frac{1-\rho}2$ before $f$ is applied. Let $\rho^0=1$, also for $\rho=0$.
+
+  (a) $T_\rho f=\sum_S\rho^{|S|}\hat f(S)\chi_S$.
+
+  (b) $T_\rho T_\sigma=T_{\rho\sigma}$ for $-1\le\rho,\sigma\le1$, and $E(f\cdot T_\rho g)=E(T_\rho f\cdot g)$ for all functions $f,g$.
+
+  (c) Let $x$ be uniformly chosen in the cube and independent of $w$. The *stability* $\operatorname{Stab}_\rho(f)=E(f(x)f(xw))$ is
+  $$\operatorname{Stab}_\rho(f)=E(f\cdot T_\rho f)=\sum_S\rho^{|S|}\hat f(S)^2.$$
+  For a yes-no function $P(f(x)\ne f(xw))=\frac12(1-\operatorname{Stab}_\rho(f))$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.boolean.expansion
+  capability: state
+  reason: Know the coefficients of a function on the cube.
+- atom: prob.finite.space
+  capability: read
+  reason: Know independent random variables.

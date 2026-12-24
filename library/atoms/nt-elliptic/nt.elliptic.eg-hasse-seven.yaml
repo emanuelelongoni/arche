@@ -1,0 +1,46 @@
+id: nt.elliptic.eg-hasse-seven
+kind: example
+cluster: nt-elliptic
+status: draft
+title: The two extremes modulo 7
+gist: Two curves modulo 7 have the smallest and the largest number of points that the bound allows.
+body: |-
+  For $p=7$ we have $2\sqrt7=5.29\ldots$. By [[nt.elliptic.hasse]] every elliptic curve modulo $7$ has at least $3$ and at most $13$ points. Both numbers occur.
+
+  *The count*
+
+  The squares modulo $7$ are $0,1,2,4$. The cube $x^3$ is $0$ for $x=0$, it is $1$ for $x\in\{1,2,4\}$, and it is $-1$ for $x\in\{3,5,6\}$.
+
+  | Curve | $x=0$ | $x^3=1$ | $x^3=-1$ | Points with $O$ |
+  |---|---|---|---|---|
+  | $y^2=x^3+3$ | $3$, no square | $4$, two points for each $x$ | $2$, two points for each $x$ | $6+6+1=13$ |
+  | $y^2=x^3+4$ | $4$, two points | $5$, no square | $3$, no square | $2+1=3$ |
+
+  Both are elliptic curves, since $27\cdot3^2$ and $27\cdot4^2$ are not divisible by $7$.
+
+  *The groups*
+
+  By [[nt.elliptic.group]] the points form groups of the orders $13$ and $3$. Both orders are prime, so both groups are cyclic, and every point except $O$ generates the group. On $y^2=x^3+4$ the three points are $O$, $(0,2)$ and $(0,-2)$. So $2\cdot(0,2)=(0,-2)$. The tangent at $(0,2)$ is the line $y=2$, and it meets the curve only there, since $x^3=0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.hasse
+  capability: apply
+  reason: It limits the number of points modulo $7$ to the range from $3$ to $13$.
+- atom: nt.elliptic.group
+  capability: apply
+  reason: The number of points is the order of a group.
+parts:
+- id: the-count
+  title: The count
+- id: the-groups
+  title: The groups
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/HasseSeven.lean
+  declaration: Arche.Lessons.EllipticCurves.HasseSeven.hasseSeven
+  scope: The range from 3 to 13 from Hasse's bound for the curves y² = x³ + ax + b modulo 7, the two counts 13 and
+    3, the two cyclic groups with their generators, the three points with 2(0,2) = (0,−2), and the tangent y = 2.
+    The squares and cubes modulo 7 and the entries of the table are the lemmas powers and table of the same file,
+    checked by computation.

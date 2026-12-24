@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Part (a) holds. By [[nt.reciprocity.gauss-sum-square]] $\sqrt{q^*}\in\mathbb Q(e^{2\pi i/q})$ for odd primes $q$. Further $i\in\mathbb Q(e^{2\pi i/4})$, and $e^{2\pi i/8}+e^{-2\pi i/8}=\sqrt2$. If $d$ is odd, $d=\pm\prod q^*$ over the primes $q\mid d$, and the sign is $+$ exactly for $d\equiv1$ modulo $4$. If $d$ is even, then $d=\pm2\prod q^*$, and $8\mid n$, so $\mathbb Q(e^{2\pi i/n})$ contains $i$ and $\sqrt2$.
 
-  *Step 2.* Part (b) holds. Let $\chi(a)=\frac{\sigma_a(\sqrt d)}{\sqrt d}$. This is a homomorphism. By [[nt.frobenius.cyclotomic]] $\sigma_p$ is the Frobenius element of $p$. Modulo a prime ideal $Q$ above $p$ we have $\sigma_p(\sqrt d)\equiv(\sqrt d)^p\equiv\bigl(\frac dp\bigr)\sqrt d$, and $\sqrt d\not\equiv-\sqrt d$. $\blacksquare$
+  *Step 2.* Part (b) holds. Let $\chi(a)=\frac{\sigma_a(\sqrt d)}{\sqrt d}$. This is a homomorphism. By [[nt.frobenius.cyclotomic]] $\sigma_p$ is the Frobenius element of $p$. Modulo a prime ideal $Q$ above $p$ we have $\sigma_p(\sqrt d)\equiv(\sqrt d)^p\equiv\bigl(\frac dp\bigr)\sqrt d$, by [[nt.reciprocity.euler-criterion]]. And $\sqrt d\not\equiv-\sqrt d$, since $p$ does not divide $4d$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -26,6 +26,9 @@ requires:
 - atom: nt.frobenius.cyclotomic
   capability: apply
   reason: Compute the Frobenius element.
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: Turn a power of $d$ into the Legendre symbol.
 parts:
 - id: idea
   title: The idea
@@ -40,3 +43,10 @@ steps:
   title: The character
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Frobenius/Quadratic.lean
+  declaration: Arche.Lessons.Frobenius.Quadratic.quadratic
+  scope: Parts (a) and (b) for every squarefree integer d and either complex square root, with the consequence that
+    being a square modulo p depends only on p modulo n. Square roots are collected from Gauss sums, i and ζ₈ + ζ₈⁻¹,
+    and the character is σ_a(√d)/√d evaluated at the Frobenius element; the case d = 1 is included, and the theorem
+    of Kronecker and Weber, which the atom only mentions, is not formalised.

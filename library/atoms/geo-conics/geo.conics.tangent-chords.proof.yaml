@@ -1,0 +1,70 @@
+id: geo.conics.tangent-chords.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: Half the sum and half the difference of two angles
+gist: In angles both sides of the claim become products, and the claim is the difference of the two conditions for
+  touching the inner circle.
+body: |-
+  *The idea*
+
+  Suppose that the two chords are different and meet in a point $Q$ inside $S$. Then the triangles $QAA'$ and $QB'B$ are similar. The two tangents from $Q$ to $D$ have the same length, and $Q$ lies before the point of contact on one chord and after it on the other. So $|QA|+|QA'|=t(A)+t(A')$ and $|QB|+|QB'|=t(B)+t(B')$, and the claim follows. But the chords may also be parallel or meet outside $S$. A calculation with angles treats all cases at once.
+
+  *The argument*
+
+  Let $S$ have the centre $0$, and let $D$ have the centre $M=(d,0)$ with $d\ge0$. So $d+r<R$. Let $e(\theta)=(\cos\theta,\sin\theta)$ and $e'(\theta)=(-\sin\theta,\cos\theta)$.
+
+  *Step 1.* For each chord $AB$ as in the theorem there are $\psi\in\mathbb R$ and $\delta\in(0,\pi)$ with
+  $$A=Re(\psi-\delta),\quad B=Re(\psi+\delta),\quad R\cos\delta=r+d\cos\psi,\quad t(A)=R\sin\delta-d\sin\psi,\quad t(B)=R\sin\delta+d\sin\psi.$$
+  Let $e'(\psi)$ be the direction from $A$ to $B$. Then $-e(\psi)$ points to the left. So the point of contact is $C=M+re(\psi)$, and the line $AB$ consists of the points $X$ with $\langle X,e(\psi)\rangle=\langle C,e(\psi)\rangle=r+d\cos\psi$. This number has an absolute value less than $R$, so it is $R\cos\delta$ with exactly one $\delta\in(0,\pi)$. The two points of $S$ on the line are $Re(\psi-\delta)$ and $Re(\psi+\delta)$. Since $\langle e(\psi\pm\delta),e'(\psi)\rangle=\pm\sin\delta$, the first one is $A$ and the second one is $B$. The point $C$ is in the interior of $S$, so it lies between $A$ and $B$. We have $\langle C,e'(\psi)\rangle=-d\sin\psi$. Hence $t(A)=\langle C-A,e'(\psi)\rangle=-d\sin\psi+R\sin\delta$ and $t(B)=\langle B-C,e'(\psi)\rangle=R\sin\delta+d\sin\psi$.
+
+  *Step 2.* The equation of the theorem holds. Let $\psi,\delta$ belong to $AB$, and $\psi',\delta'$ to $A'B'$. Put
+  $$x=\frac{\psi-\psi'}2,\quad y=\frac{\delta-\delta'}2,\quad p=R\sin\frac{\delta+\delta'}2,\quad q=d\sin\frac{\psi+\psi'}2.$$
+  The distance of $Re(\theta)$ and $Re(\theta')$ is $2R\bigl|\sin\frac{\theta-\theta'}2\bigr|$. So by the first step
+  $$|A-A'|=2R|\sin(x-y)|,\qquad|B-B'|=2R|\sin(x+y)|,$$
+  $$t(A)+t(A')=2(p\cos y-q\cos x),\qquad t(B)+t(B')=2(p\cos y+q\cos x).$$
+  The difference of the two equations $R\cos\delta=r+d\cos\psi$ and $R\cos\delta'=r+d\cos\psi'$ is $-2p\sin y=-2q\sin x$. Hence
+  $$\sin(x-y)(p\cos y+q\cos x)-\sin(x+y)(p\cos y-q\cos x)=2\cos x\cos y\,(q\sin x-p\sin y)=0.$$
+  The two sums of tangent lengths are positive. So we may take absolute values and divide. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.tangent-chords
+requires:
+- atom: geo.conics.tangent-chords
+  capability: read
+  reason: Know the two chords and the four tangent lengths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each chord $AB$ as in the theorem there are $\psi\in\mathbb R$ and $\delta\in(0,\pi)$ with $A=Re(\psi-\delta),\quad
+    B=Re(\psi+\delta),\quad R\cos\delta=r+d\cos\psi,\quad t(A)=R\sin\delta-d\sin\psi,\quad t(B)=R\sin\delta+d\sin\psi$.
+  title: One tangent chord in angles
+- id: s2
+  output: The equation of the theorem holds.
+  title: Two tangent chords
+  after:
+  - s1
+hypotheses:
+- hypothesis: D lies in the interior of S
+  used_in:
+  - s1
+- hypothesis: D is on the left of both chords
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Conics/TangentChords.lean
+  declaration: Arche.Lessons.Conics.TangentChords.tangent_chords
+  scope: 'For circles in the plane R x R with arbitrary centres and radii R, r > 0, the closed disc of D contained
+    in the open disc of S: t is positive on S, t(P) is the Euclidean distance from P to the point of contact of
+    any tangent through P, and the two quotients are equal for all chords AB, A''B'' whose lines meet the closed
+    disc in exactly one point and have it on their left (A = A'' is allowed). step_one and step_two follow the two
+    steps of the prose. The centre of D is written as O + d e(phi) instead of being moved to (d,0), so psi - phi
+    stands where the prose has psi in the terms with d. The similar triangles of the idea and the closing remark
+    on small arcs are not formalised.'

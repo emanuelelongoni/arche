@@ -25,7 +25,8 @@ parts:
 lean:
   path: lean/Arche/Lessons/CombExpanders/FalseConnected.lean
   declaration: Arche.Lessons.CombExpanders.FalseConnected.witness
-  scope: The cosines and sines are eigenvectors and span all functions, the eigenvalues are exactly cos(2πk/(2n+1))
-    for 0 ≤ k ≤ n, cos(2π/(2n+1)) ≤ λ < 1 for n ≥ 1, the limit is 1, and the claim is false. Spanning is derived
-    from the orthogonality of the characters of Z/(2n+1). Of the part "What is true", the existence of families
-    is certified under comb.expanders.family.proof and random graphs are not formalised.
+  scope: The cosines and sines satisfy the equation Mf = cos(2πk/(2n+1))f (the sine for k = 0 is the zero function)
+    and span all functions, the eigenvalues are exactly cos(2πk/(2n+1)) for 0 ≤ k ≤ n, cos(2π/(2n+1)) ≤ λ < 1 for
+    n ≥ 1, the limit is 1, and the claim is false. Spanning is derived from the orthogonality of the characters
+    of Z/(2n+1). Of the part "What is true", the existence of families is certified under comb.expanders.family.proof
+    and random graphs are not formalised.

@@ -4,7 +4,8 @@ import Mathlib.Topology.Instances.AddCircle.Defs
 
 namespace Arche.Lessons.Amenable.Solvable
 
-open Geometric.Amenable (Amen loss loss_eq Z)
+open Geometric.FreeNotAmenable (Amen loss)
+open Geometric.Amenable (loss_eq Z)
 open Equidecomposable (Equi Paradoxical)
 open scoped Classical Pointwise
 
@@ -42,7 +43,7 @@ lemma of_finite_sets (h : ∀ K : Finset G, ∃ H : Subgroup G, (K : Set G) ⊆ 
 
 /-- Part (a). -/
 lemma iff_finitely_generated : Amen G ↔ ∀ K : Finset G, Amen (Subgroup.closure (K : Set G)) :=
-  ⟨fun am _ => Geometric.Amenable.subgroup am (Subgroup.subtype _) (Subgroup.subtype_injective _),
+  ⟨fun am _ => Geometric.FreeNotAmenable.subgroup am (Subgroup.subtype _) (Subgroup.subtype_injective _),
     fun h => of_finite_sets fun K => ⟨Subgroup.closure K, Subgroup.subset_closure, h K⟩⟩
 
 /-- Part (a), unions. -/
@@ -68,7 +69,7 @@ lemma union {I : Type*} (H : I → Subgroup G) (dir : ∀ i j, ∃ k, H i ≤ H 
   refine ⟨(H i).subgroupOf U, fun x hx => hi x hx, ?_⟩
   let f : (H i).subgroupOf U →* H i :=
     { toFun x := ⟨x.1.1, x.2⟩, map_one' := rfl, map_mul' _ _ := rfl }
-  exact Geometric.Amenable.subgroup (am i) f fun x y h =>
+  exact Geometric.FreeNotAmenable.subgroup (am i) f fun x y h =>
     Subtype.ext (Subtype.ext (congrArg (fun z : H i => (z : G)) h))
 
 /-! Step 2: abelian and solvable groups. -/
@@ -124,7 +125,7 @@ lemma solvable (hG : Group.IsSolvable G) : Amen G := by
       have am : Amen N := by
         let f : N →* Subgroup.derivedSeries G (j + 1) :=
           { toFun x := ⟨x.1.1, x.2⟩, map_one' := rfl, map_mul' _ _ := rfl }
-        exact Geometric.Amenable.subgroup ih f fun x y h =>
+        exact Geometric.FreeNotAmenable.subgroup ih f fun x y h =>
           Subtype.ext (Subtype.ext (congrArg (fun z : Subgroup.derivedSeries G (j + 1) => (z : G)) h))
       have : N.Normal := (Subgroup.derivedSeries_normal G (j + 1)).comap _
       refine Geometric.Amenable.extension N am (abelian ?_)

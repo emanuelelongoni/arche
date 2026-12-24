@@ -1,0 +1,18 @@
+id: ring.primary.injective-hull
+kind: statement
+cluster: ring-primary
+status: draft
+title: The injective hull of the residue field
+gist: The residue field of a ring lies in an injective module in which every nonzero submodule meets it.
+body: |-
+  Let $R$ be a commutative ring and $S$ a simple $R$-module. There is an injective $R$-module $E$ with $S\subseteq E$ such that $N\cap S\ne0$ for every submodule $N\ne0$ of $E$. So $S\subseteq N$ for each such $N$.
+
+  This $E$ is determined up to an isomorphism that is the identity on $S$. It is called the *injective hull* of $S$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.baer
+  capability: read
+  reason: Know injective modules.

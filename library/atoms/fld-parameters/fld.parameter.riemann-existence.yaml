@@ -1,0 +1,26 @@
+id: fld.parameter.riemann-existence
+kind: statement
+cluster: fld-parameters
+status: draft
+title: Riemann's existence theorem and fields of functions
+gist: Coverings of the sphere without some points give extensions of the field of rational functions, with the same
+  degree and the same symmetries.
+body: |-
+  (Riemann) Let $X$ be a compact connected Riemann surface, and let $p\ne q$ be points of $X$. Then there is a meromorphic function $g$ on $X$ with $g(p)\ne g(q)$, where values are taken in $\widehat{\mathbb C}=\mathbb C\cup\{\infty\}$. This is not shown here.
+
+  It has the following consequence. Let $S\subset\widehat{\mathbb C}$ be a finite set, and let $E\to\widehat{\mathbb C}\setminus S$ be a connected covering with $d$ sheets, $d$ finite. Let $X$ be the compact Riemann surface with a map $f:X\to\widehat{\mathbb C}$ that completes it, and let $M(X)$ be the field of the meromorphic functions on $X$.
+
+  (a) $M(X)$ is an extension of $\mathbb C(f)$ of degree $d$, and $\mathbb C(f)$ is isomorphic to the field $\mathbb C(t)$ of rational functions in one variable.
+
+  (b) If the covering is normal, then $M(X)$ is a Galois extension of $\mathbb C(f)$, and its group is isomorphic to the group of the deck transformations.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.punctures
+  capability: read
+  reason: Complete a covering to a compact surface.
+- atom: top.coverings.deck
+  capability: read
+  reason: Know deck transformations and normal coverings.

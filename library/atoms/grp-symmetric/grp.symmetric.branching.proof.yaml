@@ -14,7 +14,7 @@ body: |-
 
   Let $r_1<\cdots<r_m$ be the rows of $\lambda$ from which a box can be removed, and $\lambda^i$ the partition that remains if this is done in row $r_i$. Let $\theta_i:M^\lambda\to M^{\lambda^i}$ send a tabloid to the tabloid without $n$, if $n$ is in row $r_i$, and to $0$ otherwise. This commutes with $S_{n-1}$.
 
-  *Step 1.* Let $t$ be a standard tableau with $n$ in row $r_i$, and let $t'$ be $t$ without $n$. Then $\theta_ie_t=e_{t'}$ and $\theta_je_t=0$ for $j>i$. In the tabloids $\pi\{t\}$ with $\pi\in C_t$ the number $n$ stays in its column, so it lies in row $r_i$ or above. It lies in row $r_i$ exactly if $\pi$ fixes $n$, that is, if $\pi\in C_{t'}$.
+  *Step 1.* If $t$ is a standard tableau with $n$ in row $r_i$ and $t'$ is $t$ without $n$, then $\theta_ie_t=e_{t'}$ and $\theta_je_t=0$ for $j>i$. In the tabloids $\pi\{t\}$ with $\pi\in C_t$ the number $n$ stays in its column, so it lies in row $r_i$ or above. It lies in row $r_i$ exactly if $\pi$ fixes $n$, that is, if $\pi\in C_{t'}$.
 
   *Step 2.* The branching rule holds. Let $W_i$ be the set of all $x\in S^\lambda$ with $\theta_jx=0$ for all $j>i$. Then $0\subseteq W_1\subseteq\cdots\subseteq W_m=S^\lambda$, and these spaces are mapped to themselves by $S_{n-1}$. The kernel of $\theta_i$ on $W_i$ is $W_{i-1}$, with $W_0$ the common kernel of all $\theta_j$ in $S^\lambda$. By the first step $\theta_i(W_i)$ contains all $e_{t'}$ for standard tableaux $t'$ of $\lambda^i$, so it contains $S^{\lambda^i}$. So
   $$\dim S^\lambda=\dim W_0+\sum_i\dim\theta_i(W_i)\ge\sum_if^{\lambda^i}=f^\lambda.$$
@@ -40,7 +40,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $t$ be a standard tableau with $n$ in row $r_i$, and let $t'$ be $t$ without $n$.
+  output: If $t$ is a standard tableau with $n$ in row $r_i$ and $t'$ is $t$ without $n$, then $\theta_ie_t=e_{t'}$
+    and $\theta_je_t=0$ for $j>i$.
   title: Removing the number n
 - id: s2
   output: The branching rule holds.
@@ -52,3 +53,11 @@ steps:
   title: Lines
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Symmetric/Branching.lean
+  declaration: Arche.Lessons.Symmetric.Branching.branching
+  scope: 'The whole statement over every field K of characteristic 0: the restriction of S^λ to the permutations
+    that fix the last of n+1 labels is the direct sum of the S^μ, and the lines L_T, defined through the parts of
+    the restrictions to all S_k, are one-dimensional with direct sum S^λ. The proof is the filtration of the prose,
+    indexed by all rows and not only by those that can lose a box; that the parts do not depend on choices is proved
+    with class sums.'

@@ -1,0 +1,31 @@
+id: dev.lin.systems.how-many-solutions.check-05
+development: dev.lin.systems.how-many-solutions
+about:
+  atom: lin.systems.pivots-count-rank
+capability: apply
+form: table
+question: |-
+  Of three systems you know only the size and the rank. For each, find the dimension of $N$, and the number of zero rows when the matrix has been made reduced.
+table:
+  columns: ["$\\dim N$", "Zero rows"]
+  rows:
+  - label: "3 equations, 5 unknowns, rank 3"
+    answers: [2, 0]
+  - label: "5 equations, 3 unknowns, rank 3"
+    answers: [0, 2]
+  - label: "3 equations, 3 unknowns, rank 2"
+    answers: [1, 1]
+explanation: |-
+  The dimension of $N$ is the number of unknowns minus the rank. The rank is the number of pivots, so the number of zero rows is the number of equations minus the rank.
+
+  In the first case the image is all of $K^3$, so every right side has solutions, and always more than one. In the second case a right side has at most one solution, and since the image has dimension $3$ in a space of dimension $5$, some have none. In the third case some right sides have no solution, and the others have more than one.
+lean:
+  path: lean/Arche/Developments/LinearSystems/Check05.lean
+  declaration: Arche.Developments.LinearSystems.Check05.certificate
+  scope: >-
+    For every field and every matrix of the given size and rank, dim N is the keyed number, and PA has the keyed
+    number of zero rows for every invertible P for which PA is reduced. Such P and such matrices exist. What the
+    explanation says about none, one or several solutions is proved too.
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the check by the writer

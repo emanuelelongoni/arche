@@ -15,7 +15,7 @@ body: |-
 
   *Step 1.* If $B$ is $\Sigma_{n+1}$, it is listable in $\varnothing^{(n)}$. We have $x\in B\iff\exists y\,(x,y)\in P$, where $P$ is $\Pi_n$ (pairs are coded by numbers). The complement of $P$ is listable in $\varnothing^{(n-1)}$ by induction. By [[logic.degrees.jump]] (b) $P\le_T\varnothing^{(n)}$. Search for $y$ with this oracle.
 
-  *Step 2.* If $B$ is listable in $C=\varnothing^{(n)}$, it is $\Sigma_{n+1}$. Let $B$ be the domain of $\varphi_e^C$. By [[logic.degrees.oracle]] (a) $x\in B$ if and only if there is $\sigma$ such that $\varphi_e^\sigma(x)$ is defined, $i\in C$ for all $i<|\sigma|$ with $\sigma(i)=1$, and $i\notin C$ for all $i<|\sigma|$ with $\sigma(i)=0$. The first condition is decidable. $C$ is listable in $\varnothing^{(n-1)}$, so it is $\Sigma_n$. A finite conjunction of $\Sigma_n$ conditions is $\Sigma_n$: a sequence of $y_1$, one for each $i$, is coded by one number, and the quantifier "for all $i<|\sigma|$" can be included in the following quantifiers. The same holds for $\Pi_n$. So the second condition is $\Sigma_n$ and the third $\Pi_n$. Both can be written with the quantifiers $\exists\forall\cdots$ of length $n+1$, adding unused variables, and the quantifier over $\sigma$ joins the first one.
+  *Step 2.* If $B$ is listable in $C=\varnothing^{(n)}$, it is $\Sigma_{n+1}$. Let $B$ be the domain of $\varphi_e^C$. By [[logic.degrees.oracle]] (a) $x\in B$ if and only if there is $\sigma$ such that $\varphi_e^\sigma(x)$ is defined, $i\in C$ for all $i<|\sigma|$ with $\sigma(i)=1$, and $i\notin C$ for all $i<|\sigma|$ with $\sigma(i)=0$. The first condition is decidable. $C$ is listable in $\varnothing^{(n-1)}$, so it is $\Sigma_n$. A finite conjunction of $\Sigma_n$ conditions is $\Sigma_n$: a sequence of $y_1$, one for each $i$, is coded by one number, and the quantifier "for all $i<|\sigma|$" can be included in the following quantifiers. For $n=1$ there are none, and the quantifier is included in the decidable relation. The same holds for $\Pi_n$. So the second condition is $\Sigma_n$ and the third $\Pi_n$. Both can be written with the quantifiers $\exists\forall\cdots$ of length $n+1$, adding unused variables, and the quantifier over $\sigma$ joins the first one.
 
   *Step 3.* Parts (b) and (c) hold. Part (b) follows from (a) and [[logic.degrees.oracle]] (c). By [[logic.degrees.jump]] (a) $\varnothing^{(n+1)}$ is listable in $\varnothing^{(n)}$ but not computable from it. $\blacksquare$
 source:
@@ -48,3 +48,13 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Degrees/Hierarchy.lean
+  declaration: Arche.Lessons.Degrees.Hierarchy.hierarchy
+  scope: 'All three parts for every n ≥ 0 and every B ⊆ ℕ. Σ_n is defined as in the atom, by a prefix of n alternating
+    quantifiers over ℕ in front of a relation R(x, y₁, …, y_n); R is a decidable relation between a number and a
+    finite sequence, which is used at the length n. Π_n means that the complement is Σ_n. The induction is the one
+    of the prose: a Π_n set of coded pairs is computable from ∅^(n) by the jump, then a search; conversely the condition
+    with a finite table σ. The rules for quantifiers that the prose uses in Step 2 (finite conjunctions by coding
+    one y for each i, unused variables, joining two quantifiers ∃) are proved in Shared2.lean. TauCeti''s folder
+    on the hierarchy is not used.'

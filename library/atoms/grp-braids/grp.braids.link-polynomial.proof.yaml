@@ -1,0 +1,74 @@
+id: grp.braids.link-polynomial.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: The product rule gives the Burau matrices
+gist: One application of the product rule to Artin's automorphism gives the block of the Burau matrix.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $\beta=\sigma_i$ we have $\sigma_i^r=\sigma_i$ and $d(\sigma_i(x_i))=dx_{i+1}$, and with $\varphi(x_j)=t^{-1}$
+  $$d(x_{i+1}^{-1}x_ix_{i+1})=-t\,dx_{i+1}+t\,dx_i+t\cdot t^{-1}\,dx_{i+1}=t\,dx_i+(1-t)\,dx_{i+1}.$$
+  These are the rows $i$ and $i+1$ of $B(\sigma_i)$, and for the other $x_j$ both sides are $dx_j$. Now let $\beta,\gamma\in B_n$. As $\varphi(\beta(w))=\varphi(w)$ for all $w\in F_n$, there is a linear map $\beta_*$ of $M(F_n,\varphi)$ with $\beta_*(dw)=d(\beta(w))$. Suppose that (a) holds for $\beta$ and for $\gamma$. Then
+  $$d\bigl(\beta(\gamma(x_i))\bigr)=\beta_*\Bigl(\sum_jB(\gamma^r)_{ij}\,dx_j\Bigr)=\sum_{j,k}B(\gamma^r)_{ij}B(\beta^r)_{jk}\,dx_k,$$
+  and $B(\gamma^r)B(\beta^r)=B(\gamma^r\beta^r)=B((\beta\gamma)^r)$. So (a) holds for $\beta\gamma$. For $\gamma=\beta^{-1}$ the same computation, with $\beta(\beta^{-1}(x_i))=x_i$, shows that the matrix of $\beta^{-1}$ is the inverse of $B(\beta^r)$, which is $B((\beta^{-1})^r)$. So (a) holds for all products of the $\sigma_i$ and their inverses.
+
+  *Step 2.* We have $P_{\beta^r}=P_\beta$. Let $T$ be the diagonal matrix with the entries $1,t,\ldots,t^{n-1}$. The block of $B(\sigma_i)$ satisfies
+  $$\begin{pmatrix}1&0\\0&t\end{pmatrix}\begin{pmatrix}0&t\\1&1-t\end{pmatrix}\begin{pmatrix}1&0\\0&t^{-1}\end{pmatrix}=\begin{pmatrix}0&1\\t&1-t\end{pmatrix}.$$
+  So $TB(\sigma_i)^{\mathsf T}T^{-1}=B(\sigma_i)$ for all $i$, and therefore $TB(\beta)^{\mathsf T}T^{-1}=B(\beta^r)$. So $X+1-B(\beta)$ and $X+1-B(\beta^r)$ have the same determinant for a variable $X$. By [[grp.braids.burau]] $\Lambda\mathbf1$ is fixed by both matrices, so these determinants are $X\det(X+1-\bar B(\beta))$ and $X\det(X+1-\bar B(\beta^r))$. Hence $\det(1-\bar B(\beta))=\det(1-\bar B(\beta^r))$, and part (b) of [[grp.braids.burau]] gives the claim.
+
+  *Step 3.* Part (b) holds. The group $G_\beta$ has the relations $x_i\,\beta(x_i)^{-1}=1$. With $\varphi(x_i)=\varphi(\beta(x_i))$ the product rule gives $d(x_i\,\beta(x_i)^{-1})=dx_i-d(\beta(x_i))$. By (a) these are the rows of $1-B(\beta^r)$. So the first claim follows from [[grp.braids.derivative]]. By part (b) of [[grp.braids.burau]], applied to $\beta^r$, and the second step all determinants that arise from this matrix by removing one row and one column are $\pm t^kP_\beta$. So they generate the ideal $\Lambda P_\beta$. For $n=1$ the ideal $E_1$ is $\Lambda$, and $P_\beta=1$.
+
+  *Step 4.* Part (c) holds. Let $\psi$ be the isomorphism. Then $\varphi_\gamma(\psi(x_i))=t^{-1}=\varphi_\beta(x_i)$ for all $i$, so $\varphi_\gamma\psi=\varphi_\beta$. By [[grp.braids.derivative]] the modules are isomorphic, and by [[grp.braids.determinant-ideal]] they have the same ideal $E_1$. So $\Lambda P_\beta=\Lambda P_\gamma$. As $\Lambda$ has no zero divisors, $P_\beta$ and $P_\gamma$ differ by a unit of $\Lambda$. The units are $\pm t^k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.link-polynomial
+requires:
+- atom: grp.braids.burau
+  capability: apply
+  reason: Compute the determinants of size n minus one.
+- atom: grp.braids.automorphisms
+  capability: apply
+  reason: Differentiate the images of the generators.
+- atom: grp.braids.derivative
+  capability: apply
+  reason: Get a presentation of the module from the relations of the group.
+- atom: grp.braids.determinant-ideal
+  capability: apply
+  reason: Compare two presentations of the same module.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Generators and products ;
+- id: s2
+  output: We have $P_{\beta^r}=P_\beta$.
+  title: Reading backwards ;
+- id: s3
+  output: Part (b) holds.
+  title: The module of the link
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Isomorphic groups
+  after:
+  - s3
+hypotheses:
+- hypothesis: The isomorphism sends each $x_i$ to a conjugate of some $x_j$.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Braids/LinkPolynomial.lean
+  declaration: Arche.Lessons.Braids.LinkPolynomial.link_polynomial
+  scope: All three parts, for braids with at least one strand. (a) holds in the module of the free group with the
+    weights t⁻¹; (b) gives the isomorphism with dx_i ↦ e_i, and E_1 = ΛP_β for every finite system of generators
+    and every generating set of relations; (c) gives P_β = ±t^k P_γ, and the fact that the units of Λ are ±t^k is
+    proved. The steps are those of the prose; the second one, P_{β^r} = P_β, is in Reverse.lean. That Reidemeister's
+    moves give isomorphisms as in (c) is proved in Meridians.lean. The remarks on the arcs and crossings of a diagram
+    are not formalised.

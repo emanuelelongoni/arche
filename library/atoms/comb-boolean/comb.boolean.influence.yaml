@@ -1,0 +1,33 @@
+id: comb.boolean.influence
+kind: statement
+cluster: comb-boolean
+status: draft
+title: Total influence and the edges of the cube
+gist: The total influence weights the squares of the coefficients by the sizes of their sets, and it counts the
+  edges on the border of a set.
+body: |-
+  Let $n\ge1$ and $f:\{-1,1\}^n\to\mathbb R$.
+
+  (a) The coefficient of $D_if$ at $S$ is $\hat f(S)$ if $i\in S$, and $0$ otherwise. So
+  $$\operatorname{Inf}_i(f)=\sum_{S\ni i}\hat f(S)^2,\qquad I(f)=\sum_S|S|\hat f(S)^2.$$
+
+  (b) $\operatorname{Var}(f)\le I(f)$. Equality holds if and only if $\hat f(S)=0$ for all $S$ with $|S|\ge2$.
+
+  (c) Let $f$ be a yes-no function, let $A$ be the set of all $x$ with $f(x)=1$, and suppose that $A\ne\varnothing$. Let $\alpha=2^{-n}|A|$. The number of the pairs $\{x,y\}$ with $x\in A$ and $y\notin A$ that differ at exactly one place is $2^{n-1}I(f)$, and
+  $$I(f)\ge2\alpha\log_2\frac1\alpha.$$
+  Equality holds if $A$ is the set of all points with given values at $k$ places, for $0\le k\le n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.boolean.influences
+  capability: read
+  reason: Know the operator that compares a point with its neighbour.
+- atom: comb.boolean.expansion
+  capability: state
+  reason: Know the coefficients and the sum of their squares.
+relations:
+- relation: contrasts-with
+  target: prob.entropy.cube
+  reason: There the edges inside a set are counted, here those that leave it.

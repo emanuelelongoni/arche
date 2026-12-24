@@ -3,7 +3,7 @@ kind: proof
 cluster: ring-quivers
 status: draft
 title: Three lines fix the coordinates
-gist: A linear map that preserves three different lines is a multiple of the identity.
+gist: A linear map of a plane that preserves three different lines through the origin is a multiple of the identity.
 body: |-
   *The idea*
 
@@ -31,3 +31,10 @@ steps:
 - id: s2
   output: $V(\lambda)$ is indecomposable.
   title: Decompositions
+lean:
+  path: lean/Arche/Lessons/Quivers/FourLines.lean
+  declaration: Arche.Lessons.Quivers.FourLines.four_lines
+  scope: For every field and every parameter V(l) is indecomposable, and V(l) is isomorphic to V(m) only for l =
+    m. The lines are subspaces of K x K with the inclusions as maps. As in the prose, an isomorphism is one bijection
+    of the plane that preserves the lines, and in a decomposition each of the first three lines lies in one of the
+    summands.

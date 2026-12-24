@@ -1,0 +1,27 @@
+id: nt.approx.zeta-three-integrals
+kind: statement
+cluster: nt-approximation
+status: draft
+title: Small combinations of one and ζ(3)
+gist: A triple integral of small positive value is a combination of one and ζ(3) with rational coefficients whose
+  denominators are under control.
+body: |-
+  Let $\zeta(3)=\sum_{m\ge1}\frac1{m^3}$, and for $n\ge0$ let $d_n$ be the least common multiple of $1,2,\ldots,n$, with $d_0=1$. Let
+  $$P_n(x)=\frac1{n!}\frac{d^n}{dx^n}\bigl(x^n(1-x)^n\bigr)=\sum_{k=0}^n(-1)^k\binom nk\binom{n+k}kx^k,$$
+  $$I_n=\int_0^1\!\!\int_0^1\frac{-\ln(xy)}{1-xy}\,P_n(x)P_n(y)\,dx\,dy.$$
+
+  (a) $I_n=a_n\zeta(3)-b_n$, where $a_n=2\sum_{k=0}^n\binom nk^2\binom{n+k}k^2$ is an integer and $b_n$ is a rational number for which $d_n^3b_n$ is an integer.
+
+  (b) $0<I_n\le\dfrac{2\zeta(3)}{27^n}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.fubini
+  capability: recognise
+  reason: The integrals are iterated integrals of functions with a singular corner.
+relations:
+- relation: same-idea-as
+  target: nt.approx.pi
+  reason: Irrationality is reduced to integrals that are positive, small and nearly integers.

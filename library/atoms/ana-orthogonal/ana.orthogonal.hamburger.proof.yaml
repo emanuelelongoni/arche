@@ -22,6 +22,9 @@ source:
 references: []
 proves: ana.orthogonal.hamburger
 requires:
+- atom: ana.orthogonal.recurrence
+  capability: reconstruct
+  reason: Carry the proof of the recurrence over to a form that comes from numbers and not from a measure.
 - atom: ana.orthogonal.favard
   capability: apply
   reason: Obtain a measure from the recurrence.
@@ -46,3 +49,14 @@ steps:
   title: The general case
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Orthogonal/Hamburger.lean
+  declaration: Arche.Lessons.Orthogonal.Hamburger.hamburger
+  scope: 'The whole statement for every real sequence m: a finite measure with the moments m_k (all of them finite)
+    exists exactly if all sums are ≥ 0, and one that is not concentrated on a finite set exists exactly if the sums
+    are positive whenever not all c_i are 0. The three steps follow the prose: necessity through ∫(∑c_i x^i)² dμ;
+    for a positive definite form orthogonalisation without a measure, its recurrence, and ana.orthogonal.favard
+    after scaling to m_0 = 1; in general the numbers m_k + εg_k with the moments g_k of the normal distribution,
+    ε = 1/(j+1), and the limit by Helly''s theorem as for Favard. PositiveForm.lean has the orthogonalisation and
+    the recurrence for a functional, MomentLimit.lean the limit. In PositiveForm.lean the recurrence is found by
+    showing that xp_n - p_{n+1} - a_n p_n - b_n p_{n-1} is orthogonal to itself, not by expanding in the p_k.'

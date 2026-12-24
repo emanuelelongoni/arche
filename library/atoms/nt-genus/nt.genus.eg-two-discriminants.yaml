@@ -1,0 +1,57 @@
+id: nt.genus.eg-two-discriminants
+kind: example
+cluster: nt-genus
+status: draft
+title: Where congruences stop
+gist: For two discriminants there are forms with the same residues, and pairs of primes show the difference.
+body: |-
+  *Reduced forms*
+
+  Every class contains a form $ax^2+bxy+cy^2$ with $|b|\le a\le c$, and with $b\ge0$ if $|b|=a$ or $a=c$. Indeed let $a$ be the smallest value of the forms of the class at integer points other than $(0,0)$. It is a value at a point with coprime coordinates, so it is the first coefficient of a form in the class. Substitutions $x\mapsto x+ky$ give $-a<b\le a$. The coefficient $c$ is a value too, so $a\le c$. If $a=c$, the substitution $(x,y)\mapsto(-y,x)$ changes the sign of $b$. From $4ac=b^2+|D|$ we get $3a^2\le|D|$. So for a given $D$ all these forms can be listed.
+
+  *The discriminant $-23$*
+
+  Here $a\le2$ and $b$ is odd. So the list is $x^2+xy+6y^2$, $2x^2+xy+3y^2$ and $2x^2-xy+3y^2$. These forms belong to different classes. The smallest value of the first one is $1$. The two others have the value $2$ only at $\pm(1,0)$ and the value $3$ only at $\pm(0,1)$. So an equivalence between them, which has the determinant $1$, would be $(x,y)\mapsto\pm(x,y)$. Only the prime $23$ divides $D$. So there is one genus. An odd number is a value of the first form exactly if it has the form $x^2+23y^2$. Indeed $x^2+xy+6y^2$ is even for odd $y$, and for $y=2w$ it is $(x+w)^2+23w^2$.
+
+  The primes $13$ and $59$ are congruent modulo $23$. We have $59=6^2+23\cdot1^2$ and $13=2\cdot2^2+2\cdot1+3\cdot1^2$. But $13$ is not $x^2+23y^2$, since neither $13$ nor $13-23$ is a square. By [[nt.genus.classes]] another modulus does not help: for every $m$ each value of $2x^2+xy+3y^2$ that is coprime to $23m$ is congruent modulo $m$ to a value of $x^2+xy+6y^2$ that is coprime to $23$.
+
+  *The discriminant $-56$*
+
+  Here $a\le4$ and $b$ is even. The list is
+  $$x^2+14y^2,\qquad2x^2+7y^2,\qquad3x^2+2xy+5y^2,\qquad3x^2-2xy+5y^2.$$
+  The smallest values are $1$, $2$, $3$ and $3$. The last two forms have the value $3$ only at $\pm(1,0)$ and the value $5$ only at $\pm(0,1)$. So the four forms belong to different classes, as before.
+
+  The primes $2$ and $7$ divide $D$, so there are two genera with two classes each. The third form has the value $3$, which is not a square modulo $7$. So its sign for $7$ is $-1$. The second one has the value $9=2+7$, a square modulo $7$. So the genera are $\{x^2+14y^2,\ 2x^2+7y^2\}$ and $\{3x^2\pm2xy+5y^2\}$.
+
+  For values coprime to $56$ the residue modulo $56$ separates the two genera and nothing more. The condition is needed: all four forms have values divisible by $56$. The primes $23$ and $79$ are congruent modulo $56$. We have $23=3^2+14\cdot1^2$ and $79=2\cdot6^2+7\cdot1^2$. But $79$ is not $x^2+14y^2$, because none of the numbers $79$, $79-14=65$ and $79-56=23$ is a square.
+
+  As $C^2$ has two elements, the class group is cyclic of order $4$. The class of $2x^2+7y^2$ is the square of that of $3x^2+2xy+5y^2$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.genus.classes
+  capability: apply
+  reason: It counts the genera and shows that no modulus helps inside one genus.
+- atom: nt.ideals.forms
+  capability: apply
+  reason: Classes of forms correspond to classes of ideals, so they form a group.
+relations:
+- relation: contrasts-with
+  target: nt.ideals.five
+  reason: There the residue of a prime decides which form represents it.
+parts:
+- id: reduced-forms
+  title: Reduced forms
+- id: the-discriminant-23
+  title: The discriminant $-23$
+- id: the-discriminant-56
+  title: The discriminant $-56$
+lean:
+  path: lean/Arche/Lessons/GenusTheory/TwoDiscriminants.lean
+  declaration: Arche.Lessons.GenusTheory.TwoDiscriminants.example_
+  scope: 'All claims for -23 and -56: the complete lists of three and four classes of forms (by reduction, with
+    proofs that they are different), the genera from the signs, the primes 13, 59 and 23, 79, the statement for
+    every modulus m, and for -56 the cyclic class group of order 4 with the class of 2x²+7y² as the square of that
+    of 3x²+2xy+5y². It applies the certified theorem nt.genus.classes.'

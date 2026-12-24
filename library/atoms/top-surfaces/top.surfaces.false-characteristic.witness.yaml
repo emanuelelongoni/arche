@@ -11,13 +11,19 @@ body: |-
 
   *What is true*
 
-  Two closed surfaces are homeomorphic if they have the same characteristic and both are orientable or both are not. If the characteristic is odd, the surface is not orientable, and the characteristic is enough.
+  Two closed surfaces that are given by words are homeomorphic if they have the same characteristic and both are orientable or both are not. If the characteristic is odd, the surface is not orientable, and the characteristic is enough. This follows from [[top.surfaces.normal-form]] and [[top.surfaces.classification]].
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 refutes: top.surfaces.false-characteristic
 requires:
+- atom: top.surfaces.normal-form
+  capability: apply
+  reason: Know that each surface is in the list.
+- atom: top.surfaces.moves
+  capability: apply
+  reason: Change the word of the Klein bottle.
 - atom: top.surfaces.false-characteristic
   capability: read
   reason: Test the claim on two words with two letters.
@@ -27,3 +33,9 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/SurfaceWords/FalseCharacteristic.lean
+  declaration: Arche.Lessons.SurfaceWords.FalseCharacteristic.witness
+  scope: The negation of the statement with the words aba⁻¹b⁻¹ and abab⁻¹, the group ℤ² of the torus, the commutator
+    quotient ℤ ⊕ ℤ/2 of the Klein bottle, abab⁻¹ ∼ ccb⁻¹b⁻¹ by part (b) of the moves and so N₂, and both claims
+    under "What is true", for closed surfaces that are given by words.

@@ -1,0 +1,88 @@
+id: lin.witt.ring-laws.proof
+kind: proof
+cluster: lin-witt
+status: draft
+title: A form plus its negative is hyperbolic
+gist: The products with a hyperbolic plane and the sums of a nondegenerate form with its negative consist of hyperbolic
+  planes only.
+body: |-
+  *The idea*
+
+  Everything follows from one computation: $\langle a,-a\rangle$ is a hyperbolic plane for each $a\ne0$.
+
+  *The argument*
+
+  *Step 1.* We have $V\sim V'$ if and only if $V\perp H^r\cong V'\perp H^s$ for some $r,s\ge0$. If the anisotropic parts are isometric, add hyperbolic planes until both sides have the same number of them. Conversely $V\perp H^r$ has the same anisotropic part as $V$, by the uniqueness in [[lin.witt.decomposition]].
+
+  *Step 2.* For $a\ne0$ the form $\langle a,-a\rangle$ is isometric to $H$, and $V\otimes H\cong H^{\dim V}$ for each nondegenerate $V$. The form $ax^2-ay^2=a(x+y)\cdot(x-y)$ is $uv$ with $u=a(x+y)$ and $v=x-y$. These are new coordinates, since $1+1\ne0$. By [[lin.forms.diagonal]] $V\cong\langle a_1,\ldots,a_n\rangle$ with all $a_i\ne0$. The product with $H\cong\langle1,-1\rangle$ is the orthogonal sum of the forms $\langle a_i,-a_i\rangle$.
+
+  *Step 3.* If $V_1\sim V_2$, then $V_1\perp V'\sim V_2\perp V'$ and $V_1\otimes V'\sim V_2\otimes V'$. Let $V_1\perp H^r\cong V_2\perp H^s$. Add $V'$ to both sides for the first claim. For the second claim take the product of both sides with $V'$. The product distributes over orthogonal sums, and by the second step $H^r\otimes V'$ and $H^s\otimes V'$ consist of hyperbolic planes. The products are nondegenerate, because by [[lin.multilinear.tensor-basis]] the products of two orthogonal bases form an orthogonal basis on which the form has the values $a_ib_j\ne0$.
+
+  *Step 4.* $W(K)$ is a commutative ring with identity. The orthogonal sum and the tensor product are commutative and associative up to isometry, the product distributes over the sum, and $\langle1\rangle\otimes V\cong V$. The class of the zero space is a zero element. If $V\cong\langle a_1,\ldots,a_n\rangle$, then $(V,q)\perp(V,-q)$ is the sum of the forms $\langle a_i,-a_i\rangle$, so it is $H^n$ by the second step. So $[(V,-q)]$ is the negative of $[(V,q)]$.
+
+  *Step 5.* Forms of the same dimension and the same class are isometric. They have isometric anisotropic parts. As the dimensions are equal, the numbers of hyperbolic planes are equal too. The converse is clear. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: lin.witt.ring-laws
+requires:
+- atom: lin.forms.diagonal
+  capability: apply
+  reason: Reduce both claims to forms in one variable.
+- atom: lin.witt.decomposition
+  capability: apply
+  reason: Compare forms by their Witt index and anisotropic part.
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: Write the form on a tensor product in a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $V\sim V'$ if and only if $V\perp H^r\cong V'\perp H^s$ for some $r,s\ge0$.
+  title: The equivalence relation
+- id: s2
+  output: For $a\ne0$ the form $\langle a,-a\rangle$ is isometric to $H$, and $V\otimes H\cong H^{\dim V}$ for each
+    nondegenerate $V$.
+  title: Products with a hyperbolic plane
+- id: s3
+  output: If $V_1\sim V_2$, then $V_1\perp V'\sim V_2\perp V'$ and $V_1\otimes V'\sim V_2\otimes V'$.
+  title: Operations are well defined
+  after:
+  - s1
+  - s2
+- id: s4
+  output: $W(K)$ is a commutative ring with identity.
+  title: The ring laws
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Forms of the same dimension and the same class are isometric.
+  title: Isometry
+  after:
+  - s1
+hypotheses:
+- hypothesis: $1+1\ne0$ in $K$.
+  used_in:
+  - s2
+  - s4
+  - s5
+- hypothesis: The forms are nondegenerate, on spaces of finite dimension.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Forms/WittRing.lean
+  declaration: Arche.Lessons.MissingAlgebra.Forms.WittRing.ringLaws
+  scope: 'For every field with 1+1 ≠ 0: the relation of isometric anisotropic parts is an equivalence, both operations
+    respect it, the classes form a commutative ring with the zero, identity and negatives named in the definition,
+    and isometry is equal dimension together with equal class. The spaces lie in one universe with the field. Follows
+    the five steps, with V ⊗ H and (V,q) ⊥ (V,−q) reduced to the forms ⟨a_i,−a_i⟩ of an orthogonal basis; the product
+    of spaces is Mathlib''s tensor product with the form b(v,w)b′(v′,w′), set up in Tensor.lean.'

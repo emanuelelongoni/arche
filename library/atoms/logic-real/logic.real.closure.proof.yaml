@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $\Omega$ be an algebraic closure of $K$. By Zorn's lemma there is a largest pair of a field $R$ with $K\subseteq R\subseteq\Omega$ and an order of $R$ that extends the one of $K$. The order does not extend to a larger algebraic extension. So $R$ is real closed by (d) of [[logic.real.closed]].
+  *Step 1.* Part (a) holds. Let $\Omega$ be an algebraic closure of $K$. By Zorn's lemma there is a maximal pair of a field $R$ with $K\subseteq R\subseteq\Omega$ and an order of $R$ that extends the one of $K$. The order does not extend to a larger algebraic extension. So $R$ is real closed by (d) of [[logic.real.closed]].
 
   *Step 2.* A polynomial $f\ne0$ over $K$ has the same number of roots in $R$ and in $R'$. By [[logic.real.sturm]] this number is $Q(f,1)$. It is computed from $f$ by divisions in $K$ and from signs of elements of $K$.
 
-  *Step 3.* For finitely many elements $x_1<\cdots<x_n$ of $R$ there is a homomorphism $\psi:K(x_1,\ldots,x_n)\to R'$ over $K$ with $\psi(x_1)<\cdots<\psi(x_n)$. Let $L\subseteq R$ be generated over $K$ by the $x_j$ and by square roots of the $x_{j+1}-x_j$ in $R$. As the characteristic is $0$, $L=K(\gamma)$ for some $\gamma$. The minimal polynomial of $\gamma$ over $K$ has a root in $R$, so it has a root in $R'$ by the second step. This gives a homomorphism $\psi:L\to R'$ over $K$. The $\psi(x_{j+1})-\psi(x_j)$ are nonzero squares, so they are positive.
+  *Step 3.* For finitely many elements $x_1<\cdots<x_n$ of $R$ there is a homomorphism $\psi:K(x_1,\ldots,x_n)\to R'$ over $K$ with $\psi(x_1)<\cdots<\psi(x_n)$. Let $L\subseteq R$ be generated over $K$ by the $x_j$ and by square roots of the $x_{j+1}-x_j$ in $R$. As the characteristic is $0$, $L=K(\gamma)$ for some $\gamma$ by [[fld.galois.primitive]]. The minimal polynomial of $\gamma$ over $K$ has a root in $R$, so it has a root in $R'$ by the second step. This gives a homomorphism $\psi:L\to R'$ over $K$. The $\psi(x_{j+1})-\psi(x_j)$ are nonzero squares, so they are positive.
 
   *Step 4.* Part (b) holds. For $x\in R$ let $f$ be its minimal polynomial over $K$. If $x$ is the $k$-th root of $f$ in $R$, let $\Phi(x)$ be the $k$-th root of $f$ in $R'$. For $x,y\in R$ apply the third step to all roots in $R$ of the minimal polynomials of $x$, $y$, $x+y$ and $xy$. The map $\psi$ sends the roots of each of these polynomials in $R$ to its roots in $R'$ and keeps their order, and the numbers of roots agree. So $\psi$ agrees with $\Phi$ on these roots. So $\Phi(x+y)=\Phi(x)+\Phi(y)$, $\Phi(xy)=\Phi(x)\Phi(y)$, and $x<y$ implies $\Phi(x)<\Phi(y)$. Exchanging $R$ and $R'$ gives the inverse map. Any isomorphism over $K$ sends squares to squares. So it preserves the order, sends the $k$-th root of each polynomial to the $k$-th root, and is $\Phi$. $\blacksquare$
 source:
@@ -25,15 +25,18 @@ source:
 references: []
 proves: logic.real.closure
 requires:
-- atom: logic.real.odd-degree
+- atom: logic.real.closed
   capability: apply
-  reason: Show that a largest ordered field is real closed.
+  reason: Show that a maximal ordered algebraic extension is real closed.
+- atom: fld.galois.primitive
+  capability: apply
+  reason: Generate a finite part of the real closure by one element.
 - atom: logic.real.sturm
   capability: apply
   reason: Compare the numbers of roots.
 - atom: grp.order.zorn
   capability: apply
-  reason: Find a largest ordered algebraic extension.
+  reason: Find a maximal ordered algebraic extension.
 parts:
 - id: idea
   title: The idea
@@ -58,3 +61,12 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/RealClosed/Closure.lean
+  declaration: Arche.Lessons.RealClosed.Closure.closure
+  scope: '(a) for each ordered field K, in the universe of K; (b) for two arbitrary real closures: there is exactly
+    one isomorphism over K, and every isomorphism over K preserves the order. As in the prose: Zorn''s lemma for
+    pairs of a field in the algebraic closure and an order, equal numbers of roots by Q(f,1), which is computed
+    in K, a homomorphism on a finitely generated field with square roots of the differences and a primitive element,
+    and the map that keeps the place among the roots of the minimal polynomial. Square roots of all differences
+    x_j - x_i with i < j are adjoined, not only of the consecutive ones. Part (a) is proved in the file ClosureExists.lean.'

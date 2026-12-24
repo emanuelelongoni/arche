@@ -1,0 +1,25 @@
+id: ring.projective.dedekind
+kind: statement
+cluster: ring-projective
+status: draft
+title: The Grothendieck group of a Dedekind domain
+gist: A projective module over a Dedekind domain is determined by its rank and one ideal class.
+body: |-
+  Let $R$ be a Dedekind domain that is not a field. Let $\operatorname{Cl}(R)$ be its *class group*: the group of the fractional ideals modulo the subgroup of the principal ones $cR$, written additively here.
+
+  (a) A finitely generated $R$-module is projective if and only if it is torsion-free. Each such module $P\ne0$ is isomorphic to $R^{r-1}\oplus I$ with $r\ge1$ and a nonzero ideal $I$.
+
+  (b) There is an isomorphism $K_0(R)\cong\mathbb Z\oplus\operatorname{Cl}(R)$ that sends $[R^{r-1}\oplus I]$ to $(r,[I])$.
+
+  So every finitely generated projective module is free if and only if every ideal of $R$ is principal.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.projective.k-zero
+  capability: read
+  reason: Know the group that is computed.
+- atom: ring.valuations.dedekind
+  capability: read
+  reason: Know Dedekind domains and the group of their fractional ideals.

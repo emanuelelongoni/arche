@@ -1,0 +1,35 @@
+id: ana.wavelets.zak
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: The Zak transform
+gist: Cut a function into pieces of length one and make a Fourier series of the pieces at each place; shifts in
+  time and frequency become multiplications.
+body: |-
+  Let $Q=[0,1]^2$. For $f\in L^2(\mathbb R)$ let
+  $$Zf(x,\xi)=\sum_{k\in\mathbb Z}f(x+k)\,e^{-2\pi ik\xi}.$$
+  For integers $m,n$ let $f_{m,n}(x)=e^{2\pi imx}f(x-n)$ and $E_{m,n}(x,\xi)=e^{2\pi i(mx-n\xi)}$.
+
+  (a) The series converges in $L^2(Q)$ in every order, and $Z:L^2(\mathbb R)\to L^2(Q)$ is linear, bijective and preserves the norm.
+
+  (b) The series also converges in $L^2$ on every bounded part of $\mathbb R^2$, and for almost all $(x,\xi)$
+  $$Zf(x+1,\xi)=e^{2\pi i\xi}\,Zf(x,\xi),\qquad Zf(x,\xi+1)=Zf(x,\xi).$$
+
+  (c) $Z(f_{m,n})=E_{m,n}\cdot Zf$ for all integers $m,n$.
+
+  (d) If $f$ is continuous and $|f(x)|\le C(1+|x|)^{-2}$ for some $C$ and all $x$, the series converges uniformly on every bounded part of $\mathbb R^2$, and $Zf$ is continuous.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hilbert.orthonormal
+  capability: read
+  reason: Know orthonormal families in a Hilbert space.
+- atom: ana.fourier.parseval
+  capability: read
+  reason: Know Fourier series and the size of a function in terms of its coefficients.
+relations:
+- relation: illuminates
+  target: ana.transform.poisson
+  reason: There a function is also summed over all integer shifts.

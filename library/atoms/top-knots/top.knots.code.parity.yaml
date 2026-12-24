@@ -1,0 +1,21 @@
+id: top.knots.code.parity
+kind: statement
+cluster: top-knots
+status: draft
+title: Colour the plane by a system of segments
+gist: If every point is an end of an even number of segments, the plane can be coloured with two colours that change
+  exactly at the segments.
+body: |-
+  Let $Z$ be a finite set of segments of positive length in the plane such that each point of the plane is an end of an even number of them. Let $|Z|$ be the union of the segments. Then there is a function $\pi:\mathbb R^2\setminus|Z|\to\{0,1\}$ with two properties.
+
+  (a) $\pi$ is constant near each point of $\mathbb R^2\setminus|Z|$. So it is constant along each path that does not meet $|Z|$.
+
+  (b) Let $x$ be an inner point of exactly one segment of $Z$ and lie on no other one. Then near $x$ the function $\pi$ has one value on one side of the segment and the other value on the other side.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: top.knots.code.faces
+  reason: There the segments are the sides of a diagram.

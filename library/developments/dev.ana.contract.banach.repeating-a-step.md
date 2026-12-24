@@ -90,7 +90,7 @@ $$d(x_n, x_{n+1}) \le q^n c .$$
 [Each step of the walk][^steps] is at most $q$ times as long as the step before.
 
 [^steps]: ![steps]
-  For $q = \tfrac12$. However many steps are added, they never use up a length of $2c$.
+  For $q = \tfrac12$. However many steps are added, the walk is never longer than $2c$.
 
 How far can such a walk go in all? At most $c + qc + q^2c + \cdots$. Call the sum of the first $m$ of these terms $s$. Then $s - qs = c - q^mc \le c$, and so $s \le \frac{c}{1-q}$, no matter how many terms we take. Endlessly many steps, and yet the walker stays within a fixed distance from the start.
 
@@ -231,7 +231,7 @@ If two functions differ by at most $D$ everywhere, their integrals from $0$ to $
 
 $$1,\ \ 1 + t,\ \ 1 + t + \tfrac{t^2}2,\ \ 1 + t + \tfrac{t^2}2 + \tfrac{t^3}6,\ \dots$$
 
-It converges to the one function with $f(t) = 1 + \int_0^t f(s)\,ds$. This says that $f(0) = 1$ and that $f' = f$: something that grows at a rate equal to its size. We have not guessed the exponential function. We have shown that there must be one, at least for a short time, and only one. The same step, with another law of growth inside the integral, shows that [a law of change and a starting point determine what follows](/atom/ana.contract.picard).
+It converges to the one function with $f(t) = 1 + \int_0^t f(s)\,ds$. This says that $f(0) = 1$ and that $f' = f$: something that grows at a rate equal to its size. We have not guessed the exponential function. We have shown that there must be one, at least for a short time, and only one. The same step works with another law of growth $f' = F(f)$ inside the integral, if $|F(u) - F(v)| \le L\,|u - v|$ for some number $L$. Then [the law of change and the starting point determine what follows](/atom/ana.contract.picard), again for a short time. Without such an $L$ this can fail: for $f' = 2\sqrt{|f - 1|}$ with $f(0) = 1$, both $f = 1$ and $f = 1 + t^2$ are solutions.
 
 ::drills beyond
 

@@ -13,7 +13,7 @@ How far is it from $(0,0)$ to $(3,4)$? [Three travellers answer][^three]. A crow
 [^three]: ![three]
   One pair of points, three distances.
 
-They will never agree on lengths. But let a point wander through the plane, and ask whether it comes to rest at $p$. Now they always give the same answer. For the king's number is at most the crow's, the crow's is at most the taxi's, and the taxi's is at most twice the king's. When one of the three tends to $0$, so do the others.
+They will not agree on all lengths. But let a point wander through the plane, and ask whether it comes to rest at $p$. Now they always give the same answer. For the king's number is at most the crow's, the crow's is at most the taxi's, and the taxi's is at most twice the king's. When one of the three tends to $0$, so do the others.
 
 Here is a fourth, a lazy clerk. The clerk measures like the crow, but writes $1$ for everything farther than $1$. For the clerk no two points of the plane are farther than $1$ apart. All the same, the clerk agrees with the others about every arrival, because arriving is a matter of small distances only.
 

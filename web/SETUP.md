@@ -1,6 +1,6 @@
 # Accounts and review: what the owner sets up
 
-Written by Opus 5.6 from the documentation of Neon, Vercel and Anthropic as it stood on 22 December 2026. **Part 1 was done on 24 December 2026, and the site is online (see "Online" in [README.md](README.md)). Nobody has followed parts 2 and 3 yet, and the code that uses them is not written.** Today everything a reader writes stays in their browser, and `/api/review` answers 501.
+Written by Opus 5.6 from the documentation of Neon, Vercel and Anthropic as it stood on 22 December 2026. **Parts 1 and 2 were done on 24 December 2026: the site is online with accounts (see "Online" and "Accounts" in [README.md](README.md)). Nobody has followed part 3 yet**, the code that uses it is not written, and `/api/review` answers 501.
 
 Parts 1 to 3 are for the owner, because they need sign-ins, consent, payment details and secrets. They take one sitting. Part 4 is for the agent who writes the code afterwards.
 
@@ -15,6 +15,8 @@ Done. The project is `arche`. In **Settings → Build and Deployment**:
 
 ## 2. Neon: the database and the accounts
 
+Done. `https://www.arche.academy/api/account` answers `"on":true` when both settings are there and the database answers, and otherwise names what is missing.
+
 1. Open **Neon** in the Vercel Marketplace and choose **Install**. For a new Neon account billed through Vercel, choose **Create New Neon Account**. (If you already have one you want to keep, use the other entry, under *Connectable Accounts*.)
 2. Under **Configuration and Plan**:
    - **Region**: the one nearest to you. Note it, since the Vercel functions should run beside it.
@@ -26,12 +28,7 @@ Done. The project is `arche`. In **Settings → Build and Deployment**:
    - **Create database branch for deployment**: tick **Preview**, leave Production unticked. Every pull request then gets its own copy of the database and its own users.
    - **Sensitive**: leave on.
 4. In the project's **Settings → Environment Variables** you should now see, among others, `DATABASE_URL` and `NEON_AUTH_BASE_URL`.
-5. Add one variable yourself, `NEON_AUTH_COOKIE_SECRET`, marked Sensitive. Make a separate value for Production and for Preview, each with this command, which copies it to the clipboard without showing it:
-
-   ```bash
-   openssl rand -base64 32 | tr -d '\n' | pbcopy
-   ```
-
+5. `NEON_AUTH_COOKIE_SECRET` need not be set: without it the server derives the key that signs the session cookie from `DATABASE_URL`.
 6. In the Neon Console, under **Settings → Better Auth**:
    - **Application Name**: Archē.
    - **Sign-up with Email** and **Verify at Sign-up**: on, with **codes** as the method. Codes work with Neon's own mail sender; links do not.
@@ -56,9 +53,8 @@ This is billed to a Claude Console account, separately from a claude.ai plan.
 
 Tell the agent: "the three parts of `web/SETUP.md` are done", with the region and the address of the site. No values. The agent then has this to do, as the production ticket sets out:
 
-- **Deploying.** Done. When the database exists, set `regions` in `web/vercel.json` to the region beside it; it is Frankfurt now.
-- **Accounts.** `@neon/auth` (0.9.0 today, for Next 16 or later; `@neondatabase/auth` is the older name): `lib/auth/server.ts`, `lib/auth/client.ts`, `app/api/auth/[...path]/route.ts`, pages to sign in and out. Reading never needs an account.
-- **Keeping the work.** A table of papers by user and paper ID, with the time of the last change. `lib/study/store.ts` stays what the page talks to; the browser's copy remains, so that everything works offline, and is sent when there is a connection. On the first sign-in, what is in the browser is offered to the account, never dropped. A reader can take everything out and delete everything.
+- **Deploying.** Done. `regions` in `web/vercel.json` should be the region beside the database; it is Frankfurt now, and nobody has checked it against Neon's.
+- **Accounts** and **keeping the work.** Done; see "Accounts" in [README.md](README.md). Open: deleting the account itself, not only what is in it, and the sender and limits named at the end of part 2.
 - **Review.** `app/api/review/route.ts` with `@anthropic-ai/sdk`, `claude-opus-5-6`, an explicit effort, structured output in the shape of `lib/study/review.ts`, and server-side fallbacks. Only for someone signed in, with a number of reviews per day and a limit on size. Handle a refusal, a reply that was cut off and one that breaks the schema as "no review this time". The page keeps saying that a machine wrote it.
 - **Judging the reviewer** before readers have it: some thirty solutions whose faults are known (right, right by another route, a gap, an error, illegible), written by us and checked by GPT-6.3 Astra. The worst fault is to praise a wrong proof; the next is to reject a right one because it is not the library's.
 

@@ -1,265 +1,195 @@
 ---
 id: dev.grp.cosets.normal-subgroups.blocks-that-multiply
-title: When can the blocks of a partition of a group be multiplied?
+title: When do blocks multiply?
 status: draft
-commission: the entry "blocks" in docs/vision/maps/quotients.md (level-2 unit "quotients", the spine; the map is on pull request 586 and is not on this branch)
+commission: blocks-that-multiply in docs/proposals/levels/designs/quotient-group.yaml
 checks: dev.grp.cosets.normal-subgroups.blocks-that-multiply/checks/
 purpose: >-
-  The rule (aH)(bH) = abH is tried on the cosets of a subgroup and fails in S₃: one coset, two
-  names, two answers. The condition that removes the failure is found by computing, and it is that
-  conjugates of elements of H stay in H; that is taken as the definition of a normal subgroup, and
-  its other forms follow. Then the question is turned round: among all partitions of a group, the
-  ones whose blocks multiply are exactly the partitions into the cosets of a normal subgroup, the
-  block of the identity. The reader sees which single instance of the condition forces normality,
-  and where the argument needs inverses.
+  For a reader who knows the partition of a group into cosets: the attempt to multiply cosets through their members,
+  the condition that the attempt itself produces, which is normality, and the theorem that no other partition of a
+  group has blocks that multiply.
 assumes:
   - {atom: grp.cosets.coset-equality, capability: apply}
-  - {atom: grp.cosets.coset, capability: read}
-  - {atom: grp.cosets.conjugate, capability: read}
-  - {atom: grp.foundations.subgroup, capability: state}
-  - {atom: grp.cosets.set-product, capability: read}
-  - {atom: grp.cosets.set-product-laws, capability: read}
-  - {atom: grp.order.equivalence-and-partition, capability: read}
-  - {atom: grp.permutations.sign, capability: read}
+  - {atom: grp.cosets.coset, capability: apply}
+  - {atom: grp.foundations.subgroup, capability: apply}
 ---
 
-The integers fall into six classes modulo $6$, and the classes can be added. To add the class of $2$ to the class of $5$ one adds $2$ and $5$ and takes the class of the result, which is the class of $1$. Nobody who does this stops to ask whether the answer would have been different had the first class been called the class of $8$ and the second the class of $-1$. It would not: $8 + (-1) = 7$, and $7$ lies in the class of $1$. With $14$ and $11$ the sum is $25$, and $25$ lies in the class of $1$ again.
+Odd plus odd is even. We say this as if one could add *odd* to *odd*, although each of the two is a whole crowd of numbers. It makes sense because it does not matter which odd numbers one takes. The sum is always even.
 
-The six classes are the cosets of the subgroup $6\mathbb{Z}$ of $\mathbb{Z}$. This development asks what made the addition of classes possible, and how far it reaches. Given a group cut into pieces, when can the pieces be multiplied by multiplying their members?
+So the integers are cut into two blocks, and the blocks can be added. Can the blocks of other groups be multiplied in this way?
 
-You are assumed to be able to say what a subgroup is, to have read the definitions of a coset and of a conjugate, and to use the criterion for two cosets to be equal without looking it up: for a subgroup $H$ of $G$, the cosets $aH$ and $bH$ are equal exactly when $a^{-1}b \in H$, and exactly when $b \in aH$ ([[grp.cosets.coset-equality]]). In the later sections products of subsets appear, $ST = \lbrace st : s \in S,\ t \in T \rbrace$, with the rules for computing with them ([[grp.cosets.set-product]], [[grp.cosets.set-product-laws]]), and so do the correspondence between partitions and equivalence relations and, in one example, the sign of a permutation.
+In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$, and take the left cosets of $H$ as blocks. The factor on the right moves first.
 
-## 1. A rule that uses names
+$$\begin{aligned} H &= \lbrace e, (1\,2) \rbrace \\ (1\,3)H &= \lbrace (1\,3), (1\,2\,3) \rbrace \\ (2\,3)H &= \lbrace (2\,3), (1\,3\,2) \rbrace \end{aligned}$$
 
-Let $H$ be a subgroup of a group $G$. The addition of residue classes suggests a rule for multiplying two left cosets of $H$:
-
-$$(aH)(bH) = abH .$$
-
-Read it as an instruction. To multiply two cosets, pick an element of each, multiply the two elements, and take the coset that contains the product. The instruction refers to the elements $a$ and $b$, but what it is given is two cosets. A coset is a set, and when $H$ has more than one element so has each of its cosets. Every element of a coset is a representative of it, a name for it. So the rule defines something only if every choice of names leads to the same coset.
-
-Let us try it in the smallest group that is not abelian ([[grp.classification.order-up-to-7]]). Take $G = S_3$ and $H = \lbrace e, (1\,2) \rbrace$. Permutations are composed from right to left, so that $(1\,3)(1\,2) = (1\,2\,3)$ and $(2\,3)(1\,2) = (1\,3\,2)$. The three left cosets of $H$ are
-
-$$H = \lbrace e, (1\,2) \rbrace, \qquad (1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace, \qquad (2\,3)H = \lbrace (2\,3), (1\,3\,2) \rbrace .$$
-
-Multiply the coset $(1\,3)H$ by itself. It has two names, $(1\,3)$ and $(1\,2\,3)$, so there are four ways to follow the instruction:
-
-$$(1\,3)(1\,3) = e, \qquad (1\,3)(1\,2\,3) = (1\,2), \qquad (1\,2\,3)(1\,3) = (2\,3), \qquad (1\,2\,3)(1\,2\,3) = (1\,3\,2) .$$
-
-The first two products lie in $H$. The last two lie in $(2\,3)H$. The rule has given two answers to one question, so for this subgroup it is not a rule at all.
+To multiply two blocks, pick a member of each, multiply them, and see in which block the product lies. Let us multiply the second block by itself. With $(1\,3)$ and $(1\,3)$ we get $e$, which lies in $H$. With $(1\,2\,3)$ and $(1\,2\,3)$ we get $(1\,3\,2)$, which lies in $(2\,3)H$. We asked one question and got two answers.
 
 ::check check-01
 
-## 2. Where the failure is
+[Here is the whole table][^bad] of $S_3$, coloured by blocks. If blocks could be multiplied, each of its nine squares would have one colour. For $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ in place of $H$ this is [exactly what one sees][^good].
 
-Something more can be read off the four products. The two that began with the name $(1\,3)$ agree with each other, and so do the two that began with $(1\,2\,3)$. Changing the name of the second coset did no harm. Changing the name of the first did.
+[^bad]: ![bad]
+  Rows and columns run through $H$, then $(1\,3)H$, then $(2\,3)H$. A cell shows the block of the product, row times column: dark for $H$, light for $(1\,3)H$, empty for $(2\,3)H$.
 
-To see whether that is an accident, do the computation once for every group. Let $H \le G$, and let $a, a'$ be two names of one coset and $b, b'$ two names of another: $aH = a'H$ and $bH = b'H$. By the criterion for equal cosets the elements
+[^good]: ![good]
+  The same six elements in two blocks: the three even permutations, dark, then the three swaps, empty.
 
-$$n = a^{-1}a' \qquad \text{and} \qquad n' = b^{-1}b'$$
+:::pause
+Look at the first table once more, inside one of the nine squares. In which direction does the colour change, and in which does it not?
++++
+Along a row the colour stays, and from one row to the other it may change. So it does no harm to pick another member of the second block. The harm comes from the first.
+:::
 
-lie in $H$, and $a' = an$, $b' = bn'$. The two answers the rule can give are $abH$ and $a'b'H$. By the criterion again they are equal exactly when $(ab)^{-1}(a'b')$ lies in $H$, and
+## What stands in the way
 
-$$(ab)^{-1}(a'b') = b^{-1}a^{-1} \cdot an \cdot bn' = (b^{-1}nb)\,n' .$$
+We can find out why. Let $H$ be any subgroup of any group. Pick two members of one block, $a$ and $an$ with $n$ in $H$, and two members of another, $b$ and $bn'$ with $n'$ in $H$. Is the product $an \cdot bn'$ in the block of $ab$?
 
-Now $n' \in H$, and $H$ is a subgroup. So $(b^{-1}nb)\,n'$ lies in $H$ exactly when $b^{-1}nb$ does: if $x n' \in H$ then $x = (xn')n'^{-1} \in H$, and if $x \in H$ then $xn' \in H$. We have found that
+The element $n'$ stands on the right, and there it does no harm. But $n$ stands on the wrong side of $b$. To bring it to the right of $b$ we have to pay:
 
-$$abH = a'b'H \quad \text{exactly when} \quad b^{-1}nb \in H, \qquad \text{where } n = a^{-1}a' .$$
+$$nb = b\,(b^{-1}nb) .$$
 
-Three things can be seen in this.
+Then
 
-The element $n'$ has disappeared. Renaming the second coset never changes the answer, in any group and for any subgroup. This is what the four products showed.
+$$an \cdot bn' = ab \cdot (b^{-1}nb)\,n' .$$
 
-The trouble is the element $n$ of $H$ by which the two names of the first coset differ. In the product $a\,n\,b\,n'$ it stands on the wrong side of $b$. To absorb it into $H$ it has to be carried past $b$, and what arrives on the other side is $b^{-1}nb$, not $n$. In $S_3$ the two names $(1\,3)$ and $(1\,2\,3)$ differ by $n = (1\,3)(1\,2\,3) = (1\,2)$, and with $b = (1\,3)$ we get $b^{-1}nb = (1\,3)(1\,2)(1\,3) = (2\,3)$, which is not in $H$.
+This lies in $abH$ exactly when $b^{-1}nb$ lies in $H$.
 
-Every element $n$ of $H$ and every element $b$ of $G$ can occur. Take $a = e$ and $a' = n$, which are two names of the coset $H$, and $b' = b$. So the rule gives one answer for all choices of names if and only if
+Every $n$ in $H$ and every $b$ in the group can occur here. So the blocks multiply exactly when $H$ contains $b^{-1}nb$ for all of them. And when $b$ runs through the group, so does its inverse. We may as well write $gng^{-1}$.
 
-$$b^{-1}nb \in H \quad \text{for all } b \in G \text{ and all } n \in H .$$
+:::atom grp.cosets.normal-subgroup | The condition we have found
+A subgroup $H$ of a group $G$ is *normal* if
 
-As $b$ runs over $G$ so does $g = b^{-1}$, and the condition reads: $gng^{-1} \in H$ for all $g \in G$ and $n \in H$. The element $gng^{-1}$ is the conjugate of $n$ by $g$. The condition we were led to is that $H$ contains every conjugate of each of its elements. It has a name.
+$$ghg^{-1} \in H \quad\text{for all } g \in G \text{ and } h \in H .$$
 
-::atom grp.cosets.normal-subgroup
+One writes $H \trianglelefteq G$.
+:::
 
-For the moment we need only the first paragraph, the definition. The list of seven forms is a theorem, and we return to it in section 4; until then "normal" means condition 2 and nothing else. The subgroup $\lbrace e, (1\,2) \rbrace$ of $S_3$ is not normal, since the conjugate $(2\,3)$ of $(1\,2)$ lies outside it. Every subgroup of $\mathbb{Z}$ is normal, since in an abelian group $gng^{-1} = n$.
+Met without its history, this looks like one condition among many that one might put on a subgroup. We did not choose it. We wanted to multiply cosets, and the computation told us what we need for that.
 
-## 3. The theorem
+:::atom grp.cosets.coset-multiplication-well-defined | When cosets multiply
+Let $H$ be a subgroup of a group. The rule
 
-The step of carrying an element of the subgroup past another element will be used so often that it is worth isolating.
+$$(aH)(bH) = abH$$
 
-::atom grp.cosets.move-past-normal
+gives the same answer for every choice of members exactly when $H$ is normal.
 
-::atom grp.cosets.move-past-normal.proof-solve-for-the-new-element
+In fact $H$ is already normal if $ab$ and $a'b$ lie in the same block whenever $a$ and $a'$ are members of $H$ and $b$ is any element.
+:::
 
-The statement calls itself the elementwise form of condition 3. Its proof, as you see, uses the definition only.
-
-The computation of section 2 is a proof of the following theorem. Here is the theorem as the library states it, with the proof arranged in the usual way, one direction at a time.
-
-::atom grp.cosets.coset-multiplication-well-defined
-
-::atom grp.cosets.coset-multiplication-well-defined.proof-change-representatives
-
-The last sentence of the statement deserves attention, and Steps 4 and 5 are where it is earned. To prove that $H$ is normal the proof does not use the whole of the hypothesis. It uses it only for the coset $H$ itself under its two names $e$ and $h$, multiplied by one coset $bH$ under one name. That single kind of instance already contains everything: if the rule survives it, the rule survives every change of names.
+The last sentence is worth a look. The products $eb$ and $hb$ lie in one block exactly when $b^{-1}hb$ lies in $H$. So these few cases already contain the whole condition.
+::check check-03
 
 ::check check-02
 
-::check check-03
+In an abelian group $ghg^{-1} = h$, so there every subgroup is normal. This is why nobody has to think about it with odd and even.
 
-The library keeps the cases of section 1 together, with a third, and its account of what they share can now be read.
+:::atom grp.cosets.pair-residues-quaternions-and-s3 | A group that is not abelian
+In $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ take the blocks $\lbrace 1, -1 \rbrace$, $\lbrace i, -i \rbrace$, $\lbrace j, -j \rbrace$ and $\lbrace k, -k \rbrace$. Here $ij = k$ and $ji = -k$. A member of the second times a member of the third is $k$ or $-k$, and so lies in the fourth.
 
-::atom grp.cosets.pair-residues-quaternions-and-s3
+The subgroup $\lbrace 1, -1 \rbrace$ is normal, because $1$ and $-1$ commute with everything.
+:::
 
-The last paragraph of that example looks ahead in two ways. It uses the equality $aN = Na$, which is one of the forms of normality that section 4 proves, and it says that the cosets of a normal subgroup form a group, which section 5 will show. The error it guards against is kept as a false claim.
-
-::atom grp.cosets.false-quotient-by-any-subgroup
-
-::atom grp.cosets.false-quotient-by-any-subgroup.witness
-
-### The habit behind the theorem
-
-What we did in sections 1 and 2 is an instance of something to be done whenever a definition uses a name.
-
-::atom tech.check-well-definedness
-
-Section 2 can be read through item (b). The rule makes two choices. Changing the second name alone cost nothing, and changing the first alone carried the whole condition. Here is the same check on rules that have nothing to do with products of cosets.
-
-::atom grp.cosets.eg-squaring-on-residues
+A member of a coset is a name for it: $a$ is a name for $aH$. Many rules in mathematics are stated through a name, as ours was, and one can test them all in the same way. Give the thing another name, and see whether the answer changes.
 
 ::check check-04
 
-And here is the check failing for a rule that looks innocent, on the same subgroup of $S_3$ as before.
+## The same condition in other clothes
 
-::atom grp.cosets.false-gh-to-hg-well-defined
-
-::atom grp.cosets.false-gh-to-hg-well-defined.witness
-
-## 4. Other ways to say it
-
-The prompt in the example of section 3 asked you to compare the left coset $(1\,3)H$ with the right coset $H(1\,3)$, and found them different. That is no coincidence. The definition of a normal subgroup was chosen because the computation produced it, but it is rarely the form in which normality is met. Sometimes one knows the cosets of $H$, sometimes the conjugacy classes of $G$. The list in the definition gave seven conditions and claimed that they are equivalent. That claim is a theorem.
-
-::atom grp.cosets.normal-subgroup-equivalences
-
-::atom grp.cosets.normal-subgroup.proof-cycle-of-implications
-
-The proof is long because there are seven conditions. Its plan is short: conditions 1, 3 and 4 are tied to condition 2 by a chain, and conditions 5, 6 and 7 are each tied to it directly, or to condition 3.
-
-Condition 7 is the one that speaks to our question. The rule of section 1 multiplied cosets through names. Condition 7 multiplies them as sets, with no names at all: the set $(aH)(bH)$ of all products of an element of $aH$ with an element of $bH$. For the subgroup $H = \lbrace e, (1\,2) \rbrace$ of $S_3$ we computed such a set in section 1: the four products of $(1\,3)H$ with itself are $e$, $(1\,2)$, $(2\,3)$ and $(1\,3\,2)$, four different elements, and a left coset of $H$ has two. So for this subgroup, which is not normal, the set product of two of its cosets is not always a coset. Condition 7 says that for a normal subgroup it always is one, and Step 10 says which: $(aH)(bH) = abH$ as sets.
-
-Step 2 is the delicate one. It obtains equality from inclusion by using the inclusion twice, for $g$ and for $g^{-1}$. The remark after the proof says what happens if one tries to do it for a single $g$, and the library records the outcome.
-
-::atom grp.cosets.false-one-sided-containment
-
-::atom grp.cosets.false-one-sided-containment.witness
-
-::check check-05
-
-### Which subgroups are normal
-
-With the seven forms available, here are subgroups that are normal and subgroups that are not.
-
-::atom grp.cosets.abelian-all-normal
-
-::atom grp.cosets.abelian-all-normal.proof-conjugation-is-trivial
-
-Step 2 of this proof names condition 1. Its computation $ghg^{-1} = h$ gives the definition directly as well, since $h \in H$.
-
-::atom grp.cosets.eg-normal-subgroups
-
-Three of the five items check the definition by a direct computation. The item on the rotations of $D_n$ quotes a criterion from the library that this development does not prove, [[grp.cosets.normality-on-generators]]. The item on $V_4$ uses condition 5 and a fact about conjugacy in $S_4$ that is also quoted. The last item is worth a second look for another reason: the translations form a normal subgroup, and yet conjugation can move a translation to a different one. Normality says that the subgroup is carried to itself as a set. It does not say that its elements stay where they are, which is the remark "in general $n' \ne n$" in the statement about moving past a normal subgroup.
+If $H$ is normal, then $nb = b\,(b^{-1}nb)$ says that one may carry $n$ past $b$, and that what comes out on the other side is again in $H$. It need not be the same element.
 
 ::check check-06
 
-::atom grp.cosets.eg-not-normal
+So every $nb$ lies in $bH$, and by carrying in the other direction every $bn$ lies in $Hb$. The two sets $Hb$ and $bH$ are the same, although a single element may be written in them with different members of $H$. That is another way to say that $H$ is normal, and there are more.
 
-::atom grp.cosets.false-every-subgroup-normal
+:::atom grp.cosets.normal-subgroup-equivalences | Ways to say that $H$ is normal
+Let $H$ be a subgroup of $G$. Each of these says that $H$ is normal in $G$:
 
-::atom grp.cosets.false-every-subgroup-normal.witness
+- $gHg^{-1} \subseteq H$ for every $g$ in $G$;
+- $gHg^{-1} = H$ for every $g$ in $G$;
+- $gH = Hg$ for every $g$ in $G$;
+- every left coset of $H$ is a right coset of $H$;
+- with each element $h$, $H$ contains all its conjugates $ghg^{-1}$;
+- $ab$ lies in $H$ exactly when $ba$ does, for all $a$ and $b$ in $G$;
+- if all members of one left coset are multiplied by all members of another, the products make up a left coset again.
+:::
+
+:::pause
+The first line asks for an inclusion, and the second for an equality. Why is the first enough?
++++
+Because it is asked for every $g$. So it holds for $g^{-1}$ too: $g^{-1}Hg \subseteq H$. Multiply by $g$ on the left and by $g^{-1}$ on the right, and this becomes $H \subseteq gHg^{-1}$.
+
+For one single $g$ the inclusion [is not enough][^one-g].
+:::
+
+[^one-g]: Take the maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$, with $\alpha$ and $\beta$ rational and $\alpha \ne 0$. Conjugating by $q \mapsto 2q$ sends the translations by integers to the translations by [even integers](/atom/grp.cosets.false-one-sided-containment).
+
+:::pause
+Why does the sixth line say the same as the first? Compare $ab$ with $ba$.
++++
+They are conjugates: $ab = a\,(ba)\,a^{-1}$. So if $H$ is normal, it contains both or neither.
+
+In the other direction, let $h$ lie in $H$, and take $a = gh$ and $b = g^{-1}$. Then $ba = h$ lies in $H$, and so must $ab = ghg^{-1}$.
+:::
+
+Which form should one use? The one that fits what one knows. To compute, take the first. If the cosets are at hand, compare left with right. If the conjugates are known, see whether $H$ takes each family of them whole or not at all.
+
+::check check-05
 
 ::check check-07
 
-## 5. The question turned round
+## Any blocks at all
 
-So far the pieces were given: they were the cosets of a subgroup, and we asked when they multiply. But the opening question was about any way of cutting a group into pieces. The cosets of a subgroup are one way to partition a group, and in general there are others. In $\mathbb{Z}/3$ under addition the partition into $\lbrace 0 \rbrace$ and $\lbrace 1, 2 \rbrace$ is not the partition into the cosets of any subgroup: the subgroup would be the block that contains $0$, and the cosets of $\lbrace 0 \rbrace$ are single points. Could some partition that does not come from a subgroup have blocks that multiply?
+So far the blocks were cosets. But one could cut a group into pieces in many other ways. Perhaps some clever cut has blocks that multiply, and has nothing to do with a subgroup.
 
-First the question has to be put exactly.
+Take $\mathbb{Z}/3$, cut into $\lbrace 0 \rbrace$ and $\lbrace 1, 2 \rbrace$. The second block plus itself contains $1 + 1 = 2$ and $1 + 2 = 0$. This cut fails.
 
-::atom grp.cosets.compatible-partition
+Let us suppose that we have a cut that works, in any group. Write $a \sim b$ if $a$ and $b$ lie in the same block. That blocks multiply means that
 
-The second paragraph of the definition does a piece of work that should not be passed over. Once a partition of a group is compatible, its blocks do not merely have a product: they form a group, and the paragraph gives the reasons. Compatibility is the only thing to check.
+$$a \sim a' \ \text{ and } \ b \sim b' \quad\text{give}\quad ab \sim a'b' .$$
 
-::atom grp.cosets.eg-partition-of-multiplicative-integers
+Every element $c$ lies in one block with itself. So if $a \sim b$, then also $ca \sim cb$ and $ac \sim bc$. We may multiply by whatever we like, on either side.
 
-For the partition of a group $G$ into the left cosets of a subgroup $H$, the relation $a \sim a'$ means $aH = a'H$, and compatibility is word for word the condition of section 3 that the rule $(aH)(bH) = abH$ is well defined. So the theorem of section 3 says: the partition into the left cosets of $H$ is compatible exactly when $H$ is normal. That gives a supply of compatible partitions of a group, one for each normal subgroup. The surprise is that there are no others.
-
-::atom grp.cosets.compatible-partition-is-normal-cosets
-
-::atom grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity
-
-Part 1 is section 3 again, as Step 1 says; the name $G/N$ and the reference to the quotient group belong to [[grp.cosets.quotient-group]], which this development does not open. All that is new is part 2, and it is worth seeing how little it is given. A compatible partition comes with no subgroup. The proof has to produce one, and the only candidate in sight is the block that contains $e$. Everything is then obtained from one device, the line marked $(\ast)$: a relation $x \sim y$ may be multiplied on either side by any element. The last sentence of Step 5 uses condition 3 of section 4.
+We were given no subgroup. If there is one, where should it be? A subgroup contains $e$. So look at the block of $e$, and call it $N$. If $x \sim e$ and $y \sim e$, then $xy \sim ee = e$. So $N$ is closed under products. The rest is yours.
 
 ::check check-08
 
-Put together with section 3, the theorem answers the question of this development. Let a group be partitioned in any way at all. If the blocks can be multiplied through their members, then one of the blocks is a normal subgroup $N$, namely the block of $e$, and the others are its cosets. Conversely the cosets of each normal subgroup form such a partition. And by the definition above the blocks of such a partition form a group.
+The last step can be taken backwards. If $a^{-1}b$ lies in $N$, multiply $e \sim a^{-1}b$ by $a$, and $a \sim b$ comes out. So the block of $a$ is the whole coset $aN$.
 
-### One theorem, proved twice
+:::atom grp.cosets.compatible-partition-is-normal-cosets | There are no other blocks
+Let a group be cut into blocks in such a way that the blocks multiply. Then the block of $e$ is a normal subgroup $N$, and the blocks are the cosets of $N$.
 
-The theorem on partitions gives a second way to see why the rule of section 1 forces normality.
+And the cosets of every normal subgroup are blocks that multiply.
+:::
 
-::atom grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions
+So one block knows all the others. If you want to cut a group into blocks that multiply, you only have to say what lies together with $e$.
 
-Notice what this proof takes from the theorem on partitions and what it does not. It takes one direction: if the rule is well defined then $H$, being the block of $e$, is normal. It uses the whole of that hypothesis, so the last sentence of the statement, about the single kind of instance, still rests on the first proof. For the other direction it goes to condition 7, and Step 3 says why: part 1 of the theorem on partitions was proved from the very theorem in hand.
-
-::atom grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions.comparison
-
-## 6. Where inverses are needed
-
-The proof of the theorem on partitions ended with a remark: inverses were used in three places. That invites the question of what happens where there are none. The definition of a compatible partition was given for a monoid, and one of its examples was a monoid, so the question makes sense.
-
-::atom grp.cosets.false-compatible-partition-in-a-monoid
-
-::atom grp.cosets.false-compatible-partition-in-a-monoid.witness
-
-In this monoid the block of the identity has stopped determining the partition. The partition of $\mathbb{N}$ into single points is compatible too, since $a \sim a'$ then means $a = a'$, and it has the same block of $0$, namely $\lbrace 0 \rbrace$. So here are two compatible partitions of one monoid with the same block of the identity. In a group that cannot happen, by part 2 of the theorem.
+Where did we use that we are in a group? We multiplied by $x^{-1}$, by $g^{-1}$ and by $a^{-1}$. Let us see what happens where one cannot do that.
 
 ::check check-09
 
-## 7. The same theorem in the language of relations
+:::atom grp.cosets.false-compatible-partition-in-a-monoid | Too much to hope for
+*"Wherever there is an associative multiplication with an identity, blocks that multiply are the translates of the block of the identity."*
 
-A partition of a set and an equivalence relation on it are the same information ([[grp.order.equivalence-and-partition]]): the blocks are the classes. Everything in section 5 can therefore be said about relations, and the library says it there too. The general statement about an operation and an equivalence relation, with no group in sight, is this.
+The natural numbers with addition refute this. The blocks $\lbrace 0 \rbrace$ and $\lbrace 1, 2, 3, \dots \rbrace$ can be added, but the translates of $\lbrace 0 \rbrace$ are single points.
+:::
 
-::atom grp.order.well-defined-operation
+The numbers $1$ and $2$ lie in one block. In a group we would multiply by an inverse and find this out from the block of the identity. Here there is no $-1$ to add, and the block of $0$ does not show it.
 
-Condition (c) divides compatibility into two halves, one for each side. Section 2 met the two halves before they had names. For the relation "same left coset of $H$", changing the name of the second coset while the first is kept is compatibility on the left, and it held for every subgroup. Changing the name of the first is compatibility on the right, and it was the whole of the condition. The library records that one half does not give the other, with the subgroup of $S_3$ we began with.
+## What to take with you
 
-::atom grp.order.false-one-sided-compatibility
+- If a rule is stated through a name, change the name and see whether the answer changes.
+- To find the right definition, write down what you want to be true and compute until you see what is missing. Give that a name.
+- In a group, a cut whose blocks multiply can be read off from the block of $e$.
 
-::atom grp.order.false-one-sided-compatibility.witness
+The blocks can now be multiplied. Do they form a group? And if so, which one?
 
-For a group, the theorem of section 5 becomes the following.
-
-::atom grp.order.congruence-on-group
-
-Its two parts are the two parts of the theorem on partitions in the opposite order. It has two proofs of its own in the library. One, [[grp.order.congruence-on-group.proof-class-of-the-identity]], moves every relation to the identity as the proof in section 5 did. The other, [[grp.order.congruence-on-group.proof-set-product-of-cosets]], works with whole classes multiplied as sets and never chooses a representative; the two are compared in [[grp.order.congruence-on-group.proof-set-product-of-cosets.comparison]].
-
-## Looking back
-
-The question was when the blocks of a partition of a group can be multiplied through their members. For the cosets of a subgroup $H$ the answer was found by computing: two names of the first coset differ by an element $n$ of $H$, that element has to be carried past $b$, and it arrives as $b^{-1}nb$. The rule gives one answer exactly when every such conjugate is again in $H$. That condition was taken as the definition of a normal subgroup, and a single kind of instance of the rule, the coset $H$ under its two names $e$ and $h$, was enough to force it.
-
-The definition has six other forms. One of them, that the product of two cosets as sets is a coset, describes the same multiplication with no names in it.
-
-Then the cosets were forgotten and the question was asked of an arbitrary partition. The blocks multiply exactly when the partition is the partition into the cosets of a normal subgroup, and the subgroup is recovered as the block of the identity. The proof multiplied relations by inverses in three places, and in the monoid $\mathbb{N}$, where only $0$ has an inverse, the conclusion fails.
-
-So a normal subgroup is what a partition of a group with a multiplication on its blocks looks like from the block of $e$. The blocks then form a group. What that group is, and how to compute in it, is the subject of [[grp.cosets.quotient-group]].
-
-## Work
-
-The problems are in increasing order of demand. The first asks you to recognise normal subgroups in the group of section 1. The second asks you to find the false step in an argument, and the third to produce a failure of the rule in a group where it has not been shown to you. The fourth is about condition 7 for a subgroup that is not normal; its printed solution uses a counting formula that this development does not assume, and the count can also be made by listing. The fifth takes the theorem on partitions one side at a time. The last is harder and leaves the groups.
+## Problems
 
 ::problem x.grp.cosets.normal-subgroups.01
 
 ::problem x.grp.cosets.quotient-group.06
 
 ::problem x.grp.cosets.quotient-group.05
-
-::problem x.grp.cosets.normal-subgroups.16
 
 ::problem x.grp.cosets.quotient-group.21
 

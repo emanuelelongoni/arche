@@ -16,11 +16,11 @@ body: |-
 
   *Step 1.* We have $V_k(g)\le V_{k+1}(g)$ and $V_k(g)\to V(g)$ for $k\to\infty$. The first claim is the triangle inequality. Consider any division $t_0<\cdots<t_m$. For large $k$ choose the point of $T_k$ next to each $t_i$. For $k\to\infty$ these points tend to the $t_i$. As $g$ is continuous, the sum for them tends to the sum for the $t_i$, and it is at most $V_k(g)$ by the triangle inequality. So $\lim V_k(g)$ is at least every sum.
 
-  *Step 2.* If $g:[a,b]\to\mathbb R$ is continuous and $n(p)$ is the number of $t$ with $g(t)=p$, then $\int_{-\infty}^\infty n(p)\,dp=V(g)$. Take the intervals $J$ of $T_k$ closed on the left and open on the right, except the last one, which is closed. Let $n_k(p)$ be the number of the $J$ with $p\in g(J)$. Then $n_k\le n_{k+1}$ and $n_k\to n$. The image $g(J)$ is an interval, and its length is at least $|g(t)-g(s)|$ for the end points $s,t$ of $J$. It is at most the supremum of the differences $|g(t')-g(s')|$ with $s',t'\in J$. So
+  *Step 2.* If $g:[a,b]\to\mathbb R$ is continuous and $n(p)$ is the number of $t$ with $g(t)=p$, then $\int_{-\infty}^\infty n(p)\,dp=V(g)$. Take the intervals $J$ of $T_k$ closed on the left and open on the right, except the last one, which is closed. Let $n_k(p)$ be the number of the $J$ with $p\in g(J)$. Then $n_k\le n_{k+1}\le n$. Finitely many different solutions $t$ lie in different intervals $J$ for large $k$, so $n_k\to n$, also where $n(p)=\infty$. The image $g(J)$ is an interval, and its length is at least $|g(t)-g(s)|$ for the end points $s,t$ of $J$. It is at most the supremum of the differences $|g(t')-g(s')|$ with $s',t'\in J$. So
   $$V_k(g)\le\int_{-\infty}^\infty n_k(p)\,dp\le V(g).$$
   By [[ana.measure.monotone]] the middle tends to $\int n$, and by the first step the left side tends to $V(g)$.
 
-  *Step 3.* The formula holds. Let $g_\theta(t)=\langle\gamma(t),u_\theta\rangle$. For a vector $v$ we have $\int_0^\pi|\langle v,u_\theta\rangle|\,d\theta=2|v|$. So $\int_0^\pi V_k(g_\theta)\,d\theta=2V_k(\gamma)$. By the first step and [[ana.measure.monotone]], for $k\to\infty$ we obtain $\int_0^\pi V(g_\theta)\,d\theta=2V(\gamma)=2L(\gamma)$. By the second step $V(g_\theta)=\int n(\ell_{\theta,p})\,dp$. The function $n$ is measurable as a limit of the numbers $n_k$ for $g_\theta$, and by [[ana.measure.fubini]] the integral over $p$ and $\theta$ is $\int n\,d\mu$. $\blacksquare$
+  *Step 3.* The formula holds. Let $g_\theta(t)=\langle\gamma(t),u_\theta\rangle$. For a vector $v$ we have $\int_0^\pi|\langle v,u_\theta\rangle|\,d\theta=2|v|$. So $\int_0^\pi V_k(g_\theta)\,d\theta=2V_k(\gamma)$. By the first step and [[ana.measure.monotone]], for $k\to\infty$ we obtain $\int_0^\pi V(g_\theta)\,d\theta=2V(\gamma)=2L(\gamma)$. By the second step $V(g_\theta)=\int n(\ell_{\theta,p})\,dp$. The function $n$ is measurable in $(\theta,p)$ as the limit of the numbers $n_k$ for $g_\theta$, and these are measurable for the following reason. Each interval $J$ is a countable union of compact intervals $I$. The minimum and the maximum of $g_\theta$ on $I$ depend continuously on $\theta$, and $p\in g_\theta(I)$ means that $p$ lies between them. So the pairs $(\theta,p)$ with $p\in g_\theta(J)$ form a countable union of closed sets. By [[ana.measure.fubini]] the integral over $p$ and $\theta$ is $\int n\,d\mu$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -67,5 +67,6 @@ lean:
     parameters over the measure of lines, as an equation in [0,infinity]. The length is Mathlib''s eVariationOn,
     the supremum over finite monotone sequences in [a,b] (such a sequence can be extended by a and b). The three
     steps are those of the text: divisions into 2^k intervals (iSup_V in SharedB.lean), the Banach indicatrix by
-    counting the half-open intervals (banach in SharedB.lean), and the integral over the directions. The remark
-    on rectifiable curves and almost every line is the theorem finite.'
+    counting the half-open intervals (banach in SharedB.lean), and the integral over the directions. The joint measurability
+    of the count is the lemma joint of the certificate of geo.curves.crofton, which needs only a continuous curve.
+    The remark on rectifiable curves and almost every line is the theorem finite.'

@@ -17,7 +17,7 @@ body: |-
 
   *What is true*
 
-  Rotations alone leave the distribution of the distance open. A rule for all lines of the plane that is invariant under translations as well has to use the measure $\mu$, up to a factor [[geo.integral.line-measure]]. If it is restricted to the lines that meet $C$, the distance is uniform in $[0,1]$. This is the second rule, with the answer $\frac12$.
+  Rotations alone leave the distribution of the distance open. Consider instead a measure on all lines of the plane that is invariant under translations as well, finite on the lines that meet a given disc, and positive on the lines that meet the unit disc. By [[geo.integral.line-measure]] it is a positive multiple of $\mu$. Restrict it to the lines that meet $C$, and divide by the measure of the set of these lines. Then the distance is uniform in $[0,1]$. This is the second rule, with the answer $\frac12$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -40,5 +40,5 @@ lean:
     by all rotations. The three laws of the text are such rules and give the probabilities 1/3, 1/2 and 1/4, and
     so the claim is false; the theorem states both. The steps of the text are the lemmas chord_length (length 2
     sqrt(1-r^2)) and angle_uniform (the smaller angle is uniform in [0,pi]). The section on what is true is the
-    theorem invariant_rule: every invariant measure on the lines that is finite on discs, restricted to the lines
-    that meet the disc, gives a uniform distance in [0,1] and the probability 1/2; it uses the certified geo.integral.line-measure.'
+    theorem invariant_rule: every invariant measure on the lines that is finite on discs and positive on the lines
+    that meet the unit disc, restricted to these lines and divided by their measure, gives a uniform distance in [0,1] and the probability 1/2; it uses the certified geo.integral.line-measure.'

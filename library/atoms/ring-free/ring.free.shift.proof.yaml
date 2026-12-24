@@ -1,0 +1,66 @@
+id: ring.free.shift.proof
+kind: proof
+cluster: ring-free
+status: draft
+title: The shift commutes with the scalars
+gist: Two rules for the generators give the rule for all products, and associativity is inherited from the composition
+  of maps.
+body: |-
+  *The idea*
+
+  To check the associative law for products of polynomials by hand one compares two triple sums. Composition of maps is associative without any computation. So it is enough to find the polynomials among the maps.
+
+  *The argument*
+
+  *Step 1.* The maps $\lambda_a$ and $\sigma$ are additive, and $\lambda_a+\lambda_b=\lambda_{a+b}$, $\lambda_a\lambda_b=\lambda_{ab}$, $\lambda_1=\mathrm{id}$ and $\sigma\lambda_a=\lambda_a\sigma$. The first three rules are the laws of $R$ in each entry. For the last one, both sides send $(c_0,c_1,\ldots)$ to $(0,ac_0,ac_1,\ldots)$, as $a0=0$.
+
+  *Step 2.* The set $P$ is a subring of $\operatorname{End}(F)$. Sums and negatives of maps of the given form have this form, by $\lambda_a+\lambda_b=\lambda_{a+b}$, if one adds terms with the coefficient $0$ where needed. The identity is $\lambda_1$. By Step 1
+  $$(\lambda_a\sigma^i)(\lambda_b\sigma^j)=\lambda_{ab}\,\sigma^{i+j}.$$
+  Multiplying out with the distributive laws of $\operatorname{End}(F)$ gives
+  $$\Bigl(\sum_i\lambda_{a_i}\sigma^i\Bigr)\Bigl(\sum_j\lambda_{b_j}\sigma^j\Bigr)=\sum_k\lambda_{c_k}\sigma^k,\qquad c_k=\sum_{i+j=k}a_ib_j.$$
+
+  *Step 3.* The map $T\mapsto T(e)$ is a bijection $P\to F$ that carries products to products of sequences. The sequence $\sigma^i(e)$ has the entry $1$ at the place $i$ and $0$ elsewhere. So $T=\sum_i\lambda_{a_i}\sigma^i$ sends $e$ to the sequence with the entries $a_i$. Every sequence in $F$ occurs. The sequence determines the $a_i$, and these determine $T$. The formula for products in Step 2 is the product of sequences in (b). The bijection respects sums and products, so the laws of a ring pass from $P$ to $F$, and this is (c). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.free.shift
+requires:
+- atom: ring.seq.endomorphisms
+  capability: apply
+  reason: Use the laws of a ring for additive maps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The maps $\lambda_a$ and $\sigma$ are additive, and $\lambda_a+\lambda_b=\lambda_{a+b}$, $\lambda_a\lambda_b=\lambda_{ab}$,
+    $\lambda_1=\mathrm{id}$ and $\sigma\lambda_a=\lambda_a\sigma$.
+  title: Rules for the generators
+- id: s2
+  output: The set $P$ is a subring of $\operatorname{End}(F)$.
+  title: A subring
+  after:
+  - s1
+- id: s3
+  output: The map $T\mapsto T(e)$ is a bijection $P\to F$ that carries products to products of sequences.
+  title: One map for each sequence
+  after:
+  - s2
+hypotheses:
+- hypothesis: The entries of a sequence are multiplied from the left
+  used_in:
+  - s1
+  - s3
+- hypothesis: $R$ is commutative
+  used_in: []
+  note: Not assumed. The shift commutes with every $\lambda_a$, and the $\lambda_a$ need not commute with each other.
+lean:
+  path: lean/Arche/Lessons/First/W6Polynomials/Shift.lean
+  declaration: Arche.Lessons.First.W6Polynomials.Shift.certificate
+  scope: 'Parts (a), (b), (c) for every ring with 1, commutative or not, by the three steps of the prose: the four
+    rules for the generators, the subring with the formula for products, and evaluation at e. The laws of a ring
+    for the sequences are carried over from the composition of maps, not from Mathlib''s polynomials; at the end
+    the ring of sequences is identified with Mathlib''s R[X] by (a_i) ↦ ∑ a_i X^i.'

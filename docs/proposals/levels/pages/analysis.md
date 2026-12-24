@@ -203,9 +203,8 @@ The third channel.
    - *Needs, traced:* [How rigid is such a function?](#holomorphic) · [What does a circle know about its inside?](#holomorphic)
 2. **How does an integral count zeros?** 3 atoms.
    - *Needs, traced:* [Why is no value skipped?](#continuity) · [How rigid is such a function?](#holomorphic) · [What happens near a hole?](#residues)
-3. **Which definite integrals fall to residues?** *(tangent)* 2 atoms.
+3. **Which definite integrals fall to residues?** *(tangent)* 6 atoms.
    - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [What is the Gamma function?](#continuation) · [What does a circle know about its inside?](#holomorphic) · [What happens near a hole?](#residues)
-   - *Missing, example:* Four integrals by residues: a rational function, a Fourier integral, a keyhole, a sum over integers. The reading exists to teach a method and has no worked cases.
 
 <a id="continuation"></a>
 
@@ -218,8 +217,8 @@ The third channel.
    - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series) · [What are the three theorems?](#limit-integral) · [How is a sum compared with an integral?](#riemann-integral) · [What can be calculated?](#riemann-integral)
 4. **Can a holomorphic function be imitated by polynomials?** *(tangent)* 1 atoms.
    - *Needs, traced:* [What does complex differentiability say about directions?](#holomorphic) · [What happens near a hole?](#residues)
-5. **When do two paths continue a function to the same value?** 0 atoms.
-   - *Missing, statement:* The monodromy theorem for analytic continuation along paths. The word "continued" in the question has no theorem.
+5. **When do two paths continue a function to the same value?** 1 atoms.
+   - *Needs, traced:* [How rigid is such a function?](#holomorphic) · [Why do loops form a group?](topology.md#loops-first)
 
 <a id="conformal"></a>
 
@@ -246,8 +245,8 @@ The third channel.
    - *Needs, traced:* [What do small averages say?](#averages) · [Are there enough continuous linear measurements?](#banach) · [What does convergence of laws mean?](probability.md#bell) · [What do functions with given zeros and poles look like?](#continuation) · [What can be built from waves?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral) · [How many zeros can a bounded function have?](#zeros)
 3. **What do boundary values allow?** *(tangent)* 7 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What do functions with given zeros and poles look like?](#continuation) · [How rigid is such a function?](#holomorphic) · [How does a function in the disc factor?](#zeros) · [How many zeros can a bounded function have?](#zeros)
-4. **How much of an entire function do its zeros and its growth decide?** 0 atoms.
-   - *Missing, statement:* Hadamard's factorisation of entire functions of finite order. Needed for the zeta function and for the sine; the library has Weierstrass products only.
+4. **How much of an entire function do its zeros and its growth decide?** 1 atoms.
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [How many zeros can a bounded function have?](#zeros)
 
 <a id="several-complex"></a>
 
@@ -292,8 +291,8 @@ Taking a function apart into frequencies.
    - *Needs, traced:* [What do small averages say?](#averages) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What are the three theorems?](#limit-integral)
 3. **What if most frequencies are missing?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series)
-4. **Does the series converge at almost every point?** 0 atoms.
-   - *Missing, statement:* Carleson's theorem (quoted), and the theorem of M. Riesz on convergence in $L^p$ (proved). The question's answer in the mean; the Hilbert transform is held.
+4. **Does the series converge at almost every point?** 4 atoms.
+   - *Needs, traced:* [How is a product of sums bounded?](#inequalities-ana) · [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral) · [How does one operator bound follow from two others?](#multipliers)
 
 <a id="fourier-transform"></a>
 
@@ -335,8 +334,8 @@ Taking a function apart into frequencies.
    - *Needs, traced:* [What do small averages say?](#averages) · [How is a function recovered from its transform?](#fourier-transform) · [How is a product of sums bounded?](#inequalities-ana) · [May one integrate in either order?](#limit-integral) · [How does one operator bound follow from two others?](#multipliers)
 3. **How are bilinear forms bounded?** *(tangent)* 6 atoms.
    - *Needs, traced:* [How is a product of sums bounded?](#inequalities-ana) · [What does convexity give for nothing?](#inequalities-ana) · [May one integrate in either order?](#limit-integral) · [What does a determinant do to volume?](#measure) · [How does one operator bound follow from two others?](#multipliers)
-4. **How rough may a multiplier be?** 0 atoms.
-   - *Missing, statement:* The multiplier theorem of Mikhlin and Hörmander. The title question. The library has the Hilbert transform and Calderón–Zygmund's decomposition.
+4. **How rough may a multiplier be?** 4 atoms.
+   - *Needs, traced:* [How does one operator bound follow from two others?](#multipliers) · [What does the simplest singular integral do?](#multipliers)
 
 <a id="oscillation"></a>
 
@@ -346,8 +345,8 @@ Taking a function apart into frequencies.
    - *Needs, traced:* [What are the three theorems?](#limit-integral) · [What can be calculated?](#riemann-integral)
 2. **How large are the coefficients of a large power?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What are the three theorems?](#limit-integral) · [What can be calculated?](#riemann-integral)
-3. **Can a Fourier transform be restricted to a sphere?** 0 atoms.
-   - *Missing, statement:* The restriction theorem of Stein and Tomas for the circle or sphere. The atlas's question about curvature; oscillating integrals prepare it.
+3. **Can a Fourier transform be restricted to a sphere?** 3 atoms.
+   - *Needs, traced:* [How is a function recovered from its transform?](#fourier-transform) · [How does one operator bound follow from two others?](#multipliers) · [What remains when everything else cancels?](#oscillation)
 
 ## Infinitely many dimensions
 
@@ -414,9 +413,8 @@ The delta: differential equations and best functions.
    - *Needs, traced:* [Does such a motion exist?](probability.md#brownian) · [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [What are the three theorems?](#limit-integral) · [What can be calculated?](#riemann-integral)
 3. **How does a string sound?** 3 atoms.
    - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [Why are area and slope inverse to each other?](#riemann-integral)
-4. **When does a smooth solution stop being smooth?** 1 atoms.
-   - *Needs, traced:* [What does an invertible derivative give?](#implicit)
-   - *Missing, statement:* Weak solutions of a scalar conservation law: the jump condition, and why an entropy condition is needed. The last reading ends at the breaking and cannot go on.
+4. **When does a smooth solution stop being smooth?** 6 atoms.
+   - *Needs, traced:* [May one integrate in either order?](#limit-integral)
 5. **What does a charge want?** *(tangent)* 7 atoms.
    - *Needs, traced:* [What does the boundary know about the inside?](#heat-wave)
 
@@ -431,9 +429,8 @@ The delta: differential equations and best functions.
    - *Needs, traced:* [What is a distribution?](#distributions) · [How is a product of sums bounded?](#inequalities-ana) · [Why the ball?](geometry.md#isoperimetric)
 4. **When does a weak solution exist?** 3 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [When does repeating a step lead to a solution?](#contraction) · [What is a distribution?](#distributions) · [What is a weak derivative worth?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces)
-5. **Why are some solutions smoother than anyone asked?** 2 atoms.
-   - *Needs, traced:* [What do small averages say?](#averages) · [What is a distribution?](#distributions) · [What does the boundary know about the inside?](#heat-wave) · [What does a determinant do to volume?](#measure)
-   - *Missing, statement:* Interior regularity for weak solutions of the Laplace equation with a source in $H^k$. The last reading has the harmonic case only.
+5. **Why are some solutions smoother than anyone asked?** 4 atoms.
+   - *Needs, traced:* [What do small averages say?](#averages) · [What is a distribution?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What does the boundary know about the inside?](#heat-wave) · [What does a determinant do to volume?](#measure)
 
 <a id="evolution"></a>
 
@@ -484,4 +481,4 @@ The delta: differential equations and best functions.
 2. **What do moments determine?** 3 atoms.
    - *Needs, traced:* [What does convergence of laws mean?](probability.md#bell) · [Can polynomials imitate every function?](#function-limits) · [How does orthogonality make a recursion?](#orthogonal-polys) · [Why are area and slope inverse to each other?](#riemann-integral)
 3. **Where should one sample a function?** *(tangent)* 5 atoms.
-   - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials)
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices)

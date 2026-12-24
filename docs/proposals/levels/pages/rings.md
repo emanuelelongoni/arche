@@ -4,6 +4,125 @@
 
 A tree whose trunk divides where commutativity is given up. A ring is known through its ideals first, then through its modules.
 
+## First words
+
+Rings, modules, polynomials and prime ideals, from their definitions.
+
+<a id="ring-actions"></a>
+
+### What is a ring, seen through what it acts on?
+
+A ring is a collection of additive maps that is closed under sums, negatives and composition and contains the identity. A module is an abelian group on which a ring acts by such maps. Vector spaces, abelian groups and operators on a space are modules over three kinds of rings. Many arguments about vectors survive, since they only add, multiply by scalars and compare. What is lost is division. An element may be killed by a scalar that is not zero, a module may have no basis, and over some rings one module has bases of different sizes.
+
+*What belongs here.* A reading belongs if it asks what a ring does to modules, or what modules say about the ring, for a ring that need not even commute unless this is said. Vector spaces have their own inquiries in linear algebra. Modules over principal ideal domains, tensor products and simple modules come later in this tree.
+
+1. **What does it mean that a ring acts?** 7 atoms.
+   - *Answer:* The additive maps of an abelian group to itself can be added and composed, and they form a ring. A module is a ring homomorphism into such a ring. The integers act on every abelian group in exactly one way. Other rings may act in one way, in several, or in none. Every ring acts on itself without loss, so every ring is a ring of additive maps.
+   - *Opening:* On the points of the plane with integer coordinates, "turn by a quarter" and "double" are two things one can do. They can be added, "turn and add the double", and done one after the other. Doing the quarter turn twice is the same as multiplying by $-1$. So among the maps there is a square root of $-1$, and nobody had to invent it.
+   - *Afterwards the reader can* translate an action of a ring into a ring homomorphism, and back
+   - *Afterwards the reader can* decide whether a given abelian group can be a module over $\mathbb Z/n$, $\mathbb Q$ or $\mathbb Z[i]$, and in how many ways
+   - *Afterwards the reader can* say why the side on which the scalars stand matters if the ring does not commute
+   - *Afterwards the reader can* find a ring among the additive maps of its own additive group
+   - *Helped by* [What do adding, shuffling and turning have in common?](groups.md#group-laws): Groups come from maps that can be undone. Here the maps can also be added, and need not be undone.
+   - *Helped by* [What does Cayley's embedding look like among all permutations?](groups.md#coset-actions): Cayley's embedding of a group is the same argument with one operation.
+   - *Leads to* [When does one vector carry the whole operator?](linear.md#annihilate): A vector space with one operator is a module over the polynomials. This is a theorem, [[mod.operator.structure]], and it is the action of a ring again.
+   - *Leads to* [What does Cayley's embedding look like among all permutations?](groups.md#coset-actions): The two embeddings of Cayley are only alike. The proof is the same idea, look at the identity element, with more to check on this side.
+   - *Leads to* [When does a module have a basis?](#ring-actions): What survives of linear algebra when the scalars are only a ring.
+   - *For the writer:* Begin with the maps and let the laws of a ring be read off them, then give the definition. The two distributive laws are the point where a beginner must slow down. $f(g+h)=fg+fh$ needs that $f$ is additive, and $(f+g)h=fh+gh$ does not. The picture is the lattice of integer points with a square, turned and doubled, and the sum of the two images. The problem on the Gaussian integers (x.mod.first.quarter-turn) closes the page. The example mod.first.eg-plane speaks of bases in passing, so show here only its actions and submodules, and give the rest when bases are defined. The law $1a=a$ is part of the definition. Say that without it every ring could act by $ra=0$.
+2. **What can one element generate?** 6 atoms.
+   - *Answer:* All its multiples, and nothing else. This module is the ring divided by the left ideal of the scalars that kill the element. So the modules with one generator are the quotients of the ring by left ideals. Over a commutative ring the module determines the ideal. In general a different generator may have a different one.
+   - *Opening:* In $\mathbb Z/12$ start at $8$ and keep adding it. The numbers $8,4,0$ come, and then they repeat. The multiples of $8$ look like $\mathbb Z/3$, and the scalar that shows this is $3$, the first positive integer that kills $8$.
+   - *Afterwards the reader can* find the submodule that given elements generate, and test whether a subset is a submodule
+   - *Afterwards the reader can* compute the annihilator of an element and describe the module it generates as a quotient of the ring
+   - *Afterwards the reader can* recognise left ideals as submodules and two-sided ideals as what one may divide a ring by
+   - *Afterwards the reader can* regard a module that an ideal kills as a module over the quotient ring
+   - *Needs* [What does it mean that a ring acts?](#ring-actions): The definitions of rings, modules, submodules and linear maps.
+   - *Helped by* [What does dividing out the kernel leave?](groups.md#homs): The same step for groups, with the kernel of a homomorphism.
+   - *Helped by* [Is every transitive action an action on cosets?](groups.md#coset-actions): A transitive set is a group modulo a stabiliser.
+   - *Leads to* [Is every transitive action an action on cosets?](groups.md#coset-actions): Orbits are to stabilisers what cyclic modules are to annihilators. The two are alike. For an abelian group as a module over $\mathbb Z$ both speak of the same cosets.
+   - *Leads to* [What else becomes zero?](#kill): The quotient of a ring by an ideal as a way to impose an equation.
+   - *Leads to* [When does one vector carry the whole operator?](linear.md#annihilate): There one vector generates the whole space under an operator. By [[lin.cyclic.quotient]] the space is then a quotient of the polynomials.
+   - *For the writer:* Two ideas are met here for the first time in this tree, and should be named. A quotient divides out exactly what a map cannot see. The linear maps out of $R$ are the elements of the module, which is a first universal property, and the element $1$ is what makes it work. ring.quotient.ring is shown as a statement only, because its proof is on the page kill/what-else-becomes-zero. The proof of mod.first.quotient-ring uses that a ring map which kills $I$ descends to $R/I$ (ring.forced.descent). Say this in one line. Cosets $m+N$ need a sentence of their own for a reader who has not met quotient groups. The picture is the clock with twelve hours and the triangle of the multiples of $8$. In the false claim show the two columns of a matrix in two colours.
+3. **When does a module have a basis?** 6 atoms.
+   - *Answer:* When its elements have names, each as one finite combination of basis elements with one list of coefficients. Then a linear map may be prescribed freely on the basis, and matrices describe maps. Every module is a free module modulo relations. A module without a basis is therefore known by generators and relations, and a map may be prescribed on generators as long as the relations hold. If all modules over a commutative ring with $1\ne0$ have a basis, then the ring is a field.
+   - *Opening:* The integers have the basis $1$. The set $\{2\}$ is independent, and nothing can be added to it, but it generates only the even numbers. The set $\{2,3\}$ generates everything, and nothing can be left out, but $3\cdot2-2\cdot3=0$. Neither is a basis, and in a vector space neither could happen.
+   - *Afterwards the reader can* decide whether a family in a module is independent, generates, or is a basis
+   - *Afterwards the reader can* define linear maps by the images of a basis, and by the images of generators after a test on the relations
+   - *Afterwards the reader can* give a module by generators and relations, and recognise it
+   - *Afterwards the reader can* find in an argument about vectors the step that divides by a scalar, and an example where the conclusion fails without it
+   - *Needs* [What can one element generate?](#ring-actions): Generated submodules, quotients, and the way a linear map factors through its kernel.
+   - *Helped by* [When does a family give every vector exactly one name?](linear.md#basis): The same definitions with a field, where more is true.
+   - *Helped by* [What does a product know of its factors?](categories.md#uniqueness): Products are made for maps into them, and direct sums for maps out of them.
+   - *Leads to* [Which matrices are equivalent over the integers?](#pid-modules): Over the integers the relations of a finitely generated module form a matrix, and simplifying the matrix finds the module.
+   - *Leads to* [Which maps does a free group allow?](groups.md#free): A free group has the same universal property among groups. The two are alike, and the free abelian group carries one to the other.
+   - *Leads to* [Which projective modules are not free?](#k0): Direct summands of free modules that have no basis.
+   - *For the writer:* A free module has a universal property too, like the product and the direct sum. Say that a basis is a choice, and that a presentation is what remains when no choice is good enough. The problem x.mod.first.free-ideal closes the page. Submodules of free modules over $\mathbb Z$ and similar rings are mentioned in one witness only as an outlook. The proof that every vector space has a basis is quoted from lin.coords.between, which uses Zorn's lemma. The proof of mod.free.matrix may be left to the reader, with a word on the transposed order of factors if the ring does not commute. The picture is the plane lattice with the sublattice of an independent set that is no basis.
+4. **How many elements does a basis have?** 4 atoms.
+   - *Answer:* Over a commutative ring in which $0\ne1$ always the same number, if there is a finite basis. One proof passes to a field, where dimension is known. The other stays in the ring and uses that a surjective linear map of $R^n$ to itself is injective. For rings that do not commute the statement can fail. The linear maps of a space with a basis $e_0,e_1,e_2,\dots$ form a ring that has, as a module over itself, a basis with $n$ elements for every $n\ge1$.
+   - *Opening:* A hotel with the rooms $0,1,2,\dots$ can take in the guests of two full hotels of the same kind. The first group moves to the even rooms, the second to the odd ones. Turn this into linear maps, and one gets a ring $R$ for which $R$ and $R^2$ are isomorphic modules.
+   - *Afterwards the reader can* prove in two ways that the rank is well defined
+   - *Afterwards the reader can* name the two places where commutativity is used
+   - *Afterwards the reader can* pass from a ring to a field by a maximal ideal and say what is kept
+   - *Afterwards the reader can* build a ring with $R\cong R^2$ and check a basis of two elements
+   - *Needs* [When does a module have a basis?](#ring-actions): Bases, and matrices as maps.
+   - *Needs* [What can one element generate?](#ring-actions): A module that an ideal kills is a module over the quotient.
+   - *Needs* [How is one basis exchanged for another?](linear.md#dimension): The dimension of a vector space, and of a quotient of it.
+   - *Helped by* [How do prime ideals treat products and unions?](#spectrum): Prime and maximal ideals of a commutative ring.
+   - *Leads to* [What does one isometry generate?](analysis.md#operator-algebras): The even and odd halves return as isometries of a Hilbert space. The relations are of the same kind, and no theorem is shared here.
+   - *Leads to* [Why do matrices have the modules of their entries?](algebra.md#morita): What else a ring and its matrices share, and why the size of a basis is not among it.
+   - *Leads to* [What measures the failure to be free?](#k0): Counting modules when there is no basis to count.
+   - *For the writer:* The field $R/P$ shows one aspect of the ring at a time. Passing to such fields returns as the passage from local to global, and the page can say so. The two theorems on maximal ideals and the theorem on surjective maps are shown as statements, with links to their proofs. The first proof uses Zorn's lemma for a general ring, and the second does not. Say what the lemma does, namely choose a largest member of a family of ideals. The picture is a row of basis vectors, coloured by even and odd, folded onto itself twice.
+
+<a id="polynomial-choices"></a>
+
+### What is a polynomial?
+
+A polynomial is an expression in an element of which nothing is known except that it commutes with the coefficients. So one may put any such element of any ring that receives the coefficients in its place, and every identity between polynomials then becomes an identity there. A polynomial is more than the function it defines. On a finite field all functions come from polynomials, and infinitely many polynomials give each of them. If one replaces the powers of $X$ by other things that can be multiplied, the same construction gives polynomials in several variables, Laurent polynomials and group rings.
+
+*What belongs here.* A reading belongs if it asks what polynomials are, what can be put into them, or what remains when the exponents are changed. How polynomials factor belongs with factorisation, and how one makes a ring in which a polynomial has a root belongs with imposed equations.
+
+1. **What can be put in place of X?** 2 atoms.
+   - *Answer:* Any element that commutes with the coefficients, in any ring that receives them. This is all there is to say about $X$, and it describes the ring of polynomials up to one isomorphism. That such a ring exists is seen by letting $X$ be the shift of a sequence by one place.
+   - *Opening:* Divide $X^{10}$ by $X^2-X-1$. The remainder is $55X+34$, two neighbours in the sequence of Fibonacci. This one division computes the tenth power of the golden ratio, of the matrix $\begin{pmatrix}1&1\\1&0\end{pmatrix}$ and of $4$ modulo $11$.
+   - *Afterwards the reader can* define a ring homomorphism out of a polynomial ring and prove that there is no other with the given values
+   - *Afterwards the reader can* carry an identity between polynomials to numbers, matrices, residues and operators
+   - *Afterwards the reader can* say which property makes substitution fail for matrices with matrix coefficients
+   - *Afterwards the reader can* prove from a universal property alone that two rings are isomorphic
+   - *Needs* [What does it mean that a ring acts?](#ring-actions): Rings, their homomorphisms, and the ring of additive maps of a group.
+   - *Helped by* [When does a module have a basis?](#ring-actions): The images of a basis are free to choose, and so is the image of $X$ among the elements that commute with the coefficients.
+   - *Leads to* [How does one adjoin a root?](#kill): Impose the equation $X^2=X+1$ on the polynomials, and the powers of $X$ are computed as here.
+   - *Leads to* [Why does an operator satisfy its own polynomial?](linear.md#annihilate): An operator is put in place of $X$. By [[mod.operator.structure]] this makes the vector space a module over the polynomials.
+   - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): Over a field the substitutions that can be undone form a group isomorphic to that of the affine maps of a line. This is the problem of the page, and it is a theorem.
+   - *Leads to* [What is an end of a category?](categories.md#uniqueness): The same argument, there and back and then uniqueness, for all universal properties at once.
+   - *For the writer:* Name the universal property, and say that it was met before for free modules. The written page kill/polynomial-ring treats the commutative case for its own purpose, so here the weight lies on the existence of the ring and on the commuting. Definition ring.poly.degree also introduces the degree of $0$, which is needed only on the next page. The opening divides with remainder by a monic polynomial, as at school. The picture is a row of boxes that a shift moves one place to the right. The problem x.ring.free.substitutions closes the page. It uses that degrees add over a field (ring.poly.product-degree), which is shown on the next page, so give it in one line.
+2. **Do its values determine a polynomial?** 5 atoms.
+   - *Answer:* Over a field with infinitely many elements they do, since a nonzero polynomial has at most as many roots as its degree. Over a finite field with $q$ elements the values determine a polynomial only up to multiples of $X^q-X$, and every function is given by a polynomial. No other commutative ring with $1\ne0$ has this last property.
+   - *Opening:* On the numbers $0,1,2$ modulo $3$ there are $27$ functions. Each of them, however arbitrary, has a formula $aX^2+bX+c$. Modulo $4$ even the function that is $1$ at $0$ and $0$ elsewhere has no polynomial formula.
+   - *Afterwards the reader can* find the polynomial with given values, and all others with the same values
+   - *Afterwards the reader can* prove that a finite field is the only commutative ring with $1\ne0$ on which every function is a polynomial function
+   - *Afterwards the reader can* find polynomials that vanish on a given finite ring
+   - *Afterwards the reader can* tell integer values from integer coefficients
+   - *Needs* [What can be put in place of X?](#polynomial-choices): Substitution as a ring homomorphism.
+   - *Needs* [What can one element generate?](#ring-actions): The quotient of a ring by an ideal.
+   - *Helped by* [Why are the units modulo a prime cyclic?](groups.md#cyclic): There the number of roots decides the structure of the units modulo a prime.
+   - *Leads to* [Which values determine a polynomial?](#polynomials): Several variables, and points that suffice.
+   - *Leads to* [What do points say about polynomials?](#nullstellensatz): The same question for all ideals, over a field in which every nonconstant polynomial has a root.
+   - *Leads to* [Why is a finite division ring commutative?](fields.md#finite-fields): Another theorem that needs nothing but the number of elements.
+   - *For the writer:* The proof that a nonzero element divides $1$ is one line, and the reader should find it: write $p(a)=p(0)+a\cdot(\ldots)$. The product of all $X-a$ over a finite field is the picture, for $q=5$ as five points on a circle and the value $0$ at each. Do not draw a real curve, since the real product of $X-0,\dots,X-4$ agrees with $X^5-X$ only modulo $5$. In ring.interpolation.lagrange the points are called nodes, and uniqueness is part (c) of ring.free.roots. Quote division with remainder (ring.poly.division) and the order of an element in a finite group. The problem x.ring.free.integer-values closes the page. Its polynomials $\binom Xk$ count subsets, so it leads to combinatorics.
+3. **What can take the place of the exponents?** 2 atoms.
+   - *Answer:* Any monoid, a set with an associative product and a neutral element. Its elements become the monomials, and a map out of the ring is a map of the coefficients together with a map of the monoid, and the values of the one have to commute with those of the other. If the coefficients form a field and the exponents can be ordered so that multiplication respects the order, the highest terms cannot cancel and there are no zero divisors. In a group ring every element $g\ne1$ of finite order gives zero divisors.
+   - *Opening:* Among the additive maps of the plane take the identity $1$ and the reflection $g$ in a line through the origin. Multiply $1-g$ by $1+g$. As $g^2=1$, the product is $0$, though neither factor is. With $X$ in place of $g$ this cannot happen.
+   - *Afterwards the reader can* compute in the ring of a monoid and define maps out of it
+   - *Afterwards the reader can* recognise polynomials in several variables, Laurent polynomials and group rings as one construction
+   - *Afterwards the reader can* prove by highest terms that a ring has no zero divisors, and say which orders are allowed
+   - *Afterwards the reader can* translate a linear action of a group into a ring homomorphism from its group ring
+   - *Needs* [What can be put in place of X?](#polynomial-choices): The universal property for the powers of one element.
+   - *Helped by* [How little must one assume to have a group?](groups.md#group-laws): What a monoid is, and what a group has in addition.
+   - *Leads to* [When does a group algebra fall apart?](#semisimple): The ring of a finite group over a field, and when it is a product of matrix rings.
+   - *Leads to* [Which maps does a free group allow?](groups.md#free): Words again, now with inverses. The two universal properties are alike.
+   - *Leads to* [What does it mean to be free on something?](categories.md#free-forget): Sets of letters, monoids and rings. The words in some letters are the free monoid, as [[cat.adjunction.eg-words]] explains, and the ring of a monoid is free in the same sense.
+   - *For the writer:* The picture is the exponents of a polynomial in two variables as points of the quarter plane, with the highest one marked in the order of a dictionary. Multiplying two polynomials adds the points of one to those of the other. Terms may cancel, but the highest one survives. Show the example of the five monoids before the theorem on highest terms. Whether the group ring over a field of a group without elements of finite order can have zero divisors is an old question of Kaplansky. Look up its present state before it is mentioned.
+
 ## Making, splitting, factoring
 
 The trunk: rings one can compute in.
@@ -134,6 +253,7 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
 5. **Why are principal ideal domains factorial?** 6 atoms.
 6. **What fails with $\sqrt{-5}$?** 5 atoms.
 7. **Is there a principal ideal domain without division?** *(tangent)* 7 atoms.
+   - *Needs, traced:* [Which numbers can be reached from two?](numbers.md#division)
 8. **How much freedom is there in the size that makes division work?** *(tangent)* 13 atoms.
 9. **What do greatest common divisors do to ideals?** *(tangent)* 10 atoms.
    - *Needs, traced:* [When does a greatest common divisor exist?](#unique-factorisation)
@@ -151,11 +271,11 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
 4. **When do two polynomials share a root?** 11 atoms.
    - *Needs, traced:* [What is a polynomial ring for?](#kill)
 5. **Which values determine a polynomial?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [What can be said from one side only?](#first-rings) · [What is a polynomial ring for?](#kill) · [What can be divided when the coefficients form only a ring?](#polynomials)
+   - *Needs, traced:* [What can be said from one side only?](#first-rings) · [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials)
 6. **What can be divided when the coefficients form only a ring?** 8 atoms.
    - *Needs, traced:* [How does division with remainder make every ideal principal?](#unique-factorisation)
 7. **How is an integer polynomial factored by hand?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [What is a polynomial ring for?](#kill) · [What can be divided when the coefficients form only a ring?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does division with remainder make every ideal principal?](#unique-factorisation) · [Why are principal ideal domains factorial?](#unique-factorisation)
+   - *Needs, traced:* [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does division with remainder make every ideal principal?](#unique-factorisation) · [Why are principal ideal domains factorial?](#unique-factorisation)
 8. **How are repeated factors removed?** *(tangent)* 7 atoms.
    - *Needs, traced:* [What is the characteristic?](#first-rings) · [When do two polynomials share a root?](#polynomials) · [What does the derivative detect?](fields.md#separable)
 
@@ -251,7 +371,6 @@ An ideal as a place and a ring as the functions there.
 1. **What is a completion?** 6 atoms.
    - *Needs, traced:* [When do generators at one point generate?](#local) · [What does finite generation give?](#noetherian)
 2. **When does a factorisation lift?** 5 atoms.
-   - *Needs, traced:* [What is a $p$-adic number?](numbers.md#hasse)
 3. **What does a power series look like near a zero?** 4 atoms.
    - *Needs, traced:* [What is a completion?](#completion) · [What rings do sequences form?](#first-rings) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the content of a polynomial carry?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does an integral count zeros?](analysis.md#residues) · [What happens near a hole?](analysis.md#residues)
 4. **Are fractional exponents enough?** *(tangent)* 2 atoms.
@@ -355,8 +474,9 @@ Modules, first over good rings and then over all.
 
 ### What can a ring act on, and what do its actions say about it?
 
-1. **What are the maps and quotients of modules?** 7 atoms.
-   - *Needs, traced:* [What does an isomorphism keep?](groups.md#homs) · [How do the cosets form a group?](groups.md#quotient-group)
+1. **What do all modules together know of their ring?** *(bridge)* 5 atoms.
+   - *Needs, traced:* [What does chasing a diagram really prove?](algebra.md#exact) · [Which projective modules are not free?](#k0) · [What does a tensor product keep, and what does it destroy?](#modules-first) · [What can one element generate?](#ring-actions)
+   - Joins: [What is a ring, seen through what it acts on?](#ring-actions) · [When do two different rings have the same modules?](algebra.md#morita) · [When is a map a quotient followed by an inclusion?](categories.md#factorise)
 2. **What does a tensor product keep, and what does it destroy?** 10 atoms.
 
 <a id="pid-modules"></a>

@@ -3,9 +3,9 @@ import { older } from "./developments";
 import { askers, background, drillNeeds, drillOf } from "./drills";
 import type { DrillView } from "./drill";
 import { plan } from "./inquiries";
-import { placed, type Asked, type Placed } from "./placed";
+import { placed, steps, type Asked, type Placed } from "./placed";
 import { inline, md, plainText } from "./render";
-import { ROOT } from "./repo";
+import { hasAtom, ROOT } from "./repo";
 import { opens } from "./study/known";
 import type { NextData } from "./study/next";
 
@@ -65,8 +65,14 @@ export function nextData(): NextData {
       at: places[i],
     };
   });
+  const written = new Map<string, string | undefined>(plan().trees.flatMap((t) => t.treatises.flatMap((x) => x.inquiries.flatMap((q) => q.readings.map((r) => [`${q.id}/${r.id}`, r.exists] as const)))));
+  const further = steps(ROOT, plan(), readings).map(({ to, ask, why, ...s }) => {
+    s.needs.forEach((n) => used.add(n));
+    if (to.includes("/") ? !written.has(to) : !hasAtom(to)) throw new Error(`library/placement/steps: there is no ${to}`);
+    return { ...s, id: to, href: to.includes("/") ? `/read/${written.get(to) ?? slug(to)}` : `/atom/${to}`, title: inline(ask), why: inline(why) };
+  });
   const inquiries = [...new Map(readings.map((r) => [r.inquiry.id, r.inquiry.title ?? r.inquiry.question]))].map(([id, title]) => ({ id, title }));
-  return { readings: list, inquiries, owner, devs, background: [...used].map((id) => ({ id, title: names[id].title })) };
+  return { readings: list, further, inquiries, owner, devs, background: [...used].map((id) => ({ id, title: names[id].title })) };
 }
 
 /**

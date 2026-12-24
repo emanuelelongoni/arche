@@ -1,0 +1,31 @@
+id: fld.extensions.product-basis
+kind: statement
+cluster: fld-extensions
+status: draft
+title: Bases multiply, and so do degrees
+gist: In a tower of two extensions the products of the two bases are a basis of the whole, so the degree of the
+  whole is the product of the degrees of the steps.
+body: |-
+  Let $K\subseteq M\subseteq L$ be fields.
+
+  (a) If $x_1,\ldots,x_m$ is a basis of $M$ over $K$ and $y_1,\ldots,y_n$ is a basis of $L$ over $M$, then the $mn$ products $x_iy_j$ are a basis of $L$ over $K$.
+
+  (b) The degree $[L:K]$ is finite if and only if both $[L:M]$ and $[M:K]$ are finite, and then
+  $$[L:K]=[L:M]\cdot[M:K].$$
+
+  For example, $1,i$ is a basis of $\mathbb C$ over $\mathbb R$, so $[\mathbb C:\mathbb R]=2$. If $M$ is a field with $\mathbb R\subseteq M\subseteq\mathbb C$, then $2=[\mathbb C:M]\cdot[M:\mathbb R]$, and one of the factors is $1$. So there is no field between $\mathbb R$ and $\mathbb C$ except these two.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: $[L:K]$ is the dimension of $L$ over $K$.
+- atom: lin.coords.basis
+  capability: read
+  reason: The statement compares bases over two different fields.
+relations:
+- relation: illuminates
+  target: fld.tower.degree
+  reason: The multiplication of the degrees comes from the multiplication of the bases.

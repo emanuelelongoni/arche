@@ -3,7 +3,7 @@ kind: solution
 cluster: products
 status: draft
 body: |-
-  $\theta$ is a homomorphism by part (a) of [[grp.products.product-universal-property]].
+  $\theta$ is a homomorphism by [[grp.products.product-universal-property]].
 
   *Injective.* Let $N$ be the kernel of $\theta$: the set of $x \in P$ with $q_1(x) = e$ and $q_2(x) = e$. Let $j : N \to P$ be the inclusion and $t : N \to P$ the homomorphism sending everything to $e$. Then $q_1 \circ j$ and $q_2 \circ j$ send every element of $N$ to $e$, by the definition of $N$, and so do $q_1 \circ t$ and $q_2 \circ t$. Apply the property of $P$ with $K = N$ and $\alpha$, $\beta$ the trivial homomorphisms: there is only one homomorphism $\psi : N \to P$ with $q_1 \circ \psi = \alpha$ and $q_2 \circ \psi = \beta$, and both $j$ and $t$ are such homomorphisms. So $j = t$, that is, every element of $N$ is $e$. So $\theta$ is injective.
 
@@ -13,7 +13,7 @@ body: |-
 
   So $\theta$ is onto, and hence an isomorphism. $\blacksquare$
 
-  The argument uses only the uniqueness half of the property (for $K = N$) and only the existence half (for $K = \mathbb{Z}$); the proof of part (b) in the lesson uses both halves for the groups $P$ and $G \times H$ themselves.
+  The argument uses only the uniqueness half of the property (for $K = N$) and only the existence half (for $K = \mathbb{Z}$). The other proof, which compares $P$ and $G \times H$ with one another, uses both halves.
 source:
   path: lessons/groups/products/01-direct-product.md
   first: 804

@@ -1,0 +1,37 @@
+id: comb.genfun.false-empty-piece.witness
+kind: witness
+cluster: comb-genfun
+status: draft
+title: A piece that costs nothing
+gist: An object of size zero may be repeated as often as one likes.
+body: |-
+  Let $\mathcal A$ consist of a single object $e$ of size $0$. The sequences $()$, $(e)$, $(e,e)$, $(e,e,e)$, … all have the size $0$. So there are infinitely many sequences of size $0$.
+
+  *Where the argument breaks*
+
+  It is true that only finitely many objects can occur in a sequence of size $n$. But nothing bounds the length of the sequence. If every object has at least the size $1$, the length is at most $n$, and the conclusion holds.
+
+  *What the series says*
+
+  Here $A=1$. The formula would give $\frac1{1-1}$, and $0$ has no inverse. In general $1-A$ is a series in $\mathbb Z[\![X]\!]$ with the constant coefficient $1-a_0$, where $a_0$ is the number of objects of size $0$. For $a_0=2$ this is $-1$. Then $1-A$ has an inverse, but its coefficients count nothing, since the sequences of size $0$ are again infinite in number.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: comb.genfun.false-empty-piece
+requires:
+- atom: comb.genfun.operations
+  capability: apply
+  reason: Its third part states the hypothesis that is missing here.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-the-series-says
+  title: What the series says
+lean:
+  path: lean/Arche/Lessons/First/W9Series/Operations.lean
+  declaration: Arche.Lessons.First.W9Series.Operations.empty_piece
+  scope: 'The claim is refuted by the class of one object of size 0, whose sequences of size 0 are infinite in number.
+    Also the remarks: finitely many objects have size at most n, positive sizes bound the length by n and give the
+    conclusion, A = 1 and 1−A = 0 has no inverse, 1−A begins with 1−a₀, and for a₀ = 2 it has an inverse although
+    there are infinitely many sequences of size 0.'

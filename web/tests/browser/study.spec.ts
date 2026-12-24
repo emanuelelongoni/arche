@@ -291,3 +291,11 @@ test("a file that is not a copy changes nothing and says so", async ({ page }) =
   await expect(page.getByRole("status")).toHaveText("This is not a copy from Archē.");
   expect(await papers(page)).toEqual([]);
 });
+
+test("the first page stays light, and its list is complete", async ({ page }) => {
+  const home = await page.goto("/");
+  // It once carried every statement of every reading, in a list that nobody saw: 4 MB.
+  expect((await home!.body()).length).toBeLessThan(600_000);
+  await expect(page.locator("canvas").first()).toBeVisible();
+  expect(await page.locator('.listing a[href^="/read/"]').count()).toBeGreaterThan(100);
+});

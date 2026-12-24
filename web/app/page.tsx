@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { Joined, MemberLink } from "../components/Members";
+import { MemberLink } from "../components/Members";
 import { Plant } from "../components/Plant";
-import { developments } from "../lib/developments";
 import { designed, inOrder, trees } from "../lib/inquiries";
 import { plantData } from "../lib/plant/data";
-import { labelHtml, plainText } from "../lib/render";
-import { kindName, loadAtom } from "../lib/repo";
+import { plainText } from "../lib/render";
 
 export default function Home() {
   const data = plantData();
@@ -33,35 +31,13 @@ export default function Home() {
                   </h3>
                   <p className="quiet">{plainText(q.question)}</p>
                   <ol>
-                    {inOrder(q).map((m) => {
-                      const shows = m.gathered?.shows ?? (m.dev ? developments().get(m.dev)!.shows : []);
-                      return (
-                        <li key={m.handle} data-role={m.role}>
-                          <MemberLink m={m} />
-                          {shows.length > 0 && (
-                            <>
-                              {m.role !== "spine" && <span className="tag">{m.role}</span>}
-                              <details>
-                                <summary>What it is built from</summary>
-                                <ul>
-                                  {shows.map((a) => (
-                                    <li key={a}>
-                                      <Link href={`/atom/${a}`} prefetch={false} dangerouslySetInnerHTML={{ __html: labelHtml(a) }} />
-                                      <span className="tag">{kindName(loadAtom(a)?.kind ?? "")}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </details>
-                            </>
-                          )}
-                        </li>
-                      );
-                    })}
+                    {inOrder(q).map((m) => (
+                      <li key={m.handle} data-role={m.role}>
+                        <MemberLink m={m} />
+                        {m.role !== "spine" && <span className="tag">{m.role}</span>}
+                      </li>
+                    ))}
                   </ol>
-                  <details className="joined">
-                    <summary>How it is joined to other inquiries</summary>
-                    <Joined q={q} level={4} />
-                  </details>
                 </article>
               ))}
           </section>

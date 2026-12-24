@@ -216,6 +216,20 @@ export function useAll(): Paper[] | null {
   return papers;
 }
 
+/** Whether something is kept, without reading all that is written. Null until it is known. */
+export function useHas(id: string): boolean | null {
+  const [has, set] = useState<boolean | null>(null);
+  useEffect(() => {
+    let live = true;
+    const look = () => void read().then((s) => ask(s.count(id))).then((n) => live && set(n > 0));
+    set(null);
+    look();
+    told.add(look);
+    return () => void ((live = false), told.delete(look));
+  }, [id]);
+  return has;
+}
+
 // ── A record in use ───────────────────────────────────────────────────────────────────────────
 
 /** Whoever shows a record shares it, so that a title and the writing under it are one thing. */

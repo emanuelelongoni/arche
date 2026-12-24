@@ -63,13 +63,12 @@ export function TieRow({ to, m, why }: { to: Inquiry; m: Member; why: string }) 
 }
 
 /** What an inquiry takes from others, is helped by, gives to others and leads to, each with its reason. */
-export function Joined({ q, level = 2 }: { q: Inquiry; level?: 2 | 4 }) {
+export function Joined({ q }: { q: Inquiry }) {
   const all = links();
-  const H = level === 2 ? "h2" : "h4";
   const part = (title: string, some: Tie[], end: "start" | "end") =>
     some.length > 0 && (
-      <section className={level === 2 ? "links" : undefined}>
-        <H>{title}</H>
+      <section className="links">
+        <h2>{title}</h2>
         <ul className="rows">
           {some.map((l, i) => (
             <TieRow key={i} to={end === "start" ? l.from : l.to} m={l[end]} why={l.reason} />

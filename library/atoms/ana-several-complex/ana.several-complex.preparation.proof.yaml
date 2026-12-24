@@ -18,7 +18,7 @@ body: |-
   $$\sum_iw_i^k=\frac1{2\pi i}\int_{|w|=\rho}w^k\frac{\partial f/\partial w}f\,dw.$$
   The integrand is holomorphic in $z'$, so the integral is, too. Call these sums $s_k$. The identity $\prod_i(1-w_it)=\exp\bigl(-\sum_{k\ge1}\frac{s_kt^k}k\bigr)$ of power series in $t$ shows that the $a_j$ are polynomials in $s_1,\ldots,s_m$. For $z'=0$ all zeros are $0$.
 
-  *Step 3.* The quotient $u=\frac fP$ is holomorphic for $|z'|<\delta$, $|w|<\rho$ and has no zeros. For fixed $z'$ it has only removable singularities in $w$, and after removing them no zeros. By Cauchy's formula $u(z',w)=\frac1{2\pi i}\int_{|\eta|=\rho}\frac{f(z',\eta)}{P(z',\eta)(\eta-w)}\,d\eta$, and the integrand is continuous and holomorphic in $(z',w)$, as $P\ne0$ for $|\eta|=\rho$.
+  *Step 3.* The quotient $u=\frac fP$ is holomorphic for $|z'|<\delta$, $|w|<\rho$ and has no zeros. For fixed $z'$ it has only removable singularities in $w$, and after removing them no zeros. By [[ana.complex.cauchy-formula]] $u(z',w)=\frac1{2\pi i}\int_{|\eta|=\rho}\frac{f(z',\eta)}{P(z',\eta)(\eta-w)}\,d\eta$, and the integrand is continuous and holomorphic in $(z',w)$, as $P\ne0$ for $|\eta|=\rho$.
 
   *Step 4.* The factors are unique. In a second representation the zeros of the polynomial for small $z'$ are close to $0$, because its coefficients are. So they are the zeros of $f(z',\cdot)$ near $0$ with their orders, and the polynomial is $P$. $\blacksquare$
 source:
@@ -33,6 +33,9 @@ requires:
 - atom: ana.complex.residue
   capability: apply
   reason: Express power sums of zeros by an integral.
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Write the quotient as an integral over a circle in the last variable.
 parts:
 - id: idea
   title: The idea
@@ -58,6 +61,7 @@ steps:
   title: Uniqueness
   after:
   - s1
+  - s2
 lean:
   path: lean/Arche/Lessons/SeveralComplex/Preparation.lean
   declaration: Arche.Lessons.SeveralComplex.Preparation.preparation

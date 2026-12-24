@@ -19,7 +19,7 @@ body: |-
 
   *Step 1.* If $a$ is a cocycle, $\Theta(a)$ is a cycle. The coefficient of the vertex $t$ in $\partial\Theta(a)$ is $\varepsilon_t\sum_e[t:e]a(e)=\varepsilon_t(\delta a)(t)=0$. The coefficient of $e$ is $-a(e)\sum_t\varepsilon_t[t:e]=0$, since $\partial[K]=0$.
 
-  *Step 2.* Each class in $H_1(K')$ contains a cycle $\Theta(a)$ with a cocycle $a$. Let $z$ be a cycle in $C_1(K')$. For a vertex $v$ of $K$ let $z_v$ be the part of $z$ on the edges of $K'$ at $\{v\}$. As $\partial z$ is $0$ at $\{v\}$, $\partial z_v$ is a combination of edges and triangles that contain $v$, with the coefficient sum $0$. In $K'$ these form a cycle around $\{v\}$, which is connected. So there is a chain $r_v$ on this cycle with $\partial r_v=\partial z_v$. The cycle $z_v-r_v$ lies in a cone with the apex $\{v\}$, so it is a boundary. Replace all $z_v$ by $r_v$. The new cycle uses only edges $[e,t]$. At each $e$ the coefficients of the two edges to $t$ and $t'$ have the sum $0$. The same holds for $\varepsilon_t[t:e]$ and $\varepsilon_{t'}[t':e]$. So the cycle is $\Theta(a)$ for some cochain $a$. The first computation in the first step shows $\delta a=0$.
+  *Step 2.* Each class in $H_1(K')$ contains a cycle $\Theta(a)$ with a cocycle $a$. Let $z$ be a cycle in $C_1(K')$. For a vertex $v$ of $K$ let $z_v$ be the part of $z$ on the edges of $K'$ at $\{v\}$. As $\partial z$ is $0$ at $\{v\}$, $\partial z_v$ is a combination of edges and triangles that contain $v$, with the coefficient sum $0$. In $K'$ these form a cycle around $\{v\}$, which is connected. So there is a chain $r_v$ on this cycle with $\partial r_v=\partial z_v$. The cycle $z_v-r_v$ lies in a cone with the apex $\{v\}$, so it is a boundary by [[top.simplicial.cone]]. Replace all $z_v$ by $r_v$. The new cycle uses only edges $[e,t]$. At each $e$ the coefficients of the two edges to $t$ and $t'$ have the sum $0$. The same holds for $\varepsilon_t[t:e]$ and $\varepsilon_{t'}[t':e]$. So the cycle is $\Theta(a)$ for some cochain $a$. The first computation in the first step shows $\delta a=0$.
 
   *Step 3.* For cocycles $a$ and $b$ we have $(a\cup b)[K]=(\lambda^*b)(\Theta(a))$, where $\lambda:K'\to K$ sends a simplex to its last vertex. Let $t$ have the vertices $v_0<v_1<v_2$. Then $\lambda(t)=v_2$. For $e=\{v_0,v_2\}$ and $e=\{v_1,v_2\}$ also $\lambda(e)=v_2$, and $(\lambda^*b)[e,t]=0$. For $e=\{v_0,v_1\}$ we have $[t:e]=1$ and $(\lambda^*b)[e,t]=b[v_1,v_2]$. So $t$ contributes $\varepsilon_ta[v_0,v_1]b[v_1,v_2]$.
 
@@ -39,6 +39,9 @@ requires:
 - atom: top.cohomology.universal
   capability: apply
   reason: Know that cohomology is dual to homology.
+- atom: top.simplicial.cone
+  capability: apply
+  reason: Fill the cycle that is left around a vertex of the subdivision.
 - atom: lin.forms.alternating
   capability: apply
   reason: Conclude that the dimension is even.
@@ -54,6 +57,8 @@ steps:
 - id: s2
   output: Each class in $H_1(K')$ contains a cycle $\Theta(a)$ with a cocycle $a$.
   title: Every class comes from a cocycle
+  after:
+  - s1
 - id: s3
   output: For cocycles $a$ and $b$ we have $(a\cup b)[K]=(\lambda^*b)(\Theta(a))$, where $\lambda:K'\to K$ sends
     a simplex to its last vertex.

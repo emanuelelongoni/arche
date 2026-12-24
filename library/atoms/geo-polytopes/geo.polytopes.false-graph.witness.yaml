@@ -10,7 +10,7 @@ body: |-
 
   *What is true*
 
-  For simple polytopes the graph determines everything. The simplex of dimension $5$ is simple, but the cyclic polytope is not: it has $5$ edges at each vertex in dimension $4$. In dimension $3$ the graph determines the faces of every polytope, by a theorem of Whitney.
+  Among simple polytopes the graph determines which sets of vertices belong to faces, by [[geo.polytopes.kalai]]. The simplex of dimension $5$ is simple, but the cyclic polytope is not: it has $5$ edges at each vertex in dimension $4$. In dimension $3$ the graph determines the faces of every polytope, by a theorem of Whitney.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -23,6 +23,9 @@ requires:
 - atom: geo.polytopes.cyclic
   capability: apply
   reason: Find a polytope in dimension four with all possible edges.
+- atom: geo.polytopes.kalai
+  capability: state
+  reason: Say for which polytopes the graph does determine the faces.
 parts:
 - id: what-is-true
   title: What is true

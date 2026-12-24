@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. A polynomial $q\ne0$ of degree at most $d$ has at most $d$ zeros. So a hyperplane contains at most $d$ of the points. A face except $C$ lies in a hyperplane, and its vertices are at most $d$ points, no $j+2$ of them in an affine subspace of dimension $j$: otherwise one could add other points $p_i$ to get $d+1$ points in a hyperplane.
+  *Step 1.* Part (a) holds. A polynomial $q\ne0$ of degree at most $d$ has at most $d$ zeros. So a hyperplane contains at most $d$ of the points. A face except $C$ lies in a hyperplane, and by (b) of [[geo.polytopes.faces]] its vertices are among the points $p_i$. So they are at most $d$ points, no $j+2$ of them in an affine subspace of dimension $j$: otherwise one could add other points $p_i$ to get $d+1$ points in a hyperplane.
 
   *Step 2.* Part (b) holds. For a nonempty set $S$ of at most $\frac d2$ indices let $q(t)=-\prod_{i\in S}(t-t_i)^2$. The degree is at most $d$, $q(t_i)=0$ for $i\in S$ and $q(t_i)<0$ otherwise. So the affine function is largest on $C$ exactly on the hull of the $p_i$ with $i\in S$.
 
@@ -21,6 +21,10 @@ source:
   original: true
 references: []
 proves: geo.polytopes.cyclic
+requires:
+- atom: geo.polytopes.faces
+  capability: apply
+  reason: Know that the vertices of a face are among the given points on the curve.
 parts:
 - id: idea
   title: The idea

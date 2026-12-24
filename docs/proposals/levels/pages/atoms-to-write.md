@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-190 atoms that the proposed readings need and the library does not hold: 137 statement, 18 definition, 12 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
+182 atoms that the proposed readings need and the library does not hold: 132 statement, 17 definition, 11 example, 12 proof, 3 construction, 4 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -50,7 +50,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 4: The first treatises
 
-20 atoms.
+18 atoms.
 
 ### Groups in iteration 4
 
@@ -66,8 +66,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | proof | Two bases of an infinite-dimensional space have the same cardinality, by counting finite supports | What does equal dimension buy? | coordinates and s/47 cover the finite case. |
 | statement | Annihilators: $U \mapsto U^0$ reverses inclusion, $\dim U^0 = \dim V - \dim U$, $(U \cap W)^0 = U^0 + W^0$, $U^{00} = U$ in finite dimension | What does a subspace become among the measurements? | The reading's main theorem. The library has the kernel of the dual map only. |
 | refuted-claim | Every infinite-dimensional space is isomorphic to its double dual by evaluation | What does a subspace become among the measurements? | The witness (cardinality of the dual) closes the reading. |
-| statement | Schur's bound: a commutative algebra of $n \times n$ matrices has dimension at most $\lfloor n^2/4 \rfloor + 1$ | How large can a commuting family be? | The tangent asks for this number. |
-| statement | The Jordan–Chevalley parts of an operator and of its exponential correspond | How is a linear law of change solved? | Joins the exponential to normal forms. |
 
 ### Fields in iteration 4
 
@@ -99,7 +97,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-161 atoms.
+155 atoms.
 
 ### Groups
 
@@ -140,17 +138,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The principal series and cuspidal pattern for $\mathrm{GL}_n(\mathbb{F}_q)$: every irreducible lies in the induction of a cuspidal of a Levi subgroup | Which do not? | Says what of the $2\times2$ case is general. |
 | definition | Blocks of a group algebra and the defect group | How do the modules fall into blocks? | The last step of the inquiry: how the modules are linked. |
 | statement | Brauer's first main theorem | How do the modules fall into blocks? | What the defect groups are for. |
-
-### Linear algebra
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| definition | The Witt ring of a field | When may a part be cancelled? | What is left becomes a ring, and the inquiry on fields needs it. |
-| statement | Witt decomposition in characteristic other than $2$: every nondegenerate quadratic form is a sum of hyperbolic planes and an anisotropic form, unique up to isometry | When may a part be cancelled? | Cancellation is in the library; the decomposition itself is not stated. |
-| statement | A basis of $V \otimes W$ from bases of the factors, and $\operatorname{Hom}(V, W) \cong V^* \otimes W$ in finite dimension | What is a tensor? | tensor/1,2 span and separate; the basis is not stated. |
-| example | A tensor that is not simple, shown by rank, and the rank of the matrix multiplication tensor of $2\times2$ matrices is at most $7$ | What is a tensor? | Joins tensors to Strassen's algorithm. |
-| construction | Schur functors in characteristic $0$: from a partition and a vector space to a vector space, with dimensions by semistandard tableaux | What do permutations of the factors see? | The bridge uses them without a name. |
-| statement | The unshifted QR iteration for an invertible complex matrix whose eigenvalues have distinct absolute values, under the usual condition on the leading minors of the inverse eigenvector matrix: the entries below the diagonal tend to $0$ and the diagonal tends to the eigenvalues, while the entries above it may keep changing phase | How can eigenvalues be found at all? | The library has the power method only. |
 
 ### Rings
 

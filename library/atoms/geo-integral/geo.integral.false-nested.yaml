@@ -1,0 +1,16 @@
+id: geo.integral.false-nested
+kind: refuted-claim
+cluster: geo-integral
+status: draft
+title: A set inside a convex body has the smaller surface
+gist: It seems that a set needs less surface than any convex body around it.
+body: Let $L\subseteq\mathbb R^3$ be a compact convex set with interior points, and let $K\subseteq L$ be compact.
+  Then $\alpha(\partial K)\le\alpha(\partial L)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.hausdorff-area
+  capability: read
+  reason: Know the area of a border.

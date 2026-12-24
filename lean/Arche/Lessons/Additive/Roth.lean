@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Additive.Increment
 
 open Finset
 namespace Arche.Lessons.Additive.Roth
@@ -87,5 +87,32 @@ theorem obstruction (δ : ℝ) (hd : 0 < δ) (hf : frequent δ) :
   obtain ⟨t,ht,ft⟩ := iterate k
   linarith [ceilingDensity ft, (div_lt_iff₀ (by positivity : 0 < δ^3)).mp hk]
 
+/-- The two descriptions of a progression, with the first index `0` or `1`. -/
+private lemma image_index (a q L : ℕ) :
+    (Icc 1 L).image (indexMap a q) = IncrementPartition.prog a q L := by
+  ext x
+  rw [mem_image, IncrementPartition.mem_prog]
+  constructor
+  · rintro ⟨j, hj, rfl⟩
+    rw [mem_Icc] at hj
+    exact ⟨j-1, by omega, rfl⟩
+  · rintro ⟨j, hj, rfl⟩
+    exact ⟨j+1, mem_Icc.mpr ⟨by omega, by omega⟩, rfl⟩
+
+/-- nt.additive.roth.proof. For every `δ > 0` there is `N₁` such that for all `N ≥ N₁` every
+`A ⊆ {1, …, N}` with at least `δN` elements contains `x, x+d, x+2d` with `d ≥ 1`. -/
+theorem roth (δ : ℝ) (hd : 0 < δ) :
+    ∃ N₁ : ℕ, ∀ N ≥ N₁, ∀ A ⊆ Icc 1 N, δ * N ≤ A.card →
+      ∃ x d : ℕ, 1 ≤ d ∧ x ∈ A ∧ x+d ∈ A ∧ x+2*d ∈ A := by
+  by_contra! h
+  have hf : frequent δ := by
+    intro M
+    obtain ⟨N, hN, A, sub, dense, free⟩ := h M
+    exact ⟨N, hN, A, sub, dense, fun ⟨x, d, h1, h2, h3, h4⟩ => free x d h1 h2 h3 h4⟩
+  obtain ⟨t, dt, t1, none⟩ := obstruction δ hd hf
+  obtain ⟨N₀, inc⟩ := Increment.increment t (hd.trans_le dt) t1
+  obtain ⟨N, hN, A, ⟨sub, dense, free⟩, no⟩ := none N₀
+  obtain ⟨a, q, l, hq, inside, long, gain⟩ := inc N hN A sub dense free
+  exact no ⟨a, q, l, hq, by rwa [image_index], long, by rwa [image_index]⟩
 
 end Arche.Lessons.Additive.Roth

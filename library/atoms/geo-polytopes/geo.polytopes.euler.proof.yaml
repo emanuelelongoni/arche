@@ -14,9 +14,9 @@ body: |-
 
   Use induction on $d$. For $d=0$ and $d=1$ the formula is clear.
 
-  *Step 1.* Choose a linear function with different values at the $n$ vertices $v_1,\ldots,v_n$, numbered by growing values. Let $H_{2i-1}$ be the plane of its constant values through $v_i$, and let $H_{2i}$ be one between $v_i$ and $v_{i+1}$. For $2\le j\le2n-2$ let $P_j=P\cap H_j$. This is a polytope of dimension $d-1$. The inner parts of its faces are the sets $H_j\cap F^\circ$, where $F^\circ$ is the inner part of a face $F$ of $P$ with $\dim F\ge1$ that meets $H_j$, and for $j=2i-1$ also the point $v_i$. This holds, because both $F$ and $H_j$ are described by linear equations and inequalities, and $\dim(H_j\cap F)=\dim F-1$ if $H_j$ meets $F^\circ$.
+  *Step 1.* There are parallel planes $H_1,\ldots,H_{2n-1}$ such that for $2\le j\le2n-2$ the section $P_j=P\cap H_j$ is a polytope of dimension $d-1$, and the inner parts of its faces are the sets $H_j\cap F^\circ$, where $F^\circ$ is the inner part of a face $F$ of $P$ with $\dim F\ge1$ that meets $H_j$, and for odd $j$ also one vertex of $P$. Choose a linear function with different values at the $n$ vertices $v_1,\ldots,v_n$, numbered by growing values. Let $H_{2i-1}$ be the plane of its constant values through $v_i$, and let $H_{2i}$ be one between $v_i$ and $v_{i+1}$. For $j=2i-1$ the vertex is $v_i$. The claim holds, because both $F$ and $H_j$ are described by linear equations and inequalities, and $\dim(H_j\cap F)=\dim F-1$ if $H_j$ meets $F^\circ$.
 
-  *Step 2.* Let $F$ be a face with $\dim F\ge1$, and let $\psi_j(F)=1$ if $H_j$ meets $F^\circ$ and $0$ otherwise. Then $\sum_j(-1)^j\psi_j(F)=1$. Let $v_a$ be the lowest and $v_b$ the highest vertex of $F$. Then $H_j$ meets $F^\circ$ exactly for $2a\le j\le2b-2$. These are $b-a$ even and $b-a-1$ odd numbers.
+  *Step 2.* For each face $F$ with $\dim F\ge1$ we have $\sum_j(-1)^j\psi_j(F)=1$, where $\psi_j(F)=1$ if $H_j$ meets $F^\circ$ and $0$ otherwise. Let $v_a$ be the lowest and $v_b$ the highest vertex of $F$. Then $H_j$ meets $F^\circ$ exactly for $2a\le j\le2b-2$. These are $b-a$ even and $b-a-1$ odd numbers.
 
   *Step 3.* The formula holds. By induction the alternating sum of the faces of $P_j$ is $1$. For even $j$ this says $\sum_F(-1)^{\dim F-1}\psi_j(F)=1$, where $F$ runs through the faces with $\dim F\ge1$. For odd $j$ the point $v_i$ is one more face, so the sum is $0$. With the second step
   $$\sum_{\dim F\ge1}(-1)^{\dim F}=\sum_j(-1)^j\sum_{\dim F\ge1}(-1)^{\dim F}\psi_j(F)=-(n-1),$$
@@ -37,11 +37,13 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Choose a linear function with different values at the $n$ vertices $v_1,\ldots,v_n$, numbered by growing
-    values.
+  output: There are parallel planes $H_1,\ldots,H_{2n-1}$ such that for $2\le j\le2n-2$ the section $P_j=P\cap H_j$ is a
+    polytope of dimension $d-1$, and the inner parts of its faces are the sets $H_j\cap F^\circ$, where $F^\circ$ is
+    the inner part of a face $F$ of $P$ with $\dim F\ge1$ that meets $H_j$, and for odd $j$ also one vertex of $P$.
   title: The planes
 - id: s2
-  output: Let $F$ be a face with $\dim F\ge1$, and let $\psi_j(F)=1$ if $H_j$ meets $F^\circ$ and $0$ otherwise.
+  output: For each face $F$ with $\dim F\ge1$ we have $\sum_j(-1)^j\psi_j(F)=1$, where $\psi_j(F)=1$ if $H_j$ meets
+    $F^\circ$ and $0$ otherwise.
   title: One face
 - id: s3
   output: The formula holds.
@@ -49,3 +51,11 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Polytopes/EulerSweep.lean
+  declaration: Arche.Lessons.Polytopes.EulerSweep.euler
+  scope: 'For a nonempty polytope P of dimension d in a finite-dimensional real space: the alternating sum of the
+    face numbers is 1, f_d = 1, and V - E + F = 2 for d = 3. Same route: a linear function with different values
+    at the vertices, the planes through and between them, the faces of a section, the count of even and odd planes
+    for one face, and the exchange of the sums, by induction on the dimension. The induction needs no separate cases
+    d = 0 and d = 1. The empty set is not counted as a face, and P must be nonempty.'

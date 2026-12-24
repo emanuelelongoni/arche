@@ -1,5 +1,5 @@
 // The repository as data: atoms by id, and what points at them.
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { existsSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 
@@ -36,6 +36,7 @@ export interface Atom {
   requires?: { atom: string; capability?: string; reason?: string }[];
   relations?: { relation: string; target: string; reason?: string }[];
   lean?: LeanRecord;
+  source?: { path?: string; first?: number };
   details?: { name?: string };
 }
 
@@ -58,8 +59,10 @@ export const kindName = (k: string) => KIND[k] ?? k.charAt(0).toUpperCase() + k.
 interface Store {
   titled?: { id: string; kind: string; title: string }[];
   paths?: Map<string, string>;
+  families?: Map<string, string[]>;
   atoms: Map<string, Atom | null>;
   links?: Links;
+  pack?: Pack | null;
 }
 
 // Kept on globalThis so that a development server does not read the library again at every edit.
@@ -68,7 +71,68 @@ const store: Store = (g.__arche ??= { atoms: new Map() });
 
 const ATOMS = path.join(ROOT, "library", "atoms");
 
-export function atomPaths(): Map<string, string> {
+/**
+ * The catalogue in two files, for a server that has no `library/atoms`: the texts of all atoms one
+ * after another, and an index with the place of each and what the scan of the links finds.
+ * On Vercel a function would otherwise have to carry and read some 30,000 files.
+ */
+const PACK = path.join(/*turbopackIgnore: true*/ process.cwd(), ".pack");
+interface Pack {
+  file: number;
+  places: Map<string, [from: number, length: number]>;
+}
+interface PackIndex {
+  places: [id: string, from: number, length: number][];
+  titled: NonNullable<Store["titled"]>;
+  links: [string, Partial<Incoming>][];
+}
+
+/** Writes the pack. Run by `npm run build`, before the pages are made. */
+export function writePack(): { atoms: number; bytes: number } {
+  const places: PackIndex["places"] = [];
+  const texts: Buffer[] = [];
+  let from = 0;
+  for (const [id, file] of atomPaths()) {
+    const text = readFileSync(file);
+    places.push([id, from, text.length]);
+    texts.push(text);
+    from += text.length;
+  }
+  const links = [...scanLinks()].map(([id, x]): PackIndex["links"][number] => [id, Object.fromEntries(Object.entries(x).filter(([, l]) => l.length))]);
+  mkdirSync(PACK, { recursive: true });
+  writeFileSync(path.join(PACK, "atoms.txt"), Buffer.concat(texts));
+  writeFileSync(path.join(PACK, "index.json"), JSON.stringify({ places, titled: store.titled!, links } satisfies PackIndex));
+  return { atoms: places.length, bytes: from };
+}
+
+/** The pack, if this server has no library beside it. The library itself always goes first, so an old pack is never read. */
+function pack(): Pack | null {
+  if (store.pack === undefined) {
+    if (existsSync(ATOMS)) store.pack = null;
+    else {
+      const index = JSON.parse(readFileSync(path.join(PACK, "index.json"), "utf8")) as PackIndex;
+      store.titled = index.titled;
+      store.links = new Map(index.links.map(([id, x]) => [id, { ...none(), ...x }]));
+      store.pack = { file: openSync(path.join(PACK, "atoms.txt"), "r"), places: new Map(index.places.map(([id, from, length]) => [id, [from, length]])) };
+    }
+  }
+  return store.pack;
+}
+
+function atomText(id: string): string | null {
+  const packed = pack();
+  if (packed) {
+    const place = packed.places.get(id);
+    if (!place) return null;
+    const text = Buffer.alloc(place[1]);
+    readSync(packed.file, text, 0, place[1], place[0]);
+    return text.toString("utf8");
+  }
+  const file = atomPaths().get(id);
+  return file ? readFileSync(file, "utf8") : null;
+}
+
+function atomPaths(): Map<string, string> {
   if (!store.paths) {
     store.paths = new Map();
     for (const cluster of readdirSync(ATOMS, { withFileTypes: true })) {
@@ -81,17 +145,30 @@ export function atomPaths(): Map<string, string> {
   return store.paths;
 }
 
-export const hasAtom = (id: string) => atomPaths().has(id);
+/** The atoms of each cluster. Only where the library itself is. */
+export function familyIds(): Map<string, string[]> {
+  if (store.families) return store.families;
+  const out = (store.families = new Map<string, string[]>());
+  for (const [id, file] of atomPaths()) {
+    const cluster = path.basename(path.dirname(file));
+    const list = out.get(cluster);
+    if (list) list.push(id);
+    else out.set(cluster, [id]);
+  }
+  return out;
+}
+
+export const hasAtom = (id: string) => (pack()?.places ?? atomPaths()).has(id);
 
 /** One atom, or null when the catalogue has none by that name or the file cannot be read. */
 export function loadAtom(id: string): Atom | null {
   const known = store.atoms.get(id);
   if (known !== undefined) return known;
-  const file = atomPaths().get(id);
   let atom: Atom | null = null;
-  if (file) {
+  const text = atomText(id);
+  if (text !== null) {
     try {
-      const raw = parse(readFileSync(file, "utf8")) as Partial<Atom> | null;
+      const raw = parse(text) as Partial<Atom> | null;
       if (raw && typeof raw === "object") {
         atom = { ...raw, id, kind: raw.kind ?? "atom", cluster: raw.cluster ?? "", status: raw.status ?? "draft", body: raw.body ?? "" };
       }
@@ -184,12 +261,14 @@ function scanLinks(): Links {
 }
 
 export function incoming(id: string): Incoming {
+  pack();
   store.links ??= scanLinks();
   return store.links.get(id) ?? none();
 }
 
 /** Every atom that has a title. */
 export function titled() {
+  pack();
   store.links ??= scanLinks();
   return store.titled!;
 }

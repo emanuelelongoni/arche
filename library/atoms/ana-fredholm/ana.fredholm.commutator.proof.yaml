@@ -1,0 +1,65 @@
+id: ana.fredholm.commutator.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: Compare with the best inverse
+gist: For one inverse the two traces are dimensions, and passing to another one changes both by the same amount.
+body: |-
+  *The argument*
+
+  *Step 1.* $T$ is a Fredholm operator, and there is an operator $S_0$ such that $1-S_0T$ and $1-TS_0$ have finite rank and $\operatorname{tr}(1-S_0T)-\operatorname{tr}(1-TS_0)=\operatorname{ind}T$. Trace class operators are compact. So $T$ is a Fredholm operator by [[ana.fredholm.atkinson]], and there is $S_0$ for which the two operators are projections of the ranks $\dim\ker T$ and $\dim H/TH$. By [[ana.fredholm.trace]] (b) the trace of a projection $Q$ of finite rank is its rank, because it is the identity on $QH$.
+
+  *Step 2.* The operator $D=S-S_0$ is a trace class operator. We have $DT=(1-S_0T)-(1-ST)$. This is a trace class operator. Let $Q=1-TS_0$. Then
+  $$D=D(TS_0+Q)=(DT)S_0+DQ.$$
+  By [[ana.fredholm.trace]] (a) both terms are trace class operators.
+
+  *Step 3.* $\operatorname{ind}T=\operatorname{tr}(1-ST)-\operatorname{tr}(1-TS)=\operatorname{tr}(TS-ST)$. We have $1-ST=(1-S_0T)-DT$ and $1-TS=(1-TS_0)-TD$. By [[ana.fredholm.trace]] (c) $\operatorname{tr}(DT)=\operatorname{tr}(TD)$. So the difference of the two traces is the same as for $S_0$, and this is $\operatorname{ind}T$. The last equality holds because the trace is linear. $\blacksquare$
+
+  *Remarks*
+
+  For operators on a space of finite dimension every commutator has the trace $0$, and every index is $0$. For the shift $T$ on $\ell^2$ and $S=T^*$ we have $ST=1$, and $1-TS$ is the projection to the span of $e_1$. So $TS-ST$ has the trace $-1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fredholm.commutator
+requires:
+- atom: ana.fredholm.atkinson
+  capability: apply
+  reason: Choose an inverse for which the two errors are projections.
+- atom: ana.fredholm.trace
+  capability: apply
+  reason: Use that the trace is linear and that factors can be exchanged.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $T$ is a Fredholm operator, and there is an operator $S_0$ such that $1-S_0T$ and $1-TS_0$ have finite
+    rank and $\operatorname{tr}(1-S_0T)-\operatorname{tr}(1-TS_0)=\operatorname{ind}T$.
+  title: The best inverse
+- id: s2
+  output: The operator $D=S-S_0$ is a trace class operator.
+  title: The difference
+- id: s3
+  output: $\operatorname{ind}T=\operatorname{tr}(1-ST)-\operatorname{tr}(1-TS)=\operatorname{tr}(TS-ST)$.
+  title: The index
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $1-ST$ and $1-TS$ are trace class operators
+  used_in:
+  - s1
+  - s2
+  note: Compact operators would be enough for the first claim, but they need not have a trace.
+lean:
+  path: lean/Arche/Lessons/FredholmOperators/Commutator.lean
+  declaration: Arche.Lessons.FredholmOperators.Commutator.commutator
+  scope: 'The whole statement, with trace class and trace of the certificate of ana.fredholm.trace.proof, the Fredholm
+    operators and the index of Shared.lean, and without separability. The three steps are followed: the inverse
+    S₀ of the certificate of Atkinson''s theorem, whose errors are projections, and the trace of a projection of
+    finite rank as its rank; D = (DT)S₀ + DQ is trace class; and tr(DT) = tr(TD) with linearity. The remarks on
+    finite dimension and on the shift are not formalised.'

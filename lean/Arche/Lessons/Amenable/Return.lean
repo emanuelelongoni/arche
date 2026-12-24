@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 namespace Arche.Lessons.Amenable.Return
 
 open KestenNorm Filter Topology
-open Geometric.Amenable (Amen)
+open Geometric.FreeNotAmenable (Amen)
 
 noncomputable section
 

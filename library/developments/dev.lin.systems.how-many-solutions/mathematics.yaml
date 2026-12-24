@@ -1,0 +1,50 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening, with the figure of the planes, and "How to show that there is no solution"'
+  claim: >-
+    Consider the planes x + y + z = a, y - z = b, x + 2y = c in the space of rational, or of real, numbers. For any
+    a, b, c, any two of the three planes meet in a line with the direction (-2, 1, 1). If c = a + b, all three
+    contain the same line. If c ≠ a + b, no point lies on all three. For a = 3, b = 0, c = 4 the first equation
+    plus the second minus the third has the left side 0 and the right side -1.
+  lean:
+    path: lean/Arche/Developments/LinearSystems/Claim1.lean
+    declaration: Arche.Developments.LinearSystems.Claim1.certificate
+    scope: >-
+      The whole claim over every field, so in particular over the rational and the real numbers. For all a, b, c
+      any two planes meet in a line with the direction (-2, 1, 1). If c = a + b, one such line is the
+      intersection of each two and of all three, and otherwise no point lies on all three. The combination for a
+      = 3, b = 0, c = 4 has the left side 0 and the right side -1.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'What did we use?'
+  claim: >-
+    Modulo 12 the solutions of 4x = 4 are 1, 4, 7, 10, those of 4x = 0 are 0, 3, 6, 9, and the first arise from
+    the second by adding 1. The number 4 is not a power of 12. Among the integers 2x = 0 has only the solution 0,
+    and 2x = 1 has none.
+  lean:
+    path: lean/Arche/Developments/LinearSystems/Claim2.lean
+    declaration: Arche.Developments.LinearSystems.Claim2.certificate
+    scope: >-
+      The two solution sets modulo 12, the first as the second shifted by 1, that 4 is not a power of 12, and
+      the two equations among the integers.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'Making the equations simple'
+  claim: >-
+    The equations 2x + 4y = 6 and 3x + 5y = 8 have exactly one solution over the rational numbers, x = 1 and
+    y = 1. The matrix with the rows (1/2, 0), (0, 1) divides the first equation by 2, and then the matrix with
+    the rows (1, 0), (-3, 1) subtracts it three times from the second, which gives x + 2y = 3 and -y = -1. Both
+    matrices are invertible.
+  lean:
+    path: lean/Arche/Developments/LinearSystems/Claim3.lean
+    declaration: Arche.Developments.LinearSystems.Claim3.certificate
+    scope: >-
+      The whole claim. What the two matrices do is proved for the rows of every matrix with two rows, and then
+      for the given system.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

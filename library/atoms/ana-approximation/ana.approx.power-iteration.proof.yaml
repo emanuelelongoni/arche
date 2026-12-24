@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* We have $\mathbb C^n=\mathbb Cv\oplus W$, $AW\subseteq W$, and all eigenvalues of $A$ on $W$ have absolute values less than $|\lambda|$. As $A$ commutes with $A-\lambda I$, $AW\subseteq W$. The kernel of $A-\lambda I$ has the dimension $1$, because $\lambda$ is a simple zero, so $\dim W=n-1$. If $v=(A-\lambda I)u$, then in a basis that begins with $v,u$ the characteristic polynomial would be divisible by $(t-\lambda)^2$. So $v\notin W$. The characteristic polynomial of $A$ is $t-\lambda$ times that of $A$ on $W$, so $\lambda$ is no eigenvalue on $W$.
+  *Step 1.* We have $\mathbb C^n=\mathbb Cv\oplus W$, $AW\subseteq W$, and all eigenvalues of $A$ on $W$ have absolute values less than $|\lambda|$. As $A$ commutes with $A-\lambda I$, $AW\subseteq W$. Let $d$ be the dimension of the kernel of $(A-\lambda I)^j$ with $j\ge1$. In a basis that begins with a basis of this kernel one sees that the characteristic polynomial is divisible by $(t-\lambda)^d$. As $\lambda$ is a simple zero, $d\le1$. With $j=1$ this gives $\dim W=n-1$. If $v=(A-\lambda I)u$, then $v$ and $u$ are linearly independent, because $(A-\lambda I)v=0$, and both lie in the kernel of $(A-\lambda I)^2$. This is impossible. So $v\notin W$. The characteristic polynomial of $A$ is $t-\lambda$ times that of $A$ on $W$, so $\lambda$ is no eigenvalue on $W$.
 
-  *Step 2.* The limits hold. Let $x=cv+w$ with $w\in W$. As $x\notin W$, $c\ne0$. Then $\lambda^{-k}A^kx=cv+(\lambda^{-1}A)^kw$. On $W$ all eigenvalues of $\lambda^{-1}A$ have absolute values less than $1$. By [[lin.positive.powers-vanish]] the second member tends to $0$. The quotient does not change if $x_k$ is replaced by $\lambda^{-k}x_k$, and for $cv$ it is $\lambda$. $\blacksquare$
+  *Step 2.* The limits hold. We have $\lambda\ne0$: for $n=1$ this is assumed, and for $n\ge2$ the space $W$ is not $0$, so $A$ has an eigenvalue $\mu$ on it, and $|\lambda|>|\mu|\ge0$. Let $x=cv+w$ with $w\in W$. As $x\notin W$, $c\ne0$. Then $\lambda^{-k}A^kx=cv+(\lambda^{-1}A)^kw$. On $W$ all eigenvalues of $\lambda^{-1}A$ have absolute values less than $1$. By [[lin.positive.powers-vanish]] the second member tends to $0$. The quotient does not change if $x_k$ is replaced by $\lambda^{-k}x_k$, and for $cv$ it is $\lambda$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -38,3 +38,12 @@ steps:
   title: The limit
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Approximation/PowerIteration.lean
+  declaration: Arche.Lessons.Approximation.PowerIteration.powerIteration
+  scope: 'The whole statement for complex n by n matrices, with λ ≠ 0 assumed only for n = 1 (theorem exception
+    shows that this is needed) and proved for n ≥ 2: the direct sum, AW ⊆ W, the eigenvalues on W, the limit cv
+    with c ≠ 0, the convergence of the lines in the quotient topology of the projective space, and the limit λ of
+    the quotient, with ⟨y,x⟩ = Σ yᵢ·conj(xᵢ). Same route: dimension of the kernel, v ∉ W, the product of the two
+    characteristic polynomials, then division by λ^k and lin.positive.powers-vanish on W. That the dimension of
+    the kernel of (A-λI)^j is at most the multiplicity of λ is taken from Mathlib.'

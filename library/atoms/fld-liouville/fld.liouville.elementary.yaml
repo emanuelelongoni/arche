@@ -1,0 +1,39 @@
+id: fld.liouville.elementary
+kind: definition
+cluster: fld-liouville
+status: draft
+title: Fields with a derivative and elementary functions
+gist: A function is elementary if one reaches it by algebraic operations, logarithms and exponentials, one step
+  after another.
+body: |-
+  *Differential fields*
+
+  A *differential field* is a field $F$ of characteristic $0$ with a map $a\mapsto a'$ that satisfies $(a+b)'=a'+b'$ and $(ab)'=a'b+ab'$. Then $1'=0$ and $\bigl(\frac ab\bigr)'=\frac{a'b-ab'}{b^2}$. The *constants* are the $c\in F$ with $c'=0$. They form a subfield. For $u\ne0$ the quotient $\frac{u'}u$ is called the *logarithmic derivative* of $u$. The product rule gives
+  $$\frac{(uv)'}{uv}=\frac{u'}u+\frac{v'}v,\qquad\frac{(u^k)'}{u^k}=k\,\frac{u'}u\quad(k\in\mathbb Z).$$
+
+  The main example is a field of meromorphic functions on a disc in $\mathbb C$, or on another connected open set, that is closed under the usual derivative. Its constants are the constant functions in it.
+
+  An *extension* $E\supseteq F$ of differential fields is an extension of fields in which the derivative of $E$ restricts to that of $F$.
+
+  *Elementary extensions*
+
+  An extension $E\supseteq F$ is *elementary* if $E=F(t_1,\ldots,t_N)$ such that for $F_i=F(t_1,\ldots,t_i)$ each step from $F_{i-1}$ to $F_i$ is one of the following.
+
+  - $t_i$ is algebraic over $F_{i-1}$.
+  - $t_i$ is a *logarithm*: $t_i'=\frac{a'}a$ for some $a\ne0$ in $F_{i-1}$.
+  - $t_i$ is an *exponential*: $t_i\ne0$ and $\frac{t_i'}{t_i}=a'$ for some $a\in F_{i-1}$.
+
+  Each $F_i$ is mapped to itself by the derivative. An *elementary function* is an element of an elementary extension of the field $\mathbb C(x)$ of the rational functions, where $x'=1$, that consists of meromorphic functions on some disc. Sine and cosine are elementary, since they are combinations of $e^{ix}$ and $e^{-ix}$. So are the inverse functions of these, because they can be written with logarithms and square roots.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Know fields.
+parts:
+- id: differential-fields
+  title: Differential fields
+- id: elementary-extensions
+  title: Elementary extensions

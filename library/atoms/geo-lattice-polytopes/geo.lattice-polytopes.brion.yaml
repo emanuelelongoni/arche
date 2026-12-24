@@ -1,0 +1,36 @@
+id: geo.lattice-polytopes.brion
+kind: statement
+cluster: geo-lattice-polytopes
+status: draft
+title: Brion's theorem
+gist: The lattice points of a polytope can be counted by looking at its corners only, one cone at each vertex.
+body: |-
+  Let $n\ge1$ and let $P\subseteq\mathbb R^n$ be a lattice polytope. For a vertex $v$ of $P$ the *tangent cone* is
+  $$T_v=\{v+s(x-v):x\in P,\ s\ge0\}.$$
+  For a set $A\subseteq\mathbb R^n$ let $[A]$ be the formal sum of the monomials $z^m$ with $m\in A\cap\mathbb Z^n$, and let $\sigma$ be the value of a summable formal sum [[geo.lattice-polytopes.generating-functions]].
+
+  (a) For every vertex $v$ the sum $[T_v]$ is summable, and
+  $$\sum_{m\in P\cap\mathbb Z^n}z^m=\sum_{v}\sigma([T_v]),$$
+  where $v$ runs over the vertices of $P$. This is an equation between rational functions.
+
+  (b) Let $v$ be a vertex, and suppose that there are linearly independent $u_1,\ldots,u_k\in\mathbb Z^n$ such that $T_v$ is the set of all $v+\sum_{j=1}^k\lambda_ju_j$ with $\lambda_j\ge0$. Let $\Pi_v$ be the finite set of all lattice points $v+\sum_{j=1}^k\theta_ju_j$ with $0\le\theta_j<1$. Then
+  $$\sigma([T_v])=\frac{\sum_{p\in\Pi_v}z^p}{\prod_{j=1}^k(1-z^{u_j})}.$$
+  If moreover every vector of $\mathbb Z^n$ in the span of $u_1,\ldots,u_k$ is a combination of them with integer coefficients, the numerator is $z^v$.
+
+  For the segment $P=[0,t]$ with an integer $t\ge1$ the formula is
+  $$1+z+\cdots+z^t=\frac1{1-z}+\frac{z^t}{1-z^{-1}}.$$
+  The two formal sums on the right side run over the integers $m\ge0$ and $m\le t$. There is no number $z$ for which both converge.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice-polytopes.polytope
+  capability: read
+  reason: Know lattice polytopes.
+- atom: geo.lattice-polytopes.generating-functions
+  capability: read
+  reason: Know summable formal sums and their values.
+- atom: geo.polytopes.two-descriptions
+  capability: read
+  reason: Know the vertices of a polytope.

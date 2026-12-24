@@ -1,0 +1,28 @@
+id: dev.lin.systems.how-many-solutions.check-01
+development: dev.lin.systems.how-many-solutions
+about:
+  atom: lin.systems.system
+capability: apply
+form: table
+question: |-
+  Find the solution $(x, y, z)$ of the three equations with the given value of $z$.
+table:
+  columns: ["$x$", "$y$"]
+  rows:
+  - label: "$z = 0$"
+    answers: [3, 0]
+  - label: "$z = 1$"
+    answers: [1, 1]
+  - label: "$z = 2$"
+    answers: [-1, 2]
+explanation: |-
+  The second equation says $y = z$. Then the first gives $x = 3 - 2z$. The third equation is satisfied as well, since $x + 2y = 3 - 2z + 2z = 3$. So for every value of $z$ there is exactly one solution, $(3 - 2z,\ z,\ z)$.
+lean:
+  path: lean/Arche/Developments/LinearSystems/Check01.lean
+  declaration: Arche.Developments.LinearSystems.Check01.certificate
+  scope: >-
+    Over every field, for z = 0, 1, 2 the pair (x, y) solves the three equations exactly when it is the keyed
+    pair, and for every z exactly when x = 3 - 2z and y = z.
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the check by the writer

@@ -20,7 +20,7 @@ body: |-
 
   *Step 4.* The remaining claims hold. Let first $K$ be algebraically closed. If $V_1,\ldots,V_r$ are irreducible and no two are isomorphic, the regular representation contains each $V_i$ with the multiplicity $\dim V_i$. So $\sum(\dim V_i)^2\le n!$. By the first three steps
   $$n!\ge\sum_\lambda(\dim S^\lambda)^2\ge\sum_\lambda(f^\lambda)^2=n!.$$
-  So $\dim S^\lambda=f^\lambda$, and there is no further irreducible representation. The dimension is the same over every $K$, because $S^\lambda$ has a basis over $\mathbb Q$. For general $K$ the group algebra $K[S_n]$ is a direct sum of irreducible modules. The representation $S^\lambda$ occurs in it at least $f^\lambda$ times, since the number $\dim\operatorname{Hom}(S^\lambda,K[S_n])$ does not change if $K$ is enlarged. These parts have together the dimension $\sum(f^\lambda)^2=n!$. Each irreducible representation is an image of $K[S_n]$, so it is some $S^\lambda$. $\blacksquare$
+  So $\dim S^\lambda=f^\lambda$, and there is no further irreducible representation. The dimension is the same over every $K$, because $S^\lambda$ has a basis over $\mathbb Q$. For general $K$ the group algebra $K[S_n]$ is a direct sum of irreducible modules. The number of times that $S^\lambda$ occurs in it is $\dim\operatorname{Hom}(S^\lambda,K[S_n])$ divided by $\dim\operatorname{Hom}(S^\lambda,S^\lambda)$. Both dimensions do not change if $K$ is enlarged. So this number is $f^\lambda$, as over an algebraically closed field. These parts have together the dimension $\sum(f^\lambda)^2=n!$. Each irreducible representation is an image of $K[S_n]$, so it is some $S^\lambda$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -36,6 +36,10 @@ requires:
 - atom: grp.extensions.complete-reducibility
   capability: apply
   reason: Decompose the regular representation.
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: Read off how often an irreducible module occurs in the regular representation from the dimensions of spaces
+    of homomorphisms.
 parts:
 - id: idea
   title: The idea
@@ -60,3 +64,11 @@ steps:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Symmetric/Classification.lean
+  declaration: Arche.Lessons.Symmetric.Classification.classification
+  scope: The whole statement over every field K of characteristic 0 and for every n, by the four steps of the prose,
+    with irreducible representations of finite dimension as in the atom; a tabloid is modelled as the function that
+    sends each number to its row. The submodule theorem and ∑(f^λ)² = n! are used through their certificates, complete
+    reducibility and Schur's lemma through Mathlib, and the return from the algebraic closure to K compares the
+    dimensions of the spaces of homomorphisms, the endomorphisms of S^λ included.

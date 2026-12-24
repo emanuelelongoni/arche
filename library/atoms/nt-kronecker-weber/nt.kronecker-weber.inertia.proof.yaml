@@ -1,0 +1,70 @@
+id: nt.kronecker-weber.inertia.proof
+kind: proof
+cluster: nt-kronecker-weber
+status: draft
+title: Count ramification in two steps
+gist: At a nonzero prime ideal the ramification index is multiplicative, and this leaves exactly enough elements
+  for the image to be everything.
+body: |-
+  *The idea*
+
+  Minkowski's theorem says that a number field without ramification is $\mathbb Q$. The fixed field of all inertia groups is such a field.
+
+  *The argument*
+
+  Let $I$ and $I'$ be the inertia groups of $Q$ and $Q'$. An element is in $I$ exactly if it maps $Q$ to itself and acts trivially on the residue field, that is, if $\sigma(x)-x\in Q$ for all integers $x$ of $K$.
+
+  *Step 1.* Part (a) holds. For $Q=0$ also $Q'=0$, and both inertia groups are trivial, because an automorphism that fixes all integers of a number field fixes the field. Let $Q\ne0$, and let $p$ be the prime number in $Q$. If $\sigma\in I$, then $\sigma(x)-x\in Q\cap K'=Q'$ for all integers $x$ of $K'$. So the image of $I$ lies in $I'$. The kernel of $I\to I'$ consists of the elements of $I$ that fix $K'$. This is the inertia group of $Q$ for the extension $K/K'$. By [[ring.valuations.galois]] $|I|=e(Q|p)$, $|I'|=e(Q'|p)$, and the kernel has $e(Q|Q')$ elements, where $e$ denotes the exponent of the first ideal in the factorisation of the second one. As $e(Q|p)=e(Q|Q')\,e(Q'|p)$, the image has $|I'|$ elements.
+
+  *Step 2.* Part (b) holds. Let $H$ be the subgroup that all inertia groups generate. For $\tau\in G$ the inertia group of $\tau(Q)$ is $\tau I\tau^{-1}$. So $H$ is normal, and its fixed field $K'$ is a Galois extension of $\mathbb Q$. By the first step all inertia groups of $K'$ are trivial, since each prime ideal of $K'$ lies below one of $K$. So no prime number is divisible by the square of a prime ideal of $K'$. By part (b) of [[nt.frobenius.discriminant]] $K'=\mathbb Q$, and $H=G$.
+
+  *Step 3.* Part (c) holds. By [[ring.valuations.galois]] the prime ideals over $p$ are the $\tau(Q)$ with $\tau\in G$, and $\tau I\tau^{-1}=I$ if $G$ is commutative. The group of $K_1K_2$ is mapped injectively to the product of the groups of $K_1$ and $K_2$ by restriction. So it is commutative. If $p$ is unramified in $K_1$ and $K_2$, the first step shows that the inertia group of $p$ in $K_1K_2$ has a trivial image in both groups. So it is trivial. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: nt.kronecker-weber.inertia
+requires:
+- atom: ring.valuations.galois
+  capability: apply
+  reason: Identify the order of an inertia group with the ramification index.
+- atom: nt.frobenius.discriminant
+  capability: apply
+  reason: Find a ramified prime in every field larger than the rational numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Part (a)
+- id: s2
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Part (c)
+  after:
+  - s1
+hypotheses:
+- hypothesis: $K$ is a Galois extension of $\mathbb Q$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $G$ is commutative.
+  used_in:
+  - s3
+  note: Only for part (c).
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/KroneckerWeber/Inertia.lean
+  declaration: Arche.Lessons.MissingAlgebra.KroneckerWeber.Inertia.inertia
+  scope: All parts, for a Galois number field K with inertia groups written as the σ with σx − x ∈ Q. (a) by the
+    inclusion and the count |I| = e(Q|p) = e(Q|Q')e(Q'|p) with the kernel identified with the inertia group for
+    K/K'; (b) for the primes Q ≠ 0, by normality of the generated subgroup and Minkowski's theorem for its fixed
+    field; (c) for K₁, K₂ inside any field of characteristic zero, by the injective restriction to the product.
+    "Unramified" is Mathlib's Algebra.IsUnramifiedIn, shown equivalent to trivial inertia groups.

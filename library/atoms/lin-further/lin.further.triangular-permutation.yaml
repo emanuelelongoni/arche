@@ -1,0 +1,18 @@
+id: lin.further.triangular-permutation
+kind: statement
+cluster: lin-further
+status: draft
+title: Elimination without exchanging rows
+gist: Every invertible matrix is a product of a lower triangular, a permutation and an upper triangular matrix.
+body: |-
+  Let $M$ be an invertible $n\times n$ matrix over a field. Then there are a lower triangular matrix $L$ with ones on the diagonal, a permutation matrix $P$ and an invertible upper triangular matrix $U$ with $M=LPU$.
+
+  If all upper left square blocks of $M$ are invertible, one can take $P=1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.unipotent-matrix
+  capability: recognise
+  reason: Know triangular matrices with ones on the diagonal.

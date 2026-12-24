@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A species is the sum of the subspecies that belong to the orbits of $S_n$ on $F[\{1,\ldots,n\}]$ for all $n$. For an orbit $O$ and a set $U$ with $n$ elements let $F_O[U]$ be the set of all $F[\sigma](a)$ with $a\in O$ and $\sigma:\{1,\ldots,n\}\to U$. These sets are disjoint for different orbits, and they are preserved by transports. A species with a single orbit is molecular, since a summand would contain a union of orbits. So the molecular species are those with one orbit, and part (b) follows. The number of orbits of each type is determined by $F$.
+  *Step 1.* A species is the sum of the subspecies that belong to the orbits of $S_n$ on $F[\{1,\ldots,n\}]$ for all $n$. For an orbit $O$ and a set $U$ with $n$ elements let $F_O[U]$ be the set of all $F[\sigma](a)$ with $a\in O$ and $\sigma:\{1,\ldots,n\}\to U$. These sets are disjoint for different orbits, and they are preserved by transports. A species with a single orbit is molecular, since a summand would contain a union of orbits. So the molecular species are those with one orbit, and part (b) follows. For the uniqueness let $\alpha$ be an isomorphism between two sums of molecular species. It carries orbits to orbits, and each summand belongs to exactly one orbit. So $\alpha$ matches the summands, and it restricts to an isomorphism between matched summands.
 
-  *Step 2.* Part (a) holds. Let $M$ have a single orbit with $a\in M[\{1,\ldots,n\}]$, and let $H$ be the stabiliser of $a$. The map that sends the class of $\lambda$ to $M[\lambda](a)$ is an isomorphism $M_H\cong M$. In $M_H$ the stabiliser of the class of the identity is $H$. If $M_H\cong M_K$, the two actions of $S_n$ have the same stabilisers, and those of the points of one orbit are conjugate. If $K=gHg^{-1}$, then $K$ is the stabiliser of another point of the orbit, so $M_K\cong M_H$. For $n=3$ the subgroups up to conjugation are the trivial one, the one of order $2$, $A_3$ and $S_3$. $\blacksquare$
+  *Step 2.* Part (a) holds. Let $M$ have a single orbit with $a\in M[\{1,\ldots,n\}]$, and let $H$ be the stabiliser of $a$. The map that sends the class of $\lambda$ to $M[\lambda](a)$ is an isomorphism $M_H\cong M$. The species $M_H$ has a single orbit, because every $\lambda\in S_n$ sends the class of the identity to the class of $\lambda$. So it is molecular. The stabiliser of the class of the identity is $H$. If $M_H\cong M_K$, the two actions of $S_n$ have the same stabilisers, and those of the points of one orbit are conjugate. If $K=gHg^{-1}$, then $K$ is the stabiliser of another point of the orbit, so $M_K\cong M_H$. For $n=3$ the subgroups up to conjugation are the trivial one, the one of order $2$, $A_3$ and $S_3$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -38,3 +38,11 @@ steps:
   title: Classification
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Species/Molecular.lean
+  declaration: Arche.Lessons.Species.Molecular.molecular
+  scope: Both parts and the case n = 3. A species is the sum of the subspecies of its orbits, the molecular species
+    are those with one orbit, and M_H ≅ M for the stabiliser H of a point; M_H ≅ M_K exactly for conjugate H and
+    K, and only for equal n. The decomposition into molecular species, finitely many on each n, exists and is unique
+    up to order and isomorphism; uniqueness is proved by following the single orbit of each summand through the
+    isomorphism. For n = 3 the molecular species are X^3, X·E_2, C_3 and E_3, with 6, 3, 2 and 1 structures.

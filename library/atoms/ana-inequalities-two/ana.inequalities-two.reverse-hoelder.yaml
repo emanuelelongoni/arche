@@ -1,0 +1,21 @@
+id: ana.inequalities-two.reverse-hoelder
+kind: statement
+cluster: ana-inequalities-two
+status: draft
+title: Hölder's inequality turns round below the exponent one
+gist: For an exponent between zero and one the conjugate exponent is negative, and the inequality changes its direction.
+body: |-
+  Let $0<p<1$ and $q=\frac p{p-1}$, so that $\frac1p+\frac1q=1$ and $q<0$. Let $(X,\mu)$ be a measure space, and let $f:X\to[0,\infty)$ and $g:X\to(0,\infty)$ be measurable with
+  $$\int fg\,d\mu<\infty\qquad\text{and}\qquad0<\int g^q\,d\mu<\infty.$$
+  Then $\int f^p\,d\mu$ is finite, and
+  $$\int fg\,d\mu\ge\Bigl(\int f^p\,d\mu\Bigr)^{1/p}\Bigl(\int g^q\,d\mu\Bigr)^{1/q}.$$
+
+  The function $g$ has no zeros, because $g^q$ is a negative power. The function $f$ may have zeros, with $0^p=0$. The condition $\int g^q>0$ fails only for $\mu(X)=0$, and it is needed for the last factor to be a number. For $p=\frac12$ we have $q=-1$, and the inequality is $\bigl(\int\sqrt f\bigr)^2\le\int fg\cdot\int\frac1g$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.inequalities-two.hoelder
+  capability: read
+  reason: Compare with the inequality for exponents greater than one.

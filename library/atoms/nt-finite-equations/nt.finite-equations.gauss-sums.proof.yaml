@@ -35,3 +35,10 @@ steps:
   title: The absolute value
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/FiniteEquations/GaussSums.lean
+  declaration: Arche.Lessons.FiniteEquations.GaussSums.gaussSums
+  scope: Both parts for every finite field with ψ(x) = exp(2πi Tr(x)/p) and the power formula for Tr, by the substitution
+    t ↦ a⁻¹t and the sum of the squared absolute values of S(a) computed in two ways; ψ is shown not to be constant
+    by the degree of the trace polynomial. Characters are Mathlib's `MulChar`, whose trivial member is 0 at 0, so
+    the function `val` restores ε(0) = 1; χ̄ is written χ⁻¹, and the theorem says that its values are the conjugates.

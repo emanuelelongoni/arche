@@ -1,0 +1,23 @@
+id: geo.integral.buffon
+kind: statement
+cluster: geo-integral
+status: draft
+title: Buffon's needle and bent needles
+gist: The mean number of crossings of a curve with a family of parallel lines depends only on the length of the
+  curve.
+body: |-
+  Let $d>0$, and draw the lines $y=kd$ for all integers $k$ in the plane. Let $\gamma:[a,b]\to\mathbb R^2$ be a continuous curve of finite length $L$. It is thrown at random: choose an angle $\varphi\in[0,2\pi)$ and a height $s\in[0,d)$ independently and uniformly, rotate the curve around $0$ by $\varphi$, and move it upwards by $s$. Let $N$ be the number of $t\in[a,b]$ for which the point of the moved curve lies on one of the lines.
+
+  (a) We have $E(N)=\dfrac{2L}{\pi d}$.
+
+  (b) If $\gamma$ is a straight needle of length $L$ with $0<L\le d$, it meets a line with the probability $\dfrac{2L}{\pi d}$.
+
+  For $L>d$ a straight needle can meet several lines, and then the probability of a crossing is smaller than $E(N)$. A shift along the lines would not change $N$, so it is not needed. For a circle with the diameter $d$ we have $N=2$ except for one height, in agreement with $L=\pi d$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.crofton
+  capability: read
+  reason: Know the length of a curve and the number of its meetings with a line.

@@ -1,0 +1,70 @@
+id: geo.integral.surface-continuous.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Cancel a common summand
+gist: If a sum with a nonempty bounded set lies in the sum of a closed convex set with the same bounded set, then
+  the bounded set can be cancelled.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $Y=\emptyset$ the set $Y+C$ is empty, so $X$ is empty, because $C$ is not. Let $Y\ne\emptyset$, and suppose that there is $x\in X$ with $x\notin Y$. By part (a) of [[geo.convex.separation]] there are $u\ne0$ and $c$ with $\langle u,y\rangle<c<\langle u,x\rangle$ for all $y\in Y$. Let $m$ be the least upper bound of $\langle u,z\rangle$ for $z\in C$. Choose $z\in C$ with $\langle u,z\rangle>m-(\langle u,x\rangle-c)$. Then $\langle u,x+z\rangle>c+m$. But every point of $Y+C$ has a scalar product with $u$ that is at most $c+m$, a contradiction.
+
+  *Step 2.* Part (b) holds. As $\varrho B\subseteq K$ and $K$ is convex, $L\subseteq K+\eta K=(1+\eta)K$. In the same way
+  $$(1-\eta)K+\eta\varrho B\subseteq(1-\eta)K+\eta K=K\subseteq L+\eta\varrho B.$$
+  For $\eta>0$ the first step, with $C=\eta\varrho B$, gives $(1-\eta)K\subseteq L$. For $\eta=0$ the claim is $K=L$. So $L$ has interior points. By [[geo.integral.nested]] and $S(rK)=r^2S(K)$ we get the inequalities for $S$, and those for $V$ follow from $V(rK)=r^3V(K)$.
+
+  *Step 3.* Part (c) holds. A translation of all sets by the same vector changes nothing, so we may assume that $K$ contains a ball $\varrho B$ with $\varrho>0$. For large $n$ we have $0\le r_n<\varrho$. Apply (b) with $\eta=\frac{r_n}\varrho$, which tends to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.surface-continuous
+requires:
+- atom: geo.convex.separation
+  capability: apply
+  reason: Separate a point from a closed convex set.
+- atom: geo.integral.nested
+  capability: apply
+  reason: Compare the surface areas of nested bodies.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Cancellation ;
+- id: s2
+  output: Part (b) holds.
+  title: Scaled copies
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Convergence
+  after:
+  - s2
+hypotheses:
+- hypothesis: $Y$ is closed and convex.
+  used_in:
+  - s1
+- hypothesis: $C$ is bounded and not empty.
+  used_in:
+  - s1
+- hypothesis: $K$ is convex and contains the ball $\varrho B$ with $\varrho>0$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $L$ is compact and convex.
+  used_in:
+  - s2
+- hypothesis: $\eta<1$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/SurfaceContinuous.lean
+  declaration: Arche.Lessons.IntegralGeometry.SurfaceContinuous.surface_continuous
+  scope: 'All three parts, by the steps of the prose. S(K) is the area ar (frontier K), the normalised two-dimensional
+    Hausdorff measure of the border, and V is Lebesgue measure. In (c) the numbers r_n may be negative, since rB
+    = |r|B, and |r_n|/ϱ takes the place of r_n/ϱ. The example is included: the boxes [0,1]²×[0,1/n] have the surface
+    area 2+4/n, they and the square [0,1]²×{0} lie within 1/n of each other, and the square has the area 1.'

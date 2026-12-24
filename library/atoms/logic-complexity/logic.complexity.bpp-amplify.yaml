@@ -1,0 +1,20 @@
+id: logic.complexity.bpp-amplify
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Repetition makes an error rare
+gist: A majority vote among independent runs turns the error one third into an error smaller than any exponential.
+body: |-
+  Let $L\in\mathbf{BPP}$, with a problem $R$ and a polynomial $p$ as in the definition.
+
+  (a) Let $k\ge1$ be odd. For a word $x$ and $k$ words $w_1,\ldots,w_k$ of length $p(|x|)$ take the answer that $R$ gives for more than half of the pairs $(x,w_i)$. If the $w_i$ are independent and uniform, this answer is wrong with a probability of at most $\bigl(\frac89\bigr)^{k/2}$.
+
+  (b) For every polynomial $q$ with values in $\mathbb N$ there are a problem $R'\in\mathbf P$ and a polynomial $p'$ as in the definition for $L$, such that for every $x$ the probability of an error is less than $2^{-q(|x|)}$. One can also reach that it is less than $\frac1{2\,p'(|x|)}$, with $p'(|x|)\ge2$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.bpp
+  capability: apply
+  reason: Use the definition of the class and the word error.

@@ -1,0 +1,22 @@
+id: logic.complexity.hamilton-cycle
+kind: statement
+cluster: logic-complexity
+status: draft
+title: A round trip through all vertices is hard to find
+gist: Whether a graph has a cycle through all its vertices is as hard as every problem whose solutions can be checked
+  quickly.
+body: |-
+  A *Hamilton cycle* of a finite graph with $n\ge3$ vertices is a cycle that passes through every vertex exactly once.
+
+  The problem whether a given finite graph has a Hamilton cycle is NP-complete.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.np
+  capability: apply
+  reason: Know what NP-complete means.
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know vertices, edges and cycles.

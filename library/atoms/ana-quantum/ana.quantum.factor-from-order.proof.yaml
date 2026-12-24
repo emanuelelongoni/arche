@@ -1,0 +1,64 @@
+id: ana.quantum.factor-from-order.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Many square roots of one
+gist: Modulo a product of several prime powers the number one has more than two square roots, and a random power
+  usually hits an unexpected one.
+body: |-
+  *The idea*
+
+  The number $c=a^{r/2}$ satisfies $c^2\equiv1$. If $c$ is neither $1$ nor $-1$, then $n$ divides the product $(c-1)(c+1)$ but neither factor.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $c=a^{r/2}$. Then $n$ divides $c^2-1=(c-1)(c+1)$. It does not divide $c-1$, as $r$ is the order. So $g=\gcd(c-1,n)<n$. If $g=1$, then $n$ would divide $c+1$, and this is excluded.
+
+  *Step 2.* Let $n=q_1\cdots q_k$ with powers $q_i$ of different primes, let $r_i$ be the order of $a$ modulo $q_i$, and let $2^{t_i}$ be the highest power of $2$ that divides $r_i$; if $a$ does not satisfy the condition in (a), then $t_1=\cdots=t_k$. The order $r$ is the least common multiple of the $r_i$. If $r$ is odd, all $t_i$ are $0$. Let $r$ be even and $a^{r/2}\equiv-1$ modulo $n$. Then $a^{r/2}\equiv-1\not\equiv1$ modulo each $q_i$, as $q_i>2$. So $r_i$ divides $r$ but not $\frac r2$. Hence $t_i$ is the exponent of $2$ in $r$, for every $i$.
+
+  *Step 3.* Let $q$ be a power of an odd prime and $a$ uniformly distributed among the units modulo $q$; then for each $t\ge0$ the exponent of $2$ in the order of $a$ is $t$ with a probability of at most $\frac12$. The units form a cyclic group by [[grp.homs.primitive-root-lifts-to-odd-prime-powers]]. Its order $2^um$ with odd $m$ is even, so $u\ge1$. Let $w$ be a generator and $a=w^j$ with $0\le j<2^um$. If $j$ is odd, the exponent is $u$. If $j$ is even, it is less than $u$. Both cases have the probability $\frac12$.
+
+  *Step 4.* Part (b) holds. By [[ring.crt.family-product]] the residues of $a$ modulo $q_1,\ldots,q_k$ are independent and uniformly distributed units. So the numbers $t_1,\ldots,t_k$ are independent. Given $t_1$, each of the others is equal to $t_1$ with a probability of at most $\frac12$. So all are equal with a probability of at most $2^{-(k-1)}$, and by the second step this bounds the probability of a bad $a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: ana.quantum.factor-from-order
+requires:
+- atom: ring.crt.family-product
+  capability: apply
+  reason: Choose the residues modulo the prime powers independently.
+- atom: grp.homs.primitive-root-lifts-to-odd-prime-powers
+  capability: apply
+  reason: Know that the units modulo a power of an odd prime form a cyclic group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: An unexpected square root splits n ;
+- id: s2
+  output: Let $n=q_1\cdots q_k$ with powers $q_i$ of different primes, let $r_i$ be the order of $a$ modulo $q_i$,
+    and let $2^{t_i}$ be the highest power of $2$ that divides $r_i$; if $a$ does not satisfy the condition in (a),
+    then $t_1=\cdots=t_k$.
+  title: Bad numbers have equal powers of two in their orders ;
+- id: s3
+  output: Let $q$ be a power of an odd prime and $a$ uniformly distributed among the units modulo $q$; then for
+    each $t\ge0$ the exponent of $2$ in the order of $a$ is $t$ with a probability of at most $\frac12$.
+  title: Orders in one cyclic group ;
+- id: s4
+  output: Part (b) holds.
+  title: The probability
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: n is odd
+  used_in:
+  - s3
+- hypothesis: n has at least two different prime divisors
+  used_in:
+  - s4

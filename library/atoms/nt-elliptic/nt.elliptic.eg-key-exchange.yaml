@@ -1,0 +1,50 @@
+id: nt.elliptic.eg-key-exchange
+kind: example
+cluster: nt-elliptic
+status: draft
+title: A common secret from an elliptic curve
+gist: Two people agree on a secret point of a curve with nineteen points while everybody listens.
+body: |-
+  *The curve*
+
+  Let $E:y^2=x^3+2x+2$ over $\mathbb F_{17}$. As $4\cdot2^3+27\cdot2^2=140\equiv4\ne0$, this is an elliptic curve. The point $G=(5,1)$ lies on it, since $125+10+2=137\equiv1$. Let $kG=G+\cdots+G$ with $k$ members. One computes
+
+  | $k$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | $kG$ | $(5,1)$ | $(6,3)$ | $(10,6)$ | $(3,1)$ | $(9,16)$ | $(16,13)$ | $(0,6)$ | $(13,7)$ | $(7,6)$ |
+
+  and $10G=(7,11)=-9G$. So $19G=O$, and since $19$ is a prime, the points $O,G,\ldots,18G$ are different and form a cyclic group.
+
+  *The first multiple*
+
+  For $2G$ the slope of the tangent is $\lambda=\frac{3\cdot25+2}{2}=\frac{77}2\equiv\frac{9}{2}\equiv13$. So $x=13^2-10=159\equiv6$ and $y=13(5-6)-1=-14\equiv3$.
+
+  *The exchange*
+
+  The curve and $G$ are public. Alice chooses the secret number $a=3$ and sends $aG=(10,6)$. Bob chooses $b=10$ and sends $bG=(7,11)$. Alice computes $3\cdot(7,11)$ and Bob $10\cdot(10,6)$. Both get
+  $$30G=11G=-8G=(13,10).$$
+  This is the method of [[grp.foundations.diffie-hellman]] with the group of a curve in place of the group of the numbers modulo a prime.
+
+  *What is hidden*
+
+  Someone who listens knows $G$, $(10,6)$ and $(7,11)$. If they can find $k$ from $kG$, they know the secret. With $19$ points one tries all $k$. In practice the group has a prime order with about $2^{256}$ elements. A multiple $kG$ is computed with about $2\log_2k$ additions, by doubling again and again. No method is known that finds $k$ in general much faster than with $\sqrt p$ additions, where $p$ is the order of the group. For the numbers modulo a prime there are faster methods, and so one needs much larger primes there.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.curve
+  capability: apply
+  reason: Add points of a curve over a finite field.
+- atom: nt.elliptic.group
+  capability: read
+  reason: Know that the points form an abelian group, so that multiples make sense.
+parts:
+- id: the-curve
+  title: The curve
+- id: the-first-multiple
+  title: The first multiple
+- id: the-exchange
+  title: The exchange
+- id: what-is-hidden
+  title: What is hidden

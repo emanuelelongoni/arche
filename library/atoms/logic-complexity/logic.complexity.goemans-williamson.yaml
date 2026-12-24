@@ -1,0 +1,32 @@
+id: logic.complexity.goemans-williamson
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Cutting a graph with a random plane
+gist: Replace the two sides of a cut by unit vectors, solve this easier problem, and cut the vectors by a random
+  plane; at most twelve and a half per cent is lost.
+body: |-
+  Let $w_{ij}=w_{ji}\ge0$ be weights for the pairs of different numbers in $\{1,\ldots,n\}$. A *cut* is a choice of signs $\varepsilon_i\in\{1,-1\}$. Its weight is the sum of the $w_{ij}$ over all pairs $i<j$ with $\varepsilon_i\ne\varepsilon_j$. Let $M$ be the largest weight of a cut. For unit vectors $v_1,\ldots,v_n\in\mathbb R^n$ let
+  $$W(v_1,\ldots,v_n)=\sum_{i<j}w_{ij}\,\frac{1-v_i\cdot v_j}2,$$
+  and let $W^*$ be the largest value of $W$. It exists since $W$ is continuous and the unit vectors form a compact set.
+
+  (a) $M\le W^*$.
+
+  (b) (Goemans, Williamson) Let $v_1,\ldots,v_n$ be unit vectors in $\mathbb R^n$, let $r$ be a random vector, uniformly distributed on the unit sphere, and let $\varepsilon_i=1$ if $r\cdot v_i\ge0$ and $\varepsilon_i=-1$ otherwise. The mean of the weight of this cut is at least $0.878\;W(v_1,\ldots,v_n)$.
+
+  (c) $0.878\;W^*\le M\le W^*$.
+
+  *What is quoted*
+
+  The matrix of the numbers $v_i\cdot v_j$ can be any symmetric positive semidefinite matrix with ones on the diagonal, and $W$ is a linear function of it. For rational weights such a problem can be solved in polynomial time up to any given error $\varepsilon>0$, for example by the ellipsoid method. This is quoted here without proof. With (b) one gets a method in polynomial time with random choices for which the mean weight of the cut is at least $0.878\,(M-\varepsilon)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.max-cut
+  capability: read
+  reason: Compare with the cut of half of the edges that a random choice gives.
+parts:
+- id: what-is-quoted
+  title: What is quoted

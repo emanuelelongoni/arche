@@ -8,3 +8,10 @@ The design of the levels 1 to 6 (pull request 1169) lists 187 atoms that its rea
 | The Lorentz group, its components, its double cover | `geo.spacetime.lorentz` |
 | Addition of velocities, time dilation, the reversed triangle inequality | `geo.spacetime.velocities`, `geo.spacetime.eg-twins` |
 | Connection, curvature, Maxwell's equations | `ana.forms.connection`, `ana.forms.curvature`, `ana.forms.maxwell` |
+| BPP has polynomial circuits and lies in the second level | `logic.complexity.bpp`, `logic.complexity.bpp-amplify`, `logic.complexity.adleman`, `logic.complexity.sipser-lautemann` |
+| Vertex cover, set cover, the cut of Goemans and Williamson | `logic.complexity.vertex-cover`, `logic.complexity.set-cover`, `logic.complexity.goemans-williamson` |
+| The travelling salesman without the triangle inequality | `logic.complexity.hamilton-cycle`, `logic.complexity.travelling-salesman` |
+| Elliptic curves in key exchange, and Shoup's bound | `nt.elliptic.eg-key-exchange`, `nt.elliptic.generic-logarithm` |
+| Interactive and zero-knowledge proofs, non-isomorphism, three-colouring | `logic.complexity.interactive-proof`, `logic.complexity.graph-non-isomorphism`, `logic.complexity.zero-knowledge`, `logic.complexity.three-colouring` |
+| The sum-check protocol | `logic.complexity.sum-check` |
+| Shor's algorithm | `ana.quantum.fourier-gates`, `ana.quantum.period-finding`, `ana.quantum.factor-from-order`, `ana.quantum.eg-fifteen` |

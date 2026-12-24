@@ -1,0 +1,20 @@
+id: logic.complexity.vertex-cover
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Covering the edges with at most twice as many vertices as needed
+gist: Take both ends of an edge that is not yet covered, again and again.
+body: |-
+  Let $G$ be a finite graph. A set $C$ of vertices is a *vertex cover* if each edge has at least one end in $C$. Let $\tau$ be the smallest size of a vertex cover.
+
+  Go through the edges in any order, starting with $C=\emptyset$. If an edge has no end in $C$, put both its ends into $C$. At the end $C$ is a vertex cover with
+  $$|C|\le2\tau.$$
+  Each edge is looked at once. For every $n\ge1$ there is a graph for which $|C|=2n$ and $\tau=n$, whatever the order is.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know vertices and edges of a finite graph.

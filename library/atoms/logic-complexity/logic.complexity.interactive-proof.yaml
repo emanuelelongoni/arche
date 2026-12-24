@@ -1,0 +1,44 @@
+id: logic.complexity.interactive-proof
+kind: definition
+cluster: logic-complexity
+status: draft
+title: A proof as a conversation
+gist: Instead of reading a proof, a checker with limited power asks random questions and is convinced by the answers.
+body: |-
+  An *interactive proof* for a problem $L$ is a conversation between two parties about a word $x$ that both know.
+
+  *The two parties*
+
+  The *verifier* $V$ is a method that runs in polynomial time in $|x|$ and may use random bits. The *prover* may be any function. The two exchange messages in turn, at most polynomially many, each of polynomial length. Each message of $V$ is computed from $x$, its random bits and the messages so far. Each message of the prover is a function of $x$ and the messages so far. The prover does not see the random bits of $V$ unless $V$ sends them. At the end $V$ accepts or rejects.
+
+  *What is demanded*
+
+  (1) *Completeness.* There is a prover $P$, the *honest* prover, such that for each $x\in L$ the verifier accepts with a probability of at least $\frac23$ in the conversation with $P$.
+
+  (2) *Soundness.* If $x\notin L$, then for every prover $P^*$ the verifier accepts with a probability of at most $\frac13$.
+
+  $\mathbf{IP}$ is the set of all problems that have an interactive proof.
+
+  *Compared with written proofs*
+
+  If $L\in\mathbf{NP}$, the prover can send a certificate, and the verifier checks it. There is no error, and one message is enough. So $\mathbf{NP}\subseteq\mathbf{IP}$. What is new is that the questions are random and the prover cannot foresee them. If the verifier used no random bits, the prover could foresee the whole conversation and send it as a certificate, and one would get only $\mathbf{NP}$. If there is no prover at all, one gets $\mathbf{BPP}$.
+
+  As with other methods with random bits, the errors can be made small by repeating the conversation, one after another, and taking the majority.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.bpp
+  capability: read
+  reason: Know computations in polynomial time with random bits.
+- atom: logic.complexity.np
+  capability: read
+  reason: Compare with a proof that is written down and checked.
+parts:
+- id: the-two-parties
+  title: The two parties
+- id: what-is-demanded
+  title: What is demanded
+- id: compared-with-written-proofs
+  title: Compared with written proofs

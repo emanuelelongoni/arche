@@ -1,0 +1,23 @@
+id: logic.complexity.adleman
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Random bits can be replaced by one good word for each length
+gist: A problem that chance solves quickly has small circuits, because some choice of the random bits is right for
+  all inputs of the same length.
+body: |-
+  A *circuit* with $n$ inputs is a list of gates. Each gate is an input bit, a constant $0$ or $1$, or it computes "and", "or" or "not" from one or two earlier gates in the list. The value of the last gate is the output, and the number of gates is the *size*. A problem $L$ *has polynomial circuits* if there are a polynomial $s$ and for each $n$ a circuit $C_n$ with $n$ inputs and size at most $s(n)$ whose output is $1$ exactly for the words $x$ of length $n$ with $x\in L$. Nothing is said about how to find $C_n$.
+
+  (Adleman) Let $L\in\mathbf{BPP}$.
+
+  (a) There are a problem $R\in\mathbf P$ and for each $n$ a word $w_n$, whose length is bounded by a polynomial in $n$, such that for every word $x$ of length $n$ we have $x\in L$ if and only if $(x,w_n)\in R$.
+
+  (b) $L$ has polynomial circuits. In particular every problem in $\mathbf P$ has polynomial circuits.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.bpp
+  capability: apply
+  reason: Know which problems chance solves in polynomial time.

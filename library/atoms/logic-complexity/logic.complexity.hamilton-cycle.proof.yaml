@@ -1,0 +1,92 @@
+id: logic.complexity.hamilton-cycle.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: Rows that can be walked in two directions
+gist: Each variable becomes a row of vertices that is walked to the right or to the left, and each clause a vertex
+  that is visited on the way.
+body: |-
+  *The idea*
+
+  A walk through all vertices has to pass through each row in one of two directions. This is the choice between true and false. A clause is a vertex that can be visited on the way only from rows that are walked in the right direction.
+
+  *The argument*
+
+  *Step 1.* The problem is in $\mathbf{NP}$. The list of the vertices in the order of the cycle is a certificate, and it can be checked in polynomial time.
+
+  *Step 2.* For clauses $C_1,\ldots,C_m$ with $m\ge1$ and the variables $x_1,\ldots,x_n$ we construct a directed graph $D$ in polynomial time. We may suppose that no clause is empty, since otherwise the answer is no, and that no clause contains both $x_i$ and $\overline{x_i}$, since such clauses are always true and can be left out. If no clause remains, the answer is yes. In both cases take a fixed graph with this answer. The graph $D$ has for each $i$ a vertex $s_i$ and a *row* $p_{i,0},p_{i,1},\ldots,p_{i,3m}$, and for each $j$ a vertex $c_j$. Its arrows are the following, where $s_{n+1}=s_1$.
+
+  - In each row there are arrows in both directions between neighbours.
+  - There are arrows from $s_i$ to both ends $p_{i,0}$ and $p_{i,3m}$ of its row, and from both ends to $s_{i+1}$.
+  - If $x_i$ occurs in $C_j$, there are the arrows $p_{i,3j-2}\to c_j\to p_{i,3j-1}$.
+  - If $\overline{x_i}$ occurs in $C_j$, there are the arrows $p_{i,3j-1}\to c_j\to p_{i,3j-2}$.
+
+  So $p_{i,3j-2}$ and $p_{i,3j-1}$ are the *pair* of the clause $C_j$, and the vertices $p_{i,0},p_{i,3},\ldots,p_{i,3m}$ separate the pairs.
+
+  *Step 3.* If there are truth values that make all clauses true, then $D$ has a directed Hamilton cycle. Go from $s_i$ through its row to $s_{i+1}$, from left to right if $x_i$ is true and from right to left if it is false. This is a cycle through all vertices except the $c_j$. For each $j$ choose a true literal in $C_j$. If it is $x_i$, the row is walked to the right, and we replace the step $p_{i,3j-2}\to p_{i,3j-1}$ by the detour through $c_j$. If it is $\overline{x_i}$, the row is walked to the left, and we do the same with the step $p_{i,3j-1}\to p_{i,3j-2}$.
+
+  *Step 4.* If a directed Hamilton cycle of $D$ enters $c_j$ from a vertex of the row $i$, then it goes from $c_j$ to the other vertex of the pair of $C_j$ in the same row. Let $a=p_{i,3j-2}$, $b=p_{i,3j-1}$, $a'=p_{i,3j-3}$ and $b'=p_{i,3j}$. Suppose first that $x_i$ occurs in $C_j$, so that the cycle has the arrow $a\to c_j$, and suppose that the cycle does not go to $b$ next. Arrows to $b$ come only from $a$, $b'$ and $c_j$. So the cycle enters $b$ from $b'$. It does not return to $b'$ at once, as the cycle has more than two vertices. So it goes from $b$ to $a$. Now consider $a'$. It is not entered from $a$ and does not lead to $a$. If $j>1$, its only other neighbour is $p_{i,3j-4}$, which would have to come both before and after it. This is impossible. If $j=1$, then $a'=p_{i,0}$ is an end of the row, and it is entered from $s_i$ or leads to $s_{i+1}$ only in these ways. Both must occur, as $a$ is excluded: the cycle contains $s_i\to p_{i,0}\to s_{i+1}$. Then the other end $p_{i,3m}$ is neither entered from $s_i$ nor leads to $s_{i+1}$, and its only neighbour in the row would have to come both before and after it. This is impossible too. If $\overline{x_i}$ occurs in $C_j$, the same argument applies with left and right exchanged.
+
+  *Step 5.* If $D$ has a directed Hamilton cycle, there are truth values that make all clauses true. By the fourth step we can replace each detour through a $c_j$ by the direct arrow in the row. The result is a cycle through all vertices except the $c_j$. It leaves $s_i$ to an end of the row $i$, say to $p_{i,0}$. It does not go on to $s_{i+1}$, because then, as in the fourth step, there would be no way through $p_{i,3m}$. So it goes to $p_{i,1}$, and from there always to the right until $p_{i,3m}$. In the other case it walks the whole row to the left. Let $x_i$ be true if the row is walked to the right. The original cycle visits $c_j$ from some row $i$. If it does so between $p_{i,3j-2}$ and $p_{i,3j-1}$ in this order, then $x_i$ occurs in $C_j$ and is true. In the other order $\overline{x_i}$ occurs in $C_j$, and $x_i$ is false.
+
+  *Step 6.* From a directed graph $D$ with at least two vertices one gets in polynomial time a graph $G$ that has a Hamilton cycle if and only if $D$ has a directed one. Replace each vertex $v$ by three vertices $v^-,v^0,v^+$, join $v^0$ to $v^-$ and to $v^+$, and join $u^+$ to $v^-$ for each arrow $u\to v$. A directed Hamilton cycle of $D$ gives one of $G$. Conversely a Hamilton cycle of $G$ contains both edges at each $v^0$. So it consists of pieces $v^-,v^0,v^+$. If it walks through one piece in this order, it leaves $v^+$ to some $u^-$, and so it walks through the next piece in this order too. Hence, with a suitable direction, it gives a directed Hamilton cycle of $D$.
+
+  *Step 7.* The problem is NP-complete. The steps 2 to 6 give a reduction of 3-SAT, which is NP-complete by [[logic.complexity.three-sat]], and by the first step the problem is in $\mathbf{NP}$. Use [[logic.complexity.np-facts]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.complexity.hamilton-cycle
+requires:
+- atom: logic.complexity.three-sat
+  capability: apply
+  reason: Start from clauses with at most three literals.
+- atom: logic.complexity.np-facts
+  capability: apply
+  reason: Conclude from one reduction that the problem is NP-complete.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The problem is in $\mathbf{NP}$.
+  title: The problem is in NP ;
+- id: s2
+  output: For clauses $C_1,\ldots,C_m$ with $m\ge1$ and the variables $x_1,\ldots,x_n$ we construct a directed graph
+    $D$ in polynomial time.
+  title: A directed graph for the clauses ;
+- id: s3
+  output: If there are truth values that make all clauses true, then $D$ has a directed Hamilton cycle.
+  title: From truth values to a cycle
+  after:
+  - s2
+- id: s4
+  output: If a directed Hamilton cycle of $D$ enters $c_j$ from a vertex of the row $i$, then it goes from $c_j$
+    to the other vertex of the pair of $C_j$ in the same row.
+  title: Clause vertices are visited from one row
+  after:
+  - s2
+- id: s5
+  output: If $D$ has a directed Hamilton cycle, there are truth values that make all clauses true.
+  title: From a cycle to truth values
+  after:
+  - s4
+- id: s6
+  output: From a directed graph $D$ with at least two vertices one gets in polynomial time a graph $G$ that has
+    a Hamilton cycle if and only if $D$ has a directed one.
+  title: Remove the directions ;
+- id: s7
+  output: The problem is NP-complete.
+  title: The conclusion
+  after:
+  - s1
+  - s3
+  - s5
+  - s6
+hypotheses:
+- hypothesis: every clause has a literal and no clause contains a variable together with its negation
+  used_in:
+  - s2
+  - s4

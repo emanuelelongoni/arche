@@ -1,0 +1,52 @@
+id: logic.complexity.graph-non-isomorphism.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: The shuffled graph gives nothing away
+gist: For isomorphic graphs the shuffled copy has the same distribution in both cases, so the answer is a guess.
+body: |-
+  *The idea*
+
+  The question is a test of taste: whoever claims that two drinks are different must tell them apart in a blind test.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The graph $H$ is isomorphic to $G_b$. If $G_0$ and $G_1$ are not isomorphic, $H$ is isomorphic to exactly one of them. The prover, whose power is not limited, tries all permutations and answers with its number.
+
+  *Step 2.* Part (b) holds. Let $G_1=\sigma(G_0)$. For a graph $H$ the permutations $\pi$ with $\pi(G_1)=H$ are those for which $\rho=\pi\sigma$ satisfies $\rho(G_0)=H$. So there are as many permutations with $\pi(G_1)=H$ as with $\pi(G_0)=H$. Hence $P(H\text{ is sent and }b=0)=P(H\text{ is sent and }b=1)$ for each $H$. The answer $b'$ is a function of $H$. Whatever its value is, it agrees with $b$ in exactly half of the cases.
+
+  *Step 3.* With two independent questions the verifier accepts different graphs always and isomorphic ones with the probability $\frac14$. Since the second question is chosen independently of all that has been said, the second step applies to it for every value of the earlier messages. As $\frac14\le\frac13$, both demands are met. Shuffling and comparing take polynomial time. $\blacksquare$
+
+  *Remarks*
+
+  Nobody knows a short written proof that two arbitrary graphs are not isomorphic. It is important that the verifier keeps $b$ secret.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.complexity.graph-non-isomorphism
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Different graphs ;
+- id: s2
+  output: Part (b) holds.
+  title: Isomorphic graphs ;
+- id: s3
+  output: With two independent questions the verifier accepts different graphs always and isomorphic ones with the
+    probability $\frac14$.
+  title: Two questions
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: the prover does not see b and the permutation
+  used_in:
+  - s2

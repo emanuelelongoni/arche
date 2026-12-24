@@ -1,0 +1,52 @@
+id: ana.quantum.fourier-gates.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: The digits separate
+gist: The exponential of a sum of digits is a product, so each bit of the result can be prepared by itself.
+body: |-
+  *The idea*
+
+  Write $y$ in binary digits. The exponent $\frac{xy}N$ is a sum with one member for each digit of $y$. So the sum over all $y$ is a product of sums with two members.
+
+  *The argument*
+
+  *Step 1.* The formula in (a) holds. Let $y=\sum_ky_k2^{n-k}$. Then $\frac{xy}N=\sum_ky_k\frac x{2^k}=\sum_ky_k\vartheta_k$. So
+  $$\sum_ye^{2\pi ixy/N}e_y=\sum_{y_1,\ldots,y_n\in\{0,1\}}\bigotimes_{k=1}^ne^{2\pi iy_k\vartheta_k}e_{y_k}=\bigotimes_{k=1}^n\bigl(e_0+e^{2\pi i\vartheta_k}e_1\bigr).$$
+
+  *Step 2.* $\Phi$ is unitary. We have to show that the vectors $\Phi e_x$ are orthonormal. The factors with the number $k$ of $\Phi e_x$ and $\Phi e_{x'}$ have the inner product $\frac12\bigl(1+e^{2\pi i(x'-x)/2^k}\bigr)$. For $x=x'$ all these numbers are $1$. For $x\ne x'$ let $2^{k-1}$ be the highest power of $2$ that divides $x'-x$. As $0<|x'-x|<2^n$, we have $1\le k\le n$, and $\frac{x'-x}{2^k}$ is an odd multiple of $\frac12$. So this factor is $0$, and so is the product.
+
+  *Step 3.* Part (b) holds. For one bit let $We_0=\frac{e_0+e_1}{\sqrt2}$ and $We_1=\frac{e_0-e_1}{\sqrt2}$. For two bits $k<l$ let $C_{k,l}$ multiply $e_x$ by $e^{2\pi i/2^{l-k+1}}$ if $x_k=x_l=1$, and keep it otherwise. Modulo $1$ we have $\frac x{2^j}\equiv\sum_{l=n-j+1}^n\frac{x_l}{2^{l-(n-j)}}$. For $k=n-j+1$ this is $\frac{x_k}2+\sum_{l>k}\frac{x_l}{2^{l-k+1}}$. Start with $e_x$. Apply $W$ to the bit $1$. Its factor becomes $\frac1{\sqrt2}(e_0+e^{2\pi ix_1/2}e_1)$. Then apply $C_{1,2},\ldots,C_{1,n}$. As the other bits are still $e_{x_2},\ldots,e_{x_n}$, the factor becomes $\frac1{\sqrt2}(e_0+e^{2\pi i\vartheta_n}e_1)$. Do the same with the bit $2$ and $C_{2,3},\ldots,C_{2,n}$, and so on. At the end the bit $k$ carries the factor with $\vartheta_{n-k+1}$. Reversing the order gives $\Phi e_x$. There are $n$ operators $W$ and $(n-1)+(n-2)+\cdots+1$ operators $C_{k,l}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: ana.quantum.fourier-gates
+requires:
+- atom: ana.quantum.state
+  capability: read
+  reason: Compute with products of vectors in the space of a composed system.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula in (a) holds.
+  title: The product formula ;
+- id: s2
+  output: $\Phi$ is unitary.
+  title: The map is unitary
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: One bit after the other
+  after:
+  - s1
+hypotheses:
+- hypothesis: N is a power of two
+  used_in:
+  - s1
+  - s3

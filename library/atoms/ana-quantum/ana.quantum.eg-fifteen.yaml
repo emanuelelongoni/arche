@@ -1,0 +1,39 @@
+id: ana.quantum.eg-fifteen
+kind: example
+cluster: ana-quantum
+status: draft
+title: Splitting fifteen
+gist: The order of seven modulo fifteen is four, and this gives the factors three and five.
+body: |-
+  *The order*
+
+  Let $n=15$ and $a=7$. The powers of $7$ modulo $15$ are $7,4,13,1$. So $r=4$.
+
+  *The factors*
+
+  We have $7^{2}\equiv4$, which is neither $1$ nor $-1$ modulo $15$. The greatest common divisor of $4-1=3$ and $15$ is $3$, and that of $4+1=5$ and $15$ is $5$.
+
+  *Good and bad numbers*
+
+  The numbers in $\{1,\ldots,15\}$ without a common prime divisor with $15$ are $1,2,4,7,8,11,13,14$. The number $1$ has the odd order $1$. The number $14\equiv-1$ has the order $2$, and $14^1\equiv-1$. The six others satisfy the condition: $2,7,8,13$ have the order $4$ and the square $4$, and $4$ and $11$ have the order $2$ and are not $-1$. So the probability is $\frac68$, more than the bound $\frac12$.
+
+  *The measurement*
+
+  Let $N=256\ge15^2$. As $r=4$ divides $256$, the outcome $y$ of [[ana.quantum.period-finding]] is exactly one of $0,64,128,192$, each with the probability $\frac14$. The outcomes $64$ and $192$ give $\frac y{256}=\frac14$ and $\frac34$, and the denominator is the order. The other two give $0$ and $\frac12$ and fail. This is the probability $\frac{\varphi(4)}4=\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.quantum.factor-from-order
+  capability: apply
+  reason: Compute a factor from an order.
+parts:
+- id: the-order
+  title: The order
+- id: the-factors
+  title: The factors
+- id: good-and-bad-numbers
+  title: Good and bad numbers
+- id: the-measurement
+  title: The measurement

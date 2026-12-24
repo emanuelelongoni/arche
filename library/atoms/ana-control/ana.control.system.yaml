@@ -13,6 +13,8 @@ body: |-
   $$x(t)=x_0+\int_0^t\bigl(Ax(s)+Bu(s)\bigr)ds\qquad\text{for }0\le t\le T,$$
   and it is the only one. If $u$ is continuous, $x$ is differentiable, and the equation holds at every $t$. In general it holds for almost all $t$.
 
+  For continuous $u$ this is [[ana.ode.variation]]. In general $Bu$ is integrable on $[0,T]$. So the components of $y(t)=x_0+\int_0^te^{-sA}Bu(s)\,ds$ are absolutely continuous, and so are those of $x(t)=e^{tA}y(t)$. By [[ana.lebesgue.absolutely-continuous]] and the product rule $x'=Ax+Bu$ almost everywhere, and $x$ is the integral of its derivative. The difference $z$ of two continuous solutions of the integral equation satisfies $z(t)=\int_0^tAz(s)\,ds$. So $z'=Az$ and $z(0)=0$, the derivative of $e^{-tA}z(t)$ is $0$, and $z=0$.
+
   The control $u$ *steers* $x_0$ to $x_1$ in the time $T$ if $x(T)=x_1$. The system, or the pair $(A,B)$, is *controllable in the time $T$* if for all $x_0,x_1\in\mathbb R^n$ there is a control that steers $x_0$ to $x_1$ in the time $T$.
 
   A real or complex square matrix is called *stable* if all its complex eigenvalues have negative real parts. We write $M^T$ for the transposed matrix and $|x|$ for the Euclidean norm.
@@ -24,3 +26,6 @@ requires:
 - atom: ana.ode.variation
   capability: read
   reason: Know the formula for the solutions of a linear equation with a right side.
+- atom: ana.lebesgue.absolutely-continuous
+  capability: read
+  reason: Know that an integral has almost everywhere the derivative one expects.

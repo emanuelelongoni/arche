@@ -17,7 +17,11 @@ body: |-
 
   *Step 3.* If $(A,b_i)$ is controllable for each $i$, then $u$ is unique up to sets of measure $0$ and has the form stated in (c). The function $\varphi_i(t)=\eta^Te^{-tA}b_i$ is given by a power series that converges for all $t$. If it were $0$ on an interval of positive length, all its derivatives $(-1)^k\eta^TA^ke^{-tA}b_i$ would be $0$ there. For a point $t$ of the interval the row vector $\eta^Te^{-tA}\ne0$ would be perpendicular to all $A^kb_i$, against [[ana.control.kalman]]. A power series that is not $0$ on any interval has only finitely many zeros in $[0,T_*]$, since at a limit point of zeros all its derivatives would be $0$. This holds for $\varphi_i$, and between them $u_i$ is almost everywhere $1$ or $-1$ by the second step. Let $v$ also steer $x_0$ to $0$ in the time $T_*$. Then $\frac12(u+v)$ is admissible and does so too. By what was shown, all components of $u$, $v$ and $\frac12(u+v)$ have the values $1$ and $-1$ almost everywhere. So $u=v$ almost everywhere.
 
-  *Step 4.* If all eigenvalues of $A$ are real, each $\varphi_i$ has at most $n-1$ real zeros. By the theorem of Cayley and Hamilton $\varphi_i$ satisfies a linear differential equation of the order $n$ with constant coefficients, whose polynomial has the zeros $-\lambda$ for the eigenvalues $\lambda$ of $A$. By [[ana.ode.constant-coefficients]] $\varphi_i=\sum_jp_j(t)e^{\mu_jt}$ with different real $\mu_j$ and real polynomials $p_j$, where the numbers $\deg p_j+1$ have a sum of at most $n$. We show by induction on this sum $N$, taken over the $p_j\ne0$, that such a function that is not $0$ has at most $N-1$ real zeros. Multiply it by $e^{-\mu_1t}$, so that $\mu_1=0$. This does not change the zeros. If $N=1$, the function is a constant different from $0$. For $N>1$ the derivative has the same form with the sum $N-1$, because $p_1$ is replaced by $p_1'$ and the degrees of the other polynomials stay the same. The derivative is not $0$, or the function is a constant different from $0$ and has no zeros. By Rolle's theorem the function has at most one zero more than its derivative. $\blacksquare$
+  *Step 4.* If all eigenvalues of $A$ are real, each $\varphi_i$ has at most $n-1$ real zeros. By [[lin.charpoly.cayley-hamilton]] $\varphi_i$ satisfies a linear differential equation of the order $n$ with constant coefficients, whose polynomial has the zeros $-\lambda$ for the eigenvalues $\lambda$ of $A$. By [[ana.ode.constant-coefficients]] $\varphi_i=\sum_jp_j(t)e^{\mu_jt}$ with different real $\mu_j$ and real polynomials $p_j$, where the numbers $\deg p_j+1$ have a sum of at most $n$. We show by induction on this sum $N$, taken over the $p_j\ne0$, that such a function that is not $0$ has at most $N-1$ real zeros. Multiply it by $e^{-\mu_1t}$, so that $\mu_1=0$. This does not change the zeros. If $N=1$, the function is a constant different from $0$. For $N>1$ the derivative has the same form with the sum $N-1$, because $p_1$ is replaced by $p_1'$ and the degrees of the other polynomials stay the same. The derivative is not $0$, or the function is a constant different from $0$ and has no zeros. By Rolle's theorem the function has at most one zero more than its derivative. $\blacksquare$
+
+  *Remarks*
+
+  If some $(A,b_i)$ is not controllable, (b) says nothing about $u_i$ where its function is $0$. Whether there is then still a control with the least time that has only the values $1$ and $-1$ is not treated here.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -36,9 +40,14 @@ requires:
 - atom: ana.ode.constant-coefficients
   capability: apply
   reason: The function is a combination of powers times exponentials.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: The function satisfies a differential equation of the order n.
 parts:
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: If $-x_0\in K(T)$ for some $T$, there is a least such $T$, and it is positive.
@@ -60,6 +69,14 @@ steps:
   after:
   - s3
 hypotheses:
+- hypothesis: $x_0\ne0$
+  used_in:
+  - s1
+  note: So the least time is positive.
+- hypothesis: All eigenvalues of $A$ are real
+  used_in:
+  - s4
+  note: For a complex eigenvalue the function can oscillate and have more zeros.
 - hypothesis: $(A,b_i)$ is controllable for each $i$
   used_in:
   - s3
@@ -75,4 +92,5 @@ lean:
     condition and analyticity, the mean of two optimal controls; the zeros are counted by Rolle''s theorem and induction
     for sums of polynomials times exponentials (ExpPoly.lean, which uses the certified theorem on constant coefficients).
     The supporting vector is a limit of separating vectors, and the φᵢ that vanishes on an interval is excluded
-    through the identity theorem and the derivatives at 0.'
+    through the identity theorem and the derivatives at 0. The remark on pairs that are not controllable is not
+    formalised.'

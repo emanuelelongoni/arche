@@ -1,0 +1,97 @@
+id: nt.explicit.zeros.proof
+kind: proof
+cluster: nt-explicit
+status: draft
+title: Divide out the zeros
+gist: A holomorphic function of moderate size on a disc has few zeros, and after they are divided out its logarithm
+  is under control.
+body: |-
+  *The idea*
+
+  Consider $\zeta$ on a disc with the centre $2+iT$. There it is at most a power of $|T|$, and at the centre it is not small. So $\ln|T|$ measures everything: the number of zeros, and the logarithm of what remains after these are divided out.
+
+  *The argument*
+
+  In Steps 1 to 4 let $|T|\ge8$ and $f(z)=\zeta(2+iT+z)$. The letters $C_1,C_2,\ldots$ denote constants that do not depend on $T$.
+
+  *Step 1.* The function $f$ has at most $C_1\ln|T|$ zeros with $|z|\le4$. The function $f$ is holomorphic on the open disc $|z|<7$. By part (d) of [[nt.explicit.continuation]] $|f(z)|\le C_2|T|^6$ for $|z|\le6$. Further
+  $$|f(0)|\ge1-\sum_{n\ge2}\frac1{n^2}=2-\frac{\pi^2}6>\frac13.$$
+  Choose $R$ with $5.5<R<6$ such that $f$ has no zero with $|z|=R$. By [[ana.conformal.jensen]] the sum of $\ln\frac R{|a|}$ over the zeros $a$ with $|a|<R$ is at most $\ln(3C_2|T|^6)$. Each zero with $|a|\le4$ contributes at least $\ln\frac{5.5}4>0.3$.
+
+  *Step 2.* Let $a_1,\ldots,a_m$ be the zeros of $f$ with $|a_j|\le4$ and
+  $$g(z)=\frac{f(z)}{f(0)}\prod_{j=1}^m\frac{R^2-\bar a_jz}{R(z-a_j)};$$
+  then $g$ extends to a holomorphic function near $|z|\le R$ without zeros for $|z|\le4$, and $|g(z)|\le3C_2|T|^6$ for $|z|\le R$ and $|g(0)|\ge1$. The factors in the product have the absolute value $1$ for $|z|=R$, because $|R^2-\bar a_jz|=|z|\,|\bar z-\bar a_j|$ there. So the bound holds on the circle, and by [[ana.complex.open-mapping]] it holds in the disc. At $0$ the factors have the absolute values $\frac R{|a_j|}\ge1$.
+
+  *Step 3.* For $|z|\le3.5$ we have $\bigl|\frac{g'(z)}{g(z)}\bigr|\le C_3\ln|T|$. On an open disc a bit larger than $|z|\le4$ the function $g$ has no zeros. By [[ana.complex.primitive]] $\frac{g'}g$ has an antiderivative $h$ there, and with a suitable constant $g=e^h$. Let $A=1+\ln(3C_2|T|^6)$ and $F=A-h$. Then $\operatorname{Re}F=A-\ln|g|\ge1$, and $a=\operatorname{Re}F(0)\le A$. The function
+  $$w(z)=\frac{F(4z)-F(0)}{F(4z)+\overline{F(0)}}$$
+  maps the unit disc into itself with $w(0)=0$, since $F(4z)$ is nearer to $F(0)$ than to $-\overline{F(0)}$. By [[ana.complex.schwarz]] $|w(z)|\le|z|$. We have $F(4z)-F(0)=\frac{2a\,w(z)}{1-w(z)}$. So for $|z|\le3.75$ we get $|F(z)-F(0)|\le2A\cdot\frac{15/16}{1/16}=30A$. For $|z|\le3.5$ apply [[ana.complex.analytic]] to the disc with the centre $z$ and the radius $\frac14$. This gives $|h'(z)|=|F'(z)|\le120A$.
+
+  *Step 4.* Parts (a) and (b) hold. If $\rho$ is a zero with $0<\beta<1$ and $|\gamma-T|\le1$, then $|\rho-2-iT|<\sqrt5$. So Step 1 proves (a) for $|T|\ge8$. For $|T|<8$ it holds with a suitable constant, because $\zeta$ has only finitely many zeros in a bounded region. For (b) let $z=s-2-iT$, so $|z|\le3$. Then
+  $$\frac{g'(z)}{g(z)}=\frac{\zeta'(s)}{\zeta(s)}-\sum_{j=1}^m\frac1{z-a_j}-\sum_{j=1}^m\frac{\bar a_j}{R^2-\bar a_jz}.$$
+  The members of the last sum are at most $\frac4{30-12}<1$. So Steps 1 and 3 prove (b) with the sum over all zeros $a_j$, that is, over all $\rho=2+iT+a_j$ with $|a_j|\le4$. None of them is real, since $|T|\ge8$. All $\rho$ with $|\gamma-T|\le1$ occur among them. For the others $|s-\rho|\ge|T-\gamma|>1$. So they change the sum by at most $C_1\ln|T|$.
+
+  *Step 5.* Part (c) holds. The formula of [[nt.explicit.continuation]] (b) gives
+  $$\frac{\zeta'(s)}{\zeta(s)}=\ln2\pi+\frac\pi2\cot\frac{\pi s}2-\frac{\Gamma'(w)}{\Gamma(w)}-\frac{\zeta'(w)}{\zeta(w)},\qquad w=1-s,\ \operatorname{Re}w\ge2.$$
+  The function $\cot\frac{\pi s}2$ has the period $2$, tends to $\mp i$ for $\operatorname{Im}s\to\pm\infty$ and has its poles at the even integers. So it is bounded at the points $s$ with the distance at least $\frac14$ from all even integers. The last quotient is at most $\sum\Lambda(n)n^{-2}$ by [[nt.analytic.zeta]]. For the Gamma function use part (a) of [[nt.explicit.continuation]]. As $\operatorname{Re}w>0$, we have $|n+w|\ge n$ and $|n+w|\geq|w|$. So
+  $$\sum_{n\ge1}\Bigl|\frac w{n(n+w)}\Bigr|\le\sum_{n\le|w|}\frac1n+\sum_{n>|w|}\frac{|w|}{n^2}\le3+\ln|w|.$$
+  Finally $|w|\le1+|s|\le2|s|$ and $\ln(2|s|)\ge\ln2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.explicit.zeros
+requires:
+- atom: nt.explicit.continuation
+  capability: apply
+  reason: It bounds the size of the function and relates the two half-planes.
+- atom: ana.conformal.jensen
+  capability: apply
+  reason: It bounds the number of zeros by the size of the function.
+- atom: ana.complex.schwarz
+  capability: apply
+  reason: It bounds a function by its real part.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: The bound on the circle holds inside the disc.
+- atom: ana.complex.analytic
+  capability: apply
+  reason: A bound for a function gives one for its derivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $f$ has at most $C_1\ln|T|$ zeros with $|z|\le4$.
+  title: Few zeros in a disc
+- id: s2
+  output: Let $a_1,\ldots,a_m$ be the zeros of $f$ with $|a_j|\le4$ and $g(z)=\frac{f(z)}{f(0)}\prod_{j=1}^m\frac{R^2-\bar
+    a_jz}{R(z-a_j)}$.
+  title: Divide by the zeros
+  after:
+  - s1
+- id: s3
+  output: For $|z|\le3.5$ we have $\bigl|\frac{g'(z)}{g(z)}\bigr|\le C_3\ln|T|$.
+  title: The logarithm
+  after:
+  - s2
+- id: s4
+  output: Parts (a) and (b) hold.
+  title: Near a given height
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: The left half-plane
+hypotheses:
+- hypothesis: $\lvert T\rvert\ge8$
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: It keeps the pole and the trivial zeros out of the discs.
+- hypothesis: $s$ keeps the distance $\frac14$ from the trivial zeros
+  used_in:
+  - s5

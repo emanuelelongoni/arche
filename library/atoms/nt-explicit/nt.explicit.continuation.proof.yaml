@@ -1,0 +1,105 @@
+id: nt.explicit.continuation.proof
+kind: proof
+cluster: nt-explicit
+status: draft
+title: Integrate by parts and compare on the real line
+gist: Repeated integration by parts continues the function, and identities known for real numbers hold for complex
+  ones.
+body: |-
+  *The idea*
+
+  Both sides of an identity between holomorphic functions need to be compared only on an interval. So the known formulas for real numbers do most of the work. New are the continuation to the left and the bound for the size, and both come from integrations by parts.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $|s|\le R$ and $n>2R$ we have $\bigl(1+\frac sn\bigr)e^{-s/n}=1+f_n(s)$ with $|f_n(s)|\le\frac{R^2}{n^2}$, as the power series shows. By [[ana.conformal.products]] the product defines a holomorphic function $G$ on $\mathbb C$ with simple zeros exactly at $0,-1,-2,\ldots$. For $s>0$ the $N$-th partial product, with the factor $se^{\gamma_0s}$, is
+  $$\frac{s(s+1)\cdots(s+N)}{N!}\,e^{s(\gamma_0-1-\frac12-\cdots-\frac1N)}=\frac{s(s+1)\cdots(s+N)}{N!\,N^s}\,e^{s(\gamma_0+\ln N-1-\cdots-\frac1N)},$$
+  and by [[ana.gamma.bohr-mollerup]] it tends to $\frac1{\Gamma(s)}$. So $\Gamma=\frac1G$ is the required function. The partial products converge uniformly on closed discs, and so do their derivatives by [[ana.complex.morera]]. So $\frac{G'}G$ is the limit of the sums $\frac1s+\gamma_0+\sum_{n\le N}\bigl(\frac1{n+s}-\frac1n\bigr)$, and $\frac{\Gamma'}\Gamma=-\frac{G'}G$. By [[ana.complex.identity]] the equation $\Gamma(s+1)=s\Gamma(s)$, the reflection formula $\Gamma(s)\Gamma(1-s)=\frac\pi{\sin\pi s}$ of [[ana.gamma.reflection]] and the duplication formula $\Gamma(s)\Gamma(s+\frac12)=2^{1-2s}\sqrt\pi\,\Gamma(2s)$ of [[ana.gamma.duplication]] hold for all complex $s$ that are not poles.
+
+  *Step 2.* The function $\zeta$ has a continuation to $\mathbb C$ without $1$, with a simple pole at $1$ of residue $1$, and (d) holds. Let $b_k(x)=B_k(\{x\})$ with the Bernoulli polynomials of [[ana.gamma.bernoulli]]. These functions are bounded with period $1$. For $k\ge2$ they are continuous, since $B_k(0)=B_k(1)$, and $b_{k+1}'=(k+1)b_k$ outside the integers. As $\{x\}=b_1(x)+\frac12$, the formula of [[nt.analytic.zeta-strip]] for $\operatorname{Re}s>0$ is
+  $$\zeta(s)=\frac s{s-1}-\frac12-s\,F_1(s),\qquad F_k(s)=\int_1^\infty b_k(x)\,x^{-s-k}\,dx.$$
+  Integration by parts gives
+  $$F_k(s)=-\frac{B_{k+1}}{k+1}+\frac{s+k}{k+1}F_{k+1}(s).$$
+  The integral $F_k(s)$ converges for $\operatorname{Re}s>1-k$ and is holomorphic there, as in the proof of [[nt.analytic.zeta-strip]]. So the equation for $k=1,2,\ldots$ continues $F_1$ step by step to $\mathbb C$. For (d) use the equations for $k=1,\ldots,5$. They express $\zeta(s)-\frac s{s-1}+\frac12$ by $s(s+1)\cdots(s+5)F_6(s)$ times a constant and a polynomial in $s$ of degree at most $5$. For $\sigma\ge-4$ we have $|F_6(s)|\le\sup|b_6|\int_1^\infty x^{-2}dx$. And $|s+j|\le14|t|$ for $0\le j\le5$, $-4\le\sigma\le8$ and $|t|\ge1$.
+
+  *Step 3.* Part (b) holds. The function $\pi^{-s/2}\Gamma(\frac s2)\zeta(s)$ is meromorphic on $\mathbb C$. By [[ana.gamma.zeta-functional]] it agrees for real $s>1$ with
+  $$H(s)=\frac1{s(s-1)}+\int_1^\infty\bigl(t^{s/2-1}+t^{(1-s)/2-1}\bigr)\omega(t)\,dt.$$
+  As $\omega(t)\le2e^{-\pi t}$ for $t\ge1$, the integral is holomorphic on $\mathbb C$. So both functions agree everywhere by [[ana.complex.identity]], and $H(1-s)=H(s)$. This is the symmetric form. It says
+  $$\zeta(s)=\pi^{s-\frac12}\,\frac{\Gamma\bigl(\frac{1-s}2\bigr)}{\Gamma\bigl(\frac s2\bigr)}\,\zeta(1-s).$$
+  By the reflection formula $\frac1{\Gamma(s/2)}=\frac1\pi\sin\bigl(\frac{\pi s}2\bigr)\Gamma\bigl(1-\frac s2\bigr)$. By the duplication formula for $\frac{1-s}2$ we have $\Gamma\bigl(\frac{1-s}2\bigr)\Gamma\bigl(1-\frac s2\bigr)=2^s\sqrt\pi\,\Gamma(1-s)$. Insert both.
+
+  *Step 4.* Part (c) holds. For $\operatorname{Re}s>1$ we have $\zeta(s)\ne0$ by [[nt.analytic.zeta]]. On the line $\operatorname{Re}s=1$ this is [[nt.analytic.line-one]], and at $1$ there is a pole. Let $\operatorname{Re}s\le0$ and $s\ne0$. In the formula of (b) the factors $2^s\pi^{s-1}$, $\Gamma(1-s)$ and $\zeta(1-s)$ are finite and not $0$. So the zeros are those of $\sin\frac{\pi s}2$, which are simple: $-2,-4,\ldots$. For $s\to0$ we have $s\,\zeta(1-s)\to-1$, so the formula gives $\zeta(0)=\frac1\pi\cdot\frac\pi2\cdot(-1)=-\frac12$, which is not $0$. So all other zeros lie in $0<\operatorname{Re}s<1$. The symmetric form gives the zeros $1-\rho$ with the same order, since $\Gamma\bigl(\frac s2\bigr)$ has neither zeros nor poles in this strip. The functions $\zeta(s)$ and $\overline{\zeta(\bar s)}$ are holomorphic and agree for real $s>1$, so they are equal, and this gives the zeros $\bar\rho$.
+
+  *Step 5.* Part (e) holds. By [[nt.analytic.zeta-strip]] the value of $\zeta(w)-\frac1{w-1}$ at $w=1$ is $1-\int_1^\infty\{x\}x^{-2}dx$. We have $\int_1^N\frac{\lfloor x\rfloor}{x^2}dx=\sum_{n=1}^{N-1}n\bigl(\frac1n-\frac1{n+1}\bigr)=\sum_{n=2}^N\frac1n$, so the integral is $\lim\bigl(\ln N-\sum_{n=2}^N\frac1n\bigr)=1-\gamma_0$, and the value is $\gamma_0$. So $\zeta(w)=\frac1{w-1}+\gamma_0+\cdots$ and $\frac{\zeta'(w)}{\zeta(w)}=-\frac1{w-1}+\gamma_0+\cdots$ near $1$, where the dots tend to $0$. By Step 4 $\zeta(0)=-\frac12$. The logarithmic derivative of (b) is
+  $$\frac{\zeta'(s)}{\zeta(s)}=\ln2\pi+\frac\pi2\cot\frac{\pi s}2-\frac{\Gamma'(1-s)}{\Gamma(1-s)}-\frac{\zeta'(1-s)}{\zeta(1-s)}.$$
+  Let $s\to0$. The second term is $\frac1s$ up to a term that tends to $0$. The third tends to $\gamma_0$, because (a) gives $\frac{\Gamma'(1)}{\Gamma(1)}=-\gamma_0-1+\sum\bigl(\frac1n-\frac1{n+1}\bigr)=-\gamma_0$. The last one is $-\bigl(\frac1s+\gamma_0\bigr)$ up to a term that tends to $0$. The sum is $\ln2\pi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.explicit.continuation
+requires:
+- atom: ana.gamma.bohr-mollerup
+  capability: apply
+  reason: It gives the Gamma function as a limit of finite products.
+- atom: ana.conformal.products
+  capability: apply
+  reason: It shows that the infinite product is holomorphic with the expected zeros.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Holomorphic functions that agree on an interval are equal.
+- atom: ana.gamma.zeta-functional
+  capability: apply
+  reason: It is the symmetry for real numbers.
+- atom: ana.gamma.reflection
+  capability: apply
+  reason: It turns a quotient of Gamma values into a sine.
+- atom: ana.gamma.duplication
+  capability: apply
+  reason: It combines two Gamma values into one.
+- atom: ana.gamma.bernoulli
+  capability: apply
+  reason: The polynomials are successive antiderivatives with bounded periodic versions.
+- atom: nt.analytic.zeta-strip
+  capability: apply
+  reason: It is the formula from which the integrations by parts start.
+- atom: nt.analytic.line-one
+  capability: apply
+  reason: It excludes zeros on the border of the strip.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The Gamma function
+- id: s2
+  output: The function $\zeta$ has a continuation to $\mathbb C$ without $1$, with a simple pole at $1$ of residue
+    $1$, and (d) holds.
+  title: Continuation and growth
+- id: s3
+  output: Part (b) holds.
+  title: The functional equation
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The zeros
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (e) holds.
+  title: The value at zero
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $s$ is not a pole of a function that occurs
+  used_in:
+  - s3
+  note: For the symmetric form at an even negative number one takes limits.

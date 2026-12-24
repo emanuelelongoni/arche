@@ -3,6 +3,7 @@
 // with an id that says what it is: "page:/read/…" for what is written on a page, "board:…" for a
 // whiteboard, "answer:…" for a solution, "kept:/read/…" for a place kept.
 import { useCallback, useEffect, useState } from "react";
+import { join, upgrade, VERSION } from "./backup";
 
 /** x, y and pressure. */
 export type Pt = [number, number, number];
@@ -39,6 +40,8 @@ export type Thing = Placed & { x: number; y: number } & (
   );
 
 export interface Paper {
+  /** The version of its form; see backup.ts. */
+  v?: number;
   id: string;
   title: string;
   strokes: Stroke[];
@@ -54,15 +57,16 @@ export interface Paper {
 }
 
 export const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(9)), (b) => (b % 36).toString(36)).join("");
-export const blank = (id: string, title: string): Paper => ({ id, title, strokes: [], things: [], made: Date.now(), changed: Date.now() });
-export const isEmpty = (p: Paper) => !p.strokes.length && !p.things.length && !p.answer?.source.trim() && !p.answer?.hand?.strokes.length;
+export const blank = (id: string, title: string): Paper => ({ v: VERSION, id, title, strokes: [], things: [], made: Date.now(), changed: Date.now() });
+export { isEmpty } from "./backup";
 
+let opened: IDBDatabase | null = null;
 let opening: Promise<IDBDatabase> | null = null;
 const open = () =>
   (opening ??= new Promise((yes, no) => {
     const r = indexedDB.open("arche-study", 1);
     r.onupgradeneeded = () => r.result.createObjectStore("papers", { keyPath: "id" });
-    r.onsuccess = () => yes(r.result);
+    r.onsuccess = () => yes((opened = r.result));
     r.onerror = () => no(r.error);
   }));
 async function run<T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
@@ -79,15 +83,43 @@ const tell = () => told.forEach((f) => f());
 let channel: BroadcastChannel | null = null;
 if (typeof BroadcastChannel !== "undefined" && typeof window !== "undefined") {
   channel = new BroadcastChannel("arche-study");
-  channel.onmessage = tell;
+  channel.onmessage = () => (refresh(), tell());
 }
 const tellAll = () => (tell(), channel?.postMessage(1));
 
-export const load = (id: string) => run<Paper | undefined>("readonly", (s) => s.get(id));
-export const all = () => run<Paper[]>("readonly", (s) => s.getAll());
+export const load = (id: string) => run<Paper | undefined>("readonly", (s) => s.get(id)).then((p) => p && upgrade(p));
+export const all = () => run<Paper[]>("readonly", (s) => s.getAll()).then((x) => x.map(upgrade));
 export async function save(p: Paper) {
-  await run("readwrite", (s) => s.put({ ...p, changed: Date.now() }));
+  await run("readwrite", (s) => s.put({ ...p, v: VERSION, changed: Date.now() }));
   tellAll();
+  lasting();
+}
+let asked = false;
+/** Asks the browser, once, not to clear this away by itself when it is short of space. It may refuse. */
+function lasting() {
+  if (asked) return;
+  asked = true;
+  void navigator.storage?.persist?.().catch(() => {});
+}
+/** Brings back a copy, all of it or none, and says how many records it changed. */
+export async function restore(copy: Paper[]): Promise<number> {
+  const db = await open();
+  const n = await new Promise<number>((yes, no) => {
+    const work = db.transaction("papers", "readwrite");
+    const s = work.objectStore("papers");
+    let changed = 0;
+    const r = s.getAll();
+    r.onsuccess = () => {
+      const back = join((r.result as Paper[]).map(upgrade), copy);
+      changed = back.length;
+      back.forEach((p) => s.put(p));
+    };
+    work.oncomplete = () => yes(changed);
+    work.onabort = work.onerror = () => no(work.error);
+  });
+  if (n) refresh(), tellAll();
+  lasting();
+  return n;
 }
 export async function remove(id: string) {
   await run("readwrite", (s) => s.delete(id));
@@ -119,7 +151,33 @@ const flush = (s: Shared) => {
   s.wait = 0;
   void save(s.now);
 };
-if (typeof window !== "undefined") addEventListener("pagehide", () => shared.forEach(flush));
+/** As the page goes, nothing that waits for a promise is done any more: the request is made at once. */
+const leave = () =>
+  shared.forEach((s) => {
+    if (!s.wait || !s.now || !opened) return flush(s);
+    clearTimeout(s.wait);
+    s.wait = 0;
+    const t = opened.transaction("papers", "readwrite");
+    t.objectStore("papers").put({ ...s.now, v: VERSION, changed: Date.now() });
+    t.oncomplete = tellAll;
+    t.commit();
+  });
+/** A record in use here may have been written on in another window: without this, the next stroke here would undo what was done there. */
+function refresh() {
+  shared.forEach((s, id) => {
+    if (s.wait) return;
+    void load(id).then((p) => {
+      if (!p || s.wait || !s.now) return;
+      s.now = p;
+      s.users.forEach((f) => f(p));
+    });
+  });
+}
+if (typeof window !== "undefined") {
+  addEventListener("pagehide", leave);
+  // An iPad may end a page in the background without telling it.
+  document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && leave());
+}
 
 /** One record, saved a moment after each change, and at once when the page is left. Nothing is saved until something is written. */
 export function usePaper(id: string, title: string): [Paper | null, (change: (p: Paper) => Paper) => void] {

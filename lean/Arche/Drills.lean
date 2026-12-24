@@ -23,6 +23,8 @@ import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition
+import Arche.Drills.Items.PlacementLaws
+import Arche.Drills.Items.PlacementQuotients
 import Arche.Drills.Items.Practise
 import Arche.Drills.Items.ProductFormula
 import Arche.Drills.Items.ProductSubgroup

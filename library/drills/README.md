@@ -1,6 +1,6 @@
 # Drills
 
-A drill is a question with a key and an explanation, to be answered on the page. Every reading is written together with its drills, and a statement or definition may have its own. This folder holds them, one file for each owner: `<reading id>.yaml` or `<atom id>.yaml`, and `practise.yaml` for questions that must not be asked on any page, because the page would give the tool away.
+A drill is a question with a key and an explanation, to be answered on the page. Every reading is written together with its drills, and a statement or definition may have its own. This folder holds them, one file for each owner: `<reading id>.yaml` or `<atom id>.yaml`, `practise.yaml` for questions that must not be asked on any page, because the page would give the tool away, and `placement.yaml` for questions of the [placement](../placement/README.md) about readings that are not written yet.
 
 What a drill is for, and where one belongs, is in [the proposal](../../docs/proposals/mastery/README.md).
 

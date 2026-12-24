@@ -18,11 +18,11 @@ body: |-
 
   *Step 2.* If $z\in D$ and $0\le r\le1$, then $\lambda\bigl(K\cap(rz+K)\bigr)\ge(1-r)^nV$. Let $z=a-b$ with $a,b\in K$. We show that $(1-r)K+ra$ is contained in $K\cap(rz+K)$. Let $x\in K$. The point $(1-r)x+ra$ is in $K$ because $K$ is convex. It is equal to $rz+\bigl((1-r)x+rb\bigr)$, and the point in brackets is in $K$ too. The volume of $(1-r)K+ra$ is $(1-r)^nV$.
 
-  *Step 3.* We have $\lambda(D)\le\binom{2n}nV$. Let $g(x)=\lambda\bigl(K\cap(x+K)\bigr)$. By Fubini's theorem
+  *Step 3.* We have $\lambda(D)\le\binom{2n}nV$. Let $g(x)=\lambda\bigl(K\cap(x+K)\bigr)$. By [[ana.measure.fubini]]
   $$\int_{\mathbb R^n}g(x)\,dx=\int_K\lambda(\{x:y-x\in K\})\,dy=V^2.$$
-  For $0\le s\le1$ let $r=1-s^{1/n}$. By the second step $g\ge sV$ on the set $rD$, whose volume is $r^n\lambda(D)$. So
-  $$V^2=\int_{\mathbb R^n}g\,dx\ge\int_0^1V\,\lambda(\{x:g(x)\ge sV\})\,ds\ge V\lambda(D)\int_0^1\bigl(1-s^{1/n}\bigr)^nds.$$
-  With $s=u^n$ the last integral is $n\int_0^1u^{n-1}(1-u)^ndu=n\,\frac{(n-1)!\,n!}{(2n)!}=\binom{2n}n^{-1}$. $\blacksquare$
+  For $0<s\le1$ let $r=1-s^{1/n}$. By the second step $g\ge sV$ on the set $rD$, whose volume is $r^n\lambda(D)$. As $0\le g\le V$, the number $\frac{g(x)}V$ is the length of the set of the $s$ with $0<s\le\frac{g(x)}V$. Integrate this over $x$ and exchange the integrals by [[ana.measure.fubini]]:
+  $$V^2=\int_{\mathbb R^n}g\,dx=\int_0^1V\,\lambda(\{x:g(x)\ge sV\})\,ds\ge V\lambda(D)\int_0^1\bigl(1-s^{1/n}\bigr)^nds.$$
+  With $s=u^n$ and [[ana.gamma.beta]] for the numbers $n$ and $n+1$ the last integral is $n\int_0^1u^{n-1}(1-u)^ndu=n\,\frac{(n-1)!\,n!}{(2n)!}=\binom{2n}n^{-1}$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -32,6 +32,12 @@ requires:
 - atom: geo.discrete.prekopa
   capability: apply
   reason: Bound the volume of half of the differences from below.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate the volume of the common part in two orders.
+- atom: ana.gamma.beta
+  capability: apply
+  reason: Compute the last integral.
 parts:
 - id: idea
   title: The idea

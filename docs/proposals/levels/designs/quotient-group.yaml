@@ -13,11 +13,11 @@ readings:
     role: spine
     exists: dev.grp.cosets.normal-subgroups.blocks-that-multiply
     answer: >-
-      When every left coset of $N$ is also a right coset, and no other partition will do. Then the product of the blocks
-      of $a$ and $b$ is the block of $ab$, whatever members one picks.
+      When they are the cosets of a subgroup $N$ whose left cosets are also its right cosets, and in no other case.
+      Then the product of the blocks of $a$ and $b$ is the block of $ab$, whatever members one picks.
     opening: >-
-      Odd times odd is even: blocks of integers can be added. Cut $S_3$ into the cosets of a subgroup of order two and
-      try the same. The answer depends on the members picked.
+      Odd plus odd is even: blocks of integers can be added. Cut $S_3$ into the cosets of a subgroup of order two and
+      try to multiply two blocks. Can you pick members in two ways and end in different blocks?
     able:
       - test whether a partition is compatible with the multiplication
       - find two representatives that spoil the product of cosets when $H$ is not normal
@@ -41,8 +41,9 @@ readings:
     role: spine
     exists: dev.grp.cosets.quotient-group.cosets-form-a-group
     answer: >-
-      The rule $(aN)(bN) = abN$ inherits every law of $G$. In $G/N$ an element has as its order the first power that
-      falls into $N$. Properties written as equations pass down. The way back up is not free.
+      The rule $(aN)(bN) = abN$ inherits every law of $G$. The order of $gN$ is the least positive exponent $k$ with
+      $g^k$ in $N$, and it is infinite if there is none. Properties written as equations pass down. The way back up is
+      not free.
     opening: >-
       Forget everything about a permutation of four letters but what it does to the three splittings into pairs. The
       twenty-four elements become six, and the six multiply like $S_3$.
@@ -67,18 +68,21 @@ readings:
     question: How is normality tested without testing everything?
     role: spine
     answer: >-
-      On generators, with their inverses. Or by recognising the subgroup: it is a union of classes, or the only subgroup of
-      its order, or an intersection or product of normal ones. Normality is always relative to the group around it.
+      On generators, with their inverses. Or by recognising the subgroup: it is normal if it is a union of classes, or
+      the only subgroup of its order, or an intersection or product of normal ones. Normality is always relative to
+      the group around it.
     opening: >-
-      To show that $V_4$ is normal in $S_4$ from the definition one computes $96$ conjugates. Two generators of each
-      group are enough. In an infinite group forgetting the inverses gives a wrong answer.
+      The identity and the three double transpositions form a subgroup $V_4$ of $S_4$. To show from the definition
+      that it is normal takes $96$ checks. Two generators of each group are enough. In an infinite group, forgetting
+      the inverses gives a wrong answer.
     able:
       - prove normality from a handful of conjugates
       - find the normal closure of a set, and tell it from the subgroup the set generates
-      - list the normal subgroups of a small group from its classes
+      - list the normal subgroups of a small group from its classes, checking which unions are subgroups
       - show with a chain of three groups that a normal subgroup of a normal subgroup need not be normal
     needs:
       quotient-group/blocks-that-multiply: The definition and its equivalent forms.
+      quotient-group/cosets-form-a-group: Orders are computed in the quotient to show that a normal subgroup is the only one of its order.
     helps:
       orbit-counting/conjugates: Classes are computed there.
     atoms: [grp.cosets.normality-on-generators, grp.cosets.normality-is-relative, grp.cosets.normal-closure, grp.cosets.normal-union-of-classes,
@@ -98,14 +102,14 @@ readings:
     role: spine
     answer: >-
       When one keeps track of $N$. Finiteness, order and generation pass up from $N$ and $G/N$ together, and so does
-      being a $p$-group. Commutativity does not, with one exception: if $G$ modulo a central subgroup is cyclic, then
-      $G$ is abelian.
+      being a $p$-group. Commutativity does not pass up in general, not even if both $N$ and $G/N$ are abelian. It
+      does if $N$ is central and $G/N$ is cyclic.
     opening: >-
-      Could the centre of a group have index $15$? A group of order $15$ is cyclic, and that is already too much.
+      The centre of the group of the square has index $4$. Could the centre of some group have index $7$?
     able:
       - lift generators, orders and finiteness from $G/N$ to $G$
       - prove that $G/Z(G)$ is never cyclic unless it is trivial, and use it to bound the centre
-      - find in a coset an element of the order that the quotient shows, when the orders are coprime
+      - find an element of order $k$ in a coset of order $k$, when $N$ is finite and $k$ is prime to $|N|$
     needs:
       quotient-group/cosets-form-a-group: The order of a coset is used throughout.
     atoms: [grp.cosets.lifting-from-quotient, grp.cosets.cyclic-over-central, grp.cosets.central-quotient-not-prime, grp.cosets.coprime-order-lifting]
@@ -135,10 +139,11 @@ readings:
       - show that $HK$ is a subgroup when $K$ normalises $H$
     needs:
       quotient-group/blocks-that-multiply: Normality.
+      quotient-group/cosets-form-a-group: The normaliser modulo the centraliser.
     helps:
       quotient-group/testing-normality: Tests on generators.
-    atoms: [grp.cosets.normaliser-universal-property, grp.cosets.centraliser-normal-in-normaliser, grp.cosets.normalising-product, grp.cosets.disjoint-normals-commute,
-      grp.cosets.centre-from-generators, grp.cosets.maximal-abelian-self-centralising]
+    atoms: [grp.cosets.normaliser-universal-property, grp.cosets.centraliser-normal-in-normaliser, grp.cosets.normalising-product,
+      grp.cosets.disjoint-normals-commute, grp.cosets.centre-from-generators, grp.cosets.maximal-abelian-self-centralising, grp.homs.n-over-c]
     shows:
       proofs: [grp.cosets.centraliser-normal-in-normaliser.proof-kernel-of-conjugation, grp.cosets.disjoint-normals-commute.proof-commutator-lies-in-both]
       examples: [grp.cosets.eg-centre-of-dn, grp.cosets.eg-maximal-abelian-subgroups-of-d4]

@@ -13,7 +13,7 @@ What can be decided by finitely many cases.
 ### What do remainders know about an equation?
 
 1. **What do powers do modulo $n$?** 5 atoms.
-   - *Needs, traced:* [What is a polynomial ring for?](rings.md#kill)
+   - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials)
 2. **How many solutions must there be?** 4 atoms.
    - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What does equal dimension buy?](linear.md#dimension) · [Why is there one field for every prime power?](fields.md#finite-fields) · [What are Gauss and Jacobi sums?](#gauss-sums) · [Which numbers are squares?](#reciprocity) · [What do powers do modulo $n$?](#remainders)
 3. **What does a sum of $n$ of them know?** *(tangent)* 3 atoms.

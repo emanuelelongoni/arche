@@ -2,19 +2,26 @@
 
 # Atoms still to be written
 
-187 atoms that the proposed readings need and the library does not hold: 133 statement, 18 definition, 13 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
+189 atoms that the proposed readings need and the library does not hold: 135 statement, 18 definition, 13 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
 ## Iteration 2: The inquiries that already hold readings, complete
 
-1 atoms.
+3 atoms.
 
 ### Groups in iteration 2
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | Brauer and Fowler: finitely many finite simple groups have an involution with a given centraliser | What does one involution know about a simple group? | The first step from counting to the classification. The atlas asks for it. |
+| statement | Brauer and Fowler: the order of a non-abelian finite simple group is bounded by a function of the order of the centraliser of any of its involutions. Hence only finitely many such groups have an involution with a given centraliser. An explicit function is not asked for | What does one involution know about a simple group? | The first step from counting to the classification. The atlas asks for it. |
+
+### Linear algebra in iteration 2
+
+| Kind | What | For | Why |
+|---|---|---|---|
+| statement | An invertible square matrix over a field has a factorisation $A = LU$, with ones on the diagonal of $L$, exactly when all its leading principal minors are nonzero | When is elimination a factorisation? | The library defines the factorisation, shows one matrix without it, and proves uniqueness. It has no test for existence. |
+| statement | For every invertible square matrix $A$ over a field there is a permutation matrix $P$ with $PA = LU$. The permutation need not be unique | When is elimination a factorisation? | It says what elimination with exchanges gives. The rows $(1,0)$ and $(1,1)$ in either order show that $P$ is not unique. |
 
 ## Iteration 3: The first arc from end to end, with pieces and averages
 

@@ -13,11 +13,12 @@ readings:
     role: spine
     exists: dev.grp.actions.burnside.counting-orbits
     answer: >-
-      Give each point the weight $1/|\text{its orbit}|$, which is $|G_x|/|G|$, and add. The sum of the stabilisers counts the
-      pairs $(g, x)$ with $g \cdot x = x$, and counted the other way it is the sum of the fixed points.
+      Let a finite group act on a finite set. Give each point the weight $1/|\text{its orbit}|$, which is $|G_x|/|G|$,
+      and add. The sum of the stabilisers counts the pairs $(g, x)$ with $g \cdot x = x$, and counted the other way it
+      is the sum of the fixed points.
     opening: >-
-      Colour the corners of a square in two colours. There are sixteen colourings and four rotations, but the answer is
-      six and not four.
+      Colour the corners of a square in two colours. There are sixteen colourings and four rotations, and yet there
+      are more than four kinds. Which colourings spoil the division?
     able:
       - prove the formula by counting pairs in two ways
       - count orbits in a small case, with a check by listing
@@ -43,8 +44,8 @@ readings:
       cycles. The count is a polynomial in the number of colours, and it is found by sorting the symmetries by cycles.
     opening: >-
       How many different dice can be made with the numbers one to six? How many cubes with faces in two colours? A
-      rotation never leaves a numbered die as it was, but it may leave a coloured cube unchanged. So only the first count
-      is a plain division.
+      rotation other than the identity never leaves a numbered die as it was, but it may leave a coloured cube
+      unchanged. So only the first count is a plain division.
     able:
       - find the cycles of each symmetry of a figure, and from them the number of colourings
       - count necklaces of any length with Euler's function
@@ -74,7 +75,7 @@ readings:
       - find, in any transitive action of a finite group on two points or more, an element that moves every point
     needs:
       fibres/orbit-map: Conjugation is an action, and the stabiliser gets a name.
-      orbit-counting/average: An element without fixed points exists because the mean number of fixed points is one.
+      orbit-counting/average: The mean number of fixed points is one, and the identity fixes more. So some element fixes none.
     atoms: [grp.cosets.class-size-is-index, grp.cosets.class-of-central-element, grp.cosets.conjugates-of-subgroup-count, grp.actions.union-of-conjugates, grp.actions.derangement-exists]
     shows:
       proofs: [grp.cosets.class-size-is-index.proof-orbit-stabiliser, grp.actions.union-of-conjugates.proof-count-non-identity-elements, grp.actions.derangement-exists.proof-average-one-and-the-identity-fixes-more]
@@ -87,7 +88,7 @@ readings:
       grp.cosets.conjugacy-equivalence: Conjugacy sorts the elements. Known from orbits.
       grp.cosets.conjugate-subgroup: The basic facts on conjugates.
     leads:
-      frobenius/how-often-each-symmetry: In a Galois group, an element without fixed points gives primes modulo which a polynomial has no root.
+      frobenius/how-often-each-symmetry: Let a Galois group permute the roots of a polynomial. That an element without fixed points occurs as the Frobenius element of a good prime is a theorem of its own. Modulo such a prime the polynomial has no root.
 
   - id: commuting
     question: How likely is it that two elements commute?
@@ -96,8 +97,8 @@ readings:
       The chance is the number of classes divided by the order of the group. If the group is not abelian it is at most
       five eighths, and a given number of classes is possible for finitely many finite groups only.
     opening: >-
-      Pick two symmetries of a square at random. They commute with probability exactly $5/8$. No finite group comes
-      closer to being abelian without being so.
+      Pick two symmetries of a square at random, independently and each with the same chance. They commute with
+      probability exactly $5/8$. No finite group comes closer to being abelian without being so.
     able:
       - count commuting pairs through conjugacy classes
       - prove the bound of five eighths, and say when it is reached
@@ -105,6 +106,7 @@ readings:
     needs:
       orbit-counting/average: It is the count of orbits for conjugation.
       orbit-counting/conjugates: Class sizes are indices of centralisers.
+      quotient-group/lifting: The centre of a non-abelian group has index at least four.
     atoms: [grp.actions.commuting-pairs, grp.cosets.commuting-probability, grp.actions.unit-fraction-equation-finite, grp.actions.finitely-many-groups-with-k-classes, grp.actions.few-classes]
     shows:
       proofs: [grp.actions.commuting-pairs.proof-orbit-counting-for-conjugation, grp.cosets.commuting-probability.proof-bound-centralisers-and-centre, grp.actions.finitely-many-groups-with-k-classes.proof-bounded-denominators]
@@ -114,20 +116,23 @@ readings:
       grp.actions.two-conjugacy-classes: A case of the list of groups with few classes.
 
   - id: classes-in-a-normal-subgroup
-    question: What becomes of a conjugacy class in a normal subgroup?
+    question: What becomes of a conjugacy class that lies in a normal subgroup?
     role: tangent
     answer: >-
-      It falls into pieces of one size, and $G$ permutes the pieces transitively. In a normal subgroup of prime index
-      $p$ there are only two cases: the class stays whole, or it falls into $p$ pieces.
+      Let $x$ lie in $N \trianglelefteq G$. Its class in $G$ lies in $N$ and falls into classes of $N$, all of one
+      size, which $G$ permutes transitively. Their number is $[G : N\,C_G(x)]$. If $N$ has prime index $p$, there are
+      only two cases: the class stays whole, or it falls into $p$ pieces.
     opening: >-
       The eight three-cycles of $S_4$ are one class. In $A_4$ they are two classes of four, and a three-cycle is no
       longer conjugate to its inverse.
     able:
       - decide from a centraliser whether a class splits
       - find the classes of $A_n$ for small $n$ from those of $S_n$
-      - show that a normal subgroup of smallest prime order is central
+      - show that a normal subgroup of a finite group $G$ is central if its order is the smallest prime that divides $|G|$
     needs:
       orbit-counting/conjugates: The size of a class is an index.
+      quotient-group/centralisers-and-normalisers: The product of a subgroup and a normal one is a subgroup.
+      homs/diamond: The index of $N$ in $N\,C_G(x)$, seen inside the centraliser.
     helps:
       quotient-group/blocks-that-multiply: A normal subgroup is a union of classes.
     atoms: [grp.actions.normal-subgroup-orbits-equal-size, grp.actions.class-splitting-in-normal-subgroup, grp.actions.class-in-normal-subgroup-of-prime-index,

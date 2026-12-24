@@ -26,7 +26,7 @@ readings:
     shows:
       terms: [grp.homs.homomorphism]
       proofs: [grp.homs.isomorphism-invariants.proof-transport-each-property, grp.homs.d3-is-s3.proof-faithful-action-and-count]
-      examples: [grp.homs.eg-telling-groups-apart, grp.foundations.eg-circle-operation]
+      examples: [grp.homs.eg-telling-groups-apart, grp.foundations.eg-circle-operation, grp.linear.eg-gl2-f2-is-s3]
       refutes: [grp.foundations.false-order-preserving-bijection-is-isomorphism, grp.homs.false-hom-carries-centre]
     leaves:
       grp.homs.composite-of-homomorphisms: Said where it is first used.
@@ -55,7 +55,8 @@ readings:
       quotient-group/cosets-form-a-group: It supplies the homomorphism with a given kernel.
     helps:
       fibres/orbit-map: The fibres of a homomorphism are those of an orbit map.
-    atoms: [grp.homs.kernel-image-subgroups, grp.homs.kernel-normal, grp.homs.injective-iff-trivial-kernel, grp.homs.fibres-of-homomorphism]
+    atoms: [grp.homs.kernel-image-subgroups, grp.homs.kernel-normal, grp.homs.injective-iff-trivial-kernel, grp.homs.fibres-of-homomorphism,
+      grp.homs.canonical-projection]
     shows:
       proofs: [grp.homs.kernel-normal.proof-conjugate-lands-in-kernel, grp.homs.injective-iff-trivial-kernel.proof-kernel-test]
       examples: [grp.homs.eg-sign-on-s3]
@@ -76,11 +77,11 @@ readings:
       circle, although no one ever multiplied two cosets.
     able:
       - identify a quotient by finding a homomorphism with the right kernel
-      - decide whether a rule on cosets is well defined, by testing it on $N$
+      - decide whether a rule on cosets is well defined, and say why testing it on $N$ is enough for a homomorphism and for nothing else
       - relate the orders of a group, a kernel and an image
     needs:
       homs/kernels: Kernels are normal, and fibres are their cosets.
-    atoms: [grp.homs.first-isomorphism, grp.homs.quotient-universal-property, grp.homs.canonical-projection, grp.homs.surjection-with-multiplying-fibres]
+    atoms: [grp.homs.first-isomorphism, grp.homs.quotient-universal-property, grp.homs.surjection-with-multiplying-fibres]
     shows:
       proofs: [grp.homs.quotient-universal-property.proof-constant-on-cosets, grp.homs.first-isomorphism.proof-check-the-induced-map]
       examples: [grp.homs.eg-circle-as-quotient, grp.homs.eg-cyclic-groups-as-quotients-of-z]
@@ -118,6 +119,7 @@ readings:
       grp.homs.subgroups-above-complete-lattice: Meets and joins above $N$.
       grp.order.correspondence-lattice-isomorphism: The correspondence as an isomorphism of lattices.
     leads:
+      homs/diamond: A quotient of the quotient by one of these subgroups is a quotient of $G$.
       galois/why-nothing-lost-either-direction: Another perfect correspondence, which turns the order round.
 
   - id: diamond
@@ -125,9 +127,10 @@ readings:
     role: spine
     exists: dev.grp.homs.isomorphism-theorems.second-and-third
     answer: >-
-      Opposite sides are equal: $HN/N \cong H/(H \cap N)$. It is the first isomorphism theorem for the projection
-      restricted to $H$. With no normal subgroup in sight the two sides still have the same index. Dividing twice is
-      dividing once.
+      Opposite sides are equal: $HN/N \cong H/(H \cap N)$ for a normal subgroup $N$. It is the first isomorphism
+      theorem for the projection restricted to $H$. For two arbitrary subgroups the cosets of $H \cap K$ in $H$ still
+      match the cosets of $K$ that meet $H$, and if $HK$ is a subgroup, this says $[HK:K] = [H : H \cap K]$. Dividing
+      twice is dividing once.
     opening: >-
       In $\mathbb{Z}$ take $4\mathbb{Z}$ and $6\mathbb{Z}$. From $2\mathbb{Z}$ down to $6\mathbb{Z}$ is a step of
       three, and so is the step from $4\mathbb{Z}$ down to $12\mathbb{Z}$.
@@ -150,7 +153,7 @@ readings:
       grp.homs.diamond-indices-finite: The product formula again.
       grp.homs.butterfly-body-meets-wings: A lemma for taking a group apart in two ways.
     leads:
-      complements/complement: When $H$ meets $N$ trivially, $H$ is a copy of the quotient inside the group.
+      complements/complement: When $H$ meets $N$ trivially and $HN = G$, the subgroup $H$ is a copy of the quotient inside the group.
       jordan-holder/two-complete-dismantlings-give-same: The diamond, used on two chains at once, shows that the pieces of a group do not depend on the chain.
 
   - id: out-of-cyclic
@@ -161,12 +164,13 @@ readings:
       $\mathbb{Z}$ is a free choice of an element of $H$, and out of $C_n$ it is a choice of an element with
       $h^n = e$.
     opening: >-
-      How many homomorphisms are there from $C_{12}$ to $C_{18}$, and how many the other way? Six and six. And from
-      $C_4$ to $Q_8$? Eight.
+      How many homomorphisms are there from $C_{12}$ to $C_{18}$, and how many the other way? And how many from $C_4$
+      to $Q_8$?
     able:
       - count homomorphisms between cyclic groups
-      - decide whether an assignment on generators extends, and show that commuting generators bring a condition of their own
+      - decide whether a choice for the generator of a cyclic group extends to a homomorphism, and show with two commuting generators that more relations bring more conditions
       - use orders to prove that only the trivial homomorphism exists
+      - use that a homomorphism is determined by its values on generators, without concluding that every choice of values extends
     needs:
       homs/dividing-out-the-kernel: $C_n$ is $\mathbb{Z}$ modulo $n\mathbb{Z}$, and a map must kill $n\mathbb{Z}$.
     atoms: [grp.homs.homs-from-cyclic, grp.homs.homs-between-cyclic, grp.homs.counting-homs-from-cyclic, grp.homs.determined-on-generators, grp.homs.order-of-image-element]

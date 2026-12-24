@@ -47,39 +47,43 @@ One procedure, and what stays the same while it runs.
 
 ### What does elimination decide?
 
-Whether a system of linear equations has a solution, and what all solutions are. Row operations do not change the solutions, and they end in one form whichever way one goes. That form shows the rank, and the rank answers every question of number.
+Whether a system of linear equations over a field has a solution, and what all solutions are. Row operations do not change the solutions. Used to clear one column after another, they end in reduced row echelon form, and that form is the same whichever way one goes. It shows the rank. The rank with and without the right side decides whether there is a solution, and the rank says how many there are if there is one.
 
-*What belongs here.* A reading belongs if it changes a matrix by row operations and concludes something about equations or about the matrix. What rank says about maps, without a matrix, belongs with rank.
+*What belongs here.* A reading belongs if it changes a matrix over a field by row operations and concludes something about equations or about the matrix. What rank says about maps, without a matrix, belongs with rank.
 
-1. **How many solutions does a system of linear equations have?** **Exists:** `dev.lin.systems.how-many-solutions`. 4 atoms.
+1. **How many solutions does a system of linear equations have?** **Exists:** `dev.lin.systems.how-many-solutions`. 7 atoms.
    - *Answer:* None, or as many as the system with right side zero. Over a field with $q$ elements that is $q^{n-r}$, with $n$ unknowns and rank $r$. If a system over any field has two solutions, it has the whole line through them.
    - *Opening:* Take three equations in five unknowns over the field with two elements. Averaged over the eight possible right sides there are four solutions, whatever the coefficients are.
-   - *Afterwards the reader can* solve a system by elimination, and describe all solutions from the reduced form
+   - *Afterwards the reader can* bring a matrix into reduced row echelon form, and say why the solutions stay the same
+   - *Afterwards the reader can* describe all solutions from the free columns of the reduced form
    - *Afterwards the reader can* count solutions over a finite field from the rank
    - *Afterwards the reader can* find the average number of solutions without solving anything
    - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The solution sets are cosets of the solutions for zero.
-2. **What prevents a system from being solvable?** 3 atoms.
-   - *Answer:* One thing only: a combination of the equations that says $0 = 1$. If no combination does, there is a solution. Elimination finds one or the other.
+2. **What prevents a system from being solvable?** 1 atoms.
+   - *Answer:* One thing only: a combination of the equations that says $0 = 1$. If no combination does, there is a solution. Elimination finds one or the other. In terms of rank, the right side, added as a last column, brings one more pivot exactly when the reduced system contains such a row.
    - *Opening:* The equations $x + y = 1$ and $x + y = 2$ contradict each other, and subtracting shows it. In a system of a hundred equations nobody sees the contradiction. Must there be one that can be shown?
    - *Afterwards the reader can* prove that a system has no solution by exhibiting one combination
-   - *Afterwards the reader can* read solvability from the ranks of two matrices
-   - *Needs* [How many solutions does a system of linear equations have?](#elimination): Row operations and the reduced form.
-3. **Why does every road lead to the same reduced matrix?** 6 atoms.
-   - *Answer:* Because the reduced matrix can be described without the road. Its rows are determined by the space that the rows span, and row operations do not change that space. So reduced matrices classify matrices up to row operations.
-   - *Opening:* Two people reduce the same matrix, choose different rows at each step, and compare results. They never disagree.
+   - *Afterwards the reader can* decide solvability by comparing the rank of the matrix with that of the matrix and right side together
+   - *Afterwards the reader can* show that the rank of the matrix alone does not decide it
+   - *Needs* [How many solutions does a system of linear equations have?](#elimination): The reduced form, and that it has the same solutions.
+3. **Why does every road lead to the same reduced matrix?** 5 atoms.
+   - *Answer:* Because the matrix in reduced row echelon form can be described without the road. Its rows are determined by the space that the rows span, and row operations do not change that space. So for a given shape the reduced matrices classify all matrices up to row operations.
+   - *Opening:* Two people reduce the matrix with rows $(1,2)$ and $(3,4)$. After one step one of them has the rows $(1,2)$ and $(0,-2)$, the other $(0,\frac23)$ and $(3,4)$. Must they agree in the end?
    - *Afterwards the reader can* prove uniqueness from the row space
    - *Afterwards the reader can* decide whether two matrices can be turned into one another by row operations
    - *Afterwards the reader can* replace a sequence of operations by one invertible matrix
    - *Needs* [How many solutions does a system of linear equations have?](#elimination): Reduction to that form.
-4. **When is elimination a factorisation?** 7 atoms.
-   - *Answer:* When no rows need to be exchanged. Then the steps collect into a lower triangular matrix $L$ and $A = LU$. For invertible $A$ the form $LDU$ is unique if it exists. With row exchanges a permutation enters.
+4. **When is elimination a factorisation?** 9 atoms.
+   - *Answer:* When no rows need to be exchanged. Then the steps collect into a lower triangular matrix $L$ with ones on the diagonal, and $A = LU$. For an invertible matrix this happens exactly when all its leading principal minors are nonzero. Taking the pivots out of $U$ gives $LDU$, with ones on the diagonals of $L$ and $U$, and these factors are unique. If rows must be exchanged, a permutation $P$ collects the exchanges and $PA = LU$, but there may be several such $P$.
    - *Opening:* To solve $Av = b$ for a thousand different $b$ one need not eliminate a thousand times. The steps can be written down once, as a matrix.
-   - *Afterwards the reader can* find the $LU$ factorisation of a matrix, or say why there is none
+   - *Afterwards the reader can* find the $LU$ factorisation of an invertible matrix, or say from a minor why there is none
+   - *Afterwards the reader can* collect row exchanges in a permutation matrix, moving the earlier multipliers along
    - *Afterwards the reader can* tell when the factors are unique
-   - *Afterwards the reader can* compute a determinant from the pivots
+   - *Afterwards the reader can* compute a determinant from the pivots and the number of exchanges
    - *Needs* [How many solutions does a system of linear equations have?](#elimination): The steps that are collected.
    - *Helped by* [Why does every road lead to the same reduced matrix?](#elimination): A sequence of operations is one invertible matrix.
-   - *Leads to* [How many double cosets do the triangular matrices have?](groups.md#flags): The permutation that enters is the same for every way of eliminating.
+   - *Missing, statement:* An invertible square matrix over a field has a factorisation $A = LU$, with ones on the diagonal of $L$, exactly when all its leading principal minors are nonzero. The library defines the factorisation, shows one matrix without it, and proves uniqueness. It has no test for existence.
+   - *Missing, statement:* For every invertible square matrix $A$ over a field there is a permutation matrix $P$ with $PA = LU$. The permutation need not be unique. It says what elimination with exchanges gives. The rows $(1,0)$ and $(1,1)$ in either order show that $P$ is not unique.
 
 <a id="rank"></a>
 
@@ -90,7 +94,7 @@ Whether a system of linear equations has a solution, and what all solutions are.
 2. **How does rank behave under sums and products?** 3 atoms.
    - *Needs, traced:* [How is one basis exchanged for another?](#dimension) · [What does equal dimension buy?](#dimension)
 3. **How is rank seen without choosing?** 3 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant) · [What prevents a system from being solvable?](#elimination) · [Why does every road lead to the same reduced matrix?](#elimination) · [Why is the row rank the column rank?](#rank)
+   - *Needs, traced:* [Why is there only one alternating volume?](#determinant) · [How many solutions does a system of linear equations have?](#elimination) · [Why is the row rank the column rank?](#rank)
 
 <a id="determinant"></a>
 

@@ -23,8 +23,7 @@ readings:
       - conclude $G = HK$ from two coprime indices
       - show that finitely many subgroups of finite index still meet in one, and that infinitely many need not
     needs:
-      fibres/equal-cosets: Indices multiply along a chain.
-      fibres/without-finiteness: One index bounds another through a matching of cosets.
+      fibres/without-finiteness: One index bounds another through a matching of cosets, and indices multiply along a chain.
     atoms: [grp.cosets.index-multiplicative, grp.cosets.poincare, grp.cosets.poincare-several-subgroups, grp.cosets.coprime-indices]
     shows:
       proofs: [grp.cosets.poincare.proof-inject-into-pairs-of-cosets, grp.cosets.coprime-indices.proof-both-indices-divide]
@@ -74,11 +73,12 @@ readings:
     role: spine
     exists: dev.grp.actions.n-factorial.small-index
     answer: >-
-      Always, once $G$ is too large for $S_n$. The action on $n$ cosets is a homomorphism into a group of order $n!$, so
-      the core of $H$ has an index that is a multiple of $n$ and divides $n!$.
+      As soon as $G$ does not embed in $S_n$, for instance when $|G|$ is finite and does not divide $n!$, where $n >
+      1$ is the index of $H$. The action on $n$ cosets is a homomorphism into a group of order $n!$, so the core of
+      $H$ has an index that is a multiple of $n$ and divides $n!$.
     opening: >-
-      A group of order $36$ has a subgroup of order $9$. Its index is $4$, and $36$ does not divide $24$. So the group is
-      not simple, and nothing else about it was needed.
+      Suppose a group of order $36$ has a subgroup of order $9$. The group moves its four cosets, and four things can
+      be moved in only $24$ ways. What does that force?
     able:
       - bound the index of the core from above and below
       - show that a group of given order is not simple by finding a subgroup of small index
@@ -99,13 +99,14 @@ readings:
     role: spine
     exists: dev.grp.actions.smallest-prime-index.image-or-orbits
     answer: >-
-      Let $H$ act on its $p$ cosets. It fixes one and has $p - 1$ left, and no orbit can have a size between $1$ and
-      $p$, because every orbit size divides $|H|$. So $H$ fixes them all, and that is normality.
+      Let $p$ be the smallest prime that divides the order of a finite group $G$, and let $H$ have index $p$. Let $H$
+      act on its $p$ cosets. It fixes one and has $p - 1$ left, and no orbit can have a size between $1$ and $p$,
+      because every orbit size divides $|H|$. So $H$ fixes them all, and that is normality.
     opening: >-
       Index two forces normality, index three does not: look at $S_3$. Yet in a group of order $15$ or $45$ index three
       does force it. What has changed?
     able:
-      - prove the theorem by the size of an image and again by the sizes of orbits
+      - prove the theorem by the size of an image and again by the sizes of orbits, and say why the smallest prime means the smallest that divides the order of the group
       - find the exact step at which each proof fails when a smaller prime divides $|G|$
       - use the first proof at an index that is not prime
     needs:
@@ -120,15 +121,16 @@ readings:
       compares: [grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points.comparison]
 
   - id: double-cosets
-    question: How often must two subgroups meet a double coset?
+    question: In how many ways can an element of a double coset be written?
     role: spine
     exists: dev.grp.cosets.double-cosets.count
     answer: >-
-      An element $hgk$ is written in $|H \cap gKg^{-1}|$ ways, and this number changes with $g$. So the double cosets
-      cut $G$ into pieces of different sizes, $|G|$ is a sum and not a product, and no theorem of Lagrange holds.
+      An element of $HgK$ is $hgk$, with $g$ fixed, in $|H \cap gKg^{-1}|$ ways. This number can change with $g$. So
+      the double cosets cut $G$ into pieces that may differ in size, $|G|$ is a sum over them, and the size of a piece
+      need not divide $|G|$. If $H$ or $K$ is normal, all pieces have the same size.
     opening: >-
       Take $H = K = \lbrace e, (1\,2) \rbrace$ in $S_3$. The sets $HgK$ cut the six elements into a piece of two and a
-      piece of four. Four does not divide six.
+      piece of four. Four does not divide six. What decides how large a piece is?
     able:
       - compute the size of a double coset from an overlap with a conjugate
       - write $|G|$ or $[G:K]$ as a sum over double cosets
@@ -146,5 +148,5 @@ readings:
       grp.cosets.double-cosets-with-a-normal-factor: When one factor is normal the double cosets are cosets again.
       grp.actions.double-cosets-by-orbit-counting: How many there are. It waits for the count of orbits.
     leads:
-      orbit-counting/average: How many double cosets are there? The pieces are unequal, so one must average.
+      orbit-counting/average: How many double cosets are there? Dividing no longer answers, and an average is one way that does.
       flags/how-many-double-cosets-triangular: For the invertible matrices and the triangular ones, the double cosets are numbered by permutations.

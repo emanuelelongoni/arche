@@ -1,9 +1,10 @@
 title: Rings that split
 question: When does a ring come apart as a product, and how can one tell from inside?
 answer: >-
-  When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outside the same is seen as two ideals that
-  together fill the ring: then remainders for one can be prescribed independently of remainders for the other. A
-  finite commutative ring comes apart until each piece is local.
+  When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outside the same is seen as two proper
+  ideals that together fill the ring and meet only in zero. If two ideals fill the ring but meet in more, it is the
+  quotient by their intersection that comes apart, and then remainders for one can be prescribed independently of
+  remainders for the other. A finite commutative ring comes apart until each piece is local.
 belongs: >-
   A reading belongs if it writes a ring as a product, or solves several congruences at once. Products that respect
   only addition, and splittings of modules, belong with modules.
@@ -13,8 +14,9 @@ readings:
     role: spine
     exists: dev.ring.crt.pair.which-remainders-occur
     answer: >-
-      Those $(r,s)$ with $r - s$ in $I + J$. If $I + J$ is the whole ring, all pairs occur, and $R/(I \cap J)$ is the
-      product of $R/I$ and $R/J$.
+      The pair $(r+I, s+J)$ occurs exactly when $r - s$ lies in $I + J$. Two elements give the same pair exactly when
+      they differ by an element of $I \cap J$. So if $I + J$ is the whole ring, all pairs occur, and $R/(I \cap J)$ is
+      the product of $R/I$ and $R/J$.
     opening: >-
       Is there a number that leaves $2$ when divided by four and $3$ when divided by six? The first says that it is
       even, the second that it is odd.
@@ -38,13 +40,15 @@ readings:
     role: spine
     exists: dev.ring.splitting.idempotent.one-element
     answer: >-
-      One central element $e$ with $e^2 = e$. Then $r = re + r(1-e)$ splits every element, and $R$ is the product of the
-      rings $Re$ and $R(1-e)$. Without centrality the ring still splits, but only into left ideals.
+      One central element $e$ with $e^2 = e$, other than $0$ and $1$. Then $r = re + r(1-e)$ splits every element, and
+      $R$ is the product of the rings $Re$ and $R(1-e)$. If $e$ is not central, the same formula still splits $R$ as a
+      left module, and $r = er + (1-e)r$ splits it as a right module, but these maps do not respect the multiplication
+      of the ring.
     opening: >-
-      Among the remainders modulo six, $3 \cdot 3 = 3$, $4 \cdot 4 = 4$, $3 + 4 = 1$ and $3 \cdot 4 = 0$. These two
-      numbers are $(1,0)$ and $(0,1)$ in disguise.
+      Among the remainders modulo six, $3 \cdot 3 = 3$, $4 \cdot 4 = 4$, $3 + 4 = 1$ and $3 \cdot 4 = 0$. What happens
+      to the ring when everything in it is multiplied by $3$, and what when it is multiplied by $4$?
     able:
-      - find the central idempotents of a small ring, and the product they give
+      - find the nontrivial central idempotents of a small ring, and the product they give
       - explain what is lost when $e$ is not central
       - pass between ideals that split a ring and idempotents
     helps:
@@ -62,14 +66,16 @@ readings:
     question: What do many coprime ideals give?
     role: spine
     answer: >-
-      A product of as many rings, provided that any two of the ideals fill the ring together. That all of them together do
-      is not enough. For commutative rings the intersection of the ideals is then their product.
+      For finitely many ideals, a product of as many rings: if any two of the ideals fill the ring together, then
+      $R/\bigcap_i I_i \cong \prod_i R/I_i$. That all of them together fill the ring is not enough. For commutative
+      rings the intersection of the ideals is then their product. With infinitely many ideals the map can miss nearly
+      everything, as it does for all primes in the integers.
     opening: >-
       The numbers $6$, $10$ and $15$ have no common factor. Still one cannot prescribe remainders for all three at will,
       since the first two both decide whether a number is even.
     able:
       - solve several congruences with pairwise coprime moduli by a formula
-      - prove the theorem for a family of ideals, by one combination or by induction
+      - prove the theorem for a finite family of ideals, by one combination or by induction
       - show with examples that pairwise coprimality cannot be weakened
     needs:
       split-ring/which-remainders-occur: The case of two ideals.
@@ -85,11 +91,13 @@ readings:
     question: What does a finite commutative ring fall into?
     role: spine
     answer: >-
-      Into local rings, in one way only. Split it by an idempotent as long as there is one. When there is none, each
-      element is a unit or nilpotent, and the ring is local. The number of pieces is the number of maximal ideals.
+      Into local rings, in one way only. Split it by an idempotent other than $0$ and $1$ as long as there is one. A
+      finite commutative ring that is not zero and has no such idempotent is local: each of its elements is a unit or
+      nilpotent. The number of pieces is the number of maximal ideals. The zero ring has none, and is the empty
+      product.
     opening: >-
-      Modulo twelve the numbers equal to their own square are $0$, $1$, $4$ and $9$. Four such numbers mean two pieces,
-      $\mathbb{Z}/4$ and $\mathbb{Z}/3$.
+      Modulo twelve the numbers equal to their own square are $0$, $1$, $4$ and $9$. Into how many pieces does the
+      ring fall, and how can four such numbers tell?
     able:
       - find the local pieces of a finite commutative ring by listing idempotents
       - prove that the decomposition is unique, as a set of ideals
@@ -109,21 +117,29 @@ readings:
   - id: how-many-theorems
     question: How many theorems is the theorem on remainders?
     role: bridge
-    joins: [polynomials, canonical, adeles]
+    joins: [polynomials, canonical]
     answer: >-
-      At least four. For integers it solves congruences. For polynomials in one variable it is interpolation. For the
-      polynomials in one operator it splits a space into generalised eigenspaces. For all primes of a number field at once it becomes
-      strong approximation.
+      At least three. For integers it solves congruences. For polynomials in one variable it is interpolation. For the
+      polynomials in one operator $T$ on a space of finite dimension it splits the space into the kernels of $p(T)^e$,
+      one for each power $p^e$ of an irreducible polynomial in a factorisation of a polynomial that kills $T$. If the
+      factors are linear, these are the generalised eigenspaces.
     opening: >-
       Find a number that leaves $2$ modulo $5$ and $3$ modulo $7$. Find a polynomial with the value $2$ at one point and
       $3$ at another. The two solutions are the same line of algebra.
     able:
       - recognise the theorem in a problem that mentions no ring
-      - derive interpolation and the primary decomposition of an operator from it
+      - derive interpolation from it
+      - derive the primary decomposition of an operator, also when it has no eigenvalue, like the quarter turn of the real plane
     needs:
       split-ring/many-ideals: The general theorem.
-      split-ring/idempotent: The projections onto the generalised eigenspaces are idempotents.
-    atoms: [ring.interpolation.crt, ring.interpolation.unique, lin.operator.primary, nt.adeles.strong-approximation]
+      split-ring/idempotent: The projections onto the kernels are idempotents.
+      kill/polynomial-ring: Evaluation at a point, and at an operator, is a ring map.
+      polynomials/when-two-polynomials-share-root: Two polynomials without a common factor have a combination equal to one.
+    helps:
+      invariant/what-eigenvalue-depend-on: Operators and their eigenvalues.
+    atoms: [ring.interpolation.crt, ring.interpolation.unique, lin.operator.primary]
     shows:
       proofs: [ring.interpolation.crt.proof, lin.operator.primary.proof]
       examples: [ring.interpolation.three-values]
+    leads:
+      adeles/what-adele: 'For the places of a number field there is an analogue, strong approximation: one place is left out, finitely many local conditions are met, and the number is integral at the other places. It needs an argument of its own.'

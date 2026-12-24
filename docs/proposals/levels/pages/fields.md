@@ -54,7 +54,7 @@ Reversal: small group, large field.
 
 1. **What does a group of automorphisms fix?** 7 atoms.
 2. **Why is nothing lost in either direction?** 7 atoms.
-   - *Needs, traced:* [What do all eighth roots of unity look like at once?](#galois) · [What does a group of automorphisms fix?](#galois)
+   - *Needs, traced:* [What do all eighth roots of unity look like at once?](#galois)
 3. **What do all eighth roots of unity look like at once?** 6 atoms.
 4. **What is common to all such reversals?** *(bridge)* 10 atoms.
    - *Needs, traced:* [What does any relation between two sets give?](categories.md#adjoint-order) · [What does every closed family of sets share?](logic.md#order-laws)
@@ -82,7 +82,7 @@ Reversal: small group, large field.
 3. **Why must cubic equations with real roots pass through complex numbers?** *(tangent)* 4 atoms.
    - *Needs, traced:* [What does a group of automorphisms fix?](#galois) · [What does the cubic show?](#group-of-equation)
 4. **Which equations of prime degree can be solved?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points) · [Why is nothing lost in either direction?](#galois) · [How can the group be found without finding the roots?](#group-of-equation) · [What becomes of a conjugacy class in a normal subgroup?](groups.md#orbit-counting) · [Why does the fifth degree fail?](#radicals) · [Which groups are built from abelian layers?](groups.md#solvable)
+   - *Needs, traced:* [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points) · [Why is nothing lost in either direction?](#galois) · [How can the group be found without finding the roots?](#group-of-equation) · [What becomes of a conjugacy class that lies in a normal subgroup?](groups.md#orbit-counting) · [Why does the fifth degree fail?](#radicals) · [Which groups are built from abelian layers?](groups.md#solvable)
 5. **What do the roots do when the coefficients go round a loop?** 0 atoms.
    - *Missing, refuted-claim:* There is a formula for the roots of a quintic using radicals and also continuous single-valued functions. Arnold's topological argument gives a second proof of Abel's theorem through loops of coefficients. New and independent of fields.
    - *Missing, proof:* Abel–Ruffini by the monodromy of the coefficients (Arnold). See the line before; joins fields to coverings.

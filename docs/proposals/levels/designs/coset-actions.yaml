@@ -17,8 +17,8 @@ readings:
       Yes. The bijection $gG_x \mapsto g \cdot x$ respects the action, so a transitive action is known completely as soon
       as one stabiliser is known.
     opening: >-
-      The rotations of a cube move its faces, its corners and its four long diagonals. Three pictures of one group, and
-      each is hidden in the group as the cosets of a subgroup.
+      The rotations of a cube move its faces, its corners and its four long diagonals. From which subgroup can each of
+      the three pictures be recovered?
     able:
       - check that left multiplication on left cosets is well defined, and show where it breaks on right cosets
       - find the stabiliser of the coset $aH$
@@ -36,6 +36,7 @@ readings:
       grp.pointed.orbit: The same theorem with the point marked.
       grp.pointed.realise: Every subgroup is a stabiliser. Said in one line.
     leads:
+      coset-actions/kernel: Each coset has its stabiliser. Which elements leave all cosets where they are?
       coverings/how-coverings-match-subgroups: A connected covering is the same thing for a space, and loops do the acting.
 
   - id: kernel
@@ -54,6 +55,7 @@ readings:
       - turn a faithful transitive action on $n$ points into a subgroup of index $n$ with trivial core, and back
     needs:
       coset-actions/every-transitive-action: The stabiliser of $aH$ is $aHa^{-1}$.
+      quotient-group/cosets-form-a-group: The group modulo the kernel acts, and nothing in it but the identity acts trivially.
     helps:
       homs/dividing-out-the-kernel: It says what $G$ modulo the core is.
     atoms: [grp.actions.kernel-is-intersection-of-stabilisers, grp.actions.kernel-of-left-coset-action, grp.cosets.core,
@@ -99,24 +101,27 @@ readings:
     question: Which maps respect the action?
     role: spine
     answer: >-
-      A map out of $G/H$ that respects the action is decided by the image of one coset, and that image may be any point
-      which $H$ leaves alone. So maps out of $G/H$ are fixed points of $H$, and the symmetries of $G/H$ are
-      $N_G(H)/H$.
+      A map out of $G/H$ that respects the action is decided by the image of the coset $H$, and that image may be any
+      point which $H$ leaves alone. So maps out of $G/H$ are fixed points of $H$. The symmetries of $G/H$ are the maps
+      $gH \mapsto gn^{-1}H$ with $n$ in the normaliser of $H$, and they form the group $N_G(H)/H$.
     opening: >-
-      The group of the square acts on the four corners. Which ways of exchanging corners commute with every symmetry?
-      Only two do, and the reason lies in the normaliser of a stabiliser.
+      The group of the square acts on the four corners. Which ways of exchanging corners commute with every symmetry
+      of the square?
     able:
-      - find every equivariant map between two coset spaces by looking for fixed cosets
+      - find every equivariant map between two coset spaces by looking for fixed cosets, also when one starts from another coset $aH$, which is fixed by $aHa^{-1}$
       - compute the automorphisms of a transitive action
       - recognise the normality of $H$ in the action on $G/H$
     needs:
       coset-actions/every-transitive-action: The target may be replaced by cosets, orbit by orbit.
       coset-actions/conjugate-subgroups: Stabilisers can only grow along such a map.
+      quotient-group/cosets-form-a-group: The normaliser modulo $H$ is a group.
     atoms: [grp.actions.maps-between-coset-spaces, grp.actions.cosets-fixed-by-a-subgroup, grp.actions.automorphisms-of-a-coset-space, grp.actions.normality-on-the-coset-space]
     shows:
-      proofs: [grp.actions.maps-between-coset-spaces.proof-determined-by-the-image-of-the-base-coset, grp.actions.cosets-fixed-by-a-subgroup.proof-unwind-the-fixing-condition,
+      proofs: [grp.actions.maps-between-coset-spaces.proof-determined-by-the-image-of-the-base-coset,
+        grp.actions.cosets-fixed-by-a-subgroup.proof-unwind-the-fixing-condition,
         grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser]
       compares: [grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points.comparison, tech.determine-an-equivariant-map-at-one-point]
+      examples: [grp.actions.eg-cube-and-its-coset-spaces]
     leaves:
       grp.pointed.image: The same bijection between maps and points, for any transitive action.
       grp.pointed.commands: Each element acts by a bijection. Known before this page.
@@ -157,11 +162,11 @@ readings:
       Of coset spaces side by side, one for each orbit. Two actions are the same exactly when each class of conjugate
       subgroups occurs equally often among the stabilisers, one orbit counted once.
     opening: >-
-      In how many different ways can $S_3$ act on four points? There are only four transitive actions to build with, of
-      sizes $1$, $2$, $3$ and $6$.
+      In how many ways can $S_3$ act on four points, if one does not care how the points are named? There are only
+      four transitive actions to build with, of sizes $1$, $2$, $3$ and $6$.
     able:
       - split an action into orbits, and name each by a subgroup
-      - count the actions of a small group on a given number of points
+      - count the actions of a small group on a given number of points, up to renaming the points
       - explain why equal numbers of fixed points for every element are not enough to make two actions the same
     needs:
       coset-actions/conjugate-subgroups: It classifies the pieces.

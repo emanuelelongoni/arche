@@ -58,7 +58,7 @@ Without making a list.
 ### When has a sum a closed form?
 
 1. **How does a machine prove an identity?** 3 atoms.
-   - *Needs, traced:* [What prevents a system from being solvable?](linear.md#elimination) · [Which tests decide?](analysis.md#series)
+   - *Needs, traced:* [How many solutions does a system of linear equations have?](linear.md#elimination) · [Which tests decide?](analysis.md#series)
 2. **Which are the classical sums?** 7 atoms.
    - *Needs, traced:* [How do two counts of one thing prove something?](#count-first)
 

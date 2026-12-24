@@ -54,7 +54,7 @@ subgroups/which-laws-hold-every-lattice:
   subgroups/what-set-elements-generate: grp.order.normal-subgroup-lattice uses grp.foundations.generated-subgroup, and 1 more
 aut/what-conjugations-contribute:
   fibres/equal-cosets: grp.homs.central-quotient-is-inner-automorphisms uses grp.cosets.coset-equality, and 2 more
-  homs/dividing-out-the-kernel: grp.homs.inner-automorphisms uses grp.homs.first-isomorphism, and 2 more
+  homs/dividing-out-the-kernel: grp.homs.inner-automorphisms uses grp.homs.first-isomorphism, and 1 more
   homs/isomorphism: grp.homs.automorphism-group-closed-under-group-operations uses grp.homs.composite-of-homomorphisms, and 2 more
   homs/kernels: grp.homs.inner-automorphisms uses grp.homs.kernel-image-subgroups, and 2 more
   quotient-group/cosets-form-a-group: grp.homs.central-quotient-is-inner-automorphisms uses grp.cosets.quotient-group, and 1 more
@@ -86,7 +86,7 @@ wreath/what-symmetries-set-blocks:
   sylow/existence: grp.products.iterated-wreath-of-cp uses grp.sylow.first-facts
   sylow/flags: grp.products.iterated-wreath-of-cp uses grp.sylow.sylow-of-sn
 wreath/what-largest-group-which-group:
-  aut/what-conjugations-contribute: grp.products.centre-of-holomorph uses grp.homs.conjugation-automorphism, and 2 more
+  aut/what-conjugations-contribute: grp.products.centre-of-holomorph uses grp.homs.conjugation-automorphism, and 1 more
   coset-actions/conjugate-subgroups: grp.products.holomorph-as-normaliser uses grp.actions.conjugation-on-subgroups, and 1 more
   coset-actions/kernel: grp.products.holomorph-as-normaliser uses grp.permutations.cayley, and 1 more
   coset-actions/translations: grp.products.holomorph-as-normaliser uses grp.permutations.regular-representations-centralise, and 2 more
@@ -150,8 +150,8 @@ indecomposables/which-familiar-groups-not-split:
   homs/diamond: grp.series.dihedral-decomposable-iff-degree-is-two-mod-four uses grp.homs.second-isomorphism, and 1 more
   small-specimens/what-symmetries-polygon: grp.series.dihedral-decomposable-iff-degree-is-two-mod-four uses grp.zoo.dn-centre, and 1 more
 indecomposables/when-normal-subgroup-split-off:
-  aut/what-conjugations-contribute: grp.series.complete-normal-subgroup-is-a-direct-factor uses grp.homs.n-over-c, and 1 more
   direct/from-inside: grp.series.complete-normal-subgroup-is-a-direct-factor uses grp.products.internal-direct-product-equivalents, and 2 more
+  quotient-group/centralisers-and-normalisers: grp.series.complete-normal-subgroup-is-a-direct-factor uses grp.homs.n-over-c, and 1 more
 minimal-normal/why-minimal-normal-subgroup-power:
   aut/which-subgroups-every-symmetry-keep: grp.series.abelian-or-centreless-minimal-normal uses grp.homs.centre-characteristic, and 1 more
   indecomposables/when-normal-subgroup-split-off: grp.series.abelian-or-centreless-minimal-normal uses grp.series.direct-factors-and-normality, and 2 more
@@ -167,7 +167,7 @@ minimal-normal/what-generated-by-minimal-normal:
 minimal-normal/how-subnormal-subgroups-behave:
   coset-actions/conjugate-subgroups: grp.series.join-of-subnormals-finite uses grp.cosets.conjugate-subgroup, and 1 more
   fibres/equal-cosets: grp.series.join-of-subnormals-finite uses grp.cosets.lagrange, and 1 more
-  homs/kernels: grp.series.join-of-subnormals-finite uses grp.homs.kernel-image-subgroups, and 1 more
+  homs/kernels: grp.series.join-of-subnormals-finite uses grp.homs.canonical-projection, and 1 more
   homs/subgroups-of-a-quotient: grp.series.join-of-subnormals-finite uses grp.homs.preimage-of-subgroup, and 1 more
   minimal-normal/why-minimal-normal-subgroup-power: grp.series.join-of-subnormals-finite uses grp.series.minimal-normal-subgroup-exists, and 1 more
   quotient-group/centralisers-and-normalisers: grp.series.join-of-subnormals-finite uses grp.cosets.normaliser-universal-property, and 1 more
@@ -181,6 +181,14 @@ solvable/which-groups-built-from-abelian:
   homs/diamond: grp.solvable.closure-properties uses grp.homs.second-isomorphism, and 1 more
   homs/subgroups-of-a-quotient: grp.solvable.closure-properties uses grp.homs.correspondence, and 1 more
   solvable/what-commutators-measure: grp.solvable.derived-length-and-abelian-series uses grp.solvable.abelian-quotient-criterion, and 3 more
+solvable/which-orders-make-every-group:
+  fibres/equal-cosets: grp.solvable.order-below-60-solvable uses grp.cosets.lagrange, and 2 more
+  no-simple-order/order-sixty: grp.solvable.smallest-nonsolvable-group uses grp.sylow.simple-of-order-60
+  no-simple-order/what-a-number-forbids: grp.solvable.order-below-60-solvable uses grp.sylow.no-simple-below-60, and 1 more
+  radicals/why-fifth-degree-fail: grp.solvable.smallest-nonsolvable-group uses grp.solvable.sn-and-an-nonsolvable-for-degree-at-least-five
+  small-groups/p2q: grp.solvable.orders-pq-p2q-pqr-solvable uses grp.sylow.order-p2q
+  solvable/which-groups-built-from-abelian: grp.solvable.order-below-60-solvable uses grp.solvable.closure-properties, and 3 more
+  sylow/conjugacy: grp.solvable.orders-pq-p2q-pqr-solvable uses grp.sylow.counting
 solvable/what-chief-factors-maximal-subgroups:
   aut/which-subgroups-every-symmetry-keep: grp.solvable.abelian-minimal-normal-prime-exponent uses grp.homs.characteristic-in-normal, and 1 more
   dimension-subgroups/when-p-group-vector-space: grp.solvable.abelian-minimal-normal-prime-exponent uses grp.pgroups.elementary-abelian, and 1 more
@@ -222,10 +230,10 @@ nilpotent/what-commutators-commutators-obey:
   group-laws/why-may-brackets-forgotten: grp.nilpotent.class-two-identities uses grp.foundations.laws-of-exponents, and 1 more
   subgroups/what-set-elements-generate: grp.nilpotent.commutator-subgroup-basics uses grp.foundations.generated-subgroup, and 1 more
 nilpotent/what-normal-nilpotent-subgroups-generate:
-  aut/what-conjugations-contribute: grp.nilpotent.fitting-of-frattini-free uses grp.homs.n-over-c, and 1 more
   aut/which-subgroups-every-symmetry-keep: grp.nilpotent.fitting-centralises-chief-factors uses grp.homs.centre-characteristic, and 2 more
   homs/dividing-out-the-kernel: grp.nilpotent.fitting-of-frattini-free uses grp.homs.first-isomorphism, and 1 more
   minimal-normal/why-minimal-normal-subgroup-power: grp.nilpotent.fitting-centralises-chief-factors uses grp.series.minimal-normal-subgroups-commute, and 1 more
+  quotient-group/centralisers-and-normalisers: grp.nilpotent.fitting-of-frattini-free uses grp.homs.n-over-c, and 2 more
   quotient-group/testing-normality: grp.nilpotent.fitting-centralises-chief-factors uses grp.cosets.normal-intersection-and-product, and 2 more
   solvable/what-commutators-measure: grp.nilpotent.fitting-of-frattini-free uses grp.solvable.abelian-quotient-criterion, and 1 more
 nilpotent/what-may-left-out-every:
@@ -249,9 +257,9 @@ nilpotent/what-fixes-every-layer-chain:
   fixed-points/cauchy: grp.nilpotent.finite-chain-stability-prime-support uses grp.actions.cauchy, and 2 more
   fixed-points/congruence: grp.nilpotent.finite-chain-stability-prime-support uses grp.actions.fixed-point-congruence, and 1 more
 nilpotent/how-large-must-abelian-normal:
-  aut/what-conjugations-contribute: grp.nilpotent.abelian-normal-self-centralising uses grp.homs.n-over-c, and 1 more
   fibres/equal-cosets: grp.nilpotent.abelian-normal-self-centralising uses grp.cosets.lagrange, and 1 more
   homs/subgroups-of-a-quotient: grp.nilpotent.abelian-normal-self-centralising uses grp.homs.correspondence, and 2 more
+  quotient-group/centralisers-and-normalisers: grp.nilpotent.abelian-normal-complemented uses grp.cosets.normalising-product, and 2 more
 fg-abelian/how-matrix-describe-abelian-group:
   fg-abelian/what-subgroups-free-abelian-group: grp.abelian.aligned-bases uses grp.abelian.free-abelian-universal-property, and 2 more
   fg-abelian/when-two-lists-cyclic-groups: grp.abelian.generators-and-invariant-factors uses grp.abelian.invariant-factors, and 3 more
@@ -316,7 +324,8 @@ duality-ab/what-orthogonality-relations-for:
   duality-ab/how-many-characters-has-finite: grp.abelian.orthogonality-relations uses grp.abelian.character-extension
   several/what-commuting-operators-share: ana.finfourier.characters-basis uses lin.spectral.normal-commuting
 fusion/when-normal-complement-at-prime:
-  fibres/equal-cosets: grp.extensions.burnside-fusion uses grp.cosets.lagrange, and 2 more
+  fibres/equal-cosets: grp.extensions.burnside-fusion uses grp.cosets.lagrange, and 3 more
+  quotient-group/centralisers-and-normalisers: grp.extensions.burnside-fusion uses grp.cosets.centraliser-is-subgroup, and 2 more
   sylow/conjugacy: grp.extensions.burnside-fusion uses grp.sylow.conjugacy, and 2 more
 fusion/what-transfer-map-compute:
   coset-actions/every-transitive-action: grp.extensions.transfer uses grp.actions.coset-action, and 2 more
@@ -707,7 +716,9 @@ induction/what-characters-prove-about-groups:
   fibres/equal-cosets: grp.extensions.burnside-deduction-from-prime-power-classes uses grp.cosets.index-multiplicative
   fixed-points/conjugating-itself: grp.extensions.burnside-deduction-from-prime-power-classes uses grp.actions.class-size-is-centraliser-index, and 1 more
   induction/what-adjoint-restriction: grp.induction.frobenius-kernel uses grp.chars.frobenius
+  no-simple-order/characters: grp.extensions.burnside-deduction-from-prime-power-classes uses grp.extensions.prime-power-class, and 1 more
   solvable/which-groups-built-from-abelian: grp.extensions.burnside-deduction-from-prime-power-classes uses grp.solvable.closure-properties
+  solvable/which-orders-make-every-group: grp.extensions.burnside-deduction-from-prime-power-classes uses grp.solvable.solvable-orders-reduce-to-simple, and 1 more
   sylow/existence: grp.extensions.burnside-deduction-from-prime-power-classes uses grp.sylow.existence
 symmetric-reps/where-irreducible-ones-live:
   complete-reducibility/what-averaging-buy: grp.symmetric.branching uses grp.extensions.complete-reducibility, and 2 more
@@ -801,8 +812,7 @@ rank/how-rank-behave-under-sums:
   dimension/what-equal-dimension-buy: lin.rank.frobenius uses grp.linear.rank-nullity
 rank/how-rank-seen-without-choosing:
   determinant/why-there-only-one-alternating: lin.rank.minors uses lin.pivot.unit
-  elimination/no-solution: lin.rank.extension-field uses lin.systems.pivots-count-rank
-  elimination/same-form: lin.rank.extension-field uses ring.sets.elimination
+  elimination/how-many-solutions: lin.rank.extension-field uses lin.systems.pivots-count-rank
   rank/why-row-rank-column-rank: lin.rank.count uses lin.rank.row-is-column, and 1 more
 determinant/how-determinant-computed-cleverly:
   determinant/why-there-only-one-alternating: lin.exterior.adjugate uses lin.exterior.characterised, and 5 more
@@ -931,7 +941,7 @@ polynomials/when-two-polynomials-share-root:
   kill/polynomial-ring: ring.poly.field-independent uses ring.poly.induced, and 2 more
 polynomials/which-values-determine-polynomial:
   first-rings/what-can-said-from-one: ring.interpolation.lagrange uses ring.divisors.field, and 1 more
-  kill/polynomial-ring: ring.interpolation.value uses ring.poly.evaluation, and 1 more
+  kill/polynomial-ring: ring.interpolation.value uses ring.poly.evaluation, and 2 more
   polynomials/what-can-divided-when-coefficients: ring.interpolation.lagrange uses ring.poly.product-degree, and 2 more
 polynomials/what-can-divided-when-coefficients:
   unique-factorisation/how-division-with-remainder-make: ring.poly.field-failure uses ring.euclid.generator, and 1 more
@@ -1140,7 +1150,6 @@ separable/what-replaces-symmetry-when-there:
   separable/when-one-element-enough-generate: ring.differentials.separable uses fld.galois.primitive
 galois/why-nothing-lost-either-direction:
   galois/what-all-eighth-roots-unity: fld.fixing.bounds uses fld.fixing.rows, and 1 more
-  galois/what-group-automorphisms-fix: fld.galois.correspondence uses fld.galois.artin, and 1 more
 galois/what-common-all-such-reversals:
   adjoint-order/what-any-relation-between-two: cat.polarity.adjunction uses cat.polarity.dual, and 3 more
   order-laws/what-every-closed-family-sets: cat.adjunction.posets uses grp.order.galois-adjoints-preserve-bounds, and 3 more
@@ -2317,7 +2326,7 @@ orthogonal-polys/what-moments-determine:
 orthogonal-polys/where-should-one-sample-function:
   polynomials/which-values-determine-polynomial: ana.approx.chebyshev uses ring.interpolation.lagrange, and 1 more
 remainders/what-powers-modulo-n:
-  kill/polynomial-ring: nt.modular.linear-factors uses ring.poly.too-many, and 1 more
+  polynomials/which-values-determine-polynomial: nt.modular.linear-factors uses ring.poly.too-many, and 1 more
 remainders/how-many-solutions-must-there:
   cyclic/why-units-modulo-prime-cyclic: nt.finite-equations.diagonal uses grp.abelian.finite-subgroup-of-field-cyclic
   dimension/what-equal-dimension-buy: nt.finite-equations.stepanov uses grp.linear.rank-nullity
@@ -2571,7 +2580,7 @@ tilings/how-determinant-count-tilings:
 tilings/how-two-tilings-joined:
   dimension/how-one-basis-exchanged-for: comb.tilings.squares uses lin.dimension.complement
 closed-forms/how-machine-prove-identity:
-  elimination/no-solution: comb.hypergeometric.zeilberger uses lin.systems.pivots-count-rank
+  elimination/how-many-solutions: comb.hypergeometric.zeilberger uses lin.systems.pivots-count-rank
   series/which-tests-decide: comb.hypergeometric.wz uses ana.series.telescoping
 closed-forms/which-classical-sums:
   count-first/how-two-counts-one-thing: comb.hypergeometric.franel uses comb.count.vandermonde, and 2 more

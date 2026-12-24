@@ -1,10 +1,11 @@
 title: Uniform fibres
 question: Why is something counted the same number of times over every point?
 answer: >-
-  Because one subgroup moves each fibre about, freely and leaving nothing out. In every formula with a quotient in it,
-  a map leaves a set on which a group acts, and what is counted over a point is a fibre of that map. For Lagrange the
-  subgroup is $H$, for an orbit it is the stabiliser $G_x$, for a product of subgroups it is $H \cap K$. A fibre is
-  therefore a copy of a subgroup that has lost its identity, and its size is the number one divides by.
+  Because one subgroup moves each fibre about, freely and leaving nothing out. This is shown here for three maps, and
+  only for the points that are reached. For the map from $G$ to the cosets of $H$ the subgroup is $H$, for the map to
+  an orbit it is the stabiliser $G_x$, and for multiplying two subgroups it is $H \cap K$. A fibre is therefore a copy
+  of a subgroup that has lost its identity, and in the finite case its size is the number one divides by. A quotient
+  in a formula suggests such a map, but does not yet give one.
 belongs: >-
   A reading belongs if its subject is a fibre of a map made from a group: why the fibres are alike, what a fibre is, or
   what remains when they cannot be counted. Sums over unequal fibres belong to orbit counting and to double cosets
@@ -15,15 +16,18 @@ readings:
     role: spine
     exists: dev.grp.cosets.lagrange.equal-cosets
     answer: >-
-      Multiplication by $g$ carries $H$ onto $gH$ and can be undone, so every coset is a copy of $H$. That the copies
-      do not overlap is the other half, and it is where $H$ must be a subgroup.
+      Multiplication by $g$ carries $H$ onto $gH$ and can be undone, so every coset is a copy of $H$. This half is
+      true for any subset. That two copies are equal or do not meet is the other half, and there one uses that $H$ is
+      a subgroup.
     opening: >-
       The multiples of three slide along the number line and only three sets ever appear. In $S_3$, a far less orderly
       group, the same happens with $\lbrace e, (1\,2) \rbrace$.
     able:
-      - prove Lagrange's theorem, and say which half of the proof fails for a subset that is not a subgroup
+      - prove Lagrange's theorem, and say what becomes of each half of the proof for a subset that is not a subgroup, such as the odd integers
       - decide from $a^{-1}b$ alone whether $aH$ and $bH$ are the same coset
       - explain why a divisor of $|G|$ need not be the order of a subgroup
+    needs:
+      subgroups/how-one-test-for-subgroup: What a subgroup is, and how one is recognised.
     atoms: [grp.cosets.cosets-same-size, grp.cosets.coset-equality, grp.cosets.left-cosets-partition, grp.order.uniform-fibres,
       grp.cosets.lagrange, grp.cosets.index-multiplicative]
     shows:
@@ -57,7 +61,7 @@ readings:
     atoms: [grp.actions.transporter-is-coset, grp.actions.transporter-is-right-coset, grp.actions.orbit-stabiliser-bijection,
       grp.actions.homomorphism-as-orbit-map]
     shows:
-      terms: [grp.actions.stabiliser]
+      terms: [grp.actions.action, grp.actions.stabiliser]
       proofs: [grp.actions.transporter-is-coset.proof-translate-back, grp.actions.orbit-stabiliser.proof-coset-bijection]
       examples: [grp.actions.false-monoid-orbit-stabiliser.witness]
     leaves:
@@ -121,8 +125,9 @@ readings:
     role: spine
     exists: dev.grp.cosets.product-formula.without-finiteness
     answer: >-
-      The matching of cosets survives: $h(H \cap K) \mapsto hK$ is one to one in every group. Read with indices it gives
-      $[H : H \cap K] \le [G : K]$, and equality means $HK = G$ only while the indices are finite.
+      The matching of cosets survives: $h(H \cap K) \mapsto hK$ is one to one in every group. The fibres of the
+      multiplication are still copies of $H \cap K$. What fails is dividing by an infinite number. Read with indices,
+      the matching gives $[H : H \cap K] \le [G : K]$, and equality means $HK = G$ only while the indices are finite.
     opening: >-
       Put $6\mathbb{Z}$ and $10\mathbb{Z}$ into the product formula. Every number on the page becomes infinite, and yet
       something true about $2\mathbb{Z}$ and $30\mathbb{Z}$ is still in sight.
@@ -134,7 +139,7 @@ readings:
       fibres/equal-cosets: Indices multiply along a chain of subgroups.
       fibres/product-size: The matching is the first half of the proof given there.
     helps:
-      fibres/ambiguity: It shows the other proofs of the formula, which do not survive.
+      fibres/ambiguity: The fibres are matched there, and that proof never counts.
     atoms: [grp.cosets.index-of-intersection, grp.cosets.index-of-intersection-equality, grp.cosets.index-of-intersection-onto]
     shows:
       proofs: [grp.cosets.index-of-intersection.proof-inject-cosets, grp.cosets.index-of-intersection-equality.proof-onto-pairs]
@@ -147,16 +152,17 @@ readings:
       index/multiply-and-meet: The bound is applied again and again, to several subgroups at once.
 
   - id: origin
-    question: What is a set on which a group acts without an origin?
+    question: What is left of a group when its identity is forgotten?
     role: bridge
-    joins: [basis]
     exists: dev.grp.actions.torsors.fibre-of-multiplication
+    joins: [basis]
     answer: >-
-      It is a copy of the group in which no element is entitled to be the identity. Choose any point as origin and it
-      becomes the group; two choices differ by one element. Differences make sense before any choice, positions do not.
+      A set that is not empty, on which the group acts so that exactly one element carries any point to any other.
+      Such a set is called a torsor. Choose any point as origin and it becomes the group. Two choices differ by one
+      element. Differences make sense before any choice, positions do not.
     opening: >-
-      The ways of writing $g$ as $hk$ are as many as the elements of $H \cap K$, and look like it from each of
-      themselves. But the set has no identity, and it is a coset in $H \times K$ only when $H \cap K$ is abelian.
+      The ways of writing $g$ as $hk$ are as many as the elements of $H \cap K$, and look alike from each of
+      themselves. Is this set a coset of some subgroup of $H \times K$?
     able:
       - recognise a torsor among cosets, transporters, solutions of a linear equation and ordered bases
       - turn a torsor into a group by choosing an origin, and say what changes with the choice
@@ -191,6 +197,7 @@ readings:
       - prove that a maximal subgroup which permutes with its conjugates is normal
     needs:
       fibres/product-size: It asks when $HK$ is a subgroup, and answers with $HK = KH$.
+      quotient-group/blocks-that-multiply: What it means that a subgroup is normal.
     atoms: [grp.cosets.permutable-subgroups, grp.cosets.dedekind-law, grp.cosets.modular-identity-for-permuting-subgroups,
       grp.cosets.dedekind-cancellation, grp.cosets.dedekind-intermediate, grp.cosets.maximal-permutable-normal]
     shows:
@@ -225,12 +232,12 @@ readings:
     shows:
       terms: [grp.cosets.transversal]
       proofs: [grp.cosets.transversal-product.proof-unique-factorisation, grp.cosets.product-through-transversals.proof-factor-in-h]
-      examples: [grp.cosets.eg-transversals-v4-a4-s4]
+      examples: [grp.cosets.eg-transversals-v4-a4-s4, grp.products.eg-which-transversals-are-subgroups]
     leaves:
       grp.cosets.intersection-of-cosets: The cosets of $H \cap K$ are the meetings of cosets, used in the reading on remainders.
       grp.cosets.conjugate-of-coset: A rule of computation.
       grp.cosets.factorisation-reverses: A remark on $G = HK$.
       grp.order.transversal-section-correspondence: The same choice for any partition.
     leads:
-      complements/complement: A transversal that is a subgroup is a complement, and that is a rare gift.
+      complements/complement: If the subgroup divided out is normal, a transversal that is a subgroup is a complement, and that is a rare gift.
       cocycle/what-section-fail-by: The carry is what the choice leaves behind.

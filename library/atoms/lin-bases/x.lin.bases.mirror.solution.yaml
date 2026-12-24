@@ -16,7 +16,7 @@ body: |-
   *Step 2.* In the standard basis the matrix of $T$ is $\frac15\begin{pmatrix}-3&4\\4&3\end{pmatrix}$. Let $P=\begin{pmatrix}1&2\\2&-1\end{pmatrix}$, with the columns $u$ and $w$. Then $P^2=5I$, so $P^{-1}=\frac15P$. By [[lin.bases.change]] $D=P^{-1}AP$ for the matrix $A$ that we look for. So
   $$A=PDP^{-1}=\tfrac15\begin{pmatrix}1&-2\\2&1\end{pmatrix}\begin{pmatrix}1&2\\2&-1\end{pmatrix}=\tfrac15\begin{pmatrix}-3&4\\4&3\end{pmatrix}.$$
 
-  *Step 3.* We have $T(1,0)=(-\frac35,\frac45)$ and $T\circ T=\mathrm{id}$. The first is the first column of $A$. We have $D^2=I$ at sight. For the other matrix, $(-3)^2+4^2=25$ and $-3\cdot4+4\cdot3=0$, so $A^2=I$. $\blacksquare$
+  *Step 3.* We have $T(1,0)=(-\frac35,\frac45)$ and $T\circ T=\mathrm{id}$. The first is the first column of $A$. We have $D^2=I$ at sight. For the other matrix, $(-3)^2+4^2=4^2+3^2=25$ and $-3\cdot4+4\cdot3=0$, and the two factors $\frac15$ give $\frac1{25}$. So $A^2=I$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -43,3 +43,9 @@ steps:
 - id: s3
   output: We have $T(1,0)=(-\frac35,\frac45)$ and $T\circ T=\mathrm{id}$.
   title: Twice
+lean:
+  path: lean/Arche/Lessons/First/L1Bases/Matrices.lean
+  declaration: Arche.Lessons.First.L1Bases.Matrices.mirror
+  scope: 'All answers (a), (b) and (c), by the steps of the prose: u and w form a basis, P² = 5I, A = PDP⁻¹ from
+    the change of basis, and T∘T = id from both matrices. Also that exactly one linear map T has the given values;
+    that it is the geometric reflection at the line is not formalised.'

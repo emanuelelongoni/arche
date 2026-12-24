@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* If $k<n$, then a subspace can be inserted or added, and so there are chains with $k=n$. If $U_0\ne\{0\}$, add $\{0\}$. If $U_k\ne V$, add $V$. Otherwise the dimension grows from $0$ to $n>k$ in the $k$ steps from $U_0$ to $U_k$, so in some step from $U_{i-1}$ to $U_i$ by at least $2$. Complete a basis of $U_{i-1}$ to a basis of $U_i$, by [[lin.bases.finite-selection]], and insert the span of the basis of $U_{i-1}$ with one of the new vectors. Its dimension lies strictly between the two. Starting with the chain that consists of $\{0\}$ alone one reaches $k=n$.
 
-  *Step 3.* If $V$ has no finite basis, then there are independent vectors $u_1,u_2,u_3,\ldots$, and the spans of $u_1,\ldots,u_k$ for $k=0,1,2,\ldots$ form a chain without end. If $u_1,\ldots,u_k$ are chosen, they do not span $V$, since they would be a finite basis. By [[lin.coords.adjoin]] any vector outside their span can be the next one. It shows that the next span is larger. $\blacksquare$
+  *Step 3.* If $V$ has no finite basis, then there are independent vectors $u_1,u_2,u_3,\ldots$, and the spans of $u_1,\ldots,u_k$ for $k=0,1,2,\ldots$ form a chain without end. If $u_1,\ldots,u_k$ are chosen, they do not span $V$, since they would be a finite basis. By [[lin.coords.adjoin]] any vector outside their span can be the next one. Since it is not in the span of $u_1,\ldots,u_k$, the next span is larger. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -55,3 +55,10 @@ hypotheses:
   - s1
   - s2
   note: This is part (a).
+lean:
+  path: lean/Arche/Lessons/First/L1Dimension/Dimension.lean
+  declaration: Arche.Lessons.First.L1Dimension.Dimension.chains
+  scope: Parts (a) and (b). A chain that is too short is refined by {0}, by V, or by a subspace between two members
+    whose dimensions differ by at least 2, and the longer chain contains the old one in its order. In (b) the independent
+    sequence and its endless chain of spans are constructed as in the prose. The completion of a basis of a subspace
+    is taken from Mathlib.

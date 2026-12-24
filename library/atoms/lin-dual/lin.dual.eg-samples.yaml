@@ -2,7 +2,7 @@ id: lin.dual.eg-samples
 kind: example
 cluster: lin-dual
 status: draft
-title: Every linear measurement of a polynomial is a weighted sum of samples
+title: On polynomials of bounded degree every linear measurement is a weighted sum of samples
 gist: The values at n points form a basis of the functionals on polynomials of low degree, and Simpson's rule is
   an instance.
 body: |-
@@ -35,3 +35,11 @@ parts:
   title: Samples as a basis
 - id: an-integral-from-three-samples
   title: An integral from three samples
+lean:
+  path: lean/Arche/Lessons/First/L1Dual/Examples.lean
+  declaration: Arche.Lessons.First.L1Dual.Examples.eg_samples
+  scope: For any field and any n different points the samples are independent and span the dual of the polynomials
+    of degree less than n, which has dimension n; the weights exist, are unique and equal f(p_j). For the integral
+    of a real polynomial from 0 to 1 the three equations and their only solution are derived, and Simpson's rule
+    is proved for every real polynomial of degree at most 3. That values can be prescribed, which the prose cites,
+    is taken from Mathlib's Lagrange basis.

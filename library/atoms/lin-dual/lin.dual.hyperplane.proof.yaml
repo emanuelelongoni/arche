@@ -51,7 +51,14 @@ steps:
   output: If $\ker f=\ker g$, then $g=cf$ with $c\ne0$.
   title: Equal kernels
 hypotheses:
-- hypothesis: $f\ne0$ and $g\ne0$.
+- hypothesis: $f\ne0$.
   used_in:
   - s1
   - s4
+  note: In the last step $g\ne0$ follows from $\ker g=\ker f$.
+lean:
+  path: lean/Arche/Lessons/First/L1Dual/Functionals.lean
+  declaration: Arche.Lessons.First.L1Dual.Functionals.hyperplane
+  scope: The equivalence of (i), (ii) and (iii), proved in the circle of the prose, and part (b) in both directions.
+    Dimension 1 is stated with Mathlib's finrank, which is 0 for infinite dimension, so the value 1 means dimension
+    1.

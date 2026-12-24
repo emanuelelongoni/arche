@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* We have $m\le n$. Suppose that $m>n$ and write $u_j=\sum_ia_{ij}w_i$. By the first step there is $x\ne0$ with $\sum_ja_{ij}x_j=0$ for all $i$. Then $\sum_jx_ju_j=\sum_i\bigl(\sum_ja_{ij}x_j\bigr)w_i=0$. So the $u_j$ are not independent.
 
-  *Step 3.* There are $n-m$ vectors among the $w_i$ that together with the $u_j$ span $V$. Go through $w_1,\ldots,w_n$ and add each to the list $u_1,\ldots,u_m$ if it is not in the span of the list so far. By [[lin.coords.adjoin]] the list stays independent. In the end its span contains all $w_i$, so it is $V$. By the second step the list has at most $n$ members, so at most $n-m$ of the $w_i$ were added. If they are fewer, add any others. $\blacksquare$
+  *Step 3.* There are $n-m$ vectors among the $w_i$ that together with the $u_j$ span $V$. Go through $w_1,\ldots,w_n$ and add each to the list $u_1,\ldots,u_m$ if it is not in the span of the list so far. By [[lin.coords.adjoin]] the list stays independent. In the end its span contains all $w_i$, so it is $V$. By the second step the list has at most $n$ members, so at most $n-m$ of the $w_i$ were added. If they are fewer, add any others. The last sentence of the statement follows from (a): an independent family with more than $n$ members would contain $n+1$ independent vectors, and for two finite bases (a) can be used in both directions. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -61,3 +61,9 @@ hypotheses:
   used_in:
   - s1
   note: One divides by a coefficient to remove an unknown.
+lean:
+  path: lean/Arche/Lessons/First/L1Dimension/Exchange.lean
+  declaration: Arche.Lessons.First.L1Dimension.Exchange.steinitz_by_equations
+  scope: 'The same statement by the second route: n homogeneous equations in m > n unknowns have a nonzero solution,
+    by induction on n and elimination of one unknown; this gives (a), and (b) follows by going through the w_i and
+    padding. No exchange and no result of Mathlib on the sizes of independent and spanning families is used.'

@@ -3,8 +3,8 @@ kind: example
 cluster: lin-factor
 status: draft
 title: The rank of a table of sums
-gist: However large the table of all sums is, it has rank two, and the table of the squares of the sums has rank
-  three.
+gist: From size three on the table of all sums has rank two, however large it is, and the table of the squares of
+  the sums has rank three.
 body: |-
   *Products*
 
@@ -22,7 +22,7 @@ body: |-
 
   *What the rank says*
 
-  A table with a million entries that has rank $3$ is known from three columns and three rows of numbers. The rank counts how many products of a function of $i$ and a function of $j$ must be added.
+  A table with a million entries that has rank $3$ is the product of a matrix with three columns and a matrix with three rows. So it is known from these much shorter lists of numbers. The rank counts how many products of a function of $i$ and a function of $j$ must be added.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -43,3 +43,11 @@ parts:
   title: Squares of sums
 - id: what-the-rank-says
   title: What the rank says
+lean:
+  path: lean/Arche/Lessons/First/L1Rank/Examples.lean
+  declaration: Arche.Lessons.First.L1Rank.Examples.tables
+  scope: 'For every n ≥ 3 the three rational tables have the factorisations written in the prose and the ranks 1,
+    2 and 3; the lower bounds come from the first two rows and from the elimination in the 3 by 3 corner. The closing
+    remark is formalised as: over any field a table has rank at most k exactly if it is a sum of k products of a
+    function of i and a function of j, so the three columns and three rows of numbers are read as the two factors,
+    not as columns and rows of the table itself.'

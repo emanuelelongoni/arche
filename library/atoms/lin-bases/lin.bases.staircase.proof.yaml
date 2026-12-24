@@ -7,7 +7,7 @@ gist: The highest degree in a combination cannot cancel, and in a given polynomi
 body: |-
   *The idea*
 
-  Let $a_n\ne0$ be the coefficient of $x^n$ in $p_n$. Only $p_n$ and later polynomials contain $x^n$ or a higher power.
+  Let $a_n\ne0$ be the coefficient of $x^n$ in $p_n$. The polynomials $p_0,\ldots,p_{n-1}$ contain neither $x^n$ nor a higher power.
 
   *The argument*
 
@@ -41,8 +41,15 @@ hypotheses:
 - hypothesis: $K$ is a field.
   used_in:
   - s1
-  note: The leading coefficient of $p_n$ is inverted.
+  - s2
+  note: The leading coefficient of $p_n$ is inverted, and a product of two nonzero coefficients is not zero.
 - hypothesis: $p_n$ has degree $n$ for every $n$.
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/First/L1Bases/Families.lean
+  declaration: Arche.Lessons.First.L1Bases.Families.staircase
+  scope: Both claims, for K[x] and for the space of the polynomials of degree less than n, over any field. Spanning
+    is the induction that removes the highest term, and independence looks at the coefficient at the greatest index
+    with a nonzero coefficient, as in the prose.

@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $k<m$ and $V$ is spanned by $u_1,\ldots,u_k$ and a set $W$ of vectors $w_i$, then $W$ is not empty, and $V$ is spanned by $u_1,\ldots,u_{k+1}$ and $W$ without one of its members. The vector $u_{k+1}$ is a combination of $u_1,\ldots,u_k$ and vectors of $W$. It is not a combination of $u_1,\ldots,u_k$ alone, because the $u$ are independent. Add the members of $W$ to $u_1,\ldots,u_k$ one after another, and let $w$ be the first one after which $u_{k+1}$ is in the span. By [[lin.exchange.one]] $w$ is in the span of $u_{k+1}$, of $u_1,\ldots,u_k$ and of the members of $W$ before $w$. So $w$ can be left out if $u_{k+1}$ is put in.
+  *Step 1.* If $k<m$ and $V$ is spanned by $u_1,\ldots,u_k$ and the $w_i$ with $i$ in a set $W$ of indices, then $W$ is not empty, and $V$ is spanned by $u_1,\ldots,u_{k+1}$ and the $w_i$ with $i$ in $W$ without one of its members. The vector $u_{k+1}$ is a combination of $u_1,\ldots,u_k$ and the $w_i$ with $i\in W$. It is not a combination of $u_1,\ldots,u_k$ alone, because the $u$ are independent. Add these $w_i$ to $u_1,\ldots,u_k$ one after another, and let $w$ be the first one after which $u_{k+1}$ is in the span. By [[lin.exchange.one]] $w$ is in the span of $u_{k+1}$, of $u_1,\ldots,u_k$ and of the $w_i$ that were added before $w$. So $w$ can be left out if $u_{k+1}$ is put in.
 
-  *Step 2.* For every $k\le m$ we have $k\le n$, and $V$ is spanned by $u_1,\ldots,u_k$ and $n-k$ of the vectors $w_1,\ldots,w_n$. For $k=0$ this is the assumption. If it holds for some $k<m$, then the first step shows that $n-k$ is not $0$, and it gives the claim for $k+1$. For $k=m$ this is (a) and (b). $\blacksquare$
+  *Step 2.* For every $k\le m$ we have $k\le n$, and $V$ is spanned by $u_1,\ldots,u_k$ and $n-k$ of the vectors $w_1,\ldots,w_n$. For $k=0$ this is the assumption. If it holds for some $k<m$, then the first step shows that $n-k$ is not $0$, and it gives the claim for $k+1$. For $k=m$ this is (a) and (b). An independent family with more than $n$ members, finite or not, would contain $n+1$ independent vectors, against (a). For two finite bases use (a) in both directions. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -31,8 +31,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: If $k<m$ and $V$ is spanned by $u_1,\ldots,u_k$ and a set $W$ of vectors $w_i$, then $W$ is not empty,
-    and $V$ is spanned by $u_1,\ldots,u_{k+1}$ and $W$ without one of its members.
+  output: If $k<m$ and $V$ is spanned by $u_1,\ldots,u_k$ and the $w_i$ with $i$ in a set $W$ of indices, then $W$
+    is not empty, and $V$ is spanned by $u_1,\ldots,u_{k+1}$ and the $w_i$ with $i$ in $W$ without one of its members.
   title: One exchange
 - id: s2
   output: For every $k\le m$ we have $k\le n$, and $V$ is spanned by $u_1,\ldots,u_k$ and $n-k$ of the vectors $w_1,\ldots,w_n$.
@@ -46,3 +46,10 @@ hypotheses:
 - hypothesis: $u_1,\ldots,u_m$ are independent.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/First/L1Dimension/Exchange.lean
+  declaration: Arche.Lessons.First.L1Dimension.Exchange.steinitz_by_exchange
+  scope: 'Parts (a) and (b) and both consequences, by exchanging one vector at a time: the members of W are added
+    one after another up to the first one that brings u_(k+1) into the span, and lin.exchange.one lets it go. The
+    chosen w_i are given by a set of n - m indices, so a vector that occurs twice in the list counts twice. The
+    last consequence is proved for an independent family with any index set.'

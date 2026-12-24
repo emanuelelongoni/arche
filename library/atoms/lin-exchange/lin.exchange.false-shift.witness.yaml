@@ -15,7 +15,7 @@ body: |-
 
   *Where the proof breaks*
 
-  The image $W$ of $T$ is a copy of $V$ and has a basis of the same size, but $W\ne V$. In finite dimension a subspace of the same dimension is the whole space, because the numbers $n$ and $n+1$ are different. An infinite set does not change its size if one element is added.
+  The image $W$ of $T$ is a copy of $V$ and has a basis of the same size, but $W\ne V$. In finite dimension $n$ a proper subspace with a basis of $n$ vectors would leave room for one more independent vector, and $n+1$ independent vectors do not fit. An infinite set does not change its size if one element is added.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -35,3 +35,10 @@ parts:
   title: The other direction
 - id: where-the-proof-breaks
   title: Where the proof breaks
+lean:
+  path: lean/Arche/Lessons/First/L1Dimension/Examples.lean
+  declaration: Arche.Lessons.First.L1Dimension.Examples.false_shift
+  scope: 'Over every field the claim is false, with the shift T of the finitely supported sequences as witness.
+    Also formalised: all sentences on S, S∘T and T∘S, that the image of T is a proper subspace isomorphic to V with
+    a basis of the same size, and that an infinite set keeps its size when one element is added. The remark on finite
+    dimension is lin.exchange.subspace and is not repeated.'

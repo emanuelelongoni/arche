@@ -35,6 +35,8 @@ The garden, the developments, the inquiries and the chapters are made at build; 
 
 **A third tree** needs no code: an entry in `trees` (with `chapters` if it has an index like that of `library/index/R`, and `overview` for the document whose table the roots cite), and its inquiries with `tree` and `map`. Without a `place` an inquiry is put in tiers by what it needs, which is orderly and not beautiful.
 
+**Names of families.** `data/subjects.json` names the subjects, by the first part of a cluster's id, and those families whose cluster is not named as a reader would say it. A new cluster needs nothing: it stands under its subject with a name made from its own (`top-knots` becomes "Knots"), and a line there gives it a better one.
+
 ## Checks
 
 ```sh

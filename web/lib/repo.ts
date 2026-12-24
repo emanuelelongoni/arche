@@ -36,6 +36,7 @@ export interface Atom {
   requires?: { atom: string; capability?: string; reason?: string }[];
   relations?: { relation: string; target: string; reason?: string }[];
   lean?: LeanRecord;
+  source?: { path?: string; first?: number };
   details?: { name?: string };
 }
 
@@ -58,6 +59,7 @@ export const kindName = (k: string) => KIND[k] ?? k.charAt(0).toUpperCase() + k.
 interface Store {
   titled?: { id: string; kind: string; title: string }[];
   paths?: Map<string, string>;
+  families?: Map<string, string[]>;
   atoms: Map<string, Atom | null>;
   links?: Links;
   pack?: Pack | null;
@@ -141,6 +143,19 @@ function atomPaths(): Map<string, string> {
     }
   }
   return store.paths;
+}
+
+/** The atoms of each cluster. Only where the library itself is. */
+export function familyIds(): Map<string, string[]> {
+  if (store.families) return store.families;
+  const out = (store.families = new Map<string, string[]>());
+  for (const [id, file] of atomPaths()) {
+    const cluster = path.basename(path.dirname(file));
+    const list = out.get(cluster);
+    if (list) list.push(id);
+    else out.set(cluster, [id]);
+  }
+  return out;
 }
 
 export const hasAtom = (id: string) => (pack()?.places ?? atomPaths()).has(id);

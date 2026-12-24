@@ -1,0 +1,26 @@
+id: lin.nearest.cauchy-schwarz
+kind: statement
+cluster: lin-nearest
+status: draft
+title: The inequality of Cauchy and Schwarz
+gist: The absolute value of an inner product is at most the product of the lengths, and this makes the length obey
+  the triangle inequality.
+body: |-
+  Let $V$ be an inner product space over $\mathbb R$ or $\mathbb C$, of any dimension, and let $v,w\in V$.
+
+  (a) $|\langle v,w\rangle|\le\|v\|\,\|w\|$. Equality holds if and only if $v$ and $w$ are dependent.
+
+  (b) $\|v+w\|\le\|v\|+\|w\|$.
+
+  (c) With the distance $d(v,w)=\|v-w\|$ we have $d(u,w)\le d(u,v)+d(v,w)$ for all $u,v,w\in V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.rail.inner
+  capability: read
+  reason: Know inner products over the real and the complex numbers.
+- atom: lin.rail.length
+  capability: read
+  reason: Know the length of a vector.

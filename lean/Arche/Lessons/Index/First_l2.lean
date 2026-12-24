@@ -8,6 +8,15 @@ import Arche.Lessons.First.L2Invariant.Existence
 import Arche.Lessons.First.L2Invariant.Flag
 import Arche.Lessons.First.L2Invariant.Matrices
 import Arche.Lessons.First.L2Invariant.Multiplicity
+import Arche.Lessons.First.L2Nearest.Forms
+import Arche.Lessons.First.L2Nearest.Lengths
+import Arche.Lessons.First.L2Nearest.NoNearest
+import Arche.Lessons.First.L2Nearest.Polynomials
+import Arche.Lessons.First.L2Nearest.Projection
+import Arche.Lessons.First.L2Nearest.PseudoInverse
+import Arche.Lessons.First.L2Nearest.Pythagoras
+import Arche.Lessons.First.L2Nearest.SelfPerp
+import Arche.Lessons.First.L2Nearest.Traces
 import Arche.Lessons.First.L2Volume.Basics
 import Arche.Lessons.First.L2Volume.Division
 import Arche.Lessons.First.L2Volume.Examples

@@ -2,176 +2,145 @@
 id: dev.grp.actions.smallest-prime-index.image-or-orbits
 title: Why is a subgroup of smallest prime index normal?
 status: draft
-commission: the entry "smallest-prime" in docs/vision/maps/coset-actions.md (inquiry "coset actions", issue 583, the spine)
+commission: smallest-prime in docs/proposals/levels/designs/index.yaml
 checks: dev.grp.actions.smallest-prime-index.image-or-orbits/checks/
 purpose: >-
-  For a reader who knows that a subgroup of index 2 is normal and has met the action of a group
-  on the cosets of a subgroup: what takes the place of 2 at a larger index. In a finite group a
-  subgroup whose index is the smallest prime dividing the order is normal. The theorem is proved
-  twice on the one action, first by the order of the group of permutations that the subgroup
-  produces and then by the sizes of its orbits. Each proof is run where the hypothesis fails,
-  the two are compared, and the first is used as a method at an index that is not a prime.
+  For a reader who knows that index two forces normality and has bounded the core of a subgroup by its index: what the
+  smallest prime dividing the order has in common with two, proved once by the orbits of the subgroup on its own cosets
+  and once by the size of its core, and what each proof shows.
 assumes:
-  - {atom: grp.actions.n-factorial, capability: state}
-  - {atom: grp.actions.coset-action, capability: read}
-  - {atom: grp.cosets.lagrange, capability: apply}
+  - {atom: grp.actions.left-coset-action-transitive, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
-  - {atom: grp.actions.orbits-partition, capability: apply}
-  - {atom: grp.cosets.index-two-normal, capability: state}
-  - {atom: grp.cosets.normal-subgroup, capability: read}
-  - {atom: grp.cosets.coset-equality, capability: apply}
-  - {atom: grp.cosets.index, capability: read}
-  - {atom: grp.cosets.double-coset, capability: read}
-  - {atom: grp.cosets.product-formula, capability: apply}
+  - {atom: grp.actions.coset-stabiliser-core-factorial-index, capability: apply}
+  - {atom: grp.cosets.core, capability: apply}
+  - {atom: grp.cosets.normal-subgroup, capability: apply}
+  - {atom: grp.cosets.index-multiplicative, capability: apply}
+  - {atom: grp.cosets.lagrange, capability: apply}
+  - {atom: grp.permutations.a4-no-subgroup-of-order-6, capability: state}
 ---
 
-A subgroup of index $2$ is normal. You have met this, and it is worth a second look, because the reason usually given for it cannot be repeated at any other index.
-
-::atom grp.cosets.index-two-normal
-
-The reason is in the first conclusion. There is only one place for a second coset to be: a left coset other than $H$ is the complement of $H$, and so is a right coset other than $H$. With three cosets the complement of $H$ is made of two left cosets, and there is more than one way to cut a set in two. So the argument gives nothing at index $3$. That does not yet show that the conclusion fails there. Try it in $S_3$.
+A subgroup of index two is always normal. A subgroup of index three need not be.
 
 ::check check-01
 
-::atom grp.actions.false-prime-index-is-normal
+And yet, in a group of order $15$ every subgroup of index three is normal, and the same is true in a group of order $45$. What is different there?
 
-So a prime index is not enough, and yet the prime $2$ is. The question of this development is what $2$ has that $3$ lacked in $S_3$. For finite groups the answer will be that $2$, when it divides the order of a group, is the smallest prime that does, and that $3$ was not the smallest prime dividing the order of $S_3$; and the way to that answer is a proof for index $2$ that does not count the complement.
+## Where can the other cosets go?
 
-## 1. Index two, by an action
+Let $H$ be a subgroup of $G$, and let only the elements of $H$ move the left cosets of $H$. The coset $H$ stays where it is. What do the others do?
 
-A group $G$ acts on the set of left cosets of a subgroup $H$ by left multiplication, $x \cdot yH = xyH$. The kernel of this action, the set of elements that move no coset, is a normal subgroup of $G$. The theorem on index $2$ has a proof that uses nothing else.
+:::pause
+Suppose that $H$ moves none of them: $haH = aH$ for every $h$ in $H$ and every $a$ in $G$. What does this say about $H$?
++++
+The equation $haH = aH$ says that $a^{-1}ha$ lies in $H$. If this holds for all $h$ and $a$, then $H$ is normal. And one can read it backwards.
+:::
 
-The proof below was written as the third of three proofs of that theorem, and its heading and one phrase show it. "Part 2" is the second conclusion above. What it takes from "Proof A" is that $H$ has two left cosets, $H$ and $G \setminus H$, which is in the first conclusion above.
+:::atom grp.actions.normality-on-the-coset-space | Normality, seen on the cosets
+A subgroup $H$ of $G$ is normal exactly when every element of $H$ leaves every left coset of $H$ in its place.
+:::
 
-::atom grp.cosets.index-two-normal.proof-action-on-the-two-cosets
+Now look at index two again. There is $H$, which stays, and one other coset. It has nowhere to go. So $H$ is normal.
 
-Find the sentence that used the number two. It is the last but one of the paragraph headed "$H \subseteq N$": a permutation of a two-point set that fixes one point must fix the other. The rest would read the same at any index. If $x$ moves no coset then $xH = H$ and $x \in H$; and an element $h$ of $H$ fixes the coset $H$, since $hH = H$.
-
-So let $H$ have $p$ cosets. An element of $H$ fixes one of them and permutes the other $p - 1$, and $H$ is the kernel, and so is normal, exactly when no element of $H$ moves any of those $p - 1$ cosets. When $p = 2$ there is one coset left and nowhere to move it. When $p > 2$ something must be known that prevents the movement, and there are two things to measure: the group of permutations of the $p - 1$ cosets that the elements of $H$ produce, and the orbits into which $H$ sorts those cosets. Each measurement gives a proof of one theorem.
-
-## 2. The theorem
-
-::atom grp.actions.smallest-prime-index
-
-::check check-02
-
-The theorem on index $2$ asked nothing of $G$. This one speaks of $|G|$, and so of a finite group. For a given group it speaks of one index only.
-
-::check check-03
-
-Before the proofs, here is the case we started from, seen as a case of the theorem.
-
-::atom tech.use-the-smallest-prime-divisor.eg-index-two
-
-## 3. First proof: the permutations that the subgroup produces
-
-Let $N$ be the kernel of the action of $G$ on the cosets of $H$. The study of that action (`grp.actions.n-factorial`) found that $N$ is the core of $H$.
-
-::atom grp.cosets.core
-
-So $N$ is a normal subgroup of $G$ inside $H$, and $H$ is normal exactly when $H = N$: if $H = N$ then $H$ is normal because $N$ is, and if $H$ is normal then $H$ is a normal subgroup of $G$ contained in $H$, so it lies in the largest such, which is $N$. The same study bounded the distance from $H$ down to $N$.
-
-::atom grp.actions.coset-stabiliser-core-factorial-index
-
-The second paragraph of that statement says where $n - 1$ comes from. It is worth saying what the number $[H : N]$ counts. Two elements $h$ and $h'$ of $H$ permute the cosets of $H$ in the same way exactly when $h^{-1}h'$ moves no coset, that is, when $h^{-1}h' \in N$, that is, when $hN = h'N$. So $[H : N]$ is the number of different permutations of the cosets that the elements of $H$ produce. This is the first of the two measurements.
-
-Try the statement at small indices. For $n = 2$ it says that $[H : N]$ divides $1! = 1$. So $H = N$, which is normal: the theorem on index $2$ once more, and still for any group, since the statement asks only that the index be finite. For $n = 3$ it says that $[H : N]$ divides $2$, so that $[H : N]$ is $1$ or $2$. In $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ it is $2$: the first check found a conjugate of $H$ other than $H$, and two different subgroups of order $2$ have only $e$ in common, so $N = \lbrace e \rbrace$.
-
-What could exclude the value $2$? Suppose that $G$ is finite. By Lagrange's theorem $[H : N]$ divides $|H|$, and $|H|$ divides $|G|$. So if $G$ has odd order and $H$ has index $3$, then $[H : N]$ is odd and divides $2$; it is $1$, and $H$ is normal. In $S_3$ the order is even and the argument has nothing to say. What made it work was that the primes dividing $2!$ did not divide $|G|$. Here is the same argument for any prime.
-
-::atom grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial
-
-::check check-04
-
-## 4. Second proof: the orbits of the subgroup
-
-The first proof never looked at a coset. It took one divisibility from the earlier study and did arithmetic. The second proof looks at where the cosets go. Let $G$ stop acting and let only $H$ act on the cosets of $H$. The cosets then fall into orbits of $H$. One orbit is known, the coset $H$ by itself. Before the proof, see the orbits in the example that failed.
+At index three two cosets are left, and they might be exchanged.
 
 ::check check-05
 
-In $S_3$ there is an orbit of two cosets, and two divides the order of the group. The proof shows that under the hypothesis of the theorem no size is available to an orbit except $1$.
+In $S_3$ [they are exchanged][^orbits]. The two cosets form an orbit of $H$. But the size of an orbit divides the order of the group that acts. Here $H$ acts, and it has two elements. If $H$ had an odd number of elements, there could be no orbit of two.
 
-::atom grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+[^orbits]: ![orbits]
+  The cosets of a subgroup $H$ of order two, and what $H$ does with them: above in $S_3$, below in the group $D_5$ of the symmetries of a pentagon.
 
-::check check-06
+This is what is different in a group of order $15$ or $45$. The subgroup of index three has $5$ or $15$ elements. The two cosets cannot be exchanged, and so $H$ is normal.
 
-Step 4 can be read apart from the theorem. It uses neither $p$ nor finiteness: for a subgroup $H$ of any group, if $H$ fixes every coset of $H$ then $H$ is normal. The converse holds as well. If $H$ is normal then $a^{-1}ha \in H$ for all $h \in H$ and $a \in G$, and $a^{-1}ha \in H$ says that $haH = aH$. So a subgroup $H$ is normal exactly when $H$, acting on its own cosets, fixes each of them. (The library has this as conditions (a) and (b) of `grp.actions.normality-on-the-coset-space`.) This is what the proof for index $2$ showed directly, and what the first section asked for: that no element of $H$ moves a coset.
+:::pause
+Do the same for other primes. Let $H$ have index $p$ in a finite group $G$. Which orbits of $H$ on the other $p - 1$ cosets are possible? What has to be true of $|G|$, so that all of them are single cosets?
++++
+An orbit has at most $p - 1$ cosets, and their number divides $|H|$, and so $|G|$. Suppose that an orbit has more than one coset. Then a prime $q$ divides its size. So $q$ is smaller than $p$ and divides $|G|$.
 
-Both proofs can now be run where the hypothesis fails, to see the step at which each stops.
+If no prime smaller than $p$ divides $|G|$, this cannot happen.
+:::
 
-::atom grp.actions.false-prime-index-is-normal.witness
+:::atom grp.actions.smallest-prime-index | The smallest prime index
+Let $G$ be a finite group with more than one element, and let $p$ be the smallest prime that divides $|G|$. Then every subgroup of index $p$ is normal in $G$.
+:::
 
-The last part of that witness is about the order of a subgroup, not its index, and it leads to another subject; nothing here depends on it.
+So $2$ has no special power. If it divides the order of the group, it is the smallest prime that does.
 
-The smallest prime is one extreme. The same sentence with the largest prime is false.
+::check check-03
 
-::atom grp.actions.false-largest-prime-index-is-normal
+## The same theorem from the core
 
-::atom grp.actions.false-largest-prime-index-is-normal.witness
+There is another way to measure how much $H$ moves its cosets. Let $N$ be the core of $H$. It consists of the elements that move no coset. So $[H : N]$ is the number of different permutations of the cosets that the elements of $H$ produce. And $H$ is normal exactly when there is only one, that is, when $[H : N] = 1$.
 
-::check check-07
+We know that $[H : N]$ divides $(p - 1)!$, because $H$ permutes only the $p - 1$ other cosets.
 
-## 5. Two measurements on one action
+::check check-04
 
-The two proofs share their beginning and their arithmetic, and it is fair to ask whether they are one proof told twice.
+:::atom grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points.comparison | Two measurements
+Both proofs let $H$ move its own cosets, and both end with a number greater than $1$ that divides $|G|$ and has a prime factor smaller than $p$.
 
-::atom grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points.comparison
+In the first proof this number is the size of an orbit. We needed only to count the cosets that are left. And we saw what normality means for the action.
 
-::check check-08
+In the second proof it is the order of a group of permutations. This needs more preparation. But it also says something when the number does not come out as $1$: for any subgroup of finite index $n$, finite or not, $[H : N]$ divides $(n - 1)!$.
+:::
 
-The orbits that the second proof measures have appeared before under another name.
+:::atom grp.actions.prime-index-quotient | How many permutations?
+Let $H$ have prime index $p$ in any group $G$, and let $N$ be its core. Then $[G : N]$ is $p$ times a divisor of $(p - 1)!$. It is $p$ exactly when $H$ is normal.
+:::
 
-::atom grp.actions.orbits-on-cosets-are-double-cosets
+## Did we need a prime?
 
-Read it with $K = H$. The union of the cosets in the orbit of $aH$ is the double coset $HaH$, and the orbit of $aH$ has $[H : H \cap aHa^{-1}]$ points. When the orbit of $aH$ is the single coset $aH$, its union is $aH$, so $HaH = aH$. In these terms the second proof shows that, under the hypothesis of the theorem, every double coset $HaH$ is a single left coset. And the last formula of the statement, with $[G : H] = p$, is the sum that the proof studies: $p$ is a sum of indices $[H : H \cap g_i H g_i^{-1}]$, one for each orbit. One of them is $1$, the term of the coset $H$. Each is the index of a subgroup of $H$, and so divides $|H|$ when $H$ is finite. The proof shows that such a sum, under the hypothesis, has $p$ terms all equal to $1$. In $S_3$ the sum was $3 = 1 + 2$.
+Go through the first proof again. The index was used as a number of cosets, and never as a prime. And what the orbit sizes divide is $|H|$.
 
-## 6. When the index is not a prime
+:::atom grp.actions.small-primes-missing-from-h | An index that is not prime
+Let $H$ be a finite subgroup of finite index $n \ge 2$ in $G$. If no prime smaller than $n$ divides $|H|$, then $H$ is normal in $G$.
+:::
 
-Look again at step 3 of either proof. A prime $q$ was found that is smaller than the index and divides a certain number, and the hypothesis on $p$ was used to say that there is no such prime. The number was $[H : N]$ in the first proof and the size of an orbit of $H$ in the second, and in both proofs it divides $|H|$: step 2 of the first proof writes $|H| = m\,|N|$, and step 2 of the second says that $|O|$ divides $|H|$. Nothing in this required the index to be a prime. What was needed is that no prime smaller than the index divides $|H|$.
+For example, a subgroup of order $35$ in a group of order $140$ has index $4$. The primes smaller than $4$ are $2$ and $3$, and they do not divide $35$. So it is normal, although $4$ is not a prime.
 
-::atom grp.actions.small-primes-missing-from-h
-
-It has two proofs, as the theorem had. Here is the one by the core; its last part names the other.
-
-::atom grp.actions.small-primes-missing-from-h.proof-squeeze-the-index-of-the-core
-
-The two divisibilities of that proof are there whether or not the hypothesis on the primes holds, and they can be used as a method.
-
-::atom grp.actions.eg-normal-by-core-arithmetic
+If some small prime does divide $|H|$, one can still compute the greatest common divisor of $(n - 1)!$ and $|H|$. The number $[H : N]$ divides it.
 
 ::check check-09
 
-Where the greatest common divisor is not $1$ the method decides nothing in either direction. It does not say that $H$ is normal, and it does not say that $H$ is not.
+If the index is a prime, this gives nothing new. But a prime index says something else, and says it in every group.
 
-## 7. What the theorem does not say
+:::atom grp.cosets.prime-index-maximal | Nothing in between
+If $[G : H]$ is a prime, then no subgroup lies strictly between $H$ and $G$.
+:::
 
-Three readings of the theorem go beyond it. The first is that the subgroup it speaks of exists.
+For if $H \le M \le G$, then $[G : M] \cdot [M : H]$ is the prime $[G : H]$. So one of the factors is $1$.
 
-::atom grp.actions.false-smallest-prime-index-exists
+## Where the proofs break
 
-::atom grp.actions.false-smallest-prime-index-exists.witness
+If a smaller prime divides $|H|$, there may be longer orbits. Then the index can be as good a prime as one likes.
 
-The second is the converse.
+::check check-07
 
-::atom grp.actions.false-normal-only-if-smallest-prime
+Here $5$ is the largest prime that divides the order, and not the smallest.
 
-::atom grp.actions.false-normal-only-if-smallest-prime.witness
+What if $G$ is infinite? For index two the theorem is still true. One might hope that index three behaves well too, since there is no order that a smaller prime could divide.
 
-The third is that the smallest prime may be replaced by its square. To see what goes wrong, make the squeeze of the first proof on $[G : N]$ in place of $[H : N]$. The study of the action on cosets gives that $[G : N]$ divides $n!$ when $[G : H] = n$, and $[G : N]$ divides $|G|$ when $G$ is finite.
+:::atom grp.actions.false-index-three-is-normal-in-an-infinite-group.witness | Index three in an infinite group
+Let $G$ consist of the maps $x \mapsto x + k$ and $x \mapsto -x + k$ of the integers, for all integers $k$. They move the three remainders modulo $3$. The maps that keep the remainder $0$ are those for which $3$ divides $k$. They form a subgroup $H$ of index three.
 
-::atom tech.use-the-smallest-prime-divisor.eg-index-p
+The map $x \mapsto -x$ lies in $H$, and it exchanges the remainders $1$ and $2$. So $H$ is not normal.
+:::
 
-::atom tech.use-the-smallest-prime-divisor.false-index-p-squared
+The proof breaks at the same place. Two cosets are exchanged. In a finite group the order of $H$ could forbid it. Here $H$ is infinite and forbids nothing.
 
-::atom tech.use-the-smallest-prime-divisor.false-index-p-squared.witness
+And the theorem does not promise that there is a subgroup of index $p$.
 
-The step that both proofs share, a prime that would have to be smaller than the smallest, is recorded in the library as a technique of its own. Of the three uses it lists, the first is the theorem of this development. The other two are not treated here.
+:::atom grp.actions.false-smallest-prime-index-exists.witness | No subgroup to speak of
+The group $A_4$ has $12$ elements. The smallest prime that divides $12$ is $2$, but $A_4$ has no subgroup of index two.
+:::
 
-::atom tech.use-the-smallest-prime-divisor
+## What to take with you
 
-## Work
+- To find out whether $H$ is normal, let $H$ move its own cosets, and ask whether anything moves.
+- An orbit has two limits: its size divides the order of the group that acts, and it must fit among the points that are there. Together they often leave only size one.
+- After a proof, go back and ask of each hypothesis where it was used. The prime was not used as a prime, and so the theorem says more.
 
-The first problem asks for three decisions, each with a proof or a witness. The second applies the theorem where every prime in sight is the same. The third needs section 6. In the fourth a proof is to be put in order, and two of the lines offered do not belong to it.
+## Problems
 
 ::problem x.grp.actions.n-factorial.03
 

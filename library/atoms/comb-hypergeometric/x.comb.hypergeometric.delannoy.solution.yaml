@@ -1,0 +1,52 @@
+id: x.comb.hypergeometric.delannoy.solution
+kind: solution
+cluster: comb-hypergeometric
+status: draft
+title: A certificate that is itself a term
+gist: The combination of three terms is a multiple of the difference of two neighbouring terms, and the second sum
+  comes from an exchange of two sums.
+body: |-
+  *The answer*
+
+  (a) The combination of three terms is $2(2n+1)\bigl(F(n,k-1)-F(n,k)\bigr)$. (b) follows if $\binom{n+k}k$ is written as $\sum_j\binom nj\binom kj$.
+
+  *The argument*
+
+  *Step 1.* For $n\ge1$ and $k\ge0$ we have $(n+1)F(n+1,k)-3(2n+1)F(n,k)+nF(n-1,k)=2(2n+1)\bigl(F(n,k-1)-F(n,k)\bigr)$. Here $F(n,-1)=0$. Let $h=\frac{(n+k-1)!}{k!^2(n+1-k)!}$, with $\frac1{m!}=0$ for $m<0$. As $F(n,k)=\frac{(n+k)!}{k!^2(n-k)!}$,
+  $$F(n+1,k)=(n+k)(n+k+1)h,\quad F(n,k)=(n+k)(n+1-k)h,\quad F(n-1,k)=(n+1-k)(n-k)h,\quad F(n,k-1)=k^2h.$$
+  So the claim is the identity
+  $$(n+1)(n+k)(n+k+1)-(2n+1)(n+k)(n+1-k)+n(n+1-k)(n-k)=2(2n+1)k^2.$$
+  Both sides are $(4n+2)k^2$: the terms without $k$ on the left are $n(n+1)\bigl((n+1)-(2n+1)+n\bigr)=0$. The terms with $k$ are $(n+1)(2n+1)-(2n+1)-n(2n+1)=0$, and those with $k^2$ are $(n+1)+(2n+1)+n=4n+2$.
+
+  *Step 2.* Part (a) holds. Sum Step 1 over $0\le k\le n+1$. The right side is $-2(2n+1)F(n,n+1)=0$.
+
+  *Step 3.* Part (b) holds. By (a) of [[comb.count.vandermonde]] $\binom{n+k}k=\sum_j\binom nj\binom k{k-j}=\sum_j\binom nj\binom kj$. So $D_n=\sum_j\binom nj\sum_k\binom nk\binom kj$. As $\binom nk\binom kj=\binom nj\binom{n-j}{k-j}$, the inner sum is $\binom nj2^{n-j}$. So $D_n=\sum_j\binom nj^22^{n-j}$. Replace $j$ by $n-j$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.hypergeometric.delannoy
+requires:
+- atom: comb.hypergeometric.apery.proof
+  capability: recognise
+  reason: Use the same common factor.
+- atom: comb.count.vandermonde
+  capability: apply
+  reason: Expand one binomial coefficient.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge1$ and $k\ge0$ we have $(n+1)F(n+1,k)-3(2n+1)F(n,k)+nF(n-1,k)=2(2n+1)\bigl(F(n,k-1)-F(n,k)\bigr)$.
+  title: The certificate
+- id: s2
+  output: Part (a) holds.
+  title: The recurrence
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The second sum

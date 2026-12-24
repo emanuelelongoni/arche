@@ -1,0 +1,28 @@
+id: comb.hypergeometric.wz
+kind: statement
+cluster: comb-hypergeometric
+status: draft
+title: Pairs of Wilf and Zeilberger
+gist: Two functions whose differences in two directions agree give one identity for a sum over the first variable
+  and another one for a sum over the second.
+body: |-
+  (Wilf, Zeilberger) Let $F(n,k)$ and $G(n,k)$ be complex numbers for integers $n,k\ge0$ with
+  $$F(n+1,k)-F(n,k)=G(n,k+1)-G(n,k)\qquad\text{for all }n,k\ge0.$$
+
+  (a) For all $N,L\ge0$
+  $$\sum_{k=0}^{L-1}F(N,k)-\sum_{k=0}^{L-1}F(0,k)=\sum_{n=0}^{N-1}G(n,L)-\sum_{n=0}^{N-1}G(n,0).$$
+
+  (b) Let $G(n,0)=0$ for all $n$, and for each $n$ let $G(n,k)\to0$ for $k\to\infty$. If $\sum_{k\ge0}F(0,k)$ converges, then $\sum_{k\ge0}F(n,k)$ converges for each $n$, and its value does not depend on $n$.
+
+  (c) (Companion identity) Let $G(n,0)=0$ for all $n$, and for each $k$ let the limit $f_k=\lim_{n\to\infty}F(n,k)$ exist. Then for each $L\ge0$
+  $$\sum_{n=0}^\infty G(n,L)=\sum_{k=0}^{L-1}\bigl(f_k-F(0,k)\bigr).$$
+
+  To prove an identity $\sum_kU(n,k)=V(n)$ with $V(n)\ne0$, put $F(n,k)=\frac{U(n,k)}{V(n)}$ and look for $G$. If $G(n,k)=R(n,k)F(n,k)$ with a rational function $R$, then the equation for the pair is an equation of rational functions, divided by $F(n,k)$. At places where $R$ has a pole or $F$ is $0$, the equation has to be checked separately.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.series.telescoping
+  capability: read
+  reason: Know sums of differences.

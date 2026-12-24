@@ -1,0 +1,37 @@
+id: comb.hypergeometric.false-closed.witness
+kind: witness
+cluster: comb-hypergeometric
+status: draft
+title: An irrational rate of growth
+gist: Apéry's numbers are integers whose quotients tend to an irrational number, and this is impossible for a hypergeometric
+  term.
+body: |-
+  Take $F(n,k)=\binom nk^2\binom{n+k}k^2$, so $S(n)=A_n$ is Apéry's number.
+
+  Suppose that there is $r\in\mathbb C(x)$ with $A_{n+1}=r(n)A_n$ for all large $n$. Write $r=\frac pq$ with polynomials of degree at most $d$, and let $r_n=\frac{A_{n+1}}{A_n}$. This is a rational number. The coefficients of $p$ and $q$ solve the linear equations
+  $$p(n)-r_n\,q(n)=0\qquad\text{for all large }n.$$
+  These equations have rational coefficients, and they have a solution over $\mathbb C$ that is not $0$. So they also have a solution $(p_1,q_1)\ne(0,0)$ with rational coefficients. Here $q_1\ne0$, because otherwise $p_1(n)=0$ for all large $n$ and $p_1=0$. So $r_n=\frac{p_1(n)}{q_1(n)}$ for all large $n$.
+
+  For $n\to\infty$ the values $\frac{p_1(n)}{q_1(n)}$ tend to $0$, to a quotient of two rational leading coefficients, or their absolute values tend to $\infty$. So if they have a finite limit, it is rational. But by [[comb.hypergeometric.finite]] the limit is $17+12\sqrt2$, which is irrational. This is a contradiction.
+
+  *What is true*
+
+  For $\binom nk$ and $\binom nk^2$ the sums are $2^n$ and $\binom{2n}n$, and these are hypergeometric terms. An alternating sum of cubes has a closed form by [[comb.hypergeometric.dixon]]. In general one only gets a recurrence with polynomial coefficients. If its length is $1$, the sum is a hypergeometric term, as long as it is not $0$. This argument does not decide whether $A_n$ is a sum of several hypergeometric terms.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: comb.hypergeometric.false-closed
+requires:
+- atom: comb.hypergeometric.false-closed
+  capability: read
+  reason: Test the claim on a sum with four factors.
+- atom: comb.hypergeometric.finite
+  capability: apply
+  reason: Know the limit of the quotients.
+- atom: comb.hypergeometric.dixon
+  capability: recognise
+  reason: Compare with a sum of three factors that has a closed form.
+parts:
+- id: what-is-true
+  title: What is true

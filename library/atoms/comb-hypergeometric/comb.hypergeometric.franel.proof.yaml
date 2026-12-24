@@ -1,0 +1,48 @@
+id: comb.hypergeometric.franel.proof
+kind: proof
+cluster: comb-hypergeometric
+status: draft
+title: Split the upper number in two halves
+gist: The binomial coefficient of a double number is written as a sum, and after two exchanges of factors another
+  sum can be carried out.
+body: |-
+  *The idea*
+
+  Vandermonde's identity is used once from right to left and once from left to right.
+
+  *The argument*
+
+  *Step 1.* We have $\displaystyle\sum_k\binom nk^2\binom{2k}n=\sum_i\sum_k\binom nk\binom ki\cdot\binom nk\binom k{n-i}$. By (a) of [[comb.count.vandermonde]] $\binom{2k}n=\sum_i\binom ki\binom k{n-i}$, where $i$ runs from $0$ to $n$.
+
+  *Step 2.* For $0\le i,k\le n$ we have $\binom nk\binom ki=\binom ni\binom{n-i}{k-i}$ and $\binom nk\binom k{n-i}=\binom ni\binom i{n-k}$. Both products in the first equation count the ways to choose $k$ of $n$ objects and $i$ of these $k$. In the second equation, $i$ is replaced by $n-i$ in the first one, so the right side is $\binom n{n-i}\binom i{k-n+i}$. This is $\binom ni\binom i{n-k}$.
+
+  *Step 3.* The identity holds. By Steps 1 and 2 the right side is $\sum_i\binom ni^2\sum_k\binom{n-i}{k-i}\binom i{n-k}$. The lower numbers $k-i$ and $n-k$ have the sum $n-i$. By (a) of [[comb.count.vandermonde]] the inner sum is $\binom n{n-i}=\binom ni$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.hypergeometric.franel
+requires:
+- atom: comb.count.vandermonde
+  capability: apply
+  reason: Sum products of two binomial coefficients, twice.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\displaystyle\sum_k\binom nk^2\binom{2k}n=\sum_i\sum_k\binom nk\binom ki\cdot\binom nk\binom
+    k{n-i}$.
+  title: Expand
+- id: s2
+  output: For $0\le i,k\le n$ we have $\binom nk\binom ki=\binom ni\binom{n-i}{k-i}$ and $\binom nk\binom k{n-i}=\binom
+    ni\binom i{n-k}$.
+  title: Exchange factors
+- id: s3
+  output: The identity holds.
+  title: Sum over k
+  after:
+  - s1
+  - s2

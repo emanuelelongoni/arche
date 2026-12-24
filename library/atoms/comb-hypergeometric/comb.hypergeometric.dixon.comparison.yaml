@@ -1,0 +1,22 @@
+id: comb.hypergeometric.dixon.comparison
+kind: comparison
+cluster: comb-hypergeometric
+status: draft
+title: Check or explain
+gist: The certificate is short to check, and the constant term shows where the three factors and the symmetry come
+  from.
+body: |-
+  The first proof needs one function $G$. Such a function is found by Gosper's method, applied to the combination $(a+1)F(a+1,k)-(a+b+c+1)F(a,k)$ with $a,b,c$ as unknowns. After that, the proof is one identity between polynomials. It treats $a$ differently from $b$ and $c$, and it needs the right side in advance.
+
+  The second proof keeps the symmetry. The sum appears as a constant term, and the recurrence is that of the multinomial coefficients. The same argument works for any number of variables: the constant term of $\prod_{i\ne j}(1-\frac{x_i}{x_j})^{a_i}$ is $\frac{(a_1+\cdots+a_n)!}{a_1!\cdots a_n!}$. For more than three variables this is no longer a sum over one variable, and a certificate is harder to find.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.hypergeometric.dixon.proof-by-a-certificate
+  capability: recognise
+  reason: Know the proof by a certificate.
+- atom: comb.hypergeometric.dixon.proof-by-constant-terms
+  capability: recognise
+  reason: Know the proof by constant terms.

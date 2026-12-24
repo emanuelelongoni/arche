@@ -1,0 +1,54 @@
+id: comb.hypergeometric.finite.proof
+kind: proof
+cluster: comb-hypergeometric
+status: draft
+title: Follow the quotient of neighbouring terms
+gist: The quotients satisfy a recurrence of first order that makes errors smaller, so they stay close to an approximate
+  solution.
+body: |-
+  *The idea*
+
+  Let $\varrho_n=\frac{A_{n+1}}{A_n}$. The recurrence says $\varrho_n=P_n-\frac{Q_n}{\varrho_{n-1}}$ for $n\ge1$ with
+  $$P_n=\frac{34n^3+51n^2+27n+5}{(n+1)^3}=34-\frac{51}n+O\Bigl(\frac1{n^2}\Bigr),\qquad Q_n=\frac{n^3}{(n+1)^3}=1-\frac3n+O\Bigl(\frac1{n^2}\Bigr).$$
+
+  *The argument*
+
+  *Step 1.* Let $\sigma_n=\lambda\bigl(1-\frac3{2n}\bigr)$. Then $\sigma_n=P_n-\frac{Q_n}{\sigma_{n-1}}+O\bigl(\frac1{n^2}\bigr)$ for $n\ge3$. We have $\lambda+\frac1\lambda=34$, since $\frac1\lambda=17-12\sqrt2$. Further $\frac1{\sigma_{n-1}}=\frac1\lambda\bigl(1+\frac3{2n}\bigr)+O(\frac1{n^2})$. So
+  $$P_n-\frac{Q_n}{\sigma_{n-1}}=34-\frac{51}n-\frac1\lambda\Bigl(1-\frac3n+\frac3{2n}\Bigr)+O\Bigl(\frac1{n^2}\Bigr)=\lambda-\frac1n\Bigl(51-\frac3{2\lambda}\Bigr)+O\Bigl(\frac1{n^2}\Bigr).$$
+  As $51=\frac32\bigl(\lambda+\frac1\lambda\bigr)$, the bracket is $\frac32\lambda$.
+
+  *Step 2.* Part (a) holds. Let $e_n=\varrho_n-\sigma_n$. By Step 1
+  $$e_n=\frac{Q_n}{\varrho_{n-1}\sigma_{n-1}}\,e_{n-1}+O\Bigl(\frac1{n^2}\Bigr).$$
+  The numbers $A_n$ increase with $n$, because the binomial coefficients in the sum do. So $\varrho_{n-1}\ge1$. For $n\ge3$ we have $\sigma_{n-1}\ge\frac\lambda4>2$ and $Q_n<1$. So there is $c$ with $|e_n|\le\frac12|e_{n-1}|+\frac c{n^2}$ for $n\ge3$. For $n\ge6$ we have $\frac1{(n-1)^2}\le\frac32\cdot\frac1{n^2}$. Choose $c'\ge4c$ with $|e_5|\le\frac{c'}{25}$. By induction $|e_n|\le\frac{c'}{n^2}$ for $n\ge5$, since $\frac12\cdot\frac32c'+c\le c'$.
+
+  *Step 3.* Part (b) holds. Let $l_n=\ln A_n-n\ln\lambda+\frac32\ln n$. By (a)
+  $$l_{n+1}-l_n=\ln\frac{\varrho_n}\lambda+\frac32\ln\Bigl(1+\frac1n\Bigr)=-\frac3{2n}+\frac3{2n}+O\Bigl(\frac1{n^2}\Bigr).$$
+  So the sum of these differences converges, and $l_n$ has a limit $l$. Then $C=e^l$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.hypergeometric.finite
+requires:
+- atom: comb.hypergeometric.apery
+  capability: apply
+  reason: Turn the recurrence into one for the quotients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\sigma_n=\lambda\bigl(1-\frac3{2n}\bigr)$.
+  title: An approximate solution
+- id: s2
+  output: Part (a) holds.
+  title: Errors become smaller
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The product of the quotients
+  after:
+  - s2

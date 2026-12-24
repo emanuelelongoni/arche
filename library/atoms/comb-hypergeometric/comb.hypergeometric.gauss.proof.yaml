@@ -1,0 +1,88 @@
+id: comb.hypergeometric.gauss.proof
+kind: proof
+cluster: comb-hypergeometric
+status: draft
+title: Raise the lower parameter
+gist: A telescoping sum compares the series for c with the series for c plus one, and for large c only the first
+  term remains.
+body: |-
+  *The idea*
+
+  Let $S(c)$ be the sum. We show $S(c)=\frac{(c-a)(c-b)}{c(c-a-b)}S(c+1)$. Then we use this again and again.
+
+  *The argument*
+
+  *Step 1.* The limit $\frac1{\Gamma(z)}$ exists for every complex $z$, and it is $0$ only for $z=0,-1,\ldots$. As $n^z=\prod_{j=2}^n\bigl(\frac j{j-1}\bigr)^z$, the sequence is
+  $$z(1+z)\prod_{j=2}^n\Bigl(1+\frac zj\Bigr)\Bigl(1-\frac1j\Bigr)^z.$$
+  For large $j$ the logarithm of the factor with the number $j$ is $\frac zj-\frac zj+O(j^{-2})$, so the sum of these logarithms converges. Hence the product converges, and it is $0$ only if one of the factors is $0$. In particular $\frac{(z)_n}{(n-1)!\,n^z}\to\frac1{\Gamma(z)}$, because $\frac{z+n}n\to1$.
+
+  *Step 2.* Let $t_k(c)=\frac{(a)_k(b)_k}{(c)_kk!}$. There is $C$ with $|t_k(c)|\le Ck^{-1-\operatorname{Re}(c-a-b)}$ for all $k\ge1$. So the series converges absolutely, and $k\,t_k(c)\to0$. By Step 1 the numbers $\frac{(a)_k}{(k-1)!\,k^a}$ and $\frac{(b)_k}{(k-1)!\,k^b}$ are bounded, and $\frac{(c)_k}{(k-1)!\,k^c}$ has a limit that is not $0$ and is never $0$. So $t_k(c)$ is at most a constant times $|k^{a+b-c}|\cdot\frac{(k-1)!}{k!}$.
+
+  *Step 3.* We have $c(c-a-b)S(c)=(c-a)(c-b)S(c+1)$. We claim that for all $k\ge0$
+  $$c(c-a-b)\,t_k(c)-(c-a)(c-b)\,t_k(c+1)=c\,k\,t_k(c)-c\,(k+1)\,t_{k+1}(c).$$
+  Here $t_k(c+1)=\frac c{c+k}t_k(c)$ and $(k+1)t_{k+1}(c)=\frac{(a+k)(b+k)}{c+k}t_k(c)$. After division by $c\,t_k(c)$ and multiplication by $c+k$ the claim is
+  $$(c-a-b)(c+k)-(c-a)(c-b)=k(c+k)-(a+k)(b+k).$$
+  Both sides are $k(c-a-b)-ab$. If $t_k(c)=0$, both sides of the claim are $0$. Now sum over $0\le k<N$. The right side gives $-c\,N\,t_N(c)$, which tends to $0$ by Step 2.
+
+  *Step 4.* We have $S(c+m)\to1$ for integers $m\to\infty$. Choose $m_0\ge0$ with $\operatorname{Re}(c)+m_0>0$. For $m\ge m_0$ we have $|c+m+j|\ge|c+m_0+j|$ for all $j\ge0$. So $|t_k(c+m)|\le|t_k(c+m_0)|$, and the sum of these bounds over $k$ converges. For each fixed $k\ge1$ we have $t_k(c+m)\to0$ for $m\to\infty$, and $t_0=1$. So the sum tends to $1$.
+
+  *Step 5.* The theorem holds. By Step 3, used $m$ times,
+  $$S(c)=\frac{(c-a)_m(c-b)_m}{(c)_m(c-a-b)_m}\,S(c+m).$$
+  The denominator is not $0$, because $\operatorname{Re}(c-a-b)>0$. Divide each factor $(z)_m$ by $(m-1)!\,m^z$. The powers of $m$ cancel, since $(c-a)+(c-b)=c+(c-a-b)$. By Steps 1 and 4 the right side tends to the claimed value for $m\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.hypergeometric.gauss
+requires:
+- atom: ana.gamma.bohr-mollerup
+  capability: recognise
+  reason: Compare with the product for positive numbers.
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Compare with a sum of powers.
+- atom: ana.series.telescoping
+  capability: apply
+  reason: Sum a difference.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The limit $\frac1{\Gamma(z)}$ exists for every complex $z$, and it is $0$ only for $z=0,-1,\ldots$.
+  title: The limit for the Gamma function
+- id: s2
+  output: Let $t_k(c)=\frac{(a)_k(b)_k}{(c)_kk!}$.
+  title: The size of the terms
+  after:
+  - s1
+- id: s3
+  output: We have $c(c-a-b)S(c)=(c-a)(c-b)S(c+1)$.
+  title: From c to c plus 1
+  after:
+  - s2
+- id: s4
+  output: We have $S(c+m)\to1$ for integers $m\to\infty$.
+  title: Large c
+  after:
+  - s2
+- id: s5
+  output: The theorem holds.
+  title: The product
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: the real part of c - a - b is positive
+  used_in:
+  - s2
+  - s3
+  - s5
+- hypothesis: c is not 0 or a negative integer
+  used_in:
+  - s2
+  - s3
+  - s5

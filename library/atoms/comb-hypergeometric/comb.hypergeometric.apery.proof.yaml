@@ -1,0 +1,59 @@
+id: comb.hypergeometric.apery.proof
+kind: proof
+cluster: comb-hypergeometric
+status: draft
+title: A certificate
+gist: The combination of three terms with the same second variable is a difference of two values of an explicit
+  function.
+body: |-
+  *The idea*
+
+  Let $F(n,k)=\binom nk^2\binom{n+k}k^2$ for integers $k\ge0$, and $F(n,k)=0$ for $k<0$. (Zagier, Cohen) Let
+  $$B(n,k)=4(2n+1)\bigl(k(2k+1)-(2n+1)^2\bigr)F(n,k).$$
+  We show that the terms of the recurrence are the differences $B(n,k)-B(n,k-1)$.
+
+  *The argument*
+
+  Let $n\ge1$.
+
+  *Step 1.* For $k\ge0$ let $h=\dfrac{(n+k-1)!}{k!^2\,(n+1-k)!}$, with $\frac1{m!}=0$ for $m<0$. Then
+  $$F(n+1,k)=\bigl((n+k)(n+k+1)\,h\bigr)^2,\qquad F(n,k)=\bigl((n+k)(n+1-k)\,h\bigr)^2,$$
+  $$F(n-1,k)=\bigl((n+1-k)(n-k)\,h\bigr)^2,\qquad F(n,k-1)=\bigl(k^2h\bigr)^2.$$
+  We have $\binom nk\binom{n+k}k=\frac{(n+k)!}{k!^2(n-k)!}$ for all $k\ge0$. Now use $\frac1{m!}=\frac{m+1}{(m+1)!}$ for all integers $m$. For $k=0$ the last equation says $0=0$.
+
+  *Step 2.* For all $k\ge0$
+  $$(n+1)^3F(n+1,k)-(34n^3+51n^2+27n+5)F(n,k)+n^3F(n-1,k)=B(n,k)-B(n,k-1).$$
+  By Step 1 we can divide by $h^2$ and have to show an identity of polynomials in $n$ and $k$:
+  $$(n+1)^3(n+k)^2(n+k+1)^2-(34n^3+51n^2+27n+5)(n+k)^2(n+1-k)^2+n^3(n+1-k)^2(n-k)^2$$
+  $$=4(2n+1)\Bigl[\bigl(k(2k+1)-(2n+1)^2\bigr)(n+k)^2(n+1-k)^2-\bigl((k-1)(2k-1)-(2n+1)^2\bigr)k^4\Bigr].$$
+  It is checked by multiplying out. If $h=0$, both sides of the claim are $0$.
+
+  *Step 3.* The recurrence holds. Sum Step 2 over $0\le k\le n+1$. The right side is $B(n,n+1)-B(n,-1)=0$. Finally $A_0=1$ and $A_1=1+4=5$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.hypergeometric.apery
+requires:
+- atom: comb.hypergeometric.term
+  capability: apply
+  reason: Write all terms with one common factor, also outside of the usual range.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $k\ge0$ let $h=\dfrac{(n+k-1)!}{k!^2\,(n+1-k)!}$, with $\frac1{m!}=0$ for $m<0$.
+  title: A common factor
+- id: s2
+  output: For all $k\ge0$ $(n+1)^3F(n+1,k)-(34n^3+51n^2+27n+5)F(n,k)+n^3F(n-1,k)=B(n,k)-B(n,k-1)$.
+  title: The combination is a difference
+  after:
+  - s1
+- id: s3
+  output: The recurrence holds.
+  title: The sum
+  after:
+  - s2

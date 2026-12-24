@@ -1,0 +1,68 @@
+id: comb.hypergeometric.dixon.proof-by-a-certificate
+kind: proof
+cluster: comb-hypergeometric
+status: draft
+title: One polynomial identity
+gist: A second function turns a combination of the terms for a and a plus one into a difference, and this is checked
+  by a small computation.
+body: |-
+  *The idea*
+
+  Both sides should satisfy $(a+1)D(a+1)=(a+b+c+1)D(a)$, where $b$ and $c$ are fixed. We write the difference of the terms as $G(k+1)-G(k)$.
+
+  *The argument*
+
+  Let $F(a,k)$ be the term of the sum, and let
+  $$G(a,k)=-\frac{(-1)^k}2\,(b+k)\binom{a+b}{a+k}\binom{b+c}{b+k}\binom{c+a}{c+k-1}.$$
+
+  *Step 1.* With the convention $\frac1{m!}=0$ for $m<0$ let
+  $$H=\frac{(-1)^k(a+b)!\,(b+c)!\,(c+a)!}{(a+1+k)!\,(a+1-k)!\,(b+k)!\,(b-k)!\,(c+k)!\,(c-k)!}.$$
+  Then for all integers $k$
+  $$F(a,k)=(a+1+k)(a+1-k)H,\qquad F(a+1,k)=(a+b+1)(a+c+1)H,$$
+  $$G(a,k)=-\tfrac12(a+1+k)(b+k)(c+k)H,\qquad G(a,k+1)=\tfrac12(a+1-k)(b-k)(c-k)H.$$
+  This follows from $\frac1{m!}=\frac{m+1}{(m+1)!}$, which holds for all integers $m$. For $G(a,k)$ note that $\binom{c+a}{c+k-1}=\frac{(c+a)!}{(c+k-1)!\,(a+1-k)!}$.
+
+  *Step 2.* We have $(a+1)F(a+1,k)-(a+b+c+1)F(a,k)=G(a,k+1)-G(a,k)$ for all integers $k$. By Step 1 it is enough to compare the factors of $H$. Let $s=a+1$. We need
+  $$s(s+b)(s+c)-(s+b+c)(s^2-k^2)=\tfrac12\bigl[(s-k)(b-k)(c-k)+(s+k)(b+k)(c+k)\bigr].$$
+  Both sides are $sbc+(s+b+c)k^2$.
+
+  *Step 3.* For $a=0$ the sum is $\binom{b+c}b$. The factor $\binom bk$ is $0$ for $k<0$, and $\binom c{c+k}$ is $0$ for $k>0$. So only $k=0$ remains.
+
+  *Step 4.* The identity holds. Let $D(a)$ be the sum. Only finitely many terms $F(a,k)$ and $G(a,k)$ are not $0$. Sum Step 2 over all $k$. The right side gives $0$, so $(a+1)D(a+1)=(a+b+c+1)D(a)$. The numbers $\frac{(a+b+c)!}{a!\,b!\,c!}$ satisfy the same equation, and for $a=0$ both are $\binom{b+c}b$. So they agree for all $a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.hypergeometric.dixon
+requires:
+- atom: comb.hypergeometric.term
+  capability: apply
+  reason: Write all terms with one common factor, also outside of the usual range.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With the convention $\frac1{m!}=0$ for $m<0$ let $H=\frac{(-1)^k(a+b)!\,(b+c)!\,(c+a)!}{(a+1+k)!\,(a+1-k)!\,(b+k)!\,(b-k)!\,(c+k)!\,(c-k)!}$.
+  title: A common factor
+- id: s2
+  output: We have $(a+1)F(a+1,k)-(a+b+c+1)F(a,k)=G(a,k+1)-G(a,k)$ for all integers $k$.
+  title: The recurrence
+  after:
+  - s1
+- id: s3
+  output: For $a=0$ the sum is $\binom{b+c}b$.
+  title: The start
+- id: s4
+  output: The identity holds.
+  title: The identity
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: a, b and c are integers that are at least 0
+  used_in:
+  - s1
+  - s3

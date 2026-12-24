@@ -1,0 +1,83 @@
+id: comb.hypergeometric.gosper.proof
+kind: proof
+cluster: comb-hypergeometric
+status: draft
+title: No denominator is possible
+gist: A denominator of the unknown function would give two common factors at a largest distance, and these would
+  have to divide two polynomials that were chosen without such factors.
+body: |-
+  *The idea*
+
+  First the common factors of numerator and denominator that lie at an integral distance are moved into $c$. After this no denominator in the unknown function can cancel.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $s$ be a hypergeometric term with $s(k+1)=\varrho(k)s(k)$ and $s(k+1)-s(k)=t(k)$ for large $k$. Then $(\varrho(k)-1)s(k)=t(k)\ne0$. So $\varrho\ne1$, and $s(k)=R(k)t(k)$ with $R=\frac1{\varrho-1}$. Insert this into $s(k+1)-s(k)=t(k)$ and divide by $t(k)$. We get $r(k)R(k+1)-R(k)=1$ for all large $k$, so this is an equation of rational functions. Conversely let $R$ satisfy the equation, and let $s(k)=R(k)t(k)$. Then $s(k+1)-s(k)=(r(k)R(k+1)-R(k))t(k)=t(k)$. As $R\ne0$, $s$ is a hypergeometric term.
+
+  *Step 2.* Part (b) holds. Start with $r=\frac ab$ and $c=1$. If $\gcd(a(x),b(x+h))=d(x)$ is not constant for some $h\ge0$, replace
+  $$a\text{ by }\frac{a(x)}{d(x)},\qquad b\text{ by }\frac{b(x)}{d(x-h)},\qquad c\text{ by }c(x)\,d(x-1)d(x-2)\cdots d(x-h).$$
+  The quotient $\frac{c(x+1)}{c(x)}$ is multiplied by $\frac{d(x)}{d(x-h)}$, so the equation for $r$ still holds. The degree of $a$ becomes smaller. So this ends after finitely many steps.
+
+  *Step 3.* For a rational function $f$ the function $R(x)=\frac{b(x-1)f(x)}{c(x)}$ satisfies $r(x)R(x+1)-R(x)=1$ if and only if $a(x)f(x+1)-b(x-1)f(x)=c(x)$. We have $r(x)R(x+1)=\frac{a(x)c(x+1)}{b(x)c(x)}\cdot\frac{b(x)f(x+1)}{c(x+1)}=\frac{a(x)f(x+1)}{c(x)}$. Multiply the equation for $R$ by $c$.
+
+  *Step 4.* Part (c) holds. By Step 3 it is enough to show that each rational solution $f$ is a polynomial. Let $f=\frac uv$ with coprime polynomials, and suppose that $v$ is not constant. Then
+  $$a(x)u(x+1)v(x)-b(x-1)u(x)v(x+1)=c(x)v(x)v(x+1).$$
+  There are only finitely many integers $N$ for which $v(x)$ and $v(x+N)$ have a common factor that is not constant, because $N$ is then a difference of two zeros of $v$ in an extension field. The number $N=0$ is one of them. Let $N\ge0$ be the largest one, and let $d$ be an irreducible common factor of $v(x)$ and $v(x+N)$. So $d(x)$ and $d(x-N)$ divide $v(x)$.
+
+  - The polynomial $d(x-N)$ divides $b(x-1)u(x)v(x+1)$. It does not divide $u(x)$. If it divides $v(x+1)$, then $d(x)$ divides $v(x)$ and $v(x+N+1)$, which contradicts the choice of $N$. So $d(x-N)$ divides $b(x-1)$, and $d(x+1)$ divides $b(x+N)$.
+  - The polynomial $d(x+1)$ divides $v(x+1)$, so it divides $a(x)u(x+1)v(x)$. It does not divide $u(x+1)$. If it divides $v(x)$, then it also divides $v(x+N+1)$, because $d(x-N)$ divides $v(x)$. This contradicts the choice of $N$. So $d(x+1)$ divides $a(x)$.
+
+  Hence $a(x)$ and $b(x+N)$ have the common factor $d(x+1)$, a contradiction.
+
+  *Step 5.* Part (d) holds. Let $\varphi x^d$ be the leading term of $f$. In the first case the leading terms of $Af(x+1)$ and $Bf(x)$ do not cancel, so $\deg c=\max(\deg A,\deg B)+d$. In the second case the coefficients of $x^{m+d}$ cancel. As $f(x+1)=\varphi x^d+(d\varphi+\varphi')x^{d-1}+\cdots$, where $\varphi'$ is the next coefficient of $f$, the coefficient of $x^{m+d-1}$ in $c$ is $\varphi(\lambda d+\alpha-\beta)$. If it is not $0$, then $\deg c=m+d-1$. If it is $0$, then $d=\frac{\beta-\alpha}\lambda$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.hypergeometric.gosper
+requires:
+- atom: comb.hypergeometric.term
+  capability: apply
+  reason: Use that rational functions are determined by their values at large integers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Terms and rational functions
+- id: s2
+  output: Part (b) holds.
+  title: The three polynomials
+- id: s3
+  output: For a rational function $f$ the function $R(x)=\frac{b(x-1)f(x)}{c(x)}$ satisfies $r(x)R(x+1)-R(x)=1$
+    if and only if $a(x)f(x+1)-b(x-1)f(x)=c(x)$.
+  title: The equation for f
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The unknown function is a polynomial
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: Degrees
+  after:
+  - s3
+hypotheses:
+- hypothesis: K has characteristic 0
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s5
+- hypothesis: t(k) is not 0 for large k
+  used_in:
+  - s1
+- hypothesis: a(x) and b(x+h) have no common factor for h at least 0
+  used_in:
+  - s4

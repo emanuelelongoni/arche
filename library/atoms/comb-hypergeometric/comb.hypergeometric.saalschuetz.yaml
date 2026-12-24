@@ -1,0 +1,25 @@
+id: comb.hypergeometric.saalschuetz
+kind: statement
+cluster: comb-hypergeometric
+status: draft
+title: The identity of Pfaff and Saalschütz
+gist: A finite hypergeometric series with three upper and two lower parameters is a product if the parameters satisfy
+  one linear condition.
+body: |-
+  (Pfaff, Saalschütz) Let $m\ge0$ be an integer.
+
+  (a) For all elements $a,b,c$ of a commutative ring, with $e=c-a-b$,
+  $$\sum_{k=0}^m\binom mk(a)_k(b)_k\,(c+k)_{m-k}\,(e)_{m-k}=(c-a)_m(c-b)_m.$$
+
+  (b) Let $a,b,c$ be elements of a field of characteristic $0$ with $(c)_m\ne0$ and $(c-a-b)_m\ne0$. Then
+  $$\sum_{k=0}^m\frac{(a)_k(b)_k(-m)_k}{(c)_k\,(1+a+b-c-m)_k\,k!}=\frac{(c-a)_m(c-b)_m}{(c)_m(c-a-b)_m}.$$
+
+  In (b) the sum of the lower parameters is one more than the sum of the upper parameters.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.hypergeometric.vandermonde
+  capability: read
+  reason: Know the finite sum with fewer parameters.

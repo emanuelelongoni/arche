@@ -1,0 +1,36 @@
+id: cat.model.category
+kind: definition
+cluster: cat-model
+status: draft
+title: Model categories
+gist: Three classes of arrows make it possible to invert the weak equivalences and still to compute with maps and
+  homotopies.
+body: |-
+  Let $\mathcal M$ be a category with three classes of arrows, the *weak equivalences*, the *fibrations* and the *cofibrations*, each closed under composition and containing all identities. An arrow is a *trivial* fibration or cofibration if it is also a weak equivalence. $\mathcal M$ is a *model category* if
+
+  1. $\mathcal M$ has all finite limits and colimits,
+  2. if two of the arrows $f$, $g$, $gf$ are weak equivalences, so is the third,
+  3. each of the three classes contains every *retract* of its members: if $f$ is in the class and $g:A\to B$ has arrows $A\to X\to A$ and $B\to Y\to B$ with composition the identity that commute with $g$ and $f:X\to Y$, then $g$ is in the class,
+  4. in each commutative square with a cofibration $i:A\to B$ on the left and a fibration $p:X\to Y$ on the right there is a *lift* $B\to X$ that makes both triangles commute, if $i$ or $p$ is trivial,
+  5. every arrow is $pi$ with a trivial cofibration $i$ and a fibration $p$, and also $pi$ with a cofibration $i$ and a trivial fibration $p$.
+
+  Let $\varnothing$ and $*$ be the initial and the terminal object. An object $X$ is *cofibrant* if $\varnothing\to X$ is a cofibration, and *fibrant* if $X\to*$ is a fibration. By 5 each object $X$ has a weak equivalence $QX\to X$ from a cofibrant object and a weak equivalence $X\to RX$ to a fibrant one.
+
+  A *cylinder* of $A$ is a factorisation $A\sqcup A\to A\times I\to A$ of the folding map into a cofibration $(i_0,i_1)$ and a weak equivalence. Here $A\times I$ is only a name. Two arrows $f,g:A\to X$ are *left homotopic* if there is $H:A\times I\to X$ for some cylinder with $Hi_0=f$ and $Hi_1=g$. Dually, a *path object* is a factorisation $X\to X^I\to X\times X$ of the diagonal into a weak equivalence and a fibration, and $f$ and $g$ are *right homotopic* if $(f,g):A\to X\times X$ factors through some $X^I$.
+
+  The *homotopy category* $\operatorname{Ho}(\mathcal M)$ is the category that arises when all weak equivalences are made invertible.
+
+  *Examples, quoted.* (Quillen) Simplicial sets form a model category in which the cofibrations are the injective maps, the fibrations are the *Kan fibrations*, the maps for which horns can be filled over a given filler in the target, and the weak equivalences are the maps whose realisation is a homotopy equivalence. All objects are cofibrant, and the fibrant objects are the Kan complexes. Topological spaces form one with the maps that induce bijections on the path components and isomorphisms on all homotopy groups for all base points as weak equivalences. There every space is fibrant. Complexes of modules in degrees $\ge0$ form one whose weak equivalences are the maps that induce isomorphisms on homology, and whose cofibrant objects are the complexes of projective modules.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.limits.limit
+  capability: read
+  reason: The first axiom asks for limits and colimits.
+relations:
+- relation: contrasts-with
+  target: cat.derived.category
+  reason: There quasi-isomorphisms are inverted by fractions; here cofibrant and fibrant objects make fractions
+    unnecessary.

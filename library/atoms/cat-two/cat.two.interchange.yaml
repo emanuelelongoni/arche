@@ -1,0 +1,25 @@
+id: cat.two.interchange
+kind: statement
+cluster: cat-two
+status: draft
+title: The interchange law
+gist: Natural transformations can be composed side by side and one after the other, and the order in which this
+  is done does not matter.
+body: |-
+  Let $F,F',F'':\mathcal A\to\mathcal B$ and $G,G',G'':\mathcal B\to\mathcal C$ be functors, and let $\alpha:F\Rightarrow F'$, $\alpha':F'\Rightarrow F''$, $\beta:G\Rightarrow G'$, $\beta':G'\Rightarrow G''$ be natural transformations.
+
+  (a) $(\beta*\alpha)_a=\beta_{F'a}\,G(\alpha_a)=G'(\alpha_a)\,\beta_{Fa}$ defines a natural transformation $GF\Rightarrow G'F'$.
+
+  (b) $(\beta'\cdot\beta)*(\alpha'\cdot\alpha)=(\beta'*\alpha')\cdot(\beta*\alpha)$, and $1_G*1_F=1_{GF}$.
+
+  (c) With these compositions small categories, functors and natural transformations form a two-category.
+
+  (d) (Eckmann, Hilton) In every two-category the two-cells $1_A\Rightarrow1_A$ form a commutative monoid, and for them $\alpha*\beta=\alpha\cdot\beta$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.two.category
+  capability: read
+  reason: It names the two compositions and the law.

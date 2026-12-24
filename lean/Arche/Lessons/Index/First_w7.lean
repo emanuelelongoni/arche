@@ -1,0 +1,1 @@
+-- Certificates of lane w7 of docs/commissions/first-words. `tools/lean_accept.py --attach First_w7` writes the imports.

@@ -1,0 +1,91 @@
+id: logic.sets.constructible-gch.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: Condensation
+gist: A small elementary part of a stage, made transitive, is again a stage, and it has a small index.
+body: |-
+  *The idea*
+
+  A subset $x$ of $\kappa$ could appear in a very late stage. We take a part of this stage that has only $\kappa$ elements, contains $x$ and looks the same from inside. After closing the gaps it is a stage again, because one can recognise stages from inside. Its index is smaller than $\kappa^+$, and $x$ has not changed.
+
+  *The argument*
+
+  By [[logic.sets.constructible-zf]] the axiom of choice holds.
+
+  *Step 1.* For every infinite ordinal $\alpha$ we have $|L_\alpha|=|\alpha|$. As $\alpha\subseteq L_\alpha$, we have $|\alpha|\le|L_\alpha|$. The other direction is shown by induction. The sets $L_n$ with $n<\omega$ are finite, so $L_\omega$ is countable. For infinite $A$ there are $\aleph_0$ formulas and $|A|$ finite sequences of elements by [[set.size.square]], so $|\operatorname{Def}(A)|\le\aleph_0\cdot|A|=|A|$. This gives the step from $\alpha$ to $\alpha+1$. For a limit ordinal $\lambda>\omega$ the set $L_\lambda$ is a union of $|\lambda|$ sets with at most $|\lambda|$ elements each.
+
+  *Step 2.* There is a sentence $\sigma$ with the following two properties.
+
+  - If $\sigma$ is true in a nonempty transitive set $M$, then $M=L_\gamma$ for some limit ordinal $\gamma$.
+  - For every ordinal $\alpha_0$ there is a limit ordinal $\beta>\alpha_0$ such that $\sigma$ is true in $L_\beta$.
+
+  The proof that $\alpha\mapsto L_\alpha$ is absolute for transitive models uses only finitely many axioms of $\mathrm{ZF}$. They have to give $\omega$, the finite sequences of elements of each set, for each set $A$ the table of the formulas that are true in $(A,\in)$, and for each ordinal $\alpha$ the sequence of the stages up to $L_\alpha$. In a transitive set with these axioms the formulas and the finite tuples are the right ones, and the quantifiers in the tables run over $A$. So $\operatorname{Def}(A)$ is computed correctly, and by induction the stages are too. Let $\sigma$ be the conjunction of these axioms, of extensionality, of "for each ordinal there is a larger one" and of $V=L$. Let $\sigma$ be true in the nonempty transitive set $M$, and let $\gamma$ be the set of the ordinals in $M$. This is a limit ordinal. For $\alpha<\gamma$ the set $L_\alpha$ is computed in $M$ correctly. So $L_\alpha\in M$, and $L_\alpha\subseteq M$. By $V=L$ in $M$ each element of $M$ lies in some $L_\alpha$ with $\alpha<\gamma$. So $M=\bigcup_{\alpha<\gamma}L_\alpha=L_\gamma$. The second property is [[logic.sets.reflection]](a) for the sets $L_\alpha$, whose union is the class of all sets, because $\sigma$ is true.
+
+  *Step 3.* Part (a) holds. Let $x\subseteq\kappa$. By the second step there is a limit ordinal $\beta>\kappa$ with $x\in L_\beta$ such that $\sigma$ is true in $L_\beta$. By [[logic.models.lowenheim-skolem]] there is an elementary substructure $N$ of $(L_\beta,\in)$ with $\kappa\cup\{x\}\subseteq N$ and $|N|=\kappa$. In $N$ extensionality is true. So by [[logic.sets.collapse]] there are a transitive set $M$ and an isomorphism $\pi:N\to M$. As $\kappa\subseteq N$ is transitive, $\pi$ fixes the elements of $\kappa$. All elements of $x$ lie in $\kappa\subseteq N$. So $\pi(x)=\{\pi(y):y\in x\}=x$, and $x\in M$. The sentence $\sigma$ is true in $N$ and so in $M$. By the second step $M=L_\gamma$, and by the first step $|\gamma|=|L_\gamma|=\kappa$, where $\gamma$ is infinite because $M$ is. So $\gamma<\kappa^+$ and $x\in L_\gamma\subseteq L_{\kappa^+}$.
+
+  *Step 4.* Part (b) holds. By (a) and the first step $2^\kappa\le|L_{\kappa^+}|=\kappa^+$. By Cantor's theorem $2^\kappa>\kappa$, so $2^\kappa\ge\kappa^+$.
+
+  *Step 5.* The last claim holds. By [[logic.sets.constructible-zf]](c) $\mathrm{ZF}$ with $V=L$ is free of contradiction if $\mathrm{ZF}$ is, and choice and $2^\kappa=\kappa^+$ follow from it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.sets.constructible-gch
+requires:
+- atom: logic.sets.constructible
+  capability: apply
+  reason: Use that the stages are transitive and contain the smaller ordinals.
+- atom: logic.sets.constructible-zf
+  capability: apply
+  reason: Use choice and the consistency of the assumption.
+- atom: logic.sets.collapse
+  capability: apply
+  reason: Turn a small substructure into a transitive set.
+- atom: logic.sets.reflection
+  capability: apply
+  reason: Find a large stage in which finitely many sentences are true.
+- atom: logic.models.lowenheim-skolem
+  capability: apply
+  reason: Find a small elementary substructure that contains a given set.
+- atom: set.size.square
+  capability: apply
+  reason: Count the pairs of a formula and a finite sequence of values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every infinite ordinal $\alpha$ we have $|L_\alpha|=|\alpha|$.
+  title: The size of the stages
+- id: s2
+  output: There is a sentence $\sigma$ with the following two properties.
+  title: A sentence that recognises stages
+- id: s3
+  output: Part (a) holds.
+  title: Part (a)
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The last claim holds.
+  title: Consistency
+  after:
+  - s4
+hypotheses:
+- hypothesis: every set is constructible
+  used_in:
+  - s2
+  - s3
+- hypothesis: κ is infinite
+  used_in:
+  - s1
+  - s3

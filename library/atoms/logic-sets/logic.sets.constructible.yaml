@@ -1,0 +1,43 @@
+id: logic.sets.constructible
+kind: definition
+cluster: logic-sets
+status: draft
+title: Constructible sets
+gist: The universe is built again in stages, but in each step only those subsets are admitted that can be described
+  by a formula.
+body: |-
+  For a set $A$ let $\operatorname{Def}(A)$ be the set of all subsets of $A$ of the form
+  $$\{x\in A:(A,\in)\models\varphi(x,u_1,\ldots,u_k)\}$$
+  with a formula $\varphi$ in the language with $\in$ and values $u_1,\ldots,u_k\in A$. For $A=\emptyset$ let $\operatorname{Def}(A)=\{\emptyset\}$. One defines by recursion
+  $$L_0=\emptyset,\qquad L_{\alpha+1}=\operatorname{Def}(L_\alpha),\qquad L_\lambda=\bigcup_{\alpha<\lambda}L_\alpha\ \text{ for limit ordinals }\lambda.$$
+  A set is *constructible* if it lies in some $L_\alpha$. The class of all constructible sets is called $L$. The sentence "every set is constructible" is written $V=L$.
+
+  *First properties*
+
+  For all ordinals $\alpha\le\beta$
+
+  - $L_\alpha$ is transitive and $L_\alpha\subseteq L_\beta$,
+  - $L_\alpha\in L_{\alpha+1}$,
+  - the ordinals in $L_\alpha$ are exactly the ordinals smaller than $\alpha$.
+
+  If $A$ is transitive, then $A\subseteq\operatorname{Def}(A)$, because $x=\{y\in A:y\in x\}$ for $x\in A$. So every element of $\operatorname{Def}(A)$ is a subset of $\operatorname{Def}(A)$. The first claim follows by induction, and the second one from $A=\{x\in A:x=x\}$. For the third let the ordinals in $L_\alpha$ be the elements of $\alpha$. In the transitive set $L_\alpha$ "is an ordinal" is absolute. So $\alpha\in L_{\alpha+1}$. An ordinal in $L_{\alpha+1}$ is a subset of $L_\alpha$ and so of $\alpha$, and therefore it is at most $\alpha$.
+
+  *The difference to all subsets*
+
+  For finite $\alpha$ the set $L_\alpha$ is the set $V_\alpha$ of all sets of rank less than $\alpha$. But $L_{\omega+1}$ is countable, as there are only countably many formulas and values, while there are uncountably many subsets of $L_\omega$. New subsets of $\omega$ appear in later stages too.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.zfc
+  capability: read
+  reason: Compare with the stages in which all subsets are taken.
+- atom: logic.models.structure
+  capability: read
+  reason: Use truth of a formula in a structure.
+parts:
+- id: first-properties
+  title: First properties
+- id: the-difference-to-all-subsets
+  title: The difference to all subsets

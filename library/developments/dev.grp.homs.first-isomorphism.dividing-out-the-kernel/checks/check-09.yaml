@@ -15,11 +15,11 @@ choice:
   - '$f(x, y) = 2x - 4y$'
   answer: [1]
 explanation: |-
-  For $f(x, y) = x - 2y$: the value at $(x, 0)$ is $x$, so $f$ is onto $\mathbb{Z}$; and $f(x, y) = 0$ exactly when $x = 2y$, that is, when $(x, y) = (2y, y)$ lies in $N$. So all three checks of the method hold, and the first isomorphism theorem gives $(\mathbb{Z} \times \mathbb{Z})/\langle (2, 1) \rangle \cong \mathbb{Z}$, by $(x, y) + N \mapsto x - 2y$.
+  For $f(x, y) = x - 2y$: the value at $(x, 0)$ is $x$, so $f$ is onto $\mathbb{Z}$; and $f(x, y) = 0$ exactly when $x = 2y$, that is, when $(x, y) = (2y, y)$ lies in $N$. So the first isomorphism theorem gives $(\mathbb{Z} \times \mathbb{Z})/\langle (2, 1) \rangle \cong \mathbb{Z}$, by $(x, y) + N \mapsto x - 2y$.
 
   The first and third maps do not send $N$ to $0$: they take the values $1$ and $3$ at $(2, 1)$.
 
-  The fourth map has kernel $N$, since $2x - 4y = 0$ exactly when $x = 2y$. But all its values are even, so it is not onto $\mathbb{Z}$. Check (b) of the method fails for the target $\mathbb{Z}$; the theorem applied to this map identifies the quotient with its image $2\mathbb{Z}$.
+  The fourth map has kernel $N$, since $2x - 4y = 0$ exactly when $x = 2y$. But all its values are even, so it is not onto $\mathbb{Z}$. The theorem applied to this map identifies the quotient with its image $2\mathbb{Z}$.
 lean:
   path: lean/Arche/Developments/HomsFirstIsomorphismDividingOutTheKernel/Check09.lean
   declaration: Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check09.certificate

@@ -1,202 +1,191 @@
 ---
 id: dev.grp.products.direct.normal-complement
-title: When is the copy of the quotient normal as well?
+title: How does one recognise a direct product from inside?
 status: draft
-commission: the entry "direct" in docs/vision/maps/complements.md (level-2 unit "complements", the spine; the map is on pull request 588 and is not on this branch)
+commission: from-inside in docs/proposals/levels/designs/direct.yaml
 checks: dev.grp.products.direct.normal-complement/checks/
 purpose: >-
-  A complement H of a normal subgroup N rebuilds the group from N, H and the way H conjugates N.
-  This development asks when that last piece of information is empty. For a given complement
-  there are four ways of saying so: H is normal, H commutes with N element by element, the
-  coordinate nh ↦ n is a homomorphism, and multiplication N × H → G is a homomorphism. The
-  third is a retraction onto N, and retractions onto a normal subgroup correspond to its normal
-  complements. The reader sees that a complemented normal subgroup need not be a direct factor,
-  that a central one is, and that a complement which is not normal does not settle whether
-  another one is.
+  For a reader who knows direct products as groups of pairs: which conditions on two subgroups make a group the direct
+  product of them, why normality can take the place of commuting, and how a second factor is found from a map.
 assumes:
-  - {atom: grp.products.internal-semidirect-product, capability: apply}
-  - {atom: grp.products.semidirect-product, capability: state}
-  - {atom: grp.products.complement, capability: state}
-  - {atom: grp.products.semidirect-unique-factorisation, capability: apply}
-  - {atom: grp.products.direct-product, capability: read}
-  - {atom: grp.cosets.normal-subgroup, capability: state}
-  - {atom: grp.homs.kernel-normal, capability: read}
+  - {atom: grp.products.direct-product, capability: apply}
+  - {atom: grp.cosets.normal-subgroup, capability: apply}
+  - {atom: grp.cosets.product-formula, capability: apply}
+  - {atom: grp.homs.kernel-normal, capability: apply}
+  - {atom: grp.zoo.dn, capability: apply}
+  - {atom: grp.zoo.q8, capability: read}
 ---
 
-Let $N$ be a normal subgroup of a group $G$, and let $H$ be a complement of $N$: a subgroup with $NH = G$ and $N \cap H = \lbrace e \rbrace$. You know what this gives. Every element of $G$ is $nh$ for exactly one $n \in N$ and exactly one $h \in H$, and the subgroup $H$ is a copy of the quotient, since $h \mapsto hN$ is an isomorphism $H \to G/N$ ([[grp.products.semidirect-unique-factorisation]]). You also know what it costs to multiply in these coordinates. To bring $nh \cdot n'h'$ to the form "element of $N$, then element of $H$", the element $h$ has to pass $n'$, and
+A regular hexagon has twelve symmetries. Six of them carry [an inscribed triangle][^hexagon] to itself. They form a subgroup $H$, and they do with the triangle what the six symmetries of a triangle do.
 
-$$h n' = (h n' h^{-1})\, h .$$
+[^hexagon]: ![hexagon]
+  Three corners of the hexagon form a triangle, and the other three form a second one.
 
-So $G$ is rebuilt from three things: the group $N$, the group $H$, and the homomorphism $\varphi : H \to \operatorname{Aut}(N)$ with $\varphi_h(n) = h n h^{-1}$. The multiplication map is an isomorphism from the semidirect product $N \rtimes_\varphi H$ onto $G$ ([[grp.products.internal-semidirect-product]]).
+The half-turn $z$ is not among them, since it carries the triangle to the other one. Compose it with the six, and you have the other six symmetries. And $z$ commutes with every symmetry of the hexagon.
 
-This development is about the case in which the third thing is not needed. Before any definition, here is an argument to read critically. It claims that the third thing is never needed.
+So each symmetry can be described by two answers: which of the six is it, and has it been followed by the half-turn? To compose two symmetries, compose the first answers and compose the second answers. The two do not disturb each other. The group is a direct product, though nobody has put it together from two groups.
 
-::problem x.grp.products.complements-and-splitting.18
+How can one see such a thing in a group that one is given?
 
-Decide which step you distrust before reading on. We shall return to it in section 2.
+## What we ask for
 
-The two subgroups play different parts. The subgroup $N$ is normal by hypothesis, since otherwise there would be no quotient group to speak of. The complement $H$ is only a subgroup. The question of the title is what happens when $H$ is normal too.
+Let $H$ and $K$ be subgroups of $G$. From them we can form the direct product $H \times K$, the group of all pairs with
 
-You are assumed to be able to apply the recognition theorem for semidirect products and unique factorisation, to state the definitions of a complement, of the external semidirect product and of a normal subgroup, and to have read the definition of the direct product of two groups and the fact that a kernel is a normal subgroup.
+$$(h, k)(h', k') = (hh', kk') .$$
 
-## 1. Two normal subgroups that share only the identity
+Write $HK$ for the set of all products $hk$ with $h$ in $H$ and $k$ in $K$. We wish that $(h, k) \mapsto hk$ is an isomorphism from $H \times K$ to $G$. This is three wishes at once: the map should respect multiplication, reach every element of $G$, and reach none twice. Let us take them one by one.
 
-Suppose that $H$ is normal. Then $G$ contains two normal subgroups, $N$ and $H$, with $N \cap H = \lbrace e \rbrace$. There is a lemma about that situation. It does not mention complements, and it does not ask the two subgroups to generate the group.
+:::pause
+What does it mean for $H$ and $K$ that the map respects multiplication?
++++
+It means $hk \cdot h'k' = hh' \cdot kk'$ for all elements. Cancel $h$ on the left and $k'$ on the right. What remains is $kh' = h'k$. So each element of $K$ must commute with each element of $H$, and this is also enough.
+:::
 
-::atom grp.products.normal-trivial-intersection-commute
+:::atom grp.products.multiplication-homomorphism-iff-commute | The first wish
+The map $(h, k) \mapsto hk$ from $H \times K$ to $G$ is a homomorphism exactly when every element of $H$ commutes with every element of $K$.
+:::
 
-::atom grp.products.normal-trivial-intersection-commute.proof-commutator-in-both
+The second wish says that $HK = G$. The third says that no element is $hk$ in two ways. Here it helps to look at what $H$ and $K$ have in common.
 
-::check check-01
+:::atom grp.products.unique-representation-iff-trivial-intersection | The third wish
+Each element of $HK$ can be written as $hk$ in only one way exactly when $H \cap K = \lbrace e \rbrace$.
+:::
 
-The proof has two halves, and each half uses the normality of one subgroup. With only one of the two subgroups normal, one half survives. For $N$ normal and $H$ any subgroup, the bracketing $(h n h^{-1}) \cdot n^{-1}$ still shows that $h n h^{-1} n^{-1}$ lies in $N$. Nothing places it in $H$.
+For if $hk = h'k'$, then $h'^{-1}h = k'k^{-1}$ lies in both subgroups. And an element $x \ne e$ in both could be written as $x \cdot e$ and as $e \cdot x$.
+
+## Commuting for free
+
+Of the three conditions the first is the most tedious to test, since one must try each $h$ with each $k$. There is a shorter way.
+
+If $G$ is $H \times K$, then both factors are normal. Conversely, let $H$ and $K$ be normal with $H \cap K = \lbrace e \rbrace$. To see whether $h$ and $k$ commute, look at $hkh^{-1}k^{-1}$. It is $e$ exactly when they do.
+
+:::pause
+Put brackets into $hkh^{-1}k^{-1}$ in two ways. In which subgroups does it lie?
++++
+As $h \cdot (kh^{-1}k^{-1})$ it is a product of two elements of $H$, because $H$ is normal. As $(hkh^{-1}) \cdot k^{-1}$ it is a product of two elements of $K$, because $K$ is normal. So it lies in $H \cap K$, and it is $e$.
+:::
+
+:::atom grp.products.normal-trivial-intersection-commute | Two normal subgroups
+If $H$ and $K$ are normal in $G$ and $H \cap K = \lbrace e \rbrace$, then every element of $H$ commutes with every element of $K$.
+:::
+
+This is remarkable. Normality speaks about each subgroup by itself, and does not mention the other. If only one of them is normal, half of the argument is lost.
 
 ::check check-02
 
-So in $S_3$ the commutator of $(1\,2)$ with $(1\,2\,3)$ is an element of $A_3$ other than the identity. The lemma does not apply there, because the subgroup generated by a transposition is not normal.
+So if both subgroups are normal, the condition $H \cap K = \lbrace e \rbrace$ does two things for us. It makes the elements commute, and it makes the expression $hk$ unique.
 
-When both subgroups are normal and they also generate the group, the situation has a name.
+:::atom grp.products.internal-direct-product | A direct product from inside
+Let $H$ and $K$ be normal subgroups of $G$ with $HK = G$ and $H \cap K = \lbrace e \rbrace$. Then $(h, k) \mapsto hk$ is [an isomorphism][^grid] from $H \times K$ to $G$. One says that $G$ is the *internal direct product* of $H$ and $K$, and calls them *direct factors*.
 
-::atom grp.products.direct-factor
+Conversely, every isomorphism from a direct product $A \times B$ to $G$ carries the two factors to such a pair of subgroups.
+:::
 
-Read this beside the definition of a complement. A complement $H$ of the normal subgroup $N$ satisfies conditions 2 and 3 of the definition already, and half of condition 1. So $G$ is the internal direct product of $N$ and a complement $H$ exactly when $H$ is normal. The word "internal" is justified by [[grp.products.internal-direct-product]]: for an internal direct product the multiplication map $(h, k) \mapsto hk$ is an isomorphism from the direct product of the two subgroups onto $G$.
+[^grid]: ![grid]
+  The twelve symmetries of the hexagon: above the six of $H$, below each of them followed by the half-turn. The first column is $K = \lbrace e, z \rbrace$.
 
-## 2. Four ways of saying that the twist does nothing
+So one can use normality, or one can use commuting.
 
-For a complement that is given, normality can be said in three other ways. One of them is about elements, and two are about maps.
+:::atom grp.products.internal-direct-product-equivalents | Two ways to test
+For subgroups $H$ and $K$ of $G$ the following say the same:
 
-::atom grp.products.normal-complement-criteria
+- $H$ and $K$ are normal, $HK = G$ and $H \cap K = \lbrace e \rbrace$;
+- the elements of $H$ commute with those of $K$, and each element of $G$ is $hk$ in exactly one way;
+- $(h, k) \mapsto hk$ is an isomorphism from $H \times K$ to $G$.
+:::
 
-::atom grp.products.normal-complement-criteria.proof-through-commuting-elements
-
-Now return to the argument at the head of this development. Its step 4 asserts condition (c), and gives as the reason the equation $nh \cdot n'h' = nn' \cdot hh'$. That equation is the computation in Step 3 of the proof just shown, and there it rests on (b). In fact it is (b): cancelling $n$ on the left and $h'$ on the right leaves $h n' = n' h$, and the argument asserts this for every $h \in H$ and every $n' \in N$. So the argument assumes that $H$ commutes with $N$ element by element, which by the theorem is the same as assuming that $H$ is normal. For a complement that is not normal the coordinate $\rho$ is not a homomorphism, by the equivalence of (a) and (c).
-
-::check check-03
-
-Conditions (a) to (d) are about one complement $H$. When they fail for $H$, that does not say that $G$ is not the internal direct product of two other subgroups, and it does not say that $N$ has no other complement that is normal. Both points come back in sections 4 and 5. The dihedral group of order $12$ already shows the first.
-
-::atom grp.products.eg-d6-centre-times-s3
-
-In $D_6$ the subgroup $\langle r^2, s \rangle$ is normal and the centre $\langle r^3 \rangle$ is a complement of it that is normal. The same group has the normal subgroup $\langle r \rangle$ of rotations, of index $2$, and the subgroup $\langle s \rangle$ of order $2$ meets it only in $e$; the two together give all twelve elements $r^i$ and $r^i s$. So $\langle s \rangle$ is a complement of $\langle r \rangle$. It is not normal, as the witness of the next false claim computes for every $D_n$ with $n \ge 3$.
-
-::atom grp.products.false-dihedral-is-direct
-
-::atom grp.products.false-dihedral-is-direct.witness
+Use the first to find a direct product, and the second to compute in one.
 
 ::check check-04
 
-### The same theorem for the product built from outside
+A subgroup $H$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$ is called a *complement* of $N$. In several rows the normal subgroup $N$ has the complement $H$, but $H$ is not normal. It is easy to be deceived by such a pair.
 
-The semidirect product $N \rtimes_\varphi H$ built from two groups and a homomorphism $\varphi : H \to \operatorname{Aut}(N)$ contains the copies $\widehat{N}$ and $\widehat{H}$ of its two factors, and $\widehat{H}$ is a complement of the normal subgroup $\widehat{N}$ ([[grp.products.semidirect-structure]]). The library states the theorem for that group as well, with a list of four conditions that is not quite the same list.
+:::atom grp.products.false-dihedral-is-direct | A rotation and a reflection
+*"The group $D_n$ of the symmetries of a regular polygon with $n$ corners is isomorphic to $C_n \times C_2$."*
 
-::atom grp.products.semidirect-direct-iff-trivial-action
+For $n \ge 3$ let $r$ be the rotation by one corner and $s$ a reflection. The rotations are a normal subgroup, the subgroup $\lbrace e, s \rbrace$ meets it only in $e$, and together they fill the group. But $sr = r^{-1}s$, and [this is not $rs$][^corner]. In $C_n \times C_2$ all elements commute.
+:::
 
-It is worth matching the two lists, because they are not the same four conditions in another order. Let $H$ be a complement of $N \trianglelefteq G$, let $\varphi$ be the conjugation action, and let $\mu : N \rtimes_\varphi H \to G$, $\mu(n, h) = nh$, be the isomorphism of the recognition theorem, which carries $\widehat{N}$ onto $N$ and $\widehat{H}$ onto $H$.
+[^corner]: ![corner]
+  A square with a marked corner; after $sr$, that is, first a quarter turn and then the reflection in the upright axis; and after $rs$.
 
-- Condition 1 says $\varphi_h(n) = n$ for all $h$ and $n$. Since $\varphi_h(n) = h n h^{-1}$, this is (b) in other words.
-- Condition 3 corresponds to (a). An isomorphism $\theta$ carries a normal subgroup $A$ onto a normal subgroup, since every element of the target is $\theta(g)$ for some $g$, and $\theta(g)\,\theta(a)\,\theta(g)^{-1} = \theta(g a g^{-1})$ lies in $\theta(A)$. Applied to $\mu$ and to $\mu^{-1}$, this shows that $\widehat{H}$ is normal in $N \rtimes_\varphi H$ exactly when $H$ is normal in $G$.
-- Condition 4 corresponds to (b), because $\mu(n, e) = n$ and $\mu(e, h) = h$, and an injective homomorphism sends two elements to commuting elements exactly when they commute.
-- Condition 2 corresponds to (d). The identity map of the set $N \times H$, followed by $\mu$, is the map $(n, h) \mapsto nh$ of (d). Since $\mu$ and $\mu^{-1}$ are homomorphisms, the identity map is a homomorphism from the direct product exactly when the composite is.
-- Condition (c), on the coordinate $nh \mapsto n$, has no counterpart in the list of four for the external product.
+In the hexagon the second factor is generated by a rotation, the half-turn, and not by a reflection.
 
-The proof of the external theorem that the library holds for all four conditions is [[grp.products.semidirect-direct-iff-trivial-action.proof-normal-complement-commutes]]. In its passage from condition 3 to condition 4 it quotes the lemma of section 1, as Step 1 of the proof shown above does. The library also holds one of the implications as a statement of its own, with a proof that does not use that lemma.
+## A second factor from a map
 
-::atom grp.products.normal-standard-complement-trivial-action
+Suppose that you know one normal subgroup $N$ and look for another one to go with it. In a direct product $N \times K$ one can [forget the second coordinate][^retraction]. This gives a homomorphism $nk \mapsto n$ from $G$ to $N$, and it leaves the elements of $N$ where they are.
 
-::atom grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-complement
+[^retraction]: ![retraction]
+  Each element $nk$ goes to $n$, down its column. The elements of $K$ are those that go to $e$.
 
-This proof establishes the short statement and nothing more: from condition 3 to condition 1. What it adds is a formula. The conjugate of $(e, h)$ by $(n, e)$ is computed in every semidirect product, whether or not $\widehat{H}$ is normal.
+:::pause
+Turn this around. Let $f \colon G \to N$ be a homomorphism with $f(n) = n$ for every $n$ in $N$. Where would you look for $K$? Can you write any $g$ as $nk$?
++++
+In $N \times K$ the elements of $K$ are those that go to $e$. So let $K$ be the kernel of $f$. It is normal.
 
-::check check-05
+Given $g$, take $n = f(g)$ and $k = f(g)^{-1}g$. Then $f(k) = f(g)^{-1}f(g) = e$, so $k$ lies in $K$. And if an element of $N$ lies in $K$, it is equal to its image, which is $e$.
+:::
 
-::atom grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-complement.comparison
+:::atom grp.products.retraction-gives-direct-factor | Factors and retractions
+Let $N$ be a subgroup of $G$. A homomorphism $f \colon G \to N$ with $f(n) = n$ for all $n$ in $N$ is called a *retraction* onto $N$.
 
-### When there is no room for a twist
-
-The theorem turns a question about a group into a question about homomorphisms $H \to \operatorname{Aut}(N)$. Sometimes there is only one.
-
-::atom grp.products.eg-only-the-trivial-action
-
-::check check-06
-
-## 3. The coordinate that is a homomorphism
-
-Condition (c) deserves a second look. When it holds, $\rho : G \to N$ is a homomorphism that sends every element of $N$ to itself. Such a map has a name, and the name does not mention $H$.
-
-::atom grp.products.retraction-onto-subgroup
-
-So far a complement was given and we asked whether it is normal. A retraction lets the question be put for $N$ alone: does $N$ have a complement that is normal? By the theorem of section 2, a normal complement $H$ gives the retraction $nh \mapsto n$, with kernel $H$. The next theorem says that every retraction onto a normal subgroup arises in this way, from exactly one normal complement.
-
-::atom grp.products.retraction-gives-direct-factor
-
-::atom grp.products.retraction-gives-direct-factor.proof-kernel-of-the-retraction
-
-Steps 2 and 3 are a move that is used elsewhere: one homomorphism back onto a subgroup, fixing it, shows that its kernel meets the subgroup only in $e$ and that the two together fill the group. The library keeps the move as the technique [[tech.retract-onto-a-factor]].
-
-The correspondence can be used to count. To find the retractions of $G$ onto a normal subgroup $N$, list the normal complements of $N$; to find the normal complements, list the homomorphisms $G \to N$ that fix $N$.
+If $N$ is normal in $G$, there is a retraction onto $N$ exactly when $N$ is a direct factor. The kernels of the retractions are the normal subgroups $K$ with $NK = G$ and $N \cap K = \lbrace e \rbrace$, and each belongs to exactly one retraction, $nk \mapsto n$.
+:::
 
 ::check check-07
 
-The library holds a second proof. It proves a shorter statement, which is the passage from a retraction to a direct product and not the whole theorem.
-
-::atom grp.products.retraction-onto-normal-subgroup-product
-
-::atom grp.products.retraction-gives-direct-factor.proof-map-into-the-product
-
-::atom grp.products.retraction-gives-direct-factor.proof-map-into-the-product.comparison
-
-### Why $N$ must be normal
-
-The definition of a retraction allows any subgroup. The theorem asks for a normal one, and the remarks of its first proof say where: Steps 2 and 3 do not use normality of $N$, and Step 4 does. Here is what is left when the hypothesis is dropped.
-
-::atom grp.products.false-retraction-without-normality
-
-::atom grp.products.false-retraction-without-normality.witness
+So a normal subgroup may have several partners, or none. What does a retraction tell us if $N$ is not normal?
 
 ::check check-08
 
-In the witness the roles are exchanged. The kernel $A_3$ is the normal subgroup, and the subgroup $\langle (1\,2) \rangle$ that receives the retraction is a complement of it. The retraction is the coordinate that is always a homomorphism, the one onto the complement.
+:::atom grp.products.false-retraction-without-normality | Normality cannot be left out
+*"If there is a retraction of $G$ onto a subgroup $N$, then $N$ is a direct factor of $G$."*
 
-## 4. A complement is not always a direct complement
+The sign, with $(1\,2)$ written for $-1$, is a retraction of $S_3$ onto $\lbrace e, (1\,2) \rbrace$. This subgroup is not normal in $S_3$, so it is not a direct factor.
+:::
 
-We can now say what the title's question does not ask. A normal subgroup with a complement is called complemented. A normal subgroup with a normal complement is a direct factor. The second asks for more.
+## A group that is no product
 
-::atom grp.products.false-complemented-is-direct-factor
+All subgroups of the quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ are normal: those of order four have only two cosets, and $\lbrace 1, -1 \rbrace$ commutes with everything. So one condition is always satisfied. Is $Q_8$ a direct product of two smaller groups?
 
-::atom grp.products.false-complemented-is-direct-factor.witness
+:::atom grp.products.eg-q8-no-pair | No way around $-1$
+The group $Q_8$ is not the internal direct product of two subgroups different from $Q_8$. For $i^2 = j^2 = k^2 = -1$, and so [every subgroup except $\lbrace 1 \rbrace$][^quaternion] contains $-1$. Two such subgroups never meet only in $1$.
+:::
 
-The witness argues through the isomorphism type: a direct product of a group of order $3$ and a group of order $2$ is abelian, and $S_3$ is not. The same argument settles the rotations of $D_6$ from section 2. Suppose $\langle r \rangle$ had a normal complement $K$ in $D_6$. Then $D_6$ would be isomorphic to the direct product $\langle r \rangle \times K$ ([[grp.products.internal-direct-product]]). Both factors are abelian: $\langle r \rangle$ is cyclic, and $K$ is isomorphic to the quotient $D_6 / \langle r \rangle$, which has order $2$. A direct product of two abelian groups is abelian, since it is multiplied coordinate by coordinate. So $D_6$ would be abelian, and it is not, since $s r = r^{-1} s$ and $r^{-1} \ne r$, the order of $r$ being $6$. So $\langle r \rangle$ is complemented in $D_6$ and is not a direct factor of $D_6$, although $D_6$ is an internal direct product of two other subgroups.
+[^quaternion]: ![quaternion]
+  The subgroups of $Q_8$. Every way up from $\lbrace 1 \rbrace$ passes through $\lbrace 1, -1 \rbrace$.
 
-The claim is tempting because it is true in two large families, and the theorem of section 2 shows why at once. Let $N$ be a subgroup of the centre of $G$, and let $H$ be a complement of $N$. A subgroup of the centre is normal, since conjugation fixes each of its elements. Every element of $N$ commutes with every element of $G$, in particular with every element of $H$, so condition (b) holds. Hence (a) holds: $H$ is normal, and $G$ is the internal direct product of $N$ and $H$. Since $H$ was any complement, every complement of a central subgroup is normal. In an abelian group every subgroup is central, so there every complemented subgroup is a direct factor. The library records the statement for a central subgroup in the language of extensions, as part of [[grp.extensions.split-central-is-direct]].
+## Three factors
 
-## 5. Another copy may be normal
+For three subgroups one is tempted to ask that any two of them meet only in $e$.
 
-One trap remains. Suppose the complement $H$ in hand is not normal. By section 2 the group $G$ is not the internal direct product of $N$ and $H$. It does not follow that $N$ is not a direct factor. Condition (c) of the theorem on retractions asks for a complement that is normal, and a different complement might serve.
+:::atom grp.abelian.false-pairwise-trivial-intersections | Is it enough to look at pairs?
+*"If $H_1$, $H_2$, $H_3$ are subgroups of an abelian group $A$ with $H_1H_2H_3 = A$, and any two of them meet only in $e$, then $A$ is isomorphic to $H_1 \times H_2 \times H_3$."*
 
-::atom grp.products.inner-action-gives-direct-product
+Let $A = \lbrace e, x, y, xy \rbrace$ with $x^2 = y^2 = e$, and take the three subgroups [of order two][^three]. The direct product would have eight elements.
+:::
 
-Take statement 2 with a group $G$ that is not abelian. The action of $G$ on itself by conjugation is then not trivial, so by the theorem of section 2 for external products the standard complement $\widehat{H}$ is not normal in $G \rtimes G$. Yet $\widehat{N}$ is a direct factor, through the complement $K$ of statement 1, which for $t = \mathrm{id}_G$ is the set of pairs $(h^{-1}, h)$.
+[^three]: ![three]
+  Three subgroups of order two in a group of order four. Any two of them already generate it.
 
-::check check-09
+:::pause
+What should one ask instead?
++++
+The third subgroup must bring something new. It must meet not only $H_1$ and $H_2$, but the whole product $H_1H_2$, only in $e$. Here $xy$ lies in $H_1H_2$.
 
-The proof, [[grp.products.inner-action-gives-direct-product.proof-shear-the-complement]], replaces each element $(e, h)$ of the standard complement by an element of the same coset of $\widehat{N}$, and the library names the move [[tech.shear-the-complement]]. Statement 1 asks that $t$ be a homomorphism, and the library keeps what goes wrong without that as the false claim [[grp.products.false-inner-action-gives-direct-product]]. How the complements of one normal subgroup are related to one another is a question of its own, and this development does not take it up.
+If $H_1 \cap H_2 = \lbrace e \rbrace$ and $H_1H_2 \cap H_3 = \lbrace e \rbrace$, we can use the theorem for two factors twice: first for $H_1$ and $H_2$ in $H_1H_2$, and then for $H_1H_2$ and $H_3$ in $A$. All the subgroups are normal, because $A$ is abelian. So $A$ is isomorphic to $H_1 \times H_2 \times H_3$.
+:::
 
-## Looking back
+## What to take with you
 
-The question was when the copy $H$ of the quotient is normal as well as $N$. For a complement that is given, there are four ways of saying it: $H$ is normal; $H$ commutes with $N$ element by element; the coordinate $nh \mapsto n$ is a homomorphism; multiplication $N \times H \to G$ is a homomorphism. The first passes to the second by a lemma on two normal subgroups, whose proof places one commutator in both. In the semidirect product built from outside, the same condition reads: the homomorphism $H \to \operatorname{Aut}(N)$ is trivial.
+- Take an isomorphism apart into three questions: does it respect multiplication, is everything reached, is anything reached twice? Then find a condition for each.
+- To show that two elements commute, look at $hkh^{-1}k^{-1}$ and ask where it can lie. If it lies in two subgroups that have only $e$ in common, it is $e$.
+- To find a second factor for a normal subgroup, look for a homomorphism onto it that leaves its elements in place. Its kernel is the second factor.
 
-The third way led to a map that does not mention $H$. A retraction of $G$ onto a normal subgroup $N$ is the coordinate map of exactly one normal complement, its kernel. So $N$ is a direct factor exactly when $G$ retracts onto it, and this is a statement about $N$, not about any one complement.
-
-Three distinctions were kept apart. A complement need not be normal: $A_3$ in $S_3$ has complements and none is normal. A complement of a central subgroup is always normal. And when one complement is not normal, another may be.
-
-## Work
-
-The first problem asks for the faulty step in an argument that confuses a complement with a direct complement. The second asks you to decide, for seven small cases, whether a normal subgroup is complemented and whether it is a direct factor. The third is the proof for a central subgroup, to be assembled in its direct form. The last returns to section 5 in a group of order $12$: a semidirect product whose standard complement is not normal and which is a direct product all the same. Its solution builds the isomorphism from the universal property of the semidirect product, which this development has not used.
-
-::problem x.grp.products.internal-direct-product.05
-
-::problem x.grp.products.complements-and-splitting.03
+## Problems
 
 ::problem x.grp.products.complements-and-splitting.19
 
-::problem x.grp.products.semidirect-product.10
+::problem x.grp.products.internal-direct-product.03
+
+::problem x.grp.products.internal-direct-product.13

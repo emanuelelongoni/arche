@@ -1,0 +1,47 @@
+id: cat.two.interchange.proof
+kind: proof
+cluster: cat-two
+status: draft
+title: One naturality square in the middle
+gist: The two orders differ by exchanging one arrow of each kind, and this exchange is a naturality square.
+body: |-
+  *The argument*
+
+  *Step 1.* The two expressions in (a) are equal and natural in $a$. The arrow $\alpha_a:Fa\to F'a$ of $\mathcal B$ gives the naturality square $\beta_{F'a}G(\alpha_a)=G'(\alpha_a)\beta_{Fa}$ of $\beta$. For $u:a\to b$ in $\mathcal A$
+  $$G'F'(u)\,\beta_{F'a}G(\alpha_a)=\beta_{F'b}\,G(F'(u)\alpha_a)=\beta_{F'b}\,G(\alpha_bF(u))=\beta_{F'b}G(\alpha_b)\,GF(u),$$
+  by the naturality of $\beta$ and of $\alpha$.
+
+  *Step 2.* The interchange law holds. At $a$ the right side is $\beta'_{F''a}G'(\alpha'_a)\cdot\beta_{F'a}G(\alpha_a)$. The two arrows in the middle satisfy $G'(\alpha'_a)\beta_{F'a}=\beta_{F''a}G(\alpha'_a)$ by naturality of $\beta$. So it is $\beta'_{F''a}\beta_{F''a}\,G(\alpha'_a)G(\alpha_a)=(\beta'\beta)_{F''a}\,G((\alpha'\alpha)_a)$, the left side. For identities both sides are identities.
+
+  *Step 3.* Small categories form a two-category. By Step 2 horizontal composition is a functor. For a third $\gamma:K\Rightarrow K'$ both $(\gamma*\beta)*\alpha$ and $\gamma*(\beta*\alpha)$ have at $a$ the value $\gamma_{G'F'a}\,K(\beta_{F'a})\,KG(\alpha_a)$. The identity functor with its identity transformation is neutral. Natural transformations between two functors of small categories form a set.
+
+  *Step 4.* The two-cells $1_A\Rightarrow1_A$ form a commutative monoid in which both compositions agree. Let $1$ be the identity two-cell of $1_A$. It is neutral for both compositions. So
+  $$\alpha*\beta=(\alpha\cdot1)*(1\cdot\beta)=(\alpha*1)\cdot(1*\beta)=\alpha\cdot\beta,\qquad\alpha*\beta=(1\cdot\alpha)*(\beta\cdot1)=(1*\beta)\cdot(\alpha*1)=\beta\cdot\alpha.$$ $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: cat.two.interchange
+requires:
+- atom: cat.two.category
+  capability: apply
+  reason: Part (d) uses only the laws of a two-category.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two expressions in (a) are equal and natural in $a$.
+- id: s2
+  output: The interchange law holds.
+- id: s3
+  output: Small categories form a two-category.
+- id: s4
+  output: The two-cells $1_A\Rightarrow1_A$ form a commutative monoid in which both compositions agree.
+lean:
+  path: lean/Arche/Lessons/Toposes/Interchange.lean
+  declaration: Arche.Lessons.Toposes.Interchange.interchange_law
+  scope: Parts (a) to (d) for an own structure of strict 2-category with its two compositions, along the steps of
+    the prose, with natural transformations between small categories as the instance for categories and the argument
+    of Eckmann and Hilton for the 2-arrows of an identity. Mathlib's horizontal composition, bicategories and interchange
+    law are not used.

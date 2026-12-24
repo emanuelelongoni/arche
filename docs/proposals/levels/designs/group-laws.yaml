@@ -12,6 +12,7 @@ readings:
   - id: doing-and-undoing
     question: What do adding, shuffling and turning have in common?
     role: spine
+    exists: dev.grp.foundations.units-of-a-monoid.undo
     answer: >-
       Two steps make a third, it does not matter how three steps are bracketed, one step changes nothing, and every
       step can be undone. A set with such an operation is a group. Groups are found by looking for what can be undone:
@@ -53,6 +54,7 @@ readings:
   - id: table
     question: Why does each element stand once in every row of a group table?
     role: spine
+    exists: dev.grp.foundations.cayley-table-latin.each-once
     answer: >-
       Because $ax = b$ has exactly one solution, $x = a^{-1}b$. So multiplying by $a$ from the left moves the elements
       about without losing or doubling any, and the row of $a$ is the list of where they go. The table shows whether
@@ -90,6 +92,7 @@ readings:
   - id: brackets
     question: Why may brackets be forgotten?
     role: spine
+    exists: dev.grp.foundations.generalised-associativity.any-bracketing
     answer: >-
       Because the law for three factors, used again and again, turns every bracketing of a product into any other. So
       $a_1 a_2 \cdots a_n$ has a meaning for every $n \ge 1$, and so has $a^n$. With the identity there is $a^0$, and
@@ -122,6 +125,7 @@ readings:
   - id: less
     question: How little must one assume to have a group?
     role: tangent
+    exists: dev.grp.foundations.one-sided-axioms.how-little
     answer: >-
       Of the identity and the inverses one side is enough, if it is the same side for both: an associative operation
       with a left identity and left inverses is a group. For an associative operation on a set that is not empty one
@@ -156,6 +160,7 @@ readings:
   - id: every-set
     question: Can every set be made into a group?
     role: tangent
+    exists: dev.grp.order.every-set-a-group.some-operation
     answer: >-
       Every set that is not empty can be made into a monoid, by a simple rule. With the axiom of choice it can also be
       made into a group. Conversely, if without this axiom one assumes that every set that is not empty carries some

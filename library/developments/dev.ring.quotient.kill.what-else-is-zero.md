@@ -1,318 +1,212 @@
 ---
 id: dev.ring.quotient.kill.what-else-is-zero
-title: What else becomes zero when one element does?
+title: What else becomes zero?
 status: draft
-commission: issue 714; the entry "kill" in docs/vision/maps/ring-forcing.md (inquiry "forcing", the spine; the map is on pull request 664 and is not on this branch)
+commission: what-else-becomes-zero in docs/proposals/levels/designs/kill.yaml
 checks: dev.ring.quotient.kill.what-else-is-zero/checks/
 purpose: >-
-  Declare that some elements of a ring are zero and keep the laws of arithmetic. Two computations,
-  one in the integers and one in the rationals, show how other elements are then forced to be zero.
-  What they have in common is taken as the definition of a two-sided ideal. The reader builds a ring in which a given
-  ideal, and nothing outside it, has become zero; sees that no weaker condition would have allowed
-  the cosets to be multiplied through their members; and learns that the ring maps out of this quotient are the ring maps
-  out of the first ring that send the ideal to zero.
+  For a reader who knows rings, ring maps and quotient groups: which elements of a ring become zero when some are set to
+  zero, why this leads to the definition of an ideal, the ring in which nothing more has become zero, and how to compare
+  ideals by sums and intersections.
 assumes:
-  - {atom: grp.cosets.quotient-group, capability: state}
-  - {atom: grp.homs.quotient-universal-property, capability: state}
-  - {atom: grp.cosets.abelian-all-normal, capability: state}
-  - {atom: grp.homs.kernel-normal, capability: read}
+  - {atom: grp.cosets.quotient-group, capability: apply}
   - {atom: grp.foundations.subgroups-of-z, capability: state}
-  - {atom: grp.order.congruence-on-group, capability: read}
-  - {atom: tech.check-well-definedness, capability: apply}
-  - {atom: ring.divisors.ring, capability: state}
+  - {atom: ring.divisors.ring, capability: apply}
   - {atom: ring.divisors.laws, capability: apply}
   - {atom: ring.forced.map, capability: apply}
-  - {atom: ring.divisors.rows, capability: apply}
-  - {atom: ring.witt.field, capability: read}
-  - {atom: ring.seq.roman, capability: read}
-  - {atom: cat.quotients.triangle, capability: read}
-  - {atom: cat.quotients.bijection, capability: read}
 ---
 
-Arithmetic modulo $6$ is the arithmetic of the integers with one equation added: $6 = 0$. Once that equation is imposed, others follow from it. We get $12 = 0$, because $12 = 2 \cdot 6$, and $8 = 2$, because $8 = 2 + 6$. The equation $3 = 0$ does not follow, since $3$ is not zero modulo $6$.
+Set $6$ equal to zero in the integers, and also $10$. Go on computing as before. What do you get?
 
-This development is about the same step in any ring. Choose some elements of a ring and declare them to be zero, while keeping the laws by which one computes. Which other elements become zero as a consequence? And is there a ring in which those elements have become zero and no others?
+Since $2 \cdot 6 - 10 = 2$, the number $2$ has become zero as well, and with it [every even number][^evens]. Now $3 = 1 + 2$ is the same as $1$, and so is every odd number. Only $0$ and $1$ are left.
 
-For groups you know a pair of theorems of this kind. The elements that a homomorphism sends to the identity form a normal subgroup, and every normal subgroup $N$ of $G$ arises in this way, from the projection of $G$ onto $G/N$ ([[grp.homs.kernel-normal]]). A ring is an abelian group under addition, so part of the answer is in your hands already. The new part will come from multiplication.
+[^evens]: ![evens]
+  We asked for the two dark numbers to be zero. The other full dots became zero with them.
 
-A word on conventions. A ring here has an identity $1$, and its multiplication need not be commutative ([[ring.divisors.ring]]). A **ring map** $f : R \to S$ preserves sums and products, and it sends $1$ to $1$. It follows that it sends $0$ to $0$ and differences to differences ([[ring.forced.map]]). In any ring $r \cdot 0 = 0 = 0 \cdot r$ ([[ring.divisors.laws]]). Nothing in the definition forbids $1 = 0$. If that happens, then every element $r$ equals $r \cdot 1 = r \cdot 0 = 0$, and the ring has one element only. This **zero ring** ([[ring.witt.zero]]) is allowed, and we shall meet it soon.
+Now set $2$ equal to zero in the rational numbers. There $1 = \frac12 \cdot 2$, and this is $\frac12 \cdot 0 = 0$. So $1$ is zero, and every number $q = q \cdot 1$ is zero. Only $0$ is left.
 
-You are assumed to know the definitions just recalled, and to have met rings such as $\mathbb{Z}$, $\mathbb{Q}$ and the ring of $2 \times 2$ integer matrices, whose elements you can multiply. From group theory you should be able to state the theorem on the quotient group and the theorem on homomorphisms out of it, know the subgroups of $\mathbb{Z}$, and be used to checking that a rule on cosets does not depend on the members chosen ([[tech.check-well-definedness]]).
+We have asked for a little, and we have received more. In the first case two numbers were left that are different, and in the second only one. What exactly becomes zero, when we set some elements of a ring equal to zero?
 
-## 1. Two declarations
+## What zero drags along
 
-What can it mean to declare that $6$ is zero? In $\mathbb{Z}$ it is not, and no declaration will change that. The equation has to hold somewhere else. So we go to another ring $S$ by a ring map $f : \mathbb{Z} \to S$ with $f(6) = 0$, and there we look at the values of $f$.
+First we must say what it means to set $6$ equal to zero, for in $\mathbb{Z}$ it is not zero. We go to another ring $S$ by a [ring map][^map] $f \colon \mathbb{Z} \to S$ with $f(6) = 0$, and we compute there. An element *must* become zero if every such map sends it to $0$, whatever $S$ is.
 
-The same can be done with any ring $R$ and any set $X$ of its elements. Consider all the ring maps $f$ from $R$ to any ring whatever that satisfy $f(x) = 0$ for every $x \in X$. We say that an element $y$ of $R$ **must become zero** when the elements of $X$ do, if $f(y) = 0$ for every one of these maps.
-
-*In the integers, declare $6 = 0$ and $10 = 0$.* Let $f : \mathbb{Z} \to S$ be a ring map with $f(6) = 0$ and $f(10) = 0$. Since $2 = 2 \cdot 6 - 10$,
-
-$$f(2) = f(2)\,f(6) - f(10) = f(2) \cdot 0 - 0 = 0 .$$
-
-So $2$ must become zero, and with it every even integer, since $f(2k) = f(2) f(k) = 0$.
-
-Must $1$ become zero as well? One map is enough to show that it need not. Let $S$ be the ring with two elements $0$ and $1$ in which $1 + 1 = 0$, the arithmetic of "even" and "odd". Send every even integer to $0$ and every odd integer to $1$. A sum of two odd integers is even, as $1 + 1 = 0$ in $S$; a product of two odd integers is odd, as $1 \cdot 1 = 1$; and the cases with an even integer agree in the same way. So the map preserves sums and products. It sends $1$ to $1$. It sends $6$ and $10$ to $0$, and it sends no odd integer to $0$. So the integers that must become zero are the even ones, and no others.
-
-*In the rationals, declare $2 = 0$.* Let $f : \mathbb{Q} \to S$ be a ring map with $f(2) = 0$. Then
-
-$$1 = f(1) = f\bigl(\tfrac12 \cdot 2\bigr) = f\bigl(\tfrac12\bigr)\,f(2) = f\bigl(\tfrac12\bigr) \cdot 0 = 0$$
-
-in $S$. So $S$ is the zero ring, and $f$ sends every rational number to $0$. There is no contradiction here. There is a ring map from $\mathbb{Q}$ to the zero ring, and it does satisfy $f(2) = 0$. But the price of making $2$ zero is that everything becomes zero.
-
-The number $2$ became zero in both computations. In the first the odd integers were left standing, and in the second nothing was. The difference lies in what $2$ may be multiplied by. The number $\tfrac12$ is available in $\mathbb{Q}$ and not in $\mathbb{Z}$.
+[^map]: Our rings have an identity $1$, and the multiplication need not commute. A ring map respects sums and products, and sends $1$ to $1$. The ring with the one element $0 = 1$ is allowed.
 
 ::check check-01
 
-## 2. What a ring map sends to zero
+To show that $6$ must become zero, one computes. To show that $5$ need not, one map is enough: go from $\mathbb{Z}$ to the integers modulo $6$.
 
-The two computations used the same two moves. If two elements become zero, so does their difference. If one element becomes zero, so does its product with any element of the ring, whether or not that other element becomes zero.
+:::pause
+Let $f \colon R \to S$ be any ring map, with $f(x) = 0$ and $f(y) = 0$. Which other elements can you build from $x$ and $y$ that $f$ must send to zero?
++++
+The sum $x + y$ and the difference $x - y$, since $0 + 0 = 0$ and $0 - 0 = 0$.
 
-Let us say this for an arbitrary ring map $f : R \to S$. As for groups, the **kernel** of $f$ is the set $\ker f = \lbrace a \in R : f(a) = 0 \rbrace$ ([[ring.forced.kernel]]). Since $f$ preserves sums, it is a homomorphism from the group $(R, +)$ to the group $(S, +)$, and its kernel is a subgroup of $(R, +)$. So far this is group theory. Now let $f(a) = 0$ and let $r$ be any element of $R$. Then
+But also $rx$ for every $r$ in $R$, since $f(rx) = f(r) \cdot 0 = 0$. In the same way $xr$ goes to zero. Here $r$ itself need not go to zero.
+:::
 
-$$f(ra) = f(r) \cdot 0 = 0 \qquad \text{and} \qquad f(ar) = 0 \cdot f(r) = 0 .$$
-
-Zero absorbs whatever it is multiplied by, on either side. So the set of elements that $f$ sends to zero has to absorb as well. There are two conditions, because $ra$ and $ar$ may be different elements. Subsets with these properties have a name.
-
-::atom ring.split.ideals
-
-All our rings have an identity, so the remark about rings without one can be passed over. In a commutative ring the three notions coincide. In a ring that is not commutative the word "ideal" on its own always means a two-sided ideal, and we shall see in section 5 why the two-sided notion is the one we need.
-
-In this language, what we have found is the following.
-
-::atom ring.ideals.kernel
-
-::atom ring.ideals.kernel.proof
-
-The last step quotes a statement that we come to in the next section. What it needs from it is short: if $1$ lies in the ideal, then so does $r = r \cdot 1$ for every $r \in R$.
-
-It is worth comparing the conditions on a kernel for groups and for rings. The kernel of a group homomorphism is a subgroup that contains all conjugates of its elements. In the abelian group $(R, +)$ that condition says nothing, since a conjugate of $a$ is $a$ itself. What a ring map adds is the condition on products.
+The set of all elements that a ring map $f$ sends to zero is called its *kernel*. It is a subgroup under addition. And there is more: a product already lies in it if one of its factors does.
 
 ::check check-02
 
-## 3. How far the consequences reach
+We have found out which properties a set must have if it is to be the kernel of a ring map. It is worth giving such sets a name.
 
-Let $X$ be a set of elements of $R$ that we declare to be zero. If $f$ is a ring map that sends every element of $X$ to zero, then $\ker f$ is an ideal that contains $X$. We do not know which ideal it is, because we do not know $f$. But whatever lies in *every* ideal that contains $X$ lies in $\ker f$. So the elements to look for are those of the smallest ideal that contains $X$.
+:::atom ring.split.ideals | Ideals
+An *ideal* of a ring $R$ is a subgroup $I$ of $R$ under addition such that, for every $a$ in $I$ and every $r$ in $R$, both $ra$ and $ar$ lie in $I$. To stress *both*, one also says *two-sided ideal*.
 
-::atom ring.chains.span
+If only the products $ra$ are asked for, one speaks of a *left ideal*, and if only the products $ar$, of a *right ideal*.
+:::
 
-In the definition $S$ is any set of elements of $R$; it is our $X$. A least ideal always exists. The whole ring $R$ is one ideal that contains $S$. The intersection of all the ideals that contain $S$ is again an ideal, because each of the conditions, if it holds for every ideal in the family, holds for their intersection, and it is contained in every one of them ([[ring.ideals.generated]]).
+This is how definitions are often found. One looks at the things one wants, here the kernels, and writes down what they have in common. Then it must be seen whether the list is complete, or whether some set has all these properties and still is not a kernel. We shall come to this.
 
-So every element of $(X)$ must become zero when the elements of $X$ do. Whether anything else must is a question we leave open until section 6. First let us find out which elements $(X)$ has.
+## The least ideal
 
-::atom ring.ideals.elements
+Let $X$ be a set of elements that are to become zero. The kernel of each map in question is an ideal that contains $X$. So we ask for the ideals that contain $X$, and first of all for the smallest.
 
-::atom ring.ideals.elements.proof
+:::atom ring.ideals.generated | The ideal generated by $X$
+The intersection of all ideals of $R$ that contain $X$ is again an ideal that contains $X$. It is the smallest one. It is called the ideal *generated by* $X$ and written $(X)$, or $(x, y)$ if $X$ has the two elements $x$ and $y$.
+:::
 
-The formula can be read as a computation with zeros. In a term $r_i x_i s_i$ the factor $x_i$ has become zero, so the term has, and so has the sum. The proof shows that such computations produce the whole ideal.
+So $(X)$ lies in each of our kernels, and all its elements must become zero. But what is in it? In most rings one cannot write down all ideals that contain $X$ and intersect them. Let us come from below instead, and collect what we are forced to take.
 
-Why sums, and not only single products $rxs$? With several generators the reason is plain: $2 = 2 \cdot 6 - 10$ is not a multiple of $6$ or of $10$. When the multiplication is not commutative, sums can be needed even for one generator.
+:::pause
+Let $x$ be in $X$. Which products must $(X)$ contain? Which sums? And when can you stop?
++++
+With $x$ it contains $rx$, and then $(rx)s$, for all $r$ and $s$ in $R$. It also contains all sums of such products.
 
-::atom ring.ideals.repeated-generator
+Now multiply a sum of products $rxs$ by $u$ on the left. Each term becomes $(ur)xs$, which is a product of the same kind. The same happens on the right, and $-(rxs)$ is $(-r)xs$. So the sums already form an ideal. It contains $X$, since $x = 1x1$, and nothing more is needed.
+:::
 
-So in the ring of $2 \times 2$ integer matrices, declaring $E = 0$ makes the identity matrix zero, and with it every matrix. A ring map that sends $E$ to $0$ has the zero ring as its target.
+:::atom ring.ideals.elements | What is in it
+The ideal $(X)$ consists of all finite sums
 
-### In a commutative ring
+$$r_1x_1s_1 + r_2x_2s_2 + \dots + r_nx_ns_n$$
 
-When the multiplication is commutative the formula becomes simpler. In a term $r_i x_i s_i$ the factor $s_i$ can be moved to the left and joined with $r_i$.
+with $x_1, \dots, x_n$ in $X$ and all $r_i$ and $s_i$ in $R$. The sum with no terms is $0$. The same element of $X$ may be [used several times][^twice].
+:::
 
-::atom ring.ideals.linear
+[^twice]: In the $2 \times 2$ matrices with integer entries let $E$ have a single $1$, in the upper left corner. Then $(E)$ contains the identity matrix, but one needs [two terms](/atom/ring.ideals.repeated-generator) to write it.
 
-If there is only one generator $a$, all the terms can be collected into one, since $r_1 a + r_2 a = (r_1 + r_2)a$.
+The first description comes from above and the second from below. With the first one it is easy to show that $(X)$ is contained in something: one only has to see that the something is an ideal and contains $X$. With the second one can compute.
 
-::atom ring.ideals.principal
+If the ring is commutative, $rxs$ is $(rs)x$, and the terms with the same $x$ can be put together. Then $(x)$ consists of the multiples of $x$, and $(x, y)$ of all $rx + sy$. In $\mathbb{Z}$ the ideal $(6, 10)$ consists of all $6r + 10s$, and these are the even numbers.
 
-So in a commutative ring, making $a$ zero makes the multiples of $a$ zero. In $\mathbb{Z}$ the equation $2 = 2 \cdot 6 - 10$ puts $2$ in the ideal $(6, 10)$, and every number $6x + 10y$ is even. Hence $(6, 10) = (2)$, the set of even integers, as we found in section 1.
-
-The same can be done for any two integers $a$ and $b$ that are not both $0$. An ideal of $\mathbb{Z}$ is a subgroup of $(\mathbb{Z}, +)$, so $(a, b) = n\mathbb{Z}$ for an integer $n \ge 0$ ([[grp.foundations.subgroups-of-z]]), and $n \neq 0$ because the ideal contains a nonzero number. Both $a$ and $b$ are in $n\mathbb{Z}$, so $n$ divides them both. And $n = ax + by$ for some integers $x$ and $y$, so every common divisor of $a$ and $b$ divides $n$. So $n$ is the greatest common divisor of $a$ and $b$. In $\mathbb{Z}$, declaring two numbers to be zero amounts to declaring their greatest common divisor to be zero.
-
-### When everything becomes zero
-
-The computation in $\mathbb{Q}$ turned on the equation $\tfrac12 \cdot 2 = 1$. In general, a **unit** of a ring is an element $u$ with an inverse, an element $v$ such that $uv = vu = 1$.
-
-::atom ring.ideals.unit
-
-This is the same computation. If $u \in I$ and $vu = 1$, then $1 \in I$ by absorption, and then $r = r \cdot 1 \in I$ for every $r \in R$. The last sentence of the statement uses the convention that a subring contains the identity of the ring around it ([[ring.seq.roman]]). In a field every nonzero element is a unit, so there are only two possibilities.
-
-::atom ring.ideals.field
-
-An ideal has to absorb multiplication by *every* element of the ring it is an ideal of, and it is easy to test too few multipliers. Here is a set of rational numbers that looks promising. Let $T$ consist of the fractions with even numerator and odd denominator. A sum of two of them is again one, since
-
-$$\frac{m}{d} + \frac{m'}{d'} = \frac{md' + m'd}{dd'}$$
-
-has an even numerator and an odd denominator, and the product of one of them with a fraction of odd denominator is again one.
-
-::atom ring.quotient.false-rational
-
-::atom ring.quotient.false-rational.witness
-
-The classification of the ideals of a field gives the same verdict at once: $T$ contains $2$ and does not contain $1$, so it is neither $\lbrace 0 \rbrace$ nor $\mathbb{Q}$.
+How does one recognise that everything becomes zero? Look for $1$. If $1$ lies in the ideal, then so does $r = r \cdot 1$ for every $r$. It is enough to find an element that has an inverse, for a multiple of it is $1$. This is what happened to $2$ in the rational numbers.
 
 ::check check-03
 
-## 4. A ring in which the ideal is zero
+## And nothing more?
 
-We know that the elements of the ideal $(X)$ must become zero. To show that no others must, we need a ring map that sends to zero the elements of $(X)$ and nothing else. So let $I$ be any two-sided ideal of $R$, and let us look for a ring map with kernel $I$.
+All elements of $(X)$ must become zero. Is there a map that sends these to zero and no others? More generally, let $I$ be any ideal of $R$. Is it the kernel of some ring map?
 
-Suppose for a moment that we had one, $f : R \to S$ with $\ker f = I$. Then $f(a) = f(b)$ exactly when $f(a - b) = 0$, which is to say exactly when $a - b \in I$. The elements with the same value as $a$ would be the elements $a + i$ with $i \in I$. As with groups, the values of $f$ would correspond to the cosets of the kernel. This suggests taking the cosets themselves as the elements of the new ring.
+For a normal subgroup we know the answer: go to the quotient. Under addition $R$ is an abelian group, so every subgroup is normal, and the cosets $a + I$ can be added by adding members. The elements of $I$ all lie in the coset $0 + I$, and so they have become zero.
 
-::atom ring.quotient.congruence
+What is missing is the multiplication. We should like to say that $(a + I)(b + I)$ is $ab + I$. But $a$ is only one member of its coset, and $b$ of its own.
 
-### What comes free from the group theorem
-
-Under addition $R$ is an abelian group, and every subgroup of an abelian group is normal ([[grp.cosets.abelian-all-normal]]). So $I$ is a normal subgroup of $(R, +)$, and the theorem on the quotient group ([[grp.cosets.quotient-group]]) applies to it, in additive notation. It says that the cosets of $I$ form a group $R/I$ under
-
-$$(a + I) + (b + I) = (a + b) + I,$$
-
-that the coset $I = 0 + I$ is its zero, and that $-a + I$ is the negative of $a + I$. It says that $a + I = b + I$ exactly when $-a + b \in I$, or, what is the same since $I$ contains the negative of each of its elements, when $a - b \in I$. And if $R$ is finite, it says that $R/I$ has $|R| / |I|$ elements. The group is abelian, because $a + b = b + a$.
-
-For all of this $I$ only has to be a subgroup of $(R, +)$. Absorption has not been used, and none of it has to be proved again.
-
-### What does not
-
-It remains to multiply. The rule that suggests itself is
-
-$$(a + I)(b + I) = ab + I,$$
-
-and it computes with names. A coset has as many names as it has elements, and the rule has to give one answer for all of them. Let $a + i$ and $b + j$ be other names of the two cosets, with $i, j \in I$. By the distributive laws
+:::pause
+Take other members, $a + i$ and $b + j$ with $i$ and $j$ in $I$. How far is their product from $ab$?
++++
+[Multiplying out][^product] gives
 
 $$(a + i)(b + j) = ab + aj + ib + ij .$$
 
-This lies in the coset $ab + I$ if the last three terms lie in $I$. The term $aj$ does, because $I$ absorbs multiplication on the left. The term $ib$ does, because $I$ absorbs multiplication on the right. The term $ij$ does for either reason. So the product of two cosets does not depend on the names.
+The term $aj$ lies in $I$, since $j$ does. The term $ib$ lies in $I$, since $i$ does. And $ij$ lies in $I$ for either reason. So the product lies in $ab + I$, whichever members one takes.
+:::
 
-In a group the corresponding computation went differently. There an element $n$ of the subgroup stood between $a$ and $b$, it had to be carried past $b$, and it arrived as $b^{-1}nb$. That is why the condition was about conjugates. Here the distributive laws separate the errors from $ab$, and each error is an element of $I$ multiplied by an element of $R$, from the left or from the right. That is why the condition is about products, and why there are two of them.
+[^product]: ![product]
+  The product as an area. The three shaded parts lie in $I$.
 
-::atom ring.quotient.ring
-
-::atom ring.quotient.ring.proof
-
-The ring $R/I$ is called the **quotient ring** of $R$ by $I$. The proof is complete in itself, and so Steps 1 and 2 prove once more what the group theorem gave us. Step 3 is the one place where absorption is used. It is our computation in a tidier form: the two names are changed one at a time, and there are two error terms and not three. Step 4 is the argument you know from the quotient group. Once names do not matter, each law for cosets is the same law for their members.
-
-Two extreme cases. If $I = R$ there is only one coset, and $R/R$ is the zero ring. Conversely, if $R/I$ is the zero ring then $1 + I = 0 + I$, so $1 \in I$ and $I = R$. At the other end, if $I = \lbrace 0 \rbrace$ then each coset has one element, and the projection is an isomorphism from $R$ onto $R/\lbrace 0 \rbrace$.
-
-And the case we began with. For $n \ge 1$ the set $n\mathbb{Z}$ is an ideal of $\mathbb{Z}$, and $\mathbb{Z}/n\mathbb{Z}$, which you know as a group with $n$ elements, is now a ring. Its multiplication is that of residues modulo $n$. We shall write $\mathbb{Z}/n$ for it, and write $a$ for the class of $a$ where no confusion can arise.
+In a group, conjugation decided whether cosets can be multiplied. Here it is products. Which half of the definition was used for which term?
 
 ::check check-04
 
-## 5. Was the condition forced?
+:::atom ring.quotient.ring | The quotient ring
+Let $I$ be an ideal of $R$. The cosets $a + I$ form a ring $R/I$ with
 
-We asked for absorption because kernels have it, and it turned out to be enough for multiplying cosets. Suppose we had not thought of kernels. We might have started from a subgroup $H$ of $(R, +)$ and asked only that its cosets can be multiplied through their names. Would a weaker condition have been enough?
+$$\begin{gathered} (a + I) + (b + I) = (a + b) + I, \\ (a + I)(b + I) = ab + I . \end{gathered}$$
 
-You can answer this yourself, with the method that settled the question for groups: look at one product under two names. Remember that $H$ is itself a coset, and that $0$ is one of its names. Try it before you open the solution.
+Its zero is $I$ and its identity is $1 + I$. The map $a \mapsto a + I$ is a ring map from $R$ onto $R/I$, and it sends exactly the elements of $I$ to zero.
+:::
 
-::problem x.ring.maps.coset-test
+The laws need no new work. The coset of $a(b + c)$ is the coset of $ab + ac$, because the two elements are equal in $R$. It is the same with every other law.
 
-The solution uses very little of what is given. It takes one coset, $H$, under two names, $i$ and $0$, and multiplies it by a coset with a fixed name $r$, first with $r$ on the left and then with $r$ on the right. This is the counterpart of what happened for groups, where the coset $H$ under its names $e$ and $h$ was enough to force normality.
-
-Together with section 4 this says: for a subgroup $H$ of $(R, +)$, the rule $(a + H)(b + H) = ab + H$ is well defined if and only if $H$ is a two-sided ideal. The definition of an ideal was not a matter of taste.
-
-What happens if only half of the condition holds?
-
-::atom ring.quotient.false-left
-
-::atom ring.quotient.false-left.witness
-
-The matrices are written out, and nothing more is needed from the witness they are taken from.
-
-Set this beside the expansion $(a + i)(b + j) = ab + aj + ib + ij$. For a left ideal $L$ and $i, j \in L$, the terms $aj$ and $ij$ lie in $L$. So nothing goes wrong when only the second name is changed. The term $ib$ is the one that can fall outside, and in the witness it does, with $i = Q$ and $b = N$.
-
-We can now say which sets of elements can be made zero. The kernel of a ring map is a two-sided ideal, by section 2. Each two-sided ideal is the kernel of a ring map, by section 4. So a subset of $R$ is the set of elements that some ring map sends to zero if and only if it is a two-sided ideal of $R$.
+So our list of properties was complete. The kernels of ring maps are the ideals, all of them and nothing else.
 
 ::check check-05
 
-## 6. The answer
+And we have the answer to the question of the beginning. If the elements of $X$ are set equal to zero, then the elements of $(X)$ become zero, and no others have to: in $R/(X)$ no others do.
 
-We can return to the question that was left open. Let $X$ be a set of elements of a ring $R$.
+## Computing in the quotient
 
-**The elements of $R$ that must become zero when the elements of $X$ do are exactly the elements of the ideal $(X)$.**
+In $R/I$ one computes as in $R$, and at the end one asks what lies in $I$. The even numbers and the odd numbers are the two elements of $\mathbb{Z}/(2)$. For $\mathbb{Z}/(n)$ one also writes $\mathbb{Z}/n\mathbb{Z}$, or just $\mathbb{Z}/n$.
 
-One half was seen in section 3. If a ring map $f$ sends the elements of $X$ to zero, then $\ker f$ is an ideal that contains $X$, and so it contains $(X)$. For the other half, take the projection $\pi : R \to R/(X)$. It is a ring map with kernel $(X)$. So it sends the elements of $X$ to zero, and it sends no element outside $(X)$ to zero.
+One may also set something equal to zero in a ring in which something has already become zero. Take $\mathbb{Z}/(30)$, and set $12$ equal to zero there. Which cosets become zero?
 
-This also answers the second question of the opening. In the ring $R/(X)$ the elements of $X$ have become zero, together with what that forces, and nothing else has. In $\mathbb{Z}/(6, 10) = \mathbb{Z}/2$ the even integers are zero and the odd ones are not. The quotients $\mathbb{Q}/(2)$ and $M_2(\mathbb{Z})/(E)$ are zero rings, and there was no way to avoid that.
+:::pause
+Answer the question in $\mathbb{Z}$. Which numbers become zero if $30$ and $12$ are both set equal to zero?
++++
+The elements of $(30, 12)$. Since $30 - 2 \cdot 12 = 6$, and both numbers are multiples of $6$, these are the multiples of $6$. So in $\mathbb{Z}/(30)$ the cosets of $0, 6, 12, 18$ and $24$ become zero.
+:::
+
+Here we have gone from cosets to numbers and back. Is this allowed? The multiples of the coset of $12$ are the cosets of the numbers $12r$. And $12r + 30s$ has the same coset as $12r$. So they are the cosets of the elements of $(30, 12)$. To see whether the coset of a number is among them, one need only look at the number.
+
+:::atom ring.quotient.membership | Which cosets belong
+Let $I$ be an ideal of $R$, and let $H$ be a subgroup of $R$ under addition that contains $I$. The coset $r + I$ is one of the cosets $h + I$ with $h$ in $H$ exactly when $r$ itself lies in $H$.
+:::
+
+For if $r + I = h + I$, then $r - h$ lies in $I$, and so in $H$. Without the assumption that $H$ contains $I$ this would be false.
 
 ::check check-06
 
-A field $F$ gives the declarations least room. It has the ideals $\lbrace 0 \rbrace$ and $F$ and no others, and they are different, because $1 \neq 0$ in a field. So it has two quotients: $F/\lbrace 0 \rbrace$, which is a copy of $F$, and $F/F$, which is the zero ring. If we declare a nonzero element of $F$ to be zero, everything becomes zero.
+One must take care not to set more equal to zero than one was told.
 
-The same fact can be read as a statement about maps. Let $f : F \to S$ be a ring map from a field to a ring in which $1 \neq 0$. Its kernel is an ideal of $F$, and it does not contain $1$, since $f(1) = 1 \neq 0$. So the kernel is $\lbrace 0 \rbrace$. If $f(a) = f(b)$ then $f(a - b) = 0$, so $a - b = 0$ and $a = b$. Therefore $f$ is injective.
+:::atom ring.quotient.false-reduction | More than was asked
+*"If $kx = 0$ in the polynomials with integer coefficients, then one may compute with all coefficients modulo $k$. So $\mathbb{Z}[x]/(kx)$ is isomorphic to $(\mathbb{Z}/k\mathbb{Z})[x]$, for each $k \ge 1$."*
 
-::check check-07
+Every multiple of $kx$ has the constant term $0$. So the constant $k$ is not a multiple of $kx$, and it has not become zero. In $(\mathbb{Z}/k\mathbb{Z})[x]$ the sum of $k$ ones is zero, and in $\mathbb{Z}[x]/(kx)$ it is not. So the two rings are not isomorphic.
+:::
 
-## 7. Maps out of the quotient
+If $2x$ is zero, then $x + x$ is zero, and $x^2 + x^2$ too. But $1 + 1$ is not. To get $2$ from $2x$ one would have to divide by $x$.
 
-The ring $R/I$ was built out of cosets. To use it one seldom has to look at a coset, because the ring maps out of $R/I$ can be described in terms of $R$ alone.
+## Larger and smaller ideals
 
-For groups you know the description. A homomorphism on $G/N$ is the same thing as a homomorphism on $G$ that sends $N$ to the identity ([[grp.homs.quotient-universal-property]]). Let us see how much of this carries over.
+If $I$ is contained in $J$, then to divide by $J$ is to set more equal to zero, and less remains. And if neither contains the other? Then there are two ideals that lie nearest to both.
 
-Let $f : R \to S$ be a ring map, and suppose there is a ring map $g : R/I \to S$ with $g(r + I) = f(r)$ for all $r$, that is, with $g \circ \pi = f$. If $i \in I$ then $i + I$ is the zero of $R/I$, so $f(i) = g(i + I) = 0$. So $f$ has to send $I$ to zero.
+What lies in both is again an ideal. What lies in one or the other is not. For example, let $6$ and $10$ be zero. Then $4 = 10 - 6$ is zero too, although it is a multiple of neither. So one has to go on to the ideal that the two generate.
 
-Now suppose that it does. The group theorem, applied to $(R, +)$ and its subgroup $I$, says that there is exactly one map $g$ on the cosets with $g(r + I) = f(r)$, and that $g$ preserves sums. Only the multiplication and the identity are left, and they can be read off the names:
+:::atom ring.ideals.lattice | Below both and above both
+Let $I$ and $J$ be ideals of $R$.
 
-$$g\bigl((r + I)(s + I)\bigr) = g(rs + I) = f(rs) = f(r)f(s) = g(r + I)\,g(s + I), \qquad g(1 + I) = f(1) = 1 .$$
+- The largest ideal contained in both is $I \cap J$.
+- The smallest ideal that contains both is the ideal generated by the elements of $I$ and of $J$.
 
-So $g$ is a ring map. Here is the theorem.
+The same holds for any number of ideals, also for infinitely many.
+:::
 
-::atom ring.forced.descent
+For two ideals the second is easily described. It is $I + J$, the set of all sums $a + b$ with $a$ in $I$ and $b$ in $J$. For these sums form an ideal, and every ideal that contains both $I$ and $J$ contains them.
 
-::atom ring.forced.descent.proof
+:::atom ring.ideals.principal-sum | One generator at a time
+For elements $x_1, \dots, x_n$ of a ring,
 
-The proof does the additive part again and does not quote the group theorem. Steps 2 and 3 show that $g$ is well defined, that is, that $g([r])$ does not depend on the representative $r$. This is the only place where the hypothesis $I \subseteq \ker f$ is used. Step 5 is the uniqueness: every element of $R/I$ is a coset $[r]$, and there the value has to be $f(r)$.
+$$(x_1, \dots, x_n) = (x_1) + \dots + (x_n) .$$
+:::
 
-So the ring maps out of $R/I$ correspond to the ring maps out of $R$ that send $I$ to zero. A map $g$ on the quotient gives the map $g \circ \pi$ on $R$. A map $f$ on $R$ that sends $I$ to zero gives the one $g$ with $g \circ \pi = f$.
+So to set several elements equal to zero is to add the ideals which they generate one by one. In $\mathbb{Z}$ we have $(6) + (10) = (2)$ and $(6) \cap (10) = (30)$. These are [the greatest common divisor and the least common multiple][^diamond].
 
-When $I$ is given by generators there is even less to check. If $I = (X)$ and $f(x) = 0$ for every $x \in X$, then $\ker f$ is an ideal that contains $X$, so it contains $(X)$. Hence **a ring map out of $R/(X)$ is a ring map out of $R$ that sends each element of $X$ to zero.** To define a map on the quotient, define it on $R$, and check the generators.
+[^diamond]: ![diamond]
+  An ideal stands above those that it contains. The ideal of $m$ contains that of $n$ exactly when $m$ divides $n$.
 
-### Maps out of $\mathbb{Z}/n$
+## What to take with you
 
-Let $S$ be any ring. There is exactly one ring map $f : \mathbb{Z} \to S$. It must send $1$ to $1$. So it must send a positive integer $k$ to the sum of $k$ copies of $1$, which we write $k \cdot 1$, and it must send $0$ to $0$ and $-k$ to $-(k \cdot 1)$. This rule does define a ring map. It preserves sums because it is the rule for the multiples of an element in a group. It preserves products because, by the distributive laws, a sum of $k$ copies of $1$ times a sum of $l$ copies of $1$ is a sum of $kl$ copies of $1$, and signs come out of a product.
+- To show that an element must become zero, write it as a sum of products $rxs$. To show that it need not, find a ring map that sends all of $X$ to zero, but not this element.
+- To see whether everything has become zero, ask whether $1$ has become zero.
+- To test a rule on cosets, change the members and look at the difference. In a ring it falls apart into terms, and each term says what it needs.
+- If a condition turned up because all your examples satisfy it, ask next whether it is enough.
 
-The ideal $n\mathbb{Z}$ is generated by $n$. So there is a ring map from $\mathbb{Z}/n$ to $S$ if and only if $n \cdot 1 = 0$ in $S$, and in that case there is only one.
+## Problems
 
-Take $n = 12$. In $\mathbb{Z}/4$ we have $12 \cdot 1 = 12 = 0$, so there is a ring map $\mathbb{Z}/12 \to \mathbb{Z}/4$, and it sends the class of $x$ to the class of $x$. In $\mathbb{Z}/5$ we have $12 \cdot 1 = 2 \neq 0$. So there is no ring map from $\mathbb{Z}/12$ to $\mathbb{Z}/5$ at all.
+::problem x.ring.ideals.gaussian
 
-The condition $f(1) = 1$ matters here. The rule $x + 4\mathbb{Z} \mapsto 2x + 8\mathbb{Z}$ is a homomorphism of additive groups from $\mathbb{Z}/4$ to $\mathbb{Z}/8$. It is not a ring map, since it sends $1$ to $2$. There is no ring map from $\mathbb{Z}/4$ to $\mathbb{Z}/8$, because $4 \cdot 1 \neq 0$ in $\mathbb{Z}/8$.
+::problem x.ring.maps.coset-test
 
-::check check-08
-
-### Making zero exactly what a map makes zero
-
-Let $f : R \to S$ be a ring map. The theorem allows us to divide by any two-sided ideal contained in $\ker f$, and the largest of these is $\ker f$ itself. If we divide by the whole kernel, the induced map is injective, as it was for groups.
-
-::atom ring.forced.image
-
-::atom ring.forced.image.proof
-
-Regarded as a map from the additive group $R/K$ onto the additive group $f(R)$, this is the isomorphism of the first isomorphism theorem for groups. The theorem on maps out of the quotient adds that it preserves products and the identity.
-
-Here is a use of it in a ring that is not commutative. Let $U$ be the set of integer matrices
-
-$$\begin{pmatrix} a & b \\ 0 & d \end{pmatrix} .$$
-
-It contains the identity matrix, it is closed under sums and negatives, and
-
-$$\begin{pmatrix} a & b \\ 0 & d \end{pmatrix} \begin{pmatrix} a' & b' \\ 0 & d' \end{pmatrix} = \begin{pmatrix} aa' & ab' + bd' \\ 0 & dd' \end{pmatrix} .$$
-
-So $U$ is a ring under the matrix operations. The same formula shows that taking the upper left entry is a ring map from $U$ to $\mathbb{Z}$. It is onto. Its kernel $K$ consists of the matrices in $U$ with $a = 0$, those whose first column is zero. So $K$ is a two-sided ideal of $U$, and $U/K$ is isomorphic to $\mathbb{Z}$.
-
-Compare this with the witness of section 5. In the ring of all $2 \times 2$ integer matrices, the matrices whose first column is zero form a left ideal that is not a two-sided ideal. The multiplier $N$ that showed this does not belong to $U$. Whether a set is an ideal depends on the ring in which the multipliers are taken, as it did for the fractions $T$ in section 3.
-
-## Looking back
-
-We declared some elements of a ring to be zero and asked what else becomes zero. The elements that a ring map sends to zero form a subgroup under addition, and they absorb multiplication by every element of the ring, on both sides. That is the definition of a two-sided ideal. So if the elements of $X$ become zero, all elements of the ideal $(X)$ do. These are the finite sums of products $rxs$ with $x \in X$, or, in a commutative ring, the linear combinations of elements of $X$.
-
-Nothing else has to become zero, because there is a ring in which nothing else does. Its elements are the cosets of the ideal. That they form a group under addition was free from the theorem on quotient groups. That they can be multiplied needed both kinds of absorption, and if the cosets of a subgroup can be multiplied through their names, then the subgroup is a two-sided ideal. How much is lost depends on the ring as well as on the element: making $2$ zero spares the odd integers in $\mathbb{Z}$, and spares nothing in $\mathbb{Q}$.
-
-Last, a ring map out of the quotient $R/(X)$ is a ring map out of $R$ that sends the elements of $X$ to zero. This says what the quotient is for. To map out of it, one maps out of $R$ and checks the equations that were imposed.
-
-## Work
-
-The problems are in increasing order of demand. The first asks whether a familiar function is a ring map; its solution cites a statement about traces that is not assumed here, and what is needed from it can be checked by adding diagonal entries. The second asks you to verify the definition of an ideal in a case not treated above. The third connects the ring of cosets $\mathbb{Z}/n\mathbb{Z}$ with arithmetic on remainders. The fourth looks at an ideal inside a quotient ring, and section 7 helps with it. The last concerns the same ideals and the role of the identity.
-
-::problem x.ring.maps.trace
-
-::problem x.ring.ideals.annihilator
-
-::problem x.ring.quotient.residues
-
-::problem x.ring.maps.quotient-ideal
-
-::problem x.ring.maps.quotient-identity
+::problem x.ring.ideals.sum-meet

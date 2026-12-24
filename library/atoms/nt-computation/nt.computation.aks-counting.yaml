@@ -1,0 +1,25 @@
+id: nt.computation.aks-counting
+kind: statement
+cluster: nt-computation
+status: draft
+title: Many values and few roots
+gist: Good exponents give many different products of linear factors, and all of them are roots of one short equation.
+body: |-
+  Let $p$ be a prime, let $K$ be a field of characteristic $p$, let $r\ge1$, and let $\zeta\in K$ be an element of order exactly $r$ in the group of nonzero elements. Let $H$ be a set of positive integers, and let $t$ be the number of classes modulo $r$ that contain an element of $H$. Let $A\subseteq\mathbb F_p$ have $s$ elements, where $s<t$. Suppose that every $m\in H$ is good for every polynomial $X+a$ with $a\in A$, in the sense of [[nt.computation.aks-exponents]].
+
+  For a subset $T\subseteq A$ put $f_T=\prod_{a\in T}(X+a)$, with $f_\varnothing=1$.
+
+  (a) The $2^s$ elements $f_T(\zeta)$ of $K$ are different from each other, and none of them is $0$.
+
+  (b) If $m_1>m_2$ are two elements of $H$ with $m_1\equiv m_2\pmod r$, then $2^s<m_1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.computation.aks-exponents
+  capability: read
+  reason: Know what it means that an exponent is good for a polynomial.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Decide when two powers of an element of order $r$ are equal.

@@ -3,13 +3,11 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
-  (a) An element $h$ lies in $H \cap C_G(H)$ exactly when $h \in H$ and $h$ commutes with every element of $H$, which is the definition of $h \in Z(H)$.
+  (a) An element $h$ lies in $H \cap C_G(H)$ exactly when $h \in H$ and $h$ commutes with every element of $H$. This is the definition of $h \in Z(H)$.
 
-  (b) Let $g \in G$. By [[grp.cosets.centraliser-of-conjugate]] for the subset $H$, $g\, C_G(H)\, g^{-1} = C_G(g H g^{-1})$, and $g H g^{-1} = H$ because $H$ is normal. So $g\, C_G(H)\, g^{-1} = C_G(H)$ for every $g$, which is normality ([[grp.cosets.normal-subgroup]]).
+  (b) As $H$ is normal, $N_G(H) = G$. By [[grp.cosets.centraliser-normal-in-normaliser]], $C_G(H)$ is normal in $N_G(H)$, and this is $G$.
 
-  (c) $G = S_3$ and $H = \lbrace e, (1\,2) \rbrace$. Then $C_{S_3}(H) = C_{S_3}((1\,2)) = H$, which is not normal ([[grp.cosets.false-centraliser-is-normal]]).
-
-  Part (a) with $H = G$ reads $Z(G) = G \cap C_G(G)$, the definition. Part (b) with $H = G$ gives again that $Z(G)$ is normal.
+  (c) Let $G = S_3$ and $H = \lbrace e, (1\,2) \rbrace$. A permutation commutes with $(1\,2)$ exactly when it carries $\lbrace 1, 2 \rbrace$ to itself. So it leaves $3$ in its place, and $C_G(H) = H$. But $H$ is not normal in $S_3$, since $(1\,3)(1\,2)(1\,3)^{-1} = (3\,2)$.
 source:
   path: lessons/groups/cosets/12-centre-and-centralisers.md
   first: 820

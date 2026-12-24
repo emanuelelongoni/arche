@@ -1,0 +1,107 @@
+id: logic.forcing.theorem.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: Induction on names and then on formulas
+gist: The two relations between names are treated together by induction on the rank, and the signs of logic as in
+  the propositional case.
+body: |-
+  *The idea*
+
+  Every condition either decides a question or can be strengthened such that it does. The set of the deciding conditions lies in $M$, because the definition of forcing can be read in $M$. So the generic filter contains a condition that decides, and it must decide correctly.
+
+  *The argument*
+
+  For a name $a$ let $\operatorname{dom}a$ be the set of all $c$ with $(c,s)\in a$ for some $s$.
+
+  *Step 1.* The recursion is correct, and (a) holds. The definition for $a=b$ refers to $c\in a$ and $c\in b$ with $c\in\operatorname{dom}a\cup\operatorname{dom}b$. These refer to $c=d$ with $d\in\operatorname{dom}a\cup\operatorname{dom}b$. The larger one of the ranks of $c$ and $d$ is smaller than that of $a$ and $b$. So this is a recursion on the rank. All its conditions are bounded by sets in $M$. So it can be carried out in $M$ with the same result. This gives (a) for atomic formulas. For the others (a) follows by induction, where "for all names $a\in M$" is a quantifier over $M$.
+
+  *Step 2.* Part (b) holds. The first claim is clear from the definition in each case, for $\wedge$ and $\forall$ by induction. The second claim holds for $a\in b$: if for each $q\le p$ there is $r\le q$ below which a set is dense, this set is dense below $p$. Let the set of $r$ with $r\Vdash a=b$ be dense below $p$, let $c\in\operatorname{dom}a\cup\operatorname{dom}b$, $q\le p$ and $q\Vdash c\in a$. For each $q'\le q$ there is $r\le q'$ with $r\Vdash a=b$, and $r\Vdash c\in a$ by the first claim, so $r\Vdash c\in b$. By the second claim for $c\in b$ we get $q\Vdash c\in b$. The same holds with $a,b$ exchanged. So $p\Vdash a=b$. For $\neg\varphi$: if $q\le p$ and $q\Vdash\varphi$, there is $r\le q$ with $r\Vdash\neg\varphi$, but $r\Vdash\varphi$, a contradiction. For $\wedge$ and $\forall$ the claim follows by induction.
+
+  We prove (c) for atomic formulas in the next four steps, and the induction follows the recursion of the first step. The claim for $a\in b$ is derived from the claims for $a=c$ with $c\in\operatorname{dom}b$. The claim for $a=b$ is derived from those for $c\in a$ and $c\in b$ with $c\in\operatorname{dom}a\cup\operatorname{dom}b$, so from claims for $c=d$ in which the larger one of the ranks of the two names is smaller than for $a$ and $b$. Note that $r\Vdash c=c$ for all $r$ and $c$.
+
+  *Step 3.* If $p\in G$ and $p\Vdash a=b$, then $a_G=b_G$. By symmetry it is enough to show $a_G\subseteq b_G$. An element of $a_G$ is $c_G$ with $(c,s)\in a$ and $s\in G$. Let $q\in G$ with $q\le p,s$. Every $r\le q$ satisfies $r\le s$ and $r\Vdash c=c$, so $q\Vdash c\in a$. As $p\Vdash a=b$, we get $q\Vdash c\in b$, and so $c_G\in b_G$ by induction.
+
+  *Step 4.* If $p\in G$ and $p\Vdash a\in b$, then $a_G\in b_G$. The set of all $q$ for which there is $(c,s)\in b$ with $q\le s$ and $q\Vdash a=c$ lies in $M$ and is dense below $p$. So $G$ contains such a $q$. Then $s\in G$, so $c_G\in b_G$, and $a_G=c_G$ by induction.
+
+  *Step 5.* If $a_G=b_G$, some $p\in G$ forces $a=b$. Let $D$ be the set of all $p$ with one of the following properties: $p\Vdash a=b$; there is $c\in\operatorname{dom}a\cup\operatorname{dom}b$ with $p\Vdash c\in a$ and $p\Vdash\neg(c\in b)$; there is such a $c$ with $p\Vdash c\in b$ and $p\Vdash\neg(c\in a)$. By (a) and separation $D\in M$. It is dense: if $p$ does not force $a=b$, there are $c$ and $q\le p$ such that, for example, $q\Vdash c\in a$ and not $q\Vdash c\in b$. By (b) the conditions that force $c\in b$ are not dense below $q$. So there is $r\le q$ with $r\Vdash\neg(c\in b)$, and $r\in D$. So there is $p\in G\cap D$. Suppose $p\Vdash c\in a$ and $p\Vdash\neg(c\in b)$. By induction $c_G\in a_G=b_G$, and some $p'\in G$ forces $c\in b$. A common extension of $p$ and $p'$ contradicts $p\Vdash\neg(c\in b)$. The third case is the same. So $p\Vdash a=b$.
+
+  *Step 6.* If $a_G\in b_G$, some $p\in G$ forces $a\in b$. There is $(c,s)\in b$ with $s\in G$ and $a_G=c_G$. By induction some $p'\in G$ forces $a=c$. Let $p\in G$ with $p\le p',s$. All $r\le p$ satisfy $r\le s$ and $r\Vdash a=c$. So $p\Vdash a\in b$.
+
+  *Step 7.* Part (c) holds for all formulas. We use induction on the structure. For $\varphi\wedge\psi$ take a common extension in $G$. For $\neg\varphi$ the set of all $p$ that force $\varphi$ or $\neg\varphi$ is dense and lies in $M$. So $G$ contains such a $p$. If $\neg\varphi$ is true in $M[G]$, then $p$ does not force $\varphi$ by induction, so it forces $\neg\varphi$. If some $p\in G$ forces $\neg\varphi$ and $\varphi$ were true, some $p'\in G$ would force $\varphi$, and a common extension gives a contradiction. For $\forall x\,\varphi(x)$: if $p\in G$ forces it, then $\varphi(a)$ is true for every value $a_G$ by induction, and these are all elements of $M[G]$. Conversely let it be true. The set of all $p$ that force $\forall x\,\varphi(x)$ or force $\neg\varphi(a)$ for some name $a\in M$ lies in $M$. It is dense: if $p$ does not force $\forall x\,\varphi(x)$, there is $a$ such that $p$ does not force $\varphi(a)$, and by (b) there is $q\le p$ with $q\Vdash\neg\varphi(a)$. So $G$ contains such a $p$. The second case is impossible, since $\varphi(a)$ is true. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.forcing.theorem
+requires:
+- atom: logic.forcing.names
+  capability: apply
+  reason: Use that a generic filter meets sets that are dense below one of its elements.
+- atom: logic.sets.zfc
+  capability: apply
+  reason: Use recursion on the rank inside the small model.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The recursion is correct, and (a) holds.
+  title: The definition makes sense, and part (a)
+- id: s2
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s1
+- id: s3
+  output: If $p\in G$ and $p\Vdash a=b$, then $a_G=b_G$.
+  title: Equality, from conditions to values
+  after:
+  - s2
+- id: s4
+  output: If $p\in G$ and $p\Vdash a\in b$, then $a_G\in b_G$.
+  title: Membership, from conditions to values
+  after:
+  - s2
+- id: s5
+  output: If $a_G=b_G$, some $p\in G$ forces $a=b$.
+  title: Equality, from values to conditions
+  after:
+  - s2
+- id: s6
+  output: If $a_G\in b_G$, some $p\in G$ forces $a\in b$.
+  title: Membership, from values to conditions
+  after:
+  - s2
+- id: s7
+  output: Part (c) holds for all formulas.
+  title: All formulas
+  after:
+  - s3
+  - s4
+  - s5
+  - s6
+hypotheses:
+- hypothesis: G is generic over M
+  used_in:
+  - s4
+  - s5
+  - s7
+- hypothesis: M satisfies the axioms
+  used_in:
+  - s1
+  - s4
+  - s5
+  - s7
+lean:
+  path: lean/Arche/Lessons/ModelsOfSetTheory/ForcingTheorem.lean
+  declaration: Arche.Lessons.ModelsOfSetTheory.ForcingTheorem.forcing_theorem
+  scope: The clauses of the definition and parts (a), (b), (c), for every transitive ZFSet M in which TauCeti's
+    theory ZF is true (separation and replacement for all formulas with parameters); choice and countability of
+    M are not needed. Names, values and M[G] are those of the definition, and truth is Mathlib's Realize in M and
+    M[G]. In (a) the formula has the variables a_1, …, a_n, p, P, ≤ and no other parameters; it may depend on M,
+    P and ≤. The recursion in M is carried out by tables for the relation p ⊩ a = b on the stages of M. The seven
+    steps are followed; Mathlib's formulas are built from ⊥, → and ∀, so φ → ψ is read as the abbreviation of ¬(φ
+    ∧ ¬ψ), and the clauses for ¬ and ∧ are proved.

@@ -1,0 +1,58 @@
+id: cat.adjunction.eg-kan-three
+kind: example
+cluster: cat-adjunction
+status: draft
+title: Three constructions that are extensions along a functor
+gist: Induced representations, coinduced representations and the space of a simplicial set are values of one formula.
+body: |-
+  *Induction*
+
+  Let $H$ be a subgroup of the group $G$, not necessarily finite, and $k$ a field. Regard $H$ and $G$ as categories with one object $*$, and let $K:H\to G$ be the inclusion. A functor $H\to\mathrm{Vect}_k$ is a representation $W$ of $H$, and $K^*$ is the restriction of representations. The category of the arrows $K(*)\to*$ has the elements $g\in G$ as objects, and an arrow $g\to g'$ is an $h\in H$ with $g'h=g$. It falls into parts, one for each coset $gH$, and in a part there is exactly one arrow from any object to any other. So the colimit takes one copy of $W$ for each coset:
+  $$\operatorname{Lan}_KW=\bigoplus_{gH}gW\cong k[G]\otimes_{k[H]}W.$$
+  This is the *induced* representation. The adjunction is Frobenius reciprocity: $\operatorname{Hom}_G(\operatorname{Lan}_KW,V)\cong\operatorname{Hom}_H(W,V)$.
+
+  *Coinduction*
+
+  The right extension uses limits in the place of colimits, and it gives a product:
+  $$\operatorname{Ran}_KW\cong\{f:G\to W:f(hg)=hf(g)\text{ for }h\in H\},\qquad(xf)(g)=f(gx).$$
+  Here $\operatorname{Hom}_G(V,\operatorname{Ran}_KW)\cong\operatorname{Hom}_H(V,W)$. There is always a map $\operatorname{Lan}_KW\to\operatorname{Ran}_KW$. It sends $g\otimes w$ to the function with $x\mapsto(xg)w$ for $xg\in H$ and $x\mapsto0$ otherwise. This function satisfies the condition, and $gh\otimes w$ and $g\otimes hw$ have the same image. The map respects the action of $G$, since $yg\otimes w$ goes to the function $x\mapsto f(xy)$ if $g\otimes w$ goes to $f$. The function belonging to $g\otimes w$ is $0$ outside $Hg^{-1}$. So the coset $gH$ on the left belongs to the coset $Hg^{-1}$ on the right, and the map is an isomorphism onto the functions that are different from $0$ on only finitely many cosets $Hx$. If the index of $H$ is finite, these are all functions, and both extensions are isomorphic. For $H=1$ and infinite $G$ and $W=k$ they differ: the first one is $k[G]$, the second one the space of all functions on $G$. This explains why for finite groups one word is enough. The representation called induced in [[grp.chars.induced]], for a finite group and complex spaces of finite dimension, is defined by functions, so it is the right extension.
+
+  *Realisation of simplicial sets*
+
+  Let $K:\Delta\to\widehat\Delta$ be the functor $[n]\mapsto\Delta[n]$ into the category of simplicial sets, and let $F:\Delta\to\mathbf{Top}$ send $[n]$ to the space $|\Delta^n|$. The arrows $\Delta[n]\to X$ are the $n$-simplices $x$ of $X$. So
+  $$(\operatorname{Lan}_KF)(X)=\operatorname{colim}_{x\in X_n}|\Delta^n|$$
+  is the space made of one simplex for each $x$, glued along all maps of $\Delta$. This is the realisation $|X|$. As $K$ is full and faithful, $\operatorname{Lan}_KF$ takes the value $|\Delta^n|$ at $\Delta[n]$ again.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.kan-adjoint
+  capability: apply
+  reason: All three are adjoints of a restriction, computed by the formula for them.
+- atom: cat.adjunction.kan
+  capability: read
+  reason: For a full and faithful functor the extension keeps the given values.
+- atom: cat.simplicial.realisation
+  capability: recognise
+  reason: The realisation defined there is the third example.
+relations:
+- relation: uses
+  target: grp.chars.induced
+  reason: Induced representations are one of the examples.
+parts:
+- id: induction
+  title: Induction
+- id: coinduction
+  title: Coinduction
+- id: realisation-of-simplicial-sets
+  title: Realisation of simplicial sets
+lean:
+  path: lean/Arche/Lessons/Toposes/KanThree.lean
+  declaration: Arche.Lessons.Toposes.KanThree.kan_three
+  scope: 'For the extensions of cat.adjunction.kan-adjoint: the arrows K(*) → *, one copy of W for each coset, the
+    G-isomorphism with k[G] ⊗ W over k[H], Frobenius reciprocity and its dual, the functions with f(hg) = h f(g)
+    and the action (xf)(g) = f(gx), the isomorphism for finite index, and k[G] against all functions for H = 1 and
+    infinite G, where not even the dimensions agree. The left extension of [n] ↦ |Δ^n| is naturally isomorphic to
+    the realisation of cat.simplicial.realisation (simplicial sets in the lowest universe) and has the value |Δ^n|
+    at Δ[n]. The remark on the representation of grp.chars.induced is not formalised.'

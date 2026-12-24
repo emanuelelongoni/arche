@@ -6,7 +6,7 @@ about:
 capability: explain
 form: choice
 question: |-
-  Step 2 of the proof starts from a homomorphic section. Suppose instead that $s$ is only assumed to be a section of $\pi : G \to G/N$, a map with $\pi \circ s = \mathrm{id}$. Select every conclusion that holds for every such $s$, whatever the group $G$ and its normal subgroup $N$ are.
+  Let $s$ be any section of $\pi : G \to G/N$, a map with $\pi \circ s = \mathrm{id}$. Select every conclusion that holds for every such $s$, whatever the group $G$ and its normal subgroup $N$ are.
 choice:
   multiple: true
   options:
@@ -17,11 +17,11 @@ choice:
   - '$s(N) = e$.'
   answer: [0, 1]
 explanation: |-
-  The first two conclusions use only $\pi \circ s = \mathrm{id}$. If $s(x) = s(y)$, apply $\pi$ to get $x = y$. The coset $x$ contains $s(x)$; and if $s(y)$ lies in the coset $x$, then $x = \pi(s(y)) = y$. These are the sentences of Step 2 that do not mention the product.
+  The first two conclusions use only $\pi \circ s = \mathrm{id}$. If $s(x) = s(y)$, apply $\pi$ to get $x = y$. The coset $x$ contains $s(x)$; and if $s(y)$ lies in the coset $x$, then $x = \pi(s(y)) = y$.
 
   The other three can fail. In $S_3$ over $A_3$ let $s$ send the coset $A_3$ to $(1\,2\,3)$ and the coset of the transpositions to $(1\,2)$. This is a section. Its image $\lbrace (1\,2\,3), (1\,2) \rbrace$ does not contain $e$, so it is not a subgroup and not a complement, and $s(A_3) \ne e$.
 
-  Step 2 uses the hypothesis that $s$ is a homomorphism at one point, to make the image a subgroup. With that, the image is a subgroup with one element in each coset, which is a complement.
+  If $s$ is a homomorphism, its image is a subgroup. Then the image is a subgroup with one element in each coset, which is a complement.
 lean:
   path: lean/Arche/Developments/ProductsComplementHomomorphicSection/Check05.lean
   declaration: Arche.Developments.ProductsComplementHomomorphicSection.Check05.certificate

@@ -1,0 +1,45 @@
+id: logic.proof-theory.arithmetic
+kind: definition
+cluster: logic-proof-theory
+status: draft
+title: Peano arithmetic with symbols for the primitive recursive functions
+gist: The theory consists of the defining equations of simple functions and of induction for every formula.
+body: |-
+  *The language*
+
+  The language has the relation $=$ and a function symbol for each way to build a primitive recursive function from the constant $0$, the successor $S$ and the projections by composition and primitive recursion. So there are symbols for $+$ and $\cdot$. The *numeral* $\overline n$ is $S(S(\cdots0))$ with $n$ letters $S$. A term without variables has a *value* in $\mathbb N$. Conditions like $x<y$ are written as equations $g(x,y)=0$ with the symbol $g$ of a suitable primitive recursive function.
+
+  Formulas are built as in [[logic.proof-theory.calculus]] from equations $s=t$ and negated equations $s\ne t$ with $\land,\lor,\forall,\exists$, and $\neg A$ is formed by exchanging. $A\to B$ is $\neg A\lor B$.
+
+  *The axioms*
+
+  The theory $\mathrm{PA}$ has these axioms, where free variables are bound by $\forall$ in front:
+
+  - $x=x$, and $x=y\land A(x)\to A(y)$ for each equation or negated equation $A$,
+  - $Sx\ne0$ and $Sx=Sy\to x=y$,
+  - the defining equations of the function symbols, for example $x+0=x$ and $x+Sy=S(x+y)$,
+  - *induction*: $A(0)\land\forall x\,(A(x)\to A(Sx))\to\forall x\,A(x)$ for every formula $A$, which may have further free variables.
+
+  We write $\mathrm{PA}\vdash A$ if $A$ follows from these axioms by the rules of logic. All axioms are true in $\mathbb N$. So everything that $\mathrm{PA}$ proves is true.
+
+  *Comparison with the usual form*
+
+  Usually one takes only the symbols $0,S,+,\cdot$. By a method of Gödel the graph of each primitive recursive function can be defined in this smaller language, such that the defining equations become provable. So the additional symbols do not lead to new theorems in the smaller language. We quote this. It is used only to carry results over to the smaller language.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Use the primitive recursive functions.
+- atom: logic.proof-theory.calculus
+  capability: read
+  reason: Use formulas in which negations stand only at atoms, sequents and their rules.
+parts:
+- id: the-language
+  title: The language
+- id: the-axioms
+  title: The axioms
+- id: comparison-with-the-usual-form
+  title: Comparison with the usual form

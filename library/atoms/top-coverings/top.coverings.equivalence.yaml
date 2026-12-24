@@ -1,0 +1,39 @@
+id: top.coverings.equivalence
+kind: statement
+cluster: top-coverings
+status: draft
+title: Coverings are sets with an action of the loops
+gist: Passing to the fibre over one point translates the whole category of coverings into the category of sets with
+  an action of the fundamental group.
+body: |-
+  Let $X$ be path connected, locally path connected and semilocally simply connected, let $x\in X$ and $G=\pi_1(X,x)$. This holds in particular if $X$ is connected and every point has arbitrarily small simply connected open neighbourhoods.
+
+  Let $\mathrm{Cov}(X)$ be the category of the coverings $p:E\to X$. The space $E$ may be empty or disconnected. A morphism from $p$ to $p':E'\to X$ is a continuous map $f:E\to E'$ with $p'f=p$. Let $G\text{-}\mathrm{Set}$ be the category of the sets with an action of $G$ from the right, with the maps $\varphi$ that satisfy $\varphi(sg)=\varphi(s)g$.
+
+  (a) The fibre $\Phi(p)=p^{-1}(x)$ with the action $e\cdot[\gamma]$ by lifting loops, and $\Phi(f)=f|_{p^{-1}(x)}$, define a functor $\Phi:\mathrm{Cov}(X)\to G\text{-}\mathrm{Set}$. It is an equivalence of categories.
+
+  (b) Under $\Phi$ the coverings with path connected nonempty $E$ correspond to the transitive nonempty sets, the coverings with $n$ sheets to the sets with $n$ elements, and the universal covering to $G$ acting on itself by multiplication.
+
+  (c) The group of the homeomorphisms $f:E\to E$ with $pf=p$ is isomorphic to the group of the bijections of the fibre that commute with the action of $G$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.covering
+  capability: read
+  reason: The objects of the first category are the coverings defined there.
+- atom: top.coverings.fibre-action
+  capability: state
+  reason: The action of the loops on the fibre is the value of the functor.
+- atom: top.coverings.universal
+  capability: read
+  reason: It defines semilocally simply connected spaces, the hypothesis on the base.
+- atom: cat.adjunction.equivalence
+  capability: state
+  reason: The conclusion is an equivalence in this sense.
+relations:
+- relation: generalises
+  target: top.coverings.classification
+  reason: The coverings with path connected total space correspond to the transitive sets, and these are given by
+    subgroups up to conjugation.

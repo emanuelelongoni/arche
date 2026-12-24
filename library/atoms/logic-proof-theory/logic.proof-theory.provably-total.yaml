@@ -1,0 +1,23 @@
+id: logic.proof-theory.provably-total
+kind: statement
+cluster: logic-proof-theory
+status: draft
+title: How fast a function can grow that arithmetic knows to be total
+gist: If arithmetic proves that a search always ends, the length of the search is bounded by a function that belongs
+  to an ordinal smaller than ε₀.
+body: |-
+  Let $g$ be a symbol for a primitive recursive function with two places, and suppose that
+  $$\mathrm{PA}\vdash\forall x\,\exists y\ g(x,y)=0.$$
+  Let $E$ be the function of [[logic.sets.goodstein-length]]. Then there are $\beta<\varepsilon_0$ and $n_0$ such that for every $n\ge n_0$ there is
+  $$y\le E(\beta,n)\qquad\text{with}\qquad g(n,y)=0.$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.arithmetic
+  capability: read
+  reason: Use the theory with its function symbols.
+- atom: logic.sets.goodstein-length
+  capability: read
+  reason: Use the function E that belongs to an ordinal and a number.

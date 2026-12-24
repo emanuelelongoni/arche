@@ -1,0 +1,30 @@
+id: geo.lattice.dani
+kind: statement
+cluster: geo-lattice
+status: draft
+title: Dani's correspondence
+gist: How well a number can be approximated by fractions is seen in the motion of one lattice under a flow that
+  stretches one direction and shrinks the other.
+body: |-
+  For a real number $x$ and $t\ge0$ let $\Lambda_t(x)$ be the lattice of the vectors
+  $$\bigl(e^t(qx-p),\ e^{-t}q\bigr),\qquad p,q\in\mathbb Z.$$
+  It is the image of $\Lambda_0(x)$ under the matrix $\begin{pmatrix}e^t&0\\0&e^{-t}\end{pmatrix}$, and its covolume is $1$. The number $x$ is called *badly approximable* if there is $\kappa>0$ with $|qx-p|\ge\frac\kappa q$ for all integers $q\ge1$ and $p$.
+
+  (a) (Dani) The number $x$ is badly approximable if and only if the lattices $\Lambda_t(x)$ with $t\ge0$ stay in a compact set, which means that for all $t_1,t_2,\ldots\ge0$ a subsequence of $\Lambda_{t_k}(x)$ converges to a lattice.
+
+  (b) The number $x$ is rational if and only if the lattices $\Lambda_t(x)$ leave every compact set, which means that for $t_k\to\infty$ no subsequence of $\Lambda_{t_k}(x)$ converges.
+
+  *Examples*
+
+  The number $\varphi=\frac{1+\sqrt5}2$ is badly approximable: for integers $q\ge1$ and $p$ the number $(q\varphi-p)\bigl(q\tfrac{1-\sqrt5}2-p\bigr)=p^2-pq-q^2$ is an integer different from $0$, and if $|q\varphi-p|<1$, the second factor is at most $4q$. So its lattices stay in a compact set. The number $\sum_{k\ge1}10^{-k!}$ is irrational and not badly approximable: for $q=10^{m!}$ with $m\ge1$ the distance of $qx$ from an integer is smaller than $\frac2{q^m}$. So its lattices return again and again to a compact set, and between the returns they go farther and farther away.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.mahler
+  capability: read
+  reason: Use the convergence of lattices.
+parts:
+- id: examples
+  title: Examples

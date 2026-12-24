@@ -1,0 +1,35 @@
+id: top.cohomology.duality-all-dimensions
+kind: statement
+cluster: top-cohomology
+status: draft
+title: Poincaré duality for closed manifolds
+gist: In a closed manifold of dimension n the holes of dimension p are counted by the cohomology of dimension n
+  minus p.
+body: |-
+  Let $K$ be a finite simplicial complex such that each point of $|K|$ has an open neighbourhood homeomorphic to $\mathbb R^n$, where $n\ge1$. Let $R$ be a commutative ring. Then every simplex of $K$ lies in a simplex of dimension $n$, and there is none of larger dimension. Suppose that there is a cycle $[K]\in C_n(K;R)$ in which every simplex of dimension $n$ has the coefficient $1$ or $-1$. For $R=\mathbb F_2$ the sum of all simplices of dimension $n$ is always such a cycle. For an oriented simplex $\sigma=[v_0,\ldots,v_p]$ let
+  $$z_\sigma=\sum[K](v_0,\ldots,v_n)\cdot\bigl[\sigma,\ \sigma\cup\{v_{p+1}\},\ \ldots,\ \sigma\cup\{v_{p+1},\ldots,v_n\}\bigr]\in C_{n-p}(K').$$
+  The sum runs over all sequences $(v_{p+1},\ldots,v_n)$ for which $\{v_0,\ldots,v_n\}$ is a simplex of dimension $n$, and $[K](v_0,\ldots,v_n)$ is the coefficient of $[v_0,\ldots,v_n]$ in $[K]$. For a cochain $a$ of degree $p$ let $\Theta(a)=\sum_\sigma a(\sigma)z_\sigma$, with one orientation for each simplex $\sigma$ of dimension $p$.
+
+  (a) $\Theta$ induces isomorphisms $H^p(K;R)\to H_{n-p}(K';R)\cong H_{n-p}(K;R)$ for all $p$.
+
+  (b) Let $R$ be a field. For each $x\ne0$ in $H^p(K;R)$ there is $y\in H^{n-p}(K;R)$ with $(x\cup y)[K]\ne0$. So $\dim H_p(K;R)=\dim H_{n-p}(K;R)$.
+
+  (c) If $n$ is odd, then $\chi(K)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.cohomology.cochains
+  capability: state
+  reason: It defines the cohomology of a simplicial complex.
+- atom: top.cohomology.cup
+  capability: state
+  reason: The pairing is made from the product of cochains.
+- atom: top.cohomology.subdivision
+  capability: state
+  reason: The dual pieces lie in the barycentric subdivision.
+relations:
+- relation: generalises
+  target: top.cohomology.duality
+  reason: For n equal to two and p equal to one this is the theorem on surfaces.

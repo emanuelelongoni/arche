@@ -1,0 +1,30 @@
+id: cat.adjunction.kan-adjoint
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Extension along a functor is adjoint to restriction
+gist: Restricting functors along a functor has a left adjoint made of colimits and a right adjoint made of limits.
+body: |-
+  Let $K:\mathcal A\to\mathcal B$ be a functor, where $\mathcal A$ is small and the arrows between two objects of $\mathcal B$ form a set. Let $\mathcal E$ be a category, and let $\mathcal E^{\mathcal A}$ be the category of the functors $\mathcal A\to\mathcal E$. *Restriction* is the functor $K^*:\mathcal E^{\mathcal B}\to\mathcal E^{\mathcal A}$, $H\mapsto HK$.
+
+  (a) If $\mathcal E$ has all small colimits, $K^*$ has a left adjoint $\operatorname{Lan}_K$ with
+  $$(\operatorname{Lan}_KF)(b)=\operatorname{colim}_{Ka\to b}F(a).$$
+
+  (b) If $\mathcal E$ has all small limits, $K^*$ has a right adjoint $\operatorname{Ran}_K$ with
+  $$(\operatorname{Ran}_KF)(b)=\lim_{b\to Ka}F(a).$$
+
+  (c) So in case (a) $K^*$ preserves all limits, in case (b) it preserves all colimits, $\operatorname{Lan}_K$ preserves colimits and $\operatorname{Ran}_K$ preserves limits.
+
+  (d) Let $\mathcal E$ have all small colimits. For functors $K:\mathcal A\to\mathcal B$ and $K':\mathcal B\to\mathcal C$, where $\mathcal A$ and $\mathcal B$ are small and the arrows between two objects of $\mathcal C$ form a set, the functors $\operatorname{Lan}_{K'K}$ and $\operatorname{Lan}_{K'}\operatorname{Lan}_K$ are isomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.kan
+  capability: state
+  reason: It constructs the left extension by a formula at each object.
+relations:
+- relation: generalises
+  target: cat.adjunction.four-forms
+  reason: The extensions exist for all functors at once, so they form an adjoint.

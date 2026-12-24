@@ -1,0 +1,108 @@
+id: logic.diagonal.second-incompleteness.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Arithmetic checks its own computations
+gist: The third condition holds because arithmetic can prove by induction that every value of a primitive recursive
+  function can be computed inside the theory.
+body: |-
+  *The idea*
+
+  Löb's theorem has an abstract form that uses only three properties of the sign $\Box$. The first two say that proofs can be written down and joined. The third says: if $A$ is provable, this fact itself is provable. For a single $A$ this is the first condition. But the third condition is an implication that has to be proved inside arithmetic for an unknown proof $p$. So arithmetic has to know that it can carry out each computation $\operatorname{th}(p)$.
+
+  *The argument*
+
+  *Step 1.* The proofs can be numbered such that the following equations hold for the function $\operatorname{th}$ and can be proved in $\mathrm{PA}$, for free variables. We use a form of logic in which all proofs consist of sentences and the only rule is: from $A\to B$ and $A$ follows $B$. This is possible if one takes as logical axioms all sentences $\forall x_1\cdots\forall x_k\,A$, where $A$ is an instance of finitely many schemes. Let $\operatorname{imp}(u,v)$ be the number of $A\to B$ if $u$ and $v$ are the numbers of $A$ and $B$. A proof is a tree. Its number is a sequence that tells by its first member which case applies:
+
+  - $\langle0,a\rangle$ is the proof of the sentence with the number $a$ if this is a logical axiom or belongs to $T$,
+  - $\langle1,p,q\rangle$ is the proof of $B$ if $\operatorname{th}(p)=\operatorname{imp}(u,v)$ and $\operatorname{th}(q)=u$, where $v$ is the number of $B$,
+  - $\langle2,a,x\rangle$ is the proof of $\forall z\,A(z)\to A(\overline x)$, where $a$ is the number of $A(z)$.
+
+  The third case is only a second way to write certain logical axioms. If none of the cases applies, $\operatorname{th}(p)$ is the number of $0=0$. The number of a tree is larger than the numbers of its parts. So $\operatorname{th}$ is defined by a recursion in which the value at $p$ depends on finitely many values at smaller numbers, and such a function is primitive recursive. To see that its recursion equations can be proved in $\mathrm{PA}$, compute by an ordinary primitive recursion the table of the values $\operatorname{th}(0),\ldots,\operatorname{th}(p)$, written as one number. $\mathrm{PA}$ proves by induction on $p$ that the member of this table with the index $q\le p$ is $\operatorname{th}(q)$, because a longer table continues the shorter ones. In particular
+  $$\mathrm{PA}\vdash\operatorname{th}(p)=\operatorname{imp}(u,v)\land\operatorname{th}(q)=u\to\operatorname{th}(\langle1,p,q\rangle)=v.$$
+
+  *Step 2.* The first two conditions hold, and also with free variables: if $\operatorname{Pr}(u)$ is the formula $\exists p\ \operatorname{th}(p)=u$, then $\mathrm{PA}\vdash\operatorname{Pr}(\operatorname{imp}(u,v))\land\operatorname{Pr}(u)\to\operatorname{Pr}(v)$. If $T\vdash A$, there is a proof with a number $p$, and the equation $\operatorname{th}(\overline p)=\ulcorner A\urcorner$ is true. By [[logic.diagonal.fixed-point]] it is provable in $\mathrm{PA}$, and so is $\Box A$. The second claim follows from the formula at the end of the first step. For the numbers of $A$ and $B$ it is the second condition.
+
+  *Step 3.* $\mathrm{PA}$ proves for each function symbol $f$ and all $x$ that the equation $f(\overline x)=\overline y$ with $y=f(x)$ is provable from $T$. For a formula $A(x)$ let $\ulcorner A(\dot x)\urcorner$ be the term $\operatorname{sub}(\ulcorner A\urcorner,x)$, whose value for $x=n$ is the number of $A(\overline n)$, and similarly for several variables, where the numerals are inserted one after another. $\mathrm{PA}$ proves by induction on the formula that inserting the numeral of $x$ in the number of a formula gives the number of a formula with one free variable less, so that the next insertion makes sense. In the same way it proves that inserting a numeral in the number of $\forall z\,\forall x\,A(z,x)$ without the first sign gives again the number of a sentence that begins with $\forall$, so that the third kind of proof can be used repeatedly. For each function symbol $f$ we have
+  $$\mathrm{PA}\vdash\operatorname{Pr}(\ulcorner f(\dot x)=\dot y\urcorner)\quad\text{for }y=f(x),$$
+  where $x$ may stand for several variables. We first note: if $T\vdash\forall z\,A(z)$, then $\mathrm{PA}\vdash\operatorname{Pr}(\ulcorner A(\dot x)\urcorner)$. This follows from the second step and the proof $\langle2,a,x\rangle$. Now we use induction on the way in which $f$ is built. The numeral of $Sx$ arises by writing $S$ before the numeral of $x$. So for $f=S$ the sentence in question is $S\overline x=S\overline x$, and it is an instance of the provable formula $\forall z\,Sz=Sz$. For the constant $0$ and the projections the defining equation is an axiom of $T$, and the first remark applies. Let $f(x)=g(h(x))$. By assumption $\mathrm{PA}$ proves $\operatorname{Pr}(\ulcorner h(\dot x)=\dot u\urcorner)$ for $u=h(x)$ and $\operatorname{Pr}(\ulcorner g(\dot u)=\dot y\urcorner)$ for $y=g(u)$. The formula $h(x)=u\land g(u)=y\to f(x)=y$ is provable in $T$ with $\forall$ in front. By the first remark and the second step the claim for $f$ follows. For several inner functions the reasoning is the same.
+
+  Let $f$ be defined by $f(x,0)=g(x)$ and $f(x,Sz)=h(x,z,f(x,z))$. We prove in $\mathrm{PA}$ by induction on $z$ the formula $\operatorname{Pr}(\ulcorner f(\dot x,\dot z)=\dot y\urcorner)$ for $y=f(x,z)$. For $z=0$ it follows from the claim for $g$. If it holds for $z$ with $y=f(x,z)$, then the claim for $h$ gives $\operatorname{Pr}(\ulcorner h(\dot x,\dot z,\dot y)=\dot w\urcorner)$ with $w=h(x,z,y)=f(x,Sz)$, and the formula $f(x,z)=y\land h(x,z,y)=w\to f(x,Sz)=w$ is provable in $T$. So the claim for $Sz$ follows. The induction is allowed, because $\operatorname{Pr}(\ldots)$ is a formula of $\mathrm{PA}$.
+
+  *Step 4.* The third condition holds. We argue in $\mathrm{PA}$. Let $\Box A$ hold, so there is $p$ with $\operatorname{th}(p)=\ulcorner A\urcorner$. By the third step for $f=\operatorname{th}$ we have $\operatorname{Pr}(\ulcorner\operatorname{th}(\dot p)=\dot y\urcorner)$ for $y=\ulcorner A\urcorner$. The formula $\operatorname{th}(z)=\ulcorner A\urcorner\to\exists p\,\operatorname{th}(p)=\ulcorner A\urcorner$ is provable in $T$ for all $z$, and by the first remark in the third step its instance for $\dot p$ satisfies $\operatorname{Pr}$. By the second step $\operatorname{Pr}$ holds for the number of $\exists p\,\operatorname{th}(p)=\ulcorner A\urcorner$. This is $\Box\Box A$.
+
+  *Step 5.* Parts (b) and (c) hold. We apply [[logic.modal.loeb]] to the sentences of our language, with $0=S0$ for $\bot$ and with the set of the sentences provable from $T$ as theorems. Since $T$ contains the axioms of $\mathrm{PA}$, the three conditions hold for $T$. For a sentence $A$ let $B(x)$ be the formula $\operatorname{Pr}(x)\to A$. By [[logic.diagonal.fixed-point]] there is $G$ with $T\vdash G\leftrightarrow(\Box G\to A)$. So all assumptions are satisfied. Part (a) there is (b), and part (c) there says that $T$ does not prove $\neg\Box(0=S0)$ if it does not prove $0=S0$. $\blacksquare$
+
+  *Remarks*
+
+  The usual condition is only that the set of the axioms can be listed by a program. This is no real difference: if a program lists $A_0,A_1,\ldots$, one can replace $A_i$ by a longer sentence with the same meaning that contains a record of the computation, for example $A_i\land(\overline k=\overline k)$, where $k$ describes the computation. The set that consists of the axioms of $\mathrm{PA}$ and of these longer sentences is primitive recursive, contains the axioms of $\mathrm{PA}$, and proves the same sentences if the listed ones include or prove these axioms.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.diagonal.second-incompleteness
+requires:
+- atom: logic.diagonal.fixed-point
+  capability: apply
+  reason: Prove true equations, and construct the sentence that speaks about its own provability.
+- atom: logic.modal.loeb
+  capability: apply
+  reason: Derive the theorems of Löb and Gödel from the three conditions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The proofs can be numbered such that the following equations hold for the function $\operatorname{th}$
+    and can be proved in $\mathrm{PA}$, for free variables.
+  title: The numbers of proofs
+- id: s2
+  output: 'The first two conditions hold, and also with free variables: if $\operatorname{Pr}(u)$ is the formula
+    $\exists p\ \operatorname{th}(p)=u$, then $\mathrm{PA}\vdash\operatorname{Pr}(\operatorname{imp}(u,v))\land\operatorname{Pr}(u)\to\operatorname{Pr}(v)$.'
+  title: The first two conditions
+  after:
+  - s1
+- id: s3
+  output: $\mathrm{PA}$ proves for each function symbol $f$ and all $x$ that the equation $f(\overline x)=\overline
+    y$ with $y=f(x)$ is provable from $T$.
+  title: Provable computations
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The third condition holds.
+  title: The third condition
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Parts (b) and (c) hold.
+  title: Parts (b) and (c)
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: T contains the axioms of PA
+  used_in:
+  - s3
+  - s5
+- hypothesis: T is primitive recursive
+  used_in:
+  - s1
+- hypothesis: 0 = S0 is not provable from T
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/TypesAndTruth/SecondIncompleteness.lean
+  declaration: Arche.Lessons.TypesAndTruth.SecondIncompleteness.secondIncompleteness
+  scope: 'For every set T of sentences that contains the axioms of PA and has a primitive recursive test: the symbol
+    th of step 1 enumerates exactly the sentences provable from T, and (a1)-(a3), (b), (c) hold; none of the three
+    conditions is assumed, all are proved, the third by the provable computations of step 3 for every symbol. Also
+    proved: the remark on the other box in the statement; standard_box'' in the same file shows that this box has
+    the meaning of the text in the standard numbers, with q ≤ p. PA proofs are given by arguing in an arbitrary
+    model of PA; step 5 uses the certificate of logic.modal.loeb; the closing remark on listed axioms (Craig) is
+    not formalised.'

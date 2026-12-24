@@ -1,0 +1,75 @@
+id: ana.conformal.proper.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: The number of solutions does not change
+gist: No solution can escape to the edge, so the number of solutions is the same for neighbouring values.
+body: |-
+  *The idea*
+
+  We count the solutions of $\Psi(u)=w$ with their orders. If $w$ moves a little, the solutions move a little, and none can appear from the edge of $W$ or vanish there. So the number does not depend on $w$, and for $w=0$ it is $1$.
+
+  *The argument*
+
+  *Step 1.* For each $w\in D_\rho$ the equation $\Psi(u)=w$ has only finitely many solutions, and each has a finite order. The set $F$ of the solutions is closed in the compact set $\{|\Psi|\le|w|\}$, so it is compact. If a solution has no finite order, then by [[ana.complex.local-form]] $\Psi=w$ on a disc around it. Let $F'$ be the set of the points that have a disc around them on which $\Psi=w$. It is open. It is also closed in $F$, because near a solution of finite order there is no other solution. So $F'$ is compact and open in $\mathbb C$. As $\mathbb C$ is connected and not compact, $F'=\varnothing$. So the solutions are isolated, and a compact set of isolated points is finite.
+
+  *Step 2.* Each $w\in D_\rho$ has a neighbourhood on which $N$ is constant, where $N(w)$ is the number of the solutions of $\Psi(u)=w$, counted with their orders. Choose $s$ with $|w|<s<\rho$. Around the solutions $u_1,\ldots,u_r$ of $\Psi(u)=w$ choose disjoint closed discs $K_1,\ldots,K_r\subseteq W$, with centres $u_i$. The set of the $u\in W$ with $|\Psi(u)|\le s$ that lie in no open disc $K_i^\circ$ is compact, and $\Psi-w$ has no zero on it. So there is $\eta>0$ with $|\Psi(u)-w|\ge\eta$ on this set. We may assume $\eta\le s-|w|$. Then $|\Psi(u)-w|\ge\eta$ holds for all $u\in W$ that lie in no $K_i^\circ$. Let $|w'-w|<\eta$. All solutions of $\Psi(u)=w'$ lie in the open discs. On the boundary of $K_i$ we have $|w-w'|<|\Psi(u)-w|$. So by [[ana.complex.rouche]] $\Psi-w$ and $\Psi-w'=(\Psi-w)+(w-w')$ have the same number of zeros in $K_i$. Hence $N(w')=N(w)$.
+
+  *Step 3.* The map $\Psi$ is bijective with a holomorphic inverse. The disc $D_\rho$ is connected, so $N$ is constant by the second step, and $N(0)=1$. So each $w\in D_\rho$ is the value at exactly one point. The inverse is holomorphic by [[ana.conformal.injective]]. As the continuous image of a disc, $W$ is connected. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: ana.conformal.proper
+requires:
+- atom: ana.complex.rouche
+  capability: apply
+  reason: Compare the number of solutions of two equations with neighbouring right sides inside small discs.
+- atom: ana.complex.local-form
+  capability: apply
+  reason: See that solutions are isolated and have finite orders.
+- atom: ana.conformal.injective
+  capability: apply
+  reason: Obtain that the inverse map is holomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $w\in D_\rho$ the equation $\Psi(u)=w$ has only finitely many solutions, and each has a finite
+    order.
+  title: Finitely many solutions
+- id: s2
+  output: Each $w\in D_\rho$ has a neighbourhood on which $N$ is constant, where $N(w)$ is the number of the solutions
+    of $\Psi(u)=w$, counted with their orders.
+  title: The number is locally constant
+  after:
+  - s1
+- id: s3
+  output: The map $\Psi$ is bijective with a holomorphic inverse.
+  title: The conclusion
+  after:
+  - s2
+hypotheses:
+- hypothesis: the sets of the points with values at most s in absolute value are compact
+  used_in:
+  - s1
+  - s2
+- hypothesis: there is exactly one zero, of order 1
+  used_in:
+  - s3
+- hypothesis: the values lie in the disc of radius ρ
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/SmallDivisors/Proper.lean
+  declaration: Arche.Lessons.SmallDivisors.Proper.proper
+  scope: 'The whole statement: Ψ is a bijection from W to the disc, the inverse is holomorphic, and W is connected.
+    The proof follows the three steps: the solutions with a disc of solutions around them form an open and compact
+    set, so there are finitely many solutions, each of finite order; Rouché''s theorem on disjoint discs makes their
+    number locally constant; it is 1 at the value 0. Rouché''s theorem and the holomorphic inverse are imported
+    from the certificates of the cited atoms.'

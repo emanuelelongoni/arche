@@ -1,0 +1,53 @@
+id: ring.lie-structure.jordan.proof
+kind: proof
+cluster: ring-lie-structure
+status: draft
+title: The diagonalisable part of a derivation is a derivation
+gist: Generalised eigenspaces of a derivation multiply like exponents, so its diagonalisable part respects the bracket,
+  and every derivation comes from an element.
+body: |-
+  *The argument*
+
+  *Step 1.* Every derivation $D$ of $L$ is $\operatorname{ad}z$ for exactly one $z$. If $\operatorname{ad}z=0$, then $\kappa(z,y)=0$ for all $y$, so $z=0$. This gives uniqueness. The function $y\mapsto\operatorname{tr}(D\operatorname{ad}y)$ is linear. As $\kappa$ is nondegenerate, there is $z$ with $\operatorname{tr}(D\operatorname{ad}y)=\kappa(z,y)$ for all $y$. Let $D'=D-\operatorname{ad}z$. This is a derivation with $\operatorname{tr}(D'\operatorname{ad}y)=0$ for all $y$. For a derivation $[D',\operatorname{ad}x]=\operatorname{ad}(D'x)$. So
+  $$\kappa(D'x,y)=\operatorname{tr}([D',\operatorname{ad}x]\operatorname{ad}y)=\operatorname{tr}(D'[\operatorname{ad}x,\operatorname{ad}y])=\operatorname{tr}(D'\operatorname{ad}[x,y])=0$$
+  for all $y$. Hence $D'x=0$ for all $x$.
+
+  *Step 2.* If $D$ is a derivation and $D=\Sigma+N$ with $\Sigma$ diagonalisable, $N$ nilpotent and $\Sigma N=N\Sigma$, then $\Sigma$ and $N$ are derivations. By [[lin.operator.jordan-chevalley]] the decomposition exists for each linear map, it is unique, and $\Sigma$ and $N$ are polynomials in $D$. They can be chosen without constant term: if $D$ is not bijective, $D$, $\Sigma$ and $N$ kill a common vector $v\ne0$, so the constant terms are $0$; if $D$ is bijective, a multiple of its characteristic polynomial can be subtracted. The eigenspace of $\Sigma$ for $a$ is $L_a=\{y:(D-a)^my=0\text{ for large }m\}$. For $y\in L_a$ and $z\in L_b$ we have
+  $$(D-a-b)^m[y,z]=\sum_{i=0}^m\binom mi[(D-a)^iy,(D-b)^{m-i}z],$$
+  by induction on $m$. For large $m$ this is $0$. So $[L_a,L_b]\subseteq L_{a+b}$, and $\Sigma[y,z]=(a+b)[y,z]=[\Sigma y,z]+[y,\Sigma z]$. As $L$ is the sum of the $L_a$, the map $\Sigma$ is a derivation, and so is $N=D-\Sigma$.
+
+  *Step 3.* The assertions of (b) hold. Write $\operatorname{ad}x=\Sigma+N$ as in Step 2. By Step 1 $\Sigma=\operatorname{ad}s$ and $N=\operatorname{ad}n$ with $s,n\in L$. So $\operatorname{ad}x=\operatorname{ad}(s+n)$ and $\operatorname{ad}[s,n]=[\Sigma,N]=0$. By uniqueness in Step 1, $x=s+n$ and $[s,n]=0$. If also $x=s'+n'$ in this way, then $\operatorname{ad}s'$ and $\operatorname{ad}n'$ are the parts of $\operatorname{ad}x$, so $s'=s$ and $n'=n$. If $[x,y]=0$, then a polynomial in $\operatorname{ad}x$ without constant term sends $y$ to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: ring.lie-structure.jordan
+requires:
+- atom: lin.operator.jordan-chevalley
+  capability: apply
+  reason: It splits every linear map, and the parts are polynomials in the map.
+- atom: ring.lie.semisimple
+  capability: apply
+  reason: Nondegeneracy of the Killing form represents linear functions by elements.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every derivation $D$ of $L$ is $\operatorname{ad}z$ for exactly one $z$.
+- id: s2
+  output: If $D$ is a derivation and $D=\Sigma+N$ with $\Sigma$ diagonalisable, $N$ nilpotent and $\Sigma N=N\Sigma$,
+    then $\Sigma$ and $N$ are derivations.
+- id: s3
+  output: The assertions of (b) hold.
+hypotheses:
+- hypothesis: $L$ is semisimple
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/LieStructure/Jordan.lean
+  declaration: Arche.Lessons.LieStructure.Jordan.jordan
+  scope: 'Parts (a) and (b) in full for a finite-dimensional complex Lie algebra without soluble ideals other than
+    0, on the route of the prose: the semisimple part of a derivation is a derivation, and every derivation is inner.
+    "Diagonalisable" is stated as: the eigenspaces span the space.'

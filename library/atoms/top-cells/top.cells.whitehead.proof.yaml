@@ -1,0 +1,72 @@
+id: top.cells.whitehead.proof
+kind: proof
+cluster: top-cells
+status: draft
+title: One ball at a time
+gist: The injectivity on one homotopy group fills a sphere, and the surjectivity on the next one corrects the filling.
+body: |-
+  *The idea*
+
+  First let $P$ be the ball $D^n$ and $Q$ its border. If a sphere in $X$ can be filled in $Y$, it can be filled in $X$. The first filling $w_1$ may be the wrong one. Then $v$ and $f\circ w_1$ together form a sphere in $Y$, and this sphere comes from $X$.
+
+  *The argument*
+
+  Write $S^n=D_+\cup D_-$ with the closed hemispheres. Both are identified with $D^n$ by the projection. For maps $a,b$ on $D^n$ that agree on $S^{n-1}$ let $a\cup b$ be the map on $S^n$ that is $a$ on $D_+$ and $b$ on $D_-$. The elements of $\pi_n(X,x)$ are the classes of maps $S^n\to X$ that send a point $s$ to $x$, where $s$ stays fixed in homotopies, since $I^n/\partial I^n$ is a sphere. We take $s\in S^{n-1}$ for $n\ge1$.
+
+  *Step 1.* Let $a,b:D^n\times[0,1]\to Y$ with $n\ge1$ agree on $D^n\times\{0,1\}$ and on $\{s\}\times[0,1]$. Then they are homotopic by a homotopy that is constant on $D^n\times\{0,1\}$. Let $k_\tau(z)=(1-\tau)z+\tau s$. For fixed $z$ consider the square $(\tau,t)\mapsto a(k_\tau(z),t)$. The path along the side $\tau=0$ is $t\mapsto a(z,t)$. It is homotopic with fixed ends to the path along the other three sides, and this homotopy, which is a deformation of paths in the square, is the same for all $z$ and so continuous in $z$. The other three sides are $\tau\mapsto a(k_\tau(z),0)$, $t\mapsto a(s,t)$ and the reverse of $\tau\mapsto a(k_\tau(z),1)$. They are the same for $b$. So $a$ and $b$ are both homotopic to the same map.
+
+  *Step 2.* Part (a) holds for $P=D^n$, $Q=S^{n-1}$. For $n=0$ the map $v$ is a point of $Y$. There is a point $w$ of $X$ such that $f(w)$ lies in the same path component. Let $n\ge1$ and $x=u(s)$. The map $u:S^{n-1}\to X$ extends to a map $w_1:D^n\to X$: for $n=1$ the two points of $u(S^0)$ are joined in $Y$ by $v$ after applying $f$, so they lie in the same path component of $X$. For $n\ge2$ the class of $u$ in $\pi_{n-1}(X,x)$ is sent to the class of $v|_{S^{n-1}}$, and this is trivial, because $v$ is defined on $D^n$: use $v(k_\tau(z))$. So $u$ is homotopic to a constant map, and this homotopy gives $w_1$ along the rays of $D^n$.
+
+  The maps $v$ and $fw_1$ agree on $S^{n-1}$. As $f_*$ is surjective on $\pi_n$, there is $c:S^n\to X$ with $c(s)=x$ such that $f c$ is homotopic to $v\cup fw_1$ with $s$ fixed. The restriction of $c$ to $D_-$ and $w_1$ are both homotopic to the constant map $x$ with $s$ fixed, by $k_\tau$. So they are homotopic with $s$ fixed. By [[top.cells.extension]] (b) this homotopy extends to $S^n$. So we may assume that $c=w\cup w_1$ for a map $w:D^n\to X$. Then $w=w_1=u$ on $S^{n-1}$, and there is a homotopy $G:S^n\times[0,1]\to Y$ from $fw\cup fw_1$ to $v\cup fw_1$ with $s$ fixed.
+
+  On $D_-\times[0,1]$ the map $G$ and the map $(z,t)\mapsto fw_1(z)$ agree at the ends $t=0,1$ and at $s$. By the first step they are homotopic with the ends fixed. The set $D_-\times[0,1]\cup S^n\times\{0,1\}$ is a subcomplex of $S^n\times[0,1]$ for a suitable structure. So the homotopy, constant on $S^n\times\{0,1\}$, extends to $S^n\times[0,1]$. Its end is a homotopy $G'$ from $fw\cup fw_1$ to $v\cup fw_1$ that is constant in $t$ on $D_-$. Its restriction to $D_+$ is a homotopy from $fw$ to $v$ that is constant on $S^{n-1}$.
+
+  *Step 3.* Part (a) holds. Let $P_n=Q\cup P^n$ and $P_{-1}=Q$, $w_{-1}=u$, $v_{-1}=v$. We construct $w_n:P_n\to X$ and $v_n:P\to Y$ such that $w_n$ extends $w_{n-1}$, $v_n=fw_n$ on $P_n$, and $v_n$ is homotopic to $v_{n-1}$ with $P_{n-1}$ fixed. For each cell of dimension $n$ outside $Q$ apply the second step to the maps $w_{n-1}\varphi_\alpha$ and $v_{n-1}\Phi_\alpha$. This gives $w_n$ and a homotopy from $v_{n-1}|_{P_n}$ to $fw_n$ that is constant on $P_{n-1}$. Extend it to $P$ by [[top.cells.extension]] (b), and let $v_n$ be its end. Let $w=w_n$ on $P_n$. Carry out the homotopy from $v_{n-1}$ to $v_n$ in the time from $1-2^{-n}$ to $1-2^{-n-1}$, and let $fw$ be the value at the time $1$. On $P_n$ nothing changes after the time $1-2^{-n-1}$. So the map is continuous on each $P_n\times[0,1]$, and hence on $P\times[0,1]$.
+
+  *Step 4.* Part (b) holds. For a map $v:P\to Y$ use (a) with $Q=\emptyset$. So $v$ is homotopic to $f\circ w$ for some $w$. Let $w_0,w_1:P\to X$ be maps for which $fw_0$ and $fw_1$ are homotopic. Use (a) for the pair $(P\times[0,1],P\times\{0,1\})$, with the homotopy as $v$ and with $w_0,w_1$ as $u$. The map $w$ is a homotopy from $w_0$ to $w_1$.
+
+  *Step 5.* Part (c) holds. By (b) with $P=Y$ there is $g:Y\to X$ with $fg$ homotopic to the identity. Then $f(gf)=(fg)f$ is homotopic to $f=f\circ\mathrm{id}_X$. By (b) with $P=X$ the map $gf$ is homotopic to the identity of $X$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.cells.whitehead
+requires:
+- atom: top.cells.extension
+  capability: apply
+  reason: Homotopies extend from a subcomplex.
+- atom: top.fibrations.groups
+  capability: apply
+  reason: Classes of maps of spheres and cubes are the same up to a homeomorphism.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $a,b:D^n\times[0,1]\to Y$ with $n\ge1$ agree on $D^n\times\{0,1\}$ and on $\{s\}\times[0,1]$.
+- id: s2
+  output: Part (a) holds for $P=D^n$, $Q=S^{n-1}$.
+- id: s3
+  output: Part (a) holds.
+- id: s4
+  output: Part (b) holds.
+- id: s5
+  output: Part (c) holds.
+hypotheses:
+- hypothesis: $f$ is a weak equivalence
+  used_in:
+  - s2
+- hypothesis: $X$ and $Y$ are CW complexes
+  used_in:
+  - s5
+  note: It is needed only for (c), where maps from $X\times[0,1]$ and from $Y$ are lifted.
+lean:
+  path: lean/Arche/Lessons/Cells/Whitehead.lean
+  declaration: Arche.Lessons.Cells.Whitehead.certificate
+  scope: Parts (a), (b) and (c), with the filling of one ball, the CW structure on P × [0,1] and the infinite concatenation
+    of homotopies at the times 1 - 2^(-n). A weak equivalence is a bijection on path components and on Mathlib's
+    π_n (maps of cubes) at all points, carried to spheres by a proved homeomorphism of I^n/∂I^n with S^n; the first
+    filling uses the extension of maps over a ball instead of the explicit formula along rays, and the example quoted
+    in the statement is not formalised.

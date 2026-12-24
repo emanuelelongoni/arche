@@ -1,0 +1,36 @@
+id: geo.manifolds.de-rham
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: What integrals of forms detect
+gist: Closed forms up to derivatives are the same as real functions on the homology, by integration.
+body: |-
+  Let $M$ be a manifold of dimension $m$. The *de Rham cohomology* $H^k_{\mathrm{dR}}(M)$ is the space of the closed forms of degree $k$ modulo the exact ones. A singular simplex $\sigma:\Delta^k\to M$ is *smooth* if it extends to a smooth map on a neighbourhood of $\Delta^k$ in the plane $\sum t_i=1$. The smooth simplices generate a subcomplex $C^\infty(M)$ of $C(M;\mathbb R)$. Its homology is written $H^\infty_k(M)$. With the coordinates $t_1,\ldots,t_k$ on $\Delta^k$ let $\int_\sigma\omega=\int_{\Delta^k}\sigma^*\omega$ for a form $\omega$ of degree $k$, where $dt_1\wedge\cdots\wedge dt_k$ is positive, and extend this linearly to $C^\infty_k(M)$.
+
+  A cover of $M$ by open sets $U_1,\ldots,U_r$ is *good* if every nonempty intersection of some of these sets is diffeomorphic to $\mathbb R^m$. We quote that every compact manifold has a finite good cover; one takes small balls that are convex for the shortest curves of a metric. Let $M$ have a finite good cover.
+
+  (a) The inclusion of $C^\infty(M)$ induces isomorphisms $H^\infty_k(M)\to H_k(M;\mathbb R)$.
+
+  (b) (de Rham) For a closed form $\omega$ of degree $k$ the integral $\int_z\omega$ over a cycle $z\in C^\infty_k(M)$ depends only on the class of $z$ and on the class of $\omega$. The map
+  $$I:H^k_{\mathrm{dR}}(M)\to\operatorname{Hom}(H_k(M;\mathbb R),\mathbb R),\qquad I[\omega][z]=\int_z\omega,$$
+  is an isomorphism for all $k$.
+
+  (c) So a closed form is exact if and only if its integral over every smooth cycle is $0$. For all numbers prescribed on a basis of $H_k(M;\mathbb R)$ there is a closed form with these integrals. All these spaces have finite dimension.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.forms
+  capability: state
+  reason: It defines forms, the derivative and the pullback.
+- atom: top.singular.homology
+  capability: state
+  reason: It defines singular simplices and their homology.
+relations:
+- relation: generalises
+  target: ana.forms.false-exact.witness
+  reason: The angular form is not exact because it has a period that is not zero.
+- relation: uses
+  target: geo.manifolds.stokes
+  reason: The same calculation, for simplices, makes the integral a function of classes.

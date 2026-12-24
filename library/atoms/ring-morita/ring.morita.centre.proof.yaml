@@ -1,0 +1,47 @@
+id: ring.morita.centre.proof
+kind: proof
+cluster: ring-morita
+status: draft
+title: Evaluate at the ring itself
+gist: A natural transformation of the identity is determined by where it sends the element one of the ring.
+body: |-
+  *The argument*
+
+  *Step 1.* For $z\in Z(R)$ the maps $\zeta_M$ are linear and natural. We have $(mr)z=(mz)r$ because $z$ commutes with $r$, and $f(mz)=f(m)z$ for every linear $f:M\to N$. The product $zz'$ goes to the composition of the two families, sums go to sums, and $1$ goes to the identity.
+
+  *Step 2.* Each natural transformation $\theta$ of the identity functor is $\zeta$ for exactly one $z\in Z(R)$. Let $z=\theta_R(1)$. For $r\in R$ the map $\lambda_r:R\to R$, $x\mapsto rx$, is linear for right modules. By naturality $\theta_R\lambda_r=\lambda_r\theta_R$, so $\theta_R(r)=r\,\theta_R(1)=rz$. By linearity of $\theta_R$ we have also $\theta_R(r)=\theta_R(1)r=zr$. So $z\in Z(R)$. For $m\in M$ let $f:R\to M$ be $r\mapsto mr$. Then $\theta_M(m)=\theta_M(f(1))=f(\theta_R(1))=mz$. So $\theta=\zeta$. As $\zeta_R(1)=z$, the element $z$ is determined by $\theta$. This proves (a).
+
+  *Step 3.* Equivalent categories of modules have isomorphic rings of natural transformations of the identity. Let $T:\mathcal C\to\mathcal D$ be an equivalence between two such categories. For $\theta$ on $\mathcal C$ and an object $D$ of $\mathcal D$ choose an isomorphism $a:TC\to D$ and put $\theta'_D=a\,T(\theta_C)\,a^{-1}$. If $b:TC_1\to D_1$ is another one and $g:D\to D_1$ a morphism, then $b^{-1}ga=T(h)$ for some $h:C\to C_1$, because $T$ is full. So $g\theta'_D=b\,T(h)T(\theta_C)a^{-1}=b\,T(\theta_{C_1})T(h)a^{-1}=\theta'_{D_1}g$. For $D=D_1$ and $g=1$ this shows that $\theta'_D$ does not depend on the choice, and in general that $\theta'$ is natural. The map $\theta\mapsto\theta'$ respects composition. It is injective since $T$ is faithful: the choice $D=TC$, $a=1$ gives $\theta'_{TC}=T(\theta_C)$. It is surjective: given $\theta'$, let $\theta_C$ be the morphism with $T(\theta_C)=\theta'_{TC}$. As $\theta'$ is natural for the morphisms $T(h)$ and $T$ is faithful, $\theta$ is natural. As $\theta'$ is natural for $a:TC\to D$, it is the image of $\theta$. It respects sums, because an equivalence between categories of modules does. With (a) this proves (b).
+
+  *Step 4.* Commutative rings that are Morita equivalent are isomorphic. A commutative ring is its own centre, so this is (b). Conversely isomorphic rings have equivalent categories of modules. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: ring.morita.centre
+requires:
+- atom: ring.morita.theorem
+  capability: read
+  reason: Only the definition of Morita equivalence is used.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $z\in Z(R)$ the maps $\zeta_M$ are linear and natural.
+- id: s2
+  output: Each natural transformation $\theta$ of the identity functor is $\zeta$ for exactly one $z\in Z(R)$.
+- id: s3
+  output: Equivalent categories of modules have isomorphic rings of natural transformations of the identity.
+- id: s4
+  output: Commutative rings that are Morita equivalent are isomorphic.
+hypotheses:
+- hypothesis: The rings in (c) are commutative
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Morita/Centre.lean
+  declaration: Arche.Lessons.Morita.Centre.centre
+  scope: 'Parts (a), (b) and (c), following Steps 1 to 4: ζ_M(m) = mz, the value z = θ_R(1) with naturality for
+    λ_r and linearity, and the transport θ'' = a T(θ) a⁻¹ along an equivalence, independent of the choice of a and
+    natural. That an equivalence respects sums of maps is taken from Mathlib. Rings and modules lie in one universe.'

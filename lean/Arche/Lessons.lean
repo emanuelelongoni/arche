@@ -1991,6 +1991,8 @@ import Arche.Lessons.Transform.Sampling
 import Arche.Lessons.Transform.Sinc
 import Arche.Lessons.Index.C25
 import Arche.Lessons.Index.C26
+import Arche.Lessons.Index.T01
+import Arche.Lessons.Index.L81
 import Arche.Lessons.Index.MissingGeometry
 import Arche.Lessons.Index.L01
 import Arche.Lessons.Index.U24
@@ -2287,3 +2289,16 @@ import Arche.Lessons.Index.W25
 import Arche.Lessons.Index.W27
 import Arche.Lessons.Index.W28
 import Arche.Lessons.Index.K1
+import Arche.Lessons.Index.Readings
+import Arche.Lessons.Index.First_w1
+import Arche.Lessons.Index.First_w2
+import Arche.Lessons.Index.First_w3
+import Arche.Lessons.Index.First_w4
+import Arche.Lessons.Index.First_w5
+import Arche.Lessons.Index.First_w6
+import Arche.Lessons.Index.First_w7
+import Arche.Lessons.Index.First_w8
+import Arche.Lessons.Index.First_w9
+import Arche.Lessons.Index.First_l1
+import Arche.Lessons.Index.First_l2
+import Arche.Lessons.Index.First_g1

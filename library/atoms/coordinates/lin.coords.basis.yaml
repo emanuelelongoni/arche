@@ -1,15 +1,19 @@
 id: lin.coords.basis
 kind: definition
-title: Bases and coordinates
-gist: With a basis each vector is described by exactly one list of numbers.
 cluster: coordinates
 status: draft
+title: Bases and coordinates
+gist: With a basis each vector is described by exactly one list of numbers.
 body: |-
-  The span of an indexed family consists of the values S(c) of its finite
-  settings. It spans V when these values exhaust V. It is independent
-  when S(c) = 0 forces c = 0. Call an independent spanning family a basis.
-  Allow the empty family. With a basis, the entries of the unique setting
-  for v are its coordinates.
+  Let $(b_i)_{i\in I}$ be a family of vectors in a vector space $V$ over a field $K$. For a setting $c$, that is, coefficients $c_i\in K$ of which only finitely many are not zero, let $S(c)=\sum_ic_ib_i$ [[lin.coords.settings]].
+
+  The *span* of the family is the set of all vectors $S(c)$. The family *spans* $V$ if every vector of $V$ has this form.
+
+  The family is *linearly independent* if $S(c)=0$ only for the setting $c$ with all $c_i=0$.
+
+  A *basis* of $V$ is a family that is independent and spans $V$. Then every $v\in V$ is $v=\sum_ic_ib_i$ for exactly one setting $c$. The numbers $c_i$ are the *coordinates* of $v$ in this basis.
+
+  The empty family is allowed. It is a basis of the space $\{0\}$.
 source:
   path: library/sources/L.p049-052.settings.json
   part: basis

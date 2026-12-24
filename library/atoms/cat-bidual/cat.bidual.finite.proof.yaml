@@ -1,0 +1,57 @@
+id: cat.bidual.finite.proof
+kind: proof
+cluster: cat-bidual
+status: draft
+title: Evaluate at the basis vectors
+gist: A functional is known from its values on the basis, and these values are its coordinates.
+body: |-
+  *The idea*
+
+  A functional can be tested on $b_1,\ldots,b_n$. The dual vector $b_i^*$ passes the test at $b_i$ with the value $1$ and elsewhere with $0$.
+
+  *The argument*
+
+  *Step 1.* Every $f\in V^*$ is $f=\sum_if(b_i)b_i^*$. Both sides are linear, and at $b_j$ both have the value $f(b_j)$. By [[lin.maps.agreement]] they are equal.
+
+  *Step 2.* The functionals $b_1^*,\ldots,b_n^*$ are independent. If $\sum_ic_ib_i^*=0$, then the value at $b_j$ is $c_j=0$. With the first step they are a basis, and $\dim V^*=n$.
+
+  *Step 3.* Every $v\in V$ is $v=\sum_ib_i^*(v)b_i$. If $v=\sum_ja_jb_j$, then $b_i^*(v)=\sum_ja_jb_i^*(b_j)=a_i$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.bidual.finite
+requires:
+- atom: lin.maps.agreement
+  capability: apply
+  reason: Compare two functionals by their values on a basis.
+- atom: lin.maps.dual
+  capability: apply
+  reason: Use the values of the dual vectors on the basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $f\in V^*$ is $f=\sum_if(b_i)b_i^*$.
+  title: The dual vectors span
+- id: s2
+  output: The functionals $b_1^*,\ldots,b_n^*$ are independent.
+  title: The dual vectors are independent
+- id: s3
+  output: Every $v\in V$ is $v=\sum_ib_i^*(v)b_i$.
+  title: Coordinates of a vector
+hypotheses:
+- hypothesis: The basis is finite.
+  used_in:
+  - s1
+  note: For an infinite basis the sum over all basis vectors can have infinitely many nonzero terms, for example
+    if $f(b_i)=1$ for all $i$.
+lean:
+  path: lean/Arche/Lessons/First/L1Bases/DualBasis.lean
+  declaration: Arche.Lessons.First.L1Bases.DualBasis.finite
+  scope: 'The full statement for a basis with a finite index set: the dual vectors, given by their values on the
+    basis, are independent and span V*, both dimensions are the number of basis vectors, and both expansions hold.
+    The three steps of the prose are separate lemmas in the same order.'

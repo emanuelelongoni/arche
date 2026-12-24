@@ -1,0 +1,35 @@
+id: x.lin.exchange.magic
+kind: problem
+cluster: lin-exchange
+status: draft
+title: How many magic squares of size three are there?
+gist: Squares of numbers with equal sums form a space, and one asks for its dimension.
+body: |-
+  Consider the squares
+  $$\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}$$
+  of rational numbers in which the three rows, the three columns and the two diagonals all have the same sum $s$. Let $M$ be the set of these squares.
+
+  (a) Show that $M$ is a subspace of the space of all $3$ by $3$ matrices, and that $s=3e$.
+
+  (b) Show that such a square is known from $a$, $c$ and $e$, and that these three can be chosen freely.
+
+  (c) What is $\dim M$? Give a basis. Which choice of $a,c,e$ gives the square with the numbers $1$ to $9$ and first row $2,7,6$?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Know the dimension of a space.
+- atom: lin.spaces.subspace-test
+  capability: read
+  reason: Recognise the squares as a subspace.
+exercises:
+- atom: lin.coords.basis
+  capability: apply
+- atom: lin.exchange.isomorphic
+  capability: select
+cue: unnamed
+difficulty:
+- coordination

@@ -1,0 +1,68 @@
+id: ana.control.regulator.proof
+kind: proof
+cluster: ana-control
+status: draft
+title: Complete the square along the path
+gist: The change of a quadratic form along the path is the cost, up to a square that the best control makes zero.
+body: |-
+  *The idea*
+
+  Let $P(t)=S(T-t)$. Along each path $x^TPx$ changes by the negative cost plus a square.
+
+  *The argument*
+
+  *Step 1.* If $S$ is a symmetric solution on $[0,T]$, then the formula in (b) holds for all $u$. Let $P(t)=S(T-t)$, so $P'=-A^TP-PA-Q+PBR^{-1}B^TP$ and $P(T)=M$. With $K=R^{-1}B^TP$ we have for almost all $t$
+  $$\frac d{dt}\bigl(x^TPx\bigr)=2x^TP(Ax+Bu)+x^TP'x=2x^TPBu-x^TQx+x^TPBR^{-1}B^TPx.$$
+  On the other side $(u+Kx)^TR(u+Kx)=u^TRu+2x^TPBu+x^TPBR^{-1}B^TPx$. So
+  $$\frac d{dt}\bigl(x^TPx\bigr)=(u+Kx)^TR(u+Kx)-u^TRu-x^TQx.$$
+  The function $x^TPx$ is the integral of its derivative. Integrate from $0$ to $T$.
+
+  *Step 2.* If $S$ is a symmetric solution on $[0,T]$, the least value of $J_T$ is $x_0^TS(T)x_0$, and it is attained exactly by the feedback. The linear equation $x'=(A-BK(t))x$ with continuous coefficients has a solution on $[0,T]$ with $x(0)=x_0$. For the continuous control $u=-Kx$ the integral in (b) is $0$. If $u$ is any control for which the integral is $0$, then $u=-Kx$ almost everywhere. So its state solves the same equation and is the same function.
+
+  *Step 3.* The equation for $S$ has exactly one solution on $[0,\infty)$, and all $S(\tau)$ are symmetric and positive semidefinite. The right side is a polynomial in the entries of $S$. So by [[ana.contract.picard]] two solutions agree as long as both exist, and there is a solution on a largest interval $[0,\tau_1)$. The transposed function solves the same equation, so $S$ is symmetric. For $T<\tau_1$ the second step gives $x_0^TS(T)x_0=\min J_T\ge0$, and this is at most the cost $J_T(0)$ of the control $0$. If $\tau_1$ were finite, $J_T(0)$ would be at most $c|x_0|^2$ with one $c$ for all $T<\tau_1$. So the entries of $S$ would be bounded on $[0,\tau_1)$. In [[ana.contract.picard]] the length of the interval depends only on a bound for the starting value, so $S$ could be continued beyond $\tau_1$. So $\tau_1=\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.control.regulator
+requires:
+- atom: ana.contract.picard
+  capability: apply
+  reason: It gives the solution for a short time, and more as long as the solution stays bounded.
+- atom: ana.contract.volterra
+  capability: read
+  reason: Linear equations with continuous coefficients have solutions on the whole interval.
+- atom: ana.control.system
+  capability: apply
+  reason: The state is an integral, so products can be differentiated almost everywhere.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S$ is a symmetric solution on $[0,T]$, then the formula in (b) holds for all $u$.
+  title: Completing the square
+- id: s2
+  output: If $S$ is a symmetric solution on $[0,T]$, the least value of $J_T$ is $x_0^TS(T)x_0$, and it is attained
+    exactly by the feedback.
+  title: The best control
+  after:
+  - s1
+- id: s3
+  output: The equation for $S$ has exactly one solution on $[0,\infty)$, and all $S(\tau)$ are symmetric and positive
+    semidefinite.
+  title: The equation for S does not explode
+  after:
+  - s2
+hypotheses:
+- hypothesis: $R$ is positive definite
+  used_in:
+  - s1
+  - s2
+  note: So it is invertible, and the square is $0$ only for the feedback.
+- hypothesis: $Q$ and $M$ are positive semidefinite
+  used_in:
+  - s3
+  note: Otherwise the solution of the quadratic equation can explode in finite time.

@@ -1,0 +1,48 @@
+id: ana.control.observer.proof
+kind: proof
+cluster: ana-control
+status: draft
+title: Transpose, and look at the error
+gist: Transposition turns outputs into inputs, and the error of the estimate satisfies an equation of its own.
+body: |-
+  *The argument*
+
+  *Step 1.* For $T>0$ only $x_0=0$ satisfies $Ce^{tA}x_0=0$ on $[0,T]$ exactly if $(A^T,C^T)$ is controllable. The matrix $W_T$ of the pair $(A^T,C^T)$ is $\int_0^Te^{sA^T}C^TCe^{sA}ds$. So $x_0^TW_Tx_0=\int_0^T|Ce^{sA}x_0|^2ds$. As $W_T$ is symmetric and $x_0^TW_Tx_0\ge0$ for all $x_0$, it is invertible exactly if $x_0^TW_Tx_0=0$ holds only for $x_0=0$. By [[ana.control.gramian]] and [[ana.control.kalman]] this is controllability of $(A^T,C^T)$, for each $T>0$.
+
+  *Step 2.* If $(A,C)$ is observable, the characteristic polynomial of $A-LC$ can be prescribed, and for stable $A-LC$ the error $x-\hat x$ decays exponentially. By [[ana.control.poles]] there is $F$ such that $A^T+C^TF$ has the characteristic polynomial $p$. The transposed matrix $A+F^TC$ has the same one. Let $L=-F^T$. The error $e=x-\hat x$ satisfies $e'=Ax+Bu-A\hat x-Bu-LC(x-\hat x)=(A-LC)e$. By [[ana.ode.stability]] $|e(t)|=|e^{t(A-LC)}e(0)|\le ce^{-\alpha t}|e(0)|$.
+
+  *Step 3.* For $u=F\hat x$ the system for $(x,\hat x)$ has the characteristic polynomial $\chi_{A+BF}\cdot\chi_{A-LC}$. In the coordinates $x$ and $e=x-\hat x$ the equations are $x'=(A+BF)x-BFe$ and $e'=(A-LC)e$. A linear change of coordinates does not change the characteristic polynomial. The matrix of the new system has the blocks $A+BF$ and $A-LC$ on the diagonal and $0$ below them. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.control.observer
+requires:
+- atom: ana.control.gramian
+  capability: apply
+  reason: The transposed pair has an invertible matrix W exactly if no state is invisible.
+- atom: ana.control.kalman
+  capability: apply
+  reason: Controllability does not depend on the time.
+- atom: ana.control.poles
+  capability: apply
+  reason: Prescribe the characteristic polynomial for the transposed pair.
+- atom: ana.ode.stability
+  capability: apply
+  reason: A stable matrix has an exponential that decays.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $T>0$ only $x_0=0$ satisfies $Ce^{tA}x_0=0$ on $[0,T]$ exactly if $(A^T,C^T)$ is controllable.
+  title: Duality
+- id: s2
+  output: If $(A,C)$ is observable, the characteristic polynomial of $A-LC$ can be prescribed, and for stable $A-LC$
+    the error $x-\hat x$ decays exponentially.
+  title: The observer
+  after:
+  - s1
+- id: s3
+  output: For $u=F\hat x$ the system for $(x,\hat x)$ has the characteristic polynomial $\chi_{A+BF}\cdot\chi_{A-LC}$.
+  title: State and error

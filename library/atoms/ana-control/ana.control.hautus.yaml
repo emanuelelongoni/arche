@@ -1,0 +1,24 @@
+id: ana.control.hautus
+kind: statement
+cluster: ana-control
+status: draft
+title: A test with eigenvectors
+gist: A system cannot be steered exactly if some eigenvector of the transposed matrix does not see the control.
+body: |-
+  The following are equivalent.
+
+  (1) The pair $(A,B)$ is controllable.
+
+  (2) There are no $\lambda\in\mathbb C$ and $y\in\mathbb C^n$ with $y\ne0$, $y^TA=\lambda y^T$ and $y^TB=0$.
+
+  (3) For every $\lambda\in\mathbb C$ the $n\times(n+m)$ matrix $(A-\lambda\,|\,B)$ has the rank $n$ over $\mathbb C$.
+
+  In (3) it is enough to test the eigenvalues $\lambda$ of $A$. (Popov, Belevitch, Hautus)
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.kalman
+  capability: read
+  reason: Know the rank condition.

@@ -1,0 +1,57 @@
+id: ana.control.reachable.proof
+kind: proof
+cluster: ana-control
+status: draft
+title: Weak limits of controls
+gist: A sequence of admissible controls has a weak limit that is admissible, and the integral does not notice the
+  difference.
+body: |-
+  *The argument*
+
+  Let $T_0>0$ and let $c$ be a number with $|e^{-sA}Bv|\le c$ for $0\le s\le T_0$ and all $v$ with $|v_i|\le1$. All times below are at most $T_0$.
+
+  *Step 1.* An admissible $u$ steers $x_0$ to $0$ in the time $T$ exactly if $\int_0^Te^{-sA}Bu(s)ds=-x_0$. The final state is $x(T)=e^{TA}\bigl(x_0+\int_0^Te^{-sA}Bu(s)ds\bigr)$, and $e^{TA}$ is invertible.
+
+  *Step 2.* The set $K(T)$ is convex and compact, contains $0$ and increases with $T$. A combination $(1-t)u+tv$ with $0\le t\le1$ of admissible controls is admissible, so $K(T)$ is convex. The control $0$ gives $0$. A control on $[0,T]$ can be continued by $0$ to $[0,T']$. The set is bounded by $cT$. Let $y_k\in K(T)$ belong to $u_k$ and $y_k\to y$. By [[ana.hilbert.weak]] a subsequence of $(u_k)$ converges weakly in $L^2([0,T],\mathbb R^m)$ to some $u$. Let $E$ be the set where $u_i>1$. Then $\int_Eu_i=\lim\int_E(u_k)_i\le|E|$, so $E$ has the measure $0$. In the same way $u_i\ge-1$ almost everywhere. Change $u$ on a set of measure $0$, so that it is admissible. The components of $\int_0^Te^{-sA}Bu(s)ds$ are inner products of $u$ with fixed functions. So they are the limits of those for $u_k$, and $y\in K(T)$.
+
+  *Step 3.* If $T_k\to T$, $z_k\in K(T_k)$ and $z_k\to z$, then $z\in K(T)$. Let $u_k$ belong to $z_k$. Restrict $u_k$ to $[0,T]$ or continue it by $0$. The integral over $[0,T]$ differs from $z_k$ by at most $c|T-T_k|$. So there are points of $K(T)$ that converge to $z$, and $K(T)$ is closed.
+
+  *Step 4.* If $T>0$ and $z\notin K(T')$ for all $T'<T$, then $z$ is not an interior point of $K(T)$. Let $T_k<T$ with $T_k\to T$. As $K(T_k)$ is convex and closed, there is $\eta_k\in\mathbb R^n$ with $|\eta_k|=1$ and $\eta_k^Tz\ge\eta_k^Ty$ for all $y\in K(T_k)$. A subsequence of $(\eta_k)$ converges to some $\eta$ with $|\eta|=1$. Let $y\in K(T)$ belong to $u$, and let $y_k\in K(T_k)$ belong to the restriction of $u$. Then $y_k\to y$, so $\eta^Tz\ge\eta^Ty$. If $z$ were an interior point, $z+\varepsilon\eta$ would lie in $K(T)$ for a small $\varepsilon>0$, but $\eta^T(z+\varepsilon\eta)>\eta^Tz$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.control.reachable
+requires:
+- atom: ana.hilbert.weak
+  capability: apply
+  reason: Bounded sequences in a Hilbert space have weakly convergent subsequences.
+- atom: ana.duality.separation
+  capability: apply
+  reason: A point outside a closed convex set can be separated from it.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An admissible $u$ steers $x_0$ to $0$ in the time $T$ exactly if $\int_0^Te^{-sA}Bu(s)ds=-x_0$.
+  title: Steering to zero
+- id: s2
+  output: The set $K(T)$ is convex and compact, contains $0$ and increases with $T$.
+  title: Convex and compact
+- id: s3
+  output: If $T_k\to T$, $z_k\in K(T_k)$ and $z_k\to z$, then $z\in K(T)$.
+  title: Limits of the time
+  after:
+  - s2
+- id: s4
+  output: If $T>0$ and $z\notin K(T')$ for all $T'<T$, then $z$ is not an interior point of $K(T)$.
+  title: Interior points
+  after:
+  - s2
+hypotheses:
+- hypothesis: The controls are bounded by $1$
+  used_in:
+  - s2
+  - s3
+  - s4

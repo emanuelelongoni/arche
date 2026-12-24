@@ -1,0 +1,38 @@
+id: x.ana.control.free-of-cost.solution
+kind: solution
+cluster: ana-control
+status: draft
+title: Two solutions of a quadratic equation
+gist: One of the two zeros is negative if the state costs something, and both are allowed if it does not.
+body: |-
+  *The answer*
+
+  For $c\ne0$ the least value is $Px_0^2$ with $P=a+\sqrt{a^2+c^2}$, and it is attained by $u=-Px$. For $c=0$ and $a>0$ the least value is $0$ and belongs to $u=0$, but then $x$ grows exponentially. The equation has two nonnegative solutions, $0$ and $2a$, and only $2a$ gives a stable system.
+
+  *The argument*
+
+  *Step 1.* For $c\ne0$ the least value is $Px_0^2$ with $P=a+\sqrt{a^2+c^2}$. Here $A=a$, $B=1$, $C=c$, $R=1$. The feedback $u=-(a+1)x$ gives $x'=-x$, so the pair $(A,B)$ is stabilisable. As $cv\ne0$ for $v\ne0$, the pair $(A,C)$ is detectable. The equation of [[ana.control.riccati]] is $2aP+c^2-P^2=0$. Its zeros are $a\pm\sqrt{a^2+c^2}$, and only the one with the plus sign is nonnegative. The feedback is $u=-Px$, and $x'=-\sqrt{a^2+c^2}\,x$.
+
+  *Step 2.* For $c=0$ and $a>0$ the least value is $0$, and the equation has the two nonnegative solutions $0$ and $2a$. The cost is $\int u^2\ge0$, and $u=0$ has the cost $0$. Its state is $e^{at}x_0$. The equation is $2aP-P^2=0$. For $P=0$ the feedback is $u=0$. For $P=2a$ it is $u=-2ax$, and $x'=-ax$. The pair $(A,C)$ is not detectable: $\lambda=a$ and $v=1$ satisfy $Av=\lambda v$ and $Cv=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.control.free-of-cost
+requires:
+- atom: ana.control.riccati
+  capability: apply
+  reason: For a positive state cost its assumptions hold.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $c\ne0$ the least value is $Px_0^2$ with $P=a+\sqrt{a^2+c^2}$.
+  title: The state costs something
+- id: s2
+  output: For $c=0$ and $a>0$ the least value is $0$, and the equation has the two nonnegative solutions $0$ and
+    $2a$.
+  title: The state is free of cost

@@ -1,0 +1,41 @@
+id: x.ana.control.two-pendulums.solution
+kind: solution
+cluster: ana-control
+status: draft
+title: Equal pendulums cannot be told apart
+gist: If the two frequencies agree, the difference of the two motions does not feel the push.
+body: |-
+  *The answer*
+
+  The system is controllable exactly if $\alpha_1\ne\alpha_2$. For $\alpha_1=\alpha_2$ the states that can be reached from $0$ are those with $y_1=y_2$ and $y_1'=y_2'$.
+
+  *The argument*
+
+  *Step 1.* If $\alpha_1\ne\alpha_2$, the system is controllable. Let $w=(w_1,w_2,w_3,w_4)$ be a complex row vector with $wA=\lambda w$ and $wB=0$. Here $wB=w_2+w_4$ and $wA=(-\alpha_1w_2,w_1,-\alpha_2w_4,w_3)$. So $w_1=\lambda w_2$ and $-\alpha_1w_2=\lambda w_1=\lambda^2w_2$, and in the same way $w_3=\lambda w_4$ and $-\alpha_2w_4=\lambda^2w_4$. With $w_4=-w_2$ we get $(\alpha_1-\alpha_2)w_2=0$. So $w_2=w_4=0$ and $w=0$. By [[ana.control.hautus]] the system is controllable.
+
+  *Step 2.* If $\alpha_1=\alpha_2=\alpha$, the states that can be reached from $0$ are the $(a,b,a,b)$ with $a,b\in\mathbb R$. We have $B=(0,1,0,1)^T$, $AB=(1,0,1,0)^T$ and $A^2B=-\alpha B$. So the column space of $(B,AB,A^2B,A^3B)$ is spanned by $B$ and $AB$. Now use [[ana.control.kalman]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.control.two-pendulums
+requires:
+- atom: ana.control.hautus
+  capability: apply
+  reason: Look for row vectors that do not see the control.
+- atom: ana.control.kalman
+  capability: apply
+  reason: The reachable states form the column space of one matrix.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\alpha_1\ne\alpha_2$, the system is controllable.
+  title: Different frequencies
+- id: s2
+  output: If $\alpha_1=\alpha_2=\alpha$, the states that can be reached from $0$ are the $(a,b,a,b)$ with $a,b\in\mathbb
+    R$.
+  title: Equal frequencies

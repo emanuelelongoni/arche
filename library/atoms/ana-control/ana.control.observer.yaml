@@ -1,0 +1,25 @@
+id: ana.control.observer
+kind: statement
+cluster: ana-control
+status: draft
+title: Observing a state through its output
+gist: 'Seeing is dual to steering: the same rank condition decides, and an estimate of the state can take the place
+  of the state.'
+body: |-
+  Let $C$ be a real $r\times n$ matrix, $r\ge1$. Of the state only the *output* $y(t)=Cx(t)$ is known. The pair $(A,C)$ is called *observable* if for some $T>0$ only $x_0=0$ satisfies $Ce^{tA}x_0=0$ for all $t\in[0,T]$. So for a known control the output on $[0,T]$ determines $x_0$.
+
+  (a) $(A,C)$ is observable if and only if $(A^T,C^T)$ is controllable. In this case the condition holds for every $T>0$.
+
+  (b) Let $(A,C)$ be observable. For every monic real polynomial $p$ of degree $n$ there is a real $n\times r$ matrix $L$ such that $A-LC$ has the characteristic polynomial $p$. Let $A-LC$ be stable, and let $\hat x$ be a solution of
+  $$\hat x'=A\hat x+Bu+L(y-C\hat x)$$
+  with any starting point. Then there are $c,\alpha>0$ that depend only on $A-LC$ with $|x(t)-\hat x(t)|\le ce^{-\alpha t}|x(0)-\hat x(0)|$ for $t\ge0$. One calls $\hat x$ an *observer*.
+
+  (c) Let $F$ be a real $m\times n$ matrix, and use the control $u=F\hat x$. Then $(x,\hat x)$ solves a linear system with $2n$ equations. Its characteristic polynomial is the product of those of $A+BF$ and $A-LC$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.poles
+  capability: read
+  reason: Know feedback and controllable pairs.

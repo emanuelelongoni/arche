@@ -1,0 +1,28 @@
+id: ana.control.bang-bang
+kind: statement
+cluster: ana-control
+status: draft
+title: Time-optimal controls
+gist: The fastest way to the origin uses the full force at almost all times when a certain function is not zero.
+body: |-
+  Let $b_1,\ldots,b_m$ be the columns of $B$, and let $x_0\in\mathbb R^n$, $x_0\ne0$.
+
+  (a) If some admissible control steers $x_0$ to $0$ in some time, then there is a least time $T_*>0$ in which this is possible.
+
+  (b) Let $u$ be an admissible control that steers $x_0$ to $0$ in the least time $T_*$. Then there is $\eta\in\mathbb R^n$, $\eta\ne0$, such that for each $i$ and almost all $t\in[0,T_*]$
+  $$u_i(t)=\begin{cases}1&\text{if }\eta^Te^{-tA}b_i>0,\\-1&\text{if }\eta^Te^{-tA}b_i<0.\end{cases}$$
+
+  (c) Suppose that $(A,b_i)$ is controllable for each $i$. Then the control in (b) is unique up to sets of measure $0$, and there are finitely many points of $[0,T_*]$ between which each $u_i$ is almost everywhere constant with the value $1$ or $-1$.
+
+  (d) If in (c) all eigenvalues of $A$ are real, then each $u_i$ changes its value at most $n-1$ times.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.reachable
+  capability: read
+  reason: Know admissible controls.
+- atom: ana.control.kalman
+  capability: read
+  reason: Know controllable pairs.

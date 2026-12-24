@@ -1,0 +1,52 @@
+id: ana.control.gramian.proof
+kind: proof
+cluster: ana-control
+status: draft
+title: A map and its adjoint
+gist: The map from controls to final states, followed after its adjoint, is the matrix W.
+body: |-
+  *The idea*
+
+  Controls form a Hilbert space, and the final state depends linearly on the control. Among all solutions of a linear equation the shortest one lies in the image of the adjoint map.
+
+  *The argument*
+
+  For a control $u$ let $\Lambda u=\int_0^Te^{(T-s)A}Bu(s)\,ds$. So $u$ steers $x_0$ to $x_1$ exactly if $\Lambda u=z$. For $y\in\mathbb R^n$ let $v_y(s)=B^Te^{(T-s)A^T}y$. Then for each control $u$
+  $$y^T\Lambda u=\int_0^Tv_y(s)^Tu(s)\,ds,\qquad\Lambda v_y=\int_0^Te^{(T-s)A}BB^Te^{(T-s)A^T}y\,ds=W_Ty.$$
+
+  *Step 1.* The set of all $\Lambda u$ is the set of all $W_Ty$, and the system is controllable in the time $T$ exactly if $W_T$ is invertible. As $\Lambda v_y=W_Ty$, the second set is contained in the first one. Let $y$ be perpendicular to all $W_Ty'$. Then $0=y^TW_Ty=\int_0^T|v_y|^2ds$. So $v_y=0$ almost everywhere, and $y^T\Lambda u=0$ for all $u$. So each $\Lambda u$ is perpendicular to the orthogonal complement of the image of $W_T$, and it lies in this image. If the system is controllable, all $x_1$ can be reached from $0$, so the image is $\mathbb R^n$. If the image is $\mathbb R^n$, then $\Lambda u=z$ has a solution for each $z$.
+
+  *Step 2.* If $W_T$ is invertible, then $u_*$ steers $x_0$ to $x_1$ with the energy $z^TW_T^{-1}z$, and every other control that does so has the energy that is stated. Let $y=W_T^{-1}z$. Then $u_*=v_y$, so $\Lambda u_*=z$ and $\int|u_*|^2=y^T\Lambda v_y=y^Tz=z^TW_T^{-1}z$. If also $\Lambda u=z$, then $\int u_*^T(u-u_*)=y^T\Lambda(u-u_*)=0$. So $\int|u|^2=\int|u_*|^2+\int|u-u_*|^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.control.gramian
+requires:
+- atom: ana.control.system
+  capability: apply
+  reason: The final state is given by an integral.
+- atom: ana.ode.exponential
+  capability: apply
+  reason: The transposed exponential is the exponential of the transposed matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set of all $\Lambda u$ is the set of all $W_Ty$, and the system is controllable in the time $T$ exactly
+    if $W_T$ is invertible.
+  title: States that can be reached
+- id: s2
+  output: If $W_T$ is invertible, then $u_*$ steers $x_0$ to $x_1$ with the energy $z^TW_T^{-1}z$, and every other
+    control that does so has the energy that is stated.
+  title: The least energy
+  after:
+  - s1
+hypotheses:
+- hypothesis: $W_T$ is invertible
+  used_in:
+  - s2
+  note: Otherwise some states cannot be reached.

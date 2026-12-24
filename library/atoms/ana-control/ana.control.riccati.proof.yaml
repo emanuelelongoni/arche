@@ -1,0 +1,68 @@
+id: ana.control.riccati.proof
+kind: proof
+cluster: ana-control
+status: draft
+title: Let the time go to infinity
+gist: The least costs for longer and longer times increase to a limit, and the limit solves the equation.
+body: |-
+  *The argument*
+
+  Let $Q=C^TC$, and let $S$ be the function of [[ana.control.regulator]] for $Q$, $R$ and $M=0$.
+
+  *Step 1.* The limit $P=\lim_{T\to\infty}S(T)$ exists, is symmetric and positive semidefinite, and solves the equation in (a). By [[ana.control.regulator]] $x_0^TS(T)x_0$ is the least value of $\int_0^T(|Cx|^2+u^TRu)dt$. For $T\le T'$ the restriction of a control on $[0,T']$ to $[0,T]$ does not cost more. So $x_0^TS(T)x_0$ increases with $T$. Let $A+BF$ be stable. The control $u=Fx$ with $x'=(A+BF)x$ has a cost of at most $c|x_0|^2$ on $[0,\infty)$ by [[ana.ode.stability]]. So $x_0^TS(T)x_0\le c|x_0|^2$, and the limit exists for each $x_0$. The entries of a symmetric matrix are combinations of values of its quadratic form. So $S(T)$ converges to a matrix $P$. Let $\Phi(S)$ be the right side of the differential equation. Then $S(T+1)-S(T)=\int_T^{T+1}\Phi(S(\tau))d\tau$. For $T\to\infty$ this gives $0=\Phi(P)$.
+
+  *Step 2.* If $P$ is a symmetric positive semidefinite solution of the equation and $K=R^{-1}B^TP$, then $A-BK$ is stable. The equation can be written as
+  $$(A-BK)^TP+P(A-BK)+C^TC+K^TRK=0.$$
+  Let $(A-BK)v=\lambda v$ with $v\in\mathbb C^n$, $v\ne0$. Multiply by the conjugate $\bar v^T$ from the left and by $v$ from the right:
+  $$2\operatorname{Re}\lambda\;\bar v^TPv+|Cv|^2+\overline{(Kv)}^TR\,(Kv)=0.$$
+  If $\operatorname{Re}\lambda\ge0$, all three terms are nonnegative. So $Cv=0$ and $Kv=0$, and $Av=\lambda v$. This contradicts the assumption that $(A,C)$ is detectable.
+
+  *Step 3.* For each symmetric positive semidefinite solution $P'$ the feedback $u=-K'x$ with $K'=R^{-1}B^TP'$ has the cost $x_0^TP'x_0$; so $P'=P$ for the limit $P$, and $x_0^TPx_0$ is the least cost. The constant function $P'$ solves the differential equation with $M=P'$. So by [[ana.control.regulator]] for every control
+  $$\int_0^T\bigl(|Cx|^2+u^TRu\bigr)dt+x(T)^TP'x(T)=x_0^TP'x_0+\int_0^T(u+K'x)^TR(u+K'x)dt.$$
+  For $u=-K'x$ the last integral is $0$, and $x(T)\to0$ by the second step. So $J(u)=x_0^TP'x_0$. Every $u$ satisfies $J(u)\ge x_0^TS(T)x_0$ for all $T$, so $J(u)\ge x_0^TPx_0$. In particular $x_0^TP'x_0\ge x_0^TPx_0$. Now use the control $u=-Kx$ that belongs to $P$ in the formula above. Its state tends to $0$, so $x_0^TPx_0=J(u)\ge x_0^TP'x_0$. So the two quadratic forms are equal, and $P'=P$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.control.riccati
+requires:
+- atom: ana.control.regulator
+  capability: apply
+  reason: Its solution with final cost zero gives the least costs for finite times, and its formula holds for constant
+    solutions.
+- atom: ana.ode.stability
+  capability: apply
+  reason: Solutions for a stable matrix decay exponentially.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The limit $P=\lim_{T\to\infty}S(T)$ exists, is symmetric and positive semidefinite, and solves the equation
+    in (a).
+  title: The limit solves the equation
+- id: s2
+  output: If $P$ is a symmetric positive semidefinite solution of the equation and $K=R^{-1}B^TP$, then $A-BK$ is
+    stable.
+  title: Every solution stabilises
+- id: s3
+  output: For each symmetric positive semidefinite solution $P'$ the feedback $u=-K'x$ with $K'=R^{-1}B^TP'$ has
+    the cost $x_0^TP'x_0$; so $P'=P$ for the limit $P$, and $x_0^TPx_0$ is the least cost.
+  title: Least cost and uniqueness
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $(A,B)$ is stabilisable
+  used_in:
+  - s1
+  note: So the costs stay bounded.
+- hypothesis: $(A,C)$ is detectable
+  used_in:
+  - s2
+  note: Otherwise the control $0$ can be free of cost although the state grows.
+- hypothesis: $R$ is positive definite
+  used_in:
+  - s1
+  - s2
+  - s3

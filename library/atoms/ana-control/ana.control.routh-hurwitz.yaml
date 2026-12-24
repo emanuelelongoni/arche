@@ -1,0 +1,27 @@
+id: ana.control.routh-hurwitz
+kind: statement
+cluster: ana-control
+status: draft
+title: Stability read off from the coefficients
+gist: One step of a division with parity lowers the degree of a polynomial and does not change whether all its zeros
+  lie in the left half-plane.
+body: |-
+  A real polynomial is called *stable* if it is not $0$ and all its complex zeros have negative real parts. So a matrix is stable if and only if its characteristic polynomial is. Let $n\ge2$ and
+  $$p(X)=a_0X^n+a_1X^{n-1}+\cdots+a_n,\qquad a_0>0,$$
+  with real numbers $a_i$, and $a_i=0$ for $i>n$.
+
+  (a) If $p$ is stable, then all $a_i$ are positive.
+
+  (b) If $a_1>0$, let
+  $$q(X)=p(X)-\frac{a_0}{a_1}\bigl(a_1X^n+a_3X^{n-2}+a_5X^{n-4}+\cdots\bigr).$$
+  This polynomial has the degree $n-1$ and the first coefficient $a_1$. Then $p$ is stable if and only if $q$ is stable. (Routh)
+
+  (c) The polynomial $X^2+aX+b$ is stable if and only if $a,b>0$. The polynomial $X^3+aX^2+bX+c$ is stable if and only if $a,c>0$ and $ab>c$. The polynomial $X^4+aX^3+bX^2+cX+d$ is stable if and only if $a,c,d>0$ and $abc>c^2+a^2d$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.system
+  capability: read
+  reason: Know stable matrices.

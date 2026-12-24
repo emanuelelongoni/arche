@@ -1,0 +1,46 @@
+id: ana.control.rocket.proof
+kind: proof
+cluster: ana-control
+status: draft
+title: Two parabolas
+gist: At most one change of the control is possible, and two equations determine when it happens.
+body: |-
+  *The argument*
+
+  Here $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $b=\begin{pmatrix}0\\1\end{pmatrix}$. We have $Ab=\begin{pmatrix}1\\0\end{pmatrix}$, so $(A,b)$ is controllable. The only eigenvalue is $0$.
+
+  *Step 1.* If $(x_0,v_0)$ can be steered to $(0,0)$ by an admissible control, the control with the least time is unique, has the values $1$ and $-1$ and changes its value at most once. This is [[ana.control.bang-bang]] with $n=2$.
+
+  *Step 2.* The control is the one given in (b). Let $u=\varepsilon$ for the time $t_1\ge0$ and then $u=-\varepsilon$ for the time $t_2\ge0$, with $\varepsilon=\pm1$. First let $\varepsilon=-1$. The final velocity is $v_0-t_1+t_2$, and if it is $0$, the final place is
+  $$x_0+v_0t_1-\tfrac12t_1^2-\tfrac12t_2^2.$$
+  With $t_1=v_0+t_2$ this is $x_0+\frac12v_0^2-t_2^2$. So such a control steers to $(0,0)$ exactly if $x_0+\frac12v_0^2\ge0$, $t_2=\sqrt{x_0+\frac12v_0^2}$ and $t_1=v_0+t_2\ge0$. For $v_0\ge0$ this is possible exactly if $x_0\ge-\frac12v_0^2$. For $v_0<0$ the condition $t_2\ge-v_0$ means $x_0\ge\frac12v_0^2$. In both cases the condition is $x_0\ge-\frac12v_0|v_0|$. For $\varepsilon=1$ exchange the signs of $x_0$, $v_0$ and $u$: the condition is $x_0\le-\frac12v_0|v_0|$. So one of the two is possible for each starting point, and the optimal control exists. If the inequality is strict, only one of the two is possible, and it is the optimal control by the first step. If $x_0=-\frac12v_0|v_0|$, then $x_0+\frac12v_0^2$ is $0$ for $v_0>0$ and $v_0^2$ for $v_0<0$. So one of the two times is $0$ in both descriptions, and both give the same control. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.control.rocket
+requires:
+- atom: ana.control.bang-bang
+  capability: apply
+  reason: The optimal control exists, is unique and changes at most once.
+- atom: ana.control.kalman
+  capability: apply
+  reason: The pair is controllable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $(x_0,v_0)$ can be steered to $(0,0)$ by an admissible control, the control with the least time is
+    unique, has the values $1$ and $-1$ and changes its value at most once.
+  title: The form of the control
+- id: s2
+  output: The control is the one given in (b).
+  title: The two times
+  after:
+  - s1
+hypotheses:
+- hypothesis: $|u|\le1$
+  used_in:
+  - s1
+  - s2

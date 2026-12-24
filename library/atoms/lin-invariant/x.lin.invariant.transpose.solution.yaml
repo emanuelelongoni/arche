@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* If $1+1\ne0$, the eigenspaces have the dimensions $\frac{n(n+1)}2$ and $\frac{n(n-1)}2$, and there is a basis of eigenvectors. For $\lambda=1$ the entries on and above the diagonal can be chosen, and the others are determined. For $\lambda=-1$ the diagonal entries satisfy $x=-x$, so they are $0$, and the entries above the diagonal can be chosen. Both numbers are positive for $n\ge2$, and their sum is $n^2$.
 
-  *Step 3.* If $1+1=0$, the only eigenvalue is $1$, and there is no basis of eigenvectors. Here $-1=1$, and the eigenspace consists of the symmetric matrices, of dimension $\frac{n(n+1)}2<n^2$.
+  *Step 3.* If $1+1=0$, the only eigenvalue is $1$, and there is no basis of eigenvectors. Here $-1=1$, and the eigenspace consists of the symmetric matrices. Their dimension was counted in step 2 without using $1+1\ne0$. It is $\frac{n(n+1)}2<n^2$.
 
   *Step 4.* In every field $\operatorname{tr}T=n$ and $\det T=(-1)^{n(n-1)/2}$. Take the basis of the matrices $E_{ij}$ with a single $1$. The operator $T$ keeps the $n$ matrices $E_{ii}$ and exchanges $E_{ij}$ with $E_{ji}$. So the diagonal of its matrix contains $n$ ones and otherwise zeros. The matrix arises from the identity matrix by $\frac{n(n-1)}2$ exchanges of two columns. $\blacksquare$
 source:
@@ -54,6 +54,14 @@ steps:
   title: The case in which they agree
   after:
   - s1
+  - s2
 - id: s4
   output: In every field $\operatorname{tr}T=n$ and $\det T=(-1)^{n(n-1)/2}$.
   title: Trace and determinant
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Matrices.lean
+  declaration: Arche.Lessons.First.L2Invariant.Matrices.transposing
+  scope: Both cases with all eigenvalues, the dimensions and the answer on a basis of eigenvectors, and the trace
+    and the determinant, for every field and every n ≥ 2. The dimensions come from the entries that can be chosen,
+    and the determinant from n(n-1)/2 successive exchanges of two columns of the identity matrix. That trace and
+    determinant do not depend on the basis is taken from Mathlib.

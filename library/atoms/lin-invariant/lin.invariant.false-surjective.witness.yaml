@@ -3,7 +3,7 @@ kind: witness
 cluster: lin-invariant
 status: draft
 title: Multiplying a polynomial by its variable
-gist: No nonzero polynomial is sent to zero, but no constant is reached.
+gist: No nonzero polynomial is sent to zero, but no nonzero constant is reached.
 body: |-
   Let $V=K[t]$ and $T(f)=tf$. Take $\lambda=0$. The constant polynomial $1$ is not of the form $tf$, so $T$ is not surjective and not bijective. But $tf=0$ implies $f=0$, so $0$ is not an eigenvalue.
 
@@ -22,3 +22,10 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Basics.lean
+  declaration: Arche.Lessons.First.L2Invariant.Basics.false_surjective
+  scope: 'Over every field K, multiplication by t on K[t]: 1 is not reached, the map is not surjective, T - 0 is
+    not bijective, the kernel is 0 and 0 is not an eigenvalue. Also the true statement: eigenvalue = not injective
+    in every dimension, and the claim itself in finite dimension. The remark on the spectrum in analysis is not
+    formalised.'

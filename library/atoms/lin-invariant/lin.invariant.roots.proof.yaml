@@ -8,7 +8,7 @@ gist: An eigenvector is a vector that the shifted operator sends to zero, and in
 body: |-
   *The argument*
 
-  *Step 1.* The matrices $A$ and $A'$ of $T$ in two bases have the same characteristic polynomial. If $P$ is the matrix whose columns are the coordinates of the second basis in the first, then $A'=P^{-1}AP$. In the ring of matrices over $K[t]$ we have $tI-A'=P^{-1}(tI-A)P$. So $\det(tI-A')=\det(P^{-1})\det(tI-A)\det(P)=\det(tI-A)$.
+  *Step 1.* The matrices $A$ and $A'$ of $T$ in two bases have the same characteristic polynomial. If $P$ is the matrix whose columns are the coordinates of the second basis in the first, then $A'=P^{-1}AP$, because $P$ turns the second coordinates of a vector into the first. In the ring of matrices over $K[t]$ we have $tI-A'=P^{-1}(tI-A)P$. So $\det(tI-A')=\det(P^{-1})\det(tI-A)\det(P)=\det(tI-A)$.
 
   *Step 2.* For $\lambda\in K$ the four conditions in (b) are equivalent. That $\lambda$ is an eigenvalue means that some $v\ne0$ satisfies $Tv=\lambda v$, that is, $(T-\lambda)v=0$. This says that $T-\lambda$ is not injective. Since $V$ has finite dimension, $T-\lambda$ is injective exactly when it is surjective. So both fail together, and they fail exactly when the matrix $A-\lambda I$ of $T-\lambda$ is not invertible. Over a field this means $\det(A-\lambda I)=0$. Finally $\chi_T(\lambda)=\det(\lambda I-A)=(-1)^n\det(A-\lambda I)$.
 
@@ -55,3 +55,11 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Basics.lean
+  declaration: Arche.Lessons.First.L2Invariant.Basics.roots
+  scope: Parts (a), (b) and (c) for an operator on a space of finite dimension n ≥ 0, with T.charpoly of Mathlib
+    as the name of the common polynomial of all matrices of T. The conjugation of tI - A over K[t], the passage
+    through the matrix of T - λ and the count of roots follow the prose; injective = surjective in finite dimension,
+    the determinant test for an invertible matrix and the bound for the number of roots are taken from Mathlib,
+    as known.

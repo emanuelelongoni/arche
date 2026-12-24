@@ -9,11 +9,11 @@ body: |-
 
   *Where the argument breaks*
 
-  The equations $Sv=\lambda v$ and $Tw=\mu w$ speak about two different vectors. They can be added only if $v=w$.
+  The equations $Sv=\lambda v$ and $Tw=\mu w$ speak about two different vectors. To add them one needs one vector that is an eigenvector of both. If $v$ and $w$ are not multiples of each other, the equations say nothing about $S+T$ at any common vector.
 
   *What is true*
 
-  If $v$ is an eigenvector of both, then $(S+T)v=(\lambda+\mu)v$. If $V$ has a basis whose vectors are eigenvectors of both $S$ and $T$, every eigenvalue of $S+T$ is a sum of an eigenvalue of $S$ and one of $T$. But not every such sum occurs. The traces can always be added.
+  If $v$ is an eigenvector of both, then $(S+T)v=(\lambda+\mu)v$. If $V$ has a basis whose vectors are eigenvectors of both $S$ and $T$, every eigenvalue of $S+T$ is a sum of an eigenvalue of $S$ and one of $T$. But not every such sum occurs. In finite dimension the traces can always be added.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -28,3 +28,10 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Existence.lean
+  declaration: Arche.Lessons.First.L2Invariant.Existence.false_sum
+  scope: 'The two maps on K² over any field K, with the claim refuted. Also formalised, from "What is true": a common
+    eigenvector, a common basis of eigenvectors (any index set), a pair with a common basis for which one sum does
+    not occur (the two projections to the axes), and the sum of traces in finite dimension. The remark that the
+    two equations can be added only if v = w is not formalised.'

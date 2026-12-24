@@ -7,7 +7,7 @@ gist: Real polynomials split into factors of degree one and two, and these give 
 body: |-
   *The argument*
 
-  *Step 1.* There are a vector $v\ne0$ and real polynomials $p_1,\ldots,p_m$, $m\ge1$, each monic of degree $1$ or $2$, with $p_1(T)p_2(T)\cdots p_m(T)v=0$. Take any $v\ne0$. The $n+1$ vectors $v,Tv,\ldots,T^nv$ are dependent, so $f(T)v=0$ for a real polynomial $f\ne0$. It is not constant, since $v\ne0$. Over the real numbers $f$ is a constant times a product of monic factors of degree $1$ and $2$. This follows from [[ana.complex.fundamental-algebra]]: the roots of $f$ that are not real come in pairs $z,\bar z$, and $(t-z)(t-\bar z)$ has real coefficients.
+  *Step 1.* There are a vector $v\ne0$ and real polynomials $p_1,\ldots,p_m$, $m\ge1$, each monic of degree $1$ or $2$, with $p_1(T)p_2(T)\cdots p_m(T)v=0$. Take any $v\ne0$. The $n+1$ vectors $v,Tv,\ldots,T^nv$ are dependent, so $f(T)v=0$ for a real polynomial $f\ne0$. It is not constant, since $v\ne0$. Over the real numbers $f$ is a constant times a product of monic factors of degree $1$ and $2$. This follows from [[ana.complex.fundamental-algebra]]: if $z$ is a root that is not real, so is $\bar z$, and $(t-z)(t-\bar z)$ has real coefficients. Divide $f$ by it and repeat with the quotient.
 
   *Step 2.* There are a vector $w\ne0$ and one of the factors $p$ with $p(T)w=0$. Apply $p_m(T)$, then $p_{m-1}(T)$, and so on to $v$. At the beginning the vector is not $0$ and at the end it is $0$. Take the last vector that is not $0$ and the factor that is applied next.
 
@@ -65,3 +65,10 @@ hypotheses:
 - hypothesis: $n$ is odd, in (b).
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Existence.lean
+  declaration: Arche.Lessons.First.L2Invariant.Existence.real
+  scope: 'Parts (a) and (b), with the invariant line in (b). The proof follows the four steps: the relation, monic
+    real factors of degree 1 and 2 obtained from a complex root and its conjugate, the last nonzero vector, the
+    span of w and Tw, and the intermediate value theorem for the characteristic polynomial. That its roots are eigenvalues,
+    and that the complex numbers are algebraically closed, are taken from Mathlib, as the prose cites them.'

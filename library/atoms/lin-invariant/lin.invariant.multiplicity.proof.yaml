@@ -16,15 +16,18 @@ body: |-
 
   *Step 4.* We have $d_1+\cdots+d_k=n$ exactly when $\chi_T$ is a product of linear factors over $K$ and $d_i=m_i$ for every $i$. By step 1 and since $\prod_i(t-\lambda_i)^{m_i}$ divides $\chi_T$,
   $$d_1+\cdots+d_k\le m_1+\cdots+m_k\le n.$$
-  The first sign is an equality exactly when $d_i=m_i$ for every $i$. The second is one exactly when $\chi_T=\prod_i(t-\lambda_i)^{m_i}$, because both polynomials are monic.
+  The first sign is an equality exactly when $d_i=m_i$ for every $i$. The second is one exactly when $\chi_T=\prod_i(t-\lambda_i)^{m_i}$, because both polynomials are monic. This holds exactly when $\chi_T$ is a product of factors $t-\lambda$ with $\lambda\in K$, because each such $\lambda$ is a root of $\chi_T$ and so one of the $\lambda_i$ by [[lin.invariant.roots]].
 
-  *Step 5.* If $T$ has $n$ different eigenvalues, $V$ has a basis of eigenvectors. Then $k=n$ and every $d_i\ge1$, so $d_1+\cdots+d_k\ge n$. By step 2 the sum is $n$, and step 3 applies. $\blacksquare$
+  *Step 5.* If $T$ has $n$ different eigenvalues, $V$ has a basis of eigenvectors. Then $k\ge n$ and every $d_i\ge1$, so $d_1+\cdots+d_k\ge n$. By step 2 the sum is $n$, and step 3 applies. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 proves: lin.invariant.multiplicity
 requires:
+- atom: lin.invariant.roots
+  capability: apply
+  reason: Recognise every root of the characteristic polynomial in the field as an eigenvalue.
 - atom: lin.invariant.blocks
   capability: apply
   reason: See that the polynomial of the restriction to an eigenspace divides the whole one.
@@ -73,3 +76,11 @@ hypotheses:
   - s1
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Multiplicity.lean
+  declaration: Arche.Lessons.First.L2Invariant.Multiplicity.multiplicity
+  scope: Parts (a) to (d) for an operator on a finite-dimensional space over any field, given a list of its different
+    eigenvalues; that such a list exists is a lemma in the file. The five steps follow the prose; the factorisation
+    of the characteristic polynomial along an invariant subspace, the independence of eigenvectors for different
+    eigenvalues, and the fact that eigenvalues are the roots are taken from the libraries. The last fact is needed
+    in step 4, where the prose does not cite it.

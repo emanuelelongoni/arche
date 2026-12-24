@@ -9,7 +9,7 @@ body: |-
 
   *Step 1.* $U$ is invariant exactly when the matrix has a block of zeros in the rows $k+1,\ldots,n$ and the columns $1,\ldots,k$. The column $j$ holds the coordinates of $Tb_j$. For $j\le k$ the entries in the rows after $k$ are $0$ exactly when $Tb_j\in U$. And $T$ sends all of $U$ into $U$ exactly when it sends the spanning vectors $b_1,\ldots,b_k$ into $U$.
 
-  *Step 2.* If $U$ is invariant, $A$ is the matrix of $T|_U$ and $D$ is the matrix of $\overline T$. For $j\le k$ we have $Tb_j=\sum_{i\le k}a_{ij}b_i$, which is the first claim. The classes of $b_{k+1},\ldots,b_n$ form a basis of $V/U$. For $j>k$ the vector $Tb_j$ is a combination of all basis vectors. In $V/U$ the terms with $b_1,\ldots,b_k$ become $0$, and the coefficients that remain are the entries of $D$.
+  *Step 2.* If $U$ is invariant, $A$ is the matrix of $T|_U$ and $D$ is the matrix of $\overline T$. For $j\le k$ we have $Tb_j=\sum_{i\le k}a_{ij}b_i$, which is the first claim. The classes of $b_{k+1},\ldots,b_n$ form a basis of $V/U$: they span it because the classes of $b_1,\ldots,b_k$ are $0$, and a combination of $b_{k+1},\ldots,b_n$ that lies in $U$ has all coefficients $0$, because $b_1,\ldots,b_n$ are independent. For $j>k$ the vector $Tb_j$ is a combination of all basis vectors. In $V/U$ the terms with $b_1,\ldots,b_k$ become $0$, and the coefficients that remain are the entries of $D$.
 
   *Step 3.* If $U$ is invariant, then $\chi_T=\chi_{T|_U}\chi_{\overline T}$. The matrix $tI$ minus the matrix of $T$ has the diagonal blocks $tI-A$ and $tI-D$ and a block of zeros in the lower left corner. By [[lin.exterior.block-triangular]] its determinant is the product. The same rule for the matrix of $T$ gives the product of the determinants, and the sum of the diagonal entries is the sum over both blocks.
 
@@ -61,3 +61,10 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Basics.lean
+  declaration: Arche.Lessons.First.L2Invariant.Basics.blocks
+  scope: Parts (a), (b) with determinant and trace, (c), and the last remark that every subspace is the span of
+    the first vectors of some basis. The basis has n = k + m vectors, so that k ≤ n is built in; the bases of U
+    and of V/U are the ones of the statement. The columns, the blocks of tI minus the matrix and the roots follow
+    the prose; the determinant of a block triangular matrix is taken from Mathlib, as the prose cites it.

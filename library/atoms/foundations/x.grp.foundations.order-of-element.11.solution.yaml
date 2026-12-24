@@ -3,9 +3,9 @@ kind: solution
 cluster: foundations
 status: draft
 body: |-
-  Let $x \in G$. By [[grp.foundations.order-of-conjugate]], $|x t x^{-1}| = |t| = 2$, so $x t x^{-1}$ is an involution. The only involution is $t$, so $x t x^{-1} = t$, and multiplying on the right by $x$ gives $xt = tx$. So $t$ lies in the centre of $G$ ([[grp.cosets.centre]]). $\blacksquare$
+  Let $x \in G$. The element $x t x^{-1}$ has the same order as $t$ ([[grp.foundations.order-of-conjugate]]), so it is an involution. The only involution is $t$, so $x t x^{-1} = t$, and multiplying on the right by $x$ gives $xt = tx$. So $t$ commutes with every element of $G$. $\blacksquare$
 
-  The same argument shows more: if $G$ has exactly one element of some order $d$, that element commutes with everything. Examples of a unique involution: $-1$ in the non-zero reals under multiplication, $-1$ in the quaternion group [[grp.zoo.q8]], and the residue $n/2$ modulo an even $n$ under addition.
+  Examples of groups with exactly one involution: the non-zero reals under multiplication, with $-1$; the quaternion group $\lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$, with $-1$; the residues modulo an even $n$ under addition, with $n/2$.
 source:
   path: lessons/groups/foundations/04-order-of-element.md
   first: 655

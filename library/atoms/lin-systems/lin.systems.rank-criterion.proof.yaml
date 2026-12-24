@@ -1,0 +1,66 @@
+id: lin.systems.rank-criterion.proof
+kind: proof
+cluster: lin-systems
+status: draft
+title: One more column spans the same space or one dimension more
+gist: The new image is spanned by the old one and the right side.
+body: |-
+  *The idea*
+
+  The rank is the dimension of the space that the columns span. A new column that lies in this space changes nothing, and one that lies outside adds one dimension.
+
+  *The argument*
+
+  *Step 1.* If $U$ is the image of $A$, then the image of $(A\mid b)$ is the set of all $u+tb$ with $u\in U$ and $t\in K$. Indeed a column of length $n+1$ consists of a column $v\in K^n$ and a last entry $t$, and $(A\mid b)$ sends it to $Av+tb$.
+
+  *Step 2.* If $Av=b$ has a solution, then $(A\mid b)$ and $A$ have the same rank. In this case $b\in U$, so every $u+tb$ lies in $U$. The two images are the same space.
+
+  *Step 3.* If $Av=b$ has no solution, then the rank of $(A\mid b)$ is one more than the rank of $A$. Let $u_1,\ldots,u_r$ be a basis of $U$. The vectors $u_1,\ldots,u_r,b$ span the new image by the first step. They are independent: in a relation $c_1u_1+\cdots+c_ru_r+tb=0$ the coefficient $t$ is $0$, since otherwise dividing by $t$ would put $b$ into $U$, and then all $c_i$ are $0$ because the $u_i$ are independent. So the new image has dimension $r+1$. The second and third step cover all cases and prove (a) and (b). $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/elimination.yaml
+  original: true
+references: []
+proves: lin.systems.rank-criterion
+requires:
+- atom: lin.systems.rank
+  capability: apply
+  reason: Turn a basis of an image into a rank.
+- atom: lin.systems.system
+  capability: apply
+  reason: Say that $b$ has a solution exactly when it lies in the image of $A$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $U$ is the image of $A$, then the image of $(A\mid b)$ is the set of all $u+tb$ with $u\in U$ and $t\in
+    K$.
+  title: Find the new image
+- id: s2
+  output: If $Av=b$ has a solution, then $(A\mid b)$ and $A$ have the same rank.
+  title: The right side is reached
+  after:
+  - s1
+- id: s3
+  output: If $Av=b$ has no solution, then the rank of $(A\mid b)$ is one more than the rank of $A$.
+  title: The right side is not reached
+  after:
+  - s1
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s3
+- hypothesis: The matrix has finitely many rows and columns.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/LinearSystems/RankCriterion.lean
+  declaration: Arche.Lessons.LinearSystems.RankCriterion.rankCriterion
+  scope: 'Parts (a) and (b) for every m by n matrix over a field, m and n possibly 0; the rank is the dimension
+    of the image, and (A|b) is the matrix with b as its last column. The three steps are the lemmas newImage, reached
+    and notReached: the new image is the set of all u + tb; it equals the old one if b is reached; otherwise a basis
+    of the old image together with b is shown to span the new image and to be independent, by the division by t
+    of the text. Nothing is left out.'

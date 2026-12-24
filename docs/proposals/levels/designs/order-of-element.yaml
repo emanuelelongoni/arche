@@ -13,6 +13,7 @@ readings:
   - id: come-back
     question: When do the powers of an element come back?
     role: spine
+    exists: dev.grp.foundations.order-of-power.come-back
     answer: >-
       Either never, and then all powers are different and the order is infinite, or for the first time after $n$
       steps. Then $n$ is the order, $g^i = g^j$ exactly when $n$ divides $i - j$, and the order of $g^k$ is
@@ -46,6 +47,7 @@ readings:
   - id: divides
     question: Why does the order of an element divide the order of a finite group?
     role: spine
+    exists: dev.grp.foundations.order-divides-group-order.circles
     answer: >-
       Multiplying by $g$ moves the elements of a finite group round in circles. Every circle has $|g|$ elements,
       because $g^k x = x$ happens only when $g^k = e$, wherever one starts. So the circles cut the group into parts of
@@ -74,6 +76,7 @@ readings:
   - id: commuting
     question: What is the order of a product of commuting elements?
     role: spine
+    exists: dev.grp.foundations.order-of-commuting-product.two-orders
     answer: >-
       If the orders are finite, $m$ and $n$, it divides $\operatorname{lcm}(m,n)$ and is a multiple of
       $\operatorname{lcm}(m,n)/\gcd(m,n)$. If $m$ and $n$ have no common factor, it is $mn$. In general it can be
@@ -108,6 +111,7 @@ readings:
   - id: pieces
     question: How is an element made from pieces of prime power order?
     role: spine
+    exists: dev.grp.foundations.primary-factorisation-of-element.one-prime-each
     answer: >-
       In one way only. If the order of $g$ is a product of factors that are coprime in pairs, then $g$ is a product of
       commuting elements with these orders, and there is no second choice. The pieces are powers of $g$. So most
@@ -136,6 +140,7 @@ readings:
   - id: pairs
     question: Why do elements of order two decide a parity?
     role: spine
+    exists: dev.grp.foundations.even-order-has-involution.left-alone
     answer: >-
       In a finite group put every element together with its inverse. Only the elements with $x^2 = e$ stay alone. So
       their number is even or odd as $|G|$ is, and since $e$ is one of them, a group of even order has an element of
@@ -171,6 +176,7 @@ readings:
   - id: small-exponents
     question: Which rules for powers make a group abelian?
     role: tangent
+    exists: dev.grp.foundations.exponent-two-abelian.which-rules
     answer: >-
       If every element is its own inverse, or if $(ab)^2 = a^2b^2$ always holds, the group is abelian. The third power
       is weaker: there are groups in which $x^3 = e$ for all $x$ and which are not abelian. If $(ab)^n = a^nb^n$ holds

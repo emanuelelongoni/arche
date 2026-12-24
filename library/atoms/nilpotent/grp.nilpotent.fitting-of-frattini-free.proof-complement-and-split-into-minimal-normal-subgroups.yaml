@@ -159,3 +159,22 @@ source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 588
   last: 588
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FittingActions.lean
+  declaration: Arche.Lessons.Nilpotent.FittingActions.complementAndSplitIntoMinimalNormalSubgroups
+  scope: 'Proves all four parts by the six steps of the atom: part 1 for a finite group with trivial Frattini subgroup,
+    parts 2 to 4 under the further hypothesis that G is solvable. MinimalNormal and socle are defined in the file
+    as in the quoted atoms. Step 1: derivedInFrattini and frattiniNormal are proofs in the file of the quoted grp.nilpotent.wielandt-derived-in-frattini
+    (the part used) and part 2 of grp.nilpotent.frattini-of-normal-subgroup; hence F'' ≤ Φ(F) ≤ Φ(G) = 1. Step 2:
+    minimalNormalOfSolvable (repository, FittingSolvable) for the commutativity of a minimal normal subgroup, normalJoin
+    for the normality of the socle, le_fittingSubgroup. Step 3: complemented, a proof in the file of the quoted
+    grp.nilpotent.abelian-normal-complemented by a minimal supplement. Step 4, the core step: intersectionNormal
+    shows F ∩ K is normalised by K and centralised by the socle, hence normal in G = SK; minimalNormalBelow (repository)
+    gives a minimal normal subgroup inside it, which lies in the socle and in K, against S ∩ K = 1. Step 5: splitJoin
+    through the repository certificate dedekindLaw gives F = S(F ∩ K) = S; socleFactors, a proof in the file of
+    part 2 of the quoted grp.series.socle, gives a finite independent family of minimal normal subgroups generating
+    the socle (independent normal subgroups generating F is the internal direct product, stated as iSupIndep and
+    a supremum); elementary proves in the file that each is killed by a prime p and has order a power of p, completing
+    the quoted grp.solvable.minimal-normal-elementary-abelian. Step 6: fitting_self_centralising, actionKernel and
+    induced, as in the proof of the embedding theorem. The older fitting_of_frattini_free (part 1, through Sylow
+    subgroups) is not used. The examples S_4, Q_8 and C_4 are not formalised.'

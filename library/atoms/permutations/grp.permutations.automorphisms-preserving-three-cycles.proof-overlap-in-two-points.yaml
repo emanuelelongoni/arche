@@ -184,3 +184,17 @@ source:
   first: 787
   last: 787
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/AutPreservingThreeCycles.lean
+  declaration: Arche.Lessons.Permutations.AutPreservingThreeCycles.overlapInTwoPoints
+  scope: 'Proves both cases over Fin n, automorphisms of the alternating group for n at least 3 and of the symmetric
+    group for n at least 4, with uniqueness for n at least 4, by the steps of the atom in order; the points 1, 2
+    of the prose are 0, 1 in Fin n. A 3-cycle is handled as Triple u a b c, recording its three successive images
+    and that it fixes every other point. Step 1 is overlap with oriented, fiveOrder, oppositeOrder and sameOrder,
+    which compute the order of the product for no, one, three and two common points, in both directions. Step 2,
+    the core step, is commonPair with twoInside, further and starFive, the orders being transported inside onAlternating:
+    the unwanted pattern confines the triple product to four points, against the order 5 of the product of three
+    of the original cycles. Step 3 is relabel and the block agree of onAlternating. Step 4 is fixedPair, the quoted
+    generation of the alternating group by the cycles through a fixed pair, proved here from Equiv.Perm.closure_three_cycles_eq_alternating,
+    with the subgroup of agreement in onAlternating. Step 5 is extend, through AutOfSn.centralizerAlternatingEqBot.
+    Step 6 is unique, through the same theorem. No step is left out.'

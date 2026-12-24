@@ -118,3 +118,18 @@ references:
 source:
   path: library/migration/source/blueprint/grp.free.yaml
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Free/DirectlyIndecomposable.lean
+  declaration: Arche.Lessons.Free.DirectlyIndecomposable.abelianNormalTrivial
+  scope: 'Follows the four steps in order, each a commented block of the one proof. Step 1: the quoted fact that
+    an abelian subgroup of a free group is cyclic (grp.free.abelian-subgroups-cyclic) is taken from Mathlib as the
+    Nielsen-Schreier instance Subgroup.isFreeGroupOfIsFreeGroup with IsFreeGroup.isCyclic_iff_isMulCommutative;
+    IsCyclic.exists_generator gives the generator c, gen writes every element of N as a power of c, and hc is c
+    ≠ 1. Step 2: the local lemma conjugates takes k and l with g c g⁻¹ = c^k and g⁻¹ c g = c^l from normality, conjugates
+    back to get c = c^(l*k) (the calc hp), derives c^(l*k - 1) = 1 and then l * k = 1 from torsion-freeness (FreeGroup.instHasUniqueRoots
+    through IsMulTorsionFree.zpow_eq_one_iff_right), and concludes k^2 = 1. Step 3, the core step: in comm, the
+    calc hsq is g² c g⁻² = c^(k²) = c, hcomm is that g² commutes with c, hg2 is g² ≠ 1 for g ≠ 1 by torsion-freeness,
+    and IsFreeGroup.commute_trans (the quoted transitivity of commuting, statement 2 of grp.free.centralisers-cyclic)
+    passes from g² to g. Step 4: c is in the centre, which is trivial by FreeGroup.center_eq_bot_of_nontrivial (statement
+    4 of grp.free.free-group-small-rank), against c ≠ 1. No step is left out. The dihedral example inside Step 3
+    of the prose is not formalised.'

@@ -130,3 +130,18 @@ annotations:
   uses_note:
   - A finite vector space over a field with $q$ elements has a finite basis, and with a basis of $d$ elements
     it has $q^d$ elements.
+lean:
+  path: lean/Arche/Lessons/Linear/SingerCycle.lean
+  declaration: Arche.Lessons.Linear.SingerCycle.singerCycle
+  scope: 'For finite fields F and K with K an F-algebra (F a subfield of K), |K| = |F|^n, by the steps of the atom
+    in order. Step 1 is dimension, using Mathlib''s Module.natCard_eq_pow_finrank for the quoted count of a finite
+    vector space. Step 2 is left (additivity by the distributive law, homogeneity by commutativity), compose, identity,
+    multiplication (the inverse of m_a is m_(a⁻¹); the homomorphism) and linear (injectivity by evaluating at 1).
+    Step 3 is cyclicImage, using Mathlib''s cyclicity of the units of a finite field for the quoted grp.abelian.finite-subgroup-of-field-cyclic.
+    Step 4, the core step, is solution (for non-zero x, y exactly one unit a with a x = y, namely y x⁻¹) and regular
+    (exactly one element of S carries x to y; transitivity and trivial stabilisers read off). Step 5 is conjugate
+    (h ↦ β⁻¹ h β is a group isomorphism), coords (Mathlib''s identification of the linear automorphisms of Fⁿ with
+    GL_n(F), for the quoted grp.linear.general-linear-group), represent and matrices: for every basis the image
+    subgroup of GL_n(F) is cyclic of order qⁿ − 1 and exactly one of its elements carries a given non-zero vector
+    to another; an element of order qⁿ − 1 follows. The final declaration singerCycle assembles them. No step is
+    left out. The existence of the fields, quoted in the statement, is outside.'

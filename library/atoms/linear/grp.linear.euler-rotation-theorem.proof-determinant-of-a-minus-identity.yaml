@@ -100,3 +100,14 @@ source:
   first: 658
   last: 658
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/EulerRotation.lean
+  declaration: Arche.Lessons.Linear.EulerRotation.eulerByDeterminant
+  scope: Proves parts 1 to 4 for a real 3 by 3 matrix A in SO(3) by the steps of the atom in order, each a block
+    of the proof named by the id of the step. Step 1, the core step, computes Aᵀ(A − 1) = (1 − A)ᵀ and det(1 − A)
+    = (−1)³ det(A − 1) directly in dimension 3, with Matrix.det_mul, Matrix.det_transpose and Matrix.det_neg for
+    the quoted laws of the determinant; it does not call fixedVectors. Step 2 takes a kernel vector by Matrix.exists_mulVec_eq_zero_iff
+    and divides it by its length. Step 3 applies rotation, the certificate of the quoted proposition grp.linear.rotation-about-a-fixed-unit-vector,
+    to every fixed unit vector; RotationFacts contains the rotation equations, the trace formula, A = 1 exactly
+    when tr A = 3, the fixed line, the fixed unit vectors u and −u, the angle modulo 2π and the angle −t for −u.
+    No step is left out.

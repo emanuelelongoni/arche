@@ -140,3 +140,20 @@ source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 585
   last: 585
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FittingSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.FittingSolvable.minimalNormalSubgroupAboveF
+  scope: 'Proves C_G(F(G)) ≤ F(G) for every finite solvable group by the five steps of the atom, as labelled blocks
+    of one proof by contradiction. Step 1: the repository certificates fittingSubgroup_characteristic and centraliserNormalInNormaliser.
+    Step 2: the image of FC in G/F is non-trivial and contains a minimal normal subgroup (minimalNormalBelow, proved
+    in this file for the quoted grp.series.minimal-normal-subgroup-exists); A is its preimage, with F < A ≤ FC by
+    Mathlib''s comap and map lemmas for a surjection, which stand for the quoted correspondence theorem; G/F is
+    solvable by Mathlib''s instance, and the minimal normal subgroup is commutative by minimalNormalOfSolvable,
+    proved in this file for what is used of the quoted grp.solvable.minimal-normal-elementary-abelian. Step 3: the
+    repository certificate dedekindLaw gives A = F(A ∩ C), and B = A ∩ C is normal. Step 4, the core step: derivedL,
+    derivedB and central prove A'' ≤ F, B'' ≤ F and that B'' is central in B (Mathlib''s quotient_commutative_iff_commutator_le
+    for the quoted abelian quotient criterion); classTwoOfCentralQuotient, proved in this file, is the instance
+    needed of the quoted grp.nilpotent.central-quotient-criterion and gives that the third term of the lower central
+    series of B is trivial. Step 5: Fitting.le_fittingSubgroup gives B ≤ F, hence A = F, a contradiction. The declaration
+    proves the inclusion; the equality with Z(F) is not part of this proof. It does not use centralizer_le_fittingSubgroup_of_solvable,
+    which is the route of the other proof.'

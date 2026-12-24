@@ -16,7 +16,7 @@ The study of what everybody finds, wherever they put zero. Differences of points
 
 *What belongs here.* A reading belongs if its statements and proofs use points, shifts and averages, and neither lengths nor angles. Convex sets, where the weights must be positive, have an inquiry of their own.
 
-1. **What can one do with points when none of them is zero?** **Exists:** `dev.grp.actions.torsor.points-without-origin`. 2 atoms.
+1. **What can one do with points when none of them is zero?** **Exists:** `dev.grp.actions.torsor.points-without-origin`. 5 atoms.
    - *Answer:* Subtract two of them, which gives a shift, and take averages with weights of sum 1, which gives a point. Every other combination depends on the origin. An average is the point where the pulls cancel. Averages may be taken step by step, three points can serve as coordinates, and the maps that respect averages are the linear maps followed by a shift. All this is what the solutions of a linear equation have in common.
    - *Opening:* Ten and twenty degrees Celsius are 50 and 68 in Fahrenheit. The two scales disagree about the sum and about "twice as warm", and agree about the mean.
    - *Afterwards the reader can* tell from the weights whether a combination of points is a point, a shift or neither
@@ -24,24 +24,77 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Afterwards the reader can* find the three weights of a point of the plane, and read its position from their signs
    - *Afterwards the reader can* recover the linear part of a map that respects averages
    - *Leads to* [When do three lines meet, and what if they are parallel?](#affine): Masses in the corners, used with other weights.
+   - *Leads to* [When do two flat pieces of a space meet?](#affine): The sets that contain all averages of their points.
+   - *Leads to* [How much of a map must one know to know all of it?](#affine): Averages as names of points, and a map known from three images.
    - *Leads to* [Where do the numbers of a plane come from?](#affine): One begins with points and lines and asks where the numbers come from.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Halving the distance to a point is an average with that point.
-   - *Missing, statement:* A combination of points is the same point for every origin exactly when the weights have the sum 1. The first theorem of the subject. It is proved on the page and certified there, and should be an atom.
-   - *Missing, statement:* A map between affine spaces respects all averages exactly when it is linear up to a shift. It says what the maps of the subject are. It is proved on the page and certified there, and should be an atom.
-2. **When do three lines meet, and what if they are parallel?** 4 atoms.
+2. **When do two flat pieces of a space meet?** 3 atoms.
+   - *Answer:* A flat is one point moved along a subspace. Two flats meet when the shift from one to the other can be made of a shift inside the first and a shift inside the second. If the two directions together fill the space, this is always so. If not, the flats may miss each other without being parallel. And every flat of $K^n$ is the set of solutions of linear equations, one for each dimension that is lost.
+   - *Opening:* Two different planes in space that have one point in common have a whole line in common. Can two planes ever have exactly one common point? In space they cannot. In four dimensions they usually do.
+   - *Afterwards the reader can* find the direction of a flat, and see whether two flats meet and in what
+   - *Afterwards the reader can* compute the dimension of the smallest flat around two others, whether they meet or not
+   - *Afterwards the reader can* write a flat with equations, and count how many are needed
+   - *Afterwards the reader can* decide whether a set of points is a flat by looking at averages
+   - *Needs* [What can one do with points when none of them is zero?](#affine): Points, shifts and averages.
+   - *Helped by* [How many solutions does a system of linear equations have?](linear.md#elimination): Systems of linear equations are where most flats are met.
+   - *Leads to* [What is a point at infinity?](#projective): The formula for the dimension has two cases. When points at infinity are added, one is left.
+   - *Leads to* [What do few points decide?](#helly): Only the averages with weights from 0 to 1 are kept, and the sets become much richer.
+   - *For the writer:* Picture: a line and a plane in space, and two skew lines drawn at two heights. For the argument that is refuted: in the plane "no common point" gives "parallel" because the two directions would fill the plane; the witness shows the place where this fails. Tools from elsewhere: subspaces, their sum, dimension, rank and nullity. Say that the field with two elements needs averages of three points, and do not dwell on it. Problem: x.geo.affine.planes-in-four.
+3. **How much of a map must one know to know all of it?** 4 atoms.
+   - *Answer:* In the plane, the images of three points that are not on one line. They may be chosen freely, because every point has exactly one name made of three weights, and the map must send it to the point with the same name. So exactly one invertible map leads from any triangle to any other: the triangles are a torsor under the affine group. After a point has been chosen, but not before, such a map splits into a linear map and a shift.
+   - *Opening:* A photograph of a flat floor, taken from far above and at an angle, shows three corners of a room. On the plan the same corners are marked. Where on the plan is the spot on the photograph?
+   - *Afterwards the reader can* find the barycentric coordinates of a point, and the image of a point from them
+   - *Afterwards the reader can* write down the affine map with three given images
+   - *Afterwards the reader can* split an affine map into a linear map and a shift, and say how this depends on the chosen point
+   - *Afterwards the reader can* find the fixed points of an affine map, or show that there are none
+   - *Needs* [What can one do with points when none of them is zero?](#affine): Affine maps respect averages.
+   - *Helped by* [When do two flat pieces of a space meet?](#affine): The points at which one coordinate is 0 form a hyperplane.
+   - *Leads to* [Which maps keep distances?](#plane-motions): The maps among these that also keep lengths.
+   - *Leads to* [What does the twist of a semidirect product do?](groups.md#complements): The affine group is the first group that is put together from two others with a twist.
+   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): A fixed point found by repetition instead of by an equation.
+   - *For the writer:* Picture: two triangles with the same net of parallels drawn into them, and one point marked in both. The torsor is met here for the second time in this inquiry: first the points under the shifts, now the frames under the affine group. Tools from elsewhere: bases, and a linear map given on a basis. The opening assumes that the camera is far away; from near by the map is projective, and that is the subject of `projective`. Problem: x.geo.affine.midpoints.
+4. **What can be measured without a ruler?** 1 atoms.
+   - *Answer:* Shifts in one direction can be compared, and shifts in different directions cannot. Parallel lines carry such a comparison from one line to another. This is the theorem of Thales, and its proof forgets everything that happens along the parallels.
+   - *Opening:* The shadow of a tree is five times as long as the shadow of a stick beside it. You know that the tree is five times as high, although nobody has said in what unit, and although shadow and stick have different directions.
+   - *Afterwards the reader can* say which ratios have a meaning in an affine space
+   - *Afterwards the reader can* prove the theorem of Thales by disregarding one direction
+   - *Afterwards the reader can* tell when equal ratios make lines parallel, and give an example in which they do not
+   - *Afterwards the reader can* prove that points lie on one line with the help of homotheties
+   - *Needs* [What can one do with points when none of them is zero?](#affine): Affine maps and their linear part.
+   - *Helped by* [How much of a map must one know to know all of it?](#affine): Fixed points of affine maps, used in the problem.
+   - *Helped by* [When do two flat pieces of a space meet?](#affine): Parallel lines and directions.
+   - *Leads to* [When do three lines meet, and what if they are parallel?](#affine): The theorems of Ceva and Menelaus are about products of such ratios.
+   - *Leads to* [Where do the numbers of a plane come from?](#affine): Read backwards, the theorem of Thales defines the multiplication of numbers.
+   - *Leads to* [What is a point at infinity?](#projective): If the lines of light come from a lamp, ratios change, and a ratio of ratios is kept.
+   - *For the writer:* Picture: three parallels across two lines, and beside it what is left when the direction of the parallels is forgotten, a single line with three points. "To disregard a direction" is a quotient, met here in its simplest case; name it. The tempting converse breaks where one passes from "the same ratio" to "the same unit": two lines have no common unit unless they meet or are joined by parallels. Problem: x.geo.affine.trapezium.
+5. **When do three lines meet, and what if they are parallel?** 4 atoms.
    - *Answer:* Put masses in the corners of a triangle. Two of them balance on a side, and the whole balances on the line from there to the third corner. So three lines from the corners meet exactly when the ratios on the three sides come from one choice of masses, and then the product of the ratios is 1. If the masses add up to 0, there is no balance point, and the lines are parallel.
    - *Opening:* Divide each side of a triangle in the ratio 1 to 2, going round, and join the corners to these points. The three lines do not meet. How large is the triangle between them?
    - *Afterwards the reader can* find masses for given ratios, or show that there are none
    - *Afterwards the reader can* prove the theorems of Ceva and Menelaus in this way
    - *Afterwards the reader can* say what happens when a sum of masses is 0
    - *Needs* [What can one do with points when none of them is zero?](#affine): Averages step by step.
-3. **Where do the numbers of a plane come from?** 5 atoms.
+   - *Helped by* [What can be measured without a ruler?](#affine): What the ratios on the sides mean.
+6. **Where do the numbers of a plane come from?** 5 atoms.
    - *Answer:* From its shifts. Suppose only that two points lie on one line, that there is one parallel through each point, and that Desargues's theorem holds. Then the shifts form a commutative group that carries any point to any other in one way, and the maps of this group that keep every direction form a division ring. With it the plane has coordinates. The numbers commute exactly when Pappus's theorem holds.
    - *Opening:* Four points, and all six pairs of them as lines. Each line has exactly one parallel through each point outside it. Which numbers does this plane have?
    - *Afterwards the reader can* construct shifts by parallelograms
    - *Afterwards the reader can* find the numbers of a small plane
    - *Afterwards the reader can* say what the theorems of Desargues and Pappus mean for calculation
    - *Needs* [What can one do with points when none of them is zero?](#affine): Shifts, and a space on which they act without a preferred point.
+7. **Must a map that keeps straight lines be linear?** 1 atoms.
+   - *Answer:* Up to a shift, yes, if the numbers allow it. A bijection that sends lines to lines keeps parallels, so it keeps parallelograms, so it keeps sums. Then it treats the multiples of every vector by one and the same rule, and this rule is an automorphism of the field. The real numbers have no automorphism except the identity. The complex numbers have others, and conjugation keeps all complex lines.
+   - *Opening:* Someone rearranges the points of the plane. No point is lost or used twice, and the points of every straight line form a straight line again. Nothing is said about distances, and not even that neighbouring points stay near each other. Yet the new places are given by two formulas of the first degree.
+   - *Afterwards the reader can* prove that parallels go to parallels, and find where a third number is needed
+   - *Afterwards the reader can* get a sum from a parallelogram and an automorphism from the multiples of a vector
+   - *Afterwards the reader can* give a map that keeps lines and is not affine, over the complex numbers and in a space of eight points
+   - *Afterwards the reader can* prove that the real numbers have only one automorphism
+   - *Needs* [What can one do with points when none of them is zero?](#affine): What an affine map is.
+   - *Needs* [When do two flat pieces of a space meet?](#affine): Two lines of a plane without a common point are parallel.
+   - *Helped by* [Where do the numbers of a plane come from?](#affine): There the numbers are made from the lines, so that it is less surprising that the lines keep them.
+   - *Leads to* [What is a point at infinity?](#projective): The same question for maps that may send a point to infinity.
+   - *Leads to* [What do all algebraically closed fields have in common?](fields.md#transcendence): Automorphisms of fields, met here as the only freedom that is left.
+   - *For the writer:* Picture: the plane of two crossing lines, with a third point caught on a line through both; this is the step that needs a third number. Tools from elsewhere: what an automorphism of a field is, with conjugation as the example, and that between two real numbers lies a rational one. The proof is long. Divide it as the atom does, and let the reader do the case of dependent vectors.
 
 <a id="plane-motions"></a>
 

@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-146 atoms that the proposed readings need and the library does not hold: 108 statement, 16 definition, 7 example, 8 proof, 2 construction, 2 refuted-claim, 2 comparison, 1 explanation.
+144 atoms that the proposed readings need and the library does not hold: 106 statement, 16 definition, 7 example, 8 proof, 2 construction, 2 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -80,7 +80,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-126 atoms.
+124 atoms.
 
 ### Groups
 
@@ -192,8 +192,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | A combination of points is the same point for every origin exactly when the weights have the sum 1 | What can one do with points when none of them is zero? | The first theorem of the subject. It is proved on the page and certified there, and should be an atom. |
-| statement | A map between affine spaces respects all averages exactly when it is linear up to a shift | What can one do with points when none of them is zero? | It says what the maps of the subject are. It is proved on the page and certified there, and should be an atom. |
 | construction | The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time | Can a set without lattice points be thick? | Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it. |
 | statement | Minkowski's second theorem on successive minima | Can a set without lattice points be thick? | Part of ticket 1004. |
 | statement | Babai's nearest plane algorithm and its error; an integer relation or a small root found by reduction | Can a set without lattice points be thick? | Part of ticket 1004. |

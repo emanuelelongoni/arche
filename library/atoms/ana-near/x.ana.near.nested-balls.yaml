@@ -1,0 +1,31 @@
+id: x.ana.near.nested-balls
+kind: problem
+cluster: ana-near
+status: draft
+title: Closed balls inside each other
+gist: Decide whether closed balls that lie one inside the other have a common point when their radii do not tend
+  to zero.
+body: |-
+  Let $V\ne\{0\}$ be a normed space. For $a\in V$ and $r>0$ let $B[a,r]=\{v\in V:\|v-a\|\le r\}$.
+
+  (a) Suppose that $B[b,s]\subseteq B[a,r]$. Show that $\|b-a\|\le r-s$.
+
+  (b) Suppose in addition that $V$ is complete, and let $B[a_1,r_1]\supseteq B[a_2,r_2]\supseteq\cdots$. The radii need not tend to $0$. Show that some point lies in all these balls.
+
+  (c) Where does the argument for (a) fail in the set $X=\{0,1\}$ with the distance $|x-y|$?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.nested
+  capability: read
+  reason: There the diameters tend to zero.
+exercises:
+- atom: ana.near.nested
+  capability: apply
+- atom: ana.near.norm
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

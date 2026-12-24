@@ -1,0 +1,23 @@
+id: geo.conics.brianchon
+kind: statement
+cluster: geo-conics
+status: draft
+title: Brianchon's theorem
+gist: Six tangents of a conic form a hexagon whose three long diagonals pass through one point.
+body: |-
+  Let $K$ be an infinite field with $1+1\ne0$. Let $Q\in K[x,y,z]$ be homogeneous of degree two, not a product of two linear forms over $K$, and let the conic $Q=0$ have a point of $P^2(K)$ at which not all partial derivatives of $Q$ are $0$. Then at each of its points $p$ some partial derivative is not $0$, and the *tangent* at $p$ is the line with the coefficients $\bigl(\frac{\partial Q}{\partial x}(p),\frac{\partial Q}{\partial y}(p),\frac{\partial Q}{\partial z}(p)\bigr)$.
+
+  Let $\ell_1,\ldots,\ell_6$ be the tangents at six different points of the conic. Then the line through $\ell_1\cap\ell_2$ and $\ell_4\cap\ell_5$, the line through $\ell_2\cap\ell_3$ and $\ell_5\cap\ell_6$, and the line through $\ell_3\cap\ell_4$ and $\ell_6\cap\ell_1$ pass through one point.
+
+  In a field with $1+1=0$ all tangents of the conic $y^2=xz$ pass through the point $(0:1:0)$, so there is no such hexagon.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.pascal
+  capability: recognise
+  reason: See the statement as the dual of this one.
+- atom: geo.conics.normal-form
+  capability: apply
+  reason: Know that all points of the conic are smooth, so that each has a tangent.

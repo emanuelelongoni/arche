@@ -1,0 +1,44 @@
+id: ring.differentials.false-left-exact.witness
+kind: witness
+cluster: ring-differentials
+status: draft
+title: A point and a double point on a line
+gist: Restricted to a point the line has a direction but the point has none, and for a double point an equation
+  loses its differential.
+body: |-
+  Let $K$ be a field and $B=K[x]$. Then $\Omega_{B/K}$ is free with the basis $dx$.
+
+  *The first map.* Let $A=K$ and $C=K[x]/(x)=K$. Then $C\otimes_B\Omega_{B/K}$ is a vector space over $K$ with the basis $1\otimes dx$. But $\Omega_{C/K}=\Omega_{K/K}=0$. So the map is not injective.
+
+  *The second map.* Let $I=(x^2)$ and $C=K[x]/(x^2)$. The class of $x^3$ in $I/I^2$ is not $0$, since $x^3\notin(x^4)$. But
+  $$\delta(x^3)=1\otimes d(x^3)=3x^2\otimes dx=0,$$
+  because $x^2=0$ in $C$.
+
+  *What is true*
+
+  The sequences are exact at the other places. By [[ring.differentials.sequences]] the first map has a left inverse if $C$ is formally smooth over $B$. The second map has a left inverse exactly if $B/I^2\to B/I$ has a section that is a homomorphism of $A$-algebras. A map with a left inverse is injective, but an injective map need not have one. In the example there is none. For $C=K[x]/(x)$ there is one, the inclusion of $K$, and there $\delta$ is injective.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ring.differentials.false-left-exact
+requires:
+- atom: ring.differentials.false-left-exact
+  capability: read
+  reason: Both halves of the claim fail already for polynomials in one variable.
+- atom: ring.differentials.kaehler
+  capability: apply
+  reason: Compute differentials of polynomial rings and their quotients.
+- atom: ring.differentials.sequences
+  capability: apply
+  reason: Its part on sections says when the second map has a left inverse.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Differentials/FalseLeftExact.lean
+  declaration: Arche.Lessons.Differentials.FalseLeftExact.certificate
+  scope: 'For every field K: 1 tensor dx is not 0 for C = K[x]/(x) while the differentials of C vanish, and the
+    class of x^3 is not 0 for I = (x^2) while delta kills it. Both halves of the claim are refuted. Under "What
+    is true", it is proved that the double point has no section and that the point has one, so that delta is injective
+    there; the exactness at the other places and the criterion by sections are in Sequences.lean.'

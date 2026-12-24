@@ -1,0 +1,23 @@
+id: ana.wavelets.zak-zero
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: A continuous Zak transform has a zero
+gist: The transform picks up a full turn along one side of the square, and this is impossible for a continuous function
+  without zeros.
+body: |-
+  (a) Let $F:\mathbb R^2\to\mathbb C$ be continuous with $F(x+1,\xi)=e^{2\pi i\xi}F(x,\xi)$ and $F(x,\xi+1)=F(x,\xi)$ for all $x,\xi$. Then $F$ has a zero in $[0,1]^2$.
+
+  (b) Let $g:\mathbb R\to\mathbb C$ be continuous with $|g(x)|\le C(1+|x|)^{-2}$ for some $C$ and all $x$. Then the functions $e^{2\pi imx}g(x-n)$ with $m,n\in\mathbb Z$ are not a frame of $L^2(\mathbb R)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.wavelets.zak-frames
+  capability: read
+  reason: Know how to read a frame from the Zak transform.
+relations:
+- relation: same-idea-as
+  target: top.loops.no-retraction
+  reason: There a turn along the border of a disc also forces a contradiction.

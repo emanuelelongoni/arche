@@ -1,0 +1,27 @@
+id: geo.conics.tangent-map
+kind: statement
+cluster: geo-conics
+status: draft
+title: A measure that tangent chords preserve
+gist: Going along tangents of an inner ellipse moves arcs of the outer circle to arcs of the same weight.
+body: |-
+  Let $A$ be a positive definite symmetric $2$ by $2$ matrix over $\mathbb R$, let $\mu\in\mathbb R^2$, and let
+  $$q(X)=\langle A(X-\mu),X-\mu\rangle-1,\qquad D=\{X\in\mathbb R^2:q(X)\le0\}.$$
+  So $D$ is an ellipse together with its interior. Suppose that $D$ lies in the open unit disc. Let $e(\psi)=(\cos\psi,\sin\psi)$ and $e'(\psi)=(-\sin\psi,\cos\psi)$, and let
+  $$H(\psi)=\max_{X\in D}\langle X,e(\psi)\rangle,\qquad\alpha(\psi)=\psi-\arccos H(\psi),\qquad\beta(\psi)=\psi+\arccos H(\psi).$$
+
+  (a) The maps $\alpha,\beta:\mathbb R\to\mathbb R$ are bijective and continuously differentiable with positive derivatives, and $\alpha(\psi+2\pi)=\alpha(\psi)+2\pi$, $\beta(\psi+2\pi)=\beta(\psi)+2\pi$. The chord of the unit circle from $e(\alpha(\psi))$ to $e(\beta(\psi))$ touches $D$, and $D$ is on the left of this chord.
+
+  (b) Let $g(\theta)=q(e(\theta))^{-1/2}$, which is positive and continuous. Then $g(\alpha(\psi))\,\alpha'(\psi)=g(\beta(\psi))\,\beta'(\psi)$ for all $\psi$.
+
+  (c) Let $\Phi=\beta\circ\alpha^{-1}$ and $G(\theta)=\int_0^\theta g(t)\,dt$. There is a constant $\gamma$ with $G(\Phi(\theta))=G(\theta)+\gamma$ for all $\theta\in\mathbb R$.
+
+  If a point $e(\theta)$ of the circle is given, then $e(\Phi(\theta))$ is the second point of the circle on the tangent to $D$ from $e(\theta)$ that has $D$ on its left. Part (c) says that this map of the circle preserves the measure with the density $g$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.focal
+  capability: recognise
+  reason: Know the ellipse as a curve given by a quadratic equation.

@@ -6,7 +6,7 @@ title: Chasing generalised elements
 gist: In an abelian category a morphism into X serves as an element of X, and a preimage exists after passing to
   an epimorphism onto the source.
 body: |-
-  Let $\mathcal A$ be an abelian category. A *generalised element* of $X$ is a morphism $x:T\to X$ from any object $T$. Its image under $f:X\to Y$ is $fx$. A *refinement* of $x$ is $xp$ with an epimorphism $p:S\to T$.
+  Let $\mathcal A$ be an abelian category. As in [[cat.points.generalised]], a *generalised element* of $X$ is a morphism $x:T\to X$ from any object $T$. Its image under $f:X\to Y$ is $fx$. A *refinement* of $x$ is $xp$ with an epimorphism $p:S\to T$.
 
   (a) Two morphisms $f:X\to Z$ and $g:Y\to Z$ have a pullback, and two morphisms with a common source have a pushout. If $f$ is an epimorphism and $P$ with $p:P\to X$ and $q:P\to Y$ is a pullback of $f$ and $g$, then $q$ is an epimorphism. In a pushout square, a morphism opposite to a monomorphism is a monomorphism.
 
@@ -23,6 +23,9 @@ requires:
 - atom: cat.abelian.exactness
   capability: apply
   reason: Use kernels, cokernels, images and exactness.
+- atom: cat.points.generalised
+  capability: state
+  reason: Know arrows into an object as its generalised elements.
 - atom: cat.pullback.corner
   capability: state
   reason: Know pullbacks.

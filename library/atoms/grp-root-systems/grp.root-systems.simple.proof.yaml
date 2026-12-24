@@ -54,6 +54,17 @@ steps:
   title: The simple reflections
   after:
   - s2
+hypotheses:
+- hypothesis: $\Phi$ is finite.
+  used_in:
+  - s1
+- hypothesis: $\Phi$ generates $E$.
+  used_in:
+  - s2
+- hypothesis: The only multiples of a root $\alpha$ in $\Phi$ are $\pm\alpha$.
+  used_in:
+  - s3
+  - s4
 lean:
   path: lean/Arche/Lessons/RootSystems/Simple.lean
   declaration: Arche.Lessons.RootSystems.Simple.simple_roots

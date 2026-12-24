@@ -1,0 +1,22 @@
+id: ana.control.poles
+kind: statement
+cluster: ana-control
+status: draft
+title: The feedback can prescribe the eigenvalues
+gist: If the control depends linearly on the state, a controllable system can be given any characteristic polynomial.
+body: |-
+  If the control is chosen as $u=Fx$ with a real $m\times n$ matrix $F$, the system becomes $x'=(A+BF)x$. The following are equivalent.
+
+  (1) The pair $(A,B)$ is controllable.
+
+  (2) For every monic real polynomial $p$ of degree $n$ there is a real $m\times n$ matrix $F$ such that $A+BF$ has the characteristic polynomial $p$.
+
+  So for a controllable pair there is $F$ such that $A+BF$ is stable, and then all solutions of $x'=(A+BF)x$ tend to $0$. (Wonham)
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.kalman
+  capability: read
+  reason: Know controllable pairs.

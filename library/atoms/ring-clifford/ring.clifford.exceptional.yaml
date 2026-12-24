@@ -1,0 +1,29 @@
+id: ring.clifford.exceptional
+kind: statement
+cluster: ring-clifford
+status: draft
+title: The spin groups in dimensions three and four
+gist: In dimension three the spin group is the group of unit quaternions, and in dimension four it consists of pairs
+  of them.
+body: |-
+  Let $S^3$ be the group of the quaternions of length $1$.
+
+  (a) Identify $\mathbb R^3$ with the pure quaternions, by $e_1=i$, $e_2=j$, $e_3=k$. There is a homomorphism of algebras $\Psi:C_3\to\mathbb H$ with $\Psi(v)=v$ for $v\in\mathbb R^3$. It restricts to an isomorphism of groups $\operatorname{Spin}(3)\to S^3$, and $\pi(x)=\rho_{\Psi(x)}$ for $x\in\operatorname{Spin}(3)$, with $\rho_q(v)=qvq^{-1}$.
+
+  (b) Identify $\mathbb R^4$ with $\mathbb H$. There is a homomorphism of algebras $\Theta:C_4\to M_2(\mathbb H)$ with
+  $$\Theta(v)=\begin{pmatrix}0&v\\-\bar v&0\end{pmatrix}\qquad(v\in\mathbb H).$$
+  For $x\in\operatorname{Spin}(4)$ the matrix $\Theta(x)$ is diagonal with entries $p,q\in S^3$. The map $x\mapsto(p,q)$ is an isomorphism of groups $\operatorname{Spin}(4)\to S^3\times S^3$, and $\pi(x)=\sigma_{p,q}$ with $\sigma_{p,q}(v)=pv\bar q$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.clifford.spin
+  capability: read
+  reason: Know the group and its map to the rotations.
+- atom: geo.quaternions.rotation
+  capability: read
+  reason: Know how unit quaternions rotate three-dimensional space.
+- atom: geo.quaternions.four
+  capability: read
+  reason: Know how pairs of unit quaternions rotate four-dimensional space.

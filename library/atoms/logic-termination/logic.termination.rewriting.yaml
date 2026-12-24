@@ -1,0 +1,25 @@
+id: logic.termination.rewriting
+kind: statement
+cluster: logic-termination
+status: draft
+title: Replace one element by many smaller ones
+gist: A process ends if each step takes one element out of a finite collection and puts in any number of smaller
+  ones.
+body: |-
+  Let $X$ be a set with a relation $<$ such that there is no infinite sequence $x_1>x_2>x_3>\cdots$.
+
+  (a) Let $M_1,M_2,\ldots$ be finite multisets on $X$ such that each $M_{i+1}$ arises from $M_i$ by taking out one occurrence of an element $x$ and adding a finite multiset of elements $y<x$, possibly the empty one. The $x$ and the new elements may be different in each step. Then the sequence is finite.
+
+  (b) Start with a finite word in the letters $a$ and $b$. In each step choose a place where $b$ stands directly before $a$, choose an integer $r\ge0$, and replace $ba$ at this place by $a^rb$. Whatever choices are made, after finitely many steps the word has the form $a^mb^n$, and no further step is possible.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.order.multiset
+  capability: read
+  reason: Know finite multisets.
+relations:
+- relation: same-idea-as
+  target: logic.sets.hydra
+  reason: There a branch is replaced by many smaller branches.

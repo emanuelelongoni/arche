@@ -1,0 +1,45 @@
+id: ana.wavelets.false-sampling.witness
+kind: witness
+cluster: ana-wavelets
+status: draft
+title: A wave through all zeros and a sum with the worst signs
+gist: A sine wave vanishes at all samples, and also among square integrable signals the errors at the samples can
+  add up.
+body: |-
+  *A signal that the samples do not see.* Let $f(z)=\sin\pi z$. Then $|f(x+iy)|\le\frac12(e^{\pi|y|}+e^{\pi|y|})=e^{\pi|y|}$, so $f\in\mathcal B$. We have $f(n)=0$ for all integers $n$, but $f(\frac12)=1$. So the claim is false.
+
+  *Square integrable signals.* One could exclude such functions and admit only $f(z)=\int_{-1/2}^{1/2}g(\xi)e^{2\pi iz\xi}d\xi$ with $g\in L^2$. Also for them there is no constant. Let $s(z)=\int_{-1/2}^{1/2}e^{2\pi iz\xi}d\xi$. So $s(x)=\frac{\sin\pi x}{\pi x}$ for real $x\ne0$, $s(0)=1$, and $s(n)=0$ for the other integers. For $N\ge1$ let $\varepsilon_n$ be the sign of $s(\frac12-n)$ and
+  $$f_N(z)=\sum_{|n|\le N}\varepsilon_n\,s(z-n).$$
+  This is the function that belongs to $g(\xi)=\sum_{|n|\le N}\varepsilon_ne^{-2\pi in\xi}$. The function $s$ is holomorphic on $\mathbb C$, and $|s(x+iy)|\le e^{\pi|y|}$. So $f_N\in\mathcal B$. We have $|f_N(n)|\le1$ for all integers $n$. But $|\sin\pi(\frac12-n)|=1$, so
+  $$f_N\Bigl(\frac12\Bigr)=\sum_{|n|\le N}\frac1{\pi|\frac12-n|}\ge\frac1\pi\sum_{n=1}^N\frac1n.$$
+  This is not bounded.
+
+  *What is true*
+
+  At each higher rate $\lambda>1$ there is such a constant for the square integrable signals [[ana.wavelets.oversampling]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.wavelets.false-sampling
+requires:
+- atom: ana.wavelets.false-sampling
+  capability: read
+  reason: Two kinds of signals show that no constant works.
+- atom: ana.wavelets.oversampling
+  capability: read
+  reason: It gives a stable reconstruction at higher rates.
+- atom: ana.transform.sampling
+  capability: read
+  reason: The second kind of signals is of the form considered there.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Wavelets/FalseSampling.lean
+  declaration: Arche.Lessons.Wavelets.FalseSampling.falseSampling
+  scope: 'The refutation of the claim by sin(πz), with membership in the set B, and the second kind of signals:
+    the sums f_N with the signs of s(1/2-n) lie in B, come from a square integrable g on the band, are at most 1
+    in absolute value at the integers, and are at least the harmonic sum divided by π at 1/2. So no constant works
+    for the square integrable signals either. The remark on higher rates is the certificate of the oversampling
+    theorem and is not repeated.'

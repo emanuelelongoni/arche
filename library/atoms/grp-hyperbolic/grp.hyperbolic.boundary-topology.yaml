@@ -1,0 +1,31 @@
+id: grp.hyperbolic.boundary-topology
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: Neighbourhoods at infinity
+gist: Two points at infinity are close if their sequences stay together for a long time, and isometries respect
+  this.
+body: |-
+  Let $X$ be a $\delta$-hyperbolic space and $w\in X$. For $\xi,\eta\in\partial X$ let
+  $$(\xi|\eta)_w=\inf\ \liminf_{i,j\to\infty}(x_i|y_j)_w\in[0,\infty],$$
+  where the infimum is taken over all sequences $(x_i)$ in the class $\xi$ and $(y_j)$ in the class $\eta$. For $r\ge0$ let $N_r(\xi)=\{\eta\in\partial X:(\xi|\eta)_w>r\}$. A set $U\subseteq\partial X$ is called *open* if for each $\xi\in U$ there is $r$ with $N_r(\xi)\subseteq U$.
+
+  (a) For all $(x_i)$ in $\xi$ and $(y_j)$ in $\eta$
+  $$(\xi|\eta)_w\le\liminf_{i,j\to\infty}(x_i|y_j)_w\le\limsup_{i,j\to\infty}(x_i|y_j)_w\le(\xi|\eta)_w+2\delta.$$
+  We have $(\xi|\eta)_w=\infty$ if and only if $\xi=\eta$, and $(\xi|\zeta)_w\ge\min\bigl((\xi|\eta)_w,(\eta|\zeta)_w\bigr)-\delta$.
+
+  (b) The open sets are a topology on $\partial X$ that does not depend on $w$. It is a Hausdorff topology, and each $N_r(\xi)$ is a neighbourhood of $\xi$. So a sequence $(\xi_i)$ converges to $\xi$ if and only if $(\xi_i|\xi)_w\to\infty$.
+
+  (c) Let $\varphi:X\to X$ be a bijective isometry. If $(x_i)$ belongs to $\xi$, then $(\varphi(x_i))$ converges to infinity, and its class $\varphi\xi$ depends only on $\xi$. The map $\xi\mapsto\varphi\xi$ is a homeomorphism of $\partial X$. If a group acts on $X$ by isometries, it acts in this way on $\partial X$ by homeomorphisms.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.boundary
+  capability: read
+  reason: Know the points of the boundary as classes of sequences.
+relations:
+- relation: illuminates
+  target: grp.hyperbolic.plane
+  reason: There the boundary is a circle, as a set.

@@ -12,7 +12,7 @@ body: |-
 
   *What is true*
 
-  For pairwise independence Chebyshev's inequality gives $P(\sum X_i\ge t)\le\frac n{t^2}$, and the example shows that for $t=n$ this has the right order. Independence of larger groups gives higher powers, and independence of all gives the exponential bound.
+  For pairwise independence Chebyshev's inequality gives $P(\sum X_i\ge t)\le\frac n{t^2}$ for $t>0$, and the example shows that for $t=n$ this has the right order. If all variables are independent together, part (c) of [[prob.finite.hoeffding]] gives the bound $e^{-t^2/2n}$.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -22,6 +22,18 @@ requires:
 - atom: prob.concentration.false-pairwise
   capability: read
   reason: Test the bound on dependent signs.
+- atom: prob.finite.hoeffding
+  capability: read
+  reason: Compare with variables that are all independent.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Concentration/FalsePairwise.lean
+  declaration: Arche.Lessons.Concentration.FalsePairwise.refuted
+  scope: The claim is stated with its quantifiers, over all probability spaces, and refuted. As in the prose the
+    variables are the 2^k-1 products of at least one of k fair signs; X_A X_B is the product for the elements of
+    exactly one of the two sets, signs with mean 0 whose product has mean 0 are shown to be independent, and 1/(n+1)
+    ≤ e^{-cn} fails for large n. From the closing remark the inequality of Chebyshev for pairwise independent signs
+    is proved too (chebyshev); its
+    sentence on variables that are all independent is not formalised.

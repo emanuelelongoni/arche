@@ -1,0 +1,83 @@
+id: ana.cstar.commutative.proof
+kind: proof
+cluster: ana-cstar
+status: draft
+title: Remove one point from a compact space
+gist: After an identity is added there is one more character, and the old algebra consists of the functions that
+  vanish at it.
+body: |-
+  *The idea*
+
+  In $\tilde A$ there is one character that vanishes on $A$. All other characters are the elements of $X$. So $X$ is a compact space without one point.
+
+  *The argument*
+
+  *Step 1.* If $A$ has an identity, then the theorem holds, and $X$ is compact. For $A=0$ everything is empty or $0$. If $A\ne0$, then $\|1\|^2=\|1^*1\|=\|1\|$, so $\|1\|=1$ and $A$ is a $C^*$-algebra. A character $\chi\ne0$ satisfies $\chi(1)=1$, since $\chi(a)=\chi(a)\chi(1)$ for some $\chi(a)\ne0$. So $X$ is the compact space of [[ana.banach-algebras.characters]], $C_0(X)=C(X)$, and the claim is the theorem in [[ana.banach-algebras.c-star]].
+
+  *Step 2.* If $A$ has no identity, then $\chi_\infty(a,\lambda)=\lambda$ is in the space $\tilde X$ of characters of $\tilde A$, and restriction to $A$ is a homeomorphism from $\tilde X\setminus\{\chi_\infty\}$ to $X$. The only character of $\tilde A$ that vanishes on $A$ is $\chi_\infty$, since characters are $1$ at the identity. For $\chi\in X$ the map $(a,\lambda)\mapsto\chi(a)+\lambda$ is a character of $\tilde A$, and it is the only one that extends $\chi$. The topology of $\tilde X$ is the coarsest for which all $\chi\mapsto\chi(a)+\lambda$ are continuous. For $\chi\ne\chi_\infty$ this is the topology of $X$.
+
+  *Step 3.* If $A$ has no identity, then $X$ is locally compact, and $a\mapsto\hat a$ is a bijective homomorphism $A\to C_0(X)$ that preserves the norm and the conjugation. By the second step we regard $X$ as $\tilde X\setminus\{\chi_\infty\}$. This is an open subset of a compact Hausdorff space [[ana.banach-algebras.characters]]. For a point $\chi\in X$ there are disjoint open sets around $\chi$ and $\chi_\infty$, and the complement of the second one is a compact neighbourhood of $\chi$ in $X$. By [[ana.banach-algebras.c-star]] $\tilde A\cong C(\tilde X)$, and $A$ corresponds to the functions $f$ with $f(\chi_\infty)=0$. The restriction of such an $f$ to $X$ is in $C_0(X)$, because $\{|f|\ge\varepsilon\}$ is closed in $\tilde X$ and does not contain $\chi_\infty$. It has the same maximum. Conversely let $g\in C_0(X)$, and put $g(\chi_\infty)=0$. Then $g$ is continuous at $\chi_\infty$, because $\{|g|<\varepsilon\}$ is the complement of a compact set in $\tilde X$. So all of $C_0(X)$ occurs.
+
+  *Step 4.* The space $X$ is compact if and only if $A$ has an identity. One direction is in the first step. If $X$ is compact, then the constant function $1$ is in $C_0(X)$. By the first and the third step $A\cong C_0(X)$ in both cases, so $A$ has an identity. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.cstar.commutative
+requires:
+- atom: ana.cstar.commutative
+  capability: read
+  reason: Know the space $X$ and the claim.
+- atom: ana.cstar.unitisation
+  capability: apply
+  reason: Add an identity.
+- atom: ana.banach-algebras.c-star
+  capability: apply
+  reason: Use the theorem for commutative algebras with identity.
+- atom: ana.banach-algebras.characters
+  capability: apply
+  reason: Know that the characters form a compact Hausdorff space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A$ has an identity, then the theorem holds, and $X$ is compact.
+  title: Algebras with an identity
+- id: s2
+  output: If $A$ has no identity, then $\chi_\infty(a,\lambda)=\lambda$ is in the space $\tilde X$ of characters
+    of $\tilde A$, and restriction to $A$ is a homeomorphism from $\tilde X\setminus\{\chi_\infty\}$ to $X$.
+  title: The new character
+- id: s3
+  output: If $A$ has no identity, then $X$ is locally compact, and $a\mapsto\hat a$ is a bijective homomorphism
+    $A\to C_0(X)$ that preserves the norm and the conjugation.
+  title: Functions that vanish at one point
+  after:
+  - s2
+- id: s4
+  output: The space $X$ is compact if and only if $A$ has an identity.
+  title: Compactness means an identity
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: A is commutative
+  used_in:
+  - s1
+  - s3
+- hypothesis: A has no identity
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/Commutative.lean
+  declaration: Arche.Lessons.CStarAlgebras.Commutative.commutative
+  scope: 'The whole statement, with X the set of nonzero multiplicative linear maps with the coarsest topology,
+    without continuity in the definition, and with A = 0 included; zeroAtInfty_iff compares Mathlib''s C_0(X) with
+    the definition by compact sets. Steps 1 and 3 share one lemma: X is an open subset of the compact space of characters
+    of an algebra B with identity, the functions in C_0(X) are extended by 0, and A consists of the elements at
+    which the other characters vanish. It is applied to B = A and to B = A + C with the norm of Unitisation.lean.
+    Unital Gelfand duality and the local compactness of open subsets of compact Hausdorff spaces are cited from
+    Mathlib; its nonunital duality is not used.'

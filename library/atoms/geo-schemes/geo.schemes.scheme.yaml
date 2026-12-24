@@ -1,0 +1,51 @@
+id: geo.schemes.scheme
+kind: definition
+cluster: geo-schemes
+status: draft
+title: Schemes
+gist: A scheme is a space with a sheaf of rings that looks near every point like the prime ideals of a commutative
+  ring.
+body: |-
+  All rings are commutative with $1$, and all ring maps send $1$ to $1$. A ring is *local* if it has exactly one maximal ideal. A ring map $\varphi:R\to R'$ between local rings is *local* if it sends every nonunit to a nonunit.
+
+  *Locally ringed spaces*
+
+  A *locally ringed space* is a topological space $X$ with a sheaf $\mathcal O_X$ of rings whose stalks $\mathcal O_{X,x}$ are all local. For an open set $U$ we write $\mathcal O(U)$ for the ring of sections and $\Gamma(X)=\mathcal O(X)$. The image of a section $s$ in the stalk at $x$ is written $s_x$. The maximal ideal of $\mathcal O_{X,x}$ is $\mathfrak m_x$, and $\kappa(x)=\mathcal O_{X,x}/\mathfrak m_x$ is the *residue field*.
+
+  A *morphism* $F:X\to Y$ is a continuous map together with ring maps $F^\sharp:\mathcal O_Y(V)\to\mathcal O_X(F^{-1}(V))$ for all open $V\subseteq Y$ that commute with restrictions and for which the induced maps of stalks $\mathcal O_{Y,F(x)}\to\mathcal O_{X,x}$ are local. An *isomorphism* is a morphism with an inverse. Every open subset $U\subseteq X$ is a locally ringed space with the restricted sheaf, and the inclusion $U\to X$ is a morphism.
+
+  *Affine schemes*
+
+  For a ring $A$ let $\operatorname{Spec}A$ be the space of its prime ideals with the open sets that are unions of sets $D(a)=\{P:a\notin P\}$, and with the sheaf of [[top.sheaves.spec]]. So $\mathcal O(D(a))=A_a$ and $\Gamma(\operatorname{Spec}A)=A$, and the stalk at $P$ is the local ring $A_P$. The closed sets are the sets $V(I)=\{P:I\subseteq P\}$ for ideals $I$. The open subset $D(a)$ is isomorphic to $\operatorname{Spec}A_a$.
+
+  A ring map $\varphi:A\to B$ gives a morphism $\operatorname{Spec}\varphi:\operatorname{Spec}B\to\operatorname{Spec}A$. It sends $P$ to $\varphi^{-1}(P)$. The inverse image of $D(a)$ is $D(\varphi(a))$, and on sections over $D(a)$ it is the map $A_a\to B_{\varphi(a)}$ induced by $\varphi$. On global sections it is $\varphi$.
+
+  *Schemes*
+
+  A *scheme* is a locally ringed space $X$ in which every point has an open neighbourhood that is isomorphic to $\operatorname{Spec}A$ for some ring $A$. Such an open set is called *affine*. The sets $D(a)$ show that every open subset of a scheme is a scheme, and that the affine open subsets form a base of the topology. A scheme is *affine* if it is isomorphic to some $\operatorname{Spec}A$.
+
+  A *scheme over* a scheme $S$ is a scheme $X$ with a morphism $X\to S$. A morphism over $S$ is a morphism that commutes with the morphisms to $S$. We say "over $A$" for "over $\operatorname{Spec}A$".
+
+  *Morphisms can be glued*
+
+  Let $X$ be the union of open sets $U_i$, and let $F_i:U_i\to Y$ be morphisms that agree on all intersections $U_i\cap U_j$. Then there is exactly one morphism $F:X\to Y$ with $F|_{U_i}=F_i$. The continuous map is clear, and sections over $F^{-1}(V)$ are glued from sections over the sets $F_i^{-1}(V)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.sheaves.spec
+  capability: read
+  reason: Know the sheaf of functions on a spectrum.
+- atom: ring.comm.fraction-ideals
+  capability: read
+  reason: Know that a ring of fractions at a prime ideal is local.
+parts:
+- id: locally-ringed-spaces
+  title: Locally ringed spaces
+- id: affine-schemes
+  title: Affine schemes
+- id: schemes
+  title: Schemes
+- id: morphisms-can-be-glued
+  title: Morphisms can be glued

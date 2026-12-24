@@ -1,0 +1,30 @@
+id: comb.boolean.characters
+kind: definition
+cluster: comb-boolean
+status: draft
+title: Functions on the cube and their coefficients
+gist: A function of several signs is measured against the products of some of these signs.
+body: |-
+  Let $n\ge0$. The *cube* is the set $\{-1,1\}^n$. It is a group under multiplication of coordinates. For a function $f:\{-1,1\}^n\to\mathbb R$ let $E(f)$ or $E_x(f(x))$ be the mean of its $2^n$ values. This is the expectation of $f(x)$ for a uniformly chosen point $x$. Let $\operatorname{Var}(f)=E(f^2)-E(f)^2$.
+
+  For $S\subseteq\{1,\ldots,n\}$ let
+  $$\chi_S(x)=\prod_{i\in S}x_i,\qquad\chi_\varnothing=1.$$
+  The *Walsh coefficients* of $f$ are the numbers
+  $$\hat f(S)=E(f\chi_S).$$
+  In particular $\hat f(\varnothing)=E(f)$. The *degree* of $f\ne0$ is the largest $|S|$ with $\hat f(S)\ne0$.
+
+  A *yes-no function* is a function $f$ with values in $\{-1,1\}$. For such a function $f^2=1$, so $E(f^2)=1$.
+
+  The functions $\chi_S$ are characters of the group $\{-1,1\}^n$. The Fourier transform in [[ana.finfourier.transform]] is a sum and not a mean. It gives $2^n\hat f(S)$ at the character $\chi_S$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know what a mean value over uniformly chosen points is.
+relations:
+- relation: specialises
+  target: ana.finfourier.transform
+  reason: The group is the cube with coordinatewise multiplication, and the coefficients are divided by its size.

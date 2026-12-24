@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There are $12$ pentagons. Let there be $p$ pentagons and $h$ hexagons. Each edge lies on two faces and each vertex on three. So $E=\frac{5p+6h}2$ and $V=\frac{5p+6h}3$. By [[geo.polytopes.euler]]
+  *Step 1.* There are $12$ pentagons. Let there be $p$ pentagons and $h$ hexagons. Each edge lies on two faces and each vertex on three: a plane that cuts off a vertex meets the polytope in a triangle, whose vertices come from the three edges and whose sides come from the faces at this vertex. So $E=\frac{5p+6h}2$ and $V=\frac{5p+6h}3$. By [[geo.polytopes.euler]]
   $$2=V-E+F=(5p+6h)\Bigl(\frac13-\frac12\Bigr)+p+h=\frac p6.$$
   So $p=12$. The dodecahedron has $h=0$, and a football has $h=20$. $\blacksquare$
 source:
@@ -32,3 +32,12 @@ steps:
 - id: s1
   output: There are $12$ pentagons.
   title: The count
+lean:
+  path: lean/Arche/Lessons/Polytopes/Football.lean
+  declaration: Arche.Lessons.Polytopes.Football.football
+  scope: 'For a polytope of dimension 3 whose faces of dimension 2 have 5 or 6 vertices and with exactly three edges
+    at each vertex: 2E = 5p + 6h = 3V, p = 12, and not all faces of dimension 2 are hexagons. Same route: the double
+    counts and Euler''s formula. That each edge lies on two faces, that each vertex lies on three, and that a polygon
+    has as many edges as vertices are proved here, with a plane that cuts off one vertex and Euler''s formula for
+    the section. Faces that are pentagons are counted by their number of vertices. The remark that the dodecahedron
+    has h = 0 and a football h = 20 is not formalised.'

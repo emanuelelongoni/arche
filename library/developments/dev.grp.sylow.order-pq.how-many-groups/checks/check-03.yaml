@@ -1,0 +1,26 @@
+id: dev.grp.sylow.order-pq.how-many-groups.check-03
+development: dev.grp.sylow.order-pq.how-many-groups
+about:
+  atom: grp.sylow.order-pq
+capability: apply
+form: table
+question: |-
+  A group with $39 = 3 \cdot 13$ elements is not abelian. Count its subgroups and its elements of each order listed.
+table:
+  columns: ['Subgroups', 'Elements']
+  rows:
+  - label: 'of order $3$'
+    answers: [13, 26]
+  - label: 'of order $13$'
+    answers: [1, 12]
+  - label: 'of order $39$'
+    answers: [1, 0]
+explanation: |-
+  There is one subgroup of order $13$, with $12$ elements of that order. Were there only one subgroup of order $3$, the group would be cyclic, so there are $13$. Two of them have only $e$ in common, so they hold $13 \cdot 2 = 26$ elements of order $3$. Now $1 + 12 + 26 = 39$, and nothing is left for the order $39$. The only subgroup of order $39$ is the group itself.
+lean:
+  path: lean/Arche/Developments/SylowOrderPqHowManyGroups/Check03.lean
+  declaration: Arche.Developments.SylowOrderPqHowManyGroups.Check03.certificate
+  scope: "Every group with 39 elements that is not abelian has 13 subgroups and 26 elements of order 3, one subgroup and 12 elements of order 13, one subgroup and no element of order 39. Such a group exists: the maps x -> cx + d on Z/13 with c^3 = 1."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

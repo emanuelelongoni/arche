@@ -1,0 +1,51 @@
+id: ana.control.kalman.proof
+kind: proof
+cluster: ana-control
+status: draft
+title: Vectors that no control can move
+gist: A direction is out of reach exactly if a function with values in the row vectors vanishes, and then all its
+  derivatives vanish.
+body: |-
+  *The idea*
+
+  Compare the orthogonal complements of the two spaces.
+
+  *The argument*
+
+  *Step 1.* For $T>0$ the image of $W_T$ is the column space of $[A\,|\,B]$. Let $y\in\mathbb R^n$ be perpendicular to the image of $W_T$. Then $0=y^TW_Ty=\int_0^T|B^Te^{sA^T}y|^2ds$. So the continuous function $s\mapsto y^Te^{sA}B$ is $0$ on $[0,T]$. Its derivatives at $0$ are $y^TA^kB$, so these are $0$ for all $k\ge0$, and $y$ is perpendicular to the columns of $[A\,|\,B]$. Conversely let $y^TA^kB=0$ for $0\le k<n$. By [[lin.charpoly.cayley-hamilton]] $A^n$ is a combination of the $A^k$ with $k<n$, and by induction so is each higher power. So $y^TA^kB=0$ for all $k\ge0$, and $y^Te^{sA}B=\sum_k\frac{s^k}{k!}y^TA^kB=0$ for all $s$. So $y^TW_T=0$. As $W_T$ is symmetric, $y$ is perpendicular to its image. Two subspaces of $\mathbb R^n$ with the same orthogonal complement are equal.
+
+  *Step 2.* The states that can be reached from $0$ in the time $T>0$ form the column space of $[A\,|\,B]$, and (1), (2), (3) are equivalent. The first statement is part (a) of [[ana.control.gramian]] together with the first step. By the same part the system is controllable in the time $T$ exactly if the image of $W_T$ is $\mathbb R^n$, that is, if $[A\,|\,B]$ has the rank $n$. This condition does not contain $T$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.control.kalman
+requires:
+- atom: ana.control.gramian
+  capability: apply
+  reason: The reachable states are the image of the matrix W.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Higher powers of A are combinations of the first n powers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $T>0$ the image of $W_T$ is the column space of $[A\,|\,B]$.
+  title: The same complement
+- id: s2
+  output: The states that can be reached from $0$ in the time $T>0$ form the column space of $[A\,|\,B]$, and (1),
+    (2), (3) are equivalent.
+  title: The equivalence
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Control/Kalman.lean
+  declaration: Arche.Lessons.Control.Kalman.kalman
+  scope: 'For every T > 0 the states reached from 0 are the column space of [A|B], and the three conditions are
+    equivalent. As in the text the images of W_T and of [A|B] have the same orthogonal complement: one direction
+    differentiates yᵀe^{sA}B k times at 0, the other uses the theorem of Cayley and Hamilton and the exponential
+    series; then part (a) of the certified theorem on W_T is applied.'

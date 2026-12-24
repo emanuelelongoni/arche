@@ -1,0 +1,47 @@
+id: ana.plane-flows.flow
+kind: definition
+cluster: ana-plane-flows
+status: draft
+title: Orbits, limit sets and stability
+gist: A vector field moves each point along a solution, and the words for the long-term behaviour of these solutions
+  are fixed.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open, and let $f:U\to\mathbb R^n$ be continuously differentiable. A *solution* is a differentiable function $x$ from an interval to $U$ with $x'(t)=f(x(t))$. For $y\in U$ let $\varphi_t(y)$ be the value at the time $t$ of the solution $x$ with $x(0)=y$, on its largest interval. This interval is open. If we say that a solution exists for all $t\ge0$, that it stays in a set or tends to a point for $t\ge0$, or that an equilibrium is stable, we always mean solutions that are continued to their largest interval. If $x$ is a solution, then $t\mapsto x(t+c)$ is one for each real $c$. So $\varphi_s(\varphi_t(y))=\varphi_{s+t}(y)$ whenever the left side exists. By [[geo.mechanics.flow-derivative]] $\varphi_t(y)$ is a continuously differentiable function of $(t,y)$, and it is defined on an open set.
+
+  *Solutions in a compact set last forever*
+
+  Let $K\subseteq U$ be compact. If a solution stays in $K$ as long as it exists for $t\ge0$, then it exists for all $t\ge0$. Indeed, there is $r>0$ such that the closed balls with the radius $r$ around the points of $K$ lie in one compact subset of $U$. By [[ana.contract.picard]] there is $h>0$ such that the solution through any point of $K$ exists at least for the time $h$. The same holds for $t\le0$.
+
+  *Orbits*
+
+  The *orbit* of $y$ is the set of all $\varphi_t(y)$. An *equilibrium* is a point $p$ with $f(p)=0$. Its orbit is $\{p\}$. A *closed orbit* is the orbit of a solution $x$ that is not constant and satisfies $x(t+P)=x(t)$ for all $t$ and some $P>0$. There is a smallest such $P$, the *period*, and $x$ is injective on $[0,P)$. If a solution that is not constant takes the same value at two times $s<t$, then its orbit is closed, and $t-s$ is a multiple of the period.
+
+  A set $M\subseteq U$ is *invariant* if $\varphi_t(y)$ exists and is in $M$ for all $y\in M$ and all real $t$. It is *positively invariant* if this holds for all $t\ge0$.
+
+  *Limit sets*
+
+  Let $x$ be a solution that exists for all $t\ge0$. Its *limit set* $\omega(x)$ is the set of all $y\in\mathbb R^n$ for which there are times $t_k\to\infty$ with $x(t_k)\to y$.
+
+  *Stability*
+
+  An equilibrium $p$ is *stable* if for every $\varepsilon>0$ there is $\delta>0$ such that every solution with $|x(0)-p|<\delta$ exists for all $t\ge0$ and satisfies $|x(t)-p|<\varepsilon$ there. It is *asymptotically stable* if it is stable and there is $\delta>0$ such that $x(t)\to p$ for $t\to\infty$ for every solution with $|x(0)-p|<\delta$. An equilibrium that is not stable is *unstable*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.picard
+  capability: read
+  reason: Know that a differential equation has exactly one solution through a point for a short time.
+- atom: geo.mechanics.flow-derivative
+  capability: read
+  reason: Know that the solution depends smoothly on the starting point.
+parts:
+- id: solutions-in-a-compact-set-last-forever
+  title: Solutions in a compact set last forever
+- id: orbits
+  title: Orbits
+- id: limit-sets
+  title: Limit sets
+- id: stability
+  title: Stability

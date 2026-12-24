@@ -1,0 +1,24 @@
+id: x.comb.flows.rounding
+kind: problem
+cluster: comb-flows
+status: draft
+title: Rounding a table without spoiling its sums
+gist: A table of real numbers is to be rounded together with the sums of its rows and columns.
+body: |-
+  A table has $p\ge1$ rows and $q\ge1$ columns of real numbers $a_{ij}$. A real number $a$ may be *rounded* to $\lfloor a\rfloor$ or to $\lceil a\rceil$, whichever one likes; if $a$ is an integer, both are $a$.
+
+  Show that one can round all entries $a_{ij}$ in such a way that at the same time the sum of each row, the sum of each column and the sum of all entries of the new table are rounded values of the corresponding sums of the old table.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.flows.circulation
+  capability: select
+  reason: Recognise the table as a circulation.
+exercises:
+- atom: comb.flows.circulation
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,27 @@
+id: geo.rigidity.laman
+kind: statement
+cluster: geo-rigidity
+status: draft
+title: The theorem of Pollaczek-Geiringer and Laman
+gist: Whether a plane framework is rigid for almost all positions of its joints can be decided by counting rods.
+body: |-
+  Let $G$ be a graph with $n\ge2$ vertices $1,\ldots,n$. The following are equivalent.
+
+  (a) There is a map $p:V\to\mathbb R^2$ such that $(G,p)$ is infinitesimally rigid.
+
+  (b) There is a Laman graph with the same vertices as $G$ all of whose edges are edges of $G$.
+
+  (c) There is a polynomial $F\ne0$ in $2n$ variables with integer coefficients such that $(G,p)$ is infinitesimally rigid for every $p:V\to\mathbb R^2$ with $F(p(1),\ldots,p(n))\ne0$.
+
+  A graph with these properties is called *generically rigid in the plane*. By (c) such a graph is rigid whenever the $2n$ coordinates of the joints are algebraically independent over $\mathbb Q$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.rigidity.framework
+  capability: read
+  reason: Know when a framework is infinitesimally rigid.
+- atom: geo.rigidity.laman-graph
+  capability: read
+  reason: Know the graphs with the right counts.

@@ -1,0 +1,23 @@
+id: grp.hyperbolic.cone-types
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: Finitely many views to the outside
+gist: In a hyperbolic group the ways to continue a shortest path depend only on a bounded neighbourhood of its end.
+body: |-
+  Let $G$ be a group with a finite generating set $S$ whose word metric is $\delta$-hyperbolic. The *cone type* of $g\in G$ is the set
+  $$\tau(g)=\{h\in G:|gh|=|g|+|h|\}.$$
+
+  (a) $\tau(g)$ is determined by the set of the $v\in G$ with $|v|\le2\delta+1$ and $|gv|<|g|$. So there are at most $2^{b(2\delta+1)}$ cone types. (Cannon)
+
+  (b) If $s\in\tau(g)$ and $|s|=1$, then $\tau(gs)$ is determined by $\tau(g)$ and $s$.
+
+  (c) If $G$ is infinite, it has an element of infinite order.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.space
+  capability: read
+  reason: Know lengths, balls and hyperbolic groups.

@@ -1,0 +1,43 @@
+id: ring.differentials.false-separable.witness
+kind: witness
+cluster: ring-differentials
+status: draft
+title: A field in which every element is a p-th power
+gist: The differential of a p-th power is zero in characteristic p, whatever the element is.
+body: |-
+  Let $p$ be a prime and $K_0=\mathbb F_p(t)$ with a variable $t$. In an algebraic closure of $K_0$ let $t_0=t$ and $t_{n+1}$ be the root of $x^p-t_n$. Let $L$ be the union of the fields $\mathbb F_p(t_0)\subseteq\mathbb F_p(t_1)\subseteq\mathbb F_p(t_2)\subseteq\cdots$.
+
+  Every element of $L$ is a $p$-th power in $L$. Indeed an element of $\mathbb F_p(t_n)$ is a quotient of polynomials in $t_n=t_{n+1}^p$ with coefficients in $\mathbb F_p$. As $a^p=a$ for $a\in\mathbb F_p$, it is the $p$-th power of the same quotient in $t_{n+1}$. For $b=c^p$ we have $db=p\,c^{p-1}dc=0$. So $\Omega_{L/\mathbb F_p}=0$ and $\Omega_{L/K_0}=0$.
+
+  But $t\in L$ is transcendental over $\mathbb F_p$. So the claim fails for $L/\mathbb F_p$. The extension $L/K_0$ is algebraic. The element $t_1$ is a root of $x^p-t=(x-t_1)^p$. It does not lie in $K_0$: if $t=(u/v)^p$ with polynomials $u,v\in\mathbb F_p[t]$, then $tv^p=u^p$, and the degrees $1+p\deg v$ and $p\deg u$ would be equal. So the minimal polynomial of $t_1$ divides $(x-t_1)^p$ and has a degree of at least $2$. It has a multiple root, and $t_1$ is not separable over $K_0$.
+
+  *What is true*
+
+  If $L$ is generated as a field by finitely many elements over $K$, the claim is true [[ring.differentials.separable]]. The field in the example needs infinitely many generators.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ring.differentials.false-separable
+requires:
+- atom: ring.differentials.false-separable
+  capability: read
+  reason: One field serves for a transcendental and for an inseparable extension.
+- atom: ring.differentials.separable
+  capability: read
+  reason: It gives the condition under which the claim is true.
+- atom: ring.differentials.derivation
+  capability: apply
+  reason: The product rule gives the differential of a power.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Differentials/FalseSeparable.lean
+  declaration: Arche.Lessons.Differentials.FalseSeparable.certificate
+  scope: 'For every prime p the union L of the fields F_p(t_n) in an algebraic closure of F_p(t): every element
+    is a p-th power, the differentials over F_p and over K_0 = F_p(t) are 0, t is transcendental over F_p, L is
+    algebraic over K_0, and t_1 is not separable over K_0. So the claim is false. That t is no p-th power is the
+    comparison of degrees of the text; the minimal polynomial of t_1 is shown to be x^p - t, slightly more than
+    the text needs. The last remark, that L needs infinitely many generators over each of the two fields, follows
+    from the certificate of ring.differentials.separable.'

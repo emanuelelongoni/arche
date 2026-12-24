@@ -1,176 +1,19 @@
 import Mathlib
+import Arche.Lessons.Characters.Frobenius
 noncomputable section
 namespace Arche.Lessons.Characters.Mackey
 open Representation
 open scoped Classical ComplexConjugate
+open InducedFormula (extChar same formula)
+open Shared (conjugate)
+open Frobenius (pair byFormula)
 variable {G W : Type*} [Group G] [Fintype G] (H : Subgroup G)
   [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W] (ρ : Representation ℂ H W)
-
-def extChar (g : G) : ℂ := if h : g ∈ H then ρ.character ⟨g,h⟩ else 0
-
-variable {T : Set G} (c : Subgroup.IsComplement H T)
-include c in
-omit [Fintype G] in
-lemma coords (h : H) (r : T) : c.equiv (h.val * r.val) = (h,r) :=
-  c.equiv.apply_symm_apply (h,r)
-
-def put (c : Subgroup.IsComplement H T) (r : T) : W →ₗ[ℂ] coindV H.subtype ρ where
-  toFun w := ⟨fun g => if (c.equiv g).2 = r then ρ (c.equiv g).1 w else 0, by
-    intro h g
-    change (if (c.equiv (h.val * g)).2 = r then ρ (c.equiv (h.val * g)).1 w else 0) = _
-    rw [c.equiv_mul_left]
-    split <;> simp_all⟩
-  map_add' u v := by ext g; simp; split <;> simp
-  map_smul' a u := by ext g; simp
-
-def ev (r : T) : coindV H.subtype ρ →ₗ[ℂ] W :=
-  (LinearMap.proj r.val).comp (coindV H.subtype ρ).subtype
-
-include c in
-omit [Fintype G] [FiniteDimensional ℂ W] in
-lemma blocks [Fintype T] :
-    ∑ r : T, (put H ρ c r).comp (ev H ρ r) = LinearMap.id := by
-  ext f g
-  rw [LinearMap.sum_apply, Submodule.coe_sum, Finset.sum_apply]
-  simp only [put, ev, LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk,
-    LinearMap.proj_apply, Submodule.subtype_apply, LinearMap.id_apply]
-  rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ _)]
-  simpa only [Subgroup.subtype_apply, c.equiv_fst_mul_equiv_snd] using
-    (f.property (c.equiv g).1 (c.equiv g).2.val).symm
-
-include c in
-omit [Fintype G] [FiniteDimensional ℂ W] in
-lemma diagonal (r : T) (x : G) :
-    LinearMap.trace ℂ W (((ev H ρ r).comp (coind H.subtype ρ x)).comp (put H ρ c r)) =
-      extChar H ρ (r.val * x * r.val⁻¹) := by
-  unfold extChar
-  split
-  next h =>
-    let a : H := ⟨r.val * x * r.val⁻¹,h⟩
-    have hr : c.equiv (r.val * x) = (a,r) := by
-      simpa [a] using coords H c a r
-    change _ = LinearMap.trace ℂ W (ρ a)
-    congr 1
-    ext w
-    change (if (c.equiv (r.val*x)).2 = r then ρ (c.equiv (r.val*x)).1 w else 0) = _
-    simp [hr]
-  next h =>
-    have hn : (c.equiv (r.val*x)).2 ≠ r := by
-      intro he
-      apply h
-      rw [← show ((c.equiv (r.val*x)).1 : G) = r.val*x*r.val⁻¹ by
-        rw [c.equiv_fst_eq_mul_inv, he]]
-      exact Subtype.property _
-    rw [← map_zero (LinearMap.trace ℂ W)]
-    congr 1
-    ext w
-    change (if (c.equiv (r.val*x)).2 = r then ρ (c.equiv (r.val*x)).1 w else 0) = 0
-    simp [hn]
-
-omit [Fintype G] [FiniteDimensional ℂ W] in
-lemma same (h : H) (y : G) : extChar H ρ (h.val*y*h.val⁻¹) = extChar H ρ y := by
-  by_cases hy : y ∈ H
-  · have hm := H.mul_mem (H.mul_mem h.property hy) (H.inv_mem h.property)
-    simp only [extChar, dite_eq_left hm, dite_eq_left hy]
-    exact ρ.char_conj ⟨y,hy⟩ h
-  · have hn : h.val*y*h.val⁻¹ ∉ H := fun p => hy (by
-      simpa [mul_assoc] using H.mul_mem (H.inv_mem h.property) (H.mul_mem p h.property))
-    simp [extChar, hn, hy]
-
-/-- grp.chars.induced-formula.proof -/
-theorem formula (x : G) :
-    (coind H.subtype ρ).character x =
-      (Fintype.card H : ℂ)⁻¹ * ∑ g : G, extChar H ρ (g*x*g⁻¹) := by
-  obtain ⟨T,c,_⟩ := H.exists_isComplement_right 1
-  let := Fintype.ofFinite T
-  have tr : (coind H.subtype ρ).character x =
-      ∑ r : T, extChar H ρ (r.val*x*r.val⁻¹) := by
-    unfold character
-    conv_lhs => arg 2; rw [← LinearMap.id_comp (coind H.subtype ρ x), ← blocks H ρ c]
-    have distribute : (∑ r : T, (put H ρ c r).comp (ev H ρ r)).comp (coind H.subtype ρ x) =
-        ∑ r : T, ((put H ρ c r).comp (ev H ρ r)).comp (coind H.subtype ρ x) := by
-      apply LinearMap.ext
-      intro v
-      simp only [LinearMap.comp_apply, LinearMap.sum_apply]
-    rw [distribute]
-    rw [map_sum]
-    apply Finset.sum_congr rfl
-    intro r _
-    rw [LinearMap.comp_assoc, LinearMap.trace_comp_comm']
-    exact diagonal H ρ c r x
-  rw [tr, ← Equiv.sum_comp c.equiv.symm, Fintype.sum_prod_type]
-  have term (h : H) (r : T) :
-      extChar H ρ (c.equiv.symm (h,r)*x*(c.equiv.symm (h,r))⁻¹) =
-      extChar H ρ (r.val*x*r.val⁻¹) := by
-    change extChar H ρ (h.val*r.val*x*(h.val*r.val)⁻¹) = _
-    simpa [mul_assoc] using same H ρ h (r.val*x*r.val⁻¹)
-  simp_rw [term]
-  simp [nsmul_eq_mul, Fintype.card_ne_zero]
-
-/-- grp.chars.induced-formula.proof, empty sum. -/
-theorem vanishes (x : G) (hx : ∀ g : G, g*x*g⁻¹ ∉ H) :
-    (coind H.subtype ρ).character x = 0 := by simp [formula, extChar, hx]
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
   (σ : Representation ℂ G V)
 
-def pair {K : Type*} [Fintype K] (a b : K → ℂ) :=
-  (Fintype.card K : ℂ)⁻¹ * ∑ g, a g * conj (b g)
-
-omit [FiniteDimensional ℂ V] in
-/-- grp.chars.frobenius.proof-by-the-formula -/
-theorem byFormula :
-    pair σ.character (coind H.subtype ρ).character =
-    pair (fun h : H => σ.character h.val) ρ.character := by
-  have inner (g : G) : ∑ x, σ.character x * conj (extChar H ρ (g*x*g⁻¹)) =
-      ∑ y : H, σ.character y.val * conj (ρ.character y) := by
-    calc
-      _ = ∑ y : G, σ.character y * conj (extChar H ρ y) := by
-        conv_rhs => rw [← Equiv.sum_comp (MulAut.conj g).toEquiv]
-        simp [MulAut.conj_apply, σ.char_conj]
-      _ = _ := by
-        rw [← Fintype.sum_subtype_add_sum_subtype (fun y => y ∈ H)]
-        simp [extChar]
-        apply Finset.sum_eq_zero
-        intro i _
-        simp [i.property]
-  unfold pair
-  simp_rw [formula, map_mul, map_inv₀, map_natCast, map_sum, mul_left_comm (σ.character _)
-    ((Fintype.card H : ℂ)⁻¹), Finset.mul_sum _ _ (σ.character _)]
-  rw [← Finset.mul_sum, Finset.sum_comm]
-  simp_rw [inner]
-  simp [nsmul_eq_mul]
-  field_simp
-
 open scoped ComplexOrder
-open Matrix in
-lemma conjugate (x : G) : conj (σ.character x) = σ.character x⁻¹ := by
-  let b := Module.finBasis ℂ V
-  let A := (LinearMap.toMatrixAlgEquiv b).toMonoidHom.comp σ
-  let P := ∑ g : G, (A g)ᴴ * A g
-  have unit : IsUnit P := by
-    apply PosDef.isUnit
-    apply posDef_sum Finset.univ_nonempty
-    intro g _
-    exact PosDef.conjTranspose_mul_self _ (mulVec_injective_iff_isUnit.mpr (Group.isUnit g |>.map A))
-  have inv : (A x)ᴴ * P * A x = P := by
-    unfold P
-    rw [Finset.mul_sum, Finset.sum_mul]
-    simpa [mul_assoc] using Equiv.sum_comp (Equiv.mulRight x) (fun g => (A g)ᴴ * A g)
-  have commute : (A x)ᴴ * P = P * A x⁻¹ := by
-    conv_rhs => rw [← inv]
-    simp only [mul_assoc, ← map_mul, mul_inv_cancel, map_one, mul_one]
-  unfold character
-  rw [LinearMap.trace_eq_matrix_trace ℂ b, LinearMap.trace_eq_matrix_trace ℂ b]
-  change conj (A x).trace = (A x⁻¹).trace
-  change star (A x).trace = _
-  rw [← trace_conjTranspose]
-  obtain ⟨u,hu⟩ := unit
-  rw [← hu] at commute
-  calc
-    _ = ((A x)ᴴ * u.val * (u⁻¹).val).trace := by simp [mul_assoc]
-    _ = _ := by rw [commute, trace_mul_comm]; simp [← mul_assoc]
-
 
 lemma dimension {U : Type*} [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
     (τ : Representation ℂ G U) :

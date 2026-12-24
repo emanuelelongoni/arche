@@ -20,7 +20,7 @@ body: |-
 
   *Step 3.* For every regular $x$ there is $w\in W$ with $wx\in C$. For $\alpha\in\Delta$ we have $s_\alpha\rho=\rho-\alpha$, because $s_\alpha$ permutes the other positive roots and sends $\alpha$ to $-\alpha$. Choose $w\in W$ such that $(wx,\rho)$ is as large as possible. Then $(wx,\rho)\ge(s_\alpha wx,\rho)=(wx,s_\alpha\rho)=(wx,\rho)-(wx,\alpha)$. So $(wx,\alpha)\ge0$. As $x$ is regular and $w^{-1}\alpha$ is a root, $(wx,\alpha)=(x,w^{-1}\alpha)\ne0$.
 
-  *Step 4.* Part (c) holds. If $wx\in C$ and $w'x\in C$, let $u=w'w^{-1}$. For a positive root $\beta$ we have $(u\beta,w'x)=(\beta,wx)>0$. So $u\beta$ is positive. By the second step $u=e$. The group $W$ maps chambers onto chambers. So it acts on them, each can be mapped onto $C$, and only $e$ maps $C$ onto $C$. This gives the claim for any two chambers. A set of simple roots depends only on the chamber of the vector that was used to choose the positive roots, and $w$ maps the simple roots for $x$ to those for $wx$. $\blacksquare$
+  *Step 4.* Part (c) holds. If $wx\in C$ and $w'x\in C$, let $u=w'w^{-1}$. For a positive root $\beta$ we have $(u\beta,w'x)=(\beta,wx)>0$. So $u\beta$ is positive. By the second step $u=e$. The group $W$ maps chambers onto chambers. So it acts on them, each can be mapped onto $C$ by the third step, and only $e$ maps $C$ onto $C$. This gives the claim for any two chambers. A set of simple roots depends only on the chamber of the vector that was used to choose the positive roots, and $w$ maps the simple roots for $x$ to those for $wx$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -57,6 +57,14 @@ steps:
   title: Only one element
   after:
   - s2
+  - s3
+hypotheses:
+- hypothesis: For (b), $w$ sends all positive roots to positive roots.
+  used_in:
+  - s2
+- hypothesis: For (c), $x$ is regular.
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/RootSystems/WeylGroup.lean
   declaration: Arche.Lessons.RootSystems.WeylGroup.weyl_group

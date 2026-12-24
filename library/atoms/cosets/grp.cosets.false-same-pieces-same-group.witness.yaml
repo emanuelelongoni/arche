@@ -13,3 +13,16 @@ source:
 refutes: grp.cosets.false-same-pieces-same-group
 references:
 - grp.extensions.extension-problem
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: It shares its pieces of order 2 with the cyclic group of order 4.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The witnesses include the cyclic groups C_4 and C_6.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The second witness is S_3.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Subgroups and quotients of order 2 are all cyclic of order 2.

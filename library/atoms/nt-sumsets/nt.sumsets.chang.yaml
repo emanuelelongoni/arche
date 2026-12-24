@@ -1,0 +1,25 @@
+id: nt.sumsets.chang
+kind: statement
+cluster: nt-sumsets
+status: draft
+title: Large Fourier coefficients have a small basis
+gist: The characters with large coefficients of a dense set are products of a few of them, with a logarithm of the
+  density in the bound.
+body: |-
+  Let $G$ be a finite abelian group, $A\subseteq G$ not empty, $\alpha=\frac{|A|}{|G|}$, and let $\hat1_A(\chi)=\sum_{x\in A}\overline{\chi(x)}$. For $0<\varrho\le1$ let $\Lambda$ be the set of all characters $\chi$ with $|\hat1_A(\chi)|\ge\varrho|A|$.
+
+  Characters $\chi_1,\ldots,\chi_d$ are *dissociated* if $\chi_1^{\varepsilon_1}\cdots\chi_d^{\varepsilon_d}=1$ with $\varepsilon_j\in\{-1,0,1\}$ is possible only for $\varepsilon_1=\cdots=\varepsilon_d=0$.
+
+  (Chang)
+
+  (a) If $\chi_1,\ldots,\chi_d\in\Lambda$ are dissociated, then $d\le\dfrac2{\varrho^2}\ln\dfrac1\alpha$.
+
+  (b) There are $d\le\dfrac2{\varrho^2}\ln\dfrac1\alpha$ characters $\chi_1,\ldots,\chi_d\in\Lambda$ such that each element of $\Lambda$ has the form $\chi_1^{\varepsilon_1}\cdots\chi_d^{\varepsilon_d}$ with $\varepsilon_j\in\{-1,0,1\}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.transform
+  capability: read
+  reason: Know characters and the Fourier transform on a finite abelian group.

@@ -1,85 +1,15 @@
 import Mathlib
+import Arche.Lessons.MarkovChains.ReturnTimes
 
 open Finset
 noncomputable section
 namespace Arche.Lessons.MarkovChains.Trees
+open HittingFinite (Chain Reach)
+open ReturnTimes (Stationary normalize reduceClass)
 
 variable {S : Type} [Fintype S] [DecidableEq S]
 
-structure Chain (S : Type) [Fintype S] where
-  p : Matrix S S ℝ
-  pos : ∀ x y, 0 ≤ p x y
-  row : ∀ x, ∑ y, p x y = 1
-
 variable (C : Chain S)
-def Reach := Relation.ReflTransGen (fun x y => 0 < C.p x y)
-
-
-def Stationary (π : S → ℝ) :=
-  (∀ x, 0 ≤ π x) ∧ (∑ x, π x) = 1 ∧ ∀ z, ∑ y, π y * C.p y z = π z
-
-omit [DecidableEq S] in
-lemma normalize (w : S → ℝ) (hw : ∀ x, 0 ≤ w x) (total : 0 < ∑ x, w x)
-    (inv : ∀ z, ∑ y, w y * C.p y z = w z) :
-    Stationary C (fun y => w y / ∑ x, w x) := by
-  refine ⟨fun y => div_nonneg (hw y) total.le, ?_, fun z => ?_⟩
-  · rw [← sum_div, div_self total.ne']
-  simp_rw [div_mul_eq_mul_div, ← sum_div, inv]
-
-lemma reduceClass [Nonempty S]
-    (solve : ∀ (T : Type) [Fintype T] [DecidableEq T] [Nonempty T] (D : Chain T),
-      (∀ u v, Reach D u v) → ∃ π, Stationary D π) : ∃ π, Stationary C π := by
-  classical
-  let R (x : S) := univ.filter (Reach C x)
-  have mem (x y) : y ∈ R x ↔ Reach C x y := by simp [R]
-  obtain ⟨x,_,small⟩ := exists_min_image univ (fun x => (R x).card) univ_nonempty
-  have closed (y) (hy : y ∈ R x) : R y ⊆ R x := fun z hz =>
-    (mem x z).mpr (((mem x y).mp hy).trans ((mem y z).mp hz))
-  have same (y) (hy : y ∈ R x) : R y = R x :=
-    eq_of_subset_of_card_le (closed y hy) (small y (mem_univ _))
-  let T := ↥(R x)
-  let _ : Nonempty T := ⟨⟨x,(mem x x).mpr .refl⟩⟩
-  have exit (u : T) (z : S) (hz : z ∉ R x) : C.p u z = 0 := by
-    refine le_antisymm (le_of_not_gt fun h => hz ?_) (C.pos _ _)
-    exact closed u u.property ((mem _ _).mpr (.single h))
-  let D : Chain T := {
-    p := Matrix.of fun u v => C.p u.val v.val
-    pos := fun u v => C.pos _ _
-    row := fun u => by
-      change ∑ v : ↥(R x), C.p u v.val = 1
-      calc
-      _ = ∑ v ∈ R x, C.p u v := sum_attach _ (fun v => C.p u v)
-      _ = ∑ v, C.p u v := sum_subset (subset_univ _) fun v _ hv => exit u v hv
-      _ = 1 := C.row _
-  }
-  have irr (u v : T) : Reach D u v := by
-    have path : Reach C u.val v.val :=
-      (mem _ _).mp (by rw [same _ u.property]; exact v.property)
-    have liftPath (z : S) (h : Reach C u.val z) :
-        ∃ hz : z ∈ R x, Reach D u ⟨z,hz⟩ := by
-      induction h with
-      | refl => exact ⟨u.property,.refl⟩
-      | @tail y z _ edge ih =>
-        obtain ⟨hy,hp⟩ := ih
-        exact ⟨closed y hy ((mem y z).mpr (.single edge)), hp.tail edge⟩
-    exact (liftPath _ path).choose_spec
-  obtain ⟨π,hπ,one,inv⟩ := solve T D irr
-  let w (y : S) := if h : y ∈ R x then π ⟨y,h⟩ else 0
-  have restrictSum (f : S → ℝ) :
-      ∑ y, w y * f y = ∑ u : T, π u * f u.val := by
-    rw [← sum_subset (subset_univ (R x)) (show ∀ y ∈ univ, y ∉ R x → w y * f y = 0
-      from fun y _ hy => by simp [w,hy])]
-    rw [← sum_attach]
-    apply sum_congr rfl
-    intro u _
-    simp [w,u.property]
-  refine ⟨w,fun y => by unfold w; split; exact hπ _; exact le_rfl, ?_, fun z => ?_⟩
-  · simpa using (restrictSum (fun _ => 1)).trans (by simpa using one)
-  rw [restrictSum (fun y => C.p y z)]
-  by_cases hz : z ∈ R x
-  · rw [show w z = π ⟨z,hz⟩ by simp [w,hz]]
-    exact inv ⟨z,hz⟩
-  · simp [w,hz,exit _ z hz]
 
 open Function
 open scoped Classical

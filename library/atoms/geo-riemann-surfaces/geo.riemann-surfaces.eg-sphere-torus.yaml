@@ -5,7 +5,7 @@ status: draft
 title: The sphere and the tori
 gist: The plane with one more point and the plane modulo a lattice are the first compact Riemann surfaces.
 body: |-
-  *The sphere.* Let $\widehat{\mathbb C}=\mathbb C\cup\{\infty\}$, where the sets $\{|z|>r\}\cup\{\infty\}$ are the neighbourhoods of $\infty$. On $\mathbb C$ take the chart $z$, and on $\widehat{\mathbb C}\setminus\{0\}$ the chart $w=\frac1z$ with $w(\infty)=0$. The change of coordinates is $z\mapsto\frac1z$ on $\mathbb C\setminus\{0\}$. The space is compact.
+  *The sphere.* Let $\widehat{\mathbb C}=\mathbb C\cup\{\infty\}$, where the sets $\{|z|>r\}\cup\{\infty\}$ form a basis of the neighbourhoods of $\infty$. On $\mathbb C$ take the chart $z$, and on $\widehat{\mathbb C}\setminus\{0\}$ the chart $w=\frac1z$ with $w(\infty)=0$. The change of coordinates is $z\mapsto\frac1z$ on $\mathbb C\setminus\{0\}$. The space is compact.
 
   A meromorphic function on a Riemann surface $X$ is the same as a holomorphic map $X\to\widehat{\mathbb C}$ that is not constantly $\infty$: the poles are the points with the value $\infty$, since $\frac1f$ is holomorphic near a pole.
 
@@ -21,3 +21,11 @@ requires:
 - atom: ana.elliptic.function
   capability: read
   reason: Know lattices and elliptic functions.
+lean:
+  path: lean/Arche/Lessons/RiemannSurfaces/EgSphereTorus.lean
+  declaration: Arche.Lessons.RiemannSurfaces.EgSphereTorus.example_
+  scope: Every claim of the text. The sphere is the one-point compactification with the charts z and 1/w, its change
+    of coordinates and its compactness; meromorphic functions with the set P of poles are the holomorphic maps to
+    the sphere that are not constantly infinity. For a lattice, discs without equivalent points give charts, two
+    of them differ locally by a lattice translation, a closed parallelogram covers the torus, the torus is compact,
+    and its meromorphic functions are the functions of the plane that are meromorphic and periodic.

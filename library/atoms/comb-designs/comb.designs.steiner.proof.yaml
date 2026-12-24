@@ -38,3 +38,12 @@ steps:
 - id: s2
   output: For $v=6n+1$ with $n\ge1$ there is a system.
   title: The remainder one
+lean:
+  path: lean/Arche/Lessons/Designs/Steiner.lean
+  declaration: Arche.Lessons.Designs.Steiner.steiner
+  scope: 'The full equivalence for all v ≥ 4, with a Steiner triple system as a finite family of blocks of 3 points
+    that covers each pair exactly once, on any finite set of v points. Same route: the necessary condition is comb.designs.parameters;
+    the triples {(x,i),(y,i),(x∘y,i+1)} are formed from a commutative operation with unique solutions, first with
+    x∘y = (n+1)(x+y) in ℤ/(2n+1), then with the halved remainder of x+y modulo 2n and one more point; each pair
+    is covered, and the number of triples shows that no pair is covered twice. The part that both constructions
+    share is one lemma (construct).'

@@ -3,8 +3,8 @@ kind: proof
 cluster: grp-root-systems
 status: draft
 title: A part with the same property is everything
-gist: The quadratic form is a sum of squares that vanishes only at one vector, so no proper part of the graph can
-  have such a vector.
+gist: The quadratic form is a sum of squares that vanishes only at the multiples of one vector, so no proper part
+  of the graph can have such a vector.
 body: |-
   *The idea*
 
@@ -46,6 +46,26 @@ steps:
   output: The theorem holds.
   title: The part is the whole graph
   after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\Gamma$ is connected.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\Gamma$ has at least two vertices.
+  used_in:
+  - s2
+- hypothesis: No edge leads from a vertex to itself.
+  used_in:
+  - s1
+  - s2
+- hypothesis: All $d_i$ are positive.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $2d_i=\sum_jm_{ij}d_j$ for all $i$.
+  used_in:
   - s1
   - s2
 lean:

@@ -1,0 +1,25 @@
+id: nt.second-proofs.gauss-congruence
+kind: statement
+cluster: nt-second-proofs
+status: draft
+title: The congruence of Gauss
+gist: A sum of powers with signs, taken over the divisors of the exponent, extends Fermat's congruence to exponents
+  that are not prime.
+body: |-
+  Let $n\ge1$ and $a$ be integers, and let $\mu$ be the function in [[nt.functions.mobius-function]]. Then $n$ divides
+  $$\sum_{d\mid n}\mu\Bigl(\frac nd\Bigr)a^d,$$
+  where $d$ runs through the positive divisors of $n$.
+
+  For a prime $n=p$ this says that $p$ divides $a^p-a$. For $n=4$ it says that $4$ divides $a^4-a^2$, and for $n=6$ that $6$ divides $a^6-a^3-a^2+a$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.mobius-function
+  capability: state
+  reason: Know the signs in the sum.
+relations:
+- relation: generalises
+  target: grp.actions.fermat-congruence-by-rotating-words
+  reason: For a prime exponent the sum has only two members.

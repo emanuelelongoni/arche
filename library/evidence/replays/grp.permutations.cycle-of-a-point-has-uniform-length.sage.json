@@ -1,0 +1,24 @@
+{
+  "path": "library/evidence/replays/grp.permutations.cycle-of-a-point-has-uniform-length.sage.py",
+  "sha256": "4fcc0776d22b1d07cc2d095653220b42d597fdb289fb094eac4145c518c1a7b0",
+  "exit": 0,
+  "output_lines": 7,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 900 /usr/local/bin/sage -python library/evidence/replays/grp.permutations.cycle-of-a-point-has-uniform-length.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.permutations.cycle-of-a-point-has-uniform-length",
+    "grp.permutations.cycle-of-a-point-has-uniform-length.proof-choose-the-rest-of-the-cycle"
+  ],
+  "scope": "Enumerates S_n for n = 1 through 7. For every point a and every k from 1 to n, checks that (n-1)! permutations first return a after k steps, including fixed points at k = 1. For a = 1 separately checks N(3,k) = 2 for k = 1,2,3 and N(4,k) = 6 for k = 1,2,3,4. The general statement is not tested by this replay.",
+  "output": [
+    "Sage 10.10 n=1: all points and lengths give 1; N(1, k) = [1]",
+    "Sage 10.10 n=2: all points and lengths give 1; N(2, k) = [1, 1]",
+    "Sage 10.10 n=3: all points and lengths give 2; N(3, k) = [2, 2, 2]",
+    "Sage 10.10 n=4: all points and lengths give 6; N(4, k) = [6, 6, 6, 6]",
+    "Sage 10.10 n=5: all points and lengths give 24; N(5, k) = [24, 24, 24, 24, 24]",
+    "Sage 10.10 n=6: all points and lengths give 120; N(6, k) = [120, 120, 120, 120, 120, 120]",
+    "Sage 10.10 n=7: all points and lengths give 720; N(7, k) = [720, 720, 720, 720, 720, 720, 720]"
+  ]
+}

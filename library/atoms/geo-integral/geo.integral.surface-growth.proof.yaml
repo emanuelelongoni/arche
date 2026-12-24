@@ -1,0 +1,81 @@
+id: geo.integral.surface-growth.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Prisms on the faces, outside and inside
+gist: The prisms outside a polyhedron do not overlap, and the prisms inside cover everything near the border.
+body: |-
+  *The argument*
+
+  For a polyhedron $Q$ let $F_i$ be the faces, $n_i$ the unit vectors that point outside, and $Q\subseteq\{x:\langle n_i,x\rangle\le c_i\}$. A prism over $F_i$ with the height $r$ has the volume $r\,\alpha(F_i)$.
+
+  *Step 1.* For a polyhedron $Q$ and $r>0$ we have $V(Q+rB)-V(Q)\ge r\,S(Q)$. Let $G_i$ be the set of the points $x+tn_i$ with $x\in F_i$ and $0<t\le r$. It lies in $Q+rB$ and outside $Q$. For $y\in Q$ we have $\langle tn_i,y-x\rangle\le0$. So by [[geo.convex.nearest-point]] $x$ is the point of $Q$ that is nearest to $x+tn_i$. If a point lies in $G_i$ and in $G_j$ with $i\ne j$, this nearest point lies in $F_i\cap F_j$, which has the area $0$. So $G_i\cap G_j$ lies in a prism over a set of area $0$, and its volume is $0$. Hence $V(Q+rB)-V(Q)\ge\sum_ir\,\alpha(F_i)=r\,S(Q)$.
+
+  *Step 2.* Let $Q$ be a polyhedron, $r>0$, and $Q_{-r}=\{x:x+rB\subseteq Q\}$; then $V(Q)-V(Q_{-r})\le r\,S(Q)$. Let $x\in Q$ and $x\notin Q_{-r}$. The numbers $s_i=c_i-\langle n_i,x\rangle$ are the distances from $x$ to the planes of the faces. Let $s=s_i$ be the smallest one. The ball of radius $s$ around $x$ satisfies all inequalities, so it lies in $Q$, and $s<r$. The point $x+sn_i$ lies in this ball and in the plane of $F_i$, so it lies in $F_i$. Hence $x$ lies in the prism of the points $z-tn_i$ with $z\in F_i$ and $0\le t<r$. The volumes of these prisms have the sum $r\,S(Q)$.
+
+  *Step 3.* Part (a) holds. We may assume $\varrho B\subseteq K$ with $\varrho>0$. Let $\varepsilon>0$. For the first inequality let $Q$ be a polyhedron with $K\subseteq Q\subseteq(1+\varepsilon)K$, by [[geo.integral.between]]. Then $Q+rB\subseteq(1+\varepsilon)(K+rB)$. With the first step and [[geo.integral.nested]]
+  $$r\,S(K)\le r\,S(Q)\le V(Q+rB)-V(Q)\le(1+\varepsilon)^3V(K+rB)-V(K).$$
+  Let $\varepsilon\to0$. For the second inequality let $L=K+rB$, and let $Q$ be a polyhedron with $L\subseteq Q\subseteq(1+\varepsilon)L$. If $x\in Q_{-r}$, then
+  $$x+rB\subseteq(1+\varepsilon)K+(1+\varepsilon)rB=\bigl((1+\varepsilon)K+\varepsilon rB\bigr)+rB.$$
+  By part (a) of [[geo.integral.surface-continuous]] $x\in(1+\varepsilon)K+\varepsilon rB$, and this set lies in $\mu K$ with $\mu=1+\varepsilon+\frac{\varepsilon r}\varrho$. So with the second step
+  $$V(L)\le V(Q)\le V(Q_{-r})+r\,S(Q)\le\mu^3V(K)+r(1+\varepsilon)^2S(L).$$
+  Let $\varepsilon\to0$.
+
+  *Step 4.* Part (b) holds. For $\varrho B\subseteq K$ we have $K\subseteq K+rB\subseteq(1+\frac r\varrho)K$. So $S(K+rB)$ lies between $S(K)$ and $(1+\frac r\varrho)^2S(K)$ and tends to $S(K)$ for $r\to0$. Divide (a) by $r$.
+
+  *Step 5.* Part (c) holds. Let $v=V(K)^{1/3}$ and $b=(\frac{4\pi}3)^{1/3}$. By [[ana.lebesgue.brunn-minkowski]] $V(K+rB)\ge(v+rb)^3$, so $V(K+rB)-V(K)\ge3rv^2b$. By (b) $S(K)\ge3v^2b$, and $(3v^2b)^3=27V(K)^2\cdot\frac{4\pi}3=36\pi V(K)^2$. If $K$ is a ball of radius $R$, then $V(K+rB)=\frac{4\pi}3(R+r)^3$. By (b) $S(K)=4\pi R^2$, and both sides of (c) are $64\pi^3R^6$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.surface-growth
+requires:
+- atom: geo.convex.nearest-point
+  capability: apply
+  reason: Show that prisms on different faces do not overlap.
+- atom: geo.integral.between
+  capability: apply
+  reason: Enclose a body by polyhedra.
+- atom: geo.integral.surface-continuous
+  capability: apply
+  reason: Cancel a ball in a sum, and pass to the limit of small distances.
+- atom: geo.integral.nested
+  capability: apply
+  reason: Compare the surface areas of nested bodies.
+- atom: ana.lebesgue.brunn-minkowski
+  capability: apply
+  reason: Bound the volume of the thickened body from below.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a polyhedron $Q$ and $r>0$ we have $V(Q+rB)-V(Q)\ge r\,S(Q)$.
+  title: Prisms outside ;
+- id: s2
+  output: Let $Q$ be a polyhedron, $r>0$, and $Q_{-r}=\{x:x+rB\subseteq Q\}$; then $V(Q)-V(Q_{-r})\le r\,S(Q)$.
+  title: Prisms inside ;
+- id: s3
+  output: Part (a) holds.
+  title: All convex bodies
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The derivative
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: The isoperimetric inequality
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/SurfaceGrowth.lean
+  declaration: Arche.Lessons.IntegralGeometry.SurfaceGrowth.surface_growth
+  scope: All three parts, the description of K+rB as the set of points with a distance of at most r from K, and
+    equality in (c) for balls. As in the prose, prisms outside a polyhedron are disjoint up to volume 0 by the uniqueness
+    of the nearest point, and prisms inside cover what is cut away by thinning; then polyhedra around K and around
+    K+rB, with the cancellation of a ball. S(K) is the area of the border. The inequality of Brunn and Minkowski,
+    which the prose cites, is taken from the library TauCeti. For balls 4πR² is found from (b).

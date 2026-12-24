@@ -1,0 +1,19 @@
+id: dev.grp.sylow.all-normal.product-of-its-sylows.check-03
+development: dev.grp.sylow.all-normal.product-of-its-sylows
+about:
+  atom: grp.sylow.frattini-argument
+capability: apply
+form: number
+question: |-
+  $A_5$ is normal in $S_5$ and has six Sylow $5$-subgroups. Fix one of the six and call it $P$. How many permutations in $S_5$ normalise $P$?
+number:
+  answer: 20
+explanation: |-
+  The number of Sylow subgroups of the normal subgroup is the index in the whole group of the normaliser of one. So the normaliser in $S_5$ has $120/6 = 20$ elements. In $A_5$ it has $60/6 = 10$: half of the twenty are odd.
+lean:
+  path: lean/Arche/Developments/SylowAllNormalProductOfItsSylows/Check03.lean
+  declaration: Arche.Developments.SylowAllNormalProductOfItsSylows.Check03.certificate
+  scope: "A5 is normal in S5 and has six Sylow 5-subgroups, and for each of them the normaliser in S5 has 20 elements and the normaliser in A5 has 10. The count goes through the general statement, proved in the same file, that the number of Sylow subgroups of a normal subgroup N is the index in the whole finite group of the normaliser of one."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

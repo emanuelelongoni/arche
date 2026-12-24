@@ -116,6 +116,18 @@ steps:
   title: The single systems
   after:
   - s6
+hypotheses:
+- hypothesis: The $\alpha_i$ are simple roots, so they are independent and never enclose an acute angle.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: For (a), $\Phi$ is irreducible, so the diagram is connected.
+  used_in:
+  - s3
+  - s5
 lean:
   path: lean/Arche/Lessons/RootSystems/Classification.lean
   declaration: Arche.Lessons.RootSystems.Classification.classification

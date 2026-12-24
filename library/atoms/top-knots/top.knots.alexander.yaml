@@ -18,6 +18,8 @@ body: |-
   (d) Let $p$ be a prime number. The knot has a $p$-colouring that is not constant if and only if $p$ divides $\Delta(-1)$.
 
   (e) The trefoil has $\Delta=t^2-t+1$. This is not a unit, so the trefoil is not trivial.
+
+  If $D$ is the diagram of a closed braid $\beta$ with one component, the relations of $A(D)$ are those of the module of the group in [[grp.braids.link-polynomial]]. So $\Delta$ is the polynomial $P_\beta$ there up to units, and by [[grp.braids.polynomial-symmetry]] $\Delta(t^{-1})$ and $\Delta(t)$ agree up to units.
 source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
@@ -36,3 +38,6 @@ relations:
 - relation: uses
   target: top.knots.group
   reason: The rule at a crossing is the rule for the group, written additively with a weight.
+- relation: same-idea-as
+  target: grp.braids.link-polynomial
+  reason: For a closed braid the same relations come from the group and lead to the Burau matrices.

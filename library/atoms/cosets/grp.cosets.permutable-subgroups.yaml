@@ -10,6 +10,15 @@ body: |-
   3. To test whether $H$ is permutable it is enough to test the cyclic subgroups: if $H \langle k \rangle = \langle k \rangle H$ for every $k \in G$, then $HK = KH$ for every $K \le G$.
 
   The condition in part 1 is sufficient and not necessary, in either direction. In $S_4$ let $D$ be the symmetries of the square with corners $1, 2, 3, 4$ in order, of order $8$, and $S$ the permutations fixing $4$; then $S_4 = DS = SD$ ([[grp.cosets.eg-factorisations-of-s4]]), so $D$ and $S$ permute. But $(1\,2\,3\,4) S$ is the set of permutations sending $4$ to $1$, while $S (1\,2\,3\,4)$ is the set of those sending $3$ to $4$; and $(1\,2) D \ne D (1\,2)$, since $(1\,2)(1\,3)(1\,2)^{-1} = (2\,3) \notin D$ shows $(1\,2) D (1\,2)^{-1} \ne D$.
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/PermutableSubgroups.lean
+  declaration: Arche.Lessons.Cosets.Statements.PermutableSubgroups.permutableSubgroups
+  scope: For arbitrary groups, left and right cosets are left and right translates of the subgroup carrier, and
+    permutation is equality of pointwise set products. The theorem gives the equal-coset criterion, its elementwise-commutation
+    and normality cases, and normality implies permutation with every subgroup. The cyclic test uses subgroups of
+    integer powers and is stated in both directions. Concrete witnesses certify a nonnormal permutable subgroup,
+    failure of necessity in both orientations for a pair in S₄, and failure of the original coset hypothesis even
+    when the first subgroup is normal.
 source:
   path: lessons/groups/cosets/09-normal-calculus.md
   first: 194
@@ -23,3 +32,19 @@ relations:
   reason: A normal subgroup permutes with every subgroup, which is part 1 of the theorem on a subgroup
     times a normal subgroup; the group of order 16 in the false statement on permutable subgroups shows
     that permutable is strictly weaker than normal.
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Permuting means HK = KH as product sets.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normal subgroups supply the main case and are compared with permutable ones.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The hypothesis of part 1 equates the cosets hK and Kh.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 3 reduces the test to cyclic subgroups.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: See where a product with (1 2 3 4) sends the point 4, which separates the two cosets.

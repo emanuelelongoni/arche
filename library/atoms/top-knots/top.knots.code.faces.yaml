@@ -1,0 +1,26 @@
+id: top.knots.code.faces
+kind: statement
+cluster: top-knots
+status: draft
+title: Face walks and faces
+gist: A connected drawing with n crossings has n+2 face walks, and each of them goes around one face.
+body: |-
+  Let $D$ be a diagram, and let $K$ be a connected part of its code with $n\ge1$ crossings. We write $K$ also for the union of its edges and crossings in the plane.
+
+  (a) $K$ has exactly $n+2$ face walks.
+
+  (b) If two corners of $K$ can be joined by a path in the plane that does not meet $K$, they belong to the same face walk. So the face walks of $K$ correspond to the connected components of $\mathbb R^2\setminus K$.
+
+  (c) The face walks on the two sides of an edge are always different.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.knots.code
+  capability: read
+  reason: Know codes, corners and face walks.
+relations:
+- relation: specialises
+  target: top.simplicial.euler
+  reason: Crossings, edges and faces divide the sphere, whose Euler characteristic is two.

@@ -47,5 +47,5 @@ The short texts of the list were not checked by anyone but their author. Where t
 | top-cells | `top.cells.whitehead` | Whitehead's theorem | |
 | top-cells | `top.cells.complex`, `top.cells.homology` | CW complexes and cellular homology | The tools on deformations are `top.cells.extension`. |
 | top-cells | `top.cells.hurewicz` | Hurewicz's theorem | |
-| top-knots | `top.knots.alexander` | The Alexander polynomial | From colourings with a variable weight. The symmetry in t is not covered. |
+| top-knots | `top.knots.alexander` | The Alexander polynomial | From colourings with a variable weight. For closed braids it is linked to the polynomial from the group in `grp-braids`, which also gives the symmetry in t. |
 | top-knots | `top.knots.seifert`, `top.knots.genus-additive` | Seifert surfaces exist, and the genus is additive | It gives a factorisation into prime knots. The list says it gives the unique one; uniqueness is Schubert's theorem and does not follow, so it is quoted. |

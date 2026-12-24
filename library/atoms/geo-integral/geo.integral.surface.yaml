@@ -1,0 +1,30 @@
+id: geo.integral.surface
+kind: definition
+cluster: geo-integral
+status: draft
+title: The surface area of a convex body
+gist: The surface area is the area of the border, and for a polyhedron it is the sum of the areas of the faces.
+body: |-
+  A *convex body* is a compact convex set $K\subseteq\mathbb R^3$ with interior points. Its *surface area* is the area of its border,
+  $$S(K)=\alpha(\partial K).$$
+  A map that keeps distances does not change $S(K)$, and $S(rK)=r^2S(K)$ for $r>0$. Both follow from part (c) of [[geo.integral.hausdorff-area]], applied to the map and to its inverse. Here $rK=\{rx:x\in K\}$. That $S(K)$ is finite is shown in [[geo.integral.nested]].
+
+  A *polyhedron* is a convex body $Q$ that is the intersection of finitely many closed half-spaces $\langle n_i,x\rangle\le c_i$ with different pairs $(n_i,c_i)$ and unit vectors $n_i$. Its *faces* are the sets $F_i=\{x\in Q:\langle n_i,x\rangle=c_i\}$. A point of $Q$ with $\langle n_i,x\rangle<c_i$ for all $i$ is an interior point, and a point of a face is not. So $\partial Q$ is the union of the faces. For $i\ne j$ the set $F_i\cap F_j$ is empty or lies in a line: the two planes are different, and $n_i=-n_j$ with a common point would leave no interior points. So $\alpha(F_i\cap F_j)=0$, and
+  $$S(Q)=\sum_i\alpha(F_i)$$
+  is the sum of the usual areas of the faces. A cube with edges of length $a$ has the surface area $6a^2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.hausdorff-area
+  capability: read
+  reason: Know the area $\alpha$ of curved surfaces.
+relations:
+- relation: illuminates
+  target: geo.integral.nested
+  reason: There it is shown that the surface area is finite and grows with the body.
+- relation: contrasts-with
+  target: geo.integral.body
+  reason: In the plane the perimeter is defined by widths, and here the surface area is defined by a measure on
+    the border.

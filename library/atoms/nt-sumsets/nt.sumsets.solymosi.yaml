@@ -1,0 +1,25 @@
+id: nt.sumsets.solymosi
+kind: statement
+cluster: nt-sumsets
+status: draft
+title: Sums and products by slopes
+gist: A set of positive numbers cannot have few sums and few products, and lines through the origin show it.
+body: |-
+  Let $A$ be a finite nonempty set of positive real numbers, let $n=|A|$, and let $A\cdot A$ be the set of all products $ab$ with $a,b\in A$. Let $L$ be the integer with $2^{L-1}\le n<2^L$.
+
+  (Solymosi)
+  $$|A+A|^2\,|A\cdot A|\ge\frac{n^4}{8L}.$$
+
+  So $\max\bigl(|A+A|,|A\cdot A|\bigr)\ge\dfrac{n^{4/3}}{2L^{1/3}}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.incidence.sum-product
+  capability: recognise
+  reason: Compare with the bound that depends on incidences of points and lines.
+relations:
+- relation: contrasts-with
+  target: comb.incidence.sum-product
+  reason: The exponent here is larger and no assumption on incidences is needed, but the numbers must be positive.

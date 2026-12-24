@@ -1,0 +1,100 @@
+id: ana.plane-flows.inside.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: The winding number jumps by one
+gist: Along the whole orbit the winding number on the left side is one more than on the right side, and an integral
+  formula turns a line integral into an area integral with this number.
+body: |-
+  *The idea*
+
+  A small piece of $\gamma$ separates a small box into a left part and a right part. The winding numbers there differ by $1$. As this holds at every point of $\gamma$ with the same orientation, no third value can occur.
+
+  *The argument*
+
+  We identify the plane with $\mathbb C$. For $w\notin\gamma$ we have $n(w)=\frac1{2\pi i}\int_0^P\frac{x'(t)}{x(t)-w}\,dt$. This is an integer that is constant on connected sets disjoint from $\gamma$.
+
+  *Step 1.* Each point $x(t_0)$ has a neighbourhood $Q$ such that $Q\setminus\gamma$ consists of two connected parts, one to the left of $\gamma$ and one to the right, and the value of $n$ on the left part is one more than the value on the right part. Rotate the plane so that $x'(t_0)$ is a positive real number. Near $t_0$ the curve is the graph of a continuously differentiable function over an interval of the real axis, run through from left to right. As $x$ is injective on a period, the other points of $\gamma$ have a positive distance from $x(t_0)$. So there is a small open rectangle $Q$ around $x(t_0)$ that $\gamma$ meets only in a graph from a point $A$ of its left side to a point $B$ of its right side. The parts above and below the graph are connected. Let $w_+$ and $w_-$ be points in the upper and in the lower part. Let $C_-$ be the path from $A$ to $B$ along the lower boundary of $Q$, and $C_+$ the one along the upper boundary. The graph and $C_-$ can be deformed into each other in $\overline Q$ without meeting $w_+$. Let $\gamma_-$ be the closed curve in which the graph is replaced by $C_-$, and define $\gamma_+$ in the same way with $C_+$. We write $n(\gamma_\pm,w)$ for their winding numbers. So $n(w_+)=n(\gamma_-,w_+)$, and in the same way $n(w_-)=n(\gamma_+,w_-)$. The curve $\gamma_-$ does not meet $Q$, so $n(\gamma_-,w_+)=n(\gamma_-,w_-)$. The difference $n(\gamma_-,w_-)-n(\gamma_+,w_-)$ is the winding number of the closed curve $C_-$ followed by $C_+$ backwards. This is the boundary of $Q$, run through once counterclockwise, so the difference is $1$. Hence $n(w_+)-n(w_-)=1$, and the upper part is to the left of $\gamma$.
+
+  *Step 2.* Part (a) holds. By Step 1 the value of $n$ on the left side near $x(t)$ is locally constant in $t$. So it is an integer $l$ that does not depend on $t$, and the value on the right side is $l-1$. Let $C$ be a connected component of $\mathbb R^2\setminus\gamma$. It is open and not the whole plane, so it has a boundary point, and this point is in $\gamma$. So $C$ meets one of the two parts of a neighbourhood as in Step 1, and $n$ is $l$ or $l-1$ on $C$. Both values occur. For $|w|\to\infty$ the integral for $n(w)$ tends to $0$. So $n(w)=0$ for large $|w|$, and one of $l$ and $l-1$ is $0$. If $l=1$, then $\varepsilon=1$. If $l=0$, then $\varepsilon=-1$. The set $D$ is open because $n$ is locally constant, and it is bounded. The complement of $D\cup\gamma$ is the open set where $n=0$. So $D\cup\gamma$ is closed.
+
+  *Step 3.* For every continuously differentiable $\phi:\mathbb C\to\mathbb C$ that is $0$ outside of a compact set we have $\int_0^P\phi(x(t))\,x'(t)\,dt=2i\int_{\mathbb R^2\setminus\gamma}\bar\partial\phi\cdot n\,dx_1\,dx_2$ with $\bar\partial\phi=\frac12\bigl(\frac{\partial\phi}{\partial x_1}+i\frac{\partial\phi}{\partial x_2}\bigr)$.
+  For $w\in\mathbb C$ put $z=w+re^{i\tau}$. Then $\bar\partial\phi(z)=\frac12e^{i\tau}\bigl(\frac{\partial\phi}{\partial r}+\frac ir\frac{\partial\phi}{\partial\tau}\bigr)$, and in polar coordinates
+  $$\int\frac{\bar\partial\phi(z)}{z-w}\,dx_1\,dx_2=\frac12\int_0^{2\pi}\int_0^\infty\Bigl(\frac{\partial\phi}{\partial r}+\frac ir\frac{\partial\phi}{\partial\tau}\Bigr)dr\,d\tau=-\pi\phi(w).$$
+  Here the first term gives $-\phi(w)$ for each $\tau$, and the second one gives $0$ for each $r$. The integrand is absolutely integrable because $\bar\partial\phi$ is bounded with compact support. Now put $w=x(t)$, multiply by $x'(t)$ and integrate over $t$. The integrals may be exchanged by [[ana.measure.fubini]]: choose $R$ so large that $\phi$ is $0$ outside of the ball with the radius $R$ around $x(t)$ for every $t$. The integral of $\frac1{|z-x(t)|}$ over this ball is $2\pi R$, and $\bar\partial\phi$ and $x'$ are bounded. So the double integral of the absolute value is finite. This gives
+  $$\int_0^P\phi(x(t))\,x'(t)\,dt=\frac1\pi\int\bar\partial\phi(z)\Bigl(\int_0^P\frac{x'(t)}{x(t)-z}\,dt\Bigr)dx_1\,dx_2=2i\int\bar\partial\phi\cdot n\,dx_1\,dx_2.$$
+  The curve $\gamma$ is a set of measure $0$.
+
+  *Step 4.* Part (b) holds. Multiply $F$ by a smooth function with compact support that is $1$ near the compact set $D\cup\gamma$. This changes nothing in the claim. So let $F$ be defined on the whole plane with compact support. Put $\phi=F_1-iF_2$. The imaginary part of $\phi(x)\,x'$ is $F_1x_2'-F_2x_1'$. The real part of $2\bar\partial\phi$ is $\frac{\partial F_1}{\partial x_1}+\frac{\partial F_2}{\partial x_2}$. As $n$ is $\varepsilon$ on $D$ and $0$ elsewhere outside $\gamma$, the imaginary parts of the two sides in Step 3 give the claim.
+
+  *Step 5.* Part (c) holds. Suppose that $w\in D$ is not in $U$. Let $C$ be the component of $\mathbb R^2\setminus U$ that contains $w$. It is connected and disjoint from $\gamma\subseteq U$, so $n=\varepsilon$ on $C$. Hence $C\subseteq D$ is bounded. This contradicts the assumption. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.inside
+requires:
+- atom: ana.forms.winding
+  capability: apply
+  reason: Use that winding numbers are integers and are locally constant.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Compute an area integral in polar coordinates.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange a line integral and an area integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each point $x(t_0)$ has a neighbourhood $Q$ such that $Q\setminus\gamma$ consists of two connected parts,
+    one to the left of $\gamma$ and one to the right, and the value of $n$ on the left part is one more than the
+    value on the right part.
+  title: The jump
+- id: s2
+  output: Part (a) holds.
+  title: Only two values
+  after:
+  - s1
+- id: s3
+  output: For every continuously differentiable $\phi:\mathbb C\to\mathbb C$ that is $0$ outside of a compact set
+    we have $\int_0^P\phi(x(t))\,x'(t)\,dt=2i\int_{\mathbb R^2\setminus\gamma}\bar\partial\phi\cdot n\,dx_1\,dx_2$
+    with $\bar\partial\phi=\frac12\bigl(\frac{\partial\phi}{\partial x_1}+i\frac{\partial\phi}{\partial x_2}\bigr)$.
+  title: A formula for a function with compact support
+- id: s4
+  output: Part (b) holds.
+  title: The flux
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Domains without holes
+  after:
+  - s2
+hypotheses:
+- hypothesis: the curve is a closed orbit, so it has no self-crossing and its derivative is never zero
+  used_in:
+  - s1
+  - s2
+- hypothesis: F is continuously differentiable on an open set that contains the orbit and its inside
+  used_in:
+  - s4
+- hypothesis: every component of the complement of U is unbounded, in part (c)
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Inside.lean
+  declaration: Arche.Lessons.PlaneFlows.Inside.inside
+  scope: Parts (a), (b), (c) for every closed orbit of a continuously differentiable field on an open subset of
+    the plane (complex numbers), and the three examples in (c); n is the integral divided by 2πi, and (b) holds
+    for every continuously differentiable F on an open set that contains the closed orbit and its inside. No Jordan
+    theorem is used. Step 1 (Jump.lean) is proved with two branches of the logarithm along the small graph, one
+    cut upwards and one downwards, instead of deforming the graph into the boundary of the rectangle; it gives the
+    same jump by one between the points above and below the graph, but does not state that the two parts are connected.
+    In Step 2 the point is joined to a nearest point of the orbit instead of using a boundary point of its component.
+    Step 3 (Flux.lean) and Steps 4 and 5 as in the text; polar coordinates, Fubini and the fact that a differentiable
+    curve has measure zero come from Mathlib.

@@ -5,7 +5,7 @@ status: draft
 title: Long gaps are hit more often
 gist: The time until the next bus alone has the full mean, and the time since the last bus is added to it.
 body: |-
-  Let $S$ be the last event before or at $t$, or $0$ if there is none, and $S'$ the first event after $t$. For $r\ge0$ the event $S'-t>r$ means that there is no event in $(t,t+r]$. By [[prob.processes.increments]] its probability is $e^{-\lambda r}$. So the mean of $S'-t$ is $\frac1\lambda$. For $0\le r<t$ the event $t-S>r$ means that there is no event in $[t-r,t]$, which has the probability $e^{-\lambda r}$, and for $r\ge t$ it is impossible. So the mean of $t-S$ is $\int_0^te^{-\lambda r}dr=\frac{1-e^{-\lambda t}}\lambda$. Together the mean length of the gap around $t$ is
+  Let $S$ be the last event before or at $t$, or $0$ if there is none, and $S'$ the first event after $t$. For $r\ge0$ the event $S'-t>r$ means that there is no event in $(t,t+r]$. By [[prob.processes.increments]] its probability is $e^{-\lambda r}$. So the mean of $S'-t$ is $\frac1\lambda$. For $0\le r<t$ the event $t-S>r$ means that there is no event in $[t-r,t]$, which has the probability $e^{-\lambda r}$, as there is almost surely no event exactly at $t-r$, and for $r\ge t$ it is impossible. So the mean of $t-S$ is $\int_0^te^{-\lambda r}dr=\frac{1-e^{-\lambda t}}\lambda$. Together the mean length of the gap around $t$ is
   $$\frac{2-e^{-\lambda t}}\lambda>\frac1\lambda.$$
   For large $t$ it is nearly twice the mean of a waiting time.
 
@@ -27,3 +27,11 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Processes/FalseInspection.lean
+  declaration: Arche.Lessons.Processes.FalseInspection.witness
+  scope: For every rate λ > 0 and every t > 0 the mean of S' − S is exactly (2 − e^{−λt})/λ, which exceeds 1/λ,
+    so the claim is refuted; S and S' are defined by their description in the text for almost every ω. As in the
+    text, the means of S' − t and t − S are computed from their tails, by the probability that there is no event
+    in an interval (lemma `means`). Also proved are the limit 2/λ and the mean 1/λ of each T_n; the remark on the
+    limiting density λx·λe^{−λx} is not formalised.

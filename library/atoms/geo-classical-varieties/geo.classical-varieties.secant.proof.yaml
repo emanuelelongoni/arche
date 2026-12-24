@@ -1,0 +1,75 @@
+id: geo.classical-varieties.secant.proof
+kind: proof
+cluster: geo-classical-varieties
+status: draft
+title: A chord is a quadratic form
+gist: Two points of the curve are the roots of a quadratic form, and a point lies on their chord if two linear equations
+  for the coefficients hold.
+body: |-
+  *The idea*
+
+  Points on $C$ are parameters $[s:t]$, and an unordered pair of parameters is a quadratic form up to a factor. For a given point $P$ the condition that $P$ lies on the chord is linear in the coefficients of this form.
+
+  *The argument*
+
+  *Step 1.* For $f=(f_0,f_1,f_2)\ne0$ the points $p$ with $f_0p_0+f_1p_1+f_2p_2=0$ and $f_0p_1+f_1p_2+f_2p_3=0$ form a line $\ell_f$, and $[\nu(s,t)]\in\ell_f$ holds exactly if $f(s,t)=f_0s^2+f_1st+f_2t^2$ is $0$. The rows $(f_0,f_1,f_2,0)$ and $(0,f_0,f_1,f_2)$ are linearly independent, so the solutions form a space of dimension two. For $p=\nu(s,t)$ the two equations are $s\,f(s,t)=0$ and $t\,f(s,t)=0$.
+
+  *Step 2.* The lines $\ell_f$ are exactly the chords, and $\ell_f=\ell_g$ only if $g$ is a multiple of $f$. As $K$ is algebraically closed, each $f$ is a product of two linear forms. If these have different zeros $[s:t]$ and $[s':t']$, then $\ell_f$ contains $\nu(s,t)$ and $\nu(s',t')$, so it is the line through these two points. Suppose that they have the same zero $[s:t]$. The equation $f_0p_0+f_1p_1+f_2p_2=0$ for $p=\nu(\sigma,\tau)$ is $\sigma f(\sigma,\tau)=0$, and all partial derivatives of $\sigma f(\sigma,\tau)$ and $\tau f(\sigma,\tau)$ are $0$ at $(s,t)$. So $\ell_f$ contains $\partial_s\nu(s,t)$ and $\partial_t\nu(s,t)$. These are independent, since $\partial_s\nu=(3s^2,2st,t^2,0)$ and $\partial_t\nu=(0,s^2,2st,3t^2)$. So $\ell_f$ is the tangent. Every pair of zeros occurs, so all chords are obtained. By the first step the points of $C$ on $\ell_f$ are given by the zeros of $f$. If $\ell_f=\ell_g$, then $f$ and $g$ have the same zeros. For two different zeros they are proportional. For one zero both are multiples of the same square.
+
+  *Step 3.* Part (a) holds. The point $[p]$ lies on $\ell_f$ exactly if $f$ is a solution of the linear system with the matrix
+  $$\begin{pmatrix}p_0&p_1&p_2\\p_1&p_2&p_3\end{pmatrix}.$$
+  By [[geo.varieties.veronese]] the point is on $C$ exactly if all minors $p_0p_2-p_1^2$, $p_0p_3-p_1p_2$ and $p_1p_3-p_2^2$ are $0$. Otherwise the matrix has the rank $2$, and $f$ is unique up to a factor. Use the second step.
+
+  *Step 4.* Parts (b) and (c) hold. Let $[p]$ not be on $C$. The solution of the system is given by the minors, $f=(p_1p_3-p_2^2,\,-(p_0p_3-p_1p_2),\,p_0p_2-p_1^2)$. The line $\ell_f$ is a tangent exactly if $f$ has a double zero, which means $f_1^2=4f_0f_2$. This is (b). Part (c) was shown in the second step, since $f$ has two zeros or one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.classical-varieties.secant
+requires:
+- atom: geo.varieties.veronese
+  capability: apply
+  reason: Recognise the points of the twisted cubic by equations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $f=(f_0,f_1,f_2)\ne0$ the points $p$ with $f_0p_0+f_1p_1+f_2p_2=0$ and $f_0p_1+f_1p_2+f_2p_3=0$ form
+    a line $\ell_f$, and $[\nu(s,t)]\in\ell_f$ holds exactly if $f(s,t)=f_0s^2+f_1st+f_2t^2$ is $0$.
+  title: The line of a quadratic form
+- id: s2
+  output: The lines $\ell_f$ are exactly the chords, and $\ell_f=\ell_g$ only if $g$ is a multiple of $f$.
+  title: The lines of the forms are the chords
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: One chord through each point
+  after:
+  - s2
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: Tangents and points of the curve
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: K is algebraically closed
+  used_in:
+  - s2
+- hypothesis: K has characteristic zero
+  used_in:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/ClassicalVarieties/Secant.lean
+  declaration: Arche.Lessons.ClassicalVarieties.Secant.secant
+  scope: 'For the twisted cubic over K: the tangent at ν(s,t) is a line that contains ν(s,t); (a) each point not
+    on C lies on exactly one chord; (b) this chord is a tangent if and only if the equation of degree 4 holds; (c)
+    a line through two different points of C contains no third one, and a tangent only one point of C. The proof
+    is that of the prose: the lines ℓ_f of the quadratic forms f, their identification with the chords by factoring
+    f, ℓ_f = ℓ_g only for proportional forms, the 2 by 3 linear system with its minors, and the discriminant. That
+    a point with vanishing minors is on C is proved here.'

@@ -1,0 +1,29 @@
+id: ana.unbounded.closed
+kind: statement
+cluster: ana-unbounded
+status: draft
+title: Closed and closable operators
+gist: Closed operators replace the bounded ones, and an operator can be closed exactly when no sequence tending
+  to zero has a wrong limit of images.
+body: |-
+  Let $A$ be an operator in the Hilbert space $H$.
+
+  (a) $A$ is closable if and only if the following holds: if $x_n\in D(A)$, $x_n\to0$ and $Ax_n\to y$, then $y=0$. In this case the closure of $G(A)$ is the graph of an operator $\overline A$, the *closure* of $A$. It is the smallest closed extension of $A$.
+
+  (b) Let $A$ be closed. If $B:H\to H$ is a bounded operator, then $A+B$ with the domain $D(A)$ is closed. If $A$ is injective, then the operator $A^{-1}$, defined on the image of $A$, is closed.
+
+  (c) Let $A$ be closed. If $D(A)=H$, then $A$ is bounded. If $A:D(A)\to H$ is bijective, then $A^{-1}:H\to H$ is bounded.
+
+  (d) Every symmetric operator is closable, and its closure is symmetric.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.unbounded.operator
+  capability: read
+  reason: Know graphs, closed operators and symmetric operators.
+relations:
+- relation: generalises
+  target: ana.measure.closed-graph
+  reason: There the operator is defined on the whole space.

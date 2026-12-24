@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. By [[ring.comm.dimension]] $\dim A=\dim S=m$. The elements $y_1,\ldots,y_m$ are algebraically independent, and all elements of $A$ are algebraic over the field $K(y_1,\ldots,y_m)$. So $m=d$, because any two such maximal independent systems have the same number of elements.
+  *Step 1.* Part (a) holds. By [[ring.comm.dimension]] $\dim A=\dim S=m$. The elements $y_1,\ldots,y_m$ are algebraically independent, and all elements of $A$ are algebraic over the field $K(y_1,\ldots,y_m)$. So $m=d$, because any two such maximal independent systems have the same number of elements: by [[fld.indets.exchange]] one can replace the elements of one system by those of the other, one after the other.
 
-  *Step 2.* If $\operatorname{ht}P=1$, then $\dim A/P=d-1$. By [[ring.dimension.going-down]] $\mathfrak p=P\cap S$ has the height $1$, because $S$ is integrally closed. As $S$ has unique factorisation, $\mathfrak p$ contains an irreducible $f$, and $\mathfrak p=(f)$. Some variable occurs in $f$, say $y_m$. Then no nonzero polynomial in $y_1,\ldots,y_{m-1}$ is divisible by $f$, and $y_m$ is algebraic over these modulo $f$. So $\dim S/(f)=m-1$ by (a). The ring $A/P$ is integral over $S/\mathfrak p$, so it has the same dimension.
+  *Step 2.* If $\operatorname{ht}P=1$, then $\dim A/P=d-1$. By [[ring.dimension.going-down]] $\mathfrak p=P\cap S$ has the height $1$, because $S$ is integrally closed by [[ring.comm.ufd-closed]]. As $S$ has unique factorisation, $\mathfrak p$ contains an irreducible $f$, and $\mathfrak p=(f)$. Some variable occurs in $f$, say $y_m$. Then no nonzero polynomial in $y_1,\ldots,y_{m-1}$ is divisible by $f$, and $y_m$ is algebraic over these modulo $f$. So $\dim S/(f)=m-1$ by (a). The ring $A/P$ is integral over $S/\mathfrak p$, so it has the same dimension.
 
   *Step 3.* Part (b) holds. Use induction on $h=\operatorname{ht}P$. For $h=0$ we have $P=0$. For $h\ge1$ take a chain $0=P_0\subset P_1\subset\cdots\subset P_h=P$. Then $\operatorname{ht}P_1=1$, since otherwise the chain could be made longer. In $A/P_1$ the image of $P$ has the height $h-1$: it is at least that, and a longer chain would give a longer one in $A$. By induction and the second step $\dim A/P=\dim A/P_1-(h-1)=d-h$. $\blacksquare$
 source:
@@ -25,9 +25,18 @@ requires:
 - atom: ring.comm.normalisation
   capability: apply
   reason: Find the polynomial ring.
+- atom: ring.comm.dimension
+  capability: apply
+  reason: Know the dimension of a polynomial ring and of an integral extension.
 - atom: ring.dimension.going-down
   capability: apply
   reason: Compare heights in both rings.
+- atom: fld.indets.exchange
+  capability: apply
+  reason: Show that two maximal systems of independent elements have the same number of elements.
+- atom: ring.comm.ufd-closed
+  capability: apply
+  reason: Know that the polynomial ring $S$ is integrally closed, as going down requires.
 parts:
 - id: idea
   title: The idea
@@ -47,3 +56,11 @@ steps:
   title: All heights
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Dimension/Transcendence.lean
+  declaration: Arche.Lessons.Dimension.Transcendence.dimension_transcendence
+  scope: There is a largest number d of algebraically independent elements, dim A = d, and ht P + dim A/P = dim
+    A for all prime ideals P. The proof uses our certificates of the normalisation lemma, of the dimension of polynomial
+    rings and integral extensions, and of going down, and follows the three steps of the prose, with an induction
+    on the height that divides by the first nonzero prime ideal of a longest chain. That transcendence bases have
+    the same number of elements is taken from Mathlib.

@@ -1,0 +1,64 @@
+id: grp.hyperbolic.cone-types.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: A shortcut passes near the end
+gist: If a path cannot be continued as a shortest path, a competing path passes close to the point where it began
+  to go wrong.
+body: |-
+  *The idea*
+
+  Suppose that $h$ continues $g$ to a longer shortest path but one more letter spoils this. Then some shorter path leads to the new end, and it passes near $g$ at a point that is nearer to $e$ than $g$ is.
+
+  *The argument*
+
+  *Step 1.* For $g\in G$ let $N(g)$ be the set of the $v$ with $|v|\le2\delta+1$ and $|gv|<|g|$; if $N(g)=N(g')$, then $\tau(g)=\tau(g')$. By symmetry it is enough to show $\tau(g)\subseteq\tau(g')$. We show by induction on $n$ that each element of length $n$ of $\tau(g)$ lies in $\tau(g')$. For $n=0$ this is clear. An element of length $n+1$ is $ha$ with $|h|=n$ and $|a|=1$. Let $ha\in\tau(g)$. Then $|gh|\ge|gha|-1=|g|+n$, so $h\in\tau(g)$, and by induction $|g'h|=|g'|+n$. Let $z=g'ha$ and suppose that $ha\notin\tau(g')$, so $|z|\le|g'|+n$. As $|ha|=n+1$, we have $g'\ne e$. Also $|z|\ge|g'h|-1\ge|g'|-1$. Choose $x$ on a geodesic from $e$ to $z$ with $|x|=|g'|-1$, and let $v=g'^{-1}x$. Then $|g'v|<|g'|$. The inequality for the points $g',x,e,z$ gives
+  $$|v|+|z|=d(g',x)+d(e,z)\le\max\bigl(|g'|+d(x,z),\;d(g',z)+|x|\bigr)+2\delta.$$
+  Here $|g'|+d(x,z)=|g'|+|z|-|g'|+1=|z|+1$, and $d(g',z)+|x|=n+1+|g'|-1=|g'h|\le|z|+1$. So $|v|\le2\delta+1$ and $v\in N(g')=N(g)$. This means $|gv|\le|g|-1$. Now
+  $$|gha|\le|gv|+|v^{-1}ha|\le|g|-1+d(x,z)\le|g|-1+n+1=|g|+n,$$
+  because $d(x,z)=|z|-|g'|+1\le n+1$. This contradicts $ha\in\tau(g)$.
+
+  *Step 2.* If $s\in\tau(g)$ and $|s|=1$, then $\tau(gs)$ is the set of the $h$ with $|sh|=1+|h|$ and $sh\in\tau(g)$. For such $h$ we have $|gsh|=|g|+|sh|=|gs|+|h|$. Conversely let $h\in\tau(gs)$. Then $|g|+1+|h|=|gsh|\le|g|+|sh|\le|g|+1+|h|$. So both are equalities.
+
+  *Step 3.* If $G$ is infinite, there is $u\in G$ of infinite order. As balls are finite, there are elements of arbitrary length. Take an element whose length is at least the number of the cone types, and a geodesic $e=g_0,g_1,\ldots,g_n$ to it. Two of these elements, $g=g_i$ and $gu=g_j$ with $i<j$, have the same cone type. We have $u\in\tau(g)$ and $u\ne e$. We show $\tau(gu^k)=\tau(g)$ and $|gu^k|=|g|+k|u|$ by induction on $k$. For $k=0$ this is clear. If it holds for $k$, then $u\in\tau(gu^k)$, so $|gu^{k+1}|=|g|+(k+1)|u|$. If one writes $u=s_1\cdots s_l$ with $l=|u|$ and applies the second step $l$ times, $\tau(gu^{k+1})$ is determined by $\tau(gu^k)$ and $u$ in the same way as $\tau(gu)$ by $\tau(g)$. So it is $\tau(gu)=\tau(g)$. So all $u^k$ are different. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.cone-types
+requires:
+- atom: grp.hyperbolic.space
+  capability: apply
+  reason: Use the inequality for the start, the end, the point g and a point on the shortcut.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $g\in G$ let $N(g)$ be the set of the $v$ with $|v|\le2\delta+1$ and $|gv|<|g|$; if $N(g)=N(g')$,
+    then $\tau(g)=\tau(g')$.
+  title: Near predecessors decide
+- id: s2
+  output: If $s\in\tau(g)$ and $|s|=1$, then $\tau(gs)$ is the set of the $h$ with $|sh|=1+|h|$ and $sh\in\tau(g)$.
+  title: One step further
+- id: s3
+  output: If $G$ is infinite, there is $u\in G$ of infinite order.
+  title: An element of infinite order
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The word metric is $\delta$-hyperbolic
+  used_in:
+  - s1
+  note: Otherwise there can be infinitely many cone types.
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/ConeTypes.lean
+  declaration: Arche.Lessons.HyperbolicGroups.ConeTypes.coneTypes
+  scope: 'All three parts, for a finite generating family whose word metric is δ-hyperbolic: the set N(g) of the
+    v with |v| ≤ 2δ+1 and |gv| < |g| determines the cone type, so there are finitely many, at most 2^b(2δ+1); the
+    cone type of gs is given by the formula of the second step; an infinite group has an element that is not of
+    finite order. The proof follows the three steps with the same shortcut and the same pigeonhole on a geodesic.
+    Lengths are natural numbers and b(r) is the number of elements of the ball of real radius r.'

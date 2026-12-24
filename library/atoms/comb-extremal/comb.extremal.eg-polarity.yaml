@@ -5,7 +5,7 @@ status: draft
 title: A graph without four-cycles
 gist: The points of a finite projective plane, joined if they are orthogonal, give the best order of magnitude.
 body: |-
-  Let $p$ be a prime number. The vertices are the $n=p^2+p+1$ lines through $0$ in $\mathbb F_p^3$. Join two different lines, spanned by $a$ and $b$, if $a_1b_1+a_2b_2+a_3b_3=0$.
+  Let $p$ be a prime number. The vertices are the $n=p^2+p+1$ lines through $0$ in $\mathbb F_p^3$. They are the points of a projective plane of order $p$ [[comb.designs.design]]: its blocks are the planes through $0$. Each of these planes contains $p+1$ lines through $0$, and two different lines through $0$ lie in exactly one plane. Join two different lines, spanned by $a$ and $b$, if $a_1b_1+a_2b_2+a_3b_3=0$.
 
   For given $a\ne0$ the solutions $x$ of $a_1x_1+a_2x_2+a_3x_3=0$ form a plane, which contains $p+1$ lines. One of these may be the line of $a$ itself. So each vertex has the degree $p$ or $p+1$. For two different lines, spanned by $a$ and $b$, the two equations have a solution space of dimension one. So two vertices have at most one common neighbour, and there is no cycle of length $4$.
 
@@ -18,6 +18,14 @@ requires:
 - atom: comb.extremal.kovari
   capability: apply
   reason: Compare with the upper bound for four-cycles.
-- atom: comb.designs.symmetric
+- atom: comb.designs.design
   capability: read
-  reason: Know the points and lines of a finite projective plane.
+  reason: Know what a finite projective plane is.
+lean:
+  path: lean/Arche/Lessons/Extremal/Polarity.lean
+  declaration: Arche.Lessons.Extremal.Polarity.polarityGraph
+  scope: 'For each prime p, on the lines through 0 in F_p³ with two different orthogonal lines joined: p²+p+1 vertices,
+    all degrees p or p+1, at most one common neighbour of two vertices, no cycle of length 4, at least pn/2 edges,
+    and the bounds (n^(3/2) − n)/2 and (n^(3/2) + n)/2, the upper one from the certified theorem of Kővári, Sós
+    and Turán. The remark on the right constant is the last part: the number of edges differs from n^(3/2)/2 by
+    at most the fraction 1/p of it. The solution spaces are found by counting dimensions, as in the prose.'

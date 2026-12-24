@@ -1,0 +1,62 @@
+id: geo.schemes.nilpotent.proof
+kind: proof
+cluster: geo-schemes
+status: draft
+title: Everything happens in the local ring
+gist: The only open set around the closed point of a local spectrum is the whole space, so a morphism sees only
+  one stalk.
+body: |-
+  *The idea*
+
+  A ring map to the dual numbers has two components. The first one is the value at $x$, and the second one satisfies the product rule.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. An ideal of $R$ that is not contained in the maximal ideal is $R$. So the only open set that contains $s$ is $\operatorname{Spec}R$. Let $U=\operatorname{Spec}A$ be an affine open neighbourhood of $x$, where $x$ belongs to the prime ideal $P$. If $F(s)=x$, then $F^{-1}(U)$ is an open set that contains $s$, so $F$ maps $\operatorname{Spec}R$ to $U$. By [[geo.schemes.functor]] such morphisms correspond to ring maps $\varphi:A\to R$ for which the inverse image of the maximal ideal is $P$. These are the ring maps that send the elements outside $P$ to units and the elements of $P$ to nonunits. They correspond to the local ring maps $A_P\to R$, and $A_P=\mathcal O_{X,x}$. This local map is the map of stalks of $F$ at $s$.
+
+  *Step 2.* Part (b) holds. An element $a+b\varepsilon$ with $a\ne0$ is a unit with the inverse $a^{-1}-a^{-2}b\,\varepsilon$, and the elements $b\varepsilon$ are nonunits and form an ideal. So $K[\varepsilon]$ is local with the maximal ideal $K\varepsilon$, and $\operatorname{Spec}K[\varepsilon]$ has only one point, since $\varepsilon$ is nilpotent. By (a) we have to find the local ring maps $\psi:\mathcal O_{X,x}\to K[\varepsilon]$ that are the identity on $K$. Let $\psi$ be one. It maps $\mathfrak m_x$ to $K\varepsilon$ and $\mathfrak m_x^2$ to $0$. So $\psi(g)=\ell(g)\varepsilon$ for $g\in\mathfrak m_x$, with a linear map $\ell:\mathfrak m_x/\mathfrak m_x^2\to K$. Since $f=f(x)+(f-f(x))$ and $\psi(f(x))=f(x)$, the map $\psi$ is given by the formula in (b).
+
+  Conversely let $\ell$ be linear, and define $\psi$ by the formula. It is additive and is the identity on $K$. Let $f=a+u$ and $g=b+v$ with $a,b\in K$ and $u,v\in\mathfrak m_x$. Then $fg=ab+(av+bu+uv)$ and $\ell(uv)=0$. So
+  $$\psi(fg)=ab+\bigl(a\,\ell(v)+b\,\ell(u)\bigr)\varepsilon=\psi(f)\psi(g).$$
+  The map $\psi$ is local, because it sends $\mathfrak m_x$ to $K\varepsilon$. Different $\ell$ give different $\psi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.schemes.nilpotent
+requires:
+- atom: geo.schemes.functor
+  capability: apply
+  reason: Write a morphism to an affine piece as a ring map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Morphisms from a local spectrum
+- id: s2
+  output: Part (b) holds.
+  title: Maps to the dual numbers
+  after:
+  - s1
+hypotheses:
+- hypothesis: R is a local ring, in part (a)
+  used_in:
+  - s1
+- hypothesis: the point x is rational over K, in part (b)
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Schemes/Nilpotent.lean
+  declaration: Arche.Lessons.Schemes.Nilpotent.nilpotent
+  scope: 'Part (a) for every local ring R: the map of stalks at the closed point is a bijection from the morphisms
+    F with F(s) = x to the local ring maps from the stalk at x to R. Part (b) for every scheme over a field K and
+    every point x rational over K: a bijection from the morphisms Spec K[e] -> X over K with image x to the K-linear
+    maps m_x/m_x^2 -> K, with the formula f(x) + l(f - f(x)) e for the map of stalks; also that K[e] is local with
+    one prime ideal. The proof follows the prose: F maps into an affine open set, the certificate of geo.schemes.functor
+    turns it into a ring map, and this extends to the local ring; then the product rule. From Mathlib: the stalk
+    of an affine open set is a ring of fractions, the stalk of Spec R at the closed point is R, and factorisation
+    through an open immersion. The equivalence of Mathlib for local rings is not used.'

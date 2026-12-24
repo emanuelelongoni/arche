@@ -1,0 +1,75 @@
+id: nt.local-fields.units.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: Remove the valuation, then the residue
+gist: The valuation gives the power of the uniformiser, and the residue gives the root of unity.
+body: |-
+  *The idea*
+
+  First divide by a power of $\pi$ to get a unit. Then divide by the root of unity in the same residue class. What is left is near $1$.
+
+  *The argument*
+
+  *Step 1.* Every $x\ne0$ in $K$ is $\pi^m\zeta u$ with exactly one $m\in\mathbb Z$, $\zeta\in\mu_{q-1}$ and $u\in U_1$. The value gives $m=v(x)$. Then $\pi^{-m}x$ is a unit. By [[nt.local-fields.hensel]] there is exactly one $\zeta\in\mu_{q-1}$ in its class, and $u=\zeta^{-1}\pi^{-m}x\in U_1$. The map $(m,\zeta,u)\mapsto\pi^m\zeta u$ is a homomorphism.
+
+  *Step 2.* For $m\ge1$ the map $1+a\pi^m\mapsto a$ gives an isomorphism $U_m/U_{m+1}\cong k$, and $u^p\in U_{m+1}$ for $u\in U_m$. For $a,b\in\mathcal O$ we have $(1+a\pi^m)(1+b\pi^m)=1+(a+b+ab\pi^m)\pi^m$, so the map to $k$ is a homomorphism. It is onto, and its kernel is $U_{m+1}$. In particular $U_{m+1}$ and all $U_m$ are groups, since $\frac1{1+x}-1=\frac{-x}{1+x}$. In $k$ the sum of $p$ equal elements is $0$. So $u^p\in U_{m+1}$.
+
+  *Step 3.* For $u\in U_1$ and integers $c_j\to c$ in $\mathbb Z_p$ the powers $u^{c_j}$ converge, the limit $u^c$ depends only on $u$ and $c$, and $U_1$ becomes a $\mathbb Z_p$-module. By the second step $u^{p^s}\in U_{s+1}$ for all $s\ge0$. So if two integers $a$ and $b$ are congruent modulo $p^s$, then $u^a-u^b=u^b(u^{a-b}-1)\in\mathfrak p^{s+1}$. Hence the powers $u^{c_j}$ converge, and two sequences with the same limit $c$ give the same limit. The rules $u^{c+c'}=u^cu^{c'}$, $u^{cc'}=(u^c)^{c'}$ and $(uu')^c=u^cu'^c$ hold for integers and pass to the limit. For the second one note that $u^{c_jc'_j}\to u^{cc'}$, and $(u^{c_j})^{c'_j}\to(u^c)^{c'}$, because $U_{s+1}$ is a group that contains the quotient of $u^{c_j}$ and $u^c$ for large $j$.
+
+  *Step 4.* A root of unity in $U_1$ has $p$-power order, and the roots of unity in $K$ of an order not divisible by $p$ are the elements of $\mu_{q-1}$. Let $u\in U_1$ with $u^r=1$ and $p\nmid r$. Then $r$ has an inverse $c$ in $\mathbb Z_p$, and $u=(u^r)^c=1$. If $u\in U_1$ has the finite order $p^sr$ with $p\nmid r$, then $u^{p^s}=1$ by this remark. Now let $x\in K$ have a finite order $r$ with $p\nmid r$. Then $v(x)=0$. So $x=\zeta u$ with $\zeta\in\mu_{q-1}$ and $u\in U_1$. The element $u^{r(q-1)}$ is $1$, and $p$ does not divide $r(q-1)$. So $u=1$. Conversely the order of an element of $\mu_{q-1}$ divides $q-1$, which is not divisible by $p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.units
+requires:
+- atom: nt.local-fields.units
+  capability: read
+  reason: Know the four assertions.
+- atom: nt.local-fields.hensel
+  capability: apply
+  reason: Find the root of unity in a given class.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $x\ne0$ in $K$ is $\pi^m\zeta u$ with exactly one $m\in\mathbb Z$, $\zeta\in\mu_{q-1}$ and $u\in
+    U_1$.
+  title: The decomposition
+- id: s2
+  output: For $m\ge1$ the map $1+a\pi^m\mapsto a$ gives an isomorphism $U_m/U_{m+1}\cong k$, and $u^p\in U_{m+1}$
+    for $u\in U_m$.
+  title: The quotients
+- id: s3
+  output: For $u\in U_1$ and integers $c_j\to c$ in $\mathbb Z_p$ the powers $u^{c_j}$ converge, the limit $u^c$
+    depends only on $u$ and $c$, and $U_1$ becomes a $\mathbb Z_p$-module.
+  title: Powers with p-adic exponents
+  after:
+  - s2
+- id: s4
+  output: A root of unity in $U_1$ has $p$-power order, and the roots of unity in $K$ of an order not divisible
+    by $p$ are the elements of $\mu_{q-1}$.
+  title: Roots of unity
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: K is complete
+  used_in:
+  - s3
+- hypothesis: the residue field has q elements
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/LocalFields/Units.lean
+  declaration: Arche.Lessons.LocalFields.Units.units
+  scope: 'All parts (a) to (d): the unique decomposition π^m ζ u and the isomorphism of groups, the isomorphisms
+    U_m/U_{m+1} ≅ k given by 1 + aπ^m ↦ a and u^p ∈ U_{m+1}, the module structure of U_1 over ℤ_p with u^c as the
+    limit of u^{c_j} for all integers c_j → c, and the orders of roots of unity. The proof has the four steps of
+    the text; the roots of unity in the residue classes come from the certificate of Hensel''s lemma.'

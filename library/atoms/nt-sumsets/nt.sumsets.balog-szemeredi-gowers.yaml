@@ -1,0 +1,22 @@
+id: nt.sumsets.balog-szemeredi-gowers
+kind: statement
+cluster: nt-sumsets
+status: draft
+title: Many coincidences contain a set with few differences
+gist: A set with many solutions of a+b=c+d has a large part whose differences are few.
+body: |-
+  Let $G$ be an abelian group and $A\subseteq G$ finite and not empty. The *additive energy* $E(A)$ is the number of the quadruples $(a,b,c,d)\in A^4$ with $a+b=c+d$. So $|A|^2\le E(A)\le|A|^3$.
+
+  (Balog, Szemerédi, Gowers) Let $K\ge1$ and $E(A)\ge\frac{|A|^3}K$. Then there is $A'\subseteq A$ with
+  $$|A'|\ge\frac{|A|}{6K}\qquad\text{and}\qquad|A'-A'|\le2^{21}K^{10}\,|A'|.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: x.ana.finfourier.energy
+  capability: recognise
+  reason: Know the number of quadruples with equal sums.
+- atom: comb.incidence.plunnecke
+  capability: recognise
+  reason: Pass from few differences to few sums.

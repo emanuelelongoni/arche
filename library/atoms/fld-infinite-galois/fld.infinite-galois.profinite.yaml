@@ -1,0 +1,29 @@
+id: fld.infinite-galois.profinite
+kind: statement
+cluster: fld-infinite-galois
+status: draft
+title: A Galois group is a limit of finite groups
+gist: An automorphism is the same as a compatible choice of automorphisms of the finite layers.
+body: |-
+  Let $L/K$ be a Galois extension with the group $G$, and let $\mathcal E$ be the set of all intermediate fields $E$ for which $E/K$ is finite and Galois. Give each finite group $\operatorname{Gal}(E/K)$ the discrete topology, and let
+  $$\varprojlim_{E\in\mathcal E}\operatorname{Gal}(E/K)\subseteq\prod_{E\in\mathcal E}\operatorname{Gal}(E/K)$$
+  be the group of all families $(\sigma_E)$ such that $\sigma_{E'}$ restricted to $E$ is $\sigma_E$ whenever $E\subseteq E'$, with the topology of a subspace of the product.
+
+  (a) The map $\sigma\mapsto(\sigma|_E)_E$ is an isomorphism of groups and a homeomorphism from $G$ onto this limit.
+
+  (b) $G$ is compact, and every neighbourhood of an element contains a neighbourhood that is open and closed.
+
+  (c) A subgroup of $G$ is open if and only if it is closed and has finite index.
+
+  In (c) the word "closed" is needed: a subgroup of finite index need not be open.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.infinite-galois.krull
+  capability: read
+  reason: Know the group with its topology.
+- atom: fld.frobenius.continuity
+  capability: recognise
+  reason: See the case of finite fields.

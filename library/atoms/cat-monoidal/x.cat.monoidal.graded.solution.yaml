@@ -1,0 +1,68 @@
+id: x.cat.monoidal.graded.solution
+kind: solution
+cluster: cat-monoidal
+status: draft
+title: The sign counts the odd part negatively
+gist: The exchange of a basis vector with its dual vector gives a sign exactly for the odd vectors.
+body: |-
+  *The answer*
+
+  (b) Let $f_i$ be the restriction of $f$ to $V_i$. The trace is $\operatorname{tr}(f_0)+\operatorname{tr}(f_1)$ for $c$ and $\operatorname{tr}(f_0)-\operatorname{tr}(f_1)$ for $c'$. (c) The dimensions are $\dim V_0+\dim V_1$ and $\dim V_0-\dim V_1$, as elements of $k$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We show it for $c'$. The proof for $c$ is the same without signs. The maps $c'$ preserve the decompositions, and they are natural, because arrows do not change $i$ and $j$. For $v\in V_i$, $w\in W_j$ and $z\in Z_l$ the first hexagon equation says $(-1)^{(i+j)l}=(-1)^{jl}(-1)^{il}$, since $v\otimes w$ lies in the part with the index $i+j$ modulo $2$. The second one says $(-1)^{i(j+l)}=(-1)^{ij}(-1)^{il}$. Finally $(-1)^{ij}(-1)^{ji}=1$.
+
+  *Step 2.* Parts (b) and (c) hold. Let $e_1,\ldots,e_n$ be a basis of $V$ whose elements lie in $V_0$ or in $V_1$, and let $e_1^*,\ldots,e_n^*$ be the coordinate functions. The space $V^*$ of linear maps $V\to k$ has the decomposition in which $e_m^*$ has the index of $e_m$. The arrows $\mathrm{ev}(\xi\otimes v)=\xi(v)$ and $\mathrm{coev}(1)=\sum e_m\otimes e_m^*$ preserve the decompositions, and they satisfy the triangle identities as for ordinary vector spaces. By [[cat.monoidal.traces]] (a) the trace can be computed with this left dual. So it is $\sum_m\pm e_m^*(f(e_m))$, where the sign for $c'$ is $(-1)^{|e_m|\,|e_m|}=(-1)^{|e_m|}$, because $f(e_m)$ lies in the same part as $e_m$. For $f=1_V$ this gives the dimensions. $\blacksquare$
+
+  *Remarks*
+
+  The category and the tensor product are the same in both cases. If $1\ne-1$ in $k$, the two braidings are different: for $V=W$ with $V_0=0$ and $\dim V_1=1$ they differ by the factor $-1$. So the braiding is an additional structure, which is not determined by the monoidal category. In characteristic $2$ we have $c=c'$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.cat.monoidal.graded
+requires:
+- atom: x.cat.monoidal.graded
+  capability: read
+  reason: Know the questions.
+- atom: cat.monoidal.braided
+  capability: apply
+  reason: Check the hexagon equations.
+- atom: cat.monoidal.traces
+  capability: apply
+  reason: Insert the exchange into the definition of the trace.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Two braidings
+- id: s2
+  output: Parts (b) and (c) hold.
+  title: The traces
+  after:
+  - s1
+hypotheses:
+- hypothesis: The arrows preserve the decompositions.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The dimensions are finite.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Monoidal/Graded.lean
+  declaration: Arche.Lessons.Monoidal.Graded.solution
+  scope: All parts, for the category of vector spaces of finite dimension with two complementary subspaces and the
+    linear maps that respect them, with the tensor product of the problem. The two braidings are treated together
+    with a sign s, s² = 1, and the hexagon equations are checked for vectors in the parts. The trace is the one
+    of the traces atom; it is computed with the evaluation and the coevaluation of a basis whose elements lie in
+    the parts, and the result is stated for every left dual. The remark that the two braidings are different if
+    1 ≠ -1 in k is not formalised.

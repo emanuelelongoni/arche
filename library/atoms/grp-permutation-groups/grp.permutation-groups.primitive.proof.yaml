@@ -1,0 +1,58 @@
+id: grp.permutation-groups.primitive.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: Components are an invariant partition
+gist: The connected components of an orbital graph are permuted by the group, and an invariant partition keeps the
+  arrows of some orbital inside its parts.
+body: |-
+  *The idea*
+
+  A partition that the group preserves and an orbital graph that falls apart are two views of the same thing.
+
+  *The argument*
+
+  *Step 1.* If the action is primitive, the graph of every nontrivial orbital $O$ is connected. Each $g\in G$ carries arrows to arrows, and so does $g^{-1}$. So $g$ carries connected components to connected components, and the components form an invariant partition of $X$. An arrow joins two different points, so some component has at least two points. The partition is not the partition into single points. As the action is primitive, there is only one component.
+
+  *Step 2.* If the action is not primitive, the graph of some nontrivial orbital is not connected. There is an invariant partition with a part $B\ne X$ that contains two different points $x,y$. Let $O$ be the orbital of $(x,y)$. For each $g\in G$ the points $gx$ and $gy$ lie in the same part $gB$. So every arrow of $O$ stays inside a part. A path from $x$ to a point outside $B$ does not exist, and such a point exists. With Step 1 this proves (a).
+
+  *Step 3.* If $X$ is finite and the graph of $O$ is connected, then it is strongly connected. Let $R(x)$ be the set of points that can be reached from $x$ along the arrows, with $x\in R(x)$. Then $R(gx)=gR(x)$ for $g\in G$, so all sets $R(x)$ have the same finite number of elements, because $G$ is transitive. If $(x,y)\in O$, then $R(y)\subseteq R(x)$, and hence $R(y)=R(x)$. So $R$ is constant along every arrow, and therefore on the whole connected graph. For any $x,y$ we get $y\in R(y)=R(x)$. This proves (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.permutation-groups.primitive
+requires:
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: apply
+  reason: Translate primitivity into invariant partitions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the action is primitive, the graph of every nontrivial orbital $O$ is connected.
+  title: Primitive actions
+- id: s2
+  output: If the action is not primitive, the graph of some nontrivial orbital is not connected.
+  title: Imprimitive actions
+- id: s3
+  output: If $X$ is finite and the graph of $O$ is connected, then it is strongly connected.
+  title: Finite sets
+hypotheses:
+- hypothesis: X is finite, in part (b)
+  used_in:
+  - s3
+- hypothesis: G is transitive
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/Primitive.lean
+  declaration: Arche.Lessons.PermutationGroups.Primitive.primitive
+  scope: 'Both parts, for any group acting transitively on a set with at least two points, with orbitals, graphs,
+    connected and strongly connected defined as in the text (Defs.lean). Same three steps: components are an invariant
+    partition, the orbital of two points of a proper block keeps its arrows inside the translates of the block,
+    and the sets of reachable points have one size. The remark on the integers is the separate theorem `integers`
+    of the file. Mathlib supplies blocks and primitive actions only.'

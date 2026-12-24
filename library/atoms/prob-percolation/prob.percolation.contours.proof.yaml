@@ -8,15 +8,15 @@ gist: Going around one unit square one crosses the set an even number of times, 
 body: |-
   *The idea*
 
-  Start with $h=0$ at one point and change the value at each crossing. This is well defined if each closed walk crosses $F$ an even number of times.
+  Start with $h=0$ at one point and change the value at each crossing. The result does not depend on the path, since the edges around a unit square are crossed by $F$ an even number of times.
 
   *The argument*
 
-  *Step 1.* The function $h$ exists. Around a unit square there are four edges, and the number of those that are crossed by $F$ is the number of the edges of $F$ at the centre. This is even. Each closed walk in $\mathbb Z^2$ can be changed to a point by moves that replace a part of the border of a unit square by the other part, or remove an edge that is passed forth and back. For example push the highest horizontal parts down row by row. Such moves do not change the parity of the number of crossings. So this number is even for each closed walk, and $h$ is well defined.
+  *Step 1.* The function $h$ exists. Go from $(0,0)$ along a horizontal line to $(x,0)$ and then along a vertical line to $(x,y)$. Let $h(x,y)$ be $0$ or $1$ if this path is crossed by $F$ an even or an odd number of times. Then $h$ changes as claimed along all vertical edges, and along the horizontal edges with $y=0$. Around a unit square there are four edges, and the number of those that are crossed by $F$ is the number of the edges of $F$ at the centre. This is even. So if $h$ changes as claimed along three edges of the square, it does so along the fourth. In this way the claim goes from each horizontal edge to the ones above and below it, row by row.
 
   *Step 2.* If $F$ is finite, all points outside a large square can be connected without crossing $F$. So $h$ is constant there, and we may choose the value $0$. Two such functions agree far away and change at the same edges, so they agree everywhere.
 
-  *Step 3.* Part (b) holds. Let $D$ be the infinite connected part of the complement of $C$, and let $h_0$ be $0$ on $D$ and $1$ elsewhere. Let $F$ be the set of the dual edges that cross edges between $D$ and its complement. Each such edge has its other end in $C$, since $D$ is a full connected part of the complement of $C$. Around a unit square $h_0$ changes an even number of times. So all degrees in $F$ are even, and $F$ is a disjoint union of cycles $F_1,\ldots,F_m$. Let $h_i$ belong to $F_i$. Then $h_0\equiv h_1+\cdots+h_m\pmod2$ by uniqueness. Let $v\in C$. As $h_0(v)=1$, some $h_i(v)=1$. No edge between two points of $C$ is crossed by $F_i$. So $h_i=1$ on all of $C$. $\blacksquare$
+  *Step 3.* Part (b) holds. Let $D$ be the connected part of the complement of $C$ that contains all points outside a large square, and let $h_0$ be $0$ on $D$ and $1$ elsewhere. Let $F$ be the set of the dual edges that cross edges between $D$ and its complement. Each such edge has its other end in $C$, since $D$ is a full connected part of the complement of $C$. Around a unit square $h_0$ changes an even number of times. So all degrees in $F$ are even. So a path in $F$ that uses no edge twice can be continued until it comes back to one of its vertices. This gives a cycle in $F$. Remove it and repeat. As $F$ is finite, it is a disjoint union of cycles $F_1,\ldots,F_m$. Let $h_i$ belong to $F_i$. Then $h_0\equiv h_1+\cdots+h_m\pmod2$ by uniqueness. Let $v\in C$. As $h_0(v)=1$, some $h_i(v)=1$. No edge between two points of $C$ is crossed by $F_i$. So $h_i=1$ on all of $C$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -41,3 +41,13 @@ steps:
   title: The border of a cluster
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Percolation/Contours.lean
+  declaration: Arche.Lessons.Percolation.Contours.contours
+  scope: 'The grid on ℤ × ℤ, the dual grid with (a,b) for the centre (a+1/2, b+1/2), and the crossing as a bijection
+    of the edges, characterised by the common midpoint; (a) for every set F of dual edges with even degrees, with
+    the uniqueness of h for finite F; (b) with a single cycle for every finite connected set, which includes that
+    the set is not empty. The three steps are those of the prose: count the crossings along the path from (0,0)
+    to (x,0) and (x,y) and go on row by row with the unit squares; compare two functions far away; decompose the
+    finite border of the outer part D into cycles (EvenCycles.lean, by a longest path) and choose one of them. Crossings.lean
+    also has the corollary that each closed walk crosses F an even number of times.'

@@ -14,11 +14,11 @@ body: |-
 
   Let $X_t=B_t+ct$ and $Y_t=B_t-ct$, and let $\tau$ and $\tau'$ be the first times at which $X$ and $Y$ reach $a$.
 
-  *Step 1.* For $T>0$ we have $P(\tau'\le T)=E\bigl(1_{\{\tau\le T\}}D_T\bigr)$ with $D_t=e^{-2cX_t}=e^{-2cB_t-2c^2t}$. Use [[prob.processes.girsanov]] with $\theta=-2c$: for the probability $Q$ with the density $D_T$ the process $B_t+2ct$ is a Brownian motion on $[0,T]$. So $X_t=(B_t+2ct)-ct$ has for $Q$ the distribution of $Y$.
+  *Step 1.* For $T>0$ we have $P(\tau'\le T)=E\bigl(1_{\{\tau\le T\}}D_T\bigr)$ with $D_t=e^{-2cX_t}=e^{-2cB_t-2c^2t}$. Use [[prob.processes.girsanov]] with $\theta=-2c$: for the probability $Q$ with the density $D_T$ the process $B_t+2ct$ is a Brownian motion on $[0,T]$. So $X_t=(B_t+2ct)-ct$ has for $Q$ the distribution of $Y$ on $[0,T]$: the independent increments determine the distribution of a Brownian motion. As the paths are continuous, the event that the level $a$ is reached in $[0,T]$ depends on countably many times only.
 
   *Step 2.* $E(1_{\{\tau\le T\}}D_T)=e^{-2ca}P(\tau\le T)$. On the event $\tau\le T$ we have $D_T=D_\tau\cdot e^{-2c(B_T-B_\tau)-2c^2(T-\tau)}$ and $D_\tau=e^{-2ca}$. By [[prob.brownian.markov]], applied to $\min(\tau,T)$, the motion after $\tau$ is a Brownian motion independent of $\mathcal F_\tau$. So given $\mathcal F_\tau$ the second factor has the mean $1$, since $E(e^{-2cB_s-2c^2s})=1$ for every $s\ge0$.
 
-  *Step 3.* The formula holds. As $\frac{B_t}t\to0$ almost surely, $X_t\to\infty$, and so $\tau<\infty$ almost surely. Let $T\to\infty$ in $P(\tau'\le T)=e^{-2ca}P(\tau\le T)$. $\blacksquare$
+  *Step 3.* The formula holds. By [[prob.brownian.scaling]] $\frac{B_t}t\to0$ almost surely. So $X_t\to\infty$, and $\tau<\infty$ almost surely. Let $T\to\infty$ in $P(\tau'\le T)=e^{-2ca}P(\tau\le T)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -31,6 +31,9 @@ requires:
 - atom: prob.brownian.markov
   capability: apply
   reason: Restart the motion when the level is reached.
+- atom: prob.brownian.scaling
+  capability: apply
+  reason: Know the growth of the paths.
 parts:
 - id: answer
   title: The answer
@@ -50,3 +53,12 @@ steps:
   title: The limit
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Processes/Ruin.lean
+  declaration: Arche.Lessons.Processes.Ruin.ruin
+  scope: 'The whole statement, for a Brownian motion with continuous paths and all a, c > 0. As in the text: the
+    change of the drift with θ = -2c on [0,T], where the certificate of prob.processes.girsanov gives a Brownian
+    motion on [0,T] and it is proved that such a motion has the same distribution on the paths as B; the new start
+    at the time min(τ,T) from prob.brownian.markov, with Fubini for the independent motion after it and the mean
+    1 of the second factor; and T → ∞ with B_t/t → 0. The second step drops the event τ = T, which has probability
+    0, so that only the independence of τ and the later motion is needed.'

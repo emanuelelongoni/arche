@@ -1,0 +1,23 @@
+id: ana.fourier-pointwise.absolutely
+kind: statement
+cluster: ana-fourier-pointwise
+status: draft
+title: Bernstein's condition for absolute convergence
+gist: If a function satisfies a Hölder condition with an exponent greater than one half, the sum of the absolute
+  values of its coefficients is finite.
+body: |-
+  (Bernstein) Let $f$ be periodic, and let $L$ and $\alpha$ be numbers with $\alpha>\frac12$ and
+  $$|f(x)-f(y)|\le L|x-y|^\alpha\qquad\text{for all }x,y\in\mathbb R.$$
+  Then $\sum_{n\in\mathbb Z}|\hat f(n)|<\infty$, and $S_Nf\to f$ uniformly.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the coefficients of a function.
+relations:
+- relation: generalises
+  target: ana.fourier.smooth
+  reason: There the function has a continuous derivative.

@@ -9,7 +9,7 @@ body: |-
 
   We have $\bigl(\frac12\bigr)^2+11\bigl(\frac12\bigr)^2=3$. So there is a solution in $\mathbb R$ and in $\mathbb Z_p$ for each odd $p$, since $\frac12\in\mathbb Z_p$.
 
-  For $p=2$ let $k\in\mathbb Z_2$ be the solution of $11k=-3$. Then $1+8k\equiv1\pmod8$ is a square $y^2$ in $\mathbb Z_2$, and $3-11y^2=-8-88k=-8+24=16$. So $(4,y)$ is a solution.
+  For $p=2$ let $k\in\mathbb Z_2$ be the solution of $11k=-3$. Then $1+8k\equiv1\pmod8$ is a square $y^2$ in $\mathbb Z_2$, and $3-11y^2=-8-88k=-8+24=16$. So $(4,y)$ is a solution. There is also a rational solution with odd denominators, since $\bigl(\frac43\bigr)^2+11\bigl(\frac13\bigr)^2=\frac{16+11}9=3$.
 
   *What is true*
 
@@ -29,3 +29,11 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/QuadraticForms/FalseIntegers.lean
+  declaration: Arche.Lessons.QuadraticForms.FalseIntegers.falseIntegers
+  scope: 'The claim, stated for all forms ∑ cᵢⱼxᵢxⱼ with integer coefficients that are positive definite over ℝ,
+    is refuted by x²+11y² = 3: no integer solution, the point (1/2,1/2) over ℝ and over ℤ_p for odd p, and (4,y)
+    with y² = 1+8k, 11k = -3 for p = 2. Also certified: the rational solution, and that 3x²+2xy+4y² has the same
+    determinant, has the value 3 over ℤ and is isometric to x²+11y² over every ℤ_p. The rational solution (4/3,1/3)
+    and the closing remark on the genus in general are not formalised.'

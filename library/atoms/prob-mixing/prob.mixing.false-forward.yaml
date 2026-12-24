@@ -1,0 +1,31 @@
+id: prob.mixing.false-forward
+kind: refuted-claim
+cluster: prob-mixing
+status: draft
+title: Wait until all walkers have met
+gist: It seems that the place where walkers from all states first meet is a sample of the stationary distribution.
+body: |-
+  *The false claim*
+
+  Let $P$ be a stochastic matrix on a finite nonempty set $S$ with exactly one stationary distribution $\pi$. Let $\varphi_1,\varphi_2,\ldots$ be independent random maps $S\to S$ with the same distribution, such that $\varphi_1(x)=y$ has the probability $p_{xy}$. Let $L$ be the least $k\ge1$ for which $\varphi_k\circ\cdots\circ\varphi_1$ is constant, and suppose that $L$ is finite with probability $1$. Then the value of this constant map has the distribution $\pi$.
+
+  *Why it is tempting*
+
+  A walker starts from every state, and all of them follow the same instructions. When they have met, the start is forgotten. For each fixed $k$ the maps $\varphi_k\circ\cdots\circ\varphi_1$ and $\varphi_1\circ\cdots\circ\varphi_k$ have the same distribution.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.mixing.from-the-past
+  capability: read
+  reason: Know the random maps and the order in which they are composed.
+relations:
+- relation: contrasts-with
+  target: prob.mixing.from-the-past
+  reason: There the new map acts first, and here it acts last.
+parts:
+- id: the-false-claim
+  title: The false claim
+- id: why-it-is-tempting
+  title: Why it is tempting

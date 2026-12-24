@@ -53,6 +53,20 @@ steps:
   title: Sum and difference
   after:
   - s2
+hypotheses:
+- hypothesis: $n(\alpha,\beta)$ and $n(\beta,\alpha)$ are integers.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\beta\ne\pm\alpha$.
+  used_in:
+  - s1
+- hypothesis: $|\alpha|\le|\beta|$.
+  used_in:
+  - s2
+- hypothesis: The reflections of the roots map $\Phi$ to itself.
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/RootSystems/Angles.lean
   declaration: Arche.Lessons.RootSystems.Angles.angles

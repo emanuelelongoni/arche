@@ -1,0 +1,66 @@
+id: top.dimension.common-point.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: A small simplex with all labels
+gist: Label each point by a set that contains it, then Sperner's lemma gives small simplices that meet all sets.
+body: |-
+  *The idea*
+
+  The sets of the covering give labels to the vertices of a subdivision. The condition on the faces is exactly the condition in Sperner's lemma.
+
+  *The argument*
+
+  *Step 1.* For every $r\ge0$ the $r$-th barycentric subdivision of $\Delta$ has a simplex with vertices $x^{(0)},\ldots,x^{(n)}$ such that $x^{(i)}\in F_i$ for all $i$. For each vertex $x$ of the subdivision choose a label $\lambda(x)=i$ with $x\in F_i$. Then $x_i>0$. So $i$ is a vertex of the smallest face of $\Delta$ that contains $x$. By [[top.simplicial.sperner]] some simplex has all labels.
+
+  *Step 2.* The sets $F_0,\ldots,F_n$ have a common point. By [[top.simplicial.brouwer.proof]] the diameters of the simplices in the $r$-th subdivision are at most $(\frac n{n+1})^r\operatorname{diam}\Delta$ and tend to $0$. The simplex $\Delta$ is compact. So for a subsequence of the numbers $r$ the points $x^{(0)}$ of the first step converge to a point $x$ [[top.compact.three-forms]]. Then the points $x^{(1)},\ldots,x^{(n)}$ converge to $x$ too. As $F_i$ is closed, $x\in F_i$ for all $i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dimension.common-point
+requires:
+- atom: top.dimension.common-point
+  capability: read
+  reason: Know the condition on the sets.
+- atom: top.simplicial.sperner
+  capability: apply
+  reason: Find a simplex with all labels.
+- atom: top.simplicial.brouwer.proof
+  capability: read
+  reason: Know that the simplices of repeated subdivisions become small.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: Choose a convergent subsequence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $r\ge0$ the $r$-th barycentric subdivision of $\Delta$ has a simplex with vertices $x^{(0)},\ldots,x^{(n)}$
+    such that $x^{(i)}\in F_i$ for all $i$.
+  title: Labels
+- id: s2
+  output: The sets $F_0,\ldots,F_n$ have a common point.
+  title: A limit
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sets cover the simplex
+  used_in:
+  - s1
+- hypothesis: x_i > 0 on F_i
+  used_in:
+  - s1
+- hypothesis: The sets are closed
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CoveringDimension/CommonPoint.lean
+  declaration: Arche.Lessons.CoveringDimension.CommonPoint.common_point
+  scope: 'For every n >= 0 and closed subsets F_0, ..., F_n of the simplex that cover it with x_i > 0 on F_i: they
+    have a common point. The two steps are those of the prose; our own certificates of Sperner''s lemma for repeated
+    barycentric subdivisions and of the bound for the size of their simplices are imported from the proof of Brouwer''s
+    theorem. No library version of the theorem of Knaster, Kuratowski and Mazurkiewicz is used.'

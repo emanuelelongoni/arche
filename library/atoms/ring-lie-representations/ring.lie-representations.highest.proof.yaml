@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* If $v$ has the weight $(a,b)$, then $e_1v,e_2v,f_1v,f_2v$ are $0$ or have the weights $(a+2,b-1)$, $(a-1,b+2)$, $(a-2,b+1)$, $(a+1,b-2)$. This follows from $[h_1,e_1]=2e_1$, $[h_2,e_1]=-e_1$, $[h_1,e_2]=-e_2$, $[h_2,e_2]=2e_2$, and from the same rules for $f_1,f_2$ with the opposite signs. For example $h_1e_1v=e_1h_1v+2e_1v=(a+2)e_1v$. We call $a+b$ the *level* of the weight. So $e_1,e_2$ raise the level by $1$, and $f_1,f_2$ lower it by $1$.
 
-  *Step 2.* Part (a) holds. As $h_1$ and $h_2$ commute, they have a common eigenvector in $V$. Vectors with different weights are linearly independent, so there are finitely many weights. Choose a vector $v$ with a weight whose level has the largest real part. By the first step $e_1v=e_2v=0$. Let now $v$ be any vector of highest weight. We have $[e_1,f_1]=h_1$ and $[h_1,f_1]=-2f_1$, so $h_1,e_1,f_1$ satisfy the relations of $h,e,f$ in $\mathfrak{sl}_2(\mathbb C)$. By [[ring.lie.sl2]] $a$ is an integer with $a\ge0$. The same argument for $h_2,e_2,f_2$ gives the claim for $b$.
+  *Step 2.* Part (a) holds. As $h_1$ and $h_2$ commute, the operators on $V$ that they span form a solvable Lie algebra. By [[ring.lie.lie]] $h_1$ and $h_2$ have a common eigenvector in $V$. Vectors with different weights are linearly independent, so there are finitely many weights. Choose a vector $v$ with a weight whose level has the largest real part. By the first step $e_1v=e_2v=0$. Let now $v$ be any vector of highest weight. We have $[e_1,f_1]=h_1$ and $[h_1,f_1]=-2f_1$, so $h_1,e_1,f_1$ satisfy the relations of $h,e,f$ in $\mathfrak{sl}_2(\mathbb C)$. By [[ring.lie.sl2]] $a$ is an integer with $a\ge0$. The same argument for $h_2,e_2,f_2$ gives the claim for $b$.
 
   *Step 3.* The space $W$ in (b) is invariant. It is spanned by the vectors $w=f_{i_1}\cdots f_{i_k}v$, and by the first step they are $0$ or have a weight. So $h_1,h_2,f_1,f_2$ map $W$ into itself. We have $[e_i,f_i]=h_i$ and $[e_1,f_2]=[e_2,f_1]=0$. So $e_if_jw=f_je_iw+[e_i,f_j]w$, and $e_iw\in W$ follows by induction on $k$. As $E_{13}=[e_1,e_2]$ and $E_{31}=[f_2,f_1]$, the matrices $h_i,e_i,f_i$ and their brackets span $\mathfrak{sl}_3(\mathbb C)$.
 
@@ -23,23 +23,36 @@ body: |-
   *Step 5.* The space $W$ is irreducible. A vector $f_{i_1}\cdots f_{i_k}v\ne0$ has the level $a+b-k$. So the vectors of the weight $(a,b)$ in $W$ are the multiples of $v$. By [[ring.lie-representations.weyl]] $W=W_1\oplus\cdots\oplus W_r$ with irreducible $W_i$. Let $v=w_1+\cdots+w_r$ with $w_i\in W_i$. From $h_1v=av$ and $h_2v=bv$ we get $h_1w_i=aw_i$ and $h_2w_i=bw_i$. So each $w_i$ is a multiple of $v$. At least one of them is not $0$, so $v\in W_i$ for this $i$. As $v$ generates $W$, we have $W=W_i$.
 
   *Step 6.* Every vector of highest weight in $W$ is a multiple of $v$. Let $u\in W$ be such a vector with the weight $(a',b')$. By the third step the vectors that arise from $u$ by applying $f_1$ and $f_2$ span an invariant subspace of $W$. It is not $0$, so it is $W$. All weights in $W$ have the form of a weight of some $f_{i_1}\cdots f_{i_k}v$, so $a'+b'=a+b-k$ with $k\ge0$. In the same way $a+b=a'+b'-k'$ with $k'\ge0$. So $k=0$. The vectors with a weight of the level $a+b$ in $W$ are the multiples of $v$, since all other generators have a smaller level. $\blacksquare$
+
+  *Remarks*
+
+  A combination of $e_1$, $e_2$ and $E_{13}$ sends each vector of $W$ with a weight to a sum of vectors of higher levels. As there are finitely many levels, it acts as a nilpotent operator on $W$. The theorem of Engel [[ring.lie.engel]] therefore also gives a vector $u\ne0$ of $W$ with $e_1u=e_2u=0$. It does not say that $u$ has a weight. The second step uses the levels, because they give both at once.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
 proves: ring.lie-representations.highest
 requires:
+- atom: ring.lie.lie
+  capability: apply
+  reason: Find a common eigenvector of two commuting operators.
 - atom: ring.lie.sl2
   capability: apply
   reason: Show that the weights are natural numbers.
 - atom: ring.lie-representations.weyl
   capability: apply
   reason: Split the generated subspace into irreducible ones.
+relations:
+- relation: contrasts-with
+  target: ring.lie.engel
+  reason: The theorem of Engel gives a vector killed by the raising matrices, but no weight.
 parts:
 - id: idea
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: If $v$ has the weight $(a,b)$, then $e_1v,e_2v,f_1v,f_2v$ are $0$ or have the weights $(a+2,b-1)$, $(a-1,b+2)$,
@@ -87,5 +100,6 @@ lean:
   scope: Parts (a) and (b) in the six steps of the prose, for Lie modules of finite dimension over the 3 by 3 matrices
     of trace 0. W is the span of the vectors that arise by applying f₁ and f₂ in the order of a finite list. Step
     4 (only two ideals, no solvable ideal except 0) is proved by the matrix computation of the prose in Sl3.lean.
+    The common eigenvector in step 2 is found from the two commuting operators directly, without the theorem of Lie.
     Step 5 uses the certified theorem of Weyl. That a vector with a weight in W has the level a+b-k is proved with
     the independence of the eigenspaces of h₁+h₂.

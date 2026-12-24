@@ -1,0 +1,71 @@
+id: geo.schemes.functor.proof
+kind: proof
+cluster: geo-schemes
+status: draft
+title: Points are recovered from units
+gist: A point goes to the set of all ring elements that do not become units there, so the ring map leaves no choice.
+body: |-
+  *The idea*
+
+  The maps of stalks are local, and this is the only property that ties the continuous map to the ring maps. It determines the continuous map completely.
+
+  *The argument*
+
+  *Step 1.* Part (b) holds. The map of stalks $A_{F(x)}\to\mathcal O_{X,x}$ is local and sends the image of $a$ to $\varphi(a)_x$. A ring map sends units to units, and a local one sends nonunits to nonunits. So $\varphi(a)_x$ is a unit if and only if $a$ is a unit in $A_{F(x)}$, which means $a\notin F(x)$, or $F(x)\in D(a)$.
+
+  *Step 2.* Two morphisms $F,G:X\to\operatorname{Spec}A$ with $F^\sharp=G^\sharp$ are equal. By the first step $F(x)=\{a\in A:x\notin X_{\varphi(a)}\}$, where $\varphi=F^\sharp$, and the same holds for $G$. So the continuous maps are equal. On sections over $D(a)$ both morphisms give ring maps $A_a\to\mathcal O(X_{\varphi(a)})$ that send $\frac b1$ to $\varphi(b)|_{X_{\varphi(a)}}$. There is only one such map. The sets $D(a)$ form a base, and $\mathcal O_X$ is a sheaf, so the maps on all open sets are equal.
+
+  *Step 3.* If $X$ is affine, every ring map $\varphi:A\to\Gamma(X)$ is $F^\sharp$ for some $F$. Let $X=\operatorname{Spec}B$. Then $\Gamma(X)=B$, and $F=\operatorname{Spec}\varphi$ has the required property.
+
+  *Step 4.* For every scheme $X$ and every ring map $\varphi:A\to\Gamma(X)$ there is $F$ with $F^\sharp=\varphi$. For an affine open set $U$ let $F_U:U\to\operatorname{Spec}A$ be the morphism with $F_U^\sharp(a)=\varphi(a)|_U$ from the third step. If $W$ is an affine open subset of $U\cap U'$, then $F_U|_W$ and $F_{U'}|_W$ both have the ring map $a\mapsto\varphi(a)|_W$. By the second step they are equal. Such sets $W$ cover $U\cap U'$. So the $F_U$ can be glued to a morphism $F$. The sections $F^\sharp(a)$ and $\varphi(a)$ agree on every $U$, so $F^\sharp=\varphi$.
+
+  *Step 5.* Parts (a) and (c) and the last claims hold. Part (a) is the second and the fourth step. Part (c) is the rule for the composition of maps of sections. If the morphism $c:X\to\operatorname{Spec}\Gamma(X)$ is an isomorphism, $X$ is affine. Conversely let $X=\operatorname{Spec}A$. The identity of $X$ has the ring map $\operatorname{id}_A$, and so $c$ is the identity by the second step. This property is not changed by isomorphisms. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.schemes.functor
+requires:
+- atom: geo.schemes.structure-sheaf
+  capability: read
+  reason: Know the open set where a function is invertible.
+- atom: top.sheaves.spec
+  capability: apply
+  reason: Use the values of the structure sheaf on basic open sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (b) holds.
+  title: The inverse image of a basic open set
+- id: s2
+  output: Two morphisms $F,G:X\to\operatorname{Spec}A$ with $F^\sharp=G^\sharp$ are equal.
+  title: At most one morphism
+  after:
+  - s1
+- id: s3
+  output: If $X$ is affine, every ring map $\varphi:A\to\Gamma(X)$ is $F^\sharp$ for some $F$.
+  title: Morphisms from affine schemes
+- id: s4
+  output: For every scheme $X$ and every ring map $\varphi:A\to\Gamma(X)$ there is $F$ with $F^\sharp=\varphi$.
+  title: Existence
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Parts (a) and (c) and the last claims hold.
+  title: Naturality and the last claims
+  after:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/Schemes/Functor.lean
+  declaration: Arche.Lessons.Schemes.Functor.main
+  scope: 'Parts (a), (b), (c) and the three last claims, with affine meaning isomorphic to some Spec A. The five
+    steps of the prose are followed: units and local maps of stalks, uniqueness on points and on the sets D(a),
+    the affine case, gluing over all affine open sets. Mathlib supplies O(D(a)) = A_a, the gluing of morphisms,
+    and the isomorphism of an affine scheme with Spec of its global sections; the adjunction between Γ and Spec
+    is not cited (Mathlib uses it to construct that isomorphism).'

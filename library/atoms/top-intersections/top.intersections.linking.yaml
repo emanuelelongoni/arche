@@ -1,0 +1,32 @@
+id: top.intersections.linking
+kind: statement
+cluster: top-intersections
+status: draft
+title: Gauss's integral for the linking number
+gist: A double integral over two disjoint closed curves in space counts their crossings in a projection.
+body: |-
+  Let $\gamma,\delta:\mathbb R\to\mathbb R^3$ be twice continuously differentiable with periods $a>0$ and $b>0$, and let $\gamma(s)\ne\delta(t)$ for all $s,t$. Let
+  $$\operatorname{lk}(\gamma,\delta)=\frac1{4\pi}\int_0^a\!\!\int_0^b\frac{\det(\gamma(s)-\delta(t),\gamma'(s),\delta'(t))}{|\gamma(s)-\delta(t)|^3}\,dt\,ds.$$
+
+  (a) $\operatorname{lk}(\gamma,\delta)$ is an integer, $\operatorname{lk}(\delta,\gamma)=\operatorname{lk}(\gamma,\delta)$, and the sign changes if the direction of one curve is reversed.
+
+  (b) Let $\gamma_u,\delta_u$ for $0\le u\le1$ be such pairs with fixed periods, and let $\gamma_u(s),\gamma_u'(s),\delta_u(t),\delta_u'(t)$ be continuous in $(u,s)$ and $(u,t)$. Then $\operatorname{lk}(\gamma_u,\delta_u)$ does not depend on $u$.
+
+  (c) Project to the plane of the first two coordinates, seen from above. Let $\gamma'(s)$ and $\delta'(t)$ have linearly independent projections whenever $\gamma(s)$ and $\delta(t)$ have the same projection. There are finitely many such pairs $(s,t)$ in a period, called *crossings*. Give a crossing the sign $+1$ if the determinant of the projected tangent vectors, that of the upper curve first, is positive, and otherwise $-1$. Then $\operatorname{lk}(\gamma,\delta)$ is half the sum of all signs. It is also the sum of the signs of those crossings where $\gamma$ lies above $\delta$.
+
+  The sign is that of [[top.knots.linking]]. So for curves whose projection is a diagram Gauss's integral is the linking number of the diagram.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.sphere-count
+  capability: read
+  reason: Know the degree of a map to the sphere.
+- atom: top.knots.linking
+  capability: read
+  reason: Know the signs of crossings and the linking number of a diagram.
+relations:
+- relation: generalises
+  target: ana.forms.winding
+  reason: In the plane an integral counts how often a curve runs around a point.

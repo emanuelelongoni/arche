@@ -1,0 +1,25 @@
+id: prob.ising.uniqueness
+kind: statement
+cluster: prob-ising
+status: draft
+title: One phase or several phases
+gist: There is only one Gibbs measure exactly if the spontaneous magnetisation is zero.
+body: |-
+  Let $d\ge1$ and $\beta\ge0$. A local function $f$ is *increasing* if $f(\sigma)\le f(\tau)$ whenever $\sigma_x\le\tau_x$ for all $x$.
+
+  (a) Let $\mu$ be a Gibbs measure for $\beta$, and let $f$ be local and increasing. Then $\mu^-(f)\le\mu(f)\le\mu^+(f)$.
+
+  (b) There is exactly one Gibbs measure for $\beta$ if and only if the spontaneous magnetisation $m(\beta)$ is $0$.
+
+  So in the plane, $d=2$, there is one Gibbs measure for $\beta<\beta_c$, and there are at least two for $\beta>\beta_c$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.gibbs-existence
+  capability: read
+  reason: Know the measures that belong to plus and minus boundary conditions.
+- atom: prob.ising.phase-transition
+  capability: read
+  reason: Know the spontaneous magnetisation and its critical value in the plane.

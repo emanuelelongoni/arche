@@ -1,0 +1,29 @@
+id: ana.complex-dynamics.montel-two
+kind: statement
+cluster: ana-complex-dynamics
+status: draft
+title: Two missing values are enough
+gist: Holomorphic functions that all avoid the same two values have convergent subsequences, without any bound.
+body: '(Montel) Let $U\subseteq\mathbb C$ be open, and let $\alpha\ne\beta$ be complex numbers. Let $F_1,F_2,\ldots$
+  be holomorphic functions on $U$ such that $F_n(z)\ne\alpha$ and $F_n(z)\ne\beta$ for all $n$ and all $z\in U$.
+  Then the sequence is normal at every point of $U$: each point is the centre of a closed disc in $U$ such that
+  every subsequence has a further subsequence that converges uniformly on this disc to a holomorphic function or
+  to $\infty$.'
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex-dynamics.fatou-julia
+  capability: read
+  reason: Know when a sequence is normal at a point.
+- atom: ana.conformal.picard
+  capability: recognise
+  reason: Compare with the theorem on one function in the whole plane.
+relations:
+- relation: same-idea-as
+  target: ana.conformal.picard
+  reason: An entire function that avoids two values is constant, and a sequence that avoids two values is normal.
+- relation: generalises
+  target: ana.conformal.montel
+  reason: Bounded functions avoid many values.

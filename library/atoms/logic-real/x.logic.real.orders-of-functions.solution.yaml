@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Each of the following rules defines an order. A rational function $f\ne0$ is positive if $f(x)>0$ for all large $x$; for all $x$ near $-\infty$; for all $x>a$ near $a$; for all $x<a$ near $a$. A rational function has finitely many zeros and poles, so in each case exactly one of $f$ and $-f$ is positive. Sums and products of positive functions are positive.
+  *Step 1.* Each of the following rules defines an order. A rational function $f\ne0$ is positive if $f(x)>0$ for all large $x$; for all $x$ near $-\infty$; for all $x>a$ near $a$; for all $x<a$ near $a$. A rational function has finitely many zeros and poles, and by (b) of [[logic.real.closed]] its sign does not change between two neighbouring ones. So in each case exactly one of $f$ and $-f$ is positive. Sums and products of positive functions are positive.
 
-  *Step 2.* There are no other orders. In an order of $\mathbb R(X)$ the positive real numbers are positive, since they are squares. The sign of a function is determined by the signs of the irreducible factors of its numerator and denominator. By [[logic.real.closed]] these are, up to constants, $X-c$ and $(X-c)^2+b^2$, and the last one is positive. Let $A=\{c\in\mathbb R:c<X\}$. This set contains with $c$ all smaller numbers. So it is $\mathbb R$, empty, $(-\infty,a]$ or $(-\infty,a)$. These are the sets for the orders $\infty$, $-\infty$, $a^+$ and $a^-$. $\blacksquare$
+  *Step 2.* There are no other orders. In an order of $\mathbb R(X)$ the positive real numbers are positive, since they are squares. The sign of a function is determined by the signs of the irreducible factors of its numerator and denominator. By [[logic.real.closed]] these are, up to constants, $X-c$ and $(X-c)^2+b^2$, and the last one is positive. Let $A=\{c\in\mathbb R:c<X\}$. This set contains with $c$ all smaller numbers. So it is $\mathbb R$, empty, $(-\infty,a]$ or $(-\infty,a)$. These are the sets for the orders $\infty$, $-\infty$, $a^+$ and $a^-$, since for example $X-c$ is positive for $a^+$ exactly if $c\le a$, and for $a^-$ exactly if $c<a$. The sets are different, so the orders are different too. The element $X$ is larger than all real numbers if $A=\mathbb R$. The element $X-3$ is positive and smaller than all positive real numbers if $A=(-\infty,3]$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -37,3 +37,13 @@ steps:
   title: The order is determined
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/RealClosed/OrdersOfFunctions.lean
+  declaration: Arche.Lessons.RealClosed.OrdersOfFunctions.ordersOfFunctions
+  scope: 'On the field ℝ(X): for each of the places ∞, -∞, a⁺ and a⁻ there is an order in which f < g means that
+    g(x) - f(x) > 0 for all x near the place (values as in Mathlib, 0 at a pole; near a place there are no poles),
+    and every order is the one of exactly one place, so the orders are different and there are no others. X is larger
+    than all real numbers exactly for ∞, and X - 3 is positive but smaller than all positive real numbers exactly
+    for 3⁺. As in the prose: finitely many zeros and no change of sign between them (step 1, in PlacesOfFunctions.lean),
+    then the signs of the irreducible factors and the set {c : c < X}; that the four kinds of sets are different,
+    and which set belongs to which place, is proved explicitly.'

@@ -1,0 +1,41 @@
+id: prob.statistics.bayes
+kind: statement
+cluster: prob-statistics
+status: draft
+title: Learning the chance of a coin
+gist: A belief about an unknown parameter is changed by an observation, and for coins with a Beta law only two numbers
+  have to be updated.
+body: |-
+  *The posterior*
+
+  Let a model on $\mathcal X$ have the densities $p_\theta$ for the $\sigma$-finite measure $\mu$, let $\pi$ be a probability measure on $\Theta$, and suppose that $(\theta,x)\mapsto p_\theta(x)$ is measurable on $\Theta\times\mathcal X$. The measure $\pi$ is called the *prior*. If first $\theta$ is chosen by $\pi$ and then $X$ by $P_\theta$, the pair has the density $p_\theta(x)$ for $\pi\times\mu$. Let
+  $$c(x)=\int_\Theta p_\theta(x)\,d\pi(\theta),\qquad\pi(A\mid x)=\frac1{c(x)}\int_Ap_\theta(x)\,d\pi(\theta)\quad\text{if }0<c(x)<\infty.$$
+  The probability measure $\pi(\cdot\mid x)$ is called the *posterior* after the observation $x$.
+
+  (a) We have $0<c(X)<\infty$ almost surely, and for all measurable $A\subseteq\Theta$ and $B\subseteq\mathcal X$ the probability of $\theta\in A$ and $X\in B$ is $\int_{B'}\pi(A\mid x)\,c(x)\,d\mu(x)$, where $B'$ is the set of all $x\in B$ with $0<c(x)<\infty$.
+
+  *Coins*
+
+  For $a,b>0$ the *Beta law* with the parameters $a,b$ has the density $\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}\theta^{a-1}(1-\theta)^{b-1}$ for $0<\theta<1$.
+
+  (b) Let the prior be the Beta law with the parameters $a,b$. If $n$ independent tosses of a coin with the chance $\theta$ for heads show $k$ heads, the posterior is the Beta law with the parameters $a+k$ and $b+n-k$.
+
+  (c) The Beta law with the parameters $a,b$ has the mean $\frac a{a+b}$. So the posterior in (b) has the mean $\frac{a+k}{a+b+n}$. For $n\ge1$ this is
+  $$\frac{a+b}{a+b+n}\cdot\frac a{a+b}+\frac n{a+b+n}\cdot\frac kn,$$
+  a weighted mean of the prior mean and the proportion of heads.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.model
+  capability: read
+  reason: Know models with densities.
+- atom: ana.gamma.beta
+  capability: read
+  reason: Know the Beta integral.
+parts:
+- id: the-posterior
+  title: The posterior
+- id: coins
+  title: Coins

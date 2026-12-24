@@ -14,9 +14,19 @@ body: |-
   3. Let $c = [x, y]$. If $c$ commutes with $y$, then $[x, y^k] = c^k$ for every integer $k$. If $c$ commutes with $x$, then $[x^k, y] = c^k$ for every integer $k$.
 
   The hypotheses of part 3 matter. In $S_3$ with $x = (1\,2)$ and $y = (1\,2\,3)$, the commutator is $c = (1\,2\,3) = y$, which commutes with $y$, and indeed $[x, y^2] = (1\,3\,2) = c^2$. But $c$ does not commute with $x$, and $[x^2, y] = [e, y] = e \ne c^2$.
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/CommutatorPowers.lean
+  declaration: Arche.Lessons.Cosets.Statements.CommutatorPowers.commutatorPowers
+  scope: For each pair in an arbitrary group, the commutator is spelled out as x y x⁻¹ y⁻¹. The theorem gives the
+    identity criterion, the swapped commutator as inverse, and the conjugation identity, followed by both power
+    formulas for every integer with their respective commuting hypotheses. The example in S₃ is not formalised.
 source:
   path: lessons/groups/cosets/13-quotient-by-centre.md
   first: 171
   last: 183
 references:
 - grp.solvable.commutator
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Multiply out the commutator of (1 2) and (1 2 3) in S_3, the counterexample to part 3.

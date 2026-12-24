@@ -18,8 +18,8 @@ details:
   instances:
   - grp.actions.orbit-counting
   - grp.actions.class-equation
-  - grp.linear.finite-subgroups-of-so3
-  - grp.permutations.primitive-group
+  - grp.linear.pole-counting-equation.proof-count-pairs-of-rotation-and-pole
+  - grp.actions.orbits-on-pairs.proof-fixed-pairs-are-pairs-of-fixed-points
   near:
   - tech.count-two-ways
   - tech.count-fixed-points-mod-p
@@ -48,3 +48,11 @@ relations:
 - relation: confusable-with
   target: tech.count-two-ways
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.linear.pole-counting-equation.proof-count-pairs-of-rotation-and-pole
+  reason: Step average counts the orbits of a finite rotation group on its poles as the average number
+    of fixed poles, |P| for the identity and 2 for each other element, which gives the pole equation.
+- relation: catalogue-instance
+  target: grp.actions.orbits-on-pairs.proof-fixed-pairs-are-pairs-of-fixed-points
+  reason: 'Step average applies the count to X × X: the number of orbits on pairs is the average of |Fix(g)|²,
+    which is 2 exactly for a 2-transitive action.'

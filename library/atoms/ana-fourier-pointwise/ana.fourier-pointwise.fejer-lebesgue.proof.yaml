@@ -1,0 +1,65 @@
+id: ana.fourier-pointwise.fejer-lebesgue.proof
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: Rings of doubling size around the point
+gist: On rings whose size doubles, the kernel decreases faster than the mass of the function can grow.
+body: |-
+  *The idea*
+
+  The kernel is at most $N$ near $0$ and at most $\frac1{4Nt^2}$ farther away. The assumption bounds the integral of the difference over $(0,r)$ by $\varepsilon r$. Cut the interval where $t$ doubles.
+
+  *The argument*
+
+  *Step 1.* We have $\sigma_Nf(x)-s=\int_0^{1/2}\varphi(t)F_N(t)\,dt$ with $\varphi(t)=f(x+t)+f(x-t)-2s$ and a kernel with $0\le F_N(t)\le N$ and $F_N(t)\le\frac1{4Nt^2}$ for $0<t\le\frac12$. The first two steps of [[ana.fourier.fejer.proof]] use only the integrals of $f$, so they hold here too. They give $F_N(t)=\frac1N\bigl|\sum_{k=0}^{N-1}e^{2\pi ikt}\bigr|^2=\frac1N\bigl(\frac{\sin N\pi t}{\sin\pi t}\bigr)^2$. This function is even and has the integral $1$ over a period. The sum has $N$ terms of absolute value $1$, and $\sin\pi t\ge2t$.
+
+  *Step 2.* Part (a) holds. Let $\varepsilon>0$, and choose $\delta\le\frac12$ with $\int_0^r|\varphi|\le\varepsilon r$ for $0<r\le\delta$. Let $N>\frac1\delta$. The part of the integral over $(0,\frac1N)$ is at most $N\cdot\frac\varepsilon N=\varepsilon$. For $k\ge0$ with $\frac{2^k}N<\delta$ the part over the numbers $t\le\delta$ between $\frac{2^k}N$ and $\frac{2^{k+1}}N$ is at most
+  $$\frac{N^2}{4N\cdot4^k}\cdot\varepsilon\frac{2^{k+1}}N=\frac\varepsilon{2\cdot2^k}.$$
+  The sum of these bounds is at most $\varepsilon$. The part over $(\delta,\frac12)$ is at most $\frac1{4N\delta^2}\int_0^{1/2}|\varphi|$, which tends to $0$ for $N\to\infty$.
+
+  *Step 3.* Parts (b) and (c) hold. For $s=f(x)$ the integral in (a) is at most $\int_{-r}^r|f(x+t)-f(x)|\,dt$. So (a) applies at every Lebesgue point. By [[ana.lebesgue.differentiation]] almost every point is one. If all coefficients are $0$, then $\sigma_Nf=0$ for all $N$, and (b) gives $f(x)=0$ almost everywhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fourier-pointwise.fejer-lebesgue
+requires:
+- atom: ana.fourier.fejer.proof
+  capability: apply
+  reason: Know the kernel of the averages.
+- atom: ana.lebesgue.differentiation
+  capability: apply
+  reason: Know that almost every point is a Lebesgue point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sigma_Nf(x)-s=\int_0^{1/2}\varphi(t)F_N(t)\,dt$ with $\varphi(t)=f(x+t)+f(x-t)-2s$ and a kernel
+    with $0\le F_N(t)\le N$ and $F_N(t)\le\frac1{4Nt^2}$ for $0<t\le\frac12$.
+  title: Two bounds for the kernel
+- id: s2
+  output: Part (a) holds.
+  title: The limit at one point
+  after:
+  - s1
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: The other parts
+  after:
+  - s2
+hypotheses:
+- hypothesis: the averages of the symmetric difference tend to zero
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/FourierPointwise/FejerLebesgue.lean
+  declaration: Arche.Lessons.FourierPointwise.FejerLebesgue.fejerLebesgue
+  scope: 'All three parts for f of period 1 and integrable over a period: (a) at one point x with a complex value
+    s, r → 0 from the right; (b) at every Lebesgue point and at almost every real x; (c) if all coefficients vanish,
+    then f = 0 almost everywhere. As in the prose: the kernel as |Σ e^{2πikt}|²/N with the bounds N and 1/(4Nt²),
+    rings of doubling size cut off at δ with the bounds ε/(2·2^k), the part over (δ,1/2), and the certified differentiation
+    theorem. The averages are the means of the honest partial sums, and the square is expanded by induction on N
+    as the sum of the kernels D_0, …, D_{N-1}.'

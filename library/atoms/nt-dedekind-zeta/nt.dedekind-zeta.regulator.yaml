@@ -1,0 +1,24 @@
+id: nt.dedekind-zeta.regulator
+kind: definition
+cluster: nt-dedekind-zeta
+status: draft
+title: The regulator
+gist: The regulator is the size of a period of the lattice that the logarithms of the units form.
+body: |-
+  Let $K$ be a number field with the real homomorphisms $\sigma_1,\ldots,\sigma_{r_1}$ and with one homomorphism $\sigma_{r_1+1},\ldots,\sigma_{r_1+r_2}$ from each pair of conjugate other ones. Let $e_i=1$ for $i\le r_1$ and $e_i=2$ for $i>r_1$. For $\alpha\ne0$ in $K$ let
+  $$L(\alpha)=\bigl(e_1\ln|\sigma_1(\alpha)|,\ldots,e_{r_1+r_2}\ln|\sigma_{r_1+r_2}(\alpha)|\bigr).$$
+  The sum of the entries is $\ln|N(\alpha)|$. It is $0$ for a unit.
+
+  Let $r=r_1+r_2-1$, and let $\varepsilon_1,\ldots,\varepsilon_r$ be units as in [[nt.units.dirichlet]]. Write $L(\varepsilon_1),\ldots,L(\varepsilon_r)$ as the columns of a matrix with $r+1$ rows, and leave out one row. The absolute value of the determinant of the remaining matrix is the *regulator* $R$ of $K$. For $r=0$ let $R=1$.
+
+  It does not matter which row is left out, because the sum of all rows is $0$. It does not depend on the units either. Another choice changes the columns by an integer matrix of determinant $\pm1$, because $L$ is $0$ on the roots of unity. The regulator is not $0$, since the vectors $L(\varepsilon_j)$ are linearly independent.
+
+  For a real quadratic field with the fundamental unit $\varepsilon>1$ the regulator is $\ln\varepsilon$. For an imaginary quadratic field it is $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.units.dirichlet
+  capability: read
+  reason: Know the fundamental units and their number.

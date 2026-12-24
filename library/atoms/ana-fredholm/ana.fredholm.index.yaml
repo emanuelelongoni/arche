@@ -1,0 +1,21 @@
+id: ana.fredholm.index
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: Rules for the index
+gist: The index turns products into sums, changes its sign for the adjoint, and vanishes for the identity plus an
+  operator of finite rank.
+body: |-
+  (a) If $S$ and $T$ are Fredholm operators on $H$, then $ST$ is one, and $\operatorname{ind}(ST)=\operatorname{ind}S+\operatorname{ind}T$.
+
+  (b) If $T$ is a Fredholm operator, then $T^*$ is one, $\dim H/TH=\dim\ker T^*$, and $\operatorname{ind}T^*=-\operatorname{ind}T$.
+
+  (c) If $F$ is an operator of finite rank, then $1+F$ is a Fredholm operator of index $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.operator
+  capability: read
+  reason: Know the index.

@@ -10,6 +10,8 @@ import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.Partition
+import Arche.Drills.Items.PlacementLaws
+import Arche.Drills.Items.PlacementQuotients
 import Arche.Drills.Items.Practise
 import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare

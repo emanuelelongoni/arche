@@ -277,8 +277,8 @@ interface RawCheck {
   order?: { items: string[]; answer: number[] };
 }
 
-/** An exercise of the older kind in a pile. A choice and a table are set as drills are; the others keep their form. */
-function older(id: string): { item: PileItem; lean?: LeanRecord } | null {
+/** An exercise of the older kind in a pile. A choice, a table and a number are set as drills are; the others keep their form. */
+export function older(id: string): { item: PileItem; lean?: LeanRecord } | null {
   const [dev, name] = [id.slice(0, id.lastIndexOf(".")), id.slice(id.lastIndexOf(".") + 1)];
   const file = path.join(ROOT, DIR, dev, "checks", `${name}.yaml`);
   if (!existsSync(file)) return null;
@@ -293,6 +293,7 @@ function older(id: string): { item: PileItem; lean?: LeanRecord } | null {
     const fields = rows.flatMap((r) => r.answers.map((_, j) => ({ label: inline(columns[j]), head: j ? undefined : inline(r.label) })));
     return { item: { type: "drill", drill: { ...said, form: "numbers", rows: fields, answer: rows.flatMap((r) => r.answers) } }, lean: c.lean };
   }
+  if (c.number) return { item: { type: "drill", drill: { ...said, form: "numbers", rows: [{ label: "Your answer" }], answer: [c.number.answer] } }, lean: c.lean };
   // Each has a number of its own, by which the buttons of one question belong together.
   const check = loadCheck(dev, name, 1000 + (piled += 1));
   return check && { item: { type: "check", check }, lean: c.lean };

@@ -1,0 +1,505 @@
+owner: placement
+piles:
+- name: foundations
+  title: Where are you?
+  show: 16
+  note: Asked by the placement of library/placement, for readings that have no exercises of their own yet.
+  items:
+  - id: placement/which-are-groups
+    marks:
+      purpose: is-it-a-group
+      capability: recognise
+      about: [grp.foundations.units-of-a-monoid, grp.foundations.inverse-in-a-monoid-unique]
+      needs: []
+      world: several
+      load: 2
+      belief: 'A set that is closed under an operation is a group.'
+    form: choice
+    question: >-
+      Which of these are groups under the operation named?
+    options:
+    - 'the positive rational numbers under multiplication'
+    - 'the odd integers under multiplication'
+    - 'the integers under subtraction'
+    - 'the set $\lbrace 1, -1 \rbrace$ under multiplication'
+    - 'all maps from $\lbrace 1, 2, 3 \rbrace$ to itself under composition'
+    - 'the integers $0, 1, 2, \dots$ under addition'
+    answer: [0, 3]
+    many: true
+    explanation: >-
+      The odd integers fail because $3$ has no inverse among them, and for the integers from $0$ on the same
+      happens to $1$. Subtraction is not associative: $(1 - 1) - 1 = -1$, but $1 - (1 - 1) = 1$. A constant map of
+      $\lbrace 1, 2, 3 \rbrace$ cannot be undone.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementLaws.lean
+      declaration: Arche.Drills.Items.PlacementLaws.which_are_groups
+      scope: >-
+        The positive rational numbers and {1, -1} are groups under multiplication, and each of the other four sets
+        is not a group under the operation named. The reasons in the explanation are proved too.
+  - id: placement/undo-in-the-right-order
+    marks:
+      purpose: undo-a-product
+      capability: apply
+      about: [grp.foundations.inverse-of-product]
+      needs: []
+      world: any
+      load: 1
+      belief: 'Each factor is inverted where it stands.'
+    form: choice
+    question: >-
+      Let $a$, $b$, $c$ be elements of a group. Which of these is the inverse of $ab^{-1}c$, whatever the group
+      and the elements are?
+    options:
+    - '$a^{-1}bc^{-1}$'
+    - '$c^{-1}ba^{-1}$'
+    - '$c^{-1}b^{-1}a^{-1}$'
+    - '$cb^{-1}a$'
+    answer: 1
+    explanation: >-
+      Undo the last factor first: $(ab^{-1}c)(c^{-1}ba^{-1}) = ab^{-1}ba^{-1} = e$. The other three are the
+      inverse only when some of the elements happen to fit.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementLaws.lean
+      declaration: Arche.Drills.Items.PlacementLaws.undo_in_the_right_order
+      scope: >-
+        In every group c^-1 b a^-1 is the inverse of a b^-1 c. In S3 with a = (1 2), b = (1 2 3), c = (1 3) none
+        of the other three is. For which elements the others happen to be the inverse is left out.
+  - id: placement/what-always-holds
+    marks:
+      purpose: solve-in-a-group
+      capability: recognise
+      about: [grp.foundations.cancellation-left, grp.foundations.cancellation-solve-left, grp.foundations.idempotent-is-identity]
+      needs: []
+      world: any
+      load: 2
+      belief: 'Cancelling is allowed whichever side a factor stands on.'
+    form: choice
+    question: >-
+      Let $a$ and $b$ be elements of a group with identity $e$. Which statements hold whatever the group, $a$ and
+      $b$ are?
+    options:
+    - 'There is exactly one $x$ with $ax = b$.'
+    - 'If $ax = bx$ for some $x$, then $a = b$.'
+    - 'If $ax = xb$ for some $x$, then $a = b$.'
+    - 'If $x^2 = x$, then $x = e$.'
+    - 'If $x^2 = e$, then $x = e$.'
+    - 'The solution of $ax = b$ is also the solution of $xa = b$.'
+    answer: [0, 1, 3]
+    many: true
+    explanation: >-
+      The one solution of $ax = b$ is $x = a^{-1}b$, and that of $xa = b$ is $ba^{-1}$, which may be another
+      element. From $ax = bx$ one cancels $x$ on the right, and from $xx = x = xe$ one cancels it on the left.
+      From $ax = xb$ follows only $a = xbx^{-1}$. An element with $x^2 = e$ is its own inverse, as $-1$ is among
+      the numbers under multiplication.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementLaws.lean
+      declaration: Arche.Drills.Items.PlacementLaws.what_always_holds
+      scope: >-
+        In every group the first, second and fourth statements hold, with a^-1 b and b a^-1 as the only solutions
+        of ax = b and xa = b, and ax = xb says exactly a = x b x^-1. The third and the last statement fail in S3,
+        and the fifth fails for -1 among the rational numbers other than 0.
+  - id: placement/four-elements
+    marks:
+      purpose: complete-a-table
+      capability: apply
+      about: [grp.foundations.cayley-table-latin, grp.foundations.cancellation-solve-left]
+      needs: []
+      world: C4
+      load: 2
+    form: choice
+    question: >-
+      A group has exactly four elements, the identity $e$ and $a$, $b$, $c$, and $a^2 = b$. Which element is $bc$?
+    options:
+    - '$e$'
+    - '$a$'
+    - '$b$'
+    - '$c$'
+    answer: 1
+    explanation: >-
+      In the row of $a$ each element stands once. It begins $a, b$, so $ab$ and $ac$ are $e$ and $c$ in some
+      order. If $ac = c$, then $a = e$. So $ac = e$ and $ab = c$, and $bc = a(ac) = a$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementLaws.lean
+      declaration: Arche.Drills.Items.PlacementLaws.four_elements
+      scope: >-
+        In every group whose elements are exactly the four different elements e, a, b, c, with e the identity and
+        a^2 = b, the product bc is a and none of the other three. The steps of the explanation are proved, and
+        such a group exists.
+  - id: placement/square-of-a-product
+    marks:
+      purpose: powers-and-order-of-factors
+      capability: apply
+      about: [grp.foundations.laws-of-exponents, grp.foundations.cancellation-left]
+      needs: []
+      world: any
+      load: 1
+      belief: '$(ab)^2 = a^2b^2$ holds in every group.'
+    form: choice
+    question: >-
+      Two elements $a$ and $b$ of a group with identity $e$ satisfy $(ab)^2 = a^2b^2$. What follows, whatever the
+      group is?
+    options:
+    - 'nothing, because this holds for all $a$ and $b$'
+    - '$a = b$'
+    - '$ab = ba$'
+    - '$a^2 = e$ and $b^2 = e$'
+    answer: 2
+    explanation: >-
+      Write it out: $abab = aabb$. Cancel $a$ on the left and $b$ on the right, and $ba = ab$ is left. In the
+      group $\lbrace 1, -1 \rbrace$ take $a = 1$ and $b = -1$: the equation holds, and $a \ne b$. Among the
+      positive rational numbers it holds for $a = b = 2$, whose square is not $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementLaws.lean
+      declaration: Arche.Drills.Items.PlacementLaws.square_of_a_product
+      scope: >-
+        In every group (ab)^2 = a^2 b^2 holds exactly when ab = ba. It fails for two elements of S3. The two
+        examples of the explanation show that neither a = b nor a^2 = b^2 = e follows.
+  - id: placement/one-power
+    marks:
+      purpose: integer-powers
+      capability: apply
+      about: [grp.foundations.laws-of-exponents]
+      needs: []
+      world: any
+      load: 1
+    form: numbers
+    question: >-
+      Let $a$ be an element of a group. Each product is a power $a^k$. Give the exponent $k$ that the laws of
+      exponents yield.
+    rows:
+    - '$(a^{-2})^3 \, a^{10} \, (a^{-1})^{-1}$'
+    - '$(a^3)^2 \, (a^7)^{-1}$'
+    answer: [5, -1]
+    explanation: >-
+      Exponents are multiplied when a power is raised to a power, and added when powers are multiplied: $-6 + 10 +
+      1 = 5$, and $6 - 7 = -1$. All these elements are powers of $a$, so the order of the factors does not matter
+      here.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementLaws.lean
+      declaration: Arche.Drills.Items.PlacementLaws.one_power
+      scope: >-
+        In every group the two products are a^5 and a^-1, and 5 and -1 are the only exponents that serve for all
+        groups and all a. For one given element of finite order other exponents give the same element.
+  - id: placement/orders-of-powers
+    marks:
+      purpose: order-of-a-power
+      capability: apply
+      about: [grp.foundations.order-of-power]
+      needs: []
+      world: any
+      load: 1
+      belief: 'The order of $g^k$ is the order of $g$ divided by $k$.'
+    form: numbers
+    question: >-
+      An element $g$ of a group has order $12$. Give the orders of these powers.
+    rows:
+    - '$g^2$'
+    - '$g^8$'
+    - '$g^9$'
+    - '$g^5$'
+    answer: [6, 3, 4, 12]
+    explanation: >-
+      The order of $g^k$ is $12$ divided by the greatest common divisor of $12$ and $k$. These divisors are $2$,
+      $4$, $3$ and $1$. For example $(g^8)^3 = g^{24} = e$, and neither $g^8$ nor $(g^8)^2$ is $e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementLaws.lean
+      declaration: Arche.Drills.Items.PlacementLaws.orders_of_powers
+      scope: >-
+        In every group the powers g^2, g^8, g^9, g^5 of an element g of order 12 have orders 6, 3, 4, 12, and g^k
+        has order 12 / gcd(12, k) for every natural number k. An element of order 12 exists.
+  - id: placement/which-orders-are-left
+    marks:
+      purpose: order-from-one-power
+      capability: apply
+      about: [grp.foundations.exponent-divisibility-criterion]
+      needs: []
+      world: any
+      load: 2
+      belief: 'If $g^n = e$, then $n$ is the order of $g$.'
+    form: choice
+    question: >-
+      An element $g$ of a group with identity $e$ satisfies $g^{20} = e$ and $g^{10} \ne e$. Which numbers can be
+      the order of $g$?
+    options:
+    - '$2$'
+    - '$4$'
+    - '$5$'
+    - '$10$'
+    - '$20$'
+    answer: [1, 4]
+    many: true
+    explanation: >-
+      $g^n = e$ holds exactly when the order divides $n$. So the order divides $20$ and does not divide $10$, and
+      only $4$ and $20$ are left. Both occur, for an element of order $4$ and for one of order $20$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementLaws.lean
+      declaration: Arche.Drills.Items.PlacementLaws.which_orders_are_left
+      scope: >-
+        The orders of the elements g with g^20 = e and g^10 not e, taken over all groups, are exactly 4 and 20. In
+        every group g^n = e holds exactly when the order divides n, for natural numbers n.
+  - id: placement/subsets-of-the-rationals
+    marks:
+      purpose: is-it-a-subgroup
+      capability: recognise
+      about: [grp.foundations.subgroup-tests]
+      needs: []
+      world: Q
+      load: 1
+      belief: 'It is enough that products stay inside.'
+    form: choice
+    question: >-
+      The rational numbers other than $0$ form a group under multiplication. Which of these subsets are subgroups?
+    options:
+    - 'the integers other than $0$'
+    - 'the positive rational numbers'
+    - 'the negative rational numbers'
+    - 'the set $\lbrace 1, -1 \rbrace$'
+    - 'the powers $2^n$ with $n$ any integer'
+    - 'the rational numbers $q \ge 1$'
+    answer: [1, 3, 4]
+    many: true
+    explanation: >-
+      Among the integers other than $0$ the number $2$ has no inverse, and among the rational numbers from $1$ on
+      it has none either. The product of two negative numbers is not negative. The other three contain $1$, all
+      products and all inverses.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementLaws.lean
+      declaration: Arche.Drills.Items.PlacementLaws.subsets_of_the_rationals
+      scope: >-
+        In the group of rational numbers other than 0, the positive numbers, {1, -1} and the powers of 2 are
+        subgroups, and the other three sets are not. The reasons in the explanation are proved too.
+  - id: placement/when-products-are-enough
+    marks:
+      purpose: closed-under-products
+      capability: recognise
+      about: [grp.foundations.finite-subgroup-test, grp.foundations.subgroup-tests]
+      needs: []
+      world: any
+      load: 2
+      belief: 'A subset closed under products is a subgroup.'
+    form: choice
+    question: >-
+      A non-empty subset $S$ of a group $G$ contains $xy$ for all $x$ and $y$ in $S$, also when $x = y$. Under
+      which of these further conditions must $S$ be a subgroup of $G$?
+    options:
+    - '$G$ is finite.'
+    - '$S$ is finite.'
+    - '$S$ contains $e$.'
+    - '$S$ contains the inverse of each of its elements.'
+    - '$G$ is abelian.'
+    answer: [0, 1, 3]
+    many: true
+    explanation: >-
+      If $S$ is finite, some power $a^n$ with $n \ge 1$ of each of its elements is $e$, and $a^{-1}$ is $e$ or one
+      of the powers $a, a^2, \dots$, so it lies in $S$. If $G$ is finite, so is $S$. With the inverses, $e =
+      aa^{-1}$ is there too. The integers $0, 1, 2, \dots$ under addition show that the other two are not enough.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementLaws.lean
+      declaration: Arche.Drills.Items.PlacementLaws.when_products_are_enough
+      scope: >-
+        In every group a non-empty S with xy in S for all x and y in S is a subgroup if G is finite, if S is
+        finite, or if S contains the inverses of its elements. The integers from 0 on, in the abelian group of
+        integers, contain the identity and are closed but are not a subgroup.
+  - id: placement/two-cosets-only
+    marks:
+      purpose: only-two-cosets
+      capability: recognise
+      about: [grp.cosets.index-two-normal, grp.cosets.index-two-parity, grp.cosets.index-two-contains-squares]
+      needs: []
+      world: any
+      load: 2
+      belief: 'What lies outside $H$ has order $2$.'
+    form: choice
+    question: >-
+      A subgroup $H$ of $G$ has exactly two left cosets, and $a$ and $b$ lie outside $H$. Which statements must
+      hold?
+    options:
+    - '$ab \in H$'
+    - '$aH = Ha$'
+    - '$a^2 = e$'
+    - '$a^2 \in H$'
+    - 'Every $x \in G$ with $x^3 = e$ lies in $H$.'
+    - '$a^{-1} \in H$'
+    answer: [0, 1, 3, 4]
+    many: true
+    explanation: >-
+      One coset is $H$ and the other is all the rest, on the left as on the right, so $aH = Ha$. Two elements
+      outside have their product inside: $a^{-1}$ lies outside, so $a^{-1}H = bH$ and $ab \in H$. If $x^3 = e$,
+      then $x = (x^2)^2$ is a square, so it lies in $H$. For the even integers among all integers, $a = 1$ does
+      not have order $2$, and its inverse $-1$ is odd too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementQuotients.lean
+      declaration: Arche.Drills.Items.PlacementQuotients.two_cosets_only
+      scope: >-
+        In every group, if H has exactly two left cosets and a, b lie outside H, then ab and a^2 are in H, aH =
+        Ha, every x with x^3 = e is in H, and a^-1 is never in H. The steps of the explanation are certified. For
+        the even integers among all integers, 1 does not have order 2 and -1 is odd.
+  - id: placement/half-or-all
+    marks:
+      purpose: index-two-and-another-subgroup
+      capability: apply
+      about: [grp.cosets.index-two-meets-subgroup]
+      needs: []
+      world: any
+      load: 2
+    form: choice
+    question: >-
+      A group $G$ has a subgroup $H$ with exactly two left cosets, and a subgroup $K$ with $10$ elements. How many
+      elements can $H \cap K$ have?
+    options:
+    - '$1$'
+    - '$2$'
+    - '$5$'
+    - '$10$'
+    answer: [2, 3]
+    many: true
+    explanation: >-
+      If $K$ is not inside $H$, take $k \in K$ outside $H$. Multiplication by $k$ exchanges the elements of $K$
+      inside $H$ with those outside, so there are $5$ of each. That happens in a cyclic group with $10$ elements
+      when $K$ is the whole group. If $K$ lies inside $H$, all $10$ are common, as in a cyclic group with $20$
+      elements, where $K = H$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementQuotients.lean
+      declaration: Arche.Drills.Items.PlacementQuotients.half_or_all
+      scope: >-
+        In every group, finite or not, if H has two left cosets and K has 10 elements, then the intersection has
+        10 elements when K is inside H and 5 otherwise. The value 10 occurs in the cyclic group with 20 elements
+        and 5 in the one with 10 elements.
+  - id: placement/what-passes-up
+    marks:
+      purpose: from-quotient-to-group
+      capability: recognise
+      about: [grp.cosets.lifting-from-quotient]
+      needs: []
+      world: any
+      load: 2
+      belief: 'What $N$ and $G/N$ both have, $G$ has.'
+    form: choice
+    question: >-
+      Let $N$ be a normal subgroup of $G$. Which properties must $G$ have whenever $N$ and $G/N$ both have them?
+    options:
+    - 'being finite'
+    - 'being abelian'
+    - 'having a power of $2$ as its number of elements'
+    - 'being generated by finitely many elements'
+    - 'being cyclic'
+    answer: [0, 2, 3]
+    many: true
+    explanation: >-
+      The number of elements of $G$ is $|N| \cdot |G/N|$. Generators of $N$, together with one element from each
+      of finitely many cosets that generate $G/N$, generate $G$. The symmetries of an equilateral triangle are not
+      abelian and not cyclic, although the three rotations and the quotient by them, with two elements, are both.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementQuotients.lean
+      declaration: Arche.Drills.Items.PlacementQuotients.what_passes_up
+      scope: >-
+        For every group G and normal subgroup N, being finite, having a power of 2 as number of elements (1
+        included) and being generated by finitely many elements pass from N and G/N to G. For the dihedral group
+        with 6 elements and N the three rotations, N and G/N are abelian and cyclic and G is neither. That this
+        group is the group of symmetries of a triangle is not proved.
+  - id: placement/quotient-by-the-centre
+    marks:
+      purpose: cyclic-over-the-centre
+      capability: apply
+      about: [grp.cosets.cyclic-over-central, grp.cosets.central-quotient-not-prime]
+      needs: []
+      world: any
+      load: 3
+    form: choice
+    question: >-
+      Let $Z(G)$ be the centre of $G$, the elements that commute with every element. Which numbers can **not** be
+      the number of elements of $G/Z(G)$, whatever the group $G$ is?
+    options:
+    - '$1$'
+    - '$3$'
+    - '$4$'
+    - '$5$'
+    - '$6$'
+    - '$7$'
+    answer: [1, 3, 5]
+    many: true
+    explanation: >-
+      A group with a prime number of elements is cyclic. If $G/Z(G)$ is generated by the coset of $g$, every
+      element of $G$ is $g^kz$ with $z$ in the centre, and any two of these commute. Then $G$ is abelian, and
+      $G/Z(G)$ has one element. The abelian groups give $1$, the symmetries of a square give $4$, and those of an
+      equilateral triangle give $6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementQuotients.lean
+      declaration: Arche.Drills.Items.PlacementQuotients.quotient_by_the_centre
+      scope: >-
+        In every group, finite or not, the number of elements of G/Z(G) is not a prime, so not 3, 5 or 7. It is 1
+        for every abelian group, 4 for the dihedral group with 8 elements and 6 for the one with 6. The steps of
+        the explanation are certified. That these are the symmetries of a square and a triangle is not proved.
+  - id: placement/maps-in-an-abelian-group
+    marks:
+      purpose: maps-between-coset-spaces
+      capability: apply
+      about: [grp.actions.maps-between-coset-spaces]
+      needs: []
+      world: any
+      load: 3
+    form: numbers
+    question: >-
+      Let $G$ be an abelian group with $12$ elements, and $H \le K$ subgroups with $2$ and $4$ elements. Count the
+      maps $f$ with $f(gx) = gf(x)$ for all $g \in G$ and all cosets $x$.
+    rows:
+    - 'Maps $G/H \to G/K$'
+    - 'Maps $G/K \to G/H$'
+    - 'Maps $G/H \to G/H$'
+    answer: [3, 0, 6]
+    explanation: >-
+      Such a map is decided by the image of the coset $H$, and this image may be any coset that $H$ leaves alone.
+      As $G$ is abelian, $H$ leaves every coset of $K$ and every coset of $H$ alone: that makes $12/4 = 3$ and
+      $12/2 = 6$ maps. Going the other way, $K$ would have to leave a coset of $H$ alone, and it leaves none,
+      because $K$ is not inside $H$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementQuotients.lean
+      declaration: Arche.Drills.Items.PlacementQuotients.maps_in_an_abelian_group
+      scope: >-
+        For every abelian G with 12 elements and subgroups H in K with 2 and 4 elements, the numbers of functions
+        f with f(gx) = gf(x) are 3, 0 and 6, and such G, H, K exist. In every group a map out of G/U is decided by
+        the image of the coset U, which can be exactly the cosets of V that U leaves alone.
+  - id: placement/maps-in-s3
+    marks:
+      purpose: maps-between-coset-spaces
+      capability: apply
+      about: [grp.actions.maps-between-coset-spaces, grp.actions.cosets-fixed-by-a-subgroup]
+      needs: [permutations]
+      world: S3
+      load: 3
+    form: numbers
+    question: >-
+      In $G = S_3$ let $T = \lbrace e, (1\,2) \rbrace$ and $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$.
+      Products are read from right to left. Count the maps $f$ with $f(gx) = gf(x)$ for all $g \in G$ and all left
+      cosets $x$.
+    rows:
+    - 'Maps $G/T \to G/T$'
+    - 'Maps $G/A_3 \to G/A_3$'
+    - 'Maps $G/T \to G/A_3$'
+    answer: [1, 2, 0]
+    explanation: >-
+      A map out of $G/U$ is decided by the image of the coset $U$, which may be any coset that $U$ leaves alone.
+      $T$ moves the cosets $(1\,3)T$ and $(2\,3)T$ and leaves only $T$ alone. $A_3$ leaves both of its own cosets
+      alone, because it is normal. $T$ exchanges the two cosets of $A_3$, so there is no map in the last case.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlacementQuotients.lean
+      declaration: Arche.Drills.Items.PlacementQuotients.maps_in_s3
+      scope: >-
+        In S3, with products read from right to left, the numbers of functions f with f(gx) = gf(x) are 1, 2 and
+        0, and the cosets that T and A3 move or leave alone are those of the explanation.

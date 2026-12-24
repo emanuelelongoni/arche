@@ -18,6 +18,15 @@ import Arche.Lessons.ExplicitFormula.Zeros
 import Arche.Lessons.GenusTheory.Classes
 import Arche.Lessons.GenusTheory.Composition
 import Arche.Lessons.GenusTheory.TwoDiscriminants
+import Arche.Lessons.LocalClassFields.ChangeUniformiser
+import Arche.Lessons.LocalClassFields.CubicExtensions
+import Arche.Lessons.LocalClassFields.Existence
+import Arche.Lessons.LocalClassFields.FrobeniusLifts
+import Arche.Lessons.LocalClassFields.LubinTateNorms
+import Arche.Lessons.LocalClassFields.NormIndex
+import Arche.Lessons.LocalClassFields.PadicExamples
+import Arche.Lessons.LocalClassFields.Reciprocity
+import Arche.Lessons.LocalClassFields.ReciprocityHomomorphism
 import Arche.Lessons.ModularForms.Eigenforms
 import Arche.Lessons.ModularForms.Petersson
 import Arche.Lessons.ModularForms.SelfAdjoint

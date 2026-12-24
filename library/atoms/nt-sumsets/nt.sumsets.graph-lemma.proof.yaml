@@ -1,0 +1,53 @@
+id: nt.sumsets.graph-lemma.proof
+kind: proof
+cluster: nt-sumsets
+status: draft
+title: The neighbours of a well chosen vertex
+gist: Pairs with few common neighbours rarely lie in the neighbourhood of one vertex, so some large neighbourhood
+  contains few of them.
+body: |-
+  *The idea*
+
+  Call a pair bad if it has few common neighbours. By definition a bad pair lies in the neighbourhood of only a few vertices. So on average a neighbourhood contains few bad pairs. After a few elements are left out, any two of the remaining ones have a common partner $z$ with which both form good pairs.
+
+  *The argument*
+
+  For $b\in X$ let $N(b)$ be the set of all $a\in X$ with $(a,b)\in E$. Call a pair $(a,a')\in X^2$ *bad* if fewer than $\frac{\delta^2n}{16}$ elements $b\in X$ satisfy $a\in N(b)$ and $a'\in N(b)$. This does not depend on the order of $a$ and $a'$.
+
+  *Step 1.* There is $b\in X$ such that $N=N(b)$ has at least $\frac{\delta n}{\sqrt2}$ elements and at most $\frac18|N|^2$ pairs in $N^2$ are bad. Let $Y(b)$ be the number of the bad pairs in $N(b)^2$. We have $\sum_b|N(b)|=|E|\ge\delta n^2$, so $\sum_b|N(b)|^2\ge\delta^2n^3$ by the inequality of Cauchy and Schwarz. Each bad pair is counted for fewer than $\frac{\delta^2n}{16}$ elements $b$, so $\sum_bY(b)\le\frac{\delta^2n^3}{16}$. Hence
+  $$\sum_{b\in X}\bigl(|N(b)|^2-8Y(b)\bigr)\ge\frac{\delta^2n^3}2,$$
+  and for some $b$ the term is at least $\frac{\delta^2n^2}2$.
+
+  *Step 2.* At least $\frac{|N|}2$ elements $a\in N$ form a bad pair with at most $\frac{|N|}4$ elements $z\in N$. Let $X'$ be the set of these $a$, and let $t$ be the number of the other elements of $N$. Then $t\cdot\frac{|N|}4\le\frac{|N|^2}8$, so $t\le\frac{|N|}2$. Let $m=|N|$.
+
+  *Step 3.* For $a,a'\in X'$ there are at least $\frac m2\bigl(\frac{\delta^2n}{16}\bigr)^2$ triples as claimed. At least $m-2\cdot\frac m4=\frac m2$ elements $z\in N$ form no bad pair with $a$ and none with $a'$. For each of them there are at least $\frac{\delta^2n}{16}$ elements $b_1$ with $a,z\in N(b_1)$, and as many $b_2$ with $z,a'\in N(b_2)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.sumsets.graph-lemma
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $b\in X$ such that $N=N(b)$ has at least $\frac{\delta n}{\sqrt2}$ elements and at most $\frac18|N|^2$
+    pairs in $N^2$ are bad.
+  title: A good neighbourhood
+- id: s2
+  output: At least $\frac{|N|}2$ elements $a\in N$ form a bad pair with at most $\frac{|N|}4$ elements $z\in N$.
+  title: The set X'
+  after:
+  - s1
+- id: s3
+  output: For $a,a'\in X'$ there are at least $\frac m2\bigl(\frac{\delta^2n}{16}\bigr)^2$ triples as claimed.
+  title: The paths
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\lvert E\rvert\ge\delta n^2$
+  used_in:
+  - s1

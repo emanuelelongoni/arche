@@ -3,7 +3,7 @@ kind: statement
 cluster: nt-sumsets
 status: draft
 title: Small sums have periods
-gist: A sum of two finite sets can be smaller than expected only if it is a union of cosets of a subgroup.
+gist: A sum of two finite sets can be smaller than expected only if it is a union of cosets of a nonzero subgroup.
 body: |-
   Let $G$ be an abelian group, written additively, and let $A,B\subseteq G$ be finite and not empty. Let $A+B=\{a+b:a\in A,b\in B\}$. The *group of periods* of a set $C\subseteq G$ is $H(C)=\{x\in G:x+C=C\}$. It is a subgroup, and $C$ is a union of cosets of it.
 
@@ -18,7 +18,7 @@ references: []
 requires:
 - atom: ana.finfourier.cauchy-davenport
   capability: recognise
-  reason: Compare with the case of a prime modulus, where no proper subgroups exist.
+  reason: Compare with the case of a prime modulus, where the only subgroups are 0 and the whole group.
 relations:
 - relation: generalises
   target: ana.finfourier.cauchy-davenport

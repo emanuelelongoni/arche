@@ -1,0 +1,75 @@
+id: lin.further.basis-size.proof
+kind: proof
+cluster: lin-further
+status: draft
+title: Count the finite supports
+gist: Each vector of one basis needs only finitely many vectors of the other, so an infinite basis cannot be reached
+  by a smaller one.
+body: |-
+  *The idea*
+
+  A vector is a combination of finitely many basis vectors. If $I$ is infinite, the finite sets needed for all $b_i$ together contain at most as many elements as $I$. But together they must contain all of $J$.
+
+  *The argument*
+
+  *Step 1.* If one of the sets $I$ and $J$ is finite, then $|I|=|J|$. This is [[grp.series.finite-bases-have-the-same-cardinality]].
+
+  Now let $I$ and $J$ be infinite. For $i\in I$ let $S_i\subseteq J$ be the finite set of the indices $j$ for which $c_j$ has a nonzero coefficient in $b_i$.
+
+  *Step 2.* We have $J=\bigcup_{i\in I}S_i$. Let $j\in J$. The vector $c_j$ is a combination of some $b_i$, and each of these is a combination of the $c_k$ with $k\in S_i$. If $j$ were in none of the sets $S_i$, then $c_j$ would be a combination of vectors $c_k$ with $k\ne j$. This contradicts the independence of the family $(c_j)$.
+
+  *Step 3.* If $I$ and $J$ are infinite, then $|I|=|J|$. Number the elements of each finite set $S_i$. Then each $j\in J$ is determined by a pair $(i,m)$, where $j$ is the element of $S_i$ with the number $m$. By the second step every $j$ has such a pair, so $|J|\le|I\times\mathbb N|$. By [[set.size.square]] $|I\times\mathbb N|=|I|$, because $I$ is infinite. So $|J|\le|I|$. The same argument with the two bases exchanged gives $|I|\le|J|$. By [[set.size.schroeder-bernstein]] $|I|=|J|$. $\blacksquare$
+
+  *Remarks*
+
+  For finite bases this count gives nothing, since finite sets $S_i$ can together be larger than $I$. There an exchange argument is needed. For infinite bases the count is enough, and the coefficients play no role in it.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: lin.further.basis-size
+requires:
+- atom: grp.series.finite-bases-have-the-same-cardinality
+  capability: apply
+  reason: Settle the case in which one of the bases is finite.
+- atom: set.size.square
+  capability: apply
+  reason: Bound a union of finite sets by the size of its index set times the natural numbers.
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: Turn two injections between the index sets into a bijection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If one of the sets $I$ and $J$ is finite, then $|I|=|J|$.
+  title: The finite case
+- id: s2
+  output: We have $J=\bigcup_{i\in I}S_i$.
+  title: Every index is used
+- id: s3
+  output: If $I$ and $J$ are infinite, then $|I|=|J|$.
+  title: The infinite case
+  after:
+  - s2
+hypotheses:
+- hypothesis: The families are bases of the same space.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The scalars form a field.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Linear/BasisSize.lean
+  declaration: Arche.Lessons.MissingAlgebra.Linear.BasisSize.basisSize
+  scope: For any two bases of a vector space over a field, indexed in any universes, there is a bijection of the
+    index sets. The finite case is cited from Mathlib as the prose cites it; the infinite case covers J by the finite
+    supports, embeds J into I × ℕ by numbering each support, and ends with Schröder–Bernstein. The remark on the
+    zero space is the companion zeroSpace.

@@ -1,0 +1,22 @@
+id: nt.tate.poisson
+kind: statement
+cluster: nt-tate
+status: draft
+title: Poisson's summation formula on the adeles
+gist: A test function and its Fourier transform have the same sum over the elements of the number field.
+body: |-
+  Let $K$ be a number field with the adele ring $\mathbb A$, and let $f\in\mathcal S(\mathbb A)$. Then both sums converge absolutely, and
+  $$\sum_{x\in K}f(x)=\sum_{y\in K}\hat f(y).$$
+  For every idele $a$
+  $$\sum_{x\in K}f(ax)=\frac1{|a|}\sum_{y\in K}\hat f(a^{-1}y).$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.tate.schwartz
+  capability: read
+  reason: Know the functions and their Fourier transform.
+- atom: nt.adeles.ring
+  capability: read
+  reason: Know ideles and their absolute value.

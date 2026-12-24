@@ -1,0 +1,38 @@
+id: nt.genus.classes
+kind: statement
+cluster: nt-genus
+status: draft
+title: Which classes a congruence can separate
+gist: Congruences see the class of a form only up to squares in the class group.
+body: |-
+  Let $D<0$ be the discriminant of a quadratic field with the class group $C$, and let $t$ be the number of primes that divide $D$. For a prime $p\mid D$ and an integer $n\ne0$ that is coprime to $D$ let $\varepsilon_p(n)=(n,D)_p$. For an ideal class $c=[I]$ consider the set $W(c)$ of the positive integers that are coprime to $D$ and are values of the form $q_I$. It is not empty.
+
+  (a) The sign $\varepsilon_p(n)$ depends only on $n$ modulo $D$. For odd $p$ it is $1$ exactly if $n$ is a square modulo $p$. For $p=2$ and $D=4d$ with odd $d$ it is $1$ exactly if $n\equiv1$ modulo $4$. For $p=2$ and $8\mid D$ it is $1$ exactly if $n\equiv1$ or $n\equiv1-\frac D4$ modulo $8$.
+
+  (b) For given $c$ and $p$ the sign $\varepsilon_p(n)$ is the same for all $n\in W(c)$. Call it $\varepsilon_p(c)$. An integer $r$ coprime to $D$ is congruent modulo $D$ to a member of $W(c)$ if and only if $\varepsilon_p(r)=\varepsilon_p(c)$ for all $p\mid D$.
+
+  (c) The map $c\mapsto(\varepsilon_p(c))_{p\mid D}$ is a homomorphism from $C$ to $\{\pm1\}^t$. Its kernel is the group $C^2$ of the squares, and its image consists of all families of signs with the product $1$.
+
+  A *genus* is a set of classes with the same signs. So the genera are the cosets of $C^2$. There are $2^{t-1}$ of them, and all have the same number of classes.
+
+  (d) If $c$ and $c'$ are in the same genus and $m\ge1$, then for every $n\in W(c)$ that is coprime to $m$ there is $n'\in W(c')$ with $n'\equiv n$ modulo $m$.
+
+  So the values of two forms coprime to $D$ can be distinguished by a congruence if the forms are in different genera, and then modulo $D$. If they are in the same genus, no congruence distinguishes them.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.genus.composition
+  capability: state
+  reason: The classes of forms are multiplied by this rule.
+- atom: nt.quadratic.symbol
+  capability: state
+  reason: The signs that describe a genus are values of this symbol.
+- atom: nt.ideals.classes
+  capability: state
+  reason: The theorem describes the squares in this group.
+relations:
+- relation: generalises
+  target: nt.ideals.five
+  reason: For the discriminant minus twenty each genus consists of one class, so congruences decide.

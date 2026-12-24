@@ -1,0 +1,52 @@
+id: nt.explicit.eg-first-zeros
+kind: example
+cluster: nt-explicit
+status: draft
+title: Counting primes with the first zeros
+gist: A few zeros of the zeta function already improve the smooth guess for the weighted count of the primes up
+  to a hundred.
+body: |-
+  The zeros of $\zeta$ with $0<\operatorname{Re}\rho<1$ and the smallest positive imaginary parts are $\frac12+i\gamma$ with
+  $$\gamma\approx14.1347,\quad21.0220,\quad25.0109,\quad30.4249,\quad32.9351.$$
+  Up to the height $1000$ there are $649$ zeros with $\gamma>0$, and all of them have the real part $\frac12$. These are facts from numerical computation, not from a proof given here.
+
+  *One wave*
+
+  The zeros $\rho=\frac12+i\gamma$ and $\bar\rho$ together contribute to $\psi_0(x)$ the real number
+  $$-2\operatorname{Re}\frac{x^\rho}\rho=-\frac{2\sqrt x}{|\rho|}\cos(\gamma\ln x-\varphi),\qquad\varphi=\arg\rho.$$
+  This is a wave in the variable $\ln x$ with the frequency $\gamma$, and its height grows like $\sqrt x$. For $x=20.5$ and the first zero it is $0.608$.
+
+  *The sum up to a height*
+
+  Let $S(x,T)=x-\sum_{|\gamma|\le T}\frac{x^\rho}\rho-\ln2\pi-\frac12\ln(1-x^{-2})$. The exact values are $\psi_0(20.5)=\ln232792560\approx19.266$, where the number is the least common multiple of $1,\ldots,20$, and $\psi_0(100)=\psi(100)\approx94.045$.
+
+  | $T$ | zeros with $0<\gamma\le T$ | $S(20.5,T)$ | $S(100,T)$ |
+  |---|---|---|---|
+  | $1$ | $0$ | $18.663$ | $98.162$ |
+  | $15$ | $1$ | $19.272$ | $97.104$ |
+  | $50$ | $10$ | $19.656$ | $95.040$ |
+  | $200$ | $79$ | $19.273$ | $94.012$ |
+  | $1000$ | $649$ | $19.255$ | $93.881$ |
+
+  *What it shows*
+
+  The sums approach the exact value, but not steadily. By [[nt.explicit.formula]] the error for a fixed $x$ is at most a constant times $\frac{\ln^2T}T$, so it tends to $0$. This bound is larger if a prime power is near $x$, as $101$ is near $100$. It is only an upper bound and does not say how large the error really is.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.explicit.formula
+  capability: apply
+  reason: The table contains its partial sums.
+relations:
+- relation: illuminates
+  target: nt.explicit.formula
+  reason: It shows the terms of the formula as waves with numbers.
+parts:
+- id: one-wave
+  title: One wave
+- id: the-sum-up-to-a-height
+  title: The sum up to a height
+- id: what-it-shows
+  title: What it shows

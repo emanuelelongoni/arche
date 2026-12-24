@@ -1,0 +1,109 @@
+id: nt.explicit.formula.proof
+kind: proof
+cluster: nt-explicit
+status: draft
+title: Shift the line to the left
+gist: The count is an integral over a vertical line, and moving this line to the left collects one term for each
+  pole.
+body: |-
+  *The idea*
+
+  By [[nt.explicit.perron]] $\psi_0(x)$ is the limit for $T\to\infty$ of $\frac1{2\pi i}$ times the integral of $-\frac{\zeta'(s)}{\zeta(s)}\frac{x^s}s$ along the segment from $c-iT$ to $c+iT$ with $c>1$. The poles of this function are $1$, $0$ and the zeros of $\zeta$. Their residues are the terms of the formula.
+
+  *The argument*
+
+  Let $c=1+\frac1{\ln x}$, so $x^c=ex$ and $1<c<2.5$. We write $A\ll B$ if $|A|\le C'B$ with a constant $C'$ that depends neither on $x$ nor on $T$.
+
+  *Step 1.* We have
+  $$\psi_0(x)=\frac1{2\pi i}\int_{c-iT}^{c+iT}-\frac{\zeta'(s)}{\zeta(s)}\,\frac{x^s}s\,ds+E_1,\qquad E_1\ll\frac{x\ln^2x}T+\ln x\cdot\min\Bigl(1,\frac x{T\langle x\rangle}\Bigr).$$
+  By [[nt.analytic.zeta]] $-\frac{\zeta'(s)}{\zeta(s)}=\sum\Lambda(n)n^{-s}$, and the convergence is uniform on the segment. So the integral is $\sum_n\Lambda(n)\,I\bigl(\frac xn,T\bigr)$ in the notation of [[nt.explicit.perron]], and
+  $$|E_1|\le\sum_{n\ne x}\Lambda(n)\Bigl(\frac xn\Bigr)^c\min\Bigl(1,\frac1{T|\ln\frac xn|}\Bigr)+\frac{c\,\Lambda(x)}T,$$
+  where the last term is absent if $x$ is not an integer. For $n\le\frac34x$ and $n\ge\frac54x$ the number $|\ln\frac xn|$ is at least $\ln\frac54$. The sum over these $n$ is
+  $$\ll\frac xT\sum_n\frac{\Lambda(n)}{n^c}=\frac xT\Bigl(-\frac{\zeta'(c)}{\zeta(c)}\Bigr)\ll\frac x{T(c-1)}=\frac{x\ln x}T,$$
+  because $\zeta$ has a simple pole at $1$. For $\frac34x<n<\frac54x$ we have $\bigl(\frac xn\bigr)^c\ll1$, $\Lambda(n)\ll\ln x$ and $|\ln\frac xn|\ge\frac{|x-n|}{2x}$. Only prime powers $n\ne x$ count. The nearest one on each side has the distance at least $\langle x\rangle$, and the $(k+1)$-st one on each side has the distance at least $k$. So the sum over these $n$ is
+  $$\ll\ln x\cdot\min\Bigl(1,\frac x{T\langle x\rangle}\Bigr)+\ln x\sum_{1\le k\le x}\frac x{Tk}.$$
+  The last sum is $\ll\frac{x\ln x}T$.
+
+  *Step 2.* There is $T'$ with $T\le T'\le T+1$ such that $\frac{\zeta'(s)}{\zeta(s)}\ll\ln^2T$ for all $s=\sigma\pm iT'$ with $-1\le\sigma\le3$. By [[nt.explicit.zeros]] at most $C_1\ln T$ zeros have $T-1\le\gamma\le T+2$. They divide the interval from $T$ to $T+1$ into at most $C_1\ln T+1$ parts. So one part has a length $\gg\frac1{\ln T}$, and its middle $T'$ satisfies $|T'-\gamma|\gg\frac1{\ln T}$ for all $\gamma$. In part (b) of [[nt.explicit.zeros]] with $T'$ in place of $T$ the sum has $\ll\ln T$ members, each $\ll\ln T$. The zeros are symmetric to the real axis, so the same holds for $-T'$.
+
+  *Step 3.* For $T'$ as in Step 2
+  $$\frac1{2\pi i}\int_{c-iT'}^{c+iT'}-\frac{\zeta'(s)}{\zeta(s)}\,\frac{x^s}s\,ds=\Sigma+E_2,\qquad E_2\ll\frac{x\ln^2T}T,$$
+  where $\Sigma$ is the sum of the residues of the integrand at all its poles with $|\operatorname{Im}s|<T'$. For an odd integer $U\ge3$ take the rectangle with the corners $c\pm iT'$ and $-U\pm iT'$. No pole lies on its sides. The integral around it, divided by $2\pi i$, is the sum of the residues inside. For a circle this is [[ana.complex.residue]]. For the rectangle, take a slightly larger open rectangle that contains no other poles. All poles $a$ of the integrand are simple. So the integrand is $\sum_a\frac{r_a}{s-a}+h(s)$ with the residues $r_a$ at the poles $a$ inside and a function $h$ that is holomorphic on the larger rectangle. A diagonal cuts the given rectangle into two triangles, so the integral of $h$ is $0$ by [[ana.complex.goursat]]. For $\frac1{s-a}$ cut the plane along the ray from $a$ to the left. On the rest a branch of $\ln(s-a)$ is an antiderivative, and its imaginary part increases from $-\pi$ to $\pi$ along the boundary. So this integral is $2\pi i$. On the horizontal sides with $-1\le\sigma\le c$ the integrand is $\ll\ln^2T\cdot\frac{x^\sigma}T$, and $\int_{-\infty}^cx^\sigma d\sigma=\frac{ex}{\ln x}\ll x$. For $\sigma\le-1$ part (c) of [[nt.explicit.zeros]] gives $\frac1{|s|}\bigl|\frac{\zeta'(s)}{\zeta(s)}\bigr|\ll\frac{\ln(2|s|)}{|s|}\ll\frac{\ln T}T$, since $|s|\ge T'\ge10$ and $\frac{\ln2u}u$ decreases for $u\ge2$. The integral of $x^\sigma$ over $\sigma\le-1$ is $\ll1$. On the left side the integrand is $\ll\ln(2(U+T'))\frac{x^{-U}}U$, and the length is $2T'$. So this part tends to $0$ for $U\to\infty$.
+
+  *Step 4.* We have $\Sigma=x-\sum_{|\gamma|<T'}\frac{x^\rho}\rho-\ln2\pi-\frac12\ln\bigl(1-x^{-2}\bigr)$. If $\zeta(s)=(s-a)^mg(s)$ with $g(a)\ne0$, then $\frac{\zeta'}\zeta$ has the residue $m$ at $a$. So the residue of the integrand at a zero $a\neq 0$ of order $m$ is $-m\frac{x^a}a$. For the zeros $\rho$ this gives the sum, in which each zero occurs $m$ times. For the simple zeros $-2k$ with $k\ge1$ it gives $\frac{x^{-2k}}{2k}$, and $\sum_{k\ge1}\frac{x^{-2k}}{2k}=-\frac12\ln(1-x^{-2})$. At $1$ we have $m=-1$ and the residue $x$. At $0$ the residue is $-\frac{\zeta'(0)}{\zeta(0)}=-\ln2\pi$ by [[nt.explicit.continuation]].
+
+  *Step 5.* Parts (a) and (b) hold. Use Step 1 with $T'$ in place of $T$, and Steps 3 and 4. This is (a) with the sum over $|\gamma|<T'$. The members with $T<|\gamma|<T'$ are $\ll\ln T$ in number, and each is at most $\frac xT$. So leaving them out changes the sum by $\ll\frac{x\ln T}T$. The error terms together are bounded as in (a), because $\ln x$ and $\ln T$ are at most $2\ln(xT)$. For fixed $x$ the bound tends to $0$ for $T\to\infty$, since $\langle x\rangle>0$. This is (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.explicit.formula
+requires:
+- atom: nt.explicit.perron
+  capability: apply
+  reason: It expresses the count by an integral with a controlled error.
+- atom: nt.explicit.zeros
+  capability: apply
+  reason: It bounds the logarithmic derivative on the sides of the rectangle.
+- atom: nt.explicit.continuation
+  capability: apply
+  reason: It gives the poles and the value at zero.
+- atom: nt.analytic.zeta
+  capability: apply
+  reason: Its part (c) is the series for the logarithmic derivative.
+- atom: ana.complex.residue
+  capability: recognise
+  reason: It is the same theorem for a circle, and it defines the residue.
+- atom: ana.complex.goursat
+  capability: apply
+  reason: It removes the holomorphic part of the integral around the rectangle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\psi_0(x)=\frac1{2\pi i}\int_{c-iT}^{c+iT}-\frac{\zeta'(s)}{\zeta(s)}\,\frac{x^s}s\,ds+E_1,\qquad
+    E_1\ll\frac{x\ln^2x}T+\ln x\cdot\min\Bigl(1,\frac x{T\langle x\rangle}\Bigr)$.
+  title: The count as an integral
+- id: s2
+  output: There is $T'$ with $T\le T'\le T+1$ such that $\frac{\zeta'(s)}{\zeta(s)}\ll\ln^2T$ for all $s=\sigma\pm
+    iT'$ with $-1\le\sigma\le3$.
+  title: A height without zeros nearby
+- id: s3
+  output: For $T'$ as in Step 2 $\frac1{2\pi i}\int_{c-iT'}^{c+iT'}-\frac{\zeta'(s)}{\zeta(s)}\,\frac{x^s}s\,ds=\Sigma+E_2,\qquad
+    E_2\ll\frac{x\ln^2T}T$.
+  title: Move the line
+  after:
+  - s2
+- id: s4
+  output: We have $\Sigma=x-\sum_{|\gamma|<T'}\frac{x^\rho}\rho-\ln2\pi-\frac12\ln\bigl(1-x^{-2}\bigr)$.
+  title: The residues
+  after:
+  - s3
+- id: s5
+  output: Parts (a) and (b) hold.
+  title: The formula
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: $x\ge2$
+  used_in:
+  - s1
+  - s3
+- hypothesis: $T\ge10$
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/ExplicitFormula/Formula.lean
+  declaration: Arche.Lessons.ExplicitFormula.Formula.formula
+  scope: 'Both parts, for Mathlib''s riemannZeta and Λ; the zeros are different points weighted by their orders,
+    and ⟨x⟩ is the distance to the set of the prime powers other than x. The five steps are followed: Perron''s
+    formula summed over n with the bounds for far and near n (FormulaSum.lean), the height T'' without zeros nearby,
+    the shift to Re s = -U with U odd and U → ∞, and the residues (FormulaShift.lean), then the zeros between T
+    and T'' and the limit. Differences: the near terms are counted by the integers n, not only by the prime powers
+    among them, and T'' is chosen by the pigeonhole principle among the middles of n+1 equal parts of [T,T+1], not
+    as the middle of a longest part between zeros; the residue theorem for rectangles is the one proved in Shared.lean.'

@@ -1,0 +1,25 @@
+id: nt.tate.functional-equation
+kind: statement
+cluster: nt-tate
+status: draft
+title: Tate's functional equation
+gist: The zeta integral of a test function continues to all complex numbers, and the Fourier transform reflects
+  it.
+body: |-
+  Let $K$ be a number field, and let $f\in\mathcal S(\mathbb A)$. The function
+  $$Z(f,s)=\int_Jf(a)\,|a|^s\,d^\times a\qquad(\operatorname{Re}s>1)$$
+  has a meromorphic continuation to $\mathbb C$. The function
+  $$Z(f,s)-\kappa\Bigl(\frac{\hat f(0)}{s-1}-\frac{f(0)}s\Bigr)$$
+  is holomorphic on $\mathbb C$, where $\kappa>0$ is the volume of $J^1/K^\times$ in [[nt.tate.measure]]. For all $s$
+  $$Z(f,s)=Z(\hat f,1-s).$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.tate.measure
+  capability: read
+  reason: Know the measure on the ideles, the number $\kappa$ and the zeta integral.
+- atom: nt.tate.schwartz
+  capability: read
+  reason: Know the Fourier transform on the adeles.

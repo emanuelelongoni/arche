@@ -1,0 +1,31 @@
+id: ring.ore.goldie
+kind: statement
+cluster: ring-ore
+status: draft
+title: Goldie's theorem
+gist: A ring with zero divisors has a ring of matrices as its ring of fractions exactly if it is prime and two finiteness
+  conditions hold.
+body: |-
+  Let $R$ be a ring with $1\ne0$. An element $c\in R$ is *regular* if $rc=0$ or $cr=0$ is possible only for $r=0$. A *ring of left fractions* of $R$ is a ring $Q\supseteq R$ with the same identity in which every regular element of $R$ is a unit and every element is $c^{-1}a$ with $a,c\in R$ and $c$ regular.
+
+  The ring $R$ is *prime* if $aRb=0$ implies $a=0$ or $b=0$. It is *left Goldie* if
+
+  - it contains no infinite direct sum of nonzero left ideals, and
+  - the left ideals $l(S)=\{r\in R:rs=0\text{ for all }s\in S\}$ with subsets $S\subseteq R$ satisfy the ascending chain condition.
+
+  Both conditions hold if the left ideals of $R$ satisfy the ascending chain condition.
+
+  (a) $R$ has a ring of left fractions isomorphic to $M_n(D)$ for some $n\ge1$ and a division ring $D$ if and only if $R$ is prime and left Goldie.
+
+  (b) $R$ has a ring of left fractions that is semisimple if and only if $R$ is left Goldie and $aRa=0$ implies $a=0$. This is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.ore.condition
+  capability: read
+  reason: Know left fractions for rings without zero divisors.
+- atom: ring.noncomm.wedderburn
+  capability: read
+  reason: Know matrix rings over division rings as simple rings.

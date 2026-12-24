@@ -1,0 +1,95 @@
+id: fld.descent.split-algebras.proof
+kind: proof
+cluster: fld-descent
+status: draft
+title: Extend the scalars, compare, and take fixed points
+gist: After extending the scalars an algebra is the ring of all functions on a finite set, and descent recovers
+  it as the fixed functions.
+body: |-
+  *The idea*
+
+  Over $E$ a split algebra is the ring of all functions on a finite set $X$. The group $G$ acts on it, both on $X$ and on the values. By descent the original algebra consists of the functions that are fixed under this action.
+
+  *The argument*
+
+  For a finite set $X$ let $E^X$ be the ring of all functions $X\to E$.
+
+  *Step 1.* The only homomorphisms $E^X\to E$ of algebras over $E$ are the evaluations at the points of $X$. Let $e_x$ be the function that is $1$ at $x$ and $0$ elsewhere. A homomorphism $h$ sends $e_x$ to an element with $h(e_x)^2=h(e_x)$, so to $0$ or $1$. As $e_xe_y=0$ for $x\ne y$ and $\sum e_x=1$, exactly one $h(e_x)$ is $1$. Then $h(f)=\sum f(y)h(e_y)=f(x)$.
+
+  *Step 2.* If $A$ is split, then $|X(A)|=\dim_kA$ and $A\to A(X(A))$ is an isomorphism. A homomorphism $x:A\to E$ over $k$ extends in exactly one way to a homomorphism $E\otimes A\to E$ over $E$, by $c\otimes a\mapsto c\,x(a)$. So by the first step applied to $E\otimes A\cong E^n$ there are $n$ of them, and the map
+  $$\Psi:E\otimes A\to E^{X(A)},\qquad c\otimes a\mapsto(x\mapsto c\,x(a))$$
+  is an isomorphism. Let $G$ act on $E\otimes A$ by $\sigma(c\otimes a)=\sigma(c)\otimes a$, and on $E^{X(A)}$ by $(\sigma f)(x)=\sigma(f(\sigma^{-1}x))$. Then $\Psi$ commutes with $G$, because $\sigma\bigl(c\,(\sigma^{-1}x)(a)\bigr)=\sigma(c)\,x(a)$. The fixed elements on the left are $1\otimes A$ by [[fld.descent.vector-spaces]]. Those on the right are the functions in $A(X(A))$.
+
+  *Step 3.* For a finite set $X$ with an action of $G$ the algebra $A(X)$ is split, has the dimension $|X|$, and $X\to X(A(X))$ is an isomorphism. The formula $(\sigma f)(x)=\sigma(f(\sigma^{-1}x))$ is a semilinear action on $E^X$ that respects products, and $A(X)$ is the set of the fixed elements. By [[fld.descent.vector-spaces]] $E\otimes A(X)\to E^X$ is an isomorphism. So $A(X)$ is split and $\dim_kA(X)=|X|$. By the first step and the extension of homomorphisms in the second step, the homomorphisms $A(X)\to E$ are exactly the evaluations at the points of $X$, and different points give different ones. We have $(\sigma x)$ corresponding to $f\mapsto f(\sigma x)=\sigma(f(x))$, so the map commutes with $G$.
+
+  *Step 4.* Part (c) holds. A homomorphism $h:A\to B$ gives $x\mapsto xh$ from $X(B)$ to $X(A)$, and a map $u:X\to Y$ that commutes with $G$ gives $f\mapsto fu$ from $A(Y)$ to $A(X)$. Under the isomorphisms of the second and the third step these assignments are inverse to each other. If $u$ is surjective, then $f\mapsto fu$ is injective. If $u$ is not surjective, the complement of the image is a union of orbits, and the function that is $1$ there and $0$ elsewhere is in $A(Y)$ and goes to $0$.
+
+  *Step 5.* Part (d) holds. By the second step we may take $A=A(X)$ with $X=X(A)$. If $X$ is a union of two nonempty disjoint sets that are mapped to themselves by $G$, the function that is $1$ on the first and $0$ on the second is in $A(X)$. It is a zero divisor, so $A(X)$ is not a field. If $X=\varnothing$, then $A(X)=0$. If $G$ has one orbit and $f\in A(X)$ is $0$ at one point, then $f(\sigma x)=\sigma(f(x))$ shows $f=0$. So a nonzero $f$ has no zero, and $x\mapsto f(x)^{-1}$ is in $A(X)$. So $A(X)$ is a field. $\blacksquare$
+
+  *Remarks*
+
+  The proof did not use the Galois correspondence. The group enters only through descent.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: fld.descent.split-algebras
+requires:
+- atom: fld.descent.vector-spaces
+  capability: apply
+  reason: Recover an algebra from the fixed elements after extending the scalars.
+- atom: lin.tensor.universal
+  capability: apply
+  reason: Extend homomorphisms to the larger field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The only homomorphisms $E^X\to E$ of algebras over $E$ are the evaluations at the points of $X$.
+  title: Homomorphisms from a product of fields
+- id: s2
+  output: If $A$ is split, then $|X(A)|=\dim_kA$ and $A\to A(X(A))$ is an isomorphism.
+  title: From algebras to sets and back
+  after:
+  - s1
+- id: s3
+  output: For a finite set $X$ with an action of $G$ the algebra $A(X)$ is split, has the dimension $|X|$, and $X\to
+    X(A(X))$ is an isomorphism.
+  title: From sets to algebras and back
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Homomorphisms
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: Fields
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $E/k$ is a finite Galois extension.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $A$ is split by $E$.
+  used_in:
+  - s2
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Descent/SplitAlgebras.lean
+  declaration: Arche.Lessons.MissingAlgebra.Descent.SplitAlgebras.splitAlgebras
+  scope: 'Parts (a) to (d) for commutative algebras split by a finite Galois extension and finite sets with an action.
+    Follows the five steps: the evaluations of E^X by the idempotents e_x, the isomorphism Ψ and its fixed elements
+    by our certificate of descent, the twisted action on E^X, the two inverse assignments on homomorphisms, and
+    the functions 1 on an orbit. The closing sentence on equivalences of categories is certified as the bijections
+    on objects and on homomorphisms, not as a functor.'

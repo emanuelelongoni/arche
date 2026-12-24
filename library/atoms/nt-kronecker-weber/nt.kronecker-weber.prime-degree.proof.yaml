@@ -1,0 +1,107 @@
+id: nt.kronecker-weber.prime-degree.proof
+kind: proof
+cluster: nt-kronecker-weber
+status: draft
+title: Compare the movement in a field and in its subfields
+gist: In degree p the size of the movement is forced to be two, and averaging over cosets then contradicts the shape
+  of the chain of groups.
+body: |-
+  *The idea*
+
+  For an element $\sigma$ of a Galois group let $i(\sigma)$ be the order of $\sigma(\pi)-\pi$ for an element $\pi$ of order one. In degree $p$ the derivative of the equation of $\pi$ leaves only one possible value of $i$. In a field with the group $(\mathbb Z/p)^2$ all $p+1$ subfields of degree $p$ must have this value, and this is too much.
+
+  *The argument*
+
+  Let $Z$ be the ring of the rational numbers whose denominators are not divisible by $p$. Let $K$ be a Galois extension of $\mathbb Q$ of degree $n=p$ or $n=p^2$ with a commutative group $G$ in which only $p$ is ramified. By part (b) of [[nt.kronecker-weber.inertia]] $I_p=G$. So there is one prime ideal $Q$ over $p$, with $e=n$ and residue field $\mathbb F_p$. Let $R$ be the integral closure of $Z$ in $K$. Its only maximal ideal is $QR$. Let $v$ be the exponent of this ideal, let $\pi\in R$ with $v(\pi)=1$, and $i(\sigma)=v(\sigma(\pi)-\pi)$ for $\sigma\ne1$. As $V_0=G$ is a $p$-group and $|V_0/V_1|$ is not divisible by $p$, we have $V_1=G$ and $i(\sigma)\ge2$.
+
+  *Step 1.* We have $R=Z[\pi]$. The $R$-ideal $pR$ is $\pi^nR$. Every $x\in R$ is congruent to $a_0+a_1\pi+\cdots+a_{n-1}\pi^{n-1}$ modulo $\pi^nR$ with integers $a_j$, since each class of the residue field contains an integer. So $R=Z[\pi]+pR$. The $Z$-module $R$ is finitely generated, and $p$ generates the maximal ideal of $Z$. By [[ring.comm.nakayama]] $R=Z[\pi]$.
+
+  *Step 2.* If $n=p$, then $i(\sigma)=2$ for all $\sigma\ne1$. The group has no subgroups except $1$ and $G$, so each $V_i$ is $1$ or $G$, and all $\sigma\neq1$ have the same $i(\sigma)=i$. Let $g=\prod_\sigma(x-\sigma(\pi))=x^p+c_1x^{p-1}+\cdots+c_p$. The $c_j$ lie in $Z$ and are divisible by $\pi$, so by $p$. On $\mathbb Q$ the values of $v$ are multiples of $p$. We have
+  $$(p-1)\,i=v\Bigl(\prod_{\sigma\ne1}(\pi-\sigma(\pi))\Bigr)=v(g'(\pi)),\qquad g'(\pi)=p\,\pi^{p-1}+\sum_{j=1}^{p-1}(p-j)c_j\,\pi^{p-j-1}.$$
+  The first summand has the value $2p-1$. The summand for $j$ has the value $v(c_j)+p-j-1\ge p$, or it is $0$. These values are different, since they are different modulo $p$. So $v(g'(\pi))$ is the smallest of them, and $p\le(p-1)\,i\le2p-1$. For $p\ge3$ the only multiple of $p-1$ in this range is $2(p-1)$, because $3(p-1)>2p-1$ for $p\ge3$. So $i=2$.
+
+  *Step 3.* If $n=p^2$ and $G\cong(\mathbb Z/p)^2$, then for each subgroup $U\subset G$ of order $p$ and each $\sigma\in G\setminus U$
+  $$\sum_{\tau\in\sigma U}i(\tau)=2p.$$
+  Let $K'$ be the fixed field of $U$. In it only $p$ is ramified, by [[nt.kronecker-weber.inertia]]. Let $R'$, $v'$ and $\varpi$ be the ring, the exponent and an element with $v'(\varpi)=1$ for $K'$. By the first step $R'=Z[\varpi]$. As $p$ has the exponents $p^2$ in $R$ and $p$ in $R'$, we have $v=p\,v'$ on $K'$. By the second step $v(\sigma(\varpi)-\varpi)=2p$. So the claim says that $a=\sigma(\varpi)-\varpi$ and $b=\prod_{\tau\in\sigma U}(\pi-\tau(\pi))$ divide each other in $R$. Let $f=\prod_{\tau\in U}(x-\tau(\pi))$. Its coefficients lie in $R'$. For a polynomial $h$ let $h^\sigma$ be the polynomial with the coefficients moved by $\sigma$. Then $f^\sigma(\pi)=b$ and $f(\pi)=0$. All coefficients of $f^\sigma-f$ are divisible by $a$, because each element of $R'$ is a polynomial in $\varpi$ over $Z$. So $a$ divides $b$. Conversely write $\varpi=h(\pi)$ with $h\in Z[x]$. The polynomial $h-\varpi\in R'[x]$ has the root $\pi$. So it is a multiple of the minimal polynomial $f$ of $\pi$ over $K'$, and since $f$ is monic, $h-\varpi=f\cdot r$ with $r\in R'[x]$. Apply $\sigma$ to the coefficients and put $x=\pi$. This gives $\varpi-\sigma(\varpi)=b\cdot r^\sigma(\pi)$. So $b$ divides $a$.
+
+  *Step 4.* There is no $K$ with $G\cong(\mathbb Z/p)^2$ in which only $p$ is ramified. The residue field is $\mathbb F_p$, so by [[nt.kronecker-weber.ramification]] each quotient $V_i/V_{i+1}$ with $i\ge1$ has the order $1$ or $p$. As $V_1=G$ and $V_i=1$ for large $i$, there is a subgroup $H$ of order $p$ among the $V_i$. So there are numbers $\alpha<\beta$ with $i(\sigma)=\alpha$ for $\sigma\in G\setminus H$ and $i(\sigma)=\beta$ for $\sigma\in H\setminus1$. The third step for $U=H$ gives $p\,\alpha=2p$, so $\alpha=2$. Now let $U\ne H$ be another subgroup of order $p$, and $\sigma\in G\setminus U$. As $G=UH$ and $U\cap H=1$, the coset $\sigma U$ contains exactly one element of $H$, and this is not $1$. So $(p-1)\alpha+\beta=2p$, and $\beta=2$. This contradicts $\alpha<\beta$.
+
+  *Step 5.* There is exactly one field of degree $p$. The group of $\mathbb Q(e^{2\pi i/p^2})$ is $(\mathbb Z/p^2)^\times$, a cyclic group of the order $p(p-1)$. So this field has a subfield of degree $p$, and by [[nt.frobenius.cyclotomic]] only $p$ is ramified in it. If there were two such fields $K_1\ne K_2$, the group of $K_1K_2$ would be isomorphic to $(\mathbb Z/p)^2$, and only $p$ would be ramified in $K_1K_2$ by part (c) of [[nt.kronecker-weber.inertia]]. This contradicts the fourth step. $\blacksquare$
+
+  *Remarks*
+
+  For $p=2$ the statement is false. In $\mathbb Q(i,\sqrt2)$, the field of the eighth roots of unity, only $2$ is ramified, and the group is $(\mathbb Z/2)^2$. In the second step $p-1=1$ divides every number, so $i=2$ and $i=3$ are both possible.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: nt.kronecker-weber.prime-degree
+requires:
+- atom: nt.kronecker-weber.ramification
+  capability: apply
+  reason: Bound the quotients of the ramification groups.
+- atom: nt.kronecker-weber.inertia
+  capability: apply
+  reason: Show that the prime p is totally ramified.
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+  reason: Find a field of degree p in which only p is ramified.
+- atom: ring.comm.nakayama
+  capability: apply
+  reason: Show that one element generates the local ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $R=Z[\pi]$.
+  title: The local rings are generated by one element
+- id: s2
+  output: If $n=p$, then $i(\sigma)=2$ for all $\sigma\ne1$.
+  title: The movement in a field of degree p
+  after:
+  - s1
+- id: s3
+  output: If $n=p^2$ and $G\cong(\mathbb Z/p)^2$, then for each subgroup $U\subset G$ of order $p$ and each $\sigma\in
+    G\setminus U$ $\sum_{\tau\in\sigma U}i(\tau)=2p$.
+  title: Movement in a subfield
+  after:
+  - s1
+- id: s4
+  output: There is no $K$ with $G\cong(\mathbb Z/p)^2$ in which only $p$ is ramified.
+  title: There is no field with the group of rank two
+  after:
+  - s2
+  - s3
+- id: s5
+  output: There is exactly one field of degree $p$.
+  title: Exactly one field
+  after:
+  - s4
+hypotheses:
+- hypothesis: $p$ is odd.
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: Only $p$ is ramified.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/KroneckerWeber/Unique.lean
+  declaration: Arche.Lessons.MissingAlgebra.KroneckerWeber.Unique.primeDegree
+  scope: Both statements, for subfields of ℂ and, for the group (ℤ/p)², for every number field. The five steps are
+    in Total.lean (total ramification, R = Z[π] by Nakayama's lemma), PrimeDegree.lean (i(σ) = 2 from the values
+    of the summands of g′(π)), RankTwo.lean (the coset sum 2p by mutual divisibility of a and b, then the comparison
+    of two subgroups) and Unique.lean. The coset sum is written as a product of values; f divides h − ϖ because
+    its p different roots are roots of h − ϖ, instead of through the minimal polynomial. The remark on p = 2 is
+    not formalised.

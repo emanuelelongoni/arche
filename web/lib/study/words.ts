@@ -33,6 +33,40 @@ export function asTyped(text: string, caret: number): { text: string; caret: num
   return null;
 }
 
+// ── The keyboard ────────────────────────────────────────────────────────────────────────────
+
+/** The signs of the keyboard by what they are for. The first row is always in sight. */
+export const COMMON = [..."∈⊆∩∪≤≠≅→↦⇒⇔∀∃·", "⁻¹"];
+export const KEYBOARD: [string, string[]][] = [
+  ["Sets", [..."∈∉⊂⊆⊇∩∪∖∅"]],
+  ["Relations", [..."=≠≤≥≅∼≡≈∣⊴"]],
+  ["Arrows and logic", [..."→↦↪↠⇒⇔∀∃"]],
+  ["Operations", [..."·×∘⊕⊗⋊∑∏√∞⟨⟩…"]],
+  ["Numbers, raised and lowered", [..."ℕℤℚℝℂ𝔽", "⁻¹", ..."²³ⁿ₀₁₂"]],
+  ["Greek", [..."αβγδεζηθλμνπρστφχψωΓΔΘΛΣΦΨΩ"]],
+];
+/** Forms with places to fill: the caret goes to the bar. */
+export const FORMS: { name: string; show: string; tex: string }[] = [
+  { name: "Fraction", show: "\\frac{a}{b}", tex: "\\frac{|}{}" },
+  { name: "Raised", show: "x^{n}", tex: "|^{}" },
+  { name: "Lowered", show: "x_{i}", tex: "|_{}" },
+  { name: "Root", show: "\\sqrt{x}", tex: "\\sqrt{|}" },
+  { name: "Sum", show: "\\sum_{i=1}^{n}", tex: "\\sum_{|}^{} " },
+  { name: "Matrix", show: "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}", tex: "\\begin{pmatrix} | & \\\\ & \\end{pmatrix}" },
+];
+const nameOf = new Map(Object.entries(NAMES).reverse().map(([name, sign]) => [sign, name]));
+/** How a sign may be typed. */
+export const typedAs = (sign: string) => (nameOf.has(sign) ? `\\${nameOf.get(sign)}` : (SHORT.find(([, s]) => s === sign)?.[0] ?? ""));
+
+/** The signs a question uses, from its LaTeX: they are likely in the answer. */
+export function signsIn(text: string): string[] {
+  const names = new Set([...text.matchAll(/\\([A-Za-z]+)/g)].map((m) => m[1]));
+  const found = KEYBOARD.flatMap(([, signs]) => signs).filter((s) => s !== "=" && s !== "…" && (text.includes(s) || Object.entries(NAMES).some(([n, sign]) => sign === s && names.has(n))));
+  for (const m of text.matchAll(/\\mathbb\s*\{?([ZNQRCF])/g)) found.push(NAMES[m[1]]);
+  if (/\^\{?-1/.test(text)) found.push("⁻¹");
+  return [...new Set(found)].slice(0, 16);
+}
+
 const TEX: Record<string, string> = {
   "⊴": "\\trianglelefteq ", "⋊": "\\rtimes ", "↪": "\\hookrightarrow ", "↠": "\\twoheadrightarrow ", "∖": "\\setminus ", "⟨": "\\langle ", "⟩": "\\rangle ", "…": "\\dots ", "∣": "\\mid ", "⇔": "\\Leftrightarrow ", "⇒": "\\Rightarrow ", "𝔽": "\\mathbb F ", "√": "\\surd ", "′": "'", "∼": "\\sim ", "≅": "\\cong ", "{": "\\lbrace ", "}": "\\rbrace ",
 };
@@ -54,12 +88,21 @@ const set = (tex: string, displayMode = false) => katex.renderToString(tex, { th
 const SIGN = "[∈∉⊂⊆⊇∩∪∅∖≤≥≠≅∼≡≈∣→↦⇒⇔↪↠·×∘⊕⊗⋊⊴∀∃∞∑∏√=<>+\\-*/:|]";
 // Short words of English that would otherwise pass for products of elements.
 const WORDS = new Set("a i am an as at be by do go he if in is it me my no of on or so to up us we all and any are but can for get has how its let may not now one our out see set the too two use was who why yes".split(" "));
-const ATOM = /^(?:[A-Za-zα-ωΑ-Ωℤℕℚℝℂ𝔽]{1,3}|\d+|\\[A-Za-z]+|[(){}⟨⟩[\],;.…|'′⁰¹²³⁴-⁹⁻⁺ⁿ₀-₉^_]|[∈∉⊂⊆⊇∩∪∅∖≤≥≠≅∼≡≈∣→↦⇒⇔↪↠·×∘⊕⊗⋊⊴∀∃∞∑∏√=<>+\-*/:])+$/u;
+// One character at a time: with longer steps a long word can be cut up in more ways than there is time to try.
+const ATOM = /^(?:[A-Za-zα-ωΑ-Ωℤℕℚℝℂ𝔽]|\d|\\(?=[A-Za-z])|[(){}⟨⟩[\],;.…|'′⁰¹²³⁴-⁹⁻⁺ⁿ₀-₉^_]|[∈∉⊂⊆⊇∩∪∅∖≤≥≠≅∼≡≈∣→↦⇒⇔↪↠·×∘⊕⊗⋊⊴∀∃∞∑∏√=<>+\-*/:])+$/u;
 const LOUD = /[⟨⟩∈∉⊂⊆⊇∩∪∅∖≤≥≠≅∼≡≈∣→↦⇒⇔↪↠·×∘⊕⊗⋊⊴∀∃∞∑∏√=<>^_\\⁰¹²³⁴-⁹⁻⁺ⁿ₀-₉α-ωΑ-Ωℤℕℚℝℂ𝔽]/u;
 const ONLY = new RegExp(`^${SIGN}+$`, "u");
 
+/** A piece of mathematics in a text: where it stands, with its marks if it has any, and its LaTeX. */
+export interface Piece {
+  from: number;
+  to: number;
+  tex: string;
+  display: boolean;
+}
+
 /** Finds the runs of mathematics in a line of words. */
-function line(text: string): string {
+function runs(text: string, start = 0): Piece[] {
   const parts = text.split(/(\s+)/);
   const math = parts.map((w) => {
     const bare = w.replace(/[.,;:?!]+$/, "");
@@ -72,35 +115,70 @@ function line(text: string): string {
   const beside = (i: number, by: 2 | -2) => ["sign"].includes(math[i + by] ?? "");
   // A quiet atom is mathematics when it is a single letter other than a and I, or stands beside a sign.
   const is = math.map((m, i) => m === "loud" || m === "sign" || ((m === "quiet" || m === "word") && (beside(i, 2) || beside(i, -2))) || (m === "quiet" && /^(?:[A-Zb-hj-z]|(?!OK|AI|TV|US|UK|IT|AM|PM|MS)[A-Z]{2})$/.test(parts[i].replace(/[.,;:?!]+$/, ""))));
-  let out = "";
+  const out: Piece[] = [];
+  let at = start;
   for (let i = 0; i < parts.length; i++) {
     if (!is[i]) {
-      out += esc(parts[i]);
+      at += parts[i].length;
       continue;
     }
     let j = i;
     while (j + 2 < parts.length && is[j + 2] && !/[.,;:?!]$/.test(parts[j]) && !/\n/.test(parts[j + 1])) j += 2;
     const run = parts.slice(i, j + 1).join("");
-    const tail = /[.,;:?!]+$/.exec(run)?.[0] ?? "";
-    out += set(toTex(tail ? run.slice(0, -tail.length) : run)) + esc(tail);
+    const bare = run.replace(/[.,;:?!]+$/, "");
+    out.push({ from: at, to: at + bare.length, tex: toTex(bare), display: false });
+    at += run.length;
     i = j;
   }
   return out;
 }
 
-export function wordsToHtml(source: string): string {
-  return source
+const MARKED = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\))/;
+/** All the mathematics in a text, marked or not, in order. The field one types in and the text one reads are both set from this. */
+export function piecesOf(source: string): Piece[] {
+  const out: Piece[] = [];
+  let at = 0;
+  for (const [n, para] of source.split(/(\n\s*\n)/).entries()) {
+    if (n % 2) {
+      at += para.length;
+      continue;
+    }
+    for (const [i, s] of para.split(MARKED).entries()) {
+      if (i % 2) out.push({ from: at, to: at + s.length, tex: s.replace(/^(\$\$|\$|\\\[|\\\()|(\$\$|\$|\\\]|\\\))$/g, ""), display: /^(\$\$|\\\[)/.test(s) });
+      else {
+        let from = at;
+        for (const l of s.split("\n")) {
+          out.push(...runs(l, from));
+          from += l.length + 1;
+        }
+      }
+      at += s.length;
+    }
+  }
+  return out;
+}
+/** A piece as HTML, or null when it is not LaTeX that can be set. */
+export function pieceToHtml(p: Pick<Piece, "tex" | "display">): string | null {
+  const html = set(p.tex, p.display);
+  return html.includes("katex-error") ? null : html;
+}
+
+function setWith(text: string, pieces: Piece[], words = esc): string {
+  let out = "";
+  let at = 0;
+  for (const p of pieces) {
+    out += words(text.slice(at, p.from)) + set(p.tex, p.display);
+    at = p.to;
+  }
+  return out + words(text.slice(at));
+}
+export const wordsToHtml = (source: string): string =>
+  source
     .trim()
     .split(/\n\s*\n/)
-    .map((para) => {
-      const html = para
-        .split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\))/)
-        .map((s, i) => (i % 2 ? set(s.replace(/^(\$\$|\$|\\\[|\\\()|(\$\$|\$|\\\]|\\\))$/g, ""), /^(\$\$|\\\[)/.test(s)) : s.split("\n").map(line).join("<br>")))
-        .join("");
-      return `<p>${html}</p>`;
-    })
+    .map((para) => `<p>${setWith(para, piecesOf(para), (s) => esc(s).replace(/\n/g, "<br>"))}</p>`)
     .join("");
-}
+const line = (text: string) => setWith(text, runs(text));
 /** A line of plain text in which mathematics was typed without marks, as the reasons in the library are. */
 export const lineToHtml = (s: string) => line(s.replace(/\b([A-Z]) (?:n|cap) ([A-Z])\b/g, "$1 ∩ $2").replace(/<=>/g, "⇔").replace(/\|->/g, "↦").replace(/->/g, "→").replace(/<=/g, "≤").replace(/>=/g, "≥"));
 export const hasMath = (source: string) => wordsToHtml(source).includes('class="katex"');

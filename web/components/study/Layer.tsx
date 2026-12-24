@@ -350,7 +350,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
   useEffect(() => {
     if (!on) return;
     const keys = (e: KeyboardEvent) => {
-      if ((e.target as Element).closest?.("input, textarea, select")) return;
+      if ((e.target as Element).closest?.("input, textarea, select, [contenteditable]")) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
         e.preventDefault();
         if (e.shiftKey) redo();

@@ -1,7 +1,7 @@
 "use client";
 // What the reader writes: kept in this browser until there are accounts. Everything is a record
 // with an id that says what it is: "page:/read/…" for what is written on a page, "board:…" for a
-// whiteboard, "answer:…" for a solution, "kept:/read/…" for a place kept.
+// whiteboard, "answer:<id of the question>" for an answer, "kept:/read/…" for a place kept.
 import { useCallback, useEffect, useState } from "react";
 import { join, upgrade, VERSION } from "./backup";
 
@@ -39,6 +39,15 @@ export type Thing = Placed & { x: number; y: number } & (
     | { type: "object"; name: string; state: unknown }
   );
 
+/** What an answer was written for. */
+export interface Ask {
+  /** The page it was asked on. */
+  page: string;
+  size: "line" | "short" | "proof";
+  /** The question in words, where it was made on the spot and cannot be found by its id. */
+  question?: string;
+}
+
 export interface Paper {
   /** The version of its form; see backup.ts. */
   v?: number;
@@ -48,8 +57,9 @@ export interface Paper {
   things: Thing[];
   /** For a whiteboard made on another, that one. */
   parent?: string;
-  /** For a solution. */
+  /** For an answer: what was written, and for what. */
   answer?: Written;
+  ask?: Ask;
   /** For a place kept: what it is. */
   kind?: string;
   made: number;

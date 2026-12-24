@@ -12,6 +12,7 @@ const everything = [
   paper("page:/read/a", { strokes: [stroke("s1")], things: [note("n1", "$x$"), { id: "b", at: "P1", x: 0, y: 0, type: "board", board: "board:w1" }] }),
   paper("board:w1", { parent: "board:w2", strokes: [stroke("s2")], things: [{ id: "l", at: "", x: 0, y: 0, type: "link", href: "/atom/grp.x", title: "X", kind: "Statement" }, { id: "o", at: "", x: 0, y: 0, type: "object", name: "pairs", state: { n: 3 } }] }),
   paper("answer:grp.x.check", { answer: { source: "By Lagrange.", hand: { strokes: [[[1, 2, 0.5]]], width: 640, height: 220 } } }),
+  paper("answer:dev.grp.x/drill-3.n-12", { ask: { page: "/read/dev.grp.x", size: "line", question: "Find $|G|$." }, answer: { source: "12", hand: null } }),
   paper("kept:/read/a", { kind: "Reading" }),
 ];
 

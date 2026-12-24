@@ -1,0 +1,30 @@
+id: geo.manifolds.degree-two
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: The degree modulo two
+gist: For a proper map between manifolds of the same dimension, the number of solutions is even for all regular
+  values or odd for all of them.
+body: |-
+  Let $M$ and $N$ be manifolds of the same dimension $n$, without boundary, and let $N$ be connected and not empty. Let $f:M\to N$ be smooth and proper.
+
+  (a) The numbers $\#f^{-1}(y)$ for the regular values $y$ of $f$ are all even or all odd. Let $\deg_2(f)$ be $0$ in the first case and $1$ in the second.
+
+  (b) If $\deg_2(f)=1$, then $f$ is surjective.
+
+  (c) Let $f_t:M\to N$, $t\in\mathbb R$, be maps such that $G(t,p)=(t,f_t(p))$ is a smooth and proper map $\mathbb R\times M\to\mathbb R\times N$. Then every $f_t$ is smooth and proper, and $\deg_2(f_t)$ does not depend on $t$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.records
+  capability: read
+  reason: It says that a regular value has finitely many preimages.
+- atom: geo.manifolds.sard
+  capability: read
+  reason: It says that there are regular values.
+relations:
+- relation: contrasts-with
+  target: top.degree.degree
+  reason: There the solutions are counted with signs, which needs an orientation and gives an integer.

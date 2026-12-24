@@ -1,0 +1,25 @@
+id: geo.manifolds.transversal
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: Almost every member of a family is transversal
+gist: Two smooth objects can be made to cross properly by an arbitrarily small change of a parameter.
+body: |-
+  Let $f:M\to N$ be a smooth map between manifolds and $Z\subseteq N$ a submanifold of codimension $c$. The map $f$ is *transversal* to $Z$ if for all $p\in M$ with $f(p)\in Z$ every vector in $T_{f(p)}N$ is the sum of a vector in $Df(p)(T_pM)$ and one in $T_{f(p)}Z$. If $f(M)\cap Z=\varnothing$, this holds.
+
+  (a) If $f$ is transversal to $Z$, then $f^{-1}(Z)$ is empty or a submanifold of $M$ of codimension $c$. Its tangent space at $p$ is $\{v\in T_pM:Df(p)v\in T_{f(p)}Z\}$.
+
+  (b) Let $S$ be another manifold and $F:M\times S\to N$ smooth and transversal to $Z$. For $s\in S$ let $f_s(p)=F(p,s)$. The set of all $s$ for which $f_s:M\to N$ is not transversal to $Z$ has measure $0$ in $S$.
+
+  (c) Let $f:M\to\mathbb R^n$ be smooth and $Z\subseteq\mathbb R^n$ a submanifold. For all $a\in\mathbb R^n$ outside a set of measure $0$ the map $p\mapsto f(p)+a$ is transversal to $Z$. If $\dim M+\dim Z<n$, then for all these $a$ no point $f(p)+a$ lies in $Z$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.regular-value
+  capability: apply
+  reason: A transversal map is one for which certain equations have the regular value zero.
+- atom: geo.manifolds.sard
+  capability: read
+  reason: Know sets of measure zero in a manifold.

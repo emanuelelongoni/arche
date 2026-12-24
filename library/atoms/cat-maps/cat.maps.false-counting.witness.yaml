@@ -35,6 +35,13 @@ requires:
 - atom: cat.iso.isomorphic
   capability: read
   reason: Show that no arrow from A to B has an inverse.
+relations:
+- relation: contrasts-with
+  target: cat.maps.known-by-maps
+  reason: There the bijections respect composition, and here they cannot.
+- relation: contrasts-with
+  target: grp.products.hom-counts-determine-group
+  reason: For finite groups equal counts are enough.
 parts:
 - id: the-category
   title: The category

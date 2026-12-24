@@ -77,6 +77,10 @@ A reader may ask for a review of a typed answer. A model looks for faults in it.
 
 The tests put a stand-in in Claude's place (`tests/browser/neon.mjs`), so they say nothing about how good the reviews are.
 
+## The connector
+
+`node scripts/mcp.mjs` serves the library over MCP to an assistant on the same computer. The site has no such address. How to try it, and what is undecided: [docs/proposals/connector](../docs/proposals/connector/README.md).
+
 ## Accounts
 
 Reading needs no account. Someone who signs in, with a code sent to their email, has what they write on all their devices.

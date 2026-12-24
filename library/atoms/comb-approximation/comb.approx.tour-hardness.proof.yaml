@@ -13,7 +13,7 @@ body: |-
 
   We may assume that $\alpha$ is an integer, since it can be replaced by a larger number.
 
-  *Step 1.* Let $G$ be a graph with $n\ge3$ vertices, and let $d(x,y)=1$ if $xy$ is an edge and $d(x,y)=\alpha n+1$ otherwise. If $G$ has a Hamilton cycle, then $\operatorname{opt}=n$, and every tour that is not a Hamilton cycle of $G$ is longer than $\alpha n$. A Hamilton cycle is a tour of length $n$, and no tour is shorter, because it has $n$ distances that are at least $1$. A tour that is not a Hamilton cycle contains two consecutive cities that are not joined. So its length is at least $\alpha n+1$.
+  *Step 1.* If a graph $G$ with $n\ge3$ vertices has a Hamilton cycle, and $d(x,y)=1$ for its edges $xy$ and $d(x,y)=\alpha n+1$ for all other pairs, then $\operatorname{opt}=n$, and in any case every tour that is not a Hamilton cycle of $G$ is longer than $\alpha n$. A Hamilton cycle is a tour of length $n$, and no tour is shorter, because it has $n$ distances that are at least $1$. A tour that is not a Hamilton cycle contains two consecutive cities that are not joined. So its length is at least $\alpha n+1$.
 
   *Step 2.* We have $\mathbf P=\mathbf{NP}$. Given a graph $G$ with $n\ge3$ vertices, compute the distances of Step 1. The number $\alpha n+1$ has few digits, so this takes polynomial time. Let the algorithm find a tour, and answer yes if it is a Hamilton cycle of $G$, and no otherwise. The answer yes is right. If $G$ has a Hamilton cycle, then the tour found has at most the length $\alpha\operatorname{opt}=\alpha n$, so by Step 1 it is a Hamilton cycle, and the answer is yes. So the problem in part (b) of [[logic.complexity.hamilton-cycle]] is in $\mathbf P$. As it is NP-complete, $\mathbf P=\mathbf{NP}$ by [[logic.complexity.np-facts]]. $\blacksquare$
 
@@ -41,8 +41,9 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $G$ be a graph with $n\ge3$ vertices, and let $d(x,y)=1$ if $xy$ is an edge and $d(x,y)=\alpha n+1$
-    otherwise.
+  output: If a graph $G$ with $n\ge3$ vertices has a Hamilton cycle, and $d(x,y)=1$ for its edges $xy$ and $d(x,y)=\alpha
+    n+1$ for all other pairs, then $\operatorname{opt}=n$, and in any case every tour that is not a Hamilton cycle
+    of $G$ is longer than $\alpha n$.
   title: The gap
 - id: s2
   output: We have $\mathbf P=\mathbf{NP}$.
@@ -57,3 +58,11 @@ hypotheses:
   used_in:
   - s2
   note: It would be enough that it can be computed quickly and is not too large.
+lean:
+  path: lean/Arche/Lessons/HardTours/TourHardness.lean
+  declaration: Arche.Lessons.HardTours.TourHardness.tour_hardness
+  scope: 'The full statement for every real factor of at least 1: if a function computed by a finite stack machine
+    in polynomial time gives, for every table of distances between at least three cities (positive integers in binary
+    form, 0 on the diagonal), a tour whose length is at most the factor times the smallest length, then P = NP.
+    The distances 1 and an+1 and the decision are as in the prose. The two remarks, the factor 2^n and the failure
+    of the triangle inequality, are the theorems remark_power and remark_triangle of the same file.'

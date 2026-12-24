@@ -50,3 +50,11 @@ hypotheses:
 - hypothesis: The rule takes a set with the most new elements
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Approximate/SetCover.lean
+  declaration: Arche.Lessons.Approximate.SetCover.greedy
+  scope: 'The full statement for every run of the greedy rule, whatever ties it breaks: the rule stops after at
+    most |U| steps, and g <= H_d k <= (1+ln d) k, also with |U| in place of d. The prices, the bound for one set
+    and the sum over the best cover are those of the prose; in Step 2 the elements of a set are grouped by the step
+    in which they are covered instead of being numbered. The inequality for the logarithm uses 1/j <= ln j - ln(j-1)
+    without an integral. The running time and the quoted theorem of Dinur and Steurer are not formalised.'

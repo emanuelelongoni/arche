@@ -18,9 +18,9 @@ body: |-
   $$e_{i+1}=s_i(r_i)-g_i(r_i)=e_ih(r_i).$$
   At the end $c_n-g(r_1,\ldots,r_n)=e_nh(r_n)$. So this difference is $e_1h(r_1)h(r_2)\cdots h(r_n)$. As the claim is false, $e_1\ne0$. So the verifier accepts exactly if $h(r_i)=0$ for some $i$.
 
-  *Step 3.* This happens with probability $1-(1-\frac dq)^n$. The numbers $r_1,\ldots,r_n$ are independent and uniform. Each is not a zero of $h$ with probability $1-\frac dq$.
+  *Step 3.* Some $r_i$ is a zero of $h$ with probability $1-(1-\frac dq)^n$. The numbers $r_1,\ldots,r_n$ are independent and uniform. Each is not a zero of $h$ with probability $1-\frac dq$.
 
-  *Step 4.* For $n=1$ this is $\frac{nd}q$, and for $n\ge2$ it is smaller. The number is the probability of a union of $n$ events with the probability $\frac dq$ each. For $n\ge2$ two of them occur together with a positive probability $\frac{d^2}{q^2}$, so the probability of the union is smaller than the sum. $\blacksquare$
+  *Step 4.* The number $1-(1-\frac dq)^n$ is equal to $\frac{nd}q$ for $n=1$, and it is smaller for $n\ge2$. It is the probability of a union of $n$ events with the probability $\frac dq$ each. For $n\ge2$ two of them occur together with a positive probability $\frac{d^2}{q^2}$, so the probability of the union is smaller than the sum. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true
@@ -42,12 +42,12 @@ steps:
   after:
   - s1
 - id: s3
-  output: This happens with probability $1-(1-\frac dq)^n$.
+  output: Some $r_i$ is a zero of $h$ with probability $1-(1-\frac dq)^n$.
   title: The probability
   after:
   - s2
 - id: s4
-  output: For $n=1$ this is $\frac{nd}q$, and for $n\ge2$ it is smaller.
+  output: The number $1-(1-\frac dq)^n$ is equal to $\frac{nd}q$ for $n=1$, and it is smaller for $n\ge2$.
   title: The comparison
   after:
   - s3

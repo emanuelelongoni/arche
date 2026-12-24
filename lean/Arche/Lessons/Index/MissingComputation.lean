@@ -1,3 +1,13 @@
+import Arche.Lessons.Approximate.FewSets
+import Arche.Lessons.Approximate.GoemansWilliamson
+import Arche.Lessons.Approximate.LargestDegree
+import Arche.Lessons.Approximate.MetricTour
+import Arche.Lessons.Approximate.Pentagon
+import Arche.Lessons.Approximate.SetCover
+import Arche.Lessons.HardTours.HamiltonUndirected
+import Arche.Lessons.HardTours.OneTwo
+import Arche.Lessons.HardTours.TourHardness
+import Arche.Lessons.HardTours.VertexCover
 import Arche.Lessons.RandomBits.Adleman
 import Arche.Lessons.RandomBits.Amplify
 import Arche.Lessons.RandomBits.MachineCircuit

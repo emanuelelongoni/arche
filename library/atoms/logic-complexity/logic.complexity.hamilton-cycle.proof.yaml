@@ -34,7 +34,7 @@ body: |-
 
   *Step 2.* If all clauses can be made true, then $D$ has a Hamilton cycle. Go from $s_1$ through row $1$ to $s_2$, and so on, until $s_1$ is reached again. Cross the row $i$ from the place $0$ to the place $3m+2$ if $v_i$ is true, and in the other direction if $v_i$ is false. This passes through all vertices except the clauses. For each clause $c_j$ choose one true literal. If it is $v_i$, the row $i$ is crossed upwards, and the arc from $3j-1$ to $3j$ is replaced by the way over $c_j$. If it is $\overline{v_i}$, the row is crossed downwards, and the arc from $3j$ to $3j-1$ is replaced by the way over $c_j$. Different clauses use different arcs, so all these changes can be made together.
 
-  *Step 3.* Let $H$ be a Hamilton cycle of $D$. If $H$ comes to $c_j$ from the row $i$, then it goes on to the row $i$, and to the other one of the two places $3j-1$, $3j$. The graph has more than two vertices, so $H$ never goes from $x$ to $y$ and then directly back to $x$. All places here are in the row $i$. First let $v_i$ be the literal in $c_j$. So $H$ goes from $a=3j-1$ to $c_j$. Suppose that it does not go on to $b=3j$. Arcs to $b$ come only from $a$, $c_j$ and $3j+1$. So $H$ comes to $b$ from $3j+1$. Arcs from $b$ lead only to $a$ and $3j+1$, as $c_j$ does not contain $\overline{v_i}$. So $H$ goes from $b$ to $a$. Consider the place $3j-2$. Its only neighbours are $3j-3$ and $a$. But $H$ comes to $a$ from $b$ and goes from $a$ to $c_j$. So $H$ comes to $3j-2$ from $3j-3$ and returns to $3j-3$, a contradiction. If $\overline{v_i}$ is the literal in $c_j$, the same argument holds with the order of the places reversed: $H$ goes from $b$ to $c_j$. If it did not go on to $a$, it would come to $a$ from $3j-2$ and go from $a$ to $b$, and the place $3j+1$ would be visited from $3j+2$ and left to $3j+2$.
+  *Step 3.* If a Hamilton cycle $H$ of $D$ comes to $c_j$ from the row $i$, then it goes on to the row $i$, and to the other one of the two places $3j-1$, $3j$. The graph has more than two vertices, so $H$ never goes from $x$ to $y$ and then directly back to $x$. All places here are in the row $i$. First let $v_i$ be the literal in $c_j$. So $H$ goes from $a=3j-1$ to $c_j$. Suppose that it does not go on to $b=3j$. Arcs to $b$ come only from $a$, $c_j$ and $3j+1$. So $H$ comes to $b$ from $3j+1$. Arcs from $b$ lead only to $a$ and $3j+1$, as $c_j$ does not contain $\overline{v_i}$. So $H$ goes from $b$ to $a$. Consider the place $3j-2$. Its only neighbours are $3j-3$ and $a$. But $H$ comes to $a$ from $b$ and goes from $a$ to $c_j$. So $H$ comes to $3j-2$ from $3j-3$ and returns to $3j-3$, a contradiction. If $\overline{v_i}$ is the literal in $c_j$, the same argument holds with the order of the places reversed: $H$ goes from $b$ to $c_j$. If it did not go on to $a$, it would come to $a$ from $3j-2$ and go from $a$ to $b$, and the place $3j+1$ would be visited from $3j+2$ and left to $3j+2$.
 
   *Step 4.* If $D$ has a Hamilton cycle $H$, then all clauses can be made true. By Step 3 each clause $c_j$ is visited between two neighbouring places of one row, and an arc leads directly from the first to the second. Leave out all clauses. The result is a cycle $H'$ through all other vertices that uses only the arcs (iii) and (iv). From $s_i$ it goes to the place $0$ or to the place $3m+2$ of the row $i$.
 
@@ -68,7 +68,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $H$ be a Hamilton cycle of $D$.
+  output: If a Hamilton cycle $H$ of $D$ comes to $c_j$ from the row $i$, then it goes on to the row $i$, and to
+    the other one of the two places $3j-1$, $3j$.
   title: A detour returns to its row
   after:
   - s1
@@ -81,3 +82,11 @@ steps:
 - id: s5
   output: Part (b) holds.
   title: Without directions
+lean:
+  path: lean/Arche/Lessons/HardTours/HamiltonUndirected.lean
+  declaration: Arche.Lessons.HardTours.HamiltonUndirected.hamilton_cycle
+  scope: 'The full statement: both problems are NP-complete for finite stack machines in polynomial time (TauCeti''s
+    classes), with graphs written as adjacency matrices, at least two vertices in the directed case and at least
+    three in the other. The rows of 3m+3 places, the detours and all five steps are as in the prose (Steps 2 to
+    4 for finite sets in HamiltonRows, the reduction of SAT on a machine in HamiltonDirected). A cyclic order is
+    a list that contains each vertex once; the steps work with the function that maps each vertex to the next one.'

@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* We have $d(T)\le\operatorname{opt}$. If one leaves out one of the $n$ steps of a shortest tour, the other steps form a path through all cities. This is a tree with all cities as vertices, and its length is at most $\operatorname{opt}$.
 
-  *Step 2.* Let $F$ be a list of pairs of different cities, in which a pair may occur several times. Suppose that one can go from each city to each other one along pairs in $F$, and that each city belongs to an even number of members of $F$. Then there is a tour whose length is at most the sum $d(F)$ of the distances of all members of $F$. For each member of $F$, say $x,y$, take a new vertex $z$ and the two edges $xz$ and $zy$. This gives a graph with the cities and the new vertices. It is connected, and all degrees are even: a new vertex has the degree $2$. By [[comb.graphs.eulerian]] it has a closed walk that uses every edge exactly once. It passes through each new vertex once. So it is a closed walk through the cities in which each member of $F$ is used once, and its length is $d(F)$. It visits all cities. Write down the cities in the order in which they are visited for the first time. This is a tour. Between two consecutive cities of the tour, and from the last one back to the first, the walk goes along some way. By the triangle inequality this way is at least as long as the direct distance. These ways are different parts of the closed walk. So the tour is not longer than $d(F)$.
+  *Step 2.* If a list $F$ of pairs of different cities, in which a pair may occur several times, links all cities with each other, and each city belongs to an even number of members of $F$, then there is a tour whose length is at most the sum $d(F)$ of the distances of all members of $F$. That $F$ links all cities means that one can go from each city to each other one along pairs in $F$. For each member of $F$, say $x,y$, take a new vertex $z$ and the two edges $xz$ and $zy$. This gives a graph with the cities and the new vertices. It is connected, and all degrees are even: a new vertex has the degree $2$. By [[comb.graphs.eulerian]] it has a closed walk that uses every edge exactly once. It passes through each new vertex once. So it is a closed walk through the cities in which each member of $F$ is used once, and its length is $d(F)$. It visits all cities. Write down the cities in the order in which they are visited for the first time. This is a tour. Between two consecutive cities of the tour, and from the last one back to the first, the walk goes along some way. By the triangle inequality this way is at least as long as the direct distance. These ways are different parts of the closed walk. So the tour is not longer than $d(F)$.
 
   *Step 3.* Part (a) holds. Let $F$ contain each edge of $T$ twice. Then the conditions of Step 2 hold, and $d(F)=2\,d(T)$. So there is a tour of length at most $2\,d(T)$. By Step 1 $2\,d(T)\le2\operatorname{opt}$.
 
@@ -45,7 +45,9 @@ steps:
   output: We have $d(T)\le\operatorname{opt}$.
   title: A lower bound
 - id: s2
-  output: Let $F$ be a list of pairs of different cities, in which a pair may occur several times.
+  output: If a list $F$ of pairs of different cities, in which a pair may occur several times, links all cities
+    with each other, and each city belongs to an even number of members of $F$, then there is a tour whose length
+    is at most the sum $d(F)$ of the distances of all members of $F$.
   title: Shortcuts
 - id: s3
   output: Part (a) holds.
@@ -70,3 +72,12 @@ hypotheses:
 - hypothesis: $M$ is as short as possible
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/Approximate/MetricTour.lean
+  declaration: Arche.Lessons.Approximate.MetricTour.metricTour
+  scope: 'Parts (a) and (b) for positive integer distances with the triangle inequality, any shortest tree T with
+    all cities as vertices and any shortest perfect matching M of the odd cities. The proof is that of the prose,
+    with Steps 1 and 2 in Shortcuts.lean: a new vertex for each pair, the closed walk from the certificate of comb.graphs.eulerian,
+    the cities in the order of their first visit, and the two matchings along a shortest tour. That the number of
+    odd cities is even is taken from Mathlib, and that it is not 0 is not needed. How T and M are found and the
+    running times are not formalised.'

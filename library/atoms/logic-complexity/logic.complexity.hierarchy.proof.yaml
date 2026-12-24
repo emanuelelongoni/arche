@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is a machine $U$ with a fixed number of tapes that simulates $T$ steps of any machine $M$ on an input of length $n\le T$ in at most $c_MT^2$ steps, where $c_M$ depends only on $M$. Write the contents of all work tapes of $M$ one after the other on one tape of $U$, with marks for the positions of the heads. After at most $T$ steps of $M$ this tape contains at most $c(T+1)$ cells, with $c$ depending on $M$. For one step of $M$ the machine $U$ runs over this tape a fixed number of times and looks at the description of $M$.
+  *Step 1.* There is a machine $U$ with a fixed number of tapes that simulates $T\ge1$ steps of any machine $M$ on an input of length $n\le T$ in at most $c_MT^2$ steps, where $c_M$ depends only on $M$. Write the contents of all work tapes of $M$ one after the other on one tape of $U$, with marks for the positions of the heads. After at most $T$ steps of $M$ this tape contains at most $c(T+1)$ cells, with $c$ depending on $M$. For one step of $M$ the machine $U$ runs over this tape a fixed number of times and looks at the description of $M$.
 
-  *Step 2.* The theorem holds. Let $D$ be the machine that works as follows. For an input $x$ of length $n$ it writes $t(n)$ marks. If $x$ does not have the form $\langle M\rangle01^j$ with a description $\langle M\rangle$ of a machine, it rejects. Otherwise it simulates $M$ on the input $x$ with $U$ and uses one mark for each of its own steps. If the marks are used up, it rejects. If $M$ stops before, $D$ gives the opposite answer. So $D$ stops after at most $C't(n)$ steps. Let $L$ be the problem that it decides. Suppose that $M$ decides $L$ in time $r$. Choose $j$ so large that $c_Mr(n)^2<t(n)$ for $n=|\langle M\rangle|+1+j$. Then the simulation of $M$ on $x=\langle M\rangle01^j$ ends in time, and $D$ gives the opposite answer. This is a contradiction.
+  *Step 2.* The theorem holds. Let $D$ be the machine that works as follows. For an input $x$ of length $n$ it copies $x$ to its work tapes. Then it lets the machine run that writes $t(n)$ marks, and for each step of this machine it makes one mark of its own on a separate tape, one next to the other. A step writes at most one symbol on a tape, so $D$ makes at least $t(n)$ and at most $C\,t(n)$ marks of its own, wherever the other marks are. Here $t(n)\ge1$, since a machine that stops at once on the empty word does so on every word. As also $t(n)\ge n$, all this takes at most a constant times $t(n)$ steps. Then $D$ starts $U$ on $x$, as if $x$ had the form $\langle M\rangle01^j$ with a description $\langle M\rangle$ of a machine, and uses one mark for each step of $U$. For all other words it does not matter what $U$ does. If $x=\langle M\rangle01^j$, then $U$ simulates $M$ on the input $x$. If the marks are used up, it rejects. If $U$ stops before with an answer, $D$ gives the opposite answer. So $D$ stops after at most $C't(n)$ steps. Let $L$ be the problem that it decides. Suppose that $M$ decides $L$ in time $r$. Choose $j$ so large that $c_Mr(n)^2<t(n)$ for $n=|\langle M\rangle|+1+j$. Then the simulation of $M$ on $x=\langle M\rangle01^j$ ends in time, and $D$ gives the opposite answer. This is a contradiction.
 
-  *Step 3.* We have $\mathbf P\ne\mathbf{EXP}$. Let $t(n)=8^{n+1}$ and $r(n)=2^n+n+1$. Then $\frac{r(n)^2}{t(n)}\to0$, and $t$ satisfies the condition of the theorem. For constants $C,k$ we have $C(n+1)^k\le r(n)$ for all large $n$. The answers for the finitely many shorter inputs can be stored in the states of the machine, and then $n+1$ steps are enough for them. So every problem in $\mathbf P$ can be decided in time $r$. The problem $L$ that belongs to $t$ is in $\mathbf{EXP}$, but it cannot be decided in time $r$. $\blacksquare$
+  *Step 3.* We have $\mathbf P\ne\mathbf{EXP}$. Let $t(n)=8^{n+1}$ and $r(n)=2^n+n+1$. Then $\frac{r(n)^2}{t(n)}\to0$, and $t$ satisfies the condition of the theorem. For this a machine makes $8$ marks, and for each symbol of the input it multiplies their number by $8$, in three doublings: it runs over the marks, makes two marks on a second tape for each of them, and copies them back. From $a$ marks to $8a$ marks this takes at most a constant times $a+1$ steps. The numbers $a$ are $1,8,\ldots,8^n$, and their sum is less than $8^{n+1}$. So all this takes at most a constant times $8^{n+1}$ steps, also for $n=0$. Let a problem in $\mathbf P$ be decided in time $C(n+1)^k$. Choose $n_0$ with $C(n+1)^k+2(n+1)\le r(n)$ for all $n\ge n_0$. The answers for the finitely many inputs with fewer than $n_0$ symbols can be stored in the states of the machine. It reads at most $n_0$ symbols first. For a short input it reaches the end after at most $n+1$ steps and answers. For a longer input it goes back to the beginning and then works as before, and this takes at most $2(n+1)$ further steps. So every problem in $\mathbf P$ can be decided in time $r$. The problem $L$ that belongs to $t$ is in $\mathbf{EXP}$, but it cannot be decided in time $r$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -29,8 +29,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: There is a machine $U$ with a fixed number of tapes that simulates $T$ steps of any machine $M$ on an
-    input of length $n\le T$ in at most $c_MT^2$ steps, where $c_M$ depends only on $M$.
+  output: There is a machine $U$ with a fixed number of tapes that simulates $T\ge1$ steps of any machine $M$ on
+    an input of length $n\le T$ in at most $c_MT^2$ steps, where $c_M$ depends only on $M$.
   title: The simulation
 - id: s2
   output: The theorem holds.
@@ -42,3 +42,25 @@ steps:
   title: P and EXP
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Complexity/Hierarchy.lean
+  declaration: Arche.Lessons.Complexity.Hierarchy.certificate
+  scope: 'The full statement for actual machines: the time hierarchy theorem for all t, r with the hypotheses of the
+    statement, and P different from EXP. The machine is that of the atom (TapeMachine.lean): finite sets of states and
+    symbols, an input tape that is only read, any finite number of work tapes infinite in both directions, one cell read
+    on each tape and head moves of at most one cell in each step, accepting and rejecting states; every bound counts
+    its steps, and programs of a small structured language are compiled to such machines with exact step counts. "Writes
+    t(n) marks" means that, when the machine has stopped, exactly t(n) cells of one work tape hold a fixed symbol other
+    than the blank. Step 1 is Universal.simulation: a fixed machine with four work tapes, started with the description
+    of M (followed by any word) and with x on two of them, gives the answer of M on x in at most c_M T^2 steps if M stops
+    on x after at most T steps, T >= 1. This is all that step 2 uses; nothing is stated about the first T steps of a
+    run that has not stopped by then. All work tapes of M lie on one tape in blocks, side by side and not one after the
+    other; there are no marks for the heads, since the two halves of each tape are stored as stacks beginning at its
+    head, and for each step of M the used part of the tape, at most c(T+1) cells, is run over once in each direction.
+    This is done by a machine with one binary work tape made from M; its transition table, a list of numbers each written
+    as 1...10, is the description of M, which the universal machine looks up in a number of steps depending only on M.
+    In step 2 the diagonal machine copies x, makes one mark for each step of the clock machine (so at least t(n) and
+    at most C t(n) marks), uses one mark for each step of the universal machine and gives the opposite answer. Step 3
+    constructs a machine that writes 8^(n+1) marks in at most 200*8^(n+1) steps, and the machine that stores the answers
+    for short inputs in its states (at most 2n+2 steps for them, which is at most 2^n+n+1, where the prose says n+1).
+    The constants C, k, C'' are natural numbers.'

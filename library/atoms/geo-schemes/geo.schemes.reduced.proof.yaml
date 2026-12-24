@@ -1,0 +1,64 @@
+id: geo.schemes.reduced.proof
+kind: proof
+cluster: geo-schemes
+status: draft
+title: Nilpotent functions vanish at every point
+gist: A function that is invertible nowhere is nilpotent on each affine piece, so on a reduced scheme it is zero.
+body: |-
+  *The idea*
+
+  If $fg=0$, the sets where $f$ and $g$ are invertible are disjoint open sets. On an irreducible scheme one of them is empty.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $X$ be reduced, and let $s_x^n=0$ for a germ at $x$. Then $s^n=0$ on a neighbourhood, so $s=0$ there, and $s_x=0$. So all stalks are reduced. Let all stalks be reduced, and let $s\in\mathcal O(U)$ with $s^n=0$. Then $s_x=0$ for all $x\in U$, and $s=0$ by [[top.sheaves.stalks]]. So $X$ is reduced. If $X$ is reduced, every affine cover is as claimed. Finally let $U=\operatorname{Spec}A$ be an affine open set with a reduced ring $A$. The stalk at $P$ is $A_P$. If $\bigl(\frac as\bigr)^n=0$ in it with $n\ge1$, then $ra^n=0$ for some $r\notin P$. So $(ra)^n=0$, hence $ra=0$ and $\frac as=0$. So the stalks of a scheme that is covered by such sets are reduced.
+
+  *Step 2.* Part (b) holds. Let $X$ be integral. A domain is reduced, and $\mathcal O(\varnothing)=0$ is too. So $X$ is reduced. If $U$ and $V$ were nonempty open sets without a common point, $\mathcal O(U\cup V)$ would be $\mathcal O(U)\times\mathcal O(V)$, where both factors are not $0$. This is not a domain. So $X$ is irreducible.
+
+  Conversely let $X$ be reduced and irreducible. Let $U$ be a nonempty open set, and let $f,g\in\mathcal O(U)$ with $fg=0$. Then $\mathcal O(U)\ne0$. Let $U_f$ be the set of all $x\in U$ for which $f_x$ is a unit, and $U_g$ the same for $g$. By [[geo.schemes.structure-sheaf]] they are open. They have no common point, because $0$ is not a unit in a local ring. So one of them is empty, say $U_f$. Let $W=\operatorname{Spec}A$ be an affine open subset of $U$. Then $f|_W$ lies in every prime ideal of $A$. By [[ring.spec.radical]] it is nilpotent, and so it is $0$. As such sets $W$ cover $U$, we have $f=0$.
+
+  *Step 3.* Part (c) holds. If $\operatorname{Spec}A$ is reduced, so is $A=\Gamma(\operatorname{Spec}A)$. The converse is (a) with one affine set. By [[ring.spec.radical]] $D(a)=\varnothing$ if and only if $a$ is nilpotent. Further $D(a)\cap D(b)=D(ab)$, and every nonempty open set contains a nonempty $D(a)$. So $\operatorname{Spec}A$ is irreducible if and only if $A\ne0$ and $ab$ is nilpotent only if $a$ or $b$ is. As the nilpotent elements form an ideal, which contains $1$ only if $A=0$, this means that this ideal is prime. By (b) $\operatorname{Spec}A$ is integral if and only if $0$ is the only nilpotent element and $\{0\}$ is a prime ideal. This means that $A$ is a domain. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.schemes.reduced
+requires:
+- atom: geo.schemes.structure-sheaf
+  capability: apply
+  reason: Use the open set where a function is invertible.
+- atom: ring.spec.radical
+  capability: apply
+  reason: Recognise nilpotent elements by the prime ideals.
+- atom: top.sheaves.stalks
+  capability: apply
+  reason: Test sections in the stalks.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Reduced schemes
+- id: s2
+  output: Part (b) holds.
+  title: Integral schemes
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Affine schemes
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Schemes/Reduced.lean
+  declaration: Arche.Lessons.Schemes.Reduced.reduced_irreducible_integral
+  scope: 'Parts (a), (b) and (c) for every scheme and every ring of one universe, with the definitions of the atom
+    written out. The proof follows the three steps: germs and the computation in A_P for (a); the product of rings
+    over two disjoint open sets and the open sets where f and g are units for (b); the sets D(a) for (c). From Mathlib:
+    sections are determined by their germs, sections over disjoint open sets form a product, the stalk at a point
+    of an affine open set is a ring of fractions, and the nilradical is the intersection of the prime ideals. The
+    lemmas of Mathlib on reduced and integral schemes are not used.'

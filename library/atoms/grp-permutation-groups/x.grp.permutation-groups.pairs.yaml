@@ -1,0 +1,28 @@
+id: x.grp.permutation-groups.pairs
+kind: problem
+cluster: grp-permutation-groups
+status: draft
+title: Which pairs can be moved to which?
+gist: The symmetric group acts on the pairs of points, and the graph of the pairs that meet is examined.
+body: |-
+  Let $n\ge4$, and let $S_n$ act on the set $X$ of all subsets of $\{1,\ldots,n\}$ with two elements.
+
+  (a) Show that the rank is $3$ and that all orbitals are self-paired.
+
+  (b) Join two different elements of $X$ if they meet. Compute the parameters $k,\lambda,\mu$ of this graph.
+
+  (c) For which $n$ is the action primitive? Describe an invariant partition in the other cases.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.orbitals
+  capability: apply
+  reason: Find the orbits on pairs of pairs.
+exercises:
+- atom: grp.permutation-groups.rank-three
+  capability: apply
+cue: hinted
+difficulty:
+- length

@@ -1,0 +1,31 @@
+id: comb.hypergeometric.gosper
+kind: statement
+cluster: comb-hypergeometric
+status: draft
+title: When a sum has a closed form
+gist: Whether a hypergeometric term is the difference of neighbouring values of another such term is decided by
+  a polynomial equation whose solutions have bounded degree.
+body: |-
+  (Gosper) Let $K$ be a field of characteristic $0$, and let $t$ be a hypergeometric term with $t(k+1)=r(k)t(k)$ for all large $k$, where $r\in K(x)$.
+
+  (a) There is a hypergeometric term $s$ with $s(k+1)-s(k)=t(k)$ for all large $k$ if and only if there is $R\in K(x)$ with
+  $$r(x)R(x+1)-R(x)=1.$$
+  In this case $s(k)=R(k)t(k)$ is such a term.
+
+  (b) There are nonzero polynomials $a,b,c\in K[x]$ with
+  $$r(x)=\frac{a(x)}{b(x)}\cdot\frac{c(x+1)}{c(x)},\qquad\gcd\bigl(a(x),b(x+h)\bigr)=1\text{ for all integers }h\ge0.$$
+
+  (c) For $a,b,c$ as in (b), the rational solutions $R$ in (a) are exactly the functions $R(x)=\dfrac{b(x-1)f(x)}{c(x)}$ with polynomials $f\in K[x]$ that satisfy
+  $$a(x)f(x+1)-b(x-1)f(x)=c(x).$$
+
+  (d) Let $f$ be a solution of the equation in (c). Let $A=a(x)$ and $B=b(x-1)$. If $A$ and $B$ have different degrees or different leading coefficients, then $\deg f=\deg c-\max(\deg A,\deg B)$. Otherwise let $A=\lambda x^m+\alpha x^{m-1}+\cdots$ and $B=\lambda x^m+\beta x^{m-1}+\cdots$ with $\lambda\ne0$, where $\alpha=\beta=0$ for $m=0$. Then $\deg f=\deg c-m+1$ or $\deg f=\frac{\beta-\alpha}\lambda$.
+
+  So the search for $f$ is a system of finitely many linear equations. If it has no solution, then the partial sums of $t$ are not a hypergeometric term, and they do not become one if a constant is added.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.hypergeometric.term
+  capability: read
+  reason: Know hypergeometric terms.

@@ -1,0 +1,20 @@
+id: nt.local-fields.krasner
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: Krasner's lemma
+gist: An element that is closer to a root than all other conjugates generates at least the field of this root.
+body: |-
+  Let $K$ be a local field with an algebraic closure $\Omega$, and let $w$ be the valuation of $\Omega$ that extends $v_K$. Let $\alpha\in\Omega$ be separable over $K$ with the different conjugates $\alpha=\alpha_1,\alpha_2,\ldots,\alpha_n$ over $K$, and let $\beta\in\Omega$ with
+  $$w(\beta-\alpha)>w(\alpha_i-\alpha)\qquad\text{for }i=2,\ldots,n.$$
+  Then $K(\alpha)\subseteq K(\beta)$.
+
+  There is no such statement for real numbers with the usual distance: numbers of $\mathbb Q$ can be as close to $\sqrt2$ as we like.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.extension
+  capability: read
+  reason: Know the valuation $w$ of the algebraic closure.

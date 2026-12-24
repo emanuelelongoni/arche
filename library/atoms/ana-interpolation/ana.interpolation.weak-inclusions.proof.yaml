@@ -1,0 +1,73 @@
+id: ana.interpolation.weak-inclusions.proof
+kind: proof
+cluster: ana-interpolation
+status: draft
+title: Compare areas under a decreasing function
+gist: A decreasing function times its argument is at most its integral up to this argument.
+body: |-
+  *The idea*
+
+  Everything is written with $d_f$. Then only one decreasing function of $t$ has to be examined.
+
+  *The argument*
+
+  We use that $\int_E|f|\,d\mu=\int_0^\infty\mu(E\cap\{|f|>t\})\,dt$. For $\sigma$-finite measures this is a case of [[ana.measure.fubini]]. For arbitrary measures it follows by monotone approximation with functions with finitely many values.
+
+  *Step 1.* We have $[f]_{p,\infty}\le\|f\|_p$. For $t>0$ we have $t^pd_f(t)\le\int_{\{|f|>t\}}|f|^p\,d\mu\le\|f\|_p^p$.
+
+  *Step 2.* We have $\|f\|_p\le\|f\|_{p,1}$. Let $\|f\|_{p,1}<\infty$. Then $d_f$ is finite. Put $\Phi(t)=\int_0^td_f(s)^{1/p}\,ds$. As $d_f$ is decreasing, $t\,d_f(t)^{1/p}\le\Phi(t)$. The function $\Phi$ is continuous, and it has the derivative $d_f(t)^{1/p}$ at every $t>0$ where $d_f$ is continuous, so at all but countably many $t$. So
+  $$\int|f|^p\,d\mu=\int_0^\infty pt^{p-1}d_f(t)\,dt=\int_0^\infty p\bigl(t\,d_f(t)^{1/p}\bigr)^{p-1}d_f(t)^{1/p}\,dt\le\int_0^\infty p\,\Phi^{p-1}\Phi'\,dt=\|f\|_{p,1}^p.$$
+
+  *Step 3.* We have $[f]_{p,\infty}\le|||f|||_{p,\infty}$. Let $t>0$, and let $E$ be a subset of $\{|f|>t\}$ with $0<\mu(E)<\infty$. Then $t\,\mu(E)\le\int_E|f|\,d\mu\le|||f|||_{p,\infty}\,\mu(E)^{1/p'}$, so $t\,\mu(E)^{1/p}\le|||f|||_{p,\infty}$. As $\mu$ is $\sigma$-finite, $\{|f|>t\}$ is the union of an increasing sequence of sets $E$ of finite measure. So $t\,d_f(t)^{1/p}\le|||f|||_{p,\infty}$.
+
+  *Step 4.* We have $|||f|||_{p,\infty}\le p'[f]_{p,\infty}$. Let $A=[f]_{p,\infty}$ with $0<A<\infty$, and let $0<\mu(E)<\infty$. Put $s=A\,\mu(E)^{-1/p}$. Then
+  $$\int_E|f|\,d\mu\le\int_0^\infty\min\bigl(\mu(E),A^pt^{-p}\bigr)dt\le s\,\mu(E)+\frac{A^ps^{1-p}}{p-1}=\Bigl(1+\frac1{p-1}\Bigr)A\,\mu(E)^{1/p'}=p'A\,\mu(E)^{1/p'}.$$
+  If $A=0$, then $f=0$ almost everywhere. The expression $|||\cdot|||_{p,\infty}$ satisfies the triangle inequality, because each integral $\int_E|f|\,d\mu$ does. By Step 3 it is $0$ only for $f=0$. So it is a norm. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.interpolation.weak-inclusions
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Write integrals of powers with the distribution function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $[f]_{p,\infty}\le\|f\|_p$.
+  title: The weak size is at most the norm
+- id: s2
+  output: We have $\|f\|_p\le\|f\|_{p,1}$.
+  title: The norm is at most the larger one
+- id: s3
+  output: We have $[f]_{p,\infty}\le|||f|||_{p,\infty}$.
+  title: Testing on sets, lower bound
+- id: s4
+  output: We have $|||f|||_{p,\infty}\le p'[f]_{p,\infty}$.
+  title: Testing on sets, upper bound
+  after:
+  - s3
+hypotheses:
+- hypothesis: p is greater than 1, in part (b)
+  used_in:
+  - s4
+- hypothesis: the measure is sigma-finite, in part (b)
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Interpolation/WeakInclusions.lean
+  declaration: Arche.Lessons.Interpolation.WeakInclusions.weakInclusions
+  scope: 'All parts for every measure (sigma-finite in (b)), real p >= 1, and almost everywhere strongly measurable
+    functions with values in any normed space; sizes have values in [0, infinity]. The four steps are those of the
+    text: the bound on a level set, the area under a decreasing function with the derivative of its primitive off
+    a countable set, the test on sets of finite measure with exhaustion, and the split of the integral of the minimum
+    at s. The norm properties of the size that tests on sets and the case of a null space are included. The layer
+    cake formula, the fundamental theorem of calculus off a countable set and continuity of measures come from Mathlib.
+    The two examples of the definition atom are in indicator_sizes and power_example, and its claims on sums and
+    multiples are lemmas of Defs.lean.'

@@ -13,7 +13,7 @@ body: |-
 
   The bound for $\vartheta$ is [[nt.primes.chebyshev-upper]].
 
-  *Step 1.* Let $\Phi(s)=\sum_p\frac{\ln p}{p^s}$ for $\operatorname{Re}s>1$. Then $\Phi(s)-\frac1{s-1}$ has a holomorphic continuation to an open set that contains all $s$ with $\operatorname{Re}s\ge1$. By [[nt.analytic.zeta]] (c)
+  *Step 1.* The function $\Phi(s)=\sum_p\frac{\ln p}{p^s}$, defined for $\operatorname{Re}s>1$, is $\frac1{s-1}$ plus a function with a holomorphic continuation to an open set that contains all $s$ with $\operatorname{Re}s\ge1$. By [[nt.analytic.zeta]] (c)
   $$-\frac{\zeta'(s)}{\zeta(s)}=\sum_p\frac{\ln p}{p^s-1}=\Phi(s)+\sum_p\frac{\ln p}{p^s(p^s-1)}.$$
   The last series converges uniformly for $\operatorname{Re}s\ge\sigma>\frac12$, so its sum is holomorphic for $\operatorname{Re}s>\frac12$. By [[nt.analytic.zeta-strip]] and [[nt.analytic.line-one]] $\frac{\zeta'}\zeta$ is holomorphic near each point $s\ne1$ with $\operatorname{Re}s\ge1$, and near $1$ it is $-\frac1{s-1}$ plus a holomorphic function.
 
@@ -35,6 +35,12 @@ requires:
 - atom: nt.analytic.zeta-strip
   capability: apply
   reason: Know the pole at one.
+- atom: nt.analytic.line-one
+  capability: apply
+  reason: Know that the zeta function has no zeros on the line.
+- atom: nt.primes.chebyshev-upper
+  capability: apply
+  reason: Bound the sum of the logarithms of the primes.
 parts:
 - id: idea
   title: The idea
@@ -42,10 +48,19 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $\Phi(s)=\sum_p\frac{\ln p}{p^s}$ for $\operatorname{Re}s>1$.
+  output: The function $\Phi(s)=\sum_p\frac{\ln p}{p^s}$, defined for $\operatorname{Re}s>1$, is $\frac1{s-1}$ plus a function with a holomorphic continuation to an open set that contains all $s$ with $\operatorname{Re}s\ge1$.
   title: A sum over primes
 - id: s2
   output: The limit exists.
   title: The transform
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/AnalyticPrimes/ThetaIntegral.lean
+  declaration: Arche.Lessons.AnalyticPrimes.ThetaIntegral.thetaIntegral
+  scope: 'Both parts: ϑ(x) ≤ x ln 4 for all real x ≥ 1, and the integral from 1 to X of (ϑ(x)-x)/x² converges for
+    real X → ∞, with ϑ the sum of ln p over the primes p ≤ x. As in the prose: -ζ''/ζ is Φ plus a series that converges
+    uniformly for Re s ≥ σ > 1/2, so Φ(s) - 1/(s-1) continues to an open set around Re s ≥ 1 by the certified continuation
+    of ζ and the certified theorem on the line (step 1, in ThetaContinuation.lean); then Φ(s) = s∫ϑ(x)x^{-s-1}dx
+    by exchanging sum and integral, the substitution x = e^t, the transform of ϑ(e^t)e^{-t} - 1, and the certified
+    theorem of Newman. The bound for ϑ, which the prose cites, is taken from Mathlib.'

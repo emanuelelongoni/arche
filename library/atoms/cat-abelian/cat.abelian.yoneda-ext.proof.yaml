@@ -1,0 +1,81 @@
+id: cat.abelian.yoneda-ext.proof
+kind: proof
+cluster: cat-abelian
+status: draft
+title: Every extension is a pullback
+gist: The inclusion of A into an injective object extends to the middle term, and the induced morphism on the quotients
+  finds the extension again.
+body: |-
+  *The idea*
+
+  The extension with the middle term $I$ contains all others: an extension $E$ is recovered from the morphism $C\to Q$ that it induces.
+
+  *The argument*
+
+  A generalised element of $E_u$ is a pair $(x,c)$ of generalised elements of $I$ and $C$ with $\pi x=uc$.
+
+  *Step 1.* Part (a) holds. Put $\varphi$ between the identities of $A$ and $C$ and add zeros at both ends. By [[cat.abelian.five]] $\varphi$ is an isomorphism. Its inverse is also a morphism of extensions, and compositions are.
+
+  *Step 2.* $E_u$ is an extension of $C$ by $A$. As $\pi$ is an epimorphism, the projection $E_u\to C$ is one by [[cat.abelian.elements]]. The pairs with $c=0$ are the pairs $(x,0)$ with $\pi x=0$, and these are $(ja,0)$ with exactly one $a$. So $(j,0)$ is a kernel of the projection.
+
+  *Step 3.* Every extension $0\to A\xrightarrow{i}E\xrightarrow{p}C\to0$ is equivalent to some $E_u$. As $I$ is injective, there is $e:E\to I$ with $ei=j$. Then $\pi ei=\pi j=0$, so $\pi e=up$ for some $u:C\to Q$. The morphism $(e,p):E\to E_u$ satisfies $(e,p)i=(j,0)$ and is compatible with the projections to $C$. So it is an equivalence.
+
+  *Step 4.* $E_u$ and $E_v$ are equivalent if and only if $v-u=\pi h$ for some $h:C\to I$. If $v-u=\pi h$, then $(x,c)\mapsto(x+hc,c)$ is a morphism of extensions from $E_u$ to $E_v$, because $\pi(x+hc)=uc+(v-u)c=vc$. Conversely, let $\varphi:E_u\to E_v$ be one, and let $x_u:E_u\to I$ and $x_v:E_v\to I$ be the projections and $p:E_u\to C$ the projection to $C$. Then $x_v\varphi-x_u$ is $j-j=0$ on $A$, so it is $hp$ for some $h:C\to I$. Hence $\pi hp=vp-up$, and $\pi h=v-u$, because $p$ is an epimorphism. With the second and the third step this proves (b).
+
+  *Step 5.* Part (c) holds. A generalised element of $E_u\times_CE_v$ is a triple $(x,y,c)$ with $\pi x=uc$ and $\pi y=vc$. Let $\sigma:E_u\times_CE_v\to E_{u+v}$ be the morphism $(x,y,c)\mapsto(x+y,c)$. It is an epimorphism: let $(z,c)$ be a generalised element of $E_{u+v}$. After a refinement there is $x$ with $\pi x=uc$, and then $(x,z-x,c)$ is a preimage. The kernel of $\sigma$ consists of the triples $(ja,-ja,0)$. So $\sigma$ is a cokernel of $A\to E_u\times_CE_v$, $a\mapsto(ja,-ja,0)$, and $E_u+E_v\cong E_{u+v}$. This isomorphism takes the class of $(ja,0,0)$ to $(ja,0)$ and respects the projections to $C$. Equivalences $E\cong E_u$ and $E'\cong E_v$ induce an isomorphism of the Baer sums. So every Baer sum is an extension, its class depends only on the classes of $E$ and $E'$, and it corresponds to $u+v$. The zero is the class of $E_0=A\oplus C$, and an extension is equivalent to it if and only if it splits. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.abelian.yoneda-ext
+requires:
+- atom: cat.abelian.five
+  capability: apply
+  reason: Show that a morphism of extensions is an isomorphism.
+- atom: cat.abelian.injectives
+  capability: apply
+  reason: Extend a morphism from $A$ to $E$.
+- atom: cat.abelian.elements
+  capability: apply
+  reason: Describe morphisms into a pullback and check exactness on generalised elements.
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Factor morphisms through cokernels.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Morphisms of extensions
+- id: s2
+  output: $E_u$ is an extension of $C$ by $A$.
+  title: Pullbacks are extensions
+- id: s3
+  output: Every extension $0\to A\xrightarrow{i}E\xrightarrow{p}C\to0$ is equivalent to some $E_u$.
+  title: Every extension occurs
+  after:
+  - s1
+  - s2
+- id: s4
+  output: $E_u$ and $E_v$ are equivalent if and only if $v-u=\pi h$ for some $h:C\to I$.
+  title: Equivalent pullbacks
+  after:
+  - s2
+- id: s5
+  output: Part (c) holds.
+  title: The sum
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/AbelianCategories/YonedaExt.lean
+  declaration: Arche.Lessons.AbelianCategories.YonedaExt.yoneda_ext
+  scope: 'Parts (a), (b) and (c) for a given exact sequence 0 → A → I → Q → 0 with I injective: the bijection of
+    the classes with Hom(C,Q)/{πh}, the Baer sum as the cokernel of (i,-i''), and the commutative group of classes
+    whose zero is the class of the split extensions. The five steps of the text are followed; the group laws are
+    carried over by the bijection. The remark on derived functors is not formalised.'

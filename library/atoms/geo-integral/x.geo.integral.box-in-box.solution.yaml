@@ -1,0 +1,35 @@
+id: x.geo.integral.box-in-box.solution
+kind: solution
+cluster: geo-integral
+status: draft
+title: Thicken both boxes
+gist: Around both boxes take all points within a large distance, and compare the volumes.
+body: |-
+  *Part (a)*
+
+  Both boxes are convex bodies. By [[geo.integral.nested]] $2(ab+bc+ca)\le2(a'b'+b'c'+c'a')$.
+
+  *Part (b)*
+
+  Let $R=[0,a]\times[0,b]\times[0,c]$ and $r>0$. Let $R_r$ be the set of all points with a distance of at most $r$ from $R$. We divide it by the position of the nearest point, which one finds in each coordinate separately. The points of $R$ have the volume $abc$. The points for which exactly one coordinate lies outside its interval form six boxes with the height $r$ over the faces, with the volume $2(ab+bc+ca)r$. The points for which exactly two coordinates lie outside form a quarter of a cylinder of radius $r$ at each of the twelve edges. There are four edges of each length, so their volume is $\pi r^2(a+b+c)$. The points for which all three coordinates lie outside form an eighth of a ball at each of the eight corners. Hence
+  $$V(R_r)=abc+2(ab+bc+ca)\,r+\pi(a+b+c)\,r^2+\frac{4\pi}3r^3.$$
+  A motion does not change the volume. If the first box lies in the second one, the points within the distance $r$ from the first box lie within the distance $r$ from the second one. So for all $r>0$
+  $$abc+2(ab+bc+ca)\,r+\pi(a+b+c)\,r^2\le a'b'c'+2(a'b'+b'c'+c'a')\,r+\pi(a'+b'+c')\,r^2.$$
+  Divide by $\pi r^2$ and let $r\to\infty$. This gives $a+b+c\le a'+b'+c'$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.integral.box-in-box
+requires:
+- atom: geo.integral.nested
+  capability: apply
+  reason: Compare the surface areas of the boxes.
+- atom: geo.convex.nearest-point
+  capability: apply
+  reason: Divide the points near a box by their nearest points.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)

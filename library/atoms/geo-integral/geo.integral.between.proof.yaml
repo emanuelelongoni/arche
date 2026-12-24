@@ -1,0 +1,52 @@
+id: geo.integral.between.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Finitely many half-spaces cut off a border
+gist: Each border point of the larger copy is cut off by one half-space, and by compactness finitely many suffice.
+body: |-
+  *The argument*
+
+  Let $K'=(1+\varepsilon)K$, and let $\varrho>0$ be such that $K$ contains the ball $\varrho B$ of radius $\varrho$ around $0$.
+
+  *Step 1.* No point of $K$ is a border point of $K'$. For $x\in K$ and $|y|\le\varepsilon\varrho$ we have $x+y=(1+\varepsilon)\bigl(\frac1{1+\varepsilon}x+\frac\varepsilon{1+\varepsilon}\cdot\frac y\varepsilon\bigr)$. As $\frac y\varepsilon\in K$, the bracket is a point of $K$. So $x+y\in K'$, and $x$ is an interior point of $K'$.
+
+  *Step 2.* There are finitely many pairs $(u_i,c_i)$ such that $\langle u_i,y\rangle\le c_i$ for all $y\in K$ and all $i$, and such that each $x\in\partial K'$ satisfies $\langle u_i,x\rangle>c_i$ for some $i$. By the first step and part (a) of [[geo.convex.separation]] there are for each $x\in\partial K'$ a vector $u\ne0$ and a number $c$ with $\langle u,y\rangle<c<\langle u,x\rangle$ for all $y\in K$. The points $z$ with $\langle u,z\rangle>c$ form an open set that contains $x$. The set $\partial K'$ is compact, so finitely many of these open sets cover it.
+
+  *Step 3.* The set $Q$ of all $z$ with $\langle u_i,z\rangle\le c_i$ for all $i$ has the property in the claim. By the second step $K\subseteq Q$ and $Q\cap\partial K'=\emptyset$. Suppose that there is $z\in Q$ with $z\notin K'$. The segment from $0\in K'$ to $z$ contains a point of $\partial K'$. As $Q$ is convex and contains $0$ and $z$, this point lies in $Q$, a contradiction. So $Q\subseteq K'$, and $Q$ is bounded. If all points of $Q$ are divided by $1+\varepsilon$, the numbers $c_i$ are divided by $1+\varepsilon$ as well. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.between
+requires:
+- atom: geo.convex.separation
+  capability: apply
+  reason: Cut off a point outside the body by a half-space.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: No point of $K$ is a border point of $K'$.
+  title: Room between the two sets ;
+- id: s2
+  output: There are finitely many pairs $(u_i,c_i)$ such that $\langle u_i,y\rangle\le c_i$ for all $y\in K$ and
+    all $i$, and such that each $x\in\partial K'$ satisfies $\langle u_i,x\rangle>c_i$ for some $i$.
+  title: The half-spaces
+  after:
+  - s1
+- id: s3
+  output: The set $Q$ of all $z$ with $\langle u_i,z\rangle\le c_i$ for all $i$ has the property in the claim.
+  title: Nothing lies outside
+  after:
+  - s2
+hypotheses:
+- hypothesis: $0$ is an interior point of $K$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $K$ is compact.
+  used_in:
+  - s2
+  - s3

@@ -1,0 +1,57 @@
+id: geo.integral.nested.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Move every point to the nearest point
+gist: The map to the nearest point does not increase distances, and it takes the outer border onto the inner one.
+body: |-
+  *The argument*
+
+  For $x\in\mathbb R^3$ let $p(x)$ be the nearest point of $K$. By [[geo.convex.nearest-point]] it exists, and it is the only point $p\in K$ with $\langle x-p,y-p\rangle\le0$ for all $y\in K$.
+
+  *Step 1.* We have $|p(x)-p(y)|\le|x-y|$ for all $x,y\in\mathbb R^3$. Let $d=p(x)-p(y)$. The inequalities for $x$ and for $y$ say $\langle x-p(x),-d\rangle\le0$ and $\langle y-p(y),d\rangle\le0$. Their sum is $\langle d-(x-y),d\rangle\le0$. So $|d|^2\le\langle x-y,d\rangle\le|x-y||d|$.
+
+  *Step 2.* Every point of $\partial K$ is $p(y)$ for some $y\in\partial L$. Let $x\in\partial K$. By part (b) of [[geo.convex.separation]] there is $u\ne0$ with $\langle u,z-x\rangle\le0$ for all $z\in K$. So $p(x+tu)=x$ for all $t\ge0$. As $x\in L$ and $L$ is compact, there is a greatest $t\ge0$ with $x+tu\in L$. This point $y=x+tu$ lies in $\partial L$, because there are points outside $L$ arbitrarily near to it.
+
+  *Step 3.* The claims hold. If $\alpha(\partial L)=\infty$, there is nothing to show for the inequality. Otherwise the first two steps and part (c) of [[geo.integral.hausdorff-area]] give $\alpha(\partial K)\le\alpha(p(\partial L))\le\alpha(\partial L)$. The body $K$ lies in a cube and contains a cube with a positive edge. The surface areas of cubes are finite and positive. So $0<S(K)<\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.nested
+requires:
+- atom: geo.convex.nearest-point
+  capability: apply
+  reason: Define the map to the nearest point of the body.
+- atom: geo.convex.separation
+  capability: apply
+  reason: Find a direction that leads away from the body at a border point.
+- atom: geo.integral.hausdorff-area
+  capability: apply
+  reason: Compare areas under a map that does not increase distances.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|p(x)-p(y)|\le|x-y|$ for all $x,y\in\mathbb R^3$.
+  title: Distances ;
+- id: s2
+  output: Every point of $\partial K$ is $p(y)$ for some $y\in\partial L$.
+  title: The border is covered
+  after:
+  - s1
+- id: s3
+  output: The claims hold.
+  title: Comparison
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ is convex.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $L$ is compact.
+  used_in:
+  - s2

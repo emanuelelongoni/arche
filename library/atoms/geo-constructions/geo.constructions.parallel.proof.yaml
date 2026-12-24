@@ -13,7 +13,7 @@ body: |-
 
   Let $A$ be the origin of the plane and write points as vectors. Then $M=\frac12B$, and $P$ and $B$ form a basis.
 
-  *Step 1.* Mark the following points. Choose any $T=\beta B+\pi P$ with $0<\beta<1$ and $\pi>1$. These points form a nonempty open set. Let $Q$ be the intersection of the lines $AP$ and $BT$, let $X$ be that of $PB$ and $QM$, and let $R$ be that of $AX$ and $QB$.
+  *Step 1.* If the following points exist for every allowed $T$, one can mark them, and $q$ can be constructed from $S$. Choose any $T=\beta B+\pi P$ with $0<\beta<1$ and $\pi>1$. These points form a nonempty open set. Let $Q$ be the intersection of the lines $AP$ and $BT$, let $X$ be that of $PB$ and $QM$, and let $R$ be that of $AX$ and $QB$. The second step shows that they exist and that $R\ne P$ is on the parallel.
 
   *Step 2.* These points exist, and $R=P+\frac{s-1}sB$ with a number $s>1$. So $R\ne P$ lies on the parallel to $AB$ through $P$. The point $B+\frac1{1-\beta}(T-B)=\frac\pi{1-\beta}P$ lies on both $BT$ and $AP$. So $Q=sP$ with $s=\frac\pi{1-\beta}>1$. Let $v=\frac{2(s-1)}{2s-1}$, so that $0<v<1$ and $s(1-v)=1-\frac v2$. Then
   $$X=(1-v)Q+vM=\Bigl(1-\frac v2\Bigr)P+\frac v2B$$
@@ -36,7 +36,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Mark the following points.
+  output: If the following points exist for every allowed $T$, one can mark them, and $q$ can be constructed from
+    $S$.
   title: The points
 - id: s2
   output: These points exist, and $R=P+\frac{s-1}sB$ with a number $s>1$.
@@ -47,6 +48,6 @@ lean:
   path: lean/Arche/Lessons/Constructions/Parallel.lean
   declaration: Arche.Lessons.Constructions.Parallel.parallel
   scope: The exact form of the last paragraph of the statement, with or without a drawn circle. The free point T
-    = A + βB + πP is chosen in the open set 0 < β < 1, π > 1, and Q, X and R are marked as in the prose; the lemma
-    quadrilateral proves that they exist, that the lines of each pair are different and that R = P + ((s-1)/s)(B-A)
+    = A + β(B - A) + π(P - A) is chosen in the open set 0 < β < 1, π > 1, and Q, X and R are marked as in the prose;
+    the lemma quadrilateral proves that they exist, that the lines of each pair are different and that R = P + ((s-1)/s)(B-A)
     with s > 1.

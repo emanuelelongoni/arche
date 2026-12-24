@@ -16,7 +16,9 @@ body: |-
 
   *Step 2.* We have $0<\pi-BD<6\cdot10^{-5}$. From $1.73205^2<3<1.732051^2$ we get
   $$9.869231<BD^2<9.869234.$$
-  As $3.141533^2=9.86922959\ldots$ and $3.141534^2=9.86923587\ldots$, we have $3.141533<BD<3.141534$. With $3.141592<\pi<3.141593$ the difference $\pi-BD$ is greater than $5.8\cdot10^{-5}$ and less than $6\cdot10^{-5}$. $\blacksquare$
+  As $3.141533^2=9.86922959\ldots$ and $3.141534^2=9.86923587\ldots$, we have $3.141533<BD<3.141534$. The bounds $3.141592<\pi<3.141593$ are well known and not shown here. With them the difference $\pi-BD$ is greater than $5.8\cdot10^{-5}$ and less than $6\cdot10^{-5}$.
+
+  *Step 3.* The figure can be drawn with a ruler and a compass of opening $1$. Let $O=(0,0)$, $A=(1,0)$ and $B=(-1,0)$. The circles of radius $1$ around $O$ and $A$ meet in $\bigl(\frac12,\pm\frac{\sqrt3}2\bigr)$. Let $E=\bigl(\frac12,\frac{\sqrt3}2\bigr)$. The circles around $A$ and $E$ meet in $O$ and $G=\bigl(\frac32,\frac{\sqrt3}2\bigr)$, and those around $E$ and $G$ meet in $A$ and $(1,\sqrt3)$. The line through $A$ and $(1,\sqrt3)$ is the tangent. The line $OG$ has the slope $\frac1{\sqrt3}$. So it meets the tangent in a point $C$ with $\angle AOC=30°$. Step off the radius three times on the tangent from $C$ in the direction of $A$ to get $D$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -36,10 +38,13 @@ steps:
   title: The error
   after:
   - s1
+- id: s3
+  output: The figure can be drawn with a ruler and a compass of opening $1$.
+  title: The figure
 lean:
   path: lean/Arche/Lessons/Constructions/Kochanski.lean
   declaration: Arche.Lessons.Constructions.Kochanski.kochanski
   scope: For every figure as in the statement, in any position in the Euclidean plane, BD is the root of 40/3 -
     2√3 and 0 < π - BD < 6·10⁻⁵. The two right triangles and the decimal bounds are those of the prose, with Mathlib's
     bounds 3.141592 < π < 3.141593. Also one such figure in coordinates, so the hypotheses can be satisfied. The
-    sharper lower bound 5.8·10⁻⁵ in the last line of the proof is not stated.
+    sharper lower bound 5.8·10⁻⁵ and the third step, how to draw the figure with a fixed opening, are not formalised.

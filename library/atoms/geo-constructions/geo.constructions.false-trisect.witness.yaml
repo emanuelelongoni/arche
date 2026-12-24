@@ -20,7 +20,10 @@ body: |-
 
   *What is true*
 
-  Some angles can be divided, for example $90°$, since $30°$ can be constructed. With a ruler that has two marks [[geo.constructions.marked-ruler]], or by folding paper [[geo.constructions.origami]], one can divide every angle.
+  Some angles can be divided, for example $90°$, since $30°$ can be constructed. With a ruler that has two marks [[geo.constructions.marked-ruler]], or by folding paper [[geo.constructions.origami]], one can divide every angle $\alpha$ with $0<\alpha\le180°$, if one also uses ruler and compass.
+
+  - With the marked ruler: if $\alpha<135°$, use it directly. Otherwise divide $\frac\alpha2$ and double the result.
+  - By folding: for $\alpha=90°$ no fold is needed. Otherwise let $F(t)=t^3-3t$. The number $2\cos\frac\alpha3$ is a root of $F(t)=2\cos\alpha$. It is in $[1,2]$, and $F$ increases strictly for $t\ge1$. So it is the largest real root, and one knows which fold to take.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -54,5 +57,7 @@ lean:
   scope: 'For x = 2cos 20°: the equation x³ - 3x - 1 = 0, irreducible because it has no rational root, and degree
     3. So neither the number cos 20° nor the point (cos 20°, sin 20°) can be marked by ruler and compass from (0,0)
     and (1,0), although the point at 60° can. For 90° the points at 90° and at 30° can be marked. The step from
-    a marked point to its first coordinate uses the criterion with towers of fields. The references to the marked
-    ruler and to folding are certified with their own atoms.'
+    a marked point to its first coordinate uses the criterion with towers of fields. The last section, on dividing
+    every angle with other tools, is not part of this certificate. The certificate of the marked ruler covers the
+    angles below 135°, and that of the fold the equation for 2cos(α/3) when cos α ≠ 0; halving, the choice of the
+    largest root and the angle of 90° are only in the text.'

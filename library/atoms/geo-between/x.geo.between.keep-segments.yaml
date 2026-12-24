@@ -1,0 +1,28 @@
+id: x.geo.between.keep-segments
+kind: problem
+cluster: geo-between
+status: draft
+title: Maps that keep betweenness
+gist: Betweenness is a statement about the order of points on a line, and one may ask how much of the geometry it
+  already contains.
+body: |-
+  (a) Let $X$ and $Y$ be affine spaces over $\mathbb R$, and let the dimension of $X$ be at least $2$. Let $f:X\to Y$ be a bijection with $f([P,Q])=[f(P),f(Q)]$ for all points $P,Q$ of $X$. Show that $f$ is affine.
+
+  (b) Is this also true if $X$ has the dimension $1$?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.convex
+  capability: read
+  reason: Know what a segment is.
+- atom: geo.affine.map
+  capability: read
+  reason: Know what an affine map is.
+exercises:
+- atom: geo.affine.lines
+  capability: apply
+cue: unnamed
+difficulty:
+- choice

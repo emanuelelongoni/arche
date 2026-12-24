@@ -1,0 +1,42 @@
+id: geo.between.false-every-dimension.witness
+kind: witness
+cluster: geo-between
+status: draft
+title: Polynomials with a positive leading coefficient
+gist: Every polynomial can be made positive in this sense by adding a small multiple of a higher power, so no linear
+  function can tell which ones are positive.
+body: |-
+  Let $X$ be the vector space of all polynomials in one variable $x$ with real coefficients. Let $B$ be the set of all polynomials different from $0$ whose leading coefficient is positive, and let $A=\{0\}$. The set $B$ is convex: in $(1-t)p+tq$ with $0<t<1$ the leading terms cannot cancel. And $0\notin B$.
+
+  Suppose that $f$ is an affine function on $X$ with $f(0)\le0$ and $f\ge0$ on $B$. Write $f(p)=l(p)+c$ with a linear function $l$ and $c=f(0)\le0$. Let $p$ be any polynomial and $n$ a number larger than its degree. For every real number $s$ the polynomial $x^n+sp$ has the leading coefficient $1$, so it is in $B$. Hence
+  $$l(x^n)+s\,l(p)+c\ge0\qquad\text{for all }s\in\mathbb R.$$
+  This is possible only if $l(p)=0$. So $l=0$, and $f$ is constant. If $f(0)\ge0$ and $f\le0$ on $B$, apply this to $-f$. So no hyperplane separates $A$ and $B$.
+
+  *Where the argument breaks*
+
+  For any finite number of elements of $B$ there is a linear function that is positive at all of them, namely $p\mapsto p(x_0)$ for a large number $x_0$. In finite dimension such functions can be chosen on a compact sphere, and there one passes to a limit. Here the number $x_0$ must grow without bound, and no function is left in the limit.
+
+  *What is true*
+
+  If one of the two sets has an interior point in a suitable sense, for example if it is open for a family of seminorms, there is a hyperplane. This is part (b) of [[ana.duality.separation]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.between.false-every-dimension
+requires:
+- atom: geo.between.sides
+  capability: apply
+  reason: A hyperplane that separates the sets is given by an affine function.
+relations:
+- relation: contrasts-with
+  target: ana.duality.separation
+  reason: There one of the sets is open. Here the set of positive polynomials has no interior point.
+- relation: illuminates
+  target: geo.between.separation
+  reason: It shows that the finite dimension is needed.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

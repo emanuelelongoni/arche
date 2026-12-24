@@ -1,0 +1,29 @@
+id: geo.between.images
+kind: statement
+cluster: geo-between
+status: draft
+title: Shadows of convex sets are convex
+gist: An affine map sends segments to segments, and so the shadow of a hull is the hull of the shadow.
+body: |-
+  Let $X$ and $Y$ be affine spaces over an ordered field $K$, and let $f:X\to Y$ be an affine map.
+
+  (a) For all points $P,Q$ of $X$ we have $f([P,Q])=[f(P),f(Q)]$.
+
+  (b) If $C\subseteq X$ is convex, $f(C)$ is convex. If $D\subseteq Y$ is convex, $f^{-1}(D)$ is convex.
+
+  (c) For every set $S$ of points of $X$ we have $f(\operatorname{conv}S)=\operatorname{conv}f(S)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.hull
+  capability: read
+  reason: The hull is described by averages.
+- atom: geo.affine.map
+  capability: read
+  reason: Shadows under parallel rays are images under affine maps.
+relations:
+- relation: same-idea-as
+  target: geo.affine.map-averages
+  reason: Affine maps respect all averages, in particular those with weights that are not negative.

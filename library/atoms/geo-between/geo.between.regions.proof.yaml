@@ -1,0 +1,58 @@
+id: geo.between.regions.proof
+kind: proof
+cluster: geo-between
+status: draft
+title: The weights must add up to 1
+gist: Numbers with sum 1 cannot all be negative, and this is the only restriction on their signs.
+body: |-
+  *The idea*
+
+  A point is the same as a list of $n+1$ numbers with the sum $1$. So one only has to ask which signs such numbers can have.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[geo.between.hull]] the hull consists of the averages of the $P_i$ with weights at least $0$. The weights of a point are its barycentric coordinates, since there is only one list.
+
+  *Step 2.* The set of points that belongs to a list of signs is convex. Each $\lambda_i$ is an affine function that is not constant, by [[geo.affine.coordinates]]. The set is the intersection of one open side of each hyperplane $\{\lambda_i=0\}$. These are convex by [[geo.between.crossing]], and so is their intersection.
+
+  *Step 3.* Numbers with the sum $1$ cannot all be negative. So the set for the list $-,\ldots,-$ is empty. Now let $p\ge1$ of the signs be $+$ and $q$ of them $-$. Give each index with the sign $-$ the weight $-1$ and each index with the sign $+$ the weight $\frac{1+q}p$. The sum is $1$, and the signs are the right ones. So the set contains a point. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.between.regions
+requires:
+- atom: geo.affine.coordinates
+  capability: apply
+  reason: Points correspond to lists of weights with the sum 1, and each weight is an affine function.
+- atom: geo.between.hull
+  capability: apply
+  reason: The hull consists of the averages with weights at least 0.
+- atom: geo.between.crossing
+  capability: apply
+  reason: The sides of a hyperplane are convex.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The hull
+- id: s2
+  output: The set of points that belongs to a list of signs is convex.
+  title: The regions are convex
+- id: s3
+  output: Numbers with the sum $1$ cannot all be negative.
+  title: Which patterns occur
+hypotheses:
+- hypothesis: The points $P_0,\ldots,P_n$ form a frame.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $n\ge1$.
+  used_in:
+  - s2
+  note: For $n=0$ the only weight is constant and has no zero.

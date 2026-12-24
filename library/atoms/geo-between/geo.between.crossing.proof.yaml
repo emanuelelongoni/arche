@@ -1,0 +1,61 @@
+id: geo.between.crossing.proof
+kind: proof
+cluster: geo-between
+status: draft
+title: The function along a segment
+gist: Along a segment the function runs evenly from its first value to its last one.
+body: |-
+  *The idea*
+
+  By [[geo.affine.map-averages]] we have $f\bigl((1-t)P+tQ\bigr)=(1-t)f(P)+tf(Q)$. Everything follows from this formula.
+
+  *The argument*
+
+  *Step 1.* The sides are convex. Let $0\le t\le1$. If $f(P)$ and $f(Q)$ are positive, so is $(1-t)f(P)+tf(Q)$, because both terms are at least $0$ and one of them is positive. If $f(P)$ and $f(Q)$ are at least $0$, so is this sum. For the other two sides use $-f$.
+
+  *Step 2.* Both open sides contain points. Choose $A$ and $B$ with $f(A)\ne f(B)$. On the line $AB$ the function takes the value $f(A)+t\bigl(f(B)-f(A)\bigr)$ at the point with the parameter $t$. This runs through all of $K$. So $f$ takes the values $1$ and $-1$.
+
+  *Step 3.* If $P$ and $Q$ lie on the same open side, then $[P,Q]$ lies in this side by Step 1. So it does not meet $H$.
+
+  *Step 4.* Let $P$ and $Q$ lie on different sides. Then $f(Q)-f(P)\ne0$, and the equation $(1-t)f(P)+tf(Q)=0$ has exactly one solution, $t=\frac{-f(P)}{f(Q)-f(P)}$. Then $1-t=\frac{f(Q)}{f(Q)-f(P)}$. Since $f(P)$ and $f(Q)$ have different signs, $-f(P)$ and $f(Q)$ have the same sign as their sum. So $t$ and $1-t$ are positive, and the point lies in $[P,Q]$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.between.crossing
+requires:
+- atom: geo.affine.map-averages
+  capability: apply
+  reason: Compute the function at an average of two points.
+- atom: geo.between.sides
+  capability: apply
+  reason: It says what the sides are.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sides are convex.
+  title: The sides are convex
+- id: s2
+  output: Both open sides contain points.
+  title: Both sides contain points
+- id: s3
+  output: If $P$ and $Q$ lie on the same open side, then $[P,Q]$ lies in this side by Step 1.
+  title: Points on the same side
+  after:
+  - s1
+- id: s4
+  output: Let $P$ and $Q$ lie on different sides.
+  title: Points on different sides
+hypotheses:
+- hypothesis: $f$ is affine.
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: $f$ is not constant.
+  used_in:
+  - s2

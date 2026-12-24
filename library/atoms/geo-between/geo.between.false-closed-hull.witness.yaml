@@ -1,0 +1,36 @@
+id: geo.between.false-closed-hull.witness
+kind: witness
+cluster: geo-between
+status: draft
+title: A line and one more point
+gist: The segments from a point to the far points of a line become almost parallel to the line, but never quite.
+body: |-
+  Let $S\subseteq\mathbb R^2$ consist of the line $y=0$ and the point $E=(0,1)$. This set is closed. The line is convex, and so is $\{E\}$. By [[geo.between.join]] the hull of $S$ consists of the points
+  $$(1-t)(s,0)+t(0,1)=\bigl((1-t)s,\,t\bigr),\qquad s\in\mathbb R,\ 0\le t\le1.$$
+  For each $t<1$ these are all points at the height $t$. For $t=1$ it is only the point $E$. So the hull is the strip $0\le y<1$ together with the one point $E$. The points $\bigl(1,1-\frac1k\bigr)$ with $k=1,2,3,\ldots$ belong to the hull, and their limit $(1,1)$ does not.
+
+  *Where the argument breaks*
+
+  Let points $R_k$ of the hull converge to $R$. Each $R_k$ is an average of points of $S$. One would like to take a limit of these points of $S$. But here they run away to infinity: the point $\bigl(1,1-\frac1k\bigr)$ lies on the segment from $E$ to $(k,0)$.
+
+  *What is true*
+
+  The hull of a closed and bounded set is closed and bounded. By [[geo.convex.caratheodory]] every point of the hull is an average of $n+1$ points of $S$, where some weights may be $0$. So for $S$ not empty the hull is the image of the compact set of all lists of $n+1$ points of $S$ and $n+1$ weights under a continuous map.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.between.false-closed-hull
+requires:
+- atom: geo.between.join
+  capability: apply
+  reason: Find the hull of a line and a point by drawing segments.
+relations:
+- relation: contrasts-with
+  target: geo.convex.caratheodory
+  reason: For a bounded set the limit can be controlled, since a bounded number of points is enough for each average.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

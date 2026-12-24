@@ -1,0 +1,50 @@
+id: x.geo.between.midpoints.solution
+kind: solution
+cluster: geo-between
+status: draft
+title: Halving again and again
+gist: Repeated halving reaches a dense set of points of each segment, and a closed set then contains all of them.
+body: |-
+  *The answer*
+
+  (a) No. The set $\mathbb Q\subseteq\mathbb R$ contains the midpoint of any two of its elements, and it is not convex.
+
+  (b) Yes.
+
+  *The argument*
+
+  *Step 1.* If $p$ and $q$ are rational, so is $\frac{p+q}2$. But $\sqrt2$ lies between $1$ and $2$ and is not in $\mathbb Q$.
+
+  *Step 2.* Let $P,Q\in M$ and $R_t=(1-t)P+tQ$. Then $R_t\in M$ for all $t=\frac j{2^k}$ with integers $k\ge0$ and $0\le j\le2^k$. Use induction on $k$. For $k=0$ the points are $P$ and $Q$. Let $t=\frac j{2^{k+1}}$. If $j$ is even, $t$ occurs already for $k$. If $j$ is odd, $R_t$ is the midpoint of the points with the parameters $\frac{(j-1)/2}{2^k}$ and $\frac{(j+1)/2}{2^k}$, and these are in $M$.
+
+  *Step 3.* Let $0\le t\le1$. For each $k$ let $j_k$ be the largest integer with $\frac{j_k}{2^k}\le t$. The numbers $\frac{j_k}{2^k}$ lie between $0$ and $1$ and converge to $t$. So the points with these parameters converge to $R_t$. They lie in $M$ by Step 2, and $M$ is closed. So $R_t\in M$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.between.midpoints
+requires:
+- atom: geo.between.convex
+  capability: apply
+  reason: Test whether a whole segment lies in the set.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $p$ and $q$ are rational, so is $\frac{p+q}2$.
+  title: A set that is not convex
+- id: s2
+  output: Let $P,Q\in M$ and $R_t=(1-t)P+tQ$.
+  title: Halving reaches all fractions with a power of 2
+- id: s3
+  output: Let $0\le t\le1$.
+  title: The limit
+  after:
+  - s2
+hypotheses:
+- hypothesis: $M$ is closed, in part (b).
+  used_in:
+  - s3

@@ -1,0 +1,65 @@
+id: x.geo.between.keep-segments.solution
+kind: solution
+cluster: geo-between
+status: draft
+title: From segments to lines
+gist: A line is what the segments on it grow into, so a map that keeps segments keeps lines.
+body: |-
+  *The answer*
+
+  (a) The map $f$ sends lines to lines. Over $\mathbb R$ and in dimension at least $2$ only affine bijections do this.
+
+  (b) No. The map $x\mapsto x^3$ of $\mathbb R$ to itself is a bijection that keeps segments, and it is not affine.
+
+  *The argument*
+
+  *Step 1.* Three points of an affine space over $\mathbb R$ lie on one line exactly when one of them lies between the other two. If they are on a line, order them by their parameters. The converse is clear, because $[P,Q]$ lies on every line that contains $P$ and $Q$.
+
+  *Step 2.* The image of the line $PQ$ is the line through $f(P)$ and $f(Q)$. For every point $R$ the following statements are equivalent, by Step 1 and the assumption on $f$: $P,Q,R$ lie on one line; one of them is between the other two; one of $f(P),f(Q),f(R)$ is between the other two; $f(P),f(Q),f(R)$ lie on one line. In the third equivalence we use that $f$ is injective: if $f(R)\in[f(P),f(Q)]=f([P,Q])$, then $R\in[P,Q]$. Since $f$ is surjective, every point of the line through $f(P)$ and $f(Q)$ is some $f(R)$.
+
+  *Step 3.* So $f$ satisfies the conditions of [[geo.affine.lines]]. The identity is the only automorphism of the field $\mathbb R$. By part (c) of this theorem $f$ is affine.
+
+  *Step 4.* In dimension $1$ the map $x\mapsto x^3$ is bijective and strictly increasing. So it sends the interval between $p$ and $q$ onto the interval between $p^3$ and $q^3$. It is not affine, since $0,1,2$ go to $0,1,8$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.between.keep-segments
+requires:
+- atom: geo.affine.lines
+  capability: apply
+  reason: Over the real numbers a bijection that sends lines to lines is affine.
+- atom: geo.between.convex
+  capability: apply
+  reason: Express that three points lie on a line by betweenness.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Three points of an affine space over $\mathbb R$ lie on one line exactly when one of them lies between
+    the other two.
+  title: Three points on a line
+- id: s2
+  output: The image of the line $PQ$ is the line through $f(P)$ and $f(Q)$.
+  title: Lines go to lines
+  after:
+  - s1
+- id: s3
+  output: So $f$ satisfies the conditions of [[geo.affine.lines]].
+  title: The map is affine
+  after:
+  - s2
+- id: s4
+  output: In dimension $1$ the map $x\mapsto x^3$ is bijective and strictly increasing.
+  title: Dimension 1
+hypotheses:
+- hypothesis: The dimension of $X$ is at least $2$.
+  used_in:
+  - s3
+- hypothesis: The field is the field of real numbers.
+  used_in:
+  - s3
+  note: It has no automorphism except the identity.

@@ -1,0 +1,57 @@
+id: geo.between.polygon.proof
+kind: proof
+cluster: geo-between
+status: draft
+title: Multiply the signs
+gist: Each crossing is a change of sign, and on the way around the changes must cancel.
+body: |-
+  *The idea*
+
+  Write $\varepsilon_i=1$ if $P_i$ lies on the one side of $H$ and $\varepsilon_i=-1$ if it lies on the other. The segment $[P_i,P_{i+1}]$ meets $H$ exactly when $\varepsilon_i\varepsilon_{i+1}=-1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $m$ be the number of segments that meet $H$. By [[geo.between.crossing]]
+  $$(-1)^m=(\varepsilon_1\varepsilon_2)(\varepsilon_2\varepsilon_3)\cdots(\varepsilon_n\varepsilon_1).$$
+  On the right every $\varepsilon_i$ occurs exactly twice. So the product is $1$, and $m$ is even.
+
+  *Step 2.* Part (b) holds. The line $\ell$ is a hyperplane of the plane. By part (a) with $n=3$ the number of the segments that it meets is even, and it is at most $3$. $\blacksquare$
+
+  *Remarks*
+
+  The proof did not use that $A,B,C$ are not on one line. The usual axiom contains this condition because it speaks of a triangle.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.between.polygon
+requires:
+- atom: geo.between.crossing
+  capability: apply
+  reason: A segment meets the hyperplane exactly when the signs at its ends are different.
+- atom: geo.between.sides
+  capability: apply
+  reason: A line in a plane is given by one affine function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Count the changes of sign
+- id: s2
+  output: Part (b) holds.
+  title: The triangle
+  after:
+  - s1
+hypotheses:
+- hypothesis: No $P_i$ lies on $H$.
+  used_in:
+  - s1
+- hypothesis: The last segment returns to $P_1$.
+  used_in:
+  - s1

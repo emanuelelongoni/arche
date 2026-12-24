@@ -1,0 +1,53 @@
+id: geo.between.images.proof
+kind: proof
+cluster: geo-between
+status: draft
+title: The map does not touch the weights
+gist: Averages go to averages with the same weights, so a condition on the weights is kept.
+body: |-
+  *The idea*
+
+  By [[geo.affine.map-averages]] an affine map carries an average to the average of the images, and the weights stay the same.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $f\bigl((1-t)P+tQ\bigr)=(1-t)f(P)+tf(Q)$. When $t$ runs through the numbers from $0$ to $1$, the left side runs through $f([P,Q])$ and the right side through $[f(P),f(Q)]$.
+
+  *Step 2.* Part (b) holds. Two points of $f(C)$ have the form $f(P)$, $f(Q)$ with $P,Q\in C$. By Step 1 the segment between them is $f([P,Q])\subseteq f(C)$. If $f(P),f(Q)\in D$ and $D$ is convex, then $f([P,Q])=[f(P),f(Q)]\subseteq D$, so $[P,Q]\subseteq f^{-1}(D)$.
+
+  *Step 3.* Part (c) holds. The points of $f(\operatorname{conv}S)$ are the points $f\bigl(\sum\lambda_iP_i\bigr)=\sum\lambda_if(P_i)$ with $P_i\in S$, $\lambda_i\ge0$ and $\sum\lambda_i=1$, by [[geo.between.hull]]. These are exactly the points of $\operatorname{conv}f(S)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.between.images
+requires:
+- atom: geo.affine.map-averages
+  capability: apply
+  reason: An affine map sends an average to the average of the images with the same weights.
+- atom: geo.between.hull
+  capability: apply
+  reason: The points of a hull are the averages with weights at least 0.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Segments go to segments
+- id: s2
+  output: Part (b) holds.
+  title: Images and inverse images
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Hulls go to hulls
+hypotheses:
+- hypothesis: $f$ is affine.
+  used_in:
+  - s1
+  - s2
+  - s3

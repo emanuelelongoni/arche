@@ -211,6 +211,8 @@ import Arche.Developments.LinearSystems.Check08
 import Arche.Developments.LinearSystems.Claim1
 import Arche.Developments.LinearSystems.Claim2
 import Arche.Developments.LinearSystems.Claim3
+import Arche.Developments.RingQuotientKillMapsOut.Check01
+import Arche.Developments.RingQuotientKillUnits.Check01
 import Arche.Developments.RingQuotientKillWhatElseIsZero.Check01
 import Arche.Developments.RingQuotientKillWhatElseIsZero.Check02
 import Arche.Developments.RingQuotientKillWhatElseIsZero.Check03

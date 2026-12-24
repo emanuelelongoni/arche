@@ -1,0 +1,37 @@
+id: logic.lambda.set-model
+kind: statement
+cluster: logic-lambda
+status: draft
+title: Dependent types have a model in sets
+gist: If types are read as sets and elements as members, all rules are correct, so the system cannot prove a false
+  equation.
+body: |-
+  Consider the system of [[logic.lambda.dependent-types]]. Read types and terms as follows, for given values of the variables:
+
+  - $\prod_{x:A}B(x)$ is the set of all functions $f$ on the set $A$ with $f(x)\in B(x)$ for all $x\in A$, and $\lambda$ and application have their usual meaning;
+  - $\sum_{x:A}B(x)$ is the set of all pairs $(x,y)$ with $x\in A$ and $y\in B(x)$;
+  - $a=_Aa'$ is the set $\{\varnothing\}$ if $a$ and $a'$ are the same element, and otherwise the empty set, and $\operatorname{refl}_a$ is $\varnothing$;
+  - $J(d,q)$ is the value of $d$ at the common value of $a$ and $a'$;
+  - $\mathsf N$ is $\mathbb N$, and $\operatorname{rec}$ is recursion;
+  - $\bot$ is the empty set, and $\mathsf U$ is the smallest set that contains $\varnothing$ and $\mathbb N$, that contains with a set $A$ and a family of sets $B(x)\in\mathsf U$ for $x\in A$ also the sets for $\prod$ and $\sum$, and with $A\in\mathsf U$ and $a,a'\in A$ also the set for $a=_Aa'$.
+
+  (a) All rules are correct: if $a:A$ can be derived in a context, then for all values of the variables in the sets of their types the value of $a$ is an element of the value of $A$. If $A\equiv A'$ or $a\equiv a':A$ can be derived, the values are equal.
+
+  (b) There is no term without free variables of the type $\bot$, nor of the type $0=_{\mathsf N}s\,0$. But there is one of the type $(0=_{\mathsf N}s\,0)\to\bot$.
+
+  (c) In this model every two proofs of the same equation are equal, and functions with the same values are equal.
+
+  *What is assumed*
+
+  The set $\mathsf U$ exists if there is a set $V$ that contains $\varnothing$ and $\mathbb N$ and is closed under the operations named. For this one assumes an uncountable strongly inaccessible cardinal $\kappa$, and takes for $V$ the sets of rank smaller than $\kappa$. Without the type $\mathsf U$ this assumption is not needed.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.dependent-types
+  capability: read
+  reason: Use the rules of the system.
+parts:
+- id: what-is-assumed
+  title: What is assumed

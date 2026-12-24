@@ -1,0 +1,69 @@
+id: logic.diagonal.register-machine.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Build large programs from small ones
+gist: Copying, clearing and repeating are short programs, and with them the three constructions of computable functions
+  can be imitated.
+body: |-
+  *The idea*
+
+  A machine can use as many registers as it likes. So a small program can be put into a larger one if one first copies its arguments to fresh registers and afterwards clears what it has left behind.
+
+  *The argument*
+
+  *Step 1.* The following can be done by programs, for different registers: set $R_i$ to $0$; copy $R_i$ to $R_j$ without changing $R_i$, with the help of an empty register $H$. For the first subtract $1$ until $R_i$ is $0$. For the second first clear $R_j$. Then subtract $1$ from $R_i$ and add $1$ to $R_j$ and to $H$ until $R_i$ is $0$, and finally subtract $1$ from $H$ and add $1$ to $R_i$ until $H$ is $0$. Programs are joined by letting the last line of the first one lead to the first line of the second one. A jump to $a$ without a change of a register is made by adding $1$ to a register and subtracting it again. In a line $R_j-1\to a\mid b$ where the same line is wanted in both cases, such a jump is used for one of them. If a machine computes $f$, there is one that computes $f$, does not change $R_1,\ldots,R_n$, and leaves all registers except $R_1,\ldots,R_{n+1}$ empty: copy the arguments to new registers, let the old program run there, copy the result to $R_{n+1}$ and clear all other registers.
+
+  *Step 2.* The functions $0$, $n\mapsto n+1$ and the projections are computed by register machines, and with $g$ and $h_1,\ldots,h_m$ also $g(h_1(x),\ldots,h_m(x))$. For the first functions copy an argument or nothing to the result and add $1$ if necessary. For the composition compute $h_1(x),\ldots,h_m(x)$ one after the other into separate registers, by clean programs that work in their own registers, and then compute $g$ of these values. If one of the values is not defined, the machine does not stop.
+
+  *Step 3.* With $g$ and $h$ the functions that arise by primitive recursion and by search are computed by register machines. Let $f(x,0)=g(x)$ and $f(x,n+1)=h(x,n,f(x,n))$. The machine computes $u=g(x)$, sets $i=0$, and copies $n$ to a register $C$. While $C>0$ it subtracts $1$ from $C$, computes $h(x,i,u)$, puts the result into $u$, and adds $1$ to $i$. At the end $u=f(x,n)$. For the search for the least $n$ with $g(x,n)=0$ it sets $i=0$ and computes $g(x,i)$. If the result is $0$, it stops with the value $i$, and otherwise it adds $1$ to $i$ and repeats. If $g(x,i)$ is not defined for some $i$ that is reached, or if no $n$ is found, it does not stop, as required.
+
+  *Step 4.* The second claim holds. By [[logic.diagonal.listable]] $S$ is the domain of a computable partial function, and by the steps before there is a machine that computes it. It stops exactly for the $x$ in this domain. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.diagonal.register-machine
+requires:
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: Follow the constructions from which all computable functions arise.
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: Write a listable set as a domain.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'The following can be done by programs, for different registers: set $R_i$ to $0$; copy $R_i$ to $R_j$
+    without changing $R_i$, with the help of an empty register $H$.'
+  title: Clean programs
+- id: s2
+  output: The functions $0$, $n\mapsto n+1$ and the projections are computed by register machines, and with $g$
+    and $h_1,\ldots,h_m$ also $g(h_1(x),\ldots,h_m(x))$.
+  title: The first functions and composition
+  after:
+  - s1
+- id: s3
+  output: With $g$ and $h$ the functions that arise by primitive recursion and by search are computed by register
+    machines.
+  title: Primitive recursion and search
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The second claim holds.
+  title: Listable sets
+  after:
+  - s3
+hypotheses:
+- hypothesis: f is computable
+  used_in:
+  - s2
+  - s3
+- hypothesis: S is listable
+  used_in:
+  - s4

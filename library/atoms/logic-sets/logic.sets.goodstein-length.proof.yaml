@@ -1,0 +1,109 @@
+id: logic.sets.goodstein-length.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: Subtracting one is taking the next smaller ordinal
+gist: Among the ordinals with small factors the numbers in base b+1 appear in their usual order, so a step of the
+  sequence is a step down in this list.
+body: |-
+  *The idea*
+
+  Replace the base by $\omega$ in each member of the sequence. Raising the base does not change the ordinal. Subtracting $1$ makes it smaller, but only by as much as necessary: the new ordinal is the largest one below the old one whose factors fit into the new base. So the sequence is determined by the ordinal and the base alone.
+
+  *The argument*
+
+  *Step 1.* Let $c\ge2$. The map $v_c$ is a bijection from the set $O_c$ of all $\alpha<\varepsilon_0$ with $C(\alpha)<c$ to $\mathbb N$, and it preserves the order. Every $\alpha<\varepsilon_0$ has a finite expression, because its exponents are smaller than $\alpha$. The hereditary expression in base $c$ gives for each number exactly one element of $O_c$. Two different ordinals are compared at the first difference of their normal forms: the larger exponent decides, then the larger factor, then the existence of a further member. Two numbers in base $c$ are compared by the same rule, because all factors are smaller than $c$. By induction on the expressions $v_c$ preserves the order of the exponents. So it preserves the order.
+
+  *Step 2.* Part (a) holds. The set $O_{b+1}$ contains for each $\alpha<\varepsilon_0$ a larger element: the ordinals $\omega,\omega^\omega,\ldots$ belong to it. By the first step $O_{b+1}$ is ordered like $\mathbb N$. So the set of its members smaller than $\alpha$ is finite, and it contains $0$ if $\alpha>0$. It has a greatest element. The function $E$ is defined by recursion on $\alpha$, because $P_b(\alpha)<\alpha$.
+
+  *Step 3.* Part (b) holds. Let $n_0,n_1,\ldots$ be the sequence, and let $\alpha_k\in O_{k+2}$ with $v_{k+2}(\alpha_k)=n_k$. So $\alpha_0=o(n_0)$. If $n_k>0$, then $n_k[k+2]=v_{k+3}(\alpha_k)$, and $\alpha_{k+1}$ is the element of $O_{k+3}$ that belongs to the number $v_{k+3}(\alpha_k)-1$. By the first step this is the greatest element of $O_{k+3}$ that is smaller than $\alpha_k$. So $\alpha_{k+1}=P_{k+2}(\alpha_k)$ and $E(\alpha_k,k+2)=E(\alpha_{k+1},k+3)$. If $n_k=0$, then $\alpha_k=0$ and $E(\alpha_0,2)=E(0,k+2)=k+2$.
+
+  *Step 4.* Part (c) holds. If $0<\beta\le\alpha$, then $P_b(\beta)\le P_b(\alpha)$. By induction on $\alpha$, for all $\beta$ and $b$ at the same time, $E(\beta,b)=E(P_b(\beta),b+1)\le E(P_b(\alpha),b+1)=E(\alpha,b)$. For $\beta=0<\alpha$ we have $E(0,b)=b<b+1\le E(P_b(\alpha),b+1)$, where $E(\gamma,c)\ge c$ holds by induction. We show the first claim by induction on $\alpha$. For $\alpha=0$ it says $b<b+1$. For $\alpha>0$ we have $P_b(\alpha)\le P_{b+1}(\alpha)$, and
+  $$E(\alpha,b)=E(P_b(\alpha),b+1)<E(P_b(\alpha),b+2)\le E(P_{b+1}(\alpha),b+2)=E(\alpha,b+1).$$
+  If $\beta<\alpha$ and $C(\beta)\le b$, then $\beta\le P_b(\alpha)$, and $E(\beta,b+1)\le E(P_b(\alpha),b+1)=E(\alpha,b)$.
+
+  *Step 5.* Part (d) holds. We use induction on $\alpha$. For $\alpha=0$ both sides are $E(\beta,b)$. Let $\alpha>0$ and $\alpha'=P_b(\alpha)$. The normal form of $\beta+\alpha$ consists of those of $\beta$ and $\alpha$, where the factors are added if the last exponent of $\beta$ is the first one of $\alpha$. The first exponent of $\alpha'$ is not larger than that of $\alpha$, and if it is the same, its factor is not larger. So $C(\beta+\alpha')\le b$, and $\beta$ and $\alpha'$ satisfy the condition on the exponents. As $\beta+\alpha'<\beta+\alpha$, part (c) and the induction hypothesis give
+  $$E(\beta+\alpha,b)\ge E(\beta+\alpha',b+1)\ge E(\beta,E(\alpha',b+1))=E(\beta,E(\alpha,b)).$$
+
+  *Step 6.* If $b\ge2$ and $C(\alpha)<b$, then $E(\alpha,b)\ge b+v_b(\alpha)$. More generally, if $\alpha>0$ and $C(\alpha)\le b$, then $E(\alpha,b)\ge b+v_{b+1}(\alpha)$. We prove the second claim by induction on $\alpha$. By the first step $v_{b+1}(P_b(\alpha))=v_{b+1}(\alpha)-1$. If $P_b(\alpha)=0$, this is $0$, and $E(\alpha,b)=b+1=b+v_{b+1}(\alpha)$. Otherwise the induction hypothesis for $P_b(\alpha)$ and $b+1$ gives
+  $$E(\alpha,b)=E(P_b(\alpha),b+1)\ge b+1+v_{b+2}(P_b(\alpha))\ge b+1+v_{b+1}(P_b(\alpha))=b+v_{b+1}(\alpha).$$
+  The first claim follows for $\alpha>0$, since $v_{b+1}(\alpha)\ge v_b(\alpha)$, and it is clear for $\alpha=0$.
+
+  *Step 7.* Part (e) holds. Let $\tau_0=1$ and $\tau_{j+1}=\omega^{\tau_j}$. Let $t_j=v_2(\tau_j)$ and $u_j=v_3(\tau_j)$. So $t_0=u_0=1$, $t_{j+1}=2^{t_j}$ and $u_{j+1}=3^{u_j}$. For $j\ge2$ we have $u_j\ge t_{j+1}+t_j$: for $j=2$ this is $27\ge16+4$, and from $j$ to $j+1$ we get $u_{j+1}\ge3^{t_{j+1}}\ge2\cdot2^{t_{j+1}}=2t_{j+2}\ge t_{j+2}+t_{j+1}$, because $t_{j+1}\ge2$. Let $j\ge2$ and
+  $$n=t_{j+1}+t_j,\qquad\text{so}\qquad o(n)=\tau_{j+1}+\tau_j.$$
+  By the sixth step $E(\tau_j,2)\ge2+u_j>n$. By (d) and (c)
+  $$E(o(n),2)\ge E(\tau_{j+1},E(\tau_j,2))\ge E(\tau_{j+1},n+2).$$
+  Let $\beta<\varepsilon_0$ be given. Choose $j$ so large that $\tau_{j+1}>\beta$ and $n\ge C(\beta)$. Then (c) gives $E(\tau_{j+1},n+2)\ge E(\beta,n+3)\ge E(\beta,n)+3$. So by (b) the sequence that starts with $n$ needs $E(o(n),2)-2>E(\beta,n)$ steps. There are infinitely many such $j$. $\blacksquare$
+
+  *Remarks*
+
+  For $n=4$ we have $o(4)=\omega^\omega$, and the number of steps is $3\cdot2^{402653211}-3$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.sets.goodstein-length
+requires:
+- atom: logic.sets.normal-form
+  capability: apply
+  reason: Compare two ordinals by the first difference of their normal forms.
+- atom: logic.sets.ordinals
+  capability: apply
+  reason: Use that every nonempty set of ordinals has a smallest element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $c\ge2$.
+  title: Numbers and ordinals with small factors
+- id: s2
+  output: Part (a) holds.
+  title: Part (a)
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Part (c)
+  after:
+  - s2
+- id: s5
+  output: Part (d) holds.
+  title: Part (d)
+  after:
+  - s4
+- id: s6
+  output: If $b\ge2$ and $C(\alpha)<b$, then $E(\alpha,b)\ge b+v_b(\alpha)$.
+  title: The number of steps is at least the number itself
+  after:
+  - s1
+  - s4
+- id: s7
+  output: Part (e) holds.
+  title: Part (e)
+  after:
+  - s3
+  - s4
+  - s5
+  - s6
+hypotheses:
+- hypothesis: all ordinals are smaller than ε₀
+  used_in:
+  - s1
+  - s2
+- hypothesis: C(β+α) ≤ b
+  used_in:
+  - s5
+- hypothesis: the exponents of β are at least as large as those of α
+  used_in:
+  - s5

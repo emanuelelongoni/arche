@@ -1,0 +1,55 @@
+id: logic.diagonal.post-grammars.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Write down the tiles after the row
+gist: A grammar can produce a row of words together with the list of the tiles used, read backwards.
+body: |-
+  *The idea*
+
+  A context-free grammar can build a word from outside to inside and so keep two ends of it in agreement. On the left end we write the words of the tiles, on the right end their numbers.
+
+  *The argument*
+
+  Let $(u_1,v_1),\ldots,(u_n,v_n)$ be a correspondence problem over $\{0,1\}$, and let $c_1,\ldots,c_n$ be new letters.
+
+  *Step 1.* The grammar with the variable $U$ and the rules $U\to u_iUc_i$ and $U\to u_ic_i$ for $1\le i\le n$ produces exactly the words
+  $$u_{i_1}u_{i_2}\cdots u_{i_m}\,c_{i_m}\cdots c_{i_2}c_{i_1}\qquad(m\ge1),$$
+  and each of them has only one derivation tree. The first claim is clear from the rules. The letters $c$ at the end determine the sequence $i_1,\ldots,i_m$. The rule used first is the one with $c_{i_1}$, and it is $U\to u_{i_1}c_{i_1}$ exactly if $m=1$. So the derivation is determined step by step.
+
+  *Step 2.* Part (a) holds. Take in the same way the grammar with the variable $V$ and the words $v_i$. A word that belongs to both languages has a certain sequence $i_1,\ldots,i_m$ at its end, and then $u_{i_1}\cdots u_{i_m}=v_{i_1}\cdots v_{i_m}$. Conversely every solution gives a common word. So an algorithm for (a) would decide all correspondence problems over $\{0,1\}$, against [[logic.diagonal.post]].
+
+  *Step 3.* Part (b) holds. Consider the grammar with the variables $S,U,V$, the beginning $S$, the rules $S\to U$ and $S\to V$ and all the rules for $U$ and $V$. By the first step a word has at most one derivation tree that begins with $S\to U$ and at most one that begins with $S\to V$. So the grammar is ambiguous exactly if some word is produced in both ways, and this holds exactly if the correspondence problem has a solution. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.diagonal.post-grammars
+requires:
+- atom: logic.diagonal.post
+  capability: apply
+  reason: Translate a correspondence problem into two grammars.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The grammar with the variable $U$ and the rules $U\to u_iUc_i$ and $U\to u_ic_i$ for $1\le i\le n$ produces
+    exactly the words $u_{i_1}u_{i_2}\cdots u_{i_m}\,c_{i_m}\cdots c_{i_2}c_{i_1}\qquad(m\ge1)$.
+  title: A grammar for one row
+- id: s2
+  output: Part (a) holds.
+  title: Part (a)
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s1
+hypotheses:
+- hypothesis: the grammars are context-free
+  used_in:
+  - s1

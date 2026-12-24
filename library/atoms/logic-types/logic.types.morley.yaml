@@ -1,0 +1,35 @@
+id: logic.types.morley
+kind: statement
+cluster: logic-types
+status: draft
+title: Morley's theorem on categoricity
+gist: If a countable theory has only one model of one uncountable size, it has only one model of every uncountable
+  size.
+body: |-
+  A theory $T$ is *categorical* in an infinite cardinal $\kappa$ if it has a model with $\kappa$ elements and any two such models are isomorphic.
+
+  (Morley) Let $T$ be a complete theory in a countable language that has infinite models. If $T$ is categorical in one uncountable cardinal, then it is categorical in every uncountable cardinal.
+
+  *What is quoted*
+
+  The theorem is quoted here without proof. For strongly minimal theories it is proved in [[logic.types.strongly-minimal]]. The proof of Baldwin and Lachlan reduces the general case to a similar situation. If $T$ is categorical in an uncountable cardinal, there is in the smallest model of $T$ a definable set, given by a formula with parameters, that is strongly minimal in the sense that each of its definable subsets is finite or has a finite complement in it, in all larger models too. Each model is determined by the dimension of this set, and in an uncountable model of size $\kappa$ this dimension is $\kappa$.
+
+  *The countable cardinal is different*
+
+  The theory of dense orders without ends is categorical in $\aleph_0$ and in no uncountable cardinal: the orders $\mathbb R$ and $\mathbb R$ followed by a copy of $\mathbb Q$ are not isomorphic, since only in the second one there is a nonempty open interval with countably many elements. The theory $ACF_0$ is categorical in all uncountable cardinals and not in $\aleph_0$. An infinite set without further structure is categorical in all infinite cardinals. The theory of $(\mathbb N,+,\cdot)$ is categorical in none.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.types.strongly-minimal
+  capability: read
+  reason: Know the class of theories for which the theorem is proved by a dimension.
+- atom: logic.models.lowenheim-skolem
+  capability: read
+  reason: Know that models of all infinite sizes exist.
+parts:
+- id: what-is-quoted
+  title: What is quoted
+- id: the-countable-cardinal-is-different
+  title: The countable cardinal is different

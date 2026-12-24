@@ -1,0 +1,39 @@
+id: logic.lambda.eg-dependent-types
+kind: example
+cluster: logic-lambda
+status: draft
+title: Three small proofs that are programs
+gist: Symmetry of equality, the law 0+n = n and a principle of choice are written as terms, and each is checked
+  by the typing rules.
+body: |-
+  *Equality is symmetric and is respected by functions*
+
+  Let $q:a=_Aa'$. We want an element of $a'=_Aa$. Take $C(x,y,q)=(y=_Ax)$. For $y=x$ and $q=\operatorname{refl}_x$ this type is $x=_Ax$, and it has the element $d(x)=\operatorname{refl}_x$. So $J(d,q):a'=_Aa$.
+
+  Let also $f:A\to B$. With $C(x,y,q)=(f\,x=_Bf\,y)$ and $d(x)=\operatorname{refl}_{f\,x}$ we get an element $\operatorname{ap}_f(q)=J(d,q)$ of the type $f\,a=_Bf\,a'$.
+
+  *Adding zero on the left*
+
+  Define $m+n=\operatorname{rec}(m,e,n)$ with $e(k,u)=s\,u$. So $m+0\equiv m$ and $m+s\,n\equiv s(m+n)$. The equation $n+0=n$ holds by computation, and $\operatorname{refl}_n$ is a proof. The equation $0+n=n$ does not, because the computation of $0+n$ cannot start for a variable $n$. We use the rule for $\mathsf N$ with $C(n)=(0+n=_{\mathsf N}n)$. For $n=0$ the element $\operatorname{refl}_0$ has the type $C(0)$, since $0+0\equiv0$. If $u:0+n=n$, then $\operatorname{ap}_s(u):s(0+n)=s\,n$, and this type is the same as $0+s\,n=s\,n$ by computation. So
+  $$\lambda n.\operatorname{rec}(\operatorname{refl}_0,\,(n,u)\mapsto\operatorname{ap}_s(u),\,n)\ :\ \prod_{n:\mathsf N}0+n=_{\mathsf N}n.$$
+
+  *Choice*
+
+  Let $R(x,y)$ be a type for $x:A$ and $y:B$. From $h:\prod_{x:A}\sum_{y:B}R(x,y)$ we get the function $f=\lambda x.\pi_1(h\,x)$ and the proofs $\lambda x.\pi_2(h\,x)$ of $R(x,f\,x)$. So
+  $$\bigl(\lambda x.\pi_1(h\,x),\ \lambda x.\pi_2(h\,x)\bigr)\ :\ \sum_{f:A\to B}\ \prod_{x:A}R(x,f\,x).$$
+  Here the type of the second member is $\prod_{x:A}R(x,(\lambda x.\pi_1(h\,x))\,x)$, which is equal by computation to $\prod_{x:A}R(x,\pi_1(h\,x))$. This does not prove the axiom of choice of set theory. The assumption is stronger here: $h$ already contains an example for each $x$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.dependent-types
+  capability: apply
+  reason: Use the rules for functions, pairs, equations and numbers.
+parts:
+- id: equality-is-symmetric-and-is-respected-by-functions
+  title: Equality is symmetric and is respected by functions
+- id: adding-zero-on-the-left
+  title: Adding zero on the left
+- id: choice
+  title: Choice

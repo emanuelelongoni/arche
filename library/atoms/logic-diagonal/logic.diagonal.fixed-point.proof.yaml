@@ -1,0 +1,46 @@
+id: logic.diagonal.fixed-point.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Insert a formula into itself
+gist: The sentence is obtained by applying a formula about inserting to its own number.
+body: |-
+  *The idea*
+
+  "Insert the number of this formula into this formula" is a description of a sentence. If the formula says "the sentence described has the property $B$", then the sentence described says this about itself.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. It is enough to show for each function symbol $f$ that $\mathrm{PA}\vdash f(\overline n_1,\ldots,\overline n_k)=\overline m$, where $m$ is the value. Then the claim follows for all terms from the inside to the outside, with the axioms of equality. We use induction on the way in which $f$ is built. For $0$, $S$ and the projections it is a defining equation or $x=x$. For a composition insert the values one after the other. Let $f$ be defined by $f(x,0)=g(x)$ and $f(x,Sy)=h(x,y,f(x,y))$. We show the claim for $f(\overline n,\overline j)$ by induction on $j$: it follows from the claims for $g$ and for $h$ and from the claim for $j-1$. If two terms have the same value $n$, both are provably equal to $\overline n$, so they are provably equal.
+
+  *Step 2.* Part (b) holds. Let $\operatorname{sub}$ be the symbol of the primitive recursive function that sends the number of a formula $A(x)$ and a number $n$ to the number of $A(\overline n)$. Let $D(x)$ be the formula $B(\operatorname{sub}(x,x))$, let $d$ be its number, and let $G$ be the sentence $D(\overline d)$, which is $B(\operatorname{sub}(\overline d,\overline d))$. The value of the term $\operatorname{sub}(\overline d,\overline d)$ is the number of $D(\overline d)$, which is $G$. By (a) $\mathrm{PA}\vdash\operatorname{sub}(\overline d,\overline d)=\ulcorner G\urcorner$. With the axioms of equality $\mathrm{PA}\vdash B(\operatorname{sub}(\overline d,\overline d))\leftrightarrow B(\ulcorner G\urcorner)$. The left side is $G$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.diagonal.fixed-point
+requires:
+- atom: logic.proof-theory.arithmetic
+  capability: apply
+  reason: Compute with the defining equations of the function symbols.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Part (a)
+- id: s2
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s1
+hypotheses:
+- hypothesis: B has at most one free variable
+  used_in:
+  - s2
+- hypothesis: inserting a numeral is a primitive recursive operation on numbers
+  used_in:
+  - s2

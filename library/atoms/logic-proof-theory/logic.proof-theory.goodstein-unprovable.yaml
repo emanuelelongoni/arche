@@ -1,0 +1,25 @@
+id: logic.proof-theory.goodstein-unprovable
+kind: statement
+cluster: logic-proof-theory
+status: draft
+title: Goodstein's theorem cannot be proved in Peano arithmetic
+gist: A true statement about whole numbers, whose proof uses ordinals, has no proof by ordinary induction.
+body: |-
+  Let $g$ be a symbol for a primitive recursive function such that $g(x,y)=0$ holds exactly if Goodstein's sequence that starts with $x$ has reached $0$ at or before the member with the index $y$. By [[logic.sets.goodstein]] the sentence
+  $$\forall x\,\exists y\ g(x,y)=0$$
+  is true in $\mathbb N$.
+
+  (Kirby and Paris) This sentence cannot be proved in $\mathrm{PA}$.
+
+  But for each single $n$ the sentence $\exists y\ g(\overline n,y)=0$ can be proved in $\mathrm{PA}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.arithmetic
+  capability: read
+  reason: Use the theory and its formulas.
+- atom: logic.sets.goodstein
+  capability: read
+  reason: Know the statement and that it is true.

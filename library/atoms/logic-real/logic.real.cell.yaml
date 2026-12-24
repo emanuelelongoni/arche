@@ -1,0 +1,30 @@
+id: logic.real.cell
+kind: definition
+cluster: logic-real
+status: draft
+title: Cells
+gist: A cell is a set that is built coordinate by coordinate from graphs and from strips between graphs.
+body: |-
+  Let $R$ be a real closed field, for example $\mathbb R$. A set $A\subseteq R^n$ is *semialgebraic* if it is defined by a formula in the language of ordered fields with constants from $R$. By [[logic.real.elimination]] this means that $A$ is a finite union of sets of the form
+  $$\{x\in R^n:p(x)=0,\ q_1(x)>0,\ldots,q_k(x)>0\}$$
+  with polynomials $p,q_1,\ldots,q_k$ over $R$. A function is semialgebraic if its graph is.
+
+  *Cells* in $R^n$ are defined by recursion on $n$. The only cell in $R^0$ is $R^0$, which is one point. Let $C$ be a cell in $R^n$, and let $\xi,\eta:C\to R$ be continuous semialgebraic functions with $\xi(y)<\eta(y)$ for all $y\in C$. The cells in $R^{n+1}$ over $C$ are
+
+  - the graph $\{(y,x):y\in C,\ x=\xi(y)\}$,
+  - the strip $\{(y,x):y\in C,\ \xi(y)<x<\eta(y)\}$, where also $\xi=-\infty$ and $\eta=\infty$ are allowed.
+
+  A *cell decomposition* of $R^n$ is a partition of $R^n$ into finitely many cells, such that for $n\ge1$ the images of these cells under $(x_1,\ldots,x_n)\mapsto(x_1,\ldots,x_{n-1})$ form a cell decomposition of $R^{n-1}$. In particular two of these images are equal or disjoint.
+
+  For $n=1$ the cells are the points and the open intervals, where intervals may be unbounded.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.real.elimination
+  capability: read
+  reason: Use formulas and their description by polynomials.
+- atom: logic.real.closed
+  capability: read
+  reason: Use ordered fields that behave like the real numbers.

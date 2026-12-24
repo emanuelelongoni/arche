@@ -1,0 +1,27 @@
+id: logic.diagonal.post
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Post's correspondence problem
+gist: No procedure decides whether tiles with a word above and a word below can be laid in a row so that both rows
+  read the same.
+body: |-
+  A *correspondence problem* is a finite list of pairs $(u_1,v_1),\ldots,(u_n,v_n)$ of words over a finite alphabet. A *solution* is a finite sequence $i_1,\ldots,i_m$ of numbers from $1$ to $n$ with $m\ge1$ and
+  $$u_{i_1}u_{i_2}\cdots u_{i_m}=v_{i_1}v_{i_2}\cdots v_{i_m}.$$
+
+  (Post) There is no algorithm that decides for every correspondence problem over the alphabet $\{0,1\}$ whether it has a solution.
+
+  *An example*
+
+  The pairs $(1,111)$, $(10111,10)$, $(10,0)$ have the solution $2,1,1,3$: both rows give $101111110$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.rewriting
+  capability: read
+  reason: Know that rewriting of words cannot be decided.
+parts:
+- id: an-example
+  title: An example

@@ -1,0 +1,108 @@
+id: logic.types.strongly-minimal.proof
+kind: proof
+cluster: logic-types
+status: draft
+title: The same argument as for vector spaces
+gist: An element outside the algebraic closure has only one possible description, so independent elements can be
+  mapped to independent elements.
+body: |-
+  *The idea*
+
+  A vector that does not lie in a subspace has no special property over this subspace. In a strongly minimal theory the elements outside $\operatorname{acl}(A)$ behave in the same way: a formula with parameters in $A$ holds either for all of them or for none.
+
+  *The argument*
+
+  Let $M$ be a model of $T$. We write $\exists^{\le n}x$ and $\exists^{>n}x$ for "at most $n$" and "more than $n$ elements $x$". These are formulas.
+
+  *Step 1.* If $c\in\operatorname{acl}(A)$, there are a formula $\varphi(x,y)$, a tuple $a$ in $A$ and $n\ge1$ such that $c\in\varphi(M,a)$ and $|\varphi(M,a')|\le n$ for every tuple $a'$ in $M$. By definition there are $\psi$ and $a$ with $c\in\psi(M,a)$, where this set has a finite number $n$ of elements. Let $\varphi(x,y)$ be $\psi(x,y)\wedge\exists^{\le n}z\,\psi(z,y)$. We also note that $\operatorname{acl}(\operatorname{acl}(A))=\operatorname{acl}(A)$. For let $c\in\varphi(M,d_1,\ldots,d_m)$ with $\varphi$ bounded by $n$ as above and $d_i\in\theta_i(M,a)$, where the sets $\theta_i(M,a)$ are finite and $a$ is a tuple in $A$. Then $c$ lies in the set of all $x$ for which there are $y_1,\ldots,y_m$ with $\theta_i(y_i,a)$ and $\varphi(x,y_1,\ldots,y_m)$. This set is finite and defined with $a$.
+
+  *Step 2.* Part (a) holds. Let $c\in\operatorname{acl}(A\cup\{b\})$ and $c\notin\operatorname{acl}(A)$. By the first step there are a formula $\varphi(x,y)$ with parameters in $A$ and $n$ with $M\models\varphi(c,b)$ and $|\varphi(M,b')|\le n$ for all $b'\in M$. If $\{y:\varphi(c,y)\}$ is finite, then $b\in\operatorname{acl}(A\cup\{c\})$. Suppose it is not. Then its complement has a finite number $l$ of elements. Let $\chi(x)$ be the formula $\exists^{\le l}y\,\neg\varphi(x,y)$. It has parameters in $A$ and holds for $c$. As $c\notin\operatorname{acl}(A)$, the set $\chi(M)$ is infinite. Choose different $x_0,\ldots,x_n$ in it. Each of the sets $\{y:\varphi(x_i,y)\}$ leaves out at most $l$ elements of the infinite set $M$. So there is $b'$ in all of them, and $x_0,\ldots,x_n\in\varphi(M,b')$. This contradicts the bound $n$.
+
+  *Step 3.* Part (b) holds. By Zorn's lemma there is a maximal independent set $B$, because a set is independent if all its finite subsets are. If $c\notin\operatorname{acl}(B)$, then $B\cup\{c\}$ is independent: if $b\in\operatorname{acl}((B\setminus\{b\})\cup\{c\})$ for some $b\in B$, then by (a) $c\in\operatorname{acl}(B)$. So $B$ is a basis. Let $B'$ be another basis. Suppose first that $B$ is finite. We show $|B'|\le|B|$ by exchanging. Let $b_1,\ldots,b_r$ be the elements of $B$, and let $c_1,\ldots,c_s$ be different elements of $B'$. We claim that for each $j\le\min(r,s)$, after a new numbering of the $b_i$, the closure of $c_1,\ldots,c_j,b_{j+1},\ldots,b_r$ is $M$. For $j=0$ this is clear. If it holds for $j<\min(r,s)$, choose the least $i$ with $c_{j+1}\in\operatorname{acl}(c_1,\ldots,c_j,b_{j+1},\ldots,b_i)$. Then $i>j$, since $B'$ is independent. By (a) $b_i\in\operatorname{acl}(c_1,\ldots,c_{j+1},b_{j+1},\ldots,b_{i-1})$. So $b_i$ can be replaced by $c_{j+1}$. If $s>r$, the claim for $j=r$ gives $c_{r+1}\in\operatorname{acl}(c_1,\ldots,c_r)$, a contradiction. So $s\le r$. By symmetry both bases have the same number of elements if one of them is finite. If both are infinite, each $b\in B$ lies in the closure of a finite set $F_b\subseteq B'$. The closure of $\bigcup_bF_b$ is $M$, so $\bigcup_bF_b=B'$ by the independence of $B'$. So $|B'|\le|B|\cdot\aleph_0=|B|$, and by symmetry $|B|=|B'|$.
+
+  *Step 4.* Let $N$ be a second model, let $b_1,\ldots,b_n\in M$ be different and independent, and let $b_1',\ldots,b_n'\in N$ be so too. Then the same formulas hold for $(b_1,\ldots,b_n)$ in $M$ and for $(b_1',\ldots,b_n')$ in $N$. We use induction on $n$. For $n=0$ this holds because $T$ is complete. Let it hold for $n$, and let $\varphi(x_1,\ldots,x_{n+1})$ be a formula. As $b_{n+1}\notin\operatorname{acl}(b_1,\ldots,b_n)$, the formula $\varphi(b_1,\ldots,b_{n+1})$ holds exactly if the set $\varphi(b_1,\ldots,b_n,M)$ is infinite, because either this set or its complement is finite and does not contain $b_{n+1}$. The set is infinite exactly if for some $l$ the formula $\exists^{\le l}y\,\neg\varphi(x_1,\ldots,x_n,y)$ holds for $(b_1,\ldots,b_n)$. By the induction hypothesis this holds for the same $l$ in $N$. There the same reasoning applies.
+
+  *Step 5.* Let $f:A\to N$ with $A\subseteq M$ be *elementary*, which means that for all formulas $\varphi$ and tuples $a$ in $A$ we have $M\models\varphi(a)$ exactly if $N\models\varphi(f(a))$. If $c\in\operatorname{acl}(A)$, then $f$ can be extended to an elementary map on $A\cup\{c\}$. Among the finite sets $\varphi(M,a)$ with $a$ in $A$ that contain $c$ choose one with the smallest number $n$ of elements. Since $f$ is elementary, $\varphi(N,f(a))$ has $n$ elements too. Let $d$ be one of them. We put $f(c)=d$. Let $\psi(x,a')$ be a formula with parameters in $A$ that holds for $c$. As $n$ is smallest, $\varphi(M,a)\cap\psi(M,a')=\varphi(M,a)$. So all elements of $\varphi(N,f(a))$ satisfy $\psi(x,f(a'))$, and $N\models\psi(d,f(a'))$. The same holds for $\neg\psi$. So the extended map is elementary.
+
+  *Step 6.* Part (c) holds. Let $B$ and $B'$ be bases of $M$ and $N$ with a bijection $f:B\to B'$. By the fourth step $f$ is elementary. By Zorn's lemma there is a maximal elementary map $g:A\to N$ that extends $f$. By the fifth step $A\supseteq\operatorname{acl}(B)=M$. Then $g$ is injective, it preserves the symbols of the language, and it remains to show that it is surjective. Let $d\in N$. As $B'$ is a basis, $d\in\varphi(N,f(b))$ for a formula $\varphi$ and a tuple $b$ in $B$, where this set has a finite number $n$ of elements. As $g$ is elementary, $\varphi(M,b)$ has $n$ elements, and $g$ maps them to $n$ different elements of $\varphi(N,f(b))$. So $d$ is a value of $g$.
+
+  *Step 7.* Part (d) holds. A model with $\kappa$ elements exists by [[logic.models.lowenheim-skolem]]. Let $M$ be one, and let $B$ be a basis of $M$. There are only countably many formulas, and each gives finitely many elements for each finite tuple of parameters. So $\kappa=|\operatorname{acl}(B)|\le\max(|B|,\aleph_0)$, where the case of a finite or countable $B$ uses [[set.size.countable-union]]. As $\kappa$ is uncountable, $|B|=\kappa$. So all models with $\kappa$ elements have the dimension $\kappa$, and (c) applies. $\blacksquare$
+
+  *Remarks*
+
+  The countable models of $T$ need not be isomorphic. They have the dimensions $0,1,2,\ldots,\aleph_0$, as far as these occur. For $ACF_0$ all of them occur.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.types.strongly-minimal
+requires:
+- atom: logic.models.lowenheim-skolem
+  capability: apply
+  reason: Obtain a model of every infinite cardinality.
+- atom: set.size.countable-union
+  capability: apply
+  reason: Bound the number of elements that are algebraic over a countable set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $c\in\operatorname{acl}(A)$, there are a formula $\varphi(x,y)$, a tuple $a$ in $A$ and $n\ge1$ such
+    that $c\in\varphi(M,a)$ and $|\varphi(M,a')|\le n$ for every tuple $a'$ in $M$.
+  title: Finite sets of a bounded size
+- id: s2
+  output: Part (a) holds.
+  title: Exchange
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Bases
+  after:
+  - s2
+- id: s4
+  output: Let $N$ be a second model, let $b_1,\ldots,b_n\in M$ be different and independent, and let $b_1',\ldots,b_n'\in
+    N$ be so too.
+  title: Independent elements satisfy the same formulas
+  after:
+  - s1
+- id: s5
+  output: Let $f:A\to N$ with $A\subseteq M$ be *elementary*, which means that for all formulas $\varphi$ and tuples
+    $a$ in $A$ we have $M\models\varphi(a)$ exactly if $N\models\varphi(f(a))$.
+  title: Extending an elementary map
+- id: s6
+  output: Part (c) holds.
+  title: Models of the same dimension
+  after:
+  - s3
+  - s4
+  - s5
+- id: s7
+  output: Part (d) holds.
+  title: Uncountable models
+  after:
+  - s3
+  - s6
+hypotheses:
+- hypothesis: every definable set of elements is finite or has a finite complement
+  used_in:
+  - s2
+  - s4
+- hypothesis: T is complete
+  used_in:
+  - s4
+  - s6
+  note: It is used for the formulas without free variables.
+- hypothesis: the language is countable
+  used_in:
+  - s7
+- hypothesis: all models are infinite
+  used_in:
+  - s2
+  - s4
+  - s7

@@ -1,0 +1,52 @@
+id: nt.division.divides
+kind: definition
+cluster: nt-division
+status: draft
+title: Divisors, common divisors and coprime integers
+gist: One integer divides another if the quotient is an integer, and two integers are coprime if they share no divisor
+  except 1 and −1.
+body: |-
+  Let $a$ and $b$ be integers. We say that $b$ *divides* $a$, and write $b\mid a$, if there is an integer $k$ with $a=bk$. Then $b$ is a *divisor* of $a$, and $a$ is a *multiple* of $b$. So $1$ divides every integer, every integer divides $0$, and $0$ divides only $0$. If $b\mid a$ and $a\ne0$, then $|b|\le|a|$, because $a=bk$ with $|k|\ge1$. So an integer other than $0$ has only finitely many divisors.
+
+  *What follows at once*
+
+  If $d$ divides $a$ and $b$, then $d$ divides $ax+by$ for all integers $x$ and $y$: from $a=dk$ and $b=dl$ we get $ax+by=d(kx+ly)$. Nearly every argument about divisors uses this line.
+
+  *The greatest common divisor*
+
+  A *common divisor* of $a$ and $b$ is an integer that divides both. If $a$ and $b$ are not both $0$, there are only finitely many common divisors, and $1$ is one of them. The greatest is written $\gcd(a,b)$. It is positive. We put $\gcd(0,0)=0$. The integers $a$ and $b$ are *coprime* if $\gcd(a,b)=1$.
+
+  Here "greatest" is meant by size. That every common divisor also *divides* the greatest one is a theorem, [[nt.division.euclid]], and it is the reason why the greatest common divisor is useful.
+
+  *The least common multiple*
+
+  If neither $a$ nor $b$ is $0$, then $|ab|$ is a positive common multiple. The least positive common multiple is written $\operatorname{lcm}(a,b)$. If $a$ or $b$ is $0$, the only common multiple is $0$, and we put $\operatorname{lcm}(a,b)=0$.
+
+  *Examples*
+
+  The positive common divisors of $12$ and $18$ are $1,2,3,6$. So $\gcd(12,18)=6$, and $\operatorname{lcm}(12,18)=36$. The integers $8$ and $15$ are coprime, although each has divisors of its own, such as $2$ and $3$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.integer-division
+  capability: read
+  reason: Compare an exact quotient with a quotient that leaves a remainder.
+relations:
+- relation: illuminates
+  target: nt.division.euclid
+  reason: That theorem shows that the greatest common divisor by size is also divisible by all common divisors.
+- relation: specialises
+  target: ring.gcd.extrema
+  reason: For two integers the set of greatest common divisors there is {d, −d}, and here the member that is not
+    negative is chosen.
+parts:
+- id: what-follows-at-once
+  title: What follows at once
+- id: the-greatest-common-divisor
+  title: The greatest common divisor
+- id: the-least-common-multiple
+  title: The least common multiple
+- id: examples
+  title: Examples

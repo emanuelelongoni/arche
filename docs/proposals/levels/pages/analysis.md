@@ -481,4 +481,4 @@ The delta: differential equations and best functions.
 2. **What do moments determine?** 3 atoms.
    - *Needs, traced:* [What does convergence of laws mean?](probability.md#bell) · [Can polynomials imitate every function?](#function-limits) · [How does orthogonality make a recursion?](#orthogonal-polys) · [Why are area and slope inverse to each other?](#riemann-integral)
 3. **Where should one sample a function?** *(tangent)* 5 atoms.
-   - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials)
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices)

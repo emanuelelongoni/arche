@@ -1,0 +1,32 @@
+id: x.ring.free.substitutions
+kind: problem
+cluster: ring-free
+status: draft
+title: Which substitutions can be undone?
+gist: Replacing X by a polynomial is a map of the polynomial ring to itself, and one asks when it is bijective and
+  which group arises.
+body: |-
+  Let $K$ be a field. For $p\in K[X]$ let $\varphi_p:K[X]\to K[X]$ be the ring homomorphism with $\varphi_p(c)=c$ for $c\in K$ and $\varphi_p(X)=p$.
+
+  (a) Show that $\varphi_p$ is bijective if and only if $p$ has degree $1$.
+
+  (b) The bijective ones form a group under composition. Show that it is isomorphic to the group of all maps $K\to K$, $x\mapsto ax+b$ with $a,b\in K$ and $a\ne0$. Take care with the order of composition.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.free.universal
+  capability: read
+  reason: A homomorphism out of the polynomial ring is given by the image of X.
+- atom: ring.poly.degree
+  capability: read
+  reason: Know the degree of a polynomial.
+exercises:
+- atom: ring.free.universal
+  capability: apply
+- atom: ring.poly.product-degree
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

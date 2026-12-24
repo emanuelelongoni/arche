@@ -2,7 +2,7 @@ id: ana.near.finite-dimension.proof-by-compactness
 kind: proof
 cluster: ana-near
 status: draft
-title: A shortest vector among those with coordinate sum one
+title: Vectors of fixed size cannot shrink to nothing
 gist: Vectors of fixed size in the coordinates cannot become arbitrarily short, because some of them would accumulate
   at a vector of length zero.
 body: |-
@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  The argument shows that a shortest vector exists and does not find it. It uses that bounded sequences of scalars have convergent subsequences.
+  The argument shows that the number $c$ exists and gives no way to compute it. It uses that bounded sequences of scalars have convergent subsequences.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -35,6 +35,9 @@ requires:
 - atom: ana.near.norm
   capability: apply
   reason: Estimate a vector by its coordinates with the triangle inequality.
+- atom: ana.line.cauchy
+  capability: apply
+  reason: Each coordinate of a Cauchy sequence has a limit.
 parts:
 - id: idea
   title: The idea
@@ -67,3 +70,10 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W5Near/FiniteDimension.lean
+  declaration: Arche.Lessons.First.W5Near.FiniteDimension.byCompactness
+  scope: Parts (a) to (d) over ℝ or ℂ for a basis of n ≥ 0 vectors, with C the largest length of a basis vector.
+    As in Step 2, vectors with |v|₁ = 1 and lengths below 1/k have a subsequence that converges coordinate by coordinate,
+    over ℂ first the real and then the imaginary parts, to a vector of length 0. Bolzano-Weierstrass for real numbers
+    and the completeness of the scalars are taken from Mathlib; the remarks are not formalised.

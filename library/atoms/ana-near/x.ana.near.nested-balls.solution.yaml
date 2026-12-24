@@ -26,11 +26,15 @@ requires:
 - atom: ana.near.limits
   capability: apply
   reason: Limits and Cauchy sequences.
-- atom: ana.near.closed
-  capability: recognise
-  reason: Closed sets contain the limits of their sequences.
 parts:
 - id: answer
   title: The answer
 - id: argument
   title: The argument
+lean:
+  path: lean/Arche/Lessons/First/W5Near/NestedBalls.lean
+  declaration: Arche.Lessons.First.W5Near.NestedBalls.nested_balls
+  scope: 'Part (a) with the far point b+su, part (b) for a complete nonzero real normed space with the centres as
+    a Cauchy sequence, and part (c) in {0,1}: both balls are the whole space, the inequality fails, and no point
+    has the distance 5 from the centre. A complex normed space is covered as a real one. The balls are numbered
+    from 0.'

@@ -1,0 +1,64 @@
+id: ana.plane-flows.linear.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: Choose a basis for the matrix
+gist: The eigenvalues are read off from the trace and the determinant, and a real basis is chosen for each kind
+  of eigenvalues.
+body: |-
+  *The idea*
+
+  The characteristic polynomial is $z^2-Tz+\Delta$. Its zeros are real exactly for $T^2\ge4\Delta$, and their product is $\Delta$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $\Delta<0$ we have $T^2-4\Delta>0$, so there are two real eigenvalues, and their product is negative. The eigenvectors form a basis. Write $x(0)=c_1e_1+c_2e_2$. By [[ana.ode.exponential]] the solution is as claimed. The first term tends to $0$, and the second one is $0$ or tends to $\infty$ in length.
+
+  *Step 2.* Part (b) holds. The product of the eigenvalues is $\Delta>0$ and their sum is $T$, so both have the sign of $T$. The case $T>0$ follows from the case $T<0$ if $t$ is replaced by $-t$ and $A$ by $-A$. Let $T<0$.
+
+  If there is a basis of eigenvectors $e_1,e_2$ with the eigenvalues $\lambda\ge\mu$, then $x(t)=c_1e^{\lambda t}e_1+c_2e^{\mu t}e_2\to0$. If $\lambda=\mu$ or if one of $c_1,c_2$ is $0$, the direction is constant and is an eigenvector. Otherwise $e^{-\lambda t}x(t)\to c_1e_1\ne0$, and the direction converges to that of $c_1e_1$.
+
+  If there is no such basis, there is one eigenvalue $\lambda=\frac T2$, and $B=A-\lambda$ is not $0$ but satisfies $B^2=0$. So $x(t)=e^{\lambda t}(x(0)+tBx(0))\to0$. If $Bx(0)=0$, then $x(0)$ is an eigenvector and the direction is constant. If $Bx(0)\ne0$, then $BBx(0)=0$, so $Bx(0)$ is an eigenvector. For $t\to\infty$ we have $\frac1te^{-\lambda t}x(t)\to Bx(0)$, and the direction converges to that of $Bx(0)$.
+
+  *Step 3.* Part (c) holds. The eigenvalues are $\alpha\pm i\beta$ with $\beta>0$. Let $p+iq$ be an eigenvector for $\alpha+i\beta$ with real $p,q$. Then $Ap=\alpha p-\beta q$ and $Aq=\beta p+\alpha q$. The vectors $p$ and $q$ are linearly independent. Otherwise $p+iq$ would be a complex multiple of a real vector, which would be an eigenvector with an eigenvalue that is not real, and this is impossible for a real matrix. Let $S$ have the columns $p$ and $-q$. Then
+  $$S^{-1}AS=\begin{pmatrix}\alpha&-\beta\\\beta&\alpha\end{pmatrix}.$$
+  The exponential of $t$ times this matrix is $e^{\alpha t}$ times the rotation by the angle $\beta t$. With [[ana.ode.exponential]] this gives the formula. So $S^{-1}x(t)$ has the length $e^{\alpha t}|S^{-1}x(0)|$ and turns with the constant speed $\beta$. For $\alpha=0$ it runs through a circle in the time $\frac{2\pi}\beta$, and $x$ runs through the image of this circle under $S$, which is an ellipse. For $\alpha\ne0$ the length tends to $0$ in the direction of time that is claimed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.linear
+requires:
+- atom: ana.ode.exponential
+  capability: apply
+  reason: Compute the solution in a new basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Real eigenvalues of different sign
+- id: s2
+  output: Part (b) holds.
+  title: Real eigenvalues of the same sign
+- id: s3
+  output: Part (c) holds.
+  title: Eigenvalues that are not real
+hypotheses:
+- hypothesis: the determinant is not zero
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Linear.lean
+  declaration: Arche.Lessons.PlaneFlows.Linear.linear
+  scope: 'All three parts for a real 2 by 2 matrix acting on the Euclidean plane: the formula and both limits for
+    the saddle; the signs of the eigenvalues, the limit 0 and the convergence of x/|x| to an eigenvector for the
+    node; for the focus and the centre the formula with S, the turning (every direction is met at arbitrarily large
+    times), the orbit as the image under S of a circle with the smallest period 2π/β for T = 0, and the limits for
+    T ≠ 0. The proof follows the three steps (eigenvectors from the characteristic polynomial, B² = 0 for a double
+    eigenvalue, S from the real and imaginary part of a complex eigenvector); instead of the matrix exponential
+    each explicit formula is differentiated and compared with x by the uniqueness of solutions (Mathlib).'

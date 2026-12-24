@@ -1,0 +1,28 @@
+id: ana.plane-flows.linear
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: The portraits of linear systems
+gist: The trace and the determinant of a real matrix with two rows decide whether the solutions of the linear system
+  pass by the origin, run into it, turn around it or close up.
+body: |-
+  Let $A$ be a real $2\times2$ matrix with the trace $T$ and the determinant $\Delta\ne0$. Let $x$ be a solution of $x'=Ax$ on $\mathbb R$ with $x(0)\ne0$.
+
+  (a) *Saddle.* Let $\Delta<0$. Then $A$ has real eigenvalues $\lambda_1<0<\lambda_2$ with eigenvectors $e_1,e_2$, and $x(t)=c_1e^{\lambda_1t}e_1+c_2e^{\lambda_2t}e_2$. If $c_2=0$, then $x(t)\to0$ for $t\to\infty$. If $c_2\ne0$, then $|x(t)|\to\infty$ for $t\to\infty$.
+
+  (b) *Node.* Let $\Delta>0$ and $T^2\ge4\Delta$. Then $A$ has real eigenvalues with the sign of $T$. If $T<0$, then $x(t)\to0$ for $t\to\infty$, and the direction $\frac{x(t)}{|x(t)|}$ converges to an eigenvector of $A$. If $T>0$, the same holds for $t\to-\infty$.
+
+  (c) *Focus and centre.* Let $T^2<4\Delta$. Put $\alpha=\frac T2$ and $\beta=\sqrt{\Delta-\frac{T^2}4}$. There is an invertible real matrix $S$ with
+  $$x(t)=e^{\alpha t}\,S\begin{pmatrix}\cos\beta t&-\sin\beta t\\\sin\beta t&\cos\beta t\end{pmatrix}S^{-1}x(0).$$
+  So the solution turns around $0$ infinitely often. For $T=0$ every orbit except $\{0\}$ is an ellipse with the period $\frac{2\pi}\beta$. For $T<0$ the solution tends to $0$ for $t\to\infty$, and for $T>0$ it tends to $0$ for $t\to-\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.exponential
+  capability: read
+  reason: Know the solutions of linear systems.
+- atom: ana.ode.stability
+  capability: recognise
+  reason: Know the condition for all solutions to tend to zero.

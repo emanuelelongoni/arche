@@ -1,0 +1,41 @@
+id: ana.plane-flows.false-attracting.witness
+kind: witness
+cluster: ana-plane-flows
+status: draft
+title: Once around the circle before coming to rest
+gist: All solutions approach a point of the unit circle, but some that start very close to it first make a full
+  turn.
+body: |-
+  Let $U=\mathbb R^2\setminus\{0\}$ and $p=(1,0)$, and consider in polar coordinates the system
+  $$r'=r(1-r),\qquad\theta'=1-\cos\theta.$$
+  In the coordinates $x,y$ it is $x'=(1-r)x-\bigl(1-\frac xr\bigr)y$, $y'=(1-r)y+\bigl(1-\frac xr\bigr)x$ with $r=\sqrt{x^2+y^2}$. So the field is continuously differentiable on $U$, and it is $0$ at $p$.
+
+  *All solutions tend to $p$.* The radius stays between $r(0)$ and $1$, so the solution stays in a compact subset of $U$ and exists for all $t\ge0$. As $r'$ is positive for $0<r<1$ and negative for $r>1$, $r(t)\to1$. Choose the angle with $0\le\theta(0)<2\pi$. If $\theta(0)=0$, then $\theta(t)=0$ for all $t$. Otherwise $\theta$ is increasing, and it stays below $2\pi$, because $2\pi$ is a constant solution of the equation for $\theta$. Its limit must be a zero of $1-\cos\theta$, so $\theta(t)\to2\pi$. In both cases the solution tends to $p$.
+
+  *The point $p$ is not stable.* Let $r(0)=1$ and $\theta(0)=\delta$ with a small $\delta>0$. Then $r=1$ for all times, and $\theta$ increases from $\delta$ to $2\pi$. So at some time $\theta=\pi$, and the solution is at $(-1,0)$, at the distance $2$ from $p$. Such solutions start arbitrarily close to $p$.
+
+  *What is true*
+
+  Suppose that the attraction is uniform near $p$: there is a closed ball $B\subseteq U$ around $p$ such that all solutions that start in $B$ exist for all $t\ge0$, and for every $\varepsilon>0$ there is one time $\tau$ with $|x(t)-p|<\varepsilon$ for all $t\ge\tau$ and all solutions with $x(0)\in B$. Then $p$ is stable. For $t\ge\tau$ this is the assumption, and for $0\le t\le\tau$ it follows from the continuity of the flow if $x(0)$ is close enough to $p$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.plane-flows.false-attracting
+requires:
+- atom: ana.plane-flows.false-attracting
+  capability: read
+  reason: Test the claim on a system in polar coordinates.
+- atom: ana.plane-flows.lyapunov
+  capability: recognise
+  reason: Compare with a condition that does give stability.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/FalseAttracting.lean
+  declaration: Arche.Lessons.PlaneFlows.FalseAttracting.witness
+  scope: The field on the plane without 0 (the plane is ℂ, the formula in x, y is proved), its continuous differentiability
+    on U, f(p) = 0, existence for all t ≥ 0 from every start, convergence of every solution to p = 1, and that p
+    is not stable. The solutions are built from the two equations in polar coordinates as in the text, the radius
+    by an explicit formula. The claim under "What is true" is proved in ℝⁿ for every n.

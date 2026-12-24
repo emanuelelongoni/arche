@@ -10,9 +10,11 @@ body: |-
 
   The *circumcircle* is the circle through $A,B,C$. Its centre is the *circumcentre* and its radius $R$ is the *circumradius*.
 
-  A point $P$ that is not on a side line has the same distance from all three side lines in exactly four cases, because it must lie on one of the two bisectors of the lines at $A$ and on one of the two bisectors of the lines at $B$. One of these four points is inside the triangle.
+  Exactly four points $P$ have the same distance $\rho>0$ from all three side lines. To see this, let $x,y,z$ be the distances of $P$ from $BC$, $CA$, $AB$, where a distance has the sign $+$ if $P$ is on the same side of the line as the triangle, and $-$ if it is on the other side. Let $S$ be the area of the triangle. The areas of $PBC$, $PCA$ and $PAB$, with these signs, add up to $S$, so
+  $$ax+by+cz=2S.$$
+  Two of the lines meet, so $x$ and $y$ can have any values, and they determine $P$. So every triple with this equation belongs to exactly one point. Now let $x,y,z$ be $\rho$ or $-\rho$. If all three signs are $+$, then $\rho=\frac{2S}{a+b+c}$. If only $x$ is negative, then $\rho=\frac{2S}{b+c-a}$, and this is positive by the triangle inequality. The same holds for $y$ and $z$. With two or three negative signs the left side would be negative, again by the triangle inequality. So there are four points. One of them has only positive signs, so it is inside the triangle. Each of the others is on the other side of exactly one side line.
 
-  (a) The *incentre* $I$ is the one inside. Its distance $r$ from the side lines is the *inradius*. The circle about $I$ with radius $r$ touches all three sides and is the *incircle*.
+  (a) The *incentre* $I$ is the one inside. Its distance $r$ from the side lines is the *inradius*. The circle about $I$ with radius $r$ touches all three sides and is the *incircle*. The lines $AI$, $BI$, $CI$ bisect the angles of the triangle.
 
   (b) The *excentre* $I_A$ opposite $A$ lies on the other side of the line $BC$ than $A$, on the same side of $CA$ as $B$ and on the same side of $AB$ as $C$. Its distance $r_A$ from the side lines is an *exradius*, and the circle about $I_A$ with radius $r_A$ is an *excircle*. The excentres $I_B$ and $I_C$ are defined in the same way.
 

@@ -15,7 +15,9 @@ body: |-
 
   *Step 1.* The feet of the perpendiculars from $p$ to $bc$, $ca$, $ab$ are
   $$d=\tfrac12(p+b+c-bc\bar p),\qquad e=\tfrac12(p+c+a-ca\bar p),\qquad f=\tfrac12(p+a+b-ab\bar p).$$
-  The line $bc$ consists of the numbers $z$ with $z+bc\bar z=b+c$, because $b$ and $c$ satisfy this equation. For the number $d$ we have $bc\bar d=\frac12(bc\bar p+c+b-p)$, so $d+bc\bar d=b+c$, and $d$ is on the line. A number $z$ is parallel to $c-b$ if $z+bc\bar z=0$, because $b-c$ has this property. And it is perpendicular to $c-b$ if $z=bc\bar z$. The difference $p-d=\frac12(p-b-c+bc\bar p)$ satisfies the last equation. So $d$ is the foot. The other two feet are found in the same way.
+  Let $v=c-b$. It is not $0$, and $bc\bar v=bc\bigl(\frac1c-\frac1b\bigr)=-v$. Every complex number is $tv$ with exactly one $t\in\mathbb C$, and $bc\,\overline{tv}=-\bar tv$. So $tv+bc\,\overline{tv}=0$ exactly if $t$ is real, and $tv=bc\,\overline{tv}$ exactly if $\bar t=-t$, that is, if $tv$ is $0$ or perpendicular to $v$.
+
+  A number $z$ is on the line $bc$ exactly if $z-b$ is a real multiple of $v$. By the first equation this says $z+bc\bar z=b+bc\bar b=b+c$. For the number $d$ we have $bc\bar d=\frac12(bc\bar p+c+b-p)$, so $d+bc\bar d=b+c$, and $d$ is on the line. The difference $p-d=\frac12(p-b-c+bc\bar p)$ satisfies the second equation, so it is $0$ or perpendicular to $v$. So $d$ is the foot. The other two feet are found in the same way.
 
   *Step 2.* The signed area of $d,e,f$ is $\frac{1-|p|^2}4$ times the signed area of $a,b,c$. The signed area of three numbers $x,y,z$ is $\frac1{4i}(T-\overline T)$ with $T=\overline{(y-x)}(z-x)$. For $a,b,c$ we get
   $$T=\frac{(a-b)(c-a)}{ab},\qquad\overline T=\frac{(a-b)(c-a)}{ac},\qquad T-\overline T=\frac{(a-b)(c-a)(c-b)}{abc}.$$
@@ -60,6 +62,7 @@ hypotheses:
   - s2
 - hypothesis: $A,B,C$ are not on one line.
   used_in:
+  - s1
   - s3
 lean:
   path: lean/Arche/Lessons/Triangles/Pedal.lean

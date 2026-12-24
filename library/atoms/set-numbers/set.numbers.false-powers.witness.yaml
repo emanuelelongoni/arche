@@ -1,0 +1,24 @@
+id: set.numbers.false-powers.witness
+kind: witness
+cluster: set-numbers
+status: draft
+title: Two to the third and three squared
+gist: The proof for products uses that the starting value does not matter from the left, and this fails for powers.
+body: |-
+  *The example*
+
+  $2^3=8$ and $3^2=9$. And $(2^1)^2=4$, while $2^{(1^2)}=2$.
+
+  *Where the argument breaks*
+
+  The proof that $m\cdot n=n\cdot m$ begins with $0\cdot n=0$, the same value as $n\cdot0$. For powers the first case would be $0^n=n^0$. But $n^0=1$ by definition, and $0^n=0$ for $n\ne0$. So the induction does not even start. What the pattern does give is $k^{m+n}=k^m\cdot k^n$ and $(k^m)^n=k^{m\cdot n}$. Each says that a sum or a product in the exponent is taken apart.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: set.numbers.false-powers
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks

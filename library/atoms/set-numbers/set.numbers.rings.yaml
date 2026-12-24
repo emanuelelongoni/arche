@@ -1,0 +1,29 @@
+id: set.numbers.rings
+kind: definition
+cluster: set-numbers
+status: draft
+title: Number systems and their laws
+gist: A commutative ring has sums, differences and products, a field also has quotients, and an ordered field can
+  compare its elements.
+body: |-
+  Let $K$ be a set with elements $0$ and $1$, a sum $x+y$ and a product $xy$ of any two elements.
+
+  $K$ is a *commutative ring* if for all $x,y,z\in K$
+
+  - $(x+y)+z=x+(y+z)$, $x+y=y+x$, $x+0=x$, and there is an element $-x$ with $x+(-x)=0$;
+  - $(xy)z=x(yz)$, $xy=yx$, $x\cdot1=x$;
+  - $x(y+z)=xy+xz$.
+
+  $K$ is a *field* if moreover $0\ne1$ and for every $x\ne0$ there is an element $x^{-1}$ with $xx^{-1}=1$.
+
+  An *ordered* ring or field has also a relation $\le$ with $x\le x$; with $x=y$ whenever $x\le y$ and $y\le x$; with $x\le z$ whenever $x\le y$ and $y\le z$; and with $x\le y$ or $y\le x$ for all $x,y$. It must fit the calculation: if $x\le y$, then $x+z\le y+z$, and if $0\le x$ and $0\le y$, then $0\le xy$. One writes $x<y$ for $x\le y$ and $x\ne y$. In an ordered ring $|x|$ is the larger of $x$ and $-x$.
+
+  *What it is for.* Whatever is proved from these laws holds in every system that satisfies them. So the usual rules of calculation, such as $(-x)(-y)=xy$ and $x\cdot0=0$, have to be proved only once. The natural numbers are not a ring, because $1$ has no negative. The integers are a commutative ring and not a field. The rational and the real numbers are ordered fields.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.binary-relation
+  capability: recognise
+  reason: An order is a relation with certain properties.

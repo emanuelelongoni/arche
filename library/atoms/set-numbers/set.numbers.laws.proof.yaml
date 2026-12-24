@@ -1,0 +1,84 @@
+id: set.numbers.laws.proof
+kind: proof
+cluster: set-numbers
+status: draft
+title: Induction on the number that the definition takes apart
+gist: Each law is reduced to the two lines of the definition, always by induction on the last number.
+body: |-
+  *Step 1.* $(k+m)+n=k+(m+n)$ for all $k,m,n$. For $n=0$ both sides are $k+m$. If the law holds for $n$, then $(k+m)+s(n)=s((k+m)+n)=s(k+(m+n))=k+s(m+n)=k+(m+s(n))$.
+
+  *Step 2.* $m+n=n+m$ for all $m,n$. First $0+n=n$, by induction on $n$, since $0+s(n)=s(0+n)=s(n)$. Next $s(m)+n=s(m+n)$, by induction on $n$: for $n=0$ both sides are $s(m)$, and $s(m)+s(n)=s(s(m)+n)=s(s(m+n))=s(m+s(n))$. Now the law itself is proved by induction on $n$. For $n=0$ it says $m=0+m$. If $m+n=n+m$, then $m+s(n)=s(m+n)=s(n+m)=s(n)+m$.
+
+  *Step 3.* If $m+k=n+k$, then $m=n$, and if $m+n=0$, then $m=n=0$. The first is proved by induction on $k$. For $k=0$ nothing is to be shown. If $m+s(k)=n+s(k)$, then $s(m+k)=s(n+k)$, so $m+k=n+k$, and $m=n$ by the induction hypothesis. For the second, if $n$ were a successor $s(j)$, then $m+n=s(m+j)$ would not be $0$. By induction every number is $0$ or a successor. So $n=0$, and then $m=m+0=0$.
+
+  *Step 4.* $k(m+n)=km+kn$ and $(km)n=k(mn)$ for all $k,m,n$. For $n=0$ the first law says $km=km+0$. If it holds for $n$, then $k(m+s(n))=k\cdot s(m+n)=k(m+n)+k=(km+kn)+k=km+(kn+k)=km+k\cdot s(n)$. For $n=0$ both sides of the second law are $0$. If it holds for $n$, then $(km)s(n)=(km)n+km=k(mn)+km=k(mn+m)=k(m\cdot s(n))$, by the first law.
+
+  *Step 5.* $mn=nm$ and $m\cdot1=m$ for all $m,n$. First $0\cdot n=0$ by induction, since $0\cdot s(n)=0\cdot n+0$. Next $s(m)\cdot n=mn+n$, by induction on $n$. For $n=0$ both sides are $0$. If it holds for $n$, then $s(m)\cdot s(n)=s(m)\cdot n+s(m)=(mn+n)+s(m)=s((mn+n)+m)$. By the laws for sums this equals $s((mn+m)+n)=(mn+m)+s(n)=m\cdot s(n)+s(n)$. Now $m\cdot0=0=0\cdot m$, and if $mn=nm$, then $m\cdot s(n)=mn+m=nm+m=s(n)\cdot m$. Finally $m\cdot1=m\cdot0+m=0+m=m$.
+
+  *Step 6.* The relation $\le$ is a total order. It is reflexive, since $m+0=m$. If $k+a=m$ and $m+b=n$, then $k+(a+b)=n$, so it is transitive. If $m+a=n$ and $n+b=m$, then $m+(a+b)=m+0$. By Step 3 $a+b=0$, so $a=0$ and $m=n$. That $m\le n$ or $n\le m$ is proved by induction on $n$. For $n=0$ we have $0\le m$, since $0+m=m$. Suppose it holds for $n$. If $m\le n$, then $m\le s(n)$. If $n\le m$, then $n+a=m$. For $a=0$ we have $m=n\le s(n)$. For $a=s(b)$ we have $m=n+s(b)=s(n)+b$, so $s(n)\le m$.
+
+  *Step 7.* The order respects sums and products, and nothing lies between $m$ and $m+1$. Let $m<n$, so $m+a=n$ with $a\ne0$. Write $a=s(b)$. Then $(m+1)+b=n$, so $m+1\le n$. Conversely, $m+1\le n$ gives $m+s(b)=n$ for some $b$, and $m\ne n$ by Step 3. Also $(m+k)+a=n+k$ and $a\ne0$, so $m+k<n+k$. For the products, a product $a\cdot k$ of numbers different from $0$ is different from $0$: with $k=s(j)$ it is $aj+a$, and this is $0$ only if $a=0$. This is also the last claim of (b). So $mk+ak=nk$ with $ak\ne0$, hence $mk<nk$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.numbers.laws
+requires:
+- atom: set.numbers.arithmetic
+  capability: apply
+  reason: The two lines that define the sum and the two that define the product are used in every step.
+- atom: cat.numbers.postulates
+  capability: apply
+  reason: Induction, and the postulates on zero and on equal successors.
+steps:
+- id: s1
+  output: $(k+m)+n=k+(m+n)$ for all $k,m,n$.
+  title: Brackets in a sum ;
+- id: s2
+  output: $m+n=n+m$ for all $m,n$.
+  title: Order in a sum ;
+- id: s3
+  output: If $m+k=n+k$, then $m=n$, and if $m+n=0$, then $m=n=0$.
+  title: Cancelling
+  after:
+  - s2
+- id: s4
+  output: $k(m+n)=km+kn$ and $(km)n=k(mn)$ for all $k,m,n$.
+  title: The distributive law and the brackets in a product
+  after:
+  - s1
+- id: s5
+  output: $mn=nm$ and $m\cdot1=m$ for all $m,n$.
+  title: Order in a product
+  after:
+  - s1
+  - s2
+- id: s6
+  output: The relation $\le$ is a total order.
+  title: The order is total
+  after:
+  - s1
+  - s2
+  - s3
+- id: s7
+  output: The order respects sums and products, and nothing lies between $m$ and $m+1$.
+  title: Order and calculation
+  after:
+  - s4
+  - s5
+  - s6
+hypotheses:
+- hypothesis: $0$ is not a successor
+  used_in:
+  - s3
+- hypothesis: numbers with the same successor are equal
+  used_in:
+  - s3
+- hypothesis: induction holds
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6

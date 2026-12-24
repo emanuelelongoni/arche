@@ -1,0 +1,30 @@
+id: set.numbers.false-zero-denominator.witness
+kind: witness
+cluster: set-numbers
+status: draft
+title: A pair that is equivalent to everything
+gist: Through the pair of two zeros every fraction would be equal to every other.
+body: |-
+  *The example*
+
+  For every pair $(a,b)$ we have $(a,b)\sim(0,0)$, because $a\cdot0=0\cdot b$. So $(1,1)\sim(0,0)$ and $(0,0)\sim(0,1)$. But $(1,1)$ and $(0,1)$ are not related, since $1\cdot1\ne0\cdot1$. The relation is not transitive.
+
+  *Where the argument breaks*
+
+  To pass from $ad=cb$ and $cf=ed$ to $af=eb$, one cancels the middle denominator $d$. This is not allowed for $d=0$.
+
+  *What can be saved*
+
+  If only the pair $(0,0)$ is left out, the relation is an equivalence relation. The one new class consists of the pairs $(a,0)$ with $a\ne0$. This is one more point, usually called $\infty$. But the rules for sums do not extend to it: $\infty+\infty$ would be $\frac{1\cdot0+1\cdot0}{0\cdot0}=\frac00$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: set.numbers.false-zero-denominator
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-can-be-saved
+  title: What can be saved

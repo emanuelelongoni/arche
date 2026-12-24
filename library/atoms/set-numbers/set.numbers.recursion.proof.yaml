@@ -1,0 +1,73 @@
+id: set.numbers.recursion.proof
+kind: proof
+cluster: set-numbers
+status: draft
+title: The smallest set of pairs that the two equations force
+gist: Collect the pairs that must belong to the map, and show by induction that each number has got exactly one
+  value.
+body: |-
+  *The idea*
+
+  One would like to say that $r$ is defined step by step, but this is what has to be proved. So we look at sets of pairs $(n,y)$ and take the smallest one that the equations allow.
+
+  *The argument*
+
+  *Step 1.* There is a smallest set $R\subseteq N\times Y$ that contains $(0,c)$ and contains with each pair $(n,y)$ also the pair $(s(n),g(n,y))$. Call a set of pairs with these two properties closed. The set $N\times Y$ is closed. The intersection $R$ of all closed sets is closed, and it lies in every closed set.
+
+  *Step 2.* For every $n\in N$ there is at least one $y$ with $(n,y)\in R$. This holds for $0$, since $(0,c)\in R$. If $(n,y)\in R$, then $(s(n),g(n,y))\in R$. So it holds for every $n$ by induction.
+
+  *Step 3.* For every $n\in N$ there is at most one $y$ with $(n,y)\in R$. We use induction again. Suppose $(0,y)\in R$ with $y\ne c$. Remove the pair $(0,y)$ from $R$. The remaining set still contains $(0,c)$. It is still closed, because $0$ is not a successor, so the pair $(0,y)$ is not required by any other. This contradicts the fact that $R$ is the smallest closed set. Now let $y$ be the only element with $(n,y)\in R$, and suppose $(s(n),z)\in R$ with $z\ne g(n,y)$. Remove the pair $(s(n),z)$ from $R$. The remaining set contains $(0,c)$, since $s(n)\ne0$. Suppose that it contains $(m,x)$ but not $(s(m),g(m,x))$. Then $s(m)=s(n)$ and $g(m,x)=z$. So $m=n$, hence $x=y$ and $z=g(n,y)$, a contradiction. So the remaining set is closed, and again $R$ was not the smallest.
+
+  *Step 4.* There is a map $r$ with the two equations. By the two inductions $R$ contains exactly one pair $(n,y)$ for each $n$. Let $r(n)$ be this $y$. Since $(0,c)\in R$, we have $r(0)=c$. Since $(n,r(n))\in R$, also $(s(n),g(n,r(n)))\in R$, so $r(s(n))=g(n,r(n))$.
+
+  *Step 5.* There is only one such map. Let $r'$ satisfy the same equations. Then $r'(0)=c=r(0)$. If $r'(n)=r(n)$, then $r'(s(n))=g(n,r'(n))=g(n,r(n))=r(s(n))$. So $r'(n)=r(n)$ for all $n$ by induction. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.numbers.recursion
+requires:
+- atom: cat.numbers.postulates
+  capability: apply
+  reason: Induction is used twice, and the other postulates show that no number gets a second value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a smallest set $R\subseteq N\times Y$ that contains $(0,c)$ and contains with each pair $(n,y)$
+    also the pair $(s(n),g(n,y))$.
+  title: The forced pairs ;
+- id: s2
+  output: For every $n\in N$ there is at least one $y$ with $(n,y)\in R$.
+  title: Every number has a value
+  after:
+  - s1
+- id: s3
+  output: For every $n\in N$ there is at most one $y$ with $(n,y)\in R$.
+  title: No number has two
+  after:
+  - s1
+- id: s4
+  output: There is a map $r$ with the two equations.
+  title: The map
+  after:
+  - s2
+  - s3
+- id: s5
+  output: There is only one such map.
+  title: No other map ;
+hypotheses:
+- hypothesis: $0$ is not a successor
+  used_in:
+  - s3
+- hypothesis: numbers with the same successor are equal
+  used_in:
+  - s3
+- hypothesis: induction holds in $N$
+  used_in:
+  - s2
+  - s3
+  - s5

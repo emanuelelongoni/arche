@@ -1,0 +1,46 @@
+id: set.numbers.least.proof
+kind: proof
+cluster: set-numbers
+status: draft
+title: No smaller number is missing
+gist: Ordinary induction, applied to the property that all numbers up to n are fine, gives strong induction, and
+  the other two follow.
+body: |-
+  *Step 1.* Statement (b) holds. Let $Q(n)$ say that every $m<n$ has $P$. There is no $m<0$, so $Q(0)$ holds. Let $Q(n)$ hold. Then $n$ has $P$ by the assumption on $P$. If $m<n+1$, then $m+1\le n+1$, so $m\le n$, and $m$ is $n$ or smaller than $n$. In both cases $m$ has $P$. So $Q(n+1)$ holds. By induction $Q(n)$ holds for every $n$, and therefore every $n$ has $P$.
+
+  *Step 2.* Statement (a) holds. Let $A$ be a set of natural numbers without a least element, and let $P(n)$ say that $n\notin A$. Suppose that no $m<n$ lies in $A$. If $n$ were in $A$, then every element of $A$ would be at least $n$, and $n$ would be a least element. So $n\notin A$. By (b) no number lies in $A$, so $A$ is empty.
+
+  *Step 3.* Statement (c) holds. The set of the members of such a sequence is not empty. By (a) it has a least element $n_k$. But $n_{k+1}<n_k$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.numbers.least
+requires:
+- atom: set.numbers.laws
+  capability: apply
+  reason: Below n+1 there are only n and the numbers below n, and of two numbers one is at most the other.
+- atom: cat.numbers.postulates
+  capability: apply
+  reason: Induction is used once.
+steps:
+- id: s1
+  output: Statement (b) holds.
+  title: Strong induction ;
+- id: s2
+  output: Statement (a) holds.
+  title: Least elements
+  after:
+  - s1
+- id: s3
+  output: Statement (c) holds.
+  title: No descent
+  after:
+  - s2
+hypotheses:
+- hypothesis: in (b), $P$ passes from all smaller numbers to $n$
+  used_in:
+  - s1
+- hypothesis: in (a), the set is not empty
+  used_in:
+  - s2

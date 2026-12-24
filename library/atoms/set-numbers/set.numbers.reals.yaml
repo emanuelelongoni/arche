@@ -1,0 +1,28 @@
+id: set.numbers.reals
+kind: definition
+cluster: set-numbers
+status: draft
+title: Real numbers from sequences of fractions
+gist: A real number is what a sequence of rational numbers approaches when its members come arbitrarily close to
+  each other.
+body: |-
+  A sequence $x=(x_1,x_2,\ldots)$ of rational numbers is a *Cauchy sequence* if for every rational $\varepsilon>0$ there is $N$ such that $|x_m-x_n|<\varepsilon$ for all $m,n\ge N$. It is a *null sequence* if for every rational $\varepsilon>0$ there is $N$ such that $|x_n|<\varepsilon$ for all $n\ge N$.
+
+  Two Cauchy sequences $x$ and $y$ are *equivalent* if the sequence of the differences $x_n-y_n$ is a null sequence. A *real number* is a class of this relation. The class of $x$ is written $[x]$, and the set of real numbers is $\mathbb R$. Sum and product are given by
+  $$[x]+[y]=[(x_n+y_n)_n],\qquad[x]\cdot[y]=[(x_ny_n)_n].$$
+  Let $[x]<[y]$ mean that there are a rational $\delta>0$ and an $N$ such that $x_n+\delta\le y_n$ for all $n\ge N$. A rational number $r$ is identified with the class of the constant sequence $r,r,r,\ldots$
+
+  *Why this definition.* The sequence $1;\ 1{,}4;\ 1{,}41;\ 1{,}414;\ \ldots$ of the decimals of $\sqrt2$ is a Cauchy sequence, and no rational number is its limit. One cannot say that the sequence approaches $\sqrt2$ before there is such a number. So the sequence itself is taken as the number, and sequences that should have the same limit are identified.
+
+  That this is a complete ordered field is shown in [[set.numbers.reals-work]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.rationals-work
+  capability: read
+  reason: The members of the sequences are rational numbers.
+- atom: grp.order.quotient-set
+  capability: apply
+  reason: Real numbers are classes of sequences.

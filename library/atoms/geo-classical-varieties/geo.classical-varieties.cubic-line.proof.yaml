@@ -62,12 +62,15 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $F$ be as in the second step, let $\alpha\in K$ and $p_\alpha=(1,\alpha,\alpha^3,0)$.
+  output: 'Let $F$ be as in the second step, let $\alpha\in K$ and $p_\alpha=(1,\alpha,\alpha^3,0)$; if
+    $(y,t)\ne(0,0)$ is a common zero of the two forms $B_\alpha$ and $C_\alpha$, then $S$ contains a line through
+    $[p_\alpha]$.'
   title: Lines through a moving point
   after:
   - s2
 - id: s4
-  output: Let $R(\alpha)$ be the resultant of $B_\alpha$ and $C_\alpha$ as forms of the degrees $2$ and $3$.
+  output: 'If the resultant $R(\alpha)$ of $B_\alpha$ and $C_\alpha$ as forms of the degrees $2$ and $3$ is not
+    constant as a polynomial in $\alpha$, $S$ contains a line.'
   title: A common zero
   after:
   - s3

@@ -17,7 +17,7 @@ body: |-
   $$\int\hat\mu(ry)\,d\nu(y)=\iint e^{ir\langle y,x\rangle}d\mu(x)d\nu(y)=\int\hat\nu(rx)\,d\mu(x).$$
   On the left the function is constant and equal to $\hat\mu(t)$ for each $t$ with $|t|=r$. On the right it is $\hat\nu(t)$. So $\hat\mu=\hat\nu$. By the first step of [[prob.gaussian.vector.proof]] $\mu=\nu$.
 
-  *Step 3.* Part (b) holds. Let $Z_1,Z_2,\ldots$ be independent and standard on one probability space, and let $\varrho_n=\sqrt{Z_1^2+\cdots+Z_n^2}$. By the first two steps $U^{(n)}$ has the law of $\frac1{\varrho_n}(Z_1,\ldots,Z_n)$. The variables $Z_i^2$ are independent with the mean $1$, and their fourth moments are finite and equal. By [[ana.measure.strong-law]] $\frac{\varrho_n^2}n\to1$ almost surely. So $\frac{\sqrt n}{\varrho_n}Z_i\to Z_i$ almost surely for $i=1,\ldots,k$. As $g$ is bounded and continuous, the claim follows from [[ana.measure.dominated]]. $\blacksquare$
+  *Step 3.* Part (b) holds. Let $Z_1,Z_2,\ldots$ be independent and standard on one probability space, and let $\varrho_n=\sqrt{Z_1^2+\cdots+Z_n^2}$. By the first two steps $U^{(n)}$ has the law of $\frac1{\varrho_n}(Z_1,\ldots,Z_n)$. The variables $Z_i^2$ are independent with the mean $1$, and by [[prob.gaussian.wick]] their fourth moments are $E(Z_i^8)=7\cdot5\cdot3\cdot1=105$. By [[ana.measure.strong-law]] $\frac{\varrho_n^2}n\to1$ almost surely. So $\frac{\sqrt n}{\varrho_n}Z_i\to Z_i$ almost surely for $i=1,\ldots,k$. As $g$ is bounded and continuous, the claim follows from [[ana.measure.dominated]]. $\blacksquare$
 
   *Remarks*
 
@@ -34,6 +34,9 @@ requires:
 - atom: prob.gaussian.vector
   capability: apply
   reason: Know that the standard law is invariant under orthogonal maps.
+- atom: prob.gaussian.wick
+  capability: apply
+  reason: Compute the eighth moment of a normal variable.
 - atom: ana.measure.strong-law
   capability: apply
   reason: Compute the length of a long Gaussian vector.
@@ -74,4 +77,6 @@ lean:
     without the factor √n tends to 0 in probability. As in the prose: OZ is standard, the characteristic function
     of an invariant law depends only on |t| (a reflection moves t to t''), Fubini gives equality of the two characteristic
     functions and step 1 of prob.gaussian.vector.proof (certified in Vector.lean) equality of the laws; then one
-    sequence of independent normal variables, the strong law of large numbers for the squares and dominated convergence.'
+    sequence of independent normal variables, the strong law of large numbers for the squares and dominated convergence. One
+    difference: the strong law is taken from Mathlib, for independent integrable variables with the same law, while
+    the prose uses the version for bounded fourth moments.'

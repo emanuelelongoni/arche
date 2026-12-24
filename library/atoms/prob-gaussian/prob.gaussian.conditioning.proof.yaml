@@ -8,7 +8,7 @@ gist: Choose the linear prediction so that the error has no covariance with the 
 body: |-
   *The idea*
 
-  For Gaussian vectors, no covariance means independence. So look for a linear function of $Y$ such that the rest of $X$ has the covariance $0$ with $Y$.
+  For two parts of one Gaussian vector, no covariance means independence. So look for a linear function of $Y$ such that the rest of $X$ has the covariance $0$ with $Y$.
 
   *The argument*
 
@@ -21,6 +21,8 @@ body: |-
   *Remarks*
 
   If $C_{YY}$ is singular, there are several matrices $B$. They give the same prediction $B(Y-\mu_Y)$ almost surely, because $(B-B')C_{YY}=0$ implies that the variance of each coordinate of $(B-B')Y$ is $0$.
+
+  A conditional distribution is determined for almost every $y$. Let $\nu'_y$ be another family of laws with the property (c) for which $\nu'_y(Q)$ is a Borel function of $y$ for each Borel set $Q$. Let $Q$ be a box whose corners have rational coordinates, and use (c) for $h=1_Q$ and all $D$. So $\nu_y(Q)=\nu'_y(Q)$ for almost every $y$ with respect to the law of $Y$. There are only countably many such boxes. So outside one null set of $y$ the two laws agree on all of them, and then they are equal, because these boxes are closed under intersection and generate the Borel sets.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -70,7 +72,9 @@ lean:
   scope: 'All three parts for random vectors X in R^ι and Y in R^κ (finite index sets) on any probability space
     whose pair is Gaussian with the given means and covariance blocks; C_YY may be singular, and (b) and (c) hold
     for every B with B C_YY = C_XY. In (c) h is any bounded Borel function, D any Borel set, and ν_y the law N(μ_X
-    + B(y - μ_Y), S), whose existence and uniqueness for each y are included. As in the prose: a combination of
+    + B(y - μ_Y), S). For each y it is included that exactly one law is Gaussian with this mean and this covariance
+    matrix. That any other family with the property (c) agrees with ν_y for almost every y is a remark in the prose
+    and is not part of this declaration. As in the prose: a combination of
     Y without variance is almost surely constant and has covariance 0 with X, so the rows of C_XY lie in the row
     space of C_YY; (R, Y - μ_Y) is a linear image without mixed covariances, hence independent parts by the product
     of characteristic functions (Vector.indep, which is part (b) of the cited atom prob.brownian.gaussian); then

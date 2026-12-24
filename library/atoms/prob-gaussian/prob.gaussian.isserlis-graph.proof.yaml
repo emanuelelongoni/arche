@@ -22,7 +22,11 @@ body: |-
 
   *Remarks*
 
-  The numbers $\varepsilon_0(k)$ are the Catalan numbers. This agrees with the limits for real symmetric matrices in [[prob.concentration.wigner-moments]].
+  The numbers $\varepsilon_0(k)$ are the Catalan numbers. To see this, call $\alpha$ *crossing* if there are $p<q<p'<q'$ with $\alpha(p)=p'$ and $\alpha(q)=q'$. We show that the map is planar, that is, $f(\alpha)=k+1$, exactly if $\alpha$ is not crossing. For $k=1$ both are true. Let $k\ge2$.
+
+  If $f(\alpha)=k+1$, then $\sigma\alpha$ has more than $k$ cycles on $2k$ elements, so it has a fixed point $q$. Then $\alpha(q)=\sigma^{-1}(q)$, so $\alpha$ joins two neighbours on the circle $1,2,\ldots,2k,1$. If $\alpha$ is not crossing, it also joins two neighbours, for example the two elements of a pair $\{p,p'\}$ with the smallest $|p-p'|$. Now remove two neighbours $\sigma^{-1}(q)$ and $q$ that are joined. The fixed point $q$ of $\sigma\alpha$ disappears, and $\sigma^{-1}(q)$ is cut out of its cycle, which keeps at least one other element. So $k$ and $f(\alpha)$ both fall by $1$. The property to be crossing does not change. The claim follows by induction on $k$.
+
+  Now write an opening bracket for the smaller and a closing bracket for the larger element of each pair. This gives a bijection from the $\alpha$ that are not crossing to the balanced sequences of $k$ opening and $k$ closing brackets. By [[comb.count.catalan]] $\varepsilon_0(k)=\frac1{k+1}\binom{2k}k$. The same numbers are the limits for real symmetric matrices in [[prob.concentration.wigner-moments]], which is a theorem on other matrices and on almost sure limits.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -35,6 +39,9 @@ requires:
 - atom: comb.graphs.genus
   capability: apply
   reason: Replace the number of faces by the genus.
+- atom: comb.count.catalan
+  capability: read
+  reason: Know the number of balanced sequences of brackets, for the remark.
 relations:
 - relation: illuminates
   target: prob.concentration.wigner-moments
@@ -67,7 +74,7 @@ steps:
   after:
   - s3
 hypotheses:
-- hypothesis: the entries are Gaussian and independent up to symmetry
+- hypothesis: the entries are built as stated from independent normal variables with mean 0 and variance 1
   used_in:
   - s1
   - s2
@@ -83,4 +90,4 @@ lean:
     those of the prose: covariances of the entries, the trace as a sum over closed walks, one pairing gives 1 exactly
     if the indices are constant on the cycles of σα, sorting by genus. One difference: that Wick''s formula holds
     for complex linear combinations is not deduced by linearity but taken from Wick.lean, where the recursion is
-    proved for such combinations at once. The remark on Catalan numbers is not formalised.'
+    proved for such combinations at once. The remark on Catalan numbers and crossing pairs is not formalised.'

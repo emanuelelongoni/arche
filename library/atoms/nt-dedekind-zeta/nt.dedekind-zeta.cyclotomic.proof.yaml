@@ -14,7 +14,7 @@ body: |-
 
   Let $p$ be a prime number and $q=p^km$ with $p\nmid m$. Let $f$ be the order of $p$ in $(\mathbb Z/m)^\times$ and $g=\frac{\varphi(m)}f$, where $\varphi(m)$ is the order of this group.
 
-  *Step 1.* For every complex number $x$ we have $\prod_\chi(1-\chi^*(p)x)=(1-x^f)^g$, where $\chi$ runs through the characters modulo $q$. The value $\chi^*(p)$ is not $0$ if and only if $p$ does not divide the conductor of $\chi$, that is, the conductor divides $m$. These $\chi$ correspond to the characters $\psi$ modulo $m$, where $\psi$ and $\chi$ agree on the integers coprime to $q$. Then $\psi$ and $\chi$ have the same primitive character, and $\chi^*(p)=\psi(p)$ because $p\nmid m$. The characters of the subgroup of $(\mathbb Z/m)^\times$ that $p$ generates all extend to the whole group in the same number of ways, and this number is $g$. So among the numbers $\psi(p)$ each $f$-th root of unity appears $g$ times. The product of $1-\omega x$ over all $f$-th roots of unity $\omega$ is $1-x^f$.
+  *Step 1.* For every complex number $x$ we have $\prod_\chi(1-\chi^*(p)x)=(1-x^f)^g$, where $\chi$ runs through the characters modulo $q$. The value $\chi^*(p)$ is not $0$ if and only if $p$ does not divide the conductor of $\chi$, that is, the conductor divides $m$. These $\chi$ correspond to the characters $\psi$ modulo $m$, where $\psi$ and $\chi$ agree on the integers coprime to $q$. Then $\psi$ and $\chi$ have the same primitive character, and $\chi^*(p)=\psi(p)$ because $p\nmid m$. By [[grp.abelian.character-extension]] each character of the subgroup $H$ of $(\mathbb Z/m)^\times$ that $p$ generates extends to the whole group. Two extensions differ by a character that is $1$ on $H$. So each character of $H$ has the same number of extensions. As a finite abelian group has as many characters as elements, this number is $\frac{\varphi(m)}f=g$. So among the numbers $\psi(p)$ each $f$-th root of unity appears $g$ times. The product of $1-\omega x$ over all $f$-th roots of unity $\omega$ is $1-x^f$.
 
   *Step 2.* Part (a) holds. By part (b) of [[nt.frobenius.cyclotomic]] there are $g$ prime ideals above $p$, and each has the norm $p^f$. So by the first step with $x=p^{-s}$
   $$\prod_{P\ni p}\frac1{1-N(P)^{-s}}=\frac1{(1-p^{-fs})^g}=\prod_\chi\frac1{1-\chi^*(p)p^{-s}}.$$
@@ -39,6 +39,9 @@ requires:
 - atom: nt.analytic.characters
   capability: apply
   reason: Use the product and the continuity at one.
+- atom: grp.abelian.character-extension
+  capability: apply
+  reason: Extend characters from a subgroup.
 - atom: nt.dedekind-zeta.class-number-formula
   capability: apply
   reason: Let the exponent tend to one.

@@ -5,11 +5,11 @@ status: draft
 title: The eighth roots of 3 and of 48
 gist: Modulo every odd prime 16 is an eighth power, but it is not one in the rational numbers.
 body: |-
-  Let $\alpha=\sqrt[8]3$ and $\beta=\sqrt[8]{48}$ be the positive real roots, and $K=\mathbb Q(\alpha)$, $K'=\mathbb Q(\beta)$. The polynomials $x^8-3$ and $x^8-48$ are irreducible by the criterion of Eisenstein for the prime $3$. So both fields have the degree $8$. We show that for each prime $p$ the prime ideals above $p$ have the same norms in $K$ and in $K'$. Then $\zeta_K=\zeta_{K'}$ by [[nt.dedekind-zeta.euler]].
+  Let $\alpha=\sqrt[8]3$ and $\beta=\sqrt[8]{48}$ be the positive real roots, and $K=\mathbb Q(\alpha)$, $K'=\mathbb Q(\beta)$. The polynomials $x^8-3$ and $x^8-48$ are irreducible by the criterion of [[ring.reduction.eisenstein]] for the prime $3$. So both fields have the degree $8$. We show that for each prime $p$ the prime ideals above $p$ have the same norms in $K$ and in $K'$. Then $\zeta_K=\zeta_{K'}$ by [[nt.dedekind-zeta.euler]].
 
-  *Primes from 5 on.* Let $p\ge5$. One of the numbers $-1$, $2$, $-2$ is a square modulo $p$, because the product of two nonsquares is a square. If $u^2=-1$, then $(1+u)^8=(2u)^4=16$. If $u^2=2$ or $u^2=-2$, then $u^8=16$. So $16=c^8$ in $\mathbb F_p$ for some $c$, and $x^8-48=c^8\bigl((x/c)^8-3\bigr)$. So the irreducible factors of $x^8-3$ and $x^8-48$ over $\mathbb F_p$ have the same degrees. The discriminants of the two polynomials are only divisible by $2$ and $3$, so $p$ does not divide the indices of $\mathbb Z[\alpha]$ and $\mathbb Z[\beta]$ in the rings of integers. By [[nt.frobenius.factorisation]] the degrees of the factors give the norms.
+  *Primes from 5 on.* Let $p\ge5$. One of the numbers $-1$, $2$, $-2$ is a square modulo $p$, because the product of two nonsquares is a square. If $u^2=-1$, then $(1+u)^8=(2u)^4=16$. If $u^2=2$ or $u^2=-2$, then $u^8=16$. So $16=c^8$ in $\mathbb F_p$ for some $c$, and $x^8-48=c^8\bigl((x/c)^8-3\bigr)$. So the irreducible factors of $x^8-3$ and $x^8-48$ over $\mathbb F_p$ have the same degrees. The derivatives are $8x^7$, and the constant terms are not $0$ in $\mathbb F_p$. So neither polynomial has a multiple root over $\mathbb F_p$, and $p$ does not divide the discriminants $\Delta$ of the polynomials. Each $\Delta$ is the discriminant of the field multiplied by the square of the index. So $p$ does not divide the indices of $\mathbb Z[\alpha]$ and $\mathbb Z[\beta]$ in the rings of integers. By [[nt.frobenius.factorisation]] the degrees of the factors give the norms.
 
-  *The primes 2 and 3.* In both fields there is only one prime ideal above $2$, with the norm $2$, and only one above $3$, with the norm $3$. Let $Q$ be a prime ideal above $p$, let $v$ be the exponent of $Q$ in the factorisation of an element, and let $e=v(p)$. By $\sum e_if_i=8$ it is enough to show that $e$ is divisible by $8$. If $\theta$ is a root of a monic integer polynomial of degree $j$ whose other coefficients are divisible by $p$, with a constant term not divisible by $p^2$, then $v(\theta)>0$, and $v(\theta^j)$ is the exponent of the constant term, since the exponents of the other terms are larger. So $j\,v(\theta)=e$.
+  *The primes 2 and 3.* In both fields there is only one prime ideal above $2$, with the norm $2$, and only one above $3$, with the norm $3$. Let $Q$ be a prime ideal above $p$, let $v$ be the exponent of $Q$ in the factorisation of an element, and let $e=v(p)$. By [[ring.valuations.extension]] we have $\sum e_if_i=8$. So it is enough to show that $e$ is divisible by $8$. If $\theta$ is a root of a monic integer polynomial of degree $j$ whose other coefficients are divisible by $p$, with a constant term not divisible by $p^2$, then $v(\theta)>0$, and $v(\theta^j)$ is the exponent of the constant term, since the exponents of the other terms are larger. So $j\,v(\theta)=e$.
 
   For $p=3$ use $\alpha$ and $\beta$ with $j=8$. For $p=2$ and $K$ use $\alpha-1$, a root of $(x+1)^8-3$, whose constant term is $-2$. For $p=2$ and $K'$ let $\delta=\frac{\beta^2}2$. Then $\delta^4=3$, and $\pi=\delta-1$ is a root of $(x+1)^4-3=x^4+4x^3+6x^2+4x-2$. So $e=4k$ with $k=v(\pi)$. This equation also says $\pi^4=2w$ with $w=1-2\pi-3\pi^2-2\pi^3$. For $\eta=\frac\beta{\pi^2}$ we get $\eta^2=\frac{2\delta}{2w}=\frac\delta w$ and
   $$(\eta-1)(\eta+1)=\frac{\delta-w}w=\frac{\pi\,(3+3\pi+2\pi^2)}w.$$
@@ -19,7 +19,7 @@ body: |-
 
   *What is true*
 
-  Two finite Galois extensions of $\mathbb Q$ with the same zeta function are isomorphic. From the zeta function one reads the number of the prime ideals with the norm $p$, and so the primes that split completely. Then [[nt.dedekind-zeta.split]] applies.
+  Two finite Galois extensions of $\mathbb Q$ with the same zeta function are isomorphic. If two series $\sum a_nn^{-s}$ and $\sum b_nn^{-s}$ converge absolutely for large $s$ and have the same sums, then $a_n=b_n$ for all $n$: otherwise let $k$ be the first index with $a_k\ne b_k$, multiply the difference by $k^s$ and let $s\to\infty$, and $a_k-b_k=0$ follows. So one reads from the zeta function the number of the prime ideals with the norm $p$ for each $p$. Leave out the finitely many primes that divide one of the two discriminants. For the others all $e_i$ are $1$ and all $f_i$ are equal, so $p$ splits completely if and only if there is a prime ideal with the norm $p$. So up to finitely many the same primes split completely in both fields, and [[nt.dedekind-zeta.split]] applies.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -32,6 +32,12 @@ requires:
 - atom: nt.frobenius.factorisation
   capability: apply
   reason: Read the prime ideals above a prime off a polynomial.
+- atom: ring.reduction.eisenstein
+  capability: apply
+  reason: Show that the two polynomials are irreducible.
+- atom: ring.valuations.extension
+  capability: apply
+  reason: Compare the ramification indices with the degree.
 - atom: nt.dedekind-zeta.split
   capability: read
   reason: Know what the primes say about Galois extensions.

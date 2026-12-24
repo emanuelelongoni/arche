@@ -19,7 +19,7 @@ body: |-
 
   *Remarks*
 
-  The bound $d_n\le4^n$, which has an elementary proof, is not sufficient, since $4^3>27$. The exact order of $I_n$ is $(\sqrt2-1)^{4n}$, about $34^{-n}$. That $\zeta(2)=\frac{\pi^2}6$ is irrational follows from the irrationality of $\pi^2$.
+  The bound $d_n\le4^n$, which has an elementary proof, is not sufficient, since $4^3>27$. The exact rate is $\lim I_n^{1/n}=(\sqrt2-1)^4$, about $\frac1{34}$. This number is the largest value in the cube of the quotient whose $n$-th power occurs in Step 5 of [[nt.approx.zeta-three-integrals.proof]]. It is attained only at $x=y=\sqrt2-1$, $w=\frac1{\sqrt2}$. The numbers $I_n$ themselves are smaller than every constant multiple of $(\sqrt2-1)^{4n}$ for large $n$. That $\zeta(2)=\frac{\pi^2}6$ is irrational follows from the irrationality of $\pi^2$.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-numbers.md
   original: true
@@ -32,6 +32,10 @@ requires:
 - atom: nt.analytic.prime-number-theorem
   capability: apply
   reason: It shows that the common denominators grow more slowly than the integrals shrink.
+relations:
+- relation: uses
+  target: nt.approx.zeta-three-integrals.proof
+  reason: The remark on the exact rate refers to the integral in its fifth step.
 parts:
 - id: idea
   title: The idea
@@ -53,5 +57,5 @@ lean:
   declaration: Arche.Lessons.Approximation.ZetaThree.irrational
   scope: 'The sum of the series 1/m³ is irrational. As in the prose: d_n ≤ n^π(n) and the prime number theorem (cited,
     from Mathlib) give d_n ≤ e^(1.05n) for large n; for ζ(3) = A/B the numbers B·d_n³·I_n are positive integers,
-    and they tend to 0 because e^3.15 < 24 < 27. The closing remarks (4^n, the exact order of I_n, ζ(2)) are not
+    and they tend to 0 because e^3.15 < 24 < 27. The closing remarks (4^n, the limit of I_n^(1/n), ζ(2)) are not
     formalised.'

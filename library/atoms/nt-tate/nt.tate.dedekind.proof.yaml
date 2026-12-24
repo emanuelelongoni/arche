@@ -9,11 +9,11 @@ body: |-
 
   Let $G_1(s)=\pi^{-s/2}\Gamma(\frac s2)$ and $G_2(s)=(2\pi)^{1-s}\Gamma(s)$. By part (a) of [[nt.explicit.continuation]] they have no zeros. Their poles are simple. Those of $G_1$ are $0,-2,-4,\ldots$, and those of $G_2$ are $0,-1,-2,\ldots$.
 
-  *Step 1.* Let $f(x)=f_\infty(x_\infty)\varphi(x_f)$, where $f_\infty$ is the product of $e^{-\pi x^2}$ for the real places and of $e^{-2\pi|x|^2}$ for the complex ones, and $\varphi$ is $1$ on $\widehat{\mathcal O}$ and $0$ elsewhere; then $\hat f=f_\infty\hat\varphi$, and $\hat\varphi$ is $|d|^{-1/2}$ on $\widehat{\mathcal O^\vee}$ and $0$ elsewhere. The function $e^{-\pi x^2}$ is its own transform. For $x=u+iv$ and $y=u'+iv'$ the transform of $e^{-2\pi|x|^2}$ is
+  *Step 1.* Let $f(x)=f_\infty(x_\infty)\varphi(x_f)$, where $f_\infty$ is the product of $e^{-\pi x^2}$ for the real places and of $e^{-2\pi|x|^2}$ for the complex ones, and $\varphi$ is $1$ on $\widehat{\mathcal O}$ and $0$ elsewhere; then $\hat f=f_\infty\hat\varphi$, and $\hat\varphi$ is $|d|^{-1/2}$ on $\widehat{\mathcal O^\vee}$ and $0$ elsewhere. By part (c) of [[ana.transform.rules]] the function $e^{-\pi x^2}$ is its own transform, and by part (b) that of $e^{-2\pi u^2}$ is $\frac1{\sqrt2}e^{-\pi\xi^2/2}$. For $x=u+iv$ and $y=u'+iv'$ the transform of $e^{-2\pi|x|^2}$ is
   $$2\int e^{-2\pi u^2-4\pi iuu'}du\int e^{-2\pi v^2+4\pi ivv'}dv=2\cdot\frac{e^{-2\pi u'^2}}{\sqrt2}\cdot\frac{e^{-2\pi v'^2}}{\sqrt2}=e^{-2\pi|y|^2}.$$
   The transform $\hat\varphi$ was computed in the sixth step of [[nt.tate.transform.proof]].
 
-  *Step 2.* For $\operatorname{Re}s>1$ we have $Z(f,s)=G_1(s)^{r_1}G_2(s)^{r_2}\zeta_K(s)$. The integral is the product of the integrals over the $K_v^\times$ for the infinite places and over $J_f$. For a real place use $w=\pi x^2$ in [[ana.gamma.integral]]:
+  *Step 2.* For $\operatorname{Re}s>1$ we have $Z(f,s)=G_1(s)^{r_1}G_2(s)^{r_2}\zeta_K(s)$. The integral is the product of the integrals over the $K_v^\times$ for the infinite places and over $J_f$. We first note that $\Gamma(s)=\int_0^\infty w^{s-1}e^{-w}dw$ for all $s$ with $\operatorname{Re}s>0$. For real $s$ this is [[ana.gamma.integral]]. For $0<a\le\operatorname{Re}s\le b$ the integrand is at most $(w^{a-1}+w^{b-1})e^{-w}$ in absolute value, and this function is integrable. So the integral is continuous in $s$ by [[ana.measure.dominated]]. By [[ana.measure.fubini]] its integral around every triangle is $0$, and by [[ana.complex.morera]] it is holomorphic. By [[ana.complex.identity]] it agrees with $\Gamma$. For a real place use this with $w=\pi x^2$:
   $$2\int_0^\infty e^{-\pi x^2}x^{s}\frac{dx}x=\pi^{-s/2}\,\Gamma\bigl(\tfrac s2\bigr).$$
   For a complex place $|x|_v=r^2$, and with $w=2\pi r^2$
   $$2\pi\int_0^\infty e^{-2\pi r^2}r^{2s}\,\frac{2\,dr}r=2\pi(2\pi)^{-s}\,\Gamma(s).$$
@@ -52,7 +52,22 @@ requires:
   reason: It says how the cosets of the units correspond to ideals.
 - atom: ana.gamma.integral
   capability: apply
-  reason: It turns the integrals at the infinite places into Gamma values.
+  reason: It turns the integrals at the infinite places into Gamma values for real arguments.
+- atom: ana.transform.rules
+  capability: apply
+  reason: It gives the transform of the Gaussian function.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: It shows that the Gamma integral is continuous in the complex variable.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: It exchanges the Gamma integral with the integral around a triangle.
+- atom: ana.complex.morera
+  capability: apply
+  reason: It shows that the Gamma integral is holomorphic.
+- atom: ana.complex.identity
+  capability: apply
+  reason: It extends the integral formula from real to complex arguments.
 - atom: nt.explicit.continuation
   capability: apply
   reason: It says that the Gamma function has no zeros, and where its poles are.

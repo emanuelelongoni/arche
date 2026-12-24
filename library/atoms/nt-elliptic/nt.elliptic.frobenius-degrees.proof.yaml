@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  The *degree* of a quotient $\frac uv$ of polynomials is $\deg u-\deg v$. The degree of a product is the sum of the degrees. The degree of a sum is at most the larger degree, with equality if the two degrees differ. The map $z\mapsto z^q$ respects sums and products in $L$ and fixes $F$. So $P_0$ lies on the curve, since $Q$ does.
+  The *degree* of a quotient $\frac uv$ of polynomials is $\deg u-\deg v$, and the degree of $0$ is $-\infty$. The degree of a product is the sum of the degrees. The degree of a sum is at most the larger degree, with equality if the two degrees differ. The map $z\mapsto z^q$ respects sums and products in $L$ and fixes $F$. So $P_0$ lies on the curve, since $Q$ does.
 
   *Step 1.* If $P_n\ne O$, the first coordinate of $P_n$ belongs to $K$. Let $z\mapsto\bar z$ be the automorphism of $L$ over $K$ with $\bar s=-s$. It acts on the coordinates of points, and it respects the addition, because the addition is given by formulas with coefficients in $F$. So the points $P$ with $\bar P=-P$ form a subgroup of $E(L)$. It contains $Q$, and it contains $P_0$, since $s^q=f(t)^{(q-1)/2}s$. So it contains $P_n$. The first coordinates of $\bar P_n$ and $-P_n$ are equal, so the first coordinate of $P_n$ is fixed by the automorphism.
 
@@ -20,7 +20,7 @@ body: |-
   $$x_++x_-=\frac{2(x+t)(xt+a)+4b}{(x-t)^2},\qquad x_+x_-=\frac{(xt-a)^2-4b(x+t)}{(x-t)^2}.$$
   The second numerator has the degree $2\delta+2$, the first one at most $2\delta+1$, and the denominator at most $2\delta$. So the degree of $x_+x_-$ is at least $2$, and it is larger than the degree of $x_++x_-$. Suppose that one of the two, say $x_+$, had a degree $\le0$. Then $x_-$ would have a degree at least that of $x_+x_-$, so a positive one, and $x_++x_-$ would have the same degree as $x_-$. This is a contradiction.
 
-  *Step 3.* Let $g,h\in F[t]$ be coprime, $h\ne0$. Then the three polynomials
+  *Step 3.* If $g,h\in F[t]$ are coprime and $h\ne0$, then the three polynomials
   $$A=(g-th)^2,\qquad B=2(g+th)(tg+ah)+4bh^2,\qquad C=(tg-ah)^2-4bh(g+th)$$
   have no common factor of positive degree. Suppose that an irreducible polynomial $\pi$ divides all three. Modulo $\pi$ we have $g\equiv th$. So $\pi$ does not divide $h$, since it would divide $g$ as well. Insert $g\equiv th$. Then
   $$B\equiv h^2\bigl(4t(t^2+a)+4b\bigr)=4h^2f(t),\qquad C\equiv h^2\bigl((t^2-a)^2-8bt\bigr)=h^2\bigl(f'(t)^2-8tf(t)\bigr).$$
@@ -79,7 +79,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $g,h\in F[t]$ be coprime, $h\ne0$.
+  output: If $g,h\in F[t]$ are coprime and $h\ne0$, then the three polynomials $A=(g-th)^2,\qquad B=2(g+th)(tg+ah)+4bh^2,\qquad
+    C=(tg-ah)^2-4bh(g+th)$ have no common factor of positive degree.
   title: A coprimality
 - id: s4
   output: Part (b) holds.

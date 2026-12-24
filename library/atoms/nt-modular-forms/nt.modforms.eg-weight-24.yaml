@@ -7,6 +7,7 @@ gist: In the first weight with two independent cusp forms the eigenforms have co
 body: |-
   By [[nt.modforms.structure]] $S_{24}=\Delta\cdot M_{12}$ has the basis
   $$g=\Delta E_4^3=q+696q^2+162252q^3+12831808q^4+\cdots,\qquad h=\Delta^2=q^2-48q^3+1080q^4+\cdots.$$
+  The coefficients follow from $E_4=1+240q+2160q^2+6720q^3+\cdots$ in [[nt.modforms.eisenstein]] and $\Delta=q-24q^2+252q^3-1472q^4+\cdots$ in [[nt.modforms.delta]].
 
   *The matrix of $T_2$*
 
@@ -23,7 +24,7 @@ body: |-
 
   *What it shows*
 
-  The number $144169$ is a prime. So the coefficients of the eigenforms are not rational, although $S_{24}$ has a basis with integer coefficients. The map $\sqrt{144169}\mapsto-\sqrt{144169}$ exchanges the two eigenforms. In weight $12$ there is only one normalised eigenform, $\Delta$, and its coefficients are integers.
+  The number $144169$ is a prime. So the second coefficients of the two eigenforms are irrational, although $S_{24}$ has a basis with integer coefficients. The map $\sqrt{144169}\mapsto-\sqrt{144169}$ exchanges the two eigenforms. In weight $12$ there is only one normalised eigenform, $\Delta$, and its coefficients are integers.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-numbers.md
   original: true
@@ -35,6 +36,12 @@ requires:
 - atom: nt.modforms.structure
   capability: apply
   reason: It gives a basis of the cusp forms of weight twenty-four.
+- atom: nt.modforms.eisenstein
+  capability: apply
+  reason: It gives the expansion of $E_4$.
+- atom: nt.modforms.delta
+  capability: apply
+  reason: It gives the expansion of $\Delta$.
 relations:
 - relation: illuminates
   target: nt.modforms.eigenforms

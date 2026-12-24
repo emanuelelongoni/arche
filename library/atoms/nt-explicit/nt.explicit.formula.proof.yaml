@@ -8,7 +8,7 @@ gist: The count is an integral over a vertical line, and moving this line to the
 body: |-
   *The idea*
 
-  By [[nt.explicit.perron]] the sum of $\Lambda(n)$ over $n\le x$ is the integral of $-\frac{\zeta'(s)}{\zeta(s)}\frac{x^s}s$ over a line to the right of $1$. The poles of this function are $1$, $0$ and the zeros of $\zeta$. Their residues are the terms of the formula.
+  By [[nt.explicit.perron]] $\psi_0(x)$ is the limit for $T\to\infty$ of $\frac1{2\pi i}$ times the integral of $-\frac{\zeta'(s)}{\zeta(s)}\frac{x^s}s$ along the segment from $c-iT$ to $c+iT$ with $c>1$. The poles of this function are $1$, $0$ and the zeros of $\zeta$. Their residues are the terms of the formula.
 
   *The argument*
 
@@ -28,7 +28,7 @@ body: |-
 
   *Step 3.* For $T'$ as in Step 2
   $$\frac1{2\pi i}\int_{c-iT'}^{c+iT'}-\frac{\zeta'(s)}{\zeta(s)}\,\frac{x^s}s\,ds=\Sigma+E_2,\qquad E_2\ll\frac{x\ln^2T}T,$$
-  where $\Sigma$ is the sum of the residues of the integrand at all its poles with $|\operatorname{Im}s|<T'$. For an odd integer $U\ge3$ take the rectangle with the corners $c\pm iT'$ and $-U\pm iT'$. No pole lies on its sides. By [[ana.complex.residue]], whose proof is also valid for rectangles, the integral around it is the sum of the residues inside. On the horizontal sides with $-1\le\sigma\le c$ the integrand is $\ll\ln^2T\cdot\frac{x^\sigma}T$, and $\int_{-\infty}^cx^\sigma d\sigma=\frac{ex}{\ln x}\ll x$. For $\sigma\le-1$ part (c) of [[nt.explicit.zeros]] gives $\frac1{|s|}\bigl|\frac{\zeta'(s)}{\zeta(s)}\bigr|\ll\frac{\ln(2|s|)}{|s|}\ll\frac{\ln T}T$, since $|s|\ge T'\ge10$ and $\frac{\ln2u}u$ decreases for $u\ge2$. The integral of $x^\sigma$ over $\sigma\le-1$ is $\ll1$. On the left side the integrand is $\ll\ln(2(U+T'))\frac{x^{-U}}U$, and the length is $2T'$. So this part tends to $0$ for $U\to\infty$.
+  where $\Sigma$ is the sum of the residues of the integrand at all its poles with $|\operatorname{Im}s|<T'$. For an odd integer $U\ge3$ take the rectangle with the corners $c\pm iT'$ and $-U\pm iT'$. No pole lies on its sides. The integral around it, divided by $2\pi i$, is the sum of the residues inside. For a circle this is [[ana.complex.residue]]. For the rectangle, take a slightly larger open rectangle that contains no other poles. All poles $a$ of the integrand are simple. So the integrand is $\sum_a\frac{r_a}{s-a}+h(s)$ with the residues $r_a$ at the poles $a$ inside and a function $h$ that is holomorphic on the larger rectangle. A diagonal cuts the given rectangle into two triangles, so the integral of $h$ is $0$ by [[ana.complex.goursat]]. For $\frac1{s-a}$ cut the plane along the ray from $a$ to the left. On the rest a branch of $\ln(s-a)$ is an antiderivative, and its imaginary part increases from $-\pi$ to $\pi$ along the boundary. So this integral is $2\pi i$. On the horizontal sides with $-1\le\sigma\le c$ the integrand is $\ll\ln^2T\cdot\frac{x^\sigma}T$, and $\int_{-\infty}^cx^\sigma d\sigma=\frac{ex}{\ln x}\ll x$. For $\sigma\le-1$ part (c) of [[nt.explicit.zeros]] gives $\frac1{|s|}\bigl|\frac{\zeta'(s)}{\zeta(s)}\bigr|\ll\frac{\ln(2|s|)}{|s|}\ll\frac{\ln T}T$, since $|s|\ge T'\ge10$ and $\frac{\ln2u}u$ decreases for $u\ge2$. The integral of $x^\sigma$ over $\sigma\le-1$ is $\ll1$. On the left side the integrand is $\ll\ln(2(U+T'))\frac{x^{-U}}U$, and the length is $2T'$. So this part tends to $0$ for $U\to\infty$.
 
   *Step 4.* We have $\Sigma=x-\sum_{|\gamma|<T'}\frac{x^\rho}\rho-\ln2\pi-\frac12\ln\bigl(1-x^{-2}\bigr)$. If $\zeta(s)=(s-a)^mg(s)$ with $g(a)\ne0$, then $\frac{\zeta'}\zeta$ has the residue $m$ at $a$. So the residue of the integrand at a zero $a\neq 0$ of order $m$ is $-m\frac{x^a}a$. For the zeros $\rho$ this gives the sum, in which each zero occurs $m$ times. For the simple zeros $-2k$ with $k\ge1$ it gives $\frac{x^{-2k}}{2k}$, and $\sum_{k\ge1}\frac{x^{-2k}}{2k}=-\frac12\ln(1-x^{-2})$. At $1$ we have $m=-1$ and the residue $x$. At $0$ the residue is $-\frac{\zeta'(0)}{\zeta(0)}=-\ln2\pi$ by [[nt.explicit.continuation]].
 
@@ -52,8 +52,11 @@ requires:
   capability: apply
   reason: Its part (c) is the series for the logarithmic derivative.
 - atom: ana.complex.residue
+  capability: recognise
+  reason: It is the same theorem for a circle, and it defines the residue.
+- atom: ana.complex.goursat
   capability: apply
-  reason: It collects the poles inside a rectangle.
+  reason: It removes the holomorphic part of the integral around the rectangle.
 parts:
 - id: idea
   title: The idea

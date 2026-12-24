@@ -32,6 +32,13 @@ requires:
 - atom: nt.division.false-factorisation
   capability: read
   reason: See a system of numbers in which each of the proofs must fail.
+relations:
+- relation: illuminates
+  target: ring.factors.pid-unique
+  reason: The first of the three proofs is the one that works for all principal ideal domains.
+- relation: illuminates
+  target: ring.quadratic.gaussian-unique
+  reason: The Gaussian integers have division with remainder and so the first proof, but no order for the second.
 parts:
 - id: a-test-for-each-proof
   title: A test for each proof

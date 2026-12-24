@@ -1,0 +1,24 @@
+id: geo.coordinates.dilatation
+kind: definition
+cluster: geo-coordinates
+status: draft
+title: Dilatations and translations of an affine plane
+gist: A stretching or a shift can be recognised by lines alone, because it sends every line to a parallel one.
+body: |-
+  Let $\mathcal A$ be an affine plane. We write $PQ$ for the line through two different points $P$ and $Q$, and $\ell\parallel m$ if two lines are parallel; equal lines are parallel too.
+
+  A *dilatation* of $\mathcal A$ is a bijection $\sigma$ of the set of points with
+  $$\sigma(P)\sigma(Q)\parallel PQ\qquad\text{for all points }P\ne Q.$$
+  A *translation* is a dilatation that is the identity or has no fixed point.
+
+  If $P\ne\sigma(P)$, the line $P\sigma(P)$ is called a *trace* of $\sigma$.
+
+  In the plane $\mathbb R^2$ the maps $x\mapsto x+v$ are translations, and the maps $x\mapsto c+\lambda(x-c)$ with $\lambda\ne0$ are dilatations with the fixed point $c$. The definition uses neither numbers nor distances, so it makes sense in every affine plane. Nothing is claimed about how many dilatations there are. In some planes the identity is the only one that is easy to see.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.completion
+  capability: read
+  reason: Know the axioms of an affine plane and what parallel lines are.

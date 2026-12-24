@@ -1,0 +1,76 @@
+id: geo.drums.weyl.proof
+kind: proof
+cluster: geo-drums
+status: draft
+title: Squares from below, waves from above
+gist: Small squares inside the domain provide many functions with little energy, and the Fourier transform shows
+  that there cannot be more.
+body: |-
+  *The idea*
+
+  To see that there are many tones, put small squares into $\Omega$ and use the known tones of a square. To see that there are not more, look at the Fourier transforms of the eigenfunctions. A function with energy below $\lambda$ has its waves mostly in the disc $|\xi|^2<\lambda$, and an orthonormal system of functions that live on $\Omega$ can fill each frequency only up to the bound $\frac{|\Omega|}{4\pi^2}$.
+
+  *The argument*
+
+  *Step 1.* $\displaystyle\liminf_{\lambda\to\infty}\frac{N(\lambda)}\lambda\ge\frac{|\Omega|}{4\pi}$. Let $\delta>0$. As $\Omega$ is open, there are finitely many disjoint open squares $Q_1,\ldots,Q_m\subseteq\Omega$ with total area at least $|\Omega|-\delta$: take all squares of a sufficiently fine grid that lie in $\Omega$. For a square $Q$ with side $s$ and corner $p$ the functions $\sin\frac{j\pi(x_1-p_1)}s\sin\frac{l\pi(x_2-p_2)}s$ with $j,l\ge1$, extended by $0$, lie in $H^1_0(\Omega)$. They are orthogonal both for $\int uv$ and for $a$, and $a(u,u)=\mu\int u^2$ with $\mu=\frac{\pi^2(j^2+l^2)}{s^2}$. Let $E$ be spanned by those of all squares $Q_i$ for which $\mu\le\lambda$. Functions for different squares are orthogonal too. So $a(u,u)\le\lambda\int u^2$ on $E$, and $N(\lambda)\ge\dim E$ by [[geo.drums.tones]] (b). By [[ana.pde.eigenvalues]] (b) with $n=2$ the number of these functions for $Q_i$ is $\frac{|Q_i|}{4\pi}\lambda$ up to an error that is small compared with $\lambda$. So the lower limit is at least $\frac{|\Omega|-\delta}{4\pi}$ for every $\delta>0$.
+
+  *Step 2.* Part (a) holds. Extend each eigenfunction $e_k$ by $0$ to $\mathbb R^2$. As a limit of test functions on $\Omega$ it lies in $H^1(\mathbb R^2)$. Let $\hat e_k(\xi)=\frac1{2\pi}\int_\Omega e_k(x)e^{-i\langle\xi,x\rangle}dx$. By [[ana.transform.plancherel]], applied in one variable after the other,
+  $$\int|\hat e_k|^2d\xi=1,\qquad\int|\xi|^2|\hat e_k|^2d\xi=\int|\nabla e_k|^2=\lambda_k.$$
+  We write $t_+=\max(t,0)$. So
+  $$\lambda-\lambda_k=\int(\lambda-|\xi|^2)|\hat e_k(\xi)|^2d\xi\le\int(\lambda-|\xi|^2)_+|\hat e_k(\xi)|^2d\xi.$$
+  Sum this over the $k$ with $\lambda_k<\lambda$. For fixed $\xi$ the numbers $2\pi\hat e_k(\xi)$ are the coefficients of the function $e^{-i\langle\xi,x\rangle}$ on $\Omega$ for the orthonormal system $(e_k)$. So $\sum_k|\hat e_k(\xi)|^2\le\frac1{4\pi^2}\int_\Omega|e^{-i\langle\xi,x\rangle}|^2dx=\frac{|\Omega|}{4\pi^2}$, by Bessel's inequality. Hence
+  $$\sum_{\lambda_k<\lambda}(\lambda-\lambda_k)\le\frac{|\Omega|}{4\pi^2}\int(\lambda-|\xi|^2)_+d\xi=\frac{|\Omega|}{4\pi^2}\cdot2\pi\int_0^{\sqrt\lambda}(\lambda-r^2)r\,dr=\frac{|\Omega|}{4\pi^2}\cdot\frac{\pi\lambda^2}2.$$
+
+  *Step 3.* Part (b) holds. Let $R(\lambda)=\sum_{\lambda_k<\lambda}(\lambda-\lambda_k)=\int_0^\lambda N(t)\,dt$ and $c=\frac{|\Omega|}{8\pi}$. By Step 1 the lower limit of $\frac{R(\lambda)}{\lambda^2}$ is at least $c$, and by Step 2 $R(\lambda)\le c\lambda^2$. So $\frac{R(\lambda)}{\lambda^2}\to c$. Let $\varepsilon>0$. As $N$ does not decrease,
+  $$\varepsilon\lambda\,N(\lambda)\le\int_\lambda^{(1+\varepsilon)\lambda}N(t)\,dt=R((1+\varepsilon)\lambda)-R(\lambda).$$
+  Divide by $\varepsilon\lambda^2$. The right side tends to $\frac{c\,((1+\varepsilon)^2-1)}\varepsilon=c\,(2+\varepsilon)$. So the upper limit of $\frac{N(\lambda)}\lambda$ is at most $c(2+\varepsilon)$ for every $\varepsilon>0$, hence at most $2c=\frac{|\Omega|}{4\pi}$. Together with Step 1 this is the claim. $\blacksquare$
+
+  *Remarks*
+
+  Weyl's own proof covers the domain by squares and compares with functions that need not vanish on the sides of the squares. It needs that the border of the domain has the area $0$. The proof given here does not.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.drums.weyl
+requires:
+- atom: geo.drums.tones
+  capability: apply
+  reason: Bound the number of tones from below by the dimension of a space of functions.
+- atom: ana.pde.eigenvalues
+  capability: apply
+  reason: Count the tones of a square.
+- atom: ana.transform.plancherel
+  capability: apply
+  reason: Express the energy of a function by its Fourier transform.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $\displaystyle\liminf_{\lambda\to\infty}\frac{N(\lambda)}\lambda\ge\frac{|\Omega|}{4\pi}$.
+  title: The lower bound
+- id: s2
+  output: Part (a) holds.
+  title: The upper bound for a sum
+- id: s3
+  output: Part (b) holds.
+  title: From the sum to the number
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\Omega$ is open
+  used_in:
+  - s1
+  note: It is filled by small squares up to a small area.
+- hypothesis: $\Omega$ is bounded
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: It gives the list of the tones and a finite area.

@@ -1,0 +1,28 @@
+id: x.geo.tilings.corners
+kind: problem
+cluster: geo-tilings
+status: draft
+title: The corners of a tiling of the sphere
+gist: Count the corners of each kind in the tiling by one hundred and twenty triangles.
+body: |-
+  The mirror images of a triangle on the unit sphere with the angles $\frac\pi5,\frac\pi3,\frac\pi2$ tile the sphere. Let $V_5,V_3,V_2$ be the numbers of the points of the sphere at which corners with the angle $\frac\pi5$, $\frac\pi3$, $\frac\pi2$ lie.
+
+  (a) Show that at a point where a corner with the angle $\frac\pi5$ lies all corners have this angle, and find $V_5,V_3,V_2$.
+
+  (b) Join two points of the first kind if they are connected by two sides of triangles that meet in a point of the third kind and lie on one great circle. Which solid do you see?
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.tilings.spherical
+  capability: apply
+  reason: Use the number of triangles.
+exercises:
+- atom: geo.tilings.poincare
+  capability: apply
+- atom: geo.tilings.spherical
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

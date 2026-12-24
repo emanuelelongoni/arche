@@ -1,0 +1,118 @@
+id: geo.cauchy.arm.proof
+kind: proof
+cluster: geo-cauchy
+status: draft
+title: Open one joint until the polygon becomes flat
+gist: Open the last joint as far as convexity allows; when it no longer allows it, a corner has become superfluous
+  and can be removed.
+body: |-
+  *The idea*
+
+  For a triangle the claim is the law of cosines: a larger angle has a larger opposite side. If one opens the joints one after the other, a polygon in between need not be convex, and then the argument breaks down. This is the difficulty, and it is met by stopping at the moment when convexity is about to be lost.
+
+  *The argument*
+
+  We use induction on $n$.
+
+  *Step 1.* The lemma holds for $n=3$. By the law of cosines
+  $$\cos|p_1p_3|=\cos|p_1p_2|\cos|p_2p_3|+\sin|p_1p_2|\sin|p_2p_3|\cos\alpha_2.$$
+  The sines are positive, since $p_1,p_2$ and $p_2,p_3$ are linearly independent. So $|p_1p_3|$ is a strictly increasing function of $\alpha_2\in(0,\pi)$.
+
+  Let $n\ge4$, and suppose that the lemma holds for $n-1$.
+
+  *Step 2.* If $\alpha_i=\alpha'_i$ for some $i$ with $2\le i\le n-1$, the lemma holds. The triangles $p_{i-1}p_ip_{i+1}$ and $p'_{i-1}p'_ip'_{i+1}$ agree in two sides and the angle between them. So they agree in the third side and the other angles. Remove $p_i$ and $p'_i$. By [[geo.cauchy.polygon]] the remaining polygons are convex, and at $p_{i-1}$ and $p_{i+1}$ the angles of both have decreased by the same amounts. So the hypotheses hold for the shorter polygons, and the lemma for $n-1$ gives the inequality. Equality implies that the angles of the shorter polygons agree at all corners except the ends, and then so do those of the long ones.
+
+  *Step 3.* From now on let $\alpha_i<\alpha'_i$ for all $i$ with $2\le i\le n-1$; for $\beta\in[\alpha_{n-1},\alpha'_{n-1}]$ let $q(\beta)$ be the point with $|p_{n-1}q(\beta)|=|p_{n-1}p_n|$ for which the left turn at $p_{n-1}$ from the direction of $q(\beta)$ to that of $p_{n-2}$ is $\beta$; then $|p_1q(\beta)|$ is a strictly increasing function of $\beta$. Seen from $p_{n-1}$ the points $p_n,p_1,p_2,\ldots,p_{n-2}$ follow each other by left turns of sum $\alpha_{n-1}$. Let $\varepsilon_i\ge0$ be the turn from $p_i$ to $p_{n-2}$. Then $0=\varepsilon_{n-2}<\cdots<\varepsilon_1<\alpha_{n-1}$. The angle at $p_{n-1}$ in the triangle $p_1p_{n-1}q(\beta)$ is $\beta-\varepsilon_1$, which lies in $(0,\pi)$ and increases with $\beta$. Use the formula of Step 1. For $\beta=\alpha_{n-1}$ we have $q(\beta)=p_n$.
+
+  *Step 4.* If $p_1,\ldots,p_{n-1},q(\beta)$ is convex for $\beta=\alpha'_{n-1}$, the lemma holds. This polygon has the angles $\alpha_2,\ldots,\alpha_{n-2}$ and $\alpha'_{n-1}$. Its sides except the last one are as long as those of $p'$. So Step 2 applies to it and $p'$, and with Step 3
+  $$|p_1p_n|<|p_1q(\alpha'_{n-1})|\le|p'_1p'_n|.$$
+
+  *Step 5.* If $p_1,\ldots,p_{n-1},q(\alpha'_{n-1})$ is not convex, there is $\beta\in(\alpha_{n-1},\alpha'_{n-1}]$ such that for $q=q(\beta)$ the polygon $p_2,\ldots,p_{n-1},q$ is convex and $|p_2q|=|p_2p_1|+|p_1q|$. The determinants $\det(p_i,p_j,q(\beta))$ with $i<j\le n-1$ are continuous in $\beta$ and positive for $\beta=\alpha_{n-1}$. Let $\beta$ be the least value for which one of them is not positive, and $q=q(\beta)$. So all are $\ge0$, and at least one is $0$.
+
+  For $i\le n-2$ the determinant $\det(p_i,p_{n-1},q)=\det(p_{n-1},q,p_i)$ is positive, since the turn at $p_{n-1}$ from $q$ to $p_i$ is $\beta-\varepsilon_i\in(0,\pi)$. Let $w_j$ be the projection of $p_j$ to $q^\perp$, and $[w_i,w_j]=\det(q,p_i,p_j)=\det(p_i,p_j,q)$. Then $[w_i,w_{n-1}]>0$ for $i\le n-2$, so $w_{n-1}$ is reached from $w_i$ by a left turn $\psi_i\in(0,\pi)$. From $[w_i,w_j]\ge0$ for $i<j$ we get $\psi_1\ge\psi_2\ge\cdots\ge\psi_{n-2}>0$. A determinant $\det(p_i,p_j,q)$ with $i<j\le n-2$ is $0$ exactly if $\psi_i=\psi_j$, and then $\psi_i=\psi_{i+1}$.
+
+  Suppose that $\psi_i=\psi_{i+1}$, where $i+1\le n-2$. The vectors $w_i,w_{i+1}$ are positive multiples of each other. So $q,p_i,p_{i+1}$ are linearly dependent, and $q=ap_i+bp_{i+1}$, because $p_i,p_{i+1}$ are independent. Projecting to $q^\perp$ gives $aw_i+bw_{i+1}=0$, so $a$ and $b$ have opposite signs; neither is $0$. For $k=n-1>i+1$ we have
+  $$0<\det(p_i,p_k,q)=b\det(p_i,p_k,p_{i+1})=-b\det(p_i,p_{i+1},p_k),$$
+  so $b<0$ and $a>0$. If $i\ge2$, then
+  $$0\le\det(p_1,p_i,q)=b\det(p_1,p_i,p_{i+1})<0,$$
+  a contradiction. So $i=1$. Hence $\det(p_1,p_2,q)=0$, and all $\det(p_i,p_j,q)$ with $2\le i<j\le n-1$ are positive. So $p_2,\ldots,p_{n-1},q$ is convex. From $q=ap_1+bp_2$ we get $p_1=\frac1a(q+|b|p_2)$, a combination of $q$ and $p_2$ with positive coefficients. So $p_1$ lies on the shorter great arc from $p_2$ to $q$, and the lengths add up.
+
+  *Step 6.* The lemma holds in the situation of Step 5. The polygons $p_2,\ldots,p_{n-1},q$ and $p'_2,\ldots,p'_n$ are convex and have $n-1$ corners. Their sides except the last one are equally long. At $p_3,\ldots,p_{n-2}$ the angles are $\alpha_i<\alpha'_i$, and at $p_{n-1}$ the angle is $\beta\le\alpha'_{n-1}$. So $|p_2q|\le|p'_2p'_n|$ by the lemma for $n-1$. With the triangle inequality and Step 3
+  $$|p'_1p'_n|\ge|p'_2p'_n|-|p'_1p'_2|\ge|p_2q|-|p_1p_2|=|p_1q|>|p_1p_n|.\qquad\blacksquare$$
+
+  *Remarks*
+
+  Cauchy's own proof from 1813 opened the joints one after the other. It had a gap, because convexity may be lost on the way; Steinitz closed it more than a century later. The lemma is false without convexity of the first polygon.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.cauchy.arm
+requires:
+- atom: geo.cauchy.polygon
+  capability: apply
+  reason: Remove corners and follow the angles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The lemma holds for $n=3$.
+  title: Three points
+- id: s2
+  output: If $\alpha_i=\alpha'_i$ for some $i$ with $2\le i\le n-1$, the lemma holds.
+  title: One equal angle
+  after:
+  - s1
+- id: s3
+  output: From now on let $\alpha_i<\alpha'_i$ for all $i$ with $2\le i\le n-1$; for $\beta\in[\alpha_{n-1},\alpha'_{n-1}]$
+    let $q(\beta)$ be the point with $|p_{n-1}q(\beta)|=|p_{n-1}p_n|$ for which the left turn at $p_{n-1}$ from
+    the direction of $q(\beta)$ to that of $p_{n-2}$ is $\beta$; then $|p_1q(\beta)|$ is a strictly increasing function
+    of $\beta$.
+  title: Opening the last joint
+  after:
+  - s1
+- id: s4
+  output: If $p_1,\ldots,p_{n-1},q(\beta)$ is convex for $\beta=\alpha'_{n-1}$, the lemma holds.
+  title: The opened polygon stays convex
+  after:
+  - s2
+  - s3
+- id: s5
+  output: If $p_1,\ldots,p_{n-1},q(\alpha'_{n-1})$ is not convex, there is $\beta\in(\alpha_{n-1},\alpha'_{n-1}]$
+    such that for $q=q(\beta)$ the polygon $p_2,\ldots,p_{n-1},q$ is convex and $|p_2q|=|p_2p_1|+|p_1q|$.
+  title: The opened polygon becomes flat
+  after:
+  - s3
+- id: s6
+  output: The lemma holds in the situation of Step 5.
+  title: The end
+  after:
+  - s3
+  - s5
+hypotheses:
+- hypothesis: Both polygons are convex
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+- hypothesis: The sides $p_ip_{i+1}$ and $p'_ip'_{i+1}$ are equally long for $i\le n-1$
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s6
+- hypothesis: $\alpha_i\le\alpha'_i$ for $2\le i\le n-1$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s6

@@ -1,0 +1,72 @@
+id: geo.cauchy.count.proof
+kind: proof
+cluster: geo-cauchy
+status: draft
+title: Count the changes at the corners of the faces
+gist: Each change belongs to a corner of a face, a face has an even number of changes, and Euler's formula leaves
+  too few faces.
+body: |-
+  *The idea*
+
+  A change of the mark between two neighbouring edges at a vertex happens in a corner of a face. Going around a face one returns to the first mark. So a triangle has at most two corners with a change, not three. This small loss is enough.
+
+  *The argument*
+
+  Let $V,E,F$ be the numbers of vertices, edges and faces.
+
+  *Step 1.* The first claim holds. Suppose that the mark changes at least three times around each vertex. The number of changes around a circle is even, so there are at least $4$ at each vertex, and each vertex has at least $4$ edges. Let $N$ be the number of all changes. So $N\ge4V$.
+
+  A dart $\sigma(d)$ follows the dart $d$ at a vertex, and $\alpha(d)$ is the reversed dart. Then $\sigma\alpha(\alpha(d))=\sigma(d)$. So in the face of the dart $\alpha(d)$ the edges of $d$ and of $\sigma(d)$ are neighbours. So $N$ is also the sum over all faces of the number of changes between consecutive edges in the face. A face with $k$ darts has at most $k$ changes, and the number is even. We have $k\ge3$: a face with one dart would be an edge from a vertex to itself, and a face with two darts would give two edges between the same vertices or a vertex with only one edge. For $k=3$ there are at most $2$ changes, and for $k\ge4$ at most $k\le2k-4$. So a face with $k$ darts has at most $2k-4$ changes. The sum of the numbers $k$ is $2E$. So
+  $$4V\le N\le4E-4F.$$
+  Hence $V-E+F\le0$, but $V-E+F=2$ for genus $0$.
+
+  *Step 2.* If one removes an edge from a map of genus $0$, together with the vertices that then have no edge, each part of what remains that is connected and has an edge is again a map of genus $0$. Let $d$ and $e=\alpha(d)$ be the darts of the edge, let $D$ be the set of all darts, and let $\sigma'$ be the permutation of $D\setminus\{d,e\}$ that arises from $\sigma$ by skipping $d$ and $e$ in their cycles. For a permutation $\pi$ of $D$ let $z(\pi)$ be the number of its cycles. The new faces are the cycles of $\varphi'=\sigma'\alpha$, while the old ones are those of $\varphi=\sigma\alpha$. Where an old face runs through $d$, the new walk goes on with $\varphi(e)$ in place of $d$, and where it runs through $e$, the new walk goes on with $\varphi(d)$. So if $d$ and $e$ lie in two different faces, these are joined to one face. If they lie in one face $(d,A,e,B)$, where $A$ and $B$ are lists of darts, this face is divided into the faces $(A)$ and $(B)$, where an empty list gives no face. The list $A$ is empty exactly if $\varphi(d)=e$, that is, if $e$ is the only dart at its vertex, and similarly for $B$ and $d$.
+
+  In the first case the rest is connected, since one can go around the edge along the rest of one of the two faces, and the numbers change from $V,E,F$ to $V,E-1,F-1$: here no vertex disappears, as a vertex whose only dart is $d$ has $\varphi(e)=\sigma(d)=d$, so that $d$ and $e$ lie in one face. So the Euler number is still $2$. In the second case let $c$ be the number of the connected parts that remain and have an edge, and $V',F'$ the numbers of their vertices and faces. If the edge has at both ends further darts, then $V'=V$ and both lists are nonempty, so $V'-(E-1)+F'=V-E+F+2=4$. By [[comb.graphs.genus]] each connected part contributes at most $2$, and $c\le2$. So $c=2$ and both have genus $0$. If one end has no further dart, then this vertex disappears, one of the two lists is empty, and $V'-(E-1)+F'=(V-1)-(E-1)+F=2$ with $c=1$. If neither end has a further dart, nothing remains.
+
+  *Step 3.* The second claim holds. Remove all edges without a mark one after the other. By Step 2 each connected part that remains and has an edge is a map of genus $0$. It belongs to a graph, as $M$ does, and all its edges are marked. At each of its vertices the order of the edges is that of $M$ with the edges without a mark skipped. Apply Step 1 to one of these parts. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.cauchy.count
+requires:
+- atom: comb.graphs.genus
+  capability: apply
+  reason: Use Euler's formula and the bound for the number of cycles.
+- atom: comb.graphs.maps
+  capability: apply
+  reason: Follow vertices and faces as cycles of permutations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first claim holds.
+  title: All edges marked
+- id: s2
+  output: If one removes an edge from a map of genus $0$, together with the vertices that then have no edge, each
+    part of what remains that is connected and has an edge is again a map of genus $0$.
+  title: Removing an edge
+- id: s3
+  output: The second claim holds.
+  title: Some edges marked
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The map has genus $0$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The map belongs to a graph
+  used_in:
+  - s1
+  note: It excludes faces with one or two darts.
+- hypothesis: At least one edge is marked
+  used_in:
+  - s1
+  - s3

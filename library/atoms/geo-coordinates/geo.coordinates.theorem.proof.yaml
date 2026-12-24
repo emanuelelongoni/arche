@@ -1,0 +1,75 @@
+id: geo.coordinates.theorem.proof
+kind: proof
+cluster: geo-coordinates
+status: draft
+title: The translations are the vectors
+gist: The translations form a vector space of dimension two over the ring of the plane, and a choice of origin turns
+  points into vectors.
+body: |-
+  *The idea*
+
+  Once an origin $O$ is chosen, the point $P$ corresponds to the translation that sends $O$ to $P$. So it is enough to describe the translations, and these can be added and multiplied by numbers.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. That $K^2$ is an affine plane is checked as for a field: two lines $p+Kv$ and $q+Kw$ with $Kv\ne Kw$ have one common point, because $v,w$ is a basis of $K^2$, and lines with the same $Kv$ are equal or disjoint. So $p+Kv\parallel q+Kw$ means $Kv=Kw$.
+
+  For (D2) let $O=0$. Then $A'=\lambda A$, $B'=\mu B$, $C'=\nu C$ with nonzero $\lambda,\mu,\nu$. As $AB\parallel A'B'$, we have $\mu B-\lambda A=\kappa(B-A)$ for some $\kappa$. The vectors $A,B$ are independent, because they lie on different lines through $0$. So $\mu=\kappa=\lambda$. In the same way $\nu=\lambda$. So $C'-B'=\lambda(C-B)$, and $BC\parallel B'C'$. A point $O\ne0$ is moved to $0$ by a translation. For (D1) let $v$ span the common direction of the three lines, and let $A'=A+\alpha v$, $B'=B+\beta v$, $C'=C+\gamma v$. As $AB\parallel A'B'$, we have $B-A+(\beta-\alpha)v=\kappa(B-A)$. The vectors $B-A$ and $v$ are independent, so $\kappa=1$ and $\beta=\alpha$. In the same way $\gamma=\alpha$. So $C'-B'=C-B$.
+
+  *Step 2.* In the situation of (b) let $\tau_1,\tau_2\in T$ be different from $0$ with different directions; then every $\tau\in T$ is $\xi\tau_1+\eta\tau_2$ for exactly one pair $(\xi,\eta)\in K^2$. Let $P$ be a point and $Q=\tau(P)$. The line through $P$ in the direction of $\tau_1$ and the line through $Q$ in the direction of $\tau_2$ meet in a point $R$. So $\tau=\tau_{PR}+\tau_{RQ}$, where $\tau_{PR}$ is $0$ or has the direction of $\tau_1$, and $\tau_{RQ}$ is $0$ or has the direction of $\tau_2$. By [[geo.coordinates.scalars]] (d) $\tau_{PR}=\xi\tau_1$ and $\tau_{RQ}=\eta\tau_2$ with $\xi,\eta\in K$. If also $\tau=\xi'\tau_1+\eta'\tau_2$, then $(\xi-\xi')\tau_1=(\eta'-\eta)\tau_2$ has both directions, so it is $0$. By (c) of the same theorem $\xi=\xi'$ and $\eta=\eta'$.
+
+  *Step 3.* Part (b) holds. Let $O,E_1,E_2$ be three points that are not on one line, and let $\tau_i$ be the translation with $\tau_i(O)=E_i$. For a point $P$ let $\tau_{OP}=\xi\tau_1+\eta\tau_2$ and send $P$ to $(\xi,\eta)$. This is a bijection by Step 2 and [[geo.coordinates.translations]]. It sends $O,E_1,E_2$ to $(0,0),(1,0),(0,1)$. Let $\ell$ be a line of $\mathcal A$, $P\in\ell$, and let $\tau\ne0$ have the direction of $\ell$. A point $Q$ lies on $\ell$ exactly if $\tau_{PQ}$ is $0$ or has the direction of $\ell$, that is, if $\tau_{PQ}=\kappa\tau$ for some $\kappa\in K$. This means $\tau_{OQ}=\tau_{OP}+\kappa\tau$. If $\tau$ has the coordinates $v$ and $P$ the coordinates $p$, then $\ell$ goes to $p+Kv$. Every line $p+Kv$ of $K^2$ arises in this way, from the point with the coordinates $p$ and the translation with the coordinates $v$.
+
+  *Step 4.* Part (c) holds, because $K$ is isomorphic to the ring of the homomorphisms of the translations of $K^2$ that preserve all directions, and this ring is defined by points and lines alone. The maps $x\mapsto x+v$ are translations of $K^2$, and they send every point to every other one, so they are all translations. So $T$ is the additive group $K^2$, and $T_\pi$ is $Kv$ for the class $\pi$ of the lines $p+Kv$. For $\lambda\in K$ the map $v\mapsto\lambda v$ is additive and maps each $Kw$ into itself.
+
+  Conversely, let $f:K^2\to K^2$ be additive with $f(v)\in Kv$ for all $v$, and let $e_1=(1,0)$, $e_2=(0,1)$. Then $f(e_1)=\lambda e_1$ and $f(e_2)=\mu e_2$, and $\lambda e_1+\mu e_2=f(e_1+e_2)\in K(e_1+e_2)$ gives $\mu=\lambda$. For $\kappa\in K$ let $f(\kappa e_1)=\kappa'e_1$. Then $\kappa'e_1+\lambda e_2=f(\kappa e_1+e_2)=\nu(\kappa e_1+e_2)$ for some $\nu$, so $\nu=\lambda$ and $\kappa'=\lambda\kappa$. In the same way $f(\kappa e_2)=\lambda\kappa e_2$. So $f(v)=\lambda v$ for all $v$. Since $\lambda(\mu v)=(\lambda\mu)v$, the ring of these maps is isomorphic to $K$.
+
+  A bijection $\varphi:K^2\to L^2$ that sends lines to lines sends parallel lines to parallel lines. So $\tau\mapsto\varphi\tau\varphi^{-1}$ is an isomorphism of the groups of translations that respects directions, and it carries the ring of one plane to that of the other. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.coordinates.theorem
+requires:
+- atom: geo.coordinates.scalars
+  capability: apply
+  reason: Use that the direction of a translation is a line over the division ring.
+- atom: geo.coordinates.translations
+  capability: apply
+  reason: Name every point by a translation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Desargues with numbers
+- id: s2
+  output: In the situation of (b) let $\tau_1,\tau_2\in T$ be different from $0$ with different directions; then
+    every $\tau\in T$ is $\xi\tau_1+\eta\tau_2$ for exactly one pair $(\xi,\eta)\in K^2$.
+  title: A basis
+- id: s3
+  output: Part (b) holds.
+  title: Lines
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds, because $K$ is isomorphic to the ring of the homomorphisms of the translations of $K^2$
+    that preserve all directions, and this ring is defined by points and lines alone.
+  title: The numbers come back
+hypotheses:
+- hypothesis: $K$ is a division ring
+  used_in:
+  - s1
+  - s4
+- hypothesis: $\mathcal A$ is an affine plane
+  used_in:
+  - s2
+  - s3
+- hypothesis: The theorem of Desargues holds in $\mathcal A$
+  used_in:
+  - s2
+  - s3
+  note: (D1) gives the translations and the division ring, and (D2) gives enough numbers.

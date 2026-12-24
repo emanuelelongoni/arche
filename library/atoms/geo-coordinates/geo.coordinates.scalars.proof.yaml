@@ -1,0 +1,107 @@
+id: geo.coordinates.scalars.proof
+kind: proof
+cluster: geo-coordinates
+status: draft
+title: Every number is a stretching from a point
+gist: A map of translations moves the points as soon as one point is fixed, and the lines force this movement to
+  be a dilatation.
+body: |-
+  *The idea*
+
+  Fix a point $P$. Each point $Q$ is $\tau(P)$ for one translation $\tau$. So a map of the translations gives a map of the points. For the usual plane the map $v\mapsto\lambda v$ of the shifts gives the stretching by $\lambda$ from $P$.
+
+  *The argument*
+
+  For points $Q,R$ let $\tau_{QR}$ be the translation with $\tau_{QR}(Q)=R$. It exists and is unique by [[geo.coordinates.translations]]. For $Q\ne R$ its direction is the class of $QR$, and $\tau_{PR}=\tau_{PQ}+\tau_{QR}$.
+
+  *Step 1.* Part (a) holds. Sums, negatives and products of elements of $K$ are again homomorphisms, since $T$ is commutative, and they map each $T_\pi$ into itself, since $T_\pi$ is a group. The laws of a ring are checked on each $\tau$. Here $\alpha(\beta+\gamma)=\alpha\beta+\alpha\gamma$ uses that $\alpha$ is a homomorphism. As there are different points, $T\ne0$, so the identity map of $T$ is not $0$.
+
+  *Step 2.* If $\alpha\in K$ and $\alpha(\tau)=0$ for some $\tau\ne0$, then $\alpha=0$. Let $\pi$ be the direction of $\tau$ and let $\rho\in T_{\pi'}$, $\rho\ne0$, with $\pi'\ne\pi$. The translation $\rho+\tau$ is not in $T_{\pi'}$, since $\tau$ is not. So it has a direction $\pi''\ne\pi'$. Now $\alpha(\rho)=\alpha(\rho+\tau)$ lies in $T_{\pi'}\cap T_{\pi''}=0$. So $\alpha$ is $0$ on all translations whose direction is not $\pi$. There is such a translation $\rho\ne0$. Using it in place of $\tau$, we see that $\alpha$ is $0$ on $T_\pi$ as well.
+
+  *Step 3.* For $\alpha\in K$ with $\alpha\ne0$ the map $\sigma(Q)=\alpha(\tau_{PQ})(P)$ is a dilatation with $\sigma(P)=P$ and $\sigma\tau\sigma^{-1}=\alpha(\tau)$ for all $\tau\in T$, and it is the only dilatation with these two properties. Clearly $\sigma(P)=P$. For $Q\ne R$ we have $\alpha(\tau_{PR})=\alpha(\tau_{QR})+\alpha(\tau_{PQ})$, so $\sigma(R)=\alpha(\tau_{QR})(\sigma(Q))$. By Step 2 $\alpha(\tau_{QR})\ne0$, and its direction is that of $QR$. So $\sigma(R)\ne\sigma(Q)$ and $\sigma(Q)\sigma(R)\parallel QR$.
+
+  It remains to show that every point $X\ne P$ is a value of $\sigma$. Choose a point $R\notin PX$. Then $\sigma(R)$ lies on $PR$ and is not $P$. So $\sigma(R)\notin PX$. Let $n$ be the parallel to $\sigma(R)X$ through $R$. It is not parallel to $PX$, so it meets $PX$ in a point $Q$. If $Q=P$, then $n=PR$ contains $\sigma(R)$, so $n=\sigma(R)X$ and $X\in PR$, which is false. So $Q\ne P$, and $Q\ne R$. The point $\sigma(Q)$ lies on $PQ=PX$ and on the parallel to $QR=n$ through $\sigma(R)$, which is $\sigma(R)X$. These lines meet only in $X$. So $\sigma(Q)=X$.
+
+  Let $\tau=\tau_{PQ}$. Then $\sigma\tau\sigma^{-1}$ is a translation that sends $P$ to $\sigma(Q)=\alpha(\tau)(P)$, so it is $\alpha(\tau)$. If a dilatation $\sigma'$ has the two properties, then $\sigma'(Q)=\sigma'\tau_{PQ}\sigma'^{-1}(P)=\alpha(\tau_{PQ})(P)=\sigma(Q)$ for all $Q$.
+
+  *Step 4.* Parts (b) and (c) hold. The first half of (b) is Step 3. Let $\sigma$ be a dilatation that fixes $P$. By [[geo.coordinates.rigid]] (e) the map $\tau\mapsto\sigma\tau\sigma^{-1}$ is a homomorphism $T\to T$ that maps each $T_\pi$ into itself. So it is an element $\alpha$ of $K$, and $\alpha\ne0$ as it is injective and $T\neq 0$. The map $\tau\mapsto\sigma^{-1}\tau\sigma$ is in $K$ for the same reason, and it is the inverse of $\alpha$. Since every $\alpha\ne0$ arises from some $\sigma$, all of them have inverses in $K$. The last statement of (c) is Step 2.
+
+  *Step 5.* Suppose that (D2) holds, and let $P,Q,Q'$ be points on one line $\ell$ with $Q\ne P\ne Q'$; then there is a dilatation $\sigma$ with $\sigma(P)=P$ and $\sigma(Q)=Q'$. For $S\notin\ell$ let $f(S)$ be the common point of $PS$ and the parallel to $QS$ through $Q'$. The point $f(S)$ is not $P$, since otherwise $Q'P=\ell$ would be parallel to $QS$ and contain $S$. So $f(S)\notin\ell$. Choose $R\notin\ell$, let $R'=f(R)$ and $m=PR$, and define $g$ on the points outside $m$ by $R,R'$ in the same way as $f$ by $Q,Q'$.
+
+  If $S,U\notin\ell$ are different points, then $f(S)\ne f(U)$ and $f(S)f(U)\parallel SU$. If $PS=PU$, both images lie on this line, and they differ, because $QS$ and $QU$ are not parallel, so that the parallels to them through $Q'$ meet only in $Q'$. If $PS\ne PU$, use (D2) for the lines $\ell,PS,PU$. So for $S$ outside $\ell$ and $m$ the line $R'f(S)$ is parallel to $RS$, and $f(S)=g(S)$. Also $g(Q)=Q'$, since $QR\parallel Q'R'$.
+
+  Put $\sigma(P)=P$, $\sigma(S)=f(S)$ for $S\notin\ell$ and $\sigma(S)=g(S)$ for $S\in\ell$, $S\ne P$. Exchanging the roles of $Q,Q'$ and of $R,R'$ gives a map that is inverse to $\sigma$. So $\sigma$ is a bijection. Let $S\ne U$. If one of them is $P$, then $\sigma(S)\sigma(U)=SU$, as $\sigma$ maps each line through $P$ into itself. If both are outside $\ell$ or both are outside $m$, then $\sigma$ is given at both by $f$ or at both by $g$, and $\sigma(S)\sigma(U)\parallel SU$. Otherwise let $S\in\ell$ and $U\in m$, both different from $P$. By [[geo.coordinates.rigid]] (a) there are a third line $n$ through $P$ and a point $V\ne P$ on it. Then $\sigma(S)\sigma(V)\parallel SV$ and $\sigma(U)\sigma(V)\parallel UV$, and (D2) for $n,\ell,m$ gives $\sigma(S)\sigma(U)\parallel SU$. So $\sigma$ is a dilatation.
+
+  *Step 6.* Part (d) holds. If $\alpha(\tau)=\beta(\tau)$ with $\tau\ne0$, then $\alpha-\beta=0$ by Step 2. So there is at most one $\alpha$. If $\rho=0$, take $\alpha=0$. Otherwise let $P$ be a point, $Q=\tau(P)$ and $Q'=\rho(P)$. These points lie on the line of the class $\pi$ through $P$. Let $\sigma$ be the dilatation of Step 5 and $\alpha$ the element of $K$ that belongs to it by Step 4. Then $\alpha(\tau)=\sigma\tau\sigma^{-1}$ sends $P$ to $\sigma(Q)=Q'$. So $\alpha(\tau)=\rho$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.coordinates.scalars
+requires:
+- atom: geo.coordinates.translations
+  capability: apply
+  reason: Name each point by the translation that brings a fixed point there.
+- atom: geo.coordinates.rigid
+  capability: apply
+  reason: Conjugate translations by dilatations and use that two directions have only the identity in common.
+- atom: geo.coordinates.desargues
+  capability: apply
+  reason: Compare the stretching at two points on different lines through the centre.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The ring
+- id: s2
+  output: If $\alpha\in K$ and $\alpha(\tau)=0$ for some $\tau\ne0$, then $\alpha=0$.
+  title: No divisors of zero
+- id: s3
+  output: For $\alpha\in K$ with $\alpha\ne0$ the map $\sigma(Q)=\alpha(\tau_{PQ})(P)$ is a dilatation with $\sigma(P)=P$
+    and $\sigma\tau\sigma^{-1}=\alpha(\tau)$ for all $\tau\in T$, and it is the only dilatation with these two properties.
+  title: From a number to a stretching
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: From a stretching to a number
+  after:
+  - s3
+- id: s5
+  output: Suppose that (D2) holds, and let $P,Q,Q'$ be points on one line $\ell$ with $Q\ne P\ne Q'$; then there
+    is a dilatation $\sigma$ with $\sigma(P)=P$ and $\sigma(Q)=Q'$.
+  title: Stretchings with a given image
+- id: s6
+  output: Part (d) holds.
+  title: All quotients exist
+  after:
+  - s2
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $\mathcal A$ is an affine plane
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+- hypothesis: (D1) holds
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s6
+  note: It is used through the theorem that there are enough translations.
+- hypothesis: (D2) holds
+  used_in:
+  - s5
+  - s6
+  note: Only part (d) assumes this.

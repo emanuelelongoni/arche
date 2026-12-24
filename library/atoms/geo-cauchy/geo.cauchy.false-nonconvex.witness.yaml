@@ -1,0 +1,26 @@
+id: geo.cauchy.false-nonconvex.witness
+kind: witness
+cluster: geo-cauchy
+status: draft
+title: A roof turned inwards
+gist: A flat pyramid on a cube can point outwards or inwards, with the same faces joined in the same way.
+body: |-
+  Take the surface of the cube $[-1,1]^3$ without its open top face, and add the four triangles that join the edges of the top face to the point $a=(0,0,\frac32)$. This is the surface $S$. For $S'$ use the point $a'=(0,0,\frac12)$ in place of $a$. Both are closed surfaces without self-intersections. Let $\varphi$ fix the eight corners of the cube and send $a$ to $a'$. It respects edges and faces. The point $a$ and the point $a'$ both have the distance $\frac12$ from the plane of the top face and the same distance $\sqrt{\frac94}=\frac32$ from its four corners. So all distances within the triangles are preserved.
+
+  An isometry that agrees with $\varphi$ fixes the eight corners of the cube, so it is the identity. But $\varphi(a)\ne a$.
+
+  *What is true*
+
+  $S$ is the surface of a convex polyhedron, and $S'$ is not. Cauchy's theorem says that $S'$ cannot be made convex in another way. Each of the two surfaces is still rigid under continuous motions, as all its faces apart from the squares are triangles joined to a rigid frame. There are also closed surfaces that are not convex and can be moved continuously with rigid faces, but these are harder to find.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+refutes: geo.cauchy.false-nonconvex
+requires:
+- atom: geo.cauchy.false-nonconvex
+  capability: read
+  reason: Test the claim on two surfaces.
+parts:
+- id: what-is-true
+  title: What is true

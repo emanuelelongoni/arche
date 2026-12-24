@@ -1,0 +1,91 @@
+id: geo.coordinates.rigid.proof
+kind: proof
+cluster: geo-coordinates
+status: draft
+title: Find each image as the meeting point of two lines
+gist: The image of a point lies on two known lines that are not parallel, so there is no choice.
+body: |-
+  *The idea*
+
+  If one knows the images of $P$ and $Q$, the image of a third point $R$ lies on the parallel to $PR$ through the image of $P$ and on the parallel to $QR$ through the image of $Q$. Two lines that are not parallel have one common point.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The plane has three points that are not on one line, so the lines that join a given point $p$ to those of the three that differ from $p$ are not all equal. So two different lines pass through $p$. Suppose a line $\ell$ has no point. Then two different lines through a point have no common point with $\ell$, which contradicts the axiom of parallels. Suppose $\ell$ has the only point $p$. Choose a point $q\ne p$, and a point $r$ not on $pq$. The line $rq$ does not contain $p$, since otherwise it would be $pq$. The parallel to $pq$ through $r$ does not contain $p$ either. These two lines through $r$ differ, as only the first contains $q$. Both have no common point with $\ell$, again a contradiction. So every line has two points.
+
+  For a point $p$ choose $q\ne p$ and $r\notin pq$. The lines $pq$ and $pr$ and the parallel to $qr$ through $p$ are three different lines, because the first two meet $qr$ in one point each.
+
+  Let $\sigma$ be a dilatation, $\ell$ a line and $P\ne Q$ on $\ell$. Let $\ell'=\sigma(P)\sigma(Q)$, a line parallel to $\ell$. For $R\in\ell$ with $R\ne P$ the line $\sigma(P)\sigma(R)$ is parallel to $PR=\ell$ and passes through $\sigma(P)$, so it is $\ell'$. So $\sigma(\ell)\subseteq\ell'$. Conversely, a point of $\ell'$ is $\sigma(R)$ for some $R$. If $R\ne P$, the line $PR$ is parallel to $\sigma(P)\sigma(R)=\ell'$, hence to $\ell$, and it contains $P\in\ell$. So $PR=\ell$ and $R\in\ell$.
+
+  *Step 2.* Part (b) holds. Let $\sigma$ and $\sigma'$ be dilatations that agree at $P\ne Q$. Let $R\notin PQ$. Then $\sigma(R)$ lies on the parallel to $PR$ through $\sigma(P)$ and on the parallel to $QR$ through $\sigma(Q)$. The lines $PR$ and $QR$ meet only in $R$, so they are not parallel, and the two parallels to them have exactly one common point. The same holds for $\sigma'(R)$, so $\sigma(R)=\sigma'(R)$. Now let $R\in PQ$ with $R\ne P$, and choose a point $S\notin PQ$. Then $\sigma$ and $\sigma'$ agree at $P$ and $S$, and $R\notin PS$. By the case already treated $\sigma(R)=\sigma'(R)$. If a dilatation has two fixed points, it agrees there with the identity.
+
+  *Step 3.* Part (c) holds. Let $\ell=P\sigma(P)$ be a trace of a dilatation $\sigma$. The line $\sigma(\ell)$ is parallel to $\ell$ by (a), and it contains $\sigma(P)\in\ell$. So $\sigma(\ell)=\ell$. Let $\tau\ne1$ be a translation with two traces $\ell$ and $m$ that are not parallel. They meet in one point $X$, and $\tau(X)\in\tau(\ell)\cap\tau(m)=\ell\cap m=\{X\}$. So $X$ is a fixed point, a contradiction.
+
+  *Step 4.* Part (d) holds. Let $\tau$ and $\rho$ be translations with $\tau(P)=\rho(P)$. If this point is $P$, both are the identity. Otherwise let $\ell=P\tau(P)$ and choose $Q\notin\ell$. By (c) the point $\tau(Q)$ lies on the parallel to $\ell$ through $Q$. It also lies on the parallel to $PQ$ through $\tau(P)$. The lines $\ell$ and $PQ$ are not parallel, so these two conditions determine one point. They hold for $\rho(Q)$ too. So $\tau(Q)=\rho(Q)$, and $\tau=\rho$ by (b).
+
+  *Step 5.* Part (e) holds. Inverses and products of dilatations are dilatations. The inverse of a translation is a translation, with the same traces. Let $\tau,\rho\in T$ and suppose that $\rho\tau$ has a fixed point $P$. Then $\tau(P)=\rho^{-1}(P)$, so $\tau=\rho^{-1}$ by (d) and $\rho\tau=1$. So $\rho\tau$ is a translation in every case, and $T$ is a group. If $\sigma\tau\sigma^{-1}$ fixes $Q$, then $\tau$ fixes $\sigma^{-1}(Q)$, so $\tau=1$. So $\sigma\tau\sigma^{-1}\in T$.
+
+  If $\tau,\rho\in T_\pi$, then for each point $P$ the points $\tau(P)$ and $\rho(\tau(P))$ lie on the line of the class $\pi$ through $P$. So $\rho\tau\in T_\pi$. Let $\tau\in T_\pi$, $\tau\ne1$, and let $\sigma$ be a dilatation. With $Q=\sigma(P)$ the line through $Q$ and $\sigma\tau\sigma^{-1}(Q)=\sigma(\tau(P))$ is parallel to $P\tau(P)$. So $\sigma\tau\sigma^{-1}\in T_\pi$.
+
+  *Step 6.* Part (f) holds. Let $\tau\in T_\pi$ and $\rho\in T_{\pi'}$ with $\pi\ne\pi'$. By (e) the translation $\tau\rho\tau^{-1}\rho^{-1}$ is a product of $\tau\rho\tau^{-1}\in T_{\pi'}$ and $\rho^{-1}\in T_{\pi'}$, and also of $\tau\in T_\pi$ and $\rho\tau^{-1}\rho^{-1}\in T_\pi$. So it lies in $T_\pi\cap T_{\pi'}=\{1\}$, and $\tau$ and $\rho$ commute. Now let $\tau,\tau'\ne1$ have the same direction $\pi$. By assumption there is a translation $\rho\ne1$ with another direction. The direction of $\rho\tau'$ is not $\pi$, since otherwise $\rho=(\rho\tau')\tau'^{-1}\in T_\pi$; and $\rho\tau'\ne1$ for the same reason. So $\tau$ commutes with $\rho$ and with $\rho\tau'$, and hence with $\tau'=\rho^{-1}(\rho\tau')$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.coordinates.rigid
+requires:
+- atom: geo.coordinates.dilatation
+  capability: apply
+  reason: Turn the condition on pairs of points into conditions on lines.
+- atom: geo.projective.completion
+  capability: apply
+  reason: Use that parallelism is an equivalence relation and that two lines that are not parallel meet in one point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Points and lines
+- id: s2
+  output: Part (b) holds.
+  title: Two points suffice
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Traces
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: One point suffices for translations
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (e) holds.
+  title: Groups
+  after:
+  - s3
+  - s4
+- id: s6
+  output: Part (f) holds.
+  title: Commuting
+  after:
+  - s5
+hypotheses:
+- hypothesis: $\mathcal A$ is an affine plane
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+- hypothesis: There are two translations different from $1$ with different directions
+  used_in:
+  - s6
+  note: Only part (f) assumes this.

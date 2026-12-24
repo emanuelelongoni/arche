@@ -1,0 +1,43 @@
+id: geo.tilings.spherical.proof
+kind: proof
+cluster: geo-tilings
+status: draft
+title: Divide the areas
+gist: The triangles fill the sphere, so their number is the quotient of two areas.
+body: |-
+  *The argument*
+
+  *Step 1.* The formula for $|G|$ holds. By [[geo.tilings.poincare]] the triangles $g\Delta$ with $g\in G$ are different for different $g$, cover the sphere and have only parts of their borders in common, which have the area $0$. By [[geo.surfaces.girard]] each has the area $\pi\bigl(\frac1p+\frac1q+\frac1r-1\bigr)$. The sphere has the area $4\pi$, so $G$ is finite and the formula follows. For $(n,2,2)$ the denominator is $\frac1n$, and for the other three triples it is $\frac16,\frac1{12},\frac1{30}$.
+
+  *Step 2.* In the Euclidean and the hyperbolic plane $G$ is infinite. The triangle is bounded and the plane is not. So finitely many images of the triangle do not cover the plane, while by [[geo.tilings.poincare]] all images do. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.tilings.spherical
+requires:
+- atom: geo.tilings.poincare
+  capability: apply
+  reason: Use that the triangles cover the space without common inner points.
+- atom: geo.surfaces.girard
+  capability: apply
+  reason: Compute the area of one triangle.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula for $|G|$ holds.
+  title: The sphere
+- id: s2
+  output: In the Euclidean and the hyperbolic plane $G$ is infinite.
+  title: The two other geometries
+hypotheses:
+- hypothesis: The angles are $\frac\pi p,\frac\pi q,\frac\pi r$ with integers $p,q,r\ge2$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\frac1p+\frac1q+\frac1r>1$
+  used_in:
+  - s1
+  note: Only the formula assumes this.

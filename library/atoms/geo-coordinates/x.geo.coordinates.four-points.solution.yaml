@@ -1,0 +1,49 @@
+id: x.geo.coordinates.four-points.solution
+kind: solution
+cluster: geo-coordinates
+status: draft
+title: Four translations and two numbers
+gist: The dilatations are the four permutations that keep each pair of parallel lines, and only zero and one remain
+  as numbers.
+body: |-
+  *The answer*
+
+  (a) There are three classes, each consisting of two disjoint lines. (b) There are four dilatations: the identity and the three permutations that exchange two disjoint pairs. All are translations. (c) $K$ has the two elements $0$ and $1$. All $24$ bijections send lines to lines, and only four of them are dilatations.
+
+  *The argument*
+
+  Let the points be $1,2,3,4$.
+
+  *Step 1.* $\mathcal A$ is an affine plane with the classes $\{12,34\}$, $\{13,24\}$, $\{14,23\}$. Two points lie on exactly one line. For a line and a point outside it the complement of the line is the only line through the point that has no common point with the line. The points $1,2,3$ do not lie on one line.
+
+  *Step 2.* The dilatations are the identity and $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$. A permutation $\sigma$ is a dilatation exactly if it sends each pair to itself or to its complement. The four permutations have this property. Let $\sigma$ be a dilatation. If $\sigma(1)=1$, then $\sigma$ sends the pair $12$ to a pair that contains $1$, so to itself, and $\sigma(2)=2$. In the same way $3$ and $4$ are fixed. If $\sigma(1)=j\ne1$, compose $\sigma$ with the listed permutation that exchanges $1$ and $j$. The result is a dilatation that fixes $1$, so it is the identity. The three permutations have no fixed points, so all four are translations.
+
+  *Step 3.* $K=\{0,1\}$. For each of the three classes $T_\pi$ consists of $0$ and one more translation: $(1\,2)(3\,4)$ belongs to the class of $12$, and so on. Let $\tau,\rho$ be two different translations $\ne0$; the third one is $\tau+\rho$. An element $\alpha\in K$ sends each of the three to itself or to $0$. If $\alpha(\tau)=\tau$ and $\alpha(\rho)=0$, then $\alpha(\tau+\rho)=\tau$, which is neither $\tau+\rho$ nor $0$. So $\alpha$ is $0$ or the identity. Since every set of two points is a line, each of the $24$ permutations sends lines to lines. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+solves: x.geo.coordinates.four-points
+requires:
+- atom: geo.coordinates.rigid
+  capability: apply
+  reason: Conclude that a dilatation with two fixed points is the identity.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\mathcal A$ is an affine plane with the classes $\{12,34\}$, $\{13,24\}$, $\{14,23\}$.
+  title: The plane
+- id: s2
+  output: The dilatations are the identity and $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$.
+  title: The dilatations
+  after:
+  - s1
+- id: s3
+  output: $K=\{0,1\}$.
+  title: The ring
+  after:
+  - s2

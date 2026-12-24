@@ -1,0 +1,93 @@
+id: geo.cauchy.rigidity.proof
+kind: proof
+cluster: geo-cauchy
+status: draft
+title: Signs at the edges
+gist: Mark each edge at which the angle between the faces has changed; every vertex would then see four changes,
+  which Euler's formula forbids.
+body: |-
+  *The idea*
+
+  The only thing that could differ between $P$ and $P'$ are the angles between neighbouring facets. Put a small sphere around a vertex. It cuts $P$ in a convex spherical polygon, whose sides are angles of the facets and whose angles are the angles between the facets. So the sides of the polygon are the same for $P$ and $P'$, and the arm lemma restricts how its angles can change.
+
+  *The argument*
+
+  *Step 1.* Let $v$ be a vertex of $P$, let $F_1,\ldots,F_n$ be the facets at $v$ and $e_i$ the edges at $v$, numbered around $v$ such that $e_i$ and $e_{i+1}$ belong to $F_i$, counterclockwise seen from outside, and let $u_i$ be the unit vector from $v$ along $e_i$; then in one of the two directions of the numbering $u_1,\ldots,u_n$ is a convex spherical polygon, its side $|u_iu_{i+1}|$ is the angle of the facet $F_i$ at $v$, and its angle at $u_i$ is the angle between the two facets at $e_i$ inside $P$. A plane that separates $v$ from the other vertices cuts $P$ in a convex polygon, whose corners are on the edges at $v$ and whose sides are on the facets at $v$. So the edges and facets at $v$ have a cyclic order, and $n\ge3$. The plane of $F_i$ contains $v,u_i,u_{i+1}$, and $P$ lies on one side of it. The edges other than $e_i,e_{i+1}$ are not in this plane. So all numbers $\det(u_i,u_{i+1},u_j)$ with $j\ne i,i+1$ are different from $0$ and have the same sign for fixed $i$. The sign does not depend on $i$ either, because the direction in which one walks around the convex polygon is the same at all its sides. In the suitable direction all are positive, and by [[geo.cauchy.polygon]] (b) the polygon is convex. The statements on sides and angles are clear from the definitions.
+
+  *Step 2.* After replacing $P'$ by its mirror image, if necessary, $\varphi$ sends the cyclic order at each vertex $v$ of $P$ to the cyclic order at $\varphi(v)$ with the same direction, both seen from outside. The cyclic order of the edges at $v$ up to its direction is determined by the relation that two edges belong to a common facet. So $\varphi$ preserves or reverses the direction at each vertex. Let $vw$ be an edge with the facets $F$ and $G$, where $F$ lies on the left if one looks along the edge from $v$ to $w$, from outside. Then $F$ lies on the right if one looks from $w$ to $v$. The direction is preserved at $v$ exactly if $\varphi(F)$ is on the left for the edge from $\varphi(v)$ to $\varphi(w)$, and this is the same condition as for $w$. By [[geo.polytopes.balinski]] any two vertices are connected by edges. So the direction is preserved at all vertices or reversed at all. In the second case replace $P'$ by its image under a reflection.
+
+  *Step 3.* For each edge $e$ of $P$ the angle between the two facets at $e$ is equal to the angle at the edge $\varphi(e)$ of $P'$. Mark $e$ with $+$ or $-$ if the angle in $P'$ is larger or smaller. Suppose that there is a marked edge. By Steps 1 and 2 the polygons at $v$ and $\varphi(v)$ are convex, corresponding corners have the same numbers, and corresponding sides are equally long, as corresponding facets are congruent. So by [[geo.cauchy.four-changes]] the mark changes at least $4$ times around each vertex with a marked edge.
+
+  The vertices, edges and facets of $P$ form a map that belongs to a graph: the darts are the edges with a direction, $\sigma$ goes to the next edge at a vertex, and the cycles of $\sigma\alpha$ run around the facets. It is connected by [[geo.polytopes.balinski]], and it has genus $0$, since $V-E+F=2$ by [[geo.polytopes.euler]]. So by [[geo.cauchy.count]] there is a vertex with a marked edge around which the mark changes at most twice. This is a contradiction.
+
+  *Step 4.* There is an isometry $g$ with $g(v)=\varphi(v)$ for all vertices. Let $F_0$ be a facet. There is exactly one isometry $g$ that agrees with $\varphi$ on the vertices of $F_0$ and sends $P$ to the same side of the plane of $\varphi(F_0)$ on which $P'$ lies. We say that a facet $F$ is good if $g(v)=\varphi(v)$ for its vertices $v$ and $g(P)$ and $P'$ lie on the same side of the plane of $\varphi(F)$. Let $F$ be good and let $G$ be a facet that has an edge $e$ in common with $F$. The facets $g(G)$ and $\varphi(G)$ both contain the edge $\varphi(e)$. They lie on the same side of the plane of $\varphi(F)$ and form the same angle with $\varphi(F)$, by Step 3. So they lie in the same half plane that is bounded by the line of $\varphi(e)$. They are congruent such that the ends of $\varphi(e)$ correspond to themselves, so $g=\varphi$ on the vertices of $G$. As $g(P)$ and $P'$ lie in the same angle between the two planes, they also lie on the same side of the plane of $\varphi(G)$. So $G$ is good. Any two facets are connected by a chain in which neighbours have a common edge: around a vertex this is the cyclic order, and any two vertices are connected by edges. So all facets are good. Since every vertex belongs to a facet, $g=\varphi$ on all vertices, and $g(P)=P'$ as both are convex hulls of their vertices. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.cauchy.rigidity
+requires:
+- atom: geo.cauchy.four-changes
+  capability: apply
+  reason: Find at least four changes of sign around each vertex with a changed edge.
+- atom: geo.cauchy.count
+  capability: apply
+  reason: Show that this is impossible on a sphere.
+- atom: geo.polytopes.faces
+  capability: apply
+  reason: Use the edges and facets at a vertex.
+- atom: geo.polytopes.euler
+  capability: apply
+  reason: Know that the vertices, edges and facets form a map of genus zero.
+- atom: geo.polytopes.balinski
+  capability: apply
+  reason: Know that the edges connect all vertices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $v$ be a vertex of $P$, let $F_1,\ldots,F_n$ be the facets at $v$ and $e_i$ the edges at $v$, numbered
+    around $v$ such that $e_i$ and $e_{i+1}$ belong to $F_i$, counterclockwise seen from outside, and let $u_i$
+    be the unit vector from $v$ along $e_i$; then in one of the two directions of the numbering $u_1,\ldots,u_n$
+    is a convex spherical polygon, its side $|u_iu_{i+1}|$ is the angle of the facet $F_i$ at $v$, and its angle
+    at $u_i$ is the angle between the two facets at $e_i$ inside $P$.
+  title: The polygon of a vertex
+- id: s2
+  output: After replacing $P'$ by its mirror image, if necessary, $\varphi$ sends the cyclic order at each vertex
+    $v$ of $P$ to the cyclic order at $\varphi(v)$ with the same direction, both seen from outside.
+  title: The same orientation everywhere
+  after:
+  - s1
+- id: s3
+  output: For each edge $e$ of $P$ the angle between the two facets at $e$ is equal to the angle at the edge $\varphi(e)$
+    of $P'$.
+  title: All angles agree
+  after:
+  - s1
+  - s2
+- id: s4
+  output: There is an isometry $g$ with $g(v)=\varphi(v)$ for all vertices.
+  title: Equal angles give an isometry
+  after:
+  - s3
+hypotheses:
+- hypothesis: $P$ and $P'$ are convex
+  used_in:
+  - s1
+  - s3
+  - s4
+  note: It is used in the spherical polygons and in the last step.
+- hypothesis: $\varphi$ respects edges and facets
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: Corresponding facets are congruent by $\varphi$
+  used_in:
+  - s1
+  - s3
+  - s4

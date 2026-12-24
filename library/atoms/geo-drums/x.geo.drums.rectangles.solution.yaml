@@ -1,0 +1,44 @@
+id: x.geo.drums.rectangles.solution
+kind: solution
+cluster: geo-drums
+status: draft
+title: The lowest tone and the area
+gist: The sum and the product of two numbers determine them.
+body: |-
+  *The answer*
+
+  They are congruent. The area and the lowest tone are enough.
+
+  *The argument*
+
+  Let the sides be $s,t>0$.
+
+  *Step 1.* The tones determine $st$. This is [[geo.drums.weyl]] (b).
+
+  *Step 2.* The lowest tone and $st$ determine the rectangle up to a congruence. The lowest tone is $\lambda_1=\pi^2\bigl(\frac1{s^2}+\frac1{t^2}\bigr)$ by [[ana.pde.eigenvalues]]. The numbers $\frac1{s^2}$ and $\frac1{t^2}$ have the sum $\frac{\lambda_1}{\pi^2}$ and the product $\frac1{(st)^2}$. So they are the two solutions of a quadratic equation, and they are determined up to their order. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+solves: x.geo.drums.rectangles
+requires:
+- atom: geo.drums.weyl
+  capability: apply
+  reason: Read off the area.
+- atom: ana.pde.eigenvalues
+  capability: apply
+  reason: Write the lowest tone in terms of the sides.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The tones determine $st$.
+  title: The product
+- id: s2
+  output: The lowest tone and $st$ determine the rectangle up to a congruence.
+  title: The sum
+  after:
+  - s1

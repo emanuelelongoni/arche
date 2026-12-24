@@ -1,0 +1,86 @@
+id: geo.coordinates.translations.proof
+kind: proof
+cluster: geo-coordinates
+status: draft
+title: Shift the points by parallelograms
+gist: The image of a point is the fourth corner of a parallelogram, and Desargues says that different parallelograms
+  agree.
+body: |-
+  *The idea*
+
+  A shift sends $P$ to $Q$ and a point $R$ outside the line $PQ$ to the fourth corner $R'$ of the parallelogram $P,Q,R',R$. For points on the line $PQ$ itself one uses a second parallelogram.
+
+  *The argument*
+
+  If $P=Q$, take the identity. Let $P\ne Q$ and $\ell=PQ$. All parallels in this proof are lines of the class of $\ell$ if nothing else is said. For a point $S\notin\ell$ let $\ell_S$ be the line of this class through $S$, and let $f(S)$ be the common point of $\ell_S$ and the parallel to $PS$ through $Q$. This point exists, since $PS$ is not parallel to $\ell$.
+
+  *Step 1.* If $S,U\notin\ell$ are different points, then $f(S)\ne f(U)$ and $f(S)f(U)\parallel SU$. If $\ell_S=\ell_U$, the lines $PS$ and $PU$ are different lines through $P$, so they are not parallel. Therefore $f(S)\ne f(U)$, because $f(S)=f(U)$ would lie on parallels to both through $Q$, and these meet only in $Q\notin\ell_S$. Both points are on $\ell_S=SU$. If $\ell_S\ne\ell_U$, the three lines $\ell,\ell_S,\ell_U$ are different, and (D1) with the points $P,Q\in\ell$, $S,f(S)\in\ell_S$ and $U,f(U)\in\ell_U$ gives the claim.
+
+  *Step 2.* Let $R\notin\ell$, $R'=f(R)$ and $m=\ell_R=RR'$, and let $g$ be the map defined on the points outside $m$ by $R,R'$ in the same way as $f$ by $P,Q$; then $g(P)=Q$, and $f(S)=g(S)$ for every $S$ outside $\ell$ and $m$. The point $R'$ is not $R$, since otherwise $PR\parallel QR$ and $R\in\ell$. So $g$ makes sense. By construction $PR\parallel QR'$, so $Q$ is the common point of $\ell$ and the parallel to $RP$ through $R'$, that is, $g(P)=Q$. For $S$ outside $\ell$ and $m$ the point $f(S)$ lies on $\ell_S$, and by Step 1 the line $R'f(S)$ is parallel to $RS$. These two properties define $g(S)$.
+
+  *Step 3.* Put $\tau(S)=f(S)$ for $S\notin\ell$ and $\tau(S)=g(S)$ for $S\in\ell$; this is a bijection of the points of $\mathcal A$ without fixed points, and $\tau(P)=Q$. Form the maps $f'$ and $g'$ and then $\tau'$ in the same way with $Q,P$ in place of $P,Q$ and $R',R$ in place of $R,R'$. For $S\notin\ell$ the point $S$ lies on $\ell_{f(S)}=\ell_S$ and on the parallel to $Qf(S)$ through $P$. So $f'(f(S))=S$, and in the same way $g'(g(S))=S$ for $S\in\ell$. Both $\tau$ and $\tau'$ map $\ell$ to itself and the complement of $\ell$ to itself. So $\tau'\tau=1$, and by symmetry $\tau\tau'=1$. If $f(S)=S$, then $PS\parallel QS$, so $P,Q,S$ lie on one line, which is false for $S\notin\ell$. The same argument with $R,R'$ shows $g(S)\ne S$ for $S\in\ell$.
+
+  *Step 4.* $\tau$ is a dilatation. Let $S\ne U$. If both points are outside $\ell$, use Step 1. If both are outside $m$, then $\tau$ is given by $g$ at both, by Step 2, and Step 1 for $g$ gives the claim. Otherwise one of them, say $S$, lies on $\ell$ and the other, $U$, on $m$. If there is a line $n\ne\ell,m$ in the class of $\ell$, choose a point $V\in n$. By the two cases already treated $\tau(S)\tau(V)\parallel SV$ and $\tau(U)\tau(V)\parallel UV$, and (D1) for the lines $n,\ell,m$ gives $\tau(S)\tau(U)\parallel SU$.
+
+  Suppose now that $\ell$ and $m$ are the only lines of their class. Then every point lies on $\ell$ or on $m$, and every line outside the class has exactly two points, one on $\ell$ and one on $m$. Suppose that $\ell$ has three points $X,Y,Z$, and let $R_1,R_2$ be two points of $m$. The lines $\{Y,R_2\}$ and $\{Z,R_2\}$ pass through $R_2$ and have no common point with $\{X,R_1\}$, which contradicts the axiom of parallels. So $\ell=\{P,Q\}$, and in the same way $m=\{R,R'\}$. The map $\tau$ exchanges $P$ with $Q$ and $R$ with $R'$. The line $SU$ is one of $PR,QR',PR',QR$, and $\tau$ exchanges $PR$ with $QR'$ and $PR'$ with $QR$. These are pairs of lines without a common point.
+
+  *Step 5.* The theorem holds. By Steps 3 and 4 there is a translation with $\tau(P)=Q$, and it is the only one by [[geo.coordinates.rigid]] (d). There are three points $P,Q,R$ that are not on one line. The translations that send $P$ to $Q$ and $P$ to $R$ have different directions. So $T$ is commutative by [[geo.coordinates.rigid]] (f). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.coordinates.translations
+requires:
+- atom: geo.coordinates.rigid
+  capability: apply
+  reason: Obtain uniqueness, and commutativity from two directions.
+- atom: geo.coordinates.desargues
+  capability: apply
+  reason: Compare the shift of two points outside the line of the first parallelogram.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S,U\notin\ell$ are different points, then $f(S)\ne f(U)$ and $f(S)f(U)\parallel SU$.
+  title: The shift outside one line
+- id: s2
+  output: Let $R\notin\ell$, $R'=f(R)$ and $m=\ell_R=RR'$, and let $g$ be the map defined on the points outside
+    $m$ by $R,R'$ in the same way as $f$ by $P,Q$; then $g(P)=Q$, and $f(S)=g(S)$ for every $S$ outside $\ell$ and
+    $m$.
+  title: Two shifts agree
+  after:
+  - s1
+- id: s3
+  output: Put $\tau(S)=f(S)$ for $S\notin\ell$ and $\tau(S)=g(S)$ for $S\in\ell$; this is a bijection of the points
+    of $\mathcal A$ without fixed points, and $\tau(P)=Q$.
+  title: One map
+  after:
+  - s2
+- id: s4
+  output: $\tau$ is a dilatation.
+  title: It is a translation
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The theorem holds.
+  title: Conclusion
+  after:
+  - s4
+hypotheses:
+- hypothesis: $\mathcal A$ is an affine plane
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: (D1) holds
+  used_in:
+  - s1
+  - s2
+  - s4

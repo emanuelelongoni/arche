@@ -1,0 +1,24 @@
+id: x.geo.cauchy.octahedron
+kind: problem
+cluster: geo-cauchy
+status: draft
+title: Eight equal triangles
+gist: Decide how many convex solids can be built from eight equilateral triangles with four at each corner.
+body: |-
+  (a) Let $P$ be a convex polytope in $\mathbb R^3$ whose facets are equilateral triangles with side $1$ such that four of them meet at each vertex. Show, with a theorem on the rigidity of convex polyhedra, that $P$ is a regular octahedron.
+
+  (b) Let $P$ be a convex polytope whose facets are triangles, and suppose that $P$ and a polytope $P'$ have the same edge lengths in the sense of a bijection $\varphi$ of the vertices that respects edges and facets. Show that every symmetry of the pattern of edges and facets of $P$ that preserves the edge lengths comes from an isometry that maps $P$ to itself.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.cauchy.rigidity
+  capability: apply
+  reason: Compare an unknown solid with a known one.
+exercises:
+- atom: geo.cauchy.rigidity
+  capability: apply
+cue: hinted
+difficulty:
+- idea

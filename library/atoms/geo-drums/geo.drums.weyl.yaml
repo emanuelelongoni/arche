@@ -1,0 +1,27 @@
+id: geo.drums.weyl
+kind: statement
+cluster: geo-drums
+status: draft
+title: Weyl's law for a plane domain
+gist: One can hear the area of a drum, because it decides how many tones lie below a large bound.
+body: |-
+  Let $\Omega\subset\mathbb R^2$ be open, bounded and not empty, let $|\Omega|$ be its area, and let $N(\lambda)$ be the number of the tones $\lambda_k$ of $\Omega$ with $\lambda_k\le\lambda$.
+
+  (a) (Berezin, Li and Yau) For every $\lambda>0$
+  $$\sum_{\lambda_k<\lambda}(\lambda-\lambda_k)\le\frac{|\Omega|}{8\pi}\,\lambda^2.$$
+
+  (b) (Weyl) $\displaystyle\frac{N(\lambda)}\lambda\to\frac{|\Omega|}{4\pi}$ for $\lambda\to\infty$.
+
+  So two domains with the same tones have the same area. Nothing is assumed about the border of $\Omega$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.drums.tones
+  capability: read
+  reason: Know the tones of a domain and their counting function.
+relations:
+- relation: generalises
+  target: ana.pde.eigenvalues
+  reason: For a rectangle the same law follows by counting integer points.

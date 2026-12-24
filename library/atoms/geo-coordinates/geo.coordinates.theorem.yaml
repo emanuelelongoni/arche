@@ -1,0 +1,30 @@
+id: geo.coordinates.theorem
+kind: statement
+cluster: geo-coordinates
+status: draft
+title: Coordinates from Desargues
+gist: A plane given only by points and lines has coordinates in a division ring exactly if the theorem of Desargues
+  holds in it.
+body: |-
+  For a division ring $K$ let $K^2$ be the affine plane whose points are the pairs of elements of $K$ and whose lines are the sets $p+Kv$ with $v\ne0$, where numbers multiply from the left.
+
+  (a) The theorem of Desargues holds in $K^2$.
+
+  (b) Let $\mathcal A$ be an affine plane in which the theorem of Desargues holds. Let $K$ be the division ring of the homomorphisms $\alpha:T\to T$ of its group of translations that map each $T_\pi$ into itself. Then there is a bijection from the points of $\mathcal A$ to $K^2$ that sends the lines of $\mathcal A$ exactly to the lines of $K^2$. One can choose three points that are not on one line and prescribe that they go to $(0,0)$, $(1,0)$ and $(0,1)$.
+
+  (c) If there is a bijection from $K^2$ to $L^2$, for division rings $K$ and $L$, that sends lines exactly to lines, then $K$ and $L$ are isomorphic. So the division ring in (b) is determined by the plane.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.coordinates.desargues
+  capability: read
+  reason: Know what it means that the theorem of Desargues holds in a plane.
+- atom: geo.coordinates.scalars
+  capability: read
+  reason: Know the division ring that is built from the translations.
+relations:
+- relation: generalises
+  target: geo.plane.desargues
+  reason: The converse direction also starts from the theorem and produces the numbers.

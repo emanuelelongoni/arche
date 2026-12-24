@@ -1,0 +1,52 @@
+id: geo.blow-ups.crossings.proof
+kind: proof
+cluster: geo-blow-ups
+status: draft
+title: The contact decreases by one
+gist: Each blow-up lowers the order of contact between the curve and the old exceptional curves, and it meets the
+  new one simply.
+body: |-
+  *The argument*
+
+  Let $C$ and $D$ be smooth curves through a point $q$, where $C$ is parametrised near $q$ by a holomorphic map $\gamma$ with $\gamma(0)=q$, $\gamma'(0)\ne0$, and $D$ is given by $h=0$ with $h$ of order $1$. The *contact* of $C$ and $D$ at $q$ is the order of the zero of $h\circ\gamma$ at $0$. It is at least $1$, and it is $1$ exactly if the tangents are different.
+
+  *Step 1.* If (b) holds before a point $q$ is blown up, it holds afterwards. By [[geo.blow-ups.orders]] the strict transform of a smooth curve through $q$ meets the new exceptional curve $E$ in one point, its tangent direction, and has the order $1$ there. Choose coordinates in which the curve is $y=0$. Its transform is $t=0$, while $E$ is $x=0$. So they cross with different tangents. If two old exceptional curves pass through $q$, their directions differ, so their transforms meet $E$ in different points and do not meet over $q$.
+
+  *Step 2.* Let $C$ be smooth at $q$, and let $D$ be another smooth curve through $q$ with the contact $k\geq 1$; after blowing up $q$ the transform $C'$ meets $E$ in one point $q'$ with the contact $1$, and the transform $D'$ passes through $q'$ exactly if $k\ge2$, and then its contact with $C'$ is $k-1$. Choose coordinates in which $C$ is $y=0$, and let $D$ be given by $h=0$. Then $h(x,0)$ has a zero of order $k$. The transform $C'$ is $t=0$, with $q'$ at $x=t=0$. The transform $D'$ is given by $h'$ with $h(x,xt)=xh'(x,t)$. So $h'(x,0)=\frac{h(x,0)}x$ has a zero of order $k-1$ at $0$.
+
+  *Step 3.* The statement holds. By [[geo.blow-ups.resolution]] we get (a), and by Step 1 (b) holds then and later on. At a point $q$ of $C$ over $0$ one or two exceptional curves pass. Let $k$ be the largest of their contacts with $C$. If (c) fails at $q$, blow up $q$. Over $q$ the transform of $C$ has one point $q'$. By Step 2 the new exceptional curve has the contact $1$ with $C$ there, and the old ones have the contact at most $k-1$ or do not pass through $q'$. After $k$ such steps only the newest exceptional curve passes through the point of $C$, with the contact $1$. $C$ has only finitely many points over $0$, and blowing up one of them does not change the neighbourhoods of the others. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.blow-ups.crossings
+requires:
+- atom: geo.blow-ups.resolution
+  capability: apply
+  reason: Make the curve smooth first.
+- atom: geo.blow-ups.orders
+  capability: apply
+  reason: Follow smooth curves through a blow-up.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (b) holds before a point $q$ is blown up, it holds afterwards.
+  title: Exceptional curves cross simply
+- id: s2
+  output: Let $C$ be smooth at $q$, and let $D$ be another smooth curve through $q$ with the contact $k\geq 1$;
+    after blowing up $q$ the transform $C'$ meets $E$ in one point $q'$ with the contact $1$, and the transform
+    $D'$ passes through $q'$ exactly if $k\ge2$, and then its contact with $C'$ is $k-1$.
+  title: Contact after a blow-up
+- id: s3
+  output: The statement holds.
+  title: The end
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $F$ is reduced
+  used_in:
+  - s3
+  note: It is used through the resolution.

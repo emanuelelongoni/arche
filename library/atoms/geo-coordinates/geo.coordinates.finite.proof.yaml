@@ -1,0 +1,61 @@
+id: geo.coordinates.finite.proof
+kind: proof
+cluster: geo-coordinates
+status: draft
+title: Pass to the coordinates and back
+gist: Once the plane has coordinates, the claim becomes the theorem that every finite division ring is commutative.
+body: |-
+  *The idea*
+
+  Both theorems are statements about points and lines only. So one may check them after a bijection to $K^2$ that respects lines.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[geo.coordinates.theorem]] we may take $\mathcal A=K^2$, and by a translation $O=0$. Then the claim is [[geo.plane.pappus]].
+
+  *Step 2.* Part (b) holds. If $K^2$ is finite, so is $K$. By [[ring.witt.wedderburn]] $K$ is commutative, so it is a finite field and has $q$ elements for a power $q$ of a prime. Use (a). $\blacksquare$
+
+  *Remarks*
+
+  The statement (b) speaks only of points and lines, but this proof leaves the plane twice: once for the numbers and once for the theorem on finite division rings. In infinite planes Pappus does not follow from Desargues, as the plane over the quaternions shows.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.coordinates.finite
+requires:
+- atom: geo.coordinates.theorem
+  capability: apply
+  reason: Replace the plane by the pairs of elements of a division ring.
+- atom: geo.plane.pappus
+  capability: apply
+  reason: Translate the figure into the commutative law.
+- atom: ring.witt.wedderburn
+  capability: apply
+  reason: Conclude that a finite division ring is a field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Pappus and the commutative law
+- id: s2
+  output: Part (b) holds.
+  title: The finite case
+  after:
+  - s1
+hypotheses:
+- hypothesis: The theorem of Desargues holds in $\mathcal A$
+  used_in:
+  - s1
+  - s2
+  note: It provides the coordinates.
+- hypothesis: $\mathcal A$ has finitely many points
+  used_in:
+  - s2
+  note: Only part (b) assumes this.

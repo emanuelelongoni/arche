@@ -1,0 +1,26 @@
+id: geo.tilings.false-rational.witness
+kind: witness
+cluster: geo-tilings
+status: draft
+title: A corner of one hundred and twenty degrees
+gist: Three copies fill the space around the corner, but the reflections produce six.
+body: |-
+  Let $\Delta$ have the angles $\frac{2\pi}3$ at $C$, $\frac\pi4$ at $A$ and $\frac\pi{12}$ at $B$. The sides $CA$ and $CB$ have different lengths, as the angles opposite to them differ. In polar coordinates at $C$ let $CA$ have the direction $0$ and $CB$ the direction $\frac{2\pi}3$. Let $s$ and $t$ be the reflections in the lines $CA$ and $CB$. So $s$ sends the direction $\varphi$ to $-\varphi$, and $t$ sends it to $\frac{4\pi}3-\varphi$.
+
+  The triangle $s\Delta$ occupies at $C$ the directions from $\frac{4\pi}3$ to $2\pi$. Its side in the direction $2\pi$ is $CA$, and its side in the direction $\frac{4\pi}3$ has the length of $CB$. The map $t$ sends the direction $0$ to $\frac{4\pi}3$ and $\frac{4\pi}3$ to $0$. So $ts\Delta$ occupies the same directions, but its side in the direction $\frac{4\pi}3$ has the length of $CA$, and that in the direction $2\pi$ has the length of $CB$. So $s\Delta$ and $ts\Delta$ are different triangles, and near $C$ they have common inner points.
+
+  *What goes wrong*
+
+  Going around $C$ by reflections, one is back at the place of the first triangle after three steps, but there the triangle has been turned over. With an angle $\frac\pi m$ the number of steps is $2m$, which is even, and the triangle returns in its first position.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+refutes: geo.tilings.false-rational
+requires:
+- atom: geo.tilings.false-rational
+  capability: read
+  reason: Test the claim on one triangle.
+parts:
+- id: what-goes-wrong
+  title: What goes wrong

@@ -1,0 +1,22 @@
+id: geo.blow-ups.resolution
+kind: statement
+cluster: geo-blow-ups
+status: draft
+title: Resolution of a plane curve singularity
+gist: Blowing up again and again makes every curve without multiple parts smooth after finitely many steps.
+body: |-
+  Let $F$ be holomorphic near $0\in\mathbb C^2$ with the order $m\ge1$, and suppose that $F$ is *reduced*: it is not divisible by $G^2$ for any holomorphic $G$ with $G(0)=0$. Blow up the point $0$. In the next step blow up every point of the exceptional curve at which the strict transform has an order $\ge2$, using coordinates at this point. Go on in this way: in each step blow up all points over $0$ at which the strict transform has an order $\ge2$.
+
+  After finitely many steps there are no such points. Then the strict transform has the order $1$ at each of its points over $0$. So it is a smooth curve there: near each point it is $\{w=0\}$ for a suitable coordinate $w$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.blow-ups.blow-up
+  capability: read
+  reason: Know how one point is blown up.
+relations:
+- relation: illuminates
+  target: geo.riemann-surfaces.algebraic
+  reason: There the bad points are repaired by coverings; here the plane around them is changed.

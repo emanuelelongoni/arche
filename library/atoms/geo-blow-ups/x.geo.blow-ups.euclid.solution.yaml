@@ -1,0 +1,47 @@
+id: x.geo.blow-ups.euclid.solution
+kind: solution
+cluster: geo-blow-ups
+status: draft
+title: The Euclidean algorithm with subtraction
+gist: Each blow-up subtracts the smaller exponent from the larger one, and this is also what cutting off a square
+  does.
+body: |-
+  *The answer*
+
+  (b) The numbers $m_i$ are the sides of the squares. (c) They are $5,5,3,2,1,1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $a<b$ the order is $a$ and the lowest form is $y^a$. So only the direction $(1:0)$ is on the strict transform, and with $y=xt$ we have $F=x^a(t^a-x^{b-a})$.
+
+  *Step 2.* Part (b) holds. From a rectangle with the sides $a<b$ the largest square has the side $a$, and a rectangle with the sides $a$ and $b-a$ remains. The blow-up at a curve $y^a=x^b$ has the order $a$ and leaves the curve $t^a=x^{b-a}$. If the first exponent is the larger one, exchange the coordinates; up to a sign the equation has the same form. So both processes produce the same numbers, as long as both exponents are positive and different. As $a$ and $b$ have no common divisor, two equal exponents can only be $1$ and $1$. Then the rectangle is itself a square of side $1$, and the curve $y=x$ has the order $1$; blowing up leads to $t=1$, which no longer meets the point. The areas of the squares add up to the area $ab$ of the rectangle.
+
+  *Step 3.* Part (c) holds. The pairs of exponents are $(5,13),(5,8),(5,3),(2,3),(2,1),(1,1)$, with the minima $5,5,3,2,1,1$. Indeed $25+25+9+4+1+1=65=5\cdot13$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+solves: x.geo.blow-ups.euclid
+requires:
+- atom: geo.blow-ups.orders
+  capability: apply
+  reason: Find the points of the strict transform from the lowest form.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One blow-up
+- id: s2
+  output: Part (b) holds.
+  title: Squares
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: An example
+  after:
+  - s2

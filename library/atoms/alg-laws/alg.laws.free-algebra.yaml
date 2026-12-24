@@ -7,7 +7,7 @@ gist: An algebra is free on some elements if they can be sent anywhere, and ever
 body: |-
   Let $\mathcal K$ be a class of algebras of one signature and let $X$ be a set. A *free algebra in $\mathcal K$ on $X$* is an algebra $F$ in $\mathcal K$ together with a map $i:X\to F$ such that the following holds: for each algebra $A$ in $\mathcal K$ and each map $a:X\to A$ there is exactly one homomorphism $f:F\to A$ with $f(i(x))=a(x)$ for all $x\in X$.
 
-  "At least one" says that the elements $i(x)$ satisfy no equation except those that hold for all elements of all members of $\mathcal K$. "Exactly one" says that nothing in $F$ is out of their reach. If $i$ is injective, one regards $X$ as a subset of $F$ and calls it a *basis* of $F$.
+  "At least one" says that the elements $i(x)$ satisfy no equation except those that hold for all elements of all members of $\mathcal K$. "Exactly one" says that a homomorphism from $F$ is known from its values at the $i(x)$. If $i$ is injective, one regards $X$ as a subset of $F$ and calls it a *basis* of $F$.
 
   *Examples*
 
@@ -25,3 +25,11 @@ requires:
 parts:
 - id: examples
   title: Examples
+lean:
+  path: lean/Arche/Lessons/First/W2Laws/FreeAlgebra.lean
+  declaration: Arche.Lessons.First.W2Laws.FreeAlgebra.examples
+  scope: 'The definition is IsFree in Shared.lean. All examples are proved for it with the signatures of modules,
+    groups and rings: a vector space on a basis, ℤ on 1 among all groups, ℤ/2 on no single element among all groups
+    but on 1 among the groups with x² = 1, no free field on the empty set because no field maps to both ℚ and ℤ/2.
+    That linear maps can be prescribed on a basis is taken from Mathlib. The informal reading of "at least one"
+    and "exactly one" is not formalised.'

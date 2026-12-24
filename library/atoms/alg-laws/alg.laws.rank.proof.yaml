@@ -69,7 +69,16 @@ hypotheses:
 - hypothesis: a member of the class has at least two elements
   used_in:
   - s1
+  - s2
   - s4
 - hypothesis: this member is finite, in (b)
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/First/W2Laws/Rank.lean
+  declaration: Arche.Lessons.First.W2Laws.Rank.rank
+  scope: 'Both parts, as equalities of cardinals, by the four steps of the prose: no generator can be left out,
+    the infinite case with finite sets X_y and their union, the bijection between homomorphisms F(X) → A and maps
+    X → A, and the count for finite sets. That finitely many generators suffice for each element is proved in the
+    file by induction on terms. The remark on vector spaces over an infinite field and the examples listed in the
+    statement are not formalised.'

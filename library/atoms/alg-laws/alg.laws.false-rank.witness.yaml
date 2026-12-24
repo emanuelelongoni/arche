@@ -17,7 +17,7 @@ body: |-
 
   *Step 2.* Let $F$ be free in the class on one element $z$. Then $F$ is also free on the two elements $l(z)$ and $r(z)$. Let $A$ be a member of the class and $a,b\in A$. There is a homomorphism $f:F\to A$ with $f(z)=m(a,b)$. It satisfies $f(l(z))=l(m(a,b))=a$ and $f(r(z))=r(m(a,b))=b$. If $g$ is another homomorphism with these two values, then $g(z)=g(m(l(z),r(z)))=m(g(l(z)),g(r(z)))=m(a,b)=f(z)$. So $g=f$, since $F$ is free on $z$.
 
-  *Step 3.* The free algebras on one and on two elements are isomorphic. By Step 2 $F$ is free on two elements, and two free algebras on two elements are isomorphic. The class is described by identities, so the free algebras exist. $\blacksquare$
+  *Step 3.* The free algebras on one and on two elements are isomorphic. By Step 2 $F$ is free on two elements, and two free algebras on two elements are isomorphic. That $l(z)\ne r(z)$ follows from the freeness and Step 1. The class is described by identities, so the free algebras exist. $\blacksquare$
 
   *Where the argument breaks*
 
@@ -54,3 +54,11 @@ steps:
   title: The two free algebras are isomorphic
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/First/W2Laws/JonssonTarski.lean
+  declaration: Arche.Lessons.First.W2Laws.JonssonTarski.witness
+  scope: 'All three steps for the class of the three identities, which is shown to be a variety: the infinite member
+    on ℕ, an algebra free on z is free on l(z) and r(z), which are different, and free algebras on one and on two
+    elements exist and are isomorphic; the claim of alg.laws.false-rank is stated and refuted. The last paragraph
+    is included as the facts that m is a bijection from pairs to elements and that a member with at least two elements
+    is infinite. All algebras lie in the lowest universe.'

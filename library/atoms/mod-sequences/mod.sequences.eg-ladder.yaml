@@ -1,0 +1,37 @@
+id: mod.sequences.eg-ladder
+kind: example
+cluster: mod-sequences
+status: draft
+title: Three maps of one short sequence to itself
+gist: Multiplication by a number maps a short sequence to itself, and the outer maps show some properties of the
+  middle one and hide another.
+body: |-
+  *The diagram*
+
+  Multiplication by an integer $n$ respects all linear maps between abelian groups. So for each short exact sequence it gives a commuting diagram with the maps $\alpha,\beta,\gamma$ equal to multiplication by $n$.
+
+  *Over the integers*
+
+  Take $0\to\mathbb Z\xrightarrow2\mathbb Z\to\mathbb Z/2\to0$.
+
+  - For $n=-1$ the map $\alpha$ is $a\mapsto-a$ and $\gamma$ is the identity, since $-1=1$ in $\mathbb Z/2$. Both are isomorphisms, and so is $\beta$.
+  - For $n=3$ the maps $\alpha$ and $\gamma$ are injective, and so is $\beta$. The map $\gamma$ is even bijective. But $\alpha$ is not surjective, and $\beta$ is not either: $1$ is not a multiple of $3$.
+
+  *Modulo four*
+
+  Take $0\to\mathbb Z/2\xrightarrow{1\mapsto2}\mathbb Z/4\to\mathbb Z/2\to0$ and $n=2$. Here $\alpha=0$ and $\gamma=0$. But $\beta$ is not $0$, since $2\cdot1=2$ in $\mathbb Z/4$. So the ends tell whether the middle map is injective, surjective or bijective, if they are so themselves. They do not tell whether it is zero. What $\beta$ does here is to move the upper part down: it sends $1$ to the element $2$, which comes from the left. Done twice, it is zero.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.sequences.short-five
+  capability: apply
+  reason: Conclude from the ends to the middle.
+parts:
+- id: the-diagram
+  title: The diagram
+- id: over-the-integers
+  title: Over the integers
+- id: modulo-four
+  title: Modulo four

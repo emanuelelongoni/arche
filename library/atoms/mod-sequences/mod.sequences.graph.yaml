@@ -8,9 +8,9 @@ gist: The homology of the smallest complex of a graph counts its pieces and its 
 body: |-
   Let $V$ and $E$ be finite sets, and let each $e\in E$ have a beginning $s(e)\in V$ and an end $t(e)\in V$. So we have a graph with directed edges. Several edges between the same vertices and edges with $s(e)=t(e)$ are allowed. Two vertices lie in the same *component* if one can pass from one to the other along edges, in either direction. Let $c$ be the number of components.
 
-  Let $k$ be a field. Let $k^E$ and $k^V$ be the vector spaces with the bases $E$ and $V$, and let
+  Let $k$ be a field. Let $k^E$ be the vector space whose elements are the sums $\sum_{e}x_ee$ with coefficients $x_e\in k$, one for each edge. They are added coefficient by coefficient, and the edges form a basis. Let $k^V$ be formed in the same way from the vertices, and let
   $$d:k^E\to k^V,\qquad d(e)=t(e)-s(e).$$
-  Let $H_1=\ker d$ and $H_0=k^V/d(k^E)$ be the homology of the complex $0\to k^E\to k^V\to0$.
+  Let $H_1=\ker d$ and $H_0=k^V/d(k^E)$ be the homology of the complex $0\to k^E\xrightarrow dk^V\to0$, with $C_1=k^E$ and $C_0=k^V$.
 
   (a) The classes of vertices from the same component are equal in $H_0$, and choosing one vertex from each component gives a basis of $H_0$. So $\dim H_0=c$.
 

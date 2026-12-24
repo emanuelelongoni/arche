@@ -468,6 +468,22 @@ treatises:
             atoms:
               - logic.models.stone
               - logic.models.boolean-ultrafilter
+          - id: are-proofs-calculations
+            question: Is a proof with "and", "or" and "not" a calculation in an algebra?
+            role: bridge
+            joins:
+              - laws
+              - truth
+            atoms:
+              - logic.models.propositional
+              - logic.models.completeness
+              - logic.models.boolean-ultrafilter
+              - logic.models.stone
+              - alg.laws.derivation
+              - alg.laws.boolean-operations
+              - alg.structures.distributive
+            missing:
+              - The algebra of propositional formulas up to provable equivalence (Lindenbaum and Tarski) is the free Boolean algebra on the variables, so that a formula is provable exactly if it equals 1 there, and completeness says that the algebra with two elements satisfies no further laws.
           - id: which-lattices-have-dimension
             question: Which lattices have a dimension?
             role: tangent

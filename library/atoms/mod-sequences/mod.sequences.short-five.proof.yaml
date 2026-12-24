@@ -28,7 +28,9 @@ body: |-
 
   *Remarks*
 
-  The map $\beta$ is given in the diagram. If only $\alpha$ and $\gamma$ are given, there may be no $\beta$ at all: the middle modules need not be isomorphic, by [[mod.sequences.false-ends]].
+  The proof does not use that $f$ is injective, nor that $g'$ is surjective.
+
+  The map $\beta$ is given in the diagram. If only $\alpha$ and $\gamma$ are given, there may be no $\beta$ at all. By (c) it would be an isomorphism, and by [[mod.sequences.false-ends]] the middle modules need not be isomorphic.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -38,6 +40,10 @@ requires:
 - atom: mod.sequences.ends
   capability: apply
   reason: Exactness of the rows says that f and f' are injective and that g and g' are surjective.
+relations:
+- relation: illuminates
+  target: mod.sequences.false-ends
+  reason: Equal ends without a given map in the middle leave the middle open.
 parts:
 - id: argument
   title: The argument

@@ -1,6 +1,8 @@
 # Reviews by GPT-6.3 Astra
 
-Astra reads our mathematics in two ways. Both leave a record on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242) with a fingerprint of the exact text that was read, and `python3 tools/astra.py queue` works out from the records what it has not read. Nobody keeps a list. A review that failed, was cut short or was never asked for leaves its text in the queue, and so does a later change to a text that was read.
+**Only batches are in use (the owner, 24 December 2026).** Reviews on pull requests, `/astra` and `@codex review` alike, are off until the owner says that the API credits work. Without a key `/astra` reads nothing: it answers **Not read**, and the text stays in the queue ([trial run](https://github.com/emanuelelongoni/arche/actions/runs/51670239110)).
+
+Astra can read our mathematics in two ways. Both leave a record on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242) with a fingerprint of the exact text that was read, and `python3 tools/astra.py queue` works out from the records what it has not read. Nobody keeps a list. A review that failed, was cut short or was never asked for leaves its text in the queue, and so does a later change to a text that was read.
 
 | | On a pull request | In a batch |
 |---|---|---|
@@ -9,7 +11,7 @@ Astra reads our mathematics in two ways. Both leave a record on [issue 1242](htt
 | Paid by | the API credits that come with ChatGPT Pro | the Codex allowance of ChatGPT Pro |
 | Runs in | GitHub Actions, `.github/workflows/astra.yml` | Codex, with Lean and the whole repository at hand |
 
-## On a pull request
+## On a pull request (off for now)
 
 1. Finish the pull request and run its checks. Then comment `/astra`, once per finished state. A review usually comes within two hours; `/astra now` asks for it at once, at full price.
 2. Texts that Astra has read in the same wording are skipped, so asking again after a correction pays only for what changed. A reading is read whole each time.
@@ -22,7 +24,11 @@ One review may cost at most what `python3 tools/astra.py api --pr <number> --dry
 
 The credits pay for direct calls of the API and [not for Codex with an API key](https://developers.openai.com/api/docs/guides/chatgpt-api-credits). So the workflow calls the model itself; do not replace it by the Codex action.
 
+A free first pass, also off: `@codex review` in a comment. It posts as `chatgpt-codex-connector`, only serious findings, and does not say which model ran, so record it as "Codex review on GitHub, model not stated". For mathematics write `@codex review for false or overstated mathematics in` and at most three readings by path, and add: "Go through each page sentence by sentence, takeaways and pauses included, and for each ask whether it still holds" in the edge cases of that subject, which you name. On nine readings with known errors one request found 1 of about 19; a request for three of them, worded like this, found 4 of 7. So no findings does not mean that the text is right. Ask while the pull request is open, and merge after the answer.
+
 ## In a batch
+
+Readings, pages and drills are in the queue as soon as they are merged. Atoms are there only if someone asks, because there are over 30,000: `python3 tools/astra.py want --pr <number>` asks for those that a pull request changes.
 
 The prompt never changes. Paste it into a new Codex session on GPT-6.3 Astra, in this repository:
 

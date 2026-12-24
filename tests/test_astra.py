@@ -134,6 +134,15 @@ def test_a_pull_request_sends_what_it_changes(repo, github, monkeypatch):
     assert astra.changed_units(astra.Tree(head), base) == ["reading:dev.a.b", "atom:grp.y"]
 
 
+def test_atoms_wait_once_they_are_asked_for(repo, github, monkeypatch):
+    base = astra.git("rev-parse", "HEAD").strip()
+    head = commit(repo, {"library/atoms/c/grp.y.yaml": "body: y\n"})
+    assert "atom:grp.y" not in waiting()
+    monkeypatch.setattr(astra, "pull_units", lambda n: (None, astra.changed_units(astra.Tree(head), base)))
+    assert astra.main(["want", "--pr", "7"]) == 0
+    assert "atom:grp.y" in waiting()
+
+
 def test_the_request(repo, monkeypatch):
     sent = []
 

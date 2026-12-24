@@ -15,7 +15,7 @@ blanks:
   - options: ["5", "3", "1", "15"]
     answer: 0
 explanation: |-
-  The indices $3$ and $5$ are coprime, so $[G : H \cap K] = 15$ and $HK = G$. The elements of $H$ lie in $[H : H \cap K]$ different cosets of $K$, and by the tower law $15 = [G:H]\,[H : H \cap K] = 3\,[H : H \cap K]$, so that number is $5$: the elements of $H$ visit every coset of $K$, which is what $HK = G$ says.
+  The index $[G : H \cap K]$ is a multiple of $3$ and of $5$, so of $15$, and it is at most $3 \cdot 5$. So it is $15$. The elements of $H$ lie in $[H : H \cap K]$ different cosets of $K$, and by the tower law $15 = [G:H]\,[H : H \cap K] = 3\,[H : H \cap K]$, so that number is $5$: the elements of $H$ visit every coset of $K$, and so $HK = G$.
 
   Nothing was assumed about the size of $G$. In $\mathbb{Z}$ with $H = 3\mathbb{Z}$ and $K = 5\mathbb{Z}$ the intersection is $15\mathbb{Z}$, and the multiples of $3$ take every residue modulo $5$.
 lean:

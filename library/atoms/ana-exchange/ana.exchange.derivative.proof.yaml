@@ -1,0 +1,77 @@
+id: ana.exchange.derivative.proof
+kind: proof
+cluster: ana-exchange
+status: draft
+title: The difference quotients converge at one pace
+gist: A bound for the difference of two derivatives bounds the difference of the difference quotients, whatever
+  the step is.
+body: |-
+  *The idea*
+
+  A derivative is a limit of difference quotients, and $f$ is a limit of functions. So again two limits are exchanged. One of them has to be uniform. The mean value inequality, used for the difference of two members of the sequence, shows this for the difference quotients.
+
+  *The argument*
+
+  Let $\varepsilon_{mn}=\sup_{x\in I}\|f_m'(x)-f_n'(x)\|$. Since the $f_n'$ converge uniformly, for every $\varepsilon>0$ we have $\varepsilon_{mn}\le\varepsilon$ for all large $m,n$.
+
+  *Step 1.* For all $x,c\in I$ and all large $m,n$ we have $\|(f_m-f_n)(x)-(f_m-f_n)(c)\|\le\varepsilon_{mn}|x-c|$. This is [[ana.deriv.mean-inequality]] for the function $f_m-f_n$ on the interval between $c$ and $x$.
+
+  *Step 2.* The $f_n$ converge uniformly on $I$ to a function $f$. Let $\ell$ be the length of $I$. By Step 1 with $c=x_0$ we have $\|f_m(x)-f_n(x)\|\le\|f_m(x_0)-f_n(x_0)\|+\varepsilon_{mn}\ell$ for all $x\in I$. The right side does not depend on $x$ and is small for large $m,n$. So at each $x$ the values $f_n(x)$ form a Cauchy sequence. As in the proof of [[ana.exchange.bounded-functions]], let $m\to\infty$ to see that the limit is approached at one pace.
+
+  *Step 3.* For each $c\in I$ the limit $f$ is differentiable at $c$ with $f'(c)=g(c)$. Let $D=I\setminus\{c\}$. For $x\in D$ let $q_n(x)=\frac{f_n(x)-f_n(c)}{x-c}$ and $q(x)=\frac{f(x)-f(c)}{x-c}$. By Step 2, $q_n(x)\to q(x)$. By Step 1, $\|q_m(x)-q_n(x)\|\le\varepsilon_{mn}$ for all $x\in D$. Let $m\to\infty$ to see that $q_n\to q$ uniformly on $D$. For each $n$ we have $\lim_{x\to c}q_n(x)=f_n'(c)$. By [[ana.exchange.limits]] the limit $\lim_{x\to c}q(x)$ exists and is $\lim_nf_n'(c)=g(c)$. $\blacksquare$
+
+  *Remarks*
+
+  If the $f_n'$ are continuous and the values are real, there is a shorter proof with integrals: $f_n(x)=f_n(x_0)+\int_{x_0}^xf_n'$, and uniform limits pass through the integral.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.exchange.derivative
+requires:
+- atom: ana.deriv.mean-inequality
+  capability: apply
+  reason: A bound for the derivative bounds the growth.
+- atom: ana.exchange.limits
+  capability: apply
+  reason: Exchange the limit of the functions with the limit of the difference quotient.
+- atom: ana.exchange.bounded-functions
+  capability: apply
+  reason: Maps that settle at one pace converge uniformly to a map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For all $x,c\in I$ and all large $m,n$ we have $\|(f_m-f_n)(x)-(f_m-f_n)(c)\|\le\varepsilon_{mn}|x-c|$.
+  title: The difference quotients
+- id: s2
+  output: The $f_n$ converge uniformly on $I$ to a function $f$.
+  title: The functions converge uniformly
+  after:
+  - s1
+- id: s3
+  output: For each $c\in I$ the limit $f$ is differentiable at $c$ with $f'(c)=g(c)$.
+  title: The derivative of the limit
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The derivatives converge uniformly
+  used_in:
+  - s1
+  - s3
+- hypothesis: The values converge at one point
+  used_in:
+  - s2
+- hypothesis: The interval is bounded
+  used_in:
+  - s2
+- hypothesis: $V$ is complete
+  used_in:
+  - s2
+  - s3

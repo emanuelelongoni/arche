@@ -1,0 +1,28 @@
+id: ana.exchange.false-iterated.witness
+kind: witness
+cluster: ana-exchange
+status: draft
+title: The share of one of two large numbers
+gist: The share of m in the sum of m and n depends on which of the two grows first.
+body: |-
+  Let $a_{mn}=\frac m{m+n}$. For fixed $m$ and $n\to\infty$ we get $b_m=0$. For fixed $n$ and $m\to\infty$ we get $c_n=1$. So one order gives $0$ and the other gives $1$.
+
+  *Where the argument breaks*
+
+  If $m$ and $n$ are both large, $a_{mn}$ can still be any number between $0$ and $1$, depending on the ratio of $m$ and $n$. For example $a_{nn}=\frac12$. The limit $n\to\infty$ is not reached at one pace. To make $a_{mn}<\frac12$ one needs $n>m$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.exchange.false-iterated
+requires:
+- atom: ana.exchange.false-iterated
+  capability: read
+  reason: Find a table with different limits by rows and by columns.
+relations:
+- relation: contrasts-with
+  target: ana.exchange.limits
+  reason: There one of the limits is uniform.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks

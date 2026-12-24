@@ -1,0 +1,34 @@
+id: x.ana.exchange.table.solution
+kind: solution
+cluster: ana-exchange
+status: draft
+title: 'Solution: look along the diagonal'
+gist: On the diagonal the entries do not move, and this decides both questions.
+body: |-
+  *The answer*
+
+  (a) Both are $0$. (b) No. (c) No. (d) See the argument.
+
+  *The argument*
+
+  (a) For fixed $n$ we have $0\le a_{mn}\le\frac{mn}{m^2}=\frac nm\to0$ for $m\to\infty$. The table is symmetric, so the limit for $n\to\infty$ is also $0$ for each $m$.
+
+  (b) On the diagonal $a_{nn}=\frac12$. For $\varepsilon=\frac12$ no $N$ has the property.
+
+  (c) If the limit were uniform in $m$, then $a_{m_n,n}\to0$ for every choice of $m_n$, by [[ana.exchange.along-sequences]]. But $a_{nn}=\frac12$. So equal limits in both orders do not show that a limit is uniform.
+
+  (d) Let $\varepsilon>0$. Choose $N$ with $|a_{mn}-b_m|<\frac\varepsilon2$ for all $n\ge N$ and all $m$, and with $|b_m-c|<\frac\varepsilon2$ for all $m\ge N$. For $m,n\ge N$ we get $|a_{mn}-c|<\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.ana.exchange.table
+requires:
+- atom: ana.exchange.along-sequences
+  capability: apply
+  reason: Test uniform convergence along moving points.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument

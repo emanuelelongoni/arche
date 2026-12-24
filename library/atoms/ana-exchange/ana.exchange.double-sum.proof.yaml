@@ -1,0 +1,67 @@
+id: ana.exchange.double-sum.proof
+kind: proof
+cluster: ana-exchange
+status: draft
+title: A finite part that holds almost everything
+gist: One finite set of pairs carries all but a small part of the total, and every way of adding soon contains it.
+body: |-
+  *The idea*
+
+  Let $A$ be the least upper bound of the finite sums of lengths. Some finite set $F_0$ of pairs already gives more than $A-\varepsilon$. Whatever is added outside $F_0$ has a total length less than $\varepsilon$.
+
+  *The argument*
+
+  *Step 1.* For every $\varepsilon>0$ there is a finite set $F_0$ of pairs such that $\sum_{(j,k)\in F}\|a_{jk}\|<\varepsilon$ for every finite set $F$ of pairs with $F\cap F_0=\varnothing$. Choose $F_0$ with $\sum_{F_0}\|a_{jk}\|>A-\varepsilon$. The sum over $F_0\cup F$ is at most $A$.
+
+  *Step 2.* There is $s\in V$ with $\sum_ia_{\sigma(i)}=s$ for every enumeration $\sigma$ of the pairs, and these series converge absolutely. Every partial sum of the lengths is at most $M$, so each of the series converges absolutely, and so it converges. Let $s$ and $s'$ be the sums for $\sigma$ and $\sigma'$. For $\varepsilon>0$ take $F_0$ from Step 1. For large $n$ the first $n$ pairs of both enumerations contain $F_0$. The two partial sums then differ by terms outside $F_0$. Each of them differs from $\sum_{F_0}a_{jk}$ by less than $\varepsilon$, so they differ by less than $2\varepsilon$ from each other. Hence $\|s-s'\|\le2\varepsilon$ for every $\varepsilon>0$.
+
+  *Step 3.* The rows converge absolutely to vectors $r_j$, the series $\sum_jr_j$ converges absolutely, and its sum is $s$. The partial sums of $\sum_k\|a_{jk}\|$ are at most $M$, so $r_j=\sum_ka_{jk}$ exists. For all $J$ and $K$ we have $\sum_{j\le J}\sum_{k\le K}\|a_{jk}\|\le M$. Let $K\to\infty$. Then $\sum_{j\le J}\|r_j\|\le M$, so $\sum_jr_j$ converges absolutely. For $\varepsilon>0$ take $F_0$ from Step 1, and let $J$ be so large that $F_0$ lies in the first $J$ rows. For all large $K$ the set of the pairs with $j\le J$ and $k\le K$ contains $F_0$. So $\bigl\|\sum_{j\le J}\sum_{k\le K}a_{jk}-\sum_{F_0}a_{jk}\bigr\|<\varepsilon$. Let $K\to\infty$. Then $\bigl\|\sum_{j\le J}r_j-\sum_{F_0}a_{jk}\bigr\|\le\varepsilon$. In the same way $\bigl\|s-\sum_{F_0}a_{jk}\bigr\|\le\varepsilon$ by Step 2. So $\bigl\|\sum_{j\le J}r_j-s\bigr\|\le2\varepsilon$ for all large $J$.
+
+  *Step 4.* Part (c) holds with the same sum. The hypothesis does not change if rows and columns are exchanged. Neither does $s$, since an enumeration of the pairs $(j,k)$ is also one of the pairs $(k,j)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.exchange.double-sum
+requires:
+- atom: ana.near.absolute-series
+  capability: apply
+  reason: Absolutely convergent series converge, with a bound for the sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\varepsilon>0$ there is a finite set $F_0$ of pairs such that $\sum_{(j,k)\in F}\|a_{jk}\|<\varepsilon$
+    for every finite set $F$ of pairs with $F\cap F_0=\varnothing$.
+  title: The rest is small
+- id: s2
+  output: There is $s\in V$ with $\sum_ia_{\sigma(i)}=s$ for every enumeration $\sigma$ of the pairs, and these
+    series converge absolutely.
+  title: Every enumeration has one and the same sum
+  after:
+  - s1
+- id: s3
+  output: The rows converge absolutely to vectors $r_j$, the series $\sum_jr_j$ converges absolutely, and its sum
+    is $s$.
+  title: Rows first
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds with the same sum.
+  title: Columns first
+  after:
+  - s3
+hypotheses:
+- hypothesis: The finite sums of lengths are bounded
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $V$ is complete
+  used_in:
+  - s2
+  - s3

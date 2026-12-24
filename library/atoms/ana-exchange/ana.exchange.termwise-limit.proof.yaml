@@ -1,0 +1,73 @@
+id: ana.exchange.termwise-limit.proof
+kind: proof
+cluster: ana-exchange
+status: draft
+title: The index as a point that moves
+gist: Read the row number as a point that approaches zero. Then an infinite sum is a uniform limit, and the exchange
+  theorem applies.
+body: |-
+  *The idea*
+
+  An infinite sum is a limit of partial sums. So the claim is an exchange of two limits, that of $n$ and that of the number of terms. The bounds $M_k$ make the second one uniform.
+
+  *The argument*
+
+  Let $D=\{1,\frac12,\frac13,\ldots\}\subseteq\mathbb R$. For $N\ge1$ let $s_N:D\to V$ be the map $s_N(\frac1n)=\sum_{k=1}^Na_{nk}$.
+
+  *Step 1.* The $s_N$ converge uniformly on $D$ to $s(\frac1n)=\sum_{k=1}^\infty a_{nk}$. The terms $\frac1n\mapsto a_{nk}$ are bounded by $M_k$. Use [[ana.exchange.majorant]].
+
+  *Step 2.* For each $N$ we have $\lim_{x\to0}s_N(x)=\sum_{k=1}^Na_k$, and $\sum a_k$ converges absolutely. For $n\to\infty$ each of the $N$ terms converges, and so does their sum. From $\|a_{nk}\|\le M_k$ we get $\|a_k\|\le M_k$ in the limit.
+
+  *Step 3.* The two limits may be exchanged. By [[ana.exchange.limits]] with $a=0$ the limit $\lim_{x\to0}s(x)$ exists and is $\lim_{N\to\infty}\sum_{k=1}^Na_k$. The left side is $\lim_{n\to\infty}\sum_ka_{nk}$, and the right side is $\sum_ka_k$. $\blacksquare$
+
+  *Remarks*
+
+  One can also argue directly. Cut all sums at one place $N$ after which $\sum_{k>N}M_k<\varepsilon$, and let $n\to\infty$ in the finitely many terms that remain.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.exchange.termwise-limit
+requires:
+- atom: ana.exchange.limits
+  capability: apply
+  reason: Exchange the limit of the rows with the limit of the partial sums.
+- atom: ana.exchange.majorant
+  capability: apply
+  reason: The partial sums converge uniformly in the row number.
+- atom: ana.near.limits
+  capability: apply
+  reason: Lengths and finite sums pass to the limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The $s_N$ converge uniformly on $D$ to $s(\frac1n)=\sum_{k=1}^\infty a_{nk}$.
+  title: The partial sums converge uniformly
+- id: s2
+  output: For each $N$ we have $\lim_{x\to0}s_N(x)=\sum_{k=1}^Na_k$, and $\sum a_k$ converges absolutely.
+  title: The limits of the partial sums
+- id: s3
+  output: The two limits may be exchanged.
+  title: The exchange
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: One bound $M_k$ serves for all $n$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\sum M_k$ is finite
+  used_in:
+  - s1
+  - s2
+- hypothesis: $V$ is complete
+  used_in:
+  - s1
+  - s3

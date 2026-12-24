@@ -1,0 +1,48 @@
+id: ana.exchange.eg-exponential
+kind: example
+cluster: ana-exchange
+status: draft
+title: Compound interest as an infinite sum
+gist: The powers of one plus x over n, expanded by the binomial theorem, tend term by term to the exponential series.
+body: |-
+  Let $x$ be a complex number. We show
+  $$\lim_{n\to\infty}\Bigl(1+\frac xn\Bigr)^n=\sum_{k=0}^\infty\frac{x^k}{k!}.$$
+
+  *The table*
+
+  By the binomial theorem $(1+\frac xn)^n=\sum_{k=0}^\infty a_{nk}$ with
+  $$a_{nk}=\binom nk\frac{x^k}{n^k}=\frac{x^k}{k!}\cdot\frac nn\cdot\frac{n-1}n\cdots\frac{n-k+1}n,$$
+  where $a_{nk}=0$ for $k>n$.
+
+  *Each column*
+
+  For fixed $k$ the $k$ factors $\frac{n-j}n$ tend to $1$. So $a_{nk}\to\frac{x^k}{k!}$.
+
+  *One bound*
+
+  The factors lie between $0$ and $1$ for $k\le n$. So $|a_{nk}|\le\frac{|x|^k}{k!}=M_k$ for all $n$ and $k$, and $\sum M_k$ converges by the ratio test.
+
+  *The conclusion*
+
+  By [[ana.exchange.termwise-limit]] the limit may be taken in each term. The number of terms grows with $n$, and so it would not be enough to say that each term converges.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.exchange.termwise-limit
+  capability: apply
+  reason: Take the limit in each term of the binomial theorem.
+relations:
+- relation: illuminates
+  target: ana.series.e-limit
+  reason: The same limit, found by a general theorem.
+parts:
+- id: the-table
+  title: The table
+- id: each-column
+  title: Each column
+- id: one-bound
+  title: One bound
+- id: the-conclusion
+  title: The conclusion

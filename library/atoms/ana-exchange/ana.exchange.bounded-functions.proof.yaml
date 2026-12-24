@@ -1,0 +1,69 @@
+id: ana.exchange.bounded-functions.proof
+kind: proof
+cluster: ana-exchange
+status: draft
+title: A limit at each point, reached at one pace
+gist: The values at each point settle because the space of values is complete, and the common pace survives the
+  limit.
+body: |-
+  *The idea*
+
+  There is only one candidate for the limit, the limit at each point. One has to see that it is approached at one pace. For this keep $n$ fixed and let the other index go to infinity.
+
+  *The argument*
+
+  *Step 1.* The number $d(f,g)$ is finite, $d$ is a distance on $B(S,Y)$, and convergence for $d$ is uniform convergence. Fix $t\in S$. Then $d(f(s),g(s))\le d(f(s),f(t))+d(f(t),g(t))+d(g(t),g(s))$, and the right side is bounded for $s\in S$. The laws hold at each $s$ and pass to the least upper bound. If $\sup_sd(f_n(s),f(s))$ tends to $0$, the convergence is uniform. Conversely, if $d(f_n(s),f(s))<\varepsilon$ for all $s$, then the supremum is at most $\varepsilon$.
+
+  *Step 2.* The space $B(S,Y)$ is complete. Let $(f_n)$ be a Cauchy sequence in it. For each $s$ we have $d(f_m(s),f_n(s))\le d(f_m,f_n)$, so the values $f_n(s)$ form a Cauchy sequence in $Y$. Let $f(s)$ be the limit. For $\varepsilon>0$ choose $N$ with $d(f_m,f_n)\le\varepsilon$ for $m,n\ge N$. Fix $n\ge N$ and $s$, and let $m\to\infty$ in $d(f_m(s),f_n(s))\le\varepsilon$. This gives $d(f(s),f_n(s))\le\varepsilon$ for all $s$ and all $n\ge N$. So $f_n\to f$ uniformly. Finally $f$ is bounded, since $d(f(s),f(t))\le2\varepsilon+d(f_N(s),f_N(t))$.
+
+  *Step 3.* If $S$ is a metric space, the bounded continuous maps form a closed subset. If continuous maps $f_n$ converge to $f$ in $B(S,Y)$, they converge uniformly, so $f$ is continuous by [[ana.exchange.continuous]]. A closed subset of a complete space is complete by [[ana.near.closed]].
+
+  *Step 4.* Part (c) holds. If $Y$ is a Banach space, a map $f$ is bounded if and only if the numbers $\|f(s)\|$ are bounded. Sums and multiples of bounded maps are bounded, the three laws of a norm hold at each $s$ and pass to the supremum, and $d(f,g)=\|f-g\|$. Sums and multiples of continuous maps are continuous. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.exchange.bounded-functions
+requires:
+- atom: ana.exchange.continuous
+  capability: apply
+  reason: A uniform limit of continuous maps is continuous.
+- atom: ana.near.limits
+  capability: apply
+  reason: Distances pass to the limit.
+- atom: ana.near.closed
+  capability: apply
+  reason: A closed subset of a complete space is complete.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $d(f,g)$ is finite, $d$ is a distance on $B(S,Y)$, and convergence for $d$ is uniform convergence.
+  title: The distance is defined
+- id: s2
+  output: The space $B(S,Y)$ is complete.
+  title: Bounded maps form a complete space
+  after:
+  - s1
+- id: s3
+  output: If $S$ is a metric space, the bounded continuous maps form a closed subset.
+  title: The continuous maps are closed
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Vectors as values
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $Y$ is complete
+  used_in:
+  - s2
+- hypothesis: $S$ is not empty
+  used_in:
+  - s1

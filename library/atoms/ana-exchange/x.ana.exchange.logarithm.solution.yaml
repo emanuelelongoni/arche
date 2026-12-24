@@ -1,0 +1,38 @@
+id: x.ana.exchange.logarithm.solution
+kind: solution
+cluster: ana-exchange
+status: draft
+title: 'Solution: the derivative removes the logarithm'
+gist: Differentiating with respect to the exponent cancels the denominator, and the value for small exponents fixes
+  the constant.
+body: |-
+  *The answer*
+
+  (b) $F'(t)=\frac1{t+1}$. (c) $F(t)=\ln(t+1)$, so $F(1)=\ln2$.
+
+  *The argument*
+
+  (a) For $x>0$ we have $x^t=e^{t\ln x}$, and
+  $$f(t,x)=\int_0^tx^u\,du\qquad(0<x\le1),$$
+  since for $x<1$ the function $\frac{x^u}{\ln x}$ of $u$ has the derivative $x^u$, and for $x=1$ both sides are $t$. The function $x^u$ is continuous for $u>0$ and $0\le x\le1$. At the points $(u,0)$ this holds because $x^{u'}\le x^{u/2}$ for $u'\ge\frac u2$ and $x\le1$. For $t,t'>0$ and $x,x'\in(0,1]$ we get $|f(t,x)-f(t',x)|\le|t-t'|$, since the integrand lies between $0$ and $1$. So it is enough to see that $x\mapsto f(t,x)$ is continuous for each $t$. For $0<x<1$ this is clear from the formula. For $x\to0$ the numerator tends to $-1$ and $\ln x\to-\infty$, so $f(t,x)\to0$. For $x\to1$ put $v=\ln x$. Then $f(t,x)=\frac{e^{tv}-1}v\to t$, the derivative of $e^{tv}$ at $v=0$. The bound $|f(t,0)-f(t',0)|=0$ completes the argument for $x=0$. For the derivative let $0<x<1$. Then $\partial_t\frac{x^t-1}{\ln x}=x^t$. For $x=1$ the derivative of $t$ is $1=1^t$, and for $x=0$ it is $0$.
+
+  (b) By (a) and [[ana.exchange.parameter]] with $J=(0,\infty)$ we get $F'(t)=\int_0^1x^t\,dx=\frac1{t+1}$.
+
+  (c) From $f(t,x)=\int_0^tx^u\,du$ and $0\le x^u\le1$ we get $0\le f(t,x)\le t$ for $x>0$, and for $x=0$ this is clear. So $0\le F(t)\le t$. For $0<s<t$ we have $F(t)-F(s)=\int_s^t\frac{du}{u+1}=\ln(t+1)-\ln(s+1)$. Let $s\to0$. Then $F(s)\to0$ and $\ln(s+1)\to0$, so $F(t)=\ln(t+1)$. For $t=1$ this is $\ln2$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.ana.exchange.logarithm
+requires:
+- atom: ana.exchange.parameter
+  capability: apply
+  reason: Differentiate under the integral.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: Recover the function from its derivative.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument

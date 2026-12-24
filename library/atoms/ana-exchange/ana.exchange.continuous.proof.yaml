@@ -1,0 +1,57 @@
+id: ana.exchange.continuous.proof
+kind: proof
+cluster: ana-exchange
+status: draft
+title: Three short steps
+gist: Go from one value of the limit to another through a single late map.
+body: |-
+  *The idea*
+
+  Continuity is a statement about a limit, $f(x)\to f(a)$ for $x\to a$, and $f$ is itself a limit. So this is an exchange of two limits, as in [[ana.exchange.limits]]. The direct proof is short, and it does not need that $Y$ is complete, because the limit $f(a)$ is known.
+
+  *The argument*
+
+  *Step 1.* For every $\varepsilon>0$ there is $n$ with $d(f(x),f(x'))<2\varepsilon+d(f_n(x),f_n(x'))$ for all $x,x'\in X$. Choose $n$ with $d(f_n(x),f(x))<\varepsilon$ for all $x\in X$, and go from $f(x)$ over $f_n(x)$ and $f_n(x')$ to $f(x')$.
+
+  *Step 2.* If all $f_n$ are continuous at $a$, so is $f$. For the $n$ of Step 1 there is $\delta>0$ with $d(f_n(x),f_n(a))<\varepsilon$ for $d(x,a)<\delta$. So $d(f(x),f(a))<3\varepsilon$ for these $x$.
+
+  *Step 3.* If all $f_n$ are uniformly continuous, so is $f$. The $\delta$ of Step 2 can then be chosen for all pairs of points at once. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.exchange.continuous
+requires:
+- atom: ana.near.maps
+  capability: apply
+  reason: One late map carries the estimate from one point to the other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\varepsilon>0$ there is $n$ with $d(f(x),f(x'))<2\varepsilon+d(f_n(x),f_n(x'))$ for all $x,x'\in
+    X$.
+  title: Three errors
+- id: s2
+  output: If all $f_n$ are continuous at $a$, so is $f$.
+  title: Continuity at a point
+  after:
+  - s1
+- id: s3
+  output: If all $f_n$ are uniformly continuous, so is $f$.
+  title: Uniform continuity
+  after:
+  - s1
+hypotheses:
+- hypothesis: The convergence is uniform
+  used_in:
+  - s1
+- hypothesis: The $f_n$ are continuous at $a$, in (a)
+  used_in:
+  - s2
+- hypothesis: The $f_n$ are uniformly continuous, in (b)
+  used_in:
+  - s3

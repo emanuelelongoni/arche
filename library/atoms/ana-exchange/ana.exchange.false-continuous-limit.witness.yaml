@@ -1,0 +1,46 @@
+id: ana.exchange.false-continuous-limit.witness
+kind: witness
+cluster: ana-exchange
+status: draft
+title: A tent that moves to the edge
+gist: Tents of height one stand closer and closer to zero, and every point is passed once and for all.
+body: |-
+  For $n\ge1$ let $f_n(x)=nx$ for $0\le x\le\frac1n$, $f_n(x)=2-nx$ for $\frac1n\le x\le\frac2n$, and $f_n(x)=0$ for $\frac2n\le x$, always with $x\in[0,1]$. These functions are continuous.
+
+  *The limit*
+
+  We have $f_n(0)=0$. For $x>0$ all $n\ge\frac2x$ give $f_n(x)=0$. So $f_n\to0$ pointwise, and the limit is continuous.
+
+  *Not uniform*
+
+  At the top of the tent $f_n(\frac1n)=1$. So the largest error is $1$ for every $n$.
+
+  *Areas*
+
+  For $n\ge2$ the tent has the area $\frac1n$. The functions $nf_n$ also tend to $0$ at each point, but the area under each of them is $1$ for $n\ge2$. So a pointwise limit need not pass through an integral.
+
+  *What is true*
+
+  By [[top.compact.dini]] the claim holds on a closed interval if in addition $f_1(x)\ge f_2(x)\ge\cdots$ for each $x$. Here $f_n(\frac1n)=1$ is larger than $f_m(\frac1n)=\frac mn$ for $m<n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.exchange.false-continuous-limit
+requires:
+- atom: ana.exchange.false-continuous-limit
+  capability: read
+  reason: Find convergence with a continuous limit that is not uniform.
+relations:
+- relation: contrasts-with
+  target: top.compact.dini
+  reason: If the values at each point only decrease, the claim holds.
+parts:
+- id: the-limit
+  title: The limit
+- id: not-uniform
+  title: Not uniform
+- id: areas
+  title: Areas
+- id: what-is-true
+  title: What is true

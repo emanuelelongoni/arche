@@ -23,7 +23,7 @@ body: |-
 
   *Remarks*
 
-  That $R^nF(A)$ does not depend on the injective resolution is the case in which all $J^n$ are injective. Step 1 can be carried out with chosen resolutions. An injective object is acyclic for them, because an exact sequence of injective objects that is bounded on the left splits. So Steps 2 to 4 compare any other resolution with the chosen ones. The isomorphism is built from connecting maps, and other authors change its sign by $(-1)^{n(n+1)/2}$.
+  That $R^nF(A)$ does not depend on the injective resolution belongs to its definition and is used here: Step 1 chooses the resolution of $B$ and cannot prescribe all three. It follows, as in [[mod.homological.lifting]] with the arrows reversed, from the fact that two injective resolutions of $A$ are homotopy equivalent. Injective objects are acyclic, so for injective $J^n$ the isomorphism of the theorem compares two resolutions once more. The isomorphism is built from connecting maps, and other authors change its sign by $(-1)^{n(n+1)/2}$.
 source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
@@ -42,6 +42,9 @@ requires:
 - atom: mod.homological.long
   capability: apply
   reason: It has the long sequence of Tor in the second place, with which flat modules are shown to be acyclic.
+- atom: mod.homological.lifting
+  capability: read
+  reason: With reversed arrows it shows that the derived functors do not depend on the resolution.
 - atom: mod.exact.flat
   capability: read
   reason: Tensoring with a flat module preserves injective maps.

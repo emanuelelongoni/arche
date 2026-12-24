@@ -3,8 +3,7 @@ kind: definition
 cluster: cat-derived
 status: draft
 title: The derived category
-gist: 'Complexes are compared by their cohomology alone: every map that is an isomorphism on cohomology is declared
-  invertible.'
+gist: Every map of complexes that is an isomorphism on cohomology is declared invertible.
 body: |-
   Let $\mathcal A$ be an abelian category. A *complex* $X$ in $\mathcal A$ consists of objects $X^n$ and morphisms $d:X^n\to X^{n+1}$ with $dd=0$, for $n\in\mathbb Z$. Its *shift* $X[1]$ has $X[1]^n=X^{n+1}$ and the differential $-d$.
 
@@ -16,7 +15,7 @@ body: |-
 
   The *derived category* $D(\mathcal A)$ has the same objects, and a functor $K(\mathcal A)\to D(\mathcal A)$ that sends every quasi-isomorphism to an isomorphism, such that every functor on $K(\mathcal A)$ with this property factors through it in exactly one way. A morphism $X\to Y$ in $D(\mathcal A)$ is written as a *roof*
   $$X\xleftarrow{\ s\ }X'\xrightarrow{\ f\ }Y,\qquad s\text{ a quasi-isomorphism},$$
-  and is thought of as $fs^{-1}$. Two roofs are equal if a third one lies over both. The roofs between two objects need not form a set. They do if $\mathcal A$ is small, or if one considers complexes with $X^n=0$ for $n<0$ and $\mathcal A$ has enough injectives.
+  and is thought of as $fs^{-1}$. Two roofs are equal if a third one lies over both. So a morphism is a class of roofs, and the classes between two objects need not form a set. They do if $\mathcal A$ is small. They also do if $Y^n=0$ for $n<0$ and $\mathcal A$ has enough injectives, although the roofs themselves are too many to form a set: there is a quasi-isomorphism $j:Y\to J$ into a complex of injective objects with $J^n=0$ for $n<0$, and every morphism $X\to Y$ is $j^{-1}g$ for exactly one $g\in\operatorname{Hom}_{K(\mathcal A)}(X,J)$. We quote this. An isomorphism in $D(\mathcal A)$ is more than an isomorphism of all cohomology objects, and a morphism can be $0$ on all $H^n$ without being $0$: an example is the morphism $\mathbb Z/2\to\mathbb Z[1]$ that belongs to the extension $0\to\mathbb Z\xrightarrow2\mathbb Z\to\mathbb Z/2\to0$.
 
   *Triangles*
 

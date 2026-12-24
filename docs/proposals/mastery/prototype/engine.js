@@ -19,7 +19,7 @@ function tx(src) {
   let s = String(src).replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => keep(math(t, true))).replace(/\$([^$]+?)\$([,.;:?)]*)/g, (_, t, p) => keep(p && t.length < 22 ? `<span class="nb">${math(t, false)}${p}</span>` : math(t, false) + p));
   s = esc(s)
     .replace(/\[\[([\w.\-]+)\]\]/g, (_, id) => `<a href="${SITE}/atom/${id}">${esc(TEXT.titles[id] || id)}</a>`)
-    .replace(/\[([^\]]+)\]\((\/[^)\s]+)\)/g, (_, t, u) => `<a href="${SITE}${u}">${t}</a>`)
+    .replace(/\[([^\]]+)\]\((\/|https:\/\/)([^)\s]+)\)/g, (_, t, h, u) => `<a href="${h === "/" ? SITE : ""}${h}${u}">${t}</a>`)
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
   return s.replace(/\u0001(\d+)\u0001/g, (_, i) => kept[i]);
 }

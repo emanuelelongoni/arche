@@ -35,3 +35,12 @@ steps:
   title: An infinite path
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Termination/FiniteKruskal.lean
+  declaration: Arche.Lessons.Termination.FiniteKruskal.finiteKruskal
+  scope: 'For every k ≥ 1 there is n such that every sequence T_1, …, T_n of trees without labels, T_i with at most
+    k+i vertices, has i < j with T_i ≤ T_j; trees are those of the certified Kruskal theorem with one label. Places
+    are numbered from 0 in Lean, so the bound at place i is k+(i+1). As in the prose: the finite bad sequences with
+    these bounds form an infinite tree with finitely many children at each vertex, the certified lemma of König
+    gives an infinite path, and its union contradicts Kruskal''s theorem. That there are finitely many trees with
+    at most m vertices, which the prose states, is proved by induction on m.'

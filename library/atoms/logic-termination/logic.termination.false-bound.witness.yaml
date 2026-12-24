@@ -33,3 +33,13 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Termination/FalseBound.lean
+  declaration: Arche.Lessons.Termination.FalseBound.falseBound
+  scope: 'The language of the claim is an inductive type whose semantics counts each assignment and each test as
+    one step (final state and number of steps are proved unique), and the negation of the claim is proved. As in
+    the prose: the coding of lists is a bijection, the single loop with a stack is written out as a program from
+    the four assignments and three constructions, it halts for every x with n = A(x,x) by the double induction over
+    rounds, one step raises the largest value by at most 1, and the bound by a row of Ackermann''s function gives
+    the contradiction. In the code the last member of a list stands first; the variables are numbered by natural
+    numbers, with the input in number 0. The paragraph "What is true" is not formalised.'

@@ -51,3 +51,12 @@ hypotheses:
 - hypothesis: there is no infinite decreasing sequence in X
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Termination/Rewriting.lean
+  declaration: Arche.Lessons.Termination.Rewriting.rewriting
+  scope: '(a) For every relation without an infinite decreasing sequence (it need not be transitive) there is no
+    infinite sequence of finite multisets in which each step takes out one occurrence of some x and adds a finite
+    multiset of elements below x. (b) There is no infinite sequence of replacements of b a by a^r b; no replacement
+    is possible at a word exactly if it is a^m b^n; and whatever choices are made, such a word is reached. As in
+    the prose: good multisets, the double induction for adding one element, then the multiset that contains for
+    each letter a the number of letters b to its left. Mathlib''s Relation.CutExpand is not used.'

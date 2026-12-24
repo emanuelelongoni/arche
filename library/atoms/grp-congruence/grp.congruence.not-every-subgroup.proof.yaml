@@ -22,7 +22,7 @@ body: |-
 
   *Step 3.* If the kernel of $f$ contained $\Gamma_2(m)$, there would be a prime $p$ and a surjective homomorphism $SL_2(\mathbb Z/p)\to A_9$. The case $m=1$ is excluded because $A_9\ne1$. By [[grp.congruence.reduction]] $f$ would give a surjective homomorphism $g:SL_2(\mathbb Z/m)\to A_9$. Let $m=p_1^{k_1}\cdots p_r^{k_r}$. By the Chinese remainder theorem $SL_2(\mathbb Z/m)$ is the direct product of the groups $SL_2(\mathbb Z/p_i^{k_i})$. The images of these factors are normal subgroups of $A_9$ that commute with each other and generate $A_9$. As $A_9$ is simple and not abelian, exactly one of them is $A_9$ and the others are trivial. So for one prime power $p^k$ there is a surjective homomorphism $SL_2(\mathbb Z/p^k)\to A_9$.
 
-  The kernel $Q$ of $SL_2(\mathbb Z/p^k)\to SL_2(\mathbb Z/p)$ consists of matrices $1+pB$, so $|Q|$ is a power of $p$. Its image in $A_9$ is a normal subgroup whose order is a power of $p$, so it is trivial. Hence the homomorphism factors through $SL_2(\mathbb Z/p)$.
+  The kernel $Q$ of $SL_2(\mathbb Z/p^k)\to SL_2(\mathbb Z/p)$ consists of matrices $1+pB$. All matrices of this form over $\mathbb Z/p^k$ are invertible, and they form a group whose order $p^{4(k-1)}$ is a power of $p$. So $|Q|$ is a power of $p$. Its image in $A_9$ is a normal subgroup whose order is a power of $p$, so it is trivial. Hence the homomorphism factors through $SL_2(\mathbb Z/p)$.
 
   *Step 4.* There is no surjective homomorphism $SL_2(\mathbb Z/p)\to A_9$. Suppose that there is one. Its image of a Sylow $3$-subgroup is a Sylow $3$-subgroup of $A_9$. This has the order $81$ and contains the two commuting elements $(1\,2\,3)$ and $(4\,5\,6)$ up to conjugation, so it is not cyclic. We have $|SL_2(\mathbb Z/p)|=p(p-1)(p+1)$. For $p=3$ this is $24$, which is not divisible by $81$.
 
@@ -76,3 +76,10 @@ hypotheses:
 - hypothesis: matrices of size two, whose reductions have cyclic Sylow 3-subgroups
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/IntegerMatrices/NotEverySubgroup.lean
+  declaration: Arche.Lessons.IntegerMatrices.NotEverySubgroup.notEverySubgroup
+  scope: There is a surjection SL_2(Z) -> A_9 whose kernel has index 9!/2 and is not a congruence subgroup, by the
+    four steps of the prose; PSL_2(Z) = C_2 * C_3 is proved in FreeProduct.lean by ping-pong, steps 1 and 3 are
+    in NineLetters.lean and PrimePowers.lean. In step 3 only 'at least one factor is A_9' is proved, which is what
+    is used. The quoted remarks on n >= 3 and on free subgroups are not formalised.

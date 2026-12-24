@@ -22,7 +22,7 @@ body: |-
 
   *The algorithm*
 
-  Begin with a list of points such that no generator except $1$ fixes all of them, and let $S_i$ be the set of the given generators that fix $b_1,\ldots,b_{i-1}$. For $i=m,m-1,\ldots,1$ do the following. For all $\delta\in\Delta_i$ and $s\in S_i$ sift the element
+  Begin with a list of points such that no generator except $1$ fixes all of them, and let $S_i$ for $i\le m$ be the set of the given generators that fix $b_1,\ldots,b_{i-1}$, and $S_{m+1}=\varnothing$. For $i=m,m-1,\ldots,1$ do the following. For all $\delta\in\Delta_i$ and $s\in S_i$ sift the element
   $$u_{i,s\delta}^{-1}\,s\,u_{i,\delta}$$
   through the levels $i+1,\ldots,m$. If the result is $1$ at level $m+1$ for all of them, level $i$ is *complete*, and we go on with $i-1$. Otherwise let $h\ne1$ be a result, which stopped at level $j$. If $j=m+1$, add a point moved by $h$ to the list as $b_{m+1}$, so that $m$ grows by $1$. Then add $h$ to $S_{i+1},\ldots,S_j$, compute the orbits and the elements $u$ of these levels again, and continue with $i=j$.
 

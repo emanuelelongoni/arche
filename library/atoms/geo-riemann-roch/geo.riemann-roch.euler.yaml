@@ -1,0 +1,23 @@
+id: geo.riemann-roch.euler
+kind: statement
+cluster: geo-riemann-roch
+status: draft
+title: The genus counts the holes
+gist: The dimension of the space of holomorphic forms can be read off from a division of the surface into triangles.
+body: Let $X$ be a compact Riemann surface and $g=\dim\Omega(X)$. Then $X$ can be divided into finitely many triangles
+  such that the number of the vertices minus the number of the edges plus the number of the triangles is $2-2g$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-roch.dbar
+  capability: read
+  reason: Know the genus as the dimension of the space of holomorphic forms.
+- atom: geo.riemann-surfaces.riemann-hurwitz
+  capability: read
+  reason: Know the Euler number of a surface that is divided into triangles.
+relations:
+- relation: illuminates
+  target: geo.riemann-roch.theorem
+  reason: It gives the number $g$ in that theorem a meaning that does not mention forms.

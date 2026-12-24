@@ -1,0 +1,17 @@
+id: logic.interactive.false-early-coins
+kind: refuted-claim
+cluster: logic-interactive
+status: draft
+title: Announcing the random numbers at the beginning
+gist: The verifier chooses his numbers at random in any case, so it seems not to matter when he says them.
+body: In the protocol of [[logic.interactive.sum-check]] the verifier may choose $r_1,\ldots,r_n$ at the beginning
+  and tell them all to the prover before the first round. Everything else remains as it was. Then a false claim
+  is still accepted with probability at most $\frac{nd}q$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.sum-check
+  capability: read
+  reason: Know the order of the messages in the protocol.

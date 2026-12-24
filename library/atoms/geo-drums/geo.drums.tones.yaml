@@ -1,0 +1,28 @@
+id: geo.drums.tones
+kind: statement
+cluster: geo-drums
+status: draft
+title: The tones of a drum
+gist: Every bounded open set has a list of frequencies, and a space of functions with little energy shows that many
+  of them are low.
+body: |-
+  Let $\Omega\subset\mathbb R^2$ be open, bounded and not empty. For $u,v\in H^1_0(\Omega)$ let $a(u,v)=\int_\Omega\nabla u\cdot\nabla v$. By [[ana.sobolev.dirichlet]] there are an orthonormal basis $e_1,e_2,\ldots$ of $L^2(\Omega)$ with $e_k\in H^1_0(\Omega)$ and numbers $0<\lambda_1\le\lambda_2\le\cdots$ with $\lambda_k\to\infty$ and
+  $$a(e_k,v)=\lambda_k\int_\Omega e_kv\qquad\text{for all }v\in H^1_0(\Omega).$$
+
+  (a) The numbers $\lambda_k$ with their multiplicities depend only on $\Omega$: for each real $\lambda$ the number of the $k$ with $\lambda_k=\lambda$ is the dimension of the space of all $u\in H^1_0(\Omega)$ with $a(u,v)=\lambda\int uv$ for all $v\in H^1_0(\Omega)$.
+
+  (b) Let $N_\Omega(\lambda)$ be the number of the $k$ with $\lambda_k\le\lambda$. If $E\subseteq H^1_0(\Omega)$ is a subspace of finite dimension with $a(u,u)\le\lambda\int u^2$ for all $u\in E$, then $\dim E\le N_\Omega(\lambda)$.
+
+  We call the numbers $\lambda_k$ the *tones* of $\Omega$. A drum with the shape $\Omega$ vibrates with the frequencies $\sqrt{\lambda_k}$, up to a common factor.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.sobolev.dirichlet
+  capability: read
+  reason: Know the eigenvalues and eigenfunctions of the Laplacian with zero boundary values.
+relations:
+- relation: generalises
+  target: ana.pde.eigenvalues
+  reason: There the set is a box and the eigenvalues can be written down.

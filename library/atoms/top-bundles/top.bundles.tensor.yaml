@@ -1,0 +1,38 @@
+id: top.bundles.tensor
+kind: statement
+cluster: top-bundles
+status: draft
+title: The tensor product of vector bundles
+gist: Tensor products of the fibres of two vector bundles form a vector bundle, the usual rules hold, and every
+  line bundle has an inverse.
+body: |-
+  Let $K$ be $\mathbb R$ or $\mathbb C$, let $X$ be a topological space, and let $E$ and $F$ be vector bundles over $X$. Let $E\otimes F$ be the disjoint union of the spaces $E_x\otimes_KF_x$ for $x\in X$. The elements $e_i\otimes e_j$ form a basis of $K^k\otimes K^l$. They span, because $u\otimes v=\sum_{i,j}u_iv_j\,e_i\otimes e_j$. They are linearly independent, because the bilinear map $(u,v)\mapsto u_iv_j$ gives a linear map $K^k\otimes K^l\to K$ that is $1$ on $e_i\otimes e_j$ and $0$ on the other ones. By this basis we identify $K^k\otimes K^l$ with $K^{kl}$. For matrices $A$ and $B$ let $A\otimes B$ be the matrix of the map $u\otimes v\mapsto Au\otimes Bv$. Its entries are the products of an entry of $A$ and an entry of $B$.
+
+  (a) There is exactly one topology on $E\otimes F$ that makes it a vector bundle such that for all frames $\varphi$ of $E$ and $\psi$ of $F$ over the same open set $U$ the map
+  $$(x,u\otimes v)\mapsto\varphi(x,u)\otimes\psi(x,v)$$
+  is a frame $\varphi\otimes\psi$ of $E\otimes F$ over $U$.
+
+  (b) If $E\cong E'$ and $F\cong F'$, then $E\otimes F\cong E'\otimes F'$. For vector bundles $E,F,G$ over $X$ and a continuous map $h:Y\to X$
+  $$E\otimes F\cong F\otimes E,\quad(E\otimes F)\otimes G\cong E\otimes(F\otimes G),\quad E\otimes(F\oplus G)\cong(E\otimes F)\oplus(E\otimes G),\quad 1\otimes E\cong E,$$
+  and $h^*(E\otimes F)\cong h^*E\otimes h^*F$.
+
+  (c) Suppose that $E$ and $F$ have frames over the sets $U_i$ of an open cover, with the cocycles $(g_{ij})$ and $(h_{ij})$. Then the frames $\varphi_i\otimes\psi_i$ have the cocycle $(g_{ij}\otimes h_{ij})$. For every vector bundle $L$ of rank $1$ there is a vector bundle $L'$ of rank $1$ with $L\otimes L'\cong1$.
+
+  (d) Let $p:X\to M_M(K)$ and $q:X\to M_N(K)$ be continuous with $p(x)^2=p(x)$ and $q(x)^2=q(x)$ for all $x$. Then $E_p\otimes E_q\cong E_{p\otimes q}$, where $(p\otimes q)(x)=p(x)\otimes q(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-k-theory.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.bundle
+  capability: read
+  reason: Know vector bundles, frames and pullbacks.
+- atom: top.bundles.cocycles
+  capability: read
+  reason: Know the matrices that compare frames.
+- atom: top.bundles.projections
+  capability: read
+  reason: Know the bundle of a family of projections.
+- atom: lin.tensor.quotient
+  capability: read
+  reason: Know the tensor product of two vector spaces.

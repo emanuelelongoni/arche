@@ -1,0 +1,42 @@
+id: comb.approx.false-largest-degree.witness
+kind: witness
+cluster: comb-approximation
+status: draft
+title: Sixteen vertices are enough, and the rule takes thirty-four
+gist: On the other side of a bipartite graph there is always a vertex whose degree is a little larger.
+body: |-
+  *The graph*
+
+  Let $A$ have $16$ vertices. For each $i=2,3,\ldots,16$ let $B_i$ have $\lfloor\frac{16}i\rfloor$ vertices. Join each vertex of $B_i$ to $i$ vertices of $A$ such that no two vertices of $B_i$ have a common neighbour. This is possible, as $i\lfloor\frac{16}i\rfloor\le16$. There are no other edges. The set $A$ is a vertex cover with $16$ elements.
+
+  *What the rule does*
+
+  The rule takes all vertices of $B_{16}$, then all of $B_{15}$, and so on down to $B_2$. Suppose that exactly the vertices of $B_j$ with $j>i$ and perhaps some of $B_i$ have been taken, and that a vertex of $B_i$ is left. It still has the degree $i$, because no vertex of $A$ has been deleted. Each vertex of $A$ has at most one neighbour in each of the sets $B_2,\ldots,B_i$, so its degree is at most $i-1$. The vertices left in $B_2,\ldots,B_{i-1}$ have degrees less than $i$. So the rule has to take a vertex of $B_i$.
+
+  At the end it has taken
+  $$\Bigl\lfloor\frac{16}2\Bigr\rfloor+\Bigl\lfloor\frac{16}3\Bigr\rfloor+\cdots+\Bigl\lfloor\frac{16}{16}\Bigr\rfloor=8+5+4+3+2+2+2+8\cdot1=34$$
+  vertices, and $34>2\cdot16$.
+
+  *What is true*
+
+  With $r$ vertices instead of $16$ the rule takes $\sum_{i=2}^r\lfloor\frac ri\rfloor$ vertices, and this is more than $r(\ln r-2)$. So no constant factor is guaranteed. The method of [[comb.approx.vertex-cover]] ignores the degrees, and it has the factor $2$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+refutes: comb.approx.false-largest-degree
+parts:
+- id: the-graph
+  title: The graph
+- id: what-the-rule-does
+  title: What the rule does
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Approximate/LargestDegree.lean
+  declaration: Arche.Lessons.Approximate.LargestDegree.witness
+  scope: 'For every graph as described with r = 16 (one is constructed), every run of the rule takes exactly the
+    34 vertices of the sets B_i, while A is a cover with 16 elements; the refuted claim is stated for all finite
+    graphs and proved false. The section "What is true" is also proved: the number of vertices taken for every r
+    >= 1, the bound r(ln r - 2), and that no constant factor is guaranteed. The argument on the degrees is that
+    of the prose; the factor 2 of the other method belongs to another atom.'

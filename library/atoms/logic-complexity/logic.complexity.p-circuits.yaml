@@ -1,0 +1,28 @@
+id: logic.complexity.p-circuits
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Fast algorithms give small circuits
+gist: For each length of the input, a polynomial-time computation can be wired as a circuit of polynomial size.
+body: |-
+  Let $L\in\mathbf P$. There are constants $C,k$ such that for each $n\ge1$ there is a circuit with at most $C(n+1)^k$ gates and the variables $x_1,\ldots,x_n$ that has the value $1$ exactly for the words $x_1\cdots x_n$ in $L$.
+
+  One says that $L$ *has polynomial circuits* if this conclusion holds.
+
+  *The converse fails*
+
+  Let $A$ be any set of natural numbers, and let $L$ be the set of all words whose length is in $A$. For each $n$ a single constant gate is enough, so $L$ has polynomial circuits. But if $A$ is not decidable, then no machine decides $L$. The circuits exist for each length, and no rule for finding them is claimed.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.machine
+  capability: read
+  reason: Know the class P.
+- atom: logic.lower-bounds.circuit
+  capability: read
+  reason: Know circuits and how their gates are counted.
+parts:
+- id: the-converse-fails
+  title: The converse fails

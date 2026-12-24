@@ -1,0 +1,66 @@
+id: x.logic.interactive.best-lie.solution
+kind: solution
+cluster: logic-interactive
+status: draft
+title: Wrong everywhere except at d points
+gist: In each round the prover adds a polynomial with as many zeros as possible, and he is honest again as soon
+  as one of them is hit.
+body: |-
+  *The answer*
+
+  As long as the present claim is false, the prover adds to the honest polynomial a multiple of a polynomial with $d$ zeros. The verifier hits one of these zeros with probability $\frac dq$ in each round, and then the present claim has become true. For $n=1$ the bound $\frac{nd}q$ is attained, and for $n\ge2$ the probability is smaller than the bound.
+
+  *The argument*
+
+  *Step 1.* There is $h\in F[X]$ of degree $d$ with $d$ different zeros in $F$ and $h(0)+h(1)=1$. Choose different elements $b_2,\ldots,b_d$ of $F\setminus\{0,1\}$. This is possible because $d-1\le q-2$. Let $k=X(X-b_2)\cdots(X-b_d)$. Then $k(0)=0$ and $k(1)=(1-b_2)\cdots(1-b_d)\ne0$. Take $h=\frac k{k(1)}$.
+
+  *Step 2.* The following prover makes the verifier accept as soon as some $r_i$ is a zero of $h$, and otherwise the verifier rejects. Let $g_i$ be the honest polynomial in round $i$ for the numbers $r_1,\ldots,r_{i-1}$, and let $e_i=c_{i-1}-(g_i(0)+g_i(1))$. The prover sends $s_i=g_i+e_ih$. Its degree is at most $d$, and $s_i(0)+s_i(1)=c_{i-1}$, so the verifier never rejects in a round. For $i<n$ we have $g_i(r_i)=g_{i+1}(0)+g_{i+1}(1)$, so
+  $$e_{i+1}=s_i(r_i)-g_i(r_i)=e_ih(r_i).$$
+  At the end $c_n-g(r_1,\ldots,r_n)=e_nh(r_n)$. So this difference is $e_1h(r_1)h(r_2)\cdots h(r_n)$. As the claim is false, $e_1\ne0$. So the verifier accepts exactly if $h(r_i)=0$ for some $i$.
+
+  *Step 3.* Some $r_i$ is a zero of $h$ with probability $1-(1-\frac dq)^n$. The numbers $r_1,\ldots,r_n$ are independent and uniform. Each is not a zero of $h$ with probability $1-\frac dq$.
+
+  *Step 4.* The number $1-(1-\frac dq)^n$ is equal to $\frac{nd}q$ for $n=1$, and it is smaller for $n\ge2$. It is the probability of a union of $n$ events with the probability $\frac dq$ each. For $n\ge2$ two of them occur together with a positive probability $\frac{d^2}{q^2}$, so the probability of the union is smaller than the sum. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+solves: x.logic.interactive.best-lie
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $h\in F[X]$ of degree $d$ with $d$ different zeros in $F$ and $h(0)+h(1)=1$.
+  title: A polynomial with many zeros
+- id: s2
+  output: The following prover makes the verifier accept as soon as some $r_i$ is a zero of $h$, and otherwise the
+    verifier rejects.
+  title: The strategy
+  after:
+  - s1
+- id: s3
+  output: Some $r_i$ is a zero of $h$ with probability $1-(1-\frac dq)^n$.
+  title: The probability
+  after:
+  - s2
+- id: s4
+  output: The number $1-(1-\frac dq)^n$ is equal to $\frac{nd}q$ for $n=1$, and it is smaller for $n\ge2$.
+  title: The comparison
+  after:
+  - s3
+hypotheses:
+- hypothesis: $d\le q-1$
+  used_in:
+  - s1
+- hypothesis: The claim is false
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/SumCheck/BestLie.lean
+  declaration: Arche.Lessons.SumCheck.BestLie.best_lie
+  scope: 'The full statement by the four steps of the solution: the polynomial h, the prover g_i + e_i h with the
+    error e_1 h(r_1)...h(r_n) at the end, the exact probability 1-(1-d/q)^n, and the comparison with nd/q, equal
+    for n = 1 and smaller for n >= 2 because two of the events occur together with probability d^2/q^2.'

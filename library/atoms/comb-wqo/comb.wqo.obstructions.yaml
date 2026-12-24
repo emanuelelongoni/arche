@@ -1,0 +1,26 @@
+id: comb.wqo.obstructions
+kind: statement
+cluster: comb-wqo
+status: draft
+title: Finitely many forbidden minors
+gist: That one of infinitely many graphs is always a minor of a later one means that every property inherited by
+  minors has a finite test.
+body: |-
+  Let $\mathcal G$ be the set of all finite graphs, where isomorphic graphs are regarded as equal, and write $H\preceq G$ if $H$ is a minor of $G$. This is a partial order.
+
+  A set $\mathcal P\subseteq\mathcal G$ is *closed under minors* if $H\preceq G$ and $G\in\mathcal P$ imply $H\in\mathcal P$. For a subset $\mathcal C\subseteq\mathcal G$ that is closed under minors the following are equivalent:
+
+  (a) for every infinite sequence $G_1,G_2,\ldots$ in $\mathcal C$ there are $i<j$ with $G_i\preceq G_j$;
+
+  (b) for every $\mathcal P\subseteq\mathcal C$ that is closed under minors there are finitely many graphs $H_1,\ldots,H_k\in\mathcal C$ such that a graph $G\in\mathcal C$ belongs to $\mathcal P$ exactly if none of $H_1,\ldots,H_k$ is a minor of $G$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.minor
+  capability: read
+  reason: Know what a minor of a graph is.
+- atom: logic.termination.well-quasi-order
+  capability: read
+  reason: Know well-quasi-orders and their characterisation by finite subsets.

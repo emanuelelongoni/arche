@@ -1,0 +1,1184 @@
+id: rings
+title: Rings
+shape: A tree whose trunk divides where commutativity is given up. A ring is known through its ideals first, then through
+  its modules.
+treatises:
+  - id: arithmetic-of-rings
+    title: Making, splitting, factoring
+    about: 'The trunk: rings one can compute in.'
+    inquiries:
+      - id: first-rings
+        question: What may go wrong when one adds and multiplies?
+        readings:
+          - id: which-laws-survive-matrices-functions
+            question: Which laws survive in matrices, functions and residues?
+            role: spine
+            atoms:
+              - ring.divisors.axes
+              - ring.divisors.collapse
+              - ring.divisors.commutative-test
+              - ring.divisors.functions
+              - ring.divisors.matrices
+              - ring.divisors.pairs
+              - ring.divisors.regular-test
+              - ring.seq.numbers
+              - ring.seq.endomorphisms.linear
+              - ring.seq.germs
+              - ring.seq.interval
+            nearby:
+              - grp.products.direct-product-group-laws
+              - ring.divisors.not-fields
+              - ring.split.endpoints
+          - id: how-subring-identity-recognised
+            question: How are a subring and its identity recognised?
+            role: tangent
+            atoms:
+              - ring.maps.subring-test
+              - ring.maps.image-subring
+              - ring.maps.quotient-identities
+              - ring.maps.corner
+              - ring.maps.corner-map
+              - ring.maps.identity
+              - ring.maps.preimage-subring
+              - ring.maps.subring-lattice
+          - id: what-rings-sequences-form
+            question: What rings do sequences form?
+            role: spine
+            atoms:
+              - ring.seq.axis
+              - ring.seq.limited-closure
+              - ring.seq.limited-identity
+              - ring.seq.fades-closure
+              - ring.seq.fades-identity
+              - ring.seq.sparse-closure
+              - ring.seq.sparse-identity
+              - ring.seq.subsets
+              - ring.seq.shifts
+              - ring.seq.series.ring
+              - ring.seq.series.unit
+            nearby:
+              - ring.ideals.series-pid
+              - ring.seq.forced
+              - ring.seq.linear
+              - ring.seq.negatives
+              - ring.seq.single
+          - id: what-one-sided-inverse-allow
+            question: What does a one-sided inverse allow?
+            role: spine
+            atoms:
+              - ring.equal-columns.right-identities
+              - ring.units.columns
+              - ring.units.commutative
+              - ring.units.left-divisor
+              - ring.units.mixed
+              - ring.units.product
+              - ring.units.sums
+              - ring.units.superdiagonal
+              - ring.divisors.left
+              - ring.divisors.right
+              - ring.divisors.singular
+          - id: what-characteristic
+            question: What is the characteristic?
+            role: spine
+            atoms:
+              - ring.characteristic.additive-power
+              - ring.characteristic.divisibility
+              - ring.characteristic.domain
+              - ring.characteristic.finite
+              - ring.characteristic.middle
+              - ring.characteristic.multiples
+              - ring.characteristic.prime-power
+              - ring.characteristic.unique
+              - ring.characteristic.values
+              - ring.product-of-multiples
+            nearby:
+              - fld.choices.difference
+              - fld.choices.no-square
+              - ring.multiple.double
+          - id: what-finite-ring-know-by
+            question: What does a finite ring know by counting?
+            role: spine
+            atoms:
+              - ring.residues.annihilator
+              - ring.residues.classes
+              - ring.residues.dichotomy
+              - ring.residues.field-test
+              - ring.residues.finite-domain
+              - ring.residues.full
+              - ring.residues.prime-field
+              - ring.maximal.partition
+              - ring.maximal.prime
+            nearby:
+              - ring.maximal.residues
+              - ring.residues.cone
+              - ring.residues.kernel
+          - id: what-can-said-from-one
+            question: What can be said from one side only?
+            role: tangent
+            atoms:
+              - ring.divisors.mixed
+              - ring.divisors.mixed-sides
+              - ring.divisors.shift
+              - ring.divisors.repair
+              - ring.divisors.geometric-inverse
+              - ring.divisors.field-group
+              - ring.divisors.field
+              - ring.divisors.zero
+            nearby:
+              - ring.divisors.single
+              - ring.witt.units
+      - id: kill
+      - id: split-ring
+      - id: unique-factorisation
+        question: What does it take for factorisation to be unique, and what can be done when it is not?
+        readings:
+          - id: what-mean-one-element-divides
+            question: What does it mean that one element divides another?
+            role: spine
+            atoms:
+              - ring.divisibility.preorder
+              - ring.divisibility.unique
+              - ring.divisibility.regular
+              - ring.divisibility.unit
+              - ring.divisibility.unit-equivalence
+              - ring.divisibility.ideal-test
+              - ring.divisibility.proper-test
+              - ring.divisibility.unit-multiplier
+              - ring.divisibility.zero
+              - ring.factors.classes
+              - ring.factors.proper
+            nearby:
+              - ring.divisibility.cross
+              - ring.factors.collect
+              - ring.factors.domain-strong
+              - ring.factors.redistribute
+              - ring.factors.unit-implies-associates
+              - ring.ideals.divides
+          - id: what-prime-what-only-irreducible
+            question: What is a prime, and what is only irreducible?
+            role: spine
+            atoms:
+              - ring.factors.maximal-principal
+              - ring.factors.pid-prime
+              - ring.factors.prime-ideal
+              - ring.factors.prime-is-irreducible
+              - ring.factors.stable
+              - ring.gcd.primality
+              - ring.gcd.irreducible
+              - ring.divisibility.positive-factors
+            nearby:
+              - geo.vanish.prime-generator
+              - ring.divisibility.coprime
+              - ring.factors.bounded-primes
+              - ring.factors.unit-ideal
+              - ring.gcd.euler
+              - ring.ideals.residue-pid
+              - ring.ideals.residues
+          - id: when-greatest-common-divisor-exist
+            question: When does a greatest common divisor exist?
+            role: spine
+            atoms:
+              - ring.gcd.all-pairs
+              - ring.gcd.bounds
+              - ring.gcd.coprime-product
+              - ring.gcd.even-linear
+              - ring.gcd.existence
+              - ring.gcd.incompatible
+              - ring.gcd.pid-bezout
+              - ring.gcd.pid-gcd
+              - ring.gcd.scaled-example
+              - ring.factors.exponent-gcd
+              - ring.factors.exponent-lcm
+              - ring.factors.gcd-existence
+            nearby:
+              - ring.factors.common-base
+              - ring.factors.exponent-order
+              - ring.gcd.divisors
+              - ring.gcd.multiples
+              - ring.gcd.scale
+              - ring.gcd.scale-lcm
+              - ring.gcd.zero
+              - ring.quadratic.cancellation
+          - id: how-division-with-remainder-make
+            question: How does division with remainder make every ideal principal?
+            role: spine
+            atoms:
+              - ring.euclid.algorithm
+              - ring.euclid.coefficients
+              - ring.euclid.generator
+              - ring.euclid.matching
+              - ring.euclid.positive
+              - ring.euclid.proper
+              - ring.chains.integers
+            nearby:
+              - ring.chains.multiples
+              - ring.euclid.coordinate-ideal
+              - ring.euclid.degree-division
+          - id: why-principal-ideal-domains-factorial
+            question: Why are principal ideal domains factorial?
+            role: spine
+            atoms:
+              - ring.factors.pid-chain
+              - ring.factors.pid-unique
+              - ring.factors.factor-criteria
+              - ring.factors.matching
+              - ring.factors.principal-chain
+              - ring.factors.proper-divisors
+          - id: what-fails-with-sqrt5
+            question: What fails with $\sqrt{-5}$?
+            role: spine
+            atoms:
+              - ring.factors.minus-five
+              - ring.factors.quadratic-descent
+              - ring.factors.four-atoms
+              - ring.gcd.quadratic
+              - ring.gcd.twenty-one
+          - id: there-principal-ideal-domain-without
+            question: Is there a principal ideal domain without division?
+            role: tangent
+            atoms:
+              - ring.euclid.nineteen
+              - ring.euclid.nineteen-obstruction
+              - ring.euclid.nineteen-principal
+              - ring.euclid.almost-iff-principal
+              - ring.euclid.side-integers
+              - ring.euclid.side-irreducible
+              - ring.euclid.side-minimum
+            nearby:
+              - ring.divisibility.coefficients
+              - ring.divisibility.combinations
+              - ring.divisibility.duality
+              - ring.divisibility.quotient
+              - ring.euclid.domain-chain
+              - ring.euclid.integer-division
+          - id: how-much-freedom-there-size
+            question: How much freedom is there in the size that makes division work?
+            role: tangent
+            atoms:
+              - ring.euclid.absolute
+              - ring.euclid.associates
+              - ring.euclid.compose
+              - ring.euclid.discretise
+              - ring.euclid.positive-insufficient
+              - ring.euclid.prescribe
+              - ring.euclid.repair
+              - ring.euclid.rounding
+              - ring.euclid.scales
+              - ring.euclid.sum-bound
+              - ring.euclid.classification
+              - ring.euclid.unit-field
+              - ring.euclid.units
+            nearby:
+              - ring.euclid.field-division
+              - ring.euclid.hahn
+              - ring.euclid.polynomials
+              - ring.euclid.remainders
+              - ring.euclid.side-degree
+              - ring.euclid.side-expansion
+              - ring.euclid.side-independent
+          - id: what-greatest-common-divisors-ideals
+            question: What do greatest common divisors do to ideals?
+            role: tangent
+            atoms:
+              - ring.gcd.classes
+              - ring.gcd.duality
+              - ring.gcd.pid-lcm
+              - ring.gcd.product
+              - ring.gcd.least
+              - ring.gcd.pid-combination
+              - ring.gcd.pid-extrema
+              - ring.gcd.pid-finite
+              - ring.gcd.prime-criterion
+              - ring.gcd.multipliers
+            nearby:
+              - ring.divisibility.cofactor
+              - ring.gcd.paired-extrema
+              - ring.gcd.pid-coefficients
+              - ring.gcd.product-inclusion
+              - ring.gcd.product-reverse
+              - ring.gcd.reduce
+          - id: which-domains-have-elements-never
+            question: Which domains have elements that never finish factoring?
+            role: tangent
+            atoms:
+              - ring.factors.no-atoms
+              - ring.factors.square-tower
+              - ring.factors.rational-gcd
+              - ring.factors.finite-divisors
+              - ring.factors.gaussian-class
+              - ring.gcd.max-counterexample
+            nearby:
+              - ring.factors.clear
+      - id: polynomials
+        question: How does one tell whether a polynomial factors?
+        readings:
+          - id: what-content-polynomial-carry
+            question: What does the content of a polynomial carry?
+            role: spine
+            atoms:
+              - ring.content.agreement
+              - ring.content.class
+              - ring.content.gauss
+              - ring.content.gauss-ufd
+              - ring.content.homogeneity
+              - ring.content.membership
+              - ring.content.multiply
+              - ring.content.ufd
+            nearby:
+              - ring.content.associates
+              - ring.content.descend
+              - ring.content.division
+              - ring.content.expansion
+              - ring.content.fraction
+              - ring.content.integral
+              - ring.content.laws
+              - ring.content.primitive-part
+              - ring.content.rational-example
+              - ring.content.realize
+              - ring.content.reduced
+              - ring.content.shift-example
+          - id: why-unique-factorisation-pass-polynomials
+            question: Why does unique factorisation pass to polynomials?
+            role: spine
+            atoms:
+              - ring.content.inheritance
+              - ring.content.prime-polynomial
+              - ring.content.irreducibles
+              - ring.content.criterion
+              - ring.content.fraction-degree
+            nearby:
+              - ring.content.field-degree
+              - ring.content.prime-constant
+              - ring.content.primitive-degree
+              - ring.content.shift
+          - id: what-reduction-modulo-prime-prove
+            question: What does reduction modulo a prime prove?
+            role: spine
+            atoms:
+              - ring.reduction.element
+              - ring.reduction.map-degree
+              - ring.reduction.monic-lift
+              - ring.reduction.prime-degree
+              - ring.reduction.shift
+              - ring.reduction.reverse-irreducible
+              - ring.reduction.everywhere-split
+              - ring.reduction.test
+            nearby:
+              - ring.poly.reduction
+              - ring.reduction.binomial-prime
+              - ring.reduction.direct-match
+              - ring.reduction.eisenstein
+              - ring.reduction.monomial-product
+              - ring.reduction.prime-sum
+              - ring.reduction.reversal-laws
+              - ring.reduction.sextic
+              - ring.reduction.success
+              - ring.reduction.top
+              - ring.reduction.two-variable
+          - id: when-two-polynomials-share-root
+            question: When do two polynomials share a root?
+            role: spine
+            atoms:
+              - ring.poly.bezout
+              - ring.poly.common-factor
+              - ring.poly.field-independent
+              - ring.poly.gcd-one
+              - ring.poly.monic-gcd
+              - ring.poly.successive
+              - ring.roots.resultant
+              - ring.roots.discriminant
+              - ring.multiple.coprime
+              - ring.splitting.common
+              - ring.splitting.irreducible
+            nearby:
+              - geo.vanish.minimal
+              - ring.content.units
+              - ring.poly.real-common
+              - ring.poly.smallest-field
+              - ring.splitting.separate
+          - id: which-values-determine-polynomial
+            question: Which values determine a polynomial?
+            role: tangent
+            atoms:
+              - ring.interpolation.lagrange
+              - ring.interpolation.unique
+              - ring.interpolation.value
+              - ring.poly.grid
+              - ring.poly.identity
+              - ring.poly.root-bound
+              - ring.poly.subfield
+              - ring.poly.too-many
+            nearby:
+              - ring.poly.positive
+          - id: what-can-divided-when-coefficients
+            question: What can be divided when the coefficients form only a ring?
+            role: spine
+            atoms:
+              - ring.poly.division
+              - ring.poly.remainder
+              - ring.poly.full
+              - ring.poly.product-degree
+              - ring.poly.many
+              - ring.poly.integer-failure
+              - ring.poly.field-failure
+              - ring.poly.involution
+            nearby:
+              - ring.content.domain
+              - ring.euclid.side-linear
+              - ring.poly.even-constant
+              - ring.poly.origin
+          - id: how-integer-polynomial-factored-by
+            question: How is an integer polynomial factored by hand?
+            role: tangent
+            atoms:
+              - ring.reduction.kronecker
+              - ring.reduction.divisor-values
+              - ring.reduction.small-factor
+              - ring.reduction.cubic
+              - ring.reduction.quadratic
+              - ring.reduction.mod-three
+              - ring.content.transfer
+              - ring.content.cubic-test
+            nearby:
+              - geo.vanish.exchange
+              - ring.content.linear
+              - ring.content.twice-line
+              - ring.reduction.binary
+          - id: how-repeated-factors-removed
+            question: How are repeated factors removed?
+            role: tangent
+            atoms:
+              - ring.multiple.remove
+              - ring.multiple.cubic
+              - ring.multiple.descent
+              - ring.multiple.order
+              - ring.multiple.largest
+              - ring.multiple.powers
+              - ring.multiple.split-test
+            nearby:
+              - ring.multiple.product
+              - ring.multiple.square-depth
+      - id: gaussian
+        question: What becomes of the prime numbers among the Gaussian integers?
+        readings:
+          - id: which-primes-stay-prime
+            question: Which primes stay prime?
+            role: spine
+            atoms:
+              - ring.gauss.alternative
+              - ring.gauss.axes
+              - ring.gauss.conjugate
+              - ring.gauss.fermat
+              - ring.gauss.half-factorial
+              - ring.gauss.integer
+              - ring.gauss.off-axis
+              - ring.gauss.one-prime
+              - ring.gauss.polynomial-test
+              - ring.gauss.prime-norm
+              - ring.gauss.quotients
+              - ring.gauss.root-product
+              - ring.gauss.split
+              - ring.quadratic.gaussian-principal
+              - ring.quadratic.gaussian-unique
+              - ring.residues.gaussian-norm
+              - ring.residues.gaussian-units
+            nearby:
+              - ring.gauss.unit-prime
+          - id: which-quadratic-rings-allow-division
+            question: Which quadratic rings allow division?
+            role: tangent
+            atoms:
+              - ring.quadratic.division
+              - ring.quadratic.halves
+              - ring.quadratic.integers
+              - ring.quadratic.lattice
+              - ring.quadratic.obstruction
+            nearby:
+              - ring.quadratic.norm
+  - id: rings-as-spaces
+    title: Rings as spaces
+    about: An ideal as a place and a ring as the functions there.
+    inquiries:
+      - id: spectrum
+        question: What shape do the prime ideals of a ring make?
+        readings:
+          - id: what-seen-at-prime
+            question: What is seen at a prime?
+            role: spine
+            atoms:
+              - ring.spec.common
+              - ring.spec.indeterminate
+              - ring.spec.maximal
+              - ring.spec.products
+              - ring.spec.quotient-domain
+              - ring.spec.separation
+              - ring.spec.field-kernel
+          - id: which-functions-vanish-everywhere
+            question: Which functions vanish everywhere?
+            role: spine
+            atoms:
+              - ring.nilradical.ideal
+              - ring.nilradical.jacobson
+              - ring.nilradical.quotient
+              - ring.nilradical.sum
+              - ring.spec.chain
+              - ring.spec.radical
+              - ring.jacobson.units
+              - ring.local.criteria
+              - ring.local.nonunits
+              - ring.maximal.above
+              - ring.maximal.existence
+            nearby:
+              - ring.jacobson.nilpotent
+              - ring.maximal.nonunits
+              - ring.spec.realise
+          - id: what-open-sets-mean
+            question: What do open sets mean?
+            role: spine
+            atoms:
+              - top.sheaves.spec
+              - geo.schemes.structure-sheaf
+              - ring.maximal.separation
+            missing:
+              - kind: statement
+                what: The spectrum of a ring is quasi-compact and sober, and idempotents are its open and closed subsets
+                why: The atlas's turn from ring to space. The library gives axioms and functions but not these three facts.
+              - kind: example
+                what: The spectrum of $\mathbb{Z}[x]$, with its primes over each prime number
+                why: The picture a reader needs and cannot find.
+          - id: how-prime-ideals-treat-products
+            question: How do prime ideals treat products and unions?
+            role: tangent
+            atoms:
+              - ring.spec.integers
+              - ring.spec.intersections
+              - ring.spec.powers
+              - ring.nilradical.divisors
+              - ring.spec.zero
+              - ring.spec.factors
+              - ring.ideals.product-ring
+            nearby:
+              - geo.vanish.prime
+              - ring.spec.readers
+      - id: local
+        question: What does a single point know about its surroundings?
+        readings:
+          - id: what-fraction
+            question: What is a fraction?
+            role: spine
+            atoms:
+              - ring.fractions.inclusion
+              - ring.fractions.gaussian
+              - ring.fractions.integers
+              - ring.fractions.polynomials
+              - ring.fractions.reduced
+              - ring.fractions.scale
+              - ring.localisation.domain
+              - ring.localisation.fractions
+              - ring.localisation.negatives
+            nearby:
+              - ring.forced.pairs
+          - id: what-fraction-when-there-zero
+            question: What is a fraction when there are zero divisors?
+            role: spine
+            atoms:
+              - ring.fractions.field
+              - ring.fractions.smallest
+              - ring.localisation.arithmetic
+              - ring.localisation.collapse
+              - ring.localisation.embedding
+              - ring.localisation.prime
+              - ring.localisation.relation
+              - ring.localisation.units
+            nearby:
+              - ring.forced.denominators
+              - ring.forced.embedding
+              - ring.forced.extension
+              - ring.localisation.identity
+          - id: which-properties-can-checked-at
+            question: Which properties can be checked at each point?
+            role: spine
+            atoms:
+              - ring.comm.fraction-ideals
+              - ring.comm.fractions-exact
+              - ring.comm.local-zero
+              - mod.exact.flat
+          - id: when-generators-at-one-point
+            question: When do generators at one point generate?
+            role: spine
+            atoms:
+              - ring.comm.nakayama
+              - ring.comm.determinant-trick
+              - ring.jacobson.factor
+              - ring.jacobson.lift-unit
+              - ring.jacobson.quotient
+              - ring.local.germs
+            nearby:
+              - ring.jacobson.strong
+      - id: noetherian
+        question: What can be proved about a ring whose ideals cannot climb for ever?
+        readings:
+          - id: what-finite-generation-give
+            question: What does finite generation give?
+            role: spine
+            atoms:
+              - ring.chains.capture
+              - ring.chains.finish
+              - ring.chains.finite-ideals
+              - ring.chains.maximal
+              - ring.chains.reverse
+              - ring.chains.two-tests
+              - ring.chains.union
+              - ring.comm.noetherian-modules
+            nearby:
+              - ring.chains.pieces
+              - ring.chains.unfinished
+          - id: why-one-more-variable-no
+            question: Why does one more variable do no harm?
+            role: spine
+            atoms:
+              - ring.chains.finitely-many
+              - ring.chains.hilbert
+              - ring.chains.leading-ideals
+              - ring.chains.integer-acc
+              - ring.chains.polynomial
+            nearby:
+              - ring.ideals.principal
+          - id: what-if-ideals-cannot-descend
+            question: What if ideals cannot descend either?
+            role: spine
+            atoms:
+              - ring.artinian.field
+              - ring.artinian.finite
+              - ring.artinian.local-divisors
+              - ring.artinian.nilpotent
+              - ring.artinian.noetherian
+              - ring.artinian.primes
+              - ring.artinian.radicals
+              - ring.chains.hopkins
+              - ring.chains.minimal
+              - ring.chains.patterns
+            nearby:
+              - ring.chains.rank-example
+            missing:
+              - kind: proof
+                what: 'The theorem of Hopkins and Levitzki: a ring with the descending chain condition on left ideals has
+                  the ascending one'
+                why: '`ring.chains.hopkins` states it and quotes the proof.'
+          - id: what-replaces-prime-factorisation-for
+            question: What replaces prime factorisation for an ideal that is not a product of primes?
+            role: spine
+            atoms:
+              - ring.depth.associated
+              - ring.comm.avoidance
+            missing:
+              - kind: statement
+                what: 'Primary decomposition in a Noetherian ring: existence, and the uniqueness of the associated primes
+                  and isolated components'
+                why: The reading's theorem. Only associated primes are in the library.
+              - kind: example
+                what: An ideal with two different minimal primary decompositions, $(x^2, xy)$
+                why: Shows what is not unique.
+          - id: how-chain-conditions-pass-between
+            question: How do chain conditions pass between rings?
+            role: tangent
+            atoms:
+              - ring.chains.field
+              - ring.chains.finite
+              - ring.chains.integer-pattern
+              - ring.chains.pid
+              - ring.chains.failure
+              - ring.chains.separate
+              - ring.chains.strict-powers
+              - ring.artinian.product-acc
+              - ring.artinian.single
+            nearby:
+              - ring.artinian.action
+              - ring.artinian.scalar-laws
+              - ring.artinian.subspaces
+          - id: what-maximal-ideals-artinian-ring
+            question: What do the maximal ideals of an Artinian ring decide?
+            role: spine
+            atoms:
+              - ring.artinian.comaximal
+              - ring.artinian.coprime
+              - ring.artinian.maximal-powers
+              - ring.artinian.product
+              - ring.artinian.partition
+              - ring.artinian.power-implies-nil
+              - ring.artinian.associate
+              - ring.artinian.product-associate
+              - ring.artinian.variables
+            nearby:
+              - ring.artinian.power-containment
+              - ring.artinian.unit
+      - id: integral
+        question: What happens to the primes when the ring is enlarged?
+        readings:
+          - id: what-integral-element
+            question: What is an integral element?
+            role: spine
+            atoms:
+              - ring.comm.integral
+              - ring.comm.integral-closure
+              - ring.comm.ufd-closed
+          - id: which-primes-lie-over-given
+            question: Which primes lie over a given one?
+            role: spine
+            atoms:
+              - ring.comm.going-up
+              - ring.dimension.going-down
+              - ring.valuations.extension
+              - ring.valuations.galois
+      - id: nullstellensatz
+        question: When does a system of polynomial equations have a solution?
+        readings:
+          - id: what-points-say-about-polynomials
+            question: What do points say about polynomials?
+            role: spine
+            atoms:
+              - geo.vanish.finite
+              - geo.vanish.forward
+              - geo.vanish.galois
+              - geo.vanish.radical
+              - geo.vanish.reversal
+              - geo.vanish.strong
+          - id: why-maximal-ideals-points
+            question: Why are maximal ideals points?
+            role: spine
+            atoms:
+              - ring.comm.normalisation
+              - ring.comm.normalisation-linear
+              - ring.comm.weak-nullstellensatz
+              - ring.comm.zariski
+              - ring.comm.artin-tate
+          - id: how-equations-points-mirror-each
+            question: How do equations and points mirror each other?
+            role: spine
+            atoms:
+              - geo.varieties.correspondence
+              - geo.varieties.projective-null
+              - ring.spec.axes
+      - id: dimension-ring
+        question: How many equations does it take to cut a space down to a point?
+        readings:
+          - id: what-one-equation
+            question: What does one equation do?
+            role: spine
+            atoms:
+              - ring.comm.principal-ideal
+              - ring.comm.dimension
+              - ring.dimension.height
+              - ring.dimension.polynomials
+              - ring.dimension.transcendence
+          - id: what-growth-graded-ring-measure
+            question: What does the growth of a graded ring measure?
+            role: spine
+            atoms:
+              - ring.dimension.hilbert
+              - ring.groebner.hilbert-function
+          - id: how-can-algebra-tell-point
+            question: How can algebra tell that a point is smooth?
+            role: spine
+            atoms:
+              - ring.differentials.jacobian
+              - ring.differentials.regular
+              - ring.differentials.smooth-regular
+              - ring.dimension.regular
+          - id: what-kahler-s-differential-measure
+            question: What does Kähler's differential measure?
+            role: spine
+            atoms:
+              - ring.differentials.kaehler
+              - ring.differentials.sequences
+              - ring.differentials.etale
+              - ring.differentials.separable
+              - ring.differentials.smooth-lifting
+              - ring.differentials.square-zero
+              - ring.differentials.unramified
+      - id: completion
+        question: What can be solved in power series that could not be solved before?
+        readings:
+          - id: what-completion
+            question: What is a completion?
+            role: spine
+            atoms:
+              - ring.completion.complete
+              - ring.completion.exact
+              - ring.completion.flat
+              - ring.completion.noetherian
+              - ring.comm.artin-rees
+              - ring.comm.krull-intersection
+          - id: when-factorisation-lift
+            question: When does a factorisation lift?
+            role: spine
+            atoms:
+              - ring.completion.hensel
+              - ring.completion.node
+              - ring.completion.coefficient-field
+              - nt.padic.simple-root
+              - nt.padic.hensel
+          - id: what-power-series-look-like
+            question: What does a power series look like near a zero?
+            role: spine
+            atoms:
+              - ring.completion.division
+              - ring.completion.factorial
+              - ring.completion.preparation
+              - ana.several-complex.preparation
+          - id: fractional-exponents-enough
+            question: Are fractional exponents enough?
+            role: tangent
+            atoms:
+              - ring.completion.puiseux
+              - nt.padic-analysis.newton-polygon
+          - id: what-complete-ring-contain
+            question: What does a complete ring contain?
+            role: tangent
+            atoms:
+              - ring.completion.cohen
+              - ring.completion.coefficient-field
+      - id: depth
+        question: How long can independent equations continue?
+        readings:
+          - id: what-regular-sequence
+            question: What is a regular sequence?
+            role: spine
+            atoms:
+              - ring.depth.depth
+              - ring.depth.permute
+              - ring.depth.koszul
+              - ring.depth.cohen-macaulay
+          - id: what-resolution-say-about-ring
+            question: What does a resolution say about the ring?
+            role: spine
+            atoms:
+              - ring.depth.minimal
+              - ring.depth.auslander-buchsbaum
+              - ring.depth.serre
+              - ring.depth.unique-factorisation
+              - ring.depth.hilbert-burch
+          - id: when-ring-have-duality-with
+            question: When does a ring have a duality with itself?
+            role: spine
+            atoms:
+              - ring.depth.gorenstein
+            missing:
+              - kind: statement
+                what: Matlis duality over a complete local ring
+                why: The duality of dimension zero in general form; the reading has one theorem and needs the reason.
+  - id: ideals-as-numbers
+    title: Ideals as numbers
+    about: Where elements fail to factor, ideals succeed.
+    inquiries:
+      - id: dedekind
+        question: When is every ideal a product of primes?
+        readings:
+          - id: which-rings-have-this-property
+            question: Which rings have this property?
+            role: spine
+            atoms:
+              - ring.valuations.dedekind
+              - ring.valuations.discrete
+              - ring.comm.dedekind
+              - ring.comm.valuation
+          - id: what-modules-over-such-ring
+            question: What do modules over such a ring look like?
+            role: spine
+            atoms:
+              - ring.valuations.steinitz
+              - ring.valuations.two-generators
+          - id: how-primes-split-larger-ring
+            question: How do primes split in a larger ring?
+            role: spine
+            atoms:
+              - ring.valuations.extension
+              - ring.valuations.galois
+              - nt.ideals.split
+      - id: valuations
+        question: What can be seen of a field through its valuations?
+        readings:
+          - id: when-divisibility-total-order
+            question: When is divisibility a total order?
+            role: spine
+            atoms:
+              - ring.valuations.valuation-ring
+              - ring.valuations.chevalley
+              - ring.valuations.discrete
+          - id: how-values-polynomial-bounded
+            question: How are values of a polynomial bounded?
+            role: spine
+            atoms:
+              - ring.valuations.gauss-extension
+              - geo.tropical.valuations
+      - id: k0
+        question: When is a projective module free, and what does $K_0$ see of the difference?
+        readings:
+          - id: which-projective-modules-not-free
+            question: Which projective modules are not free?
+            role: spine
+            atoms:
+              - mod.exact.projective
+              - ring.valuations.steinitz
+              - ring.valuations.two-generators
+          - id: when-vector-bundle-module
+            question: When is a vector bundle a module?
+            role: spine
+            atoms:
+              - top.bundles.swan
+              - top.bundles.projections
+          - id: what-measures-failure-to-be-free
+            question: What measures the failure to be free?
+            role: spine
+            atoms: []
+            missing:
+              - kind: definition
+                what: The Grothendieck group $K_0$ of a ring
+                why: Named in the question and absent.
+              - kind: statement
+                what: $K_0$ of a Dedekind domain is $\mathbb{Z} \oplus \mathrm{Cl}(R)$
+                why: Joins this inquiry to class groups.
+              - kind: statement
+                what: The theorem of Quillen and Suslin (statement; proof in two variables or over a principal ideal domain
+                  by patching)
+                why: Says which projective modules must be free.
+  - id: machine
+    title: Ideals by machine
+    about: Existence theorems turned into procedures.
+    inquiries:
+      - id: groebner
+        question: How can a machine decide whether a polynomial lies in an ideal?
+        readings:
+          - id: what-division-by-several-polynomials
+            question: What is division by several polynomials?
+            role: spine
+            atoms:
+              - ring.groebner.division
+              - ring.groebner.dickson
+              - ring.groebner.well-order
+              - ring.groebner.basis
+          - id: when-set-generators-good-enough
+            question: When is a set of generators good enough?
+            role: spine
+            atoms:
+              - ring.groebner.buchberger
+              - ring.groebner.algorithm
+              - ring.groebner.reduced
+          - id: how-unknowns-eliminated
+            question: How are unknowns eliminated?
+            role: spine
+            atoms:
+              - ring.groebner.elimination
+              - ring.roots.curves
+              - ring.roots.resultant
+      - id: syzygies
+        question: What relations hold among the relations?
+        readings:
+          - id: how-long-must-resolution
+            question: When does the chain of relations among relations stop?
+            role: spine
+            atoms:
+              - mod.homological.syzygy
+              - mod.homological.polynomial
+              - mod.homological.koszul
+              - mod.homological.dimension
+              - ring.depth.hilbert-burch
+      - id: invariants
+        question: When do finitely many invariants suffice?
+        readings:
+          - id: which-polynomials-survive-every-permutation
+            question: Which polynomials survive every permutation?
+            role: spine
+            atoms:
+              - fld.symm.cancel-one-term
+              - fld.symm.largest-marked-term
+              - fld.symm.leading-exponent
+              - fld.symm.lex-total
+              - fld.symm.symmetric-leading-is-decreasing
+              - ring.invariants.alternating
+          - id: why-there-finitely-many-generators
+            question: Why are there finitely many generators?
+            role: spine
+            atoms:
+              - ring.invariants.hilbert
+              - ring.invariants.noether
+              - ring.invariants.separate
+          - id: how-invariants-counted
+            question: How are invariants counted?
+            role: spine
+            atoms:
+              - ring.invariants.molien
+              - ring.invariants.chevalley
+          - id: what-invariants-solids-matrices
+            question: What are the invariants of the solids and of matrices?
+            role: tangent
+            atoms:
+              - ring.invariants.klein
+              - ring.invariants.matrices
+              - ring.invariants.binary-forms
+      - id: real-roots
+        question: How are the real roots of a polynomial counted?
+        readings:
+          - id: what-signs-coefficients-show
+            question: What do signs of coefficients show?
+            role: spine
+            atoms:
+              - ring.roots.descartes
+              - ring.roots.newton
+              - ring.roots.sturm
+              - ring.roots.sum-squares
+          - id: where-roots-derivative-lie
+            question: Where do the roots of the derivative lie?
+            role: spine
+            atoms:
+              - ring.roots.gauss-lucas
+          - id: why-fermat-s-equation-easy
+            question: Why is Fermat's equation easy for polynomials?
+            role: tangent
+            atoms:
+              - ring.roots.fermat
+              - ring.roots.mason-stothers
+  - id: modules
+    title: What a ring acts on
+    about: Modules, first over good rings and then over all.
+    inquiries:
+      - id: modules-first
+        question: What can a ring act on, and what do its actions say about it?
+        readings:
+          - id: what-maps-quotients-modules
+            question: What are the maps and quotients of modules?
+            role: spine
+            atoms:
+              - mod.kernel.image
+              - mod.kernel.quotient
+              - ring.seq.endomorphisms
+              - ring.seq.endomorphisms.examples
+              - ring.seq.endomorphisms.linear
+              - mod.free.coordinates
+              - mod.free.extension
+          - id: what-tensor-product-keep-what
+            question: What does a tensor product keep, and what does it destroy?
+            role: spine
+            atoms:
+              - mod.exact.tensor
+              - mod.exact.flat
+              - mod.tensor.curry
+              - mod.tensor.hom
+              - mod.tor.calibrate
+              - mod.tor.cyclic
+              - mod.tor.recover
+              - mod.tor.row
+              - mod.tor.spacing
+              - mod.tor.trace
+      - id: pid-modules
+        question: What does linear algebra become when division is not allowed?
+        readings:
+          - id: which-matrices-equivalent-over-integers
+            question: Which matrices are equivalent over the integers?
+            role: spine
+            atoms:
+              - mod.pid.smith
+              - mod.pid.smith-unique
+              - mod.pid.solve-integers
+          - id: what-modules-over-principal-ideal
+            question: What are the modules over a principal ideal domain?
+            role: spine
+            atoms:
+              - mod.pid.structure
+              - mod.pid.submodule-free
+              - mod.pid.torsion-free
+          - id: one-theorem-two-uses-abelian
+            question: 'One theorem, two uses: abelian groups and operators'
+            role: bridge
+            joins:
+              - canonical
+              - annihilate
+            atoms:
+              - mod.pid.rational-form
+              - mod.pid.structure
+              - grp.abelian.finitely-generated-structure
+              - lin.operator.primary
+              - mod.operator.structure
+  - id: noncommutative
+    title: Rings that do not commute
+    about: A ring through its simple modules.
+    inquiries:
+      - id: semisimple
+        question: When does every module fall into simple ones?
+        readings:
+          - id: what-schur-s-lemma-say
+            question: What does Schur's lemma say of a ring?
+            role: spine
+            atoms:
+              - ring.noncomm.schur
+              - ring.noncomm.semisimple
+              - ring.noncomm.wedderburn
+              - ring.noncomm.simple-algebra
+          - id: which-matrices-generate-everything
+            question: Which matrices generate everything?
+            role: spine
+            atoms:
+              - ring.noncomm.burnside
+              - ring.noncomm.density
+              - ring.noncomm.double-centraliser
+              - ring.ideals.matrix-lattice
+              - ring.ideals.matrix-quotient
+              - ring.ideals.simple-matrices
+          - id: when-group-algebra-fall-apart
+            question: When does a group algebra fall apart?
+            role: spine
+            atoms:
+              - ring.noncomm.maschke
+              - ring.hopf.maschke
+      - id: radical
+        question: What is left of a ring when its simple modules see nothing?
+        readings:
+          - id: what-jacobson-radical
+            question: What is the Jacobson radical?
+            role: spine
+            atoms:
+              - ring.noncomm.radical
+              - ring.noncomm.radical-algebra
+              - ring.noncomm.unit-one-minus
+              - ring.jacobson.units
+          - id: when-law-on-powers-force
+            question: When does a law on powers force commutativity?
+            role: tangent
+            atoms:
+              - ring.noncomm.small-powers
+      - id: weyl
+        question: What ring do multiplication by $x$ and differentiation generate?
+        readings:
+          - id: why-can-position-momentum-not
+            question: Why can position and momentum not be matrices?
+            role: bridge
+            joins:
+              - measurement
+              - annihilate
+            atoms:
+              - ring.noncomm.weyl
+              - ring.lie.wintner
+              - lin.charpoly.commutator
+            missing:
+              - kind: statement
+                what: Over a field of characteristic $0$ the Weyl algebra has the basis $x^i \partial^j$, is Noetherian and
+                  is not Artinian
+                why: ring.noncomm.weyl proves that it is simple; its size and its chain conditions are absent.
+              - kind: statement
+                what: 'Bernstein''s inequality in characteristic $0$: a nonzero finitely generated module over the $n$th Weyl
+                  algebra has dimension at least $n$'
+                why: First theorem about its modules.
+      - id: ore
+        question: When can fractions be formed without commutativity?
+        missing:
+          - kind: statement
+            what: 'The condition of Ore: a domain has a division ring of left fractions exactly when any two nonzero left
+              ideals meet'
+            why: Nothing in the library touches this inquiry.
+          - kind: example
+            what: The free algebra on two letters fails Ore's condition and the Weyl algebra satisfies it
+            why: The two cases that make the condition visible.
+          - kind: statement
+            what: Goldie's theorem (statement, and the proof for prime rings)
+            why: What the condition becomes with zero divisors.
+        readings: []

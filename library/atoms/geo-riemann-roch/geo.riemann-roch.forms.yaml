@@ -1,0 +1,33 @@
+id: geo.riemann-roch.forms
+kind: definition
+cluster: geo-riemann-roch
+status: draft
+title: Smooth forms on a Riemann surface
+gist: On a Riemann surface every smooth form of degree one splits into a part with dz and a part with its conjugate,
+  and this splitting does not depend on the coordinate.
+body: |-
+  Let $X$ be a compact Riemann surface. Functions and forms have complex values. *Smooth* means that all partial derivatives exist and are continuous in the real coordinates $x,y$ of each chart $z=x+iy$. Put $dz=dx+i\,dy$ and $d\bar z=dx-i\,dy$. For a smooth function $u$ let
+  $$u_z=\tfrac12(u_x-iu_y),\quad u_{\bar z}=\tfrac12(u_x+iu_y),\qquad\partial u=u_z\,dz,\quad\bar\partial u=u_{\bar z}\,d\bar z.$$
+  So $du=\partial u+\bar\partial u$, and $u$ is holomorphic exactly if $\bar\partial u=0$.
+
+  A smooth form of degree one is $\alpha=a\,dz+b\,d\bar z$ in each chart. As a holomorphic change of coordinates multiplies $dz$ by a function and $d\bar z$ by the conjugate function, the parts $a\,dz$ and $b\,d\bar z$ are defined on $X$. They are called the parts of *type* $(1,0)$ and $(0,1)$. The product of two forms of the same type is $0$. The derivative is $d\alpha=(b_z-a_{\bar z})\,dz\wedge d\bar z$, and
+  $$dz\wedge d\bar z=-2i\,dx\wedge dy.$$
+  So a form $a\,dz$ of type $(1,0)$ is closed exactly if $a$ is holomorphic. Such forms are called *holomorphic forms*, and $\Omega(X)$ is the vector space of all of them. If $b\,d\bar z$ is closed, its conjugate $\bar b\,dz$ is a holomorphic form.
+
+  Let ${*}(a\,dz+b\,d\bar z)=-ia\,dz+ib\,d\bar z$. For a real form this is ${*}(P\,dx+Q\,dy)=-Q\,dx+P\,dy$. Let $\partial(b\,d\bar z)=b_z\,dz\wedge d\bar z$ and $\bar\partial(a\,dz)=-a_{\bar z}\,dz\wedge d\bar z$. So for a function $u$
+  $$d{*}du=(u_{xx}+u_{yy})\,dx\wedge dy=2i\,\partial\bar\partial u.$$
+
+  *Integrals.* Holomorphic changes of coordinates have a positive functional determinant. So a smooth form $\rho=f\,dx\wedge dy$ of degree two has an integral $\int_X\rho$: choose smooth functions $\chi_i$ with the sum $1$, each of them $0$ outside a compact part of one chart, and add the integrals $\int\chi_if\,dx\,dy$. For every smooth form $\alpha$ of degree one
+  $$\int_Xd\alpha=0,$$
+  since $d\alpha=\sum d(\chi_i\alpha)$, and the integral of a derivative of a function that is $0$ outside a compact set of the plane is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.form
+  capability: read
+  reason: Know how the expression of a form changes with the chart.
+- atom: ana.forms.derivative
+  capability: read
+  reason: Know the derivative of forms and its rules.

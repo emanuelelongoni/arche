@@ -1,146 +1,151 @@
-import transcription from "../data/inquiries.json";
+// The inquiries and their readings, from the plan. What only this site needs to know is in data/garden.json.
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import garden from "../data/garden.json";
 import { developments } from "./developments";
-import { gather, needsOf, type Gathered } from "./gather";
-import { parseMap, parseMeetings, type Edge, type ParsedMap, type Role } from "./maps";
-import { readText } from "./repo";
+import { gather, type Gathered } from "./gather";
+import { hasPlan, readPlan, type Lack, type Links, type Plan, type PlanTree, type Role } from "./plan";
+import { PACK, ROOT } from "./repo";
 
-export type { Role } from "./maps";
+export type { Role } from "./plan";
 
 export interface Member {
+  /** Its name within the inquiry. */
   handle: string;
-  /** The question in the map, as Markdown. */
+  /** The question of the plan, as Markdown. */
   question: string;
   role: Role;
   /** The development, when it is written. */
   dev: string | null;
-  /** Its atoms, when it is not written and they are in the library. */
+  /** Its atoms, when its inquiry is designed, it is not written and they are in the library. */
   gathered: Gathered | null;
+  /** The statements the plan gives it. */
+  atoms: string[];
+  missing: Lack[];
+  leads: Links;
+}
+export interface Edge {
+  from: string;
+  to: string;
+  /** It helps, and one can do without it. */
+  optional: boolean;
+  reason: string;
 }
 export interface Place {
   wide: [number, number];
   tall: [number, number];
 }
-export interface Inquiry extends Pick<ParsedMap, "fullQuestion" | "answer" | "edges"> {
+export interface Inquiry {
   tree: string;
   name: string;
+  /** Designed in full. The others are outlines: questions and statements, not yet thought through. */
+  designed: boolean;
+  /** Its short name if it is designed, or else its question. */
   title: string;
   question: string;
+  answer: string;
   place: Place | null;
   members: Member[];
-}
-export interface Tree {
-  name: string;
-  title: string;
-  /** Whether it has pages by chapter. */
-  chapters: boolean;
+  edges: Edge[];
+  missing: Lack[];
 }
 
-export const trees: Tree[] = transcription.trees.map((t) => ({ name: t.name, title: t.title, chapters: "chapters" in t && !!t.chapters }));
+const g = globalThis as typeof globalThis & { __archePlan?: Plan; __archeInquiries?: Inquiry[]; __archeLinks?: Link[] };
 
-const g = globalThis as typeof globalThis & { __archeInquiries?: Inquiry[]; __archeMaps?: Map<string, ParsedMap>; __archeAcross?: Across[] };
+export const plan = (): Plan => (g.__archePlan ??= hasPlan(ROOT) ? readPlan(ROOT) : (JSON.parse(readFileSync(path.join(PACK, "plan.json"), "utf8")) as Plan));
 
-const maps = () => (g.__archeMaps ??= new Map(transcription.inquiries.map((t) => [t.name, parseMap(readText(t.map))])));
+/** The address of a reading that is not written. When it is written, the address leads on: see next.config.ts. */
+const planned = (inquiry: string, reading: string) => `${inquiry}.${reading}`;
 
+/** Every inquiry of the plan, tree by tree. */
 export function inquiries(): Inquiry[] {
   if (g.__archeInquiries) return g.__archeInquiries;
   const devs = developments();
-  return (g.__archeInquiries = transcription.inquiries.map((t) => {
-    const { members, asked, edges, fullQuestion, answer } = maps().get(t.name)!;
-    const written = t.written as Record<string, string | undefined>;
-    return {
-      tree: t.tree,
-      name: t.name,
-      title: t.title,
-      question: t.question,
-      place: (t as { place?: unknown }).place ? (t.place as Place) : null,
-      edges,
-      fullQuestion,
-      answer,
-      members: members.map((m) => {
-        const id = written[m.handle] ?? m.proposed;
-        const dev = id && devs.has(id) ? id : null;
-        return { handle: m.handle, question: m.question, role: m.role, dev, gathered: dev ? null : gather(m, asked) };
+  const places = garden.places as unknown as Record<string, Place | undefined>;
+  return (g.__archeInquiries = plan().trees.flatMap((t) =>
+    t.treatises.flatMap((s) =>
+      s.inquiries.map((q): Inquiry => {
+        const own = (links: Links, to: string, optional: boolean) =>
+          Object.entries(links).flatMap(([at, reason]) => (at.startsWith(`${q.id}/`) ? [{ from: at.slice(q.id.length + 1), to, optional, reason }] : []));
+        return {
+          tree: t.id,
+          name: q.id,
+          designed: q.designed,
+          title: q.title ?? q.question,
+          question: q.question,
+          answer: q.answer ?? "",
+          place: places[q.id] ?? null,
+          missing: q.missing,
+          edges: q.readings.flatMap((r) => [...own(r.needs, r.id, false), ...own(r.helps, r.id, true)]),
+          members: q.readings.map((r) => {
+            const dev = r.exists && devs.has(r.exists) ? r.exists : null;
+            return { handle: r.id, question: r.question, role: r.role, dev, gathered: dev || !q.designed ? null : gather(planned(q.id, r.id), r), atoms: r.atoms, missing: r.missing, leads: r.leads };
+          }),
+        };
       }),
-    };
-  }));
+    ),
+  ));
 }
 
 export const inquiry = (name: string) => inquiries().find((q) => q.name === name);
 
+/** Those that stand in the garden, and their trees. */
+export const designed = () => inquiries().filter((q) => q.designed);
+export const trees = (): PlanTree[] => plan().trees.filter((t) => designed().some((q) => q.tree === t.id));
+
 /** The page of a member: the development, or its atoms. A planned one has none. */
 export const pageOf = (m: Member) => m.dev ?? m.gathered?.id ?? null;
 
-/** Gathered developments by the ids they will have. */
+/** Gathered developments by the ids they have. */
 export function gathered(): Map<string, Gathered> {
-  return new Map(inquiries().flatMap((q) => q.members.flatMap((m) => (m.gathered ? [[m.gathered.id, m.gathered] as const] : []))));
+  return new Map(designed().flatMap((q) => q.members.flatMap((m) => (m.gathered ? [[m.gathered.id, m.gathered] as const] : []))));
 }
 
-export interface Between {
-  from: string;
-  needs: string;
-  to: string;
-  for: string;
+/** A link from a reading of one inquiry to a reading of another, with its reason as Markdown. */
+export interface Link {
+  /** Where one is first, and where one goes. */
+  from: Inquiry;
+  start: Member;
+  to: Inquiry;
+  end: Member;
+  /** `need`: the second cannot be read without the first. `help`: it is easier after it. `lead`: the first ends by pointing to the second. */
+  kind: "need" | "help" | "lead";
   reason: string;
 }
-/** What one inquiry takes from another of the same tree: transcribed, or from the table of a map. */
-export function between(): Between[] {
-  return [
-    ...transcription.between.map((b) => ({ ...b, reason: "" })),
-    ...transcription.inquiries.flatMap((t) => maps().get(t.name)!.outer.map((e: Edge & { inquiry: string }) => ({ from: e.inquiry, needs: e.from, to: t.name, for: e.to, reason: e.reason }))),
-  ];
-}
-
-/** What joins an inquiry of one tree to an inquiry of another. */
-export interface Across {
-  from: string;
-  to: string;
-  kind: "need" | "comparison";
-  /** Why, as Markdown: from the overview, if it says. */
-  reason: string;
-  /** Atoms the first inquiry shows and developments of the second assume or their atoms require. */
-  atoms: string[];
-}
-export function across(): Across[] {
-  if (g.__archeAcross) return g.__archeAcross;
-  const treeOf = new Map(transcription.inquiries.map((t) => [t.name, t.tree]));
-  const overview = new Map(transcription.trees.map((t) => [t.name, "overview" in t && t.overview ? parseMeetings(readText(t.overview)) : null]));
-  const out: Across[] = transcription.across.map((a) => ({
-    from: a.from,
-    to: a.to,
-    kind: a.kind as Across["kind"],
-    reason: overview.get(treeOf.get(a.to)!)?.get(a.row)?.what ?? "",
-    atoms: [],
-  }));
-  // Where an atom is at home: the first development that shows it.
-  const home = new Map<string, string>();
-  for (const q of inquiries()) for (const m of q.members) for (const a of m.dev ? developments().get(m.dev)!.shows : []) if (!home.has(a)) home.set(a, q.name);
-  for (const q of inquiries()) {
-    for (const m of q.members) {
-      const d = m.dev ? developments().get(m.dev)! : null;
-      const own = d?.shows ?? m.gathered?.shows ?? [];
-      const planned = maps().get(q.name)!.members.find((x) => x.handle === m.handle)?.assumes ?? [];
-      const takes = [...(d?.assumes.map((a) => a.atom) ?? []), ...planned, ...own.flatMap(needsOf)];
-      for (const a of takes) {
-        const from = home.get(a);
-        if (!from || own.includes(a) || treeOf.get(from) === q.tree) continue;
-        let link = out.find((l) => l.from === from && l.to === q.name);
-        if (!link) out.push((link = { from, to: q.name, kind: "need", reason: "", atoms: [] }));
-        if (!link.atoms.includes(a)) link.atoms.push(a);
-      }
-    }
-  }
-  return (g.__archeAcross = out);
+/** All links of designed inquiries with others. The order of the outlines is only traced from proofs, and its reasons are not for reading. */
+export function links(): Link[] {
+  if (g.__archeLinks) return g.__archeLinks;
+  const at = new Map<string, { q: Inquiry; m: Member }>(inquiries().flatMap((q) => q.members.map((m) => [`${q.name}/${m.handle}`, { q, m }] as const)));
+  const out: Link[] = [];
+  for (const t of plan().trees)
+    for (const s of t.treatises)
+      for (const p of s.inquiries)
+        for (const r of p.designed ? p.readings : []) {
+          const here = at.get(`${p.id}/${r.id}`)!;
+          const add = (some: Links, kind: Link["kind"]) => {
+            for (const [name, reason] of Object.entries(some)) {
+              const there = at.get(name);
+              if (!there || there.q === here.q) continue;
+              const [a, b] = kind === "lead" ? [here, there] : [there, here];
+              out.push({ from: a.q, start: a.m, to: b.q, end: b.m, kind, reason });
+            }
+          };
+          add(r.needs, "need");
+          add(r.helps, "help");
+          add(r.leads, "lead");
+        }
+  return (g.__archeLinks = out);
 }
 
 export function placeOf(page: string): { inquiry: Inquiry; member: Member } | null {
-  for (const inquiry of inquiries()) {
+  for (const inquiry of designed()) {
     const member = inquiry.members.find((m) => pageOf(m) === page);
     if (member) return { inquiry, member };
   }
   return null;
 }
 
-/** Handles in an order in which each comes after what it needs, keeping the map's order otherwise. */
+/** Members in an order in which each comes after what it needs, keeping the plan's order otherwise. */
 export function inOrder(q: Inquiry): Member[] {
   const left = [...q.members];
   const out: Member[] = [];
@@ -154,9 +159,9 @@ export function inOrder(q: Inquiry): Member[] {
   return out;
 }
 
-/** What follows a development: along the spine, and off it. */
-export function nextOf(q: Inquiry, handle: string): { spine: Member[]; side: Member[] } {
-  const to = q.edges.filter((e) => e.from === handle).map((e) => e.to);
+/** What follows a development: along the spine, off it, and in other inquiries. */
+export function nextOf(q: Inquiry, handle: string): { spine: Member[]; side: Member[]; leads: Link[] } {
+  const to = q.edges.filter((e) => e.from === handle && !e.optional).map((e) => e.to);
   const after = q.members.filter((m) => to.includes(m.handle));
   let spine = after.filter((m) => m.role === "spine");
   if (!spine.length && q.members.find((m) => m.handle === handle)?.role === "spine") {
@@ -164,5 +169,5 @@ export function nextOf(q: Inquiry, handle: string): { spine: Member[]; side: Mem
     const order = inOrder(q).filter((m) => m.role === "spine");
     spine = order.slice(order.findIndex((m) => m.handle === handle) + 1).slice(0, 1);
   }
-  return { spine, side: after.filter((m) => m.role !== "spine") };
+  return { spine, side: after.filter((m) => m.role !== "spine"), leads: links().filter((l) => l.kind === "lead" && l.from === q && l.start.handle === handle) };
 }

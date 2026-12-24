@@ -21,7 +21,7 @@ export default async function ShelfPage({ params }: Props) {
     <>
       <Header home={`/?in=${shelf.tree}`}>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={`/?in=${shelf.tree}`}>Back to the tree</Link>
+          <Link href={`/plan/${shelf.tree}`}>All of {shelf.title.toLowerCase()}</Link>
         </nav>
       </Header>
       <main className="page">
@@ -33,7 +33,7 @@ export default async function ShelfPage({ params }: Props) {
           {shelf.chapters.map((c) => {
             return (
               <li key={c.key}>
-                <Link href={`/library/${shelf.tree}/${c.key}`} className="next" prefetch={false}>
+                <Link href={`/library/${shelf.name}/${c.key}`} className="next" prefetch={false}>
                   {c.title}
                 </Link>
               </li>

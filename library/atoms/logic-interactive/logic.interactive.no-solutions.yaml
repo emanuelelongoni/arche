@@ -1,0 +1,19 @@
+id: logic.interactive.no-solutions
+kind: statement
+cluster: logic-interactive
+status: draft
+title: Convincing someone that there is no solution
+gist: For every problem in NP the answer no can be proved in a conversation, while short certificates for this answer are not known for all these problems.
+body: (Lund, Fortnow, Karloff, Nisan) If $L\in\mathbf{NP}$, then the complement of $L$ is in $\mathbf{IP}$. For
+  a word outside $L$ there is even a prover with whom the verifier accepts with probability $1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.proof
+  capability: read
+  reason: Know the class IP.
+- atom: logic.interactive.counting
+  capability: read
+  reason: Know the protocol for the number of solutions of a formula.

@@ -1,0 +1,48 @@
+id: logic.interactive.sum-check
+kind: statement
+cluster: logic-interactive
+status: draft
+title: Checking an enormous sum in a few questions
+gist: Someone who can compute everything convinces a slow listener of the value of a sum with exponentially many
+  terms, one variable after the other.
+body: |-
+  Let $F$ be a finite field with $q$ elements, let $n\ge1$ and $d\ge1$, and let $g\in F[X_1,\ldots,X_n]$ have degree at most $d$ in each variable. A *prover*, who may compute without limits, claims that
+  $$\sum_{x_1\in\{0,1\}}\cdots\sum_{x_n\in\{0,1\}}g(x_1,\ldots,x_n)=c$$
+  for a given $c\in F$. A *verifier*, who does not want to add $2^n$ terms, tests this claim.
+
+  *The protocol*
+
+  Let $c_0=c$. For $i=1,\ldots,n$ the following happens in round $i$.
+
+  (i) The prover sends the coefficients of a polynomial $s_i\in F[X]$ of degree at most $d$.
+
+  (ii) The verifier rejects if $s_i(0)+s_i(1)\ne c_{i-1}$. Otherwise he chooses $r_i\in F$ uniformly at random, independently of everything before, sends $r_i$ to the prover and puts $c_i=s_i(r_i)$.
+
+  After the last round the verifier computes the one value $g(r_1,\ldots,r_n)$ and accepts exactly if it is equal to $c_n$.
+
+  *The honest prover* sends
+  $$g_i(X)=\sum_{x_{i+1}\in\{0,1\}}\cdots\sum_{x_n\in\{0,1\}}g(r_1,\ldots,r_{i-1},X,x_{i+1},\ldots,x_n).$$
+
+  *The theorem*
+
+  (a) If the claim is true and the prover is honest, the verifier accepts with certainty.
+
+  (b) If the claim is false, then the verifier accepts with probability at most $\frac{nd}q$, whatever the prover does. Here $s_i$ may depend in any way on $g$, $c$ and $r_1,\ldots,r_{i-1}$.
+
+  (c) The prover sends at most $n(d+1)$ elements of $F$, and exactly this number if no test fails before the last round. Apart from the one value of $g$, the verifier needs at most $5nd+5n$ additions, multiplications and comparisons in $F$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.many
+  capability: read
+  reason: Know polynomials in several variables.
+- atom: prob.finite.space
+  capability: read
+  reason: Know uniform and independent choices from a finite set.
+parts:
+- id: the-protocol
+  title: The protocol
+- id: the-theorem
+  title: The theorem

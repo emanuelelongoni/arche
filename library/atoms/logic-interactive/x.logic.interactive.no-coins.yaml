@@ -1,0 +1,25 @@
+id: x.logic.interactive.no-coins
+kind: problem
+cluster: logic-interactive
+status: draft
+title: A verifier without random choices
+gist: Find out which problems have interactive proofs if the verifier never uses chance.
+body: Suppose that a problem $L$ has an interactive proof in the sense of [[logic.interactive.proof]] in which the
+  verifier makes no random choices. Which well-known class contains $L$? Does every problem of this class have such
+  a proof?
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.proof
+  capability: read
+  reason: Know what is required of a verifier.
+exercises:
+- atom: logic.interactive.proof
+  capability: explain
+- atom: logic.complexity.np
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

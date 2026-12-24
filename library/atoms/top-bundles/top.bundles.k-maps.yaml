@@ -1,0 +1,26 @@
+id: top.bundles.k-maps
+kind: statement
+cluster: top-bundles
+status: draft
+title: Maps between spaces give homomorphisms of K-rings
+gist: Pulling back bundles along a continuous map gives a homomorphism of rings that depends only on the homotopy
+  class of the map, so a contractible space has the ring of the integers.
+body: |-
+  Let $X$, $Y$ and $Z$ be compact Hausdorff spaces. All vector bundles are complex.
+
+  (a) For a continuous map $h:Y\to X$ there is exactly one homomorphism of rings $h^*:K(X)\to K(Y)$ with $h^*[E]=[h^*E]$ for all $E$. We have $\mathrm{id}^*=\mathrm{id}$, and $(h\circ g)^*=g^*\circ h^*$ for continuous $g:Z\to Y$. If $h$ and $h'$ are homotopic, $h^*=h'^*$. If $h$ is a homotopy equivalence, $h^*$ is an isomorphism.
+
+  (b) If $X$ is not empty and the identity of $X$ is homotopic to a constant map, then $n\mapsto n\cdot[1]$ is an isomorphism $\mathbb Z\to K(X)$. This holds if $X$ is a point.
+
+  (c) Let $x_0\in X$. There is a homomorphism of rings $\dim_{x_0}:K(X)\to\mathbb Z$ with $\dim_{x_0}[E]=\dim E_{x_0}$. Let $\widetilde K(X)$ be its kernel. Then every element of $K(X)$ is $n\cdot[1]+\xi$ with exactly one $n\in\mathbb Z$ and exactly one $\xi\in\widetilde K(X)$, and every $\xi\in\widetilde K(X)$ is $[E]-[n]$ with a vector bundle $E$ and $n=\dim E_{x_0}$. If $h:Y\to X$ is continuous and $h(y_0)=x_0$, then $h^*$ maps the kernel $\widetilde K(X)$ for $x_0$ to the kernel $\widetilde K(Y)$ for $y_0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-k-theory.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.k-ring
+  capability: read
+  reason: Know the ring K(X).
+- atom: top.homotopy.equivalence
+  capability: read
+  reason: Know homotopies and homotopy equivalences.

@@ -1,0 +1,27 @@
+id: geo.blow-ups.blow-up
+kind: definition
+cluster: geo-blow-ups
+status: draft
+title: Blowing up a point of the plane
+gist: A point is replaced by the line of all directions through it, so that curves that cross there become separated.
+body: |-
+  All functions here are holomorphic near a point of $\mathbb C^2$, and two functions are regarded as equal if they agree near this point. A *unit* is a function that is not $0$ at the point. The *order* of $F\ne0$ at $0$ is the least degree $m$ of a term in its power series, and the sum $F_m$ of the terms of degree $m$ is its *lowest form*. So $F$ is a unit exactly if $m=0$.
+
+  The *blow-up* of $\mathbb C^2$ at $0$ is
+  $$B=\{((x,y),(u:v))\in\mathbb C^2\times\mathbb P^1:xv=yu\},\qquad\pi:B\to\mathbb C^2,\ ((x,y),(u:v))\mapsto(x,y).$$
+  Over a point $(x,y)\ne0$ lies exactly one point of $B$, the one with $(u:v)=(x:y)$. Over $0$ lies the whole projective line $E=\pi^{-1}(0)$, the *exceptional curve*. Its points are the directions $(u:v)$ of the lines through $0$. Two coordinate systems cover $B$:
+
+  - where $u\ne0$, the coordinates $x$ and $t=\frac vu$, with $\pi(x,t)=(x,xt)$ and $E=\{x=0\}$,
+  - where $v\ne0$, the coordinates $s=\frac uv$ and $y$, with $\pi(s,y)=(sy,y)$ and $E=\{y=0\}$.
+
+  Let $F$ have the order $m$ at $0$. Each term of $F(x,xt)$ is divisible by $x^m$, so
+  $$F(x,xt)=x^mF'(x,t),\qquad F(sy,y)=y^mF''(s,y)$$
+  with holomorphic $F'$ and $F''$. The set given by $F'=0$ and $F''=0$ is the *strict transform* of the curve $F=0$. We say that the strict transform has the *order* $k$ at a point $q\in E$ if $F'$, or $F''$ in the second coordinate system, has the order $k$ there. In both systems the result is the same, because $F'$ and $F''$ differ by the unit $t^m$ where both are defined.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.eg-sphere-torus
+  capability: read
+  reason: Know the projective line over the complex numbers as a sphere of ratios.

@@ -1,0 +1,48 @@
+id: geo.riemann-roch.euler.proof
+kind: proof
+cluster: geo-riemann-roch
+status: draft
+title: Compare two counts of ramification points
+gist: A function to the sphere determines both the number of triangles and the degree of a form.
+body: |-
+  *The argument*
+
+  *Step 1.* $X$ can be divided into finitely many triangles with $V-E+F=2\deg f-\sum(e_p-1)$, where $f:X\to\widehat{\mathbb C}$ is a nonconstant meromorphic function with the ramification indices $e_p$. Such a function exists by [[geo.riemann-roch.principal-parts]]. By [[geo.riemann-surfaces.riemann-hurwitz]] the preimages of the triangles of a suitable division of the sphere have this property.
+
+  *Step 2.* We have $V-E+F=2-2g$. By [[geo.riemann-surfaces.canonical]] (b) and (c) a canonical divisor $K$ of $X$ has the degree $-2\deg f+\sum(e_p-1)$. By [[geo.riemann-roch.theorem]] (b) it has the degree $2g-2$. So $V-E+F=-\deg K=2-2g$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.riemann-roch.euler
+requires:
+- atom: geo.riemann-roch.theorem
+  capability: apply
+  reason: Know the degree of a canonical divisor.
+- atom: geo.riemann-roch.principal-parts
+  capability: apply
+  reason: Have a function that is not constant.
+- atom: geo.riemann-surfaces.riemann-hurwitz
+  capability: apply
+  reason: Lift a division of the sphere into triangles.
+- atom: geo.riemann-surfaces.canonical
+  capability: apply
+  reason: Compute the degree of the pullback of a form on the sphere.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $X$ can be divided into finitely many triangles with $V-E+F=2\deg f-\sum(e_p-1)$, where $f:X\to\widehat{\mathbb
+    C}$ is a nonconstant meromorphic function with the ramification indices $e_p$.
+  title: The triangles
+- id: s2
+  output: We have $V-E+F=2-2g$.
+  title: The forms
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is compact
+  used_in:
+  - s1
+  - s2

@@ -34,6 +34,7 @@ Archē is a free place to pursue a serious intellectual life for a lifetime: an 
 - **R15. Growth by iteration.** (22 December 2026.) Work does not scale at once. It iterates on small units and grows "by a factor of 3–5x after each successful iteration in well-connected directions". How is proposed in [the course of work](../proposals/course-of-work.md).
 - **R16. Every level is certified.** (22 December 2026.) A unit of level 1 or higher can introduce mathematics beyond its atoms. "That maths too needs to be certified in Lean; the formalisation and certificate need to be attached to the corresponding unit." How a reading does this is in [the guide to readings](../../library/developments/README.md).
 - **R17. Different proofs have full dignity.** (22 December 2026.) Genuinely different proofs of one statement, "especially a few that are conceptually illuminating", are atoms in their own right and are commissioned like any other.
+- **R18. One frame above the atoms.** (24 December 2026.) Everything above the atoms falls under [the plan of levels 1 to 6](../proposals/levels/README.md), "even at the cost of completely overhauling our existing work". Its order and its entries are repaired first, then the fifteen inquiries that already hold readings are completed, and then it grows.
 
 ## 2. What Archē is made of
 

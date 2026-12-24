@@ -1,0 +1,28 @@
+id: ana.fredholm.determinant-function
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: The determinant as an entire function
+gist: For a trace class operator T the function det(1 + zT) is entire with the derivative tr T at zero, and the
+  determinant of the exponential of T is the exponential of its trace.
+body: |-
+  Let $H$ be a Hilbert space with a countable dense subset, let $T$ be a trace class operator on $H$, and let $D(z)=\det(1+zT)$ for $z\in\mathbb C$.
+
+  (a) $D$ is holomorphic on $\mathbb C$, $D(0)=1$ and $D'(0)=\operatorname{tr}T$. The zeros of $D$ are the numbers $-\frac1\lambda$, where $\lambda\ne0$ is an eigenvalue of $T$.
+
+  (b) Let $e^T=\sum_{n\ge0}\frac{T^n}{n!}$. Then $e^T-1$ is a trace class operator, and
+  $$\det(e^T)=e^{\operatorname{tr}T}.$$
+
+  (c) Suppose that $H$ has an orthonormal basis $e_1,e_2,\ldots$ with $Te_j=\lambda_je_j$ for all $j$. Then $\sum_j|\lambda_j|<\infty$, and
+  $$D(z)=\prod_j(1+z\lambda_j).$$
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.determinant
+  capability: read
+  reason: Know the determinant.
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Know holomorphic functions.

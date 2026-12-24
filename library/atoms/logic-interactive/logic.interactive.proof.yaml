@@ -1,0 +1,53 @@
+id: logic.interactive.proof
+kind: definition
+cluster: logic-interactive
+status: draft
+title: A proof as a conversation
+gist: A fast verifier with random choices questions a prover without limits, and he may be convinced of true claims
+  but hardly ever of false ones.
+body: |-
+  A *verifier* $V$ is an algorithm that takes part in a conversation about a word $x$, which is known to both sides. He makes random choices, and nobody else sees them unless he tells. From $x$, his random choices and the messages received so far he computes his next message, or he ends the conversation and accepts or rejects. We require that there is a polynomial $q$ such that for each $x$ and all messages he may receive he makes at most $q(|x|)$ steps in the whole conversation. So the number of the messages that he reads and their lengths are bounded too.
+
+  A *prover* $P$ is an arbitrary function that gives an answer for $x$ and the list of the messages sent so far. No bound is put on the difficulty of computing it. We also allow that $P$ makes random choices of his own, which the verifier does not see. They are described by a random value $\rho$ that is chosen before the conversation, independently of the choices of $V$, and the answers may depend on $\rho$ too. For each value of $\rho$ one gets a prover without random choices.
+
+  $\mathbf{IP}$ is the set of all problems $L$ for which there is a verifier $V$ such that
+
+  (a) for each $x\in L$ there is a prover with whom $V$ accepts $x$ with probability at least $\frac23$,
+
+  (b) for each $x\notin L$ and *every* prover $V$ accepts $x$ with probability at most $\frac13$.
+
+  One calls (a) *completeness* and (b) *soundness*. The probability refers to the choices of $V$ and, if there are any, to those of $P$. In (a) and (b) it is enough to consider provers without random choices. For the probability of acceptance is the mean of its values for fixed $\rho$. A bound that holds for each $\rho$ holds for the mean, and some $\rho$ gives at least the mean. The conversation with the verifier $V$ is an *interactive proof* for $L$.
+
+  *Random choices*
+
+  In one step the verifier may toss a coin. We also allow that he chooses uniformly an element of $\{1,\ldots,M\}$ for a number $M$ that he has computed, and count this as many steps as $M$ has digits. With coins alone such a choice is possible up to an error in the probabilities that is as small as one likes, and this changes none of the classes here.
+
+  *What one gets without one of the two ingredients*
+
+  A problem in $\mathbf{NP}$ has an interactive proof with a single message, the certificate, and without random choices. A problem in $\mathbf{BPP}$ has one without any message. What is new comes from questions that the prover cannot foresee.
+
+  *How far this goes*
+
+  By a theorem of Shamir $\mathbf{IP}$ is the set of all problems that can be decided with polynomial space. This is quoted here without proof.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.np
+  capability: read
+  reason: Compare with proofs that consist of one message.
+- atom: logic.complexity.bpp
+  capability: read
+  reason: Know algorithms with random bits and their errors.
+relations:
+- relation: generalises
+  target: logic.interactive.sum-check
+  reason: The protocol for a sum is a conversation of this kind.
+parts:
+- id: random-choices
+  title: Random choices
+- id: what-one-gets-without-one-of-the-two-ingredients
+  title: What one gets without one of the two ingredients
+- id: how-far-this-goes
+  title: How far this goes

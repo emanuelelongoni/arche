@@ -1,0 +1,27 @@
+id: logic.complexity.hamilton-cycle
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Is there a round trip through all vertices?
+gist: It is NP-complete to decide whether a graph has a cycle that visits each vertex exactly once.
+body: |-
+  A *directed graph* consists of a finite set of vertices and a set of *arcs* $x\to y$ with $x\ne y$. In a directed graph with at least two vertices a *Hamilton cycle* is a cyclic order of all vertices in which an arc leads from each vertex to the next one. In a graph with at least three vertices it is a cyclic order of all vertices in which any two consecutive ones are joined.
+
+  (a) The problem whether a given directed graph has a Hamilton cycle is NP-complete.
+
+  (b) The problem whether a given graph has a Hamilton cycle is NP-complete.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.np
+  capability: read
+  reason: Know what NP-complete means.
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs and cycles.
+relations:
+- relation: contrasts-with
+  target: comb.graphs.eulerian
+  reason: A closed walk that uses each edge once is found quickly by looking at the degrees.

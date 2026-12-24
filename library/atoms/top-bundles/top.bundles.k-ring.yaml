@@ -1,0 +1,27 @@
+id: top.bundles.k-ring
+kind: statement
+cluster: top-bundles
+status: draft
+title: The ring K(X)
+gist: Formal differences of complex vector bundles over a compact Hausdorff space form a commutative ring, in which
+  two bundles are equal exactly if they become isomorphic after adding a trivial bundle.
+body: |-
+  Let $X$ be a compact Hausdorff space. All vector bundles here are complex. Consider the pairs $(E,F)$ of vector bundles over $X$. Call $(E,F)$ and $(E',F')$ equivalent if there is a vector bundle $G$ with
+  $$E\oplus F'\oplus G\cong E'\oplus F\oplus G.$$
+
+  (a) This is an equivalence relation. The class of $(E,F)$ is written $[E]-[F]$, and $[E]$ stands for $[E]-[0]$. The set $K(X)$ of the classes is a commutative ring with
+  $$([E]-[F])+([E']-[F'])=[E\oplus E']-[F\oplus F'],$$
+  $$([E]-[F])\cdot([E']-[F'])=[(E\otimes E')\oplus(F\otimes F')]-[(E\otimes F')\oplus(F\otimes E')].$$
+  Its zero is $[0]$ and its one is $[1]$, the class of the trivial bundle of rank $1$.
+
+  (b) Every element of $K(X)$ is $[E]-[n]$ with a vector bundle $E$ and an integer $n\ge0$. We have $[E]=[F]$ if and only if $E\oplus n\cong F\oplus n$ for some $n\ge0$.
+
+  (c) Let $A$ be an abelian group, and let $a(E)\in A$ be given for every vector bundle $E$ over $X$, with $a(E)=a(F)$ if $E\cong F$ and with $a(E\oplus F)=a(E)+a(F)$. Then there is exactly one homomorphism $\alpha:K(X)\to A$ of groups with $\alpha([E])=a(E)$ for all $E$. If $A$ is a ring, $a(E\otimes F)=a(E)a(F)$ and $a(1)=1$, then $\alpha$ is a homomorphism of rings.
+source:
+  path: docs/commissions/atoms-2026-12/l-k-theory.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.tensor
+  capability: read
+  reason: Know sums and tensor products of vector bundles.

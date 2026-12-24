@@ -1,0 +1,19 @@
+id: geo.coordinates.translations
+kind: statement
+cluster: geo-coordinates
+status: draft
+title: Enough translations
+gist: If parallel triangles between three parallel lines close up, every point can be shifted to every other point.
+body: Let $\mathcal A$ be an affine plane in which (D1) holds. Then for all points $P,Q$ there is exactly one translation
+  $\tau$ with $\tau(P)=Q$. The group $T$ of the translations is commutative.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.coordinates.rigid
+  capability: read
+  reason: Know the group of translations and its subgroups for the directions.
+- atom: geo.coordinates.desargues
+  capability: read
+  reason: Know the condition (D1).

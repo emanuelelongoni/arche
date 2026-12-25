@@ -44,6 +44,7 @@ readings:
   - id: classes-that-calculate
     question: Which equivalence relations let the classes calculate?
     role: spine
+    exists: dev.alg.structures.quotient.what-one-may-forget
     answer: >-
       The congruences: related inputs must give related outputs, and it is enough to change one input at a time. In a group, a ring or a module the class of the neutral
       element is a subset that tells the whole relation, and all classes have its size. In a lattice two different congruences can agree in the class of the least element.
@@ -79,6 +80,7 @@ readings:
   - id: once-for-all
     question: Why need the isomorphism theorems be proved only once?
     role: spine
+    exists: dev.alg.structures.first.once-for-all
     answer: >-
       Because they never use a law. A homomorphism is constant on the classes of its kernel, so it passes to them, and what is left is its image. The other two theorems are this one,
       applied to the projection restricted to a subalgebra and to the projection to a coarser quotient.
@@ -98,8 +100,8 @@ readings:
       proofs: [alg.structures.first.proof, alg.structures.second.proof, alg.structures.third.proof]
       examples: [alg.structures.eg-three-theorems]
     leads:
-      varieties/why-isomorphism-theorems-hold-everywhere: What is special about groups after all. Any two of their congruences permute, and one term with three places says so.
-      uniqueness/why-products-unique-what-sense: A thing described by the maps out of it. Here it is a quotient, there a product, by the maps into it.
+      varieties/why-isomorphism-theorems-hold-everywhere: What is special about groups after all. Any two of their congruences can be exchanged, and one expression with three places says so.
+      uniqueness/why-products-unique-what-sense: A thing described by the maps out of it. Here it is a quotient. There it is a product, and the maps lead into it.
     note: >-
       Follow the clock beside each of the three theorems. A relation is treated as the set of its pairs from here on, so that one congruence can be contained in another. Say it.
       Name the universal property when it is met: a map out of $A/\alpha$ is a map out of $A$ that does not separate what $\alpha$ relates. Picture: the factorisation of $f$ through $A/\ker f$ as heaps of points over
@@ -108,6 +110,7 @@ readings:
   - id: two-quotients
     question: When do two quotients of a thing make up the whole?
     role: spine
+    exists: dev.alg.structures.two-factors.three-corners
     answer: >-
       When the two congruences share no pair except the trivial ones, and one step of the first followed by one step of the second leads from any element to any other. It is not enough that many steps do.
       Then each pair of classes meets in exactly one element.
@@ -139,6 +142,7 @@ readings:
   - id: smallest-pieces
     question: Which algebras cannot be taken apart any further?
     role: spine
+    exists: dev.alg.structures.distributive.eight-cases
     answer: >-
       Those with a least identification: whatever one glues, one particular pair is glued too. Every algebra is made of such pieces, sitting inside their product with each component filled. For distributive lattices the only
       piece is the chain with two elements, and that is why one may calculate in them as with sets.
@@ -160,7 +164,7 @@ readings:
     leads:
       lattices/which-pictures-forbidden: Which lattices are distributive can be seen in a picture.
       lattices/which-lattices-come-from-boolean: For Boolean algebras the set can be made into a space, and the algebra is found again in it.
-      spectrum/which-functions-vanish-everywhere: A commutative ring without nilpotent elements sits in a product of domains, one for each prime ideal.
+      spectrum/which-functions-vanish-everywhere: A commutative ring whose only nilpotent element is 0 sits in a product of domains, one for each prime ideal.
     note: >-
       Say what has changed since the last reading: a place in the product may now stay empty, so the chain of three points can be taken apart after all. Name absorption where the proof uses it.
       Problem: x.alg.structures.irreducible-groups. The page may use from elsewhere Zorn's lemma (grp.order.zorn; one line on what it says and why unions of chains must be checked), the distributive law and its dual (grp.order.distributive-lattice), and the structure of finite abelian

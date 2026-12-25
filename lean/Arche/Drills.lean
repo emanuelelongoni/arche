@@ -207,6 +207,10 @@ import Arche.Drills.Items.ArrowsBetween
 import Arche.Drills.Items.PowersReturn
 import Arche.Drills.Items.MassesAndWater
 import Arche.Drills.Items.WhatWasDropped
+import Arche.Drills.Items.RecurrenceKnows
+import Arche.Drills.Items.SeriesMultiply
+import Arche.Drills.Items.NamesChange
+import Arche.Drills.Items.SameCut
 import Arche.Drills.Items.CutAndJoin
 import Arche.Drills.Items.AllCoordinates
 import Arche.Drills.Items.NinePlayers

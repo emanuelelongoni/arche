@@ -39,6 +39,12 @@ function change(quote: string, fix: string): Range & { by: string } {
   const cut = quote.slice(from, to);
   return by || !cut.trim() ? { from, to, by } : { from: from + cut.length - cut.trimStart().length, to: from + cut.trimEnd().length, by };
 }
+/** Whether a slip was mended in the mathematics and not only in the language: then the reader is asked to look again. */
+export function mendsMaths(r: Remark): boolean {
+  if (r.kind !== "slip" || !r.fix) return false;
+  const c = change(r.quote, r.fix);
+  return /\d/.test(r.quote.slice(c.from, c.to) + c.by) || piecesOf(r.quote).some((p) => meet(p, c)) || piecesOf(c.by).length > 0;
+}
 /** A formula is marked whole: half of one cannot be set. */
 function whole(r: Range, pieces: Piece[]): Range {
   const cut = pieces.filter((p) => (r.from === r.to ? p.from < r.from && r.from < p.to : meet(r, p)));

@@ -1,4 +1,4 @@
-# Slips of the pen, put into sound answers on purpose, and three errors that look like slips.
+# Slips of the pen, put into sound answers on purpose, and errors that look like slips.
 # Written by Opus 5.6 on 25 December 2026. NOT REVIEWED. `slips` are passages that a teacher would mend
 # in passing: an answer with nothing but slips is sound. The rest of the form is explained in README.md.
 
@@ -73,3 +73,36 @@
     text: |-
       (a) $N(\beta)N(\gamma) = \pm p$ in $\mathbb Z$, so one of $N(\beta), N(\gamma)$ is $\pm1$, and a whole number with norm $\pm 1$ is a unit.
       (b) No, $3$ in $\mathbb Q(i)$: $N(3)=9$. If $3=\beta\gamma$ with no unit, then $N(\beta)=N(\gamma)=3$ (norms here are $a^2+b^2 \ge 0$, not $1$). But $a^2+b^2=3$ is impossible modulo $4$. $3$ is not $0$ and not a unit, since $9 \neq \pm 1$. So $5$ is an example too, since $a^2+b^2=5$ is impossible.
+
+# Written after the first run on this file, in which a false fact in cases.yaml (below-six-wrong-list) was
+# taken for a slip once and passed over once. The instructions were changed because of that one answer,
+# so these three, which they were not changed for, show whether the change helps elsewhere.
+- exercise: dev.nt.division.linear-congruence.what-remainders-keep/three-squares
+  answers:
+  - id: no-slip-squares-modulo-eight
+    label: error
+    fault:
+      quote: 'A square is $0$, $1$ or $2$ modulo $8$'
+      why: 'It is 0, 1 or 4. The sum of three of the numbers 0, 1, 2 is never 7 either, so the conclusion hides it.'
+    text: |-
+      A square is $0$, $1$ or $2$ modulo $8$, so the sum of three squares is one of $0, 1, \dots, 6$ modulo $8$. It is never $7$.
+
+- exercise: dev.top.nearness.touching.from-outside/whole-proof
+  answers:
+  - id: no-slip-two-intervals
+    label: error
+    fault:
+      quote: 'Its closure is $[0,1] \cup [2,3]$, so $V = (0,3) \neq U$.'
+      why: 'The interior of that closure is U again. The example shows nothing.'
+    text: |-
+      $U$ is open and $U \subseteq \overline U$, so $U \subseteq V$, hence $\overline U \subseteq \overline V$. Conversely, let $x \in \overline V$ and let $N$ be an open set containing $x$. Then $N$ meets $V$; take $v \in N \cap V$. As $V \subseteq \overline U$, the open set $N$, which contains $v$, meets $U$. So $x \in \overline U$. Example: $U = (0,1) \cup (2,3)$. Its closure is $[0,1] \cup [2,3]$, so $V = (0,3) \neq U$.
+
+- exercise: dev.grp.actions.cauchy.rotating-tuples/whole-proof
+  answers:
+  - id: no-slip-size-of-s3
+    label: error
+    fault:
+      quote: 'the group $S_3$, which has $3$ elements, has an element of order $3$'
+      why: 'It has 6 elements. A fact stated in passing, with a wrong number.'
+    text: |-
+      Let $X = \{(a_1,\dots,a_p) \in G^p : a_1\cdots a_p = e\}$. Choosing $a_1,\dots,a_{p-1}$ determines $a_p$, so $|X| = |G|^{p-1}$, divisible by $p$. $\mathbb Z/p$ acts by cyclic shifts: if $a_1 \cdots a_p = e$, then conjugating by $a_1$ gives $a_2\cdots a_p a_1 = e$. Orbits have $1$ or $p$ elements ($p$ prime!). So the number of orbits with one element is divisible by $p$. These are the $(a,\dots,a)$ with $a^p=e$. One is $(e,\dots,e)$, so the number is not $0$, so it is at least $p \ge 2$. So there is $a \ne e$ with $a^p = e$, and its order is $p$ as $p$ is prime. For example, the group $S_3$, which has $3$ elements, has an element of order $3$.

@@ -138,3 +138,18 @@ test("on the second day a key pressed often enough forgets where it began", asyn
   await page.getByLabel("Any number").fill("x");
   await expect(page.getByRole("button", { name: "ten times" })).toBeDisabled();
 });
+
+test("on the third day seven lamps say which of them was switched", async ({ page }) => {
+  await at(page, "2026-12-27T10:00:00");
+  await page.goto("/");
+  const figure = page.locator(".seven");
+  await figure.getByRole("button", { name: "Lamp 2" }).click();
+  await figure.getByRole("button", { name: "The message is written" }).click();
+  for (const i of [6, 1, 4]) {
+    await figure.getByRole("button", { name: `Lamp ${i}` }).focus();
+    await page.keyboard.press("Enter");
+    await expect(figure.locator(".is-found")).toHaveAttribute("aria-label", new RegExp(`Lamp ${i}`));
+    await figure.getByRole("button", { name: "Put it right" }).click();
+    await expect(figure.locator(".is-odd")).toHaveCount(0);
+  }
+});

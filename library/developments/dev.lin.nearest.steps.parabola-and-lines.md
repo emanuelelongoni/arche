@@ -185,7 +185,7 @@ Let $A$ be an $n$ by $n$ matrix in which each entry is $1$ or $-1$.
 
 (d) Changing the sign of a row changes no product of columns. So let the first column consist of ones. The second column is perpendicular to it, so it has as many $1$ as $-1$. The same holds for the third. Let $s$ be the number of rows in which both the second and the third are $1$. Then there are $\frac n2 - s$ rows with $(1, -1)$, as many with $(-1, 1)$, and $s$ with $(-1, -1)$. The product of the two columns is $2s - 2\left(\frac n2 - s\right) = 4s - n$. It must be $0$, so $n = 4s$.
 
-*Is there such a matrix for every $n$ that is divisible by $4$? This is an open question.*
+*Is there such a matrix for every $n$ that is divisible by $4$? This is [an open question](https://arxiv.org/abs/2610.27175).*
 :::
 
 :::write roots-inside proof | Where are the roots?

@@ -1,0 +1,151 @@
+owner: dev.grp.sylow.flags.what-each-one-belongs-to
+piles:
+- name: slides
+  title: Slides of the plane
+  show: 2
+  place: after the conjugates of a slide
+  note: '*Count lines.* The nonzero vectors of the plane over $\mathbb{F}_p$ are divided among the lines through $0$, with
+    $p - 1$ on each. Every line has its own group of $p$ slides.'
+  items:
+  - check: dev.grp.sylow.flags.what-each-one-belongs-to.check-01
+    marks: {purpose: see-what-it-keeps, needs: [], world: matrices, load: 2}
+  - id: dev.grp.sylow.flags.what-each-one-belongs-to/count-the-slides
+    marks: {purpose: count-the-slides, capability: apply, about: [grp.sylow.sylow-of-gl], needs: [], world: matrices, load: 2,
+      belief: There is one subgroup of order $p$ for each nonzero vector.}
+    form: numbers
+    question: Look at the invertible matrices with two rows and two columns and entries modulo the prime $p$. How many are
+      there?
+    rows:
+    - elements of order $5$ for $p = 5$
+    - subgroups of order $7$ for $p = 7$
+    - elements of order $7$ for $p = 7$
+    - subgroups of order $2$ for $p = 2$
+    answer:
+    - 24
+    - 8
+    - 48
+    - 3
+    explanation: There are $p + 1$ lines through $0$. To each belongs one subgroup of order $p$, which consists of the slides
+      along the line. Two of them share only the identity. So there are $p + 1$ subgroups and $(p + 1)(p - 1)$ elements
+      of order $p$. For $p = 5$ this gives $6 \cdot 4 = 24$, for $p = 7$ eight subgroups and $8 \cdot 6 = 48$ elements,
+      and for $p = 2$ three subgroups.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatItBelongsTo.lean
+      declaration: Arche.Drills.Items.WhatItBelongsTo.count_the_slides
+      scope: To be written.
+- name: things
+  title: Count the things
+  show: 2
+  place: after the Sylow subgroups of S_4
+  note: '*Check that different things have different subgroups.* Only then are there as many Sylow subgroups as things.
+    The order of a normaliser is then the order of the group, divided by the number.'
+  items:
+  - check: dev.grp.sylow.flags.what-each-one-belongs-to.check-02
+    marks: {purpose: count-the-things, needs: [permutations], world: several, load: 2}
+  - id: dev.grp.sylow.flags.what-each-one-belongs-to/two-things-one-group
+    marks: {purpose: count-the-things, capability: recognise, about: [grp.sylow.conjugacy], needs: [], world: any, load: 3,
+      belief: 'If the group moves both in the same way, the numbers are equal.'}
+    form: yesno
+    question: A finite group $G$ moves the members of a set $X$, and any one can be carried to any other. To each $x$ in
+      $X$ belongs a Sylow $p$-subgroup $P_x$ of $G$, with $gP_xg^{-1} = P_{gx}$. Are there always as many Sylow $p$-subgroups
+      as members of $X$?
+    answer: false
+    explanation: Two members of $X$ may have the same subgroup. For example, let the permutations of $1, 2, 3$ act on the
+      two directions in which one can go round a triangle with the corners $1, 2, 3$, and take $p = 3$. To both directions
+      belongs the subgroup of the three rotations, and it is the only one of order $3$. In general every Sylow $p$-subgroup
+      is some $P_x$, so there are at most as many as members of $X$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatItBelongsTo.lean
+      declaration: Arche.Drills.Items.WhatItBelongsTo.two_things_one_group
+      scope: To be written.
+- name: flags
+  title: Lines, planes, flags
+  show: 3
+  place: after the count of flags
+  note: '*Choose step by step.* First a line, then a plane around it, and so on. After a subspace has been chosen, the next
+    choice is a line in what remains, a space of smaller dimension.'
+  items:
+  - check: dev.grp.sylow.flags.what-each-one-belongs-to.check-03
+    marks: {purpose: count-the-flags, needs: [], world: matrices, load: 2}
+  - id: dev.grp.sylow.flags.what-each-one-belongs-to/four-dimensions
+    marks: {purpose: count-the-flags, capability: apply, about: [grp.linear.complete-flag], needs: [], world: matrices,
+      load: 2, belief: The number of flags is the number of lines.}
+    form: numbers
+    question: Take the vectors with four coordinates modulo $2$. A *complete flag* is a line through $0$, a plane that contains
+      it and a three-dimensional subspace that contains the plane. How many are there?
+    rows:
+    - lines through $0$
+    - planes that contain a given line
+    - three-dimensional subspaces that contain a given plane
+    - complete flags
+    answer:
+    - 15
+    - 7
+    - 3
+    - 315
+    explanation: A line has one nonzero vector, and there are $2^4 - 1 = 15$. Around a given line the $14$ other nonzero
+      vectors are divided among the planes, two for each plane, and this gives $7$. Around a given plane $12$ vectors remain,
+      four for each three-dimensional subspace, and this gives $3$. So there are $15 \cdot 7 \cdot 3 = 315$ flags.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatItBelongsTo.lean
+      declaration: Arche.Drills.Items.WhatItBelongsTo.four_dimensions
+      scope: To be written.
+  - id: dev.grp.sylow.flags.what-each-one-belongs-to/more-than-one-flag
+    marks: {purpose: see-what-it-keeps, capability: recognise, about: [grp.sylow.sylow-of-gl], needs: [], world: matrices,
+      load: 3, belief: Every subgroup whose order is a power of $p$ keeps only one flag.}
+    form: yesno
+    question: A *flag* in the space of vectors with three coordinates modulo $2$ is a line through $0$ together with a plane
+      that contains it. The invertible matrices form a group of order $168$. Must a subgroup of order $4$ keep exactly one
+      flag?
+    answer: false
+    explanation: It keeps at least one, because its order is a power of $2$. But it can keep more. Take the matrices with
+      $1$ on the diagonal that have other entries only in the last column. There are four of them, and they form a subgroup.
+      They fix the first two basis vectors, and so every line in the plane of these. This plane with each of its three lines
+      is a flag that they keep. Only for the full power, $8$, is there exactly one.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatItBelongsTo.lean
+      declaration: Arche.Drills.Items.WhatItBelongsTo.more_than_one_flag
+      scope: To be written.
+- name: the-right-square
+  title: Three squares, one group
+  show: 1
+  place: after the question whether it is large enough
+  note: '*Follow the pairs.* An element belongs to the subgroup of a pairing if it carries each pair to a pair. It may exchange
+    the two pairs, or the two numbers in a pair.'
+  items:
+  - check: dev.grp.sylow.flags.what-each-one-belongs-to.check-04
+    marks: {purpose: intersect-with-a-subgroup, needs: [permutations], world: permutations, load: 2}
+- name: other-prime
+  title: The same lines again
+  show: 1
+  place: after the prime two
+  note: '*Ask what the group does to the lines.* Four lines are permuted. A subgroup of the matrices may give only some
+    of the permutations, and then the numbers of Sylow subgroups can change.'
+  items:
+  - id: dev.grp.sylow.flags.what-each-one-belongs-to/determinant-one
+    marks: {purpose: same-lines-smaller-group, capability: apply, about: [grp.sylow.eg-gl2-f3], needs: [], world: matrices,
+      load: 3, belief: A subgroup has fewer Sylow subgroups for every prime.}
+    form: numbers
+    question: The matrices with two rows and two columns, entries modulo $3$ and determinant $1$ form a group $G$ of order
+      $24$. How many are there?
+    rows:
+    - subgroups of order $3$
+    - elements $g$ of $G$ with $gPg^{-1} = P$, where $P$ is one of them
+    - subgroups of order $8$
+    answer:
+    - 4
+    - 6
+    - 1
+    explanation: 'All slides have determinant $1$. So the subgroups of order $3$ are the same as in the group of all $48$
+      invertible matrices: one for each of the four lines. The normaliser of one has $24/4 = 6$ elements. Modulo $\pm 1$
+      the group $G$ gives twelve permutations of the four lines, the even ones. These have only one subgroup of order $4$,
+      and so $G$ has only one of order $8$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhatItBelongsTo.lean
+      declaration: Arche.Drills.Items.WhatItBelongsTo.determinant_one
+      scope: To be written.

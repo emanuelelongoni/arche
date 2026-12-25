@@ -31,9 +31,11 @@ How large is the group it lives in? An invertible matrix is a choice of two colu
 [^shear]: ![shear]
   The points of the horizontal line through $0$ stay. The others slide in its direction.
 
-Nothing singles out the horizontal direction, either. The plane has four lines through $0$, and each has slides of its own. For a line $L$, let $P_L$ consist of the matrices $g$ that fix every point of $L$ and move every other point in the direction of $L$, so that $gw - w$ lies in $L$ for all $w$. Each $P_L$ has three elements, and a slide along $L$, unless it is the identity, fixes nothing outside $L$. So these are four different Sylow $3$-subgroups.
+:::write guess short | A guess
+How many subgroups of order $3$ do you expect in this group of $48$ matrices? What could help you to count them?
+:::
 
-::check check-01
+Nothing singles out the horizontal direction. The plane has four lines through $0$, and each has slides of its own. For a line $L$, let $P_L$ consist of the matrices $g$ that fix every point of $L$ and move every other point in the direction of $L$, so that $gw - w$ lies in $L$ for all $w$. Each $P_L$ has three elements, and a slide along $L$, unless it is the identity, fixes nothing outside $L$. So these are four different Sylow $3$-subgroups.
 
 :::pause
 Are there any others? The counting theorem allows $1$, $4$ or $16$. Try to decide without listing the elements of order $3$.
@@ -44,6 +46,8 @@ $$(hgh^{-1})(hv) = h(gv) = hv ,$$
 
 so $hgh^{-1}$ fixes the points of the line $hL$. In the same way it moves any point $hw$ by $h(gw - w)$, which lies in $hL$. So $hP_Lh^{-1}$ is $P_{hL}$: again one of the four. There are no others.
 :::
+
+::drills slides
 
 ## The things and their subgroups
 
@@ -72,7 +76,7 @@ Each has eight permutations that carry its pairs to its pairs. So $S_4$ has thre
 [^squares]: ![squares]
   Three squares, with three different pairs of diagonals. Any other labelling has the diagonals of one of these.
 
-::check check-02
+::drills things
 
 ## One dimension up
 
@@ -111,7 +115,7 @@ Sylow's theorem says that $n_p$ is $1$ modulo $p$. Here one need not be told: [i
 [^fano]: ![fano]
   The seven lines through $0$ in $\mathbb{F}_2^3$, drawn as points, and the seven planes, drawn as lines. A flag is a point and a line through it: $7 \cdot 3 = 21$ of them, and one is marked.
 
-::check check-03
+::drills flags
 
 ## Every group borrows one
 
@@ -123,7 +127,7 @@ It certainly sits inside one. A finite group permutes its own elements by multip
 
 What such a group $H$ has in common with $U$ is a group of order a power of $p$. But is it large enough to be a Sylow subgroup of $H$? Try it in $S_4$, with the three squares.
 
-::check check-04
+::drills the-right-square
 
 One of the three serves, and the other two are too small. That is the right thing to expect: $H$ has no reason to be well placed for the flag, or the square, that we happened to write down. We have to find the right one, and for that we let $H$ move them about.
 
@@ -163,7 +167,16 @@ The matrices permute the four lines. A matrix that keeps all four is $1$ or $-1$
 The Sylow $2$-subgroups of $GL_2(\mathbb{F}_3)$ belong to the ways of splitting the four lines of the plane into two pairs. There are three of them, each of order $16$, and each is its own normaliser.
 :::
 
-So the lines carry the one prime, and the pairings of the lines carry the other.
+So the lines carry the one prime, and [the pairings of the lines][^lines] carry the other.
+
+[^lines]: ![lines]
+  The nine points, with $0$ in the middle and the coordinates $-1, 0, 1$. The four lines through $0$ are split into two pairs, thick and thin. There are two more ways to do it.
+
+::drills other-prime
+
+:::recall guess
+How did you want to count the subgroups of order $3$? Which things did the counting for us here, and what must be true of such things?
+:::
 
 ## What to take with you
 
@@ -171,6 +184,16 @@ So the lines carry the one prime, and the pairings of the lines carry the other.
 - A group of order a power of $p$ cannot move everything in a set whose size $p$ does not divide. Offer it such a set, and it will show you something it keeps.
 - If a Sylow subgroup can be seen in a large group, each smaller group inside has one too, but one may first have to conjugate.
 - The things to look for depend on the prime. Another prime is another picture of the same group.
+
+:::write whole-proof proof | Counting things, from memory
+Let a finite group $G$ act on a set $X$ that is not empty, and let $p$ be a prime. For each $x$ in $X$ let $P_x$ be a Sylow $p$-subgroup of $G$. Suppose that different $x$ have different $P_x$, and that $gP_xg^{-1} = P_{gx}$ for all $g$ and $x$. Prove that every Sylow $p$-subgroup of $G$ is $P_x$ for exactly one $x$, and that the normaliser of $P_x$ is the stabiliser of $x$.
++++ hint
+Any two Sylow $p$-subgroups are conjugate.
++++
+There is some $x$ in $X$. Let $Q$ be a Sylow $p$-subgroup of $G$. It is conjugate to $P_x$, so $Q = gP_xg^{-1} = P_{gx}$ for some $g$. So $Q$ belongs to the thing $gx$, and to no other, because different things have different subgroups.
+
+An element $g$ normalises $P_x$ exactly when $gP_xg^{-1} = P_x$. This says $P_{gx} = P_x$. As different things have different subgroups, it is the same as $gx = x$.
+:::
 
 ## Problems
 

@@ -25,11 +25,16 @@ Somebody else goes round in the order $1, 2, 4, 3$ and gets another subgroup of 
 [^squares]: ![squares]
   The three squares. Opposite to $1$ stands $3$, or $4$, or $2$.
 
-Now let $H$ be any subgroup of $S_4$ whose order is $2$, $4$ or $8$, given by someone who has never thought of a square. Is it part of the symmetries of one of the three?
+:::write guess short | A guess
+Now let $H$ be any subgroup of $S_4$ whose order is $2$, $4$ or $8$, given by someone who has never thought of a square. Is it part of the symmetries of one of the three? What could be the reason?
+:::
 
-::check check-01
+::drills which-square
 
-It always is. There are three squares, and $H$ permutes them. As three is odd, and the order of $H$ is a power of $2$, some square stays in its place. Then $H$ consists of symmetries of that square.
+It always is. There are three squares, and $H$ permutes them. As three is odd, and the order of $H$ is a power of $2$, some square [stays in its place][^kept]. Then $H$ consists of symmetries of that square.
+
+[^kept]: ![kept]
+  The group $H = \lbrace e, (1\,2) \rbrace$ moves the squares. The first two change places, up to a turn or a reflection. In the third $1$ and $2$ are opposite, and it stays.
 
 This was so short because we had the squares. In a general group there are none, only a subgroup $P$ of the right order. What could take the place of the squares?
 
@@ -47,7 +52,7 @@ So a coset $gP$ that all of $H$ leaves in place gives us a conjugate of $P$ that
 Let $P$ be a subgroup of $G$ whose index is finite and not divisible by the prime $p$. Let $H$ be a subgroup of $G$ whose order is a power of $p$. Then $H \le gPg^{-1}$ for some $g$ in $G$.
 :::
 
-::check check-02
+::drills a-place
 
 ## What follows
 
@@ -73,7 +78,7 @@ The theorem speaks only of the largest $p$-subgroups. Two smaller ones may have 
 
 [^smaller]: In $S_4$ the swap $(1\,2)$ generates a subgroup of order $2$, and so does $(1\,2)(3\,4)$. No renumbering turns one into the other.
 
-::check check-03
+::drills same-order
 
 ## How many: one orbit
 
@@ -81,7 +86,10 @@ Let $n_p$ be the number of Sylow $p$-subgroups of $G$. The group permutes them b
 
 $$n_p = [G : N_G(S)] .$$
 
-The normaliser contains $S$. So the index of $S$, which is $m$, is a multiple of the index of the normaliser. That is, $n_p$ divides $m$.
+The normaliser contains $S$. So the index of $S$, which is $m$, is a multiple of the index of the normaliser. That is, [$n_p$ divides $m$][^tower].
+
+[^tower]: ![tower]
+  From $S$ up to $G$ the index is $m$. The normaliser lies between them, and so $m$ is the product of two indices. The upper one is $n_p$.
 
 For $S_4$ and $p = 2$ this gives at most three, and we have seen three. So there are no others, and each is its own normaliser.
 
@@ -110,13 +118,15 @@ Let $G$ be a group of order $p^n m$, where $p$ does not divide $m$, and let $S$ 
 $$n_p \equiv 1 \pmod p .$$
 :::
 
-::check check-04
+::drills one-stays
 
 :::pause
 Two actions on the same set gave two facts. Which of them needed the second theorem?
 +++
 The first. To say that $n_p$ is the size of one orbit, we must know that there is only one. For the congruence it does not matter how many orbits the whole group has: $S$ acts on all the Sylow $p$-subgroups, and only $S$ stays.
 :::
+
+The congruence can also be had by counting subsets with $p^n$ elements, in the proof that Sylow subgroups exist. That proof does not compare two Sylow subgroups at all. This one does: it says which subgroup stays in its place, and one can go on and ask how large the other orbits are.
 
 ## What the two conditions leave
 
@@ -132,18 +142,38 @@ A Sylow $p$-subgroup of a finite group is normal exactly when it is the only one
 
 So every group of order $15$ has a normal subgroup of order $3$ and one of order $5$. We have not looked at a single product in the group.
 
-Often more than one number passes both conditions. For the order $12$ and the prime $3$ they leave $1$ and $4$, and [both of them occur][^both]. The theorem does not decide between them.
+Often more than one number passes both conditions. For the order $12$ and the prime $3$ [they leave $1$ and $4$][^candidates], and [both of them occur][^both]. The theorem does not decide between them.
+
+[^candidates]: ![both]
+  Above, the divisors of $4$. Below, the numbers that are $1$ modulo $3$. Only $1$ and $4$ are in both rows.
 
 [^both]: A cyclic group of order $12$ has one subgroup of order $3$. In $A_4$ there are four, one for each point that is left alone.
 
-::check check-05
+::drills what-is-left
+
+:::recall guess
+You gave a reason why $H$ belongs to one of the squares. Does your reason also work in a group in which nobody has seen squares? What takes their place?
+:::
 
 ## What to take with you
 
-- If a set has a size that $p$ does not divide, every $p$-subgroup keeps something in it. Choose the set so that this something is what you want.
+- In a finite group any two Sylow $p$-subgroups are conjugate, and every $p$-subgroup lies in one of them.
+- If a finite set has a size that $p$ does not divide, every $p$-subgroup keeps something in it. Choose the set so that this something is what you want.
 - To find a conjugate of $P$ that contains $H$, let $H$ act on the cosets of $P$.
 - One set can be used twice, with a different group acting. The whole group gave a divisor, and one Sylow subgroup gave a remainder.
 - The conditions on $n_p$ only exclude. What they leave has still to be looked at.
+
+:::write whole-proof proof | Any two are conjugate, from memory
+Let $G$ be a group of order $p^n m$, where $p$ is a prime that does not divide $m$. Let $P$ and $Q$ be two subgroups of order $p^n$. Prove that $Q = gPg^{-1}$ for some $g$ in $G$.
++++ hint
+Let $Q$ act on the left cosets of $P$. How many are there? What does it mean that a coset stays in its place?
++++
+Let $Q$ act on the set of left cosets of $P$ by $y \cdot gP = ygP$. There are $m$ of them.
+
+The order of $Q$ is a power of $p$. So the size of each orbit is a power of $p$, and it is $1$ or a multiple of $p$. If no orbit had size $1$, then $p$ would divide $m$. So some coset $gP$ stays in its place.
+
+This says that $ygP = gP$ for all $y$ in $Q$. So $g^{-1}yg \in P$, that is, $y \in gPg^{-1}$. Hence $Q$ lies in $gPg^{-1}$. Both have $p^n$ elements, and so $Q = gPg^{-1}$.
+:::
 
 ## Problems
 

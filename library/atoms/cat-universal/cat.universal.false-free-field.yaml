@@ -1,0 +1,20 @@
+id: cat.universal.false-free-field
+kind: refuted-claim
+cluster: cat-universal
+status: draft
+title: Is there a free field?
+gist: There are free groups and polynomial rings, and one may expect a field with one free element.
+body: There are a field $K$ and an element $t\in K$ such that for every field $L$ and every $l\in L$ there is exactly
+  one homomorphism of rings $h:K\to L$ with $h(1)=1$ and $h(t)=l$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Know fields.
+relations:
+- relation: contrasts-with
+  target: cat.universal.eg-questions
+  reason: For commutative rings the polynomials with integer coefficients do what is asked here.

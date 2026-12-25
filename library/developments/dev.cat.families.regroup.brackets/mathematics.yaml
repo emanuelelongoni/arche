@@ -1,0 +1,105 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Look at the shadows"'
+  claim: 'In any category with a product X x Y, for a : S -> X, b : S -> Y and h : T -> S one has <a,b> o h = <a o h, b
+    o h>.'
+  lean:
+    path: lean/Arche/Developments/Brackets/Claim1.lean
+    declaration: Arche.Developments.Brackets.Claim1.certificate
+    scope: The whole claim, for every product of X and Y in any category.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Whose triples are right?"'
+  claim: 'In any category, if X x Y and (X x Y) x Z are products, then for all a : S -> X, b : S -> Y, c : S -> Z the arrow
+    <<a,b>,c> is the only u : S -> (X x Y) x Z with the three components a, b, c. Likewise <a,<b,c>> for X x (Y x Z).'
+  lean:
+    path: lean/Arche/Developments/Brackets/Claim2.lean
+    declaration: Arche.Developments.Brackets.Claim2.certificate
+    scope: 'The whole claim: an arrow has the three components a, b, c exactly if it is the arrow named, for both ways to
+      put the brackets.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pauses "Does it matter who is first?" and "Take X = Y"
+  claim: In any category with the products in question, (1 x g) o (f x 1) = f x g = (f x 1) o (1 x g). The exchange w =
+    <q,p> of X x X is an isomorphism with p o w = q and q o w = p, and for a set X with at least two elements it is not
+    the identity.
+  lean:
+    path: lean/Arche/Developments/Brackets/Claim3.lean
+    declaration: Arche.Developments.Brackets.Claim3.certificate
+    scope: The whole claim. Also, the exchange is the only arrow w with p o w = q and q o w = p, and in sets it is not the
+      identity for any product of X and X, not only for the set of pairs.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A product of nothing"'
+  claim: In the category of the subsets of a set M, with an arrow for each inclusion, the product of any family of subsets
+    is its intersection, and for the family without members it is M. The number of elements of the product of finitely many
+    finite sets is the product of their numbers of elements, and for no sets it is 1.
+  lean:
+    path: lean/Arche/Developments/Brackets/Claim4.lean
+    declaration: Arche.Developments.Brackets.Claim4.certificate
+    scope: The whole claim, for families of subsets of any size. The number of elements is proved for the set of families
+      of elements and for every other product of the same sets.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The answer to "A multiplication without elements"
+  claim: 'For a set G, a map m : G x G -> G, a set 1 with one element and a map e : 1 -> G: m is commutative iff m o <q,p>
+    = m; associative iff m o (m x 1) = m o (1 x m) o k, where k((x,y),z) = (x,(y,z)); and the element e is neutral on both
+    sides iff m o <e o t, 1> = 1 and m o <1, e o t> = 1, where t : G -> 1 is the only map.'
+  lean:
+    path: lean/Arche/Developments/Brackets/Claim5.lean
+    declaration: Arche.Developments.Brackets.Claim5.certificate
+    scope: 'The whole claim, for every map m : G x G -> G. The equations for neutral from the left and neutral from the
+      right are also proved one by one.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The answer to "And the arrows that go out?"
+  claim: For sets with 2, 3 and 2 elements there are 64 maps X x Y -> W and 32 pairs of a map X -> W and a map Y -> W.
+  lean:
+    path: lean/Arche/Developments/Brackets/Claim6.lean
+    declaration: Arche.Developments.Brackets.Claim6.certificate
+    scope: The whole claim, for all sets with these numbers of elements. Also the 4 maps from X and the 8 maps from Y.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The answer to "A projection that reaches nothing"
+  claim: 'For sets the projection X x Y -> X reaches every element if Y is not empty; if Y is empty, it does so only if
+    X is empty. In any category, if g : X -> Y is an arrow and X x Y a product, then p o <1,g> = 1.'
+  lean:
+    path: lean/Arche/Developments/Brackets/Claim7.lean
+    declaration: Arche.Developments.Brackets.Claim7.certificate
+    scope: The whole claim. If Y is empty, the projection reaches every element exactly if X is empty.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

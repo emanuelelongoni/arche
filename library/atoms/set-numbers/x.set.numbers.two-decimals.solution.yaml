@@ -1,0 +1,61 @@
+id: x.set.numbers.two-decimals.solution
+kind: solution
+cluster: set-numbers
+status: draft
+title: Cut into ten parts again and again
+gist: Each digit says in which tenth the number lies, and what remains after k digits is at most one unit of the
+  last place.
+body: |-
+  *The answer*
+
+  The numbers with two expansions are those that have one with only zeros from some place on, except $0$ itself. For example $0.4999\ldots=0.5000\ldots$ No number has three.
+
+  *The argument*
+
+  *Step 1.* Every $x$ with $0\le x<1$ has an expansion. For $n\ge0$ let $m_n$ be the largest integer with $m_n\le10^nx$. Then $m_0=0$. From $m_n\le10^nx<m_n+1$ we get $10m_n\le10^{n+1}x<10m_n+10$, so $m_{n+1}=10m_n+d_{n+1}$ with a digit $d_{n+1}$. By induction $\frac{m_n}{10^n}=\frac{d_1}{10}+\cdots+\frac{d_n}{10^n}$. This is at most $x$, and it differs from $x$ by less than $10^{-n}$. So no smaller upper bound than $x$ is possible, and $x=0.d_1d_2\ldots$
+
+  *Step 2.* For every sequence of digits and every $k\ge0$ let $t_k$ be the number $0.d_1d_2\ldots$ minus the sum of its first $k$ terms. Then $0\le t_k\le10^{-k}$. Here $t_k=0$ holds only if $d_i=0$ for all $i>k$, and $t_k=10^{-k}$ holds only if $d_i=9$ for all $i>k$. The number $t_k$ is the least upper bound of the sums $\frac{d_{k+1}}{10^{k+1}}+\cdots+\frac{d_n}{10^n}$. Each is at least $0$. With nines in all places the sum is $10^{-k}-10^{-n}$, and this has the least upper bound $10^{-k}$. If some $d_i$ with $i>k$ is not $0$, then $t_k\ge10^{-i}>0$. If some $d_i$ with $i>k$ is not $9$, then every such sum is at most $10^{-k}-10^{-i}$, so $t_k<10^{-k}$.
+
+  *Step 3.* The two sequences give the same number exactly in the case described. Let $t_k$ and $u_k$ be the remainders after $k$ places for $d$ and for $e$. The terms before the place $k$ agree. So the numbers are equal if and only if $\frac{e_k-d_k}{10^k}=t_k-u_k$. The left side is at least $10^{-k}$, and by Step 2 the right side is at most $10^{-k}$. So equality holds if and only if $e_k-d_k=1$, $t_k=10^{-k}$ and $u_k=0$. By Step 2 this says that $d_i=9$ and $e_i=0$ for all $i>k$, and conversely such digits give these remainders. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.set.numbers.two-decimals
+requires:
+- atom: ana.line.archimedean
+  capability: apply
+  reason: A number that is at most 1/n for every n and at least 0 is 0.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $x$ with $0\le x<1$ has an expansion.
+  title: Finding the digits
+- id: s2
+  output: For every sequence of digits and every $k\ge0$ let $t_k$ be the number $0.d_1d_2\ldots$ minus the sum
+    of its first $k$ terms.
+  title: What the tail can add
+- id: s3
+  output: The two sequences give the same number exactly in the case described.
+  title: Two sequences with one value
+  after:
+  - s2
+hypotheses:
+- hypothesis: $0\le x<1$
+  used_in:
+  - s1
+- hypothesis: $k$ is the first place where $d$ and $e$ differ, and $d_k<e_k$
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Decimals.lean
+  declaration: Arche.Lessons.First.W1Numbers.Decimals.two_decimals
+  scope: 'Parts (a) and (b), with (b) as an equivalence, in Mathlib''s real numbers; the value is the least upper
+    bound of the sums with at least one term, and the digit d_(i+1) of the text has the index i. Also the answer:
+    of two different expansions of one number one ends in nines and the other one in zeros. The three steps are
+    those of the prose, with the remainders after k places. The numerical example 0.4999… = 0.5000… is not stated
+    separately.'

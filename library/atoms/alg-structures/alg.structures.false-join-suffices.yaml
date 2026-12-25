@@ -1,0 +1,17 @@
+id: alg.structures.false-join-suffices
+kind: refuted-claim
+cluster: alg-structures
+status: draft
+title: Is it enough that two congruences together generate everything?
+gist: For a product decomposition it might suffice that no congruence except the largest contains both.
+body: Let $\alpha$ and $\beta$ be congruences on an algebra $A$ such that $\alpha\cap\beta$ is equality and the
+  only congruence that contains both $\alpha$ and $\beta$ is $A\times A$. Then $a\mapsto([a]_\alpha,[a]_\beta)$
+  is an isomorphism $A\cong A/\alpha\times A/\beta$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.structures.two-factors
+  capability: recognise
+  reason: The claim replaces the condition for surjectivity by a weaker one.

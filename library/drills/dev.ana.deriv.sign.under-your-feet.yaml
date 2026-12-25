@@ -1,0 +1,222 @@
+owner: dev.ana.deriv.sign.under-your-feet
+piles:
+- name: sign
+  title: On the whole interval
+  show: 3
+  place: after "needs no slope at all"
+  note: '*Turn the question into one about a slope.* If two things are compared, which function should be $0$, or nowhere
+    negative? And before you use a theorem, check each of its hypotheses. If one fails, look for an example in which the
+    conclusion fails too.'
+  items:
+  - id: dev.ana.deriv.sign.under-your-feet/must-be-constant
+    marks: {purpose: where-does-level-mean-constant, capability: recognise, about: [ana.deriv.sign], needs: [], world: numbers,
+      load: 2, belief: Slope zero always means constant.}
+    form: choice
+    many: true
+    question: A function has the slope $0$ at every point of the set on which it is defined. For which sets of real numbers
+      does it follow that the function is constant?
+    options:
+    - all $x \ne 0$
+    - all $x$
+    - all fractions between $5$ and $6$
+    - all $x$ with $5 < x < 6$
+    notes:
+    - Look at the two sides of $0$.
+    - ''
+    - Where could a jump hide?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: On an interval it follows, and the whole line is one. On the numbers different from $0$ one can take $0$
+      on the left and $1$ on the right. On the fractions between $5$ and $6$ one can take $0$ if $x^2 < 30$ and $1$ if $x^2
+      > 30$. No fraction has the square $30$, so nobody meets the step.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.must_be_constant
+      scope: 'It follows for the whole line and for 5 < x < 6, and not for the numbers different from 0, nor for the fractions
+        between 5 and 6. The slope is taken over the points of the set. Also proved: it follows on every interval, no fraction
+        has the square 30, and the two functions of the explanation have the slope 0 everywhere and two values.'
+  - id: dev.ana.deriv.sign.under-your-feet/largest-gap
+    marks: {purpose: prove-an-inequality-by-slopes, capability: apply, about: [ana.deriv.sign], needs: [], world: numbers,
+      load: 2, belief: Where the slope is zero one has found the answer without looking at the sign.}
+    form: numbers
+    question: For $x > 0$ look at $d(x) = x - \ln x$, where $\ln x$ has the slope $\frac1x$. At which $x$ is $d(x)$ smallest,
+      and what is its value there?
+    rows:
+    - the place $x$
+    - the value $d(x)$
+    answer:
+    - 1
+    - 1
+    explanation: The slope is $1 - \frac1x$. It is negative for $x < 1$ and positive for $x > 1$. So $d$ falls until $1$
+      and rises from there, and its smallest value is $d(1) = 1 - 0 = 1$. So $\ln x \le x - 1$ for all $x > 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.largest_gap
+      scope: 'Among all x > 0 the difference x - ln x is smallest at 1 and only there, with the value 1. Also proved: the
+        slope 1 - 1/x and its sign, that the function falls until 1 and rises from there, and ln x ≤ x - 1.'
+  - id: dev.ana.deriv.sign.under-your-feet/which-bend-upwards
+    marks: {purpose: recognise-convex, capability: recognise, about: [ana.deriv.convex], needs: [], world: numbers, load: 2,
+      belief: A function that always rises bends upwards.}
+    form: choice
+    many: true
+    question: Which of these functions are convex on the whole line, that is, no chord lies below the graph at any place
+      between its ends?
+    options:
+    - $x^4$
+    - $x^3$
+    - $x^2 + \sin x$
+    - $\sin x$
+    notes:
+    - ''
+    - Look at the slope for negative $x$.
+    - What is the slope of the slope?
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: The slope of $x^4$ is $4x^3$ and never falls. The slope of $x^2 + \sin x$ is $2x + \cos x$, and its slope
+      $2 - \sin x$ is positive. For $x^3$ the slope $3x^2$ falls until $0$. The slope of $\sin x$ is $\cos x$ and goes up
+      and down.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.which_bend_upwards
+      scope: 'x⁴ and x² + sin x are convex on the whole line in the sense of the question, x³ and sin x are not. Also proved:
+        the slopes that the explanation names, that 4x³ never falls, that 2 - sin x is positive, that 3x² falls until 0,
+        and that cos x neither always rises nor always falls.'
+- name: point
+  title: At one point
+  show: 3
+  place: after "and they are slopes of $f$"
+  note: '*What does the hypothesis compare?* Before you answer, say which points each claim speaks about. And ask where
+    you know the value or the sign of the slope: at one point only, or at every point of an interval?'
+  items:
+  - id: dev.ana.deriv.sign.under-your-feet/positive-at-zero
+    marks: {purpose: what-one-slope-says, capability: recognise, about: [ana.deriv.sign], needs: [], world: numbers, load: 3,
+      belief: A positive slope at a point means that the function rises around it.}
+    form: choice
+    many: true
+    question: A function $f$ on the line has a slope at every point, $f(0) = 0$ and $f'(0) = 1$. What is certain?
+    options:
+    - There is $\delta > 0$ with $f(x) > 0$ for $0 < x < \delta$.
+    - There is $\delta > 0$ such that $f$ rises for $0 \le x < \delta$.
+    - There is $\delta > 0$ with $f'(x) > 0$ for $0 < x < \delta$.
+    - There is $\delta > 0$ with $f(x) > \frac x2$ for $0 < x < \delta$.
+    notes:
+    - ''
+    - Does the slope at $0$ compare two points on the right?
+    - Need the slope be continuous?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'Near $0$ the quotient $\frac{f(x)}x$ is close to $1$, so $f(x) > 0$ for small $x > 0$, and even $f(x)
+      > \frac x2$. But the function need not rise for $0 \le x < \delta$, however small $\delta$ is. An example is $x +
+      2x^2\sin\frac1x$, with the value $0$ at $0$: on the right, as close to $0$ as one likes, there are points with the
+      slope $-1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.positive_at_zero
+      scope: 'For every function with a slope at every point, f(0) = 0 and f''(0) = 1 the first and the last statement hold.
+        The function x + 2x² sin(1/x) refutes the second and the third: it rises on no interval 0 < x < δ, so on no interval
+        0 ≤ x < δ, and in each its slope is -1 somewhere. Also proved: f(x)/x goes to 1.'
+  - id: dev.ana.deriv.sign.under-your-feet/which-can-be-slopes
+    marks: {purpose: can-this-be-a-slope, capability: recognise, about: [ana.deriv.darboux], needs: [], world: numbers,
+      load: 3, belief: Only continuous functions are slopes.}
+    form: choice
+    many: true
+    question: Which of these functions on the line are the slope of some function at every point?
+    options:
+    - $0$ for $x < 0$, and $1$ for $x \ge 0$
+    - $|x|$
+    - $2x\sin\frac1x - \cos\frac1x$ for $x \ne 0$, and $0$ at $0$
+    - $1$ at $0$, and $0$ elsewhere
+    notes:
+    - Which values are skipped?
+    - Try $\frac12x|x|$.
+    - Which function has this slope for $x \ne 0$?
+    - Which values are skipped?
+    answer:
+    - 1
+    - 2
+    explanation: A slope skips no value on an interval. The first jumps from $0$ to $1$, and the last takes the value $1$
+      only at $0$ and is $0$ elsewhere. So they skip the values between. The second is continuous, and it is the slope of
+      $\frac12x|x|$. The third is the slope of $x^2\sin\frac1x$ with the value $0$ at $0$. It is not continuous, but this
+      does not matter.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.which_can_be_slopes
+      scope: '|x| and the third function are slopes, the first and the last are not. Also proved: a slope skips no value
+        on an interval, the first and the last function skip every value between 0 and 1, |x| is the slope of x|x|/2, and
+        the third function is the slope of x² sin(1/x) (0 at 0) and is not continuous at 0.'
+  - id: dev.ana.deriv.sign.under-your-feet/never-zero
+    marks: {purpose: one-sign-everywhere, capability: explain, about: [ana.deriv.darboux, ana.deriv.sign], needs: [], world: numbers,
+      load: 3, belief: One must also know that the slope is continuous.}
+    form: yesno
+    question: A function on an interval has a slope at every point, and the slope is never $0$. Must the function rise on
+      the whole interval or fall on the whole interval?
+    answer: true
+    explanation: If the slope were positive at one point and negative at another, it would be $0$ at a point between them,
+      since a slope skips no value. So it has one sign everywhere, and the function rises or falls on the whole interval.
+      It is not needed that the slope is continuous.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.never_zero
+      scope: 'Yes, for every interval, with or without its ends, with one-sided slopes at the ends that belong to it. Also
+        proved: between a point with a positive and a point with a negative slope there is one with the slope 0, the slope
+        has one sign everywhere, and there is a slope that is always positive and not continuous.'
+- name: speed
+  title: Bounds for the way
+  show: 2
+  place: after "On a line without gaps there is none"
+  note: '*What is known about the velocity: its size, or its direction?* A bound for its size, together with the time, gives
+    a bound for the distance between two positions. For a question about a direction, look at one coordinate alone.'
+  items:
+  - id: dev.ana.deriv.sign.under-your-feet/how-far-from-home
+    marks: {purpose: bound-the-way, capability: apply, about: [ana.deriv.mean-inequality], needs: [], world: motions, load: 2,
+      belief: For a curved way one cannot say anything.}
+    form: numbers
+    question: A drone flies in space. Its speed is at most $3$ metres a second during the first $10$ seconds and at most
+      $5$ metres a second during the next $4$. We want to be sure that it is not farther than $d$ metres from its start.
+      What is the smallest such $d$ after $10$ seconds, and after $14$?
+    rows:
+    - after $10$ seconds
+    - after $14$ seconds
+    answer:
+    - 30
+    - 50
+    explanation: The distance between two positions is at most the bound for the speed times the time. After $10$ seconds
+      this is $30$. In the next $4$ seconds at most $20$ are added. No smaller numbers will do. A drone that flies straight
+      on, almost always with the largest speed allowed, comes as close to them as one likes.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.how_far_from_home
+      scope: '30 and 50 are the smallest d for flights in space that are continuous, with a velocity at every moment between
+        0 and 10 and between 10 and 14 seconds. They are also the smallest if the drone must start at rest and change its
+        velocity continuously: then a straight flight with the largest speed allowed, except for a time as short as one
+        likes, comes as close to both as one likes. If the speed may change at once, one straight flight reaches both.'
+  - id: dev.ana.deriv.sign.under-your-feet/back-home
+    marks: {purpose: one-coordinate-at-a-time, capability: apply, about: [ana.deriv.mean-value], needs: [], world: motions,
+      load: 3, belief: For a motion in the plane the theorem on slopes says nothing at all.}
+    form: yesno
+    question: A point moves in the plane, with a velocity at every moment, and after some time it is back at its start.
+      Must its velocity be horizontal (parallel to the first axis), or $0$, at some moment between the start and the return?
+    answer: true
+    explanation: The height of the point, its second coordinate, comes back to its first value. So at some moment between
+      its slope is $0$, and then the velocity is horizontal or $0$. The same is true for every other direction. But the
+      moments may be different ones, and so there need not be a moment at which the velocity is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.back_home
+      scope: Yes, for every motion in the plane that is continuous from the start to the return and has a velocity at every
+        moment between; the plane is the plane of the complex numbers. The same is proved for every other direction. Once
+        round a circle the slope of each coordinate is 0 at some moment between, and at no moment are both 0.

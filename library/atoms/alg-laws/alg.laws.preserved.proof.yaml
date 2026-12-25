@@ -1,0 +1,66 @@
+id: alg.laws.preserved.proof
+kind: proof
+cluster: alg-laws
+status: draft
+title: Move the values, not the law
+gist: Values in a subalgebra are values in the whole, values in an image can be lifted, and values in a product
+  are computed in each factor.
+body: |-
+  *The argument*
+
+  *Step 1.* The identity $t\approx t'$ holds in $A$ exactly if $h(t)=h(t')$ for all homomorphisms $h:T(X)\to A$. These homomorphisms are the evaluations $t\mapsto t(a)$ for the maps $a:X\to A$.
+
+  *Step 2.* If the identity holds in $A$, it holds in each subalgebra $U$. A map $a:X\to U$ is also a map to $A$, and the value of a term at $a$ is the same in $U$ as in $A$.
+
+  *Step 3.* If the identity holds in $A$ and $f:A\to B$ is a surjective homomorphism, it holds in $B$. Let $b:X\to B$. For each $x$ choose $a(x)\in A$ with $f(a(x))=b(x)$. Then $t(b)=f(t(a))=f(t'(a))=t'(b)$.
+
+  *Step 4.* The identity holds in $\prod A_i$ if it holds in all $A_i$, and conversely if no $A_i$ is empty. The component $i$ of $t(a)$ is $t(p_ia)$, because the projection $p_i$ is a homomorphism. So the first claim is clear. If no $A_i$ is empty, then, by the axiom of choice, each $p_i$ is surjective, and Step 3 applies. $\blacksquare$
+
+  *Remarks*
+
+  If one factor is empty, the product is empty and satisfies all identities with at least one variable, whatever the other factors do.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.laws.preserved
+requires:
+- atom: alg.universal.variety
+  capability: apply
+  reason: Homomorphisms on the algebra of terms are the evaluations, and homomorphisms respect terms.
+- atom: alg.structures.product
+  capability: apply
+  reason: The projections of a product are homomorphisms.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The identity $t\approx t'$ holds in $A$ exactly if $h(t)=h(t')$ for all homomorphisms $h:T(X)\to A$.
+  title: Homomorphisms are evaluations
+- id: s2
+  output: If the identity holds in $A$, it holds in each subalgebra $U$.
+  title: Subalgebras
+- id: s3
+  output: If the identity holds in $A$ and $f:A\to B$ is a surjective homomorphism, it holds in $B$.
+  title: Images
+- id: s4
+  output: The identity holds in $\prod A_i$ if it holds in all $A_i$, and conversely if no $A_i$ is empty.
+  title: Products
+hypotheses:
+- hypothesis: the homomorphism onto B is surjective
+  used_in:
+  - s3
+- hypothesis: no factor is empty, for the converse in (c)
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W2Laws/Preserved.lean
+  declaration: Arche.Lessons.First.W2Laws.Preserved.preserved
+  scope: 'All parts (a), (b) and (c), for an arbitrary signature, set of variables and index set, by the four steps
+    of the prose: homomorphisms on terms are evaluations, values in a subalgebra, lifted values for an image, and
+    values in each component of a product, with the converse through the surjective projections. The remark on an
+    empty factor is the separate theorem empty_factor; there "at least one variable" means that the set X of variables
+    is not empty.'

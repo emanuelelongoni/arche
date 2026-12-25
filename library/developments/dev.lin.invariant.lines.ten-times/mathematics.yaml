@@ -1,0 +1,103 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Two lines are enough"
+  claim: There is exactly one linear map T of the real plane with T(1,-2) = (2,-4) and T(1,1) = (5,5). Its matrix is (4 1; 2 3), T(1,0) = (4,2), and T^10(1,0)
+    = (6510758, 6509734). For every vector v = a(1,1) + b(1,-2), the vectors 5^(-k) T^k v tend to a(1,1).
+  lean:
+    path: lean/Arche/Developments/TenTimes/Claim1.lean
+    declaration: Arche.Developments.TenTimes.Claim1.certificate
+    scope: The whole claim, on the real plane of pairs. It is also shown that every vector is a(1,1) + b(1,-2) for some a and b, and that T^k multiplies
+      the two parts by 5^k and 2^k. The page's phrase that the direction of greatest stretching wins is not part of this.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"First the numbers", the example'
+  claim: The matrix (4 1; 2 3) over the real numbers has exactly the eigenvalues 5 and 2; the eigenvectors for 5 are the multiples of (1,1) other than 0,
+    those for 2 the multiples of (1,-2) other than 0.
+  lean:
+    path: lean/Arche/Developments/TenTimes/Claim2.lean
+    declaration: Arche.Developments.TenTimes.Claim2.certificate
+    scope: The whole claim, for the operator of the matrix on real columns. An eigenvector is a vector other than 0, as on the page.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"First the numbers", multiplication by t'
+  claim: On the polynomials K[t] over a field, multiplication by t is not surjective and has no eigenvector.
+  lean:
+    path: lean/Arche/Developments/TenTimes/Claim3.lean
+    declaration: Arche.Developments.TenTimes.Claim3.certificate
+    scope: The whole claim, for every field. It is shown that the polynomial 1 is not reached and that no number has an eigenvector.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Different numbers, independent vectors"'
+  claim: If an operator on a space of finite dimension n has n different eigenvalues, there is a basis of eigenvectors.
+  lean:
+    path: lean/Arche/Developments/TenTimes/Claim4.lean
+    declaration: Arche.Developments.TenTimes.Claim4.certificate
+    scope: The whole claim, for every field and every finite n. The basis vectors belong to the n given eigenvalues, one to each. It is also shown that
+      any choice of one eigenvector for each of the n eigenvalues is a basis.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Two tanks"
+  claim: For the operator (x,y) -> (4x/5 + 2y/5, x/5 + 3y/5) on the real plane, (2,1) is an eigenvector for 1 and (1,-1) for 2/5, and these are all eigenvalues.
+    n times applied to (90,0) it gives (60 + 30 (2/5)^n, 30 - 30 (2/5)^n), and for every (x,y) with x + y = 90 the results tend to (60,30).
+  lean:
+    path: lean/Arche/Developments/TenTimes/Claim5.lean
+    declaration: Arche.Developments.TenTimes.Claim5.certificate
+    scope: The whole claim, for all real x and y with x + y = 90, negative ones included. That the formula describes the water in the tanks is a matter
+      of modelling and is not proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Functions that the derivative keeps"
+  claim: If f is a differentiable real function with f' = c f, then f(x) = f(0) e^(cx). For each m the functions e^x, ..., e^(mx) are linearly independent
+    over the real numbers, and so are sin x, ..., sin(mx).
+  lean:
+    path: lean/Arche/Developments/TenTimes/Claim6.lean
+    declaration: Arche.Developments.TenTimes.Claim6.certificate
+    scope: The whole claim. The first part assumes only that f is differentiable everywhere, with derivative c f. The independence is that of functions
+      on the whole real line, for every m; it is proved with the derivative and the second derivative on the space of smooth functions.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Operators that respect each other"
+  claim: Let ST = TS for operators on a vector space over a field, and T v = c v. Then T(Sv) = c Sv. If all solutions u of T u = c u are multiples of v,
+    and v is not 0, then S v is a multiple of v. A real 2 by 2 matrix that does not change if its rows and then its columns are exchanged has the form (a
+    b; b a), with (1,1) and (1,-1) as eigenvectors for a + b and a - b.
+  lean:
+    path: lean/Arche/Developments/TenTimes/Claim7.lean
+    declaration: Arche.Developments.TenTimes.Claim7.certificate
+    scope: The whole claim, the first two parts for every field and every dimension. The matrix is real and 2 by 2. That (1,1) and (1,-1) are eigenvectors
+      is shown for every matrix (a b; b a); that there are no further ones is not claimed (it is false for b = 0).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

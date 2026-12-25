@@ -4,6 +4,218 @@
 
 A turntable. It has few theorems of its own at the start; other trees are placed on it and turned.
 
+## First words
+
+Categories, functors and universal properties, from the beginning.
+
+<a id="through-maps"></a>
+
+### What can be seen of a thing through its maps?
+
+Nothing that differs between isomorphic things. And if all maps into a thing are known, with their composition, then so is the thing, up to isomorphism. A category keeps the things, the maps between them and how maps are composed, and forgets what the things are made of. Being the same becomes a statement about maps: there is one that can be undone. Injective and surjective become statements about cancelling, which agree with the old ones for sets and not everywhere. A thing with only its maps to itself is a monoid, and a group if each of them can be undone.
+
+*What belongs here.* A reading belongs if it needs no more than objects, arrows and composition, and shows what a familiar notion becomes in this language. Maps between categories belong to the next inquiry, and objects described by a best map belong to the one after it.
+
+1. **What must maps do before one can reason with nothing else?** **Exists:** `dev.cat.products.arrows.one-after-another`. 5 atoms.
+   - *Answer:* They must have ends, one must be able to put them after one another without brackets mattering, and each thing needs a map that changes nothing. That is a category. For sets with structure two checks are enough, and most subjects begin with such a category. But the arrows may also be matrices, relations or the comparisons of an order. How arrows are composed is part of the data and cannot be read off a list of arrows.
+   - *Opening:* A birthday takes 2 cakes and 1 loaf, a cake takes 3 eggs and a loaf 1. How many eggs does a birthday take? Whoever answers has multiplied rows by columns, a rule that nobody would guess. It says which one table does the work of two, one after the other.
+   - *Afterwards the reader can* decide whether given objects and arrows form a category, and name the condition that fails if they do not
+   - *Afterwards the reader can* turn an order into a category, and say what its composition and identities are
+   - *Afterwards the reader can* give two categories with the same objects, arrows and identities that differ in one composite
+   - *Afterwards the reader can* prove that an object has only one identity arrow
+   - *Needs* [What do adding, shuffling and turning have in common?](groups.md#group-laws): Composition of maps, and what a neutral element does.
+   - *Helped by* [What does an isomorphism keep?](groups.md#homs): Homomorphisms, the arrows of the most used example.
+   - *Leads to* [What must a construction do to maps?](#same-everywhere): Maps between categories.
+   - *Leads to* [Why does every road lead to the same reduced matrix?](linear.md#elimination): An invertible matrix is an isomorphism between two numbers.
+   - *Leads to* [What is a group, seen from further away?](#through-maps): What is a category with a single object?
+   - *For the writer:* Facts from elsewhere that the page may use: functions between sets and their composition, what a homomorphism of groups is, and that a matrix acts on columns. For matrices take real numbers. The atom allows a commutative ring, a word that belongs to rings. Relations are composed through a middle element. The picture: three columns of points joined by lines, where a way through the middle column gives one line of the composite. Problems: x.cat.maps.is-it-a-category, and x.cat.group.one-object as a first look ahead, for which the word monoid is defined here. Of the statement on concrete categories the page shows only the first part. The other parts speak of functors, which come in the next inquiry. Leave the size of the collection of objects to one sentence with a link to the inquiry on size.
+2. **When are two things the same?** **Exists:** `dev.cat.iso.concrete.there-and-back`. 5 atoms.
+   - *Answer:* When an arrow between them can be undone on both sides. For sets and groups a bijective arrow is enough. For spaces and orders it is not, because the inverse function need not be allowed. A round trip that ends well in one direction only proves less.
+   - *Opening:* Send the divisors 1, 2, 3, 6 of 6 to the divisors 1, 2, 4, 8 of 8. Every divisor is reached once, and whatever divides goes to what divides. Are the two orders the same? The way back sends 2 and 4 to 2 and 3. Can this happen to groups?
+   - *Afterwards the reader can* prove that an arrow with a left inverse and a right inverse is an isomorphism, and that the inverse is unique
+   - *Afterwards the reader can* decide whether a bijective arrow is an isomorphism in a given category of sets with structure
+   - *Afterwards the reader can* explain why homomorphisms need no condition on the inverse, and continuous maps do
+   - *Afterwards the reader can* find an arrow with a left inverse that is not an isomorphism
+   - *Needs* [What must maps do before one can reason with nothing else?](#through-maps): Composition and identities, in which the definition is written.
+   - *Helped by* [What does an isomorphism keep?](groups.md#homs): The case of groups, with what an isomorphism keeps.
+   - *Helped by* [What is left of distance when only the open sets are kept?](topology.md#opens): Continuous maps, for the example of the circle.
+   - *Leads to* [What is a group, seen from further away?](#through-maps): The isomorphisms between two isomorphic objects are as many as the symmetries of either. None of them is the first.
+   - *Leads to* [Can one see without elements that a map is injective?](#through-maps): An isomorphism can be cancelled on both sides. Is the converse true?
+   - *For the writer:* The opening is part 3 of cat.cancel.unbalanced-functions. The page may show the wrapped interval and prove the refuted claim with the two topologies on two points, which needs nothing but the definition of continuous. The picture: the interval wound round the circle, with a small arc through the joint whose inverse image falls into two pieces. The tempting argument for spaces breaks where the inverse function is said to be continuous because it is a function. For groups that step is a computation: $f(r(a)r(b))=ab$. If the wrapped interval is shown, say first which subsets of the interval and of the circle are open. Problems: x.cat.maps.two-out-of-six, and part (b) of x.cat.iso.composites-and-one-sided-inverses. Part (a) is proved on the page. The words vector space and linear occur in one example, which may be left out.
+3. **Can one see without elements that a map is injective?** **Exists:** `dev.cat.cancel.iso-criteria.what-decides`. 9 atoms.
+   - *Answer:* Among sets, yes: injective functions are those that can be cancelled when they come last, and surjective ones those that can be cancelled when they come first. The two definitions are one definition read in both directions, and this is the first duality. In other categories cancelling is its own notion. The whole numbers among the fractions can be cancelled on both sides although they are not all of them. For groups epic still means surjective, but this needs a construction.
+   - *Opening:* Send each positive fraction to an element of a group, so that products go to products. The values at $1,2,3,\ldots$ decide all others, since the value at $\frac12$ must undo the value at $2$. So the inclusion of the whole numbers behaves like a surjective map, and it misses almost everything.
+   - *Afterwards the reader can* prove that monic means injective and epic means surjective for sets
+   - *Afterwards the reader can* decide which arrow of a composite inherits monic, and which inherits epic
+   - *Afterwards the reader can* pass from a statement to its dual by reversing arrows, and say what that proves
+   - *Afterwards the reader can* give arrows that are monic and epic and not isomorphisms
+   - *Needs* [When are two things the same?](#through-maps): Isomorphisms, with which cancelling is compared.
+   - *Helped by* [What must maps do before one can reason with nothing else?](#through-maps): The words monoid and concrete category.
+   - *Leads to* [What does turning all the arrows round prove?](#forgetting): The exchange of monic and epic, made into a principle.
+   - *Leads to* [Do all the maps into a thing together determine it?](#through-maps): Cancelling tests two arrows at a time. What do all arrows together know?
+   - *For the writer:* Nine statements, but the page proves only four. The statement on epimorphisms of groups is quoted with its idea (let the group move the cosets of the image and leave one more point fixed, and compare with the same action after that point and the coset of the neutral element are exchanged) and a link, because its proof is a page of its own. Name duality here as an idea that returns with dual spaces, annihilators and polarities, and say that this one is exact: each proof in all categories has a mirror image. Of a monoid recall that it is like a group, but inverses are not required. The proof on isomorphisms uses the statement cat.cancel.loop. It is the dual of the one on retractions, so state it in the text as the first use of duality. A section goes from the target back to the source; keep the letter $s$ for the arrow that comes first. The picture: a fork of two parallel arrows before $f$, and the same picture in a mirror. The tempting argument for the first refuted claim breaks where a function that differs only outside the image is taken: in the category of monoids it is not an arrow. Problems: x.cat.cancel.epic-rules and x.cat.cancel.even-integers.
+4. **Do all the maps into a thing together determine it?** **Exists:** `dev.cat.maps.known-by-maps.ask-the-identity`. 4 atoms.
+   - *Answer:* Yes, up to isomorphism, if one knows not only the maps but also how they are composed. A matching of the maps that respects composition comes from exactly one isomorphism, the partner of the identity. If one knows only how many maps there are from each object, two objects that are not isomorphic may agree. Finite groups are a case where counting is enough after all.
+   - *Opening:* A group with eight elements is hidden. You name groups, and are told how many homomorphisms go from each of them to the hidden one. From the integers there are eight, from the group with two elements there are six. That decides it. Can one always win, and from where does one have to look?
+   - *Afterwards the reader can* build the isomorphism from a matching of maps, by asking for the image of the identity
+   - *Afterwards the reader can* tell a matching that respects composition from a mere count
+   - *Afterwards the reader can* say why one entry of the matching, the one at the identity, gives all the others
+   - *Needs* [When are two things the same?](#through-maps): The conclusion is an isomorphism.
+   - *Helped by* [Can one see without elements that a map is injective?](#through-maps): The language of testing an arrow by arrows put before it.
+   - *Helped by* [What are all the homomorphisms out of a cyclic group?](groups.md#homs): The maps from the integers into a group are its elements.
+   - *Leads to* [Why does knowing all maps out of an object mean knowing the object?](#arrows-first): The same argument for every functor to sets. This is Yoneda's lemma.
+   - *Leads to* [What does a product know of its factors?](#uniqueness): A product is described by the maps into it, and this theorem says why that is enough.
+   - *Leads to* [May a common factor be cancelled?](groups.md#direct): Counting homomorphisms decides that a common finite factor may be cancelled.
+   - *For the writer:* The proof of the theorem on counts is not given here. It stands with products of groups, and the page says only that it counts injective homomorphisms. The picture: an object in the middle, arrows arriving from all sides, and the loop of the identity drawn heavily. The tempting argument for the refuted claim breaks at one place: from equal numbers one may choose a bijection for each $X$, but the chosen bijections need not respect composition, so the arrow that belongs to the identity need not have an inverse. The hypothesis that all counts are finite makes the claim weaker and it still fails. Problem: x.cat.maps.matchings.
+5. **What is a group, seen from further away?** **Exists:** `dev.cat.maps.isomorphisms-torsor.which-does-nothing`. 5 atoms.
+   - *Answer:* A category with one object, in which every arrow can be undone. With several objects the same condition gives a groupoid: the objects are things of one kind, the arrows all the ways to match them. The ways to match two isomorphic things are a torsor under the symmetries of either. An action of a group gives such a groupoid, with the orbits as classes of isomorphic points and the stabilisers as symmetries.
+   - *Opening:* Three cups fit on three saucers in six ways. Three cups can also change places in six ways. One of the changes of place does nothing. Which of the ways to put cups on saucers does nothing?
+   - *Afterwards the reader can* read a monoid as a category with one object, and a group as one in which every arrow is an isomorphism
+   - *Afterwards the reader can* find all isomorphisms between two things from one of them, and count them
+   - *Afterwards the reader can* translate orbit, stabiliser and coset into the language of a groupoid
+   - *Afterwards the reader can* explain why isomorphic things have isomorphic groups of symmetries, and why the converse fails
+   - *Needs* [When are two things the same?](#through-maps): Isomorphisms, their composites and inverses.
+   - *Needs* [Why are the fibres of an orbit map cosets?](groups.md#fibres): Orbits, stabilisers and the coset of all elements that carry one point to another.
+   - *Helped by* [What can one do with points when none of them is zero?](geometry.md#affine): Torsors, met there with points and shifts.
+   - *Helped by* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): A group that has forgotten its identity.
+   - *Leads to* [How do coverings match subgroups?](topology.md#coverings): The paths in a space, up to homotopy, form a groupoid. Its groups of symmetries are the fundamental groups, and a path from one base point to another gives a matching of their groups.
+   - *Leads to* [What does one gain by choosing a point in every coset?](groups.md#fibres): In the groupoid of an action, choosing one arrow from a fixed point to each point of its orbit is choosing an element in every coset of the stabiliser.
+   - *Leads to* [Do all the maps into a thing together determine it?](#through-maps): With one object the theorem says which bijections of a group to itself respect multiplication from the right. They are the multiplications from the left.
+   - *For the writer:* Torsors are met here for the second time, or for the first if the reader comes from sets. Say it: a set of matchings is a group that has forgotten its identity, and choosing one matching is choosing an origin. The arrows of the category made from a group are its elements, and composition is multiplication in the same order. Write arrows as in the first reading, with the source first, and mention that the atom on the action groupoid writes its triples with the target first. The picture: two sets of three points with the six matchings, and beside it the action groupoid of $S_3$ on three points, three dots with two loops at each and two arrows from each dot to each other one, $18$ arrows in all. The tempting argument in the refuted claim breaks where an arrow between two objects is wanted and only a map between two groups is there. State that finite sets with at least one element are an exception. Problems: x.cat.maps.count-arrows, x.cat.group.one-object.
+
+<a id="same-everywhere"></a>
+
+### When is a construction the same everywhere?
+
+When it agrees with all maps. A construction that can be applied to maps as well as to things, and keeps composition and identities, is a functor. Two constructions are the same if there are isomorphisms between their results that fit together with every map. A choice made for each thing separately usually fails this test. A finite set has as many linear orders as rearrangements, and yet the two are not the same construction. Two categories are the same if one can go there and back up to such isomorphisms, even if one of them has far fewer objects.
+
+*What belongs here.* A reading belongs if it asks what a construction does to maps. How an object is found by a best map belongs to the next inquiry, and adjoint functors and functors represented by an object belong to later ones.
+
+1. **What must a construction do to maps?** **Exists:** `dev.cat.natural.preserves.through-and-back`. 6 atoms.
+   - *Answer:* It must send each map to a map between the results, composites to composites, and identities to identities. Then it keeps every equation between composites, so it keeps isomorphisms and round trips. Making a group abelian is a functor. Taking the centre is not, whatever one tries. A functor may still lose what is not an equation: an injective homomorphism can become trivial.
+   - *Opening:* Take a group with two elements, put it into the group of all rearrangements of three letters, and come back by the sign. Nothing has happened to it. Its centre has two elements. Where were they on the way?
+   - *Afterwards the reader can* check that a rule on objects and arrows is a functor, and name the law that fails if it is not
+   - *Afterwards the reader can* prove that no functor has given values on objects, by one well chosen arrow or composite
+   - *Afterwards the reader can* decide which properties of an arrow survive every functor, and which can be read back from the image under a faithful one
+   - *Afterwards the reader can* read a homomorphism, an action and a monotone map as functors
+   - *Needs* [When are two things the same?](#through-maps): Isomorphisms and one-sided inverses, which functors keep.
+   - *Needs* [What is a group, seen from further away?](#through-maps): Groups as categories with one object.
+   - *Helped by* [Can one see without elements that a map is injective?](#through-maps): Monic arrows, which functors may lose.
+   - *Leads to* [What can a functor prove about spaces?](#same-everywhere): A round trip of spaces becomes a round trip of groups. If the second is impossible, so is the first.
+   - *Leads to* [What do commutators measure?](groups.md#solvable): The largest abelian quotient, with what it measures.
+   - *For the writer:* Begin with the functor from groups to sets, cat.forget.underlying. Of the statement on abelian quotients show parts (a) and (b) here. Part (c) is about natural maps and waits for the next reading. Say what a functor is good for: if $F(A)$ and $F(B)$ are not isomorphic, then $A$ and $B$ are not, and it says something about maps that are not isomorphisms as well. With isomorphisms as the only arrows, the centre is a functor. The picture: two rows, a triangle of arrows above and its image below. The tempting argument for the centre breaks where a homomorphism is restricted to the centre: the image of a central element commutes with the image of the group, not with the whole target. For surjective homomorphisms the restriction works. Facts from elsewhere that the page may use: the sign of a permutation, the derived subgroup with the universal property of the quotient by it (grp.solvable.abelianisation-universal-property), and that $S_3$ has trivial centre and derived subgroup $A_3$. Problem: x.cat.natural.which-are-functors.
+2. **What is a rule that works for all groups alike?** **Exists:** `dev.cat.natural.power-maps.a-rule-for-everyone`. 3 atoms.
+   - *Answer:* One that agrees with all homomorphisms. Such a family of maps is a natural transformation. The condition is so strong that one can list all of them: only the powers $x\mapsto x^n$, one for each integer $n$. Two functors can give isomorphic results for every object, and still no isomorphism is natural. Rearrangements and linear orders of a finite set show it.
+   - *Opening:* Someone wants a rule that sends each element of each group to an element of the same group, and that agrees with every homomorphism. The rule may be as complicated as one likes, and may look at the whole group. How many such rules are there?
+   - *Afterwards the reader can* write the condition of naturality for one arrow and test it
+   - *Afterwards the reader can* find all natural maps out of a functor for which one object gives all elements
+   - *Afterwards the reader can* show that two functors with isomorphic values are not isomorphic, by an arrow that fixes something on one side only
+   - *Afterwards the reader can* say why the inverses of natural isomorphisms are natural without a new check
+   - *Needs* [What must a construction do to maps?](#same-everywhere): Functors, which are compared here.
+   - *Needs* [What are all the homomorphisms out of a cyclic group?](groups.md#homs): A homomorphism from the integers is the choice of one element.
+   - *Helped by* [What is a group, seen from further away?](#through-maps): Torsors, for the linear orders of a finite set.
+   - *Leads to* [Why does only the second dual come for free?](linear.md#dual): The first example in history. A vector space of finite dimension is naturally isomorphic to its second dual, and not to its first.
+   - *Leads to* [Why does knowing all maps out of an object mean knowing the object?](#arrows-first): The integers give all elements of all groups. In place of the second functor any functor to sets may stand. This is Yoneda's lemma.
+   - *Leads to* [What is a species?](combinatorics.md#generating): Constructions on finite sets that agree with bijections, counted. Linear orders and rearrangements are the first pair with equal numbers.
+   - *For the writer:* Say what naturality is and what it is not. It is a test that can be carried out: the family agrees with every arrow. A choice made separately for each object usually fails it, but not always, as the next reading shows with a connected groupoid. And a rule without any choice may fail it: send $x$ to $x$ in abelian groups and to $e$ in all others. Define linear order in the text: any two elements can be compared. The linear orders of a finite set are a torsor under its rearrangements, and a rearrangement of a set to itself has the origin that an order lacks. The Heisenberg group in the last step of the proof is given by its multiplication and needs no knowledge. The definitions cat.bidual.in (isomorphic naturally in $X$) and cat.bidual.functors (the category of functors) may be mentioned in the text. The page may leave out that step and quote part (c). From grp.actions.equivariant-map only the first paragraph is needed. The picture: a square with the two ways round it. The tempting argument for the refuted claim breaks where one isomorphism is chosen for each set: the chosen ones do not have to fit together. If the category has only identities as arrows the claim is true. Problems: x.cat.natural.square-roots and x.cat.natural.orders.
+3. **When are two categories the same?** **Exists:** `dev.cat.adjunction.equivalence.what-a-computer-misses`. 4 atoms.
+   - *Answer:* When there are functors both ways and each round trip is naturally isomorphic to doing nothing. It is not required that the round trip gives back the same object. So all real vector spaces of finite dimension are equivalent to the numbers $0,1,2,\ldots$ with matrices as arrows, and a connected groupoid is equivalent to one group. What can be said with arrows, without asking whether two objects are equal, is the same on both sides, and this gives a way to prove that two categories differ.
+   - *Opening:* There are more real vector spaces of finite dimension than fit into any set. The numbers $0,1,2,\ldots$ can be written in a list. A course in linear algebra passes from one to the other and back all the time and loses nothing. In which sense?
+   - *Afterwards the reader can* test an equivalence by three properties of one functor
+   - *Afterwards the reader can* find a smaller category equivalent to a given one, by keeping one object of each kind
+   - *Afterwards the reader can* name the choice that is needed to go back
+   - *Afterwards the reader can* show that two categories are not equivalent, by a sentence about arrows that does not mention equality of objects
+   - *Needs* [What is a rule that works for all groups alike?](#same-everywhere): Natural isomorphisms, which take the place of equality.
+   - *Needs* [What is a group, seen from further away?](#through-maps): Groupoids and automorphism groups.
+   - *Helped by* [Can one see without elements that a map is injective?](#through-maps): Monic and epic arrows and the opposite category.
+   - *Helped by* [Which measurements read off the coordinates?](linear.md#dual): Vector spaces, linear maps and bases, for one example.
+   - *Leads to* [What does turning all the arrows round prove?](#forgetting): Sets are not equivalent to their mirror image, although every theorem about all categories has a mirror image.
+   - *Leads to* [How do coverings match subgroups?](topology.md#coverings): For a connected space that is simple enough near each point, the coverings and the actions of the fundamental group are equivalent categories.
+   - *Leads to* [Which measurements read off the coordinates?](linear.md#dual): Vector spaces of finite dimension are equivalent to their own mirror image, by the dual.
+   - *For the writer:* The proof that a full, faithful and essentially surjective functor is an equivalence uses adjoints in the library. The page shows only the first two conditions, says that they are the definition by two functors, and gives the short argument: choose for each object $B$ an object $G(B)$ and an isomorphism $F(G(B))\to B$. Fullness and faithfulness say what $G$ must do to arrows. That a choice is needed for every object belongs in the text, with one sentence on collections too large to be a set. Define skeleton and full subcategory where they are used. Take real numbers as the field. The picture: islands of isomorphic objects, each drawn as a cloud, and beside it one dot for each cloud. The tempting argument for the mirror image breaks between two sentences: every theorem about all categories has a dual, but a sentence true in one category need not have a true dual there. Problem: x.cat.natural.partial. State the composition of partial functions, from cat.examples.partial-functions, beside it.
+4. **What can a functor prove about spaces?** *(bridge)* 4 atoms.
+   - *Answer:* That something does not exist. The fundamental group turns a space with a chosen point into a group and a continuous map into a homomorphism. If a disc could be pulled onto its rim with the rim fixed, the integers would pass through the trivial group and come back unchanged.
+   - *Opening:* Can a drum skin be pulled onto its rim, without a tear, so that the rim does not move? Everyone sees that it cannot. No finite number of failed attempts proves it. Two groups do: the integers, and a group with one element.
+   - *Afterwards the reader can* turn a question about continuous maps into one about homomorphisms, and say in which direction the conclusion goes
+   - *Afterwards the reader can* prove that a subspace is no retract, by comparing two groups
+   - *Afterwards the reader can* say what the functor forgets, so that equal groups prove nothing
+   - *Needs* [What must a construction do to maps?](#same-everywhere): Functors keep round trips.
+   - *Needs* [Why do loops form a group?](topology.md#loops-first): Loops, their classes and the group they form.
+   - *Leads to* [What must a construction do to maps?](#same-everywhere): The centre of a group failed by the same composite of two maps.
+   - *Leads to* [What can a turning number prove?](topology.md#loops-first): Fixed points, antipodes and other consequences.
+   - *Leads to* [How do coverings match subgroups?](topology.md#coverings): What the group knows about the space beyond this.
+   - *For the writer:* Quoted: the fundamental group of the circle is infinite cyclic, and that of the disc is trivial. Say that only the final place of each point counts, not a motion. A *retraction* of $X$ onto a subspace $A$ is a continuous map $r:X\to A$ with $r(x)=x$ on $A$, a left inverse of the inclusion as in the inquiry before this one. The two proofs of the statement on the disc in the library use degrees and a fixed point. Give the short one here from part (c) of the theorem: $i_*$ would be an injective homomorphism from the integers to a group with one element. The picture: the disc with a loop on its rim that shrinks, and below it the homomorphisms $\mathbb Z\to1\to\mathbb Z$. The tempting argument for the refuted claim breaks where injective is carried from maps to homomorphisms: the inclusion of the circle into the disc is injective. A retraction is the hypothesis that saves it. The change of the base point is the matching of two objects of a connected groupoid, and there is no first one, in a space where any two points are joined by a path. What the functor forgets: a disc and a point both have a group with one element. Problem: x.cat.natural.retracts.
+
+<a id="best-solution"></a>
+
+### What does it mean to be the best solution?
+
+That every solution comes from it, and in exactly one way. The closure of a set, the subgroup generated by some elements, the largest abelian quotient and the polynomials in one letter are best solutions of different tasks. Between two best solutions of one task there is exactly one isomorphism that respects the task, although the object alone may have many symmetries. One such object can answer a question about all groups at once. For some tasks there is no best solution, and often one well chosen example refutes every candidate.
+
+*What belongs here.* A reading belongs if it finds, compares or excludes a best solution of one task. That products leave nothing to choose is the subject of its own inquiry, which follows this one. Best solutions for every object at once are adjoint functors and belong to the inquiry on freedom.
+
+1. **What makes a solution the best one?** **Exists:** `dev.cat.universal.unique.whole-euros`. 2 atoms.
+   - *Answer:* Each other solution comes from it by exactly one map. In an ordered set this is the smallest element of a chosen kind above a given one, such as the closure of a set. In general the word is universal arrow. Two universal arrows for one task are joined by exactly one isomorphism that carries one arrow to the other. The object alone may still have symmetries: the integers can be turned round.
+   - *Opening:* The largest abelian quotient of a group, the closure of a set of points, and the free group on two letters: one is a quotient, one is a set, one consists of words. In which sentence do all three have the same definition?
+   - *Afterwards the reader can* write a construction as a universal arrow, naming the functor, the starting object and the arrow
+   - *Afterwards the reader can* prove that two universal arrows are joined by exactly one isomorphism that respects them, by looking at both round trips
+   - *Afterwards the reader can* show that every family of subsets that contains the whole set and is closed under intersections has closures, and that closures determine the family
+   - *Afterwards the reader can* say what is unique about an object with a universal property, and what is not
+   - *Needs* [What must a construction do to maps?](#same-everywhere): Functors, in which the task is written.
+   - *Needs* [When are two things the same?](#through-maps): Isomorphisms.
+   - *Helped by* [What does a set of elements generate?](groups.md#subgroups): The subgroup generated by a set, the first closure.
+   - *Helped by* [What must maps do before one can reason with nothing else?](#through-maps): Ordered sets as categories.
+   - *Helped by* [Which maps does a free group allow?](groups.md#free): Free groups, for one of the examples.
+   - *Leads to* [Which questions about all groups does one group answer?](#best-solution): A task can also be a question whose answers are elements.
+   - *Leads to* [What does a product know of its factors?](#uniqueness): The same with arrows into the best object, for two objects at once.
+   - *Leads to* [What does it mean to be free on something?](#free-forget): A best solution for every object at once. This is an adjoint functor.
+   - *Leads to* [What does any relation between two sets give?](#adjoint-order): Closures from a relation between two sets, always in pairs.
+   - *Leads to* [What is a completion?](rings.md#completion): Adding limits is the same kind of task. The universal property is a theorem there.
+   - *For the writer:* Do not use the letter $G$ for a group beside a functor $G$, and say what the derived subgroup is. Begin with closures, where uniqueness costs nothing, and let the word universal arrow come after two examples. Facts from elsewhere that the page may use: the abelianisation with its universal property (grp.solvable.abelianisation-universal-property), the free group with its universal property (grp.free.universal-property), and that intersections of subgroups are subgroups and intersections of closed sets are closed. Name the idea *universal property* here, and *closure* as its case in ordered sets. If there is a universal arrow with a given object, all of them with this object are a torsor under its symmetries, as the matchings of cups with saucers were. The picture: one arrow $u$ to the left, a fan of arrows $f$ from the same point, and one dotted arrow to the end of each. The tempting argument for the refuted claim breaks where "unique" is read without its condition: only the isomorphism that keeps $u$ is unique. Problem: x.cat.universal.closure-operators.
+2. **Which questions about all groups does one group answer?** **Exists:** `dev.cat.universal.represented.ask-one-group`. 3 atoms.
+   - *Answer:* Those whose answers are the homomorphisms from it. The integers answer "give me an element", the integers modulo $n$ answer "give me a solution of $x^n=e$", and pairs of integers answer "give me two elements that commute". One answer in the object itself is the pattern for all others, and it is called universal. The question "give me an element of finite order" has no such object.
+   - *Opening:* A question is put to every group: which pairs of your elements commute? Nobody can ask all groups. But there are a group and a pair in it from which every commuting pair in every group is copied, in one way only. Which?
+   - *Afterwards the reader can* find the object and the universal element for a question given by equations
+   - *Afterwards the reader can* pass between a universal element and a natural isomorphism
+   - *Afterwards the reader can* prove that a question has no universal element, by an example that is one step larger
+   - *Afterwards the reader can* turn the symmetries of the object into natural changes of the answers
+   - *Needs* [What makes a solution the best one?](#best-solution): Universal arrows, of which this is the case of one point.
+   - *Needs* [What is a rule that works for all groups alike?](#same-everywhere): Natural isomorphisms.
+   - *Needs* [What are all the homomorphisms out of a cyclic group?](groups.md#homs): Homomorphisms from the integers and from the integers modulo $n$.
+   - *Helped by* [What is a polynomial ring for?](rings.md#kill): Polynomials, for the question in rings.
+   - *Leads to* [Why does knowing all maps out of an object mean knowing the object?](#arrows-first): Part (b) of the theorem is Yoneda's lemma.
+   - *Leads to* [What is a polynomial ring for?](rings.md#kill): The letter $T$ is an element about which nothing is known except that it lies in a commutative ring.
+   - *Leads to* [When is there no best solution?](#best-solution): The refutation given here works again for finite groups.
+   - *For the writer:* Homomorphisms of rings send $1$ to $1$ on this page. Use one notation for the arrows out of an object, $\mathcal D(X,-)$; the older atoms write $H_X$. The commuting pairs come first and are found by the reader. The statement cat.natural.power-maps was proved in the inquiry before this one. Show it again as the case of the functor represented by the integers, without its proof. The words *representable* and *locally small* occur in the terms. For the second say only that the arrows from one object to another form a set. The picture: one group on the left with a marked pair, many groups on the right, and the marked pair sent to each commuting pair. The tempting argument for the refuted claim breaks at the change of $n$: for each $n$ there is an answering group, but no group answers for all $n$ at once. Problem: x.cat.universal.symmetries.
+3. **Where is the best solution simply the first one?** **Exists:** `dev.cat.universal.initial.write-it-once`. 3 atoms.
+   - *Answer:* In the category whose objects are the solutions. An arrow there is a map that turns one solution into another. The best solution is the initial object. So all proofs of uniqueness are one proof, given once for initial objects. With the arrows turned round the best solution is the terminal object. A product is terminal among the pairs of arrows to its two factors.
+   - *Opening:* Three proofs of uniqueness, for quotients, for free groups and for products, have the same four lines with other letters. How does one write them once, so that they need not be written again?
+   - *Afterwards the reader can* describe the category of solutions of a task, with its arrows
+   - *Afterwards the reader can* prove uniqueness for a new construction by naming the category in which it is initial
+   - *Afterwards the reader can* read a product as a universal element, and a greatest common lower bound as a product
+   - *Needs* [What makes a solution the best one?](#best-solution): Universal arrows.
+   - *Helped by* [Can one see without elements that a map is injective?](#through-maps): Initial and terminal objects.
+   - *Helped by* [Which questions about all groups does one group answer?](#best-solution): Universal elements, for the problem on products.
+   - *Leads to* [What is an end of a category?](#uniqueness): Initial and terminal objects in many categories.
+   - *Leads to* [What does a product know of its factors?](#uniqueness): Products, with the arrows into the best object.
+   - *Leads to* [How are all limits built from two?](#matching): Limits, the best solutions for whole diagrams.
+   - *Leads to* [What are slices, products and quotients of categories?](#build-cats): Other categories whose objects are arrows.
+   - *For the writer:* Short. Two steps are not in an atom and belong in the text. An isomorphism of the category of solutions is an isomorphism of the objects that keeps the arrows. And with the arrows turned round, the uniqueness of initial objects is the uniqueness of terminal ones, and so of products. For the classes of an equivalence relation, name the category of the maps from $A$ that agree on related elements. The main step is to see the category of solutions, not to prove something hard. The explanation cat.limits.universal-property holds a table of cases and may be linked at the end. For the set of classes of an equivalence relation the page may use what is known of quotients of sets. The picture: a cloud of solutions with arrows between them, and one of them from which exactly one arrow goes to each. Problem: x.cat.universal.product.
+4. **When is there no best solution?** **Exists:** `dev.cat.universal.best-quotient.no-best-clock`. 2 atoms.
+   - *Answer:* For quotients of groups there is a clear answer. Take a class that contains with a group all isomorphic ones. Every group has a best quotient in the class exactly when the class contains the subgroups and the products of its members, also infinite products and the empty one. The finite groups fail at infinite products. Among fields there is not even a free one with one generator, because a homomorphism of fields sends only zero to zero, so the generator could not go to zero in one field and to one in another.
+   - *Opening:* Every group has a largest abelian quotient. Has every group a largest finite quotient? The integers have a quotient with two elements, one with three, one with four.
+   - *Afterwards the reader can* decide for a class of groups whether all groups have best quotients in it
+   - *Afterwards the reader can* build the best quotient as an intersection of kernels
+   - *Afterwards the reader can* refute a best solution by one example that no candidate can serve
+   - *Afterwards the reader can* find the condition in a definition that is not an equation and spoils free objects
+   - *Needs* [What makes a solution the best one?](#best-solution): Universal arrows and their uniqueness.
+   - *Needs* [What does dividing out the kernel leave?](groups.md#homs): Quotients, kernels and images.
+   - *Needs* [What does a product receive, and what does it send?](groups.md#direct): Homomorphisms into a product.
+   - *Leads to* [When does a functor have an adjoint?](#free-forget): The general theorem. Products are replaced by limits, and a condition on size is added.
+   - *Leads to* [What do commutators measure?](groups.md#solvable): The best abelian quotient, described from within by commutators.
+   - *Leads to* [Why do the isomorphism theorems hold everywhere?](algebra.md#varieties): Classes that are closed under quotients too are the ones given by equations.
+   - *For the writer:* Name what the finite groups have instead: a whole system of finite quotients, whose limit is again a group. The picture: arrows from $G$ to many quotients, all of them passing through one group $G/N$ that sits inside the product. For the finite groups the product may be infinite and leave the class. The tempting argument for finite groups breaks where the intersection of all kernels is formed: each quotient is finite and the quotient by the intersection need not be. The tempting argument for fields breaks at the word "inverse": maps of rings keep equations, and "not zero" is not an equation. Say that *class* means here a collection of groups. A best quotient is a universal arrow that is surjective, and part (c) of the theorem says that for a class with all subgroups every universal arrow is. State this part, since the problem needs it. Problem: x.cat.universal.which-classes.
+
 ## Arrows
 
 Thinking with arrows only.
@@ -12,27 +224,21 @@ Thinking with arrows only.
 
 ### Is an object anything more than the arrows into it?
 
-1. **What are arrows allowed to be?** 12 atoms.
-2. **What can be cancelled?** 9 atoms.
-3. **Do points see everything?** 7 atoms.
-   - *Needs, traced:* [Which subgroups are kernels?](groups.md#homs) · [What is an end of a category?](#uniqueness)
-4. **Why does knowing all maps out of an object mean knowing the object?** 7 atoms.
+1. **Do points see everything?** 7 atoms.
+   - *Needs, traced:* [Which subgroups are kernels?](groups.md#homs)
+2. **Why does knowing all maps out of an object mean knowing the object?** 7 atoms.
 
 <a id="forgetting"></a>
 
-### What does a category forget about its objects?
+### What is seen when all arrows are turned round?
 
-1. **When are two objects the same?** 9 atoms.
-2. **When are two categories the same?** 5 atoms.
-3. **Is a group a category?** 7 atoms.
-4. **What does turning all the arrows round prove?** *(tangent)* 7 atoms.
+1. **What does turning all the arrows round prove?** *(tangent)* 8 atoms.
 
 <a id="size"></a>
 
 ### How large may a category be?
 
-1. **Which collections are too large to be sets?** 5 atoms.
-   - *Missing, definition:* A Grothendieck universe, and what each convention on size allows. cat.size proves the obstructions; the choice of convention is explained nowhere.
+1. **Which collections are too large to be sets?** 6 atoms.
 
 <a id="build-cats"></a>
 
@@ -59,17 +265,19 @@ Because it says that every competitor has exactly one arrow to the object, or fr
    - *Afterwards the reader can* find products among numbers, subsets, groups and spaces from the definition
    - *Afterwards the reader can* prove that two products are isomorphic in exactly one way that respects the projections, and say where each half of "exactly one" is used
    - *Afterwards the reader can* state the definition with all arrows reversed and find what it describes
+   - *Needs* [What must maps do before one can reason with nothing else?](#through-maps): What a category is.
+   - *Needs* [When are two things the same?](#through-maps): What an isomorphism is.
    - *Leads to* [What is an end of a category?](#uniqueness): The second proof, made into a subject of its own.
    - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Open sets are maps to a space with two points. There too a thing is known by its maps.
-   - *For the writer:* What a category and an isomorphism are is recalled in the margin and not defined again (the owner, 24 December 2026). Once the inquiry on what is seen through maps has written readings, name the one that introduces them under `needs`.
-2. **What is an end of a category?** 9 atoms.
+   - *For the writer:* What a category and an isomorphism are is recalled in the margin and not defined again (the owner, 24 December 2026).
+2. **What is an end of a category?** **Exists:** `dev.cat.quotients.initial-iso.counting-through-everything`. 9 atoms.
    - *Answer:* An object with exactly one arrow to every object, or from every object. Two such objects are isomorphic in exactly one way. In sets the ends are the empty set and the sets with one element. For groups they coincide. Rings start with the integers. An order may have no end, or many copies of one.
-   - *Opening:* From the ring of integers there is exactly one homomorphism to any ring with identity. So the integers can be found among all rings without mentioning a number.
+   - *Opening:* Name a start and a rule for the next step: Monday and the next day, or 1 and doubling. There is exactly one way from the counting numbers into this, since nought goes to the start and a step to a step. So the numbers can be told from all other things with a start and a rule, and nobody has to say what a number is.
    - *Afterwards the reader can* find the initial and terminal objects of a given category, or prove that there are none
    - *Afterwards the reader can* prove uniqueness once for all constructions of this kind
    - *Afterwards the reader can* recognise when both ends coincide, and what this gives
    - *Helped by* [What does a product know of its factors?](#uniqueness): The first object found in this way.
-3. **How does one calculate with products that nobody has built?** 9 atoms.
+3. **How does one calculate with products that nobody has built?** **Exists:** `dev.cat.families.regroup.brackets`. 9 atoms.
    - *Answer:* By comparing composites with the projections. An arrow into a product is the pair of its components, pairs are composed component by component, and two arrows are equal as soon as their components are. So the product of several factors does not depend on their order or on brackets, up to one isomorphism each time, and the product of no factors is a terminal object.
    - *Opening:* $(X \times Y) \times Z$ and $X \times (Y \times Z)$ have not one element in common, if pairs are taken literally. Everyone writes $X \times Y \times Z$. By which right?
    - *Afterwards the reader can* prove an identity between arrows into a product by checking components
@@ -77,13 +285,13 @@ Because it says that every competitor has exactly one arrow to the object, or fr
    - *Afterwards the reader can* pass from two factors to finitely many, and to none
    - *Needs* [What does a product know of its factors?](#uniqueness): The definition, and the comparison of two products.
    - *Helped by* [What is an end of a category?](#uniqueness): The product of no factors.
-4. **What does a product look like in twelve places?** *(tangent)* 9 atoms.
+4. **What does a product look like in twelve places?** *(tangent)* **Exists:** `dev.cat.product-examples.slice.twelve-places`. 9 atoms.
    - *Answer:* In sets with structure it is the set of pairs, with the structure that the projections force. In an order it is the greatest lower bound, among sentences it is "and", and over a fixed object it is the set of matching pairs. Reversed, it is the disjoint union, the least upper bound, "or" and the sum of numbers. In some categories it is missing.
    - *Opening:* "It rains and it is cold" follows from the same sentences as "it rains" and "it is cold" together. This is the definition of a product, word for word.
    - *Afterwards the reader can* compute products and sums in a new category from the definition
    - *Afterwards the reader can* show that a category lacks a product
    - *Needs* [What does a product know of its factors?](#uniqueness): The definition, which is only translated here.
-5. **What can a pair encode?** *(tangent)* 8 atoms.
+5. **What can a pair encode?** *(tangent)* **Exists:** `dev.cat.pairing.cantor.one-number-two-answers`. 8 atoms.
    - *Answer:* Two things in one, so that a function of two arguments becomes a function of one. Any code will do if both entries can be read off it. Single numbers can encode all pairs of numbers, and sets can encode pairs of sets. The code itself has properties that nobody asked for, and no theorem should use them.
    - *Opening:* List all pairs of natural numbers along the diagonals, $(0,0), (0,1), (1,0), (0,2), \dots$ Each pair gets a number, and no number is left over.
    - *Afterwards the reader can* compute the number of a pair and find the pair from its number
@@ -106,20 +314,19 @@ Because it says that every competitor has exactly one arrow to the object, or fr
 ### How is something made by setting things equal?
 
 1. **What does it cost to force an agreement?** 8 atoms.
-   - *Needs, traced:* [When are two objects the same?](#forgetting) · [Which subgroups are kernels?](groups.md#homs) · [Why do the isomorphism theorems hold everywhere?](algebra.md#varieties)
+   - *Needs, traced:* [Which subgroups are kernels?](groups.md#homs) · [When are two things the same?](#through-maps)
 2. **What is glued along what?** 8 atoms.
    - *Needs, traced:* [How are all colimits built?](#gluing-cats) · [What does it cost to force an agreement?](#gluing-cats)
 3. **How are all colimits built?** 9 atoms.
-   - *Needs, traced:* [What does turning all the arrows round prove?](#forgetting) · [How are all limits built from two?](#matching)
+   - *Needs, traced:* [How are all limits built from two?](#matching) · [Can one see without elements that a map is injective?](#through-maps)
 
 <a id="factorise"></a>
 
 ### When is a map a quotient followed by an inclusion?
 
 1. **What is an image without elements?** 8 atoms.
-   - *Needs, traced:* [What can be cancelled?](#arrows-first)
-2. **What is needed to do linear algebra without vectors?** 5 atoms.
-   - *Missing, statement:* The embedding theorem of Freyd and Mitchell for small abelian categories (quoted, with what it allows). The question "what does chasing a diagram really prove?" ends here.
+   - *Needs, traced:* [Can one see without elements that a map is injective?](#through-maps)
+2. **What is needed to do linear algebra without vectors?** 7 atoms.
 3. **What can be ignored?** 2 atoms.
    - *Needs, traced:* [What is needed to do linear algebra without vectors?](#factorise)
 4. **Are there enough objects that catch every map?** 4 atoms.
@@ -134,9 +341,9 @@ The one pattern behind free groups, closures and function spaces.
 ### What does an adjunction look like when there is at most one arrow each way?
 
 1. **What does any relation between two sets give?** 16 atoms.
-   - *Needs, traced:* [What does every closed family of sets share?](logic.md#order-laws)
+   - *Needs, traced:* [When is there a smallest closed set around every set?](algebra.md#two-orders)
 2. **Where has this been met before?** 7 atoms.
-   - *Needs, traced:* [What does every closed family of sets share?](logic.md#order-laws)
+   - *Needs, traced:* [When is there a smallest closed set around every set?](algebra.md#two-orders)
 
 <a id="free-forget"></a>
 
@@ -165,10 +372,9 @@ The one pattern behind free groups, closures and function spaces.
 ### How is every set-valued functor glued from representable ones?
 
 1. **What are presheaves for?** 4 atoms.
-   - *Needs, traced:* [Why does knowing all maps out of an object mean knowing the object?](#arrows-first) · [What does it mean to be free on something?](#free-forget) · [What does a right adjoint preserve?](#free-forget)
-2. **What is the best way to extend a functor beyond where it was defined?** 2 atoms.
-   - *Needs, traced:* [What is adjoint to restriction?](groups.md#induction)
-   - *Missing, statement:* Kan extensions as adjoints, and induction, coinduction and geometric realisation as three examples. The library has the pointwise formula only, and three trees need the examples.
+   - *Needs, traced:* [Why does knowing all maps out of an object mean knowing the object?](#arrows-first) · [Which questions about all groups does one group answer?](#best-solution) · [What does it mean to be free on something?](#free-forget) · [What does a right adjoint preserve?](#free-forget)
+2. **What is the best way to extend a functor beyond where it was defined?** 4 atoms.
+   - *Needs, traced:* [What does it mean to be free on something?](#free-forget) · [What does a right adjoint preserve?](#free-forget) · [What is adjoint to restriction?](groups.md#induction)
 3. **Which limits commute with which colimits?** 1 atoms.
 
 ## Categories as places to do mathematics
@@ -194,22 +400,20 @@ What sets supply, and which categories supply it.
 ### What must a category have to do the work of sets?
 
 1. **What is a part of an object?** 7 atoms.
-   - *Needs, traced:* [What can be cancelled?](#arrows-first)
+   - *Needs, traced:* [Can one see without elements that a map is injective?](#through-maps)
 2. **What classifies the parts?** 8 atoms.
-   - *Needs, traced:* [What is a pullback?](#matching) · [What is an end of a category?](#uniqueness)
+   - *Needs, traced:* [What is a pullback?](#matching) · [Can one see without elements that a map is injective?](#through-maps) · [What is an end of a category?](#uniqueness)
 3. **What is a power object?** 9 atoms.
    - *Needs, traced:* [What is a pullback?](#matching) · [How does one calculate with products that nobody has built?](#uniqueness)
-4. **What logic lives inside a category?** *(bridge)* 7 atoms.
+4. **What logic lives inside a category?** *(bridge)* 10 atoms.
    - Joins: [In what sense is a proof a program?](logic.md#proofs-programs) · [What does a proof contain besides its theorem?](logic.md#cut)
-   - *Missing, definition:* An elementary topos, with sets, $G$-sets, graphs and sheaves on a space as examples. cat.power-objects.give-exponentials names it in passing and no atom shows a second example.
-   - *Missing, statement:* The slice of a topos is a topos; the fundamental theorem. First theorem about them.
 
 <a id="numbers-cat"></a>
 
 ### Can the numbers be defined by what one can do with them?
 
 1. **What is a natural numbers object?** 8 atoms.
-   - *Needs, traced:* [What can be cancelled?](#arrows-first)
+   - *Needs, traced:* [Can one see without elements that a map is injective?](#through-maps)
 2. **When do the numbers collapse?** 7 atoms.
 
 <a id="internal"></a>
@@ -229,7 +433,7 @@ Tensor products, weights and shapes.
 ### Why may brackets be ignored?
 
 1. **What does coherence say?** 4 atoms.
-   - *Needs, traced:* [When are two categories the same?](#forgetting) · [What do groups inside groups turn out to be?](#internal)
+   - *Needs, traced:* [What do groups inside groups turn out to be?](#internal) · [When are two categories the same?](#same-everywhere)
 2. **What does it mean for an object to have a dual?** 3 atoms.
    - *Needs, traced:* [What is a braiding?](algebra.md#yang-baxter)
 3. **What if the arrows form a number?** *(tangent)* 2 atoms.
@@ -240,8 +444,6 @@ Tensor products, weights and shapes.
 
 1. **What is a simplicial set?** 3 atoms.
 2. **What are groups and modules among simplicial sets?** 2 atoms.
-3. **When do two worlds have the same homotopy theory?** 0 atoms.
-   - *Missing, definition:* A model category, and the homotopy category of simplicial sets. The atlas's "what survives when some arrows are declared invertible?".
-   - *Missing, statement:* Quillen's equivalence between spaces and simplicial sets (statement and the two adjoint functors with their unit). cat-simplicial/5 has the adjunction.
-4. **What lies between two functors?** 0 atoms.
-   - *Missing, definition:* A two-category, with categories, functors and natural transformations as the example, and the interchange law. Several atoms use the law; none states the structure.
+3. **When do two worlds have the same homotopy theory?** 3 atoms.
+   - *Needs, traced:* [What do all the homotopy groups together know about a space?](topology.md#fibrations) · [When are two categories the same?](#same-everywhere) · [What is a simplicial set?](#simplicial-cats)
+4. **What lies between two functors?** 2 atoms.

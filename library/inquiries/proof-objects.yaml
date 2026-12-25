@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+# The certificates for what the questions and notes assert are in lean/Arche/Drills/Claims/ProofObjects.lean.
+- id: hand-it-over
+  title: What can be handed over?
+  question: |-
+    Each of the following sentences says that something exists, and each has a short proof. A proof may hand over the thing, or it may only show that it cannot be missing.
+
+    1. For every function $f$ from the natural numbers to the natural numbers there are $m < n$ with $f(m) \le f(n)$. *Proof.* Among all values of $f$ there is a least one, say $f(m)$. Take any $n > m$.
+    2. In every endless sequence of noughts and ones one of the two occurs infinitely often. *Proof.* If both occurred only finitely often, the sequence would come to an end.
+    3. For every $k$ and every endless sequence of noughts and ones there are $k$ places at which the same stands. *Proof.* By the second sentence.
+
+    Decide for each proof whether it can be run: one gives you a machine that returns $f(n)$ for each $n$, or the members of the sequence one after the other, and you have to hand over the thing: the $m$ and $n$, the one of the two that occurs infinitely often, the $k$ places. If it cannot be run, look for another proof that can, and say after how many questions you have finished. (The number may depend on the first answers.) If there is none, show it with an argument about a machine that has read only finitely much. Then do the same with three existence proofs of your own choice, from any part of mathematics.
+  good:
+    - "For each proof the place is named at which one would have to know something about infinitely many values."
+    - "A new proof comes with a bound for the number of questions, and the bound is proved."
+    - "Where nothing can be handed over, the machine is refuted for every possible answer."
+  note: |-
+    In the first sentence it is enough to know $f(0), f(1), \dots, f(f(0) + 1)$, and one can even take $n = m + 1$. For the second sentence there is no machine. For the third $2k - 1$ members are enough, and for $k \ge 2$ fewer are not always enough.
+  why: |-
+    *A theorem can have a proof that knows more than the theorem says.* The first and the third sentence follow from facts about infinitely many values, and yet they need only a few.
+- id: how-many-sentences
+  title: How many things can one say about one statement?
+  question: |-
+    Take a single letter $p$ and make formulas from it with "and", "or", "if" and $\bot$. Count two formulas as the same if each can be deduced from the other.
+
+    1. If one calculates with true and false, how many different formulas are there?
+    2. Now take the rules for proofs as objects, under which everything follows from $\bot$ but "$p$ or not $p$" cannot be deduced. Find formulas that are different here and were the same before. First use only "if" and $\bot$. When does nothing new come any more? Prove it.
+    3. "And" gives nothing new here, if you like to check it. But now add "or". Find as many different formulas as you can, and arrange them in a picture, with a line from one up to another if the second follows from the first. To show that two are different use values: three values in a row, the open sets of the line, or an order of values that you invent.
+    4. Does it ever end? Say what you believe, and prove as much of it as you can.
+  good:
+    - "That two formulas are the same is shown by two deductions, that they are different by values."
+    - "With 'if' and $\\bot$ alone it is shown that the list is closed: each 'if' between two of the list is again in the list."
+    - "The picture shows a pattern that tells how the next formulas are to be made."
+  note: |-
+    With true and false there are four. With "if" and $\bot$ alone there are exactly six under the new rules: $\bot$, $p$, $\neg p$, $\neg\neg p$, $\neg\neg p \to p$, and $p \to p$. With "or" in addition there are infinitely many.
+  why: |-
+    *Whoever does not assume that each statement is true or false can say more.* The picture that arises is a ladder. Ladislav Rieger found it in 1949, and Iwao Nishimura in 1960.
+- id: equal-structures
+  title: When are two structures equal?
+  question: |-
+    An operation on a type is a function that makes one element from any two. In a univalent universe two types with an operation are equal, as types with an operation, exactly if some equivalence of the types carries the one operation to the other.
+
+    1. On a type with two elements there are $16$ operations. How many are left if one counts equal ones only once? Describe each of them in words, and put "and" and "or" at their place.
+    2. In how many ways is each of them equal to itself? Find a rule that connects these numbers with the numbers $16$ and $2$ and with the answer to the first part.
+    3. How many are left if the brackets are not to matter, that is, $a \cdot (b \cdot c) = (a \cdot b) \cdot c$?
+    4. Do the first part for three elements. Do not write a list. Count for each of the six equivalences how many operations it carries to themselves.
+    5. Somebody says: "By the axiom isomorphic structures are equal. So from now on I need not distinguish them." Write half a page as an answer. Where is this person right, and where does one lose something?
+  good:
+    - "That two operations are not equal is shown with a property that is carried over by every equivalence."
+    - "The rule in the second part is explained, and not only observed."
+    - "The answer to the last part has an example in which it matters along which equality one carries something."
+  note: |-
+    With two elements there are $10$, and $5$ of them if the brackets do not matter. With three elements there are $3330$.
+  why: |-
+    *Counting up to equality means counting the ways of being equal as well.* What looks like a remark on types is the formula with which one counts necklaces and coloured cubes.

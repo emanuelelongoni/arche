@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: votes
+  title: Can a vote be fair?
+  question: |-
+    A group of people is to put three or more proposals in an order, from the best to the worst. Everybody writes down an order of their own. A rule turns all these orders into one order for the group. Two things seem to be the least that one can ask. If everybody puts $a$ before $b$, then the group does. And whether the group puts $a$ before $b$ depends only on who puts $a$ before $b$, and not on what they think of the other proposals.
+
+    1. Try the rule that $a$ comes before $b$ if more than half of the people say so. Find three people and three proposals for which this gives no order at all.
+    2. Take any rule that keeps both conditions and always gives an order. Call a set $S$ of people decisive if the group puts $a$ before $b$ whenever all in $S$ do so and all others do the opposite. Does it matter which proposals $a$ and $b$ are? Show that the decisive sets form an ultrafilter on the set of all people.
+    3. What does this say about a finite group? Which rule is the only one that is left?
+    4. And if there are infinitely many people? Is the rule that you get now a fair one? Which of the two conditions would you give up in a real vote, and what do you lose?
+  good:
+    - "Each rule of an ultrafilter is traced back to a certain list of orders that somebody could write down."
+    - "It is said where one uses that there are at least three proposals."
+    - "The last part takes a position and names its price."
+  note: |-
+    For three proposals $a, b, c$ and two decisive sets $S$ and $T$, let the people in both, in one only and in none write four different orders. What must the group say about $a$ and $c$?
+  why: |-
+    *The same mathematics, far away.* This is a theorem of Kenneth Arrow on elections. Whoever knows ultrafilters has most of its proof already.
+- id: staircase
+  title: The staircase and the slope
+  question: |-
+    Walk from one corner of a square with side $1$ to the opposite one, along a staircase with $n$ equal steps. However many steps you take, your way has the length $2$. But as $n$ grows, the staircase comes as near to the diagonal as you like, and the diagonal has the length $\sqrt 2$.
+
+    1. Say in which sense the staircases converge to the diagonal. Give a uniformity on the set of all ways from corner to corner, or a filter, or a set of stages. Then say what the example shows about the length.
+    2. The polygons with corners on a circle do have lengths that tend to the length of the circle. What is the difference? Look for a condition on the ways under which the length of the limit is the limit of the lengths.
+    3. Can the limit be longer than the ways that converge to it? Try to find an example, and then try to prove that there is none.
+    4. Do the same with a surface in space in the place of the way. Put points on a cylinder, join them by triangles, and look at the area. What can go wrong now, although all the points lie on the cylinder?
+  good:
+    - "It is said exactly what is near to what, before anything is said to converge."
+    - "There is a sentence of the form: the length is not continuous, but this much remains true."
+    - "For the cylinder at least one family of triangles is computed or drawn."
+  note: |-
+    In which direction does the staircase go at each moment, and in which direction does the diagonal go? For the cylinder, cut it into rings, put equally many points on each circle, and turn every second circle by half a step.
+  why: |-
+    *Choose the closeness that fits the question.* One closeness for ways makes the length continuous, another does not. This is how one decides which space of functions to work in.
+- id: salt
+  title: What holds a grain of salt together?
+  question: |-
+    In a crystal of salt there is a charged particle at each point $(a, b, c)$ of space with whole coordinates. Its charge is $+1$ if $a + b + c$ is even, and $-1$ if it is odd. The energy of the particle at the origin is the sum of $\frac{(-1)^{a + b + c}}{\sqrt{a^2 + b^2 + c^2}}$ over all points except the origin itself.
+
+    1. Has this family an unordered sum? Try first a straight line of particles, then a plane, then space.
+    2. Physicists do give a value to this sum. Compute the partial sums for larger and larger cubes around the origin, and then for larger and larger balls. What do you see? Which picture of a real crystal belongs to each of the two ways through the stages?
+    3. Find another way to add up that settles down quickly. For instance one can take together particles whose charges cancel. Does it give the same number as the cubes? What would you need in order to be sure?
+    4. What does nature do? A real grain of salt is finite. Does its energy depend on its shape?
+  good:
+    - "It is proved, and not only computed, whether there is an unordered sum."
+    - "The numbers come with a program or a table that somebody else can check."
+    - "Observed, proved and quoted statements are kept apart."
+  note: |-
+    How many points with whole coordinates have a distance between $n$ and $n + 1$ from the origin, roughly? For the cubes, count a particle on a face only by half, one on an edge by a quarter and one at a corner by an eighth, and compare.
+  why: |-
+    *An order that comes from the world.* If a sum depends on the order, then the order says something. Here it speaks of the shape of the crystal.

@@ -2,6 +2,8 @@ id: cat.forks.scheme
 kind: definition
 cluster: cat-forks
 status: draft
+title: A quotient described by its map
+gist: Any surjective map that identifies exactly the related elements may serve as the map to the quotient.
 body: |-
   Let $\sim$ be an equivalence relation on a set $Y$. A *scheme for quotienting $Y$ by $\sim$* is a set $Q$ together with a map $q : Y \to Q$ such that
 
@@ -11,7 +13,7 @@ body: |-
 
   Clause (i) says that $q$ respects $\sim$. Clauses (i) and (ii) together say that $\sim$ is exactly the relation of having equal $q$-values. Clause (iii) excludes members of $Q$ that stand for nothing in $Y$.
 
-  *The standard scheme.* Let $Y/{\sim}$ be the set of classes and $\pi(y) = [y]$. The class test, $[y] = [y']$ if and only if $y \sim y'$, gives (i) and (ii), and every class is the class of some $y$, which gives (iii). So $(Y/{\sim}, \pi)$ is a scheme. The definition does not ask the members of $Q$ to be classes. It only fixes how $q$ behaves.
+  *The standard scheme.* Let $Y/{\sim}$ be the set of classes and $\pi(y) = [y]$. By [[grp.order.classes-equal-or-disjoint]] we have $[y]=[y']$ if and only if $y\sim y'$, which gives (i) and (ii), and every class is the class of some $y$, which gives (iii). So $(Y/{\sim}, \pi)$ is a scheme. The definition does not ask the members of $Q$ to be classes. It only fixes how $q$ behaves.
 source:
   path: library/sources/S.p149-152.schemes.json
   part: scheme
@@ -33,8 +35,11 @@ requires:
 - atom: cat.quotients.projection
   capability: apply
   reason: Every class has a representative, which is clause (iii) for the class projection.
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: It gives the first two clauses for the set of classes.
 lean:
   path: lean/Arche/Lessons/Category/QuotientSchemes.lean
   declaration: Arche.Lessons.Category.QuotientSchemes.classScheme
-  scope: The predicate Scheme has the three clauses as its fields, for a setoid on Y and a map to any
-    type, in any universe. classScheme says that the projection onto literal classes satisfies them.
+  scope: The predicate Scheme has the three clauses as its fields, for a setoid on Y and a map to any type, in any
+    universe. classScheme says that the projection onto literal classes satisfies them.

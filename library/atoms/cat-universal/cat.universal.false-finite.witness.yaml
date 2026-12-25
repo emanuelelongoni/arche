@@ -1,0 +1,29 @@
+id: cat.universal.false-finite.witness
+kind: witness
+cluster: cat-universal
+status: draft
+title: Always one more
+gist: The integers have a cyclic quotient of every order, and one finite group cannot serve them all.
+body: |-
+  Let $G=\mathbb Z$ and suppose that $u:\mathbb Z\to X$ has the property, with $X$ finite. The element $x=u(1)$ has finite order $n\ge1$. Let $B=\mathbb Z/(n+1)$ and let $f:\mathbb Z\to B$ be the projection. Then $f=h\circ u$ for some $h:X\to B$, so $f(1)=h(x)$ and $n\cdot f(1)=0$ in $B$. But $f(1)$ has the order $n+1$. This is a contradiction.
+
+  The finite groups are closed under subgroups and under products of finitely many factors. What fails is the product of infinitely many.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: cat.universal.false-finite
+requires:
+- atom: cat.universal.arrow
+  capability: read
+  reason: The claim asks for a universal arrow.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Compare the orders of an element and of its image.
+lean:
+  path: lean/Arche/Lessons/First/W3Universal/Classes.lean
+  declaration: Arche.Lessons.First.W3Universal.Classes.falseFinite
+  scope: The group ℤ has no best finite quotient, by the argument of the prose with ℤ/(n+1), written multiplicatively;
+    hence the claim is false in every universe. Included are that finite groups are closed under subgroups and finite
+    products, and that some family of finite groups, copies of ℤ/2 indexed by the natural numbers, has an infinite
+    product.

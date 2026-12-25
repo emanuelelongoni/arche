@@ -1,0 +1,87 @@
+id: alg.structures.irreducible-pieces.proof
+kind: proof
+cluster: alg-structures
+status: draft
+title: Identify as much as possible without identifying two given elements
+gist: A congruence that is maximal among those that keep two elements apart has a quotient in which every further
+  identification joins them.
+body: |-
+  *The idea*
+
+  To take an algebra apart one looks at quotients that still distinguish two given elements $a$ and $b$, but identify as much else as possible. In such a quotient every further identification makes $a$ and $b$ equal. So there is a least one.
+
+  *The argument*
+
+  *Step 1.* $A$ is subdirectly irreducible exactly if there is a least congruence among those different from equality. Let $\mu$ be the intersection of all congruences on $A$ that are not equality, with $\mu=A\times A$ if there are none. If $A$ is subdirectly irreducible, $\mu$ is not equality, since no member of the family is equality. So $\mu$ is itself one of the congruences different from equality, and it is the least one. Conversely let $\mu'$ be the least congruence different from equality. If no member of a family is equality, each member contains $\mu'$. So the intersection contains $\mu'$ and is not equality. For the empty family this holds too, since $A\times A\supseteq\mu'$.
+
+  *Step 2.* The union $\gamma$ of a nonempty chain $\mathcal C$ of congruences on $A$ is a congruence. It is reflexive and symmetric. Let $x\mathrel\gamma y\mathrel\gamma z$. Then $x\mathrel{\alpha}y$ and $y\mathrel{\alpha'}z$ with $\alpha,\alpha'\in\mathcal C$, and the larger of the two contains both pairs, so $x\mathrel\gamma z$. If $a_i\mathrel\gamma b_i$ for $i=1,\ldots,n$, there is in the same way one member of $\mathcal C$ that contains these finitely many pairs, and so it contains the pair of the values of an operation. For $n=0$ any member will do.
+
+  *Step 3.* If $a\ne b$, there is a congruence $\alpha$ that is maximal among the congruences without the pair $(a,b)$. Equality is such a congruence. By Step 2 the union of a nonempty chain of them is one as well. So Zorn's lemma applies.
+
+  *Step 4.* For this $\alpha$ the algebra $A/\alpha$ is subdirectly irreducible. The congruences on $A/\alpha$ are the $\beta/\alpha$ for the congruences $\beta\supseteq\alpha$. If $\beta/\alpha$ is not equality, then $\beta\ne\alpha$, and by the maximality of $\alpha$ we have $a\mathrel\beta b$. So the pair $([a],[b])$ of different elements lies in every congruence on $A/\alpha$ other than equality. The intersection $\mu$ of all of these contains the pair, so it is not equality, and it is the least of them. By Step 1 the quotient is subdirectly irreducible.
+
+  *Step 5.* $A$ is isomorphic to a subdirect product of subdirectly irreducible quotients of $A$. For each pair $(a,b)$ of different elements choose a congruence $\alpha_{a,b}$ as in Step 3. The map $A\to\prod A/\alpha_{a,b}$ is a homomorphism with surjective components. It is injective, since $a$ and $b$ have different images in the component $(a,b)$. If $A$ has at most one element, there are no pairs, the family is empty, and $A$ is a subset of a product with one element. $\blacksquare$
+
+  *Remarks*
+
+  The theorem does not say that the pieces are unique, and it does not say how they are put together. $\mathbb Z$ is a subdirect product of the fields $\mathbb Z/p$ for all primes $p$, and also for all but finitely many. The choice of a maximal congruence for each pair uses the axiom of choice.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.structures.irreducible-pieces
+requires:
+- atom: alg.structures.third
+  capability: apply
+  reason: Read the congruences of a quotient as congruences of the algebra that contain the given one.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a maximal congruence that does not relate two given elements.
+- atom: alg.structures.product
+  capability: apply
+  reason: A family of homomorphisms that separates elements gives an injective map into the product.
+- atom: alg.structures.quotient
+  capability: recognise
+  reason: A union of a chain of congruences is again compatible with every operation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $A$ is subdirectly irreducible exactly if there is a least congruence among those different from equality.
+  title: The least congruence
+- id: s2
+  output: The union $\gamma$ of a nonempty chain $\mathcal C$ of congruences on $A$ is a congruence.
+  title: Unions of chains
+- id: s3
+  output: If $a\ne b$, there is a congruence $\alpha$ that is maximal among the congruences without the pair $(a,b)$.
+  title: A maximal congruence
+  after:
+  - s2
+- id: s4
+  output: For this $\alpha$ the algebra $A/\alpha$ is subdirectly irreducible.
+  title: Its quotient is irreducible
+  after:
+  - s1
+  - s3
+- id: s5
+  output: $A$ is isomorphic to a subdirect product of subdirectly irreducible quotients of $A$.
+  title: All pairs together
+  after:
+  - s4
+hypotheses:
+- hypothesis: a and b are different
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W2Structures/Subdirect.lean
+  declaration: Arche.Lessons.First.W2Structures.Subdirect.irreducible_pieces
+  scope: 'All three parts with the five steps of the prose: the least congruence, unions of nonempty chains, Zorn''s
+    lemma, the correspondence with congruences above α (from the file for alg.structures.third), and the map into
+    the product over all pairs of different elements, which is empty if A has at most one element. The remark that
+    ℤ is a subdirect product of the ℤ/p for all but finitely many p is the separate theorem integers_many_ways.'

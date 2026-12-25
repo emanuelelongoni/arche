@@ -1,0 +1,206 @@
+owner: dev.logic.objects.dependent.each-its-own
+piles:
+- name: families
+  title: Every and some, as types
+  show: 3
+  place: after "the more its element has to contain"
+  note: '*Say it as a delivery.* For a product: whatever $x$ you bring, you get something of the kind $B(x)$. For a sum:
+    you get one $x$, and with it something of the kind $B(x)$.'
+  items:
+  - id: dev.logic.objects.dependent.each-its-own/count-elements
+    marks: {purpose: count, capability: apply, about: [logic.typed.families], needs: [], world: finite types, load: 1, belief: A
+        family is the same as one type.}
+    form: numbers
+    question: 'For a family of types $B(x)$, one for each $x : A$, the elements of $\prod_{x : A} B(x)$ are the functions
+      $f$ with $f \, x : B(x)$ for every $x$, and the elements of $\sum_{x : A} B(x)$ are the pairs $(x, b)$ with $x : A$
+      and $b : B(x)$. Let $A$ have the elements $1, 2, 3$, and let $B(1)$ have $2$ elements, $B(2)$ have $3$ and $B(3)$
+      have $4$. How many elements are there?'
+    rows:
+    - 'In $\prod_{x : A} B(x)$'
+    - 'In $\sum_{x : A} B(x)$'
+    - In $A \to B(2)$
+    answer:
+    - 24
+    - 9
+    - 27
+    explanation: 'A function in the product chooses one of $2$, one of $3$ and one of $4$ elements: $2 \cdot 3 \cdot 4 =
+      24$. The pairs are $2 + 3 + 4 = 9$. In the last line the type of the value is always the same, so there are $3 \cdot
+      3 \cdot 3$ functions. The names product and sum come from here.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EachItsOwn.lean
+      declaration: Arche.Drills.Items.EachItsOwn.count_elements
+      scope: 'For every type A with exactly three elements and every family of types with 2, 3 and 4 elements the numbers
+        are 24, 9 and 27. Also proved: for every finite family of finite types the size of the product is the product of
+        the sizes, and the size of the sum is their sum. That the names come from here is not formalised.'
+  - id: dev.logic.objects.dependent.each-its-own/read-the-sentence
+    marks: {purpose: read-types, capability: recognise, about: [logic.typed.families], needs: [], world: prime numbers,
+      load: 2, belief: The order of the two signs does not matter.}
+    form: choice
+    question: Read $\prod$ as "for every" and $\sum$ as "there is", with $n$ and $p$ running over the natural numbers. Let
+      $P(p)$ say that $p$ is a prime number. Which type says that there are arbitrarily large prime numbers?
+    options:
+    - $\prod_n \sum_p \, (n < p) \times P(p)$
+    - $\sum_p \prod_n \, (n < p) \times P(p)$
+    - $\prod_n \prod_p \, \bigl( (n < p) \to P(p) \bigr)$
+    - $\sum_n \sum_p \, (n < p) \times P(p)$
+    notes:
+    - ''
+    - Which $p$ would be larger than $p$ itself?
+    - Take $n = 3$ and $p = 4$.
+    - Is one pair enough?
+    answer: 0
+    explanation: For every bound $n$ there is a prime beyond it. The second type would say that one single prime is larger
+      than every number. The third says that every $p$ beyond every $n$ is prime. The fourth is content with one $n$ and
+      one prime above it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EachItsOwn.lean
+      declaration: Arche.Drills.Items.EachItsOwn.read_the_sentence
+      scope: n and p are natural numbers. For every property S in the place of 'prime', the first type has an element exactly
+        if there are arbitrarily large numbers with S; none of the other three types has this property. The second is always
+        empty (n = p), the third is empty for the primes (n = 3, p = 4), and the fourth has an element also for the property
+        'is 2'.
+  - id: dev.logic.objects.dependent.each-its-own/what-is-delivered
+    marks: {purpose: take-apart, capability: explain, about: [logic.typed.families, logic.typed.quantifiers], needs: [],
+      world: prime numbers, load: 2, belief: A proof of existence finds all examples.}
+    form: choice
+    many: true
+    question: Let $h$ be an element of $\prod_n \sum_p \, (n < p) \times P(p)$, where $P(p)$ is the type of the proofs that
+      $p$ is prime. What can one read off from $h$, for every such $h$?
+    options:
+    - A prime number that is larger than $1000$.
+    - For each prime number an $n$ to which it is the answer.
+    - A function $f$ such that $f(n)$ is always a prime number larger than $n$.
+    - A proof that the number given for $1000$ is prime.
+    - A proof that the number given for $1000$ is the smallest prime number larger than $1000$.
+    notes:
+    - ''
+    - Could $h$ skip some primes?
+    - ''
+    - ''
+    - Does the type promise this?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'For $n = 1000$ the value $h \, 1000$ is a pair: a number $p$, and with it proofs of $1000 < p$ and of
+      $P(p)$. The first members together are a function. But nothing promises that every prime occurs, or that $p$ is the
+      first prime after $n$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EachItsOwn.lean
+      declaration: Arche.Drills.Items.EachItsOwn.what_is_delivered
+      scope: 'For every h, and for any types P(p), the first, third and fourth options are functions that only take h apart,
+        without any axiom. There is an h that never returns the prime 2, and an h whose number for 1000 is not the smallest
+        prime larger than 1000, so that for it there is no such proof; there is also an h whose number always is the smallest.
+        ''Read off'' is understood as ''taken from the members of h'': by a search one can find the next prime from every
+        h, and this function is written down too.'
+- name: answers
+  title: What can be found
+  show: 3
+  place: after "a procedure that decides B"
+  note: '*Ask what it is made from.* To hand over an $x$ one must have got it from somewhere. And to decide something about
+    an endless sequence, a machine must have the answer after finitely many members.'
+  items:
+  - id: dev.logic.objects.dependent.each-its-own/laws-with-functions
+    marks: {purpose: which-laws, capability: apply, about: [logic.typed.quantifiers], needs: [], world: laws for quantifiers,
+      load: 2, belief: 'Not every, so there is one that is not.'}
+    form: choice
+    many: true
+    question: $\prod_x$ is read "for every $x$", $\sum_x$ "there is an $x$", an element of $\sum_x B(x)$ contains the example,
+      and $\neg X$ is the type of functions from $X$ to the empty type. For which of these can one write down a function
+      that works for all types, without the law "this or not this"?
+    options:
+    - From $\sum_x \neg B(x)$ to $\neg \prod_x B(x)$
+    - From $\neg \sum_x B(x)$ to $\prod_x \neg B(x)$
+    - From $\neg \prod_x B(x)$ to $\sum_x \neg B(x)$
+    - From $\sum_y \prod_x R(x, y)$ to $\prod_x \sum_y R(x, y)$
+    - From $\prod_x \sum_y R(x, y)$ to $\sum_y \prod_x R(x, y)$
+    notes:
+    - ''
+    - ''
+    - From where would one take the $x$?
+    - ''
+    - Let $R(x, y)$ say that $x$ and $y$ are equal, on a type with two elements.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: An example against $B$, applied to a claimed proof for all, gives a contradiction. "No example" and "each
+      one refuted" are the same function of a pair. A $y$ that serves for every $x$ serves for each. But "not every" contains
+      no $x$, and from a $y$ for each $x$ one does not get one $y$ for all.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EachItsOwn.lean
+      declaration: Arche.Drills.Items.EachItsOwn.laws_with_functions
+      scope: For all types and families the functions for the first, second and fourth options are written down without
+        any axiom. A function for the third option that works for all types would give the law 'this or not this' for all
+        types, and conversely; and its case A = X, B(x) = empty has no term by the rules for functions, pairs and 'or'.
+        That the full system with dependent types has no term for it is not proved. For the fifth, equality on a type with
+        two different elements is a counterexample, with or without the law.
+  - id: dev.logic.objects.dependent.each-its-own/which-can-be-decided
+    marks: {purpose: decide, capability: apply, about: [logic.typed.families], needs: [], world: endless sequences, load: 2,
+      belief: Every clear yes-or-no question can be decided.}
+    form: choice
+    many: true
+    question: An endless sequence $s_1, s_2, s_3, \dots$ of noughts and ones runs into a machine. For which questions is
+      there a machine that gives the right answer for every sequence, each time after it has read finitely many members?
+    options:
+    - Is $s_1 = s_2$?
+    - Is there a $1$ somewhere?
+    - Is $s_5 = 1$ or $s_7 = 1$?
+    - Are there more ones than noughts among the first million members?
+    - Are there only finitely many ones?
+    notes:
+    - ''
+    - What does it do with $0, 0, 0, \dots$?
+    - ''
+    - ''
+    - Does a finite beginning say anything about this?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Where the question concerns only certain places that are known beforehand, the machine reads these. For
+      the other two let it read noughts only until it answers. If one then goes on differently, with a $1$ or with ones
+      for ever, it has read the same and gives the same answer, and once this is wrong.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EachItsOwn.lean
+      declaration: Arche.Drills.Items.EachItsOwn.which_can_be_decided
+      scope: A machine is taken as a function from sequences to answers such that for each sequence finitely many members
+        determine the answer. There is one with only right answers exactly for the first, third and fourth questions, and
+        there the places are the same for all sequences. For the other two, after any finite set of noughts there is a sequence
+        with a 1, and one with infinitely many ones. That the machine can be built, beyond reading fixed places, is left
+        to judgement.
+  - id: dev.logic.objects.dependent.each-its-own/choice-for-nothing
+    marks: {purpose: why-choice, capability: explain, about: [logic.typed.quantifiers], needs: [], world: axiom of choice,
+      load: 2, belief: The axiom of choice has been proved here.}
+    form: choice
+    question: 'From an element $h$ of $\prod_x \sum_y R(x, y)$ one gets at once a function $f$ with $R(x, f \, x)$ for every
+      $x$: put $f \, x = \pi_1(h \, x)$, the first member of the pair $h \, x$. For sets a similar sentence is an axiom.
+      Where is the difference?'
+    options:
+    - Here only finitely many $x$ are allowed.
+    - Here $f$ need not be a function.
+    - Here the assumption already contains a $y$ for each $x$.
+    - 'There is none: the axiom can be proved for sets in the same way.'
+    notes:
+    - Is anything said about the number of the $x$?
+    - What does $f$ do with an $x$?
+    - ''
+    - What does one have in one's hand if a set is not empty?
+    answer: 2
+    explanation: In both cases there may be infinitely many $x$, and $f$ gives one value for each. But $h$ is already a
+      function that returns a $y$ with each $x$. For sets one knows only that for each $x$ the set of the suitable $y$ is
+      not empty. No rule for picking one is given.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EachItsOwn.lean
+      declaration: Arche.Drills.Items.EachItsOwn.choice_for_nothing
+      scope: For all types, finite or not, h is separated without any axiom into an ordinary function f from A to D and
+        the elements of R(x, f x), and this can be undone. If for each x it is only known that there is a y, the same sentence
+        is the axiom of choice; from it follows 'p or not p' for every sentence p, which has no term by the rules for functions,
+        pairs and 'or'. That the axiom of choice does not follow from the other axioms of set theory is not proved, and
+        which sentence names the difference is left to judgement.

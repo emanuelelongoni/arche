@@ -1,0 +1,25 @@
+id: set.numbers.arithmetic
+kind: definition
+cluster: set-numbers
+status: draft
+title: Sum, product and order of natural numbers
+gist: Adding is repeated counting on, multiplying is repeated adding, and smaller means that something can be added.
+body: |-
+  Let $\mathbb N$ be the natural numbers with $0$ and the successor $s$, and let $1=s(0)$. For each $m\in\mathbb N$ the maps $n\mapsto m+n$ and $n\mapsto m\cdot n$ are defined by recursion:
+  $$m+0=m,\qquad m+s(n)=s(m+n),$$
+  $$m\cdot0=0,\qquad m\cdot s(n)=m\cdot n+m.$$
+  In particular $m+1=s(m)$, so the successor may be written $n+1$.
+
+  For $m,n\in\mathbb N$ one writes $m\le n$ if there is $k\in\mathbb N$ with $m+k=n$, and $m<n$ if $m\le n$ and $m\ne n$.
+
+  *An example.* Let $2=s(1)$, $3=s(2)$ and $4=s(3)$. Then $2+2=s(2+1)=s(s(2))=s(3)=4$. Each equality is one of the rules or one of the names.
+
+  *What is not yet clear.* The definition treats the two numbers differently. That $m+n=n+m$ is a theorem ([[set.numbers.laws]]).
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.recursion
+  capability: apply
+  reason: Sum and product are defined by recursion on the second number.

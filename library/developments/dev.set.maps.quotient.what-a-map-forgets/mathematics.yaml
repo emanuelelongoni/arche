@@ -1,0 +1,102 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "One element out of many", the two rules for fractions
+  claim: >-
+    On pairs (a,b) of integers with b != 0 let (a,b) ~ (c,d) mean ad = bc. This is an equivalence relation, and it holds exactly if a/b = c/d as rational numbers.
+    The rule (a,b) -> a+b is not constant on classes ((1,2) and (2,4) give 3 and 6). For all related pairs (a+b)d = b(c+d), so (a,b) -> (a+b)/b induces a map on the
+    classes, which is x -> x+1 on the rational numbers.
+  lean:
+    path: lean/Arche/Developments/WhatAMapForgets/Claim1.lean
+    declaration: Arche.Developments.WhatAMapForgets.Claim1.certificate
+    scope: 'All parts of the claim. The classes are matched with the rational numbers by a bijection that sends the class of (a,b) to a/b, and under it the one map
+      that the second rule induces on the classes is x -> x+1. Also proved: numerator plus denominator gives no map on the classes.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What a map cannot tell apart": the difference test, and the pause on the three laws'
+  claim: >-
+    Two integers leave the same remainder (0, 1 or 2) on division by 3 iff their difference is a multiple of 3. The relation "xy is odd" on the integers is symmetric
+    and transitive and says that both are odd; it is not reflexive (2 is related to nothing). For any symmetric and transitive relation, x ~ x holds for every x that
+    is related to something.
+  lean:
+    path: lean/Arche/Developments/WhatAMapForgets/Claim2.lean
+    declaration: Arche.Developments.WhatAMapForgets.Claim2.certificate
+    scope: 'All parts of the claim, for all integers, also negative ones, and for every symmetric and transitive relation on any set. Also proved: the remainder is
+      the only one of 0, 1 and 2 that differs from the number by a multiple of 3.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"One element out of many", the pause on powers of 2'
+  claim: >-
+    1 and 4 have the same remainder on division by 3, but 2^1 and 2^4 have the remainders 2 and 1. For natural numbers x and y: 2^x and 2^y have the same remainder
+    on division by 3 exactly if x and y have the same parity; the remainder is 1 for even and 2 for odd x.
+  lean:
+    path: lean/Arche/Developments/WhatAMapForgets/Claim3.lean
+    declaration: Arche.Developments.WhatAMapForgets.Claim3.certificate
+    scope: 'All parts of the claim, for all natural numbers x and y, 0 included. Also proved: no rule finds the remainder of 2^x from the remainder of x on division
+      by 3.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Does it matter what a class is?", the universal property for every Q that does the work'
+  claim: >-
+    Let ~ be an equivalence relation on X, and q : X -> Q surjective with q(x) = q(y) iff x ~ y. For every set Y, composing with q is a bijection from the maps Q
+    -> Y to the maps f : X -> Y with f(x) = f(y) whenever x ~ y. Remainder mod 2 (to {0,1}) and x -> (-1)^x (to {1,-1}) both do the work for "both even or both odd",
+    and the bijection sends 0 to 1 and 1 to -1.
+  lean:
+    path: lean/Arche/Developments/WhatAMapForgets/Claim4.lean
+    declaration: Arche.Developments.WhatAMapForgets.Claim4.certificate
+    scope: 'All parts of the claim, for all sets X, Q and Y and every equivalence relation on X. The power (-1)^x is formed for every integer x, also a negative one,
+      in the group of units of the integers. Also proved: only one map translates the remainder into the power.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"If only a few pairs are given": the lamp and the sentence in the quotation'
+  claim: >-
+    If f : X -> Y has equal values on each pair of a relation R, then f has equal values on each pair of the smallest equivalence relation containing R. For any map
+    c on the integers with c(n+4) = c(n) and c(n+6) = c(n) for all n: c(n+2) = c(n) for all n, and c takes at most two values; two occur for c(n) = parity of n. The
+    smallest equivalence relation on the integers with n ~ n+4 and n ~ n+6 relates m and n iff m - n is even.
+  lean:
+    path: lean/Arche/Developments/WhatAMapForgets/Claim5.lean
+    declaration: Arche.Developments.WhatAMapForgets.Claim5.certificate
+    scope: 'All parts of the claim, for every relation R on any set and every map, and for a lamp with colours from any set. Also proved: there is exactly one smallest
+      equivalence relation containing R, all even days have one colour, and all odd days have one.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "How not to add fractions"
+  claim: >-
+    For positive b, d: (a+c)/(b+d) is not determined by the rational numbers a/b and c/d (1/2 and 1/3 give 2/5, 2/4 and 1/3 give 3/7). For rational p < q and any
+    p = a/b, q = c/d with integers a, c and positive integers b, d: p < (a+c)/(b+d) < q. And for every rational s with p < s < q there are integers a, c and positive
+    integers b, d with p = a/b, q = c/d and (a+c)/(b+d) = s.
+  lean:
+    path: lean/Arche/Developments/WhatAMapForgets/Claim6.lean
+    declaration: Arche.Developments.WhatAMapForgets.Claim6.certificate
+    scope: 'All parts of the claim, with integers as numerators and positive integers as denominators. That the result is not determined by the two numbers is stated
+      as: no map of two rational variables gives it for all ways of writing them.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

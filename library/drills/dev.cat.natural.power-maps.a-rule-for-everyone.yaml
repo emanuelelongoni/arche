@@ -1,0 +1,186 @@
+owner: dev.cat.natural.power-maps.a-rule-for-everyone
+piles:
+- name: rules
+  title: Does it agree with all homomorphisms?
+  show: 2
+  place: after "a problem at the end"
+  note: '*Look for a homomorphism on which it breaks.* Good ones are the inclusion of a small group in a larger one, and
+    the projection from a large group to a small one.'
+  items:
+  - id: dev.cat.natural.power-maps.a-rule-for-everyone/rules-that-agree
+    marks: {purpose: natural-rules-on-elements, capability: apply, about: [cat.natural.power-maps], needs: [], world: groups,
+      load: 2, belief: A rule that is stated in the same words for all groups agrees with all homomorphisms.}
+    form: choice
+    many: true
+    question: 'A rule gives for each group $G$ and each $x$ in $G$ an element of $G$. It agrees with a homomorphism $f :
+      G \to H$ if $f(x)$ always gets the answer that one obtains by applying $f$ to the answer for $x$. Which rules agree
+      with all homomorphisms?'
+    options:
+    - Answer with $x^{-1}$
+    - Answer with $x$ if some power $x^k$ with $k \ge 1$ is neutral, and with the neutral element otherwise
+    - Answer with $x^2$ if $G$ is commutative, and with the neutral element otherwise
+    - Answer with $x^3$
+    - Answer with $x$ if $x^2$ is neutral, and with the neutral element otherwise
+    notes:
+    - ''
+    - Project the integers onto something finite.
+    - Look at the rotations among all symmetries of a triangle.
+    - ''
+    - Project the remainders modulo $4$ onto those modulo $2$.
+    answer:
+    - 0
+    - 3
+    explanation: 'From $f(x)^{-1} = f(x^{-1})$ and $f(x^3) = f(x)^3$ one sees that the first and the fourth agree. For the
+      second take the projection of $\mathbb{Z}$ onto the remainders modulo $2$. The answer for $1$ is $0$, but its image
+      $1$ has the answer $1$. The third fails for the inclusion of the rotations of a triangle in its six symmetries. The
+      last fails for the projection from the remainders modulo $4$ onto those modulo $2$: there $1 + 1 \ne 0$, so $1$ has
+      the answer $0$, but its image has the answer $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RuleForEveryone.lean
+      declaration: Arche.Drills.Items.RuleForEveryone.rules_that_agree
+      scope: 'The whole key, for all groups of any size: the first and the fourth rule agree with all homomorphisms, and
+        the other three do not. The three homomorphisms of the explanation and the answers that the rules give there are
+        checked.'
+  - id: dev.cat.natural.power-maps.a-rule-for-everyone/rules-on-solutions
+    marks: {purpose: natural-rules-on-elements, capability: apply, about: [cat.natural.power-maps], needs: [], world: groups,
+      load: 3, belief: Fewer elements to answer for means more rules.}
+    form: numbers
+    question: 'A rule gets a group $G$ and an element $x$ of $G$ that satisfies the first condition, and answers with an
+      element of $G$ that satisfies the second. Here $e$ is the neutral element. The rule has to agree with all homomorphisms:
+      if $x$ has the answer $y$, then $f(x)$ has the answer $f(y)$. How many rules are there?'
+    rows:
+    - $x^2 = e$, any answer
+    - $x^6 = e$, any answer
+    - $x^2 = e$, the answer $y$ must satisfy $y^3 = e$
+    - $x^4 = e$, the answer $y$ must satisfy $y^2 = e$
+    answer:
+    - 2
+    - 6
+    - 1
+    - 2
+    explanation: An $x$ with $x^n = e$ is the image of $1$ under exactly one homomorphism from the remainders modulo $n$
+      with addition. So the rule is known by its answer $a$ to this one element, and $x$ has the answer $x^a$. Any remainder
+      $a$ that satisfies the second condition is allowed. Modulo $2$ and modulo $6$ all are allowed. With $x^2 = e$ and
+      $3a = 0$ modulo $2$ only $a = 0$ is left. With $x^4 = e$ and $2a = 0$ modulo $4$ there are $a = 0$ and $a = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RuleForEveryone.lean
+      declaration: Arche.Drills.Items.RuleForEveryone.rules_on_solutions
+      scope: The four numbers, counted as rules on all groups. For every n >= 1 and every x with x^n = e there is exactly
+        one homomorphism from the remainders modulo n that sends 1 to x, each rule is x -> x^a for exactly one remainder
+        a, and with the condition y^m = e exactly the a with m a = 0 modulo n occur.
+- name: square
+  title: Do both ways agree?
+  show: 1
+  place: after "refutes it with a single one"
+  note: '*Follow one element both ways.* Good tests are a map that sends two different elements to the same one, and a map
+    that does not reach everything.'
+  items:
+  - id: dev.cat.natural.power-maps.a-rule-for-everyone/both-ways-round
+    marks: {purpose: naturality-test, capability: apply, about: [cat.bidual.transformation], needs: [], world: sets, load: 2,
+      belief: 'If no choice is made, the rule is natural.'}
+    form: choice
+    many: true
+    question: 'For a set $X$ let $P(X)$ be the set of its subsets. A map $f : X \to Y$ works on pairs by $(x, y) \mapsto
+      (f(x), f(y))$ and on subsets by $A \mapsto f(A)$. Each rule gives a map for every set $X$. For which does it make
+      no difference, for all maps $f$, whether one first applies the rule and then $f$, or first $f$ and then the rule?'
+    options:
+    - 'From $X$ to $P(X)$: $x \mapsto \{x\}$'
+    - 'From $X$ to $X \times X$: $x \mapsto (x, x)$'
+    - 'From $P(X)$ to $P(X)$: $A$ goes to the set of all elements that are not in $A$'
+    - 'From $X \times X$ to $P(X)$: $(x, y) \mapsto \{x, y\}$'
+    - 'From $X$ to $P(X)$: every $x$ goes to the whole set $X$'
+    notes:
+    - ''
+    - ''
+    - Send two elements to the same one.
+    - ''
+    - Take a map that does not reach everything.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: '$f$ sends $\{x\}$ to $\{f(x)\}$, the pair $(x, x)$ to $(f(x), f(x))$, and $\{x, y\}$ to $\{f(x), f(y)\}$.
+      For the third take a map from a set with two elements to a set with one: $\{x\}$ has the complement $\{y\}$, which
+      goes to the whole set with one element, but the image of $\{x\}$ has the empty set as complement. For the last let
+      $f$ send a set with one element into a set with two. The whole of the first set does not go to the whole of the second.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RuleForEveryone.lean
+      declaration: Arche.Drills.Items.RuleForEveryone.both_ways_round
+      scope: 'The whole key, for sets of any size: the first, second and fourth rule make no difference for all maps f,
+        and the third and the last do. The two examples of the explanation are checked.'
+- name: actions
+  title: How many maps respect the exchange?
+  show: 1
+  place: after "Such maps are called *equivariant*"
+  note: '*Take one element from each orbit of the first set, and choose its image.* Then see what the action says about
+    the other elements, and whether the choice was allowed.'
+  items:
+  - id: dev.cat.natural.power-maps.a-rule-for-everyone/maps-that-respect
+    marks: {purpose: equivariant-maps, capability: apply, about: [cat.natural.equivariant], needs: [], world: finite sets,
+      load: 2, belief: 'If two sets are large enough, there is always such a map.'}
+    form: numbers
+    question: On $X = \{1, 2\}$ let $s$ exchange $1$ and $2$. On $Y = \{1, 2, 3\}$ let $s$ exchange $1$ and $2$ and leave
+      $3$ where it is. How many maps $\varphi$ satisfy $\varphi(s(x)) = s(\varphi(x))$ for all $x$?
+    rows:
+    - From $X$ to $Y$
+    - From $Y$ to $X$
+    - From $X$ to $X$
+    - From $Y$ to $Y$
+    answer:
+    - 3
+    - 0
+    - 2
+    - 3
+    explanation: From $X$ to $Y$ choose $\varphi(1)$ among three elements, and $\varphi(2) = s(\varphi(1))$ follows. From
+      $Y$ to $X$ the image of $3$ would have to stay where it is, and in $X$ nothing does. From $X$ to $X$ there are two
+      choices for $\varphi(1)$. From $Y$ to $Y$ there are three choices for $\varphi(1)$, and $3$ can only go to $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RuleForEveryone.lean
+      declaration: Arche.Drills.Items.RuleForEveryone.maps_that_respect
+      scope: 'The four numbers, and the choices that the explanation counts: the image of 1 is free where such maps exist,
+        the image of 2 follows, 3 can only go to 3, and in X nothing stays where it is.'
+- name: unchanged
+  title: What stays in its place?
+  show: 1
+  place: after the false claim about rows and rearrangements
+  note: '*Rename the elements.* What can be described without names is not changed by it. What needs a name is changed by
+    some renaming.'
+  items:
+  - id: dev.cat.natural.power-maps.a-rule-for-everyone/what-stays
+    marks: {purpose: invariant-element, capability: apply, about: [cat.natural.false-pointwise], needs: [], world: finite
+        sets, load: 2, belief: Sets with equally many elements behave alike when things are renamed.}
+    form: choice
+    many: true
+    question: 'Let $X = \{1, 2, 3\}$. Each bijection $f : X \to X$ carries along whatever is built from the elements of
+      $X$: a subset $A$ becomes $f(A)$, a row becomes the row of the images, and a map $h$ from $X$ to $X$ becomes the map
+      that sends $f(x)$ to $f(h(x))$, for each $x$. In which sets is there an element that is carried to itself by *every*
+      $f$?'
+    options:
+    - The set $X = \{1, 2, 3\}$, in which $x$ becomes $f(x)$
+    - The set of the subsets of $X$
+    - The set of the bijections from $X$ to $X$
+    - The set of the ways to put the elements of $X$ in a row
+    - The set of all maps from $X$ to $X$
+    notes:
+    - Exchange two elements.
+    - ''
+    - ''
+    - Exchange the first two of the row.
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: The empty subset and the whole set are carried to themselves. A map $h$ is carried to $f \circ h \circ
+      f^{-1}$, and the identity stays, both among all maps and among the bijections. Every element of $X$ is moved by some
+      bijection. And a row is moved by every bijection but the identity.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RuleForEveryone.lean
+      declaration: Arche.Drills.Items.RuleForEveryone.what_stays
+      scope: The whole key. The empty subset, the whole set and the identity are carried to themselves by every bijection,
+        every element of X is moved by some bijection, and a row is moved by every bijection but the identity.

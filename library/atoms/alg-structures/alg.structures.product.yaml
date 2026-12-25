@@ -1,0 +1,25 @@
+id: alg.structures.product
+kind: statement
+cluster: alg-structures
+status: draft
+title: Maps into a product of algebras
+gist: A homomorphism into a product is the same as one homomorphism into each factor, and together they separate
+  what one of them separates.
+body: |-
+  Let $(A_i)_{i\in I}$ be a family of algebras of one signature, indexed by a set $I$, and let $P=\prod_{i\in I}A_i$ with the projections $p_i:P\to A_i$.
+
+  (a) The $p_i$ are homomorphisms. For every algebra $C$ and every family of homomorphisms $f_i:C\to A_i$ there is exactly one homomorphism $f:C\to P$ with $p_if=f_i$ for all $i$, namely $f(c)=(f_i(c))_{i\in I}$.
+
+  (b) $\ker f=\bigcap_{i\in I}\ker f_i$, where the empty intersection is the relation $C\times C$. So $f$ is injective if and only if for any two different elements of $C$ there is an $i$ for which $f_i$ takes different values.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use the product of algebras with the operations in each component.
+relations:
+- relation: same-idea-as
+  target: cat.products.arrows
+  reason: The property says that this algebra is a product in the category of algebras of the signature.

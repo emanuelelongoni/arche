@@ -1,0 +1,94 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "The longest and the shortest way"
+  claim: For real x, y one has 5x^2 + 8xy + 5y^2 = (9/2)(x+y)^2 + (1/2)(x-y)^2. If x^2 + y^2 = 1 the value lies between 1 and 9, with 9 exactly for x =
+    y and 1 exactly for x = -y. The points of the curve 5x^2 + 8xy + 5y^2 = 9 have distances from 0 between 1 and 3, and both are reached, 1 exactly on
+    the line of (1,1) and 3 exactly on the line of (1,-1). The matrix with the rows (5,3), (3,5) sends (1,1) to 8(1,1) and (1,-1) to 2(1,-1).
+  lean:
+    path: lean/Arche/Developments/TiltedEllipse/Claim1.lean
+    declaration: Arche.Developments.TiltedEllipse.Claim1.certificate
+    scope: All parts of the claim, for all real x and y. Equality on the unit circle and on the curve is proved in both directions (distance 1 exactly on
+      the line of (1,1), distance 3 exactly on the line of (1,-1)), and both cases occur.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The longest and the shortest way", the sine functions'
+  claim: On the span of sin x, ..., sin nx with the integral of the product from 0 to pi, the operator f -> -f'' maps the space into itself and is self-adjoint,
+    sin kx is an eigenvector with the eigenvalue k^2, and so the integral of sin jx sin kx from 0 to pi is 0 for different j, k at least 1.
+  lean:
+    path: lean/Arche/Developments/TiltedEllipse/Claim2.lean
+    declaration: Arche.Developments.TiltedEllipse.Claim2.certificate
+    scope: All parts of the claim, for every n. The functions are taken on the whole real line, and T is a linear map from the span of sin x, ..., sin nx
+      to itself with Tf = -f''. That the integral of the product is positive definite on this span is not part of the claim and is not proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"One is enough"'
+  claim: Let T be a self-adjoint operator on a real inner product space, u a unit vector and L = <Tu,u>, and suppose <Tv,v> <= L <v,v> for all v. Then Tu
+    = L u.
+  lean:
+    path: lean/Arche/Developments/TiltedEllipse/Claim3.lean
+    declaration: Arche.Developments.TiltedEllipse.Claim3.certificate
+    scope: The whole claim, for a real inner product space of any dimension. That a unit vector with the largest value exists is not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "Walks that come home"
+  claim: Let n be at least 2 and A the n by n matrix with 0 on the diagonal and 1 elsewhere. The entry i, j of A^k is the number of lists of k+1 places
+    that begin with i, end with j and in which neighbours are different. A = (n-1)P - (I-P) with P = J/n the orthogonal projection onto the line of (1,...,1).
+    The entry i, i of A^k is ((n-1)^k + (-1)^k (n-1))/n. For n at least 3 its quotient by (n-1)^k tends to 1/n.
+  lean:
+    path: lean/Arche/Developments/TiltedEllipse/Claim4.lean
+    declaration: Arche.Developments.TiltedEllipse.Claim4.certificate
+    scope: All parts of the claim, for every n at least 2 and every k at least 0; the limit for n at least 3. A walk is a list of k+1 places with different
+      neighbours, and P is shown to be the orthogonal projection of Euclidean n-space onto the line of (1,...,1).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "The polynomials that nobody has to calculate"
+  claim: On real polynomials of degree at most n with the integral of the product from -1 to 1, Tf = -((1-x^2) f')' maps the space into itself and is self-adjoint,
+    T(x^k) = k(k+1) x^k - k(k-1) x^(k-2), its eigenvalues are exactly the k(k+1) for k = 0,...,n, and each has, up to a factor, exactly one eigenvector,
+    which has degree k and is perpendicular to all polynomials of smaller degree.
+  lean:
+    path: lean/Arche/Developments/TiltedEllipse/Claim5.lean
+    declaration: Arche.Developments.TiltedEllipse.Claim5.certificate
+    scope: All parts of the claim, for every n at least 0. For k = 0 and k = 1 the term k(k-1)x^(k-2) is read as 0. That the integral of the product is
+      positive definite is not part of the claim and is not proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "The largest eigenvalue, from below"
+  claim: Let A be a real symmetric n by n matrix, n at least 1, and L its largest eigenvalue. Then <Av,v> <= L <v,v> for all v, with equality exactly if
+    Av = L v. Each diagonal entry is at most L. The sum of all entries divided by n is at most L, with equality exactly if every row has the sum L. For
+    n at least 2 the largest eigenvalue of the matrix without the last row and column is at most L.
+  lean:
+    path: lean/Arche/Developments/TiltedEllipse/Claim6.lean
+    declaration: Arche.Developments.TiltedEllipse.Claim6.certificate
+    scope: All parts of the claim, for every real symmetric n by n matrix with n at least 1; the part on the smaller matrix for n at least 2. It is also
+      proved that a largest eigenvalue exists.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

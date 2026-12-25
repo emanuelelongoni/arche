@@ -1,0 +1,31 @@
+id: set.numbers.false-nines.witness
+kind: witness
+cluster: set-numbers
+status: draft
+title: The remainder is smaller than every positive number
+gist: The differences 1/10, 1/100, 1/1000 and so on form a null sequence, so the two sequences define one number.
+body: |-
+  *The computation*
+
+  The number $0.999\ldots$ is the class of the sequence $x_n=1-10^{-n}$. The number $1$ is the class of the constant sequence $1$. The differences are $1-x_n=10^{-n}$. For every rational $\varepsilon>0$ we have $10^{-n}<\varepsilon$ from some place on, because $10^n\ge n$ and some natural number is larger than $\frac1\varepsilon$. So the differences form a null sequence, and $0.999\ldots=1$. If one defines $0.999\ldots$ as the least upper bound of the numbers $x_n$, the result is the same. Every $b<1$ is less than some $x_n$, namely as soon as $10^{-n}<1-b$, so no $b<1$ is an upper bound.
+
+  *Where the argument breaks*
+
+  It passes from "every member is less than $1$" to "the limit is less than $1$". In a limit the sign $<$ may become $=$. What follows is only that $0.999\ldots\le1$. The symbol $0.999\ldots$ does not name a process that is still going on. It names the number that the sequence approaches.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: set.numbers.false-nines
+parts:
+- id: the-computation
+  title: The computation
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Decimals.lean
+  declaration: Arche.Lessons.First.W1Numbers.Decimals.nines_refuted
+  scope: 'In the field of classes constructed in Reals.lean: the member with n+1 nines is 1 - 10^(-(n+1)) and less
+    than 1, the differences from 1 form a null sequence, and the class 0.999… equals 1, so it is not less than 1.
+    Also that the rule from "every member is less than 1" to "the class is less than 1" is false, and that "at most
+    1" does follow. The remarks on what the symbol names are not formalised.'

@@ -1,0 +1,24 @@
+id: set.numbers.reals-work
+kind: statement
+cluster: set-numbers
+status: draft
+title: The real numbers exist
+gist: Classes of Cauchy sequences of fractions form an ordered field without gaps.
+body: |-
+  The relation between Cauchy sequences in [[set.numbers.reals]] is an equivalence relation. The sum, the product and the order of classes do not depend on the sequences that represent them. With them $\mathbb R$ is a complete ordered field. The map that sends a rational number $r$ to the class of the constant sequence $r$ is injective and respects sums, products and the order.
+
+  By [[ana.line.unique]] any other complete ordered field differs from this one only in the names of its elements. So one may forget how the real numbers were made and use only that they are a complete ordered field.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.reals
+  capability: read
+  reason: The set, the sum, the product and the order are defined there.
+- atom: set.numbers.rings
+  capability: read
+  reason: The laws of an ordered field are listed there.
+- atom: ana.line.supremum
+  capability: read
+  reason: An ordered field is complete if bounded nonempty sets have least upper bounds.

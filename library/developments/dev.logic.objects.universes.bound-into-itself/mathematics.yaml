@@ -1,0 +1,97 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"What one would like to have"'
+  claim: >-
+    For a universe (Type u): the identity for all types is an element of the product over A of A -> A; a family over A is a function A -> Type u and can be defined
+    by recursion.
+  lean:
+    path: lean/Arche/Developments/BoundIntoItself/Claim1.lean
+    declaration: Arche.Developments.BoundIntoItself.Claim1.certificate
+    scope: All parts of the claim. The identity for all types is given for any type U with types El(a) and for Type u; every type spread over A comes from a function
+      A -> Type u; a family over the numbers is defined by recursion in exactly one way. Recursion over other inductive types is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Bound in"'
+  claim: >-
+    In trees node(a, f) with a : U and f : El a -> T no tree is one of its own branches; nor a branch of a branch of itself.
+  lean:
+    path: lean/Arche/Developments/BoundIntoItself/Claim2.lean
+    declaration: Arche.Developments.BoundIntoItself.Claim2.certificate
+    scope: All parts of the claim, for any type U with types El(a), by induction over the trees and transport as on the page. It depends on no axioms.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The book of all books"'
+  claim: >-
+    If t : U and i : El t -> T, j : T -> El t with i (j x) = x, then there is an element of the empty type; a U with a name for U and closed under forming the types
+    of trees does not exist (state it with an assumed name for T from a name for U). The tree of all trees that are not their own branches is the tree of all trees:
+    every tree x satisfies not (x in x). Reuse the certificate of logic.typed.no-type-of-types.
+  lean:
+    path: lean/Arche/Developments/BoundIntoItself/Claim3.lean
+    declaration: Arche.Developments.BoundIntoItself.Claim3.certificate
+    scope: All parts of the claim, with the certificate of logic.typed.no-type-of-types reused. That U has a name for the type of trees is derived from a name for
+      U and closure under types of trees. A tree has as branches exactly the trees that are not their own branches if and only if it has all trees as branches, and
+      there is no such tree. It depends on no axioms. Girard's theorem and the attribution to Mirimanoff are not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A staircase"'
+  claim: >-
+    The type of all types in Type 0 with an operation lies in Type 1. No type A in Type 0 is equivalent to Type 0 (or: there is no injective map from Type 0 to a
+    type in Type 0; Mathlib has this).
+  lean:
+    path: lean/Arche/Developments/BoundIntoItself/Claim4.lean
+    declaration: Arche.Developments.BoundIntoItself.Claim4.certificate
+    scope: All parts of the claim, for every universe Type u of Lean. No type in Type u is equivalent to Type u, no map from Type u into it is injective, and the
+      same holds for the type of all types with an operation. What the page says about the collection of all groups is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "More than there are numbers"
+  claim: >-
+    Trees whose nodes have finitely many branches: infinitely many. Trees whose nodes have finitely many branches or a sequence of branches: no sequence contains
+    all of them; the node with the branches x_0, x_1, ... is different from every x_n.
+  lean:
+    path: lean/Arche/Developments/BoundIntoItself/Claim5.lean
+    declaration: Arche.Developments.BoundIntoItself.Claim5.certificate
+    scope: 'All parts of the claim, by the argument of the page: the finitely many or the sequence of trees are bound together, and the new tree is different from
+      each of them. The changed sequence of noughts and ones is proved for comparison.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "A list of all families"
+  claim: >-
+    There is no f : A -> (A -> U) such that every P : A -> U is some f a (also for families of types, up to functions in both directions: X <-> not X is impossible).
+  lean:
+    path: lean/Arche/Developments/BoundIntoItself/Claim6.lean
+    declaration: Arche.Developments.BoundIntoItself.Claim6.certificate
+    scope: 'All parts of the claim, for any U with a name for the empty type and names for products, and for Type u: the family not (f x x) is not on the list, not
+      even up to functions in both directions. The barber and the numbered sentences of the answers are proved as well, a sentence about a number being any property
+      of numbers. It depends on no axioms.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

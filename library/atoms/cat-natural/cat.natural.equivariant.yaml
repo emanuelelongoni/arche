@@ -1,0 +1,26 @@
+id: cat.natural.equivariant
+kind: statement
+cluster: cat-natural
+status: draft
+title: Natural maps between actions
+gist: If actions are read as functors, the natural transformations between them are the equivariant maps.
+body: |-
+  Let $G$ be a group and let $\mathcal G$ be the category with one object $\star$ whose arrows are the elements of $G$. Let $G$ act on the sets $X$ and $Y$ from the left, and let $F_X,F_Y:\mathcal G\to\mathbf{Set}$ be the functors that belong to the actions.
+
+  (a) A natural transformation $F_X\Rightarrow F_Y$ is the same as a map $\varphi:X\to Y$ with $\varphi(g\cdot x)=g\cdot\varphi(x)$ for all $g\in G$ and $x\in X$, that is, an equivariant map.
+
+  (b) It is a natural isomorphism if and only if $\varphi$ is bijective.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.action-as-functor
+  capability: read
+  reason: Read an action of a group as a functor to sets.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Know equivariant maps and isomorphisms of actions.
+- atom: cat.bidual.iso
+  capability: read
+  reason: Know natural transformations and natural isomorphisms.

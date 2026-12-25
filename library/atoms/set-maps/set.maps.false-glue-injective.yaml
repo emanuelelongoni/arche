@@ -1,0 +1,26 @@
+id: set.maps.false-glue-injective
+kind: refuted-claim
+cluster: set-maps
+status: draft
+title: Injective on every piece, hence injective
+gist: A property that is checked on two points at once cannot be checked on pieces that separate them.
+body: |-
+  Let $X=\bigcup_{i\in I}X_i$ and let $f:X\to Y$ be a map. If the restriction of $f$ to $X_i$ is injective for every $i$, then $f$ is injective.
+
+  *Why it is tempting*
+
+  A map is known by its restrictions to the pieces ([[set.maps.gluing]]), so it seems that every property of $f$ can be read there. For some conclusions this is right: if one of the restrictions is surjective, then $f$ is surjective.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Injective is the property that is claimed to pass from the pieces to the whole.
+- atom: set.maps.gluing
+  capability: recognise
+  reason: The statement that makes the claim tempting.
+parts:
+- id: why-it-is-tempting
+  title: Why it is tempting

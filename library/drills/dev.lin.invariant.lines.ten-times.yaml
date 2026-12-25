@@ -1,0 +1,231 @@
+owner: dev.lin.invariant.lines.ten-times
+piles:
+- name: lines
+  title: Along the lines
+  show: 2
+  place: before "First the numbers"
+  note: '*Just apply the map.* To test a vector, calculate its image and compare. To apply a map many times, look for vectors
+    that it only multiplies by a number.'
+  items:
+  - id: dev.lin.invariant.lines.ten-times/test-the-vectors
+    marks: {purpose: testing-vectors, capability: apply, about: [lin.turn.eigen], needs: [], world: real matrices, load: 1,
+      belief: A multiple of an eigenvector has another eigenvalue.}
+    form: choice
+    many: true
+    question: Which of these vectors are eigenvectors of the real matrix $\begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix}$?
+      (The matrix is applied to columns. An eigenvector is a nonzero vector that is sent to a multiple of itself.)
+    options:
+    - $(2, 3)$
+    - $(1, -1)$
+    - $(1, 1)$
+    - $(-4, -6)$
+    - $(0, 0)$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $(2, 3)$ is sent to $(8, 12)$, four times itself. $(1, -1)$ is sent to $(-1, 1)$, that is, $-1$ times itself.
+      $(1, 1)$ is sent to $(3, 5)$, which is not a multiple of $(1, 1)$. $(-4, -6)$ is a multiple of $(2, 3)$, so it is
+      sent to four times itself. $(0, 0)$ is excluded.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TenTimes.lean
+      declaration: Arche.Drills.Items.TenTimes.test_the_vectors
+      scope: 'The key: (2,3) and (-4,-6) are eigenvectors for 4 and (1,-1) for -1; (1,1) goes to (3,5) and is an eigenvector
+        for no number, and (0,0) is none. The matrix acts on columns.'
+  - id: dev.lin.invariant.lines.ten-times/five-times
+    marks: {purpose: powers-along-lines, capability: apply, about: [lin.turn.eigen], needs: [], world: the plane, load: 1}
+    form: numbers
+    question: A linear map $T$ of the real plane has $T(1, 1) = (3, 3)$ and $T(1, -1) = (-1, 1)$. Apply it five times to
+      $(2, 0)$.
+    rows:
+    - first coordinate of the result
+    - second coordinate of the result
+    answer:
+    - 242
+    - 244
+    explanation: $(2, 0) = (1, 1) + (1, -1)$. The first part is multiplied by $3$ each time, and the second by $-1$. After
+      five times one has $243\,(1, 1) - (1, -1) = (242, 244)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TenTimes.lean
+      declaration: Arche.Drills.Items.TenTimes.five_times
+      scope: Every linear T with the two given values has T^5(2,0) = (242,244), and exactly one such T exists.
+- name: numbers
+  title: Finding the numbers
+  show: 3
+  place: before "Different numbers, independent vectors"
+  note: '*When is $T - \lambda$ not injective?* In finite dimension a determinant decides. For a triangular matrix one can
+    see it. In infinite dimension go back to the equation $Tv = \lambda v$ itself.'
+  items:
+  - id: dev.lin.invariant.lines.ten-times/largest-and-smallest
+    marks: {purpose: finding-eigenvalues, capability: apply, about: [lin.invariant.roots, lin.charpoly.polynomials], needs: [],
+      world: real matrices, load: 1}
+    form: numbers
+    question: Find the eigenvalues of these real matrices $A$, that is, the numbers $\lambda$ with $Av = \lambda v$ for
+      some $v \ne 0$.
+    rows:
+    - '$\begin{pmatrix} 2 & 4 \\ 3 & 3 \end{pmatrix}$: the largest'
+    - '$\begin{pmatrix} 2 & 4 \\ 3 & 3 \end{pmatrix}$: the smallest'
+    - '$\begin{pmatrix} 2 & 7 & 1 \\ 0 & 5 & 8 \\ 0 & 0 & 3 \end{pmatrix}$: the largest'
+    - '$\begin{pmatrix} 2 & 7 & 1 \\ 0 & 5 & 8 \\ 0 & 0 & 3 \end{pmatrix}$: the smallest'
+    answer:
+    - 6
+    - -1
+    - 5
+    - 2
+    explanation: The first has the characteristic polynomial $t^2 - 5t - 6 = (t - 6)(t + 1)$. In the second, $tI - A$ is
+      triangular too, so its determinant is $(t - 2)(t - 5)(t - 3)$. The eigenvalues are the diagonal entries.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TenTimes.lean
+      declaration: Arche.Drills.Items.TenTimes.largest_and_smallest
+      scope: Both characteristic polynomials of the explanation, the full sets of eigenvalues {6,-1} and {2,5,3}, and the
+        greatest and the least of each.
+  - id: dev.lin.invariant.lines.ten-times/trace-and-determinant
+    marks: {purpose: finding-eigenvalues, capability: apply, about: [lin.charpoly.polynomials, lin.invariant.roots], needs: [],
+      world: real matrices, load: 1}
+    form: numbers
+    question: Let $T$ be an operator, that is, a linear map from a vector space to itself. A vector $v \ne 0$ with $Tv =
+      \lambda v$ is called an eigenvector of $T$, and the number $\lambda$ its eigenvalue. The operator of a real $2$ by
+      $2$ matrix $A$ has the trace $9$ and the determinant $14$. Find its two eigenvalues.
+    rows:
+    - the larger one
+    - the smaller one
+    answer:
+    - 7
+    - 2
+    explanation: The characteristic polynomial of a $2$ by $2$ matrix $A$ is $t^2 - (\operatorname{tr} A)\,t + \det A$.
+      Here it is $t^2 - 9t + 14 = (t - 7)(t - 2)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TenTimes.lean
+      declaration: Arche.Drills.Items.TenTimes.trace_and_determinant
+      scope: The formula t^2 - (tr A)t + det A for real 2 by 2 matrices. Every such matrix with trace 9 and determinant
+        14 has exactly the eigenvalues 7 and 2, and one exists.
+  - id: dev.lin.invariant.lines.ten-times/derivative-of-polynomials
+    marks: {purpose: infinite-dimension, capability: apply, about: [lin.turn.eigen, lin.invariant.false-surjective], needs: [],
+      world: polynomials, load: 2, belief: 'In every dimension, if 0 is an eigenvalue, the map is not surjective.'}
+    form: choice
+    many: true
+    question: Let $T$ be an operator, that is, a linear map from a vector space to itself. A vector $v \ne 0$ with $Tv =
+      \lambda v$ is called an eigenvector of $T$, and the number $\lambda$ its eigenvalue. Let $D$ be the derivative on
+      the space of all real polynomials. Which statements are true?
+    options:
+    - $0$ is an eigenvalue of $D$.
+    - $1$ is an eigenvalue of $D$.
+    - $D$ is injective.
+    - $D$ is surjective.
+    answer:
+    - 0
+    - 3
+    explanation: The derivative of a polynomial $f \ne 0$ is $0$ or has a smaller degree than $f$. So $f^\prime = \lambda
+      f$ with $f \ne 0$ is only possible for $\lambda = 0$, and then $f$ is constant. So $0$ is the only eigenvalue. But
+      $D$ is surjective, since every polynomial is a derivative. In finite dimension this could not happen.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TenTimes.lean
+      declaration: Arche.Drills.Items.TenTimes.derivative_of_polynomials
+      scope: All four options are decided. 0 is the only eigenvalue, with the nonzero constants as eigenvectors. In finite
+        dimension, over every field, the eigenvalue 0 excludes surjectivity.
+- name: independent
+  title: How many can there be?
+  show: 2
+  place: before "Two maps at once"
+  note: '*Different numbers, independent vectors.* What would too many eigenvalues do to the space? And what must a sum
+    of eigenvectors satisfy? Write down the equation and use the theorem on independence.'
+  items:
+  - id: dev.lin.invariant.lines.ten-times/at-most-the-dimension
+    marks: {purpose: number-of-eigenvalues, capability: apply, about: [lin.turn.independent, lin.invariant.roots], needs: [],
+      world: a space of dimension 3, load: 1, belief: An operator on a space of dimension 3 always has exactly 3 different
+        eigenvalues.}
+    form: choice
+    many: true
+    question: Let $T$ be an operator, that is, a linear map from a vector space to itself. A vector $v \ne 0$ with $Tv =
+      \lambda v$ is called an eigenvector of $T$, and the number $\lambda$ its eigenvalue. Let the real vector space have
+      the dimension $3$. Which of these lists can be the list of all its eigenvalues, each written once?
+    options:
+    - $1, 2, 3$
+    - $4, 0$
+    - $0$
+    - $1, 2, 3, 4$
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Eigenvectors for different eigenvalues are independent, so there are at most three eigenvalues. The first
+      list belongs to the diagonal matrix with $1, 2, 3$, the second to the one with $4, 4, 0$, and the third to the zero
+      operator. Four different eigenvalues would need four independent vectors.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TenTimes.lean
+      declaration: Arche.Drills.Items.TenTimes.at_most_the_dimension
+      scope: On every real space of dimension 3 the lists 1,2,3 and 4,0 and 0 occur as the exact sets of eigenvalues, and
+        1,2,3,4 does not. There are never more than three.
+  - id: dev.lin.invariant.lines.ten-times/sum-of-two
+    marks: {purpose: independence-used, capability: explain, about: [lin.turn.independent], needs: [], world: any space,
+      load: 1, belief: Sums of eigenvectors are eigenvectors.}
+    form: yesno
+    question: Let $T$ be an operator, that is, a linear map from a vector space to itself. A vector $v \ne 0$ with $Tv =
+      \lambda v$ is called an eigenvector of $T$, and the number $\lambda$ its eigenvalue. Let $v$ and $w$ be eigenvectors
+      of $T$ for two different eigenvalues. Can $v + w$ be an eigenvector of $T$?
+    answer: false
+    explanation: Let $Tv = \lambda v$ and $Tw = \mu w$ with $\lambda \ne \mu$, and suppose that $T(v + w) = \kappa(v + w)$.
+      Then $(\lambda - \kappa)v + (\mu - \kappa)w = 0$. As $v$ and $w$ are independent, $\lambda = \kappa = \mu$, a contradiction.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TenTimes.lean
+      declaration: Arche.Drills.Items.TenTimes.sum_of_two
+      scope: Over every field and in every dimension v and w are independent, and v + w is an eigenvector for no number.
+- name: two-maps
+  title: One map or two
+  show: 2
+  place: before the proof from memory
+  note: '*Is it the same vector?* From one eigenvector of one operator one can conclude a lot about everything that is made
+    out of this operator. For two operators ask whether they share an eigenvector.'
+  items:
+  - id: dev.lin.invariant.lines.ten-times/made-from-one
+    marks: {purpose: polynomials-in-one-operator, capability: apply, about: [lin.turn.eigen], needs: [], world: one operator,
+      load: 1}
+    form: numbers
+    question: Let $T$ be an operator, that is, a linear map from a vector space to itself. A vector $v \ne 0$ with $Tv =
+      \lambda v$ is called an eigenvector of $T$, and the number $\lambda$ its eigenvalue. Let the space be real, and let
+      $v$ be an eigenvector of $T$ for the eigenvalue $2$. Then $v$ is also an eigenvector of these operators. For which
+      eigenvalues? ($1$ is the identity map.)
+    rows:
+    - $T^3$
+    - $5T - 3$
+    - $T^2 - 3T + 1$
+    answer:
+    - 8
+    - 7
+    - -1
+    explanation: $T^3v = 2^3v = 8v$. $(5T - 3)v = 10v - 3v = 7v$. And $(T^2 - 3T + 1)v = 4v - 6v + v = -v$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TenTimes.lean
+      declaration: Arche.Drills.Items.TenTimes.made_from_one
+      scope: On every real space the eigenvalues at v are 8, 7 and -1, and no others.
+  - id: dev.lin.invariant.lines.ten-times/product-of-two
+    marks: {purpose: two-operators, capability: apply, about: [lin.invariant.false-sum], needs: [], world: two operators,
+      load: 1, belief: The eigenvalues of ST are products of eigenvalues of S and T.}
+    form: numbers
+    question: Let $T$ be an operator, that is, a linear map from a vector space to itself. A vector $v \ne 0$ with $Tv =
+      \lambda v$ is called an eigenvector of $T$, and the number $\lambda$ its eigenvalue. Let $S(x, y) = (y, 0)$ and $T(x,
+      y) = (0, x)$ on the real plane. Both have $0$ as their only eigenvalue. What are the eigenvalues of $ST$, where $T$
+      is applied first?
+    rows:
+    - the larger one
+    - the smaller one
+    answer:
+    - 1
+    - 0
+    explanation: $ST(x, y) = S(0, x) = (x, 0)$. This is a projection. It keeps $(1, 0)$, so $1$ is an eigenvalue, and it
+      sends $(0, 1)$ to $0$. In the plane there are at most two, so these are all. The eigenvalues of a product need not
+      be products of eigenvalues.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TenTimes.lean
+      declaration: Arche.Drills.Items.TenTimes.product_of_two
+      scope: S and T have only the eigenvalue 0. ST(x,y) = (x,0) has exactly the eigenvalues 1 and 0, and 1 is not a product
+        of eigenvalues of S and T.

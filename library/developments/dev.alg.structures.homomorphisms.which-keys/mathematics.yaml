@@ -1,0 +1,163 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    Let S be the smallest set of integers that contains 6 and 10 and is closed under addition. The even positive integers that are not in S are exactly 2, 4, 8 and
+    14, and S contains only even numbers. The smallest set that contains 6 and 10 and is closed under addition and subtraction is the set of all even integers. The
+    smallest set that contains 6, 10 and 1 and is closed under addition and subtraction is the set of all integers.
+  lean:
+    path: lean/Arche/Developments/WhichKeys/Claim1.lean
+    declaration: Arche.Developments.WhichKeys.Claim1.certificate
+    scope: All parts of the claim. The smallest set closed under addition is found as the set of all 6a + 10b with a, b not both 0, and it misses exactly 2, 4, 8
+      and 14 among the even positive integers. "Smallest" means that the set has the property and lies in every set that has it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What is a part?", after the table'
+  claim: >-
+    Let A be an algebra of a signature, and let some of its symbols be chosen. Every subalgebra of A is closed under the chosen operations alone, so naming more operations
+    never adds a subalgebra; and every homomorphism for all symbols is one for the chosen symbols. If a further operation is the value of an expression in the given
+    ones (as x - y is x + (-y)), then the subalgebras are the same with it and without it.
+  lean:
+    path: lean/Arche/Developments/WhichKeys/Claim2.lean
+    declaration: Arche.Developments.WhichKeys.Claim2.certificate
+    scope: 'All parts of the claim, for every signature, every algebra, every choice of symbols and every expression in finitely many variables. Also proved: a further
+      operation that is composed from the given ones does not change the homomorphisms either. The example x - y = x + (-y) is proved in every additive group.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"What is a part?", the pause on finite groups'
+  claim: >-
+    A non-empty subset of a finite group that is closed under the product contains the neutral element and with each element its inverse. In the group of the integers
+    the statement on inverses fails: the non-negative integers are closed under addition and contain 1 but not -1.
+  lean:
+    path: lean/Arche/Developments/WhichKeys/Claim3.lean
+    declaration: Arche.Developments.WhichKeys.Claim3.certificate
+    scope: All parts of the claim, for every finite group, with the page's description of the inverse as a power. In the integers the set 0, 1, 2, ... is closed under
+      addition and contains 1 and not -1, and no sum 1 + ... + 1 is 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Nothing at all"'
+  claim: >-
+    The empty set is a subalgebra of A if and only if the signature has no symbol with zero places. On the integers, let f(x) = x + 2 for even x and f(x) = x for
+    odd x: then {1} and {3} are closed under f and have no common element. The intersection of all subalgebras that contain a set S is a subalgebra, contains S, and
+    lies in each of them. The smallest subset of the integers that contains 6 and 10 and is closed under +, - and 0 is the set of the multiples of 2.
+  lean:
+    path: lean/Arche/Developments/WhichKeys/Claim4.lean
+    declaration: Arche.Developments.WhichKeys.Claim4.certificate
+    scope: All parts of the claim. The statements on the empty set and on the intersection hold for every signature and every algebra, those on the integers as stated.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Maps that do not mind when you press"'
+  claim: >-
+    x -> 2x respects addition, change of sign and 0 on the integers, and not the product. x -> |x| respects the product on the integers and not the sum. x -> 2^x
+    is a homomorphism from the real numbers with +, sign change, 0 to the positive real numbers with product, x -> 1/x, 1.
+  lean:
+    path: lean/Arche/Developments/WhichKeys/Claim5.lean
+    declaration: Arche.Developments.WhichKeys.Claim5.certificate
+    scope: All parts of the claim. The two maps that are homomorphisms are stated as homomorphisms of algebras with three keys of two, one and no places. That multiplying
+      by 2 does not respect the product, and that the absolute value does not respect the sum, is proved by an example each.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"How little one has to know", the pause'
+  claim: >-
+    The homomorphisms from the group Z/4 to the group Z/6 are exactly x -> 0 and x -> 3x; f(1) can only be 0 or 3.
+  lean:
+    path: lean/Arche/Developments/WhichKeys/Claim6.lean
+    declaration: Arche.Developments.WhichKeys.Claim6.certificate
+    scope: All parts of the claim. A map is one of the two if and only if it is a homomorphism, 4f(1) = 0 is proved, and both maps occur, the second with the value
+      0 at even and 3 at odd numbers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"Going back", the numbers 1, 2, 3, 6'
+  claim: >-
+    On {1, 2, 3, 6}, if x divides y then x <= y, and there are x <= y such that x does not divide y, namely only the pair 2, 3. Both orders are lattices. In the first
+    the greatest lower bound of 2 and 3 is 1, in the second it is 2, so the identity respects the order and not the operation "greatest lower bound". A map between
+    two lattices that respects the greatest lower bounds respects the order.
+  lean:
+    path: lean/Arche/Developments/WhichKeys/Claim7.lean
+    declaration: Arche.Developments.WhichKeys.Claim7.certificate
+    scope: All parts of the claim. Greatest lower and least upper bounds are taken among the numbers 1, 2, 3, 6. The last statement is proved for any two lattices.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem "A key that parts notice and maps do not"
+  claim: >-
+    The pairs of integers in Q^2 are closed under +, -, 0 and not under multiplication by 1/2. Every map f: Q^2 -> Q^2 that respects +, - and 0 satisfies f(rv) =
+    r f(v) for every rational r.
+  lean:
+    path: lean/Arche/Developments/WhichKeys/Claim8.lean
+    declaration: Arche.Developments.WhichKeys.Claim8.certificate
+    scope: 'All parts of the claim. Also proved: every such map is a homomorphism for all keys of the rational vector space, and the pairs of integers are not a subspace.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problem "Keys for geometry"
+  claim: >-
+    Give R^2 the operations (P, Q) -> (1 - t)P + tQ for 0 <= t <= 1. A subset is closed under all of them if and only if it is convex. Every map f(x, y) = (ax + by
+    + c, a'x + b'y + c') respects all of them. Images and inverse images of convex sets under such maps are convex, and so are intersections of any families; around
+    every set there is a smallest convex set.
+  lean:
+    path: lean/Arche/Developments/WhichKeys/Claim9.lean
+    declaration: Arche.Developments.WhichKeys.Claim9.certificate
+    scope: All parts of the claim, for the plane as the pairs of real numbers. Convex means that with any two points the whole segment between them lies in the set.
+      The statements on images, inverse images and intersections are derived from the keys, as the page suggests.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: Problem "May one cheat with a field?"
+  claim: >-
+    Let K be a field and j(x) = x^(-1) for x not 0, j(0) = 0. A subset of K closed under +, -, 0, product, 1 and j is a subfield, and every subfield is closed under
+    them. A homomorphism of rings with 1 between fields respects j. In K x K with operations in each entry (1, 0) j(1, 0) = (1, 0), which is not (1, 1); the same
+    holds, (1, 0) (j(1), j(0)) is not (1, 1), for every choice of the value j(0).
+  lean:
+    path: lean/Arche/Developments/WhichKeys/Claim10.lean
+    declaration: Arche.Developments.WhichKeys.Claim10.certificate
+    scope: All parts of the claim, for every field K, and for homomorphisms into every field L. That the pairs do not form a field is not stated separately; the certificate
+      shows that u j(u) = 1 fails for u = (1, 0), whatever the value j(0) is.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

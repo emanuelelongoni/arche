@@ -1,0 +1,196 @@
+owner: dev.logic.objects.universes.bound-into-itself
+piles:
+- name: branches
+  title: Trees and their branches
+  show: 3
+  place: after "that are there already"
+  note: '*Use it for the branches.* The rule never asks how large a tree is or how deep it goes. It asks only: if all branches
+    have the property, has the tree itself got it?'
+  items:
+  - id: dev.logic.objects.universes.bound-into-itself/how-many-trees
+    marks: {purpose: count, capability: apply, about: [logic.typed.universes], needs: [], world: trees, load: 1, belief: 'fork(l,
+        r) and fork(r, l) are the same.'}
+    form: numbers
+    question: A *leaf* is a tree. From two trees $l$ and $r$ one makes the tree $\operatorname{fork}(l, r)$ with the first
+      branch $l$ and the second branch $r$. A leaf has height $1$, and the height of $\operatorname{fork}(l, r)$ is one
+      more than the larger of the heights of $l$ and $r$. How many trees have a height of at most $2$, $3$, $4$?
+    rows:
+    - At most $2$
+    - At most $3$
+    - At most $4$
+    answer:
+    - 2
+    - 5
+    - 26
+    explanation: 'A tree of height at most $h + 1$ is the leaf, or a fork with two branches of height at most $h$. So if
+      there are $w$ trees of height at most $h$, there are $1 + w \cdot w$ of height at most $h + 1$: first $1$, then $1
+      + 1 = 2$, then $1 + 4 = 5$, then $1 + 25 = 26$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoundIntoItself.lean
+      declaration: Arche.Drills.Items.BoundIntoItself.how_many_trees
+      scope: The three numbers for the trees of the drill with their heights, the rule that w trees of height at most h
+        give 1 + w·w of height at most h + 1, and that there are finitely many for each h. Also that fork(l, r) and fork(r,
+        l) are the same only if l = r.
+  - id: dev.logic.objects.universes.bound-into-itself/true-of-all-trees
+    marks: {purpose: induction-on-trees, capability: apply, about: [logic.typed.no-type-of-types.proof], needs: [], world: trees,
+      load: 2, belief: The branches of a tree are all different.}
+    form: choice
+    many: true
+    question: 'A *tree* is made from trees that have been made already: they become its *branches*, one for each element
+      of some type of places. The type of places may be empty or infinite. To prove something for all trees, it is enough
+      to prove it for a tree with given branches, where one may use it for each branch. Which of these are true for all
+      trees $x$ and $y$?'
+    options:
+    - $x$ is not a branch of $x$.
+    - The branches of $x$ at different places are different.
+    - $x$ is not a branch of a branch of $x$.
+    - A branch of a branch of $x$ is not a branch of $x$.
+    - If $x$ is a branch of $y$, then $y$ is not a branch of $x$.
+    notes:
+    - ''
+    - May one bind in the same tree twice?
+    - ''
+    - Bind in a tree $t$, and beside it a tree with the branch $t$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'If $x$ were its own branch, one of its branches would be, too, namely $x$: so with the claim for the branches
+      one gets it for $x$. In the same way for "a branch of a branch", and for the round $x$, $y$, $x$. But one tree may
+      stand at two places, and a branch may be at the same time a branch of another branch.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoundIntoItself.lean
+      declaration: Arche.Drills.Items.BoundIntoItself.true_of_all_trees
+      scope: If every type (of a universe of Lean) is allowed as a type of places, exactly options 0, 2 and 4 hold for all
+        trees; these three also hold when only some types are allowed. For options 1 and 3 the trees of the notes are given
+        as counterexamples, for every tree t.
+  - id: dev.logic.objects.universes.bound-into-itself/where-is-the-step
+    marks: {purpose: explain-step, capability: explain, about: [logic.typed.no-type-of-types.proof], needs: [], world: trees,
+      load: 2, belief: A tree has a finite size.}
+    form: choice
+    question: 'A *tree* is made from trees that have been made already: they become its *branches*, one for each element
+      of some type of places. The type of places may be empty or infinite. To prove something for all trees, it is enough
+      to prove it for a tree with given branches, where one may use it for each branch. Somebody proves that no tree is
+      a branch of itself: "Suppose that $y$ is a branch of $y$. So one of the branches $b$ of $y$ is equal to $y$. ..."
+      How does the proof go on?'
+    options:
+    - '"Then $y$ has as many nodes as its branch $b$, but it must have one more."'
+    - '"Then one can go on for ever from branch to branch, and this is allowed."'
+    - '"Then $y$ has only one branch."'
+    - '"Of $b$ we may assume already that it is not a branch of itself. So $y$, which is equal to $b$, is not one either."'
+    notes:
+    - What if both have infinitely many nodes?
+    - Where is the contradiction?
+    - May there not be others beside $b$?
+    - ''
+    answer: 3
+    explanation: One may use the claim for each branch, so also for $b$. Being equal to $b$, the tree $y$ has the same property,
+      and this contradicts the assumption. Nothing is counted. This matters, because a tree may have infinitely many branches,
+      and there need be no largest height among them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoundIntoItself.lean
+      declaration: Arche.Drills.Items.BoundIntoItself.where_is_the_step
+      scope: 'The step of option 3 and the theorem that it proves. For the others: a tree with infinitely many nodes can
+        have a branch with equally many (with finitely many nodes the branch has fewer), nobody can go on for ever from
+        branch to branch, and that y is one of its own branches does not by itself exclude other branches, shown by an arrangement
+        that is not made of trees. Also a tree whose branches have heights without a largest one. That option 3 is the best
+        continuation is left to judgement.'
+- name: steps
+  title: Names and steps
+  show: 3
+  place: after "We only quote this."
+  note: '*Look for what it speaks about.* A type that speaks about all types of a step contains the name of this step, and
+    so it stands higher. And where a proof leads to something impossible, see which assumptions it has used.'
+  items:
+  - id: dev.logic.objects.universes.bound-into-itself/which-step
+    marks: {purpose: find-step, capability: apply, about: [logic.typed.universes], needs: [], world: universes, load: 1,
+      belief: The index is that of the largest universe that occurs.}
+    form: numbers
+    question: $\mathsf{U}_0, \mathsf{U}_1, \mathsf{U}_2, \dots$ are types whose elements are types. $\mathsf{U}_i$ is an
+      element of $\mathsf{U}_{i+1}$, and what lies in $\mathsf{U}_i$ also lies in $\mathsf{U}_{i+1}$. $\mathsf{N}$ lies
+      in $\mathsf{U}_0$. A type formed from others with $\prod$, $\sum$ or $\to$ lies in $\mathsf{U}_i$ if these others
+      do. What is the smallest $i$ for which these rules put the type in $\mathsf{U}_i$?
+    rows:
+    - $\mathsf{N} \to \mathsf{N}$
+    - '$\prod_{A : \mathsf{U}_0} (A \to A)$'
+    - '$\sum_{A : \mathsf{U}_0} (A \to \mathsf{U}_1)$'
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: $\mathsf{N} \to \mathsf{N}$ is formed from $\mathsf{N}$ alone. In the second line $\mathsf{U}_0$ itself
+      is used, and it lies in $\mathsf{U}_1$, and so do the types $A \to A$. In the third line $\mathsf{U}_1$ is used, and
+      it lies in $\mathsf{U}_2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoundIntoItself.lean
+      declaration: Arche.Drills.Items.BoundIntoItself.which_step
+      scope: The rules of the drill are written as rules for expressions with variables, and for each of the three types
+        it is proved for exactly which i they put it in U_i, so the smallest i are 0, 1 and 2. What other rules might give
+        is not covered.
+  - id: dev.logic.objects.universes.bound-into-itself/what-is-an-element
+    marks: {purpose: read-types, capability: recognise, about: [logic.typed.universes], needs: [], world: universes, load: 2,
+      belief: A sum over the universe contains functions for all types.}
+    form: choice
+    many: true
+    question: '$\mathsf{U}$ is a type whose elements are types, and $\mathsf{N}$, the type of the natural numbers, is one
+      of them. What are elements of $\sum_{A : \mathsf{U}} (A \to A)$, the type of the pairs of an $A : \mathsf{U}$ and
+      an element of $A \to A$?'
+    options:
+    - $(3, \, \lambda n. \, n + 1)$
+    - $(\mathsf{N}, \, \lambda n. \, n + 1)$
+    - $(\mathsf{N}, \, \lambda n. \, n)$
+    - $\lambda A. \, \lambda x. \, x$
+    notes:
+    - Is $3$ a type?
+    - ''
+    - ''
+    - Is this a pair?
+    answer:
+    - 1
+    - 2
+    explanation: 'A pair consists of a type in $\mathsf{U}$ and a function from this type to itself. The first member must
+      be a type and not a number, and the second must fit the first. The function that returns for every $A$ the function
+      $\lambda x. \, x$ is an element of $\prod_{A : \mathsf{U}} (A \to A)$ instead.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoundIntoItself.lean
+      declaration: Arche.Drills.Items.BoundIntoItself.what_is_an_element
+      scope: In the library's calculus of dependent types with a type U of small types exactly options 1 and 2 are elements
+        of the sum; option 3 is an element of the product instead, and 3 is not an element of U. In the first three options
+        n is a variable for numbers, and that options 0 and 3 are no elements is proved with the model in sets.
+  - id: dev.logic.objects.universes.bound-into-itself/finite-only
+    marks: {purpose: what-fails, capability: explain, about: [logic.typed.no-type-of-types, logic.typed.no-type-of-types.proof],
+      needs: [], world: finite trees, load: 2, belief: The contradiction shows that there are no such trees.}
+    form: choice
+    question: 'A *tree* is made from trees that have been made already: they become its *branches*, one for each element
+      of some type of places. The type of places may be empty or infinite. To prove something for all trees, it is enough
+      to prove it for a tree with given branches, where one may use it for each branch. Now allow only finite types of places.
+      Somebody argues as before: "Bind all these trees together into one tree $R$. Then $R$ is a branch of $R$, but no tree
+      is a branch of itself. A contradiction!" What does this show?'
+    options:
+    - That there are no such trees.
+    - That $R$ is the largest of these trees.
+    - That there are infinitely many such trees.
+    - That a tree may be a branch of itself after all.
+    notes:
+    - Is a tree without branches allowed?
+    - Is $R$ one of these trees?
+    - ''
+    - This was proved for all trees.
+    answer: 2
+    explanation: To bind all of them together one needs a place for each. If there were only finitely many trees, this would
+      be a finite type of places, and $R$ would be one of these trees. So there are infinitely many, and $R$ is not allowed.
+      Nothing is wrong with the trees themselves.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BoundIntoItself.lean
+      declaration: Arche.Drills.Items.BoundIntoItself.finite_only
+      scope: 'For trees with arbitrary finite types of places: there is one without branches, none is a branch of itself,
+        none has all of them as branches, finitely many could be bound together, and so there are infinitely many. If infinite
+        types of places are allowed too, the tree of all these trees exists and is not one of them. That option 2 is what
+        the argument shows is read off from these facts.'

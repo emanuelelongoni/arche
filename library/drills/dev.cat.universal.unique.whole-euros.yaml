@@ -1,0 +1,153 @@
+owner: dev.cat.universal.unique.whole-euros
+piles:
+- name: smallest
+  title: Is there always a smallest one?
+  show: 1
+  place: after "does not always exist"
+  note: '*Look for a $p$ that makes trouble.* If $p$ itself is allowed, there is nothing to do. So take a $p$ that is not
+    allowed. Is there any solution? And if there are many, is one of them below all the others?'
+  items:
+  - id: dev.cat.universal.unique.whole-euros/always-a-smallest
+    marks: {purpose: closure-exists, capability: apply, about: [cat.universal.closure], needs: [], world: orders, load: 3,
+      belief: Above every element there is a smallest allowed one.}
+    form: choice
+    many: true
+    question: In an ordered set some elements are allowed. For which of these is there, for *every* element $p$, a smallest
+      allowed element $c$ with $p \le c$?
+    options:
+    - The real numbers with $\le$. Allowed are the integers
+    - The real numbers with $\le$. Allowed are the fractions
+    - The real numbers with $\le$. Allowed are the numbers $> 0$
+    - The positive integers, where $a \le b$ means that $a$ divides $b$. Allowed are the even numbers
+    - The sets of positive integers, with $\subseteq$. Allowed are the finite sets
+    notes:
+    - ''
+    - Try $p = \sqrt{2}$.
+    - Try $p = 0$.
+    - ''
+    - Is there always an allowed one above $p$?
+    answer:
+    - 0
+    - 3
+    explanation: For a real number one rounds up. For a positive integer $p$ the even multiples of $p$ are $p, 2p, 3p, \dots$
+      if $p$ is even, and $2p, 4p, \dots$ if $p$ is odd. So $p$ or $2p$ divides all of them. Above $\sqrt{2}$ there are
+      fractions, but between $\sqrt{2}$ and each of them there is a smaller one. Above $0$ there is no smallest positive
+      number. And the set of all even numbers is infinite, so there is no finite set that contains it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WholeEuros.lean
+      declaration: Arche.Drills.Items.WholeEuros.always_a_smallest
+      scope: 'For the integers among the real numbers, and for the even numbers with divisibility, there is a smallest allowed
+        element above every p; for the fractions, the positive real numbers and the finite sets there is not. The smallest
+        ones are the rounded-up number, and p or 2p. The reasons are proved too: no smallest fraction above the root of
+        2, no smallest positive number, no finite set that contains all even numbers.'
+- name: universal
+  title: Does everything come from it?
+  show: 2
+  place: after the statement about orders
+  note: '*Test both halves.* Is there a homomorphism for every wish? And is there only one? For the first half make a difficult
+    wish, for the second half look for something that is left free.'
+  items:
+  - id: dev.cat.universal.unique.whole-euros/group-with-mark
+    marks: {purpose: universal-element-group, capability: apply, about: [cat.universal.arrow, cat.universal.false-rigid.witness],
+      needs: [], world: groups, load: 2, belief: Only one element of the group can have the property.}
+    form: choice
+    many: true
+    question: 'We look for a group $X$ with an element $x$, such that for every group $B$ and every element $b$ of $B$ there
+      is exactly one homomorphism $h : X \to B$ with $h(x) = b$. Which of these have the property?'
+    options:
+    - $\mathbb{Z}$ with the element $1$
+    - $\mathbb{Z}$ with the element $-1$
+    - $\mathbb{Z}$ with the element $2$
+    - $\mathbb{Z}/2$ with the element $1$
+    - $\mathbb{Z} \times \mathbb{Z}$ with the element $(1, 0)$
+    notes:
+    - ''
+    - ''
+    - Can one reach every $b$?
+    - Can one reach every $b$?
+    - Is there only one?
+    answer:
+    - 0
+    - 1
+    explanation: From $\mathbb{Z}$ with $1$ the homomorphism has to be $n \mapsto b^n$, and with $-1$ it has to be $n \mapsto
+      b^{-n}$. With $2$ in $\mathbb{Z}$ the wish $b = 1$ in $\mathbb{Z}$ cannot be fulfilled, since $h(2) = 2h(1)$ is even.
+      In $\mathbb{Z}/2$ one has $1 + 1 = 0$, so $b$ would have to satisfy $b^2 = e$, and the element $1$ of $\mathbb{Z}$
+      does not. And from $\mathbb{Z} \times \mathbb{Z}$ there are always homomorphisms, but not only one. The condition
+      says nothing about the image of $(0, 1)$. For $b = 0$ in $\mathbb{Z}$ both $(m, n) \mapsto 0$ and $(m, n) \mapsto
+      n$ do it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WholeEuros.lean
+      declaration: Arche.Drills.Items.WholeEuros.group_with_mark
+      scope: 'For all groups B of any universe: the integers with 1 and with -1 have the property, and the integers with
+        2, Z/2 with 1, and Z x Z with (1, 0) do not. The homomorphisms are n to b^n and n to b^(-n), and the obstacles named
+        in the explanation are proved. In a group B the image of (0, 1) can be any element that commutes with b.'
+  - id: dev.cat.universal.unique.whole-euros/best-with-condition
+    marks: {purpose: best-quotient-size, capability: apply, about: [cat.universal.arrow, grp.solvable.abelianisation-universal-property],
+      needs: [], world: groups, load: 3, belief: The best quotient always keeps something of the group.}
+    form: numbers
+    question: 'Let $H$ be a group, and let some condition on groups be given. A homomorphism $u : H \to X$ is the best one
+      if $X$ satisfies the condition, and if every homomorphism from $H$ to a group that satisfies the condition is $u$,
+      followed by exactly one homomorphism from $X$. How many elements does $X$ have? ($S_3$ is the group of the rearrangements
+      of three things.)'
+    rows:
+    - $H = S_3$, and $X$ is commutative
+    - $H = \mathbb{Z}/12$, and $x^8 = e$ for all $x$ in $X$
+    - $H = \mathbb{Z} \times \mathbb{Z}$, and $x^3 = e$ for all $x$ in $X$
+    - $H = S_3$, and $x^3 = e$ for all $x$ in $X$
+    answer:
+    - 2
+    - 4
+    - 9
+    - 1
+    explanation: In each case $X$ is the quotient of $H$ by the smallest normal subgroup that contains everything that has
+      to become neutral. In $S_3$ the elements $xyx^{-1}y^{-1}$ generate the subgroup with three elements. In $\mathbb{Z}/12$
+      the multiples $8x$ are $0, 4, 8$, and they form a subgroup with quotient $\mathbb{Z}/4$. In $\mathbb{Z} \times \mathbb{Z}$
+      one divides by all $(3m, 3n)$. In $S_3$ the exchange $t$ of two things satisfies $t^3 = t$. So all exchanges have
+      to become neutral, and they generate the whole group.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WholeEuros.lean
+      declaration: Arche.Drills.Items.WholeEuros.best_with_condition
+      scope: In each of the four cases a best homomorphism exists, and every group X with a best homomorphism has 2, 4,
+        9 and 1 elements; X and the groups it is compared with lie in one arbitrary universe. For every group H the quotient
+        by the smallest normal subgroup that contains all commutators, or all n-th powers, is best. The facts on S_3, Z/12
+        and Z x Z in the explanation are proved.
+- name: marked
+  title: How many best solutions with this object?
+  show: 1
+  place: after "in general none is marked"
+  note: '*Find one, then move it.* Every symmetry of the object makes a best solution out of a best solution, and all of
+    them arise in this way. So count the symmetries.'
+  items:
+  - id: dev.cat.universal.unique.whole-euros/count-marks
+    marks: {purpose: universal-arrow-torsor, capability: apply, about: [cat.universal.unique], needs: [], world: groups
+        and vector spaces, load: 3, belief: There is only one best solution.}
+    form: numbers
+    question: Some object $X$ is given. In how many ways can one mark something in $X$, so that every other choice of this
+      kind comes from it by exactly one homomorphism (or linear map)?
+    rows:
+    - '$X = \mathbb{Z}/6$. One marks an element $x$. The other choices: any element $b$ with $b^6 = e$ in any group'
+    - '$X = \mathbb{Z}/5$. One marks an element $x$. The other choices: any element $b$ with $b^5 = e$ in any group'
+    - '$X$ is the space of all pairs over the field with two elements. One marks a first and a second vector. The other
+      choices: any two vectors, a first and a second one, in any vector space over this field'
+    - '$X$ is the group with one element. One marks an element $x$. The other choices: the neutral element in any group'
+    answer:
+    - 2
+    - 4
+    - 6
+    - 1
+    explanation: In $\mathbb{Z}/6$ the element $1$ is possible, and the symmetries of $\mathbb{Z}/6$ are $n \mapsto n$ and
+      $n \mapsto -n$. So $1$ and $5$ are possible. In $\mathbb{Z}/5$ also $1$ is possible, and every element except $0$
+      is the image of $1$ under exactly one symmetry. So there are four. In the third line the pair has to be a basis. There
+      are three vectors that are not $0$ for the first place, and then two are left for the second one. In the last line
+      there is only the neutral element to mark.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WholeEuros.lean
+      declaration: Arche.Drills.Items.WholeEuros.count_marks
+      scope: 'The markings with the property are counted, the other choices ranging over all groups, or all vector spaces
+        over the field with two elements, of any universe: 2, 4, 6 and 1. In Z/6 they are 1 and 5 and there are exactly
+        two symmetries; in Z/5 every element except 0 is the image of 1 under exactly one symmetry; in the third line the
+        pairs are the bases, three first vectors and two second ones for each.'

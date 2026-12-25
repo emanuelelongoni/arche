@@ -766,3 +766,594 @@ with Fig("seven", 206) as f:
     for w, s in (((1 / 3, 1 / 3, 1 / 3), "+++"), ((-.75, .87, .88), "−++"), ((.75, -.6, .85), "+−+"), ((.85, .75, -.6), "++−"), ((1.62, -.3, -.32), "+−−"), ((-.3, 1.65, -.35), "−+−"), ((-.3, -.3, 1.6), "−−+")):
         assert abs(sum(w) - 1) < 1e-9 and "".join("+" if x > 0 else "−" for x in w) == s
         f.text(*mix(*zip(w, (A, B, C))), " ".join(s), size=19)
+
+
+# ---------------------------------------------------------------- when does a wall fit between two sets?
+page("dev.geo.between.wall.sea-and-garden")
+def coast(f, c=None):
+    O, k = (20, 126), 26
+    at = lambda x, y: (O[0] + k * x, O[1] - k * y)
+    X = [.24 + i * .05 for i in range(200) if .24 + i * .05 < 8.7]
+    curve = [at(x, 1 / x) for x in X]
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in curve + [at(X[-1], 4.2), at(X[0], 4.2)]) + "Z", "wash")
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in curve), "l")
+    f.raw(f'<path class="wash" d="M4 {O[1]}H246V162H4Z"/>'); f.line(4, O[1], 246, O[1])
+    if c:
+        f.line(4, O[1] - k * c, 246, O[1] - k * c, "h"); f.dot(*at(1 / c, c), "b", 3.6)
+    f.text(160, 60, "garden", size=13); f.text(110, 148, "sea", size=13)
+
+
+with Fig("coast", 168) as f:
+    coast(f)
+with Fig("east", 168) as f:
+    coast(f, .32)
+
+with Fig("triangle", 176) as f:
+    P, Q, D, E, r, s, t = (22, 146), (228, 132), (170, 24), (84, 30), .47, .5, .46
+    R, F, G = mix((1 - r, P), (r, Q)), mix((1 - s, P), (s, D)), mix((1 - t, Q), (t, E))
+    a, b = (1 - r) * (1 - t), r * (1 - s); N = a + b
+    Z = mix((a / N, F), (b / N, G))
+    assert math.dist(Z, mix(((1 - s) * (1 - t) / N, R), (a * s / N, D), (b * t / N, E))) < 1e-9
+    poly(f, (R, D, E), "wash"); f.line(*P, *Q); f.line(*P, *D, "h"); f.line(*Q, *E, "h"); f.line(*F, *G)
+    for p, n, d, k in ((P, "_P_", (-4, 20), "a"), (Q, "_Q_", (4, 20), "a"), (R, "_R_", (0, 21), "c"), (D, "_D_", (13, 0), "c"), (E, "_E_", (-13, 0), "c"), (F, "_F_", (-10, -8), "b"), (G, "_G_", (11, -7), "b"), (Z, "_Z_", (0, 19), "b")):
+        f.dot(*p, k); label(f, p, n, *d)
+
+with Fig("nearest", 170) as f:
+    O, K = (34, 142), [(118, 126), (92, 66), (128, 22), (204, 30), (222, 84), (188, 132)]
+    u, v = K[0], K[1]; d = (v[0] - u[0], v[1] - u[1]); w = ((O[0] - u[0]) * d[0] + (O[1] - u[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2)
+    p = mix((1 - w, u), (w, v)); assert 0 < w < 1
+    poly(f, K, "wash"); poly(f, K, "l"); through(f, u, v, .5, 1.05); f.line(*O, *p)
+    e = ((O[0] - p[0]) / math.dist(O, p) * 8, (O[1] - p[1]) / math.dist(O, p) * 8); g = (d[0] / math.hypot(*d) * 8, d[1] / math.hypot(*d) * 8)
+    f.path(f"M{n1(p[0] + e[0])} {n1(p[1] + e[1])}L{n1(p[0] + e[0] + g[0])} {n1(p[1] + e[1] + g[1])}L{n1(p[0] + g[0])} {n1(p[1] + g[1])}", "l")
+    f.dot(*O, "c"); f.dot(*p, "b"); label(f, O, "0", -10, 8); label(f, p, "_p_", 13, 4); f.text(162, 84, "_M_")
+
+
+# ---------------------------------------------------------------- which maps keep distances?
+page("dev.geo.motions.isometry.seven-trees")
+
+
+def reflect(p, a, b):
+    """The image of p in the mirror between a and b."""
+    n = (b[0] - a[0], b[1] - a[1]); m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    k = 2 * (n[0] * (p[0] - m[0]) + n[1] * (p[1] - m[1])) / (n[0] ** 2 + n[1] ** 2)
+    return (p[0] - k * n[0], p[1] - k * n[1])
+
+
+with Fig("plan", 176) as f:
+    trees = [(70, 60), (176, 38), (214, 104), (150, 150), (52, 138), (118, 98), (24, 88)]
+    for i in range(7):
+        for j in range(i):
+            f.line(*trees[i], *trees[j], "h")
+    for i, p in enumerate(trees):
+        f.dot(*p, "a", 3.6)
+        d = ((-4, -11), (4, -11), (13, 2), (6, 18), (-4, 18), (12, 16), (-12, 2))[i]
+        f.text(p[0] + d[0], p[1] + d[1] + 4, str(i + 1), size=13)
+
+with Fig("king", 150) as f:
+    O, k = (125, 122), 46
+    for x in range(-2, 3):
+        f.line(O[0] + k * x, 16, O[0] + k * x, 136, "h")
+    for y in range(0, 3):
+        f.line(18, O[1] - k * y, 232, O[1] - k * y, "h")
+    f.path(f"M{O[0] - 100} {O[1] - 100}L{O[0]} {O[1]}L{O[0] + 100} {O[1] - 100}", "l")
+    for x, y in ((-1, 1), (0, 0), (1, 1)):
+        f.dot(O[0] + k * x, O[1] - k * y, "a")
+    for x, y in ((0, 1), (0, 2)):
+        f.dot(O[0] + k * x, O[1] - k * y, "c")
+
+with Fig("mirrors", 206) as f:
+    P, c, w = [(24, 128), (74, 146), (30, 70)], (178, 118), math.radians(70)
+    turn = lambda x, y: (c[0] + math.cos(w) * x - math.sin(w) * y, c[1] + math.sin(w) * x + math.cos(w) * y)
+    Q = [turn(-(p[0] - P[0][0]), p[1] - P[0][1]) for p in P]
+    now = P; poly(f, now, "l")
+    for i in range(3):
+        m = mix((.5, now[i]), (.5, Q[i])); n = (Q[i][0] - now[i][0], Q[i][1] - now[i][1]); l = math.hypot(*n)
+        assert l > 10 and all(abs(math.dist(q, now[i]) - math.dist(q, Q[i])) < 1e-6 for q in Q[:i])
+        o = Q[0] if i else m; e = (-n[1] / l, n[0] / l)
+        u, v = [(o[0] + k * e[0], o[1] + k * e[1]) for k in (-74, 74)]
+        f.line(*u, *v, "h"); t = min(u, v, key=lambda p: p[1]); f.text(t[0] + 6, t[1] + 2, str(i + 1), size=12)
+        now = [reflect(p, now[i], Q[i]) for p in now]
+        if i < 2:
+            dashed(f, now[0], now[1]); dashed(f, now[1], now[2]); dashed(f, now[2], now[0])
+    assert all(math.dist(a, b) < 1e-6 for a, b in zip(now, Q))
+    poly(f, Q, "wash"); poly(f, Q, "l")
+    for i, d, g in ((0, (-10, 14), (-14, 10)), (1, (4, 18), (-15, -4)), (2, (0, -9), (10, -8))):
+        f.dot(*P[i], "a"); f.dot(*Q[i], "b")
+        f.text(P[i][0] + d[0], P[i][1] + d[1], "P" + "₁₂₃"[i], size=13); f.text(Q[i][0] + g[0], Q[i][1] + g[1], "Q" + "₁₂₃"[i], size=13)
+
+with Fig("pushed", 132) as f:
+    k = 13
+    for x0, pts in ((14, ((0, 0), (5, 0), (5, 5), (0, 5))), (112, ((0, 0), (5, 0), (8, 4), (3, 4)))):
+        q = [(x0 + k * x, 104 - k * y) for x, y in pts]
+        poly(f, q, "wash"); poly(f, q, "l")
+        for p, n, d in zip(q, "ABCD", ((-3, 16), (3, 16), (5, -8), (-5, -8))):
+            f.dot(*p, "a"); label(f, p, f"_{n}_", *d)
+
+
+# ---------------------------------------------------------------- what if points and equations change places?
+page("dev.geo.infinity.duality.off-the-paper")
+
+
+def cross(a, b, c, d):
+    """The common point of the lines ab and cd."""
+    p, q = (b[0] - a[0], b[1] - a[1]), (d[0] - c[0], d[1] - c[1])
+    t = ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / (p[0] * q[1] - p[1] * q[0])
+    return (a[0] + t * p[0], a[1] + t * p[1])
+
+
+def sheet(f, p, q, kind="l", box=(6, 6, 244, 164)):
+    """The part of the line pq on the sheet."""
+    ends = []
+    d = (q[0] - p[0], q[1] - p[1])
+    for i, v in ((0, box[0]), (0, box[2]), (1, box[1]), (1, box[3])):
+        if abs(d[i]) > 1e-9:
+            t = (v - p[i]) / d[i]; r = (p[0] + t * d[0], p[1] + t * d[1]); j = 1 - i
+            if box[j] - 1e-6 <= r[j] <= box[j + 2] + 1e-6:
+                ends.append(r)
+    f.line(*min(ends), *max(ends), kind)
+
+
+def border(f):
+    f.path("M6 6H244V164H6Z", "h")
+
+
+far, l0, m0, X = (330, 84), (20, 28), (20, 150), (38, 82)
+with Fig("off", 170) as f:
+    border(f); sheet(f, l0, far); sheet(f, m0, far); f.dot(*X, "b")
+    label(f, X, "_X_", -12, 0); f.text(120, 38, "_l_"); f.text(120, 142, "_m_")
+
+with Fig("paper", 170) as f:
+    border(f); sheet(f, l0, far); sheet(f, m0, far)
+    on = lambda a, b, x: mix((1 - (x - a[0]) / (b[0] - a[0]), a), ((x - a[0]) / (b[0] - a[0]), b))
+    b1, b2, c1, c2 = on(l0, far, 25.1), on(l0, far, 206.5), on(m0, far, 136.5), on(m0, far, 180.3)
+    H = cross(b1, c1, b2, c2); ob = on(X, b1, 50.4); oc = cross(H, ob, X, c1); G = cross(ob, b2, oc, c2)
+    assert abs((G[0] - X[0]) * (far[1] - X[1]) - (G[1] - X[1]) * (far[0] - X[0])) < 1e-6
+    for p, q in ((X, b1), (X, c1), (b1, c1), (b2, c2), (ob, oc), (ob, b2), (oc, c2)):
+        sheet(f, p, q, "h")
+    sheet(f, X, G)
+    for p in (b1, c1, b2, c2, H, ob, oc):
+        f.dot(*p, "a", 2.8)
+    f.dot(*G, "c"); f.dot(*X, "b"); label(f, X, "_X_", -14, 0)
+    f.text(120, 38, "_l_"); f.text(84, 130, "_m_")
+    for n, x, y in (("b", 52, 110), ("c", 80, 93), ("a", 78, 64), ("a′", 203, 92), ("o", 104, 154), ("b′", 122, 95), ("c′", 149, 46)):
+        f.text(x, y, f"_{n[0]}_" + n[1:], size=13)
+
+L, M, x1, x2, TALL = (26, 62), (224, 108), (72, 190), (156, 10), (6, 6, 244, 194)
+with Fig("short", 200) as f:
+    f.path("M6 6H244V194H6Z", "h"); sheet(f, x1, x2, box=TALL); f.dot(*L, "b"); f.dot(*M, "b")
+    label(f, L, "_L_", 0, -9); label(f, M, "_M_", 0, -9); f.text(162, 34, "_x_")
+
+with Fig("solution", 200) as f:
+    B, C = [cross(x1, x2, (0, y), (9, y)) for y in (151, 125.3)]
+    A, A2 = cross(B, L, C, M), (92.5, 95.9)
+    O = cross(A, A2, (60.1, 0), (60.1, 9)); B2, C2 = cross(O, B, L, A2), cross(O, C, M, A2); P = cross(B2, C2, x1, x2)
+    assert abs((M[0] - L[0]) * (P[1] - L[1]) - (M[1] - L[1]) * (P[0] - L[0])) < 1e-6
+    f.path("M6 6H244V194H6Z", "h"); sheet(f, x1, x2, box=TALL)
+    for ps in ((B, L, A), (C, M, A), (L, A2, B2), (M, A2, C2), (O, A, A2), (O, B, B2), (O, C, C2), (B2, C2, P)):
+        ps = sorted(ps); f.line(*ps[0], *ps[-1], "h")
+    assert all(math.dist(p, q) < 5 / 6 * math.dist(L, M) for t in ((B, L, A), (C, M, A), (L, A2, B2), (M, A2, C2), (O, A, A2), (O, B, B2), (O, C, C2), (B2, C2, P)) for p in t for q in t)
+    f.path(f"M{L[0]} {L[1]}L{M[0]} {M[1]}", "h", ' stroke-dasharray="1 5"')
+    for q, n, d in ((B, "B", (6, 18)), (C, "C", (13, 9)), (A, "A", (-12, 3)), (A2, "A′", (3, -9)), (O, "O", (-11, 9)), (B2, "B′", (11, 12)), (C2, "C′", (6, -8)), (L, "L", (0, -9)), (M, "M", (11, -5)), (P, "", (0, 0))):
+        f.dot(*q, "b" if n in ("L", "M") else "a" if n else "c", 3.2)
+        if n:
+            label(f, q, f"_{n[0]}_" + n[1:], *d)
+
+with Fig("desargues", 200) as f:
+    O, A, B, C = (60.4, 34.8), (98.8, 162.8), (40.2, 148.2), (149.9, 105.9)
+    k = lambda p, q: math.dist(O, q) / math.dist(O, p)
+    A2, B2, C2 = [mix((1 - k(p, q), O), (k(p, q), p)) for p, q in ((A, (80.8, 102.6)), (B, (53.3, 74.7)), (C, (119.8, 82)))]
+    P, Q, R = cross(B, C, B2, C2), cross(C, A, C2, A2), cross(A, B, A2, B2)
+    assert abs((Q[0] - P[0]) * (R[1] - P[1]) - (Q[1] - P[1]) * (R[0] - P[0])) < 1e-6
+    poly(f, (A, B, C), "wash"); poly(f, (A2, B2, C2), "wash")
+    for ps in ((O, A2, A), (O, B2, B), (O, C2, C), (P, Q, R)):
+        ps = sorted(ps); f.line(*ps[0], *ps[-1], "h")
+    for ps in ((A, B, R), (A2, B2, R), (B, C, P), (B2, C2, P), (C, A, Q), (C2, A2, Q)):
+        ps = sorted(ps); f.line(*ps[0], *ps[-1])
+    for q, n, d, c in ((O, "O", (0, -9), "c"), (A, "A", (-3, 19), "a"), (B, "B", (-11, 6), "a"), (C, "C", (7, 18), "a"), (A2, "A′", (-10, 16), "a"), (B2, "B′", (-14, 2), "a"), (C2, "C′", (2, -9), "a"), (P, "P", (12, 2), "b"), (Q, "Q", (12, 2), "b"), (R, "R", (12, 6), "b")):
+        f.dot(*q, c, 3.2); label(f, q, f"_{n[0]}_" + n[1:], *d)
+
+
+# ---------------------------------------------------------------- what does the right angle prove?
+page("dev.geo.motions.right-angle.squared-paper")
+
+
+def corner(f, p, q, r, s=8):
+    """The mark of a right angle at p, between the directions of q and r."""
+    u, v = [((x[0] - p[0]) * s / math.dist(p, x), (x[1] - p[1]) * s / math.dist(p, x)) for x in (q, r)]
+    f.path(f"M{p[0] + u[0]:.1f} {p[1] + u[1]:.1f}L{p[0] + u[0] + v[0]:.1f} {p[1] + u[1] + v[1]:.1f}L{p[0] + v[0]:.1f} {p[1] + v[1]:.1f}", "l")
+
+
+with Fig("almost", 226) as f:
+    at = lambda x, y: (23 + 7 * x, 204 - 7 * y)
+    for i in range(0, 31, 5):
+        f.line(*at(i, 0), *at(i, 28), "h")
+    for i in range(0, 30, 5):
+        f.line(*at(0, i), *at(30, i), "h")
+    q = [at(0, 0), at(30, 0), at(15, 26)]
+    poly(f, q, "wash"); poly(f, q, "l")
+    for p in q:
+        f.dot(*p, "a", 3.5)
+    f.text(128, 221, "30", size=14)
+
+with Fig("four", 196) as f:
+    a, b, s = 64, 112, 176
+    P = lambda x, y: (40 + x, 10 + y)
+    q = [P(a, 0), P(s, a), P(b, s), P(0, b)]
+    big = [P(0, 0), P(s, 0), P(s, s), P(0, s)]
+    poly(f, big, "l"); poly(f, q, "wash"); poly(f, q, "l")
+    for (x, y, n) in ((a / 2, 15, "a"), (a + b / 2, 15, "b"), (s - 9, a / 2 + 6, "a"), (s - 9, a + b / 2, "b"), (s - a / 2, s - 5, "a"), (b / 2, s - 5, "b"), (9, s - a / 2 + 4, "a"), (9, b / 2 + 4, "b")):
+        f.text(*P(x, y), f"_{n}_", size=14)
+    for i in range(4):
+        m = mix((.5, q[i]), (.5, q[(i + 1) % 4])); c = P(s / 2, s / 2)
+        f.text(m[0] + .16 * (c[0] - m[0]), m[1] + .16 * (c[1] - m[1]) + 5, "_c_", size=14)
+
+with Fig("height", 142) as f:
+    A, B = (18, 116), (238, 116); H = (18 + 220 * .64, 116); C = (H[0], 116 - 220 * .48)
+    poly(f, (H, B, C), "wash"); poly(f, (A, B, C), "l"); f.line(*C, *H, "h")
+    corner(f, C, A, B); corner(f, H, C, A)
+    for p, n, d in ((A, "A", (-3, 18)), (B, "B", (3, 18)), (C, "C", (11, 0)), (H, "H", (0, 18))):
+        f.dot(*p, "a", 3.2); label(f, p, f"_{n}_", *d)
+    f.text(205, 62, "_a_"); f.text(84, 56, "_b_"); f.text(100, 134, "_c_")
+
+with Fig("nails", 142) as f:
+    A, B, M, r = (38, 122), (218, 122), (128, 122), 90
+    for t in (38, 80, 128):
+        P = (M[0] - r * math.cos(math.radians(t)), M[1] - r * math.sin(math.radians(t)))
+        f.line(*A, *P, "l"); f.line(*P, *B, "l"); corner(f, P, A, B); f.dot(*P, "a", 3)
+    for p, n, d in ((A, "A", (-13, 6)), (B, "B", (13, 6))):
+        f.dot(*p, "b"); label(f, p, f"_{n}_", *d)
+
+with Fig("root", 142) as f:
+    A, B, M, r = (28, 118), (228, 118), (128, 118), 100
+    F = (78, 118); P = (78, 118 - 50 * 3 ** .5)
+    f.path(f"M{A[0]} {A[1]}A{r} {r} 0 0 1 {B[0]} {B[1]}", "h")
+    f.line(*A, *B); f.line(*A, *P, "h"); f.line(*P, *B, "h"); f.line(*P, *F, "l"); corner(f, P, A, B); corner(f, F, P, B)
+    for p, n, d in ((A, "A", (-3, 18)), (B, "B", (3, 18)), (F, "F", (0, 18)), (P, "P", (-7, -8))):
+        f.dot(*p, "a", 3.2); label(f, p, f"_{n}_", *d)
+    f.text(53, 134, "1", size=14); f.text(153, 134, "3", size=14); f.text(95, 84, "√3", size=14)
+
+
+# ---------------------------------------------------------------- what do Pappus and Desargues know about numbers?
+page("dev.geo.projective.moulton.half-of-glass")
+
+
+def glass(f, at, x0, x1, y0, y1):
+    """The glass to the right of the axis, and the axis itself."""
+    poly(f, [at(0, y0), at(x1, y0), at(x1, y1), at(0, y1)], "wash")
+    f.line(*at(0, y0), *at(0, y1), "h")
+
+
+def bent(f, at, m, b, x0, x1, kind="l"):
+    """The line of the glass plane with the slope m and the height b at the axis, from x0 to x1."""
+    q = [(x0, b + m * x0), (0, b), (x1, b + (2 * m if m < 0 else m) * x1)]
+    f.path("M" + "L".join(f"{u:.1f} {v:.1f}" for u, v in (at(*p) for p in q)), kind)
+
+
+with Fig("glass", 176) as f:
+    at = lambda x, y: (128 + 28 * x, 92 - 22 * y)
+    glass(f, at, -4, 4, -3.6, 3.8)
+    for m, b, x0, x1 in ((-1, 0, -3.6, 1.7), (-.5, 1.4, -4, 4), (-.3, 2.6, -4, 4), (.6, -1, -4, 4), (0, -2.6, -4, 4)):
+        bent(f, at, m, b, x0, x1)
+
+with Fig("bend", 226) as f:
+    at = lambda x, y: (202 + 20 * x, 144 - 20 * y)
+    glass(f, at, -9, 2.2, -3.6, 6.6)
+    O, A, B, C, A2, B2, C2, P, Q, R = [at(*p) for p in ((-9, 0), (-1, 0), (-3, 3), (-3, -3), (-5, 0), (-5, 2), (-7, -1), (-5, 6), (-3, 5), (1, 3))]
+    for q in ((O, A), (O, B), (O, C), (B, P), (A, B), (A2, P), (C, Q), (C2, Q), (C, R), (C2, R)):
+        f.line(*q[0], *q[1], "h")
+    poly(f, (A, B, C), "l"); poly(f, (A2, B2, C2), "l")
+    bent(f, at, -.5, 3.5, -5, 2.2)
+    f.path("M%.1f %.1fL%.1f %.1f" % (*at(0, 3.5), *R), "l", ' stroke-dasharray="3 3"')
+    for q, n, d, c in ((O, "O", (0, 18), "c"), (A, "A", (8, 16), "a"), (B, "B", (11, 0), "a"), (C, "C", (0, 18), "a"), (A2, "A′", (5, 18), "a"), (B2, "B′", (-14, 0), "a"), (C2, "C′", (-3, 18), "a"), (P, "P", (-11, 2), "b"), (Q, "Q", (9, -6), "b"), (R, "R", (0, -9), "b")):
+        f.dot(*q, c, 3.2); label(f, q, f"_{n[0]}_" + n[1:], *d)
+
+with Fig("pappus", 178) as f:
+    O, u, v = (18, 148), (1, 0), (.62, -.78)
+    on = lambda w, t: (O[0] + t * w[0], O[1] + t * w[1])
+    A, B, C = on(u, 60), on(u, 105), on(u, 210)
+    c2 = 40; b2 = c2 * 2; a2 = b2 * 1.75
+    A2, B2, C2 = on(v, a2), on(v, b2), on(v, c2)
+    f.line(*O, *on(u, 226), "l"); f.line(*O, *on(v, a2 + 12), "l")
+    for p, q in ((A, B2), (B, A2)):
+        f.line(*p, *q, "l")
+    for p, q in ((B, C2), (C, B2)):
+        f.line(*p, *q, "l")
+    dashed(f, A, C2); dashed(f, C, A2)
+    for q, n, d, c in ((O, "0", (-6, 16), "c"), (A, "A", (0, 18), "a"), (B, "B", (0, 18), "a"), (C, "C", (0, 18), "a"), (A2, "A′", (-13, 2), "a"), (B2, "B′", (-13, 2), "a"), (C2, "C′", (-13, 2), "a")):
+        f.dot(*q, c, 3.2); label(f, q, f"_{n[0]}_" + n[1:] if n != "0" else n, *d)
+
+with Fig("quad", 190) as f:
+    P, Q, R = (18, 176), (238, 158), (128, 92)
+    a, b, c, d = [mix((x, P), (y, Q), (z, R)) for x, y, z in ((.15, .15, .7), (-3 / 14, 3 / 14, 1), (3 / 14, -3 / 14, 1), (-.375, -.375, 1.75))]
+    p, q, r = cross(a, b, c, d), cross(a, c, b, d), cross(a, d, b, c)
+    for ps in ((a, b, p), (c, d, p), (a, c, q), (b, d, q), (a, d, r), (b, c, r)):
+        ps = sorted(ps); f.line(*ps[0], *ps[-1], "h")
+    for z, n, e in ((a, "a", (0, 18)), (b, "b", (10, -5)), (c, "c", (-10, -5)), (d, "d", (11, 0))):
+        f.dot(*z, "a", 3.2); label(f, z, f"_{n}_", *e)
+    for z in (p, q, r):
+        f.dot(*z, "b", 4)
+
+with Fig("seven", 184) as f:
+    M, r = (128, 112), 47
+    T = [(M[0] + 2 * r * math.sin(t), M[1] - 2 * r * math.cos(t)) for t in (0, 2 * math.pi / 3, 4 * math.pi / 3)]
+    m = [mix((.5, T[i]), (.5, T[(i + 1) % 3])) for i in range(3)]
+    poly(f, T, "l")
+    for i in range(3):
+        f.line(*T[i], *m[(i + 1) % 3])
+    f.path(f"M{M[0] - r} {M[1]}A{r} {r} 0 1 1 {M[0] + r} {M[1]}A{r} {r} 0 1 1 {M[0] - r} {M[1]}", "l")
+    for z in T + m + [M]:
+        f.dot(*z, "a")
+
+
+# ---------------------------------------------------------------- when does a plane made only of points have coordinates?
+page("dev.geo.projective.order.one-picture-in-common")
+
+
+def glyph(f, k, x, y, r=8):
+    """One of seven small pictures with the centre (x, y)."""
+    ring = lambda n, a, s=1: [(x + s * r * math.sin(a + 2 * math.pi * i / n), y - s * r * math.cos(a + 2 * math.pi * i / n)) for i in range(n)]
+    if k == 0:
+        f.dot(x, y, "a", .8 * r)
+    elif k == 1:
+        f.dot(x, y, "c", .8 * r)
+    elif k == 2:
+        poly(f, ring(3, 0), "l")
+    elif k == 3:
+        poly(f, ring(4, math.pi / 4), "wash"); poly(f, ring(4, math.pi / 4), "l")
+    elif k == 4:
+        f.line(x - .8 * r, y, x + .8 * r, y); f.line(x, y - .8 * r, x, y + .8 * r)
+    elif k == 5:
+        a, b = ring(5, 0, 1.1), ring(5, math.pi / 5, .45)
+        poly(f, [p for q in zip(a, b) for p in q], "l")
+    else:
+        f.path(f"M{x + .3 * r:.1f} {y - r:.1f}A{r} {r} 0 1 0 {x + .3 * r:.1f} {y + r:.1f}A{1.35 * r:.1f} {1.35 * r:.1f} 0 0 1 {x + .3 * r:.1f} {y - r:.1f}Z", "a")
+
+
+with Fig("deck", 176) as f:
+    cards = [(i, (i + 1) % 7, (i + 3) % 7) for i in range(7)]
+    assert all(len(set(c) & set(d)) == 1 for c in cards for d in cards if c != d)
+    for i, c in enumerate(cards):
+        x, y = (6 + 63 * i, 8) if i < 4 else (38 + 63 * (i - 4), 94)
+        f.path(f"M{x + 6} {y}H{x + 49}q6 0 6 6V{y + 68}q0 6 -6 6H{x + 6}q-6 0 -6 -6V{y + 6}q0 -6 6 -6Z", "h")
+        for k, (u, v) in zip(c, ((17, 19), (38, 39), (17, 60))):
+            glyph(f, k, x + u, y + v)
+
+with Fig("squares", 118) as f:
+    for m, x0 in ((1, 14), (2, 146)):
+        for x in range(3):
+            for y in range(3):
+                u, v, e = x0 + 32 * y, 10 + 32 * x, (m * x + y) % 3
+                if e == 0:
+                    poly(f, ((u, v), (u + 32, v), (u + 32, v + 32), (u, v + 32)), "wash")
+                f.text(u + 16, v + 22, str(e))
+        for i in range(4):
+            f.line(x0 + 32 * i, 10, x0 + 32 * i, 106, "h"); f.line(x0, 10 + 32 * i, x0 + 96, 10 + 32 * i, "h")
+
+
+# ---------------------------------------------------------------- which groups can a figure have?
+page("dev.geo.motions.centre.impossible-brooch")
+
+
+def turn(c, degrees):
+    """The turn about c, against the clock in coordinates that point upwards."""
+    a = math.radians(degrees)
+    return lambda p: (c[0] + math.cos(a) * (p[0] - c[0]) - math.sin(a) * (p[1] - c[1]),
+                      c[1] + math.sin(a) * (p[0] - c[0]) + math.cos(a) * (p[1] - c[1]))
+
+
+def arrow(f, a, b, gap=0, k="l"):
+    d = math.dist(a, b); e = ((b[0] - a[0]) / d, (b[1] - a[1]) / d)
+    a, b = (a[0] + gap * e[0], a[1] + gap * e[1]), (b[0] - gap * e[0], b[1] - gap * e[1])
+    f.line(*a, *b, k)
+    for s in (1, -1):
+        f.line(*b, b[0] - 8 * e[0] - s * 4 * e[1], b[1] - 8 * e[1] + s * 4 * e[0], k)
+
+
+# The way of P under the four moves.
+with Fig("walk", 176) as f:
+    P, Q = (0, 0), (1, 0)
+    third, half = turn(P, -120), turn(Q, 180)
+    way = [P, half(P), third(half(P)), half(third(half(P)))]
+    at = lambda p: (62 + 40 * p[0], 90 - 40 * p[1])
+    for a, b in zip(way, way[1:]):
+        dashed(f, at(a), at(b))
+    arrow(f, at(way[0]), at(way[3]), 7)
+    f.dot(*at(P)); f.dot(*at(Q), "c")
+    for p in way[1:]:
+        f.dot(*at(p), "b", 4)
+    label(f, at(P), "_P_", -12, -6); label(f, at(Q), "_Q_", -4, -10)
+    for i, (dx, dy) in ((1, (14, 5)), (2, (-12, 14)), (3, (14, 5))):
+        label(f, at(way[i]), str(i), dx, dy, size=13)
+
+# What the customer ordered: all images of one small shape.
+with Fig("wish", 216) as f:
+    P, Q = (0, 0), (1, 0)
+    third, half = turn(P, 120), turn(Q, 180)
+    shape = [(.2, .1), (.97, 1.5), (.82, .1)]
+    seen, new = {}, [shape]
+    while new:
+        s = new.pop()
+        c = tuple(sum(p[i] for p in s) / 3 for i in (0, 1))
+        key = (round(c[0], 3), round(c[1], 3))
+        if key in seen or math.hypot(*c) > 9:
+            continue
+        seen[key] = s
+        new += [[third(p) for p in s], [half(p) for p in s]]
+    at = lambda p: (113 + 30 * p[0], 108 - 30 * p[1])
+    for s in seen.values():
+        q = [at(p) for p in s]
+        if all(4 < x < 252 and 4 < y < 212 for x, y in q):
+            poly(f, q, "wash"); poly(f, q, "l")
+    f.dot(*at(P)); f.dot(*at(Q), "c")
+
+# Footprints: each is the image of the one before under a glide.
+with Fig("feet", 96) as f:
+    dashed(f, (6, 48), (250, 48))
+    for i in range(6):
+        s = 1 if i % 2 else -1
+        x = 14 + 38 * i
+        t = lambda u, v: f"{x + u:.1f} {48 + s * v:.1f}"
+        f.path(f"M{t(0, 19)}C{t(-2, 10)} {t(8, 9)} {t(14, 12)}C{t(22, 14)} {t(30, 8)} {t(36, 12)}C{t(42, 18)} {t(36, 30)} {t(26, 28)}C{t(18, 27)} {t(2, 30)} {t(0, 19)}Z", "wash")
+        f.path(f"M{t(0, 19)}C{t(-2, 10)} {t(8, 9)} {t(14, 12)}C{t(22, 14)} {t(30, 8)} {t(36, 12)}C{t(42, 18)} {t(36, 30)} {t(26, 28)}C{t(18, 27)} {t(2, 30)} {t(0, 19)}Z", "l")
+
+# Five turns, without and with mirrors.
+with Fig("two", 136) as f:
+    c = (64, 68)
+    for i in range(5):
+        g = turn(c, 72 * i)
+        a, b, d = g(c), g((c[0], c[1] - 56)), g((c[0] + 27, c[1] - 34))
+        poly(f, (a, b, d), "wash"); poly(f, (a, b, d), "l")
+    c = (192, 72)
+    corner5 = [turn(c, 72 * i)((c[0], c[1] - 56)) for i in range(5)]
+    poly(f, corner5, "wash"); poly(f, corner5, "l")
+    for p in corner5:
+        q = mix((1.88, c), (-.88, p))
+        dashed(f, p, q)
+
+
+# ---------------------------------------------------------------- which regular solids are there?
+page("dev.geo.motions.solids.three-pentagons")
+GOLD = (1 + math.sqrt(5)) / 2
+
+
+def view(p, a=24, b=18):
+    """A point of space, seen from the front after a turn by a about the vertical axis and a tilt by b. Depth last."""
+    a, b = math.radians(a), math.radians(b)
+    x, y, z = p
+    x, y = math.cos(a) * x - math.sin(a) * y, math.sin(a) * x + math.cos(a) * y
+    return x, math.cos(b) * z + math.sin(b) * y, math.cos(b) * y - math.sin(b) * z
+
+
+def hull_faces(pts):
+    """The faces of the convex hull of some points: each a list of numbers of points, in order around the face."""
+    sub = lambda p, q: tuple(p[i] - q[i] for i in range(3))
+    x = lambda p, q: (p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0])
+    dot = lambda p, q: sum(s * t for s, t in zip(p, q))
+    faces = {}
+    n = len(pts)
+    for i in range(n):
+        for j in range(n):
+            for k in range(n):
+                if len({i, j, k}) < 3:
+                    continue
+                w = x(sub(pts[j], pts[i]), sub(pts[k], pts[i]))
+                h = [dot(w, sub(p, pts[i])) for p in pts]
+                if max(h) > 1e-9:
+                    continue
+                on = tuple(m for m in range(n) if h[m] > -1e-9)
+                c = tuple(sum(pts[m][t] for m in on) / len(on) for t in range(3))
+                u = sub(pts[on[0]], c); v = x(w, u)
+                size = math.sqrt(dot(u, u) / dot(v, v))
+                faces[on] = (sorted(on, key=lambda m: math.atan2(dot(sub(pts[m], c), v) * size, dot(sub(pts[m], c), u))), w)
+    return list(faces.values())
+
+
+def solid(f, pts, cx, cy, r, a=24, b=18):
+    """A convex solid with all its edges, the hidden ones dashed."""
+    size = max(math.sqrt(sum(t * t for t in p)) for p in pts)
+    see = [view(p, a, b) for p in pts]
+    at = [(cx + r / size * p[0], cy - r / size * p[1]) for p in see]
+    front, back = set(), set()
+    for around, _ in hull_faces(pts):
+        q = [at[m] for m in around]
+        area = sum(s[0] * t[1] - s[1] * t[0] for s, t in zip(q, q[1:] + q[:1]))
+        depth = sum(see[m][2] for m in around)
+        edges = {frozenset(e) for e in zip(around, around[1:] + around[:1])}
+        # the solid contains its middle, so a face is seen exactly if it faces the eye
+        c = [sum(pts[m][t] for m in around) / len(around) for t in range(3)]
+        if normal_depth(pts, around, c, a, b) < 0:
+            front |= edges
+            poly(f, q, "wash")
+        else:
+            back |= edges
+    for e in back - front:
+        dashed(f, *[at[m] for m in e])
+    for e in front:
+        i, j = e
+        f.line(*at[i], *at[j])
+    return at
+
+
+def normal_depth(pts, around, c, a, b):
+    """The depth of the outer normal of a face; negative if the face looks at the eye."""
+    p, q, r = (pts[m] for m in around[:3])
+    u, v = [q[t] - p[t] for t in range(3)], [r[t] - p[t] for t in range(3)]
+    w = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+    if sum(s * t for s, t in zip(w, c)) < 0:
+        w = tuple(-t for t in w)
+    return view(w, a, b)[2]
+
+
+CUBE = [(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+TETRA = [p for p in CUBE if p[0] * p[1] * p[2] == 1]
+OCTA = [(s, 0, 0) for s in (-1, 1)] + [(0, s, 0) for s in (-1, 1)] + [(0, 0, s) for s in (-1, 1)]
+ICOSA = [q for s in (-1, 1) for t in (-1, 1) for q in ((0, s, t * GOLD), (s, t * GOLD, 0), (t * GOLD, 0, s))]
+DODECA = [tuple(sum(ICOSA[m][t] for m in around) / 3 for t in range(3)) for around, _ in hull_faces(ICOSA)]
+assert [len(hull_faces(s)) for s in (TETRA, CUBE, OCTA, ICOSA, DODECA)] == [4, 6, 8, 20, 12]
+
+# Three regular pentagons around a point.
+with Fig("gap", 190) as f:
+    c, side = (128, 100), 58
+    for i in range(3):
+        start = 90 + 18 + 108 * i
+        q, p, way = [c], c, math.radians(start)
+        for _ in range(4):
+            p = (p[0] + side * math.cos(way), p[1] - side * math.sin(way))
+            q.append(p)
+            way += math.radians(72)
+        poly(f, q, "wash"); poly(f, q, "l")
+    f.dot(*c)
+    f.text(128, 36, "36°")
+
+# A square ring.
+with Fig("ring", 150) as f:
+    at = lambda p, z: (128 + 40 * (p[0] - p[1]), 58 + 20 * (p[0] + p[1]) - 40 * z)
+    out, inn = [(-1.3, -1.3), (1.3, -1.3), (1.3, 1.3), (-1.3, 1.3)], [(-.6, -.6), (.6, -.6), (.6, .6), (-.6, .6)]
+    top, hole = [at(p, 0) for p in out], [at(p, 0) for p in inn]
+    low, deep = [at(p, -.7) for p in out], [at(p, -.7) for p in inn]
+    d = lambda q: "M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in q) + "Z"
+    f.path(d(top) + d(hole), "wash", ' fill-rule="evenodd"')
+    for q in ((top[1], top[2], low[2], low[1]), (top[2], top[3], low[3], low[2])):
+        poly(f, q, "wash"); poly(f, q, "l")
+    poly(f, top, "l"); poly(f, hole, "l")
+    if deep[0][1] < hole[2][1]:
+        for i, j in ((1, 2), (3, 2)):              # the two inner walls that one can see
+            e = cross(deep[0], deep[i], hole[i], hole[j])
+            poly(f, (hole[0], hole[i], e, deep[0]), "wash"); poly(f, (hole[0], hole[i], e, deep[0]), "l")
+
+# Twelve corners on three golden rectangles.
+with Fig("gold", 214) as f:
+    see = lambda p: (128 + 52 * view(p, 28, 20)[0], 107 - 52 * view(p, 28, 20)[1])
+    for i in range(12):
+        for j in range(i):
+            if abs(math.dist(ICOSA[i], ICOSA[j]) - 2) < 1e-9:
+                f.line(*see(ICOSA[i]), *see(ICOSA[j]), "h")
+    quarters = []                                  # each rectangle in four parts, so that they can cross
+    for r in range(3):
+        for s in (-1, 1):
+            for t in (-1, 1):
+                q = [(0, 0, 0), (0, s, 0), (0, s, t * GOLD), (0, 0, t * GOLD)]
+                quarters.append([p[-r:] + p[:-r] if r else p for p in q])
+    a, b = math.radians(28), math.radians(20)
+    eye = (-math.cos(b) * math.sin(a), -math.cos(b) * math.cos(a), math.sin(b))
+    side = lambda q: tuple(round(sum(p[i] for p in q) * eye[i], 6) for i in range(3))
+    for q in sorted(quarters, key=lambda q: tuple((s > 0) - (s < 0) for s in side(q))):
+        o, a, b, c = map(see, q)
+        poly(f, (o, a, b, c), "wash")
+        f.line(*o, *a, "h"); f.line(*o, *c, "h")
+        f.line(*a, *b); f.line(*b, *c)
+    rank = lambda q: tuple((s > 0) - (s < 0) for s in side(q))
+    inside = lambda p, q: all((q[i][0] - q[i - 1][0]) * (p[1] - q[i - 1][1]) - (q[i][1] - q[i - 1][1]) * (p[0] - q[i - 1][0]) > 1e-6 for i in range(4))
+    for q in quarters:                             # a corner is hidden if a quarter in front of its own covers it
+        p = see(q[2])
+        covers = [list(map(see, r)) for r in quarters if rank(r) > rank(q)]
+        hidden = any(inside(p, r) or inside(p, r[::-1]) for r in covers)
+        f.dot(*p, "c" if hidden else "a", 3.2)
+
+# The five regular solids.
+with Fig("five", 206) as f:
+    solid(f, TETRA, 44, 56, 46, 20, 14)
+    solid(f, CUBE, 128, 52, 48, 24, 20)
+    solid(f, OCTA, 212, 52, 44, 24, 18)
+    solid(f, ICOSA, 80, 154, 48, 28, 20)
+    solid(f, DODECA, 182, 154, 48, 28, 20)

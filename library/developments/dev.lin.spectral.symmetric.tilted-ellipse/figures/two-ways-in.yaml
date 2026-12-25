@@ -1,0 +1,45 @@
+# Two ways to a first eigenvector, and one way on from there. Every strut is a true dependence.
+alt: >-
+  The ground is that T is its own adjoint. Three stems rise from it. Left stem: the product of Tv with v has a largest value on the unit vectors, by a theorem of analysis, and at such a place Tu is a multiple of u. Middle stem: the characteristic polynomial has a complex root, by a theorem of algebra, and it is real.
+  Either of these two gives one eigenvector. Right stem: the space perpendicular to an eigenvector is mapped into itself. An eigenvector in each space that is left, together with this stem, gives an orthonormal basis of eigenvectors.
+caption: 'Read from the roots upwards. All three stems use $T^* = T$. The left one needs analysis, the middle one algebra, and either of the two is enough. The right one leads to the space perpendicular to $u$. There one begins again, until no dimension is left.'
+height: {wide: 640, narrow: 740}
+ground: {wide: 484, narrow: 570}
+rooms:
+  basis:
+    text: 'an orthonormal basis<br>of eigenvectors'
+    wide: [56, 48, 48, 84]
+    narrow: [55, 52, 62, 96]
+    tone: goal
+  first:
+    text: 'one eigenvector'
+    wide: [31, 200, 44, 76]
+    narrow: [31, 214, 54, 88]
+  largest:
+    text: 'a largest value<br>$Tu = \lambda u$'
+    wide: [16, 362, 28, 88]
+    narrow: [16, 406, 31, 108]
+  root:
+    text: 'a complex<br>root is real'
+    wide: [49, 362, 28, 88]
+    narrow: [50, 406, 29, 108]
+  keeps:
+    text: '$T$ keeps the<br>space $\perp u$'
+    wide: [83, 362, 28, 88]
+    narrow: [84, 406, 30, 108]
+  self:
+    text: '$T^* = T$'
+    wide: [50, 566, 50, 76]
+    narrow: [50, 656, 74, 80]
+    tone: ground
+struts:
+  - [first, basis, 14, -20]
+  - [keeps, basis, 14, 20]
+  - [largest, first, 14, -20]
+  - [root, first, 14, 20]
+  - [self, largest, 14, -30]
+  - [self, root, 14, 0]
+  - [self, keeps, 14, 30]
+routes:
+  - {text: analysis, wide: [9, 278], narrow: [12, 306]}
+  - {text: algebra, wide: [52, 284], narrow: [56, 310]}

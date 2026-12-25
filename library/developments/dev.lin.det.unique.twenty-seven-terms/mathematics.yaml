@@ -1,0 +1,119 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Multiply out"
+  claim: 'Let V be a module over a commutative ring R with a basis b_1, b_2, b_3, and let w : V x V x V -> R be multilinear and alternating. Of the 27 triples
+    (i,j,k) with entries in {1,2,3} exactly 6 have three different entries. w(b_i,b_j,b_k) is 0 for the 21 others, and it is w(b_1,b_2,b_3) times the sign
+    of the permutation (i,j,k) for the 6. If two such maps agree at (b_1,b_2,b_3), they are equal.'
+  lean:
+    path: lean/Arche/Developments/TwentySevenTerms/Claim1.lean
+    declaration: Arche.Developments.TwentySevenTerms.Claim1.certificate
+    scope: All parts of the claim, over any commutative ring and for any module with a basis of three elements. The triples are maps from a three-element
+      set to itself, so the numbers 1, 2, 3 are written 0, 1, 2. It is also proved that the triples with three different entries are exactly the permutations.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Is there a volume at all?"'
+  claim: Let A be an n by n matrix over a commutative ring whose columns j and k are equal, j not k, and let t be the transposition of j and k. For every
+    permutation s one has s t not equal to s, sgn(s t) = -sgn(s), and the product of the a_{s(t(i)) i} over all i equals the product of the a_{s(i) i}.
+    So the two terms of the determinant cancel. And for every r in R there is exactly one multilinear alternating function of n columns of length n with
+    values in R and the value r at the unit columns.
+  lean:
+    path: lean/Arche/Developments/TwentySevenTerms/Claim2.lean
+    declaration: Arche.Developments.TwentySevenTerms.Claim2.certificate
+    scope: All parts of the claim, over any commutative ring and for every n, also n = 0. The pairs of terms are shown to cancel, the pairing is shown to
+      be its own inverse, and the determinant is 0 for two equal columns.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Compare at one place"'
+  claim: 'Over a commutative ring: two alternating multilinear functions of n columns of length n that agree at the unit columns are equal. Adding a multiple
+    of one column to another does not change the determinant. The determinant of the block matrix (1 C; 0 D) equals the determinant of (1 0; 0 D) and equals
+    det D. If all entries of a square matrix below the diagonal are 0, the determinant is the product of the diagonal entries. det of the transpose of A
+    equals det A.'
+  lean:
+    path: lean/Arche/Developments/TwentySevenTerms/Claim3.lean
+    declaration: Arche.Developments.TwentySevenTerms.Claim3.certificate
+    scope: All parts of the claim, over any commutative ring and for all sizes of the matrices and blocks, also 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Slides are enough"'
+  claim: 'Let V be a vector space over a field K with a basis b_1, ..., b_n, n at least 1, and let E : V^n -> K be any map such that a factor of one argument
+    can be taken out and such that adding a multiple of one argument to another does not change the value. If E(b_1, ..., b_n) = 0, then E = 0 everywhere.
+    If F is any map with the two properties, so is F - F(b_1,...,b_n) times the determinant of the coordinates.'
+  lean:
+    path: lean/Arche/Developments/TwentySevenTerms/Claim4.lean
+    declaration: Arche.Developments.TwentySevenTerms.Claim4.certificate
+    scope: All parts of the claim, over any field and for every n, also n = 0. Nothing is assumed about sums of arguments. The proof uses that a map with
+      the two properties is its value at the basis times the determinant of the coordinates, which is proved by elimination in Arche.Lessons.First.L2Volume.Shears.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"One vector too many"'
+  claim: 'There is no surjective homomorphism of groups from Z^2 to Z^3, but there is a bijection between these sets. If m > n, every alternating multilinear
+    map of m vectors of R^n is 0, for every commutative ring R. For S : R^n -> R^m linear, the map (u_1,...,u_m) -> det(S u_1,...,S u_m) is multilinear
+    and alternating, and if S is surjective and 1 is not 0 in R, it is not 0.'
+  lean:
+    path: lean/Arche/Developments/TwentySevenTerms/Claim5.lean
+    declaration: Arche.Developments.TwentySevenTerms.Claim5.certificate
+    scope: 'All parts of the claim: the two statements about the groups Z^2 and Z^3, and for every commutative ring and all m and n the statements about
+      alternating maps with values in the ring. The map with the determinants of the images is shown to be multilinear and alternating for every linear
+      S.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "People, tasks and zeros"
+  claim: Let A be an n by n matrix over a commutative ring, I a set of r rows and J a set of s columns with a_ij = 0 for i in I and j in J. If r + s > n,
+    then det A = 0, and for every permutation p the product of the a_{p(j) j} is 0. If r + s = n, then det A is, up to the sign, the product of the determinant
+    of the matrix with the rows outside I and the columns J and the determinant of the matrix with the rows I and the columns outside J. If in a relation
+    between n people and n tasks some r people together can do fewer than r tasks, there is no bijection that gives each person a task they can do.
+  lean:
+    path: lean/Arche/Developments/TwentySevenTerms/Claim6.lean
+    declaration: Arche.Developments.TwentySevenTerms.Claim6.certificate
+    scope: All parts of the claim, over any commutative ring. For r + s = n the formula is proved for every numbering of the rows and columns within the
+      four sets, with a sign that may depend on the numbering. The last part is proved for every relation between n people and n tasks. The converse, the
+      theorem of Hall, which the page mentions, is not proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Fewer vectors than the dimension"
+  claim: 'Let V be a real vector space with a basis b_1, ..., b_n. For k at most n and every choice of real numbers c_I, one for each increasing list I
+    = (i_1 < ... < i_k), there is exactly one alternating multilinear map f of k vectors with f(b_{i_1},...,b_{i_k}) = c_I; the number of lists is n choose
+    k, which is 3 for n = 3 and k = 2. Every bilinear f : V x V -> R is the sum of an alternating and a symmetric bilinear map. For n = 3 the trilinear
+    maps V x V x V -> R form a space of dimension 27, the alternating ones a space of dimension 1, the symmetric ones a space of dimension 10, and some
+    trilinear map is not the sum of an alternating and a symmetric one.'
+  lean:
+    path: lean/Arche/Developments/TwentySevenTerms/Claim7.lean
+    declaration: Arche.Developments.TwentySevenTerms.Claim7.certificate
+    scope: All parts of the claim. The splitting of a bilinear map is proved for every real vector space, also without a basis. The trilinear map that is
+      not a sum of the two kinds is the product of the first coordinates of the first two vectors and the second coordinate of the third.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

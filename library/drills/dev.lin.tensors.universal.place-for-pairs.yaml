@@ -1,0 +1,202 @@
+owner: dev.lin.tensors.universal.place-for-pairs
+piles:
+- name: bilinear
+  title: One vector at a time
+  show: 2
+  place: before "A space made for one purpose"
+  note: '*Hold one still.* Bilinear means: if one vector is held fixed, the map is linear in the other. So test each vector
+    alone, and do not double both at the same time.'
+  items:
+  - id: dev.lin.tensors.universal.place-for-pairs/which-are-bilinear
+    marks: {purpose: recognising-bilinear, capability: apply, about: [lin.tensor.universal], needs: [], world: the plane,
+      load: 1, belief: A map of two vectors is bilinear if it is linear on the pairs.}
+    form: choice
+    many: true
+    question: Let $u = (x_1, x_2)$ and $v = (y_1, y_2)$ be vectors of the real plane. Which of these are linear in $u$ when
+      $v$ is held fixed, and linear in $v$ when $u$ is held fixed?
+    options:
+    - $x_1y_2$
+    - $x_1 + y_1$
+    - $x_1x_2$
+    - $(x_1 + x_2)(y_1 - y_2)$
+    - $x_1y_1 + 1$
+    answer:
+    - 0
+    - 3
+    explanation: 'The first is linear in each. So is the fourth: if one multiplies out, each term contains one $x$ and one
+      $y$. The sum $x_1 + y_1$ is not $0$ for $u = 0$ and $y_1 = 1$. The product $x_1x_2$ becomes four times as large, and
+      not twice as large, if $u = (1, 1)$ is doubled. And $x_1y_1 + 1$ is not $0$ for $u = 0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlaceForPairs.lean
+      declaration: Arche.Drills.Items.PlaceForPairs.which_are_bilinear
+      scope: For the real plane, the first and the fourth expression are linear in u when v is held fixed and linear in
+        v when u is held fixed, and the other three are not. It is proved too that the fourth multiplied out has one x and
+        one y in each term, that x1 + y1 is 1 for u = 0 and y1 = 1, that x1x2 becomes four times as large if u is doubled
+        and is not always 0, and that x1y1 + 1 is 1 for u = 0, while a bilinear map is 0 there.
+  - id: dev.lin.tensors.universal.place-for-pairs/values-of-a-bilinear-map
+    marks: {purpose: using-bilinearity, capability: apply, about: [lin.tensor.universal], needs: [], world: any real vector
+        spaces, load: 1, belief: A factor in both places comes out once.}
+    form: numbers
+    question: Let $f$ be a real-valued map of two vectors that is linear in each of them. Let $f(u, v) = 3$ and $f(u^\prime,
+      v) = 4$.
+    rows:
+    - What is $f(2u, 5v)$?
+    - What is $f(-u, -v)$?
+    - What is $f(u + 2u^\prime, v)$?
+    answer:
+    - 30
+    - 3
+    - 11
+    explanation: 'A factor comes out of each place: $2 \cdot 5 \cdot 3 = 30$ and $(-1)(-1) \cdot 3 = 3$. In the last one
+      only the first place changes: $3 + 2 \cdot 4 = 11$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlaceForPairs.lean
+      declaration: Arche.Drills.Items.PlaceForPairs.values_of_a_bilinear_map
+      scope: For all real vector spaces, every real-valued map f that is linear in each of two vectors, and all vectors
+        with f(u, v) = 3 and f(u', v) = 4, the three values are 30, 3 and 11, and there are such a map and such vectors.
+        It is proved too that a factor comes out of each place, so that f(au, bv) = ab f(u, v).
+- name: rules
+  title: What the rules allow
+  show: 1
+  place: before "Every bilinear map becomes linear"
+  note: '*Only the two rules.* Do not trust what the sign $\otimes$ looks like. Go back to linearity, and ask at each step
+    which vector is held fixed and what happens to the other one.'
+  items:
+  - id: dev.lin.tensors.universal.place-for-pairs/where-may-a-factor-stand
+    marks: {purpose: calculating-with-tensors, capability: apply, about: [lin.tensor.quotient], needs: [], world: any real
+        vector spaces, load: 1, belief: In a tensor product a factor is applied to both vectors.}
+    form: choice
+    many: true
+    question: Let $U$ and $V$ be real vector spaces. Which of these are equal to $(2u) \otimes v$ for all $u \in U$ and
+      $v \in V$, whatever $U$ and $V$ are?
+    options:
+    - $u \otimes (2v)$
+    - $2\,(u \otimes v)$
+    - $(2u) \otimes (2v)$
+    - $u \otimes v + u \otimes v$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: A factor may be moved from one side to the other, or in front. And $u \otimes v + u \otimes v = 2\,(u \otimes
+      v)$. But $(2u) \otimes (2v) = 4\,(u \otimes v)$, and this is different whenever $u \otimes v \ne 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlaceForPairs.lean
+      declaration: Arche.Drills.Items.PlaceForPairs.where_may_a_factor_stand
+      scope: In all real vector spaces the first, the second and the fourth tensor are equal to (2u) ⊗ v for all u and v.
+        For any two real vector spaces that are both not 0, the third is different for some u and v. It is proved too that
+        every real factor may be moved to the other side or in front, that (2u) ⊗ (2v) = 4 (u ⊗ v), and that this is different
+        from (2u) ⊗ v exactly if u ⊗ v is not 0.
+- name: define
+  title: Which rules define a map?
+  show: 3
+  place: before "Forget how it was built"
+  note: '*Only one thing to check.* A linear map on tensors is given by its values on the products. Which expressions in
+    the two vectors are allowed there? Try what happens if one of the vectors is $0$, or is doubled.'
+  items:
+  - id: dev.lin.tensors.universal.place-for-pairs/which-rules-are-allowed
+    marks: {purpose: defining-on-products, capability: apply, about: [lin.bilinear.exists], needs: [], world: the plane,
+      load: 2, belief: A linear map can be given arbitrary values on the products of vectors.}
+    form: choice
+    many: true
+    question: Let $u = (x_1, x_2)$ and $v = (y_1, y_2)$ be vectors of $\mathbb{R}^2$. For which rules is there a linear
+      map $\sigma$ on $\mathbb{R}^2 \otimes \mathbb{R}^2$, with values where the right side lies, that satisfies the rule
+      for all $u$ and $v$?
+    options:
+    - $\sigma(u \otimes v) = u + v$
+    - $\sigma(u \otimes v) = v \otimes u$
+    - $\sigma(u \otimes v) = x_1y_2 - x_2y_1$
+    - $\sigma(u \otimes v)$ is the length of $u$ times the length of $v$
+    - $\sigma(u \otimes v) = x_1v$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: 'The expression must be linear in $u$ and linear in $v$. This holds for $v \otimes u$, for $x_1y_2 - x_2y_1$
+      and for $x_1v$. It fails for $u + v$, since $u \otimes 0 = 0$ would go to $u$, also for $u \ne 0$. And it fails for
+      the product of the lengths: as $(-u) \otimes v = -(u \otimes v)$, the value would have to change its sign, but $-u$
+      is as long as $u$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlaceForPairs.lean
+      declaration: Arche.Drills.Items.PlaceForPairs.which_rules_are_allowed
+      scope: There is a linear map for the second, the third and the fifth rule and none for the first and the fourth, where
+        the values lie in the plane, in the tensor product or in the real numbers, as the rule says. It is proved too, for
+        all real vector spaces, that there is a linear map for a rule exactly if the rule is linear in u and linear in v,
+        and then only one; and that u ⊗ 0 = 0, that (-u) ⊗ v = -(u ⊗ v), that -u and u have the same length, and that the
+        product of the lengths is not always 0.
+  - id: dev.lin.tensors.universal.place-for-pairs/value-on-a-sum
+    marks: {purpose: defining-on-products, capability: apply, about: [lin.bilinear.exists], needs: [], world: the plane,
+      load: 1}
+    form: numbers
+    question: Let $e_1, e_2$ be the usual basis of $\mathbb{R}^2$. Let $\sigma$ be the linear map from $\mathbb{R}^2 \otimes
+      \mathbb{R}^2$ to $\mathbb{R}$ with $\sigma(u \otimes v) = x_1y_1 + x_2y_2$ for all $u = (x_1, x_2)$ and $v = (y_1,
+      y_2)$.
+    rows:
+    - What is $\sigma(e_1 \otimes e_1 + e_2 \otimes e_2)$?
+    - What is $\sigma(e_1 \otimes e_2 + e_2 \otimes e_1)$?
+    - What is $\sigma((e_1 + 2e_2) \otimes (3e_1 + 4e_2))$?
+    answer:
+    - 2
+    - 0
+    - 11
+    explanation: 'On a sum of products one adds the values: $1 + 1 = 2$ in the first row and $0 + 0 = 0$ in the second.
+      In the third row the tensor is a single product, and the value is $1 \cdot 3 + 2 \cdot 4 = 11$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlaceForPairs.lean
+      declaration: Arche.Drills.Items.PlaceForPairs.value_on_a_sum
+      scope: There is exactly one linear map with the given values on all products u ⊗ v, and its values in the three rows
+        are 2, 0 and 11. The values at the four products of basis vectors, 1, 1, 0 and 0, are proved too.
+  - id: dev.lin.tensors.universal.place-for-pairs/is-order-free
+    marks: {purpose: telling-tensors-apart, capability: explain, about: [lin.bilinear.exists], needs: [], world: the plane,
+      load: 2, belief: A product of two vectors does not depend on their order.}
+    form: yesno
+    question: Let $e_1, e_2$ be the usual basis of the real plane $\mathbb{R}^2$. Is $e_1 \otimes e_2 = e_2 \otimes e_1$
+      in $\mathbb{R}^2 \otimes \mathbb{R}^2$?
+    answer: false
+    explanation: For $u = (x_1, x_2)$ and $v = (y_1, y_2)$ let $f(u, v) = x_1y_2 - x_2y_1$. This is linear in $u$ and in
+      $v$. So there is a linear map $\sigma$ on the tensors with $\sigma(u \otimes v) = f(u, v)$. It has the value $1$ at
+      $e_1 \otimes e_2$ and $-1$ at $e_2 \otimes e_1$. So the two tensors are different.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlaceForPairs.lean
+      declaration: Arche.Drills.Items.PlaceForPairs.is_order_free
+      scope: The two tensors are different. It is proved too that x1y2 - x2y1 is bilinear, that there is a linear map on
+        the tensors with this value at u ⊗ v, and that each such map has the value 1 at e1 ⊗ e2 and -1 at e2 ⊗ e1.
+- name: same
+  title: How large?
+  show: 1
+  place: before "One pattern, seen before"
+  note: '*Pairs or tensors?* A pair of vectors is known from the coordinates of both. What does a bilinear map need to know?
+    Count what one may choose freely for it.'
+  items:
+  - id: dev.lin.tensors.universal.place-for-pairs/two-dimensions
+    marks: {purpose: dimension-of-a-tensor-product, capability: apply, about: [lin.bilinear.only-one, lin.multilinear.tensor-basis],
+      needs: [], world: finite dimension, load: 1, belief: A tensor product is as large as the space of pairs.}
+    form: numbers
+    question: Let $U$ and $V$ be real vector spaces with $\dim U = 3$ and $\dim V = 4$. Let $U \times V$ be the space of
+      all pairs $(u, v)$, with pairs added and scaled place by place.
+    rows:
+    - What is $\dim (U \times V)$?
+    - What is $\dim (U \otimes V)$?
+    - What is the dimension of the space of all bilinear maps from $U \times V$ to $\mathbb{R}$?
+    answer:
+    - 7
+    - 12
+    - 12
+    explanation: A pair has $3 + 4 = 7$ coordinates. The products of basis vectors are a basis of $U \otimes V$, so it has
+      the dimension $3 \cdot 4 = 12$. A bilinear map from $U \times V$ to $\mathbb{R}$ is the same as a linear map from
+      $U \otimes V$ to $\mathbb{R}$, and these form a space of dimension $12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PlaceForPairs.lean
+      declaration: Arche.Drills.Items.PlaceForPairs.two_dimensions
+      scope: For all real vector spaces U and V of dimensions 3 and 4, the space of pairs has the dimension 7, the tensor
+        product 12, and the space of all bilinear maps from U × V to the real numbers, added and scaled value by value,
+        12. It is proved too that the products of basis vectors are a basis of the tensor product, and that the linear maps
+        from U ⊗ V to the real numbers form a space of dimension 12 that is isomorphic to the space of bilinear maps, by
+        the values at u ⊗ v.

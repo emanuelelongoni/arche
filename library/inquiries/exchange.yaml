@@ -1,0 +1,64 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: table-of-exchanges
+  title: A table of exchanges
+  question: |-
+    Limit, infinite sum, integral, slope, largest value: each of these five makes one thing out of many. Do two of them one after the other. Does the order matter?
+
+    1. Make a table with five rows and five columns. In each field stands a question, for example: is the integral of the limit the limit of the integrals? Write the question out in full for at least six fields.
+    2. For each of these fields decide: is the exchange always allowed, or is there an example against it? Look for the simplest example that you can find.
+    3. Where it is not always allowed, give a promise that is enough. Which promises come again and again?
+    4. Some fields are the same question in other clothes, because an infinite sum is a limit, and a slope and an integral are limits, too. Use this to fill as many fields as possible with as few proofs as possible.
+    5. Sometimes the two sides need not be equal, but one is never larger than the other. Find such a field.
+  good:
+    - "Every field that is filled says exactly which functions or numbers are meant."
+    - "Every 'not always' has an example that was calculated to the end."
+    - "It is said which entries were proved and which follow from others."
+    - "In the fifth part there is a proof, and an example in which the two sides differ."
+  note: |-
+    For the fifth part try the largest value of a sum and the sum of the largest values. Then try two largest values.
+
+    The diagonal of the table is part of it: two sums, two limits, two slopes, two integrals.
+  why: |-
+    *Order in a crowd of theorems.* Many theorems of analysis have the form "these two may be exchanged". Whoever sees the form can guess the next theorem.
+- id: shapes-in-the-limit
+  title: What does a shape keep in the limit?
+  question: |-
+    Stairs come close to a diagonal, and their length does not. Now ask the same question for other shapes and other measurements.
+
+    Call two closed bounded shapes in the plane *close* if no point of the one is farther than a small $r$ from the other, and the other way round. Shapes $S_1, S_2, \dots$ converge to $S$ if such $r$ can be chosen that go to $0$.
+
+    1. Test the notion on dots, polygons in a circle, and a net of thinner and thinner lines in a square.
+    2. Take these measurements: the area, the length of the border, the greatest distance of two points, the number of separate pieces, the number of corners. Which pass to every limit? For the others find shapes that show it, and say in which direction the measurement can jump.
+    3. A shape is *convex* if with two points it contains the whole segment between them. Is a limit of convex shapes convex? Which of the measurements behave better if all shapes are convex? State one conjecture and try to prove it.
+    4. Change the notion of close so that one more of the measurements passes to the limit. What do you lose?
+  good:
+    - "Every 'yes' has a proof that uses the definition of close, and every 'no' has a sequence of shapes."
+    - "It is said whether a measurement can jump up, down, or both ways."
+    - "The new notion of the fourth part is exact, and one example shows that it is really different."
+  note: |-
+    Can finitely many dots come close to a full square? What is their area?
+
+    You may look up the *distance of Hausdorff* after the first part.
+  why: |-
+    *The notion of nearness is a choice.* What passes to the limit depends on it, for shapes as for functions.
+- id: two-envelopes
+  title: The other envelope is better
+  question: |-
+    Somebody throws a die until a $1$ or a $2$ comes for the first time. If there were $n$ throws before it, two envelopes get $2^n$ and $2^{n + 1}$ coins. A fair coin decides which one is yours and which one is your friend's. You open yours and see how much is in it. You may exchange with your friend.
+
+    1. Let there be $8$ coins in your envelope. What does the other one contain on average? Answer this for every number of coins that you may see.
+    2. What does your answer say about exchanging? Your friend thinks in the same way. Say in your own words what is strange here.
+    3. Write the possible cases into a table: your number of coins, your friend's number of coins. In each field write the gain by exchanging, times the chance of the case. Add by rows. Add by columns. Which theorem would forbid what you see, and which of its conditions fails?
+    4. Change the rule for the number of coins so that the condition holds. What becomes of the argument for exchanging?
+    5. You play the first game many times. What happens to the average gain if you always exchange? Simulate it if you can. What does the experiment show, and what can it not show?
+  good:
+    - "The chances in the first part are calculated, and not taken to be one half."
+    - "The table is written down, and the sums by rows and by columns are calculated."
+    - "The strange thing is explained by a condition that fails, and not by saying that infinity is strange."
+    - "In the fourth part it is proved, and not only said, that the paradox disappears."
+  note: |-
+    With $8$ coins the pair is $4$ and $8$, or $8$ and $16$. Which of the two is more likely, and by what factor?
+
+    How large is the average content of an envelope?
+  why: |-
+    *A sum that depends on the order* is not only a curiosity about series. Here it gives advice, and to both sides the same.

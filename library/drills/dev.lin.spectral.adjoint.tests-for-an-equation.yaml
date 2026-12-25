@@ -1,0 +1,245 @@
+owner: dev.lin.spectral.adjoint.tests-for-an-equation
+piles:
+- name: measures
+  title: Which vector measures?
+  show: 2
+  place: before "To the other side"
+  note: '*Try the vectors of a basis.* The value of the map at each of them must be its product with $w$. Use the product
+    that is given, and look at what it does with the entries of $w$.'
+  items:
+  - id: dev.lin.spectral.adjoint.tests-for-an-equation/another-product
+    marks: {purpose: representing-a-functional, capability: apply, about: [lin.spectral.riesz], needs: [], world: an unusual
+        product, load: 1, belief: 'The vector consists of the coefficients of the map, whatever the product is.'}
+    form: numbers
+    question: On $\mathbb{R}^2$ take the inner product $\langle x, y \rangle = 2x_1y_1 + x_2y_2$. Find the vector $w$ with
+      $6x_1 + 5x_2 = \langle x, w \rangle$ for all $x \in \mathbb{R}^2$.
+    rows:
+    - $w_1$
+    - $w_2$
+    answer:
+    - 3
+    - 5
+    explanation: $\langle x, w \rangle = 2x_1w_1 + x_2w_2$. So $2w_1 = 6$ and $w_2 = 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TestsForAnEquation.lean
+      declaration: Arche.Drills.Items.TestsForAnEquation.another_product
+      scope: The equation holds for all x exactly if w = (3, 5), so (6, 5) is wrong. The two equations of the explanation
+        are proved, and that the product is an inner product.
+  - id: dev.lin.spectral.adjoint.tests-for-an-equation/a-complex-measurement
+    marks: {purpose: representing-a-functional, capability: apply, about: [lin.spectral.riesz], needs: [complex-numbers],
+      world: complex numbers, load: 1, belief: 'The vector consists of the coefficients of the map, also over the complex
+        numbers.'}
+    form: choice
+    question: On $\mathbb{C}^2$ take $\langle v, w \rangle = v_1\overline{w_1} + v_2\overline{w_2}$. For which $w$ is $\langle
+      v, w \rangle = v_1 + iv_2$ for all $v$?
+    options:
+    - $(1, i)$
+    - $(1, -i)$
+    - $(-1, i)$
+    - $(i, 1)$
+    answer: 1
+    explanation: The coefficients of $v_1$ and $v_2$ are $\overline{w_1}$ and $\overline{w_2}$. So $\overline{w_1} = 1$
+      and $\overline{w_2} = i$, that is, $w = (1, -i)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TestsForAnEquation.lean
+      declaration: Arche.Drills.Items.TestsForAnEquation.a_complex_measurement
+      scope: The equation holds for all v exactly if w = (1, -i), so the other three options are wrong. The step of the
+        explanation is proved, and the rule of the note, to try the vectors of a basis, in every real or complex inner product
+        space.
+- name: adjoints
+  title: Move the operator
+  show: 3
+  place: before "The tests"
+  note: '*Write the defining equation.* Calculate $\langle Tv, w \rangle$ and read off what stands beside each entry of
+    $v$. A rule about matrices is quicker, but ask first whether what it asks of the basis is true.'
+  items:
+  - id: dev.lin.spectral.adjoint.tests-for-an-equation/conjugate-transpose
+    marks: {purpose: finding-an-adjoint, capability: apply, about: [lin.spectral.adjoint], needs: [complex-numbers], world: size
+        two, load: 1, belief: 'One transposes the matrix, also over the complex numbers.'}
+    form: choice
+    question: On $\mathbb{C}^2$ take $\langle v, w \rangle = v_1\overline{w_1} + v_2\overline{w_2}$. The operator $T$ has
+      the matrix $\begin{pmatrix} 1 & i \\ 0 & 2 \end{pmatrix}$ in the basis $(1, 0), (0, 1)$. The operator $S$ satisfies
+      $\langle Tv, w \rangle = \langle v, Sw \rangle$ for all $v, w$. What is its matrix in the same basis?
+    options:
+    - $\begin{pmatrix} 1 & 0 \\ i & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & -i \\ 0 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 \\ -i & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & -i \\ 0 & 1 \end{pmatrix}$
+    answer: 2
+    explanation: The basis is orthonormal. So one transposes the matrix and conjugates its entries.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TestsForAnEquation.lean
+      declaration: Arche.Drills.Items.TestsForAnEquation.conjugate_transpose
+      scope: A map S satisfies the equation exactly if it is given by the third matrix, so the other three options are wrong.
+        The basis is orthonormal, and for every orthonormal basis of a real or complex space of finite dimension the matrix
+        of the adjoint is the transposed matrix with its entries conjugated.
+  - id: dev.lin.spectral.adjoint.tests-for-an-equation/not-the-transpose
+    marks: {purpose: finding-an-adjoint, capability: apply, about: [lin.spectral.adjoint], needs: [], world: an unusual
+        product, load: 2, belief: In every basis one gets the adjoint by transposing the matrix.}
+    form: numbers
+    question: On $\mathbb{R}^2$ take the inner product $\langle x, y \rangle = 2x_1y_1 + x_2y_2$. Let $T(x_1, x_2) = (x_2,
+      0)$. The operator $S(y_1, y_2) = (a\,y_2, b\,y_1)$ satisfies $\langle Tx, y \rangle = \langle x, Sy \rangle$ for all
+      $x, y$. Find $a$ and $b$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 0
+    - 2
+    explanation: $\langle Tx, y \rangle = 2x_2y_1$ and $\langle x, Sy \rangle = 2a\,x_1y_2 + b\,x_2y_1$. So $a = 0$ and
+      $b = 2$. The transposed matrix would give $b = 1$, but the basis $(1, 0), (0, 1)$ is not orthonormal for this product.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TestsForAnEquation.lean
+      declaration: Arche.Drills.Items.TestsForAnEquation.not_the_transpose
+      scope: The equation holds for all x and y exactly if a = 0 and b = 2, and no other map S satisfies it. The two products
+        of the explanation are proved, and that the transposed matrix gives b = 1 and that the basis is not orthonormal
+        for this product.
+  - id: dev.lin.spectral.adjoint.tests-for-an-equation/rules-for-adjoints
+    marks: {purpose: finding-an-adjoint, capability: explain, about: [lin.spectral.adjoint], needs: [complex-numbers], world: rules,
+      load: 1, belief: The star can be taken factor by factor.}
+    form: choice
+    many: true
+    question: For a complex square matrix $A$ let $A^*$ be the transposed matrix with all entries conjugated. Which rules
+      hold for all complex square matrices $A, B$ of the same size and all $c \in \mathbb{C}$?
+    options:
+    - $(A + B)^* = A^* + B^*$
+    - $(AB)^* = A^*B^*$
+    - $(cA)^* = cA^*$
+    - $(A^*A)^* = A^*A$
+    - If $A$ is invertible, then $(A^{-1})^* = (A^*)^{-1}$.
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: 'Transposing turns the order of a product round, so $(AB)^* = B^*A^*$. A number is conjugated: $(cA)^*
+      = \overline{c}A^*$. For the fourth, $(A^*A)^* = A^*(A^*)^* = A^*A$. If $AC = I$, then $C^*A^* = I$, so the last rule
+      holds. For $A = I$ and $c = i$ the third rule would say $-iI = iI$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TestsForAnEquation.lean
+      declaration: Arche.Drills.Items.TestsForAnEquation.rules_for_adjoints
+      scope: The first, the fourth and the fifth rule hold for complex square matrices of every size, and each of the other
+        two fails for some matrices. The rules of the explanation are proved for every size, and that (cA)* = cA* holds
+        only for A = 0 or real c.
+- name: tests
+  title: Is there a solution?
+  show: 3
+  place: before "Without an adjoint"
+  note: '*Combine the equations.* A test is a combination of the equations whose left side is $0$. The same combination
+    of the right sides must then be $0$ too. Ask which matrix finds the numbers of such a combination.'
+  items:
+  - id: dev.lin.spectral.adjoint.tests-for-an-equation/find-the-test
+    marks: {purpose: testing-solvability, capability: apply, about: [lin.spectral.kernel-image], needs: [], world: three
+        equations, load: 1}
+    form: numbers
+    question: The equations $x + 2z = p$, $y + z = q$, $2x - y + 3z = r$ have a real solution exactly if the usual product
+      of $(p, q, r)$ with a certain vector $(2, a, b)$ is $0$. For $(4, 1, c)$ this holds for one number $c$ only. Find
+      $a$, $b$ and $c$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - -1
+    - -1
+    - 7
+    explanation: Twice the first equation minus the second minus the third has the left side $0$, because $2(1, 0, 2) -
+      (0, 1, 1) = (2, -1, 3)$. So the vector is $(2, -1, -1)$, and $8 - 1 - c = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TestsForAnEquation.lean
+      declaration: Arche.Drills.Items.TestsForAnEquation.find_the_test
+      scope: There is a solution for (4, 1, c), and (2, a, b) has the product 0 with every right side that allows a solution,
+        exactly if a = -1, b = -1 and c = 7. A right side allows a solution exactly if its product with (2, -1, -1) is 0.
+        The combination of the explanation is proved, and for all real matrices what the note says of the transposed matrix.
+  - id: dev.lin.spectral.adjoint.tests-for-an-equation/sizes-of-kernels
+    marks: {purpose: testing-solvability, capability: apply, about: [lin.spectral.kernel-image], needs: [], world: size
+        seven, load: 1}
+    form: numbers
+    question: Let $A$ be a real $7$ by $7$ matrix. The solutions of $Ax = 0$ form a space of dimension $3$. Find the rank
+      of $A$, the dimension of the space of all $w$ with $A^{\mathsf T}w = 0$, and the dimension of the space of all $b$
+      for which $Ax = b$ has a solution.
+    rows:
+    - rank of $A$
+    - dimension for $A^{\mathsf T}w = 0$
+    - dimension of the space of all $b$
+    answer:
+    - 4
+    - 3
+    - 4
+    explanation: The rank is $7 - 3 = 4$, and the transposed matrix has the same rank. So the solutions of $A^{\mathsf T}w
+      = 0$ have the dimension $7 - 4 = 3$ too. The $b$ in question form the image, and its dimension is the rank.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TestsForAnEquation.lean
+      declaration: Arche.Drills.Items.TestsForAnEquation.sizes_of_kernels
+      scope: The three numbers are proved for every real matrix of size seven whose kernel has the dimension 3, and there
+        is such a matrix. The rules of the explanation are proved for real matrices of every size.
+  - id: dev.lin.spectral.adjoint.tests-for-an-equation/what-the-transpose-tells
+    marks: {purpose: testing-solvability, capability: explain, about: [lin.spectral.kernel-image], needs: [], world: all
+        square matrices, load: 2, belief: $Ax = b$ has a solution if $b$ is perpendicular to the solutions of $Ax = 0$.}
+    form: choice
+    many: true
+    question: Which statements hold for every real square matrix $A$? (Perpendicular refers to the usual product.)
+    options:
+    - $Ax = b$ has a solution exactly if $b$ is perpendicular to all $w$ with $Aw = 0$.
+    - $Ax = b$ has a solution exactly if $b$ is perpendicular to all $w$ with $A^{\mathsf T}w = 0$.
+    - If $A^{\mathsf T}w = 0$ only for $w = 0$, then $Ax = b$ has a solution for every $b$.
+    - $Aw = 0$ and $A^{\mathsf T}w = 0$ have the same solutions.
+    - If $Aw = 0$ for some $w \ne 0$, then $A^{\mathsf T}w = 0$ for some $w \ne 0$.
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: 'The tests are the $w$ with $A^{\mathsf T}w = 0$, not those with $Aw = 0$. If only $0$ is a test, every
+      $b$ passes. The two kernels have the same dimension, because $A$ and $A^{\mathsf T}$ have the same rank, but they
+      need not be equal: for $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ the first is the line of $(1, 0)$ and the
+      second that of $(0, 1)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TestsForAnEquation.lean
+      declaration: Arche.Drills.Items.TestsForAnEquation.what_the_transpose_tells
+      scope: The second, the third and the fifth statement hold for real square matrices of every size, and each of the
+        other two fails for some matrix. The equal dimensions of the two kernels and the example of the explanation are
+        proved too.
+- name: missing
+  title: Is there an adjoint?
+  show: 1
+  place: before the proof from memory
+  note: '*Ask what $Se_j$ would have to be*, where $e_j$ has $1$ at the place $j$ and $0$ elsewhere. Its entry at the place
+    $i$ is the product of $Te_i$ with $e_j$. For each $j$, are only finitely many of these numbers different from $0$?'
+  items:
+  - id: dev.lin.spectral.adjoint.tests-for-an-equation/which-have-an-adjoint
+    marks: {purpose: deciding-whether-an-adjoint-exists, capability: apply, about: [lin.spectral.false-adjoint, lin.spectral.adjoint],
+      needs: [], world: lists, load: 2, belief: Every operator on an inner product space has an adjoint.}
+    form: choice
+    many: true
+    question: Let $V$ consist of the infinite lists $x = (x_0, x_1, x_2, \dots)$ of real numbers with only finitely many
+      entries other than $0$, with $\langle x, y \rangle = \sum x_iy_i$. For which of these operators $T$ on $V$ is there
+      an operator $S$ on $V$ with $\langle Tx, y \rangle = \langle x, Sy \rangle$ for all $x, y$?
+    options:
+    - $Tx = (0, x_1, 2x_2, 3x_3, \dots)$
+    - $Tx = (x_0, 0, 0, \dots)$
+    - $Tx$ has the sum of all $x_i$ at the place $5$, and $0$ elsewhere
+    - The entry of $Tx$ at the place $i$ is $x_i + x_{i+1} + x_{i+2} + \cdots$
+    - $Tx = (x_1, x_2, x_3, \dots)$
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: Let $e_i$ be the list with $1$ at the place $i$ and $0$ elsewhere. The entry of $Se_j$ at the place $i$
+      must be $\langle Te_i, e_j \rangle$. In the first case $S = T$, and in the second too. In the third all entries of
+      $Se_5$ would be $1$. In the fourth $Te_i$ has the entry $1$ at each place up to $i$, so all entries of $Se_0$ would
+      be $1$. In the last case $S$ sends $y$ to $(0, y_0, y_1, \dots)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TestsForAnEquation.lean
+      declaration: Arche.Drills.Items.TestsForAnEquation.which_have_an_adjoint
+      scope: 'The first, the second and the fifth operator have an adjoint, and for the other two there is no such map S,
+        linear or not. The entries of the operators, the operators S of the explanation and the entries that S would need
+        are proved. So is the test of the note: an operator on this space has an adjoint exactly if for each j only finitely
+        many of the numbers are different from 0.'

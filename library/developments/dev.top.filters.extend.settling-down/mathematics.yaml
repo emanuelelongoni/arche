@@ -1,0 +1,156 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening with its pause, and "Can a topology say it?"
+  claim: 'With s_n = 1!+...+n!: s_n ends in the digit 3 for n >= 4 and in the digits 13 for n >= 9; for every k >= 1 the
+    remainder of s_n on division by k is the same for all n >= k-1 (n >= 1), for k = 7 it is 5. The map x/(1+|x|) is a homeomorphism
+    from R onto the interval (-1,1); 1, 2, 3, ... is not a Cauchy sequence, and its image 1/2, 2/3, 3/4, ... is one.'
+  lean:
+    path: lean/Arche/Developments/SettlingDown/Claim1.lean
+    declaration: Arche.Developments.SettlingDown.Claim1.certificate
+    scope: 'The whole claim. Proved as well: the eleven sums printed in the opening, that 100 divides n! for n >= 10 and
+      k divides n! for n >= k >= 1. Cauchy sequences of real numbers are written with epsilon.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The definition of uniform spaces with its examples and "half", and the topology of a uniform space
+  claim: 'The three rules hold for: the sets of pairs that contain {d(x,y) < r} for some r > 0 in a (non-empty) metric space;
+    the sets of pairs of integers that contain all pairs with difference divisible by k for some k >= 1; the sets of pairs
+    of functions R -> {0,1} that contain, for some finite T, all pairs that agree on T. Each entourage E contains D o D
+    for a symmetric entourage D. For a uniformity in the sense of the text the sets U such that for each x in U some E[x]
+    lies in U form a topology, and the neighbourhoods of x are exactly the sets E[x].'
+  lean:
+    path: lean/Arche/Developments/SettlingDown/Claim2.lean
+    declaration: Arche.Developments.SettlingDown.Claim2.certificate
+    scope: 'The whole claim. A uniformity is a filter of sets of pairs with the three rules of the text, written out; the
+      set may be empty, also for a distance. Proved as well: the topology of the uniformity of a distance is that of the
+      distance, E[x] is then the ball, and uniformities in this sense are the same as the uniform spaces of Mathlib, with
+      the same entourages and the same topology.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The same measure everywhere" with its pause'
+  claim: 'For a topological group G the sets that contain {(x,y) : x^-1 y in U} for some neighbourhood U of 1 form a uniformity
+    whose topology is that of G. The neighbourhoods of x are the sets xU. Every continuous homomorphism of topological groups
+    (even one that is continuous at 1) is uniformly continuous.'
+  lean:
+    path: lean/Arche/Developments/SettlingDown/Claim3.lean
+    declaration: Arche.Developments.SettlingDown.Claim3.certificate
+    scope: 'The whole claim, for all topological groups, Hausdorff or not. Proved as well: the three rules as the pause
+      derives them, and that every uniformly continuous map between uniform spaces is continuous.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"To settle down" with its pause'
+  claim: 'A proper filter that converges is a Cauchy filter. The set A of functions R -> {0,1} with countably many values
+    1, with the closeness of agreeing on finite sets: every Cauchy sequence in A converges in A, and for T finite the sets
+    {x in A : x = 1 on T} generate a Cauchy filter on A that does not converge in A. If a uniformity has a countable family
+    of entourages such that every entourage contains one of them and every Cauchy sequence converges, the space is complete.'
+  lean:
+    path: lean/Arche/Developments/SettlingDown/Claim4.lean
+    declaration: Arche.Developments.SettlingDown.Claim4.certificate
+    scope: 'The whole claim, with the definitions of the text for Cauchy sequences, Cauchy filters and completeness. The
+      filter must be proper in the first part. Proved as well: in a Cauchy sequence of pictures each lamp finally stays
+      on or finally stays off, and the uniformity of a distance has a countable family of the kind that is asked for.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Two theorems that need it" and the proof "One measure for a whole compact space"'
+  claim: 'x^2 is continuous and not uniformly continuous on R. X, Y uniform spaces, X compact, f : X -> Y continuous: f
+    is uniformly continuous. For X uniform, D dense, Z complete and Hausdorff, f : D -> Z uniformly continuous, there is
+    exactly one continuous F : X -> Z that extends f, and F is uniformly continuous. For every M > 0 the map t -> 2^t on
+    the rationals between -M and M is uniformly continuous, and it is not on all rationals.'
+  lean:
+    path: lean/Arche/Developments/SettlingDown/Claim5.lean
+    declaration: Arche.Developments.SettlingDown.Claim5.certificate
+    scope: The whole claim. The theorems on compact spaces and on extension are proved from the rules of the text, for all
+      uniform spaces; the space X need not be a Hausdorff space. For 2^t the ends -M and M are included if they are rational.
+      Uniform continuity on a set of real numbers is written with epsilon and delta and proved to agree with the uniformity
+      of the distance. That the extension theorem gives 2^t on the real numbers between -M and M is not carried out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The note "Fill the gaps once, and for all maps"
+  claim: If Z is complete and Hausdorff and D is dense in the uniform space X, restriction is a bijection from the uniformly
+    continuous maps X -> Z to those D -> Z. If X and X' are complete Hausdorff uniform spaces, both containing D densely
+    with the same induced uniformity, there is exactly one isomorphism of uniform spaces X -> X' that is the identity on
+    D. The integers with k-closeness have a complete Hausdorff completion, and in it 1!, 1!+2!, ... converges.
+  lean:
+    path: lean/Arche/Developments/SettlingDown/Claim6.lean
+    declaration: Arche.Developments.SettlingDown.Claim6.certificate
+    scope: 'The whole claim. The completion of the integers is built as the set of all choices of remainders that fit together,
+      one for each k >= 1. Proved as well: the real numbers with their distance are complete and a Hausdorff space, and
+      the rational numbers are dense in them.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "The sum of all factorials"
+  claim: 'For k >= 3: 0 < s_(k-1) <= k! - (k-1)!. There is no integer a such that for each k >= 1 all s_n from some place
+    on differ from a by a multiple of k.'
+  lean:
+    path: lean/Arche/Developments/SettlingDown/Claim7.lean
+    declaration: Arche.Developments.SettlingDown.Claim7.certificate
+    scope: 'The whole claim. Proved as well, for the footnote of the opening: for every sequence of integers this convergence
+      is the one in the topology in which an open set contains with each of its points a whole progression around it.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "Which continuous maps respect addition?"
+  claim: 'If f : R -> R satisfies f(x+y) = f(x)+f(y), then f(t) = f(1) t for rational t; if f is continuous at one point,
+    it is uniformly continuous and f(t) = f(1) t for all real t.'
+  lean:
+    path: lean/Arche/Developments/SettlingDown/Claim8.lean
+    declaration: Arche.Developments.SettlingDown.Claim8.certificate
+    scope: The whole claim, with uniform continuity written with epsilon and delta.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: The problem "All remainders at once"
+  claim: 'For a sequence of integers that is Cauchy for k-closeness with final remainders r_k: k divides r_(kl) - r_k. Conversely
+    for 0 <= r_k < k with k dividing r_(kl) - r_k for all k, l the sequence a_n = r_(n!) is Cauchy and a_n has the remainder
+    r_k for all n >= k. Two Cauchy sequences have the same final remainders iff for each k their members are finally k-close
+    to each other. For the factorial sums r_10 = 3 and r_100 = 13.'
+  lean:
+    path: lean/Arche/Developments/SettlingDown/Claim9.lean
+    declaration: Arche.Developments.SettlingDown.Claim9.certificate
+    scope: 'The whole claim. Proved as well: a sequence of integers is a Cauchy sequence if and only if it has a final remainder
+      for each k >= 1, and choices of remainders that fit together can be added and multiplied remainder by remainder. The
+      point of the completion to which the sums of the factorials converge has the remainders 3 and 13 for k = 10 and k
+      = 100.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

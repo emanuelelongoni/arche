@@ -1,0 +1,92 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Other numbers for a pair"
+  claim: 'The maps (u,v) -> x1 y1 + x2 y2 and (u,v) -> x1 y2 - x2 y1 on R^2 x R^2 are not linear functions on R^4 = R^2 x R^2. With s(u,v) = (x1 y1, x1
+    y2, x2 y1, x2 y2) they are p + t and q - r of the point (p,q,r,t) = s(u,v). For every real vector space W and every bilinear f : R^2 x R^2 -> W there
+    is exactly one linear sigma : R^4 -> W with sigma(s(u,v)) = f(u,v) for all u, v.'
+  lean:
+    path: lean/Arche/Developments/PlaceForPairs/Claim1.lean
+    declaration: Arche.Developments.PlaceForPairs.Claim1.certificate
+    scope: All parts of the claim. The spaces W range over one universe, which is arbitrary.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Build it"'
+  claim: Every point s(u,v) = (p,q,r,t) satisfies p t = q r, and (1,0,0,1) does not; it is s(e1,e1) + s(e2,e2). In U tensor V over a field, 0 tensor v =
+    0 and (u+u') tensor (v+v') is the sum of the four products.
+  lean:
+    path: lean/Arche/Developments/PlaceForPairs/Claim2.lean
+    declaration: Arche.Developments.PlaceForPairs.Claim2.certificate
+    scope: All parts of the claim. The two calculations are proved for all vector spaces over every field; the tensor product is Mathlib's.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Every bilinear map becomes linear"'
+  claim: 'If a map g : U x V -> W is not bilinear, there is no linear map sigma on U tensor V with sigma(u tensor v) = g(u,v) for all u, v. In particular
+    for U not 0 there is no linear sigma : U tensor U -> U with sigma(u tensor u'') = u + u''.'
+  lean:
+    path: lean/Arche/Developments/PlaceForPairs/Claim3.lean
+    declaration: Arche.Developments.PlaceForPairs.Claim3.certificate
+    scope: All parts of the claim, for all vector spaces over every field; the tensor product is Mathlib's.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Forget how it was built", products of basis vectors'
+  claim: Let (u_i) and (v_j) be bases of vector spaces U and V over a field, with any index sets, and X a space with a basis b_ij. The map s(u,v) = sum
+    x_i y_j b_ij is bilinear, sends (u_i, v_j) to b_ij and has the universal property for bilinear maps on U x V. The products u_i tensor v_j are a basis
+    of U tensor V, and in finite dimension dim(U tensor V) = dim U * dim V. If U and V are not 0, then U tensor V is not 0.
+  lean:
+    path: lean/Arche/Developments/PlaceForPairs/Claim4.lean
+    declaration: Arche.Developments.PlaceForPairs.Claim4.certificate
+    scope: 'All parts of the claim, for every field and all index sets. The universal property is a definition in the file: the target spaces W range over
+      one universe, which is arbitrary. The tensor product is Mathlib''s, not the quotient that the reading builds.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Functions of two variables"
+  claim: 'For nonempty sets A, B and a field K there is exactly one linear map Phi : K^A tensor K^B -> K^(A x B) with Phi(f tensor g)(a,b) = f(a) g(b).
+    It is injective. It is bijective if A and B are finite, and not surjective if both are infinite. Its image is the set of all finite sums of functions
+    f(a) g(b). For A = B = N the function that is 1 for a = b and 0 otherwise is not in the image, and (a+b)^2 over the rational numbers is.'
+  lean:
+    path: lean/Arche/Developments/PlaceForPairs/Claim5.lean
+    declaration: Arche.Developments.PlaceForPairs.Claim5.certificate
+    scope: All parts of the claim, for every field K; the function that is 1 for a = b and 0 otherwise is treated over every field too. The tensor product
+      is Mathlib's.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "The same purpose for groups"
+  claim: 'Let C be a commutative group. Every biadditive map Z/2 x Z/3 -> C is 0. The biadditive maps f : Z/4 x Z/6 -> C are matched with the c in C with
+    2c = 0 by c = f(1,1). For m, n >= 1 and d = gcd(m,n) the map s(a,b) = ab mod d from Z/m x Z/n to Z/d is well defined and biadditive, and every biadditive
+    f : Z/m x Z/n -> C is sigma composed with s for exactly one homomorphism sigma : Z/d -> C.'
+  lean:
+    path: lean/Arche/Developments/PlaceForPairs/Claim6.lean
+    declaration: Arche.Developments.PlaceForPairs.Claim6.certificate
+    scope: 'All parts of the claim, for every commutative group C; the groups C range over one universe, which is arbitrary. That c = f(1,1) matches the
+      biadditive maps with the c with 2c = 0 is stated as: each f gives such a c, and each such c comes from exactly one f.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -2,8 +2,12 @@ id: cat.bidual.variance-note
 kind: definition
 cluster: cat-bidual
 status: draft
-body: A contravariant functor on C is read as a functor out of Cᵒᵖ. Input arrows reverse and
-  the order in a composite reverses with them.
+title: Contravariant functors
+gist: A contravariant functor turns arrows round, and is an ordinary functor on the opposite category.
+body: |-
+  A *contravariant* functor $F$ from $\mathcal C$ to $\mathcal D$ gives for every arrow $f:A\to B$ of $\mathcal C$ an arrow $F(f):F(B)\to F(A)$ of $\mathcal D$, with $F(1_A)=1_{F(A)}$ and $F(g\circ f)=F(f)\circ F(g)$. This is the same as a functor $\mathcal C^{\mathrm{op}}\to\mathcal D$ on the opposite category.
+
+  A functor that keeps the direction of the arrows is called *covariant* where the difference matters.
 source:
   path: library/sources/S.p345-348.functors.json
   part: variance-note

@@ -1,0 +1,83 @@
+id: cat.maps.action-groupoid.proof
+kind: proof
+cluster: cat-maps
+status: draft
+title: Check that the triples can be composed and undone
+gist: The two laws of an action give identities and composites, and inverses in the group give inverse arrows.
+body: |-
+  *The idea*
+
+  An arrow from $x$ to $y$ is a reason why $y$ can be reached from $x$. Reasons can be put one after the other, and in a group they can be reversed.
+
+  *The argument*
+
+  *Step 1.* The triples form a groupoid. Because $e\cdot x=x$, the triple $(x,e,x)$ is an arrow from $x$ to $x$. If $g\cdot x=y$ and $h\cdot y=z$, then $(hg)\cdot x=h\cdot(g\cdot x)=z$, so the composite is an arrow from $x$ to $z$. Composition is associative and the $1_x$ are neutral because this holds for the multiplication in $G$. If $g\cdot x=y$, then $g^{-1}\cdot y=x$. So $(x,g^{-1},y)$ is an arrow from $y$ to $x$. It is inverse to $(y,g,x)$, since $g^{-1}g=e=gg^{-1}$.
+
+  *Step 2.* The points $x$ and $y$ are isomorphic if and only if they lie in one orbit. Every arrow is an isomorphism by the first step. An arrow from $x$ to $y$ exists if and only if $g\cdot x=y$ for some $g\in G$, and this says that $y$ lies in the orbit of $x$.
+
+  *Step 3.* The map $(x,g,x)\mapsto g$ is an isomorphism from $\operatorname{Aut}(x)$ to $G_x$. The triple $(x,g,x)$ is an arrow exactly if $g\cdot x=x$, that is, if $g\in G_x$. So the map is a bijection onto $G_x$. It respects products, because $(x,h,x)\circ(x,g,x)=(x,hg,x)$.
+
+  *Step 4.* If $y=k\cdot x$, the arrows from $x$ to $y$ are the triples $(y,g,x)$ with $g\in kG_x$. The arrow $j=(y,k,x)$ is one of them. By [[cat.maps.isomorphisms-torsor]] the arrows from $x$ to $y$ are the composites $j\circ a$ with $a\in\operatorname{Aut}(x)$, and each occurs once. By the third step $a=(x,s,x)$ with $s\in G_x$, and then $j\circ a=(y,ks,x)$. $\blacksquare$
+
+  *Remarks*
+
+  Conjugation by the arrow $(y,k,x)$ carries $\operatorname{Aut}(x)$ to $\operatorname{Aut}(y)$. In the group this is the formula $G_{k\cdot x}=kG_xk^{-1}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.maps.action-groupoid
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The two laws of an action say that identities and composites are arrows.
+- atom: cat.maps.isomorphisms-torsor
+  capability: apply
+  reason: All arrows from x to y come from one of them by automorphisms of x.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Two points lie in one orbit if a group element carries one to the other.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser consists of the group elements that leave the point where it is.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The triples form a groupoid.
+  title: A groupoid
+- id: s2
+  output: The points $x$ and $y$ are isomorphic if and only if they lie in one orbit.
+  title: Isomorphic points
+  after:
+  - s1
+- id: s3
+  output: The map $(x,g,x)\mapsto g$ is an isomorphism from $\operatorname{Aut}(x)$ to $G_x$.
+  title: Automorphisms of a point
+  after:
+  - s1
+- id: s4
+  output: If $y=k\cdot x$, the arrows from $x$ to $y$ are the triples $(y,g,x)$ with $g\in kG_x$.
+  title: All arrows between two points
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $G$ is a group that acts on $X$ from the left.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W3Maps/Groupoids.lean
+  declaration: Arche.Lessons.First.W3Maps.Groupoids.action_groupoid
+  scope: Parts (a) to (d). The category is built from the triples (y, g, x) with g·x = y, not from Mathlib's action
+    category, and part (d) uses the torsor of isomorphisms as in the prose. The Lean composite f ≫ f' is the prose
+    f' ∘ f and has the group element hg; the product in Aut(x) is first the right factor, then the left. The remark
+    on conjugation and G_{kx} = kG_xk⁻¹ is the separate theorem conj_by_arrow.

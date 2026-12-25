@@ -2,9 +2,29 @@ id: cat.forget.functor
 kind: definition
 cluster: cat-forget
 status: draft
-body: A functor sends objects to objects and arrows to arrows between the assigned endpoints,
-  in the same direction. Identities go to identities and the image of a composite is the composite
-  of the images in order.
+title: Functors
+gist: A functor carries objects to objects and arrows to arrows, and keeps identities and composites.
+body: |-
+  *The definition*
+
+  Let $\mathcal C$ and $\mathcal D$ be categories. A *functor* $F:\mathcal C\to\mathcal D$ gives for every object $A$ of $\mathcal C$ an object $F(A)$ of $\mathcal D$, and for every arrow $f:A\to B$ of $\mathcal C$ an arrow $F(f):F(A)\to F(B)$ of $\mathcal D$, such that
+  $$F(1_A)=1_{F(A)},\qquad F(g\circ f)=F(g)\circ F(f)$$
+  for every object $A$ and all arrows $f:A\to B$ and $g:B\to C$.
+
+  *What it is for*
+
+  Many constructions start from any object of one kind and make an object of another kind. Such a construction is a functor if it can also be applied to maps. Then what is known about maps on one side gives something about maps on the other.
+
+  *Examples*
+
+  - A group has a set of elements, and a homomorphism is a map between these sets.
+  - For ordered sets, read as categories, a functor is a map that keeps the order.
+  - For groups, read as categories with one object, a functor is a homomorphism.
+  - Every category has the *identity functor*, which changes nothing. If $F:\mathcal C\to\mathcal D$ and $G:\mathcal D\to\mathcal E$ are functors, then so is $G\circ F$.
+
+  *What is not enough*
+
+  A rule for objects alone is not a functor. The arrows $F(f)$ belong to the data, and two different functors may agree on all objects.
 source:
   path: library/sources/S.p254-257.underlying.json
   part: functor

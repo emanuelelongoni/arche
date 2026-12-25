@@ -1,0 +1,224 @@
+owner: dev.ana.operators.exponential.carousel
+piles:
+- name: length
+  title: Maps with a length
+  show: 3
+  place: after "It is enough that the place where the values live is complete"
+  note: '*What does $S$ do to the image of a vector that $T$ stretches most?* The product of two norms is a ceiling. It
+    is reached if $S$ stretches the image of *some* such vector most. In a space with a finite basis it is reached only
+    if there is such a vector.'
+  items:
+  - id: dev.ana.operators.exponential.carousel/norm-of-a-product
+    marks: {purpose: bound-a-product-of-maps, capability: apply, about: [ana.operators.space], needs: [], world: numbers,
+      load: 2, belief: The norm of a product is the product of the norms.}
+    form: choice
+    many: true
+    question: Let $S$ and $T$ be bounded linear maps of a normed space to itself, with $\|S\| = 2$ and $\|T\| = 3$, and
+      let $ST$ mean first $T$ and then $S$. Which values can $\|ST\|$ have for suitable $S$, $T$ and a suitable space?
+    options:
+    - $0$
+    - $5$
+    - $6$
+    - $7$
+    notes:
+    - Can the image of $T$ be a part that $S$ sends to $0$?
+    - ''
+    - ''
+    - ''
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Always $\|ST\| \le 2 \cdot 3 = 6$, so $7$ is impossible. In the plane, with the largest size of an entry
+      as length, let $S$ and $T$ multiply the entries by fixed factors. With the factors $2, 2$ and $3, 3$ one gets $6$.
+      With $2, \frac53$ and $1, 3$ the product has the factors $2, 5$, and the norm is $5$. With $2, 0$ and $0, 3$ it is
+      $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Carousel.lean
+      declaration: Arche.Drills.Items.Carousel.norm_of_a_product
+      scope: In every real or complex normed space, norms 2 and 3 of S and T give a norm of ST of at most 6, so 7 is impossible.
+        For the maps of the plane in the explanation, with the largest size of an entry as length, the norms are 2 and 3
+        and the product has the norm 0, 5 and 6. Nothing is left to judgement.
+  - id: dev.ana.operators.exponential.carousel/which-is-complete
+    marks: {purpose: complete-where-the-values-live, capability: explain, about: [ana.operators.space], needs: [], world: numbers,
+      load: 3, belief: For limits of maps both spaces must be complete.}
+    form: choice
+    question: Let $T_1, T_2, \dots$ be bounded linear maps from a normed space $V$ to a normed space $W$. The distances
+      $\|T_n - T_m\|$ become as small as one likes for all large $n$ and $m$. What is enough to be sure that the $T_n$ converge
+      in the norm to a bounded linear map from $V$ to $W$?
+    options:
+    - $V$ is complete.
+    - $W$ is complete.
+    - Nothing more is needed.
+    notes:
+    - Let $V$ be the line. What is a linear map from the line to $W$?
+    - ''
+    - ''
+    answer: 1
+    explanation: 'If $W$ is complete, $T_nx$ converges for every $x$, and the limits form a bounded linear map $T$. The
+      norms $\|T_n - T\|$ go to $0$, because the $\|T_n - T_m\|$ are small for all vectors of length at most $1$ at once.
+      That $V$ is complete does not help: the linear maps $x \mapsto xw$ from the complete line $V$ to $W$ behave like the
+      points $w$ of $W$. If $W$ has a hole, a sequence of such maps can run into it.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Carousel.lean
+      declaration: Arche.Drills.Items.Carousel.which_is_complete
+      scope: If W is complete, every sequence of bounded linear maps from any V to W whose distances become small converges
+        in the norm to a bounded linear map, the limit vector by vector. For the complete line V and every W that is not
+        complete there is such a sequence without a limit, and an incomplete W is given; so completeness of V, or nothing
+        at all, is not enough. The scalars are real or complex.
+  - id: dev.ana.operators.exponential.carousel/vector-by-vector
+    marks: {purpose: one-pace-for-all-vectors, capability: explain, about: [ana.operators.space, ana.operators.bounded],
+      needs: [], world: numbers, load: 2, belief: 'If the images of each vector converge, the maps converge.'}
+    form: yesno
+    question: Let $V$ be the space of all sequences of numbers with only finitely many entries that are not $0$, with the
+      largest size of an entry as length. Let $T_n$ show the entry number $n$ of a sequence. For each $x$ in $V$ the numbers
+      $T_nx$ go to $0$. Do the maps $T_n$ converge to the map $0$ in the norm?
+    answer: false
+    explanation: The sequence with a $1$ at place $n$ and $0$ everywhere else has the length $1$, and $T_n$ shows $1$. No
+      entry is larger than the length. So $\|T_n\| = 1$ for every $n$. To be close in the norm means to be close for all
+      vectors of length at most $1$ at once.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Carousel.lean
+      declaration: Arche.Drills.Items.Carousel.vector_by_vector
+      scope: For the space of the question, real or complex, the numbers T_n x go to 0 for every x, the norm of T_n is 1
+        for every n, and the maps T_n do not converge to 0 in the norm. The sequence with a single 1 at place n has the
+        length 1 and T_n shows 1.
+- name: exponential
+  title: The exponential of a map
+  show: 3
+  place: after "the partial sums of our series"
+  note: '*What do the powers do?* Calculate $A^2$ and $A^3$ first. Often the powers become $0$, or they come back. To bound
+    something from below, use that $e^{-A}$ undoes $e^A$.'
+  items:
+  - id: dev.ana.operators.exponential.carousel/the-series-stops
+    marks: {purpose: compute-an-exponential, capability: apply, about: [ana.operators.exponential], needs: [], world: numbers,
+      load: 2, belief: The exponential of a map takes e to the power of each entry.}
+    form: numbers
+    question: The linear map $A$ of space takes $(x, y, z)$ to $(2y, 3z, 0)$. Into which point does $e^A$ take $(0, 0, 1)$?
+    rows:
+    - first entry
+    - second entry
+    - third entry
+    answer:
+    - 3
+    - 3
+    - 1
+    explanation: $A(0, 0, 1) = (0, 3, 0)$, $A(0, 3, 0) = (6, 0, 0)$ and $A(6, 0, 0) = 0$. So $e^A(0, 0, 1) = (0, 0, 1) +
+      (0, 3, 0) + \frac12(6, 0, 0) = (3, 3, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Carousel.lean
+      declaration: Arche.Drills.Items.Carousel.the_series_stops
+      scope: For every linear map A of real space with A(x, y, z) = (2y, 3z, 0), and there is one, the sum of the series
+        for e^A takes (0, 0, 1) to (3, 3, 1), with the steps of the explanation.
+  - id: dev.ana.operators.exponential.carousel/how-many-rounds
+    marks: {purpose: read-a-motion-from-the-exponential, capability: apply, about: [ana.operators.exponential], needs: [],
+      world: numbers, load: 2, belief: A faster law makes the circle larger.}
+    form: numbers
+    question: A point of the plane moves so that at every time its velocity is $(-3y, 3x)$ if it is at the place $(x, y)$.
+      It starts at $(1, 0)$. How many full rounds about $(0, 0)$ does it make in the time $2\pi$? And in the time $8\pi$?
+    rows:
+    - in the time $2\pi$
+    - in the time $8\pi$
+    answer:
+    - 3
+    - 12
+    explanation: At the place $p$ the velocity is $3Jp$, where $J$ is the quarter turn to the left. So the place at the
+      time $t$ is $e^{3tJ}(1, 0)$, that is $(1, 0)$ turned by the angle $3t$. In the time $2\pi$ this is $6\pi$, three rounds,
+      and in the time $8\pi$ it is $24\pi$, twelve rounds.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Carousel.lean
+      declaration: Arche.Drills.Items.Carousel.how_many_rounds
+      scope: There is exactly one motion with this velocity and this start, and it is (cos 3t, sin 3t) = e^(3tJ)(1, 0).
+        Every continuous angle of the point grows by 3 full turns in the time 2 pi and by 12 in the time 8 pi, and the point
+        comes back to (1, 0) for 3 and for 12 times. That e^(sJ) turns every vector by the angle s is proved too.
+  - id: dev.ana.operators.exponential.carousel/how-large
+    marks: {purpose: bound-an-exponential, capability: apply, about: [ana.operators.exponential, ana.operators.space], needs: [],
+      world: numbers, load: 3, belief: The norm of the exponential is the exponential of the norm.}
+    form: choice
+    many: true
+    question: Let $A$ be a linear map of the plane to itself with $\|A\| = 2$, for some norm on the plane. What is true
+      for *every* such $A$?
+    options:
+    - $\|e^A\| \le e^2$
+    - $\|e^A\| \ge e^{-2}$
+    - $\|e^A\| \ge 1$
+    - $\|e^A\| = e^2$
+    notes:
+    - ''
+    - $e^{-A}$ undoes $e^A$.
+    - Let $A$ multiply every vector by the same number.
+    - Let $A$ multiply every vector by the same number.
+    answer:
+    - 0
+    - 1
+    explanation: The series gives $\|e^A\| \le e^{\|A\|} = e^2$. In the same way $\|e^{-A}\| \le e^2$, and $1 = \|e^{-A}e^A\|
+      \le \|e^{-A}\|\,\|e^A\|$. So $\|e^A\| \ge e^{-2}$. The map that multiplies every vector by $-2$ has $\|e^A\| = e^{-2}$,
+      so the last two claims are false.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Carousel.lean
+      declaration: Arche.Drills.Items.Carousel.how_large
+      scope: For every real normed space of dimension 2 and every A of norm 2, the norm of e^A is at most e^2 and at least
+        e^(-2). In every such plane the map that multiplies by -2 has the norm 2 and an exponential of norm e^(-2), so the
+        last two claims fail.
+- name: order
+  title: Together or in turn
+  show: 2
+  place: after "has the answer"
+  note: '*Do the two maps commute?* Everything that is built from one single map by sums, multiples and powers commutes.
+    For two other maps calculate $AB$ and $BA$, or look for a vector for which the results differ.'
+  items:
+  - id: dev.ana.operators.exponential.carousel/which-pairs
+    marks: {purpose: when-exponentials-multiply, capability: recognise, about: [ana.operators.exponential, ana.operators.false-exponential],
+      needs: [], world: numbers, load: 2, belief: The rule for the exponential of a sum holds for all maps.}
+    form: choice
+    many: true
+    question: For which choices of $B$ does $e^{A + B} = e^Ae^B$ hold for *every* linear map $A$ of the plane to itself?
+      (Here $1$ is the map that does nothing.)
+    options:
+    - $B = 1$
+    - $B = 5A$
+    - $B = A^2$
+    - $B(x, y) = (0, x)$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Try $A(x, y) = (y, 0)$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: The maps $1$, $5A$ and $A^2$ commute with $A$, so the rule holds. Now fix $B(x, y) = (0, x)$ and take $A(x,
+      y) = (y, 0)$. Then $(A + B)(x, y) = (y, x)$ treats both entries alike. So if $e^{A + B}$ takes $(1, 0)$ to $(p, q)$,
+      it takes $(0, 1)$ to $(q, p)$. But $e^Ae^B$ takes $(1, 0)$ to $(2, 1)$ and $(0, 1)$ to $(1, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Carousel.lean
+      declaration: Arche.Drills.Items.Carousel.which_pairs
+      scope: For every linear map A of the real plane the rule holds for B = 1, 5A and A^2. For the fixed map B(x, y) =
+        (0, x) it fails for A(x, y) = (y, 0), with the values and the symmetry of the explanation. In every complete normed
+        space the rule holds for maps that commute, and all polynomials in one map commute.
+  - id: dev.ana.operators.exponential.carousel/must-they-commute
+    marks: {purpose: commuting-is-enough-not-needed, capability: explain, about: [ana.operators.exponential], needs: [],
+      world: numbers, load: 3, belief: 'If two maps do not commute, the exponential of their sum is not the product.'}
+    form: yesno
+    question: Let $A$ and $B$ be linear maps of space to itself with $AB \ne BA$. Can $e^{A + B} = e^Ae^B$ be true all the
+      same?
+    answer: true
+    explanation: 'Let $A$ be the law of a motion about the first axis, with $3$ full turns in one unit of time: $A(x, y,
+      z) = 6\pi\,(0, -z, y)$. Let $B$ be the same about the third axis with $4$ full turns, $B(x, y, z) = 8\pi\,(-y, x,
+      0)$. They do not commute. Their sum turns about an axis between them, with $\sqrt{3^2 + 4^2} = 5$ full turns. So $e^A$,
+      $e^B$ and $e^{A + B}$ all do nothing, and the rule holds.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Carousel.lean
+      declaration: Arche.Drills.Items.Carousel.must_they_commute
+      scope: For the maps A and B of real space in the explanation, AB is not BA, but e^A, e^B and e^(A + B) are all 1,
+        so the rule holds. A, B and A + B are proved to be the laws of turns with 3, 4 and 5 full turns in one unit of time
+        about the first axis, the third axis and the axis (3/5, 0, 4/5).

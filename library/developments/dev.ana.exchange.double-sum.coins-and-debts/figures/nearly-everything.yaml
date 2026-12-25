@@ -1,0 +1,54 @@
+# Three theorems, one thought: a finite part holds nearly everything. Every strut is a true dependence.
+alt: >-
+  Three statements at the top. All three hang on one room in the middle, which says that a finite part holds nearly everything. This room rests on two grounds, a bound and the fact that the line has no gaps. The second statement also rests on the fact that finitely many limits may be taken together, the third on the fact that a uniform limit of continuous functions is continuous.
+caption: 'Below stand the reasons, above what follows from them. All three theorems hang on the one room in the middle. On the left the finite part serves for all orders at once, and the bound is one for the sums of sizes. In the middle it serves for all rows and on the right for all points, and the bound is one for the sum of the ceiling.'
+height: {wide: 520, narrow: 570}
+ground: {wide: 375, narrow: 410}
+rooms:
+  orders:
+    text: 'One total in<br>every order'
+    wide: [18, 80, 27, 100]
+    narrow: [17, 84, 31, 112]
+    tone: goal
+  terms:
+    text: 'A limit under<br>a ceiling'
+    wide: [50, 80, 26, 100]
+    narrow: [50, 84, 30, 112]
+    tone: goal
+  continuous:
+    text: 'A continuous<br>sum'
+    wide: [82, 80, 27, 100]
+    narrow: [83, 84, 31, 112]
+    tone: goal
+  part:
+    text: 'A finite part holds<br>nearly everything'
+    wide: [44, 262, 34, 104]
+    narrow: [46, 284, 42, 116]
+  bound:
+    text: 'A bound for<br>the sums'
+    wide: [38, 460, 24, 106]
+    narrow: [38, 504, 26, 124]
+    tone: ground
+  gaps:
+    text: 'The line<br>has no gaps'
+    wide: [12, 460, 23, 106]
+    narrow: [13, 504, 24, 124]
+    tone: ground
+  finite:
+    text: 'Finitely many<br>limits at once'
+    wide: [64, 460, 24, 106]
+    narrow: [64, 504, 25, 124]
+    tone: ground
+  uniform:
+    text: 'Uniform limits<br>have no jumps'
+    wide: [89, 460, 22, 106]
+    narrow: [88, 504, 24, 124]
+    tone: ground
+struts:
+  - [bound, part, 14, 0]
+  - [part, orders, 14, 0]
+  - [part, terms, 14, 0]
+  - [part, continuous, 14, 0]
+  - [gaps, part, 12, 0]
+  - [finite, terms, 12, 12]
+  - [uniform, continuous, 14, 0]

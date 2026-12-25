@@ -1,0 +1,53 @@
+id: alg.laws.eg-terms
+kind: example
+cluster: alg-laws
+status: draft
+title: Sums and products without brackets
+gist: The same tree is written with brackets between the arguments or without brackets before them, and its value
+  is found from the leaves upwards.
+body: |-
+  *One word, one tree*
+
+  Take the symbols $+$ and $\cdot$ with two places. The written expression $2+3\cdot4$ can be read as $2+(3\cdot4)$ or as $(2+3)\cdot4$, and only a convention decides. In prefix form these are two different words, here with commas between the letters:
+  $$+,\,2,\,\cdot\,,\,3,\,4\qquad\text{and}\qquad\cdot\,,\,+,\,2,\,3,\,4.$$
+  Here $2,3,4$ stand for variables with these values. The first has the value $14$ and the second $20$.
+
+  *Reading by weight*
+
+  Both symbols have weight $1$ and each variable has weight $-1$. For the word $\cdot+2\,3\,4$ the weights of the beginnings are $1,2,1,0,-1$. After the first symbol the weight is $1$. It drops to $0$ for the first time after $+2\,3$, so this is the first argument. The rest, $4$, is the second one.
+
+  *Trees*
+
+  A term is drawn as a tree: the symbol at the root, below it the trees of its arguments in order, and the variables and the symbols with $0$ places at the leaves. To evaluate the term in an algebra, write values at the leaves and work upwards. The word is the list of the labels that one meets on a walk round the tree, each written down when it is met for the first time.
+
+  *Different terms with the same value*
+
+  $(x\cdot y)\cdot z$ and $x\cdot(y\cdot z)$ are the words $\cdot\cdot xyz$ and $\cdot x\cdot yz$. As terms they are different. That they have the same value for all $x,y,z$ is a law, which holds in some algebras and fails in others. For subtraction it fails: $(1-1)-1=-1$ and $1-(1-1)=1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Evaluate a term in an algebra.
+- atom: alg.laws.unique-reading
+  capability: apply
+  reason: Cut a word in prefix form at the places where the weight drops.
+parts:
+- id: one-word-one-tree
+  title: One word, one tree
+- id: reading-by-weight
+  title: Reading by weight
+- id: trees
+  title: Trees
+- id: different-terms-with-the-same-value
+  title: Different terms with the same value
+lean:
+  path: lean/Arche/Lessons/First/W2Laws/Reading.lean
+  declaration: Arche.Lessons.First.W2Laws.Reading.eg_terms
+  scope: 'The two words for 2+3·4 and their values 14 and 20 in the integers, the weights 1, 2, 1, 0, -1 with the
+    first argument +2 3 and the second argument 4, and the two words for (x·y)·z and x·(y·z): they are different
+    terms, the law holds for the product of integers and fails for subtraction, with the values -1 and 1. The passage
+    on drawing trees is not formalised, except that the word of a tree is defined by writing the root before the
+    words of its branches.'

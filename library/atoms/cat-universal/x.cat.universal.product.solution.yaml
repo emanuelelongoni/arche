@@ -1,0 +1,60 @@
+id: x.cat.universal.product.solution
+kind: solution
+cluster: cat-universal
+status: draft
+title: One arrow for each pair
+gist: The definition of a product says that the pair of projections is universal.
+body: |-
+  *Answer*
+
+  (a) An arrow $k:B'\to B$ gives the map $(f,g)\mapsto(f\circ k,g\circ k)$. (b) An element $p$ with $p\le x$ and $p\le y$ such that $b\le p$ for every $b$ with $b\le x$ and $b\le y$, that is, a greatest common lower bound. The element of $F(p)$ is the pair of the comparisons $p\le x$ and $p\le y$. There need not be such a $p$.
+
+  *The argument*
+
+  *Step 1.* The rule $F(k)(f,g)=(f\circ k,g\circ k)$ makes $F$ a functor $\mathcal D^{\mathrm{op}}\to\mathbf{Set}$. For $k=1_B$ nothing changes. For $l:B''\to B'$ we have $F(k\circ l)(f,g)=(f\circ k\circ l,g\circ k\circ l)=F(l)(F(k)(f,g))$.
+
+  *Step 2.* A pair $(P,(p_1,p_2))$ with $p_1:P\to X$ and $p_2:P\to Y$ is a universal element of $F$ if and only if it is a product of $X$ and $Y$. It is universal if for every $B$ and all $f:B\to X$ and $g:B\to Y$ there is exactly one $h:B\to P$ with $(p_1\circ h,p_2\circ h)=(f,g)$. This is the definition of a product.
+
+  *Step 3.* In a partially ordered set a universal element is a greatest common lower bound. An element of $F(b)$ exists exactly if $b\le x$ and $b\le y$, and then there is only one. So the condition on $p$ is $p\le x$, $p\le y$, and $b\le p$ for all $b$ with $b\le x$ and $b\le y$. Uniqueness and the equations hold by themselves. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.cat.universal.product
+requires:
+- atom: cat.universal.element
+  capability: apply
+  reason: Use the form for contravariant functors.
+- atom: cat.products.binary
+  capability: apply
+  reason: Compare with the definition of a product.
+- atom: cat.order.thin
+  capability: read
+  reason: There is at most one arrow between two elements.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rule $F(k)(f,g)=(f\circ k,g\circ k)$ makes $F$ a functor $\mathcal D^{\mathrm{op}}\to\mathbf{Set}$.
+  title: The functor
+- id: s2
+  output: A pair $(P,(p_1,p_2))$ with $p_1:P\to X$ and $p_2:P\to Y$ is a universal element of $F$ if and only if
+    it is a product of $X$ and $Y$.
+  title: Its universal elements
+  after:
+  - s1
+- id: s3
+  output: In a partially ordered set a universal element is a greatest common lower bound.
+  title: Ordered sets
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W3Universal/Represented.lean
+  declaration: Arche.Lessons.First.W3Universal.Represented.product
+  scope: 'Parts (a) and (b) by the three steps of the prose: the functor of pairs on the opposite category (its
+    laws are proved in the definition pairs), its universal elements are exactly the products in the sense of cat.products.binary,
+    and in a partially ordered set p carries a universal element if and only if p is a greatest common lower bound.
+    Mathlib''s limits are not used.'

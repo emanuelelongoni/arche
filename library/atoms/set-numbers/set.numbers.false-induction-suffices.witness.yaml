@@ -1,0 +1,31 @@
+id: set.numbers.false-induction-suffices.witness
+kind: witness
+cluster: set-numbers
+status: draft
+title: Counting on a circle
+gist: After three steps one is back at the start, and the value there should be 0 and 3.
+body: |-
+  *The example*
+
+  Let $N=\{0,1,2\}$ with $s(0)=1$, $s(1)=2$, $s(2)=0$. A subset that contains $0$ and is closed under $s$ contains $1$ and $2$, so it is $N$. Let $Y=\{0,1,2,3,\ldots\}$ be the natural numbers, $c=0$ and $g(y)=y+1$. A map $r$ as in the claim would satisfy $r(1)=1$, $r(2)=2$ and $r(0)=r(s(2))=3$. But $r(0)=0$.
+
+  *Where the argument breaks*
+
+  The induction shows that every element gets at least one value. It does not show that it gets only one. Here $0$ gets a value at the start and a second one as the successor of $2$. The other two postulates exclude this: $0$ is not a successor, and no number is the successor of two different numbers.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: set.numbers.false-induction-suffices
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Recursion.lean
+  declaration: Arche.Lessons.First.W1Numbers.Recursion.induction_not_sufficient
+  scope: 'The claim, for all systems in which induction for subsets holds, is refuted by the circle of three elements
+    with Y the natural numbers, c = 0 and g(y) = y + 1. The paragraph on where the argument breaks is included:
+    induction alone gives every element at least one value in the smallest closed set of pairs, on the circle 0
+    gets the values 0 and 3, and with the two other postulates there is exactly one value.'

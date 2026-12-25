@@ -1,0 +1,83 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    Of all closed round discs that contain the four corners (1,1), (1,-1), (-1,1), (-1,-1) of a square the disc with centre 0 and radius sqrt 2 has the smallest radius.
+    There is a disc that contains the four corners and does not contain this one. So no disc around the corners lies in all the others. The intersection of two discs
+    that overlap, neither inside the other, is not a disc.
+  lean:
+    path: lean/Arche/Developments/RubberBand/Claim1.lean
+    declaration: Arche.Developments.RubberBand.Claim1.certificate
+    scope: 'All parts of the claim, for closed discs in the plane with any centre and radius. Also proved: no other disc of radius √2 contains the corners. The disc
+      that does not contain the first one has centre (1, 0) and radius √5. Two discs overlap if some point lies inside both and not only on their edges.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Conversely, let there be a smallest closed set around every set"'
+  claim: >-
+    Let F be a family of subsets of X. For every subset A of X there is a member of F that contains A and lies in every member that contains A, if and only if X belongs
+    to F and the intersection of every nonempty subfamily of F belongs to F.
+  lean:
+    path: lean/Arche/Developments/RubberBand/Claim2.lean
+    declaration: Arche.Developments.RubberBand.Claim2.certificate
+    scope: The whole claim, for every set X and every family of its subsets, by the argument of the page.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"There are closures for which the equality holds"'
+  claim: >-
+    For subsets A of the real numbers let c(A) be the set of all limits of convergent sequences in A. Then c is a closure operator, and c(A u B) = c(A) u c(B) for
+    all A, B.
+  lean:
+    path: lean/Arche/Developments/RubberBand/Claim3.lean
+    declaration: Arche.Developments.RubberBand.Claim3.certificate
+    scope: 'All parts of the claim, with the limits of sequences taken literally. Also proved: of a sequence in A ∪ B infinitely many members lie in A or infinitely
+      many in B, which is the reason that the page gives.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: Problem "Which of them can be closed?"
+  claim: >-
+    The convex subsets of the plane, the subsets of N that are finite or equal to N, and the transitive relations on S each contain the whole set and all intersections
+    of members. The open subsets of the real line do not: the intersection of the intervals (-1/n, 1/n) is {0}, and there is no smallest open set around {0}. For
+    a set S with at least two elements S x S is not a partial order, no partial order contains (x,y) and (y,x) with x different from y, and the intersection of a
+    nonempty family of partial orders on S is a partial order.
+  lean:
+    path: lean/Arche/Developments/RubberBand/Claim4.lean
+    declaration: Arche.Developments.RubberBand.Claim4.certificate
+    scope: 'All parts of the claim, for every set S. Also proved: which of the five families of the problem have a smallest member around every subset. The orders
+      of the problem are read as partial orders.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "Fourteen sets"
+  claim: >-
+    Let k be a closure operator on X and n the complement. Then k n k n k n k A = k n k A for every subset A of X. The sets that arise from A by applying k and n
+    in any order, any number of times, are among the 14 sets that the solution lists; so there are at most 14.
+  lean:
+    path: lean/Arche/Developments/RubberBand/Claim5.lean
+    declaration: Arche.Developments.RubberBand.Claim5.certificate
+    scope: All parts of the claim, for every closure operator on every set, by the argument of the page. The sets that arise are proved to be exactly those in the
+      list of fourteen. That on the real line some set gives fourteen different ones, which the page also says, is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,305 @@
+owner: dev.set.maps.quotient.what-a-map-forgets
+piles:
+- name: laws
+  title: Which law holds?
+  show: 2
+  place: after "exactly if $x-y$ is a multiple of $3$"
+  note: '*Look for a map.* If the relation says "the same something", all three laws are free. If not, test each law, and
+    do not forget the third: go two steps in a row.'
+  items:
+  - id: dev.set.maps.quotient.what-a-map-forgets/which-are-equivalences
+    marks: {purpose: recognise-equivalence, capability: recognise, about: [grp.order.equivalence-relation, grp.order.kernel-of-a-map],
+      needs: [], world: numbers, load: 1, belief: A relation that says "near" is an equivalence relation.}
+    form: choice
+    many: true
+    question: Which of these are equivalence relations on the set of the integers?
+    options:
+    - $x - y$ is even
+    - $x \le y$
+    - $x$ and $y$ differ by at most $1$
+    - $x^2 = y^2$
+    notes:
+    - ''
+    - May one exchange $x$ and $y$?
+    - Go two steps of length $1$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The first says that $x$ and $y$ leave the same remainder on division by $2$, and the last that they have
+      the same square. Such relations obey all three laws. For the second, $1 \le 2$, but not $2 \le 1$. For the third,
+      $0$ is related to $1$ and $1$ to $2$, but $0$ is not related to $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatAMapForgets.lean
+      declaration: Arche.Drills.Items.WhatAMapForgets.which_are_equivalences
+      scope: On the integers the first and the last relation are equivalence relations, and the second and third are not,
+        with the examples 1, 2 and 0, 1, 2 of the explanation. Also that the first says that the remainders on division
+        by 2 agree, and that for every map on every set "the same value" obeys the three laws.
+  - id: dev.set.maps.quotient.what-a-map-forgets/one-law-fails
+    marks: {purpose: recognise-equivalence, capability: apply, about: [grp.order.equivalence-relation], needs: [], world: numbers,
+      load: 1, belief: 'If a relation treats both sides alike, it is transitive.'}
+    form: choice
+    question: On the integers let $x \sim y$ mean $xy \ge 0$. Which of the three laws fails?
+    options:
+    - $x \sim x$ for every $x$
+    - If $x \sim y$, then $y \sim x$
+    - If $x \sim y$ and $y \sim z$, then $x \sim z$
+    - None, it is an equivalence relation
+    notes:
+    - Can a square be negative?
+    - Is $xy$ the same as $yx$?
+    - ''
+    - Try $0$ as the number in the middle.
+    answer: 2
+    explanation: $x \cdot x \ge 0$ always holds, and $xy = yx$. But $-1 \sim 0$ and $0 \sim 1$, while $(-1) \cdot 1 < 0$.
+      Without the number $0$ the relation would say "the same sign", and all three laws would hold.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatAMapForgets.lean
+      declaration: Arche.Drills.Items.WhatAMapForgets.one_law_fails
+      scope: On the integers the relation is reflexive and symmetric but not transitive, by -1, 0, 1, and so it is not an
+        equivalence relation. On the integers other than 0 it holds exactly if the signs agree, and it is an equivalence
+        relation.
+- name: ways
+  title: Relation, pieces, map
+  show: 2
+  place: after "With the map one calculates"
+  note: '*Change the description.* To count relations, count the ways to cut the set. To see whether two maps sort in the
+    same way, forget their values and compare only their fibres.'
+  items:
+  - id: dev.set.maps.quotient.what-a-map-forgets/sort-four
+    marks: {purpose: relation-as-pieces, capability: apply, about: [grp.order.equivalence-and-partition], needs: [], world: finite
+        sets, load: 2, belief: The number of equivalence relations is the number of symmetric tables.}
+    form: numbers
+    question: A set has four elements. How many equivalence relations on it have the following numbers of classes?
+    rows:
+    - one class
+    - two classes
+    - three classes
+    - four classes
+    answer:
+    - 1
+    - 7
+    - 6
+    - 1
+    explanation: Count the ways to cut the set into pieces. For two classes there are $4$ ways to put one element alone
+      and $3$ ways to form two pairs, together $7$. For three classes, two elements share a class and the others are alone,
+      and there are $6$ pairs. There are $15$ equivalence relations in all.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatAMapForgets.lean
+      declaration: Arche.Drills.Items.WhatAMapForgets.sort_four
+      scope: For every set with four elements, the numbers of equivalence relations with one, two, three and four classes
+        are 1, 7, 6, 1, together 15. Of the seven, 4 leave an element alone and 3 form two pairs. A relation has three classes
+        exactly if two elements share a class and the others are alone, and there are 6 sets of two elements.
+  - id: dev.set.maps.quotient.what-a-map-forgets/same-fibres
+    marks: {purpose: relation-as-pieces, capability: explain, about: [grp.order.kernel-of-a-map, grp.order.canonical-factorisation],
+      needs: [], world: any sets, load: 2, belief: Maps with the same fibres are equal.}
+    form: choice
+    many: true
+    question: 'Let $f : X \to Y$ and $g : X \to Z$ be maps such that, for all $x, x'' \in X$, $f(x) = f(x'')$ holds exactly
+      if $g(x) = g(x'')$ holds. What follows in every such case?'
+    options:
+    - $f = g$
+    - If $f$ is injective, so is $g$
+    - There is a bijection $f(X) \to g(X)$ that sends $f(x)$ to $g(x)$ for every $x$
+    - If $f$ is surjective, so is $g$
+    notes:
+    - Send $n$ to $n$, and send $n$ to $n + 1$.
+    - ''
+    - ''
+    - Is every element of $Z$ used?
+    answer:
+    - 1
+    - 2
+    explanation: The two maps sort $X$ into the same classes. A map is injective exactly if every class has one element,
+      so this is the same for both. And $f(x) \mapsto g(x)$ matches the values of $f$ with those of $g$. But the values
+      themselves may be different, and so may the elements of the target that are missed.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatAMapForgets.lean
+      declaration: Arche.Drills.Items.WhatAMapForgets.same_fibres
+      scope: For all sets and maps with the assumption, f is injective exactly if g is, and there is a bijection from f(X)
+        to g(X) that sends f(x) to g(x). That f = g, and that g is surjective if f is, are both refuted by n and n + 1 on
+        the natural numbers. A map is injective exactly if every class of its relation has one element.
+- name: rules
+  title: Is it well defined?
+  show: 2
+  place: after "It was given on the wrong classes"
+  note: '*Change the representative.* Write the same thing in another way and apply the rule again. One case of disagreement
+    refutes it. For a proof, compare any two representatives.'
+  items:
+  - id: dev.set.maps.quotient.what-a-map-forgets/fraction-rules
+    marks: {purpose: well-defined, capability: recognise, about: [grp.order.well-defined-map], needs: [], world: numbers,
+      load: 2, belief: A rule with fractions in the result is well defined.}
+    form: choice
+    many: true
+    question: A positive rational number is written as $\frac ab$ with positive whole numbers $a$ and $b$. Which of these
+      rules give a result that depends only on the number, and not on how it is written?
+    options:
+    - $\frac ab \mapsto \frac{a^2}{b^2}$
+    - $\frac ab \mapsto \frac{a+1}{b+1}$
+    - $\frac ab \mapsto \frac{a^2 + b^2}{ab}$
+    - $\frac ab \mapsto ab$
+    notes:
+    - ''
+    - Try $\frac12$ and $\frac24$.
+    - ''
+    - Try $\frac12$ and $\frac24$.
+    answer:
+    - 0
+    - 2
+    explanation: 'With $x = \frac ab$ the first rule gives $x^2$, and the third gives $x + \frac1x$. The others see the
+      way of writing: from $\frac12$ and $\frac24$ the second makes $\frac23$ and $\frac35$, and the last makes $2$ and
+      $8$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatAMapForgets.lean
+      declaration: Arche.Drills.Items.WhatAMapForgets.fraction_rules
+      scope: For all positive whole numbers a and b, the first and third results depend only on the number x = a/b, and
+        they are x squared and x + 1/x. The second and the last do not, by the values at 1/2 and 2/4 that the explanation
+        gives.
+  - id: dev.set.maps.quotient.what-a-map-forgets/angles
+    marks: {purpose: well-defined, capability: apply, about: [grp.order.well-defined-map], needs: [], world: directions,
+      load: 2, belief: What can be done with numbers can be done with angles.}
+    form: choice
+    many: true
+    question: Two real numbers $\alpha$ and $\beta$ stand for the same direction if $\alpha - \beta = 360k$ with an integer
+      $k$, for the angles are measured in degrees. Which of these rules send any two numbers for the same direction to two
+      numbers for the same direction again?
+    options:
+    - $\alpha \mapsto \alpha + 90$
+    - $\alpha \mapsto 2\alpha$
+    - $\alpha \mapsto \frac{\alpha}{2}$
+    - $\alpha \mapsto \frac{\alpha}{3}$
+    notes:
+    - ''
+    - ''
+    - Halve $0$ and $360$.
+    - Take a third of $0$ and of $360$.
+    answer:
+    - 0
+    - 1
+    explanation: 'If $\alpha$ changes by $360k$ with an integer $k$, then $\alpha + 90$ changes by $360k$ and $2\alpha$
+      by $720k$. Both are integer multiples of $360$. But $\frac{\alpha}{2}$ changes by $180k$: the numbers $0$ and $360$
+      stand for one direction, and their halves $0$ and $180$ for opposite ones. In the same way $0$ and $360$ have the
+      thirds $0$ and $120$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatAMapForgets.lean
+      declaration: Arche.Drills.Items.WhatAMapForgets.angles
+      scope: A rule for directions is taken to be a map on the set of directions that sends the direction of each number
+        to the direction of its result. Adding 90 and doubling give such maps for all real numbers, a half and a third do
+        not, by 0 and 360. The changes by 360k, 720k and 180k are checked, and "multiple" means integer multiple.
+- name: factor
+  title: Three steps
+  show: 2
+  place: after "then all three maps do"
+  note: '*Sort first.* Do not ask yet what the values are. How many classes are there, how large are they, and which elements
+    of the target are left over?'
+  items:
+  - id: dev.set.maps.quotient.what-a-map-forgets/subset-sizes
+    marks: {purpose: factor-a-map, capability: apply, about: [grp.order.canonical-factorisation], needs: [], world: finite
+        sets, load: 1, belief: There are as many classes as elements of the target.}
+    form: numbers
+    question: 'Let $X$ be the set of the $8$ subsets of $\lbrace 1, 2, 3 \rbrace$, and let $f : X \to \lbrace 0, 1, 2, 3,
+      4, 5 \rbrace$ send each subset to the number of its elements. Two subsets are related if they have the same value.'
+    rows:
+    - How many classes are there?
+    - How many elements has a class of the largest size?
+    - How many elements of the target are not values?
+    answer:
+    - 4
+    - 3
+    - 2
+    explanation: The values are $0, 1, 2, 3$, so there are four classes. They have $1$, $3$, $3$ and $1$ elements, together
+      $8$. The numbers $4$ and $5$ are not values.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatAMapForgets.lean
+      declaration: Arche.Drills.Items.WhatAMapForgets.subset_sizes
+      scope: 'All three numbers, for the eight subsets of {1, 2, 3} and the target {0, ..., 5}: four classes, no class with
+        more than three elements and one with three, and two elements that are not values, namely 4 and 5. The classes over
+        0, 1, 2, 3 have 1, 3, 3, 1 elements.'
+  - id: dev.set.maps.quotient.what-a-map-forgets/maps-on-classes
+    marks: {purpose: factor-a-map, capability: apply, about: [grp.order.well-defined-map], needs: [], world: finite sets,
+      load: 2, belief: The sizes of the classes matter for the number of maps.}
+    form: numbers
+    question: 'An equivalence relation on a set $X$ with $6$ elements has exactly $3$ classes. A set $Y$ has $5$ elements.
+      How many maps $f : X \to Y$ are there'
+    rows:
+    - with $f(x) = f(y)$ whenever $x$ and $y$ are related?
+    - with $f(x) = f(y)$ exactly if $x$ and $y$ are related?
+    answer:
+    - 125
+    - 60
+    explanation: A map that has equal values on related elements is the same as a map from the set of the $3$ classes to
+      $Y$. There are $5^3 = 125$ of them. In the second row this map on the classes has to be injective, and there are $5
+      \cdot 4 \cdot 3 = 60$ such maps.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatAMapForgets.lean
+      declaration: Arche.Drills.Items.WhatAMapForgets.maps_on_classes
+      scope: For every equivalence relation with 3 classes on any set with 6 elements, and every set Y with 5 elements,
+        the numbers are 125 and 60. The maps of the first row correspond to all maps from the set of classes to Y, those
+        of the second row to the injective ones. An equivalence relation with 3 classes on 6 elements exists.
+- name: generated
+  title: What follows?
+  show: 2
+  place: after "The second finds it"
+  note: '*Draw lines.* Join the elements of each given pair by a line. Whatever hangs together is one class, and a point
+    without a line is a class by itself. The direction of a pair does not matter.'
+  items:
+  - id: dev.set.maps.quotient.what-a-map-forgets/hang-together
+    marks: {purpose: generate, capability: apply, about: [grp.order.generated-equivalence], needs: [], world: finite sets,
+      load: 1, belief: An element that occurs in no given pair belongs to no class.}
+    form: numbers
+    question: On $\lbrace 1, 2, \dots, 8 \rbrace$ take the smallest equivalence relation $\sim$ with $1 \sim 5$, $2 \sim
+      6$, $8 \sim 5$ and $3 \sim 3$. *Smallest* means that it relates two elements only if every such equivalence relation
+      does.
+    rows:
+    - How many classes are there?
+    - How many elements has the class of $1$?
+    - For how many pairs $(x, y)$ is $x \sim y$?
+    answer:
+    - 5
+    - 3
+    - 16
+    explanation: The classes are $\lbrace 1, 5, 8 \rbrace$, $\lbrace 2, 6 \rbrace$, $\lbrace 3 \rbrace$, $\lbrace 4 \rbrace$
+      and $\lbrace 7 \rbrace$. A class with $k$ elements contributes $k^2$ pairs $(x, y)$, so there are $9 + 4 + 1 + 1 +
+      1 = 16$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatAMapForgets.lean
+      declaration: Arche.Drills.Items.WhatAMapForgets.hang_together
+      scope: There is exactly one smallest equivalence relation on {1, ..., 8} that holds for the given pairs. It has 5
+        classes, those listed in the explanation, the class of 1 has 3 elements, and it holds for 16 ordered pairs. A set
+        with k elements contributes k squared pairs.
+  - id: dev.set.maps.quotient.what-a-map-forgets/two-periods
+    marks: {purpose: generate, capability: apply, about: [grp.order.generated-equivalence], needs: [], world: numbers, load: 2,
+      belief: More given pairs give more classes.}
+    form: numbers
+    question: Take the smallest equivalence relation on the integers with $n \sim n + a$ and $n \sim n + b$ for every integer
+      $n$. *Smallest* means that it relates two numbers only if every such equivalence relation does. How many classes are
+      there?
+    rows:
+    - $a = 6$ and $b = 9$
+    - $a = 4$ and $b = 7$
+    - $a = 5$ and $b = 10$
+    answer:
+    - 3
+    - 1
+    - 5
+    explanation: From $6$ and $9$ one gets the step $9 - 6 = 3$, and both steps are multiples of $3$. So $n$ is related
+      exactly to the numbers $n + 3k$ with an integer $k$. From $4$ and $7$ one gets $2 \cdot 4 - 7 = 1$, and then all integers
+      are related. From $5$ and $10$ nothing new follows, because $10$ is two steps of $5$. For positive $a$ and $b$ the
+      number of classes is always the greatest common divisor.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatAMapForgets.lean
+      declaration: Arche.Drills.Items.WhatAMapForgets.two_periods
+      scope: The smallest equivalence relation exists, and it has 3, 1 and 5 classes in the three cases. For 6 and 9 the
+        number n is related exactly to n + 3k with an integer k, for 4 and 7 all integers are related, and 5 and 10 give
+        the same relation as 5 alone. For all integers a and b that are not both 0 the number of classes is their greatest
+        common divisor; for a = b = 0 there are infinitely many classes.

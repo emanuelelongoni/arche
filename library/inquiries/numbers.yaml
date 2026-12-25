@@ -1,0 +1,53 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+# The certificates for what the questions and notes assert are in lean/Arche/Drills/Claims/Numbers.lean.
+- id: powers-on-a-loop
+  title: Where can one take powers?
+  question: |-
+    A world for counting has a first element, called $1$, and for each element $x$ a next one, $x'$. Induction holds in it: a set that contains $1$, and with each $x$ also $x'$, contains everything. Nothing else is assumed. So the world may be finite, and then counting runs into a loop.
+
+    1. What do the finite worlds look like? Show that each of them is a loop with a tail, where the tail may be missing: one goes a certain number of steps without coming back, and then round for ever.
+    2. The usual lines define a sum: $x + 1 = x'$ and $x + y' = (x + y)'$. In a loop this could contradict itself, since one comes to the same $y$ again. Show that it does not, and that the same holds for the product, with $x \cdot 1 = x$ and $x \cdot y' = x \cdot y + x$.
+    3. Now the powers, with $x^1 = x$ and $x^{y'} = x^y \cdot x$. Show that on a loop with three elements and no tail nothing satisfies these lines, and that on loops with two and with six elements something does.
+    4. On which loops without a tail can one take powers? Find as many as you can, and say what they have in common. What happens if there is a tail?
+  good:
+    - "In the second part it is said where induction is used, and for which statement."
+    - "For each length on which the reader decides it is proved that powers exist, or an element is given with which the lines contradict each other."
+    - "The answer to the last part names a property of the length, and one direction is proved."
+  note: |-
+    Among the loops without a tail that have at most $100$ elements, those with $1$, $2$, $6$ and $42$ elements have powers, and no others. There is one more with $1806$.
+  why: |-
+    *Induction is not recursion.* Sums and products exist wherever induction holds, and this is a small miracle. Leon Henkin wrote about it in 1960. Behind the last part stands a question on prime numbers.
+- id: no-minus-sign
+  title: Can one write all integers without a minus sign?
+  question: |-
+    Usually one writes a number as a sum of powers of ten, and for negative numbers one needs an additional sign. Take the powers of $-2$ instead: $1, -2, 4, -8, 16, -32, \dots$
+
+    1. Write all integers from $-10$ to $10$ as sums of *different* numbers from this list. (One number alone counts as a sum, and the empty sum is $0$.) Then prove that every integer can be written like this in exactly one way.
+    2. How does one see whether such a number is positive? Which of two such numbers is larger? How does one add $1$? Invent rules for calculating, and say why they are right.
+    3. Try other ways of writing: powers of $-10$ with the digits $0, \dots, 9$; powers of $3$ with the digits $-1, 0, 1$; powers of $3$ with three digits of your choice.
+    4. Say a conjecture: for which bases and which sets of digits does every integer have exactly one name? Zeros in front do not count. Prove a part of it, in one direction at least.
+  good:
+    - "The proof that every integer has a name says why it comes to an end, also for $-1$."
+    - "Existence and uniqueness are two proofs."
+    - "For a choice of digits that does not work, the reader sees an integer without a name, or one with two."
+  note: |-
+    To check yourself: $-10 = -8 - 2$ and $10 = 16 - 8 + 4 - 2$. A number that is not $0$ is positive exactly if the power with the largest exponent that is used is positive.
+  why: |-
+    *A number is not its name.* The integers can be made as pairs, or as rows of digits with a curious base. By what they do, one can recognise them in any clothes.
+- id: second-book
+  title: A page for the second book
+  question: |-
+    In the second book a real number is a set $L$ of fractions that is not empty and not everything, that contains with each fraction all smaller ones, and that has no largest member. Write the pages on calculating.
+
+    1. Let $L + M$ be the set of all $r + s$ with $r$ in $L$ and $s$ in $M$. Show that this is a real number of the book, and prove the laws for sums. What is $0$?
+    2. What is $-L$? The first thing one tries is the set of all $-r$ with $r$ not in $L$. For which $L$ does it fail, and how can it be mended? Prove that the sum of $L$ and your $-L$ is $0$. You will need a property of the fractions here. Which one?
+    3. Define the product, first for positive numbers and then for all. How do you avoid having to look at up to eight cases for a law?
+    4. Compare with the book of sequences. For three facts say in which book the proof is shorter, and why. Then say what a reader who knows only the one line about least upper bounds would miss if both books were lost.
+  good:
+    - "For each new set all conditions are checked, also that there is no largest member."
+    - "It is said at which place it is used that no fraction is above all natural numbers."
+    - "The comparison is about proofs, and not about taste."
+  note: |-
+    The first attempt at $-L$ has a largest member exactly if $L$ consists of all fractions below some fraction.
+  why: |-
+    *A definition is also a decision about later work.* Each book pays somewhere. After one has written such pages, one knows what one is allowed to forget.

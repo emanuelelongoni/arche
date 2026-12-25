@@ -1,0 +1,32 @@
+id: set.maps.by-parts
+kind: statement
+cluster: set-maps
+status: draft
+title: Maps into a product and maps out of a disjoint union
+gist: A map into a product is one map to each factor, and a map out of a disjoint union is one map from each part.
+body: |-
+  Let $(X_i)_{i\in I}$ be a family of sets and $S$ a set. Let $\pi_i:\prod_jX_j\to X_i$ be the projections of the product, and $\iota_i:X_i\to\coprod_jX_j$ the inclusions into the disjoint union.
+
+  (a) For every family of maps $a_i:S\to X_i$ there is exactly one map $a:S\to\prod_iX_i$ with $\pi_i\circ a=a_i$ for all $i\in I$.
+
+  (b) For every family of maps $b_i:X_i\to S$ there is exactly one map $b:\coprod_iX_i\to S$ with $b\circ\iota_i=b_i$ for all $i\in I$.
+
+  The two statements differ only in the direction of the maps. In (a) a map is known by what it does after each projection, and in (b) by what it does on each part. For $I=\varnothing$ the product has exactly one element and the disjoint union none. So there is exactly one map $S\to\prod$ and exactly one map $\coprod\to S$, whatever $S$ is.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.cartesian-product
+  capability: read
+  reason: Its elements are the families with one entry in each set.
+- atom: set.maps.disjoint-union
+  capability: read
+  reason: The second half describes the maps that start there.
+relations:
+- relation: generalises
+  target: cat.product-examples.disjoint-union
+  reason: Any family of sets takes the place of two sets.
+- relation: illuminates
+  target: cat.families.sets
+  reason: The same fact about products, set beside its mirror image for disjoint unions.

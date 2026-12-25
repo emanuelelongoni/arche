@@ -2,8 +2,10 @@ id: cat.examples.pointed-sets
 kind: definition
 cluster: cat-examples
 status: draft
+title: Pointed sets
+gist: A set with one chosen element, and the functions that keep the chosen element.
 body: |-
-  **Definition (pointed sets).** A *pointed set* is a pair $(A, a)$ of a set $A$ and an element $a \in A$, its *base point*. A *pointed map* from $(A, a)$ to $(B, b)$ is a function $f \colon A \to B$, defined on all of $A$, with $f(a) = b$.
+  A *pointed set* is a pair $(A, a)$ of a set $A$ and an element $a \in A$, its *base point*. A *pointed map* from $(A, a)$ to $(B, b)$ is a function $f \colon A \to B$, defined on all of $A$, with $f(a) = b$.
 
   Pointed sets and pointed maps form a concrete category, called $\mathsf{Set}_\star$. The two conditions of [[cat.examples.concrete]] are immediate. The identity function sends $a$ to $a$. If $f(a) = b$ and $g(b) = c$, then $(g \circ f)(a) = g(b) = c$. This is also [[cat.examples.operations]] for a single symbol with no places.
 

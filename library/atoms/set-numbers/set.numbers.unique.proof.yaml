@@ -1,0 +1,41 @@
+id: set.numbers.unique.proof
+kind: proof
+cluster: set-numbers
+status: draft
+title: Count in both systems at once
+gist: Recursion gives a map in each direction, and going there and back is a map that recursion allows only once.
+body: |-
+  *Step 1.* There is exactly one map $\varphi:N\to M$ with the two equations, and exactly one map $\psi:M\to N$ with $\psi(e)=0$ and $\psi(t(m))=s(\psi(m))$. Both follow from the recursion theorem ([[set.numbers.recursion]]), applied to $N$ and to $M$, where the rule for the next value does not use the number $n$.
+
+  *Step 2.* The maps $\varphi$ and $\psi$ are inverse to each other. The composite $\psi\circ\varphi:N\to N$ sends $0$ to $0$ and satisfies $\psi(\varphi(s(n)))=\psi(t(\varphi(n)))=s(\psi(\varphi(n)))$. The identity of $N$ has the same two properties. By the uniqueness in the recursion theorem $\psi\circ\varphi=\mathrm{id}_N$. In the same way $\varphi\circ\psi=\mathrm{id}_M$. So $\varphi$ is bijective. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.numbers.unique
+requires:
+- atom: set.numbers.recursion
+  capability: apply
+  reason: It gives existence and uniqueness of maps out of each of the two systems.
+steps:
+- id: s1
+  output: There is exactly one map $\varphi:N\to M$ with the two equations, and exactly one map $\psi:M\to N$ with
+    $\psi(e)=0$ and $\psi(t(m))=s(\psi(m))$.
+  title: The two maps
+- id: s2
+  output: The maps $\varphi$ and $\psi$ are inverse to each other.
+  title: There and back
+  after:
+  - s1
+hypotheses:
+- hypothesis: both systems satisfy the postulates
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Recursion.lean
+  declaration: Arche.Lessons.First.W1Numbers.Recursion.unique_system
+  scope: 'The whole statement for two arbitrary systems with the postulates: there is exactly one map that respects
+    zero and successor, and it is bijective. Both maps come from the certified recursion theorem, and its uniqueness
+    shows that they are inverse to each other, as in the prose. The remark that a statement about zero and successor
+    is true in both systems or in none is not formalised.'

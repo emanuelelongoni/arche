@@ -1,0 +1,25 @@
+id: logic.typed.no-type-of-types
+kind: statement
+cluster: logic-typed
+status: draft
+title: There is no type of all types
+gist: If a universe contained the type of all trees built over it, there would be a tree that is its own branch.
+body: |-
+  Let $\mathsf U$ be a type with a type $\operatorname{El}(a)$ for each $a:\mathsf U$. We assume that types may be defined by recursion on trees, which a larger universe allows. Let $T$ be the inductive type with the constructor $\operatorname{node}(a,f)$ for $a:\mathsf U$ and $f:\operatorname{El}(a)\to T$. If there are an element $t:\mathsf U$ and functions
+  $$i:\operatorname{El}(t)\to T,\qquad j:T\to\operatorname{El}(t)\qquad\text{with }i(j\,x)=x\text{ for all }x:T,$$
+  then $\bot$ has an element.
+
+  *What follows.* The type $T$ is formed from $\mathsf U$ by the usual rules. If a universe $\mathsf U$ had an element standing for $\mathsf U$ itself, it would have an element standing for $T$, because it is closed under forming types of trees. So this is impossible.
+
+  *Only quoted.* Girard showed that a contradiction arises already if $\mathsf U$ is an element of $\mathsf U$ and is closed under $\prod$ alone. No trees are needed, but the term is much longer.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.inductive
+  capability: read
+  reason: The type of trees is an inductive type.
+- atom: logic.typed.universes
+  capability: read
+  reason: A universe gives a type for each of its elements.

@@ -1,0 +1,20 @@
+id: x.logic.sentences.one-sign
+kind: problem
+cluster: logic-sentences
+status: draft
+title: One sign is enough
+gist: A single connective can replace all others, and three of the usual ones together cannot.
+body: |-
+  Let $A\mid B$ stand for "not both", so that $v(A\mid B)=0$ exactly if $v(A)=v(B)=1$.
+
+  (a) Write formulas for $\neg p$, $p\land q$ and $p\lor q$ that use only the sign $\mid$. Conclude that every truth table in $n\ge1$ variables is the table of a formula with this sign only.
+
+  (b) Show that no formula built from variables with $\land$, $\lor$ and $\to$ only is equivalent to $\neg p$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.normal-form
+  capability: apply
+  reason: Every truth table is the table of a formula with and, or and not.

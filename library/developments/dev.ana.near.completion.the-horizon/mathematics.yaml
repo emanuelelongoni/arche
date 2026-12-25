@@ -1,0 +1,145 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening: lamps on a drawing'
+  claim: >
+    An eye at the height 1 above a plane ground looks at an upright pane at the distance 1. The point of the ground at the
+    distance n (n >= 1) straight ahead appears on the pane at the depth 1/n below the height of the eye (the point of the
+    pane on the segment from the eye to it).
+  lean:
+    path: lean/Arche/Developments/TheHorizon/Claim1.lean
+    declaration: Arche.Developments.TheHorizon.Claim1.certificate
+    scope: 'The claim, in coordinates in space: the segment from the eye to the point of the ground meets the pane in one
+      point, and that point is 1/n below the height of the eye. Proved for every real distance s >= 1, and also when the
+      point of the ground lies a to the right of the line straight ahead. For two such points the distance on the pane is
+      sqrt(a^2+1) |1/s - 1/t|, so it is |1/s - 1/t| for a = 0. That the horizon is drawn at the height of the eye is not
+      part of the statement.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '''The point is known before it is there'''
+  claim: >
+    Let X be a metric space and x_1, x_2, ... a Cauchy sequence in X. For every y in X the numbers d(x_n, y) converge. If
+    X lies in a metric space and x_n -> p there, the limit is d(p, y). For the lamps, d(m,n) = |1/m - 1/n|, x_n = n and
+    y = m it is 1/m.
+  lean:
+    path: lean/Arche/Developments/TheHorizon/Claim2.lean
+    declaration: Arche.Developments.TheHorizon.Claim2.certificate
+    scope: 'All parts, by the argument of the text: |d(p,y) - d(q,y)| <= d(p,q), and the real numbers are complete. ''X
+      lies in a metric space'' is a map that preserves distances. For the lamps it is also proved that 1, 2, 3, ... is a
+      Cauchy sequence without a limit among the lamps.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '''What colour is the horizon?'''
+  claim: >
+    On X = {1, 2, 3, ...} with d(m,n) = |1/m - 1/n|, d(m,n) >= 1/n - 1/(n+1) for m != n, and every function from X to the
+    real numbers is continuous. The bounded function that is 1 for even and 0 for odd n has no continuous extension to {0,
+    1, 1/2, 1/3, ...} along n -> 1/n.
+  lean:
+    path: lean/Arche/Developments/TheHorizon/Claim3.lean
+    declaration: Arche.Developments.TheHorizon.Claim3.certificate
+    scope: All parts of the claim. The larger space {0, 1, 1/2, ...} has the distance of the real line. It is also proved
+      that the gap 1/n - 1/(n+1) is positive.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'The margin note: more than one needs'
+  claim: >
+    On the rationals x -> x^2 is not uniformly continuous, and it has a continuous extension to the real numbers.
+  lean:
+    path: lean/Arche/Developments/TheHorizon/Claim4.lean
+    declaration: Arche.Developments.TheHorizon.Claim4.certificate
+    scope: Both parts, for the square of a rational number as a real number, with the usual distances. It is also proved
+      that the continuous extension is unique.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '''Let the distances be the point'''
+  claim: >
+    In a metric space X with a point a let f_x(y) = d(x,y) - d(a,y). Then |f_x(y)| <= d(x,a), and the largest value of |f_x(y)
+    - f_x'(y)| over y is d(x,x'), taken at y = x'.
+  lean:
+    path: lean/Arche/Developments/TheHorizon/Claim5.lean
+    declaration: Arche.Developments.TheHorizon.Claim5.certificate
+    scope: All parts, for every metric space X and every point a of it (so X is not empty). It is also proved that the gaps
+      |f_x(y) - f_x'(y)| are those of the distances themselves.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem 'How many ends has a line?'
+  claim: >
+    On the real line let h(x) = x/(1+|x|), d'(x,y) = |h(x)-h(y)| and d''(x,y) = |x-y|/(sqrt(1+x^2) sqrt(1+y^2)). Both are
+    metrics with the same convergent sequences and limits as the usual one. With c(x) = (x/(1+x^2), x^2/(1+x^2)) in the
+    Euclidean plane, d''(x,y) is the distance of c(x) and c(y), and c is a bijection of the line onto the circle with centre
+    (0,1/2) and radius 1/2 without N = (0,1), and c(x), N and (x,0) lie on one line. The image of h is dense in [-1,1],
+    which is complete and has exactly two more points; the image of c is dense in the circle, which is complete and has
+    exactly one more point.
+  lean:
+    path: lean/Arche/Developments/TheHorizon/Claim6.lean
+    declaration: Arche.Developments.TheHorizon.Claim6.certificate
+    scope: 'All parts of the claim, and that the line is complete for the usual distance. Limits are written out for each
+      of the three distances. ''Dense'' is stated as: the closure of the image is [-1,1], and the circle. The new points
+      are -1 and 1 on the strip, and N on the circle. It is also proved that x = u/(1-v) for (u,v) = c(x), and that c(x)
+      lies on the segment from N to (x,0).'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: Problem 'Nothing to add'
+  claim: >
+    If X is complete and i : X -> Y preserves distances and has a dense image in the metric space Y, then i is surjective.
+  lean:
+    path: lean/Arche/Developments/TheHorizon/Claim7.lean
+    declaration: Arche.Developments.TheHorizon.Claim7.certificate
+    scope: The claim, by the argument of the text. Completeness of Y is not needed. That completing a completion adds nothing
+      is the case in which X is itself a completion.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Exercise 'Maps move along'
+  claim: >
+    Let i : X -> Y, i' : X' -> Y', i'' : X'' -> Y'' be completions (isometries with dense image into complete metric spaces),
+    f : X -> X' and g : X' -> X'' uniformly continuous. There is exactly one continuous F : Y -> Y' with F(i(x)) = i'(f(x));
+    the map of g o f is the composite of the maps of g and f; if f is bijective with uniformly continuous inverse, F is
+    bijective. For h(x) = x/(1+|x|) from the line to (-1,1), which has a continuous inverse and satisfies |h(x)-h(y)| <=
+    |x-y|, the continued map from the line to [-1,1] is not onto.
+  lean:
+    path: lean/Arche/Developments/TheHorizon/Claim8.lean
+    declaration: Arche.Developments.TheHorizon.Claim8.certificate
+    scope: 'All parts of the claim, for all metric spaces and all completions, by the argument of the text: there, back,
+      and only one map. For the example it is proved that h is a bijection from the line to the interval with a continuous
+      inverse, that |h(x)-h(y)| <= |x-y|, that the line is its own completion and [-1,1] one of the interval, and that the
+      continued map exists, is unique and is not onto.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

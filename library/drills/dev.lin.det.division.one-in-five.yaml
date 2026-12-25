@@ -1,0 +1,284 @@
+owner: dev.lin.det.division.one-in-five
+piles:
+- name: column
+  title: In place of a column
+  show: 2
+  place: before "All right sides at once"
+  note: '*Do not divide too early.* First write each unknown times the determinant. Only then ask what the numbers on the
+    right must satisfy, so that one can divide.'
+  items:
+  - id: dev.lin.det.division.one-in-five/without-dividing
+    marks: {purpose: right-side-in-a-column, capability: apply, about: [lin.volume.invertible], needs: [], world: integer
+        systems, load: 1}
+    form: numbers
+    question: For integers $x$ and $y$ let $b_1 = 2x + y$ and $b_2 = 5x + 4y$. Then $3x$ and $3y$ are combinations of $b_1$
+      and $b_2$, with integer coefficients that are the same for all $x$ and $y$. Find them.
+    rows:
+    - $3x = {?}\cdot b_1 + \dots$
+    - $3x = \dots + {?}\cdot b_2$
+    - $3y = {?}\cdot b_1 + \dots$
+    - $3y = \dots + {?}\cdot b_2$
+    answer:
+    - 4
+    - -1
+    - -5
+    - 2
+    explanation: The matrix has the determinant $2 \cdot 4 - 1 \cdot 5 = 3$. With the right side in the first column one
+      gets $3x = 4b_1 - b_2$. With the right side in the second column one gets $3y = 2b_2 - 5b_1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInFive.lean
+      declaration: Arche.Drills.Items.OneInFive.without_dividing
+      scope: For all integers x, y, b1, b2 with 2x + y = b1 and 5x + 4y = b2 one has 3x = 4 b1 - b2 and 3y = -5 b1 + 2 b2,
+        and these are the only integer coefficients that serve for all such x, y, b1, b2 at once. It is proved too that
+        the determinant is 3, and that 3x and 3y are the determinants with the right side in the first and in the second
+        column.
+  - id: dev.lin.det.division.one-in-five/which-are-reached
+    marks: {purpose: reached-over-the-integers, capability: apply, about: [lin.volume.invertible], needs: [], world: integer
+        systems, load: 2, belief: 'If the determinant is not 0, every right side can be reached.'}
+    form: choice
+    many: true
+    question: For which right sides $(b_1, b_2)$ are there integers $x$ and $y$ with $2x + y = b_1$ and $5x + 4y = b_2$?
+    options:
+    - $(1, 1)$
+    - $(1, 0)$
+    - $(2, 5)$
+    - $(3, 1)$
+    - $(0, 3)$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'The determinant is $3$, and $3x = 4b_1 - b_2$. So $3$ must divide $4b_1 - b_2$, that is, it must divide
+      $b_1 - b_2$. This is also enough: then $x$ is an integer, and so is $y = b_1 - 2x$. The differences are $0, 1, -3,
+      2, -3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInFive.lean
+      declaration: Arche.Drills.Items.OneInFive.which_are_reached
+      scope: Of the five right sides exactly (1, 1), (2, 5) and (0, 3) are reached by integers x and y. It is proved too,
+        for all integers b1 and b2, that the right side is reached exactly if 3 divides 4 b1 - b2, that this holds exactly
+        if 3 divides b1 - b2, and that y = b1 - 2x then completes the solution.
+- name: inverse
+  title: Is there an inverse?
+  show: 4
+  place: before "What is sent to zero?"
+  note: '*Ask the determinant.* The matrix has an inverse exactly where its determinant has one. Which remainders modulo
+    $m$ have an inverse? Test this before you calculate anything else.'
+  items:
+  - id: dev.lin.det.division.one-in-five/integer-inverse
+    marks: {purpose: when-invertible, capability: apply, about: [lin.volume.invertible], needs: [], world: integer matrices,
+      load: 1, belief: Every integer matrix with a determinant other than 0 has an integer inverse.}
+    form: choice
+    many: true
+    question: Which of these matrices have an inverse whose entries are integers too?
+    options:
+    - $\begin{pmatrix} 3 & 2 \\ 4 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 5 \\ 1 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 9 \\ 0 & 1 \end{pmatrix}$
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: The determinants are $1, 2, -2, -1, 1$. An integer matrix has an inverse with integer entries exactly if
+      its determinant has an inverse among the integers, that is, if it is $1$ or $-1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInFive.lean
+      declaration: Arche.Drills.Items.OneInFive.integer_inverse
+      scope: The first, the fourth and the fifth matrix have an inverse with integer entries, the second and the third have
+        none. It is proved too that the determinants are 1, 2, -2, -1, 1, and that an integer matrix of any size has an
+        integer inverse exactly if its determinant is 1 or -1.
+  - id: dev.lin.det.division.one-in-five/invertible-modulo
+    marks: {purpose: when-invertible, capability: apply, about: [lin.volume.invertible], needs: [remainders], world: matrices
+        modulo m, load: 1, belief: A matrix can be inverted if its determinant is not 0.}
+    form: choice
+    many: true
+    question: Let $A = \begin{pmatrix} 4 & 1 \\ 2 & 5 \end{pmatrix}$, with entries read modulo $m$. For which $m$ does $A$
+      have an inverse with entries modulo $m$?
+    options:
+    - $m = 5$
+    - $m = 6$
+    - $m = 7$
+    - $m = 9$
+    - $m = 25$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The determinant is $20 - 2 = 18$. It has an inverse modulo $m$ exactly if $18$ and $m$ have no common divisor
+      other than $\pm1$. This holds for $5$, $7$ and $25$. With $6$ and with $9$ the number $18$ has the divisor $3$ in
+      common.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInFive.lean
+      declaration: Arche.Drills.Items.OneInFive.invertible_modulo
+      scope: The matrix has an inverse modulo 5, 7 and 25, and none modulo 6 and 9. It is proved too that the determinant
+        is 18, and that for every m the matrix has an inverse modulo m exactly if 18 and m have no common divisor other
+        than 1 and -1.
+  - id: dev.lin.det.division.one-in-five/inverse-of-two-by-two
+    marks: {purpose: computing-an-inverse, capability: apply, about: [lin.exterior.adjugate, lin.volume.invertible], needs: [],
+      world: integer matrices, load: 1}
+    form: numbers
+    question: Find the inverse of $\begin{pmatrix} 5 & 7 \\ 3 & 4 \end{pmatrix}$.
+    rows:
+    - first row, first column
+    - first row, second column
+    - second row, first column
+    - second row, second column
+    answer:
+    - -4
+    - 7
+    - 3
+    - -5
+    explanation: The determinant is $20 - 21 = -1$, and its inverse is $-1$. So the inverse matrix is $-1$ times the adjugate,
+      $-\begin{pmatrix} 4 & -7 \\ -3 & 5 \end{pmatrix} = \begin{pmatrix} -4 & 7 \\ 3 & -5 \end{pmatrix}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInFive.lean
+      declaration: Arche.Drills.Items.OneInFive.inverse_of_two_by_two
+      scope: The matrix has exactly one inverse, with the rows (-4, 7) and (3, -5), over the integers and over every commutative
+        ring. It is proved too that the determinant is -1 and that the inverse is -1 times the adjugate given in the explanation.
+  - id: dev.lin.det.division.one-in-five/inverse-modulo-7
+    marks: {purpose: computing-an-inverse, capability: apply, about: [lin.exterior.adjugate, lin.volume.invertible], needs: [
+        remainders], world: matrices modulo m, load: 2}
+    form: numbers
+    question: Find the inverse of $\begin{pmatrix} 2 & 1 \\ 5 & 4 \end{pmatrix}$ modulo $7$. Give each entry as a number
+      from $0$ to $6$.
+    rows:
+    - first row, first column
+    - first row, second column
+    - second row, first column
+    - second row, second column
+    answer:
+    - 6
+    - 2
+    - 3
+    - 3
+    explanation: The determinant is $3$, and $3 \cdot 5 = 15 = 1$ modulo $7$. So the inverse is $5\begin{pmatrix} 4 & -1
+      \\ -5 & 2 \end{pmatrix} = \begin{pmatrix} 20 & -5 \\ -25 & 10 \end{pmatrix}$, and modulo $7$ this is $\begin{pmatrix}
+      6 & 2 \\ 3 & 3 \end{pmatrix}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInFive.lean
+      declaration: Arche.Drills.Items.OneInFive.inverse_modulo_7
+      scope: Among all choices of four numbers from 0 to 6, exactly 6, 2, 3, 3 give the inverse of the matrix modulo 7.
+        It is proved too that the determinant is 3, that 3 times 5 is 1 modulo 7, and that 5 times the adjugate is the matrix
+        of the explanation, with these remainders.
+- name: zero
+  title: Three kinds of matrices
+  show: 2
+  place: before "When vectors form a basis"
+  note: '*Which of three?* The determinant has an inverse, or something other than $0$ makes it $0$, or neither of the two.
+    First decide which elements of the ring are of which kind.'
+  items:
+  - id: dev.lin.det.division.one-in-five/injective-not-surjective
+    marks: {purpose: three-cases, capability: apply, about: [lin.volume.kernel, lin.exterior.false-injective-surjective],
+      needs: [], world: integer matrices, load: 1, belief: A square matrix that sends only 0 to 0 reaches everything.}
+    form: choice
+    many: true
+    question: Each matrix $A$ gives a map $x \mapsto Ax$ from $\mathbb{Z}^2$ to $\mathbb{Z}^2$, on columns of integers.
+      Which of these maps are injective and not surjective?
+    options:
+    - $\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 4 \\ 1 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+    answer:
+    - 0
+    - 3
+    explanation: The determinants are $2, 0, 1, 3, -1$. Over the integers the map is injective exactly if the determinant
+      is not $0$, and it is surjective exactly if the determinant is $1$ or $-1$. So $2$ and $3$ are the cases in question.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInFive.lean
+      declaration: Arche.Drills.Items.OneInFive.injective_not_surjective
+      scope: The first and the fourth matrix give maps on columns of integers that are injective and not surjective, the
+        other three do not. It is proved too that the determinants are 2, 0, 1, 3, -1, and that for integer matrices of
+        every size the map is injective exactly if the determinant is not 0, and surjective exactly if it is 1 or -1.
+  - id: dev.lin.det.division.one-in-five/modulo-no-third-case
+    marks: {purpose: three-cases, capability: explain, about: [lin.volume.kernel], needs: [remainders], world: matrices
+        modulo m, load: 2, belief: 'Whenever the determinant is not invertible, there may be an injective map that is not
+        surjective.'}
+    form: yesno
+    question: Let $m \ge 2$, and let $A$ be a square matrix with entries modulo $m$ whose determinant has no inverse modulo
+      $m$. Must there be a column $x \ne 0$ modulo $m$ with $Ax = 0$?
+    answer: true
+    explanation: 'Let $d$ be the determinant. It has a common divisor $g > 1$ with $m$. Then $r = \frac mg$ is not $0$ modulo
+      $m$, but $rd$ is a multiple of $m$. So $r \ne 0$ and $rd = 0$, and over every commutative ring a square matrix with
+      such an $r$ sends some column other than $0$ to $0$. One can also count: if the map were surjective, there would be
+      a matrix $B$ with $AB = 1$, and $\det B$ would be an inverse of $d$. So it is not surjective, and as there are only
+      finitely many columns, it is not injective.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInFive.lean
+      declaration: Arche.Drills.Items.OneInFive.modulo_no_third_case
+      scope: 'For every m at least 2 and every square matrix A of any size with entries modulo m whose determinant has no
+        inverse, there is a column x other than 0 with Ax = 0. Both arguments of the explanation are proved: the common
+        divisor g, the number m/g, and that some r other than 0 makes the determinant 0 exactly if there is such a column;
+        and that the map is surjective exactly if the determinant has an inverse, and is not injective if it is not surjective.'
+- name: bases
+  title: Bases and their kinds
+  show: 2
+  place: before the proof from memory
+  note: '*Which numbers are allowed as a volume?* For a basis it must be invertible, and that depends on the ring. For the
+    orientation of a real basis only the sign counts. What does an exchange of two vectors do to it, and what a change of
+    sign?'
+  items:
+  - id: dev.lin.det.division.one-in-five/bases-of-integer-pairs
+    marks: {purpose: recognising-a-basis, capability: apply, about: [lin.volume.units], needs: [], world: integer vectors,
+      load: 1, belief: Two independent vectors with integer coordinates are a basis of the integer pairs.}
+    form: choice
+    many: true
+    question: Which of these pairs are bases of $\mathbb{Z}^2$, so that every pair of integers is in exactly one way a combination
+      of them with integer coefficients?
+    options:
+    - $(2, 1), (1, 1)$
+    - $(2, 0), (0, 1)$
+    - $(3, 2), (4, 3)$
+    - $(1, 2), (2, 1)$
+    - $(1, 5), (0, -1)$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The determinants are $1, 2, 1, -3, -1$. A pair is a basis exactly if the determinant is invertible in $\mathbb{Z}$,
+      that is, $1$ or $-1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInFive.lean
+      declaration: Arche.Drills.Items.OneInFive.bases_of_integer_pairs
+      scope: The first, the third and the fifth pair are bases of the pairs of integers in the sense of the question, the
+        second and the fourth are not. It is proved too that the determinants are 1, 2, 1, -3, -1, and that any two vectors
+        with integer coordinates are a basis exactly if their determinant is 1 or -1.
+  - id: dev.lin.det.division.one-in-five/same-orientation
+    marks: {purpose: orientation, capability: apply, about: [lin.volume.units], needs: [], world: real space, load: 1, belief: Changing
+        the sign of all vectors keeps the orientation.}
+    form: choice
+    many: true
+    question: Let $b_1, b_2, b_3$ be a basis of a real space of dimension $3$. Two bases have the same orientation if the
+      determinant of the matrix that expresses one by the other is positive. Which of these have the same orientation as
+      $b_1, b_2, b_3$?
+    options:
+    - $b_2, b_3, b_1$
+    - $b_2, b_1, b_3$
+    - $-b_1, -b_2, -b_3$
+    - $-b_1, -b_2, b_3$
+    - $b_1 + b_2, b_2, b_3$
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: The first needs two exchanges, so the determinant is $1$. The second needs one, and it is $-1$. Three changes
+      of sign give $-1$, and two give $1$. Adding one vector to another does not change the determinant.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInFive.lean
+      declaration: Arche.Drills.Items.OneInFive.same_orientation
+      scope: For every basis b1, b2, b3 of every real space of dimension 3 the five triples are bases; the first, the fourth
+        and the fifth have the same orientation as b1, b2, b3, the second and the third have not. It is proved too that
+        the determinants are 1, -1, -1, 1, 1, that it does not matter which basis is expressed by the other, that an exchange
+        of two vectors changes the sign of the determinant, and that adding one vector to another does not change it.

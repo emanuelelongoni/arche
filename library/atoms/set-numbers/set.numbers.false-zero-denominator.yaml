@@ -1,0 +1,23 @@
+id: set.numbers.false-zero-denominator
+kind: refuted-claim
+cluster: set-numbers
+status: draft
+title: Zero may be allowed as a denominator
+gist: The relation that identifies fractions stops being transitive as soon as the pair of two zeros is admitted.
+body: |-
+  On the set of all pairs of integers the relation "$(a,b)\sim(c,d)$ if $ad=cb$" is an equivalence relation. So one may form its classes, and there is a number $\frac00$ and a number $\frac10$.
+
+  *Why it is tempting*
+
+  The relation is defined by a formula that makes sense for all pairs, and it is reflexive and symmetric.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.rationals
+  capability: recognise
+  reason: The definition excludes the denominator 0.
+parts:
+- id: why-it-is-tempting
+  title: Why it is tempting

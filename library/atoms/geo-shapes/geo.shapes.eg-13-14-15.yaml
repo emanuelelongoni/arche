@@ -1,0 +1,51 @@
+id: geo.shapes.eg-13-14-15
+kind: example
+cluster: geo-shapes
+status: draft
+title: The triangle with the sides thirteen, fourteen and fifteen
+gist: All the usual centres of one triangle are computed, and the two circles touch as the theorem says.
+body: |-
+  *The triangle*
+
+  Let $B=(0,0)$, $C=(14,0)$ and $A=(5,12)$. Then $|BC|=14$, $|AB|=\sqrt{25+144}=13$ and $|CA|=\sqrt{81+144}=15$. The area is $\frac12\cdot14\cdot12=84$.
+
+  *The centres*
+
+  - The centroid is $G=\left(\frac{19}3,4\right)$.
+  - The circumcentre is $O=\left(7,\frac{33}8\right)$. It has the distance $R=\frac{65}8$ from all corners: $49+\frac{1089}{64}=\frac{4225}{64}$ and $4+\left(\frac{63}8\right)^2=\frac{4225}{64}$.
+  - The orthocentre is $H=\left(5,\frac{15}4\right)$. It is on the altitude $x=5$ from $A$, and $(5,\frac{15}4)$ is perpendicular to $C-A=(9,-12)$, since $45-45=0$.
+  - The centre of the nine-point circle is $N=\left(6,\frac{63}{16}\right)$, the midpoint of $O$ and $H$. The radius is $\frac{65}{16}$.
+  - The incentre is $I=(6,4)$, and the inradius is $r=4$. The line $AB$ is $12x_1-5x_2=0$ and has the distance $\frac{72-20}{13}=4$ from $I$. The line $CA$ is $4x_1+3x_2=56$ and has the distance $\frac{56-24-12}5=4$.
+
+  *What one can see*
+
+  The points $O$, $G$, $N$, $H$ are on one line, and $H-O=3(G-O)$. The incentre is not on this line: at $x_1=6$ the line has the height $\frac{63}{16}$, and $I$ is higher by $\frac1{16}$.
+
+  This small number is a theorem. The distance $|NI|=\frac1{16}$ is $\frac R2-r=\frac{65}{16}-4$. So the circle around $I$ with the radius $4$ lies in the nine-point circle and touches it ([[geo.triangles.feuerbach]]). Both circles are almost the same in a drawing.
+
+  Also $|OI|^2=1+\frac1{64}=\frac{65}{64}$, and $R^2-2Rr=\frac{65}8\left(\frac{65}8-8\right)=\frac{65}{64}$, as [[geo.triangles.euler-distance]] says.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.centres
+  capability: read
+  reason: The names of the centres and circles are used.
+- atom: geo.plane.euler-line
+  capability: apply
+  reason: Three of the centres are tied by one equation.
+relations:
+- relation: example-of
+  target: geo.plane.euler-line
+  reason: The four points on the line have coordinates that can be checked by hand.
+- relation: example-of
+  target: geo.triangles.feuerbach
+  reason: The distance of two centres is the difference of two radii.
+parts:
+- id: the-triangle
+  title: The triangle
+- id: the-centres
+  title: The centres
+- id: what-one-can-see
+  title: What one can see

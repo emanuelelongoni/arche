@@ -1,0 +1,54 @@
+id: x.geo.shapes.twins.solution
+kind: solution
+cluster: geo-shapes
+status: draft
+title: The hinge opens past the right angle
+gist: Two positions with the same area have angles that add up to two right angles.
+body: |-
+  *The answer*
+
+  (a) The area is $12$ in both cases. (b) Exactly if $t$ and $t'$ lie strictly between $|a-b|$ and $a+b$ and $t^2+t'^2=2(a^2+b^2)$. (c) For $t=\sqrt{a^2+b^2}$, where the angle is right.
+
+  *The argument*
+
+  *Step 1.* The area $F$ satisfies $16F^2=4a^2b^2-(a^2+b^2-t^2)^2$. This is the formula of [[geo.plane.heron]] with the first two of its four factors multiplied and the last two multiplied.
+
+  *Step 2.* For $a=b=5$ the area is $12$ for $t=6$ and for $t=8$. We have $16F^2=2500-(50-t^2)^2$. For $t^2=36$ the bracket is $14$ and for $t^2=64$ it is $-14$. So $16F^2=2304$ and $F=12$ in both cases.
+
+  *Step 3.* Two different values $t,t'$ give the same area, not equal to $0$, if and only if both lie strictly between $|a-b|$ and $a+b$ and $t^2+t'^2=2(a^2+b^2)$. The rods form a triangle exactly for $|a-b|<t<a+b$. By the first step the areas agree exactly if $a^2+b^2-t^2=\pm(a^2+b^2-t'^2)$. The sign $+$ gives $t=t'$. The sign $-$ gives the equation. By the theorem of the cosine the number $a^2+b^2-t^2$ is $2ab$ times the cosine of the angle at the hinge. So the two angles add up to $180^\circ$.
+
+  *Step 4.* The area is largest exactly for $t^2=a^2+b^2$. By the first step it is largest where the square $(a^2+b^2-t^2)^2$ is smallest, and this square becomes $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.shapes.twins
+requires:
+- atom: geo.plane.heron
+  capability: apply
+  reason: The square of the area is a function of the squares of the sides.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The area $F$ satisfies $16F^2=4a^2b^2-(a^2+b^2-t^2)^2$.
+  title: The equation for the area
+- id: s2
+  output: For $a=b=5$ the area is $12$ for $t=6$ and for $t=8$.
+  title: The rods of length five
+  after:
+  - s1
+- id: s3
+  output: Two different values $t,t'$ give the same area, not equal to $0$, if and only if both lie strictly between
+    $|a-b|$ and $a+b$ and $t^2+t'^2=2(a^2+b^2)$.
+  title: The pairs
+  after:
+  - s1
+- id: s4
+  output: The area is largest exactly for $t^2=a^2+b^2$.
+  title: The largest area
+  after:
+  - s1

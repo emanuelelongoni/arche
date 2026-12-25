@@ -1,0 +1,75 @@
+id: geo.shapes.arcs.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Altitudes that bisect angles
+gist: Halving an arc is taking a square root, and the rule for perpendicular chords shows that three bisectors are
+  three altitudes.
+body: |-
+  *The argument*
+
+  *Step 1.* There are square roots $u,v,w$ of $a,b,c$ with $m_a=-vw$, $m_b=-wu$, $m_c=-uv$. The claim does not change if two of the letters are exchanged. So let $a=e^{i\alpha}$, $b=e^{i\beta}$, $c=e^{i\gamma}$ with $\alpha<\beta<\gamma<\alpha+2\pi$. Then
+  $$m_c=e^{i(\alpha+\beta)/2},\qquad m_a=e^{i(\beta+\gamma)/2},\qquad m_b=e^{i(\gamma+\alpha+2\pi)/2}=-e^{i(\gamma+\alpha)/2}.$$
+  Take $u=e^{i\alpha/2}$, $v=-e^{i\beta/2}$, $w=e^{i\gamma/2}$.
+
+  *Step 2.* The line $am_a$ bisects the angle at $a$, and in the same way at $b$ and $c$. The points $a$ and $m_a$ are on different arcs between $b$ and $c$, so the ray from $a$ through $m_a$ runs between the rays through $b$ and $c$. Let $\theta$ be the angle from the ray through $b$ to the ray through $m_a$ and $\theta'$ that from the ray through $m_a$ to the ray through $c$. Both have the same sign, and their absolute values are smaller than $\pi$. By [[geo.shapes.chords]] $e^{2i\theta}=\frac{m_a}b$ and $e^{2i\theta'}=\frac c{m_a}$. These are equal, because $m_a^2=bc$. So $\theta-\theta'$ is a multiple of $\pi$, and it is $0$.
+
+  *Step 3.* The lines $am_a$, $bm_b$, $cm_c$ are the altitudes of the triangle $m_am_bm_c$. By the first step $a\,m_a=-u^2vw$ and $m_bm_c=u^2vw$. By [[geo.shapes.chords]] the two chords are perpendicular. The other two cases differ only in the letters.
+
+  *Step 4.* We have $j=m_a+m_b+m_c=-(uv+vw+wu)$. The incentre is the common point of the three bisectors, by [[geo.triangles.centres]]. By the second and the third step it is the common point of the altitudes of $m_am_bm_c$. The circumcentre of this triangle is $0$, so by [[geo.plane.euler-line]] its orthocentre is $m_a+m_b+m_c$. This proves (a) and the first half of (c).
+
+  *Step 5.* The points $b,c,j$ and $j'=2m_a-j=uv+wu-vw$ have the same distance from $m_a$. We have $|m_a-j|=|uv+wu|=|v+w|$, $|m_a-b|=|vw+v^2|=|v+w|$ and $|m_a-c|=|vw+w^2|=|v+w|$. And $m_a$ is the midpoint of $j$ and $j'$.
+
+  *Step 6.* The point $j'$ is the excentre $j_a$. By the fifth step $b$ is on the circle that has the segment from $j$ to $j'$ as a diameter. We have $b\ne j$, because the incentre is inside the triangle. And $b\ne j'$: otherwise $m_a$ would be on the line $bj$, which is the line $bm_b$. This line meets the unit circle only in $b$ and $m_b$, but $m_a$ is neither. So the angle $j\,b\,j'$ is right. The line $bj$ bisects the angle of the triangle at $b$, so $bj'$ is the exterior bisector at $b$. In the same way $j'$ is on the exterior bisector at $c$. These two lines meet only in the excentre opposite $a$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.arcs
+requires:
+- atom: geo.shapes.chords
+  capability: apply
+  reason: It tells from products which chords are perpendicular and compares angles on the circle.
+- atom: geo.plane.euler-line
+  capability: apply
+  reason: With the circumcentre at zero the orthocentre is the sum of the corners.
+- atom: geo.triangles.centres
+  capability: apply
+  reason: The excentre opposite a corner is where the exterior bisectors at the two other corners meet.
+- atom: x.geo.motions.right-angle
+  capability: apply
+  reason: A point of the circle over a segment sees it at a right angle.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are square roots $u,v,w$ of $a,b,c$ with $m_a=-vw$, $m_b=-wu$, $m_c=-uv$.
+  title: Square roots with the right signs
+- id: s2
+  output: The line $am_a$ bisects the angle at $a$, and in the same way at $b$ and $c$.
+  title: Three bisectors
+- id: s3
+  output: The lines $am_a$, $bm_b$, $cm_c$ are the altitudes of the triangle $m_am_bm_c$.
+  title: Three altitudes
+  after:
+  - s1
+- id: s4
+  output: We have $j=m_a+m_b+m_c=-(uv+vw+wu)$.
+  title: The incentre is a sum
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The points $b,c,j$ and $j'=2m_a-j=uv+wu-vw$ have the same distance from $m_a$.
+  title: Four equal distances
+  after:
+  - s1
+  - s4
+- id: s6
+  output: The point $j'$ is the excentre $j_a$.
+  title: The excentre
+  after:
+  - s4
+  - s5

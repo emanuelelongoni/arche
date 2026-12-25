@@ -1,0 +1,49 @@
+id: x.geo.shapes.parallelogram.solution
+kind: solution
+cluster: geo-shapes
+status: draft
+title: The part with alternating signs
+gist: The round with squares leaves one unwanted part, and this part is absent exactly in parallelograms.
+body: |-
+  *The answer*
+
+  The centres always have the form $g+C\,i^j+D\,(-1)^j$, and $D=0$ says $z_0+z_2=z_1+z_3$.
+
+  *The argument*
+
+  Write $z_j=c_0+c_1i^j+c_2(-1)^j+c_3(-i)^j$.
+
+  *Step 1.* The centres of the squares are $w_j=c_0+C\,i^j+D\,(-1)^j$ with $C=c_1\frac{i+i}{1+i}$ and $D=c_2\frac{-1+i}{1+i}$. This is the round with $k=3$ of [[geo.shapes.polygons]], whose factors are $\frac{i^l+i}{1+i}$. For $l=3$ the factor is $0$.
+
+  *Step 2.* The points $w_0,\dots,w_3$ are the corners of a square in counterclockwise order, or all equal, exactly if $z$ is a parallelogram. They have this form exactly if $w_j=c+C'i^j$ for some numbers $c,C'$, and since the parts are unique, this means $D=0$, so $c_2=0$. We have $4c_2=z_0-z_1+z_2-z_3$. This is $0$ exactly if the diagonals have the same midpoint.
+
+  *Step 3.* For a parallelogram in counterclockwise order $C\ne0$. Otherwise $c_1=c_2=0$ and $z_j=c_0+c_3(-i)^j$. These are the corners of a square in clockwise order or all equal, against the assumption. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.shapes.parallelogram
+requires:
+- atom: geo.shapes.polygons
+  capability: apply
+  reason: It gives the factor by which a round multiplies each part.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The centres of the squares are $w_j=c_0+C\,i^j+D\,(-1)^j$ with $C=c_1\frac{i+i}{1+i}$ and $D=c_2\frac{-1+i}{1+i}$.
+  title: What is left after one round
+- id: s2
+  output: The points $w_0,\dots,w_3$ are the corners of a square in counterclockwise order, or all equal, exactly
+    if $z$ is a parallelogram.
+  title: The unwanted part
+  after:
+  - s1
+- id: s3
+  output: For a parallelogram in counterclockwise order $C\ne0$.
+  title: The square is not a point
+  after:
+  - s2

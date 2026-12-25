@@ -1,0 +1,36 @@
+id: geo.shapes.no-formula.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Even powers and one odd power
+gist: If one corner moves on a half circle, the incentre is a polynomial of first degree in a square root of it,
+  and a formula in the corner itself has only even powers of this root.
+body: |-
+  *The argument*
+
+  *Step 1.* For $b=1$, $c=-1$ and $a=u^2$ with $u=e^{it}$, $0<t<\frac\pi2$, the incentre is $(1+i)u-i$. The point $a$ is on the upper half of the circle. The midpoints of the arcs from $b$ to $a$ and from $a$ to $c$ are $u$ and $iu$, and the midpoint of the lower arc from $c$ to $b$ is $-i$. By [[geo.shapes.arcs]] the incentre is their sum.
+
+  *Step 2.* A polynomial $f$ as described does not exist. Suppose that there is one. Since $\bar a=u^{-2}$, the number $f(u^2,1,-1,u^{-2},1,-1)$ is a sum $\sum_kc_ku^{2k}$ over finitely many integers $k$, with coefficients that do not depend on $u$. By the first step
+  $$\sum_kc_ku^{2k}-(1+i)u+i=0$$
+  for infinitely many $u$. Multiply by a power $u^{2K}$ so that no negative exponents are left. This is a polynomial in $u$ with infinitely many zeros, so all its coefficients are $0$. But the coefficient of the odd power $u^{2K+1}$ is $-(1+i)$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.no-formula
+requires:
+- atom: geo.shapes.arcs
+  capability: apply
+  reason: The incentre is the sum of the midpoints of three arcs.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $b=1$, $c=-1$ and $a=u^2$ with $u=e^{it}$, $0<t<\frac\pi2$, the incentre is $(1+i)u-i$.
+  title: One corner moves
+- id: s2
+  output: A polynomial $f$ as described does not exist.
+  title: The powers do not agree
+  after:
+  - s1

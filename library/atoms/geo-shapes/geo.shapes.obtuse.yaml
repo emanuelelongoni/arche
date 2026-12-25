@@ -1,0 +1,23 @@
+id: geo.shapes.obtuse
+kind: statement
+cluster: geo-shapes
+status: draft
+title: How often is a triangle obtuse?
+gist: Three independent points of the plane with one and the same normal law form an obtuse triangle in three cases
+  out of four.
+body: |-
+  Let $a,b,c$ be three random points of the plane. Let their six coordinates be independent random variables with the normal distribution of mean $0$ and variance $1$. Then with probability $1$ the points $a,b,c$ are the corners of a triangle without a right angle, and
+  $$\mathbb P(\text{the triangle has an obtuse angle})=\frac34 .$$
+  Each corner has the obtuse angle with the probability $\frac14$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.gaussian.maxwell
+  capability: read
+  reason: The normal law is the one for which independent coordinates have no preferred direction.
+relations:
+- relation: illuminates
+  target: geo.shapes.sphere
+  reason: Each of the three caps there has a quarter of the area of the sphere.

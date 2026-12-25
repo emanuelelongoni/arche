@@ -1,0 +1,45 @@
+id: x.geo.shapes.four-orthocentres.solution
+kind: solution
+cluster: geo-shapes
+status: draft
+title: A half turn
+gist: Subtracting each point from the sum of all four is a half turn, and its centre is the common point that is
+  asked for.
+body: |-
+  *The answer*
+
+  Let $s=a+b+c+d$. (a) The half turn around $\frac s2$ carries $a,b,c,d$ to $h_a,h_b,h_c,h_d$. So the two figures are congruent. (b), (c) The common point is $\frac s2$.
+
+  *The argument*
+
+  *Step 1.* We have $h_a=s-a$, and in the same way for the other points. By [[geo.plane.euler-line]] $h_a=b+c+d$. The map $z\mapsto s-z$ is the half turn around $\frac s2$.
+
+  *Step 2.* If $a\ne h_a$, then the line through $a$ and $h_a$ contains $\frac s2$. By the first step $\frac s2$ is the midpoint of $a$ and $h_a$.
+
+  *Step 3.* The point $\frac s2$ is on the nine-point circle of $bcd$, and in the same way on the three others. By [[geo.plane.euler-line]] this circle has the centre $\frac{b+c+d}2$ and the radius $\frac R2$, where $R$ is the radius of the given circle. The distance of $\frac s2$ from this centre is $\left|\frac a2\right|=\frac R2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.shapes.four-orthocentres
+requires:
+- atom: geo.plane.euler-line
+  capability: apply
+  reason: It gives orthocentres and nine-point circles from the corners.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $h_a=s-a$, and in the same way for the other points.
+  title: The figure of the orthocentres
+- id: s2
+  output: If $a\ne h_a$, then the line through $a$ and $h_a$ contains $\frac s2$.
+  title: The four lines
+  after:
+  - s1
+- id: s3
+  output: The point $\frac s2$ is on the nine-point circle of $bcd$, and in the same way on the three others.
+  title: The four circles

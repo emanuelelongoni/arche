@@ -1,0 +1,63 @@
+id: geo.shapes.ellipse.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: A circle that is stretched, and a cubic without its square
+gist: The ellipse is the image of the circle in an equilateral triangle, and its foci and the zeros of the derivative
+  satisfy one and the same quadratic equation.
+body: |-
+  *The argument*
+
+  By part (c) of [[geo.shapes.parts]] $|Q|>|P|$, because the order is counterclockwise.
+
+  *Step 1.* The map $\varphi$ is an affine bijection with $\varphi(1)=a$, $\varphi(\omega)=b$, $\varphi(\omega^2)=c$. The values are those in part (a) of [[geo.shapes.parts]], since $\bar\omega=\omega^2$. The map $z\mapsto Qz+P\bar z$ is linear over the real numbers. If $Qz=-P\bar z$, then $|Q||z|=|P||z|$, so $z=0$. So it is bijective.
+
+  *Step 2.* The curve $E$ contains the midpoints of the sides, and its other points are inside the triangle. In the equilateral triangle $1,\omega,\omega^2$ the circle $|z|=\frac12$ contains the midpoints $-\frac12$, $-\frac12\omega$, $-\frac12\omega^2$ of the sides. All its other points are inside, because the side lines are the tangents at these points. By [[geo.affine.map-averages]] the map $\varphi$ carries midpoints to midpoints and the inside of the triangle to the inside.
+
+  *Step 3.* Part (b) holds. Let $Q=|Q|e^{i\sigma}$ and $P=|P|e^{i\tau}$, where $\tau$ is any number if $P=0$. Put $\kappa=\frac{\sigma+\tau}2$ and $\delta=\frac{\sigma-\tau}2$. For $z=\frac12e^{it}$ and $s=t+\delta$ we get
+  $$\varphi(z)-g=\tfrac12e^{i\kappa}\bigl(|Q|e^{is}+|P|e^{-is}\bigr)=e^{i\kappa}(A\cos s+iB\sin s)$$
+  with $A=\frac12(|Q|+|P|)$ and $B=\frac12(|Q|-|P|)>0$. With $t$ also $s$ runs through all angles. So $E$ is the ellipse with the half axes $A$ and $B$, turned by $\kappa$ and moved to $g$. By [[geo.conics.focal]] its foci are $g\pm\sqrt{A^2-B^2}\,e^{i\kappa}$. We have $A^2-B^2=|P||Q|$, and so the square of $\pm\sqrt{A^2-B^2}\,e^{i\kappa}$ is $|P||Q|e^{i(\sigma+\tau)}=PQ$. The two foci are equal exactly for $P=0$, since $Q\ne0$, and by [[geo.shapes.parts]] this means that the triangle is equilateral.
+
+  *Step 4.* Part (c) holds. The zeros of $f(g+z)$ are $r_0=Q+P$, $r_1=\omega Q+\omega^2P$ and $r_2=\omega^2Q+\omega P$. Their sum is $0$. The product of the last two is $Q^2+P^2+(\omega^2+\omega^4)PQ=Q^2+P^2-PQ$. So
+  $$r_0r_1r_2=(Q+P)(Q^2-PQ+P^2)=Q^3+P^3,$$
+  $$r_0r_1+r_1r_2+r_2r_0=r_1r_2+r_0(r_1+r_2)=r_1r_2-r_0^2=-3PQ .$$
+  This gives the coefficients of $f(g+z)$. Its derivative is $3z^2-3PQ$, and it is $0$ exactly for $z^2=PQ$. By the third step the zeros of $f'$ are the foci. $\blacksquare$
+
+  *Remarks*
+
+  *How a cubic equation is solved.* Read backwards, (c) solves the equation $z^3-3mz-n=0$. One looks for numbers $P,Q$ with $PQ=m$ and $P^3+Q^3=n$. Then $P^3$ and $Q^3$ are the two zeros of $t^2-nt+m^3$, and the solutions are $Q+P$, $\omega Q+\omega^2P$, $\omega^2Q+\omega P$. So the solutions of a cubic equation are found as a sum of two equilateral triangles.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.ellipse
+requires:
+- atom: geo.shapes.parts
+  capability: apply
+  reason: It gives the corners in terms of the two parts, and says which part is larger.
+- atom: geo.affine.map-averages
+  capability: apply
+  reason: Affine maps carry midpoints to midpoints and segments to segments.
+- atom: geo.conics.focal
+  capability: apply
+  reason: The foci of an ellipse with known half axes are known.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $\varphi$ is an affine bijection with $\varphi(1)=a$, $\varphi(\omega)=b$, $\varphi(\omega^2)=c$.
+  title: The affine map
+- id: s2
+  output: The curve $E$ contains the midpoints of the sides, and its other points are inside the triangle.
+  title: The points of the ellipse
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Axes and foci
+- id: s4
+  output: Part (c) holds.
+  title: The polynomial

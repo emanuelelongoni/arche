@@ -1,0 +1,23 @@
+id: geo.shapes.three-coins
+kind: statement
+cluster: geo-shapes
+status: draft
+title: Three equal circles through one point
+gist: If three circles of one radius share a point, then their three other meeting points lie on a fourth circle
+  of the same radius.
+body: |-
+  (a) Let $x,y,z$ be three different points of the plane with $|x|=|y|=|z|=R>0$. The circles of the radius $R$ around $x$, $y$ and $z$ pass through $0$. The circles around $x$ and $y$ have the common points $0$ and $x+y$ and no others, where $x+y=0$ means that they touch at $0$. The three points $x+y$, $y+z$, $z+x$ are different. They lie on the circle of the radius $R$ around $x+y+z$, and $0$ is the orthocentre of the triangle that they form.
+
+  (b) Let $A,B,C$ be the corners of a triangle without a right angle, and let $H$ be its orthocentre. Then each of the four points $A,B,C,H$ is the orthocentre of the triangle formed by the other three. The four triangles have the same circumradius and the same nine-point circle.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.euler-line
+  capability: compare
+  reason: With the circumcentre at zero the orthocentre is the sum of the corners.
+relations:
+- relation: illuminates
+  target: geo.plane.euler-line
+  reason: The figure of the three circles contains the triangle, its orthocentre and the circle through the midpoints.

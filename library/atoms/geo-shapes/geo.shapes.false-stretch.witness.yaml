@@ -1,0 +1,31 @@
+id: geo.shapes.false-stretch.witness
+kind: witness
+cluster: geo-shapes
+status: draft
+title: The centre of a circle that is stretched
+gist: In a triangle with a right angle one of the two points is the midpoint of the longest side, and the other
+  one is not.
+body: |-
+  *The triangle*
+
+  Let $A=(0,0)$, $B=(4,0)$ and $C=(0,3)$. The centroid is $\left(\frac43,1\right)$. The circumcentre is $\left(2,\frac32\right)$, because this point has the distance $\frac52$ from all three corners. The points are different.
+
+  *The mistake*
+
+  It is true that there is an affine bijection $f$ from an equilateral triangle to this one, and that it carries the centroid to the centroid, because affine maps respect averages. So it carries the common centre $z$ of the equilateral triangle to $\left(\frac43,1\right)$.
+
+  But a circumcentre is described by distances, and $f$ does not respect them. The circle through the corners goes to an ellipse through the corners, and $f(z)$ is the centre of this ellipse. The squares of the distances of $f(z)$ from $A,B,C$ are $\frac{25}9$, $\frac{73}9$ and $\frac{52}9$. So $f(z)$ is not the circumcentre.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: geo.shapes.false-stretch
+requires:
+- atom: geo.affine.map-averages
+  capability: apply
+  reason: Affine maps carry averages to averages.
+parts:
+- id: the-triangle
+  title: The triangle
+- id: the-mistake
+  title: The mistake

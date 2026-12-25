@@ -1,0 +1,46 @@
+id: geo.shapes.chords.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: On the unit circle the conjugate is the inverse
+gist: A direction is a complex number divided by its conjugate, and on the unit circle conjugates are inverses.
+body: |-
+  *The argument*
+
+  *Step 1.* If $x\ne y$ have the absolute value $1$, then $\frac{x-y}{\overline{x-y}}=-xy$. We have $\bar x=\frac1x$, so $\overline{x-y}=\frac1x-\frac1y=-\frac{x-y}{xy}$.
+
+  *Step 2.* The chords $xy$ and $zw$ have the same direction exactly for $xy=zw$, and are perpendicular exactly for $xy=-zw$. Let $q=\frac{x-y}{z-w}$. The directions are the same exactly if $q$ is real, that is, $\frac q{\bar q}=1$. They are perpendicular exactly if $q$ is a real multiple of $i$, that is, $\frac q{\bar q}=-1$. By the first step $\frac q{\bar q}=\frac{xy}{zw}$.
+
+  *Step 3.* If $\theta$ is an argument of $q=\frac{c-a}{b-a}$, then $e^{2i\theta}=\frac cb$. We have $q=|q|e^{i\theta}$, so $\frac q{\bar q}=e^{2i\theta}$. By the first step $\frac q{\bar q}=\frac{-ca}{-ba}=\frac cb$. And an argument of $\frac cb$ is the angle from $b$ to $c$, seen from $0$.
+
+  *Step 4.* In a triangle with the circumradius $R$ the side opposite to the angle $A$ has the length $2R\sin A$. By a change of scale let $R=1$, with the circumcentre $0$ and the corners $a,b,c$. The angle $A$ is $\theta$ or $-\theta$ for an argument $\theta$ of $\frac{c-a}{b-a}$. By the third step
+  $$|c-b|^2=\left|\tfrac cb-1\right|^2=2-2\cos2\theta=4\sin^2A,$$
+  and $\sin A>0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.chords
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x\ne y$ have the absolute value $1$, then $\frac{x-y}{\overline{x-y}}=-xy$.
+  title: The direction of a chord
+- id: s2
+  output: The chords $xy$ and $zw$ have the same direction exactly for $xy=zw$, and are perpendicular exactly for
+    $xy=-zw$.
+  title: Parallel and perpendicular
+  after:
+  - s1
+- id: s3
+  output: If $\theta$ is an argument of $q=\frac{c-a}{b-a}$, then $e^{2i\theta}=\frac cb$.
+  title: The angle on the circle
+  after:
+  - s1
+- id: s4
+  output: In a triangle with the circumradius $R$ the side opposite to the angle $A$ has the length $2R\sin A$.
+  title: The length of a side
+  after:
+  - s3

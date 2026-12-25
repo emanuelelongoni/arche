@@ -1,0 +1,52 @@
+id: geo.shapes.sphere.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Two numbers up to a common factor
+gist: A shift changes only the mean, a turn with an enlargement multiplies both parts by one number, and a pair
+  up to a common factor is a point of a sphere.
+body: |-
+  *The argument*
+
+  Let $N=|Q|^2+|P|^2$. By part (a) of [[geo.shapes.parts]] $N=0$ only for $a=b=c$, so $N>0$ here.
+
+  *Step 1.* We have $|\zeta|^2+h^2=1$. This is $4|Q|^2|P|^2+(|Q|^2-|P|^2)^2=N^2$.
+
+  *Step 2.* Two triples have the same point exactly if one arises from the other by $z\mapsto\lambda z+\mu$ with $\lambda\ne0$, and every point of the sphere occurs. The map $z\mapsto\lambda z+\mu$ replaces $Q,P$ by $\lambda Q,\lambda P$, and by part (a) of [[geo.shapes.parts]] any two triples with proportional pairs $(Q,P)$ arise in this way. So we have to show that $(\zeta,h)$ determines $(Q,P)$ up to a common factor. We have $1+h=\frac{2|Q|^2}N$. If $h=-1$, then $Q=0$, and all pairs $(0,P)$ with $P\ne0$ are proportional. If $h>-1$, then $Q\ne0$ and $\frac{\bar P}{\bar Q}=\frac{2Q\bar P}{2|Q|^2}=\frac\zeta{1+h}$, so the ratio $\frac PQ$ is known. Conversely let a point of the sphere with $h>-1$ be given. Take $Q=1$ and $P=\frac{\bar\zeta}{1+h}$. Then $|P|^2=\frac{1-h^2}{(1+h)^2}=\frac{1-h}{1+h}$ and $N=\frac2{1+h}$, and the point of this pair is $(\zeta,h)$. For $h=-1$ take $Q=0$, $P=1$.
+
+  *Step 3.* Parts (b) and (c) hold. By [[geo.shapes.parts]] $x+y+z=9N$ and $F=\frac{3\sqrt3}4(|Q|^2-|P|^2)$. This gives (b): $\frac{4\sqrt3F}{x+y+z}=\frac{9(|Q|^2-|P|^2)}{9N}$. The proof there shows $x=3(N-2\operatorname{Re}(Q\bar P))=3N(1-\operatorname{Re}\zeta)$, and in the same way for $y$ and $z$ with $\omega^2\zeta$ and $\omega\zeta$. This gives (c).
+
+  *Step 4.* Part (d) holds. The mirror image $(\bar a,\bar b,\bar c)$ has the parts $\bar P$ in the place of $Q$ and $\bar Q$ in the place of $P$, by the definitions. So $\zeta$ stays and $h$ changes its sign. For $(b,c,a)$ the parts are $\omega Q$ and $\omega^2P$, so $\zeta$ is multiplied by $\omega\cdot\overline{\omega^2}=\omega^2$, a turn by $240^\circ$. For $(a,c,b)$ the parts $Q$ and $P$ change places, so $\zeta$ becomes $\bar\zeta$ and $h$ becomes $-h$. This is the half turn about the axis through the points $\zeta=\pm1$.
+
+  *Step 5.* Part (e) holds. We have $x\ge y+z$ exactly for $\frac x{x+y+z}\ge\frac12$, and by (c) this is $\operatorname{Re}\zeta\le-\frac12$. By a theorem of Archimedes the part of the unit sphere between two parallel planes that meet it has the area $2\pi$ times their distance. Here the distance is $\frac12$, from $-1$ to $-\frac12$. So the cap has the area $\pi$, a quarter of $4\pi$. A common point of the caps for $a$ and $b$ satisfies $x\ge y+z$ and $y\ge z+x$. So $z\le0$, hence $z=0$ and $x=y$. This is the shape of the triples with $a=b\ne c$, which is one point, and it is on the equator. In the same way for the other pairs. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.sphere
+requires:
+- atom: geo.shapes.parts
+  capability: apply
+  reason: It gives the sum of the squares of the sides and the area in terms of the two parts.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|\zeta|^2+h^2=1$.
+  title: The point of the sphere
+- id: s2
+  output: Two triples have the same point exactly if one arises from the other by $z\mapsto\lambda z+\mu$ with $\lambda\ne0$,
+    and every point of the sphere occurs.
+  title: Same point, same shape
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: Area and sides
+- id: s4
+  output: Part (d) holds.
+  title: Names and mirrors
+- id: s5
+  output: Part (e) holds.
+  title: Right and obtuse angles
+  after:
+  - s3

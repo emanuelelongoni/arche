@@ -1,0 +1,70 @@
+id: geo.shapes.obtuse.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Compare a median with half a side
+gist: The angle at a corner is obtuse if the corner lies inside the circle over the opposite side, and this compares
+  two independent lengths.
+body: |-
+  *The argument*
+
+  *Step 1.* The angle at $a$ is obtuse if and only if $|2a-b-c|<|b-c|$, for $a,b,c$ not on one line. We have
+  $$|2a-b-c|^2-|b-c|^2=4\langle a-b,a-c\rangle,$$
+  because $2a-b-c=(a-b)+(a-c)$ and $b-c=(a-c)-(a-b)$. The inner product is negative exactly if the angle is obtuse.
+
+  *Step 2.* The arrows $U=\frac{2a-b-c}{\sqrt6}$ and $V=\frac{b-c}{\sqrt2}$ are independent, and their four coordinates are independent and normal with mean $0$ and variance $1$. The three rows $\frac1{\sqrt3}(1,1,1)$, $\frac1{\sqrt6}(2,-1,-1)$, $\frac1{\sqrt2}(0,1,-1)$ form an orthogonal matrix. Apply it to the first coordinates of $a,b,c$ and to the second ones. By [[prob.gaussian.maxwell]] the six new coordinates are again independent and normal, with the same variance. Four of them are the coordinates of $U$ and $V$.
+
+  *Step 3.* For $t\ge0$ we have $\mathbb P(|U|^2>t)=e^{-t/2}$, and the same for $V$. In polar coordinates
+  $$\mathbb P(|U|^2>t)=\frac1{2\pi}\int_0^{2\pi}\int_{\sqrt t}^\infty e^{-s^2/2}\,s\,ds\,d\varphi=e^{-t/2}.$$
+  So $|U|^2$ has the density $\frac12e^{-t/2}$ for $t>0$.
+
+  *Step 4.* The angle at $a$ is obtuse with the probability $\frac14$. By the first two steps this is the event $\sqrt6\,|U|<\sqrt2\,|V|$, that is, $|V|^2>3|U|^2$. As $U$ and $V$ are independent, its probability is
+  $$\int_0^\infty\tfrac12e^{-t/2}\,e^{-3t/2}\,dt=\tfrac12\cdot\tfrac12=\tfrac14 .$$
+
+  *Step 5.* The triangle is obtuse with the probability $\frac34$. The three points are on one line with probability $0$, because a line through $a$ and $b$ has the area $0$. For the same reason a right angle at $a$, which means $|V|^2=3|U|^2$, has probability $0$. A triangle has at most one obtuse angle. So the three events for $a$, $b$ and $c$ exclude each other, and by symmetry each has the probability $\frac14$. $\blacksquare$
+
+  *Remarks*
+
+  *On the sphere of shapes.* With the parts of [[geo.shapes.parts]] we have $2a-b-c=3(Q+P)$ and $b-c=i\sqrt3\,(Q-P)$. The point of [[geo.shapes.sphere]] that belongs to a random triangle has no preferred place on the sphere. So the probability of an obtuse angle at $a$ is the part of the sphere that its cap takes, a quarter.
+
+  *The choice of the law.* The answer depends on how the points are chosen, and there is no choice of three points in the plane that treats all places alike. The normal law treats all directions alike, also in the six-dimensional space of all triples.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.obtuse
+requires:
+- atom: prob.gaussian.maxwell
+  capability: apply
+  reason: An orthogonal change of coordinates keeps the coordinates independent and normal.
+- atom: x.geo.motions.right-angle
+  capability: apply
+  reason: The points that see a segment at a right angle lie on the sphere around its midpoint.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The angle at $a$ is obtuse if and only if $|2a-b-c|<|b-c|$, for $a,b,c$ not on one line.
+  title: The circle over the opposite side
+- id: s2
+  output: The arrows $U=\frac{2a-b-c}{\sqrt6}$ and $V=\frac{b-c}{\sqrt2}$ are independent, and their four coordinates
+    are independent and normal with mean $0$ and variance $1$.
+  title: Two independent arrows
+- id: s3
+  output: For $t\ge0$ we have $\mathbb P(|U|^2>t)=e^{-t/2}$, and the same for $V$.
+  title: The square of a random length
+- id: s4
+  output: The angle at $a$ is obtuse with the probability $\frac14$.
+  title: One corner
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The triangle is obtuse with the probability $\frac34$.
+  title: Three corners
+  after:
+  - s4

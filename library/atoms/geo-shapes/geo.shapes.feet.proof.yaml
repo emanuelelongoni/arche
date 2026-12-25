@@ -1,0 +1,67 @@
+id: geo.shapes.feet.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: One formula for the difference of two feet
+gist: The difference of two feet factors into a side of the triangle and a number whose size is the distance to
+  a corner.
+body: |-
+  *The argument*
+
+  Choose the scale so that $R=1$, and let the circumcentre be the origin of the complex plane. By [[geo.triangles.pedal.proof]] the feet are
+  $$d=\tfrac12(p+b+c-bc\bar p),\qquad e=\tfrac12(p+c+a-ca\bar p),\qquad f=\tfrac12(p+a+b-ab\bar p).$$
+
+  *Step 1.* Part (a) holds. We have $e-d=\frac12(a-b)(1-c\bar p)$. Since $c\bar c=1$, $|1-c\bar p|=|c(\bar c-\bar p)|=|c-p|$. So $|DE|=\frac12|AB|\cdot|PC|$. The other two follow by exchanging the letters. In general all lengths are divided by $R$ first, and this gives the factor $\frac1{2R}$.
+
+  *Step 2.* Part (b) holds. By the first step the three products are $2R$ times the distances between the points $D,E,F$. For three points each distance is at most the sum of the two others, and one is equal to the sum exactly if the points are on one line. By [[geo.triangles.pedal]] this happens exactly if $P$ is on the circumcircle.
+
+  *Step 3.* Part (c) holds. In the same way as in the first step $f-d=\frac12(a-c)(1-b\bar p)$, and this is not $0$ for $p\ne b$. By the rule $\bar a=\frac1a$,
+  $$\overline{\left(\frac{a-b}{a-c}\right)}=\frac{\frac1a-\frac1b}{\frac1a-\frac1c}=\frac{(a-b)\,c}{(a-c)\,b},\qquad\overline{\left(\frac{1-c\bar p}{1-b\bar p}\right)}=\frac{1-\frac pc}{1-\frac pb}=\frac{(c-p)\,b}{(b-p)\,c} .$$
+  The product of the two is the claim.
+
+  *Step 4.* Part (d) holds. Let $n$ be the unit vector from $A$ towards $B$, and let $\alpha$ and $\beta$ be the angles of the triangle at $A$ and $B$. The arrow from $P$ to $D$ is $0$ or perpendicular to $BC$, it points away from the triangle, and it has the length $x$. So its inner product with $n$ is $x\sin\beta$. The arrow from $P$ to $E$ is $0$ or perpendicular to $CA$ and has the length $y$, and its inner product with $n$ is $-y\sin\alpha$. So
+  $$|DE|\ge\langle D-E,n\rangle=x\sin\beta+y\sin\alpha .$$
+  Multiply by $2R$. By the first step the left side becomes $|AB|\cdot|PC|$. By [[geo.shapes.chords]] $2R\sin\beta=|CA|$ and $2R\sin\alpha=|BC|$. $\blacksquare$
+
+  *Remarks*
+
+  *Equilateral triangles.* If the triangle is equilateral, the weights are equal. So for every point $P$ three sticks of the lengths $|PA|$, $|PB|$, $|PC|$ can be put together to a triangle, unless $P$ is on the circumcircle, where the longest is as long as the two others together.
+
+  *A cross ratio.* The right side in (c) is a cross ratio of the four points. So the shape of the triangle $DEF$ does not change if a map that keeps cross ratios is applied to all four points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.feet
+requires:
+- atom: geo.triangles.pedal
+  capability: apply
+  reason: The feet are on one line exactly if the point is on the circumcircle.
+- atom: geo.triangles.pedal.proof
+  capability: apply
+  reason: It gives the feet as complex numbers.
+- atom: geo.shapes.chords
+  capability: apply
+  reason: A side is the diameter times the sine of the opposite angle.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The sides of the triangle of the feet
+- id: s2
+  output: Part (b) holds.
+  title: The triangle inequality
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The shape
+- id: s4
+  output: Part (d) holds.
+  title: A side is not shorter than its shadow
+  after:
+  - s1

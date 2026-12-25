@@ -1,0 +1,54 @@
+id: geo.shapes.incentre-line.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: A condition that factors
+gist: That three points are on one line becomes an equation between symmetric functions of square roots, and it
+  splits into one factor for each pair of sides.
+body: |-
+  *The argument*
+
+  *Step 1.* If two sides are equal, then $I$ is on the line $OH$. By [[geo.shapes.centre-symmetry]] $O$, $H$ and $I$ lie on the axis of the triangle. As the triangle is not equilateral, $O\ne H$, so this axis is the line $OH$.
+
+  *Step 2.* If $O=0$, the circumradius is $1$, and $u,v,w$ are the square roots of the corners in [[geo.shapes.arcs]], then $I$ is on the line $OH$ exactly if $e_1^3e_3=e_2^3$, where $e_1=u+v+w$, $e_2=uv+vw+wu$, $e_3=uvw$. We have $I=-e_2$. By [[geo.plane.euler-line]] the midpoint of $O$ and $H$ is
+  $$n=\frac{u^2+v^2+w^2}2=\frac{e_1^2}2-e_2 ,$$
+  so $n-I=\frac{e_1^2}2$. By [[geo.triangles.euler-distance]] $I\ne0$. Since $\bar u=\frac1u$ and so on, $\overline{e_1}=\frac{e_2}{e_3}$ and $\overline{e_2}=\frac{e_1}{e_3}$. So $e_1\ne0$ too. The line $OH$ is the line through $0$ and $n$, and $n\neq0$. So $I$ is on it exactly if $0$, $I$, $n$ are on one line, that is, if $\frac{e_2}{e_1^2}$ is real. The conjugate of this number is $\frac{e_1}{e_3}\cdot\frac{e_3^2}{e_2^2}=\frac{e_1e_3}{e_2^2}$. The two are equal exactly for $e_2^3=e_1^3e_3$.
+
+  *Step 3.* If $I$ is on the line $OH$, then two sides are equal. We have the identity
+  $$e_1^3e_3-e_2^3=(u^2-vw)(v^2-wu)(w^2-uv).$$
+  So by the second step one factor is $0$, say $u^2=vw$. Then $a^2=bc$, so $\frac ab=\frac ca$, and
+  $$|a-b|=\left|\tfrac ab-1\right|=\left|\tfrac ca-1\right|=|c-a| .\qquad\blacksquare$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.incentre-line
+requires:
+- atom: geo.shapes.arcs
+  capability: apply
+  reason: It gives the incentre in terms of three square roots.
+- atom: geo.plane.euler-line
+  capability: apply
+  reason: It gives the centre of the nine-point circle, a point of the Euler line.
+- atom: geo.triangles.euler-distance
+  capability: apply
+  reason: The incentre is the circumcentre only in equilateral triangles.
+- atom: geo.shapes.centre-symmetry
+  capability: apply
+  reason: All centres of an isosceles triangle lie on its axis.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If two sides are equal, then $I$ is on the line $OH$.
+  title: Isosceles triangles
+- id: s2
+  output: If $O=0$, the circumradius is $1$, and $u,v,w$ are the square roots of the corners in [[geo.shapes.arcs]],
+    then $I$ is on the line $OH$ exactly if $e_1^3e_3=e_2^3$, where $e_1=u+v+w$, $e_2=uv+vw+wu$, $e_3=uvw$.
+  title: The condition as an equation
+- id: s3
+  output: If $I$ is on the line $OH$, then two sides are equal.
+  title: The factors
+  after:
+  - s2

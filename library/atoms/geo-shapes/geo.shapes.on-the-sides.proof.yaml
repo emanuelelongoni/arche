@@ -1,0 +1,48 @@
+id: geo.shapes.on-the-sides.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Go once around the triangle
+gist: The three turns lead a corner around the triangle and back to its place, and a shift with a fixed point does
+  nothing.
+body: |-
+  *The argument*
+
+  Let $\rho_P,\rho_Q,\rho_R$ be the three turns.
+
+  *Step 1.* We have $\rho_P\circ\rho_Q\circ\rho_R=\mathrm{id}$. The product $\rho_Q\circ\rho_R\circ\rho_P$ carries $C$ to $B$, then to $A$, then to $C$. Its angles add up to $2\pi$, so it is a shift. A shift with a fixed point is the identity. So $\rho_Q\circ\rho_R$ is the inverse of $\rho_P$, and $\rho_P\circ\rho_Q\circ\rho_R=\mathrm{id}$ too.
+
+  *Step 2.* The points $P,Q,R$ are not all equal. If they were equal, then $A,B,C$ would lie on a circle around $P$, and one would come counterclockwise from $C$ to $B$, from $B$ to $A$ and from $A$ to $C$ in one full turn. So $C,B,A$ would be in counterclockwise order, against the assumption.
+
+  *Step 3.* The points $P,Q,R$ are in counterclockwise order the corners of a triangle with the angles $\alpha,\beta,\gamma$. This follows from the first two steps and [[geo.shapes.three-turns]]. $\blacksquare$
+
+  *Remarks*
+
+  If $2\alpha<\pi$, then $P$ is on the other side of $BC$ than $A$. For $2\alpha=\pi$ it is the midpoint of $BC$. For $2\alpha>\pi$ it is on the same side as $A$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.on-the-sides
+requires:
+- atom: geo.shapes.three-turns
+  capability: apply
+  reason: Three turns with the right sum of angles that cancel have centres with known angles.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\rho_P\circ\rho_Q\circ\rho_R=\mathrm{id}$.
+  title: The turns cancel
+- id: s2
+  output: The points $P,Q,R$ are not all equal.
+  title: The three tips are not the same point
+- id: s3
+  output: The points $P,Q,R$ are in counterclockwise order the corners of a triangle with the angles $\alpha,\beta,\gamma$.
+  title: The angles
+  after:
+  - s1
+  - s2

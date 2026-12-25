@@ -1,0 +1,58 @@
+id: geo.shapes.three-turns.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Six mirrors, two and two the same
+gist: Each turn is made of the mirrors in two sides of the triangle, and in the product equal mirrors stand next
+  to each other.
+body: |-
+  *The argument*
+
+  Let $s_\ell$ be the reflection in the line $\ell$. If a line $\ell'$ arises from $\ell$ by a counterclockwise turn by $\theta$ about a common point, then $s_{\ell'}\circ s_\ell$ is the counterclockwise turn by $2\theta$ about this point.
+
+  *Step 1.* If $p,q,r$ are in counterclockwise order the corners of a triangle with the angles $\alpha,\beta,\gamma$, then $\rho_p\circ\rho_q\circ\rho_r=\mathrm{id}$. The line $rp$ arises from the line $pq$ by the turn by $\alpha$ about $p$. So $\rho_p=s_{rp}\circ s_{pq}$. In the same way $\rho_q=s_{pq}\circ s_{qr}$ and $\rho_r=s_{qr}\circ s_{rp}$. In the product
+  $$s_{rp}\circ s_{pq}\circ s_{pq}\circ s_{qr}\circ s_{qr}\circ s_{rp}$$
+  everything cancels, because a reflection done twice is the identity.
+
+  *Step 2.* If $p=q=r$, the product is the identity, and if it is the identity and $p=q$, then $r=p$. Turns about one point add their angles, and $2\alpha+2\beta+2\gamma=2\pi$. This gives the first claim. For the second, $\rho_p\circ\rho_q$ is the turn about $p$ by $2\alpha+2\beta=2\pi-2\gamma$. This is not a multiple of $2\pi$, so $p$ is its only fixed point. It is the inverse of $\rho_r$, which fixes $r$. So $r=p$.
+
+  *Step 3.* If the product is the identity and $p\ne q$, then $p,q,r$ are in counterclockwise order the corners of a triangle with the angles $\alpha,\beta,\gamma$. As $\alpha+\beta<\pi$, there is a point $r'$ such that $p,q,r'$ is a triangle in counterclockwise order with the angles $\alpha$ at $p$ and $\beta$ at $q$. Its third angle is $\gamma$. By the first step the turn about $r'$ by $2\gamma$ is the inverse of $\rho_p\circ\rho_q$, and so is $\rho_r$. So the two turns are equal, and so are their only fixed points: $r=r'$. $\blacksquare$
+
+  *Remarks*
+
+  The first step uses only reflections in three lines and the angles between them. So it holds for triangles on a sphere and in the hyperbolic plane as well. There the angles do not add up to $\pi$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.three-turns
+requires:
+- atom: x.geo.motions.two-mirrors
+  capability: apply
+  reason: Two reflections in lines through a point give the turn by twice the angle between the lines.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $p,q,r$ are in counterclockwise order the corners of a triangle with the angles $\alpha,\beta,\gamma$,
+    then $\rho_p\circ\rho_q\circ\rho_r=\mathrm{id}$.
+  title: Turns about the corners cancel
+- id: s2
+  output: If $p=q=r$, the product is the identity, and if it is the identity and $p=q$, then $r=p$.
+  title: Two of the points are equal
+- id: s3
+  output: If the product is the identity and $p\ne q$, then $p,q,r$ are in counterclockwise order the corners of
+    a triangle with the angles $\alpha,\beta,\gamma$.
+  title: The points are the corners
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\alpha+\beta+\gamma=\pi$
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: Otherwise the product is a turn by an angle that is not a multiple of a full turn, and it is not the identity.

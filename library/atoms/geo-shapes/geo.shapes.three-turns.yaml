@@ -1,0 +1,23 @@
+id: geo.shapes.three-turns
+kind: statement
+cluster: geo-shapes
+status: draft
+title: Three turns that cancel
+gist: Three turns about three points undo each other exactly if the points form a triangle whose angles are half
+  the angles of the turns.
+body: |-
+  Let $\alpha,\beta,\gamma>0$ with $\alpha+\beta+\gamma=\pi$. Let $p,q,r$ be points of the plane, and let $\rho_p$, $\rho_q$, $\rho_r$ be the counterclockwise turns about $p$ by $2\alpha$, about $q$ by $2\beta$ and about $r$ by $2\gamma$. Then
+  $$\rho_p\circ\rho_q\circ\rho_r=\mathrm{id}$$
+  if and only if either $p=q=r$, or $p,q,r$ are in counterclockwise order the corners of a triangle with the angles $\alpha$ at $p$, $\beta$ at $q$ and $\gamma$ at $r$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.motions.isometry
+  capability: read
+  reason: Turns are maps that keep distances and are composed as maps.
+relations:
+- relation: illuminates
+  target: geo.plane.napoleon
+  reason: For three turns by a third of a full turn the triangle has three angles of sixty degrees.

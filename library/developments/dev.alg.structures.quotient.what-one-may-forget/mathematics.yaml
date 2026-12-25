@@ -1,0 +1,121 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    For the natural numbers written in decimal: the last digit of a sum and of a product depends only on the last digits of the two numbers; 735914 * 208653 ends
+    in 2; the first digit of a product does not depend only on the first digits (70 * 20 = 1400, 79 * 29 = 2291); the number of digits of a sum does not depend only
+    on the numbers of digits (1 + 1, 5 + 5); the number of digits of the larger of two numbers is the larger of the two numbers of digits (0 has one digit).
+  lean:
+    path: lean/Arche/Developments/WhatOneMayForget/Claim1.lean
+    declaration: Arche.Developments.WhatOneMayForget.Claim1.certificate
+    scope: All parts of the claim, with the digits taken from the way a number is written in decimal and 0 written with one digit. That a value depends only on two
+      others means that some rule gives it from them; for the last digit the rule is stated, for the first digit of a product and the number of digits of a sum it
+      is proved that there is none.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"One place at a time", the four heaps and the pause'
+  claim: >-
+    On Z/12 with addition the relation "the difference is a multiple of 4" is a congruence (for +, change of sign and 0) with four classes of three elements. The
+    relation with the classes {0,...,5} and {6,...,11} does not respect addition: 1 and 4 are related, 1 + 4 = 5 and 4 + 4 = 8 are not.
+  lean:
+    path: lean/Arche/Developments/WhatOneMayForget/Claim2.lean
+    declaration: Arche.Developments.WhatOneMayForget.Claim2.certificate
+    scope: 'All parts of the claim: the four classes are listed, and each has three elements. Also proved: adding the same hour to two hours leaves their difference
+      as it was, the classes of morning and afternoon have six elements each, and no addition of these two classes satisfies [a] + [b] = [a + b].'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"One heap that knows all the others", the list'
+  claim: >-
+    For a group the classes of e of congruences are exactly the normal subgroups; for a ring with 1 (not necessarily commutative) the classes of 0 are exactly the
+    two-sided ideals; for a vector space the classes of 0 are exactly the subspaces. In a ring with 1 a congruence with 1 ~ 0 relates all elements.
+  lean:
+    path: lean/Arche/Developments/WhatOneMayForget/Claim3.lean
+    declaration: Arche.Developments.WhatOneMayForget.Claim3.certificate
+    scope: 'All parts of the claim, for every group, every ring with 1, commutative or not, and every vector space over a field. An ideal is described as in the note
+      of the page: it contains 0, is closed under + and change of sign, and contains rx and xr with every x.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Where no heap knows the others", the number of digits'
+  claim: >-
+    On the natural numbers with the operation "the larger of two numbers", the relation "same number of digits" is a congruence; its classes have 10, 90, 900, ...,
+    that is 9 * 10^(k-1) elements for k >= 2 digits. The relation with the two classes {0,...,9} and all other numbers is also a congruence for this operation, and
+    has the same class of 0. On the integers "the difference is a multiple of 10" is a congruence for +, change of sign and 0.
+  lean:
+    path: lean/Arche/Developments/WhatOneMayForget/Claim4.lean
+    declaration: Arche.Developments.WhatOneMayForget.Claim4.certificate
+    scope: 'All parts of the claim. The congruence property is derived, as on the page, from the fact that the number of digits never falls when the number grows.
+      Also proved: the two congruences are different, and each class on the integers is the class of 0 moved along. That nobody can guess the other heaps from the
+      first is covered only in this sense, that two different congruences share it.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Where no heap knows the others", why the proof for groups breaks'
+  claim: >-
+    In a lattice let c be an element. If the map x -> x meet c is injective, then x meet c = x for all x. The same holds for x -> x join c. (For x and x meet c are
+    sent to the same element.) If in a group a congruence relates two different elements, then every element is related to some other one; on the chain 0 < 1 < 2
+    the congruence with classes {0}, {1,2} relates 1 to 2 and 0 to no other element.
+  lean:
+    path: lean/Arche/Developments/WhatOneMayForget/Claim5.lean
+    declaration: Arche.Developments.WhatOneMayForget.Claim5.certificate
+    scope: All parts of the claim, for every lattice, and for every group, also with further keys beside those of the group. The sentence of the page that the keys
+      of a lattice offer no operation that moves something and can be undone is proved for the maps x -> x meet c and x -> x join c only.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"One class is enough, from memory"'
+  claim: >-
+    Two congruences on the same ring (indeed on any algebra with the operations of a group among its own) with the same class of the neutral element are equal; the
+    proof uses only +, the change of sign and 0.
+  lean:
+    path: lean/Arche/Developments/WhatOneMayForget/Claim6.lean
+    declaration: Arche.Developments.WhatOneMayForget.Claim6.certificate
+    scope: 'All parts of the claim, for every ring with 1 and for every algebra whose keys include product, inverse and neutral element of a group. That the proof
+      uses only +, the change of sign and 0 is proved in this form: the statement holds for any two equivalence relations on an additive group that respect +.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: Problem "Corner, edge, inside"
+  claim: >-
+    Let T be the set of triples (a,b,c) of real numbers >= 0 with sum 1, with the operations m_t(P,Q) = (1-t)P + tQ for 0 < t < 1. Let S(P) be the set of places with
+    positive entry. Then S(P) is non-empty, S(m_t(P,Q)) = S(P) union S(Q), every non-empty subset of the three places occurs, so the relation S(P) = S(Q) is a congruence
+    with seven classes. The classes of the three corners have one element each and the other four are infinite. For the corners A and B the class of m_t(A,B) is that
+    with S = {A,B}, for every t.
+  lean:
+    path: lean/Arche/Developments/WhatOneMayForget/Claim7.lean
+    declaration: Arche.Developments.WhatOneMayForget.Claim7.certificate
+    scope: 'All parts of the claim, for triples of real numbers. Also proved: S is a homomorphism onto the non-empty sets of places with the union for every key,
+      and in the quotient m_t of the classes of A and B is the class with S = {A, B}. That the points of a triangle correspond to the triples is given in the problem
+      and is not proved.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

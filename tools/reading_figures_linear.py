@@ -983,3 +983,58 @@ if reading("dev.lin.det.permanent.all-signs-plus"):
                     if (a + b) % 2 == 0: f.box(x + u * b, y + u * a, u, u, "wash", r=0)
             for (a, b), (c, d) in w:
                 f.box(x + u * b + 2, y + u * a + 2, u * (d - b + 1) - 4, u * (c - a + 1) - 4, "l", r=5)
+
+if reading("dev.lin.rank.minors.root-in-the-answer"):
+    # Rows 1 and 3 and columns 2 and 5 of a matrix with four rows and six columns; the crossings form a part.
+    with Fig("part", 126) as f:
+        u, x0, y0 = 28, 38, 8
+        for i in range(4):
+            for j in range(6):
+                on = (i in (0, 2)) + (j in (1, 4))
+                if on: f.box(x0 + u * j, y0 + u * i, u, u, "wash", r=0)
+        for i in range(4):
+            for j in range(6):
+                both = i in (0, 2) and j in (1, 4)
+                f.dot(x0 + u * j + 14, y0 + u * i + 14, "d" if both else "o", r=5 if both else 1.8)
+
+if reading("dev.lin.invariant.lines.ten-times"):
+    # The vector (1, 0) and its image (4, 2), each as a sum along the lines of (1, 1) and (1, -2).
+    with Fig("parts", 230) as f:
+        u, ox, oy = 44, 34, 158
+        Q = lambda p: (ox + u * p[0], oy - u * p[1])
+        a, b = (2 / 3, 2 / 3), (1 / 3, -2 / 3)
+        A, B = (10 / 3, 10 / 3), (2 / 3, -4 / 3)
+        T = lambda p: (4 * p[0] + p[1], 2 * p[0] + 3 * p[1])
+        near = lambda p, q: abs(p[0] - q[0]) + abs(p[1] - q[1]) < 1e-9
+        assert near(T(a), A) and near(T(b), B) and near(T((1, 0)), (4, 2))
+        f.line(*Q((-0.5, -0.5)), *Q((3.55, 3.55)), "h"); f.line(*Q((-0.3, 0.6)), *Q((0.8, -1.6)), "h")
+        f.line(*Q(A), *Q((4, 2)), "h"); f.line(*Q(B), *Q((4, 2)), "h"); f.line(*Q(a), *Q((1, 0)), "h"); f.line(*Q(b), *Q((1, 0)), "h")
+        f.arrow(*Q((0, 0)), *Q((4, 2)), cut=(0, 3)); f.arrow(*Q((0, 0)), *Q((1, 0)), cut=(0, 3))
+        for p in (a, b, A, B): f.dot(*Q(p), r=3)
+        f.text(Q((1, 0))[0] + 22, Q((1, 0))[1] - 6, "(1, 0)", size=12); f.text(Q((4, 2))[0] + 12, Q((4, 2))[1] + 16, "(4, 2)", size=12)
+
+if reading("dev.lin.invariant.field.quarter-turn"):
+    # The plane over the field with five elements, and the four points that the quarter turn leads around.
+    with Fig("five", 214) as f:
+        P = lambda p: (40 + 38 * p[0], 188 - 38 * p[1])
+        turn = lambda p: (p[1] % 5, -p[0] % 5)
+        line = [(x, 2 * x % 5) for x in range(5)]
+        assert all(turn(p) in line for p in line)
+        for x in range(5):
+            for y in range(5):
+                f.dot(*P((x, y)), r=5 if (x, y) in line else 1.6)
+        p = (1, 2)
+        for _ in range(4):
+            q = turn(p)
+            f.arrow(*P(p), *P(q), cut=(9, 9))
+            p = q
+        assert p == (1, 2)
+    # The three axes, seen along (1, 1, 1), and P that sends each to the next.
+    with Fig("third", 200) as f:
+        import math
+        c = (116, 112)
+        S = lambda d, r: (c[0] + r * math.cos(math.radians(d)), c[1] - r * math.sin(math.radians(d)))
+        for d, n in ((210, "x"), (330, "y"), (90, "z")):
+            f.arrow(*c, *S(d, 76), cut=(3, 0)); f.text(*S(d, 90), n, size=13)
+            f.arrow(*S(d + 14, 60), *S(d + 106, 60), cut=(0, 0))
+        f.dot(*c, r=3)

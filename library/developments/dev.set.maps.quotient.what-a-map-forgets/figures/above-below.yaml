@@ -1,0 +1,35 @@
+# The two ways to the generated relation. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal, the smallest equivalence relation that holds for the pairs of R. The ground: the three laws. Left stem, from above: what all
+  equivalence relations of a family say together obeys the laws; so the common part of all that hold for R is the smallest. Right stem, from below: walks may
+  stand still, be turned round and be joined; so being joined by a walk is an equivalence relation, and every one that holds for R contains it.
+caption: '*Of this kind* means: an equivalence relation that holds for the pairs of $R$. Both proofs stand on the three laws. On the left the laws are used for all relations at once, and on the right for one walk after another. Since there is only one smallest relation, both have found the same one.'
+height: {wide: 556, narrow: 616}
+ground: {wide: 418, narrow: 474}
+rooms:
+  goal:
+    text: 'The smallest equivalence relation<br>that holds for the pairs of $R$'
+    wide: [50, 50, 50, 82]
+    narrow: [50, 50, 84, 82]
+    tone: goal
+  common:
+    text: 'What all relations of this kind<br>say together is one of them,<br>and the smallest'
+    wide: [24, 240, 40, 112]
+    narrow: [25, 250, 48, 134]
+  walk:
+    text: '"Joined by a walk" is of this<br>kind, and all others hold<br>along every walk'
+    wide: [76, 240, 40, 112]
+    narrow: [75, 250, 48, 134]
+  laws:
+    text: 'Reflexive, symmetric, transitive:<br>stand still, go back, walk on.<br>Each pair of $R$ is one step.'
+    wide: [50, 482, 56, 112]
+    narrow: [50, 542, 84, 112]
+    tone: ground
+struts:
+  - [common, goal, 14, -20]
+  - [walk, goal, 14, 20]
+  - [laws, common, 14, -20]
+  - [laws, walk, 14, 20]
+routes:
+  - {text: from above, wide: [18, 136], narrow: [14, 142]}
+  - {text: from below, wide: [82, 136], narrow: [86, 142]}

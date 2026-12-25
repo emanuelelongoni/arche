@@ -1,0 +1,215 @@
+owner: dev.alg.structures.distributive.eight-cases
+piles:
+- name: windows
+  title: What several maps see together
+  show: 2
+  place: after "the smaller the pieces, the less there is to check"
+  note: '*Can two different elements look alike in all of them?* Search for such a pair. If there is none, the maps together
+    show everything.'
+  items:
+  - id: dev.alg.structures.distributive.eight-cases/which-remainders-see-all
+    marks: {purpose: windows-that-show-everything, capability: recognise, about: [alg.structures.subdirect], needs: [],
+      world: clock, load: 1, belief: The numbers must have the product twelve.}
+    form: choice
+    many: true
+    question: Which of these families of remainders tell any two different hours $0, 1, \dots, 11$ apart?
+    options:
+    - by $4$ and by $3$
+    - by $6$ and by $2$
+    - by $6$ and by $4$
+    - by $2$ and by $3$
+    - by $6$, by $4$ and by $2$
+    notes:
+    - ''
+    - Compare $0$ and $6$.
+    - ''
+    - Compare $0$ and $6$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Two hours look alike in a family exactly if their difference is divisible by all of its numbers, that is,
+      by their least common multiple. This is $12$ for $4, 3$, for $6, 4$ and for $6, 4, 2$, so there the hours must be
+      equal. For $6, 2$ it is $6$, and $0$ and $6$ look alike. For $2, 3$ it is $6$ again.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightCases.lean
+      declaration: Arche.Drills.Items.EightCases.which_remainders_see_all
+      scope: The families 4 and 3, 6 and 4, and 6, 4 and 2 tell the twelve hours apart; 6 and 2, and 2 and 3 do not, since
+        0 and 6 look alike in them. For every finite family of remainders two numbers look alike exactly if all its members
+        divide their difference, and exactly if their least common multiple does; the five least common multiples are those
+        of the explanation.
+  - id: dev.alg.structures.distributive.eight-cases/law-in-the-windows
+    marks: {purpose: check-in-the-windows, capability: recognise, about: [alg.structures.subdirect], needs: [], world: groups,
+      load: 1, belief: What holds in the images need not hold in the group.}
+    form: yesno
+    question: Let $f_1, f_2, f_3$ be homomorphisms from a group $G$ onto three commutative groups. For any two different
+      elements of $G$ at least one of the three takes different values. Must $G$ be commutative?
+    answer: true
+    explanation: In each of the three groups $f_i(xy) = f_i(x) f_i(y) = f_i(y) f_i(x) = f_i(yx)$. So no $f_i$ tells $xy$
+      from $yx$. Hence $xy = yx$. The same works for every equation and any number of maps.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightCases.lean
+      declaration: Arche.Drills.Items.EightCases.law_in_the_windows
+      scope: Every group with homomorphisms onto three commutative groups that together tell its elements apart is commutative.
+        More generally, for algebras of any signature, any equation and any family of homomorphisms that together tell all
+        elements apart, an equation that holds in all the targets holds in the algebra. That the homomorphisms are onto
+        is assumed for the three groups and is not needed.
+- name: irreducible
+  title: Which pair goes first?
+  show: 2
+  place: after the pause on the least congruence
+  note: '*Glue two elements, and see what is glued with them.* If you always meet the same pair, the algebra is one piece.'
+  items:
+  - id: dev.alg.structures.distributive.eight-cases/one-piece-clocks
+    marks: {purpose: least-congruence, capability: recognise, about: [alg.structures.irreducible-pieces], needs: [], world: clock,
+      load: 2, belief: One piece means that no homomorphism glues anything.}
+    form: choice
+    many: true
+    question: Let $n \ge 1$ and let $C_n$ be the group of the remainders modulo $n$ with addition. We say that $C_n$ *is
+      one piece* if there are two different elements which have the same value under every homomorphism from $C_n$ that
+      is not injective. For which $n$ is this so?
+    options:
+    - $n = 8$
+    - $n = 9$
+    - $n = 12$
+    - $n = 7$
+    - $n = 1$
+    notes:
+    - ''
+    - ''
+    - Look at the remainders modulo $4$ and modulo $3$.
+    - ''
+    - Are there two different elements?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: A homomorphism that is not injective glues $0$ with a whole subgroup that is not only $\{0\}$. For $n =
+      8$ each such subgroup contains $4$, for $n = 9$ it contains $3$, and for $n = 7$ it is everything. For $n = 12$ the
+      remainders modulo $4$ and modulo $3$ together tell all elements apart. For $n = 1$ there are no two different elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightCases.lean
+      declaration: Arche.Drills.Items.EightCases.one_piece_clocks
+      scope: C_n is one piece for n = 8, 9 and 7 and not for n = 12 and 1, where the homomorphisms go to any groups, commutative
+        or not. What a homomorphism that is not injective glues with 0 is a subgroup other than {0}; every such subgroup
+        contains 4 for n = 8 and 3 for n = 9, and is everything for n = 7. For n = 12 the remainders modulo 4 and modulo
+        3 are not injective and together tell all elements apart.
+  - id: dev.alg.structures.distributive.eight-cases/always-glued-with-zero
+    marks: {purpose: least-congruence, capability: apply, about: [alg.structures.irreducible-pieces], needs: [], world: clock,
+      load: 2, belief: Different ways of gluing have nothing in common.}
+    form: numbers
+    question: A homomorphism from the group of the remainders modulo $n$ glues two different elements. Some elements then
+      have the same value as $0$ under *every* such homomorphism. How many elements are these, $0$ included?
+    rows:
+    - $n = 8$
+    - $n = 27$
+    - $n = 25$
+    - $n = 6$
+    answer:
+    - 2
+    - 3
+    - 5
+    - 1
+    explanation: The elements with the value of $0$ form a subgroup with more than one element. For $8$ each such subgroup
+      contains $\{0, 4\}$, for $27$ it contains $\{0, 9, 18\}$, for $25$ it contains $\{0, 5, 10, 15, 20\}$, and each of
+      these can occur. For $6$ there are the subgroups $\{0, 3\}$ and $\{0, 2, 4\}$, which have only $0$ in common.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightCases.lean
+      declaration: Arche.Drills.Items.EightCases.always_glued_with_zero
+      scope: The elements that have the value of 0 under every homomorphism, to any group, that glues two different elements
+        are {0, 4} for n = 8, {0, 9, 18} for n = 27, {0, 5, 10, 15, 20} for n = 25 and {0} for n = 6, so there are 2, 3,
+        5 and 1. The elements with the value of 0 form a subgroup with more than one element, and each set named in the
+        explanation occurs. The theorem counts the elements that are glued with 0 every time, not the least number of elements
+        glued with 0.
+- name: cases
+  title: Zeros and ones
+  show: 3
+  place: after the pause on subgroups
+  note: '*Put in $0$ and $1$.* The meet of zeros and ones is $1$ only if both are $1$, and the join is $0$ only if both
+    are $0$. If the sides differ in one case, the equation is refuted. If they agree in every case, it holds for all sets,
+    and in every distributive lattice.'
+  items:
+  - id: dev.alg.structures.distributive.eight-cases/which-hold-for-all-sets
+    marks: {purpose: check-with-zeros-and-ones, capability: apply, about: [alg.structures.distributive], needs: [], world: subsets,
+      load: 1, belief: Drawing one typical picture of three sets proves nothing.}
+    form: choice
+    many: true
+    question: Which equations hold for all subsets $A$, $B$, $C$ of any set?
+    options:
+    - $A \cup (A \cap B) = A$
+    - $(A \cup B) \cap (B \cup C) = B \cup (A \cap C)$
+    - $A \cup (B \cap C) = (A \cup B) \cap C$
+    - $(A \cap B) \cup (B \cap C) \cup (C \cap A) = A \cup B \cup C$
+    - $(A \cup B) \cap (B \cup C) = B \cup \big((A \cup B) \cap C \cap A\big)$
+    notes:
+    - ''
+    - ''
+    - Take a point that lies only in $A$.
+    - Take a point that lies only in $A$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: It is enough to look at one point at a time, and to ask in which of the three sets it lies. This gives
+      eight cases. A point that lies in $A$ and in neither $B$ nor $C$ refutes the third equation. The same point is in
+      the union and in no intersection of two, which refutes the fourth. In the first the smaller set $A \cap B$ adds nothing
+      to $A$. In the second and in the last, both sides hold exactly the points of $B$ and of $A \cap C$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightCases.lean
+      declaration: Arche.Drills.Items.EightCases.which_hold_for_all_sets
+      scope: The first, second and fifth equation hold for all subsets of any set; the third and the fourth fail at every
+        point that lies in A and in neither B nor C, and such sets exist. Any equation in three letters holds for all subsets
+        of all sets exactly if it holds in the eight cases with zeros and ones, and the case of a point decides whether
+        it lies in the value of an expression.
+  - id: dev.alg.structures.distributive.eight-cases/one-point-is-enough
+    marks: {purpose: check-with-zeros-and-ones, capability: explain, about: [alg.structures.distributive], needs: [], world: whole
+        numbers, load: 2, belief: Two cases for each letter cannot tell anything about infinitely many numbers.}
+    form: yesno
+    question: An equation between two expressions in $x, y, z, \dots$, built with $\cap$ and $\cup$, holds for all subsets
+      of a set with one element. Does it hold for all positive whole numbers if one reads $\cap$ as greatest common divisor
+      and $\cup$ as least common multiple?
+    answer: true
+    explanation: For a prime number $p$ and $k \ge 1$ ask of each number whether $p^k$ divides it. The power $p^k$ divides
+      a greatest common divisor exactly if it divides both numbers, and a least common multiple exactly if it divides at
+      least one of them. So the answers calculate like the subsets of a set with one element. There the two sides agree.
+      So the two sides are divisible by the same prime powers, and they are equal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightCases.lean
+      declaration: Arche.Drills.Items.EightCases.one_point_is_enough
+      scope: 'An equation in any letters, built with the two operations, that holds for all subsets of a set with one element
+        holds for all positive whole numbers with the greatest common divisor and the least common multiple. The steps of
+        the explanation are proved as well: what a prime power divides, that the answers calculate like subsets, and that
+        numbers divisible by the same prime powers are equal.'
+  - id: dev.alg.structures.distributive.eight-cases/count-the-windows
+    marks: {purpose: windows-that-show-everything, capability: apply, about: [alg.structures.distributive], needs: [], world: small
+        lattices, load: 3, belief: There are as many such maps as elements.}
+    form: numbers
+    question: How many maps onto the chain $0 < 1$ respect both operations, the greatest lower and the least upper bound
+      of two elements?
+    rows:
+    - from the chain $1 < 2 < 3 < 4 < 5$
+    - from the divisors $1, 2, 3, 4, 6, 12$ of $12$, ordered by "divides"
+    - from the subsets of $\{1, 2, 3\}$, ordered by "is contained in"
+    answer:
+    - 4
+    - 3
+    - 3
+    explanation: 'In the chain such a map keeps the order and takes both values, so it is a cut, and there are four gaps.
+      A divisor of $12$ is $2^i 3^j$ with $i \le 2$ and $j \le 1$. The maps ask: does $2$ divide it, does $4$, does $3$?
+      For the subsets of $\{1, 2, 3\}$ the maps ask of one of the three elements whether it lies in the subset.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightCases.lean
+      declaration: Arche.Drills.Items.EightCases.count_the_windows
+      scope: There are exactly 4, 3 and 3 homomorphisms onto the chain 0 < 1. Those from the chain of five keep the order
+        and are the four cuts; those from the divisors of 12, which are the numbers 2^i 3^j with i at most 2 and j at most
+        1, ask whether 2, 4 or 3 divides; those from the subsets of {1, 2, 3} ask whether one of the three elements lies
+        in the subset.

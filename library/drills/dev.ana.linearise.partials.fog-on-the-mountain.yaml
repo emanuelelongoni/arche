@@ -1,0 +1,162 @@
+owner: dev.ana.linearise.partials.fog-on-the-mountain
+piles:
+- name: axes
+  title: Two slopes
+  show: 2
+  place: after "Here it is only that two lines are very few."
+  note: '*What have you been told?* Before you use a slope, look what else is known about the function. The same two numbers
+    can be worth much or little.'
+  items:
+  - id: dev.ana.linearise.partials.fog-on-the-mountain/two-slopes
+    marks: {purpose: compute-with-partial-derivatives, capability: apply, about: [ana.linearise.partials, ana.linearise.first-properties],
+      needs: [], world: numbers, load: 2, belief: The slope along a slanted direction needs a new calculation with limits.}
+    form: numbers
+    question: The function $f(x, y) = x^2y + 3y$ is differentiable everywhere. Find $\partial_xf(2, 1)$ and $\partial_yf(2,
+      1)$, the slopes at the point $(2, 1)$ in the directions $(1, 0)$ and $(0, 1)$. Then find the slope at this point in
+      the direction $(1, -1)$, that is the limit of $\frac{f(2 + t, 1 - t) - f(2, 1)}t$.
+    rows:
+    - along $(1, 0)$
+    - along $(0, 1)$
+    - along $(1, -1)$
+    answer:
+    - 4
+    - 7
+    - -3
+    explanation: With $y$ fixed the slope is $2xy$, and with $x$ fixed it is $x^2 + 3$. At $(2, 1)$ these are $4$ and $7$.
+      The derivative is linear, so along $(1, -1)$ the slope is $4 - 7 = -3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FogOnTheMountain.lean
+      declaration: Arche.Drills.Items.FogOnTheMountain.two_slopes
+      scope: The function x²y + 3y is differentiable everywhere, with the slopes 2xy and x² + 3 along the axes. At (2, 1)
+        the slopes along (1, 0), (0, 1) and (1, -1) are 4, 7 and -3 and no other numbers, and the last is the limit written
+        in the question. For every function that is differentiable at a point, the slope along (1, -1) is the difference
+        of the two slopes along the axes.
+  - id: dev.ana.linearise.partials.fog-on-the-mountain/what-follows
+    marks: {purpose: say-what-two-slopes-show, capability: explain, about: [ana.linearise.false-partials, ana.linearise.first-properties],
+      needs: [], world: numbers, load: 2, belief: 'If all partial derivatives at a point are zero, the function is level
+        there.'}
+    form: choice
+    question: A function $f$ on the plane, with numbers as values, has at $(0, 0)$ the slope $0$ along both axes. What follows
+      for every such $f$?
+    options:
+    - $f$ is continuous at $(0, 0)$.
+    - $f$ has at $(0, 0)$ also a slope along $(1, 1)$.
+    - If $f$ is differentiable at $(0, 0)$, then its slope along $(1, 1)$ is $0$.
+    - $f$ is constant near $(0, 0)$.
+    notes:
+    - What if $f$ jumps as soon as one leaves the axes?
+    - Let $f$ be $0$ on the axes and $1$ elsewhere. What is $\frac{f(t, t) - f(0, 0)}t$ for $t \ne 0$?
+    - ''
+    - Try $x^2$.
+    answer: 2
+    explanation: If there is a derivative, it is linear and takes $(1, 0)$ and $(0, 1)$ to $0$, so it takes every direction
+      to $0$. Without a derivative nothing of the kind follows. The function that is $1$ at all points with $xy \ne 0$ and
+      $0$ on the axes has both slopes $0$. It is not continuous at $(0, 0)$, and it has no slope along $(1, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FogOnTheMountain.lean
+      declaration: Arche.Drills.Items.FogOnTheMountain.what_follows
+      scope: For every function with both slopes 0 at (0, 0) that is differentiable there, the derivative is 0 and so is
+        the slope in every direction. The function in the explanation has both slopes 0, is not continuous at (0, 0) and
+        has no slope along (1, 1). The function x² has both slopes 0 and is not constant near (0, 0).
+- name: edges
+  title: Is there a derivative?
+  show: 4
+  place: after "it decides nothing, and one may have to go back to the definition."
+  note: '*Three questions, in this order.* Do the partial derivatives exist at the point? If not, there is no derivative.
+    Do they exist near it, and are they continuous at it? If so, there is a derivative. If not, ask how the error compares
+    with the step.'
+  items:
+  - id: dev.ana.linearise.partials.fog-on-the-mountain/the-table
+    marks: {purpose: write-a-derivative-as-a-matrix, capability: apply, about: [ana.linearise.partials], needs: [], world: numbers,
+      load: 2, belief: The derivative of a map from the plane to the plane is a pair of numbers.}
+    form: numbers
+    question: The map $f(x, y) = (xy,\ x + y^2)$ goes from the plane to the plane. Its derivative at $(3, 2)$ takes the
+      step $(h, k)$ to $(ph + qk,\ rh + sk)$. Find $p$, $q$, $r$ and $s$.
+    rows:
+    - $p$
+    - $q$
+    - $r$
+    - $s$
+    answer:
+    - 2
+    - 3
+    - 1
+    - 4
+    explanation: The partial derivatives are polynomials, so they are continuous, and there is a derivative. $\partial_xf
+      = (y, 1)$ and $\partial_yf = (x, 2y)$. At $(3, 2)$ these are $(2, 1)$ and $(3, 4)$. They tell what the steps $(1,
+      0)$ and $(0, 1)$ become.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FogOnTheMountain.lean
+      declaration: Arche.Drills.Items.FogOnTheMountain.the_table
+      scope: The map (xy, x + y²) has the slopes (y, 1) and (x, 2y) along the axes, which are continuous, and it is differentiable
+        everywhere. Its derivative at (3, 2) takes (1, 0) to (2, 1) and (0, 1) to (3, 4), and it has the form in the question
+        exactly if p, q, r and s are 2, 3, 1 and 4.
+  - id: dev.ana.linearise.partials.fog-on-the-mountain/along-the-edges
+    marks: {purpose: go-along-the-edges, capability: apply, about: [ana.linearise.partials, ana.linearise.growth], needs: [],
+      world: numbers, load: 2, belief: Slopes along the axes say nothing about points that do not lie on the axes.}
+    form: numbers
+    question: A function $f$ on the plane has numbers as values. At every point its slope in the direction $(1, 0)$ exists
+      and is at least $-1$ and at most $1$, and its slope in the direction $(0, 1)$ exists and is at least $-2$ and at most
+      $2$. How far apart can the numbers $f(0, 0)$ and $f(3, 4)$ be at most?
+    answer: 11
+    explanation: Go from $(0, 0)$ to $(3, 0)$ and then to $(3, 4)$. On the first edge the value changes by at most $3 \cdot
+      1$, on the second by at most $4 \cdot 2$. Together this is $11$, and $x + 2y$ reaches it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FogOnTheMountain.lean
+      declaration: Arche.Drills.Items.FogOnTheMountain.along_the_edges
+      scope: Over all functions with such slopes at every point, the ends of the two intervals included, 11 is the largest
+        distance between f(0, 0) and f(3, 4). On the first edge the value changes by at most 3, on the second by at most
+        8, and x + 2y has such slopes and reaches 11.
+  - id: dev.ana.linearise.partials.fog-on-the-mountain/who-passes
+    marks: {purpose: use-the-test-by-partial-derivatives, capability: apply, about: [ana.linearise.partials, ana.linearise.false-partials],
+      needs: [], world: numbers, load: 2, belief: It is enough that the partial derivatives exist at the point itself.}
+    form: choice
+    many: true
+    question: A function on the plane passes the *test* at $(0, 0)$ if its slopes in the directions of both axes exist at
+      every point near $(0, 0)$ and are continuous at $(0, 0)$. Which of these functions pass it? (Where a formula has no
+      value at $(0, 0)$, let the function be $0$ there.)
+    options:
+    - $xe^y$
+    - $|x| \cdot y$
+    - $\frac{xy}{x^2 + y^2}$
+    - $x^3y - y$
+    notes:
+    - ''
+    - Look at the points $(0, y)$ with $y \ne 0$.
+    - What is the slope in the direction $(1, 0)$ at $(0, y)$ with $y \ne 0$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: $xe^y$ has the slopes $e^y$ and $xe^y$, and $x^3y - y$ has the slopes $3x^2y$ and $x^3 - 1$. All of them
+      are continuous. For $|x| \cdot y$ there is no slope in the direction $(1, 0)$ at the points $(0, y)$ with $y \ne 0$.
+      For $\frac{xy}{x^2 + y^2}$ the slope in the direction $(1, 0)$ is $\frac1y$ at $(0, y)$ with $y \ne 0$, and $0$ at
+      $(0, 0)$. So it is not continuous there.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FogOnTheMountain.lean
+      declaration: Arche.Drills.Items.FogOnTheMountain.who_passes
+      scope: The first and the last function pass the test, the second and the third do not. The slopes are those in the
+        explanation, and those of the first and the last function are continuous. |x|y has no slope in the direction (1,
+        0) at (0, y) with y ≠ 0; for the third function this slope is 1/y there, and 0 at (0, 0).
+  - id: dev.ana.linearise.partials.fog-on-the-mountain/test-fails
+    marks: {purpose: go-back-to-the-definition, capability: apply, about: [ana.linearise.derivative, ana.linearise.partials],
+      needs: [], world: numbers, load: 2, belief: 'Where the test by partial derivatives fails, there is no derivative.'}
+    form: yesno
+    question: Let $f(x, y) = |x| \cdot y$. At the points $(0, y)$ with $y \ne 0$ this function has no slope in the direction
+      $(1, 0)$. Is $f$ nevertheless differentiable at $(0, 0)$?
+    answer: true
+    explanation: Its value at $(h, k)$ has at most the size $|h|\,|k| \le r^2$, where $r$ is the length of the step $(h,
+      k)$. This is small in comparison with $r$. So $f$ is differentiable at $(0, 0)$, and the derivative is $0$. Slopes
+      along the axes that exist near a point and are continuous at it are enough for a derivative, but they are not necessary.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FogOnTheMountain.lean
+      declaration: Arche.Drills.Items.FogOnTheMountain.test_fails
+      scope: The function |x|y is differentiable at (0, 0) with the derivative 0, and has no slope in the direction (1,
+        0) at the points (0, y) with y ≠ 0. Its value at (h, k) has the size |h||k|, at most r², and r² is small in comparison
+        with the length r of the step. It does not pass the test by partial derivatives, so the test is not necessary.

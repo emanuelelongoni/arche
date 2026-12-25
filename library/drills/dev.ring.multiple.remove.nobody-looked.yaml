@@ -1,0 +1,146 @@
+owner: dev.ring.multiple.remove.nobody-looked
+piles:
+- name: remove
+  title: Every factor once
+  show: 3
+  place: before "When does a multiple root appear?"
+  note: '*Compare with the derivative.* Over the rational numbers the greatest common divisor of a polynomial and its derivative
+    contains each irreducible factor one time less. Divide by it.'
+  items:
+  - id: dev.ring.multiple.remove.nobody-looked/what-remains
+    marks: {purpose: remove-repeated-factors, capability: apply, about: [ring.multiple.remove], needs: [], world: rational
+        polynomials, load: 1}
+    form: choice
+    question: Let $f = (X - 1)^3(X + 2)(X^2 + 1)^2$ with rational coefficients, and let $D$ be the greatest common divisor
+      of $f$ and $f\,^\prime$ with leading coefficient $1$. What is $f/D$?
+    options:
+    - $(X - 1)^2(X^2 + 1)$
+    - $(X - 1)(X + 2)(X^2 + 1)$
+    - $(X - 1)(X + 2)$
+    - $X + 2$
+    answer: 1
+    explanation: Over the rational numbers each irreducible factor occurs in $D$ one time less than in $f$. So $D = (X -
+      1)^2(X^2 + 1)$, and the quotient contains each irreducible factor once.
+    lean:
+      status: open
+  - id: dev.ring.multiple.remove.nobody-looked/degree-of-the-divisor
+    marks: {purpose: remove-repeated-factors, capability: apply, about: [ring.multiple.remove], needs: [], world: rational
+        polynomials, load: 1}
+    form: numbers
+    question: What is the degree of the greatest common divisor of $f$ and its derivative over the rational numbers?
+    rows:
+    - $f = X^5$
+    - $f = X^4 + 1$
+    - $f = (X^2 + 1)^2(X - 3)^2$
+    answer:
+    - 4
+    - 0
+    - 3
+    explanation: 'In $X^5$ the factor $X$ occurs $5$ times, so $X^4$ remains in the divisor. $X^4 + 1$ has the derivative
+      $4X^3$, and $X$ does not divide $X^4 + 1$. In $(X^2 + 1)^2(X - 3)^2$ each of the two irreducible factors occurs once
+      in the divisor: $2 + 1 = 3$.'
+    lean:
+      status: open
+  - id: dev.ring.multiple.remove.nobody-looked/touch-or-cross
+    marks: {purpose: recognise-a-double-root, capability: recognise, about: [ring.multiple.coprime, ring.multiple.product],
+      needs: [], world: real polynomials, load: 1}
+    form: choice
+    many: true
+    question: Which of these real polynomials have at $x = 1$ both the value $0$ and the derivative $0$?
+    options:
+    - $X^2 - 1$
+    - $X^3 - X^2 - X + 1$
+    - $X^3 - 1$
+    - $X^2 - 2X + 1$
+    - $X^2 + 1$
+    answer:
+    - 1
+    - 3
+    explanation: This holds exactly if $(X - 1)^2$ divides the polynomial. $X^2 - 1 = (X - 1)(X + 1)$, and $X^3 - X^2 -
+      X + 1 = (X - 1)^2(X + 1)$, and $X^3 - 1 = (X - 1)(X^2 + X + 1)$, and $X^2 - 2X + 1 = (X - 1)^2$. The last one, $X^2
+      + 1$, has the value $2$ at $1$.
+    lean:
+      status: open
+- name: finite
+  title: Watch the characteristic
+  show: 4
+  place: before "An irreducible polynomial with a double root"
+  note: '*Which numbers are zero here?* In characteristic $p$ an exponent that is divisible by $p$ disappears when one differentiates.
+    Calculate the derivative with coefficients in the given field.'
+  items:
+  - id: dev.ring.multiple.remove.nobody-looked/zero-derivative
+    marks: {purpose: differentiate-modulo-p, capability: recognise, about: [ring.factoring.zero-derivative], needs: [],
+      world: finite fields, load: 1, belief: Only constants have the derivative zero.}
+    form: choice
+    many: true
+    question: Which of these polynomials over $\mathbb{F}_3$, the field with three elements, have the derivative $0$?
+    options:
+    - $X^6 + 2X^3 + 1$
+    - $X^4 + X$
+    - $X^9 + X^3$
+    - $X^3 + X$
+    - $2$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The derivative is $0$ exactly if all exponents with a coefficient other than $0$ are divisible by $3$.
+      $X^6 + 2X^3 + 1$, $X^9 + X^3$ and the constant $2$ are of this kind. The derivative of $X^4 + X$ is $4X^3 + 1 = X^3
+      + 1$, and that of $X^3 + X$ is $1$.
+    lean:
+      status: open
+  - id: dev.ring.multiple.remove.nobody-looked/what-disappears
+    marks: {purpose: remove-repeated-factors, capability: apply, about: [ring.factoring.zero-derivative], needs: [], world: finite
+        fields, load: 2, belief: Every irreducible factor remains once.}
+    form: choice
+    question: Let $f = X^2(X + 1)^3(X + 2)^4$ over $\mathbb{F}_3$, the field with three elements. Let $D$ be a greatest
+      common divisor of $f$ and $f\,^\prime$. What is $f/D$, up to a constant?
+    options:
+    - $X(X + 1)(X + 2)$
+    - $X + 1$
+    - $X(X + 2)$
+    - $X^2(X + 2)^4$
+    answer: 2
+    explanation: 'The factors with an exponent not divisible by $3$ remain, each once: these are $X$ and $X + 2$. The factor
+      $X + 1$ occurs $3$ times in $f$, and also $3$ times in $D$, so it disappears.'
+    lean:
+      status: open
+  - id: dev.ring.multiple.remove.nobody-looked/cubics-with-a-double-root
+    marks: {purpose: recognise-a-double-root, capability: apply, about: [ring.roots.discriminant, ring.multiple.coprime],
+      needs: [], world: rational polynomials, load: 2}
+    form: choice
+    many: true
+    question: For which rational $q$ does $X^3 - 12X + q$ have a multiple root in the complex numbers? The discriminant
+      of $X^3 + pX + q$ is $-4p^3 - 27q^2$.
+    options:
+    - $q = 0$
+    - $q = 16$
+    - $q = 12$
+    - $q = -16$
+    - $q = 4$
+    answer:
+    - 1
+    - 3
+    explanation: 'The derivative is $3X^2 - 12 = 3(X - 2)(X + 2)$. The value at $2$ is $q - 16$, and at $-2$ it is $q +
+      16$. The discriminant gives the same: $4 \cdot 12^3 = 6912 = 27 \cdot 256$.'
+    lean:
+      status: open
+  - id: dev.ring.multiple.remove.nobody-looked/irreducible-and-multiple
+    marks: {purpose: watch-the-field, capability: explain, about: [ring.multiple.double, ring.multiple.coprime, ring.factoring.zero-derivative],
+      needs: [], world: any field, load: 2, belief: In characteristic p irreducible polynomials can have multiple roots
+        over every field.}
+    form: choice
+    many: true
+    question: Over which of these fields can an irreducible polynomial have a multiple root in some larger field?
+    options:
+    - the rational numbers
+    - the field with two elements
+    - the field with nine elements
+    - the quotients of polynomials in a letter $t$ over the field with two elements
+    answer:
+    - 3
+    explanation: If $f$ is irreducible and has a multiple root, then $f\,^\prime = 0$, because otherwise $f$ and $f\,^\prime$
+      have only constants as common divisors. In characteristic $0$ this is impossible. Over a finite field $f$ would be
+      a $p$th power, so not irreducible. In the last field $t$ is not a square, and $X^2 - t$ is an example.
+    lean:
+      status: open

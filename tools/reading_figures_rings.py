@@ -1176,3 +1176,81 @@ with Fig("discs", 214) as f:
     f.text(ox - 4, oy + 18, "0", size=13)
     f.text(ox + s + 2, oy + 18, "1", size=13)
     f.text(ox + s / 2 + 8, oy - s * h - 6, "_θ_", "start", 14)
+
+
+# ---------------------------------------------------------------- Can one see that a factor occurs twice without finding it?
+folder("dev.ring.multiple.remove.nobody-looked")
+
+with Fig("graph", 150) as f:
+    F = lambda x: x ** 5 - x ** 4 - 3 * x ** 3 + x * x + 3 * x + 1
+    X, Y = lambda x: 90 + 62 * x, lambda y: 96 - 24 * y
+    g = (1 + math.sqrt(5)) / 2
+    assert max(abs(F(g)), abs(F(1 - g)), abs(F(-1))) < 1e-9
+    f.path(f"M8 {Y(0)}H248", "h")
+    xs = [-1.22 + 3.24 * i / 200 for i in range(201)]
+    f.path("M" + "L".join(f"{X(x):.1f} {Y(F(x)):.1f}" for x in xs if -2.1 < F(x) < 3.8), "l")
+    for x in (-1, 1 - g, g):
+        f.dot(X(x), Y(0), "a", 4)
+    f.text(X(-1) - 6, Y(0) - 10, "−1", size=13)
+
+
+# ---------------------------------------------------------------- Can X itself be a product?
+folder("dev.ring.factoring.x-itself.two-sheets")
+
+with Fig("sheets", 122) as f:
+    for k, (name, a, b) in enumerate((("modulo 2", "_X_", "1"), ("modulo 3", "1", "_X_"))):
+        y = 34 + 46 * k
+        f.path(f"M70 {y}H232L248 {y + 32}H86Z", "wash")
+        f.text(4, y + 21, name, "start", 12)
+        f.text(124, y + 22, a, size=16)
+        f.text(196, y + 22, b, size=16)
+    f.text(116, 20, "3_X_ + 4", size=13)
+    f.text(190, 20, "4_X_ + 3", size=13)
+
+
+# ---------------------------------------------------------------- Is it enough to look at the prime ideals?
+folder("dev.ring.gcd.prime-criterion.worst-exception")
+
+with Fig("hit", 140) as f:
+    def oval(cx, cy, rx, ry, tilt, cls):
+        c, s = math.cos(tilt), math.sin(tilt)
+        P = [(rx * math.cos(2 * math.pi * i / 72), ry * math.sin(2 * math.pi * i / 72)) for i in range(72)]
+        f.path("M" + "L".join(f"{cx + c * x - s * y:.1f} {cy + s * x + c * y:.1f}" for x, y in P) + "Z", cls)
+    oval(128, 102, 30, 21, 0, "wash")
+    oval(96, 74, 84, 44, .35, "l")
+    oval(160, 74, 84, 44, -.35, "l")
+    f.text(128, 107, "_M_")
+    for x, y, n in ((44, 52, "_s_"), (212, 52, "_s_′"), (122, 60, "_ss_′")):
+        f.dot(x, y, "a", 4)
+        f.text(x + 12, y + 5, n, "start", 13)
+
+
+# ---------------------------------------------------------------- How does one check a factorisation in many variables?
+folder("dev.ring.poly.grid.put-in-numbers")
+
+with Fig("grid", 156) as f:
+    n = 0
+    for x in range(6):
+        for y in range(6):
+            zero = (x - y) * (x + y - 5) == 0
+            n += zero
+            f.dot(63 + 26 * x, 143 - 26 * y, "a" if zero else "h", 5 if zero else 3)
+    assert n == 12
+
+
+# ---------------------------------------------------------------- Can unique factorisation be repaired by admitting denominators?
+folder("dev.ring.circle.cut.one-point-removed")
+
+with Fig("proj", 138) as f:
+    cx, cy, r = 92, 72, 54
+    f.path("M" + "L".join(f"{cx + r * math.cos(2 * math.pi * i / 90):.1f} {cy + r * math.sin(2 * math.pi * i / 90):.1f}" for i in range(90)) + "Z", "h")
+    f.path(f"M4 {cy}H252", "l")
+    for x, y in ((4 / 5, 3 / 5), (12 / 13, -5 / 13), (-5 / 13, -12 / 13)):
+        s = x / (1 - y)
+        ex, ey = (s, 0) if s > x > 0 and y > 0 else (x, y)
+        f.line(cx, cy - r, cx + r * ex, cy - r * ey, "l")
+        f.dot(cx + r * x, cy - r * y, "a", 4)
+        f.dot(cx + r * s, cy, "b", 3.5)
+    f.dot(cx, cy - r, "c", 5)
+    f.text(cx - 14, cy - r - 2, "_q_", size=14)
+    f.text(cx + 2 * r, cy + 20, "_s_", size=14)

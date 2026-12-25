@@ -1,0 +1,131 @@
+owner: dev.ring.factoring.x-itself.two-sheets
+piles:
+- name: sheets
+  title: Two sheets
+  show: 3
+  place: before "A trace of the splitting"
+  note: '*Reduce first, then multiply.* Look at each factor modulo each prime number that divides the modulus. On each sheet
+    the coefficients come from a field, and there degrees behave as usual.'
+  items:
+  - id: dev.ring.factoring.x-itself.two-sheets/degree-of-the-product
+    marks: {purpose: multiply-with-remainders, capability: apply, about: [ring.poly.product-degree, ring.poly.involution],
+      needs: [], world: polynomials modulo n, load: 1}
+    form: numbers
+    question: Calculate the degree of the product, with the coefficients in the given ring.
+    rows:
+    - $(2X + 1)(3X + 1)$ over the integers
+    - $(2X + 1)(3X + 1)$ modulo $6$
+    - $(2X + 1)(2X + 1)$ modulo $4$
+    answer:
+    - 2
+    - 1
+    - 0
+    explanation: The product is $6X^2 + 5X + 1$ over the integers. Modulo $6$ the first term is $0$, and $5X + 1$ remains.
+      Modulo $4$ the product of $2X + 1$ and $2X + 1$ is $4X^2 + 4X + 1 = 1$.
+    lean:
+      status: open
+  - id: dev.ring.factoring.x-itself.two-sheets/find-the-partner
+    marks: {purpose: use-the-sheets, capability: apply, about: [ring.factoring.x-itself], needs: [], world: polynomials
+        modulo n, load: 2}
+    form: choice
+    question: Modulo $10$ let $f = 5X + 6$. For which $g$ is $fg = X$ modulo $10$?
+    options:
+    - $5X + 6$
+    - $5X + 1$
+    - $6X + 5$
+    - $X + 5$
+    answer: 2
+    explanation: Modulo $2$ we have $f = X$, so $g$ must be $1$. Modulo $5$ we have $f = 1$, so $g$ must be $X$. Now $6X
+      + 5$ is $1$ modulo $2$ and $X$ modulo $5$. Indeed $(5X + 6)(6X + 5) = 30X^2 + 61X + 30 = X$.
+    lean:
+      status: open
+  - id: dev.ring.factoring.x-itself.two-sheets/where-degrees-add
+    marks: {purpose: know-where-degrees-add, capability: recognise, about: [ring.poly.product-degree], needs: [], world: any
+        commutative ring, load: 1, belief: Degrees of polynomials always add.}
+    form: choice
+    many: true
+    question: For which of these rings $R$ is the degree of $fg$ always the sum of the degrees of $f$ and $g$, for all polynomials
+      $f, g \ne 0$ with coefficients in $R$?
+    options:
+    - the integers
+    - the remainders modulo $9$
+    - the remainders modulo $7$
+    - the remainders modulo $15$
+    - the polynomials in a letter $Y$ with integer coefficients
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: This holds exactly if a product of two elements other than $0$ is never $0$. Modulo $9$ we have $3 \cdot
+      3 = 0$, and modulo $15$ we have $3 \cdot 5 = 0$. Modulo the prime number $7$ there is a field. Two polynomials other
+      than $0$ with integer coefficients have a product other than $0$.
+    lean:
+      status: open
+- name: idempotents
+  title: Elements that equal their square
+  show: 3
+  place: before "The hidden idempotent, from memory"
+  note: '*Look for $e^2 = e$.* Modulo $n$ this says that $n$ divides $e(e - 1)$, a product of two neighbours. Each prime
+    power in $n$ has to divide one of the two.'
+  items:
+  - id: dev.ring.factoring.x-itself.two-sheets/count-idempotents
+    marks: {purpose: find-idempotents, capability: apply, about: [ring.factoring.x-itself], needs: [], world: remainders,
+      load: 2}
+    form: numbers
+    question: How many of the remainders $e$ modulo $n$ satisfy $e^2 = e$?
+    rows:
+    - $n = 7$
+    - $n = 12$
+    - $n = 27$
+    - $n = 30$
+    answer:
+    - 2
+    - 4
+    - 2
+    - 8
+    explanation: Each prime power in $n$ divides $e$ or $e - 1$, and all combinations occur. So the number is $2$ for each
+      different prime number in $n$, multiplied together. $7$ and $27 = 3^3$ have one prime number, $12 = 4 \cdot 3$ has
+      two, and $30 = 2 \cdot 3 \cdot 5$ has three.
+    lean:
+      status: open
+  - id: dev.ring.factoring.x-itself.two-sheets/x-irreducible-modulo
+    marks: {purpose: decide-for-x, capability: recognise, about: [ring.factoring.x-itself], needs: [], world: polynomials
+        modulo n, load: 2, belief: It holds only if n is a prime number.}
+    form: choice
+    many: true
+    question: A *unit* is an element with an inverse. For which $n$ is $X$ not a product of two polynomials modulo $n$ that
+      are both no units?
+    options:
+    - $n = 5$
+    - $n = 12$
+    - $n = 8$
+    - $n = 9$
+    - $n = 15$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'Exactly for the powers of prime numbers: $5$, $8$ and $9$. For $12 = 4 \cdot 3$ take $e = 4$, since $16
+      = 4$ modulo $12$. Then $(4X + 9)(9X + 4) = 36X^2 + 97X + 36 = X$. For $15$ take $e = 6$, since $36 = 6$.'
+    lean:
+      status: open
+  - id: dev.ring.factoring.x-itself.two-sheets/statements-modulo-four
+    marks: {purpose: decide-for-x, capability: explain, about: [ring.factoring.x-itself, ring.poly.involution, ring.content.units],
+      needs: [], world: polynomials modulo n, load: 2, belief: 'If X is irreducible, everything is as over a field.'}
+    form: choice
+    many: true
+    question: Which statements about polynomials with coefficients modulo $4$ are true?
+    options:
+    - All units are constants.
+    - $1 + 2X$ is a unit.
+    - $X$ is not a product of two nonunits.
+    - If $X$ divides a product, it divides one of the factors.
+    - $X^2$ has only one factorisation into irreducible factors, up to order and units.
+    answer:
+    - 1
+    - 2
+    explanation: $(1 + 2X)^2 = 1 + 4X + 4X^2 = 1$, so $1 + 2X$ is a unit that is not constant. $X$ is not a product of two
+      nonunits, since only $0$ and $1$ satisfy $e^2 = e$. But $X$ divides $2 \cdot 2 = 0$ and does not divide $2$, so $X$
+      is not prime. And $X \cdot X = (X + 2)(X + 2)$ is a second factorisation of $X^2$.
+    lean:
+      status: open

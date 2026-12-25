@@ -1,0 +1,150 @@
+owner: dev.ring.poly.grid.put-in-numbers
+piles:
+- name: count
+  title: Zeros on a grid
+  show: 4
+  place: before "When all values are zero"
+  note: '*Degree against side.* The total degree says how many full lines of the grid the zeros can fill at most. Compare
+    it with the number of values that each letter can take.'
+  items:
+  - id: dev.ring.poly.grid.put-in-numbers/largest-number-of-zeros
+    marks: {purpose: bound-the-zeros, capability: apply, about: [comb.algebraic.few-zeros], needs: [], world: grids of numbers,
+      load: 1}
+    form: numbers
+    question: A polynomial other than $0$ with rational coefficients has the given number of letters and the total degree
+      $d$. All letters take the values $1, \dots, 10$. What is the bound $d \cdot 10^{n - 1}$ for the number of zeros on
+      the grid?
+    rows:
+    - one letter, $d = 3$
+    - two letters, $d = 3$
+    - three letters, $d = 2$
+    answer:
+    - 3
+    - 30
+    - 200
+    explanation: For one letter it is the degree. For two letters it is $3 \cdot 10$, out of $100$ points. For three letters
+      it is $2 \cdot 100$, out of $1000$ points.
+    lean:
+      status: open
+  - id: dev.ring.poly.grid.put-in-numbers/count-on-the-grid
+    marks: {purpose: bound-the-zeros, capability: apply, about: [comb.algebraic.few-zeros], needs: [], world: grids of numbers,
+      load: 1}
+    form: numbers
+    question: Let $x$ and $y$ take the values $0, 1, 2, 3, 4$. How many of the $25$ points are zeros of the polynomial?
+    rows:
+    - $X - Y$
+    - $XY$
+    - $X + Y - 3$
+    answer:
+    - 5
+    - 9
+    - 4
+    explanation: $X - Y$ is $0$ on the diagonal. $XY$ is $0$ for $x = 0$ or $y = 0$, at $5 + 5 - 1$ points. $X + Y - 3$
+      is $0$ at $(0, 3), (1, 2), (2, 1), (3, 0)$. The bounds are $5$, $10$ and $5$.
+    lean:
+      status: open
+  - id: dev.ring.poly.grid.put-in-numbers/how-large-a-range
+    marks: {purpose: choose-the-range, capability: apply, about: [comb.algebraic.few-zeros], needs: [], world: grids of
+        numbers, load: 1}
+    form: numbers
+    question: Two different polynomials in several letters with rational coefficients have total degree at most $20$. One
+      chooses for each letter a random number from $1$ to $s$, independently, and compares the values. How large must $s$
+      be, so that the bound $\tfrac{20}s$ for the probability of an error is the given one?
+    rows:
+    - $\tfrac1{10}$
+    - $\tfrac1{100}$
+    - $\tfrac12$
+    answer:
+    - 200
+    - 2000
+    - 40
+    explanation: $\tfrac{20}s = \tfrac1{10}$ for $s = 200$, and so on. The number of letters does not matter.
+    lean:
+      status: open
+  - id: dev.ring.poly.grid.put-in-numbers/what-the-test-shows
+    marks: {purpose: judge-a-test, capability: explain, about: [comb.algebraic.few-zeros], needs: [], world: polynomials,
+      load: 1, belief: A passed test proves the claim.}
+    form: choice
+    many: true
+    question: Somebody claims that two polynomials in five letters with rational coefficients are equal. You put in random
+      numbers once and calculate both values. Which conclusions are certain?
+    options:
+    - If the values are different, the polynomials are different.
+    - If the values are equal, the polynomials are equal.
+    - If the values are equal, the polynomials are equal with probability at least $99$ percent.
+    - If the polynomials are equal, the values are equal.
+    answer:
+    - 0
+    - 3
+    explanation: Equal polynomials have equal values everywhere, so different values disprove the claim. Equal values can
+      also come from different polynomials, if the point is a zero of the difference. How probable this is depends on the
+      degree and on the range of the numbers.
+    lean:
+      status: open
+- name: identities
+  title: From values to identities
+  show: 3
+  place: before "Zero on an infinite grid, from memory"
+  note: '*A full grid, or only many points?* Infinitely many zeros can lie on a curve. What counts is a set of points in
+    which every letter takes infinitely many values independently of the others.'
+  items:
+  - id: dev.ring.poly.grid.put-in-numbers/enough-zeros
+    marks: {purpose: recognise-a-grid, capability: recognise, about: [ring.poly.grid], needs: [], world: the plane, load: 2,
+      belief: Infinitely many zeros are enough.}
+    form: choice
+    many: true
+    question: A polynomial $f$ in $X$ and $Y$ with real coefficients is $0$ at all points of the given set. For which sets
+      does it follow that $f$ is the polynomial $0$?
+    options:
+    - the circle $x^2 + y^2 = 1$
+    - all points $(m, n)$ with integers $m$ and $n$
+    - all points $(n, n^2)$ with integers $n$
+    - all points with $0 \le x \le 1$ and $0 \le y \le 1$
+    - all points $(x, 0)$ and $(x, 1)$ with real $x$
+    answer:
+    - 1
+    - 3
+    explanation: All points with whole coordinates, and all points of a square, contain an infinite grid. The circle is
+      the set of zeros of $X^2 + Y^2 - 1$. The points $(n, n^2)$ are zeros of $Y - X^2$. The points with $y = 0$ or $y =
+      1$ are zeros of $Y(Y - 1)$.
+    lean:
+      status: open
+  - id: dev.ring.poly.grid.put-in-numbers/same-values
+    marks: {purpose: recognise-a-grid, capability: recognise, about: [ring.poly.identity], needs: [], world: fields, load: 1,
+      belief: Equal values always mean equal polynomials.}
+    form: choice
+    many: true
+    question: Two polynomials in one letter with coefficients in the field $K$ have the same value at every element of $K$.
+      For which $K$ does it follow that they are the same polynomial?
+    options:
+    - the rational numbers
+    - the field with $5$ elements
+    - the complex numbers
+    - the field with $4$ elements
+    answer:
+    - 0
+    - 2
+    explanation: It follows for every infinite field. Over a finite field with $q$ elements the product of all $X - a$ is
+      $0$ everywhere and is not the polynomial $0$. For $q = 5$ this is $X^5 - X$.
+    lean:
+      status: open
+  - id: dev.ring.poly.grid.put-in-numbers/pass-to-all-rings
+    marks: {purpose: pass-to-other-rings, capability: explain, about: [ring.poly.identity], needs: [], world: any commutative
+        ring, load: 2, belief: What is true for integers is true in every commutative ring.}
+    form: choice
+    many: true
+    question: These statements are true for all integers $a, b, c, d$. For which does the argument with polynomials show
+      that they are true in every commutative ring?
+    options:
+    - $(ad - bc)^2 + (ac + bd)^2 = (a^2 + b^2)(c^2 + d^2)$
+    - If $ab = 0$, then $a = 0$ or $b = 0$.
+    - $(a + b)(a^2 - ab + b^2) = a^3 + b^3$
+    - If $a^2 = b^2$, then $a = b$ or $a = -b$.
+    answer:
+    - 0
+    - 2
+    explanation: 'The first and the third are equations between polynomials with integer coefficients. The second and the
+      fourth are not of this kind: they say "if" and "or". Modulo $6$ we have $2 \cdot 3 = 0$, and modulo $8$ the squares
+      of $1$ and $3$ are equal, but $3$ is not $1$ or $-1$.'
+    lean:
+      status: open

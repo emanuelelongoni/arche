@@ -383,6 +383,10 @@ import Arche.Drills.Items.BrokenMilometer
 import Arche.Drills.Items.WhichHand
 import Arche.Drills.Items.EveryNumberIsZero
 import Arche.Drills.Items.WholeEuros
+import Arche.Drills.Claims.Numbers
+import Arche.Drills.Items.MinusTimesMinus
+import Arche.Drills.Items.ThreeDots
+import Arche.Drills.Items.ThreeBooks
 import Arche.Drills.Items.UnderTheBell
 import Arche.Drills.Items.AskOneGroup
 import Arche.Drills.Items.WriteItOnce

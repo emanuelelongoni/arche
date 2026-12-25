@@ -3,9 +3,9 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of parts 1 to 3: find the sizes first, then count.**
+  **Proof of parts 1 to 3: find the sizes first, then count.**
 
-  *Idea.* First show $|A_{p}| = p^e$ for each prime separately, by counting the kernel and image of a power map. Then the multiplication map is injective because a product of commuting elements of coprime orders has order the product of their orders, and a map between finite sets of the same size that is injective is a bijection. No Bezout identity is used for parts 1 and 2; part 3 is about integers $c_i$ with $\sum_i c_i q_i = 1$, and their existence is proved below by the argument of Proof A.
+  *Idea.* First show $|A_{p}| = p^e$ for each prime separately, by counting the kernel and image of a power map. Then the multiplication map is injective because a product of commuting elements of coprime orders has order the product of their orders, and a map between finite sets of the same size that is injective is a bijection. No Bezout identity is used for parts 1 and 2; part 3 is about integers $c_i$ with $\sum_i c_i q_i = 1$, and their existence is proved below by the argument of the Bézout proof.
 
   The trivial group is the empty product. For the other cases let $m \ge 1$.
 
@@ -15,7 +15,7 @@ body: |-
 
   *Step 3: count.* The domain of $\mu$ has $p_1^{e_1} \cdots p_m^{e_m} = n = |A|$ elements by Step 1. An injective map between finite sets of the same size is a bijection, so $\mu$ is bijective. This is part 1.
 
-  *Part 3.* $A_{p_i} = A[p_i^{e_i}]$ by [[grp.abelian.primary-component]], and $A^{q_i} \subseteq A[p_i^{e_i}]$ as in Proof A. The restriction of the $q_i$-th power map to $A_{p_i}$ has trivial kernel, since an element of $A_{p_i}$ with $a^{q_i} = e$ has order dividing both $p_i^{e_i}$ and $q_i$; so the $q_i$-th powers of the elements of $A_{p_i}$ are $p_i^{e_i}$ distinct elements of $A^{q_i}$. So $|A^{q_i}| \ge |A_{p_i}|$, and with the inclusion, $A^{q_i} = A_{p_i}$. The $q_i$ have greatest common divisor $1$: a prime dividing every $q_i$ divides $n$, so it is some $p_j$, but $p_j$ does not divide $q_j$. So integers $c_i$ with $\sum_i c_i q_i = 1$ exist: the integer combinations of the $q_i$ form a subgroup $d\mathbb{Z}$ of $\mathbb{Z}$, with $d$ its least positive element, and $d$ divides every $q_i$, so $d = 1$. Given such $c_i$, the element $a^{c_i q_i}$ lies in $A^{q_i} = A_{p_i}$ and $\prod_i a^{c_i q_i} = a$, so by part 1 it is the component of $a$. $\blacksquare$
+  *Part 3.* $A_{p_i} = A[p_i^{e_i}]$ by [[grp.abelian.primary-component]], and $A^{q_i} \subseteq A[p_i^{e_i}]$ as in the Bézout proof. The restriction of the $q_i$-th power map to $A_{p_i}$ has trivial kernel, since an element of $A_{p_i}$ with $a^{q_i} = e$ has order dividing both $p_i^{e_i}$ and $q_i$; so the $q_i$-th powers of the elements of $A_{p_i}$ are $p_i^{e_i}$ distinct elements of $A^{q_i}$. So $|A^{q_i}| \ge |A_{p_i}|$, and with the inclusion, $A^{q_i} = A_{p_i}$. The $q_i$ have greatest common divisor $1$: a prime dividing every $q_i$ divides $n$, so it is some $p_j$, but $p_j$ does not divide $q_j$. So integers $c_i$ with $\sum_i c_i q_i = 1$ exist: the integer combinations of the $q_i$ form a subgroup $d\mathbb{Z}$ of $\mathbb{Z}$, with $d$ its least positive element, and $d$ divides every $q_i$, so $d = 1$. Given such $c_i$, the element $a^{c_i q_i}$ lies in $A^{q_i} = A_{p_i}$ and $\prod_i a^{c_i q_i} = a$, so by part 1 it is the component of $a$. $\blacksquare$
 source:
   path: lessons/groups/abelian/04-primary-decomposition.md
   first: 253

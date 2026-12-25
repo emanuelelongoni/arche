@@ -70,21 +70,22 @@
 - id: m5
   place: '"Two tracks that cross"'
   claim: >-
-    The tracks {(t, t)} and {(6 - t, 2t)}, t real, cross in the plane in the single point (4, 4), which the first reaches at t = 4 and the second at t = 2. The lines
-    {(t, t, t)} and {(6 - t, 2t, t)} of R^3 have no common point, neither direction contains the other, and (6, 0, 0) is not a(1, 1, 1) + b(-1, 2, 1) for any a, b.
-    If U + W = V, any two flats with the directions U and W meet. In dimension 2 two lines with different directions have U + W = V. In dimension 3 so have a plane
-    and a line whose direction is not contained in that of the plane, and two planes with different directions. In dimension 3 two subspaces of dimension 1 never
-    have U + W = V.
+    The tracks {(t, t)} and {(6 - t, 2t)}, t real, cross in the plane in the single point (4, 4), which the first reaches at t = 4 and the second at t =
+    2. The lines {(t, t, t)} and {(6 - t, 2t, t)} of R^3 have no common point, neither direction contains the other, and (6, 0, 0) is not a(1, 1, 1) + b(-1,
+    2, 1) for any a, b. If U + W = V, any two flats with the directions U and W meet. In dimension 2 two lines with different directions have U + W = V.
+    In dimension 3 so have a plane and a line whose direction is not contained in that of the plane, and two planes with different directions. In dimension
+    3 two subspaces of dimension 1 never have U + W = V. U + W = V if and only if every flat with the direction U meets every flat with the direction W.
   lean:
     path: lean/Arche/Developments/WhenFlatsMeet/Claim5.lean
     declaration: Arche.Developments.WhenFlatsMeet.Claim5.certificate
-    scope: All parts of the claim. The two tracks and the two lines are real; the sentences about U + W are proved over every field, and the first of them in every
-      dimension. The certificate also shows that the two sets of R^3 are the flats through (0, 0, 0) and (6, 0, 0) with the directions (1, 1, 1) and (-1, 2, 1).
+    scope: All parts of the claim. The two tracks and the two lines are real; the sentences about U + W are proved over every field, and the first of them
+      in every dimension. The certificate also shows that the two sets of R^3 are the flats through (0, 0, 0) and (6, 0, 0) with the directions (1, 1, 1)
+      and (-1, 2, 1). The equivalence is proved in every affine space over every field, in every dimension.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '"How much room do two flats need?" and "Where does the extra one come from?"'

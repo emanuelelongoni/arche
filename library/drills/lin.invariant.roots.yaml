@@ -1,0 +1,239 @@
+owner: lin.invariant.roots
+piles:
+- name: find
+  title: Find the numbers
+  show: 3
+  place: ::drills find
+  note: '*First the number, then the vector.* Often one does not need the polynomial. A law that the operator satisfies,
+    or the form of its matrix, may show the numbers at once.'
+  items:
+  - id: lin.invariant.roots/from-a-law
+    marks: {purpose: eigenvalue-from-a-law, capability: recognise, about: [lin.invariant.roots], needs: [], world: any,
+      load: 2}
+    form: choice
+    many: true
+    question: A number $\lambda$ is an eigenvalue of $T$ if $Tv = \lambda v$ for some $v \ne 0$. Let $T$ be a linear map
+      from a real vector space to itself with $T(T(v)) = T(v) + 6v$ for every $v$. Which of these numbers can be an eigenvalue
+      of such a $T$?
+    options:
+    - $-2$
+    - $2$
+    - $6$
+    - $3$
+    notes:
+    - ''
+    - Put an eigenvector into the law and compare.
+    - Put an eigenvector into the law and compare.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'If $Tv = \lambda v$ with $v \ne 0$, then $\lambda^2 v = (\lambda + 6)v$, so $\lambda^2 - \lambda - 6 =
+      (\lambda - 3)(\lambda + 2) = 0$. Both occur: multiplication by $3$, and by $-2$, satisfies the law.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EigenvaluePage.lean
+      declaration: Arche.Drills.Items.EigenvaluePage.from_a_law
+      scope: An eigenvalue c of a linear map T on a real vector space with T(T(v)) = T(v) + 6v for every v satisfies c^2
+        - c - 6 = (c - 3)(c + 2) = 0. So -2 and 3 can occur, and 2 and 6 cannot. On every real vector space other than {0},
+        of any dimension, multiplication by 3 and by -2 satisfies the law and has this eigenvalue.
+  - id: lin.invariant.roots/triangular-matrix
+    marks: {purpose: eigenvalues-of-a-matrix, capability: apply, about: [lin.invariant.roots, lin.invariant.multiplicity],
+      needs: [], world: matrices, load: 2, belief: A root that occurs twice has two independent eigenvectors.}
+    form: numbers
+    question: A number $\lambda$ is an eigenvalue of $T$ if $Tv = \lambda v$ for some $v \ne 0$. Let $T$ be the operator
+      of the real matrix $\begin{pmatrix} 2 & 5 & 1 \\ 0 & -1 & 4 \\ 0 & 0 & 2 \end{pmatrix}$, applied to columns.
+    rows:
+    - How many different eigenvalues?
+    - The smallest eigenvalue
+    - Dimension of the space of all $v$ with $Tv = 2v$
+    answer:
+    - 2
+    - -1
+    - 1
+    explanation: $\det(tI - A) = (t - 2)^2 (t + 1)$, so the eigenvalues are $2$ and $-1$. For $2$ the system $(A - 2I)v
+      = 0$ says $5y + z = 0$ and $-3y + 4z = 0$, so $y = z = 0$. The solutions are the multiples of $(1, 0, 0)$, although
+      $2$ stands on the diagonal twice.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EigenvaluePage.lean
+      declaration: Arche.Drills.Items.EigenvaluePage.triangular_matrix
+      scope: 'The operator of the matrix has exactly the eigenvalues 2 and -1, the smallest is -1, and the space of all
+        v with Tv = 2v has dimension 1. Also proved: det(tI - A) = (t - 2)^2 (t + 1), the two equations for Tv = 2v, and
+        that its solutions are the multiples of (1, 0, 0).'
+  - id: lin.invariant.roots/two-cycles
+    marks: {purpose: eigenvalues-of-a-matrix, capability: apply, about: [lin.invariant.roots], needs: [complex-numbers],
+      world: permutations, load: 3}
+    form: numbers
+    question: 'A number $\lambda$ is an eigenvalue of $T$ if $Tv = \lambda v$ for some $v \ne 0$. Take a space of dimension
+      $6$, first over the complex numbers and then over the real numbers. A linear map $T$ sends the vectors of a basis
+      $e_1, \dots, e_6$ to each other: $e_1 \to e_2 \to e_3 \to e_1$, $e_4 \to e_5 \to e_4$ and $e_6 \to e_6$.'
+    rows:
+    - How many different eigenvalues over the complex numbers?
+    - How many over the real numbers?
+    - Dimension of the space of all $v$ with $Tv = v$
+    answer:
+    - 4
+    - 2
+    - 3
+    explanation: On the three parts the eigenvalues are the numbers with $\lambda^3 = 1$, with $\lambda^2 = 1$, and $1$.
+      Together these are $1$, $-1$ and two that are not real. A vector is kept exactly when its coordinates are equal along
+      each cycle, so three numbers can be chosen.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EigenvaluePage.lean
+      declaration: Arche.Drills.Items.EigenvaluePage.two_cycles
+      scope: For every such T on a complex vector space there are 4 different eigenvalues, 1, -1 and two that are not real;
+        on a real vector space there are 2, namely 1 and -1. Over any field the space of all v with Tv = v has dimension
+        3, the eigenvalues are the numbers with c^3 = 1, with c^2 = 1, and 1, and a vector is kept exactly when its coordinates
+        are equal along each cycle.
+- name: why
+  title: Follow the chain
+  show: 3
+  place: ::drills why
+  note: '*Which step needs what?* Go through the chain of reasons, and ask at each step what it uses.'
+  items:
+  - id: lin.invariant.roots/turn-the-knob
+    marks: {purpose: four-conditions, capability: apply, about: [lin.invariant.roots], needs: [], world: matrices, load: 1,
+      belief: Whether there is a solution can only be said when $b$ is known.}
+    form: numbers
+    question: The real $3$ by $3$ matrix $A$ has exactly the eigenvalues $1$, $2$ and $5$, that is, $Av = \lambda v$ has
+      a solution $v \ne 0$ exactly for these $\lambda$. Look at the equations $Av - \lambda v = b$, where $\lambda$ is a
+      real number and $b$ is in $\mathbb{R}^3$.
+    rows:
+    - For how many numbers $\lambda$ does some $b$ have no solution?
+    - How many solutions for $\lambda = 4$ and $b = (7, 0, 1)$?
+    answer:
+    - 3
+    - 1
+    explanation: $A - \lambda I$ fails to be surjective exactly for the eigenvalues. For $\lambda = 4$ it can be inverted,
+      so there is exactly one solution for each $b$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EigenvaluePage.lean
+      declaration: Arche.Drills.Items.EigenvaluePage.turn_the_knob
+      scope: 'For every real 3 by 3 matrix with exactly the eigenvalues 1, 2 and 5: there are 3 numbers for which some b
+        has no solution, and for the number 4 there is exactly one solution for each b, so also for (7, 0, 1). For every
+        real 3 by 3 matrix, some b has no solution exactly when the number is an eigenvalue. A matrix with the eigenvalues
+        1, 2 and 5 exists.'
+  - id: lin.invariant.roots/a-real-one
+    marks: {purpose: which-numbers, capability: explain, about: [lin.invariant.roots], needs: [], world: any, load: 2, belief: Every
+        polynomial splits into linear factors.}
+    form: fault
+    question: 'Someone claims: *every linear map $T$ from a real vector space $V \ne \lbrace 0 \rbrace$ of finite dimension
+      $n$ to itself has a real eigenvalue.* Which is the first line that does not follow?'
+    lines:
+    - Choose $v \ne 0$. The $n + 1$ vectors $v, Tv, \dots, T^n v$ are dependent.
+    - So there is a real polynomial $p \ne 0$ with $p(T)v = 0$, and it is not constant.
+    - So $p(t) = c\,(t - \lambda_1) \cdots (t - \lambda_m)$ with real numbers $\lambda_i$ and $c \ne 0$.
+    - If all $T - \lambda_i$ were injective, $p(T)v$ would not be $0$. So one of the $\lambda_i$ is an eigenvalue.
+    answer: 2
+    explanation: A real polynomial need not have a real root. For the quarter turn of the plane, $T(Tv) = -v$, so $p(t)
+      = c\,(t^2 + 1)$ with $c \ne 0$, and this has no real root.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EigenvaluePage.lean
+      declaration: Arche.Drills.Items.EigenvaluePage.a_real_one
+      scope: 'The claim is false, because the quarter turn of the plane has no real eigenvalue. The first two lines are
+        proved for every operator on a real space of finite dimension, and the last line follows from the product in the
+        third. The third line fails for the quarter turn: every real p other than 0, of degree at most 2, with p(T)v = 0
+        for some v other than 0 is a multiple of t^2 + 1 and is not a product of a number and real factors t - a.'
+  - id: lin.invariant.roots/row-operation
+    marks: {purpose: four-conditions, capability: explain, about: [lin.invariant.roots], needs: [determinants], world: matrices,
+      load: 2, belief: Row operations keep the eigenvalues.}
+    form: yesno
+    question: In a square matrix of real numbers, a multiple of one row is added to another row. Must the new matrix have
+      the same real eigenvalues as the old one?
+    answer: false
+    explanation: The determinant stays the same, but $\det(tI - A)$ does not in general. In $\begin{pmatrix} 0 & 1 \\ 1
+      & 0 \end{pmatrix}$, with the eigenvalues $1$ and $-1$, add the second row to the first. The new matrix $\begin{pmatrix}
+      1 & 1 \\ 1 & 0 \end{pmatrix}$ has the polynomial $t^2 - t - 1$, and neither $1$ nor $-1$ is a root.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EigenvaluePage.lean
+      declaration: Arche.Drills.Items.EigenvaluePage.row_operation
+      scope: 'It is false that the real eigenvalues must stay the same: the matrix with the rows (0, 1) and (1, 0) has exactly
+        the eigenvalues 1 and -1, and adding the second row to the first gives a matrix with the polynomial t^2 - t - 1,
+        for which neither is an eigenvalue. For every real square matrix, adding a multiple of one row to another row keeps
+        the determinant.'
+- name: relations
+  title: What the polynomial knows
+  show: 3
+  place: ::drills relations
+  note: '*One polynomial, many answers.* The value of $\det(tI - A)$ at a number says whether this number is an eigenvalue.
+    Ask of every other property of $A$ whether two matrices with the same polynomial must share it.'
+  items:
+  - id: lin.invariant.roots/what-it-knows
+    marks: {purpose: eigenvalues-of-a-matrix, capability: recognise, about: [lin.invariant.roots, lin.charpoly.polynomials],
+      needs: [determinants], world: matrices, load: 2, belief: The characteristic polynomial determines the matrix up to
+        a change of basis.}
+    form: choice
+    many: true
+    question: Of a real square matrix $A$ one knows only the polynomial $\det(tI - A)$. What can one be sure to find from
+      it?
+    options:
+    - The determinant of $A$
+    - The sum of the entries on the diagonal
+    - Whether $A$ can be inverted
+    - Whether there is a basis of eigenvectors of $A$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Compare the identity with another triangular matrix that has the same diagonal.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: For $t = 0$ one gets $\det(-A) = \pm\det A$, and the degree gives the sign. The coefficient below the highest
+      is $-1$ times the trace. But $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+      have the same polynomial, and only the first has a basis of eigenvectors.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EigenvaluePage.lean
+      declaration: Arche.Drills.Items.EigenvaluePage.what_it_knows
+      scope: Real square matrices with the same polynomial have the same size, the same determinant and the same sum of
+        the diagonal, and both or neither can be inverted. The identity and the matrix with the rows (1, 1) and (0, 1) have
+        the same polynomial, and only the first has a basis of eigenvectors. The degree, the value det(-A) at 0 and the
+        coefficient below the highest are proved as the explanation gives them.
+  - id: lin.invariant.roots/three-values
+    marks: {purpose: eigenvalues-of-a-matrix, capability: apply, about: [lin.invariant.roots, lin.charpoly.trace-sum], needs: [
+        determinants], world: matrices, load: 2, belief: Different eigenvalues stay different when one squares the matrix.}
+    form: numbers
+    question: A real $3$ by $3$ matrix $A$ has the eigenvalues $1$, $2$ and $-2$, that is, $\det(tI - A) = (t - 1)(t - 2)(t
+      + 2)$.
+    rows:
+    - $\det A$
+    - $\det(A - 3I)$
+    - How many different eigenvalues has $A^2$?
+    answer:
+    - -4
+    - -10
+    - 2
+    explanation: The three eigenvalues are different, so there is a basis of eigenvectors, and in it $A$ is diagonal with
+      the entries $1, 2, -2$. So $\det A = -4$, and $A - 3I$ has the entries $-2, -1, -5$ with the product $-10$. $A^2$
+      has the entries $1, 4, 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EigenvaluePage.lean
+      declaration: Arche.Drills.Items.EigenvaluePage.three_values
+      scope: 'For every real 3 by 3 matrix A with this polynomial: det A = -4, det(A - 3I) = -10, and A^2 has exactly the
+        eigenvalues 1 and 4. There is a basis of eigenvectors, on which A, A - 3I and A^2 multiply by the numbers that the
+        explanation names. Such a matrix exists.'
+  - id: lin.invariant.roots/zero-diagonal
+    marks: {purpose: eigenvalues-of-a-matrix, capability: recognise, about: [lin.invariant.roots], needs: [], world: matrices,
+      load: 1, belief: The entries on the diagonal are the eigenvalues.}
+    form: yesno
+    question: In a real square matrix all entries on the diagonal are $0$. Can the matrix have the eigenvalue $5$?
+    answer: true
+    explanation: $\begin{pmatrix} 0 & 5 \\ 5 & 0 \end{pmatrix}$ sends $(1, 1)$ to $(5, 5)$. For a triangular matrix the
+      entries on the diagonal are the eigenvalues, but for other matrices they need not be. In general the diagonal shows
+      only their sum, if each is taken as often as it is a root, over the complex numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EigenvaluePage.lean
+      declaration: Arche.Drills.Items.EigenvaluePage.zero_diagonal
+      scope: The matrix with the rows (0, 5) and (5, 0) has only 0 on the diagonal, sends (1, 1) to (5, 5) and so has the
+        eigenvalue 5. The eigenvalues of every real triangular matrix, upper or lower, are the entries on its diagonal,
+        and for every real square matrix the sum of the diagonal is the sum of the complex roots of its polynomial, each
+        taken as often as it is a root.

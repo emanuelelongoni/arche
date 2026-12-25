@@ -1181,7 +1181,7 @@ Existence theorems turned into procedures.
 3. **How are invariants counted?** 2 atoms.
    - *Needs, traced:* [How is a character table filled in?](groups.md#characters) · [What does one equation do?](#dimension-ring) · [When is there a basis of eigenvectors?](linear.md#invariant) · [Why are there finitely many generators?](#invariants)
 4. **What are the invariants of the solids and of matrices?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [How does one three-cycle bring all the others?](groups.md#alternating) · [Which polynomials survive every permutation?](#invariants) · [What does the icosahedron show?](groups.md#larger-specimens)
+   - *Needs, traced:* [What can be made of a single permutation if one may rename the points?](groups.md#alternating) · [Which polynomials survive every permutation?](#invariants) · [What does the icosahedron show?](groups.md#larger-specimens)
 
 <a id="real-roots"></a>
 

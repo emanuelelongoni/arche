@@ -9,6 +9,7 @@ Written by Opus 5.6, 25 December 2026. Seven treatises, `library/treatises/<name
 3. **`loops`, `table`, `waves`, `primes`, `film`.** One doubting found one false sentence, one invalid inference and 23 missing steps. All were mended, and the mended sentences were never read again. So read the reasons, not only the statements: Lean certifies that a statement is true, not that the page proves it.
 4. **Do the certificates say what the sentences say?** For all seven, the JSON against the sentence before each mark.
 5. **`library/subjects/groups.md` (the subject Groups, new, PR 1661).** It tells a history and proves nothing, so nothing in it has a certificate. Nobody but its writer has read it. Look first at the quotations and years against their sources, at "What comes back" (from the table one finds the four subgroups of size 3, and the group moves them as the four things), at the sums of the matrices (3 once, 1 six times, 0 eight times, -1 nine times), and at the seven sentences under "Around it". The scene `web/scenes/groups.js` computes every picture from the group itself.
+6. **`squares.md` (numbers, new, PR 1661).** Read by nobody but its writer; no Lean yet. The statement on primes and the symmetric name was checked by computer for every prime p < 3000 that leaves 1 on division by 4. Look first at the proof under "Thirteen" (parity of the number of digits, p' = n), at the second measure f under "No other way" (Dehn's theorem), and at "Shapes that come back" (signs, and that the inverse of the factor is whole).
 
 ## 2. Certificates wanted
 
@@ -29,6 +30,13 @@ Each of these stands on a page as "On trust", or is a reason in a proof that no 
 | planes | The ranks of (A - z)^k for all z and k decide whether two complex matrices are similar | Jordan form; look in TauCeti |
 | bells | The proof of {walk} by weaving, as its own theorem | `walk` uses it inside |
 | bells | The last 42 rows of the peal are those of the small circle | Checked in Python only |
+| squares | Euclid's algorithm ends at the gcd; ax + by = gcd; a prime divides a factor; unique factorisation | All in Mathlib |
+| squares | [3;7,15,1] = 355/113, and the first digits of pi are 3, 7, 15, 1, 292 | Interval bounds for pi in Mathlib |
+| squares | abs(alpha - p/q) <= 1/(x q^2) with x the exact remaining ratio | Mathlib has convergents of `GenContFract` |
+| squares | For p = 1 mod 4 prime and n < p/2 with p dividing n^2+1: the quotients of (p, n) are a palindrome of even length, and the remainders in the middle satisfy x^2+y^2 = p | Our own statement; matrices [a,1;1,0] |
+| squares | Dehn: a rectangle cut into finitely many squares has a rational ratio | A Q-linear map with f(1)=1, f(alpha)=-1; the grid of all cut lines |
+| squares | A shape that comes back gives e with e^2-(a+d)e+(ad-bc)=0, ad-bc = 1 or -1, and e^k+e'^k is an integer | Short |
+| squares | Lagrange: the name of a quadratic irrational repeats from some place on | On trust on the page |
 
 ## 3. After that
 

@@ -4,7 +4,7 @@ Astra has two jobs, by the owner's word of 25 December 2026: it writes the Lean 
 
 Nobody keeps a list. `tools/astra_work.py` works out what is missing from the repository itself, gives each session a piece that no other session has, and keeps the claims on [issue 1686](https://github.com/emanuelelongoni/arche/issues/1686). What was reviewed is recorded on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242) with a fingerprint of the exact text, so a text that changes later comes back. `python3 tools/astra_work.py board` shows who has what and what is left; `python3 tools/astra.py queue` lists the texts to review.
 
-The order: first the pieces that no program can find, which the [plan](astra-batch/plan.json) names; then certificates and reviews in turns, both beginning with the open pull requests that are not drafts, the oldest first. Certificates after that: open claims of pages and drills, then proofs before the witnesses of false statements before solutions of exercises, first the statements that most others need, and last a further proof of a statement that has a certificate already. Reviews after that: what is not in `main` yet comes first; readings, treatises, pages, inquiries and designs before drills and atoms.
+The order: first the pieces that no program can find, which the [plan](astra-batch/plan.json) names; then certificates and reviews in turns, both beginning with the open pull requests that are not drafts, the oldest first. Certificates after that: open claims of pages and drills, then proofs before the witnesses of false statements before solutions of exercises, first the statements that most others need, and last a further proof of a statement that has a certificate already. Reviews after that: what is not in `main` yet comes first; readings, treatises, subjects, pages, inquiries and designs before drills and atoms.
 
 ## The prompt
 
@@ -57,7 +57,7 @@ That a proof has a certificate and that a text was reviewed are two things. Say 
 
 ## For writers
 
-- A proof without a `lean:` block, and a reading, treatise, page, inquiry, design or file of drills that is new or changed, enter the work by themselves once they are merged into `claude/inquiry-uniform-fibres` or `main`. New atoms are reviewed only if someone asks, because there are over 30,000: `python3 tools/astra.py want --pr <number>`.
+- A proof without a `lean:` block, and a reading, treatise, subject, page, inquiry, design or file of drills that is new or changed, enter the work by themselves once they are merged into `claude/inquiry-uniform-fibres` or `main`. New atoms are reviewed only if someone asks, because there are over 30,000: `python3 tools/astra.py want --pr <number>`.
 - A pull request that waits for Astra stays open and is not a draft: that puts its proofs, its claims with `status: open` and its texts first. Nothing else is needed. A claim that stands in no atom and in no YAML file has to be named in the plan, under `asked`.
 - Hints for a proof or a review go into a note `docs/agents/astra-batch/<lane>.md`. Name each atom or page by its full ID: whoever gets that piece is pointed to the note.
 

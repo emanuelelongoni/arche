@@ -162,3 +162,10 @@ def test_a_link_in_the_tree_is_not_followed(repo):
     (repo / "library/developments/dev.z.md").symlink_to("/etc/passwd")
     commit(repo, {})
     assert "reading:dev.z" not in astra.Tree("HEAD").units()
+
+
+def test_a_subject_is_one_page_of_prose(repo):
+    head = commit(repo, {"library/subjects/groups.md": "Groups.\n", "library/subjects/README.md": "No unit.\n"})
+    tree = astra.Tree(head)
+    assert [u for u in tree.units() if u.startswith("subject:")] == ["subject:groups"]
+    assert tree.parts("subject:groups") == ["library/subjects/groups.md"]

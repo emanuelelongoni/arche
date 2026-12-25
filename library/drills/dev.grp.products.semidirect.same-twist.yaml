@@ -26,10 +26,13 @@ piles:
       $k$ times by the second. Modulo $13$ we have $9^2 = 81 = 3$. Modulo $11$ the powers $4, 4^2, 4^3, 4^4$ are $4, 5,
       9, 3$, and the powers $9, 9^2, 9^3$ are $9, 4, 3$. Since $k$ is prime to $m$, the map is also a bijection.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SameTwist.lean
       declaration: Arche.Drills.Items.SameTwist.find_the_renaming
-      scope: To be written.
+      scope: For all actions with the multipliers named, and every k with 1 ≤ k < m, the map (x, j) ↦ (x, kj) is an isomorphism
+        if and only if k is 2, 4, 3 in the three rows; the groups exist. In general, for m ≥ 1 and multipliers t and u,
+        the map respects products if and only if t = u^k, and it is an isomorphism if and only if moreover k is prime to
+        m.
 - name: order-two
   title: Count the elements of order two
   show: 1
@@ -58,10 +61,12 @@ piles:
       with five solutions, the multiples of $3$. For $t = 11$ it is $12x = 0$, with the solutions $0, 5, 10$. For $t = 14$
       all $x$ will do. The four numbers are different, so no two of these groups are isomorphic.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SameTwist.lean
       declaration: Arche.Drills.Items.SameTwist.elements_of_order_two
-      scope: To be written.
+      scope: For every action of C₂ on C₁₅ with the multiplier 1, 4, 11, 14 the product has exactly 1, 5, 3, 15 elements
+        of order two. No (x, 0) has order two, the square of (x, 1) is ((1 + t)x, 0), and the solutions of (1 + t)x = 0
+        are the ones named. All four groups exist, and no two of them are isomorphic.
 - name: images
   title: Count the images
   show: 1
@@ -88,14 +93,18 @@ piles:
     explanation: The image is a subgroup of the multiplicative group modulo $n$, which is cyclic of order $n - 1$ for a
       prime $n$. The order of the image divides $n - 1$ and $m$, and there is one subgroup of each such order. For $C_7$
       and $C_3$ the orders are $1, 3$. For $C_{13}$ and $C_4$ they are $1, 2, 4$, for $C_7$ and $C_6$ they are $1, 2, 3,
-      6$, and for $C_5$ and $C_3$ only $1$. Different images give different groups. For if the image has $d$ elements, the
-      elements of $C_m$ that act trivially, $m/d$ in number, form the part of the centre outside $C_n$, and the centre has
-      $m/d$ elements unless $d = 1$.
+      6$, and for $C_5$ and $C_3$ only $1$. Equal images give isomorphic groups, since another generator of $C_m$ turns
+      one action into the other. Different images give different groups. For let the image have $d$ elements. If $d = 1$,
+      the group is abelian. If $d > 1$, the centre consists of the pairs $(0, j)$ for which $j$ acts trivially, and there
+      are $m/d$ of them. So the group determines $d$, and with it the image.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SameTwist.lean
       declaration: Arche.Drills.Items.SameTwist.how_many_groups
-      scope: To be written.
+      scope: Over all actions of C_m on C_n, the number of isomorphism classes of the products is 2, 3, 4, 1 in the four
+        rows. In general, for n prime and m ≥ 1, two products are isomorphic if and only if the two images are equal, and
+        the sizes of the images are exactly the common divisors of n − 1 and m, which are the ones named. If the image has
+        d ≠ 1 elements, the centre consists of the m/d pairs (0, j) for which j acts trivially; if d = 1, the group is abelian.
 - name: two-primes
   title: Is there a twist at all?
   show: 1
@@ -130,10 +139,12 @@ piles:
       $q - 1$. The group $C_q$ never acts nontrivially on $C_p$, since $q$ does not divide $p - 1$. Now $3$ divides $6$
       and $12$, and $5$ divides $10$. But $3$ divides neither $4$ nor $10$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SameTwist.lean
       declaration: Arche.Drills.Items.SameTwist.orders_with_a_twist
-      scope: To be written.
+      scope: A semidirect product of two cyclic groups of prime order that is not abelian exists with 21, 39 and 55 elements,
+        and none exists with 15 or 33, whichever of the two groups acts. In general, for primes p < q, it exists if and
+        only if p divides q − 1, C_p then acts nontrivially on C_q, and C_q never acts nontrivially on C_p.
 - name: recover
   title: Read the twist from the group
   show: 1
@@ -154,7 +165,10 @@ piles:
       an automorphism $\beta$ into $\alpha \beta \alpha^{-1}$. This is $\beta$ again, since any two automorphisms of a cyclic
       group commute.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SameTwist.lean
       declaration: Arche.Drills.Items.SameTwist.recover_the_image
-      scope: To be written.
+      scope: 'For all coprime n and m and any two actions of C_m on C_n with isomorphic products, the same automorphisms
+        of C_n occur in both actions. The steps of the explanation are proved too: C_n consists of the g with g^n = e, an
+        isomorphism restricts to an automorphism α of C_n and turns the action β of an element into αβα⁻¹, and automorphisms
+        of a cyclic group commute. The multipliers 2 and 4 for C₇ and C₃ show that two different actions can meet the condition.'

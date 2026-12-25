@@ -4,8 +4,8 @@ piles:
   title: Do any two subgroups meet?
   show: 2
   place: after the statement on groups in which any two subgroups meet
-  note: '*Look for two that miss each other.* One pair of subgroups with only the identity in common is enough to show that
-    the statement does not apply. Small subgroups are the best candidates.'
+  note: '*Look for two that miss each other.* One pair of subgroups, both different from the trivial one, with only the
+    identity in common is enough to show that the statement does not apply. Small subgroups are the best candidates.'
   items:
   - check: dev.grp.products.complements.no-copy-inside.check-06
     marks: {purpose: do-all-subgroups-meet, needs: [], world: several, load: 1}
@@ -31,10 +31,14 @@ piles:
       if and only if $d$ and $n/d$ have no common factor except $1$. For $n = 12$ this leaves $d = 1, 3, 4, 12$. For $n
       = 30 = 2 \cdot 3 \cdot 5$ all eight divisors will do.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoCopyInside.lean
       declaration: Arche.Drills.Items.NoCopyInside.how_many_split_off
-      scope: To be written.
+      scope: The numbers of normal subgroups with a complement are 2, 4, 8 and 2. For every n ≥ 1 the additive group modulo
+        n has exactly one subgroup of each order d that divides n, a complement of it has order n/d, and it has one if and
+        only if d and n/d are coprime; for 12 the orders are 1, 3, 4, 12, for 30 all eight divisors. Modulo 8 every subgroup
+        other than {0} contains 4, in Q₈ every one other than {1} contains -1, and in every group the trivial subgroup and
+        the whole group are complements of each other.
 - name: orders
   title: Compare the orders
   show: 1
@@ -70,10 +74,12 @@ piles:
       subgroup of order four is a complement if and only if it does not contain $x$. All three contain $(0, 2)$. Only the
       last contains $(1, 0)$, and only the last contains $(1, 2)$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoCopyInside.lean
       declaration: Arche.Drills.Items.NoCopyInside.three_of_order_two
-      scope: To be written.
+      scope: In ℤ/2 × ℤ/4 the subgroup {(0,0), x} has exactly 2, 0 and 2 complements for x = (1,0), (0,2), (1,2). The subgroups
+        with four elements are exactly the three listed ones, and one of them is a complement if and only if it does not
+        contain x. All three contain (0,2), and only the last contains (1,0) and only the last contains (1,2).
   - id: dev.grp.products.complements.no-copy-inside/copy-or-complement
     marks: {purpose: copy-or-complement, capability: recognise, about: [grp.products.complement], needs: [], world: any,
       load: 2, belief: A copy of the quotient that does not lie in the normal subgroup is a complement.}
@@ -100,19 +106,22 @@ piles:
     explanation: $K$ has $|G/N|$ elements, so $|N| \cdot |K| = |G|$. Then each of the two conditions $N \cap K = \lbrace
       e \rbrace$ and $NK = G$ gives the other. If the orders are coprime, the intersection is trivial, since its order divides
       both. In the symmetries of a square let $r$ be a quarter turn and $s$ a reflection, $N = \lbrace e, r^2 \rbrace$ and
-      $K = \lbrace e, r^2, s, r^2s \rbrace$. In $G/N$ all squares are trivial, so $K$ is isomorphic to it. $K$ is normal
-      and does not lie in $N$, but it contains $N$.
+      $K = \lbrace e, r^2, s, r^2s \rbrace$. $K$ and $G/N$ both have four elements, and in both every square is trivial,
+      so they are isomorphic. $K$ is normal and does not lie in $N$, but it contains $N$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoCopyInside.lean
       declaration: Arche.Drills.Items.NoCopyInside.copy_or_complement
-      scope: To be written.
+      scope: 'For every finite group G, normal subgroup N and subgroup K isomorphic to G/N: |N|·|K| = |G|, each of the conditions
+        N ∩ K = {e}, coprime orders and NK = G makes K a complement of N, and the first and the last are equivalent. The
+        other two options are refuted together by N = {e, r²} and K = {e, r², s, r²s} in the symmetries of a square: K is
+        isomorphic to G/N, normal, not inside N, and contains N.'
 - name: no-rule
   title: Does this promise a complement?
   show: 1
   place: after the question about a simple rule
-  note: '*Try the smallest groups first.* For each condition look for a small group that satisfies it and has no complement.
-    The cyclic group of order four and the quaternion group are good places to begin.'
+  note: '*Try the smallest groups first.* For each condition look for a small group with a normal subgroup that satisfies
+    it and has no complement. If you find none, try to prove that there is always one.'
   items:
   - id: dev.grp.products.complements.no-copy-inside/what-promises-one
     marks: {purpose: what-promises-a-complement, capability: recognise, about: [grp.products.false-quotient-lifts-to-subgroup],
@@ -135,13 +144,18 @@ piles:
     answer:
     - 2
     - 4
-    explanation: If $G/N$ is infinite cyclic, generated by the coset of $x$, then $\langle x \rangle$ is a complement, for
-      $x^k$ lies in $N$ only for $k = 0$. A cyclic group of order $30$ has one subgroup for each divisor $d$ of $30$, and
-      $d$ and $30/d$ are coprime, so the subgroups of these orders are complements of each other. The subgroup of order
-      two in the cyclic group of order four refutes the first two conditions. In the quaternion group $\lbrace 1, -1 \rbrace$
-      is the centre, and it lies in every subgroup other than $\lbrace 1 \rbrace$.
+    explanation: 'If $G/N$ is infinite cyclic, generated by the coset of $x$, then $\langle x \rangle$ is a complement:
+      every element of $G$ lies in a coset $x^kN$, and $x^k$ lies in $N$ only for $k = 0$. A cyclic group of order $30$
+      has one subgroup for each divisor $d$ of $30$, and $d$ and $30/d$ are coprime, so the subgroups of these orders are
+      complements of each other. The subgroup of order two in the cyclic group of order four refutes the first two conditions.
+      In the quaternion group $\lbrace 1, -1 \rbrace$ is the centre, and it lies in every subgroup other than $\lbrace 1
+      \rbrace$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoCopyInside.lean
       declaration: Arche.Drills.Items.NoCopyInside.what_promises_one
-      scope: To be written.
+      scope: For every group G, infinite ones included, a normal subgroup N has a complement if G/N is infinite cyclic,
+        namely the subgroup generated by any x whose coset generates G/N, and x^k lies in N only for k = 0. In a cyclic
+        group with 30 elements every subgroup of order d has every subgroup of order 30/d as a complement. The other three
+        conditions are refuted by the subgroup of order two in the cyclic group of order four and by the centre {1, -1}
+        of the quaternion group, which lies in every subgroup other than {1}.

@@ -17,7 +17,7 @@ assumes:
   - {atom: grp.zoo.dn, capability: read}
 ---
 
-In the group $D_4$ of the symmetries of a square, the four rotations form a normal subgroup $N$. Each reflection $t$ gives a complement $\lbrace e, t \rbrace$ of $N$. There are four reflections, and so [four complements][^axes].
+In the group $D_4$ of the symmetries of a square, the four rotations form a normal subgroup $N$. A complement of $N$ has one element in each of the two cosets of $N$. So it consists of $e$ and one reflection $t$, and each $\lbrace e, t \rbrace$ is a complement. There are four reflections, and so [four complements][^axes].
 
 [^axes]: ![axes]
   The four axes of a square.
@@ -25,7 +25,7 @@ In the group $D_4$ of the symmetries of a square, the four rotations form a norm
 A symmetry $g$ of the square carries the complement $H$ to the conjugate $gHg^{-1}$, which is a complement again. If $t$ is the reflection in an axis, then $gtg^{-1}$ is the reflection in the axis to which $g$ carries it. Can each of the four be carried to each other one?
 
 :::pause
-What do you see in the square?
+Which axes can be carried to which?
 +++
 Two axes go through corners, and two through the middles of sides. A symmetry carries corners to corners. So an axis of one kind never goes to one of the other kind. Within each kind a quarter turn exchanges the two.
 :::
@@ -33,15 +33,15 @@ Two axes go through corners, and two through the middles of sides. A symmetry ca
 Here we could see the four complements and their two kinds. We look for a way to find them when there is nothing to see.
 
 :::write guess line | A guess
-Take a regular pentagon and a regular hexagon. How many complements has the group of rotations in each case, and into how many kinds do they fall, if complements that can be carried into one another count as one kind?
+Take a regular pentagon and a regular hexagon. In the group of all its symmetries, how many complements has the group of rotations in each case, and into how many kinds do they fall, if complements that can be carried into one another count as one kind?
 :::
 
 ## Comparing with one of them
 
-Let $N$ be a normal subgroup of $G$ and $H$ a complement, which we fix. Let $K$ be another complement. Each coset $Nh$, with $h$ in $H$, contains exactly one element of $K$. It is $d(h)\,h$ for some $d(h)$ in $N$. So $K$ is known as soon as we know the function $d \colon H \to N$. It says [how far $K$ is from $H$][^distance] in each coset.
+Let $N$ be a normal subgroup of $G$ and $H$ a complement, which we fix. Let $K$ be any complement. Each coset $Nh$, with $h$ in $H$, contains exactly one element of $K$. It is $d(h)\,h$ for some $d(h)$ in $N$. So $K$ is known as soon as we know the function $d \colon H \to N$. It says [how far $K$ is from $H$][^distance] in each coset.
 
 [^distance]: ![distance]
-  The columns are the cosets of $N$. The dark dots are $H$, and the green dots with the first dark one are $K$. The arrow in the column of $h$ is the factor $d(h)$.
+  The columns are the cosets of $N$. The dark dots are $H$, and the green dots with the first dark one are $K$. The arrow in the column of $h$ is the factor $d(h)$. In the first column $d(e) = e$, and there is no arrow.
 
 Which functions $d$ occur? The elements $d(h)\,h$ must form a subgroup.
 
@@ -52,22 +52,24 @@ Move $h$ past $d(k)$:
 
 $$d(h)\,h \cdot d(k)\,k = d(h) \cdot h\,d(k)\,h^{-1} \cdot hk .$$
 
-The chosen element in the coset $Nhk$ is $d(hk)\,hk$. So we need $d(hk) = d(h) \cdot h\,d(k)\,h^{-1}$. If this holds for all $h$ and $k$, then $h \mapsto d(h)\,h$ is a homomorphism, and its image is a subgroup.
+The chosen element in the coset $Nhk$ is $d(hk)\,hk$. So we need $d(hk) = d(h) \cdot h\,d(k)\,h^{-1}$. If this holds for all $h$ and $k$, then $h \mapsto d(h)\,h$ is a homomorphism, and its image is a subgroup. It has one element in each coset of $N$, so it is a complement.
 :::
 
 Write $\varphi_h(n) = hnh^{-1}$. A function $d \colon H \to N$ with
 
 $$d(hk) = d(h)\,\varphi_h(d(k))$$
 
-for all $h$ and $k$ in $H$ is called a *crossed homomorphism*. If $H$ commutes with $N$, it is just a homomorphism.
+for all $h$ and $k$ in $H$ is called a *crossed homomorphism*. If every element of $H$ commutes with every element of $N$, it is just a homomorphism.
 
 :::atom grp.products.complements-and-crossed-homomorphisms | Every complement once
 Let $H$ be a complement of $N$ in $G$. For a crossed homomorphism $d \colon H \to N$ let $H_d$ be the set of all $d(h)\,h$. Then $d \mapsto H_d$ is a bijection from the crossed homomorphisms to the complements of $N$.
 :::
 
+Different functions $d$ give different subgroups, since $H_d$ has only one element in the coset $Nh$, and this is $d(h)\,h$.
+
 ::drills measure
 
-So one complement gives us all others, if we can solve an equation. In $D_4$ let $r$ be a quarter turn and $H = \lbrace e, s \rbrace$ with a reflection $s$. The equation with $h = k = e$ gives $d(e) = e$, and $d(s) = r^i$ for some $i$. Conjugation by $s$ inverts each rotation, so the only condition left, from $s \cdot s = e$, is
+So one complement gives us all others, if we can solve an equation. In $D_4$ let $r$ be a quarter turn and $H = \lbrace e, s \rbrace$ with a reflection $s$. The equation with $h = k = e$ gives $d(e) = e$, and $d(s) = r^i$ for some $i$. If $h$ or $k$ is $e$, the equation now holds by itself. Conjugation by $s$ inverts each rotation, so the only condition left, from $s \cdot s = e$, is
 
 $$e = d(s)\,\varphi_s(d(s)) = r^i r^{-i} .$$
 
@@ -81,7 +83,7 @@ It holds for every $i$. So there are four complements, generated by $s$, $rs$, $
 All complements of $N$ in $G$ are isomorphic, since each is isomorphic to $G/N$. If $H$ is a complement, then so is each conjugate $gHg^{-1}$, and it is already $nHn^{-1}$ for some $n$ in $N$.
 :::
 
-For if $g = nh$, then $gHg^{-1} = nhHh^{-1}n^{-1} = nHn^{-1}$.
+Conjugation by $g$ is an automorphism of $G$ that carries $N$ to itself, so it carries complements of $N$ to complements of $N$. And if $g = nh$, then $gHg^{-1} = nhHh^{-1}n^{-1} = nHn^{-1}$.
 
 So to count the conjugates of $H$ we need only let $N$ act on them. The question is which $n$ leave $H$ as it is.
 
@@ -91,13 +93,13 @@ Let $n$ be in $N$ with $nHn^{-1} = H$, and let $h$ be in $H$. In which coset of 
 In the quotient $n$ becomes the identity. So $nhn^{-1}$ lies in the same coset as $h$. Both lie in $H$, and $H$ has only one element in each coset. So $nhn^{-1} = h$.
 :::
 
-An element of $N$ that preserves $H$ as a set must commute with each element of $H$. Let $C_N(H)$ be the subgroup of the elements of $N$ that do so.
+An element of $N$ that preserves $H$ as a set must commute with each element of $H$. Conversely, an element that does so preserves $H$. Let $C_N(H)$ be the subgroup of the elements of $N$ that do so.
 
 :::atom grp.products.conjugates-of-a-complement | The number of conjugates
 Let $H$ be a complement of $N$ in $G$. The number of conjugates of $H$ in $G$ is the index $[N : C_N(H)]$.
 :::
 
-In $D_4$ the rotations that commute with $s$ are $e$ and $r^2$. So $H$ has $4/2 = 2$ conjugates. This is what we saw.
+In $D_4$ the rotations that commute with $s$ are $e$ and $r^2$. So $H$ has $4/2 = 2$ conjugates. This is what we saw. We call a complement together with all its conjugates a *class*.
 
 ::drills conjugates
 
@@ -117,7 +119,7 @@ so $d(h) = n\,\varphi_h(n)^{-1}$. The functions of this form are called *princip
 
 ::drills principal
 
-If $N$ is abelian, then every complement has as many conjugates as $H$ has. For an element of $N$ commutes with $d(h)\,h$ exactly when it commutes with $h$. So for [the hexagon][^hexagon] there are six complements in two classes of three. For the pentagon there are five, and they form one class.
+If $N$ is abelian, then every complement has as many conjugates as $H$ has. For an element of $N$ commutes with $d(h)\,h$ exactly when it commutes with $h$. Now take the rotations of a regular polygon. As in $D_4$, each reflection gives a complement. For [the hexagon][^hexagon] there are six. Two rotations commute with a reflection $s$, namely $e$ and the half turn, so each class has $6/2 = 3$ members, and there are two classes. For the pentagon there are five complements. Only $e$ commutes with $s$, so they form one class.
 
 [^hexagon]: ![hexagon]
   The six axes of a hexagon. Three go through corners, and three, the broken ones, through the middles of sides.
@@ -135,10 +137,10 @@ Take $G = S_3 \times \lbrace e, u \rbrace$ with $u^2 = e$, and let $N$ consist o
 Sometimes there is only one class.
 
 :::atom grp.products.eg-complements-of-klein-in-s4 | Four stabilisers
-In $S_4$ let $V$ consist of $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$. It is normal. Its complements are the four subgroups that fix one of the four points, and they are conjugate.
+In $S_4$ let $V$ consist of $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$. It is normal. Its complements are the stabilisers of the four points, and they are conjugate.
 :::
 
-For an element of $V$ carries the point $4$ to any point we like. That there are no other complements takes [a little more work](/atom/grp.products.eg-complements-of-klein-in-s4).
+Only $e$ in $V$ fixes a point, and $4 \cdot 6 = 24$, so each stabiliser is a complement. They are conjugate, because for each point $i$ some element of $V$ carries $4$ to $i$. That there are no other complements takes [a little more work](/atom/grp.products.eg-complements-of-klein-in-s4).
 
 ::drills one-class
 
@@ -155,11 +157,13 @@ Let $H$ be a complement of $N$ in $G$.
 :::pause
 Prove the first part. Which element of $H$ lies in the coset $Nu$, if $u$ is in $U$?
 +++
-There is exactly one $h$ in $H$ with $u = nh$. Then $h = n^{-1}u$ lies in $U$, because $U$ contains $N$. So [$U \cap H$ has exactly one element][^inside] in each coset of $N$ in $U$.
+There is exactly one $h$ in $H$ such that $u = nh$ for some $n$ in $N$. Then $h = n^{-1}u$ lies in $U$, because $U$ contains $N$. So [$U \cap H$ has exactly one element][^inside] in each coset of $N$ in $U$.
 :::
 
 [^inside]: ![inside]
   The columns are the cosets of $N$, and the lowest row is $H$. The subgroup $U$ consists of the two coloured columns. The dark dots are $U \cap H$.
+
+The other two parts are as short. If $\ell$ is in $L$ and $\ell = nh$, then $n = \ell h^{-1}$ is in $L$ too, because $L$ contains $H$. So $L = (L \cap N)H$. And in $G/M$ the images of $N$ and $H$ together give everything. If the image of an $h$ in $H$ lies in $N/M$, then $h$ lies in $N$, and $h = e$.
 
 One might expect a complement also for a smaller normal subgroup.
 
@@ -168,13 +172,13 @@ One might expect a complement also for a smaller normal subgroup.
 :::atom grp.products.false-complement-passes-to-smaller-normal | A smaller normal subgroup
 *"If $N$ has a complement in $G$, then so does every normal subgroup of $G$ that is contained in $N$."*
 
-In $D_4$ the rotations have four complements. The subgroup $\lbrace e, r^2 \rbrace$ has none, because every subgroup of order four contains $r^2$.
+In $D_4$ the rotations have four complements. The subgroup $\lbrace e, r^2 \rbrace$ has none. A complement would have order four, and every subgroup of order four contains at least two rotations, and so it contains $r^2$.
 :::
 
 ## What to take with you
 
 - To find all objects of some kind, fix one and describe the others by their difference from it. The condition on the object becomes an equation for the difference.
-- To count conjugates, ask which elements change nothing. The answer is an index.
+- To count the conjugates of a subgroup, ask which elements leave it unchanged. The number of conjugates is an index.
 - Isomorphic subgroups need not be conjugate. All complements of $N$ are isomorphic, but there may be several classes.
 
 :::write whole-proof proof | One proof from memory
@@ -190,6 +194,8 @@ Conversely, an element of $C_N(H)$ satisfies $nHn^{-1} = H$. So the subgroup is 
 :::
 
 ## Problems
+
+Here $V_4$ is the group called $V$ above, $C_p$ is a cyclic group with $p$ elements, and $\mathrm{Stab}(i)$ is the stabiliser of the point $i$. An *involution* is an element of order two.
 
 ::problem x.grp.products.complements-and-splitting.04
 

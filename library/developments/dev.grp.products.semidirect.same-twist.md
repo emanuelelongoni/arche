@@ -17,10 +17,10 @@ Take the pairs $(x, j)$ with $x$ modulo $7$ and $j$ modulo $3$, and multiply the
 
 $$(x, j)(y, k) = (x + 2^j y,\ j + k) .$$
 
-This is a semidirect product, for $2^3 = 8$ is $1$ modulo $7$. The second factor $C_3$ acts on the first factor $C_7$, and its generator [doubles][^seven]. But $4$ also has the property that $4^3 = 64$ is $1$ modulo $7$. So one can take $4^j$ in place of $2^j$. Write $C_7 \rtimes_2 C_3$ and $C_7 \rtimes_4 C_3$ for the two groups. They have different multiplications. Are they really two groups?
+This is a semidirect product, for $2^3 = 8$ is $1$ modulo $7$. The second factor $C_3$ acts on the first factor $C_7$, and its generator [doubles][^seven]. An action that is not trivial we also call a *twist*. But $4$ also has the property that $4^3 = 64$ is $1$ modulo $7$. So one can take $4^j$ in place of $2^j$. Write $C_7 \rtimes_2 C_3$ and $C_7 \rtimes_4 C_3$ for the two groups. They have different multiplications. Are they really two groups?
 
 [^seven]: ![seven]
-  Multiplication by $2$ on the remainders modulo $7$. Follow the arrows backwards, and you see multiplication by $4$.
+  Multiplication by $2$ on the remainders modulo $7$ other than $0$. Follow the arrows backwards, and you see multiplication by $4$.
 
 And here are three more. Modulo $8$ the squares of $3$, $5$ and $7$ are all $1$. So a group with two elements can act on $C_8$ by multiplying with $3$, or with $5$, or with $7$. 
 
@@ -42,7 +42,7 @@ $$(x, -j)(y, -k) = (x + 4^{-j}y,\ -j - k) .$$
 Since $4^{-j} = 2^j$, the two agree.
 :::
 
-So $\theta$ is an isomorphism. The two rules give one group with two sets of names.
+And $\theta$ is a bijection, because changing the sign of $j$ twice changes nothing. So $\theta$ is an isomorphism. The two rules give one group with two sets of names.
 
 ::drills rename
 
@@ -82,12 +82,14 @@ $$\alpha(\varphi_h(n)) = \psi_{\beta(h)}(\alpha(n)) \qquad \text{for all } n \te
 
 If there are such $\alpha$ and $\beta$, call the two actions *equivalent*. One can also write the condition as $\psi_{\beta(h)} = \alpha\varphi_h\alpha^{-1}$.
 
+Inside a product $N \rtimes H$ we write $N$ also for the set of the pairs $(n, e)$, and $H$ for the set of the pairs $(e, h)$.
+
 :::atom grp.products.semidirect-isomorphism-criterion | Equivalent actions
 Let $\varphi$ and $\psi$ be actions of $H$ on $N$. If they are equivalent, by $\alpha$ and $\beta$, then
 
 $$\theta(n, h) = (\alpha(n), \beta(h))$$
 
-is an isomorphism from $N \rtimes_\varphi H$ to $N \rtimes_\psi H$. Conversely, every isomorphism that carries $N$ to $N$ and $H$ to $H$ is of this form.
+is an isomorphism from $N \rtimes_\varphi H$ to $N \rtimes_\psi H$. Conversely, every isomorphism that carries $N$ to $N$ and $H$ to $H$ is of this form, with $\alpha$ and $\beta$ that satisfy the condition.
 :::
 
 :::atom grp.products.semidirect-isomorphism-criterion.proof-check-the-explicit-map | Check the map
@@ -111,13 +113,13 @@ If the actions are equivalent, then $\psi(H) = \alpha\varphi(H)\alpha^{-1}$.
 
 Conversely, let $\psi(H) = \alpha\varphi(H)\alpha^{-1}$. Then $\alpha\varphi_u\alpha^{-1}$ is a generator of $\psi(H)$, and so is $\psi_u$. So $\alpha\varphi_u\alpha^{-1} = \psi_u^k$, where $k$ is prime to the number $d$ of elements of $\psi(H)$.
 
-We want to take $\beta(u) = u^k$. This is an automorphism of $H$ only if $k$ is prime to $m = |H|$, and we only know that it is prime to the divisor $d$ of $m$. But $k$ may be changed by multiples of $d$. Let $s$ be the product of all primes that divide $m$, but neither $d$ nor $k$. Now let $r$ be a prime that divides $m$. If $r$ divides $k$, it divides neither $d$ nor $s$. If it does not divide $k$, it divides $d$ or $s$. So $r$ divides exactly one of the numbers $k$ and $ds$, and not their sum. Therefore $k + ds$ is prime to $m$.
+We want to take $\beta(u) = u^k$. This is an automorphism of $H$ exactly when $k$ is prime to $m = |H|$, and we only know that it is prime to the divisor $d$ of $m$. But $k$ may be changed by multiples of $d$, because $\psi_u$ has order $d$. Let $s$ be the product of all primes that divide $m$, but neither $d$ nor $k$. Now let $r$ be a prime that divides $m$. If $r$ divides $k$, it divides neither $d$ nor $s$. If it does not divide $k$, it divides $d$ or $s$. So $r$ divides exactly one of the numbers $k$ and $ds$, and not their sum. Therefore $k + ds$ is prime to $m$.
 
 With this number in place of $k$ we have $\psi_{\beta(u)} = \alpha\varphi_u\alpha^{-1}$. What holds for the generator $u$ holds for all its powers. So the actions are equivalent.
 :::
 
 :::pause
-The group $C_4$ can act on $C_5$ by letting its generator multiply by $1$, $2$, $3$ or $4$. How many different groups can this give at most?
+The group $C_4$ can act on $C_5$ by letting its generator multiply by $1$, $2$, $3$ or $4$. How many different groups can there be at most, by this statement?
 +++
 Three. The powers of $2$ and the powers of $3$ are the same, namely all four numbers. The powers of $4$ are $1$ and $4$. The group $\operatorname{Aut}(C_5)$ is abelian, so conjugate subgroups are equal. There are three images, and so at most three groups. We shall soon see that there are exactly three.
 :::
@@ -137,7 +139,7 @@ Where was it used that $H$ is finite and cyclic? Drop either word, and the state
 Let $H = C_4 \times C_2$ act on $C_3$. In the first action the generator of $C_4$ inverts $C_3$, and the generator of $C_2$ does nothing. In the second it is the other way round. Both images are all of $\operatorname{Aut}(C_3)$. But the first group has $3$ elements of order two, and the second has $7$.
 :::
 
-Here the kernels are different: $C_2 \times C_2$ in the first action and $C_4$ in the second. For a finite cyclic $H$ this cannot happen. The size of the image determines the size of the kernel, and $H$ has only one subgroup of each size.
+Here the kernels are not isomorphic: $C_2 \times C_2$ in the first action and $C_4$ in the second. So no automorphism of $H$ carries one to the other. For a finite cyclic $H$ this cannot happen. The size of the image determines the size of the kernel, and $H$ has at most one subgroup of each size.
 
 :::atom grp.products.false-conjugate-images-infinite-cyclic | Is it enough that $H$ is cyclic?
 *"If $H$ is cyclic and two actions have the same image, the products are isomorphic."*
@@ -157,14 +159,14 @@ Let $p$ and $q$ be primes. There is a non-abelian semidirect product of $C_q$ by
 Any two non-abelian semidirect products of $C_q$ by $C_p$ are isomorphic.
 :::
 
-The reason for both is the same. The automorphisms of $C_q$ are the multiplications by $1, \ldots, q - 1$, and it is known that they form a cyclic group, with $q - 1$ elements. Such a group has a subgroup with $p$ elements exactly when $p$ divides $q - 1$, and then it has only one.
+The reason for both is the same. Since both factors are abelian, the product is abelian exactly when the action is trivial. The automorphisms of $C_q$ are the multiplications by $1, \ldots, q - 1$, and it is known that they form a cyclic group, with $q - 1$ elements. Such a group has a subgroup with $p$ elements exactly when $p$ divides $q - 1$, and then it has only one.
 
 ::drills two-primes
 
-If $\operatorname{Aut}(N)$ is larger, there can be several classes.
+If $\operatorname{Aut}(N)$ is not cyclic, its subgroups of order $p$ need not all be conjugate, and there can be several groups.
 
 :::atom grp.products.eg-c3-squared-by-c2 | Three groups
-Let $C_2$ act on the plane $N = C_3 \times C_3$ over the field with three elements. The generator acts by a matrix $A$ with $A^2 = I$. Every $v$ is the sum of $-(v + Av)$, which $A$ fixes, and $-(v - Av)$, which $A$ sends to its negative. So $A$ is conjugate to $I$, to $-I$, or to the diagonal matrix with the entries $1$ and $-1$. This gives three groups. In the first, only one element outside of $N$ has order two. In the second, all nine elements outside of $N$ have order two. In the third, only three of them have.
+Let $C_2$ act on the plane $N = C_3 \times C_3$ over the field with three elements. The generator acts by a matrix $A$ with $A^2 = I$. Every $v$ is the sum of $-(v + Av)$, which $A$ fixes, and $-(v - Av)$, which $A$ sends to its negative. So $A$ is conjugate to $I$, to $-I$, or to the diagonal matrix with the entries $1$ and $-1$. This gives three groups, the first with the trivial action. In the first, only one element outside of $N$ has order two. In the second, all nine elements outside of $N$ have order two. In the third, only three of them have.
 :::
 
 ## Does the group remember its twist?
@@ -174,10 +176,10 @@ So far we went from the action to the group. Now somebody gives you the group $N
 :::atom grp.products.false-isomorphic-forces-equivalent-actions | Isomorphic groups, different twists
 *"If $N \rtimes_\varphi H$ and $N \rtimes_\psi H$ are isomorphic, then $\varphi$ and $\psi$ are equivalent."*
 
-Let $C_2$ act on $S_3$, once by conjugation with $(1\,2)$ and once trivially. Both products are isomorphic to $S_3 \times C_2$. But a trivial action is equivalent only to itself.
+Let $C_2$ act on $S_3$, once by conjugation with $(1\,2)$ and once trivially. Both products are isomorphic to $S_3 \times C_2$. For the first, write $C_2 = \lbrace e, u \rbrace$, send $(n, u)$ to $(n\,(1\,2), u)$, and leave each $(n, e)$ as it is. But a trivial action is equivalent only to itself.
 :::
 
-The isomorphism does not carry $H$ to $H$. It can also happen that $N$ is not carried to $N$. If both can be put right, the action can be recovered.
+The isomorphism does not carry $H$ to $H$. It can also happen that $N$ is not carried to $N$, for instance if one exchanges the two factors of $C_2 \times C_2$. If both can be put right, the action can be recovered.
 
 :::atom grp.products.semidirect-isomorphism-converse | When the twist can be recovered
 Let $\theta$ be an isomorphism from $N \rtimes_\varphi H$ to $N \rtimes_\psi H$ that carries $N$ to $N$, and $H$ to a conjugate of $H$. Then $\varphi$ and $\psi$ are equivalent.
@@ -186,9 +188,9 @@ If $N$ and $H$ are finite, their orders have no common divisor except $1$, and $
 :::
 
 :::atom grp.products.semidirect-isomorphism-converse.proof-move-the-complement-back | Move $H$ back
-Follow $\theta$ by the conjugation that brings the image of $H$ back to $H$. Since $N$ is normal, it stays where it is. Now we have an isomorphism that carries $N$ to $N$ and $H$ to $H$, and it is a pair of renamings.
+Follow $\theta$ by the conjugation that brings the image of $H$ back to $H$. Since $N$ is normal, it stays where it is. Now we have an isomorphism that carries $N$ to $N$ and $H$ to $H$. So it is of the form $(n, h) \mapsto (\alpha(n), \beta(h))$, and the actions are equivalent.
 
-Suppose that the orders are finite and have no common divisor except $1$. Then $N$ consists of all elements $g$ with $g^{|N|} = e$. For if $g$ is such an element, its image in the quotient $H$ has an order that divides $|N|$ and $|H|$, so this image is $e$. An isomorphism keeps this property, so it carries $N$ to $N$.
+Suppose that the orders are finite and have no common divisor except $1$. Then $N$ consists of all elements $g$ with $g^{|N|} = e$. The elements of $N$ have this property. And if $g$ is any element that has it, its image in the quotient $H$ has an order that divides $|N|$ and $|H|$, so this image is $e$. An isomorphism keeps this property, so it carries $N$ to $N$.
 
 If $|H|$ is a power of a prime, then $H$ and its image are Sylow subgroups of the second group, and any two of these are conjugate.
 :::
@@ -198,19 +200,19 @@ This also settles the products of $C_5$ and $C_4$. The orders $5$ and $4$ have n
 ::drills recover
 
 :::pause
-In $S_3$ take $N = C_3$ and $H = \lbrace e, (1\,2) \rbrace$. Conjugation by a three-cycle is an isomorphism from $S_3$ to itself. Is it a pair of renamings?
+In $S_3$ take $N = C_3$ and $H = \lbrace e, (1\,2) \rbrace$. Conjugation by a three-cycle is an isomorphism from $S_3$ to itself. Is it of the form $(n, h) \mapsto (\alpha(n), \beta(h))$?
 +++
-No. It carries $N$ to $N$, but $H$ to $\lbrace e, (2\,3) \rbrace$ or $\lbrace e, (1\,3) \rbrace$. Only after the conjugation back does it become a pair, here the pair of identities. So the theorem says that the *actions* are equivalent. It does not say that every isomorphism is a pair.
+No. It carries $N$ to $N$, but $H$ to $\lbrace e, (2\,3) \rbrace$ or $\lbrace e, (1\,3) \rbrace$. Only after a conjugation that brings $H$ back is it of this form. If one conjugates by the inverse three-cycle, one gets the identity. So the theorem says that the *actions* are equivalent. It does not say that every isomorphism has this form.
 :::
 
-For $C_8$ and $C_2$ the theorem says nothing, since $2$ divides both orders. There we had to count.
+For $C_8$ and $C_2$ the second half of the theorem says nothing, since $2$ divides both orders. There we had to count.
 
 ## What to take with you
 
 - To show that two groups are isomorphic, write down a map. To show that they are not, find something that every isomorphism keeps, and compute it for both.
 - Two descriptions can differ only in the names. Look for an automorphism of each part that turns one description into the other.
 - If a finite cyclic group acts, ask for the image, not for the generator.
-- If an isomorphism does not respect the parts that you have chosen, follow it by a conjugation that puts them back.
+- If an isomorphism carries $N$ to $N$, but not $H$ to $H$, look for a conjugation that brings $H$ back. If there is one, the action can be recovered, up to equivalence.
 
 :::write whole-proof proof | One proof from memory
 Let $p$ and $q$ be primes. Prove that any two semidirect products $C_q \rtimes C_p$ that are not abelian are isomorphic. You may use that the automorphisms of $C_q$ form a cyclic group.
@@ -226,7 +228,7 @@ Send $(n, h)$ to $(n, \beta(h))$. This is a bijection. The product $(n\,\varphi_
 
 ## Problems
 
-Here $C_n \rtimes_t C_m$ is the group of pairs with the rule $(x, j)(y, k) = (x + t^jy,\ j + k)$, and $\widehat{N}$ is the set of all pairs $(n, e)$ in $N \rtimes H$. Besides the elements of order two, one can also compare the centres, that is, the sets of those elements that commute with everything.
+Here $C_n \rtimes_t C_m$ is the group of pairs with the rule $(x, j)(y, k) = (x + t^jy,\ j + k)$, and $\widehat{N}$ is the set of all pairs $(n, e)$ in $N \rtimes H$. Besides the elements of order two, one can also compare the centres, that is, the sets of those elements that commute with everything. An *involution* is an element of order two.
 
 ::problem x.grp.products.semidirect-isomorphism-criterion.03
 

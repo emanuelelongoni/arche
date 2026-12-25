@@ -20,9 +20,9 @@ piles:
     marks: {purpose: count-by-one-equation, capability: apply, about: [grp.products.complements-and-crossed-homomorphisms],
       needs: [], world: Z/n, load: 2, belief: The number of complements depends only on the orders.}
     form: numbers
-    question: Let $s$ act on $\mathbb{Z}/12$ as multiplication by $t$, where $t^2 = 1$ modulo $12$, and let $G$ be the group
-      of the pairs $(x, j)$, with $j$ modulo $2$ and the product $(x, j)(y, k) = (x + t^j y,\ j + k)$. How many complements
-      has the subgroup $N$ of the pairs $(x, 0)$?
+    question: Let $t$ be a residue modulo $12$ with $t^2 = 1$, and let $G$ be the group of the pairs $(x, j)$, with $x$
+      modulo $12$, $j$ modulo $2$ and the product $(x, j)(y, k) = (x + t^j y,\ j + k)$. How many complements has the subgroup
+      $N$ of the pairs $(x, 0)$?
     rows:
     - $t = 1$
     - $t = 5$
@@ -38,16 +38,18 @@ piles:
       needs $6x = 0$, so $x$ is even. For $t = 7$ one needs $8x = 0$, so $x$ is a multiple of $3$. For $t = 11$ every $x$
       will do.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CountComplements.lean
       declaration: Arche.Drills.Items.CountComplements.count_by_an_equation
-      scope: To be written.
+      scope: In the group of the pairs with the product of the drill, built for every modulus and every t with t² = 1, the
+        complements of N are exactly the sets {(0, 0), (x, 1)} with (1 + t)x = 0. Modulo 12 the possible t are 1, 5, 7,
+        11, and N has 2, 6, 4 and 12 complements. The solutions named in the explanation are proved in each row.
 - name: conjugates
   title: Count the conjugates
   show: 2
   place: after the number of conjugates
-  note: '*What stays, and what moves.* Count the elements of $N$ that commute with $H$. The number of conjugates is an index,
-    so few such elements mean many conjugates.'
+  note: '*What stays, and what moves.* Count the elements of $N$ that commute with $H$. The number of conjugates is an index:
+    divide the order of $N$ by the number that you found.'
   items:
   - check: dev.grp.products.complements.count-and-conjugacy.check-05
     marks: {purpose: count-the-conjugates, needs: [permutations], world: permutations, load: 3}
@@ -56,7 +58,7 @@ piles:
       world: dihedral, load: 2, belief: All reflections are conjugate.}
     form: numbers
     question: In the group of the $2n$ symmetries of a regular polygon with $n$ corners let $H = \lbrace e, s \rbrace$ with
-      a reflection $s$. How many different subgroups $gHg^{-1}$ are there?
+      a reflection $s$. How many different subgroups $gHg^{-1}$ are there, with $g$ in this group?
     rows:
     - $n = 5$
     - $n = 6$
@@ -71,10 +73,13 @@ piles:
       it commutes with $s$ if and only if $a^2 = e$. If $n$ is odd, this is true only for $a = e$, and there are $n$ conjugates.
       If $n$ is even, the half turn commutes with $s$ too, and there are $n/2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CountComplements.lean
       declaration: Arche.Drills.Items.CountComplements.conjugates_of_a_reflection
-      scope: To be written.
+      scope: In the dihedral group of order 2n, for every reflection s, the subgroup {e, s} has 5, 3, 7, 4 conjugates for
+        n = 5, 6, 7, 8, and for every n ≥ 1 it has n if n is odd and n/2 if n is even. Also that it is a complement of the
+        rotations, that a rotation commutes with s exactly when its square is e, and that one or two rotations do. The group
+        is Mathlib's dihedral group; that it is the group of symmetries of the polygon is taken from the text.
 - name: principal
   title: All functions, and the principal ones
   show: 1
@@ -93,27 +98,31 @@ piles:
   items:
   - check: dev.grp.products.complements.count-and-conjugacy.check-07
     marks: {purpose: are-all-conjugate, needs: [permutations], world: permutations, load: 2}
-  - id: dev.grp.products.complements.count-and-conjugacy/odd-and-abelian
+  - id: dev.grp.products.complements.count-and-conjugacy/odd-order
     marks: {purpose: are-all-conjugate, capability: apply, about: [grp.products.complements-and-crossed-homomorphisms, grp.products.conjugates-of-a-complement],
       needs: [], world: any, load: 3, belief: There are always several classes if there are several complements.}
     form: yesno
-    question: A finite group $G$ has an abelian normal subgroup $N$ with an odd number of elements, and $N$ has the complement
-      $H = \lbrace e, s \rbrace$. Must every complement of $N$ in $G$ be conjugate to $H$?
+    question: A finite group $G$ has a normal subgroup $N$ with an odd number of elements, and $N$ has the complement $H
+      = \lbrace e, s \rbrace$. Must every complement of $N$ in $G$ be conjugate to $H$?
     answer: true
-    explanation: Let $\lbrace e, as \rbrace$ with $a \in N$ be another complement. From $(as)^2 = e$ one gets $sas^{-1}
-      = a^{-1}$. Since $N$ has odd order, $a = b^2$ for a power $b$ of $a$, and then $sbs^{-1} = b^{-1}$ too. So $bsb^{-1}
-      = b \cdot (sb^{-1}s^{-1}) \cdot s = b^2s = as$. So $b$ carries $H$ to the other complement.
+    explanation: A complement has one element in each of the two cosets $N$ and $Ns$, so it is $\lbrace e, as \rbrace$ with
+      $a \in N$. From $(as)^2 = e$ one gets $sas^{-1} = a^{-1}$. Since $N$ has odd order, $a = b^2$ for a power $b$ of $a$,
+      and then $sbs^{-1} = b^{-1}$ too. So $bsb^{-1} = b \cdot (sb^{-1}s^{-1}) \cdot s = b^2s = as$. So $b$ carries $H$
+      to the other complement.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CountComplements.lean
-      declaration: Arche.Drills.Items.CountComplements.odd_and_abelian
-      scope: To be written.
+      declaration: Arche.Drills.Items.CountComplements.odd_order
+      scope: 'In every group, if a normal subgroup N has an odd number of elements and the complement {e, s}, then every
+        complement of N is conjugate to {e, s} by an element of N. Neither that N is abelian nor that G is finite is assumed.
+        Also the steps of the explanation with the power b of a, and that the case arises with several complements: the
+        rotations of a triangle.'
 - name: smaller
   title: A smaller normal subgroup
   show: 1
   place: after the three ways to get new complements
   note: '*Same subgroup, different groups.* Whether $M$ has a complement depends on the group in which one looks. In each
-    row say first which orders are possible for a complement.'
+    row say first which order a complement must have.'
   items:
   - check: dev.grp.products.complements.count-and-conjugacy.check-10
     marks: {purpose: complements-in-a-smaller-group, needs: [], world: dihedral, load: 2}

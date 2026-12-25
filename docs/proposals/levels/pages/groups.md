@@ -841,7 +841,7 @@ When it takes exactly one element from each coset of the normal subgroup $N$. Th
    - *Needs* [How many complements are there?](#complements): The products that are compared are known there. For the converse one complement must be conjugate to another.
    - *Needs* [Why are they all conjugate?](#sylow): In the coprime case with $|H|$ a prime power, complements are Sylow subgroups and so conjugate.
    - *Helped by* [What are all the homomorphisms out of a cyclic group?](#homs): An action of a cyclic group is one automorphism.
-   - *Leads to* [How many groups have order $pq$?](#small-groups): There it is shown that every group of order $pq$ is such a product.
+   - *Leads to* [How many groups have order $pq$?](#small-groups): There it is shown, for different primes $p$ and $q$, that every group of order $pq$ is a semidirect product of two cyclic groups.
    - *For the writer:* The isomorphism itself need not be a pair of renamings. Conjugation by a three-cycle in $S_3$ keeps $C_3$ and moves the complement.
 7. **What are the centre and the classes of a semidirect product?** **Exists:** `dev.grp.products.semidirect-centre.centre-and-classes`. 5 atoms.
    - *Answer:* Both are read from the action. An element $(n,h)$ is central when $h$ is central in $H$, $n$ is fixed by $H$, and $h$ acts on $N$ as conjugation by $n^{-1}$. Take the maps $x \mapsto cx + k$ modulo a prime $q$, with $c$ in a group of $d$ multipliers. The translations other than the identity fall into $(q-1)/d$ classes of $d$ elements, and each multiplier other than $1$ gives one class of $q$ elements.

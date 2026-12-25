@@ -1,0 +1,47 @@
+# One observation, two forms of the error, and what each is used for. Every strut is a true dependence.
+alt: >-
+  At the bottom stand three facts. The first is that in the slope of the error all terms but one cancel. The second is the mean value theorem for two functions, the third that a change is the area under the slope. The first and the second carry the error with a point in between. The first and the third carry the error as an integral. On the error as an integral rests the theorem that signs are enough, and on the error with a point in between rest values with a guarantee.
+caption: 'The room in the middle of the ground is the walk of the centre. It carries both forms of the error. The two sides differ only in how they get from the slope of the error to the error itself.'
+height: {wide: 520, narrow: 580}
+ground: {wide: 375, narrow: 415}
+rooms:
+  digits:
+    text: 'Values with<br>a guarantee'
+    wide: [25, 80, 28, 96]
+    narrow: [25, 84, 40, 108]
+    tone: goal
+  signs:
+    text: 'Signs are<br>enough'
+    wide: [75, 80, 28, 96]
+    narrow: [75, 84, 40, 108]
+    tone: goal
+  between:
+    text: 'The error with<br>a point between'
+    wide: [27, 258, 32, 96]
+    narrow: [26, 285, 45, 108]
+  integral:
+    text: 'The error as<br>an integral'
+    wide: [73, 258, 30, 96]
+    narrow: [75, 285, 42, 108]
+  cameras:
+    text: 'Two<br>cameras'
+    wide: [15, 460, 24, 106]
+    narrow: [15, 514, 27, 126]
+    tone: ground
+  collapse:
+    text: 'The slope<br>of the error<br>is one term'
+    wide: [50, 460, 27, 116]
+    narrow: [50, 514, 35, 136]
+    tone: ground
+  area:
+    text: 'Change is<br>the area under<br>the slope'
+    wide: [84, 460, 28, 116]
+    narrow: [84, 514, 31, 136]
+    tone: ground
+struts:
+  - [cameras, between, 13, 0]
+  - [collapse, between, 13, 0]
+  - [collapse, integral, 13, 0]
+  - [area, integral, 13, 0]
+  - [between, digits, 14, 0]
+  - [integral, signs, 14, 0]

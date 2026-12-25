@@ -1,0 +1,95 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening, the pause on the sine of 1 and the recalled guess
+  claim: >
+    0.1 - 0.001/6 + 0.00001/120 and sin 0.1 agree in the first ten digits after the point (both begin 0.0998334166). sin
+    1 < 1 - 1/6 + 1/120, the difference is less than 1/5040, and 0.84146 < sin 1 < 0.84167.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim1.lean
+    declaration: Arche.Developments.WanderingCentre.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''What one point knows'''
+  claim: >
+    For any f with n derivatives at a, there is exactly one polynomial of degree at most n whose value and first n derivatives
+    at a are those of f; its coefficient of (x - a)^k is f^(k)(a)/k!.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim2.lean
+    declaration: Arche.Developments.WanderingCentre.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''The centre goes for a walk'', the slope of the error'
+  claim: >
+    Let f have n + 1 derivatives on an open interval that contains x. The function E(t) = f(x) - sum over k <= n of f^(k)(t)/k!
+    (x - t)^k has at every t of the interval the slope -f^(n+1)(t)/n! (x - t)^n, and E(x) = 0.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim3.lean
+    declaration: Arche.Developments.WanderingCentre.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Exercise 'Two ways to say it'
+  claim: >
+    From the slope of E: (1) if f^(n+1) is continuous, E(a) is the integral from a to x of (x-t)^n/n! f^(n+1)(t); (2) without
+    this, by the mean value theorem for two functions, there is xi strictly between a and x with E(a) = f^(n+1)(xi)/(n+1)!
+    (x-a)^(n+1). For x < a as well.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim4.lean
+    declaration: Arche.Developments.WanderingCentre.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''When the polynomials never arrive'', the sine and e^x'
+  claim: >
+    For every real x, x^n/n! goes to 0, and the errors of the Taylor polynomials at 0 of sin and of exp go to 0; so sin
+    x and e^x are the sums of their series.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim5.lean
+    declaration: Arche.Developments.WanderingCentre.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''When the polynomials never arrive'', the flat function'
+  claim: >
+    f(x) = e^(-1/x^2), f(0) = 0, has derivatives of all orders on the whole line, all are 0 at 0, f(x)/x^k goes to 0 for
+    every k, and f(x) > 0 for x != 0. e^(-100) has exactly 43 zeros after the point before its first other digit. For every
+    b > 0 some derivative of f of some order is negative at some point between 0 and b.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim6.lean
+    declaration: Arche.Developments.WanderingCentre.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Exercise 'Why the signs are enough'
+  claim: >
+    Let f have derivatives of all orders on (a, b), none negative at any point, c in (a, b). For c < x < y < b and every
+    n: 0 <= R_n(y) <= f(y), R_n(x)/(x-c)^(n+1) <= R_n(y)/(y-c)^(n+1), and R_n(x) goes to 0. Also for x < c with c - x <
+    b - c the errors go to 0.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim7.lean
+    declaration: Arche.Developments.WanderingCentre.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem 'Is e a fraction?'
+  claim: >
+    e is irrational, by the proof of the page: for n >= 2 the number n! (e - sum over k <= n of 1/k!) is positive and less
+    than 3/(n+1) <= 1. For the sum of 1/2^k the same rest multiplied by 2^n is exactly 1.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim8.lean
+    declaration: Arche.Developments.WanderingCentre.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem 'Peak, valley or neither?'
+  claim: >
+    Let f have continuous derivatives of all orders, f'(0) = 0, and let m >= 2 be the first order with f^(m)(0) != 0. If
+    m is even and f^(m)(0) > 0, then f(x) > f(0) for all x != 0 near 0; if m is even and f^(m)(0) < 0, then f(x) < f(0);
+    if m is odd, both signs occur in every neighbourhood of 0.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim9.lean
+    declaration: Arche.Developments.WanderingCentre.Claim9.certificate
+    scope: To be written.
+    status: open

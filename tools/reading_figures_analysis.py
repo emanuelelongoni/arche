@@ -1280,3 +1280,47 @@ with Fig("staircase", 160) as f:
     f.line(4, 148, 250, 148, "h")
     for k in range(1, n + 1):
         f.text(X(k), 160, str(k), size=11)
+
+
+# ---------------------------------------------------------------- How well does a polynomial follow a function?
+reading("dev.ana.deriv.taylor.wandering-centre")
+
+# The sine and its first four polynomials at 0; each is drawn until it leaves the frame.
+with Fig("sine", 150) as f:
+    X, Y = (lambda x: 14 + 33 * x), (lambda y: 76 - 40 * y)
+    f.line(8, 76, 254, 76, "h"); f.line(X(0), 8, X(0), 144, "h")
+    def poly(n):
+        return lambda x: sum((-1) ** (k // 2) * x ** k / math.factorial(k) for k in range(1, n + 1, 2))
+    for n in (1, 3, 5, 7):
+        p, e = poly(n), 0.0
+        while e < 7.1 and abs(p(e + 0.02)) < 1.6:
+            e += 0.02
+        curve(f, p, X, Y, 0, e, "l")
+        f.text(X(e) + (4 if n % 4 == 1 else 3), Y(p(e)) + (2 if p(e) > 0 else 4), str(n), "start", 12)
+    curve(f, math.sin, X, Y, 0, 7.1, "x")
+
+# One curve, three centres that walk to x, and what their tangents say about the height over x.
+with Fig("walk", 172) as f:
+    g = lambda x: 0.12 + 0.88 * x ** 2.2
+    d = lambda x: 0.88 * 2.2 * x ** 1.2
+    X, Y = (lambda x: 24 + 196 * x), (lambda y: 150 - 132 * y)
+    x = 1.0
+    f.line(12, 150, 250, 150, "h"); f.line(X(x), 150, X(x), Y(g(x)), "h")
+    for i, t in enumerate((0.3, 0.55, 0.78)):
+        guess = g(t) + d(t) * (x - t)
+        f.line(X(t), Y(g(t)), X(x), Y(guess))
+        f.line(X(t), Y(g(t)), X(t), 150, "h")
+        xx = X(x) + 5 + 8 * i
+        f.line(xx, Y(guess), xx, Y(g(x)), "x")
+        f.line(X(x), Y(guess), xx, Y(guess), "h")
+        f.dot(X(t), Y(g(t)))
+    curve(f, g, X, Y, 0.0, x)
+    f.dot(X(x), Y(g(x)))
+    f.text(X(0.3), 166, "_a_"); f.text(X(0.55), 166, "_t_"); f.text(X(x), 166, "_x_")
+
+# The function that is flat at 0 in every order.
+with Fig("flat", 116) as f:
+    X, Y = (lambda x: 130 + 40 * x), (lambda y: 96 - 84 * y)
+    f.line(X(-3), Y(0), X(3), Y(0), "h"); f.line(X(-3), Y(1), X(3), Y(1), "h")
+    curve(f, lambda x: math.exp(-1 / (x * x)) if abs(x) > 0.05 else 0.0, X, Y, -3, 3, "x")
+    f.dot(X(0), Y(0)); f.text(X(0), 112, "0"); f.text(X(3) + 6, Y(1) + 4, "1", "start")

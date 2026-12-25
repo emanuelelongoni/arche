@@ -5,7 +5,8 @@ piles:
   show: 2
   place: after "Who tells us where to look then"
   note: '*What is the largest value on the ball?* To find the norm of a measurement, choose the entries of a vector of length
-    $1$ so that all terms help each other. Which vectors are allowed depends on the length.'
+    $1$ so that the terms help each other, and spend the length where it counts most. Which vectors are allowed depends
+    on the length.'
   items:
   - id: dev.ana.operators.dual-norm.stick-in-the-dark/three-lengths
     marks: {purpose: compute-the-norm-of-a-functional, capability: apply, about: [ana.operators.bounded], needs: [], world: numbers,
@@ -25,17 +26,18 @@ piles:
       the sizes everything should go into the entry with the factor $-4$: $(0, -1)$ gives $4$. For the usual length the
       best vector is $(\frac35, -\frac45)$, which gives $\frac95 + \frac{16}5 = 5$. More is not possible in each case.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StickInTheDark.lean
       declaration: Arche.Drills.Items.StickInTheDark.three_lengths
-      scope: To be written.
+      scope: The norms of 3x - 4y on the real plane are 7, 4 and 5 for the three lengths, and the three vectors of the explanation
+        have length 1 and reach them. Nothing is left to judgement.
   - id: dev.ana.operators.dual-norm.stick-in-the-dark/many-honest-ones
     marks: {purpose: find-a-measurement-that-shows-all, capability: recognise, about: [ana.operators.dual-norm], needs: [],
       world: numbers, load: 2, belief: There is exactly one honest measurement that shows the full length.}
     form: choice
     many: true
-    question: Let the length of a vector of the plane be the sum of the sizes of its entries. Which of these measurements
-      have at most the norm $1$ and show the full length $2$ of the vector $(0, 2)$?
+    question: Let the length of a vector of the plane be the sum of the sizes of its entries. Which of these linear maps
+      from the plane to the numbers have at most the norm $1$ and take the vector $(0, 2)$ to its length $2$?
     options:
     - $y$
     - $x + y$
@@ -45,25 +47,27 @@ piles:
     - ''
     - ''
     - ''
-    - What does it show for $(1, 0)$?
+    - Where does it take $(1, 0)$?
     answer:
     - 0
     - 1
     - 2
-    explanation: All four show $2$ for $(0, 2)$. The norm of $ax + by$ is here the larger one of $|a|$ and $|b|$. It is
-      $1$ for the first three, and $2$ for the last one, which shows $2$ for the vector $(1, 0)$ of length $1$. So the measurement
-      that shows the full length need not be the only one.
+    explanation: All four take $(0, 2)$ to $2$. The norm of $ax + by$ is here the larger one of $|a|$ and $|b|$. It is $1$
+      for the first three, and $2$ for the last one, which takes the vector $(1, 0)$ of length $1$ to $2$. So a map of norm
+      at most $1$ that takes a vector to its length need not be the only one.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StickInTheDark.lean
       declaration: Arche.Drills.Items.StickInTheDark.many_honest_ones
-      scope: To be written.
+      scope: With the sum of the sizes as length, the norm of ax + by is the larger one of |a| and |b| for all real a and
+        b. All four maps show 2 for (0, 2); the first three have the norm 1, and the last one has the norm 2 and shows 2
+        for (1, 0). Nothing is left to judgement.
 - name: extend
   title: Extending
   show: 2
   place: after "would have a measurement that is not $0$"
   note: '*What is still free?* On a subspace the values are given. For one new vector one number may be chosen, between
-    two borders that come from the lengths. Afterwards everything is fixed again.'
+    two borders that come from the lengths. Afterwards everything on the larger subspace is fixed.'
   items:
   - id: dev.ana.operators.dual-norm.stick-in-the-dark/the-free-number
     marks: {purpose: choose-the-value-in-a-new-direction, capability: apply, about: [ana.duality.extension], needs: [],
@@ -81,10 +85,12 @@ piles:
     explanation: Let $f(x, y) = ax + by$. Then $a + b = 2$, and the bound says $|a| + |b| \le 2$. So neither $a$ nor $b$
       is negative, and $f(1, 0) = a$ lies between $0$ and $2$. Both ends are possible, with $f = 2y$ and $f = 2x$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StickInTheDark.lean
       declaration: Arche.Drills.Items.StickInTheDark.the_free_number
-      scope: To be written.
+      scope: The values f(1, 0) of the linear maps that the question allows are exactly the numbers from 0 to 2. The value
+        0 belongs only to f = 2y and the value 2 only to f = 2x. For f = ax + by the conditions say a + b = 2 and |a| +
+        |b| at most 2.
   - id: dev.ana.operators.dual-norm.stick-in-the-dark/same-sizes
     marks: {purpose: what-the-measurements-determine, capability: explain, about: [ana.operators.dual-norm], needs: [],
       world: numbers, load: 3, belief: 'If all measurements have the same size, the vectors are equal.'}
@@ -110,16 +116,19 @@ piles:
       \ne 0$ and $g$ with $g(x + y) \ne 0$. One of $f$, $g$ and $f + g$ then has both values different from $0$. And $y
       = -x$ is possible, so $x = y$ does not follow.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StickInTheDark.lean
       declaration: Arche.Drills.Items.StickInTheDark.same_sizes
-      scope: To be written.
+      scope: In every real normed space the condition holds exactly if x = y or x = -y, and then the lengths are equal.
+        In every such space but {0} there are x and y = -x with the property and x different from y, and there are vectors
+        without the property. That the length is the largest |f(x)| with norm of f at most 1, and that one of f(x - y) and
+        f(x + y) is 0, is proved too.
 - name: best
   title: Is there a best vector?
   show: 2
   place: after "The best vector lies outside of the space"
   note: '*Which vector would have to be the best one?* Write down what its entries must be. Then ask whether it lies in
-    the space. In a space with a finite basis bounded sequences have limits to offer.'
+    the space. If you change the space, ask again.'
   items:
   - id: dev.ana.operators.dual-norm.stick-in-the-dark/who-reaches-it
     marks: {purpose: does-a-functional-reach-its-norm, capability: apply, about: [ana.operators.false-attained], needs: [],
@@ -146,10 +155,13 @@ piles:
       factor that is not $0$. To reach the norm, all entries would have to have the size $1$, with suitable signs. Such
       a sequence does not go to $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StickInTheDark.lean
       declaration: Arche.Drills.Items.StickInTheDark.who_reaches_it
-      scope: To be written.
+      scope: For real or complex sequences that go to 0, the four maps have the norms 1, 2, 3/2 and 2. The first two reach
+        the norm at the vectors of the explanation, and the last two do not reach it. In general a map with factors whose
+        sizes have a finite sum reaches its norm exactly if only finitely many factors are not 0, and a vector that reaches
+        it has entries of size 1 wherever the factor is not 0.
   - id: dev.ana.operators.dual-norm.stick-in-the-dark/finite-basis
     marks: {purpose: when-the-maximum-exists, capability: explain, about: [ana.operators.false-attained, ana.operators.finite-dimension],
       needs: [], world: numbers, load: 2, belief: 'A functional never needs to reach its norm, not even in finite dimension.'}
@@ -161,10 +173,12 @@ piles:
       subsequence of them converges, to a vector of length at most $1$. And $f$ is continuous. So this limit reaches the
       norm.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StickInTheDark.lean
       declaration: Arche.Drills.Items.StickInTheDark.finite_basis
-      scope: To be written.
+      scope: 'For every real or complex normed space with a finite basis and every linear map f to the numbers, f is bounded
+        and some x of length at most 1 has |f(x)| equal to the norm. The steps of the explanation are proved too: such vectors
+        x_n exist, and some subsequence converges to a vector that reaches the norm.'
 - name: back
   title: Backwards
   show: 2
@@ -177,8 +191,8 @@ piles:
       load: 3, belief: The norm of the transpose is read off from a single functional.}
     form: numbers
     question: Let the length of a vector of the plane be the largest size of an entry. Let $T(x, y) = (2x - y, 5x)$ and
-      $g(x, y) = x + y$, and let $T^*$ take each linear map $h$ from the plane to the numbers to $h \circ T$. How large
-      are the norms of $g$, of $T^*g$ and of $T^*$?
+      $g(x, y) = x + y$, and let $T^*$ take each linear map $h$ from the plane to the numbers to $h \circ T$. The length
+      of such an $h$ is its norm. How large are the norms of $g$, of $T^*g$ and of $T^*$?
     rows:
     - of $g$
     - of $T^*g$
@@ -191,10 +205,12 @@ piles:
       The norm of $T^*$ is that of $T$. The entries of $T(x, y)$ have at most the sizes $3$ and $5$, and $5$ is reached.
       And indeed $8 \le 5 \cdot 2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StickInTheDark.lean
       declaration: Arche.Drills.Items.StickInTheDark.one_map_back
-      scope: To be written.
+      scope: The norms of g, T*g and T* are 2, 8 and 5, where T* is the map on all linear maps from the plane to the numbers,
+        with the norm of maps. The formula 7x - y, the values 2 and 8 at the vectors of the explanation, the bounds 3 and
+        5 for the entries, and the norm 5 of T are proved too.
   - id: dev.ana.operators.dual-norm.stick-in-the-dark/the-copy
     marks: {purpose: the-copy-in-the-second-dual, capability: explain, about: [ana.operators.dual-norm], needs: [], world: numbers,
       load: 3, belief: A space is always the same as its second dual.}
@@ -218,10 +234,13 @@ piles:
     - 0
     - 2
     explanation: 'The norm of $J(x)$ is the largest $|f(x)|$ with $\|f\| \le 1$, that is $\|x\|$. The space $V^{**}$ is
-      complete, since the numbers are. But $V$ is not complete: the sequences $(1, \frac12, \dots, \frac1n, 0, 0, \dots)$
-      settle and have no limit in $V$. So the copy of $V$ is not closed in $V^{**}$, and it is not everything.'
+      complete, since the numbers are. But $V$ is not complete: late members of the sequence of the $(1, \frac12, \dots,
+      \frac1n, 0, 0, \dots)$ are as close to each other as you like, and there is no limit in $V$. As $J$ keeps all distances,
+      the $J(x)$ are not complete either. So they are not closed in $V^{**}$, and they are not everything.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StickInTheDark.lean
       declaration: Arche.Drills.Items.StickInTheDark.the_copy
-      scope: To be written.
+      scope: For real or complex sequences, J keeps the length of every x and V** is complete, but the J(x) are not closed
+        in V** and some member of V** is no J(x). That V is not complete is proved with the sequences of the explanation.
+        Nothing is left to judgement.

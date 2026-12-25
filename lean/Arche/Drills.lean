@@ -398,3 +398,4 @@ import Arche.Drills.Items.WanderingCentre
 import Arche.Drills.Items.PackOfCards
 import Arche.Drills.Items.StairsAndDiagonal
 import Arche.Drills.Items.Carousel
+import Arche.Drills.Items.StickInTheDark

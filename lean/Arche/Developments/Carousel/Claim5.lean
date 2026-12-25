@@ -7,7 +7,7 @@ set_option autoImplicit false
 Certificate for the claim `m5` of `dev.ana.operators.exponential.carousel`: the note "Another way to
 the only solution".
 
-A film is a function from the real line to the space. `exp A` is the sum of the series `∑ Aᵏ/k!`.
+A motion is a function from the real line to the space. `exp A` is the sum of the series `∑ Aᵏ/k!`.
 -/
 
 namespace Arche.Developments.Carousel.Claim5
@@ -52,7 +52,7 @@ theorem correct_sum (A : V →L[𝕜] V) (p : V) (n : ℕ) :
 
 /-- The claim `m5`. -/
 theorem certificate (A : V →L[𝕜] V) (p : V) :
-    -- `n` corrections of the film that stands still at `p`
+    -- `n` corrections of the motion that stands still at `p`
     (∀ n : ℕ, (correct A p)^[n] (fun _ => p)
       = fun t : ℝ => ∑ k ∈ range (n + 1), (t ^ k / k !) • (A ^ k) p) ∧
     -- the first two

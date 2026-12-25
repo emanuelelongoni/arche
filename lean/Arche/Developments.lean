@@ -1814,3 +1814,13 @@ import Arche.Developments.Carousel.Claim6
 import Arche.Developments.Carousel.Claim7
 import Arche.Developments.Carousel.Claim8
 import Arche.Developments.Carousel.Claim9
+import Arche.Developments.StickInTheDark.Claim1
+import Arche.Developments.StickInTheDark.Claim2
+import Arche.Developments.StickInTheDark.Claim3
+import Arche.Developments.StickInTheDark.Claim4
+import Arche.Developments.StickInTheDark.Claim5
+import Arche.Developments.StickInTheDark.Claim6
+import Arche.Developments.StickInTheDark.Claim7
+import Arche.Developments.StickInTheDark.Claim8
+import Arche.Developments.StickInTheDark.Claim9
+import Arche.Developments.StickInTheDark.Claim10

@@ -8,17 +8,17 @@ mathematics: dev.ana.operators.dual-norm.stick-in-the-dark/mathematics.yaml
 assumes: []
 ---
 
-Somewhere in a dark room there is a stick. You cannot see it, but you may ask for [its shadow on a wall][^shadow]. The light falls straight on the wall, and you may turn the wall as you like. The shadow is never longer than the stick. Often it is much shorter. How do you find the length of the stick?
+Somewhere in a dark room there is a stick. You cannot see it, but you may ask for [its shadow on a straight rail][^shadow]. Each point of the stick throws its shadow at a right angle to the rail, and you may turn the rail as you like. The shadow is never longer than the stick. Often it is much shorter. How do you find the length of the stick?
 
 [^shadow]: ![shadow]
-  One stick and its shadows on three walls. The light always falls at a right angle on the wall.
+  One stick and, in red, its shadows on three rails.
 
-You turn the wall and take the longest shadow. When the wall is parallel to the stick, the shadow shows the full length.
+You turn the rail and take the longest shadow. When the rail is parallel to the stick, the shadow shows the full length.
 
-In this room a miracle has happened that one easily overlooks. No single shadow shows too much. And yet the best one shows everything.
+In this room a miracle has happened that one easily overlooks. No single shadow shows too much. And yet the best one shows the full length.
 
 :::write guess line
-Now let the "stick" be a function, or a sequence of numbers, and let its length be measured in some way. A "shadow" is one number that depends linearly on it. Do you expect that there is always a shadow that shows the full length? What could go wrong?
+Now let the "stick" be a function, or a sequence of numbers, and let its length be measured in some way. A "shadow" is one number that depends linearly on it. Whatever the stick is, the size of this number must not be larger than the length. Do you expect that there is always a shadow that shows the full length? What could go wrong?
 :::
 
 ## Honest measurements
@@ -35,15 +35,15 @@ In the first case $\|x\| = 4$, and $f(a, b) = -b$ shows $4$. It is honest, becau
 In the second case $\|x\| = 7$, and $f(a, b) = a - b$ shows $7$. It is honest, because $|a - b| \le |a| + |b|$.
 :::
 
-One can see such a measurement. All places where $f$ shows $1$ form a line. Honest means: this line does not cut into [the ball of all vectors of length at most $1$][^touch]. And $f$ shows the full length of $x$ if the line touches the ball just where $x$ points.
+In the plane one can see such a measurement. If $f \ne 0$, all places where $f$ shows $1$ form a line. Honest means: this line does not cut into the inside of [the ball of all vectors of length at most $1$][^touch]. And an honest $f$ shows the full length of $x$ if the line meets the ball at the point in the direction of $x$.
 
 [^touch]: ![touch]
-  The ball for the largest entry is a square. The line, on which $f$ shows $1$, touches it at the point in the direction of $x$. At a corner there are many such lines.
+  The ball for the largest size of an entry is a square. The red line, on which $f$ shows $1$, runs along a side. The point in the direction of $x$ lies on it. At a corner there are many such lines.
 
 :::pause
-Let $V$ be the space of the continuous functions on $0 \le x \le 1$, with the largest height $\|h\| = \max|h(x)|$ as length. Find for each $h \ne 0$ an honest measurement that shows $\|h\|$.
+Let $V$ be the space of the continuous functions $h$ on $0 \le s \le 1$, with $\|h\| = \max|h(s)|$ as length. Find for each $h \ne 0$ an honest measurement that shows $\|h\|$.
 +++
-Look where $|h|$ is largest, say at $x_0$. Reading off the height at $x_0$ is linear and honest. It shows $h(x_0)$, which is $\|h\|$ or $-\|h\|$. In the second case take the negative of this measurement.
+Look where $|h|$ is largest, say at $s_0$. Reading off the height at $s_0$ is linear and honest. It shows $h(s_0)$, which is $\|h\|$ or $-\|h\|$. In the second case take the negative of this measurement.
 :::
 
 So far we were lucky. Each time we knew the space well enough to guess the measurement. But a space may be given by nothing but its axioms. Who tells us where to look then?
@@ -58,7 +58,7 @@ $$g(tx) = t\,\|x\| .$$
 
 There it is honest, too. Now it has to be extended to the whole space, without ever showing too much.
 
-For this let us be modest, and add only one direction. Suppose that $g$ is defined and honest on a subspace $U$, and let $y$ be a vector outside of $U$. We have to choose one number, $c = g(y)$. Then everything else is fixed: $g(u + ty) = g(u) + tc$.
+For this let us be modest, and add only one direction. Suppose that $g$ is defined and honest on a subspace $U$, and let $y$ be a vector outside of $U$. We have to choose one number, $c = g(y)$. Then everything else on the larger subspace is fixed: $g(u + ty) = g(u) + tc$.
 
 :::write direction proof | One more direction
 1. Show: the extended $g$ is honest if for all $u$ and $v$ in $U$
@@ -69,23 +69,23 @@ $$g(u) - \|u - y\| \le c \le \|v + y\| - g(v) .$$
 +++ hint
 For the first part look at $u + ty$ with $t > 0$ and with $t < 0$, and divide by $|t|$. For the second part add $g(u)$ and $g(v)$.
 +++
-1. For $t > 0$ let $v = \frac ut$. The right inequality gives $g(u) + tc = t\,(g(v) + c) \le t\,\|v + y\| = \|u + ty\|$. For $t < 0$ let $w = \frac u{|t|}$. The left inequality gives $g(u) + tc = |t|\,(g(w) - c) \le |t|\,\|w - y\| = \|u + ty\|$. So $g$ never shows more than the length. For the vector $-(u + ty)$ this says that it never shows less than minus the length.
+1. For $t = 0$ nothing is new. For $t > 0$ let $v = \frac ut$. The right inequality gives $g(u) + tc = t\,(g(v) + c) \le t\,\|v + y\| = \|u + ty\|$. For $t < 0$ let $w = \frac u{|t|}$. The left inequality gives $g(u) + tc = |t|\,(g(w) - c) \le |t|\,\|w - y\| = \|u + ty\|$. So $g$ never shows more than the length. For the vector $-(u + ty)$ this says that it never shows less than minus the length.
 2. $g(u) + g(v) = g(u + v) \le \|u + v\| = \|(u - y) + (v + y)\| \le \|u - y\| + \|v + y\|$. Now bring $g(v)$ to the right and $\|u - y\|$ to the left.
 3. The numbers on the left have an upper bound, namely any number on the right. So they have a least upper bound $c$. It is at least as large as all of them, and at most as large as every number on the right. We used that the real numbers have no holes.
 4. After finitely many steps $U$ is the whole of $V$.
 :::
 
-The heart is the second part, and it is nothing but the triangle inequality. A detour over $y$ is never shorter.
+The heart is the second part, and it is nothing but the triangle inequality. The way from $u$ to $-v$ does not become shorter by a detour over $y$.
 
-In a space without a finite basis one is never done in this way. For them there is a theorem which we take over without a proof. It takes our step, and repeats it with [the axiom of choice][^choice] until no direction is left.
+In a space without a finite basis finitely many steps from the line of $x$ never reach every vector, and in general not even an infinite sequence of steps is enough. For such spaces there is a theorem which we take over without a proof. It takes our step, and repeats it with [the axiom of choice][^choice] until no direction is left.
 
-[^choice]: As for the theorem that [every vector space has a basis](/read/dev.lin.bases.existence.always-a-basis). In general nobody can write the extension down.
+[^choice]: It also gives [every vector space a basis](/read/dev.lin.bases.existence.always-a-basis). In general nobody can write the extension down.
 
 :::atom ana.duality.extension | Hahn and Banach
-Let $U$ be a subspace of a normed space $X$, let $C \ge 0$, and let $f$ be a linear map from $U$ to the numbers with $|f(x)| \le C\,\|x\|$ for all $x$ in $U$. Then there is a linear map $F$ from $X$ to the numbers with the same bound $|F(x)| \le C\,\|x\|$ for all $x$ in $X$, and $F = f$ on $U$.
+Let $U$ be a subspace of a real normed space $X$, let $C \ge 0$, and let $f$ be a linear map from $U$ to the numbers with $|f(x)| \le C\,\|x\|$ for all $x$ in $U$. Then there is a linear map $F$ from $X$ to the numbers with the same bound $|F(x)| \le C\,\|x\|$ for all $x$ in $X$, and $F = f$ on $U$.
 :::
 
-Begin on the line through $x$, and extend. So we have what we wanted.
+Begin on the line through $x$ with $C = 1$, and extend. The result $f$ is honest, and as it shows $\|x\|$ for $x$, its norm is not smaller than $1$. So we have what we wanted.
 
 :::atom ana.operators.dual-norm | The measurements see everything
 Let $V$ be a normed space.
@@ -95,11 +95,11 @@ Let $V$ be a normed space.
 - If $f(x) = f(y)$ for all bounded linear maps $f$ from $V$ to the numbers, then $x = y$.
 :::
 
-The last point follows from the first one: a vector $x - y \ne 0$ would have a measurement that is not $0$.
+No honest measurement shows more than $\|x\|$, so the second point follows from the first. So does the last one: a vector $x - y \ne 0$ would have a measurement that is not $0$.
 
 ::drills extend
 
-## The best vector may be missing
+## The other way round
 
 There are two sentences here that look like mirror images. For a vector $x$ we look for the measurement that shows the most. For a measurement $f$ we look for the vector on which it shows the most:
 
@@ -123,23 +123,23 @@ To show $1$ with entries of size at most $1$, *all* entries would have to be $1$
 
 ## Measuring the measurements
 
-$f(x)$ is a number that depends on two things. We have kept $f$ and changed $x$. Now keep $x$ and change $f$. Then each vector $x$ becomes a measurement [of measurements][^baskets]: it shows for each $f$ in $V^*$ the number $f(x)$. Call it $J(x)$.
+$f(x)$ is a number that depends on two things. Usually one keeps $f$ and changes $x$. Now keep $x$ and change $f$. Then each vector $x$ becomes a measurement [of measurements][^baskets]: it shows for each $f$ in $V^*$ the number $f(x)$. Call it $J(x)$.
 
 [^baskets]: Without lengths we have seen this [with baskets and prices](/read/dev.lin.dual.second.baskets-and-prices): a basket gives a number to every list of prices.
 
-How long is $J(x)$? Its norm is the least upper bound of $|f(x)|$ for $\|f\| \le 1$. And this is $\|x\|$, as we have just seen. So nothing is lost and nothing is distorted: $V$ sits in the space $V^{**}$ of the measurements of its measurements like a true copy.
+How long is $J(x)$? Its norm is the least upper bound of $|f(x)|$ for $\|f\| \le 1$. And this is $\|x\|$, as we have seen. Also $J$ is linear, because every $f$ is. So $\|J(x) - J(y)\| = \|x - y\|$, and $V$ sits in the space $V^{**}$ of the measurements of its measurements like a true copy.
 
 :::pause
-Let $V$ be a space with holes. Where do you find the missing points?
+Let $V$ be a space that is not complete. Where do you find the missing points?
 +++
-$V^{**}$ is complete, whatever $V$ is, because its members are bounded linear maps with numbers as values. So every sequence in the copy of $V$ whose members settle has a limit in $V^{**}$. The copy together with all these limits is a complete space, and every point of it is a limit of points of $V$. This is a [completion][^horizon] of $V$.
+$V^{**}$ is complete, whatever $V$ is, because its members are bounded linear maps with numbers as values. So every sequence in the copy of $V$ whose late members are as close to each other as you like has a limit in $V^{**}$. The copy together with all these limits is closed in a complete space, so it is complete, and every point of it is a limit of points of $V$. This is a [completion][^horizon] of $V$.
 :::
 
 [^horizon]: [The third one that we meet](/read/dev.ana.near.completion.the-horizon). There a missing point was first a class of sequences, and then a list of distances. Now it is the list of all the numbers that its measurements would show.
 
 ## Backwards
 
-Let $T : V \to W$ be bounded and linear. A measurement $g$ in $W$ can be used in $V$, too: first apply $T$, and then measure. This gives $T^*g = g \circ T$. So $T$ carries vectors forwards, and [measurements backwards][^lamps].
+Let $T : V \to W$ be bounded and linear. A measurement $g$ on $W$ can be used on $V$, too: first apply $T$, and then measure. This gives $T^*g = g \circ T$. So $T$ carries vectors forwards, and [measurements backwards][^lamps].
 
 [^lamps]: The *transpose* of $T$. For matrices rows and columns change places: [What does a map become among the measurements?](/read/dev.lin.dual.transpose.all-lamps-on)
 
@@ -148,8 +148,10 @@ Let $T : V \to W$ be a bounded linear map between normed spaces, and let $T^*g =
 
 - $T^*$ is a bounded linear map from $W^*$ to $V^*$, and $\|T^*\| = \|T\|$.
 - $(TS)^* = S^*T^*$ for a bounded linear map $S : U \to V$.
-- $T^{**}(J(x)) = J(Tx)$ for all $x$ in $V$: on the copy of $V$ in $V^{**}$ the map $T^{**}$ does what $T$ does.
+- $T^{**}(J(x)) = J(Tx)$ for all $x$ in $V$, where $T^{**} = (T^*)^*$ and $J$ is formed in $V$ and in $W$: on the copy of $V$ in $V^{**}$ the map $T^{**}$ does what $T$ does.
 :::
+
+The last two points need only be read slowly. $g(TSx)$ is what both sides of the second one show for $x$, and $g(Tx)$ is what both sides of the third one show for $g$. The first one is not so quick.
 
 :::write backwards proof | The same norm
 Prove $\|T^*\| = \|T\|$. One direction needs only the definitions. For the other one take a vector $x$ with $Tx \ne 0$. Which measurement do you choose?
@@ -158,16 +160,20 @@ $g(Tx)$ is one number with two readings: $g$ measures $Tx$, and $T^*g$ measures 
 +++
 $|(T^*g)(x)| = |g(Tx)| \le \|g\|\,\|T\|\,\|x\|$. So $\|T^*g\| \le \|T\|\,\|g\|$ for all $g$, and $\|T^*\| \le \|T\|$.
 
-For the other direction choose the honest $g$ that shows the full length of $Tx$, that is $\|g\| = 1$ and $g(Tx) = \|Tx\|$. Then $\|Tx\| = (T^*g)(x) \le \|T^*g\|\,\|x\| \le \|T^*\|\,\|x\|$. For $Tx = 0$ this is true, too. So $\|T\| \le \|T^*\|$.
+For the other direction choose a $g$ with $\|g\| = 1$ that shows the full length of $Tx$, so $g(Tx) = \|Tx\|$. Then $\|Tx\| = (T^*g)(x) \le \|T^*g\|\,\|x\| \le \|T^*\|\,\|x\|$. For $Tx = 0$ this is true, too. So $\|T\| \le \|T^*\|$.
 :::
 
 ::proofs measure
 
 :::note
-*Rows and columns.* For [the largest entry as length](/read/dev.ana.operators.bounded.hairs-breadth) the norm of a matrix is its largest row sum, taken without signs. For the sum of the entries as length it is the largest column sum. Now one sees why: the measurements of the one length have the other one as their norm, and the transpose turns rows into columns.
+*Rows and columns.* For [the largest size of an entry as length](/read/dev.ana.operators.bounded.hairs-breadth) the norm of a matrix is its largest row sum, taken without signs. For the sum of the sizes it is the largest column sum. Now one sees why the one rule gives the other: the measurements of the one length have the other one as their norm, and the transpose turns rows into columns.
 :::
 
 ::drills back
+
+:::recall guess
+There is always a shadow that shows the full length. Two things could go wrong. All honest shadows might stay well below the length, or they might come as close as one likes without reaching it, as it can happen when one looks for a best vector. For measurements neither happens.
+:::
 
 ## What to take with you
 
@@ -194,7 +200,7 @@ In the second part you may use the space in which [the vectors of $H$ count as z
 +++
 1. For every $h$ in $H$ we have $|f(x)| = |f(x - h)| \le \|x - h\|$. So $|f(x)|$ is a lower bound of these numbers, and $d$ is the greatest one.
 2. In $V/H$ the class of $x$ has the length $d$, and $d > 0$ because $H$ is closed. So there is a measurement $g$ of $V/H$ with $\|g\| = 1$ that shows $d$ for this class. Let $f$ first take the class of a vector and then apply $g$. The class of a vector is never longer than the vector, so $f$ is honest. It is $0$ on $H$, and $f(x) = d$.
-3. The *nearest* point question is a minimum over all points of the plane. It has the same answer as a maximum over all honest measurements that do not see the plane. If you find a point $h$ and a measurement $f$ with $\|x - h\| = |f(x)|$, you know that both are the best.
+3. The distance is a minimum over all points of the plane, and also a maximum over all honest measurements that do not see the plane. If you find a point $h$ of the plane and an honest measurement $f$ that is $0$ on the plane, with $\|x - h\| = |f(x)|$, you know that both are the best. (For a closed subspace in general there may be no nearest point. The best measurement still exists.)
 :::
 
 :::write weak proof | What all measurements agree on
@@ -207,8 +213,8 @@ Let $V$ again be the space of the sequences that go to $0$, with the largest siz
 +++ hint
 Which vector of length $1$ gives $|f(e_1)| + \dots + |f(e_N)|$?
 +++
-1. Let $x$ have at the places $1$ to $N$ the entries $1$ or $-1$, with the sign of $f(e_n)$, and then zeros. Then $\|x\| \le 1$, and $f(x) = |f(e_1)| + \dots + |f(e_N)|$.
+1. Let $x$ have at the places $1$ to $N$ the entries $1$ or $-1$, with the sign of $f(e_n)$ (either one if this is $0$), and then zeros. Then $\|x\| \le 1$, and $f(x) = |f(e_1)| + \dots + |f(e_N)|$.
 2. A series of numbers that are not negative and whose sums have a bound converges. So its terms go to $0$.
 3. No. $\|e_n\| = 1$ for all $n$.
-4. Each measurement comes close to $0$ sooner or later, but not all honest ones [at one pace](/read/dev.ana.exchange.limits.syrup-and-water): for each $n$ there is one that still shows $1$. In the plane it cannot happen. There the two entries are measurements, and if both go to $0$, so does the length.
+4. If each single measurement of the vectors goes to $0$, the lengths need not go to $0$. For each $f$ the numbers $f(e_n)$ go to $0$, but not for all honest $f$ [at one pace](/read/dev.ana.exchange.limits.syrup-and-water): for each $n$ there is an honest one that still shows $1$. In the plane it cannot happen. There the two entries are measurements, and if both go to $0$, so does the length.
 :::

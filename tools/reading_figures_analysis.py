@@ -1430,7 +1430,7 @@ with Fig("steps", 190) as f:
 # ---------------------------------------------------------------- Do measurements see all of a vector?
 reading("dev.ana.operators.dual-norm.stick-in-the-dark")
 
-# One stick and its shadows on three walls.
+# One stick and its shadows on three rails.
 with Fig("shadow", 118) as f:
     a = math.radians(35); L = 46
     for i, w in enumerate((90, 0, 35)):

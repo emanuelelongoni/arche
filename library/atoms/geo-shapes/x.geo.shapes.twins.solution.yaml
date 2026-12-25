@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* Two different values $t,t'$ give the same area, not equal to $0$, if and only if both lie strictly between $|a-b|$ and $a+b$ and $t^2+t'^2=2(a^2+b^2)$. The rods form a triangle exactly for $|a-b|<t<a+b$. By the first step the areas agree exactly if $a^2+b^2-t^2=\pm(a^2+b^2-t'^2)$. The sign $+$ gives $t=t'$. The sign $-$ gives the equation. By the theorem of the cosine the number $a^2+b^2-t^2$ is $2ab$ times the cosine of the angle at the hinge. So the two angles add up to $180^\circ$.
 
-  *Step 4.* The area is largest exactly for $t^2=a^2+b^2$. By the first step it is largest where the square $(a^2+b^2-t^2)^2$ is smallest, and this square becomes $0$. $\blacksquare$
+  *Step 4.* The area is largest exactly for $t^2=a^2+b^2$. By the first step it is largest where the square $(a^2+b^2-t^2)^2$ is smallest, and this square becomes $0$. The value is allowed, because $(a-b)^2<a^2+b^2<(a+b)^2$. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -52,3 +52,9 @@ steps:
   title: The largest area
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Sides.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Sides.twins
+  scope: All three parts, with the hinge and the two free ends as points of the complex plane. The largest area
+    in (c) is taken over all positions of the rods, also those on one line. That the two angles in (b) add up to
+    180 degrees, and that the angle in (c) is right, is proved by the theorem of the cosine as in the prose.

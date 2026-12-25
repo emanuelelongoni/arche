@@ -43,7 +43,7 @@ A proof that uses the second breaks, and the numbers $2^{-n}$ show that the theo
 
 Something remains of the theorem. A convergent net of real numbers is bounded *from some stage on*.
 
-The third use is the interesting one. It is why sequences find so much on the line and [so little among the lamps][^lamps]. A list of demands can be met one after the other. If no list of demands is enough to take care of all the others, then counting is no help. But who says that we must count?
+The third use is the interesting one. It is why sequences find so much on the line and [so little among the lamps][^lamps]. A list of demands can be met one after the other. If no list of demands is enough to take care of all the others, then this way of choosing is closed, and there may be no sequence that does what we want. But who says that we must count?
 
 [^lamps]: A lamp for every real number. Pictures with countably many lamps on come as near as one likes to "all on", and no sequence of them converges to it. [What can sequences see?](/read/dev.top.filters.first-countable.a-lamp-for-every-number)
 
@@ -195,7 +195,7 @@ For the second part, compute the limit for fixed $m$ and $n \to \infty$, and the
 
 *Second part.* No. For fixed $m$ we have $\frac m{m + n} \to 0$ for $n \to \infty$. If the net converged to $L$, the first part would give $L = 0$. With the roles of $m$ and $n$ exchanged, the first part holds as well. For fixed $n$ we have $\frac m{m + n} \to 1$ for $m \to \infty$, so $L$ would be $1$. If one takes the two limits one after the other, the result depends on which comes first. That is why the net cannot converge.
 
-*Third part.* Let $a_{1n} = n$, and $a_{mn} = 0$ for $m \ge 2$. From the stage $(2, 1)$ on all values are $0$. As for the numbers $2^{-n}$ at all integers, infinitely many stages are not later than $(2, 1)$. If a net converges to $L$, take $(M, N)$ with $\lvert a_{mn} - L \rvert < 1$ from there on. For $m \ge M$ the sequence $a_{m1}, a_{m2}, \dots$ is then bounded, since only its first $N - 1$ members can lie farther away. So only finitely many of these sequences can be unbounded, but any finite number of them can.
+*Third part.* Let $a_{1n} = n$, and $a_{mn} = 0$ for $m \ge 2$. From the stage $(2, 1)$ on all values are $0$. As for the numbers $2^{-n}$ at all integers, infinitely many stages are not later than $(2, 1)$. If a net converges to $L$, take $(M, N)$ with $\lvert a_{mn} - L \rvert < 1$ from there on. For $m \ge M$ the sequence $a_{m1}, a_{m2}, \dots$ is then bounded, since only its first $N - 1$ members can lie farther away. So only finitely many of these sequences can be unbounded, but any finite number $k$ of them can: let $a_{mn} = n$ for $m \le k$, and $a_{mn} = 0$ for $m > k$. From the stage $(k + 1, 1)$ on all values are $0$.
 :::
 
 :::write divisors proof | A number, seen by its remainders

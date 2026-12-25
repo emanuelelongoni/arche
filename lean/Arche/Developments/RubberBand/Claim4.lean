@@ -1,5 +1,6 @@
 import Arche.Developments.RubberBand.Claim2
 import Mathlib.Analysis.Convex.Basic
+import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic.Linarith
 
@@ -8,12 +9,17 @@ set_option autoImplicit false
 namespace Arche.Developments.RubberBand.Claim4
 
 /-!
-Certificate for the claim `m4` of `dev.grp.order.closure-operator.rubber-band`. The plane is `ℝ × ℝ`. A
-relation on `S` is a subset `R` of `S × S`, and `(x, y) ∈ R` says that `x` is related to `y`.
+Certificate for the claim `m4` of `dev.grp.order.closure-operator.rubber-band`. The plane is `ℝ × ℝ`,
+and "bounded" is boundedness in it. A relation on `S` is a subset `R` of `S × S`, and
+`(x, y) ∈ R` says that `x` is related to `y`.
 -/
 
 /-- The convex subsets of the plane. -/
 def convexSets : Set (Set (ℝ × ℝ)) := {C | Convex ℝ C}
+
+/-- The bounded convex subsets of the plane, together with the whole plane. -/
+def boundedConvexOrAll : Set (Set (ℝ × ℝ)) :=
+  {C | (Convex ℝ C ∧ Bornology.IsBounded C) ∨ C = Set.univ}
 
 /-- The subsets of the natural numbers that are finite or everything. -/
 def finiteOrAll : Set (Set ℕ) := {A | A.Finite ∨ A = Set.univ}
@@ -44,6 +50,17 @@ theorem InterClosed.hasSmallest {X : Type*} {F : Set (Set X)} (h : InterClosed F
 
 theorem convex_closed : InterClosed convexSets :=
   ⟨convex_univ, fun _ hT => convex_sInter fun _ hC => hT hC⟩
+
+theorem boundedConvex_closed : InterClosed boundedConvexOrAll := by
+  refine ⟨.inr rfl, fun T hT => ?_⟩
+  by_cases h : ∃ C ∈ T, Bornology.IsBounded C
+  · obtain ⟨C, hC, hb⟩ := h
+    refine .inl ⟨convex_sInter fun D hD => ?_, hb.subset (Set.sInter_subset_of_mem hC)⟩
+    rcases hT hD with h | rfl
+    · exact h.1
+    · exact convex_univ
+  · push Not at h
+    exact .inr (Set.sInter_eq_univ.2 fun C hC => (hT hC).resolve_left fun k => h C hC k.2)
 
 theorem finite_closed : InterClosed finiteOrAll := by
   refine ⟨.inr rfl, fun T hT => ?_⟩
@@ -97,9 +114,9 @@ theorem no_smallest_open : ¬ ∃ M, IsSmallestAround openSets {0} M := by
     exact Set.sInter_subset_of_mem ⟨n, hn, rfl⟩
   exact zero_not_open (this ▸ hM)
 
-/-- Claim m4. The convex subsets of the plane, the subsets of `ℕ` that are finite or `ℕ`, and the
-transitive relations on any set `S` contain the whole set and all intersections of members, and so they
-have a smallest member around every subset.
+/-- Claim m4. The convex subsets of the plane, the bounded convex subsets of the plane together with the
+whole plane, the subsets of `ℕ` that are finite or `ℕ`, and the transitive relations on any set `S` contain
+the whole set and all intersections of members, and so they have a smallest member around every subset.
 The intersection of the open intervals from `-1/n` to `1/n`, `n ≥ 1`, is `{0}`; this is not open, and there is
 no smallest open set around `{0}`. The open sets are those of the usual topology of the line.
 If `S` has two different elements, then `S × S` is not a partial order, and there is no smallest partial
@@ -107,6 +124,7 @@ order around every subset. No partial order contains `(x, y)` and `(y, x)` with 
 intersection of a nonempty family of partial orders on `S` is a partial order. -/
 theorem certificate :
     (InterClosed convexSets ∧ HasSmallest convexSets) ∧
+    (InterClosed boundedConvexOrAll ∧ HasSmallest boundedConvexOrAll) ∧
     (InterClosed finiteOrAll ∧ HasSmallest finiteOrAll) ∧
     (∀ S : Type*, InterClosed (transitive S) ∧ HasSmallest (transitive S)) ∧
     ((∀ n, interval n ∈ openSets) ∧ ⋂₀ {I | ∃ n : ℕ, 1 ≤ n ∧ I = interval n} = {0} ∧
@@ -116,7 +134,8 @@ theorem certificate :
       (Nontrivial S → Set.univ ∉ orders S ∧ ¬ HasSmallest (orders S)) ∧
       (∀ x y : S, x ≠ y → ¬ ∃ R ∈ orders S, (x, y) ∈ R ∧ (y, x) ∈ R) ∧
       (∀ T : Set (Set (S × S)), T ⊆ orders S → T.Nonempty → ⋂₀ T ∈ orders S)) := by
-  refine ⟨⟨convex_closed, convex_closed.hasSmallest⟩, ⟨finite_closed, finite_closed.hasSmallest⟩,
+  refine ⟨⟨convex_closed, convex_closed.hasSmallest⟩,
+    ⟨boundedConvex_closed, boundedConvex_closed.hasSmallest⟩, ⟨finite_closed, finite_closed.hasSmallest⟩,
     fun S => ⟨transitive_closed S, (transitive_closed S).hasSmallest⟩,
     ⟨fun n => Ioo_open _ _, inter_intervals, zero_not_open, no_smallest_open, fun U => ?_⟩,
     fun S => ?_⟩

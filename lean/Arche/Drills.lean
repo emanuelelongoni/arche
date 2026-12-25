@@ -147,3 +147,6 @@ import Arche.Drills.Items.UnitsCarried
 import Arche.Drills.Items.OnePrimeEach
 import Arche.Drills.Items.LeftAlone
 import Arche.Drills.Items.WhichRules
+import Arche.Drills.Items.IntoItself
+import Arche.Drills.Items.WayBack
+import Arche.Drills.Items.BestAnswer

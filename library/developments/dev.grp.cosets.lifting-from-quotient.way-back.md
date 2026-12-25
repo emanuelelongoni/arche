@@ -39,7 +39,7 @@ Here we learned something about $G$ from $Z$ and $G/Z$. Let now $N$ be any norma
 
 ## A cyclic quotient
 
-We have used that $Z$ is central, and that the quotient consists of the powers of one element. Such a group is called *cyclic*. We did not use the number $7$.
+We have used that $Z$ is central, and that the quotient consists of the powers of one element. Such a group is called *cyclic*. The number $7$ served only to show that the quotient is cyclic and has more than one element.
 
 :::atom grp.cosets.cyclic-over-central | Cyclic over central
 Let $N$ be a subgroup of $G$ that is contained in the centre $Z(G)$. Then $N$ is normal in $G$. If $G/N$ is cyclic, $G$ is abelian.
@@ -61,7 +61,7 @@ So $G/Z(G)$ is cyclic only if $G$ is abelian, and then it has one element. This 
 3. Let $p$ and $q$ be primes. If a group of order $pq$ is not abelian, its centre is $\lbrace e \rbrace$.
 :::
 
-A group of prime order is cyclic. So if the index were a prime, $G$ would be abelian, and the index would be $1$. This gives the first part. If $G$ is not abelian, the index is not $1$ either, and so it is not $1$, $2$ or $3$. If it is $4$, the elements of $G/Z(G)$ have the orders $1$, $2$ or $4$. If one of them were $4$, the quotient would be cyclic.
+A group of prime order is cyclic. So if the index were a prime, $G$ would be abelian, and the index would be $1$. This gives the first part. If $G$ is not abelian, the index is not $1$ either, and so it is not $1$, $2$ or $3$. If it is $4$, the elements of $G/Z(G)$ have the orders $1$, $2$ or $4$. If one of them were $4$, the quotient would be cyclic, and $G$ would be abelian. So every order is $1$ or $2$.
 
 :::pause
 Prove the third part. Which orders can the centre have?
@@ -74,7 +74,7 @@ The order of the centre divides $pq$. So it is $1$, $p$, $q$ or $pq$. If it were
 :::atom grp.cosets.eg-orders-6-10-15 | Six, ten, fifteen, eight, twelve
 A group of order $6$ or $10$ that is not abelian has the centre $\lbrace e \rbrace$, whichever group it is. The same holds for order $15$, but there it says nothing: it is known that every group of order $15$ is cyclic.
 
-The numbers $8 = 2 \cdot 2 \cdot 2$ and $12 = 2 \cdot 2 \cdot 3$ are products of three primes, so the statement says nothing about them. The centre of $D_4$ has $2$ elements. For order $12$ the centre has one element in the group $A_4$ of the even permutations of four things, and two elements in the group of the regular hexagon.
+The numbers $8 = 2 \cdot 2 \cdot 2$ and $12 = 2 \cdot 2 \cdot 3$ are products of three primes, so the third part says nothing about them. The centre of $D_4$ has $2$ elements. For order $12$ the centre has one element in the group $A_4$ of the even permutations of four things, and two elements in the group of the regular hexagon.
 :::
 
 ## Index four
@@ -90,9 +90,9 @@ The same holds for the group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$,
 :::
 
 [^petals]: ![petals]
-  $D_4$ as three abelian subgroups that share the centre.
+  $D_4$ as three abelian subgroups. The circle in the middle is the centre, which they share.
 
-This fits the theorem. If one coset $gZ$ generated the quotient, one of the three abelian subgroups would be the whole group, and the group would be abelian.
+This fits the statement *Cyclic over central*. If one coset $gZ$ generated the quotient, $Z$ and $g$ together would generate the whole group. But here they generate only one of the three abelian subgroups, with four of the eight elements.
 
 :::atom grp.pgroups.false-abelian-central-quotient | Abelian is not enough
 *"If $G/Z(G)$ is abelian, then $G$ is abelian."*
@@ -103,20 +103,20 @@ The quotient of $D_4$ by its centre is abelian. But $sr = r^3s$ is not $rs$.
 :::pause
 Where does the proof use that the quotient is cyclic, and not only that it is abelian?
 +++
-It writes all elements with powers of *one* $g$, and these commute with each other. If one needs $g$ and $h$, the quotient only says that $gh$ and $hg$ lie in the same coset. They may differ by an element of $Z$.
+It writes all elements with powers of *one* $g$, and these commute with each other. If one needs $g$ and $h$, the quotient only says that $gh$ and $hg$ lie in the same coset. So $gh = hgz$ for some $z$ in $Z$, which need not be $e$.
 :::
 
 :::atom grp.cosets.false-cyclic-over-abelian-normal | Central, and not only abelian
 *"If $N$ is an abelian normal subgroup and $G/N$ is cyclic, then $G$ is abelian."*
 
-In $S_3$ let $N$ consist of $e$ and the two cycles of length three. $N$ is abelian, and it is normal since it has index $2$. The quotient has two elements, so it is cyclic. But $S_3$ is not abelian.
+In the group $S_3$ of the permutations of $1, 2, 3$ let $N$ consist of $e$ and the two cycles of length three. $N$ is abelian, and it is normal since it has index $2$. The quotient has two elements, so it is cyclic. But $S_3$ is not abelian.
 :::
 
-Here the elements of $N$ commute with each other, but not with a transposition $g$. In the proof one has to carry $n$ past $g^j$.
-
-So both words in the theorem are needed, "central" and "cyclic". From "$N$ is abelian and $G/N$ is abelian" one cannot conclude that $G$ is abelian.
-
 ::drills where-central-is-used
+
+In $S_3$ the elements of $N$ commute with each other. But the two cycles in $N$ do not commute with a permutation $g$ that exchanges two numbers. In the proof one has to carry $n$ past $g^j$.
+
+So both words in the statement are needed, "central" and "cyclic". From "$N$ is abelian and $G/N$ is abelian" one cannot conclude that $G$ is abelian.
 
 ## What does pass up
 
@@ -125,7 +125,7 @@ Some facts pass from $N$ and $G/N$ to $G$ without any extra condition.
 :::pause
 Let $gN$ have order $k$ in $G/N$. Then $g^k$ lies in $N$. Suppose that it has order $l$ there. What is the order $|g|$ of $g$?
 +++
-It is $kl$. If $g^m = e$, then $(gN)^m = N$, so $k$ divides $m$. Write $m = kq$. Then $(g^k)^q = e$ holds exactly when $l$ divides $q$. So the least $m \ge 1$ is [$kl$][^two-steps].
+It is $kl$. If $g^m = e$, then $(gN)^m = N$, so $k$ divides $m$. Write $m = kq$. Then $(g^k)^q = e$ holds exactly when $l$ divides $q$. So [the least $m \ge 1$][^two-steps] is $kl$.
 :::
 
 [^two-steps]: ![steps]
@@ -139,12 +139,12 @@ Let $N$ be normal in $G$.
 3. If every element of $N$ and every element of $G/N$ has finite order, so has every element of $G$. If $gN$ has the finite order $k$ and $g$ has finite order, then $|g| = k \cdot |g^k|$.
 :::
 
-For the first part, $G$ is cut into $|G/N|$ cosets with $|N|$ elements each. The third one is what we have just calculated. For the second part let $x$ be in $G$. The coset $xN$ is a product of cosets $g_iN$ and their inverses. Let $y$ be the same product of the $g_i$ and their inverses. Then $xN = yN$, so [$x = yn$][^left-over] with $n$ in $N$. And $n$ is a product of the $n_j$ and their inverses.
+For the first part, $G$ is cut into $|G/N|$ cosets with $|N|$ elements each. The third one is what we have just calculated. For the second part let $x$ be in $G$. The coset $xN$ is a product of cosets $g_iN$ and their inverses. Let $y$ be the same product of the $g_i$ and their inverses. Then $xN = yN$. So one reaches $x$ [in two steps][^left-over], as $x = yn$ with $n$ in $N$. And $n$ is a product of the $n_j$ and their inverses.
 
-In each of the three parts the pattern is the same. The quotient brings us into the right coset. Then something is left over, and it lies in $N$. There one needs the assumption about $N$.
+In the second and the third part the pattern is the same. The quotient brings us into the right coset. Then something is left over, and it lies in $N$. There one needs the assumption about $N$.
 
 [^left-over]: ![leftover]
-  Each column is a coset of $N$, and $N$ is the first. The product $y$ of chosen members reaches the column of $x$. An element $n$ of $N$ does the rest.
+  Each column is a coset of $N$, and $N$ is the first. The product $y$ of the $g_i$ and their inverses lies in the column of $x$. An element $n$ of $N$ does the rest.
 
 :::pause no
 In $S_3$ the subgroup $N$ and the quotient were both cyclic, and the group was not. Suppose now that $G$ is abelian, and that $N$ and $G/N$ are cyclic. Must $G$ be cyclic?
@@ -179,7 +179,7 @@ Let $N$ be a finite normal subgroup of $G$, and let $gN$ have the finite order $
 :::atom grp.cosets.coprime-order-lifting.proof-take-a-power-in-the-same-coset | A power of $g$ in the same coset
 We look for a power $g^s$ with two properties. It should lie in $gN$, and its $k$-th power should be $e$.
 
-$g^k$ lies in $N$. Let $d$ be its order. It divides $|N|$, so $d$ and $k$ have no common divisor except $1$. So there are integers $u$ and $v$ with $ud + vk = 1$. Let $s = ud$. It is a multiple of $d$, and $k$ divides $s - 1$. If $s$ is not positive, add a multiple of $dk$.
+$g^k$ lies in $N$. Let $d$ be its order. It divides $|N|$, so $d$ and $k$ have no common divisor except $1$. So there are integers $u$ and $v$ with $ud + vk = 1$, as is known for any two such integers. Let $s = ud$. It is a multiple of $d$, and $k$ divides $s - 1$. If you prefer a positive $s$, add a multiple of $dk$. Both properties remain.
 
 *It lies in $gN$.* As $(gN)^k = N$ and $k$ divides $s - 1$, we have $(gN)^s = gN$.
 
@@ -189,7 +189,7 @@ $g^k$ lies in $N$. Let $d$ be its order. It divides $|N|$, so $d$ and $k$ have n
 In the example $g = 1$, $k = 4$, and $g^k$ is $4$, which has order $d = 3$. So $s$ must be a multiple of $3$ and leave the remainder $1$ on division by $4$. The least such $s$ is $9$. So we have [found the residue $9$ again][^lift].
 
 [^lift]: ![lift]
-  The residues modulo $12$. The dark dots are $N = \lbrace 0, 4, 8 \rbrace$, and the light ones the coset $\lbrace 1, 5, 9 \rbrace$. In steps of $9$ one is back at $0$ after four steps.
+  The residues modulo $12$. The dark dots are $N = \lbrace 0, 4, 8 \rbrace$, and the light filled ones the coset $\lbrace 1, 5, 9 \rbrace$. In steps of $9$ one is back at $0$ after four steps.
 
 ::drills a-good-member
 
@@ -197,7 +197,7 @@ In the example $g = 1$, $k = 4$, and $g^k$ is $4$, which has order $d = 3$. So $
 
 - To carry a fact from $G/N$ to $G$, choose members of the cosets. Then ask what is left over in $N$, and whether you know enough about it.
 - That the quotient by the centre is cyclic is a very strong assumption. It makes the group abelian.
-- An equation $ghN = hgN$ says only that $gh$ and $hg$ differ by an element of $N$.
+- An equation $ghN = hgN$ says only that $gh = hgn$ for some $n$ in $N$.
 - If a member of a coset does not have the property that you want, try its powers that lie in the same coset.
 
 :::write whole-proof proof | A proof from memory
@@ -214,7 +214,7 @@ Let the index of the centre $Z$ be a prime. A group with a prime number of eleme
 
 ## Problems
 
-A *four-group* is a group with four elements in which $x^2 = e$ for every $x$. $C_n$ is a cyclic group with $n$ elements, and in a product $G \times H$ one multiplies pairs entry by entry. $N \trianglelefteq G$ means that $N$ is normal in $G$. A centre is *trivial* if it is $\lbrace e \rbrace$.
+A *four-group* is a group with four elements in which $x^2 = e$ for every $x$. $C_n$ is a cyclic group with $n$ elements, and in a product $G \times H$ one multiplies pairs entry by entry. $N \trianglelefteq G$ means that $N$ is normal in $G$. A centre is *trivial* if it is $\lbrace e \rbrace$. A finite *$p$-group* is a group whose number of elements is a power of the prime $p$. An *isomorphism* is a map between two groups that matches their elements one to one and respects products. Two groups are *isomorphic* if there is one. $\mathbb{Z}/n$ is the group of the residues modulo $n$ under addition, and $A_3$ is the subgroup of $S_3$ that consists of $e$ and the two cycles of length three.
 
 ::problem x.grp.cosets.quotient-by-centre.03
 

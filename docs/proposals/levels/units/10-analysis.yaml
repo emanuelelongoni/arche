@@ -44,22 +44,6 @@ treatises:
     inquiries:
       - id: derivative-first
       - id: implicit
-        question: When can an equation be solved for some of its variables?
-        readings:
-          - id: what-invertible-derivative-give
-            question: What does an invertible derivative give?
-            role: spine
-            atoms:
-              - ana.contract.inverse-function
-              - ana.contract.implicit-function
-              - ana.contract.implicit-plane
-              - ana.contract.perturbation
-          - id: what-best-point-on-surface
-            question: What is a best point on a surface?
-            role: spine
-            atoms:
-              - ana.contract.lagrange
-              - ana.optimisation.kkt
       - id: inequalities-ana
         question: Which inequalities are worth knowing by heart?
         readings:
@@ -978,42 +962,6 @@ treatises:
     about: Equations and integrals with a very large or a very small number in them, and equations held at two ends.
     inquiries:
       - id: second-order
-        question: What does a function of several variables do where its derivative vanishes?
-        readings:
-          - id: what-second-derivative-decide
-            question: What does the second derivative decide?
-            role: spine
-            atoms:
-              - ana.linearise.symmetric
-              - top.morse.lemma
-            missing:
-              - kind: statement
-                what: Taylor's formula of order two for a real function on an open set of a normed space, with an error smaller
-                  than the square of the step
-                why: The library has the formula in one variable and the symmetry of the second derivative, but not this step
-                  between them.
-              - kind: statement
-                what: At a critical point of a twice differentiable function on an open set of n-space, a positive definite
-                  second derivative gives a strict local minimum, a negative definite one a strict local maximum, and an indefinite
-                  one neither
-                why: The test by the Hessian matrix is in every first course on several variables.
-          - id: when-local-minimum-global
-            question: When is a lowest point nearby the lowest of all?
-            role: spine
-            atoms:
-              - ana.optimisation.convex
-            missing:
-              - kind: statement
-                what: A twice differentiable function on an open convex set of n-space is convex exactly if its second derivative
-                  is positive semidefinite at every point
-                why: The test in one variable is here; the test in several is used by the pages on descent.
-          - id: what-peaks-count
-            question: What do peaks, passes and pits count together?
-            role: bridge
-            joins:
-              - morse
-            atoms:
-              - top.morse.heights
       - id: two-ends
         question: What if a motion is held at both ends?
         readings:

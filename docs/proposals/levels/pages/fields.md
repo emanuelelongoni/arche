@@ -250,7 +250,7 @@ Reversal: small group, large field.
 4. **Which equations of prime degree can be solved?** *(tangent)* 2 atoms.
    - *Needs, traced:* [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points) · [Why is nothing lost in either direction?](#galois) · [How can the group be found without finding the roots?](#group-of-equation) · [What becomes of a conjugacy class that lies in a normal subgroup?](groups.md#orbit-counting) · [Why does the fifth degree fail?](#radicals) · [Which groups are built from abelian layers?](groups.md#solvable)
 5. **What do the roots do when the coefficients go round a loop?** 4 atoms.
-   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What does an invertible derivative give?](analysis.md#implicit) · [Can one see that a factor occurs twice without finding it?](rings.md#polynomials) · [Why does the fifth degree fail?](#radicals)
+   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [Can one see that a factor occurs twice without finding it?](rings.md#polynomials) · [Why does the fifth degree fail?](#radicals)
 
 <a id="kummer"></a>
 

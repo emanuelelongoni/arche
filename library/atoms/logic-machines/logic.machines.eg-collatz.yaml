@@ -18,6 +18,10 @@ requires:
 - atom: logic.machines.system
   capability: recognise
   reason: The positive integers are the configurations, and halving or tripling is the step.
+relations:
+- relation: contrasts-with
+  target: logic.machines.bounded-run
+  reason: There a bound for the memory is known, and here none is.
 lean:
   path: lean/Arche/Lessons/Next/N13Machines/Runs.lean
   declaration: Arche.Lessons.Next.N13Machines.Runs.collatzRuns

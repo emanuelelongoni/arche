@@ -27,6 +27,10 @@ requires:
 - atom: logic.diagonal.computable
   capability: apply
   reason: Composition with computable functions gives computable functions.
+relations:
+- relation: illuminates
+  target: logic.diagonal.universal
+  reason: The list of all computable partial functions escapes the diagonal by a value that is not defined.
 parts:
 - id: idea
   title: The idea

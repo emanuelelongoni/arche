@@ -348,3 +348,127 @@ with Fig("swing", 236) as f:
         a, b = P(.75), P(1.25)
         f.arrow(*a, *b, bend=-7 , cut=(1, 1))
     f.text(cx + R + 32, cy + 5, "_x_"); f.text(cx + 12, cy - R - 8, "_v_"); f.text(248, 62, "_t_", "end")
+
+
+# ---------------------------------------------------------------- How many theorems is one contraction?
+reading("dev.ana.contract.banach.one-proof-many-spaces")
+
+LENSES = ((0, 0), (.5, 0), (.25, .5))  # three copies at half size: two below, one above in the middle
+
+
+def frames(n):
+    """The lower left corners of the 3^n squares of side 2^-n."""
+    P = [(0.0, 0.0)]
+    for _ in range(n):
+        P = [(x / 2 + a, y / 2 + b) for a, b in LENSES for x, y in P]
+    return P
+
+
+SHAPES = {
+    "cat": [[(.2, .1), (.8, .1), (.92, .45), (.88, .95), (.66, .72), (.34, .72), (.12, .95), (.08, .45)]],
+    "letter": [[(.1, .05), (.27, .05), (.36, .3), (.64, .3), (.73, .05), (.9, .05), (.58, .95), (.42, .95)]],
+    "dot": [[(.7 + .13 * math.cos(t * math.pi / 5), .3 + .13 * math.sin(t * math.pi / 5)) for t in range(10)]],
+}
+
+
+def print_sheet(f, shape, n, x0, y0, side):
+    d = []
+    for a, b in frames(n):
+        for poly in shape:
+            pts = [(x0 + side * (a + u / 2 ** n), y0 + side - side * (b + v / 2 ** n)) for u, v in poly]
+            d.append("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z")
+    f.raw(f'<path class="a" stroke="none" d="{"".join(d)}"/>')
+
+
+with Fig("copies", 206) as f:
+    for i, shape in enumerate(SHAPES.values()):
+        for j, n in enumerate((0, 1, 2, 5)):
+            x0, y0 = 4 + 64 * j, 6 + 68 * i
+            f.box(x0, y0, 56, 56, "h", r=0)
+            print_sheet(f, shape, n, x0, y0, 56)
+
+with Fig("sheets", 72) as f:
+    for n in range(4):
+        x0, y0, s = 4 + 64 * n, 8, 56
+        f.box(x0, y0, s, s, "h", r=0)
+        for a, b in frames(n):
+            f.box(x0 + s * a, y0 + s - s * (b + 2.0 ** -n), s * 2.0 ** -n, s * 2.0 ** -n, "wash", r=0)
+            f.box(x0 + s * a, y0 + s - s * (b + 2.0 ** -n), s * 2.0 ** -n, s * 2.0 ** -n, "h", r=0)
+
+# Barnsley's fern: x -> A x + b, with A = ((p, q), (r, s)).
+FERN = ((.85, .04, -.04, .85, 0, 1.6), (.2, -.26, .23, .22, 0, 1.6), (-.15, .28, .26, .24, 0, .44), (0, 0, 0, .16, 0, 0))
+
+
+def apply(m, x, y):
+    return m[0] * x + m[1] * y + m[4], m[2] * x + m[3] * y + m[5]
+
+
+for p, q, r, s, *_ in FERN:  # the largest factor of a map: the root of the larger eigenvalue of A^T A
+    t, d = p * p + q * q + r * r + s * s, p * s - q * r
+    assert math.sqrt((t + math.sqrt(t * t - 4 * d * d)) / 2) < .86
+with Fig("fern", 250) as f:
+    import random
+    R, z, pts = random.Random(7), (0.0, 0.0), []
+    for i in range(5200):
+        z = apply(R.choices(FERN, (.82, .08, .08, .02))[0], *z)
+        if i > 60:
+            pts.append(z)
+    X, Y = (lambda x: 124 + 23.4 * x), (lambda y: 242 - 23.4 * y)
+    f.path("".join(f"M{X(x):.1f} {Y(y):.1f}h.8" for x, y in pts), "l")
+    x0, x1, y0, y1 = min(p[0] for p in pts), max(p[0] for p in pts), 0, max(p[1] for p in pts)
+    for m in ((1, 0, 0, 1, 0, 0),) + FERN[:3]:
+        c = [apply(m, *p) for p in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+        f.path("M" + "L".join(f"{X(x):.1f} {Y(y):.1f}" for x, y in c) + "Z", "h")
+
+# p -> p - |p|^2 p / 9 on the net of straight lines inside the unit disc.
+with Fig("lens", 128) as f:
+    def net(cx, g):
+        for i in range(-4, 5):
+            c = .24 * i
+            h = math.sqrt(1 - c * c)
+            for turn in (0, 1):
+                P = []
+                for k in range(41):
+                    t = h * (k / 20 - 1)
+                    u, v = g(*((c, t) if turn else (t, c)))
+                    P.append(f"{cx + 56 * u:.1f} {64 - 56 * v:.1f}")
+                f.path("M" + "L".join(P), "l" if i % 2 == 0 else "h")
+    net(62, lambda x, y: (x, y))
+    # Drawn larger than on the page: with 1/3 in the place of 1/9, so that it can be seen.
+    net(194, lambda x, y: (x * (1 - (x * x + y * y) / 3), y * (1 - (x * x + y * y) / 3)))
+
+with Fig("room", 190) as f:
+    cx, cy, r, q = 122, 95, 88, .45
+    tx, ty = cx + (1 - q) * r * math.cos(.5), cy - (1 - q) * r * math.sin(.5)
+    f.raw(f'<circle class="l" cx="{cx}" cy="{cy}" r="{r}"/>')
+    disc(f, tx, ty, q * r)
+    f.dot(cx, cy); f.dot(tx, ty, "b")
+    f.arrow(cx, cy, tx, ty, bend=-10)
+    f.text(cx - 12, cy + 16, "_a_"); f.text(tx + 6, ty + 20, "_T_(_a_)", "middle", 13); f.text(cx - 58, cy - 42, "_B_")
+
+# Solving f(p) = y with the slope at a kept.
+with Fig("slope", 176) as f:
+    g = lambda p: p + .42 * p * p
+    X, Y = (lambda p: 34 + 200 * p), (lambda v: 150 - 100 * v)
+    f.line(20, Y(0), 246, Y(0), "h"); f.line(20, Y(1.05), 246, Y(1.05), "h")
+    curve(f, g, X, Y, -.05, .98)
+    p = 0.0
+    f.dot(X(0), Y(0)); f.text(X(0), 170, "_a_")
+    for i in range(4):
+        n = p + 1.05 - g(p)
+        if i:
+            f.line(X(p), Y(1.05), X(p), Y(g(p)), "h"); f.dot(X(p), Y(g(p)), "b", 3.4)
+        f.line(X(p), Y(g(p)), X(n), Y(1.05), "l" if i == 0 else "h")
+        p = n
+    f.text(24, Y(1.05) - 7, "_y_")
+    root = (-1 + math.sqrt(1 + 4 * .42 * 1.05)) / .84
+    f.dot(X(root), Y(1.05), "c", 4)
+
+with Fig("mountain", 250) as f:
+    tent = lambda x: abs(x - math.floor(x + .5))
+    part = lambda n: lambda x: sum(tent(2 ** k * x) / 2 ** k for k in range(n))
+    for i, n in enumerate((1, 2, 3, 12)):
+        base = 62 + 60 * i
+        X, Y = (lambda x: 14 + 228 * x), (lambda v, b=base: b - 74 * v)
+        f.line(X(0), base, X(1), base, "h")
+        curve(f, part(n), X, Y, 0, 1, n=256)

@@ -1,0 +1,167 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''A picture is a point'': the distance'
+  claim: >
+    On the non-empty compact subsets of the plane, the smallest r >= 0 such that each point of K has a point of L within
+    r and each point of L a point of K within r exists and is a metric (it is 0 only for K = L). If S_1, ..., S_m (m >=
+    1) satisfy |S_i x - S_i y| <= q |x - y| and T(K) is the union of the S_i(K), then the distance of T(K) and T(L) is at
+    most q times that of K and L.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim1.lean
+    declaration: Arche.Developments.OneProof.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: The indented statement on copies
+  claim: >
+    Let S_1, ..., S_m (m >= 1) be maps of the plane to itself with |S_i x - S_i y| <= q |x - y| and 0 <= q < 1. There is
+    exactly one non-empty compact K with K = union of S_i(K), and for every non-empty compact L the sets T^n(L) converge
+    to K. If |S_i(0)| <= (1-q)R for all i, then every S_i maps the closed disc of radius R round 0 into itself.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim2.lean
+    declaration: Arche.Developments.OneProof.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: 'The copier: the sheets inside each other'
+  claim: >
+    For Q = [0,1]^2 and the maps x -> x/2 + b with b = (0,0), (1/2,0), (1/4,1/2): T(Q) is contained in Q, the sets T^n(Q)
+    decrease, and their intersection K is non-empty, compact and T(K) = K.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim3.lean
+    declaration: Arche.Developments.OneProof.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''How does one find such numbers?'''
+  claim: >
+    In the situation of m2, for every non-empty compact Y: d(Y,K) <= d(Y,T(Y))/(1-q). Moreover each of the four linear parts
+    (.85,.04;-.04,.85), (.2,-.26;.23,.22), (-.15,.28;.26,.24), (0,0;0,.16) of the maps in the picture of the fern has a
+    factor below 1 for the usual length.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim4.lean
+    declaration: Arche.Developments.OneProof.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''Undoing a lens'''
+  claim: >
+    For p, p' in R^2 with |p|, |p'| <= 1: | |p|^2 p - |p'|^2 p' | <= 3 |p - p'|. For every y in R^2 with |y| <= 2/3 there
+    is exactly one p with |p| <= 1 and p - |p|^2 p/9 = y.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim5.lean
+    declaration: Arche.Developments.OneProof.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''Room for the walk'''
+  claim: >
+    X a complete metric space, a in X, r > 0, B the closed ball of radius r round a, T : B -> X with d(Tx,Ty) <= q d(x,y),
+    0 <= q < 1, and d(Ta,a) <= (1-q) r. Then T(B) is contained in B and T has exactly one fixed point in B.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim6.lean
+    declaration: Arche.Developments.OneProof.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '''Without an edge'''
+  claim: >
+    C a real n x n matrix with |Cp| <= q|p| for all p and q < 1. For each y there is exactly one p with p - Cp = y, and
+    the walk from 0 of the step p -> y + Cp is y, y + Cy, y + Cy + C^2 y, ..., and converges to it. For C = (0,1/2;1/3,0):
+    C^2 = 1/6 and (1 - C)^(-1) = (6/5)(1 + C). If A is invertible and |A^(-1)D p| <= q|p| for all p, then A - D is invertible.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim7.lean
+    declaration: Arche.Developments.OneProof.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: '''Every smooth map is nearly linear'''
+  claim: >
+    U open in R^n (n >= 1), f : U -> R^n continuously differentiable, a in U, A = Df(a) invertible. There is r > 0 such
+    that the closed ball B of radius r round a lies in U and for every y the map T_y(p) = p + A^(-1)(y - f(p)) satisfies
+    |T_y(p) - T_y(p')| <= |p - p'|/2 on B; Df(p) is invertible for p in B; T_y(p) = p iff f(p) = y; for |A^(-1)(y - f(a))|
+    <= r/2 there is exactly one p in B with f(p) = y; and |p' - p| <= 2 |A^(-1)(f(p') - f(p))| for p, p' in B.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim8.lean
+    declaration: Arche.Developments.OneProof.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: The note 'What is needed?'
+  claim: >
+    x -> x^3 is a bijection of R whose inverse is not differentiable at 0. The function h(x) = x + 2x^2 sin(1/x), h(0) =
+    0, is differentiable on R with h'(0) = 1, and it is injective on no neighbourhood of 0 (in every neighbourhood its derivative
+    takes positive and negative values).
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim9.lean
+    declaration: Arche.Developments.OneProof.Claim9.certificate
+    scope: To be written.
+    status: open
+- id: m10
+  place: '''Near can mean something else'''
+  claim: >
+    For T(x) = x - (x^2 - 2) on the integers: T(4) = -10, T(-10) = -108, and x^2 - 2 is 2*7, 2*7^2, 34*7^3 at 4, -10, -108.
+    If x and x' are 4 modulo 7 and 7^k divides x - x', then 7^(k+1) divides T(x) - T(x'), and T(x) is 4 modulo 7. Hence
+    for walkers x, x' = 4 modulo 7, T^(n-1)(x) and T^(n-1)(x') agree modulo 7^n for n >= 1. If all steps of a walk of integers
+    are divisible by 7^k, so is the difference of any two of its places.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim10.lean
+    declaration: Arche.Developments.OneProof.Claim10.certificate
+    scope: To be written.
+    status: open
+- id: m11
+  place: The indented statement on remainders
+  claim: >
+    f in Z[X], p prime, p | f(a), p does not divide f'(a), n >= 1. There is exactly one class x modulo p^n with f(x) = 0
+    modulo p^n and x = a modulo p. Moreover for an integer u with u f'(a) = 1 modulo p, T(x) = x - u f(x) maps the class
+    of a modulo p to itself, and if x = x' = a modulo p and p^k | x - x' then p^(k+1) | T(x) - T(x').
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim11.lean
+    declaration: Arche.Developments.OneProof.Claim11.certificate
+    scope: To be written.
+    status: open
+- id: m12
+  place: '''An equation you have not seen'''
+  claim: >
+    s(x) = distance of x to the nearest integer. There is exactly one continuous f : R -> R with f(x+1) = f(x) and f(x)
+    = s(x) + f(2x)/2 for all x; it is the uniform limit of the sums s(x) + s(2x)/2 + ... + s(2^k x)/2^k, and these are the
+    steps of the walk from 0.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim12.lean
+    declaration: Arche.Developments.OneProof.Claim12.certificate
+    scope: To be written.
+    status: open
+- id: m13
+  place: '''What is near the identity can be undone'''
+  claim: >
+    phi : R^n -> R^n with |phi(p) - phi(p')| <= q|p - p'|, q < 1. Then f(p) = p - phi(p) is a bijection of R^n, |f(p) -
+    f(p')| >= (1-q)|p - p'|, and its inverse satisfies |g(y) - g(y')| <= |y - y'|/(1-q).
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim13.lean
+    declaration: Arche.Developments.OneProof.Claim13.certificate
+    scope: To be written.
+    status: open
+- id: m14
+  place: Problem 'Who is important?'
+  claim: >
+    n >= 1 pages, for each i a non-empty set of targets (d_i of them). The step (Tx)_j = 0.15/n + 0.85 sum over i -> j of
+    x_i/d_i satisfies sum_j |(Tx)_j - (Tx')_j| <= 0.85 sum_j |x_j - x'_j|; there is exactly one x in R^n with Tx = x. From
+    x_j = 1/n all places of the walk have the sum 1 and no negative entry, and after 59 steps the distance (sum of the absolute
+    values) to the solution is less than 1/1000. For two pages that point only to each other and with 1 and 0 in place of
+    0.85 and 0.15, the solutions are exactly the x with x_1 = x_2, and (1,0) and (0,1) go to each other.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim14.lean
+    declaration: Arche.Developments.OneProof.Claim14.certificate
+    scope: To be written.
+    status: open
+- id: m15
+  place: Problem 'Symmetry for nothing'
+  claim: >
+    In the situation of m2 let g be an isometry of the plane and s a permutation of {1..m} with g S_i g^(-1) = S_(s(i)).
+    Then g(K) = K. If S_i(x) = (x + c_i)/2 for the corners c_i of a triangle and g is an isometry with g(c_i) = c_(s(i)),
+    then g S_i g^(-1) = S_(s(i)).
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim15.lean
+    declaration: Arche.Developments.OneProof.Claim15.certificate
+    scope: To be written.
+    status: open

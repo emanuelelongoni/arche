@@ -1,0 +1,251 @@
+owner: dev.ana.contract.banach.one-proof-many-spaces
+piles:
+- name: copies
+  title: Copies of itself
+  show: 3
+  place: after "misses the leaf by little, too"
+  note: '*Test the answer, not the way.* To see whether a picture is the right one, make one more round with it. If it does
+    not change, nothing else can be right.'
+  items:
+  - id: dev.ana.contract.banach.one-proof-many-spaces/four-corners
+    marks: {purpose: test-by-one-round, capability: apply, about: [ana.contract.banach, ana.fractals.self-similar], needs: [],
+      world: pictures, load: 1, belief: A picture made of copies of itself must have holes.}
+    form: choice
+    question: A sheet is a square with its edge and its inside. One round makes four copies of a drawing, each half as large,
+      and puts them into the four corners of the sheet. Which picture is left alone by a round?
+    options:
+    - The full square
+    - The edge of the square
+    - The four corner points
+    notes:
+    - ''
+    - What do four small edges look like together?
+    - How many points are there after one round?
+    answer: 0
+    explanation: The four small squares cover the full square, so the full square is left alone. No other picture is. The
+      edge alone gives a window with a cross in it. The four corner points give nine points.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneProof.lean
+      declaration: Arche.Drills.Items.OneProof.four_corners
+      scope: To be written.
+  - id: dev.ana.contract.banach.one-proof-many-spaces/how-many-rounds
+    marks: {purpose: the-start-is-forgotten, capability: apply, about: [ana.contract.banach], needs: [], world: pictures,
+      load: 1, belief: 'The more complicated a drawing is, the longer the machine remembers it.'}
+    form: numbers
+    question: Two pictures have the distance $1$. Each round halves the distance of any two pictures, or makes it smaller
+      still. After how many rounds is it certainly less than $\tfrac1{1000}$?
+    rows:
+    - rounds
+    answer:
+    - 10
+    explanation: $2^{10} = 1024$, and $2^9 = 512$ is not enough.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneProof.lean
+      declaration: Arche.Drills.Items.OneProof.how_many_rounds
+      scope: To be written.
+  - id: dev.ana.contract.banach.one-proof-many-spaces/leaf-missed
+    marks: {purpose: judge-by-one-step, capability: apply, about: [ana.contract.banach], needs: [], world: pictures, load: 2,
+      belief: 'If the cover misses by $2$, the picture of the machine misses by $2$.'}
+    form: numbers
+    question: 'Some maps, each with the factor $\tfrac34$, make copies of a leaf, and together the copies miss the leaf
+      by $2$ millimetres: this is the distance of the leaf from its image after one round. By how many millimetres at most
+      does the leaf miss the picture that a round leaves alone?'
+    rows:
+    - millimetres
+    answer:
+    - 8
+    explanation: The distance is at most $\frac{2}{1 - \frac34} = 8$. If $d$ is the distance from the leaf to that picture,
+      then $d \le 2 + \tfrac34d$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneProof.lean
+      declaration: Arche.Drills.Items.OneProof.leaf_missed
+      scope: To be written.
+- name: linear
+  title: Near the identity
+  show: 2
+  place: after "if [some power of it]"
+  note: '*One plus a little.* Do not solve equations. Look at the powers of the matrix that disturbs the identity. If one
+    of them is simple, the series is short or can be added up.'
+  items:
+  - id: dev.ana.contract.banach.one-proof-many-spaces/invert-by-series
+    marks: {purpose: series-of-a-matrix, capability: apply, about: [lin.positive.neumann], needs: [], world: matrices, load: 1,
+      belief: The series of a matrix is only a theoretical tool.}
+    form: numbers
+    question: Let $C = \begin{pmatrix} 0 & \frac12 \\ \frac12 & 0 \end{pmatrix}$. Then $C^2 = \tfrac14$ times the identity.
+      Find the first row of $(1 - C)^{-1}$, with the entries written as $\tfrac\square3$.
+    rows:
+    - 'first entry: over $3$,'
+    - 'second entry: over $3$'
+    answer:
+    - 4
+    - 2
+    explanation: $1 + C + C^2 + \cdots = (1 + C)\left(1 + \tfrac14 + \tfrac1{16} + \cdots\right) = \tfrac43(1 + C)$. The
+      first row is $\tfrac43$ and $\tfrac43\cdot\tfrac12 = \tfrac23$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneProof.lean
+      declaration: Arche.Drills.Items.OneProof.invert_by_series
+      scope: To be written.
+  - id: dev.ana.contract.banach.one-proof-many-spaces/must-it-be-small
+    marks: {purpose: enough-not-necessary, capability: explain, about: [lin.positive.neumann, ana.contract.perturbation],
+      needs: [], world: matrices, load: 1, belief: 'If a method cannot find a solution, there is none.'}
+    form: yesno
+    question: Let $C$ be a square matrix such that $1 - C$ is invertible. Must there be a $q < 1$ with $|Cp| \le q\,|p|$
+      for all $p$?
+    answer: false
+    explanation: For $C = 2$ times the identity, $1 - C$ is minus the identity, and that is invertible. If $C$ is small,
+      one can undo $1 - C$. The converse is false.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneProof.lean
+      declaration: Arche.Drills.Items.OneProof.must_it_be_small
+      scope: To be written.
+- name: near
+  title: Which maps can be undone near 0?
+  show: 2
+  place: after "in every neighbourhood of $0$"
+  note: '*First the slope, then the room.* The slope at one point decides whether the theorem speaks at all. How far it
+    speaks depends on how fast the slope changes.'
+  items:
+  - id: dev.ana.contract.banach.one-proof-many-spaces/which-near-zero
+    marks: {purpose: slope-decides, capability: recognise, about: [ana.contract.inverse-function], needs: [], world: real
+        line, load: 2, belief: A function that can be undone has an inverse with a derivative.}
+    form: choice
+    many: true
+    question: For which of these functions is there an open interval round $0$ on which it can be undone, by an inverse
+      function that has a derivative at $f(0)$?
+    options:
+    - $x^2$
+    - $\sin x$
+    - $x^3$
+    - $e^x - 1$
+    notes:
+    - Which numbers go to the same value?
+    - ''
+    - Is there an inverse? What is its slope at $0$?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'At $0$ the slopes are $0$, $1$, $0$ and $1$. Where the slope is not $0$, the theorem gives the inverse.
+      The function $x^2$ takes values twice near $0$. The function $x^3$ has an inverse, but that has no derivative at $0$:
+      if $g$ had one, the derivative of $g(x^3) = x$ at $0$ would be $g''(0)\cdot0$, and not $1$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneProof.lean
+      declaration: Arche.Drills.Items.OneProof.which_near_zero
+      scope: To be written.
+  - id: dev.ana.contract.banach.one-proof-many-spaces/enough-room
+    marks: {purpose: room-for-the-walk, capability: apply, about: [ana.contract.banach, ana.contract.inverse-function],
+      needs: [], world: real line, load: 2, belief: 'If a step shortens all distances, it cannot lead out.'}
+    form: numbers
+    question: A step $T$ has the factor $\tfrac13$ on the numbers from $-6$ to $6$. How long may the first step from $0$
+      be, so that one can be sure that $T$ does not lead out of this interval?
+    rows:
+    - at most
+    answer:
+    - 4
+    explanation: From $|x| \le 6$ we get $|T(x)| \le |T(x) - T(0)| + |T(0)| \le 2 + |T(0)|$. This is at most $6$ if $|T(0)|
+      \le 4$. For $T(x) = \tfrac13x + c$ with $c > 4$ the point $6$ goes to $2 + c > 6$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneProof.lean
+      declaration: Arche.Drills.Items.OneProof.enough_room
+      scope: To be written.
+- name: digit
+  title: Another sense of near
+  show: 2
+  place: after "compares them"
+  note: '*Say what is small.* Here a number is small if it can be divided by $7$ many times. The number $49$ is smaller
+    than $7$, and $0$ is the smallest of all.'
+  items:
+  - id: dev.ana.contract.banach.one-proof-many-spaces/one-more-digit
+    marks: {purpose: walk-stands-still, capability: apply, about: [nt.padic.simple-root], needs: [], world: remainders,
+      load: 1, belief: A walk among remainders goes on for ever.}
+    form: numbers
+    question: Let $T(x) = x - (x^2 - 2)$. From $4$ the walk goes to $-10$ and to $-108$. Which remainder between $0$ and
+      $48$ modulo $49$ has $-10$, and which has $-108$?
+    rows:
+    - $-10$ has the remainder
+    - $-108$ has the remainder
+    answer:
+    - 39
+    - 39
+    explanation: $-10 + 49 = 39$ and $-108 + 147 = 39$. Modulo $49$ the walk stands still after one step. Indeed $39^2 -
+      2 = 1519 = 31 \cdot 49$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneProof.lean
+      declaration: Arche.Drills.Items.OneProof.one_more_digit
+      scope: To be written.
+  - id: dev.ana.contract.banach.one-proof-many-spaces/do-errors-add
+    marks: {purpose: errors-do-not-add, capability: explain, about: [nt.padic.hensel], needs: [], world: remainders, load: 1,
+      belief: Many small errors always add up to a large one.}
+    form: yesno
+    question: A walker makes $1000$ steps among the whole numbers. Each step can be divided by $49$. Can the walker end
+      at a place whose difference from the start cannot be divided by $49$?
+    answer: false
+    explanation: A sum of numbers that can be divided by $49$ can be divided by $49$. If a number is called small when it
+      can be divided by $7$ many times, then many small steps never make a large one.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneProof.lean
+      declaration: Arche.Drills.Items.OneProof.do_errors_add
+      scope: To be written.
+- name: fit
+  title: Made of itself
+  show: 2
+  place: after the figure "mountain"
+  note: '*Put special places in.* An equation for a function is an equation at each place. Look for places that the step
+    sends to each other or to themselves.'
+  items:
+  - id: dev.ana.contract.banach.one-proof-many-spaces/height-of-the-mountain
+    marks: {purpose: use-the-equation, capability: apply, about: [ana.contract.banach], needs: [], world: functions, load: 2,
+      belief: One must know the whole function before one knows a value.}
+    form: numbers
+    question: A continuous function $f$ satisfies $f(x + 1) = f(x)$ and $f(x) = s(x) + \tfrac12f(2x)$ for all real $x$,
+      where $s(x)$ is the distance from $x$ to the nearest whole number. Find $f(\tfrac12)$, written as $\tfrac1\square$,
+      and $f(\tfrac13)$, written as $\tfrac\square3$.
+    rows:
+    - $f(\tfrac12)$ is $1$ over
+    - $f(\tfrac13)$ is a third of
+    answer:
+    - 2
+    - 2
+    explanation: At $0$ the equation says $f(0) = \tfrac12f(0)$, so $f(0) = 0$. Then $f(\tfrac12) = \tfrac12 + \tfrac12f(1)
+      = \tfrac12$. At $\tfrac13$ and $\tfrac23$ it says $f(\tfrac13) = \tfrac13 + \tfrac12f(\tfrac23)$ and $f(\tfrac23)
+      = \tfrac13 + \tfrac12f(\tfrac43) = \tfrac13 + \tfrac12f(\tfrac13)$. So both are $\tfrac23$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneProof.lean
+      declaration: Arche.Drills.Items.OneProof.height_of_the_mountain
+      scope: To be written.
+  - id: dev.ana.contract.banach.one-proof-many-spaces/which-is-determined
+    marks: {purpose: look-for-the-factor, capability: recognise, about: [ana.contract.banach], needs: [], world: functions,
+      load: 3, belief: What stands inside the function must get smaller too.}
+    form: choice
+    many: true
+    question: For which equations does this argument show at once that there is exactly one bounded continuous function
+      $f$ on the real line?
+    options:
+    - $f(x) = \cos x + \tfrac12f(3x)$
+    - $f(x) = \cos x + f(x + \pi)$
+    - $f(x) = 1 + \tfrac13\sin f(x^2)$
+    notes:
+    - ''
+    - Which factor stands before $f$?
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: 'If two functions differ by at most $D$, the right sides differ by at most $\tfrac12D$ in the first case
+      and by at most $\tfrac13D$ in the third, since $|\sin u - \sin v| \le |u - v|$. In the second case the bound is only
+      $D$. And there the solutions are not unique: if $f$ is one, so is $f + 1$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneProof.lean
+      declaration: Arche.Drills.Items.OneProof.which_is_determined
+      scope: To be written.

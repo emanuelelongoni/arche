@@ -10,7 +10,7 @@ reading:
     says: Why no space with a hole will do, if the theorem is to hold on its closed parts too.
 says: |-
   Let $X$ be a complete space with a distance $d$, not empty. Let $T : X \to X$ be a *contraction*: for some fixed number $q < 1$
-  $$d(Tx, Ty) \le q\, d(x, y) \qquad \text{for all } x, y \in X .$$
+  $$d(Tx, Ty) \le q\, d(x, y) \quad \text{for all } x, y \in X.$$
   Then **exactly one** point $p$ has $Tp = p$. Repeating $T$ leads there from every point $x$, and after $n$ steps the distance from $p$ is at most
   $\frac{q^n}{1 - q}\, d(x, Tx)$.
 needs: 'What a [distance](/atom/top.base.metric) is, and limits of sequences. A space is *complete* if every sequence whose terms crowd together, a *Cauchy sequence*, converges in it. The real line is complete, and so is each of its closed parts. One example uses the slope of the cosine.'

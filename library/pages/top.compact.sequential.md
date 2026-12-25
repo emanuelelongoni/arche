@@ -152,7 +152,7 @@ At the word “suffice”. The sets $V_y$ are the numbers between $0$ and $y$. T
 What should a space be able to promise, so that what is true near every point is true of the whole? Guess in one line.
 :::
 
-The definition speaks of coverings. But what one wants is to pass from places to the whole. Let us write down this wish itself, without any coverings. We have in mind some property of open sets, such as “$f$ is bounded on $U$”. Three things should be known. Each point lies in some open set that has the property. The empty set has it. And if two open sets have it, then so does their union. Does it then hold for $X$?
+The definition speaks of coverings. But what one wants is to pass from places to the whole. Let us write down this wish itself, without any coverings. We have in mind some property of open sets, such as this one: $f$ is bounded on the set. Three things should be known. Each point lies in some open set that has the property. The empty set has it. And if two open sets have it, then so does their union. Does it then hold for $X$?
 
 :::claim places | Compactness is this passage
 For a space $X$ the following are equivalent.
@@ -176,7 +176,7 @@ Now change the words.
 
 | What if one had said … | What one gets |
 | --- | --- |
-| “finitely many open sets cover $X$” | nothing. It is true of every space: $X$ alone covers $X$. The word *every*, before “family”, carries the definition. |
+| “finitely many open sets cover the space” | nothing. It is true of every space: $X$ alone covers $X$. The word *every*, before “family”, carries the definition. |
 | “sets” in place of “open sets” | only finite spaces, for the points themselves would be allowed as a covering |
 | “for every $r > 0$, finitely many balls of radius $r$ cover $X$” (a ball: all points nearer than $r$ to one point), where there is a distance | also the numbers with $0 < x < 1$. Nothing is said about ends that are missing. |
 | “from every sequence one can leave out terms so that endlessly many remain and converge” | the same, where there is a distance. In general something else. |

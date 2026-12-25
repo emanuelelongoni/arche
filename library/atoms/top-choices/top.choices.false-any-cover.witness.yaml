@@ -29,6 +29,13 @@ requires:
 - atom: top.sheaves.cech
   capability: apply
   reason: The three groups are computed from the definition.
+relations:
+- relation: contrasts-with
+  target: top.choices.refine
+  reason: A finer cover sees at least as much, so the groups are not unrelated.
+- relation: contrasts-with
+  target: top.sheaves.nerve
+  reason: There the intersections are connected, and the pattern is enough.
 parts:
 - id: answer
   title: The answer

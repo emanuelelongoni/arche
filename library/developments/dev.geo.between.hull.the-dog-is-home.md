@@ -96,7 +96,7 @@ With $n = 3$ this is a famous sentence about triangles. *A line in the plane of 
 
 ## Between many
 
-Three trees $A$, $B$ and $C$, not on one line, stand on the land. The dog has already been at all three. Now it runs only from a place where it has been before straight to another such place, and it can stop on the way as often as it likes.
+Three trees $A$, $B$ and $C$, not on one line, stand on the land. Forget the night. The dog begins a new day, and at first it knows only these three trees. It runs only from a place that it knows straight to another such place. It can stop on the way as often as it likes, and then it knows the place where it stopped, too.
 
 :::pause
 Which places can it reach?

@@ -52,7 +52,7 @@ This gives $\alpha = 3\gamma$ and $\delta = 60\gamma$, and so
 
 $$x = \frac{60\,s}{3 + s} .$$
 
-The camera sees the posts with $3 + s > 0$. The others are behind it.
+Only posts with $3 + s > 0$ are in front of the camera. If the road goes back far enough, the post with $s = -3$ is level with the lens and has no picture. Those with $3 + s < 0$ are behind it.
 
 :::pause
 Where is the car? And where does the road end in the picture, if it goes on for ever?
@@ -98,7 +98,7 @@ So the bijective [affine maps](/read/dev.geo.affine.determined.three-points), wh
 
 ::drills ratios
 
-If you photograph a painting straight from the front, you get such a map, namely a homothety. The shadow of a flat kite in the light of the sun is another example, if the kite is not edge-on to the sun. The sun is so far away that its rays are as good as parallel. So parallel lines have parallel shadows, and [the ratios on a line are kept](/read/dev.geo.affine.thales.without-a-ruler).
+If you photograph a painting straight from the front, you get such a map, namely a homothety. The shadow of a flat kite on flat ground, in the light of the sun, is another example, if the kite is not edge-on to the sun. The sun is so far away that its rays are as good as parallel. So parallel lines have parallel shadows, and [the ratios on a line are kept](/read/dev.geo.affine.thales.without-a-ruler).
 
 ## A ratio of ratios
 
@@ -124,7 +124,7 @@ $$\operatorname{cr}(A, B, C, D) = \frac{D - B}{C - B} \cdot \frac{C - A}{D - A} 
 If $A$ is the point at infinity of the line, then $\operatorname{cr}(A, B, C, D) = \dfrac{D - B}{C - B}$.
 :::
 
-The formula follows from the first sentence. Let $D$ run along the line. The right side is a fraction of two expressions of the first degree in $D$, so it is a projective map. It sends $A$ to infinity, $B$ to $0$ and $C$ to $1$. Hence the cross ratio is the same as that of $\infty, 0, 1$ and the value of the fraction, and this is the value itself.
+The formula follows from the first sentence. Let $D$ run along the line. The right side is $k\,\frac{D - B}{D - A}$ with a number $k \neq 0$. The matrix of this fraction is invertible, because $A \neq B$. So it is a projective map. It sends $A$ to infinity, $B$ to $0$ and $C$ to $1$. Hence the cross ratio is the same as that of $\infty, 0, 1$ and the value of the fraction, and this is the value itself.
 
 The first factor is the ratio that one would like to have. The second one corrects it, because $A$ is not at infinity. Try it on the picture. The point at infinity is at $60$, the first posts are at $0$ and $15$, and the car is at $40$:
 
@@ -160,7 +160,7 @@ So from three different points $P, Q, R$ of a line one finds the fourth with a r
 :::pause
 You have a segment with the ends $R$ and $S$, a line parallel to it, and a ruler without marks. Can you find the midpoint of the segment?
 +++
-Yes. Choose a point $X$ outside of the two lines, and not halfway between them. Let $XR$ and $XS$ meet the parallel in $R'$ and $S'$. Let $RS'$ and $SR'$ meet in $Y$. The line $XY$ goes through the midpoint. For $R, S, S', R'$ are the corners of a quadrilateral whose opposite sides $RR'$ and $SS'$ meet in $X$, and whose diagonals meet in $Y$. This is [the triangle with a parallel](/read/dev.geo.affine.ceva.masses-and-water) once more.
+Yes. Choose a point $X$ outside of the two lines, and not halfway between them. Let $XR$ and $XS$ meet the parallel in $R'$ and $S'$. Let $RS'$ and $SR'$ meet in $Y$. The line $XY$ goes through the midpoint. Look at the triangle $XRS$. The parallel divides the sides $XR$ and $XS$ in the same ratio. If one goes round the triangle, one of these two ratios is turned over, and so their product is $1$. The lines $RS'$, $SR'$ and $XY$ meet in $Y$. By [the theorem on three lines from the corners](/read/dev.geo.affine.ceva.masses-and-water) the third ratio is $1$, too, and $XY$ meets $RS$ in its midpoint.
 :::
 
 :::recall guess
@@ -213,7 +213,7 @@ In the second part $a' = -b$.
 +++
 1. From $\frac1b = \frac1f - \frac1a = \frac{a - f}{af}$ we get $b = \dfrac{fa}{a - f}$. So $(1, a)$ goes to a multiple of $(a - f,\ fa)$, and the matrix is
 $$M_f = \begin{pmatrix} -f & 1 \\ 0 & f \end{pmatrix} .$$
-The point at infinity is $(0, 1)$ and goes to $(1, f)$, that is, to $b = f$. What is very far away is sharp at the distance $f$. The point $a = f$ goes to infinity: light from the focus leaves the lens as parallel rays.
+The point at infinity is $(0, 1)$ and goes to $(1, f)$, that is, to $b = f$. The point $a = f$ goes to infinity, and infinity goes to $b = f$. If $f > 0$, what is very far away is sharp at the distance $f$ behind the lens, and light from the focus, $a = f$, leaves the lens as parallel rays. If $f < 0$, the image of what is far away lies in front of the lens, and light that runs towards the point at the distance $|f|$ behind the lens leaves it as parallel rays.
 
 2. The image lies behind the first lens at the distance $b$, and so behind the second one, too. So $a' = -b$. The change of sign has the matrix $N$ with the diagonal $1, -1$. We get
 $$\begin{aligned} M_g N M_f &= \begin{pmatrix} -g & 1 \\ 0 & g \end{pmatrix} \begin{pmatrix} -f & 1 \\ 0 & -f \end{pmatrix} \\ &= \begin{pmatrix} fg & -(f + g) \\ 0 & -fg \end{pmatrix} . \end{aligned}$$

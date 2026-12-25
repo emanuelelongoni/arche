@@ -243,5 +243,5 @@ In the fifth part, show that the three vectors from one tree to the others are i
    $$\Bigl|\sum_i t_i v_i\Bigr|^2 = t_1^2 + t_2^2 + t_3^2 + t_1t_2 + t_1t_3 + t_2t_3 .$$
    This is half of $(t_1 + t_2)^2 + (t_1 + t_3)^2 + (t_2 + t_3)^2$. It is $0$ only if all three sums are $0$, and then all $t_i$ are $0$. So the three vectors are independent, and there is no room for them in a plane. In space there is: take the points $(1,0,0)$, $(0,1,0)$, $(0,0,1)$ and $(1,1,1)$, whose distances are all $\sqrt 2$, and divide all coordinates by $\sqrt 2$.
 
-A road map is a *graph*: places, and roads that join some of them. The length of the shortest way is a distance, too, and it obeys the law of part 1. But we have seen that such distances need not come from any inner product. The test of part 3 finds this out by calculation.
+A road map is a *graph*: places, and roads that join some of them. If one can get from every place to every other, the length of the shortest way is a distance, too, and it obeys the law of part 1. But we have seen that such distances need not come from any inner product. The test of part 3 can find this out by calculation.
 :::

@@ -94,7 +94,7 @@ Try the same recipe with remainders modulo $6$. Where does it go wrong first?
 Already the second table is not a Latin square. For $m = 2$ the column $y = 0$ has the entries $0, 2, 4, 0, 2, 4$. The reason is $2 \cdot 3 = 6$.
 :::
 
-But perhaps there are five other squares of order $6$, which come from no calculation? In a paper printed in 1782 Leonhard Euler asked for just two. Each of six regiments sends six officers, one of each of six ranks. The thirty-six officers are to stand in a square so that each rank and each regiment occurs once in every row and in every column. He believed that it cannot be done. Gaston Tarry confirmed this in 1900 by going through all cases. Without two such squares there are no five, and so there is no deck with $43$ cards. But a list of cases does not say why. There is a proof that needs no list.
+But perhaps there are five other squares of order $6$, which come from no calculation? In [a paper printed in 1782](https://scholarlycommons.pacific.edu/euler-works/530/) Leonhard Euler asked for just two. Each of six regiments sends six officers, one of each of six ranks. The thirty-six officers are to stand in a square so that each rank and each regiment occurs once in every row and in every column. He believed that it cannot be done. Gaston Tarry confirmed this in 1900 by going through all cases. Without two such squares there are no five, and so there is no deck with $43$ cards. But a list of cases does not say why. There is a proof that needs no list.
 
 ::drills tables
 

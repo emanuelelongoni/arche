@@ -273,5 +273,5 @@ Each number of the upper crowd is an upper bound of the lower one, so $s$ exists
 
 Not both: if $l$ is the last below and $u$ the first above, then $\frac{l + u}2$ lies strictly between them and is in neither crowd.
 
-Among the fractions there are three cases: a last one below, a first one above, or neither, as with the two crowds, if $0$ and the negative fractions are put into the lower one. By the same argument there are never both. Richard Dedekind used these cuts in 1872 to *make* the real numbers: each cut of the third kind becomes a new number.
+Among the fractions there are three cases: a last one below, a first one above, or neither, as with the two crowds, if $0$ and the negative fractions are put into the lower one. By the same argument there are never both. Richard Dedekind [used these cuts](https://www.gutenberg.org/ebooks/21016) in 1872 to *make* the real numbers: each cut of the third kind becomes a new number.
 :::

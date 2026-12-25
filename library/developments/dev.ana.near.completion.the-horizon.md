@@ -273,7 +273,7 @@ So $c$ keeps the distance $d''$. The circle is closed in the plane, so it is com
 :::
 
 [^ends]: ![ends]
-  The line on a strip, with two ends, and on a circle, with one. The marks are whole numbers. The point $x$ of the line goes to the point of the circle on the straight line from $N$ to $x$.
+  The line on a strip, with two ends, and on a circle, with one. The marks are whole numbers, on the strip all from $-12$ to $12$, on the circle only $0, \pm1, \pm2, \pm3, \pm5, \pm8$. The point $x$ of the line goes to the point of the circle on the straight line from $N$ to $x$.
 
 :::write nothing proof | Nothing to add
 Let $X$ be complete, and let $i : X \to Y$ be a completion of $X$. Show that $i(X) = Y$. What happens if one completes a completion?

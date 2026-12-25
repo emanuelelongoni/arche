@@ -231,7 +231,7 @@ By *Nest* they have a common point $s$. It lies in one of the open sets, $U$, an
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - One fault can be seen in many ways. To show that they are one, go round in a circle.
-- *Halving:* find a property that at least one half inherits. It leads to a point.
+- *Halving:* find a property that at least one half inherits. On the real line it leads to a point.
 - *Creeping:* go as far as you can, and see that nothing can stop you there.
 - Among the real numbers you can see *that* a sequence converges by looking only at its own terms.
 - What is everywhere may still take up very little room.

@@ -124,7 +124,7 @@ From $(1, 0)$ to $(0, 1)$ goes the shift $(-1, 1)$, and its length is $2$. Four 
 
 In the hexagon the side from $(1, 0)$ to $(1, 1)$ is the shift $(0, 1)$. It is itself a corner, so its length is $1$. It is the same for all six sides. So one gets $\tfrac62 = 3$.
 
-(Stanisław Gołąb proved in 1932 that for every norm in the plane this number lies between $3$ and $4$, ends included. We only quote this.)
+(Stanisław Gołąb proved [in 1932](https://arxiv.org/abs/0708.2900) that for every norm in the plane this number lies between $3$ and $4$, ends included. We only quote this.)
 :::
 
 ::drills ball

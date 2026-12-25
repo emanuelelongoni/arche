@@ -3,7 +3,7 @@ kind: example
 cluster: prob-independence
 status: draft
 title: Children until the first girl
-gist: In the average family less than a third of the children are boys, and in the whole country there are as many
+gist: The share of boys in a family is on average less than a third, and in the whole country there are as many
   boys as girls on average.
 body: |-
   In a country each child is a girl or a boy with the chance $\frac12$, independently of all others. Each couple has children until the first girl, but at most ten. Does this lead to more girls than boys?
@@ -38,3 +38,11 @@ parts:
   title: Numbers of children
 - id: shares-in-a-family
   title: Shares in a family
+lean:
+  path: lean/Arche/Lessons/Next/N12Independence/FirstGirl.lean
+  declaration: Arche.Lessons.Next.N12Independence.FirstGirl.first_girl
+  scope: One couple, on the space of all sequences of ten equally likely children, of which only those up to the
+    first girl are counted. Formalised are the equal means of boys and girls by the theorem on stopped sums, the
+    direct count, the share of boys in each family, its average as both sums and as 0.307 within 0.0005, and the
+    average 1/2 of the share if each family counts as often as it has children. The country as a whole, a sum over
+    couples, is not formalised.

@@ -11,7 +11,7 @@ body: |-
 
   *Step 1.* (a) implies (b). If $P(X=s)>0$, then $P(Y=t\mid X=s)=\frac{W(s,t)}{P(X=s)}=P(Y=t)$, and this does not depend on $s$.
 
-  *Step 2.* (b) implies (a). Let $r(t)$ be the common value of $P(Y=t\mid X=s)$. Then $W(s,t)=P(X=s)\,r(t)$ for all $s$, since both sides are $0$ if $P(X=s)=0$. The sum over $s$ gives $P(Y=t)=r(t)$.
+  *Step 2.* (b) implies (a). Some $s$ has $P(X=s)>0$, because these chances have the sum $1$. Let $r(t)$ be the common value of $P(Y=t\mid X=s)$. Then $W(s,t)=P(X=s)\,r(t)$ for all $s$, since both sides are $0$ if $P(X=s)=0$. The sum over $s$ gives $P(Y=t)=r(t)$.
 
   *Step 3.* (a) and (c) are equivalent. If (a) holds, both sides of (c) are the product of the same four numbers. If (c) holds, add it over all $s'$ and $t'$. The left side becomes $W(s,t)$, because all entries of the table have the sum $1$. The right side becomes $\sum_{t'}W(s,t')\cdot\sum_{s'}W(s',t)=P(X=s)P(Y=t)$.
 
@@ -48,3 +48,10 @@ steps:
 - id: s4
   output: (a) and (d) are equivalent.
   title: Expectations
+lean:
+  path: lean/Arche/Lessons/Next/N12Independence/Product.lean
+  declaration: Arche.Lessons.Next.N12Independence.Product.four_forms
+  scope: 'The equivalence of (a) with each of (b), (c), (d), for variables with values in any sets S and T, by the
+    four steps of the prose: columns, the common value r(t) and the sum over s, the sum over the opposite corner,
+    the product of two absolutely convergent series and indicator functions. That some value of X has a positive
+    chance, which step 2 uses silently, is proved. Nothing is left out.'

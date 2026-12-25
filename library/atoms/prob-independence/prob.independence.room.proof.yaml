@@ -12,7 +12,7 @@ body: |-
 
   *Step 2.* If any two of the variables are independent, then $m\ge n+1$. For each $i$ choose a value whose probability $p_i$ satisfies $0<p_i<1$. Let $Z_i$ be $1-p_i$ if $X_i$ takes this value and $-p_i$ otherwise. Then $E(Z_i)=0$ and $E(Z_i^2)=p_i(1-p_i)>0$. For $i\ne j$ we get $E(Z_iZ_j)=E(Z_i)E(Z_j)=0$, because $X_i$ and $X_j$ are independent. Consider the $Z_i$ and the constant $Z_0=1$ as functions on the $m$ outcomes of positive weight. Suppose that $c_0Z_0+c_1Z_1+\cdots+c_nZ_n=0$ there. Multiply by $Z_j$ and take the expectation. Only $c_jE(Z_j^2)=0$ remains, so $c_j=0$, for $j=0,\ldots,n$. So these $n+1$ functions are linearly independent. The functions on $m$ points are spanned by $m$ of them, so $n+1\le m$ by [[lin.exchange.steinitz]].
 
-  *Step 3.* In (c) take for each nonempty set $I\subseteq\{1,\ldots,k\}$ the variable $X_I$ that is $0$ if the number of heads among the tosses in $I$ is even, and $1$ if it is odd. These are $2^k-1=n$ variables. Let $I\ne J$ be two of the sets. One of them contains an $i$ that does not lie in the other. Let $i\in I$, the other case being the same with exchanged names. Turning over toss $i$ changes $X_I$ and leaves $X_J$ alone. Turning over a toss $j\in J$ changes $X_J$. So the turnings carry each of the four pairs of values of $(X_I,X_J)$ to every other. They do not change chances, so by [[prob.chance.symmetry]], applied to these four pairs, each pair has the probability $\frac14$. Hence each variable takes both values with the probability $\frac12$, and the two are independent. For $k=1$ there is only one variable. $\blacksquare$
+  *Step 3.* In (c) take for each nonempty set $I\subseteq\{1,\ldots,k\}$ the variable $X_I$ that is $0$ if the number of heads among the tosses in $I$ is even, and $1$ if it is odd. These are $2^k-1=n$ variables. Let $I\ne J$ be two of the sets. One of them contains an $i$ that does not lie in the other. Let $i\in I$, the other case being the same with exchanged names. Turning over toss $i$ changes $X_I$ and leaves $X_J$ alone. Turning over a toss $j\in J$ changes $X_J$. So the turnings carry each of the four pairs of values of $(X_I,X_J)$ to every other. They do not change chances, so by [[prob.chance.symmetry]], applied to these four pairs, each pair has the probability $\frac14$. Hence each variable takes both values with the probability $\frac12$, and the two are independent. For $k=1$ there is only one variable, and it is $1$ exactly if the toss shows heads. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -42,3 +42,12 @@ steps:
   output: In (c) take for each nonempty set $I\subseteq\{1,\ldots,k\}$ the variable $X_I$ that is $0$ if the number
     of heads among the tosses in $I$ is even, and $1$ if it is odd.
   title: Parities
+lean:
+  path: lean/Arche/Lessons/Next/N12Independence/Room.lean
+  declaration: Arche.Lessons.Next.N12Independence.Room.room
+  scope: 'All three parts, for variables with values in any sets on a finite probability space, by the three steps
+    of the prose: 2^n combinations of positive chance, the perpendicular functions 1, Z_1, ..., Z_n on the outcomes
+    of positive weight, and the parities of the tosses with the symmetry theorem applied to the four pairs of values.
+    The bound for linearly independent functions is Mathlib''s dimension bound in place of the exchange lemma. A
+    toss is an element of ZMod 2 (1 is heads), and all 2^k results are equally likely. The chance 1/2 for a single
+    toss, which the prose only asserts when k=1, is proved by turning the toss over.'

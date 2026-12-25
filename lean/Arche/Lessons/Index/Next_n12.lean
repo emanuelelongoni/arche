@@ -15,5 +15,22 @@ import Arche.Lessons.Next.N12Chance.NoEqualWeights
 import Arche.Lessons.Next.N12Chance.OneCoin
 import Arche.Lessons.Next.N12Chance.Symmetry
 import Arche.Lessons.Next.N12Chance.Waiting
+import Arche.Lessons.Next.N12Independence.BeforeTheSix
+import Arche.Lessons.Next.N12Independence.Blocks
+import Arche.Lessons.Next.N12Independence.Conditioning
+import Arche.Lessons.Next.N12Independence.Coprime
+import Arche.Lessons.Next.N12Independence.FalsePrimes
+import Arche.Lessons.Next.N12Independence.FirstGirl
+import Arche.Lessons.Next.N12Independence.OnlySums
+import Arche.Lessons.Next.N12Independence.PrimeMany
+import Arche.Lessons.Next.N12Independence.Product
+import Arche.Lessons.Next.N12Independence.Records
+import Arche.Lessons.Next.N12Independence.Room
+import Arche.Lessons.Next.N12Independence.SharedBirthdays
+import Arche.Lessons.Next.N12Independence.StoppedSum
+import Arche.Lessons.Next.N12Independence.Subgroups
+import Arche.Lessons.Next.N12Independence.SumSeven
+import Arche.Lessons.Next.N12Independence.TwoChildren
+import Arche.Lessons.Next.N12Independence.Zeta
 
 -- Certificates of lane n12 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n12` writes the imports.

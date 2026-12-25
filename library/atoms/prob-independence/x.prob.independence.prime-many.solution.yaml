@@ -15,7 +15,7 @@ body: |-
 
   *Step 1.* The empty event and the certain event are independent of every event $B$. The equation becomes $0=0$ in the first case and $n|B|=n|B|$ in the second.
 
-  *Step 2.* If $n$ is prime and $A$ and $B$ are independent, then one of them is empty or certain. The prime number $n$ divides $|A|\,|B|$. By [[nt.division.euclid]] it divides one of the factors, say $|A|$. Since $0\le|A|\le n$, we have $|A|=0$ or $|A|=n$.
+  *Step 2.* If $n$ is prime and $A$ and $B$ are independent, then one of them is empty or certain. The prime number $n$ divides $|A|\,|B|$. By [[nt.division.coprime-divisor]] it divides one of the factors, say $|A|$. Since $0\le|A|\le n$, we have $|A|=0$ or $|A|=n$.
 
   *Step 3.* If $n=ab$, then a column $A$ and a row $B$ of a rectangle with $a$ columns and $b$ rows are independent, with the chances $\frac1a$ and $\frac1b$. The column has $b$ outcomes and the row has $a$. They meet in one outcome, and $ab\cdot1=b\cdot a$.
 
@@ -29,7 +29,7 @@ requires:
 - atom: prob.independence.definition
   capability: apply
   reason: Two events are independent if the chance of both is the product of the chances.
-- atom: nt.division.euclid
+- atom: nt.division.coprime-divisor
   capability: apply
   reason: A prime number that divides a product divides one of the factors.
 parts:
@@ -51,3 +51,9 @@ steps:
 - id: s4
   output: An event $A$ is independent of itself if and only if $P(A)$ is $0$ or $1$.
   title: An event and itself
+lean:
+  path: lean/Arche/Lessons/Next/N12Independence/PrimeMany.lean
+  declaration: Arche.Lessons.Next.N12Independence.PrimeMany.primeMany
+  scope: Parts (a) to (d) for n ≥ 2 equally likely outcomes. As in the prose, independence is the equation n|A∩B|
+    = |A||B|, Euclid's lemma gives (b), and a column and a row of a rectangle with a columns and b rows give (c).
+    Part (d) is proved for every finite probability space, not only for equal weights. Nothing is left out.

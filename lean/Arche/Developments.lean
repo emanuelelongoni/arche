@@ -1704,3 +1704,16 @@ import Arche.Developments.WholeEuros.Claim3
 import Arche.Developments.WholeEuros.Claim4
 import Arche.Developments.WholeEuros.Claim5
 import Arche.Developments.WholeEuros.Claim6
+import Arche.Developments.AskOneGroup.Claim1
+import Arche.Developments.AskOneGroup.Claim2
+import Arche.Developments.AskOneGroup.Claim3
+import Arche.Developments.AskOneGroup.Claim4
+import Arche.Developments.WriteItOnce.Claim1
+import Arche.Developments.WriteItOnce.Claim2
+import Arche.Developments.WriteItOnce.Claim3
+import Arche.Developments.WriteItOnce.Claim4
+import Arche.Developments.WriteItOnce.Claim5
+import Arche.Developments.NoBestClock.Claim1
+import Arche.Developments.NoBestClock.Claim2
+import Arche.Developments.NoBestClock.Claim3
+import Arche.Developments.NoBestClock.Claim4

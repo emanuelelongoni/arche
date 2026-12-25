@@ -379,3 +379,6 @@ import Arche.Drills.Items.BrokenMilometer
 import Arche.Drills.Items.WhichHand
 import Arche.Drills.Items.EveryNumberIsZero
 import Arche.Drills.Items.WholeEuros
+import Arche.Drills.Items.AskOneGroup
+import Arche.Drills.Items.WriteItOnce
+import Arche.Drills.Items.NoBestClock

@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The entry of $(1-N-N^2)^{-1}$ at $(i,j)$ is the number of ways to climb from $i$ to $j$. The matrix $N^2$ has $1$ at each place $(i,i+2)$ and $0$ elsewhere. So $N+N^2$ is the matrix of the arrows $i\to i+1$ and $i\to i+2$. Every arrow goes up, so no path of positive length returns, and [[ring.cancel.paths]] applies. The number of ways depends only on $j-i$, since one can shift all levels of a way by the same number, and all levels of a way from $i$ to $j$ lie between $i$ and $j$. So it is $w_{j-i}$ for $j\ge i$. For $j<i$ there is no way.
 
-  *Step 2.* We have $w_1=1$ and $w_{k+2}=w_{k+1}+w_k$ for $k\ge0$. The last step to level $k+2$ comes from level $k+1$ or from level $k$, and to level $1$ only from level $0$.
+  *Step 2.* We have $w_1=1$ and $w_{k+2}=w_{k+1}+w_k$ for $k\ge0$. A way to level $k+2$ arrives from level $k+1$ or from level $k$, and a way to level $1$ only from level $0$.
 
   *Step 3.* The series $W=\sum w_kx^k$ is the inverse of $1-x-x^2$. In $(1-x-x^2)W$ the coefficient of $x^0$ is $w_0=1$, that of $x^1$ is $w_1-w_0=0$, and that of $x^{k+2}$ is $w_{k+2}-w_{k+1}-w_k=0$.
 

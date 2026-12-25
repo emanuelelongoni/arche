@@ -131,7 +131,7 @@ Because an independent list is never longer than a spanning one. One proves it b
 
 *What belongs here.* A reading belongs if it draws a conclusion from the number of vectors in a basis. What a rank says about one map belongs with rank.
 
-1. **How is one basis exchanged for another?** 4 atoms.
+1. **How is one basis exchanged for another?** **Exists:** `dev.lin.dimension.size.changing-places`. 4 atoms.
    - *Answer:* One vector at a time. If a vector is reached only with the help of another, the two can change places. So independent vectors can be put into a spanning list, each in the place of one of its members, and there are never more of them than places. Hence all finite bases have the same number of vectors, and by another argument, which is linked, the same holds for infinite bases.
    - *Opening:* In the space of the polynomials of degree at most $2$ the three polynomials $1,x,x^2$ reach everything. Can you find four polynomials there of which none is a combination of the others? Try $1+x$, $x+x^2$, $1+x^2$ and a fourth of your own. If you fail a hundred times, is it you, or is it the space?
    - *Afterwards the reader can* exchange a vector of a basis, and see from its coordinates which places are possible

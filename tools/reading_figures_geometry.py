@@ -519,3 +519,63 @@ with Fig("pappus", 178) as f:
         f.dot(*p); label(f, p, s, 0, 20)
     for p, s in ((A1, "_A_′"), (B1, "_B_′"), (C1, "_C_′")):
         f.dot(*p); label(f, p, s, -12, -7)
+
+
+# ---------------------------------------------------------------- must a map that keeps straight lines be linear?
+page("dev.geo.affine.lines.where-did-it-go")
+R2 = math.sqrt(2)
+
+# Three points before and after, and the point that is looked for.
+with Fig("found", 150) as f:
+    A, B, C = (26, 112), (70, 112), (26, 68)
+    A1, B1, C1 = (148, 82), (192, 108), (170, 36)
+    f.line(8, 112, 112, 112, "h"); f.line(26, 126, 26, 34, "h")
+    through(f, A1, B1, .35, .75); through(f, A1, C1, .5, .5)
+    f.dot(*mix((1 - R2, A), (R2, B)), "c")
+    for p, s, d in ((A, "_A_", (-9, 17)), (B, "_B_", (-3, 18)), (C, "_C_", (-12, 0)), (A1, "_A_′", (-2, 21)), (B1, "_B_′", (-6, 20)), (C1, "_C_′", (-13, -2))):
+        f.dot(*p); label(f, p, s, *d)
+
+# Twice and half, with parallels only.
+with Fig("going", 152) as f:
+    at = lambda x, y: (38 + 88 * x, 118 - 88 * y)
+    f.line(*at(-.25, 0), *at(2.3, 0), "h"); f.line(*at(0, -.15), *at(0, 1.2), "h")
+    f.line(*at(-.1, 1), *at(1.3, 1), "h"); f.line(*at(1, -.15), *at(1, 1.2), "h")
+    f.line(*at(0, 0), *at(1, 1)); f.line(*at(0, 1), *at(1, 0)); f.line(*at(1, 1), *at(2, 0))
+    dashed(f, at(.5, .5), at(.5, 0))
+    for (x, y), s, d, k in (((0, 0), "_A_", (-11, 18), "a"), ((1, 0), "_B_", (11, 18), "a"), ((0, 1), "_C_", (-12, -6), "a"), ((1, 1), "_D_", (11, -7), "a"), ((.5, .5), "_M_", (0, -11), "a"), ((2, 0), "2", (0, 20), "c"), ((.5, 0), "½", (0, 20), "c")):
+        f.dot(*at(x, y), k); label(f, at(x, y), s, *d)
+
+# One rule for all directions.
+with Fig("same", 150) as f:
+    A, v, w, x = (34, 108), (76, 6), (40, -52), 1.72
+    p = lambda d, t: (A[0] + t * d[0], A[1] + t * d[1])
+    f.line(*A, *p(v, 2.2), "h"); f.line(*A, *p(w, 1.95), "h")
+    f.line(*p(v, 1), *p(w, 1)); f.line(*p(v, x), *p(w, x))
+    for q, s, d in ((A, "_A_", (-13, 4)), (p(v, 1), "_A_ + _v_", (0, 20)), (p(v, x), "_A_ + _xv_", (8, 20)), (p(w, 1), "_A_ + _w_", (-30, -4)), (p(w, x), "_A_ + _xw_", (-34, -4))):
+        f.dot(*q); label(f, q, s, *d)
+
+# Numbers a + b√2 between 0 and 1, and their images a - b√2.
+with Fig("torn", 150) as f:
+    pairs = [(a, b) for b in range(-3, 4) for a in range(-6, 7) if 0 <= a + b * R2 <= 1]
+    X = lambda t: 125 + 12.6 * t
+    f.line(4, 36, 246, 36, "h"); f.line(4, 112, 246, 112, "h")
+    Z = lambda t: 25 + 200 * t
+    for a, b in pairs:
+        s, t = a + b * R2, a - b * R2
+        f.line(Z(s), 36, X(t), 112, "h"); f.dot(Z(s), 36, "a", 3.6); f.dot(X(t), 112, "b", 3.6)
+    f.text(Z(0), 22, "0", size=13); f.text(Z(1), 22, "1", size=13)
+    for t in (-9, 0, 9):
+        f.text(X(t), 134, str(t).replace("-", "−"), size=13); f.line(X(t), 116, X(t), 120, "h")
+
+# The point R is caught by a line that meets the two others in different points.
+with Fig("caught", 180) as f:
+    P, Q, R, S, T = (150, 96), (170, 36), (60, 36), (100, 96), (400 / 3, 146)
+    f.line(4, 96, 246, 96); f.line(4, 36, 246, 36, "h")
+    f.line(*mix((1.3, Q), (-.3, P)), *mix((-1.2, Q), (2.2, P)))
+    f.line(*mix((1.3, R), (-.3, S)), *mix((1.2, T), (-.2, S)))
+    parallel = (R[0] - 26, R[1] + 78)
+    dashed(f, mix((1.25, R), (-.25, parallel)), parallel); dashed(f, mix((1.2, R), (-.2, P)), mix((1.45, P), (-.45, R)))
+    f.dot(*S, "b"); f.dot(*T, "b")
+    for p, s, d in ((P, "_P_", (15, -8)), (Q, "_Q_", (15, -7)), (R, "_R_", (-17, -8))):
+        f.dot(*p); label(f, p, s, *d)
+    label(f, (238, 96), "_ℓ_", 0, -8); label(f, (238, 36), "_m_", 0, -8)

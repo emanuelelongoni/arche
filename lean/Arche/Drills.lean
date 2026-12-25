@@ -2,6 +2,7 @@ import Arche.Drills.Apart
 import Arche.Drills.Claims.Actions
 import Arche.Drills.Claims.AddingAndScaling
 import Arche.Drills.Claims.AlternatingFour
+import Arche.Drills.Claims.Bases
 import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
 import Arche.Drills.Claims.Dedekind
@@ -19,6 +20,7 @@ import Arche.Drills.Count
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
+import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
@@ -203,6 +205,11 @@ import Arche.Drills.Items.FromOutside
 import Arche.Drills.Items.WithoutARuler
 import Arche.Drills.Items.RemaindersKeep
 import Arche.Drills.Items.WhatFixedPointsKnow
+import Arche.Drills.Items.NoPreferredRoot
+import Arche.Drills.Items.AllOrNone
+import Arche.Drills.Items.ConsistentChoices
+import Arche.Drills.Items.RootsCoincide
+import Arche.Drills.Items.WhichPermutations
 import Arche.Drills.Items.FewSets
 import Arche.Drills.Items.SameSpace
 import Arche.Drills.Items.ArrowsBetween
@@ -218,6 +225,10 @@ import Arche.Drills.Items.AllCoordinates
 import Arche.Drills.Items.NinePlayers
 import Arche.Drills.Items.OneFuture
 import Arche.Drills.Items.EuclidWritesDown
+import Arche.Drills.Items.SuperfluousPoint
+import Arche.Drills.Items.OrbitsApart
+import Arche.Drills.Items.WhereDidItGo
 import Arche.Drills.Items.NameForEveryNumber
 import Arche.Drills.Items.SameGraph
 import Arche.Drills.Items.EveryPoint
+import Arche.Drills.Items.DigitsToTheLeft

@@ -84,7 +84,7 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Afterwards the reader can* find the numbers of a small plane
    - *Afterwards the reader can* say what the theorems of Desargues and Pappus mean for calculation
    - *Needs* [What can one do with points when none of them is zero?](#affine): Shifts, and a space on which they act without a preferred point.
-7. **Must a map that keeps straight lines be linear?** 1 atoms.
+7. **Must a map that keeps straight lines be linear?** **Exists:** `dev.geo.affine.lines.where-did-it-go`. 1 atoms.
    - *Answer:* For a bijection in dimension at least 2 over a field with more than two elements: up to a shift and an automorphism of the numbers, yes. A bijection that sends lines to lines keeps parallels, so it keeps parallelograms, so it keeps sums. Then it treats the multiples of every vector by one and the same rule, and this rule is an automorphism of the field. The real numbers have no automorphism except the identity. The complex numbers have others, and conjugation keeps all complex lines.
    - *Opening:* Someone rearranges the points of the plane. No point is lost or used twice, and the points of every straight line form a straight line again. Nothing is said about distances, and not even that neighbouring points stay near each other. Yet the new places are given by two formulas of the first degree. Why?
    - *Afterwards the reader can* prove that parallels go to parallels, and find where a third number is needed

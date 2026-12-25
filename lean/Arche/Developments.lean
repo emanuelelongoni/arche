@@ -326,6 +326,15 @@ import Arche.Developments.AddingAndScaling.Claim5
 import Arche.Developments.AddingAndScaling.Claim6
 import Arche.Developments.AddingAndScaling.Claim7
 import Arche.Developments.AddingAndScaling.Claim8
+import Arche.Developments.WhenFlatsMeet.Claim1
+import Arche.Developments.WhenFlatsMeet.Claim2
+import Arche.Developments.WhenFlatsMeet.Claim3
+import Arche.Developments.WhenFlatsMeet.Claim4
+import Arche.Developments.WhenFlatsMeet.Claim5
+import Arche.Developments.WhenFlatsMeet.Claim6
+import Arche.Developments.WhenFlatsMeet.Claim7
+import Arche.Developments.WhenFlatsMeet.Claim8
+import Arche.Developments.WhenFlatsMeet.Claim9
 import Arche.Developments.ReachedFromTwo.Claim1
 import Arche.Developments.ReachedFromTwo.Claim2
 import Arche.Developments.ReachedFromTwo.Claim3

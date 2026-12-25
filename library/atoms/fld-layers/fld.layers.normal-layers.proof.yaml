@@ -18,7 +18,7 @@ body: |-
 
   *Remarks*
 
-  Dividing $[L:K]$ by the two equal degrees in (d) gives $[P:K]=[L:S]$. So the layer without choice has the same degree below as above.
+  Dividing $[L:K]$ by the two equal degrees in (d) gives $[P:K]=[L:S]$. So the layer without choice has the same degree, whether it is put below or on top.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -35,6 +35,9 @@ requires:
 - atom: fld.galois.artin
   capability: apply
   reason: A finite group of automorphisms fixes a field below which the degree is the order of the group.
+- atom: fld.embeddings.normal
+  capability: apply
+  reason: A finite normal extension is a splitting field, and minimal polynomials split in it.
 parts:
 - id: argument
   title: The argument

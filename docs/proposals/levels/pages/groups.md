@@ -1155,7 +1155,7 @@ A complete answer in the finitely generated case, and the first signs of where i
    - *Needs, traced:* [Why has a cyclic group one subgroup for each divisor?](#cyclic) · [When are two lists of cyclic groups the same group?](#fg-abelian) · [Why is every finite abelian group a sum of cyclic groups?](#fg-abelian) · [What does dividing out the kernel leave?](#homs) · [What do the elements of finite order form?](#infinite-abelian) · [When do the powers of an element come back?](#order-of-element)
 7. **How many subgroups does it have?** *(bridge)* 3 atoms.
    - *Needs, traced:* [When are two lists of cyclic groups the same group?](#fg-abelian) · [Why is every finite abelian group a sum of cyclic groups?](#fg-abelian) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [How many invertible matrices are there?](#gl) · [What does dividing out the kernel leave?](#homs) · [What do the elements of finite order form?](#infinite-abelian) · [When do the powers of an element come back?](#order-of-element)
-   - Joins: [What does a group of matrices do to projective space?](#gl)
+   - Joins: [What do invertible matrices move in exactly one way?](#gl)
    - *Missing, definition:* The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in a finite abelian $p$-group of type $\lambda$. The bridge to symmetric functions; the library counts subgroups case by case.
    - *Missing, statement:* Hall's algebra: the products of types under Hall polynomials are associative and commutative. Carries the bridge from abelian groups to partitions and tableaux.
 
@@ -1447,7 +1447,7 @@ A permutation of finitely many points falls apart into cycles in one way only, a
 ### How many points can a group send wherever it likes?
 
 1. **What does two-fold transitivity force?** 7 atoms.
-   - *Needs, traced:* [What does a prime see of a group action?](#fixed-points) · [What do transvections generate?](#gl)
+   - *Needs, traced:* [What does a prime see of a group action?](#fixed-points) · [What can be done with slides alone?](#gl)
 2. **Which groups are sharply transitive on triples?** 6 atoms.
    - *Needs, traced:* [What does a prime see of a group action?](#fixed-points) · [What are the motions of a space?](#rotations)
 3. **What is a group in which only the identity fixes two points?** 4 atoms.
@@ -1478,27 +1478,91 @@ Linear groups through what they move: lines, flags, mirrors and lattices.
 
 <a id="gl"></a>
 
-### What does a group of matrices do to projective space?
+### What do invertible matrices move in exactly one way?
 
-1. **How many invertible matrices are there?** 7 atoms.
-   - *Needs, traced:* [What does equal dimension buy?](linear.md#dimension)
-2. **What do transvections generate?** 9 atoms.
-   - *Needs, traced:* [How many invertible matrices are there?](#gl)
-3. **How does the group act on lines?** 9 atoms.
-   - *Needs, traced:* [What does equal dimension buy?](linear.md#dimension) · [How many invertible matrices are there?](#gl) · [What do transvections generate?](#gl)
-4. **How are the elements of $\mathrm{GL}_2$ over a finite field sorted?** 9 atoms.
-   - *Needs, traced:* [How many invertible matrices are there?](#gl) · [Why do two kinds of matrices give the same group of $168$ elements?](#no-simple-order)
-5. **What are the smallest groups of matrices?** *(tangent)* 7 atoms.
-   - *Needs, traced:* [Which normal subgroups has the symmetric group?](#alternating) · [Why are the units modulo a prime cyclic?](#cyclic) · [What do transvections generate?](#gl) · [What does two-fold transitivity force?](#multiply) · [Which groups are sharply transitive on triples?](#multiply) · [What does an action with a good stabiliser prove?](#simplicity) · [Which matrix groups are simple?](#simplicity)
+Ordered bases, first of all. Between two of them there is exactly one invertible matrix, so counting matrices is counting bases. If only sliding is allowed, the volume of the basis is kept and nothing else is. If one sees only lines, one line more than a basis is needed, and a common factor stays unseen. For a single matrix the right things to follow are the vectors which together with their images span the space. One of them gives the matrix its normal form, and what commutes with the matrix carries any of them to any other in exactly one way.
+
+*What belongs here.* A reading belongs if it finds things that a group of invertible matrices carries to one another in exactly one way, and learns something about the group from them. Chains of subspaces belong to the inquiry on flags. The simplicity of the groups that remain when scalars are forgotten belongs to simplicity, groups that are sharply transitive on triples of points belong to multiple transitivity, and the geometry of points and lines belongs to projective geometry.
+
+1. **How many invertible matrices are there?** 5 atoms.
+   - *Answer:* As many as ordered bases, because exactly one invertible matrix carries the standard basis to a given one. Over a field with $q$ elements a basis is chosen vector by vector, and this gives $(q^n-1)(q^n-q)\cdots(q^n-q^{n-1})$. Compared with all matrices this is a share that falls as $n$ grows, but never below a bound that depends only on $q$.
+   - *Opening:* Fill a square of a hundred rows and a hundred columns with zeros and ones, tossing a coin for each place, and calculate modulo $2$. There are $2^{100}-1$ ways in which a sum of some columns could be zero, and any one of them would make the matrix useless. How likely is it that none of this happens?
+   - *Afterwards the reader can* count invertible matrices, and matrices of determinant one, over a finite field
+   - *Afterwards the reader can* say how likely it is that the next column spoils an independent list
+   - *Afterwards the reader can* explain why the share of the invertible matrices does not tend to zero
+   - *Needs* [What may a linear map do on a basis?](linear.md#basis): A linear map may do anything on a basis, and is known from it.
+   - *Needs* [What is left of a group if we keep only how it moves itself?](#fibres): A torsor is a set of things that a group carries to one another in exactly one way.
+   - *Needs* [What does dividing out the kernel leave?](#homs): The matrices of determinant one are the kernel of the determinant.
+   - *Helped by* [How is one basis exchanged for another?](linear.md#dimension): An independent list of $n$ vectors is a basis.
+   - *Leads to* [What can be done with slides alone?](#gl): The group has a part that keeps the volume. What moves does this part consist of?
+   - *Leads to* [What does a diagram show?](combinatorics.md#partitions): As $n$ grows the share tends to the product of all $1-q^{-j}$. Euler's pentagonal number theorem turns this same product into a series with few terms, which begins $1-q^{-1}-q^{-2}+q^{-5}+q^{-7}$. The numbers are the same, by that theorem.
+   - *Leads to* [How do you count orbits when the stabilisers differ?](#orbit-counting): The average number of vectors that an invertible matrix fixes is the number of orbits, and there are two.
+   - *For the writer:* One idea carries the page. A matrix is the list of its columns, so an invertible matrix is a basis. Let the reader first count the six matrices for $n=2$, $q=2$. The wrong turn is the count $(q^n-1)(q^{n-1}-1)\cdots$, where a new vector is only kept from being zero after the old ones are divided out. It gives $3$ for $n=q=2$, and what it forgets is that multiples of the old columns may be added. Then return to the coin. The danger comes only from the last few columns, and the answer is about $0.289$. Say that the theorem gives bounds and that this number is a calculation with $n=100$. Picture: squares filled with the shares for $n=1,\dots,6$ that stop shrinking. Close with x.grp.invertible.two-vectors-on-average.
+2. **What can be done with slides alone?** 3 atoms.
+   - *Answer:* Everything that keeps the volume. A slide adds a multiple of one vector of a basis to another. The slides together give all matrices of determinant one. Each slide is a commutator, apart from $2\times2$ matrices over the field with two elements. So a homomorphism to an abelian group cannot see slides, and all that it can use of a matrix is the determinant.
+   - *Opening:* A parallelogram may be sheared along either of its sides. The area never changes. Can you turn a square through a right angle with nothing but shears?
+   - *Afterwards the reader can* write a matrix of determinant one as a product of slides
+   - *Afterwards the reader can* decide whether one basis can be turned into another by slides
+   - *Afterwards the reader can* find all homomorphisms from the invertible matrices to an abelian group, and name the exception
+   - *Needs* [How many invertible matrices are there?](#gl): A matrix is the list of its columns, and the matrices of determinant one are a subgroup.
+   - *Needs* [What does a linear map do to every volume?](linear.md#determinant): The determinant is multiplicative, and a slide keeps it.
+   - *Needs* [Which subgroups are kernels?](#homs): What a homomorphism sends to the identity.
+   - *Helped by* [Why does every road lead to the same reduced matrix?](linear.md#elimination): Reducing a matrix by operations on rows.
+   - *Leads to* [How much of a matrix can be read off from lines?](#gl): Slides do not notice a change of the volume, and lines will not notice a common factor.
+   - *Leads to* [Why are all volumes multiples of one?](linear.md#determinant): A function of $n$ vectors that no slide changes, and that is multiplied by $c$ whenever one vector is, is a multiple of the determinant. That is a theorem about functions, and this page is its companion about groups.
+   - *Leads to* [What are the pieces of a space?](topology.md#connected): Over the real numbers each slide can be done gradually, by letting its factor grow from $0$. So the matrices of determinant one form one piece, by the theorem of this page.
+   - *For the writer:* Open with the square and let the reader look for the three shears. The answer turns $(u,v)$ into $(v,-u)$. The wrong turn is the wish to exchange $u$ and $v$, which the area with its sign forbids unless $-1=1$. Do the reduction with slides once on a matrix with numbers before the general proof. In the second half ask what a homomorphism to an abelian group can remember. The exception is worth a pause. For $n=2$ over the field with two elements all determinants are $1$, and still the sign of the permutation of the three vectors is left over. Picture: four parallelograms, from the square to the turned square. Close with x.grp.invertible.slides.
+3. **How much of a matrix can be read off from lines?** 4 atoms.
+   - *Answer:* All of it except a common factor. A matrix that keeps every line is a scalar matrix, and these are also the matrices that commute with all invertible ones. To know a matrix up to a factor one need not watch all lines. It is enough to watch $n+1$ of them, if every $n$ of these span the space, and their images may be any lines with the same property.
+   - *Opening:* You see only directions and no lengths. Someone applies a real $3\times3$ matrix to space, and three directions, those of the axes, stay as they were. May you conclude that every direction stayed? And if a fourth direction stays as well?
+   - *Afterwards the reader can* find all matrices with given images of $n+1$ lines, or say why the lines are badly chosen
+   - *Afterwards the reader can* prove that a matrix commuting with all invertible matrices is scalar
+   - *Afterwards the reader can* explain what is lost if a matrix is replaced by its action on lines
+   - *Needs* [How many invertible matrices are there?](#gl): Between two ordered bases there is exactly one invertible matrix.
+   - *Needs* [What does the action on cosets forget?](#coset-actions): The kernel of an action is what the action forgets.
+   - *Helped by* [How much of a projective map must one know to know all of it?](geometry.md#projective): The same theorem in the language of points and photographs.
+   - *Leads to* [When are two matrices of size two the same up to a change of basis?](#gl): So far the whole group acted. What can one follow if only one matrix is given?
+   - *Leads to* [What are states and observables?](physics.md#measurement): A state of a quantum system is a line in a complex space, so an operator and its multiples by a number of length one move the states alike. The converse follows from the theorem of this page.
+   - *Leads to* [Which matrix groups are simple?](#simplicity): What remains of the matrices of determinant one, seen on lines, is nearly always a simple group.
+   - *For the writer:* Three axes are kept by every diagonal matrix, so the first answer is no. The wrong turn is that any fourth line settles it. If it lies in the plane of two axes, as the line through $e_1+e_2$ does, then $\operatorname{diag}(1,1,2)$ keeps all four. The argument breaks where the fourth vector is a sum of only two basis vectors, and so the right condition is found by mending it. The proof on frames is then the count of the freedom, one factor for each axis and one tie for each. Say once that two lines through zero are meant to be compared, never lengths. A matrix that commutes with everything keeps every line, since for each line there is a matrix that keeps only this one. Picture: three axes and a fourth line, once in a plane of two axes and once in the open. Close with x.grp.invertible.three-lines.
+4. **When are two matrices of size two the same up to a change of basis?** 2 atoms.
+   - *Answer:* If neither is scalar, exactly if they have the same trace and the same determinant. A matrix that is not scalar moves some vector $v$ off its line. In the basis $v,gv$ the matrix contains nothing but its trace and its determinant. So over a field with $q$ elements there are $q(q-1)$ classes of invertible matrices that are not scalar and $q-1$ scalar ones, in all $q^2-1$.
+   - *Opening:* The matrices $\begin{pmatrix}0&-5\\1&0\end{pmatrix}$ and $\begin{pmatrix}1&-3\\2&-1\end{pmatrix}$ look unlike each other. Both have square $-5$. Is the second one the first, written in another basis?
+   - *Afterwards the reader can* find a matrix that conjugates one $2\times2$ matrix to another, or show that there is none
+   - *Afterwards the reader can* count the conjugacy classes of invertible $2\times2$ matrices over a finite field without a list of types
+   - *Afterwards the reader can* explain where a field was used, with two integer matrices that no integer change of basis makes equal
+   - *Needs* [How many invertible matrices are there?](#gl): Between two bases there is exactly one invertible matrix.
+   - *Needs* [What does a group learn by conjugating itself?](#fixed-points): Conjugacy classes.
+   - *Needs* [What does an eigenvalue depend on?](linear.md#invariant): Trace and determinant do not depend on the basis.
+   - *Helped by* [When does one vector carry the whole operator?](linear.md#annihilate): The same idea in any dimension, where not every matrix has such a vector.
+   - *Leads to* [What commutes with a matrix?](#gl): How large is each class? This depends on what commutes with the matrix.
+   - *Leads to* [How do forms and ideals correspond?](numbers.md#binary-forms): The determinant of the matrix with the columns $v$ and $gv$ is a quadratic form in $v$. A change of basis with integers and determinant one carries form to form. So the two matrices of the opening are kept apart by the two forms $x^2+5y^2$ and $2x^2-2xy+3y^2$.
+   - *Leads to* [Is there a normal form over every field?](linear.md#canonical): In higher dimension one vector may not be enough, and several take its place.
+   - *For the writer:* The wrong turn is "same polynomial, therefore conjugate". The identity and a slide refute it, and the proof shows where a vector that leaves its line is needed. After the theorem count the classes at once from pairs of trace and determinant, and only then look at the table of types. Show the table without proof of its sizes and say that the next page finds them with one idea. The last section returns to the opening. Over the rational numbers the two matrices are conjugate, by a matrix that has the determinant $2$. Close with x.grp.invertible.only-with-fractions, which asks for an integer change of basis. Picture: the plane with $v$, $gv$ and $g^2v$ as a sum of multiples of the two.
+5. **What commutes with a matrix?** 3 atoms.
+   - *Answer:* If some vector and its images span the space, then there is exactly one commuting matrix for each place to which this vector may be sent. The invertible ones carry the vectors with this property to one another, each to each in exactly one way. So there are as many of them as such vectors. For a $2\times2$ matrix over a field with $q$ elements, which is not scalar, their number is $q^2-1-r(q-1)$, where $r$ is the number of lines that the matrix keeps.
+   - *Opening:* Three lamps stand in a row. At every tick each pattern moves one place to the left, and the new lamp on the right is lit if exactly one of the first two was. From dark, dark, lit the row runs through all seven patterns that are not wholly dark. Which other rules of this kind can be exchanged with the tick, so that it does not matter which is done first?
+   - *Afterwards the reader can* count the invertible matrices that commute with a given one by counting vectors
+   - *Afterwards the reader can* find the size of the conjugacy class of a $2\times2$ matrix by looking at the lines that it keeps
+   - *Afterwards the reader can* show that a matrix which runs through all non-zero vectors commutes only with its powers and with zero
+   - *Needs* [When are two matrices of size two the same up to a change of basis?](#gl): A vector that leaves its line gives a basis.
+   - *Needs* [How many conjugates has a subgroup or an element?](#orbit-counting): The size of a class is the index of the centraliser.
+   - *Needs* [What is left of a group if we keep only how it moves itself?](#fibres): A group that moves things in exactly one way has as many elements as there are things.
+   - *Helped by* [When does one vector carry the whole operator?](linear.md#annihilate): The commuting matrices are the polynomials in the matrix.
+   - *Helped by* [Why is there one field for every prime power?](fields.md#finite-fields): For every power of a prime there is a field, and the non-zero numbers in it are the powers of one of them.
+   - *Leads to* [When may a design exist?](combinatorics.md#designs): The powers of a matrix that runs through all non-zero vectors also move all lines round in one circle. For $n=3$ the lines in one plane then give a difference set. The theorem on Singer cycles carries this over.
+   - *Leads to* [What does a recurrence know about its solutions?](combinatorics.md#series-memory): The lamps obey the recurrence $x_{m+3}=x_{m+1}+x_m$ modulo $2$. A sequence is known from three neighbouring terms, as a commuting matrix is known from one vector.
+   - *Leads to* [How likely is it that two elements commute?](#orbit-counting): How likely is it that two invertible matrices commute? The number of classes on the page before gives the answer.
+   - *For the writer:* Keep the lamps through the page. A rule that can be exchanged with the tick is known from what it does to one pattern, because every other pattern is some number of ticks away. So there are seven invertible ones and they are the ticks themselves. Then drop the assumption that every vector is reached and see what remains. The wrong turn is that only powers of a matrix commute with it. Here that is true, but the diagonal matrix with the entries $1$ and $2$ over the field with five elements has four powers, and all sixteen invertible diagonal matrices commute with it. Then complete the table of the page before, with $r=0,1,2$. Say that the case $r=0$ makes the commuting matrices, together with zero, a field. This is how the field with $q^2$ elements can be seen inside the matrices, and a Singer cycle is the same in dimension $n$. The theorem on Singer cycles is stated and not proved here. Picture: the seven patterns on a circle with an arrow for each tick. Close with x.grp.invertible.lamps, and for a second look x.grp.invertible.round-shift.
 
 <a id="flags"></a>
 
 ### How do flags organise all invertible matrices?
 
 1. **What stabilises a flag?** 9 atoms.
-   - *Needs, traced:* [How many invertible matrices are there?](#gl)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant)
 2. **How many double cosets do the triangular matrices have?** 9 atoms.
-   - *Needs, traced:* [What stabilises a flag?](#flags) · [How many invertible matrices are there?](#gl)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [What stabilises a flag?](#flags)
 3. **Which axioms does this pattern satisfy?** 1 atoms.
    - *Needs, traced:* [Which few permutations give all of them?](#cycles) · [How many double cosets do the triangular matrices have?](#flags)
    - *Missing, definition:* A building as a set of chambers with a distance in a Coxeter group. The question of the atlas "of which geometry is it the shadow" cannot be stated without it.
@@ -1513,7 +1577,7 @@ Linear groups through what they move: lines, flags, mirrors and lattices.
 2. **Which finite groups turn a sphere?** 9 atoms.
    - *Needs, traced:* [What does a prime see of a group action?](#fixed-points) · [What does an isomorphism keep?](#homs)
 3. **Which rotations can a lattice have?** 4 atoms.
-   - *Needs, traced:* [What do conjugations contribute?](#aut) · [Why are characters orthogonal?](#characters) · [Why has a cyclic group one subgroup for each divisor?](#cyclic) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [How many invertible matrices are there?](#gl) · [What does an isomorphism keep?](#homs) · [Which subgroups are kernels?](#homs) · [When do the powers of an element come back?](#order-of-element) · [What are the motions of a space?](#rotations) · [Which finite groups lie on a circle?](#rotations) · [Which finite groups turn a sphere?](#rotations)
+   - *Needs, traced:* [What do conjugations contribute?](#aut) · [Why are characters orthogonal?](#characters) · [Why has a cyclic group one subgroup for each divisor?](#cyclic) · [What does a determinant say where one cannot divide?](linear.md#determinant) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [How many invertible matrices are there?](#gl) · [What does an isomorphism keep?](#homs) · [Which subgroups are kernels?](#homs) · [When do the powers of an element come back?](#order-of-element) · [What are the motions of a space?](#rotations) · [Which finite groups lie on a circle?](#rotations) · [Which finite groups turn a sphere?](#rotations)
 4. **Which matrices turn a sphere, and why two for each turn?** 5 atoms.
    - *Needs, traced:* [What does dividing out the kernel leave?](#homs) · [Which subgroups are kernels?](#homs) · [Which finite groups turn a sphere?](#rotations) · [Must something that reverses every turn undo itself?](#small-specimens) · [How does one recognise a subgroup?](#subgroups)
 5. **Which finite groups lie on a circle?** *(tangent)* 8 atoms.
@@ -1553,11 +1617,11 @@ How one shows that nothing is hidden, and which small orders allow it.
 ### How does one show that no normal subgroup is hidden?
 
 1. **What does an action with a good stabiliser prove?** 8 atoms.
-   - *Needs, traced:* [What does a block know about a stabiliser?](#blocks) · [How large is a product of two subgroups?](#fibres) · [How does the group act on lines?](#gl) · [What do transvections generate?](#gl) · [What does the diamond of subgroups say?](#homs) · [Which subgroups does a quotient have?](#homs) · [What does two-fold transitivity force?](#multiply) · [What does a normal subgroup do in a primitive group?](#primitive) · [What do commutators measure?](#solvable)
+   - *Needs, traced:* [What does a block know about a stabiliser?](#blocks) · [How large is a product of two subgroups?](#fibres) · [How much of a matrix can be read off from lines?](#gl) · [What can be done with slides alone?](#gl) · [What does the diamond of subgroups say?](#homs) · [Which subgroups does a quotient have?](#homs) · [What does two-fold transitivity force?](#multiply) · [What does a normal subgroup do in a primitive group?](#primitive) · [What do commutators measure?](#solvable)
 2. **Which matrix groups are simple?** 6 atoms.
-   - *Needs, traced:* [How many invertible matrices are there?](#gl) · [What do transvections generate?](#gl) · [Which groups hide between $S_4$ and $\mathrm{GL}_2(3)$?](#larger-specimens)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [How much of a matrix can be read off from lines?](#gl) · [How many invertible matrices are there?](#gl) · [What can be done with slides alone?](#gl) · [Which groups hide between $S_4$ and $\mathrm{GL}_2(3)$?](#larger-specimens)
 3. **When are two simple groups the same?** 13 atoms.
-   - *Needs, traced:* [What does equal dimension buy?](linear.md#dimension) · [What do transvections generate?](#gl) · [Which groups are sharply transitive on triples?](#multiply) · [What does an action with a good stabiliser prove?](#simplicity) · [Which matrix groups are simple?](#simplicity)
+   - *Needs, traced:* [What does equal dimension buy?](linear.md#dimension) · [What can be done with slides alone?](#gl) · [Which groups are sharply transitive on triples?](#multiply) · [What does an action with a good stabiliser prove?](#simplicity) · [Which matrix groups are simple?](#simplicity)
    - *Missing, proof:* $\mathrm{GL}_4(\mathbb{F}_2) \cong A_8$. `grp.linear.exceptional-isomorphisms` lists it and leaves this row unproved.
 4. **Which simple groups are not in any family?** 4 atoms.
    - *Needs, traced:* [When does a normal complement at a prime exist?](#fusion) · [What does two-fold transitivity force?](#multiply) · [What does the normaliser of a Sylow subgroup contain?](#sylow)
@@ -1936,9 +2000,9 @@ Averages, traces and what they prove; then the cases where averaging fails.
 ### What are the representations of the two by two matrices over a finite field?
 
 1. **Which come from the triangular matrices?** 3 atoms.
-   - *Needs, traced:* [Why are characters orthogonal?](#characters) · [What are the orthogonality relations for?](#duality-ab) · [How many invertible matrices are there?](#gl) · [What does an endomorphism do in the long run?](#indecomposables) · [What is adjoint to restriction?](#induction)
+   - *Needs, traced:* [Why are characters orthogonal?](#characters) · [What are the orthogonality relations for?](#duality-ab) · [When are two matrices of size two the same up to a change of basis?](#gl) · [How many invertible matrices are there?](#gl) · [What does an endomorphism do in the long run?](#indecomposables) · [What is adjoint to restriction?](#induction)
 2. **Which do not?** 4 atoms.
-   - *Needs, traced:* [How is a character table filled in?](#characters) · [Why are characters orthogonal?](#characters) · [What can commute with an irreducible action?](#complete-reducibility) · [What are the orthogonality relations for?](#duality-ab) · [Which come from the triangular matrices?](#finite-lie-reps) · [How many invertible matrices are there?](#gl) · [What is adjoint to restriction?](#induction)
+   - *Needs, traced:* [How is a character table filled in?](#characters) · [Why are characters orthogonal?](#characters) · [What can commute with an irreducible action?](#complete-reducibility) · [What are the orthogonality relations for?](#duality-ab) · [Which come from the triangular matrices?](#finite-lie-reps) · [When are two matrices of size two the same up to a change of basis?](#gl) · [What is adjoint to restriction?](#induction)
    - *Missing, statement:* The principal series and cuspidal pattern for $\mathrm{GL}_n(\mathbb{F}_q)$: every irreducible lies in the induction of a cuspidal of a Levi subgroup. Says what of the $2\times2$ case is general.
 
 <a id="modular-reps"></a>
@@ -2083,4 +2147,4 @@ It shows what in a figure belongs to its motions alone. If a transitive group of
 4. **Which groups hide between $S_4$ and $\mathrm{GL}_2(3)$?** 11 atoms.
    - *Needs, traced:* [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does the cube show?](#larger-specimens)
 5. **What does the plane with seven points show?** 5 atoms.
-   - *Needs, traced:* [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does a prime see of a group action?](#fixed-points) · [What does a group learn by conjugating itself?](#fixed-points) · [How does the group act on lines?](#gl) · [How many invertible matrices are there?](#gl) · [What do transvections generate?](#gl) · [Which groups hide between $S_4$ and $\mathrm{GL}_2(3)$?](#larger-specimens) · [Why do two kinds of matrices give the same group of $168$ elements?](#no-simple-order) · [What is the largest group that obeys given relations?](#presentations) · [How is normality tested without testing everything?](#quotient-group)
+   - *Needs, traced:* [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does a prime see of a group action?](#fixed-points) · [What does a group learn by conjugating itself?](#fixed-points) · [When are two matrices of size two the same up to a change of basis?](#gl) · [How much of a matrix can be read off from lines?](#gl) · [How many invertible matrices are there?](#gl) · [What can be done with slides alone?](#gl) · [Which groups hide between $S_4$ and $\mathrm{GL}_2(3)$?](#larger-specimens) · [What is the largest group that obeys given relations?](#presentations) · [How is normality tested without testing everything?](#quotient-group)

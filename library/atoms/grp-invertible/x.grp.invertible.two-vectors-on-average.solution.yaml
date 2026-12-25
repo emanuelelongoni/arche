@@ -1,0 +1,39 @@
+id: x.grp.invertible.two-vectors-on-average.solution
+kind: solution
+cluster: grp-invertible
+status: draft
+title: Two orbits
+gist: The invertible matrices have two orbits on the vectors, so the average is two, and an arbitrary matrix sends
+  a given non-zero vector to each vector equally often.
+body: |-
+  *Part (a)*
+
+  The six matrices permute the three non-zero vectors in all six ways. The vector $0$ is always fixed. The identity fixes $4$ vectors, each of the three exchanges fixes $2$, and each of the two matrices of order three fixes only $0$. The sum is $4+3\cdot2+2\cdot1=12$, and the average is $2$.
+
+  *Part (b)*
+
+  It is $2$ for every $n$ and every $q$. By [[grp.actions.orbit-counting]] the average number of fixed vectors is the number of orbits of $GL_n(F)$ on $F^n$. One orbit is $\{0\}$. The non-zero vectors form a single orbit. Indeed, if $v$ and $w$ are not zero, extend each to an ordered basis that begins with it. By [[grp.linear.ordered-bases-are-a-torsor]] an invertible matrix carries the one basis to the other, and so $v$ to $w$.
+
+  *Part (c)*
+
+  It is $2-q^{-n}$. Fix a vector $v$ and count the matrices $m$ with $mv=0$. For $v=0$ all of them qualify. Let $v\ne0$. The map $m\mapsto mv$ from all matrices to $F^n$ is linear, and it is onto, since $v$ belongs to a basis and a linear map may take any value on a basis vector. So each vector of $F^n$ is the value for equally many $m$, and the share of the matrices with $mv=0$ is $q^{-n}$. The average number of vectors sent to $0$ is the sum of these shares over all $v$,
+  $$1+(q^n-1)q^{-n}=2-q^{-n}.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.invertible.two-vectors-on-average
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The average number of fixed vectors is the number of orbits.
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: apply
+  reason: Every non-zero vector begins a basis, so the non-zero vectors are one orbit.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+- id: part-c
+  title: Part (c)

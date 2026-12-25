@@ -1,0 +1,232 @@
+title: Moved in exactly one way
+question: What do invertible matrices move in exactly one way?
+answer: >-
+  Ordered bases, first of all. Between two of them there is exactly one invertible matrix, so counting matrices is counting
+  bases. If only sliding is allowed, the volume of the basis is kept and nothing else is. If one sees only lines, one line more than
+  a basis is needed, and a common factor stays unseen. For a single matrix the right things to follow are the vectors which
+  together with their images span the space. One of them gives the matrix its normal form, and what commutes with the matrix
+  carries any of them to any other in exactly one way.
+belongs: >-
+  A reading belongs if it finds things that a group of invertible matrices carries to one another in exactly one way, and
+  learns something about the group from them. Chains of subspaces belong to the inquiry on flags. The simplicity of the groups that remain
+  when scalars are forgotten belongs to simplicity, groups that are sharply transitive on triples of points belong to multiple transitivity,
+  and the geometry of points and lines belongs to projective geometry.
+readings:
+  - id: how-many-invertible-matrices-there
+    question: How many invertible matrices are there?
+    role: spine
+    answer: >-
+      As many as ordered bases, because exactly one invertible matrix carries the standard basis to a given one. Over a field with $q$ elements a basis is
+      chosen vector by vector, and this gives $(q^n-1)(q^n-q)\cdots(q^n-q^{n-1})$. Compared with all matrices this is a share that
+      falls as $n$ grows, but never below a bound that depends only on $q$.
+    opening: >-
+      Fill a square of a hundred rows and a hundred columns with zeros and ones, tossing a coin for each place, and calculate modulo $2$. There are $2^{100}-1$
+      ways in which a sum of some columns could be zero, and any one of them would make the matrix useless. How likely is it that none of this happens?
+    able:
+      - count invertible matrices, and matrices of determinant one, over a finite field
+      - say how likely it is that the next column spoils an independent list
+      - explain why the share of the invertible matrices does not tend to zero
+    needs:
+      basis/what-may-map-on-basis: A linear map may do anything on a basis, and is known from it.
+      fibres/origin: A torsor is a set of things that a group carries to one another in exactly one way.
+      homs/dividing-out-the-kernel: The matrices of determinant one are the kernel of the determinant.
+    helps:
+      dimension/how-one-basis-exchanged-for: An independent list of $n$ vectors is a basis.
+    atoms: [grp.linear.ordered-bases-are-a-torsor, grp.linear.count-independent-tuples, grp.linear.order-of-gl, grp.invertible.share, grp.linear.order-of-sl]
+    shows:
+      proofs: [grp.linear.ordered-bases-are-a-torsor.proof-unique-linear-map, grp.linear.count-independent-tuples.proof-avoid-the-span,
+        grp.invertible.share.proof, grp.linear.order-of-sl.proof-index-of-the-kernel]
+      refutes: [grp.linear.false-order-of-gl-without-the-power-of-q]
+    leaves:
+      grp.linear.counting-subspaces: Subspaces instead of bases. The page on what a $q$ adds to a binomial coefficient proves it.
+      grp.linear.complete-flag-count-by-dimension: It belongs to flags.
+      grp.linear.aut-of-elementary-abelian: The same group as the automorphisms of $C_p^n$. A remark in the margin.
+      grp.linear.gl-non-abelian: Seen on the next page, where two slides do not commute.
+      grp.linear.special-linear-group-subgroup: The kernel of a homomorphism is a subgroup.
+      grp.linear.eigenvalue-over-algebraically-closed-field: It belongs to eigenvalues.
+    leads:
+      gl/what-transvections-generate: The group has a part that keeps the volume. What moves does this part consist of?
+      partitions/what-diagram-show: As $n$ grows the share tends to the product of all $1-q^{-j}$. Euler's pentagonal number theorem turns this same product into a series with few terms, which begins $1-q^{-1}-q^{-2}+q^{-5}+q^{-7}$. The numbers are the same, by that theorem.
+      orbit-counting/average: The average number of vectors that an invertible matrix fixes is the number of orbits, and there are two.
+    note: >-
+      One idea carries the page. A matrix is the list of its columns, so an invertible matrix is a basis. Let the reader first count the six matrices for
+      $n=2$, $q=2$. The wrong turn is the count $(q^n-1)(q^{n-1}-1)\cdots$, where a new vector is only kept from being zero after the old ones are
+      divided out. It gives $3$ for $n=q=2$, and what it forgets is that multiples of the old columns may be added. Then return to the coin. The danger
+      comes only from the last few columns, and the answer is about $0.289$. Say that the theorem gives bounds and that this number is a calculation with $n=100$.
+      Picture: squares filled with the shares for $n=1,\dots,6$ that stop shrinking. Close with
+      x.grp.invertible.two-vectors-on-average.
+
+  - id: what-transvections-generate
+    question: What can be done with slides alone?
+    role: spine
+    answer: >-
+      Everything that keeps the volume. A slide adds a multiple of one vector of a basis to another. The slides together give all matrices of determinant one.
+      Each slide is a commutator, apart from $2\times2$ matrices over the field with two elements. So a homomorphism to an abelian group cannot see slides, and
+      all that it can use of a matrix is the determinant.
+    opening: >-
+      A parallelogram may be sheared along either of its sides. The area never changes. Can you turn a square through a right angle with nothing but shears?
+    able:
+      - write a matrix of determinant one as a product of slides
+      - decide whether one basis can be turned into another by slides
+      - find all homomorphisms from the invertible matrices to an abelian group, and name the exception
+    needs:
+      gl/how-many-invertible-matrices-there: A matrix is the list of its columns, and the matrices of determinant one are a subgroup.
+      determinant/what-map-do-to-volume: The determinant is multiplicative, and a slide keeps it.
+      homs/kernels: What a homomorphism sends to the identity.
+    helps:
+      elimination/same-form: Reducing a matrix by operations on rows.
+    atoms: [grp.linear.transvections-generate, grp.linear.elementary-matrix-relations, grp.invertible.abelian-image]
+    shows:
+      terms: [grp.linear.transvection]
+      proofs: [grp.linear.transvections-generate.proof-row-reduce-without-swaps-or-scalings, grp.invertible.abelian-image.proof]
+      examples: [grp.linear.eg-quarter-turn-as-three-transvections, grp.linear.eg-gl2-f2-is-s3]
+      refutes: [grp.linear.false-transvections-generate-gl]
+    leaves:
+      grp.linear.transvection-properties: Slides without coordinates. The page needs only slides along the vectors of a basis.
+      grp.linear.transvections-conjugate: Used where matrix groups are shown to be simple.
+      grp.linear.conjugacy-of-transvections: Used in the same place.
+      grp.linear.sl-perfect: For large fields and for $n\ge3$ even the slides themselves are commutators of slides. Used for simplicity.
+      grp.linear.sl-normal-in-gl: The kernel of the determinant, from the page before.
+      grp.linear.normal-subgroups-of-sl-and-gl: The full list of normal subgroups. It rests on the simplicity theorem and belongs there.
+      grp.linear.elements-of-order-two-in-sl2: The only element of order two if $-1\ne1$. It belongs to the matrices that turn a sphere.
+    leads:
+      gl/how-group-act-on-lines: Slides do not notice a change of the volume, and lines will not notice a common factor.
+      determinant/why-there-only-one-alternating: A function of $n$ vectors that no slide changes, and that is multiplied by $c$ whenever one vector is, is a multiple of the determinant. That is a theorem about functions, and this page is its companion about groups.
+      connected/what-pieces-space: Over the real numbers each slide can be done gradually, by letting its factor grow from $0$. So the matrices of determinant one form one piece, by the theorem of this page.
+    note: >-
+      Open with the square and let the reader look for the three shears. The answer turns $(u,v)$ into $(v,-u)$. The wrong turn is the wish to exchange $u$ and $v$,
+      which the area with its sign forbids unless $-1=1$. Do the reduction with slides once on a matrix with numbers before the general proof. In the
+      second half ask what a homomorphism to an abelian group can remember. The exception is worth a pause. For $n=2$ over the field with two elements all determinants
+      are $1$, and still the sign of the permutation of the three vectors is left over. Picture: four parallelograms, from the square to the turned square. Close with x.grp.invertible.slides.
+
+  - id: how-group-act-on-lines
+    question: How much of a matrix can be read off from lines?
+    role: spine
+    answer: >-
+      All of it except a common factor. A matrix that keeps every line is a scalar matrix, and these are also the matrices that commute with all
+      invertible ones. To know a matrix up to a factor one need not watch all lines. It is enough to watch $n+1$ of them, if every $n$ of these span the space, and
+      their images may be any lines with the same property.
+    opening: >-
+      You see only directions and no lengths. Someone applies a real $3\times3$ matrix to space, and three directions, those of the axes, stay as they were. May you conclude that
+      every direction stayed? And if a fourth direction stays as well?
+    able:
+      - find all matrices with given images of $n+1$ lines, or say why the lines are badly chosen
+      - prove that a matrix commuting with all invertible matrices is scalar
+      - explain what is lost if a matrix is replaced by its action on lines
+    needs:
+      gl/how-many-invertible-matrices-there: Between two ordered bases there is exactly one invertible matrix.
+      coset-actions/kernel: The kernel of an action is what the action forgets.
+    helps:
+      projective/how-much-must-one-know: The same theorem in the language of points and photographs.
+    atoms: [grp.linear.line-fixing-matrices-are-scalars, grp.linear.centre-of-gl, grp.linear.kernel-on-lines, grp.linear.projective-frames]
+    shows:
+      proofs: [grp.linear.line-fixing-matrices-are-scalars.proof-compare-eigenvalues-on-a-sum, grp.linear.centre-of-gl.proof-a-central-matrix-preserves-every-line,
+        grp.linear.projective-frames.proof-rescale-the-basis-vectors]
+      refutes: [grp.invertible.false-four-lines]
+    leaves:
+      grp.linear.centraliser-of-elementary-matrices: Another way to the centre, by comparing entries.
+      grp.linear.projective-hyperplane-duality: It belongs to the page on points and equations that change places.
+      grp.linear.points-and-hyperplanes: The same.
+      grp.linear.projective-space-incidence-and-counts: It belongs to projective geometry.
+      grp.linear.finite-field-projective-frame-action: The count for frames over a finite field. For the plane it is the closing problem.
+      grp.linear.fano-plane: It belongs to projective geometry over the field with two elements.
+      grp.linear.cross-ratio: What remains of a fourth point on a line. It belongs to projective geometry.
+      grp.linear.collinear-triples: Three lines in a plane are not like three others. It belongs to multiple transitivity.
+      grp.linear.small-projective-groups-by-the-line: The groups for $q=2,3,4$. It belongs to the page on simple groups that are the same.
+      grp.linear.finite-projective-line-affine-stabiliser: It belongs to groups that are sharply transitive on triples.
+      grp.linear.pgl2-f5-acts-on-five-sylow-subgroups: It belongs to the page on simple groups that are the same.
+    leads:
+      gl/how-elements-mathrmgl-2-over: So far the whole group acted. What can one follow if only one matrix is given?
+      measurement/what-states-observables: A state of a quantum system is a line in a complex space, so an operator and its multiples by a number of length one move the states alike. The converse follows from the theorem of this page.
+      simplicity/which-matrix-groups-simple: What remains of the matrices of determinant one, seen on lines, is nearly always a simple group.
+    note: >-
+      Three axes are kept by every diagonal matrix, so the first answer is no. The wrong turn is that any fourth line settles it. If it lies in the plane of two axes, as the line through
+      $e_1+e_2$ does, then $\operatorname{diag}(1,1,2)$ keeps all four. The argument breaks where the fourth vector is a sum of only two
+      basis vectors, and so the right condition is found by mending it. The proof on frames is then the count of the freedom, one factor for each axis and one tie for each.
+      Say once that two lines through zero are meant to be compared, never lengths. A matrix that commutes with everything
+      keeps every line, since for each line there is a matrix that keeps only this one. Picture: three axes and a
+      fourth line, once in a plane of two axes and once in the open. Close with x.grp.invertible.three-lines.
+
+  - id: how-elements-mathrmgl-2-over
+    question: When are two matrices of size two the same up to a change of basis?
+    role: spine
+    answer: >-
+      If neither is scalar, exactly if they have the same trace and the same determinant. A matrix that is not scalar moves some vector $v$ off its line. In the
+      basis $v,gv$ the matrix contains nothing but its trace and its determinant. So over a field with $q$ elements there are $q(q-1)$ classes of invertible matrices that are
+      not scalar and $q-1$ scalar ones, in all $q^2-1$.
+    opening: >-
+      The matrices $\begin{pmatrix}0&-5\\1&0\end{pmatrix}$ and $\begin{pmatrix}1&-3\\2&-1\end{pmatrix}$ look unlike each other. Both have square $-5$. Is the second one the first,
+      written in another basis?
+    able:
+      - find a matrix that conjugates one $2\times2$ matrix to another, or show that there is none
+      - count the conjugacy classes of invertible $2\times2$ matrices over a finite field without a list of types
+      - explain where a field was used, with two integer matrices that no integer change of basis makes equal
+    needs:
+      gl/how-many-invertible-matrices-there: Between two bases there is exactly one invertible matrix.
+      fixed-points/conjugating-itself: Conjugacy classes.
+      invariant/what-eigenvalue-depend-on: Trace and determinant do not depend on the basis.
+    helps:
+      annihilate/when-one-vector-carry-whole: The same idea in any dimension, where not every matrix has such a vector.
+    atoms: [grp.zoo.two-by-two-normal-form, grp.linear.conjugacy-classes-of-gl2]
+    shows:
+      proofs: [grp.zoo.two-by-two-normal-form.proof-cyclic-vector]
+      refutes: [grp.linear.false-same-characteristic-polynomial-means-conjugate]
+    leaves:
+      grp.linear.two-by-two-trace-determinant-identity: Used in the proof, where it follows by multiplying out.
+      grp.finite-linear.classes: The same list with the field of $q^2$ elements. It belongs to characters of these groups.
+      grp.linear.element-order-in-gl2-by-eigenvalues: An exercise once the normal form is known.
+      grp.linear.exponent-of-gl2: Follows from the orders of the elements.
+      grp.zoo.gl2-f2-on-three-vectors: Used on the page about slides, as the exception.
+    leads:
+      gl/what-commutes: How large is each class? This depends on what commutes with the matrix.
+      binary-forms/how-forms-ideals-correspond: The determinant of the matrix with the columns $v$ and $gv$ is a quadratic form in $v$. A change of basis with integers and determinant one carries form to form. So the two matrices of the opening are kept apart by the two forms $x^2+5y^2$ and $2x^2-2xy+3y^2$.
+      canonical/there-normal-form-over-every: In higher dimension one vector may not be enough, and several take its place.
+    note: >-
+      The wrong turn is "same polynomial, therefore conjugate". The identity and a slide refute it, and the proof shows where a vector that leaves its line is needed. After the theorem
+      count the classes at once from pairs of trace and determinant, and only then look at the table of types. Show the table without proof of its sizes and
+      say that the next page finds them with one idea. The last section returns to the opening. Over the rational numbers the two matrices are conjugate, by a
+      matrix that has the determinant $2$. Close with x.grp.invertible.only-with-fractions, which asks for
+      an integer change of basis. Picture: the plane with $v$, $gv$ and $g^2v$ as a sum of multiples of the two.
+
+  - id: what-commutes
+    question: What commutes with a matrix?
+    role: spine
+    answer: >-
+      If some vector and its images span the space, then there is exactly one commuting matrix for each place to which this vector may be sent. The invertible ones
+      carry the vectors with this property to one another, each to each in exactly one way. So there are as many of them as such vectors. For a $2\times2$ matrix over a field with $q$ elements, which is not scalar, their number is
+      $q^2-1-r(q-1)$, where $r$ is the number of lines that the matrix keeps.
+    opening: >-
+      Three lamps stand in a row. At every tick each pattern moves one place to the left, and the new lamp on the right is lit if exactly one of the first two was. From dark, dark, lit
+      the row runs through all seven patterns that are not wholly dark. Which other rules of this kind can be exchanged with the tick, so that it does not matter which is done first?
+    able:
+      - count the invertible matrices that commute with a given one by counting vectors
+      - find the size of the conjugacy class of a $2\times2$ matrix by looking at the lines that it keeps
+      - show that a matrix which runs through all non-zero vectors commutes only with its powers and with zero
+    needs:
+      gl/how-elements-mathrmgl-2-over: A vector that leaves its line gives a basis.
+      orbit-counting/conjugates: The size of a class is the index of the centraliser.
+      fibres/origin: A group that moves things in exactly one way has as many elements as there are things.
+    helps:
+      annihilate/when-one-vector-carry-whole: The commuting matrices are the polynomials in the matrix.
+      finite-fields/why-there-one-field-for: For every power of a prime there is a field, and the non-zero numbers in it are the powers of one of them.
+    atoms: [grp.invertible.commuting-matrices, grp.linear.nonsplit-torus-of-gl2, grp.linear.singer-cycle]
+    shows:
+      proofs: [grp.invertible.commuting-matrices.proof]
+      examples: [grp.linear.eg-element-of-order-seven]
+    leaves:
+      grp.linear.centraliser-orders-in-gl2: The same count from the zeros of a quadratic form. Counting vectors replaces it.
+      grp.linear.split-torus-of-gl2: The case of two kept lines. The diagonal matrices in the basis of eigenvectors.
+      grp.linear.normaliser-of-split-torus-of-gl2: Belongs to the Sylow subgroups of these groups.
+      grp.linear.normaliser-of-nonsplit-torus-of-gl2: Belongs to the same place.
+    leads:
+      designs/when-may-design-exist: The powers of a matrix that runs through all non-zero vectors also move all lines round in one circle. For $n=3$ the lines in one plane then give a difference set. The theorem on Singer cycles carries this over.
+      series-memory/what-recurrence-knows: The lamps obey the recurrence $x_{m+3}=x_{m+1}+x_m$ modulo $2$. A sequence is known from three neighbouring terms, as a commuting matrix is known from one vector.
+      orbit-counting/commuting: How likely is it that two invertible matrices commute? The number of classes on the page before gives the answer.
+    note: >-
+      Keep the lamps through the page. A rule that can be exchanged with the tick is known from what it does to one pattern, because every other pattern is some
+      number of ticks away. So there are seven invertible ones and they are the ticks themselves. Then drop the assumption that every vector is reached and see what remains. The wrong turn is that only powers of
+      a matrix commute with it. Here that is true, but the diagonal matrix with the entries $1$ and $2$ over the field with five elements has four powers, and all sixteen invertible diagonal matrices
+      commute with it. Then complete the table of the page before, with $r=0,1,2$. Say that the case $r=0$ makes the commuting
+      matrices, together with zero, a field. This is how the field with $q^2$ elements can be seen inside the matrices, and a Singer cycle is the same in dimension $n$. The
+      theorem on Singer cycles is stated and not proved here. Picture: the seven patterns on a circle with an arrow for each tick. Close with x.grp.invertible.lamps, and for a second
+      look x.grp.invertible.round-shift.

@@ -1,0 +1,29 @@
+id: grp.invertible.false-four-lines.witness
+kind: witness
+cluster: grp-invertible
+status: draft
+title: Three of the lines in one plane
+gist: The diagonal matrix with the entries one, one, two keeps the first two axes, the line between them and the
+  third axis.
+body: |-
+  *The matrix*
+
+  Let $g=\operatorname{diag}(1,1,2)$. It fixes the vectors $e_1$, $e_2$ and $e_1+e_2$, and $ge_3=2e_3$. So it keeps the four lines through these vectors. They are different, and they do not lie in one plane, since $e_1,e_2,e_3$ span $\mathbb R^3$. The matrix is not scalar.
+
+  *Where the argument fails*
+
+  One would like to argue so. Three of the lines give a basis of eigenvectors. The fourth contains a sum of basis vectors, and that forces the eigenvalues to be equal. But the sum $e_1+e_2$ contains only two of the three basis vectors, so it compares only two eigenvalues. A fourth line spanned by $e_1+e_2+e_3$ would compare all three. This is why in a frame every three of the four lines must span the space.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: grp.invertible.false-four-lines
+requires:
+- atom: grp.linear.projective-frames
+  capability: recognise
+  reason: The four lines are no frame, since three of them lie in a plane.
+parts:
+- id: the-matrix
+  title: The matrix
+- id: where-the-argument-fails
+  title: Where the argument fails

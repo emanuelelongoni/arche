@@ -1,0 +1,26 @@
+id: grp.invertible.commuting-matrices
+kind: statement
+cluster: grp-invertible
+status: draft
+title: What commutes with a matrix moves its cyclic vectors in exactly one way
+gist: If one vector and its images under a matrix span the space, then a commuting matrix is known from where it
+  sends that vector, and the invertible ones carry each such vector to each other in exactly one way.
+body: |-
+  Let $F$ be a field, $n\ge1$, and $g$ an $n\times n$ matrix over $F$. Call $v\in F^n$ a *cyclic vector* of $g$ if the vectors $v,gv,g^2v,\dots$ span $F^n$. Suppose that $g$ has a cyclic vector. Let $C(g)$ be the group of the invertible matrices $h$ with $hg=gh$.
+
+  (a) If $v$ is a cyclic vector and $w\in F^n$ is any vector, then exactly one matrix $h$ satisfies $hg=gh$ and $hv=w$.
+
+  (b) If $v$ is a cyclic vector and $h\in C(g)$, then $hv$ is a cyclic vector. If $v$ and $w$ are cyclic vectors, then exactly one $h\in C(g)$ satisfies $hv=w$.
+
+  (c) Let $n=2$, let $F$ have $q$ elements, and let $g$ be any matrix that is not scalar. Then $g$ has a cyclic vector, the number $r$ of the lines through $0$ in $F^2$ that $g$ maps into themselves is $0$, $1$ or $2$, and
+  $$|C(g)|=q^2-1-r(q-1).$$
+
+  So by (b) the group $C(g)$ has as many elements as $g$ has cyclic vectors.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The invertible matrices among those that commute are a subgroup of this group.

@@ -1,0 +1,50 @@
+id: grp.invertible.share.proof
+kind: proof
+cluster: grp-invertible
+status: draft
+title: Only the last few columns are in danger
+gist: The factors of the product differ from one by the terms of a geometric series, and the sum of these terms
+  bounds what the product can lose.
+body: |-
+  *The idea*
+
+  A matrix is invertible if its columns form a basis. If the first $k$ columns are independent, they span $q^k$ of the $q^n$ vectors, so the next column spoils everything with probability $q^{k-n}$. This is small except for the last few columns.
+
+  *Step 1.* The formula (a) holds. By [[grp.linear.order-of-gl]] the number of invertible matrices is
+  $$\prod_{k=0}^{n-1}(q^n-q^k)=q^{n^2}\prod_{k=0}^{n-1}\bigl(1-q^{k-n}\bigr),$$
+  and $n-k$ runs through $1,\dots,n$.
+
+  *Step 2.* If $a_1,\dots,a_m$ are numbers with $0\le a_i\le1$, then $\prod(1-a_i)\ge1-\sum a_i$. This is clear for $m=0$. If it holds for the first $m-1$ numbers, with sum $s$, then multiply by $1-a_m\ge0$. The product is at least $(1-s)(1-a_m)=1-s-a_m+sa_m\ge1-s-a_m$.
+
+  *Step 3.* The limit exists and lies between the bounds. Each factor lies strictly between $0$ and $1$. So the numbers $P_n(q)$ decrease strictly and are positive, and they have a limit. As $P_\infty(q)\le P_3(q)<P_2(q)$, the upper bound holds. For the lower bound write $x=\frac1q\le\frac12$ and use Step 2 for the factors with $3\le j\le n$. Their numbers $x^j$ have a sum of at most $\frac{x^3}{1-x}$, so for $n\ge3$
+  $$P_n(q)\ge(1-x)(1-x^2)\Bigl(1-\frac{x^3}{1-x}\Bigr)=(1-x^2)(1-x-x^3)=1-x-x^2+x^5 .$$
+  The limit is then at least $1-x-x^2+x^5$, and this is larger than $1-x-x^2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.invertible.share
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order of the group is a product with one factor for each column.
+parts:
+- id: idea
+  title: The idea
+steps:
+- id: s1
+  output: The formula (a) holds.
+  title: The product
+- id: s2
+  output: If $a_1,\dots,a_m$ are numbers with $0\le a_i\le1$, then $\prod(1-a_i)\ge1-\sum a_i$.
+  title: What a product can lose
+- id: s3
+  output: The limit exists and lies between the bounds.
+  title: The limit
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $q\ge2$
+  used_in:
+  - s3

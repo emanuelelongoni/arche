@@ -1,0 +1,55 @@
+id: grp.invertible.abelian-image.proof
+kind: proof
+cluster: grp-invertible
+status: draft
+title: Slides are commutators
+gist: Every elementary slide is a commutator and so becomes trivial in an abelian group, and slides reduce a matrix
+  to its determinant.
+body: |-
+  Write $E_{ij}(c)$ for the matrix with ones on the diagonal, the entry $c$ at the place $(i,j)$ with $i\ne j$, and zeros elsewhere.
+
+  *Step 1.* If $n\ge2$, then $\varphi(E_{ij}(c))=1$ for all $i\ne j$ and all $c\in F$. As $A$ is abelian, $\varphi$ sends every commutator to $1$. We use the two formulas in [[grp.linear.elementary-matrix-relations]].
+
+  Suppose first that $F$ has an element $d$ that is neither $0$ nor $1$. Let $D$ be the diagonal matrix with $d$ at the place $i$ and ones elsewhere. Then $DE_{ij}(a)D^{-1}E_{ij}(a)^{-1}=E_{ij}((d-1)a)$. For $a=c/(d-1)$ this is $E_{ij}(c)$.
+
+  If $F$ has two elements, then $n\ge3$ by hypothesis. Take an index $k$ different from $i$ and $j$. The commutator of $E_{ik}(c)$ and $E_{kj}(1)$ is $E_{ij}(c)$.
+
+  *Step 2.* We have $\varphi(g)=\psi(\det g)$ for the homomorphism $\psi$ with $\psi(d)=\varphi(\operatorname{diag}(1,\dots,1,d))$. By the first proof of [[grp.linear.transvections-generate]] there are products $P$ and $Q$ of matrices $E_{ij}(c)$ with $PgQ=\operatorname{diag}(1,\dots,1,\det g)$. For $n=1$ take $P=Q=1$. By Step 1 the matrices $P$ and $Q$ go to $1$. That $\psi$ is a homomorphism follows from the multiplication of diagonal matrices.
+
+  *Step 3.* The homomorphism $\psi$ is unique. Every $d\in F^\ast$ is a determinant, namely of $\operatorname{diag}(1,\dots,1,d)$. So $\psi(d)$ is known from $\varphi$.
+
+  *Step 4.* Let $F$ have two elements and $n=2$. The only element of $F^\ast$ is $1$, so all determinants are $1$. The group $GL_2(F)$ permutes the three vectors $e_1$, $e_2$, $e_1+e_2$, and the sign of a permutation is a homomorphism to $\{1,-1\}$. The matrix that exchanges $e_1$ and $e_2$ fixes $e_1+e_2$, so it has the sign $-1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.invertible.abelian-image
+requires:
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: The two formulas for commutators of elementary transvections.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: Slides on both sides turn an invertible matrix into a diagonal one with entries $1$ and the determinant.
+steps:
+- id: s1
+  output: If $n\ge2$, then $\varphi(E_{ij}(c))=1$ for all $i\ne j$ and all $c\in F$.
+  title: A homomorphism to an abelian group forgets slides
+- id: s2
+  output: We have $\varphi(g)=\psi(\det g)$ for the homomorphism $\psi$ with $\psi(d)=\varphi(\operatorname{diag}(1,\dots,1,d))$.
+  title: What is left is the determinant
+  after:
+  - s1
+- id: s3
+  output: The homomorphism $\psi$ is unique.
+  title: There is only one such function
+- id: s4
+  output: Let $F$ have two elements and $n=2$.
+  title: The exception
+hypotheses:
+- hypothesis: $n\ne2$ or $F$ has more than two elements
+  used_in:
+  - s1
+- hypothesis: $A$ is abelian
+  used_in:
+  - s1

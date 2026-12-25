@@ -1,0 +1,45 @@
+id: x.grp.invertible.round-shift.solution
+kind: solution
+cluster: grp-invertible
+status: draft
+title: One cubic form for all fields
+gist: A vector is cyclic exactly if a cubic form in its coordinates does not vanish, and the form splits differently
+  over different fields.
+body: |-
+  *Which vectors are cyclic*
+
+  Since $P^3=1$, the vector $v=(x,y,z)$ is cyclic exactly if $v$, $Pv$ and $P^2v$ span $F^3$, that is, if the matrix with these columns has a determinant other than $0$. The determinant is
+  $$N(x,y,z)=\det\begin{pmatrix}x&z&y\\y&x&z\\z&y&x\end{pmatrix}=x^3+y^3+z^3-3xyz .$$
+  The vector $(1,0,0)$ is always cyclic, because $N(1,0,0)=1$. So by [[grp.invertible.commuting-matrices]](b) the number asked for is the number of vectors with $N(x,y,z)\ne0$.
+
+  *Part (a)*
+
+  For $q=2$ we have $x^3=x$ and $-3=1$, so $N=x+y+z+xyz$. This is $1$ exactly for the three vectors with a single $1$. So there are three matrices, and they are $1$, $P$ and $P^2$.
+
+  *Part (b)*
+
+  For $q=3$ we have $3=0$ and $x^3=x$, so $N=x+y+z$. It vanishes for $9$ of the $27$ vectors. So $18$ invertible matrices commute with $P$.
+
+  *Part (c)*
+
+  There are $(q-1)^3$. From $\omega^3=1$ and $\omega\ne1$ follows $1+\omega+\omega^2=0$, and multiplying out gives
+  $$N(x,y,z)=(x+y+z)(x+\omega y+\omega^2z)(x+\omega^2y+\omega z).$$
+  Call the three factors $r,s,t$. The map $(x,y,z)\mapsto(r,s,t)$ is linear. It is one to one. Here $3\ne0$ in $F$, since otherwise $(\omega-1)^3=\omega^3-1=0$ and $\omega=1$. And $r+s+t=3x$, $r+\omega^2s+\omega t=3y$, $r+\omega s+\omega^2t=3z$. So the vectors with $N\ne0$ correspond to the triples $(r,s,t)$ without a zero, and there are $(q-1)^3$ of these.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.invertible.round-shift
+requires:
+- atom: grp.invertible.commuting-matrices
+  capability: apply
+  reason: Once there is a cyclic vector, the commuting invertible matrices are as many as the cyclic vectors.
+parts:
+- id: which-vectors-are-cyclic
+  title: Which vectors are cyclic
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+- id: part-c
+  title: Part (c)

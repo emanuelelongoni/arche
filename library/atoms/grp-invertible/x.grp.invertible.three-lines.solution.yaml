@@ -1,0 +1,38 @@
+id: x.grp.invertible.three-lines.solution
+kind: solution
+cluster: grp-invertible
+status: draft
+title: The third line fixes the scale
+gist: The images of two lines leave two factors free, the third line ties them together, and one common factor remains.
+body: |-
+  *Part (a)*
+
+  The columns of such a matrix are $a(1,1)$ and $b(1,2)$ with $a,b\ne0$, and their sum $(a+b,a+2b)$ must lie on the line through $(1,0)$. So $a=-2b$. The matrices are
+  $$t\begin{pmatrix}2&-1\\2&-2\end{pmatrix},\qquad t\ne0 .$$
+  They are invertible, and the sum of the columns is $t(1,0)$, which is not zero.
+
+  *Part (b)*
+
+  Choose $u_1\in\ell_1$ and $u_2\in\ell_2$ so that $u_1+u_2$ spans $\ell_3$. This is possible. The lines $\ell_1$ and $\ell_2$ are different, so a non-zero vector of $\ell_3$ is a sum $u_1+u_2$ with $u_i\in\ell_i$. Neither summand is $0$, since $\ell_3$ is neither $\ell_1$ nor $\ell_2$. In the same way choose $w_1\in m_1$ and $w_2\in m_2$ so that $w_1+w_2$ spans $m_3$. The matrix with $u_1\mapsto w_1$ and $u_2\mapsto w_2$ carries basis to basis, so it is invertible, and it carries each $\ell_i$ to $m_i$. If $h$ is any invertible matrix that does this, then $hu_1=aw_1$, $hu_2=bw_2$ and $h(u_1+u_2)=c(w_1+w_2)$. As $w_1,w_2$ are independent, $a=c=b$. So $h$ is $c$ times the matrix just found.
+
+  *Part (c)*
+
+  There are $q+1$ lines, since the $q^2-1$ non-zero vectors fall into lines with $q-1$ of them each. So there are $(q+1)q(q-1)$ ordered triples of different lines. Fix one triple. By (b) each triple is its image under exactly $q-1$ invertible matrices, and every invertible matrix carries it to some triple. So there are
+  $$(q+1)q(q-1)\cdot(q-1)=(q^2-1)(q^2-q)$$
+  invertible matrices.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.invertible.three-lines
+requires:
+- atom: grp.linear.projective-frames
+  capability: recognise
+  reason: The argument is the one for frames, written out for the plane.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+- id: part-c
+  title: Part (c)

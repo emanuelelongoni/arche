@@ -1,0 +1,29 @@
+id: x.grp.invertible.round-shift
+kind: problem
+cluster: grp-invertible
+status: draft
+title: What commutes with a shift round a circle?
+gist: Three coordinates are moved one place round, and the number of invertible matrices that commute with this
+  depends on the field.
+body: |-
+  Let $F$ be a finite field with $q$ elements, and let $P$ be the matrix with $P(x,y,z)=(z,x,y)$.
+
+  (a) Let $q=2$. Which invertible matrices over $F$ commute with $P$?
+
+  (b) Let $q=3$. How many invertible matrices over $F$ commute with $P$?
+
+  (c) Suppose that $F$ contains an element $\omega\ne1$ with $\omega^3=1$. How many are there now?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.invertible.commuting-matrices
+  capability: apply
+  reason: The commuting invertible matrices are as many as the cyclic vectors.
+exercises:
+- atom: grp.invertible.commuting-matrices
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -1,0 +1,30 @@
+id: x.grp.invertible.only-with-fractions
+kind: problem
+cluster: grp-invertible
+status: draft
+title: Conjugate with fractions, but not without
+gist: Two integer matrices with the same trace and determinant are conjugate over the rational numbers, and one
+  asks whether an integer matrix with integer inverse can do it.
+body: |-
+  Let
+  $$A=\begin{pmatrix}0&-5\\1&0\end{pmatrix},\qquad B=\begin{pmatrix}1&-3\\2&-1\end{pmatrix}.$$
+
+  (a) Find an invertible rational matrix $P$ with $PAP^{-1}=B$.
+
+  (b) For a $2\times2$ matrix $g$ and a vector $v$ let $f_g(v)$ be the determinant of the matrix with the columns $v$ and $gv$. Compute $f_A$ and $f_B$ for $v=(x,y)$. What becomes of $f_g$ if $g$ is replaced by $PgP^{-1}$?
+
+  (c) Is there a matrix $P$ with integer entries, whose inverse has integer entries too, such that $PAP^{-1}=B$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: Two non-scalar matrices with the same trace and determinant are conjugate over a field.
+exercises:
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

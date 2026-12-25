@@ -50,8 +50,8 @@ where the error $r(h)$ is small even in comparison with the step: $\frac{\|r(h)\
 
 [The function acts on points, the derivative on steps.][^steps] For a number $a$ and $f(x) = x^2$ the derivative at $a$ is the map $h \mapsto 2ah$. The old slope $f'(a)$ is the number by which this map multiplies.
 
-[^steps]: In [the language of points and arrows](/read/dev.grp.actions.torsor.points-without-origin), $f$ takes points to points, and $Df(a)$ takes arrows to arrows. ![grid]
-  A net of small squares near a point, and its image under a map that is not linear. In red the image under $f(a) + Df(a)h$.
+[^steps]: ![grid]
+  In [the language of points and arrows](/read/dev.grp.actions.torsor.points-without-origin) $f$ takes points to points, and $Df(a)$ takes arrows to arrows. The picture shows a net of small squares near a point, and its image under a map that is not linear. In red the image under $f(a) + Df(a)h$.
 
 :::note
 *Where you have used this.* The earth is round, and the map of your city is flat. It shows places by a linear rule, with errors that nobody notices, because the city is small in comparison with the earth.
@@ -187,10 +187,10 @@ For the second part begin with $\langle x, x\rangle$ and the product rule. For t
 :::
 
 :::write chords proof | Chords in a table
-Let $A$ be the diagonal matrix with the entries $a_1, \dots, a_n$ on the diagonal, and let $f(X) = X^m$ for square matrices with $n$ rows, with a whole number $m \ge 1$.
+Let $f(X) = X^m$ for square matrices with $n$ rows, with a whole number $m \ge 1$.
 
 1. Show for every square matrix $A$ that $Df(A)H = \sum_{j = 0}^{m - 1}A^jHA^{m - 1 - j}$.
-2. Let $A$ be diagonal, and let $h_{ik}$ be the entries of $H$. Show that the entry of $Df(A)H$ in row $i$ and column $k$ is $h_{ik}$ times a number that depends only on $a_i$ and $a_k$. Find this number for $a_i = a_k$ and for $a_i \ne a_k$.
+2. Now let $A$ be diagonal, with the entries $a_1, \dots, a_n$ on the diagonal, and let $h_{ik}$ be the entries of $H$. Show that the entry of $Df(A)H$ in row $i$ and column $k$ is $h_{ik}$ times a number that depends only on $a_i$ and $a_k$. Find this number for $a_i = a_k$ and for $a_i \ne a_k$.
 3. You know this number. What is it on the graph of $x^m$?
 4. For which diagonal matrices does squaring take some step $H \ne 0$ to $0$? Compare with the mirror $S$.
 +++ hint

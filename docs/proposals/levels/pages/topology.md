@@ -351,7 +351,7 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Needs, traced:* [What are the images of an interval?](#connected) · [When are there enough opens to tell points apart?](#opens)
 3. **What are the pieces of a space?** 8 atoms.
 4. **What are the images of an interval?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [What does a map to two colours detect?](#connected) · [In how many ways can one say it?](analysis.md#line-gaps)
+   - *Needs, traced:* [What does a map to two colours detect?](#connected) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps)
 
 <a id="functions-enough"></a>
 
@@ -371,7 +371,7 @@ A net, which is a family of points whose stages are compared and not counted, or
 1. **What does it mean for a family of maps to vary continuously?** 8 atoms.
    - *Needs, traced:* [Which spaces have function spaces?](categories.md#functions-objects)
 2. **When must a sequence of functions have a convergent subsequence?** 4 atoms.
-   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [In how many ways can one say it?](analysis.md#line-gaps)
+   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps)
 
 <a id="baire"></a>
 
@@ -379,7 +379,7 @@ A net, which is a family of points whose stages are compared and not counted, or
 
 1. **Why can small sets not fill a complete space?** 8 atoms.
 2. **What exists because most things are like it?** 3 atoms.
-   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [When must a sequence of functions have a convergent subsequence?](#function-spaces) · [In how many ways can one say it?](analysis.md#line-gaps) · [Which tests decide?](analysis.md#series)
+   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [When must a sequence of functions have a convergent subsequence?](#function-spaces) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps) · [Which tests decide?](analysis.md#series)
 
 <a id="recognise"></a>
 

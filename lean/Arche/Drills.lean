@@ -36,6 +36,7 @@ import Arche.Drills.Items.AllSignsPlus
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
+import Arche.Drills.Items.AroundTheLamp
 import Arche.Drills.Items.AtMostThree
 import Arche.Drills.Items.BasketsAndPrices
 import Arche.Drills.Items.ChangingPlaces
@@ -43,15 +44,18 @@ import Arche.Drills.Items.Coset
 import Arche.Drills.Items.CubeAndTetrahedron
 import Arche.Drills.Items.DeckOfCards
 import Arche.Drills.Items.Dedekind
+import Arche.Drills.Items.DownAndUp
 import Arche.Drills.Items.EightShuffles
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
+import Arche.Drills.Items.EverySecondNumber
 import Arche.Drills.Items.FallingRanks
 import Arche.Drills.Items.FiveChairs
 import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.ForgettingUnits
 import Arche.Drills.Items.FourZeros
 import Arche.Drills.Items.FromWhatYouKnow
+import Arche.Drills.Items.GlueThreeWays
 import Arche.Drills.Items.HiddenSix
 import Arche.Drills.Items.HundredBoxes
 import Arche.Drills.Items.HundredthPower
@@ -62,6 +66,9 @@ import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.MissedPoints
 import Arche.Drills.Items.MoreThanTwo
 import Arche.Drills.Items.MoveTheList
+import Arche.Drills.Items.NearEachPoint
+import Arche.Drills.Items.NeverAlone
+import Arche.Drills.Items.NeverAgain
 import Arche.Drills.Items.NineAtMost
 import Arche.Drills.Items.OddNumber
 import Arche.Drills.Items.OneAndAll
@@ -71,6 +78,7 @@ import Arche.Drills.Items.OneMoreThanItself
 import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.OtherNames
+import Arche.Drills.Items.PaperRings
 import Arche.Drills.Items.ParabolaAndLines
 import Arche.Drills.Items.Partition
 import Arche.Drills.Items.PerpToItself
@@ -94,6 +102,7 @@ import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SeventySevenYears
 import Arche.Drills.Items.SixIsOne
 import Arche.Drills.Items.SixteenMatrices
+import Arche.Drills.Items.SquareRoots
 import Arche.Drills.Items.StickAndTable
 import Arche.Drills.Items.TablesForAdding
 import Arche.Drills.Items.TenTimes
@@ -112,6 +121,7 @@ import Arche.Drills.Items.TwentyFiveExchanges
 import Arche.Drills.Items.TwentySevenTerms
 import Arche.Drills.Items.TwiceIsNothing
 import Arche.Drills.Items.TwoForOne
+import Arche.Drills.Items.TwoIslands
 import Arche.Drills.Items.TwoHalves
 import Arche.Drills.Items.TwoKinds
 import Arche.Drills.Items.TwoSquares
@@ -119,8 +129,14 @@ import Arche.Drills.Items.TwoTables
 import Arche.Drills.Items.TwoTurns
 import Arche.Drills.Items.TwoWitnesses
 import Arche.Drills.Items.Uniform
+import Arche.Drills.Items.WhatWillLast
 import Arche.Drills.Items.WhichPairs
 import Arche.Drills.Items.WhichSignIsWrong
+import Arche.Drills.Items.WhoPays
+import Arche.Drills.Items.WhatOddPrimesKnow
+import Arche.Drills.Items.WhichPairs
+import Arche.Drills.Items.WhichSignIsWrong
+import Arche.Drills.Items.ZeroEverywhere
 import Arche.Drills.Json
 import Arche.Drills.Members
 import Arche.Drills.Missed
@@ -450,6 +466,11 @@ import Arche.Drills.Items.FogOnTheMountain
 import Arche.Drills.Items.FourCorners
 import Arche.Drills.Items.NaturalRules
 import Arche.Drills.Items.PercentsAdd
+import Arche.Drills.Items.SquareEveryPoint
+import Arche.Drills.Items.KeysOnAString
+import Arche.Drills.Items.FilmWithoutAClock
+import Arche.Drills.Items.BelowDecks
+import Arche.Drills.Items.FromABoat
 import Arche.Drills.Claims.Structures
 import Arche.Drills.Claims.Laws
 import Arche.Drills.Claims.TwoOrders

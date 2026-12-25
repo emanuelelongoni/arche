@@ -13,6 +13,7 @@ def test_the_questions_are_in_order():
     errors, _ = placement.check()
     assert errors == []
     assert placement.check_steps()[0] == []
+    assert placement.check_paths() == []
 
 
 def test_what_is_wrong_is_found(tmp_path):
@@ -56,3 +57,13 @@ def test_a_wrong_step_is_found(tmp_path):
     found = "\n".join(errors)
     for part in ("two steps to grp.products.crt", "needs its question", "not a written reading", "no link of the library joins it and grp.products.crt", "homs/unknown has no questions"):
         assert part in found
+
+
+def test_a_wrong_path_is_found(tmp_path):
+    (tmp_path / "library/paths").mkdir(parents=True)
+    (tmp_path / "library/placement").symlink_to(placement.ROOT / "library/placement")
+    path = {"id": "x", "title": "X", "question": "What?", "about": "An odd $ sign.", "for": {"cooking": "Soup."}, "stations": [{"title": "A", "read": ["no/where"], "why": "So."}, {"title": "B", "read": []}]}
+    (tmp_path / "library/paths/ideas.yaml").write_text(yaml.safe_dump({"backgrounds": {}, "paths": [path]}))
+    errors = "\n".join(placement.check_paths(tmp_path))
+    for part in ("cooking", "no/where", "a station of x", "odd number of dollar signs"):
+        assert part in errors

@@ -57,8 +57,8 @@ references:
 - grp.products.goursat
 annotations:
   uses_note:
-  - '[[grp.products.goursat]], [[grp.products.centre-of-product]], [[grp.products.factors-in-product]],
-    [[grp.cosets.centre]], [[grp.homs.simple-group]].'
+  - '[[grp.products.goursat]], [[grp.products.centre-of-product]], [[grp.products.factors-in-product]], [[grp.cosets.centre]],
+    [[grp.homs.simple-group]].'
   packaging:
   - Direct; part 2 by cases on the axis parts.
 requires:
@@ -73,12 +73,21 @@ requires:
   reason: Identify points central in both coordinate groups as central in the whole product.
 - atom: grp.products.goursat
   capability: apply
-  reason: Describe a subgroup with both axis parts trivial as the graph of a quotient isomorphism, and
-    construct such graphs.
+  reason: Describe a subgroup with both axis parts trivial as the graph of a quotient isomorphism, and construct
+    such graphs.
 - atom: grp.homs.simple-group
   capability: apply
-  reason: Restrict the axis parts of a normal subgroup of a simple factor to either the trivial subgroup
-    or the whole factor.
+  reason: Restrict the axis parts of a normal subgroup of a simple factor to either the trivial subgroup or the
+    whole factor.
 - atom: grp.products.coordinate-factor-quotients
   capability: apply
   reason: Recognise the two coordinate factors as normal subgroups.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect5/CommutatorOnAxis.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect5.CommutatorOnAxis.normal_meeting_axes_trivially
+  scope: 'All of the proposition for arbitrary groups G and H: a normal subgroup meeting both axes trivially is
+    the graph of an isomorphism between central subgroups, conversely every such graph is normal and meets both
+    axes trivially, and for simple non-abelian G and H there are exactly the four normal subgroups; also the diagonal
+    of C_2 x C_2 as a further normal subgroup. The commutator with (g, e) or (e, h) and the case distinction on
+    the axis parts follow the text. Goursat''s lemma is not cited: the case of trivial axis parts is proved directly,
+    from the injectivity of both projections on N.'

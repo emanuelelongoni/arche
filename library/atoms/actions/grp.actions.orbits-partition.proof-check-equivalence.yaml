@@ -33,8 +33,13 @@ annotations:
 requires:
 - atom: grp.actions.action
   capability: apply
-  reason: Use the identity, an inverse move and a composite move to verify the three properties of the
-    orbit relation.
+  reason: Use the identity, an inverse move and a composite move to verify the three properties of the orbit relation.
 - atom: grp.order.equivalence-and-partition
   capability: apply
   reason: Use that the equivalence classes partition the underlying set.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/OrbitsAndPairs.lean
+  declaration: Arche.Lessons.Catalogue.Actions.OrbitsAndPairs.orbitsPartition
+  scope: For any action, being moved to a point by some element of the group is an equivalence relation, its classes
+    are the orbits, each point lies in exactly one orbit, and two orbits are equal or disjoint. The three properties
+    are checked from the axioms of an action as in the prose, and the partition is deduced from them.

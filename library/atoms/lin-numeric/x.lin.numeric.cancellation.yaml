@@ -1,0 +1,26 @@
+id: x.lin.numeric.cancellation
+kind: problem
+cluster: lin-numeric
+status: draft
+title: Two formulas for one zero
+gist: The formula from school loses digits for one of the two zeros, and an equal formula does not.
+body: |-
+  Let $b>1$. The equation $x^2-2bx+1=0$ has the zeros $b+\sqrt{b^2-1}$ and $x_1=b-\sqrt{b^2-1}$.
+
+  (a) Calculate $x_1$ for $b=50$ with three decimal digits, rounding after each operation. The exact value is $0.010001\ldots$
+
+  (b) Find another formula for $x_1$ in which no two nearly equal numbers are subtracted. Calculate with three digits again.
+
+  (c) In exact calculation with a wrong number $w=\sqrt{b^2-1}\,(1+\delta)$ in place of the root, how large is the relative error of $b-w$, and how large is that of your formula from (b)?
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: lin.numeric.floating
+  capability: apply
+- atom: lin.numeric.many-roundings
+  capability: apply
+cue: hinted
+difficulty:
+- idea

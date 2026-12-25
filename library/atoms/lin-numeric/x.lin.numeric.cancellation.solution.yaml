@@ -1,0 +1,51 @@
+id: x.lin.numeric.cancellation.solution
+kind: solution
+cluster: lin-numeric
+status: draft
+title: Subtract nowhere, multiply instead
+gist: The product of the two zeros is one, so the small zero is the inverse of the large one.
+body: |-
+  *The answer*
+
+  (a) One gets $0$. (b) $x_1=\frac1{b+\sqrt{b^2-1}}$, and one gets $0.01$. (c) The relative errors are $-\delta\,\frac{\sqrt{b^2-1}}{x_1}$, about $5000$ times $\delta$ for $b=50$, and at most $\frac{|\delta|}{1-|\delta|}$ for $|\delta|<1$.
+
+  *The argument*
+
+  *Step 1.* With three digits $b-\sqrt{b^2-1}$ becomes $0$ for $b=50$. We have $b^2=2500$ exactly, $2499$ is rounded to $2500$, and its root is $50$. So the difference is $0$. All digits of the answer are lost, although no rounding was large.
+
+  *Step 2.* We have $x_1=\frac1{b+\sqrt{b^2-1}}$, and with three digits this gives $0.01$. The product $(b-\sqrt{b^2-1})(b+\sqrt{b^2-1})$ is $b^2-(b^2-1)=1$. The calculation gives $50+50=100$ and $\frac1{100}=0.01$.
+
+  *Step 3.* Let $z=\sqrt{b^2-1}$ and $w=z(1+\delta)$ with $|\delta|<1$. Then $\frac{(b-w)-x_1}{x_1}=-\delta\frac z{x_1}$, and $\frac1{b+w}=x_1(1+\delta')$ with $|\delta'|\le\frac{|\delta|}{1-|\delta|}$. The first follows from $b-w=x_1-\delta z$. For $b=50$ the factor is $\frac z{x_1}=z(b+z)$, which is about $4998$. For the second put $\delta'=\frac{b+z}{b+w}-1=\frac{-\delta z}{b+w}$. As $b+w\ge z+w=z(2+\delta)\ge z(1-|\delta|)$, the bound follows. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.lin.numeric.cancellation
+requires:
+- atom: lin.numeric.floating
+  capability: apply
+  reason: Round each result to three digits.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With three digits $b-\sqrt{b^2-1}$ becomes $0$ for $b=50$.
+  title: The first calculation
+- id: s2
+  output: We have $x_1=\frac1{b+\sqrt{b^2-1}}$, and with three digits this gives $0.01$.
+  title: Another formula
+- id: s3
+  output: Let $z=\sqrt{b^2-1}$ and $w=z(1+\delta)$ with $|\delta|<1$.
+  title: The two errors
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/Cancellation.lean
+  declaration: Arche.Lessons.Next.C4Numeric.Cancellation.cancellation
+  scope: Parts (a) and (b) with three decimal digits, rounded after each operation, for every rule that rounds to
+    a nearest number; the second formula for all b > 1; and part (c) with the exact relative error of the difference,
+    the bound for the other formula, and the factor between 4998 and 4999 for b = 50. The steps are those of the
+    prose.

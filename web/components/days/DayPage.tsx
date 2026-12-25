@@ -11,6 +11,7 @@ import type { PostProps } from "./Stage";
 
 /** Only the post that is shown is fetched. */
 const SHOWS: Record<PostId, ComponentType<PostProps>> = {
+  whole: dynamic(() => import("./Whole")),
   isle: dynamic(() => import("./Isle")),
   lamps: dynamic(() => import("./Lamps")),
   seventh: dynamic(() => import("./Seventh")),
@@ -19,6 +20,10 @@ const SHOWS: Record<PostId, ComponentType<PostProps>> = {
   solid: dynamic(() => import("./Solid")),
   midnight: dynamic(() => import("./Midnight")),
   names: dynamic(() => import("./Names")),
+};
+/** The special readings. A day may do without one. */
+const STORIES: Partial<Record<PostId, ComponentType>> = {
+  whole: dynamic(() => import("./stories/Whole")),
 };
 const hrefOf = (date: string, today: string) => (date === today ? "/" : `/day/${date}`);
 
@@ -65,7 +70,7 @@ export function DayPage({ date, home = false }: { date: string; home?: boolean }
       </main>
     );
   const Show = SHOWS[shown.post.id];
-  const earlier = [1, 2, 3].map((n) => plus(at, -n)).filter((d) => d >= FIRST);
+  const Tells = STORIES[shown.post.id];
   const [before, after] = [plus(at, -1), plus(at, 1)];
   return (
     <main className="front">
@@ -139,42 +144,25 @@ export function DayPage({ date, home = false }: { date: string; home?: boolean }
             </p>
           )}
           {home && <WhereYouWere />}
+          {Tells && <Tells />}
           <section className="ways">
-            <h2>From here</h2>
+            <h2>From here into the library</h2>
             <ul>
-              {shown.post.ways.map((w) => (
+              {shown.post.ways.map((w, n) => (
                 <li key={w.href}>
-                  <h3>{w.step}</h3>
-                  <Link href={w.href} prefetch={false}>
-                    {w.title}
+                  <Link href={w.href} prefetch={false} data-style={shown.post.id}>
+                    <img src={`/days/cards/${shown.post.id}-${n}.svg`} alt="" width={600} height={400} loading="lazy" />
+                    <small>{w.step}</small>
+                    <h3>{w.title}</h3>
+                    <p>{w.why}</p>
                   </Link>
-                  <p>{w.why}</p>
                 </li>
               ))}
             </ul>
           </section>
-          {earlier.length > 0 && (
-            <section className="earlier">
-              <h2>The days before</h2>
-              <ul>
-                {earlier.map((d) => {
-                  const { post } = shownOn(d)!;
-                  return (
-                    <li key={d}>
-                      <Link href={hrefOf(d, today)} prefetch={false} data-style={post.id}>
-                        <img src={`/days/${post.id}.jpg`} alt="" width={480} height={320} loading="lazy" />
-                        <span>{post.title}</span>
-                        <small>{inWords(d)}</small>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          )}
         </div>
       )}
-      <section className="whole">
+      <section className="library">
         <Link href="/map" prefetch={false} aria-label="Open the map of the library">
           <img src="/map/small" alt="" loading="lazy" width={1040} height={600} />
         </Link>

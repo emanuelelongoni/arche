@@ -7,6 +7,9 @@ import { planFor, press } from "../../lib/days/lamps.ts";
 import { lampAt } from "../../lib/days/midnight.ts";
 import { codeOf, pairOf } from "../../lib/days/pair.ts";
 import { fold } from "../../lib/days/solid.ts";
+import { BREAKS, cell, flight, project, RISE, ROUND, STEPS, TRUE_VIEW } from "../../lib/days/stairs.ts";
+import { quarrels } from "../../lib/days/clocks.ts";
+import { card, OUT } from "../../lib/days/cards.ts";
 
 const LIBRARY = path.join(import.meta.dirname, "..", "..", "..", "library", "developments");
 
@@ -17,7 +20,8 @@ test("every post leads to readings that exist, under the names they have, and ha
     assert.ok(p.family in FAMILIES);
     assert.ok(existsSync(path.join(import.meta.dirname, "..", "..", "public", "days", `${id}.jpg`)), `picture of ${id}`);
     const of = (href: string) => readFileSync(path.join(LIBRARY, `${href.slice("/read/".length)}.md`), "utf8");
-    of(p.read.href);
+    if (p.read.href !== "#story") of(p.read.href);
+    p.ways.forEach((_, n) => assert.equal(readFileSync(path.join(OUT, `${id}-${n}.svg`), "utf8"), card(p, n), `run node scripts/day-art.mjs for ${id}`));
     for (const w of p.ways) assert.equal(w.title.replaceAll("’", "'"), /^title: *"?(.*?)"?$/m.exec(of(w.href))![1].replaceAll("’", "'"), w.href);
   }
 });
@@ -60,4 +64,27 @@ test("the lamp is switched at noon, at six and at nine", () => {
   assert.deepEqual(lampAt(24, 24), { on: true, presses: 0, next: 12 });
   assert.deepEqual(lampAt(24, 12), { on: false, presses: 1, next: 6 });
   assert.deepEqual(lampAt(24, 6), { on: true, presses: 2, next: 3 });
+});
+test("the staircase only climbs, and its end hides its beginning exactly", () => {
+  for (const from of BREAKS) {
+    const steps = flight(from);
+    assert.equal(steps.length, STEPS);
+    for (let i = 1; i < STEPS; i++) {
+      assert.ok(Math.abs(steps[i].z - steps[i - 1].z - RISE) < 1e-9);
+      assert.equal(Math.abs(steps[i].x - steps[i - 1].x) + Math.abs(steps[i].y - steps[i - 1].y), 1);
+    }
+  }
+  for (let n = 0; n < STEPS; n++) {
+    const [a, b] = [cell(n), cell(n + STEPS)];
+    assert.deepEqual([b.x - a.x, b.y - a.y], [ROUND, ROUND]);
+    const [p, q] = [project(a.x, a.y, a.z, TRUE_VIEW), project(b.x, b.y, b.z, TRUE_VIEW)];
+    assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-9);
+  }
+});
+test("no setting of the clocks changes the sum of the disagreements", () => {
+  let x = 7;
+  for (let k = 0; k < 200; k++) {
+    const hours = Array.from({ length: 8 }, () => ((x = (x * 75 + 74) % 65537) % 60) * 3 - 90);
+    assert.equal(quarrels(hours).reduce((a, b) => a + b), 24);
+  }
 });

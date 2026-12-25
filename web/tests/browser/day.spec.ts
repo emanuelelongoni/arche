@@ -6,7 +6,7 @@ const at = async (page: Page, time: string) => page.clock.install({ time: new Da
 test.use({ timezoneId: "Europe/Rome", viewport: { width: 1280, height: 800 } });
 
 test("the page turns at midnight where the reader is, but not under their hands", async ({ page }) => {
-  await at(page, "2026-12-26T23:58:00+01:00");
+  await at(page, "2026-12-27T23:58:00+01:00");
   await page.goto("/");
   await expect(heading(page)).toHaveText(/Every window/);
   await page.clock.fastForward("03:00");
@@ -27,7 +27,7 @@ test("a past day is found in the calendar, and a day to come is not shown", asyn
   await expect(sheet.getByRole("link")).toHaveCount(5);
   await sheet.getByRole("link", { name: /Friday 25 December/ }).click();
   await expect(page).toHaveURL(/\/day\/2026-12-25$/);
-  await expect(heading(page)).toHaveText(/A map of the island/);
+  await expect(heading(page)).toHaveText(/Every step goes up/);
   expect((await page.goto("/day/2199-01-01"))!.status()).toBe(404);
   expect((await page.goto("/day/2026-12-24"))!.status()).toBe(404);
 });
@@ -109,4 +109,19 @@ test("nothing in the header lies on something else, on a phone and on a small ta
       });
       expect(over, `${path} at ${width}`).toEqual([]);
     }
+});
+
+test("the first day tells its story, and what can be tried in it works", async ({ page }) => {
+  await page.goto("/day/2026-12-25");
+  await page.getByRole("link", { name: "Read the story" }).click();
+  await expect(page.getByRole("heading", { name: "Right everywhere, wrong as a whole" })).toBeInViewport();
+  await page.getByRole("button", { name: "Set São Paulo three hours back" }).click();
+  await expect(page.locator(".clocks .is-wrong")).toHaveCount(2);
+  await expect(page.locator(".clocks").getByRole("status")).toContainText("24 hours");
+  await page.getByLabel("Walk round it").fill("0.4");
+  await page.getByRole("button", { name: "Break it somewhere else" }).click();
+  await page.getByRole("button", { name: "Close it" }).click();
+  await expect(page.getByRole("button", { name: "Close it" })).toHaveCount(0);
+  await expect(page.locator(".ways li")).toHaveCount(3);
+  await expect(page.locator(".ways a").first()).toHaveAttribute("href", /^\/read\//);
 });

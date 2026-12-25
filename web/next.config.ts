@@ -13,6 +13,9 @@ const moved = () => [
   ),
 ];
 
+/** What only a search reads. */
+const SEARCH = [".pack/{search,meaning}*", "node_modules/onnxruntime-node/bin/napi-v6/linux/x64/*"];
+
 const config: NextConfig = {
   // The design system and the library live beside this folder, not in it.
   turbopack: { root: path.join(import.meta.dirname, "..") },
@@ -20,8 +23,9 @@ const config: NextConfig = {
   // What the server reads at run time, for a deployment that has only the files it is given.
   // The atoms and the plan come from the pack that `npm run build` writes.
   outputFileTracingIncludes: {
-    "/**": [".pack/*", "../library/developments/*.md", "../library/developments/*/figures/*", "../library/pages/*", "../library/pages/figures/*", "../library/placement/*", "../library/inquiries/*.yaml", "../library/rubrics/*.yaml", "../library/drills/*.yaml", "../library/drills/families/*", "../library/drills/figures/*", "../library/index/**/*.json"],
-    "/mcp": ["lib/mcp/skills/**/*"],
+    "/**": [".pack/{atoms.bin,index.json,plan.json}", "../library/developments/*.md", "../library/developments/*/figures/*", "../library/pages/*", "../library/pages/figures/*", "../library/placement/*", "../library/inquiries/*.yaml", "../library/rubrics/*.yaml", "../library/drills/*.yaml", "../library/drills/families/*", "../library/drills/figures/*", "../library/index/**/*.json"],
+    "/mcp": ["lib/mcp/skills/**/*", ...SEARCH],
+    "/api/find": SEARCH,
   },
   async redirects() {
     return [
@@ -34,7 +38,7 @@ const config: NextConfig = {
     return [
       ...(SEARCH_ENGINES_MAY_LIST ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }]),
       // An atom, or a name, changes only with a deployment, and each deployment starts with an empty cache.
-      ...["/atom/:id", "/api/places"].map((source) => ({ source, headers: [{ key: "Vercel-CDN-Cache-Control", value: "max-age=604800" }] })),
+      ...["/atom/:id", "/api/find"].map((source) => ({ source, headers: [{ key: "Vercel-CDN-Cache-Control", value: "max-age=604800" }] })),
     ];
   },
   devIndicators: false,

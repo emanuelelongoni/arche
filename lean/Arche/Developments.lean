@@ -621,6 +621,17 @@ import Arche.Developments.WhichPermutations.Claim1
 import Arche.Developments.WhichPermutations.Claim2
 import Arche.Developments.WhichPermutations.Claim3
 import Arche.Developments.WhichPermutations.Claim4
+import Arche.Developments.AsManyAsDegree.Claim1
+import Arche.Developments.AsManyAsDegree.Claim2
+import Arche.Developments.AsManyAsDegree.Claim3
+import Arche.Developments.AsManyAsDegree.Claim4
+import Arche.Developments.AsManyAsDegree.Claim5
+import Arche.Developments.AsManyAsDegree.Claim6
+import Arche.Developments.WhatIsLeft.Claim1
+import Arche.Developments.WhatIsLeft.Claim2
+import Arche.Developments.WhatIsLeft.Claim3
+import Arche.Developments.WhatIsLeft.Claim4
+import Arche.Developments.WhatIsLeft.Claim5
 import Arche.Developments.FewSets.Claim1
 import Arche.Developments.FewSets.Claim2
 import Arche.Developments.FewSets.Claim3

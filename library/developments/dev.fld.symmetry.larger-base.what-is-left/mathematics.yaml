@@ -1,0 +1,81 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: Let c > 0 be the real fourth root of 2 and L = ℚ(c,i). The numbers of L that are real form the field ℚ(c). Of the eight automorphisms of L over
+    ℚ exactly two fix c, the identity and the restriction of the complex conjugation, and these are exactly the two that are restrictions of automorphisms
+    of ℂ over ℝ. The permutations of the four roots of X⁴-2 that keep every true equation between them with real coefficients are exactly the identity and
+    the exchange of ic and -ic.
+  lean:
+    path: lean/Arche/Developments/WhatIsLeft/Claim1.lean
+    declaration: Arche.Developments.WhatIsLeft.Claim1.certificate
+    scope: All parts of the claim, for the positive real c with c⁴ = 2; it is also shown that there is exactly one such c. A permutation of the four roots
+      is a permutation of their places in the list c, ic, -c, -ic, and an equation between them is P = 0 for a polynomial P in four variables with real
+      coefficients.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Without enough symmetry"'
+  claim: Let c = ∛2 and ω = exp(2πi/3), L = ℚ(ωc) and E = ℚ(c). Then L ∩ E = ℚ, [L:ℚ] = 3, and [LE:E] = 2, which does not divide 3.
+  lean:
+    path: lean/Arche/Developments/WhatIsLeft/Claim2.lean
+    declaration: Arche.Developments.WhatIsLeft.Claim2.certificate
+    scope: All parts of the claim, with c as the real number with c³ = 2 (it is shown that there is exactly one) and all fields inside the complex numbers.
+      Of the pairs of different fields among the three, only the pair named in the claim is treated.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Which pairs of symmetries fit together?", the example'
+  claim: L₁ = ℚ(√2,√3) and L₂ = ℚ(√5,√6) are Galois over ℚ with four automorphisms each. L₁ ∩ L₂ = ℚ(√6), L₁L₂ = ℚ(√2,√3,√5) has degree 8. A pair of automorphisms
+    comes from an automorphism of L₁L₂ exactly if both do the same with √6, and there are eight such pairs.
+  lean:
+    path: lean/Arche/Developments/WhatIsLeft/Claim3.lean
+    declaration: Arche.Developments.WhatIsLeft.Claim3.certificate
+    scope: All parts of the claim, with all fields inside the real numbers. It is also shown that there are 16 pairs in all, and that an automorphism of
+      L₁ that changes the sign of √2 only sends √6 to -√6.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Two clocks", and the problem "One statement behind two", (a) and (b)'
+  claim: Let G be a group with normal subgroups M and N. A pair of cosets (gM, hN) comes from one element x of G, xM = gM and xN = hN, if and only if gMN
+    = hMN. Two elements x, y give the same pair if and only if x⁻¹y lies in M ∩ N. For natural numbers m, n ≥ 1, remainders r modulo m and s modulo n come
+    from one integer if and only if r-s is a multiple of gcd(m,n), the integer is determined modulo lcm(m,n), and for m = 4, n = 6 exactly 12 of the 24
+    pairs of remainders occur.
+  lean:
+    path: lean/Arche/Developments/WhatIsLeft/Claim4.lean
+    declaration: Arche.Developments.WhatIsLeft.Claim4.certificate
+    scope: All parts of the claim, for every group and all m, n ≥ 1. Cosets are sets, and MN is the set of all products mn. The statement on remainders
+      is proved directly for integers and not derived from the one on groups.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "One statement behind two", (c)
+  claim: Let L₁/K and L₂/K be finite Galois extensions inside one field, D = L₁ ∩ L₂ and G = Aut(L₁L₂/K). Let M and N be the subgroups of G that fix the
+    elements of L₁ and of L₂. They are normal, M ∩ N consists of the identity, two elements lie in the same coset of M exactly if they agree on L₁, and
+    MN is the subgroup of all elements of G that fix D. So gMN = hMN exactly if g and h agree on D.
+  lean:
+    path: lean/Arche/Developments/WhatIsLeft/Claim5.lean
+    declaration: Arche.Developments.WhatIsLeft.Claim5.certificate
+    scope: All parts of the claim, for all fields. It is also shown that MN fixes exactly the elements of D, and that every automorphism of L₁ and of L₂
+      over K is the restriction of an element of G. The theorem of Artin is taken from Mathlib.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

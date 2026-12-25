@@ -1,0 +1,232 @@
+owner: dev.fld.symmetry.larger-base.what-is-left
+piles:
+- name: base
+  title: What does the base forbid?
+  show: 2
+  place: after the square over the real numbers
+  note: '*Ask what the new base contains of the field.* An automorphism over the base must fix all of that. So look for
+    elements of the field that lie in the base, write them with $c$ and $i$, and see who moves them.'
+  items:
+  - id: dev.fld.symmetry.larger-base.what-is-left/how-many-are-left
+    marks: {purpose: count-over-a-larger-base, capability: apply, about: [fld.symmetry.larger-base], needs: [], world: complex
+        numbers, load: 2, belief: A larger base always leaves two automorphisms.}
+    form: numbers
+    question: Let $c>0$ with $c^4=2$ and $L=\mathbb{Q}(c,i)$, which has eight automorphisms over $\mathbb{Q}$. How many
+      of them fix all elements of the given field?
+    rows:
+    - $\mathbb{Q}(i)$
+    - $\mathbb{Q}(\sqrt2)$
+    - $\mathbb{Q}(c+i)$
+    answer:
+    - 4
+    - 4
+    - 1
+    explanation: 'Over $\mathbb{Q}(i)$ and over $\mathbb{Q}(\sqrt2)$ the field $L$ has degree $8:2=4$. It is Galois over
+      both, so there are as many automorphisms as this degree. Over $\mathbb{Q}(c+i)$ the degree is $1$: an automorphism
+      that fixes $c+i$ must fix $c$ and $i$, as no other image of $c$ and $i$ gives the same sum.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsLeft.lean
+      declaration: Arche.Drills.Items.WhatIsLeft.how_many_are_left
+      scope: 'For the positive real c with c⁴ = 2, exactly 4, 4 and 1 of the eight automorphisms fix all elements of ℚ(i),
+        ℚ(√2) and ℚ(c + i). The explanation is proved too: L is Galois of the degree 4 over the first two fields, which
+        have the degree 2, ℚ(c + i) is all of L, and no other images of c and i have the sum c + i.'
+  - id: dev.fld.symmetry.larger-base.what-is-left/who-fixes-the-element
+    marks: {purpose: find-the-stabiliser, capability: apply, about: [fld.symmetry.larger-base], needs: [], world: complex
+        numbers, load: 2, belief: An automorphism that moves i moves every multiple of i.}
+    form: choice
+    many: true
+    question: Let $c>0$ with $c^4=2$ and $L=\mathbb{Q}(c,i)$, which has eight automorphisms over $\mathbb{Q}$. Each is given
+      by the images of $c$ and $i$. Which of these fix $ic^2$?
+    options:
+    - $c\mapsto c,\ i\mapsto-i$
+    - $c\mapsto ic,\ i\mapsto-i$
+    - $c\mapsto-c,\ i\mapsto i$
+    - $c\mapsto ic,\ i\mapsto i$
+    notes:
+    - What happens to $c^2$, and to $i$?
+    - ''
+    - ''
+    - What happens to $c^2$?
+    answer:
+    - 1
+    - 2
+    explanation: The square $c^2$ stays if $c$ goes to $\pm c$, and changes its sign if $c$ goes to $\pm ic$. So $ic^2$
+      stays exactly if none or both of the factors $i$ and $c^2$ change their sign. Altogether four of the eight automorphisms
+      fix $ic^2=i\sqrt2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsLeft.lean
+      declaration: Arche.Drills.Items.WhatIsLeft.who_fixes_the_element
+      scope: 'For the positive real c with c⁴ = 2, each of the four descriptions belongs to exactly one automorphism; the
+        second and the third fix ic², and the first and the fourth do not. The explanation is proved too: what happens to
+        c², that ic² stays exactly if none or both of i and c² change their sign, that four of the eight automorphisms fix
+        ic², and ic² = i√2.'
+- name: degree
+  title: How far can the degree fall?
+  show: 3
+  place: after the example without enough symmetry
+  note: '*Is the extension Galois?* If it is, find the common part of the two fields, and the degree over it is the answer.
+    If it is not, look at the factors of the minimal polynomial over the new base.'
+  items:
+  - id: dev.fld.symmetry.larger-base.what-is-left/degree-over-the-new-base
+    marks: {purpose: degree-from-the-intersection, capability: apply, about: [fld.symmetry.larger-base], needs: [], world: complex
+        numbers, load: 2, belief: Over a larger base the degree always becomes smaller.}
+    form: numbers
+    question: Let $L=\mathbb{Q}(\sqrt[3]2,\omega)$ with $\omega=e^{2\pi i/3}$, a Galois extension of $\mathbb{Q}$ of degree
+      $6$. What is $[LE:E]$, where $LE$ is the smallest field in $\mathbb{C}$ that contains $L$ and $E$?
+    rows:
+    - $E=\mathbb{R}$
+    - $E=\mathbb{Q}(\sqrt{-3})$
+    - $E=\mathbb{Q}(\sqrt2)$
+    answer:
+    - 2
+    - 3
+    - 6
+    explanation: As $L/\mathbb{Q}$ is Galois, $[LE:E]=[L:L\cap E]$. $L\cap\mathbb{R}=\mathbb{Q}(\sqrt[3]2)$ has degree $3$,
+      so $6:3=2$ remains. $E=\mathbb{Q}(\sqrt{-3})$ is $\mathbb{Q}(\omega)$ and lies in $L$, so $6:2=3$ remains. $\sqrt2$
+      is not in $L$, for the only field of degree $2$ in $L$ is $\mathbb{Q}(\omega)$. So here $L\cap E=\mathbb{Q}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsLeft.lean
+      declaration: Arche.Drills.Items.WhatIsLeft.degree_over_the_new_base
+      scope: 'Inside ℂ, with ∛2 as the real number c with c³ = 2, the three degrees are 2, 3 and 6. The question and the
+        explanation are proved too: L is Galois of degree 6 over ℚ, L ∩ ℝ = ℚ(∛2) has the degree 3, ℚ(√−3) = ℚ(ω) lies in
+        L and is its only subfield of degree 2, √2 is not in L, and L ∩ ℚ(√2) = ℚ.'
+  - id: dev.fld.symmetry.larger-base.what-is-left/which-degrees-can-occur
+    marks: {purpose: degree-divides, capability: apply, about: [fld.symmetry.larger-base], needs: [], world: any fields,
+      load: 1, belief: Any number up to the degree can occur.}
+    form: choice
+    many: true
+    question: Let $L/K$ be a Galois extension of degree $15$, and $E$ an extension of $K$, both in one field, and $LE$ the
+      smallest field in it that contains both. Which numbers can $[LE:E]$ be?
+    options:
+    - $1$
+    - $2$
+    - $3$
+    - $4$
+    - $15$
+    notes:
+    - ''
+    - What does it divide?
+    - ''
+    - What does it divide?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The number is $[L:L\cap E]$, a divisor of $15$. All divisors occur, for example if $K$ has $2$ elements,
+      $L$ has $2^{15}$, and $E$ is one of the fields with $2$, $2^3$, $2^5$ or $2^{15}$ elements in $L$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsLeft.lean
+      declaration: Arche.Drills.Items.WhatIsLeft.which_degrees_can_occur
+      scope: 'For all Galois extensions L/K of degree 15 and all E, [LE : E] = [L : L ∩ E] divides 15, so it is not 2 and
+        not 4; the numbers that occur are exactly 1, 3, 5 and 15. The example is proved too: if K has 2 and L has 2¹⁵ elements,
+        L/K is Galois of degree 15, L contains fields with 2, 2³, 2⁵ and 2¹⁵ elements, and over these the degree is 15,
+        5, 3 and 1.'
+  - id: dev.fld.symmetry.larger-base.what-is-left/divides-without-galois-fault
+    marks: {purpose: where-galois-is-used, capability: explain, about: [fld.symmetry.false-larger-base], needs: [], world: any
+        fields, load: 2, belief: A factor has a degree that divides the degree of the polynomial.}
+    form: fault
+    question: 'Let $L=K(a)$ have the finite degree $n$ over $K$, and let $E$ be an extension of $K$ in the same larger field,
+      and $LE$ the smallest field in it that contains both. Someone claims: *$[LE:E]$ divides $[L:K]$.* Which is the first
+      line that does not follow?'
+    lines:
+    - The minimal polynomial $m$ of $a$ over $K$ has degree $n$, and $LE=E(a)$.
+    - The minimal polynomial $m_1$ of $a$ over $E$ divides $m$.
+    - So the degree of $m_1$ divides the degree of $m$.
+    - The degree of $m_1$ is $[LE:E]$, and the degree of $m$ is $[L:K]$.
+    answer: 2
+    explanation: 'The degree of a factor is at most the degree of the polynomial, but it need not divide it: $X^3-2$ has
+      a factor of degree $2$ over $\mathbb{Q}(\sqrt[3]2)$. With $a=e^{2\pi i/3}\sqrt[3]2$ and $E=\mathbb{Q}(\sqrt[3]2)$
+      one gets $[LE:E]=2$ and $[L:\mathbb{Q}]=3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsLeft.lean
+      declaration: Arche.Drills.Items.WhatIsLeft.divides_without_galois_fault
+      scope: 'For all fields the lines 1, 2 and 4 are true. Line 3 does not follow: for a = ω∛2 and E = ℚ(∛2) the degree
+        of m₁ is 2 and the degree of m is 3, so the claim [LE : E] divides [L : K] is false as well. Also proved: the degree
+        of m₁ is at most that of m, and X³ − 2 has a factor of degree 2 over ℚ(∛2).'
+- name: pairs
+  title: Do they agree?
+  show: 3
+  place: after the comparison with two remainders
+  note: '*What do both see?* Find what the two fields, or the two remainders, have in common. Then compare only there. The
+    number of pairs that agree is the product of the two numbers, divided by the number of possibilities on the common part.'
+  items:
+  - id: dev.fld.symmetry.larger-base.what-is-left/which-pairs-fit
+    marks: {purpose: pairs-that-agree, capability: apply, about: [fld.symmetry.product], needs: [], world: real numbers,
+      load: 2, belief: Any two automorphisms fit together.}
+    form: choice
+    many: true
+    question: Let $L_1=\mathbb{Q}(\sqrt2,\sqrt3)$ and $L_2=\mathbb{Q}(\sqrt5,\sqrt6)$. Each pair consists of an automorphism
+      of $L_1$ and one of $L_2$. Which pairs come from an automorphism of $\mathbb{Q}(\sqrt2,\sqrt3,\sqrt5)$?
+    options:
+    - $\sqrt2\mapsto-\sqrt2,\ \sqrt3\mapsto\sqrt3$, and $\sqrt5\mapsto\sqrt5,\ \sqrt6\mapsto-\sqrt6$
+    - $\sqrt2\mapsto-\sqrt2,\ \sqrt3\mapsto-\sqrt3$, and $\sqrt5\mapsto-\sqrt5,\ \sqrt6\mapsto\sqrt6$
+    - $\sqrt2\mapsto\sqrt2,\ \sqrt3\mapsto-\sqrt3$, and $\sqrt5\mapsto-\sqrt5,\ \sqrt6\mapsto\sqrt6$
+    notes:
+    - ''
+    - ''
+    - What does the first one do with $\sqrt2\cdot\sqrt3$?
+    answer:
+    - 0
+    - 1
+    explanation: Both fields contain $\sqrt6=\sqrt2\sqrt3$, and what they share is $\mathbb{Q}(\sqrt6)$. So the sign that
+      $L_2$ gives to $\sqrt6$ must be the product of the signs of $\sqrt2$ and $\sqrt3$, and this is the only condition.
+      The sign of $\sqrt5$ is free.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsLeft.lean
+      declaration: Arche.Drills.Items.WhatIsLeft.which_pairs_fit
+      scope: 'The automorphisms with the given signs exist and are unique, the first and the second pair come from an automorphism
+        of ℚ(√2, √3, √5), and the third does not; the real numbers are taken inside ℂ. The explanation is proved too: √6
+        = √2√3, the common part is ℚ(√6), and a pair comes from an automorphism exactly if the sign of √6 is the product
+        of the signs of √2 and √3, whatever the sign of √5 is.'
+  - id: dev.fld.symmetry.larger-base.what-is-left/degree-of-two-together
+    marks: {purpose: count-the-pairs, capability: apply, about: [fld.symmetry.product], needs: [], world: complex numbers,
+      load: 2, belief: The numbers of automorphisms multiply.}
+    form: numbers
+    question: Let $L_1$ and $L_2$ be the given Galois extensions of $\mathbb{Q}$, with $\omega=e^{2\pi i/3}$. How many automorphisms
+      has $L_1L_2$, the smallest field in $\mathbb{C}$ that contains both?
+    rows:
+    - $\mathbb{Q}(i)$ and $\mathbb{Q}(\sqrt[3]2,\omega)$
+    - $\mathbb{Q}(\sqrt{-3})$ and $\mathbb{Q}(\sqrt[3]2,\omega)$
+    - $\mathbb{Q}(\sqrt2,i)$ and $\mathbb{Q}(\sqrt3,i)$
+    answer:
+    - 12
+    - 6
+    - 8
+    explanation: In the first line the fields share only $\mathbb{Q}$, so $2\cdot6=12$. In the second $L_1=\mathbb{Q}(\omega)$
+      lies in $L_2$, so $L_1L_2=L_2$. In the third both contain $i$, and they share $\mathbb{Q}(i)$, so $4\cdot4:2=8$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsLeft.lean
+      declaration: Arche.Drills.Items.WhatIsLeft.degree_of_two_together
+      scope: 'L₁L₂ has 12, 6 and 8 automorphisms, inside ℂ and with ∛2 as the real number c with c³ = 2. The question and
+        the explanation are proved too: all the fields are Galois over ℚ, the common part is ℚ in the first line and ℚ(i)
+        in the third, in the second line L₁ = ℚ(ω) lies in L₂, and the rule: the number for L₁L₂ times the degree of L₁
+        ∩ L₂ is the product of the numbers for L₁ and L₂.'
+  - id: dev.fld.symmetry.larger-base.what-is-left/two-remainders
+    marks: {purpose: pairs-of-remainders, capability: apply, about: [fld.symmetry.product], needs: [], world: whole numbers,
+      load: 2, belief: All pairs of remainders occur.}
+    form: numbers
+    question: An integer leaves the remainder $r$ on division by $6$ and $s$ on division by $10$.
+    rows:
+    - How many pairs $(r,s)$ occur?
+    - What is the smallest number $\ge0$ with $r=5$ and $s=9$?
+    answer:
+    - 30
+    - 29
+    explanation: Both remainders show whether the number is odd, so $r-s$ must be even. That leaves $\frac{6\cdot10}2=30$
+      pairs, and all occur, one for each remainder modulo $30$. For $r=5$, $s=9$ the number $-1$ will do, and so $29$, the
+      smallest one that is not negative.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsLeft.lean
+      declaration: Arche.Drills.Items.WhatIsLeft.two_remainders
+      scope: 'Exactly 30 pairs of remainders occur, and 29 is the smallest number ≥ 0 with r = 5 and s = 9. The explanation
+        is proved too: r − s is always even, every pair of possible remainders with this property occurs, two integers have
+        the same pair exactly if they have the same remainder modulo 30, and −1 has the remainders 5 and 9.'

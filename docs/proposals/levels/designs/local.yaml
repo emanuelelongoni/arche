@@ -1,0 +1,206 @@
+title: What one point knows
+question: What does a single point know about its surroundings?
+answer: >-
+  A module over a commutative ring can be looked at in four ways, at a point, near a point, on a neighbourhood of a point, and everywhere. That given elements are equal, that a given submodule lies in another, or that a given map is injective or surjective holds everywhere as soon as it holds near each point. For a finitely generated module a calculation at one point, in a vector space, tells how many generators are enough near the point and even on a neighbourhood. But the point does not know how the pieces are put together. A strip that is twisted once looks near every point like one that is not.
+belongs: >-
+  A reading belongs if it compares what a module, a matrix or a ring is at one prime ideal with what it is around this point or altogether. The points themselves and their topology belong with the space of primes. Modules that are free near every point are met here for the first time, no more. What measures the failure to be free belongs with $K_0$, and ideals of Dedekind domains have an inquiry of their own.
+readings:
+  - id: which-properties-can-checked-at
+    question: What may be checked near each point?
+    role: spine
+    answer: >-
+      Equalities, inclusions and exactness between things that are already given. That an element is zero, that a map is injective or surjective, that a sequence is exact and that a fraction lies in the ring can all be checked near each maximal ideal. That two modules are isomorphic, or that a module is finitely generated, need not follow from what holds near each point. There the pieces need not come from one map, or from finitely many elements.
+    opening: >-
+      Take all fractions whose denominator in lowest terms is not divisible by the square of a prime number, like $\frac56$, but not $\frac14$. Sums stay of this kind. Near the prime number $5$ one may divide by every number that $5$ does not divide. Then $\frac15$ alone generates all of them. For example $\frac56$ is $\frac{25}6$ times $\frac15$. The same is true near every prime number $p$, with $\frac1p$. So near every prime number this group looks like the integers. Is it the group of integers in disguise? And if not, which properties may one check near each point?
+    able:
+      - decide for a property of modules or rings whether it can be checked near each point, with a proof or a counterexample
+      - calculate the localisations of a group like $\mathbb Z/12$ or of a group of fractions
+      - prove an inclusion of ideals or submodules one maximal ideal at a time
+    needs:
+      ideal-points/what-is-seen-near-a-point: The local ring at a prime ideal, and why an element of the ring is zero if it is zero near every maximal ideal.
+      ring-actions/what-one-element-generates: Modules, submodules and quotients.
+    helps:
+      ideal-points/what-does-a-fraction-need: The same rule for the equality of fractions, now with elements of a module as numerators.
+    atoms: [ring.comm.fractions-exact, ring.comm.local-zero, ring.near.exact, ring.near.intersection]
+    shows:
+      terms: [ring.comm.fractions]
+      proofs: [ring.comm.fractions-exact.proof, ring.comm.local-zero.proof, ring.near.exact.proof, ring.near.intersection.proof]
+      examples: [ring.near.eg-squarefree]
+      refutes: [ring.near.false-noetherian]
+    leaves:
+      ring.comm.fraction-ideals: The ideals of a ring of fractions. Known from the page on what is seen near a point.
+      ring.localisation.domain: In a domain, fractions with nonzero denominators are compared by cross products alone. A line.
+      ring.localisation.fractions: With all nonzero denominators one gets the field of fractions. A line.
+      ring.localisation.negatives: Zero and negatives of fractions. An exercise in the notation.
+      ring.localisation.identity: The fraction of a denominator by itself is $1$. An exercise in the notation.
+      ring.localisation.prime: The local ring at a prime ideal once more.
+      ring.fractions.inclusion: A domain lies in its field of fractions. Used in the text without proof.
+      ring.fractions.integers: The fractions of integers are the rational numbers. An example that everybody knows.
+      ring.fractions.gaussian: The fractions of Gaussian integers, an example for a drill.
+      ring.fractions.polynomials: The fractions of polynomials, an example for a drill.
+      ring.fractions.reduced: All names of one fraction of integers. A drill.
+      ring.fractions.scale: A common factor of numerator and denominator cancels. A line.
+      ring.forced.pairs: Fractions in a domain agree if the cross products do. A line.
+      ring.forced.denominators: Used without mention.
+      ring.forced.embedding: A map into a field that extends to the fractions does so in one way only. A line.
+      ring.forced.extension: A map from a domain to a field extends to the fractions exactly if it sends no element but $0$ to $0$. A line.
+      mod.exact.flat: Modules that keep all exact sequences. They belong to the inquiry on exact sequences.
+    leads:
+      local/when-generators-at-one-point: One generator near every point was not enough here, since infinitely many denominators were needed. What if the module is finitely generated?
+      sheaves/where-surjectivity-lost: For modules a map that is onto near every point is onto. For sheaves this fails for the functions on the whole space.
+      integral/what-integral-element: Whether a domain contains all its integral fractions can be decided near each maximal ideal.
+    note: >-
+      The wrong turn is that $M$ and $N$ are isomorphic if $M_P\cong N_P$ for all $P$. Let the reader try to prove it like the known theorem on zero elements, by collecting the denominators that do the work. But no map from $M$ to $N$ is given that induces all these isomorphisms. The group of the opening is the counterexample, and for a given map the proof runs. It also has to be said that the word or is not checked in this way. In $\mathbb Z/6$ the statement that $2$ is zero or $3$ is zero holds near both points and is false. Say in a line what exact means, namely that the image of one map is the kernel of the next. The proof that teaches most is that of ring.comm.fractions-exact, three lines in which a factor that spoils an equation is moved into the denominator. An earlier page proved part (a) of ring.comm.local-zero for elements of the ring. The same proof works for an element of a module, and with the exactness of fractions parts (b) and (c) follow. In ring.near.intersection prove (a), with the fact that every proper ideal lies in a maximal ideal, and leave (b) to the reader who knows integral elements. The refuted claim comes near the end, as a second property that fails. In the ring of all sequences of zeros and ones each local ring has two elements, and yet an ideal needs infinitely many generators. The last page of the inquiry uses it again. The picture is the line of primes with a short copy of the integers near $p$ over each $p$, each with its own generator $\frac1p$. No single element meets all of them. Close with x.ring.near.true-or-false.
+
+  - id: when-generators-at-one-point
+    question: When do generators at one point generate?
+    role: spine
+    answer: >-
+      When the module is finitely generated and the ring has only one maximal ideal $\mathfrak m$. Then elements generate the module as soon as their classes span the vector space $M/\mathfrak mM$. So the least number of generators is a dimension. If the module is not finitely generated, this vector space can be $0$ although the module is not.
+    opening: >-
+      Fill a table with $100$ rows and $100$ columns with whole numbers, odd on the diagonal and even everywhere else, as you like. Read it as $100$ equations with $100$ unknowns and with any whole numbers on the right. There is always exactly one solution, and all its denominators are odd. Nobody has looked at the numbers. Why can one be sure? It is enough to know the columns at one point, the prime number $2$, where they are a basis.
+    able:
+      - find the least number of generators of a module over a ring with one maximal ideal
+      - show that a module is not finitely generated
+      - decide with a calculation in a field whether a map between finitely generated modules is surjective, over a ring with one maximal ideal
+    needs:
+      local/which-properties-can-checked-at: Modules of fractions.
+      ideal-points/what-is-seen-near-a-point: The ring $R_P$ has exactly one maximal ideal.
+      ring-actions/what-one-element-generates: The quotient $M/IM$ is a module over $R/I$. For a maximal ideal it is a vector space.
+      determinant/what-without-division: A matrix over a ring can be inverted exactly if its determinant is a unit.
+      spectrum/which-functions-vanish-everywhere: Prime and maximal ideals as places where a function can be zero.
+    helps:
+      basis/when-family-give-every-vector: In a vector space a system from which nothing can be left out is a basis.
+    atoms: [ring.comm.nakayama, ring.jacobson.units, ring.local.criteria, ring.near.minimal-generators, ring.near.germ-generators]
+    shows:
+      terms: [ring.jacobson]
+      proofs: [ring.comm.nakayama.proof-by-fewest-generators, ring.near.minimal-generators.proof, ring.near.germ-generators.proof]
+      refutes: [ring.comm.false-nakayama]
+    leaves:
+      ring.local.germs: Germs of continuous functions form a ring with one maximal ideal. A line in the example.
+      ring.local.nonunits: The elements without an inverse form an ideal exactly in a local ring. One of the tests in ring.local.criteria.
+      ring.maximal.nonunits: An element without an inverse lies in a maximal ideal. A line.
+      ring.jacobson.lift-unit: An element is a unit if it is one modulo the elements that lie in all maximal ideals. A drill.
+      ring.jacobson.factor: A case of the last one. A drill.
+      ring.jacobson.quotient: Dividing by the elements in all maximal ideals once is enough. A sentence.
+      ring.jacobson.strong: On mutual divisors that differ by a unit. It has no part here.
+    leads:
+      local/how-far-does-a-point-see: The table was calculated modulo $2$, and the solution is one in rational numbers. How far does what is seen at a point reach?
+      derivative-first/what-rules: For smooth functions the class of $f-f(0)$ in $\mathfrak m/\mathfrak m^2$ is the derivative at $0$ times the class of $x$. So this quotient is what a function keeps of its slope.
+      noetherian/what-finite-generation-give: The step that goes wrong without finitely many generators is a reason to study rings in which every submodule of a finitely generated module is finitely generated too.
+    note: >-
+      Modulo $2$ the table of the opening is the identity matrix, so its determinant is odd and a unit among the fractions with odd denominators. Do this first, with determinants, and say that it settles the case of a square matrix only. Then ask what remains true if there are more columns than needed, where a square part has to be chosen first, and for a module without a basis, where there is no matrix at hand. The wrong turn is that something is $0$ if it is $0$ modulo $\mathfrak m$. For $M=\mathfrak mM$ among the fractions with odd denominators one writes $x=2y$, $y=2z$ and never comes to an end. For the group $\mathbb Q$ there is no end, since $\mathbb Q=2\mathbb Q$. With finitely many generators the last one is a combination of all, itself included, and can be solved for, because $1-a$ is a unit for $a\in\mathfrak m$. This is the proof by fewest generators. State the lemma for an ideal inside all maximal ideals, and use it for one maximal ideal. The germs come last, after a line that says what a germ is. The square root shows why the continuous functions that vanish at $0$ have no finite set of generators. The integral shows that $x$ generates the smooth ones. It uses differentiation under the integral, which is named as a fact, and this part may be folded. The picture is a bundle of sticks with its shadow, and a basis of the shadow is lifted. Close with x.ring.near.counting-generators.
+
+  - id: how-far-does-a-point-see
+    question: What can a calculation modulo $2$ say about real numbers?
+    role: spine
+    answer: >-
+      If elements span a finitely generated module at one point, then they generate it on a whole neighbourhood, and there is a function whose zeros are all that has to be avoided. So around a point one never needs more generators than at the point, and the rank of a matrix there is never smaller. A calculation modulo one prime number therefore tells something about the rational and the real numbers. A determinant that is odd is not zero there either.
+    opening: >-
+      A matrix with a hundred rows and a hundred columns of whole numbers has the rank $40$ modulo $2$, the rank $42$ modulo $3$ and the rank $39$ modulo $5$. What is its rank over the real numbers? Nobody has shown us the matrix. But every number below $42$ is excluded. Is $50$ possible? And what if one went on and calculated the rank modulo all prime numbers?
+    able:
+      - find for given elements of $R^m$ and a given prime ideal a function outside whose zeros they generate
+      - find all prime numbers at which the rank of an integer matrix drops
+      - prove a statement about rational or real numbers with a calculation modulo one prime number
+    needs:
+      local/when-generators-at-one-point: Generators over a local ring are found modulo its maximal ideal.
+      rank/how-rank-seen-without-choosing: The rank as the size of the largest square part whose determinant is not zero.
+      spectrum/what-open-sets-mean: The sets $D(f)$, and that every prime of the integers touches $\{0\}$.
+    helps:
+      determinant/what-without-division: Determinants of matrices with entries in a ring.
+    atoms: [ring.near.spread, ring.near.rank]
+    shows:
+      proofs: [ring.near.spread.proof, ring.near.rank.proof]
+    leaves:
+      ring.comm.determinant-trick: Its part (b) gives such a function for a maximal ideal without fractions. A margin note.
+    leads:
+      local/one-generator-everywhere: Suppose that one generator is enough near every point. Is one enough for all points together?
+      schemes/what-operatornamespecmathbbz-know-about-primes: A rank drops at finitely many prime numbers, those that divide all minors of the largest size that are not zero. In the same way finitely many prime numbers ramify in a number field, those that divide its discriminant.
+    note: >-
+      Begin with the vectors $(3,1)$ and $(1,2)$. They are independent modulo $2$, so the determinant $5$ is odd, so they are independent over $\mathbb Q$ and modulo every prime number except $5$. What holds at $2$ holds at $\{0\}$. What holds at $\{0\}$ holds at all but finitely many prime numbers, and the determinant says at which it fails. For matrices of every shape the reader proves this alone, since a minor that is not zero at a point is not zero around it. That answers the opening. The rank over the real numbers is the largest of the ranks modulo prime numbers, and it occurs modulo all but finitely many. $50$ is possible. It is worth a line that the real numbers do not enter, since a determinant of integers is the same integer there. A drill is to find the prime numbers at which $(2,0)$, $(0,3)$ and $(1,1)$ fail to generate $\mathbb Z^2$. The minors are $6$, $2$ and $-3$, and there are none. Then come modules without a matrix, and two words are fixed. Near $P$ means in the ring of fractions $R_P$, and on a neighbourhood means after inverting one $f\notin P$. The wrong turn is that a module that is $0$ near $P$ is $0$ on a neighbourhood. Each element is killed by some $s\notin P$, but another element may need another one. For the direct sum of all $\mathbb Z/p$ and the point $\{0\}$ no single integer does. With finitely many generators one multiplies the finitely many $s$. The proof of ring.near.spread is this step, applied to $M$ modulo the given elements, after Nakayama's lemma has led from the point $P$ to the ring $R_P$. Join the two theorems by the line that for $M=R^m/\operatorname{im}A$ the dimension at $P$ is $m$ minus the rank of $A$ at $P$. So generators can only become more at special points because the rank can only become smaller there. The matrices of continuous functions are a case of the theorem on ranks, with the points of the space as prime ideals, and the page on rank has it already. The picture is the line of primes with a bar over each point for the number of generators of $\mathbb Z^2/\langle(3,1),(1,2)\rangle$, $1$ at $5$ and $0$ elsewhere. The margin has a second way for maximal ideals, the determinant trick. For these two vectors it promises a multiple of $5$ of the form $1-a$ with $a\in P$. At the prime $2$ this can be $5=1-(-4)$. At the prime $3$ it can be $-5=1-6$, but also $10=1-(-9)$, which avoids more than necessary. Close with x.ring.near.stones. Its thirteen weights were met on the page about rank, where they were halved again and again. Now one look modulo $2$ is enough, and the reader compares the two proofs. The seven stones show what the groups of equal size are for.
+
+  - id: one-generator-everywhere
+    question: If one generator is enough near every point, is one enough?
+    role: spine
+    answer: >-
+      No. The pieces can be put together with a twist. A matrix with two rows, trace $1$ and determinant $0$ describes the simplest case, for the numbers $a+b\sqrt{-5}$ as well as for the functions on a circle. If the ring has unique factorisation, this twist cannot occur.
+    opening: >-
+      Take all sums of multiples of $2$ and of $1+\sqrt{-5}$, with multipliers $a+b\sqrt{-5}$. Where one may divide by $2$, the number $2$ alone generates them. Where one may divide by $3$, the number $1+\sqrt{-5}$ does, since $2=\frac13(1+\sqrt{-5})(1-\sqrt{-5})$. And no point is left out, because $3-2=1$. So one generator is enough near every point, and altogether there are only two. The group of fractions on the first page needed infinitely many. Can one replace these two by one?
+    able:
+      - find for an ideal with two generators the pieces on which one is enough
+      - make examples of such ideals from the equations $a+d=1$ and $ad=bc$
+      - show with a norm or with a change of sign that one generator is not enough
+    needs:
+      local/how-far-does-a-point-see: What generates at a point generates on a neighbourhood.
+      unique-factorisation/when-greatest-common-divisor-exist: Greatest common divisors in a ring with unique factorisation, and why a function made of sine and cosine cannot change its sign exactly once around the circle.
+      unique-factorisation/what-prime-what-only-irreducible: The functions made of sine and cosine form a domain.
+    helps:
+      spectrum/what-can-be-glued: Elements that agree on the overlaps can be glued. Generators that differ by a unit cannot always.
+      whole-numbers/what-norm-and-trace-tell: The norm $u^2+5v^2$ of $u+v\sqrt{-5}$, and why it respects products.
+      unique-factorisation/what-stands-for-missing-divisor: An ideal of functions on the circle that stands for a zero no single function has alone.
+    atoms: [ring.near.trace-one, ring.near.twisted-circle, ring.near.factorial-untwists]
+    shows:
+      proofs: [ring.near.trace-one.proof, ring.near.twisted-circle.proof, ring.near.factorial-untwists.proof]
+      examples: [ring.projective.eg-minus-five]
+    leads:
+      local/how-many-more-generators: Two generators were enough in both examples. Is this an accident?
+      bundles/what-clutching-map-glue: The lines at half the angle form the Möbius strip over the circle, and one twist more gives the untwisted strip again. For complex lines over the sphere every integer gives another bundle.
+    note: >-
+      The wrong turn is to glue the two generators to one. On the overlap of the two pieces they differ by the factor $\frac12(1+\sqrt{-5})$, which is a unit there. Gluing needs generators that agree, and this factor would have to be divided between units of the two pieces. That $I$ has no single generator is shown with the norm. The norm of a generator divides $4$ and $6$, so it is $1$ or $2$. It is not $2$, since $u^2+5v^2=2$ has no solution. It is not $1$, since in $I$ the numbers $u$ and $v$ are both even or both odd, and so $I$ is not everything. Then comes the matrix that contains both examples. Multiply its square out, for two rows it is short. From ring.projective.eg-minus-five take only the matrix, whose first row $-2$, $1-\sqrt{-5}$ generates $I$ as well, and leave classes of ideals aside. Say also that this matrix does not become diagonal over the ring, in any basis. The diagonal would have the entries $1$ and $0$, and the image would have a basis of one element, so $I$ would have one generator. The last page of the inquiry needs this. The proof on the circle is the one that teaches most. The reader knows from an earlier page that a function cannot change its sign exactly once on a walk around the circle. New is that a generator of $(1+\cos t,\sin t)$ would have to do so. Last the theorem on unique factorisation, a proof of a few lines. If $a'$ and $b'$ have no common factor and $b'$ divides $a'd$, then $b'$ divides $d$, as the exponents show. So $2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$ and $(1+x)(1-x)=y^2$ are the twist, seen by someone who factors. The picture has the Möbius strip over the circle, and beside it the two pieces $D(2)$ and $D(3)$ with the gluing factor written on the overlap. Close with x.ring.near.untwist. That all ideals of the ring on the circle are known is ring.circle.ideals, which the text names and does not use.
+
+  - id: how-many-more-generators
+    question: How many generators does an ideal need if one is enough near every point?
+    role: tangent
+    answer: >-
+      At most two, if the ideal is finitely generated and has an element that lies in only finitely many maximal ideals. Every such element may be taken as the first one. If a ring has only finitely many maximal ideals, then for a finitely generated module as many generators as are enough at each of them are enough altogether. After division by the first generator one is in this case.
+    opening: >-
+      In the ring of the numbers $a+b\sqrt{-5}$ with whole $a$ and $b$ the ideal $(2,1+\sqrt{-5})$ needs two generators. A game is played with it. You name any element of the ideal except $0$, and I name one more, so that yours and mine together generate the ideal. For $1000$ I say $1+\sqrt{-5}$. For $6$ this does not do, because $6$ is a multiple of $1+\sqrt{-5}$. Do I always have an answer?
+    able:
+      - find a second generator for a given element of an ideal like $(2,1+\sqrt{-5})$
+      - construct generators from prescribed values at finitely many maximal ideals
+    needs:
+      local/one-generator-everywhere: Ideals that have one generator near every point and not altogether.
+      local/when-generators-at-one-point: Nakayama's lemma for an ideal inside all maximal ideals.
+      split-ring/many-ideals: Values at finitely many maximal ideals can be prescribed.
+      local/which-properties-can-checked-at: Quotients can be formed before or after passing to fractions.
+    atoms: [ring.near.finitely-many-points, ring.near.one-and-a-half, ring.crt.family]
+    shows:
+      proofs: [ring.near.finitely-many-points.proof, ring.near.one-and-a-half.proof]
+    leads:
+      dedekind/what-modules-over-such-ring: There each ideal other than $0$ satisfies the condition, for each of its elements other than $0$.
+      k0/what-measures-failure-to-be-free: How many ideals of this kind are there, if one does not distinguish those that differ by a factor?
+    note: >-
+      The wrong turn is to complete $6$ with the element that comes to mind. But $6$ is a multiple of $1+\sqrt{-5}$, so the two generate too little. The second element has to generate $I$ modulo $6$ at each maximal ideal that contains $6$. Only finitely many contain a given number other than $0$, because modulo this number the ring is finite. There are three, $(2,1+\sqrt{-5})$, $(3,1+\sqrt{-5})$ and $(3,1-\sqrt{-5})$, and at the second $1+\sqrt{-5}$ fails. What is right at one of them has to be combined with what is right at the others, and for this one has elements that are $1$ at one point and $0$ at the others. The picture shows the points at which $6$ is zero as three pins. At each pin stands the line $I/PI$, and the element must meet it outside $0$. For Dedekind domains the theorem is ring.valuations.two-generators, proved there by factoring ideals. Close with x.ring.near.complete-the-pair, where the reader wins the game against $6$ and then against every even integer other than $0$. The page itself does not give the answer for $6$.
+
+  - id: free-near-every-point
+    question: What can a matrix with $E^2=E$ look like?
+    role: spine
+    answer: >-
+      Around every point it is diagonal with ones and zeros, in a suitable basis. So its rank is constant on a neighbourhood of each point, and one determinant shows where the rank has which value. If the rank does change, the ring is a product. Over the whole ring the matrix need not become diagonal. The modules that are isomorphic to such images are called the finitely generated projective modules, and they are exactly the modules that have a finite basis on each of finitely many pieces that cover everything.
+    opening: >-
+      On a clock with six hours the matrix $(3)$ with one entry is equal to its square, since $3\cdot3=9=3$. Is its rank $0$ or $1$? Modulo $2$ it is $1$, and modulo $3$ it is $0$. If a diagonal matrix $E$ has $r$ entries $1$ and the others $0$, then $\det(1+(T-1)E)=T^r$. Here one gets $1+(T-1)3=4+3T$, which is $T$ modulo $2$ and $1$ modulo $3$. So one formula knows both ranks. The two examples of the page on twisted ideals came from such matrices too. What do they all have in common?
+    able:
+      - make a matrix with $E^2=E$ diagonal on a neighbourhood of a given point
+      - find the ranks of such a matrix over $\mathbb Z/n$ from one determinant
+      - show by a jump of the rank that a module which is free near every point is not free on finitely many pieces
+    needs:
+      local/how-far-does-a-point-see: A determinant that is not zero at a point is not zero on a neighbourhood.
+      local/one-generator-everywhere: Two such matrices that are not diagonal over the whole ring.
+      local/which-properties-can-checked-at: Kernels, images and quotients can be formed before or after passing to fractions, and the ring of sequences of zeros and ones.
+      determinant/what-without-division: A matrix whose determinant is a unit can be inverted.
+      sequences/a-way-back: A surjection with a way back splits off a direct summand, and one onto a module with a basis always has a way back.
+      split-ring/idempotent: An element with $e^2=e$ divides the ring into a product.
+      spectrum/what-can-be-glued: If pieces cover everything, then finitely many of them do, and a combination of their denominators, or of powers of these, is $1$.
+      ring-actions/what-ring-has-a-basis: A linear map may be prescribed on generators if it respects the relations.
+    helps:
+      connected/what-map-two-colours-detect: If the space of primes is in one piece, the rank is the same at every point, like any function that is constant near each point of such a space.
+    atoms: [ring.near.idempotent, ring.near.rank-idempotents, ring.near.projective, mod.exact.projective]
+    shows:
+      proofs: [ring.near.idempotent.proof, ring.near.rank-idempotents.proof, ring.near.projective.proof]
+      refutes: [ring.near.false-pointwise]
+    leads:
+      k0/which-projective-modules-not-free: How far are these modules from having a basis?
+      k0/when-vector-bundle-module: For the ring of continuous functions on a compact Hausdorff space, these modules are the same as the vector bundles.
+      schemes/what-affine-scheme: The pieces $D(f)$ with the rings $R_f$ make the primes of a ring into a space with functions.
+    note: >-
+      First say that $v=Ev+(v-Ev)$. A vector in both images is fixed by $E$ and sent to $0$ by it, so it is $0$. So over every ring the space $R^n$ is the direct sum of the image of $E$ and the image of $1-E$. Over a field both have bases, and $E$ is diagonal. Over a ring the image need not have a basis, as the matrix with $\sqrt{-5}$ showed. What about a neighbourhood of a point? The wrong turn is in the proof. Take the matrix with the rows $-2$, $1-\sqrt{-5}$ and $-1-\sqrt{-5}$, $3$ at the point $(2,1+\sqrt{-5})$. There it is diagonal with $0$ and $1$. Lift the two basis vectors to the ring as $(0,1)$ and $(1,0)$. They are a basis, but $E(0,1)=(1-\sqrt{-5},3)$ is not $(0,1)$. The equations held only at the point. The repair is one stroke. Replace $v$ by $Ev$ for the vectors of the image and by $v-Ev$ for those of the kernel. At $P$ nothing changes, and now the equations hold everywhere. Here one gets $(1-\sqrt{-5},3)$ and $(3,1+\sqrt{-5})$ with the determinant $-3$, so $E$ is diagonal wherever one may divide by $3$. A drill does the same where one may divide by $2$. The determinant $\det(1+(T-1)E)$ is the surprise of the page. Let the reader multiply two of the matrices $1+(T-1)E$ and $1+(S-1)E$ first. That determinants respect products over every commutative ring is quoted. A finitely generated projective module is, on this page, one that is isomorphic to the image of such a matrix, which is the same as a direct summand of some $R^n$. The other descriptions in mod.exact.projective are named in one sentence with a link and are not used. That such modules have a basis over a ring with one maximal ideal is one sentence after the first theorem. In ring.near.projective prove that these modules are free on finitely many pieces. The other direction is long and may be folded, with a sentence on its new step, in which a map given on one piece is multiplied by a power of $f$ until it is defined everywhere. The refuted claim brings back the sequences of zeros and ones from the first page. Let the reader guess first, and then see the rank jump at points as near to $P$ as one likes, as the remark at the end of the witness says. Near each point and on finitely many pieces are different things, and this is the whole inquiry once more. The picture has the prime numbers $2$, $3$ and $5$ of $\mathbb Z/30$ with bars of the heights $0$, $1$ and $2$ for the rank. Close with x.ring.near.rank-modulo-thirty.

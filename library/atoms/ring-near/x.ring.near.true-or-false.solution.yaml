@@ -1,0 +1,51 @@
+id: x.ring.near.true-or-false.solution
+kind: solution
+cluster: ring-near
+status: draft
+title: Two that pass, and two that do not
+gist: That there are no nilpotent elements and that one submodule lies in another can be checked near each maximal
+  ideal. That one generator is enough, or that a module is finite, cannot.
+body: |-
+  *The argument*
+
+  *Step 1.* (a) is true. Let $a^n=0$ in $R$. In each $R_P$ the element $\frac a1$ is nilpotent, so it is $0$. By [[ring.comm.local-zero]] $a=0$.
+
+  *Step 2.* (b) is false. The group in [[ring.near.eg-squarefree]] has one generator near every prime number, and it is not even finitely generated.
+
+  *Step 3.* (c) is true. The submodules $N'$ and $N+N'$ of $M$ agree near every maximal ideal, because $(N+N')_P=N_P+N'_P=N'_P$. By [[ring.comm.local-zero]] they are equal, so $N\subseteq N'$.
+
+  *Step 4.* (d) is false. Let $M$ be the direct sum of the groups $\mathbb Z/p$ over all prime numbers $p$. On $\mathbb Z/q$ with $q\ne p$ the number $q$ is $0$ and becomes invertible in $\mathbb Z_{(p)}$. So $M_{(p)}\cong\mathbb Z/p$ is finite for every $p$, and $M$ is infinite. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.near.true-or-false
+requires:
+- atom: ring.comm.local-zero
+  capability: apply
+  reason: Zero elements and equal submodules are recognised locally.
+- atom: ring.near.eg-squarefree
+  capability: apply
+  reason: It has one generator near every prime number and none altogether.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) is true.
+  title: Nilpotent elements
+- id: s2
+  output: (b) is false.
+  title: One generator
+- id: s3
+  output: (c) is true.
+  title: Inclusion of submodules
+- id: s4
+  output: (d) is false.
+  title: Finite modules
+lean:
+  path: lean/Arche/Lessons/Next/N1Near/TrueOrFalse.lean
+  declaration: Arche.Lessons.Next.N1Near.TrueOrFalse.solution
+  scope: '(a) and (c) for every commutative ring, (b) and (d) refuted over Z, with the routes of the prose: N''
+    and N + N'' agree near each P in (c), the group of ring.near.eg-squarefree in (b), and the direct sum of the
+    groups Z/p in (d), with an isomorphism of M_(p) with Z/p for every prime number p.'

@@ -1,0 +1,240 @@
+owner: dev.lin.pivot.lu.factorisation
+piles:
+- name: multipliers
+  title: Write down the steps
+  show: 1
+  place: after the definition of the two factors
+  note: '*Always the finished rows.* Subtract multiples of a row only after it has got its final form. Then each multiplier
+    goes to the place where it has made a zero.'
+  items:
+  - id: dev.lin.pivot.lu.factorisation/find-the-factors
+    marks:
+      purpose: find-the-factors
+      capability: apply
+      about:
+      - lin.pivot.lu
+      needs: []
+      world: matrices
+      load: 2
+      belief: The multipliers must be combined with each other before they are written down.
+    form: numbers
+    question: Write the matrix $A$ with the rows $(1, 2, 1)$, $(3, 7, 5)$, $(2, 6, 9)$ as $A = LU$. Here $L$ is lower triangular
+      with ones on the diagonal, and $U$ is upper triangular. Find these entries, where $l_{ij}$ and $u_{ij}$ stand in row
+      $i$ and column $j$.
+    rows:
+    - $l_{21}$
+    - $l_{31}$
+    - $l_{32}$
+    - $u_{33}$
+    answer:
+    - 3
+    - 2
+    - 2
+    - 3
+    explanation: Subtract $3$ times the first row from the second and $2$ times the first from the third. This leaves $(0,
+      1, 2)$ and $(0, 2, 7)$. Now subtract $2$ times the new second row from the third. This leaves $(0, 0, 3)$. So $L$
+      has the rows $(1, 0, 0)$, $(3, 1, 0)$, $(2, 2, 1)$, and $U$ has the rows $(1, 2, 1)$, $(0, 1, 2)$, $(0, 0, 3)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Factorisation.lean
+      declaration: Arche.Drills.Items.Factorisation.find_the_factors
+      scope: Over every field the matrix has exactly one factorisation LU, and in it the four entries are 3, 2, 2 and 3.
+        Also the whole of L and U, and the steps of the explanation.
+- name: corner-blocks
+  title: Look at the corners
+  show: 2
+  place: after the matrix with $t$
+  note: '*Before you begin.* For an invertible matrix, the determinants of the blocks in the upper left corner tell in advance
+    whether the elimination will stop, and at which step. They even tell the pivots.'
+  items:
+  - id: dev.lin.pivot.lu.factorisation/which-have-factors
+    marks:
+      purpose: test-the-corner-blocks
+      capability: apply
+      about:
+      - lin.pivot.lu-minors
+      needs: []
+      world: matrices
+      load: 2
+      belief: It is enough that the first entry is not zero.
+    form: choice
+    many: true
+    question: All these matrices over the rational numbers are invertible. Which of them can be written as $LU$, where $L$
+      is lower triangular with ones on the diagonal and $U$ is upper triangular?
+    options:
+    - $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 2 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 & 0 \\ 1 & 1 & 1 \\ 0 & 1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 0 & 0 \\ 1 & 3 & 0 \\ 4 & 5 & 6 \end{pmatrix}$
+    notes:
+    - ''
+    - What is the first pivot?
+    - What is the second pivot?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: An invertible matrix has such factors exactly when none of the determinants of its upper left blocks is
+      $0$. For the first matrix they are $1$ and $-2$, for the fourth $2$, $6$ and $36$. None is $0$, so these two have
+      factors. The second matrix begins with $0$. In the third the block with two rows and two columns has the determinant
+      $1 \cdot 1 - 1 \cdot 1 = 0$, although the matrix does not begin with $0$. So these two have none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Factorisation.lean
+      declaration: Arche.Drills.Items.Factorisation.which_have_factors
+      scope: 'All four matrices are invertible over the rational numbers. The first and the fourth have factors, the second
+        and the third have none. Also the determinants of the upper left blocks in the explanation, and the rule for invertible
+        matrices of every size over every field: there are factors exactly when none of these determinants is 0.'
+  - id: dev.lin.pivot.lu.factorisation/pivots-from-corners
+    marks:
+      purpose: pivots-from-the-corners
+      capability: apply
+      about:
+      - lin.pivot.lu-minors
+      needs: []
+      world: any
+      load: 2
+      belief: The determinants of the corner blocks are the pivots.
+    form: numbers
+    question: A matrix of rational numbers with three rows and three columns has the upper left blocks with $1$, $2$ and
+      $3$ rows and columns. Their determinants are $2$, $6$ and $-12$. One clears downwards, without exchanging rows and
+      without multiplying a row by a number. Which pivots appear?
+    rows:
+    - the first pivot
+    - the second pivot
+    - the third pivot
+    answer:
+    - 2
+    - 3
+    - -2
+    explanation: The steps do not change the determinants of the blocks. At the end the blocks are triangular, so the determinant
+      of the block with $k$ rows is the product of the first $k$ pivots. So the pivots are $2$, $6/2 = 3$ and $-12/6 = -2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Factorisation.lean
+      declaration: Arche.Drills.Items.Factorisation.pivots_from_corners
+      scope: For every matrix with these three determinants, over every field in which 6 is not 0, each way of clearing
+        downwards that ends in a triangular matrix gives the pivots 2, 3 and -2, and one can get there. Also, for every
+        size, that such steps change no determinant of an upper left block, and that at the end these determinants are the
+        products of the first pivots.
+- name: exchanges
+  title: Exchange and keep the record
+  show: 1
+  place: after the determinant from the pivots
+  note: '*A multiplier belongs to its row.* If two rows change places, the multipliers that stand in front of them go along.
+    The ones on the diagonal of $L$ stay where they are.'
+  items:
+  - id: dev.lin.pivot.lu.factorisation/record-after-an-exchange
+    marks:
+      purpose: record-after-an-exchange
+      capability: apply
+      about:
+      - lin.pivot.permuted-lu
+      needs: []
+      world: matrices
+      load: 3
+      belief: The multipliers stay where they were written.
+    form: numbers
+    question: Let $A$ have the rows $(1, 2, 1)$, $(2, 4, 5)$, $(3, 7, 4)$. Clear the first column downwards, exchange the
+      last two rows, and write the result as $PA = LU$ with ones on the diagonal of $L$. Here $P$ is the matrix that exchanges
+      the last two rows. Find these numbers, where $l_{ij}$ stands in row $i$ and column $j$ of $L$.
+    rows:
+    - $l_{21}$
+    - $l_{31}$
+    - $l_{32}$
+    - the determinant of $A$
+    answer:
+    - 3
+    - 2
+    - 0
+    - -3
+    explanation: The multipliers are $2$ for the second row and $3$ for the third, and what is left is $(0, 0, 3)$ and $(0,
+      1, 1)$. After the exchange $3$ stands above $2$. The matrix that is left has the rows $(1, 2, 1)$, $(0, 1, 1)$, $(0,
+      0, 3)$ and is already triangular, so $l_{32} = 0$. There was one exchange, so the determinant is $-(1 \cdot 1 \cdot
+      3) = -3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Factorisation.lean
+      declaration: Arche.Drills.Items.Factorisation.record_after_an_exchange
+      scope: Over every field PA has exactly one factorisation LU, with the entries 3, 2 and 0, and the determinant of A
+        is -3. Also the steps of the explanation, and that in every matrix with three rows the multipliers in front of the
+        last two rows change places with these rows.
+- name: how-many-ways
+  title: None, one, or many
+  show: 1
+  place: after the exact condition for uniqueness
+  note: '*Write the product out.* With two rows and two columns there are only four unknown entries. The first row of $LU$
+    is the first row of $U$. What remains free after that?'
+  items:
+  - id: dev.lin.pivot.lu.factorisation/more-than-one-way
+    marks:
+      purpose: how-many-factorisations
+      capability: recognise
+      about:
+      - lin.pivot.ldu-unique-iff
+      needs: []
+      world: matrices
+      load: 2
+      belief: If a matrix is not invertible, its factors are not unique.
+    form: choice
+    many: true
+    question: Which of these matrices over the rational numbers can be written in more than one way as $LU$, where $L$ is
+      lower triangular with ones on the diagonal and $U$ is upper triangular?
+    options:
+    - $\begin{pmatrix} 0 & 1 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$
+    notes:
+    - ''
+    - What does the first column say about $L$?
+    - Can the first column come out right?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'Let $x$ be the entry of $L$ below the diagonal. If the first column of the matrix is zero, $x$ can be
+      any number: for the first matrix $U$ then has the rows $(0, 1)$ and $(0, 1 - x)$. The same holds for the zero matrix.
+      For the second matrix the first column gives $x = 1$, and $U$ has the rows $(1, 1)$ and $(0, 0)$, so there is one
+      way, although this matrix is not invertible. For the third the first entry of $U$ would have to be $0$, and then the
+      entry below it in the product is $0$ and not $1$. So there is no way.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Factorisation.lean
+      declaration: Arche.Drills.Items.Factorisation.more_than_one_way
+      scope: Over the rational numbers the four matrices have more than one, exactly one, no, and more than one pair of
+        factors. Also, over every field, that any number can stand below the diagonal of L when the first column of a matrix
+        with two rows and two columns is zero, and the only factors of the second matrix.
+- name: additions
+  title: Only additions
+  show: 1
+  place: after the exchange by additions
+  note: '*Look for a common form.* It is not necessary to find the steps from one matrix to the other. Each step can be
+    undone. So it is enough that both can be brought to the same matrix.'
+  items:
+  - id: dev.lin.pivot.lu.factorisation/reach-by-additions
+    marks:
+      purpose: what-additions-reach
+      capability: apply
+      about:
+      - grp.linear.row-reduction-in-gl
+      needs: []
+      world: GL2
+      load: 2
+      belief: To change an entry on the diagonal one has to multiply a row by a number.
+    form: yesno
+    question: A step adds a rational multiple of one row to another row. Can such steps alone turn the matrix with the rows
+      $(2, 0)$ and $(0, 3)$ into the matrix with the rows $(6, 0)$ and $(0, 1)$?
+    answer: true
+    explanation: Both have the determinant $6$. By such steps every invertible matrix with rational entries can be brought
+      to the diagonal matrix with the entries $1, \ldots, 1, d$, where $d$ is its determinant. So both can be brought to
+      the same matrix, and the steps can be undone. If the determinants were different, it would be impossible, since no
+      step of this kind changes the determinant.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Factorisation.lean
+      declaration: Arche.Drills.Items.Factorisation.reach_by_additions
+      scope: The steps lead from the first matrix to the second over the rational numbers and over every field in which
+        6 is not 0. Also that over a field every invertible matrix can be brought to the diagonal matrix with the entries
+        1, ..., 1, d, that steps can be undone and keep the determinant, and that with whole multiples alone the second
+        matrix cannot be reached.

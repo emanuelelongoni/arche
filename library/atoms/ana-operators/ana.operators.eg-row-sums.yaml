@@ -1,0 +1,51 @@
+id: ana.operators.eg-row-sums
+kind: example
+cluster: ana-operators
+status: draft
+title: How far a matrix stretches
+gist: For the largest entry as length the norm of a matrix is its largest row sum, and for the sum of the entries
+  it is the largest column sum.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix with entries $a_{ij}$ in $K=\mathbb R$ or $\mathbb C$, where $m,n\ge1$. It gives the linear map $x\mapsto Ax$ from $K^n$ to $K^m$.
+
+  *The largest entry as length*
+
+  With $\|x\|_\infty=\max|x_j|$ on both spaces the norm of $A$ is the largest row sum
+  $$\|A\|=\max_i\sum_j|a_{ij}|.$$
+  Indeed $|(Ax)_i|\le\sum_j|a_{ij}||x_j|\le\bigl(\sum_j|a_{ij}|\bigr)\|x\|_\infty$. For equality choose a row $i$ with the largest sum, and let $x_j$ be a number of absolute value $1$ with $a_{ij}x_j=|a_{ij}|$. Then $\|x\|_\infty=1$ and $(Ax)_i=\sum_j|a_{ij}|$.
+
+  *The sum of the entries as length*
+
+  With $\|x\|_1=\sum|x_j|$ on both spaces the norm is the largest column sum $\max_j\sum_i|a_{ij}|$. Here $\|Ax\|_1\le\sum_j|x_j|\sum_i|a_{ij}|$, and equality holds for the vector with a single entry $1$ in the place of the best column.
+
+  *One matrix*
+
+  For $A=\begin{pmatrix}1&2\\3&-4\end{pmatrix}$ the row sums of the absolute values are $3$ and $7$, and the column sums are $4$ and $6$. So $\|A\|=7$ for the largest entry and $\|A\|=6$ for the sum. The norm of a map depends on the norms of the spaces.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.bounded
+  capability: apply
+  reason: Find the least factor that serves for all vectors.
+- atom: ana.near.norm
+  capability: read
+  reason: The norms on columns of numbers.
+relations:
+- relation: contrasts-with
+  target: lin.svd.norm
+  reason: For the usual length one needs singular values.
+parts:
+- id: the-largest-entry-as-length
+  title: The largest entry as length
+- id: the-sum-of-the-entries-as-length
+  title: The sum of the entries as length
+- id: one-matrix
+  title: One matrix
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/RowSums.lean
+  declaration: Arche.Lessons.First.W5Operators.RowSums.rowSums
+  scope: For every m by n matrix over ℝ or ℂ with m, n ≥ 1 the supremum over the unit ball is the largest row sum
+    for the largest entry as length, and the largest column sum for the sum of the entries, with the vectors of
+    the prose for equality. For the matrix (1, 2; 3, -4) the norms are 7 and 6. Mathlib's matrix norms are not used.

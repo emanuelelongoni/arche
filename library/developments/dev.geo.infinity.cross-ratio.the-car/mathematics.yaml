@@ -1,0 +1,132 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "The eye is zero again", with the pause
+  claim: >-
+    Let L be a real vector space of dimension 2, P0 + s v and Q0 + x w two lines (affine, v, w not 0) that do not contain 0, with P0 a multiple of Q0. Then there
+    are alpha, gamma, delta with P0 = alpha Q0, v = gamma Q0 + delta w, alpha and delta not 0, and for alpha + gamma s not 0 the line through 0 and P0 + s v meets
+    the picture line exactly in x = delta s/(alpha + gamma s). If x = 15 for s = 1 and x = 24 for s = 2, then x = 60 s/(3 + s) for all s with s not -3; x = 40 iff
+    s = 6; x tends to 60 for s to infinity. (alpha, gamma, delta) are determined up to a common factor by these two values.
+  lean:
+    path: lean/Arche/Developments/TheCar/Claim1.lean
+    declaration: Arche.Developments.TheCar.Claim1.certificate
+    scope: All parts of the claim, for every real vector space of dimension 2. That a post is seen at x means that the picture point Q0 + x w is a multiple of P0
+      + s v. The certificate also shows that a post with alpha + gamma s = 0 has no picture, and that exactly the multiples of (3, 1, 60) by a factor different from
+      0 give the values 15 and 24.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What the photograph does not keep" and "When are ratios kept?"'
+  claim: >-
+    Over the real numbers (or any field with at least four elements): for the map s -> delta s/(alpha + gamma s) with alpha, delta not 0 on the s where the denominator
+    is not 0: it is a multiple of s for all s iff gamma = 0, and iff v is a multiple of w, that is, the two lines are parallel. With 0 and 24 the midpoint is 12 and
+    not 15.
+  lean:
+    path: lean/Arche/Developments/TheCar/Claim2.lean
+    declaration: Arche.Developments.TheCar.Claim2.certificate
+    scope: All parts of the claim, for every field that has three different numbers besides 0, and so for the real numbers of the page. Fields with 2 or 3 elements
+      are left out, because there x is a multiple of s also for gamma different from 0. Two lines are called parallel if they have the same direction, so a line is
+      parallel to itself.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The maps behind it", with the margin note'
+  claim: >-
+    A linear bijection A: K x V -> K x V' (V = K^2 as well as V = K) sends the point (1, x, y) to the point given by the fractions with the common denominator h';
+    the matrix ((3, 1), (0, 60)) sends (1, s) to (3 + s, 60 s) and (0, 1) to (1, 60). In a vector space with a hyperplane U' = ker h' and e not in U', for u the vector
+    u + lambda e lies in U' for exactly one lambda, and lambda depends linearly on u.
+  lean:
+    path: lean/Arche/Developments/TheCar/Claim3.lean
+    declaration: Arche.Developments.TheCar.Claim3.certificate
+    scope: All parts of the claim, over every field. The formula with the common denominator is proved for V = K^2 and V = K with coefficients, and for all vector
+      spaces with a constant plus a linear function. If the denominator is 0, the image is shown to be a point at infinity. The matrix of the road is taken over the
+      real numbers, and the hyperplane is given as the kernel of a linear function.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A ratio of ratios"'
+  claim: >-
+    With the points of the picture: cr(60, 0, 15, 40) = 6 for cr(A, B, C, D) = (D-B)/(C-B) * (C-A)/(D-A), and cr(60, 0, 15, x_s) = s for x_s = 60 s/(3 + s) and every
+    s with s not -3. For the point at infinity A and posts 0 and 1 the cross ratio of the road point s is s. A linear bijection T with a, b linearly independent sends
+    K(ta + b) to K(t T(a) + T(b)), so the cross ratio is kept.
+  lean:
+    path: lean/Arche/Developments/TheCar/Claim4.lean
+    declaration: Arche.Developments.TheCar.Claim4.certificate
+    scope: All parts of the claim. The numbers of the picture are real, and they are shown to be cross ratios of points of the projective line as well as values of
+      the formula. The road with its point at infinity is taken in every affine space over every field. That a linear bijection keeps the cross ratio is proved for
+      the four points given by a, b, a + b, t a + b, and for any four points of a line of which the first three are different.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"With a ruler and nothing else"'
+  claim: >-
+    The diagonals of a parallelogram (rectangle) cross in its midpoint, which is the midpoint of the midpoints of two opposite sides; so under a projective map, which
+    keeps lines, the crossing of the diagonals of the picture is the picture of this point. For A at infinity cr(A, B, C, D) = -1 iff B is the midpoint of C and D
+    (2 not 0). Halving a segment with a ruler: in an affine plane over a field with 2 not 0, let R, S be different points and g a line parallel to RS, different from
+    it. Choose a point X on neither of them such that the lines XR and XS meet g in R' and S'; let Y be the common point of RS' and SR'; if Y exists, the line XY
+    exists and meets RS in the midpoint of R and S. State clearly which choices of X are excluded, and that such an X exists when the field has enough elements (for
+    the real numbers).
+  lean:
+    path: lean/Arche/Developments/TheCar/Claim5.lean
+    declaration: Arche.Developments.TheCar.Claim5.certificate
+    scope: All parts of the claim, over every field in which 2 is not 0. The parallelogram may lie in an affine space of any dimension (a rectangle is the special
+      case with a right angle and is not treated separately), and the picture is its image under any linear bijection of the completed space; that the image under
+      a central projection is of this kind is proved in the certificate of geo.infinity.projection. For the halving construction the excluded points X are exactly
+      those of RS, those of g and those halfway between the two lines; for every other X the points R', S', Y and the line XY exist, and XY meets RS exactly in the
+      midpoint. Such an X exists exactly if the field has more than three elements, so for the real numbers but not for the field with three elements.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The exercise "The number of the quadrilateral"
+  claim: >-
+    As in the solution on the page, for four points of a projective plane over any field, no three on a line: vectors with sum 0, any three independent; P = K(a+b),
+    Q = K(b+c), R = K(a-c), S = K(b-d), and cr(P,Q,R,S) = -1. The common points are unique. (Reuse the certificate of geo.infinity.harmonic.)
+  lean:
+    path: lean/Arche/Developments/TheCar/Claim6.lean
+    declaration: Arche.Developments.TheCar.Claim6.certificate
+    scope: 'All parts of the claim, for every field and every projective plane over it, with the steps of the solution on the page: the relation between the four
+      vectors, why no coefficient is 0, the vectors of P, Q, R and S for every choice of vectors with the sum 0, and the cross ratio -1. The common points are shown
+      to exist and to be unique. Existence, uniqueness and the number are taken from the certificate of geo.infinity.harmonic.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: Problem "A lens is a projective map"
+  claim: >-
+    For f not 0, a not 0, a not f: 1/a + 1/b = 1/f with b not 0 iff b = f a/(a - f). M_f = ((-f, 1), (0, f)) sends (1, a) to (a - f, f a), (0, 1) to (1, f), (1, f)
+    to (0, f^2). M_g diag(1,-1) M_f = ((f g, -(f+g)), (0, -f g)) = -(f + g) M_k with k = f g/(f + g) if f + g is not 0, and 1/k = 1/f + 1/g. If 1/a + 1/b = 1/f and
+    1/(-b) + 1/c = 1/g (a, b, c not 0), then 1/a + 1/c = 1/f + 1/g. M_f fixes the point a = 0. In u = 1/a, w = 1/b the lens is w = 1/f - u.
+  lean:
+    path: lean/Arche/Developments/TheCar/Claim7.lean
+    declaration: Arche.Developments.TheCar.Claim7.certificate
+    scope: 'All parts of the claim, for all focal lengths f and g different from 0 in any field, so also for negative ones. The matrix identities are proved for vectors,
+      and in addition for the projective maps of the line: infinity goes to f, f goes to infinity, 0 is kept, and two lenses with f + g not 0 act on every point,
+      infinity included, like the lens with the focal length k. The words about light and photographers are not part of the theorem.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

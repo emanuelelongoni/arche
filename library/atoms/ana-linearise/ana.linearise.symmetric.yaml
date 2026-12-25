@@ -1,0 +1,26 @@
+id: ana.linearise.symmetric
+kind: statement
+cluster: ana-linearise
+status: draft
+title: The second derivative is symmetric
+gist: Changing first in one direction and then in another has the same second-order effect as the other way round.
+body: |-
+  Let $V$ and $W$ be real normed spaces, let $U\subseteq V$ be open, and let $f:U\to W$ be differentiable at every point of $U$. Suppose that the map $Df:U\to L(V,W)$ is differentiable at $a\in U$. Its derivative $D(Df)(a)$ is a bounded linear map from $V$ to $L(V,W)$. Write
+  $$D^2f(a)(h,k)=\bigl(D(Df)(a)h\bigr)k.$$
+
+  (a) $D^2f(a)(h,k)=D^2f(a)(k,h)$ for all $h,k\in V$.
+
+  (b) For all $h,k\in V$
+  $$D^2f(a)(h,k)=\lim_{t\to0}\frac{f(a+th+tk)-f(a+th)-f(a+tk)+f(a)}{t^2}.$$
+
+  (c) If $V=\mathbb R^n$ and $\partial_i\partial_jf(a)$ is the partial derivative of $\partial_jf$ at $a$, then $\partial_i\partial_jf(a)=\partial_j\partial_if(a)$ for all $i$ and $j$.
+
+  It is not assumed that $Df$ is differentiable at other points, or that the second derivative is continuous.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.linearise.derivative
+  capability: read
+  reason: The derivative of a map into a space of linear maps.

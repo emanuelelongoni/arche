@@ -1,0 +1,41 @@
+id: x.ana.operators.far-from-zero.solution
+kind: solution
+cluster: ana-operators
+status: draft
+title: 'Solution: cut off the beginning'
+gist: A null sequence can remove any finite beginning, and it can also shave off what exceeds the limit superior.
+body: |-
+  *The answer*
+
+  (a) See the argument. (b) See the argument. (c) Yes.
+
+  *The argument*
+
+  Let $L=\limsup|x_n|$. The numbers $\sup_{n>N}|x_n|$ decrease as $N$ grows, so the limit exists.
+
+  (a) Let $u\in c_0$ and $\varepsilon>0$. For large $N$ we have $|u_n|<\varepsilon$ for all $n>N$. So $\|x-u\|\ge\sup_{n>N}|x_n-u_n|\ge\sup_{n>N}|x_n|-\varepsilon\ge L-\varepsilon$. Hence the distance of $x$ from $c_0$ is at least $L$. Now let $u^{(N)}$ agree with $x$ in the first $N$ places and be $0$ afterwards. It is in $c_0$, and $\|x-u^{(N)}\|=\sup_{n>N}|x_n|\to L$. So the distance is $L$.
+
+  (b) The map $\lim:c\to\mathbb R$ is linear, with the kernel $c_0$, and it is surjective because of the constant sequences. So it gives a linear bijection $c/c_0\to\mathbb R$. If $x_n\to a$, then $|x_n|\to|a|$, so $\limsup|x_n|=|a|$. By (a) this is the norm of $x+c_0$.
+
+  (c) Let $y_n=x_n$ if $|x_n|\le L$. Otherwise let $y_n=L$ if $x_n>0$ and $y_n=-L$ if $x_n<0$. Let $u=x-y$. Then $|u_n|=\max(|x_n|-L,0)$. For every $\varepsilon>0$ we have $|x_n|\le L+\varepsilon$ for all large $n$, so $u_n\to0$. And $\|x-u\|=\|y\|\le L$. By (a) equality holds. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.ana.operators.far-from-zero
+requires:
+- atom: ana.operators.quotient
+  capability: apply
+  reason: The norm of a class is the distance from the subspace.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/FarFromZero.lean
+  declaration: Arche.Lessons.First.W5Operators.FarFromZero.far_from_zero
+  scope: All three parts for real sequences numbered from 0, with the norm on the quotient from Quotient.lean. The
+    limit superior is the limit of the suprema after the first N places, which is shown to exist; (a) uses the cut-off
+    sequences, (b) the map lim with its kernel and the constant sequences, (c) the shaved sequence y of the prose.
+    In (b) it is also checked that a class has the same norm in c/c₀ as in ℓ^∞/c₀.

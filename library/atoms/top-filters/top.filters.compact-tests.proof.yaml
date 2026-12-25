@@ -1,0 +1,60 @@
+id: top.filters.compact-tests.proof
+kind: proof
+cluster: top-filters
+status: draft
+title: Around the circle
+gist: An ultrafilter above a filter gives a cluster point, and a covering of which no finite part covers the space
+  gives a net without a cluster point.
+body: |-
+  *The argument*
+
+  *Step 1.* (a) and (b) are equivalent. This is [[top.compact.ultrafilter]] (b).
+
+  *Step 2.* (b) implies (c). Let $\mathcal F$ be a proper filter. Any finitely many of its sets have a common point, so some ultrafilter $\mathcal U$ contains $\mathcal F$. Let $\mathcal U$ converge to $x$. If $N$ is a neighbourhood of $x$ and $F\in\mathcal F$, both belong to $\mathcal U$. So $N\cap F\ne\varnothing$.
+
+  *Step 3.* (c) implies (d). Let $(x_i)$ be a net. The sets in which it finally stays form a proper filter. Let $x$ be a cluster point of this filter. For each stage $i$ the set $\{x_j:j\ge i\}$ belongs to the filter. So every neighbourhood of $x$ contains some $x_j$ with $j\ge i$.
+
+  *Step 4.* (d) and (e) are equivalent. This is [[top.filters.subnets]].
+
+  *Step 5.* (d) implies (a). Let $\mathcal C$ be a family of open sets with the union $X$, and suppose that no finite part of it has the union $X$. Take the finite parts $E\subseteq\mathcal C$ as stages, ordered by inclusion. The empty family is one, and the union of two is one, so they form a directed set. Choose for each $E$ a point $x_E$ that lies in no member of $E$. Let $x$ be a cluster point of this net. It lies in some $U\in\mathcal C$. Since $x$ is a cluster point, some stage $E$ after the stage $\{U\}$ has $x_E\in U$, and $U\in E$. But $x_E$ lies in no member of $E$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.filters.compact-tests
+requires:
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: It gives the equivalence of the first two conditions and an ultrafilter above each proper filter.
+- atom: top.filters.subnets
+  capability: apply
+  reason: Cluster points of nets are limits of subnets.
+- atom: top.net.proper
+  capability: apply
+  reason: The sets in which a net finally stays form a proper filter.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) and (b) are equivalent.
+  title: Ultrafilters
+- id: s2
+  output: (b) implies (c).
+  title: From ultrafilters to filters
+- id: s3
+  output: (c) implies (d).
+  title: From filters to nets
+- id: s4
+  output: (d) and (e) are equivalent.
+  title: Subnets
+- id: s5
+  output: (d) implies (a).
+  title: From nets to coverings
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/CompactByNets.lean
+  declaration: Arche.Lessons.First.W4Topology.CompactByNets.compact_tests
+  scope: The equivalence of (a) to (e) along the five steps of the prose, with stages in the universe of X; moreover
+    (d) and (e) hold in a compact space for nets with stages in any universe, and (e) implies compactness also if
+    the subnets have stages in any universe. The equivalence of (a) and (b) and the ultrafilter above a proper filter
+    are taken from the certificate of top.compact.ultrafilter.proof, as the prose cites them.

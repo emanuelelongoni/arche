@@ -1,0 +1,54 @@
+# What the reading on whole numbers uses for what. The body is grown from this list by web/lib/proofmap.ts.
+# Every strut is a true dependence: its lower room is used by its upper room.
+alt: >-
+  A map of the proofs. Ground: the definition, a root of a polynomial with integer coefficients and leading coefficient 1. On it stand two rooms: at the left the test with a list,
+  a number is whole exactly if it sends some finite list into the integer combinations of this list, at the right that a whole fraction is an integer. The list carries sums and products.
+  Sums and products together with the right room carry the theorem that the minimal polynomial decides. At the top stand two goals:
+  at the left the powers with a common denominator, which rest on the list and on the minimal polynomial, at the right the whole numbers of a quadratic field, which rest on the minimal polynomial and, for the rational ones among them, on the right room.
+caption: 'Read it from the bottom: each strut rises from a fact to one that uses it.'
+height: {wide: 880, narrow: 930}
+ground: {wide: 690, narrow: 730}
+rooms:
+  powers:
+    text: 'Whole exactly if the<br>powers have a common<br>denominator'
+    wide: [22, 62, 32, 104]
+    narrow: [24, 62, 46, 112]
+    tone: goal
+  quadratic:
+    text: 'The whole numbers<br>of a quadratic field'
+    wide: [79, 62, 30, 90]
+    narrow: [77, 62, 42, 96]
+    tone: goal
+  minimal:
+    text: 'The minimal<br>polynomial decides'
+    wide: [59, 246, 31, 90]
+    narrow: [60, 256, 43, 96]
+    tone: shared
+  sums:
+    text: 'Sums and products<br>are whole'
+    wide: [48, 412, 30, 90]
+    narrow: [46, 430, 42, 96]
+  list:
+    text: 'The test with<br>a finite list'
+    wide: [23, 580, 36, 90]
+    narrow: [24, 610, 47, 100]
+    tone: shared
+  fraction:
+    text: 'A whole fraction<br>is an integer'
+    wide: [80, 580, 28, 90]
+    narrow: [78, 610, 38, 96]
+  definition:
+    text: 'A root of a polynomial with integer<br>coefficients and leading coefficient $1$'
+    wide: [50, 780, 60, 100]
+    narrow: [50, 830, 92, 110]
+    tone: ground
+struts:
+  - [minimal, powers, 13, -20]
+  - [minimal, quadratic, 13, 16]
+  - [list, powers, 13, -30]
+  - [list, sums, 13, 10]
+  - [sums, minimal, 13, 6]
+  - [fraction, minimal, 13, 16]
+  - [fraction, quadratic, 12, 44]
+  - [definition, list, 16, -40]
+  - [definition, fraction, 16, 40]

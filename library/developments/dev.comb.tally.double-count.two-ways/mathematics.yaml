@@ -1,0 +1,71 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening and "One table, two sums"'
+  claim: >-
+    In a table with m >= 1 rows, n >= 1 columns and M >= 1 marks, the average number of marks in a row is M/m, in a column M/n, and their quotient is n/m, whatever the marks are. With 100 rows and 100 columns the averages 7 and 4 are impossible.
+    With 100 rows and 175 columns there is a table with the averages 7 and 4.
+  lean:
+    path: lean/Arche/Developments/TwoWays/Claim1.lean
+    declaration: Arche.Developments.TwoWays.Claim1.certificate
+    scope: "The whole claim, for tables with any finite sets of rows and columns. The table with the averages 7 and 4 is given: 25 groups of four leaders and seven followers."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"When one knows only bounds"'
+  claim: >-
+    If every row of a finite table has exactly a marks and every column exactly b, then a times the number of rows is b times the number of columns.
+    For k >= 1 and n >= 1, k binom(n, k) = n binom(n-1, k-1), proved by counting the pairs of a subset with k elements of a set with n elements and an element of it.
+  lean:
+    path: lean/Arche/Developments/TwoWays/Claim2.lean
+    declaration: Arche.Developments.TwoWays.Claim2.certificate
+    scope: "The whole claim. The identity is proved as in the reading, by counting the teams with a captain, first by teams and then by captains, for every set with n elements."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Somebody is at least average", the round table'
+  claim: >-
+    Let n >= 2 friends sit at the places 0, ..., n-1 (modulo n) of a round table, and let the cards at the places be a permutation c with c(i) different from i for all i. Then there is a turn t such that at least two i have the right card in front of them after the table top is turned by t places.
+    For the permutation of the figure (A B C D E F with the cards C E A F B D, clockwise) the numbers of right cards after 0, 1, ..., 5 steps clockwise are 0, 0, 2, 2, 2, 0.
+  lean:
+    path: lean/Arche/Developments/TwoWays/Claim3.lean
+    declaration: Arche.Developments.TwoWays.Claim3.certificate
+    scope: "The whole claim, for every n >= 2, proved as in the reading with a table of friends and turns. The figure is entered as a permutation of the places modulo 6, counted clockwise."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"When the table does not end"'
+  claim: >-
+    Let a(r, c) = 1 if r = c, -1 if c = r + 1, and 0 otherwise, for r, c = 0, 1, 2, .... Every row has only finitely many entries other than 0 and the sum 0. The first column has the sum 1, every other column the sum 0.
+    For every n >= 1, in the table of the first n rows and n columns the sums of the first n - 1 rows are 0, the sum of the last row is 1, the sum of the first column is 1 and those of the others are 0; the total is 1.
+  lean:
+    path: lean/Arche/Developments/TwoWays/Claim4.lean
+    declaration: Arche.Developments.TwoWays.Claim4.certificate
+    scope: "The whole claim. The infinite sums are sums of the finitely many entries other than 0. That all row sums together give 0 and all column sums together give 1 is stated too."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"When the table does not end", the return to the ball'
+  claim: >-
+    There is a table whose rows and whose columns are numbered 0, 1, 2, ..., with exactly 7 marks in every row and exactly 4 marks in every column: mark the row r and the column c if the number of the group of four that contains r is the number of the group of seven that contains c.
+  lean:
+    path: lean/Arche/Developments/TwoWays/Claim6.lean
+    declaration: Arche.Developments.TwoWays.Claim6.certificate
+    scope: "The whole claim, for the table of the reading: the row r and the column c are marked if r/4 and c/7, both rounded down, are equal."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'The problem "Close to a whole number"'
+  claim: >-
+    For every real x and every whole number N >= 1 there are a whole number k with 1 <= k <= N and an integer q with |k x - q| < 1/N. For x = sqrt 2 and N = 5 one may take k = 5 and q = 7, and 7.071 < 5 sqrt 2 < 7.0711.
+  lean:
+    path: lean/Arche/Developments/TwoWays/Claim5.lean
+    declaration: Arche.Developments.TwoWays.Claim5.certificate
+    scope: "The whole claim, proved as in the reading: two of the N + 1 remainders lie in the same one of N pieces."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

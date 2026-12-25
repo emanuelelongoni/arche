@@ -1,0 +1,218 @@
+owner: dev.lin.spaces.span.what-is-reached
+piles:
+- name: lamps
+  title: Within reach or not
+  show: 3
+  place: before "The smallest subspace"
+  note: '*Two kinds of proof.* For what can be reached, name the presses. For what cannot, look for something that every
+    press leaves unchanged. Decide first which of the two you are going to look for.'
+  items:
+  - id: dev.lin.spaces.span.what-is-reached/row-of-lamps
+    marks: {purpose: reach-or-witness, capability: apply, about: [grp.linear.linear-span], needs: [], world: lamps, load: 3,
+      belief: With enough presses every pattern can be made.}
+    form: choice
+    many: true
+    question: 'Five lamps, numbered $1$ to $5$, stand in a row, and each has a button. The button of a lamp changes this
+      lamp and its neighbours: what is dark lights up, what is lit goes out. At first all are dark. Which states can be
+      reached?'
+    options:
+    - Only lamp $3$ is lit
+    - Only lamp $1$ is lit
+    - Exactly the lamps $1$ and $5$ are lit
+    - All five lamps are lit
+    - Exactly the lamps $2$ and $3$ are lit
+    notes:
+    - ''
+    - Count the lit lamps, but leave out the middle one.
+    - ''
+    - ''
+    - Count the lit lamps, but leave out the middle one.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'Press $1$ and $2$ to light only $3$. Press $1$, $3$ and $4$ to light $1$ and $5$. Press $2$ and $5$ to
+      light all. For the other two there is a witness: count the lit lamps among $1, 2, 4, 5$ and leave out $3$. Each button
+      changes exactly two of these four. So their number stays even, and one cannot light only $1$, or only $2$ and $3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsReached.lean
+      declaration: Arche.Drills.Items.WhatIsReached.row_of_lamps
+      scope: The three presses of the explanation light only lamp 3, exactly the lamps 1 and 5, and all five. No sequence
+        of presses, of whatever length and order, lights only lamp 1, or exactly the lamps 2 and 3. That each button changes
+        exactly two of the lamps 1, 2, 4, 5, and that the number of lit lamps among them stays even, is proved too.
+  - id: dev.lin.spaces.span.what-is-reached/find-the-witness
+    marks: {purpose: reach-or-witness, capability: apply, about: [grp.linear.linear-span], needs: [], world: columns, load: 2,
+      belief: Any map that is not zero on the vector is a witness.}
+    form: choice
+    question: Consider the vectors $(1, 2, 0)$, $(0, 1, 1)$ and $(1, 0, -2)$ with rational entries. Which linear map $\mathbb{Q}^3
+      \to \mathbb{Q}$ shows that $(1, 1, 1)$ is not a combination of them?
+    options:
+    - $(x, y, z) \mapsto x + y + z$
+    - $(x, y, z) \mapsto 2x - y + z$
+    - $(x, y, z) \mapsto 2x - y$
+    - None, for $(1, 1, 1)$ is a combination of them
+    notes:
+    - What is its value at $(1, 2, 0)$?
+    - ''
+    - What is its value at $(0, 1, 1)$?
+    - Look for a map that is zero on all three vectors.
+    answer: 1
+    explanation: The map $2x - y + z$ has the value $0$ on all three vectors, and so on all their combinations. At $(1,
+      1, 1)$ its value is $2$. The map $x + y + z$ is not zero on the first vector, and $2x - y$ is not zero on the second.
+      They say nothing.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsReached.lean
+      declaration: Arche.Drills.Items.WhatIsReached.find_the_witness
+      scope: The map 2x - y + z is zero on the three vectors and on all their combinations and has the value 2 at (1, 1,
+        1), so (1, 1, 1) is not a combination. The other two maps are not zero on the first and on the second vector, and
+        each has at some combination the same value as at (1, 1, 1), so they show nothing.
+  - id: dev.lin.spaces.span.what-is-reached/which-fields
+    marks: {purpose: span-depends-on-the-field, capability: apply, about: [grp.linear.linear-span], needs: [], world: small
+        fields, load: 2, belief: Whether vectors span does not depend on the field.}
+    form: choice
+    many: true
+    question: Over which of these fields $K$ do the vectors $(1, 2)$ and $(3, 1)$ span all of $K^2$? Here $2 = 1 + 1$ and
+      $3 = 1 + 1 + 1$.
+    options:
+    - The rational numbers
+    - The field with two elements
+    - The field with three elements
+    - The field with five elements
+    notes:
+    - ''
+    - ''
+    - ''
+    - Is one of the vectors a multiple of the other here?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Three times the first minus the second is $(0, 5)$. If $5 \neq 0$ in $K$, this gives $(0, 1)$, and then
+      $(1, 0)$, and so everything. In the field with five elements $5 = 0$, and there $(3, 1) = 3 \cdot (1, 2)$. The second
+      vector adds nothing, and only five of the twenty-five vectors are reached.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsReached.lean
+      declaration: Arche.Drills.Items.WhatIsReached.which_fields
+      scope: The two vectors span everything over the rational numbers and over every field with two or three elements,
+        and not over a field with five. Over any field they do so if and only if 5 is not 0. For five elements it is proved
+        that (3, 1) = 3(1, 2), that the second vector adds nothing, and that five of the twenty-five vectors are reached.
+- name: smallest
+  title: Without a single sum
+  show: 1
+  place: before "Two subspaces together"
+  note: '*Use the word smallest.* The true claims here can be proved without writing one combination. If you suspect that
+    a claim is false, look for the smallest example you can think of.'
+  items:
+  - id: dev.lin.spaces.span.what-is-reached/rules-for-spans
+    marks: {purpose: use-the-smallest, capability: explain, about: [lin.spaces.span-closure], needs: [], world: any vector
+        space, load: 2, belief: Different sets have different spans.}
+    form: choice
+    many: true
+    question: Let $S$ and $T$ be sets of vectors in a vector space over the rational numbers, and $\langle S \rangle$ the
+      span of $S$. Which of these claims are always true?
+    options:
+    - If $S \subseteq \langle T \rangle$ and $T \subseteq \langle S \rangle$, then $\langle S \rangle = \langle T \rangle$
+    - If $\langle S \rangle \subseteq \langle T \rangle$, then $S \subseteq \langle T \rangle$
+    - $\langle S \cap T \rangle = \langle S \rangle \cap \langle T \rangle$
+    - If one vector is left out of $S$, the span becomes smaller
+    notes:
+    - ''
+    - ''
+    - Try $S = \{v\}$ and $T = \{2v\}$ with $v \neq 0$.
+    - Try $S = \{v, 2v\}$ with $v \neq 0$.
+    answer:
+    - 0
+    - 1
+    explanation: If $S \subseteq \langle T \rangle$, then the subspace $\langle T \rangle$ contains $S$, and so it contains
+      $\langle S \rangle$. With the roles exchanged one gets the other inclusion. The second claim holds since $S \subseteq
+      \langle S \rangle$. For the third claim take $S = \{v\}$ and $T = \{2v\}$ with $v \neq 0$. The two spans are the same
+      line, but the sets have nothing in common, and the span of the empty set is $\{0\}$. For the fourth take $S = \{v,
+      2v\}$. One may leave out either vector, and the span stays the same.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsReached.lean
+      declaration: Arche.Drills.Items.WhatIsReached.rules_for_spans
+      scope: The first two claims are proved for all sets of vectors in every vector space over the rational numbers. The
+        other two are refuted in every such space with a vector v that is not 0, by the sets {v} and {2v}, and by {v, 2v},
+        from which either vector may be left out.
+- name: parts
+  title: One way or several
+  show: 2
+  place: before "A tempting mistake"
+  note: '*What can be moved across?* A vector written as a sum can perhaps be written so in another way. Before you count
+    or decide, ask what could be taken from one part and given to another.'
+  items:
+  - id: dev.lin.spaces.span.what-is-reached/how-many-ways
+    marks: {purpose: ways-to-split, capability: apply, about: [lin.spaces.sum], needs: [], world: small fields, load: 2,
+      belief: The zero vector can be split in only one way.}
+    form: numbers
+    question: Let $K$ be the field with three elements. In $K^3$ let $U$ be the set of all $(x, y, 0)$ and $W$ the set of
+      all $(0, y, z)$. In how many ways can one write as $u + w$, with $u$ in $U$ and $w$ in $W$,
+    rows:
+    - the vector $(1, 1, 1)$?
+    - the vector $(0, 0, 0)$?
+    answer:
+    - 3
+    - 3
+    explanation: 'From one way one gets all others by moving a vector of $U \cap W$ across: $u + w = (u + d) + (w - d)$.
+      The common vectors are $(0, y, 0)$, and there are three of them. For $(1, 1, 1)$ the parts are $(1, y, 0)$ and $(0,
+      1 - y, 1)$. For $0$ they are $(0, y, 0)$ and $(0, -y, 0)$. The number of ways is the same for every vector of $U +
+      W$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsReached.lean
+      declaration: Arche.Drills.Items.WhatIsReached.how_many_ways
+      scope: Over every field with three elements there are 3 ways for (1, 1, 1) and 3 for (0, 0, 0), with the parts that
+        the explanation names. For any two subspaces U and W of any vector space it is proved that every vector of U + W
+        can be written in as many ways as the common part has elements, and that one gets each other way from a given one
+        by moving exactly one common vector across.
+  - id: dev.lin.spaces.span.what-is-reached/three-lines
+    marks: {purpose: ways-to-split, capability: explain, about: [lin.spaces.sum], needs: [], world: plane, load: 2, belief: It
+        is enough to compare the subspaces in pairs.}
+    form: yesno
+    question: Let $U$, $W$ and $X$ be subspaces of a vector space, any two of which have only $0$ in common. Is it true
+      that every vector of the form $u + w + x$, with $u$ in $U$, $w$ in $W$ and $x$ in $X$, can be written so in only one
+      way?
+    answer: false
+    explanation: Take three different lines through $0$ in the plane, for instance the multiples of $(1, 0)$, of $(0, 1)$
+      and of $(1, 1)$. Then $(1, 0) + (0, 1) + (0, 0) = (0, 0) + (0, 0) + (1, 1)$. What is needed is that each of the three
+      has only $0$ in common with the *sum* of the other two.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsReached.lean
+      declaration: Arche.Drills.Items.WhatIsReached.three_lines
+      scope: Over every field the lines of (1, 0), (0, 1) and (1, 1) have in pairs only 0 in common, and (1, 1) can be written
+        in two ways; the same is proved for any three different lines through 0 in a plane. For any three subspaces the
+        writing is unique if and only if each has only 0 in common with the sum of the other two.
+- name: trap
+  title: Where does it break?
+  show: 1
+  place: before "One way or many, with nothing in front of you"
+  note: '*Read every line as if it were yours.* A wrong proof can look very natural, and most of its lines are right. Ask
+    of each line which fact allows it, and whether this fact was given.'
+  items:
+  - id: dev.lin.spaces.span.what-is-reached/meet-and-sum
+    marks: {purpose: sum-is-not-a-union, capability: explain, about: [lin.spaces.false-distributive], needs: [], world: any
+        vector space, load: 2, belief: What holds for unions of sets holds for sums of subspaces.}
+    form: fault
+    question: 'Someone claims: *if $U$, $W$ and $X$ are subspaces and a vector lies in $U$ and in $W + X$, then it lies
+      in $(U \cap W) + (U \cap X)$.* Which is the first line that does not follow?'
+    lines:
+    - Such a vector is $w + x$ with $w$ in $W$ and $x$ in $X$, and it lies in $U$.
+    - Since $w + x$ lies in $U$, both $w$ and $x$ lie in $U$.
+    - So $w$ lies in $U \cap W$, and $x$ lies in $U \cap X$.
+    - Hence $w + x$ lies in $(U \cap W) + (U \cap X)$.
+    answer: 1
+    explanation: 'From $w + x$ in $U$ it does not follow that $w$ and $x$ lie in $U$. Take the lines of the multiples of
+      $(1, 1)$, of $(1, 0)$ and of $(0, 1)$ for $U$, $W$ and $X$. Then $(1, 1) = (1, 0) + (0, 1)$ lies in $U$, but neither
+      part does. If $W$ is contained in $U$, the claim is true: then $w$ lies in $U$, and so does $x = (w + x) - w$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsReached.lean
+      declaration: Arche.Drills.Items.WhatIsReached.meet_and_sum
+      scope: The first line is proved for all subspaces of every vector space, and so are the steps from the second line
+        to the third and from the third to the last. Over every field the lines of (1, 1), (1, 0) and (0, 1) refute the
+        second line and the claim. If W is contained in U, the claim is proved.

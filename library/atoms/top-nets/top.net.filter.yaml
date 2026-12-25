@@ -2,9 +2,16 @@ id: top.net.filter
 kind: definition
 cluster: top-nets
 status: draft
-body: A filter on X is a nonempty family of subsets closed upwards and under binary intersections.
-  Proper means that ∅ is absent. The book asks for some member inside each intersection and defines
-  proper by omission of some subset.
+title: Filters on a set
+gist: A filter is a family of sets that count as large, and a proper filter does not count the empty set.
+body: |-
+  Let $X$ be a set. A *filter* on $X$ is a nonempty family $\mathcal F$ of subsets of $X$ with two properties.
+
+  (a) If $A\in\mathcal F$ and $A\subseteq B\subseteq X$, then $B\in\mathcal F$.
+
+  (b) If $A,B\in\mathcal F$, then $A\cap B\in\mathcal F$.
+
+  A filter is *proper* if $\varnothing\notin\mathcal F$. The only filter that is not proper is the family of all subsets of $X$.
 source:
   path: library/sources/B.x3.5.json
   part: filter

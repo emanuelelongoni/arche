@@ -1,0 +1,261 @@
+owner: dev.nt.division.linear-congruence.what-remainders-keep
+piles:
+- name: kept
+  title: What the remainder still knows
+  show: 2
+  place: after "This was your guess about"
+  note: '*One member is enough, if all agree.* Take any member of the class and calculate with it. But first ask whether
+    another member of the same class would have given the same answer.'
+  items:
+  - id: dev.nt.division.linear-congruence.what-remainders-keep/missing-digit
+    marks: {purpose: calculate-with-remainders, capability: apply, about: [ring.residues.classes, nt.division.congruence],
+      needs: [], world: integers, load: 2, belief: The sum of the digits of a product is the product of the sums.}
+    form: numbers
+    question: 'The product $73 \cdot 86$ has four digits: $6$, $2$, one that cannot be read, and $8$, in this order. Find
+      the missing digit from the sums of the digits, without multiplying.'
+    rows:
+    - The missing digit
+    answer:
+    - 7
+    explanation: Modulo $9$ every number is congruent to the sum of its digits. So $73 \equiv 10 \equiv 1$ and $86 \equiv
+      14 \equiv 5$, and the product is $5$ modulo $9$. If the missing digit is $z$, then $6 + 2 + z + 8 = 16 + z \equiv
+      7 + z$. From $7 + z \equiv 5$ follows $z \equiv -2 \equiv 7$, and $7$ is the only digit with this property.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RemaindersKeep.lean
+      declaration: Arche.Drills.Items.RemaindersKeep.missing_digit
+      scope: Among the digits 0 to 9, z = 7 is the only one for which 73 * 86 is the number with the digits 6, 2, z, 8,
+        and the sums of the digits modulo 9 alone already force it. Every natural number is congruent modulo 9 to the sum
+        of its digits, and each congruence of the explanation holds.
+  - id: dev.nt.division.linear-congruence.what-remainders-keep/which-questions
+    marks: {purpose: defined-on-classes, capability: recognise, about: [ring.residues.classes, nt.division.congruence],
+      needs: [], world: integers, load: 2, belief: Every property of a number is a property of its class.}
+    form: choice
+    many: true
+    question: You know the remainder of an integer on division by $12$, and nothing else about it. Which of these questions
+      can you always answer?
+    options:
+    - Is it divisible by $3$?
+    - Is it divisible by $8$?
+    - What is its last digit?
+    - What is its remainder on division by $4$?
+    - Is it the square of an integer?
+    notes:
+    - ''
+    - Compare $8$ and $20$.
+    - Compare $8$ and $20$.
+    - ''
+    - Compare $4$ and $28$.
+    answer:
+    - 0
+    - 3
+    explanation: Adding a multiple of $12$ changes nothing about divisibility by $3$ and nothing about the remainder on
+      division by $4$, because $3$ and $4$ divide $12$. But $8$ and $20$ have the same remainder modulo $12$, and only $8$
+      is divisible by $8$. Their last digits differ too. And $4$ is a square, but $28$ is not, although both are $4$ modulo
+      $12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RemaindersKeep.lean
+      declaration: Arche.Drills.Items.RemaindersKeep.which_questions
+      scope: Integers with the same remainder modulo 12 always agree on divisibility by 3 and on the remainder modulo 4.
+        They need not agree on divisibility by 8 or on the last digit, as 8 and 20 show, or on being the square of an integer,
+        as 4 and 28 show. The last digit of a negative integer is read as that of its absolute value.
+- name: squares
+  title: What a square can be
+  show: 2
+  place: after "and not of $9$"
+  note: '*Small lists.* For each modulus only finitely many classes have to be squared, and $a$ and $-a$ have the same square.
+    So the remainders from $0$ to $\frac m2$ are enough.'
+  items:
+  - id: dev.nt.division.linear-congruence.what-remainders-keep/not-two-squares
+    marks: {purpose: exclude-by-a-modulus, capability: apply, about: [nt.division.congruence], needs: [], world: integers,
+      load: 1, belief: 'If a remainder does not exclude a number, the number has the form.'}
+    form: choice
+    many: true
+    question: Modulo $4$ the square of an integer is $0$ or $1$. Which of these numbers can be excluded by this fact alone,
+      because they cannot be a sum of two squares of integers?
+    options:
+    - $45$
+    - $103$
+    - $21$
+    - $1999$
+    notes:
+    - Its remainder is $1$.
+    - ''
+    - It is true that $21$ is not such a sum. But does the remainder modulo $4$ show it?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'A sum of two squares is $0$, $1$ or $2$ modulo $4$. The numbers $103$ and $1999$ have the remainder $3$,
+      so they are excluded. The remainders of $45$ and $21$ are $1$, and this decides nothing: $45 = 36 + 9$ is a sum of
+      two squares, and $21$ is not, but for another reason.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RemaindersKeep.lean
+      declaration: Arche.Drills.Items.RemaindersKeep.not_two_squares
+      scope: A square of an integer is 0 or 1 modulo 4, a sum of two squares is 0, 1 or 2, and so no sum of two squares
+        has the remainder of 103 or of 1999. The remainder of 45 and of 21 does occur for a sum of two squares, so it excludes
+        neither. Moreover 45 = 6^2 + 3^2, and 21 is not a sum of two squares of integers.
+  - id: dev.nt.division.linear-congruence.what-remainders-keep/how-many-squares
+    marks: {purpose: exclude-by-a-modulus, capability: apply, about: [nt.division.congruence], needs: [], world: Z/n, load: 2,
+      belief: About half of the remainders are squares for every modulus.}
+    form: numbers
+    question: How many of the remainders $0, 1, \dots, m - 1$ occur as the remainder of a square of an integer on division
+      by $m$?
+    rows:
+    - $m = 5$
+    - $m = 7$
+    - $m = 8$
+    answer:
+    - 3
+    - 4
+    - 3
+    explanation: Modulo $5$ the squares of $0, 1, 2$ are $0, 1, 4$, and $3$ and $4$ give the same as $-2$ and $-1$. Modulo
+      $7$ the squares of $0, 1, 2, 3$ are $0, 1, 4, 2$. Modulo $8$ the squares of $0, 1, 2, 3, 4$ are $0, 1, 4, 1, 0$, so
+      there are only three different ones.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RemaindersKeep.lean
+      declaration: Arche.Drills.Items.RemaindersKeep.how_many_squares
+      scope: The remainders of squares of integers are exactly 0, 1, 4 modulo 5, exactly 0, 1, 2, 4 modulo 7 and exactly
+        0, 1, 4 modulo 8, so there are 3, 4 and 3. The short lists of the explanation are computed, and a and -a have the
+        same square.
+- name: dividing
+  title: To cancel or not to cancel
+  show: 3
+  place: after "as with fractions"
+  note: '*First the greatest common divisor.* There is a solution if and only if it divides the right side, and then it
+    is the number of classes. Only then look for one solution, and find the others by equal steps.'
+  items:
+  - id: dev.nt.division.linear-congruence.what-remainders-keep/classes-of-solutions
+    marks: {purpose: count-solutions, capability: apply, about: [nt.division.linear-congruence], needs: [], world: Z/n,
+      load: 2, belief: A congruence of the first degree has exactly one solution.}
+    form: numbers
+    question: How many classes modulo $15$ consist of solutions of the congruence? Do not solve it.
+    rows:
+    - $6x \equiv 4 \pmod{15}$
+    - $4x \equiv 7 \pmod{15}$
+    - $12x \equiv 9 \pmod{15}$
+    - $10x \equiv 5 \pmod{15}$
+    answer:
+    - 0
+    - 1
+    - 3
+    - 5
+    explanation: Let $d$ be the greatest common divisor of the factor of $x$ and $15$. If $d$ divides the right side, there
+      are $d$ classes, and otherwise none. Here $d$ is $3$, $1$, $3$, $5$. And $3$ does not divide $4$, but $3$ divides
+      $9$ and $5$ divides $5$. For example $12x \equiv 9$ holds for $x = 2, 7, 12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RemaindersKeep.lean
+      declaration: Arche.Drills.Items.RemaindersKeep.classes_of_solutions
+      scope: The numbers of classes modulo 15 all of whose members are solutions are 0, 1, 3 and 5. For every modulus m
+        >= 1 and all integers b and c, the congruence cx = b modulo m has gcd(c, m) such classes if gcd(c, m) divides b,
+        and none otherwise. The solutions of the third congruence are the classes of 2, 7 and 12.
+  - id: dev.nt.division.linear-congruence.what-remainders-keep/what-may-be-cancelled
+    marks: {purpose: cancel-in-a-congruence, capability: apply, about: [nt.division.cancel], needs: [], world: Z/n, load: 2,
+      belief: A common factor may be cancelled if the modulus is left as it is.}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be integers with $10a \equiv 10b \pmod{12}$. Which of these must be true?
+    options:
+    - $a \equiv b \pmod{12}$
+    - $a \equiv b \pmod 6$
+    - $a \equiv b \pmod 3$
+    - $5a \equiv 5b \pmod{12}$
+    notes:
+    - Try $a = 0$ and $b = 6$.
+    - ''
+    - ''
+    - Try $a = 0$ and $b = 6$.
+    answer:
+    - 1
+    - 2
+    explanation: As $\gcd(10, 12) = 2$, the condition says exactly that $a \equiv b \pmod 6$. So $a \equiv b \pmod 3$ holds
+      too, because $3$ divides $6$. But $a = 0$ and $b = 6$ satisfy the condition, and $6$ is not $0$ modulo $12$. Also
+      $5 \cdot 6 = 30 \equiv 6 \pmod{12}$, and this is not $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RemaindersKeep.lean
+      declaration: Arche.Drills.Items.RemaindersKeep.what_may_be_cancelled
+      scope: For all integers a and b, 10a and 10b are congruent modulo 12 if and only if a and b are congruent modulo 6,
+        and then they are congruent modulo 3 too. The pair a = 0, b = 6 satisfies the condition, but a and b are not congruent
+        modulo 12, and neither are 5a and 5b.
+  - id: dev.nt.division.linear-congruence.what-remainders-keep/lost-solutions
+    marks: {purpose: cancel-in-a-congruence, capability: explain, about: [nt.division.cancel, nt.division.linear-congruence],
+      needs: [], world: Z/n, load: 2, belief: After dividing by a common factor the old modulus still describes the solutions.}
+    form: fault
+    question: Somebody wants all integers $x$ with $4x \equiv 12 \pmod{20}$. Which is the first false line?
+    lines:
+    - $x = 3$ is a solution.
+    - So $x$ is a solution if and only if $20$ divides $4(x - 3)$.
+    - So $x$ is a solution if and only if $5$ divides $x - 3$.
+    - So the solutions are exactly the integers $x$ with $x \equiv 3 \pmod{20}$.
+    answer: 3
+    explanation: The first three lines are right, and so the solutions are exactly the integers $x$ with $x \equiv 3 \pmod
+      5$. Modulo $20$ these are the four classes of $3, 8, 13, 18$. For example $4 \cdot 8 = 32 \equiv 12$. The number of
+      classes is $\gcd(4, 20) = 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RemaindersKeep.lean
+      declaration: Arche.Drills.Items.RemaindersKeep.lost_solutions
+      scope: The first three lines are true and the fourth is false, because 8 is a solution and is not 3 modulo 20. The
+        solutions are exactly the integers that are 3 modulo 5, and they form exactly four classes modulo 20, those of 3,
+        8, 13 and 18, with 4 = gcd(4, 20).
+- name: clocks
+  title: Several moduli
+  show: 2
+  place: after "This one goes to itself"
+  note: '*Each modulus for itself.* If the moduli are coprime, count the classes for each modulus alone, and multiply. This
+    counts classes modulo the product. If they are not coprime, ask first whether the conditions can agree.'
+  items:
+  - id: dev.nt.division.linear-congruence.what-remainders-keep/how-many-below-sixty
+    marks: {purpose: combine-remainders, capability: apply, about: [grp.products.crt-congruences], needs: [], world: integers,
+      load: 2, belief: Two remainders can always be prescribed.}
+    form: numbers
+    question: How many integers $x$ with $0 \le x < 60$ satisfy both conditions?
+    rows:
+    - $x \equiv 1 \pmod 4$ and $x \equiv 2 \pmod 5$
+    - $x \equiv 1 \pmod 4$ and $x \equiv 3 \pmod 6$
+    - $x \equiv 1 \pmod 4$ and $x \equiv 2 \pmod 6$
+    answer:
+    - 3
+    - 5
+    - 0
+    explanation: 'As $4$ and $5$ are coprime, the first pair describes one class modulo $20$, and $60$ contains three of
+      its members: $17, 37, 57$. In the second pair both conditions make $x$ odd. They hold for $x = 9$, and then again
+      after each $12$, the least common multiple of $4$ and $6$. These are $9, 21, 33, 45, 57$. In the third pair the first
+      condition makes $x$ odd and the second makes it even.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RemaindersKeep.lean
+      declaration: Arche.Drills.Items.RemaindersKeep.how_many_below_sixty
+      scope: The integers from 0 to 59 that satisfy the conditions are exactly 17, 37, 57 for the first pair, exactly 9,
+        21, 33, 45, 57 for the second, and none for the third, so there are 3, 5 and 0. The first pair describes one class
+        modulo 20 and the second one class modulo 12, the least common multiple of 4 and 6. The parities that the explanation
+        uses are proved.
+  - id: dev.nt.division.linear-congruence.what-remainders-keep/roots-of-one
+    marks: {purpose: combine-remainders, capability: explain, about: [grp.products.crt-congruences, ring.residues.classes],
+      needs: [], world: Z/n, load: 3, belief: An equation of the second degree has at most two solutions.}
+    form: numbers
+    question: How many classes $[x]$ modulo $m$ satisfy $[x]^2 = [1]$?
+    rows:
+    - $m = 7$
+    - $m = 15$
+    - $m = 8$
+    answer:
+    - 2
+    - 4
+    - 4
+    explanation: 'Modulo $7$: if $7$ divides $x^2 - 1 = (x - 1)(x + 1)$, it divides one of the factors, so $x$ is $1$ or
+      $-1$. Modulo $15$ the same holds modulo $3$ and modulo $5$, and the two signs can be chosen separately. This gives
+      the four classes of $1, 4, 11, 14$. Modulo $8$ all four odd classes have the square $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RemaindersKeep.lean
+      declaration: Arche.Drills.Items.RemaindersKeep.roots_of_one
+      scope: The classes whose square is the class of 1 are exactly 1 and -1 modulo 7, exactly 1, 4, 11, 14 modulo 15, and
+        exactly 1, 3, 5, 7 modulo 8, so there are 2, 4 and 4. For every prime p an integer x has x^2 = 1 modulo p if and
+        only if x is 1 or -1 modulo p, and the four choices of signs modulo 3 and modulo 5 give the four classes modulo
+        15. An integer has the square 1 modulo 8 if and only if it is odd.

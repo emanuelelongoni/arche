@@ -1,0 +1,67 @@
+id: ana.linearise.growth.proof
+kind: proof
+cluster: ana-linearise
+status: draft
+title: Walk along the segment
+gist: On a segment the map becomes a motion in time, and a motion with bounded speed does not get far.
+body: |-
+  *The idea*
+
+  Between $a$ and $b$ there is only one road to take, the segment. Along it $f$ is a function of one real variable. In (c) the statement for segments shows that $f$ is constant on every ball in $U$, and connectedness carries this over all of $U$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $K=\mathbb C$, regard $V$ and $W$ as real spaces, since a complex linear map is also real linear. Let $u(t)=f(a+t(b-a))$. Since $U$ is open, $u$ is defined on an open interval that contains $[0,1]$. By the chain rule $u'(t)=Df(a+t(b-a))(b-a)$, so $\|u'(t)\|\le M\|b-a\|$. By [[ana.deriv.mean-inequality]] we get $\|u(1)-u(0)\|\le M\|b-a\|$.
+
+  *Step 2.* Part (b) holds. The map $x\mapsto f(x)-Ax$ has the derivative $Df(x)-A$ at $x$. Use Step 1 for it.
+
+  *Step 3.* Part (c) holds. If $U$ is empty, there is nothing to show. Otherwise let $a\in U$, and let $U_1$ be the set of all $x\in U$ with $f(x)=f(a)$, and $U_2$ the set of all other points of $U$. Around each $x\in U$ there is a ball in $U$. With each of its points $y$ the ball contains the segment from $x$ to $y$, so $f(y)=f(x)$ by (a) with $M=0$. So $U_1$ and $U_2$ are open. They are disjoint, and $a\in U_1$. As $U$ is connected, $U_2$ is empty. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.linearise.growth
+requires:
+- atom: ana.deriv.mean-inequality
+  capability: apply
+  reason: A bound for the speed bounds the distance.
+- atom: ana.linearise.chain
+  capability: apply
+  reason: The speed along the segment is the derivative applied to its direction.
+- atom: ana.linearise.first-properties
+  capability: apply
+  reason: Subtract a linear map from a differentiable map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The bound on a segment
+- id: s2
+  output: Part (b) holds.
+  title: Subtract a linear map
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Connected sets
+  after:
+  - s1
+hypotheses:
+- hypothesis: The segment lies in $U$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $U$ is connected, in (c)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Growth.lean
+  declaration: Arche.Lessons.First.W5Linearise.Growth.growth
+  scope: 'All three parts for normed spaces over ℝ or ℂ, by the steps of the prose: the chain rule along the segment
+    and the mean value inequality in one real variable (cited from Mathlib), then f - A, then the two disjoint open
+    sets U₁ and U₂. The derivative is Mathlib''s HasFDerivAt, and connected is written out as in the statement:
+    U is not the union of two disjoint nonempty open sets.'

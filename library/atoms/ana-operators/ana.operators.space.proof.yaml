@@ -1,0 +1,65 @@
+id: ana.operators.space.proof
+kind: proof
+cluster: ana-operators
+status: draft
+title: Linear maps as functions on the unit ball
+gist: A linear map is known by its values on the unit ball. There it is a bounded function, and linearity is a condition
+  that survives limits.
+body: |-
+  *The idea*
+
+  Let $B$ be the unit ball of $V$. Restricting $T$ to $B$ loses nothing, because every vector is a multiple of one in $B$. The norm of $T$ is the supremum norm of the restriction. So $L(V,W)$ is a part of a space of bounded functions that is known to be complete.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $\|(S+T)x\|\le\|Sx\|+\|Tx\|\le(\|S\|+\|T\|)\|x\|$ and $\|(tT)x\|=|t|\|Tx\|$. So sums and multiples are bounded, with $\|S+T\|\le\|S\|+\|T\|$ and $\|tT\|=|t|\|T\|$. If $\|T\|=0$, then $Tx=0$ for all $x$.
+
+  *Step 2.* Part (b) holds. We have $\|S(Tx)\|\le\|S\|\|Tx\|\le\|S\|\|T\|\|x\|$ for all $x\in U$.
+
+  *Step 3.* If $W$ is complete, so is $L(V,W)$. By [[ana.exchange.bounded-functions]] the bounded functions $B\to W$ form a Banach space with the supremum norm, and $T\mapsto T|_B$ is a linear map from $L(V,W)$ into it that preserves norms. By [[ana.near.closed]] it is enough that the image is closed. Let $T_n|_B$ converge uniformly on $B$ to $g:B\to W$. For every $x\in V$ choose $r>0$ with $\|rx\|\le1$. Then $T_nx=\frac1rT_n(rx)$ converges. Call the limit $Tx$. The map $T$ is linear, because $T_n(x+y)=T_nx+T_ny$ and $T_n(tx)=tT_nx$ pass to the limit. On $B$ it is $g$, which is a bounded function, so $T$ is bounded. Hence $g=T|_B$ is in the image. The dual space is the case $W=K$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.operators.space
+requires:
+- atom: ana.exchange.bounded-functions
+  capability: apply
+  reason: Bounded maps into a Banach space form a Banach space.
+- atom: ana.near.closed
+  capability: apply
+  reason: A closed subset of a complete space is complete.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Sums and multiples
+- id: s2
+  output: Part (b) holds.
+  title: Compositions
+- id: s3
+  output: If $W$ is complete, so is $L(V,W)$.
+  title: Completeness
+  after:
+  - s1
+hypotheses:
+- hypothesis: $W$ is complete, in (c)
+  used_in:
+  - s3
+- hypothesis: The maps are linear
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/Space.lean
+  declaration: Arche.Lessons.First.W5Operators.Space.space
+  scope: 'All three parts and the case of the dual space, over ℝ or ℂ. Boundedness and the norm (the supremum over
+    the unit ball) are defined as in ana.operators.bounded, and L(V,W) is the subspace of the bounded maps among
+    all linear maps, so that Mathlib''s norm on continuous linear maps is not used. Completeness follows the prose:
+    restriction to the unit ball preserves norms, its image is closed among the bounded functions, and a closed
+    subset of a complete space is complete. That the bounded functions form a Banach space is taken from Mathlib.'

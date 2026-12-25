@@ -11,6 +11,7 @@ readings:
   - id: what-surrounds-a-point
     question: Which sets lie all around a point?
     role: spine
+    exists: dev.top.nearness.axioms.all-around
     answer: >-
       The neighbourhoods of the point, that is, the sets that contain an open set around it. Four rules describe them, and any families with these rules come from exactly one topology. The fourth
       rule says that a neighbourhood of a point is also a neighbourhood of all points close enough to it. For a distance it follows from the triangle inequality. With neighbourhoods one can ask for continuity at a single point.
@@ -31,6 +32,7 @@ readings:
       refutes: [top.nearness.false-three-axioms]
     leads:
       nearness/what-distances-say: Distances in their own right. By [[ana.near.same-limits]] two distances have the same limits exactly if they have the same open sets.
+      fibres/equal-cosets: In a finite group let the sets around $x$ be those that contain $xS$. The fourth rule holds exactly if $S$, which contains the identity, is a subgroup, and then the open sets are the unions of its cosets.
       sheaves/what-sheaf: What a function does near a point, on some neighbourhood or other, is called its germ there.
       infinite-galois/why-topology-needed: On a group of field automorphisms the neighbourhoods of the identity are given by finite extensions. By shifting them one obtains all others.
       opens/what-replaces-sequences-when-sequences: The neighbourhoods of a point form a filter, by the first three rules.
@@ -41,6 +43,7 @@ readings:
   - id: what-a-set-touches
     question: Which points does a set touch?
     role: spine
+    exists: dev.top.nearness.touching.from-outside
     answer: >-
       The points of which every neighbourhood meets the set. Together they form its closure, the smallest closed set around it. Four rules for this operation describe the topology again, and a map is continuous exactly if it
       preserves touching. Closure respects the union of two sets, but not intersections and not infinite unions.
@@ -72,6 +75,7 @@ readings:
   - id: how-few-sets-suffice
     question: How few open sets does one have to name?
     role: spine
+    exists: dev.top.nearness.base-criterion.a-few-sets
     answer: >-
       A base is enough, that is, a family of open sets of which all open sets are unions. A family is a base of some topology if it covers the set and if inside the intersection of two members there is room for a member around each point. Any family at all generates a
       topology once its finite intersections are added. Continuity needs to be tested on the generating sets only.
@@ -102,6 +106,7 @@ readings:
   - id: when-spaces-are-the-same
     question: When are two spaces the same?
     role: spine
+    exists: dev.top.nearness.homeomorphism-tests.the-same-space
     answer: >-
       When there is a bijection that is continuous in both directions. For a continuous bijection it is enough that it carries open sets to open sets, or closed sets to closed sets. Continuity in one direction does not suffice. The homeomorphisms of a space to itself form a group, and its orbits
       say which points look alike. Length and completeness belong to the distance and are lost.
@@ -134,6 +139,7 @@ readings:
   - id: what-is-a-finite-space
     question: What is a topology on a finite set?
     role: tangent
+    exists: dev.top.nearness.preorders.arrows-between-points
     answer: >-
       A preorder, that is, a relation $x\le y$ that is reflexive and transitive. The open sets are the sets that contain with a point all points above it, and the continuous maps are the monotone maps. On three points there are $29$ topologies. For infinite
       spaces the preorder is still there, but it may be mere equality, and then it does not determine the topology.

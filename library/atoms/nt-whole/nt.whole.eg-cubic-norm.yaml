@@ -1,0 +1,58 @@
+id: nt.whole.eg-cubic-norm
+kind: example
+cluster: nt-whole
+status: draft
+title: Norms in the field of the cube root of two
+gist: A three by three determinant gives the norm, finds a unit and shows that another number is not one.
+body: |-
+  Let $\theta=\sqrt[3]2$ and $K=\mathbb Q(\theta)$. The polynomial $X^3-2$ has degree $3$ and no rational root, so it is irreducible, and $1,\theta,\theta^2$ is a basis of $K$. Let $\alpha=a+b\theta+c\theta^2$ with rational $a,b,c$.
+
+  *The matrix*
+
+  We have $\alpha\cdot\theta=2c+a\theta+b\theta^2$ and $\alpha\cdot\theta^2=2b+2c\,\theta+a\theta^2$. The columns of the matrix are the coordinates of $\alpha$, $\alpha\theta$ and $\alpha\theta^2$:
+  $$M_\alpha=\begin{pmatrix}a&2c&2b\\b&a&2c\\c&b&a\end{pmatrix}.$$
+  So $\operatorname{Tr}(\alpha)=3a$ and
+  $$N(\alpha)=a^3+2b^3+4c^3-6abc.$$
+
+  *A unit*
+
+  The norm of $1+\theta+\theta^2$ is $1+2+4-6=1$. So this number has an inverse among the algebraic integers of $K$. Its equation finds the inverse. The characteristic polynomial of $\gamma=1+\theta+\theta^2$ is $X^3-3X^2-3X-1$, so $\gamma\,(\gamma^2-3\gamma-3)=1$. With $\gamma^2=5+4\theta+3\theta^2$ the bracket is $\theta-1$. Indeed $(\theta-1)(1+\theta+\theta^2)=\theta^3-1=1$.
+
+  *Not a unit*
+
+  The norm of $1+\theta$ is $1+2=3$. So $\frac1{1+\theta}$ is not an algebraic integer. The number $1+\theta$ divides its norm: $(1+\theta)(1-\theta+\theta^2)=1+\theta^3=3$.
+
+  *The three images*
+
+  The three homomorphisms to $\mathbb C$ send $\theta$ to the three roots $\theta$, $\omega\theta$ and $\omega^2\theta$ of $X^3-2$, with $\omega=\frac{-1+\sqrt{-3}}2$. By [[nt.whole.conjugates]] the norm of $1+\theta$ is the product of its images, and indeed $(1+\theta)(1+\omega\theta)(1+\omega^2\theta)=1+\theta^3=3$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.norm
+  capability: apply
+  reason: Write multiplication by an element as a matrix and take its determinant.
+- atom: nt.whole.norm-integral
+  capability: apply
+  reason: Decide by the norm whether a whole number has a whole inverse.
+- atom: nt.whole.conjugates
+  capability: apply
+  reason: Compute the same norm as a product of three images.
+parts:
+- id: the-matrix
+  title: The matrix
+- id: a-unit
+  title: A unit
+- id: not-a-unit
+  title: Not a unit
+- id: the-three-images
+  title: The three images
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/NormExamples.lean
+  declaration: Arche.Lessons.First.W8Whole.NormExamples.cubic_norm
+  scope: 'All four parts, in the field generated over the rational numbers by the real cube root of 2: the matrix
+    with its trace and determinant; the unit γ = 1+θ+θ², with its characteristic polynomial X³-3X²-3X-1, the equation
+    γ(γ²-3γ-3) = 1 derived from it, γ² = 5+4θ+3θ² and the inverse θ-1; the number of norm 3 whose inverse is not
+    an algebraic integer; and the three homomorphisms with the product of the images. That 1, θ, θ² is a basis is
+    taken from the file on the units of this field.'

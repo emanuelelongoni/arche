@@ -1,0 +1,44 @@
+id: ana.exchange.false-double-sum.witness
+kind: witness
+cluster: ana-exchange
+status: draft
+title: Ones beside minus ones
+gist: In every row a one is cancelled by a minus one, and the first column keeps its one.
+body: |-
+  Let $a_{jk}=1$ for $k=j$, $a_{jk}=-1$ for $k=j+1$, and $a_{jk}=0$ otherwise.
+  $$\begin{matrix}1&-1&0&0&\cdots\\0&1&-1&0&\cdots\\0&0&1&-1&\cdots\\\vdots&\vdots&\vdots&\vdots&\end{matrix}$$
+  Every row has the sum $1-1=0$. So the row sums add up to $0$. The first column has the sum $1$. Every other column contains one $-1$ and one $1$ and has the sum $0$. So the column sums add up to $1$.
+
+  *Where the argument breaks*
+
+  The sum over the first $n$ rows and first $n$ columns is $1$, because the last $-1$ of the $n$-th row lies outside this square. Its partner in the column $n+1$ comes only with the next row. However large the square is, a $-1$ just outside it has not been counted.
+
+  *What is true*
+
+  If the absolute values of the entries have bounded finite sums, all orders give the same total, by [[ana.exchange.double-sum]]. Here the absolute values add up to $\infty$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.exchange.false-double-sum
+requires:
+- atom: ana.exchange.false-double-sum
+  capability: read
+  reason: Find a table with two different totals.
+relations:
+- relation: contrasts-with
+  target: ana.exchange.double-sum
+  reason: There the absolute values have a finite sum.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W5Exchange/FalseSums.lean
+  declaration: Arche.Lessons.First.W5Exchange.FalseSums.double_sum_fails
+  scope: The claim is stated as a proposition, with sums as limits of partial sums from the index 1, and refuted
+    by the table with row total 0 and column total 1. double_sum_break has the square sums 1 and the entry -1 just
+    outside with its partner in the next row; absolute_values_diverge has the infinite sum of absolute values. The
+    true statement is cited in the text; absolute_double_sum gives it for real entries, indexed from 0, from Mathlib's
+    theorems on summable families.

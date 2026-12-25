@@ -1,0 +1,249 @@
+owner: dev.ring.points.first.what-is-a-value
+piles:
+- name: zeros
+  title: Which sets can be sent to zero?
+  show: 2
+  place: after "at the last place of the table"
+  note: '*Test products.* To show that an ideal other than the whole ring is not prime, find two elements outside it with
+    their product inside. To show that it is prime, a map to a field with this kernel is enough.'
+  items:
+  - id: dev.ring.points.first.what-is-a-value/kernels-in-one-variable
+    marks: {purpose: recognise-prime-ideals, capability: recognise, about: [ring.points.kernels], needs: [], world: 'Q[X]',
+      load: 2, belief: Every ideal is the kernel of a map to a field.}
+    form: choice
+    many: true
+    question: A ring homomorphism respects sums and products and sends $1$ to $1$. Which of these sets of polynomials with
+      rational coefficients consist of exactly the elements that some ring homomorphism from $\mathbb{Q}[X]$ to a field
+      sends to $0$?
+    options:
+    - all multiples of $X$
+    - all multiples of $X^2$
+    - all multiples of $X^2 - 1$
+    - all multiples of $X^2 + 1$
+    notes:
+    - ''
+    - What does $X$ go to, if $X^2$ goes to $0$?
+    - Can $X^2 - 1$ be written as a product?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'The multiples of $X$ are the polynomials with the value $0$ at $0$. The multiples of $X^2 + 1$ are those
+      with the value $0$ at $i$: dividing by $X^2 + 1$ leaves $c + dX$ with rational $c$ and $d$, and $c + di = 0$ only
+      if $c = d = 0$. If $X^2$ goes to $0$ in a field, then so does $X$. If $(X - 1)(X + 1)$ goes to $0$, then so does one
+      of the two factors, and neither is a multiple of $X^2 - 1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsAValue.lean
+      declaration: Arche.Drills.Items.WhatIsAValue.kernels_in_one_variable
+      scope: For rational polynomials, the multiples of X and the multiples of X² + 1 are exactly what some ring homomorphism
+        to a field sends to 0, namely the value at 0 and the value at i. For the multiples of X² and of X² - 1 there is
+        no such homomorphism to any field. The steps of the explanation are proved too.
+  - id: dev.ring.points.first.what-is-a-value/prime-ideals-of-integers
+    marks: {purpose: recognise-prime-ideals, capability: recognise, about: [ring.spec.integers], needs: [], world: integers,
+      load: 1, belief: 'The prime ideals of the integers are those of the prime numbers, and no others.'}
+    form: choice
+    many: true
+    question: An ideal $P$ of a commutative ring $R$ is prime if $P \ne R$ and if $ab$ lies in $P$ only if $a$ or $b$ does.
+      Which of these ideals of $\mathbb{Z}$ are prime?
+    options:
+    - $\lbrace 0 \rbrace$
+    - the multiples of $1$
+    - the multiples of $9$
+    - the multiples of $7$
+    notes:
+    - ''
+    - Which elements are missing?
+    - Is $9$ a product?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: A product of integers is $0$ only if a factor is. And $7$ divides a product only if it divides a factor.
+      The multiples of $1$ are all integers, and this is excluded. Finally $9 = 3 \cdot 3$, but $3$ is no multiple of $9$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsAValue.lean
+      declaration: Arche.Drills.Items.WhatIsAValue.prime_ideals_of_integers
+      scope: With prime as the question defines it, {0} and the multiples of 7 are prime ideals of ℤ, and the multiples
+        of 1 and of 9 are not. The reasons in the explanation are proved too.
+- name: largest
+  title: Prime or maximal?
+  show: 2
+  place: after "the only exception"
+  note: '*Look at the quotient.* It is a domain if and only if the ideal is prime, and a field if and only if it is maximal.
+    A finite domain is a field.'
+  items:
+  - id: dev.ring.points.first.what-is-a-value/ideals-of-twelve
+    marks: {purpose: prime-and-maximal, capability: apply, about: [ring.maximal.field], needs: [], world: Z/12, load: 2,
+      belief: A finite ring has prime ideals that are not maximal.}
+    form: numbers
+    question: Let $\mathbb{Z}/12$ be the ring of remainders on division by $12$. An ideal $P$ of a commutative ring $R$
+      is prime if $P \ne R$ and if $ab$ lies in $P$ only if $a$ or $b$ does. An ideal $M \ne R$ of a commutative ring $R$
+      is maximal if there is no ideal other than $M$ and $R$ that contains $M$. Count
+    rows:
+    - all ideals
+    - the prime ideals
+    - the maximal ideals
+    answer:
+    - 6
+    - 2
+    - 2
+    explanation: The ideals consist of the multiples of $1, 2, 3, 4, 6$ and $0$, one for each divisor of $12$. The quotients
+      are the remainders on division by these divisors, where $0$ stands for $12$. They have no zero divisors, and $1 \ne
+      0$, only for $2$ and $3$, and then they are fields.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsAValue.lean
+      declaration: Arche.Drills.Items.WhatIsAValue.ideals_of_twelve
+      scope: ℤ/12 has 6 ideals, 2 prime ideals and 2 maximal ideals, with both words as the question defines them. The ideals
+        are the multiples of 1, 2, 3, 4, 6 and 0. For each divisor d of 12 the quotient by the multiples of d is ℤ/d, which
+        is a domain only for d = 2 and 3, and then a field.
+  - id: dev.ring.points.first.what-is-a-value/prime-and-not-maximal
+    marks: {purpose: prime-and-maximal, capability: recognise, about: [ring.spec.maximal], needs: [], world: several rings,
+      load: 2, belief: A prime ideal is maximal.}
+    form: choice
+    many: true
+    question: An ideal $P$ of a commutative ring $R$ is prime if $P \ne R$ and if $ab$ lies in $P$ only if $a$ or $b$ does.
+      An ideal $M \ne R$ of a commutative ring $R$ is maximal if there is no ideal other than $M$ and $R$ that contains
+      $M$. Which of these ideals are prime, but not maximal?
+    options:
+    - $\lbrace 0 \rbrace$ in $\mathbb{Z}$
+    - the multiples of $X$ in $\mathbb{Q}[X, Y]$
+    - the multiples of $X^2 + 1$ in $\mathbb{R}[X]$
+    - the multiples of $3$ in $\mathbb{Z}$
+    notes:
+    - ''
+    - ''
+    - Which values do real polynomials have at $i$?
+    - How many remainders are there?
+    answer:
+    - 0
+    - 1
+    explanation: The quotient by $\lbrace 0 \rbrace$ is $\mathbb{Z}$, a domain and no field. If one puts $X = 0$, one gets
+      $\mathbb{Q}[Y]$, again a domain and no field. The third is the kernel of the surjective map $f \mapsto f(i)$ to $\mathbb{C}$,
+      so it is maximal. The fourth is maximal too, with a quotient that has $3$ elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsAValue.lean
+      declaration: Arche.Drills.Items.WhatIsAValue.prime_and_not_maximal
+      scope: With both words as the question defines them, {0} in ℤ and the multiples of X in ℚ[X, Y] are prime and not
+        maximal, and the multiples of X² + 1 in ℝ[X] and of 3 in ℤ are maximal. The maps X ↦ 0 to ℚ[Y] and f ↦ f(i) to ℂ
+        are surjective and have these kernels, and ℤ modulo 3 has 3 elements.
+- name: same-point
+  title: Read off the values
+  show: 3
+  place: after "nothing about their names"
+  note: '*A few images give the rest.* This is so if every element is made from $1$ and these few by sums, differences and
+    products. A relation between the elements, such as $i^2 = -1$, must hold for the images too.'
+  items:
+  - id: dev.ring.points.first.what-is-a-value/where-do-they-agree
+    marks: {purpose: compute-values-at-a-point, capability: apply, about: [ring.spec.integers], needs: [], world: integers,
+      load: 1, belief: Two numbers have the same value at p only if both are divisible by p.}
+    form: choice
+    many: true
+    question: The value of an integer at a prime $p$ is its remainder on division by $p$, one of $0, 1, \dots, p - 1$. At
+      which of these primes do $84$ and $24$ have the same value?
+    options:
+    - $2$
+    - $7$
+    - $5$
+    - $11$
+    notes:
+    - ''
+    - What is $84 - 24$?
+    - ''
+    - What is $84 - 24$?
+    answer:
+    - 0
+    - 2
+    explanation: The values at $p$ are equal if and only if $p$ divides the difference $84 - 24 = 60 = 2^2 \cdot 3 \cdot
+      5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsAValue.lean
+      declaration: Arche.Drills.Items.WhatIsAValue.where_do_they_agree
+      scope: The remainders of 84 and 24 are equal on division by 2 and by 5, and different on division by 7 and by 11.
+        They are equal on division by a prime p exactly if p divides 60, so only for 2, 3 and 5.
+  - id: dev.ring.points.first.what-is-a-value/read-gaussian-integers
+    marks: {purpose: compute-values-at-a-point, capability: apply, about: [ring.points.kernels], needs: [], world: Gaussian
+        integers, load: 2, belief: A complex number has no remainder.}
+    form: numbers
+    question: The numbers $a + bi$ with integers $a$ and $b$ form a ring. There is a ring homomorphism from it to the remainders
+      on division by $5$ that sends $i$ to $2$, because $2^2 = 4 = -1$. What are the images of
+    rows:
+    - $3 + i$
+    - $1 + 4i$
+    - $(1 + i)^2$
+    - $7$
+    answer:
+    - 0
+    - 4
+    - 4
+    - 2
+    explanation: $3 + 2 = 5 = 0$. Next $1 + 4 \cdot 2 = 9 = 4$. Then $(1 + 2)^2 = 9 = 4$, and also $(1 + i)^2 = 2i$ goes
+      to $4$. An integer goes to its remainder.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsAValue.lean
+      declaration: Arche.Drills.Items.WhatIsAValue.read_gaussian_integers
+      scope: There is exactly one ring homomorphism from the numbers a + bi with integers a and b to ℤ/5 that sends i to
+        2. It sends a + bi to a + 2b, and the four images are 0, 4, 4, 2. The calculations of the explanation are proved
+        too.
+  - id: dev.ring.points.first.what-is-a-value/value-at-the-conjugate
+    marks: {purpose: compute-values-at-a-point, capability: apply, about: [ring.points.kernels], needs: [], world: real
+        polynomials, load: 2, belief: The values at two different places have nothing to do with each other.}
+    form: numbers
+    question: A polynomial $f$ with real coefficients has the value $3 - 4i$ at $2 + i$. Let $f(2 - i) = a + bi$ with real
+      $a$ and $b$. Find $a$ and $b$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 3
+    - 4
+    explanation: Conjugation respects sums and products and leaves real numbers in place. So the value at the conjugate
+      of $z$ is the conjugate of the value at $z$. This gives $3 + 4i$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsAValue.lean
+      declaration: Arche.Drills.Items.WhatIsAValue.value_at_the_conjugate
+      scope: For every real polynomial f with f(2 + i) = 3 - 4i and all real a and b, f(2 - i) = a + bi exactly if a = 3
+        and b = 4. Such a polynomial exists, for example 11 - 4X. For every real polynomial and every complex z the value
+        at the conjugate of z is the conjugate of the value at z.
+- name: unseen
+  title: What do the values see?
+  show: 1
+  place: after "Is an element of"
+  note: '*A power that is zero.* If $a^k = 0$ for some $k \ge 1$, every homomorphism to a field sends $a$ to $0$. To show
+    that $a$ is not sent to $0$, one homomorphism is enough.'
+  items:
+  - id: dev.ring.points.first.what-is-a-value/zero-at-every-place
+    marks: {purpose: nilpotent-elements, capability: apply, about: [ring.spec.nil], needs: [], world: Z/72, load: 2, belief: Only
+        the element 0 has the value 0 everywhere.}
+    form: choice
+    many: true
+    question: Let $\mathbb{Z}/72$ be the ring of remainders on division by $72$. Which of these elements are sent to $0$
+      by every ring homomorphism from $\mathbb{Z}/72$ to a field?
+    options:
+    - $6$
+    - $12$
+    - $8$
+    - $30$
+    notes:
+    - ''
+    - ''
+    - Take the remainder on division by $3$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: We have $6^3 = 216 = 3 \cdot 72 = 0$. If $x^3 = 0$ in a field, then $x = 0$. So $6$ goes to $0$, and with
+      it its multiples $12$ and $30$. But $8$ goes to $2$ in $\mathbb{Z}/3$, and this is not $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatIsAValue.lean
+      declaration: Arche.Drills.Items.WhatIsAValue.zero_at_every_place
+      scope: Every ring homomorphism from ℤ/72 to any field sends 6, 12 and 30 to 0. The ring homomorphism to the field
+        ℤ/3 sends 8 to 2, which is not 0. The steps of the explanation are proved too.

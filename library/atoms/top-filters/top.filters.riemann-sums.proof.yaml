@@ -1,0 +1,59 @@
+id: top.filters.riemann-sums.proof
+kind: proof
+cluster: top-filters
+status: draft
+title: Between the lower and the upper sum
+gist: Every later Riemann sum lies between the lower and the upper sum of an earlier partition, and suitable tags
+  come as close as one likes to either of them.
+body: |-
+  *The argument*
+
+  *Step 1.* The tagged partitions form a directed set. The relation is reflexive and transitive, and there is at least one tagged partition. Given $(P,t)$ and $(Q,u)$, take the partition whose points are those of $P$ and those of $Q$, with any tags.
+
+  *Step 2.* If $f$ is integrable with the integral $J$, the net converges to $J$. Let $\varepsilon>0$. There is a partition $P$ with $U(f,P)-L(f,P)<\varepsilon$. Choose any tags $t$ for it. For $(Q,u)\ge(P,t)$ we have
+  $$L(f,P)\le L(f,Q)\le S(f,Q,u)\le U(f,Q)\le U(f,P).$$
+  The number $J$ lies between $L(f,P)$ and $U(f,P)$ too. So $|S(f,Q,u)-J|<\varepsilon$.
+
+  *Step 3.* If the net converges to $J$, then $f$ is integrable with the integral $J$. Let $\varepsilon>0$. There is a tagged partition $(P,t)$ with $|S(f,Q,u)-J|<\varepsilon$ for all $(Q,u)\ge(P,t)$. For other tags $u$ of the same partition we have $(P,u)\ge(P,t)$. Choose them such that $f(u_k)>M_k-\frac\varepsilon{b-a}$ for all $k$, where $M_k$ is the least upper bound of $f$ on $[x_{k-1},x_k]$. The lengths $x_k-x_{k-1}$ have the sum $b-a$, so $U(f,P)<S(f,P,u)+\varepsilon<J+2\varepsilon$. With other tags, close to the greatest lower bounds, we get $L(f,P)>J-2\varepsilon$. Let $L$ be the least upper bound of all lower sums and $U$ the greatest lower bound of all upper sums. We have $J-2\varepsilon<L\le U<J+2\varepsilon$ for every $\varepsilon>0$. So $L=U=J$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.filters.riemann-sums
+requires:
+- atom: top.net.stages
+  capability: apply
+  reason: Two tagged partitions need a common later one.
+- atom: top.net.limits
+  capability: apply
+  reason: Convergence gives a stage after which all sums are close to the limit.
+- atom: ana.integral.riemann
+  capability: apply
+  reason: A finer partition has a larger lower sum and a smaller upper sum.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The tagged partitions form a directed set.
+  title: A directed set
+- id: s2
+  output: If $f$ is integrable with the integral $J$, the net converges to $J$.
+  title: An integrable function
+- id: s3
+  output: If the net converges to $J$, then $f$ is integrable with the integral $J$.
+  title: A convergent net
+hypotheses:
+- hypothesis: f is bounded
+  used_in:
+  - s2
+  - s3
+  note: Otherwise the lower and upper sums are not defined.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/RiemannSums.lean
+  declaration: Arche.Lessons.First.W4Topology.RiemannSums.riemann_sums
+  scope: Both parts, in the three steps of the prose, for a bounded function on [a,b] with a < b; the integral is
+    defined by lower and upper sums, not by Mathlib's integral, and the effect of a refinement on these sums is
+    proved. The function is given on ℝ and only its values on [a,b] are used. Partitions and tags are recorded as
+    sequences of which only the first terms count, so one tagged partition has several records, which are equivalent
+    for the relation and have the same Riemann sum.

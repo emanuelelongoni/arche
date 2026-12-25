@@ -2,16 +2,18 @@ id: top.limits.pullback.factor.proof
 kind: proof
 cluster: top-limits
 status: draft
+title: The coordinates prescribe the map
+gist: The only possible value at w is the pair of the two given values, and it is a matching pair.
 body: |-
-  The coordinates prescribe the answer. Send w to (a(w), b(w)), which lies in P
-  by compatibility evaluated at w. The two projections are a and b, so the map
-  is continuous. Each rival has identical coordinates at every input and hence
-  agrees.
+  Let $u(w)=(a(w),b(w))$. This pair lies in $P$, because $f(a(w))=g(b(w))$. We have $\pi_X\circ u=a$ and $\pi_Y\circ u=b$. Both are continuous, so $u$ is continuous by [[top.limits.pullback.test]].
+
+  If $u'$ is another map with $\pi_X\circ u'=a$ and $\pi_Y\circ u'=b$, then $u'(w)$ has the same two coordinates as $u(w)$ for every $w$. So $u'=u$. $\blacksquare$
 source:
   path: library/sources/B.p079-082.squares.json
   part: pullback.factor.proof
 references:
 - arche.topology.proofs
+proves: top.limits.pullback.factor
 requires:
 - atom: top.limits.pullback.test
   capability: apply
@@ -31,4 +33,3 @@ lean:
   declaration: Arche.TopologyTests.pullLift
   path: lean/Arche/Lessons/TopologyTests.lean
   scope: Existence, both factorisation equations and uniqueness for every compatible pair.
-proves: top.limits.pullback.factor

@@ -1,0 +1,99 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "A list without gaps"
+  claim: 'Over the field with two elements exactly 1, 9 and 6 of the sixteen 2 by 2 matrices have rank 0, 1 and 2. Two of them have the same rank if and
+    only if steps of the following kinds lead from one to the other: exchanging the two rows or the two columns, adding one row to the other, adding one
+    column to the other. The map that sends a nonzero column u and a nonzero row w to the matrix (u_i w_j) is a bijection onto the matrices of rank 1. There
+    are more than 10^30 ten by ten matrices over this field.'
+  lean:
+    path: lean/Arche/Developments/SixteenMatrices/Claim1.lean
+    declaration: Arche.Developments.SixteenMatrices.Claim1.certificate
+    scope: All parts of the claim, where the field with two elements is the set of remainders on division by 2. The rank is the dimension of the span of
+      the columns. A way from one matrix to another consists of finitely many steps, perhaps none.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Choose both bases", the pause'
+  claim: 'Let T : V -> Y be linear, b_1, ..., b_n a basis of V such that b_(r+1), ..., b_n is a basis of ker T. Then T(b_1), ..., T(b_r) are independent
+    and span im T.'
+  lean:
+    path: lean/Arche/Developments/SixteenMatrices/Claim2.lean
+    declaration: Arche.Developments.SixteenMatrices.Claim2.certificate
+    scope: All parts of the claim, over every field and for every space Y, also one of infinite dimension. The basis vectors are numbered from 0, so the
+      first r are those with a number less than r. The hypothesis is a basis of the kernel whose members are the vectors b_i from the place r on.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The same with a table of numbers"'
+  claim: Over the rational numbers the matrix with rows (1,2,0,5) and (0,0,1,3) becomes the matrix with rows (1,0,0,0) and (0,1,0,0) when the first column
+    is subtracted twice from the second and five times from the fourth, the third is subtracted three times from the fourth, and then the second and third
+    columns are exchanged. Let A be an m by n matrix of rank r and P, Q invertible with PAQ = J_r. Then the last n - r columns of Q are a basis of the kernel
+    of A.
+  lean:
+    path: lean/Arche/Developments/SixteenMatrices/Claim3.lean
+    declaration: Arche.Developments.SixteenMatrices.Claim3.certificate
+    scope: All parts of the claim. The four column operations of the example are calculated one after the other over the rational numbers; the statement
+      on the kernel is proved over every field and for all m, n and r, with rows and columns numbered from 0. That P and Q exist is an assumption here;
+      it is the theorem of the atom.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"When source and target are the same"'
+  claim: Over every field A = [[1,0],[0,0]] and B = [[0,1],[0,0]] have rank 1, A^2 = A, B^2 = 0, there are invertible P, Q with B = PAQ, and there is no
+    invertible P with B = P^(-1) A P.
+  lean:
+    path: lean/Arche/Developments/SixteenMatrices/Claim4.lean
+    declaration: Arche.Developments.SixteenMatrices.Claim4.certificate
+    scope: All parts of the claim, over every field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "A matrix thrown with coins"
+  claim: Over the field with two elements there are prod_(k=0)^(n-1) (2^n - 2^k) invertible n by n matrices. Divided by 2^(n^2) this is prod_(k=1)^n (1
+    - 2^(-k)). For every n >= 1 this number is greater than 1/4, and for n >= 2 it is at most 3/8. It decreases with n, and for all n >= 12 it lies between
+    0.288 and 0.289.
+  lean:
+    path: lean/Arche/Developments/SixteenMatrices/Claim5.lean
+    declaration: Arche.Developments.SixteenMatrices.Claim5.certificate
+    scope: All parts of the claim, where the field with two elements is the set of remainders on division by 2. The probability is the number of invertible
+      matrices divided by the number of all matrices, which is proved to be 2^(n^2); the coins themselves are not modelled. The product formula and the
+      strict decrease are proved from n = 0 on, and the limit itself is not treated.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "The same question for sets"
+  claim: 'For maps f, g : X -> Y between finite sets there are bijections p of X and q of Y with g = q o f o p if and only if the numbers of elements over
+    the points of Y agree up to order. For |X| = |Y| = 4 there are 5 classes, for |X| = |Y| = 5 there are 7. The number of partitions of 4 is 5 and of 5
+    is 7. If T : V -> Y is linear and T(v_0) = y, then T(v) = y holds if and only if v - v_0 is in ker T.'
+  lean:
+    path: lean/Arche/Developments/SixteenMatrices/Claim6.lean
+    declaration: Arche.Developments.SixteenMatrices.Claim6.certificate
+    scope: All parts of the claim. The numbers of elements over the points of Y are compared as a multiset, and a class is a class of maps under bijections
+      of source and target. The numbers 5 and 7 are proved for all sets X and Y of the given sizes, and the statement on T(v) = y over every field, without
+      a condition on the dimensions.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

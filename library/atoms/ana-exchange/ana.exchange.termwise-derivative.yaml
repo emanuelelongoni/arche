@@ -1,0 +1,30 @@
+id: ana.exchange.termwise-derivative
+kind: statement
+cluster: ana-exchange
+status: draft
+title: Differentiating a series term by term
+gist: If a series of numbers bounds the derivatives of the terms everywhere, the sum may be differentiated in each
+  term.
+body: |-
+  Let $I\subseteq\mathbb R$ be a bounded interval with more than one point, let $V$ be a real Banach space, and let $f_1,f_2,\ldots:I\to V$ be differentiable at every point of $I$. Suppose that
+
+  - there are numbers $M_1,M_2,\ldots\ge0$ with $\sum M_k<\infty$ and $\|f_k'(x)\|\le M_k$ for all $x\in I$ and all $k$, and
+  - for some point $x_0\in I$ the series $\sum_kf_k(x_0)$ converges.
+
+  Then $\sum_kf_k$ converges uniformly on $I$, its sum is differentiable, and
+  $$\Bigl(\sum_kf_k\Bigr)'(x)=\sum_kf_k'(x)\qquad\text{for all }x\in I.$$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: The derivative of a function on an interval.
+- atom: ana.near.absolute-series
+  capability: read
+  reason: Series of vectors in a Banach space.
+relations:
+- relation: contrasts-with
+  target: ana.second-proofs.false-termwise
+  reason: There the functions are bounded by a series of numbers and the derivatives are not.

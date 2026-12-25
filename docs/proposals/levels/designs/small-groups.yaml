@@ -35,6 +35,8 @@ readings:
       proofs: [grp.sylow.order-pq-structure.proof-sylow-counts, grp.sylow.order-pq-relation.proof-conjugate-p-times,
         grp.sylow.nonabelian-order-pq-is-affine.proof-cosets-in-coordinates, grp.sylow.order-pq-presentation.proof-map-onto-the-affine-group]
       examples: [grp.sylow.eg-order-85, grp.cosets.eg-orders-6-10-15]
+    leads:
+      division/what-powers-do: The solutions of $t^p = 1$ modulo a prime decide here. There one sees when powers of a remainder return to $1$.
 
   - id: p2q
     question: What are the groups of order $p^2q$?
@@ -66,6 +68,7 @@ readings:
       refutes: [grp.classification.false-inequivalent-actions-differ]
     leads:
       no-simple-order/what-a-number-forbids: For three different primes the count of elements still gives a normal subgroup, and there it is used against simple groups.
+      invariant/which-lines-map-keep: The group $C_p \times C_p$ is a plane over the field with $p$ elements, and an element of order $q$ acts on it by a matrix. Does it keep a line?
 
   - id: two-runs
     question: What are the groups of order $4\ell$, and of order $18$?
@@ -94,6 +97,8 @@ readings:
       proofs: [grp.classification.order-4p.proof-semidirect-cases, grp.classification.order-18.proof-fixed-and-inverted-parts]
       examples: [grp.classification.eg-order-20, grp.classification.eg-models-of-order-4p]
       refutes: [grp.classification.false-4p-count-constant]
+    leads:
+      invariant/when-there-basis-eigenvectors: An element of order two acts on $C_3 \times C_3$ as an operator $T$ with $T^2 = 1$ over the field with three elements. It has a basis of eigenvectors, with eigenvalues $1$ or $-1$. The three possible pairs give three of the five groups of order $18$.
     note: >-
       Two of the groups of order $18$ have nine involutions. Only $D_9$ has an element of order nine.
 
@@ -128,6 +133,8 @@ readings:
       grp.classification.order-4: Settled by a table.
       grp.classification.order-6: A case of order $2p$.
       grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting: The count of the reading before.
+    leads:
+      without-distance/what-is-a-finite-space: Another small list. Three points with names carry $29$ topologies, and only nine if the names are forgotten. Which of the two ways of counting was used here?
     note: >-
       Show that the groups in the list are different from their own data, such as orders of elements and centres. That
       such numbers always suffice up to order fifteen is proved only in the reading on telling groups apart.
@@ -156,6 +163,8 @@ readings:
     leaves:
       grp.classification.coprime-totient-implies-cyclic: One direction.
       grp.extensions.cyclic-numbers: The same from the structure of groups of square-free order.
+    leads:
+      division/what-powers-do: The number $\varphi(n)$ decided everything here. There you see that it counts the remainders modulo $n$ that have an inverse, and how to find it from the prime factors of $n$.
 
   - id: telling-apart
     question: Which numbers tell two groups apart?
@@ -181,6 +190,8 @@ readings:
       refutes: [grp.classification.false-agreeing-invariants-isomorphic, grp.classification.false-involutions-complete-on-order-8]
     leaves:
       grp.classification.standard-invariants: Known from the reading on isomorphisms.
+    leads:
+      graph-means/when-same-graph: For graphs one also looks for numbers that do not depend on names. The numbers of lines at the points are the first idea, and they too are not enough.
 
   - id: data-sheets
     question: What do the data sheets of small groups have in common?
@@ -212,3 +223,5 @@ readings:
       grp.zoo.s3-times-c2: A sheet that is filled in by coordinates.
       grp.zoo.v4-data: The smallest sheet.
       grp.zoo.v4-subgroup-lattice: The same.
+    leads:
+      plane-motions/which-figures-have-which-groups: None of the groups on this page is the full group of symmetries of a figure in the plane. If such a group is finite, it is cyclic or dihedral. There you see why a common fixed point forces this.

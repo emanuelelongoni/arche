@@ -1,0 +1,31 @@
+id: x.ana.exchange.logarithm
+kind: problem
+cluster: ana-exchange
+status: draft
+title: An integral that is easier with a parameter
+gist: Put a parameter into an integral, differentiate, and find a value that is hard to reach through an antiderivative.
+body: |-
+  For $t>0$ let $f(t,x)=\dfrac{x^t-1}{\ln x}$ for $0<x<1$, $f(t,0)=0$ and $f(t,1)=t$. Let $F(t)=\int_0^1f(t,x)\,dx$.
+
+  (a) Show that $f$ is continuous on $(0,\infty)\times[0,1]$ and that $\partial_tf(t,x)=x^t$, where $0^t=0$.
+
+  (b) Compute $F'(t)$.
+
+  (c) Show that $0\le f(t,x)\le t$, and compute $F(1)=\int_0^1\frac{x-1}{\ln x}\,dx$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.exchange.parameter
+  capability: read
+  reason: Differentiate an integral with respect to a parameter.
+exercises:
+- atom: ana.exchange.parameter
+  capability: apply
+- atom: ana.exchange.limits
+  capability: recognise
+cue: hinted
+difficulty:
+- idea
+- coordination

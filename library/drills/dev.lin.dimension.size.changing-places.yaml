@@ -1,0 +1,196 @@
+owner: dev.lin.dimension.size.changing-places
+piles:
+- name: swap
+  title: Who can leave?
+  show: 2
+  place: before "There are only so many places"
+  note: '*Look at the coordinates.* Write the newcomer in the old basis, and see which of the old vectors occur in it. Then
+    ask what is still reached after each departure.'
+  items:
+  - id: dev.lin.dimension.size.changing-places/which-place
+    marks: {purpose: exchange-one, capability: apply, about: [lin.exchange.one], needs: [], world: triples, load: 1, belief: A
+        new vector can take any place.}
+    form: choice
+    many: true
+    question: The vector $v = (2, 0, -1)$ is put into the standard basis of the space of all triples of rational numbers,
+      in the place of one of its vectors. For which of them does one get a basis again?
+    options:
+    - $(1, 0, 0)$
+    - $(0, 1, 0)$
+    - $(0, 0, 1)$
+    answer:
+    - 0
+    - 2
+    explanation: We have $v = 2 \cdot (1, 0, 0) - (0, 0, 1)$. The coordinates at the first and the third vector are not
+      $0$, so each of these can be reached from $v$ and the others. The second does not occur in $v$. Without it no triple
+      with a second entry other than $0$ is reached.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChangingPlaces.lean
+      declaration: Arche.Drills.Items.ChangingPlaces.which_place
+      scope: 'The vector (2, 0, -1) in the place of the first or of the third standard vector gives a basis of the rational
+        triples, and in the place of the second it does not. The reasons of the explanation are proved too, and the general
+        rule: for every finite basis over every field, the exchange gives a basis exactly when the coordinate at the vector
+        that leaves is not 0.'
+  - id: dev.lin.dimension.size.changing-places/new-coordinates
+    marks: {purpose: exchange-one, capability: apply, about: [lin.exchange.one], needs: [], world: any vector space, load: 2,
+      belief: 'If only one basis vector changes, only one coordinate changes.'}
+    form: numbers
+    question: The vectors $b, c$ are a basis. Put $v = b + 2c$ in the place of $b$. What are the coordinates of $3b + 5c$
+      in the new basis $v, c$?
+    rows:
+    - The number at $v$
+    - The number at $c$
+    answer:
+    - 3
+    - -1
+    explanation: We have $b = v - 2c$. So $3b + 5c = 3v - 6c + 5c = 3v - c$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChangingPlaces.lean
+      declaration: Arche.Drills.Items.ChangingPlaces.new_coordinates
+      scope: In every vector space over every field, if b, c is a basis, then v, c is one too, and 3b + 5c has the coordinates
+        3 at v and -1 at c and no others. The calculation of the explanation is proved too.
+- name: places
+  title: Between two lists
+  show: 1
+  place: before "The same with equations"
+  note: '*Compare two lists at a time.* A basis is a list too, and it has both properties. Hold it against each of the lists
+    that you know, and ask what each comparison says.'
+  items:
+  - id: dev.lin.dimension.size.changing-places/between
+    marks: {purpose: compare-lists, capability: apply, about: [lin.exchange.steinitz], needs: [], world: any vector space,
+      load: 1}
+    form: numbers
+    question: In a space $V$ there are $4$ independent vectors. Moreover $V$ is spanned by some $7$ vectors. Nothing else
+      is known.
+    rows:
+    - How many vectors does a basis of $V$ have at least?
+    - How many does it have at most?
+    answer:
+    - 4
+    - 7
+    explanation: 'A basis spans, so the $4$ independent vectors are not more than its vectors. And a basis is independent,
+      so it has at most $7$ vectors. Every number from $4$ to $7$ is possible: in the space of all lists of $4$, $5$, $6$
+      or $7$ rational numbers there are $4$ independent vectors, and $7$ vectors that span, where some may occur twice.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChangingPlaces.lean
+      declaration: Arche.Drills.Items.ChangingPlaces.between
+      scope: In every vector space over every field with 4 independent vectors and 7 vectors that span, there is a basis,
+        and every basis is finite with at least 4 and at most 7 vectors. The spaces of all lists of 4, 5, 6 or 7 rational
+        numbers show that each number occurs, and there the 7 spanning vectors can even be all different.
+- name: equations
+  title: Unknowns and equations
+  show: 1
+  place: before "Two proofs, side by side"
+  note: '*Count, and then doubt.* There is always the solution in which everything is $0$. The question is whether there
+    is another one, whatever the numbers in front of the unknowns are.'
+  items:
+  - id: dev.lin.dimension.size.changing-places/another-solution
+    marks: {purpose: more-unknowns, capability: recognise, about: [lin.exchange.steinitz.proof-by-equations], needs: [],
+      world: equations, load: 1, belief: As many equations as unknowns are enough for another solution.}
+    form: choice
+    many: true
+    question: All right sides of a system of linear equations are $0$, and the scalars are the rational numbers. In which
+      cases is there *always* a solution in which not all unknowns are $0$?
+    options:
+    - $3$ equations, $4$ unknowns
+    - $3$ equations, $3$ unknowns
+    - $4$ equations, $3$ unknowns
+    - $1$ equation, $2$ unknowns
+    answer:
+    - 0
+    - 3
+    explanation: 'With more unknowns than equations there always is one. In the other two cases there may be none: take
+      the equations $x_1 = 0$, $x_2 = 0$, $x_3 = 0$, and if a fourth is needed, write the last one twice.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChangingPlaces.lean
+      declaration: Arche.Drills.Items.ChangingPlaces.another_solution
+      scope: Over the rational numbers another solution always exists in the first and the last case, and not always in
+        the other two, by the systems that the explanation names. With more unknowns than equations another solution always
+        exists, over every field.
+- name: size
+  title: What is the dimension?
+  show: 1
+  place: before "Checking one half"
+  note: '*What can be chosen freely?* Look for a few numbers that decide everything else and may be anything. Then write
+    down the vectors that belong to them, and check that they are a basis.'
+  items:
+  - id: dev.lin.dimension.size.changing-places/three-spaces
+    marks: {purpose: find-a-dimension, capability: apply, about: [lin.systems.rank], needs: [], world: mixed, load: 2, belief: The
+        dimension does not depend on the scalars.}
+    form: numbers
+    question: What is the dimension of each of these spaces?
+    rows:
+    - The polynomials $p$ of degree at most $3$ with rational coefficients and $p(1) = 0$
+    - The sequences $a_0, a_1, a_2, \dots$ of rational numbers with $a_{n+2} = a_n$ for all $n$
+    - All pairs of complex numbers, with the real numbers as scalars
+    answer:
+    - 3
+    - 2
+    - 4
+    explanation: If $p(1) = 0$, then $p = (x - 1)\,q$ with a polynomial $q$ of degree at most $2$, and any such $q$ is allowed.
+      So $x - 1$, $(x - 1)x$, $(x - 1)x^2$ are a basis. A sequence with $a_{n+2} = a_n$ is decided by $a_0$ and $a_1$, which
+      can be anything. A pair of complex numbers consists of four real numbers, and $(1, 0), (i, 0), (0, 1), (0, i)$ is
+      a basis.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChangingPlaces.lean
+      declaration: Arche.Drills.Items.ChangingPlaces.three_spaces
+      scope: The three dimensions are 3, 2 and 4. Proved too are that the polynomials of the first space are exactly the
+        products of x - 1 with a polynomial of degree at most 2, that the two bases named in the explanation are bases,
+        and that a sequence of the second space is decided by its first two entries, which can be anything.
+- name: half
+  title: Is it enough?
+  show: 2
+  place: before "What to take with you"
+  note: '*Which number, and which half?* For each condition ask first how many vectors there are, and then what is known
+    about them. If you doubt, look for an example in the ordinary space.'
+  items:
+  - id: dev.lin.dimension.size.changing-places/enough-for-a-basis
+    marks: {purpose: count-to-a-basis, capability: recognise, about: [lin.exchange.subspace], needs: [], world: three dimensions,
+      load: 2, belief: Three different vectors in a space of dimension three are a basis.}
+    form: choice
+    many: true
+    question: The space $V$ has dimension $3$. Which of these are certainly a basis of $V$?
+    options:
+    - Three independent vectors
+    - Three vectors that span $V$
+    - Three different vectors, none of them $0$
+    - Four vectors that span $V$
+    - An independent list to which no vector can be added so that it stays independent
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: Three independent vectors are enough, and so are three that span. Three different vectors can lie in one
+      plane through $0$. Four vectors are too many for a basis. An independent list has at most three vectors, and if it
+      has less, it does not span, so another vector can be added. So a list to which none can be added has three, and is
+      a basis.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChangingPlaces.lean
+      declaration: Arche.Drills.Items.ChangingPlaces.enough_for_a_basis
+      scope: For every vector space of dimension 3 over every field, the first, the second and the last condition always
+        give a basis. In every such space there are three different vectors, none of them 0, that lie in one plane and are
+        not a basis, and there are four vectors that span, while no list of four vectors is a basis. It is proved too that
+        an independent list with less than three vectors does not span and can be made longer.
+  - id: dev.lin.dimension.size.changing-places/same-size-subspace
+    marks: {purpose: count-to-a-basis, capability: explain, about: [lin.exchange.subspace], needs: [], world: infinite dimension,
+      load: 2, belief: Counting to the dimension is enough in every space.}
+    form: yesno
+    question: Let $W$ be a subspace of $V$. The vectors of a basis of $W$ can be matched one to one with the vectors of
+      a basis of $V$. Must $W$ be all of $V$?
+    answer: false
+    explanation: It must be if $V$ has finite dimension. But let $V$ be the space of all polynomials, and $W$ the subspace
+      of those with $p(0) = 0$. Then $1, x, x^2, \dots$ is a basis of $V$, and $x, x^2, x^3, \dots$ is a basis of $W$. Match
+      $x^n$ with $x^{n+1}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ChangingPlaces.lean
+      declaration: Arche.Drills.Items.ChangingPlaces.same_size_subspace
+      scope: 'The subspace need not be everything: over every field, the polynomials with p(0) = 0 have the basis x, x²,
+        x³, … and are not all polynomials, whose basis is 1, x, x², …. In every space of finite dimension, over every field,
+        a subspace with a basis that can be matched with a basis of the space is the whole space.'

@@ -1,0 +1,53 @@
+id: lin.bilinear.eg-complex
+kind: example
+cluster: lin-bilinear
+status: draft
+title: The field below the sign matters
+gist: Over the real numbers the complex numbers times themselves have dimension four, and over themselves dimension
+  one.
+body: |-
+  *Over the complex numbers*
+
+  $\mathbb C\otimes_{\mathbb C}\mathbb C$ has dimension $1$ over $\mathbb C$, and $i\otimes i=i\cdot i\,(1\otimes1)=-(1\otimes1)$. Numbers may cross the sign, and $i$ is a number.
+
+  *Over the real numbers*
+
+  $\mathbb C\otimes_{\mathbb R}\mathbb C$ has dimension $4$ over $\mathbb R$, with the basis $1\otimes1,\ 1\otimes i,\ i\otimes1,\ i\otimes i$. In particular $i\otimes i\ne-(1\otimes1)$. Only real numbers may cross.
+
+  *What it is*
+
+  The map $(x,y)\mapsto(xy,x\overline y)$ from $\mathbb C\times\mathbb C$ to $\mathbb C^2$ is bilinear over $\mathbb R$. So there is a real linear map $\mu\colon\mathbb C\otimes_{\mathbb R}\mathbb C\to\mathbb C^2$ with $\mu(x\otimes y)=(xy,x\overline y)$. It sends the four basis vectors to
+  $$(1,1),\quad(i,-i),\quad(i,i),\quad(-1,1).$$
+  These are independent over $\mathbb R$, and $\mathbb C^2$ has the real dimension $4$. So $\mu$ is an isomorphism.
+
+  *Products that are zero*
+
+  We have $\mu(xx'\otimes yy')=\mu(x\otimes y)\,\mu(x'\otimes y')$, where pairs are multiplied entry by entry. So $\mathbb C\otimes_{\mathbb R}\mathbb C$ can be multiplied by the rule $(x\otimes y)(x'\otimes y')=xx'\otimes yy'$, and then it is the ring $\mathbb C\times\mathbb C$. The elements $i\otimes1-1\otimes i$ and $i\otimes1+1\otimes i$ go to $(0,2i)$ and $(2i,0)$. Neither is $0$, but their product is.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.bilinear.exists
+  capability: apply
+  reason: Define a real linear map on the tensor product by its values on products.
+- atom: lin.multilinear.tensor-basis
+  capability: read
+  reason: Know the dimension of a tensor product.
+parts:
+- id: over-the-complex-numbers
+  title: Over the complex numbers
+- id: over-the-real-numbers
+  title: Over the real numbers
+- id: what-it-is
+  title: What it is
+- id: products-that-are-zero
+  title: Products that are zero
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/Complex.lean
+  declaration: Arche.Lessons.First.L2Tensors.Complex.complex
+  scope: 'Every claim, for Mathlib''s TensorProduct over ℂ and over ℝ: the dimensions 1 and 4, i ⊗ i in both cases,
+    the basis of four products, the map μ with its uniqueness, its four values, their independence and that μ is
+    bijective. The multiplication with the stated rule exists and is unique among maps bilinear over ℝ; it is carried
+    over from ℂ × ℂ by μ, it is Mathlib''s multiplication, and μ is an isomorphism of rings. The two elements go
+    to (0, 2i) and (2i, 0), are not 0, and have product 0.'

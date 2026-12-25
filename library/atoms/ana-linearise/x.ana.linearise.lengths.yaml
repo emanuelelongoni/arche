@@ -1,0 +1,35 @@
+id: x.ana.linearise.lengths
+kind: problem
+cluster: ana-linearise
+status: draft
+title: Where does a length have a derivative?
+gist: Find the points at which the usual length and the largest entry are differentiable functions.
+body: |-
+  (a) Let $V\ne\{0\}$ be a real normed space. Show that $x\mapsto\|x\|$ is not differentiable at $0$.
+
+  (b) Let $V$ be a real vector space with an inner product and $|x|=\sqrt{\langle x,x\rangle}$. Compute the derivative of $x\mapsto|x|$ at a point $a\ne0$.
+
+  (c) At which points of $\mathbb R^2$ is $\|(x,y)\|=\max(|x|,|y|)$ differentiable?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.linearise.derivative
+  capability: read
+  reason: The derivative of a function on a normed space.
+- atom: ana.near.norm
+  capability: read
+  reason: Different lengths on the same space.
+exercises:
+- atom: ana.linearise.derivative
+  capability: apply
+- atom: ana.linearise.first-properties
+  capability: apply
+- atom: ana.linearise.product
+  capability: apply
+- atom: ana.linearise.chain
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

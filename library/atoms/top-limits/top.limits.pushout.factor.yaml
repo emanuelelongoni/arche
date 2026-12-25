@@ -2,10 +2,12 @@ id: top.limits.pushout.factor
 kind: statement
 cluster: top-limits
 status: draft
-body: |-
-  Given any W and continuous a from X to W and b from Y to W satisfying a ∘ f =
-  b ∘ g, there is exactly one continuous v from Q to W with v ∘ iX = a and v ∘
-  iY = b.
+title: Two maps that agree on the seam are one map
+gist: Continuous maps on both pieces that take the same value at glued points come from exactly one map on the glued
+  space.
+body: Let $Q$ be the pushout of continuous maps $f:Z\to X$ and $g:Z\to Y$. Let $W$ be a topological space, and let $a:X\to
+  W$ and $b:Y\to W$ be continuous maps with $a\circ f=b\circ g$. There is exactly one continuous map $v:Q\to W$ with
+  $v\circ i_X=a$ and $v\circ i_Y=b$.
 source:
   path: library/sources/B.p079-082.squares.json
   part: pushout.factor

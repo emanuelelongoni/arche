@@ -1,0 +1,214 @@
+owner: dev.grp.products.crt.two-wheels
+piles:
+- name: orders
+  title: The order of a pair
+  show: 1
+  place: after the order of a pair
+  note: '*Entry by entry, then together.* First find the order of each entry in its own group. A power of the pair is the
+    identity exactly when both entries are, so take a common multiple, and the least one.'
+  items:
+  - id: dev.grp.products.crt.two-wheels/order-of-a-pair
+    marks: {purpose: order-of-a-pair, capability: apply, about: [grp.products.crt], needs: [], world: several, load: 1,
+      belief: The orders of the entries are multiplied.}
+    form: numbers
+    question: $C_n$ are the residues modulo $n$ under addition, and $S_3$ is the group of the permutations of three things.
+      What is the order of each pair?
+    rows:
+    - $(2, 3)$ in $C_{12} \times C_8$
+    - $(6, 10)$ in $C_9 \times C_{15}$
+    - $((1\,2), 1)$ in $S_3 \times C_4$
+    - $(1, 1)$ in $C_{14} \times C_{21}$
+    answer:
+    - 24
+    - 3
+    - 4
+    - 42
+    explanation: The entries have the orders $6$ and $8$, then $3$ and $3$, then $2$ and $4$, then $14$ and $21$. The order
+      of the pair is the least common multiple. In the second line, $6$ has order $3$ modulo $9$, because $18$ is the least
+      positive multiple of $6$ that is divisible by $9$. In the same way $10$ has order $3$ modulo $15$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWheels.lean
+      declaration: Arche.Drills.Items.TwoWheels.order_of_a_pair
+      scope: Proves the orders of the four pairs and of all their entries, and for all groups that the order of a pair is
+        the least common multiple of the orders of its entries, if these are finite. 18 is the least positive multiple of
+        6 that is divisible by 9.
+- name: two-remainders
+  title: From remainders to the number
+  show: 1
+  place: after the two ways to find a number
+  note: '*Two ways.* Go through the numbers that satisfy one condition until the other holds as well. Or find a number that
+    is $1$ for the first and $0$ for the second, another one with the two exchanged, and combine.'
+  items:
+  - id: dev.grp.products.crt.two-wheels/find-the-number
+    marks: {purpose: find-the-number, capability: apply, about: [grp.products.crt], needs: [], world: remainders, load: 2,
+      belief: One must try all numbers.}
+    form: numbers
+    question: What is the least integer $x \ge 0$ with these remainders?
+    rows:
+    - $3$ on division by $5$, and $4$ on division by $7$
+    - $0$ on division by $4$, and $1$ on division by $9$
+    - $4$ on division by $5$, and $6$ on division by $7$
+    answer:
+    - 18
+    - 28
+    - 34
+    explanation: The numbers with remainder $4$ on division by $7$ begin with $4, 11, 18$, and $18$ leaves $3$ on division
+      by $5$. The multiples $0, 4, 8, \ldots$ of $4$ leave the remainders $0, 4, 8, 3, 7, 2, 6, 1$ on division by $9$, and
+      the eighth of them is $28$. In the last line $x + 1$ is a multiple of $5$ and of $7$, so of $35$, and the least such
+      $x$ is $34$. In each case no smaller number will do, since two solutions differ by a multiple of $35$ or $36$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWheels.lean
+      declaration: Arche.Drills.Items.TwoWheels.find_the_number
+      scope: Proves that 18, 28 and 34 are the least integers x >= 0 with the given remainders, and that the solutions of
+        each line are exactly the numbers that differ from this one by a multiple of 35, 36 and 35. The lists of the explanation
+        are computed, and the condition of the last line says that x + 1 is a multiple of 5 and of 7.
+- name: several-wheels
+  title: More than two factors
+  show: 1
+  place: after the product of three groups
+  note: '*Any two of them.* Compare the orders in pairs. One pair with a common divisor larger than $1$ is enough to decide
+    the question, even if no number larger than $1$ divides all the orders at once.'
+  items:
+  - id: dev.grp.products.crt.two-wheels/which-products-are-cyclic
+    marks: {purpose: which-products-are-cyclic, capability: recognise, about: [grp.products.product-of-cyclics-cyclic-iff],
+      needs: [], world: Z/n, load: 2, belief: It is enough that no number except one divides all the orders.}
+    form: choice
+    many: true
+    question: $C_n$ are the residues modulo $n$ under addition. Which of these groups are cyclic?
+    options:
+    - $C_4 \times C_9 \times C_{25}$
+    - $C_2 \times C_3 \times C_4$
+    - $C_6 \times C_{35}$
+    - $C_8 \times C_9 \times C_{15}$
+    - $C_1 \times C_{12}$
+    notes:
+    - ''
+    - Compare the first and the last factor.
+    - ''
+    - Compare the last two factors.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: A product of finite cyclic groups is cyclic exactly when no two of the orders have a common divisor except
+      $1$. In the second line $2$ and $4$ have the common divisor $2$, and in the fourth $9$ and $15$ have the common divisor
+      $3$. The group $C_1$ has one element, and $1$ has no common divisor with $12$ except $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWheels.lean
+      declaration: Arche.Drills.Items.TwoWheels.which_products_are_cyclic
+      scope: 'Proves for the five groups which are cyclic: the first, the third and the fifth. Proves also that a product
+        of finitely many finite cyclic groups is cyclic exactly when no two of the orders have a common divisor except 1.
+        In the second and the fourth line no number except 1 divides all three orders.'
+- name: parts
+  title: One part for each prime
+  show: 1
+  place: after the groups that cannot be split
+  note: '*Powers of the element itself.* The parts of $a$ need not be looked for outside. Each is a power of $a$, and its
+    exponent is a number with prescribed remainders.'
+  items:
+  - id: dev.grp.products.crt.two-wheels/split-an-element
+    marks: {purpose: split-an-element, capability: apply, about: [grp.products.cyclic-coprime-splitting], needs: [], world: any,
+      load: 3, belief: 'The parts are the powers with the exponents 15, 20 and 12.'}
+    form: numbers
+    question: An element $a$ has order $60$. It is a product $a = xyz$ of powers of $a$, where $x$ has order $4$, $y$ has
+      order $3$ and $z$ has order $5$, and this is possible in only one way. Write each of them as $a^k$ with $0 \le k <
+      60$. Which $k$ belongs to each?
+    rows:
+    - $x$
+    - $y$
+    - $z$
+    answer:
+    - 45
+    - 40
+    - 36
+    explanation: If $a^k$ has order $4$, then $k$ is a multiple of $15$. The exponents of $y$ and $z$ are multiples of $20$
+      and of $12$, so both are multiples of $4$. As the three exponents add up to $1$ modulo $60$, the exponent of $x$ leaves
+      the remainder $1$ on division by $4$. Among $0, 15, 30, 45$ this is $45$. In the same way one finds $40$, a multiple
+      of $20$ with remainder $1$ on division by $3$, and $36$, a multiple of $12$ with remainder $1$ on division by $5$.
+      Indeed $45 + 40 + 36 = 121 = 2 \cdot 60 + 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWheels.lean
+      declaration: Arche.Drills.Items.TwoWheels.split_an_element
+      scope: Proves for every group and every element a of order 60 that a = a^i a^j a^k with factors of the orders 4, 3
+        and 5 and exponents from 0 to 59 holds exactly for 45, 40 and 36, and that there is exactly one such triple of powers
+        of a. The exponents of elements of the orders 4, 3 and 5 are multiples of 15, 20 and 12, and the exponents 15, 20
+        and 12 themselves do not give the product a.
+- name: common-divisors
+  title: Wheels with a common divisor
+  show: 2
+  place: at the end, after the comparison of two products
+  note: '*Go down to the primes.* Two conditions can disagree only at a prime that divides both moduli. And if two products
+    of finite cyclic groups have the same prime powers, they are isomorphic, whatever the way in which these are grouped.
+    To tell two products apart, compare orders of elements.'
+  items:
+  - id: dev.grp.products.crt.two-wheels/remainders-that-fit
+    marks: {purpose: remainders-that-fit, capability: apply, about: [grp.products.crt-general-gcd], needs: [], world: remainders,
+      load: 2, belief: 'If the moduli have a common divisor, there is no solution.'}
+    form: choice
+    many: true
+    question: For which $a$ and $b$ is there an integer that leaves the remainder $a$ on division by $12$ and the remainder
+      $b$ on division by $18$?
+    options:
+    - $a = 5$, $b = 11$
+    - $a = 1$, $b = 9$
+    - $a = 0$, $b = 12$
+    - $a = 7$, $b = 1$
+    - $a = 2$, $b = 10$
+    notes:
+    - ''
+    - Compare the remainders on division by $3$.
+    - ''
+    - ''
+    - Compare the remainders on division by $3$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The greatest common divisor of $12$ and $18$ is $6$. So there is such an integer exactly when $a$ and $b$
+      leave the same remainder on division by $6$. Examples are $29$, $12$ and $19$. In the second line one remainder is
+      $1$ and the other $3$. In the last $b$ leaves $4$, and $a$ leaves $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWheels.lean
+      declaration: Arche.Drills.Items.TwoWheels.remainders_that_fit
+      scope: Proves for the five pairs whether there is an integer with these remainders, and for all remainders a on division
+        by 12 and b on division by 18 that there is one exactly when a and b leave the same remainder on division by 6.
+        The examples 29, 12 and 19 are checked.
+  - id: dev.grp.products.crt.two-wheels/regroup-the-primes
+    marks: {purpose: regroup-the-primes, capability: apply, about: [grp.products.crt-general-gcd], needs: [], world: Z/n,
+      load: 2, belief: Groups that are products of different numbers are different.}
+    form: choice
+    many: true
+    question: $C_n$ are the residues modulo $n$ under addition. Which of these groups are isomorphic to $C_{10} \times C_{12}$?
+    options:
+    - $C_2 \times C_{60}$
+    - $C_4 \times C_{30}$
+    - $C_{120}$
+    - $C_6 \times C_{20}$
+    - $C_2 \times C_2 \times C_{30}$
+    notes:
+    - ''
+    - ''
+    - What is the largest order in $C_{10} \times C_{12}$?
+    - ''
+    - Has this group an element of order $4$? Has $C_{10} \times C_{12}$ one?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'Split at the primes: $C_{10} \times C_{12}$ is isomorphic to $C_2 \times C_5 \times C_4 \times C_3$. The
+      first, the second and the fourth group have the same parts $C_2$, $C_4$, $C_3$, $C_5$. $C_{120}$ has an element of
+      order $120$, but in $C_{10} \times C_{12}$ all orders divide $60$. And $(0, 3)$ in $C_{10} \times C_{12}$ has order
+      $4$, but in the last group all orders divide $30$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWheels.lean
+      declaration: Arche.Drills.Items.TwoWheels.regroup_the_primes
+      scope: 'Proves that the first, the second and the fourth group are isomorphic to C_10 x C_12, and all four to C_2
+        x C_5 x C_4 x C_3. The two others are not isomorphic to it: all orders in C_10 x C_12 divide 60 but C_120 has an
+        element of order 120, and C_2 x C_2 x C_30 has no element of order 4 but C_10 x C_12 has one.'

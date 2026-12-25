@@ -1,0 +1,55 @@
+# How the three proofs of the page hang together. Every strut is a true dependence: what stands lower is used by what
+# stands higher.
+alt: >-
+  Three proofs drawn as three stems that rise from one root. Root: f(x+h) = f(x) + f'(x) h + r h squared. Above it: drop
+  the last term and solve; for a zero z the new distance is r over f'(x) times the square of the old one. Left stem, for
+  real numbers: the factor is bounded near z, so a near start arrives. Middle stem, modulo powers of p: r is a whole number
+  and p does not divide f'(a), so from p to the n one comes to p to the 2n, and there is one root modulo every power. Right
+  stem, a quadratic with two zeros: r = 1, and dividing the two formulas gives w squared, so the nearer zero wins.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. In italics, what each proof asks for.'
+height: {wide: 600, narrow: 700}
+ground: {wide: 440, narrow: 520}
+rooms:
+  line:
+    text: 'A near start<br>arrives at $z$'
+    wide: [17, 60, 29, 84]
+    narrow: [17, 60, 31, 96]
+    tone: goal
+  digits:
+    text: 'One root modulo<br>every power of $p$'
+    wide: [50, 60, 30, 84]
+    narrow: [50, 60, 32, 110]
+    tone: goal
+  which:
+    text: 'The nearer<br>zero wins'
+    wide: [83, 60, 29, 84]
+    narrow: [83, 60, 31, 96]
+    tone: goal
+  bounded:
+    text: 'New distance at most<br>$K$ times the square<br>*$\frac r{f''(x)}$ bounded near $z$*'
+    wide: [16, 250, 29, 124]
+    narrow: [16, 280, 31, 190]
+  double:
+    text: 'From $p^n$ to $p^{2n}$<br>*$r$ whole, and $p$ does<br>not divide $f''(a)$*'
+    wide: [50, 250, 29, 124]
+    narrow: [50, 280, 32, 190]
+  square:
+    text: '$w$ becomes $w^2$<br>*$r = 1$,<br>and two zeros*'
+    wide: [84, 250, 29, 124]
+    narrow: [84, 280, 31, 170]
+  root:
+    text: '$f(x + h) = f(x) + f''(x)\,h + r\,h^2$<br>Drop the last term, and it remains.'
+    wide: [50, 514, 60, 120]
+    narrow: [50, 606, 94, 130]
+    tone: ground
+struts:
+  - [bounded, line, 14, 0]
+  - [double, digits, 14, 0]
+  - [square, which, 14, 0]
+  - [root, bounded, 16, -60]
+  - [root, double, 16, 0]
+  - [root, square, 16, 60]
+routes:
+  - {text: real numbers, wide: [17, 366], narrow: [14, 408]}
+  - {text: modulo powers, wide: [61, 366], narrow: [50, 408]}
+  - {text: two zeros, wide: [87, 366], narrow: [86, 408]}

@@ -1,0 +1,252 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening: the two laws'
+  claim: >
+    x(t) = a e^(-t) solves x' = -x for all t. For a >= 0, h(t) = (sqrt a - t)^2 for 0 <= t <= sqrt a and 0 afterwards solves
+    h' = -2 sqrt h for t >= 0. For every c >= 0 the function that is 0 for t <= c and (t-c)^2 for t >= c is differentiable
+    for all t and solves h' = 2 sqrt h, and so does the constant 0. If h solves h' = -2 sqrt h, then h(-t) solves h' = 2
+    sqrt h.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim1.lean
+    declaration: Arche.Developments.OneFuture.Claim1.certificate
+    scope: 'All parts of the claim. For the bucket: it begins at a, it is empty from the time sqrt a on, and it obeys the
+      law for t >= 0, one-sided at 0. That a film played backwards obeys the law with the other sign is proved for every
+      function on any set of times.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '''A law as a step'''
+  claim: >
+    Let F : R^n -> R^n be continuous and T > 0. A function x : [0,T] -> R^n is differentiable with x'(t) = F(x(t)) for all
+    t in [0,T] (one-sided at the ends) and x(0) = p if and only if it is continuous and x(t) = p + int_0^t F(x(s)) ds for
+    all t.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim2.lean
+    declaration: Arche.Developments.OneFuture.Claim2.certificate
+    scope: All parts of the claim, for every n and every continuous F, with one-sided derivatives at the ends.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '''Two wrong films'': the bucket has no L, the tea has L = 1'
+  claim: >
+    |(-p) - (-q)| = |p - q|. There is no L with |2 sqrt p - 2 sqrt q| <= L |p - q| for all p, q >= 0; for h > 0 the difference
+    of the speeds at 0 and h is (2/sqrt h) h.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim3.lean
+    declaration: Arche.Developments.OneFuture.Claim3.certificate
+    scope: All parts of the claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '''Two wrong films'': k corrections'
+  claim: >
+    Let F : R^n -> R^n with n >= 1 and |F(p) - F(q)| <= L |p - q|, (Sx)(t) = p + int_0^t F(x(s)) ds on continuous x : [0,T]
+    -> R^n. If |x(t) - y(t)| <= D for all t, then |(S^k x)(t) - (S^k y)(t)| <= (L t)^k / k! D for all t and k. (L T)^k /
+    k! tends to 0, so some S^k with k >= 1 is a contraction. 10^k/k! is less than 2800 for all k, more than 2700 for k =
+    10, more than 1 for k = 24 and less than 1 for k >= 25.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim4.lean
+    declaration: Arche.Developments.OneFuture.Claim4.certificate
+    scope: All parts of the claim, for every n >= 1, with S as a map of the continuous functions on [0,T] with the largest
+      distance. L >= 0 is not assumed, since it follows from the inequality.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The sentence after 'The space of films'
+  claim: >
+    Let F : R^n -> R^n with |F(p) - F(q)| <= L |p - q| for all p, q. For every p there is exactly one differentiable x :
+    R -> R^n with x'(t) = F(x(t)) for all real t and x(0) = p; and for every T > 0 every solution on [0,T] with x(0) = p
+    is its restriction.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim5.lean
+    declaration: Arche.Developments.OneFuture.Claim5.certificate
+    scope: All parts of the claim, for every n. As in the text, existence is proved by the correction, of which some number
+      together is a contraction, and the past comes from the law -F.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '''If the law is not so tame'': x'' = x^2'
+  claim: >
+    |p^2 - q^2| = |p + q||p - q| <= 2R |p - q| for |p|, |q| <= R, and no L serves for all real p, q. x(t) = 1/(1-t) solves
+    x' = x^2 for t < 1 with x(0) = 1 and is unbounded; there is no differentiable solution on [0,1] with x(0) = 1.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim6.lean
+    declaration: Arche.Developments.OneFuture.Claim6.certificate
+    scope: All parts of the claim. On [0,1] a solution would satisfy x(t)(1 - t) = 1 for all t, also for t = 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '''If the law is not so tame'': the bucket refutes'
+  claim: >
+    F(h) = 2 sqrt|h| is continuous on R, and x' = F(x), x(0) = 0 has on [0,1] the different solutions 0 and t^2. If x is
+    differentiable on [0,t] with |x'| <= M then |x(t) - x(0)| <= M t.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim7.lean
+    declaration: Arche.Developments.OneFuture.Claim7.certificate
+    scope: All parts of the claim; the bound |x(t) - x(0)| <= Mt for films in R^n, for every n. That a film therefore stays
+      in a ball of radius r until the time r/M is not stated.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '''How far do two films part?'''
+  claim: >
+    Let u : [0,T] -> R be continuous, L >= 0, A real, u(t) <= A + L int_0^t u for all t, and u <= U with U >= 0. Then for
+    all k and t: u(t) <= A (1 + Lt + ... + (Lt)^k/k!) + (Lt)^(k+1)/(k+1)! U. Hence u(t) <= A e^(Lt).
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim8.lean
+    declaration: Arche.Developments.OneFuture.Claim8.certificate
+    scope: All parts of the claim, by the insertions of the text; U >= 0 is not needed. For the bound with e^(Lt) no U is
+      assumed, since a continuous function on [0,T] is bounded.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: The bound from below, and the tea backwards
+  claim: >
+    If x, y : [0,T] -> R^n solve x' = F(x) with |F(p) - F(q)| <= L|p - q| for all p, q, then |x(0) - y(0)| e^(-Lt) <= |x(t)
+    - y(t)| <= |x(0) - y(0)| e^(Lt); so if x(0) != y(0) then x(t) != y(t) for all t. Solutions of x' = x satisfy |x(t) -
+    y(t)| = |x(0) - y(0)| e^t.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim9.lean
+    declaration: Arche.Developments.OneFuture.Claim9.certificate
+    scope: All parts of the claim, for every n. The bound from below is the bound from above for the films played backwards
+      from the time t.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: '''What is a state?'''
+  claim: >
+    sin and -sin solve x'' = -x, agree at 0 and are different. The map (x,v) -> (v,-x) of the plane satisfies |G(p) - G(q)|
+    = |p - q| for the usual distance. (sin t, cos t) and (-sin t, -cos t) solve (x,v)' = (v,-x), lie on the unit circle,
+    and are opposite points for each t.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim10.lean
+    declaration: Arche.Developments.OneFuture.Claim10.certificate
+    scope: All parts of the claim. The equation x'' = -x is stated as x' = v and v' = -x.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: '''Time moves the states'''
+  claim: >
+    Let F : R^n -> R^n with |F(p) - F(q)| <= L|p - q|, and let Phi_t(p) be the value at t of the only solution on R with
+    x(0) = p. Then Phi_0 = id and Phi_(s+t) = Phi_t o Phi_s for all real s, t, so (R,+) acts on R^n; two orbits are equal
+    or disjoint.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim11.lean
+    declaration: Arche.Developments.OneFuture.Claim11.certificate
+    scope: All parts of the claim, for every n. The maps Phi_t are constructed, and Phi_t(p) is shown to be the value at
+      t of every true film from p.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m12
+  place: Problem 'Addition formulas for nothing'
+  claim: >
+    Let S, C be differentiable real functions with S' = C, C' = -S, S(0) = 0, C(0) = 1. Then S(s+t) = S(s)C(t) + C(s)S(t)
+    for all real s, t (derived from the uniqueness of solutions of (x,v)' = (v,-x)). If E' = E and E(0) = 1 then E(s+t)
+    = E(s)E(t).
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim12.lean
+    declaration: Arche.Developments.OneFuture.Claim12.certificate
+    scope: All parts of the claim, from the uniqueness of the true films. The formula C(s+t) = C(s)C(t) - S(s)S(t) is included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m13
+  place: Problem 'A law with a memory'
+  claim: >
+    For every T > 0 there is exactly one continuous u : [0,T] -> R with u(t) = 1 + int_0^t (t-s) u(s) ds for all t, namely
+    (e^t + e^(-t))/2. If |u - w| <= D on [0,T], after k applications of the right side the distance at t is at most (T t)^k/k!
+    D.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim13.lean
+    declaration: Arche.Developments.OneFuture.Claim13.certificate
+    scope: 'All parts of the claim. Included: some number of applications of the right side together is a contraction of
+      the continuous functions on [0,T]. The solution is checked directly, not found by differentiating twice as in the
+      text.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m14
+  place: Problem 'A law that is a little wrong'
+  claim: >
+    Let |F(p) - F(q)| <= L|p - q| on R^n, x' = F(x), y continuously differentiable on [0,T] with |y'(t) - F(y(t))| <= eps,
+    x(0) = y(0). Then |x(t) - y(t)| <= eps T e^(Lt) for 0 <= t <= T.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim14.lean
+    declaration: Arche.Developments.OneFuture.Claim14.certificate
+    scope: All parts of the claim, for every n, by the argument of the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m15
+  place: The note 'Enough, not necessary', and the tea in the last problem
+  claim: >
+    (a) If g, h : [0,T] -> [0,infinity) are differentiable with g' = -2 sqrt g and h' = -2 sqrt h and g(0) = h(0), then
+    g = h; more precisely (g - h)^2 has the derivative -4(g - h)(sqrt g - sqrt h) <= 0; and no L serves for -2 sqrt h on
+    h >= 0. (b) If x' = -x, y is continuously differentiable on [0,T] with |y' + y| <= eps and x(0) = y(0), then |x(t) -
+    y(t)| <= eps for 0 <= t <= T. (c) The pair of (e^t + e^(-t))/2 and its derivative is the only solution of (x,v)' = (v,x)
+    with the start (1,0), and (x,v) -> (v,x) preserves the usual distance.
+  lean:
+    path: lean/Arche/Developments/OneFuture/Claim15.lean
+    declaration: Arche.Developments.OneFuture.Claim15.certificate
+    scope: All parts of the claim. For (b) the speed of y need not be continuous. The square of the difference of two films
+      of the bucket is shown never to grow, and for (c) the pair is the only solution both for all real times and from 0
+      to T.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

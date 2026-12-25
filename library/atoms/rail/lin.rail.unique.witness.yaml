@@ -14,15 +14,9 @@ source:
 references:
 - arche.rail.changed
 requires:
-- atom: lin.rail.device
-  capability: read
-  reason: Use this meter, target and rail.
 - atom: lin.rail.form
   capability: apply
   reason: Check all assumptions of the proposed rule.
-- atom: lin.rail.real
-  capability: apply
-  reason: Compute arbitrary reach coordinates and distinguish stops at t = 0,1.
 steps:
 - id: hidden
   output: Every rail point has meter reading zero and every reach costs 25.

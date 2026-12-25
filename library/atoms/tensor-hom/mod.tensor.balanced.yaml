@@ -2,10 +2,12 @@ id: mod.tensor.balanced
 kind: definition
 cluster: tensor-hom
 status: draft
+title: Balanced maps
+gist: Over a ring that need not be commutative, a scalar may cross from the first argument to the second.
 body: |-
   Let $R$ and $S$ be rings with $1$, not assumed commutative.
 
-  A **right $R$-module** is an abelian group $M$ with an action $(m, r) \mapsto mr$ that is additive in each variable and satisfies $(mr)r' = m(rr')$ and $m1 = m$. A map $f$ between right $R$-modules is **$R$-linear** if it is additive and $f(mr) = f(m)r$.
+  A **right $R$-module** is an abelian group $M$ with an action $(m, r) \mapsto mr$ that is additive in each variable and satisfies $(mr)r' = m(rr')$ and $m1 = m$. A map $f$ between right $R$-modules is **$R$-linear** if it is additive and $f(mr) = f(m)r$. A **left $R$-module** is an abelian group $N$ with an action $(r, n) \mapsto rn$ that is additive in each variable and satisfies $r(r'n) = (rr')n$ and $1n = n$.
 
   An **$(R, S)$-bimodule** is an abelian group $N$ that is a left $R$-module and a right $S$-module with
   $$(rn)s = r(ns) \qquad \text{for all } r \in R,\ n \in N,\ s \in S .$$
@@ -28,16 +30,15 @@ references:
 requires:
 - atom: mod.balance.linear
   capability: read
-  reason: It gives the laws for a left module. The laws for a right module are the mirrored ones, with the product of two scalars acting in the other order.
+  reason: It gives the laws for a left module. The laws for a right module are the mirrored ones, with the product
+    of two scalars acting in the other order.
 - atom: ring.divisors.ring
   capability: read
   reason: R and S are rings with 1 whose multiplication need not commute.
 lean:
   path: lean/Arche/Lessons/Modules/TensorHom.lean
   declaration: Arche.Lessons.Modules.TensorHom.commutative_sides
-  scope: >-
-    The last paragraph: over commutative rings a left module becomes a right one by xr = rx, and commuting
-    left actions satisfy the bimodule law. The definitions are the structures Balanced, with an arbitrary
-    abelian group as target, and Bal, which adds linearity over S. Right modules are modules over the
-    opposite ring, and the law (rn)s = r(ns) is bimodule_law, read from the class SMulCommClass. All
-    universes are independent.
+  scope: 'The last paragraph: over commutative rings a left module becomes a right one by xr = rx, and commuting
+    left actions satisfy the bimodule law. The definitions are the structures Balanced, with an arbitrary abelian
+    group as target, and Bal, which adds linearity over S. Right modules are modules over the opposite ring, and
+    the law (rn)s = r(ns) is bimodule_law, read from the class SMulCommClass. All universes are independent.'

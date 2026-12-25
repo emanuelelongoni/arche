@@ -9,6 +9,7 @@ readings:
   - id: when-family-give-every-vector
     question: When does a family give every vector exactly one name?
     role: spine
+    exists: dev.lin.bases.basis.one-name
     answer: >-
       When it spans, so that there is at least one name, and is independent, so that there is at most one. The name is the list of coefficients, and only finitely many of them are not zero. A family is dependent exactly if one of its vectors can be reached from the others. Taking
       coordinates is an isomorphism with a space of lists.
@@ -37,7 +38,7 @@ readings:
       lin.coords.tracks: A single case, told in the same room.
       lin.coords.empty: That the empty family is a basis of the zero space is said in the definition.
     leads:
-      ring-actions/what-ring-has-a-basis: The definitions make sense with integers as scalars, but the first theorem fails. In $2\cdot3-3\cdot2=0$ neither of the numbers 2 and 3 is an integer multiple of the other.
+      ring-actions/what-ring-has-a-basis: The definitions make sense with integers as scalars, but a dependent family need not contain a vector that is a combination of the others. In $2\cdot3-3\cdot2=0$ neither of the numbers 2 and 3 is an integer multiple of the other.
       dual/which-basis-measures-basis: Each coordinate is a linear map to the scalars, and one asks what these maps are among all such maps.
     note: >-
       What the definition is for: with a basis one can compute with numbers. Say early that a family may have infinitely many members and that each sum is finite. Settings are the word of the older atom for a list of coefficients with finitely many nonzero entries. The page may say "coefficients". Facts from elsewhere that the page may use: polynomials over a
@@ -46,6 +47,7 @@ readings:
   - id: why-there-always-basis
     question: Why is there always a basis?
     role: spine
+    exists: dev.lin.bases.existence.always-a-basis
     answer: >-
       Because an independent set that cannot be enlarged must span, and there always is one. With finitely many spanning vectors one goes through the list and keeps each vector that is new. For arbitrary spaces Zorn's lemma gives the set, without a way to find it. Every independent set can be completed to a basis, and every
       spanning set contains one.
@@ -76,6 +78,7 @@ readings:
   - id: what-may-map-on-basis
     question: What may a linear map do on a basis?
     role: spine
+    exists: dev.lin.bases.maps.any-values
     answer: >-
       Anything. The images of the basis vectors can be chosen freely, and they decide the map. This property singles out bases among all families: a family is independent exactly if every choice of numbers on it extends to a linear functional, and it spans exactly if no choice of values extends in two ways. The map is injective, surjective or an isomorphism exactly if the images are independent,
       span, or are a basis.
@@ -110,6 +113,7 @@ readings:
   - id: matrix-two-bases
     question: What does a matrix know about a map?
     role: spine
+    exists: dev.lin.bases.matrix.two-tables
     answer: >-
       Everything, once two bases are named. The columns are the images of the first basis in the coordinates of the second. The product of matrices is what it is because maps are composed. If the bases change, the matrix is multiplied by two invertible matrices. If source and target are the same space with one basis, it changes to $P^{-1}AP$.
     opening: >-

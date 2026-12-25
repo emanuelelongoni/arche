@@ -19,12 +19,12 @@ body: |-
   *Step 2.* If $n$ is odd, there is exactly one solution. The linear part of $h$ is $v\mapsto(-1)^nv=-v$. If $-v=v$, then $(1+1)v=0$, so $v=0$. By [[geo.affine.fixed]] $h$ has exactly one fixed point.
 
   *Step 3.* If $n$ is even, $h$ is the translation by $2(M_n-M_{n-1}+\cdots+M_2-M_1)$. For two points we have $h_{M'}(h_M(P))=P+2(M'-M)$, because $h_M(P)=P+2(M-P)$, and so $M'-h_M(P)=M'-P-2(M-P)$, and
-  $$h_{M'}(h_M(P))=P+2(M-P)+2(M'-P)-4(M-P)=P+2(M'-M).$$
+  $$\begin{aligned}h_{M'}(h_M(P))&=P+2(M-P)+2(M'-P)-4(M-P)\\&=P+2(M'-M).\end{aligned}$$
   Apply this to the pairs $(M_1,M_2)$, $(M_3,M_4)$ and so on. A translation by $c$ has fixed points only if $c=0$, and then every point is fixed. Since $1+1\ne0$, this is the condition in the answer. $\blacksquare$
 
   *Remarks*
 
-  For $n=4$ the condition says $M_2-M_1=M_3-M_4$, so the four midpoints are the corners of a parallelogram, which may be flat. This is a converse of [[geo.plane.varignon]].
+  For $n=4$ the condition says $M_2-M_1=M_3-M_4$, so the four midpoints are the corners of a parallelogram, which may shrink to a line segment or a point. This is a converse of [[geo.plane.varignon]].
 source:
   path: docs/commissions/first-words/README.md
   original: true

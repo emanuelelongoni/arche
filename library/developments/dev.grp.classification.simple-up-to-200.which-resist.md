@@ -21,16 +21,22 @@ Let $G$ be such a group and $n$ its order. For a prime $p$ that divides $n$, let
 1. $n$ is not a power of a prime.
 2. $n$ is not twice an odd number.
 3. For each prime $p$ that divides $n$, Sylow's theorem allows a number $n_p$ greater than $1$.
-4. For each such $p$, $n$ divides $\frac{k!}{2}$ for some allowed number $k = n_p > 1$. For $G$ moves its Sylow $p$-subgroups, and so it is a subgroup of $A_k$.
+4. For each such $p$, $n$ divides $\frac{k!}{2}$ for some allowed number $k = n_p > 1$. For $G$ moves its Sylow $p$-subgroups, and so it is isomorphic to a subgroup of $A_k$.
 
-One can do this by hand, or let a computer do it. [Eight orders][^sieve] up to $200$ pass:
+::drills tests
+
+One can run the tests by hand, or let a computer do it. For $72$, say, the number $n_3$ could only be $4$, and $72$ does not divide $12$. [Eight orders][^sieve] up to $200$ pass:
 
 $$56,\ 60,\ 105,\ 120,\ 132,\ 144,\ 168,\ 180 .$$
 
 [^sieve]: ![sieve]
   The orders between $50$ and $200$ that pass the four tests. For the two dark ones we know a simple group.
 
-We know a simple group with $60$ elements, namely $A_5$, and one with $168$. The second is $PSL_2(\mathbb{F}_7)$, the group of the $2 \times 2$ matrices of determinant $1$ over the residues modulo $7$, where $A$ and $-A$ count as the same. What about the others?
+There is a simple group with $60$ elements, namely $A_5$, and one with $168$. The second, for which this is known but not shown here, is $PSL_2(\mathbb{F}_7)$, the group of the $2 \times 2$ matrices of determinant $1$ over the residues modulo $7$, where $A$ and $-A$ count as the same ([[grp.zoo.psl2-f7-classes-and-simplicity]]).
+
+:::write guess short | A guess
+What about the other six? Which of them do you expect to be easy to exclude, and which hard? Look at the primes and their powers.
+:::
 
 ## Is there room?
 
@@ -61,7 +67,7 @@ Let $G$ be simple of order $120 = 8 \cdot 3 \cdot 5$. How many Sylow $5$-subgrou
 $n_5$ divides $24$ and is $1$ modulo $5$, so it is $6$. So $G$ is isomorphic to a subgroup of $A_6$, which has $360$ elements.
 :::
 
-The fourth test is content with this, since $120$ divides $360$. But $360 / 120$ is only $3$.
+The fourth test is content with this, since $120$ divides $360$. But $360 / 120$ is only $3$, and that is suspicious.
 
 :::atom grp.classification.no-simple-of-order-120 | Order $120$
 No group of order $120$ is simple.
@@ -76,8 +82,10 @@ The simple group that we wanted to exclude was not attacked directly. We placed 
 :::pause
 A simple group $A$ has a subgroup of index $k > 1$. What follows for the number of elements of $A$?
 +++
-$A$ moves the $k$ cosets, and not all its elements leave them in place. As it is simple, it is isomorphic to a subgroup of $S_k$. So $|A|$ divides $k!$. For $|A| = 360$ this excludes $k = 2, 3, 4, 5$.
+$A$ moves the $k$ cosets, and not all its elements leave them in place. As it is simple, it is isomorphic to a subgroup of $S_k$. So $|A|$ divides $k!$. If $A$ is large, this excludes the small indices.
 :::
+
+::drills inside-a-larger
 
 ## Look where two subgroups meet
 
@@ -90,21 +98,26 @@ Take one of them, $P$, and let it move the sixteen by conjugation. It fixes itse
 :::pause
 Let $Q$ be another Sylow $3$-subgroup. The elements $x$ of $P$ with $xQx^{-1} = Q$ are just those in $P \cap Q$. Why? And what is the size of the orbit of $Q$?
 +++
-Let $xQx^{-1} = Q$. Then $Q$ and $x$ generate a group in which $Q$ is normal, and the number of its elements is a power of $3$. It cannot be larger than $Q$. So $x$ lies in $Q$. The converse is clear. So the orbit of $Q$ has $\frac{9}{|P \cap Q|}$ elements.
+Let $xQx^{-1} = Q$. Then $Q$ and $x$ generate a group in which $Q$ is normal. It consists of the products $yx^i$ with $y$ in $Q$. So the number of its elements is a power of $3$. It cannot be larger than $Q$. So $x$ lies in $Q$. The converse is clear. So the orbit of $Q$ has $\frac{9}{|P \cap Q|}$ elements.
 :::
 
-If $P$ had only $e$ in common with each of the others, every other orbit would have nine elements. But the $15$ others cannot be divided into sets of nine. So there is a $Q$ for which $D = P \cap Q$ has three elements.
+If $P$ had only $e$ in common with each of the others, every other orbit would have nine elements. But [the $15$ others][^fifteen] cannot be divided into sets of nine. So there is a $Q$ for which $D = P \cap Q$ is not $\lbrace e \rbrace$. The number of its elements divides $9$, and it is not $9$, since $Q \neq P$. So $D$ has three elements.
 
-Now look at [the normaliser of $D$][^meet]. Groups with nine elements are abelian. So everything in $P$ normalises $D$, and everything in $Q$ as well.
+[^fifteen]: ![fifteen]
+  The sixteen Sylow $3$-subgroups under the action of one of them. Even if there is an orbit of nine, six are left. These must lie in smaller orbits.
+
+Now look at [the normaliser of $D$][^meet], the group $N$ of all $x$ with $xDx^{-1} = D$. Groups with nine elements are abelian, as is every group whose order is the square of a prime. So everything in $P$ normalises $D$, and everything in $Q$ as well.
 
 [^meet]: ![meet]
-  Two Sylow $3$-subgroups that share $D$. The group $N$ of all elements that normalise $D$ contains both, and so it is large.
+  Two Sylow $3$-subgroups. They share $D$, the three light dots. The group $N$ contains both, and also elements outside them, which are not drawn.
 
 :::atom grp.classification.eg-order-144 | Order $144$
 No group of order $144$ is simple. For the normaliser $N$ of $D$ contains all products of an element of $P$ and one of $Q$. There are $\frac{9 \cdot 9}{3} = 27$ of them. The order of $N$ is a multiple of $9$, it divides $144$, and it is at least $27$. So it is $36$, $72$ or $144$. If it is $144$, then $D$ is normal in $G$. If not, $G$ has a subgroup of index $4$ or $2$, and then $144$ would have to divide $4!$ or $2!$.
 :::
 
-That is a new test. If two abelian Sylow subgroups have more than $e$ in common, the normaliser of the common part contains both of them. Often this is too large for a simple group.
+That is a new tool. If two abelian Sylow subgroups have more than $e$ in common, the normaliser of the common part contains both of them. Often this is too large for a simple group.
+
+::drills overlap
 
 ## Two cases and two ideas
 
@@ -116,7 +129,10 @@ Let $n_5 = 6$. Look inside the alternating group.
 Then $G$ is isomorphic to a subgroup of $A_6$ of index $\frac{360}{180} = 2$. A subgroup of index $2$ is normal. But $A_6$ is simple.
 :::
 
-If $n_5 = 36$, there are $36 \cdot 4 = 144$ elements of order $5$, and only $36$ others.
+If $n_5 = 36$, there are $36 \cdot 4 = 144$ elements of order $5$, and [only $36$ others][^bar].
+
+[^bar]: ![bar]
+  Above, all $180$ elements, and those of order $5$ among them. Below, on the right, the $35$ places besides $e$ that are left. On the left, the $80$ elements that ten subgroups of order $9$ would need if no two overlapped.
 
 :::atom grp.classification.no-simple-of-order-180 | Order $180$
 No group of order $180$ is simple.
@@ -125,12 +141,16 @@ No group of order $180$ is simple.
 :::atom grp.classification.no-simple-of-order-180.proof-sylow-3-intersection | First too many, then too large
 The case $n_5 = 6$ is done. Let $n_5 = 36$. The number $n_3$ divides $20$ and is $1$ modulo $3$. It is not $1$, so it is $4$ or $10$. And it is not $4$, since $180$ does not divide $12$. So there are ten Sylow $3$-subgroups, each with nine elements.
 
-If any two of them had only $e$ in common, there would be $10 \cdot 8 = 80$ elements of order $3$ or $9$. But only $35$ elements except $e$ are left. So there are two, $P$ and $Q$, for which $D = P \cap Q$ has three elements.
+If every two of them had only $e$ in common, there would be $10 \cdot 8 = 80$ elements of order $3$ or $9$. But only $35$ elements except $e$ are left. So there are two, $P$ and $Q$, for which $D = P \cap Q$ is not $\lbrace e \rbrace$, and then $D$ has three elements.
 
-As before, the normaliser $N$ of $D$ contains $P$ and $Q$, and it has at least $27$ elements. Its order is a multiple of $9$ and divides $180$. So it is $36$, $45$, $90$ or $180$. If it is $180$, then $D$ is normal in $G$. Otherwise $G$ has a subgroup of index $5$, $4$ or $2$. Then $G$ is a subgroup of $A_5$, $A_4$ or $A_2$. But these have fewer than $180$ elements.
+As before, the normaliser $N$ of $D$ contains $P$ and $Q$, and it has at least $27$ elements. Its order is a multiple of $9$ and divides $180$. So it is $36$, $45$, $90$ or $180$. If it is $180$, then $D$ is normal in $G$. Otherwise $G$ has a subgroup of index $5$, $4$ or $2$. Then $G$ is isomorphic to a subgroup of $A_5$, $A_4$ or $A_2$. But these have fewer than $180$ elements.
 :::
 
 So the overlap of two subgroups can be found in two ways: from the sizes of orbits, as for $144$, or from lack of room, as for $180$.
+
+:::recall guess
+Which orders did you expect to be hard? What made $120$, $144$ and $180$ harder than $105$ and $132$?
+:::
 
 ## What remains
 
@@ -139,35 +159,48 @@ A simple group that is not abelian and has at most $200$ elements has $60$ or $1
 :::
 
 :::atom grp.classification.simple-up-to-200.proof-sieve-then-hand-cases | Sieve first, then work
-Fewer than $60$ elements: only the order $56$ passes the four tests, and it has been removed. From $60$ to $200$ only the orders $60$, $105$, $120$, $132$, $144$, $168$ and $180$ pass the four tests. For $105$ and $132$ there is no room, and the other three have just been removed. The groups $A_5$ and $PSL_2(\mathbb{F}_7)$ are simple.
+Fewer than $60$ elements: only the order $56$ passes the four tests, and it has been removed. From $60$ to $200$, a computer check shows, only the orders $60$, $105$, $120$, $132$, $144$, $168$ and $180$ pass the four tests. For $105$ and $132$ there is no room, and the other three have just been removed. The groups $A_5$ and $PSL_2(\mathbb{F}_7)$ are simple.
 :::
 
-One can say more. Each of the two orders belongs to only one simple group. This needs its own proofs.
+One can say more. Up to isomorphism, each of the two orders belongs to only one simple group. This needs its own proofs.
 
 We have always said "not abelian". This is not pedantry.
 
 :::atom grp.classification.false-simple-order-not-prime-power | Without "not abelian"
 *"The order of a simple group is never a power of a prime, and never twice an odd number."*
 
-The cyclic groups $C_5$ and $C_2$ refute this. A group whose order is a prime $p$ has no subgroups except $\lbrace e \rbrace$ and itself. So it is simple. The first test uses that a group whose order is a power of a prime has a centre that is not $\lbrace e \rbrace$. In a simple group the centre is then everything, and that is a contradiction only if the group is not abelian.
+The cyclic groups $C_5$ and $C_2$ refute this. A group whose order is a prime $p$ has no subgroups except $\lbrace e \rbrace$ and itself. So it is simple. The first test uses that a group whose order is a power of a prime and greater than $1$ has a centre that is not $\lbrace e \rbrace$. In a simple group the centre is then everything, and that is a contradiction only if the group is not abelian. The second test gives a normal subgroup of index $2$. In $C_2$ this is $\lbrace e \rbrace$, and there is no contradiction.
 :::
 
 :::pause
 Look back at the three hard orders. Which of the tools would you try first on the next order that passes the tests?
 +++
-There is no fixed rule. If a prime divides the order just once, count its elements. If a number $n_p$ is small, look into the alternating group, and compare the orders. If the square of a prime divides the order, ask whether two Sylow subgroups must overlap. It is worth writing down first all numbers $n_p$ that are allowed.
+There is no fixed rule. If a prime divides the order just once, count the elements of this order. If a number $n_p$ is small, look into the alternating group, and compare the orders. If the square of a prime divides the order, ask whether two Sylow subgroups must overlap. It is worth writing down first all numbers $n_p$ that are allowed.
 :::
 
 ## What to take with you
 
+- A simple group that is not abelian and has at most $200$ elements has $60$ or $168$ elements.
 - To exclude many cases, use cheap tests first. Keep the hard arguments for what is left.
 - To show that there is no room, count elements whose orders are different, so that nothing is counted twice.
 - If a small group lies in a larger one that you know well, ask what the larger one says about a subgroup of this index.
-- If two subgroups must overlap, look at everything that normalises the overlap.
+- If two abelian Sylow subgroups must overlap, look at everything that normalises the overlap. It contains both of them.
+
+:::write whole-proof proof | Two subgroups that overlap, from memory
+Let $G$ be a group with $144$ elements. Suppose that it has two different Sylow $3$-subgroups $P$ and $Q$ whose intersection $D$ has three elements. Prove that $G$ is not simple.
++++ hint
+$P$ and $Q$ have nine elements, so they are abelian. What do they do with $D$? How large is the set of all products of an element of $P$ and one of $Q$?
++++
+Groups with nine elements are abelian. So every element of $P$ normalises $D$, and every element of $Q$ does. Let $N$ be the normaliser of $D$. It contains all products $xy$ with $x$ in $P$ and $y$ in $Q$. There are $\frac{9 \cdot 9}{3} = 27$ of them.
+
+The order of $N$ is a multiple of $9$, divides $144$, and is at least $27$. So it is $36$, $72$ or $144$.
+
+If it is $144$, then $D$ is normal in $G$. Otherwise $N$ has index $4$ or $2$. Then $G$ moves the cosets of $N$, and this is a homomorphism to $S_4$ or $S_2$. As $144 > 24$, its kernel is not $\lbrace e \rbrace$. It is not $G$, because $G$ carries any coset to any other. So in each case $G$ has a normal subgroup that a simple group does not have.
+:::
 
 ## Problems
 
-The first problem gives a second way to begin with the order $144$. The third is about a group that is not simple, so that one can see where the argument for $180$ would break. Here $\operatorname{Syl}_p(G)$ is the set of the Sylow $p$-subgroups of $G$.
+The first problem gives a second way to begin with the order $144$. The third is about a group that is not simple, so that one can see where the argument for $180$ would break. Here $\operatorname{Syl}_p(G)$ is the set of the Sylow $p$-subgroups of $G$, and $n_p(G)$ is their number.
 
 ::problem x.grp.classification.simple-groups-up-to-200.03
 

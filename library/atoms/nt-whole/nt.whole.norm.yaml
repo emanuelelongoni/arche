@@ -1,0 +1,51 @@
+id: nt.whole.norm
+kind: definition
+cluster: nt-whole
+status: draft
+title: The norm and the trace of an element
+gist: Multiplication by an element of a larger field is a matrix over the smaller one, and its determinant and trace
+  are two numbers in the smaller field.
+body: |-
+  Let $L/K$ be an extension of fields of finite degree $n$. For $\alpha\in L$ let $M_\alpha$ be the matrix of the map $x\mapsto\alpha x$ in some basis of $L$ over $K$ [[fld.extensions.multiplication]]. The *norm* and the *trace* of $\alpha$ are
+  $$N_{L/K}(\alpha)=\det M_\alpha\in K,\qquad\operatorname{Tr}_{L/K}(\alpha)=\operatorname{tr}M_\alpha\in K.$$
+  Another basis replaces $M_\alpha$ by $S^{-1}M_\alpha S$, which has the same determinant and the same trace. The characteristic polynomial of $M_\alpha$ is called the characteristic polynomial $\chi_\alpha$ of $\alpha$. It has the form
+  $$\chi_\alpha=X^n-\operatorname{Tr}_{L/K}(\alpha)\,X^{n-1}+\cdots+(-1)^nN_{L/K}(\alpha).$$
+  If the fields are clear from the context, we write $N(\alpha)$ and $\operatorname{Tr}(\alpha)$.
+
+  *What follows at once*
+
+  Since $M_{\alpha\beta}=M_\alpha M_\beta$ and $M_{\alpha+\beta}=M_\alpha+M_\beta$, the norm is multiplicative and the trace is additive:
+  $$N(\alpha\beta)=N(\alpha)N(\beta),\qquad\operatorname{Tr}(\alpha+\beta)=\operatorname{Tr}(\alpha)+\operatorname{Tr}(\beta).$$
+  For $c\in K$ the matrix is $cI$. So $N(c)=c^n$, $\operatorname{Tr}(c)=nc$ and $\operatorname{Tr}(c\alpha)=c\operatorname{Tr}(\alpha)$. If $\alpha\ne0$, then $N(\alpha)N(\alpha^{-1})=N(1)=1$, so $N(\alpha)\ne0$. And $N(0)=0$.
+
+  *A square root*
+
+  Let $L=K(\sqrt d)$, where $d\in K$ is not a square in $K$. In the basis $1,\sqrt d$ the matrix of $\alpha=x+y\sqrt d$ with $x,y\in K$ is
+  $$\begin{pmatrix}x&dy\\y&x\end{pmatrix}.$$
+  So $N(\alpha)=x^2-dy^2$ and $\operatorname{Tr}(\alpha)=2x$.
+
+  *The field matters*
+
+  The number $\sqrt2$ has the norm $-2$ in $\mathbb Q(\sqrt2)$ over $\mathbb Q$. In a field of degree $2$ over $\mathbb Q(\sqrt2)$ its matrix over $\mathbb Q$ consists of two such blocks, and the norm is $4$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.extensions.multiplication
+  capability: read
+  reason: Write multiplication by an element as a matrix.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: The determinant and the trace are coefficients of the characteristic polynomial.
+relations:
+- relation: generalises
+  target: ring.residues.gaussian-norm
+  reason: For the element a + bi over the rational numbers this norm is a² + b².
+parts:
+- id: what-follows-at-once
+  title: What follows at once
+- id: a-square-root
+  title: A square root
+- id: the-field-matters
+  title: The field matters

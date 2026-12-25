@@ -16,7 +16,7 @@ It means that a distance is small, and a distance is any function of two points 
 
 *What belongs here.* A reading belongs if it speaks about distances and norms and uses neither derivatives nor integrals in its theorems. What remains when only the open sets are kept is asked in *Open sets*, and what complete spaces do for equations in *Repeating a step*.
 
-1. **What can be said with distances alone?** 3 atoms.
+1. **What can be said with distances alone?** **Exists:** `dev.ana.near.limits.distances-alone`. 3 atoms.
    - *Answer:* Where a sequence settles, whether its members settle among themselves, and how a map treats points that are close together. A map can promise this at each point, everywhere at once, or in proportion. These are three different promises, and each is what one kind of argument needs.
    - *Opening:* Call two integers close if their difference can be halved many times without leaving the integers. Then $2,4,8,16,\ldots$ comes closer and closer to $0$, and the sums $1,\ 1+2,\ 1+2+4,\ldots$ come closer and closer to $-1$. The three laws of a distance hold here too.
    - *Afterwards the reader can* check that a given function of two points is a distance
@@ -24,12 +24,15 @@ It means that a distance is small, and a distance is any function of two points 
    - *Afterwards the reader can* tell a continuous, a uniformly continuous and a Lipschitz map apart, and test the first two with sequences
    - *Afterwards the reader can* decide whether two distances on a set have the same limits
    - *Leads to* [When does a distance come from a length?](#nearness): Some distances come from a length of vectors.
-   - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Two distances with the same limits have the same open sets. This is a theorem, [[ana.near.same-limits]], and there one keeps the open sets and forgets the distance.
-   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The distance of the opening, for any prime in the place of 2, leads to new numbers.
+   - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Two distances with the same limits have the same open sets. What remains if one keeps the open sets and forgets the distance?
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The halving distance, with any prime in the place of 2, leads to new numbers.
+   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The balls of the halving distance are cosets. Why can each element of a coset name it?
+   - *Leads to* [When does repeating a step lead to a solution?](#contraction): A step that shortens all distances by one factor leads to a solution, if the space is complete.
+   - *Leads to* [What inside a ring shows that it is a product?](rings.md#split-ring): The last problem finds, beyond the integers, a number that equals its own square.
    - *For the writer:* What the definitions are for: for limits continuity is enough, uniform continuity is enough to keep Cauchy sequences although the points move, and a Lipschitz constant bounds errors in proportion. Say this when the three are defined. The word complete is explained here, because a witness uses it, and has its own reading later. Say what an open set is: around each of its points it contains a ball. In the example the definition uses the largest power $2^v$ that divides an integer; say that $v$ is the number of halvings. Recall for the reader what a least upper bound is, and that a bounded set of real numbers has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers from 0 to 15 as the leaves of a binary tree, in which two leaves are close if their paths from the root stay together for long. The paths read the binary digits from the last one on.
-2. **When does a distance come from a length?** 3 atoms.
+2. **When does a distance come from a length?** **Exists:** `dev.ana.near.unit-ball.no-dents`. 3 atoms.
    - *Answer:* When every shift moves all points equally far, and $t$ times a shift moves them $|t|$ times as far. The triangle inequality then says that the vectors of length at most one form a convex set. In finite dimension all lengths give the same limits, and in the space of continuous functions they do not.
-   - *Opening:* Walk on a grid of streets. The corners within ten steps of home fill a diamond. If there are also diagonal streets in one direction, they fill a hexagon, and with both diagonal directions a square. None of these has a dent. Why can a star not occur as "everything within distance one"?
+   - *Opening:* Ask the map on your telephone what you can reach in fifteen minutes. It colours a star, with arms along the fast roads. In a city on squared paper, where every place is like every other, the corners within ten steps fill a diamond, a hexagon or a square. Why can a star not occur there?
    - *Afterwards the reader can* recognise the distances that come from a norm
    - *Afterwards the reader can* draw the unit ball of a norm in the plane, and decide from a drawing whether a formula that grows in proportion is a norm
    - *Afterwards the reader can* compare two norms by constants, and prove that constants exist in finite dimension
@@ -42,7 +45,7 @@ It means that a distance is small, and a distance is any function of two points 
    - *Leads to* [How is the shadow of a vector computed?](linear.md#nearest): If the length comes from an inner product, the nearest point can be calculated.
    - *Leads to* [What do few points decide?](geometry.md#helly): Convex sets in their own right.
    - *For the writer:* Name the torsor here. Points have no length, and their differences do, so a norm on the shifts is what a distance amounts to if it respects the shifts and grows in proportion. The page may say "affine space" and need not speak of groups; for readers who know groups the word torsor is explained in [[grp.actions.torsor]]. The proof by compactness uses that a bounded sequence of numbers has a convergent subsequence, [[ana.line.bolzano-weierstrass]]; say it in words before the proof. The second proof needs that complete subsets are closed, so it belongs to the next reading. Convexity is defined in the statement itself. The inequality of Cauchy and Schwarz gives the triangle inequality for the usual length and may be quoted ([[ana.ineq.cauchy-schwarz]]). The integral in the refuted claim is the area under a continuous curve. The page uses that it respects sums and multiples, that a larger function has a larger integral, that $\int_0^1x^n\,dx=\frac1{n+1}$, and that a continuous function $f\ge0$ which is not $0$ everywhere has a positive integral. Problem: x.ana.near.hexagon. Picture: the four sets of points at length at most one, drawn into each other.
-3. **What if points come closer and closer, and there is nothing where they should meet?** 4 atoms.
+3. **What if points come closer and closer, and there is nothing where they should meet?** **Exists:** `dev.ana.near.nested.nowhere-to-meet`. 4 atoms.
    - *Answer:* Then the space is not complete. Completeness can be said in three ways. Every Cauchy sequence has a limit. Nonempty closed sets that shrink to size zero, one inside the other, have a common point. In a normed space, every sum of vectors whose lengths have a finite sum converges. Inside a complete space the complete subsets are the closed ones.
    - *Opening:* Take ramps that rise from 0 to 1, always beginning at the middle of an interval, and make them steeper and steeper. The areas between any two late ramps are as small as one likes. The ramps ought to have a limit, and it has a jump. Among the continuous functions there is nothing where they should meet.
    - *Afterwards the reader can* decide for familiar spaces whether they are complete
@@ -52,7 +55,7 @@ It means that a distance is small, and a distance is any function of two points 
    - *Afterwards the reader can* explain why completeness is not decided by the limits alone
    - *Needs* [What can be said with distances alone?](#nearness): Cauchy sequences.
    - *Needs* [When does a distance come from a length?](#nearness): Norms, and the space of continuous functions.
-   - *Needs* [In how many ways can one say it?](#line-gaps): The line is complete, said in several ways.
+   - *Needs* [In how many ways can one say that the line has no gaps?](#line-gaps): The line is complete, said in several ways.
    - *Leads to* [Can what is missing be added?](#nearness): If something is missing, one can try to add it.
    - *Leads to* [When does repeating a step lead to a solution?](#contraction): Completeness gives an equation its solution.
    - *Leads to* [Why can small sets not fill a complete space?](topology.md#baire): A nonempty complete space is not a union of countably many sets that are small in a certain sense. The proof builds shrinking balls and takes their common point.
@@ -73,6 +76,214 @@ It means that a distance is small, and a distance is any function of two points 
    - *Leads to* [How close is almost everywhere to everywhere?](#limit-integral): The continuous functions with the integral as norm are completed there by functions one can describe.
    - *For the writer:* Two ideas are met here. The first is the universal property. A completion is known up to one isometry by the maps out of it, and [[ana.near.completion-arrows]] (b) says that for a distance-preserving map into a complete space this property forces the image to be dense. The second is that every step of the construction is a choice that does not matter in the end. The proof with functions embeds a space into bounded functions, which form a complete space, as its first step shows. Explain "dense" by sequences: every point is a limit of points of the subset. Words such as "category" are not needed. Say that the first proof assumes the real numbers, so it does not make them out of nothing. Problem: x.ana.near.one-point, which is also the opening. Picture: the points $1,\frac12,\frac13,\ldots$ on a line with an empty circle at 0, and a second line with the graph of a function that jumps at $\sqrt2$.
 
+<a id="exchange"></a>
+
+### When may two limits be exchanged?
+
+When one of them is reached at one pace, in a complete space. Many statements of analysis have this form, because continuity, derivatives, integrals and infinite sums are limits. For each of them the question is where the common pace comes from. For a sum it comes from one series of numbers that bounds the terms, for a derivative from a bound for the slopes, and for an integral with a parameter from a closed bounded rectangle.
+
+*What belongs here.* A reading belongs if its theorems exchange two limits by means of uniform convergence, or of one finite part that serves for all, for functions with values in a metric space or a Banach space. How rich the uniform limits of polynomials are, and how bad a limit can be, is asked in *What survives when functions converge, and what is lost?* What can be done with much less than uniform convergence, for the integral of Lebesgue, is asked in *When may a limit pass through an integral?*
+
+1. **Does it matter which limit is taken first?** 4 atoms.
+   - *Answer:* In general it does. It does not if one of the two limits is uniform, the other exists for each member of the sequence, and the values lie in a complete space. Then one member of the sequence, chosen late enough, stands for all later ones at all points together, and the other limit can be taken for this one member. So a uniform limit of continuous maps is continuous, and the bounded maps into a complete space form a complete space.
+   - *Opening:* Take a glass with one part of syrup and three parts of water. Pour in more and more water, and the share of syrup tends to 0. Pour in more and more syrup, and the share tends to 1. What is the share of syrup if there is infinitely much of both? With $m$ parts of syrup and $n$ parts of water the share is $\frac m{m+n}$, and this has no answer until one says which quantity grows first.
+   - *Afterwards the reader can* find both iterated limits of a table of numbers, and give a table where they differ
+   - *Afterwards the reader can* tell pointwise from uniform convergence, and refute uniform convergence with a moving point
+   - *Afterwards the reader can* prove the theorem on the exchange of two limits, with the choices in the right order
+   - *Afterwards the reader can* deduce that a uniform limit of continuous maps is continuous
+   - *Afterwards the reader can* prove that the bounded maps into a complete space form a complete space with the supremum distance
+   - *Needs* [What can be said with distances alone?](#nearness): Limits, Cauchy sequences and continuous maps in a metric space.
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Complete spaces and their closed subsets.
+   - *Leads to* [May one add infinitely many numbers in any order?](#exchange): An infinite sum is a limit, so adding a table by rows or by columns is an exchange.
+   - *Leads to* [Why is uniform convergence the right notion?](#function-limits): Distance and convergence for the continuous functions on a closed interval.
+   - *Leads to* [Can polynomials imitate every function?](#function-limits): Uniform limits of polynomials are continuous. On a closed bounded interval the converse is a theorem of Weierstrass.
+   - *Leads to* [Can what is missing be added?](#nearness): The space of bounded functions is complete, and there every metric space finds room for its missing points.
+   - *For the writer:* Begin with the table and only then define the two kinds of convergence, as the condition that the attempt to compare the two orders asks for. The heart is the order of the choices in [[ana.exchange.limits.proof]], first the late index, then the nearness of the point. Say that continuity of a uniform limit is an instance. The direct proof is shown because it does not need a complete target. The laws of the supremum should be recalled. Say in words that a point $a$ may be approached from $D$ if every ball around it meets $D$. The theorem of Dini is only quoted, for the reader who asks when pointwise convergence is enough. Problem: x.ana.exchange.table. Pictures: the strip around the graph of the limit, with a late graph inside it and the tent that always leaves it, and the table $\frac m{m+n}$ as a shaded square with the two edges in different colours.
+2. **May one add infinitely many numbers in any order?** 3 atoms.
+   - *Answer:* Yes, if all finite parts have a bounded sum of absolute values. Then rows first, columns first and every other order give one total. And if one series with a finite sum bounds all rows of a table term by term, a limit of the rows may be taken in each term. Without a bound something can move away along the rows and be missing in the end.
+   - *Opening:* Lay a coin in row 1, column 1, another in row 2, column 2, and so on, and write a debt of one coin to the right of each. In every row stand one coin and one debt, so every row is worth nothing. In every column but the first stand one debt and one coin, so these are worth nothing too. But the first column holds a coin and no debt. Is the whole table worth nothing, or one coin?
+   - *Afterwards the reader can* find a table whose rows and columns have different totals
+   - *Afterwards the reader can* prove that a table with bounded finite sums of absolute values has one total
+   - *Afterwards the reader can* bound the terms of a series of functions by numbers, and conclude that its sum is continuous
+   - *Afterwards the reader can* pass a limit into an infinite sum, and say which bound allows it
+   - *Afterwards the reader can* evaluate a double series by adding it in the other order
+   - *Needs* [Does it matter which limit is taken first?](#exchange): The exchange of two limits, one of them uniform.
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Absolutely convergent series of vectors in a complete space.
+   - *Needs* [Which tests decide?](#series): A series of positive numbers under a convergent one converges.
+   - *Helped by* [May the terms be moved?](#series): One series and its rearrangements, for numbers.
+   - *Leads to* [May one differentiate a limit?](#exchange): Series of functions are differentiated term by term.
+   - *Leads to* [What are the three theorems?](#limit-integral): One function with a finite integral bounds all others. This is the bound of this reading for integrals in the place of sums.
+   - *Leads to* [May one integrate in either order?](#limit-integral): The same question for integrals over a rectangle.
+   - *Leads to* [What does the zeta function know?](numbers.md#pnt): A sum over all whole numbers is added in another order, by their factorisations.
+   - *For the writer:* The three theorems have one idea. A finite part carries nearly everything, for all orders or for all rows at once. The proof of [[ana.exchange.termwise-limit]] reads the row number as the point $\frac1n$ that approaches $0$, and so it is the theorem of the first reading. The remark with the direct proof is the shorter way, and the page should let the reader see that both choose the same things in the same order. The example uses the binomial theorem and that $\sum\frac{r^k}{k!}$ converges. Do not call its sum $e^x$ before this has been said to be the definition or a known fact. Problem: x.ana.exchange.all-powers. Picture: the table of coins and debts, with squares of growing size drawn into it, each cutting off one debt.
+3. **May one differentiate a limit?** 3 atoms.
+   - *Answer:* Not because the functions converge, however well. It is enough that the slopes converge at one pace. Then the functions do so too, if they converge at one point of a bounded interval. A bound for the slopes is a bound for all difference quotients, whatever the step is, and this makes one of the two limits uniform. An integral may be differentiated with respect to a parameter if the function and its slopes in the direction of the parameter are continuous on a closed rectangle.
+   - *Opening:* Fold a strip of paper to a sharp corner. A smooth curve can follow the corner so closely that the eye sees no difference, and another curve more closely still. Take curves that are symmetric, like the corner. Then all have slope 0 at the tip, and the corner has no slope there. The heights agree in the limit, and the slopes do not.
+   - *Afterwards the reader can* give smooth functions that converge uniformly to a function with a corner
+   - *Afterwards the reader can* prove that a limit may be differentiated if the derivatives converge uniformly, and say where the mean value inequality enters
+   - *Afterwards the reader can* decide for a series of functions whether it may be differentiated term by term
+   - *Afterwards the reader can* differentiate an integral with respect to a parameter, and use it to find an integral
+   - *Needs* [Does it matter which limit is taken first?](#exchange): The exchange of two limits, one of them uniform.
+   - *Needs* [May one add infinitely many numbers in any order?](#exchange): A series of numbers that bounds a series of functions.
+   - *Needs* [What are the rules?](#derivative-first): Derivatives, their rules and the mean value theorem.
+   - *Needs* [What does its sign say?](#derivative-first): A bound for the derivative bounds the growth, also for vectors as values.
+   - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral, and how it undoes the derivative.
+   - *Leads to* [What does a power series do at its border?](#series): Inside the circle a series of numbers bounds the terms. At the border this bound can fail, and other arguments are needed.
+   - *Leads to* [What can be calculated?](#riemann-integral): The integral of $e^{-x^2}$ can be found by differentiating with respect to a parameter.
+   - *Leads to* [What is a distribution?](#distributions): One can also change what a function, a limit and a derivative mean, so that every limit in the new sense may be differentiated.
+   - *Leads to* [How bad can a function be?](#continuity): Most continuous functions have a slope at no point, although each of them is a uniform limit of polynomials on a closed bounded interval.
+   - *For the writer:* Integrals come first here, with [[ana.integral.uniform-limit]], because they are easy. For continuous functions the integral of a difference is at most its largest value times the length. Then ask the same for slopes and show the corner. In the proof the mean value inequality is used for the difference $f_m-f_n$, and the reader should see why two members are compared and not one member with the limit, whose derivative is not known to exist. Say what the derivative of a function with vectors as values is, one component at a time for the complex numbers. Uniform continuity on a closed bounded rectangle is quoted from [[ana.contract.compact]] and said in words. Problem: x.ana.exchange.logarithm. Pictures: the hyperbolas above the corner with their slopes below in a second picture, and a rectangle over which the slopes $\partial_tf$ form a surface.
+
+<a id="operators"></a>
+
+### What is a space whose points are maps?
+
+It is a normed space like any other, if one measures a linear map by the least factor that is enough for all vectors. Continuous linear maps are exactly those with a finite factor. They can be added, composed and approximated, so one can solve equations between maps by series. If the maps take numbers as values, they are measurements, and there are enough of them to know every vector.
+
+*What belongs here.* A reading belongs if its theorems speak about bounded linear maps between normed spaces and need only the definition of completeness and Hahn and Banach's theorem, which is quoted. What completeness forces on a family of such maps, and which unit balls are compact, is asked in *What goes wrong in infinitely many dimensions?* What an operator is made of is asked in the inquiries on spectra.
+
+1. **When is a linear map continuous?** 3 atoms.
+   - *Answer:* Exactly when it stretches all vectors by at most a fixed factor. For this it is enough that it is continuous at one point. In finite dimension every linear map is of this kind, and on every space without a finite basis some linear map is not. For one linear equation the difference can be seen in the solutions. They form a closed set, or they come near every point.
+   - *Opening:* Draw a curve over the interval from 0 to 1 that never rises higher than a hair's breadth. How steep can it be at its right end? As steep as one likes. So a tiny change of a function may change its slope at a point by a huge amount, although the slope depends linearly on the function.
+   - *Afterwards the reader can* decide whether a given linear map is bounded, and compute its norm in simple cases
+   - *Afterwards the reader can* prove that continuity at one point gives a bound for all vectors
+   - *Afterwards the reader can* compute the norm of a matrix for the largest entry and for the sum of the entries as length
+   - *Afterwards the reader can* give a linear map that is not continuous, and say why the space must have infinite dimension
+   - *Needs* [When does a distance come from a length?](#nearness): Norms, and why all norms on a space of finite dimension give the same limits.
+   - *Needs* [What can be said with distances alone?](#nearness): Continuous maps and Lipschitz maps.
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Closed sets, by balls and by sequences.
+   - *Needs* [What may a linear map do on a basis?](linear.md#basis): A linear map is known by its values on a basis, and these can be prescribed.
+   - *Needs* [Why is there always a basis?](linear.md#basis): Every space has a basis, also one of infinite dimension.
+   - *Leads to* [What can one do in a space whose points are maps?](#operators): The bounded maps form a normed space of their own.
+   - *Leads to* [Do measurements see all of a vector?](#operators): Bounded maps into the scalars, and how many of them there are.
+   - *Leads to* [What does completeness force on a family of operators?](#banach): Between complete spaces a linear map is continuous as soon as its graph is closed.
+   - *Leads to* [What does positivity add?](linear.md#nearest): With an inner product every vector gives a bounded functional, by the inequality of Cauchy and Schwarz.
+   - *For the writer:* The word bounded is unfortunate and should be explained when it is defined, since no linear map except $0$ is bounded on the whole space. The example with the value at a point shows that boundedness belongs to the norms and not to the formula. That every space has a basis is quoted from [[lin.coords.between]], with the axiom of choice named. In the last theorem let the reader find the correction $x-\frac{f(x)}{f(y)}y$. Pictures: the unit square and its image under the matrix of the example, inside the smallest square that contains it, and the curves $x^n$ with their tangents at 1.
+2. **What can one do in a space whose points are maps?** 2 atoms.
+   - *Answer:* One can take limits. If the target is complete, so is the space of maps, because a limit of linear maps on the unit ball is again linear. And as the norm of a composition is at most the product of the norms, a power series can be formed from a map. The exponential series solves the equation $x'=Ax$ for every bounded linear map $A$ of a complete space.
+   - *Opening:* The equation $x'=ax$ says that something grows in proportion to itself, and $x=e^{ta}x_0$ solves it. Now let two quantities act on each other, each changing at a rate that depends linearly on both. Then $x$ is a vector and $a$ is a matrix. Can one still write $e^{ta}$?
+   - *Afterwards the reader can* prove that the bounded maps into a complete space form a complete space
+   - *Afterwards the reader can* bound the powers of a map, and prove with such bounds that a series of maps converges
+   - *Afterwards the reader can* solve $x'=Ax$ with the exponential series, and prove that there is no other solution
+   - *Afterwards the reader can* say where commuting maps are needed in $\exp(A+B)=\exp(A)\exp(B)$, and give two matrices for which it fails
+   - *Needs* [When is a linear map continuous?](#operators): Bounded linear maps and their norm.
+   - *Needs* [May one add infinitely many numbers in any order?](#exchange): Double series and absolutely convergent series of vectors.
+   - *Needs* [May one differentiate a limit?](#exchange): Differentiating a series term by term.
+   - *Leads to* [What does an invertible derivative give?](#implicit): The geometric series of a map inverts every map of a complete space that is close to an invertible one.
+   - *Leads to* [What is the exponential of an unbounded operator?](#evolution): The equations of heat and of waves have the same form, with maps that are not bounded.
+   - *Leads to* [Why is a spectrum never empty?](#spectral-ana): The numbers for which a map minus a multiple of the identity has no inverse.
+   - *Leads to* [What takes the place of the slope?](#best-linear): The derivative of a map is a point of this space.
+   - *For the writer:* The completeness proof should look at a linear map as a function on the unit ball. It then follows from the theorem on bounded functions, and only linearity of the limit is new. In the exponential the reader has met all three exchanges before and should be asked to name each. State that the product rule for differentiable functions holds for $\exp(-tA)y(t)$. Problem: x.ana.operators.volterra, in which $\|T^n\|=\frac1{n!}$ although $\|T\|^n=1$. Picture: the arrows of the equation $x'=Ax$ in the plane for the matrix of a quarter turn, with circles as solutions.
+3. **What is the length of a vector if a subspace counts as zero?** 1 atoms.
+   - *Answer:* It is the distance from the subspace. If the subspace is closed, this is a norm on the quotient, and a bounded map that kills the subspace passes through the quotient with the same norm. A quotient of a complete space is complete. If the subspace is not closed, all its limits are counted as zero too.
+   - *Opening:* Two people compare endless lists of measurements and agree that errors which fade away do not matter. When are two lists far apart for them? The beginning of a list says nothing, and a single large entry says nothing. What remains is the largest size to which the differences come as close as one likes, again and again.
+   - *Afterwards the reader can* compute the length of a class as a distance from a closed subspace
+   - *Afterwards the reader can* pass a bounded map through a quotient, and prove that its norm does not change
+   - *Afterwards the reader can* prove completeness of a quotient with absolutely convergent series
+   - *Afterwards the reader can* find the closure of a subspace of sequences
+   - *Needs* [When is a linear map continuous?](#operators): Bounded linear maps and their norm.
+   - *Needs* [Does it matter which limit is taken first?](#exchange): The bounded sequences form a complete space.
+   - *Needs* [Can what is missing be added?](#nearness): Dense subsets and completions.
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Closed subsets, and absolutely convergent series as a test for completeness.
+   - *Needs* [How can a whole subspace be made zero?](linear.md#adding-scaling): The quotient of a vector space by a subspace.
+   - *Leads to* [How is the shadow of a vector computed?](linear.md#nearest): With an inner product the distance from a subspace of finite dimension is reached at exactly one point.
+   - *Leads to* [How do the cosets form a group?](groups.md#quotient-group): Cosets of a subgroup, without lengths.
+   - *Leads to* [Do measurements see all of a vector?](#operators): The norm of a functional, and whether it is reached.
+   - *For the writer:* The reader knows the algebraic quotient, so recall it in one sentence. New is the length, and the proof lives from representatives that are nearly as short as the class allows. The shortest one need not exist. An example can be made from the next reading: for the functional $f$ of [[ana.operators.false-attained]] the distance of $x$ from the kernel of $f$ is $|f(x)|$, and it is not reached if $f(x)\ne0$. Say that the statement on maps is the universal property, with the norms added. Problem: x.ana.operators.far-from-zero, which is also the opening. Picture: parallel lines in the plane, the classes, with the distances between them for two different norms.
+4. **Do measurements see all of a vector?** 2 atoms.
+   - *Answer:* Yes. For every vector except zero there is a linear measurement of norm one that shows its full length, and so two vectors with the same measurements are equal. This follows from the theorem of Hahn and Banach, by beginning on the line through the vector. Hence a space sits inside the space of measurements of its measurements. A map between spaces carries measurements backwards, and has the same norm there.
+   - *Opening:* Let light fall at a right angle on a line, and look at the shadow of a stick on it. The shadow may be short although the stick is long. Turn the line, and when it is parallel to the stick the shadow has the full length. Is there always such a line, also in a space of functions or of sequences?
+   - *Afterwards the reader can* prove that every vector except zero has a functional of norm one that shows its length
+   - *Afterwards the reader can* give a functional that does not reach its norm on the unit ball
+   - *Afterwards the reader can* describe a completion of a normed space with functionals
+   - *Afterwards the reader can* compute with the transpose of a map, and prove that it has the same norm
+   - *Needs* [When is a linear map continuous?](#operators): Bounded functionals.
+   - *Needs* [What can one do in a space whose points are maps?](#operators): The bounded functionals form a complete space.
+   - *Needs* [Can what is missing be added?](#nearness): Completions, built in two other ways.
+   - *Helped by* [What does a subspace become among the measurements?](linear.md#dual): The transpose without lengths, and the functionals that vanish on a subspace.
+   - *Leads to* [Are there enough continuous linear measurements?](#banach): The theorem of Hahn and Banach is proved there, with its geometric form.
+   - *Leads to* [What is no longer compact?](#banach): The unit ball of a dual space is compact in a weaker sense.
+   - *Leads to* [Why does only the second dual come for free?](linear.md#dual): In finite dimension the second dual gives the space back.
+   - *For the writer:* The theorem of Hahn and Banach is quoted as [[ana.duality.extension]], and the page should say so at once and say what it promises. Two suprema meet here, and the difference between them is the point of the refuted claim. For a given vector the best functional exists, and for a given functional the best vector may not. The transpose turns arrows round, $(TS)^*=S^*T^*$, and the map into the second dual is defined without a choice. The last part of the theorem says that it fits together with every bounded map. The word "natural" may be used in its everyday sense. Picture: the unit ball of a norm in the plane with a line that touches it, which is the functional of a boundary point.
+
+<a id="best-linear"></a>
+
+### What is a derivative, if not a slope?
+
+It is the linear map that a map follows near a point, with an error that is small even in comparison with the step. In one variable this linear map is multiplication by the slope. In general it takes steps to steps, and it is a point in a space of linear maps, so one can ask whether it, too, changes differentiably. With this reading the rules of calculus become shorter, and the chain rule says that approximations can be composed.
+
+*What belongs here.* A reading belongs if its theorems speak about the derivative between normed spaces and need neither an inverse function nor an integral over a surface. What an invertible derivative gives is asked in *When can an equation be solved for some of its variables?* The derivative of a function of one variable, with its sign and its extreme values, is asked in *What does the derivative know about the function?*
+
+1. **What takes the place of the slope?** 3 atoms.
+   - *Answer:* A bounded linear map. It is determined by the map and the point, and it does not depend on the choice among equivalent norms. A linear map is its own derivative at every point. The derivative of a composition is the composition of the derivatives, and every bounded bilinear product is differentiated by the same rule, with the factors kept in their order.
+   - *Opening:* Square a matrix $A$, then change $A$ by a little matrix $H$ and square again. The difference is $AH+HA+H^2$. The last term is tiny. For numbers the first two are $2AH$, and for matrices they need not be. So what is the derivative of $A^2$?
+   - *Afterwards the reader can* read off the derivative of a map by expanding $f(a+h)$ and sorting by the size of the terms
+   - *Afterwards the reader can* compute derivatives along lines, and explain why they do not suffice
+   - *Afterwards the reader can* use the chain rule and the product rule for maps between any normed spaces
+   - *Afterwards the reader can* differentiate powers and inverses of matrices
+   - *Needs* [When is a linear map continuous?](#operators): Bounded linear maps and their norm.
+   - *Needs* [What can one do in a space whose points are maps?](#operators): Bounded linear maps can be composed, and they form a normed space.
+   - *Needs* [What are the rules?](#derivative-first): The derivative in one variable.
+   - *Helped by* [What can one do with points when none of them is zero?](geometry.md#affine): Points and shifts. A map takes points to points, and its derivative takes shifts to shifts.
+   - *Leads to* [How far apart can two maps with the same derivative be?](#best-linear): What a derivative on a whole set says about the map.
+   - *Leads to* [Is it enough to know how a map changes along the axes?](#best-linear): How one recognises a differentiable map from formulas.
+   - *Leads to* [What does an invertible derivative give?](#implicit): If a map of $\mathbb R^n$ to itself is continuously differentiable and its derivative at a point can be inverted, the map can be inverted near this point.
+   - *Leads to* [What is a best point on a surface?](#implicit): At a best point under a condition the derivative is a multiple of the derivative of the condition.
+   - *Leads to* [What does complex differentiability say about directions?](#holomorphic): The same condition with complex linear maps.
+   - *For the writer:* Begin with the matrix and let the reader sort the terms before the definition comes. Say at once that $Df(a)$ acts on shifts, and that $f'(a)=Df(a)1$ in one variable. The proofs are those of one variable, and the page should ask at each step what has replaced the product of numbers. For the inverse it is quoted that the invertible maps form an open set on which the inverse is continuous, [[ana.contract.perturbation]], and for the square root near $1$ the inverse function theorem, [[ana.contract.inverse-function]]. At the reflection $S$ the derivative of the square kills some directions, and a whole curve of square roots of $1$ runs there. The inner product in the examples is the one of [[lin.rail.inner]]. Problems: x.ana.linearise.lengths, and part (a) of x.ana.linearise.power. Part (b) of the latter belongs to the next reading, and part (c) to the last. Pictures: a small grid and its image under $z\mapsto z^2$, with the image of the linear approximation laid over it, and the ridge over the parabola with the lines through the origin.
+2. **How far apart can two maps with the same derivative be?** 2 atoms.
+   - *Answer:* On a connected open set they differ by a constant. So the maps with a given derivative, if there are any, form an affine space over the constants, and one value picks out one of them. The reason is a bound along segments. A map moves no farther than its derivative allows.
+   - *Opening:* You know the velocity of a train at every moment, but not where it started. Then you do not know where it is, but you know how far it has come. Two people who assume different starting points disagree about every place and agree about every distance. If the record of the velocity has a gap in time, one starting point is not enough.
+   - *Afterwards the reader can* bound the distance of two values by the derivative along the segment
+   - *Afterwards the reader can* prove that a map with derivative zero on a connected open set is constant
+   - *Afterwards the reader can* describe all antiderivatives when one is known, and explain the constant of integration as a choice of origin
+   - *Afterwards the reader can* find the mistake in "all antiderivatives of $\frac1x$ are $\ln|x|+c$"
+   - *Needs* [What takes the place of the slope?](#best-linear): The derivative between normed spaces and the chain rule.
+   - *Needs* [What does its sign say?](#derivative-first): A bound for the speed bounds the distance, also for vector values.
+   - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral gives an antiderivative.
+   - *Needs* [What can one do with points when none of them is zero?](geometry.md#affine): Affine spaces, where points have differences and no zero.
+   - *Helped by* [What does one solution of a linear equation tell about all the others?](linear.md#adding-scaling): The solutions of a linear equation are one solution plus the solutions for zero.
+   - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): In the plane a prescribed derivative must first pass the test of equal mixed derivatives. If it does and still has no antiderivative, the holes of the set are the reason.
+   - *Leads to* [When does a law of change fix the future?](#contraction): If the derivative depends on the value too, one value still decides, under a condition.
+   - *Leads to* [What does an invertible derivative give?](#implicit): The bound with a linear map subtracted is what makes the inverse function theorem work.
+   - *For the writer:* The reader has used "$+c$" since school. Say that the antiderivatives form a torsor under the constants, in the words of affine spaces, and that a definite integral is a difference of two values of one antiderivative, so that the choice cancels. The mean value theorem as an equation fails for a motion in the plane, as [[ana.deriv.false-vector]] shows, and only the inequality survives. Say in words what a connected open set is. Picture: the graphs of all antiderivatives of one function, as one curve shifted up and down, and beside it the graphs for a set in two pieces with two independent shifts.
+3. **Is it enough to know how a map changes along the axes?** 1 atoms.
+   - *Answer:* Not at one point. Both partial derivatives of a function may exist everywhere although it is not continuous. It is enough if the partial derivatives are continuous at the point. Then the way to a nearby point can be made along the axes, one coordinate at a time, and the errors are small on each piece.
+   - *Opening:* A landscape is known only from two walks through one point, one going north and one going east. Both paths are level at this point. Is the ground level there? Along the diagonal there might be a gorge that neither walk has met.
+   - *Afterwards the reader can* compute the derivative of a map from its partial derivatives, and say when this is allowed
+   - *Afterwards the reader can* give a function with partial derivatives everywhere that is not continuous
+   - *Afterwards the reader can* prove the theorem by changing one coordinate at a time
+   - *Needs* [What takes the place of the slope?](#best-linear): The derivative and derivatives along lines.
+   - *Needs* [How far apart can two maps with the same derivative be?](#best-linear): A bound for the derivative bounds the change.
+   - *Leads to* [Does it matter in which direction one differentiates first?](#best-linear): Differentiate twice, along two axes.
+   - *Leads to* [What does complex differentiability say about directions?](#holomorphic): Four partial derivatives and two equations between them.
+   - *For the writer:* Compare with the ridge over the parabola from the first reading. There all lines were not enough, here two are not. Let the reader find where the continuity of the partial derivatives enters, namely on the second edge, which does not begin at $a$. Picture: the box from $a$ to $a+h$ with the path along its edges, and the level lines of $\frac{xy}{x^2+y^2}$, which are rays.
+4. **Does it matter in which direction one differentiates first?** 1 atoms.
+   - *Answer:* Not at a point where the derivative is itself differentiable. Then the second derivative is a symmetric bilinear map. It can be read off from the values at the four corners of a small parallelogram, and the corners do not know which side came first. If only the two mixed partial derivatives exist, they may differ.
+   - *Opening:* The change of a change. Walk east and see how the height of the ground changes, then ask how this change itself changes if you begin a little farther north. Now do it the other way round. Both questions compare the same four points. So must the answers agree?
+   - *Afterwards the reader can* read the second derivative as a bilinear map
+   - *Afterwards the reader can* prove its symmetry with the alternating sum over four corners
+   - *Afterwards the reader can* compute a function whose mixed partial derivatives differ at a point, and say which hypothesis fails
+   - *Afterwards the reader can* recognise the two orders of differentiation as two iterated limits
+   - *Needs* [Is it enough to know how a map changes along the axes?](#best-linear): Partial derivatives.
+   - *Needs* [How far apart can two maps with the same derivative be?](#best-linear): The bound along a segment, with a linear map subtracted.
+   - *Needs* [Does it matter which limit is taken first?](#exchange): Two limits taken in two orders.
+   - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): Because of this symmetry the derivative of a derivative is zero for differential forms.
+   - *For the writer:* Say how a linear map with linear maps as values becomes a bilinear map. The proof is an exchange of limits, and the common pace comes from the derivative of $Df$ at the one point $a$, which bounds the errors at all points of the small parallelogram. No continuity of the second derivative is needed, which is more than the usual theorem in textbooks says. Picture: the parallelogram with the signs plus and minus at its corners, seen once from each side.
+5. **How does a volume begin to change?** 1 atoms.
+   - *Answer:* At the rate of the trace. Near the identity the determinant is one plus the trace of the change, up to terms of second order, because a box changes first by one edge at a time. Along an exponential this rate stays proportional to the volume. So the determinant of $\exp(A)$ is $e^{\operatorname{tr}A}$.
+   - *Opening:* Every point of a fluid moves with a velocity that depends linearly on its place. Mark a small box in it. It is stretched in one direction, squeezed in another, and becomes slanted. Will its volume grow?
+   - *Afterwards the reader can* differentiate the determinant at an invertible matrix by changing one column at a time
+   - *Afterwards the reader can* explain from the derivative of the determinant why the diagonal sum of a matrix does not depend on the basis
+   - *Afterwards the reader can* compute the determinant of an exponential without computing the exponential
+   - *Needs* [What takes the place of the slope?](#best-linear): The derivative of a map on a space of matrices.
+   - *Needs* [What can one do in a space whose points are maps?](#operators): The exponential of a map.
+   - *Needs* [How far apart can two maps with the same derivative be?](#best-linear): A map with derivative zero is constant.
+   - *Needs* [What does a linear map do to every volume?](linear.md#determinant): The determinant and the trace of a linear map.
+   - *Leads to* [How is a linear law of change solved?](linear.md#exponential): The same formula for a linear law of change.
+   - *Leads to* [What does a determinant do to volume?](#measure): The absolute value of the determinant as a factor for the size of every measurable set.
+   - *For the writer:* The definition of the trace in [[lin.volume.trace]] changes one vector at a time, and the reader should recognise the product rule in it. This is the reason for that definition. Read the modules there as real or complex vector spaces. The terms with one $H$ are the diagonal sum in one basis, and the determinant does not depend on the basis, so neither does its derivative. Then the formula at an invertible map follows by moving to the identity. By [[ana.operators.exponential]] (d) a point $x_0$ of the fluid is at $\exp(tA)x_0$ at the time $t$, so $\exp(tA)$ moves the edges of the box. For drops of any shape the factor is quoted. Picture: a unit square that becomes a parallelogram under $1+\varepsilon H$, with the two thin strips and the tiny corner.
+
 ## The line and its limits
 
 The source.
@@ -81,8 +292,41 @@ The source.
 
 ### What does it mean that the line has no gaps?
 
-1. **What is missing between the fractions?** 6 atoms.
-2. **In how many ways can one say it?** 6 atoms.
+Sort the positive fractions into those whose square is less than 2 and the others. There is no last one on one side and no first one on the other, and nothing in between. The real numbers are what one gets if every such border is a number. This one demand gives roots, limits of rising sequences and points in nested intervals, and it can be said in several ways that amount to the same. Two ordered fields that meet it can be matched in exactly one way.
+
+*What belongs here.* A reading belongs if it speaks about the order and the numbers themselves and uses neither series, except for the total length of a list of intervals, nor continuous functions, nor distances between points of other spaces in its theorems. What survives of the demand when only a distance is left is asked in *Near and complete*, and what continuous functions make of it in *What must a continuous function on an interval do?*
+
+1. **What is missing between the fractions?** **Exists:** `dev.ana.line.supremum.the-missing-border`. 6 atoms.
+   - *Answer:* Borders. The fractions with a square less than 2 have upper bounds among the fractions, but no least one. The gap has no width, and still something is missing. In the real numbers every set that is not empty and has an upper bound has a least one. From this alone it follows that there are square roots, that no number is infinitely large, that the fractions lie everywhere, that a rising sequence under a ceiling settles, and that closed intervals inside each other have a common point.
+   - *Opening:* Halve a sheet of A4 paper, and you get a sheet of the same shape. So one is told. But 297 by 210 has the ratio $\frac{99}{70}$, and the half has $\frac{140}{99}$. The first is a little too long, and the second a little too short. Take any sheet with sides in whole millimetres that is less than twice as long as it is wide. Of the sheet and its half one is too long and the other too short. Halving throws it over a border at which no sheet stands.
+   - *Afterwards the reader can* find a better fraction on the same side of the border, for the number 2 and for others
+   - *Afterwards the reader can* find the least upper bound of a set, or show that there is none in a given system of numbers
+   - *Afterwards the reader can* use a least upper bound in a proof, by showing that otherwise one could move it
+   - *Afterwards the reader can* prove that a sequence has a limit before calculating it, and say why the calculation alone is not enough
+   - *Afterwards the reader can* tell which nests of intervals must have a common point
+   - *Helped by* [What can be said with distances alone?](#nearness): Limits. The page recalls what it needs.
+   - *Helped by* [What do the quotients in Euclid's algorithm know?](numbers.md#approximations): The same sheet of paper, cut into squares.
+   - *Leads to* [In how many ways can one say that the line has no gaps?](#line-gaps): Least upper bounds, rising sequences, nested intervals. Do they all say the same?
+   - *Leads to* [Can what is missing be added?](#nearness): If only a distance is left, missing points can still be added, in essentially one way.
+   - *Leads to* [What do fixed points know about the space?](#contraction): A problem finds a fixed point for a map that need not be continuous, with a least upper bound in the place of a contraction.
+   - *Leads to* [How can every number be given a name in whole numbers?](numbers.md#approximations): The fractions on both sides of the border, found by cutting squares.
+   - *For the writer:* One movement carries the page. Let $r=\frac pq>0$. Halving gives $\frac2r$, which is long side over short side only for $1\le r\le2$. *Growing* gives $\frac{p+2q}{p+q}=\frac{r+2}{r+1}$, and in whole numbers $(p+2q)^2-2(p+q)^2=-(p^2-2q^2)$. Both change the side. Growing and then halving gives $r'=\frac{2r+2}{r+2}$, which is the formula of [[ana.line.false-rational-supremum]]: it stays on its side and comes closer to the border, and since $r'^2-2=\frac{2(r^2-2)}{(r+2)^2}$ is less than half of $r^2-2$ in size, repeating it comes as close as one likes. From 1 by 1, growing gives 3/2, 7/5, 17/12, 41/29, 99/70, so A4 is the fifth. Backwards, growing means to cut off two squares, one of each size, and if a sheet had exactly the ratio $\sqrt2$, this would give smaller and smaller sheets in whole millimetres without end. So one movement shows, backwards, that the border is empty, and forwards, that nobody stands next to it. This proof is not among those of [[nt.approx.root-two]], and the page gives it in full. In the real numbers the same $r'$ shows that the least upper bound has the square 2. For $a>1$ take $r'=\frac{a(r+1)}{r+a}$; then $r'-r=\frac{a-r^2}{r+a}$ and $r'^2-a=\frac{a(a-1)(r^2-a)}{(r+a)^2}$. For $0<a<1$ take the root of $\frac1a$, and $0$ and $1$ are their own roots. The existence of the real numbers is assumed and the page says so. Define an ordered field in words: one can calculate and compare as usual. Say what convergence means in a margin note. The square of a fraction below 2 is meant for positive fractions. Problem: x.ana.line.monotone-map. Pictures: the sheet and its half laid over each other; the two heaps on the line, with the sheets jumping; a nest of intervals between a sheet and its half.
+2. **In how many ways can one say that the line has no gaps?** **Exists:** `dev.ana.line.equivalent-forms.six-promises`. 7 atoms.
+   - *Answer:* In at least six, and for ordered fields they amount to the same: least upper bounds, limits of rising sequences, common points of nested intervals, limits of Cauchy sequences, convergent subsequences of bounded sequences, and finitely many out of any covering of a closed interval by open sets. Two of them need the addition that no number is infinitely large. Each uses only a part of the structure: an order, a distance, or only open sets. So they can be carried to other spaces, and there not all of them agree. There is at most one ordered field that has these properties. That there is one is assumed here.
+   - *Opening:* Take the sheets that begin with a square and come closer and closer to the right shape, and their halves on the other side. Among the fractions this one family breaks six promises at once. The ratios have no least upper bound. They rise under a ceiling and do not settle, although they settle among themselves. No selection of them settles. The intervals between a sheet and its half have no common point. And the rays that end at the sheets and at the halves cover everything from 1 to 2, but no finite number of them does. Is that six faults, or one?
+   - *Afterwards the reader can* go from any one of the six forms to any other along a map of proofs
+   - *Afterwards the reader can* prove a statement about an interval by halving, and by creeping from the left
+   - *Afterwards the reader can* say which form still makes sense in a space with a distance only, or with open sets only
+   - *Afterwards the reader can* show that intervals of small total length cannot cover a longer interval, and that the fractions can be covered so
+   - *Afterwards the reader can* explain why it does not matter how the real numbers were made
+   - *Needs* [What is missing between the fractions?](#line-gaps): Least upper bounds, and what follows from them.
+   - *Helped by* [What can be said with distances alone?](#nearness): Cauchy sequences, for any distance.
+   - *Helped by* [What does a product know of its factors?](categories.md#uniqueness): Another thing that is known up to exactly one matching.
+   - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Cauchy sequences need a distance only. What does the property say in a space without an order?
+   - *Leads to* [When are there enough opens to tell points apart?](topology.md#opens): Finitely many out of every covering. This form needs open sets only.
+   - *Leads to* [What is always larger?](logic.md#sizes): No list contains all real numbers. The umbrellas give one proof, and the diagonal gives another that knows nothing about the line.
+   - *Leads to* [What does every closed family of sets share?](logic.md#order-laws): Least upper bounds need an order only. There they give fixed points of maps that keep the order.
+   - *For the writer:* The sheets of the page before are the thread: $r_n=1,\frac43,\frac75,\frac{24}{17},\ldots$ with the halves $\frac2{r_n}$. The length of coverings is a second scene. Open an umbrella over every fraction between 0 and 1 metre, the first 1 millimetre wide and each next one half as wide. No fraction gets wet, but every stretch longer than 2 millimetres contains a point that does. Do not call [[ana.line.length-cover]] a seventh form. It follows from the property, and the fractions violate it, but there are fields with gaps in which it holds. The atom [[ana.line.equivalent-forms]] has four forms. That the two others are equivalent to them in every ordered field is argued on the page and needs its own certificates: from nested intervals to subsequences by halving; from subsequences to Cauchy sequences, since a convergent subsequence draws all the terms along; from least upper bounds to coverings by creeping; and from coverings to least upper bounds: if a set $S$ with $a\in S$ and an upper bound $b$ has no least one, the rays below the elements of $S$ and the rays above the upper bounds of $S$ cover $[a,b]$. Of finitely many of them take the ends that lie in $S$, and $a$; the largest of these lies in none of them. Neither of the two needs the addition about infinitely large numbers. The proof map has one room for each form and one strut for each step. Say that in other spaces the forms part, and only name the place where it is shown. The remark that Cauchy sequences alone do not suffice is quoted from the atom. Uniqueness: a number is known by the fractions below it. That there is a complete ordered field is assumed; no atom makes one. Pictures: the sheets and halves with their rays; umbrellas; the map of the six forms.
 
 <a id="series"></a>
 
@@ -103,7 +347,7 @@ The source.
 
 1. **Why is no value skipped?** 4 atoms.
 2. **What does a closed interval give?** 2 atoms.
-   - *Needs, traced:* [In how many ways can one say it?](#line-gaps)
+   - *Needs, traced:* [In how many ways can one say that the line has no gaps?](#line-gaps)
 3. **How bad can a function be?** *(tangent)* 6 atoms.
    - *Needs, traced:* [What is missing between the fractions?](#line-gaps)
 
@@ -132,14 +376,17 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Afterwards the reader can* build a step for a given equation
    - *Leads to* [When does a law of change fix the future?](#contraction): The points become functions, and the step becomes an integral.
    - *Leads to* [What do fixed points know about the space?](#contraction): One asks whether the hypotheses can be weakened, and what the theorem says about the space.
-2. **What do fixed points know about the space?** 3 atoms.
+2. **What do fixed points know about the space?** **Exists:** `dev.ana.contract.converse.what-fixed-points-know`. 3 atoms.
    - *Answer:* Whether something is missing from it. If every contraction of every nonempty closed subset has a fixed point, the space is complete. On a compact space it is enough that any two points come closer, because then some point moves least. And it is enough that some power of the map is a contraction.
    - *Opening:* The map $x + \frac1x$ on the numbers from 1 on brings any two points closer and has no fixed point. On a bounded closed interval no such map can be found. What does the interval have that the half-line lacks?
    - *Afterwards the reader can* find the point that moves least, and prove that it does not move
    - *Afterwards the reader can* build a contraction without a fixed point from a Cauchy sequence without a limit
    - *Afterwards the reader can* pass from a fixed point of a power to one of the map
    - *Needs* [When does repeating a step lead to a solution?](#contraction): The theorem whose hypotheses are examined.
-3. **How does Newton's method find a root?** 3 atoms.
+   - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Fixed points can tell whether a space is complete. What else does completeness say, and how does one decide it?
+   - *Leads to* [When does a law of change fix the future?](#contraction): A map of functions may need many steps before it brings them closer, and then a power of it is a contraction.
+   - *Leads to* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral): There too one looks at an extreme point, which exists because a set is compact, and shows that it is special.
+3. **How does Newton's method find a root?** **Exists:** `dev.ana.deriv.newton.what-was-dropped`. 3 atoms.
    - *Answer:* It replaces the curve by its tangent and solves that instead. Near a zero with nonzero derivative the new error is at most a constant times the square of the old one, so the number of correct digits roughly doubles. A start that is not near may lead elsewhere or nowhere. For a quadratic polynomial over the complex numbers one can say which start leads where.
    - *Opening:* To find $\sqrt2$, take the mean of $x$ and $\frac2x$, and repeat. From 1 you get $\frac32$, then $\frac{17}{12}$, then $\frac{577}{408}$, whose square is off by less than 0.00001.
    - *Afterwards the reader can* carry out the method and bound its error
@@ -147,8 +394,11 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Afterwards the reader can* find a coordinate in which the method for a quadratic polynomial is squaring
    - *Afterwards the reader can* lift a simple root from one modulus $p$ to all powers of $p$
    - *Needs* [When does repeating a step lead to a solution?](#contraction): What a fixed factor gives, so that one sees what squaring the error adds.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The walk from 3 closes in on a square root of 2 modulo all powers of 7. What kind of number is that?
+   - *Leads to* [How many theorems is one contraction?](#contraction): If one keeps the slope of the starting point, the step becomes a contraction.
+   - *Leads to* [What inside a ring shows that it is a product?](rings.md#split-ring): The last problem finds numbers that equal their own square, modulo powers of 10.
    - *For the writer:* The last statement measures nearness by powers of a prime. Say so before using it, and give one worked case, such as a square root of 2 modulo powers of 7.
-4. **When does a law of change fix the future?** 6 atoms.
+4. **When does a law of change fix the future?** **Exists:** `dev.ana.contract.picard.one-future`. 6 atoms.
    - *Answer:* When the speed is continuous and depends on the place at most in proportion: $|F(t,x) - F(t,y)| \le L|x - y|$. Then a start has one future, for a time that one can name, and two futures part at most exponentially. If the speed is only continuous, there is a future, but there may be many.
    - *Opening:* Let the speed at the place $x$ be $3x^{2/3}$, and start at 0. One may stay at 0 for ever. One may also stay for a while, for as long as one likes, and then leave.
    - *Afterwards the reader can* turn a differential equation with a starting value into a fixed point problem
@@ -156,14 +406,20 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Afterwards the reader can* bound how far two solutions can part
    - *Needs* [When does repeating a step lead to a solution?](#contraction): The theorem, used for a space of functions.
    - *Helped by* [What do fixed points know about the space?](#contraction): A power that contracts is what works for Volterra's equation.
-5. **How many theorems is one contraction?** *(bridge)* 5 atoms.
+   - *Leads to* [What can one do in a space whose points are maps?](#operators): For a linear law the corrections add up to one series, the exponential of a map.
+   - *Leads to* [What is an arbitrary action made of?](groups.md#coset-actions): Time acts on the states, and the solutions run along the orbits.
+   - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): The space of functions had no holes, with the largest distance. With other distances it has.
+5. **How many theorems is one contraction?** *(bridge)* **Exists:** `dev.ana.contract.banach.one-proof-many-spaces`. 5 atoms.
    - *Answer:* Many. Choose the space and the step, and the same proof gives the inverse of a matrix near the identity, the local inverse of a differentiable map, a root in the $p$-adic integers, and a set made of smaller copies of itself. What changes is what a point is and what near means.
-   - *Opening:* To invert a number near 1 one can use $1 + a + a^2 + \cdots$ in place of $\frac1{1-a}$. Read $a$ as a matrix, and nothing in the proof changes.
+   - *Opening:* Copy a drawing at half size, paste three copies on one sheet, and do it again and again. A cat, a letter and a dot all turn into the same picture. The machine forgets what it was given.
    - *Afterwards the reader can* name the space, the distance, the step and the factor in each of the theorems
    - *Afterwards the reader can* judge whether a new equation can be brought into this form
    - *Needs* [When does repeating a step lead to a solution?](#contraction): The one theorem that is used each time.
    - *Helped by* [How does Newton's method find a root?](#contraction): The step is a simplified form of Newton's.
    - *Helped by* [When does a law of change fix the future?](#contraction): The first case in which the points are functions.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The roots modulo all powers of $p$ fit together to one new number.
+   - *Leads to* [What can one do in a space whose points are maps?](#operators): Matrices were points here. Linear maps of any normed space can be.
+   - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Why nothing was missing had a different reason each time.
    - Joins: [When can an equation be solved for some of its variables?](#implicit) · [What can be solved in power series that could not be solved before?](rings.md#completion) · [What dimension has a set that repeats itself?](dynamics.md#fractals) · [What does rounding do to an answer?](linear.md#numerics)
    - *For the writer:* Of the statement on self-similar sets only the existence and uniqueness of the set belong here, not its dimension.
 
@@ -214,7 +470,7 @@ The second channel.
 1. **Why are area and slope inverse to each other?** 6 atoms.
    - *Needs, traced:* [What does a closed interval give?](#continuity)
 2. **What can be calculated?** 4 atoms.
-   - *Needs, traced:* [What are the rules?](#derivative-first) · [In how many ways can one say it?](#line-gaps) · [What is missing between the fractions?](#line-gaps) · [Why are area and slope inverse to each other?](#riemann-integral)
+   - *Needs, traced:* [What are the rules?](#derivative-first) · [In how many ways can one say that the line has no gaps?](#line-gaps) · [What is missing between the fractions?](#line-gaps) · [Why are area and slope inverse to each other?](#riemann-integral)
 3. **How is a sum compared with an integral?** 5 atoms.
    - *Needs, traced:* [What can be calculated?](#riemann-integral)
 
@@ -274,6 +530,9 @@ The third channel.
    - *Needs, traced:* [Why is no value skipped?](#continuity) · [How rigid is such a function?](#holomorphic) · [What happens near a hole?](#residues)
 3. **Which definite integrals fall to residues?** *(tangent)* 6 atoms.
    - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [What is the Gamma function?](#continuation) · [What does a circle know about its inside?](#holomorphic) · [What happens near a hole?](#residues)
+4. **How can an integral take only whole numbers as values?** *(bridge)* 6 atoms.
+   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What can be known about an operator by counting solutions?](#compact-operators) · [What does the index count?](#compact-operators) · [Why is no value skipped?](#continuity) · [How rigid is such a function?](#holomorphic) · [How does one measure the angle along a path?](topology.md#loops-first) · [What happens near a hole?](#residues)
+   - Joins: [What does a loop remember after it is deformed?](topology.md#loops-first) · [What is gained by measuring cycles instead of counting them?](topology.md#cohomology) · [Which operators on a Hilbert space have enough eigenvectors?](#compact-operators)
 
 <a id="continuation"></a>
 
@@ -426,7 +685,7 @@ Linear algebra with limits.
 ### What goes wrong in infinitely many dimensions?
 
 1. **What is no longer compact?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What does compactness mean for a distance?](topology.md#compact) · [Why are products of compact spaces compact?](topology.md#compact) · [In how many ways can one say it?](#line-gaps)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What does compactness mean for a distance?](topology.md#compact) · [Why are products of compact spaces compact?](topology.md#compact) · [In how many ways can one say that the line has no gaps?](#line-gaps)
 2. **What does completeness force on a family of operators?** 3 atoms.
    - *Needs, traced:* [What exists because most things are like it?](topology.md#baire)
 3. **Are there enough continuous linear measurements?** 8 atoms.
@@ -455,6 +714,8 @@ Linear algebra with limits.
 3. **What is a self-adjoint operator when it is not bounded?** 6 atoms.
 4. **What does the spectral theorem say for all of them?** 3 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why do unitary motions come from self-adjoint operators?](#evolution) · [Why do the coefficients determine the function?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What is a self-adjoint operator when it is not bounded?](#spectral-ana)
+5. **In which fields can one measure size, take limits and solve all equations?** *(bridge)* 7 atoms.
+   - Joins: [What does it mean to be near?](#nearness) · [When does an equation of degree two have a rational solution?](numbers.md#hasse) · [What does it cost to give a polynomial a root?](fields.md#adjoin)
 
 <a id="operator-algebras"></a>
 

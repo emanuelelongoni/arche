@@ -1,0 +1,51 @@
+# Two of the proofs side by side. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal. Left stem, from a basis of the span of the columns: this gives A = BC of width r; read by rows it says that the row rank is at most
+  the column rank; the same for the transpose gives equality. Right stem, from a basis of the kernel completed to a basis of the space: the image of the dual map is the annihilator
+  of the kernel; the rows span this image, so the row rank is n minus the dimension of the kernel, and this is the
+  column rank.
+caption: 'Read it from the bottom: along each line, what stands lower is used by what stands higher. On the left one gets an inequality and uses it twice, for the matrix and for its transpose. On the right the equality comes at once, but more has to be known before. The proof with the pivots is left out.'
+height: {wide: 580, narrow: 660}
+ground: {wide: 424, narrow: 492}
+rooms:
+  goal:
+    text: 'Row rank<br>$=$ column rank'
+    wide: [50, 46, 40, 72]
+    narrow: [50, 44, 70, 72]
+    tone: goal
+  twice:
+    text: 'Row rank $\le$ column rank,<br>for $A$ and for $A^{\mathsf T}$'
+    wide: [22, 196, 40, 84]
+    narrow: [25, 190, 48, 104]
+  product:
+    text: '$A = BC$ with width $r$,<br>read by columns and by rows'
+    wide: [22, 344, 40, 84]
+    narrow: [25, 364, 48, 124]
+  span:
+    text: 'The rows span $\operatorname{im} T^*$:<br>row rank $= n - \dim \ker T$'
+    wide: [78, 196, 40, 84]
+    narrow: [75, 190, 48, 104]
+  dual:
+    text: '$\operatorname{im} T^* = (\ker T)^0$, and<br>dimensions of annihilators'
+    wide: [78, 344, 40, 84]
+    narrow: [75, 364, 48, 124]
+  columns:
+    text: 'A basis of the span<br>of the columns'
+    wide: [22, 506, 40, 84]
+    narrow: [25, 578, 48, 104]
+    tone: ground
+  kernel:
+    text: 'A basis of $\ker T$, completed:<br>$\dim \ker T + \dim \operatorname{im} T = n$'
+    wide: [78, 506, 40, 84]
+    narrow: [75, 578, 48, 104]
+    tone: ground
+struts:
+  - [twice, goal, 15, -30]
+  - [span, goal, 15, 30]
+  - [product, twice, 14, 0]
+  - [dual, span, 14, 0]
+  - [columns, product, 14, 0]
+  - [kernel, dual, 14, 0]
+routes:
+  - {text: a product, wide: [8, 430], narrow: [14, 472]}
+  - {text: measurements, wide: [92, 430], narrow: [85, 472]}

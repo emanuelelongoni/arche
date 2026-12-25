@@ -1,0 +1,33 @@
+id: x.top.built.signs
+kind: problem
+cluster: top-built
+status: draft
+title: Divide the line by the positive numbers
+gist: Glue all real numbers that differ by a positive factor, and describe the small space that remains.
+body: |-
+  The group $G$ of the positive real numbers under multiplication acts on $\mathbb R$ by $g\cdot x=gx$. Let $S=\mathbb R/G$ be the space of orbits.
+
+  (a) How many points does $S$ have, and which sets of points are open?
+
+  (b) Is $S$ a $T_0$ space, a $T_1$ space, a Hausdorff space? Describe its specialisation preorder.
+
+  (c) Find all continuous functions $S\to\mathbb R$, and all continuous functions $f:\mathbb R\to\mathbb R$ with $f(gx)=f(x)$ for all $g>0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.orbit-space
+  capability: read
+  reason: The gluing comes from a group action.
+- atom: top.nearness.preorders
+  capability: read
+  reason: Describe a finite space by a preorder.
+exercises:
+- atom: top.built.quotient
+  capability: apply
+- atom: top.nearness.preorders
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

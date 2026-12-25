@@ -1,0 +1,31 @@
+id: top.built.recognise
+kind: statement
+cluster: top-built
+status: draft
+title: How to recognise a glued space
+gist: A continuous surjection shows what its source becomes after gluing, if it is a quotient map, and from a compact
+  space to a Hausdorff space it always is.
+body: |-
+  Let $f:X\to Z$ be a continuous surjective map between topological spaces. Write $x\sim x'$ if $f(x)=f(x')$.
+
+  (a) The function $\bar f:X/{\sim}\to Z$ that sends the class of $x$ to $f(x)$ is a continuous bijection. It is a homeomorphism if and only if $f$ is a quotient map.
+
+  (b) If $X$ is compact and $Z$ is a Hausdorff space, then $f$ is a quotient map. So $X/{\sim}$ is homeomorphic to $Z$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.quotient
+  capability: read
+  reason: Know quotient spaces and quotient maps.
+- atom: top.compact.sequential
+  capability: read
+  reason: Know what a compact space is.
+- atom: top.sep.pairs
+  capability: read
+  reason: Know what a Hausdorff space is.
+relations:
+- relation: same-idea-as
+  target: mod.kernel.image
+  reason: The image of a linear map is the source modulo the kernel, without any further condition.

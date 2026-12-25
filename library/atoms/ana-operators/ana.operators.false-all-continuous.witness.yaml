@@ -1,0 +1,39 @@
+id: ana.operators.false-all-continuous.witness
+kind: witness
+cluster: ana-operators
+status: draft
+title: Small functions with steep slopes
+gist: The derivative of a function of height one can be as large as one likes.
+body: |-
+  Let $V$ be the space of all polynomials with real coefficients, with the norm $\|p\|=\max_{0\le x\le1}|p(x)|$. This is a norm, because a polynomial that is $0$ at all points of $[0,1]$ has infinitely many zeros and is $0$. Let $T:V\to\mathbb R$ be the linear map $T(p)=p'(1)$.
+
+  For $p_n(x)=x^n$ we have $\|p_n\|=1$ and $T(p_n)=n$. So $T$ is not bounded, and by [[ana.operators.continuous]] it is not continuous. One can see this directly. The polynomials $\frac1{\sqrt n}x^n$ tend to $0$ in $V$, and their images $\sqrt n$ grow without bound.
+
+  *Where the argument breaks*
+
+  In finite dimension one writes $x=\sum t_ib_i$ and bounds $\|Tx\|$ by $\sum|t_i|\|Tb_i\|$. Here the basis $1,x,x^2,\ldots$ is infinite, and the numbers $|T(x^n)|=n$ have no largest one. Nor is $\sum|t_i|$ bounded by a multiple of $\|x\|$ here.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.operators.false-all-continuous
+requires:
+- atom: ana.operators.false-all-continuous
+  capability: read
+  reason: Find a linear map that is not continuous.
+- atom: ana.operators.continuous
+  capability: apply
+  reason: A continuous linear map is bounded.
+relations:
+- relation: contrasts-with
+  target: ana.operators.finite-dimension
+  reason: In finite dimension the claim holds.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/PolynomialSlope.lean
+  declaration: Arche.Lessons.First.W5Operators.PolynomialSlope.polynomialSlope
+  scope: The norm max|p(x)| on [0,1] with its laws, the values ‖xⁿ‖ = 1 and p'(1) = n, that p ↦ p'(1) is neither
+    bounded nor continuous, and the negation of the claim for all real normed spaces, which range over the lowest
+    universe. Also the direct argument with xⁿ/√n, and that the values on the basis 1, x, x², … have no upper bound.

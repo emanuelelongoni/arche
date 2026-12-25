@@ -1,0 +1,40 @@
+id: x.top.built.diagonal
+kind: problem
+cluster: top-built
+status: draft
+title: Points that a square can tell apart
+gist: Read the separation of points in a space from one set in its square, and find out when a dense set determines
+  a map.
+body: |-
+  Let $X$ be a topological space and $\Delta=\{(x,x):x\in X\}\subseteq X\times X$ its *diagonal*.
+
+  (a) Show that $X$ is a Hausdorff space if and only if $\Delta$ is closed in $X\times X$.
+
+  (b) Let $X$ be a Hausdorff space, and let $f,g:W\to X$ be continuous. Show that $\{w\in W:f(w)=g(w)\}$ is closed in $W$. Conclude that $f=g$ if the two maps agree on a dense subset of $W$.
+
+  (c) Show by an example that the conclusion in (b) can fail if $X$ is not a Hausdorff space.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.sep.closed-set
+  capability: read
+  reason: Know closed sets.
+- atom: top.built.product
+  capability: read
+  reason: The square of a space is a product.
+- atom: top.sep.pairs
+  capability: read
+  reason: The diagonal will express this separation of points.
+- atom: top.base.dense
+  capability: read
+  reason: Know dense sets.
+exercises:
+- atom: top.built.product-map
+  capability: apply
+- atom: top.sep.pairs
+  capability: recognise
+cue: hinted
+difficulty:
+- idea

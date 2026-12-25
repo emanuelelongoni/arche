@@ -1,0 +1,47 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: which-sequences-forget
+  title: Which sequences have a short memory?
+  question: |-
+    Say that a sequence has a *short memory* if there are a fixed $r$ and fixed numbers $c_1, \dots, c_r$ such that each term, from some place on, is $c_1$ times the last one, plus $c_2$ times the one before it, and so on, down to $c_r$ times the one $r$ places back.
+
+    1. Decide for each of these whether it has a short memory: the squares $0, 1, 4, 9, \dots$; the squares of the Fibonacci numbers; the numbers $n!$; the numbers $2^{(n^2)}$; the sequence that is $1$ at the places $1, 2, 4, 8, 16, \dots$ and $0$ at all others. Prove your answers, also the negative ones.
+    2. Let two sequences have a short memory. What about their sum, the sequence of the products $a_nb_n$, and the sequence in which they take turns? Find a reason that works for every such pair, and not only for the examples.
+    3. Somebody gives you the first twenty terms of a sequence. How would you find out whether a short memory explains them, and with which $r$? What could you conclude if your test succeeds, and what if it fails?
+    4. Let a sequence of whole numbers have a short memory with whole numbers $c_1, \dots, c_r$. What does this mean for the remainders of its terms on division by $10$? Does the converse hold? What changes if the $c_i$ may be fractions?
+  good:
+    - "A proof that something has no short memory works for every $r$ and for all coefficients, not only for small ones."
+    - "In the second part the space of all solutions is used, or the series, and it is said which of the two is more convenient and why."
+    - "In the third part it is said clearly that finitely many terms prove nothing about the rest, and what exactly a failed test excludes."
+  note: |-
+    For the squares of the Fibonacci numbers, $0, 1, 1, 4, 9, 25, 64, \dots$, you can check $a_n = 2a_{n-1} + 2a_{n-2} - a_{n-3}$ for $n \ge 3$. Where does the number $3$ come from?
+- id: dice-of-your-own
+  title: Dice of your own
+  question: |-
+    There is a pair of strange dice with six faces whose sums occur as often as those of two ordinary dice. Now change the question.
+
+    1. Dice with four faces: is there a pair with positive whole numbers on them, not both ordinary, whose sums occur as often as those of two ordinary ones with the numbers $1, 2, 3, 4$? And for five faces?
+    2. For which numbers of faces do you expect such a pair, and for which not? Find a sentence that you can prove about infinitely many cases, in one direction or the other.
+    3. Take three dice at once, or two dice with different numbers of faces, or let $0$ be allowed on a face. Which of your results survive?
+    4. In all this a question about chance became a question about the factors of a polynomial. Find another question, about something other than dice, that becomes easier in this way. It need not be answered completely.
+  good:
+    - "The conditions on the factors are written down before one searches: what do the value at $1$ and the smallest exponent mean?"
+    - "The search is complete in the small cases, and it is said why nothing was overlooked."
+    - "A guess from a few cases is called a guess."
+  note: |-
+    For four faces compare your result with the dice $1, 2, 2, 3$ and $1, 3, 3, 5$.
+- id: one-plan-two-counts
+  title: One plan, with names and without
+  question: |-
+    Objects are often built by a plan, such as "a sequence of non-empty rows", "a set of pairs", "a root with a left part and a right part". The same plan can be carried out with equal things or with things that have names.
+
+    1. Take the plan "a sequence of non-empty heaps, in which only the size of a heap counts, or who is in it". With $n$ equal things you count the ways to write $n$ as a sum of positive numbers in a given order. With $n$ named things you count the ways in which $n$ people can finish a race if ties are allowed. Find the two series and the first five numbers of each.
+    2. Do the same for two plans of your own choice, one of them with sets in it. Where does the count without names become much harder, and what exactly goes wrong?
+    3. For which plans is the number with names simply $n!$ times the number without? State a condition and prove that it is sufficient.
+    4. Invent an object that you have not seen counted anywhere. Describe its plan, count it for small $n$ by listing, and only then by a series. If the two disagree, find out which of them is wrong. If you like, look the numbers up afterwards.
+  good:
+    - "The plan is so clear that two people would list the same objects."
+    - "Every series is tested against a list for small $n$."
+    - "The condition in the third part is about symmetries of the objects, or about something from which one can see that there are none."
+    - "A disagreement between list and series is reported and explained."
+  note: |-
+    For the race the numbers for $0, 1, 2, 3, 4$ people are $1, 1, 3, 13, 75$.

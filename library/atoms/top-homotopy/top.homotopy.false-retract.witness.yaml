@@ -1,0 +1,37 @@
+id: top.homotopy.false-retract.witness
+kind: witness
+cluster: top-homotopy
+status: draft
+title: Two points
+gist: In a space with two separate points each point is a retract, but no path leads from one to the other.
+body: |-
+  Let $X=\{0,1\}$ with the discrete topology and $A=\{0\}$. The constant map $r(x)=0$ is continuous, and it is a retraction of $X$ onto $A$. Suppose that $H$ is a deformation of $X$ into $A$. Then $t\mapsto H(1,t)$ is a continuous map from $[0,1]$ to $X$ with the value $1$ at $t=0$ and the value $0$ at $t=1$. As a map into $\mathbb R$ it is continuous too, so by [[ana.cont.intermediate]] it takes the value $\tfrac12$. But $\tfrac12\notin X$.
+
+  *Where the argument breaks.* One would like to take the retraction as the last moment of a deformation and fill in the moments between. If $X$ is a convex subset of $\mathbb R^n$, this works, with $H(x,t)=(1-t)x+t\,r(x)$. In general there need not be a path in $X$ from $x$ to $r(x)$. Even if there are paths, it may be impossible to choose them continuously in $x$. On the circle each point is joined to the point $1$. But a deformation into $\{1\}$ would leave $1$ fixed and so contract the loop that runs once around, with its endpoints fixed. By [[top.gear.winding]] this loop is not homotopic to a constant one.
+
+  In a deformation each point $x$ moves along the path $t\mapsto H(x,t)$. So a deformation retract meets every path component of $X$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.homotopy.false-retract
+requires:
+- atom: top.homotopy.false-retract
+  capability: read
+  reason: Find a retract into which the space cannot be moved.
+- atom: top.gear.winding
+  capability: apply
+  reason: The loop that runs once around the circle has winding number 1 and the constant loop has 0.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function on an interval does not skip a value.
+- atom: top.windows.path-components
+  capability: read
+  reason: Know what a path component is.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Retracts.lean
+  declaration: Arche.Lessons.First.W4Topology.Retracts.false_retract
+  scope: 'The constant map on the discrete space with two points is a retraction, no deformation onto the point
+    0 exists (by the intermediate value theorem at 1/2), and so the claim is refuted. The remarks are proved too:
+    the formula for convex subsets of ℝ^n, and that a deformation retract meets every path component. That the circle
+    has no deformation into the point 1 is proved by winding numbers.'

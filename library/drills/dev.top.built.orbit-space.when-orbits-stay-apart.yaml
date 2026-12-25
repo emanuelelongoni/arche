@@ -1,0 +1,173 @@
+owner: dev.top.built.orbit-space.when-orbits-stay-apart
+piles:
+- name: count-orbits
+  title: Count the orbits
+  show: 1
+  place: after the pause on the glued interval
+  note: '*Start from one point.* Where can the group carry it? Then take a point that has not been reached. For the open
+    sets, put orbits together and look at the points in them.'
+  items:
+  - id: dev.top.built.orbit-space.when-orbits-stay-apart/scaled-lines
+    marks: {purpose: orbits-and-open-sets, capability: apply, about: [top.built.orbit-space], needs: [], world: real line,
+      load: 2, belief: Every orbit is an open set of the space of orbits.}
+    form: numbers
+    question: Two real numbers are glued if one can be moved to the other by the group named. A set of classes is open if
+      the numbers in these classes form an open set of the line.
+    rows:
+    - How many classes are there if $x$ may be multiplied by any positive number?
+    - How many open sets has this space, counting the empty set?
+    - How many classes are there if $x$ may be multiplied by any number $c \ne 0$?
+    - How many open sets has this space, counting the empty set?
+    answer:
+    - 3
+    - 5
+    - 2
+    - 3
+    explanation: 'Multiplication by positive numbers keeps the sign: the classes are the negative numbers, $0$, and the
+      positive numbers. The open sets are $\varnothing$, the negative numbers, the positive ones, both together, and all.
+      If all numbers $c \ne 0$ are allowed, the numbers $x \ne 0$ form one class. Then the open sets are $\varnothing$,
+      this class, and the whole.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitsApart.lean
+      declaration: Arche.Drills.Items.OrbitsApart.scaled_lines
+      scope: The numbers are 3, 5, 2 and 3. The classes and the open sets are those that the explanation names, for both
+        groups.
+- name: pairs
+  title: Without an order
+  show: 2
+  place: after the region of all sums and products
+  note: '*Exchange and compare.* Put the second number in place of the first and the first in place of the second. Only
+    what stays the same belongs to the pair without an order.'
+  items:
+  - id: dev.top.built.orbit-space.when-orbits-stay-apart/functions-of-pairs
+    marks: {purpose: functions-of-an-orbit, capability: recognise, about: [top.built.orbit-space], needs: [], world: plane,
+      load: 2, belief: Only $x + y$ and $xy$ are functions of the unordered pair.}
+    form: choice
+    many: true
+    question: Which of these functions of two real numbers $x$ and $y$ depend only on the pair without its order, that is,
+      do not change when $x$ and $y$ are exchanged?
+    options:
+    - $x^2 + y^2$
+    - $x - y$
+    - $|x - y|$
+    - the larger one of $x$ and $y$
+    - $x^2 y$
+    notes:
+    - ''
+    - Try $x = 1$ and $y = 0$.
+    - ''
+    - ''
+    - Try $x = 1$ and $y = 2$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: We have $y^2 + x^2 = x^2 + y^2$ and $|y - x| = |x - y|$, and the larger one of two numbers does not depend
+      on their order. But $x - y$ changes its sign, and $x^2 y$ is $2$ for $(1, 2)$ and $4$ for $(2, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitsApart.lean
+      declaration: Arche.Drills.Items.OrbitsApart.functions_of_pairs
+      scope: The first, the third and the fourth function do not change when x and y are exchanged, and the other two do.
+        The same three are the functions that can be written as functions of the orbit {x,y}. The pairs in the notes refute
+        the second and the last.
+  - id: dev.top.built.orbit-space.when-orbits-stay-apart/from-sum-and-product
+    marks: {purpose: roots-and-coefficients, capability: apply, about: [], needs: [], world: plane, load: 2, belief: 'Every
+        pair $(s, p)$ comes from two real numbers.'}
+    form: numbers
+    question: Two real numbers $x$ and $y$ have the sum $s = x + y$ and the product $p = xy$.
+    rows:
+    - The smaller one of the two numbers for $s = 4$ and $p = 3$
+    - The value of $x^2 + y^2$ for $s = 3$ and $p = -4$
+    - The largest $p$ that is possible for $s = 6$
+    answer:
+    - 1
+    - 17
+    - 9
+    explanation: For $s = 4$ and $p = 3$ the numbers are the roots of $t^2 - 4t + 3 = (t - 1)(t - 3)$, so the smaller one
+      is $1$. For $s = 3$ and $p = -4$ we get $x^2 + y^2 = s^2 - 2p = 9 + 8 = 17$. And real numbers exist if and only if
+      $s^2 \ge 4p$, that is $36 \ge 4p$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitsApart.lean
+      declaration: Arche.Drills.Items.OrbitsApart.from_sum_and_product
+      scope: The numbers are 1, 17 and 9, for all real x and y with the given sum and product, and such numbers exist in
+        each case. The reasons of the explanation are proved, also that s and p are a sum and a product of two real numbers
+        exactly if s^2 >= 4p.
+- name: hausdorff
+  title: Can they be kept apart?
+  show: 1
+  place: after the pause on finite groups
+  note: '*Look for an orbit that comes near to another.* If points of one orbit come as near as one likes to a point of
+    another orbit, these two cannot be kept apart. If no orbit does, you still have to find the open sets.'
+  items:
+  - id: dev.top.built.orbit-space.when-orbits-stay-apart/which-stay-apart
+    marks: {purpose: hausdorff-orbit-spaces, capability: recognise, about: [top.built.orbit-space], needs: [], world: several,
+      load: 3, belief: An infinite group always spoils it.}
+    form: choice
+    many: true
+    question: Two points are glued if one can be moved to the other as described. A set of classes is open if the points
+      in these classes form an open set of the line or the plane. In which cases do any two different classes lie in open
+      sets of classes that have no common element?
+    options:
+    - the line; $x$ may be moved by any whole number
+    - the line; $x$ may be moved by any fraction
+    - the line; $x$ may be moved to $-x$
+    - the plane; a point may be turned around the origin by any angle
+    - the plane; $(x, y)$ may be moved to $(cx, cy)$ for any $c \ne 0$
+    notes:
+    - ''
+    - Which numbers can be moved into a given interval?
+    - ''
+    - ''
+    - Which classes come near to the origin?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The first space is a circle. The third group is finite. In the fourth the classes are the circles around
+      the origin and the origin itself, circles of different radius can be separated by rings, and the origin from a circle
+      by a small disc and a ring. In the second, every open set of classes that is not empty contains all classes. In the
+      last the classes are the origin alone and the lines through the origin without the origin. These all come near to
+      the origin, so every open set that contains the class of the origin contains all others.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitsApart.lean
+      declaration: Arche.Drills.Items.OrbitsApart.which_stay_apart
+      scope: In the first, the third and the fourth case any two different classes lie in open sets of classes without a
+        common element, and in the second and the last this fails. It is proved that the first space is homeomorphic to
+        the circle, that the third group is finite, that the classes of the fourth are given by the distance from the origin,
+        and what the explanation says about the open sets of the second and the last. The separation by rings is not written
+        out; the fourth case is proved with the closed set of pairs.
+- name: invariant
+  title: What cannot change
+  show: 1
+  place: after the note on functions that do not change
+  note: '*Come nearer and nearer.* The function has the same value at all points that can be reached. If these points come
+    as near as one likes to another point, use that the function is continuous.'
+  items:
+  - id: dev.top.built.orbit-space.when-orbits-stay-apart/forced-values
+    marks: {purpose: invariant-functions, capability: apply, about: [top.built.false-hausdorff-quotient.witness], needs: [],
+      world: real line, load: 2, belief: A function can repeat after $1$ and after $\sqrt 2$ without being constant and
+        still be continuous.}
+    form: numbers
+    question: Let $f$ be a continuous real function on the line with the property named. The value asked for is then determined.
+    rows:
+    - $f(x + r) = f(x)$ for all fractions $r$, and $f(0) = 5$. What is $f(\pi)$?
+    - $f(x + 1) = f(x)$ and $f(x + \sqrt 2) = f(x)$ for all $x$, and $f(0) = 3$. What is $f(\tfrac12)$?
+    - $f(2x) = f(x)$ for all $x$, and $f(1) = 7$. What is $f(-5)$?
+    answer:
+    - 5
+    - 3
+    - 7
+    explanation: In the first case fractions converge to $\pi$, and $f$ has the value $f(0) = 5$ at all of them. In the
+      second the numbers $m + n\sqrt 2$ with integers $m$ and $n$ come as near as one likes to every number, and $f$ has
+      the value $f(0)$ at all of them. In the third $f(x) = f(\tfrac x2) = f(\tfrac x4) = \dots$, and the numbers $\tfrac
+      x{2^n}$ converge to $0$. So $f(x) = f(0)$ for every $x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitsApart.lean
+      declaration: Arche.Drills.Items.OrbitsApart.forced_values
+      scope: The numbers are 5, 3 and 7 for every continuous function with the property named. In each case the function
+        is constant, and there is such a function.

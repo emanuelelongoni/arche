@@ -1,0 +1,40 @@
+id: top.filters.false-image.witness
+kind: witness
+cluster: top-filters
+status: draft
+title: Points that are never reached
+gist: The images do not contain with a set every larger one.
+body: |-
+  Let $f:\{0\}\to\{0,1\}$ be the function with $f(0)=0$, and let $\mathcal F$ be the filter on $\{0\}$ whose only member is $\{0\}$. The only image is $\{0\}$. The larger set $\{0,1\}$ is not an image, so the images do not form a filter.
+
+  *Where the argument breaks*
+
+  If $V\supseteq f(A)$, then $f^{-1}(V)\supseteq A$ belongs to $\mathcal F$. But $f(f^{-1}(V))$ is only the part of $V$ that $f$ reaches.
+
+  *What is true*
+
+  For a proper filter the images form a filter base, and it generates $f_*\mathcal F$, by [[top.filters.bases]] (c). If $f$ is surjective, the images form a filter, since then $V=f(f^{-1}(V))$, and the images are exactly the members of $f_*\mathcal F$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.filters.false-image
+requires:
+- atom: top.filters.false-image
+  capability: read
+  reason: Look for a function that is not surjective.
+- atom: top.filters.bases
+  capability: state
+  reason: Know what the images of the sets of a filter do form.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/FilterBases.lean
+  declaration: Arche.Lessons.First.W4Topology.FilterBases.false_image
+  scope: 'The refuted claim quantifies over all functions between types and all filters, proper or not. The witness
+    is the function from {0} to {0,1} with the value 0 and the filter {{0}}. Also proved: f(f⁻¹(V)) is the part
+    of V that f reaches, the images of the sets of a proper filter are a filter base that generates the image filter,
+    and for a surjective function the images form a filter.'

@@ -1,0 +1,39 @@
+id: top.filters.false-bounded-net.witness
+kind: witness
+cluster: top-filters
+status: draft
+title: A net without a beginning
+gist: Before a given stage of a net there may be infinitely many others, and nothing is said about them.
+body: |-
+  Take the set $\mathbb Z$ of all integers with its usual order as the set of stages, and let $x_n=2^{-n}$. For $\varepsilon>0$ there is $N$ with $2^{-N}<\varepsilon$, and then $0<x_n<\varepsilon$ for all $n\ge N$. So the net converges to $0$. But $x_{-k}=2^k$ is not bounded.
+
+  *Where the argument breaks*
+
+  From some stage $i_0$ on, all values are within distance $1$ of the limit. For a sequence only finitely many stages are missing, and finitely many numbers have a bound. A net can have infinitely many stages that are not later than $i_0$.
+
+  *What is true*
+
+  A convergent net of numbers is bounded from some stage on.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.filters.false-bounded-net
+requires:
+- atom: top.filters.false-bounded-net
+  capability: read
+  reason: Look for a directed set with infinitely many early stages.
+- atom: top.net.stages
+  capability: apply
+  reason: The integers with their usual order are a directed set.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/NetsOfNumbers.lean
+  declaration: Arche.Lessons.First.W4Topology.NetsOfNumbers.false_bounded_net
+  scope: 'The net 2^(-n) over the integers converges to 0 and is not bounded, so the claim is false. Also proved:
+    a convergent sequence is bounded because only finitely many stages are not later than a given one, over the
+    integers infinitely many are not later, and every convergent net of numbers is bounded from some stage on.'

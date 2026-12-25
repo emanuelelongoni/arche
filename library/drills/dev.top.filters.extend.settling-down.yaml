@@ -1,0 +1,173 @@
+owner: dev.top.filters.extend.settling-down
+piles:
+- name: degrees
+  title: Is this a degree of closeness?
+  show: 1
+  place: after the three examples
+  note: '*One strip for the whole line.* Look for a single $r > 0$ that will do everywhere, near $0$ as well as far out.'
+  items:
+  - id: dev.top.filters.extend.settling-down/which-contain-a-strip
+    marks: {purpose: entourages, capability: recognise, about: [top.filters.uniformity], needs: [], world: real line, load: 3,
+      belief: It is enough that each point has a strip of its own.}
+    form: choice
+    many: true
+    question: A set $E$ of pairs of real numbers is an *entourage* of the line if there is an $r > 0$ such that $E$ contains
+      *all* pairs $(x, y)$ with $\lvert x - y \rvert < r$. Which of these sets of pairs are entourages?
+    options:
+    - all $(x, y)$ with $\lvert x - y \rvert < \tfrac1{1000}$
+    - all $(x, y)$ with $\lvert x - y \rvert < \dfrac1{1 + x^2}$
+    - all $(x, y)$ with $\lvert x^2 - y^2 \rvert < 1$
+    - all $(x, y)$ with $\lvert \sin x - \sin y \rvert < \tfrac12$
+    - all $(x, y)$ for which $x - y$ is not a whole number, and all with $x = y$
+    notes:
+    - ''
+    - What happens for very large $x$?
+    - Try $y = x + \tfrac r2$ for large $x$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: 'For the first take $r = \tfrac1{1000}$. In the fourth, $\lvert \sin x - \sin y \rvert \le \lvert x - y
+      \rvert$, so $r = \tfrac12$ will do. The fifth contains the pairs with $\lvert x - y \rvert < 1$. In the second, far
+      out the pairs must be closer than any given $r$. In the third take $y = x + \tfrac r2$: then $y^2 - x^2 = rx + \tfrac{r^2}4$
+      is large for large $x$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SettlingDown.lean
+      declaration: Arche.Drills.Items.SettlingDown.which_contain_a_strip
+      scope: 'For each of the five sets it is proved whether it contains all pairs with |x - y| < r for one r > 0: the first,
+        the fourth and the fifth do, the others do not. The reasons of the explanation are proved as well, and that these
+        sets are the entourages of the uniformity of the line.'
+- name: measure
+  title: Carry the measure along
+  show: 1
+  place: after the sentence on homomorphisms
+  note: '*Which operation?* In the positive numbers with multiplication $x^{-1} y$ is a quotient, in the real numbers with
+    addition it is a difference. The same two numbers can be compared in both ways.'
+  items:
+  - id: dev.top.filters.extend.settling-down/same-step
+    marks: {purpose: closeness-in-a-group, capability: apply, about: [top.filters.group-uniformity], needs: [], world: groups,
+      load: 1, belief: How two numbers lie to each other is always their difference.}
+    form: numbers
+    question: In a group let us say that $y$ lies to $x$ as $y'$ lies to $x'$ if $x^{-1} y = x'^{-1} y'$. (In a group with
+      addition this means $-x + y = -x' + y'$.) Find the number that lies to the given one as $110$ lies to $100$.
+    rows:
+    - to $10$, in the positive real numbers with multiplication
+    - to $300$, in the positive real numbers with multiplication
+    - to $10$, in the real numbers with addition
+    - to $300$, in the real numbers with addition
+    answer:
+    - 11
+    - 330
+    - 20
+    - 310
+    explanation: With multiplication $x^{-1} y = \tfrac{110}{100}$, so one multiplies by $1.1$. With addition $-x + y =
+      10$, so one adds $10$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SettlingDown.lean
+      declaration: Arche.Drills.Items.SettlingDown.same_step
+      scope: In the group of the positive real numbers with multiplication 11 and 330, and in the real numbers with addition
+        20 and 310, are proved to be the only numbers that lie to 10 and to 300 as 110 lies to 100.
+- name: settle
+  title: Does it settle down?
+  show: 3
+  place: after the note on completions
+  note: '*Ask for all places at once.* From which term on does a remainder no longer change? Does one $\delta$ do for all
+    points, also far out? Is there a point missing to which something settles down?'
+  items:
+  - id: dev.top.filters.extend.settling-down/final-remainders
+    marks: {purpose: cauchy-by-remainders, capability: apply, about: [top.filters.complete], needs: [], world: integers,
+      load: 2, belief: A sum that grows without end has no final remainder.}
+    form: numbers
+    question: Let $s_n = 1! + 2! + 3! + \dots + n!$. For each $k$ the remainder of $s_n$ on division by $k$ is the same
+      for all large $n$. Find this remainder.
+    rows:
+    - on division by $k = 3$
+    - on division by $k = 4$
+    - on division by $k = 6$
+    - on division by $k = 9$
+    answer:
+    - 0
+    - 1
+    - 3
+    - 0
+    explanation: Once a term is a multiple of $k$, all later ones are. For $k = 3$ and $k = 6$ this begins with $3! = 6$,
+      so $s_2 = 3$ is enough. For $k = 4$ it begins with $4! = 24$, and $s_3 = 9$. For $k = 9$ it begins with $6! = 720$,
+      and $s_5 = 153 = 17 \cdot 9$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SettlingDown.lean
+      declaration: Arche.Drills.Items.SettlingDown.final_remainders
+      scope: 'The four remainders 0, 1, 3 and 0 are proved, with the place from which on they stay. Proved as well: for
+        every k >= 1 the remainder is the same for all n >= k - 1, and the divisibilities that the explanation names.'
+  - id: dev.top.filters.extend.settling-down/which-are-uniform
+    marks: {purpose: uniform-continuity, capability: recognise, about: [top.filters.uniformity], needs: [], world: real
+        line, load: 2, belief: Every continuous function on the line is uniformly continuous.}
+    form: choice
+    many: true
+    question: A function $f$ on the line is *uniformly continuous* if for each $\varepsilon > 0$ there is one $\delta >
+      0$ such that $\lvert f(x) - f(y) \rvert < \varepsilon$ for *all* $x$ and $y$ with $\lvert x - y \rvert < \delta$.
+      Which functions are uniformly continuous?
+    options:
+    - $2x + 1$
+    - $x^2$
+    - $\sin x$
+    - $\lvert x \rvert$
+    - $x^3$
+    notes:
+    - ''
+    - Compare $x$ and $x + \tfrac\delta2$ for large $x$.
+    - ''
+    - ''
+    - Compare $x$ and $x + \tfrac\delta2$ for large $x$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'For $2x + 1$ take $\delta = \tfrac\varepsilon2$, and for $\sin x$ and $\lvert x \rvert$ take $\delta =
+      \varepsilon$. For $x^2$ and $x^3$ let $y = x + \tfrac\delta2$: the values differ by more than $1$ if $x$ is large,
+      however small $\delta$ is.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SettlingDown.lean
+      declaration: Arche.Drills.Items.SettlingDown.which_are_uniform
+      scope: 'For each of the five functions it is proved whether it is uniformly continuous on the line: 2x + 1, sin x
+        and |x| are, x^2 and x^3 are not. The values of delta in the explanation are proved, and that the values of x^2
+        and of x^3 at x and x + delta/2 differ by more than 1 for all large x.'
+  - id: dev.top.filters.extend.settling-down/which-are-complete
+    marks: {purpose: completeness, capability: recognise, about: [top.filters.complete], needs: [], world: real line, load: 2,
+      belief: A set in which the points lie apart from each other cannot be complete.}
+    form: choice
+    many: true
+    question: A set of real numbers with the usual distance is *complete* if every Cauchy sequence in it has a limit in
+      it. Which of these sets are complete?
+    options:
+    - all real numbers
+    - the numbers $t$ with $0 < t < 1$
+    - the integers
+    - the rational numbers
+    - $0$ and all $\tfrac1n$ with $n = 1, 2, 3, \dots$
+    notes:
+    - ''
+    - Where does $\tfrac12, \tfrac13, \tfrac14, \dots$ settle down?
+    - ''
+    - Which number is approached by $1.4$, $1.41$, $1.414, \dots$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'The line is complete, and a part of it is complete if and only if it is closed. The interval lacks its
+      ends: $\tfrac12, \tfrac13, \tfrac14, \dots$ settles down at $0$. The rational numbers lack $\sqrt2$. A Cauchy sequence
+      of integers is constant from some place on. The last set contains the only point to which its other points come close.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SettlingDown.lean
+      declaration: Arche.Drills.Items.SettlingDown.which_are_complete
+      scope: 'For each of the five sets it is proved whether every Cauchy sequence in it has a limit in it: this holds for
+        the line, the integers and the last set, and not for the interval and the rational numbers. Proved as well: a set
+        of real numbers is complete if and only if it is closed, and the reasons of the explanation. For the rational numbers
+        some sequence with the limit sqrt 2 is used, not the decimals of the note.'

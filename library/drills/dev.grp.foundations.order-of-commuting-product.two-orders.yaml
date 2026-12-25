@@ -1,0 +1,226 @@
+owner: dev.grp.foundations.order-of-commuting-product.two-orders
+piles:
+- name: sorted-powers
+  title: Powers of a product
+  show: 1
+  place: after the bound from above
+  note: '*Sort, then reduce.* First collect the letters. Then each factor can be treated by itself, and only its own order
+    matters for its exponent.'
+  items:
+  - id: dev.grp.foundations.order-of-commuting-product.two-orders/two-remainders
+    marks: {purpose: power-of-a-sorted-product, capability: apply, about: [grp.foundations.commuting-powers], needs: [],
+      world: any, load: 1, belief: Both exponents are reduced in the same way.}
+    form: numbers
+    question: Let $a$ and $b$ be elements of a group with $ab = ba$, and let $a$ have order $3$ and $b$ order $5$. Write
+      $(ab)^k = a^ib^j$ with $0 \le i \le 2$ and $0 \le j \le 4$. What are these exponents?
+    rows:
+    - $i$ for $k = 100$
+    - $j$ for $k = 100$
+    - $i$ for $k = -4$
+    - $j$ for $k = -4$
+    answer:
+    - 1
+    - 0
+    - 2
+    - 1
+    explanation: $(ab)^{100} = a^{100}b^{100}$. Here $100 = 33 \cdot 3 + 1$ and $100 = 20 \cdot 5$, so this is $a$. And
+      $(ab)^{-4} = a^{-4}b^{-4}$ with $-4 = -2 \cdot 3 + 2$ and $-4 = -5 + 1$, so this is $a^2b$. In each case there is
+      only one such pair of exponents, since $3$ and $5$ are coprime.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoOrders.lean
+      declaration: Arche.Drills.Items.TwoOrders.two_remainders
+      scope: In every group with such a and b, the exponents given are the only ones in the two ranges for k = 100 and for
+        k = -4. Such elements exist in the residues modulo 15 under addition.
+- name: back-to-the-factors
+  title: Back to the factors
+  show: 1
+  place: after the factors are powers of the product
+  note: '*Two conditions on one exponent.* One wants to keep one factor and to lose the other. Each wish is a condition
+    on the exponent. Look for a number that satisfies both.'
+  items:
+  - id: dev.grp.foundations.order-of-commuting-product.two-orders/which-power-is-the-factor
+    marks: {purpose: a-factor-from-the-product, capability: apply, about: [grp.foundations.commuting-coprime-orders], needs: [],
+      world: any, load: 2, belief: The factors cannot be found again in the product.}
+    form: numbers
+    question: Let $a$ and $b$ be elements of a group with $ab = ba$, and let $a$ have order $4$ and $b$ order $9$. For which
+      $k$ with $0 \le k \le 35$ is $(ab)^k$ the element given?
+    rows:
+    - $a$
+    - $b$
+    - $a^{-1}$
+    answer:
+    - 9
+    - 28
+    - 27
+    explanation: '$(ab)^k = a^kb^k$ is equal to $a$ if $k$ is a multiple of $9$ with remainder $1$ on division by $4$: this
+      is $9$. It is equal to $b$ if $k$ is a multiple of $4$ with remainder $1$ on division by $9$: this is $28$. For $a^{-1}$
+      take a multiple of $9$ with remainder $3$ on division by $4$: this is $27$. There is only one such $k$ each time,
+      since $ab$ has order $36$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoOrders.lean
+      declaration: Arche.Drills.Items.TwoOrders.which_power_is_the_factor
+      scope: In every group with such a and b, the number given is the only k from 0 to 35 in each row. Also, for every
+        integer k, which remainders decide this, and that ab has order 36. Such elements exist in the residues modulo 36
+        under addition.
+- name: between-the-bounds
+  title: What can the order be?
+  show: 2
+  place: after the usual mistake
+  note: '*Two bounds, then examples.* The order of the product divides one number and is a multiple of another. That leaves
+    a few candidates. Whether a candidate occurs is shown by an example.'
+  items:
+  - id: dev.grp.foundations.order-of-commuting-product.two-orders/orders-ten-and-fifteen
+    marks: {purpose: possible-orders-of-a-product, capability: apply, about: [grp.foundations.order-of-commuting-product],
+      needs: [], world: any, load: 2, belief: The order of the product is the least common multiple.}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be elements of a group with $ab = ba$, and let $a$ have order $10$ and $b$ order $15$. Which
+      numbers can be the order of $ab$?
+    options:
+    - $5$
+    - $6$
+    - $10$
+    - $15$
+    - $30$
+    notes:
+    - It must be a multiple of $30/5$.
+    - ''
+    - It must be a multiple of $30/5$.
+    - It must be a multiple of $30/5$.
+    - ''
+    answer:
+    - 1
+    - 4
+    explanation: The least common multiple is $30$ and the greatest common divisor is $5$. So the order divides $30$ and
+      is a multiple of $30/5 = 6$. Only $6$ and $30$ are left. Both occur in the residues modulo $30$ under addition. There
+      $3$ has order $10$, and $2$ and $4$ have order $15$. The sum $3 + 2 = 5$ has order $6$, and $3 + 4 = 7$ has order
+      $30$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoOrders.lean
+      declaration: Arche.Drills.Items.TwoOrders.orders_ten_and_fifteen
+      scope: In every group with such a and b, the order of ab divides 30 and is a multiple of 6, so it is 6 or 30 and never
+        5, 10 or 15. Both 6 and 30 occur, by the examples of the explanation in the residues modulo 30.
+  - id: dev.grp.foundations.order-of-commuting-product.two-orders/two-different-ones-of-order-two
+    marks: {purpose: product-of-two-of-order-two, capability: apply, about: [grp.foundations.order-of-commuting-product],
+      needs: [], world: any, load: 1, belief: The product may be the identity.}
+    form: yesno
+    question: Let $a$ and $b$ be different elements of order $2$ in a group, with $ab = ba$. Must $ab$ have order $2$?
+    answer: true
+    explanation: $(ab)^2 = a^2b^2 = e$, so the order is $1$ or $2$. If $ab = e$, then $b = a^{-1} = a$. But $a$ and $b$
+      are different. So the order is $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoOrders.lean
+      declaration: Arche.Drills.Items.TwoOrders.two_different_ones_of_order_two
+      scope: In every group the product of two different commuting elements of order 2 has order 2, with the steps of the
+        explanation. There are such elements.
+- name: build-the-order
+  title: Build an element
+  show: 1
+  place: after a change that is necessary
+  note: '*Which prime from which side?* Write both orders as products of prime powers. If a prime occurs equally often in
+    both, it is safe to keep it in one factor only.'
+  items:
+  - id: dev.grp.foundations.order-of-commuting-product.two-orders/an-element-of-order-sixty
+    marks: {purpose: build-the-lcm-order, capability: apply, about: [grp.foundations.element-of-lcm-order], needs: [], world: any,
+      load: 3, belief: The product of two commuting elements has the least common multiple as its order.}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be elements of a group with $ab = ba$, and let $a$ have order $20$ and $b$ order $30$. Which
+      of these elements have order $60$, whatever the group and the elements are?
+    options:
+    - $ab$
+    - $ab^{10}$
+    - $a^5b^2$
+    - $a^2b$
+    - $a^4b^5$
+    notes:
+    - Both orders are divisible by $5$. What can happen then?
+    - ''
+    - ''
+    - What is the order of $a^2$?
+    - What are the orders of $a^4$ and $b^5$?
+    answer:
+    - 1
+    - 2
+    explanation: $b^{10}$ has order $3$, and $20$ and $3$ are coprime. $a^5$ has order $4$ and $b^2$ has order $15$, and
+      these are coprime too. But modulo $60$ under addition $3$ has order $20$ and $2$ has order $30$, and $3 + 2 = 5$ has
+      only order $12$. The order of $a^2b$ divides $\operatorname{lcm}(10, 30) = 30$. And $a^4b^5$ has order $5 \cdot 6
+      = 30$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoOrders.lean
+      declaration: Arche.Drills.Items.TwoOrders.an_element_of_order_sixty
+      scope: 'In every group with such a and b, the two keyed elements have order 60, the order of a^2 b divides 30 and
+        a^4 b^5 has order 30. The product ab need not have order 60: in the residues modulo 60 an example has order 12.
+        The orders of the powers named in the explanation are proved too.'
+- name: without-sorting
+  title: If they do not commute
+  show: 2
+  place: after the two mirrors
+  note: '*What can still be used?* The letters may no longer be sorted. But each element still has its inverse, and with
+    its help a product can be written in another way.'
+  items:
+  - id: dev.grp.foundations.order-of-commuting-product.two-orders/two-reflections-of-a-clock
+    marks: {purpose: product-of-two-reflections, capability: apply, about: [grp.foundations.false-product-of-finite-orders-finite],
+      needs: [], world: Z/n, load: 2, belief: 'The product of two elements of order 2 has order 1, 2 or 4.'}
+    form: numbers
+    question: On the residues modulo $n$ let $s(x) = -x$ and $r(x) = c - x$. In $sr$ the map $r$ acts first. What is the
+      order of $sr$ in the group of the bijections of the residues modulo $n$?
+    rows:
+    - $n = 6$, $c = 1$
+    - $n = 6$, $c = 2$
+    - $n = 9$, $c = 2$
+    - $n = 8$, $c = 6$
+    answer:
+    - 6
+    - 3
+    - 9
+    - 4
+    explanation: $s(r(x)) = -(c - x) = x - c$. So $sr$ subtracts $c$, and its order is the order of $c$ under addition modulo
+      $n$. That is $n/\gcd(n, c)$. In all four lines $s$ and $r$ have order $2$, for $s(s(x)) = x$ and $c - (c - x) = x$,
+      and neither of them leaves all residues where they are. So the orders of $s$ and $r$ do not tell the order of $sr$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoOrders.lean
+      declaration: Arche.Drills.Items.TwoOrders.two_reflections_of_a_clock
+      scope: The order of sr in each of the four rows. In general sr subtracts c, and its order is n/gcd(n, c) for every
+        n from 1 on. For n at least 3, so in all four rows, s and r have order 2.
+  - id: dev.grp.foundations.order-of-commuting-product.two-orders/what-still-holds
+    marks: {purpose: orders-without-commuting, capability: recognise, about: [grp.foundations.order-of-element], needs: [],
+      world: any, load: 2, belief: Without commuting nothing can be said about orders.}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be elements of finite order in a group. They need not commute. What holds, whatever the group
+      and the elements are?
+    options:
+    - $a$ and $a^{-1}$ have the same order.
+    - $a$ and $bab^{-1}$ have the same order.
+    - $(ab)^2 = a^2b^2$
+    - $ab$ and $ba$ have the same order.
+    - $ab$ has finite order.
+    notes:
+    - ''
+    - ''
+    - Cancel $a$ on the left and $b$ on the right.
+    - ''
+    - Compose two reflections of the real line.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $(a^{-1})^k = (a^k)^{-1}$ is the identity exactly when $a^k$ is. In $(bab^{-1})^k = ba^kb^{-1}$ all inner
+      factors cancel, and this is $e$ exactly when $a^k = e$. And $ba = a^{-1}(ab)a$ is made from $ab$ in the same way,
+      with $a^{-1}$ in place of $b$. So $ba$ and $ab$ have the same order, or both have infinite order. But $(ab)^2 = a^2b^2$
+      holds only if $ba = ab$. And for the reflections $x \mapsto -x$ and $x \mapsto 1 - x$ of the real line the product
+      is a shift by $1$ or by $-1$, which has infinite order.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoOrders.lean
+      declaration: Arche.Drills.Items.TwoOrders.what_still_holds
+      scope: In every group the three keyed statements hold for all a and b, even of infinite order. The equation (ab)^2
+        = a^2 b^2 holds exactly when ba = ab, and it fails for two permutations of three points. Two reflections of the
+        real line have order 2, and their product in either order is a shift of infinite order.

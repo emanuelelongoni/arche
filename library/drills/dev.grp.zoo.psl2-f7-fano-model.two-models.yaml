@@ -1,0 +1,214 @@
+owner: dev.grp.zoo.psl2-f7-fano-model.two-models
+piles:
+- name: count-matrices
+  title: Count again
+  show: 1
+  place: after the count of the two groups
+  note: '*Column by column.* The first column is any vector but $0$. The second is any vector that is not a multiple of
+    the first. All values of the determinant except $0$ are taken equally often.'
+  items:
+  - id: dev.grp.zoo.psl2-f7-fano-model.two-models/matrices-modulo-five
+    marks: {purpose: count-the-matrices, capability: apply, about: [grp.linear.order-of-gl], needs: [], world: matrices,
+      load: 1, belief: One quarter of all matrices modulo $5$ has a given determinant.}
+    form: numbers
+    question: Take matrices with two rows, two columns and entries modulo $5$. How many are there?
+    rows:
+    - invertible matrices
+    - matrices with determinant $1$
+    - pairs $\pm A$ of matrices with determinant $1$
+    answer:
+    - 480
+    - 120
+    - 60
+    explanation: There are $24$ first columns and $25 - 5 = 20$ second ones, so $480$ invertible matrices. The four possible
+      determinants occur equally often, and so $120$ matrices have determinant $1$. They come in pairs $A$, $-A$, because
+      $A \neq -A$. So there are $60$ pairs.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoModels.lean
+      declaration: Arche.Drills.Items.TwoModels.matrices_modulo_five
+      scope: 'Proved: the numbers are 480, 120 and 60. The steps are proved too: 24 first columns, 20 second columns for
+        each of them, 120 matrices for each determinant other than 0, and A is not -A if the determinant is 1.'
+- name: fractions
+  title: Fractions modulo seven
+  show: 1
+  place: after the action on eight points
+  note: '*Find the inverse first.* To divide by $c$ modulo $7$, look for the number that gives $1$ when multiplied by $c$.
+    A denominator $0$ gives $\infty$. For the point $\infty$ divide the coefficient of $z$ above by the one below.'
+  items:
+  - id: dev.grp.zoo.psl2-f7-fano-model.two-models/move-the-points
+    marks: {purpose: fractions-modulo-a-prime, capability: apply, about: [grp.linear.projective-line-action], needs: [],
+      world: integers, load: 1, belief: A fraction modulo a prime is an integer only if the division has no remainder.}
+    form: numbers
+    question: The map $z \mapsto \frac{2z + 1}{z + 1}$ moves the eight points $0, 1, \ldots, 6, \infty$, where one computes
+      modulo $7$. A value with denominator $0$ is $\infty$, and $\infty$ goes to the quotient of the coefficients of $z$.
+    rows:
+    - the image of $0$
+    - the image of $1$
+    - the image of $\infty$
+    - the point that goes to $\infty$
+    answer:
+    - 1
+    - 5
+    - 2
+    - 6
+    explanation: $0$ goes to $\frac11 = 1$. $1$ goes to $\frac32$, and $\frac12 = 4$, so this is $12 = 5$. $\infty$ goes
+      to $\frac21 = 2$. The denominator is $0$ for $z = -1 = 6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoModels.lean
+      declaration: Arche.Drills.Items.TwoModels.move_the_points
+      scope: 'Proved: 0, 1 and infinity go to 1, 5 and 2, and 6 is the only point that goes to infinity. The map is a permutation
+        of the eight points, and 1/2 = 4, 3/2 = 12 = 5 and -1 = 6 hold modulo 7.'
+- name: traces
+  title: Count by the trace
+  show: 1
+  place: after the table of classes
+  note: '*Look for roots.* The number depends only on how many roots $x^2 - sx + 1$ has. Try all residues, or look whether
+    $s^2 - 4$ is $0$, another square, or no square.'
+  items:
+  - id: dev.grp.zoo.psl2-f7-fano-model.two-models/traces-modulo-five
+    marks: {purpose: count-by-the-trace, capability: apply, about: [grp.zoo.sl2-trace-count], needs: [], world: matrices,
+      load: 2, belief: All traces occur equally often.}
+    form: numbers
+    question: How many matrices with two rows, two columns, entries modulo $5$ and determinant $1$ have the trace $s$?
+    rows:
+    - $s = 0$
+    - $s = 1$
+    - $s = 2$
+    answer:
+    - 30
+    - 20
+    - 25
+    explanation: If $a$ is the first entry on the diagonal, the other is $s - a$, and the two remaining entries have the
+      product $-(a^2 - sa + 1)$. This gives $4$ pairs if the product is not $0$, and $9$ if it is. So there are $5 \cdot
+      4 = 20$ matrices, and $5$ more for each root. For $s = 0$ the roots are $2$ and $3$. For $s = 1$ there is none. For
+      $s = 2$ there is one, $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoModels.lean
+      declaration: Arche.Drills.Items.TwoModels.traces_modulo_five
+      scope: 'Proved: the numbers are 30, 20 and 25. The steps are proved too: the condition on the entries, the 4 or 9
+        pairs with a given product, the count 20 and 5 more for each root for every trace s, and the roots for s = 0, 1,
+        2.'
+- name: blocks
+  title: Sums of classes
+  show: 1
+  place: after the proof that the group is simple
+  note: '*Whole classes, and the class of $e$.* A normal subgroup is a union of classes and contains $e$. Its order divides
+    the order of the group. Try the sums one after the other.'
+  items:
+  - id: dev.grp.zoo.psl2-f7-fano-model.two-models/normal-from-class-sizes
+    marks: {purpose: normal-from-class-sizes, capability: apply, about: [grp.zoo.psl2-f7-classes-and-simplicity], needs: [],
+      world: any, load: 2, belief: Every sum of class sizes that divides the order belongs to a normal subgroup.}
+    form: choice
+    many: true
+    question: The conjugacy classes of a group with $24$ elements have $1$, $3$, $6$, $6$ and $8$ elements. Which of these
+      numbers can be the order of a normal subgroup, as far as these sizes tell?
+    options:
+    - $3$
+    - $4$
+    - $6$
+    - $8$
+    - $12$
+    notes:
+    - Which class must be there?
+    - ''
+    - Which class must be there?
+    - Which class must be there?
+    - ''
+    answer:
+    - 1
+    - 4
+    explanation: The order is $1$ plus some of the others. $4 = 1 + 3$ and $12 = 1 + 3 + 8$ divide $24$. The numbers $3$,
+      $6$ and $8$ are not such sums. The group of all permutations of four things has these classes, and it has normal subgroups
+      with $4$ and $12$ elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoModels.lean
+      declaration: Arche.Drills.Items.TwoModels.normal_from_class_sizes
+      scope: 'Proved for every group with 24 elements and classes of these sizes: the order of a normal subgroup is 1 plus
+        the sum of some of 3, 6, 6, 8, and it is 1, 4, 12 or 24. So of the five numbers only 4 and 12 are possible, and
+        3, 6 and 8 are not such sums. The permutations of four things have these classes and normal subgroups with 4 and
+        12 elements.'
+- name: same-counts
+  title: What equal numbers show
+  show: 1
+  place: after the table of element orders
+  note: '*Different numbers decide.* An isomorphism keeps the order of each element. So different counts show that groups
+    are different. Ask what equal counts show.'
+  items:
+  - id: dev.grp.zoo.psl2-f7-fano-model.two-models/equal-counts
+    marks: {purpose: equal-numbers-prove-nothing, capability: recognise, about: [grp.linear.eg-element-orders-in-the-groups-of-order-168],
+      needs: [], world: any, load: 1, belief: Groups with the same numbers of elements of each order are the same.}
+    form: yesno
+    question: Two finite groups have the same number of elements of each order. Must they be isomorphic?
+    answer: false
+    explanation: Take the triples of residues modulo $3$ under addition, and the matrices with three rows and entries modulo
+      $3$ that have $1$ on the diagonal and $0$ below it. Both groups have $27$ elements, and every element except the neutral
+      one has order $3$. But the first is abelian and the second is not.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoModels.lean
+      declaration: Arche.Drills.Items.TwoModels.equal_counts
+      scope: 'Proved: the triples of residues modulo 3 and the matrices with three rows, 1 on the diagonal and 0 below it
+        form groups with 27 elements in which every element except the neutral one has order 3. The numbers of elements
+        of each order agree, the first group is abelian, the second is not, and they are not isomorphic.'
+- name: obey
+  title: Which images obey?
+  show: 2
+  place: after the presentation
+  note: '*Check the relations, nothing else.* The images need not generate the other group, and they need not be different.
+    They only have to satisfy every relation.'
+  items:
+  - id: dev.grp.zoo.psl2-f7-fano-model.two-models/images-that-obey
+    marks: {purpose: maps-from-relations, capability: apply, about: [grp.free.von-dyck], needs: [], world: permutations,
+      load: 2, belief: The images must have the same orders as the generators.}
+    form: choice
+    many: true
+    question: A group is given by two generators $a$, $b$ and the relations $a^3 = e$, $b^2 = e$, $bab^{-1} = a^{-1}$. For
+      which choices is there a homomorphism to the group of permutations of $1, 2, 3$ that sends $a$ and $b$ to the two
+      given permutations?
+    options:
+    - $(1\,2\,3)$ and $(1\,2)$
+    - $e$ and $(1\,2)$
+    - $(1\,2\,3)$ and $e$
+    - $(1\,2)$ and $(1\,2)$
+    - $(1\,3\,2)$ and $(2\,3)$
+    notes:
+    - ''
+    - ''
+    - Check the third relation.
+    - Check the first relation.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'In the first case and in the last a cycle of length three is turned into its inverse by an exchange of
+      two numbers. In the second all relations hold too: $e^3 = e$, and $beb^{-1} = e$. In the third $bab^{-1} = a^{-1}$
+      would say that $(1\,2\,3)$ is its own inverse. In the fourth $a^3$ would go to $(1\,2)$ and not to $e$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoModels.lean
+      declaration: Arche.Drills.Items.TwoModels.images_that_obey
+      scope: 'Proved: a homomorphism that sends a and b to two given elements of a group exists exactly if they satisfy
+        the three relations, for every group. For the permutations of 1, 2, 3 this holds in the first, the second and the
+        last case. In the third the third relation fails, and in the fourth the first.'
+  - id: dev.grp.zoo.psl2-f7-fano-model.two-models/out-of-a-simple-group
+    marks: {purpose: map-out-of-a-simple-group, capability: apply, about: [grp.homs.simple-group], needs: [], world: any,
+      load: 2, belief: 'The image of a homomorphism may be anywhere, so one cannot tell.'}
+    form: yesno
+    question: A group with more than one element is *simple* if its only normal subgroups are itself and $\lbrace e \rbrace$.
+      There is a homomorphism $f$ from a finite simple group $G$ to a group $H$, and $f$ does not send everything to $e$.
+      The group $H$ has twice as many elements as $G$. Must the image of $f$ be a normal subgroup of $H$?
+    answer: true
+    explanation: The kernel of $f$ is normal and not all of $G$, so it is $\lbrace e \rbrace$. So $f$ is injective, and
+      the image has as many elements as $G$. Its index in $H$ is $2$, and a subgroup of index $2$ is normal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoModels.lean
+      declaration: Arche.Drills.Items.TwoModels.out_of_a_simple_group
+      scope: 'Proved for every finite simple group G, every group H with twice as many elements and every homomorphism that
+        does not send everything to e: the image is normal. The steps are proved too: the kernel is trivial, f is injective,
+        the image has as many elements as G and index 2, and a subgroup of index 2 is normal.'

@@ -1,0 +1,56 @@
+id: x.top.filters.two-topologies.solution
+kind: solution
+cluster: top-filters
+status: draft
+title: Neighbourhoods converge
+gist: The neighbourhoods of a point form a convergent filter, and this filter shows which sets are open.
+body: |-
+  *The answer*
+
+  (b) No. (c) Yes.
+
+  *The argument*
+
+  *Step 1.* If the same filters converge to the same points, then $\sigma=\tau$. Let $U$ be open for $\sigma$ and $x\in U$. The neighbourhoods of $x$ for $\tau$ form a proper filter, and it converges to $x$ for $\tau$. By assumption it converges to $x$ for $\sigma$, so $U$ belongs to it. Hence $U$ is a neighbourhood for $\tau$ of each of its points, and $U$ is open for $\tau$. The other direction is the same.
+
+  *Step 2.* For sequences this is false. On $\mathbb R$ take the discrete topology and the topology in which the nonempty open sets are those with a countable complement. In both a sequence converges to $x$ exactly if it is equal to $x$ from some place on, by [[top.filters.false-sequences-suffice.witness]]. The two topologies are different, since $\{0\}$ is open only in the first. Its complement is uncountable.
+
+  *Step 3.* For topologies that come from metrics it is true. Metric spaces are first countable. So for both topologies a set is closed exactly if it contains the limits of all convergent sequences of its points. Both have the same closed sets. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.top.filters.two-topologies
+requires:
+- atom: top.nearness.axioms
+  capability: apply
+  reason: The neighbourhoods of a point form a filter, and a set is open if it is a neighbourhood of each of its
+    points.
+- atom: top.filters.false-sequences-suffice.witness
+  capability: apply
+  reason: The discrete topology and the topology of countable complements have the same convergent sequences.
+- atom: top.filters.first-countable
+  capability: apply
+  reason: In metric spaces sequences determine the closed sets.
+- atom: top.base.reciprocal
+  capability: apply
+  reason: Metric spaces are first countable.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the same filters converge to the same points, then $\sigma=\tau$.
+- id: s2
+  output: For sequences this is false.
+- id: s3
+  output: For topologies that come from metrics it is true.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/CountableComplements.lean
+  declaration: Arche.Lessons.First.W4Topology.CountableComplements.two_topologies
+  scope: Parts (a), (b) and (c) in the three steps of the prose. Filters are families of sets as in the library.
+    In (b) the convergent sequences of both topologies on the real line are described and the topologies are shown
+    to be different, which the prose does not say. In (c) the metrics are real functions with the axioms as hypotheses,
+    and metric spaces are shown to be first countable with the balls of radius 1/(n + 1).

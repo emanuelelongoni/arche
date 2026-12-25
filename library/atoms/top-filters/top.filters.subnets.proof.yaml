@@ -1,0 +1,48 @@
+id: top.filters.subnets.proof
+kind: proof
+cluster: top-filters
+status: draft
+title: Record the stage and the neighbourhood
+gist: The stages of the subnet are the pairs of a stage and a neighbourhood that the net visits there.
+body: |-
+  *The argument*
+
+  *Step 1.* If $x$ is a cluster point, the pairs $(i,U)$ of a stage and an open set around $x$ with $x_i\in U$ form a directed set $J$, and $\varphi(i,U)=i$ gives a subnet. Here $(i,U)\le(j,V)$ means that $i\le j$ and $V\subseteq U$. This relation is reflexive and transitive. The set $J$ contains $(i,X)$ for every $i\in I$, so it is not empty. Given $(i,U)$ and $(j,V)$, there is $k$ with $k\ge i$ and $k\ge j$. Since $x$ is a cluster point, there is $l\ge k$ with $x_l\in U\cap V$. Then $(l,U\cap V)$ is a common upper bound. The function $\varphi$ is nondecreasing, and $i\le\varphi(i,X)$ for each $i$.
+
+  *Step 2.* This subnet converges to $x$. Let $U$ be an open set around $x$. There is some $i$ with $x_i\in U$, so $(i,U)\in J$. For $(j,V)\ge(i,U)$ we have $x_j\in V\subseteq U$.
+
+  *Step 3.* If a subnet $(x_{\varphi(j)})_{j\in J}$ converges to $x$, then $x$ is a cluster point. Let $U$ be a neighbourhood of $x$ and $i\in I$. There is $j_0$ with $\varphi(j_0)\ge i$, and there is $j_1$ with $x_{\varphi(j)}\in U$ for all $j\ge j_1$. Let $j$ be a common upper bound of $j_0$ and $j_1$. Then $\varphi(j)\ge\varphi(j_0)\ge i$ and $x_{\varphi(j)}\in U$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.filters.subnets
+requires:
+- atom: top.net.subnet
+  capability: apply
+  reason: Check that the map to the old stages is nondecreasing and passes every stage.
+- atom: top.filters.cluster
+  capability: apply
+  reason: The net visits every neighbourhood arbitrarily late.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x$ is a cluster point, the pairs $(i,U)$ of a stage and an open set around $x$ with $x_i\in U$ form
+    a directed set $J$, and $\varphi(i,U)=i$ gives a subnet.
+  title: The stages of the subnet
+- id: s2
+  output: This subnet converges to $x$.
+  title: The subnet converges
+  after:
+  - s1
+- id: s3
+  output: If a subnet $(x_{\varphi(j)})_{j\in J}$ converges to $x$, then $x$ is a cluster point.
+  title: From a subnet to a cluster point
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Subnets.lean
+  declaration: Arche.Lessons.First.W4Topology.Subnets.subnets
+  scope: The equivalence for every net in every space, in the three steps of the prose, with the pairs (i, U) as
+    stages of the subnet. The subnet that is found has stages in the larger of the universes of I and X; a given
+    subnet may have stages in any universe.

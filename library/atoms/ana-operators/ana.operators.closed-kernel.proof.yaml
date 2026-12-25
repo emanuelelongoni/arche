@@ -1,0 +1,56 @@
+id: ana.operators.closed-kernel.proof
+kind: proof
+cluster: ana-operators
+status: draft
+title: A ball that misses the kernel
+gist: If a ball around one point misses the kernel, no short vector can have a large value.
+body: |-
+  *The idea*
+
+  Suppose that a short vector $y$ had a large value $f(y)$. Then a small multiple of $y$ would be enough to correct the value at any point $x$ to $0$. So there would be a point of $H$ close to $x$.
+
+  *The argument*
+
+  *Step 1.* If some ball with a centre $x$ and a radius $r>0$ contains no point of $H$, then $|f(y)|\le\frac{|f(x)|}r\|y\|$ for all $y\in V$. Let $f(y)\ne0$. The point $x-\frac{f(x)}{f(y)}y$ is in $H$. So its distance from $x$ is at least $r$, that is $\frac{|f(x)|}{|f(y)|}\|y\|\ge r$. This is the claim. For $f(y)=0$ it is clear.
+
+  *Step 2.* Both parts follow. If $f$ is not bounded, then by Step 1 every ball of positive radius contains a point of $H$. This is (b). Then $H$ is not closed, because by [[ana.near.closed]] a closed set that meets every ball is all of $V$, and $f\ne0$. Conversely, if $f$ is bounded, it is continuous. If $x_n\in H$ and $x_n\to x$, then $f(x)=\lim f(x_n)=0$ by [[ana.near.sequences]], so $H$ is closed. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.operators.closed-kernel
+requires:
+- atom: ana.operators.continuous
+  capability: apply
+  reason: Bounded linear maps are continuous.
+- atom: ana.near.closed
+  capability: apply
+  reason: Closed sets, by balls and by sequences.
+- atom: ana.near.sequences
+  capability: apply
+  reason: A continuous map keeps limits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If some ball with a centre $x$ and a radius $r>0$ contains no point of $H$, then $|f(y)|\le\frac{|f(x)|}r\|y\|$
+    for all $y\in V$.
+  title: A ball without solutions gives a bound
+- id: s2
+  output: Both parts follow.
+  title: The two parts
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is linear
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/ClosedKernel.lean
+  declaration: Arche.Lessons.First.W5Operators.ClosedKernel.closed_kernel
+  scope: Both parts for a linear function on a normed space over ℝ or ℂ, where bounded means |f(x)| ≤ C‖x‖ for some
+    C ≥ 0. Step 1 uses the point x - (f(x)/f(y))y as in the prose, for open balls, and Step 2 derives both parts
+    from it. Nothing is left out.

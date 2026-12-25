@@ -1,0 +1,33 @@
+id: top.filters.uniform-topology
+kind: statement
+cluster: top-filters
+status: draft
+title: The topology of a uniform space
+gist: The points that are close to a given point to some degree form its neighbourhoods, and the old notions for
+  distances are special cases.
+body: |-
+  Let $X$ be a uniform space.
+
+  (a) The open sets of $X$ form a topology. The neighbourhoods of a point $x$ are exactly the sets $E[x]$ where $E$ is an entourage.
+
+  (b) Every uniformly continuous map between uniform spaces is continuous.
+
+  (c) Let $X$ be a metric space with $X\ne\varnothing$. The sets $E_r=\{(x,y):d(x,y)<r\}$ with $r>0$ form a filter base on $X\times X$, and the filter that it generates is a uniformity. Its topology is the metric topology. A map between nonempty metric spaces is uniformly continuous for these uniformities if and only if for every $\varepsilon>0$ there is $\delta>0$ such that $d(f(x),f(x'))<\varepsilon$ whenever $d(x,x')<\delta$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.filters.uniformity
+  capability: read
+  reason: Know entourages and the open sets that they give.
+- atom: top.nearness.neighbourhood
+  capability: read
+  reason: Part (a) describes the neighbourhoods.
+- atom: top.base.metric
+  capability: read
+  reason: Part (c) compares with metric spaces.
+relations:
+- relation: generalises
+  target: top.nearness.metric-topology
+  reason: There the balls of a distance take the place of the entourages.

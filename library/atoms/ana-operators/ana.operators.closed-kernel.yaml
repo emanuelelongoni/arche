@@ -1,0 +1,20 @@
+id: ana.operators.closed-kernel
+kind: statement
+cluster: ana-operators
+status: draft
+title: A functional is continuous when its kernel is closed
+gist: The solutions of one linear equation form a closed set or are dense, and there is nothing in between.
+body: |-
+  Let $V$ be a normed space over $K=\mathbb R$ or $\mathbb C$, and let $f:V\to K$ be linear, with the kernel $H=\{x\in V:f(x)=0\}$.
+
+  (a) $f$ is bounded if and only if $H$ is closed.
+
+  (b) If $f$ is not bounded, then $H$ is dense in $V$: every ball of positive radius contains a point of $H$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.bounded
+  capability: read
+  reason: Functionals and bounded maps.

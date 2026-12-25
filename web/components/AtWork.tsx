@@ -56,7 +56,8 @@ export function Moves({ moves }: { moves: Move[] }) {
           <Link href={`/atom/${m.id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: m.title }} />
           {m.here.slice(0, 2).map((h) => (
             <small key={h.about}>
-              <span dangerouslySetInnerHTML={{ __html: h.title }} />: <span dangerouslySetInnerHTML={{ __html: h.how }} />
+              <em dangerouslySetInnerHTML={{ __html: h.title }} />{" "}
+              <span dangerouslySetInnerHTML={{ __html: h.how }} />
             </small>
           ))}
           {m.there.map((o) => (

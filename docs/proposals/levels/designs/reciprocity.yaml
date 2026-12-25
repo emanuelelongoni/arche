@@ -1,8 +1,8 @@
 title: Squares modulo primes
 question: Why do two primes know about each other?
 answer: >-
-  Whether a number $a$ is a square modulo a prime $p$ depends only on the remainder of $p$ modulo $4a$, and opposite remainders count alike. The difference or the sum of two odd primes is a multiple $4a$ of four. So each prime sees the other one as $\pm4a$, and both ask about the same number $a$. This is the law of quadratic reciprocity.
-  It allows one to calculate without factoring, to unmask every nonsquare by a prime, and to find primes for which all small numbers are squares. Two other reasons for the law, the sign of a shuffle and the square roots of primes in regular polygons, lead further than the first.
+  Whether a positive integer $a$ is a square modulo an odd prime $p$ that does not divide it depends only on the remainder of $p$ modulo $4a$, and opposite remainders count alike. The difference or the sum of two different odd primes is a multiple $4a$ of four. So each prime sees the other one as $4a$ or $-4a$, and both ask about the same number $a$, up to a sign. This is the law of quadratic reciprocity.
+  It allows one to calculate without factoring, to unmask every nonsquare by a prime, and to find primes for which all small numbers are squares. Two other reasons for the law, the sign of a shuffle and the square roots that are hidden in regular polygons, lead further than the first.
 belongs: >-
   A reading belongs if it asks which numbers are squares modulo a prime or an odd number, why the answers for different primes are connected, or what follows from the connection for integers. Sums of squares, equations of degree two at all places, points of curves and other characters have inquiries of their own.
 readings:
@@ -12,7 +12,7 @@ readings:
     answer: >-
       Modulo an odd prime exactly half of the nonzero remainders are squares, and the product of two nonsquares is always a square. So being a square is a sign that respects products, and one power calculates it, $a^{(p-1)/2}$.
     opening: >-
-      None of $2$, $3$ and $6$ is a square, so no integer makes $(x^2-2)(x^2-3)(x^2-6)$ zero. Now take any prime number. There is an $x$ for which the product is a multiple of it. For $5$ take $x=1$, for $7$ take $x=3$, for $101$ take $x=39$, because $39^2=15\cdot101+6$. Why can no prime escape?
+      None of $2$, $3$ and $6$ is a square, so no integer makes $(x^2-2)(x^2-3)(x^2-6)$ zero. Now take any prime number. There is an $x$ for which the product is a multiple of it. For $5$ take $x=1$, for $7$ take $x=3$, for $101$ take $x=39$, because $39^2=15\cdot101+6$. Why can no prime escape? And which remainders are squares at all?
     able:
       - list the squares modulo a prime from half of the remainders
       - decide by one power whether a number is a square modulo a prime
@@ -22,7 +22,7 @@ readings:
       division/what-remainders-keep: A congruence and its solutions.
     helps:
       remainders/when-one-clock-forbids: How many classes are $n$-th powers modulo a prime.
-      gaussian/what-does-the-p-th-power-know: Euler's criterion with another proof.
+      gaussian/which-primes-stay-prime: Euler's criterion with another proof.
     atoms: [nt.reciprocity.half, nt.reciprocity.euler-criterion, nt.reciprocity.minus-one]
     shows:
       terms: [nt.reciprocity.symbol]
@@ -35,15 +35,15 @@ readings:
       sums-squares/when-prime-sum-two-squares: For which primes $-1$ is a square decides which primes are sums of two squares.
     note: >-
       The wrong turn: two nonsquares may have any product, as $2\cdot3=6$ and $2\cdot8=16$ show for integers. Let the reader look for two nonsquares modulo $7$ or $11$ whose product is a nonsquare. The search fails, because the nonsquares fill only one half. Modulo $15$ it succeeds: among the eight units only $1$ and $4$ are squares, and $2$, $7$ and $2\cdot7=14$ are not. The step that breaks is "a square has just two roots", since $1$ has the four roots $\pm1,\pm4$. The proof that teaches most is the third step of nt.reciprocity.half.proof: multiplication by a nonsquare exchanges the two halves. For Euler's criterion pair the classes $x$ and $y$ with $xy=a$. The case $a=1$ is Wilson's theorem, and the comparison with it gives the power.
-      The picture is the multiplication table modulo $11$ with the squares $1,3,4,5,9$ first and the nonsquares after them. Its four blocks are coloured like the table of the signs. The opening is the same argument as the witness, with $2,3,6$ in place of $-1,2,-2$. For the primes $2$ and $3$ take $x=0$. Problem: x.nt.mutual.neighbours.
+      The picture is the multiplication table modulo $11$ with the squares $1,3,4,5,9$ first and the nonsquares after them. Its four blocks are coloured like the table of the signs. The opening is the same argument as the witness, with $2,3,6$ in place of $-1,2,-2$. For the primes $2$ and $3$ take $x=0$. Problem: show in the same way that $(x^2+1)(x^2-2)(x^2+2)$ is a multiple of every prime for some $x$. This is the second example of the page, so the reader checks the answer there.
 
   - id: what-the-last-digit-knows
-    question: Why does $5$ look only at the last digit of a prime?
+    question: Why does the last digit of a prime decide whether $5$ is a square?
     role: spine
     answer: >-
-      For a positive integer $a$ the question whether $a$ is a square modulo $p$ depends only on the remainder of $p$ modulo $4a$, and opposite remainders count alike. So for each $a$ finitely many primes decide for all of them.
+      For a positive integer $a$ and an odd prime $p$ that does not divide it, the answer depends only on the remainder of $p$ modulo $4a$, and opposite remainders count alike. So for each $a$ finitely many primes decide for all of them. This theorem is nearly the whole law of reciprocity.
     opening: >-
-      Modulo which primes is $5$ a square? Modulo $11$, $19$, $29$, $31$, $41$ and $59$ it is, for example $4^2=11+5$ and $9^2=4\cdot19+5$. Modulo $3$, $7$, $13$, $17$, $23$, $37$, $43$ and $47$ it is not. Look at the last digits. How can a prime with fifty digits decide this with its last one? The proof will look at four primes only.
+      Modulo which primes is $5$ a square? Modulo $11$, $19$, $29$, $31$, $41$ and $59$ it is, for example $4^2=11+5$ and $9^2=4\cdot19+5$. Modulo $3$, $7$, $13$, $17$, $23$, $37$, $43$ and $47$ it is not. Look at the last digits. How can the last digit of a prime with fifty digits decide this? Try the same with $2$ in place of $5$. Is there a rule too?
     able:
       - find for a given small $a$ all primes modulo which it is a square, with proof
       - count multiples in the upper half of a period by counting integers in intervals
@@ -62,15 +62,15 @@ readings:
       primes-first/which-classes-contain-infinitely-many: There Euclid's idea could not reach the last digit $9$ alone. With $5x^2-1$ it can.
     note: >-
       The wrong turn is "so $a$ looks at $p$ modulo $a$". For $a=3$ the primes $7$ and $13$ both leave $1$, but $3\equiv4^2$ modulo $13$, and $3$ is not among the squares $1,2,4$ modulo $7$. The right modulus is $12$. For $a=2$ the remainder modulo $a$ says nothing at all. For $a=5$ it happens to be enough, and the page on Gauss sums explains why. The proof that teaches most is the one of nt.mutual.euler-form. Do Gauss's lemma for $a=3$ and $p=7$ with a hand on each multiple first. Then divide by $a$: one counts integers in intervals whose ends are multiples of $p$ divided by $2a$ or by $a$.
-      The picture is the strip from $0$ to $\frac p2$ with the intervals shaded, for $a=5$ first with $p=7$ and then with $p=47$. If $p$ grows by $4a$, an interval becomes exactly $2$ longer, and its ends move by even integers. So it catches two more integers. For the opposite remainder turn the strip round. The case $a=2$ is then a line, since $7$ and $3$ decide. Say that the comparison shows other ways to it. Problem: x.nt.mutual.ending-nine. A drill is x.nt.reciprocity.mersenne, where $2$ is a square modulo $23$ and so $23$ divides $2^{11}-1$.
+      The picture is the strip from $0$ to $\frac p2$ with the intervals shaded, for $a=5$ first with $p=7$ and then with $p=47$. If $p$ grows by $4a$, an interval becomes exactly $2$ longer, and its ends move by even integers. So it catches two more integers. For the opposite remainder turn the strip round. The case $a=2$ is then a line, since $7$ and $3$ decide. Say that the comparison shows other ways to it. For $a=5$ four primes decide, one for each pair of opposite classes modulo $20$. Say it when the reader has the theorem. Problem: x.nt.mutual.ending-nine. As drills x.nt.reciprocity.seven-mod-eight, the same idea with $2$, and x.nt.reciprocity.mersenne, where $2$ is a square modulo $23$ and so $23$ divides $2^{11}-1$.
 
   - id: how-one-see-law-quadratic
-    question: How does one see the law of quadratic reciprocity?
+    question: Why do two primes give each other the same answer, or opposite ones?
     role: spine
     answer: >-
-      Take the difference of the two primes, or their sum, whichever is a multiple of four, and call it $4a$. Then each prime is $\pm4a$ modulo the other. If one of them is $1$ modulo $4$, the two questions have the same answer. If both are $3$ modulo $4$, the answers are opposite, and the reason is only that $-1$ is not a square there.
+      Take the difference of the two primes, or their sum, whichever is a multiple of four, and call it $4a$. Then each prime is $\pm4a$ modulo the other. If one of them is $1$ modulo $4$, then each is a square modulo the other, or neither is. If both are $3$ modulo $4$, exactly one is a square modulo the other. The reason is only that $-1$ is not a square there. This is the law of quadratic reciprocity.
     opening: >-
-      $103$ and $107$ are primes. Is $107$ a square modulo $103$? One sees it at once, for it leaves $4$. Is $103$ a square modulo $107$? It leaves $-4$. So everything hangs on $-1$, and the answer is no. That was easy because the primes are so close. What about $7$ and $13$, or two primes that are far apart?
+      $103$ and $107$ are primes. Is $107$ a square modulo $103$? One sees it at once, for it leaves $4$. Is $103$ a square modulo $107$? It is $-4$ modulo $107$. So everything hangs on $-1$, and the answer is no. That was easy because the primes are so close. What do $103$ and $1009$ say about each other?
     able:
       - prove the law from the theorem of the last page without notes
       - decide whether one prime is a square modulo another by turning the question over
@@ -86,21 +86,21 @@ readings:
     leads:
       reciprocity/deciding-without-factoring: To turn a question over one needs two primes. What if one of the numbers is not a prime?
       reciprocity/where-the-square-root-lives: The exception for primes that are $3$ modulo $4$ has a deeper reason. It is the sign of a square root.
-      binary-forms/what-first-cases: A prime $p\ne3$ is of the form $x^2+xy+y^2$ exactly if it is $1$ modulo $3$. The first step of the proof is that $-3$ is a square modulo these primes.
+      binary-forms/what-first-cases: A prime $p\ne3$ is of the form $x^2+3y^2$ exactly if it is $1$ modulo $3$. The proof uses a square root of $-3$ modulo these primes.
       hasse/what-all-places-together-know: There the law becomes the statement that an equation $z^2=ax^2+by^2$ fails at an even number of places. The proof there uses the law.
     note: >-
       The wrong turn is "the two questions live in different worlds, and the example was luck". The other extreme is "then the answers always agree", and $103,107$ and $3,7$ break it. Let the page find the exact spot. In $\bigl(\frac{4a}q\bigr)$ no trace of the $4$ remains, but in $\bigl(\frac{-4a}p\bigr)$ the $-1$ stays. The proof that teaches most is the proof by the difference, half a page long. Then the second proof with lattice points, folded, because its rectangle shows both primes at once: for $7$ and $11$ it has $3\cdot5$ points, and the diagonal parts them.
-      The picture for the first proof is a ruler with the marks $0$, $q$ and $p$. Seen from $q$ the prime $p$ is a step of $4a$ forwards, seen from $p$ the prime $q$ is the same step backwards. For the example $-3$ say that the last answer depends on $p$ modulo $3$ alone. The library has other proofs, and the comparison lists what they count; do not tell them here. Problem: x.nt.reciprocity.seven-mod-eight, and as a drill the primes modulo which $7$ is a square.
+      The picture for the first proof is a ruler with the marks $0$, $q$ and $p$. Seen from $q$ the prime $p$ is a step of $4a$ forwards, seen from $p$ the prime $q$ is the same step backwards. A second ruler with the marks $-q$, $0$ and $p$ shows the sum. For the primes of the opening $1009+103=4\cdot278$, and $278$ is a square modulo both of them. So each of the two primes is a square modulo the other. For the example $-3$ say that the last answer depends on $p$ modulo $3$ alone. The library has other proofs, and the comparison says of five of them what they count. Do not tell them here. Problem: find all primes modulo which $7$ is a square, by the law and by the theorem of the last page. The answer is $7$, $2$ and the primes that are $\pm1$, $\pm3$ or $\pm9$ modulo $28$.
 
   - id: deciding-without-factoring
     question: Can one decide it without factoring?
     role: spine
     answer: >-
-      Yes. Extend the symbol to odd positive moduli by multiplying. The law stays true word for word, so one turns over and divides with remainder as in Euclid's algorithm, and only factors $2$ are taken out. The price is that for a composite modulus the value $1$ no longer means "square".
+      Yes. Extend the symbol to odd positive moduli by multiplying. The formula of the law stays true for any two coprime odd positive numbers, so one turns over and divides with remainder as in Euclid's algorithm, and only factors $2$ are taken out. The price is that for a composite modulus the value $1$ no longer means "square".
     opening: >-
-      Is $1001$ a square modulo the prime $9907$? With the law one splits $1001=7\cdot11\cdot13$ and asks three times. For a number with four hundred digits nobody may be able to find the factors. Simply pretend that $1001$ is a prime: turn over, divide, take out twos. The answer is $-1$, and it is right. Why may one pretend?
+      Is $1001$ a square modulo the prime $9907$? With the law one splits $1001=7\cdot11\cdot13$ and asks three times. For a number with four hundred digits nobody may be able to find the factors. Simply pretend that $1001$ is a prime. Exchange the two numbers by the law, divide with remainder, take out the factors $2$, and exchange again. The signs multiply to $-1$, so the answer is no, and it is right. Why may one pretend?
     able:
-      - calculate a symbol with four-digit entries by hand
+      - calculate a symbol with entries of four digits by hand
       - say what the value $-1$ proves and what the value $1$ does not
       - extend a law from primes to products by checking that both sides multiply
     needs:
@@ -114,20 +114,20 @@ readings:
       refutes: [nt.reciprocity.false-jacobi-square]
       examples: [nt.reciprocity.eg-jacobi, nt.reciprocity.false-jacobi-square.witness]
     leads:
-      reciprocity/a-square-for-every-prime: A symbol that does not recognise squares is still of use. It finds a prime that nobody could have named.
-      reciprocity/what-a-shuffle-knows: If the symbol does not mean "square", what does it mean?
+      reciprocity/a-square-for-every-prime: A symbol that does not recognise squares is still of use. With it one proves that a certain prime exists, without naming it.
+      reciprocity/why-dealing-cards-gives-the-law: If the symbol does not mean "square" for a composite modulus, what does it mean?
       coins-help/how-can-one-test-with: If $n$ is a prime, then $a^{(n-1)/2}$ and the symbol agree modulo $n$. For $n=15$ and $a=2$ the power is $2^7\equiv8$, which is neither $1$ nor $-1$. So $15$ is not a prime, and no factor was found. The test described there is built on a related idea.
     note: >-
-      The wrong turn is "if the symbol is $1$, then $a$ is a square modulo $n$". For $2$ and $15$ the symbol is $(-1)(-1)=1$, but $2$ is not even a square modulo $3$. A second trap is to turn over with an even number. The factors $2$ have to be taken out before, because the symbol has no meaning for an even modulus. The proof that teaches most is the one of nt.reciprocity.jacobi. The numbers $\frac{n-1}2$ do not add up when one multiplies, but they do modulo $2$, because $(x-1)(y-1)$ is divisible by $4$ for odd $x$ and $y$.
+      Meet one objection first. Modulo a prime Euler's criterion decides without any factoring too, by one power. That power needs many multiplications of large numbers, and here one only divides as in Euclid's algorithm, and by hand. The wrong turn is "if the symbol is $1$, then $a$ is a square modulo $n$". For $2$ and $15$ the symbol is $(-1)(-1)=1$, but $2$ is not even a square modulo $3$. A second trap is to turn over with an even number. The factors $2$ have to be taken out before, because the symbol has no meaning for an even modulus. The proof that teaches most is the one of nt.reciprocity.jacobi. The numbers $\frac{n-1}2$ do not add up when one multiplies, but they do modulo $2$, because $(x-1)(y-1)$ is divisible by $4$ for odd $x$ and $y$.
       The picture is a falling staircase, the calculation for $1001$ and $9907$ beside Euclid's algorithm for the same numbers, with the twos falling out at the side. Problem: x.nt.mutual.half-of-the-ones.
 
   - id: a-square-for-every-prime
     question: Can a number pass for a square with every prime?
     role: spine
     answer: >-
-      Only a square can. A nonsquare can deceive any finite number of primes, but not all. By the law one can prescribe the signs of its prime factors so that their product is $-1$ for some odd modulus, and one prime factor of the modulus notices.
+      Only a square can. For any finite set of primes some nonsquare deceives them all, but no nonsquare deceives every prime. Leave out the largest square factor. By the law and its two additions one can prescribe the signs of what is left, of $-1$, of $2$ and of the odd primes, so that their product is $-1$ for some odd modulus. Then one prime factor of the modulus notices.
     opening: >-
-      $211$ leaves the remainder $1$ on division by $2$, $3$, $5$ and $7$, so for all four it is a square. It is not a square, for $14^2=196$ and $15^2=225$. The prime $11$ finds it out. With more primes one can build a number that passes for longer. Is there one that is never found out?
+      $211$ leaves the remainder $1$ on division by $2$, $3$, $5$ and $7$, so for all four it is a square. (The remainder $0$ counts as a square too.) But $211$ is not a square, for $14^2=196$ and $15^2=225$. The prime $11$ finds it out. With more primes one can build a number that passes for longer. Is there one that is never found out?
     able:
       - construct for a given nonsquare a modulus with symbol $-1$, and from it a prime that unmasks the number
       - build a nonsquare that is a square modulo all primes up to a given bound
@@ -139,73 +139,20 @@ readings:
     shows:
       proofs: [nt.reciprocity.local-global-square.proof]
     leads:
-      hasse/local-solutions-fit-together: This is the first case of "solvable for every prime, so solvable". There the same is shown for $z^2=ax^2+by^2$, with another proof.
-      hasse/where-principle-fail: The product $(x^2-2)(x^2-3)(x^2-6)$ passes modulo every prime without a rational root. There one learns how such things happen with equations of higher degree.
+      hasse/local-solutions-fit-together: This is the first case of "solvable for every prime, so solvable". There one treats $z^2=ax^2+by^2$, and one must ask for more, a solution in real numbers and one modulo all powers of every prime.
+      hasse/where-principle-fail: The product $(x^2-2)(x^2-3)(x^2-6)$ passes modulo every prime, but not modulo $8$. There are equations that pass modulo every number and in the real numbers and still have no rational solution.
       remainders/when-every-clock-agrees: There $6x^2+1=5x$ had a solution modulo every number and none in integers. For $x^2=a$ this cannot happen.
     note: >-
-      The first page is a warning: of $2$, $3$ and $6$ one is a square modulo each prime. For a single number this is excluded, and the reader should feel that it needs a proof. The wrong turn is to prescribe the remainders of a prime $p$ modulo $8$ and modulo the prime factors of $a$, and to take such a prime. That there is one is Dirichlet's theorem, which is not proved here. The way out is to take any number $n$ with these remainders. If its symbol is $-1$, one of its prime factors has the symbol $-1$. The symbol that does not recognise squares does the work.
-      The proof that teaches most is the only one of the page. Do it for $a=6$ first: $n\equiv1$ modulo $8$ and $n\equiv2$ modulo $3$ give $n=17$. The picture is a table with the rows $-1,2,3,6,7,10$ and the primes as columns, with the entries $+$ and $-$. In the order of the rows the first $-$ stands under $3,3,5,7,5,7$. No row is without a $-$. Problem: x.nt.mutual.deceiver.
-
-  - id: where-the-square-root-lives
-    question: Where does the square root of a prime come from?
-    role: spine
-    answer: >-
-      From the corners of a regular polygon. With the signs of squares and nonsquares in front, the $p$-th roots of unity add up to a square root of $p$, or of $-p$ if $p$ is $3$ modulo $4$. Taking $q$-th powers moves this root by the sign of $q$ modulo $p$. By Euler's criterion it also moves it by the sign of $\pm p$ modulo $q$. So the two signs are equal.
-    opening: >-
-      In the regular pentagon $2\cos72^\circ-2\cos144^\circ=\sqrt5$. Is there such a formula for $7$? Yes, but with sines: $2\sin\frac{2\pi}7+2\sin\frac{4\pi}7-2\sin\frac{6\pi}7=\sqrt7$. Where do the signs come from, and why sines?
-    able:
-      - write the square root of $13$ as a sum of cosines
-      - prove that $5$ is a square modulo $q$ exactly if $q$ is $\pm1$ modulo $5$, by calculating in characteristic $q$
-      - say why the law has an exception and how a sign removes it
-    needs:
-      reciprocity/which-numbers-squares: Half of the nonzero classes are squares, and Euler's criterion.
-      first-rings/wrong-formula: In characteristic $q$ the $q$-th power of a sum is the sum of the $q$-th powers.
-      kill/adjoin-root: A field of characteristic $q$ can be enlarged so that it contains a root of a given polynomial.
-    helps:
-      gaussian/what-does-the-p-th-power-know: The same idea with $(1+i)^2=2i$, for the number $2$.
-      reciprocity/how-one-see-law-quadratic: The law, with a first proof.
-    atoms: [nt.reciprocity.gauss-sum-square, nt.reciprocity.reciprocity]
-    shows:
-      proofs: [nt.reciprocity.gauss-sum-square.proof, nt.reciprocity.reciprocity.proof-gauss-sums]
-      examples: [nt.mutual.eg-pentagon, nt.reciprocity.eg-three-and-seven]
-    leads:
-      frobenius/what-frobenius-element-prime: Here $\zeta\mapsto\zeta^q$ is a step in a calculation. There it is a symmetry of the field of the $p$-th roots of unity that belongs to the prime $q$, and the same calculation says what it does to a square root.
-      gauss-sums/what-gauss-jacobi-sums: The signs of squares and nonsquares are one map that respects products. There one takes all such maps.
-      cyclotomic/what-integers-cyclotomic-field: The field of the $p$-th roots of unity contains a square root of $p$ or of $-p$. There one learns which one, and that it is the only quadratic field inside.
-    note: >-
-      The wrong turn is to use cosines for $7$ with the signs $+,+,-,+,-,-$. The sum is $0$, because the terms for $t$ and $-t$ cancel. Modulo $7$ the number $-1$ is not a square. So the sum is purely imaginary and is a root of $-7$. This is also the reason for the exception in the law. Let $p^*$ be $p$ or $-p$, whichever is $1$ modulo $4$. Then $q$ is a square modulo $p$ exactly if $p^*$ is one modulo $q$, for all odd primes $q\ne p$ and without exception. The proof that teaches most is the one of the law. Do $p=5$ in full first: $g=\zeta-\zeta^2-\zeta^3+\zeta^4$ satisfies $g^2=5$, and $g^q$ is $g$ or $-g$ according to $q$ modulo $5$. This is the last digit of the second page again, and now one sees why $5$ needs no factor $4$.
-      The picture is the pentagon and the heptagon with $+$ and $-$ at the corners. Reflection in the real axis keeps the signs in the first and exchanges them in the second. For $\zeta=e^{2\pi i/p}$ the root is always $\sqrt p$ or $i\sqrt p$ and never the opposite one. This was hard for Gauss, it is quoted, and the law does not need it. For the example $3$ and $7$ use only its part on the Gauss sum: modulo $7$ the number $2$ is a cube root of $1$, and $2-4=-2$ has the square $-3$. A field with $p$-th roots of unity in characteristic $q$ is made by adjoining a root. Problem: write $\sqrt{13}$ with cosines, and decide the sign.
-
-  - id: what-a-shuffle-knows
-    question: What does a shuffle of cards know about squares?
-    role: tangent
-    answer: >-
-      Its parity. Multiplying all remainders modulo an odd number $n$ by $a$ is a shuffle, and its sign is the symbol of $a$ modulo $n$, for composite $n$ too. Dealing $mn$ cards in rows, in columns and along the diagonal gives the law for all odd coprime $m$ and $n$ at once.
-    opening: >-
-      Cut $54$ cards into two halves and interleave them perfectly, so that the top card stays on top. Is this an even or an odd permutation? Count the pairs that change their order. There are $1+2+\cdots+26=351$, an odd number. Therefore $2$ is not a square modulo $53$. What do cards know about squares?
-    able:
-      - find the sign of the multiplication by $a$ modulo $n$ in two ways
-      - decide for which decks the perfect shuffle is even
-      - explain the exponent in the law as a number of crossings
-    needs:
-      cycles/what-sign: The sign of a permutation from its cycles and from its inversions.
-      reciprocity/deciding-without-factoring: The symbol for composite moduli.
-    atoms: [nt.reciprocity.zolotarev, nt.mutual.shuffle, nt.mutual.perfect-shuffle, nt.reciprocity.jacobi]
-    shows:
-      proofs: [nt.reciprocity.zolotarev.proof, nt.mutual.shuffle.proof, nt.mutual.perfect-shuffle.proof, nt.reciprocity.jacobi.proof-dealing-cards]
-    leads:
-      cycles/how-permutation-cut-into-cycles: There the same decks are shuffled, and one asks for the lengths of the cycles. The parity is easier. It depends on the size of the deck modulo $8$ only.
-    note: >-
-      The wrong turn is to look for the squares among the cards. There is nothing to find. The $52$ cards that move form one cycle, and only its parity counts. A second trap is that a nonsquare gives one large cycle. Modulo $7$ the number $6$ gives three exchanges, and three is odd as well. Say what the symbol means now: for composite $n$ it is not "square" but "even shuffle". For $15$ the multiplication by $2$ has four cycles of even length.
-      The proof that teaches most is the dealing. The exponent $\frac{m-1}2\cdot\frac{n-1}2$, which was a riddle so far, is the parity of the number of ways to choose two rows and two columns. The picture is fifteen cards laid out three times on a table with three rows and five columns, by rows, by columns and along the diagonal, with three arrows between them and their signs. The step to composite moduli is shown for $15=3\cdot5$, with the classes in blocks. Problem: for which decks is it even to reverse the order of all cards, and for which the perfect shuffle? The answer is read from nt.mutual.perfect-shuffle and the first law.
+      The first page is a warning. Modulo each prime at least one of $2$, $3$ and $6$ is a square, so a product can deceive all primes. For a single number this is excluded, and the reader should feel that it needs a proof. The wrong turn is to prescribe the remainders of a prime $p$ modulo $8$ and modulo the prime factors of $a$, and to take such a prime. That there is one is Dirichlet's theorem, which is not proved here. The way out is to take any number $n$ with these remainders. If its symbol is $-1$, one of its prime factors has the symbol $-1$. The symbol that does not recognise squares does the work.
+      The proof that teaches most is the only one of the page. Do it for $a=6$ first: $n\equiv1$ modulo $8$ and $n\equiv2$ modulo $3$ give $n=17$. The picture is a table with the rows $-1,2,3,6,7,10$ and the odd primes as columns, with the entries $+$, $-$ and $0$. In the order of the rows the first $-$ stands under $3,3,5,7,5,7$. No row is without a $-$. Problem: x.nt.mutual.deceiver.
 
   - id: points-on-a-sphere
-    question: How many points has a circle modulo a prime?
+    question: How many points has a circle modulo an odd prime?
     role: tangent
     answer: >-
-      $p-1$ or $p+1$, as $-1$ is a square or not. The symmetries of the circle sort the points into groups of eight, with a few left over, and the count shows for which primes $2$ is a square. With $q$ coordinates and a rotation of the coordinates the same idea gives the whole law.
+      The circle $x^2+y^2=1$ has $p-1$ points if $-1$ is a square modulo $p$, and $p+1$ points if not. The symmetries of the circle sort the points into groups of eight, with a few left over, and the count shows for which primes $2$ is a square. With $q$ coordinates, a second odd prime, one lets the coordinates change places in a circle. Counting the points in rounds of $q$ gives the whole law.
     opening: >-
-      Modulo $3$ and $5$ the equation $x^2+y^2=1$ has $4$ solutions, modulo $7$ it has $8$, modulo $11$ and $13$ it has $12$, modulo $17$ it has $16$ and modulo $23$ it has $24$. The number is a multiple of $8$ exactly for $7$, $17$ and $23$. These are the primes in the list for which $2$ is a square. Is this an accident?
+      Modulo $3$ and $5$ the equation $x^2+y^2=1$ has $4$ solutions, modulo $7$ it has $8$, modulo $11$ and $13$ it has $12$, modulo $17$ it has $16$ and modulo $23$ it has $24$. The number is a multiple of $8$ exactly for $7$, $17$ and $23$. These are the primes in the list for which $2$ is a square. Is this an accident? And can one see from such a count whether one prime is a square modulo another?
     able:
       - count the solutions of $x^2+y^2=c$ modulo a prime
       - use a symmetry of prime order to get a congruence for a number of solutions
@@ -218,19 +165,50 @@ readings:
     shows:
       proofs: [nt.reciprocity.circle-count.proof, nt.reciprocity.two.proof-points-on-a-circle, nt.reciprocity.sphere-count.proof, nt.reciprocity.reciprocity.proof-points-on-a-sphere]
     leads:
-      gauss-sums/how-many-points-has-curve: The circle has a group that moves its points, and this makes counting easy. For other curves one needs sums of roots of unity.
+      gauss-sums/how-many-points-has-curve: The circle has a group that moves its points, and this makes counting easy. For most other curves there is no such group, and sums of roots of unity do the work.
       fixed-points/congruence: The step from a count to a symbol is the theorem on actions of a group of prime order.
     note: >-
       The wrong turn is "there are $p^2$ pairs and $p$ values, so $p$ pairs for each value". Modulo $7$ the value $0$ is taken once and every other value eight times. Only $0$ is different. The identity for the product of two sums of two squares shows why the others are alike. The proof that teaches most is the last one. For $p=3$ do it with numbers: with $7$ coordinates there are $702=100\cdot7+2$ points. The rotation moves the points in circles of seven, and two points stay. So $7$ is a square modulo $3$. With $5$ coordinates there are $90$ points, all of them in circles of five, and $5$ is not a square modulo $3$.
-      The picture is the grid of $7$ by $7$ points with the eight points of the circle, four on the axes and four on the diagonals. Problem: count the solutions of $x^2+y^2+z^2=1$ modulo $p$.
+      The picture is the grid of $7$ by $7$ points with the eight points of the circle, four on the axes and four on the diagonals. The count needs that every class is a sum of two squares. Prove it in two lines. The sets of all $x^2$ and of all $c-y^2$ have $\frac{p+1}2$ elements each, so they have one in common. Problem: x.nt.mutual.four-coordinates.
+
+  - id: where-the-square-root-lives
+    question: Where does the square root of a prime come from?
+    role: spine
+    answer: >-
+      From the corners of a regular polygon. Let $p$ be an odd prime. With the signs of squares and nonsquares in front, the $p$-th roots of unity add up to a square root of $p$, or of $-p$ if $p$ is $3$ modulo $4$. The same sum can be formed in a field of characteristic $q$. There the $q$-th power multiplies it by the sign of $q$ modulo $p$. By Euler's criterion the factor is also the sign of $\pm p$ modulo $q$. So the two signs are equal, and this is the law once more.
+    opening: >-
+      In the regular pentagon $2\cos72^\circ-2\cos144^\circ=\sqrt5$. Is there such a formula for the regular heptagon and $\sqrt7$? Look for the signs. This question about polygons will end with a new proof of the law, and with the reason for its exception.
+    able:
+      - write a square root of $p$ or of $-p$ as a sum over the corners of a polygon
+      - prove for an odd prime $q\ne5$, by calculating in characteristic $q$, that $5$ is a square modulo $q$ exactly if $q$ is $\pm1$ modulo $5$
+      - say why the law has an exception and how a sign removes it
+    needs:
+      reciprocity/which-numbers-squares: Half of the nonzero classes are squares, and Euler's criterion.
+      first-rings/wrong-formula: In characteristic $q$ the $q$-th power of a sum is the sum of the $q$-th powers.
+      kill/adjoin-root: A field of characteristic $q$ can be enlarged so that it contains a root of a given polynomial.
+    helps:
+      gaussian/what-does-the-p-th-power-know: The same idea with $(1+i)^2=2i$, for the number $2$.
+      reciprocity/how-one-see-law-quadratic: The law, with a first proof.
+    atoms: [nt.reciprocity.gauss-sum-square, nt.reciprocity.reciprocity]
+    shows:
+      proofs: [nt.reciprocity.gauss-sum-square.proof, nt.reciprocity.reciprocity.proof-gauss-sums]
+      examples: [nt.mutual.eg-pentagon]
+    leads:
+      frobenius/what-frobenius-element-prime: Here $\zeta\mapsto\zeta^q$ is a step in a calculation. There it is a symmetry of the field of the $p$-th roots of unity that belongs to the prime $q$, and the same calculation says what it does to a square root.
+      gauss-sums/what-gauss-jacobi-sums: The signs of squares and nonsquares are one map that respects products. There one takes all such maps.
+      cyclotomic/what-integers-cyclotomic-field: This page puts a square root of $p$ or of $-p$ into the field of the $p$-th roots of unity. There one learns that every quadratic field lies in a field of roots of unity.
+    note: >-
+      A margin note says that the corners of the polygon are the powers of $\zeta=e^{2\pi i/p}$ and that reflection in the real axis sends $\zeta$ to $\zeta^{-1}$. The wrong turn is to use cosines for $7$ with the signs $+,+,-,+,-,-$ of the classes $1$ to $6$. The sum of the cosines is $0$, because the terms for $t$ and $-t$ cancel. Modulo $7$ the number $-1$ is not a square. So the sum of the roots of unity with these signs is purely imaginary, and its square is $-7$. The sines come as the repair, $2\sin\frac{2\pi}7+2\sin\frac{4\pi}7-2\sin\frac{6\pi}7=\sqrt7$.
+      The proof that teaches most is the one of the law. Do $p=5$ in full first. With $A=\zeta+\zeta^4$ and $B=\zeta^2+\zeta^3$ we have $A+B=AB=-1$, so $g=A-B$ has the square $(A+B)^2-4AB=5$. Then stop and look back. Only $\zeta^5=1$ and $\zeta\ne1$ were used, so $\zeta$ may live elsewhere. This change of worlds is the hardest moment of the page. In the complex numbers $g^3=5g$ says nothing about signs. In characteristic $q$ the power $g^q$ is $g$ or $-g$, according to $q$ modulo $5$. An example is $\zeta=3$ modulo $11$, with $g=4$ and $4^2=16\equiv5$. The Gauss sum in nt.reciprocity.eg-three-and-seven is another, in three lines. This is the last digit of the second page again, and now one sees why $5$ needs no factor $4$. For the field adjoin to $\mathbb Z/q$ a root of $1+X+\cdots+X^{p-1}$. It is not $1$, because the value at $1$ is $p\ne0$. This is shorter than the first step of the proof in the library.
+      Let $p^*$ be $p$ or $-p$, whichever is $1$ modulo $4$. Then $q$ is a square modulo $p$ exactly if $p^*$ is one modulo $q$, for all odd primes $q\ne p$ and without exception. The exception of the law was hidden in the sign. The picture is the pentagon and the heptagon with $+$ and $-$ at the corners. The reflection keeps the signs in the first and exchanges them in the second. That the sum for $\zeta=e^{2\pi i/p}$ is always $\sqrt p$ or $i\sqrt p$ and never the opposite number is a theorem of Gauss. Quote it in one sentence, since the law does not need it. Problem: x.nt.mutual.root-thirteen. A second one is the case of $2$. With $\zeta^4=-1$ in characteristic $q$ the number $y=\zeta+\zeta^{-1}$ has the square $2$, and $y^q$ tells when $2$ is a square.
 
   - id: how-far-least-nonsquare
     question: How long can the squares go on?
     role: tangent
     answer: >-
-      As long as one likes, for suitable primes. For every $N$ there are infinitely many primes for which $1,\ldots,N$ are all squares. But never far beyond the square root of the prime: the least nonsquare is smaller than $1+\sqrt p$.
+      As long as one likes, for suitable primes. For every $N$ there are infinitely many primes for which $1,\ldots,N$ are all squares. But never far beyond the square root of the prime: for an odd prime $p$ the least nonsquare is smaller than $1+\sqrt p$.
     opening: >-
-      Modulo $71$ the numbers $1,2,3,4,5,6$ are all squares. Modulo $311$ the first ten are. A coin that shows heads ten times in a row would be suspicious. Could the squares fill the whole first half?
+      Modulo $71$ the numbers $1,2,3,4,5,6$ are all squares. Modulo $311$ the first ten are. A coin that shows heads ten times in a row would be suspicious. Can the first thousand numbers all be squares? And how soon must a nonsquare come?
     able:
       - prove a bound for the least nonsquare by one multiplication
       - construct remainders that force the first numbers to be squares
@@ -247,5 +225,52 @@ readings:
     leads:
       designs/when-may-design-exist: For a prime $p\equiv3$ modulo $4$ with $p\ge7$ the differences of nonzero squares take every nonzero value equally often. So the squares are the block of a design. The count is the one of the problem on neighbours.
     note: >-
-      The wrong turn is "half of the classes are squares, so nothing forbids them to fill the first half". For $p>3$ multiplication forbids it. Take the least nonsquare $n$ and its first multiple beyond $p$. It exceeds $p$ by less than $n$, so what is left over is a square, and the other factor must then be a nonsquare, so it is at least $n$. The proof that teaches most is this one, eight lines long. The picture is the multiples of $n$ on a line, and the first one beyond $p$ lands below $n$.
-      For the long runs compare the coin honestly. Squares behave like throws of a coin in many counts, such as the number of neighbours, but this is a likeness and not a theorem that carries over. Better bounds for the least nonsquare are known and are named without proof. Problem: x.nt.mutual.neighbours, if the first page has not used it, with $p=71$ and its $17$ pairs.
+      The wrong turn is "half of the classes are squares, so nothing forbids them to fill the first half". For $p>3$ multiplication forbids it, in one line. Then $2$ would be a square, and so would its inverse $\frac{p+1}2$, which lies outside. The page asks for more than this. Take the least nonsquare $n$ and its first multiple beyond $p$. It exceeds $p$ by less than $n$, so what is left over is a square, and the other factor must then be a nonsquare, so it is at least $n$. The proof that teaches most is this one, eight lines long. The picture is the multiples of $n$ on a line, and the first one beyond $p$ lands below $n$.
+      For the long runs compare the coin honestly. Squares behave like throws of a coin in many counts, such as the number of neighbours, but this is a likeness and not a theorem that carries over. Better bounds for the least nonsquare are known and are named without proof. Problem: x.nt.mutual.neighbours, with $p=71$ and its $17$ pairs.
+
+  - id: what-a-shuffle-knows
+    question: What does a shuffle of cards know about squares?
+    role: tangent
+    answer: >-
+      Its parity. For an odd prime $p$ and a number $a$ that $p$ does not divide, multiplying all remainders by $a$ is a shuffle. It is even exactly if $a$ is a square modulo $p$. The perfect shuffle multiplies by $2$, so counting the pairs that change their order shows when $2$ is a square.
+    opening: >-
+      Cut $54$ cards into two halves and interleave them perfectly, so that the top card stays on top. Is this an even or an odd permutation? Count the pairs that change their order. There are $1+2+\cdots+26=351$, an odd number. Therefore $2$ is not a square modulo $53$. What do cards know about squares?
+    able:
+      - find the sign of the multiplication by $a$ modulo $p$ from its cycles and from its crossings
+      - decide for which decks the perfect shuffle is even
+    needs:
+      cycles/what-sign: The sign of a permutation from its cycles and from its inversions.
+      reciprocity/which-numbers-squares: Euler's criterion.
+      division/what-powers-do: The order of a class modulo a prime divides $p-1$.
+    atoms: [nt.reciprocity.zolotarev, nt.mutual.perfect-shuffle]
+    shows:
+      proofs: [nt.reciprocity.zolotarev.proof, nt.mutual.perfect-shuffle.proof]
+    leads:
+      reciprocity/why-dealing-cards-gives-the-law: One deck gives the case of $2$. Two primes give a deck in rows and columns.
+      cycles/how-permutation-cut-into-cycles: There the same decks are shuffled, and one asks for the lengths of the cycles. The parity is easier. It depends only on the remainder of the size of the deck modulo $8$.
+    note: >-
+      The wrong turn is to look for the squares among the cards. There is nothing to find. The $52$ cards that move form one cycle, and only its parity counts. A second trap is that a nonsquare gives one large cycle. Modulo $7$ the number $6$ gives three exchanges, and three is odd as well. The proof that teaches most is Zolotarev's. All cycles on the nonzero classes have the same length, the order of $a$, and the sign is counted from this. Number the cards from $0$, so that the card $x$ goes to the place $2x$ modulo $53$.
+      The picture is a small deck of eight cards before and after the shuffle with lines between the places, and the crossings $1+2+3=6$ are counted in it. The part (c) of nt.mutual.perfect-shuffle speaks of all odd $n$. Here it is proved for primes, and the next page completes it. Problem: for which decks is it even to reverse the order of all cards, and for which the perfect shuffle? With $k$ cards the reversal has $\frac{k(k-1)}2$ crossings, so it is even for $k\equiv0,1$ modulo $4$. The shuffle of $2m$ cards has $\frac{m(m-1)}2$ crossings, so it is even for $2m\equiv0,2$ modulo $8$.
+
+  - id: why-dealing-cards-gives-the-law
+    question: Why does dealing cards give the law?
+    role: tangent
+    answer: >-
+      For odd coprime $m$ and $n$ lay out $mn$ cards by rows, by columns and along the diagonal. From one layout to the next the cards are shuffled, and the signs of the three shuffles multiply to $1$. Two of them are the symbols of $m$ modulo $n$ and of $n$ modulo $m$. The third is found by counting crossings. Primes are never needed.
+    opening: >-
+      Lay fifteen cards on a table with three rows and five columns, once row by row and once column by column. Which pairs of cards change their order? One must choose two rows and two columns, and for each choice there is one pair. So there are $3\cdot10=30$ pairs, an even number. This number contains the exponent in the law for $3$ and $5$. How do the symbols come in?
+    able:
+      - explain the parity of the exponent in the law by counting crossings
+      - find the sign of the multiplication by $a$ modulo a composite odd number
+    needs:
+      reciprocity/what-a-shuffle-knows: The sign of the multiplication by $a$ modulo a prime.
+      reciprocity/deciding-without-factoring: The symbol for composite moduli.
+      division/what-remainders-keep: Two remainders for coprime moduli belong to exactly one class modulo the product. This is the layout along the diagonal.
+    atoms: [nt.mutual.shuffle, nt.reciprocity.jacobi]
+    shows:
+      proofs: [nt.mutual.shuffle.proof, nt.reciprocity.jacobi.proof-dealing-cards]
+    leads:
+      index/index-two: The even permutations have index two, and so have the numbers with symbol $1$ among the units, if some unit has the symbol $-1$. That a product of two odd shuffles is even is the same rule.
+    note: >-
+      Do $3$ and $5$ first. For them the sign of a multiplication is known from the page before. The wrong turn is "for composite numbers the symbol does not mean square, so the cards know nothing". The symbol means "even shuffle" for every odd modulus. For $15$ the multiplication by $2$ has four cycles of even length on the nonzero classes. So it is even, although $2$ is not a square modulo $15$.
+      The proof that teaches most is the dealing. The exponent $\frac{m-1}2\cdot\frac{n-1}2$, which was a riddle so far, has the same parity as the number of ways to choose two rows and two columns. The step that no earlier page gives is the first one of nt.mutual.shuffle.proof. Multiplication modulo $pm$ moves blocks of cards, and inside each block it multiplies and then turns the block by some places. Turning an odd number of cards by one place is an even permutation, and so is turning by any number of places. Show it for $15=3\cdot5$. The picture is the fifteen cards laid out three times, with three arrows between the layouts and their signs. Problem: do the three layouts for $m=3$ and $n=7$ by hand and find the three signs. The two symbols are opposite, and the number of crossings is $3\cdot21=63$.

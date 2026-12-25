@@ -1,0 +1,24 @@
+id: x.nt.mutual.four-coordinates
+kind: problem
+cluster: nt-mutual
+status: draft
+title: A sphere with four coordinates
+gist: Count the solutions of the equation in which four squares modulo a prime add up to one.
+body: |-
+  Let $p$ be an odd prime. Find the number of quadruples $(x,y,z,w)$ of classes modulo $p$ with
+  $$x^2+y^2+z^2+w^2=1.$$
+  On a circle the number depends on whether $-1$ is a square. Does it here?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.circle-count
+  capability: apply
+  reason: It counts the pairs whose squares have a given sum.
+exercises:
+- atom: nt.reciprocity.circle-count
+  capability: apply
+cue: named
+difficulty:
+- length

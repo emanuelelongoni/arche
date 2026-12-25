@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* We have $\bigl(\frac{-1}n\bigr)=(-1)^{(n-1)/2}$. By [[nt.mutual.shuffle]] the symbol is the sign of $x\mapsto-x$. This permutation fixes the class $0$ and exchanges the members of the $\frac{n-1}2$ pairs $\{x,-x\}$ with $x\ne0$. The two members are different because $n$ is odd.
 
-  *Step 2.* We have $\bigl(\frac2n\bigr)=(-1)^{(n^2-1)/8}$. This is part (c) of [[nt.mutual.perfect-shuffle]].
+  *Step 2.* We have $\bigl(\frac2n\bigr)=(-1)^{(n^2-1)/8}$. This is part (c) of [[nt.mutual.perfect-shuffle]]. For $n=8k\pm1$ the exponent is $8k^2\pm2k$, which is even, and for $n=8k\pm3$ it is $8k^2\pm6k+1$, which is odd.
 
   *Step 3.* Let $m$ and $n$ be coprime, and let $X$ be the set of places $(i,j)$ with $0\le i<m$ and $0\le j<n$. Then the rules $R(i,j)=ni+j$ and $C(i,j)=i+mj$ and the rule $D(i,j)\equiv i\pmod m$, $D(i,j)\equiv j\pmod n$ define bijections from $X$ to $\{0,\ldots,mn-1\}$. The first two are division with remainder, and the third is [[grp.products.crt-congruences]].
 
@@ -41,6 +41,10 @@ requires:
 - atom: grp.permutations.sign-formulas
   capability: apply
   reason: The sign is minus one to the number of inversions.
+relations:
+- relation: generalises
+  target: nt.reciprocity.reciprocity.proof-dealing-cards
+  reason: The same three layouts are used there for two primes.
 parts:
 - id: idea
   title: The idea

@@ -1,0 +1,24 @@
+id: x.nt.mutual.root-thirteen
+kind: problem
+cluster: nt-mutual
+status: draft
+title: The square root of thirteen from cosines
+gist: Write the square root of thirteen as a sum of cosines of multiples of one angle, and decide the sign.
+body: |-
+  Let $C_k=\cos\frac{2\pi k}{13}$. Find signs $\varepsilon_1,\ldots,\varepsilon_6\in\{1,-1\}$ with
+  $$\sqrt{13}=2(\varepsilon_1C_1+\varepsilon_2C_2+\cdots+\varepsilon_6C_6),$$
+  and prove the equation. Which classes modulo $13$ are squares? Decide the sign of the sum without a calculator.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.gauss-sum-square
+  capability: apply
+  reason: It gives the square of the sum with signs.
+exercises:
+- atom: nt.reciprocity.gauss-sum-square
+  capability: apply
+cue: hinted
+difficulty:
+- length

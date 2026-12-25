@@ -1,0 +1,49 @@
+id: x.nt.mutual.four-coordinates.solution
+kind: solution
+cluster: nt-mutual
+status: draft
+title: Two circles whose values add up to one
+gist: Split the four squares into two pairs and sum over the value of the first pair, and the dependence on minus
+  one disappears.
+body: |-
+  *The answer*
+
+  There are $p^3-p$ solutions, for every odd prime $p$. The number does not depend on whether $-1$ is a square.
+
+  *The argument*
+
+  Let $\varepsilon=\bigl(\frac{-1}p\bigr)$, and let $N(c)$ be the number of pairs $(x,y)$ with $x^2+y^2=c$. By [[nt.reciprocity.circle-count]] $N(0)=p+(p-1)\varepsilon$ and $N(c)=p-\varepsilon$ for $c\ne0$.
+
+  *Step 1.* The number of solutions is $\sum_cN(c)N(1-c)$. Here $c$ is the value of $x^2+y^2$, and then $z^2+w^2$ must be $1-c$.
+
+  *Step 2.* The sum is $p^3-p$. The two classes $c=0$ and $c=1$ give $N(0)N(1)$ each. The other $p-2$ classes give $(p-\varepsilon)^2$ each. So the sum is
+  $$(p-\varepsilon)\bigl(2p+2(p-1)\varepsilon+(p-2)(p-\varepsilon)\bigr)=(p-\varepsilon)(p^2+p\varepsilon)=p(p^2-\varepsilon^2)=p(p^2-1).\ \blacksquare$$
+
+  *Remarks*
+
+  For $p=3$ there are $24$ solutions. Eight of them have one entry $\pm1$ and three entries $0$, and sixteen have four entries $\pm1$, since $4=1$ modulo $3$. There are also exactly $p^3-p$ matrices with two rows, two columns and the determinant $1$ over $\mathbb Z/p$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.mutual.four-coordinates
+requires:
+- atom: nt.reciprocity.circle-count
+  capability: apply
+  reason: It counts the pairs whose squares have a given sum.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number of solutions is $\sum_cN(c)N(1-c)$.
+  title: A sum over the value of the first pair
+- id: s2
+  output: The sum is $p^3-p$.
+  title: The value of the sum
+  after:
+  - s1

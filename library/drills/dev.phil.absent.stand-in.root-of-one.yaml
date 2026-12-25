@@ -1,0 +1,145 @@
+owner: dev.phil.absent.stand-in.root-of-one
+piles:
+- name: chair
+  title: What stands there?
+  show: 3
+  place: after the passage from Frege on the positive square root of 2
+  note: '*First count.* How many things have the property? If it is one, the answer is this one. If it is none or several,
+    look up what was agreed, and do not expect it to have the property.'
+  items:
+  - id: dev.phil.absent.stand-in.root-of-one/look-up
+    marks: {purpose: read-an-agreement, capability: read, about: [logic.descriptions.stand-in], needs: [], world: whole
+        numbers, load: 1, belief: 'If there are several, one of them is meant.'}
+    form: numbers
+    question: For a property of whole numbers let $e$ give the only number that has it, if there is exactly one. If no number
+      has it, or more than one, $e$ gives $10$. Which number does $e$ give for each property of $x$?
+    rows:
+    - $x + 7 = 4$
+    - $x \cdot x = 9$
+    - $x \cdot x = 0$
+    - $x + x = 5$
+    answer:
+    - -3
+    - 10
+    - 0
+    - 10
+    explanation: Only $-3$ gives $4$ when $7$ is added. Both $3$ and $-3$ have the square $9$, so here the agreed value
+      stands in. It does not solve the equation. Only $0$ has the square $0$. And $x + x$ is even, so no whole number gives
+      $5$, and $10$ stands in again.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RootOfOne.lean
+      declaration: Arche.Drills.Items.RootOfOne.look_up
+      scope: To be written.
+  - id: dev.phil.absent.stand-in.root-of-one/what-is-certain
+    marks: {purpose: what-an-agreement-settles, capability: apply, about: [logic.descriptions.stand-ins, logic.descriptions.false-is-itself],
+      needs: [], world: any set, load: 2, belief: 'Where nothing is described, nothing at all is certain.'}
+    form: choice
+    many: true
+    question: A choice of stand-ins $e$ gives every property $F$ of the elements of a set $M$ an element $e(F)$ of $M$.
+      If exactly one element is $F$, then $e(F)$ is this one, and nothing else is demanded. Now let $F$ be a property that
+      no element of $M$ has, and $G$ a property that some elements have and others do not. What is certain, whatever $e$
+      is?
+    options:
+    - $e(F)$ is $G$, or $e(F)$ is not $G$.
+    - $e(F)$ is $G$.
+    - $e(F)$ is not $F$.
+    - $e(F)$ is not $G$.
+    notes:
+    - ''
+    - Could somebody have agreed on an element that is not $G$?
+    - ''
+    - Could somebody have agreed on an element that is $G$?
+    answer:
+    - 0
+    - 2
+    explanation: Each element is $G$ or is not $G$, and $e(F)$ is an element. So the first is certain. The third is certain
+      because no element at all is $F$. Whether $e(F)$ is $G$ depends on the element that was agreed on, and one can agree
+      on one that is $G$ or on one that is not.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RootOfOne.lean
+      declaration: Arche.Drills.Items.RootOfOne.what_is_certain
+      scope: To be written.
+  - id: dev.phil.absent.stand-in.root-of-one/surely-itself
+    marks: {purpose: what-an-agreement-settles, capability: apply, about: [logic.descriptions.false-is-itself], needs: [],
+      world: whole numbers, load: 2, belief: 'If some number has the property, the stand-in has it.'}
+    form: choice
+    many: true
+    question: A choice of stand-ins $e$ gives every property $F$ of whole numbers a whole number $e(F)$. If exactly one
+      number is $F$, then $e(F)$ is this one, and nothing else is demanded. For which properties of $x$ is it certain that
+      $e(F)$ has the property, whatever $e$ is?
+    options:
+    - $x + x = 6$
+    - $x \cdot x = 4$
+    - $x \cdot 0 = 0$
+    - $x + 1 = x$
+    notes:
+    - ''
+    - Two numbers have it. Which one must $e$ choose?
+    - ''
+    - Does any number have it?
+    answer:
+    - 0
+    - 2
+    explanation: Only $3$ gives $6$ when it is doubled, so $e(F) = 3$. That $x \cdot 0 = 0$ holds for every whole number,
+      so it holds for the one that stands in. The numbers $2$ and $-2$ have the square $4$, but somebody may have agreed
+      on $7$. And no number is equal to its successor, so the stand-in is not either.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RootOfOne.lean
+      declaration: Arche.Drills.Items.RootOfOne.surely_itself
+      scope: To be written.
+- name: condition
+  title: Where is the condition needed?
+  show: 2
+  place: after "if exactly one thing is F, then the F is F"
+  note: '*Which rule is used?* With an agreement you may write everything down. Ask at each line which rule leads to it,
+    and whether this rule holds for the agreed value too.'
+  items:
+  - id: dev.phil.absent.stand-in.root-of-one/cut-off
+    marks: {purpose: calculate-with-an-agreement, capability: apply, about: [logic.descriptions.stand-in], needs: [], world: natural
+        numbers, load: 1, belief: Adding what was taken away gives the old number back.}
+    form: numbers
+    question: For natural numbers let $a - b$ be the usual difference if $a \ge b$, and $0$ if $a < b$. What do these three
+      give?
+    rows:
+    - $(5 - 3) + 3$
+    - $(2 - 3) + 3$
+    - $(2 + 3) - 3$
+    answer:
+    - 5
+    - 3
+    - 2
+    explanation: In the first, $5 - 3 = 2$, and adding $3$ gives $5$ again. In the second, $2 - 3 = 0$, and adding $3$ gives
+      $3$ and not $2$. In the third, $2 + 3 = 5$, and $5 - 3 = 2$. So $(a - b) + b = a$ needs the condition $a \ge b$, and
+      $(a + b) - b = a$ needs none.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RootOfOne.lean
+      declaration: Arche.Drills.Items.RootOfOne.cut_off
+      scope: To be written.
+  - id: dev.phil.absent.stand-in.root-of-one/first-wrong-step
+    marks: {purpose: find-the-condition, capability: apply, about: [logic.descriptions.stand-in], needs: [], world: square
+        roots, load: 2, belief: The first step is already forbidden.}
+    form: choice
+    question: For a negative number $x$ let $\sqrt x$ be $0$, and for the others the usual root. Somebody proves that $0
+      = -4$. Which step is wrong?
+    options:
+    - $\sqrt{-4} = 0$, by the agreement.
+    - So $\sqrt{-4} \cdot \sqrt{-4} = 0$.
+    - And $\sqrt{-4} \cdot \sqrt{-4} = -4$, because $\sqrt x \cdot \sqrt x = x$.
+    - So $0 = -4$, because both are equal to the same number.
+    notes:
+    - It looks strange, but it is what was agreed.
+    - Put in $0$ for the root.
+    - ''
+    - If the steps before were right, would this follow?
+    answer: 2
+    explanation: By the agreement $\sqrt{-4} = 0$, and $0 \cdot 0 = 0$. The rule $\sqrt x \cdot \sqrt x = x$ is true for
+      $x \ge 0$ only. For $x = -4$ the left side is $0$. From the first three steps the last would follow.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RootOfOne.lean
+      declaration: Arche.Drills.Items.RootOfOne.first_wrong_step
+      scope: To be written.

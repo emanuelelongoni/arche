@@ -1,0 +1,30 @@
+id: prob.independence.prime-chances
+kind: statement
+cluster: prob-independence
+status: draft
+title: Which chances can the primes have?
+gist: A random whole number can be divisible by the primes independently exactly if the chances of the primes have
+  a finite sum, so the chance 1/p for every prime p is impossible.
+body: |-
+  Let $P$ be a probability on the set of positive integers, that is, weights $P(n)\ge0$ with the sum $1$. For each prime number $p$ let $c_p$ be the chance that $p$ divides the number.
+
+  (a) If the events "$p$ divides the number", for all prime numbers $p$, are independent, then $\sum_pc_p$ is finite.
+
+  (b) If these events are independent, then it is impossible that $c_p=\frac1p$ for all prime numbers $p$.
+
+  (c) Conversely, let numbers $c_p$ with $0\le c_p<1$ be given for all prime numbers $p$, with $\sum_pc_p$ finite. Then there is a probability on the positive integers for which the exponents $v_p$ of all prime numbers are independent, with $P(v_p=k)=(1-c_p)\,c_p^{\,k}$ for $k\ge0$, where $0^0=1$. In particular $p$ divides the number with the chance $c_p$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.definition
+  capability: read
+  reason: Infinitely many events are independent if any finitely many of them are.
+- atom: nt.division.exponents
+  capability: read
+  reason: A positive integer is known from the exponents of its prime factors.
+relations:
+- relation: generalises
+  target: prob.independence.zeta
+  reason: The weights $n^{-s}$ belong to the chances $c_p=p^{-s}$.

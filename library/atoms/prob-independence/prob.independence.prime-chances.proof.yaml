@@ -1,0 +1,82 @@
+id: prob.independence.prime-chances.proof
+kind: proof
+cluster: prob-independence
+status: draft
+title: Multiply the chances that no large prime divides the number
+gist: The chance of one number is at most the chance that no larger prime divides it, and the given weights lose
+  nothing in the limit.
+body: |-
+  *The idea*
+
+  A number is not divisible by any prime above it. If large primes are likely enough to divide, this has the chance zero.
+
+  *The argument*
+
+  *Step 1.* Let the events be independent. For a positive integer $n$ and every $x>n$ we have $P(n)\le\prod_{n<p\le x}(1-c_p)$, where $p$ runs through prime numbers. No prime $p>n$ divides $n$. So $P(n)$ is at most the chance that none of the primes $p$ with $n<p\le x$ divides the number. The events "$p$ does not divide the number" are independent too, so this chance is the product.
+
+  *Step 2.* Part (a) holds. We have $1-c\le e^{-c}$ for every real number $c$. Hence $P(n)\le\exp\bigl(-\sum_{n<p\le x}c_p\bigr)$. If $\sum_pc_p$ were infinite, the right side would tend to $0$ for $x\to\infty$, for each $n$. So all $P(n)$ would be $0$, but their sum is $1$.
+
+  *Step 3.* Part (b) holds. Let $c_p=\frac1p$ for all $p$. For every integer $m\ge1$
+  $$\prod_{p\le m}\Bigl(1-\frac1p\Bigr)^{-1}=\prod_{p\le m}\Bigl(1+\frac1p+\frac1{p^2}+\cdots\Bigr)\ge1+\frac12+\cdots+\frac1m,$$
+  because the product of the finitely many series contains $\frac1k$ for each $k\le m$, all of whose prime factors are at most $m$. The right side grows without bound. So the product of the numbers $1-\frac1p$ over $p\le m$ tends to $0$ for $m\to\infty$. For a fixed $n$ the product over $n<p\le m$ differs from it by the positive factor $\prod_{p\le n}(1-\frac1p)^{-1}$, which does not depend on $m$. So it tends to $0$ too. By the first step $P(n)=0$ for every $n$, but the sum of all $P(n)$ is $1$.
+
+  *Step 4.* In (c) the numbers $P(n)=C\prod_{p\mid n}c_p^{\,v_p(n)}$ with $C=\prod_p(1-c_p)$ are weights with the sum $1$. For real numbers $a_1,\ldots,a_j$ between $0$ and $1$ we have $\prod(1-a_i)\ge1-\sum a_i$, by induction on $j$. For an integer $x$ let $R_x$ be the product of the numbers $1-c_p$ over all $p>x$, that is, the limit of the decreasing finite products. Then $1\ge R_x\ge1-\sum_{p>x}c_p$. So $R_x\to1$ for $x\to\infty$. In particular $R_x>0$ for some $x$, and $C=R_x\prod_{p\le x}(1-c_p)>0$. The numbers whose prime factors are all at most $x$ correspond to the lists of exponents for the primes $p\le x$. So the sum of their weights is
+  $$C\prod_{p\le x}\sum_{k\ge0}c_p^{\,k}=C\prod_{p\le x}\frac1{1-c_p}=R_x.$$
+  Each positive integer is among them if $x$ is large. For $x\to\infty$ the sum of all weights is therefore $\lim R_x=1$.
+
+  *Step 5.* For these weights the exponents are independent and have the given laws. Let $F$ be a finite set of prime numbers, and let $k_p\ge0$ be given for $p\in F$. Let $x$ be at least as large as all $p\in F$. As in the fourth step, the sum of the weights of all numbers with $v_p(n)=k_p$ for $p\in F$, whose prime factors are at most $x$, is
+  $$C\prod_{p\in F}c_p^{\,k_p}\prod_{p\le x,\ p\notin F}\frac1{1-c_p}=R_x\prod_{p\in F}(1-c_p)\,c_p^{\,k_p}.$$
+  For $x\to\infty$ this gives $P(v_p=k_p\text{ for }p\in F)=\prod_{p\in F}(1-c_p)\,c_p^{\,k_p}$. With a single prime in $F$ this is the law of $v_p$, so the general formula says that the exponents are independent. Finally $p$ divides the number with the chance $1-P(v_p=0)=c_p$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.independence.prime-chances
+requires:
+- atom: prob.independence.definition
+  capability: apply
+  reason: The chance that none of finitely many independent events happens is a product.
+- atom: nt.division.exponents
+  capability: apply
+  reason: Numbers whose prime factors lie in a finite set correspond to lists of exponents.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let the events be independent.
+  title: The chance of one number is at most a product
+- id: s2
+  output: Part (a) holds.
+  title: Part (a)
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s1
+- id: s4
+  output: In (c) the numbers $P(n)=C\prod_{p\mid n}c_p^{\,v_p(n)}$ with $C=\prod_p(1-c_p)$ are weights with the
+    sum $1$.
+  title: The weights for part (c)
+- id: s5
+  output: For these weights the exponents are independent and have the given laws.
+  title: The exponents
+  after:
+  - s4
+hypotheses:
+- hypothesis: The events are independent
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The sum of the chances is finite
+  used_in:
+  - s4
+  - s5
+- hypothesis: Each chance is less than one in (c)
+  used_in:
+  - s4

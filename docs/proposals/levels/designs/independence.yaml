@@ -12,15 +12,14 @@ readings:
     answer: >-
       It removes the outcomes that would not have produced this news, and enlarges the weights of all others by the same factor. If it was partly chance which news one would hear, this chance belongs to the outcomes too. So two pieces of news can say the same about the world and still change chances differently, because they come about in different ways.
     opening: >-
-      A prize lies behind one of three doors. You choose door 1. The host opens door 3, which is empty, and lets you change to door 2. Yesterday's host knew where the prize was. Today's host opened one of the two other doors at random, and it happened to be empty. You see the same empty room on both days. Is your first choice worth the same on both days?
+      A prize lies behind one of three doors. You choose door 1. The host opens door 3, which is empty, and lets you change to door 2. Yesterday's host knew where the prize was and always opened an empty one of the two other doors, tossing a coin if both were empty. Today's host opened one of the two other doors at random, and it happened to be empty. You see the same empty room on both days. Is the chance that the prize is behind your door the same on both days?
     able:
       - list the outcomes behind a piece of news, including the choices of the person who tells it, and calculate the new chances
       - calculate the chance of a cause from the chances of its effects
       - find out why a comparison turns round when groups are put together, and say which question each of the two tables answers
     needs:
       chance-means/when-equally-likely: Outcomes, their weights, and events.
-    helps:
-      chance-means/whose-average: The average over all children is an average of the averages in the buses, weighted by the numbers of children. Averages over cases are put together in the same way here.
+      chance-means/whose-average: The expectation. The average over all children is an average of the averages in the buses, weighted by the numbers of children. Averages over cases are put together in the same way here.
     atoms: [prob.independence.conditioning, prob.finite.bayes]
     shows:
       terms: [prob.independence.definition]
@@ -28,12 +27,12 @@ readings:
       examples: [prob.finite.eg-rare-disease, prob.finite.false-simpson.witness]
       refutes: [prob.finite.false-simpson]
     leads:
-      statistics/what-should-one-believe-after: There the causes are the possible laws of a sample, and the sample is the news. The formula is the same, with a density in place of the weights of the causes.
+      statistics/what-should-one-believe-after: There the causes are the possible laws of a sample, and the sample is the news. The formula is the same. If the possible laws form a continuous family, an integral takes the place of the sum over the causes.
       independence/when-does-one-say-nothing: News can leave a chance as it was. When does this happen for every question that one can ask about a second observation?
     note: >-
       The host leads the page. The wrong turn is to take "door 3 is empty" as the news on both days. This gives $\frac12$ for each door on both days. It breaks when the reader lists the outcomes as pairs, the place of the prize and the door that is opened. The news is "the host opened door 3, and it was empty". The first host opens door 3 with the chance $\frac12$ if the prize is behind door 1, and with the chance $1$ if it is behind door 2, so door 2
       gets $\frac23$. For the second host both chances are $\frac12$, and the doors 1 and 2 stay equal. Work this out with x.prob.finite.three-doors after the theorem, and not before. The proof that teaches most is part (a) of prob.independence.conditioning.proof: the formula for conditional chances is not a convention, it is the only way to keep the proportions among the outcomes that are left. Of the definition only conditional chances and expectations belong here, and
-      independence waits for the next page. The picture is a rectangle with a column for each place of the prize and a row for each door that is opened. The news keeps one row, which is then enlarged to weight one. In the table of the two treatments use the weighted mean of part (b) and ask who chose the weights. Do not say that the total table is always the wrong one. Close with x.prob.independence.two-children, where three answers belong to three ways of learning about a girl.
+      independence waits for the next page. The picture is a rectangle with a column for each place of the prize and a row for each door that is opened. The news keeps the cells of the row "door 3" in which that door is empty, and enlarges them to weight one together. For yesterday's host the third cell of this row has the weight zero. For today's host it has weight, and it is cut out. In the table of the two treatments use the weighted mean of part (b) and ask who chose the weights. Do not say that the total table is always the wrong one. Close with x.prob.independence.two-children, where three answers belong to three ways of learning about a girl.
 
   - id: when-does-one-say-nothing
     question: When does one observation say nothing about another?
@@ -41,7 +40,7 @@ readings:
     answer: >-
       When all columns of the rectangle that carry weight are divided in the same proportions. This is the same as saying that the weight of each pair is the product of two weights, and also that the average of a product is the product of the averages, for all bounded functions of the two observations. It does not mean that they have no common cause, and events that exclude each other are the opposite of independent, unless one of them has the chance zero.
     opening: >-
-      A red and a white die are thrown. A friend looks at both and tells you that the sum is $6$. Now you know something about the red die, since it does not show $6$. Next time the friend says that the sum is $7$. What do you know about the red die now?
+      A red and a white die are thrown. A friend looks at both and tells you that the sum is $6$. Now you know something about the red die, since it does not show $6$. Next time the friend says that the sum is $7$. Which numbers of the red die have become more likely now, and which less?
     able:
       - decide from a table of weights whether two observations are independent, with each of the four tests
       - find independent events that come from the same throw, and dependent ones that have nothing to do with each other at first sight
@@ -65,7 +64,7 @@ readings:
     note: >-
       The wrong turn is that the red die helped to make the sum, so the sum must know something of it. It is right for the sum $6$ and breaks for the sum $7$, where each number on the red die is completed by exactly one number on the white one. The reader finds the reason by asking what happens if a die is loaded: only the white one has to be fair. The proof that teaches most is (c) to (a) in prob.independence.product.proof, one sum over a rectangle. The four conditions belong to four habits: weights, columns,
       corners of a small rectangle, averages. The picture is the rectangle itself, once with columns divided alike, so that horizontal lines go through, and once with steps. For false-disjoint draw two events that exclude each other in the rectangle and ask where the second one is in the columns of the first. The subgroups are the second example and not a new idea. Say in the margin what a subgroup is, and that readers without groups can take the numbers $0,\ldots,n-1$ with addition modulo $n$ and the multiples of two divisors $a$ and $b$ of $n$. They are
-      independent exactly if $a$ and $b$ have no common divisor except $1$. Close with x.prob.independence.prime-many. A die with a prime number of sides has no independent events except the trivial ones.
+      independent exactly if $a$ and $b$ have no common divisor except $1$. Close with x.prob.independence.prime-many. On a fair die with a prime number of sides, two events are independent only if one of them is impossible or certain. Of the subgroups prove part (a) on the page. For part (b) work out the multiples of $a$ and $b$ and quote the general case, which needs a rule about indices of subgroups.
 
   - id: why-may-expectations-always-added
     question: Why may expectations always be added?
@@ -73,15 +72,16 @@ readings:
     answer: >-
       Because a sum is taken outcome by outcome. Each variable is averaged for itself, and nobody asks how the two are laid on the rectangle together. Among functions of two variables with finitely many values this holds only for those of the form $a(x)+b(y)$. For a product one needs to know more, and independence is enough.
     opening: >-
-      Ten guests leave their hats at the door, and at the end each gets a hat at random. Some may get their own. Now let there be ten million guests. How many of them get their own hat on average?
+      Ten guests leave their hats at the door, and at the end the hats are handed out at random, all orders being equally likely. Some may get their own. Now let there be ten million guests. How many of them get their own hat on average?
     able:
       - find an expected number by counting with variables that are $0$ or $1$, also if these depend on each other
       - decide whether an average can be calculated from the laws of the single variables alone, and give two joint laws that show that it cannot
-      - calculate the variance of a sum, and say which pairs have to be independent for it
+      - calculate the variance of a sum from the single variances, and say which independence is enough for this
     needs:
       chance-means/whose-average: The expectation on finitely many outcomes, as a sum over the outcomes.
-      chance-means/can-fair-bets-be-unfair: The mean of a waiting time, as a sum of chances, for collecting pictures.
       independence/when-does-one-say-nothing: Independence, and why the average of a product is then the product of the averages.
+    helps:
+      chance-means/can-fair-bets-be-unfair: The mean of a waiting time as a sum of chances, for collecting pictures. The page recalls it in a line.
     atoms: [prob.finite.expectation, prob.finite.fixed-points, prob.finite.coupons, prob.independence.only-sums]
     shows:
       proofs: [prob.finite.expectation.proof, prob.finite.fixed-points.proof, prob.finite.coupons.proof-by-stages, prob.independence.only-sums.proof]
@@ -91,15 +91,15 @@ readings:
       chance-exists/what-average-guarantee: If the average of a number is $m$, then some outcome gives at least $m$. So an average that was calculated by adding proves that an object exists, without showing it.
     note: >-
       The wrong turn is that the chances $\frac1n$ may not be added, because the hats know of each other: if all guests but one have their own hat, the last one has it too. The observation is true. It breaks as an objection when the reader writes the table for three guests, with a row for each of the six orders and a column for each guest, and adds it once by rows and once by columns. This table is the picture, and the reader has met counting in two ways before. The proof that teaches most is the one of prob.independence.only-sums, where moving a little weight round the four corners of a small
-      rectangle leaves both laws as they were. It says why the rule for sums is a rule for nothing else. The product of two variables is the first example that needs more. The variance of the number of right hats is $1$ too for $n\ge2$, although the hats are not independent; do it by the pairs. The coupons may be folded: there the waiting times for the next new picture are added, and their means are known from the page on fair bets. Close with x.prob.independence.records. Records are independent and neighbouring peaks are not, and the averages do not care.
+      rectangle leaves both laws as they were. It says why the rule for sums is a rule for nothing else. The product of two variables is the first example that needs more. The variance of the number of right hats is $1$ too for $n\ge2$, although the hats are not independent; do it by the pairs. The coupons may be folded. Their proof adds up, for each number of kinds, how long one has this number on average. It is the same idea in time: a long wait is a sum of waits, and each is averaged for itself. Close with x.prob.independence.records. Records are independent and neighbouring peaks are not, and the averages do not care.
 
   - id: are-pairs-enough
     question: Is it enough to look at pairs?
     role: spine
     answer: >-
-      For variances it is, and for most other questions it is not. Two tosses and the question whether they agree are independent in pairs, but any two of them determine the third. Full independence of $n$ variables that are not constant needs at least $2^n$ outcomes. Independence in pairs needs at least $n+1$, and this many are enough whenever $n+1$ is a power of two.
+      For variances it is, and for most other questions it is not. Two tosses and the question whether they agree are independent in pairs, but any two of them determine the third. Full independence of $n$ variables, none of which takes one value with the chance one, needs at least $2^n$ outcomes. Independence in pairs needs at least $n+1$, and this many are enough whenever $n+1$ is a power of two.
     opening: >-
-      Toss a fair coin ten times. From these ten tosses one can make $1023$ quantities, each of them zero or one with the chance one half, such that no two of them say anything about each other. How can ten tosses contain so much chance?
+      Toss two fair coins. A lamp lights if they show the same side. The first coin tells you nothing about the lamp, and neither does the second. What do both together tell you? Now toss ten coins. How many questions with the answers yes and no can you ask about them, each with the chance one half for yes, so that no answer says anything about any other single answer? More than ten?
     able:
       - build many variables that are independent in pairs from a few tosses
       - show that a family is not independent although all its pairs are
@@ -108,7 +108,8 @@ readings:
     needs:
       independence/when-does-one-say-nothing: The four tests for two variables.
       independence/why-may-expectations-always-added: The average of a product of independent variables, and the variance of a sum.
-      dimension/how-one-basis-exchanged-for: In a space spanned by $m$ vectors no more than $m$ are linearly independent. The functions on $m$ outcomes form such a space.
+    helps:
+      dimension/how-one-basis-exchanged-for: In a space spanned by $m$ vectors no more than $m$ are linearly independent. The page recalls this for lists of $m$ numbers, and says that the word independent has another meaning there.
     atoms: [prob.independence.room, prob.independence.blocks]
     shows:
       terms: [prob.independence.definition]
@@ -116,14 +117,14 @@ readings:
       examples: [prob.finite.false-pairwise.witness]
       refutes: [prob.finite.false-pairwise]
     leaves:
-      prob.finite.birthday: The exact chance that all birthdays are different, with bounds. It is a good drill after the closing problem, which only needs the average number of pairs.
+      prob.finite.birthday: The exact chance that all birthdays are different, with bounds. It is a good drill after the closing problem, which needs only the mean and the variance of the number of pairs.
     leads:
       chance-exists/what-average-guarantee: To cut a graph with $n$ points so that at least half of its edges are cut, one needs points on random sides that are independent in pairs, and nothing more. So by the construction here one has to try at most $2n$ ways to cut, and one of them is good enough. This is a proof that turns chance into a list.
       averages-settle/what-variance-promise: The variance of an average of $n$ variables with the same variance is divided by $n$, already if they are independent in pairs. What does this promise about the average itself?
     note: >-
-      The wrong turn is "no two of them say anything about each other, so none of them says anything". It breaks at the smallest case: two tosses, and whether they agree. Start there, before the $1023$. The variables are the parities of the numbers of heads in the $1023$ nonempty sets of tosses. The answer to the opening is that ten tosses contain little, and pairs do not see it: the $1024$ outcomes are just enough for (b) and far too few for (a), which would need $2^{1023}$. The proof that teaches most is part (b) in
-      prob.independence.room.proof, where variables that are independent in pairs become vectors at right angles, together with the constant one. Say what the inner product is, the average of the product, and recall in the margin why vectors at right angles, none of which has the length zero, are linearly independent. The picture is a cube for three variables. All its eight corners carry weight if the three are independent, and four corners, no two of them joined by an edge, are enough for the pairs.
-      The test in prob.independence.blocks is shown as the safe way to full independence, one variable at a time, and its part (b) is quoted on the last page. Close with x.prob.independence.shared-birthdays, where all pairs are independent, three of them are not, and the average is $0.69$.
+      The wrong turn is "no two of them say anything about each other, so none of them says anything". It breaks at the lamp of the opening. For ten coins the answer is $1023$, one question for each nonempty set of coins: is the number of heads in this set odd? For the independence of two such questions the page needs only one sentence. Turn over a coin that belongs to one of the two sets and not to the other. This pairs the outcomes, changes one answer and leaves the other alone. So many questions can be asked although ten tosses contain little, because pairs do not see it. The $1024$ outcomes are just enough for (b) and far too few for (a), which would need $2^{1023}$. The proof that teaches most is part (b) in
+      prob.independence.room.proof, where variables that are independent in pairs become vectors at right angles after the mean is subtracted from each, and the constant one is at right angles to them too. Say what the inner product is, the average of the product, and recall in the margin why vectors at right angles, none of which has the length zero, are linearly independent. The picture is a cube for three variables. All its eight corners carry weight if the three are independent, and four corners, no two of them joined by an edge, are enough for the pairs. Beside it put the table with four rows and four columns of signs, for the constant and the three parities of two tosses, and let the reader check that its rows are at right angles.
+      The test in prob.independence.blocks is shown as the safe way to full independence, one variable at a time. Its example is the parity of the first coin, of the first two, of the first three, and so on. Each contains a new coin, so all of them together are independent, in contrast to all $1023$. Fold the proof of its part (a). Part (b) is shown here, since the closing problem and the last page use it. For sorting arguments ask of each of three results whether pairs are enough: the variance of a sum, the chance that all variables are zero, the number of outcomes that are needed. Keep the letters $k$ for tosses, $n$ for variables and $m$ for outcomes, and rename those of the closing problem. Close with x.prob.independence.shared-birthdays, where all pairs are independent, three of them are not, and the average is $0.69$. For the bound in its last part it is enough that a count is at least $1$ wherever it is not zero.
 
   - id: can-primes-ignore-each-other
     question: Can all primes ignore each other?
@@ -131,7 +132,7 @@ readings:
     answer: >-
       Yes, for a draw in which small numbers are more likely. Give $n$ a weight proportional to $n^{-s}$, with some $s>1$. Then the exponents of the different primes in $n$ are independent, and $p$ divides $n$ with the chance $p^{-s}$. That every number is a product of primes in exactly one way becomes a formula for the constant that makes the weights add up to one, which is Euler's product.
     opening: >-
-      Draw one of the numbers from $1$ to $30$, all equally likely. Whether it is divisible by $2$, by $3$ and by $5$ are three independent events. But from $1$ to $4$ the events for $2$ and $3$ are not independent, since no number there is divisible by both. Is there a draw from all positive whole numbers, in which every number can come up, and in which divisibility by one prime never says anything about the others?
+      Draw one of the numbers from $1$ to $30$, all equally likely. Whether it is divisible by $2$, by $3$ and by $5$ are three independent events. But from $1$ to $4$ the events for $2$ and $3$ are not independent, since each of them can happen, but not both. Now let the numbers have different chances. Is there a draw from all positive whole numbers, in which every number can come up, and in which divisibility by one prime never says anything about the others?
     able:
       - test independence of divisibility for the numbers from $1$ to $N$
       - calculate the chance of an event about divisors for the weights $n^{-s}$ by multiplying over primes
@@ -140,21 +141,21 @@ readings:
       chance-means/can-any-number-be-drawn: Weights on all positive whole numbers, and why they cannot be equal.
       independence/are-pairs-enough: Independence of many variables together. Infinitely many variables are independent if any finitely many of them are.
       division/why-one-factorisation: Each number is given by the exponents of its primes, and in only one way. Whether $d$ divides $n$ is seen from them.
-      series/which-tests-decide: The sum of $n^{-s}$ is finite for $s>1$ and infinite for $s=1$. Geometric series.
+      series/which-tests-decide: The sum of $n^{-s}$ is finite for $s>1$ and infinite for $s=1$, and the sum of a geometric series. The page recalls both in a line.
+      exchange/any-order-of-adding: A limit may be taken term by term if all terms stay below the terms of one finite sum. The closing problem uses this for $s\to1$.
     helps:
       division/what-remainders-keep: For coprime $a$ and $b$, a number from $1$ to $ab$ is known from its remainders for $a$ and $b$, and each pair of remainders occurs once. So for a uniform draw the two remainders are independent.
-    atoms: [prob.independence.zeta]
+    atoms: [prob.independence.zeta, prob.independence.prime-chances]
     shows:
-      proofs: [prob.independence.zeta.proof]
+      proofs: [prob.independence.zeta.proof, prob.independence.prime-chances.proof]
       examples: [prob.independence.false-primes.witness]
       refutes: [prob.independence.false-primes]
     leads:
-      pnt/what-zeta-function-know: The same series is studied there for complex $s$. Its behaviour near $s=1$ and on the line with real part $1$ contains the prime number theorem, and there the picture of a random number no longer helps, since the weights are not positive.
-      averages-settle/which-events-far-future-certain: Here infinitely many independent events occur together. Which statements about all of them at once have a chance strictly between zero and one?
+      pnt/what-zeta-function-know: The function given by this series is studied there for complex $s$, also beyond the region where the series converges. Its behaviour near $s=1$ and on the line with real part $1$ leads to the prime number theorem. For such $s$ the terms are no longer weights, so the picture of a random number stops here.
+      averages-settle/which-events-far-future-certain: Here infinitely many events are independent. Which statements about all of them at once have a chance strictly between zero and one?
     note: >-
-      The wrong turn is to want the chance $\frac1p$ for each prime $p$, as from $1$ to $N$ for every multiple $N$ of $p$. It breaks at the number $1$. If the events are independent, the chance that none of the primes up to $x$ divides $n$ is the product of the numbers $1-\frac1p$ over these primes. Its reciprocal is a product of geometric series, and it is at least $1+\frac12+\cdots+\frac1m$ for every whole $m\le x$. So the number $1$ would have the chance zero. In the same way every number would, because it is not divisible by the primes above it. So the chances
-      have to shrink a little faster than $\frac1p$. The proof that teaches most is part (b) of prob.independence.zeta.proof, which uses (a): news that $d$ divides $n$ leaves for $\frac nd$ the law that $n$ had. The picture is the rectangle once more, with the powers of $2$ along one side and the odd numbers along the other. Each positive whole number has exactly one place in it, and all columns are divided alike.
-      Say that these weights are not the only ones that work. Any chances $c_p$ with $0<c_p<1$ and a finite sum give a draw with independent exponents, and $c_p=p^{-s}$ is the choice for which the weight of $n$ is proportional to a power of $n$. State that $s$ is real here. Close with x.prob.independence.coprime. It gives $\frac6{\pi^2}$ as a limit, and says carefully of what. The value $\zeta(2)=\frac{\pi^2}6$ is given there and not proved.
+      The wrong turn is to want the chance $\frac1p$ for each prime $p$, as from $1$ to $N$ for every multiple $N$ of $p$. It breaks at the number $1$, by part (b) of prob.independence.prime-chances: the chance that none of the primes up to $x$ divides the number is the product of the numbers $1-\frac1p$, and this tends to zero. The same calculation shows that there are infinitely many primes, since a product of finitely many of these numbers is not zero, and the page needs this fact. The proof that teaches most is part (b) of prob.independence.zeta.proof, which uses (a): news that $d$ divides $n$ leaves for $\frac nd$ the law that $n$ had. The picture is the rectangle once more, with the powers of $2$ along one side and the odd numbers along the other. Each positive whole number has exactly one place in it, and all columns are divided alike.
+      These weights are not the only ones that work. By prob.independence.prime-chances any chances $c_p$ with $0\le c_p<1$ and a finite sum can be had, and no others below one. For $c_p=p^{-s}$ the weight of a number is proportional to a power of the number. Of the refuted claim show the numbers from $1$ to $4$, and let the reader test $1$ to $8$, where the two events are independent although $6$ does not divide $8$. That no $N\ge3$ works for all primes up to $N$ rests on a theorem of Bertrand and Chebyshev, which is quoted in the margin. Write $X$ for the number that is drawn and $n$ for its values. Draw the picture for $s=\frac32$, where the columns have about the weights $0.65$, $0.23$ and $0.08$, and put the rest into one strip. State that $s$ is real here. Close with x.prob.independence.coprime. It gives $\frac6{\pi^2}$ as a limit, and says carefully of what. The value $\zeta(2)=\frac{\pi^2}6$ is given there and not proved.
 
   - id: when-may-gambler-stop
     question: When may a gambler stop?
@@ -162,7 +163,7 @@ readings:
     answer: >-
       At any time, if the decision uses only what has happened so far. With a last round fixed in advance, and with rounds that all have the same mean and do not depend on the past, the average total is this mean times the average number of rounds. So a choice of when to stop changes how long one plays, and never what a round is worth on average.
     opening: >-
-      In a country each couple has children until the first girl is born, and then stops, or stops after ten children. So no family has more than one girl, and some have nine boys. Does this country get more boys than girls?
+      A gambler who leaves after the first win hopes to end ahead. Here is the same trick with children. In a country each child is a girl or a boy with the same chance, whatever came before. Each couple has children until the first girl, but at most ten. So no family has more than one girl, and some have nine boys. Are there more boys than girls on average?
     able:
       - decide whether a rule for stopping uses the future
       - calculate the average total of a game that is stopped at random, and the chance of reaching a goal before losing everything
@@ -180,8 +181,8 @@ readings:
       examples: [prob.independence.eg-first-girl]
     leads:
       fair-games/what-martingale: The rounds may depend on the past, as long as each is fair, given the past. This is a martingale, and the same proof works. What is left when there is no last round?
-      chains/what-look-like-backwards: The chance of reaching the goal from $a$ coins is the mean of the chances from $a-1$ and from $a+1$. A function with this property is called harmonic, and its values at the two ends determine it. On a network of wires the voltage has the same property, with a weighted mean.
+      chains/what-look-like-backwards: In a fair game the chance of reaching the goal $N$ from $a$ coins, for $0<a<N$, is the mean of the chances from $a-1$ and from $a+1$. A function with this property is called harmonic, and its values at the two ends determine it. On a network of wires the voltage has the same property at each point that is not joined to the battery, with a weighted mean.
     note: >-
       The wrong turn is that the families with nine boys and one girl must tip the balance. It breaks when the reader counts by rounds in place of families: in the row of all first children there are as many girls as boys on average, and also in the row of all second children, and so on. This is the whole proof, and the picture is the table with a row for each round and a column for each family, in which a family leaves the table when it stops. Then the reader finds what was used: whether round $t$ is played is decided before round $t$. Of prob.finite.martingale take only the stopping
-      time first, and name the martingale at the end, when the proof has been seen to need less than independence. The ruin takes three lines for a fair game. Stop after $n$ rounds at the latest. The average fortune stays $a$. For large $n$ the game is almost surely over, by part (a) of prob.finite.ruin, and the fortune never exceeds $N$, so $N$ times the chance of reaching it is $a$. Quote part (a) and the unfair case. The page says plainly that the share of boys in a family is less than a third on average, and why this is no
+      time first, and name the martingale at the end, when the proof has been seen to need less than independence. The ruin takes three lines for a fair game. Stop after $n$ rounds at the latest. By the theorem of the page with $\mu=0$ the average fortune stays $a$. The chance that the game lasts longer than $n$ rounds tends to zero, by part (a) of prob.finite.ruin, and the fortune never exceeds $N$. So in the limit $N$ times the chance of reaching $N$ is $a$. Quote part (a) and the unfair case. State prob.finite.optional-stopping after this as the general theorem, and fold its proof, which is the same sum over rounds. The page says plainly that the share of boys in a family is less than a third on average, and why this is no
       contradiction. The numbers of the model are not data about real families. Close with x.prob.independence.before-the-six, where one rule stops with the six and another just before it.

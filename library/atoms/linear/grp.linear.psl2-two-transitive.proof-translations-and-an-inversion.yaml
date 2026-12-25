@@ -16,14 +16,11 @@ source:
   last: 296
 cited_uses:
 - atom: grp.actions.orbit-stabiliser-finite-count
-  citation: '[[grp.permutations.k-transitive-by-stabilisers]], [[grp.linear.pgl2-sharply-three-transitive]],
-    [[grp.actions.orbit-stabiliser-finite-count]].'
+  citation: '[[grp.permutations.k-transitive-by-stabilisers]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.orbit-stabiliser-finite-count]].'
 - atom: grp.linear.pgl2-sharply-three-transitive
-  citation: '[[grp.permutations.k-transitive-by-stabilisers]], [[grp.linear.pgl2-sharply-three-transitive]],
-    [[grp.actions.orbit-stabiliser]].'
+  citation: '[[grp.permutations.k-transitive-by-stabilisers]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.orbit-stabiliser]].'
 - atom: grp.permutations.k-transitive-by-stabilisers
-  citation: '[[grp.permutations.k-transitive-by-stabilisers]], [[grp.linear.pgl2-sharply-three-transitive]],
-    [[grp.actions.orbit-stabiliser]].'
+  citation: '[[grp.permutations.k-transitive-by-stabilisers]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.orbit-stabiliser]].'
 proves: grp.linear.psl2-projective-line-transitivity-and-finite-orbit-count
 scope_review: reconciled
 references:
@@ -48,3 +45,13 @@ requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Identify each finite-field orbit size with the special linear projective group order.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/Transitivity.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.Transitivity.translationsAndAnInversion
+  scope: 'For any field F, H (the image of SL(2,F) in PGL(2,F)) is two-transitive on OnePoint F; for F finite of
+    order q, H is all of PGL(2,F) and sharply three-transitive if q is even, and has exactly two orbits on ordered
+    triples of distinct points, each of (q+1)q(q-1)/2 triples, if q is odd. As in the atom: translations and z ↦
+    -1/z, given by matrices of determinant one, move any pair through ∞; then the order of H, from the order of
+    SL(2,F_q) (imported certificate in Linear/SylowOfSL2) and the kernel {I, -I}, with trivial stabilisers of triples,
+    gives the number and size of the orbits. The determinant modulo squares is not used. Sharp three-transitivity
+    of PGL(2,F), cited by the atom, is proved in Line.lean.'

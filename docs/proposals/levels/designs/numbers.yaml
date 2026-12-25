@@ -37,9 +37,7 @@ readings:
       proofs: [set.numbers.recursion.proof, set.numbers.unique.proof, set.numbers.exists.proof]
       refutes: [set.numbers.false-induction-suffices]
     leads:
-      uniqueness/why-products-unique-what-sense: >-
-        The numbers have exactly one map to every set with a first element and a rule for the next. A theorem carries across:
-        whatever is described in this manner is unique up to names.
+      uniqueness/why-products-unique-what-sense: To every set with a first element and a rule for the next there is exactly one map from the numbers that respects both. This fixes the numbers up to names, as the maps into a product fix the product up to one isomorphism.
       sizes/what-fits-into-list: A set that matches a proper part of itself is infinite. There the sizes of such sets are compared.
     note: >-
       The picture is a row of points with arrows, then the three pictures in which one postulate fails: a circle, a
@@ -72,9 +70,7 @@ readings:
       proofs: [set.numbers.laws.proof]
       refutes: [set.numbers.false-powers]
     leads:
-      group-laws/doing-and-undoing: >-
-        The laws of brackets and of the element that changes nothing are kept when numbers are replaced by other things
-        that can be combined.
+      group-laws/doing-and-undoing: The proof of $k^{m+n}=k^m\cdot k^n$ uses only that brackets may be moved and that $1$ changes nothing. These are two of the three laws of a group, so it holds there too. The third law says that every element can be undone.
     note: >-
       The sign $\cdot$ is left out where nothing can be mistaken. Do not go through all laws at the same pace. Prove the two for sums in full, with a picture of two rows of
       points for each, then the distributive law with a rectangle, and give the rest as a list with the number on
@@ -141,7 +137,7 @@ readings:
       examples: [grp.order.eg-fractions-sum]
       refutes: [set.numbers.false-zero-denominator]
     leads:
-      group-laws/doing-and-undoing: The integers under addition are the first group, made by adding what was missing.
+      group-laws/doing-and-undoing: Among the natural numbers adding $1$ cannot be undone. The integers are made from pairs of natural numbers so that every number has a negative. With addition they satisfy all the laws of a group.
     note: >-
       One idea does both constructions: write down the question as a pair, and declare two questions equal if they
       should have the same answer. The picture is the grid of pairs $(m, n)$, where the integers are the diagonals, and
@@ -169,7 +165,7 @@ readings:
       - calculate with real numbers through sequences, and say why one may divide
     needs:
       numbers/pairs-as-numbers: The members of the sequences are rational numbers, and the laws of an ordered field are the same.
-      maps/forget: A real number is a class.
+      maps/forget: A real number is a class of sequences of fractions. Two of them are related if their differences tend to $0$. Sums and products are defined with representatives, so one has to show that the result does not depend on them.
       numbers/least: The nearest fraction with a given denominator is found by a least element.
     atoms: [nt.approx.root-two, ana.line.monotone, ana.line.equivalent-forms, set.numbers.reals-work]
     shows:
@@ -177,8 +173,7 @@ readings:
       proofs: [nt.approx.root-two.proof-by-parity, ana.line.monotone.proof, ana.line.equivalent-forms.proof, set.numbers.reals-work.proof]
       refutes: [ana.line.false-rational-supremum, set.numbers.false-nines]
     leads:
-      contraction/why-has-contraction-fixed-point: >-
-        The same completion works for any set with a distance, and in a complete space one can find solutions as limits.
+      contraction/why-has-contraction-fixed-point: There one repeats a step that shrinks all distances by one factor $q<1$, and the places visited form a list that settles. Among the fractions the walk $2,\tfrac32,\tfrac53,\tfrac85,\dots$ closes in on a hole. In a complete space there is always a point to arrive at.
     note: >-
       The order of the page: $\sqrt2$, which is approached by fractions and is none; the set of fractions without a
       least upper bound, and what a least upper bound is for, namely to turn "approached from below" into a number;
@@ -214,10 +209,8 @@ readings:
     shows:
       proofs: [ana.line.archimedean.proof, ana.line.square-root.proof, ana.line.unique.proof]
     leads:
-      line-gaps/what-missing-between-fractions: What else follows from the absence of gaps, for intervals, sequences and coverings.
-      compactness/what-compactness-what-build: >-
-        There are ordered fields with numbers larger than all natural numbers. They satisfy the laws of calculation,
-        and some bounded sets in them have no least upper bound.
+      line-gaps/what-missing-between-fractions: Two more things follow from the one line about least upper bounds. A rising sequence of real numbers with an upper bound converges, and closed intervals, each of which contains the next, have a common point. So both hold in all three books.
+      compactness/what-compactness-what-build: There a structure is built that satisfies every sentence about single numbers that is true of $0,1,2,\dots$, and yet has an element above all of these. Our one line leaves no such freedom, because it speaks of sets of numbers.
     note: >-
       Mention the cuts of the fractions into two parts and the infinite decimals as two other ways to make the
       numbers, and say that the uniqueness theorem settles the question of the opening. For the square root of a, the

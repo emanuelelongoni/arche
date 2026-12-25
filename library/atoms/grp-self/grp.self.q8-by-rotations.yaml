@@ -1,0 +1,78 @@
+id: grp.self.q8-by-rotations
+kind: proof
+cluster: grp-self
+status: draft
+title: Hold the quaternion group in the hand
+gist: Put the six elements of order four on the faces of a cube, then products are cross products and every rotation
+  of the cube is an automorphism.
+body: |-
+  *The argument*
+
+  *Step 1.* We place $A,B,C$ at the unit vectors $e_1,e_2,e_3$ and $-A,-B,-C$ at the opposite points. So the six elements of order $4$ sit at the centres of the faces of a cube. We have $A^2=B^2=C^2=-I$, and one computes $AB=C$, $BC=A$, $CA=B$ and $BA=-C$, $CB=-A$, $AC=-B$. For two of the six elements at the points $u$ and $v$ this says the following. If $v=u$, then the product is $-I$. If $v=-u$, it is $I$. In all other cases it is the element at the point $u\times v$.
+
+  *Step 2.* Let $\rho$ be one of the $24$ rotations of the cube. It permutes the six points. A rotation keeps opposite points opposite, and $\rho(u\times v)=\rho(u)\times\rho(v)$. So by Step 1 the map $\rho^*$ of $Q_8$ that fixes $I$ and $-I$ and moves the other six elements like $\rho$ respects all products of two of these six. Products with $\pm I$ are respected as well, because opposite points stay opposite. So $\rho^*$ is an automorphism of $Q_8$. Clearly $(\rho\sigma)^*=\rho^*\sigma^*$, and different rotations give different automorphisms.
+
+  *Step 3.* Let $f$ be an automorphism of $Q_8$. It permutes the six elements of order $4$, it fixes $-I$ as the only element of order $2$, and $f(B)\ne\pm f(A)$. By [[grp.zoo.q8-generators]] $f$ is determined by $f(A)$ and $f(B)$. Now let $x,y$ be any two elements of order $4$ with $y\ne\pm x$. There are $6\cdot4=24$ such pairs. They sit at two perpendicular unit vectors $u,v$ among the six points, and the matrix with columns $u,v,u\times v$ is a rotation of the cube that sends $e_1$ to $u$ and $e_2$ to $v$. So exactly one automorphism sends $A$ to $x$ and $B$ to $y$, and it comes from a rotation. This is part 1. So $\rho\mapsto\rho^*$ is an isomorphism from the group of rotations of the cube to $\operatorname{Aut}(Q_8)$, and by [[grp.zoo.s4-cube]] $\operatorname{Aut}(Q_8)\cong S_4$. This is part 4.
+
+  *Step 4.* Conjugation by $A$ fixes $A$, and $ABA^{-1}=CA^{-1}=-CA=-B$. So it sends $C=AB$ to $-C$. It is $\rho^*$ for the half turn $\rho$ about the first axis. In the same way $B$ and $C$ give the half turns about the other two axes. An element and its negative give the same conjugation, and $\pm I$ give the identity. So there are four inner automorphisms, the identity and the three half turns. Each has square $\mathrm{id}$, so they form a Klein four-group. By [[grp.homs.inner-automorphisms]] it is isomorphic to $Q_8/Z(Q_8)$. This is part 2.
+
+  *Step 5.* The subgroups $\langle A\rangle,\langle B\rangle,\langle C\rangle$ belong to the three axes, and every rotation of the cube permutes the axes. This gives a homomorphism from $\operatorname{Aut}(Q_8)$ to the permutations of three things. A rotation that keeps each axis is a diagonal matrix with entries $\pm1$ and determinant $1$. There are four of them, the identity and the three half turns. So the kernel is the group of inner automorphisms. The image has $24/4=6$ elements, so it is all of $S_3$. This is part 3. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.zoo.q8-automorphisms
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The eight matrices and the names A, B, C.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: Two of the elements A, B, C generate the group.
+- atom: grp.zoo.pair-diagonals-and-pairings
+  capability: read
+  reason: The rotations of the cube as matrices that permute the axes with signs.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The inner automorphisms are a copy of the group divided by its centre.
+- atom: grp.zoo.s4-cube
+  capability: apply
+  reason: The rotations of the cube form a symmetric group on the four diagonals.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We place $A,B,C$ at the unit vectors $e_1,e_2,e_3$ and $-A,-B,-C$ at the opposite points.
+  title: The product as a cross product
+- id: s2
+  output: Let $\rho$ be one of the $24$ rotations of the cube.
+  title: Rotations are automorphisms
+  after:
+  - s1
+- id: s3
+  output: Let $f$ be an automorphism of $Q_8$.
+  title: There are no others
+  after:
+  - s2
+- id: s4
+  output: Conjugation by $A$ fixes $A$, and $ABA^{-1}=CA^{-1}=-CA=-B$.
+  title: Conjugations are half turns
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The subgroups $\langle A\rangle,\langle B\rangle,\langle C\rangle$ belong to the three axes, and every
+    rotation of the cube permutes the axes.
+  title: The three axes
+  after:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N2Self/Q8ByRotations.lean
+  declaration: Arche.Lessons.Next.N2Self.Q8ByRotations.q8_automorphisms
+  scope: 'All four parts of grp.zoo.q8-automorphisms for the group of the eight complex matrices, together with
+    the isomorphism from the rotation group of the cube to Aut(Q8). Steps 1 and 2 (product as cross product, a rotation
+    gives an automorphism) are in Quaternion.lean, Steps 3 to 5 in this file, in the order of the prose. The isomorphism
+    of the rotation group with S4 is the certified theorem grp.zoo.s4-cube that the prose cites. Added: the three
+    subgroups are different, and they are the only ones of order 4.'

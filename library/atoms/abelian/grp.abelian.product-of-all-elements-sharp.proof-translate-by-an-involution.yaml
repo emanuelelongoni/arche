@@ -36,8 +36,8 @@ annotations:
   uses_note:
   - '[[grp.abelian.product-of-all-elements]]; that $G[2]$ is a subgroup ([[grp.abelian.power-and-torsion-subgroups]]).'
   packaging:
-  - Direct, by cases on the size of $G[2]$; the case of more than two elements contains a short argument
-    by contradiction for the parity of $m$.
+  - Direct, by cases on the size of $G[2]$; the case of more than two elements contains a short argument by contradiction
+    for the parity of $m$.
 requires:
 - atom: grp.abelian.product-of-all-elements
   capability: apply
@@ -45,3 +45,12 @@ requires:
 - atom: grp.abelian.power-and-torsion-subgroups
   capability: apply
   reason: The elements killed by two form a subgroup admitting the translation pairing.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/ProductSharp.lean
+  declaration: Arche.Lessons.CertFour.AbDual.ProductSharp.byTranslation
+  scope: 'Shared.SharpProductStatement for finite abelian G: the three cases, P ≠ 1 iff there is exactly one element
+    of order 2, and for every internal decomposition into cyclic factors with k factors of even order the cases
+    are k = 0, k = 1, k ≥ 2 and there are 2^k − 1 elements of order 2. As in the atom: P is the product over E =
+    G[2]; for s ≠ 1 in E the sets {x, sx} (taken as cosets of ⟨s⟩) have product s, so P = s^m with 2m = card(E),
+    and m odd would make two involutions equal. The part on decompositions is proved as in the proof by coordinates, as the atom
+    says, by card(G[2]) = 2^k. The remarks on Q_8 are left out.'

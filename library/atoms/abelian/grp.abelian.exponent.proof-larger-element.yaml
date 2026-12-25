@@ -40,11 +40,19 @@ annotations:
 requires:
 - atom: grp.abelian.maximal-order-and-exponent
   capability: apply
-  reason: Finite exponent guarantees a largest element order, and divisibility by that order gives equality
-    with the exponent.
+  reason: Finite exponent guarantees a largest element order, and divisibility by that order gives equality with
+    the exponent.
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: Taking powers isolates the prime part of one element and removes that prime part from the other.
 - atom: grp.foundations.commuting-coprime-orders
   capability: apply
   reason: Multiplying the two commuting parts of coprime orders gives an element of strictly larger order.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/Exponent.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.Exponent.by_larger_element
+  scope: 'Same statement as for proof-assemble-from-lcm. Route of the atom: a of largest order m, an order that
+    does not divide m gives a prime p with m = p^j u, n = p^i v, i > j; a^(p^j) has order u, b^v has order p^i,
+    the orders are coprime, so the product has order u p^i > m, a contradiction; statement 4 of maximal-order-and-exponent
+    gives the other forms. Mathlib supplies orders of powers and of products of commuting elements of coprime orders,
+    not its own exponent theorem.'

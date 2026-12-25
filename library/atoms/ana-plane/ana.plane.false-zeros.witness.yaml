@@ -1,0 +1,40 @@
+id: ana.plane.false-zeros.witness
+kind: witness
+cluster: ana-plane
+status: draft
+title: A sine that runs faster and faster
+gist: The zeros crowd at a point that is not in the domain, and there nothing is known.
+body: |-
+  Let $U=\mathbb C\setminus\{0\}$ and $f(z)=\sin\frac\pi z$. The set $U$ is open and connected, and $f$ is holomorphic on it. For $n=1,2,3,\ldots$ we have $f\bigl(\frac1n\bigr)=\sin\pi n=0$, and these points converge to $0$. But $f(2)=1$.
+
+  *Where the argument breaks*
+
+  The proof of [[ana.complex.identity]] looks at the power series of $f$ around the point at which the zeros crowd. Here this point is $0$, and $f$ is not defined there. No value $f(0)$ would make $f$ holomorphic at $0$, because then the theorem would give $f=0$.
+
+  *What is true*
+
+  If the zeros converge to a point of $U$, then $f=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ana.plane.false-zeros
+requires:
+- atom: ana.plane.false-zeros
+  capability: read
+  reason: Find a function with crowding zeros that is not zero.
+- atom: ana.complex.identity
+  capability: apply
+  reason: The limit has to lie in the open set.
+parts:
+- id: where-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/CxPlane/FalseZeros.lean
+  declaration: Arche.Lessons.Next.CxPlane.FalseZeros.falseZeros
+  scope: 'The function sin(π/z) on the plane without 0 refutes the claim: the domain is open and connected, the function
+    is holomorphic, the points 1/n are different zeros that converge to 0, and f(2) = 1. Also proved: no value at
+    0 makes it holomorphic there, and the function is zero whenever different zeros converge to a point of the open
+    connected set, for every such function.'

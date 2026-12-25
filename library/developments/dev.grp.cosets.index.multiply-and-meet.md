@@ -23,7 +23,7 @@ It may be $9$, or $21$, or $-3$. Any two such numbers differ by a multiple of $4
 With $3$ and $4$ in place of $4$ and $6$ you would know the number modulo $12$ again, and now $12$ is the full product $3 \cdot 4$. What gets lost in one case and not in the other?
 
 :::write guess short | A guess
-Let $H$ and $K$ be two subgroups with finitely many cosets in a group $G$, and suppose that you know in which coset of $H$ and in which coset of $K$ an element lies. When do you think that nothing gets lost? Would two numbers be enough to tell?
+Let $H$ and $K$ be two subgroups with finitely many cosets in a group $G$, and suppose that you know in which coset of $H$ and in which coset of $K$ an element lies. When do you think that nothing gets lost? Would the two indices $[G : H]$ and $[G : K]$ be enough to tell?
 :::
 
 ## The index measures what we know
@@ -63,7 +63,7 @@ We have equality exactly when every pair of answers occurs, and this is the case
 
 ## Coprime indices
 
-Let $m = [G : H]$ and $n = [G : K]$ be finite. Then $[G : H \cap K]$ is finite too. From $G$ to $H \cap K$ there are [two chains][^diamond], one through $H$ and one through $K$. Along the first one the index of $H \cap K$ is a multiple of $m$, and along the second a multiple of $n$.
+Let $m = [G : H]$ and $n = [G : K]$ be finite. Then $[G : H \cap K]$ is finite too, and so are the indices of $H \cap K$ in $H$ and in $K$, for there are not more cosets in a part of $G$ than in $G$. From $G$ to $H \cap K$ there are [two chains][^diamond], one through $H$ and one through $K$. Along the first one the index of $H \cap K$ is a multiple of $m$, and along the second a multiple of $n$.
 
 [^diamond]: ![diamond]
   The index from top to bottom is $m$ times something, and also $n$ times something.
@@ -71,7 +71,7 @@ Let $m = [G : H]$ and $n = [G : K]$ be finite. Then $[G : H \cap K]$ is finite t
 :::pause
 Suppose that $m$ and $n$ have no common factor except $1$. Then what can $[G : H \cap K]$ be?
 +++
-A number that is a multiple of $m$ and of $n$ is a multiple of $mn$, because $m$ and $n$ are coprime. So the index is at least $mn$. But we know that it is at most $mn$. So it is $mn$.
+A number that is a multiple of $m$ and of $n$ is a multiple of $mn$, because $m$ and $n$ are coprime. The index is not $0$, so it is at least $mn$. But we know that it is at most $mn$. So it is $mn$.
 :::
 
 Then the bound is reached, and $HK = G$. Taking inverses on both sides gives $KH = G$.
@@ -80,7 +80,7 @@ Then the bound is reached, and $HK = G$. Taking inverses on both sides gives $KH
 Let $H$ and $K$ have finite indices $m$ and $n$ in $G$, and let $m$ and $n$ be coprime. Then $[G : H \cap K] = mn$, and $G = HK = KH$.
 :::
 
-This is a strong conclusion from two numbers. The group may be infinite, and we have not looked at a single element. If it has a subgroup of index $2$ and one of index $3$, then every element is a product of one from each.
+This is a strong conclusion from two numbers. The group may be infinite, and we did not have to know any of its elements. If it has a subgroup of index $2$ and one of index $3$, then every element is a product of one from each.
 
 :::atom grp.cosets.eg-s4-dihedral-meets-others | Three subgroups of $S_4$
 Put $1, 2, 3, 4$ in order at the corners of a square, and let $D$ be the group of its eight symmetries. Its index in $S_4$ is $3$. The even permutations $A_4$ have index $2$, and the permutations $T$ that leave $4$ in place have index $4$. So
@@ -106,13 +106,13 @@ Two questions can be independent of each other although both have the same numbe
 Let $V = \lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$, and let $H = \lbrace e, a \rbrace$ and $K = \lbrace e, b \rbrace$. Both have index $2$, and $HK = V$.
 :::
 
-Here the first question tells whether $b$ occurs in an element, and the second whether $a$ does. [Neither answer][^four] says anything about the other, although both have two values. In the integers this cannot happen: $m\mathbb{Z} + n\mathbb{Z}$ consists of the multiples of $\gcd(m, n)$, so there $HK = G$ does force the indices to be coprime.
+Here the answer to the first question tells whether $b$ occurs in an element, and the answer to the second whether $a$ does. [Neither answer][^four] says anything about the other, although both have two values. In the integers this cannot happen: $m\mathbb{Z} + n\mathbb{Z}$ consists of the multiples of $\gcd(m, n)$, so there $HK = G$ does force the indices to be coprime.
 
 [^four]: ![four]
   The rows are the cosets of $H$, the columns those of $K$. Every place is filled, once.
 
 :::recall guess
-What would you say now? The two indices are enough to tell in one case. In which one?
+What would you say now? If the two indices are coprime, they are enough to tell. If not, they may not be enough: in $V$ take $H$ and $K$, and then $H$ twice.
 :::
 
 ::drills fill
@@ -135,11 +135,11 @@ A coset $gD$ determines the list $(gH_1, \dots, gH_r)$. If $g$ and $g'$ give the
 For the second proof, take the intersection of the first two. It has finite index, at most $[G : H_1]\,[G : H_2]$. Intersect it with $H_3$, and so on. After $r - 1$ steps we are done.
 :::
 
-The two proofs do not show the same. The first one describes a coset of $D$ by a list, and this description works for infinitely many subgroups as well. The second one is built from finite steps.
+The two proofs do not show the same thing. The first one describes a coset of $D$ by a list, and this description works for infinitely many subgroups as well. The second one takes finitely many steps.
 
-If every two of the indices are coprime, we have equality again, by the same argument: the index of $D$ is a multiple of each of them, and so of their product.
+If every two of the indices are coprime, we have equality again, by the same argument: the index of $D$ is a multiple of each of them, and so of their product, and it is not larger than the product.
 
-What if there are infinitely many questions? The second proof takes one step after the other, and after each step the index is finite. This does not say that anything is finite at the end. The first proof still gives a list for each coset. But now there may be infinitely many lists.
+What if there are infinitely many questions? The first proof still gives a list for each coset. But now there may be infinitely many lists.
 
 *The intersection of any number of subgroups of finite index has finite index.* This is false.
 
@@ -150,7 +150,7 @@ In $\mathbb{Z}$ each $n\mathbb{Z}$ with $n \ge 1$ has finite index $n$. The only
 [Each question alone][^thin] leaves infinitely many integers undecided, and so do finitely many together. But if you know all the remainders of an integer, you know the integer.
 
 [^thin]: ![thin]
-  The integers from $-24$ to $24$ that are multiples of $1$, of $1 \cdot 2$, of $1 \cdot 2 \cdot 3$ and of $1 \cdot 2 \cdot 3 \cdot 4$. Each row has finite index in the one above. If one goes on like this, only $0$ stays for ever.
+  The integers from $-24$ to $24$ that are multiples of $1$, of $1 \cdot 2$, of $1 \cdot 2 \cdot 3$ and of $1 \cdot 2 \cdot 3 \cdot 4$. The dark dot is $0$. Each row has finite index in the one above. If one goes on like this, only $0$ stays for ever.
 
 :::pause
 Why is this so? For two different integers $x$ and $y$, find a number $n$ for which their remainders modulo $n$ differ. Can one $n$ serve for all pairs?

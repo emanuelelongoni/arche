@@ -28,10 +28,12 @@ piles:
       $8$ this is the product $40$, and nothing is lost. For $6$ and $9$ both remainders tell the remainder modulo $3$,
       and only a third of the $54$ pairs is left. For $4$ and $10$ half of them are left, and for $8$ and $12$ a quarter.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/MultiplyAndMeet.lean
       declaration: Arche.Drills.Items.MultiplyAndMeet.pairs_that_occur
-      scope: To be written.
+      scope: The four numbers of pairs, over all integers. For all positive a and b there are as many pairs as the least
+        common multiple says, and two integers give the same pair exactly when their difference is a multiple of a and of
+        b.
 - name: coprime
   title: Two numbers that share no factor
   show: 2
@@ -58,10 +60,13 @@ piles:
       $6$. The greatest common divisor of the orders gives the same numbers here. In general it is only a bound: two different
       subgroups of order $2$ have one element in common, and not two.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/MultiplyAndMeet.lean
       declaration: Arche.Drills.Items.MultiplyAndMeet.intersection_from_indices
-      scope: To be written.
+      scope: In every group with 60 elements and subgroups of the given orders the intersection has 3, 5 and 10 elements,
+        with the indices that the explanation names, and there are such groups and subgroups. In a finite group the order
+        of the intersection divides the greatest common divisor of the two orders, with equality for coprime indices; two
+        different subgroups of order 2 have one element in common.
   - id: dev.grp.cosets.index.multiply-and-meet/what-three-and-four-force
     marks: {purpose: what-coprime-indices-give, capability: apply, about: [grp.cosets.coprime-indices], needs: [], world: any,
       load: 2, belief: Subgroups of coprime indices have only the identity in common.}
@@ -90,10 +95,12 @@ piles:
       (1\,4)(2\,3) \rbrace$, and let $K$ consist of the powers of $(1\,2\,3)$. The indices are $3$ and $4$, but $(1\,2)(3\,4)$
       and $(1\,2\,3)$ do not commute.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/MultiplyAndMeet.lean
       declaration: Arche.Drills.Items.MultiplyAndMeet.what_three_and_four_force
-      scope: To be written.
+      scope: 'For every group, infinite ones included, and all subgroups of index 3 and 4: G = HK = KH, every left coset
+        of H meets every left coset of K, the intersection has index 12, and all 12 pairs occur. The other two options are
+        refuted by the multiples of 3 and of 4 in the integers, and by the even permutations of 1, 2, 3, 4.'
 - name: fill
   title: When do the products fill the group?
   show: 1
@@ -119,15 +126,18 @@ piles:
     - Look at the multiples of $4$ and of $6$.
     answer: 2
     explanation: 'There are $mn$ pairs of a left coset of $H$ and a left coset of $K$, and $[G : H \cap K]$ of them occur.
-      All of them occur exactly when $G = HK$. Coprime indices are sufficient, but two different subgroups of order $2$
-      in a group of order $4$ with $a^2 = b^2 = e$ show that they are not necessary. In $\mathbb{Z}$ the multiples of $2$
-      and of $3$ have more than $0$ in common, and fill $\mathbb{Z}$. The multiples of $4$ and of $6$ do not contain each
-      other, and generate only the even numbers.'
+      All of them occur exactly when $G = HK$. Coprime indices are sufficient, but they are not necessary: in the group
+      $\lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$ the subgroups $\lbrace e, a \rbrace$ and $\lbrace
+      e, b \rbrace$ both have index $2$, and their products fill the group. In $\mathbb{Z}$ the multiples of $2$ and of
+      $3$ have more than $0$ in common, and fill $\mathbb{Z}$. The multiples of $4$ and of $6$ do not contain each other,
+      and generate only the even numbers.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/MultiplyAndMeet.lean
       declaration: Arche.Drills.Items.MultiplyAndMeet.test_for_all_of_g
-      scope: To be written.
+      scope: 'For all subgroups of finite index in any group, [G : H ∩ K] = mn holds exactly when G = HK. Coprime indices
+        are sufficient but not necessary, and each of the other two conditions is neither necessary nor sufficient, by the
+        examples of the explanation, the trivial subgroups of a group of order 4, and H = K = G.'
 - name: many-questions
   title: From two to infinitely many
   show: 3
@@ -160,13 +170,15 @@ piles:
     - 4
     explanation: 'Intersect one after the other. If $D$ has finite index in $G$, then $[D : D \cap H] \le [G : H] = 2$,
       so each step leaves the index as it is or doubles it. This gives $2$, $4$ or $8$. All three occur: $2$ if the three
-      are equal, $4$ if two of them are equal and the third is another one, and $8$ for the triples of residues modulo $2$,
-      where $H_i$ consists of the triples whose entry number $i$ is $0$.'
+      are equal, $4$ for example if only two of them are equal, and $8$ for the triples of residues modulo $2$, where $H_i$
+      consists of the triples whose entry number $i$ is $0$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/MultiplyAndMeet.lean
       declaration: Arche.Drills.Items.MultiplyAndMeet.three_of_index_two
-      scope: To be written.
+      scope: For three subgroups of index 2 in any group the index of the intersection is 2, 4 or 8, and so never 3 or 6,
+        and all three numbers occur among the triples of residues modulo 2. Each step keeps the index or doubles it. The
+        index 4 occurs for three different subgroups too.
   - id: dev.grp.cosets.index.multiply-and-meet/the-step-to-infinity
     marks: {purpose: induction-does-not-reach-infinity, capability: explain, about: [grp.cosets.false-infinite-intersection-finite-index],
       needs: [], world: any, load: 2, belief: What holds after each finite number of steps holds at the end.}
@@ -184,10 +196,12 @@ piles:
       of $D_1, D_2, D_3, \dots$ are finite numbers that may grow beyond every bound. In $\mathbb{Z}$ let $H_i$ consist of
       the multiples of $i$. Then each $D_r$ has finite index, but $D = \lbrace 0 \rbrace$ has not.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/MultiplyAndMeet.lean
       declaration: Arche.Drills.Items.MultiplyAndMeet.the_step_to_infinity
-      scope: To be written.
+      scope: 'The first four lines hold for every sequence of subgroups of finite index in any group. The last line fails
+        for the multiples of 1, 2, 3, … in the integers: there each D_r has finite index, these indices exceed every bound,
+        and the intersection is {0}, of infinite index.'
   - id: dev.grp.cosets.index.multiply-and-meet/infinitely-many-different
     marks: {purpose: infinitely-many-finite-indices, capability: apply, about: [grp.cosets.poincare-several-subgroups],
       needs: [], world: any, load: 3, belief: Infinitely many subgroups can have an intersection of finite index even if
@@ -199,7 +213,9 @@ piles:
     explanation: Let the intersection $D$ have finite index $n$. Each $H_i$ contains $D$, so it is a union of left cosets
       of $D$. From $n$ cosets one can form only $2^n$ unions. So there would be only finitely many different $H_i$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/MultiplyAndMeet.lean
       declaration: Arche.Drills.Items.MultiplyAndMeet.infinitely_many_different
-      scope: To be written.
+      scope: In every group the intersection of infinitely many different subgroups of finite index has infinite index.
+        A subgroup that contains a subgroup D of finite index n is a union of left cosets of D, and there are at most 2^n
+        of them.

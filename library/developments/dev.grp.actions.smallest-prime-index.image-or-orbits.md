@@ -24,7 +24,7 @@ A subgroup of index two is always normal. A subgroup of index three need not be.
 And yet, in a group of order $15$ every subgroup of index three is normal, and the same is true in a group of order $45$. What is different there?
 
 :::write guess short | A guess
-Compare the orders $6$, $15$ and $45$, and the orders $2$, $5$ and $15$ of the subgroup of index three. What could decide whether it must be normal? For which index would you expect the same in a group of order $77$?
+Compare the orders $6$, $15$ and $45$, and the orders $2$, $5$ and $15$ of the subgroup of index three. What could decide whether it must be normal? Which index would you try first in a group of order $77$?
 :::
 
 ## Where can the other cosets go?
@@ -43,7 +43,7 @@ A subgroup $H$ of $G$ is normal exactly when every element of $H$ leaves every l
 
 Now look at index two again. There is $H$, which stays, and one other coset. It has nowhere to go. So $H$ is normal.
 
-At index three two cosets are left. For our $H$ in $S_3$ [they are exchanged][^orbits], as the element $(1\,2)$ carries $(1\,3)H$ to $(2\,3)H$. The two cosets form an orbit of $H$. But the size of an orbit divides the order of the group that acts. Here $H$ acts, and it has two elements. If $H$ had an odd number of elements, there could be no orbit of two.
+At index three two other cosets remain. For our $H$ in $S_3$ [they are exchanged][^orbits], as the element $(1\,2)$ carries $(1\,3)H$ to $(2\,3)H$. The two cosets form an orbit of $H$. But the size of an orbit divides the order of the group that acts. Here $H$ acts, and it has two elements. If $H$ had an odd number of elements, there could be no orbit of two.
 
 [^orbits]: ![orbits]
   The three cosets of $H$. Above, $H$ has order two in $S_3$, and its element $(1\,2)$ exchanges two of them. Below, $H$ has order five in a group of order $15$, and no element of $H$ moves any of them.
@@ -63,25 +63,29 @@ Let $G$ be a finite group with more than one element, and let $p$ be the smalles
 :::
 
 [^limits]: ![limits]
-  Index $7$, so six cosets are left. Above, $|H| = 55$, below, $|H| = 10$. A dark dot is a number of cosets that an orbit may have.
+  Index $7$, so six cosets are left. Above, $|H| = 55$, below, $|H| = 10$. A dark dot is a size that the two limits allow for an orbit. Whether it occurs is another question.
 
-So in a finite group $2$ is not an exception. If it divides the order, it is the smallest prime that does.
+For finite groups, index two is now one case of a theorem about all primes. If $2$ divides the order, it is the smallest prime that does.
 
-The theorem does not say that every such group has a subgroup of index $p$, and it says nothing about other indices.
+The theorem says nothing about subgroups of other indices. They may be normal, or not.
 
 :::recall guess
 Was it the order of $G$, the order of $H$, or the index? You need two of them.
 :::
 
+In a group of order $77$ the theorem speaks of index $7$.
+
 ::drills two-limits
 
 ## The same theorem from the core
 
-There is another way to measure how much $H$ moves its cosets. Let $N$ be the core of $H$. It consists of the elements that move no coset. So $[H : N]$ is the number of different permutations of the cosets that the elements of $H$ produce. And $H$ is normal exactly when there is only one, that is, when $[H : N] = 1$.
+There is another way to measure how much $H$ moves its cosets. Let $H$ have index $p$ in $G$, where $p$ is again the smallest prime that divides $|G|$, and let $N$ be the core of $H$. It consists of the elements that move no coset. So $[H : N]$ is the number of different permutations of the cosets that the elements of $H$ produce. And $H$ is normal exactly when there is only one, that is, when $[H : N] = 1$.
 
 We know that $[H : N]$ divides $(p - 1)!$, because $H/N$ is isomorphic to a subgroup of $S_{p-1}$: the elements of $H$ permute only the $p - 1$ other cosets.
 
 ::drills two-facts
+
+So $[H : N] = 1$. This proves the theorem a second time.
 
 :::atom grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points.comparison | Two measurements
 Both proofs let $H$ move its own cosets. Both show that if $H$ were not normal, there would be a number greater than $1$ that divides $|G|$ and has a prime factor smaller than $p$.
@@ -113,7 +117,7 @@ So we do not need the prime in order to see that $H$ is normal. What a prime ind
 If $[G : H]$ is a prime, then no subgroup lies strictly between $H$ and $G$.
 :::
 
-For if $H \le M \le G$, then $[G : M] \cdot [M : H]$ is the prime $[G : H]$. So one of the factors is $1$.
+For if $H \le M \le G$, then $[G : M] \cdot [M : H]$ is the prime $[G : H]$. So one of the factors is $1$, and $M$ is $G$ or $H$.
 
 ::drills no-prime-needed
 
@@ -123,10 +127,10 @@ If a smaller prime divides $|H|$, there may be longer orbits. Then $H$ need not 
 
 ::drills it-breaks
 
-Here [$5$ is the largest prime][^pentagon] that divides the order, and not the smallest.
+In this group of the [symmetries of a pentagon][^pentagon] the index is $5$. This is the largest prime that divides the order $10$, and not the smallest. And the subgroup is not normal.
 
 [^pentagon]: ![pentagon]
-  The five cosets of $\lbrace e, s \rbrace$ are moved like the corners of the pentagon. The reflection $s$ leaves one corner in its place and exchanges the others in pairs.
+  The five cosets of $\lbrace e, s \rbrace$ are moved like the corners of the pentagon. The reflection $s$ leaves the dark corner in its place, which belongs to the coset $\lbrace e, s \rbrace$ itself, and exchanges the others in pairs.
 
 What if $G$ is infinite? For index two the theorem is still true. One might hope that index three behaves well too, since there is no order that a smaller prime could divide.
 
@@ -137,9 +141,9 @@ A left coset $gH$ consists of the maps that send $0$ to the same remainder as $g
 :::
 
 [^mirror]: ![mirror]
-  The integers from $-4$ to $4$ with their remainders modulo $3$. The map $x \mapsto -x$ turns the row around. Each $0$ goes to a $0$, and each $1$ to a $2$.
+  The integers from $-4$ to $4$ with their remainders modulo $3$. The map $x \mapsto -x$ turns the row around. Remainder $0$ is dark, $1$ is light, $2$ is hollow. Each $0$ goes to a $0$, each $1$ to a $2$ and each $2$ to a $1$. Two of the pairs are joined.
 
-The proof breaks at the same place. Two cosets are exchanged. In a finite group the order of $H$ could forbid it. Here $H$ is infinite, and there is no order to argue with. That alone does not make the exchange possible, but in this group it happens.
+The proof breaks at the same place. Two cosets are exchanged. In a finite group the order of $H$ could forbid it. Here $H$ is infinite, and there is no order to argue with. That alone does not mean that an exchange occurs, but in this group it does.
 
 And the theorem does not promise that there is a subgroup of index $p$.
 

@@ -4,8 +4,8 @@ piles:
   title: A subgroup moves its own cosets
   show: 2
   place: after normality seen on the cosets
-  note: '*Who moves, and what is moved?* The elements of $H$ move, and the left cosets of $H$ are moved. One coset always
-    stays in its place. What the others do depends on $H$.'
+  note: '*Who moves, and what is moved?* The elements of $H$ move, and the left cosets of $H$ are moved. Look first at the
+    coset $H$ itself. Then ask what can happen to the others.'
   items:
   - check: dev.grp.actions.smallest-prime-index.image-or-orbits.check-05
     marks: {purpose: orbits-of-h-on-its-cosets, needs: [permutations], world: permutations, load: 2}
@@ -33,14 +33,17 @@ piles:
     - 1
     - 3
     explanation: 'For $h$ in $H$ we have $hH = H$. The number of cosets in an orbit divides $|H|$. If $|H| = 2$, this number
-      is $1$ or $2$. But $H$ may leave $aH$ in its place although $a$ is not in $H$: in an abelian group it leaves all cosets
-      in their places. And in the group of permutations of $1, 2, 3$ the subgroup $\lbrace e, (1\,2) \rbrace$ has an orbit
-      of one coset and an orbit of two.'
+      is $1$ or $2$. But $H$ may leave $aH$ in its place although $a$ is not in $H$: in an abelian group it leaves every
+      coset in its place. And in the group of permutations of $1, 2, 3$ the subgroup $\lbrace e, (1\,2) \rbrace$ has an
+      orbit of one coset and an orbit of two.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SmallestPrime.lean
       declaration: Arche.Drills.Items.SmallestPrime.what_h_does
-      scope: To be written.
+      scope: The three correct options for every finite subgroup of every group, finite or infinite. The third option fails
+        in a group of order 2 with the trivial subgroup, and in every abelian group a subgroup leaves all its cosets in
+        their places. The last option fails for e and (1 2) among the permutations of 1, 2, 3, where one orbit has one coset
+        and the other has two.
 - name: two-limits
   title: Two limits for an orbit
   show: 1
@@ -65,15 +68,19 @@ piles:
     - 4
     - 3
     - 1
-    explanation: 'The orders of $H$ are $7$, $4$, $9$ and $11$. In the first row at most $2$ cosets are left, and in the
+    explanation: The orders of $H$ are $7$, $4$, $9$ and $11$. In the first row at most $2$ cosets are left, and in the
       last at most $6$. So only $1$ remains, and $H$ is normal in every such group. In the second row $4$ is at most $4$
       and divides $4$. In the third the divisors of $9$ are $1$, $3$ and $9$, and at most $4$ cosets are left. If the number
-      is greater than $1$, nothing is decided: $H$ may be normal or not.'
+      is greater than $1$, these two limits do not decide whether $H$ is normal. For order $20$ and index $5$ both happen.
+      For order $45$ and index $5$ the subgroup is always normal, but this needs another argument.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SmallestPrime.lean
       declaration: Arche.Drills.Items.SmallestPrime.largest_possible_orbit
-      scope: To be written.
+      scope: 'In every group with the numbers of a row: the order of H, the largest number with the two properties, and
+        that every orbit among the other cosets has these properties. H is normal in the first and last row; for order 20
+        and index 5 both a normal and a non-normal subgroup exist. For order 45 and index 5 it is proved that H is always
+        normal, by counting Sylow subgroups.'
 - name: two-facts
   title: What each fact excludes
   show: 2
@@ -105,12 +112,15 @@ piles:
     - 3
     explanation: 'The index $[H : N]$ divides $4! = 24$ and $14$, so it is $1$ or $2$. Hence $|N|$ is $14$ or $7$. In an
       abelian group $N = H$. The value $7$ occurs in the group of pairs $(x, y)$ of a symmetry $x$ of a regular pentagon
-      and a residue $y$ modulo $7$. There let $H$ consist of the pairs in which $x$ is $e$ or a given reflection.'
+      and a residue $y$ modulo $7$, where one multiplies the first entries and adds the second. There let $H$ consist of
+      the pairs in which $x$ is $e$ or a given reflection.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SmallestPrime.lean
       declaration: Arche.Drills.Items.SmallestPrime.order_of_the_core
-      scope: To be written.
+      scope: 'For every subgroup with 14 elements and index 5 the core has 14 or 7 elements, and [H : N] divides 24 and
+        14. The order 14 occurs in an abelian group, and the order 7 in the pairs of a symmetry of a regular pentagon and
+        a residue modulo 7, for each of the five reflections.'
 - name: no-prime-needed
   title: When the index is not a prime
   show: 2
@@ -143,14 +153,17 @@ piles:
     - 4
     explanation: 'If no prime smaller than $n$ divides $|H|$, an orbit of $H$ on its other left cosets can only have size
       $1$, and $H$ is normal. This is so for $25$ and $4$, for $77$ and $6$, and for $49$ and $7$. Now take pairs $(x, y)$
-      with $y$ a residue modulo $5$. If $x$ runs through the even permutations of $1, 2, 3, 4$, let $H$ consist of the pairs
-      in which $x$ is a power of $(1\,2\,3)$. It has $15$ elements and index $4$, and is not normal. If $x$ runs through
-      the permutations of $1, 2, 3$, take $x$ in $\lbrace e, (1\,2) \rbrace$: this gives $10$ elements and index $3$.'
+      with $y$ a residue modulo $5$, where one multiplies the first entries and adds the second. If $x$ runs through the
+      even permutations of $1, 2, 3, 4$, let $H$ consist of the pairs in which $x$ is a power of $(1\,2\,3)$. It has $15$
+      elements and index $4$, and is not normal. If $x$ runs through the permutations of $1, 2, 3$, take $x$ in $\lbrace
+      e, (1\,2) \rbrace$: this gives $10$ elements and index $3$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SmallestPrime.lean
       declaration: Arche.Drills.Items.SmallestPrime.primes_below_the_index
-      scope: To be written.
+      scope: Normality in every finite group for the first, third and fifth case, and in general whenever no prime smaller
+        than n divides |H|; then all orbits are single cosets. For the second and fourth case the two groups of pairs in
+        the explanation are shown to have the stated orders and indices and a subgroup that is not normal.
   - id: dev.grp.actions.smallest-prime-index.image-or-orbits/index-four-between
     marks: {purpose: nothing-in-between, capability: recognise, about: [grp.cosets.prime-index-maximal], needs: [], world: permutations,
       load: 2, belief: A factor of the index is the index of some subgroup.}
@@ -163,10 +176,12 @@ piles:
       of $H$ carry this number to each of $1$, $2$ and $3$. So $M$ carries $4$ to all four numbers. It contains the six
       elements of $H$, which leave $4$ in its place, and so it has $4 \cdot 6 = 24$ elements.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SmallestPrime.lean
       declaration: Arche.Drills.Items.SmallestPrime.index_four_between
-      scope: To be written.
+      scope: In every group a subgroup of prime index has no subgroup strictly between it and the group. The permutations
+        of 1, 2, 3, 4 that leave 4 in its place form a subgroup of six elements and index 4, and every larger subgroup carries
+        4 to all four numbers and is the whole group.
 - name: it-breaks
   title: Where the size is allowed
   show: 1

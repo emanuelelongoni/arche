@@ -16,7 +16,7 @@ piles:
     - the permutations of $1, 2, 3$, with $H = \lbrace e, (1\,2) \rbrace$
     - the permutations of $1, 2, 3$, with $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$
     - the eight symmetries of a square, with $H = \lbrace e, s \rbrace$ and $s$ a reflection
-    - the residues modulo $12$ under addition, with $H = \lbrace 0, 4, 8 \rbrace$
+    - the residues modulo $12$ under addition, with $H = \lbrace 0, 4, 8 \rbrace$ (here $aH$ means $a + H$)
     answer:
     - 2
     - 6
@@ -24,13 +24,16 @@ piles:
     - 12
     explanation: In the first group only $a$ in $H$ will do, for $(1\,3)H$ contains $(1\,2\,3)$ and $H(1\,3)$ contains $(1\,3\,2)$,
       and for the other three it is similar. In the second $H$ has index $2$, so every $a$ will do. In the third $aH = Ha$
-      says that $as = sa$. This is true for $e$, $s$, $r^2$ and $r^2s$, and for no other element. In the last the group
-      is abelian. The second and the last subgroup are normal, although the last has index $4$.
+      says that $as = sa$. This is true for $e$, $s$, $r^2$ and $r^2s$, where $r$ is the quarter turn, and for no other
+      element. In the last the group is abelian. The second and the last subgroup are normal, although the last has index
+      $4$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneOtherCoset.lean
       declaration: Arche.Drills.Items.OneOtherCoset.how_often_left_is_right
-      scope: To be written.
+      scope: The four numbers of elements a with aH = Ha, for each of the four reflections of the square. The elements are
+        H itself in the first group and e, s, r², r²s in the third, where the condition says as = sa. The second subgroup
+        has index 2 and the last index 4, and both are normal.
 - name: signs
   title: Even and odd factors
   show: 2
@@ -64,10 +67,11 @@ piles:
     explanation: Count the factors outside $H$. In $bac$ there are two. In $bab^{-1}$ there are two as well, for $b^{-1}$
       lies outside $H$ with $b$. In $abcb$ there are three. In $b^{-1}c$ there are two, and in $b^3a$ there are three.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneOtherCoset.lean
       declaration: Arche.Drills.Items.OneOtherCoset.count_the_odd_factors
-      scope: To be written.
+      scope: 'For every subgroup of index 2 in any group: the first, second and fourth element lie in H, the third and fifth
+        do not. A product of any number of factors lies in H exactly when an even number of them lie outside H.'
   - id: dev.grp.cosets.index-two.one-other-coset/conjugate-halves
     marks: {purpose: conjugates-at-index-two, capability: apply, about: [grp.cosets.index-two-normal], needs: [], world: any,
       load: 1, belief: Subgroups of the same index are conjugate.}
@@ -77,10 +81,11 @@ piles:
     explanation: A subgroup of index $2$ is normal, so $gHg^{-1} = H$ for every $g$. A group can have several subgroups
       of index $2$, but none is carried to another by conjugation.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneOtherCoset.lean
       declaration: Arche.Drills.Items.OneOtherCoset.conjugate_halves
-      scope: To be written.
+      scope: No group has two different subgroups of index 2 that are conjugate, because gHg⁻¹ = H for every g when H has
+        index 2. There is a group with two different subgroups of index 2.
 - name: squares
   title: No room for a half
   show: 1
@@ -111,20 +116,22 @@ piles:
     - 2
     - 4
     explanation: In the first, third and fifth group every element is a square, so a subgroup of index $2$ would contain
-      everything. Modulo $15$ each residue is $2$ times another one, for $x = 2 \cdot 8x$. Every rational number is twice
+      everything. Modulo $15$ each residue $x$ is twice a residue, for $x = 2 \cdot 8x$. Every rational number is twice
       its half. Every positive real number has a positive square root. But the even integers have index $2$ in $\mathbb{Z}$,
       and the positive numbers have index $2$ among the real numbers other than $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneOtherCoset.lean
       declaration: Arche.Drills.Items.OneOtherCoset.no_half_at_all
-      scope: To be written.
+      scope: The residues modulo 15, the rational numbers under addition and the positive real numbers under multiplication
+        have no subgroup of index 2. The even integers have index 2 in the integers, and the positive numbers have index
+        2 among the real numbers other than 0. A group in which every element is a square has no subgroup of index 2.
 - name: half-or-all
   title: What a subgroup sees
   show: 2
   place: after a half where a third was expected
-  note: '*Restrict the signs.* A subgroup contains elements of one sign only, or of both. If both occur, multiplication
-    by one odd element exchanges the two kinds.'
+  note: '*Which cosets does $K$ meet?* A subgroup $K$ may lie in $H$, or it may reach into other left cosets of $H$. With
+    two cosets this is a question of signs. With three, count the cosets that $K$ meets.'
   items:
   - id: dev.grp.cosets.index-two.one-other-coset/odd-powers
     marks: {purpose: odd-elements-of-a-subgroup, capability: apply, about: [grp.cosets.index-two-meets-subgroup], needs: [],
@@ -146,17 +153,19 @@ piles:
       is odd and has $6$. The other two are even: the second is a product of two even cycles, the last a product of two
       odd ones.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneOtherCoset.lean
       declaration: Arche.Drills.Items.OneOtherCoset.odd_powers
-      scope: To be written.
+      scope: The four numbers of different odd powers, for permutations of six points. For every permutation of a finite
+        set, no power is odd if it is even, and exactly half of its powers are odd if it is odd. A cycle is odd exactly
+        when its length is even.
   - id: dev.grp.cosets.index-two.one-other-coset/at-index-three
     marks: {purpose: what-index-three-allows, capability: apply, about: [grp.cosets.false-index-three-meets-subgroup], needs: [],
       world: any, load: 2, belief: The index in a subgroup divides the index in the group.}
     form: choice
     many: true
-    question: Let $H$ have index $3$ in a group $G$, and let $K$ be another subgroup. Which numbers can be the index of
-      $K \cap H$ in $K$?
+    question: Let $H$ have index $3$ in a group $G$, and let $K$ be any subgroup of $G$. Which numbers can be the index
+      of $K \cap H$ in $K$?
     options:
     - $1$
     - $2$
@@ -178,10 +187,12 @@ piles:
       of permutations of $1, 2, 3$ let $H = \lbrace e, (1\,2) \rbrace$. Then $K = H$ gives $1$, $K = \lbrace e, (1\,3) \rbrace$
       gives $2$, and the whole group gives $3$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneOtherCoset.lean
       declaration: Arche.Drills.Items.OneOtherCoset.at_index_three
-      scope: To be written.
+      scope: For every subgroup H of index 3 in any group and every subgroup K, the index of K ∩ H in K is 1, 2 or 3, and
+        it is the number of left cosets of H that contain an element of K. All three numbers occur among the permutations
+        of 1, 2, 3; the number 1 occurs for K = H and also for a K different from H.
 - name: two-signs
   title: Multiply two signs
   show: 2
@@ -217,10 +228,12 @@ piles:
       $-6 = -2 \cdot 3$ and $-8 = -2^3$ are negative, and the exponent of $2$ is odd. So they lie in neither. The number
       $-3$ lies only in $K$, and $\tfrac12 = 2^{-1}$ only in $H$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneOtherCoset.lean
       declaration: Arche.Drills.Items.OneOtherCoset.the_third_sign
-      scope: To be written.
+      scope: For each of the five numbers, whether it is positive, whether the exponent of 2 is even, and whether it lies
+        in L, with the exponents. A product of two numbers of L lies in L. That H, K and L have index 2 is not part of the
+        certificate.
   - id: dev.grp.cosets.index-two.one-other-coset/orders-with-two-halves
     marks: {purpose: two-halves-and-the-order, capability: apply, about: [grp.cosets.two-subgroups-of-index-two], needs: [],
       world: any, load: 2, belief: Every group of even order can have several subgroups of index two.}
@@ -247,7 +260,9 @@ piles:
       of index $2$. For $12$ take the pairs of a residue modulo $2$ and a residue modulo $6$: the pairs with first entry
       $0$ form one such subgroup, the pairs with an even second entry another.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/OneOtherCoset.lean
       declaration: Arche.Drills.Items.OneOtherCoset.orders_with_two_halves
-      scope: To be written.
+      scope: There are groups of order 8 and 12 with two different subgroups of index 2, and none of order 6, 10 or 14.
+        In any group two different subgroups of index 2 meet in a subgroup of index 4, so 4 divides the order. The symmetries
+        of a square have exactly three subgroups of index 2.

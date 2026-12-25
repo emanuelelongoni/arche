@@ -15,11 +15,11 @@ assumes:
 Take a square card, white on one side and dark on the other. It can be put back into its place in eight ways. In four of them the white side is up, as it was, and in the other four the card has been [turned over][^card].
 
 [^card]: ![card]
-  Four ways with the white side up, four with the dark side up. The dot marks one corner of the card.
+  Four ways with the white side up, four with the dark side up, shown shaded. The dot marks one corner of the card.
 
 Turn it over twice, in whatever way, and the white side is up again. Turn it over once and rotate it as you like, before or after, and the dark side is up. So "up" and "down" combine like even and odd numbers under addition.
 
-The same happens for permutations, where half are even and half are odd, and for real numbers other than $0$ under multiplication, where one half is positive. Is this an accident, or does every subgroup with just two cosets behave like this?
+The same happens for the permutations of finitely many things, if there are at least two, where half are even and half are odd, and for real numbers other than $0$ under multiplication, where one half is positive. Is this an accident, or does every subgroup with just two cosets behave like this?
 
 :::write guess short | A guess
 In each of the three examples the elements of one kind form a subgroup, and those of the other kind are the rest. Let $H$ be any subgroup with exactly two left cosets. Which rules for products do you expect? And what do you expect for a subgroup with three cosets?
@@ -80,18 +80,18 @@ The case of two odd elements is the only one that does not follow at once from $
 Let $a$ and $b$ lie outside $H$. Then $a^{-1}$ lies outside $H$ too. So $a^{-1}$ and $b$ lie in the same left coset, $G \setminus H$, and this says that $(a^{-1})^{-1}b = ab$ lies in $H$.
 :::
 
-In other words, the map that sends $H$ to $1$ and all the rest to $-1$ respects products. And any map from $G$ onto $\lbrace 1, -1 \rbrace$ that respects products arises like this. The elements that it sends to $1$ form a subgroup $H$. The others form one coset of it: if $a$ and $b$ both go to $-1$, then $a^{-1}b$ goes to $1$.
+In other words, the map that sends $H$ to $1$ and all the rest to $-1$ respects products. And any map from $G$ onto $\lbrace 1, -1 \rbrace$ that respects products arises like this. The elements that it sends to $1$ form a subgroup $H$. The others form one coset of it: if $a$ and $b$ both go to $-1$, then $a^{-1}b$ goes to $1$. And if $h$ goes to $1$, then $ah$ goes to $-1$ with $a$.
 
 :::atom grp.cosets.eg-standard-index-two | Signs in many groups
-Each of these subgroups consists of the elements that a map onto $\lbrace 1, -1 \rbrace$ sends to $1$. So it has index $2$, and it is normal.
+Each of these subgroups consists of the elements that a map onto $\lbrace 1, -1 \rbrace$ sends to $1$, and the map respects products. So it has index $2$, and it is normal.
 
 - $A_n$ in $S_n$ for $n \ge 2$, by the sign of a permutation.
-- The rotations among the $2n$ symmetries of a regular $n$-gon, by whether the polygon is turned over.
-- The matrices with positive determinant among all invertible real matrices, by the sign of the determinant.
+- The rotations among the $2n$ symmetries of a regular $n$-gon with $n \ge 3$, by whether the polygon is turned over.
+- The matrices with positive determinant among all invertible real $n \times n$ matrices, for $n \ge 1$, by the sign of the determinant.
 - The even integers in $\mathbb{Z}$, by $k \mapsto (-1)^k$.
 :::
 
-We can also go the other way. Of the $2n$ symmetries of a polygon $n$ are rotations, so the rotations have index $2$. Hence two reflections, one after the other, always give a rotation. We know this from counting alone.
+We can also go the other way. Of the $2n$ symmetries of a polygon $n$ are rotations, so the rotations have index $2$. Hence two reflections, one after the other, always give a rotation. To know this, it was enough to count and to use the rule of signs.
 
 :::recall guess
 Compare this with the rule of signs. For three cosets we have seen only that left and right may differ. More will follow.
@@ -158,7 +158,7 @@ Either all of $K$ goes to $1$, and then $K$ lies in $H$. Or $-1$ occurs too, and
 
 If $K$ is finite, exactly half of its elements lie in $H$, or all of them. So a subgroup of $S_n$ that contains one odd permutation has as many odd ones as even ones.
 
-This too belongs to the number two. *If $H$ has index $3$, then $K$ lies in $H$ or $K \cap H$ has index $3$ in $K$.* This is false.
+This too is special to the index two. *If $H$ has index $3$, then $K$ lies in $H$ or $K \cap H$ has index $3$ in $K$.* This is false.
 
 :::atom grp.cosets.false-index-three-meets-subgroup.witness | A half where a third was expected
 In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$. Then $H$ has index $3$ in $S_3$, but $K \cap H = \lbrace e \rbrace$ has index $2$ in $K$.
@@ -182,14 +182,14 @@ Why does the product of the two signs take the value $-1$, why has $H \cap K$ in
 +++
 If the product were always $1$, the two signs would agree everywhere, and $H = K$.
 
-For the index of $H \cap K$: since $K$ does not lie in $H$, half of $K$ does, and $K$ is half of $G$. Why can $K$ not lie in $H$? Then $H$ would contain a coset of $K$ and at least one element more, and so both cosets.
+For the index of $H \cap K$, first see that $K$ does not lie in $H$. If it did, $H$ would contain an element $h$ outside $K$, and so both cosets $K$ and $hK$. Then $H$ would be all of $G$. In the same way $H$ does not lie in $K$. So all four pairs of signs occur. Two elements $x$ and $y$ have the same pair of signs exactly when $x^{-1}y$ lies in $H$ and in $K$. So there are four cosets of $H \cap K$.
 
 If $L$ were $H$, then the sign of $K$ would be the product of the sign of $L$ and that of $H$, which is $1$ everywhere. But $K$ has odd elements. In the same way $L$ is not $K$.
 :::
 
 ::drills two-signs
 
-So no group has exactly two subgroups of index $2$. Among the symmetries of the square there are three.
+We see that no group has exactly two subgroups of index $2$. Among the symmetries of the square there are three.
 
 :::atom grp.cosets.eg-index-two-in-v4-d4-q8 | Three questions about a square
 Let $r$ be the quarter turn of a square, and let $s$ be the reflection in a diagonal. Among the eight symmetries these are subgroups of index $2$, and there are no others:

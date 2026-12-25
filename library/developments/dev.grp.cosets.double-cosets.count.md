@@ -46,7 +46,7 @@ If $K = \lbrace e \rbrace$, it is the coset $Hg$. If $H = \lbrace e \rbrace$, it
 
 There are $|H| \cdot |K|$ pairs $(h, k)$. How many elements do they give?
 
-The number of pairs is the same for each $g$. So if a piece is small, its elements must be written in many ways. For the product $HK$, where $g = e$, we [know the answer](/atom/grp.cosets.product-fibres): every element is written in $|H \cap K|$ ways, because an element of $H \cap K$ can be passed from one factor to the other. Now $g$ stands in between.
+If $H$ and $K$ are finite, the number of pairs is the same for each $g$. So if a piece is small, its elements must on the average be written in many ways. For the product $HK$, where $g = e$, we [know the answer](/atom/grp.cosets.product-fibres): every element is written in $|H \cap K|$ ways, because an element of $H \cap K$ can be passed from one factor to the other. Now $g$ stands in between.
 
 :::pause
 Let $hgk = h'gk'$. Bring $h$ and $h'$ to one side, and everything else to the other. Which element $x$ of $H$ do you find, and what does the other side say about it?
@@ -61,7 +61,7 @@ So $x$ also lies in the conjugate $gKg^{-1}$.
 An element that is to pass from $H$ to $K$ has to pass through $g$, and on the way [it is conjugated][^passing].
 
 [^passing]: ![passing]
-  The factor $x$ leaves $H$ on the left of $g$ and arrives in $K$ on the right, as $g^{-1}xg$.
+  To carry $x$ from the left of $g$ to the right, write $xg = g\,(g^{-1}xg)$. So $hx \cdot g \cdot k = h \cdot g \cdot (g^{-1}xg)\,k$.
 
 So $x$ determines the second expression: $h' = hx$, and $k'$ is found from the equation. And every $x$ in $H \cap gKg^{-1}$ gives one: the pair $(hx,\ g^{-1}x^{-1}g\,k)$ lies in $H \times K$, its product is again $hgk$, and different $x$ give different pairs. There are as many expressions as there are elements $x$.
 
@@ -102,9 +102,9 @@ The group of pairs $H \times K$ acts on the set $G$: the pair $(h, k)$ carries $
 :::pause
 Why $k^{-1}$, and not $k$?
 +++
-Let $(h', k')$ move first and then $(h, k)$. The result is $hh'xk'^{-1}k^{-1} = (hh')x(kk')^{-1}$. That is what the product $(hh', kk')$ does, as it should be. Without the inverse one would get $hh'xk'k$, and $k$ and $k'$ would stand in the wrong order.
+Let $(h', k')$ move first and then $(h, k)$. The result is $hh'xk'^{-1}k^{-1} = (hh')x(kk')^{-1}$. That is what the product $(hh', kk')$ does, as it should be. Without the inverse one would get $hh'xk'k$, and $k$ and $k'$ would stand in the wrong order. This matters if $K$ is not abelian.
 
-The orbit is the same, since $k^{-1}$ runs through $K$ when $k$ does.
+The orbit of $g$ is still $HgK$, since $k^{-1}$ runs through $K$ when $k$ does.
 :::
 
 :::pause
@@ -115,9 +115,9 @@ The equation $hgk^{-1} = g$ says $k = g^{-1}hg$. So $h$ can be any element of $H
 
 So the stabiliser of $g$ has as many elements as the overlap at $g$. If $H$ and $K$ are finite, the number of pairs divided by this is the size of the orbit, and we have found the formula for $|HgK|$ a second time.
 
-Orbits of one action may have different sizes. So there is no reason why double cosets should be equally large. That the cosets of a subgroup are, had to be proved: multiplication by a suitable element $a$ of $G$ carries a coset $gK$ to any other. But it carries $HgK$ to $aHgK$, and this need not be a double coset of $H$ and $K$.
+Orbits of one action may have different sizes. So there is no reason why double cosets should be equally large. That the cosets of a subgroup are, had to be proved: multiplication by a suitable element $a$ of $G$ carries a coset $gK$ to any other. But it carries $HgK$ to $aHgK$, and this need not be a double coset of $H$ and $K$. In $S_3$, with $H = K = \lbrace e, (1\,2) \rbrace$, the coset $(1\,3)H$ is no double coset.
 
-There is a second way to see a double coset as an orbit. The set $HgK$ consists of the left cosets $hgK$. These are the cosets to which the elements of $H$ carry $gK$.
+There is a second way to see a double coset as an orbit. The set $HgK$ is the union of the left cosets $hgK$. These are the cosets to which the elements of $H$ carry $gK$.
 
 :::atom grp.actions.orbits-on-cosets-are-double-cosets | A subgroup moves the cosets of another
 Let $H$ act on the left cosets of $K$ by $h \cdot gK = hgK$. The cosets in the orbit of $gK$ fill the double coset $HgK$.
@@ -125,12 +125,12 @@ Let $H$ act on the left cosets of $K$ by $h \cdot gK = hgK$. The cosets in the o
 An element $h$ of $H$ leaves $gK$ in its place exactly when $g^{-1}hg$ lies in $K$. So the stabiliser of $gK$ in $H$ is $H \cap gKg^{-1}$, and the orbit has $[H : H \cap gKg^{-1}]$ cosets.
 :::
 
-In $S_3$ each left coset of $\lbrace e, (1\,2) \rbrace$ [can be named][^names] by the number to which its elements send $3$. Both elements of $H$ leave $3$ in its place, and $(1\,2)$ exchanges $1$ and $2$. So there is an orbit of one coset and an orbit of two. These are the two pieces.
+In $S_3$ each left coset of $\lbrace e, (1\,2) \rbrace$ [can be named][^names] by the number to which its elements send $3$, for $gH = g'H$ says that $g^{-1}g'$ leaves $3$ in its place. And $hgH$ is named by $h(g(3))$. Both elements of $H$ leave $3$ in its place, and $(1\,2)$ exchanges $1$ and $2$. So there is an orbit of one coset and an orbit of two. These are the two pieces.
 
 ::drills points
 
 [^names]: ![names]
-  The three cosets, named by $1$, $2$ and $3$. The arrow is what $(1\,2)$ does to them. The coset named $3$ is $H$ itself.
+  The three cosets, named by $1$, $2$ and $3$. The arrows show what $(1\,2)$ does to them. The dark one, named $3$, is $H$ itself.
 
 ## A sum instead of a product
 
@@ -172,14 +172,14 @@ If $K$ is normal, then $gKg^{-1} = K$. Every overlap is $H \cap K$, so all piece
 
 If $H$ is normal, then $H = gHg^{-1}$, and the overlap at $g$ is $gHg^{-1} \cap gKg^{-1} = g(H \cap K)g^{-1}$. This may change with $g$, but it always has as many elements as $H \cap K$. So again all pieces have the same size.
 
-This was for finite $H$ and $K$. One can also see it without counting, and then it is true in every group. If $K$ is normal, then $HgK = HKg$, and if $H$ is normal, then $HgK = gHK$. So every piece is carried to $HK$ by multiplication with one element.
+This was for finite $H$ and $K$. One can also see it without counting, and then it is true in every group. If $K$ is normal, then $HgK = HKg$, and if $H$ is normal, then $HgK = gHK$. So every piece is carried to $HK$ by multiplication with a suitable element.
 :::
 
 ::drills sizes
 
 ## What to take with you
 
-- When an argument works for a product $hk$, try it for $hgk$. Carry the argument through and see where $g$ enters. Here it changed $K$ into $gKg^{-1}$, and nothing else.
+- When an argument works for a product $hk$, try it for $hgk$. Carry the argument through and see where $g$ enters. In the count it changed $K$ into $gKg^{-1}$, and nothing else.
 - If a set is cut into pieces, ask whether something carries each piece to each other one. If nothing does, the pieces may differ in size, and you have to add.
 - A double coset can be seen in two ways through an action: as an orbit of $H \times K$ on the elements of $G$, or as the union of the cosets in one orbit of $H$ on the cosets of $K$. If $G$ is finite and $K$ has more than one element, there are fewer points to follow in the second picture.
 

@@ -1,0 +1,77 @@
+id: top.built.product-map.proof
+kind: proof
+cluster: top-built
+status: draft
+title: Only finitely many coordinates at a time
+gist: Every open set around a point contains a smaller one that restricts only finitely many coordinates, and each
+  restriction can be tested by one projection.
+body: |-
+  *The argument*
+
+  *Step 1.* The sets $\prod_iU_i$ in (a) form a base of the product topology. By [[top.nearness.generated]] the intersections of finitely many sets $p_i^{-1}(U)$ form a base. Several conditions on one coordinate, $x_i\in U$ and $x_i\in U'$, are the one condition $x_i\in U\cap U'$. So these intersections are exactly the sets $\prod_iU_i$ in which only finitely many factors $U_i$ differ from $X_i$.
+
+  *Step 2.* The projections are continuous, and $f:W\to P$ is continuous if and only if all $p_i\circ f$ are. The sets $p_i^{-1}(U)$ are open. A function $f$ is continuous if the inverse images of the members of a subbase are open, and $f^{-1}(p_i^{-1}(U))=(p_i\circ f)^{-1}(U)$. The converse holds since composites of continuous maps are continuous.
+
+  *Step 3.* Every topology $\tau$ on $P$ with the property (b) is the product topology $\pi$. Write $P_\tau$ and $P_\pi$ for the two spaces. The identity $P_\tau\to P_\tau$ is continuous, so by (b) for $\tau$ all $p_i:P_\tau\to X_i$ are continuous. Then (b) for $\pi$ says that the identity $P_\tau\to P_\pi$ is continuous. So every open set of $\pi$ is open for $\tau$. By the same argument with the letters exchanged every open set of $\tau$ is open for $\pi$.
+
+  *Step 4.* If $U\subseteq P$ is open, then $p_i(U)$ is open. The set $U$ is a union of members of the base. The image of a union is the union of the images. For a member $\prod_jU_j$ of the base the image under $p_i$ is $U_i$ if all $U_j$ are nonempty, and empty otherwise. (For infinitely many factors one chooses a point in each $U_j$ with $j\ne i$ at once, so this uses the axiom of choice.)
+
+  *Step 5.* A sequence in $P$ converges to $x$ if and only if every coordinate does. If $x^{(n)}\to x$ and $U\subseteq X_i$ is open with $x_i\in U$, then $p_i^{-1}(U)$ is open and contains $x$. So $x_i^{(n)}\in U$ for all large $n$. Conversely let all coordinates converge, and let $\prod_iU_i$ be a member of the base that contains $x$. For each of the finitely many $i$ with $U_i\ne X_i$ there is a number $N_i$ with $x_i^{(n)}\in U_i$ for $n\ge N_i$. For $n$ at least as large as all these $N_i$ we have $x^{(n)}\in\prod_iU_i$. Every open set around $x$ contains such a member.
+
+  *Step 6.* The maximum distance is a metric and gives the product topology. For each $k$ we have $d(x_k,y_k)\le d(x_k,z_k)+d(z_k,y_k)\le d(x,z)+d(z,y)$, and the maximum over $k$ gives the triangle inequality. The other rules hold because they hold for each $k$, and since $n\ge1$ the maximum exists. The ball $B(x,r)$ for $d$ is the product of the balls $B(x_k,r)$, so it is a member of the base. Hence the open sets of $d$ are open in the product topology. Conversely let $x\in U_1\times\dots\times U_n$ with open $U_k$. There are $r_k>0$ with $B(x_k,r_k)\subseteq U_k$. For the smallest number $r$ among them $B(x,r)\subseteq U_1\times\dots\times U_n$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.built.product-map
+requires:
+- atom: top.nearness.generated
+  capability: apply
+  reason: Continuity is tested on a subbase, and finite intersections of its members form a base.
+- atom: top.built.product
+  capability: apply
+  reason: The inverse images of open sets under the projections form the subbase.
+- atom: top.nearness.metric-topology
+  capability: apply
+  reason: Compare the balls of the maximum distance with the sets of the base.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets $\prod_iU_i$ in (a) form a base of the product topology.
+  title: A base
+- id: s2
+  output: The projections are continuous, and $f:W\to P$ is continuous if and only if all $p_i\circ f$ are.
+  title: The test for maps
+- id: s3
+  output: Every topology $\tau$ on $P$ with the property (b) is the product topology $\pi$.
+  title: Uniqueness
+  after:
+  - s2
+- id: s4
+  output: If $U\subseteq P$ is open, then $p_i(U)$ is open.
+  title: Projections are open
+  after:
+  - s1
+- id: s5
+  output: A sequence in $P$ converges to $x$ if and only if every coordinate does.
+  title: Sequences
+  after:
+  - s1
+- id: s6
+  output: The maximum distance is a metric and gives the product topology.
+  title: Finitely many distances
+  after:
+  - s1
+hypotheses:
+- hypothesis: The factors are metric spaces, finite in number (in part f)
+  used_in:
+  - s6
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Products.lean
+  declaration: Arche.Lessons.First.W4Topology.Products.product_map
+  scope: All parts (a) to (f), for families over any index set, in the six steps of the prose; the topology is first
+    shown to be the one generated by the sets p_i⁻¹(U). In (c) the test spaces W range over the universe of the
+    product, and in (f) the metrics are real functions with the axioms as hypotheses, over any finite nonempty index
+    set. Mathlib's lemmas on bases, open maps and limits in products are not used.

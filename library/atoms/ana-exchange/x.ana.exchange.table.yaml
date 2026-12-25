@@ -1,0 +1,32 @@
+id: x.ana.exchange.table
+kind: problem
+cluster: ana-exchange
+status: draft
+title: A table with one limit in both orders
+gist: Study a table of numbers in which both orders agree although neither limit is reached at one pace.
+body: |-
+  For $m,n\ge1$ let $a_{mn}=\dfrac{mn}{m^2+n^2}$.
+
+  (a) Compute $\lim_n\lim_ma_{mn}$ and $\lim_m\lim_na_{mn}$.
+
+  (b) Is there for every $\varepsilon>0$ a number $N$ with $|a_{mn}|<\varepsilon$ for all $m,n\ge N$?
+
+  (c) Is the limit $n\to\infty$ uniform in $m$?
+
+  (d) Now let $a_{mn}$ be any real numbers such that $a_{mn}\to b_m$ for $n\to\infty$ uniformly in $m$, and $b_m\to c$. Show that for every $\varepsilon>0$ there is $N$ with $|a_{mn}-c|<\varepsilon$ for all $m,n\ge N$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.exchange.uniform
+  capability: read
+  reason: Decide whether a limit is reached at one pace.
+exercises:
+- atom: ana.exchange.limits
+  capability: explain
+- atom: ana.exchange.uniform
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

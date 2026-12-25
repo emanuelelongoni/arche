@@ -1,0 +1,25 @@
+id: top.built.quotient
+kind: definition
+cluster: top-built
+status: draft
+title: Quotient spaces and quotient maps
+gist: When points are identified, a set of new points is open if the old points behind it form an open set.
+body: |-
+  Let $X$ be a topological space and $q:X\to S$ a surjective function onto a set $S$. In the *quotient topology* a set $V\subseteq S$ is open if $q^{-1}(V)$ is open in $X$.
+
+  If $\sim$ is an equivalence relation on $X$, this applies to the function $q:X\to X/{\sim}$ that sends each point to its class. The space $X/{\sim}$ is a *quotient space* of $X$. One says that equivalent points are *identified* or *glued*.
+
+  A *quotient map* is a surjective function $q:X\to Y$ between topological spaces such that $V\subseteq Y$ is open if and only if $q^{-1}(V)$ is open. In other words, $Y$ carries the quotient topology of $q$.
+
+  A set $A\subseteq X$ is *saturated* for $q$ if it contains with a point $x$ every $x'$ with $q(x')=q(x)$. The saturated sets are the sets $q^{-1}(V)$. So for a quotient map the open sets of $Y$ correspond to the saturated open sets of $X$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Compare open sets with their inverse images.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Points are identified by an equivalence relation.

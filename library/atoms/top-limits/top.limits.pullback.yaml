@@ -2,11 +2,12 @@ id: top.limits.pullback
 kind: construction
 cluster: top-limits
 status: draft
+title: The space of matching pairs
+gist: Two maps into one space cut out of the product the pairs on which they agree.
 body: |-
-  For continuous f from X to Z and g from Y to Z take the subspace P of X × Y
-  given by f(x) = g(y). The projections πX from P to X and πY from P to Y are
-  continuous as restrictions of the product projections. The defining equation
-  makes f ∘ πX = g ∘ πY and both composites are continuous.
+  Let $f:X\to Z$ and $g:Y\to Z$ be continuous maps between topological spaces. The *pullback*, or *fibre product*, of $f$ and $g$ is the subspace
+  $$P=\{(x,y)\in X\times Y:f(x)=g(y)\}$$
+  of the product $X\times Y$. Let $\pi_X:P\to X$ and $\pi_Y:P\to Y$ be the restrictions of the two projections. They are continuous, and $f\circ\pi_X=g\circ\pi_Y$ by the choice of $P$.
 source:
   path: library/sources/B.p079-082.squares.json
   part: pullback

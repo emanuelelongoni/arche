@@ -1,0 +1,37 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"How many pentagons are there?" and the test in the problem "All graphs with four points"'
+  claim: >-
+    For every graph G with n vertices, the number of graphs on the vertices 1, ..., n that are isomorphic to G, times the number of isomorphisms from G to itself, is n!. There are 12 graphs on five vertices that are isomorphic to the cycle C_5, and C_5 has ten symmetries.
+    The numbers of copies on four vertices, for the eleven graphs with 0; 1; 2, 2; 3, 3, 3; 4, 4; 5; 6 edges, are 1; 6; 12, 3; 4, 4, 12; 3, 12; 6; 1, with the sum 64.
+  lean:
+    path: lean/Arche/Developments/SameGraph/Claim1.lean
+    declaration: Arche.Developments.SameGraph.Claim1.certificate
+    scope: "The whole claim, for graphs on any finite set of vertices. It is proved as in the reading, by writing the names on the graph in all n! ways, and it is also proved that two ways give the same edges exactly if they differ by a symmetry. The eleven graphs are given by their edges, and every graph with four vertices is isomorphic to exactly one of them; 64 is also the number of all graphs on the four vertices."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A matching that respects the answers" and the remark after the whole proof'
+  claim: >-
+    On the remainders modulo 5, multiplication by 2 is an isomorphism from the cycle, in which neighbours differ by 1 or -1, to its complement, in which they differ by 2 or -2.
+    The graph with five vertices a, b, c, d, z and the edges ab, bc, cd, zb, zc is isomorphic to its complement and not to C_5.
+  lean:
+    path: lean/Arche/Developments/SameGraph/Claim2.lean
+    declaration: Arche.Developments.SameGraph.Claim2.certificate
+    scope: "The whole claim. The isomorphism of the second graph to its complement is the map of the proof in the reading. This graph has a triangle and C_5 has none, so they are not isomorphic."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'The problems "Two with equally many friends" and "Thirteen points and the squares"'
+  claim: >-
+    In every graph with at least two vertices two different vertices have the same degree.
+    Let p be a prime number for which 4 divides p - 1. Join two different remainders modulo p if their difference is a square. This is a graph, each vertex has (p-1)/2 neighbours, and multiplication by any number that is not a square modulo p is an isomorphism to the complement. For p = 13 the squares other than 0 are 1, 3, 4, 9, 10, 12, and 2 is not a square.
+  lean:
+    path: lean/Arche/Developments/SameGraph/Claim3.lean
+    declaration: Arche.Developments.SameGraph.Claim3.certificate
+    scope: "The whole claim, for finite graphs and for every prime number p for which 4 divides p - 1. Also proved are that numbers that are not squares exist, that p = 5 gives the pentagon, and that 2 is a square modulo 17."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

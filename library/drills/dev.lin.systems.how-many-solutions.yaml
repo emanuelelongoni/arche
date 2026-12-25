@@ -1,0 +1,166 @@
+owner: dev.lin.systems.how-many-solutions
+piles:
+- name: one-solution
+  title: What one solution tells
+  show: 1
+  place: after the solutions from one
+  note: '*Two questions, kept apart.* Is there a solution? And how many are there, if there is one? For each of them, ask
+    whether the answer can change if only the right side is changed.'
+  items:
+  - check: dev.lin.systems.how-many-solutions.check-02
+    marks:
+      purpose: what-one-solution-says
+      needs: []
+      world: any
+      load: 2
+- name: read-off
+  title: Read a reduced matrix
+  show: 2
+  place: after reading off the solutions
+  note: '*Go through the four conditions.* Look at each row for its first entry that is not zero. Then look at the whole
+    column of this entry, above it as well as below.'
+  items:
+  - id: dev.lin.systems.how-many-solutions/reduced-or-not
+    marks:
+      purpose: recognise-a-reduced-matrix
+      capability: recognise
+      about:
+      - lin.pivot.reduced
+      needs: []
+      world: matrices
+      load: 1
+      belief: A staircase shape is enough.
+    form: choice
+    many: true
+    question: A matrix is *reduced* if the first nonzero entry of each nonzero row, its *pivot*, is $1$, if it is the only
+      nonzero entry of its column, if it stands further to the right than that of the row before it, and if the zero rows come
+      last. Which of these matrices with rational entries are reduced?
+    options:
+    - $\begin{pmatrix} 0 & 1 & 3 \\ 0 & 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 5 & 0 \\ 0 & 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$
+    notes:
+    - ''
+    - Look above the second pivot.
+    - ''
+    - Where does the zero row stand?
+    - What is the first pivot?
+    answer:
+    - 0
+    - 2
+    explanation: In the first matrix the only pivot stands in the second column, and the other entry of this column is $0$.
+      In the third the pivots stand in the columns $1$ and $3$. The $5$ is in a column without a pivot and does no harm.
+      The second matrix has a $2$ above its second pivot. In the fourth the zero row comes first. In the last a pivot is
+      $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManySolutions.lean
+      declaration: Arche.Drills.Items.HowManySolutions.reduced_or_not
+      scope: Over every field, by the four conditions in the question, the first and the third matrix are reduced and the
+        fourth and the fifth are not. The second is reduced exactly when 2 = 0 in the field, so it is not reduced over the
+        rational or the real numbers. Also where the pivots of the first and the third matrix stand, and which entry or
+        row the reasons for the others name.
+  - check: dev.lin.systems.how-many-solutions.check-04
+    marks:
+      purpose: read-off-solutions
+      needs: []
+      world: matrices
+      load: 2
+- name: rank
+  title: Size and rank
+  show: 1
+  place: after pivots, rank and free unknowns
+  note: '*Columns and rows.* A pivot takes one column and one row. Count what is left over on each side. The one tells about
+    the number of solutions, the other about whether there is one.'
+  items:
+  - check: dev.lin.systems.how-many-solutions.check-05
+    marks:
+      purpose: count-from-the-rank
+      needs: []
+      world: any
+      load: 2
+- name: count
+  title: Count over a finite field
+  show: 2
+  place: after the average
+  note: '*Dimension first.* A space of dimension $d$ over a field with $q$ elements has $q^d$ elements. So find the dimension,
+    and then count. Whether there is a solution at all is a separate question.'
+  items:
+  - check: dev.lin.systems.how-many-solutions.check-06
+    marks:
+      purpose: count-solutions-over-a-finite-field
+      needs: []
+      world: finite field
+      load: 2
+  - id: dev.lin.systems.how-many-solutions/possible-numbers
+    marks:
+      purpose: possible-numbers-of-solutions
+      capability: apply
+      about:
+      - lin.systems.count
+      needs: []
+      world: finite field
+      load: 2
+      belief: A system has no solution, one, or infinitely many.
+    form: choice
+    many: true
+    question: A system of two linear equations for three unknowns over the field with $3$ elements is given. Coefficients
+      may be $0$. Which numbers can be the number of its solutions?
+    options:
+    - $0$
+    - $1$
+    - $3$
+    - $6$
+    - $9$
+    - $27$
+    notes:
+    - ''
+    - At least how many unknowns are free?
+    - ''
+    - Is this a power of $3$?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    - 5
+    explanation: 'If there is a solution, their number is $3^{3-r}$, where $r$ is the rank, and $r$ is at most $2$. So it
+      is $3$, $9$ or $27$. All three occur: for $x = 0$, $y = 0$, for $x = 0$, $x = 0$, and for two equations $0 = 0$. There
+      is no solution for $x = 0$, $x = 1$. With two equations for three unknowns at least one unknown is free. So a single
+      solution is impossible.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HowManySolutions.lean
+      declaration: Arche.Drills.Items.HowManySolutions.possible_numbers
+      scope: For every field with 3 elements the numbers of solutions of systems of two equations for three unknowns, zero
+        coefficients allowed, are exactly 0, 3, 9 and 27, so never 1 or 6. If there is a solution, there are 3^(3-r), where
+        r is the rank and is at most 2. The four systems in the explanation have 3, 9, 27 and 0 solutions.
+- name: contradiction
+  title: Show that there is no solution
+  show: 1
+  place: after the changes that led to a zero row
+  note: '*Make the unknowns disappear.* Take the unknowns one after the other. Each occurs in two of the equations, so the
+    first choice decides all the others.'
+  items:
+  - check: dev.lin.systems.how-many-solutions.check-07
+    marks:
+      purpose: find-the-contradiction
+      needs: []
+      world: matrices
+      load: 2
+- name: square
+  title: As many equations as unknowns
+  show: 1
+  place: after the square system that fails
+  note: '*Three doors to one room.* For a square matrix several statements that sound different say that the rank is as
+    large as it can be. Ask of each statement below what it says about the rank.'
+  items:
+  - check: dev.lin.systems.how-many-solutions.check-08
+    marks:
+      purpose: square-systems
+      needs: []
+      world: any
+      load: 3

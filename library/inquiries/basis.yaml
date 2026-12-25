@@ -1,0 +1,58 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: good-names
+  title: The right basis for a question
+  question: |-
+    All polynomials of degree at most $3$ with rational coefficients, with $0$ among them, form a space. Everybody writes them in the basis $1, x, x^2, x^3$. This is good for some questions and bad for others.
+
+    1. For each of these questions find a basis in which one can read off the answer from the coordinates, almost without calculating.
+       - What are the values at $0$, $1$, $2$ and $3$?
+       - What are the value and the first three derivatives at $5$?
+       - Is the polynomial even, that is, is $p(-x) = p(x)$?
+       - What is $p(0) + p(1) + \dots + p(n)$, as a formula in $n$?
+       - Is $p(k)$ a whole number for every whole number $k$, negative ones too?
+    2. Translate between two of your bases. Can the whole table of the translation be found without solving equations?
+    3. Use what you have for a formula for $1^3 + 2^3 + \dots + n^3$. What must you add to your basis to get one for $1^4 + 2^4 + \dots + n^4$ too?
+    4. Ask a question of your own about polynomials, for which none of the bases so far is good. Find the right one.
+  good:
+    - "For each basis it is shown that it is one, by a reason and not by a long calculation."
+    - "It says what makes a basis good for a question: which linear map becomes simple in it."
+    - "The question about whole numbers is answered in both directions."
+  note: |-
+    There is a basis that is good for the last two questions. In it $x^3$ has the coordinates $0, 1, 6, 6$.
+  why: |-
+    *Choosing names is part of the work.* The space does not tell you which basis to take. The question does.
+- id: same-grid
+  title: Two bases of one grid
+  question: |-
+    Consider the points of the plane with whole coordinates. From $(1, 0)$ and $(0, 1)$ one reaches all of them, if one may multiply by whole numbers, negative ones too, and add. Other pairs do it too, for example $(2, 1)$ and $(1, 1)$. We call such a pair a basis of the grid.
+
+    1. Try many pairs. Which are a basis of the grid, and which are not? Draw the parallelogram that belongs to a pair, and look at what lies in it.
+    2. Find a rule by which one can tell from the four numbers whether a pair is a basis of the grid. Prove it. The matrix that translates between two bases will help you: what do you know about its entries, and about those of its inverse?
+    3. Two independent points are given that are not a basis of the grid. What share of all points do they reach, one of every how many? Make a conjecture.
+    4. Which points belong to some basis of the grid? Given such a point, find all points that form a basis of the grid together with it.
+    5. What is the same for a basis of the plane and for a basis of the grid, and what is different? Look at the sentences about bases that you know, and test each one on the grid. Go on to three dimensions, if you like.
+  good:
+    - "The rule comes from many examples and has a proof in both directions."
+    - "It is said where one would have to divide, and what happens because one cannot."
+    - "All points that form a basis with a given one are described at once, and it is shown that there are no others."
+  note: |-
+    For the first part: $(2, 1)$ and $(1, 2)$ are independent and are not a basis of the grid. They do not reach $(1, 0)$. In each row they reach exactly one of any three neighbouring points. For the fourth part it helps to know [which numbers are reached from two](/read/dev.nt.division.linear-equation.reached-from-two).
+  why: |-
+    *A theory shows what it needs when one takes something away.* Only the division is missing here, and some of the sentences on bases still hold.
+- id: respecting
+  title: Functions that respect something
+  question: |-
+    There are functions $f$ on the real numbers with $f(x + y) = f(x) + f(y)$ that nobody can draw. How much more must one ask, so that they disappear?
+
+    1. Which further demands make sure that $f$ has the form $f(x) = cx$? Try: $f$ is continuous; $f$ is continuous at one point; $x \le y$ always implies $f(x) \le f(y)$; there is a number $M$ with $|f(x)| \le M$ for all $x$ between $0$ and $1$. Find a demand that is as weak as you can make it.
+    2. Which functions satisfy $f(x + y) = f(x) + f(y)$ and also $f(xy) = f(x)\,f(y)$?
+    3. Look at the three relatives $f(x + y) = f(x)\,f(y)$, $f(xy) = f(x) + f(y)$ and $f(xy) = f(x)\,f(y)$. On which numbers should $f$ be defined, so that each is interesting? Lead them back to the first equation where you can. Are there functions among them that nobody can draw?
+    4. Now let $f$ go from the complex numbers to the complex numbers, with the two equations of the second part. Which such functions do you find? Which step of your proof for the real numbers fails? Which further demand leaves only the ones that you found?
+  good:
+    - "It is shown for each demand why it is enough, or a strange function is given that satisfies it."
+    - "In the third part it is said which map translates one equation into another, and where it is defined."
+    - "Where the answer is not known to you, it says so, and says what was tried."
+  note: |-
+    For the second part: on the real numbers there are exactly two such functions. You need not assume that they are continuous. It comes out. On the complex numbers there are many more than the three that one finds first. We quote this and do not prove it.
+  why: |-
+    *Choice and order pull in different directions.* A basis over the rational numbers gives very many functions. One small demand about nearness or order takes almost all of them away.

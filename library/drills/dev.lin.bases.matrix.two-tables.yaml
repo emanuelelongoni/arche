@@ -1,0 +1,210 @@
+owner: dev.lin.bases.matrix.two-tables
+piles:
+- name: columns
+  title: Column by column
+  show: 2
+  place: before "Why are matrices multiplied like that?"
+  note: '*One vector at a time.* Take the first basis vector, find its image, write down the coordinates of the image, and
+    you have the first column. Then the next. Only at the end look at the whole table.'
+  items:
+  - id: dev.lin.bases.matrix.two-tables/quarter-turn
+    marks: {purpose: write-a-matrix, capability: apply, about: [lin.bases.matrix], needs: [], world: plane, load: 1, belief: The
+        images of the basis vectors stand in the rows.}
+    form: numbers
+    question: The real plane is turned by a right angle about $0$, so that $(1, 0)$ goes to $(0, 1)$. What is the matrix
+      of this map in the standard basis?
+    rows:
+    - First row, first column
+    - First row, second column
+    - Second row, first column
+    - Second row, second column
+    answer:
+    - 0
+    - -1
+    - 1
+    - 0
+    explanation: The first column is the image $(0, 1)$ of $(1, 0)$. The second column is the image $(-1, 0)$ of $(0, 1)$.
+      So the first row is $0, -1$ and the second row is $1, 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTables.lean
+      declaration: Arche.Drills.Items.TwoTables.quarter_turn
+      scope: In the real plane, the turn by a right angle sends (1, 0) to (0, 1), and every turn about 0 that does so sends
+        (0, 1) to (-1, 0) and has the matrix with the rows 0, -1 and 1, 0 in the standard basis. It is proved too that such
+        a turn makes every vector perpendicular to its image and keeps its length.
+  - id: dev.lin.bases.matrix.two-tables/derivative-as-matrix
+    marks: {purpose: write-a-matrix, capability: apply, about: [lin.bases.matrix], needs: [derivatives], world: polynomials,
+      load: 2, belief: The images of the basis vectors stand in the rows.}
+    form: choice
+    question: The derivative is a linear map from the space of the polynomials $a + bx + cx^2$ to itself. Which matrix does
+      it have in the basis $1, x, x^2$, used on both sides? The coefficients are rational numbers.
+    options:
+    - $\begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 2 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}$
+    notes:
+    - Where does this matrix send the coordinates of $x^2$?
+    - ''
+    - Where does this matrix send the coordinates of $x$?
+    answer: 1
+    explanation: The derivatives of $1$, $x$ and $x^2$ are $0$, $1$ and $2x$. Their coordinates are $(0, 0, 0)$, $(1, 0,
+      0)$ and $(0, 2, 0)$. These are the columns.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTables.lean
+      declaration: Arche.Drills.Items.TwoTables.derivative_as_matrix
+      scope: The space consists of the rational polynomials a + bx + cx², and 1, x, x² is a basis of it. In this basis the
+        derivative has the second matrix, and not the first or the third. The derivatives in the explanation are proved,
+        and what the two wrong matrices do to the coordinates of x² and of x, which the notes ask.
+- name: products
+  title: One after the other
+  show: 1
+  place: before "From one basis to another"
+  note: '*Think of maps, not of numbers.* What does the first map do to a basis vector? What does the second one do to the
+    result? The map that is applied first stands on the right.'
+  items:
+  - id: dev.lin.bases.matrix.two-tables/turn-then-reflect
+    marks: {purpose: product-is-composition, capability: apply, about: [lin.bases.matrix-laws], needs: [], world: plane,
+      load: 2, belief: The order of two maps does not matter.}
+    form: numbers
+    question: In the real plane let $R$ be the turn by a right angle that sends $(1, 0)$ to $(0, 1)$, and let $S$ be the
+      reflection $(x, y) \mapsto (x, -y)$.
+    rows:
+    - 'First $R$, then $S$: the first coordinate of the image of $(1, 0)$'
+    - The second coordinate
+    - 'First $S$, then $R$: the first coordinate of the image of $(1, 0)$'
+    - The second coordinate
+    answer:
+    - 0
+    - -1
+    - 0
+    - 1
+    explanation: First $R$ sends $(1, 0)$ to $(0, 1)$, and then $S$ sends this to $(0, -1)$. In the other order $S$ leaves
+      $(1, 0)$ where it is, and then $R$ sends it to $(0, 1)$. So the two orders give different maps, and different products
+      of matrices.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTables.lean
+      declaration: Arche.Drills.Items.TwoTables.turn_then_reflect
+      scope: In the real plane, for every turn R about 0 that sends (1, 0) to (0, 1), the images of (1, 0) under the two
+        orders are (0, -1) and (0, 1), with the steps of the explanation. So the two maps are different, and so are the
+        two products of their matrices.
+- name: change
+  title: Old names and new names
+  show: 2
+  place: before "What belongs to the map?"
+  note: '*Test it with one vector.* If you are not sure whether to use a matrix or its inverse, take the first vector of
+    the new basis. You know both of its names.'
+  items:
+  - id: dev.lin.bases.matrix.two-tables/which-way
+    marks: {purpose: change-of-basis, capability: explain, about: [lin.bases.change], needs: [], world: plane, load: 2,
+      belief: The matrix whose columns are the new vectors turns old coordinates into new ones.}
+    form: choice
+    question: In the plane let $u = (2, 1)$ and $w = (1, 1)$ be a new basis, and let $P$ be the matrix with the columns
+      $u$ and $w$. What does one get by multiplying $P$ with the column of the numbers $a$ and $b$?
+    options:
+    - The point $a\,u + b\,w$ in standard coordinates
+    - The coordinates of the point $(a, b)$ in the basis $u, w$
+    notes:
+    - ''
+    - Try $a = 1$, $b = 0$. What are the coordinates of the point $(1, 0)$ in the basis $u, w$?
+    answer: 0
+    explanation: The result is $a$ times the first column plus $b$ times the second, that is $a\,u + b\,w$, written in the
+      standard basis. So $P$ makes of the new coordinates the standard ones. For the other way one needs $P^{-1}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTables.lean
+      declaration: Arche.Drills.Items.TwoTables.which_way
+      scope: Over every field, u and w are a basis, P times the column of a and b is the point a u + b w, and the inverse
+        of P makes of a point its coordinates in the basis u, w. The second option fails at a = 1, b = 0, where the coordinates
+        are 1 and -1. Over the real numbers it fails for all a, b that are not both 0.
+  - id: dev.lin.bases.matrix.two-tables/stretch-in-another-basis
+    marks: {purpose: change-of-basis, capability: apply, about: [lin.bases.change], needs: [], world: plane, load: 3}
+    form: numbers
+    question: A linear map $T$ of the real plane sends $(1, 1)$ to $3 \cdot (1, 1)$ and $(1, -1)$ to itself. What is its
+      matrix in the standard basis?
+    rows:
+    - First row, first column
+    - First row, second column
+    - Second row, first column
+    - Second row, second column
+    answer:
+    - 2
+    - 1
+    - 1
+    - 2
+    explanation: We have $(1, 0) = \tfrac12 (1, 1) + \tfrac12 (1, -1)$, so its image is $\tfrac32 (1, 1) + \tfrac12 (1,
+      -1) = (2, 1)$. And $(0, 1) = \tfrac12 (1, 1) - \tfrac12 (1, -1)$ has the image $\tfrac32 (1, 1) - \tfrac12 (1, -1)
+      = (1, 2)$. These are the columns.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTables.lean
+      declaration: Arche.Drills.Items.TwoTables.stretch_in_another_basis
+      scope: Over every field in which 2 is not 0, so also over the real numbers, there is exactly one such linear map,
+        and its matrix in the standard basis has the rows 2, 1 and 1, 2. The steps of the explanation are proved too.
+- name: belongs
+  title: Of the map, or of the basis?
+  show: 1
+  place: before "No basis is the first"
+  note: '*Can you say it without coordinates?* Try to say the property in words that speak only of the map. If you succeed,
+    it holds in every basis. If you do not, look for a basis in which it is lost.'
+  items:
+  - id: dev.lin.bases.matrix.two-tables/survives-a-change
+    marks: {purpose: what-is-of-the-map, capability: recognise, about: [lin.bases.change], needs: [], world: any vector
+        space, load: 2, belief: What one sees in a matrix is a property of the map.}
+    form: choice
+    many: true
+    question: 'Let $V$ have a finite basis. Let $A$ be the matrix of a linear map $T : V \to V$ in some basis, the same
+      on both sides, and let $A^\prime$ be its matrix in another basis, again the same on both sides. Which properties of
+      $A$ does $A^\prime$ always share?'
+    options:
+    - $A^2 = 0$
+    - The entry in the upper left corner is $0$
+    - $A$ has an inverse
+    - One column of $A$ consists of zeros
+    - $A$ is the identity matrix
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The first says that $T \circ T = 0$, the third that $T$ is an isomorphism, and the last that $T$ sends
+      each vector to itself. None of these mentions a basis. But take the map that sends $(1, 0)$ to $(0, 1)$ and $(0, 1)$
+      to $0$. Its matrix in the standard basis has the entry $0$ in the upper left corner, and a column of zeros. In the
+      basis $(1, 0), (1, 1)$ both vectors go to $(0, 1) = -(1, 0) + (1, 1)$. So the matrix has the columns $(-1, 1)$ and
+      $(-1, 1)$, without a zero.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTables.lean
+      declaration: Arche.Drills.Items.TwoTables.survives_a_change
+      scope: For every linear map of a vector space with a finite basis to itself, over every field, and for any two bases,
+        each of the three keyed properties holds for one matrix exactly when it holds for the other, because it says what
+        the explanation says about the map. Over every field the map of the explanation has a matrix with 0 in the upper
+        left corner and a column of zeros, and in the other basis a matrix without any 0.
+- name: count
+  title: How many bases?
+  show: 1
+  place: before "What to take with you"
+  note: '*Choose one vector after the other.* The first can be anything but zero. How many vectors does it already reach?
+    The next one has to be new.'
+  items:
+  - id: dev.lin.bases.matrix.two-tables/count-bases
+    marks: {purpose: bases-and-invertible-matrices, capability: apply, about: [lin.bases.change], needs: [], world: finite
+        field, load: 2}
+    form: numbers
+    question: Consider the plane over the field with three elements. It has $9$ vectors.
+    rows:
+    - How many bases has it, if the order of the two vectors counts?
+    - How many invertible matrices with two rows and two columns are there over this field?
+    answer:
+    - 48
+    - 48
+    explanation: The first vector can be any of the $8$ that are not $0$. It reaches its $3$ multiples, so for the second
+      vector $9 - 3 = 6$ remain. This gives $8 \cdot 6 = 48$ bases with an order. The columns of an invertible matrix are
+      such a basis, and each such basis gives one invertible matrix. So there are $48$ of these too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoTables.lean
+      declaration: Arche.Drills.Items.TwoTables.count_bases
+      scope: Over every field with three elements the plane has 9 vectors and 48 bases with a fixed order, and there are
+        48 invertible matrices with two rows and two columns. The counts 8, 3 and 6 of the explanation are proved, and that
+        a matrix is invertible exactly when its columns are a basis.

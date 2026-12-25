@@ -1,0 +1,58 @@
+id: lin.bilinear.exists.proof
+kind: proof
+cluster: lin-bilinear
+status: draft
+title: The relations are sent to zero
+gist: A map on pairs extends to formal combinations, and bilinearity is exactly what makes it zero on the relations.
+body: |-
+  *The argument*
+
+  By construction $U\otimes V=\mathcal F/S$. Here $\mathcal F$ has the set $U\times V$ of all pairs as a basis, and $S$ is spanned by the relations that bilinearity asks for.
+
+  *Step 1.* There is a linear map $F\colon\mathcal F\to W$ with $F((u,v))=f(u,v)$ for every pair. The pairs are a basis of $\mathcal F$, so the values may be chosen.
+
+  *Step 2.* The map $F$ is $0$ on $S$. On a relation of the first kind its value is $f(au+bu',v)-af(u,v)-bf(u',v)=0$, because $f$ is linear in the first argument. For the second kind use the second argument. So $F$ is $0$ on a spanning set of $S$.
+
+  *Step 3.* There is exactly one $\sigma$. Put $\sigma(z+S)=F(z)$. If $z+S=z'+S$, then $z-z'\in S$, so $F(z)=F(z')$ by step 2. Hence $\sigma$ is well defined. It is linear because $F$ is, and $\sigma(u\otimes v)=F((u,v))=f(u,v)$. There is at most one such map by [[lin.tensor.unique]]. The map $(u,v)\mapsto u\otimes v$ is bilinear by [[lin.tensor.quotient]], so $U\otimes V$ has the universal property. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bilinear.exists
+requires:
+- atom: lin.tensor.quotient
+  capability: apply
+  reason: Write the tensor product as a quotient by the span of the relations.
+- atom: lin.maps.extension
+  capability: apply
+  reason: Choose the values of a linear map freely on a basis.
+- atom: lin.tensor.unique
+  capability: apply
+  reason: Know that there is at most one such linear map.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a linear map $F\colon\mathcal F\to W$ with $F((u,v))=f(u,v)$ for every pair.
+  title: A linear map on formal combinations
+- id: s2
+  output: The map $F$ is $0$ on $S$.
+  title: The relations
+  after:
+  - s1
+- id: s3
+  output: There is exactly one $\sigma$.
+  title: The quotient
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/Exists.lean
+  declaration: Arche.Lessons.First.L2Tensors.Exists.linearization
+  scope: 'For arbitrary vector spaces over a field and the tensor product of lin.tensor.quotient, the quotient of
+    the free space on the pairs by the span of the relations: every bilinear f has exactly one linear σ with σ(u
+    ⊗ v) = f(u,v), and U ⊗ V with ⊗ has the universal property as defined in lin.tensor.universal, for targets in
+    any one universe. The proof follows the three steps: F on the basis of pairs, F = 0 on the relations and on
+    their span, σ(z + S) = F(z) well defined and linear; that there is at most one σ, and that ⊗ is bilinear, are
+    taken from the certificates of lin.tensor.unique and lin.tensor.quotient.'

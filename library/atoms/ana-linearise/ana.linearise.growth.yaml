@@ -1,0 +1,23 @@
+id: ana.linearise.growth
+kind: statement
+cluster: ana-linearise
+status: draft
+title: A bound for the derivative along a segment
+gist: Along a straight segment a map moves no farther than its derivative allows, and where the derivative vanishes
+  on a connected open set the map is constant.
+body: |-
+  Let $V$ and $W$ be normed spaces over $K=\mathbb R$ or $\mathbb C$, let $U\subseteq V$ be open, and let $f:U\to W$ be differentiable at every point of $U$.
+
+  (a) Let $a,b\in U$ be points such that the segment $\{a+t(b-a):0\le t\le1\}$ lies in $U$, and let $\|Df(x)\|\le M$ for all $x$ on the segment. Then $\|f(b)-f(a)\|\le M\|b-a\|$.
+
+  (b) More generally, if $A\in L(V,W)$ and $\|Df(x)-A\|\le M$ for all $x$ on the segment, then $\|f(b)-f(a)-A(b-a)\|\le M\|b-a\|$.
+
+  (c) Let $U$ be *connected*, which means that $U$ is not the union of two disjoint nonempty open sets. If $Df(x)=0$ for all $x\in U$, then $f$ is constant.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.linearise.derivative
+  capability: read
+  reason: The derivative between normed spaces.

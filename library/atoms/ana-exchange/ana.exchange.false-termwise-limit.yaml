@@ -1,0 +1,16 @@
+id: ana.exchange.false-termwise-limit
+kind: refuted-claim
+cluster: ana-exchange
+status: draft
+title: May one take the limit in each term?
+gist: Each term converges, all sums exist, and so one expects the limit of the sums to be the sum of the limits.
+body: For $n,k\ge1$ let $a_{nk}\ge0$ be numbers such that $\sum_ka_{nk}$ converges for each $n$. Let $a_{nk}\to
+  a_k$ for $n\to\infty$, for each $k$, and let $\sum_ka_k$ converge. Then $\sum_ka_{nk}\to\sum_ka_k$ for $n\to\infty$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: The rows and the limits are infinite series.

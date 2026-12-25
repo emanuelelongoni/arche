@@ -1,0 +1,48 @@
+# The two theorems of the page, side by side. Every strut is a true dependence: what stands lower is used by what
+# stands higher.
+alt: >-
+  Two stems that rise from one root. Root: over a field every independent family can be completed to a basis. Left stem:
+  if S forgets all that T forgets, the rule sending T(v) to S(v) is well defined on the image of T; it is extended by a
+  complement; so S is computed from T. Right stem: if T reaches all that S reaches, each vector of a basis has an original;
+  the originals fix a linear map; so S is reached through T. At the top the identity is put for S: injective linear
+  maps can be undone afterwards, surjective ones beforehand.
+caption: 'Read it from the bottom: along each line, what stands lower is used by what stands higher. The two theorems are mirror images. In their proofs the choice comes at different moments: on the left $R$ is first forced and then extended by a choice, on the right one first chooses, and then $R$ is forced.'
+height: {wide: 580, narrow: 640}
+ground: {wide: 424, narrow: 476}
+rooms:
+  goal:
+    text: 'Injective: undone afterwards.<br>Surjective: undone beforehand'
+    wide: [50, 46, 46, 72]
+    narrow: [50, 44, 80, 72]
+    tone: goal
+  loss:
+    text: '$\ker T \subseteq \ker S$:<br>there is $R$ with $S = R \circ T$'
+    wide: [22, 196, 38, 84]
+    narrow: [25, 190, 48, 104]
+  image:
+    text: '$T(v) \mapsto S(v)$ is well defined.<br>Extend it by a complement'
+    wide: [22, 344, 40, 84]
+    narrow: [25, 364, 48, 124]
+  reach:
+    text: '$\operatorname{im} S \subseteq \operatorname{im} T$:<br>there is $R$ with $S = T \circ R$'
+    wide: [78, 196, 38, 84]
+    narrow: [75, 190, 48, 104]
+  originals:
+    text: 'For a basis $z_i$ choose $v_i$<br>with $T(v_i) = S(z_i)$'
+    wide: [78, 344, 40, 84]
+    narrow: [75, 364, 48, 124]
+  root:
+    text: 'Over a field every independent<br>family lies in a basis'
+    wide: [50, 506, 52, 84]
+    narrow: [50, 562, 86, 96]
+    tone: ground
+struts:
+  - [loss, goal, 15, -30]
+  - [reach, goal, 15, 30]
+  - [image, loss, 14, 0]
+  - [originals, reach, 14, 0]
+  - [root, image, 17, -60]
+  - [root, originals, 17, 60]
+routes:
+  - {text: what is<br> forgotten, wide: [9, 430], narrow: [14, 460]}
+  - {text: what is<br> reached, wide: [92, 430], narrow: [88, 460]}

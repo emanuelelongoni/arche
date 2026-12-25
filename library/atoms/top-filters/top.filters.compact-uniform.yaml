@@ -1,0 +1,23 @@
+id: top.filters.compact-uniform
+kind: statement
+cluster: top-filters
+status: draft
+title: On a compact space continuous means uniformly continuous
+gist: Finitely many degrees of closeness, one for each member of a covering, have a common smaller one.
+body: Let $X$ and $Y$ be uniform spaces, and let $X$ be compact in its topology. Every continuous map $f:X\to Y$
+  is uniformly continuous.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.filters.uniformity
+  capability: read
+  reason: Know uniformly continuous maps.
+- atom: top.compact.sequential
+  capability: read
+  reason: Know compact spaces.
+relations:
+- relation: generalises
+  target: top.compact.heine-cantor
+  reason: There both spaces are metric spaces.

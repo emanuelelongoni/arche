@@ -1,0 +1,28 @@
+id: nt.whole.index
+kind: statement
+cluster: nt-whole
+status: draft
+title: The discriminant limits what can be missing
+gist: The discriminant of a basis of whole numbers is that of the field times the square of an index, so its square
+  factors limit what can be missing.
+body: |-
+  Let $K$ be a number field of degree $n$ and discriminant $d_K$. Let $b_1,\ldots,b_n\in\mathcal O_K$ be a basis of $K$ over $\mathbb Q$, and let $M$ be the group of all $x_1b_1+\cdots+x_nb_n$ with integers $x_i$. Then $M$ has a finite index $f$ in $\mathcal O_K$ with respect to addition, and
+  $$\operatorname{disc}(b_1,\ldots,b_n)=f^2\,d_K.$$
+  Moreover $f\alpha\in M$ for every $\alpha\in\mathcal O_K$.
+
+  In particular, if $\operatorname{disc}(b_1,\ldots,b_n)$ is not divisible by the square of a prime number, then $M=\mathcal O_K$. In general only a prime $p$ with $p^2\mid\operatorname{disc}(b_1,\ldots,b_n)$ can divide $f$. The converse is false. For $\sqrt3$ the discriminant $\operatorname{disc}(1,\sqrt3)=12$ is divisible by $2^2$, and $1,\sqrt3$ is an integral basis by [[nt.ideals.integers]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.integral-basis
+  capability: read
+  reason: Know an integral basis and the discriminant of the field.
+relations:
+- relation: uses
+  target: grp.abelian.index-is-determinant
+  reason: The index of a subgroup of a grid is the determinant of a matrix.
+- relation: illuminates
+  target: nt.frobenius.factorisation
+  reason: That theorem needs a generator whose index is not divisible by the prime in question.

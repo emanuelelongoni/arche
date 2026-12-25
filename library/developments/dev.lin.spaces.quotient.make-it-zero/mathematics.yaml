@@ -1,0 +1,124 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening: the cube seen along its diagonal'
+  claim: In R^3 let W be the line of the multiples of (1, 1, 1). The eight points with coordinates 0 or 1 lie in exactly seven cosets of W; (0,0,0) and
+    (1,1,1) are in the same coset, and the other six are in six further cosets, all different. The cosets of (1,0,0), (0,1,0) and (0,0,1) add up to zero
+    in R^3/W.
+  lean:
+    path: lean/Arche/Developments/MakeItZero/Claim1.lean
+    declaration: Arche.Developments.MakeItZero.Claim1.certificate
+    scope: All parts of the claim. The eight points are shown to be eight, two points have the same coset exactly when they differ by a multiple of (1,
+      1, 1), and the only two different corners with the same coset are (0, 0, 0) and (1, 1, 1).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause on numbers up to whole numbers
+  claim: Two real numbers are called equivalent if their difference is an integer. Sums respect this, halving does not (0 and 1). In general let W be an
+    additive subgroup of a vector space V over a field K. Then the rule r(v + W) = rv + W is well defined for all r in K and v in V if and only if W is
+    closed under multiples, that is, a subspace.
+  lean:
+    path: lean/Arche/Developments/MakeItZero/Claim2.lean
+    declaration: Arche.Developments.MakeItZero.Claim2.certificate
+    scope: All parts of the claim, for every field K, every vector space V over K and every additive subgroup W. Well defined is also shown to mean that
+      there is an operation of K on the cosets with r(v + W) = rv + W, and closed under multiples to mean that W is a subspace.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"For the hikers", twice'
+  claim: 'For real a, b, c: ax + by + cz is unchanged under (x, y, z) -> (x + t, y + t, z + t) for all x, y, z, t if and only if a + b + c = 0. The map
+    (x, y, z) -> (y - x, z - y) is linear and surjective onto R^2, and its kernel is the line of the multiples of (1, 1, 1); so R^3/W is isomorphic to R^2.'
+  lean:
+    path: lean/Arche/Developments/MakeItZero/Claim3.lean
+    declaration: Arche.Developments.MakeItZero.Claim3.certificate
+    scope: All parts of the claim. The isomorphism from R^3/W to R^2 is the one that sends the coset of (x, y, z) to (y - x, z - y).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"In calculus"'
+  claim: 'Let V be the space of the differentiable functions on the real line and D : V -> (functions) the derivative. Its kernel consists of the constants.
+    D gives an isomorphism from V/constants to the image of D. The inverse sends g to the coset of all f with f'' = g, and is linear.'
+  lean:
+    path: lean/Arche/Developments/MakeItZero/Claim4.lean
+    declaration: Arche.Developments.MakeItZero.Claim4.certificate
+    scope: 'All parts of the claim. Differentiable means differentiable at every real number, and the derivative goes into the space of all functions from
+      the real line to the real numbers. The integral sign itself is not modelled: what is proved is that the inverse sends g to the coset whose elements
+      are the f with f'' = g.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"With limits"'
+  claim: On the space of the convergent real sequences the limit is linear and surjective onto R, and its kernel consists of the sequences with limit 0.
+    So the quotient of the convergent sequences by the sequences with limit 0 is isomorphic to R.
+  lean:
+    path: lean/Arche/Developments/MakeItZero/Claim5.lean
+    declaration: Arche.Developments.MakeItZero.Claim5.certificate
+    scope: All parts of the claim. A sequence is a function on 0, 1, 2, ... . The isomorphism is the one that sends the coset of a sequence to its limit.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Why not choose one vector from each coset?"'
+  claim: Let V be the direct sum of its subspaces W and C. Then every coset of W meets C in exactly one point, and C -> V/W, c -> c + W is an isomorphism.
+    In R^3 the planes z = 0 and x + y + z = 0 are both complements of the line of the multiples of (1, 1, 1), and a subspace that is a plane is a complement
+    of this line if and only if it does not contain (1, 1, 1).
+  lean:
+    path: lean/Arche/Developments/MakeItZero/Claim6.lean
+    declaration: Arche.Developments.MakeItZero.Claim6.certificate
+    scope: All parts of the claim. The first part is proved for every field K, every vector space V over K and all subspaces W and C with V as their direct
+      sum, in infinite dimension too. A plane is a subspace of dimension 2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The push, and what it does to the quotient
+  claim: Over any field K let f(x, y) = (x + y, y) on K^2 and W = {(x, 0)}. Then f is a linear bijection, fixes every point of W, maps no one-dimensional
+    subspace other than W to itself, and maps every coset of W to itself. For every vector space V, subspace W and linear bijection f with f(W) = W the
+    rule v + W -> f(v) + W is a well-defined linear bijection of V/W.
+  lean:
+    path: lean/Arche/Developments/MakeItZero/Claim7.lean
+    declaration: Arche.Developments.MakeItZero.Claim7.certificate
+    scope: All parts of the claim, for every field K, those of characteristic 2 and the finite ones included. The last part is proved for every vector space,
+      in infinite dimension too, and the bijection of V/W is shown to be linear.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "A root from nothing"
+  claim: Let P be the real polynomials and W the set of the multiples of x^2 + 1. W is a subspace, every coset contains exactly one polynomial a + bx, and
+    (a, b) -> (a + bx) + W is a linear isomorphism from R^2 to P/W. The product (p + W)(q + W) = pq + W is well defined. The square of the coset of x is
+    the coset of -1, and a + bx + W -> a + bi is a bijection to the complex numbers that respects sums and products.
+  lean:
+    path: lean/Arche/Developments/MakeItZero/Claim8.lean
+    declaration: Arche.Developments.MakeItZero.Claim8.certificate
+    scope: All parts of the claim. The bijection to the complex numbers sends the coset of a polynomial to its value at i.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

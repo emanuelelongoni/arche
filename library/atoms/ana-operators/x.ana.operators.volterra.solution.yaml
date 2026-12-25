@@ -1,0 +1,43 @@
+id: x.ana.operators.volterra.solution
+kind: solution
+cluster: ana-operators
+status: draft
+title: 'Solution: the constant function is the worst case'
+gist: Repeated integration divides by factorials, so the geometric series of the operator converges for every factor.
+body: |-
+  *The answer*
+
+  (a) $\|T\|=1$. (b) $\|T^n\|=\frac1{n!}$. (c) The solution is $f=\sum_{n\ge0}\lambda^nT^ng$.
+
+  *The argument*
+
+  (a) The function $Tf$ is continuous, since $|Tf(x)-Tf(y)|\le\|f\||x-y|$, and $T$ is linear. We have $|Tf(x)|\le x\|f\|\le\|f\|$. For the constant function $1$ we get $T1(x)=x$ with the norm $1$. So $\|T\|=1$.
+
+  (b) By induction $|T^nf(x)|\le\frac{x^n}{n!}\|f\|$. For $n=1$ this was shown, and $|T^{n+1}f(x)|\le\int_0^x\frac{s^n}{n!}\|f\|\,ds=\frac{x^{n+1}}{(n+1)!}\|f\|$. So $\|T^n\|\le\frac1{n!}$. For the constant function $1$ we have $T^n1(x)=\frac{x^n}{n!}$, which has the norm $\frac1{n!}$. So equality holds.
+
+  (c) The equation says $(1-\lambda T)f=g$. The series $S=\sum_{n\ge0}\lambda^nT^n$ converges absolutely in $L(V)$, since $\sum\frac{|\lambda|^n}{n!}$ is finite. The product with $T$ is continuous, so $\lambda TS=S\lambda T=S-1$. Hence $(1-\lambda T)S=S(1-\lambda T)=1$. If $f$ is a solution, then $f=S(1-\lambda T)f=Sg$. Conversely $f=Sg$ is a solution. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.ana.operators.volterra
+requires:
+- atom: ana.operators.space
+  capability: apply
+  reason: Bounded maps of a Banach space form a Banach space with a product.
+- atom: ana.near.absolute-series
+  capability: apply
+  reason: An absolutely convergent series of maps converges.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/Volterra.lean
+  declaration: Arche.Lessons.First.W5Operators.Volterra.solution
+  scope: 'All three parts on C([0,1]) with the maximum norm: T is constructed as a bounded linear map, ‖T‖ = 1,
+    ‖Tⁿ‖ = 1/n! for n ≥ 1 by the induction and the function 1, and for all real λ and g exactly one solution, the
+    sum of the series ∑ λⁿTⁿg. In the integral f is extended to the line by its values at the ends, which changes
+    nothing on [0,1]. The two products of 1 - λT with the series S are computed for any bounded linear map R of
+    a Banach space with ‖Rⁿ‖ ≤ 1/n!, and then used for T.'

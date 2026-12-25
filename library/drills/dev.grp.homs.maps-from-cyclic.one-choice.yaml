@@ -1,0 +1,264 @@
+owner: dev.grp.homs.maps-from-cyclic.one-choice
+piles:
+- name: agree
+  title: How much must one know?
+  show: 2
+  place: after generators decide
+  note: '*Look for two homomorphisms that agree.* To show that a set of elements is not enough, name two different homomorphisms
+    with the same values on it. To show that it is enough, see what the set generates.'
+  items:
+  - id: dev.grp.homs.maps-from-cyclic.one-choice/agree-on-integers
+    marks: {purpose: agree-on-generators, capability: apply, about: [grp.homs.determined-on-generators], needs: [], world: integers,
+      load: 2, belief: Homomorphisms that agree at infinitely many elements are equal.}
+    form: choice
+    many: true
+    question: Two homomorphisms $f$ and $g$ from $\mathbb{Z}$, under addition, to the same group agree at the numbers given.
+      In which cases does it follow that $f = g$?
+    options:
+    - at $12$ and $15$
+    - at $8$ and $15$
+    - at $6$, $10$ and $15$
+    - at all multiples of $3$
+    - at all numbers greater than $99$
+    notes:
+    - Which numbers can you reach from $12$ and $15$ by adding and subtracting?
+    - ''
+    - ''
+    - Is $1$ reached?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: If $f$ and $g$ agree at two numbers, they agree at their sum and difference. From $8$ and $15$ one gets
+      $2 \cdot 8 - 15 = 1$, and from $6$, $10$ and $15$ one gets $6 + 10 - 15 = 1$. Also $101 - 100 = 1$. And $1$ generates
+      $\mathbb{Z}$. But all numbers in the first and in the fourth line are multiples of $3$. There the homomorphism $x
+      \mapsto x$ into $\mathbb{Z}/3$ agrees with the one that sends everything to $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneChoice.lean
+      declaration: Arche.Drills.Items.OneChoice.agree_on_integers
+      scope: For any two homomorphisms from ℤ to any group, abelian or not, agreement in the second, third or fifth case
+        makes them equal. In the first and fourth case the homomorphism x ↦ x into ℤ/3 and the one that sends everything
+        to 0 agree, and they differ at 1. Also that agreement at two numbers gives agreement at their sum and difference,
+        that agreement at 1 is enough, and the three calculations that reach 1.
+  - id: dev.grp.homs.maps-from-cyclic.one-choice/enough-to-know
+    marks: {purpose: agree-on-generators, capability: apply, about: [grp.homs.determined-on-generators], needs: [permutations],
+      world: S3, load: 2, belief: Homomorphisms that agree at several elements are equal.}
+    form: choice
+    many: true
+    question: Two homomorphisms $f$ and $g$ are defined on $S_3$ and have their values in the same group. They agree on
+      the elements given. In which cases does it follow that $f = g$?
+    options:
+    - on $(1\,2)$ and $(1\,3)$
+    - on $(1\,2\,3)$
+    - on $(1\,2)$ and $(1\,2\,3)$
+    - on $(1\,2\,3)$ and $(1\,3\,2)$
+    - on $(2\,3)$ and $(1\,3\,2)$
+    notes:
+    - ''
+    - Compare the sign with the map that sends everything to $1$.
+    - ''
+    - Compare the sign with the map that sends everything to $1$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The elements at which $f$ and $g$ agree form a subgroup. Two different swaps lie together in no proper
+      subgroup of $S_3$, and neither do a swap and a $3$-cycle. So in these cases $f = g$. The two $3$-cycles only generate
+      the subgroup of order three. The sign and the homomorphism that sends everything to $1$ agree there, and differ at
+      the swaps.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneChoice.lean
+      declaration: Arche.Drills.Items.OneChoice.enough_to_know
+      scope: For any two homomorphisms from S₃ to any group, agreement on the first, third or fifth pair makes them equal.
+        On the 3-cycles the sign and the homomorphism that sends everything to 1 agree, and they differ at every swap. Also
+        that the elements of agreement form a subgroup, that a subgroup with two different swaps, or with a swap and a 3-cycle,
+        is all of S₃, and that the 3-cycles generate a subgroup of order three.
+- name: allowed
+  title: Which values are allowed?
+  show: 1
+  place: after the two proofs
+  note: '*An equation, not an order.* The condition is one equation for $h$. Which orders may an element have that satisfies
+    it? It is tempting to ask for more than the equation says.'
+  items:
+  - id: dev.grp.homs.maps-from-cyclic.one-choice/orders-of-the-value
+    marks: {purpose: allowed-value, capability: apply, about: [grp.homs.homs-from-cyclic], needs: [], world: any, load: 1,
+      belief: The value must have the same order as the generator.}
+    form: choice
+    many: true
+    question: Let $A$ be a cyclic group of order $6$ with generator $a$, and let $h$ be an element of a group $H$. For which
+      orders of $h$ is there a homomorphism from $A$ to $H$ that sends $a$ to $h$?
+    options:
+    - $h$ has order $1$
+    - $h$ has order $4$
+    - $h$ has order $3$
+    - $h$ has order $12$
+    - $h$ has order $6$
+    - $h$ has infinite order
+    notes:
+    - ''
+    - What is $h^6$?
+    - ''
+    - What is $h^6$?
+    - ''
+    - Can a positive power of $h$ be $e$?
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The condition is $h^6 = e$, and this holds if and only if the order of $h$ divides $6$. The order of $h$
+      may be smaller than $6$. Then the homomorphism is not injective. If $h$ has order $4$, then $h^6 = h^2 \neq e$. If
+      $h$ has order $12$, then $h^6 \neq e$. If $h$ has infinite order, no positive power of $h$ is $e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneChoice.lean
+      declaration: Arche.Drills.Items.OneChoice.orders_of_the_value
+      scope: For every cyclic group of order 6 with generator a and every element h of any group, a homomorphism that sends
+        a to h exists exactly when h⁶ = e, that is, when the order of h divides 6. All six lines are decided, with the reasons
+        of the explanation, and the homomorphism is not injective if the order of h is smaller than 6. Elements of every
+        order, infinite order included, exist.
+- name: count
+  title: Count them in the target
+  show: 1
+  place: after the number between two dials
+  note: '*Count solutions, not maps.* For each row write down the equation that the value of the generator must satisfy.
+    For the infinite cyclic group there is none. Then count the elements that satisfy it. If only injective ones are wanted,
+    the order must be exactly right.'
+  items:
+  - id: dev.grp.homs.maps-from-cyclic.one-choice/count-the-maps
+    marks: {purpose: count-homomorphisms, capability: apply, about: [grp.homs.counting-homs-from-cyclic, grp.homs.homs-between-cyclic],
+      needs: [], world: several, load: 2, belief: The number of homomorphisms is always the greatest common divisor of the
+        two sizes.}
+    form: numbers
+    question: How many homomorphisms are there? The integers and the residues are taken under addition.
+    rows:
+    - from $\mathbb{Z}/8$ to $\mathbb{Z}/12$
+    - from $\mathbb{Z}$ to $\mathbb{Z}/7$
+    - from $\mathbb{Z}/2$ to the group of the eight symmetries of a square
+    - from $\mathbb{Z}/4$ to the same group, if only the injective ones are counted
+    answer:
+    - 4
+    - 7
+    - 6
+    - 2
+    explanation: In $\mathbb{Z}/12$ the equation is $8x = 0$, and its solutions are $0, 3, 6, 9$. From $\mathbb{Z}$ there
+      is one homomorphism for each element. Among the symmetries of the square the neutral element, the half turn and the
+      four reflections satisfy $x^2 = e$. An injective homomorphism from $\mathbb{Z}/4$ needs an element of order exactly
+      $4$, and there are two, the quarter turns to the left and to the right.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneChoice.lean
+      declaration: Arche.Drills.Items.OneChoice.count_the_maps
+      scope: The four numbers, and the elements that the explanation names for each. For every group, the homomorphisms
+        from ℤ/n belong to the solutions of xⁿ = e, and the injective ones to the elements of order n. The symmetries of
+        a square are taken as the dihedral group with eight elements; that this group describes the square is left to the
+        reader.
+- name: only-one
+  title: Is there another one?
+  show: 1
+  place: after the groups with 25 and 24 elements
+  note: '*One element at a time.* Which orders can $f(x)$ have? If only $1$ is possible, there is no choice. If another
+    one is left, look for a homomorphism before you give a verdict.'
+  items:
+  - id: dev.grp.homs.maps-from-cyclic.one-choice/sizes-force-triviality
+    marks: {purpose: only-the-trivial-map, capability: apply, about: [grp.homs.order-of-image-element], needs: [], world: any,
+      load: 2, belief: 'If neither size divides the other, only the trivial homomorphism exists.'}
+    form: choice
+    many: true
+    question: In which cases does every homomorphism from $G$ to $H$ send all elements to the neutral element, whatever
+      the two groups are?
+    options:
+    - $G$ has $9$ elements and $H$ has $10$.
+    - $G$ has $8$ elements and $H$ has $12$.
+    - $G$ has $15$ elements and $H$ has $28$.
+    - $G$ has $25$ elements and $H$ has $35$.
+    - $G$ has $6$ elements and $H$ is $\mathbb{Z}$ under addition.
+    notes:
+    - ''
+    - Which orders can $f(x)$ have?
+    - ''
+    - Which orders can $f(x)$ have?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The order of $f(x)$ divides the order of $x$, and so the size of $G$. If $H$ is finite, it also divides
+      the size of $H$. The numbers $9$ and $10$ have only the common divisor $1$, and so have $15$ and $28$. In $\mathbb{Z}$
+      only $0$ has finite order. From $\mathbb{Z}/8$ to $\mathbb{Z}/12$ one can send $1$ to $3$, and from $\mathbb{Z}/25$
+      to $\mathbb{Z}/35$ one can send $1$ to $7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneChoice.lean
+      declaration: Arche.Drills.Items.OneChoice.sizes_force_triviality
+      scope: For all groups of the sizes named, every homomorphism is trivial in the first, third and last line. In the
+        other two lines it need not be, by the homomorphisms of the explanation. Also that the order of f(x) divides the
+        order of x and both sizes, and that only 0 has finite order in ℤ.
+- name: relations
+  title: More than one equation
+  show: 2
+  place: after the maps from $V$ to $Q_8$
+  note: '*Go through the equations one by one.* Each equation between the generators must hold for the chosen values. A
+    choice that passes one test may fail the next, so do not stop too early.'
+  items:
+  - id: dev.grp.homs.maps-from-cyclic.one-choice/pairs-in-s3
+    marks: {purpose: count-commuting-pairs, capability: apply, about: [grp.homs.false-two-generators-free-choice, grp.homs.eg-v4-into-q8],
+      needs: [], world: S3, load: 2, belief: Each generator can be sent anywhere its own order allows.}
+    form: numbers
+    question: Let $V = \lbrace e, a, b, ab \rbrace$ be a group with four different elements, $a^2 = b^2 = e$ and $ab = ba$.
+      We look for homomorphisms $f$ from $V$ to $S_3$, and write $x = f(a)$ and $y = f(b)$.
+    rows:
+    - pairs $(x, y)$ in $S_3$ with $x^2 = y^2 = e$
+    - homomorphisms from $V$ to $S_3$
+    - injective homomorphisms among them
+    answer:
+    - 16
+    - 10
+    - 0
+    explanation: The elements of $S_3$ with $x^2 = e$ are $e$ and the three swaps. So there are $4 \cdot 4$ pairs. Two different
+      swaps do not commute. If $x = e$, there are four choices for $y$. If $x$ is a swap, then $y$ is $e$ or the same swap.
+      This gives $4 + 3 \cdot 2 = 10$ pairs, and one homomorphism for each. An injective one would have an image with four
+      elements, and $4$ does not divide $6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneChoice.lean
+      declaration: Arche.Drills.Items.OneChoice.pairs_in_s3
+      scope: The three numbers, for every group V as in the question, and that there is such a V. Also that the homomorphisms
+        belong to the pairs with x² = y² = e and xy = yx, which pairs these are, and that the image of an injective one
+        would have four elements.
+  - id: dev.grp.homs.maps-from-cyclic.one-choice/three-equations
+    marks: {purpose: check-every-relation, capability: apply, about: [grp.homs.false-two-generators-free-choice], needs: [],
+      world: Z/n, load: 2, belief: It is enough that the values have orders that divide those of the generators.}
+    form: choice
+    many: true
+    question: The group $S_3$ is generated by two elements $a$ and $b$ with $a^2 = e$, $b^3 = e$ and $ab = b^{-1}a$. It
+      is known that for elements $x$ and $y$ of a group with $x^2 = e$, $y^3 = e$ and $xy = y^{-1}x$ there is a homomorphism
+      that sends $a$ to $x$ and $b$ to $y$. For which pairs $(x, y)$ in $\mathbb{Z}/6$, under addition, is there one?
+    options:
+    - $(3, 2)$
+    - $(3, 0)$
+    - $(2, 0)$
+    - $(0, 0)$
+    - $(0, 2)$
+    notes:
+    - Is $x + y = -y + x$?
+    - ''
+    - Is $2x = 0$?
+    - ''
+    - Is $x + y = -y + x$?
+    answer:
+    - 1
+    - 3
+    explanation: Written with addition the equations are $2x = 0$, $3y = 0$ and $x + y = -y + x$. The last one says $2y
+      = 0$. With $3y = 0$ this leaves only $y = 0$. And $2x = 0$ leaves $x = 0$ and $x = 3$. The pairs $(3, 2)$ and $(0,
+      2)$ satisfy the first two equations, but not the third. The pair $(2, 0)$ fails the first.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneChoice.lean
+      declaration: Arche.Drills.Items.OneChoice.three_equations
+      scope: For every group, proves what the question calls known, and that the three equations are also necessary. For
+        ℤ/6 it proves that the equations leave exactly x = 0 or 3 with y = 0, decides all five pairs, and shows which equations
+        fail for the wrong ones.

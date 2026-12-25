@@ -2,6 +2,8 @@ id: lin.tensor.unique.proof
 kind: proof
 cluster: tensor
 status: draft
+title: Compare term by term
+gist: Two linear maps that agree on the products agree on their sums.
 body: |-
   *Idea.* A linear map is known on a sum once it is known on the terms. Every tensor is a combination of elementary tensors, and there the two maps agree.
 
@@ -16,6 +18,8 @@ body: |-
   *Step 3: two linearizations of one function.* Let $\tau$ and $\tau'$ both be linearizations of $f$. Then $\tau(u \otimes v) = f(u, v) = \tau'(u \otimes v)$ for all $u$ and $v$, so $\tau = \tau'$ by part 1. This is part 2.
 
   *Step 4: the universal property.* By [[lin.tensor.quotient]] the function $(u, v) \mapsto u \otimes v$ is bilinear, so the universal property makes sense for the pair $(U \otimes V, \otimes)$. It says that every bilinear $f$ has exactly one linearization. By part 2 there is never more than one, so "exactly one" holds whenever "at least one" does. The converse is clear. This is part 3. $\blacksquare$
+
+  *Remarks*
 
   *Where the hypotheses enter.* Step 2 uses that both maps are linear. Bilinearity of $f$ is not used in steps 1 to 3. No basis of $U$ or $V$ is chosen, and the dimensions may be infinite.
 source:
@@ -60,6 +64,9 @@ lean:
   path: lean/Arche/Lessons/Linear/Tensor.lean
   declaration: Arche.Lessons.Linear.Tensor.unique
   scope: All three parts, for arbitrary vector spaces over a field. Part 2 is stated for an arbitrary function f.
-    The targets W range over an arbitrary universe, and the universal property in part 3 is read with targets
-    in that same universe. The haves expand, compare, linearize and universal are steps 1 to 4. Expand is the
-    declaration spans. Says nothing about the existence of a linearization.
+    The targets W range over an arbitrary universe, and the universal property in part 3 is read with targets in
+    that same universe. The haves expand, compare, linearize and universal are steps 1 to 4. Expand is the declaration
+    spans. Says nothing about the existence of a linearization.
+parts:
+- id: remarks
+  title: Remarks

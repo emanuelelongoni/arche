@@ -98,6 +98,8 @@ readings:
       grp.cosets.abelian-all-normal: The easy cases, recalled.
       grp.cosets.normal-intersections-and-joins: Part of the statement on intersections and products.
       grp.cosets.normal-lattice-modular: Dedekind's law for normal subgroups.
+    leads:
+      kill/what-else-becomes-zero: An additive subgroup of a ring is an ideal as soon as multiplication by generators of the ring, from both sides, does not lead out of it. There no inverses have to be tested.
 
   - id: one-way
     question: Can a subgroup be conjugated into itself without filling itself?
@@ -125,6 +127,8 @@ readings:
       proofs: [grp.cosets.one-way-monoid.proof, grp.cosets.one-way-generators.proof]
       examples: [grp.order.eg-conjugating-into-is-a-monoid]
       refutes: [grp.order.false-conjugate-inside-is-equal]
+    leads:
+      dimension/what-equal-dimension-buy: A linear map from a space of finite dimension to itself fills the space as soon as it is one to one. In the same way a finite subgroup cannot be conjugated properly into itself. Without finiteness both statements can fail.
     note: >-
       Define $N_G(H)$ here as the set of $x$ with $xHx^{-1} = H$. In the example conjugation multiplies the length of
       a translation by $2^k$. So an element passes when $k \ge 0$, which is the same as $xH \subseteq Hx$, and the
@@ -157,6 +161,7 @@ readings:
       grp.cosets.move-past-normal: The rule for computing with $an = n'a$.
     leads:
       cocycle/what-section-fail-by: What $N$ and $G/N$ leave open is measured there.
+      dimension/how-two-subspaces-meet: A subspace and its quotient determine the space up to isomorphism, since only the dimensions count. Here two groups of order $2$ and $4$ do not even tell whether the whole is abelian.
 
   - id: centralisers-and-normalisers
     question: What do centralisers and normalisers hold?
@@ -190,3 +195,4 @@ readings:
       grp.cosets.centre-subgroup-properties: The centre is normal and so is all that it contains.
     leads:
       direct/from-inside: Two normal subgroups that meet trivially and fill the group make it a product.
+      galois/why-nothing-lost-either-direction: In a finite Galois extension the subgroup $H$ belongs to a field. The symmetries of this field over the base are the normaliser of $H$ divided by $H$.

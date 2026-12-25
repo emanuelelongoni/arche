@@ -1,0 +1,26 @@
+id: x.lin.bilinear.equation
+kind: problem
+cluster: lin-bilinear
+status: draft
+title: A matrix equation with the unknown on both sides
+gist: Decide when an equation for a matrix has exactly one solution by finding the eigenvalues of an operator on
+  matrices.
+body: |-
+  Let $A$ be a complex $m$ by $m$ matrix and $B$ a complex $n$ by $n$ matrix, with $m,n\ge1$. For complex $m$ by $n$ matrices $X$ put $S(X)=AX-XB$.
+
+  (a) Show that the eigenvalues of the operator $S$ are exactly the numbers $\lambda-\mu$, where $\lambda$ is an eigenvalue of $A$ and $\mu$ is an eigenvalue of $B$.
+
+  (b) Show that $AX-XB=C$ has exactly one solution $X$ for every $C$ if and only if $A$ and $B$ have no common eigenvalue.
+
+  (c) Let $A$ and $B$ have no common eigenvalue. Show that for every $C$ the matrices $\begin{pmatrix}A&C\\0&B\end{pmatrix}$ and $\begin{pmatrix}A&0\\0&B\end{pmatrix}$ are similar.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.turn.eigen
+  capability: apply
+  reason: Find the eigenvalues of an operator on a space of matrices.
+- atom: lin.bilinear.maps
+  capability: read
+  reason: Know operators that act on one of two factors.

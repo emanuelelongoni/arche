@@ -42,6 +42,12 @@ The row of $a$ sends $x$ to $ax$, and the column of $b$ sends $x$ to $xb$. Whate
 
 So the rows commute with the columns because multiplication is associative. We now ask how far this goes. Are there other permutations of the six elements that commute with all rows?
 
+:::write guess line
+There are $720$ permutations of six elements. Guess how many of them commute with all six rows, and whether the rows themselves are among them.
+:::
+
+::drills rows
+
 ## Two copies of the group
 
 Let $G$ be any group, and let $\operatorname{Sym}(G)$ be the group of all permutations of its elements. For $g$ in $G$ define two permutations of $G$,
@@ -53,20 +59,27 @@ They are the *left translation* and the *right translation* by $g$. The first se
 :::pause
 Why is there an inverse in $\rho(g)$? Compute $\rho(g)(\rho(h)(x))$.
 +++
-It is $xh^{-1}g^{-1} = x(gh)^{-1}$, so $\rho(g)\rho(h) = \rho(gh)$. Without the inverse the order would be turned round, and $\rho$ would not be a homomorphism.
+It is $xh^{-1}g^{-1} = x(gh)^{-1}$, so $\rho(g)\rho(h) = \rho(gh)$. Without the inverse we would get $xhg$, the product in the other order.
 :::
 
-In the table, $\lambda(g)$ is the row of $g$, and $\rho(g)$ is the column of $g^{-1}$. Since $\rho(g)$ sends $e$ to $g^{-1}$, different elements give different permutations. So $\rho(G)$ is a second copy of $G$ in $\operatorname{Sym}(G)$. Among the $720$ permutations of the six elements of $S_3$ we have two subgroups with six elements each. They are different, for $S_3$ is not commutative.
+In the table, $\lambda(g)$ is the row of $g$, and $\rho(g)$ is the column of $g^{-1}$. Since $\rho(g)$ sends $e$ to $g^{-1}$, different elements give different permutations. So $\rho(G)$ is a second copy of $G$ in $\operatorname{Sym}(G)$. Among the $720$ permutations of the six elements of $S_3$ we have two subgroups with six elements each. They are different, for $S_3$ is not commutative: if $gx = xh$ for all $x$, then $x = e$ gives $g = h$, and so $g$ commutes with everything. If the two subgroups were equal, every $g$ would do so.
 
-What do such subgroups look like?
+::drills two-copies
+
+For $S_3$ the two subgroups have [only one permutation in common][^copies], because only $e$ commutes with all elements.
+
+[^copies]: ![two-copies]
+  For $G = S_3$. Six left translations, six right ones, and only the one that moves nothing is both.
+
+What do subgroups like $\lambda(G)$ and $\rho(G)$ look like?
 
 ## Regular actions
 
 The left translations carry every element to every other: $yx^{-1}$ carries $x$ to $y$. And only one translation does so. In particular, only $\lambda(e)$ leaves any element in its place.
 
-An action with these properties has a name. It is *regular* if it is transitive and no element of the group except $e$ leaves any point in its place. The rotations of a square act regularly on the four corners. The whole symmetry group of the square does not, for a reflection leaves two corners where they are.
+An action with these properties has a name. An action on a non-empty set is *regular* if it is transitive and no element of the group except $e$ leaves any point in its place. The rotations of a square act regularly on the four corners. The whole symmetry group of the square does not, for the reflection in a diagonal leaves two corners where they are.
 
-To test a transitive action, one point is enough. The other stabilisers are conjugate to its stabiliser.
+To see whether a transitive action is regular, it is enough to look at one point. The other stabilisers are conjugate to its stabiliser.
 
 :::atom grp.actions.regular-criteria | How to recognise a regular action
 Let $G$ act transitively on $X$, and let $x$ be a point. The following say the same.
@@ -78,13 +91,20 @@ Let $G$ act transitively on $X$, and let $x$ be a point. The following say the s
 If $G$ is finite, they also say the same as $|G| = |X|$.
 :::
 
+Here is the reason. We have $g \cdot x = h \cdot x$ exactly when $h^{-1}g$ leaves $x$ in its place. So the map in the third line is injective exactly when only $e$ does this, and it reaches all points because the action is transitive.
+
 The word *transitive* must not be forgotten.
 
 :::atom grp.actions.false-equal-sizes-means-regular | Is it enough to count?
 *"If a finite group $G$ acts on a set with $|G|$ points, and only $e$ moves nothing, then the action is regular."*
 
-The four permutations $e$, $(1\,2)$, $(3\,4)$ and $(1\,2)(3\,4)$ form a group that acts on four points. But nothing carries $1$ to $3$, and $(3\,4)$ leaves $1$ in its place.
+The four permutations $e$, $(1\,2)$, $(3\,4)$ and $(1\,2)(3\,4)$ form a group that acts on four points. But [nothing carries $1$ to $3$][^orbits], and $(3\,4)$ leaves $1$ in its place.
 :::
+
+[^orbits]: ![two-orbits]
+  The two orbits. The element $(1\,2)$ moves the dark points of the one and leaves the light points of the other in their places.
+
+::drills regular
 
 If the action is regular, choose a point $x$ and [give each point the name][^names] of the element that carries $x$ to it.
 
@@ -97,17 +117,22 @@ respects the action, if $G$ moves its own elements by left multiplication.
 :::
 
 [^names]: ![names]
-  The corners of a square, with the lower left corner as the chosen point. On the left the rotations give the names, and $r$ is now the quarter turn. On the right the half turn $b$ and the reflections $a$ and $c$ in the two middle lines do.
+  The corners of a square, with the lower left corner as the chosen point. On the left the rotations give the names, and $r$ is now the anticlockwise quarter turn. On the right the half turn $b$ and the reflections $a$ and $c$ in the two middle lines do.
+
+::drills another-origin
 
 So up to the names of the points there is only one regular action of a group: that by its left translations. In the picture two different groups with four elements act regularly on the corners of the square. The first is cyclic, and the second is not.
 
 :::pause
-The right translations of $G$ are regular too. Which renaming of the elements of $G$ carries the left translations to the right translations?
+The right translations of $G$ are regular too. Find a renaming of the elements of $G$ that leaves $e$ its name and carries $\lambda(g)$ to $\rho(g)$ for every $g$.
 +++
-Choose $e$ as the point. The element $g$ carries it to $\rho(g)(e) = g^{-1}$. So give $g^{-1}$ the name $g$. The renaming is $\iota(x) = x^{-1}$. And indeed
+Choose $e$ as the point. The element $g$ carries it to $\rho(g)(e) = g^{-1}$. So give $g^{-1}$ the name $g$. The renaming is [$\iota(x) = x^{-1}$][^inverses]. And indeed
 
 $$\iota(\lambda(g)(\iota(x))) = (gx^{-1})^{-1} = xg^{-1} = \rho(g)(x) .$$
 :::
+
+[^inverses]: ![inverses]
+  The map $\iota$ for $S_3$. It exchanges $r$ and $r^2$. The other elements are their own inverses.
 
 So $\lambda(G)$ and $\rho(G)$ are conjugate subgroups of $\operatorname{Sym}(G)$. As far as the way they move points is concerned, neither is better than the other.
 
@@ -133,7 +158,13 @@ If $f$ commutes with all right translations, then $f(xh^{-1}) = f(x)h^{-1}$. Put
 
 Among the $720$ permutations of the elements of $S_3$, exactly six commute with all rows of the table, and they are the six columns.
 
-For the second half there is also a short way. Conjugation by $\iota$ exchanges $\lambda(G)$ and $\rho(G)$, and so it exchanges their centralisers. The computation says what the permutation is. The conjugation says why the two halves are really one.
+:::recall guess
+Were the rows in your guess? A row commutes with all rows only if its element commutes with all elements.
+:::
+
+::drills what-commutes
+
+For the second half of the theorem, on the centraliser of $\rho(G)$, there is also a short way. Conjugation by $\iota$ exchanges $\lambda(G)$ and $\rho(G)$, and so it exchanges their centralisers. The computation shows which left translation $f$ is. The conjugation says why the two halves are really one.
 
 One can also read the theorem as a statement on symmetries. The permutations that commute with all left translations are the symmetries of the action of $G$ on itself. They form a group that is again a copy of $G$.
 
@@ -143,14 +174,26 @@ Suppose that $G$ is abelian. What does the theorem say then about the permutatio
 In an abelian group $xg^{-1} = g^{-1}x$, so $\rho(g) = \lambda(g^{-1})$, and $\rho(G) = \lambda(G)$. So the left translations are their own centraliser: whatever commutes with all of them is one of them.
 :::
 
-For the rotations of a square, this says that a permutation of the four corners that commutes with the quarter turn is itself a rotation.
+For the rotations of a square, this says that a permutation of the four corners that commutes with the quarter turn is itself a rotation. For it commutes with all powers of the quarter turn, and these act regularly on the corners.
 
 ## What to take with you
 
 - Read a table by rows and by columns. If two kinds of operation commute, there may be a law behind it, here the associative law.
 - A map that commutes with a transitive group is known from one value. Ask first where one point goes.
-- When the group moves the points regularly, choose a point and call the points by the names of the group elements. The choice is free, so nothing important may depend on it.
-- To recognise a regular action by counting, make sure first that it is transitive.
+- When the group moves the points regularly, choose a point and call the points by the names of the group elements. The choice is free, so check that what you conclude does not depend on it.
+- For a finite group the count $|X| = |G|$ can take the place of one of the two conditions. The other one has to be checked.
+
+:::write whole-proof proof | The theorem from memory
+Let $G$ be a group. Prove that a permutation $f$ of the set $G$ commutes with all left translations $x \mapsto gx$ if and only if there is a $c$ in $G$ with $f(x) = xc$ for all $x$. Then say in one sentence what this gives if $G$ is abelian.
++++ hint
+Look at $f(g \cdot e)$.
++++
+Suppose that $f(gx) = gf(x)$ for all $g$ and $x$. Put $x = e$ and $c = f(e)$. Then $f(g) = gc$ for every $g$ in $G$.
+
+Conversely, let $f(x) = xc$. Then $f(gx) = (gx)c = g(xc) = gf(x)$, by the associative law.
+
+If $G$ is abelian, then $xc = cx$. So a permutation that commutes with all translations is itself a translation.
+:::
 
 ## Problems
 

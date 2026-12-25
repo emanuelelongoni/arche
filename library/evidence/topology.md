@@ -100,6 +100,13 @@ and `Quot.sound` for the printed declarations. These are formal proof checks.
 There is no separate computational replay. Independent mathematical and
 teaching readings of this revision and owner acceptance remain open.
 
+On 25 Dec 2026 Opus 5.6 rewrote the statements and proofs of the pullback and
+pushout tests and factorisations in full sentences and compared them with the
+declarations `pullTest`, `pullLift`, `pushTest` and `pushDesc`. The Lean source
+is unchanged. `tests/topology.lean` passed again, with the import of
+`Arche.Lessons.TopologyTests` in place of the import of `Arche`, which was not
+built that day.
+
 ## Source reconciliation and M097 handoff
 
 The [map](../sources/B.p079-082.squares.json) preserves the edition digest,

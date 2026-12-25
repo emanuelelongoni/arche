@@ -1,0 +1,58 @@
+id: ana.exchange.termwise-derivative.proof
+kind: proof
+cluster: ana-exchange
+status: draft
+title: Apply the theorem to the partial sums
+gist: The bounds make the derivatives of the partial sums converge at one pace, and this is all that is needed.
+body: |-
+  *The idea*
+
+  A series is the limit of its partial sums, and a finite sum may be differentiated term by term.
+
+  *The argument*
+
+  Let $s_n=f_1+\cdots+f_n$.
+
+  *Step 1.* The derivatives $s_n'=f_1'+\cdots+f_n'$ converge uniformly on $I$ to $\sum_kf_k'$. This is [[ana.exchange.majorant]] for the functions $f_k'$.
+
+  *Step 2.* The $s_n$ converge uniformly on $I$ to a function with the derivative $\sum_kf_k'$. The sequence $s_n(x_0)$ converges. Use [[ana.exchange.derivative]]. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.exchange.termwise-derivative
+requires:
+- atom: ana.exchange.majorant
+  capability: apply
+  reason: The series of the derivatives converges uniformly.
+- atom: ana.exchange.derivative
+  capability: apply
+  reason: Differentiate the limit of the partial sums.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The derivatives $s_n'=f_1'+\cdots+f_n'$ converge uniformly on $I$ to $\sum_kf_k'$.
+  title: The derivatives of the partial sums
+- id: s2
+  output: The $s_n$ converge uniformly on $I$ to a function with the derivative $\sum_kf_k'$.
+  title: The partial sums
+  after:
+  - s1
+hypotheses:
+- hypothesis: The derivatives are bounded by $M_k$
+  used_in:
+  - s1
+- hypothesis: The series converges at $x_0$
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W5Exchange/TermwiseDerivative.lean
+  declaration: Arche.Lessons.First.W5Exchange.TermwiseDerivative.termwise_derivative
+  scope: The whole statement for a bounded interval with more than one point, open or not, with derivatives within
+    the interval and values in a real Banach space; the terms are counted from 0. As in the prose, the certified
+    majorant criterion gives uniform convergence of the derivatives of the partial sums, and the certified theorem
+    on the derivative of a limit gives the rest. Nothing is left out.

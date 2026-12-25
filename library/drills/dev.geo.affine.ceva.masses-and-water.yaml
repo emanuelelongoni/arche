@@ -1,0 +1,316 @@
+owner: dev.geo.affine.ceva.masses-and-water
+piles:
+- name: masses
+  title: Find the masses
+  show: 2
+  place: after the repair of the first picture
+  note: '*Weigh, do not draw.* A point on a side says how two masses compare. Write this down for each side before you look
+    for any point, and mind which corner is the heavier one.'
+  items:
+  - id: dev.geo.affine.ceva.masses-and-water/find-the-masses
+    marks: {purpose: find-masses, capability: apply, about: [geo.plane.ceva], needs: [], world: triangle, load: 2, belief: The
+        larger mass belongs to the longer piece next to it.}
+    form: numbers
+    question: In a triangle $ABC$ the point $D$ on the side $BC$ is two fifths of the way from $B$ to $C$. The point $E$
+      on the side $CA$ is one fifth of the way from $C$ to $A$. Put the mass $1$ into $A$, and masses $b$ in $B$ and $c$
+      in $C$, so that $D$ is the balance point of the masses in $B$ and $C$, and $E$ that of the masses in $C$ and $A$.
+      (Masses $p$ in $P$ and $q$ in $Q$ have the balance point $\frac{pP + qQ}{p + q}$.)
+    rows:
+    - $c$
+    - $b$
+    - The line from $C$ through the common point of $AD$ and $BE$ meets $AB$ in a point $F$. Find the ratio $\frac{F - A}{B
+      - F}$.
+    answer:
+    - 4
+    - 6
+    - 6
+    explanation: '$E = \tfrac45C + \tfrac15A$, so the mass $c$ is $4$ times that in $A$, and $c = 4$. And $D = \tfrac35B
+      + \tfrac25C$, so $b : c = 3 : 2$ and $b = 6$. The lines $AD$ and $BE$ meet in the balance point of all three masses.
+      The line from $C$ through this point meets $AB$ in the balance point of $1$ in $A$ and $6$ in $B$. So $F$ is $\tfrac67$
+      of the way from $A$ to $B$, and the ratio is $6$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MassesAndWater.lean
+      declaration: Arche.Drills.Items.MassesAndWater.find_the_masses
+      scope: 'In every real vector space, so in every real plane, and for every triangle: 6 in B and 4 in C are the only
+        masses with the balance points D and E when 1 is in A. The lines AD and BE have exactly one common point, the line
+        from C through it meets AB in exactly one point F, six sevenths of the way from A to B, and the ratio is 6.'
+  - id: dev.geo.affine.ceva.masses-and-water/on-one-cevian
+    marks: {purpose: find-masses, capability: recognise, about: [geo.plane.ceva], needs: [], world: triangle, load: 1, belief: A
+        point on a line from a corner must lie inside the triangle.}
+    form: choice
+    many: true
+    question: Let $A, B, C$ be the corners of a triangle, and let $D$ be the midpoint of $B$ and $C$. Which of these points
+      lie on the line $AD$?
+    options:
+    - $\tfrac15A + \tfrac25B + \tfrac25C$
+    - $\tfrac25A + \tfrac25B + \tfrac15C$
+    - $3A - B - C$
+    - $\tfrac12B + \tfrac12C$
+    notes:
+    - ''
+    - Compare the weights of $B$ and $C$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: All these are points $xA + yB + zC$ with $x + y + z = 1$. Such a point lies on $AD$ exactly when $y = z$,
+      whatever $x$ is. The point $D$ itself is the case in which $A$ has the weight $0$. A weight of $A$ larger than $1$
+      gives a point beyond $A$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MassesAndWater.lean
+      declaration: Arche.Drills.Items.MassesAndWater.on_one_cevian
+      scope: For every triangle, a point with weights of the sum 1 lies on the line AD exactly when the weights of B and
+        C are equal; so the first, the third and the last point lie on it and the second does not. The point is D exactly
+        when the weight of A is 0, and for a weight of A larger than 1 the corner A lies between it and D.
+- name: round
+  title: Once round
+  show: 4
+  place: after the proof of the theorem of Ceva
+  note: '*Multiply once round, then add.* The product tells whether there is one choice of masses. Their sum tells whether
+    these masses give a point or a direction. The first number does not tell you the second.'
+  items:
+  - id: dev.geo.affine.ceva.masses-and-water/which-meet
+    marks: {purpose: ratios-from-one-choice, capability: recognise, about: [geo.plane.ceva], needs: [], world: triangle,
+      load: 1, belief: The three lines meet whenever the three ratios are equal.}
+    form: choice
+    many: true
+    question: Let $A, B, C$ be the corners of a triangle in the real plane. The points $D, E, F$ lie on the lines $BC, CA,
+      AB$ and are not corners. Which values of the three ratios $\frac{D - B}{C - D}$, $\frac{E - C}{A - E}$, $\frac{F -
+      A}{B - F}$, in this order, have the effect that the lines $AD, BE, CF$ have a common point or are all parallel?
+    options:
+    - $1,\ 1,\ 1$
+    - $2,\ 3,\ \tfrac16$
+    - $\tfrac12,\ \tfrac12,\ \tfrac12$
+    - $2,\ 2,\ -\tfrac14$
+    - $2,\ -3,\ -\tfrac16$
+    notes:
+    - ''
+    - ''
+    - Equal ratios are not enough.
+    - What does the sign do?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: This happens exactly when the product of the three ratios is $1$. The products are $1$, $1$, $\tfrac18$,
+      $-1$ and $1$. When the product is $-1$, it is the points $D, E, F$ that lie on one line.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MassesAndWater.lean
+      declaration: Arche.Drills.Items.MassesAndWater.which_meet
+      scope: For every triangle and all points D, E, F on the three lines that are not corners, the three lines have a common
+        point or are all parallel exactly when the product of the three ratios is 1, and D, E, F are on one line exactly
+        when it is -1. So the first, the second and the last list are right and the other two are not. On every triangle
+        there are points with each of the five lists.
+  - id: dev.geo.affine.ceva.masses-and-water/meet-or-parallel
+    marks: {purpose: when-the-sum-is-zero, capability: apply, about: [geo.plane.ceva], needs: [], world: triangle, load: 2,
+      belief: Ceva's condition always gives a common point.}
+    form: choice
+    question: Let $A, B, C$ be the corners of a triangle in the real plane. Let $D = \tfrac13B + \tfrac23C$, $E = 3A - 2C$
+      and $F = \tfrac32A - \tfrac12B$. What do the lines $AD, BE, CF$ do?
+    options:
+    - They have exactly one common point.
+    - They are parallel, and no two of them are equal.
+    - Two of them are parallel, and the third is not.
+    - No two are parallel, and they have no common point.
+    notes:
+    - Which masses in $A$, $B$, $C$ give $D$, $E$ and $F$? Add them.
+    - ''
+    - Can one choice of masses give all three points?
+    - Do the three ratios come from one choice of masses?
+    answer: 1
+    explanation: 'Read each point as the balance point of two masses. The masses in $B$ and $C$ must be as $1 : 2$, those
+      in $A$ and $C$ as $3 : -2$, and those in $A$ and $B$ as $3 : -1$. The masses $-3, 1, 2$ do all this. Their sum is
+      $0$, so there is no balance point. The sum $-3A + B + 2C$ is a shift that is not $0$, and it gives the direction of
+      all three lines. No two of them are equal, since a line through two corners meets the lines of the other sides only
+      in corners.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MassesAndWater.lean
+      declaration: Arche.Drills.Items.MassesAndWater.meet_or_parallel
+      scope: For every triangle, any two of the three lines are parallel, different and without a common point, which refutes
+        the other options. The ratios of the masses on each side are those of the explanation, and the masses -3, 1, 2 do
+        all three; the sum with these masses is a shift that is not 0, does not depend on the origin and spans the direction
+        of all three lines.
+  - id: dev.geo.affine.ceva.masses-and-water/shift-or-point
+    marks: {purpose: when-the-sum-is-zero, capability: apply, about: [geo.plane.ceva], needs: [], world: plane, load: 1,
+      belief: Numbers with the sum 0 give nothing.}
+    form: numbers
+    question: Let $A = (4, 1)$, $B = (0, 0)$ and $C = (3, 0)$. The numbers $3, -1, -2$ have the sum $0$, so $3A - B - 2C$
+      is a vector, the same for every origin. The numbers $4, -1, -2$ have the sum $1$, so $4A - B - 2C$ is a point.
+    rows:
+    - The vector, first coordinate
+    - The vector, second coordinate
+    - The point, first coordinate
+    - The point, second coordinate
+    answer:
+    - 6
+    - 3
+    - 10
+    - 4
+    explanation: '$3\,(4, 1) - (0, 0) - 2\,(3, 0) = (6, 3)$, and $4\,(4, 1) - (0, 0) - 2\,(3, 0) = (10, 4)$. The point is
+      reached from $A$ by the vector: $(4, 1) + (6, 3) = (10, 4)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MassesAndWater.lean
+      declaration: Arche.Drills.Items.MassesAndWater.shift_or_point
+      scope: The vector is (6, 3) and the point is (10, 4), calculated from any origin, and the point is reached from A
+        by the vector.
+  - id: dev.geo.affine.ceva.masses-and-water/round-every-three
+    marks: {purpose: ratios-from-one-choice, capability: apply, about: [geo.plane.ceva], needs: [], world: market, load: 2,
+      belief: Longer circles need a check of their own.}
+    form: yesno
+    question: 'On a market with ten goods there is a positive rate for every pair: for one unit of $i$ one gets $r_{ij}$
+      units of $j$, and $r_{ji} = \frac{1}{r_{ij}}$. Somebody has checked every *three* different goods and found $r_{ij}\,r_{jk}\,r_{ki}
+      = 1$. Can one still come home richer by trading round a circle of more than three goods?'
+    answer: false
+    explanation: Choose one good as money, and let the price of every good $i$ be its rate against money. The condition
+      for $i$, $j$ and money says that $r_{ij}$ is the price of $i$ divided by the price of $j$. If one of the two is money
+      itself, this holds because money has the price $1$. In a product round any circle every price then occurs once above
+      and once below. So the product is $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MassesAndWater.lean
+      declaration: Arche.Drills.Items.MassesAndWater.round_every_three
+      scope: 'For any set of goods, finite or not: if the product is 1 for every three different goods, then it is 1 for
+        every closed walk of any length in which each good is traded for another one, also if goods are repeated. The rates
+        against any one good are prices, and every rate is the quotient of two prices. The question for ten goods and circles
+        of more than three is stated by itself.'
+- name: areas
+  title: Weights and areas
+  show: 2
+  place: after the theorem of Routh
+  note: '*A corner counts for the side opposite to it.* If a point moves parallel to a side, the weight of the opposite
+    corner does not change. Which triangle keeps its area then?'
+  items:
+  - id: dev.geo.affine.ceva.masses-and-water/three-areas
+    marks: {purpose: weights-as-areas, capability: apply, about: [geo.triangles.routh], needs: [], world: triangle, load: 1,
+      belief: The weight of A belongs to the triangles that touch A.}
+    form: numbers
+    question: A triangle $ABC$ has the area $60$. Let $P = \tfrac12A + \tfrac13B + \tfrac16C$.
+    rows:
+    - Area of $PBC$
+    - Area of $PCA$
+    - Area of $PAB$
+    answer:
+    - 30
+    - 20
+    - 10
+    explanation: The area of $PBC$ is $\tfrac12$ of the whole, since the height above $BC$ is $0$ for $B$ and $C$, and for
+      $P$ it is $\tfrac12$ of that of $A$. In the same way the weight of $B$ belongs to $PCA$ and the weight of $C$ to $PAB$.
+      The three areas have the sum $60$, as they must.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MassesAndWater.lean
+      declaration: Arche.Drills.Items.MassesAndWater.three_areas
+      scope: For every triangle of the area 60 in the real plane, where the area is the Lebesgue measure, the three areas
+        are 30, 20 and 10, and there is such a triangle. For all weights that are not negative, the areas are the weights
+        times the whole and add up to it, and the height of P above BC is the weight of A times the height of A.
+  - id: dev.geo.affine.ceva.masses-and-water/one-quarter
+    marks: {purpose: weights-as-areas, capability: apply, about: [geo.triangles.routh], needs: [], world: triangle, load: 2,
+      belief: One quarter must give a smaller triangle than one third.}
+    form: numbers
+    question: In a triangle $ABC$ the points $D, E, F$ are one *quarter* of the way from $B$ to $C$, from $C$ to $A$, and
+      from $A$ to $B$. Let $P$ be the common point of $AD$ and $BE$. Give areas as multiples of $\tfrac1{13}$ of the area
+      of $ABC$.
+    rows:
+    - Area of $ABP$
+    - Area of the triangle between the lines $AD$, $BE$ and $CF$
+    answer:
+    - 3
+    - 4
+    explanation: Let $a, b, c$ be masses in $A, B, C$. Then $D$ is the balance point of $B$ and $C$ if $b = 3c$, and $E$
+      that of $C$ and $A$ if $c = 3a$. So $P$ has the masses $1, 9, 3$ in $A, B, C$, with the sum $13$. The triangle $ABP$
+      has $\tfrac3{13}$ of the area. There are three such triangles, one for each corner of the small triangle, and they
+      leave $1 - \tfrac9{13} = \tfrac4{13}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MassesAndWater.lean
+      declaration: Arche.Drills.Items.MassesAndWater.one_quarter
+      scope: 'For every triangle in the real plane, with the Lebesgue measure as area: any two of the three lines have exactly
+        one common point, P has the masses 1, 9, 3, and the areas are 3/13 and 4/13 of the whole. The triangles ABP, BCQ,
+        CAT and the one in the middle together are the whole triangle, and what two of them have in common lies on the three
+        lines.'
+- name: water
+  title: Above and below
+  show: 3
+  place: after the pause on a line through three sides
+  note: '*Give heights to the corners.* Choose the line as the surface of the water. A ratio on a side then compares two
+    heights, and its sign says whether they are on different sides of the water.'
+  items:
+  - id: dev.geo.affine.ceva.masses-and-water/waterline
+    marks: {purpose: heights-on-corners, capability: apply, about: [geo.plane.menelaus], needs: [], world: water, load: 2,
+      belief: The point on a side is nearer to the higher corner.}
+    form: numbers
+    question: Let $h$ be a function on the real plane that respects averages, so that $h(sP + tQ) = s\,h(P) + t\,h(Q)$ if
+      $s + t = 1$. Let it have the values $h(A) = 2$, $h(B) = -1$ and $h(C) = 4$ at the corners of a triangle. The line
+      on which $h = 0$ meets the lines $AB$ and $CA$ in $F$ and $E$.
+    rows:
+    - $\frac{F - A}{B - F}$
+    - $\frac{E - C}{A - E}$
+    answer:
+    - 2
+    - -2
+    explanation: If $F = \tfrac{a}{a + b}A + \tfrac{b}{a + b}B$, then $a\,h(A) + b\,h(B) = 0$, and the ratio is $\tfrac
+      ba = -\tfrac{h(A)}{h(B)} = 2$. In the same way $\tfrac{E - C}{A - E} = -\tfrac{h(C)}{h(A)} = -2$. It is negative,
+      because $A$ and $C$ are on the same side of the line, and so $E$ does not lie between them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MassesAndWater.lean
+      declaration: Arche.Drills.Items.MassesAndWater.waterline
+      scope: In every real plane and for every triangle there is exactly one such function h. Its zeros are a line that
+        meets AB and CA in exactly one point each, with the ratios 2 and -2. A and C are on the same side of this line and
+        E is not between them. The general formula of the explanation, ratio = -h(X)/h(Y), is proved for all heights that
+        are not 0.
+  - id: dev.geo.affine.ceva.masses-and-water/how-many-sides
+    marks: {purpose: heights-on-corners, capability: apply, about: [geo.plane.menelaus], needs: [], world: water, load: 1,
+      belief: A line can cross just one side and end inside.}
+    form: choice
+    question: A line in the real plane contains no corner of a certain triangle. How many of the three sides can it cross
+      between their ends?
+    options:
+    - none or two, and both happen
+    - one or two, and both happen
+    - always two
+    - none, one, two or three, and all happen
+    notes:
+    - ''
+    - Where does the line leave the triangle?
+    - What if the line is far away?
+    - Two of the three corners are on the same side.
+    answer: 0
+    explanation: A side is crossed between its ends when these lie on different sides of the line. If all three corners
+      are on the same side, no side is crossed. Otherwise one corner is alone on its side of the line, and exactly the two
+      sides at this corner are crossed.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MassesAndWater.lean
+      declaration: Arche.Drills.Items.MassesAndWater.how_many_sides
+      scope: 'In every real plane and for every triangle, the numbers of sides that a line without a corner crosses between
+        their ends are exactly 0 and 2: no other number occurs, and both do. So the other three options are wrong. Either
+        all corners are on one side of the line and no side is crossed, or one corner is alone and exactly the two sides
+        at it are crossed.'
+  - id: dev.geo.affine.ceva.masses-and-water/two-midpoints
+    marks: {purpose: heights-on-corners, capability: apply, about: [geo.plane.menelaus], needs: [], world: water, load: 2,
+      belief: Two points on two sides always give a third point on the third side.}
+    form: yesno
+    question: Let $D$ be the midpoint of $B$ and $C$, and $E$ the midpoint of $C$ and $A$, in a triangle $ABC$ of the real
+      plane. Is there a point $F$ on the line $AB$ such that $D, E, F$ lie on one line?
+    answer: false
+    explanation: 'The line $DE$ is parallel to $AB$ and different from it, for $E - D = \tfrac12(A - B)$. With heights:
+      let $h$ be the height above the line $DE$. Then $h(C) \neq 0$, and $h(B) = -h(C)$ and $h(A) = -h(C)$. So $A$ and $B$
+      have the same height, and no point of $AB$ has the height $0$. The theorem of Menelaus would ask for a point $F$ with
+      the ratio $-1$, and there is none.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MassesAndWater.lean
+      declaration: Arche.Drills.Items.MassesAndWater.two_midpoints
+      scope: For every triangle there is no point F on the line AB that is on one line with D and E; the line DE is parallel
+        to AB and has no point in common with it. A function that respects averages and is 0 at D and E has the value -h(C)
+        at A and at B, and if h(C) is not 0, it is 0 at no point of AB. No point F has the ratio -1 that the theorem of
+        Menelaus would ask for.

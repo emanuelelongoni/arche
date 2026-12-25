@@ -1,0 +1,63 @@
+id: lin.bilinear.eg-sums
+kind: example
+cluster: lin-bilinear
+status: draft
+title: A matrix for a sum of square roots
+gist: Two small matrices act on the two factors of a tensor product, and their sum has the sum of the two roots
+  as an eigenvalue.
+body: |-
+  Let $A=\begin{pmatrix}0&2\\1&0\end{pmatrix}$ and $B=\begin{pmatrix}0&3\\1&0\end{pmatrix}$. Then $A^2=2$ and $B^2=3$. We have $A(\sqrt2,1)=\sqrt2\,(\sqrt2,1)$ and $B(\sqrt3,1)=\sqrt3\,(\sqrt3,1)$. So $\sqrt2$ is an eigenvalue of $A$, and $\sqrt3$ is one of $B$.
+
+  *The sum*
+
+  On $\mathbb R^2\otimes\mathbb R^2$ put $M=A\otimes1+1\otimes B$. For $x=(\sqrt2,1)$ and $y=(\sqrt3,1)$ we get
+  $$M(x\otimes y)=Ax\otimes y+x\otimes By=(\sqrt2+\sqrt3)\,x\otimes y.$$
+  Since $x$ and $y$ are not $0$, they belong to bases, and $x\otimes y$ belongs to a basis of the tensor product. So $x\otimes y\ne0$, and $\sqrt2+\sqrt3$ is an eigenvalue of $M$. In the basis $e_1\otimes e_1,\ e_1\otimes e_2,\ e_2\otimes e_1,\ e_2\otimes e_2$ the matrix of $M$ is
+  $$\begin{pmatrix}0&3&2&0\\1&0&0&2\\1&0&0&3\\0&1&1&0\end{pmatrix}.$$
+  Its entries are integers.
+
+  *A polynomial with integer coefficients*
+
+  The operators $A\otimes1$ and $1\otimes B$ commute, since both products are $A\otimes B$. So $M^2=A^2\otimes1+2\,A\otimes B+1\otimes B^2=5+2\,A\otimes B$. From $(A\otimes B)^2=A^2\otimes B^2=6$ follows $(M^2-5)^2=24$, that is,
+  $$M^4-10M^2+1=0.$$
+  Applying this to $x\otimes y$ shows that $\sqrt2+\sqrt3$ is a root of $t^4-10t^2+1$.
+
+  *In general*
+
+  Let the complex numbers $\alpha$ and $\beta$ be eigenvalues of square matrices $A$ and $B$ with rational entries. Then $\alpha+\beta$ is an eigenvalue of $A\otimes1+1\otimes B$, and $\alpha\beta$ is one of $A\otimes B$. Both matrices have rational entries again, and their characteristic polynomials have rational coefficients and are not $0$.
+
+  Every complex root $c$ of a polynomial $t^n+p_{n-1}t^{n-1}+\cdots+p_0$ with rational coefficients is an eigenvalue of a rational matrix. The matrix that sends $(x_0,\ldots,x_{n-1})$ to $(x_1,\ldots,x_{n-1},-p_0x_0-\cdots-p_{n-1}x_{n-1})$ multiplies $(1,c,\ldots,c^{n-1})$ by $c$. So sums and products of complex roots of nonzero polynomials with rational coefficients are roots of such polynomials.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.bilinear.maps
+  capability: apply
+  reason: Compose tensor products of linear maps factor by factor.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Know eigenvalues and eigenvectors.
+- atom: lin.invariant.roots
+  capability: apply
+  reason: Know that the eigenvalues are the roots of the characteristic polynomial.
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: Know that a product of two nonzero vectors is part of a basis.
+parts:
+- id: the-sum
+  title: The sum
+- id: a-polynomial-with-integer-coefficients
+  title: A polynomial with integer coefficients
+- id: in-general
+  title: In general
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/Sums.lean
+  declaration: Arche.Lessons.First.L2Tensors.Sums.sums
+  scope: 'Every displayed claim, on Mathlib''s TensorProduct: the squares and eigenvectors of A and B, the eigenvector
+    and the matrix of M in the listed basis, M² = 5 + 2 A ⊗ B, (M² - 5)² = 24, the equation of degree 4 and the
+    root √2 + √3. The general remark is proved for eigenvalues of matrices over any field, for complex eigenvalues
+    of rational matrices, and for complex roots of nonzero rational polynomials. Added, since the prose leaves it
+    out: x ⊗ y ≠ 0 for nonzero x and y, and every such root is an eigenvalue of an explicit rational matrix, with
+    the eigenvector (1, c, c², …); no fact about algebraic closures is used. That an eigenvalue is a root of the
+    characteristic polynomial is taken from Mathlib.'

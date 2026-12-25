@@ -1,0 +1,43 @@
+# How the two proofs that some point does not move hang together. Every strut is a true dependence: what stands
+# lower is used by what stands higher. f(x) = d(x, Tx) is the length of the move that starts at x.
+alt: >-
+  Two proofs drawn as two stems that rise from one root and meet at the top. Root: if x moves, Tx moves less, and
+  close points move nearly equally far. Left stem, for contractions: with one factor for all pairs some points hardly
+  move, and such points are close together; if the space is complete, they settle on a point p. Right stem, if only any
+  two points come closer: if the space is compact, some point p moves least. At the top both arrive at: p does not move.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. In italics, what is asked of the map or of the space. Under the dotted line stands what both proofs use.'
+height: {wide: 620, narrow: 640}
+ground: {wide: 446, narrow: 452}
+rooms:
+  goal:
+    text: '$p$ does not move'
+    wide: [50, 42, 34, 66]
+    narrow: [50, 40, 60, 62]
+    tone: goal
+  settle:
+    text: 'These settle on a point $p$<br>*the space is complete*'
+    wide: [20, 164, 35, 90]
+    narrow: [25, 152, 49, 96]
+  hardly:
+    text: 'Some points hardly move,<br>and these are close together<br>*one factor for all pairs*'
+    wide: [20, 330, 36, 112]
+    narrow: [25, 326, 49, 142]
+  least:
+    text: 'Some point $p$ moves least<br>*the space is compact*'
+    wide: [80, 247, 35, 92]
+    narrow: [76, 240, 47, 98]
+  root:
+    figure: less
+    text: 'If $x$ moves, $Tx$ moves less,<br>and close points move nearly equally far'
+    wide: [50, 530, 56, 140]
+    narrow: [50, 546, 94, 146]
+    tone: ground
+struts:
+  - [settle, goal, 15, -30]
+  - [least, goal, 15, 40]
+  - [hardly, settle, 14, 0]
+  - [root, hardly, 17, -60]
+  - [root, least, 17, 60]
+routes:
+  - {text: contractions, wide: [9, 402], narrow: [18, 420]}
+  - {text: any two points<br> come closer, wide: [91, 330], narrow: [83, 330]}

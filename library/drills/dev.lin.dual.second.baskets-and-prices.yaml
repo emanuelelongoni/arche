@@ -1,0 +1,153 @@
+owner: dev.lin.dual.second.baskets-and-prices
+piles:
+- name: evaluate
+  title: Vectors as measurements
+  show: 2
+  place: before "What it means to fit"
+  note: '*Who is asked, and who asks?* An element of the second dual is given by its values at functionals. If it comes
+    from a vector, ask at which functionals its values say something about the coordinates.'
+  items:
+  - id: dev.lin.dual.second.baskets-and-prices/find-the-vector
+    marks: {purpose: evaluation, capability: apply, about: [cat.bidual.evaluation, cat.bidual.invertible], needs: [], world: two
+        dimensions, load: 1}
+    form: numbers
+    question: Let $b_1, b_2$ be a basis of a rational vector space $V$, and $b_1^*, b_2^*$ the dual basis. Let $\Phi$ be
+      the linear functional on $V^*$ with $\Phi(b_1^*) = 2$ and $\Phi(b_2^*) = 5$. There is exactly one $v = x_1b_1 + x_2b_2$
+      in $V$ with $\Phi(f) = f(v)$ for all $f$ in $V^*$.
+    rows:
+    - What is $x_1$?
+    - What is $x_2$?
+    - What is $\Phi(3b_1^* - b_2^*)$?
+    answer:
+    - 2
+    - 5
+    - 1
+    explanation: We have $x_1 = b_1^*(v) = \Phi(b_1^*) = 2$ and $x_2 = b_2^*(v) = 5$. And $\Phi(3b_1^* - b_2^*) = 3 \cdot
+      2 - 5 = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasketsAndPrices.lean
+      declaration: Arche.Drills.Items.BasketsAndPrices.find_the_vector
+      scope: For every rational space with a basis of two members and every functional on the dual space with the values
+        2 and 5 at the dual basis, there is exactly one such vector, its coordinates are 2 and 5 and no others, and the
+        third value is 1. That each coordinate of the vector is the value of the functional at the dual vector, as the explanation
+        says, is proved too.
+  - id: dev.lin.dual.second.baskets-and-prices/depends-on-a-basis
+    marks: {purpose: evaluation, capability: explain, about: [cat.bidual.matching, cat.bidual.evaluation], needs: [], world: two
+        dimensions, load: 2, belief: A map that is written with a basis depends on the basis.}
+    form: choice
+    question: Let $V$ be a real vector space of dimension $2$ and $W$ a subspace of dimension $1$. Each of these maps is
+      described with a basis $b_1, b_2$ of $V$, or without one. Which map can change if another basis of $V$ is chosen?
+    options:
+    - $V \to V^{**}$, sending $v$ to the functional $f \mapsto \sum_i b_i^*(v)\,f(b_i)$
+    - $V \to V^*$, sending $\sum a_i b_i$ to $\sum a_i b_i^*$
+    - $V^* \to W^*$, sending $f$ to its values on $W$
+    - $V \to V$, sending $v$ to $\sum_i b_i^*(v)\,b_i$
+    answer: 1
+    explanation: 'If $2b_1$ and $2b_2$ are taken instead, the second map becomes a quarter of what it was. The first map
+      is evaluation: $\sum_i b_i^*(v)\,f(b_i) = f(v)$, whatever the basis. The third restricts a functional, and no basis
+      occurs. The fourth is the identity, since $\sum_i b_i^*(v)\,b_i = v$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasketsAndPrices.lean
+      declaration: Arche.Drills.Items.BasketsAndPrices.depends_on_a_basis
+      scope: For every real space with a basis of two members and every subspace, the second map becomes a quarter of what
+        it was for the basis 2b₁, 2b₂, and this is a different map. The first map is the evaluation and the fourth is the
+        identity for every basis, so neither changes. The third map is defined without a basis, as the restriction of functionals,
+        so there is nothing to change in it.
+- name: fit
+  title: Does it fit?
+  show: 2
+  place: before "In infinite dimension"
+  note: '*Go round with one vector.* Follow a vector through the maps one after the other, and test the result with a second
+    vector. Watch how often a factor comes in on the way.'
+  items:
+  - id: dev.lin.dual.second.baskets-and-prices/threefold
+    marks: {purpose: fitting, capability: apply, about: [cat.bidual.split], needs: [], world: the real line, load: 1, belief: The
+        factor is $3$.}
+    form: numbers
+    question: 'Let $\varphi : \mathbb{R} \to \mathbb{R}^*$ be an isomorphism and $f(x) = 3x$. As always $f^*(g) = g \circ
+      f$. Then $f^* \circ \varphi \circ f = c\,\varphi$ for one number $c$.'
+    rows:
+    - What is $c$?
+    answer:
+    - 9
+    explanation: We have $\varphi(3x)(3y) = 3 \cdot 3 \cdot \varphi(x)(y)$. One factor comes from $\varphi \circ f$ and
+      one from $f^*$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasketsAndPrices.lean
+      declaration: Arche.Drills.Items.BasketsAndPrices.threefold
+      scope: 'For every isomorphism φ from the real line to its dual and f(x) = 3x, the equation holds for c = 9 and for
+        no other number. The explanation is proved too: φ(3x)(3y) = 3 · 3 · φ(x)(y), with one factor 3 from φ ∘ f and one
+        from f*.'
+  - id: dev.lin.dual.second.baskets-and-prices/which-maps-can-fit
+    marks: {purpose: fitting, capability: explain, about: [cat.bidual.split], needs: [], world: one and two dimensions,
+      load: 2, belief: Every injective map can be made to fit.}
+    form: choice
+    many: true
+    question: 'For the real spaces $\mathbb{R}$ and $\mathbb{R}^2$ one isomorphism with the dual space is chosen for each,
+      $\varphi_1 : \mathbb{R} \to \mathbb{R}^*$ and $\varphi_2 : \mathbb{R}^2 \to (\mathbb{R}^2)^*$. A map $f : V \to W$
+      between them fits if $f^* \circ \varphi_W \circ f = \varphi_V$. For which of these maps can one choose $\varphi_1$
+      and $\varphi_2$ so that this map fits?'
+    options:
+    - $\mathbb{R} \to \mathbb{R}$, $x \mapsto 0$
+    - $\mathbb{R} \to \mathbb{R}^2$, $x \mapsto (x, 0)$
+    - $\mathbb{R}^2 \to \mathbb{R}$, $(x, y) \mapsto x$
+    - $\mathbb{R} \to \mathbb{R}$, $x \mapsto -x$
+    - $\mathbb{R} \to \mathbb{R}$, $x \mapsto 5x$
+    answer:
+    - 1
+    - 3
+    explanation: If $f$ fits and $f(x) = 0$, then $\varphi_V(x) = 0$, so $x = 0$. So a map that fits is injective, and the
+      first and the third are excluded. For $x \mapsto 5x$ one gets $25\varphi_1$, and this is not $\varphi_1$. The map
+      $x \mapsto -x$ gives $(-1)^2\varphi_1 = \varphi_1$ and fits always. For $x \mapsto (x, 0)$ take $\varphi_1(x)(y) =
+      xy$ and $\varphi_2(x, x^\prime)(y, y^\prime) = xy + x^\prime y^\prime$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasketsAndPrices.lean
+      declaration: Arche.Drills.Items.BasketsAndPrices.which_maps_can_fit
+      scope: For the first, the third and the last map no choice of the isomorphisms makes them fit. The map x ↦ (x, 0)
+        fits for the two isomorphisms of the explanation, which are shown to exist, and x ↦ -x fits for every choice. That
+        a map that fits is injective is proved for all real spaces, and that x ↦ 5x gives 25φ₁ for every φ₁.
+- name: infinite
+  title: Without a finite basis
+  show: 2
+  place: before "What to take with you"
+  note: '*Injective or surjective?* These are two questions. For the first look for a functional that tells two vectors
+    apart. For the second ask which values may be prescribed on an independent family.'
+  items:
+  - id: dev.lin.dual.second.baskets-and-prices/same-evaluation
+    marks: {purpose: infinite-dimension, capability: explain, about: [cat.bidual.evaluation], needs: [], world: any vector
+        space, load: 1, belief: In infinite dimension functionals cannot tell all vectors apart.}
+    form: yesno
+    question: Let $V$ be a vector space of infinite dimension. Can two different vectors $v$ and $w$ satisfy $f(v) = f(w)$
+      for every linear functional $f$ on $V$?
+    answer: false
+    explanation: The vector $v - w$ is not $0$, so it belongs to a basis of $V$, and some functional has the value $1$ at
+      it. This functional tells $v$ and $w$ apart.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasketsAndPrices.lean
+      declaration: Arche.Drills.Items.BasketsAndPrices.same_evaluation
+      scope: 'Over every field and in every dimension, so in infinite dimension too, two different vectors never have the
+        same value at every functional. The reason is proved too: the difference of two different vectors belongs to a basis,
+        some functional has the value 1 at it, and every such functional tells the two vectors apart.'
+  - id: dev.lin.dual.second.baskets-and-prices/zero-at-all-coordinates
+    marks: {purpose: infinite-dimension, capability: apply, about: [lin.further.false-double-dual], needs: [], world: polynomials,
+      load: 2, belief: A functional on the dual space is decided by its values at the coordinate functionals.}
+    form: yesno
+    question: Let $V$ be the space of all polynomials with rational coefficients, and let $\Phi$ be a linear functional
+      on $V^*$. For every $n$ it is $0$ at the functional "coefficient of $x^n$". Must $\Phi$ be $0$?
+    answer: false
+    explanation: 'These functionals do not span $V^*$. For example $p \mapsto p(1)$ is no combination of them. So one can
+      choose $\Phi$ with the value $0$ at all of them and the value $1$ at $p \mapsto p(1)$. Such a $\Phi$ is not the evaluation
+      at a polynomial: all coefficients of the polynomial would be $0$, and then $\Phi$ would be $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasketsAndPrices.lean
+      declaration: Arche.Drills.Items.BasketsAndPrices.zero_at_all_coordinates
+      scope: 'There is a functional on the dual space of the rational polynomials that is 0 at every coefficient functional
+        and is not 0. The explanation is proved too: p ↦ p(1) is no combination of the coefficient functionals, so they
+        do not span the dual space, a functional with the value 0 at all of them and 1 at p ↦ p(1) exists, and none of this
+        kind is the evaluation at a polynomial.'

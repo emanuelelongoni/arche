@@ -1,0 +1,44 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: own-world
+  title: A world of your own
+  question: |-
+    Take a set $M$ of positive integers that contains $1$ and with any two numbers also their product. A member other than $1$ *cannot be split* if it is not a product of two members other than $1$. In the world of $1, 5, 9, 13, \dots$ the number $441$ can be split in two ways.
+
+    1. For an integer $m \ge 2$ let $M_m$ be the set of all positive integers that are congruent to $1$ modulo $m$. For which $m$ is there only one way to split each member? Begin with $m = 2, 3, 4, 5, 6$. Look for a counterexample made of few primes.
+    2. In $M_4$ compare the *number of parts* of the different splittings of one member. Do the same in $M_5$. What do you find, and what in the two moduli is the reason?
+    3. Describe the members of $M_5$ that cannot be split by the classes of their prime factors modulo $5$. Turn this into a question about classes only, in which no number occurs any more. For readers who know groups: ask the same question for any finite commutative group.
+    4. Make a world that is not of this kind, for example by a condition on the number of prime factors or on the size. Decide whether splitting is unique in it. Can you make a world in which some number has a hundred splittings?
+  good:
+    - "A claim of uniqueness has a proof, and a claim that it fails has one number with two splittings, and the reason why its parts cannot be split."
+    - "The answer to the second part names the property of the modulus that makes the difference, and tests it on a third modulus."
+    - "In the third part it is said exactly which facts about numbers were forgotten, and which were kept."
+    - "It says what is proved and what is conjecture."
+  why: |-
+    *A theorem is known by what happens without it.* You have met one world in which a number can be split in two ways. With several of them one can ask how badly it fails, and this question leads from numbers to groups.
+- id: other-shuffles
+  title: What does a shuffle know?
+  question: |-
+    A pack of $2r$ cards is cut in the middle, and the halves fall into each other card by card. If the first card stays the first, a card at the place $x$, counted from $0$, goes to $2x$ modulo $2r - 1$, except that the last card stays the last.
+
+    1. Now let the *lower* half begin, so that the first card becomes the second. Find a rule for the places. Which modulus belongs to it, and how should one count the places so that the rule becomes a multiplication? After how many shuffles is a pack of $52$ cards back?
+    2. With a mixture of the two shuffles, to which places can you bring the first card, and how? Try it with eight cards, then find a rule and prove it.
+    3. Cut a pack of $3r$ cards into three parts, and let one card fall from each in turn. How much of the theory survives?
+    4. Shuffles can be put together, so they generate a group of rearrangements of the pack. With the two shuffles of a pack of eight cards, how many different orders of the pack can you reach? Find out by hand or by a program, and compare the number with the number of all orders. What stays the same under both shuffles, and could be the reason?
+  good:
+    - "Each rule is stated with the way in which the places are counted, and tested on the first and the last card."
+    - "The number of shuffles is found from an order modulo a number, and not by going through them all."
+    - "The fourth part gives a property that both shuffles keep, or says honestly that none was found."
+  why: |-
+    *One motion, two subjects.* A single card moves as numbers do modulo $2r - 1$. The whole pack moves as an element of a group. Question four needs both.
+- id: teach
+  title: Not prime, and no factor
+  question: |-
+    Someone can divide with remainder and knows what a prime number is, and nothing more. Write one page after which they are convinced that $91$ is not a prime number *because* $2^{90}$ leaves the remainder $64$ on division by $91$. You may not mention $7$ or $13$.
+
+    Then write three lines to yourself: which step was the hardest to explain, what did you leave out, and what would your reader wrongly conclude from a remainder $1$?
+  good:
+    - "The calculation of the remainder can be followed with pencil and paper."
+    - "It is said why the remainder would be $1$ for a prime number, and not only that it would."
+    - "The page does not suggest that the test works in the other direction."
+  why: |-
+    *Teaching is a test.* The proof is short, but it needs three thoughts in the right order. Which of them can your reader find alone?

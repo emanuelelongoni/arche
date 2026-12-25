@@ -1,0 +1,51 @@
+id: ana.linearise.eg-inverse
+kind: example
+cluster: ana-linearise
+status: draft
+title: The derivative of the inverse
+gist: The rule for one over x keeps its form for linear maps, if the change stands between two inverses.
+body: |-
+  Let $V\ne\{0\}$ be a Banach space over $\mathbb R$ or $\mathbb C$. Let $G\subseteq L(V)$ be the set of all bounded linear maps that have a bounded inverse, and let $f:G\to L(V)$, $f(A)=A^{-1}$. By [[ana.contract.perturbation]] the set $G$ is open and $f$ is continuous. We show that $f$ is differentiable, and
+  $$Df(A)H=-A^{-1}HA^{-1}.$$
+
+  *The calculation*
+
+  Let $A\in G$ and $A+H\in G$. From $A-(A+H)=-H$ we get, multiplying by $(A+H)^{-1}$ on the left and by $A^{-1}$ on the right,
+  $$(A+H)^{-1}-A^{-1}=-(A+H)^{-1}HA^{-1}.$$
+  So the error is
+  $$(A+H)^{-1}-A^{-1}+A^{-1}HA^{-1}=\bigl(A^{-1}-(A+H)^{-1}\bigr)HA^{-1}.$$
+  Its norm is at most $\|A^{-1}-(A+H)^{-1}\|\,\|A^{-1}\|\,\|H\|$. The first factor tends to $0$ for $H\to0$, because $f$ is continuous.
+
+  *For numbers*
+
+  For $V=\mathbb R$ this is the rule $\bigl(\frac1x\bigr)'=-\frac1{x^2}$.
+
+  *Without knowing that it is differentiable*
+
+  If one knew that $f$ is differentiable, the formula would follow from the product rule for $A\,f(A)=1$, which gives $H\,f(A)+A\,Df(A)H=0$. The estimate above shows that it is.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.perturbation
+  capability: apply
+  reason: The invertible maps form an open set, and the inverse is continuous.
+- atom: ana.linearise.derivative
+  capability: apply
+  reason: Find the linear part of the change.
+parts:
+- id: the-calculation
+  title: The calculation
+- id: for-numbers
+  title: For numbers
+- id: without-knowing-that-it-is-differentiable
+  title: Without knowing that it is differentiable
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Inverse.lean
+  declaration: Arche.Lessons.First.W5Linearise.Inverse.inverse
+  scope: 'All claims, for every Banach space over ℝ or ℂ ({0} included): the change, the error and its bound as
+    in the prose, and from them the derivative. That the invertible maps form an open set and that the inverse is
+    continuous there is taken from Mathlib. The rule for 1/x is derived from the case V = ℝ. The last paragraph
+    is proved separately: any derivative of the inverse satisfies the equation from the product rule, hence the
+    formula.'

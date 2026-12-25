@@ -1,0 +1,208 @@
+owner: dev.ring.free.values.do-values-decide
+piles:
+- name: roots
+  title: Count the zeros
+  show: 2
+  place: after "is called a function"
+  note: '*Try them all, or use a factor.* If the ring is small, one can put in every element. Modulo a prime number the
+    degree is a limit. For the others look at products that are $0$.'
+  items:
+  - id: dev.ring.free.values.do-values-decide/how-many-roots
+    marks: {purpose: count-roots, capability: apply, about: [ring.free.roots], needs: [], world: Z/n, load: 2, belief: A
+        polynomial of degree $2$ has at most two roots in every ring.}
+    form: numbers
+    question: Let $\mathbb{Z}/n$ be the ring of remainders on division by $n$. How many elements of the ring are roots of
+      the polynomial?
+    rows:
+    - $X^2 - 1$ in $\mathbb{Z}/12$
+    - $X^2 - 1$ in $\mathbb{Z}/7$
+    - $X^2$ in $\mathbb{Z}/9$
+    - $X^2 + 1$ in $\mathbb{Z}/5$
+    answer:
+    - 4
+    - 2
+    - 3
+    - 2
+    explanation: $1, 5, 7, 11$ have the square $1$ modulo $12$, since $1, 25, 49, 121$ leave $1$. Modulo $7$ only $1$ and
+      $6$ do. Modulo $9$ the square of $0$, $3$ and $6$ is $0$. Modulo $5$ we have $2^2 = 4 = -1$ and $3^2 = 9 = -1$. The
+      numbers $7$ and $5$ are prime, so there a polynomial of degree $2$ has at most two roots.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DoValuesDecide.lean
+      declaration: Arche.Drills.Items.DoValuesDecide.how_many_roots
+      scope: The four sets of roots are {1, 5, 7, 11}, {1, 6}, {0, 3, 6} and {2, 3}, with 4, 2, 3 and 2 elements. For every
+        prime p, a polynomial of degree 2 over ℤ/p has at most two roots.
+  - id: dev.ring.free.values.do-values-decide/two-roots-at-most
+    marks: {purpose: where-a-domain-is-used, capability: explain, about: [ring.free.roots], needs: [], world: Z/6, load: 2,
+      belief: 'If a factor is split off, the other roots are roots of the rest.'}
+    form: fault
+    question: Let $\mathbb{Z}/n$ be the ring of remainders on division by $n$. Someone claims that $X^2 + X$ has at most
+      two roots in $\mathbb{Z}/6$. Which is the first line that does not follow?
+    lines:
+    - The element $0$ is a root, and $X^2 + X = X(X + 1)$.
+    - Let $b \ne 0$ be another root. Then $b(b + 1) = 0$.
+    - Since $b \ne 0$, it follows that $b + 1 = 0$.
+    - So $b = 5$, and the only roots are $0$ and $5$.
+    answer: 2
+    explanation: The first two lines are correct. The third would need that a product is $0$ only if a factor is, and in
+      $\mathbb{Z}/6$ this is false, since $2 \cdot 3 = 0$. Take $b = 2$. Then $b(b + 1) = 2 \cdot 3 = 0$, but neither factor
+      is $0$. The roots are $0, 2, 3, 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DoValuesDecide.lean
+      declaration: Arche.Drills.Items.DoValuesDecide.two_roots_at_most
+      scope: In ℤ/6 the first two lines hold. The third does not follow, since for b = 2 the product b(b + 1) = 2 · 3 is
+        0 and neither factor is. The fourth follows from the third. The roots of X² + X are exactly 0, 2, 3, 5, so the claim
+        is false.
+- name: prescribe
+  title: Choose the values
+  show: 2
+  place: after "and it is much older"
+  note: '*Start with the value at $0$.* It is the constant term. Then the other values give equations for the other coefficients,
+    and all of them are solved with remainders.'
+  items:
+  - id: dev.ring.free.values.do-values-decide/find-the-coefficients
+    marks: {purpose: interpolate, capability: apply, about: [ring.interpolation.lagrange], needs: [], world: Z/5, load: 2,
+      belief: For given values one needs fractions.}
+    form: numbers
+    question: The coefficients are remainders on division by $5$. Find the coefficients, from $0$ to $4$, of the polynomial
+      $c_0 + c_1X + c_2X^2$ that has the value $2$ at $0$, the value $0$ at $1$ and the value $1$ at $2$.
+    rows:
+    - $c_0$
+    - $c_1$
+    - $c_2$
+    answer:
+    - 2
+    - 4
+    - 4
+    explanation: 'The value at $0$ gives $c_0 = 2$. The value at $1$ gives $c_1 + c_2 = -2 = 3$, and the value at $2$ gives
+      $2c_1 + 4c_2 = -1 = 4$. Twice the first equation is $2c_1 + 2c_2 = 1$. Subtract: $2c_2 = 3$, so $c_2 = 4$, because
+      $2 \cdot 4 = 8 = 3$. Then $c_1 = -1 = 4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DoValuesDecide.lean
+      declaration: Arche.Drills.Items.DoValuesDecide.find_the_coefficients
+      scope: Over ℤ/5 the polynomial c₀ + c₁X + c₂X² has the values 2, 0, 1 at 0, 1, 2 exactly if its coefficients are 2,
+        4, 4. The equations of the explanation are proved too.
+  - id: dev.ring.free.values.do-values-decide/how-many-are-left
+    marks: {purpose: count-by-values, capability: apply, about: [ring.interpolation.lagrange], needs: [], world: Z/7, load: 2,
+      belief: Two values say something about the third.}
+    form: numbers
+    question: The coefficients are remainders on division by $7$. Consider the polynomials $c_0 + c_1X + c_2X^2$. How many
+      of them are there that satisfy the condition?
+    rows:
+    - no condition
+    - the value at $1$ is $3$
+    - the values at $1$ and $2$ are $3$ and $5$
+    - the values at $1$, $2$ and $4$ are $3$, $5$ and $0$
+    answer:
+    - 343
+    - 49
+    - 7
+    - 1
+    explanation: There are $7^3 = 343$ choices of the coefficients. Since $7$ is prime, any three values at different places
+      belong to exactly one of these polynomials. If the value at $1$ is given, the values at two more places are free,
+      which makes $49$ possibilities. With two given values one more is free. With three there is one polynomial left.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DoValuesDecide.lean
+      declaration: Arche.Drills.Items.DoValuesDecide.how_many_are_left
+      scope: Over ℤ/7 the four numbers of polynomials c₀ + c₁X + c₂X² are 343, 49, 7 and 1. The numbers 49 and 7 are the
+        same for all given values at 1 and 2. In every field, three values at three different places belong to exactly one
+        of these polynomials.
+- name: everywhere
+  title: The same values everywhere
+  show: 2
+  place: after "in which $X^q$ and $X$ are the same"
+  note: '*Replace high powers.* A polynomial that is $0$ everywhere can be added without changing any value. Ask which power
+    may be replaced by which, and be careful with the constant term.'
+  items:
+  - id: dev.ring.free.values.do-values-decide/lower-the-degree
+    marks: {purpose: same-values-everywhere, capability: apply, about: [ring.free.vanishing], needs: [], world: Z/3, load: 2,
+      belief: A polynomial of degree $5$ has values that no polynomial of degree $2$ has.}
+    form: numbers
+    question: The coefficients are remainders on division by $3$. The polynomial $c_0 + c_1X + c_2X^2$ has the same values
+      at $0$, $1$ and $2$ as $X^5 + X^4 + 2$. Find its coefficients, from $0$ to $2$.
+    rows:
+    - $c_0$
+    - $c_1$
+    - $c_2$
+    answer:
+    - 2
+    - 1
+    - 1
+    explanation: 'For each of the three elements $a^3 = a$. So $a^4 = a^2$ and $a^5 = a^3 = a$. This gives $X^2 + X + 2$.
+      A test: at $2$ the first polynomial is $32 + 16 + 2 = 50 = 2$, and the second is $4 + 2 + 2 = 8 = 2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DoValuesDecide.lean
+      declaration: Arche.Drills.Items.DoValuesDecide.lower_the_degree
+      scope: Over ℤ/3 the polynomial c₀ + c₁X + c₂X² has the same values as X⁵ + X⁴ + 2 at 0, 1, 2 exactly if its coefficients
+        are 2, 1, 1. The rules a³ = a, a⁴ = a², a⁵ = a³ and the test at 2 are proved too.
+  - id: dev.ring.free.values.do-values-decide/which-vanish
+    marks: {purpose: same-values-everywhere, capability: recognise, about: [ring.free.vanishing], needs: [], world: Z/5,
+      load: 2, belief: Only $X^5 - X$ itself is $0$ everywhere.}
+    form: choice
+    many: true
+    question: The coefficients are remainders on division by $5$. Which of these polynomials have the value $0$ at each
+      of $0, 1, 2, 3, 4$?
+    options:
+    - $X^4 - 1$
+    - $X^6 - X^2$
+    - $X^9 - X$
+    - $X^4 - X^2$
+    notes:
+    - Put in $0$.
+    - ''
+    - ''
+    - How many roots can it have?
+    answer:
+    - 1
+    - 2
+    explanation: A polynomial has this property exactly if it is a multiple of $X^5 - X$. The second is $X(X^5 - X)$. The
+      third is $(X^4 + 1)(X^5 - X)$, since this product is $X^9 - X^5 + X^5 - X$. The first has the value $-1$ at $0$. The
+      last has degree $4$ and is not $0$, so it cannot have five roots. Its value at $2$ is $16 - 4 = 12 = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DoValuesDecide.lean
+      declaration: Arche.Drills.Items.DoValuesDecide.which_vanish
+      scope: Over ℤ/5 the polynomials X⁶ - X² and X⁹ - X have the value 0 everywhere, X⁴ - 1 and X⁴ - X² do not. A polynomial
+        is 0 everywhere exactly if it is a multiple of X⁵ - X. The two factorisations, the value -1 of the first at 0, the
+        value 2 of the last at 2, and the bound of four roots for degree 4 are proved too.
+- name: which-functions
+  title: Is there a polynomial?
+  show: 1
+  place: after "No field is good at both"
+  note: '*Compare two places.* Take $p(a) - p(b)$ and write it out with the coefficients. What do all its terms have in
+    common? If you find no reason against, look for a polynomial of degree $1$.'
+  items:
+  - id: dev.ring.free.values.do-values-decide/two-values-modulo-six
+    marks: {purpose: values-of-a-polynomial, capability: recognise, about: [ring.free.values], needs: [], world: Z/6, load: 2,
+      belief: Two values can always be prescribed.}
+    form: choice
+    many: true
+    question: The coefficients are remainders on division by $6$. For which of these pairs of values is there a polynomial
+      $p$?
+    options:
+    - $p(0) = 0$ and $p(3) = 3$
+    - $p(0) = 0$ and $p(3) = 1$
+    - $p(0) = 0$ and $p(2) = 4$
+    - $p(1) = 0$ and $p(3) = 1$
+    notes:
+    - ''
+    - Which multiples of $3$ are there?
+    - ''
+    - By how much do the places differ?
+    answer:
+    - 0
+    - 2
+    explanation: The difference $p(a) - p(b)$ is a multiple of $a - b$, since each $a^i - b^i$ is. If $p(0) = 0$, then $p(3)$
+      is a multiple of $3$, that is, $0$ or $3$. And $p(3) - p(1)$ is a multiple of $2$, so it is not $1$. In the first
+      case $X$ does it, and in the third $2X$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DoValuesDecide.lean
+      declaration: Arche.Drills.Items.DoValuesDecide.two_values_modulo_six
+      scope: Over ℤ/6 the first and the third pair of values belong to a polynomial, X and 2X, and no polynomial has the
+        second or the fourth pair. In every commutative ring there is a polynomial with p(a) = u and p(b) = v exactly if
+        v - u is a multiple of b - a, and then one of the form u + k(X - a) will do.

@@ -1,0 +1,173 @@
+owner: dev.comb.graphs.maps.same-graph
+piles:
+- name: answers
+  title: Reverse all answers
+  show: 1
+  place: after the names of some graphs
+  note: '*Pair by pair.* Every pair of different points is asked once. In the complement it has the other answer. How many
+    pairs are there?'
+  items:
+  - id: dev.comb.graphs.maps.same-graph/missing-lines
+    marks: {purpose: pass-to-complement, capability: apply, about: [comb.walks.maps, comb.graphs.graph], needs: [], world: a
+        graph with numbers, load: 1, belief: In the complement a vertex is also a neighbour of itself.}
+    form: numbers
+    question: A graph has $8$ vertices and $11$ edges. The vertex $x$ has $3$ neighbours. In the *complement* two different
+      vertices are neighbours exactly if they are not neighbours in the graph.
+    rows:
+    - How many edges has the complement?
+    - How many neighbours has $x$ in the complement?
+    answer:
+    - 17
+    - 4
+    explanation: There are $\binom82 = 28$ pairs, and $28 - 11 = 17$ of them are not edges. There are $7$ other vertices
+      besides $x$, and $7 - 3 = 4$ of them are not neighbours of $x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameGraph.lean
+      declaration: Arche.Drills.Items.SameGraph.missing_lines
+      scope: In every graph with 8 vertices and 11 edges the complement has 17 edges, and a vertex with 3 neighbours has
+        4 in the complement, where it is not a neighbour of itself. Such a graph exists.
+- name: matching
+  title: Does it respect both answers?
+  show: 2
+  place: after the pause on bijective maps
+  note: '*Check every pair.* Neighbours must go to neighbours, and pairs that are not neighbours to pairs that are not.
+    One edge that goes wrong is enough to say no.'
+  items:
+  - id: dev.comb.graphs.maps.same-graph/path-to-missing-lines
+    marks: {purpose: give-an-isomorphism, capability: select, about: [comb.walks.maps], needs: [], world: a path with four
+        points, load: 2, belief: Every rearrangement of the names is an isomorphism.}
+    form: choice
+    question: The path with the vertices $1, 2, 3, 4$ has the edges $12$, $23$, $34$. The missing lines are $13$, $24$,
+      $14$. Which map is an isomorphism from the path to the graph of its missing lines? The four images of $1, 2, 3, 4$
+      are given in this order.
+    options:
+    - $1, 3, 2, 4$
+    - $2, 1, 4, 3$
+    - $3, 1, 4, 2$
+    - $4, 2, 3, 1$
+    notes:
+    - Where does the edge $23$ go?
+    - Where does the edge $12$ go?
+    - ''
+    - Where does the edge $23$ go?
+    answer: 2
+    explanation: $12 \mapsto 31$, $23 \mapsto 14$ and $34 \mapsto 42$ are the three missing lines. For $1, 3, 2, 4$ the
+      edge $23$ goes to $32$, which is an edge of the path and not missing. For $2, 1, 4, 3$ already $12$ goes to $21$.
+      For $4, 2, 3, 1$ the edge $23$ stays.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameGraph.lean
+      declaration: Arche.Drills.Items.SameGraph.path_to_missing_lines
+      scope: Exactly the third of the four maps is an isomorphism from the path to its complement, although all four are
+        bijective. The images of the edges named in the explanation are checked.
+  - id: dev.comb.graphs.maps.same-graph/seven-edges
+    marks: {purpose: bijective-is-not-enough, capability: explain, about: [comb.walks.maps, comb.walks.false-bijective],
+      needs: [], world: graphs, load: 2, belief: A bijective homomorphism is never known to be an isomorphism.}
+    form: yesno
+    question: Two finite graphs have $7$ edges each, with at most one edge for each pair of vertices. A bijective map between
+      their vertices sends neighbours to neighbours. Must its inverse send neighbours to neighbours too?
+    answer: true
+    explanation: The map sends the $7$ edges to $7$ different edges of the second graph, since it is bijective on the vertices.
+      These are all its edges. So the inverse sends every edge back to an edge. If the second graph had more edges, this
+      would fail.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameGraph.lean
+      declaration: Arche.Drills.Items.SameGraph.seven_edges
+      scope: The answer yes is proved for any two finite graphs with seven edges. Also proved is that for every bijective
+        map that sends neighbours to neighbours, the inverse does so too exactly if both graphs have equally many edges.
+- name: differ
+  title: What does every renaming keep?
+  show: 2
+  place: after the remark on lists of properties
+  note: '*Change the names or the drawing.* Does the property survive every such change? Only then can it be used to tell
+    two graphs apart.'
+  items:
+  - id: dev.comb.graphs.maps.same-graph/which-properties
+    marks: {purpose: use-an-invariant, capability: recognise, about: [comb.walks.maps], needs: [], world: properties of
+        graphs, load: 1, belief: Isomorphic graphs have the same drawing.}
+    form: choice
+    many: true
+    question: Two graphs with the vertices $1, \dots, 9$ are isomorphic, but the names may be exchanged and the drawings
+      may look different. If the first graph has one of these properties, which of them must the second one have too?
+    options:
+    - The vertex $1$ has exactly two neighbours
+    - Some vertex has exactly two neighbours
+    - In the drawing two lines cross
+    - There are three vertices of which any two are neighbours
+    notes:
+    - What if the names are exchanged?
+    - ''
+    - Can one draw the same graph in another way?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'An isomorphism keeps everything that can be said with the word "neighbour" alone. The name $1$ may have
+      moved to another vertex. And whether lines cross depends on the drawing: the five diagonals of a pentagon cross, and
+      yet they form a graph that is isomorphic to the pentagon.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameGraph.lean
+      declaration: Arche.Drills.Items.SameGraph.which_properties
+      scope: For graphs with nine vertices, the second and the fourth property pass to every isomorphic graph, and two isomorphic
+        graphs are given for which the first one does not. For the third, one graph is given with two drawings with straight
+        lines, one with a crossing and one without. The pentagon is isomorphic to its complement, the star.
+  - id: dev.comb.graphs.maps.same-graph/possible-degrees
+    marks: {purpose: count-degrees, capability: select, about: [comb.count.handshake, comb.graphs.graph], needs: [], world: lists
+        of degrees, load: 3, belief: Every list with an even sum is possible.}
+    form: choice
+    many: true
+    question: A graph has five vertices, and each edge joins two different vertices, at most one edge for each pair. Which
+      of these lists can be the numbers of neighbours of the five vertices?
+    options:
+    - $3, 3, 3, 3, 2$
+    - $3, 3, 3, 2, 2$
+    - $4, 4, 2, 1, 1$
+    - $2, 2, 2, 1, 1$
+    notes:
+    - ''
+    - Add the numbers.
+    - How many neighbours has each vertex at least?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The sum must be even, so $3, 3, 3, 2, 2$ is impossible. In $4, 4, 2, 1, 1$ two vertices are joined to all
+      others, so every other vertex has at least two neighbours. A path gives $2, 2, 2, 1, 1$, and so does a triangle together
+      with a separate edge. For $3, 3, 3, 3, 2$ call the vertices $a, b, c, d, e$, take all ten edges and leave out $ab$,
+      $bc$ and $de$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameGraph.lean
+      declaration: Arche.Drills.Items.SameGraph.possible_degrees
+      scope: 'The first and the last list are the numbers of neighbours in the graphs of the explanation, and no graph with
+        five vertices has one of the other two. Both reasons are proved for all graphs with five vertices: the sum is even,
+        and beside two vertices with four neighbours every other one has at least two.'
+- name: names
+  title: Names and symmetries
+  show: 1
+  place: after the note on groups
+  note: '*Two questions.* In how many ways can one write the names on the figure? And how many of these give the same edges?'
+  items:
+  - id: dev.comb.graphs.maps.same-graph/copies-on-six
+    marks: {purpose: divide-by-symmetries, capability: apply, about: [comb.walks.maps], needs: [], world: six points, load: 2,
+      belief: Graphs with the same degrees have equally many copies.}
+    form: numbers
+    question: Look at graphs with the six vertices $1, \dots, 6$. How many of them consist
+    rows:
+    - of two triangles without a common vertex?
+    - of one hexagon, that is, a closed line through all six vertices?
+    answer:
+    - 10
+    - 60
+    explanation: 'Two triangles: choose the triangle that contains $1$, that is, two of the five others: $\binom52 = 10$.
+      Or: there are $3! \cdot 3! \cdot 2 = 72$ symmetries, and $\frac{720}{72} = 10$. Hexagons: there are $6 \cdot 2 = 12$
+      symmetries, and $\frac{720}{12} = 60$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SameGraph.lean
+      declaration: Arche.Drills.Items.SameGraph.copies_on_six
+      scope: 'The graphs are counted: 10 consist of two triangles without a common vertex, and 60 are isomorphic to the
+        hexagon. The numbers of symmetries, 72 and 12, are proved too, and that copies times symmetries is 720 in both cases.'

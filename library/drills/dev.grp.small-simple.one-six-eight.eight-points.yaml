@@ -1,0 +1,147 @@
+owner: dev.grp.small-simple.one-six-eight.eight-points
+piles:
+- name: indices
+  title: Which subgroups are possible?
+  show: 1
+  place: after the first facts
+  note: '*Look at the index.* A subgroup of index $k$ gives $k$ cosets to permute. The prime $7$ must divide $k!$. This
+    excludes the large subgroups at once.'
+  items:
+  - id: dev.grp.small-simple.one-six-eight.eight-points/subgroups-of-168
+    marks: {purpose: indices-of-a-simple-group, capability: apply, about: [grp.sylow.simple-168-first-facts], needs: [],
+      world: any, load: 2, belief: Each divisor of the order is the order of a subgroup.}
+    form: choice
+    many: true
+    question: A group with more than one element is *simple* if its only normal subgroups are itself and $\lbrace e \rbrace$.
+      Which of these numbers can be the order of a subgroup of a simple group with $168$ elements?
+    options:
+    - $21$
+    - $24$
+    - $42$
+    - $56$
+    - $84$
+    notes:
+    - ''
+    - ''
+    - What is the index?
+    - What is the index?
+    - What is the index?
+    answer:
+    - 0
+    - 1
+    explanation: If the index is $k > 1$, then $168$ divides $k!$. So $7$ divides $k!$, and $k$ is at least $7$. The orders
+      $42$, $56$ and $84$ have the indices $4$, $3$ and $2$. A subgroup with $21$ elements is the normaliser of a subgroup
+      of order $7$, since there are eight of these. The invertible matrices with three rows and entries modulo $2$ form
+      a simple group with $168$ elements, and those that fix one given vector other than $0$ form a subgroup with $24$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightPoints.lean
+      declaration: Arche.Drills.Items.EightPoints.subgroups_of_168
+      scope: 'Proved: no simple group with 168 elements has a subgroup with 42, 56 or 84 elements, because 168 divides k!
+        for each index k > 1, and so k is at least 7. Each such group has eight subgroups of order 7, whose normalisers
+        have 21 elements. The invertible matrices with three rows modulo 2 form a simple group with 168 elements, and 24
+        of them fix a given vector other than 0.'
+- name: coordinates
+  title: From a cycle to a formula
+  show: 1
+  place: after the maps az + b
+  note: '*Go step by step.* The equation $up = p^au$ says that one step before $u$ is $a$ steps after $u$. So $u$ is known
+    everywhere as soon as it is known at one place.'
+  items:
+  - id: dev.grp.small-simple.one-six-eight.eight-points/read-the-formula
+    marks: {purpose: normaliser-of-a-cycle, capability: apply, about: [grp.sylow.sylow-of-sp], needs: [], world: integers,
+      load: 2, belief: Two values must be given to determine $u$.}
+    form: numbers
+    question: Let $p$ be the map $z \mapsto z + 1$ of the residues modulo $7$. A permutation $u$ of these residues satisfies
+      $upu^{-1} = p^3$ and $u(0) = 2$.
+    rows:
+    - $u(1)$
+    - $u(4)$
+    - the residue $z$ with $u(z) = z$
+    answer:
+    - 5
+    - 0
+    - 6
+    explanation: From $up = p^3u$ we get $u(z + 1) = u(z) + 3$. So $u(z) = 3z + 2$. This gives $u(1) = 5$ and $u(4) = 14
+      = 0$. And $3z + 2 = z$ means $2z = -2$, so $z = -1 = 6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightPoints.lean
+      declaration: Arche.Drills.Items.EightPoints.read_the_formula
+      scope: 'Proved for every permutation u of the residues modulo 7 with the two properties: u(1) = 5, u(4) = 0, and 6
+        is the only residue with u(z) = z. The steps u(z + 1) = u(z) + 3 and u(z) = 3z + 2 are proved too, and such a permutation
+        exists.'
+- name: exchange
+  title: Points that stay
+  show: 2
+  place: after the number of subgroups of order three
+  note: '*Carry the points along.* If $Q$ fixes a point $x$, then $gQg^{-1}$ fixes $gx$. See what this says for an element
+    $g$ that normalises $Q$.'
+  items:
+  - id: dev.grp.small-simple.one-six-eight.eight-points/fixed-points-are-kept
+    marks: {purpose: normaliser-keeps-fixed-points, capability: apply, about: [grp.actions.stabilisers-conjugate], needs: [],
+      world: any, load: 2, belief: An element that normalises $Q$ must fix the same points as $Q$.}
+    form: yesno
+    question: A group $G$ acts on a set. A subgroup $Q$ fixes exactly two points, $x$ and $y$. Let $g$ be an element of
+      $G$ with $gQg^{-1} = Q$. Must $g$ carry the set $\lbrace x, y \rbrace$ to itself?
+    answer: true
+    explanation: Every element of $Q$ has the form $gqg^{-1}$ with $q$ in $Q$. It sends $gx$ to $gqx = gx$. So $Q$ fixes
+      $gx$, and $gx$ is $x$ or $y$. In the same way $gy$ is one of the two, and it is not $gx$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightPoints.lean
+      declaration: Arche.Drills.Items.EightPoints.fixed_points_are_kept
+      scope: 'Proved for every group, finite or not, every action, every subgroup Q that fixes exactly two points x and
+        y, and every g with gQg⁻¹ = Q: g carries the set of the two points to itself. The steps are proved too: Q fixes
+        gx and gy, each is x or y, and they are different.'
+  - id: dev.grp.small-simple.one-six-eight.eight-points/from-one-value
+    marks: {purpose: normaliser-of-a-cycle, capability: apply, about: [grp.small-simple.one-six-eight], needs: [], world: integers,
+      load: 1, belief: The value at one place says nothing about the others.}
+    form: numbers
+    question: A permutation $t$ of the non-zero residues modulo $7$ satisfies $t(2z) = \frac{t(z)}{2}$ for all $z$, and
+      $t(1) = 5$.
+    rows:
+    - $t(2)$
+    - $t(4)$
+    answer:
+    - 6
+    - 3
+    explanation: Modulo $7$ one half is $4$. So $t(2) = 4 \cdot 5 = 20 = 6$, and $t(4) = 4 \cdot 6 = 24 = 3$. This is the
+      formula $t(z) = \frac5z$ for $z = 1, 2, 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightPoints.lean
+      declaration: Arche.Drills.Items.EightPoints.from_one_value
+      scope: 'Proved for every permutation t of the non-zero residues modulo 7 with the two properties: t(2) = 6, t(4) =
+        3, and t(z) = 5/z for z = 1, 2, 4. One half is 4 modulo 7, and such a permutation exists.'
+- name: normalisers
+  title: How large are the normalisers?
+  show: 1
+  place: after the count of flags
+  note: '*Divide by the number.* All Sylow subgroups for a prime are conjugate. So their number is the index of the normaliser
+    of one of them, whatever the group is.'
+  items:
+  - id: dev.grp.small-simple.one-six-eight.eight-points/normalisers-in-s5
+    marks: {purpose: order-of-a-normaliser, capability: apply, about: [grp.sylow.counting], needs: [], world: permutations,
+      load: 1, belief: The normaliser of a Sylow subgroup is this subgroup.}
+    form: numbers
+    question: The group of all $120$ permutations of five things has $15$ Sylow subgroups for the prime $2$, $10$ for the
+      prime $3$ and $6$ for the prime $5$. How many elements has the normaliser of one of them?
+    rows:
+    - for the prime $2$
+    - for the prime $3$
+    - for the prime $5$
+    answer:
+    - 8
+    - 12
+    - 20
+    explanation: The number of Sylow subgroups is the index of the normaliser. So the orders are $120/15 = 8$, $120/10 =
+      12$ and $120/6 = 20$. For the prime $2$ the normaliser is the Sylow subgroup itself.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EightPoints.lean
+      declaration: Arche.Drills.Items.EightPoints.normalisers_in_s5
+      scope: 'Proved: the group of all permutations of five things has 120 elements and 15, 10 and 6 Sylow subgroups for
+        the primes 2, 3 and 5, and the normaliser of every one of them has 8, 12 and 20 elements. For the prime 2 the normaliser
+        is the Sylow subgroup itself. In every finite group the number of Sylow subgroups for a prime is the index of the
+        normaliser of each.'

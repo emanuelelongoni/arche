@@ -1,0 +1,107 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Choosing sides"
+  claim: The pairs of integers (x, y) with 0 <= x <= y and x^2 + y^2 = 65 are exactly (1, 8) and (4, 7); for 85 they are exactly (2, 9) and (6, 7); for
+    1105 there are exactly four. (2 + i)(3 + 2i) = 4 + 7i and (2 + i)(3 - 2i) = 8 - i. 5 = (2 + i)(2 - i) = (1 + 2i)(1 - 2i), 1 + 2i = i(2 - i), 1 - 2i
+    = -i(2 + i). A product of two sums of two integer squares is a sum of two integer squares. A Gaussian integer is a unit exactly if its norm is 1, and
+    the units are 1, -1, i, -i.
+  lean:
+    path: lean/Arche/Developments/WhenIIsAdmitted/Claim1.lean
+    declaration: Arche.Developments.WhenIIsAdmitted.Claim1.certificate
+    scope: 'The pairs of integers (x, y) with 0 <= x <= y and x^2 + y^2 = n are listed completely: (1, 8), (4, 7) for 65, (2, 9), (6, 7) for 85, and the
+      four pairs (4, 33), (9, 32), (12, 31), (23, 24) for 1105. The products and factorisations with i, the statement that a product of two sums of two
+      integer squares is one again, and the statement that the units of the Gaussian integers are the numbers of norm 1, namely 1, -1, i, -i, are proved
+      as claimed. Nothing of the claim is left out.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The nearest point"'
+  claim: Every complex number z has a Gaussian integer k with |z - k|^2 <= 1/2. For Gaussian integers alpha and beta with beta not 0 there is a Gaussian
+    integer k such that 2 N(alpha - k beta) <= N(beta). For the middle point z = (1 + sqrt(-5))/2 one has |z - (a + b sqrt(-5))|^2 >= 3/2 for all integers
+    a, b, with equality for a = b = 0.
+  lean:
+    path: lean/Arche/Developments/WhenIIsAdmitted/Claim2.lean
+    declaration: Arche.Developments.WhenIIsAdmitted.Claim2.certificate
+    scope: Every complex number z has a Gaussian integer k with |z - k|^2 <= 1/2, and for Gaussian integers alpha and beta with beta not 0 there is a Gaussian
+      integer k with 2 N(alpha - k beta) <= N(beta). For z = (1 + sqrt(-5))/2 the squared distance to a + b sqrt(-5) is at least 3/2 for all integers a,
+      b, and it is 3/2 for a = b = 0. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"What cannot be split is prime"'
+  claim: Let pi be a Gaussian integer, neither 0 nor a unit. In every product pi = alpha beta of Gaussian integers one factor is a unit if and only if pi
+    divides a product of two Gaussian integers only if it divides one of the factors. Every Gaussian integer that is neither 0 nor a unit is a finite product
+    of numbers of this kind. If the norm of a Gaussian integer is a prime number, it cannot be split.
+  lean:
+    path: lean/Arche/Developments/WhenIIsAdmitted/Claim3.lean
+    declaration: Arche.Developments.WhenIIsAdmitted.Claim3.certificate
+    scope: 'For every Gaussian integer that is neither 0 nor a unit: it cannot be split if and only if it divides a product of two Gaussian integers only
+      if it divides one of the factors. Every such integer is a finite product of numbers that are neither 0 nor units and have both properties, and a Gaussian
+      integer whose norm is a prime number is neither 0 nor a unit and cannot be split. That the factorisation is unique is not part of this claim.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Who can be split?"'
+  claim: Let p be a prime number with p = 4k + 1. Then ((p - 1)/2)! squared is congruent to -1 modulo p. If a^2 is congruent to -1 modulo p and x to a y,
+    then p divides x^2 + y^2. If p is any prime number and a an integer with a^2 congruent to -1 modulo p, there are integers x, y with x congruent to a
+    y modulo p and x^2 + y^2 = p. 6! = 720 is congruent to 5 modulo 13 and 5^2 to -1. There are exactly four pairs (x, y) of integers with x congruent to
+    5y modulo 13 and x^2 + y^2 = 13.
+  lean:
+    path: lean/Arche/Developments/WhenIIsAdmitted/Claim4.lean
+    declaration: Arche.Developments.WhenIIsAdmitted.Claim4.certificate
+    scope: For every prime number p = 4k + 1 the square of ((p - 1)/2)! is congruent to -1 modulo p, and p divides x^2 + y^2 whenever a^2 is congruent to
+      -1 and x to ay. For every prime number p and every integer a with a^2 congruent to -1 there are integers x, y with x congruent to ay and x^2 + y^2
+      = p. The numbers for p = 13 and the count of exactly four pairs are proved. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"The whole table"'
+  claim: If x + yi is a Gaussian integer and x - yi is a unit times x + yi, then x = 0 or y = 0 or x = y or x = -y. A Gaussian prime divides exactly one
+    prime number. 11 + 7i = (1 + i)(2 - i)(4 + i), (11 + 7i)/(1 + i) = 9 - 2i, 2 + i does not divide 9 - 2i, and (9 - 2i)/(2 - i) = 4 + i. There are exactly
+    8 Gaussian primes with the norm 5, 8 with the norm 13, 8 with the norm 17, and 4 with each of the norms 2, 9 and 49. If p is a prime number and a an
+    integer with a^2 congruent to -1 modulo p, then p divides (i - a)(i + a) in the Gaussian integers and neither of the factors.
+  lean:
+    path: lean/Arche/Developments/WhenIIsAdmitted/Claim5.lean
+    declaration: Arche.Developments.WhenIIsAdmitted.Claim5.certificate
+    scope: 'The whole claim is proved: when x - yi can be a unit times x + yi, that a Gaussian prime divides exactly one prime number, the factorisation
+      of 11 + 7i with its quotients, and that p divides (i - a)(i + a) and neither factor. The numbers of Gaussian primes with the norms 5, 13, 17 (8 each)
+      and 2, 9, 49 (4 each) are counted among all Gaussian integers. Nothing of the claim is left out.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "A formula for pi from two sums of squares"
+  claim: 5^2 + 1 = 2*13 and 239^2 + 1 = 2*13^4. 5 + i = (1 + i)(3 - 2i). 239 + i is a unit times (1 + i)(3 - 2i)^4 and not a unit times (1 + i)(3 + 2i)^4;
+    (239 + i)/(3 - 2i) = 55 + 37i. (5 + i)^4/(239 + i) is a unit times 2(1 + i). 0.19 < arctan(1/5) < 0.2 and 0 < arctan(1/239) < 0.005. pi/4 = 4 arctan(1/5)
+    - arctan(1/239).
+  lean:
+    path: lean/Arche/Developments/WhenIIsAdmitted/Claim6.lean
+    declaration: Arche.Developments.WhenIIsAdmitted.Claim6.certificate
+    scope: The two equations, the factorisations of 5 + i and 239 + i (with (3 - 2i)^4 and not with (3 + 2i)^4), the quotient 55 + 37i, the statement that
+      (5 + i)^4/(239 + i) is a unit times 2(1 + i), the bounds of the two arctangents and Machin's formula are proved as claimed. The formula is taken from
+      Mathlib, and the bound 0.19 < arctan(1/5) from the formula and 3.14 < pi; the solution's argument with angles is not formalised.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

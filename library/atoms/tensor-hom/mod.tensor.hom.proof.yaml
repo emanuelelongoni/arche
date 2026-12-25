@@ -3,6 +3,8 @@ kind: proof
 cluster: tensor-hom
 status: draft
 proves: mod.tensor.hom
+title: Through the balanced maps
+gist: Maps out of the tensor product are balanced maps, and these can take their arguments one after the other.
 body: |-
   *Idea.* A homomorphism out of $T$ is the same thing as a balanced map on $M \times N$, because $T$ was built by imposing the balancing rules and nothing else. Balanced maps are then curried by [[mod.tensor.curry]].
 
@@ -31,7 +33,7 @@ body: |-
   - Let $t \in \operatorname{Hom}_R(T, P)$ and let $rt$ be the map $x \mapsto r\,t(x)$. It is additive, and
     $$(rt)(xs) = r\,t(xs) = r\bigl(t(x)s\bigr) = \bigl(r\,t(x)\bigr)s = (rt)(x)\,s .$$
     The third equality is the bimodule law in $P$, where both sides are $(rs)\,t(x)$ because $R$ is commutative.
-  - Let $\alpha \in \operatorname{Hom}_R(N, P)$. The same calculation shows that $r\alpha$, with $(r\alpha)(n) = r\,\alpha(n)$, is $R$-linear. It is also the element $\alpha r$ of step 6, since $(\alpha r)(n) = \alpha(rn) = \alpha(nr) = \alpha(n)r = r\,\alpha(n)$.
+  - Let $\alpha \in \operatorname{Hom}_R(N, P)$. The same calculation shows that $r\alpha$, with $(r\alpha)(n) = r\,\alpha(n)$, is $R$-linear. It is also the element $\alpha r$ for the right action on $\operatorname{Hom}_R(N, P)$, since $(\alpha r)(n) = \alpha(rn) = \alpha(nr) = \alpha(n)r = r\,\alpha(n)$.
   - Let $\psi \colon M \to \operatorname{Hom}_R(N, P)$ be $R$-linear and put $(r\psi)(m) = r\,\psi(m)$. This is additive in $m$, and for $s \in R$
     $$(r\psi)(ms)(n) = r\,\psi(ms)(n) = r\,\psi(m)(sn) = (r\psi)(m)(sn) = \bigl((r\psi)(m)\,s\bigr)(n) .$$
     So $r\psi$ is $R$-linear.
@@ -40,9 +42,11 @@ body: |-
   $$\Omega(rt)(m)(n) = r\,t(m \otimes n) = \bigl(r\,\Omega(t)\bigr)(m)(n) .$$
   So $\Omega$ is $R$-linear, and part 3 follows from part 2. $\blacksquare$
 
+  *Remarks*
+
   *Where the hypotheses enter.* The left action of $R$ on $N$ enters the relations that define $T$. The right action of $S$ on $N$ gives the action on $T$, and the bimodule law is what makes this possible (step 2). Commutativity is used in step 7 only, where a scalar has to pass a second one. Step 7 also needs $xr = rx$ in all three modules. Over $R = \mathbb{Z} \times \mathbb{Z}$ take $N = R$, with $R$ acting on the left by multiplication and on the right by multiplication after exchanging the two coordinates. Write $\operatorname{swap}(s)$ for $s$ with its coordinates exchanged, so $ns = n \operatorname{swap}(s)$. This is a right action because $\operatorname{swap}$ is a ring automorphism. The bimodule law is associativity: both $(rn)s$ and $r(ns)$ are $r\,n\operatorname{swap}(s)$. For $x = (1, 1)$ and $r = (1, 0)$ we get $xr = (0, 1)$ and $rx = (1, 0)$. So equal commutative rings alone do not give the hypothesis of part 3.
 
-  *The printed argument.* For commutative rings, Aluffi's Lemma 3.5 uses the same steps: a balanced map, its factorisation through the tensor product, and linearity over $S$ checked on pure tensors. Lemma 2.4 is the case of one ring, and its inverse and linearity are left to Exercise 2.11. The right and left actions over rings that need not commute follow the sides given in his footnotes.
+  *The printed argument.* For commutative rings, Aluffi's Lemma 3.5 uses the same steps: a balanced map, its factorisation through the tensor product, and linearity over $S$ checked on pure tensors. Lemma 2.4 is the case of one ring, and its inverse and linearity are left to the reader there. The right and left actions over rings that need not commute follow the sides given in his footnotes.
 source:
   path: library/sources/A.p539-542.tensor-hom.json
   part: hom.proof
@@ -107,16 +111,18 @@ steps:
 lean:
   path: lean/Arche/Lessons/Modules/TensorHom.lean
   declaration: Arche.Lessons.Modules.TensorHom.tensor_hom_all
-  scope: >-
-    All three parts. The first conjunct is for any two rings and the second for one commutative ring, with
-    independent universes for the rings and modules. Step 1 is descend, descend_pure, pure_generates,
-    hom_ext and descend_unique, whose target group is in any universe. Step 2 is rho, rho_mul, rho_one,
-    rho_add and the module instance. Step 3 is restrict, step 4 is extend, and step 5 is restrict_extend,
-    extend_restrict and restrict_add. Step 6 is tensorHom, inverse_pure and tensor_hom, with uniqueness of
-    the inverse image among all additive maps. In step 7 xr = rx is the
-    class IsCentralScalar, and central_law is the bimodule law used there. The definition valueModule builds
-    the action on values: it proves that the scaled map is again linear and checks the module laws value by
-    value. It gives rt and rα from central_law and rψ from scale_pre. The lemma pre_eq_value is αr = rα, and
-    tensorHomLinear and tensor_hom_commutative give the R-linear isomorphism for these actions. The companion twisted_sides
-    is the bimodule ℤ × ℤ in the paragraph on the hypotheses, with its right action, the bimodule law and the elements
-    (1, 1) and (1, 0). The tensor product is the quotient Tensor, not the TensorProduct of Mathlib.
+  scope: 'All three parts. The first conjunct is for any two rings and the second for one commutative ring, with
+    independent universes for the rings and modules. Step 1 is descend, descend_pure, pure_generates, hom_ext and
+    descend_unique, whose target group is in any universe. Step 2 is rho, rho_mul, rho_one, rho_add and the module
+    instance. Step 3 is restrict, step 4 is extend, and step 5 is restrict_extend, extend_restrict and restrict_add.
+    Step 6 is tensorHom, inverse_pure and tensor_hom, with uniqueness of the inverse image among all additive maps.
+    In step 7 xr = rx is the class IsCentralScalar, and central_law is the bimodule law used there. The definition
+    valueModule builds the action on values: it proves that the scaled map is again linear and checks the module
+    laws value by value. It gives rt and rα from central_law and rψ from scale_pre. The lemma pre_eq_value is αr
+    = rα, and tensorHomLinear and tensor_hom_commutative give the R-linear isomorphism for these actions. The companion
+    twisted_sides is the bimodule ℤ × ℤ in the paragraph on the hypotheses, with its right action, the bimodule
+    law and the elements (1, 1) and (1, 0). The tensor product is the quotient Tensor, not the TensorProduct of
+    Mathlib.'
+parts:
+- id: remarks
+  title: Remarks

@@ -2,16 +2,18 @@ id: top.limits.pullback.test.proof
 kind: proof
 cluster: top-limits
 status: draft
+title: First the product, then the part
+gist: The pullback is a subspace of a product, and both have a test for maps into them.
 body: |-
-  Use the ambient product to read the two coordinates. Continuity of u gives
-  continuity of both composites by composition. Conversely, continuity of those
-  coordinates gives continuity of the function into the product. Since its
-  values are in P, the subspace test gives continuity into P.
+  If $u$ is continuous, so are its composites with the continuous maps $\pi_X$ and $\pi_Y$.
+
+  Conversely, let both composites be continuous. They are the two coordinates of $u$, seen as a function into $X\times Y$. By the test for maps into a product this function is continuous. Its values lie in the subspace $P$. By the test for maps into a subspace $u:W\to P$ is continuous. $\blacksquare$
 source:
   path: library/sources/B.p079-082.squares.json
   part: pullback.test.proof
 references:
 - arche.topology.proofs
+proves: top.limits.pullback.test
 requires:
 - atom: top.limits.pullback
   capability: apply
@@ -36,9 +38,7 @@ steps:
 lean:
   declaration: Arche.TopologyTests.pullTest
   path: lean/Arche/Lessons/TopologyTests.lean
-  scope: Both directions for all test spaces and functions. The defining functions need no continuity
-    for this test alone.
-proves: top.limits.pullback.test
+  scope: Both directions for all test spaces and functions. The defining functions need no continuity for this test alone.
 details:
   quoted:
   - continuous_prodMk

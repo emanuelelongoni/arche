@@ -1,0 +1,193 @@
+owner: dev.lin.dual.annihilator.equations-of-a-subspace
+piles:
+- name: equations
+  title: Which equations hold?
+  show: 2
+  place: before "One measurement finds out a stranger"
+  note: '*Turn the roles round.* The vectors are given now, and the coefficients are unknown. Each vector gives one condition
+    on the coefficients. Find all coefficients that pass every test, and then compare with the list.'
+  items:
+  - id: dev.lin.dual.annihilator.equations-of-a-subspace/hold-for-both
+    marks: {purpose: annihilator, capability: apply, about: [lin.maps.annihilator], needs: [], world: three dimensions,
+      load: 1}
+    form: choice
+    many: true
+    question: Which of these equations with rational coefficients hold for both vectors $(1, 2, 0)$ and $(0, 1, 1)$?
+    options:
+    - $2x - y + z = 0$
+    - $2x + y - z = 0$
+    - $-4x + 2y - 2z = 0$
+    - $0x + 0y + 0z = 0$
+    - $x - 2y + 2z = 0$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The equation $ax + by + cz = 0$ holds for the first vector if $a + 2b = 0$, and for the second if $b +
+      c = 0$. So $a = -2b$ and $c = -b$, and the equations are the multiples of $2x - y + z = 0$. The equation $0 = 0$ is
+      one of them. The second and the last already fail for the first vector, with the left sides $4$ and $-3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EquationsOfASubspace.lean
+      declaration: Arche.Drills.Items.EquationsOfASubspace.hold_for_both
+      scope: The first, the third and the fourth equation hold for both vectors. The second and the last do not hold for
+        (1, 2, 0). For all rational a, b, c it is proved too that the equation holds for both vectors exactly when it is
+        a multiple of 2x - y + z = 0, by the two conditions of the explanation.
+  - id: dev.lin.dual.annihilator.equations-of-a-subspace/set-or-span
+    marks: {purpose: annihilator, capability: explain, about: [lin.maps.annihilator], needs: [], world: any vector space,
+      load: 1}
+    form: yesno
+    question: Let $X$ be a set of vectors in a vector space, and let $f$ be a linear functional with $f(x) = 0$ for all
+      $x$ in $X$. Must $f$ be zero at every vector of the span of $X$?
+    answer: true
+    explanation: A vector of the span is a sum $a_1x_1 + \dots + a_kx_k$ with $x_i$ in $X$. So $f$ has the value $a_1 f(x_1)
+      + \dots + a_k f(x_k) = 0$ there.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EquationsOfASubspace.lean
+      declaration: Arche.Drills.Items.EquationsOfASubspace.set_or_span
+      scope: For every set of vectors in every vector space over every field, a functional that is zero on the set is zero
+        on its span. The sum in the explanation, and the value of a functional there, are proved too.
+- name: follows
+  title: Does it follow?
+  show: 2
+  place: before "Two ladders"
+  note: '*Combination or counterexample.* If an equation follows from finitely many others, some sum of multiples of them
+    shows it. If it does not, there is a vector that satisfies the others and not this one.'
+  items:
+  - id: dev.lin.dual.annihilator.equations-of-a-subspace/which-follow
+    marks: {purpose: follows-from, capability: apply, about: [lin.dual.combination], needs: [], world: three dimensions,
+      load: 1}
+    form: choice
+    many: true
+    question: Let $x, y, z$ be rational numbers with $x + y = 0$ and $y + z = 0$. Which equations follow?
+    options:
+    - $x - z = 0$
+    - $x + 2y + z = 0$
+    - $x + y + z = 0$
+    - $3x + y - 2z = 0$
+    - $x = 0$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: We have $x - z = (x + y) - (y + z)$, and $x + 2y + z = (x + y) + (y + z)$, and $3x + y - 2z = 3(x + y)
+      - 2(y + z)$. The numbers $1, -1, 1$ satisfy both equations, but there $x + y + z = 1$ and $x = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EquationsOfASubspace.lean
+      declaration: Arche.Drills.Items.EquationsOfASubspace.which_follow
+      scope: For all rational numbers with x + y = 0 and y + z = 0 the first, the second and the fourth equation follow.
+        The numbers 1, -1, 1 refute the third and the last. The three combinations of the explanation are proved as identities.
+  - id: dev.lin.dual.annihilator.equations-of-a-subspace/same-zeros
+    marks: {purpose: follows-from, capability: explain, about: [lin.dual.hyperplane, lin.dual.combination], needs: [], world: any
+        vector space, load: 2, belief: The zeros of a functional may lie inside those of a very different one.}
+    form: yesno
+    question: Let $f$ and $g$ be linear functionals on a vector space over a field $K$, both different from $0$. Whenever
+      $f(v) = 0$, also $g(v) = 0$. Must there be a scalar $c$ in $K$ with $g = cf$?
+    answer: true
+    explanation: Take $v_0$ with $f(v_0) = 1$. For every $v$ the vector $v - f(v)\,v_0$ is a zero of $f$, so of $g$. So
+      $g(v) = f(v)\,g(v_0)$, and $c = g(v_0)$. The space may have any dimension.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EquationsOfASubspace.lean
+      declaration: Arche.Drills.Items.EquationsOfASubspace.same_zeros
+      scope: For every vector space over every field, of any dimension, and all f and g as in the question there is a scalar
+        c with g = cf. The steps of the explanation are proved for every vector with f(v) = 1 in the place of v0, and that
+        there is such a vector.
+- name: ladders
+  title: Up and down
+  show: 2
+  place: before "Where finiteness is needed"
+  note: '*What is missing?* In finite dimension the annihilator has as many dimensions as the subspace lacks. If two subspaces
+    are given, find first the dimension of their sum or of their intersection.'
+  items:
+  - id: dev.lin.dual.annihilator.equations-of-a-subspace/two-annihilators
+    marks: {purpose: annihilators-in-finite-dimension, capability: apply, about: [lin.further.annihilators], needs: [],
+      world: six dimensions, load: 2}
+    form: numbers
+    question: In a space $V$ of dimension $6$ let $U$ and $W$ be subspaces of dimension $4$ with $\dim(U \cap W) = 3$. Let
+      $U^0$ be the set of the linear functionals on $V$ that are zero on $U$, and $W^0$ the set of those that are zero on
+      $W$.
+    rows:
+    - What is $\dim U^0$?
+    - What is $\dim(U^0 + W^0)$?
+    - What is $\dim(U^0 \cap W^0)$?
+    answer:
+    - 2
+    - 3
+    - 1
+    explanation: We have $\dim U^0 = 6 - 4 = 2$. The space $U^0 + W^0$ consists of the functionals that are zero on $U \cap
+      W$, and has dimension $6 - 3 = 3$. The space $U^0 \cap W^0$ consists of those that are zero on $U + W$. Since $\dim(U
+      + W) = 4 + 4 - 3 = 5$, it has dimension $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EquationsOfASubspace.lean
+      declaration: Arche.Drills.Items.EquationsOfASubspace.two_annihilators
+      scope: The three dimensions 2, 3 and 1 are proved for all such subspaces U and W of every space of dimension 6 over
+        every field, with the two descriptions of the explanation and dim(U + W) = 5. Over every field there are such subspaces.
+  - id: dev.lin.dual.annihilator.equations-of-a-subspace/partner
+    marks: {purpose: annihilators-in-finite-dimension, capability: explain, about: [lin.further.annihilators], needs: [],
+      world: four dimensions, load: 2, belief: The direction of an inequality stays the same.}
+    form: choice
+    question: 'For all subspaces $U$ and $W$ of a space of dimension $4$ this is true: if $\dim U = \dim W = 3$, then $\dim(U
+      \cap W) \ge 2$. Pass to the annihilators. Which statement on subspaces $A$ and $B$ of the dual space do you get?'
+    options:
+    - If $\dim A = \dim B = 1$, then $\dim(A + B) \ge 2$.
+    - If $\dim A = \dim B = 1$, then $\dim(A + B) \le 2$.
+    - If $\dim A = \dim B = 3$, then $\dim(A + B) \ge 2$.
+    - If $\dim A = \dim B = 1$, then $\dim(A \cap B) \ge 2$.
+    answer: 1
+    explanation: The annihilators $A = U^0$ and $B = W^0$ have dimension $4 - 3 = 1$. The intersection becomes the sum $A
+      + B$, and its dimension is $4 - \dim(U \cap W) \le 2$. Every subspace of the dual space is the annihilator of a subspace,
+      so this holds for all $A$ and $B$ of dimension $1$. The third statement is true as well, but it comes from another
+      one, with $\dim U = \dim W = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EquationsOfASubspace.lean
+      declaration: Arche.Drills.Items.EquationsOfASubspace.partner
+      scope: 'For every space of dimension 4 over every field: the given statement is true, and under U to its annihilator,
+        a bijection onto the subspaces of the dual space, its hypothesis and its conclusion become those of the second option.
+        The first and the last option are false. The third is true, but it is the translation of another statement, on subspaces
+        of dimension 1. That "pass to the annihilators" means this translation is left to judgement.'
+- name: infinite
+  title: Any dimension
+  show: 2
+  place: before "What to take with you"
+  note: '*Which side is given?* In one question a subspace of vectors is given, in the other a subspace of functionals.
+    Do not expect the same answer. Try to build what is asked for, and watch where a sum would have infinitely many terms.'
+  items:
+  - id: dev.lin.dual.annihilator.equations-of-a-subspace/zero-on-a-subspace
+    marks: {purpose: any-dimension, capability: explain, about: [lin.dual.separate], needs: [], world: any vector space,
+      load: 1}
+    form: yesno
+    question: Let $V$ be a vector space of infinite dimension and $W$ a subspace with $W \ne V$. Must there be a linear
+      functional $f \ne 0$ on $V$ with $f(w) = 0$ for all $w$ in $W$?
+    answer: true
+    explanation: Take $v$ outside $W$. A basis of $W$ together with $v$ is independent and can be completed to a basis of
+      $V$. Choose the value $1$ at $v$ and $0$ at all other members. This functional is $0$ on $W$, and it is not $0$, since
+      it is $1$ at $v$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EquationsOfASubspace.lean
+      declaration: Arche.Drills.Items.EquationsOfASubspace.zero_on_a_subspace
+      scope: For every subspace W other than V in every vector space V of infinite dimension over every field there is a
+        functional other than 0 that is zero on W. The construction of the explanation is proved, in every dimension.
+  - id: dev.lin.dual.annihilator.equations-of-a-subspace/common-zero
+    marks: {purpose: any-dimension, capability: explain, about: [lin.dual.false-closed], needs: [], world: any vector space,
+      load: 2, belief: What holds for subspaces of the space holds for subspaces of its dual space.}
+    form: yesno
+    question: Let $V$ be a vector space of infinite dimension and $F$ a subspace of the dual space $V^*$ with $F \ne V^*$.
+      Must there be a vector $v \ne 0$ in $V$ with $f(v) = 0$ for all $f$ in $F$?
+    answer: false
+    explanation: Take the sequences with finitely many entries other than $0$, and for $F$ the span of the functionals that
+      read off one entry. Only the sequence $0$ is a common zero. But the sum of all entries is a functional that is not
+      in $F$. For a functional in $F$ reads only finitely many places, so it is $0$ at a sequence with a single $1$ at another
+      place, and there the sum is $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EquationsOfASubspace.lean
+      declaration: Arche.Drills.Items.EquationsOfASubspace.common_zero
+      scope: 'The example of the explanation is proved over every field: the space has infinite dimension, only 0 is a common
+        zero of F, and the sum of all entries is not in F. It is proved too that every space of infinite dimension has such
+        an F, and that no space of finite dimension has one.'

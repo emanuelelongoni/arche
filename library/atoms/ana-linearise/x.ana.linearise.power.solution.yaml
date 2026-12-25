@@ -1,0 +1,46 @@
+id: x.ana.linearise.power.solution
+kind: solution
+cluster: ana-linearise
+status: draft
+title: 'Solution: the change may stand in each of the places'
+gist: The product rule puts the change into each factor in turn, and the trace cannot see in which place it stands.
+body: |-
+  *The answer*
+
+  (a) and (c) hold for every $H$, and (b) follows from (a).
+
+  *The argument*
+
+  (a) For $m=1$ the map is linear and $Df_1(A)H=H$. Suppose that the formula holds for $m$. As $f_{m+1}(A)=f_m(A)\,A$, the product rule gives
+  $$Df_{m+1}(A)H=\Bigl(\sum_{j=0}^{m-1}A^jHA^{m-1-j}\Bigr)A+A^mH=\sum_{j=0}^mA^jHA^{m-j}.$$
+
+  (b) The set of all matrices $X$ with $\|X\|\le r$ is convex, so it contains the segment from $B$ to $A$. For such $X$ we have $\|Df_m(X)H\|\le\sum_{j=0}^{m-1}r^j\|H\|r^{m-1-j}=m\,r^{m-1}\|H\|$. So $\|Df_m(X)\|\le m\,r^{m-1}$. Use [[ana.linearise.growth]] (a) on $U=M_n$.
+
+  (c) We have $\operatorname{tr}(A^jHA^{m-1-j})=\operatorname{tr}(A^{m-1-j}A^jH)=\operatorname{tr}(A^{m-1}H)$ for each $j$. Add the $m$ terms. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.ana.linearise.power
+requires:
+- atom: ana.linearise.product
+  capability: apply
+  reason: Differentiate a product of matrices.
+- atom: ana.linearise.growth
+  capability: apply
+  reason: A bound for the derivative on a segment bounds the difference.
+- atom: lin.volume.trace
+  capability: apply
+  reason: The trace of a product does not change if the factors are exchanged.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Powers.lean
+  declaration: Arche.Lessons.First.W5Linearise.Powers.power
+  scope: Parts (a), (b) and (c) for m ≥ 1, along the steps of the prose. The matrices with an operator norm are
+    given as a real normed ring with ‖1‖ = 1 and an isomorphism of real algebras onto the real n by n matrices,
+    so only ‖AB‖ ≤ ‖A‖‖B‖ and ‖1‖ = 1 are used. The product rule, the mean value inequality on the segment and tr(ST)
+    = tr(TS) are taken from Mathlib.

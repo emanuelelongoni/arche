@@ -1,0 +1,164 @@
+owner: dev.lin.bases.maps.any-values
+piles:
+- name: values
+  title: From a few values to all
+  show: 3
+  place: before "And on other families?"
+  note: '*First the combination, then the value.* Write the vector as a combination of vectors whose values you know. The
+    same numbers then combine the values.'
+  items:
+  - id: dev.lin.bases.maps.any-values/two-values
+    marks: {purpose: values-on-a-basis, capability: apply, about: [lin.maps.extension], needs: [], world: plane, load: 1}
+    form: numbers
+    question: A linear map $T$ from the real plane to the real numbers has $T(1, 1) = 5$ and $T(1, -1) = -2$.
+    rows:
+    - What is $T(3, 1)$?
+    - What is $T(0, 2)$?
+    answer:
+    - 8
+    - 7
+    explanation: We have $(3, 1) = 2 \cdot (1, 1) + 1 \cdot (1, -1)$, so $T(3, 1) = 2 \cdot 5 - 2 = 8$. And $(0, 2) = (1,
+      1) - (1, -1)$, so $T(0, 2) = 5 + 2 = 7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AnyValues.lean
+      declaration: Arche.Drills.Items.AnyValues.two_values
+      scope: In every field of characteristic zero, so for rational, real and complex numbers, every linear map with the
+        two given values has the values 8 and 7, and there is exactly one such map. The two combinations of the explanation
+        are proved too.
+  - id: dev.lin.bases.maps.any-values/respects-sums
+    marks: {purpose: values-on-a-basis, capability: apply, about: [lin.maps.extension], needs: [], world: real numbers,
+      load: 2, belief: Such a function has the form $cx$.}
+    form: numbers
+    question: A function $f$ on the real numbers satisfies $f(x + y) = f(x) + f(y)$ for all $x$ and $y$. Moreover $f(1)
+      = 2$ and $f(\sqrt2) = 5$.
+    rows:
+    - What is $f(\tfrac32)$?
+    - What is $f(1 + \sqrt8)$?
+    answer:
+    - 3
+    - 12
+    explanation: Such a function respects multiples by rational numbers. So $f(\tfrac32) = \tfrac32 \cdot 2 = 3$. And $\sqrt8
+      = 2\sqrt2$, so $f(1 + \sqrt8) = 2 + 2 \cdot 5 = 12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AnyValues.lean
+      declaration: Arche.Drills.Items.AnyValues.respects_sums
+      scope: Every function on the real numbers that respects sums and has the two given values has the values 3 and 12.
+        It respects multiples by rational numbers, and it is not of the form cx. That there is such a function, and that
+        √8 = 2√2, is proved too.
+  - id: dev.lin.bases.maps.any-values/how-many-maps
+    marks: {purpose: values-on-a-basis, capability: apply, about: [lin.maps.extension], needs: [], world: two scalars, load: 3}
+    form: numbers
+    question: The scalars are $0$ and $1$, with $1 + 1 = 0$. The space $V$ has a basis of $2$ vectors, and the space $Y$
+      has $8$ vectors.
+    rows:
+    - How many linear maps from $V$ to $Y$ are there?
+    - How many of them are injective?
+    answer:
+    - 64
+    - 42
+    explanation: For each of the two basis vectors there are $8$ possible values, and every choice belongs to exactly one
+      linear map. So there are $8 \cdot 8 = 64$. The map sends a combination of the basis vectors to the same combination
+      of the two values. So it is injective exactly when these are independent. The first can be any vector except $0$,
+      which gives $7$ choices. The second must not be a multiple of the first, so it is neither $0$ nor equal to the first,
+      which leaves $6$. So there are $7 \cdot 6 = 42$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AnyValues.lean
+      declaration: Arche.Drills.Items.AnyValues.how_many_maps
+      scope: 'For every field whose only elements are 0 and 1, every space with a basis of two vectors and every space with
+        8 vectors there are 64 linear maps, and 42 of them are injective. These steps of the explanation are proved too:
+        each choice of values belongs to exactly one map, the map is injective exactly when the two values are independent,
+        the multiples of the first value are 0 and itself, and there are 7 choices for the first value and then 6 for the
+        second. A separate theorem shows that there are such spaces.'
+- name: free
+  title: Which values are allowed?
+  show: 2
+  place: before "What the values tell about the map"
+  note: '*What does the family do?* Does it reach every vector? Is there a relation between its members? The first question
+    is about how many maps can fit, the second about whether one fits.'
+  items:
+  - id: dev.lin.bases.maps.any-values/allowed-values
+    marks: {purpose: values-obey-relations, capability: apply, about: [lin.bases.free], needs: [], world: plane, load: 2,
+      belief: Values can be chosen on any family.}
+    form: choice
+    many: true
+    question: One looks for a linear map $T$ from the real plane to the real numbers with given values at $(1, 2)$, $(2,
+      1)$ and $(1, -1)$. For which of these triples of values, in this order, is there one?
+    options:
+    - $1,\ 3,\ 2$
+    - $1,\ 1,\ 1$
+    - $0,\ 0,\ 0$
+    - $3,\ 1,\ -2$
+    - $2,\ 1,\ 1$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'We have $(2, 1) - (1, 2) = (1, -1)$. So the third value must be the second minus the first. This holds
+      for $1, 3, 2$, for $0, 0, 0$ and for $3, 1, -2$. In these cases there is a map: the first two vectors are a basis,
+      so the first two values can be chosen, and then the third is right.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AnyValues.lean
+      declaration: Arche.Drills.Items.AnyValues.allowed_values
+      scope: In every field of characteristic zero, so for rational, real and complex numbers, there is a linear map for
+        the first, the third and the fourth triple and none for the other two. In general there is one exactly when the
+        third value is the second minus the first. The relation between the vectors, and that the first two are a basis
+        on which any two values can be chosen, is proved too.
+  - id: dev.lin.bases.maps.any-values/agree-on-spanning
+    marks: {purpose: values-on-a-basis, capability: explain, about: [lin.maps.agreement], needs: [], world: any vector space,
+      load: 1, belief: Only on a basis do values decide a map.}
+    form: yesno
+    question: Two linear maps $S$ and $T$ from $V$ to $Y$ have the same value at every vector of a set that spans $V$. The
+      set need not be independent. Must $S$ and $T$ be equal?
+    answer: true
+    explanation: Every vector is a combination of vectors of the set, and a linear map sends it to the same combination
+      of the values. So $S$ and $T$ agree everywhere. To *decide* a map, spanning is enough. Independence is needed when
+      one wants to *choose* the values freely, in a space with more than the vector $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AnyValues.lean
+      declaration: Arche.Drills.Items.AnyValues.agree_on_spanning
+      scope: For all vector spaces over any field and every spanning set, also an infinite or dependent one, two linear
+        maps with the same values on the set are equal, and each vector is a combination of vectors of the set that every
+        linear map sends to the same combination of the values. If Y has a vector other than 0, all choices of values on
+        a family are possible exactly when the family is independent; this is the last sentence of the explanation.
+- name: images
+  title: What becomes of the basis?
+  show: 1
+  place: before "What to take with you"
+  note: '*Two questions about the images.* Is there a relation between them? Does something stay out of reach? The first
+    is about being injective, the second about being surjective.'
+  items:
+  - id: dev.lin.bases.maps.any-values/powers-to-where
+    marks: {purpose: images-of-a-basis, capability: apply, about: [lin.bases.map-on-basis], needs: [], world: polynomials,
+      load: 2, belief: 'If each basis vector is sent to something different from zero, the map is injective.'}
+    form: choice
+    many: true
+    question: On the space of all polynomials with rational coefficients, linear maps are given by what they do to $x^n$,
+      for $n = 0, 1, 2, \dots$. Which of them are injective?
+    options:
+    - $x^n \mapsto x^n + x^{n+1}$
+    - $x^n \mapsto x^n - 1$
+    - $x^n \mapsto 2^n x^n$
+    - $x^n \mapsto (x + 1)^n$
+    - $x^n \mapsto 1$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: A linear map is injective exactly when the images of a basis are independent. The images $1 + x, x + x^2,
+      x^2 + x^3, \dots$ have the degrees $1, 2, 3, \dots$, all different, so they are independent. The same holds for $1,
+      2x, 4x^2, \dots$ and for $1, x + 1, (x + 1)^2, \dots$. In the second case the image of $1$ is $0$. In the last case
+      all images are equal, and so $x - 1$ is sent to $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AnyValues.lean
+      declaration: Arche.Drills.Items.AnyValues.powers_to_where
+      scope: 'On the space of all polynomials with rational coefficients the first, the third and the fourth map are injective
+        and the other two are not, and any choice of images of the powers of x belongs to exactly one linear map. The explanation
+        is proved too: a map is injective exactly when the images of the powers are independent, polynomials other than
+        0 with different degrees are independent, xⁿ + xⁿ⁺¹ has the degree n + 1, (2x)ⁿ and (x + 1)ⁿ have the degree n,
+        and so each of these three families is independent. The second map sends 1 to 0, and the last sends x - 1 to 0.'

@@ -1,0 +1,374 @@
+owner: dev.fld.extensions.finite-domain.room-to-divide
+piles:
+- name: coordinates
+  title: Closed under products?
+  show: 2
+  place: after the space has been compared with the products
+  note: '*Sums come free, products do not.* Any list of numbers has its combinations, and they always form a space. Whether
+    products stay inside is a new question. It is enough to multiply the numbers of the list with one another.'
+  items:
+  - id: dev.fld.extensions.finite-domain.room-to-divide/coordinates-of-products
+    marks: {purpose: coordinates-in-an-extension, capability: apply, about: [fld.extensions.product-basis], needs: [], world: real
+        numbers, load: 1, belief: The square of a sum is the sum of the squares.}
+    form: numbers
+    question: Each of these numbers is $w+x\sqrt2+y\sqrt3+z\sqrt6$ for exactly one choice of rational numbers $w,x,y,z$.
+      Which number is asked for?
+    rows:
+    - $w$ for $(\sqrt2+\sqrt3)^2$
+    - $z$ for $(\sqrt2+\sqrt3)^2$
+    - $y$ for $\sqrt2\,(1+\sqrt6)$
+    - $z$ for $(1+\sqrt2)(1-\sqrt3)$
+    answer:
+    - 5
+    - 2
+    - 2
+    - -1
+    explanation: $(\sqrt2+\sqrt3)^2=2+3+2\sqrt6=5+2\sqrt6$. Next, $\sqrt2\,(1+\sqrt6)=\sqrt2+\sqrt{12}=\sqrt2+2\sqrt3$.
+      And $(1+\sqrt2)(1-\sqrt3)=1+\sqrt2-\sqrt3-\sqrt6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.coordinates_of_products
+      scope: Different rational coordinates w, x, y, z give different numbers. For each of the three products all four coordinates
+        are found, and with them the four numbers asked for. The calculations in the explanation are proved too.
+  - id: dev.fld.extensions.finite-domain.room-to-divide/which-spans-are-rings
+    marks: {purpose: closed-under-products, capability: recognise, about: [fld.tower.degree-notation], needs: [], world: real
+        numbers, load: 2, belief: The combinations of a list of numbers are always closed under products.}
+    form: choice
+    many: true
+    question: Let $a,b,c$ run through all rational numbers. Which of these sets of real numbers contain, with any two numbers,
+      also their product?
+    options:
+    - all $a+b\sqrt6$
+    - all $a+b\sqrt2+c\sqrt3$
+    - all $a+b\sqrt[3]2$
+    - all $a+b\sqrt[3]2+c\sqrt[3]4$
+    notes:
+    - ''
+    - What is $\sqrt2\cdot\sqrt3$?
+    - What is $\sqrt[3]2\cdot\sqrt[3]2$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: In the first, $\sqrt6\cdot\sqrt6=6$ is rational. In the last, with $r=\sqrt[3]2$, we have $r\cdot r=r^2$,
+      $r\cdot r^2=2$ and $r^2\cdot r^2=2r$. But $\sqrt2\cdot\sqrt3=\sqrt6$ is not $a+b\sqrt2+c\sqrt3$ for any rational $a,b,c$,
+      because $1,\sqrt2,\sqrt3,\sqrt6$ are independent over $\mathbb{Q}$. And if $r^2=a+br$, then $2=r^3=ar+br^2=ab+(a+b^2)r$.
+      As $r$ is not rational, $a=-b^2$ and $2=ab=(-b)^3$, which no rational $b$ fulfils.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.which_spans_are_rings
+      scope: 'The first and the last set are closed under products, and the two others are not. The product of the square
+        roots of 2 and 3 is not in the second set, and the square of the cube root of 2 is not in the third. The reasons
+        in the explanation are proved too: the four numbers 1, √2, √3, √6 are independent over the rational numbers, and
+        2 is not the cube of a rational number.'
+- name: hypotheses
+  title: Which are fields?
+  show: 3
+  place: after the two rings that are not fields
+  note: '*Two conditions, two ways to fail.* Look for two factors whose product is zero, and for a finite list that spans
+    all elements over a field inside. If there is no such list, the theorem is silent, and you must look for inverses yourself.'
+  items:
+  - id: dev.fld.extensions.finite-domain.room-to-divide/which-are-fields
+    marks: {purpose: field-by-finite-dimension, capability: apply, about: [fld.extensions.finite-domain], needs: [], world: several,
+      load: 2, belief: Finite dimension is necessary and sufficient for a ring to be a field.}
+    form: choice
+    many: true
+    question: Which of these commutative rings are fields?
+    options:
+    - all $a+b\sqrt5$ with rational $a,b$
+    - the diagonal matrices with two rows and rational entries
+    - all $a+b\sqrt[3]2+c\sqrt[3]4$ with rational $a,b,c$
+    - all quotients $\frac fg$ of polynomials with rational coefficients, $g\ne0$
+    - all $a+b\sqrt5$ with integers $a,b$
+    notes:
+    - ''
+    - What is $\mathrm{diag}(1,0)$ times $\mathrm{diag}(0,1)$?
+    - ''
+    - What is the inverse of $\frac fg$, if $f\ne0$?
+    - Is there an inverse of $2$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'A commutative ring that contains a field $K$ with the same $1$ and has finite dimension over $K$ is a
+      field, if a product in it is $0$ only when a factor is. The first and the third ring lie in the real numbers, where
+      this holds, and have two and three coordinates over $\mathbb{Q}$. Of the matrices, $\mathrm{diag}(1,0)$ and $\mathrm{diag}(0,1)$
+      have the product $0$. The quotients of polynomials form a field although their dimension over $\mathbb{Q}$ is infinite:
+      the theorem gives a reason to be a field, not the only one. In the last ring the coordinates are integers, and $\mathbb{Z}$
+      is not a field, so the theorem is silent. In fact $2$ has no inverse there: $\frac12$ is not $a+b\sqrt5$ with integers
+      $a,b$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.which_are_fields
+      scope: 'The first, the third and the fourth ring are fields, and the two others are not. The explanation is proved
+        too: the theorem for every field K and every ring of finite dimension over it, the independence of the coordinates
+        in the first and the third ring, the two matrices with the product 0, the infinite dimension of the quotients of
+        polynomials over the rational numbers, and that 2 has no inverse in the last ring.'
+  - id: dev.fld.extensions.finite-domain.room-to-divide/dual-numbers-fault
+    marks: {purpose: check-the-loss, capability: explain, about: [fld.extensions.finite-domain, lin.dimension.injective-iff-surjective],
+      needs: [], world: small ring, load: 2, belief: Finite dimension alone makes a ring a field.}
+    form: fault
+    question: Take all $a+b\varepsilon$ with real $a,b$. Add them as they stand, and multiply with the rule $\varepsilon^2=0$.
+      Here is a proof that each of them except $0$ has an inverse of this form. Which is the first line that does not follow?
+    lines:
+    - These numbers form a commutative ring with two coordinates over the real numbers.
+    - For $u\ne0$ the map $T(v)=uv$ from this space to itself is linear.
+    - If $uv=uw$, then $u(v-w)=0$, and so $v=w$. Hence $T$ is injective.
+    - An injective linear map of a space of finite dimension to itself is surjective.
+    - So there is a $v$ with $uv=1$.
+    answer: 2
+    explanation: 'From $u(v-w)=0$ one may conclude $v=w$ only if $ux=0$ holds for no $x$ except $0$. Here $\varepsilon\cdot\varepsilon=0$,
+      so this fails for $u=\varepsilon$. Multiplication by $\varepsilon$ sends $a+b\varepsilon$ to $a\varepsilon$: it loses
+      $b$, and it does not reach $1$. The other lines are correct, or follow from the lines before them.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.dual_numbers_fault
+      scope: 'In the ring of all a + bε the lines before the third are right. In the third line u(v − w) = 0 follows, but
+        v = w does not: it fails for u = v = ε and w = 0. The fourth line holds for every space of finite dimension, and
+        the fifth follows from it. The element ε is not 0 and has no inverse, and multiplication by it sends a + bε to aε.'
+  - id: dev.fld.extensions.finite-domain.room-to-divide/one-good-element
+    marks: {purpose: check-the-loss, capability: apply, about: [fld.extensions.finite-domain.comparison], needs: [], world: finite
+        rings, load: 2, belief: One bad product in the ring spoils all inverses.}
+    form: yesno
+    question: In a finite commutative ring with $1\ne0$ let $a$ be an element such that $av=0$ only for $v=0$. Other elements
+      of the ring may have the product $0$. Must $a$ have an inverse?
+    answer: true
+    explanation: If $av=aw$, then $a(v-w)=0$, so $v=w$. So multiplication by this one $a$ takes different values at different
+      elements. A map of a finite set to itself with this property takes every value, and so also the value $1$. For example,
+      modulo $6$ the elements $1$ and $5$ have inverses, although $2\cdot3=0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.one_good_element
+      scope: In every finite commutative ring with 1 ≠ 0, an element a such that av = 0 only for v = 0 has an inverse. The
+        steps of the explanation are proved, also the one about maps of any finite set to itself. Modulo 6 exactly 1 and
+        5 have inverses, and 2·3 = 0.
+- name: inverse
+  title: A system that must have a solution
+  show: 1
+  place: after the inverse has been calculated
+  note: '*Look for a short way first.* The equations always lead to the inverse. But when only one or two roots occur, a
+    product that you know from school may be quicker. Test your answer by multiplying.'
+  items:
+  - id: dev.fld.extensions.finite-domain.room-to-divide/inverse-coordinates
+    marks: {purpose: coordinates-in-an-extension, capability: apply, about: [fld.extensions.finite-domain], needs: [], world: real
+        numbers, load: 2, belief: The inverse of a sum is the sum of the inverses.}
+    form: numbers
+    question: Find integers $w,x,y,z$ with $\dfrac5{1+\sqrt6}+\dfrac1{\sqrt2+\sqrt3}=w+x\sqrt2+y\sqrt3+z\sqrt6$.
+    rows:
+    - $w$
+    - $x$
+    - $y$
+    - $z$
+    answer:
+    - -1
+    - -1
+    - 1
+    - 1
+    explanation: $(1+\sqrt6)(\sqrt6-1)=5$, so the first fraction is $-1+\sqrt6$. And $(\sqrt3+\sqrt2)(\sqrt3-\sqrt2)=1$,
+      so the second is $\sqrt3-\sqrt2$. There is no other choice of integers, because $1,\sqrt2,\sqrt3,\sqrt6$ are independent
+      over $\mathbb{Q}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.inverse_coordinates
+      scope: The sum of the two fractions has the coordinates -1, -1, 1, 1, and no other whole or rational numbers give
+        it. The two products and the values of the two fractions in the explanation are proved too.
+- name: towers
+  title: What a degree allows
+  show: 2
+  place: after "between the real and the complex numbers"
+  note: '*Read the rule backwards.* From two degrees one finds a third. But the rule also forbids: the degree of a field
+    in the middle divides the whole. It does not say that every divisor occurs.'
+  items:
+  - id: dev.fld.extensions.finite-domain.room-to-divide/degrees-in-a-tower
+    marks: {purpose: degrees-multiply, capability: apply, about: [fld.extensions.product-basis], needs: [], world: any fields,
+      load: 2, belief: The degrees in a tower add up.}
+    form: numbers
+    question: Let $K\subseteq M\subseteq L$ be fields with finite degrees. Find the missing number.
+    rows:
+    - $[L:M]$, if $[L:K]=12$ and $[M:K]=3$
+    - $[M:K]$, if $[L:K]=9$ and $K\ne M\ne L$
+    - $[L:M]$, if $[L:K]=5$ and $M\ne K$
+    answer:
+    - 4
+    - 3
+    - 1
+    explanation: 'The degrees multiply: $12=[L:M]\cdot3$. In the second line $[M:K]$ divides $9$, and it is neither $1$
+      nor $9$, because degree $1$ would mean that two of the fields are equal. In the third line $[L:M]$ divides $5$ and
+      is not $5$, since $M\ne K$. So $[L:M]=1$, and $M=L$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.degrees_in_a_tower
+      scope: For every extension L of a field K and every field M between them, the hypotheses of the three lines give 4,
+        3 and 1, and in the third line M = L. The degrees multiply, and a degree is 1 only if the two fields are equal.
+        That there are towers with these degrees is not proved.
+  - id: dev.fld.extensions.finite-domain.room-to-divide/basis-over-which-field
+    marks: {purpose: basis-depends-on-the-base, capability: recognise, about: [fld.extensions.product-basis], needs: [],
+      world: real numbers, load: 2, belief: 'A basis is a basis, whatever the field of coefficients.'}
+    form: choice
+    many: true
+    question: $L$ consists of all real numbers $w+x\sqrt2+y\sqrt3+z\sqrt6$ with rational $w,x,y,z$, and $M$ of those with
+      $y=z=0$. Which of these lists are bases of $L$ as a vector space over $M$?
+    options:
+    - $1,\sqrt3$
+    - $1,\sqrt2$
+    - $1,\sqrt6$
+    - $1,\sqrt2,\sqrt3,\sqrt6$
+    notes:
+    - ''
+    - Does $\sqrt2$ lie in $M$?
+    - ''
+    - How many elements has a basis over $M$?
+    answer:
+    - 0
+    - 2
+    explanation: Every element of $L$ is $(w+x\sqrt2)+(y+z\sqrt2)\sqrt3$. So $1,\sqrt3$ span $L$ over $M$. The number $\sqrt3$
+      does not lie in $M$, and neither does $\sqrt6$, since otherwise $\sqrt6/\sqrt2=\sqrt3$ would. So $1,\sqrt3$ is a basis
+      over $M$, every basis has two elements, and $1,\sqrt6$, which are independent, are another. But $\sqrt2$ is a multiple
+      of $1$ over $M$, and so $1,\sqrt2$ is not independent there. The list of four is a basis over $\mathbb{Q}$, not over
+      $M$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.basis_over_which_field
+      scope: Over M the lists 1, √3 and 1, √6 are bases of L, and the lists 1, √2 and 1, √2, √3, √6 are not. The degree
+        of L over M is 2, √3 and √6 do not lie in M, and the list of four is a basis over the rational numbers. Every basis
+        of L over M has two elements.
+- name: roots
+  title: Which root, which field?
+  show: 2
+  place: after the question when two roots give the same field
+  note: '*Complete the square, then compare.* Two square roots of rational numbers may look different and give the same
+    field. What counts is whether the quotient of the numbers under the roots is the square of a rational number.'
+  items:
+  - id: dev.fld.extensions.finite-domain.room-to-divide/hidden-square-root
+    marks: {purpose: complete-the-square, capability: apply, about: [fld.extensions.quadratic], needs: [], world: real numbers,
+      load: 2, belief: The root under which one looks is the constant term.}
+    form: numbers
+    question: For each equation let $a$ be a real solution. Then $\mathbb{Q}(a)=\mathbb{Q}(\sqrt d)$ for exactly one whole
+      number $d>1$ that is not divisible by the square of a whole number greater than $1$. Find $d$.
+    rows:
+    - $a^2=a+4$
+    - $a^2=2a+1$
+    - $a^2=3a+1$
+    - $a^2=4a-1$
+    answer:
+    - 17
+    - 2
+    - 13
+    - 3
+    explanation: Subtract half the coefficient of $a$ and square. $(a-\frac12)^2=\frac{17}4$, and this is $17$ times the
+      square of a rational number. $(a-1)^2=2$. $(a-\frac32)^2=\frac{13}4$. And $(a-2)^2=3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.hidden_square_root
+      scope: For every real solution a of each equation, 17, 2, 13 and 3 are the only whole numbers d > 1 of the kind described
+        with ℚ(a) = ℚ(√d). Each equation has a real solution. The four squares in the explanation are proved too.
+  - id: dev.fld.extensions.finite-domain.room-to-divide/same-field-as-root-six
+    marks: {purpose: same-quadratic-field, capability: recognise, about: [fld.extensions.quadratic], needs: [], world: real
+        numbers, load: 2, belief: Different numbers under the root give different fields.}
+    form: choice
+    many: true
+    question: Which of these fields are equal to $\mathbb{Q}(\sqrt6)$?
+    options:
+    - $\mathbb{Q}(\sqrt{24})$
+    - $\mathbb{Q}(\sqrt{12})$
+    - $\mathbb{Q}\bigl(\sqrt{\tfrac23}\bigr)$
+    - $\mathbb{Q}(5-2\sqrt6)$
+    - $\mathbb{Q}(\sqrt2+\sqrt3)$
+    notes:
+    - ''
+    - Is $\frac{12}6$ the square of a rational number?
+    - ''
+    - ''
+    - Is it equal to $a+b\sqrt6$ for some rational $a,b$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'If $d$ and $e$ are rational and not squares of rational numbers, then $\mathbb{Q}(\sqrt d)=\mathbb{Q}(\sqrt
+      e)$ exactly when $\frac de$ is the square of a rational number. Now $\frac{24}6=2^2$, so the first field is the same.
+      But $\frac{12}6=2$ is not the square of a rational number, so the second is different. $\frac23=\frac6{3^2}$, so $\sqrt{\frac23}=\frac13\sqrt6$.
+      From $5-2\sqrt6$ one gets $\sqrt6$ back by rational calculations. The number $\sqrt2+\sqrt3$ has the square $5+2\sqrt6$,
+      so its field contains $\sqrt6$. But it is larger: $\sqrt2+\sqrt3$ is not $a+b\sqrt6$ with rational $a,b$, because
+      $1,\sqrt2,\sqrt3,\sqrt6$ are independent.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.same_field_as_root_six
+      scope: 'The first, the third and the fourth field are equal to the field of √6, and the second and the fifth are not.
+        The reasons in the explanation are proved: 2 is not the square of a rational number, √2 + √3 is not a + b√6 with
+        rational a and b, and its field contains the field of √6 properly. The rule about the quotient d/e is proved for
+        all rational d and e that are not squares.'
+- name: halves
+  title: Four elements
+  show: 2
+  place: after the field with four elements
+  note: '*Let the triangle turn.* You need no table of products. Look at what multiplication by $w$ does again and again,
+    and at what you get when you add an element to itself.'
+  items:
+  - id: dev.fld.extensions.finite-domain.room-to-divide/power-in-four
+    marks: {purpose: field-with-four-elements, capability: apply, about: [fld.extensions.false-quadratic.witness], needs: [],
+      world: F4, load: 2, belief: In a field with four elements the powers repeat after four steps.}
+    form: choice
+    question: A field has the four elements $0,1,w,w+1$, with $1+1=0$ and $w^2=w+1$. Which of them is $w^{100}$?
+    options:
+    - $0$
+    - $1$
+    - $w$
+    - $w+1$
+    notes:
+    - Can a product of elements other than $0$ be $0$ in a field?
+    - What is $w^3$?
+    - ''
+    - What is $w^3$?
+    answer: 2
+    explanation: $w^3=w(w+1)=w^2+w=2w+1=1$, because $w+w=0$. Since $100=3\cdot33+1$, we get $w^{100}=w$. The three elements
+      other than $0$ form a group of order $3$ under multiplication, and $w$ generates it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.power_in_four
+      scope: In every field that consists of 0, 1, w, w + 1, with 1 + 1 = 0 and w² = w + 1, the power is w and none of the
+        three other elements. The elements other than 0 form a group of order 3 generated by w. There is such a field. The
+        steps of the calculation of w³ are proved too.
+  - id: dev.fld.extensions.finite-domain.room-to-divide/where-two-is-needed
+    marks: {purpose: where-two-is-inverted, capability: explain, about: [fld.extensions.quadratic, fld.extensions.false-quadratic],
+      needs: [], world: any fields, load: 3, belief: What holds in degree two over the rational numbers holds over every
+        field.}
+    form: choice
+    many: true
+    question: Let $K$ be a field, $L$ an extension of degree $2$, and $a$ an element of $L$ that is not in $K$. Which of
+      these are true for all $K$, $L$ and $a$, also if $1+1=0$ in $K$?
+    options:
+    - $1,a$ is a basis of $L$ over $K$
+    - $a^2=pa+q$ for some $p,q$ in $K$
+    - there is an $s$ in $L$, not in $K$, with $s^2$ in $K$
+    - if $a^2=pa+q$ with $p,q$ in $K$, then $a$ is the only solution of $x^2=px+q$ in $L$
+    notes:
+    - ''
+    - ''
+    - Try the field with four elements.
+    - Try the field with four elements.
+    answer:
+    - 0
+    - 1
+    explanation: The elements $1,a$ are independent, and in a space of dimension $2$ they are a basis. So $a^2$ is a combination
+      of them. The other two fail in the field $0,1,w,w+1$ with $1+1=0$ and $w^2=w+1$, as an extension of the field $0,1$.
+      The only elements with a square in the small field are $0$ and $1$. And the equation $x^2=x+1$ has two solutions,
+      $w$ and $w+1$. In general $p-a$ is a solution too, and it is different from $a$ unless $2a=p$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.where_two_is_needed
+      scope: The first two statements hold for every field K, every extension of degree 2 and every element a outside K.
+        The third and the fourth fail for the field with four elements over the field with two. There only 0 and 1 have
+        a square in the small field, and x² = x + 1 has exactly the solutions w and w + 1, which are different. In every
+        field, if a solves x² = px + q, then so does p − a, and the two are equal exactly when 2a = p.

@@ -1,0 +1,55 @@
+# How the two proofs of unique factorisation hang together. The body is grown from this list by web/lib/proofmap.ts.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two proofs drawn as two stems that rise from one root and meet at the top. Root: a decreasing list of positive integers must end.
+  Left stem, a prime cannot be shared out: Euclid's algorithm ends, so p x + a y = 1 for a prime p that does not divide a; hence a prime that divides a
+  product divides one of the factors. Right stem, subtract: if there were numbers with two factorisations there would be a least one;
+  the difference of n and p1 q2 to ql is smaller, so it has one factorisation; hence p1 would divide q1. Between the stems stands what both use: a common prime factor can be cancelled.
+  At the top both arrive at: a number has only one factorisation into primes.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 790, narrow: 800}
+ground: {wide: 560, narrow: 584}
+rooms:
+  goal:
+    text: 'A number has only one<br>factorisation into primes'
+    wide: [50, 46, 47, 74]
+    narrow: [50, 40, 84, 66]
+    tone: goal
+  lemma:
+    text: 'A prime that divides $ab$<br>divides $a$ or $b$'
+    wide: [19, 178, 33, 86]
+    narrow: [24, 160, 48, 88]
+  differ:
+    text: '$p_1$ divides $q_1 - p_1$,<br>and so it divides $q_1$'
+    wide: [81, 178, 33, 86]
+    narrow: [76, 160, 48, 88]
+  cancel:
+    text: 'A prime on both sides<br>can be cancelled'
+    wide: [50, 286, 34, 80]
+    narrow: [50, 282, 48, 84]
+    tone: shared
+  equation:
+    text: 'If a prime $p$ does not divide $a$,<br>then $px + ay = 1$ for some $x, y$'
+    wide: [17, 420, 32, 90]
+    narrow: [24, 420, 47, 88]
+  smaller:
+    text: 'If $n$ is the least, $n - p_1 q_2 \cdots q_l$<br>has only one factorisation'
+    wide: [83, 420, 32, 90]
+    narrow: [76, 420, 47, 88]
+  one:
+    text: 'A list of positive integers in which each<br>is smaller than the one before must end'
+    wide: [50, 660, 62, 110]
+    narrow: [50, 690, 97, 110]
+    tone: ground
+struts:
+  - [lemma, goal, 15, -30]
+  - [differ, goal, 15, 30]
+  - [cancel, goal, 13, 0]
+  - [cancel, differ, 11, -10]
+  - [equation, lemma, 13, -8]
+  - [smaller, differ, 13, 8]
+  - [one, equation, 17, -80]
+  - [one, smaller, 17, 80]
+routes:
+  - {text: a prime<br> cannot be shared, wide: [7, 520], narrow: [12, 520]}
+  - {text: subtract, wide: [92, 510], narrow: [87, 516]}

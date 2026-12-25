@@ -1,0 +1,54 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: pipes
+  title: Water in a network of pipes
+  question: |-
+    Finitely many places are joined by finitely many pipes, and two places may be joined by several. In the pipes water flows round and round. Nothing comes in and nothing goes out: at each place as much water arrives as leaves. For each pipe choose a direction. A flow then gives a real number to each pipe, the amount of water in a second. It is negative if the water runs against the direction.
+
+    1. The flows in a given network form a vector space. How many of the numbers can one choose freely? Take small networks: a triangle, a square with one diagonal, a square with both diagonals (they do not meet in the middle), a network in two separate pieces. Keep a table of the dimension of the space of flows and of everything that you think it depends on.
+    2. Find a formula and prove it. Which linear map has the flows as its kernel, and what does it reach?
+    3. Give a way to write down a basis for every network, one flow for each pipe of a certain kind. You will have to make a choice first.
+    4. Now draw a network in one piece in the plane so that no two pipes cross. It divides the plane into regions, and the one outside, which has no end, is a region too. (The square with both diagonals can be drawn like this, if one pipe goes round the outside.) Compare the number of regions with your table. Why do the two have to do with each other? You may use what a drawing shows you, if you say so.
+    5. How far does this go? Draw networks on the surface of a tyre instead of the plane, and compare the two numbers again. Is the difference always the same? On what does it depend?
+  good:
+    - "The formula is proved for every network, with several pieces too, and not only read off from a table."
+    - "The basis consists of flows that one can see in a drawing."
+    - "It is said clearly which steps rest on a drawing and which are proved."
+  note: |-
+    A check for your table: in a square with both diagonals the space of flows has dimension $3$. But not every three pipes will do as the free ones: look at three that meet at one place.
+  why: |-
+    *One number, found in two ways.* Algebra finds it without a picture. Sometimes a picture shows it too, and then one wants to know why.
+- id: sets-and-spaces
+  title: Sets and spaces, side by side
+  question: |-
+    Finite sets and vector spaces of finite dimension resemble each other. The number of elements corresponds to the dimension, subsets correspond to subspaces.
+
+    1. Make a table with two columns. On the left write sentences about finite sets: on subsets, unions, intersections, maps from a set to itself, chains, products. On the right write the corresponding sentences about spaces. Which of them are true? Find at least two that are true on the left and false on the right, one of them not from the pages that you have read.
+    2. A set with $n$ elements has $\binom nk$ subsets with $k$ elements. Take a field with $q$ elements. How many subspaces of dimension $k$ has a space of dimension $n$? Begin with $q = 2$ and small $n$.
+    3. Which rules for the numbers $\binom nk$ have a counterpart for your new numbers? Try the symmetry, the triangle of Pascal, and the sum over all $k$. One of the three is less obedient than the others. Say what you find for small $n$.
+    4. Look at your formula as a formula in $q$. What becomes of it at $q = 1$? If you get $0/0$, cancel first, and say why this is allowed. There is no field with one element. What do you make of this?
+  good:
+    - "The table contains a sentence that was a surprise, with a proof or a counterexample."
+    - "The count is proved for every $q$, $n$ and $k$, and not only read off from examples."
+    - "The last part says honestly what is a theorem and what is only a resemblance."
+  note: |-
+    Two checks: over the field with two elements a space of dimension $3$ has $7$ subspaces of dimension $1$ and $7$ of dimension $2$. A space of dimension $4$ has $35$ of dimension $2$.
+  why: |-
+    *A resemblance is a tool, and it has to be tested.* It tells you what to try next, and it does not tell you whether that is true.
+- id: errors
+  title: Messages that repair themselves
+  question: |-
+    A message is a list of $n$ digits, each $0$ or $1$. On its way at most one digit is changed, a $0$ into a $1$ or a $1$ into a $0$. No digit is lost. The receiver should notice this, and even find out what was sent. For this only some of the lists are used as messages.
+
+    1. Which property must the set of the allowed messages have so that one wrong digit is always noticed? Which one so that it can always be repaired?
+    2. Let the allowed messages form a subspace of the space of all lists, over the field with two elements. Why does this make the test of your two properties much shorter?
+    3. Why is every such subspace the kernel of a matrix? Say both properties in terms of this matrix. What must its columns satisfy? What does the matrix make of a message with one wrong digit?
+    4. How large can the dimension of such a subspace be, for $n = 3, 4, 5, 6, 7$, if one wrong digit is to be repaired? Find examples, and prove that there are no larger ones.
+    5. For which $n$ can it happen that every list is a message or comes from exactly one message by changing one digit, so that no list is wasted? Go on where it leads you: two wrong digits, other fields, or subsets that are not subspaces.
+  good:
+    - "Both properties are stated as exact conditions on the set, and proved to be enough and necessary."
+    - "It uses the kernel and the image of one map, and not a list of cases."
+    - "The upper bounds have a proof that covers all subspaces, and not only the ones that were tried."
+  note: |-
+    A check for part 4: for $n = 5$ the greatest dimension is $2$.
+  why: |-
+    *An abstract count with a practical use.* The dimension of a kernel says how much one can tell, and the dimension of an image what it costs to be safe.

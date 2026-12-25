@@ -1,0 +1,59 @@
+id: top.filters.false-subsequence.witness
+kind: witness
+cluster: top-filters
+status: draft
+title: One coordinate for every way to choose
+gist: In a product with a coordinate for each sequence of zeros and ones, some coordinate spoils any given subsequence.
+body: |-
+  Let $S$ be the set of all sequences $s=(s_1,s_2,\dots)$ of zeros and ones. Let $X$ be the product of copies of the discrete space $\{0,1\}$, one for each $s\in S$. By [[top.compact.tychonoff]] $X$ is compact. Its points are the functions $x:S\to\{0,1\}$. Let $x_n$ be the function $x_n(s)=s_n$.
+
+  Let $n_1<n_2<\cdots$ be any indices. Let $s\in S$ be the sequence with $s_{n_k}=0$ for even $k$, $s_{n_k}=1$ for odd $k$, and $s_n=0$ for all other $n$. The numbers $x_{n_k}(s)=s_{n_k}$ are $1,0,1,0,\dots$ They do not converge. So the subsequence $(x_{n_k})$ does not converge.
+
+  *Where the argument breaks*
+
+  On a closed bounded interval one finds a subsequence by halving intervals. In general let $x$ be a cluster point with a countable local base, which one may take decreasing. Then one can choose $n_1<n_2<\cdots$ such that $x_{n_k}$ lies in the $k$-th set of the base, and this subsequence converges to $x$. So here the cluster points of the sequence have no countable local base.
+
+  *What is true*
+
+  By [[top.filters.compact-tests]] every sequence in a compact space has a cluster point and a convergent subnet. In a compact first countable space it has a convergent subsequence, by the choice just described. Metric spaces are first countable, so this includes [[top.compact.three-forms]], (a) implies (b).
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.filters.false-subsequence
+requires:
+- atom: top.filters.cluster
+  capability: read
+  reason: Cluster points of sequences exist in every compact space.
+- atom: top.base.lists
+  capability: read
+  reason: Know what a countable local base is.
+- atom: top.filters.false-subsequence
+  capability: read
+  reason: Find a compact space with many coordinates.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: A product of finite spaces is compact, whatever the number of factors.
+- atom: top.built.product-map
+  capability: apply
+  reason: A sequence in a product converges exactly if each coordinate does.
+- atom: top.filters.compact-tests
+  capability: state
+  reason: Know what a compact space gives for a sequence.
+relations:
+- relation: contrasts-with
+  target: top.compact.three-forms
+  reason: In compact metric spaces the claim is true.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/ManyCoordinates.lean
+  declaration: Arche.Lessons.First.W4Topology.ManyCoordinates.false_subsequence
+  scope: 'The product is compact in the sense of finite subcoverings, with Tychonoff''s theorem taken from Mathlib,
+    and no subsequence of the given sequence converges, by the alternating coordinate of the prose; indices start
+    at 0. Also proved: the sequence has a cluster point and no cluster point of it has a countable local base; in
+    every compact space a sequence has a cluster point and a convergent subnet, and a convergent subsequence if
+    the space is first countable or metric. The remark on halving intervals is not formalised.'

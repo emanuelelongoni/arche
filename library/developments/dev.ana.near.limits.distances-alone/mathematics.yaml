@@ -1,0 +1,234 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and the note on powers of 1/2
+  claim: >
+    For integers m, n let d(m,n) = 2^(-v) if m - n is not 0 and 2^v is the largest power of 2 dividing it, and d(m,m) =
+    0; this is a metric, d(m,n) <= max(d(m,k), d(k,n)), and v is the number of times that m - n can be halved before it
+    becomes odd. The sums 1 + 2 + ... + 2^(n-1) differ from -1 by 2^n and converge to -1. The size |n| = d(n,0) is multiplicative.
+    If w(0), w(1), ... are positive numbers that tend to 0 and one puts w(v) in place of 2^(-v), then a sequence of integers
+    x_n and an integer p have w-distance tending to 0 exactly when d(x_n, p) tends to 0.
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim1.lean
+    declaration: Arche.Developments.DistancesAlone.Claim1.certificate
+    scope: All parts of the claim, with the number of halvings defined by halving again and again until an odd number appears.
+      The exponent exists, is unique, and belongs to the largest power of 2 that divides; the distance is a metric with
+      the stronger inequality; the sums 1 + 2 + ... + 2^(n-1) differ from -1 by 2^n and converge to -1; the size is multiplicative;
+      any positive numbers w(v) that tend to 0 give the same limits. The examples 12, 10, 120 and 1027 - 3 are included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The section 'What the halving distance is like'
+  claim: >
+    For the halving distance the ball B(5, 1/4) is 5 + 8Z, B(0, 1/4) is 8Z. For every p and r, B(q, r) = B(p, r) for each
+    q in B(p, r), and two balls with the same radius are equal or disjoint. Every ball B(0, r) with r > 0 is a subgroup
+    of Z, and B(p, r) = p + B(0, r) is a coset of it.
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim2.lean
+    declaration: Arche.Developments.DistancesAlone.Claim2.certificate
+    scope: All parts of the claim. The balls B(5, 1/4) and B(0, 1/4) are given as sets; for every real radius each point
+      of a ball is its centre and two balls with the same radius are equal or disjoint; for r > 0 the ball B(0, r) is a
+      subgroup of the integers and B(p, r) is the coset p + B(0, r).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The section 'To settle, and to arrive'
+  claim: >
+    Let s_n = 1 + 4 + ... + 4^(n-1). For m, n >= N, 4^N divides s_m - s_n; (s_n) is a Cauchy sequence for the halving distance;
+    3 s_n + 1 = 4^n; if s_n -> s for an integer s then 3 s_n + 1 -> 3 s + 1, so 3s + 1 = 0, which no integer satisfies;
+    so the integers with the halving distance are not complete. With the usual distance every Cauchy sequence of integers
+    is constant from some place on, and the integers are complete. In the rational numbers with the 2-adic absolute value
+    s_n -> -1/3.
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim3.lean
+    declaration: Arche.Developments.DistancesAlone.Claim3.certificate
+    scope: 'All parts of the claim: the divisibility by 4^N, the Cauchy property, 3 s_n + 1 = 4^n, the step from a limit
+      s to 3s + 1 = 0, and that the integers are complete for the usual distance but not for the halving distance. Among
+      the rational numbers, with the 2-adic absolute value of Mathlib, which extends the halving distance, the sums tend
+      to -1/3, and a fraction with an odd denominator has the size of its numerator.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The example 1/x in 'What must a map promise?'
+  claim: >
+    Let f(x) = 1/x on X = (0, 1] with the usual distance. For p, x in X and epsilon > 0, if |x - p| < min(p/2, p^2 epsilon
+    / 2) then |f(x) - f(p)| < epsilon. So f is continuous. It is not uniformly continuous; (1/n) is a Cauchy sequence in
+    X, and its image (n) is not one.
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim4.lean
+    declaration: Arche.Developments.DistancesAlone.Claim4.certificate
+    scope: 'All parts of the claim, on the set of the real numbers x with 0 < x <= 1: the estimate, the delta that it gives,
+      continuity at every point, the failure of uniform continuity, and the sequence 1, 1/2, 1/3, ..., which is a Cauchy
+      sequence while its images 1, 2, 3, ... are not. That delta becomes tiny near 0 is certified only through the failure
+      of uniform continuity.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The distance from a fixed point
+  claim: >
+    In every metric space |d(x,a) - d(x',a)| <= d(x,x') for all x, x', a.
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim5.lean
+    declaration: Arche.Developments.DistancesAlone.Claim5.certificate
+    scope: The whole claim, for every distance on every set.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The pause on the square root
+  claim: >
+    For 0 <= y <= x one has (sqrt x - sqrt y)^2 <= x - y. So on [0,1], |x - y| < epsilon^2 implies |sqrt x - sqrt y| < epsilon.
+    For every L there is x in (0,1] with sqrt x - sqrt 0 > L (x - 0), and sqrt x - sqrt 0 = (1/sqrt x) x for x > 0; for
+    x = 1/10000 the factor is 100. So the root is not Lipschitz on [0,1].
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim6.lean
+    declaration: Arche.Developments.DistancesAlone.Claim6.certificate
+    scope: 'All parts of the claim: the estimate for 0 <= y <= x, delta = epsilon^2 for all pairs on [0,1] and so uniform
+      continuity, the factor 1/sqrt(x), which exceeds every L for some x in (0,1], the factor 100 at x = 1/10000, and that
+      no L is a Lipschitz constant on [0,1].'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The map 1 + 2x
+  claim: >
+    Let f(x) = 1 + 2x on the integers. |f(x) - f(y)| = 2|x - y|, and for the halving distance d(f(x), f(y)) = d(x,y)/2.
+    The n-th iterate of f at 0 is 2^n - 1. The number -1 is the only fixed point of f.
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim7.lean
+    declaration: Arche.Developments.DistancesAlone.Claim7.certificate
+    scope: All parts of the claim, for all integers x and y. Also the walk from 0 gives the sums 1 + 2 + ... + 2^(n-1) and
+      converges to -1 for the halving distance.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The examples in 'Two distances with the same limits'
+  claim: >
+    On the integers the usual distance and the distance that is 1 between different points have the same convergent sequences
+    with the same limits, both being the sequences that are constant from some place on; B(p,1) = {p} for both. For the
+    halving distance no ball around 0 with positive radius is {0}, and 2^n -> 0.
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim8.lean
+    declaration: Arche.Developments.DistancesAlone.Claim8.certificate
+    scope: 'All parts of the claim: the usual distance and the distance that is 1 between different integers have the same
+      limits, both exactly for the sequences that are constant from some place on, and both have B(p,1) = {p}. For the halving
+      distance no ball around 0 with positive radius is {0}, 2^n tends to 0, and its limits differ from those of both other
+      distances.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problem 'No triangle with three different sides'
+  claim: >
+    For the halving distance and integers a, b, c, the largest of d(a,b), d(b,c), d(a,c) is attained by at least two of
+    them.
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim9.lean
+    declaration: Arche.Developments.DistancesAlone.Claim9.certificate
+    scope: 'The whole claim, for all integers a, b, c, equal ones included: the largest value of the three distances is
+      taken by at least two of them.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: Problem 'The walk that runs away'
+  claim: >
+    Let T(x) = 2x - 2 on the integers. T^n(x) - 2 = 2^n (x - 2), the only fixed point of T is 2, and T^n(x) -> 2 for the
+    halving distance for every integer x; for the usual distance |T^n(3) - 2| is unbounded.
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim10.lean
+    declaration: Arche.Developments.DistancesAlone.Claim10.certificate
+    scope: 'All parts of the claim: the formula for the n-th step, the only fixed point 2, the bound 1/2^n for the distance
+      from 2 after n steps, and convergence to 2 from every integer. For the usual distance the walk from 3 is from some
+      place on farther from 2 than any given number.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: Problem 'Sums and limits together'
+  claim: >
+    Let f be a map from the integers with the halving distance to the real numbers with the usual one, continuous and with
+    f(m+n) = f(m) + f(n) for all m, n. Then f(n) = 0 for all n.
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim11.lean
+    declaration: Arche.Developments.DistancesAlone.Claim11.certificate
+    scope: The whole claim. The proof follows the solution and uses the continuity at 0 only.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m12
+  place: Problem 'Numbers that end like their squares'
+  claim: >
+    For integers let D(m,n) = 10^(-v) if 10^v is the largest power of 10 dividing m - n, and D(m,m) = 0. D is a metric.
+    Let x_0 = 5, x_(n+1) = x_n^2. Then 10^(n+1) divides x_(n+1) - x_n, 5^(n+1) divides x_n and 2^(n+1) divides x_n - 1,
+    (x_n) is a Cauchy sequence for D, and it converges to no integer; D(x_n, 0) = D(x_n, 1) = 1 for all n. If x_n -> s for
+    D then x_n^2 -> s^2.
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim12.lean
+    declaration: Arche.Developments.DistancesAlone.Claim12.certificate
+    scope: 'All parts of the claim: D is a metric, the powers of 5, 2 and 10 that divide x_n, x_n - 1 and x_(n+1) - x_n,
+      the Cauchy property, that squaring keeps limits for every sequence of integers, that a limit would equal its square,
+      and that the sequence keeps the distance 1 from 0 and from 1 and so converges to no integer. The closing remark on
+      a number outside the integers that equals its own square is not certified.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m13
+  place: The sentences on x^2 after 'What sequences see of a map', and on 1 + 4x in 'What must a map promise?'
+  claim: >-
+    On the real line with the usual distance f(x) = x^2 sends every Cauchy sequence to a Cauchy sequence and is not uniformly
+    continuous. On the integers let g(x) = 1 + 4x; for the halving distance d(g(x), g(y)) = d(x,y)/4, the n-th iterate of
+    g at 0 is s_n = 1 + 4 + ... + 4^(n-1), and these converge to no integer.
+  lean:
+    path: lean/Arche/Developments/DistancesAlone/Claim13.lean
+    declaration: Arche.Developments.DistancesAlone.Claim13.certificate
+    scope: 'All parts of the claim. That x^2 keeps Cauchy sequences is proved through the completeness of the real line;
+      against uniform continuity stand the points 1/delta and 1/delta + delta/2, whose squares differ by more than 1. For
+      1 + 4x: the factor 1/4 for all pairs of integers, the walk from 0 as the sums 1, 5, 21, 85, ..., and that these converge
+      to no integer. Also no integer is left alone by 1 + 4x.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

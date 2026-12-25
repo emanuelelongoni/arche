@@ -1,0 +1,32 @@
+id: x.ana.operators.volterra
+kind: problem
+cluster: ana-operators
+status: draft
+title: Integrating again and again
+gist: Compute the norm of the operator that integrates a function from the left end, and the norms of its powers.
+body: |-
+  Let $V=C([0,1])$ be the Banach space of the continuous real functions on $[0,1]$ with $\|f\|=\max|f(x)|$. Let $(Tf)(x)=\int_0^xf(s)\,ds$.
+
+  (a) Show that $T\in L(V)$, and compute $\|T\|$.
+
+  (b) Compute $\|T^n\|$ for every $n\ge1$.
+
+  (c) Show that for every real $\lambda$ and every $g\in V$ the equation $f(x)=g(x)+\lambda\int_0^xf(s)\,ds$ has exactly one solution $f\in V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.bounded
+  capability: read
+  reason: The norm of a linear map.
+exercises:
+- atom: ana.operators.bounded
+  capability: apply
+- atom: ana.operators.space
+  capability: apply
+- atom: ana.near.absolute-series
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

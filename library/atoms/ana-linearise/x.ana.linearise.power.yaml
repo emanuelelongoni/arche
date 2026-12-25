@@ -1,0 +1,31 @@
+id: x.ana.linearise.power
+kind: problem
+cluster: ana-linearise
+status: draft
+title: Powers of a matrix
+gist: Differentiate the powers of a matrix, and bound how far two powers can be apart.
+body: |-
+  Let $M_n$ be the space of real $n$ by $n$ matrices with an operator norm, so that $\|AB\|\le\|A\|\|B\|$ and $\|1\|=1$. For $m\ge1$ let $f_m(A)=A^m$.
+
+  (a) Show that $Df_m(A)H=\sum_{j=0}^{m-1}A^jHA^{m-1-j}$.
+
+  (b) Show that $\|A^m-B^m\|\le m\,r^{m-1}\|A-B\|$ if $\|A\|\le r$ and $\|B\|\le r$.
+
+  (c) Show that $\operatorname{tr}(Df_m(A)H)=m\operatorname{tr}(A^{m-1}H)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.linearise.derivative
+  capability: read
+  reason: The derivative of a map on a space of matrices.
+exercises:
+- atom: ana.linearise.product
+  capability: apply
+- atom: ana.linearise.growth
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

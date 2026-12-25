@@ -2,9 +2,10 @@ id: ring.residues.tower
 cluster: residues
 kind: definition
 status: draft
-body: For a positive prime p, a p-adic integer is a tuple of classes in ℤ/pʳℤ, r ≥ 1, compatible
-  under reduction for every s ≤ r. Operations are coordinatewise. We may include the forced
-  class modulo one.
+body: |-
+  Let $p$ be a prime number. A *$p$-adic integer* is a sequence of classes $x_r\in\mathbb Z/p^r\mathbb Z$, one for each $r\ge1$, such that for $s\le r$ reducing $x_r$ modulo $p^s$ gives $x_s$. Two of them are added and multiplied class by class. One may include the class $x_0$ in $\mathbb Z/1\mathbb Z$, which leaves no choice.
+
+  An integer $c$ gives the system of its classes. For $p=5$ the classes of $4,24,124,\ldots$ form the integer $-1$. A system need not come from an integer: modulo $7,7^2,7^3$ the classes of $3,10,108$ fit together, and they are the beginning of a square root of $2$ in base seven.
 source:
   path: library/sources/A.xVIII.1.19.json
   part: tower
@@ -22,3 +23,5 @@ lean:
   declaration: Arche.Residues.classBlank
   path: lean/Arche/Lessons/Rings/Residues.lean
   scope: The forced class at level zero. See stage and stageReduction for the quotient interpretation.
+title: The p-adic integers as systems of remainders
+gist: A p-adic integer is one class modulo each power of p, and each class reduces to the ones before it.

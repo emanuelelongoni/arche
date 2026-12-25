@@ -1,0 +1,385 @@
+owner: dev.geo.affine.meet.when-flats-meet
+piles:
+- name: ships
+  title: States of two ships
+  show: 2
+  place: after "What forbids it in a room?"
+  note: '*Four numbers, no picture.* Nobody sees four dimensions. But one can ask what the two ships are still free to do,
+    and count. Each question about points and planes becomes a question about ships.'
+  items:
+  - id: dev.geo.affine.meet.when-flats-meet/free-numbers
+    marks: {purpose: count-what-is-free, capability: apply, about: [geo.affine.flat], needs: [], world: R4, load: 1, belief: Each
+        condition takes one dimension away.}
+    form: numbers
+    question: Two ships are on a sea without shores, and each place on it has two coordinates, the first counted towards
+      the east. A *state* says where both ships are, so it is a point $(x_1, y_1, x_2, y_2)$ of a space with four dimensions.
+      How many dimensions has each of these sets of states?
+    rows:
+    - Both ships are at the same place.
+    - The first ship is on the line $y = 0$.
+    - The first ship is at $(1, 2)$, and the second is at the place three units to the east of it.
+    - 'There is no condition: both ships may be anywhere.'
+    answer:
+    - 2
+    - 3
+    - 0
+    - 4
+    explanation: 'Count the numbers that can still be chosen. If the ships are at the same place, choose this place: two
+      numbers. If the first ship is on the line $y = 0$, choose its $x_1$ and the place of the second ship: three numbers.
+      In the third set nothing is free. In the last set all four numbers are free.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenFlatsMeet.lean
+      declaration: Arche.Drills.Items.WhenFlatsMeet.free_numbers
+      scope: With a state as a vector of four real numbers, the four sets are flats of the dimensions 2, 3, 0 and 4, and
+        a set has at most one dimension. East is the direction of the first coordinate.
+  - id: dev.geo.affine.meet.when-flats-meet/one-common-state
+    marks: {purpose: meet-in-one-point, capability: apply, about: [geo.affine.meet], needs: [], world: R4, load: 2, belief: Two
+        planes that meet have a line in common.}
+    form: choice
+    many: true
+    question: Two ships are on a sea without shores, and each place on it has two coordinates, the first counted towards
+      the east. A *state* says where both ships are, so it is a point $(x_1, y_1, x_2, y_2)$ of a space with four dimensions.
+      Let $E$ be the plane of all states in which both ships are at the same place. Which of these sets have exactly one
+      state in common with $E$?
+    options:
+    - The first ship is at $(0, 0)$.
+    - The second ship is three units to the east of the first.
+    - The coordinates of the second ship are twice those of the first.
+    - Both ships are on the line $y = 0$.
+    notes:
+    - ''
+    - Can a ship be three units to the east of itself?
+    - ''
+    - Count what is still free.
+    answer:
+    - 0
+    - 2
+    explanation: 'With both ships at the place $(x, y)$, the first set asks for $x = y = 0$. The second asks that $x = x
+      + 3$, which never holds. The third asks for $x = 2x$ and $y = 2y$, so $x = y = 0$ again. The fourth asks only for
+      $y = 0$, and $x$ stays free: the common states form a line.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenFlatsMeet.lean
+      declaration: Arche.Drills.Items.WhenFlatsMeet.one_common_state
+      scope: The states in which both ships are at the same place form a plane. The first and the third set have exactly
+        one state in common with it, the second has none, and the fourth has a line of them. East is the direction of the
+        first coordinate.
+- name: recognise
+  title: Flat or not?
+  show: 2
+  place: after the repaired proof
+  note: '*Draw a line through two of its points.* If the line leaves the set, the set is not flat. If you cannot make any
+    line leave it, look for the reason. And remember that a flat can be very small.'
+  items:
+  - id: dev.geo.affine.meet.when-flats-meet/which-are-flat
+    marks: {purpose: test-by-lines, capability: recognise, about: [geo.affine.flat-averages, geo.affine.flat], needs: [],
+      world: plane, load: 2, belief: A set without corners and edges is a flat.}
+    form: choice
+    many: true
+    question: A *flat* is a set $P + W$ of all points to which the shifts in a subspace $W$ take one point $P$. Which of
+      these sets of points $(x, y)$ of the real plane are flats?
+    options:
+    - the solutions of $xy = 0$
+    - the points $(t, 2t + 1)$ for all real $t$
+    - the solutions of $y \ge 0$
+    - the solutions of $x^2 + y^2 = 0$
+    - the solutions of $x + y = 1$ and $x + y = 2$ together
+    notes:
+    - Join $(1, 0)$ and $(0, 1)$.
+    - ''
+    - Continue the line from $(0, 1)$ to $(0, 0)$.
+    - ''
+    - Is there any point in it?
+    answer:
+    - 1
+    - 3
+    explanation: 'The second set is the line through $(0, 1)$ with the direction of $(1, 2)$. The fourth contains only the
+      point $(0, 0)$, which is a flat of dimension $0$. The first set is a pair of crossing lines. The third contains with
+      any two points the segment between them, but not always the whole line: the line from $(0, 1)$ through $(0, 0)$ leaves
+      it. The last set is empty, and a flat contains at least a point.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenFlatsMeet.lean
+      declaration: Arche.Drills.Items.WhenFlatsMeet.which_are_flat
+      scope: 'The second set is a line and the fourth is a flat of dimension 0. The other three are not flats: the line
+        through the two points named in the note leaves the first set, and likewise the third, and the last is empty. The
+        half-plane contains the segment between any two of its points, but the whole line only if the two have the same
+        second coordinate.'
+  - id: dev.geo.affine.meet.when-flats-meet/two-elements
+    marks: {purpose: test-by-lines, capability: apply, about: [geo.affine.false-two-elements, geo.affine.flat-averages],
+      needs: [remainders], world: F2, load: 3, belief: A set that contains all lines through two of its points is always
+        a flat.}
+    form: choice
+    many: true
+    question: Calculate modulo $2$, so that the only numbers are $0$ and $1$, and $1 + 1 = 0$. The points are the eight
+      strings of three digits, such as $011$, and strings are added digit by digit. A *flat* is a set $P + W$ of all points
+      to which the shifts in a subspace $W$ take one point $P$. Which of these sets are flats?
+    options:
+    - the set of $000$ and $111$
+    - the strings with exactly one $1$
+    - the strings with an odd number of ones
+    - all strings except $000$
+    notes:
+    - ''
+    - Add all three of them.
+    - ''
+    - How many points can a flat have?
+    answer:
+    - 0
+    - 2
+    explanation: 'Two points always form a line here: from the first one goes by $0$ or by $1$ times the shift to the second.
+      The strings with an odd number of ones are $100, 010, 001, 111$. From $100$ the shifts to them are $000, 110, 101,
+      011$. These four are closed under addition. In the second set the average $100 + 010 + 001 = 111$ is missing. The
+      fourth set has seven points, and the number of points of a flat is a power of $2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenFlatsMeet.lean
+      declaration: Arche.Drills.Items.WhenFlatsMeet.two_elements
+      scope: Modulo 2, the set of 000 and 111 is a line, as is any pair of different points, and the strings with an odd
+        number of ones are a plane with the four shifts named in the explanation. The strings with exactly one 1 are not
+        a flat, because the average 111 is missing. The seven strings other than 000 are not a flat, because the number
+        of points of a flat of such strings is a power of 2.
+- name: decide
+  title: Do they meet?
+  show: 4
+  place: after "one can pass the other"
+  note: '*Find the shift that decides.* It leads from a point of the one to a point of the other. All that matters is whether
+    it can be made of the two directions. In the proof, ask what each line claims, and where that would come from.'
+  items:
+  - id: dev.geo.affine.meet.when-flats-meet/tracks-cross
+    marks: {purpose: cross-or-collide, capability: apply, about: [geo.affine.meet], needs: [], world: R3, load: 2, belief: Ships
+        whose tracks cross collide.}
+    form: numbers
+    question: On the chart, one ship is at $(0, 0)$ at noon and sails by $(1, 2)$ in each hour. Another ship is at $(5,
+      0)$ at noon and sails by $(-1, 3)$ in each hour. Their tracks cross in one point.
+    rows:
+    - First coordinate of the crossing
+    - Second coordinate of the crossing
+    - Hours after noon at which the first ship is there
+    - Hours after noon at which the second ship is there
+    answer:
+    - 3
+    - 6
+    - 3
+    - 2
+    explanation: The first track consists of the points $(s, 2s)$, the second of the points $(5 - t, 3t)$. From $2s = 3t$
+      and $s = 5 - t$ one gets $s = 3$ and $t = 2$. So they pass $(3, 6)$ one hour apart. Draw the time as height, and the
+      two voyages are lines in space with the directions $(1, 2, 1)$ and $(-1, 3, 1)$. They have no common point and are
+      not parallel.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenFlatsMeet.lean
+      declaration: Arche.Drills.Items.WhenFlatsMeet.tracks_cross
+      scope: The first ship after s hours and the second after t hours are at the same place exactly for s = 3 and t = 2,
+        and this place is (3, 6), the only common point of the tracks. With the time as height, the two lines in space have
+        no common point and are not parallel.
+  - id: dev.geo.affine.meet.when-flats-meet/disjoint-parallel
+    marks: {purpose: disjoint-is-not-parallel, capability: explain, about: [geo.affine.false-disjoint-parallel, geo.affine.meet],
+      needs: [], world: any, load: 2, belief: Flats without a common point are parallel.}
+    form: fault
+    question: Two flats are called *parallel* if the direction of one contains the direction of the other. Here is a proof
+      that two flats of a space of finite dimension are parallel if they have no common point. It must be wrong, for two
+      lines in a room can miss each other without being parallel. Which is the first line that does not follow?
+    lines:
+    - Let $P + U$ and $Q + W$ be flats with the directions $U$ and $W$ and without a common point. Let $V$ be the space
+      of all shifts.
+    - Then $Q - P$ is not in $U + W$.
+    - So $U + W$ is not all of $V$.
+    - So one of $U$ and $W$ contains the other.
+    - So the two flats are parallel.
+    answer: 3
+    explanation: 'If $U + W$ is not all of $V$, there is simply room outside of it. For two lines in a room with different
+      directions, $U + W$ is a plane, and neither of $U$ and $W$ contains the other. In a plane the step is right for two
+      lines: if neither of $U$ and $W$ contains the other, together they fill the plane. Each of the other lines does follow
+      from what stands before it.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenFlatsMeet.lean
+      declaration: Arche.Drills.Items.WhenFlatsMeet.disjoint_parallel
+      scope: Over every field and in every space the second and the third line follow, and the last line is the definition
+        of parallel. In three dimensions there are two lines for which the first three lines hold and the fourth fails.
+        Two lines with different directions span a plane of shifts, which is everything in a space of dimension 2 and not
+        in one of dimension 3.
+  - id: dev.geo.affine.meet.when-flats-meet/two-remainders
+    marks: {purpose: one-shift-decides, capability: apply, about: [geo.affine.meet, ring.crt.image], needs: [remainders],
+      world: integers, load: 2, belief: Two conditions on remainders can always be met together.}
+    form: choice
+    question: Let $r$ and $s$ be whole numbers. Which condition is necessary and sufficient for the existence of a whole
+      number $x$ such that $x - r$ is divisible by $10$ and $x - s$ is divisible by $15$?
+    options:
+    - There is always such an $x$.
+    - $r = s$
+    - $r - s$ is divisible by $5$.
+    - $r - s$ is divisible by $30$.
+    notes:
+    - Try $r = 0$ and $s = 1$.
+    - Try $r = 2$ and $s = 7$.
+    - ''
+    - Try $r = 2$ and $s = 7$.
+    answer: 2
+    explanation: 'Such an $x$ is a common element of $r + 10\mathbb{Z}$ and $s + 15\mathbb{Z}$. It exists exactly when $s
+      - r = 10m + 15n$ for some whole numbers $m$ and $n$. These sums are the multiples of $5$: each is divisible by $5$,
+      because $10$ and $15$ are, and $5 = 15 - 10$. For example $r = 2$ and $s = 7$ belong to $x = 22$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenFlatsMeet.lean
+      declaration: Arche.Drills.Items.WhenFlatsMeet.two_remainders
+      scope: For all integers r and s, such an x exists exactly when r - s is divisible by 5, and each of the other three
+        conditions fails to be equivalent, by the examples in the notes. The sums 10m + 15n are exactly the multiples of
+        5.
+  - id: dev.geo.affine.meet.when-flats-meet/plane-and-line
+    marks: {purpose: one-shift-decides, capability: apply, about: [geo.affine.meet], needs: [], world: R3, load: 1, belief: 'One
+        must know where the line starts and also where it is going, in all three coordinates.'}
+    form: choice
+    question: In the space of the points $(x, y, z)$ with real coordinates, let $E$ be the plane $z = 0$, and let $L$ be
+      the line through $(0, 0, 1)$ with the direction of $(a, b, c) \ne (0, 0, 0)$. Which condition is necessary and sufficient
+      for $L$ and $E$ to have a common point?
+    options:
+    - $c = -1$
+    - $c \ne 0$
+    - $a = b = 0$
+    - $(a, b) \ne (0, 0)$
+    notes:
+    - Try $c = 1$ and a negative $t$.
+    - ''
+    - Try the direction $(1, 0, -1)$.
+    - Try the direction $(1, 0, 0)$.
+    answer: 1
+    explanation: The points of $L$ are $(ta, tb, 1 + tc)$. One of them lies in $E$ exactly when $1 + tc = 0$ has a solution
+      $t$, that is, when $c \ne 0$. The shift $(0, 0, 1)$ from a point of $E$ to a point of $L$ must be made of a shift
+      in $E$ and a multiple of $(a, b, c)$. If $c = 0$, all these have the last entry $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenFlatsMeet.lean
+      declaration: Arche.Drills.Items.WhenFlatsMeet.plane_and_line
+      scope: For every direction (a, b, c) other than 0, the line and the plane have a common point exactly when c is not
+        0. Each of the other three conditions fails to be equivalent, by examples as in the notes. The shift (0, 0, 1) is
+        made of a shift in the plane and a multiple of (a, b, c) exactly when c is not 0.
+- name: room
+  title: How much room?
+  show: 2
+  place: after the pause on two planes in a room
+  note: '*Let the space be too small.* The join has to fit into the space. If the formula asks for more dimensions than
+    there are, something in your picture is impossible.'
+  items:
+  - id: dev.geo.affine.meet.when-flats-meet/which-spaces
+    marks: {purpose: room-for-two, capability: apply, about: [geo.affine.meet], needs: [], world: any, load: 2, belief: Four
+        dimensions are enough for two planes to miss each other in any way.}
+    form: choice
+    many: true
+    question: Two planes have no common point, and their directions have only the zero vector in common. In spaces of which
+      dimensions is this possible?
+    options:
+    - $3$
+    - $4$
+    - $5$
+    - $6$
+    notes:
+    - The smallest flat that contains both would not fit.
+    - Which shifts can be made of the two directions together?
+    - ''
+    - ''
+    answer:
+    - 2
+    - 3
+    explanation: The smallest flat that contains both has the dimension $2 + 2 - 0 + 1 = 5$. So there must be at least five
+      dimensions. In $\mathbb{R}^5$ take the points $(x, y, 0, 0, 0)$ and the points $(0, 0, z, w, 1)$. In a larger space
+      add zeros. In four dimensions the two directions fill the whole space, and then the planes meet.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenFlatsMeet.lean
+      declaration: Arche.Drills.Items.WhenFlatsMeet.which_spaces
+      scope: Over every field, two such planes exist in a space of finite dimension exactly when the dimension is at least
+        5, and the smallest flat around them has the dimension 5. In four dimensions the two directions fill the space and
+        the planes meet. The example of the explanation is checked in five dimensions.
+  - id: dev.geo.affine.meet.when-flats-meet/join-dimensions
+    marks: {purpose: room-for-two, capability: apply, about: [geo.affine.meet], needs: [], world: any, load: 2, belief: The
+        dimensions of two flats add up.}
+    form: numbers
+    question: Find the dimension of the smallest flat that contains the two given flats of a space with ten dimensions.
+    rows:
+    - two skew lines (no common point, not parallel)
+    - a plane and a line that meet in one point
+    - a flat of dimension $3$ and a plane that have no common point, and whose directions have only the zero vector in common
+    - two different parallel planes
+    answer:
+    - 3
+    - 3
+    - 6
+    - 3
+    explanation: Add the two dimensions and subtract the dimension of what the directions have in common. Add $1$ if there
+      is no common point. This gives $1 + 1 - 0 + 1 = 3$ and $2 + 1 - 0 = 3$. For the third pair $3 + 2 - 0 + 1 = 6$. For
+      two parallel planes the common direction has the dimension $2$, so $2 + 2 - 2 + 1 = 3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenFlatsMeet.lean
+      declaration: Arche.Drills.Items.WhenFlatsMeet.join_dimensions
+      scope: In every space of ten dimensions over every field, the smallest flat that contains the two flats has the dimension
+        3, 3, 6 and 3, for all pairs of the described kinds, and each kind occurs. The rule of the explanation is proved
+        for all flats of finite dimension.
+- name: equations
+  title: Count equations
+  show: 2
+  place: after "in one line"
+  note: '*One at a time.* Think of the equations as coming one after the other, and of the solutions that are left after
+    each. Everything that can happen has happened after one new equation.'
+  items:
+  - id: dev.geo.affine.meet.when-flats-meet/one-more-equation
+    marks: {purpose: what-an-equation-takes, capability: recognise, about: [geo.affine.equations, geo.affine.meet], needs: [],
+      world: Rn, load: 1, belief: One equation can leave a single point.}
+    form: choice
+    many: true
+    question: The solutions of a system of linear equations with real coefficients form a plane in $\mathbb{R}^5$. One more
+      linear equation is added. What can the solutions of the new system be?
+    options:
+    - the same plane
+    - a line
+    - a single point
+    - no point at all
+    - a flat of dimension $3$
+    notes:
+    - ''
+    - ''
+    - That would take two dimensions at once.
+    - ''
+    - Can a new condition add solutions?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: If the new equation is a consequence of the others, the plane stays. If it contradicts them, nothing is
+      left. Otherwise the plane loses one dimension and becomes a line. One equation never takes two dimensions, so a single
+      point cannot be left. And an additional condition never adds solutions.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenFlatsMeet.lean
+      declaration: Arche.Drills.Items.WhenFlatsMeet.one_more_equation
+      scope: For every system of real linear equations whose solutions form a plane in five dimensions, one more equation
+        leaves the same plane, a line or nothing. Each of the three happens for some new equation whose coefficients are
+        not all 0. A single point and a flat of dimension 3 never occur.
+  - id: dev.geo.affine.meet.when-flats-meet/equations-needed
+    marks: {purpose: what-an-equation-takes, capability: apply, about: [geo.affine.equations], needs: [], world: Rn, load: 1,
+      belief: 'A line is given by one equation, as in the plane.'}
+    form: numbers
+    question: What is the smallest number of linear equations whose solutions are exactly the given flat?
+    rows:
+    - a line in $\mathbb{R}^3$
+    - a line in $\mathbb{R}^5$
+    - a point in $\mathbb{R}^4$
+    - all of $\mathbb{R}^3$
+    answer:
+    - 2
+    - 4
+    - 4
+    - 0
+    explanation: A flat of dimension $d$ in $\mathbb{R}^n$ needs $n - d$ equations. For the line in $\mathbb{R}^3$ these
+      are two, and each of them describes a plane that contains the line. In $\mathbb{R}^5$ a line needs four. A point has
+      dimension $0$. The whole space needs no condition.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenFlatsMeet.lean
+      declaration: Arche.Drills.Items.WhenFlatsMeet.equations_needed
+      scope: The smallest numbers of equations are 2 for every line in three dimensions, 4 for every line in five, 4 for
+        every point in four, and 0 for the whole space, with real coefficients; in general it is n - d. If two equations
+        describe a line in three dimensions, each of them describes a plane that contains it.

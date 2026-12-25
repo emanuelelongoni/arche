@@ -1,0 +1,211 @@
+owner: dev.grp.foundations.exponent-two-abelian.which-rules
+piles:
+- name: one-pair-or-all
+  title: One pair or all pairs?
+  show: 1
+  place: after the rule for squares
+  note: '*For whom does the rule hold?* A rule for two particular elements says something about these two. A rule for all
+    elements says something about the group. Keep the two apart.'
+  items:
+  - id: dev.grp.foundations.exponent-two-abelian.which-rules/squares-of-one-pair
+    marks: {purpose: one-pair-or-all, capability: apply, about: [grp.foundations.square-law-abelian], needs: [], world: any,
+      load: 1, belief: A rule for one pair holds for all pairs.}
+    form: choice
+    many: true
+    question: For two particular elements $a$ and $b$ of a group it is known that $(ab)^2 = a^2b^2$. What follows, whatever
+      the group is?
+    options:
+    - $ab = ba$
+    - $(ab)^5 = a^5b^5$
+    - The group is abelian.
+    - $a^2$ is the identity.
+    notes:
+    - ''
+    - ''
+    - Take $a = b = e$ in any group.
+    - Try the integers under addition.
+    answer:
+    - 0
+    - 1
+    explanation: Cancel $a$ on the left and $b$ on the right in $abab = aabb$. This gives $ba = ab$, and then $(ab)^5 =
+      a^5b^5$. But nothing follows for other elements. In every group the equation holds for $a = b = e$, and there are
+      groups that are not abelian. And in the integers under addition it holds for all $a$ and $b$, but twice $1$ is not
+      $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichRules.lean
+      declaration: Arche.Drills.Items.WhichRules.squares_of_one_pair
+      scope: 'In every group, if the equation holds for two particular elements, then ab = ba and (ab)^5 = a^5 b^5. The
+        other two options are refuted by the examples given: a = b = e in the group of the permutations of three points,
+        and the integers under addition.'
+- name: where-it-breaks
+  title: Where does it break?
+  show: 2
+  place: after the triples
+  note: '*The same steps with a three.* The first lines of this argument look like the ones for squares. Say for each line
+    what it uses. If letters are cancelled, look on which side they stand.'
+  items:
+  - id: dev.grp.foundations.exponent-two-abelian.which-rules/cubes-and-a-wrong-step
+    marks: {purpose: find-the-fault, capability: explain, about: [grp.foundations.false-exponent-three-abelian], needs: [],
+      world: any, load: 2, belief: What works for squares works for cubes.}
+    form: fault
+    question: 'Someone claims: *if $x^3 = e$ for every $x$ in a group, then $ab = ba$ for all $a$ and $b$.* Which is the
+      first line that does not follow?'
+    lines:
+    - For every $x$ we have $x^{-1} = x^2$.
+    - So $(ab)^2 = (ab)^{-1} = b^{-1}a^{-1}$.
+    - And $b^{-1}a^{-1} = b^2a^2$, so $abab = bbaa$.
+    - Cancel the outer letters. This gives $ba = ab$.
+    answer: 3
+    explanation: 'The first three lines are right: $xx^2 = e$ says that $x^2$ is the inverse of $x$, and the inverse of
+      $ab$ is $b^{-1}a^{-1}$. But in $abab = bbaa$ the two sides begin with different letters, and they end with different
+      letters. So nothing can be cancelled. For the triples of residues modulo $3$ with $(x, y, z)(x'', y'', z'') = (x +
+      x'', y + y'', z + z'' + xy'')$ every third power is $e$, but $(1, 0, 0)$ and $(0, 1, 0)$ do not commute.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichRules.lean
+      declaration: Arche.Drills.Items.WhichRules.cubes_and_a_wrong_step
+      scope: 'The first three lines hold in every group in which every third power is e. The fourth does not follow and
+        the claim is false: in the group of the triples every third power is e, and (1, 0, 0) and (0, 1, 0) satisfy abab
+        = bbaa but do not commute.'
+  - id: dev.grp.foundations.exponent-two-abelian.which-rules/third-entries
+    marks: {purpose: calculate-with-triples, capability: apply, about: [grp.foundations.false-exponent-three-abelian], needs: [],
+      world: Z/n, load: 2, belief: The entries are added separately.}
+    form: numbers
+    question: Multiply triples of residues modulo $3$ by $(x, y, z)(x', y', z') = (x + x', y + y', z + z' + xy')$. What
+      is the third entry of the result, as $0$, $1$ or $2$?
+    rows:
+    - $(1, 2, 0)(2, 1, 1)$
+    - $(1, 1, 1)(1, 1, 1)$
+    - the inverse of $(1, 1, 0)$
+    - $(2, 1, 0)(1, 2, 0)$
+    answer:
+    - 2
+    - 0
+    - 1
+    - 1
+    explanation: In the first product it is $0 + 1 + 1 \cdot 1 = 2$. In the second it is $1 + 1 + 1 \cdot 1 = 3 = 0$. The
+      inverse of $(1, 1, 0)$ is $(2, 2, 1)$, for $(1, 1, 0)(2, 2, 1)$ has the third entry $0 + 1 + 1 \cdot 2 = 3 = 0$. In
+      the last product it is $2 \cdot 2 = 4 = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichRules.lean
+      declaration: Arche.Drills.Items.WhichRules.third_entries
+      scope: The third entry in each of the four rows, for the product of the question. The triples form a group with the
+        neutral element (0, 0, 0), and the inverse of (1, 1, 0) is (2, 2, 1).
+- name: safe-exponents
+  title: Which exponents are safe?
+  show: 1
+  place: after the exponents six and seven
+  note: '*Reduce the exponent first.* If all orders divide one number, only the remainder of the exponent counts. Two remainders
+    make the rule true at once, without any knowledge of the products.'
+  items:
+  - id: dev.grp.foundations.exponent-two-abelian.which-rules/all-orders-divide-four
+    marks: {purpose: which-exponents-are-safe, capability: apply, about: [grp.foundations.shifted-power-law], needs: [],
+      world: any, load: 2, belief: Only in abelian groups can one take powers factor by factor.}
+    form: choice
+    many: true
+    question: In a group with identity $e$ every element satisfies $x^4 = e$. The group need not be abelian. For which $n$
+      is it certain that $(ab)^n = a^nb^n$ for all $a$ and $b$?
+    options:
+    - $2$
+    - $4$
+    - $5$
+    - $7$
+    - $-3$
+    notes:
+    - What does $(ab)^2 = a^2b^2$ for all $a$ and $b$ say about the group?
+    - ''
+    - ''
+    - Write $x^7$ as a power with a small exponent.
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: If $n = 4q$, both sides are $e$. If $n = 4q + 1$, both sides are $ab$. This covers $4$, $5$ and $-3 = -4
+      + 1$. For $n = 2$ the rule would make the group abelian. For $n = 7$ we have $x^7 = x^8x^{-1} = x^{-1}$, and $(ab)^{-1}
+      = a^{-1}b^{-1}$ for all $a$ and $b$ would also make it abelian. But the group of the quaternions $\pm 1, \pm i, \pm
+      j, \pm k$ satisfies the assumption and is not abelian.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichRules.lean
+      declaration: Arche.Drills.Items.WhichRules.all_orders_divide_four
+      scope: In every group in which every fourth power is e, the rule holds for 4, 5 and -3, and for all 4q and 4q + 1.
+        There the rule for 2 or for 7 would make the group abelian. In the group of the eight quaternions every fourth power
+        is e, but it is not abelian, and both these rules fail.
+- name: two-powers-of-b
+  title: From two powers to one
+  show: 1
+  place: after three exponents
+  note: '*Which powers can be reached?* If $a$ commutes with two elements, it commutes with their products and inverses.
+    So one may add and subtract the exponents, as often as one likes.'
+  items:
+  - id: dev.grp.foundations.exponent-two-abelian.which-rules/least-power-that-commutes
+    marks: {purpose: commuting-with-powers, capability: apply, about: [grp.foundations.three-consecutive-powers], needs: [],
+      world: any, load: 2, belief: To commute with some powers of b says nothing about others.}
+    form: numbers
+    question: An element $a$ of a group commutes with $b^m$ and with $b^n$. What is the least $k \ge 1$ for which it is
+      then certain that $a$ commutes with $b^k$, whatever the group and the elements are?
+    rows:
+    - $m = 3$, $n = 5$
+    - $m = 6$, $n = 10$
+    - $m = 4$, $n = 8$
+    - $m = 9$, $n = 6$
+    answer:
+    - 1
+    - 2
+    - 4
+    - 3
+    explanation: By adding and subtracting the exponents one reaches every multiple of $\gcd(m, n)$, for instance $1 = 2
+      \cdot 3 - 5$ and $2 = 2 \cdot 6 - 10$. A smaller positive exponent is not certain. Let $d = \gcd(m, n) > 1$, and take
+      permutations of $1, \dots, d + 1$. Let $b$ send $1 \to 2 \to \cdots \to d \to 1$ and leave $d + 1$ where it is. Then
+      $b^m = b^n = e$. If $a$ exchanges $1$ and $d + 1$ and nothing else, it commutes with $b^k$ only if $b^k$ leaves $1$
+      where it is, and this does not happen for $1 \le k < d$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichRules.lean
+      declaration: Arche.Drills.Items.WhichRules.least_power_that_commutes
+      scope: The least k in each of the four rows, over all groups and all elements a and b. In general, for m and n at
+        least 1, it is certain that a commutes with b^k exactly when gcd(m, n) divides k. The example with permutations
+        of the explanation is proved for every d > 1.
+- name: sizes
+  title: Which sizes are possible?
+  show: 1
+  place: after the groups with two to the power k elements
+  note: '*From a subgroup to the next.* Take a subgroup and one element outside it. How large is the smallest subgroup that
+    contains both? Begin with the identity alone, and see which numbers are reached.'
+  items:
+  - id: dev.grp.foundations.exponent-two-abelian.which-rules/sizes-with-trivial-squares
+    marks: {purpose: sizes-with-trivial-squares, capability: recognise, about: [grp.foundations.exponent-two-order], needs: [],
+      world: any, load: 2, belief: Every even number is possible.}
+    form: choice
+    many: true
+    question: In a finite group with identity $e$ every element satisfies $xx = e$. Which numbers of elements are possible?
+    options:
+    - $1$
+    - $6$
+    - $8$
+    - $12$
+    - $16$
+    notes:
+    - ''
+    - Take a subgroup with four elements and one element outside it. How large is the subgroup that they generate?
+    - ''
+    - Take a subgroup with eight elements and one element outside it. How large is the subgroup that they generate?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'The group is abelian. If $H$ is a subgroup and $a$ lies outside it, then $H$ and the elements $ah$ with
+      $h$ in $H$ together form a subgroup twice as large. So the number of elements is a power of $2$. Each power $2^k$
+      occurs: take the sequences of $k$ zeros and ones, and add them place by place modulo $2$. For $k = 0$ this is the
+      group with one element. The numbers $6$ and $12$ are divisible by $3$, so they are not powers of $2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichRules.lean
+      declaration: Arche.Drills.Items.WhichRules.sizes_with_trivial_squares
+      scope: Groups of this kind with 1, 8 and 16 elements exist, and none has 6 or 12. The possible numbers are exactly
+        the powers of 2, and the sequences of k zeros and ones give 2^k. In such a group a subgroup and one new element
+        generate a subgroup twice as large.

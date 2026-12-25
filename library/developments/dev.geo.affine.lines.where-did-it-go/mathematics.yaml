@@ -1,0 +1,160 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening to "Where is the square root of two?"
+  claim: >-
+    Let f be a bijection of the real plane that sends every line onto a line, A = (0,0), B = (1,0), C = (0,1), with images A', B', C'. Then A', B', C' are not on
+    one line, and f(x, y) = A' + x(B' - A') + y(C' - A') for all real x, y. In particular f(1,1) = B' + C' - A', f(2,0) = A' + 2(B' - A'), f(1/2,0) is the midpoint
+    of A' and B', f(sqrt 2, 0) = A' + sqrt 2 (B' - A'). Conversely every map of this form with A', B', C' not on one line is such a bijection. f is continuous.
+  lean:
+    path: lean/Arche/Developments/WhereDidItGo/Claim1.lean
+    declaration: Arche.Developments.WhereDidItGo.Claim1.certificate
+    scope: All parts of the claim, for the real plane as the set of pairs of real numbers. A line is a set P + Kv with v not 0, and the image of every line has to
+      be a whole line. The proof is that of the page, through the certificates of m3 and m4.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Parallels, although nobody promised them", with the figures "going" and "same"'
+  claim: >-
+    For a bijection f between affine planes over a field that sends lines onto lines, parallel lines go to parallel lines (by the argument of the page: no common
+    point). The constructions of the figure: the parallel to BC through D = (1,1) meets AB in (2,0); the diagonals AD and BC cross in M = (1/2,1/2); the parallel
+    to AC through M meets AB in (1/2,0). For independent v, w and x not 0 the line through A + xv and A + xw is parallel to that through A + v and A + w; and conversely,
+    if A + xv and A + yw (x not 0) lie on a parallel to it, then x = y.
+  lean:
+    path: lean/Arche/Developments/WhereDidItGo/Claim2.lean
+    declaration: Arche.Developments.WhereDidItGo.Claim2.certificate
+    scope: All parts of the claim. That parallel lines go to parallel lines is proved for a bijection between any two affine planes, also over two different fields
+      and over the field with two elements; the certificate also proves that two lines of a plane are parallel exactly if they are equal or have no common point.
+      The point (2,0) of the figure is found over every field, the points (1/2,1/2) and (1/2,0) over every field in which 2 is not 0. The two statements on ratios
+      hold in every affine space, and the converse is proved without the assumption that x is not 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"One rule for all directions"'
+  claim: >-
+    For a bijection f of K^2 (K any field) that sends lines onto lines, g(v) = f(A + v) - f(A): g(v + w) = g(v) + g(w) for all v, w; there is one map sigma: K ->
+    K with g(xv) = sigma(x) g(v) for all x and v, it is a bijection, and it respects sums and products, sigma(1) = 1. This includes the field with two elements.
+  lean:
+    path: lean/Arche/Developments/WhereDidItGo/Claim3.lean
+    declaration: Arche.Developments.WhereDidItGo.Claim3.certificate
+    scope: All parts of the claim, over every field, the field with two elements included. The certificate also proves that there is only one such map sigma.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Where is the square root of two?"'
+  claim: >-
+    An automorphism sigma of the field of real numbers fixes every rational number; sigma(sqrt 2)^2 = 2; sigma sends positive numbers to positive numbers since each
+    is a square of a nonzero number, so it respects the order; it is the identity (follow the argument of the page with a rational number between a and sigma(a)).
+  lean:
+    path: lean/Arche/Developments/WhereDidItGo/Claim4.lean
+    declaration: Arche.Developments.WhereDidItGo.Claim4.certificate
+    scope: All parts of the claim. An automorphism is taken, as on the page, as a bijection that respects sums and products; that it fixes 0 and 1 is proved. In addition,
+      sigma(sqrt 2) = sqrt 2, and the positive numbers are exactly the squares of the numbers different from 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Numbers that can move"'
+  claim: >-
+    Let F be the set of all real numbers a + b sqrt 2, a, b rational. F is a field, every element has exactly one such form, sqrt 2 is not a square in F, sigma(a
+    + b sqrt 2) = a - b sqrt 2 is a bijection that respects sums and products. The map (x, y) -> (sigma x, sigma y) of F^2 is a bijection that sends lines onto lines
+    (y = mx + c to y = sigma(m) x + sigma(c), and x = c to x = sigma(c)), fixes all points with rational coordinates, sends (sqrt 2, 0) to (-sqrt 2, 0), and is not
+    affine. sigma((sqrt 2 - 1)^n) = (-sqrt 2 - 1)^n, the first tends to 0 and the absolute value of the second to infinity. The same map with complex conjugation
+    on C^2 is a bijection that sends complex lines onto complex lines and is not affine.
+  lean:
+    path: lean/Arche/Developments/WhereDidItGo/Claim5.lean
+    declaration: Arche.Developments.WhereDidItGo.Claim5.certificate
+    scope: All parts of the claim. The certificate also proves that the lines of the plane over F are exactly the sets y = mx + c and x = c, so that the two formulas
+      for the images cover every line. Not affine means that there is no map L, linear over F (over the complex numbers in the last part), with f(P + v) = f(P) +
+      L(v).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Why more than two numbers?", with the pause'
+  claim: >-
+    In an affine space of any dimension over a field K with more than two elements let l and m be different parallel lines, P on l, Q on m, R on m, R different from
+    Q. There is a line through R that meets l and the line PQ in two different points; if f is a bijection to an affine space that sends lines onto lines, f(R) lies
+    in the plane spanned by f(l) and f(Q), so f(l) and f(m) are parallel. In the plane of l and m the three lines m, RP and the parallel to PQ through R are different,
+    none of them meets l and PQ in two different points, and every other line through R does. In a plane over a field with q elements there are q + 1 lines through
+    each point. Over the field with two elements a line has exactly two points, any two points form a line, every bijection sends lines to lines; in dimension 3 exchanging
+    two points and fixing the six others is not affine (among the six fixed points four do not lie in one plane, and an affine map that fixes these four fixes everything);
+    in dimension 2 all 24 bijections are affine.
+  lean:
+    path: lean/Arche/Developments/WhereDidItGo/Claim6.lean
+    declaration: Arche.Developments.WhereDidItGo.Claim6.certificate
+    scope: All parts of the claim. The first two sentences hold in every dimension over every field with more than two elements, and the target may be an affine space
+      over another field. The sentence on the three lines through R is proved over every field, also the one with two elements. Over the field with two elements,
+      taken as the integers modulo 2, the last statements hold for every affine space of dimension 3 and every pair of exchanged points, and for every affine space
+      of dimension 2. In dimension 3 the certificate also proves that among the six fixed points there are four that do not lie in one plane, and that an affine map
+      of the space to itself that fixes these four fixes every point.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The exercise "Sums in one direction"
+  claim: >-
+    Let V, W be vector spaces, dim V at least 2 (possibly infinite), g: V -> W any map with g(0) = 0 and g(v + w) = g(v) + g(w) for linearly independent v, w. Then
+    g(v + w) = g(v) + g(w) for all v, w.
+  lean:
+    path: lean/Arche/Developments/WhereDidItGo/Claim7.lean
+    declaration: Arche.Developments.WhereDidItGo.Claim7.certificate
+    scope: All parts of the claim, over every field and for every dimension of V from 2 on, infinite ones included. Of W only the addition is used, so W may be any
+      abelian group.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem "Only one line"
+  claim: >-
+    x -> x^3 is a bijection of R and not of the form ax + b. A function f: R -> R that is strictly increasing and respects midpoints, f((x+y)/2) = (f(x)+f(y))/2,
+    is of the form ax + b with a > 0 (bijectivity is not needed).
+  lean:
+    path: lean/Arche/Developments/WhereDidItGo/Claim8.lean
+    declaration: Arche.Developments.WhereDidItGo.Claim8.certificate
+    scope: All parts of the claim. Bijectivity of f is not assumed in the second sentence.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problem "Two observers"
+  claim: >-
+    Let F: R^2 -> R^2, (t, x) -> (t', x') be a bijection that sends every line onto a line, F(0,0) = (0,0), F sends the line x = t onto x' = t' and x = -t onto x'
+    = -t'. Then there are a, b nonzero with t' + x' = a(t + x) and t' - x' = b(t - x) for all (t, x). t'^2 - x'^2 = t^2 - x^2 for all (t, x) iff ab = 1. If ab = 1
+    and a > 0, then x' = 0 iff x = ((1 - a^2)/(1 + a^2)) t, and this number lies strictly between -1 and 1.
+  lean:
+    path: lean/Arche/Developments/WhereDidItGo/Claim9.lean
+    declaration: Arche.Developments.WhereDidItGo.Claim9.certificate
+    scope: All parts of the claim. That F is affine is taken from the certificate of geo.affine.lines and the fact that the real numbers have only one automorphism.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

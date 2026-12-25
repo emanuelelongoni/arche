@@ -1,0 +1,58 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: digits
+  title: One digit a day
+  question: |-
+    A machine prints zeros and ones for ever, one digit a day. You do not know how it works. Let $M$ be the set of all infinite sequences of zeros and ones. A property of sequences can be *confirmed* if, whenever a sequence has it, there is a day after which you know this from the digits printed so far. It can be *refuted* if, whenever a sequence lacks it, there is such a day.
+
+    1. Sort these properties. Which can be confirmed, which can be refuted, which both, and which neither?
+        - A $1$ occurs.
+        - There are no two ones in a row.
+        - The tenth digit is $0$.
+        - From some place on there are only zeros.
+        - The digits, read as $0.d_1d_2d_3\dots$ in base two, give a number greater than $\tfrac13$.
+    2. Show that the sets of sequences whose property can be confirmed are the open sets of a topology on $M$. Does a distance give the same open sets? Is there a countable list from which all of them are made? Can two sequences always be told apart?
+    3. A second machine reads the digits of the first and prints its own. It may wait as long as it likes before it prints, but what is printed stays. So each printed digit depends on finitely many digits that it has read. Compare this with the continuous maps $M \to M$. Is there a task that no such machine can do, whatever program is in it?
+    4. Leave the machines. Choose something from which you learn by finitely many observations at a time: an experiment, a text, a game. Say what the points are and what can be confirmed. Do the axioms of a topology hold? If one fails, say which, and what that tells you.
+  good:
+    - "For each property that cannot be confirmed there is a sequence that has it and gives no such day."
+    - "The second part names the open sets, and does not only say that there is a topology."
+    - "The third part gives a task and a proof that it cannot be done, and not only a machine that fails."
+    - "The example of the last part could have failed: there is a reason for each axiom."
+  note: |-
+    If nothing in your first list can be neither confirmed nor refuted, look once more at the property that speaks of all digits from some place on.
+  why: |-
+    *Two subjects, one idea.* What a program can tell you after finitely many steps, and what an open set says about a point, are descriptions of the same situation. The difference between them is worth finding too.
+- id: table
+  title: A table with empty boxes
+  question: |-
+    This inquiry has asked four things of a space.
+
+    - Can any two points be put into disjoint open sets?
+    - Has each point a countable list of open sets around it that suffices there?
+    - Is there one countable list of open sets from which all open sets are made?
+    - Do the limits of sequences determine the open sets? That is: if a set contains every limit of every sequence of its points, is its complement open?
+
+    1. Fill in the four answers for these topologies on the real numbers: the usual one; all sets open; only $\varnothing$ and the whole open; the sets that leave out finitely many numbers, and $\varnothing$; the sets that leave out countably many numbers, and $\varnothing$.
+    2. Which answers force others? Draw the arrows that you can prove.
+    3. Four questions with yes or no have sixteen patterns. Which of them does your table show? For the others, find a space, or show that there is none, or say that you do not know.
+    4. Add a question of your own that you find more telling than one of the four, and defend the exchange.
+  good:
+    - "Each arrow has a proof, and each missing arrow a space that shows that it is missing."
+    - "Spaces are chosen as small as the pattern allows."
+    - "The patterns that remain open are listed as open."
+  note: |-
+    Two of the five topologies have the same convergent sequences with the same limits, and different open sets. If your table does not show which, look at the sequences that converge when a set may leave out countably many numbers.
+  why: |-
+    *An empty box is a question.* Much of topology was found by asking which combinations occur. A table shows at a glance what a list of theorems hides.
+- id: without
+  title: Explain it without a distance
+  question: |-
+    Someone knows what it means that a sequence of numbers converges, with $\varepsilon$ and $n$. Write one page after which they see why one would want to speak of open sets instead. Begin with something that they can try, and not with the axioms.
+
+    Then write three lines to yourself: what did you leave out, which example carried the page, and what would a doubter still say?
+  good:
+    - "There is something that open sets do and the distance does not, and the page shows it."
+    - "No word stands there that the reader cannot know."
+    - "The doubter's objection is a good one."
+  why: |-
+    *The reader who doubts is right to doubt.* A new language has to pay for itself. If you can say with what, you have understood it.

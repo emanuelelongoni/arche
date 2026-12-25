@@ -1,0 +1,196 @@
+owner: dev.top.nearness.base-criterion.a-few-sets
+piles:
+- name: remainders
+  title: Seen through remainders
+  show: 1
+  place: after "the factorials converge to 0"
+  note: '*One divisor at a time.* Fix a small divisor and watch the remainders. If even one divisor spoils it, the sequence
+    is lost. If you find none, look for a reason that covers all.'
+  items:
+  - id: dev.top.nearness.base-criterion.a-few-sets/which-tend-to-zero
+    marks: {purpose: limits-by-remainders, capability: recognise, about: [top.nearness.eg-progressions], needs: [], world: integers,
+      load: 2, belief: Numbers with many divisors tend to 0 by remainders.}
+    form: choice
+    many: true
+    question: Say that a sequence of integers tends to $0$ *by remainders* if for every whole number $d \ge 1$ all its terms
+      are multiples of $d$ from some place on. Which of these sequences do, for $n = 1, 2, 3, \dots$?
+    options:
+    - $n!$
+    - $2^n$
+    - the least common multiple of $1, 2, \dots, n$
+    - the product of the first $n$ prime numbers
+    - $n! + 1$
+    notes:
+    - ''
+    - Try $d = 3$.
+    - ''
+    - Try $d = 4$.
+    - Try $d = 2$.
+    answer:
+    - 0
+    - 2
+    explanation: The factorial $n!$ is a multiple of $d$ for all $n \ge d$, and so is the least common multiple of $1, \dots,
+      n$. The numbers $2^n$ are never multiples of $3$. The product of different primes is never a multiple of $4$. And
+      $n! + 1$ leaves the remainder $1$ when divided by $2$, for all $n \ge 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FewSets.lean
+      declaration: Arche.Drills.Items.FewSets.which_tend_to_zero
+      scope: The first and the third sequence tend to 0 by remainders, and the other three do not. The reasons of the explanation
+        are proved for all n, that on products for every product of different primes. It is also proved that a sequence
+        tends to 0 by remainders exactly if it converges to 0 in the topology of the progressions.
+- name: bases
+  title: Room in the middle?
+  show: 2
+  place: after the proof of the criterion
+  note: '*Let two members meet.* See that every point lies in a member. Then choose two that overlap as little as possible.
+    Take a point of the overlap and look for a member around it that stays inside.'
+  items:
+  - id: dev.top.nearness.base-criterion.a-few-sets/which-are-bases
+    marks: {purpose: recognise-a-base, capability: recognise, about: [top.nearness.base-criterion], needs: [plane-vectors],
+      world: several, load: 3, belief: 'If the members cover the space, their unions form a topology.'}
+    form: choice
+    many: true
+    question: For which of these families of sets are the unions of members (the empty set is the union of no members) the
+      open sets of a topology on the space named?
+    options:
+    - 'on the real line: all sets of the form $a \le x < b$ with $a < b$'
+    - 'on the real line: all sets of the form $x > a$'
+    - 'on the real line: all sets of the form $a \le x \le b$ with $a < b$'
+    - 'on the real line: all sets of the form $a < x < a + 1$'
+    - 'in the plane: all discs without their rim'
+    notes:
+    - ''
+    - ''
+    - Let two of them meet in one point.
+    - How long is the intersection of two of them?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: Half-open intervals meet in a half-open interval or not at all. Two rays meet in the shorter one. The intervals
+      from $0$ to $1$ and from $1$ to $2$ with their ends meet in the point $1$ only, and no member fits in there. Two intervals
+      of length $1$ can meet in a shorter one. Two open discs meet in a set that has a small disc around each of its points.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FewSets.lean
+      declaration: Arche.Drills.Items.FewSets.which_are_bases
+      scope: 'For the first, the second and the last family the unions of members, with the empty set, are the open sets
+        of a topology, and for the other two they are not. The reasons of the explanation are proved: how two half-open
+        intervals and two rays meet, that no member fits into the point 1 or into the interval from 1/2 to 1, and that a
+        common point of two discs has a disc around it in both.'
+  - id: dev.top.nearness.base-criterion.a-few-sets/limits-from-a-base
+    marks: {purpose: limits-by-a-base, capability: apply, about: [top.base.lists], needs: [], world: real line, load: 2,
+      belief: A sequence that converges on the line still converges if one has more open sets.}
+    form: choice
+    many: true
+    question: On the real numbers let a set be open if with each of its points $x$ it contains all $y$ with $x \le y < x
+      + r$, for some $r > 0$. Which sequences converge to $0$ in this topology, for $n = 1, 2, 3, \dots$?
+    options:
+    - $\tfrac1n$
+    - $-\tfrac1n$
+    - $\tfrac{(-1)^n}n$
+    - $0, 1, 0, \tfrac12, 0, \tfrac13, 0, \dots$
+    - $1 - \tfrac1n$
+    notes:
+    - ''
+    - Are these numbers in the set of all $y$ with $0 \le y < 1$?
+    - On which side of $0$ are the terms?
+    - ''
+    - Which numbers are near $0$ on the right?
+    answer:
+    - 0
+    - 3
+    explanation: Every open set around $0$ contains all $y$ with $0 \le y < r$, for some $r > 0$. So $\tfrac1n$ and the
+      sequence $0, 1, 0, \tfrac12, 0, \tfrac13, \dots$ converge to $0$. The set of all $y$ with $0 \le y < 1$ is open. It
+      contains no $-\tfrac1n$, and only every second one of the numbers $\tfrac{(-1)^n}n$. And the set of all $y$ with $0
+      \le y < \tfrac12$ is open and contains $1 - \tfrac1n$ only for $n = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FewSets.lean
+      declaration: Arche.Drills.Items.FewSets.limits_from_a_base
+      scope: In the topology of the question the first and the fourth sequence converge to 0, and the other three do not.
+        It is proved which terms of the second and the third lie in the open set of all y with 0 <= y < 1, and that the
+        last sequence converges to 1 in the usual sense.
+- name: primes
+  title: Three primes only
+  show: 1
+  place: after the unfolding of the proof
+  note: '*Put a small case in.* Let only three primes exist and follow the proof. What it finds are numbers that avoid all
+    three, and it finds a whole progression of them.'
+  items:
+  - id: dev.top.nearness.base-criterion.a-few-sets/avoid-three-primes
+    marks: {purpose: the-topology-computes, capability: apply, about: [nt.primes.infinite.proof-topology-on-the-integers],
+      needs: [], world: integers, load: 2, belief: The proof only says that something exists.}
+    form: numbers
+    question: Let $V$ be the set of all integers that are not multiples of $2$, of $3$ or of $5$.
+    rows:
+    - The smallest $d \ge 1$ such that $V$ contains $1 + kd$ for all integers $k$
+    - The smallest number greater than $1$ in $V$
+    - The number of elements of $V$ from $1$ to $30$
+    answer:
+    - 30
+    - 7
+    - 8
+    explanation: 'If all $1 + kd$ are in $V$, then $d$ is a multiple of $2$: otherwise $1 + d$ or $1$ would be even, and
+      $1$ is not, so $1 + d$ would be. In the same way $d$ is a multiple of $3$ and of $5$, since otherwise the numbers
+      $1 + kd$ leave every remainder when divided by $3$, or by $5$, also the remainder $0$. So $d = 30$ is the smallest.
+      The numbers $2, \dots, 6$ are multiples of $2$, $3$ or $5$, and $7$ is not. From $1$ to $30$ the set contains $1,
+      7, 11, 13, 17, 19, 23, 29$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FewSets.lean
+      declaration: Arche.Drills.Items.FewSets.avoid_three_primes
+      scope: The three numbers are 30, 7 and 8. V contains 1 + kd for all integers k exactly if d is a multiple of 30. If
+        a prime p does not divide d, then the numbers 1 + kd take every remainder modulo p. The eight elements from 1 to
+        30 are those of the explanation.
+- name: subbase
+  title: Generated
+  show: 2
+  place: after the note on functions with real values
+  note: '*First intersections, then unions.* Write down all intersections of finitely many of the sets, and the whole. Then
+    all unions of these, and the empty set.'
+  items:
+  - id: dev.top.nearness.base-criterion.a-few-sets/count-generated
+    marks: {purpose: generate-a-topology, capability: apply, about: [top.nearness.generated], needs: [], world: finite space,
+      load: 2, belief: The unions of the given sets are all open sets.}
+    form: numbers
+    question: On the set $X = \lbrace 1, 2, 3 \rbrace$ take the topology with the fewest open sets in which the sets named
+      below are open. How many open sets has it, with $\varnothing$ and $X$ included?
+    rows:
+    - $\lbrace 1, 2 \rbrace$ and $\lbrace 2, 3 \rbrace$
+    - $\lbrace 1, 2 \rbrace$, $\lbrace 2, 3 \rbrace$ and $\lbrace 1, 3 \rbrace$
+    - no set at all
+    answer:
+    - 5
+    - 8
+    - 2
+    explanation: For the first the intersection $\lbrace 2 \rbrace$ is added, and the open sets are $\varnothing$, $\lbrace
+      2 \rbrace$, $\lbrace 1, 2 \rbrace$, $\lbrace 2, 3 \rbrace$ and $X$. In the second case all three sets with one point
+      are intersections, so every subset is open. If nothing is asked, only $\varnothing$ and $X$ are open.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FewSets.lean
+      declaration: Arche.Drills.Items.FewSets.count_generated
+      scope: The three numbers are 5, 8 and 2, and the open sets are those of the explanation. The topology with the fewest
+        open sets is defined as the one whose open sets are open in every topology in which the named sets are open. It
+        is proved that there is exactly one, and that no other topology of this kind has a smaller number of open sets.
+  - id: dev.top.nearness.base-criterion.a-few-sets/half-a-test
+    marks: {purpose: test-on-generators, capability: explain, about: [top.nearness.generated], needs: [], world: real line,
+      load: 2, belief: One kind of ray is enough to test continuity.}
+    form: yesno
+    question: 'A function $f$ from the real line to the real line has this property: for every number $a$ the set of all
+      $x$ with $f(x) > a$ is open. Must $f$ be continuous?'
+    answer: false
+    explanation: Let $f(x) = 1$ for $x > 0$ and $f(x) = 0$ for $x \le 0$. The set of all $x$ with $f(x) > a$ is the whole
+      line if $a < 0$, the set of all $x > 0$ if $0 \le a < 1$, and empty if $a \ge 1$. All of these are open, but $f$ jumps
+      at $0$. The rays to the right alone do not generate the usual topology. One also has to look at the sets where $f(x)
+      < b$, and here the set where $f(x) < 1$ is not open.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FewSets.lean
+      declaration: Arche.Drills.Items.FewSets.half_a_test
+      scope: The answer is no. For the function of the explanation the sets where f(x) > a are computed for every a, and
+        they are open. The function is not continuous at 0, the set where f(x) < 1 is not open, and the rays to the right
+        do not generate the usual topology.

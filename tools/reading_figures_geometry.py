@@ -449,3 +449,73 @@ with Fig("lift", 190) as f:
     for t, s in ((first, ""), (second, "′")):
         for p, n, d in zip(t, ("_A_", "_B_", "_C_"), ((-14, 0), (14, 16 if s else -9), (18, 0))):
             f.dot(*p, "a", 3.6); label(f, p, n + s + ("₁" if n == "_C_" else ""), d[0], d[1] + 4)
+
+
+# ---------------------------------------------------------------- where do the numbers of a plane come from?
+page("dev.geo.affine.coordinates.nine-players")
+
+
+def through(f, p, q, before=.18, after=.18, k="h"):
+    f.line(*mix((1 + before, p), (-before, q)), *mix((1 + after, q), (-after, p)), k)
+
+
+# The fourth corner of a parallelogram.
+with Fig("corner", 134) as f:
+    A, B, D = (56, 104), (160, 104), (86, 36)
+    E = mix((1, B), (1, D), (-1, A))
+    through(f, A, B, .3, .3); through(f, D, E, .3, .3); through(f, A, D, .3, .3); through(f, B, E, .3, .3)
+    f.arrow(*A, *B); f.arrow(*D, *E)
+    for p, s, d, k in ((A, "_A_", (-6, 20), "a"), (B, "_B_", (10, 20), "a"), (D, "_D_", (-13, -7), "a"), (E, "_E_", (14, -7), "c")):
+        f.dot(*p, k); label(f, p, s, *d)
+
+# The two figures of Desargues: three parallels, and three lines through a point.
+with Fig("prism", 178) as f:
+    ys, T = (34, 76, 118), [(14, 34), (36, 76), (10, 118)]
+    U = [(p[0] + 66, p[1]) for p in T]
+    for y in ys:
+        f.line(2, y, 112, y, "h")
+    O = (134, 146)
+    V = [(158, 82), (188, 100), (180, 134)]
+    W = [mix((1 - 1.8, O), (1.8, p)) for p in V]
+    for p in W:
+        f.line(*O, *mix((-.12, O), (1.12, p)), "h")
+    f.dot(*O, "b"); label(f, O, "_O_", -4, 19)
+    for S, S2 in ((T, U), (V, W)):
+        for R, m in ((S, ""), (S2, "′")):
+            f.line(*R[0], *R[1]); f.line(*R[0], *R[2])
+            dashed(f, R[1], R[2])
+            for p in R:
+                f.dot(*p, "a", 3.6)
+    f.text(56, 170, "parallel lines", size=13); f.text(192, 170, "lines through _O_", size=13)
+
+# The nine players on the four evenings. Players with the same mark share a table.
+with Fig("grid", 236) as f:
+    names = "ABCDEFGHI"
+    rules = (("Monday", lambda x, y: y), ("Tuesday", lambda x, y: x), ("Wednesday", lambda x, y: (y - x) % 3), ("Thursday", lambda x, y: (y - 2 * x) % 3))
+    tables = {"Monday": "ABC DEF GHI", "Tuesday": "ADG BEH CFI", "Wednesday": "AEI BFG CDH", "Thursday": "AFH BDI CEG"}
+    for i, (day, rule) in enumerate(rules):
+        x0, y0 = 30 + 128 * (i % 2), 78 + 118 * (i // 2)
+        got = {}
+        for n, s in enumerate(names):
+            x, y = n % 3, n // 3
+            got.setdefault(rule(x, y), []).append(s)
+            f.dot(x0 + 32 * x, y0 - 30 * y, "abc"[rule(x, y)], 5)
+            f.text(x0 + 32 * x + 13, y0 - 30 * y + 5, f"_{s}_", size=13)
+        assert sorted("".join(t) for t in got.values()) == sorted(tables[day].split())
+        f.text(x0 + 32, y0 + 26, day, size=13)
+
+# The figure of Pappus.
+with Fig("pappus", 178) as f:
+    O, u, v = (18, 128), (1, -.02), (.8, -.6)
+    at = lambda w, t: (O[0] + t * w[0], O[1] + t * w[1])
+    a, h, k, c1 = 74, 1.55, 1.75, 62
+    A, B, C = at(u, a), at(u, a * h), at(u, a * h * k)
+    C1, B1, A1 = at(v, c1), at(v, c1 * k), at(v, c1 * k * h)
+    f.line(*O, 250, O[1] - .02 * 232, "h"); f.line(*O, *at(v, c1 * k * h * 1.1), "h")
+    f.line(*A, *B1); f.line(*B, *A1); f.line(*B, *C1); f.line(*C, *B1)
+    dashed(f, A, C1); dashed(f, C, A1)
+    f.dot(*O, "b"); label(f, O, "_O_", -4, 20)
+    for p, s in ((A, "_A_"), (B, "_B_"), (C, "_C_")):
+        f.dot(*p); label(f, p, s, 0, 20)
+    for p, s in ((A1, "_A_′"), (B1, "_B_′"), (C1, "_C_′")):
+        f.dot(*p); label(f, p, s, -12, -7)

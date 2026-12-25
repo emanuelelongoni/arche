@@ -281,3 +281,113 @@ with Fig("pairs", 200) as f:
         f.dot(*p, "a" if x in (1, 10) else "c", 4.8)
         u, v = ray(128, 100, x, 11, 91)
         f.text(u, v + 4, str(x), size=12)
+
+
+# ------------------------------------------------- what do the quotients in Euclid's algorithm know?
+into("dev.nt.digits.euclid.what-euclid-writes-down")
+
+
+def squares(f, a, b, X, Y, s, label=26, first="wash"):
+    """Cut the rectangle of a by b into squares, as large as possible each time. Returns how many of each size."""
+    x, y, w, h, counts = X, Y, a, b, []
+    while w and h:
+        side, n = min(w, h), max(w, h) // min(w, h)
+        for i in range(n):
+            u, v = (x + i * side * s, y) if w >= h else (x, y + i * side * s)
+            f.raw(f'<rect class="{first if len(counts) % 2 == 0 else "h"}" x="{n1(u)}" y="{n1(v)}" width="{n1(side * s)}" height="{n1(side * s)}"/>')
+            f.raw(f'<rect class="l" fill="none" x="{n1(u)}" y="{n1(v)}" width="{n1(side * s)}" height="{n1(side * s)}"/>')
+            if side * s > label:
+                f.text(u + side * s / 2, v + side * s / 2 + 4, str(side), size=None if side * s > 60 else 11.5)
+        counts.append(n)
+        x, y, w, h = (x + n * side * s, y, w - n * side, h) if w >= h else (x, y + n * side * s, w, h - n * side)
+    return counts
+
+
+with Fig("sheet", 342) as f:
+    s = 240 / 297
+    assert squares(f, 297, 210, 5, 8, s) == [1, 2, 2, 2, 2, 2]
+    assert squares(f, 15, 36, 185, 192, 4, 14) == [2, 2, 2]  # the corner of 15 by 36, five times as large
+    for x, u in ((282, 185), (297, 245)):
+        f.line(5 + x * s, 8 + 210 * s, u, 192, "l")
+
+with Fig("names", 92) as f:
+    for y, k in ((8, 7), (54, 6)):
+        for i in range(7):
+            f.raw(f'<rect class="{"wash" if i < k else "h"}" x="{8 + 30 * i}" y="{y}" width="30" height="30"/>')
+            f.raw(f'<rect class="l" fill="none" x="{8 + 30 * i}" y="{y}" width="30" height="30"/>')
+        f.text(236, y + 20, "7" if k == 7 else "6, 1")
+
+with Fig("back", 176) as f:
+    s = 240 / 51
+    assert squares(f, 51, 22, 5, 8, s, 22) == [2, 3, 7]
+    assert squares(f, 51, 7, 5, 134, s, 22) == [7, 3, 2]
+
+with Fig("strip", 152) as f:
+    for y, tiles, total in ((8, (("a",), ("b",), ("c",)), "_abc_"), (56, (None, ("c",)), "_c_"), (104, (("a",), None), "_a_")):
+        x = 14
+        for t in tiles:
+            w = 48 if t else 96
+            f.box(x + 2, y + 2, w - 4, 36, "wash", r=5)
+            f.raw(f'<rect class="l" fill="none" x="{x + 2}" y="{y + 2}" width="{w - 4}" height="36" rx="5"/>')
+            if t:
+                f.text(x + 24, y + 25, f"_{t[0]}_")
+            x += w
+        assert x == 14 + 3 * 48
+        f.text(206, y + 25, total)
+
+
+# ------------------------------------------------- how can every number be given a name in whole numbers?
+into("dev.nt.approx.convergents.name-for-every-number")
+ROOT2 = math.sqrt(2)
+
+with Fig("forever", 190) as f:
+    x, y, w, h, i = 5.0, 8.0, 240.0, 240 / ROOT2, 0
+    while min(w, h) > 1.2:
+        side = min(w, h)
+        for j in range(1 if i == 0 else 2):
+            u, v = (x + j * side, y) if w >= h else (x, y + j * side)
+            f.raw(f'<rect class="{"wash" if i % 2 == 0 else "h"}" x="{n1(u)}" y="{n1(v)}" width="{n1(side)}" height="{n1(side)}"/>')
+            f.raw(f'<rect class="l" fill="none" x="{n1(u)}" y="{n1(v)}" width="{n1(side)}" height="{n1(side)}"/>')
+        n = 1 if i == 0 else 2
+        x, y, w, h = (x + n * side, y, w - n * side, h) if w >= h else (x, y + n * side, w, h - n * side)
+        i += 1
+
+with Fig("sides", 178) as f:
+    X = lambda t: 14 + (t - 1) * 440
+    rows = [((1, 1), (3, 2)), ((7, 5), (3, 2)), ((7, 5), (17, 12))]
+    f.raw(f'<path class="l" fill="none" stroke-dasharray="4 4" d="M{n1(X(ROOT2))} 8V168"/>')
+    for i, (lo, hi) in enumerate(rows):
+        y = 34 + 52 * i
+        assert lo[0] / lo[1] < ROOT2 < hi[0] / hi[1]
+        f.line(X(lo[0] / lo[1]), y, X(hi[0] / hi[1]), y, "l")
+        for (p, q), new in ((lo, i != 2), (hi, i != 1)):
+            f.dot(X(p / q), y, "a" if new else "c")
+        f.text(X(lo[0] / lo[1]) + (0 if i == 0 else -20), y + (24 if i == 0 else 5), f"{lo[0]}/{lo[1]}", size=13)
+        if i != 1:
+            f.text(X(hi[0] / hi[1]) + (0 if i == 0 else 26), y + (24 if i == 0 else 5), f"{hi[0]}/{hi[1]}", size=13)
+
+with Fig("grid", 262) as f:
+    P = lambda q, p: (30 + 33 * q, 246 - 33 * p)
+    for q in range(0, 7):
+        for p in range(0, 8):
+            f.dot(*P(q, p), "a" if (q, p) in ((1, 1), (2, 3), (5, 7)) else "c", 4.6 if (q, p) in ((1, 1), (2, 3), (5, 7)) else 2.4)
+    f.line(*P(0, 0), *P(5.15, 5.15 * ROOT2), "l")
+    f.text(P(1, 1)[0] + 17, P(1, 1)[1] + 14, "1/1", size=13)
+    f.text(P(2, 3)[0] - 17, P(2, 3)[1] - 6, "3/2", size=13)
+    f.text(P(5, 7)[0] + 19, P(5, 7)[1] + 15, "7/5", size=13)
+
+with Fig("order", 176) as f:
+    def ruler(y, lo, hi, cuts, names, note):
+        Z = lambda t: 10 + (t - lo) / (hi - lo) * 230
+        f.line(10, y, 240, y, "l")
+        for c in cuts:
+            f.line(Z(c), y - 6, Z(c), y + 6, "l")
+        for (a, b), s in names:
+            f.text((Z(a) + Z(b)) / 2, y - 9, s, size=14)
+        f.text(10, y + 20, note[0], "start", 11.5)
+        f.text(240, y + 20, note[1], "end", 11.5)
+    ruler(28, 1, 3, (1, 2, 3), (((1, 2), "1"), ((2, 3), "2")), ("1", "3"))
+    ruler(86, 1, 2, (1, 1.25, 4 / 3, 1.5, 2), (((1.5, 2), "1"), ((4 / 3, 1.5), "2"), ((1.25, 4 / 3), "3"), ((1, 1.25), "...")), ("1", "2"))
+    third = [1 + 1 / (2 + 1 / c) for c in (1, 2, 3, 4)]
+    assert third == sorted(third)
+    ruler(144, 4 / 3, 1.5, (*third, 1.5), tuple(((a, b), str(i + 1)) for i, (a, b) in enumerate(zip(third, third[1:]))) + (((third[-1], 1.5), "..."),), ("4/3", "3/2"))

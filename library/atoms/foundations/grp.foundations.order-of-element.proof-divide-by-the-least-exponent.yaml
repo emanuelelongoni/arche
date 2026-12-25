@@ -33,6 +33,17 @@ annotations:
   - '[[grp.foundations.group]], `grp.foundations.laws-of-exponents`, division with remainder.'
   packaging:
   - Direct; the finite case rests on the minimality of $n$.
+techniques:
+- atom: tech.take-least-exponent-and-divide
+  citation: The order n is the least positive exponent of g. Any k with $g^k=e$ is divided by n. The remainder r
+    also satisfies $g^r=e$ and is smaller than n, so r = 0.
+  distance: 1
+  span: whole
+- atom: tech.choose-an-extremal-object
+  citation: Among the positive exponents that send g to e, the least one, n, is taken. If n did not divide some
+    exponent k, the remainder of k would be a smaller positive exponent.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply

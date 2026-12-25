@@ -34,6 +34,12 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.foundations.generated-subgroup]]; for part (iii) also [[grp.permutations.conjugation-relabels]].'
   packaging:
   - Induction on $n$, through the stabiliser of the point $n$.
+techniques:
+- atom: tech.frattini-argument
+  citation: The subgroup $H$ can send the point $n$ to every point. So each $\sigma$ in $S_n$ is an element of $H$
+    times a permutation that fixes $n$, and those that fix $n$ lie in $H$ by induction.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.cosets.coset-equality
   capability: apply

@@ -1,0 +1,33 @@
+id: set.choice.what-is-left.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Take the chosen element of what is left
+gist: The climb cannot end before everything is used, because until then the rule names something new.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a well-ordering of $X$ as claimed. Let $f(A)=c(X\setminus A)$ for $A\ne X$, and let $f(X)=c(X)$. Let $W$ be the set of [[set.choice.climb]] for this $f$. If $W\ne X$, then $f(W)$ lies in $X\setminus W$, against $f(W)\in W$. So $W=X$. And $x=f(W_{<x})=c(X\setminus W_{<x})$ for every $x$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.what-is-left
+requires:
+- atom: set.choice.climb
+  capability: apply
+  reason: It can end only where the rule names an old element.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a well-ordering of $X$ as claimed.
+  title: The order
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/OneFunction.lean
+  declaration: Arche.Lessons.Next.N8Choice.OneFunction.what_is_left
+  scope: For every given choice function c on the non-empty subsets of a non-empty set, by the rule of the prose
+    and the climb, without Mathlib's well-ordering theorem; then, with the axiom of choice, that such a c exists
+    and that every set can be well-ordered. That no other form of choice is used cannot be certified, since Lean's
+    logic contains choice.

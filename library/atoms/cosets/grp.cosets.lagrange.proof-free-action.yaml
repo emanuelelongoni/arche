@@ -38,6 +38,17 @@ annotations:
   - '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.left-right-bijection]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: The subgroup $H$ acts on the elements of $G$ by $g\mapsto hg$. Only $e$ fixes an element, so each orbit
+    $Hg$ has $|H|$ elements.
+  distance: 1
+  span: whole
+- atom: tech.partition-and-compare-sizes
+  citation: The orbits $Hg$ cut $G$ into disjoint pieces with $|H|$ elements each. So $|G|$ is $|H|$ times the number
+    of pieces.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.orbit-stabiliser.proof-count-fibres
   capability: apply

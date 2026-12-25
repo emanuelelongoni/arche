@@ -47,6 +47,17 @@ annotations:
     [[grp.actions.coset-action]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.act-on-cosets
+  citation: $G$ acts by left multiplication on the $q$ cosets of its subgroup $P$ of order $p$. The generators act
+    as $x \mapsto x+1$ and $x \mapsto sx$, so $G$ becomes a group of affine maps.
+  distance: 1
+  span: whole
+- atom: tech.choose-coordinates-that-fit
+  citation: The coset $a^iP$ is labelled by the residue $i$ modulo $q$. With these labels $a$ becomes the shift
+    $x \mapsto x+1$ and $b$ becomes the multiplication $x \mapsto sx$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.sylow.order-pq-structure
   capability: apply

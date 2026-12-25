@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Moves } from "../../../components/AtWork";
 import { GatheredAtoms } from "../../../components/Gathered";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
@@ -11,6 +12,7 @@ import { Way } from "../../../components/Way";
 import { developments, readingOf } from "../../../lib/developments";
 import { gathered, nextOf, placeOf, type Member, plan as plans } from "../../../lib/inquiries";
 import { inline, md, plainText } from "../../../lib/render";
+import { movesIn } from "../../../lib/techniques";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -72,6 +74,7 @@ export default async function Read({ params }: Props) {
         )}
         {plan && <GatheredAtoms dev={plan} />}
         {reading && <Reading blocks={reading.blocks} id={id} />}
+        {dev && <Moves moves={movesIn(id)} />}
         {next && (
           <nav className="onward" aria-label="Where to go from here">
             {next.spine.length > 0 && (

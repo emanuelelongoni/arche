@@ -94,3 +94,58 @@ with Fig("brackets", 214) as f:
         ((66, 114), (112, 180), "_f_(_xy_, _z_)", 78, 152, "end"), ((190, 114), (144, 180), "_f_(_x_, _yz_)", 178, 152, "start")):
         f.arrow(*a, *b, 0, cut=(2, 2))
         f.text(tx, ty, words, at, size=13)
+
+# ---------------------------------------------------------------- which tables come from a group
+page("dev.grp.extensions.group-from-cocycle.one-equation-is-enough")
+
+# All products of the pairs with a sign and a carry; a prime marks the pairs with t.
+with Fig("table", 232) as f:
+    P = [(a, x) for x in (0, 1) for a in range(3)]
+
+    def times(p, q):
+        return (p[0] + (-q[0] if p[1] else q[0]) + (p[1] and q[1])) % 3, p[1] ^ q[1]
+
+    name = lambda p: str(p[0]) + "′" * p[1]
+    for p in P:
+        assert len({times(p, q) for q in P}) == 6 == len({times(q, p) for q in P})
+    u = (0, 1)
+    assert times(times(u, u), u) == (1, 1) and times(u, times(u, u)) == (2, 1)
+    X = lambda k: 62 + 30 * k
+    for i, p in enumerate(P):
+        f.text(X(i), 24, name(p), size=13)
+        f.text(28, 54 + 30 * i, name(p), size=13)
+        for j, q in enumerate(P):
+            if times(p, q)[1]:
+                f.box(X(j) - 14, 35 + 30 * i, 28, 28, r=4)
+            f.text(X(j), 54 + 30 * i, name(times(p, q)))
+    f.line(44, 32, 228, 32, "h")
+    f.line(44, 32, 44, 216, "h")
+
+# A homomorphism that is the identity on both ends.
+with Fig("ends", 176) as f:
+    A, G, H, Q = (30, 88), (128, 34), (128, 142), (226, 88)
+    for (x, y), word in ((A, "_A_"), (G, "_G_"), (H, "_G_′"), (Q, "_Q_")):
+        f.text(x, y + 5, word)
+    for a, b in ((A, G), (A, H), (G, Q), (H, Q)):
+        f.arrow(*a, *b, 0, cut=(17, 17))
+    f.arrow(*G, *H, 0, k="x", cut=(17, 17))
+    f.text(138, 93, "θ", "start")
+
+# The same group twice, over the two generators of the quotient.
+with Fig("nine", 150) as f:
+    for ox, sign, bottom in ((66, 1, "3"), (190, -1, "6")):
+        oy, R = 62, 42
+        at = lambda k, r=R: (ox + r * math.sin(2 * math.pi * k / 9), oy - r * math.cos(2 * math.pi * k / 9))
+        over = [k for k in range(9) if sign * k % 3 == 1]
+        assert {3 * k % 9 for k in over} == {int(bottom)}
+        f.path(f"M{ox - R} {oy}a{R} {R} 0 1 0 {2 * R} 0a{R} {R} 0 1 0 {-2 * R} 0", "h")
+        for k in range(9):
+            if k % 3 == 0:
+                f.dot(*at(k), "a", 5)
+            elif k in over:
+                f.dot(*at(k), "c", 5)
+            else:
+                f.dot(*at(k), "a", 2)
+            x, y = at(k, R + 14)
+            f.text(x, y + 4, str(k), size=12)
+        f.text(ox, 142, f"_u_³ is {bottom}", size=13)

@@ -1,0 +1,29 @@
+id: grp.sums.turned-over
+kind: statement
+cluster: grp-sums
+status: draft
+title: The subgroups turned upside down
+gist: The subgroups of a finite abelian group can be paired, reversing inclusion, so that each subgroup is isomorphic
+  to the quotient by its partner.
+body: |-
+  Let $G$ be a finite abelian group. There is a map $\sigma$ from the set of subgroups of $G$ to itself such that for all subgroups $H$ and $H'$
+
+  (a) $\sigma(\sigma(H))=H$,
+
+  (b) if $H\le H'$, then $\sigma(H')\le\sigma(H)$,
+
+  (c) $\sigma(H)\cong G/H$ and $G/\sigma(H)\cong H$.
+
+  So for all groups $A$ and $B$ there are as many subgroups $H$ with $H\cong A$ and $G/H\cong B$ as there are with $H\cong B$ and $G/H\cong A$. In particular there are as many subgroups with $d$ elements as with index $d$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.smith-normal-form
+  capability: read
+  reason: A whole matrix and its transpose have the same diagonal form.
+relations:
+- relation: equivalent-to
+  target: grp.abelian.subgroups-and-quotients-match
+  reason: There the pairing is made with characters.

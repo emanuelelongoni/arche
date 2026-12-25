@@ -1196,6 +1196,16 @@ import Arche.Developments.OnePicture.Claim3
 import Arche.Developments.OnePicture.Claim4
 import Arche.Developments.OnePicture.Claim5
 import Arche.Developments.OnePicture.Claim6
+import Arche.Developments.WhichKeys.Claim1
+import Arche.Developments.WhichKeys.Claim2
+import Arche.Developments.WhichKeys.Claim3
+import Arche.Developments.WhichKeys.Claim4
+import Arche.Developments.WhichKeys.Claim5
+import Arche.Developments.WhichKeys.Claim6
+import Arche.Developments.WhichKeys.Claim7
+import Arche.Developments.WhichKeys.Claim8
+import Arche.Developments.WhichKeys.Claim9
+import Arche.Developments.WhichKeys.Claim10
 import Arche.Developments.FreeRides.Claim1
 import Arche.Developments.FreeRides.Claim2
 import Arche.Developments.FreeRides.Claim3

@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: which-patterns-occur
+  title: Which patterns of subgroups occur?
+  question: |-
+    Draw the subgroups of a group as points, and join each to the next larger ones. Which drawings occur?
+
+    1. Consider groups in which each subgroup, apart from $\lbrace e \rbrace$ and $G$, contains no smaller one except $\lbrace e \rbrace$ and lies in no larger one except $G$. Let there be $k \ge 1$ such subgroups in between. Find groups with $k = 1, 2, 3, 4$.
+    2. Which $k$ are possible for finite groups? First find out how many elements such a group can have. Is there a finite group with $k = 5$?
+    3. Can an infinite group have finitely many subgroups?
+    4. Now draw other small patterns, with five or six points. For each look for a group, or for a reason why there is none. A list of reasons is worth more than a list of drawings.
+    5. Do the same for other things that contain each other: subspaces of a vector space, subrings of a small ring, the sets of points that a map from a finite set to itself carries into themselves. Which patterns occur there that are not possible for groups?
+  good:
+  - "Part 2 has a proof that covers all finite groups with this property."
+  - "In part 4 it is said for each pattern whether it was found, excluded, or left open."
+  - "Two groups with the same pattern are found, and it is said what the pattern does not see."
+  note: |-
+    Checks for part 2: besides $1$ and $2$ exactly the numbers $p + 1$ with a prime $p$ occur. So $5$ does not.
+  why: |-
+    *A drawing is a question.* Of any finite pattern one can ask whether it belongs to a group. For some a short reason decides, and for others one has to search.
+- id: random-generators
+  title: Two elements at random
+  question: |-
+    Choose two elements of a finite group at random, each with the same chance, and let them generate a subgroup. How often is it the whole group?
+
+    1. Compute the chance for a cyclic group with a prime number of elements, for $C_4$, for $C_6$ and for $C_n$. Find a formula with the primes that divide $n$.
+    2. Compute it for $S_3$ by hand. Let a program do it for $S_4$ and $S_5$.
+    3. Two elements fail to generate $G$ exactly if they lie together in a maximal subgroup. Turn this into an inequality for the chance. For which groups is it nearly an equality?
+    4. Take $k$ elements instead of two. Which groups need many? Show that $k$ random elements of $C_2 \times \dots \times C_2$, with $d$ factors, generate it with a chance that you can write down. How many more than $d$ should one take, to be nearly sure?
+    5. Make experiments with $S_n$ and $A_n$ for larger $n$. What do you expect for very large $n$? Which subgroups are the most dangerous?
+  good:
+  - "The formula in part 1 is proved, and tested on $C_6$."
+  - "Computed chances are given as fractions, and measured ones with the number of trials."
+  - "The guess in part 5 has a reason, and not only a graph."
+  note: |-
+    Checks: for $S_3$ the chance is $\frac12$, for $S_4$ it is $\frac38$, and for $S_5$ it is $\frac{19}{40}$. Two random permutations of $n$ points are not both even with the chance $\frac34$, for $n \ge 2$. John Dixon proved in 1969 that they generate $A_n$ or $S_n$ with a chance that tends to $1$. This is quoted.
+  why: |-
+    *Chance as a tool.* It is hard to name two elements that generate a large group. It is easy to take two at random and to be right most of the time.

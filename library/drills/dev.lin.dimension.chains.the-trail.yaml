@@ -1,0 +1,204 @@
+owner: dev.lin.dimension.chains.the-trail
+piles:
+- name: images
+  title: What is still reached
+  show: 2
+  place: before "Different in what sense?"
+  note: '*Count what is left.* Apply the rule again and again, and look only at what is still reached. For one of these
+    rules the shrinking comes to a stop, although something is missed. Ask what is different there.'
+  items:
+  - id: dev.lin.dimension.chains.the-trail/same-parity
+    marks: {purpose: what-is-reached, capability: apply, about: [lin.dimension.injective-iff-surjective], needs: [], world: Z^2,
+      load: 1, belief: What can be done with fractions can be done with whole numbers.}
+    form: choice
+    many: true
+    question: Which of these pairs are the sum and the difference, in this order, of two *whole* numbers?
+    options:
+    - $(3, 1)$
+    - $(4, 1)$
+    - $(0, 0)$
+    - $(-2, 6)$
+    - $(5, 2)$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: If $s = x + y$ and $d = x - y$, then $s + d = 2x$ and $s - d = 2y$. So $s$ and $d$ are both even or both
+      odd. If they are, then $x = \tfrac{s+d}2$ and $y = \tfrac{s-d}2$ are whole. Here $(3, 1)$ comes from $2$ and $1$,
+      $(0, 0)$ from $0$ and $0$, and $(-2, 6)$ from $2$ and $-4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheTrail.lean
+      declaration: Arche.Drills.Items.TheTrail.same_parity
+      scope: To be written.
+  - id: dev.lin.dimension.chains.the-trail/doubling-twelve
+    marks: {purpose: images-shrink, capability: apply, about: [grp.series.endomorphisms-under-chain-conditions], needs: [],
+      world: Z/12, load: 2, belief: 'If the images stop shrinking, the map is onto.'}
+    form: numbers
+    question: Take the remainders modulo $12$ and the rule $f(x) = 2x$. How many remainders are still reached if one applies
+      $f$
+    rows:
+    - once?
+    - twice?
+    - three times?
+    answer:
+    - 6
+    - 3
+    - 3
+    explanation: 'After one step the even remainders are left, $6$ of them. After two steps these are the multiples of $4$,
+      namely $0, 4, 8$. After three steps they are the multiples of $8$, and modulo $12$ these are $0, 8, 4$, the same three.
+      The images stop shrinking, although $f$ is not onto. That is possible because $f$ is not one-to-one: $0$ and $6$ have
+      the same double.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheTrail.lean
+      declaration: Arche.Drills.Items.TheTrail.doubling_twelve
+      scope: To be written.
+- name: room
+  title: Is there room?
+  show: 3
+  place: before "A ladder instead of a trail"
+  note: '*Name the sense and the room.* For each map ask which kind of difference it respects, and whether infinitely many
+    things can be different in this way.'
+  items:
+  - id: dev.lin.dimension.chains.the-trail/must-be-onto
+    marks: {purpose: which-room, capability: recognise, about: [lin.dimension.injective-iff-surjective, x.top.compact.isometry],
+      needs: [], world: many, load: 2, belief: It depends only on whether the set is finite.}
+    form: choice
+    many: true
+    question: In which of these cases is *every* map of the named kind onto?
+    options:
+    - one-to-one maps from the set $\{1, \dots, 100\}$ to itself
+    - one-to-one linear maps from $\mathbb Q^2$ to itself
+    - one-to-one homomorphisms from the additive group $\mathbb Z$ to itself
+    - one-to-one linear maps from the space of all polynomials with rational coefficients to itself
+    - maps from a closed disc in the plane to itself that keep all distances
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: A finite set has no room for infinitely many different points, $\mathbb Q^2$ has none for three independent
+      vectors, and a closed disc has none for infinitely many points that keep a fixed distance from each other. Among the
+      whole numbers $x \mapsto 2x$ is a one-to-one homomorphism that misses $1$. Among the polynomials $p \mapsto X \cdot
+      p$ is linear and one-to-one, and it misses $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheTrail.lean
+      declaration: Arche.Drills.Items.TheTrail.must_be_onto
+      scope: To be written.
+  - id: dev.lin.dimension.chains.the-trail/must-be-onto-plain
+    marks: {purpose: which-room, capability: recognise, about: [lin.dimension.injective-iff-surjective], needs: [], world: many,
+      load: 2, belief: It depends only on whether the set is finite.}
+    form: choice
+    many: true
+    question: In which of these cases is *every* map of the named kind onto?
+    options:
+    - one-to-one maps from the set $\{1, \dots, 100\}$ to itself
+    - one-to-one linear maps from $\mathbb Q^2$ to itself
+    - one-to-one homomorphisms from the additive group $\mathbb Z$ to itself
+    - one-to-one linear maps from the space of all endless sequences of rational numbers to itself
+    answer:
+    - 0
+    - 1
+    explanation: A finite set has no room for infinitely many different points, and $\mathbb Q^2$ has none for three independent
+      vectors. Among the whole numbers $x \mapsto 2x$ is a one-to-one homomorphism that misses $1$. Among the endless sequences,
+      moving every entry one place on and writing $0$ in front is linear and one-to-one, and it misses $(1, 0, 0, \dots)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheTrail.lean
+      declaration: Arche.Drills.Items.TheTrail.must_be_onto_plain
+      scope: To be written.
+  - id: dev.lin.dimension.chains.the-trail/which-line
+    marks: {purpose: where-finite-is-used, capability: explain, about: [lin.dimension.injective-iff-surjective], needs: [],
+      world: vector spaces, load: 2, belief: Independent families are always finite.}
+    form: fault
+    question: Somebody proves that every one-to-one linear map $f$ from a vector space $V$ to itself is onto. Which is the
+      first line that does not follow from the lines before it?
+    lines:
+    - Suppose that some $y$ in $V$ is not in the image of $f$.
+    - Then $y, f(y), f^2(y), \dots$ are all different, since $f^n(y)$ is reached in $n$ steps and not in $n+1$.
+    - Moreover every finite part of this list is linearly independent.
+    - A vector space does not contain an infinite list with this property.
+    - So there is no such $y$, and $f$ is onto.
+    answer: 3
+    explanation: If the $c_i$ are not all $0$ in $\sum c_if^i(y) = 0$, strike out steps up to the first $c_k \ne 0$. This
+      gives $y$ in the image, so line 3 is right. But a space may very well contain an infinite independent family. The
+      space of all polynomials contains $1, X, X^2, \dots$ Line 4 is where finite dimension would be needed.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheTrail.lean
+      declaration: Arche.Drills.Items.TheTrail.which_line
+      scope: To be written.
+- name: mirror
+  title: Up or down?
+  show: 3
+  place: before "Prove it once"
+  note: '*Two words, two directions.* One-to-one goes with images, and onto goes with what is merged. Before you use a condition,
+    ask which of the two it stops.'
+  items:
+  - id: dev.lin.dimension.chains.the-trail/killed
+    marks: {purpose: kernels-grow, capability: apply, about: [grp.series.endomorphisms-under-chain-conditions], needs: [],
+      world: Prufer group, load: 2, belief: A map that is onto loses nothing.}
+    form: numbers
+    question: Let $D$ be the group of the fractions whose denominator is a power of $2$, where two fractions count as equal
+      if they differ by a whole number. How many elements of $D$ does doubling send to $0$
+    rows:
+    - in one step?
+    - in at most two steps?
+    - in at most three steps?
+    answer:
+    - 2
+    - 4
+    - 8
+    explanation: 'Doubling $n$ times multiplies by $2^n$. The result is a whole number exactly for the fractions $\tfrac
+      k{2^n}$, and modulo whole numbers there are $2^n$ of them. The kernels grow for ever, although doubling is onto: $\tfrac
+      k{2^n}$ is the double of $\tfrac k{2^{n+1}}$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheTrail.lean
+      declaration: Arche.Drills.Items.TheTrail.killed
+      scope: To be written.
+  - id: dev.lin.dimension.chains.the-trail/which-condition
+    marks: {purpose: which-direction, capability: recognise, about: [grp.series.endomorphisms-under-chain-conditions], needs: [],
+      world: groups, load: 2, belief: Any chain condition gives either conclusion.}
+    form: choice
+    many: true
+    question: A homomorphism from a group $G$ to itself is onto. Which of these facts about $G$, taken alone, is enough
+      to conclude that it is one-to-one?
+    options:
+    - There is no endless strictly growing sequence of normal subgroups.
+    - There is no endless strictly shrinking sequence of subgroups.
+    - $G$ is finite.
+    - $G$ is commutative.
+    answer:
+    - 0
+    - 2
+    explanation: The kernels of $f, f^2, f^3, \dots$ are normal subgroups, and they grow. If $f$ is onto and not one-to-one,
+      they grow strictly for ever. So the first fact is enough, and the third implies it. The second is not enough. Take
+      the fractions with a power of $2$ as denominator, up to whole numbers. There one cannot go down for ever, and doubling
+      is onto and sends $\tfrac12$ to $0$. The last one is not enough, for that group is commutative.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheTrail.lean
+      declaration: Arche.Drills.Items.TheTrail.which_condition
+      scope: To be written.
+  - id: dev.lin.dimension.chains.the-trail/only-images
+    marks: {purpose: only-images-matter, capability: explain, about: [grp.series.endomorphisms-under-chain-conditions],
+      needs: [], world: Q, load: 2, belief: 'If one can go down for ever in all subgroups, the conclusion fails.'}
+    form: choice
+    question: The additive group $\mathbb Q$ has endless strictly shrinking sequences of subgroups, such as $\mathbb Z \supset
+      2\mathbb Z \supset 4\mathbb Z \supset \cdots$. Is every one-to-one homomorphism from $\mathbb Q$ to itself onto?
+    options:
+    - Yes, because its images are only $0$ and $\mathbb Q$.
+    - No, because one can go down for ever.
+    - No, because $\mathbb Q$ is infinite.
+    - Yes, because every one-to-one map from a set to itself is onto.
+    answer: 0
+    explanation: 'A homomorphism $f$ of $\mathbb Q$ is $x \mapsto ax$ with $a = f(1)$: from $n\,f(\tfrac mn) = f(m) = m\,a$
+      one gets $f(\tfrac mn) = \tfrac mn a$. If it is one-to-one, then $a \ne 0$, and it is onto. Only the *images* must
+      not shrink for ever. Subgroups that are not images do not matter.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheTrail.lean
+      declaration: Arche.Drills.Items.TheTrail.only_images
+      scope: To be written.

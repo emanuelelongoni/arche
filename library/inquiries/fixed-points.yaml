@@ -1,0 +1,38 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: windmills
+  title: Two ways to pair off
+  question: |-
+    Let $p$ be a prime that leaves the remainder $1$ on division by $4$. Let $S$ be the set of all triples $(x, y, z)$ of positive whole numbers with
+    $$x^2 + 4yz = p .$$
+
+    1. Write down $S$ for $p = 5, 13, 17, 29$.
+    2. The map $(x, y, z) \mapsto (x, z, y)$ is its own inverse. What does a triple tell you about $p$ if this map does not change it? What must be true of the number of elements of $S$, so that there is such a triple for certain?
+    3. Draw each triple as a windmill: a square with the side $x$, and at each corner a rectangle with the sides $y$ and $z$, all four turned in the same direction. The area is $p$. Two different triples may give the *same outline*. Make a map from this observation, with formulas. Be careful: there are several cases.
+    4. Show that the new map is its own inverse as well and leaves exactly one triple alone. Where do you use that $p$ is a prime? What follows for $p$?
+    5. Try the method on other numbers and other equations. What happens for a number that leaves the remainder $1$ and is no prime?
+  good:
+  - "The map in part 3 is given for every triple, and no triple lies between the cases."
+  - "The one triple that stays is found, and it is proved that there is no other."
+  - "It says which numbers have been shown to exist, and that the proof does not find them."
+  note: |-
+    Checks: $S$ has $1, 3, 5, 5$ elements for the four primes. The proof is due to Don Zagier, who put it into one sentence in 1990 (*American Mathematical Monthly* 97), after an idea of Roger Heath-Brown. Look at it only after your own attempt.
+  why: |-
+    *Counting twice, without counting.* Nobody finds out how many elements $S$ has. Two maps that pair them off say that the number is odd, and that this forces something to stay.
+- id: congruences-to-order
+  title: Congruences to order
+  question: |-
+    Turn a ring with $p$ places, for a prime $p$. What does not change is easy to count, and all the rest comes in groups of $p$. Make your own congruences in this way.
+
+    1. Put zeros and ones on a ring with $p$ places so that no two ones are neighbours. Count for $p = 3, 5, 7$. Which congruence do you get? Find a rule by which these numbers grow, and write down what you have proved about it.
+    2. Take all permutations of $p$ points that are one single cycle. Conjugate them with one of them. Which do not change? Which known congruence comes out?
+    3. Look for a third example that you have not seen anywhere.
+    4. Now let the ring have $n$ places, where $n$ is no prime. Which sizes have the groups of arrangements? State a congruence for $n = p^2$, and then a sum over all divisors of $n$ that is divisible by $n$.
+    5. A congruence proved by turning has a reason. Take $\binom{2p}{p} \equiv 2$. For $p \ge 5$ it even holds modulo $p^3$, a theorem of Wolstenholme. Can one see the higher powers by turning more? How far do you get?
+  good:
+  - "For each congruence the set, the turning and the arrangements that do not change are named."
+  - "It is said where $p$ must be a prime, and an $n$ is shown for which the statement fails."
+  - "Part 5 separates what is proved from what is only observed."
+  note: |-
+    Checks for part 1: $4$, $11$ and $29$.
+  why: |-
+    *A machine for theorems.* Whoever finds the right set gets the congruence for nothing. The art is in choosing what to turn.

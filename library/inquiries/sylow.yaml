@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: chains-and-triangular-matrices
+  title: Sylow subgroups that one can see
+  question: |-
+    In the group $GL_n(\mathbb F_p)$ of the invertible matrices over a field with $p$ elements the Sylow $p$-subgroups are not only there. One can see them.
+
+    1. How many elements has $GL_n(\mathbb F_p)$? Which power of $p$ divides this number? Show that the upper triangular matrices with ones on the diagonal form a Sylow $p$-subgroup.
+    2. A *flag* is a chain of subspaces $0 \subset V_1 \subset V_2 \subset \dots \subset V_n$, one of each dimension. Show that each Sylow $p$-subgroup carries exactly one flag into itself. So how many Sylow $p$-subgroups are there? Compute it in two ways.
+    3. Let $P$ be a group with $p^k$ elements that acts by linear maps on a space with $p^n$ elements, $n \ge 1$. Show by counting that it leaves a vector alone that is not $0$. Then show that $P$ carries a flag into itself. Which theorem of Sylow have you proved again, for this group?
+    4. Every finite group $G$ is a group of permutations, and permutations can be written as matrices over $\mathbb F_p$. So $G$ lies in some $GL_n(\mathbb F_p)$. Suppose that a large group has a Sylow $p$-subgroup. Show, with the cosets of this subgroup, that every subgroup of the large group has one as well. What have you proved now?
+    5. What do the Sylow subgroups for another prime $\ell$ look like in $GL_2(\mathbb F_p)$? Begin with an odd $\ell$ that divides $p - 1$, and then with one that divides $p + 1$.
+  good:
+  - "The two counts in part 2 agree, and it is said why each is right."
+  - "Part 4 is a complete proof, and it does not use what it wants to show."
+  - "Part 5 describes at least one of the subgroups by what it does with lines."
+  note: |-
+    Checks: $GL_3(\mathbb F_2)$ has $168$ elements and $21$ Sylow $2$-subgroups.
+  why: |-
+    *A theorem with a home.* In one family of groups the statement can be seen. If every group lies in a group of this family, the statement goes along.
+- id: more-than-one-prime
+  title: More than one prime
+  question: |-
+    For a power of one prime there are subgroups of the full size. Let now $|G| = m \cdot k$, where $m$ and $k$ have no common divisor except $1$. Is there a subgroup with $m$ elements?
+
+    1. Go through the groups $S_3$, $A_4$, $S_4$ and $A_5$, and all such $m$. Make a table with yes and no.
+    2. Where there are such subgroups, are they all conjugate? Is every subgroup whose order divides $m$ contained in one of them? Try $GL_3(\mathbb F_2)$ with $m = 24$, and look at points and lines.
+    3. Go through a proof of Sylow's theorems for one prime. Which step fails for such an $m$?
+    4. Suppose that $G$ has a normal subgroup $N$, other than $\lbrace e \rbrace$ and $G$, and that the question has the answer yes for $N$ and for $G/N$. Can you get a subgroup of $G$? Which additional theorem would you need?
+    5. From your table, for which kind of groups do you expect the answer yes for *all* $m$? State it as a conjecture, and look for what is known.
+  good:
+  - "Each \"no\" in the table has a proof."
+  - "In part 2 a subgroup is found for which one of the statements fails, and it is shown that it does."
+  - "The conjecture in part 5 fits the whole table."
+  note: |-
+    Checks: $A_5$ has subgroups with $12$ elements, but none with $15$ or $20$. In $GL_3(\mathbb F_2)$ there are two classes of subgroups with $24$ elements. Philip Hall proved the theorem that belongs to part 5, in two papers of 1928 and 1937.
+  why: |-
+    *How far does a theorem carry?* A theorem on one prime invites a theorem on several. That it fails for some groups says something about these groups.

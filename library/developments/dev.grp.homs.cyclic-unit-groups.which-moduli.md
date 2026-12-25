@@ -11,6 +11,7 @@ assumes:
   - {atom: grp.foundations.commuting-coprime-orders, capability: apply}
   - {atom: grp.foundations.totient, capability: apply}
   - {atom: grp.products.crt, capability: apply}
+mathematics: dev.grp.homs.cyclic-unit-groups.which-moduli/mathematics.yaml
 ---
 
 Modulo $9$ the powers of $2$ are [$2, 4, 8, 7, 5, 1$][^nine]. These are all six units. Modulo $8$ the square of every unit is $1$. Modulo $15$ there are eight units, and the fourth power of each of them is $1$.
@@ -174,7 +175,9 @@ Of the numbers $10$, $12$, $14$, $16$ and $25$, three [are in the list][^list]: 
 [^list]: ![list]
   The numbers from $1$ to $40$. Dark: there is a unit such that every unit is one of its powers.
 
-If the group is not cyclic, one can still ask for the largest order of a unit. In a product, the order of an element is the least common multiple of the orders of its entries. In a cyclic factor every order divides the largest one. So if the factors are cyclic, take a generator in each.
+If [the group is not cyclic][^elsewhere], one can still ask for the largest order of a unit. In a product, the order of an element is the least common multiple of the orders of its entries. In a cyclic factor every order divides the largest one. So if the factors are cyclic, take a generator in each.
+
+[^elsewhere]: The equation $x^2 = 1$ alone decides. The units modulo $n$ are cyclic exactly when it has no solutions modulo $n$ except $1$ and $-1$. And each further solution [splits $n$ into two smaller factors](/read/dev.ring.cancel.square-roots.more-than-two).
 
 :::pause
 What is the largest order of a unit modulo $35$?

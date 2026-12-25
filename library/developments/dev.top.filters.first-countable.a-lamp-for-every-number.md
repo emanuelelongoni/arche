@@ -25,7 +25,9 @@ You are as near as can be, and there is no way there. How is that possible?
 
 ## The space of all pictures
 
-Let us say it with open sets. A picture is a function $x$ that gives each real number $t$ a value $x(t)$, which is $1$ if the lamp $t$ is on and $0$ if it is off. The set $X$ of all pictures is a product, with one coordinate for each lamp. [An open set around a picture][^open] $x$ always contains, for some finite list of lamps, all pictures that agree with $x$ at these lamps. This is the inspector.
+Let us say it with open sets. A picture is a function $x$ that gives each real number $t$ a value $x(t)$, which is $1$ if the lamp $t$ is on and $0$ if it is off. The set $X$ of all pictures is a product, with one coordinate for each lamp. [An open set around a picture][^open] $x$ always contains, for some finite list of lamps, all pictures that agree with $x$ at these lamps. This is [the inspector][^elsewhere].
+
+[^elsewhere]: *For those who know dual spaces.* The same inspector visits [the second dual](/read/dev.lin.dual.second.baskets-and-prices). For each $\Phi$ in it and any finitely many linear functions $f_i$ there is a vector $v$ with $f_i(v) = \Phi(f_i)$ for all of them. But in infinite dimension some $\Phi$ comes from no vector.
 
 [^open]: More exactly: a set $U$ of pictures is open if for each $x$ in $U$ there are finitely many lamps such that every picture that agrees with $x$ at these lamps is in $U$. This is the product topology. [How many coordinates may an open set restrict?](/read/dev.top.built.product-map.all-coordinates)
 

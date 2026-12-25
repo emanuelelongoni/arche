@@ -83,7 +83,9 @@ There is one bridge between the two sums. Each product stands in both, with the 
 
 *for a square matrix of integers the permanent and the determinant are both even or both odd.*
 
-For the table they are $3$ and $-1$.
+For the table [they are $3$ and $-1$][^elsewhere].
+
+[^elsewhere]: Now put $0$ on the diagonal and $1$ everywhere else. The permanent counts the ways in which [nobody gets their own hat](/read/dev.comb.tally.exactly.what-overlaps). The determinant is $n - 1$ or $1 - n$. So for an even number of people the number of these ways is odd.
 
 ## Easy and hard
 

@@ -109,6 +109,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Needs* [When do two quotients of a thing make up the whole?](#structures): Products and their projections.
    - *Leads to* [Why do the isomorphism theorems hold everywhere?](#varieties): Birkhoff's theorem says that nothing else survives all three. A class closed under them is described by identities.
    - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Laws always have a model, for in the algebra with one element every law holds. With "not" one can write sentences that contradict each other. Then one must ask when there is a model, and the answer is: whenever no contradiction can be derived.
+   - *Leads to* [What is left if one looks only near a prime ideal?](rings.md#ideal-points): A product loses statements with an "or", because each component may choose differently. A ring looked at near each of its points loses them for the same reason. Near each of its two points $\mathbb{Z}/6$ is a field, but $2 \cdot 3 = 0$ in it.
    - *For the writer:* Show from the definition the words identity, holds and variety. Problem: x.alg.laws.which-classes, which goes through seven familiar classes. The page may use the axioms of a field, a lattice (grp.order.lattice) and a monoid. Picture: the natural numbers folded onto two points, "none" and "some". The tempting argument lifts values, as for identities, and overlooks that two equal values may lift to different ones.
 3. **What is the freest algebra with given laws?** **Exists:** `dev.alg.laws.free-unique.nothing-equal-without-reason`. 3 atoms.
    - *Answer:* The one in which two terms are equal only if the laws make them equal in every algebra. Its generators can be sent anywhere, and everything else follows. This determines it, however it is built: as words, as polynomials, as finite sets, or as terms modulo laws.
@@ -139,6 +140,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Needs* [What does a formula need besides its symbols?](#laws): Terms, and substitution as a homomorphism.
    - *Needs* [Which equivalence relations let the classes calculate?](#structures): Derivable equality is a congruence, tested in one place at a time.
    - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): The same theorem for sentences with "and", "not" and "for all". There, too, a model is made from the written expressions.
+   - *Leads to* [What does a subspace become among the measurements?](linear.md#dual): Linear equations $f(v) = 0$ have the same theorem. One follows from finitely many others exactly if it is a combination of them, and otherwise some vector satisfies the others and not this one. Here a finite calculation always decides between derivation and counterexample.
    - *For the writer:* Problem: x.alg.laws.follows. Its first part is the opening, and the page gives the answer with the two products of rock, scissors and paper. Show the example before the theorem. Picture: a chain of trees in which at each step one marked branch is exchanged for another. The page may use the laws of a lattice for the example.
 6. **Which operations can be composed from given ones?** *(tangent)* **Exists:** `dev.alg.laws.boolean-operations.box-of-gates`. 2 atoms.
    - *Answer:* Those that are values of terms. With $n$ places they form the free algebra on $n$ elements of the laws of this one algebra. For zero and one a single operation gives everything, and minimum with maximum gives exactly the maps that respect the order and are not constant.
@@ -148,6 +150,7 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
    - *Afterwards the reader can* bound the size of a finitely generated algebra that has the laws of a finite one
    - *Needs* [What is the freest algebra with given laws?](#laws): The free algebra of a class, here of one algebra.
    - *Leads to* [Is there always a reason why an operation cannot be built?](#two-orders): Operations and what they respect answer each other. On a finite set each side can be found from the other.
+   - *Leads to* [What do maps to two points say?](topology.md#opens): Give the two states of a lamp a topology in which only $\lbrace 1 \rbrace$, besides the empty set and the whole, is open. Then the machines built from "and" and "or" are the continuous maps from switch positions to lamp states, except the two constant ones.
    - *For the writer:* Begin with gates and leave the general theorem to the second half. The homomorphism theorem (alg.structures.first) is used in the proof. Picture: a circuit for "exclusive or" from the one operation $x\mid y$, and the cube $\{0,1\}^3$ with a map that respects the order, its ones coloured.
 
 <a id="two-orders"></a>
@@ -188,6 +191,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Needs* [What does a formula need besides its symbols?](#laws): The values of terms fill the generated subalgebra.
    - *Needs* [Which equivalence relations let the classes calculate?](#structures): Congruences, tested in one place at a time.
    - *Leads to* [Which pictures are forbidden?](#lattices): The lattice of congruences of a group is modular. Its pictures are special.
+   - *Leads to* [What is a topology on a finite set?](topology.md#without-distance): When is the closure in a topological space algebraic? If finitely many points are responsible, one of them is, for the closure of a finite union is the union of the closures. Then arrows between points describe the whole topology, as for finite spaces.
    - *For the writer:* Problem: x.alg.closure.which, now with the question on finitely many elements. Of the statement on stages show the definition of a rule and the last claim. Begin with the limit of the numbers $\frac1n$, which the problem settles. The example on joins gives an operation for one closure and a chain for two congruences: show both before the general proofs. Picture: pairs as cells of a square; the diagonal is reflexivity, the mirror image is symmetry, and transitivity completes three corners to a rectangle.
 4. **What happens if one asks for everything that fits, and then asks back?** **Exists:** `dev.alg.closure.from-relation.who-speaks-what`. 2 atoms.
    - *Answer:* One gets a closure. Asking a third time brings nothing new, and the closed sets on both sides correspond, with the larger on one side answering the smaller on the other. Each such pair of maps between sets of subsets comes from a table of what fits what.
@@ -207,6 +211,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Afterwards the reader can* recognise rounding down, inverse images and implications as best answers
    - *Needs* [When does every set have a best bound?](#two-orders): Suprema of arbitrary sets.
    - *Needs* [What happens if one asks for everything that fits, and then asks back?](#two-orders): The order-preserving form of a Galois connection.
+   - *Leads to* [What changes if "every" and "some" change places?](logic.md#sentences): Let $h$ take $(x, y)$ to $y$, and let $A$ be a set of pairs. The image of $A$ asks whether some $x$ works for $y$. The largest $C$ with $h^{-1}(C) \subseteq A$ asks whether every $x$ works. So "some" and "every" are best answers.
    - *For the writer:* Begin with the coffees. The supremum of the empty set has to be preserved too, and an extra charge for each order destroys this. The example with $\sqrt2$ shows why every set must have a supremum on the side where the map starts.
 6. **Which laws hold in all models of given laws, and which models have all laws of given ones?** **Exists:** `dev.alg.closure.models-laws.two-lists`. 1 atoms.
    - *Answer:* On the side of laws those that can be derived, and on the side of models the images of subalgebras of products. So sets of laws closed under derivation and varieties are the same information, read in opposite directions.
@@ -219,6 +224,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Needs* [What is the freest algebra with given laws?](#laws): The free algebra lies in a product of members of the class.
    - *Leads to* [Why do the isomorphism theorems hold everywhere?](#varieties): Birkhoff's theorem and what laws say about congruences.
    - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): With sentences in the place of equations the side of the laws stays as it is: what holds in all models of some sentences is what can be derived from them. The reason is that sentences without a contradiction have a model.
+   - *Leads to* [Do its values determine a polynomial?](rings.md#polynomial-choices): Remainders modulo a prime $p$, with sums and products, have a short list too. All laws in one letter follow from those of commutative rings, $px = 0$ and $x^p = x$. For a polynomial is zero everywhere only if it is a multiple of $X^p - X$.
    - *For the writer:* The example answers the opening, in additive notation. Show it first. Say that classes of algebras do not form a set and that only the first formula of a Galois connection is used.
 7. **Is there always a reason why an operation cannot be built?** *(tangent)* **Exists:** `dev.alg.closure.pol-inv.a-reason-for-every-no`. 1 atoms.
    - *Answer:* On a finite set, yes: a relation that all available operations respect and the wanted one does not. Its members are the tables of values of all operations that can be built. On infinite sets relations with finitely many places see too little.
@@ -229,6 +235,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Afterwards the reader can* say what goes wrong on an infinite set
    - *Needs* [What happens if one asks for everything that fits, and then asks back?](#two-orders): The two maps of a relation, here of "preserves".
    - *Needs* [Which operations can be composed from given ones?](#laws): Clones and term operations.
+   - *Leads to* [How many coordinates may an open set restrict?](topology.md#gluing-spaces): On an infinite set a relation with $k$ places sees a map only at $k$ points. An open set of the product topology restricts finitely many coordinates. So the maps that no relation can tell from the given ones are their limits in this topology.
    - *For the writer:* Problem: x.alg.closure.gates. Work out the relation of the tables for "and" and "or" with two inputs: four rows of length four. "Relation" now means a set of rows of a fixed length. Picture: the members of a relation as rows of a table, an operation applied to each column, and the new row underneath. The result is due to Geiger and to Bodnarčuk, Kalužnin, Kotov and Romov.
 
 <a id="sequences"></a>
@@ -260,6 +267,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Needs* [What does it mean that an arrow kills exactly what arrives?](#sequences): Exactness at the ends and in the middle.
    - *Helped by* [When do blocks multiply?](groups.md#quotient-group): The classes of a subgroup as elements of a group.
    - *Leads to* [What does a pair of extensions add up to?](#extensions-modules): All modules with given ends are sorted there, and they can even be added.
+   - *Leads to* [What does a kept subspace look like in the matrix?](linear.md#invariant): A pushed deck of cards behaves like the counter. The push changes nothing on the lowest line, and nothing on the set of parallel lines. Yet something moves. A corner entry of its matrix holds what the ends hide, as the carry does.
    - *For the writer:* Show the cut of one sequence with four terms before the general statement. Problem: x.mod.sequences.missing. Picture: the four elements of the middle group as two heaps over the two elements of the quotient, once with the carry drawn as an arrow. Say that carrying in ordinary addition is this phenomenon.
 3. **When does the middle fall apart into the two ends?** **Exists:** `dev.mod.sequences.sections.two-small-clocks`. 3 atoms.
    - *Answer:* When there is a way back: a linear map from the quotient that picks one element in each class. For a cyclic group of order $mn$ and its subgroup of order $m$ this happens exactly if $m$ and $n$ have no common factor. Over a quotient with a basis there is always a way back, and any two ways differ by a map into the submodule.
@@ -284,6 +292,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Needs* [What does it mean that an arrow kills exactly what arrives?](#sequences): Injective and surjective as exactness.
    - *Needs* [How much do the two ends of a short sequence tell about the middle?](#sequences): The two sequences with equal ends and different middles.
    - *Leads to* [What does chasing a diagram really prove?](#exact): Longer rows, the five lemma and the snake.
+   - *Leads to* [What does a kept subspace look like in the matrix?](linear.md#invariant): A linear map that keeps a subspace $U$ acts on $U$ and on the quotient $V/U$. It is the middle map, and these two are the outer ones. So, without determinants, a matrix with a block of zeros is invertible if both diagonal blocks are.
    - *For the writer:* Show here the last part of the definition, on commuting diagrams. Begin with multiplication by $-1$ and by $3$ from the example. To chase means to move an element along the arrows. Draw the diagram three times and mark the element at each stop. The correction step in the proof of surjectivity is the heart: "not yet right, but wrong only by something from the left".
 5. **What is left over if a sequence is not exact?** **Exists:** `dev.mod.sequences.graph.nine-junctions`. 1 atoms.
    - *Answer:* If two arrows in a row give zero, the kernel contains the image, and their quotient is the homology. It is zero exactly where the sequence is exact. For a network of points and edges the two homology spaces count the pieces and the independent loops.

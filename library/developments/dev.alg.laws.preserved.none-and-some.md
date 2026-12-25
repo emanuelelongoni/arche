@@ -128,7 +128,9 @@ Fields have the keys $+$, $-$, $0$, $\cdot$ and $1$. Show that no laws in these 
 Take the product $K \times K$ of a field with itself. It satisfies all laws that hold in $K$. But $(1, 0) \cdot (0, 1) = (0, 0)$, although neither factor is $(0, 0)$, and in a field a product is $0$ only if a factor is. So $K \times K$ is no field. It has left the class.
 :::
 
-This is why no definition of a field consists of laws alone. The product of two fields is no field. One can also leave by way of a part: $\mathbb{Z}$ is a part of $\mathbb{Q}$. One way out is enough.
+This is why [no definition of a field consists of laws alone][^elsewhere]. The product of two fields is no field. One can also leave by way of a part: $\mathbb{Z}$ is a part of $\mathbb{Q}$. One way out is enough.
+
+[^elsewhere]: The remainders modulo $6$ show it too. They are the product of those modulo $2$ and modulo $3$, two fields. Geometers say that near each of its two points this ring is a field. [What is left if one looks only near a prime ideal?](/read/dev.ring.points.near.around-a-prime)
 
 The other way round is true as well, and much less expected: *a class that contains some algebra with at least one element, and that one cannot leave in any of the three ways, is described by laws.* Here products of infinitely many algebras count too. This is [a theorem of Birkhoff](/atom/alg.universal.birkhoff). We do not prove it here.
 

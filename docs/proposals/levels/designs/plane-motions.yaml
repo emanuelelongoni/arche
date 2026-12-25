@@ -117,3 +117,34 @@ readings:
     shows:
       terms: [grp.linear.orthogonal-group, comb.graphs.maps, grp.actions.orbit, grp.actions.stabiliser]
       proofs: [grp.reflections.platonic.proof]
+  - id: what-does-a-group-leave-alone
+    exists: dev.geo.motions.invariants.rubber-sheet
+    question: What does a group leave alone?
+    role: bridge
+    joins: [affine, projective, two-orders, sentences]
+    answer: >-
+      Exactly the quantities that are constant on its orbits. So a map that carries one figure to another proves that nothing distinguishes them, and if all figures are in one orbit, a kept statement needs to be tested on one of them only. A larger group keeps less. Conversely, on a finite set one relation with enough places tells the whole group. On an infinite set relations with finitely many places see a map only on finite lists.
+    opening: >-
+      A triangle is drawn on a rubber sheet, and the sheet is stretched. Lengths and right angles are lost. How can one be certain that no clever construction finds a number for two points that is the same before and after?
+    able:
+      - prove that something cannot be measured by carrying one figure to another
+      - find all kept quantities from the orbits
+      - say which maps keep a statement, and test it on the best figure of an orbit
+      - write down a relation that only the elements of a given finite permutation group keep
+    needs:
+      plane-motions/which-maps-keep-distances: The maps that keep distances, the first group of the list.
+      affine/three-points: An affine map is decided by three points, whose images may be chosen.
+    helps:
+      projective/what-photograph-keeps: Photographs, and the cross ratio of four points.
+      orbit-counting/commuting: Orbits of a group on pairs of elements.
+      cycles/what-sign: Even and odd permutations, for a group that relations with few places cannot see.
+    atoms: [geo.affine.determined]
+    shows:
+      terms: [geo.affine.map, grp.actions.orbit]
+    leads:
+      two-orders/operations-and-relations: Operations with several inputs take the place of bijections. On a finite set relations tell again what can be built.
+      sentences/what-is-seen: What can be said is kept by all symmetries. But something may be kept by all of them, and no sentence says it.
+      dual/what-subspace-become-among-measurements: Vectors and equations are the two sides, and the closed sets are the subspaces.
+      galois/why-nothing-lost-either-direction: For a finite Galois extension the two sides are automorphisms and elements of the field, and again every subgroup is closed.
+    note: >-
+      The statements on kept quantities, on the relation that knows the group, on even permutations and on infinite sets are proved in the page and need certificates. Do not say that the statement on heights is not kept. It is true for every triangle, so it is constant. One only cannot see this in advance.

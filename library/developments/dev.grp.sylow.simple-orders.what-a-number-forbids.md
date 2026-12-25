@@ -16,6 +16,7 @@ assumes:
   - {atom: grp.homs.kernel-normal, capability: apply}
   - {atom: grp.pgroups.centre-nontrivial, capability: state}
   - {atom: grp.permutations.sign, capability: apply}
+mathematics: dev.grp.sylow.simple-orders.what-a-number-forbids/mathematics.yaml
 ---
 
 Take a group with twenty elements. Its Sylow $5$-subgroups are $1$ modulo $5$ in number, and their number divides $4$. So there is one, and it is normal. Every group with twenty elements has a normal subgroup with five.
@@ -112,7 +113,9 @@ A group moves its Sylow $p$-subgroups by conjugation, and the $k$ cosets of a su
 Let $G$ be a finite simple group that is not abelian. If $G$ has $k > 1$ Sylow $p$-subgroups, or a subgroup of index $k > 1$, then $G$ is isomorphic to a subgroup of $A_k$. So $|G|$ divides $\frac{k!}{2}$.
 :::
 
-The same idea works with a set that every group has: the group itself. Let $G$ have $2u$ elements, where $u$ is odd and greater than $1$. By Cauchy's theorem there is an element $t$ of order $2$. Multiply all elements of $G$ by $t$ from the left. No element stays where it is, and they [change places in pairs][^swaps]. There are $u$ pairs, so this permutation is odd. So some elements of $G$ make odd permutations. The others form a normal subgroup of index $2$, and $G$ is not simple.
+The same idea works with a set that every group has: the group itself. Let $G$ have $2u$ elements, where $u$ is odd and greater than $1$. By Cauchy's theorem there is an element $t$ of order $2$. Multiply all elements of $G$ by $t$ from the left. No element stays where it is, and they [change places in pairs][^swaps]. There are $u$ pairs, so this permutation is odd. So some elements of $G$ make [odd permutations][^elsewhere]. The others form a normal subgroup of index $2$, and $G$ is not simple.
+
+[^elsewhere]: The sign is the determinant of the map $x \mapsto tx$, written as a matrix with one row and one column for each element of $G$. For numbers instead of group elements the determinant of $x \mapsto \alpha x$ is [the norm](/read/dev.nt.whole.norm.what-ordinary-integers-know).
 
 [^swaps]: ![swaps]
   A group with ten elements, multiplied by an element of order $2$. There are five exchanges, and five is odd.

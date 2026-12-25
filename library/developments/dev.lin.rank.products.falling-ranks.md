@@ -119,7 +119,9 @@ Get the lower bound from the upper one, without a new argument about images.
 Write $A = (A + B) + (-B)$. The matrices $B$ and $-B$ have the same rank. So $\operatorname{rank} A \le \operatorname{rank}(A + B) + \operatorname{rank} B$, that is, $\operatorname{rank} A - \operatorname{rank} B \le \operatorname{rank}(A + B)$. Exchange $A$ and $B$ for the other sign.
 :::
 
-You know this pattern from the absolute value: $\big||x| - |y|\big| \le |x + y| \le |x| + |y|$. Indeed one can take $\operatorname{rank}(A - B)$ as the *distance* of two matrices. It is $0$ only if they are equal, it is the same in both directions, and a detour is never shorter. A matrix of rank $r$ is [a sum of $r$ products of a column and a row](/read/dev.lin.rank.rows.thousand-rows). So in this distance two matrices are close if they differ by a few such products, even if every single number is different.
+You know this pattern from the absolute value: $\big||x| - |y|\big| \le |x + y| \le |x| + |y|$. Indeed one can take $\operatorname{rank}(A - B)$ as the *distance* of two matrices. It is $0$ only if they are equal, it is the same in both directions, and [a detour is never shorter][^elsewhere]. A matrix of rank $r$ is [a sum of $r$ products of a column and a row](/read/dev.lin.rank.rows.thousand-rows). So in this distance two matrices are close if they differ by a few such products, even if every single number is different.
+
+[^elsewhere]: It is also unchanged if one adds the same matrix to both. But it is no length in the usual sense. The matrix $2A$ should be twice as far from $0$ as $A$, and it has the same rank. [Which distances come from lengths?](/read/dev.ana.near.unit-ball.no-dents)
 
 ::drills sums
 

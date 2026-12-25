@@ -34,7 +34,9 @@ Let $p(x) = c_0 + c_1x + c_2x^2 + c_3x^3$. Calculate $p(0)$, $p'(0)$, $p''(0)$ a
 They are $c_0$, $c_1$, $2c_2$ and $6c_3$. Each step brings the exponent down as a factor, and $3 \cdot 2 \cdot 1 = 6$. All terms with a higher power still contain an $x$ and vanish at $0$, and all with a lower power are gone. So $c_3$ must be $\frac{f'''(0)}6$. For the sine this is $-\frac16$. The $120$ is $5 \cdot 4 \cdot 3 \cdot 2 \cdot 1$.
 :::
 
-So there is no choice. In general, with any point $a$ as the centre, the coefficient of $(x - a)^k$ must be $\frac{f^{(k)}(a)}{k!}$. The polynomial with these coefficients up to $k = n$ is called the [*Taylor polynomial*][^picture] $T_n$ of $f$ at $a$.
+So [there is no choice][^elsewhere]. In general, with any point $a$ as the centre, the coefficient of $(x - a)^k$ must be $\frac{f^{(k)}(a)}{k!}$. The polynomial with these coefficients up to $k = n$ is called the [*Taylor polynomial*][^picture] $T_n$ of $f$ at $a$.
+
+[^elsewhere]: If $f$ is a polynomial, these first terms are simply its remainder on division by $(x - a)^{n + 1}$. A value at a point is a remainder too, on division by $x - a$. [How many theorems is the theorem on remainders?](/read/dev.ring.interpolation.crt.three-theorems)
 
 [^picture]: ![sine]
   The sine, in red, and its polynomials of the degrees $1$, $3$, $5$ and $7$ at $0$. Each follows it a little farther.

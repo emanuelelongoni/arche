@@ -77,6 +77,7 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Afterwards the reader can* say what happens when a sum of masses is 0
    - *Needs* [What can one do with points when none of them is zero?](#affine): Averages step by step.
    - *Helped by* [What can be measured without a ruler?](#affine): What the ratios on the sides mean.
+   - *Leads to* [When do differences come from heights?](combinatorics.md#graph-means): Three ratios come from masses exactly if their product round the triangle is $1$. In any network, steps come from heights exactly if every round trip adds up to $0$. That page also finds how many round trips one has to test.
 6. **Where do the numbers of a plane come from?** **Exists:** `dev.geo.affine.coordinates.nine-players`. 5 atoms.
    - *Answer:* From its shifts. Suppose only that two points lie on one line, that there is one parallel through each point, and that Desargues's theorem holds. Then the shifts form a commutative group that carries any point to any other in one way, and the maps of this group that keep every direction form a division ring. With it the plane has coordinates. The numbers commute exactly when Pappus's theorem holds.
    - *Opening:* Four points, and all six pairs of them as lines. Each line has exactly one parallel through each point outside it. Which numbers does this plane have?
@@ -84,6 +85,7 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Afterwards the reader can* find the numbers of a small plane
    - *Afterwards the reader can* say what the theorems of Desargues and Pappus mean for calculation
    - *Needs* [What can one do with points when none of them is zero?](#affine): Shifts, and a space on which they act without a preferred point.
+   - *Leads to* [How does one recognise a direct product from inside?](groups.md#direct): Two shifts in different directions commute because each keeps the lines of the other. That page has the same argument for any group. If two normal subgroups have only the identity in common, every element of one commutes with every element of the other.
 7. **Must a map that keeps straight lines be linear?** **Exists:** `dev.geo.affine.lines.where-did-it-go`. 1 atoms.
    - *Answer:* For a bijection in dimension at least 2 over a field with more than two elements: up to a shift and an automorphism of the numbers, yes. A bijection that sends lines to lines keeps parallels, so it keeps parallelograms, so it keeps sums. Then it treats the multiples of every vector by one and the same rule, and this rule is an automorphism of the field. The real numbers have no automorphism except the identity. The complex numbers have others, and conjugation keeps all complex lines.
    - *Opening:* Someone rearranges the points of the plane. No point is lost or used twice, and the points of every straight line form a straight line again. Nothing is said about distances, and not even that neighbouring points stay near each other. Yet the new places are given by two formulas of the first degree. Why?
@@ -97,7 +99,26 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Helped by* [Where do the numbers of a plane come from?](#affine): There the numbers are made from the lines, so that it is less surprising that the lines keep them.
    - *Leads to* [How much of a projective map must one know to know all of it?](#projective): The same question for maps that may send a point to infinity.
    - *Leads to* [What do all algebraically closed fields have in common?](fields.md#transcendence): The real numbers have only one automorphism, and so every bijection of the real plane that sends lines to lines is affine. The complex numbers have very many. Each of them, applied to both coordinates, gives a bijection of $\mathbb{C}^2$ that sends lines to lines.
+   - *Leads to* [For which $n$ does the stabiliser of a point in $S_n$ have a normal complement?](groups.md#complements): Over the field with two elements all $24$ rearrangements of the four points of the plane are affine. So $S_4$ is made of the four shifts and the six maps fixing one point. For five or more points $S_n$ does not split like this.
    - *For the writer:* Picture: the plane of two crossing lines, with a third point caught on a line through both; this is the step that needs a third number. Tools from elsewhere: what an automorphism of a field is, with conjugation as the example, and that between two real numbers lies a rational one. The proof is long. Divide it as the atom does, and let the reader do the case of dependent vectors. A second exercise: which bijections of a line keep its only line? This shows why the dimension must be at least 2.
+8. **What does an average prove?** *(bridge)* **Exists:** `dev.geo.affine.average.ask-everybody`. 2 atoms.
+   - *Answer:* That a question with a symmetry has a symmetric answer, if averages of answers are answers. Let a finite group with $N$ elements act on a non-empty flat by affine maps, and let it be possible to divide by $N$. Then the average of the points to which the group carries one point is left alone by the whole group. The points may be places, answers of an equation, projections or cosets. So one proof gives the centre of a figure, invariant complements and the conjugacy of complements. One flat, the ways to share a loaf among the elements of the group, decides for all others.
+   - *Opening:* Three people share a loaf, $x+y+z=1$. The question treats them alike, and one of its answers does so too. If they have found a coin that cannot be cut, there are many answers and no such answer.
+   - *Afterwards the reader can* look at all answers of a question at once and let its symmetries act on them
+   - *Afterwards the reader can* replace something that has no averages by something that has them, a subspace by a projection
+   - *Afterwards the reader can* say where the proof divides, and find a flat without a fixed point if one cannot divide
+   - *Afterwards the reader can* state the theorem for points with a commutative group of shifts, without a field
+   - *Needs* [What can one do with points when none of them is zero?](#affine): Averages of points, and the maps that respect them.
+   - *Helped by* [Which groups can a figure in the plane have?](#plane-motions): The centre of a figure with finitely many symmetries is found by the same average.
+   - *Helped by* [How many complements are there?](groups.md#complements): Complements of a normal subgroup, and an example where they are not conjugate.
+   - *Helped by* [What does an isomorphism keep?](groups.md#homs): Homomorphisms of groups.
+   - *Helped by* [Why is there always a basis?](linear.md#basis): A basis of a subspace can be completed to a basis of the space.
+   - *Leads to* [What does averaging prove, and over what may one average?](groups.md#complete-reducibility): Over what else may one average? There compact groups and some infinite ones take the place of finite groups.
+   - *Leads to* [How is the shadow of a vector computed?](linear.md#nearest): A finite group of real matrices leaves some inner product alone. For this inner product the vectors perpendicular to an invariant subspace form an invariant complement.
+   - *Leads to* [When does the middle fall apart into the two ends?](algebra.md#sequences): A projection that keeps $W$ is a way back for the inclusion of $W$. The average makes a way back that agrees with the group.
+   - *Leads to* [What does it mean to be free on something?](categories.md#free-forget): The maps from this flat to a flat $X$ that respect averages and the group correspond to the points of $X$. So it is free on one point.
+   - Joins: [When does a subgroup map isomorphically onto the quotient?](groups.md#complements) · [What can be done to the plane without changing any distance?](#plane-motions) · [What is the nearest point of a subspace?](linear.md#nearest)
+   - *For the writer:* The general theorem, for a torsor under a commutative group on which multiplication by $N$ is a bijection, and the flat that decides for all are proved in the page and need certificates. The conjugacy of complements is a use of the general theorem: the other complement acts on the cosets of the first. Do not claim that dividing by $N$ is necessary in each single case. The proof with an inner product needs positive weights and is a problem.
 
 <a id="plane-motions"></a>
 
@@ -149,6 +170,24 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Afterwards the reader can* match the solids with the groups of rotations
    - *Needs* [Which groups can a figure in the plane have?](#plane-motions): Finite groups of isometries.
    - Joins: [Which groups can be the symmetries of a pattern or a solid?](groups.md#rotations) · [How can someone inside a surface know that it is curved?](#inside-surface) · [What does an alternating sum know about a space?](topology.md#euler)
+5. **What does a group leave alone?** *(bridge)* **Exists:** `dev.geo.motions.invariants.rubber-sheet`. 1 atoms.
+   - *Answer:* Exactly the quantities that are constant on its orbits. So a map that carries one figure to another proves that nothing distinguishes them, and if all figures are in one orbit, a kept statement needs to be tested on one of them only. A larger group keeps less. Conversely, on a finite set one relation with enough places tells the whole group. On an infinite set relations with finitely many places see a map only on finite lists.
+   - *Opening:* A triangle is drawn on a rubber sheet, and the sheet is stretched. Lengths and right angles are lost. How can one be certain that no clever construction finds a number for two points that is the same before and after?
+   - *Afterwards the reader can* prove that something cannot be measured by carrying one figure to another
+   - *Afterwards the reader can* find all kept quantities from the orbits
+   - *Afterwards the reader can* say which maps keep a statement, and test it on the best figure of an orbit
+   - *Afterwards the reader can* write down a relation that only the elements of a given finite permutation group keep
+   - *Needs* [Which maps keep distances?](#plane-motions): The maps that keep distances, the first group of the list.
+   - *Needs* [How much of a map must one know to know all of it?](#affine): An affine map is decided by three points, whose images may be chosen.
+   - *Helped by* [What does a photograph of a plane keep?](#projective): Photographs, and the cross ratio of four points.
+   - *Helped by* [How likely is it that two elements commute?](groups.md#orbit-counting): Orbits of a group on pairs of elements.
+   - *Helped by* [What is the sign of a permutation?](groups.md#cycles): Even and odd permutations, for a group that relations with few places cannot see.
+   - *Leads to* [Is there always a reason why an operation cannot be built?](algebra.md#two-orders): Operations with several inputs take the place of bijections. On a finite set relations tell again what can be built.
+   - *Leads to* [What can a language say about the elements of a structure?](logic.md#sentences): What can be said is kept by all symmetries. But something may be kept by all of them, and no sentence says it.
+   - *Leads to* [What does a subspace become among the measurements?](linear.md#dual): Vectors and equations are the two sides, and the closed sets are the subspaces.
+   - *Leads to* [Why is nothing lost in either direction?](fields.md#galois): For a finite Galois extension the two sides are automorphisms and elements of the field, and again every subgroup is closed.
+   - Joins: [What is geometry before anyone has chosen an origin?](#affine) · [What survives when only straight lines are kept?](#projective) · [When do two orders answer each other?](algebra.md#two-orders) · [What is a sentence, and when is it true?](logic.md#sentences)
+   - *For the writer:* The statements on kept quantities, on the relation that knows the group, on even permutations and on infinite sets are proved in the page and need certificates. Do not say that the statement on heights is not kept. It is true for every triangle, so it is constant. One only cannot see this in advance.
 
 <a id="triangle"></a>
 
@@ -232,6 +271,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
    - *Helped by* [How much of a map must one know to know all of it?](#affine): The same question for affine maps, with three points.
    - *Leads to* [What do Pappus and Desargues know about numbers?](#projective): If a plane is given by its lines alone, the numbers must be found first.
    - *Leads to* [Which groups are sharply transitive on triples?](groups.md#multiply): For three different points of a projective line and three different places on it, exactly one projective map sends the points to the places in the given order. Which other groups of permutations have this property for lists of three points?
+   - *Leads to* [How is a simple group of order $168$ pinned down?](groups.md#no-simple-order): The projective line over the numbers modulo $7$ has eight points, and three different ones are a frame. So there are $8 \cdot 7 \cdot 6 = 336$ projective maps. Half of them form the only simple group with $168$ elements.
    - *For the writer:* Picture: the painting as a quadrilateral and as a rectangle, with the crossing of the diagonals in both. The torsor is met again: shifts and points, affine maps and frames, projective maps and projective frames. Put the three in one table with the number of points, n+1 and n+2. The atom on frames writes n for the dimension of the vector space, one more than that of our projective space, and its frames have n+1 points where we count one more than the dimension plus 1, and PGL is the group of projective maps; translate it. The computation for the kite in geo.infinity.false-four-points.witness is the example. The step from "every three span" to "one common factor" is the whole proof for frames. The proof on lines removes a hyperplane and uses the theorem for what is left; the field with two elements needs its own three lines.
 4. **What if points and equations change places?** *(bridge)* **Exists:** `dev.geo.infinity.duality.off-the-paper`. 4 atoms.
    - *Answer:* A hyperplane is a linear equation up to a factor, and so it is a point of another projective space. Every relation between flats is turned round: contained becomes contains, and the join becomes the intersection. So each theorem on points and lines of the plane gives a second one. The theorem of Desargues gives its own converse. In linear algebra this is the passage from a space to its dual.

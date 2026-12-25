@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: table-of-marks
+  title: An action, known by counting
+  question: |-
+    Let $G$ be a finite group. For each subgroup $K$ count the points of a finite set with an action of $G$ that all of $K$ leaves alone. These counts are the *marks* of the action.
+
+    1. For the group $S_3$ take one subgroup from each class of conjugate subgroups. There are four. Make a table: a row for each action on cosets $G/H$, a column for each $K$, and in it the number of points of $G/H$ that $K$ leaves alone.
+    2. Order the subgroups by size. Why does the table have only zeros on one side of the diagonal? What stands on the diagonal? Show from this that two finite sets with an action of $G$ and the same marks are the same, as sets with an action.
+    3. Is it enough to count only the points that single *elements* leave alone? Try the group with four elements in which every square is $e$. Look for two different actions on six points.
+    4. For which groups are single elements enough? Collect examples, guess, and prove what you can.
+    5. The marks of two actions can be added and multiplied. What happens to the points? Which lists of four whole numbers are the marks of an action of $S_3$? Find a test with remainders.
+  good:
+  - "The table in part 1 is complete, and one entry in it is explained in words."
+  - "The proof in part 2 rebuilds the action from the marks, step by step."
+  - "In part 3 the two actions are shown to be different, and their counts to be equal."
+  note: |-
+    Checks for $S_3$, with the subgroups in the order $1$, $C_2$, $C_3$, $S_3$: the four rows are $6, 0, 0, 0$, then $3, 1, 0, 0$, then $2, 0, 2, 0$, and $1, 1, 1, 1$.
+  why: |-
+    *A linear system for symmetries.* Sort the subgroups well, and the question what an action is made of becomes a system of equations that one solves from one end.
+- id: figures-from-a-group
+  title: Figures made from a group
+  question: |-
+    Take a group $G$ and two subgroups $A$ and $B$. Call the cosets $gA$ points and the cosets $gB$ lines. A point lies on a line if the two cosets have an element in common. The group moves the points and the lines, and it keeps this relation.
+
+    1. Let $G = S_3$, and let $A$ and $B$ be two different subgroups with two elements. Draw the figure. Then let $G$ be the group of the eight symmetries of a square and find $A$ and $B$ that give the corners and the sides.
+    2. How many points lie on a line? How many lines go through a point? When can one get from each point to each other point, going along lines? Give conditions on $A$ and $B$.
+    3. When do two different points lie on at most one common line? Look for a condition on the products $ab$ and $ba$.
+    4. A figure is given, with a group that carries each pair of a point and a line through it to each other such pair. Is it one of our figures? Prove it, or say what is missing.
+    5. Make a figure in which any two points lie on exactly one line, and any two lines have exactly one common point. Seven points are enough. Which group did you use?
+  good:
+  - "The numbers in part 2 are indices, and it is proved why."
+  - "The condition in part 3 is tested on a pair $A$, $B$ that violates it."
+  - "Part 4 says which points and lines are matched with which cosets, and why this keeps \"lies on\"."
+  note: |-
+    Checks: the first figure has three points and three lines, two points on each line. In part 2 the subgroup $A \cap B$ plays a part, and also the subgroup that $A$ and $B$ generate together.
+  why: |-
+    *Geometry without a plane.* Points and lines need not be anywhere. Two subgroups know the whole figure, and the group is there before the drawing.

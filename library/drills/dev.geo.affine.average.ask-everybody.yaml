@@ -1,0 +1,205 @@
+owner: dev.geo.affine.average.ask-everybody
+piles:
+- name: average
+  title: Ask everybody
+  show: 3
+  place: before "What can a point be?"
+  note: '*Check that the average exists.* Look at all the answers that the group makes out of one of them. Can one divide
+    by the number of elements, and is the average again an answer?'
+  items:
+  - id: dev.geo.affine.average.ask-everybody/four-steps
+    marks: {purpose: average-of-orbit, capability: apply, about: [geo.plane.finite-group], needs: [], world: plane, load: 1,
+      belief: The average depends on the point with which one begins.}
+    form: numbers
+    question: The map $g(x, y) = (y,\ 6 - x)$ of the plane gives the identity if it is done four times. Take the average
+      of $(1, 0)$ and of the next three points to which $g$ carries it. Which point do you get?
+    rows:
+    - first coordinate
+    - second coordinate
+    answer:
+    - 3
+    - 3
+    explanation: The points are $(1, 0)$, $(0, 5)$, $(5, 6)$ and $(6, 1)$. The sums of the coordinates are $12$ and $12$,
+      so the average is $(3, 3)$. Indeed $g(3, 3) = (3, 3)$. Any other point to begin with gives the same, since $x = y$
+      and $y = 6 - x$ have only this common solution.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AskEverybody.lean
+      declaration: Arche.Drills.Items.AskEverybody.four_steps
+      scope: To be written.
+  - id: dev.geo.affine.average.ask-everybody/fair-clock
+    marks: {purpose: when-one-can-divide, capability: apply, about: [grp.extensions.maschke], needs: [], world: Z/6, load: 2,
+      belief: A symmetric linear equation always has a symmetric solution.}
+    form: choice
+    many: true
+    question: Calculate modulo $6$. For which $n$ has the equation $x_1 + x_2 + \dots + x_n = 1$ a solution in which all
+      $x_i$ are equal?
+    options:
+    - $n = 3$
+    - $n = 4$
+    - $n = 5$
+    - $n = 6$
+    - $n = 7$
+    - $n = 9$
+    answer:
+    - 2
+    - 4
+    explanation: If all $x_i$ are equal to $s$, then $ns = 1$ modulo $6$. This is possible exactly if $n$ and $6$ have no
+      common divisor except $1$. Here these are $5$, with $s = 5$, and $7$, with $s = 1$. For $n = 4$ one gets only $4s
+      \in \{0, 2, 4\}$, and for $n = 9$ only $0$ and $3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AskEverybody.lean
+      declaration: Arche.Drills.Items.AskEverybody.fair_clock
+      scope: To be written.
+  - id: dev.geo.affine.average.ask-everybody/which-sets
+    marks: {purpose: averages-stay-inside, capability: recognise, about: [grp.extensions.maschke], needs: [], world: functions,
+      load: 2, belief: It is enough that the group carries answers to answers.}
+    form: choice
+    many: true
+    question: A finite group acts on a set $X$ of real functions on the real line, and every element of the group carries
+      sums to sums and multiples to the same multiples. For which of these sets $X$ does the average of the images of a
+      function in $X$ always lie in $X$ again?
+    options:
+    - the functions with $f(0) = 1$
+    - the functions with $f(0) \ge 1$
+    - the functions with $f(0)^2 = 1$
+    - the functions with $f(x) = f(0) + x$ for all $x$
+    - the functions that are nowhere $0$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'The average uses only positive weights that add up to $1$. The functions with $f(0) = 1$, those with $f(0)
+      \ge 1$ and those with $f(x) = f(0) + x$ for all $x$ are closed under such averages. Not so the functions with $f(0)^2
+      = 1$: the average of the constants $1$ and $-1$ is $0$. And the average of the functions $1$ and $-1$ vanishes everywhere,
+      although neither of them vanishes anywhere.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AskEverybody.lean
+      declaration: Arche.Drills.Items.AskEverybody.which_sets
+      scope: To be written.
+- name: points
+  title: What is averaged?
+  show: 2
+  place: before "Less than a field"
+  note: '*Say what the points are.* A subspace has no average, but the projection that belongs to it has one. Before you
+    use the theorem, ask whether one can divide by the number of elements in the field.'
+  items:
+  - id: dev.geo.affine.average.ask-everybody/mirror-projection
+    marks: {purpose: average-a-projection, capability: apply, about: [grp.extensions.maschke], needs: [], world: Q^2, load: 2,
+      belief: The average of projections is no projection.}
+    form: numbers
+    question: Let $G$ consist of the identity and of the exchange of the two coordinates of $\mathbb Q^2$. The map $p(x,
+      y) = (x, x)$ leaves the vectors of the line $x = y$ alone. Take the average of the maps $v \mapsto g\,p(g^{-1}v)$
+      for the two elements $g$ of $G$. Where does it send $(4, 10)$?
+    rows:
+    - first coordinate
+    - second coordinate
+    answer:
+    - 7
+    - 7
+    explanation: For the exchange $g$ one gets $(x, y) \mapsto (y, x) \mapsto (y, y) \mapsto (y, y)$. So the average is
+      $(x, y) \mapsto \tfrac{x + y}2\,(1, 1)$, and $(4, 10)$ goes to $(7, 7)$. It is $0$ on the line $x = -y$, which the
+      exchange carries into itself.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AskEverybody.lean
+      declaration: Arche.Drills.Items.AskEverybody.mirror_projection
+      scope: To be written.
+  - id: dev.geo.affine.average.ask-everybody/complement-for-certain
+    marks: {purpose: where-one-can-divide, capability: recognise, about: [grp.extensions.maschke], needs: [], world: representations,
+      load: 2, belief: Over the rational numbers one can always average.}
+    form: choice
+    many: true
+    question: A group $G$ acts by linear maps on a space $V$ of finite dimension over the field $F$, and it carries a subspace
+      $W$ into itself. In which cases is there for certain a subspace $U$ with $V = W \oplus U$ that $G$ carries into itself
+      too?
+    options:
+    - $G$ has $2$ elements and $F = \mathbb Q$
+    - $G$ has $2$ elements and $F = \mathbb Z/2$
+    - $G$ has $3$ elements and $F = \mathbb Z/2$
+    - $G$ is infinite and $F = \mathbb Q$
+    answer:
+    - 0
+    - 2
+    explanation: If $G$ is finite and one can divide by its number of elements in $F$, one averages a projection. This is
+      so for $2$ over $\mathbb Q$ and for $3$ modulo $2$. Modulo $2$ the exchange of the two coordinates carries the line
+      of $(1, 1)$ into itself, and neither of the other two lines. Over $\mathbb Q$ the maps $(x, y) \mapsto (x + ny, y)$
+      for whole $n$ form a group, and the first axis is the only line that all of them carry into itself.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AskEverybody.lean
+      declaration: Arche.Drills.Items.AskEverybody.complement_for_certain
+      scope: To be written.
+- name: shifts
+  title: Points and shifts
+  show: 3
+  place: before "The question behind all questions"
+  note: '*Look at the shifts.* Which of them does the group leave alone? They tell how many symmetric answers there are.
+    And look whether every shift is $N$ times exactly one other.'
+  items:
+  - id: dev.geo.affine.average.ask-everybody/no-average-here
+    marks: {purpose: weights-need-sum-one, capability: explain, about: [grp.extensions.maschke], needs: [], world: F_2,
+      load: 2, belief: A sum of points that is symmetric is a symmetric point.}
+    form: fault
+    question: Let $G$ consist of the identity and one other element $g$. It acts by affine maps on a flat $X$ over the field
+      with the two elements $0$ and $1$. Somebody wants to show that $g$ leaves a point alone. Which is the first line that
+      does not follow?
+    lines:
+    - Take a point $x$ of $X$. As $g(g(x)) = x$, the element $g$ exchanges $x$ and $g(x)$.
+    - An affine map sends an average to the average of the images, with the same weights.
+    - So $c = x + g(x)$ is a point of $X$.
+    - Applying $g$ gives $g(x) + x$, and this is $c$ again.
+    answer: 2
+    explanation: 'With $1 + 1 = 0$ the weights $1$ and $1$ add up to $0$. So $x + g(x)$ is a shift, namely the one from
+      $x$ to $g(x)$, and not a point of $X$. The claim is false: on the pairs $(x, y)$ with $x + y = 1$ the exchange of
+      $x$ and $y$ leaves nothing alone.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AskEverybody.lean
+      declaration: Arche.Drills.Items.AskEverybody.no_average_here
+      scope: To be written.
+  - id: dev.geo.affine.average.ask-everybody/how-many-fair
+    marks: {purpose: fixed-shifts, capability: apply, about: [grp.extensions.maschke], needs: [], world: F_5^3, load: 2,
+      belief: There is at most one symmetric answer.}
+    form: numbers
+    question: Let $X$ consist of the triples $(x, y, z)$ of numbers modulo $5$ with $x + y + z = 1$. How many of them are
+      not changed
+    rows:
+    - if one renames the three coordinates in any way?
+    - if one exchanges the first two?
+    answer:
+    - 1
+    - 5
+    explanation: If all renamings leave the triple alone, then $x = y = z$ and $3x = 1$. Modulo $5$ this gives $x = 2$,
+      so there is one. If only the first two are exchanged, the triple is $(x, x, 1 - 2x)$ with any $x$, so there are five.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AskEverybody.lean
+      declaration: Arche.Drills.Items.AskEverybody.how_many_fair
+      scope: To be written.
+  - id: dev.geo.affine.average.ask-everybody/conjugate-for-certain
+    marks: {purpose: coprime-gives-conjugate, capability: recognise, about: [grp.extensions.schur-zassenhaus-abelian-kernel],
+      needs: [], world: complements, load: 2, belief: All complements of a normal subgroup are conjugate.}
+    form: choice
+    many: true
+    question: Let $A$ be a commutative normal subgroup of a finite group $G$, and let $K$ and $K^{\prime}$ be two subgroups
+      that have exactly one element in each coset of $A$. In which cases are $K$ and $K^{\prime}$ conjugate for certain?
+    options:
+    - $A$ and $K$ have $2$ elements each
+    - $A$ has $4$ elements and $K$ has $3$
+    - $A$ and $K$ have $3$ elements each
+    - $A$ has $5$ elements and $K$ has $4$
+    answer:
+    - 1
+    - 3
+    explanation: It is enough that the numbers of elements of $A$ and of $K$ have no common divisor except $1$. This holds
+      for $4$ and $3$ and for $5$ and $4$. In the group with four elements in which every square is $e$ a subgroup with
+      $2$ elements has two such partners. The group is commutative, so they are not conjugate. The group with nine elements
+      in which every cube is $e$ shows the same for $3$ and $3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AskEverybody.lean
+      declaration: Arche.Drills.Items.AskEverybody.conjugate_for_certain
+      scope: To be written.

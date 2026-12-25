@@ -107,7 +107,9 @@ If two maps move only finitely many numbers, then so does one after the other. B
 Let $g$ send each of the numbers $a_1, \dots, a_k$ to the next one, and leave all others where they are. It moves only finitely many numbers. So it preserves the relation, and $(g(a_1), \dots, g(a_k)) = (a_1 + 1, \dots, a_k + 1)$ belongs to it.
 :::
 
-A relation looks through a window with $k$ places. Through each such window the map $a \mapsto a + 1$ looks like one that can be built. Finitely many windows never show that it cannot. It takes infinitely many.
+A relation looks through a [window with $k$ places][^elsewhere]. Through each such window the map $a \mapsto a + 1$ looks like one that can be built. Finitely many windows never show that it cannot. It takes infinitely many.
+
+[^elsewhere]: Open sets of an infinite product look through such windows too: each restricts only finitely many coordinates. In that topology $a \mapsto a + 1$ is a limit of maps that move finitely many numbers. [How many coordinates may an open set restrict?](/read/dev.top.built.product-map.all-coordinates)
 
 ::drills infinite
 

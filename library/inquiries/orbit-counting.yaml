@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: fair-count
+  title: Count each thing by its weight
+  question: |-
+    Divide the number of arrangements by the number of symmetries, and you often get no whole number. Perhaps this quotient still counts something.
+
+    1. A finite group $G$ acts on a finite set $X$. Give each orbit the weight $1/|G_x|$, where $x$ is one of its points. Show that this does not depend on $x$, and that the weights of all orbits add up to $|X|/|G|$. Try it on the necklaces with four beads in two colours.
+    2. A graph on $n$ points is given by the pairs that are joined. Forget the names of the points. Then each graph has the weight $1$ divided by the number of its symmetries. What is the sum of all these weights? Compare it with the number of graphs for $n = 4$ and $n = 5$.
+    3. For large $n$ the two numbers in part 2 come near to each other: their quotient tends to $1$. What does this say about the symmetries of most graphs? Which direction can you prove?
+    4. Now take *all* finite sets, up to renaming their elements. A set with $n$ elements has $n!$ symmetries. What is the sum of the weights of all finite sets? What do you get if each element may also have one of $k$ colours?
+    5. Which rules for counting hold for weights as well? Try disjoint unions, pairs, and maps with equal fibres.
+  good:
+  - "The necklace example lists each orbit with its weight."
+  - "It is said which statements are exact and which are true only for large $n$."
+  - "Part 5 has a proof for one rule and a warning for another."
+  note: |-
+    Checks: the necklaces have the weights $\frac14, \frac14, 1, 1, 1, \frac12$, with the sum $4$. There are $11$ graphs on four points with the total weight $\frac83$, and $34$ on five points with $\frac{128}{15}$. That the quotient in part 3 tends to $1$ is quoted.
+  why: |-
+    *The quotient was right.* It did not count the orbits, and one thought that it had failed. It counted something else, and that something obeys better rules.
+- id: what-counts-as-the-same
+  title: What counts as the same?
+  question: |-
+    How many necklaces there are depends on what one may do with them. This choice belongs to the question, and it can be made in several ways.
+
+    1. Count the rings with $n$ beads in two colours, for $n = 1, \dots, 6$, first if only turning is allowed. Then allow exchanging the two colours as well, for all beads together. Which group acts now, and on what?
+    2. Take the maps from a set with $n$ elements to a set with $k$ elements. One may rename nothing, or the first set, or the second, or both, in all ways. These are four questions. Answer as many as you can, and find for each something known that it counts.
+    3. In part 2 ask in addition that the maps are one-to-one, or that they reach everything. Now there are twelve questions. Which have a formula, and which do not seem to have one?
+    4. Take a question from daily life or from music, for example how many chords with three notes there are on a piano with twelve notes in an octave. Say which changes should not matter. Compare two different choices.
+    5. The larger the group, the fewer orbits. Is there an example where a larger group does *not* give fewer? When exactly does this happen?
+  good:
+  - "For each count the group and the set are written down before anything is counted."
+  - "The table of the twelve questions says honestly which formulas are known to the writer."
+  - "In part 4 the two choices are defended, and not only counted."
+  note: |-
+    Checks for part 1: with turning alone $2, 3, 4, 6, 8, 14$. If the colours may be exchanged too, $1, 2, 2, 4, 4, 8$.
+  why: |-
+    *Equality is a decision.* Before one can count one has to say when two things are the same. The group is a way to say it.

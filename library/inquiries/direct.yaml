@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: atoms-of-groups
+  title: What is a prime among groups?
+  question: |-
+    A whole number greater than $1$ is a product of primes in one way. A finite group can be a product too.
+
+    1. Say what a "prime" should be: a group with more than one element that is a direct product only in the trivial way. Test all groups with at most twelve elements that you know.
+    2. Show that every finite group is a product of such groups.
+    3. Is the product unique? First show that the group with four elements in which every square is $e$ is a product of two subgroups in several ways. So what exactly should "in one way" mean?
+    4. For numbers a prime that divides $ab$ divides $a$ or $b$. Say this for groups, with "is isomorphic to a factor of" in place of "divides". Which theorem would follow from it, and how?
+    5. Leave the finite groups. Find a group $G$ with $G \cong G \times G$ and more than one element. What does this do to your theorems?
+  good:
+  - "The definition treats the group with one element as numbers treat $1$."
+  - "Part 3 separates equal subgroups from isomorphic ones."
+  - "It is said which steps use that the group is finite."
+  note: |-
+    Two checks: the group of the twelve symmetries of a regular hexagon is a product, and the group of the eight symmetries of a square is not. That the factors of a finite group are unique up to order and isomorphism is true. It is a theorem of Remak, Krull and Schmidt, which we quote and do not prove here.
+  why: |-
+    *Which theorem of numbers survives?* A definition shows its worth when one carries it to another place. There one sees which of its parts were needed.
+- id: count-the-maps-into-it
+  title: Known by its visitors
+  question: |-
+    For a finite group $G$ and each finite group $A$ let $h_A(G)$ be the number of homomorphisms from $A$ to $G$.
+
+    1. Compute $h_A(G)$ for cyclic $A$. What do these numbers tell about $G$, and nothing more?
+    2. The groups $C_4 \times C_4$ and $C_2 \times Q_8$ have the same numbers $h_A$ for all cyclic $A$. Check it. Which $A$ tells them apart?
+    3. All numbers $h_A(G)$ together determine $G$. Go through the proof that you know and mark each step that uses something special about groups.
+    4. Prove the same theorem for finite graphs, or for finite partly ordered sets, or for another kind of finite things. What do you need from a kind of things so that the proof works?
+    5. How many $A$ does one need? Look for a short list that is enough for all groups with at most eight elements.
+  good:
+  - "In part 3 the step from all maps to the one-to-one maps is given with its reason."
+  - "Part 4 states a theorem with its conditions, and one of the conditions is tested by an example."
+  - "The list in part 5 is shown to be enough by a table."
+  note: |-
+    A check for part 2: from $C_4 \times C_4$ there are $256$ homomorphisms into the first group and $160$ into the second.
+  why: |-
+    *Never look inside.* One can know a thing by the maps that arrive at it. For finite things counting them is enough.

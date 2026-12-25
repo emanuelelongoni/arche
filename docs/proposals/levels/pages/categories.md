@@ -275,6 +275,7 @@ Because it says that every competitor has exactly one arrow to the object, or fr
    - *Afterwards the reader can* prove uniqueness once for all constructions of this kind
    - *Afterwards the reader can* recognise when both ends coincide, and what this gives
    - *Helped by* [What does a product know of its factors?](#uniqueness): The first object found in this way.
+   - *Leads to* [What are the natural numbers, if all we know is what comes next?](logic.md#numbers): The numbers have exactly one arrow to every system with a start and a rule. There this is proved from three postulates, and one sees why a clock fails. Induction gives each hour at least one value, and the other two postulates prevent a second.
 3. **How does one calculate with products that nobody has built?** **Exists:** `dev.cat.families.regroup.brackets`. 9 atoms.
    - *Answer:* By comparing composites with the projections. An arrow into a product is the pair of its components, pairs are composed component by component, and two arrows are equal as soon as their components are. So the product of several factors does not depend on their order or on brackets, up to one isomorphism each time, and the product of no factors is a terminal object.
    - *Opening:* $(X \times Y) \times Z$ and $X \times (Y \times Z)$ have not one element in common, if pairs are taken literally. Everyone writes $X \times Y \times Z$. By which right?
@@ -296,6 +297,7 @@ Because it says that every competitor has exactly one arrow to the object, or fr
    - *Afterwards the reader can* tell which properties belong to the code and which to the pair
    - *Afterwards the reader can* replace a function of two arguments by one of one argument, and back
    - *Needs* [What does a product know of its factors?](#uniqueness): What is asked of a product, so that one sees what a code adds.
+   - *Leads to* [Can one see how many generators a free algebra has?](algebra.md#laws): Let $X$, $Y$ and the codes be one set, and regard the rules of a pairing scheme as laws of an algebra. In the free algebra with these laws one generator is as good as two. So its number of generators is not determined.
 
 <a id="matching"></a>
 

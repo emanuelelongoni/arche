@@ -12,6 +12,7 @@ purpose: >-
 assumes:
   - {atom: grp.actions.fixed-point-congruence, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: state}
+mathematics: dev.grp.actions.lucas-congruence.rings-of-beads/mathematics.yaml
 ---
 
 Thread five beads on a ring, each red, white or blue. How many different rings are there, if a ring may be turned but not turned over?
@@ -77,7 +78,9 @@ Let $p$ be a prime, and let $a \ge b \ge 0$ be whole numbers. Then
 $$\binom{pa}{pb} \equiv \binom{a}{b} \pmod p .$$
 :::
 
-So a common factor $p$ can be struck out above and below, as long as one only asks for the remainder modulo $p$. And one can do it again. If $m$ is any positive whole number, then striking out $p$ a total of $n$ times gives
+So a common factor $p$ [can be struck out][^elsewhere] above and below, as long as one only asks for the remainder modulo $p$. And one can do it again. If $m$ is any positive whole number, then striking out $p$ a total of $n$ times gives
+
+[^elsewhere]: Polynomials know this too. With coefficients modulo $p$ one has [$(1 + X)^p = 1 + X^p$](/read/dev.ring.cancel.power-additive.a-lost-mark), so $(1 + X)^{pa} = (1 + X^p)^a$. Compare the coefficients of $X^{pb}$. Each factor $1 + X^p$ is a column, chosen as a whole or not at all.
 
 $$\binom{p^n m}{p^n} \equiv \binom{p^{n-1} m}{p^{n-1}} \equiv \cdots \equiv \binom{m}{1} = m \pmod p .$$
 

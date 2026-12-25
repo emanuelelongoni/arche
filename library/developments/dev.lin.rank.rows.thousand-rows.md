@@ -43,7 +43,9 @@ The column $j$ of $BC$ is the combination of the columns of $B$ with the coeffic
 For the other direction let the columns of $B$ be a basis of the span of the columns of $A$. Each column of $A$ is a combination of them. Write its coefficients into the corresponding column of $C$. This gives $A = BC$ with width $r$. For a greater width fill up with zeros.
 :::
 
-For the table with the entries $(i + j)^2$ the rank is at most $3$. It is $3$, because the first three columns are independent: already in the first three rows, $(4, 9, 16)$, $(9, 16, 25)$ and $(16, 25, 36)$, [they satisfy no relation][^relation]. So two columns are not enough.
+For the table with the entries $(i + j)^2$ the rank is at most $3$. It is $3$, because the first three columns are independent: already in the first three rows, $(4, 9, 16)$, $(9, 16, 25)$ and $(16, 25, 36)$, [they satisfy no relation][^relation]. So [two columns are not enough][^elsewhere].
+
+[^elsewhere]: The column $j$ is the sequence of the squares, moved by $j$ places. So a relation between neighbouring columns is a rule that computes each square from the ones before. The rank $3$ says that [the shortest such rule](/read/dev.comb.genfun.solutions.recurrence-knows) needs three of them.
 
 [^relation]: Let $x, y, z$ be the coefficients of a relation between the three columns. So $4x + 9y + 16z = 0$, $9x + 16y + 25z = 0$ and $16x + 25y + 36z = 0$. The differences of neighbouring lines are $5x + 7y + 9z = 0$ and $7x + 9y + 11z = 0$. The difference of these is $2x + 2y + 2z = 0$. So $x = -y - z$, then $2y + 4z = 0$, so $y = -2z$ and $x = z$. The first line gives $2z = 0$. So all three are $0$.
 

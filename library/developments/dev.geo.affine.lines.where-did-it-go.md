@@ -136,8 +136,10 @@ And if there are only two, $0$ and $1$ with $1 + 1 = 0$? Then a line has exactly
 :::pause yes
 In the *plane* over this field there are four points. Every rearrangement of them keeps the lines. Is every one of them affine?
 +++
-Yes. For the proof in the plane two numbers were enough. One can also count. An affine bijection is given by the images of three points that are not on one line. In this plane no three points are on one line, so there are $4 \cdot 3 \cdot 2 = 24$ affine bijections. And there are only $24$ rearrangements of four points.
+Yes. For the proof in the plane two numbers were enough. One can also count. An affine bijection is given by the images of three points that are not on one line. In this plane no three points are on one line, so there are $4 \cdot 3 \cdot 2 = 24$ affine bijections. And there are only [$24$ rearrangements][^elsewhere] of four points.
 :::
+
+[^elsewhere]: So the group $S_4$ of all these rearrangements contains the four shifts as a normal subgroup, with exactly one shift from any point to any other. From five points on, $S_n$ has [no such subgroup](/read/dev.grp.products.point-stabiliser-normal-complement.which-n).
 
 ::drills third
 

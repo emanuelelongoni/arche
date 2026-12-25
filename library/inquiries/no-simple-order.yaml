@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: let-a-machine-rule-them-out
+  title: How far does a machine get?
+  question: |-
+    Write a program that goes through the numbers $n$ and tries to prove that no simple group has $n$ elements. Leave out the primes: for them there is one, and it is commutative.
+
+    1. Treat the powers of primes first: why is none of $p^2, p^3, \dots$ the order of a simple group? For all other $n$ begin with one test: if Sylow's theorems allow only one Sylow $p$-subgroup for some prime $p$ that divides $n$, there is no simple group. Which $n$ up to $200$ remain?
+    2. Add tests, one at a time. For each write down the theorem on which it rests, and count how many $n$ it removes that the others do not. Do some tests make others useless?
+    3. Go up to $1000$. Which numbers remain? Choose two of them and treat them by hand. Does your argument give a new test?
+    4. For which $n$ up to $1000$ do you *know* a simple group? Compare the two lists.
+    5. A program can have mistakes. How do you check that it never rules out too much? How would it have to write down its reasons, so that somebody else can check them without trusting the program?
+  good:
+  - "Each test has a theorem, with its hypotheses."
+  - "The table shows how many numbers each test removes, in the order in which they are used."
+  - "The known simple groups survive all tests, and this is used as a check."
+  note: |-
+    A check: the orders up to $1000$ of simple groups that are not commutative are $60$, $168$, $360$, $504$ and $660$. We quote this. Your program must not remove one of them.
+  why: |-
+    *A proof in many small parts.* No single idea rules out all these numbers. To arrange many small ideas so that nothing falls between them is an art as well.
+- id: simple-elsewhere
+  title: What is simple in other places?
+  question: |-
+    A group is simple if it has more than one element, and each homomorphism out of it is one-to-one or sends everything to one element. This sentence speaks only of maps. So one can say it elsewhere.
+
+    1. Say it for vector spaces, for commutative rings with $1$, for sets without any structure, and for sets on which a group $G$ acts. What changes for rings, where a homomorphism has to keep $1$?
+    2. Find all simple things in each of these places. For sets with an action you will need the subgroups of $G$. Which subgroups?
+    3. In which of these places is every finite thing built from simple ones? What does "built from" mean? For groups the simple parts are the same, whichever way one takes the group apart. Is there such a theorem in your places?
+    4. Take the ring of all matrices with two rows and two columns over a field. Which homomorphisms of rings lead out of it? Is it simple? Can one divide in it by everything except $0$?
+    5. Choose a further kind of things, for example graphs or partly ordered sets. Decide what a map should be, and see what simple means. Is it a useful word there?
+  good:
+  - "For each place it is said which maps are allowed."
+  - "In part 2 the answers are proved in both directions."
+  - "Part 5 says why the word is useful there, or why not."
+  note: |-
+    Checks: a simple commutative ring is a field. In part 4 the ring is simple, and it has elements other than $0$ by which one cannot divide.
+  why: |-
+    *A definition that can travel.* Said with maps, "simple" can be asked anywhere. What it means in each place one has to find out.

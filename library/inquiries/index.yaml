@@ -1,0 +1,38 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: distance-of-subgroups
+  title: How far apart are two subgroups?
+  question: |-
+    Two subgroups $H$ and $K$ of a group are *near* to each other if $H \cap K$ has finite index in both. For such subgroups let
+    $$d(H, K) = [H : H \cap K] \cdot [K : H \cap K] \qquad \text{and} \qquad [H : K] = \frac{[H : H \cap K]}{[K : H \cap K]} .$$
+
+    1. Compute both for $m\mathbb Z$ and $n\mathbb Z$ with $m, n \ge 1$. When is $d$ equal to $1$?
+    2. Show that being near is an equivalence relation. The only difficult part is one step: from $H$ to $K$ and from $K$ to $L$ to $H$ and $L$.
+    3. Show that $d(H, L) \le d(H, K)\, d(K, L)$. So the logarithm of $d$ is a distance. What does it look like for the subgroups $n\mathbb Z$, if one writes $n$ as a product of prime powers? Draw the subgroups $2^a3^b\mathbb Z$ as points.
+    4. Now $[H : K]$ may be a fraction. Show that $[H : K]\,[K : L] = [H : L]$.
+    5. Let $g$ be an element for which $H$ and $gHg^{-1}$ are near. What does $g \mapsto [gHg^{-1} : H]$ do with products? Test it with the upper triangular matrices $\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}$, where $a > 0$ and $b$ are fractions, and the subgroup with $a = 1$ and whole $b$.
+  good:
+  - "Each index that is used is shown to be finite before it is multiplied."
+  - "The drawing in part 3 agrees with the formula for $d$."
+  - "In part 5 a value different from $1$ is found, and explained."
+  note: |-
+    Checks: for $4\mathbb Z$ and $6\mathbb Z$ one gets $d = 6$ and $[4\mathbb Z : 6\mathbb Z] = \frac32$.
+  why: |-
+    *Sizes of infinite things.* Nobody can say how large $\mathbb Z$ is, but one can say how much larger $2\mathbb Z$ is than $6\mathbb Z$. Often that is all one needs.
+- id: cover-with-cosets
+  title: Covering with cosets
+  question: |-
+    A group is the union of the cosets of one subgroup. What if the cosets come from different subgroups?
+
+    1. Every whole number is even, or divisible by $3$, or of one of the forms $4k + 1$, $6k + 5$ and $12k + 7$. Check it. Find another such cover of $\mathbb Z$ with different moduli.
+    2. A finite group is covered by finitely many cosets of subgroups with the indices $n_1, \dots, n_k$. What can you say about $\frac1{n_1} + \dots + \frac1{n_k}$? When is the sum $1$?
+    3. Is the same true for infinite groups? First let all indices be finite. Can a coset of a subgroup of infinite index be needed in such a cover?
+    4. No group is the union of two proper subgroups. When is it the union of three? Find an example, and then all groups that have this property, by means of a quotient.
+    5. In an exact cover of $\mathbb Z$ by finitely many classes, more than one, no number is covered twice. Collect examples and look at the largest modulus. What do you see?
+  good:
+  - "Part 2 has a proof that also works if some subgroups are equal."
+  - "In part 3 the case of infinite index is not just forgotten."
+  - "What was seen in part 5 is stated as a conjecture that one example could refute."
+  note: |-
+    Two facts to compare with, both quoted. B. H. Neumann showed in 1954 that in a finite cover of any group by cosets those with infinite index can be left out. And in an exact cover as in part 5 the largest modulus occurs at least twice. A proof by Mirsky and Newman uses power series.
+  why: |-
+    *Pieces that do not match.* Cosets of one subgroup fit together because they must. If the subgroups are different, it is a puzzle, and some of its rules are easy to say and hard to prove.

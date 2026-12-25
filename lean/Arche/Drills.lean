@@ -70,6 +70,11 @@ import Arche.Drills.Items.JustBeforeEverything
 import Arche.Drills.Items.HiddenNames
 import Arche.Drills.Items.TwoSides
 import Arche.Drills.Items.WhichSurvive
+import Arche.Drills.Items.MultiplyAndMeet
+import Arche.Drills.Items.OneOtherCoset
+import Arche.Drills.Items.SmallIndex
+import Arche.Drills.Items.SmallestPrime
+import Arche.Drills.Items.DoubleCosets
 import Arche.Drills.Items.EveryTransitive
 import Arche.Drills.Items.KernelIsTheCore
 import Arche.Drills.Items.ConjugateSubgroups

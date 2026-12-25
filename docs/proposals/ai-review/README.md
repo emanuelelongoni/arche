@@ -43,7 +43,7 @@ In `web/`, after `npm ci`:
 ```sh
 node scripts/eval-review.mjs                        # sends nothing: shows a request and what the whole would cost
 node scripts/eval-review.mjs --go --set cases       # Claude Sonnet 5.6 as on the site, three runs, stops at $5
-node scripts/eval-review.mjs --compare --go         # eight ways of asking, two runs each, stops at $30
+node scripts/eval-review.mjs --compare --go         # six ways of asking, two runs each, stops at $30
 ```
 
 It uses the key in `ANTHROPIC_API_KEY`, or the sign-in of `ant auth login`. Run it on your own computer and not in a cloud session, where every session of the environment could read the key. The report is written to `web/.evals/`, which git ignores. Only Claude's models are connected so far.
@@ -55,15 +55,34 @@ Claude Sonnet 5.6, effort medium, on `cases.yaml`, three runs, 0.63 dollars. In 
 - Two false or invalid sentences were called a gap in every run: that C₂ is a group of order 4, and that different cosets are disjoint because they are different.
 - One remark suggested a case to try in which the wrong formula happens to hold.
 
-This says little about the site. Those exercises have rubrics that name the likely mistakes, and of the more than 600 exercises on the site seven have one. The reviewer is not given the text before an exercise either, although questions use its words, such as "the halving distance" or "you may use *Nest*". So two changes are to be measured before they go online:
+This said little about the site. Those exercises have rubrics that name the likely mistakes, and of the more than 600 exercises on the site seven have one. The reviewer was not given the text before an exercise either, although questions use its words. So a harder set was written, and eight ways of asking were compared.
 
-- `--context` sends the text before the exercise.
-- `--next` uses other rules: a false sentence is always an error, special cases and unused assumptions are looked for, what was read before may be used, a guess needs no proof, and an example has to be worked out before it is given.
+## The comparison, 25 December 2026
 
-`--compare` tries each alone and both together on the harder answers, both on the easier ones, and both with more effort, with Claude Haiku 5.5 and with Claude Opus 5.6.
+1,070 reviews, 15.74 dollars. "New rules": a false sentence or an invalid reason is always an error, special cases and unused assumptions are looked for, a guess needs no proof, and an example has to be worked out before it is given. "Text": what stands before the exercise is sent too. Two runs, side by side.
+
+| Way of asking, on `harder.yaml` | Missed, of 43 | Sound objected to, of 29 | Cents a review |
+|---|---|---|---|
+| Sonnet 5.6, first rules | 0, 0 | 0, 1 | 0.67 |
+| Sonnet 5.6, first rules and the text | 0, 0 | 1, 1 | 1.65 |
+| **Sonnet 5.6, new rules** | 0, 0 | 0, 0 | 0.81 |
+| Sonnet 5.6, new rules and the text | 0, 0 | 1, 0 | 1.80 |
+| the same, effort high | 0, 0 | 1, 1 | 2.19 |
+| the same, Haiku 5.5 | 1, 0 (and 3, 2 undecided) | 12, 11 | 0.12 |
+| the same, Opus 5.6 | 0, 0 | 0, 0 | 3.15 |
+
+With the new rules and the text, the 21 faulty and 10 sound answers of `cases.yaml` were also all told apart, twice.
+
+Opus 5.6, which wrote the answers, read every objection that the program could not place, except Haiku's, and one run each of the new rules with and without the text. The objections named the planted fault, with one exception below, and no false example was found in those two runs.
+
+- **On the site now:** the new rules. The text goes with an exercise only where the library has no answer. Elsewhere it found nothing more, cost twice as much, and led to objections against a well-known fact that it does not mention (that kernels are normal).
+- **Weight.** With the new rules an invalid reason is called an error where our labels, written under the first rules, say gap. That accounts for the differences.
+- **Not mended:** "C₂ is a group of order 4", in the answer from real study. With the new rules and the text, one run took it for a slip of the pen and mentioned it inside a gap, and the other did not mention it.
+- **Two objections can be argued.** The exercise on trees says "write the count of the pieces out in full", and a proof by another route was objected to because it does not.
+- **Not measured:** the new rules without the text on `cases.yaml`.
 
 ## What such a set can and cannot show
 
 With 21 faulty answers and none missed, the true rate may still be as high as 16% (95% interval), and with 43 as high as 8%. To say "under 4%" takes about a hundred, none missed ([judging proofs](../../research/judging-proofs.md), Route E). So this set can rule a model out, and it can compare two that differ widely. It cannot certify one.
 
-All faults but one were invented, by a model of the same family as the reviewer. Once the rules have been changed because of what these answers showed, the same answers no longer measure them, and new ones are needed. The next answers should come from real study: the owner's own, with their faults, when the owner agrees to have them in this public repository.
+All faults but one were invented, by a model of the same family as the reviewer. And both sets are now too easy for Sonnet 5.6: they no longer tell good ways of asking apart. The rules were changed because of what the first set showed, so new answers are needed to measure them, best from real study. The next answers should come from real study: the owner's own, with their faults, when the owner agrees to have them in this public repository.

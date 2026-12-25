@@ -646,7 +646,7 @@ A form that gives a number for two vectors decides what perpendicular means, and
    - *Leads to* [Which axes does a map prefer?](#svd): The best orthonormal bases for a given map.
    - *Leads to* [How is a large system solved by walking downhill?](#numerics): The procedure written as a factorisation of matrices.
    - *For the writer:* The picture shows a slanted box in the plane and the rectangle of the same area that is left when the shadow is subtracted. The page proves the statement on products for independent vectors in one line: if a combination of them is perpendicular to all of them, it is perpendicular to itself. Conversely a relation between the vectors is a relation between the rows. The page explains the conjugate transpose $A^*$: transpose and conjugate every entry, so that $A^*A$ holds the products of the columns.
-5. **Which solution is best when none exists?** 2 atoms.
+5. **Which solution is best when none exists?** **Exists:** `dev.lin.nearest.best.three-points`. 2 atoms.
    - *Answer:* The one whose image is nearest to the given right side. The images fill a subspace, so the nearest one is the foot of a perpendicular, and the condition to be perpendicular to all columns is again a system of linear equations, one that always has a solution. If there are several best solutions, one of them is shortest, and a single matrix finds it for every right side.
    - *Opening:* Three points are measured, and they do not lie on a line. Which line fits them best?
    - *Afterwards the reader can* fit a line, or any combination of given functions, to measured points
@@ -665,7 +665,7 @@ In finite dimension over the complex numbers, exactly those that commute with th
 
 *What belongs here.* A reading belongs if it is about one operator on a space with an inner product and its adjoint. Maps between two spaces with different bases belong with svd, and estimates of eigenvalues with perturb. Spaces of infinite dimension belong with compact-operators.
 
-1. **What is the adjoint of an operator?** 3 atoms.
+1. **What is the adjoint of an operator?** **Exists:** `dev.lin.spectral.adjoint.tests-for-an-equation`. 3 atoms.
    - *Answer:* The operator that does in the second place of the inner product what the given one does in the first. It exists in finite dimension because there every linear map to the numbers is the product with one fixed vector. In an orthonormal basis its matrix is the transpose with conjugated entries. Its kernel is perpendicular to the image of the operator, and this tells which equations have a solution.
    - *Opening:* Three numbers $b_1,b_2,b_3$ are given. Are there $x$ and $y$ with $x-y=b_1$, $2y=b_2$ and $x+y=b_3$? Subtracting the first two equations from the third leaves $0=b_3-b_1-b_2$. The coefficients of this test form a vector. Which vectors are tests, and are there enough of them?
    - *Afterwards the reader can* find the vector that represents a linear map to the numbers

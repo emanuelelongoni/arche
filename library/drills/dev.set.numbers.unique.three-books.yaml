@@ -1,0 +1,188 @@
+owner: dev.set.numbers.unique.three-books
+piles:
+- name: dictionary
+  title: What makes a number known
+  show: 3
+  place: after "need not remember which"
+  note: '*Ask what is lost.* Something determines a number if no two numbers share it. So try to find two different numbers
+    for which the given information is the same. If there are none, say how one gets the number back.'
+  items:
+  - id: dev.set.numbers.unique.three-books/what-determines
+    marks: {purpose: known-by-fractions, capability: apply, about: [ana.line.unique, ana.line.archimedean], needs: [], world: real
+        numbers, load: 2, belief: Any set of fractions made from x determines x.}
+    form: choice
+    many: true
+    question: Which of these determine a real number $x$?
+    options:
+    - The set of all fractions $r$ with $r < x$.
+    - The set of all integers $m$ with $m < x$.
+    - The set of all fractions $r$ with $r^2 < x^2$.
+    - A sequence of fractions $q_1, q_2, \dots$ with $|x - q_n| < \frac{1}{n}$ for every $n \ge 1$.
+    - The first hundred decimal places.
+    notes:
+    - ''
+    - Compare $\frac{1}{4}$ and $\frac{1}{2}$.
+    - Compare $1$ and $-1$.
+    - ''
+    - How far can two numbers with the same places be apart?
+    answer:
+    - 0
+    - 3
+    explanation: Between two different real numbers there is a fraction, and it lies below only one of them. If $q_n$ is
+      closer than $\frac{1}{n}$ to both $x$ and $y$, then $|x - y| < \frac{2}{n}$ for all $n$, so $x = y$. The integers
+      below $\frac{1}{4}$ and $\frac{1}{2}$ are the same. The sets for $x$ and $-x$ are the same in the third case. And
+      two different numbers can have the same first hundred places.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeBooks.lean
+      declaration: Arche.Drills.Items.ThreeBooks.what_determines
+      scope: 'For all five options: the fractions below x determine x, and so does a sequence with |x - q_n| < 1/n for every
+        n ≥ 1; the integers below x, the fractions with r² < x² and the first hundred places do not, the last even if the
+        sign and the whole part are known too. Also proved: the reasons and examples of the notes and the explanation. The
+        places are those of the usual expansion, without nines at the end.'
+  - id: dev.set.numbers.unique.three-books/how-many-names
+    marks: {purpose: two-names, capability: apply, about: [ana.line.monotone, set.numbers.false-nines], needs: [], world: decimals,
+      load: 2, belief: Every number has exactly one decimal expansion.}
+    form: numbers
+    question: For digits $d_1, d_2, d_3, \dots$ from $0$ to $9$ let $0.d_1 d_2 d_3 \dots$ be the least upper bound of the
+      numbers one gets by cutting off after finitely many places. Nines without end are allowed. How many sequences of digits
+      give the number $x$?
+    rows:
+    - $x = \frac{1}{4}$
+    - $x = \frac{1}{3}$
+    - $x = 1$
+    answer:
+    - 2
+    - 1
+    - 1
+    explanation: $\frac{1}{4}$ is $0.25000\dots$ and $0.24999\dots$ For $\frac{1}{3}$ there is only $0.333\dots$ And $1$
+      is $0.999\dots$ and nothing else, since here every number begins with $0$ before the point. A number has two names
+      of this kind only if one of them ends in zeros, and the other in nines.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeBooks.lean
+      declaration: Arche.Drills.Items.ThreeBooks.how_many_names
+      scope: 'With the least upper bound of the question, 1/4, 1/3 and 1 are given by exactly 2, 1 and 1 sequences of digits,
+        namely 0.25000... and 0.24999..., 0.333..., and 0.999... Also proved: if two different sequences give one number,
+        then from some place on one has only zeros and the other only nines.'
+  - id: dev.set.numbers.unique.three-books/from-the-line
+    marks: {purpose: use-the-line, capability: recognise, about: [ana.line.archimedean, ana.line.square-root], needs: [],
+      world: complete ordered fields, load: 1, belief: Least upper bounds give a solution of every equation.}
+    form: choice
+    many: true
+    question: Let $K$ be an ordered field in which every nonempty set with an upper bound has a least upper bound. What
+      is certain?
+    options:
+    - For every $x$ there is a natural number $n > x$.
+    - Every equation $x^2 = a$ has a solution.
+    - Every $a \ge 0$ is a square.
+    - Between any two different elements there is a fraction.
+    - Every nonempty set with an upper bound has a largest element.
+    notes:
+    - ''
+    - Take $a = -1$.
+    - ''
+    - ''
+    - Take all $x < 1$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'If the natural numbers were bounded, one could move their least bound down by $1$. Hence between two elements
+      there is a fraction. Roots are found as least upper bounds. But $-1$ is no square in any ordered field, so $x^2 =
+      -1$ has no solution. And a least upper bound need not belong to the set: all $x < 1$ have the least upper bound $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeBooks.lean
+      declaration: Arche.Drills.Items.ThreeBooks.from_the_line
+      scope: 'For every ordered field in which every nonempty set with an upper bound has a least one: the first, third
+        and fourth statements hold and the other two fail. Also proved: the reasons of the explanation, that -1 is no square
+        in any ordered field, and that the real numbers are such a field.'
+- name: hidden
+  title: What calculation can see
+  show: 3
+  place: after "nobody can change places with anybody"
+  note: '*Can one say it with sums and products alone?* If so, every bijection of the world to itself that respects sums
+    and products has to keep it. If you suspect that one cannot, look for such a bijection that moves what you want to describe.
+    Not every world has one.'
+  items:
+  - id: dev.set.numbers.unique.three-books/smaller-said-otherwise
+    marks: {purpose: order-from-squares, capability: apply, about: [ana.line.square-root], needs: [], world: real numbers,
+      load: 2, belief: Order cannot be expressed by calculation.}
+    form: choice
+    question: For real numbers one wants to say $x \le y$ with sums and products only. Which sentence says it?
+    options:
+    - There is a $z$ with $y = x z$.
+    - There is a $z$ with $y = x + z^2$.
+    - There is a $z$ with $y = z^2 - x$.
+    - There is a $z$ with $y^2 = x^2 + z^2$.
+    notes:
+    - Try $x = 1$ and $y = -1$.
+    - ''
+    - Try $x = 1$ and $y = 0$.
+    - Try $x = 0$ and $y = -1$.
+    answer: 1
+    explanation: $x \le y$ means that $y - x \ge 0$, and the real numbers $\ge 0$ are exactly the squares. The first sentence
+      holds for $x = 1$ and $y = -1$. The third says that $x + y$ is a square, and the fourth that $x^2 \le y^2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeBooks.lean
+      declaration: Arche.Drills.Items.ThreeBooks.smaller_said_otherwise
+      scope: 'For real numbers only the second sentence holds for exactly the x and y with x ≤ y. The examples of the notes
+        refute the other three. Also proved: the numbers ≥ 0 are exactly the squares, the third sentence says that x + y
+        is a square, and the fourth that x² ≤ y².'
+  - id: dev.set.numbers.unique.three-books/tell-them-apart
+    marks: {purpose: symmetry, capability: explain, about: [ana.line.unique, ana.line.square-root], needs: [], world: numbers
+        a + b sqrt 2, load: 2, belief: A difference that one knows can always be calculated.}
+    form: choice
+    question: In the world of the numbers $a + b \sqrt{2}$ with fractions $a$ and $b$ somebody can add and multiply, but
+      has no other means. Can they find out which of the two solutions of $x^2 = 2$ is the positive one?
+    options:
+    - 'Yes: only the positive one is the square of a number of this world.'
+    - 'Yes: only the product of the positive one with itself is $2$.'
+    - 'No: the two solutions are the same number.'
+    - 'No: they can be exchanged without disturbing any sum or product.'
+    notes:
+    - Solve $(a + b\sqrt{2})^2 = \sqrt{2}$ with fractions $a$ and $b$.
+    - What is $(-\sqrt{2})(-\sqrt{2})$?
+    - Their sum is $0$. What is the double of $\sqrt{2}$?
+    - ''
+    answer: 3
+    explanation: 'The map $a + b\sqrt{2} \mapsto a - b\sqrt{2}$ is a bijection of this world that respects sums and products
+      and exchanges the two solutions. So whatever sums and products say about one is true of the other. In particular neither
+      is a square there: $(a + b\sqrt{2})^2 = \pm\sqrt{2}$ would need $a^2 + 2b^2 = 0$, so $a = b = 0$. Among the real numbers
+      the positive one is a square.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeBooks.lean
+      declaration: Arche.Drills.Items.ThreeBooks.tell_them_apart
+      scope: The map a + b√2 ↦ a - b√2 is a bijection of this world that respects sums and products and exchanges the two
+        solutions, so every first-order formula in sums, products, negatives, 0 and 1 is true of one exactly if it is true
+        of the other. The reasons of the other three options are refuted, and among the real numbers √2 is a square and
+        -√2 is not. That such formulas are what somebody who only calculates can find out is left to judgement.
+  - id: dev.set.numbers.unique.three-books/where-does-root-five-go
+    marks: {purpose: no-symmetries, capability: apply, about: [ana.line.unique, ana.line.square-root], needs: [], world: real
+        numbers, load: 1, belief: Conjugate roots can always be exchanged.}
+    form: choice
+    question: A map $f$ from the real numbers to the real numbers satisfies $f(1) = 1$, $f(x + y) = f(x) + f(y)$ and $f(x
+      y) = f(x) f(y)$ for all $x$ and $y$. What is $f(\sqrt{5})$?
+    options:
+    - Always $\sqrt{5}$.
+    - $\sqrt{5}$ or $-\sqrt{5}$, and both happen.
+    - It can be any real number.
+    - Always $5$.
+    notes:
+    - ''
+    - Is $\sqrt{5}$ the square of a real number? Is $-\sqrt{5}$?
+    - What is $f(\sqrt{5})^2$?
+    - What is $f(5)$, and what is $f(\sqrt{5})^2$?
+    answer: 0
+    explanation: From $f(\sqrt{5})^2 = f(5) = 5$ follows only $f(\sqrt{5}) = \sqrt{5}$ or $-\sqrt{5}$. But $\sqrt{5} = z^2$
+      for a real number $z$, so $f(\sqrt{5}) = f(z)^2$ is not negative.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeBooks.lean
+      declaration: Arche.Drills.Items.ThreeBooks.where_does_root_five_go
+      scope: 'Every such map has f(√5) = √5, and there is such a map, so the other three options are wrong. Also proved:
+        f(5) = 5 and f(√5)² = 5, which alone leaves √5 or -√5, that √5 is a square of a real number and -√5 is not, and
+        that f sends squares to numbers that are not negative.'

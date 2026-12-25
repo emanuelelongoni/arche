@@ -1,0 +1,195 @@
+owner: dev.set.numbers.pairs.minus-times-minus
+piles:
+- name: questions
+  title: Calculate with questions
+  show: 3
+  place: after "writing out both sides"
+  note: '*Read $(m, n)$ as $m - n$, and calculate without a minus sign.* Whatever you do to a class must give the same if
+    you take another pair of it. Try the pair that is one step further on the diagonal.'
+  items:
+  - id: dev.set.numbers.pairs.minus-times-minus/same-integer
+    marks: {purpose: classes, capability: recognise, about: [set.numbers.integers], needs: [], world: pairs of natural numbers,
+      load: 1, belief: Doubling both entries keeps the class.}
+    form: choice
+    many: true
+    question: For pairs of natural numbers let $[m, n]$ be the class of $(m, n)$, where $(m, n)$ and $(m', n')$ belong to
+      one class if $m + n' = m' + n$. Which pairs belong to the class $[2, 5]$?
+    options:
+    - $(0, 3)$
+    - $(5, 2)$
+    - $(7, 10)$
+    - $(4, 10)$
+    - $(3, 4)$
+    notes:
+    - ''
+    - Which of the two numbers is larger?
+    - ''
+    - This would be right for fractions.
+    - By how much is the second number larger?
+    answer:
+    - 0
+    - 2
+    explanation: For $(0, 3)$ we have $2 + 3 = 0 + 5$, and for $(7, 10)$ we have $2 + 10 = 7 + 5$. The pair $(5, 2)$ is
+      the opposite question. For $(4, 10)$ the two numbers were doubled, and $2 + 10 \ne 4 + 5$. And $2 + 4 \ne 3 + 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MinusTimesMinus.lean
+      declaration: Arche.Drills.Items.MinusTimesMinus.same_integer
+      scope: 'For all five pairs: (0, 3) and (7, 10) belong to the class [2, 5], and the other three do not. Also proved:
+        the sums of the explanation, that (5, 2) stands for 3 and (2, 5) for -3, and that (4, 10) and (2, 5) give the same
+        fraction.'
+  - id: dev.set.numbers.pairs.minus-times-minus/product-of-pairs
+    marks: {purpose: calculate-classes, capability: apply, about: [set.numbers.integers-work, set.numbers.integers], needs: [],
+      world: pairs of natural numbers, load: 1, belief: Classes are multiplied entry by entry.}
+    form: numbers
+    question: For pairs of natural numbers let $[m, n]$ be the class of $(m, n)$, where $(m, n)$ and $(m', n')$ belong to
+      one class if $m + n' = m' + n$. The product is $[m, n] \cdot [p, q] = [m p + n q, \, m q + n p]$. Write each result
+      as $[k, 0]$ or $[0, k]$. What is $k$?
+    rows:
+    - $[0, 2] \cdot [0, 3]$
+    - $[0, 2] \cdot [3, 0]$
+    - $[1, 1] \cdot [4, 9]$
+    answer:
+    - 6
+    - 6
+    - 0
+    explanation: '$[0, 2] \cdot [0, 3] = [0 + 6, 0 + 0] = [6, 0]$. $[0, 2] \cdot [3, 0] = [0 + 0, 0 + 6] = [0, 6]$. $[1,
+      1] \cdot [4, 9] = [4 + 9, 9 + 4] = [13, 13] = [0, 0]$. In words: minus two times minus three, minus two times three,
+      and zero times minus five.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MinusTimesMinus.lean
+      declaration: Arche.Drills.Items.MinusTimesMinus.product_of_pairs
+      scope: 'The three products of classes are [k, 0] or [0, k] exactly for k = 6, 6 and 0. Also proved: the product does
+        not depend on the pairs, the calculations of the explanation, and what they say in words, with [m, n] read as the
+        integer m - n.'
+  - id: dev.set.numbers.pairs.minus-times-minus/rules-for-classes
+    marks: {purpose: well-defined, capability: apply, about: [set.numbers.integers-work], needs: [], world: pairs of natural
+        numbers, load: 2, belief: A formula in m and n is a rule for integers.}
+    form: choice
+    many: true
+    question: For pairs of natural numbers let $[m, n]$ be the class of $(m, n)$, where $(m, n)$ and $(m', n')$ belong to
+      one class if $m + n' = m' + n$. Which rules give the same result for every pair of a class?
+    options:
+    - $[m, n] \mapsto m + n$
+    - $[m, n] \mapsto [n, m]$
+    - $[m, n] \mapsto [m n, 0]$
+    - $[m, n] \mapsto [2m, 2n]$
+    - $[m, n] \mapsto [m^2, n^2]$
+    notes:
+    - Compare $(0, 1)$ and $(1, 2)$.
+    - ''
+    - Compare $(0, 1)$ and $(1, 2)$.
+    - ''
+    - Compare $(0, 1)$ and $(1, 2)$.
+    answer:
+    - 1
+    - 3
+    explanation: 'If one goes one step along the diagonal, both numbers grow by $1$. Then $m + n$ grows by $2$, and the
+      results of the third and the fifth rule can change their classes: $(0, 1)$ gives $[0, 0]$ and $[0, 1]$, but $(1, 2)$
+      gives $[2, 0]$ and $[1, 4]$. The pairs $(n, m)$ and $(2m, 2n)$ stay in one class.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MinusTimesMinus.lean
+      declaration: Arche.Drills.Items.MinusTimesMinus.rules_for_classes
+      scope: 'For all five rules: the second and the fourth give the same result for every pair of a class, and (0, 1) and
+        (1, 2) refute the other three. Also proved: what one step along the diagonal does to each of the refuted rules;
+        [m², n²] changes there exactly if m ≠ n.'
+- name: fractions
+  title: Fractions as classes
+  show: 3
+  place: after "no rule for numbers"
+  note: '*Look at the middle.* To pass from one pair to a third over a second one, one has to cancel the denominator in
+    the middle. And a rule for fractions has to survive $\frac{1}{2} = \frac{2}{4}$.'
+  items:
+  - id: dev.set.numbers.pairs.minus-times-minus/which-rules-survive
+    marks: {purpose: well-defined, capability: apply, about: [grp.order.eg-fractions-sum, set.numbers.rationals, set.numbers.rationals-work],
+      needs: [], world: fractions, load: 2, belief: Every formula in numerator and denominator is a rule for numbers.}
+    form: choice
+    many: true
+    question: A fraction $\frac{a}{b}$ with integers $a$ and $b \ne 0$ can be written with many pairs $(a, b)$. Which rules
+      give a map on the rational numbers, so that the result does not depend on the pair?
+    options:
+    - $\frac{a}{b} \mapsto a + b$
+    - $\frac{a}{b} \mapsto \frac{a^2}{b^2}$
+    - $\frac{a}{b} \mapsto \frac{a - b}{b}$
+    - $\frac{a}{b} \mapsto \frac{a + 1}{b}$
+    notes:
+    - Try $\frac{1}{2}$ and $\frac{2}{4}$.
+    - ''
+    - ''
+    - Try $\frac{1}{2}$ and $\frac{2}{4}$.
+    answer:
+    - 1
+    - 2
+    explanation: It is enough to look at multiples, since two pairs of one number have a common one. If $a$ and $b$ are
+      both multiplied by $k \ne 0$, then $a^2$ and $b^2$ are both multiplied by $k^2$, and $\frac{a - b}{b}$ does not change
+      either. But $a + b$ gives $3$ for $\frac{1}{2}$ and $6$ for $\frac{2}{4}$. And $\frac{a + 1}{b}$ gives $1$ and $\frac{3}{4}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MinusTimesMinus.lean
+      declaration: Arche.Drills.Items.MinusTimesMinus.which_rules_survive
+      scope: 'For all four rules, on Lean''s rational numbers: the second and the third give a map, and 1/2 = 2/4 refutes
+        the other two. Also proved: to give a map is the same as not to depend on the pair, and it is enough to compare
+        a pair with its multiples, since two pairs of one number have a common multiple.'
+  - id: dev.set.numbers.pairs.minus-times-minus/clocks-with-denominators
+    marks: {purpose: cancelling, capability: explain, about: [set.numbers.false-zero-denominator, set.numbers.rationals,
+        set.numbers.rationals-work], needs: [], world: a clock, load: 2, belief: Whatever is not zero can be cancelled.}
+    form: choice
+    question: On the clock with $6$ hours one adds and multiplies the numbers $0, \dots, 5$ and takes the remainder on division
+      by $6$. For pairs of these numbers with second number $\ne 0$ let $(a, b) \sim (c, d)$ mean $a d = c b$. Then $(1,
+      1) \sim (3, 3)$ and $(3, 3) \sim (3, 1)$. What follows?
+    options:
+    - $1 = 3$ on this clock.
+    - One of the two calculations is wrong.
+    - '$\sim$ is no equivalence relation here: $3$ cannot be cancelled.'
+    - $\sim$ is an equivalence relation, since $0$ is excluded as a denominator.
+    notes:
+    - Are they different hours?
+    - What remainder does $9$ leave?
+    - ''
+    - Is $(1, 1) \sim (3, 1)$?
+    answer: 2
+    explanation: We have $1 \cdot 3 = 3 \cdot 1$, and $3 \cdot 1 = 3 \cdot 3$, since $9$ leaves the remainder $3$. But $1
+      \cdot 1 \ne 3 \cdot 1$. So $\sim$ is not transitive. The proof would have to cancel the $3$ in the middle. It is not
+      $0$, and yet $3 \cdot 1 = 3 \cdot 3$ here.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MinusTimesMinus.lean
+      declaration: Arche.Drills.Items.MinusTimesMinus.clocks_with_denominators
+      scope: 'All four options on the clock with 6 hours: 1 and 3 are different, both calculations are right, ∼ is not an
+        equivalence relation, and 3 cannot be cancelled. Only the third law fails. Also proved: in every commutative ring
+        one may pass over a middle pair whose second number can be cancelled. That the missing cancellation is the reason
+        is left to judgement.'
+  - id: dev.set.numbers.pairs.minus-times-minus/from-the-laws-alone
+    marks: {purpose: use-laws, capability: apply, about: [set.numbers.rings], needs: [], world: commutative rings, load: 2,
+      belief: What is true for all integers follows from the laws of a ring.}
+    form: choice
+    many: true
+    question: Which statements follow from the laws of a commutative ring alone, for all elements $x$ and $y$?
+    options:
+    - $x \cdot 0 = 0$
+    - $(-x) \cdot y = -(x y)$
+    - If $x y = 0$, then $x = 0$ or $y = 0$.
+    - $(-x)(-y) = x y$
+    - If $x + x = 0$, then $x = 0$.
+    notes:
+    - ''
+    - ''
+    - Calculate with remainders on division by $6$.
+    - ''
+    - Calculate with remainders on division by $2$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $x \cdot 0 = 0$, and $(-x) y$ is the negative of $x y$, since their sum is $(x + (-x)) y = 0$. Applied
+      twice, this gives $(-x)(-y) = x y$. If one calculates with remainders on division by $6$, all laws hold, and $2 \cdot
+      3 = 0$. With remainders on division by $2$ one has $1 + 1 = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MinusTimesMinus.lean
+      declaration: Arche.Drills.Items.MinusTimesMinus.from_the_laws_alone
+      scope: The first, second and fourth statements for every commutative ring and all elements; the third is refuted on
+        the clock with 6 hours and the fifth on the clock with 2 hours. The steps of the explanation are proved too. The
+        laws are those of Mathlib's commutative rings.

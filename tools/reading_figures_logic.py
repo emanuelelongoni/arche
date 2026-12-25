@@ -584,3 +584,125 @@ with Fig("street", 150) as f:
     for k in range(7):
         house(f, X(k), 112, "b" if k == 4 else "c"); f.text(X(k), 142, str(k), size=13)
     f.text(250, 114, "…", size=16)
+
+
+# ------------------------------------------------- pairs as numbers
+into("dev.set.numbers.pairs.minus-times-minus")
+
+with Fig("diagonals", 206) as f:
+    X, Y = lambda m: 44 + 33 * m, lambda n: 166 - 30 * n
+    for d in range(-4, 6):
+        on = [(m, m + d) for m in range(6) if 0 <= m + d <= 5]
+        if len(on) > 1:
+            (a, b), (c, e) = on[0], on[-1]
+            f.line(X(a), Y(b), X(c), Y(e), "h")
+    for m in range(6):
+        for n in range(6):
+            assert (m + 1 == n) == (m + 1 == 0 + n)
+            f.dot(X(m), Y(n), "b" if m + 1 == n else "a", 5 if m + 1 == n else 3)
+        f.text(X(m), 192, str(m), size=13); f.text(18, Y(m) + 5, str(m), size=13)
+
+with Fig("lines", 210) as f:
+    X, Y = lambda b: 128 + 28 * b, lambda a: 104 - 28 * a
+    for a, b in ((1, 2), (0, 1), (1, 1), (-1, 1), (2, 1), (-1, 2), (-2, 1), (1, 4), (3, 4)):
+        t = min(4 / abs(b), 3 / abs(a) if a else 9)
+        f.line(X(-b * t), Y(-a * t), X(b * t), Y(a * t), "h")
+    for b in range(-4, 5):
+        for a in range(-3, 4):
+            if b == 0:
+                f.dot(X(b), Y(a), "c", 3)
+            else:
+                f.dot(X(b), Y(a), "b" if 2 * a == b else "a", 5 if 2 * a == b else 2.4)
+
+
+# ------------------------------------------------- filling the gaps
+into("dev.set.numbers.reals.three-dots")
+
+with Fig("zoom", 232) as f:
+    X = lambda t: 20 + 21.6 * t
+    digits = [4, 1, 4]
+    left = "1"
+    for row, d in enumerate(digits):
+        y = 40 + 74 * row
+        f.line(X(0), y, X(10), y)
+        for t in range(11):
+            f.line(X(t), y - 5, X(t), y + 5)
+        for k in range(-2, 3):
+            f.line(X(d), y + k, X(d + 1), y + k)
+        nxt = left + ("." if row == 0 else "") + str(d)
+        f.text(X(d + .5), y - 11, nxt, size=13)
+        if row < 2:
+            f.line(X(d), y + 8, X(0), y + 66, "h"); f.line(X(d + 1), y + 8, X(10), y + 66, "h")
+        left = nxt
+    assert 1.414 ** 2 < 2 < 1.415 ** 2
+
+with Fig("band", 190) as f:
+    xs = [.1, 1.5, -.35, .75, 1.35, .82, 1.12, .9, 1.06, .95, 1.03, .98]
+    N, k, eps = 5, 6, 1.0
+    X, Y = lambda n: 24 + 19 * n, lambda v: 140 - 62 * v
+    assert all(abs(xs[i] - xs[j]) < eps / 2 for i in range(N, 12) for j in range(N, 12)) and xs[k] >= eps
+    f.line(10, Y(0), 246, Y(0)); f.text(4, Y(0) - 6, "0", size=14)
+    for v in (xs[k] - eps / 2, xs[k] + eps / 2):
+        f.line(X(N) - 8, Y(v), 246, Y(v), "h")
+    f.line(X(N) - 8, Y(xs[k] - eps / 2), X(N) - 8, Y(xs[k] + eps / 2), "h")
+    for n, v in enumerate(xs):
+        f.dot(X(n), Y(v), "b" if n == k else "a", 5 if n == k else 3)
+    f.text(X(N), Y(0) + 18, "_N_", size=14)
+
+with Fig("halving", 176) as f:
+    X = lambda t: 18 + 220 * t
+    s = .64
+    for y in range(-3, 4):
+        f.line(X(.12), 24 + y, X(s), 24 + y, "h")
+    f.text(X(.36), 14, "_S_", size=14)
+    a, b = 0.0, 1.0
+    for row in range(6):
+        y = 52 + 22 * row
+        assert a < s <= b
+        f.line(X(a), y, X(b), y); f.dot(X(a), y, "a", 3); f.dot(X(b), y, "b", 4)
+        m = (a + b) / 2
+        a, b = (a, m) if m >= s else (m, b)
+
+
+# ------------------------------------------------- three books
+into("dev.set.numbers.unique.three-books")
+
+with Fig("square", 190) as f:
+    s, h, x, y = 122, 26, 40, 172
+    f.line(x, y, x + s, y); f.line(x, y, x, y - s); f.line(x, y - s, x + s, y - s); f.line(x + s, y, x + s, y - s)
+    f.line(x + s, y, x + s + h, y, "h"); f.line(x + s + h, y, x + s + h, y - s - h, "h")
+    f.line(x, y - s, x, y - s - h, "h"); f.line(x, y - s - h, x + s + h, y - s - h, "h")
+    f.line(x + s, y - s, x + s + h, y - s, "h"); f.line(x + s, y - s, x + s, y - s - h, "h")
+    f.text(x + s / 2, y - s / 2 + 5, "_s_²", size=16)
+    f.text(x + s / 2, y - s - 8, "_s_ _h_", size=14); f.text(x + s + h / 2, y - s / 2 + 5, "_s_ _h_", size=12)
+    f.text(x + s + h / 2, y - s - 8, "_h_²", size=12)
+
+with Fig("dictionary", 130) as f:
+    X = lambda t: 20 + 170 * t
+    x = 2 ** .5 / 2
+    qs = sorted({a / b for b in range(1, 9) for a in range(0, int(1.25 * b) + 1) if a / b < 1.24})
+    qs = [q for i, q in enumerate(qs) if i == 0 or X(q) - X(qs[i - 1]) > 4.5]
+    for y, name in ((30, "_K_"), (98, "_L_")):
+        f.line(8, y, 236, y); f.text(248, y + 5, name, size=15)
+        for q in qs:
+            assert q != x
+            f.dot(X(q), y, "a" if q < x else "c", 2.4)
+        f.dot(X(x), y, "b", 5)
+    f.arrow(X(x), 30, X(x), 98, 0, cut=(9, 9))
+    f.text(X(x), 17, "_x_", size=15); f.text(X(x), 121, "_φ_(_x_)", size=15)
+
+with Fig("orders", 262) as f:
+    r = 2 ** .5
+    for cy, sg in ((62, 1), (198, -1)):
+        X, Y = lambda a: 128 + 24 * a, lambda b: cy - 16 * b
+        # border: a + sg b sqrt 2 = 0
+        b = 3.1
+        f.line(X(-sg * b * r), Y(b), X(sg * b * r), Y(-b), "h")
+        for a in range(-4, 5):
+            for c in range(-3, 4):
+                v = a + sg * c * r
+                if (a, c) == (0, 0):
+                    f.text(X(0) - 9, Y(0) + 4, "0", size=11)
+                f.dot(X(a), Y(c), "a" if v > 0 else "c", 3)
+        f.text(X(0) + 10, Y(1) - 5, "√2", size=13)
+    f.line(10, 130, 246, 130, "h")

@@ -1226,3 +1226,32 @@ if reading("dev.lin.nearest.steps.parabola-and-lines"):
         f.line(*O, O[0], O[1] - h); f.line(O[0], O[1] - h, A[0], O[1] - h, "h"); f.line(*A, A[0], O[1] - h, "h")
         f.line(*O, *A); f.line(*O, O[0] + s, O[1] - h); f.line(O[0] + s, O[1] - h, A[0] + s, O[1] - h, "h"); f.line(*A, A[0] + s, O[1] - h, "h")
         f.text(90, 154, "_a_\u2081"); f.text(82, 92, "_a_\u2082"); f.text(15, 92, "_b_\u2082")
+
+if reading("dev.lin.nearest.best.three-points"):
+    # The points (0, 0), (1, 1), (2, 1), the line y = 1/6 + x/2 and the three errors.
+    with Fig("line", 176) as f:
+        Q = lambda x, y: (52 + 76 * x, 138 - 76 * y); L = lambda x: 1 / 6 + x / 2
+        f.line(*Q(-0.4, 0), *Q(2.5, 0), "h"); f.line(*Q(0, -0.3), *Q(0, 1.6), "h")
+        f.line(*Q(-0.4, L(-0.4)), *Q(2.4, L(2.4)))
+        for x, y in ((0, 0), (1, 1), (2, 1)):
+            f.path("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*Q(x, y), *Q(x, L(x))), "l", ' stroke-dasharray="3 3"')
+            f.dot(*Q(x, y), "a", 4)
+        f.text(Q(1, 1)[0], Q(1, 1)[1] - 12, "(1, 1)", size=13); f.text(Q(2, 1)[0] + 10, Q(2, 1)[1] + 20, "(2, 1)", size=13); f.text(Q(0, 0)[0] + 24, 156, "(0, 0)", size=13)
+
+    # The image of A as a plane, b above it and Ax below b.
+    with Fig("errors", 172) as f:
+        f.path("M14 144L84 84H246L176 144z", "wash"); f.path("M14 144L84 84H246L176 144z", "h")
+        O, P, B = (70, 126), (156, 108), (156, 22)
+        f.arrow(*O, *P, cut=(0, 0)); f.arrow(*O, *B, k="h", cut=(0, 0)); f.arrow(*P, *B, cut=(0, 0))
+        f.path("M{} {}l-10 2v-10".format(P[0], P[1]), "h")
+        f.text(60, 124, "0", size=14); f.text(170, 116, "_Ax_"); f.text(144, 24, "_b_"); f.text(192, 66, "_b_ \u2212 _Ax_", size=15)
+
+if reading("dev.lin.spectral.adjoint.tests-for-an-equation"):
+    # The image of T as a plane through 0, the line of the tests perpendicular to it, and one b in the plane.
+    with Fig("tests", 206) as f:
+        f.path("M14 158L84 88H246L176 158z", "wash"); f.path("M14 158L84 88H246L176 158z", "h")
+        O, B = (130, 123), (190, 104)
+        f.line(130, 14, *O); f.path("M130 123V158", "h", ' stroke-dasharray="3 4"'); f.line(130, 158, 130, 196)
+        f.arrow(*O, *B, cut=(0, 0)); f.arrow(*O, 206, 46, k="h", cut=(0, 0)); f.dot(*O, r=3.4)
+        f.path("M130 111L141 107.6V119.6", "h"); f.text(216, 44, "_b_\u2032")
+        f.text(118, 136, "0", size=14); f.text(200, 112, "_b_"); f.text(98, 32, "tests", size=14); f.text(58, 148, "all _Tv_", size=14)

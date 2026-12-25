@@ -1,0 +1,36 @@
+id: prob.evidence.likelihood-limit
+kind: statement
+cluster: prob-evidence
+status: draft
+title: The error of the maximum likelihood estimator
+gist: For smooth models a root of the likelihood equation near the truth is asymptotically normal, and its variance
+  is the bound of Cramér and Rao.
+body: |-
+  Let $\Theta\subseteq\mathbb R$ be an open interval, and let $(P_\theta)_{\theta\in\Theta}$ have the densities $p_\theta$ for a $\sigma$-finite measure on $\mathcal X$. Let $\theta_0\in\Theta$. Suppose:
+
+  (1) The set $N=\{x:p_\theta(x)>0\}$ is the same for all $\theta$.
+
+  (2) For $x\in N$ the function $\ell(\theta,x)=\ln p_\theta(x)$ has three continuous derivatives in $\theta$. Write $\ell'$, $\ell''$, $\ell'''$ for them.
+
+  (3) If $X$ has the law $P_{\theta_0}$, then $E(\ell'(\theta_0,X))=0$, and the number $I=E(\ell'(\theta_0,X)^2)$ satisfies $0<I<\infty$ and $E(\ell''(\theta_0,X))=-I$.
+
+  (4) There are $\delta>0$ and a measurable $K:\mathcal X\to[0,\infty)$ with $E(K(X))<\infty$ for the law $P_{\theta_0}$, such that $|\ell'''(\theta,x)|\le K(x)$ for all $x\in N$ and all $\theta\in\Theta$ with $|\theta-\theta_0|\le\delta$.
+
+  Let $X_1,X_2,\ldots$ be independent with the law $P_{\theta_0}$, and let $U_n(\theta)=\sum_{i=1}^n\ell'(\theta,X_i)$. The equation $U_n(\theta)=0$ is called the *likelihood equation*. If the product of the densities has a greatest value on $\Theta$, it is taken at a solution.
+
+  (a) For every $\eta>0$ the chance that the likelihood equation has a solution $\theta$ with $|\theta-\theta_0|<\eta$ tends to $1$.
+
+  (b) (Fisher, Cramér) Let $\hat\theta_n$ be random variables with values in $\Theta$, computed from $X_1,\ldots,X_n$, such that $P(U_n(\hat\theta_n)=0)\to1$ and $P(|\hat\theta_n-\theta_0|<\eta)\to1$ for every $\eta>0$. Then $\sqrt n\,(\hat\theta_n-\theta_0)$ converges in distribution to a normal variable with the mean $0$ and the variance $\frac1I$.
+
+  The theorem does not say that the maximum likelihood estimator exists, nor that it is close to $\theta_0$. If the likelihood equation has several solutions, it does not say which one to take.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.cramer-rao
+  capability: read
+  reason: Know the score and the information.
+- atom: prob.limits.weak
+  capability: read
+  reason: Know convergence in distribution.

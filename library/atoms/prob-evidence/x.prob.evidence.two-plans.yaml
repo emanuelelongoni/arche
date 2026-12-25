@@ -1,0 +1,35 @@
+id: x.prob.evidence.two-plans
+kind: problem
+cluster: prob-evidence
+status: draft
+title: Nine heads and three tails
+gist: The same tosses are judged differently by a p-value, depending on what the experimenter had planned.
+body: |-
+  A coin shows heads with the unknown chance $\theta\in(0,1)$. Somebody has tossed it and reports nine heads and three tails. The last toss was a tail. The hypothesis is $\theta=\frac12$, and many heads count against it.
+
+  (a) Suppose that the plan was to toss twelve times. Calculate the chance of at least nine heads for $\theta=\frac12$.
+
+  (b) Suppose that the plan was to toss until the third tail. Calculate the chance of at least nine heads for $\theta=\frac12$.
+
+  (c) Which of the two results lies below $0.05$?
+
+  (d) Somebody has a prior law for $\theta$ with a density. Show that the posterior is the same for both plans.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.evidence.p-value
+  capability: apply
+  reason: Calculate the chance of a result at least as extreme.
+- atom: prob.statistics.bayes
+  capability: apply
+  reason: Find the posterior.
+exercises:
+- atom: prob.evidence.p-value
+  capability: apply
+- atom: prob.statistics.bayes
+  capability: explain
+cue: named
+difficulty:
+- idea

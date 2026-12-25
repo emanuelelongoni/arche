@@ -1,0 +1,25 @@
+id: prob.evidence.false-p-value.witness
+kind: witness
+cluster: prob-evidence
+status: draft
+title: A thousand questions, ten discoveries
+gist: If true effects are rare, most of the rejected hypotheses are true.
+body: |-
+  Let there be $1000$ hypotheses, of which $990$ are true. A true one is rejected with the chance $0.05$, and a false one with the chance $0.8$. Then on average $990\cdot0.05=49.5$ true hypotheses are rejected, and $10\cdot0.8=8$ false ones. If one of the thousand is chosen at random and turns out to be rejected, it is true with the chance
+  $$\frac{0.99\cdot0.05}{0.99\cdot0.05+0.01\cdot0.8}=\frac{49.5}{57.5}=0.86\ldots$$
+
+  *What is true*
+
+  The number $0.05$ is the chance of a rejection, given that the hypothesis is true. The claim is about the chance that the hypothesis is true, given a rejection. By [[prob.finite.bayes]] the second chance depends also on the share of true hypotheses and on the power of the test, and no p-value contains these.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+refutes: prob.evidence.false-p-value
+requires:
+- atom: prob.finite.bayes
+  capability: apply
+  reason: Exchange the roles of the condition and the event.
+parts:
+- id: what-is-true
+  title: What is true

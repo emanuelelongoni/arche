@@ -1,0 +1,55 @@
+id: x.prob.families.lamps.solution
+kind: solution
+cluster: prob-families
+status: draft
+title: All hours count, but only failures are counted
+gist: The best estimate divides the total burning time by the number of failures.
+body: |-
+  *The answer*
+
+  (b) $\lambda=\frac dW$, where $W=t_1+\cdots+t_d+(n-d)c$ is the total burning time. So the estimate of the mean lifetime is $\frac Wd$. (c) There is no maximum for $\lambda>0$. (d) $50$, $90$ and $450$ hours.
+
+  *The argument*
+
+  *Step 1.* Both estimates in (a) are at most $c$, whatever the true mean is.  Every number that enters the averages is at most $c$. The first estimate leaves out exactly the lamps that live long, and the second one pretends that these lamps fail at the time $c$.
+
+  *Step 2.* For $d\ge1$ the product is greatest exactly for $\lambda=\frac dW$.  The product is $\lambda^de^{-\lambda W}$ with $W>0$. Its logarithm $d\ln\lambda-\lambda W$ is strictly concave, and its derivative $\frac d\lambda-W$ is $0$ at $\lambda=\frac dW$.
+
+  *Step 3.* For $d=0$ there is no maximum.  The product is $e^{-\lambda nc}$. It grows for $\lambda\to0$, and it does not reach its least upper bound $1$ for any $\lambda>0$. As long as nothing has failed, the data do not bound the mean lifetime from above.
+
+  *Step 4.* In (d) the three estimates are $50$, $90$ and $450$ hours.  The average of the two failures is $50$. The sum of all burning times is $W=30+70+8\cdot100=900$. So the second estimate is $90$, and the third one is $\frac{900}2=450$. $\blacksquare$
+
+  *Remarks*
+
+  The data enter only through the two numbers $d$ and $W$. The product $\lambda^de^{-\lambda W}=e^{d\ln\lambda-\lambda W}$ has the form of an exponential family with two summaries, but one parameter moves along a curve in the plane of the natural parameters.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+solves: x.prob.families.lamps
+requires:
+- atom: prob.families.definition
+  capability: read
+  reason: Compare the product with the general form.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Both estimates in (a) are at most $c$, whatever the true mean is.
+  title: Averages that cannot be large
+- id: s2
+  output: For $d\ge1$ the product is greatest exactly for $\lambda=\frac dW$.
+  title: The greatest value
+- id: s3
+  output: For $d=0$ there is no maximum.
+  title: No failure
+- id: s4
+  output: In (d) the three estimates are $50$, $90$ and $450$ hours.
+  title: Numbers
+  after:
+  - s2

@@ -1,0 +1,51 @@
+id: x.prob.evidence.two-plans.solution
+kind: solution
+cluster: prob-evidence
+status: draft
+title: What might have happened
+gist: The two plans have different sets of possible results, and the p-value sums over results that did not occur.
+body: |-
+  *The answer*
+
+  (a) $\frac{299}{4096}=0.0729\ldots$ (b) $\frac{67}{2048}=0.0327\ldots$ (c) Only the second. (d) Both likelihoods are constant multiples of $\theta^9(1-\theta)^3$.
+
+  *The argument*
+
+  *Step 1.* For twelve tosses the chance is $\frac{299}{4096}$.  It is $2^{-12}\bigl(\binom{12}9+\binom{12}{10}+\binom{12}{11}+\binom{12}{12}\bigr)=\frac{220+66+12+1}{4096}$.
+
+  *Step 2.* For tosses until the third tail the chance is $\frac{67}{2048}$.  There are at least nine heads before the third tail if and only if the first eleven tosses contain at most two tails. The chance is $2^{-11}(1+11+55)$.
+
+  *Step 3.* The posterior is the same for both plans.  Each single sequence with nine heads and three tails has the chance $\theta^9(1-\theta)^3$. For the first plan the report has the chance $\binom{12}3\theta^9(1-\theta)^3$, and for the second one $\binom{11}2\theta^9(1-\theta)^3$, because the last toss must be a tail. A factor that does not contain $\theta$ cancels in the posterior density. $\blacksquare$
+
+  *Remarks*
+
+  A p-value adds up the chances of results that did not happen, and these depend on the plan. So the plan has to be reported. A posterior uses only the chance of what was observed. It needs a prior instead.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+solves: x.prob.evidence.two-plans
+requires:
+- atom: prob.evidence.p-value
+  capability: apply
+  reason: The p-value is the chance of the results at least as extreme.
+- atom: prob.statistics.bayes
+  capability: apply
+  reason: The posterior is proportional to the prior times the likelihood.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For twelve tosses the chance is $\frac{299}{4096}$.
+  title: Twelve tosses
+- id: s2
+  output: For tosses until the third tail the chance is $\frac{67}{2048}$.
+  title: Until the third tail
+- id: s3
+  output: The posterior is the same for both plans.
+  title: Constant factors cancel

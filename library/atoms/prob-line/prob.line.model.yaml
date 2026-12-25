@@ -1,0 +1,49 @@
+id: prob.line.model
+kind: definition
+cluster: prob-line
+status: draft
+title: A linear model
+gist: A linear model says that the unknown means lie in a known subspace, and that the errors have no preferred direction.
+body: |-
+  Let $X$ be a real matrix with $n$ rows and $p$ columns. It is known. Let $W\subseteq\mathbb R^n$ be the space spanned by its columns, let $r$ be the dimension of $W$, and let $P$ be the orthogonal projection of $\mathbb R^n$ onto $W$.
+
+  *The model*
+
+  One observes a random vector
+  $$Y=X\beta+\varepsilon$$
+  in $\mathbb R^n$. The column $\beta\in\mathbb R^p$ is not known, and $\varepsilon$ is a random vector, the vector of the *errors*. We say that the errors are *equal and uncorrelated* if there is a number $\sigma\ge0$ with
+  $$E(\varepsilon_i)=0,\qquad E(\varepsilon_i^2)=\sigma^2,\qquad E(\varepsilon_i\varepsilon_j)=0\ \text{ for }i\ne j.$$
+  We say that they are *normal* if $\sigma>0$ and $\frac{\varepsilon_1}\sigma,\ldots,\frac{\varepsilon_n}\sigma$ are independent with the density $\frac1{\sqrt{2\pi}}e^{-x^2/2}$. Normal errors are equal and uncorrelated. As a rule $\sigma$ is not known either.
+
+  The vector $PY$ is called the vector of the *fitted values*, $Y-PY$ the *residual*, and $|Y-PY|^2$ the *residual sum of squares*. A *least squares estimate* is a column $b\in\mathbb R^p$ with $Xb=PY$. By [[lin.svd.least-squares]] there is one, and it makes $|Y-Xb|$ least.
+
+  *Lengths are deviations*
+
+  If the errors are equal and uncorrelated, then for all $a,a'\in\mathbb R^n$ the numbers $a^{\mathsf T}Y$ and $a'^{\mathsf T}Y$ have the variances $\sigma^2|a|^2$ and $\sigma^2|a'|^2$ and the covariance $\sigma^2a^{\mathsf T}a'$, because $E(a^{\mathsf T}\varepsilon\cdot a'^{\mathsf T}\varepsilon)=\sum_{i,j}a_ia'_jE(\varepsilon_i\varepsilon_j)$. So the standard deviation of $a^{\mathsf T}Y$ is $\sigma$ times the length of $a$, and two such numbers are uncorrelated if the two vectors are perpendicular.
+
+  *What can be estimated*
+
+  Let $\lambda\in\mathbb R^p$. The number $\lambda^{\mathsf T}\beta$ is called *estimable* if $\lambda=X^{\mathsf T}a$ for some $a\in\mathbb R^n$. Then $\lambda^{\mathsf T}\beta=a^{\mathsf T}X\beta$ depends only on the means $X\beta$, and $\lambda^{\mathsf T}b=a^{\mathsf T}PY$ is the same number for all least squares estimates $b$.
+
+  If $\lambda$ does not have this form, there is $h\in\mathbb R^p$ with $Xh=0$ and $\lambda^{\mathsf T}h\ne0$, because the image of $X^{\mathsf T}$ consists of all vectors that are perpendicular to the kernel of $X$. Then $\beta$ and $\beta+h$ give the same means, and no observation can tell $\lambda^{\mathsf T}\beta$ from $\lambda^{\mathsf T}(\beta+h)$. If the columns of $X$ are linearly independent, every $\lambda^{\mathsf T}\beta$ is estimable.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: lin.svd.least-squares
+  capability: apply
+  reason: A least squares estimate exists, and it is found from the projection.
+- atom: lin.nearest.projection
+  capability: read
+  reason: Know the orthogonal projection onto a subspace.
+- atom: ana.measure.probability
+  capability: read
+  reason: Know expectation, variance and independence.
+parts:
+- id: the-model
+  title: The model
+- id: lengths-are-deviations
+  title: Lengths are deviations
+- id: what-can-be-estimated
+  title: What can be estimated

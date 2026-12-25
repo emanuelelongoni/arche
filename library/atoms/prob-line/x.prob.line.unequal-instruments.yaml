@@ -1,0 +1,28 @@
+id: x.prob.line.unequal-instruments
+kind: problem
+cluster: prob-line
+status: draft
+title: A good instrument and a bad one
+gist: Combine measurements that are not equally precise.
+body: |-
+  Several instruments measure the same unknown number $m$. The results are $Y_i=m+\varepsilon_i$ for $i=1,\ldots,n$, where the errors are uncorrelated and have the mean $0$ and known variances $v_i>0$, which may be different.
+
+  (a) One instrument has the variance $1$ and another one the variance $4$. Is it better to use only the good one, or the average of both? Is there something better than either?
+
+  (b) Find the linear unbiased estimator of $m$ with the least variance, and this variance, for any $n$.
+
+  (c) Let $Y=X\beta+\varepsilon$ with uncorrelated errors with the mean $0$ and the known variances $v_i>0$, and let the columns of $X$ be linearly independent. Show that the linear unbiased estimators with the least variance are found by making $\sum_i\frac1{v_i}\bigl(Y_i-(Xb)_i\bigr)^2$ least.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.gauss-markov
+  capability: apply
+  reason: Bring the errors to equal size first.
+exercises:
+- atom: prob.line.gauss-markov
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

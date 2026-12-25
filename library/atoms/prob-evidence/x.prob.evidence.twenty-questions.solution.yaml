@@ -1,0 +1,50 @@
+id: x.prob.evidence.twenty-questions.solution
+kind: solution
+cluster: prob-evidence
+status: draft
+title: Pay for each question
+gist: If the allowed chance of an error is divided among the questions, the total stays below the limit.
+body: |-
+  *The answer*
+
+  (a) $1-0.95^{20}=0.64\ldots$ (d) How many hypotheses were tested? With $20$ of them the corrected p-value is $0.2$.
+
+  *The argument*
+
+  *Step 1.* The chance in (a) is $1-0.95^{20}$.  All twenty p-values are larger than $0.05$ with the chance $0.95^{20}=0.358\ldots$
+
+  *Step 2.* Part (b) holds.  For each $i$ the chance of $p_i\le\frac\alpha k$ is at most $\frac\alpha k$, since the hypothesis is true. The chance of a union is at most the sum of the chances, and the sum is at most $\alpha$.
+
+  *Step 3.* Part (c) holds.  Let $q=\min(1,k\min_ip_i)$ and $0\le u<1$. Then $q\le u$ means $p_i\le\frac uk$ for at least one $i$. As in the second step the chance of this is at most $u$. For $u=1$ there is nothing to show. $\blacksquare$
+
+  *Remarks*
+
+  The method in (b) carries the name of Carlo Bonferroni. It is safe, but it can be too careful if the p-values depend strongly on each other: if all $p_i$ are equal, no correction is needed.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+solves: x.prob.evidence.twenty-questions
+requires:
+- atom: prob.evidence.confidence
+  capability: apply
+  reason: The chance that a p-value is small is bounded.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The chance in (a) is $1-0.95^{20}$.
+  title: Independent questions
+- id: s2
+  output: Part (b) holds.
+  title: A bound for the union
+- id: s3
+  output: Part (c) holds.
+  title: A corrected p-value
+  after:
+  - s2

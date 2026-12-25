@@ -1,0 +1,22 @@
+id: prob.evidence.duality
+kind: statement
+cluster: prob-evidence
+status: draft
+title: A confidence set is a list of the parameters that were not rejected
+gist: Testing every single parameter and giving a set of parameters are the same thing, read by rows or by columns.
+body: |-
+  Let $(P_\theta)_{\theta\in\Theta}$ be a model on $\mathcal X$, and let $0<\alpha<1$.
+
+  (a) For each $\theta\in\Theta$ let $A_\theta\subseteq\mathcal X$ be measurable with $P_\theta(X\in A_\theta)\ge1-\alpha$. Read $A_\theta$ as the set of the observations for which the parameter $\theta$ is not rejected. Then
+  $$C(x)=\{\theta\in\Theta:x\in A_\theta\}$$
+  is a confidence set of the level $1-\alpha$. Every confidence set of this level arises in this way from exactly one family $(A_\theta)$.
+
+  (b) For each $\theta\in\Theta$ let $p_\theta$ be a p-value for the hypothesis $\{\theta\}$. Then $C(x)=\{\theta\in\Theta:p_\theta(x)>\alpha\}$ is a confidence set of the level $1-\alpha$.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.evidence.confidence
+  capability: read
+  reason: Know confidence sets and p-values.

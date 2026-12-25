@@ -1,0 +1,68 @@
+id: prob.line.gauss-markov.proof
+kind: proof
+cluster: prob-line
+status: draft
+title: Drop a perpendicular
+gist: All unbiased weights lie on one plane that is perpendicular to the space of the model, and the shortest of them
+  is the foot of a perpendicular.
+body: |-
+  *The idea*
+
+  The variance of $a^{\mathsf T}Y$ is $\sigma^2|a|^2$. So the question is which of the allowed lists of weights is the shortest. All of them have the same shadow on $W$, and the shadow itself is allowed.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds.  We have $E(a^{\mathsf T}Y)=a^{\mathsf T}X\beta=(X^{\mathsf T}a)^{\mathsf T}\beta$. This is $\lambda^{\mathsf T}\beta$ for every $\beta$ if and only if $X^{\mathsf T}a=\lambda$.
+
+  *Step 2.* Part (b) holds.  Let $X^{\mathsf T}a=\lambda$. Such an $a$ exists, because $\lambda^{\mathsf T}\beta$ is estimable. The vector $a-Pa$ is perpendicular to $W$, so in particular to the columns of $X$. This means $X^{\mathsf T}(a-Pa)=0$, so $X^{\mathsf T}Pa=\lambda$, and $Pa$ is such a vector in $W$. If $a'$ is another one in $W$, then $Pa-a'$ lies in $W$ and is perpendicular to all columns of $X$, so it is perpendicular to itself, and $a'=Pa$. In particular $Pa$ is the same vector $a_0$ for all these $a$. Finally
+  $$\lambda^{\mathsf T}b=a_0^{\mathsf T}Xb=a_0^{\mathsf T}PY=(Pa_0)^{\mathsf T}Y=a_0^{\mathsf T}Y$$
+  by (c) of [[lin.nearest.projection]].
+
+  *Step 3.* Part (c) holds.  By [[prob.line.model]] the variance of $a^{\mathsf T}Y$ is $\sigma^2|a|^2$. The vector $a_0=Pa$ lies in $W$, and $a-a_0$ is perpendicular to $W$. By Pythagoras $|a|^2=|a_0|^2+|a-a_0|^2$. The last term is $0$ only for $a=a_0$, and by the second step $a_0^{\mathsf T}Y=\lambda^{\mathsf T}b$. $\blacksquare$
+
+  *What was used*
+
+  Only means, variances and covariances of the errors occur. The errors need not be independent, need not have the same law and need not be normal. In exchange the theorem compares only estimators that are linear in $Y$.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.line.gauss-markov
+requires:
+- atom: prob.line.model
+  capability: apply
+  reason: The variance of a weighted sum is the squared length of its weights, up to one factor.
+- atom: lin.nearest.projection
+  capability: apply
+  reason: Split a vector into its projection and a perpendicular part.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: what-was-used
+  title: What was used
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Unbiased weights
+- id: s2
+  output: Part (b) holds.
+  title: One of them in the space of the model
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Pythagoras
+  after:
+  - s2
+hypotheses:
+- hypothesis: The errors have mean zero
+  used_in:
+  - s1
+- hypothesis: The errors are equal and uncorrelated
+  used_in:
+  - s3
+- hypothesis: The number is estimable
+  used_in:
+  - s2

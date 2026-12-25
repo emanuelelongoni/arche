@@ -1,0 +1,22 @@
+id: prob.evidence.looking
+kind: statement
+cluster: prob-evidence
+status: draft
+title: Looking again and again
+gist: Somebody who tests after every new observation and stops at the first success rejects every true hypothesis
+  in the end, unless the evidence is measured by a quotient of likelihoods.
+body: |-
+  (a) Let $X_1,X_2,\ldots$ be independent real random variables with the same law, the mean $0$ and the variance $1$, and let $S_n=X_1+\cdots+X_n$. Then for every $c>0$ almost surely $|S_n|\ge c\sqrt n$ for infinitely many $n$.
+
+  (b) Let $P_0$ and $P_1$ be laws on $\mathcal X$ with the densities $p_0$ and $p_1$ for a $\sigma$-finite measure $\mu$. Let $X_1,X_2,\ldots$ be independent with the law $P_0$. Then almost surely $p_0(X_i)>0$ for all $i$. Let $R_n=\prod_{i=1}^n\frac{p_1(X_i)}{p_0(X_i)}$. For every $\alpha$ with $0<\alpha\le1$
+  $$P\Bigl(R_n\ge\frac1\alpha\text{ for some }n\ge1\Bigr)\le\alpha.$$
+
+  In (a) a test that rejects the mean $0$ for $|S_n|\ge1.96\sqrt n$ has a size of about $0.05$ for a single large $n$. If it is repeated after each observation, it rejects almost surely at some time. In (b) one may look after every observation and stop at any time.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.model
+  capability: read
+  reason: Know densities and the size of a test.

@@ -1,0 +1,17 @@
+id: prob.line.false-best
+kind: refuted-claim
+cluster: prob-line
+status: draft
+title: Is least squares always best?
+gist: The theorem of Gauss and Markov is often quoted without the word linear.
+body: Let $Y=X\beta+\varepsilon$, where the errors are independent and have the same law with the mean $0$ and a finite
+  variance, and let $\lambda^{\mathsf T}\beta$ be estimable. Then no unbiased estimator of $\lambda^{\mathsf T}\beta$
+  has a smaller variance than the least squares estimate, for any $\beta$.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.gauss-markov
+  capability: read
+  reason: The claim leaves out one word of this theorem.

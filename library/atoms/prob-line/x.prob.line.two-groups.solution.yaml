@@ -1,0 +1,62 @@
+id: x.prob.line.two-groups.solution
+kind: solution
+cluster: prob-line
+status: draft
+title: Between the groups and within them
+gist: The total sum of squares splits into a part between the groups and a part within them.
+body: |-
+  *The answer*
+
+  (a) $PY=(5,5,5,10,10,10)$, the residual sum of squares is $16$, and $s^2=4$. (b) From $0.47$ to $9.53$. (c) $F=9.375$, and this is the square of the quotient that belongs to (b). (d) The scatter of the group averages, and the scatter within the groups.
+
+  *The argument*
+
+  *Step 1.* The fitted values are the averages of the groups, and $s^2=4$.  The two columns of $X$ are $(1,1,1,0,0,0)$ and $(0,0,0,1,1,1)$. They are perpendicular, so the projection onto their span replaces each number by the average of its group. The residual is $(-2,0,2,-2,0,2)$ with the squared length $16$, and $n-r=6-2=4$.
+
+  *Step 2.* The interval is $5\pm4.53$.  The difference $m_2-m_1$ is estimated by the difference of the averages, $10-5=5$. The weights are $-\frac13$ three times and $\frac13$ three times. They lie in $W$ and have the squared length $\frac23$. By (c) of [[prob.line.residual]] the interval is $5\pm2.776\cdot2\cdot\sqrt{\frac23}$, and the product is $4.533$.
+
+  *Step 3.* $F=9.375$.  The average of all six numbers is $7.5$. So $PY-P_0Y$ has the entries $\pm2.5$ and the squared length $37.5$. Hence $F=\frac{37.5/1}{16/4}=9.375$. The quotient for the assumption $m_1=m_2$ is $T=\frac5{2\sqrt{2/3}}$, and $T^2=\frac{25}{4\cdot2/3}=9.375$, as (d) of [[prob.line.nested]] says. The value is larger than $7.71$, and in the same way the interval in (b) does not contain $0$. Both are the same condition, since $2.776^2=7.71$ up to rounding.
+
+  *Step 4.* For $q$ groups with the averages $\bar Y_g$ and the total average $\bar Y$ one calculates
+  $$F=\frac{\frac1{q-1}\sum_gn_g(\bar Y_g-\bar Y)^2}{\frac1{n-q}\sum_g\sum_{i\text{ in }g}(Y_i-\bar Y_g)^2}.$$  Here $W$ consists of the vectors that are constant on each group, and $W_0$ of the constant ones. The dimensions are $q$ and $1$. The numerator measures how far the averages of the groups differ, and the denominator how far the numbers within a group differ. If all means are equal, both have the expectation $\sigma^2$ by (b) of [[prob.line.nested]]. $\blacksquare$
+
+  *Remarks*
+
+  This way of comparing several groups is called *analysis of variance*. The name describes the first step, the splitting of a sum of squares, and not the question, which is about means.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+solves: x.prob.line.two-groups
+requires:
+- atom: prob.line.residual
+  capability: apply
+  reason: The interval for an estimable number.
+- atom: prob.line.nested
+  capability: apply
+  reason: The quotient for two nested models.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The fitted values are the averages of the groups, and $s^2=4$.
+  title: The two averages
+- id: s2
+  output: The interval is $5\pm4.53$.
+  title: An interval for the difference
+  after:
+  - s1
+- id: s3
+  output: $F=9.375$.
+  title: The same as a quotient of squares
+  after:
+  - s1
+- id: s4
+  output: For $q$ groups with the averages $\bar Y_g$ and the total average $\bar Y$ one calculates $$F=\frac{\frac1{q-1}\sum_gn_g(\bar
+    Y_g-\bar Y)^2}{\frac1{n-q}\sum_g\sum_{i\text{ in }g}(Y_i-\bar Y_g)^2}.$$
+  title: More than two groups

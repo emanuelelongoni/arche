@@ -1,0 +1,30 @@
+id: x.prob.evidence.twenty-questions
+kind: problem
+cluster: prob-evidence
+status: draft
+title: Twenty questions at once
+gist: Find out how often something is found if many questions are asked and nothing is there.
+body: |-
+  Somebody asks $k$ questions about the same data and has a p-value $p_1,\ldots,p_k$ for each of $k$ hypotheses. All hypotheses are true.
+
+  (a) Suppose that the p-values are independent and uniformly distributed on $[0,1]$. How likely is it that at least one of them is at most $0.05$, for $k=20$?
+
+  (b) Let $0<\alpha<1$. Show that the chance of $p_i\le\frac\alpha k$ for at least one $i$ is at most $\alpha$, without assuming that the p-values are independent.
+
+  (c) Show that $\min(1,k\cdot\min_ip_i)$ is a p-value for the hypothesis that all $k$ hypotheses are true.
+
+  (d) Only the smallest p-value was published, and it is $0.01$. Which question would you ask?
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.evidence.confidence
+  capability: apply
+  reason: Use what a p-value promises.
+exercises:
+- atom: prob.evidence.confidence
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

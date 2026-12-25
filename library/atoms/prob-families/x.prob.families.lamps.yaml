@@ -1,0 +1,30 @@
+id: x.prob.families.lamps
+kind: problem
+cluster: prob-families
+status: draft
+title: Lamps that still burn
+gist: Estimate a mean lifetime although most of the lamps have not failed yet.
+body: |-
+  Suppose that the lifetimes of lamps are independent and have the density $\lambda e^{-\lambda t}$ for $t>0$, with an unknown $\lambda>0$. One lets $n$ lamps burn for the time $c>0$. Of these, $d$ have failed, at the times $t_1,\ldots,t_d<c$. The other $n-d$ still burn at the time $c$.
+
+  (a) Somebody estimates the mean lifetime $\frac1\lambda$ by the average of $t_1,\ldots,t_d$. Why is this too small? What if one takes the time $c$ for each lamp that still burns and forms the average over all $n$ lamps?
+
+  (b) A lamp contributes the density $\lambda e^{-\lambda t}$ if it fails at the time $t<c$, and the chance $e^{-\lambda c}$ if it still burns at the time $c$. Multiply, and find the $\lambda$ for which the product is greatest, for $d\ge1$. What does it give for the mean lifetime?
+
+  (c) What happens for $d=0$?
+
+  (d) Ten lamps burn for $100$ hours, and two fail, after $30$ and after $70$ hours. The numbers are invented. Compare the three estimates.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.families.definition
+  capability: read
+  reason: Recognise a sum in the exponent.
+exercises:
+- atom: prob.families.definition
+  capability: recognise
+cue: hinted
+difficulty:
+- idea

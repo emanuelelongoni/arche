@@ -1,0 +1,63 @@
+id: x.prob.line.four-weighings.solution
+kind: solution
+cluster: prob-line
+status: draft
+title: Every thing in every weighing
+gist: If the columns of signs are perpendicular, each weight is found from all four results.
+body: |-
+  *The answer*
+
+  (a) $\sigma^2$. (b) Put all four things on the balance each time, with the signs of the matrix $H$ in the argument. (d) Use the first column of $H$ for the unknown number.
+
+  *The argument*
+
+  A row of $X$ describes one weighing: the entry is $1$ for a thing in the left pan, $-1$ for one in the right pan, and $0$ for one that is not used.
+
+  *Step 1.* If each thing is weighed alone, the variance is $\sigma^2$.  The estimate for a weight is the result of its own weighing. It is the least squares estimate, since $X$ is the unit matrix.
+
+  *Step 2.* With
+  $$H=\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix}$$
+  in place of $X$ each weight is estimated with the variance $\frac{\sigma^2}4$.  The columns of $H$ are perpendicular to each other and have the squared length $4$. So $H^{\mathsf T}H=4I$, and $b=\frac14H^{\mathsf T}Y$ has the expectation $\frac14H^{\mathsf T}H\beta=\beta$. The estimate of one weight uses the weights $\pm\frac14$, whose squares have the sum $\frac14$.
+
+  *Step 3.* The bound in (c) holds.  Let $a^{\mathsf T}Y$ be unbiased for $\beta_1$, and let $x$ be the first column of $X$. By (a) of [[prob.line.gauss-markov]] $a^{\mathsf T}x=1$. The entries of $x$ are $1$, $-1$ or $0$, so $|x|^2\le n$. By the inequality of Cauchy and Schwarz $1\le|a|^2|x|^2\le n|a|^2$. So the variance $\sigma^2|a|^2$ is at least $\frac{\sigma^2}n$.
+
+  *Step 4.* The three weights in (d) can be found with the variance $\frac{\sigma^2}4$.  Let $\beta_1$ be the number that the balance adds. It has the factor $1$ in each result, and this is the first column of $H$. The other three columns tell where the three things lie. The second step gives the claim. $\blacksquare$
+
+  *Remarks*
+
+  Harold Hotelling studied such weighings in 1944. A square matrix with the entries $1$ and $-1$ whose columns are perpendicular to each other is called a Hadamard matrix. Such a matrix with $n>2$ rows exists only if $4$ divides $n$. Whether it exists for every such $n$ is not known.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+solves: x.prob.line.four-weighings
+requires:
+- atom: prob.line.model
+  capability: apply
+  reason: Write the weighings as a linear model.
+- atom: prob.line.gauss-markov
+  capability: apply
+  reason: Unbiased weights satisfy a linear equation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If each thing is weighed alone, the variance is $\sigma^2$.
+  title: One at a time
+- id: s2
+  output: With $$H=\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix}$$ in place of $X$ each weight
+    is estimated with the variance $\frac{\sigma^2}4$.
+  title: All of them each time
+- id: s3
+  output: The bound in (c) holds.
+  title: Nothing better
+- id: s4
+  output: The three weights in (d) can be found with the variance $\frac{\sigma^2}4$.
+  title: A balance that adds a number
+  after:
+  - s2

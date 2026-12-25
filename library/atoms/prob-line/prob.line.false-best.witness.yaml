@@ -1,0 +1,31 @@
+id: prob.line.false-best.witness
+kind: witness
+cluster: prob-line
+status: draft
+title: The middle between the smallest and the largest
+gist: For errors with sharp ends the two extreme observations tell more than the average.
+body: |-
+  Let $Y_i=m+\varepsilon_i$ for $i=1,2,3$, where the errors are independent and uniformly distributed on $[-1,1]$. The least squares estimate of $m$ is the average $\bar Y$. Each error has the variance $\frac13$, so $\operatorname{Var}(\bar Y)=\frac19$.
+
+  Let $M$ be the middle between the smallest and the largest of the three observations. The law of the errors is symmetric about $0$, so $E(M)=m$ for every $m$. For the variance let $m=0$, and let $u<v$ be the smallest and the largest observation. They have the joint density $6\cdot\frac18(v-u)$ for $-1<u<v<1$, since there are six ways to say which observation is the smallest and which is the largest, and the third lies between them with the chance $\frac{v-u}2$. With $s=u+v$ and $t=v-u$ we have $0<t<2$, $|s|<2-t$ and $du\,dv=\frac12\,ds\,dt$. So
+  $$\operatorname{Var}(M)=\int_0^2\int_{-(2-t)}^{2-t}\frac{s^2}4\cdot\frac34t\cdot\frac12\,ds\,dt=\frac1{16}\int_0^2t(2-t)^3dt=\frac1{16}\cdot\frac85=\frac1{10}.$$
+  This is less than $\frac19$, for every $m$.
+
+  *What is true*
+
+  By [[prob.line.gauss-markov]] least squares is best among all estimators that are *linear* in the observations and unbiased. The number $M$ is not linear in them. For normal errors nothing unbiased is better, by [[prob.line.normal-best]].
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+refutes: prob.line.false-best
+requires:
+- atom: prob.line.gauss-markov
+  capability: read
+  reason: What the theorem says about linear estimators.
+- atom: prob.line.normal-best
+  capability: read
+  reason: What holds for normal errors.
+parts:
+- id: what-is-true
+  title: What is true

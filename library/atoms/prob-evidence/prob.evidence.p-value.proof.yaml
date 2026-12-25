@@ -1,0 +1,46 @@
+id: prob.evidence.p-value.proof
+kind: proof
+cluster: prob-evidence
+status: draft
+title: A tail of the law
+gist: The observations with a small p-value are those above some threshold, and the chance of being above it is the
+  p-value there.
+body: |-
+  *The idea*
+
+  Let $G(t)=P(T(X)\ge t)$, so that $p(x)=G(T(x))$. The function $G$ does not increase. So $p(x)\le u$ means that $T(x)$ lies far enough to the right, and the chance of this is $G$ at the border.
+
+  *The argument*
+
+  Let $0\le u\le1$ and $D=\{t\in\mathbb R:G(t)\le u\}$. Then $P(p(X)\le u)=P(T(X)\in D)$.
+
+  *Step 1.* $P(p(X)\le u)\le u$.  Since $G$ does not increase, $D$ contains with each number all larger ones. So $D$ is empty, or $[c,\infty)$, or $(c,\infty)$, or $\mathbb R$. The empty set is clear. For $D=[c,\infty)$ the chance is $G(c)\le u$. For $D=(c,\infty)$ the chance is $\lim_nG(c+\frac1n)\le u$ by [[ana.measure.continuity]]. If $D=\mathbb R$, then $G(-n)\le u$ for all $n$, and $G(-n)\to1$, so $u=1$.
+
+  *Step 2.* If the distribution function is continuous, equality holds.  Then $G$ is continuous too, with the limits $1$ and $0$ at the two ends. For $0<u<1$ the set $D$ is closed and neither empty nor $\mathbb R$, so $D=[c,\infty)$. If $G(c)<u$, then by continuity $G<u$ also a little to the left of $c$, which is impossible. So the chance is $G(c)=u$. For $u=1$ it is $1$. For $u=0$ it is at most $0$ by the first step. $\blacksquare$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.evidence.p-value
+requires:
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Take the limit of the chances of decreasing events.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $P(p(X)\le u)\le u$.
+  title: The inequality
+- id: s2
+  output: If the distribution function is continuous, equality holds.
+  title: Continuous laws
+  after:
+  - s1
+hypotheses:
+- hypothesis: The law of T has a continuous distribution function, for the equality
+  used_in:
+  - s2

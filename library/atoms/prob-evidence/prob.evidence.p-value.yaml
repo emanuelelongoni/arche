@@ -1,0 +1,21 @@
+id: prob.evidence.p-value
+kind: statement
+cluster: prob-evidence
+status: draft
+title: How a p-value is made
+gist: For any way of ordering the observations, the chance of a result at least as extreme as the observed one is
+  a p-value.
+body: |-
+  Let $P$ be a probability law on $\mathcal X$, and let $T:\mathcal X\to\mathbb R$ be measurable. For $x\in\mathcal X$ let
+  $$p(x)=P\bigl(T(X)\ge T(x)\bigr),$$
+  where $X$ has the law $P$. Then $P(p(X)\le u)\le u$ for $0\le u\le1$. So $p$ is a p-value for the hypothesis that the law is $P$, in the sense of [[prob.evidence.confidence]].
+
+  If the distribution function of $T(X)$ is continuous, then $P(p(X)\le u)=u$ for $0\le u\le1$. In this case $p(X)$ is uniformly distributed on $[0,1]$ if the hypothesis is true.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.evidence.confidence
+  capability: read
+  reason: Know what a p-value has to satisfy.

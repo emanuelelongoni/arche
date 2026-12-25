@@ -1,0 +1,26 @@
+id: prob.line.student
+kind: statement
+cluster: prob-line
+status: draft
+title: The price of not knowing the noise
+gist: If the noise has to be estimated, large quotients become more likely, and this effect fades as the number of
+  observations grows.
+body: |-
+  Let $k\ge1$, let $T$ have the $t$ law with $k$ degrees of freedom, as in [[prob.line.laws]], and let $Z$ be standard normal.
+
+  (a) $T$ has the density
+  $$f_k(t)=\frac{\Gamma(\frac{k+1}2)}{\sqrt{\pi k}\;\Gamma(\frac k2)}\Bigl(1+\frac{t^2}k\Bigr)^{-\frac{k+1}2}\qquad(t\in\mathbb R).$$
+
+  (b) $P(|T|>c)>P(|Z|>c)$ for every $c>0$.
+
+  (c) $P(|T|>c)\to P(|Z|>c)$ for $k\to\infty$, for every $c>0$.
+
+  For $k=1$ the density is $\frac1{\pi(1+t^2)}$. This law, named after Cauchy, has no mean.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.laws
+  capability: read
+  reason: Know the laws of the squared length and of the quotient.

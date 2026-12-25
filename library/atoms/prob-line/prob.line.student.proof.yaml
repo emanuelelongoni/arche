@@ -1,0 +1,75 @@
+id: prob.line.student.proof
+kind: proof
+cluster: prob-line
+status: draft
+title: A normal variable with a random scale
+gist: Given the estimated scale, the quotient is normal, and averaging a concave function over the scales can only
+  make it smaller.
+body: |-
+  *The idea*
+
+  Let $T=\frac Z{\sqrt{Q/k}}$. If $Q$ is known, this is a normal variable, divided by a number. So every question about $T$ is an average over the values of $Q$. The mean of $\frac Qk$ is $1$, but it is not constant, and this is the whole difference between $T$ and $Z$.
+
+  *The argument*
+
+  *Step 1.* $Q$ has the density $g_k(q)=\frac1{2^{k/2}\Gamma(k/2)}q^{k/2-1}e^{-q/2}$ for $q>0$.  For $k=1$ we have $P(Z^2\le q)=2\int_0^{\sqrt q}\frac1{\sqrt{2\pi}}e^{-x^2/2}dx$. Its derivative is $\frac1{\sqrt{2\pi q}}e^{-q/2}$, which is $g_1(q)$, because the total mass $1$ determines the constant and so $\Gamma(\frac12)=\sqrt\pi$. If the claim holds for $k$, the sum of $Q$ and an independent square $Z'^2$ has the density
+  $$\int_0^qg_k(s)g_1(q-s)\,ds=\text{const}\cdot e^{-q/2}\int_0^qs^{\frac k2-1}(q-s)^{-\frac12}ds=\text{const}'\cdot e^{-q/2}q^{\frac{k+1}2-1},$$
+  as one sees with $s=qx$. The constant is again determined by the total mass, by [[ana.gamma.integral]].
+
+  *Step 2.* Part (a) holds.  For $q>0$ the variable $\frac Z{\sqrt{q/k}}$ has the density $\sqrt{\frac q{2\pi k}}e^{-qt^2/(2k)}$. Since $Z$ and $Q$ are independent, $T$ has the density
+  $$\int_0^\infty\sqrt{\frac q{2\pi k}}\,e^{-\frac{qt^2}{2k}}g_k(q)\,dq=\frac1{\sqrt{2\pi k}\,2^{k/2}\Gamma(\frac k2)}\int_0^\infty q^{\frac{k+1}2-1}e^{-\frac q2(1+\frac{t^2}k)}dq.$$
+  The last integral is $\Gamma(\frac{k+1}2)\bigl(\frac2{1+t^2/k}\bigr)^{\frac{k+1}2}$ by the substitution $x=\frac q2(1+\frac{t^2}k)$.
+
+  *Step 3.* Part (b) holds.  For $q\ge0$ let $G(q)=P(|Z|\le c\sqrt q)$. For $q>0$ its derivative is $\frac c{\sqrt{2\pi q}}e^{-c^2q/2}$. This is strictly decreasing, so $G$ is strictly concave. It therefore lies below its tangent at $1$, and meets it only at $1$: $G(q)\le1-P(|Z|>c)+G'(1)(q-1)$. Now $|T|\le c$ means $|Z|\le c\sqrt{Q/k}$. Taking the average over $Q$, whose mean is $k$, gives $P(|T|\le c)=E\bigl(G(\tfrac Qk)\bigr)<P(|Z|\le c)$. The inequality is strict, because $\frac Qk\ne1$ almost surely.
+
+  *Step 4.* Part (c) holds.  Here $Q=Z_1^2+\cdots+Z_k^2$ with a sequence of independent standard normal variables. By [[prob.martingales.strong-law]] $\frac Qk\to1$ almost surely. The function $G$ is continuous and bounded by $1$. By [[ana.measure.dominated]] $E(G(\frac Qk))\to G(1)$. $\blacksquare$
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+proves: prob.line.student
+requires:
+- atom: prob.line.laws
+  capability: read
+  reason: Write the quotient with a normal variable and an independent squared length.
+- atom: ana.gamma.integral
+  capability: apply
+  reason: Compute the constants.
+- atom: prob.martingales.strong-law
+  capability: apply
+  reason: The average of the squares tends to one.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Take the limit under the expectation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $Q$ has the density $g_k(q)=\frac1{2^{k/2}\Gamma(k/2)}q^{k/2-1}e^{-q/2}$ for $q>0$.
+  title: The density of a squared length
+- id: s2
+  output: Part (a) holds.
+  title: Average over the scale
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: A concave function
+- id: s4
+  output: Part (c) holds.
+  title: The scale becomes sure
+  after:
+  - s3
+hypotheses:
+- hypothesis: Z and Q are independent
+  used_in:
+  - s2
+  - s3
+- hypothesis: Q is a sum of k independent squares of standard normal variables
+  used_in:
+  - s1
+  - s3
+  - s4

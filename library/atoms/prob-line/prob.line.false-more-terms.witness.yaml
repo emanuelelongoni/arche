@@ -1,0 +1,27 @@
+id: prob.line.false-more-terms.witness
+kind: witness
+cluster: prob-line
+status: draft
+title: A slope that is too small to be seen
+gist: A true slope that is small compared with the noise is estimated so badly that the value zero is closer to it
+  on average.
+body: |-
+  Measure at the places $-1,0,1$ with the variance $\sigma^2>0$, and let the true heights be $\mu=(-d,0,d)$ with $d=\frac\sigma2$. Let $W$ belong to all lines, and $W_0$ to the horizontal ones. So $\mu$ lies in $W$ and not in $W_0$, and $P_0\mu=0$. Then
+  $$E|PY-\mu|^2=2\sigma^2,\qquad E|P_0Y-\mu|^2=\sigma^2+2d^2=\frac32\sigma^2.$$
+  The horizontal line is wrong for certain, and it is closer to the truth on average.
+
+  *What is true*
+
+  By [[prob.line.new-data]] the larger space is better if the part of $\mu$ that the smaller one misses has a squared length of more than $\sigma^2$ for each additional dimension. With more and more measurements at the same three places every slope $d\ne0$ is found worth including at some time.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+refutes: prob.line.false-more-terms
+requires:
+- atom: prob.line.new-data
+  capability: read
+  reason: The exact condition.
+parts:
+- id: what-is-true
+  title: What is true

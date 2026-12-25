@@ -1,0 +1,35 @@
+id: x.prob.line.four-weighings
+kind: problem
+cluster: prob-line
+status: draft
+title: Four things on a balance
+gist: Weigh several things together so that each measurement says something about all of them.
+body: |-
+  A balance has two pans. It shows the total weight in the left pan minus that in the right pan, with an error. The errors of different weighings are uncorrelated and have the mean $0$ and the variance $\sigma^2>0$. The weights of four things are to be found, and there is time for four weighings.
+
+  (a) How large is the variance of each weight if each thing is weighed alone?
+
+  (b) Find four weighings after which each weight can be estimated without bias with the variance $\frac{\sigma^2}4$.
+
+  (c) Show that no unbiased estimator that is linear in the results of $n$ weighings has a smaller variance than $\frac{\sigma^2}n$ for a single weight. Each thing may lie in the left pan, in the right one, or in none.
+
+  (d) Now the balance has a defect: it adds the same unknown number to every result. Show that the weights of three things can still be found with four weighings, each with the variance $\frac{\sigma^2}4$.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.model
+  capability: apply
+  reason: Write the weighings as a linear model.
+- atom: prob.line.gauss-markov
+  capability: apply
+  reason: Compare linear estimators by the length of their weights.
+exercises:
+- atom: prob.line.gauss-markov
+  capability: apply
+- atom: prob.line.model
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

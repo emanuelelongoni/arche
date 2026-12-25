@@ -1,0 +1,28 @@
+id: prob.families.two-classes
+kind: statement
+cluster: prob-families
+status: draft
+title: Where the S-shaped curve comes from
+gist: If two groups have laws from one exponential family, the logarithm of the odds of belonging to the second group
+  is a linear function of the summary.
+body: |-
+  Let $(P_\eta)$ be an exponential family with $T$, $H$ and $A$ as in [[prob.families.definition]], and let $\eta_0,\eta_1\in H$ and $0<\pi<1$. An individual belongs to the class $C=1$ with the chance $\pi$ and to the class $C=0$ otherwise. Given $C=c$, the observation $X$ has the law $P_{\eta_c}$. Write $\sigma(t)=\frac1{1+e^{-t}}$.
+
+  (a) The chance of the class $1$ given $X=x$ is
+  $$\sigma\bigl(a+b\cdot T(x)\bigr)\qquad\text{with }b=\eta_1-\eta_0,\quad a=\ln\frac\pi{1-\pi}-A(\eta_1)+A(\eta_0).$$
+  Here the chance given $X=x$ is the weight of $1$ in the posterior of [[prob.statistics.bayes]], if $C$ is taken as the parameter.
+
+  (b) Now let only a part of the individuals enter a study: one of the class $c$ with the chance $s_c>0$, whatever its observation is. Then for an individual in the study the chance of the class $1$ given $X=x$ is $\sigma(a'+b\cdot T(x))$ with the same $b$ and with $a'=a+\ln\frac{s_1}{s_0}$.
+
+  So a study in which one class is chosen more often than the other one can find $b$. It cannot find $a$ without knowing $\frac{s_1}{s_0}$.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.families.definition
+  capability: read
+  reason: Know the densities of the family.
+- atom: prob.statistics.bayes
+  capability: read
+  reason: Know the posterior weights.

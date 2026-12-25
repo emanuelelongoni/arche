@@ -1,0 +1,24 @@
+id: prob.line.false-independent.witness
+kind: witness
+cluster: prob-line
+status: draft
+title: Two coins
+gist: If the average of two coins is extreme, the two coins agree.
+body: |-
+  Let $Y_1=m+\varepsilon_1$ and $Y_2=m+\varepsilon_2$, where the errors are independent and each is $1$ or $-1$ with the chance $\frac12$. Both fitted values are the average $\bar Y$, and the residual sum of squares is $\frac12(Y_1-Y_2)^2$. It is $0$ if the two errors agree, and $2$ if they differ. So it is $0$ with the chance $\frac12$. But if $\bar Y=m+1$, which has the chance $\frac14$, then both errors are $1$, and the residual sum of squares is $0$ with certainty.
+
+  *What is true*
+
+  If the errors are equal and uncorrelated, every coordinate of $PY$ is uncorrelated with every coordinate of $Y-PY$, because the two are weighted sums whose weights are perpendicular vectors. For normal errors this can be strengthened to independence, by [[prob.line.residual]].
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+refutes: prob.line.false-independent
+requires:
+- atom: prob.line.residual
+  capability: read
+  reason: What holds for normal errors.
+parts:
+- id: what-is-true
+  title: What is true

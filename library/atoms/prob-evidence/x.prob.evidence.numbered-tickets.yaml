@@ -1,0 +1,35 @@
+id: x.prob.evidence.numbered-tickets
+kind: problem
+cluster: prob-evidence
+status: draft
+title: How many tickets are there?
+gist: Estimate the size of a numbered collection from a few numbers.
+body: |-
+  A box contains tickets with the numbers $1,2,\ldots,N$, and $N$ is not known. One draws $n\ge1$ tickets one after the other, without putting them back, all orders being equally likely. Let $X_1,\ldots,X_n$ be the numbers, and let $M$ be the largest of them. The parameter $N$ runs through all integers from $n$ on.
+
+  (a) Show that $M$ is sufficient for $N$.
+
+  (b) Show that $2X_1-1$ is an unbiased estimator of $N$, and that $2\bar X-1$ is one too, where $\bar X$ is the average of the numbers.
+
+  (c) Improve $2X_1-1$ by averaging it over all lists with the same $M$.
+
+  (d) The numbers are $1,2,3,30$. What do $2\bar X-1$ and the improved estimator say?
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.rao-blackwell
+  capability: apply
+  reason: Average an estimator over the lists with the same largest number.
+- atom: prob.statistics.sufficient
+  capability: apply
+  reason: Recognise a sufficient summary.
+exercises:
+- atom: prob.statistics.rao-blackwell
+  capability: apply
+- atom: prob.statistics.sufficient
+  capability: apply
+cue: named
+difficulty:
+- idea

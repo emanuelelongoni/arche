@@ -1126,3 +1126,17 @@ if reading("dev.lin.annihilate.own.four-zeros"):
             for x, s in zip((X[0], X[1], 142, X[2]), (a, b, "=", c)):
                 if s:
                     f.text(x, Y(i), s, size=15)
+
+if reading("dev.lin.annihilate.nilpotent.hundredth-power"):
+    # The places that can hold a nonzero number in the powers of a strictly upper triangular matrix of size four.
+    with Fig("diagonals", 196) as f:
+        n, A = 4, [[int(j > i) for j in range(4)] for i in range(4)]
+        M = A
+        for k in range(1, 5):
+            x, y = 22 + 104 * ((k - 1) % 2), 18 + 92 * ((k - 1) // 2)
+            assert all((M[i][j] > 0) == (j >= i + k) for i in range(n) for j in range(n))
+            for i in range(n):
+                for j in range(n):
+                    f.dot(x + 18 * j, y + 16 * i, r=3.6 if M[i][j] else 1.2)
+            f.text(x + 27, y + 72, "A" + "⁰¹²³⁴"[k] if k > 1 else "A", size=13)
+            M = [[sum(M[i][l] * A[l][j] for l in range(n)) for j in range(n)] for i in range(n)]

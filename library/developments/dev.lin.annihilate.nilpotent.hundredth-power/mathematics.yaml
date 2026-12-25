@@ -1,0 +1,89 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The figure "diagonals"
+  claim: Let A be an n by n matrix over a commutative ring whose entries on and below the diagonal are 0. Then for k at least 1 the entry (i,j) of A^k is
+    0 whenever j < i + k. So A^n = 0.
+  lean:
+    path: lean/Arche/Developments/HundredthPower/Claim1.lean
+    declaration: Arche.Developments.HundredthPower.Claim1.certificate
+    scope: The whole claim, for every commutative ring and every size n, 0 included. Rows and columns are numbered from 0 to n - 1, which changes nothing
+      in the condition j < i + k.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Every size", the turning matrix'
+  claim: The real matrix with rows (0,-1,0), (1,0,0), (0,0,0) has 0 as its only real eigenvalue, and no power of it is 0.
+  lean:
+    path: lean/Arche/Developments/HundredthPower/Claim2.lean
+    declaration: Arche.Developments.HundredthPower.Claim2.certificate
+    scope: The whole claim. An eigenvalue is a real number c for which some real vector v other than 0 has Mv = cv. That the other eigenvalues are i and
+      -i is not part of this.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"An equation that has no solution", modulo 3'
+  claim: Over the field with three elements A = (0 1 0; 0 0 2; 0 0 0) and B = (0 0 0; 1 0 0; 0 1 0) satisfy AB - BA = I. On the polynomials over a field,
+    with A the derivative and B multiplication by x, AB - BA is the identity.
+  lean:
+    path: lean/Arche/Developments/HundredthPower/Claim3.lean
+    declaration: Arche.Developments.HundredthPower.Claim3.certificate
+    scope: 'The whole claim: the two matrices over the integers modulo 3, and the polynomials over every field, with both maps linear. That the matrices
+      come from the two maps on 1, x, x^2 when x^3 counts as 0 is not part of this.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "One plus a nilpotent matrix"
+  claim: Let N be a nilpotent n by n matrix over a field and U = I + N. Then U is invertible with inverse I - N + N^2 - ... + (-1)^(n-1) N^(n-1). In characteristic
+    p > 0, U^(p^k) = I if p^k is at least n. In characteristic 0, if N is not 0, no power U^m with m at least 1 is I.
+  lean:
+    path: lean/Arche/Developments/HundredthPower/Claim4.lean
+    declaration: Arche.Developments.HundredthPower.Claim4.certificate
+    scope: The whole claim, for every field and every size n. The sum is shown to be an inverse on both sides.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "A commutator that commutes"
+  claim: Let A, B be n by n matrices over a field of characteristic 0 and C = AB - BA. If C commutes with A, then C is nilpotent.
+  lean:
+    path: lean/Arche/Developments/HundredthPower/Claim5.lean
+    declaration: Arche.Developments.HundredthPower.Claim5.certificate
+    scope: The whole claim, for every field of characteristic 0 and every size n.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Tasks that wait for each other"
+  claim: Let A be the 0-1 matrix over the rational numbers of a relation on a finite set with n elements. The entry (x,y) of A^k is the number of chains
+    of length k from x to y. There is no closed chain of length at least 1 if and only if A is nilpotent, and if and only if tr(A^k) = 0 for k = 1, ...,
+    n. In that case the elements can be numbered so that the relation only goes from smaller to larger numbers.
+  lean:
+    path: lean/Arche/Developments/HundredthPower/Claim6.lean
+    declaration: Arche.Developments.HundredthPower.Claim6.certificate
+    scope: The whole claim, for every relation on a finite set; an element may be related to itself, and that is a closed chain of length 1. A chain of
+      length k is a list of k + 1 elements, each related to the next. The numbers run from 0 to n - 1 instead of 1 to n. That such a relation describes
+      tasks that wait is not proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

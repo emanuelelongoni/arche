@@ -36,10 +36,14 @@ piles:
       $x$ contains numbers greater than $1$, so $x \le 1$ is never confirmed. And every interval contains numbers that are
       not fractions.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoPointMaps.lean
       declaration: Arche.Drills.Items.TwoPointMaps.confirm_by_measuring
-      scope: To be written.
+      scope: 'For each of the five properties it is decided whether for every x with the property there is a length r >
+        0 such that every open interval that contains x and is shorter than r lies in the set of numbers with the property.
+        This holds for x < 1, for x different from 1/3 and for x not whole, and fails for x at most 1 and for the fractions.
+        The reasons of the explanation are proved: the positive distance in the three cases, numbers greater than 1 in every
+        interval around 1, and numbers that are not fractions in every interval.'
 - name: rows
   title: Read the rows
   show: 1
@@ -67,14 +71,16 @@ piles:
     - 1
     explanation: The open sets are $\varnothing$, $\lbrace b \rbrace$, $\lbrace a, b \rbrace$, $\lbrace b, c \rbrace$ and
       the whole. The smallest around $a$ is $\lbrace a, b \rbrace$. Every open set that is not empty contains $b$, so $b,
-      b, b, \dots$ converges to all three points. The only open sets around $a$ are $\lbrace a, b \rbrace$ and the whole,
-      and both contain $a$. But $\lbrace b \rbrace$ and $\lbrace b, c \rbrace$ do not contain $a$. So $a, a, a, \dots$ converges
-      only to $a$.
+      b, b, \dots$ converges to all three points. The sequence $a, a, a, \dots$ converges to $a$. It does not converge to
+      $b$ or $c$, since $\lbrace b \rbrace$ is an open set around $b$ and $\lbrace b, c \rbrace$ one around $c$, and neither
+      contains $a$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoPointMaps.lean
       declaration: Arche.Drills.Items.TwoPointMaps.read_the_rows
-      scope: To be written.
+      scope: For every topology on the points a, b, c whose continuous maps to S are the five maps listed, the numbers are
+        5, 2, 3 and 1. There is exactly one such topology. The open sets, the smallest open set that contains a, the open
+        sets that contain a, and the limits of both sequences are as the explanation says.
 - name: key
   title: Which key?
   show: 1
@@ -111,16 +117,18 @@ piles:
       complement is not, since it contains $0$ and no interval around it. The complement of the set of fractions contains
       no interval at all.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoPointMaps.lean
       declaration: Arche.Drills.Items.TwoPointMaps.ones_with_the_other_key
-      scope: To be written.
+      scope: The map that is 1 on F and 0 at all other real numbers is continuous for the interval with its ends, for the
+        whole numbers and for the empty set, and not for the positive numbers or the fractions. It is continuous exactly
+        if the set where it is 0 is open, and exactly if F is closed. The reasons given for the two wrong options are proved.
 - name: detector
   title: Who notices?
   show: 1
   place: after the statement on catching a discontinuity
-  note: '*Not every detector responds.* Pull each set back along the map and look whether the result is open. A set that
-    lies far from the jump, or on one side of it, may notice nothing.'
+  note: '*Not every detector responds.* Pull each set back along the map and look whether the result is open. What counts
+    is which of the values that the map really takes lie in the set.'
   items:
   - id: dev.top.sierpinski.restore.two-point-maps/which-detects
     marks: {purpose: detect-a-jump, capability: apply, about: [top.sierpinski.catch], needs: [], world: real line, load: 2,
@@ -148,10 +156,12 @@ piles:
       and the third set. If $U$ contains $1$ and not $0$, one gets all $x > 0$, which is open. If $U$ contains neither,
       one gets the empty set, and if it contains both, the whole line.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoPointMaps.lean
       declaration: Arche.Drills.Items.TwoPointMaps.which_detects
-      scope: To be written.
+      scope: For the map h of the drill, the points sent into the second and the third set do not form an open set, and
+        those sent into the other three do. All five sets are open and h is not continuous. The four cases of the explanation
+        are proved for every set U of real numbers.
 - name: moving
   title: Appear and disappear
   show: 1
@@ -183,11 +193,15 @@ piles:
     - 2
     - 3
     explanation: 'For a fixed $x$ the first family gives all $z < x$, the third all $z \ne 0$, and the fourth all $z$ with
-      $|z| > |x|$. These are open. The second gives only $z = 0$. In the last take $x = \tfrac12$: it belongs to $A_z$ for
-      $z \ge 0$, and this set is not open. A point may be absent at a single parameter. It may not be present at a single
-      parameter.'
+      $|z| > |x|$. These are open. The second gives only $z = 0$, and $\lbrace 0 \rbrace$ is not open. In the last take
+      $x = \tfrac12$: it belongs to $A_z$ for $z \ge 0$, and this set is not open. So $x$ may be absent for one parameter
+      only, but it may not be present for one parameter only.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoPointMaps.lean
       declaration: Arche.Drills.Items.TwoPointMaps.appear_and_disappear
-      scope: To be written.
+      scope: The first, the third and the fourth family satisfy the condition, the second and the last do not. All members
+        of the five families are open. The sets of parameters named in the explanation are computed. A family of sets of
+        real numbers with real parameters in which a point is present at one parameter only never satisfies the condition;
+        for every parameter there is a family of open sets that satisfies it and in which each point is absent at this parameter
+        only.

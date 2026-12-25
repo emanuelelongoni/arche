@@ -259,7 +259,7 @@ with Fig("measure", 190) as f:
         for i, r in enumerate((.8, .4, .2)):
             y = h + 24 * i
             f.line(8, y, 248, y, "h")
-            s = (.3, -.35, .2)[i] * r
+            s = (0, .2, -.3)[i] * r
             a, b = max(8, X(x - r + s)), min(248, X(x + r + s))
             assert a < X(x) < b
             f.line(a, y, b, y)

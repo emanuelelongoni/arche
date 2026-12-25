@@ -8,8 +8,16 @@
   lean:
     path: lean/Arche/Developments/TwoPointMaps/Claim1.lean
     declaration: Arche.Developments.TwoPointMaps.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. It is also proved that U is confirmable exactly if for each x in U every sufficiently short
+      open interval that contains x lies in U, and that an interval that contains x > 0 and is shorter than x contains only
+      positive numbers, while every open interval that contains 0 contains a positive number. That a real measurement behaves
+      like this is the picture of the text and is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"The list that was lost"'
   claim: On a set with three points a, b, c the sets {}, {b}, {a,b}, {b,c}, {a,b,c} are the open sets of a topology, whose
@@ -20,8 +28,15 @@
   lean:
     path: lean/Arche/Developments/TwoPointMaps/Claim2.lean
     declaration: Arche.Developments.TwoPointMaps.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for every set X, the empty set included. The pointwise maximum of a family is defined as the
+      least upper bound of its values at each point; it is proved that it exists, that it is unique and that it is 0 for
+      the empty family. That the sets with three points are the open sets of a topology is proved where the space is defined.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"The other key"'
   claim: 'Let R = {0,1} have the open sets {}, {0}, {0,1}. Exchanging 0 and 1 is a homeomorphism R -> S. For every space
@@ -31,8 +46,13 @@
   lean:
     path: lean/Arche/Developments/TwoPointMaps/Claim3.lean
     declaration: Arche.Developments.TwoPointMaps.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for all topological spaces X.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"A detector"'
   claim: 'Let X and Y be spaces and h : X -> Y a map. Then h is continuous if and only if f o h is continuous for every
@@ -41,8 +61,14 @@
   lean:
     path: lean/Arche/Developments/TwoPointMaps/Claim4.lean
     declaration: Arche.Developments.TwoPointMaps.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim, for all topological spaces X and Y. The statement on catching a discontinuity is proved too:
+      if U is open and the points sent into U do not form an open set, then f is continuous and f o h is not.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"Sets that move", its margin note and its pause'
   claim: 'Let X and Z be spaces and let A_z be an open set of X for each z in Z. For each x in X the map Z -> S with the
@@ -55,8 +81,14 @@
   lean:
     path: lean/Arche/Developments/TwoPointMaps/Claim5.lean
     declaration: Arche.Developments.TwoPointMaps.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for all topological spaces X and Z. The topology on the continuous maps from X to S is the coarsest
+      one for which all evaluations are continuous, and this property is proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: The two problems
   claim: '(1) With all four subsets of D = {0,1} open, f |-> {x : f(x) = 1} is a bijection from the continuous maps X ->
@@ -69,5 +101,12 @@
   lean:
     path: lean/Arche/Developments/TwoPointMaps/Claim6.lean
     declaration: Arche.Developments.TwoPointMaps.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim. The relation is any reflexive and transitive relation on any set. That the open sets can be
+      read off when all subsets of X are open means: they are the sets where the continuous maps from X to D are 1, and
+      any topology on X with the same continuous maps to D is the same.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -26,7 +26,7 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Leads to* [When are there enough opens to tell points apart?](#opens): A sequence with two limits. Which spaces forbid it?
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): A theorem whose hypotheses open sets cannot see and whose conclusion they can.
    - *Leads to* [What does a product know of its factors?](categories.md#uniqueness): Again a thing is known by maps, this time by the maps into it.
-2. **What do maps to two points say?** *(tangent)* 6 atoms.
+2. **What do maps to two points say?** *(tangent)* **Exists:** `dev.top.sierpinski.restore.two-point-maps`. 6 atoms.
    - *Answer:* Everything the topology says. The continuous maps to the space with the open sets $\varnothing$, $\{1\}$ and the whole are the open sets, each once. If $\{0\}$ is declared open instead of $\{1\}$, the points sent to 1 form a closed set, and still nothing is lost. A continuously varying family of open sets can be read one point at a time.
    - *Opening:* Someone has lost the list of open sets of a space, but still has the list of its continuous maps to two points. Can the first list be restored?
    - *Afterwards the reader can* restore a topology from its continuous maps to two points
@@ -40,7 +40,7 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Afterwards the reader can* say which half of this needs no distance
    - *Afterwards the reader can* give a space with countable local lists and no countable list for the whole
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): Open sets, and balls as a source of them.
-4. **What replaces sequences when sequences are not enough?** 6 atoms.
+4. **What replaces sequences when sequences are not enough?** **Exists:** `dev.top.net.recover.stages`. 6 atoms.
    - *Answer:* Families indexed by a set in which any two stages have a common later one. Such a net remembers which sets it finally stays in, and these form a proper filter. Every proper filter arises in this way, and the net and the filter converge to the same points.
    - *Opening:* Partial sums of a sum over an uncountable set have no first, second, third. But any two finite parts lie in a common larger one, and that is enough to say "from some stage on".
    - *Afterwards the reader can* check that a set of stages is directed, and say what fails without a common later stage
@@ -48,7 +48,7 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Afterwards the reader can* show that a sequence has subnets that are not subsequences
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): Convergence said with open sets only.
    - *Needs* [What do countable lists buy?](#opens): When sequences do suffice, so that one knows what is being repaired.
-5. **When are there enough opens to tell points apart?** 9 atoms.
+5. **When are there enough opens to tell points apart?** **Exists:** `dev.top.separation.compact.enough-opens`. 9 atoms.
    - *Answer:* There is a ladder of answers. An open set may contain one of two points and not the other, or one may choose which, or the two may lie in disjoint open sets. The last rules out a sequence with two limits, and makes compact sets closed. Points and closed sets, and two closed sets, can be asked about in the same way, and compactness lifts a space up the ladder.
    - *Opening:* In one space with two points the sequence $1, 1, 1, \dots$ converges to both. In the natural numbers, with the sets that leave out finitely many as open sets, a sequence of different numbers converges to every number.
    - *Afterwards the reader can* place a space on the ladder, and refute the next rung for it

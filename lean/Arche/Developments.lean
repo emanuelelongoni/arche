@@ -336,3 +336,9 @@ import Arche.Developments.Stages.Claim3
 import Arche.Developments.Stages.Claim4
 import Arche.Developments.Stages.Claim5
 import Arche.Developments.Stages.Claim6
+import Arche.Developments.TwoPointMaps.Claim1
+import Arche.Developments.TwoPointMaps.Claim2
+import Arche.Developments.TwoPointMaps.Claim3
+import Arche.Developments.TwoPointMaps.Claim4
+import Arche.Developments.TwoPointMaps.Claim5
+import Arche.Developments.TwoPointMaps.Claim6

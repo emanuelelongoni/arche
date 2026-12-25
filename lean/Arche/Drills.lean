@@ -168,3 +168,4 @@ import Arche.Drills.Items.ConjugatingItself
 import Arche.Drills.Items.RingsOfBeads
 import Arche.Drills.Items.EnoughOpens
 import Arche.Drills.Items.Stages
+import Arche.Drills.Items.TwoPointMaps

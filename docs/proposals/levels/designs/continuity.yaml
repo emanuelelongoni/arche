@@ -1,0 +1,146 @@
+title: What continuity forces
+question: What does continuity force?
+answer: >-
+  Continuity is a promise about each point and its surroundings: a small enough step in place makes only a small change of the value. On a closed bounded interval of the real line this promise about small places has large consequences. No value is skipped, there is a largest and a least one, and one tolerance is good enough for all points at once.
+  A continuous function that never repeats a value goes only up or only down, and it can be undone by a continuous one. It forces less than one may think in another direction. A continuous function need have no slope anywhere, and an increasing one that is not continuous may jump at every fraction.
+belongs: >-
+  A reading belongs if it speaks about one function of one real variable and asks what follows from continuity, from monotony or from the lack of them, with nothing but the line without gaps behind it. Slopes, integrals and sequences of functions have inquiries of their own: *How does a slope at every point control the whole function?*, *The Riemann integral* and *What survives when functions converge, and what is lost?*
+  What remains when the line is replaced by any space is asked in topology, under *When is a space in one piece, and when can one walk across it?* and *What does compactness let one do?*
+readings:
+  - id: why-no-value-skipped
+    question: Why is no value skipped?
+    role: spine
+    answer: >-
+      Suppose a continuous function on an interval is below $c$ at one end and above $c$ at the other. Take the least upper bound of the points where it is at most $c$. There it can be neither below $c$ nor above it, since it would stay so nearby. So it is $c$. Two things are used, that the function is continuous and that the line has no gaps, and without either the conclusion can fail.
+      The art is to find a function to which this can be applied. Often it is a difference, and what one shows is that the difference cannot have the same sign everywhere.
+    opening: >-
+      She runs two and a half kilometres in twelve and a half minutes, and never stops. That is five minutes for a kilometre. So somewhere there is a kilometre that takes her exactly five minutes? No. If the half kilometres take her 2:54, 1:54, 2:54, 1:54 and 2:54, each at a steady speed, then every stretch of one kilometre, wherever it begins, takes 4:48. But if she runs three kilometres in fifteen minutes, there is such a kilometre, however she
+      divides her strength. Why is three so different from two and a half?
+    able:
+      - prove the intermediate value theorem with a least upper bound, and find the point by halving
+      - choose a difference that must change its sign, and so prove that something happens somewhere
+      - say for which lengths a journey with the average pace must contain a stretch with the average pace, and give a counterexample for the others
+      - show that a polynomial of odd degree has a real root
+      - tell what goes wrong if the function jumps, or if the line has gaps
+    needs:
+      line-gaps/what-missing-between-fractions: Least upper bounds, and how one moves them in a proof. Nested intervals, for the way by halving.
+    helps:
+      nearness/what-distances-say: Continuity for any distance. The page defines it for the line.
+    atoms: [ana.cont.intermediate, ana.cont.universal-chord, ana.cont.fixed-point, ana.cont.odd-degree]
+    shows:
+      terms: [ana.cont.continuous]
+      proofs: [ana.cont.intermediate.proof-by-a-supremum, ana.cont.intermediate.proof-by-bisection, ana.cont.universal-chord.proof, ana.cont.fixed-point.proof, ana.cont.odd-degree.proof]
+      refutes: [ana.cont.false-converse]
+      compares: [ana.cont.intermediate.comparison]
+    leads:
+      continuity/when-undone: A runner who rests. The place is a continuous function of the time, and the time is not a continuous function of the place.
+      connected/what-map-two-colours-detect: The third proof does not mention numbers in the domain. It holds for every space that is in one piece.
+      galois/which-fields-almost-algebraically-closed: The fundamental theorem of algebra can be proved with groups. Of the real numbers that proof uses that polynomials of odd degree have roots and that positive numbers have square roots.
+      contraction/what-do-fixed-points-know: A continuous map of a closed bounded interval to itself has a fixed point, and may have many. A contraction has exactly one, and one finds it by repeating.
+    note: >-
+      The function is $T(x)$, the time at which she passes the point $x$, and the window is $T(x+1)-T(x)$. Begin with three kilometres and a wrong turn: cut the way into three kilometres. If none takes five minutes, one of them takes more and one takes less. So one is exact? No, all three can miss. The window has to slide from the one to the other, and on the way it passes five minutes.
+      This is where the theorem is wanted. Prove it with the least upper bound, which the reader knows, and give the halving as the way to calculate. Then ask why two and a half kilometres are different: the sum over neighbouring windows no longer covers the whole way. [[ana.cont.universal-chord]] speaks of functions with $f(0)=f(1)$. For the race of $n$ kilometres with the average $m$ minutes for each take $f(x)=T(nx)-mnx$. Part (b) says that no length other than $\frac1n$ is safe; that its example, made small and added to a steady pace,
+      is the time of a runner who never turns back, is argued on the page and needs its own certificate, as does the race of two and a half kilometres.
+      Define continuity in words first: whoever wants the value to within $\varepsilon$ is told how close to the point is close enough. State that sums, differences, quotients with a denominator that is never zero, and compositions of continuous functions are continuous, and quote it. Two warnings at the end. On the fractions the function $x^2-2$ changes its sign between 1 and 2 and is never 0. And skipping no value is not the same as being continuous: [[ana.cont.false-converse]], for which the reader needs the sine only as a wave.
+      A step in time: she stops for a minute at a lamp post, and then $T$ jumps. Keep this for the next reading, and only say here that *never stops* was used. Problems: x.ana.cont.opposite-points, and the walk up a mountain on one day and down on the next. Pictures: the graph of $T$ with a sliding window; the window's time over its starting point, crossing the line of five minutes; the race of two and a half kilometres with its constant window.
+
+  - id: what-closed-interval-give
+    question: What does a closed interval give?
+    role: spine
+    answer: >-
+      A largest value, a least value, and one tolerance for all points. Come closer and closer to the best value, or to a failure of the tolerance. The points where this happens need not converge, but some of them gather at a point of the interval, and there continuity decides. If an end is missing, they can gather where the function is not defined. The same results follow from the other
+      form of the property: finitely many of the neighbourhoods that continuity gives are enough to cover the interval, and finitely many positive numbers have a smallest one.
+    opening: >-
+      The watch shows her fastest kilometre. It has tried every starting point, and there are more of these than can be listed. How does one know that one of them is the best, and not only that others are better and better without end? Now ask the watch for her fastest stretch of any length. If she starts slowly and becomes faster until the finish, there is none: whatever stretch it shows, a shorter one nearer to the finish is faster.
+    able:
+      - prove that a best point exists before calculating it, and say why this is needed
+      - prove that a continuous function on a closed bounded interval has a largest value, by a sequence and by a covering
+      - say what uniform continuity adds to continuity, and test it with two points that come together
+      - find which part of the hypothesis fails when there is no best value or no common tolerance
+    needs:
+      line-gaps/how-many-ways-can-one: Bounded sequences have convergent subsequences, and finitely many out of a covering are enough.
+      continuity/why-no-value-skipped: Continuous functions on the line.
+    helps:
+      nearness/what-distances-say: Uniformly continuous maps between any two spaces with a distance.
+    atoms: [ana.cont.extreme, ana.cont.uniform]
+    shows:
+      terms: [ana.cont.continuous]
+      proofs: [ana.cont.extreme.proof-by-sequences, ana.cont.extreme.proof-by-coverings, ana.cont.uniform.proof-by-coverings, ana.cont.uniform.proof-by-sequences]
+      refutes: [ana.cont.false-uniform-open]
+      compares: [ana.cont.extreme.comparison, ana.cont.uniform.comparison]
+    leads:
+      compact/how-local-facts-become-finite: Both proofs with coverings use open sets only. They hold wherever finitely many out of every covering are enough.
+      spectral/why-has-symmetric-matrix-orthonormal: The unit vectors form a closed and bounded set. The vector at which a symmetric matrix gives the largest product is an eigenvector, and that there is one is the theorem of this page in more dimensions.
+      derivative-first/what-rules: At a largest value inside the interval a derivative, if there is one, is zero. This begins the proof of the mean value theorem.
+      riemann-integral/why-area-slope-inverse-each: One tolerance for all points makes the sums of thin strips agree.
+      best-function/there-best-one-at-all: Among curves or functions a best one may be missing, although better and better ones exist.
+    note: >-
+      The first wrong turn is an old joke. Let $N$ be the largest whole number. Its square is not larger, so $N$ is 1. The argument is right, and what it lacks is $N$. The fastest kilometre is a least value of the window $T(x+1)-T(x)$ on $[0,L-1]$, where $L\ge1$ is the length of the race. For the fastest stretch of any length let the place at the time $t$ be $t^2$, for $0\le t\le1$. Between the times $u<v$ the average speed is $u+v<2$. It comes as near to 2 as one likes and is never 2.
+      What is missing is the pair $(1,1)$, a stretch without length. Show the proof by sequences first, for the least value. The second wrong turn comes with the tolerance: *each point has its own $\delta$, so take the smallest*. Infinitely many positive numbers need not have a smallest one, and their greatest lower bound may be 0. Show it on $\frac1x$ over $(0,1]$, where the tolerance shrinks to nothing near 0. The covering repairs this, and only if one asks for half the neighbourhoods. For the watch
+      uniform continuity means: to know the place at every moment to within ten metres, it is enough to look at regular times. Say that the largest value may be taken at many points. On all of $\mathbb R$ the function $x\mapsto x$ is uniformly continuous and has no largest value, and $x\mapsto x^2$ is neither uniformly continuous nor bounded. Pictures: the windows with better and better starting points that gather; the pairs $u<v$ as a triangle whose slanted side is missing; tolerances over an interval and over $(0,1]$.
+
+  - id: when-undone
+    question: When can a function be undone?
+    role: spine
+    answer: >-
+      When it takes no value twice. A continuous function on an interval that takes no value twice goes only up or only down, since one pair of points can be moved to any other, and the two values never agree on the way. Then the inverse function is continuous too. Without continuity much of this is lost, but going only up is itself a strong demand: such a function can fail to be continuous only by jumping, and the places of its jumps can be put in a list.
+    opening: >-
+      Two kilometres in ten minutes. She runs steadily, four and a half minutes for each kilometre, and rests for one minute at the lamp post in the middle. The first kilometre takes her four and a half minutes. Every other stretch of one kilometre has the lamp post inside or at its beginning, and it takes five and a half. So no kilometre takes five, and yet there are five minutes in which she covers exactly one kilometre. The place as a function of the time skips nothing. The time as a function of the place skips a minute.
+    able:
+      - prove by moving a pair of points that a continuous function without repeated values goes only up or only down
+      - prove that the inverse of such a function is continuous, and so define roots of every degree
+      - read rests as jumps and jumps as rests when a function is turned over
+      - show that an increasing function has at most countably many jumps, and give one that jumps at every fraction
+      - decide in simple spaces whether two points can change places without meeting, and draw the consequence
+    needs:
+      continuity/why-no-value-skipped: The intermediate value theorem.
+      line-gaps/what-missing-between-fractions: Least upper bounds, and a fraction between any two numbers.
+    helps:
+      sizes/what-fits-into-list: Lists, and that the fractions can be put in one. The page recalls it.
+    atoms: [ana.cont.injective-monotone, ana.cont.monotone-jumps, ana.cont.changing-places]
+    shows:
+      terms: [ana.cont.continuous]
+      proofs: [ana.cont.injective-monotone.proof-by-moving-a-pair, ana.cont.injective-monotone.proof, ana.cont.monotone-jumps.proof, ana.cont.changing-places.proof]
+      compares: [ana.cont.injective-monotone.comparison]
+    leads:
+      continuity/how-bad-can-function: An increasing function can be bad only in a list of places. How bad can a function be without this restriction?
+      opens/what-open-sets-keep: A circle and an interval are different spaces, because in one of them two points can change places without meeting.
+      derivative-first/what-sign-say: The slope tells which functions go only up.
+      dimension-top/why-cube-not-square: No continuous function maps the plane to the line without repeating a value. For more dimensions the same question needs a deeper theorem.
+    note: >-
+      Let $s(t)$ be the place at the time $t$ and $T(x)$ the time of the first arrival at $x$. A rest is a level piece of $s$ and a jump of $T$; a rest at the finish gives no jump. That some five minutes cover one kilometre is [[ana.cont.universal-chord]] for $s$. The wrong turn: one tries to list the jumps from left to right. There may be no next one. Let $r_1,r_2,\ldots$ be the fractions in $(0,1)$ and let her rest $2^{-n}$ minutes at $r_n$. All rests together take one minute. The time is $T(x)=x+\sum_{r_n<x}2^{-n}$ for a steady
+      pace of one minute, and it jumps at every fraction of $(0,1)$, while the place is continuous. This needs a certificate of its own. The atom [[ana.cont.monotone-jumps]] speaks of functions on the whole line; continue a function on $[a,b]$ by constants. Show the proof with the moving pair first; the one with three points in a pause or on the map of proofs. It proves more: a function on an interval that skips no value and repeats none is continuous. Roots: $x\mapsto x^n$ on $[0,b]$. Changing places: the interval, the circle, the tripod, with a picture of the siding.
+      Do not say that a function without a continuous inverse has no inverse: on $[0,1)\cup[2,3]$ the function that is $x$ on the first piece and $x-1$ on the second goes only up and is continuous, and its inverse jumps. The domain has to be an interval.
+
+  - id: how-bad-can-function
+    question: How bad can a function be?
+    role: tangent
+    answer: >-
+      Measure how much the values still differ in smaller and smaller neighbourhoods of a point. This number, the oscillation, is 0 exactly where the function is continuous. The points where it is at least $\varepsilon$ always form a closed set, so there is an order even in the disorder. A function can be continuous exactly at the numbers that are not fractions, and none is continuous exactly at the fractions. A law can tame a function: one that respects addition and is continuous at a single point is a multiplication. And continuity tames less than one hopes, since most continuous functions have a slope nowhere.
+    opening: >-
+      On a ruler the marks for whole centimetres are long, those for halves shorter, and those for tenths shorter still. Go on, and give every fraction a mark: over $\frac pq$, in lowest terms, one of the height $\frac1q$. Now there are marks everywhere. Between any two of them there are infinitely many more. And still, at each place without a mark the heights around it sink to 0. So this function is continuous exactly where the ruler has no mark. Is there a ruler that is continuous exactly where it has one?
+    able:
+      - find the oscillation of a function at a point, and see from it whether the function is continuous there
+      - prove that the marks of the ruler are continuous exactly between the marks
+      - catch a point of continuity in a nest of intervals, and so show that no function is continuous exactly at the fractions
+      - prove that a function with $f(x+y)=f(x)+f(y)$ that is continuous at one point is a multiplication
+    needs:
+      line-gaps/what-missing-between-fractions: Nested intervals, and fractions and other numbers between any two numbers.
+      continuity/why-no-value-skipped: Continuity at a point.
+    helps:
+      sizes/what-fits-into-list: The fractions can be put in a list.
+      basis/why-there-always-basis: For the wild function that respects addition.
+    atoms: [ana.cont.continuous-at-irrationals, ana.second-proofs.oscillation, ana.cont.additive, ana.second-proofs.nowhere]
+    shows:
+      terms: [ana.cont.continuous]
+      proofs: [ana.cont.continuous-at-irrationals.proof, ana.second-proofs.oscillation.proof, ana.cont.additive.proof]
+      refutes: [ana.cont.false-additive]
+    leads:
+      baire/why-can-small-sets-not: The nest that catches a point is the proof that small sets cannot fill a complete space, in its simplest case.
+      measure/how-large-set-measure-zero: A bounded function on a closed interval can be integrated with thin strips exactly if its bad points can be covered by intervals of a total length as small as one likes.
+      baire/what-exists-because-most-things: The proof there does not point at a function without slopes. It shows that the others are too few.
+      adding-scaling/what-is-reached: Over the fractions the real numbers are a vector space, and there the wild function is linear.
+    note: >-
+      One idea holds the page: badness at a point is a number, and one can ask where it is large. For the ruler the oscillation at a fraction $\frac pq$ is $\frac1q$. The wrong turn is to exchange the roles of the two kinds of numbers, since both lie everywhere. It breaks because the fractions can be listed: shrink the interval, keep the variation below $\frac1n$ and avoid the $n$th fraction. The point that is caught is no fraction, and the function is continuous there. [[ana.second-proofs.oscillation]] is stated for bounded functions on $[a,b]$; the ruler is bounded, and for the nest no
+      oscillation is needed. Then a law: a price list with $f(x+y)=f(x)+f(y)$. One calm place makes it a multiplication, and a wild one has an unbounded graph over every interval. That a wild one exists uses the axiom of choice, and the page says so. [[ana.second-proofs.nowhere]] is shown without its proof, because it needs three later theorems: polynomials come near every continuous function, the space of continuous functions is complete, and small sets do not fill a complete space. Say *shown later* and link it, and explain what *most* means there.
+      Do not say that the set of bad points is closed: for the ruler it is the set of fractions. Closed are the sets where the oscillation is at least $\varepsilon$. Pictures: the ruler, with a line at the height $\varepsilon$ and only finitely many marks above it; the nest; the wild graph as dust over the plane, and the straight line.

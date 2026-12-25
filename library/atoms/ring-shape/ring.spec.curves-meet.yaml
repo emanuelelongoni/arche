@@ -1,0 +1,27 @@
+id: ring.spec.curves-meet
+kind: statement
+cluster: ring-shape
+status: draft
+title: Where do two integer polynomials vanish together?
+gist: Two integer polynomials without a common divisor are both zero at finitely many primes only, and for a line
+  the points are found from one value.
+body: |-
+  Let $f,g\in\mathbb Z[X]$.
+
+  (a) Let $a$ be an integer with $f(a)\ne0$. The prime ideals of $\mathbb Z[X]$ that contain $f$ and $X-a$ are the ideals $(p,X-a)$ with a prime number $p$ that divides $f(a)$. If $f(a)=0$, then every prime ideal that contains $X-a$ contains $f$.
+
+  (b) If $1$ and $-1$ are the only common divisors of $f$ and $g$ in $\mathbb Z[X]$, then only finitely many prime ideals contain both.
+
+  For example $X^2+1$ and $X-7$ have no common complex root. But $7^2+1=50$, so they are both zero at $(2,X-7)$ and at $(5,X-7)$, and at no other prime ideal.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.primary.eg-integer-polynomials
+  capability: read
+  reason: The prime ideals of the ring of integer polynomials are listed there.
+relations:
+- relation: illuminates
+  target: ring.factoring.meeting-primes
+  reason: There the resultant is an integer that both polynomials generate.

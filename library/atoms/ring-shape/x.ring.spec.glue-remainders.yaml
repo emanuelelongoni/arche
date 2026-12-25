@@ -1,0 +1,26 @@
+id: x.ring.spec.glue-remainders
+kind: problem
+cluster: ring-shape
+status: draft
+title: Two gluings
+gist: Use a sum that equals one for a rational number with three known multiples, and for the remainders modulo
+  6.
+body: |-
+  (a) Let $r$ be a rational number and let $6^{10}r$, $10^{10}r$ and $15^{10}r$ be integers. Show that $r$ is an integer. Is one of the three conditions superfluous?
+
+  (b) In the ring $\mathbb Z/6$ describe the rings of fractions with the powers of $2$ and with the powers of $3$ as denominators. What does [[ring.spec.glue]] say for $f_1=2$ and $f_2=3$?
+
+  (c) Why is it impossible to find an integer that is $1$ at every odd prime number and $0$ at $2$, although one can prescribe its values at any finite number of primes?
+
+  *Hint for (b).* Where is $6$ invertible?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.glue
+  capability: apply
+  reason: Fractions that agree on the overlaps come from one element.
+cue: hinted
+difficulty:
+- idea

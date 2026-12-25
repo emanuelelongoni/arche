@@ -1,0 +1,63 @@
+id: ring.spec.realise.proof-binomial
+kind: proof
+cluster: ring-shape
+status: draft
+title: Expand a power of one
+gist: Two functions with sum one, whose product is zero at every point, give an idempotent as one half of a binomial
+  expansion.
+body: |-
+  *The idea*
+
+  First find a function that has the right values, $1$ on $U$ and $0$ outside. It need not be idempotent. But a high power of $1$, written with this function, falls into two halves, and one of them is.
+
+  *The argument*
+
+  *Step 1.* Let $U$ be open and closed, with $U=V(J)$ and complement $V(I)$. No prime ideal contains $I+J$, so $I+J=R$ by [[ring.spec.closed]], and there are $a\in I$, $b\in J$ with $a+b=1$. The element $a$ is zero at all points outside $U$, and $b$ is zero at all points of $U$. So $ab$ is zero at every point. By [[ring.spec.radical]] there is $n\ge1$ with $(ab)^n=0$.
+
+  *Step 2.* We expand
+  $$1=(a+b)^{2n-1}=e+f,\qquad e=\sum_{k=0}^{n-1}\binom{2n-1}ka^{2n-1-k}b^k,\qquad f=\sum_{k=n}^{2n-1}\binom{2n-1}ka^{2n-1-k}b^k .$$
+  In $e$ the exponent of $a$ is at least $n$, and in $f$ the exponent of $b$ is at least $n$.
+
+  *Step 3.* So $ef$ is a multiple of $a^nb^n=0$. Hence $e=e(e+f)=e^2$, and $f=1-e$.
+
+  *Step 4.* If $P\notin U$, then $a\in P$, so $e\in P$. If $P\in U$, then $b\in P$, so $f\in P$, and $e\notin P$ because $e+f=1$. So $D(e)=U$ and $D(1-e)$ is the complement of $U$. $\blacksquare$
+
+  *Example.* In $\mathbb Z/72$ let $U=\{(2)\}$. The numbers $a=3$ and $b=-2$ have the right values, and $(ab)^3=-216=0$. So $n=3$ and $e=3^5-5\cdot3^4\cdot2+10\cdot3^3\cdot2^2=243-810+1080=513=9$. Indeed $9^2=81=9$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.spec.realise
+requires:
+- atom: ring.spec.closed
+  capability: apply
+  reason: Two closed sets without a common point belong to ideals whose sum is the whole ring.
+- atom: ring.spec.radical
+  capability: apply
+  reason: An element that is zero at every point is nilpotent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $U$ be open and closed, with $U=V(J)$ and complement $V(I)$.
+  title: Two functions with sum one
+- id: s2
+  output: We expand $1=(a+b)^{2n-1}=e+f,\qquad e=\sum_{k=0}^{n-1}\binom{2n-1}ka^{2n-1-k}b^k,\qquad f=\sum_{k=n}^{2n-1}\binom{2n-1}ka^{2n-1-k}b^k
+    $.
+  title: The expansion
+  after:
+  - s1
+- id: s3
+  output: So $ef$ is a multiple of $a^nb^n=0$.
+  title: The idempotent
+  after:
+  - s2
+- id: s4
+  output: If $P\notin U$, then $a\in P$, so $e\in P$.
+  title: Its values
+  after:
+  - s2
+  - s3

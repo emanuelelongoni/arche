@@ -1,0 +1,60 @@
+id: ring.spec.fibre.proof
+kind: proof
+cluster: ring-shape
+status: draft
+title: Contain P and miss the rest
+gist: A prime lies over P if it contains the image of P and misses the image of the complement, and the two conditions
+  are a quotient and a ring of fractions.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $Q$ be a prime ideal of $S$. Then $\varphi^{-1}(Q)=P$ exactly if $\varphi(P)\subseteq Q$ and $\varphi(r)\notin Q$ for all $r\notin P$. The elements $\varphi(r)$ with $r\notin P$ form a multiplicative set $M$, because $P$ is prime.
+
+  *Step 2.* By part (c) of [[ring.spec.map]] the space $\operatorname{Spec}S_P$ is homeomorphic to the set of the prime ideals of $S$ that miss $M$. Here $Q'$ corresponds to the inverse image $Q$ of $Q'$ under $S\to S_P$. So $\varphi(P)\subseteq Q$ exactly if $PS_P\subseteq Q'$. Therefore $F$ is homeomorphic to the closed subset $V(PS_P)$ of $\operatorname{Spec}S_P$.
+
+  *Step 3.* By part (b) of [[ring.spec.map]], applied to $S_P\to S_P/PS_P$, this closed subset is homeomorphic to $\operatorname{Spec}(S_P/PS_P)$. This proves (a).
+
+  *Step 4.* Let $P$ be maximal and $\varphi(P)\subseteq Q$. Then $P\subseteq\varphi^{-1}(Q)$, and $\varphi^{-1}(Q)$ does not contain $1$. So $\varphi^{-1}(Q)=P$. Hence $F$ consists of all $Q$ that contain $\varphi(P)$, so $F=V(PS)$, and part (b) of [[ring.spec.map]] gives the second claim.
+
+  *Step 5.* By [[ring.gauss.three-worlds]] the ring $\mathbb Z[i]/(3)$ is a field and has one prime ideal. In $\mathbb Z[i]/(2)$ the only prime ideal is $\{0,1+i\}$, since it must contain the nilpotent element $1+i$ and not $1$. The ring $\mathbb Z[i]/(5)$ is a product of two fields, and its prime ideals are the two ideals in which one entry is $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.spec.fibre
+requires:
+- atom: ring.spec.map
+  capability: apply
+  reason: Quotients and rings of fractions correspond to parts of the space.
+- atom: ring.gauss.three-worlds
+  capability: apply
+  reason: It describes the Gaussian integers modulo a prime number.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $Q$ be a prime ideal of $S$.
+  title: Two conditions
+- id: s2
+  output: By part (c) of [[ring.spec.map]] the space $\operatorname{Spec}S_P$ is homeomorphic to the set of the
+    prime ideals of $S$ that miss $M$.
+  title: Fractions first
+  after:
+  - s1
+- id: s3
+  output: By part (b) of [[ring.spec.map]], applied to $S_P\to S_P/PS_P$, this closed subset is homeomorphic to
+    $\operatorname{Spec}(S_P/PS_P)$.
+  title: Then the quotient
+  after:
+  - s2
+- id: s4
+  output: Let $P$ be maximal and $\varphi(P)\subseteq Q$.
+  title: A maximal ideal
+  after:
+  - s1
+- id: s5
+  output: By [[ring.gauss.three-worlds]] the ring $\mathbb Z[i]/(3)$ is a field and has one prime ideal.
+  title: The example
+  after:
+  - s4

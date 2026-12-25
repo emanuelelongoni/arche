@@ -1,0 +1,54 @@
+id: ring.spec.false-bijection.witness
+kind: witness
+cluster: ring-shape
+status: draft
+title: The integers cut at twelve
+gist: Modulo 12 and with 12 as a denominator the integers keep all their primes, but two of them are torn from the
+  rest.
+body: |-
+  *The example*
+
+  Let $\varphi:\mathbb Z\to S=\mathbb Z/12\times\mathbb Z[\frac1{12}]$ be the map $n\mapsto(n,n)$.
+
+  *The argument*
+
+  *Step 1.* By [[ring.ideals.product-ring]] every ideal of $S$ is $I\times J$. A prime ideal contains $(1,0)(0,1)=0$, so it contains $(1,0)$ or $(0,1)$. It does not contain both, since their sum is $1$. So the prime ideals of $S$ are $Q\times\mathbb Z[\frac1{12}]$ and $\mathbb Z/12\times Q'$ with prime ideals $Q$ and $Q'$.
+
+  *Step 2.* The inverse images in $\mathbb Z$ are those of $Q$ and of $Q'$. By [[ring.spec.map]] the first are the prime ideals that contain $12$, so $(2)$ and $(3)$, each found once. The second are the prime ideals that contain no power of $12$, so all others, each found once. Hence $\varphi^*$ is a bijection.
+
+  *Step 3.* By [[ring.spec.pieces]] the space $\operatorname{Spec}S$ is the union of two disjoint nonempty closed sets, and $\operatorname{Spec}\mathbb Z$ is not. So the two spaces are not homeomorphic. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ring.spec.false-bijection
+requires:
+- atom: ring.spec.map
+  capability: apply
+  reason: Quotients and rings of fractions show which primes are found where.
+- atom: ring.spec.pieces
+  capability: apply
+  reason: The space of a product of two nonzero rings is in two pieces, that of a domain in one.
+- atom: ring.ideals.product-ring
+  capability: apply
+  reason: Ideals of a product of two rings are products of ideals.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: By [[ring.ideals.product-ring]] every ideal of $S$ is $I\times J$.
+  title: Primes of the product
+- id: s2
+  output: The inverse images in $\mathbb Z$ are those of $Q$ and of $Q'$.
+  title: A bijection
+  after:
+  - s1
+- id: s3
+  output: By [[ring.spec.pieces]] the space $\operatorname{Spec}S$ is the union of two disjoint nonempty closed
+    sets, and $\operatorname{Spec}\mathbb Z$ is not.
+  title: No homeomorphism
+  after:
+  - s2

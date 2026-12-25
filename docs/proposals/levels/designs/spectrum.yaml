@@ -1,0 +1,220 @@
+title: The shape of the primes
+question: What shape do the prime ideals of a ring make?
+answer: >-
+  They make a space in which one point can touch another. A prime ideal touches a set of prime ideals if every ring element that is zero on the set is zero there. After this one definition properties of the ring can be read in the space, and the other way round. An element that is zero at every point is nilpotent. The space is in two pieces exactly if the ring is a product. Finitely many elements without a common zero have a combination equal to $1$, and with it one can glue fractions. A map of rings gives a map of spaces in the other direction. For the polynomials with whole coefficients the space is a surface over the line of prime numbers.
+belongs: >-
+  A reading belongs if it asks what the prime ideals of one commutative ring look like together, or what this shape says about the ring. What one point is belongs with ideals as points, what happens near one point belongs with local rings, and spaces glued from several rings belong with schemes. Sheaves have an inquiry of their own, and here is only the one step that they rest on.
+readings:
+  - id: what-open-sets-mean
+    question: Which primes touch a given set of primes?
+    role: spine
+    answer: >-
+      The prime ideal $P$ touches a set $A$ if every ring element that is zero at all points of $A$ is zero at $P$. This obeys the four rules of closure, so the prime ideals form a space. The rule on the union of two sets holds because a prime ideal contains a product only if it contains a factor. Among the integers every prime touches the point $\{0\}$, and every infinite set of primes touches all points.
+    opening: >-
+      A whole number is divisible by $3$, $5$, $7$, $11$ and so on, by every odd prime number. Must it be even? Yes, because it is $0$. So all odd primes together know something about $2$. Finitely many of them do not, since $3\cdot5\cdot7$ is odd. When does a set of primes know something about another prime?
+    able:
+      - find the closure of a set of primes in $\mathbb Z$, in $\mathbb Z/n$ and in the polynomials over a field
+      - say which points are closed, and which points touch a given point
+      - explain where the closure rules use that the ideals are prime
+    needs:
+      ideal-points/what-is-a-value: Prime ideals as points, and values of ring elements at them.
+      without-distance/what-a-set-touches: The word touching, and the four rules for closure.
+    helps:
+      without-distance/what-is-a-finite-space: For finite spaces it is enough to know which point touches which.
+    atoms: [ring.spec.touching, top.nearness.kuratowski, ring.spec.integers, ring.maximal.above, ring.spec.maximal]
+    shows:
+      terms: [ring.spec.prime, ring.spec.open]
+      proofs: [ring.spec.touching.proof]
+      examples: [ring.spec.eg-integers]
+    leaves:
+      ring.spec.products: The rule for products of ideals in place of elements. A line.
+      ring.spec.intersections: A prime ideal that contains a finite intersection of ideals contains one of them. This is the rule on unions once more, a line.
+      ring.spec.quotient-domain: The quotient by an ideal is a domain exactly if the ideal is prime. Known from ideals as points.
+      ring.spec.field-kernel: Kernels of maps to fields are prime. Known from the same page.
+      ring.spec.zero: A ring is a domain exactly if $(0)$ is prime. A line.
+      ring.maximal.existence: Every ring in which $1\ne0$ has a maximal ideal, so its space is not empty. A line.
+      geo.vanish.prime: A prime ideal contains an element as soon as it contains a power of it. A line.
+    leads:
+      spectrum/which-functions-vanish-everywhere: Which elements are zero at every point?
+      opens/what-maps-two-points-say: The fractions with denominators not divisible by $5$ have a space with two points, of which one is open.
+    note: >-
+      Say touches and is zero at, and use the letters $V$ and $D$ only at the end. The wrong turn is to let every ideal other than the whole ring be a point, $(6)$ as well as $(2)$ and $(3)$. Then an integer that is zero at $(2)$ and at $(3)$ is zero at $(6)$, so $(6)$ touches the two together. But it touches neither alone, since $2$ is not zero at $(6)$. The rule on unions fails. For a prime ideal it holds, and the reader proves this in one line with the product of two elements. Do not say that the rule forces the ideals to be prime. With $(4)$ as an additional point of the integers it still holds. The theorem that the four rules give a topology is used and not proved. Draw the line of primes with $\{0\}$ as a pale stripe over the whole line, and beside it the two points of the ring near $5$ with one arrow. Say in one line that the preorder of this space is inclusion, read backwards.
+
+  - id: which-functions-vanish-everywhere
+    question: Can a function be zero at every point and not be zero?
+    role: spine
+    answer: >-
+      Yes, and exactly the nilpotent elements can. So the points see a ring only up to its nilpotent elements, and a statement of this kind can be proved at one point at a time, in domains, where it is easy. In this way one finds all polynomials that have an inverse without calculating a single coefficient.
+    opening: >-
+      Modulo $4$ the polynomial $1+2X$ is its own inverse, since $(1+2X)^2=1+4X+4X^2=1$. Over a field no polynomial of positive degree has an inverse. What is special about $2$? It is zero at the only point of $\mathbb Z/4$, and it is not zero.
+    able:
+      - find the nilpotent elements of $\mathbb Z/n$
+      - decide whether a polynomial over a commutative ring has an inverse
+      - prove that an element is nilpotent by looking at one prime ideal at a time
+    needs:
+      spectrum/what-open-sets-mean: The prime ideals as points, and which elements are zero at them.
+      first-rings/sum-without-end: A unit plus a nilpotent element is a unit.
+      ideal-points/what-does-a-fraction-need: Multiplicative sets, which contain $1$ and all products of their members.
+    atoms: [ring.maximal.separation, ring.spec.separation, ring.spec.radical, ring.nilradical.ideal, ring.nilradical.sum, ring.spec.polynomial-units]
+    shows:
+      terms: [ring.spec.nil, ring.spec.multiplicative]
+      proofs: [ring.spec.separation.proof, ring.spec.radical.proof, ring.spec.polynomial-units.proof]
+    leaves:
+      ring.spec.powers: A nilpotent element lies in every prime ideal. The easy half, a line.
+      ring.nilradical.quotient: After dividing by the nilpotent elements no other nilpotent element is left. The space stays the same, a sentence.
+      ring.nilradical.jacobson: Nilpotent elements lie in every maximal ideal, because these are prime. A line.
+      ring.jacobson.nilpotent: If $a$ is nilpotent, then $1-ra$ is a unit for every $r$. Another form of the rule on units and nilpotent elements.
+      ring.jacobson.units: Which elements lie in all maximal ideals. This belongs to the inquiry on local rings.
+      ring.maximal.nonunits: An element is not a unit exactly if some maximal ideal contains it. A line, and it is used in the inquiry on local rings.
+      ring.local.criteria: Rings with one maximal ideal, for the inquiry on local rings.
+      ring.local.nonunits: The same, in terms of the elements without an inverse.
+    leads:
+      spectrum/when-does-it-fall-in-two: In $\mathbb Z/72$ the number $6$ is zero at both points. What do the two points say about the ring?
+      structures/smallest-pieces: A ring without nilpotent elements sits inside a product of domains, one for each point.
+      invariant/what-eigenvalue-depend-on: For a matrix $T$ the points of the ring of polynomials in $T$ are the eigenvalues, and $f(T)$ is nilpotent exactly if $f$ is zero at all of them.
+    note: >-
+      The wrong turn is to look for a maximal ideal without the given element $a$. Among the fractions with denominators not divisible by $5$ no power of $5$ is $0$, and the only maximal ideal contains $5$. The point that one wants is $\{0\}$. So do not take an ideal that is as large as possible, but one that is as large as possible among those that avoid all powers of $a$. That it is prime uses only that these powers are closed under products. The existence of such an ideal rests on Zorn's lemma, which is quoted. The units of the polynomial ring show what points are for. Let the reader try degree one by hand first, then degree two, where the direct proof becomes unpleasant. The picture is $\mathbb Z/72$ as two dots with a blur, thicker at $2$ than at $3$, and the number $6$ as a graph at height zero that is not the zero line. The link with eigenvalues is a theorem, and a margin note says so. Close with x.ring.nilradical.ideal, first with powers and then in one line with points.
+
+  - id: when-does-it-fall-in-two
+    question: When does the space of primes fall into two pieces?
+    role: spine
+    answer: >-
+      Exactly when the ring is a product of two rings, neither of them zero. A set of primes that is open and closed is the set where one idempotent is not zero, and there is only one such idempotent for each set. To find it, take a function with the right values. It is an idempotent up to a nilpotent element, and half of a binomial expansion repairs it.
+    opening: >-
+      The space of $\mathbb Z/72$ has two points, $2$ and $3$, and neither touches the other. So there ought to be a function that is $1$ on one and $0$ on the other. The number $3$ has the value $1$ at $2$ and $0$ at $3$. But $3\cdot3=9$. And $9\cdot9=81=9$.
+    able:
+      - find all idempotents of $\mathbb Z/n$ and the set of points that belongs to each
+      - repair an element whose values are $0$ and $1$ to an idempotent
+      - show that the space of a domain or of a local ring is in one piece
+    needs:
+      spectrum/which-functions-vanish-everywhere: An element that is zero at every point is nilpotent.
+      split-ring/idempotent: An idempotent makes a ring a product.
+    helps:
+      connected/what-map-two-colours-detect: A space is in one piece exactly if every continuous map to two colours is constant.
+    atoms: [ring.spec.partition, ring.spec.realise, ring.primary.spectrum-topology, ring.split.product, ring.spec.pieces]
+    shows:
+      terms: [ring.split.notation]
+      proofs: [ring.spec.realise.proof-binomial, ring.spec.pieces.proof]
+      refutes: [ring.spec.naive]
+    leaves:
+      ring.spec.common: If $D(1-a)$ is the complement of $D(a)$, then $a(1-a)$ is zero at every point. The first line of the repair.
+      ring.spec.factors: The integers modulo $15$ as a product, an example for the reader.
+      ring.spec.readers: The two points of $\mathbb Z/15$ and their idempotents, the same example.
+      ring.ideals.product-ring: The ideals of a product. The page needs only the prime ones, and says why each belongs to one factor.
+    leads:
+      spectrum/what-can-be-glued: The sum of the two halves is $1$. What else can a sum equal to $1$ do?
+      lattices/which-lattices-come-from-boolean: In a ring in which every element is an idempotent, every set $D(a)$ is open and closed.
+      spectrum/how-prime-ideals-treat-products: If only $ab=0$ is known, does the space still fall into two pieces?
+    note: >-
+      The wrong turn is that an element with the values $0$ and $1$ is an idempotent. In $\mathbb Z/72$ the element $3(1-3)=-6$ is zero at both points and is not $0$. The previous page saves the proof, since $-6$ is nilpotent. Expand $1=(3-2)^5$ and cut the six terms in the middle. One half is $243-810+1080=513=9$, the other is $-720+240-32=-512=64$, and $9+64=73=1$. Let the reader find the exponent $5$ from $(-6)^3=0$. Part (c) of the theorem on the space of primes gives that the idempotent is unique, and its short proof is told. The other two parts of this atom belong to the next pages. The picture has two islands with the idempotent as a step, and under it $\mathbb Z/72$ with $0,1,9,64$. Close with x.ring.spec.idempotents-modulo.
+
+  - id: what-can-be-glued
+    question: Can an element be put together from fractions?
+    role: spine
+    answer: >-
+      Yes, if finitely many fractions are given on parts that cover the space, and any two of them agree where both are defined. The parts cover the space exactly if a combination of the denominators is $1$, and the same combination puts the numerators together. Such a sum is always finite. This is why finitely many of the open sets that cover the whole space are enough.
+    opening: >-
+      Of a rational number $r$ I tell you only that $36r$, $100r$ and $225r$ are whole. Is $r$ whole? No two of these facts are enough, as $\frac14$, $\frac19$ and $\frac1{25}$ show. How do you see that all three are?
+    able:
+      - decide with an equation whether the sets $D(f_1),\dots,D(f_m)$ cover the space
+      - put an integer together from fractions with different denominators
+      - explain why values at the points cannot be prescribed at infinitely many points
+    needs:
+      spectrum/what-open-sets-mean: The sets $D(f)$ of the points at which $f$ is not zero.
+      ideal-points/what-does-a-fraction-need: Fractions with the powers of $f$ as denominators, and the test for equality with an extra factor.
+    helps:
+      split-ring/which-remainders-occur: Two remainders come from one number. This is a gluing with an empty overlap.
+      ideal-points/when-are-ideals-points: For an interval, finitely many open sets suffice by a theorem about the line. Here it is because a sum is finite.
+    atoms: [ring.primary.spectrum-topology, ring.spec.signal, ring.spec.glue]
+    shows:
+      proofs: [ring.spec.glue.proof]
+    leaves:
+      top.sheaves.spec: The same with all open sets at once, which is the subject of the inquiry on sheaves.
+      geo.schemes.structure-sheaf: The same for spaces glued from several rings. This belongs to schemes.
+    leads:
+      sheaves/what-sheaf: What was glued here for one ring can be asked for functions on any space.
+      spectrum/what-a-ring-map-does-to-points: The fractions with the powers of $f$ as denominators are a ring of their own. Where are its points?
+    note: >-
+      The sum is $225+100-9\cdot36=1$. The first wrong turn is to prescribe values at the points. No integer is $1$ at every odd prime and $0$ at $2$, since $n-1$ would be divisible by all odd primes, so $n=1$. An element has to be given on open sets, not at points. The second lies inside the proof. From $\sum c_if_i=1$ one would like to form $\sum c_if_is_i$, but $f_is_i$ need not come from the ring. One needs $f_i^K$. Is there a combination of these powers that is $1$? Yes, because $f_i^K$ and $f_i$ are zero at the same points. Prove the theorem first for a domain, where all fractions lie in one field and the extra factor is not needed, then in general. For finitely many sets out of infinitely many tell Step 1 of the proof of ring.primary.spectrum-topology. In a margin note say that for smooth functions a partition of unity plays the part of the sum, and that this is a likeness and not a theorem. The picture is the line of primes covered by three sets, each with two holes and no hole common to all. Close with x.ring.spec.glue-remainders.
+
+  - id: what-a-ring-map-does-to-points
+    question: What does a map of rings do to the points?
+    role: spine
+    answer: >-
+      It pulls them back, so it goes in the other direction, and it is continuous. Setting elements to zero picks out a closed part. Allowing denominators keeps the points at which these are not zero. With both together one finds the points over a given point. For the Gaussian integers there is one over $2$, one over $3$ and two over $5$.
+    opening: >-
+      Make $12$ zero, and of all prime numbers only $2$ and $3$ are left. Make $12$ invertible, and exactly $2$ and $3$ are gone. Every point of $\mathbb Z$, also $\{0\}$, is in exactly one of the two rings $\mathbb Z/12$ and $\mathbb Z[\frac1{12}]$. So is $\mathbb Z$ the same as this pair of rings?
+    able:
+      - find the points over $p$ for a ring $\mathbb Z[X]/(f)$
+      - tell closed parts of a space of primes from parts given by denominators
+      - decide from the kernel whether the image of the points comes near every point
+    needs:
+      spectrum/when-does-it-fall-in-two: The space of a product of two rings is in two pieces.
+      ideal-points/what-is-seen-near-a-point: The prime ideals of a ring of fractions.
+      kill/maps-out: The ideals of a quotient.
+    helps:
+      gaussian/which-primes-stay-prime: The Gaussian integers modulo $2$, $3$ and $5$.
+      without-distance/when-spaces-are-the-same: A continuous bijection need not be a homeomorphism.
+    atoms: [ring.points.primes, ring.quotient.ideals, ring.spec.map, ring.spec.fibre]
+    shows:
+      proofs: [ring.spec.map.proof, ring.spec.fibre.proof]
+      refutes: [ring.spec.false-bijection]
+    leads:
+      spectrum/what-shape-has-z-x: What do the points over all prime numbers look like together?
+      integral/which-primes-lie-over-given: Is there always a point over a given one, and how many can there be?
+      schemes/what-affine-scheme: A space of primes together with its fractions. Then a map of rings and a map of such spaces are the same thing.
+    note: >-
+      The wrong turn is to put the two pieces together. The map from $\mathbb Z$ to $\mathbb Z/12\times\mathbb Z[\frac1{12}]$ gives a bijection of the points, and it is continuous. But the space of a product is in two pieces, and that of $\mathbb Z$ is in one. What was lost is that $2$ and $3$ touch $\{0\}$. A smaller wrong turn is to push ideals forward. The multiples of $5$ in $\mathbb Z[i]$ are not a prime ideal. That inverse images of prime ideals are prime is x.ring.spec.preimage, which the reader does. Do the fibre for $\mathbb Z\to\mathbb Z[i]$ at once. Over $2$ the ring has a nilpotent element, over $3$ it is a field with nine elements, over $5$ it falls into two pieces. So the last pages are used together here. The general proof only says that a prime over $P$ must contain $P$ and miss the rest, and these are the two constructions of the opening. The picture is a curve over the line of primes, with a fold over $2$, one thick point over $3$ and two points over $5$. The point $\{0\}$ of the rational numbers has an image that touches everything.
+
+  - id: what-shape-has-z-x
+    question: What does the space of the polynomials with whole coefficients look like?
+    role: spine
+    answer: >-
+      Like a surface over the line of prime numbers. Over each prime number $p$ lies the line of the polynomials modulo $p$, and each irreducible polynomial of positive degree is a curve that crosses these lines. Two different curves have finitely many points in common. One finds them by calculating with integers, since $X^2+1$ and $X-7$ meet over the prime divisors of $7^2+1$.
+    opening: >-
+      The polynomials $X^2+1$ and $X-7$ have no common root, not even among the complex numbers. But $7^2+1=50$. So modulo $2$ and modulo $5$ the number $7$ is a root of $X^2+1$. The two curves do meet, once over $2$ and once over $5$. How should one draw this?
+    able:
+      - find all points at which two given curves meet, and the field that belongs to each
+      - name the four kinds of points and say which points are closed
+      - say why a point can have a field with more than $p$ elements
+    needs:
+      spectrum/what-a-ring-map-does-to-points: The points over a prime number are the points of a quotient, and those over $\{0\}$ belong to a ring of fractions.
+      polynomials/what-content-polynomial-carry: Factors with rational coefficients give factors with whole coefficients.
+      unique-factorisation/how-division-with-remainder-make: Over a field every ideal of polynomials has one generator.
+    helps:
+      polynomials/when-two-polynomials-share-root: The resultant is an integer that decides over which prime numbers two polynomials can meet.
+    atoms: [ring.spec.curves-meet, ring.spec.indeterminate]
+    shows:
+      proofs: [ring.spec.curves-meet.proof]
+      examples: [ring.primary.eg-integer-polynomials]
+    leads:
+      completion/when-factorisation-lift: The lines $X-2$, $X-7$, $X-57$, $X-182$ come closer and closer to the curve $X^2+1$ at one point over $5$. What do they approach?
+      schemes/what-operatornamespecmathbbz-know-about-primes: The line of primes behaves like a curve, and this surface like a surface over it.
+      dimension-ring/what-one-equation: The chain $(0)\subset(X)\subset(2,X)$ takes one more equation at each step. What does one equation do to a space of primes?
+    note: >-
+      The wrong turn is that the points are the pairs of $p$ and a remainder $a$. Then the curve $X^2+1$ would have no point over $3$, though it crosses every line. The missing point is $(3,X^2+1)$ with a field of nine elements. It is a pair of conjugate roots seen as one point, as with real polynomials and $\pm i$. The list of the points is proved in the example, and the page proves it fibre by fibre, so that the previous page does the work. Over $\{0\}$ the points are those of $\mathbb Q[X]$, and Gauss's lemma finds a generator with whole coefficients. The picture is the centre of the page, with vertical lines over $2$, $3$, $5$ and $7$, the curves $X$, $X-5$, $X-7$ and $X^2+1$, and all meeting points marked. The curves $X-a$ and $X-b$ meet exactly over the primes that divide $a-b$, so $X$ and $X-1$ never meet. For the last lead calculate $2^2+1=5$, $7^2+1=2\cdot5^2$, $57^2+1=2\cdot5^3\cdot13$ and $182^2+1=5^4\cdot53$. Close with x.ring.spec.meeting.
+
+  - id: how-prime-ideals-treat-products
+    question: What does $ab=0$ say about the shape?
+    role: tangent
+    answer: >-
+      That every point is a zero of $a$ or of $b$, so two closed sets fill the space. They may meet, and then the ring is no product. The largest closed pieces that cannot be divided in this way belong to the minimal prime ideals. If the ring has no nilpotent element except $0$, its zero divisors are exactly the elements that are zero on a whole such piece.
+    opening: >-
+      Take the pairs of integers $(a,b)$ with $a\equiv b$ modulo $5$, and add and multiply entry by entry. Then $(5,0)\cdot(0,5)=(0,0)$. So does the ring split into two? The pair $(1,0)$ is not in it.
+    able:
+      - find the minimal prime ideals of $\mathbb Z[X]/(f)$
+      - find the zero divisors of a ring without nilpotent elements from its minimal prime ideals
+      - tell a space of two pieces from one with two parts that meet
+    needs:
+      spectrum/when-does-it-fall-in-two: Two disjoint closed sets that fill the space give a product.
+      spectrum/what-a-ring-map-does-to-points: The points of a quotient form a closed set.
+    helps:
+      spectrum/what-shape-has-z-x: The ring of the opening is made of two curves that meet over $5$.
+    atoms: [ring.spec.chain, ring.primary.spectrum-topology, ring.spec.minimal, ring.nilradical.divisors]
+    shows:
+      proofs: [ring.spec.minimal.proof]
+      refutes: [ring.spec.false-intersection]
+    leads:
+      noetherian/what-replaces-prime-factorisation-for: In $\mathbb Z[X]/(X^2,5X)$ the number $5$ is a zero divisor and not zero on any piece. A finer decomposition sees the hidden point.
+    note: >-
+      The wrong turn is that $ab=0$ cuts the space in two, so that there is an idempotent. It breaks at the point where both are zero. Here $(5,0)+(0,5)=(5,5)$ is not a unit. Then the theorem on minimal prime ideals. The proof is the one of the page on nilpotent elements with a larger set to avoid. If no element outside $P$ killed a power of $a$, there would be a prime ideal inside $P$ without $a$, and $P$ would not be minimal. The condition on nilpotent elements is needed for the converse, as $\mathbb Z[X]/(X^2,5X)$ shows. That a closed set which is not a union of two smaller ones has exactly one point that touches everything in it is part (b) of ring.primary.spectrum-topology, and a line says that it belongs to $\bigcap A$ being prime. The picture has two lines of primes that cross at $5$. Close with x.ring.spec.two-lines, which is the ring of the opening.

@@ -1,0 +1,32 @@
+id: x.ring.spec.meeting.solution
+kind: solution
+cluster: ring-shape
+status: draft
+title: Eliminate X until an integer is left
+gist: Each pair generates an ideal that contains an integer, and modulo its prime divisors one can factor.
+body: |-
+  *The argument*
+
+  *Step 1.* We solve (a). Let $P$ contain both polynomials. Modulo $P$ we have $X^2=-1$, so $2=X^3=-X$ and $X=-2$. Then $5=X^2+1=0$. So $P$ contains $5$ and $X+2$, and $P=(5,X+2)=(5,X-3)$, since this ideal is maximal. Conversely $3^2+1=10$ and $3^3-2=25$ are divisible by $5$, so this ideal contains both polynomials. They meet in one point, and the quotient has $5$ elements.
+
+  *Step 2.* We solve (b). The difference of the two polynomials is $3$. So $P$ contains $3$. Modulo $3$ both are $X^2+1$, which is irreducible, because $-1$ is not a square modulo $3$. So $P=(3,X^2+1)$ is the only common point. The quotient has $9$ elements. There is no integer $a$ with $P=(3,X-a)$.
+
+  *Step 3.* We solve (c). By [[ring.spec.curves-meet]] with $f=X-b$ the common prime ideals are the $(p,X-a)$ with a prime number $p$ that divides $a-b$. The quotient has $p$ elements. The two lines never meet exactly if $a-b=\pm1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.spec.meeting
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We solve (a).
+  title: A square and a cube
+- id: s2
+  output: We solve (b).
+  title: Two squares
+- id: s3
+  output: We solve (c).
+  title: Two lines

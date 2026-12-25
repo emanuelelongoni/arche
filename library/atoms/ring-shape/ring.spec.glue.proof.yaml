@@ -1,0 +1,52 @@
+id: ring.spec.glue.proof
+kind: proof
+cluster: ring-shape
+status: draft
+title: A sum that equals one
+gist: Choose common denominators, write one as a combination of them, and use the same combination for the numerators.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $g_i=f_i^{K}$ with a number $K\ge1$. A prime ideal contains $g_i$ exactly if it contains $f_i$. So no prime ideal contains all $g_i$, and by [[ring.spec.closed]] there are $c_i\in R$ with $\sum_ic_ig_i=1$.
+
+  *Step 2.* We may write $s_i=\frac{b_i}{g_i}$ with $g_i=f_i^K$ such that $b_ig_j=b_jg_i$ for all $i,j$. First write $s_i=\frac{a_i}{f_i^N}$ with one exponent $N\ge1$ for all $i$. That $s_i$ and $s_j$ agree in $R_{f_if_j}$ means that $(f_if_j)^M(a_if_j^N-a_jf_i^N)=0$ for some $M$, by [[ring.localisation.relation]]. There are finitely many pairs, so one $M$ serves all. Put $K=N+M$ and $b_i=a_if_i^M$. Then $s_i=\frac{b_i}{f_i^K}$ and
+  $$b_ig_j-b_jg_i=(f_if_j)^M(a_if_j^N-a_jf_i^N)=0 .$$
+
+  *Step 3.* Choose $c_i$ as in Step 1 for this $K$ and put $s=\sum_ic_ib_i$. Then
+  $$g_js=\sum_ic_ib_ig_j=\sum_ic_ig_ib_j=b_j .$$
+  So $s$ has the image $\frac{b_j}{g_j}=s_j$ in $R_{f_j}$.
+
+  *Step 4.* Let $s$ and $s'$ have the same images, and put $t=s-s'$. Then for each $i$ some power of $f_i$ kills $t$, and one exponent $K\ge1$ serves all $i$. With Step 1 we get $t=\sum_ic_if_i^Kt=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.spec.glue
+requires:
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Two fractions are equal if the cross products agree after multiplication by a denominator.
+- atom: ring.spec.closed
+  capability: apply
+  reason: Elements without a common zero generate the whole ring.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g_i=f_i^{K}$ with a number $K\ge1$.
+  title: One as a combination
+- id: s2
+  output: We may write $s_i=\frac{b_i}{g_i}$ with $g_i=f_i^K$ such that $b_ig_j=b_jg_i$ for all $i,j$.
+  title: Good numerators
+- id: s3
+  output: Choose $c_i$ as in Step 1 for this $K$ and put $s=\sum_ic_ib_i$.
+  title: The element
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Let $s$ and $s'$ have the same images, and put $t=s-s'$.
+  title: Uniqueness
+  after:
+  - s1

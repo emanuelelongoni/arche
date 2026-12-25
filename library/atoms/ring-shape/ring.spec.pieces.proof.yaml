@@ -1,0 +1,41 @@
+id: ring.spec.pieces.proof
+kind: proof
+cluster: ring-shape
+status: draft
+title: One idempotent for each piece
+gist: Open and closed sets correspond to idempotents, and an idempotent splits the ring.
+body: |-
+  *The argument*
+
+  *Step 1.* (a) is equivalent to (b). Two disjoint closed sets with union $\operatorname{Spec}R$ are complements of each other, so each is open and closed. By [[ring.primary.spectrum-topology]] they are $D(e)$ and $D(1-e)$ for exactly one idempotent $e$. Under this correspondence $\varnothing=D(0)$ and $\operatorname{Spec}R=D(1)$. So both sets are nonempty exactly if $e\ne0$ and $e\ne1$.
+
+  *Step 2.* (b) is equivalent to (c). If $e$ is an idempotent other than $0$ and $1$, then $R\cong Re\times R(1-e)$ by [[ring.split.product]]. The factors contain $e\ne0$ and $1-e\ne0$. Conversely the element $(1,0)$ of a product of two nonzero rings is an idempotent other than $(0,0)$ and $(1,1)$.
+
+  *Step 3.* In a domain $e(1-e)=0$ implies $e=0$ or $e=1$. Let $R$ have exactly one maximal ideal $M$. Then each prime ideal lies in $M$. So $M$ belongs to every nonempty closed set, and two disjoint closed sets cannot both be nonempty. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.spec.pieces
+requires:
+- atom: ring.primary.spectrum-topology
+  capability: apply
+  reason: The sets that are open and closed correspond one to one to the idempotents.
+- atom: ring.split.product
+  capability: apply
+  reason: An idempotent makes the ring a product of two rings.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) is equivalent to (b).
+  title: Pieces and idempotents
+- id: s2
+  output: (b) is equivalent to (c).
+  title: Idempotents and products
+- id: s3
+  output: In a domain $e(1-e)=0$ implies $e=0$ or $e=1$.
+  title: The examples
+  after:
+  - s1

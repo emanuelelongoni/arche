@@ -1197,7 +1197,7 @@ A subgroup $S$ whose order is the full power of $p$, and with it every $p$-subgr
 5. **What does the commutator make of a group with small centre?** 15 atoms.
    - *Needs, traced:* [What do the maximal subgroups of a $p$-group meet in?](#p-groups)
 6. **What are the fourteen groups of order sixteen?** 5 atoms.
-   - *Needs, traced:* [Why has a cyclic group one subgroup for each divisor?](#cyclic) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does an isomorphism keep?](#homs) · [Which subgroups does a quotient have?](#homs) · [When do the powers of an element come back?](#order-of-element) · [Which $p$-groups have a cyclic subgroup of index $p$?](#p-groups) · [What does the quaternion group show?](#small-specimens) · [What does a set of elements generate?](#subgroups)
+   - *Needs, traced:* [What does an isomorphism keep?](#homs) · [Which subgroups does a quotient have?](#homs) · [What does a set of elements generate?](#subgroups)
 7. **How large can the automorphism group be?** *(tangent)* 8 atoms.
    - *Needs, traced:* [What are the automorphisms of the smallest groups?](#aut) · [How many invertible matrices are there?](#gl) · [How large must an abelian normal subgroup be?](#nilpotent) · [What do the maximal subgroups of a $p$-group meet in?](#p-groups)
    - *Missing, proof:* Gaschütz: a finite $p$-group of order at least $p^2$ has an outer automorphism of order a power of $p$. `grp.pgroups.outer-automorphism-of-p-power-order` proves the abelian case only.
@@ -1342,7 +1342,7 @@ A permutation of finitely many points falls apart into cycles in one way only, a
 ### Why has the symmetric group on six points one symmetry too many?
 
 1. **When is an automorphism conjugation by a permutation?** 8 atoms.
-   - *Needs, traced:* [What does an automorphism without fixed points force?](#aut) · [What do conjugations contribute?](#aut) · [How is a permutation cut into cycles?](#cycles) · [Which few permutations give all of them?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles) · [What does an isomorphism keep?](#homs)
+   - *Needs, traced:* [How is a permutation cut into cycles?](#cycles) · [Which few permutations give all of them?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles) · [What does an isomorphism keep?](#homs)
 2. **How do six points give six other points?** 8 atoms.
    - *Needs, traced:* [Which normal subgroups has the symmetric group?](#alternating) · [What does an automorphism without fixed points force?](#aut) · [Is every transitive action an action on cosets?](#coset-actions) · [How is a permutation cut into cycles?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles) · [Which groups are sharply transitive on triples?](#multiply) · [When is an automorphism conjugation by a permutation?](#outer-six)
 

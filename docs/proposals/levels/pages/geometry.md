@@ -55,7 +55,7 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Leads to* [What does the twist of a semidirect product do?](groups.md#complements): The affine group is the first group that is put together from two others with a twist.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): A fixed point found by repetition instead of by an equation.
    - *For the writer:* Picture: two triangles with the same net of parallels drawn into them, and one point marked in both. The torsor is met here for the second time in this inquiry: first the points under the shifts, now the frames under the affine group. Tools from elsewhere: bases, and a linear map given on a basis. The opening needs a sentence on why the photograph respects averages: from far away the rays are nearly parallel, and a projection along parallels is an affine map; from near by the map is projective, and that is the subject of `projective`. Problem: x.geo.affine.midpoints.
-4. **What can be measured without a ruler?** 1 atoms.
+4. **What can be measured without a ruler?** **Exists:** `dev.geo.affine.thales.without-a-ruler`. 1 atoms.
    - *Answer:* Shifts in one direction can be compared, and shifts in different directions cannot. Parallel lines carry such a comparison from one line to another. This is the theorem of Thales, and its proof forgets everything that happens along the parallels.
    - *Opening:* Is this street longer than that tower is high? Without a ruler, and without turning anything, the question has no answer. Is the tree five times as high as the stick? That question has one, and the two shadows on the ground tell it.
    - *Afterwards the reader can* say which ratios have a meaning in an affine space

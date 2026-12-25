@@ -1,0 +1,37 @@
+# The mathematics that the reading states in its own prose and that no atom holds. The certificates are still to be written.
+- id: m1
+  place: The opening, "Right on average, and still foolish"
+  claim: For four different numbers drawn at random from 1..N with the average A, 2A-1 has the mean N and the variance (N+1)(N-4)/12.
+    For N = 40 it is less than the largest number in 0.17486... of the draws.
+  lean:
+    path: lean/Arche/Developments/LargestTicket/Claim1.lean
+    declaration: Arche.Developments.LargestTicket.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Which tickets still matter?"'
+  claim: For the largest number M of four different numbers from 1..N, 5M/4 - 1 has the mean N and the variance (N+1)(N-4)/24.
+    For n numbers, (n+1)M/n - 1 has the variance (N+1)(N-n)/(n(n+2)).
+  lean:
+    path: lean/Arche/Developments/LargestTicket/Claim2.lean
+    declaration: Arche.Developments.LargestTicket.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Must one be right on average?"'
+  claim: For four numbers the mean of (6M/5 - 1 - N)^2 is smaller than the mean of (5M/4 - 1 - N)^2 exactly for N >= 9 among
+    all N >= 4; for N = 40 the values are 59.368 and 61.5.
+  lean:
+    path: lean/Arche/Developments/LargestTicket/Claim3.lean
+    declaration: Arche.Developments.LargestTicket.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Is there a limit?"'
+  claim: For positive differentiable chances p_t(x) on a finite set with sum 1 and a function S with sum S(x)p_t(x) = t,
+    the variance of S times the sum of p_t'(x)^2/p_t(x) is at least 1.
+  lean:
+    path: lean/Arche/Developments/LargestTicket/Claim4.lean
+    declaration: Arche.Developments.LargestTicket.Claim4.certificate
+    scope: To be written.
+    status: open

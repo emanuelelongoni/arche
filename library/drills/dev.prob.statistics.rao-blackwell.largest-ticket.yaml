@@ -1,0 +1,176 @@
+owner: dev.prob.statistics.rao-blackwell.largest-ticket
+piles:
+- name: average
+  title: Keep what matters, average the rest
+  show: 3
+  place: before "Is there a limit?"
+  note: '*Can you produce it yourself?* A summary is sufficient if somebody who knows only the summary could draw the rest
+    of the data at random, without knowing the parameter.'
+  items:
+  - id: dev.prob.statistics.rao-blackwell.largest-ticket/which-is-sufficient
+    marks: {purpose: recognise-sufficient, capability: recognise, about: [prob.statistics.sufficient], needs: [], world: coins
+        and boxes, load: 2, belief: The largest number is always sufficient for a box.}
+    form: choice
+    many: true
+    question: Which summaries are sufficient for the unknown parameter?
+    options:
+    - The number of heads in five independent tosses of a coin that shows heads with the unknown chance $\theta$, where
+      $0 < \theta < 1$.
+    - The largest of four tickets, drawn without putting any back from a box with the numbers from $A + 1$ to $A + 10$,
+      where the integer $A \ge 0$ is unknown.
+    - The smallest and the largest of these four tickets, both together.
+    - The first three results of the five tosses.
+    notes:
+    - ''
+    - Suppose that the largest ticket is $30$. Can the smallest be $2$?
+    - ''
+    - Could you produce the last two results without knowing $\theta$?
+    answer:
+    - 0
+    - 2
+    explanation: 'Given $k$ heads in five tosses, each order has the same chance, whatever $\theta$ is. If the box holds
+      the numbers from $A + 1$ to $A + 10$, then given the smallest and the largest ticket the other two are random numbers
+      between them. But the smallest ticket also says something: with the largest ticket alone, the law of the rest depends
+      on $A$, since no ticket can lie below $A + 1$. And the first three tosses say nothing about the last two, whose law
+      depends on $\theta$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LargestTicket.lean
+      declaration: Arche.Drills.Items.LargestTicket.which_is_sufficient
+      scope: To be written.
+  - id: dev.prob.statistics.rao-blackwell.largest-ticket/improve-by-averaging
+    marks: {purpose: average-an-estimator, capability: apply, about: [prob.statistics.rao-blackwell], needs: [], world: five
+        tosses, load: 2, belief: The best estimate of $\theta^2$ is the square of the share of heads.}
+    form: numbers
+    question: A coin shows heads with the unknown chance $\theta$. It is tossed five times, independently, and shows heads
+      three times. The rules below use only the first tosses. Average each of them over all orders of the three heads and
+      two tails. What do the averaged rules say?
+    rows:
+    - $1$ if the first toss is heads, otherwise $0$
+    - $1$ if the first two tosses are both heads, otherwise $0$
+    - $1$ if the first three tosses are all heads, otherwise $0$
+    answer:
+    - 3/5
+    - 3/10
+    - 1/10
+    explanation: Of the ten orders, six have heads at the first place, three have heads at the first two places, and one
+      has heads at the first three places. The three rules are unbiased for $\theta$, $\theta^2$ and $\theta^3$, so the
+      averaged ones are too.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LargestTicket.lean
+      declaration: Arche.Drills.Items.LargestTicket.improve_by_averaging
+      scope: To be written.
+  - id: dev.prob.statistics.rao-blackwell.largest-ticket/variance-plus-bias
+    marks: {purpose: split-the-error, capability: apply, about: [prob.statistics.model], needs: [], world: three rules,
+      load: 1, belief: Only the variance counts.}
+    form: numbers
+    question: A rule for an unknown number $\theta$ is judged for one value of $\theta$. What is the mean of its squared
+      error?
+    rows:
+    - The rule is unbiased and has the variance $9$.
+    - The rule has the variance $4$, and its mean is $\theta - 2$.
+    - One takes the average of four independent results, each with the mean $\theta$ and the variance $16$, and adds $1$.
+    answer:
+    - '9'
+    - '8'
+    - '5'
+    explanation: 'It is the variance plus the square of the bias: $9 + 0$, then $4 + 2^2$. In the third case the average
+      of the four results has the variance $\frac{16}{4} = 4$, and the bias is $1$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LargestTicket.lean
+      declaration: Arche.Drills.Items.LargestTicket.variance_plus_bias
+      scope: To be written.
+- name: limit
+  title: How much does one observation contain?
+  show: 3
+  place: before "The tickets do not obey"
+  note: '*Differentiate the chance, and divide by it.* The information is the mean of the square of this quotient. First
+    check that no possible observation becomes impossible when the parameter changes a little.'
+  items:
+  - id: dev.prob.statistics.rao-blackwell.largest-ticket/information-of-reports
+    marks: {purpose: find-information, capability: apply, about: [prob.statistics.cramer-rao], needs: [], world: reports
+        on a coin, load: 3, belief: A report on two tosses always contains twice the information of one toss.}
+    form: numbers
+    question: A coin shows heads with the chance $\theta$, and the tosses are independent. Find the information about $\theta$
+      in each report, for $\theta = \frac12$.
+    rows:
+    - the result of one toss
+    - the results of ten tosses
+    - two tosses were made, and one hears only whether both were heads
+    - one tosses until heads comes for the first time, and reports the number of tosses
+    answer:
+    - '4'
+    - '40'
+    - 16/3
+    - '8'
+    explanation: One toss has the information $\frac{1}{\theta(1-\theta)} = 4$, and ten have ten times as much. For the
+      third report the two chances are $\theta^2$ and $1 - \theta^2$. The scores are $\frac{2}{\theta} = 4$ and $-\frac{2\theta}{1-\theta^2}
+      = -\frac43$, and $\frac14 \cdot 16 + \frac34 \cdot \frac{16}{9} = \frac{16}{3}$. This is less than $8$, the information
+      of both results. In the last case the number of tosses $k$ has the chance $(1-\theta)^{k-1}\theta$ and the score $\frac1\theta
+      - \frac{k-1}{1-\theta}$. For $\theta = \frac12$ it is $4 - 2k$, and as $k$ has the mean $2$ and the variance $2$,
+      the mean of the square is $4 \cdot 2 = 8$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LargestTicket.lean
+      declaration: Arche.Drills.Items.LargestTicket.information_of_reports
+      scope: To be written.
+  - id: dev.prob.statistics.rao-blackwell.largest-ticket/does-the-limit-apply
+    marks: {purpose: check-the-conditions, capability: explain, about: [prob.statistics.cramer-rao, prob.statistics.false-rate],
+      needs: [], world: four models, load: 2, belief: The bound holds for every model with a parameter.}
+    form: choice
+    many: true
+    question: For which models does the theorem with $\operatorname{Var}(S) \ge \frac{1}{I(\theta)}$ apply, for unbiased
+      estimators whose square has a finite mean for all $\theta$?
+    options:
+    - One counts the heads in seven independent tosses of a coin with the chance $\theta$ for heads, $0 < \theta < 1$.
+    - One observes a number that is spread evenly from $\theta$ to $\theta + 1$, where $\theta$ is real.
+    - One draws a ticket from a box with the numbers from $1$ to $N$, where $N$ is a positive integer.
+    - A die shows six with the chance $\theta$ and each other number with the chance $\frac{1-\theta}{5}$, where $0 < \theta
+      < 1$.
+    notes:
+    - ''
+    - Which numbers can be observed for $\theta = 0$, and which for $\theta = 0.1$?
+    - What would the derivative for $N$ be?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: In the first and the last model every possible observation stays possible for all parameters, there are
+      finitely many of them, and the chances are polynomials in $\theta$. In the second model the possible numbers depend
+      on $\theta$. In the third one there is no derivative for $N$, since $N$ runs through whole numbers, and the possible
+      numbers depend on $N$ as well.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LargestTicket.lean
+      declaration: Arche.Drills.Items.LargestTicket.does_the_limit_apply
+      scope: To be written.
+  - id: dev.prob.statistics.rao-blackwell.largest-ticket/what-the-limit-says
+    marks: {purpose: read-the-bound, capability: explain, about: [prob.statistics.cramer-rao, prob.statistics.false-unbiased],
+      needs: [], world: a best rule, load: 2, belief: An estimator that reaches the bound is the best of all rules.}
+    form: choice
+    many: true
+    question: Let $0 < I(\theta) < \infty$, and let the assumptions of the theorem hold. An unbiased estimator has exactly
+      the variance $\frac{1}{I(\theta)}$ for all $\theta$. What follows?
+    options:
+    - No unbiased estimator from the same data has a smaller variance.
+    - No estimator from the same data has a smaller mean squared error, for any $\theta$.
+    - With a second independent observation of the same kind one cannot do better than this variance.
+    - For each draw this estimator is at least as near to $\theta$ as every other unbiased one.
+    notes:
+    - ''
+    - What does the theorem say about rules with a bias?
+    - What happens to the information?
+    - Is a statement about a mean a statement about each case?
+    answer:
+    - 0
+    explanation: 'By the theorem no unbiased estimator has a smaller variance. A rule with a bias may have a smaller mean
+      squared error: the constant rule $5$ makes no error if $\theta = 5$, and it does not even look at the data. A second
+      independent observation doubles the information, so for two observations the limit is smaller. And the theorem compares
+      means of squares. It says nothing about a single draw.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LargestTicket.lean
+      declaration: Arche.Drills.Items.LargestTicket.what_the_limit_says
+      scope: To be written.

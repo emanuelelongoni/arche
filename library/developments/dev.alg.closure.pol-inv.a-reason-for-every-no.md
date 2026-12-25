@@ -83,7 +83,7 @@ Here $|A|$ is the number of elements of $A$, and a *projection* returns one of i
 What had you counted as a reason? Is the order among them, or something with more places?
 :::
 
-So [operations and relations][^table] are in the same position as people and languages, or as laws and algebras. An operation fits a relation if it preserves it. On a finite set that is not empty, the sets of operations that contain the projections and are closed under composing are answered by sets of relations. The theorem goes back to Geiger and to Bodnarčuk, Kalužnin, Kotov and Romov, around 1969.
+So [operations and relations][^table] are in the same position as people and languages, or as laws and algebras. An operation fits a relation if it preserves it. On a finite set that is not empty, the sets of operations that contain the projections and are closed under composing are answered by sets of relations. The theorem is due to [Geiger](https://doi.org/10.2140/pjm.1968.27.95) (1968) and to [Bodnarčuk, Kalužnin, Kotov and Romov](https://doi.org/10.1007/BF01070906) (1969).
 
 [^table]: From a table of what fits what one gets two maps, and going there and back is a closure. [More about such tables](/read/dev.alg.closure.from-relation.who-speaks-what).
 
@@ -107,7 +107,7 @@ If two maps move only finitely many numbers, then so does one after the other. B
 Let $g$ send each of the numbers $a_1, \dots, a_k$ to the next one, and leave all others where they are. It moves only finitely many numbers. So it preserves the relation, and $(g(a_1), \dots, g(a_k)) = (a_1 + 1, \dots, a_k + 1)$ belongs to it.
 :::
 
-A relation looks through a window with $k$ places. Through each such window the map $a \mapsto a + 1$ looks like one that can be built. Only all windows together show that it cannot.
+A relation looks through a window with $k$ places. Through each such window the map $a \mapsto a + 1$ looks like one that can be built. Finitely many windows never show that it cannot. It takes infinitely many.
 
 ::drills infinite
 

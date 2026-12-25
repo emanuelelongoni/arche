@@ -1,0 +1,1 @@
+-- Certificates of lane n6 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n6` writes the imports.

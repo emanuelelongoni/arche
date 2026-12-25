@@ -2302,3 +2302,17 @@ import Arche.Lessons.Index.First_w9
 import Arche.Lessons.Index.First_l1
 import Arche.Lessons.Index.First_l2
 import Arche.Lessons.Index.First_g1
+import Arche.Lessons.Index.Next_n1
+import Arche.Lessons.Index.Next_n2
+import Arche.Lessons.Index.Next_n3
+import Arche.Lessons.Index.Next_n4
+import Arche.Lessons.Index.Next_n5
+import Arche.Lessons.Index.Next_n6
+import Arche.Lessons.Index.Next_n7
+import Arche.Lessons.Index.Next_n8
+import Arche.Lessons.Index.Next_n9
+import Arche.Lessons.Index.Next_n10
+import Arche.Lessons.Index.Next_n11
+import Arche.Lessons.Index.Next_n12
+import Arche.Lessons.Index.Next_n13
+import Arche.Lessons.Index.Next_n14

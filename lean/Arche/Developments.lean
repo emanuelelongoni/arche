@@ -1592,6 +1592,16 @@ import Arche.Developments.DoublingForEver.Claim9
 import Arche.Developments.DoublingForEver.Claim10
 import Arche.Developments.DoublingForEver.Claim11
 import Arche.Developments.DoublingForEver.Claim12
+import Arche.Developments.TwoCameras.Claim1
+import Arche.Developments.TwoCameras.Claim2
+import Arche.Developments.TwoCameras.Claim3
+import Arche.Developments.TwoCameras.Claim4
+import Arche.Developments.TwoCameras.Claim5
+import Arche.Developments.TwoCameras.Claim6
+import Arche.Developments.TwoCameras.Claim7
+import Arche.Developments.TwoCameras.Claim8
+import Arche.Developments.TwoCameras.Claim9
+import Arche.Developments.TwoCameras.Claim10
 import Arche.Developments.ComputerMisses.Claim1
 import Arche.Developments.ComputerMisses.Claim2
 import Arche.Developments.ComputerMisses.Claim3

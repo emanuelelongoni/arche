@@ -1,0 +1,207 @@
+owner: dev.ana.deriv.mean-value.two-cameras
+piles:
+- name: rules
+  title: At one point
+  show: 4
+  place: after "are zeros more than once"
+  note: '*Go back to the definition.* A slope belongs to a function and to a point, so ask each time: which function, and
+    at which point? And a small error is not enough. Ask what it is compared with, and look at steps to both sides.'
+  items:
+  - id: dev.ana.deriv.mean-value.two-cameras/small-with-the-step
+    marks: {purpose: small-compared-with-the-step, capability: recognise, about: [ana.deriv.derivative], needs: [], world: numbers,
+      load: 2, belief: Whatever goes to zero is small enough.}
+    form: choice
+    many: true
+    question: Which of these errors $r(h)$ are small compared with $h$, that is, $\frac{r(h)}h \to 0$ if $h \to 0$, $h \ne
+      0$?
+    options:
+    - $h^2$
+    - $\dfrac h{1000}$
+    - $h\sqrt{|h|}$
+    - $h^2\sin\dfrac1{h^2}$
+    notes:
+    - ''
+    - Divide by $h$.
+    - ''
+    - The sine lies between $-1$ and $1$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Divide by $h$. The first gives $h$, the third has the size $\sqrt{|h|}$, and the fourth has at most the
+      size $|h|$. All these go to $0$. The second gives $\frac1{1000}$ for every $h$. It is small, but it does not become
+      small compared with the step.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoCameras.lean
+      declaration: Arche.Drills.Items.TwoCameras.small_with_the_step
+      scope: 'The first, the third and the fourth error are small compared with h, the second is not. For every h other
+        than 0 the quotients are computed: h, 1/1000, a number of the size sqrt|h|, and a number of at most the size |h|.'
+  - id: dev.ana.deriv.mean-value.two-cameras/which-slopes
+    marks: {purpose: take-the-slope-at-the-right-place, capability: apply, about: [ana.deriv.chain, ana.deriv.inverse],
+      needs: [], world: numbers, load: 3, belief: In the chain rule both slopes are taken at the same point.}
+    form: numbers
+    question: Two functions have slopes everywhere, $f$ takes no value twice, and $f(1) = 1$, $f'(1) = 1$, $f(2) = 5$, $f'(2)
+      = \frac13$, $g(1) = 2$, $g'(1) = 6$. Give these slopes.
+    rows:
+    - $f(x)\,g(x)$ at $1$
+    - $f(g(x))$ at $1$
+    - $f^{-1}$ at $5$
+    answer:
+    - 8
+    - 2
+    - 3
+    explanation: 'The product: $f''(1)g(1) + f(1)g''(1) = 2 + 6 = 8$. For $f(g(x))$ the function $f$ starts at $g(1) = 2$,
+      so its slope there counts: $f''(2) \cdot g''(1) = \frac13 \cdot 6 = 2$. The inverse of $f$ leads from $5$ back to
+      $2$, and the slope is the reciprocal of $f''(2) = \frac13$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoCameras.lean
+      declaration: Arche.Drills.Items.TwoCameras.which_slopes
+      scope: For all functions f and g with the values of the drill that have slopes everywhere, f taking no value twice,
+        the three slopes are 8, 2 and 3, and such functions exist. The inverse may be any function that leads each value
+        of f back.
+  - id: dev.ana.deriv.mean-value.two-cameras/slope-at-zero
+    marks: {purpose: is-there-a-slope, capability: recognise, about: [ana.deriv.derivative], needs: [], world: numbers,
+      load: 3, belief: 'Where a function has a slope, it must be smooth all around.'}
+    form: choice
+    many: true
+    question: Which of these functions have a slope at the point $0$?
+    options:
+    - $x|x|$
+    - $|x|$
+    - $\sqrt[3]x$
+    - $x^2$ if $x$ is a fraction of whole numbers, and $0$ if not
+    notes:
+    - ''
+    - Go to $0$ from the left and from the right.
+    - How large is $\frac{\sqrt[3]h}h$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: For $x|x|$ the quotient $\frac{f(h)}h$ is $|h|$ and goes to $0$. For the last function it is $h$ or $0$,
+      and goes to $0$ as well, although the function jumps at every other point. For $|x|$ the quotient is $1$ on the right
+      and $-1$ on the left. For the cube root it grows beyond every bound.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoCameras.lean
+      declaration: Arche.Drills.Items.TwoCameras.slope_at_zero
+      scope: The first and the last function have the slope 0 at 0, the second and the third have none. The quotients of
+        the explanation are computed, that of the cube root goes to plus infinity, and the last function is continuous at
+        0 and at no other point.
+  - id: dev.ana.deriv.mean-value.two-cameras/comes-back
+    marks: {purpose: when-may-one-divide, capability: explain, about: [ana.deriv.chain], needs: [], world: numbers, load: 3,
+      belief: A slope at a point says nothing about the values near by.}
+    form: yesno
+    question: A function $g$ has a slope at $0$, and this slope is not $0$. Is $g(h) \ne g(0)$ for all $h \ne 0$ that are
+      close enough to $0$?
+    answer: true
+    explanation: We have $\frac{g(h) - g(0)}h \to c$ with $c \ne 0$. So for small $h \ne 0$ this quotient is closer to $c$
+      than $0$ is, and it is not $0$. If a function has a slope at a point and comes back to its value there as near to
+      the point as one likes, this slope is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoCameras.lean
+      declaration: Arche.Drills.Items.TwoCameras.comes_back
+      scope: The answer is yes, for a function on any set of real numbers, so also on an interval that begins at 0. For
+        small h other than 0 the quotient is closer to c than 0 is, so it is not 0. If a function has a slope at any point
+        and comes back to its value there as near to the point as one likes, this slope is 0.
+- name: road
+  title: On a whole interval
+  show: 4
+  place: after "wherever the point may be"
+  note: '*Which function shall come back?* The theorems speak about one function on one interval, so choose both. Then go
+    through the conditions, one after the other. If a condition fails, look for a function that uses the freedom.'
+  items:
+  - id: dev.ana.deriv.mean-value.two-cameras/how-many-zeros
+    marks: {purpose: count-zeros-with-slopes, capability: apply, about: [ana.deriv.rolle], needs: [], world: numbers, load: 2,
+      belief: A function has as many zeros as its derivative.}
+    form: numbers
+    question: A function on the real line has a slope everywhere, and so has its slope $f'$, whose slope is written $f''$.
+      How many zeros can $f$ have at most, if one knows the following?
+    rows:
+    - $f'$ is $0$ at exactly two points
+    - $f''$ is $0$ nowhere
+    answer:
+    - 3
+    - 2
+    explanation: Between two neighbouring zeros of $f$ there is a zero of $f'$. So $f$ has at most one zero more than $f'$.
+      In the first case this is $3$, and $x^3 - 3x$ has three. In the second $f'$ has at most one zero, so $f$ has at most
+      two, like $x^2 - 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoCameras.lean
+      declaration: Arche.Drills.Items.TwoCameras.how_many_zeros
+      scope: The largest possible numbers of zeros are 3 and 2, for all functions with two slopes everywhere; infinitely
+        many zeros are excluded too. Between two zeros of f there is a zero of f', and f has at most one zero more than
+        f'. The two examples have three and two zeros.
+  - id: dev.ana.deriv.mean-value.two-cameras/two-runners
+    marks: {purpose: compare-two-motions, capability: apply, about: [ana.deriv.rolle, ana.deriv.mean-value], needs: [],
+      world: motions, load: 2, belief: The theorem speaks only about a comparison with constant speed.}
+    form: yesno
+    question: Two runners start at the same moment from the same line and reach the finish at the same moment. Each has
+      a speed at every moment. Must there be a moment on the way at which both have the same speed?
+    answer: true
+    explanation: The lead of the first runner over the second is $0$ at the start and at the finish. It has a slope at every
+      moment, the difference of the two speeds. Between the start and the finish there is a moment at which this slope is
+      $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoCameras.lean
+      declaration: Arche.Drills.Items.TwoCameras.two_runners
+      scope: The answer is yes, for any two motions that are continuous from the start to the finish and have a speed at
+        every moment between, with the same place at the start and at the finish. The lead is 0 at both ends, its slope
+        is the difference of the speeds, and this is 0 at some moment between.
+  - id: dev.ana.deriv.mean-value.two-cameras/what-can-be-spared
+    marks: {purpose: which-condition-is-needed, capability: recognise, about: [ana.deriv.rolle], needs: [], world: numbers,
+      load: 3, belief: The slope must be continuous.}
+    form: choice
+    many: true
+    question: A function on the numbers from $-1$ to $1$ has the same value at $-1$ and at $1$. In which cases is it certain
+      that its slope is $0$ at some point between them?
+    options:
+    - It is continuous, and has a slope at every point inside except $0$.
+    - It is continuous, and has a slope at every point inside, but none at the ends.
+    - It has a slope at every point inside, but it is not continuous at the ends.
+    - It has a slope at every point, and nobody knows whether this slope changes continuously.
+    notes:
+    - Try $|x|$.
+    - ''
+    - It may jump at the ends.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: It is enough that the function is continuous on the whole interval and has a slope at every point inside.
+      Slopes at the ends are not needed, and the slope need not be continuous. In the first case take $|x|$. In the third
+      take $f(x) = x$ inside and the value $0$ at both ends.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoCameras.lean
+      declaration: Arche.Drills.Items.TwoCameras.what_can_be_spared
+      scope: A point with the slope 0 is certain in the second and the fourth case. In the first |x| refutes it, in the
+        third the function x with the value 0 at both ends. Continuous on the whole interval with a slope at every point
+        inside is enough. The second case occurs, by sqrt(1 - x^2), and there is a function with equal values at the ends
+        and a slope everywhere whose slope is not continuous.
+  - id: dev.ana.deriv.mean-value.two-cameras/how-far-in-five
+    marks: {purpose: bound-the-change, capability: apply, about: [ana.deriv.mean-value], needs: [], world: numbers, load: 1,
+      belief: To know a change one must know the slope at every point.}
+    form: numbers
+    question: A function has a slope at every point, and no slope is smaller than $-1$ or larger than $2$. We know $f(0)
+      = 3$. What are the smallest and the largest value that $f(5)$ can have?
+    rows:
+    - smallest possible $f(5)$
+    - largest possible $f(5)$
+    answer:
+    - -2
+    - 13
+    explanation: The average slope from $0$ to $5$ is a slope somewhere, so it is at least $-1$ and at most $2$. So $f(5)
+      - 3$ is at least $-5$ and at most $10$. The straight lines $3 - x$ and $3 + 2x$ reach the two bounds.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoCameras.lean
+      declaration: Arche.Drills.Items.TwoCameras.how_far_in_five
+      scope: The smallest possible f(5) is -2 and the largest is 13, where the slopes -1 and 2 themselves are allowed. The
+        average slope from 0 to 5 is a slope at some point between, so f(5) - f(0) lies between -5 and 10. The lines 3 -
+        x and 3 + 2x reach the bounds.

@@ -90,7 +90,7 @@ $h = x + iy$ gives $A(h) = xA(1) + yA(i)$. What do $x$ and $y$ look like, writte
 +++
 1. $x = \frac{h + \bar h}2$ and $y = \frac{h - \bar h}{2i}$. Put this into $xA(1) + yA(i)$ and collect. As $\frac1i = -i$, this gives
 
-$$a = \tfrac12\bigl(A(1) - iA(i)\bigr), \quad b = \tfrac12\bigl(A(1) + iA(i)\bigr) .$$
+$$\begin{aligned}a &= \tfrac12\bigl(A(1) - iA(i)\bigr) ,\\ b &= \tfrac12\bigl(A(1) + iA(i)\bigr) .\end{aligned}$$
 
 2. If $A(h) = ah + b\bar h$ for all $h$, then $A(1) = a + b$ and $-iA(i) = a - b$. Add and subtract: $a$ and $b$ are the numbers above.
 3. $A(ih) = iah - ib\bar h$ and $iA(h) = iah + ib\bar h$. For $h = 1$ these agree only if $b = 0$. And if $b = 0$, they agree for all $h$.

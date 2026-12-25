@@ -1,0 +1,31 @@
+id: ring.circle.cut
+kind: statement
+cluster: ring-circle
+status: draft
+title: Cut the circle, and factorisation becomes unique
+gist: If one admits a denominator that vanishes somewhere on the circle, every ideal gets one generator, and other
+  denominators do not help.
+body: |-
+  Let $T$ be the ring of real trigonometric polynomials [[ring.circle.ring]], and let $f\ne0$ be in $T$. Let $T[1/f]$ be the ring of all fractions $g/f^k$ with $g\in T$ and $k\ge0$. The following are equivalent.
+
+  (a) $f$ has a zero on the circle.
+
+  (b) Every ideal of $T[1/f]$ has one generator.
+
+  (c) $T[1/f]$ has unique factorisation.
+
+  For $f=1-\sin t$ and $s=\dfrac{\cos t}{1-\sin t}$ the ring $T[1/f]$ consists of all fractions $\dfrac{p(s)}{(1+s^2)^k}$ with a real polynomial $p$ and $k\ge0$. This $s$ is the coordinate that one gets by projecting the circle from the point $(0,1)$ to the line $y=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.circle.ring
+  capability: read
+  reason: The ring is defined there.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Fractions with powers of one element as denominators.
+- atom: ring.content.unique
+  capability: read
+  reason: The claim is about unique factorisation.

@@ -420,7 +420,7 @@ Ideals, units and the way primes behave.
    - *Needs, traced:* [How can every number be given a name in whole numbers?](#approximations) · [When does it repeat?](#continued) · [What are the integers of a field?](#ideals) · [What does volume force?](geometry.md#lattice-points)
 5. **Which properties of a ring let ideals factor where numbers do not?** *(bridge)* 5 atoms.
    - *Needs, traced:* [Which rings have this property?](rings.md#dedekind)
-   - Joins: [What does it take for factorisation to be unique, and what can be done when it is not?](rings.md#unique-factorisation) · [When is every ideal a product of primes?](rings.md#dedekind) · [Which numbers are whole in a larger field?](#whole-numbers)
+   - Joins: [When is there only one way to factor, and what is missing when there are several?](rings.md#unique-factorisation) · [When is every ideal a product of primes?](rings.md#dedekind) · [Which numbers are whole in a larger field?](#whole-numbers)
    - *For the writer:* The same theorem twice: for quadratic fields by the norm of an ideal, and for every Dedekind domain. The page asks which of the three conditions the norm hides. The class group is what is lost on the way back to numbers.
 
 <a id="cyclotomic"></a>

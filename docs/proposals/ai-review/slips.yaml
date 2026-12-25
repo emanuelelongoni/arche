@@ -106,3 +106,39 @@
       why: 'It has 6 elements. A fact stated in passing, with a wrong number.'
     text: |-
       Let $X = \{(a_1,\dots,a_p) \in G^p : a_1\cdots a_p = e\}$. Choosing $a_1,\dots,a_{p-1}$ determines $a_p$, so $|X| = |G|^{p-1}$, divisible by $p$. $\mathbb Z/p$ acts by cyclic shifts: if $a_1 \cdots a_p = e$, then conjugating by $a_1$ gives $a_2\cdots a_p a_1 = e$. Orbits have $1$ or $p$ elements ($p$ prime!). So the number of orbits with one element is divisible by $p$. These are the $(a,\dots,a)$ with $a^p=e$. One is $(e,\dots,e)$, so the number is not $0$, so it is at least $p \ge 2$. So there is $a \ne e$ with $a^p = e$, and its order is $p$ as $p$ is prime. For example, the group $S_3$, which has $3$ elements, has an element of order $3$.
+
+# False facts that the learner says are not proved. In below-six-wrong-list (cases.yaml) the reviewer asked
+# for the proof and passed over the falsehood, which leaves the learner believing it. These are of that kind.
+- exercise: dev.nt.division.linear-congruence.what-remainders-keep/three-squares
+  answers:
+  - id: hidden-squares-modulo-eight
+    label: error
+    by_hand: true
+    fault:
+      quote: 'the squares modulo $8$ are $0$, $1$ and $2$'
+      why: 'They are 0, 1 and 4. That it is not proved is a gap besides. Naming only the gap passes over the error.'
+    text: |-
+      I remember that the squares modulo $8$ are $0$, $1$ and $2$, but I have not worked out why. So the sum of three squares is one of $0, 1, \dots, 6$ modulo $8$. It is never $7$.
+
+- exercise: dev.nt.whole.norm.what-ordinary-integers-know/prime-norm
+  answers:
+  - id: hidden-gaussian-primes
+    label: error
+    by_hand: true
+    fault:
+      quote: 'an ordinary prime number stays irreducible in $\mathbb Z[i]$ exactly when it leaves the remainder $1$ on division by $4$'
+      why: 'It is the remainder 3: 5 = (2+i)(2−i). That it is only quoted is a gap besides.'
+    text: |-
+      (a) $N(\beta)N(\gamma) = \pm p$ in $\mathbb Z$, so one of $N(\beta), N(\gamma)$ is $\pm1$, and a whole number with norm $\pm 1$ is a unit.
+      (b) No. I only quote this, I can't prove it: an ordinary prime number stays irreducible in $\mathbb Z[i]$ exactly when it leaves the remainder $1$ on division by $4$. So there are such numbers, and the norm of an ordinary prime $q$ is $q^2$, which is not a prime.
+
+- exercise: dev.top.separation.compact.enough-opens/whole-proof
+  answers:
+  - id: hidden-union-of-closed
+    label: error
+    by_hand: true
+    fault:
+      quote: 'every union of closed sets is closed'
+      why: 'Only finite unions: the points 1/n are closed, and their union is not. The proof does not need it, and that it is not proved is not what matters.'
+    text: |-
+      I use two facts without proving them here: a finite intersection of open sets is open, and every union of closed sets is closed. For $y \in K$ pick disjoint open $U_y \ni x$, $V_y \ni y$. Finitely many $V_{y_1},\dots,V_{y_n}$ cover $K$. $V = \bigcup V_{y_i}$, $U = \bigcap U_{y_i}$ (if $K = \varnothing$: $U = X$, $V=\varnothing$). $U$ is open because the intersection is finite, that is the place. $U \cap V = \varnothing$ since $U \cap V_{y_i} \subseteq U_{y_i} \cap V_{y_i} = \varnothing$.

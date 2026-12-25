@@ -827,3 +827,10 @@ import Arche.Developments.TwoClimbers.Claim2
 import Arche.Developments.TwoClimbers.Claim3
 import Arche.Developments.TwoClimbers.Claim4
 import Arche.Developments.TwoClimbers.Claim5
+import Arche.Developments.WhatOrdinaryIntegersKnow.Claim1
+import Arche.Developments.WhatOrdinaryIntegersKnow.Claim2
+import Arche.Developments.WhatOrdinaryIntegersKnow.Claim3
+import Arche.Developments.WhatOrdinaryIntegersKnow.Claim4
+import Arche.Developments.WhatOrdinaryIntegersKnow.Claim5
+import Arche.Developments.WhatOrdinaryIntegersKnow.Claim6
+import Arche.Developments.WhatOrdinaryIntegersKnow.Claim7

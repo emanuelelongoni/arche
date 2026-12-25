@@ -83,12 +83,28 @@ Opus 5.6, which wrote the answers, read every objection that the program could n
 - **Two objections can be argued.** The exercise on trees says "write the count of the pieces out in full", and a proof by another route was objected to because it does not.
 - **Not measured:** the new rules without the text on `cases.yaml`.
 
-## Changed since, and not measured yet
+## With the red pen, 25 December 2026
 
-Later on 25 December the rules were changed again. A review is now shown as red marks on the answer, so the notes are to be short, as in a margin, and slips of the pen are mended without being held against the answer. The risk is that an error is taken for a slip: `slips.yaml` has three errors that look like slips, and `cases.yaml` has "C₂ is a group of order 4". No model has been run on these rules. To measure them:
+A review is now shown as red marks on the answer, so the notes are short, as in a margin, and slips of the pen are mended without being held against the answer. All 111 answers were reviewed twice with rules for that: 222 reviews, 1.23 dollars, 0.55 cents each, with the instructions cached.
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| Faults missed, of 67 | 0 | 1 |
+| Sound answers objected to, of 44 | 0 | 0 |
+| Slips mended, of 11 | 11 | 11 |
+
+The program's count is too kind to run 1. In both runs the same answer went wrong, the one from real study that says "exactly two groups of order 4, namely C₂ and C₂ × C₂":
+
+- In run 1 the false fact was passed over. The two gaps beside it were named, so the program did not count a miss.
+- In run 2 it was mended as a slip, the gaps were not mentioned, and the reader would have been told that no fault was found.
+
+Opus 5.6 read all other faults that the program could not place, and all that had another label: they name the fault we put in.
+
+**Changed after that, and not measured yet.** Stated facts, examples and numbers are to be checked one by one; a false fact is an error unless the answer itself has the right form; slips take the place of no other remark. Whatever the model does, a slip that is mended in the mathematics is shown with the question whether it was only a slip. Three new errors of this kind are in `slips.yaml`. The change was made because of one answer, so that answer can no longer show that it helps elsewhere; those three can.
 
 ```sh
 node scripts/eval-review.mjs --go --set all --runs 2
+node scripts/eval-review.mjs --go --only below-six-wrong-list --runs 10
 ```
 
 ## What such a set can and cannot show

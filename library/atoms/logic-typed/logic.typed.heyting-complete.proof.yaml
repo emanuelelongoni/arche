@@ -1,0 +1,50 @@
+id: logic.typed.heyting-complete.proof
+kind: proof
+cluster: logic-typed
+status: draft
+title: The formulas themselves form an algebra
+gist: Each rule respects the order, and the classes of formulas under mutual deduction are a Heyting algebra in
+  which only provable formulas have the value one.
+body: |-
+  *Step 1.* Statement (a) holds. Let $g$ be the greatest lower bound of the values of the assumptions, with $g=1$ if there are none. We go through the rules. For assumptions and $\land$ the claim is clear. If $g\land v(A)\le v(B)$, then $g\le v(A)\to v(B)$, which is the value of $A\to B$. Conversely, if $g\le v(A)\to v(B)$ and $g\le v(A)$, then $g=g\land v(A)\le v(B)$. For $\lor$ let $g\le v(A)\lor v(B)$, $g\land v(A)\le c$ and $g\land v(B)\le c$. Then $v(A)\le g\to c$ and $v(B)\le g\to c$. So $g\le v(A)\lor v(B)\le g\to c$, and this means $g=g\land g\le c$. The two other rules for $\lor$ are clear. If $g\le0$, then $g\le c$ for every $c$.
+
+  *Step 2.* The formulas form a Heyting algebra $L$ if formulas are identified that can be deduced from each other. Write $[A]$ for the class of $A$, and let $[A]\le[B]$ mean that $B$ can be deduced from $A$. This is a partial order on the classes. The least element is $[\bot]$ and the greatest is $[\bot\to\bot]$. The rules for $\land$ say that $[A\land B]$ is the greatest lower bound of $[A]$ and $[B]$, and those for $\lor$ that $[A\lor B]$ is the least upper bound. And $B$ can be deduced from $C\land A$ exactly if $A\to B$ can be deduced from $C$. So $[A\to B]$ has the property that is asked of $[A]\to[B]$.
+
+  *Step 3.* Statement (b) holds. In $L$ give each variable $p$ the value $[p]$. Then every formula $A$ has the value $[A]$, because the operations of $L$ are given by the signs. If $B$ has the value $1$ there, then $[B]=[\bot\to\bot]$. So $B$ can be deduced from $\bot\to\bot$, and this formula can be deduced without assumptions.
+
+  *Step 4.* Statement (c) holds. In $\{0,\frac12,1\}$ let $p$ have the value $\frac12$. Then $\neg p$ has the value $0$ and $\neg\neg p$ the value $1$. So $p\lor\neg p$ and $\neg\neg p\to p$ have the value $\frac12$. By (a) they cannot be deduced. For the third formula take the open sets of $\mathbb R$, and give $p$ the value $\{x:x>0\}$. Then $\neg p$ has the value $\{x:x<0\}$ and $\neg\neg p$ the value $\{x:x>0\}$. The point $0$ is missing in the union. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.typed.heyting-complete
+requires:
+- atom: set.maps.there-and-back
+  capability: recognise
+  reason: Classes of an equivalence relation are used to form the algebra.
+steps:
+- id: s1
+  output: Statement (a) holds.
+  title: The rules respect the order
+- id: s2
+  output: The formulas form a Heyting algebra $L$ if formulas are identified that can be deduced from each other.
+  title: The algebra of formulas
+- id: s3
+  output: Statement (b) holds.
+  title: Only provable formulas have the value one there
+  after:
+  - s2
+- id: s4
+  output: Statement (c) holds.
+  title: Three formulas without a proof
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Heyting.lean
+  declaration: Arche.Lessons.First.W1Types.Heyting.heyting_complete
+  scope: Parts (a), (b) and (c), and the consequence that P + ¬P has no term without assumptions for a basic type
+    P. A Heyting algebra is that of Lean's library, where "c ≤ a → b if and only if c ∧ a ≤ b" is an axiom. Part
+    (a) holds for algebras in every universe; part (b) asks for the value 1 only in the algebras of the lowest universe,
+    which contains the algebra of classes of formulas constructed in Step 2. For (c) the three values are 0 < 1
+    < 2, with the operations checked against the text, and the open sets of the real line are shown to be those
+    of the text. The route is that of the prose.

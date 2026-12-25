@@ -1,0 +1,27 @@
+id: logic.sentences.substitution
+kind: statement
+cluster: logic-sentences
+status: draft
+title: Putting a term in place of a variable
+gist: A formula with a term inserted says about the value of the term what the formula said about the variable,
+  if no variable of the term gets caught.
+body: |-
+  Let $\varphi$ be a formula, $x$ a variable and $t$ a term. Let $\varphi[t/x]$ be the formula that arises from $\varphi$ if every free occurrence of $x$ is replaced by $t$. We say that $t$ *is free for $x$ in $\varphi$* if no free occurrence of $x$ in $\varphi$ lies in a part $\forall y\,\psi$ or $\exists y\,\psi$ for which $y$ is a variable of $t$.
+
+  If $t$ is free for $x$ in $\varphi$, then for every structure $M$ and every assignment $a$
+  $$M\models\varphi[t/x]\,[a]\quad\text{if and only if}\quad M\models\varphi\,[a[x\mapsto t^M[a]]].$$
+
+  *Example.* Let $\varphi$ be $\exists y\;y\cdot y=x$ and let $t$ be $z+1$. Then $\varphi[t/x]$ is $\exists y\;y\cdot y=z+1$. It says of $z+1$ what $\varphi$ says of $x$.
+
+  *Renaming a bound variable.* Let $z$ be a variable that does not occur in $\psi$. Then $\forall y\,\psi$ and $\forall z\,\psi[z/y]$ are true for the same assignments, and so are $\exists y\,\psi$ and $\exists z\,\psi[z/y]$. So one can always rename the bound variables of $\varphi$ to letters that occur neither in $\varphi$ nor in $t$, and then $t$ is free for $x$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.truth
+  capability: read
+  reason: The truth of a formula for an assignment is defined there.
+- atom: logic.sentences.language
+  capability: read
+  reason: Free and bound occurrences are defined there.

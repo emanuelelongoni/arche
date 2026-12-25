@@ -2,9 +2,21 @@ id: cat.quotients.maps
 kind: definition
 cluster: cat-quotients
 status: draft
-body: A function f includes a source A, a target B and a graph assigning one value in B to each member
-  of A. The image I = im f consists of the values f(a) actually taken. Write
-  r for the same rule with target I and ι for the inclusion into B.
+title: Maps, composites and identities
+gist: A map has a source, a target and one value for each element of the source, and changing any of the three changes
+  the map.
+body: |-
+  A *map*, or *function*, $f:A\to B$ consists of a set $A$, its *source*, a set $B$, its *target*, and a rule that assigns to each $a\in A$ exactly one element $f(a)\in B$, the *value* of $f$ at $a$. One also writes $a\mapsto f(a)$. The set of pairs $(a,f(a))$ with $a\in A$ is the *graph* of $f$. Two maps are equal if they have the same source, the same target and the same values.
+
+  The *image* $I=\operatorname{im}f=f(A)$ consists of the values $f(a)$ that are taken. It may be smaller than $B$. We often write $r:A\to I$ for the same rule with the target $I$, and $\iota:I\to B$ for the inclusion $\iota(b)=b$. If $B\ne I$, then $f$ and $r$ are different maps.
+
+  *Composites*
+
+  For $f:A\to B$ and $g:B\to C$ the *composite* $g\circ f:A\to C$ is the map $a\mapsto g(f(a))$. The map written on the right is applied first. Composition is associative: $h\circ(g\circ f)$ and $(h\circ g)\circ f$ both send $a$ to $h(g(f(a)))$. The *identity* $\mathrm{id}_A:A\to A$ sends every $a$ to itself, and $f\circ\mathrm{id}_A=f=\mathrm{id}_B\circ f$. Order matters. For $f(n)=n+1$ and $g(n)=2n$ on the natural numbers, $g(f(n))=2n+2$ and $f(g(n))=2n+1$.
+
+  *Restrictions and small sets*
+
+  For $A'\subseteq A$ the *restriction* of $f$ to $A'$ is the map $A'\to B$ with the same values. There is exactly one map from $\varnothing$ to any set $B$, and no map from a nonempty set to $\varnothing$.
 source:
   path: library/sources/A.p029-032.classes.json
   part: maps

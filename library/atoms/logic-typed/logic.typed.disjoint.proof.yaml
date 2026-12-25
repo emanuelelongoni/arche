@@ -1,0 +1,47 @@
+id: logic.typed.disjoint.proof
+kind: proof
+cluster: logic-typed
+status: draft
+title: A family that is full on one side and empty on the other
+gist: If the two elements were equal, an element could be carried from a full type to the empty one.
+body: |-
+  *Step 1.* Statement (a) holds. By the rule for $\mathbf 2$ with $C(t)=\mathsf U$ there is a function $F:\mathbf 2\to\mathsf U$ with $F(\mathsf{tt})\equiv\mathbf 1$ and $F(\mathsf{ff})\equiv\bot$. For $p:\mathsf{tt}=\mathsf{ff}$ the transport $p_*$ goes from $F(\mathsf{tt})$ to $F(\mathsf{ff})$. So $p_*\star:\bot$.
+
+  *Step 2.* Statement (b) holds. By the rule for $\mathsf N$ there is $F:\mathsf N\to\mathsf U$ with $F(0)\equiv\mathbf 1$ and $F(s\,n)\equiv\bot$. For $p:0=s\,n$ we have $p_*\star:\bot$.
+
+  *Step 3.* Statement (c) holds. By the rule for $A+B$ there is $F:A+B\to\mathsf U$ with $F(\operatorname{inl}a)\equiv\mathbf 1$ and $F(\operatorname{inr}b)\equiv\bot$. For $p:\operatorname{inl}a=\operatorname{inr}b$ we have $p_*\star:\bot$.
+
+  *Step 4.* Statement (d) holds. Let $P:\mathsf N\to\mathsf N$ be given by $P(0)\equiv0$ and $P(s\,n)\equiv n$. For $p:s\,m=s\,n$ consider the types $D(x)=(m=P(x))$ for $x:\mathsf N$. Then $D(s\,m)$ is $m=m$ and has the element $\operatorname{refl}_m$. The transport along $p$ carries it to an element of $D(s\,n)$, which is $m=n$. No universe is needed for this part. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.typed.disjoint
+requires:
+- atom: logic.typed.paths
+  capability: apply
+  reason: The transport along the supposed equation does the work.
+- atom: logic.typed.inductive
+  capability: apply
+  reason: The families are defined by the rules for the inductive types.
+steps:
+- id: s1
+  output: Statement (a) holds.
+  title: Two truth values
+- id: s2
+  output: Statement (b) holds.
+  title: Zero and successors
+- id: s3
+  output: Statement (c) holds.
+  title: The two sides of a sum
+- id: s4
+  output: Statement (d) holds.
+  title: The successor is injective
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Inductive.lean
+  declaration: Arche.Lessons.First.W1Types.Inductive.disjoint
+  scope: Parts (a) to (d), in Lean's dependent types with an inductive type of equations that has the single constructor
+    refl and takes values in types of data. The universe is any type U with a type El(a) for each a, one element
+    standing for ⊥ and one for 𝟏. The families are defined by the recursors and the elements are carried by transport,
+    step by step as in the prose; part (d) uses no universe. No axiom is used. The comparison with the postulates
+    for the natural numbers is prose.

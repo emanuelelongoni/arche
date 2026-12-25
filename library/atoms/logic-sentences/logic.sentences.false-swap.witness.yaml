@@ -1,0 +1,44 @@
+id: logic.sentences.false-swap.witness
+kind: witness
+cluster: logic-sentences
+status: draft
+title: There is no largest number
+gist: For every number there is a larger one, and no number is larger than all.
+body: |-
+  *The example*
+
+  In the natural numbers $\forall y\,\exists x\;y<x$ is true, since $x=y+1$ will do. The sentence $\exists x\,\forall y\;y<x$ is false, since $x<x$ is false.
+
+  *Where the argument breaks*
+
+  The first sentence gives a map $g$ with $y<g(y)$ for all $y$, here $g(y)=y+1$. The second asks for a constant map. Nothing makes $g$ constant.
+
+  *Where it matters*
+
+  A map $f:\mathbb R\to\mathbb R$ is *continuous* if for every $x$ and every $\varepsilon>0$ there is $\delta>0$ such that $|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$. It is *uniformly continuous* if for every $\varepsilon>0$ there is $\delta>0$ such that the same holds for every $x$. In the first case $\delta$ may depend on $x$ and in the second it may not. The map $f(x)=x^2$ is continuous and not uniformly continuous. For $y=x+\frac\delta2$ the difference of the squares is $\delta x+\frac{\delta^2}4$, which is larger than $1$ for $x=\frac1\delta$.
+
+  *What was denied*
+
+  That $f$ is not uniformly continuous says: there is $\varepsilon>0$ such that for every $\delta>0$ there are $x$ and $y$ with $|x-y|<\delta$ and $|f(x)-f(y)|\ge\varepsilon$. The quantifiers are exchanged, the conditions $\varepsilon>0$ and $\delta>0$ stay, and the implication becomes an "and". For $f(x)=x^2$ the number $\varepsilon=1$ will do.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: logic.sentences.false-swap
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: where-it-matters
+  title: Where it matters
+- id: what-was-denied
+  title: What was denied
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Quantifiers.lean
+  declaration: Arche.Lessons.First.W1Sentences.Quantifiers.false_swap
+  scope: The claim is refuted by the two sentences in (ℕ, <), written as formulas; the map y ↦ y + 1 is there and
+    no constant map is. The map x² on ℝ is continuous and not uniformly continuous, with both definitions written
+    out as in the text and the points 1/δ and 1/δ + δ/2. That uniform continuity fails is shown to be equivalent
+    to the written denial for every map from ℝ to ℝ, and ε = 1 will do for x². The text only asserts the continuity
+    of x²; the proof of it is added here.

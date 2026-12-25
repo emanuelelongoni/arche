@@ -95,6 +95,12 @@ import Arche.Developments.OneName.Claim4
 import Arche.Developments.OneName.Claim5
 import Arche.Developments.OneName.Claim6
 import Arche.Developments.OneName.Claim7
+import Arche.Developments.PlaceForPairs.Claim1
+import Arche.Developments.PlaceForPairs.Claim2
+import Arche.Developments.PlaceForPairs.Claim3
+import Arche.Developments.PlaceForPairs.Claim4
+import Arche.Developments.PlaceForPairs.Claim5
+import Arche.Developments.PlaceForPairs.Claim6
 import Arche.Developments.ProductFormulaAmbiguity.Check01
 import Arche.Developments.ProductFormulaAmbiguity.Check02
 import Arche.Developments.ProductFormulaAmbiguity.Check03
@@ -135,6 +141,14 @@ import Arche.Developments.DoubleCosetsCount.Check05
 import Arche.Developments.DoubleCosetsCount.Check06
 import Arche.Developments.DoubleCosetsCount.Check07
 import Arche.Developments.DoubleCosetsCount.Check08
+import Arche.Developments.SameFactor.Claim1
+import Arche.Developments.SameFactor.Claim2
+import Arche.Developments.SameFactor.Claim3
+import Arche.Developments.SameFactor.Claim4
+import Arche.Developments.SameFactor.Claim5
+import Arche.Developments.SameFactor.Claim6
+import Arche.Developments.SameFactor.Claim7
+import Arche.Developments.SameFactor.Claim8
 import Arche.Developments.SixteenMatrices.Claim1
 import Arche.Developments.SixteenMatrices.Claim2
 import Arche.Developments.SixteenMatrices.Claim3
@@ -1157,3 +1171,9 @@ import Arche.Developments.HairsBreadth.Claim5
 import Arche.Developments.HairsBreadth.Claim6
 import Arche.Developments.HairsBreadth.Claim7
 import Arche.Developments.HairsBreadth.Claim8
+import Arche.Developments.OnePicture.Claim1
+import Arche.Developments.OnePicture.Claim2
+import Arche.Developments.OnePicture.Claim3
+import Arche.Developments.OnePicture.Claim4
+import Arche.Developments.OnePicture.Claim5
+import Arche.Developments.OnePicture.Claim6

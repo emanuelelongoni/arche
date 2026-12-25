@@ -1,0 +1,54 @@
+id: cat.natural.abelianisation.proof
+kind: proof
+cluster: cat-natural
+status: draft
+title: The universal property does the work
+gist: Uniqueness of the induced homomorphism gives both laws of a functor.
+body: |-
+  *Step 1.* There is exactly one homomorphism $f^{\mathrm{ab}}$ with $f^{\mathrm{ab}}\circ\pi_G=\pi_H\circ f$. The homomorphism $\pi_H\circ f:G\to H^{\mathrm{ab}}$ has an abelian target. By [[grp.solvable.abelianisation-universal-property]] it factors through $\pi_G$ in exactly one way. The equation says $f^{\mathrm{ab}}(xG')=f(x)H'$.
+
+  *Step 2.* The rule keeps identities and composites. The identity of $G^{\mathrm{ab}}$ satisfies the equation that determines $(1_G)^{\mathrm{ab}}$. For $f:G\to H$ and $g:H\to K$ we have
+  $$g^{\mathrm{ab}}\circ f^{\mathrm{ab}}\circ\pi_G=g^{\mathrm{ab}}\circ\pi_H\circ f=\pi_K\circ g\circ f.$$
+  So $g^{\mathrm{ab}}\circ f^{\mathrm{ab}}$ satisfies the equation that determines $(g\circ f)^{\mathrm{ab}}$.
+
+  *Step 3.* The projections are natural. The equation required for $f$ is $f^{\mathrm{ab}}\circ\pi_G=\pi_H\circ f$, which holds by the choice of $f^{\mathrm{ab}}$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.natural.abelianisation
+requires:
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: A homomorphism to an abelian group factors through the abelianisation in exactly one way.
+- atom: cat.forget.functor
+  capability: read
+  reason: Two laws have to be checked.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: One equation for every arrow has to be checked.
+steps:
+- id: s1
+  output: There is exactly one homomorphism $f^{\mathrm{ab}}$ with $f^{\mathrm{ab}}\circ\pi_G=\pi_H\circ f$.
+  title: The induced homomorphism
+- id: s2
+  output: The rule keeps identities and composites.
+  title: Identities and composites
+  after:
+  - s1
+- id: s3
+  output: The projections are natural.
+  title: Naturality
+  after:
+  - s1
+hypotheses:
+- hypothesis: $H^{\mathrm{ab}}$ is abelian.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W3Natural/Groups.lean
+  declaration: Arche.Lessons.First.W3Natural.Groups.abelianisation
+  scope: Parts (a), (b) and (c), for groups in any universe. The induced homomorphism comes from the universal property,
+    which the prose cites and Mathlib supplies, and the two laws of the functor come from the uniqueness, as in
+    the prose; Mathlib's own maps between abelianisations and its functor are not used. Part (b) speaks of the constructed
+    functor abel, part (c) of the constructed natural transformation projections.

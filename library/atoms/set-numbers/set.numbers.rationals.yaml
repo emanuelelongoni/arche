@@ -1,0 +1,28 @@
+id: set.numbers.rationals
+kind: definition
+cluster: set-numbers
+status: draft
+title: Rational numbers as quotients
+gist: A fraction is a pair of integers with second entry not zero, and pairs with the same quotient count as one
+  number.
+body: |-
+  On the set of pairs $(a,b)$ of integers with $b\ne0$ let
+  $$(a,b)\sim(c,d)\qquad\text{mean}\qquad ad=cb.$$
+  This is an equivalence relation ([[set.numbers.rationals-work]]). A *rational number* is a class of this relation. The class of $(a,b)$ is written $\frac ab$. The set of rational numbers is $\mathbb Q$. Sum and product are given by
+  $$\frac ab+\frac cd=\frac{ad+cb}{bd},\qquad\frac ab\cdot\frac cd=\frac{ac}{bd}.$$
+
+  *Order.* Since $\frac ab=\frac{-a}{-b}$, every rational number can be written with a positive denominator. For $b,d>0$ let
+  $$\frac ab\le\frac cd\quad\text{mean}\quad ad\le cb.$$
+
+  *Example.* $\frac12=\frac{2}{4}$, because $1\cdot4=2\cdot2$. A fraction and a rational number are not the same: $(1,2)$ and $(2,4)$ are different pairs that name one number.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.integers-work
+  capability: read
+  reason: The entries are integers, and products of integers other than zero are not zero.
+- atom: grp.order.quotient-set
+  capability: apply
+  reason: Rational numbers are classes of pairs.

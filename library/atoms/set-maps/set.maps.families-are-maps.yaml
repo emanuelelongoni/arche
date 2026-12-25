@@ -1,0 +1,35 @@
+id: set.maps.families-are-maps
+kind: statement
+cluster: set-maps
+status: draft
+title: A family of sets is a map, read backwards
+gist: To index sets by I is the same as to give a map to I, and a choice from every set is then a section of that
+  map.
+body: |-
+  Let $p:E\to I$ be a map, and for $i\in I$ let $E_i=p^{-1}(\{i\})$ be its fibre over $i$.
+
+  (a) The map $\coprod_{i\in I}E_i\to E$, $(i,x)\mapsto x$, is a bijection, and it sends the elements with the index $i$ to the elements over $i$.
+
+  (b) Conversely, let $(X_i)_{i\in I}$ be a family of sets and $p:\coprod_iX_i\to I$, $p(i,x)=i$. For each $i\in I$ the map $x\mapsto(i,x)$ is a bijection from $X_i$ to the fibre of $p$ over $i$.
+
+  (c) A *section* of $p$ is a map $s:I\to E$ with $p\circ s=\mathrm{id}_I$. Sending $s$ to the family $(s(i))_{i\in I}$ is a bijection from the set of sections of $p$ to the product $\prod_{i\in I}E_i$.
+
+  So $p$ has a section if and only if the family of its fibres has a choice function. In that case $p$ is surjective, for every fibre has an element.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.maps.disjoint-union
+  capability: read
+  reason: It turns a family of sets into one set with a map to the indices.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The fibres of a map form the family that belongs to it.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Choice functions of the family of fibres are compared with sections.
+relations:
+- relation: illuminates
+  target: grp.order.choice-formulations
+  reason: It shows for one map that a right inverse and a choice function are the same thing.

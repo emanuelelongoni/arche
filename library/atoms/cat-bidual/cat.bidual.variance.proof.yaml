@@ -2,10 +2,12 @@ id: cat.bidual.variance.proof
 kind: proof
 cluster: cat-bidual
 status: draft
-body: Precomposition takes linear maps to linear maps and preserves the pointwise operations.
-  Pulling back along an identity does nothing. Pulling l back along g ∘ f gives (l ∘ g) ∘ f.
-  Thus (g ∘ f)* = f* ∘ g*. Applying the same law again gives (g ∘ f)** = g** ∘ f**, with identity
-  preserved twice.
+title: Put one map before the functional
+gist: A functional on the target becomes one on the source when the linear map is applied first.
+body: |-
+  For linear $f:V\to W$ the map $f^*$ sends a functional $k$ on $W$ to the functional $k\circ f$ on $V$. It is linear in $k$, because sums and multiples of functionals are formed from their values. We have $(1_V)^*(k)=k\circ1_V=k$. For linear $g:W\to X$ and a functional $l$ on $X$
+  $$(g\circ f)^*(l)=l\circ g\circ f=f^*(g^*(l)),$$
+  so $(g\circ f)^*=f^*\circ g^*$. This is the contravariant functor. Applying the rule twice gives $(g\circ f)^{**}=(f^*\circ g^*)^*=g^{**}\circ f^{**}$ and $(1_V)^{**}=1_{V^{**}}$. $\blacksquare$
 source:
   path: library/sources/S.p305-308.bidual.json
   part: variance.proof

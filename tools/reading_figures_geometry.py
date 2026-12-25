@@ -1083,3 +1083,48 @@ with Fig("seven", 184) as f:
     f.path(f"M{M[0] - r} {M[1]}A{r} {r} 0 1 1 {M[0] + r} {M[1]}A{r} {r} 0 1 1 {M[0] - r} {M[1]}", "l")
     for z in T + m + [M]:
         f.dot(*z, "a")
+
+
+# ---------------------------------------------------------------- when does a plane made only of points have coordinates?
+page("dev.geo.projective.order.one-picture-in-common")
+
+
+def glyph(f, k, x, y, r=8):
+    """One of seven small pictures with the centre (x, y)."""
+    ring = lambda n, a, s=1: [(x + s * r * math.sin(a + 2 * math.pi * i / n), y - s * r * math.cos(a + 2 * math.pi * i / n)) for i in range(n)]
+    if k == 0:
+        f.dot(x, y, "a", .8 * r)
+    elif k == 1:
+        f.dot(x, y, "c", .8 * r)
+    elif k == 2:
+        poly(f, ring(3, 0), "l")
+    elif k == 3:
+        poly(f, ring(4, math.pi / 4), "wash"); poly(f, ring(4, math.pi / 4), "l")
+    elif k == 4:
+        f.line(x - .8 * r, y, x + .8 * r, y); f.line(x, y - .8 * r, x, y + .8 * r)
+    elif k == 5:
+        a, b = ring(5, 0, 1.1), ring(5, math.pi / 5, .45)
+        poly(f, [p for q in zip(a, b) for p in q], "l")
+    else:
+        f.path(f"M{x + .3 * r:.1f} {y - r:.1f}A{r} {r} 0 1 0 {x + .3 * r:.1f} {y + r:.1f}A{1.35 * r:.1f} {1.35 * r:.1f} 0 0 1 {x + .3 * r:.1f} {y - r:.1f}Z", "a")
+
+
+with Fig("deck", 176) as f:
+    cards = [(i, (i + 1) % 7, (i + 3) % 7) for i in range(7)]
+    assert all(len(set(c) & set(d)) == 1 for c in cards for d in cards if c != d)
+    for i, c in enumerate(cards):
+        x, y = (6 + 63 * i, 8) if i < 4 else (38 + 63 * (i - 4), 94)
+        f.path(f"M{x + 6} {y}H{x + 49}q6 0 6 6V{y + 68}q0 6 -6 6H{x + 6}q-6 0 -6 -6V{y + 6}q0 -6 6 -6Z", "h")
+        for k, (u, v) in zip(c, ((17, 19), (38, 39), (17, 60))):
+            glyph(f, k, x + u, y + v)
+
+with Fig("squares", 118) as f:
+    for m, x0 in ((1, 14), (2, 146)):
+        for x in range(3):
+            for y in range(3):
+                u, v, e = x0 + 32 * y, 10 + 32 * x, (m * x + y) % 3
+                if e == 0:
+                    poly(f, ((u, v), (u + 32, v), (u + 32, v + 32), (u, v + 32)), "wash")
+                f.text(u + 16, v + 22, str(e))
+        for i in range(4):
+            f.line(x0 + 32 * i, 10, x0 + 32 * i, 106, "h"); f.line(x0, 10 + 32 * i, x0 + 96, 10 + 32 * i, "h")

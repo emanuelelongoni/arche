@@ -1,0 +1,21 @@
+id: set.numbers.unique
+kind: statement
+cluster: set-numbers
+status: draft
+title: There is only one system of natural numbers
+gist: Any two systems in which one can count from a first element without return are matched by exactly one map
+  that respects counting.
+body: |-
+  Let $(N,0,s)$ and $(M,e,t)$ satisfy the Dedekind–Peano postulates. Then there is exactly one map $\varphi:N\to M$ with
+  $$\varphi(0)=e\qquad\text{and}\qquad\varphi(s(n))=t(\varphi(n))\quad\text{for all }n\in N,$$
+  and it is bijective.
+
+  So the systems differ only in the names of their elements. Whatever can be said with zero and the successor is true in both or in none. This is why one speaks of *the* natural numbers and writes $\mathbb N$ for any such system, with $0$ and $n\mapsto n+1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.numbers.postulates
+  capability: read
+  reason: Both systems satisfy the postulates.

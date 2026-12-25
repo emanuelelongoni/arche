@@ -1,0 +1,20 @@
+id: x.set.numbers.two-decimals
+kind: problem
+cluster: set-numbers
+status: draft
+title: Which numbers have two decimal expansions?
+gist: A second way to write a number appears only where the digits end in nines.
+body: |-
+  For a sequence $d_1,d_2,\ldots$ of digits $d_i\in\{0,1,\ldots,9\}$ let $0.d_1d_2d_3\ldots$ be the real number $\sup_n\left(\frac{d_1}{10}+\frac{d_2}{10^2}+\cdots+\frac{d_n}{10^n}\right)$.
+
+  (a) Show that every real number $x$ with $0\le x<1$ has the form $0.d_1d_2d_3\ldots$
+
+  (b) Let $d$ and $e$ be two different sequences of digits, let $k$ be the first place where they differ, and let $d_k<e_k$. Show that they give the same number if and only if $e_k=d_k+1$, $d_i=9$ for all $i>k$, and $e_i=0$ for all $i>k$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.line.supremum
+  capability: read
+  reason: An infinite decimal is a least upper bound of finite ones.

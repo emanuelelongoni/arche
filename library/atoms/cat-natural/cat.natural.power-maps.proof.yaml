@@ -1,0 +1,87 @@
+id: cat.natural.power-maps.proof
+kind: proof
+cluster: cat-natural
+status: draft
+title: Look at the number one
+gist: Every element of a group is the image of the number one under a homomorphism from the integers.
+body: |-
+  *The idea*
+
+  To give an element $x$ of a group $G$ is the same as to give a homomorphism $h:\mathbb Z\to G$ with $h(1)=x$. So a natural transformation is known as soon as its value at the element $1$ of the group $\mathbb Z$ is known.
+
+  *The argument*
+
+  *Step 1.* The maps $p_n$ are natural. For every homomorphism $f:G\to H$ we have $f(x^n)=f(x)^n$.
+
+  *Step 2.* Let $\alpha:U\Rightarrow U$ be natural and let $n=\alpha_{\mathbb Z}(1)$. Then $\alpha_G(x)=x^n$ for every group $G$ and every $x\in G$. Let $h:\mathbb Z\to G$ be the homomorphism $h(k)=x^k$. Naturality for $h$ gives
+  $$\alpha_G(x)=\alpha_G(h(1))=h(\alpha_{\mathbb Z}(1))=h(n)=x^n.$$
+
+  *Step 3.* Different integers give different transformations. In the group $\mathbb Z$, written additively, $p_n(1)=n$. This proves (a).
+
+  *Step 4.* In (b) the maps $p_n$ are homomorphisms, because $(xy)^n=x^ny^n$ in an abelian group. So they are natural transformations of the identity functor. There are no others, and they are different, by Steps 2 and 3. These steps use only the groups $G$ and $\mathbb Z$, and $\mathbb Z$ is abelian.
+
+  *Step 5.* In (c) every natural transformation is some $p_n$, by Step 2, and $p_n$ must be a homomorphism on every group. This holds only for $n=0$ and $n=1$. Take the triples of integers with
+  $$(a,b,c)(a',b',c')=(a+a',\,b+b',\,c+c'+ab'),$$
+  which form the Heisenberg group over $\mathbb Z$. Let $x=(1,0,0)$ and $y=(0,1,0)$, so $xy=(1,1,1)$. For every integer $n$ we have $x^ny^n=(n,0,0)(0,n,0)=(n,n,n^2)$ and $(xy)^n=(n,n,\tfrac{n(n+1)}2)$. If the two are equal, then $n^2=n$, so $n=0$ or $n=1$. Conversely $p_1$ is the identity and $p_0$ is constant, and both are homomorphisms. $\blacksquare$
+
+  *Remarks*
+
+  The formula for $(xy)^n$ holds for negative $n$ as well. From $n$ to $n+1$ one multiplies by $(1,1,1)$ from the right, which adds $1+n$ to the third entry, and this step can be made in both directions. The argument of Step 2 returns for every functor in the place of $U$ to which one object gives all elements in this way. It is the first case of the lemma of Yoneda.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.natural.power-maps
+requires:
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Use naturality for the homomorphisms from the integers.
+- atom: grp.linear.heisenberg-power-formula
+  capability: apply
+  reason: Compute powers in the Heisenberg group over the integers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The maps $p_n$ are natural.
+  title: Powers are natural
+- id: s2
+  output: Let $\alpha:U\Rightarrow U$ be natural and let $n=\alpha_{\mathbb Z}(1)$.
+  title: The integers decide everything
+- id: s3
+  output: Different integers give different transformations.
+  title: Different numbers
+- id: s4
+  output: In (b) the maps $p_n$ are homomorphisms, because $(xy)^n=x^ny^n$ in an abelian group.
+  title: Abelian groups
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: In (c) every natural transformation is some $p_n$, by Step 2, and $p_n$ must be a homomorphism on every
+    group.
+  title: All groups
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The components in (b) and (c) are homomorphisms.
+  used_in:
+  - s5
+  note: In (b) this holds by itself.
+lean:
+  path: lean/Arche/Lessons/First/W3Natural/PowerMaps.lean
+  declaration: Arche.Lessons.First.W3Natural.PowerMaps.powerMaps
+  scope: Parts (a), (b) and (c) with every integer n, also negative ones, for groups in any universe. The five steps
+    are those of the prose, with the same homomorphism from ℤ and the same Heisenberg group of triples; the formula
+    for (xy)^n is proved for all integers by the step in both directions. Groups are written multiplicatively, so
+    ℤ is Multiplicative ℤ, lifted to the universe. Of the remarks, the one on other functors is the separate theorem
+    oneElementDecides, in the form that the value at the one element decides the transformation; the mention of
+    Yoneda is not formalised.

@@ -2,12 +2,15 @@ id: grp.order.eg-powers-of-two-mod-3
 kind: example
 cluster: order
 status: draft
-body: '**Non-example (exponents do not reduce with the base).** The rule $[x]_3 \mapsto [2^x]_3$ is not
-  a map: $[1]_3 = [4]_3$, but $2^1 = 2$ and $2^4 = 16 \equiv 1 \pmod 3$. (For negative $x$, read $2^x$
-  as a power of $2$ modulo $3$: $2$ is a unit modulo $3$, since $2 \cdot 2 = 4 \equiv 1$, so $2^x$ is
-  defined modulo $3$ for every integer $x$.) The exponent $x$ may be changed only by a multiple of the
-  order of $2$ modulo the target modulus, which is $2$ here, not $3$. Exercise 1(g) tests three more rules
-  of this kind.'
+title: Exponents may not be reduced modulo the same number
+gist: The remainder of x modulo 3 does not determine the remainder of the x-th power of 2 modulo 3, but the parity
+  of x does.
+body: |-
+  Consider the rule that sends the class of a natural number $x$ modulo $3$ to the class of $2^x$ modulo $3$.
+
+  It is not a map on classes modulo $3$. The numbers $1$ and $4$ lie in one class, but $2^1=2$ and $2^4=16$, which leaves the remainder $1$.
+
+  The right modulus for the exponent is $2$. Since $2^2=4$ leaves the remainder $1$, multiplying by $2^2$ changes nothing modulo $3$. So $2^x$ depends modulo $3$ only on whether $x$ is even or odd, and the rule is a map on the classes modulo $2$. It sends the even numbers to the class of $1$ and the odd numbers to the class of $2$.
 source:
   path: lessons/groups/order/03-well-defined-map.md
   first: 366

@@ -40,6 +40,7 @@ import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition
+import Arche.Drills.Items.PlaceForPairs
 import Arche.Drills.Items.PlacementLaws
 import Arche.Drills.Items.PlacementQuotients
 import Arche.Drills.Items.Practise
@@ -47,6 +48,7 @@ import Arche.Drills.Items.ProductFormula
 import Arche.Drills.Items.ProductSubgroup
 import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
+import Arche.Drills.Items.SameFactor
 import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SixteenMatrices
 import Arche.Drills.Items.ThousandRows
@@ -288,3 +290,4 @@ import Arche.Drills.Items.SquaredPaper
 import Arche.Drills.Items.SyrupAndWater
 import Arche.Drills.Items.HalfOfGlass
 import Arche.Drills.Items.HairsBreadth
+import Arche.Drills.Items.OnePicture

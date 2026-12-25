@@ -2,9 +2,10 @@ id: cat.yoneda.level
 kind: definition
 cluster: cat-yoneda
 status: draft
-body: Fix a level for sets, with all functions between them as the arrows of Set. A locally small
-  category C has a set C(A, X) of arrows for each fixed source A and target X. Objects need not
-  form a set at this level.
+title: Categories in which the arrows between two objects form a set
+gist: There may be too many objects for a set, but from one object to another there is only a set of arrows.
+body: |-
+  A category $\mathcal C$ is *locally small* if for any two objects $A$ and $X$ the arrows $A\to X$ form a set $\mathcal C(A,X)$. The sets are taken from one fixed universe, and $\mathbf{Set}$ is the category of these sets with all functions between them. The objects of $\mathcal C$ together need not form such a set.
 source:
   path: library/sources/S.p357-360.pre.json
   part: level

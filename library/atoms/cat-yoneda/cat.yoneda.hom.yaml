@@ -2,8 +2,12 @@ id: cat.yoneda.hom
 kind: statement
 cluster: cat-yoneda
 status: draft
-body: For any A in a locally small C, H_A takes X to C(A, X) and j ∶ X → Y to the function g ↦ j
-  ∘ g. This is a covariant functor to Set.
+title: The arrows out of an object
+gist: Composing with an arrow from the left turns the sets of arrows out of A into a functor.
+body: |-
+  Let $\mathcal C$ be a locally small category and $A$ an object of $\mathcal C$. Let $H_A$ send an object $X$ to the set $\mathcal C(A,X)$ of the arrows $A\to X$, and an arrow $j:X\to Y$ to the function
+  $$H_A(j):\mathcal C(A,X)\to\mathcal C(A,Y),\qquad g\mapsto j\circ g.$$
+  Then $H_A$ is a functor $\mathcal C\to\mathbf{Set}$. It is also written $\mathcal C(A,-)$.
 source:
   path: library/sources/S.p357-360.pre.json
   part: hom

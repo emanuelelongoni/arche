@@ -1,0 +1,23 @@
+id: x.logic.typed.two
+kind: problem
+cluster: logic-typed
+status: draft
+title: Three times is once
+gist: Prove by cases that a function on two values, applied three times, does the same as applied once.
+body: |-
+  Let $\mathbf 2$ be the type with the constructors $\mathsf{tt}$ and $\mathsf{ff}$.
+
+  (a) Give an element of $\displaystyle\prod_{b:\mathbf 2}\bigl((b=\mathsf{tt})+(b=\mathsf{ff})\bigr)$.
+
+  (b) Show that $f(f(f\,b))=f\,b$ for every $f:\mathbf 2\to\mathbf 2$ and every $b:\mathbf 2$.
+
+  (c) Is the same true for every $f:\mathbf 3\to\mathbf 3$, if $\mathbf 3$ has three constructors?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.inductive
+  capability: apply
+  reason: The rule for the type with two elements is a proof by cases.
+cue: hinted

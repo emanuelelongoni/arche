@@ -1,0 +1,19 @@
+id: mod.sequences.coprime
+kind: statement
+cluster: mod-sequences
+status: draft
+title: When does a cyclic group come apart?
+gist: The sequence that divides a cyclic group of order mn by its subgroup of order m splits exactly if m and n
+  have no common factor.
+body: |-
+  Let $m,n\ge1$. The sequence
+  $$0\to\mathbb Z/m\xrightarrow{\ f\ }\mathbb Z/mn\xrightarrow{\ g\ }\mathbb Z/n\to0,\qquad f(a)=na,\quad g(b)=b\bmod n,$$
+  is exact. It splits if and only if $\gcd(m,n)=1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.split
+  capability: read
+  reason: Know what it means that a short exact sequence splits.

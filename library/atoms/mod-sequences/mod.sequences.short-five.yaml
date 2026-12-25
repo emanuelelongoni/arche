@@ -1,0 +1,29 @@
+id: mod.sequences.short-five
+kind: statement
+cluster: mod-sequences
+status: draft
+title: A map between two short sequences
+gist: If a map of short exact sequences is an isomorphism at both ends, it is one in the middle, and injectivity
+  and surjectivity can be treated separately.
+body: |-
+  Let the diagram of left $R$-modules
+  $$\begin{array}{ccccccccc}0&\to&A&\xrightarrow f&B&\xrightarrow g&C&\to&0\\&&\downarrow{\scriptstyle\alpha}&&\downarrow{\scriptstyle\beta}&&\downarrow{\scriptstyle\gamma}\\0&\to&A'&\xrightarrow{f'}&B'&\xrightarrow{g'}&C'&\to&0\end{array}$$
+  commute, that is, $\beta f=f'\alpha$ and $\gamma g=g'\beta$, and let both rows be exact.
+
+  (a) If $\alpha$ and $\gamma$ are injective, $\beta$ is injective.
+
+  (b) If $\alpha$ and $\gamma$ are surjective, $\beta$ is surjective.
+
+  (c) If $\alpha$ and $\gamma$ are isomorphisms, $\beta$ is an isomorphism.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Read a commutative diagram with exact rows.
+relations:
+- relation: specialises
+  target: mod.exact.five
+  reason: There two more columns stand at the ends instead of zeros.

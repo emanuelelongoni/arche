@@ -226,7 +226,7 @@ Reversal: small group, large field.
    - *Needs, traced:* [What do all eighth roots of unity look like at once?](#galois)
 3. **What do all eighth roots of unity look like at once?** 6 atoms.
 4. **What is common to all such reversals?** *(bridge)* 11 atoms.
-   - *Needs, traced:* [What does any relation between two sets give?](categories.md#adjoint-order) · [What does every closed family of sets share?](logic.md#order-laws)
+   - *Needs, traced:* [What does any relation between two sets give?](categories.md#adjoint-order) · [When is there a smallest closed set around every set?](algebra.md#two-orders)
    - Joins: [What does an adjunction look like when there is at most one arrow each way?](categories.md#adjoint-order) · [What do its maps to the circle know about an abelian group?](groups.md#duality-ab)
 
 <a id="group-of-equation"></a>
@@ -326,7 +326,7 @@ Free parameters, orders, valuations.
 1. **What prevents an order?** 3 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice)
 2. **What is special about the real numbers among all fields?** 3 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [Which polynomials survive every permutation?](rings.md#invariants) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps) · [What prevents an order?](#ordered) · [Which statements about real numbers can be decided?](logic.md#real-algebra) · [When is one element enough to generate an extension?](#separable)
+   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [Which polynomials survive every permutation?](rings.md#invariants) · [What is missing between the fractions, and how is it added?](logic.md#numbers) · [What prevents an order?](#ordered) · [Which statements about real numbers can be decided?](logic.md#real-algebra) · [When is one element enough to generate an extension?](#separable)
 3. **When is a function that is never negative a sum of squares?** 3 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What can be defined with addition, multiplication and order?](logic.md#definable) · [What prevents an order?](#ordered) · [What is special about the real numbers among all fields?](#ordered)
 

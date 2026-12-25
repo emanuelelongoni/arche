@@ -850,3 +850,58 @@ if reading("dev.lin.det.unique.twenty-seven-terms"):
                 if i == 1:
                     f.text(x0 - 9, 38 + (a - .5) * s + 4, str(a), size=11)
         assert left == 6
+
+if reading("dev.lin.tensors.universal.place-for-pairs"):
+    # A rectangle a by b, the same with a doubled, and with both doubled, cut into copies of the first.
+    with Fig("double", 132) as f:
+        a, b, y0 = 34, 40, 104
+        for x0, m, n in ((14, 1, 1), (70, 2, 1), (164, 2, 2)):
+            for i, j in it.product(range(m), range(n)):
+                f.box(x0 + i * a, y0 - (j + 1) * b, a, b, "wash", r=0)
+            f.path(f"M{x0} {y0}h{m * a}v{-n * b}h{-m * a}Z", "l", ' fill="none"')
+            f.text(x0 + m * a / 2, y0 + 18, ("2" if m == 2 else "") + "_a_", size=14)
+            f.text(x0 + m * a + (13 if n == 2 else 9), y0 - n * b / 2 + 4, ("2" if n == 2 else "") + "_b_", size=14)
+
+    # The universal property: from the pairs to X and to W, and one straight arrow between.
+    with Fig("triangle", 168) as f:
+        A, B, C = (128, 24), (44, 136), (212, 136)
+        for (x, y), s in ((A, "_U_ \u00d7 _V_"), (B, "_X_"), (C, "_W_")):
+            f.text(x, y + 5, s)
+        for (x, y), side in ((B, -1), (C, 1)):
+            x0, y0, x1, y1 = 128 + 26 * side, 34, x + 2 * side, y - 16
+            cx, cy = (x0 + x1) / 2 + 26 * side, (y0 + y1) / 2 - 22
+            d = math.hypot(x1 - cx, y1 - cy); ux, uy = (x1 - cx) / d, (y1 - cy) / d
+            f.path(f"M{n1(x0)} {n1(y0)}Q{n1(cx)} {n1(cy)} {n1(x1)} {n1(y1)}", "l", ' fill="none"')
+            for s in (-1, 1):
+                f.line(x1, y1, x1 - 8 * ux + 4 * s * uy, y1 - 8 * uy - 4 * s * ux)
+        f.arrow(*B, *C, cut=(14, 14)); f.text(46, 66, "_s_"); f.text(210, 66, "_f_"); f.text(128, 156, "_\u03c3_")
+
+if reading("dev.lin.det.maps.same-factor"):
+    det = lambda p, q: p[0] * q[1] - p[1] * q[0]
+    T = lambda p: (3 * p[0] + 2 * p[1], p[0] + 3 * p[1])
+
+    def slab(f, cx, cy, u, v, w, k="wash"):
+        """The parallelogram with the sides v and w, its middle at (cx, cy)."""
+        o = (cx - u * (v[0] + w[0]) / 2, cy + u * (v[1] + w[1]) / 2)
+        Q = lambda q: (o[0] + u * q[0], o[1] - u * q[1])
+        c = [Q((0, 0)), Q(v), Q((v[0] + w[0], v[1] + w[1])), Q(w)]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in c) + "Z", k)
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in c) + "Z", "h", ' fill="none"')
+        f.arrow(*c[0], *c[1], cut=(0, 0))
+
+    # The three pairs of sides of the table, before and after T.
+    with Fig("three", 176) as f:
+        for x, v, w, a in ((36, (1, 0), (0, 1), 1), (116, (1, 1), (0, 2), 2), (206, (2, 1), (1, -1), -3)):
+            assert det(v, w) == a and det(T(v), T(w)) == 7 * a
+            slab(f, x, 24, 9, v, w); slab(f, x, 112, 9, T(v), T(w))
+            m = lambda n: str(n).replace("-", "\u2212")
+            f.text(x, 57, m(a), size=13); f.text(x, 172, m(7 * a), size=13)
+
+    # Two sides v, w of a square, each moved by t times its image: the two strips and the corner.
+    with Fig("growth", 158) as f:
+        s, a, b, x0, y0 = 92, 26, 22, 52, 136
+        f.box(x0, y0 - s, s, s, "wash", r=0)
+        f.path(f"M{x0} {y0}h{s}v{-s}h{-s}Z", "l", ' fill="none"')
+        f.box(x0 + s, y0 - s, a, s, "h", r=0); f.box(x0, y0 - s - b, s, b, "h", r=0); f.box(x0 + s, y0 - s - b, a, b, "h", r=0)
+        f.text(x0 + s / 2, y0 + 17, "_v_"); f.text(x0 - 12, y0 - s / 2 + 4, "_w_")
+        f.text(x0 + s + a / 2, y0 + 17, "_tTv_", size=13); f.text(x0 - 19, y0 - s - b / 2 + 4, "_tTw_", size=13)

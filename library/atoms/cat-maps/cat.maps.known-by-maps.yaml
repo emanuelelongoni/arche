@@ -1,0 +1,32 @@
+id: cat.maps.known-by-maps
+kind: statement
+cluster: cat-maps
+status: draft
+title: An object is known by the maps into it
+gist: If the arrows into two objects can be matched in a way that respects composition, the objects are isomorphic
+  in exactly one matching way.
+body: |-
+  Let $A$ and $B$ be objects of a category. For every object $X$ let a bijection $\tau_X$ be given from the arrows $X\to A$ to the arrows $X\to B$. Suppose that the bijections respect composition:
+  $$\tau_Y(g\circ h)=\tau_X(g)\circ h\qquad\text{for all }h:Y\to X\text{ and }g:X\to A.$$
+
+  (a) There is exactly one arrow $j:A\to B$ with $\tau_X(g)=j\circ g$ for every object $X$ and every $g:X\to A$. It is $j=\tau_A(1_A)$.
+
+  (b) This $j$ is an isomorphism.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Only the laws of a category are used.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The conclusion is an isomorphism.
+relations:
+- relation: illuminates
+  target: cat.yoneda.core
+  reason: This is the case of two representable functors, without the language of functors.
+- relation: contrasts-with
+  target: cat.iso.hom-bijections
+  reason: There an isomorphism gives the bijections. Here the bijections give the isomorphism.

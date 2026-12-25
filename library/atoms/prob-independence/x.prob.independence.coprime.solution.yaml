@@ -1,0 +1,57 @@
+id: x.prob.independence.coprime.solution
+kind: solution
+cluster: prob-independence
+status: draft
+title: The same law with twice the exponent
+gist: Taking out the common divisor leaves two numbers of the same kind, so the chances of all common divisors are
+  proportional to a power.
+body: |-
+  *The answer*
+
+  (a) $g^{-2s}$. (c) $c=\frac1{\zeta(2s)}$, and the greatest common divisor has the weights $\frac{g^{-2s}}{\zeta(2s)}$. (d) $\frac6{\pi^2}\approx0.61$. No, since there is no such choice.
+
+  *The argument*
+
+  *Step 1.* The number $g$ divides $m$ and $n$ with the chance $g^{-2s}$. Each of the two has the chance $g^{-s}$ by [[prob.independence.zeta]], and they are drawn independently.
+
+  *Step 2.* The greatest common divisor is $g$ with the chance $g^{-2s}c$. It is $g$ exactly if $m=gm'$ and $n=gn'$, where $m'$ and $n'$ have no common divisor except $1$. For the weights we have $P(gm')P(gn')=g^{-2s}P(m')P(n')$. Add this over all such pairs $(m',n')$.
+
+  *Step 3.* We have $c=\frac1{\zeta(2s)}$. Two positive integers have exactly one greatest common divisor, so the chances of the second step have the sum $1$. This sum is $c\sum_{g\ge1}g^{-2s}=c\,\zeta(2s)$.
+
+  *Step 4.* For $s\to1$ the chance $c$ tends to $\frac1{\zeta(2)}=\frac6{\pi^2}$. The function $\zeta$ is continuous at $2$, because for $t\ge\frac32$ the terms $n^{-t}$ are at most $n^{-3/2}$, whose sum is finite. By [[prob.chance.no-equal-weights]] there is no choice with equal chances for all whole numbers. The number $\frac6{\pi^2}$ is a limit of chances and not itself the chance in such a draw. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.independence.coprime
+requires:
+- atom: prob.independence.zeta
+  capability: apply
+  reason: Dividing by a known divisor gives back the same law.
+- atom: prob.chance.no-equal-weights
+  capability: recognise
+  reason: A choice with equal chances for all whole numbers does not exist.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $g$ divides $m$ and $n$ with the chance $g^{-2s}$.
+  title: A common divisor
+- id: s2
+  output: The greatest common divisor is $g$ with the chance $g^{-2s}c$.
+  title: The greatest one
+  after:
+  - s1
+- id: s3
+  output: We have $c=\frac1{\zeta(2s)}$.
+  title: The chances add up to one
+  after:
+  - s2
+- id: s4
+  output: For $s\to1$ the chance $c$ tends to $\frac1{\zeta(2)}=\frac6{\pi^2}$.
+  title: The limit
+  after:
+  - s3

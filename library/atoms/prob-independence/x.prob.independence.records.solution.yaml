@@ -1,0 +1,64 @@
+id: x.prob.independence.records.solution
+kind: solution
+cluster: prob-independence
+status: draft
+title: Ask each place
+gist: Each place is asked for its own chance, and the chances are added although some of the events exclude one
+  another.
+body: |-
+  *The answer*
+
+  (a) $1+\frac12+\cdots+\frac1n$. (b) $\frac{n+1}3$. (c) Records are independent, and neighbouring peaks are not.
+
+  *The argument*
+
+  *Step 1.* Let $M$ be a set of $m\ge1$ places. Each place of $M$ carries the largest number in $M$ with the chance $\frac1m$. Exchanging the numbers in two places of $M$ is a bijection from the set of all orders to itself, and it carries the orders with the largest number at one of the two places to those with the largest number at the other one. So the $m$ chances are equal, and their sum is $1$.
+
+  *Step 2.* The average number of records is $1+\frac12+\cdots+\frac1n$. Place $i$ is a record if it carries the largest of the first $i$ numbers, which has the chance $\frac1i$ by the first step. The number of records is the sum of the variables that are $1$ if place $i$ is a record and $0$ otherwise. Add their expectations by [[prob.finite.expectation]].
+
+  *Step 3.* The average number of peaks is $\frac{n+1}3$. The first and the last place are peaks with the chance $\frac12$ each, since two places are compared. The other $n-2$ places are peaks with the chance $\frac13$. The sum is $1+\frac{n-2}3$.
+
+  *Step 4.* The events that $i$ and $j$ are records are independent for $i<j$. Sort the orders in which $j$ is a record by the set of the first $j$ numbers and by everything that comes after place $j$. In each class the largest of the first $j$ numbers stands at place $j$, and the other $j-1$ numbers stand at the first $j-1$ places in all $(j-1)!$ orders. By the first step, for the list of these $j-1$ numbers, place $i$ is a record in the part $\frac1i$ of each class. So both are records with the chance $\frac1j\cdot\frac1i$.
+
+  *Step 5.* Neighbouring places cannot both be peaks, since one of the two numbers is smaller. Each of the two events has a positive chance by the third step. So they are not independent, as in [[prob.independence.false-disjoint]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.independence.records
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Expectations are added without asking whether the events are independent.
+- atom: prob.independence.false-disjoint
+  capability: recognise
+  reason: Neighbouring places cannot both be peaks.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $M$ be a set of $m\ge1$ places.
+  title: Largest among some places
+- id: s2
+  output: The average number of records is $1+\frac12+\cdots+\frac1n$.
+  title: Records
+  after:
+  - s1
+- id: s3
+  output: The average number of peaks is $\frac{n+1}3$.
+  title: Peaks
+  after:
+  - s1
+- id: s4
+  output: The events that $i$ and $j$ are records are independent for $i<j$.
+  title: Two records
+  after:
+  - s1
+- id: s5
+  output: Neighbouring places cannot both be peaks, since one of the two numbers is smaller.
+  title: Two neighbours
+  after:
+  - s3

@@ -1,0 +1,40 @@
+id: prob.independence.eg-first-girl
+kind: example
+cluster: prob-independence
+status: draft
+title: Children until the first girl
+gist: In the average family less than a third of the children are boys, and in the whole country there are as many
+  boys as girls on average.
+body: |-
+  In a country each child is a girl or a boy with the chance $\frac12$, independently of all others. Each couple has children until the first girl, but at most ten. Does this lead to more girls than boys?
+
+  *Numbers of children*
+
+  Let $\tau$ be the number of children of a couple. Give one point for each boy and none for each girl. Then [[prob.independence.stopped-sum]] with $\mu=\frac12$ says that the average number of boys is $\frac12E(\tau)$. For girls it is the same. So on average there are as many boys as girls. A direct count confirms it. There is a girl with the chance $1-2^{-10}$, so this is the average number of girls. And $E(\tau)=1+\frac12+\cdots+\frac1{2^9}=2(1-2^{-10})$.
+
+  *Shares in a family*
+
+  Now ask each couple which part of their children are boys. If the first girl is child $j\le10$, the part is $\frac{j-1}j$, and it is $1$ for ten boys. The average over the couples is
+  $$\sum_{j=1}^{10}\frac{j-1}j\,2^{-j}+2^{-10}=1-\sum_{j=1}^{10}\frac1{j\,2^j}\approx0.307.$$
+
+  Both results are right. The families with many boys are large, and in the second average each family counts once, whatever its size. If each child reports the share in its family, large families count more often.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.stopped-sum
+  capability: apply
+  reason: Each child is a round, and the rule to stop looks only at the children born so far.
+- atom: prob.chance.asking-inside
+  capability: recognise
+  reason: Families and children are two ways to weigh the same outcomes.
+relations:
+- relation: illuminates
+  target: prob.independence.stopped-sum
+  reason: The rule uses the past and has a last round.
+parts:
+- id: numbers-of-children
+  title: Numbers of children
+- id: shares-in-a-family
+  title: Shares in a family

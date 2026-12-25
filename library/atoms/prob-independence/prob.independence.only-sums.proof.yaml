@@ -1,0 +1,40 @@
+id: prob.independence.only-sums.proof
+kind: proof
+cluster: prob-independence
+status: draft
+title: Move weight around four corners
+gist: Half of the weight at two opposite corners of a rectangle can be moved to the other two corners, and no column
+  and no row notices it.
+body: |-
+  *The argument*
+
+  *Step 1.* (c) implies (a). We have $E(g(X,Y))=E(a(X))+E(b(Y))$ by [[prob.finite.expectation]]. The first number depends only on the law of $X$ and the second only on the law of $Y$, by [[prob.chance.transport]].
+
+  *Step 2.* (a) implies (b). Toss a fair coin. Let $(X,Y)=(s,t)$ for heads and $(X,Y)=(s',t')$ for tails. Let $(X',Y')=(s,t')$ for heads and $(X',Y')=(s',t)$ for tails. Then $X=X'$. The variable $Y$ is $t$ for heads and $t'$ for tails, and $Y'$ is $t'$ for heads and $t$ for tails. So $Y$ and $Y'$ have the same law. By (a) $\frac12g(s,t)+\frac12g(s',t')=\frac12g(s,t')+\frac12g(s',t)$.
+
+  *Step 3.* (b) implies (c). Choose $s_0\in S$ and $t_0\in T$, and let $a(s)=g(s,t_0)$ and $b(t)=g(s_0,t)-g(s_0,t_0)$. Then (b) with $s'=s_0$ and $t'=t_0$ says $g(s,t)=g(s,t_0)+g(s_0,t)-g(s_0,t_0)=a(s)+b(t)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.independence.only-sums
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: The expectation of a sum is the sum of the expectations.
+- atom: prob.chance.transport
+  capability: apply
+  reason: The expectation of a function of one variable depends only on its law.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (c) implies (a).
+  title: Sums do not notice
+- id: s2
+  output: (a) implies (b).
+  title: Four corners
+- id: s3
+  output: (b) implies (c).
+  title: From corners to a sum

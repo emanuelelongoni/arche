@@ -1,0 +1,39 @@
+id: prob.independence.eg-sum-seven
+kind: example
+cluster: prob-independence
+status: draft
+title: The sum seven says nothing about the red die
+gist: The red die helps to make the sum seven, and still this sum leaves all its chances as they were.
+body: |-
+  A red and a white die are thrown independently. The white die is fair. The red one may be loaded, and shows $i$ with the chance $r_i$, for $i=1,\ldots,6$.
+
+  *Seven*
+
+  Whatever the red die shows, exactly one number on the white die completes it to $7$, and this number has the chance $\frac16$. So $P(\text{sum}=7\mid\text{red}=i)=\frac16$ for each $i$ with $r_i>0$. By [[prob.independence.product]] the event "the sum is $7$" is independent of the number on the red die. Who hears that the sum is $7$ still gives each $i$ the chance $r_i$.
+
+  *Six*
+
+  The number $6$ on the red die cannot be completed to $6$, and each smaller number has the chance $\frac16$. If the red die is fair, then it shows $6$ with the chance $\frac16$ before one hears that the sum is $6$, and with the chance $0$ afterwards.
+
+  *Where the reason lies*
+
+  Now let the white die be loaded, with the chances $w_1,\ldots,w_6$, and let the red one be fair. Then $P(\text{sum}=7\mid\text{red}=i)=w_{7-i}$. So the sum $7$ is independent of the red die only if all $w_j$ are equal. Independence is a property of the weights. It does not say that two things have no common cause, or that they do not influence each other.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.product
+  capability: apply
+  reason: Independence is read off from the columns of the table.
+relations:
+- relation: illuminates
+  target: prob.independence.product
+  reason: The chances of the second variable are the same in all columns.
+parts:
+- id: seven
+  title: Seven
+- id: six
+  title: Six
+- id: where-the-reason-lies
+  title: Where the reason lies

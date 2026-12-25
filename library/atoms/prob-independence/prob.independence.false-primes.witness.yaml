@@ -1,0 +1,30 @@
+id: prob.independence.false-primes.witness
+kind: witness
+cluster: prob-independence
+status: draft
+title: One to four
+gist: Among the first four numbers there are even ones and a multiple of three, but no number is both.
+body: |-
+  Let $N=4$, $p=2$ and $q=3$. The even numbers $2,4$ have the chance $\frac12$, and $3$ has the chance $\frac14$. No number up to $4$ is a multiple of $6$. So the chance of both events is $0$, and not $\frac18$.
+
+  *What is true*
+
+  If $N$ is a multiple of $pq$, the events are independent, since exactly $\frac N{pq}$ of the numbers are multiples of both. One may also use [[prob.independence.subgroups]] for the multiples of $p$ and of $q$ among the remainders modulo $N$. But for no $N\ge3$ does this work for all prime numbers up to $N$ at once. By [[nt.primes.bertrand]] there is a prime number $q>2$ with $\frac N2<q\le N$. Its only multiple in the list is $q$ itself, which is odd. So the events for $2$ and $q$ have positive chances and exclude each other.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.independence.false-primes
+requires:
+- atom: prob.independence.false-primes
+  capability: read
+  reason: The smallest interesting case is put into it.
+- atom: prob.independence.subgroups
+  capability: apply
+  reason: It explains why the claim holds if the end of the list fits.
+- atom: nt.primes.bertrand
+  capability: apply
+  reason: There is always a prime number in the upper half of the list.
+parts:
+- id: what-is-true
+  title: What is true

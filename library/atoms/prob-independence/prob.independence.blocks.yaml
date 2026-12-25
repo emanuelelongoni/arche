@@ -1,0 +1,21 @@
+id: prob.independence.blocks
+kind: statement
+cluster: prob-independence
+status: draft
+title: Independence one step at a time
+gist: Variables are independent if each new one is independent of all earlier ones together, and then functions
+  of separate groups are independent too.
+body: |-
+  Let $X_1,\ldots,X_n$ be random variables on a countable probability space, $n\ge2$. For $1\le k<n$ the list $(X_1,\ldots,X_k)$ is one random variable, whose values are lists.
+
+  (a) $X_1,\ldots,X_n$ are independent if and only if for each $k$ with $1\le k<n$ the variables $(X_1,\ldots,X_k)$ and $X_{k+1}$ are independent.
+
+  (b) If $X_1,\ldots,X_n$ are independent, $1\le k<n$, and $f,g$ are functions, then $f(X_1,\ldots,X_k)$ and $g(X_{k+1},\ldots,X_n)$ are independent.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.definition
+  capability: read
+  reason: It defines independence for a list of variables and for two variables, of which one may be a list.

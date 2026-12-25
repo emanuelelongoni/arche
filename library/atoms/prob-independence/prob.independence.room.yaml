@@ -1,0 +1,23 @@
+id: prob.independence.room
+kind: statement
+cluster: prob-independence
+status: draft
+title: How much room independence needs
+gist: Many independent variables need a number of outcomes that doubles with each variable, and independence in
+  pairs needs only one more outcome for each.
+body: |-
+  Let $X_1,\ldots,X_n$ be random variables on a finite probability space, $n\ge1$. Suppose that none of them takes one value with the probability $1$. Let $m$ be the number of outcomes of positive weight.
+
+  (a) If $X_1,\ldots,X_n$ are independent, then $m\ge2^n$.
+
+  (b) If any two of them are independent, then $m\ge n+1$.
+
+  (c) Let $n=2^k-1$ with $k\ge1$. After $k$ tosses of a fair coin there are $2^k=n+1$ outcomes. On these one can define $n$ variables that take the values $0$ and $1$ with the probability $\frac12$ each, such that any two of them are independent.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.definition
+  capability: read
+  reason: It distinguishes independent variables from variables that are independent in pairs.

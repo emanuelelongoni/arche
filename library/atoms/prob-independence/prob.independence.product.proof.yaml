@@ -1,0 +1,50 @@
+id: prob.independence.product.proof
+kind: proof
+cluster: prob-independence
+status: draft
+title: Add over the opposite corner
+gist: The equations for all rectangles, added up, give the product of the two sums at the border of the table.
+body: |-
+  *The argument*
+
+  Only countably many values are taken, and all others have the chance $0$. So the sums over $s$ and $t$ are sums over countable sets. We have $\sum_tW(s,t)=P(X=s)$ and $\sum_sW(s,t)=P(Y=t)$.
+
+  *Step 1.* (a) implies (b). If $P(X=s)>0$, then $P(Y=t\mid X=s)=\frac{W(s,t)}{P(X=s)}=P(Y=t)$, and this does not depend on $s$.
+
+  *Step 2.* (b) implies (a). Let $r(t)$ be the common value of $P(Y=t\mid X=s)$. Then $W(s,t)=P(X=s)\,r(t)$ for all $s$, since both sides are $0$ if $P(X=s)=0$. The sum over $s$ gives $P(Y=t)=r(t)$.
+
+  *Step 3.* (a) and (c) are equivalent. If (a) holds, both sides of (c) are the product of the same four numbers. If (c) holds, add it over all $s'$ and $t'$. The left side becomes $W(s,t)$, because all entries of the table have the sum $1$. The right side becomes $\sum_{t'}W(s,t')\cdot\sum_{s'}W(s',t)=P(X=s)P(Y=t)$.
+
+  *Step 4.* (a) and (d) are equivalent. If (a) holds, then
+  $$E(f(X)g(Y))=\sum_{s,t}f(s)g(t)P(X=s)P(Y=t)=\sum_sf(s)P(X=s)\cdot\sum_tg(t)P(Y=t).$$
+  The sums converge absolutely, because $f$ and $g$ are bounded. If (d) holds, take for $f$ the function that is $1$ at $s$ and $0$ elsewhere, and for $g$ the same with $t$. This gives (a). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.independence.product
+requires:
+- atom: prob.independence.definition
+  capability: apply
+  reason: Conditional chances are entries of the table divided by the sum of their row or column.
+- atom: prob.chance.discrete
+  capability: apply
+  reason: Sums over countably many values may be taken in groups if they converge absolutely.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: Same columns
+- id: s2
+  output: (b) implies (a).
+  title: The product again
+  after:
+  - s1
+- id: s3
+  output: (a) and (c) are equivalent.
+  title: Rectangles
+- id: s4
+  output: (a) and (d) are equivalent.
+  title: Expectations

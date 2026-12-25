@@ -1,0 +1,55 @@
+id: prob.independence.zeta.proof
+kind: proof
+cluster: prob-independence
+status: draft
+title: Euler's product as the chance of drawing one
+gist: A number is one exactly if no prime divides it, and the primes decide this independently.
+body: |-
+  *The idea*
+
+  The weight of a product is the product of the weights, up to the factor $\zeta(s)$. So taking a factor $d$ out of a number changes nothing but the scale.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $m\ge1$ we have $P(dm)=d^{-s}P(m)$. The sum over all $m$ is the chance that $d$ divides $n$, so it is $d^{-s}$. Dividing by it, one gets $P(n=dm\mid d\text{ divides }n)=P(m)$, which is the second claim.
+
+  *Step 2.* Part (b) holds. Let $p_1,\ldots,p_r$ be different prime numbers, and let $c$ be the chance that none of them divides $n$. Let $k_1,\ldots,k_r\ge0$ and $D=p_1^{k_1}\cdots p_r^{k_r}$. By [[nt.division.exponents]] the numbers with $v_{p_i}(n)=k_i$ for all $i$ are exactly the numbers $Dm$, where none of the $p_i$ divides $m$. With $P(Dm)=D^{-s}P(m)$ this gives
+  $$P(v_{p_1}=k_1,\ldots,v_{p_r}=k_r)=c\,p_1^{-k_1s}\cdots p_r^{-k_rs}.$$
+  The sum over all $k_1,\ldots,k_r$ is $1$, and it is $c$ times the product of the geometric series $\sum_kp_i^{-ks}=\frac1{1-p_i^{-s}}$. So $c=\prod_i(1-p_i^{-s})$, and the chance is the product of the numbers $(1-p_i^{-s})p_i^{-k_is}$. The case $r=1$ gives the law of one exponent, and then the formula says that the exponents are independent.
+
+  *Step 3.* Part (c) holds. By the second step $c_r=\prod_{i=1}^r(1-p_i^{-s})$ is the chance that none of the first $r$ prime numbers divides $n$. The number $1$ has this property. Every other number with this property has a prime factor larger than $p_r$, and so it is itself larger than $p_r$. Hence
+  $$P(1)\le c_r\le P(1)+P(n>p_r).$$
+  There are infinitely many prime numbers, so $p_r\to\infty$ and the last chance tends to $0$. Finally $P(1)=\frac1{\zeta(s)}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.independence.zeta
+requires:
+- atom: prob.independence.product
+  capability: recognise
+  reason: A table of chances that is a product of functions of each variable belongs to independent variables.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The numbers with given exponents at some primes are the multiples of one number by numbers that these
+    primes do not divide.
+- atom: prob.chance.discrete
+  capability: apply
+  reason: Chances of countable sets are sums of weights.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Multiples
+- id: s2
+  output: Part (b) holds.
+  title: Finitely many primes
+- id: s3
+  output: Part (c) holds.
+  title: The product
+  after:
+  - s2

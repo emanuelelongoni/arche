@@ -1,0 +1,41 @@
+id: prob.independence.stopped-sum.proof
+kind: proof
+cluster: prob-independence
+status: draft
+title: Whether a round is played is known before it
+gist: Write the sum over all rounds, and count a round only if it is played.
+body: |-
+  *The argument*
+
+  Let $Z_t$ be $1$ if $\tau\ge t$ and $0$ otherwise. So $Z_t=1$ means that round $t$ is played.
+
+  *Step 1.* For $1\le t\le n$ we have $E(X_tZ_t)=\mu\,P(\tau\ge t)$. The event $\tau\ge t$ is the complement of $\tau\le t-1$, so for $t\ge2$ it is determined by $X_1,\ldots,X_{t-1}$, and $Z_t$ is a function of these variables. For $t=1$ it is determined by nothing, so $Z_1$ is constant. In both cases $X_t$ and $Z_t$ are independent. So $E(X_tZ_t)=E(X_t)E(Z_t)$ by [[prob.independence.product]].
+
+  *Step 2.* The formula holds. We have $X_1+\cdots+X_\tau=X_1Z_1+\cdots+X_nZ_n$. By the first step the expectation is $\mu\sum_{t=1}^nP(\tau\ge t)$. This sum is $E(\tau)$ by [[prob.chance.tail-sum]], since $\tau\le n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.independence.stopped-sum
+requires:
+- atom: prob.independence.product
+  capability: apply
+  reason: The expectation of a product of functions of two independent variables is the product of the expectations.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Finitely many expectations can be added.
+- atom: prob.chance.tail-sum
+  capability: apply
+  reason: The mean of the stopping time is the sum of the chances that a round is played.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $1\le t\le n$ we have $E(X_tZ_t)=\mu\,P(\tau\ge t)$.
+  title: One round
+- id: s2
+  output: The formula holds.
+  title: All rounds
+  after:
+  - s1

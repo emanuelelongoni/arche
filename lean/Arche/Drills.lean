@@ -446,6 +446,14 @@ import Arche.Drills.Items.FogOnTheMountain
 import Arche.Drills.Items.FourCorners
 import Arche.Drills.Items.NaturalRules
 import Arche.Drills.Items.PercentsAdd
+import Arche.Drills.Items.NormalSubgroup
+import Arche.Drills.Claims.NormalSubgroup
+import Arche.Drills.Items.QuotientGroup
+import Arche.Drills.Claims.QuotientGroup
+import Arche.Drills.Items.OrderOfElement
+import Arche.Drills.Claims.OrderOfElement
+import Arche.Drills.Items.Group
+import Arche.Drills.Claims.Group
 import Arche.Drills.Items.QuotientRings
 import Arche.Drills.Claims.ContinuousMaps
 import Arche.Drills.Items.ContinuousMaps

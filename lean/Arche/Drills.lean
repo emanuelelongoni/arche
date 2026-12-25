@@ -189,6 +189,8 @@ import Arche.Drills.Items.OneFactorisation
 import Arche.Drills.Items.ThreePoints
 import Arche.Drills.Items.WhatIsReached
 import Arche.Drills.Items.DistancesAlone
+import Arche.Drills.Items.TwoWays
+import Arche.Drills.Items.WhatOverlaps
 import Arche.Drills.Items.AllAround
 import Arche.Drills.Items.FromOutside
 import Arche.Drills.Items.WithoutARuler

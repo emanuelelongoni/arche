@@ -161,3 +161,149 @@ with Fig("bars", 104) as f:
             else:
                 f.dot(x, y, "a" if j < i else "b", 5.5)
         f.text(140, y + 5, ("0 × _a_, 2 × _b_", "1 × _a_, 1 × _b_", "2 × _a_, 0 × _b_")[i], "start")
+
+# ---------------------------------------------------------------- what does one learn by counting the same thing twice
+page("dev.comb.tally.double-count.two-ways")
+
+
+def grid(f, x0, y0, w, h, rows, cols):
+    for r in range(rows + 1):
+        f.line(x0, y0 + r * h, x0 + cols * w, y0 + r * h, "h")
+    for c in range(cols + 1):
+        f.line(x0 + c * w, y0, x0 + c * w, y0 + rows * h, "h")
+
+
+# Who danced with whom: the sums of the rows and of the columns.
+with Fig("corner", 158) as f:
+    marks = {(0, 0), (0, 1), (1, 0), (2, 0), (2, 1), (2, 2)}
+    w, h, x0, y0 = 42, 34, 44, 14
+    grid(f, x0, y0, w, h, 3, 3)
+    for r, c in marks:
+        f.dot(x0 + (c + .5) * w, y0 + (r + .5) * h, "a", 6)
+    for i in range(3):
+        f.text(x0 + 3 * w + 24, y0 + (i + .5) * h + 5, str(sum(r == i for r, c in marks)))
+        f.text(x0 + (i + .5) * w, y0 + 3 * h + 24, str(sum(c == i for r, c in marks)))
+    f.text(x0 + 3 * w + 24, y0 + 3 * h + 24, str(len(marks)), size=18)
+
+# A round table: friends outside, cards inside, all wrong. How many are right after each turn?
+import math
+
+with Fig("round", 236) as f:
+    names, cards = "ABCDEF", "CEAFBD"
+    n = len(names)
+    right = [sum(cards[(i - t) % n] == names[i] for i in range(n)) for t in range(n)]
+    assert right[0] == 0 and sum(right) == n and max(right) >= 2
+    at = lambda i, r: (128 + r * math.sin(2 * math.pi * i / n), 92 - r * math.cos(2 * math.pi * i / n))
+    f.raw('<circle class="wash" cx="128" cy="92" r="58"/>')
+    for i in range(n):
+        x, y = at(i, 78); f.text(x, y + 5, names[i], size=16)
+        x, y = at(i, 42); f.text(x, y + 5, f"_{cards[i]}_", size=14)
+    for t, k in enumerate(right):
+        x = 38 + 36 * t
+        f.text(x, 234, str(t), size=12)
+        for j in range(k):
+            f.dot(x, 212 - 13 * j, "a", 4.6)
+    f.path("M20 220H236", "h")
+
+# Groups of two from four people, two with a hat (dark), sorted by the number of hats.
+with Fig("hats", 150) as f:
+    groups = list(it.combinations(range(4), 2))
+    for k in range(3):
+        row = [g for g in groups if sum(p < 2 for p in g) == k]
+        y = 22 + 48 * k
+        for j, g in enumerate(row):
+            x = 26 + 50 * j
+            f.box(x - 14, y - 14, 42, 28, "wash", r=12)
+            for q, p in enumerate(g):
+                f.dot(x - 2 + 18 * q, y, "a" if p < 2 else "c", 5.4)
+                f.text(x - 2 + 18 * q, y + 27, "PQRS"[p], size=11)
+        f.text(240, y + 5, str(len(row)))
+
+# The infinite table with 1 on the diagonal and -1 beside it.
+with Fig("diagonal", 176) as f:
+    a = lambda r, c: 1 if r == c else -1 if c == r + 1 else 0
+    for r in range(4):
+        for c in range(5):
+            v = a(r, c)
+            f.text(28 + 32 * c, 26 + 28 * r, str(v).replace("-", "−"), size=15 if v else 12)
+        f.text(184, 26 + 28 * r, "…"); f.text(228, 26 + 28 * r, "0", size=16)
+        assert sum(a(r, c) for c in range(9)) == 0
+    f.line(204, 8, 204, 166, "h"); f.line(12, 134, 246, 134, "h")
+    for c in range(5):
+        f.text(28 + 32 * c, 158, str(sum(a(r, c) for r in range(9))), size=16)
+    f.text(184, 158, "…"); f.text(92, 128, "…")
+
+# ---------------------------------------------------------------- how does one count what overlaps
+page("dev.comb.tally.exactly.what-overlaps")
+
+# Three sets of two points, drawn as lines: a triangle and a star.
+with Fig("lines", 128) as f:
+    tri = [(20, 100), (100, 100), (60, 30)]
+    for a, b in it.combinations(tri, 2):
+        f.line(*a, *b)
+    for p in tri:
+        f.dot(*p, "a", 5.4)
+    c, tips = (190, 76), [(190, 22), (150, 104), (230, 104)]
+    for p in tips:
+        f.line(*c, *p)
+    for p in [c, *tips]:
+        f.dot(*p, "a", 5.4)
+    f.text(60, 126, "3"); f.text(190, 126, "4")
+
+# How often each region of three circles is counted: after the sizes, and after the pairs.
+with Fig("weights", 128) as f:
+    for x0, count in ((64, lambda d: d), (192, lambda d: d - d * (d - 1) // 2)):
+        at = lambda ang, r: (x0 + r * math.sin(ang), 62 - r * math.cos(ang))
+        third = 2 * math.pi / 3
+        for k in range(3):
+            x, y = at(k * third, 20)
+            f.raw(f'<circle class="l" fill="none" cx="{x:.1f}" cy="{y:.1f}" r="32"/>')
+            x, y = at(k * third, 38); f.text(x, y + 5, str(count(1)))
+            x, y = at((k + .5) * third, 22); f.text(x, y + 5, str(count(2)))
+        f.text(x0, 67, str(count(3)), size=17)
+
+# The subsets of {a, b, c}, each joined to its partner by the switch c.
+with Fig("switch", 164) as f:
+    for i, s in enumerate(["", "a", "b", "ab"]):
+        y = 22 + 38 * i
+        f.line(76, y, 172, y, "h")
+        for x, t in ((68, s), (180, s + "c")):
+            f.dot(x, y, "a" if len(t) % 2 == 0 else "c", 5.4)
+        f.text(36, y + 5, f"_{s}_" if s else "∅"); f.text(212, y + 5, f"_{s}c_")
+
+# The subsets of a set with four elements by size; the switch joins size j to size j + 1. Cut after size 2.
+with Fig("cut", 206) as f:
+    level = lambda j: 184 - 38 * j
+    without = [s for j in range(4) for s in it.combinations("abd", j)]
+    place = {}
+    for j in range(5):
+        row = [s for s in without if len(s) == j - 1], [s for s in without if len(s) == j]
+        for k, s in enumerate(row[0]):
+            place[s, True] = (34 + 30 * k, level(j))
+        for k, s in enumerate(row[1]):
+            place[s, False] = (148 + 30 * k, level(j))
+        f.text(246, level(j) + 5, str(j), size=13)
+    for s in without:
+        if len(s) < 2:
+            f.line(*place[s, False], *place[s, True], "h")
+    cut = level(2) - 19
+    f.path(f"M12 {cut}H232", "x")
+    for (s, has), (x, y) in place.items():
+        alone = len(s) == 2 and not has
+        f.dot(x, y, "a" if alone else "c", 6 if alone else 4.6)
+    assert sum(len(s) == 2 for s in without) == 3
+
+# The chance that nobody has the own hat.
+with Fig("settle", 170) as f:
+    from math import factorial
+    def D(n):
+        return sum(all(p[i] != i for i in range(n)) for p in it.permutations(range(n)))
+    chance = [D(n) / factorial(n) for n in range(1, 9)]
+    X, Y = lambda n: 30 + 27 * (n - 1), lambda v: 136 - 230 * v
+    f.path(f"M18 {Y(0):.1f}H236", "h")
+    f.line(18, Y(math.exp(-1)), 236, Y(math.exp(-1)), "x")
+    for n, v in enumerate(chance, 1):
+        if n < 8:
+            f.line(X(n), Y(v), X(n + 1), Y(chance[n]), "h")
+    for n, v in enumerate(chance, 1):
+        f.dot(X(n), Y(v), "a", 4.6); f.text(X(n), 160, str(n), size=12)

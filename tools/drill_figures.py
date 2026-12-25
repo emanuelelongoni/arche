@@ -636,3 +636,109 @@ with Fig("turned", 172) as f:
     f.text(204, 114, "_i_", "start", 12)
     f.text(64, 14, "3 · 2 points"); f.text(192, 14, "3 + 2 points")
     f.text(64, 158, "the product"); f.text(192, 158, "the sum")
+
+
+# White made with three sets of lamps. The amounts are solved for, not placed.
+def _solve(cols, v):
+    """The coordinates of v in a basis of three vectors, by Cramer's rule."""
+    from fractions import Fraction
+    det = lambda a, b, c: (a[0] * (b[1] * c[2] - b[2] * c[1]) - b[0] * (a[1] * c[2] - a[2] * c[1])
+                           + c[0] * (a[1] * b[2] - a[2] * b[1]))
+    d = det(*cols)
+    return [Fraction(det(*[v if j == i else c for j, c in enumerate(cols)]), d) for i in range(3)]
+
+
+with Fig("whitelamps", 206) as f:
+    lamp = {"red": (1, 0, 0), "green": (0, 1, 0), "blue": (0, 0, 1), "yellow": (1, 1, 0), "cyan": (0, 1, 1)}
+    for row, names in enumerate((("red", "green", "blue"), ("yellow", "green", "blue"), ("yellow", "green", "cyan"))):
+        y = 42 + 64 * row
+        f.path(f"M24 {y}H232", "h")
+        for j, (nm, c) in enumerate(zip(names, _solve([lamp[n] for n in names], (1, 1, 1)))):
+            x, high = 58 + 70 * j, 26 * float(c)
+            if high:
+                f.raw(f'<rect class="{"a" if nm == "green" else "wash"}" x="{x - 9}" y="{n1(y - max(high, 0))}" width="18" height="{n1(abs(high))}" rx="2"/>')
+            f.text(x + 15, y + (-7 if c >= 0 else 20), str(c).replace("-", "−"), "start")
+            f.text(x - (13 if c < 0 else 0), y + 17, nm, "end" if c < 0 else "middle", 12)
+
+# One vector v and one basis vector b1. The coordinate of v at b1 depends on the direction of the other.
+with Fig("streets", 196) as f:
+    ox, oy, ux, uy = 40, 150, 38, 0
+    at = lambda a, b: (ox + a * ux + b * 0, oy - b * 38)          # the plane, b1 = (1, 0)
+    v = (3, 2)
+    f.path(f"M14 {oy}H246", "l")
+    for k, (d, lab) in enumerate((((0, 1), "_b_₂"), ((1, 1), "_b_₂′"))):
+        for a in range(0, 6):
+            p, q = at(a - .35 * d[0], -.35), at(a + 3.1 * d[0], 3.1)
+            if q[0] <= 250 or True:
+                t = min(1, (250 - p[0]) / (q[0] - p[0])) if q[0] > 250 else 1
+                if p[0] < 246:
+                    f.path(f"M{n1(p[0])} {n1(p[1])}L{n1(p[0] + t * (q[0] - p[0]))} {n1(p[1] + t * (q[1] - p[1]))}",
+                           "h", ' stroke-dasharray="3 4"' if k else "")
+        foot = v[0] - v[1] * d[0]                                  # v = foot * b1 + 2 * b2
+        x, y = at(foot, 0)
+        f.line(x, y, *at(*v), "x" if k else "l")
+        f.dot(x, y, "c" if k else "a", 4)
+        f.text(x, y + 20, str(foot))
+    f.arrow(*at(0, 0), *at(1, 0), 0, cut=(0, 0)); f.arrow(*at(0, 0), *at(0, 1), 0, cut=(0, 0)); f.arrow(*at(0, 0), *at(1, 1), 0, cut=(0, 0))
+    f.dot(*at(*v), "b", 5); f.text(at(*v)[0] + 10, at(*v)[1] - 8, "_v_", "start")
+    f.text(at(1, 0)[0] - 21, oy + 20, "_b_₁"); f.text(at(0, 1)[0] - 9, at(0, 1)[1] + 4, "_b_₂", "end")
+    f.text(at(1, 1)[0] + 8, at(1, 1)[1] + 2, "_b_₂′", "start")
+
+# Years of birth and ages in 2030 on one line. The ages are computed from the years.
+with Fig("birthyears", 150) as f:
+    px = lambda y: 44 + (y - 1987) * 7
+    for y, name in ((44, "born"), (104, "age in 2030")):
+        f.path(f"M14 {y}H242", "l"); f.text(14, y - 28 if y < 60 else y + 40, name, "start", 12)
+    for c, k in ((1990, "a"), (1995, "b"), (2000, "a"), (2010, "c")):
+        f.path(f"M{n1(px(c))} 44V104", "h")
+        f.dot(px(c), 44, k); f.dot(px(c), 104, k)
+        f.text(px(c), 32, str(c), size=12); f.text(px(c), 124, str(2030 - c), size=12)
+
+# The average of three corners, found in two steps.
+with Fig("stepwise", 172) as f:
+    A, B, C = (62, 22), (26, 146), (226, 146)
+    M = tuple((b + c) / 2 for b, c in zip(B, C)); S = tuple((a + b + c) / 3 for a, b, c in zip(A, B, C))
+    f.path(f"M{A[0]} {A[1]}L{B[0]} {B[1]}L{C[0]} {C[1]}Z", "l")
+    f.line(*A, *M, "x")
+    for P, Q, R in ((B, A, C), (C, A, B)):
+        f.line(*P, *[(q + r) / 2 for q, r in zip(Q, R)], "h")
+    for P in (A, B, C):
+        f.dot(*P, "a")
+    f.dot(*M, "c"); f.dot(*S, "b", 5.4)
+    f.text(A[0], A[1] - 9, "_A_"); f.text(B[0] - 4, B[1] + 20, "_B_"); f.text(C[0] + 4, C[1] + 20, "_C_")
+    f.text(M[0], M[1] + 20, "_M_"); f.text(S[0] + 12, S[1] - 6, "_S_", "start")
+
+# The signs of the three weights. The lines through the sides cut the plane into seven parts.
+with Fig("weightsigns", 190) as f:
+    A, B, C = (128, 58), (84, 132), (172, 132)
+    at = lambda a, b, c: tuple(a * p + b * q + c * r for p, q, r in zip(A, B, C))
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (A, B, C)) + "Z", "wash")
+    for P, Q in ((A, B), (B, C), (C, A)):
+        t = .92
+        f.line(*[p + t * (p - q) for p, q in zip(P, Q)], *[q + t * (q - p) for p, q in zip(P, Q)])
+    third = 1 / 3
+    for w in ((third, third, third), (.75, .75, -.5), (.75, -.5, .75), (-.5, .75, .75), (2, -.5, -.5), (-.5, 2, -.5), (-.5, -.5, 2)):
+        x, y = at(*w)
+        f.text(x, y + 4, "".join("+" if v > 0 else "−" for v in w), size=13)
+    for P, n, dx, dy in ((A, "_A_", 14, 4), (B, "_B_", -3, -10), (C, "_C_", 3, -10)):
+        f.dot(*P, "a", 4); f.text(P[0] + dx, P[1] + dy, n)
+
+# A linear map of the plane V to a line. The kernel k runs along (1, 2) and T(x, y) = 2x - y, so each line along k
+# goes to one point. C is any line through 0 in another direction, and meets each of them once.
+with Fig("kernellines", 222) as f:
+    ox, oy, u = 122, 100, 17
+    at = lambda x, y: (ox + u * x, oy - u * y)
+    T = lambda x, y: 2 * x - y
+    c = (2.2, .4)                                   # the direction of C
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (at(-7, -4.6), at(7.2, -4.6), at(7.2, 4.6), at(-7, 4.6))) + "Z", "wash")
+    for v in range(-2, 3):
+        t = v * 3.4                                  # the line where T = t
+        f.line(*at((t - 4.6) / 2, -4.6), *at((t + 4.6) / 2, 4.6), "l" if t == 0 else "h")
+        s = t / T(*c)
+        f.dot(*at(s * c[0], s * c[1]), "a" if t else "c", 4)
+        f.dot(ox + .62 * u * t, 200, "a" if t else "c", 4)
+    f.line(*at(-6.6, -6.6 * c[1] / c[0]), *at(6.6, 6.6 * c[1] / c[0]), "x")
+    f.path("M22 200H234", "l")
+    f.arrow(ox - 96, 178, ox - 96, 198, 0, cut=(0, 0)); f.text(ox - 88, 194, "_T_", "start")
+    x, y = at(2.3, 4.6); f.text(x, y - 5, "ker _T_")
+    f.text(at(6.6, 0)[0] + 2, at(6.6, 6.6 * c[1] / c[0])[1] - 6, "_C_", "end"); f.text(236, 192, "im _T_", "end")

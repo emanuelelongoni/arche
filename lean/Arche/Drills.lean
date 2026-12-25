@@ -433,3 +433,9 @@ import Arche.Drills.Items.TwoAltimeters
 import Arche.Drills.Items.FogOnTheMountain
 import Arche.Drills.Items.FourCorners
 import Arche.Drills.Items.PercentsAdd
+import Arche.Drills.Items.BasisPage
+import Arche.Drills.Claims.BasisPageA
+import Arche.Drills.Claims.BasisPageB
+import Arche.Drills.Items.AveragePage
+import Arche.Drills.Claims.AveragePageA
+import Arche.Drills.Claims.AveragePageB

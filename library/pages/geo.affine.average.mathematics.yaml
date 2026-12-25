@@ -1,0 +1,116 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: every-scale
+  place: the first claim
+  claim: Let λ₁, …, λₙ be real numbers. For all real a ≠ 0, b and x₁, …, xₙ the number Σ λᵢ(a xᵢ + b) equals a Σ λᵢxᵢ
+    + b, if and only if Σ λᵢ = 1.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AveragePageA.lean
+    declaration: Arche.Drills.Claims.AveragePageA.every_scale
+    scope: The whole claim, both directions, for any number of real weights.
+- id: ages
+  place: the opening
+  claim: Let age(y) = 2030 − y for a year y. Then age(1990) = 40, age(2000) = 30, and 40 + 30 = 70 = age(1960), while 1990 + 2000 = 3990 is not 1960. The average of 1990 and 2000 is 1995, and that of 40 and 30 is 35 = age(1995). 2·2000 − 1990 = 2010 and 2·30 − 40 = 20 = age(2010). If every x_i grows by 1, then Σ λᵢxᵢ grows by Σ λᵢ, for all real λᵢ; so the sum of two ages grows by 2 and the average by 1.
+- id: table
+  place: the first table
+  claim: In an affine space over the reals the point ⅓A + ⅓B + ⅓C lies on each of the three lines that join a corner to
+    the midpoint of the other two, at two thirds of the way; and if A, B, C are not on a line it is the only common point
+    of these lines. D = A + B − C satisfies D − B = A − C and D − A = B − C. Every average (weights with the sum 1, any
+    field) of solutions of a system Ax = b is a solution. Every average of functions with F′ = f has the derivative f,
+    for f from ℝ to ℝ. Every average of polynomials with p(0) = 1 has the value 1 at 0. For the last, the sum of two has
+    the value 2.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AveragePageA.lean
+    declaration: Arche.Drills.Claims.AveragePageA.table
+    scope: 'All parts: the three medians and the parallelogram in every affine space over the real numbers, with the averages
+      calculated from an arbitrary origin; solutions of Ax = b over any field, with finitely many unknowns and any number
+      of equations; functions from ℝ to ℝ with a given derivative; polynomials over any field. The first row of the table
+      on the page (moments) is not in the claim and not in the theorem.'
+- id: no-other-rule
+  place: the second claim
+  claim: Let X be an affine space over a field K whose dimension is at least n − 1 (it may be infinite), n ≥ 1. Let F
+    send each n-tuple of points to a point with F(f∘P) = f(F(P)) for every affine map f from X to X (invertible or not).
+    Then there are λ₁, …, λₙ in K with Σ λᵢ = 1 and F(P) = Σ λᵢPᵢ for all P.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AveragePageA.lean
+    declaration: Arche.Drills.Claims.AveragePageA.no_other_rule
+    scope: The whole claim, for every field and every affine space of dimension at least n − 1, finite or infinite. The
+      average is written with an arbitrary origin O, and the weights depend neither on the points nor on O.
+- id: median
+  place: after the second claim, and neighbours
+  claim: The median of three real numbers respects all maps x ↦ ax + b (also with a ≤ 0), and there are no weights λ,
+    μ, ν with median(x, y, z) = λx + μy + νz for all x, y, z. The median of 1, 2, 9 is 2 and their mean is 4.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AveragePageA.lean
+    declaration: Arche.Drills.Claims.AveragePageA.median
+    scope: All parts, for all real a and b, and for weights with any sum. The median is defined by maxima and minima;
+      the lemma middle_spec proves that the order of the three numbers does not matter and that of three numbers in order
+      it is the second.
+- id: least-squares
+  place: the third claim
+  claim: In a real inner product space let Σ λᵢ = 1 and S = Σ λᵢPᵢ. For every Q, Σ λᵢ|Pᵢ − Q|² = Σ λᵢ|Pᵢ − S|² + |Q −
+    S|². So the sum on the left is least exactly at Q = S. The weights may be negative.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AveragePageB.lean
+    declaration: Arche.Drills.Claims.AveragePageB.least_squares
+    scope: 'For finitely many points of any real inner product space (or an affine space over one) and any real weights
+      with the sum 1, negative ones included: the identity for every Q, and that the sum is least at Q exactly when Q
+      is the average S.'
+- id: neighbours
+  place: neighbours and techniques
+  claim: Over any field, for weights with the sum 1, S = Σ λᵢPᵢ is the only point with Σ λᵢ(Pᵢ − S) = 0. The combination
+    Σ λᵢ(xᵢ, yᵢ, 1) in K³ has the last entry Σ λᵢ. Two halves of a way s > 0 at the speeds 60 and 120 take the time (s/2)/60
+    + (s/2)/120, and s divided by it is 80, which is ⅔·60 + ⅓·120, with the shares of the time as weights. If a finite
+    group acts on an affine space over K by affine maps and its order is not 0 in K, the average of the points g·P with
+    equal weights is fixed by every element of the group. If the weights are all equal, n·λ = 1, so in the field with
+    two elements n is odd, and for odd n the weights 1 work.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AveragePageB.lean
+    declaration: Arche.Drills.Claims.AveragePageB.neighbours
+    scope: 'All parts: the average is the only point where the pulls cancel, over any field; the last entry of a combination
+      of vectors (x, y, 1); the average speed 80 for every way s > 0, with the shares of the time 2/3 and 1/3 as weights;
+      the average over a finite group of affine maps is fixed when the order is not 0 in the field; equal weights satisfy
+      nλ = 1, and in the field with two elements (the integers modulo 2) they exist only for odd n, where the weights
+      1 work.'
+- id: words
+  place: last table
+  claim: In an affine space with more than one point over a field, with numbers λ₁, …, λₙ, n ≥ 1, the vector Σ λᵢ(Pᵢ −
+    O) is the same for all O (for given points) exactly when Σ λᵢ = 0, and the point O + Σ λᵢ(Pᵢ − O) is the same for
+    all O exactly when Σ λᵢ = 1.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AveragePageB.lean
+    declaration: Arche.Drills.Claims.AveragePageB.words
+    scope: 'For any field, any affine space with more than one point and any fixed list of points: the combination of
+      the shifts is the same from every origin exactly when the numbers have the sum 0, and the point reached from the
+      origin is the same exactly when they have the sum 1.'
+- id: tetrahedron
+  place: first problem
+  claim: For points A, B, C, D of a real affine space let S be their average with the weights ¼. Then S = ¼A + ¾M for
+    the average M of B, C, D with the weights ⅓, and likewise for the other three corners; and S is the midpoint of the
+    midpoints of A, B and of C, D, and likewise for the other two pairings.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AveragePageB.lean
+    declaration: Arche.Drills.Claims.AveragePageB.tetrahedron
+    scope: 'For any four points of a real affine space, in general position or not: the average with the weights 1/4 is
+      1/4 of each corner and 3/4 of the average of the other three, for all four corners, and it is the midpoint of the
+      two midpoints for all three pairings.'
+- id: stays
+  place: second problem
+  claim: Let f be an affine map of an affine space (non-empty) over a field K to itself. If f(f(P)) = P for all P and
+    2 is not 0 in K, then ½P + ½f(P) is fixed by f, for every P. If f(f(f(P))) = P for all P and 3 is not 0 in K, then
+    the average of P, f(P), f(f(P)) with the weights ⅓ is fixed. Over the field with two elements the affine map (x, y)
+    ↦ (x + 1, y) is its own inverse and fixes no point.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AveragePageB.lean
+    declaration: Arche.Drills.Claims.AveragePageB.stays
+    scope: 'For an affine map of an affine space over any field to itself: the fixed average of P and f(P) when f∘f is
+      the identity and 2 is not 0, and of P, f(P), f(f(P)) when f∘f∘f is the identity and 3 is not 0. Also that (x, y)
+      ↦ (x + 1, y) over the integers modulo 2 is affine, its own inverse, and fixes no point.'

@@ -1,0 +1,240 @@
+owner: dev.cat.natural.preserves.through-and-back
+piles:
+- name: laws
+  title: Are both laws kept?
+  show: 1
+  place: after "the first law does not follow from the second"
+  note: '*Test the identity first.* It takes the least work. Then follow one element through two steps, once with the composite
+    and once step by step.'
+  items:
+  - id: dev.cat.natural.preserves.through-and-back/both-laws
+    marks: {purpose: functor-laws, capability: apply, about: [cat.forget.functor], needs: [], world: sets, load: 2, belief: A
+        rule that gives a map for each map is a functor.}
+    form: choice
+    many: true
+    question: 'Each rule sends a set $X$ to a new set, and a map $f : X \to Y$ to a map between the new sets. Which rules
+      send the identity to the identity, and $g \circ f$ always to the composite of the two results?'
+    options:
+    - $X$ goes to $X \times X$, and $f$ to $(x, y) \mapsto (f(x), f(y))$
+    - $X$ goes to the set of its subsets, and $f$ to $A \mapsto f(A)$
+    - $X$ goes to $X$ with one new point, and $f$ to the map that is $f$ on $X$ and sends the new point to the new point
+    - $X$ goes to $X \times X$, and $f$ to $(x, y) \mapsto (f(y), f(x))$
+    - $X$ goes to the set of its subsets, and $f$ to the map that sends $A$ to the set of all elements of $Y$ that are not
+      in $f(A)$
+    notes:
+    - ''
+    - ''
+    - ''
+    - What becomes of the identity?
+    - What becomes of the identity?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: The first two keep both laws, entry by entry and element by element. In the third the new point stays where
+      it is, and everything else moves as before. In the fourth the identity becomes $(x, y) \mapsto (y, x)$. In the last
+      the identity becomes the map that sends each subset $A$ to the set of all elements that are not in $A$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThroughAndBack.lean
+      declaration: Arche.Drills.Items.ThroughAndBack.both_laws
+      scope: 'The whole key, for sets of any size: the first three rules keep the identity and all composites. The fourth
+        and the fifth do not keep the identity, and do not keep all composites either; what the identity becomes is as the
+        explanation says.'
+- name: places
+  title: How many functors are there?
+  show: 1
+  place: after "the same idea in three places"
+  note: '*Translate first.* Say what the objects and the arrows are, and what has to be chosen. Then ask which choices the
+    two laws allow.'
+  items:
+  - id: dev.cat.natural.preserves.through-and-back/count-functors
+    marks: {purpose: functor-in-three-places, capability: apply, about: [cat.group.functors, grp.actions.action-as-functor,
+        cat.forget.functor], needs: [], world: orders and groups, load: 3, belief: Functors are something new that has nothing
+        to do with groups or orders.}
+    form: numbers
+    question: An ordered set is read as a category with one arrow $a \to b$ if $a \le b$, and none otherwise. A group is
+      read as a category with one object, whose arrows are the elements, with the multiplication as composition. $\mathbb{Z}/n$
+      is the group of the remainders modulo $n$ with addition. How many functors are there?
+    rows:
+    - From the ordered set $0 < 1$ to the ordered set $0 < 1 < 2$
+    - From $\mathbb{Z}/6$ to $\mathbb{Z}/4$
+    - From $\mathbb{Z}/2$ to the category of sets, with the set $\{1, 2, 3\}$ for the one object
+    - From the ordered set $0 < 1$ to $\mathbb{Z}/5$
+    answer:
+    - 6
+    - 2
+    - 4
+    - 5
+    explanation: 'In the first line they are the maps that keep the order. Written as the value at $0$ and the value at
+      $1$ they are $(0,0), (0,1), (0,2), (1,1), (1,2), (2,2)$. In the second they are the homomorphisms: $1$ goes to a $y$
+      with $6y = 0$ modulo $4$, so to $0$ or $2$. In the third the element $1$ goes to a map $t$ of the three points with
+      $t \circ t = 1$: the identity or one of three exchanges. In the last the objects have no choice and neither have the
+      identities, and the arrow $0 \to 1$ can go to any of the five elements.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThroughAndBack.lean
+      declaration: Arche.Drills.Items.ThroughAndBack.count_functors
+      scope: 'The four numbers, counted as functors between the categories themselves, and the lists of the explanation:
+        the six pairs of values, the images 0 and 2 of 1, the identity and the three exchanges as the only t with t o t
+        = 1, and each of the five elements for the arrow 0 -> 1.'
+- name: kept
+  title: What survives?
+  show: 1
+  place: after "their sets of elements are isomorphic"
+  note: '*Is it an equation?* Write each property with composites and identities only, if you can. If you cannot, try the
+    simplest functors that you know.'
+  items:
+  - id: dev.cat.natural.preserves.through-and-back/what-survives
+    marks: {purpose: functors-keep, capability: apply, about: [cat.natural.preserves], needs: [], world: categories, load: 2,
+      belief: A functor keeps whatever is true of the arrows.}
+    form: choice
+    many: true
+    question: Let $F$ be a functor, and let $f$, $g$ be arrows that go from an object $A$ to the same object $A$. Which
+      sentences are true for all such $F$, $f$ and $g$?
+    options:
+    - If $f \circ f = f$, then $F(f) \circ F(f) = F(f)$
+    - If $f \circ g = g \circ f$, then $F(f) \circ F(g) = F(g) \circ F(f)$
+    - If $f \ne g$, then $F(f) \ne F(g)$
+    - If $f$ has an inverse, then $F(f)$ has one
+    - If $F(f)$ has an inverse, then $f$ has one
+    notes:
+    - ''
+    - ''
+    - What if $F$ forgets everything?
+    - ''
+    - What if $F$ forgets everything?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The first two are equations between composites, and $F$ keeps them. If $f$ has an inverse, two such equations
+      say so. For the other two take the functor that sends every object to one object and every arrow to its identity.
+      It makes different arrows equal, and it makes every arrow invertible.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThroughAndBack.lean
+      declaration: Arche.Drills.Items.ThroughAndBack.what_survives
+      scope: The first, second and fourth sentence for all functors between all categories. The third and the last are refuted
+        by the functor of the explanation, on the category of sets, with the identity of a set with two elements and a constant
+        map.
+- name: commutative
+  title: What is left of it?
+  show: 1
+  place: after "For the identity it is the same"
+  note: '*Look for the derived subgroup first.* The quotient by it is what is left. To see where an element goes, ask for
+    the class of its image.'
+  items:
+  - id: dev.cat.natural.preserves.through-and-back/largest-commutative-quotient
+    marks: {purpose: abelianisation-computed, capability: apply, about: [cat.natural.abelianisation, cat.natural.false-monic],
+      needs: [], world: small groups, load: 2, belief: 'A subgroup of $G$ gives a subgroup of $G^{\mathrm{ab}}$ with as
+        many elements as before.'}
+    form: numbers
+    question: For a group $G$ let $G'$ be the subgroup generated by all $x y x^{-1} y^{-1}$, and $G^{\mathrm{ab}} = G/G'$.
+      Let $S_3$ be the group of the rearrangements of three things, and $A_3$ its subgroup with three elements. How many
+      elements are there?
+    rows:
+    - In $S_3^{\mathrm{ab}}$
+    - In $A_3^{\mathrm{ab}}$
+    - In the image of $A_3^{\mathrm{ab}} \to S_3^{\mathrm{ab}}$, which sends the class of $x$ to the class of $x$
+    - In $G^{\mathrm{ab}}$, where $G$ is the group of the eight symmetries of a square
+    answer:
+    - 2
+    - 3
+    - 1
+    - 4
+    explanation: The derived subgroup of $S_3$ is $A_3$, and $6/3 = 2$. In a commutative group it has one element, so $A_3^{\mathrm{ab}}$
+      has three elements. The classes in $S_3^{\mathrm{ab}}$ of the elements of $A_3$ are all neutral. In the group of the
+      square the derived subgroup consists of the identity and the half turn, and $8/2 = 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThroughAndBack.lean
+      declaration: Arche.Drills.Items.ThroughAndBack.largest_commutative_quotient
+      scope: The four numbers. The image is computed for the one homomorphism that sends the class of x to the class of
+        x. The derived subgroups are those of the explanation. The group of the square is Mathlib's dihedral group with
+        eight elements.
+- name: impossible
+  title: Can it come along?
+  show: 1
+  place: after "Think of this too"
+  note: '*Try very small groups.* A homomorphism between them must become a map between the two sets, whatever one chooses.
+    Is there always such a map?'
+  items:
+  - id: dev.cat.natural.preserves.through-and-back/sets-from-groups
+    marks: {purpose: no-such-functor, capability: apply, about: [cat.natural.preserves, cat.forget.functor], needs: [],
+      world: groups, load: 3, belief: What every group has comes along with every homomorphism.}
+    form: choice
+    many: true
+    question: For which rules is there a functor from groups to sets that has these values on the objects?
+    options:
+    - The set of all $x$ in $G$ with $x^2 = e$
+    - The set of all $x$ in $G$ with $x^2 = e$ and $x \ne e$
+    - The set of all subgroups of $G$
+    - The set of all $x$ in $G$ for which $x$ by itself generates $G$
+    - The set of all classes of conjugate elements of $G$
+    notes:
+    - ''
+    - Try a group with one element.
+    - ''
+    - Look for a group that no single element generates.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: From $x^2 = e$ follows $f(x)^2 = e$, so homomorphisms work on the first sets. For the second take a homomorphism
+      from a group with two elements to a group with one. It would need a map from a set with one element to the empty set.
+      Subgroups go to their images. For the generators take a homomorphism from a group with two elements into a commutative
+      group with four elements in which $x^2 = e$ for all $x$. No single element generates that group, so again a map to
+      the empty set would be needed. If $y = gxg^{-1}$, then $f(y) = f(g)f(x)f(g)^{-1}$, so conjugate elements go to conjugate
+      elements, and the class of $x$ can go to the class of $f(x)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThroughAndBack.lean
+      declaration: Arche.Drills.Items.ThroughAndBack.sets_from_groups
+      scope: Functors with the first, third and fifth sets as values exist, with the maps of the explanation. No functor
+        has the second or the fourth sets as values, not even up to bijections and whatever it does with the homomorphisms.
+- name: back
+  title: Which arrows can one tell apart?
+  show: 1
+  place: after "to think about groups for this"
+  note: '*Fix both ends.* Compare only arrows that begin at the same object and end at the same object. Two different ones
+    have to stay different.'
+  items:
+  - id: dev.cat.natural.preserves.through-and-back/tell-arrows-apart
+    marks: {purpose: faithful, capability: apply, about: [cat.forget.tests, cat.forget.faithful], needs: [], world: functors,
+      load: 3, belief: A functor is faithful if it sends different objects to different objects.}
+    form: choice
+    many: true
+    question: A functor is faithful if two different arrows with the same beginning and the same end always become different
+      arrows. Which functors are faithful?
+    options:
+    - 'From groups to sets: a group goes to the set of its elements, a homomorphism to itself'
+    - 'From groups to commutative groups: $G$ goes to its quotient by the subgroup generated by all $x y x^{-1} y^{-1}$,
+      a homomorphism to the one between the quotients'
+    - From an ordered set, with one arrow $a \to b$ if $a \le b$ and none otherwise, to any category, whatever the functor
+      does
+    - 'From sets to sets: $X$ goes to $X \times X$, and $f$ to $(x, y) \mapsto (f(x), f(y))$'
+    - From sets to the category with one object and one arrow
+    notes:
+    - ''
+    - Which homomorphisms become trivial?
+    - ''
+    - ''
+    - How many arrows are left?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Two homomorphisms with the same values are equal. In an order there are never two different arrows with
+      the same ends, so nothing can go wrong. From $(x, y) \mapsto (f(x), f(y))$ one reads off $f(x)$ at $(x, x)$. But the
+      inclusion of the three rotations of a triangle in its six symmetries and the homomorphism that sends all three to
+      the identity are different, and both become the same homomorphism on the quotients. And if there is only one arrow
+      in the target, all maps become equal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThroughAndBack.lean
+      declaration: Arche.Drills.Items.ThroughAndBack.tell_arrows_apart
+      scope: 'The whole key: the first, third and fourth functors are faithful, the third for every ordered set, every category
+        and every functor. The second is not, with the two homomorphisms of the explanation, and neither is any functor
+        from sets to the category with one object and one arrow.'

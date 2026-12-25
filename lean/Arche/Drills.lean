@@ -356,4 +356,6 @@ import Arche.Drills.Items.CoinsAndDebts
 import Arche.Drills.Items.SameStep
 import Arche.Drills.Items.NobodyInTheMiddle
 import Arche.Drills.Items.FadingWeights
+import Arche.Drills.Items.ThroughAndBack
+import Arche.Drills.Items.RuleForEveryone
 import Arche.Drills.Items.DoublingForEver

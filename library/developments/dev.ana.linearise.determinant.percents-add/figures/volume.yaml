@@ -1,0 +1,53 @@
+# From one changed edge to the volume in a stream. Every strut is a true dependence.
+alt: >-
+  A tower. At the top stands the room that det of e to the A is e to the trace of A. It rests on the room that at every time the volume changes at the rate of the trace, and on the ground room that a map with derivative zero is constant. The room about every time rests on the derivative of the determinant at an invertible A and on the ground room about the chain rule and the exponential.
+  The derivative at an invertible A rests on the derivative at 1 and on the ground room that determinants of products are multiplied. The derivative at 1 rests on the ground room about changing one edge at a time.
+caption: 'The first of the two ways to $\det(e^A) = e^{\operatorname{tr}A}$, with $u(t) = \det(e^{tA})$. It begins with the derivative at $1$. The rule for products carries this to every place, and the exponential to every time.'
+height: {wide: 800, narrow: 880}
+ground: {wide: 652, narrow: 706}
+rooms:
+  top:
+    text: '$\det(e^A) = e^{\operatorname{tr}A}$'
+    wide: [62, 74, 34, 80]
+    narrow: [62, 78, 52, 92]
+    tone: goal
+  time:
+    text: 'At every time<br>$u'' = \operatorname{tr}(A)\,u$'
+    wide: [46, 222, 30, 88]
+    narrow: [46, 242, 42, 100]
+  place:
+    text: 'The derivative<br>at an invertible $A$'
+    wide: [30, 372, 32, 88]
+    narrow: [30, 408, 44, 100]
+  one:
+    text: 'The derivative<br>at $1$ is the trace'
+    wide: [14, 522, 27, 88]
+    narrow: [18, 572, 34, 100]
+  edge:
+    text: 'One edge<br>at a time'
+    wide: [12, 736, 22, 110]
+    narrow: [12, 806, 23, 130]
+    tone: ground
+  product:
+    text: 'Products of<br>determinants'
+    wide: [37, 736, 22, 110]
+    narrow: [37, 806, 23, 130]
+    tone: ground
+  exp:
+    text: 'Chain rule,<br>laws of $e^{tA}$'
+    wide: [62, 736, 22, 110]
+    narrow: [62, 806, 23, 130]
+    tone: ground
+  zero:
+    text: 'Derivative<br>zero: constant'
+    wide: [87, 736, 23, 110]
+    narrow: [87, 806, 24, 130]
+    tone: ground
+struts:
+  - [time, top, 14, 0]
+  - [zero, top, 12, 0]
+  - [place, time, 13, 0]
+  - [exp, time, 12, 0]
+  - [one, place, 13, 0]
+  - [product, place, 12, 0]
+  - [edge, one, 13, 0]

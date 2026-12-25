@@ -38,6 +38,7 @@ readings:
   - id: what-do-fixed-points-know
     question: What do fixed points know about the space?
     role: spine
+    exists: dev.ana.contract.converse.what-fixed-points-know
     answer: >-
       Whether something is missing from it. If every contraction of every nonempty closed subset has a fixed point, the
       space is complete. On a compact space it is enough that any two points come closer, because then some point moves
@@ -56,6 +57,10 @@ readings:
       terms: [ana.contract.compact]
       proofs: [ana.contract.compact-weak.proof, ana.contract.converse.proof, ana.contract.power.proof]
       refutes: [ana.contract.false-weak]
+    leads:
+      nearness/what-is-complete: Fixed points can tell whether a space is complete. What else does completeness say, and how does one decide it?
+      contraction/when-law-change-fix-future: A map of functions may need many steps before it brings them closer, and then a power of it is a contraction.
+      spectral/why-has-symmetric-matrix-orthonormal: There too one looks at an extreme point, which exists because a set is compact, and shows that it is special.
 
   - id: how-newton-s-method-find
     question: How does Newton's method find a root?

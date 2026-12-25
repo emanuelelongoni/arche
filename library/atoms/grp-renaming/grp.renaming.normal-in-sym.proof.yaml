@@ -1,0 +1,73 @@
+id: grp.renaming.normal-in-sym.proof
+kind: proof
+cluster: grp-renaming
+status: draft
+title: The same commutator, with a large remainder
+gist: From a permutation that moves infinitely many points one makes an exchange of infinitely many pairs that leaves
+  infinitely many points alone, and every permutation is a product of four such exchanges.
+body: |-
+  *The argument*
+
+  We call a permutation $t$ of $\mathbb N$ with $t^2=e$ an *exchange with room* if it moves infinitely many numbers and also leaves infinitely many alone. Let $N$ be a normal subgroup of $\operatorname{Sym}(\mathbb N)$.
+
+  *Step 1.* If $N$ contains a permutation $\sigma$ that moves infinitely many numbers, then it contains an exchange with room. Choose numbers $a_1,a_2,\dots$ one after the other such that $a_k$ is moved by $\sigma$ and is different from $a_i$, $\sigma(a_i)$ and $\sigma^{-1}(a_i)$ for all $i<k$. This is possible, because only finitely many numbers are excluded. The set $A=\{a_1,a_2,\dots\}$ and its image $\sigma(A)$ have no number in common. Let $g$ exchange $a_{4k+1}$ and $a_{4k+2}$ for all $k\ge0$ and leave all other numbers alone. Then
+  $$t=g\,(\sigma g^{-1}\sigma^{-1})=(g\sigma g^{-1})\,\sigma^{-1}$$
+  lies in $N$ by the second form. By the first form it exchanges $a_{4k+1}$ and $a_{4k+2}$, and also $\sigma(a_{4k+1})$ and $\sigma(a_{4k+2})$, for all $k\ge0$, and leaves all other numbers alone, among them all $a_{4k+3}$. So $t$ is an exchange with room.
+
+  *Step 2.* Then $N$ contains all exchanges with room. Two exchanges with room both consist of a countable infinity of pairs and a countable infinity of fixed numbers. So there is a permutation that carries the pairs of one to the pairs of the other and the fixed numbers to the fixed numbers. The two are conjugate, and $N$ is normal.
+
+  *Step 3.* Then $N$ contains every $t$ with $t^2=e$. If $t$ consists of infinitely many pairs, divide the pairs into two infinite parts. Then $t$ is the product of the two exchanges that belong to the parts, and each leaves the numbers in the other part alone. So both have room. If $t$ has only finitely many pairs, let $v$ exchange infinitely many of the fixed numbers of $t$ in pairs and leave infinitely many of these and all numbers moved by $t$ alone. Then $v$ and $tv$ are exchanges with room, and $t=(tv)v$.
+
+  *Step 4.* Then $N=\operatorname{Sym}(\mathbb N)$. It is enough to write every permutation $\rho$ as a product of two permutations whose squares are $e$. This can be done on each cycle of $\rho$ separately. The points of a cycle can be named $x_i$ with $\rho(x_i)=x_{i+1}$, where $i$ runs through all integers, or through the integers modulo $m$ if the cycle has $m$ points. Let $r(x_i)=x_{-i}$ and $r'(x_i)=x_{1-i}$. Then $r^2=r'^2=e$ and $r'(r(x_i))=x_{1+i}$. So $\rho=r'r$.
+
+  *Step 5.* Now let every element of $N$ move only finitely many numbers, so $N\subseteq\operatorname{FSym}(\mathbb N)$. The group $N\cap\operatorname{FAlt}(\mathbb N)$ is normal in $\operatorname{FAlt}(\mathbb N)$. By [[grp.permutations.finitary-alternating-group-simple]] it is $\{e\}$ or $\operatorname{FAlt}(\mathbb N)$. In the first case the sign is injective on $N$, so $N$ has at most two elements. If $N=\{e,z\}$ with $z\ne e$, then every conjugate of $z$ is $z$. But let $z(p)=q\ne p$, let $u$ be a number different from $p$ and $q$, and let $h=(q\,u)$. Then $hzh^{-1}$ sends $p$ to $u$, a contradiction. So $N=\{e\}$. In the second case $N$ is $\operatorname{FAlt}(\mathbb N)$ or $\operatorname{FSym}(\mathbb N)$, because $\operatorname{FAlt}(\mathbb N)$ has the index $2$ in $\operatorname{FSym}(\mathbb N)$.
+
+  *Step 6.* By Steps 1 to 5 there are no other normal subgroups than the four. By [[grp.permutations.finitary-groups-in-the-symmetric-group]] $\operatorname{FAlt}(\mathbb N)$ and $\operatorname{FSym}(\mathbb N)$ are normal and not all of $\operatorname{Sym}(\mathbb N)$. They are different, since an exchange of two numbers is odd, and $\operatorname{FAlt}(\mathbb N)$ contains the $3$-cycles. If $\sigma$ moves infinitely many numbers, then the products of its conjugates and their inverses form a normal subgroup that contains $\sigma$. So it is $\operatorname{Sym}(\mathbb N)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.renaming.normal-in-sym
+requires:
+- atom: grp.permutations.finitary-alternating-group-simple
+  capability: apply
+  reason: The group of even finitary permutations of an infinite set is simple.
+- atom: grp.permutations.centre-of-sn
+  capability: compare
+  reason: Only the identity commutes with all permutations, here with infinitely many points.
+- atom: grp.permutations.finitary-groups-in-the-symmetric-group
+  capability: apply
+  reason: The two finitary groups are normal and not everything.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $N$ contains a permutation $\sigma$ that moves infinitely many numbers, then it contains an exchange
+    with room.
+  title: An exchange with room
+- id: s2
+  output: Then $N$ contains all exchanges with room.
+  title: All exchanges with room
+  after:
+  - s1
+- id: s3
+  output: Then $N$ contains every $t$ with $t^2=e$.
+  title: Permutations of order two
+  after:
+  - s2
+- id: s4
+  output: Then $N=\operatorname{Sym}(\mathbb N)$.
+  title: All permutations
+  after:
+  - s3
+- id: s5
+  output: Now let every element of $N$ move only finitely many numbers, so $N\subseteq\operatorname{FSym}(\mathbb
+    N)$.
+  title: Finitary normal subgroups
+- id: s6
+  output: By Steps 1 to 5 there are no other normal subgroups than the four.
+  title: The list
+  after:
+  - s4
+  - s5

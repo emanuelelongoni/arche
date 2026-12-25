@@ -1,0 +1,41 @@
+id: grp.renaming.simple-by-two-commutators
+kind: proof
+cluster: grp-renaming
+status: draft
+title: Two commutators for every degree
+gist: A normal subgroup with a permutation other than the identity contains its conjugates and their products, so
+  it contains a 3-cycle and then everything.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $n\ge5$. The group $A_n$ contains $(1\,2\,3)$, so it is not trivial.
+
+  *Step 2.* Let $N\ne\{e\}$ be a normal subgroup of $A_n$, and let $x\in N$ with $x\ne e$. For $g\in A_n$ the elements $gxg^{-1}$ and $gx^{-1}g^{-1}$ lie in $N$, because $N$ is normal. So all products of such elements lie in $N$. By part (b) of [[grp.renaming.three-cycle]] every element of $A_n$ is such a product. Hence $N=A_n$, and $A_n$ is simple. $\blacksquare$
+
+  *Remarks*
+
+  Neither the case $n=5$ nor an induction is used, and the shape of $x$ does not matter. The fifth point is needed twice, in the second case of Step 2 of [[grp.renaming.three-cycle.proof]] and for the conjugation of $3$-cycles by even permutations.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.permutations.an-simple
+requires:
+- atom: grp.renaming.three-cycle
+  capability: apply
+  reason: The conjugates of one even permutation give all even permutations.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Simple means that there are exactly two normal subgroups, the trivial one and the whole group.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $n\ge5$.
+  title: The group is not trivial
+- id: s2
+  output: Let $N\ne\{e\}$ be a normal subgroup of $A_n$, and let $x\in N$ with $x\ne e$.
+  title: Normal subgroups

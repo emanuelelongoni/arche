@@ -1,0 +1,51 @@
+id: grp.renaming.three-cycle.proof
+kind: proof
+cluster: grp-renaming
+status: draft
+title: Undo it under slightly different names
+gist: Renaming three points and undoing leaves an even permutation of at most five points, and doing the same once
+  more leaves a 3-cycle.
+body: |-
+  *The argument*
+
+  *Step 1.* We find a product $w\ne e$ of two uses of $x$ that moves at most five points. Let $a$ be a point with $x(a)=b\ne a$. As $n\ge4$, there is a point $c$ different from $a$, $b$ and $x(b)$. Put $g=(a\,b\,c)$ and
+  $$w=(gxg^{-1})\,x^{-1}=g\,(xg^{-1}x^{-1}) .$$
+  The first form shows that $w$ is a product of two uses of $x$. By [[grp.permutations.conjugation-relabels]] $xgx^{-1}=(x(a)\ x(b)\ x(c))$. So $w$ moves only points among $a,b,c,x(a),x(b),x(c)$, and these are at most five, because $x(a)=b$. If $w=e$, then $g=xgx^{-1}$. But $g$ sends $b$ to $c$, and $xgx^{-1}$ sends $b=x(a)$ to $x(b)\ne c$. So $w\ne e$.
+
+  *Step 2.* We prove (a). Choose a set $Y$ of five points that contains all points moved by $w$. As $w$ is even and not $e$, it is a $3$-cycle, or $(p\,q)(r\,s)$, or a $5$-cycle $(p\,q\,r\,s\,t)$ on $Y$. In the first case we are done. In the second let $f$ be the fifth point of $Y$ and $h=(p\,q\,f)$. Then
+  $$hwh^{-1}w^{-1}=(q\,f)(r\,s)\,(p\,q)(r\,s)=(q\,f)(p\,q)=(p\,f\,q) .$$
+  In the third case let $h=(p\,q\,r)$. Then $hwh^{-1}=(q\,r\,p\,s\,t)$. After $w^{-1}$ it sends $p$ to $t$ and then to $q$, it sends $q$ to $p$ and then to $s$, and $s$ to $r$ and then to $p$. It leaves $r$ and $t$ where they are. So $hwh^{-1}w^{-1}=(p\,q\,s)$. In both cases $(hwh^{-1})w^{-1}$ is a product of a conjugate of $w$ and of $w^{-1}$, so it is a product of four uses of $x$.
+
+  *Step 3.* We prove (b). By [[grp.permutations.an-generated-by-3-cycles]] an element of $A_n$ is a product of at most $n-2$ $3$-cycles. By [[grp.permutations.three-cycles-conjugate-in-an]] each of them is $kck^{-1}$ with $k\in A_n$, where $c$ is the $3$-cycle from (a). Conjugating a product of four uses by $k$ gives a product of four uses. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.renaming.three-cycle
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating by g applies g to every entry of the cycles.
+- atom: grp.permutations.three-cycles-conjugate-in-an
+  capability: apply
+  reason: All 3-cycles are uses of one of them.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: At most n - 2 of them give any even permutation.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We find a product $w\ne e$ of two uses of $x$ that moves at most five points.
+  title: Five points
+- id: s2
+  output: We prove (a).
+  title: A 3-cycle
+  after:
+  - s1
+- id: s3
+  output: We prove (b).
+  title: Everything
+  after:
+  - s2

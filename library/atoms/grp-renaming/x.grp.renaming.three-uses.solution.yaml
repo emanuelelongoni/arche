@@ -1,0 +1,41 @@
+id: x.grp.renaming.three-uses.solution
+kind: solution
+cluster: grp-renaming
+status: draft
+title: The cycles come in pairs
+gist: One full exchange carries the cycles of a product of two to different cycles, but a 3-cycle times a full exchange
+  has exactly one cycle of length three or six.
+body: |-
+  *The argument*
+
+  *Step 1.* We solve (a). Let $u=xy$. Then $xux^{-1}=yx=u^{-1}$, because $x^2=y^2=e$. So $x$ carries the points of a cycle of $u$ to the points of a cycle of $u$ of the same length. Suppose that it carries the points of some cycle to themselves, and let $a$ be one of them. Then $x(a)=u^i(a)$ with an integer $i$. From $xu^k=u^{-k}x$ we get $xu^k(a)=u^{i-k}(a)$ for all $k$. If $i=2k$, then $x$ fixes $u^k(a)$. If $i=2k+1$, then $yu^k(a)=xu^{k+1}(a)=u^k(a)$, since $y=xu$, so $y$ fixes this point. But $x$ and $y$ have no fixed points. So $x$ exchanges the cycles of $u$ in pairs of the same length.
+
+  *Step 2.* We begin with (b). One full exchange moves all $n\ge4$ points and has order $2$, so it is not a $3$-cycle. A $3$-cycle has exactly one cycle of length $3$, so by (a) it is not a product of two full exchanges.
+
+  *Step 3.* Suppose that $c=xyz$ with a $3$-cycle $c=(p\,q\,r)$ and full exchanges $x,y,z$. Then $cz=xy$. If $p,q,r$ lie in three different pairs $(p\,p')$, $(q\,q')$, $(r\,r')$ of $z$, then $cz$ contains the cycle $(p\,p'\,q\,q'\,r\,r')$, and on the other points it is $z$. So it has exactly one cycle of length $6$, against (a). Otherwise two of the three points form a pair of $z$. After renaming we may assume that these are $p$ and $q$, and that $r$ forms a pair with $s$. Then $cz$ sends $p$ to $r$, $r$ to $s$ and $s$ to $p$, and fixes $q$. On the other points it is $z$. So it has exactly one cycle of length $3$, against (a). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.renaming.three-uses
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Every point lies in exactly one cycle.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We solve (a).
+  title: Another cycle
+- id: s2
+  output: We begin with (b).
+  title: One or two exchanges
+  after:
+  - s1
+- id: s3
+  output: Suppose that $c=xyz$ with a $3$-cycle $c=(p\,q\,r)$ and full exchanges $x,y,z$.
+  title: Three exchanges
+  after:
+  - s1

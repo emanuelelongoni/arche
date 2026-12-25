@@ -1,0 +1,32 @@
+id: grp.renaming.values.proof
+kind: proof
+cluster: grp-renaming
+status: draft
+title: Add up one monomial that nothing leaves alone
+gist: The number of values is the size of an orbit, and for a given group one adds the images of a monomial with
+  different exponents.
+body: |-
+  *The argument*
+
+  *Step 1.* The rule $x_i\mapsto x_{\sigma(i)}$ extends to a homomorphism of rings $K[x_1,\dots,x_n]\to K[x_1,\dots,x_n]$. Applying first $\tau$ and then $\sigma$ sends $x_i$ to $x_{\sigma(\tau(i))}$. So $\sigma(\tau f)=(\sigma\tau)f$, and $S_n$ acts on the polynomials. The values of $f$ are its orbit and $H$ is its stabiliser. So (a) follows from [[grp.actions.orbit-stabiliser-index]].
+
+  *Step 2.* Let $H$ be a subgroup of $S_n$, and let $m=x_1x_2^2x_3^3\cdots x_n^n$. In $\sigma m$ the unknown $x_{\sigma(i)}$ has the exponent $i$. So the $n!$ monomials $\sigma m$ are different. Put $f=\sum_{\tau\in H}\tau m$. For $\sigma\in S_n$ we have $\sigma f=\sum_{\tau\in H}(\sigma\tau)m$. The monomials that occur in $f$ are the $\tau m$ with $\tau\in H$, and those in $\sigma f$ are the $\tau m$ with $\tau\in\sigma H$. So $\sigma f=f$ if and only if $\sigma H=H$, that is, if and only if $\sigma\in H$. This proves (b). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.renaming.values
+requires:
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The size of the orbit of f is the index of its stabiliser.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rule $x_i\mapsto x_{\sigma(i)}$ extends to a homomorphism of rings $K[x_1,\dots,x_n]\to K[x_1,\dots,x_n]$.
+  title: An action
+- id: s2
+  output: Let $H$ be a subgroup of $S_n$, and let $m=x_1x_2^2x_3^3\cdots x_n^n$.
+  title: A polynomial for a given subgroup

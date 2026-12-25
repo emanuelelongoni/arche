@@ -1,0 +1,40 @@
+id: x.grp.renaming.place.solution
+kind: solution
+cluster: grp-renaming
+status: draft
+title: Count what is moved
+gist: What counts is whether finitely many points are moved and the sign, finite images are excluded by an infinite
+  index, and on the real numbers one may also move countably many points.
+body: |-
+  *The argument*
+
+  *Step 1.* We solve (a). The first one is even, moves finitely many numbers and is not $e$. So the answer is $\operatorname{FAlt}(\mathbb N)$. The second is odd and moves finitely many numbers. So it is $\operatorname{FSym}(\mathbb N)$. The other two move infinitely many numbers. So the answer is $\operatorname{Sym}(\mathbb N)$ for both.
+
+  *Step 2.* We solve (b). The kernel is one of the four normal subgroups, and its index is finite. By [[grp.permutations.finitary-groups-in-the-symmetric-group]] $\operatorname{FSym}(\mathbb N)$ and $\operatorname{FAlt}(\mathbb N)$ have infinite index, and so has $\{e\}$, because $\operatorname{Sym}(\mathbb N)$ is infinite. So the kernel is $\operatorname{Sym}(\mathbb N)$.
+
+  *Step 3.* We solve (c). Let $C$ be the set of the permutations of $\mathbb R$ that move at most countably many numbers. If $\sigma,\tau\in C$, then $\sigma\tau$ moves only numbers that $\sigma$ or $\tau$ moves, so $\sigma\tau\in C$. The inverse $\sigma^{-1}$ moves the same numbers as $\sigma$. The numbers moved by $\rho\sigma\rho^{-1}$ are the images under $\rho$ of those moved by $\sigma$. So $C$ is a normal subgroup. It contains the permutation that sends each integer $k$ to $k+1$ and leaves all other numbers alone, which moves infinitely many numbers. So $C\ne\operatorname{FSym}(\mathbb R)$. It does not contain $x\mapsto x+1$, since $\mathbb R$ is not countable. So $C\ne\operatorname{Sym}(\mathbb R)$. By [[grp.permutations.finitary-groups-in-the-symmetric-group]] $\operatorname{FAlt}(\mathbb R)$ and $\operatorname{FSym}(\mathbb R)$ are normal. Together with $\{e\}$ and $\operatorname{Sym}(\mathbb R)$ these are five different normal subgroups. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.renaming.place
+requires:
+- atom: grp.renaming.normal-in-sym
+  capability: apply
+  reason: There are only four normal subgroups.
+- atom: grp.permutations.finitary-groups-in-the-symmetric-group
+  capability: apply
+  reason: The finitary groups are normal and have infinite index.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We solve (a).
+  title: Four permutations
+- id: s2
+  output: We solve (b).
+  title: Finite images
+- id: s3
+  output: We solve (c).
+  title: Real numbers

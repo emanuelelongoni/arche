@@ -1,0 +1,25 @@
+id: x.grp.renaming.three-uses
+kind: problem
+cluster: grp-renaming
+status: draft
+title: Three uses are not enough
+gist: Show that a product of at most three permutations that exchange all points in pairs is never a 3-cycle.
+body: |-
+  Let $n\ge4$ be even. A *full exchange* is a permutation of $n$ points that exchanges all points in pairs, such as $(1\,2)(3\,4)\cdots(n-1\ \,n)$. A product of four full exchanges can be a $3$-cycle if $n\ge6$ and $4$ divides $n$, by [[grp.renaming.three-cycle]].
+
+  (a) Let $x$ and $y$ be full exchanges. Show that for every $k\ge1$ the number of cycles of length $k$ in $xy$ is even, where fixed points count as cycles of length $1$.
+
+  (b) Show that a product of one, two or three full exchanges is never a $3$-cycle.
+
+  *Hint.* For (a) show that $x$ carries each cycle of $xy$ to another one. For (b) write $c=xyz$ and look at $cz$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The cycles of a product of two permutations are compared.
+cue: hinted
+difficulty:
+- idea

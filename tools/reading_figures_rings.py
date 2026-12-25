@@ -529,3 +529,29 @@ with Fig("fold", 150) as f:
         f.text(x + 10, y + 2, t, "start")
     f.text(80, 118, "−_i_", "start")
     f.text(180, 106, "_z̄_", "start")
+
+
+# ---------------------------------------------------------------- What may stand in a denominator?
+folder("dev.ring.points.fractions.in-a-denominator")
+
+with Fig("six", 150) as f:
+    for h in range(6):
+        x, y = 50 + 40 * (h % 2), 112 - 38 * (h % 3)
+        f.dot(x, y, "b", 4.6)
+        f.text(x + 9, y + 5, str(h), "start", 13)
+    f.text(50, 142, "0", size=12); f.text(90, 142, "1", size=12)
+    for v in range(3):
+        f.text(24, 116 - 38 * v, str(v), size=12)
+        f.dot(210, 112 - 38 * v, "a", 4.6)
+        f.text(219, 117 - 38 * v, str(v), "start", 13)
+    f.path("M130 74H176M170 69L176 74L170 79", "l")
+
+with Fig("half", 184) as f:
+    for i, p in enumerate(PRIMES):
+        x = 24 + 40 * i
+        for v in range(p):
+            here = 2 * v % p == 1
+            f.dot(x, 152 - 11 * v, "a" if here else "c", 4.6 if here else 2)
+            if here:
+                f.text(x + 9, 157 - 11 * v, str(v), "start", 12)
+        f.text(x, 174, str(p), size=13)

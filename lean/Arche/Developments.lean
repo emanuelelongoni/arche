@@ -475,6 +475,13 @@ import Arche.Developments.WhatIsAValue.Claim4
 import Arche.Developments.WhatIsAValue.Claim5
 import Arche.Developments.WhatIsAValue.Claim6
 import Arche.Developments.WhatIsAValue.Claim7
+import Arche.Developments.InADenominator.Claim1
+import Arche.Developments.InADenominator.Claim2
+import Arche.Developments.InADenominator.Claim3
+import Arche.Developments.InADenominator.Claim4
+import Arche.Developments.InADenominator.Claim5
+import Arche.Developments.InADenominator.Claim6
+import Arche.Developments.InADenominator.Claim7
 import Arche.Developments.EnoughOpens.Claim1
 import Arche.Developments.EnoughOpens.Claim2
 import Arche.Developments.EnoughOpens.Claim3

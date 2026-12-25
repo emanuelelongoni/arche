@@ -1,0 +1,201 @@
+owner: dev.ring.content.descend.hidden-six
+piles:
+- name: content
+  title: Take out what is common
+  show: 3
+  place: before "Clearing denominators"
+  note: '*First one denominator, then one factor.* Bring the coefficients to a common denominator. Then see what the numerators
+    have in common.'
+  items:
+  - id: dev.ring.content.descend.hidden-six/find-content
+    marks: {purpose: find-the-content, capability: apply, about: [ring.content.primitive], needs: [], world: integer polynomials,
+      load: 1, belief: 'If any two coefficients have a common factor, then all have one.'}
+    form: numbers
+    question: The *content* of a polynomial with whole coefficients, not all $0$, is the greatest whole number that divides
+      all its coefficients. Find the contents.
+    rows:
+    - $12X^2 - 18X + 30$
+    - $15X^2 + 10X + 6$
+    - $-8X + 12$
+    - $7$
+    answer:
+    - 6
+    - 1
+    - 4
+    - 7
+    explanation: $12 = 6 \cdot 2$, $18 = 6 \cdot 3$ and $30 = 6 \cdot 5$. Any two of $15$, $10$ and $6$ have a common prime
+      factor, but all three have none. $8 = 4 \cdot 2$ and $12 = 4 \cdot 3$. For a constant it is the constant itself, up
+      to the sign.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HiddenSix.lean
+      declaration: Arche.Drills.Items.HiddenSix.find_content
+      scope: 'Proved: the contents are 6, 1, 4 and 7, where the content is the greatest whole number that divides all coefficients.
+        Also proved: any two of 15, 10 and 6 have a common factor, and the content of a constant other than 0 is this constant
+        up to the sign.'
+  - id: dev.ring.content.descend.hidden-six/which-are-primitive
+    marks: {purpose: find-the-content, capability: recognise, about: [ring.content.primitive], needs: [], world: integer
+        polynomials, load: 1}
+    form: choice
+    many: true
+    question: Which of these polynomials are primitive? A polynomial with whole coefficients is *primitive* if no prime
+      number divides all its coefficients.
+    options:
+    - $6X^2 + 10X + 15$
+    - $4X^2 + 6$
+    - $X^2 + 1$
+    - $2X$
+    - $3X + 5$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: '$6$, $10$ and $15$ have no common prime factor, and a coefficient $1$ or two coefficients like $3$ and
+      $5$ exclude one at once. $2$ divides $4$ and $6$. And $2$ divides all coefficients of $2X$: the others are $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HiddenSix.lean
+      declaration: Arche.Drills.Items.HiddenSix.which_are_primitive
+      scope: 'Proved: no prime number divides all coefficients of 6X^2 + 10X + 15, of X^2 + 1 or of 3X + 5, and 2 divides
+        all coefficients of 4X^2 + 6 and of 2X.'
+  - id: dev.ring.content.descend.hidden-six/take-out-a-number
+    marks: {purpose: take-out-a-number, capability: apply, about: [ring.content.primitive], needs: [], world: rational polynomials,
+      load: 1}
+    form: numbers
+    question: Write $\tfrac23X^2 - \tfrac12X + \tfrac56 = \tfrac1n(aX^2 + bX + c)$, where $n \ge 1$, $a$, $b$ and $c$ are
+      whole numbers and no prime number divides all three of $a$, $b$ and $c$.
+    rows:
+    - $n$
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 6
+    - 4
+    - -3
+    - 5
+    explanation: With the common denominator $6$ it is $\tfrac16(4X^2 - 3X + 5)$, and $4$, $3$ and $5$ have no common prime
+      factor.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HiddenSix.lean
+      declaration: Arche.Drills.Items.HiddenSix.take_out_a_number
+      scope: 'Proved: n = 6, a = 4, b = -3, c = 5 satisfy the equation and the condition on prime numbers, and no other
+        whole numbers with n at least 1 do.'
+- name: transfer
+  title: From fractions to whole numbers
+  show: 3
+  place: before "Where it fails"
+  note: '*Take the number out.* Write the factor that you know as a rational number times a polynomial with whole coefficients
+    that have no common prime factor. Then ask what this number can do to the other factor.'
+  items:
+  - id: dev.ring.content.descend.hidden-six/move-a-number
+    marks: {purpose: move-a-number, capability: apply, about: [ring.content.transfer], needs: [], world: integer polynomials,
+      load: 1}
+    form: numbers
+    question: We have $\bigl(\tfrac32X + 3\bigr)\bigl(4X - \tfrac23\bigr) = 6X^2 + 11X - 2$. Move a number from one factor
+      to the other, so that $6X^2 + 11X - 2 = (X + a)(6X + b)$ with whole numbers $a$ and $b$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 2
+    - -1
+    explanation: $\tfrac32X + 3 = \tfrac32(X + 2)$, and $\tfrac32\bigl(4X - \tfrac23\bigr) = 6X - 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HiddenSix.lean
+      declaration: Arche.Drills.Items.HiddenSix.move_a_number
+      scope: 'Proved: the product with fractions is 6X^2 + 11X - 2, and for whole numbers a and b this is (X + a)(6X + b)
+        only for a = 2 and b = -1. The two equations of the explanation are proved too.'
+  - id: dev.ring.content.descend.hidden-six/possible-roots
+    marks: {purpose: find-rational-roots, capability: recognise, about: [ring.content.descend], needs: [], world: integer
+        polynomials, load: 2, belief: Whole coefficients allow any fraction as a root.}
+    form: choice
+    many: true
+    question: Let $f = X^3 + aX^2 + bX + 6$ with whole numbers $a$ and $b$. Which of these numbers are a root of $f$ for
+      some choice of $a$ and $b$?
+    options:
+    - $\tfrac12$
+    - $-3$
+    - $4$
+    - $6$
+    - $\tfrac53$
+    answer:
+    - 1
+    - 3
+    explanation: A rational root of a polynomial with whole coefficients and leading coefficient $1$ is a whole number and
+      divides the constant coefficient $6$. This excludes $\tfrac12$, $4$ and $\tfrac53$. The number $-3$ is a root if $-27
+      + 9a - 3b + 6 = 0$, for example for $a = 0$, $b = -7$. The number $6$ is a root if $216 + 36a + 6b + 6 = 0$, for example
+      for $a = 0$, $b = -37$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HiddenSix.lean
+      declaration: Arche.Drills.Items.HiddenSix.possible_roots
+      scope: 'Proved: -3 and 6 are roots for some whole numbers a and b, with the examples of the explanation, and 1/2,
+        4 and 5/3 are not. Also proved: a rational root of any polynomial with whole coefficients and leading coefficient
+        1 is a whole number and divides the constant coefficient.'
+  - id: dev.ring.content.descend.hidden-six/where-fractions-hide
+    marks: {purpose: move-a-number, capability: explain, about: [ring.content.descend], needs: [], world: integer polynomials,
+      load: 2, belief: A fraction can always hide in the other factor.}
+    form: choice
+    many: true
+    question: Let $h$ be a polynomial with rational coefficients, and suppose that $g \cdot h$ has whole coefficients. For
+      which $g$ can one be sure that $h$ itself has whole coefficients?
+    options:
+    - $g = 3X + 2$
+    - $g = 2X + 4$
+    - $g = X + 5$
+    - $g = 6X^2 + 10X + 15$
+    - $g = \tfrac12X + 1$
+    - $g = 3$
+    answer:
+    - 0
+    - 2
+    - 3
+    - 4
+    explanation: If $g$ has whole coefficients and no prime number divides all of them, then $h$ has whole coefficients.
+      This settles $3X + 2$, $X + 5$ and $6X^2 + 10X + 15$. For $\tfrac12X + 1 = \tfrac12(X + 2)$ it says that $\tfrac12h$
+      has whole coefficients, and then $h$ has, too. For $2X + 4$ take $h = \tfrac12$, and for $3$ take $h = \tfrac13$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HiddenSix.lean
+      declaration: Arche.Drills.Items.HiddenSix.where_fractions_hide
+      scope: 'Proved: one can be sure for 3X + 2, X + 5, 6X^2 + 10X + 15 and X/2 + 1, and not for 2X + 4 and 3, with the
+        examples h = 1/2 and h = 1/3. Also proved: one can be sure for every g with whole coefficients that have no common
+        prime factor.'
+- name: failure
+  title: A number that spoils the lemma
+  show: 1
+  place: before "Gauss's lemma, from memory"
+  note: '*Look for an element that divides a product and no factor.* The size of a number tells which elements can divide
+    it. Then make two polynomials of degree one from it.'
+  items:
+  - id: dev.ring.content.descend.hidden-six/three-fails-too
+    marks: {purpose: see-gauss-fail, capability: explain, about: [ring.factoring.gauss-converse], needs: [], world: a +
+        b√−5, load: 2, belief: A product of polynomials without common divisors of the coefficients has none either.}
+    form: choice
+    many: true
+    question: Let $D$ be the ring of all numbers $a + bw$ with integers $a$ and $b$, where $w = i\sqrt5$. Only $1$ and $-1$
+      have an inverse in $D$. The size $a^2 + 5b^2$ of a product is the product of the sizes. Which statements are true?
+    options:
+    - Only $1$, $-1$, $3$ and $-3$ divide $3$ in $D$.
+    - Only $1$ and $-1$ divide all coefficients of $3X + 1 + w$.
+    - $3$ divides $1 + w$ or $1 - w$.
+    - Only $1$ and $-1$ divide all coefficients of $(3X + 1 + w)(3X + 1 - w)$.
+    - $3$ divides the product $(1 + w)(1 - w)$.
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: If $x$ divides $3$, its size divides $9$. The size $3$ does not occur. If $x$ has the size $1$, it is $\pm1$.
+      If it has the size $9$, the other factor is $\pm1$, and $x$ is $\pm3$. And $3$ divides neither $1 + w$ nor $1 - w$.
+      So only $\pm1$ divide both $3$ and $1 + w$. But $3$ divides $(1 + w)(1 - w) = 6$. The product of the two polynomials
+      is $(3X + 1)^2 + 5 = 9X^2 + 6X + 6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HiddenSix.lean
+      declaration: Arche.Drills.Items.HiddenSix.three_fails_too
+      scope: 'Proved: the first, the second and the fifth statement are true, and the third and the fourth are false. Also
+        proved: the two facts that the question gives, that the size 3 does not occur, and that the product of the two polynomials
+        is 9X^2 + 6X + 6.'

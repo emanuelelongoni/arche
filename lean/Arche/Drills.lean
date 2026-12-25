@@ -50,6 +50,7 @@ import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.ForgettingUnits
 import Arche.Drills.Items.FourZeros
 import Arche.Drills.Items.FromWhatYouKnow
+import Arche.Drills.Items.HiddenSix
 import Arche.Drills.Items.HundredBoxes
 import Arche.Drills.Items.HundredthPower
 import Arche.Drills.Items.IndexOfIntersection
@@ -107,10 +108,12 @@ import Arche.Drills.Items.TwentyFiveExchanges
 import Arche.Drills.Items.TwentySevenTerms
 import Arche.Drills.Items.TwiceIsNothing
 import Arche.Drills.Items.TwoForOne
+import Arche.Drills.Items.TwoHalves
 import Arche.Drills.Items.TwoSquares
 import Arche.Drills.Items.TwoTables
 import Arche.Drills.Items.TwoTurns
 import Arche.Drills.Items.Uniform
+import Arche.Drills.Items.WhichPairs
 import Arche.Drills.Items.WhichSignIsWrong
 import Arche.Drills.Json
 import Arche.Drills.Members

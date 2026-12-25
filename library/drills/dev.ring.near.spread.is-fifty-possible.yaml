@@ -1,0 +1,118 @@
+owner: dev.ring.near.spread.is-fifty-possible
+piles:
+- name: ranks
+  title: What does one prime number tell?
+  show: 2
+  place: before "Around a point"
+  note: '*Think of the minors.* A minor that $p$ does not divide is not $0$. But a minor that $p$ divides may be anything
+    among the multiples of $p$.'
+  items:
+  - id: dev.ring.near.spread.is-fifty-possible/what-follows-from-seven
+    marks: {purpose: rank-at-one-prime, capability: recognise, about: [ring.near.rank], needs: [], world: integer matrices,
+      load: 2, belief: The rank is the same modulo every prime number.}
+    form: choice
+    many: true
+    question: A matrix of whole numbers has the rank $4$ modulo $7$. What must be true? (A minor of size $r$ is the determinant
+      of a part with $r$ rows and $r$ columns.)
+    options:
+    - Over the real numbers the rank is at least $4$.
+    - Over the real numbers the rank is exactly $4$.
+    - Modulo $2$ the rank is at least $4$.
+    - Modulo all but finitely many prime numbers the rank is at least $4$.
+    - If there are minors of size $5$, then $7$ divides all of them.
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: Some minor $d$ of size $4$ is not $0$ modulo $7$. So $d \ne 0$, and the rank over the real numbers is at
+      least $4$. It may be greater, as for the diagonal matrix with the entries $1, 1, 1, 1, 7$. Only finitely many prime
+      numbers divide $d$, so modulo all others the rank is at least $4$. But $2$ may divide $d$, and then the rank modulo
+      $2$ may be smaller, as for the diagonal matrix with $2, 2, 2, 2$. That all minors of size $5$ are divisible by $7$
+      says that the rank modulo $7$ is less than $5$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IsFiftyPossible.lean
+      declaration: Arche.Drills.Items.IsFiftyPossible.what_follows_from_seven
+      scope: To be written.
+  - id: dev.ring.near.spread.is-fifty-possible/where-the-rank-drops
+    marks: {purpose: where-rank-drops, capability: apply, about: [ring.near.rank], needs: [], world: integer matrices, load: 1,
+      belief: 'If one minor is divisible by p, the rank drops modulo p.'}
+    form: numbers
+    question: Modulo how many prime numbers is the rank of the matrix smaller than over the rational numbers?
+    rows:
+    - $\begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 0 & 1 \\ 0 & 3 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 & 0 \\ 0 & 6 & 0 \\ 0 & 0 & 0 \end{pmatrix}$
+    answer:
+    - 1
+    - 0
+    - 2
+    explanation: The first has the determinant $5$, so the rank drops only modulo $5$. The second has the minors $6$, $2$
+      and $-3$ of size $2$. No prime number divides all of them, and the rank is $2$ everywhere. The third has the rank
+      $2$ over $\mathbb{Q}$, and the only minor of size $2$ that is not $0$ is $1 \cdot 6$. So the rank drops modulo $2$
+      and modulo $3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IsFiftyPossible.lean
+      declaration: Arche.Drills.Items.IsFiftyPossible.where_the_rank_drops
+      scope: To be written.
+- name: spread
+  title: One denominator for all
+  show: 2
+  place: before "Two theorems, one picture"
+  note: '*One number has to serve all elements.* For each generator find a number that does the work, and multiply. If there
+    is no finite set of generators, ask whether one number may still be enough.'
+  items:
+  - id: dev.ring.near.spread.is-fifty-possible/smallest-denominator
+    marks: {purpose: find-the-neighbourhood, capability: apply, about: [ring.near.spread], needs: [], world: integers, load: 2,
+      belief: The smallest denominator is the determinant.}
+    form: numbers
+    question: 'Find the smallest whole number $f \ge 1$ with this property: every element of the given group is a combination
+      of the given elements, if fractions with powers of $f$ as denominators are allowed as coefficients.'
+    rows:
+    - $(3, 1)$ and $(1, 2)$ in $\mathbb{Z}^2$
+    - $(2, 0)$ and $(0, 3)$ in $\mathbb{Z}^2$
+    - $4$ in $\mathbb{Z}$
+    - $(2, 0)$, $(0, 3)$ and $(1, 1)$ in $\mathbb{Z}^2$
+    answer:
+    - 5
+    - 6
+    - 2
+    - 1
+    explanation: 'The determinant of $(3, 1)$ and $(1, 2)$ is $5$. So $5$ is needed as a denominator, and it is enough.
+      For $(2, 0)$ and $(0, 3)$ one has to divide by $2$ and by $3$, so $f = 6$. For $4$ one needs $\frac14$, and $f = 2$
+      is enough, since $4$ is a power of $2$. In the last case $(2, 0)$, $(0, 3)$ and $(1, 1)$ generate without denominators:
+      $(1, 0) = 3 \cdot (1, 1) - (0, 3) - (2, 0)$, and then $(0, 1) = (1, 1) - (1, 0)$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IsFiftyPossible.lean
+      declaration: Arche.Drills.Items.IsFiftyPossible.smallest_denominator
+      scope: To be written.
+  - id: dev.ring.near.spread.is-fifty-possible/one-number-kills-all
+    marks: {purpose: one-for-all, capability: recognise, about: [ring.near.spread], needs: [], world: abelian groups, load: 2,
+      belief: Only for finitely generated groups can one number kill everything.}
+    form: choice
+    many: true
+    question: In each of these abelian groups every element is killed by some integer other than $0$. For which of them
+      does a single integer other than $0$ kill all elements?
+    options:
+    - $\mathbb{Z}/100$
+    - the families with one entry in $\mathbb{Z}/p$ for each prime number $p$, and only finitely many entries other than
+      $0$
+    - all infinite sequences with entries in $\mathbb{Z}/6$
+    - $\mathbb{Q}/\mathbb{Z}$
+    - $\mathbb{Z}/4 \times \mathbb{Z}/9$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The number $100$ kills $\mathbb{Z}/100$, and $6$ kills every family with entries in $\mathbb{Z}/6$, though
+      this group has no finite set of generators. And $36$ kills the last group. An integer that kills all elements in the
+      second case is divisible by every prime number, so it is $0$. In $\mathbb{Q}/\mathbb{Z}$ the class of $\frac1n$ is
+      killed only by the multiples of $n$. So an integer that kills everything is divisible by every $n \ge 1$, and it is
+      $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/IsFiftyPossible.lean
+      declaration: Arche.Drills.Items.IsFiftyPossible.one_number_kills_all
+      scope: To be written.

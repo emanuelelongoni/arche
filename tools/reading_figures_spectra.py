@@ -226,3 +226,69 @@ with Fig("rays", 150) as f:
         t = k * math.atan2(1, 2)
         f.line(190, 70, 190 + 54 * math.cos(t), 70 - 54 * math.sin(t), "l")
     f.text(66, 144, "of 1 + _i_", size=13); f.text(190, 144, "of 2 + _i_", size=13)
+
+
+# ---------------------------------------------------------------- What may be checked near each point?
+folder("dev.ring.near.checking.bring-a-solution")
+
+with Fig("copies", 176) as f:
+    f.path("M8 142H248", "h")
+    f.text(228, 81, "…")
+    for i, p in enumerate((2, 3, 5, 7)):
+        x = 34 + 50 * i
+        f.dot(x, 142); f.text(x, 166, str(p))
+        f.box(x - 17, 14, 34, 108, "wash", 12)
+        f.text(x, 34, "⋮")
+        f.dot(x - 6, 54, "c", 2.8); f.dot(x - 6, 76, "a", 3.6); f.dot(x - 6, 98, "c", 2.8)
+        f.text(x + 7, 81, f"1/{p}", size=10)
+        f.text(x, 116, "⋮")
+
+with Fig("absorb", 128) as f:
+    f.text(42, 34, "_a_"); f.text(128, 34, "_ub_"); f.text(214, 34, "0")
+    f.arrow(52, 29, 112, 29, cut=(2, 2)); f.arrow(144, 29, 204, 29, cut=(2, 2))
+    f.text(42, 100, "_a_ / _us_"); f.text(128, 100, "_b_ / _s_"); f.text(214, 100, "0")
+    f.arrow(66, 95, 106, 95, cut=(2, 2)); f.arrow(150, 95, 204, 95, cut=(2, 2))
+    f.text(82, 20, "_f_", size=13); f.text(172, 20, "_g_", size=13)
+
+# ---------------------------------------------------------------- When do generators at one point generate?
+folder("dev.ring.near.fewest.hundred-columns")
+
+with Fig("shadow", 122) as f:
+    A = ((3, 2, -4), (0, 5, 8), (6, 2, -7))
+    for i in range(3):
+        for j in range(3):
+            x, y = 24 + 32 * j, 34 + 30 * i
+            if i == j:
+                f.box(x - 14, y - 17, 28, 26, "wash", 8); f.box(x + 132, y - 17, 28, 26, "wash", 8)
+            f.text(x, y + 1, str(A[i][j]).replace("-", "−")); f.text(x + 146, y + 1, str(A[i][j] % 2))
+    f.arrow(108, 60, 146, 60)
+
+with Fig("lift", 156) as f:
+    f.box(20, 122, 216, 24, "wash", 12)
+    for x, k in ((76, 0), (180, 2)):
+        f.line(x, 14, x, 126, "h")
+        for i in range(4):
+            f.dot(x, 26 + 24 * i, "a" if i == k else "c", 3.8 if i == k else 3)
+        f.dot(x, 134)
+    f.text(128, 62, "_M_"); f.text(128, 139, "shadow", size=12)
+
+# ---------------------------------------------------------------- What can a calculation modulo 2 say about real numbers?
+folder("dev.ring.near.spread.is-fifty-possible")
+
+with Fig("bars", 112) as f:
+    f.path("M8 74H248", "h")
+    for i, p in enumerate((2, 3, 5, 7, 11, 13)):
+        x = 28 + 38 * i
+        if p == 5:
+            f.box(x - 9, 24, 18, 50, "wash", 3); f.text(x, 17, "1", size=13)
+        else:
+            f.text(x, 62, "0", size=13)
+        f.dot(x, 74); f.text(x, 100, str(p))
+
+with Fig("steps", 150) as f:
+    f.path("M34 70a94 56 0 1 0 188 0a94 56 0 1 0 -188 0", "h")
+    f.path("M88 70a40 30 0 1 0 80 0a40 30 0 1 0 -80 0", "h")
+    f.dot(128, 70)
+    f.text(128, 60, "_P_", size=13)
+    f.arrow(128, 70, 158, 70, cut=(5, 0)); f.arrow(168, 70, 208, 70, cut=(3, 0))
+    f.text(128, 116, "near _P_", size=12); f.text(128, 143, "where _f_ is not zero", size=12)

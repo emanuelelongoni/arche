@@ -129,7 +129,7 @@ When one of them is reached at one pace, in a complete space. Many statements of
    - *Needs* [What does the sign of a slope say?](#derivative-first): A bound for the derivative bounds the growth, also for vectors as values.
    - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral, and how it undoes the derivative.
    - *Leads to* [What does a power series do at its border?](#series): Inside the circle a series of numbers bounds the terms. At the border this bound can fail, and other arguments are needed.
-   - *Leads to* [What can be calculated?](#riemann-integral): The integral of $e^{-x^2}$ can be found by differentiating with respect to a parameter.
+   - *Leads to* [Which areas can be calculated?](#riemann-integral): The integral of $e^{-x^2}$ can be found by differentiating with respect to a parameter.
    - *Leads to* [What is a distribution?](#distributions): One can also change what a function, a limit and a derivative mean, so that every limit in the new sense may be differentiated.
    - *Leads to* [How bad can a function be?](#continuity): Most continuous functions have a slope at no point, although each of them is a uniform limit of polynomials on a closed bounded interval.
    - *For the writer:* Integrals come first here, with [[ana.integral.uniform-limit]], because they are easy. For continuous functions the integral of a difference is at most its largest value times the length. Then ask the same for slopes and show the corner. In the proof the mean value inequality is used for the difference $f_m-f_n$, and the reader should see why two members are compared and not one member with the limit, whose derivative is not known to exist. Say what the derivative of a function with vectors as values is, one component at a time for the complex numbers. Uniform continuity on a closed bounded rectangle is quoted from [[ana.contract.compact]] and said in words. Problem: x.ana.exchange.logarithm. Pictures: the hyperbolas above the corner with their slopes below in a second picture, and a rectangle over which the slopes $\partial_tf$ form a surface.
@@ -350,7 +350,7 @@ An infinite sum is the limit of its finite beginnings. If no term is negative, t
    - *Leads to* [May the terms of an infinite sum be moved?](#series): Terms with different signs can help each other to a value. Then the order matters.
    - *Leads to* [What is $e$?](#series): One series that a geometric one bounds, and the number it defines.
    - *Leads to* [May one add infinitely many numbers in any order?](#exchange): All the numbers in an endless table are added.
-   - *Leads to* [What can be calculated?](#riemann-integral): The blocks become areas under a curve.
+   - *Leads to* [Which areas can be calculated?](#riemann-integral): The blocks become areas under a curve.
    - *Leads to* [Why do they never end?](numbers.md#primes-first): The sum of the reciprocals of all primes passes every bound, and so there are infinitely many primes.
    - *Leads to* [Does it depend on the dimension?](probability.md#walks): Whether a random walk comes back again and again is decided by the sum of the chances to be back after $n$ steps.
    - *For the writer:* The books are the thread of the page. The centre of gravity is the only physics that is used, and it should be said in one sentence: a pile falls if its common centre lies beyond the edge that holds it. The $k$-th book from the top gives $\frac1{2k}$. Four books give $\frac{25}{24}$ of a book. For two whole books one needs 31, for three 227, and for ten 272,400,600. All this holds for one book in each layer. With counterweights fewer are enough, three for one length, and the page must say so. Ask before the answer whether the reach has a bound. The blocks of Oresme and the test of Cauchy are one proof, and the test should be found from the sum and not announced. The comparison test for terms of any sign uses Cauchy's criterion, or the splitting into positive and negative parts. The test with ratios must say *by a factor that stays below 1*, since the ratios of $\frac1n$ are less than 1 too. The proof by odd and even terms is the second proof, and the map of the page joins the two with the tests. Problem: x.ana.series.missing-digit (without the digit 9 the sum of the reciprocals is at most 80). Pictures: the pile of books; the blocks as rectangles of area one half.
@@ -517,7 +517,7 @@ At one point it knows the best straight line. Knowing the slope at every point o
    - *Leads to* [May one differentiate a limit?](#exchange): May one take the slope of an infinite sum term by term?
    - *Leads to* [What does the derivative detect?](fields.md#separable): The formula for the slope of a polynomial makes sense over any field, without a limit.
    - *For the writer:* Two halves: calculating at a point, and passing from points to an interval. Say at the turn that the rules alone do not give the second half. The error is written $r(h)$ with $\frac{r(h)}h\to0$, and *small compared with the step* is the phrase of the page. The chain rule is found by putting one approximation into the other. Then show the short proof with its zero in the denominator, with $h^2\sin\frac\pi h$. Leibniz' rule for higher derivatives is an exercise: the same rule of counting as for $(a+b)^n$. The mean value theorem for two functions is the first exercise after the theorem, a path in the plane whose velocity is somewhere parallel to its chord, or zero. Problem: x.ana.deriv.exponential-and-polynomial. Pictures: magnified pieces of a graph that become straight; the road with its chord and the parallel tangent. Map: rules on the left, highest point, Rolle and mean value on the right, the rules resting on the approximation, the others on it and on the highest point.
-2. **What does the sign of a slope say?** 5 atoms.
+2. **What does the sign of a slope say?** **Exists:** `dev.ana.deriv.sign.under-your-feet`. 5 atoms.
    - *Answer:* If the slope is nowhere negative on an interval, the function never falls, and if it is 0 everywhere, the function is constant. At a single point the sign says much less: a function can have the slope 1 at a point and still go up and down as near to it as one likes. The slope of the slope says how the graph bends. A slope need not change continuously, but it cannot skip a value. If the values are vectors, there may be no moment with the average velocity, but a bound for the speed still bounds the distance.
    - *Opening:* You walk on a hilly path and at every moment you know only whether it goes up or down under your feet. In the end, do you know whether you are higher or lower than at the start? If it never went down, you are surely not lower. But why? At each single moment you know something only about this moment.
    - *Afterwards the reader can* prove that a function whose slope is 0 on an interval is constant, and say why the word interval is needed
@@ -544,7 +544,7 @@ At one point it knows the best straight line. Knowing the slope at every point o
    - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): The mean value theorem for two functions.
    - *Needs* [What does the sign of a slope say?](#derivative-first): A bound for the slope bounds the growth.
    - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The change of a function is the integral of its slope.
-   - *Needs* [What can be calculated?](#riemann-integral): Integration by parts.
+   - *Needs* [Which areas can be calculated?](#riemann-integral): Integration by parts.
    - *Needs* [How can one see whether an infinite sum has a value?](#series): A geometric series and series under it.
    - *Helped by* [What does a power series do at its border?](#series): The circle in which a power series has a value.
    - *Leads to* [How is a sum compared with an integral?](#riemann-integral): The same integration by parts, done with sums.
@@ -586,7 +586,7 @@ Values, each counted as long as it lasts. If a quantity changes all the time, on
 
 *What belongs here.* A reading belongs if it encloses, calculates or uses the integral of a function on a closed interval of real numbers, or a limit of such integrals. Sets that are no intervals, and limits under the integral in general, belong to *What can be measured, and what cannot?* and the inquiry after it. Integrals along paths in the plane belong to the functions of a complex variable.
 
-1. **Why are area and slope inverse to each other?** 6 atoms.
+1. **Why are area and slope inverse to each other?** **Exists:** `dev.ana.integral.fundamental-one.broken-milometer`. 6 atoms.
    - *Answer:* Let the right end of a region under a graph move. In a short step the area grows by a strip, and this strip is about as high as the graph at this place. So the slope of the area is the height. The other direction adds up small changes: the change of a function on a short piece is its slope somewhere on the piece, times the length of the piece. The first needs a graph without a jump at this place, the second a slope that can be integrated. So every continuous function is the slope of another one, and two such functions differ by a constant.
    - *Opening:* The milometer of a car is broken, but the needle for the speed works. A passenger writes down the lowest and the highest speed of every minute. At the end of the trip, do they know how far they have come? Not exactly. But they can say a number that is surely not too large, and one that is surely not too small. Now they do it for every second.
    - *Afterwards the reader can* enclose an area between lower and upper sums and make the difference small
@@ -598,14 +598,14 @@ Values, each counted as long as it lasts. If a quantity changes all the time, on
    - *Needs* [What does the sign of a slope say?](#derivative-first): A function with the slope 0 on an interval is constant.
    - *Needs* [What is missing between the fractions?](#line-gaps): Least upper and greatest lower bounds.
    - *Helped by* [In how many ways can one say that the line has no gaps?](#line-gaps): On a closed interval a continuous function varies little on all short pieces at once.
-   - *Leads to* [What can be calculated?](#riemann-integral): The rules for slopes, read backwards.
+   - *Leads to* [Which areas can be calculated?](#riemann-integral): The rules for slopes, read backwards.
    - *Leads to* [How well does a polynomial follow a function?](#derivative-first): Repeat the theorem on the slope of the slope, and so on.
    - *Leads to* [May one differentiate a limit?](#exchange): May a limit be taken under the integral?
    - *Leads to* [How far apart can two maps with the same derivative be?](#best-linear): All functions with one slope form a set without a preferred member.
    - *Leads to* [When does a law of change fix the future?](#contraction): A law of change is written as an integral, and then it is a contraction on a short time, if the law is tame enough.
    - *Leads to* [What is length for a complicated set?](#measure): The function that is 1 on the fractions has no integral here. With another idea of length it has one.
    - *For the writer:* Lower and upper sums are the two numbers of the passenger. Show that a further point in the partition never makes the lower sum smaller, because any lower sum lies below any upper sum for this reason only. For a rising function the gap is one stack of boxes, height of the whole rise times one width: the picture that carries the proof, and it needs no theorem on continuity. The two halves of the main theorem are two readings of one picture, the strip. The map shows which of the two needs the mean value theorem and which does not. Say that a function that grows by its slope needs an integrable slope, and that slopes exist that are not. Pictures: the stack of boxes; the strip. The meeting of area, slope and border in higher dimensions is only named.
-2. **What can be calculated?** 4 atoms.
+2. **Which areas can be calculated?** **Exists:** `dev.ana.integral.gaussian.under-the-bell`. 4 atoms.
    - *Answer:* Everything whose antiderivative one can guess, and more. The product rule and the chain rule, read backwards, turn one integral into another. An area that is symmetric can be known without an antiderivative. A volume can be cut in two directions, and the two results agree. In this way even the area under the bell curve is found, which is the square root of $\pi$, although its antiderivative has no formula. Often a comparison is enough: a sum of falling terms that are not negative has a value exactly if the area under the curve has a bound.
    - *Opening:* Archimedes was proud of a bound: the number $\pi$ is a little less than twenty-two sevenths. He needed polygons with ninety-six sides. Here is a proof in one line. The function $\frac{x^4(1-x)^4}{1+x^2}$ is positive between 0 and 1. Its area is exactly $\frac{22}7-\pi$.
    - *Afterwards the reader can* turn an integral into a simpler one by parts or by a change of the variable
@@ -628,7 +628,7 @@ Values, each counted as long as it lasts. If a quantity changes all the time, on
    - *Afterwards the reader can* find formulas for sums of powers with the Bernoulli numbers
    - *Afterwards the reader can* calculate a slowly converging sum to many digits from its first few terms
    - *Afterwards the reader can* derive the growth of $n!$ and say where $\pi$ enters
-   - *Needs* [What can be calculated?](#riemann-integral): Integration by parts, and the integral test.
+   - *Needs* [Which areas can be calculated?](#riemann-integral): Integration by parts, and the integral test.
    - *Needs* [How well does a polynomial follow a function?](#derivative-first): Errors that have the form of an integral.
    - *Needs* [What is $e$?](#series): The number $e$ as a limit.
    - *Leads to* [What is the Gamma function?](#continuation): A function that has the value $n!$ at $n+1$.
@@ -704,7 +704,7 @@ The third channel.
    - *Needs, traced:* [What does a circle know about its inside?](#holomorphic)
 2. **What is the Gamma function?** 5 atoms.
 3. **Why has the zeta function a symmetry?** 3 atoms.
-   - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series) · [What are the three theorems?](#limit-integral) · [How is a sum compared with an integral?](#riemann-integral) · [What can be calculated?](#riemann-integral)
+   - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series) · [What are the three theorems?](#limit-integral) · [How is a sum compared with an integral?](#riemann-integral) · [Which areas can be calculated?](#riemann-integral)
 4. **Can a holomorphic function be imitated by polynomials?** *(tangent)* 1 atoms.
    - *Needs, traced:* [What does complex differentiability say about directions?](#holomorphic) · [What happens near a hole?](#residues)
 5. **When do two paths continue a function to the same value?** 1 atoms.
@@ -767,7 +767,7 @@ Taking a function apart into frequencies.
 1. **Why do the coefficients determine the function?** 5 atoms.
    - *Needs, traced:* [What does a closed interval give?](#continuity)
 2. **What does smoothness do to coefficients?** 4 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [What can be calculated?](#riemann-integral)
+   - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [Which areas can be calculated?](#riemann-integral)
 3. **What can be built from waves?** 4 atoms.
    - *Needs, traced:* [What does a closed interval give?](#continuity) · [What does smoothness do to coefficients?](#fourier-series) · [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits)
 
@@ -832,9 +832,9 @@ Taking a function apart into frequencies.
 ### What does curvature do to a wave?
 
 1. **What remains when everything else cancels?** 5 atoms.
-   - *Needs, traced:* [What are the three theorems?](#limit-integral) · [What can be calculated?](#riemann-integral)
+   - *Needs, traced:* [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 2. **How large are the coefficients of a large power?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What are the three theorems?](#limit-integral) · [What can be calculated?](#riemann-integral)
+   - *Needs, traced:* [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 3. **Can a Fourier transform be restricted to a sphere?** 3 atoms.
    - *Needs, traced:* [How is a function recovered from its transform?](#fourier-transform) · [How does one operator bound follow from two others?](#multipliers) · [What remains when everything else cancels?](#oscillation)
 
@@ -902,7 +902,7 @@ The delta: differential equations and best functions.
 
 1. **What does the boundary know about the inside?** 6 atoms.
 2. **How does heat spread?** 3 atoms.
-   - *Needs, traced:* [Does such a motion exist?](probability.md#brownian) · [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [What are the three theorems?](#limit-integral) · [What can be calculated?](#riemann-integral)
+   - *Needs, traced:* [Does such a motion exist?](probability.md#brownian) · [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 3. **How does a string sound?** 3 atoms.
    - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [Why are area and slope inverse to each other?](#riemann-integral)
 4. **When does a smooth solution stop being smooth?** 6 atoms.

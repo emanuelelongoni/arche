@@ -1171,3 +1171,77 @@ if reading("dev.lin.nearest.form.perpendicular-to-itself"):
             f.path("M" + "L".join("{:.1f} {:.1f}".format(*Q(s * x / 20, s * 20 / x)) for x in range(7, 61)), "h")
             f.path("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*Q(-3, -s), *Q(3, s)), "l", ' stroke-dasharray="5 4"')
         f.dot(*Q(0, 0), "a", 4); f.text(*Q(3.0, 1.25), "(3, 1)", size=13); f.text(*Q(3.0, -1.5), "(3, \u22121)", size=13)
+
+if reading("dev.lin.nearest.length.at-most-three"):
+    # v = aw + r with r perpendicular to w.
+    with Fig("rest", 160) as f:
+        O, W, A, V = (30, 128), (232, 128), (150, 128), (150, 34)
+        f.arrow(*O, *W, k="h", cut=(0, 0)); f.arrow(*O, *A, cut=(0, 0)); f.arrow(*O, *V, cut=(0, 0)); f.arrow(*A, *V, cut=(0, 0))
+        f.path(f"M{A[0] - 11} {A[1]}v-11h11", "h")
+        f.text(78, 72, "_v_"); f.text(164, 86, "_r_"); f.text(92, 148, "_aw_"); f.text(228, 148, "_w_")
+
+    # A slanted parallelogram with its diagonals.
+    with Fig("diagonals", 170) as f:
+        a, b, c, d = (34, 138), (166, 138), (222, 30), (90, 30)
+        for p, q in ((a, b), (b, c), (c, d), (d, a)):
+            f.line(*p, *q)
+        f.line(*a, *c, "h"); f.line(*b, *d, "h")
+        f.text(100, 158, "_v_"); f.text(48, 80, "_w_"); f.text(172, 48, "_v_ + _w_", size=14); f.text(118, 124, "_v_ \u2212 _w_", size=14)
+
+    # The unit square, measured by the larger coordinate.
+    with Fig("square", 150) as f:
+        x, y, u = 74, 124, 100
+        for p, q in (((x, y), (x + u, y)), ((x + u, y), (x + u, y - u)), ((x + u, y - u), (x, y - u)), ((x, y - u), (x, y))):
+            f.line(*p, *q)
+        f.line(x, y, x + u, y - u, "h"); f.line(x + u, y, x, y - u, "h")
+        f.text(x + u / 2, y + 18, "1", size=13); f.text(x + u + 11, y - u / 2 + 4, "1", size=13)
+        f.text(x + 36, y - 20, "1", size=13); f.text(x + 64, y - 20, "1", size=13)
+
+if reading("dev.lin.nearest.shadow.stick-and-table"):
+    # A line U, a vector v, its nearest point p and another point u of the line.
+    with Fig("triangle", 170) as f:
+        V, P, U, y = (92, 24), (92, 136), (216, 136), 136
+        f.line(14, y, 246, y, "h"); f.line(*V, *P); f.line(*V, *U); f.line(*P, *U)
+        f.path(f"M{P[0] + 11} {y}v-11h-11", "h")
+        for q in (V, P, U):
+            f.dot(*q, r=3.6)
+        f.text(78, 24, "_v_"); f.text(92, 158, "_p_"); f.text(216, 158, "_u_"); f.text(28, 158, "_U_")
+
+if reading("dev.lin.nearest.steps.parabola-and-lines"):
+    # y = x^2 between -1 and 1, its best line y = 1/3, and some of the differences.
+    with Fig("parabola", 176) as f:
+        Q = lambda x, y: (128 + 92 * x, 140 - 112 * y)
+        f.line(*Q(-1.2, 0), *Q(1.2, 0), "h"); f.line(*Q(0, -0.1), *Q(0, 1.1), "h")
+        for k in range(-4, 5):
+            f.line(*Q(k / 4, k * k / 16), *Q(k / 4, 1 / 3), "h")
+        f.path("M" + "L".join("{:.1f} {:.1f}".format(*Q(k / 20, k * k / 400)) for k in range(-20, 21)), "l")
+        f.line(*Q(-1, 1 / 3), *Q(1, 1 / 3))
+        f.text(*(a + b for a, b in zip(Q(-1, 0), (0, 18))), "\u22121", size=13); f.text(*(a + b for a, b in zip(Q(1, 0), (0, 18))), "1", size=13)
+        f.text(Q(1, 1 / 3)[0] + 14, Q(0, 1 / 3)[1] + 5, "\u2153", size=15)
+
+    # A slanted box and the straight one with the same base and the same height.
+    with Fig("box", 168) as f:
+        O, A, h, s = (30, 132), (150, 132), 88, 62
+        f.raw(f'<path class="wash" d="M{O[0]} {O[1]}H{A[0]}V{O[1] - h}H{O[0]}z"/>')
+        f.line(*O, O[0], O[1] - h); f.line(O[0], O[1] - h, A[0], O[1] - h, "h"); f.line(*A, A[0], O[1] - h, "h")
+        f.line(*O, *A); f.line(*O, O[0] + s, O[1] - h); f.line(O[0] + s, O[1] - h, A[0] + s, O[1] - h, "h"); f.line(*A, A[0] + s, O[1] - h, "h")
+        f.text(90, 154, "_a_\u2081"); f.text(82, 92, "_a_\u2082"); f.text(15, 92, "_b_\u2082")
+
+if reading("dev.lin.nearest.best.three-points"):
+    # The points (0, 0), (1, 1), (2, 1), the line y = 1/6 + x/2 and the three errors.
+    with Fig("line", 176) as f:
+        Q = lambda x, y: (52 + 76 * x, 138 - 76 * y); L = lambda x: 1 / 6 + x / 2
+        f.line(*Q(-0.4, 0), *Q(2.5, 0), "h"); f.line(*Q(0, -0.3), *Q(0, 1.6), "h")
+        f.line(*Q(-0.4, L(-0.4)), *Q(2.4, L(2.4)))
+        for x, y in ((0, 0), (1, 1), (2, 1)):
+            f.path("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*Q(x, y), *Q(x, L(x))), "l", ' stroke-dasharray="3 3"')
+            f.dot(*Q(x, y), "a", 4)
+        f.text(Q(1, 1)[0], Q(1, 1)[1] - 12, "(1, 1)", size=13); f.text(Q(2, 1)[0] + 10, Q(2, 1)[1] + 20, "(2, 1)", size=13); f.text(Q(0, 0)[0] + 24, 156, "(0, 0)", size=13)
+
+    # The image of A as a plane, b above it and Ax below b.
+    with Fig("errors", 172) as f:
+        f.path("M14 144L84 84H246L176 144z", "wash"); f.path("M14 144L84 84H246L176 144z", "h")
+        O, P, B = (70, 126), (156, 108), (156, 22)
+        f.arrow(*O, *P, cut=(0, 0)); f.arrow(*O, *B, k="h", cut=(0, 0)); f.arrow(*P, *B, cut=(0, 0))
+        f.path("M{} {}l-10 2v-10".format(P[0], P[1]), "h")
+        f.text(60, 124, "0", size=14); f.text(170, 116, "_Ax_"); f.text(144, 24, "_b_"); f.text(192, 66, "_b_ \u2212 _Ax_", size=15)

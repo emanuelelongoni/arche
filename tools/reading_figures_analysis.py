@@ -1142,3 +1142,141 @@ with Fig("road", 176) as f:
         t = (2.8 + e * math.sqrt(2.8 ** 2 - 4.8)) / 6
         f.line(X(t - 0.13), Y(s(t) - 0.13), X(t + 0.13), Y(s(t) + 0.13), "x")
         f.dot(X(t), Y(s(t)), "c")
+
+
+# ---------------------------------------------------------------- What does the sign of a slope say?
+reading("dev.ana.deriv.sign.under-your-feet")
+
+# The path among the fractions: 0 where x^2 < 2, and 1 where x^2 > 2. Dots at the fractions k/24.
+with Fig("step", 110) as f:
+    X = lambda x: 14 + 114 * x
+    for k in range(0, 49):
+        x = k / 24
+        f.raw(f'<circle class="i" cx="{n1(X(x))}" cy="{86 if x * x < 2 else 26}" r="1.9"/>')
+    f.text(X(0), 106, "0", size=12); f.text(X(1), 106, "1", size=12); f.text(X(2), 106, "2", size=12)
+
+# A convex curve with a chord and a tangent.
+with Fig("bend", 150) as f:
+    g = lambda x: math.exp(x)
+    X, Y = (lambda x: 128 + 78 * x), (lambda y: 142 - 28 * y)
+    curve(f, g, X, Y, -1.45, 1.5)
+    f.line(X(-1.1), Y(g(-1.1)), X(1.3), Y(g(1.3)), "h")
+    f.line(X(-0.95), Y(1 - 0.95), X(1.4), Y(1 + 1.4), "x")
+    f.dot(X(-1.1), Y(g(-1.1))); f.dot(X(1.3), Y(g(1.3))); f.dot(X(0), Y(1), "c")
+
+# x + 2x^2 sin(1/x) near 0, between x - 2x^2 and x + 2x^2; heights are measured from the line y = x/2.
+with Fig("wobble", 170) as f:
+    X, Y = (lambda x: 128 + 700 * x), (lambda y: 85 - 420 * y)
+    for s in (1, -1):
+        curve(f, lambda x: x + 2 * s * x * x, X, Y, -0.17, 0.17, "h")
+    for s in (1, -1):
+        us = [1 / 0.17 + (110 - 1 / 0.17) * i / 900 for i in range(901)]
+        f.path("M" + "L".join(f"{n1(X(s / u))} {n1(Y(s / u + 2 * math.sin(s * u) / u ** 2))}" for u in us), "l")
+    f.dot(X(0), Y(0), "c")
+
+# From the tangent at the left end to the tangent at the right end, by chords.
+with Fig("chord", 160) as f:
+    g = lambda x: 0.85 * x ** 3 + 0.05 * x
+    d = lambda x: 2.55 * x * x + 0.05
+    X, Y = (lambda x: 26 + 190 * x), (lambda y: 144 - 118 * y)
+    a, b = 0.0, 1.0
+    for x in (0.35, 0.6, 0.8):
+        f.line(X(a), Y(g(a)), X(x), Y(g(x)), "h")
+    for x in (0.0, 0.3, 0.6):
+        f.line(X(x), Y(g(x)), X(b), Y(g(b)), "h")
+    curve(f, g, X, Y, a, b)
+    for p in (a, b):
+        f.line(X(p - 0.1), Y(g(p) - 0.1 * d(p)), X(p + 0.1), Y(g(p) + 0.1 * d(p)), "x")
+        f.dot(X(p), Y(g(p)))
+
+
+# ---------------------------------------------------------------- Why are area and slope inverse to each other?
+reading("dev.ana.integral.fundamental-one.broken-milometer")
+
+# A rising speed, lower and upper boxes, and the differences pushed into one column.
+with Fig("stack", 160) as f:
+    g = lambda x: 0.5 * x + 0.5 * x * x * (3 - 2 * x)
+    n, w = 7, 26
+    X, Y = (lambda x: 10 + n * w * x), (lambda y: 146 - 126 * y)
+    for i in range(n):
+        lo, hi = g(i / n), g((i + 1) / n)
+        if lo > 0:
+            f.box(X(i / n), Y(lo), w, 126 * lo, "wash", r=0); f.box(X(i / n), Y(lo), w, 126 * lo, "h", r=0)
+        for x in (X(i / n), 218):
+            f.box(x, Y(hi), w, 126 * (hi - lo), "l", r=0)
+    curve(f, g, X, Y, 0, 1, "x")
+    f.line(6, 146, 250, 146, "h")
+
+# The area up to x, and the strip from x to x + h with the box over it.
+with Fig("strip", 160) as f:
+    g = lambda x: 0.42 + 0.55 * x * x * (1.9 - x)
+    X, Y = (lambda x: 14 + 220 * x), (lambda y: 134 - 118 * y)
+    p, h = 0.58, 0.16
+    area = lambda a, b: "M" + f"{n1(X(a))} 134L" + "L".join(f"{n1(X(a + (b - a) * i / 40))} {n1(Y(g(a + (b - a) * i / 40)))}" for i in range(41)) + f"L{n1(X(b))} 134Z"
+    f.path(area(0, p + h), "wash")
+    f.box(X(p), Y(g(p)), 220 * h, 118 * g(p), "l", r=0)
+    curve(f, g, X, Y, 0, 1)
+    f.line(8, 134, 250, 134, "h")
+    f.text(X(p), 152, "_x_"); f.text(X(p + h) + 6, 152, "_x_ + _h_")
+    f.text(X(0.33), 104, "_F_(_x_)")
+
+
+# ---------------------------------------------------------------- Which areas can be calculated?
+reading("dev.ana.integral.gaussian.under-the-bell")
+
+# Integration by parts: a rising path of the point (u, v) between two corners.
+with Fig("parts", 176) as f:
+    X, Y = (lambda u: 40 + 190 * u), (lambda v: 150 - 134 * v)
+    v = lambda u: 0.3 + 0.7 * ((u - 0.25) / 0.75) ** 1.8
+    us = [0.25 + 0.75 * i / 60 for i in range(61)]
+    path = "L".join(f"{n1(X(u))} {n1(Y(v(u)))}" for u in us)
+    f.path(f"M{n1(X(0.25))} 150L{path}L{n1(X(1))} 150Z", "wash")
+    f.path(f"M{n1(X(0))} {n1(Y(0.3))}L{path}L{n1(X(0))} {n1(Y(1))}Z", "h")
+    f.box(X(0), Y(1), 190, 134, "l", r=0)
+    f.box(X(0), Y(0.3), 190 * 0.25, 134 * 0.3, "l", r=0)
+    f.path("M" + path, "x")
+    f.text(X(0.68), Y(0.18), "∫ _v_ d_u_"); f.text(X(0.34), Y(0.74), "∫ _u_ d_v_")
+    f.text(X(0.25), 168, "_u_(_a_)", size=12); f.text(X(1), 168, "_u_(_b_)", size=12)
+    f.text(34, Y(0.3) + 4, "_v_(_a_)", "end", 12); f.text(34, Y(1) + 4, "_v_(_b_)", "end", 12)
+
+# The round hill from above: slices on the left, rings on the right.
+with Fig("hill", 124) as f:
+    for x in (66, 190):
+        for k in range(9):
+            r = 56 * (1 - k / 9)
+            f.raw(f'<circle class="wash" cx="{x}" cy="62" r="{n1(r)}" style="opacity:.28"/>')
+    for i in range(-4, 5):
+        d = 12 * i
+        s = math.sqrt(56 ** 2 - d ** 2)
+        f.line(66 + d, 62 - s, 66 + d, 62 + s)
+    for k in range(1, 6):
+        disc(f, 190, 62, 56 * k / 5, "l")
+
+# The square with side X, a strip at its edge, and rays from the corner.
+with Fig("rays", 176) as f:
+    x0, y0, a, d = 50, 158, 120, 20
+    f.box(x0, y0 - a, a, a, "wash", r=0)
+    f.box(x0, y0 - a - d, a + d, a + d, "l", r=0)
+    f.line(x0 + a, y0, x0 + a, y0 - a); f.line(x0, y0 - a, x0 + a, y0 - a)
+    f.line(x0, y0, x0 + a + d, y0 - a - d)
+    for s in (0.25, 0.5, 0.75):
+        f.line(x0, y0, x0 + a + d, y0 - s * (a + d), "h")
+    f.dot(x0 + a, y0 - 0.5 * a, "c")
+    f.text(x0 + a, 174, "_X_", size=12); f.text(x0 + a + d + 6, y0 - 0.5 * (a + d) + 4, "slope _s_", "start", 12)
+
+# The staircase over 1/x, with the pieces above the curve pushed into the first box.
+with Fig("staircase", 160) as f:
+    w, H, n = 32, 132, 7
+    X, Y = (lambda x: 8 + w * x), (lambda y: 148 - H * y)
+    def piece(k, at):
+        pts = [(at + i / 20, 1 / (k + i / 20)) for i in range(21)]
+        return "M" + "L".join(f"{n1(X(x))} {n1(Y(y))}" for x, y in pts) + f"L{n1(X(at + 1))} {n1(Y(1 / k))}Z"
+    for k in range(1, n):
+        f.path(piece(k, k), "wash"); f.path(piece(k, 0), "wash")
+        f.path(piece(k, 0), "h")
+        f.box(X(k), Y(1 / k), w, H / k, "l", r=0)
+    f.box(X(0), Y(1), w, H, "h", r=0)
+    curve(f, lambda x: 1 / x, X, Y, 1, n, "x")
+    f.line(4, 148, 250, 148, "h")
+    for k in range(1, n + 1):
+        f.text(X(k), 160, str(k), size=11)

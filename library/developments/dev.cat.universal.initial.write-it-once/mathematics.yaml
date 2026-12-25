@@ -1,0 +1,80 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"This is a product of X and Y"'
+  claim: 'For objects X and Y of a category D let the category S have as objects the triples (B, f, g) with f : B -> X and
+    g : B -> Y, and as arrows the h with f'' h = f and g'' h = g. A triple (P, p, q) is terminal in S exactly if P with
+    p and q is a product of X and Y.'
+  lean:
+    path: lean/Arche/Developments/WriteItOnce/Claim1.lean
+    declaration: Arche.Developments.WriteItOnce.Claim1.certificate
+    scope: The whole claim, for any two objects of any category. The category S is built with exactly the objects and arrows
+      of the claim, and the products are also shown to be the products of Mathlib.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"All the others divide it"'
+  claim: For positive integers x and y the greatest common divisor is a common divisor, and every common divisor of x and
+    y divides it.
+  lean:
+    path: lean/Arche/Developments/WriteItOnce/Claim2.lean
+    declaration: Arche.Developments.WriteItOnce.Claim2.certificate
+    scope: 'The whole claim, for all positive integers. Greatest means the greatest by size: such a common divisor exists,
+      and every common divisor divides it.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"an isomorphism between two solutions"'
+  claim: 'An arrow h : (B, f) -> (B'', f'') of the category of solutions is an isomorphism there exactly if h : B -> B''
+    is an isomorphism of D.'
+  lean:
+    path: lean/Arche/Developments/WriteItOnce/Claim3.lean
+    declaration: Arche.Developments.WriteItOnce.Claim3.certificate
+    scope: The whole claim, for every functor between any two categories, every object A and any two solutions, with the
+      argument of the pause that the inverse respects the arrows from A.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: Problem "The kernel, seen through maps"
+  claim: 'For a homomorphism f : H -> K of groups the inclusion of the kernel is terminal among the homomorphisms g : B
+    -> H with f g trivial. If j : M -> H is terminal too, then j is injective and its image is the kernel.'
+  lean:
+    path: lean/Arche/Developments/WriteItOnce/Claim4.lean
+    declaration: Arche.Developments.WriteItOnce.Claim4.certificate
+    scope: The whole claim, for groups H, K and M of any universes and solutions B in any one universe. It is also proved
+      that exactly one isomorphism from M to the kernel, followed by the inclusion, is j.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "One best solution after another"
+  claim: 'For every group H the composite of H -> H_ab and of the projection of H_ab to its quotient by the subgroup of
+    the squares is a best homomorphism from H to a group with x^2 = e for all x: each other one is this one followed by
+    exactly one homomorphism. The projection of H to its quotient by the subgroup that all squares generate has the same
+    property.'
+  lean:
+    path: lean/Arche/Developments/WriteItOnce/Claim5.lean
+    declaration: Arche.Developments.WriteItOnce.Claim5.certificate
+    scope: The whole claim, for every group H and groups B of any universe. The quotient of H by the subgroup that all squares
+      generate is shown to be commutative, and between the two results there is exactly one isomorphism that respects the
+      homomorphisms from H.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

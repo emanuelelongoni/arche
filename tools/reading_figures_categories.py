@@ -405,3 +405,31 @@ write("fan", 160, T(26, 85, it("A")), T(124, 85, it("F") + "(" + it("X") + ")"),
       [T(x + 8, y + 5, it("F") + "(" + it("B") + sub(str(k + 1)) + ")") for k, (x, y) in enumerate(FAN)],
       [arrow((144, 80 + (y - 80) * 0.12), (x - 8, y), 8, "l", dashed=True) for x, y in FAN],
       arrow((26, 80), (206, 22), 14), arrow((26, 80), (206, 138), 14), T(104, 36, it("f") + sub("1")), T(104, 136, it("f") + sub("3")))
+
+# ------------------------------------------------ Which questions about all groups does one group answer?
+reading("dev.cat.universal.represented.ask-one-group")
+
+COPIES = [(214, 24), (214, 72), (214, 120)]
+write("copy", 146, box(8, 48, 60, 48, "h", 14), dot("a", 28, 72), dot("c", 48, 72), T(38, 114, "ℤ × ℤ", size=13),
+      [box(x - 32, y - 18, 64, 36, "h", 12) for x, y in COPIES], [arrow((68, 72), (x - 32, y), 9, "x") for x, y in COPIES],
+      dot("a", 200, 26), dot("c", 228, 18), dot("a", 202, 64), dot("c", 224, 80), dot("c", 214, 120, 7), dot("a", 214, 120, 3.5))
+
+# ------------------------------------------------ Where is the best solution simply the first one?
+reading("dev.cat.universal.initial.write-it-once")
+
+CLOUD = [(108, 22), (176, 30), (232, 66), (196, 118), (120, 126)]
+write("cloud", 148, dot("a", 30, 74, 6), [dot("c", x, y) for x, y in CLOUD], [arrow((30, 74), q, 10, "x") for q in CLOUD],
+      arrow(CLOUD[0], CLOUD[1], 9), arrow(CLOUD[1], CLOUD[2], 9), arrow(CLOUD[4], CLOUD[3], 9), arrow(CLOUD[3], CLOUD[2], 9))
+
+# ------------------------------------------------ When is there no best solution?
+reading("dev.cat.universal.best-quotient.no-best-clock")
+
+
+def clock(x, y, r, n):
+    a = [(-math.pi / 2 + 2 * math.pi * k / n) for k in range(n)]
+    return [f'<circle class="h" fill="none" cx="{x}" cy="{y}" r="{r}"/>',
+            [dot("a" if k == 0 else "c", x + r * math.cos(t), y + r * math.sin(t), 3.5) for k, t in enumerate(a)],
+            arrow((x, y), (x + r * math.cos(a[1]), y + r * math.sin(a[1])), 7, "x")]
+
+
+write("clocks", 104, clock(44, 52, 32, 3), clock(128, 52, 32, 5), clock(212, 52, 32, 12))

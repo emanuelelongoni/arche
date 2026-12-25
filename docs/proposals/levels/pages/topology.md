@@ -293,7 +293,7 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Afterwards the reader can* compare the unordered sum with the sum of a series
    - *Afterwards the reader can* describe the integral as a limit, with its set of stages
    - *Needs* [How does one converge without counting?](#convergence): Nets.
-   - *Helped by* [What can be calculated?](analysis.md#riemann-integral): Lower and upper sums and the integral. The page recalls them in the margin and shows what it uses.
+   - *Helped by* [Which areas can be calculated?](analysis.md#riemann-integral): Lower and upper sums and the integral. The page recalls them in the margin and shows what it uses.
    - *Leads to* [What are the three theorems?](analysis.md#limit-integral): An unordered sum of nonnegative numbers is an integral for the measure that counts points.
    - *Leads to* [Why does the average of coins converge?](probability.md#averages-settle): The probabilities of the single values of a random number have an unordered sum, so at most countably many of them are positive.
    - *For the writer:* The words series, absolutely convergent and rearrangement come from analysis and are recalled in the margin, with the facts that the harmonic series diverges and the alternating one converges. The picture shows the finite sets of indices as a branching order, with the path $\{1\},\{1,2\},\{1,2,3\},\dots$ that a series takes through it. For the integral the tags play no part in the order, so two different tagged partitions can each be later than the other. This is why antisymmetry is not demanded of stages.

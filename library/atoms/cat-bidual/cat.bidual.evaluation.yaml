@@ -3,9 +3,11 @@ kind: definition
 cluster: cat-bidual
 status: draft
 title: Evaluation at a vector
-gist: A vector gives a number for every functional, namely the value of the functional at the vector.
+gist: A vector can be seen as something that assigns a number to each functional.
 body: |-
-  Let $V$ be a vector space over a field. For $v\in V$ let $E_V(v)$ be the map that sends a functional $j\in V^*$ to its value $j(v)$. This gives a map $E_V$ from $V$ to the functionals on $V^*$.
+  Let $V$ be a vector space over a field $K$. For $v\in V$ let $E_V(v)\in V^{**}$ be the functional on $V^*$ with
+  $$E_V(v)(f)=f(v)\qquad\text{for }f\in V^*.$$
+  This defines a linear map $E_V\colon V\to V^{**}$. No basis is used.
 source:
   path: library/sources/S.p305-308.bidual.json
   part: evaluation

@@ -1,0 +1,30 @@
+id: x.top.nearness.boundary
+kind: problem
+cluster: top-nearness
+status: draft
+title: The boundary of a boundary
+gist: Take the boundary of a set again and again, and find out when this comes to rest.
+body: |-
+  Let $A$ be a subset of a topological space $X$.
+
+  (a) Show that $\partial A=\varnothing$ if and only if $A$ is open and closed.
+
+  (b) Show that $\partial A$ is closed and that $\partial\partial A\subseteq\partial A$. Find a set of real numbers for which $\partial\partial A\ne\partial A$.
+
+  (c) Show that $\partial\partial\partial A=\partial\partial A$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: Know the boundary of a set.
+exercises:
+- atom: top.nearness.touching
+  capability: apply
+- atom: top.nearness.closure-interior
+  capability: select
+cue: unnamed
+difficulty:
+- idea

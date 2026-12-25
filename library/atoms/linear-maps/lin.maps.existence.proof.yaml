@@ -2,9 +2,14 @@ id: lin.maps.existence.proof
 kind: proof
 cluster: linear-maps
 status: draft
+title: Keep the coefficients and replace the vectors
+gist: The coordinates of a vector are unique, so they can be used with other vectors.
 body: |-
-  Keep the coefficients when replacing each bᵢ by wᵢ. Unique finite coordinates make T(v) = ∑ aᵢwᵢ well defined.
-  For x,y with coordinates aᵢ,cᵢ, work over the union of their supports. Fill absent entries with zeroes. If r,t belong to K, then T(rx + ty) = ∑(raᵢ + tcᵢ)wᵢ = rT(x) + tT(y) by distributivity. Take r = t = 1 for addition and t = 0 for scaling. The unit coordinate at i gives T(bᵢ) = wᵢ.
+  Each $v\in V$ has unique coordinates $a_i$, of which only finitely many are not zero. So $T(v)=\sum_ia_iw_i$ is well defined.
+
+  Let $x,y\in V$ have the coordinates $a_i$ and $c_i$, and let $r,t\in K$. Then $rx+ty=\sum_i(ra_i+tc_i)b_i$, where the sum runs over the finitely many indices with $a_i\ne0$ or $c_i\ne0$. So $rx+ty$ has the coordinates $ra_i+tc_i$, and
+  $$T(rx+ty)=\sum_i(ra_i+tc_i)w_i=r\,T(x)+t\,T(y).$$
+  With $r=t=1$ this says that $T$ respects sums, and with $t=0$ that it respects multiples. The vector $b_i$ has the coordinate $1$ at $i$ and $0$ elsewhere, so $T(b_i)=w_i$. $\blacksquare$
 source:
   path: library/sources/L.p093-096.extension.json
   part: existence.proof
@@ -14,8 +19,7 @@ proves: lin.maps.existence
 requires:
 - atom: lin.maps.coordinates
   capability: apply
-  reason: Pad the two supports and identify the coordinates of the combined input and each basis
-    vector.
+  reason: Pad the two supports and identify the coordinates of the combined input and each basis vector.
 - atom: lin.maps.linear
   capability: apply
   reason: Specialise the combination law to check both defining laws.
@@ -33,5 +37,4 @@ steps:
 lean:
   path: lean/Arche/Lessons/Linear/BasisExtension.lean
   declaration: Arche.BasisExtension.existsExtension
-  scope: Any field, independent index and space universes. The sum uses only the finite support
-    of the input.
+  scope: Any field, independent index and space universes. The sum uses only the finite support of the input.

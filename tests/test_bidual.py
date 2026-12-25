@@ -54,8 +54,8 @@ def test_find_all_proofs_and_four_own_solutions_while_the_surveys_are_open():
 
 def test_detour_statement_says_which_composite_is_the_identity():
     split = read("cat.bidual.split")["atoms"]["cat.bidual.split"]["body"]
-    assert "r ∶ W → V" in split
-    assert "r ∘ f = id_V" in split
+    assert r"r\colon W\to V" in split
+    assert r"r\circ f=\mathrm{id}_V" in split
 
 
 def draft(part):

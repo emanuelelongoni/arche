@@ -11,11 +11,11 @@ body: |-
 
   *By a factorisation*
 
-  The proof [[lin.rank.row-is-column.proof-by-a-factorisation]] needs only one basis and one product. It shows that the rank is the smallest number $r$ through which $A$ can be factored, and this number treats rows and columns alike from the start.
+  The proof [[lin.rank.row-is-column.proof-by-a-factorisation]] needs only one basis and one product. Together with [[lin.rank.factorisation]] it shows that the rank is the smallest number $r$ through which $A$ can be factored, and this number treats rows and columns alike from the start.
 
   *By functionals*
 
-  The proof [[lin.rank.row-is-column.proof-by-functionals]] says what the transpose is: the same matrix acting on linear functions. It is the form that holds for every linear map between finite-dimensional spaces, without coordinates.
+  The proof [[lin.rank.row-is-column.proof-by-functionals]] says what the transpose is: the same matrix acting on linear functions. Its idea carries over to every linear map between finite-dimensional spaces, with the dual map in the place of the transpose, and there no coordinates are needed.
 
   *By right angles*
 
@@ -33,6 +33,10 @@ requires:
 - atom: lin.rank.row-is-column
   capability: read
   reason: Know that rows and columns have the same rank.
+relations:
+- relation: uses
+  target: lin.rank.factorisation
+  reason: It turns the factorisation into a description of the rank.
 parts:
 - id: by-elimination
   title: By elimination

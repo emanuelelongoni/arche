@@ -2,9 +2,12 @@ id: grp.linear.linear-independence
 kind: definition
 cluster: linear
 status: draft
-body: A subset S of a vector space over a field F is linearly independent if every
-  finite linear combination of distinct members of S that equals zero has all its
-  coefficients zero.
+title: Linearly independent sets
+gist: No vector of the set can be reached from the others.
+body: |-
+  Let $V$ be a vector space over a field $F$. A subset $S$ of $V$ is *linearly independent* if the only way to write zero as a combination of its members is the trivial one: whenever $s_1,\ldots,s_n$ are distinct members of $S$ and $a_1s_1+\cdots+a_ns_n=0$ with $a_i\in F$, then $a_1=\cdots=a_n=0$. Otherwise $S$ is *linearly dependent*.
+
+  The set $S$ may be infinite, but each combination uses finitely many of its members. The empty set is independent. A set that contains the zero vector is dependent, because $1\cdot0=0$.
 source:
   path: lessons/groups/order/07-zorn.md
   first: 205

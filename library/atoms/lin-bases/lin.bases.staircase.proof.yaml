@@ -1,0 +1,55 @@
+id: lin.bases.staircase.proof
+kind: proof
+cluster: lin-bases
+status: draft
+title: Remove the highest term
+gist: The highest degree in a combination cannot cancel, and in a given polynomial it can be removed.
+body: |-
+  *The idea*
+
+  Let $a_n\ne0$ be the coefficient of $x^n$ in $p_n$. The polynomials $p_0,\ldots,p_{n-1}$ contain neither $x^n$ nor a higher power.
+
+  *The argument*
+
+  *Step 1.* Every polynomial of degree less than $n$ is a combination of $p_0,\ldots,p_{n-1}$. We use induction on $n$. For $n=0$ the only such polynomial is $0$, the empty sum. Let $q$ have degree less than $n+1$, and let $c$ be its coefficient at $x^n$. Then $q-ca_n^{-1}p_n$ has degree less than $n$. By induction it is a combination of $p_0,\ldots,p_{n-1}$. So $q$ is a combination of $p_0,\ldots,p_n$.
+
+  *Step 2.* If $c_0p_0+\cdots+c_mp_m=0$, then all $c_i=0$. Suppose that some coefficient is not zero, and let $k$ be the greatest index with $c_k\ne0$. The coefficient of $x^k$ in the sum is $c_ka_k$, because $p_0,\ldots,p_{k-1}$ have smaller degree. It is not zero. This is a contradiction.
+
+  The first step for all $n$ shows that the family spans $K[x]$. With the second step both claims follow. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bases.staircase
+requires:
+- atom: lin.coords.basis
+  capability: apply
+  reason: Prove spanning and independence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every polynomial of degree less than $n$ is a combination of $p_0,\ldots,p_{n-1}$.
+  title: Every polynomial is reached
+- id: s2
+  output: If $c_0p_0+\cdots+c_mp_m=0$, then all $c_i=0$.
+  title: Nothing cancels
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+  - s2
+  note: The leading coefficient of $p_n$ is inverted, and a product of two nonzero coefficients is not zero.
+- hypothesis: $p_n$ has degree $n$ for every $n$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L1Bases/Families.lean
+  declaration: Arche.Lessons.First.L1Bases.Families.staircase
+  scope: Both claims, for K[x] and for the space of the polynomials of degree less than n, over any field. Spanning
+    is the induction that removes the highest term, and independence looks at the coefficient at the greatest index
+    with a nonzero coefficient, as in the prose.

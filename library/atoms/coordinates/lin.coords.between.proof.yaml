@@ -2,20 +2,16 @@ id: lin.coords.between.proof
 kind: proof
 cluster: coordinates
 status: draft
+title: Take an independent set that cannot be enlarged
+gist: Zorn's lemma gives a largest independent set between the two, and such a set must span.
 body: |-
-  Find room to grow until no more independent vectors fit.
+  Consider all independent subsets of $A$ that contain $J$, ordered by inclusion.
 
-  **Gather.** Take all independent subsets of A ordered by inclusion.
-  J belongs. For a nonempty chain its union stays independent and
-  lies inside A, giving an upper bound.
+  **Chains have upper bounds.** The set $J$ is one of these subsets. The union of a non-empty chain of such subsets contains $J$, lies inside $A$, and is independent by [[lin.coords.gather]].
 
-  **Choose.** Apply Zorn’s lemma for set families above J to obtain a
-  maximal member B containing J.
+  **A maximal member.** By Zorn's lemma there is a member $B$ that is contained in no larger one.
 
-  **Span.** If a vector of A lay outside the span of B, the adjoining
-  test of Theorem 1.66 would give a strictly larger independent subset
-  inside A. This contradicts maximality. The span of B thus contains A,
-  hence contains its span V.
+  **It spans.** Suppose that some $a\in A$ is not in the span of $B$. Then $B\cup\{a\}$ is independent by [[lin.coords.adjoin]]. It is a larger independent subset of $A$ that contains $J$, which contradicts the choice of $B$. So the span of $B$ contains $A$, and hence the span of $A$, which is $V$. So $B$ is a basis with $J\subseteq B\subseteq A$. $\blacksquare$
 source:
   path: library/sources/L.p073-076.existence.json
   part: between.proof
@@ -23,6 +19,7 @@ references:
 - L.p073-076.adjoin
 - L.p073-076.existence
 - L.p447-450.zorn
+proves: lin.coords.between
 requires:
 - atom: lin.coords.gather
   capability: apply
@@ -36,12 +33,10 @@ requires:
 - atom: lin.coords.adjoin
   capability: apply
   reason: Apply the quoted adjoining test to the maximal member.
-proves: lin.coords.between
 relations:
 - relation: illuminates
   target: grp.order.basis-exists.proof-maximal-independent-set
-  reason: The earlier argument restricts the poset to sets containing J and proves the adjoining lemma
-    directly.
+  reason: The earlier argument restricts the poset to sets containing J and proves the adjoining lemma directly.
 steps:
 - id: bound
   output: Chain unions are independent subsets of A.
@@ -56,5 +51,5 @@ steps:
 lean:
   path: lean/Arche/Lessons/Linear/Coordinates.lean
   declaration: Arche.Coordinates.between
-  scope: All fields and vector spaces. Given J independent inside spanning A, find an independent
-    spanning B between them. Uses Zorn and the quoted outside-span adjoining lemma.
+  scope: All fields and vector spaces. Given J independent inside spanning A, find an independent spanning B between
+    them. Uses Zorn and the quoted outside-span adjoining lemma.

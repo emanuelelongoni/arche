@@ -2,9 +2,17 @@ id: top.sep.pairs
 kind: definition
 cluster: top-separation
 status: draft
-body: Test every pair of distinct points x,y. In T₀ an open detects exactly one of the pair.
-  In T₁ there is an open containing x but missing y and another containing y but missing
-  x. T₂ means Hausdorff, with disjoint opens about x and y.
+title: Three ways to tell two points apart by open sets
+gist: The conditions T₀, T₁ and T₂ ask, for each two points, for one open set, for one on each side, or for two disjoint
+  ones.
+body: |-
+  Let $X$ be a topological space. The conditions concern every pair of distinct points $x,y$ of $X$.
+
+  (a) $X$ is $T_0$ if for each such pair there is an open set that contains exactly one of the two points.
+
+  (b) $X$ is $T_1$ if for each such pair there is an open set that contains $x$ and not $y$, and another that contains $y$ and not $x$.
+
+  (c) $X$ is $T_2$, or a *Hausdorff space*, if for each such pair there are open sets $U$ and $V$ with $x\in U$, $y\in V$ and $U\cap V=\varnothing$.
 source:
   path: library/sources/B.p047-050.separation.json
   part: pairs

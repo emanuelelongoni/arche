@@ -2,21 +2,18 @@ id: lin.coords.test.proof
 kind: proof
 cluster: coordinates
 status: draft
+title: Subtract two descriptions of the same vector
+gist: Two different descriptions of one vector give a relation, and a relation gives a second description of zero.
 body: |-
-  Turn disagreement into a setting for zero.
+  Write $S(c)=\sum_ic_ib_i$ for coefficients $c_i\in K$ of which only finitely many are not zero.
 
-  **Produce.** Spanning supplies at least one setting for each v.
+  **At least one.** The family spans $V$ if and only if every $v\in V$ is $S(c)$ for some $c$. This is the definition.
 
-  **Subtract.** If c and d give v, use the union of their finite supports.
-  Outside it both vanish. Padding by zeroes and distributing on this
-  common set gives S(c − d) = S(c) − S(d) = 0. Independence forces
-  c − d = 0, so c and d agree.
+  **At most one.** Let the family be independent, and let $S(c)=S(d)$. Outside the union of the two finite supports all coefficients are zero, so both sums can be taken over this finite set. Then $S(c-d)=S(c)-S(d)=0$. By independence $c-d=0$, so $c=d$.
 
-  **Reverse.** One setting per vector gives spanning. The zero setting
-  makes zero. Uniqueness there forces every setting for zero to be this
-  one, giving independence.
+  **Back.** Suppose that every vector has exactly one description. Then the family spans $V$. The vector $0$ is described by the coefficients that are all zero. This is its only description, so $S(c)=0$ implies $c=0$. So the family is independent.
 
-  **On the span.** Apply the test with the span of the family in place of V.
+  **On the span.** The same can be said of a family that does not span $V$. Apply the test with the span of the family in place of V.
   The family spans it, and a setting makes zero there exactly when it does
   in V. So a family is independent exactly when every vector of its span has
   one setting. For a nonempty set of nonzero vectors, labelled by itself,
@@ -24,12 +21,13 @@ body: |-
   the terms of a combination vector by vector and read off the coefficients.
   Two combinations are essentially the same in his sense exactly when they
   give the same setting. He writes the zero setting with a zero term such as
-  0v, never as an empty sum.
+  0v, never as an empty sum. $\blacksquare$
 source:
   path: library/sources/L.p049-052.settings.json
   part: test.proof
 references:
 - arche.coords.argument.answer
+proves: lin.coords.test
 requires:
 - atom: lin.coords.basis
   capability: apply
@@ -40,7 +38,6 @@ requires:
 - atom: lin.maps.vector-laws
   capability: apply
   reason: Distribute differences and cancel equal vectors.
-proves: lin.coords.test
 steps:
 - id: produce
   output: Every v has a setting.
@@ -58,6 +55,6 @@ steps:
 lean:
   path: lean/Arche/Lessons/Linear/Coordinates.lean
   declaration: Arche.Coordinates.settings
-  scope: Both directions for any field and any family, including empty and infinite index sets. Coefficients
-    are finitely supported. The companion span_settings in SpanCoordinates.lean is the paragraph on the
-    span, obtained by applying settings to the same family in its span. The comparison with Roman's wording is not formalised.
+  scope: Both directions for any field and any family, including empty and infinite index sets. Coefficients are
+    finitely supported. The companion span_settings in SpanCoordinates.lean is the paragraph on the span, obtained
+    by applying settings to the same family in its span. The comparison with Roman's wording is not formalised.

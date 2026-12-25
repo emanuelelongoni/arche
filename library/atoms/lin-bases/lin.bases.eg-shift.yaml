@@ -1,0 +1,52 @@
+id: lin.bases.eg-shift
+kind: example
+cluster: lin-bases
+status: draft
+title: One map and two matrices
+gist: Moving a polynomial by one step has a simpler matrix in the basis of binomial polynomials.
+body: |-
+  *The map*
+
+  Let $V$ be the space of the polynomials of degree at most $2$ over $\mathbb Q$, and let $T(p)=p(x+1)$. This is linear.
+
+  *The basis $1,x,x^2$*
+
+  We have $T(1)=1$, $T(x)=1+x$ and $T(x^2)=1+2x+x^2$. The columns of the matrix are the coordinates of these:
+  $$A=\begin{pmatrix}1&1&1\\0&1&2\\0&0&1\end{pmatrix}.$$
+
+  *The basis $1,x,\frac{x(x-1)}2$*
+
+  For $q=\frac{x(x-1)}2$ we have $T(q)=\frac{(x+1)x}2=q+x$. So the matrix is
+  $$B=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}.$$
+
+  *The change of basis*
+
+  The coordinates of $1$, $x$ and $q=-\frac12x+\frac12x^2$ in the first basis are the columns of
+  $$P=\begin{pmatrix}1&0&0\\0&1&-\frac12\\0&0&\frac12\end{pmatrix}.$$
+  The matrix $P$ has the inverse with the rows $(1,0,0)$, $(0,1,1)$ and $(0,0,2)$, so by [[lin.bases.change]] the polynomials $1,x,q$ do form a basis. We have $AP=PB$, and both products are $\begin{pmatrix}1&1&0\\0&1&\frac12\\0&0&\frac12\end{pmatrix}$. So $B=P^{-1}AP$. The matrices differ, and the map is the same.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.bases.matrix
+  capability: apply
+  reason: Write down a matrix from the images of the basis vectors.
+- atom: lin.bases.change
+  capability: apply
+  reason: Compare the two matrices by the change of basis.
+parts:
+- id: the-map
+  title: The map
+- id: the-basis-1-x-x-2
+  title: The basis $1,x,x^2$
+- id: the-basis-1-x-frac-x-x-1-2
+  title: The basis $1,x,\frac{x(x-1)}2$
+- id: the-change-of-basis
+  title: The change of basis
+lean:
+  path: lean/Arche/Lessons/First/L1Bases/Matrices.lean
+  declaration: Arche.Lessons.First.L1Bases.Matrices.shift
+  scope: The shift on the polynomials of degree at most 2 over ℚ, the two bases, the matrices A, B and P, the product
+    AP = PB, B = P⁻¹AP and A ≠ B. That 1, x, x(x-1)/2 is a basis, which the prose does not argue, is obtained from
+    the invertibility of P.

@@ -13,6 +13,7 @@ import Arche.Lessons.First.W5Exchange.Majorant
 import Arche.Lessons.First.W5Exchange.Parameter
 import Arche.Lessons.First.W5Exchange.Table
 import Arche.Lessons.First.W5Exchange.Termwise
+import Arche.Lessons.First.W5Exchange.TermwiseDerivative
 import Arche.Lessons.First.W5Near.Completion
 import Arche.Lessons.First.W5Near.CompletionNormed
 import Arche.Lessons.First.W5Near.FiniteDimension

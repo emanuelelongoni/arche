@@ -1,27 +1,27 @@
 title: Two limits, one after the other
 question: When may two limits be exchanged?
 answer: >-
-  When one of them is reached at one pace. Many statements of analysis have this form, because continuity, derivatives, integrals and infinite sums are limits. For each of them the question is where the common pace comes from.
+  When one of them is reached at one pace, in a complete space. Many statements of analysis have this form, because continuity, derivatives, integrals and infinite sums are limits. For each of them the question is where the common pace comes from.
   For a sum it comes from one series of numbers that bounds the terms, for a derivative from a bound for the slopes, and for an integral with a parameter from a closed bounded rectangle.
 belongs: >-
-  A reading belongs if its theorems exchange two limits by means of uniform convergence, for functions with values in a metric space or a Banach space. How rich the uniform limits of polynomials are, and how bad a limit can be, is asked in
+  A reading belongs if its theorems exchange two limits by means of uniform convergence, or of one finite part that serves for all, for functions with values in a metric space or a Banach space. How rich the uniform limits of polynomials are, and how bad a limit can be, is asked in
   *What survives when functions converge, and what is lost?* What can be done with much less than uniform convergence, for the integral of Lebesgue, is asked in *When may a limit pass through an integral?*
 readings:
   - id: which-limit-first
     question: Does it matter which limit is taken first?
     role: spine
     answer: >-
-      In general it does. It does not if one of the two limits is uniform. Then one member of the sequence, chosen late enough, stands for all later ones at all points together, and the other limit can be taken for this one member. So a uniform limit of
+      In general it does. It does not if one of the two limits is uniform, the other exists for each member of the sequence, and the values lie in a complete space. Then one member of the sequence, chosen late enough, stands for all later ones at all points together, and the other limit can be taken for this one member. So a uniform limit of
       continuous maps is continuous, and the bounded maps into a complete space form a complete space.
     opening: >-
-      Take a glass with one part of syrup and three parts of water. Pour in more and more water, and the share of syrup tends to 0. Pour in more and more syrup, and the share tends to 1. What is the share of syrup if there is infinitely much of both? The number $\frac m{m+n}$ has no answer
+      Take a glass with one part of syrup and three parts of water. Pour in more and more water, and the share of syrup tends to 0. Pour in more and more syrup, and the share tends to 1. What is the share of syrup if there is infinitely much of both? With $m$ parts of syrup and $n$ parts of water the share is $\frac m{m+n}$, and this has no answer
       until one says which quantity grows first.
     able:
       - find both iterated limits of a table of numbers, and give a table where they differ
       - tell pointwise from uniform convergence, and refute uniform convergence with a moving point
       - prove the theorem on the exchange of two limits, with the choices in the right order
       - deduce that a uniform limit of continuous maps is continuous
-      - prove that a space of bounded maps with the supremum distance is complete
+      - prove that the bounded maps into a complete space form a complete space with the supremum distance
     needs:
       nearness/what-distances-say: Limits, Cauchy sequences and continuous maps in a metric space.
       nearness/what-is-complete: Complete spaces and their closed subsets.
@@ -33,8 +33,7 @@ readings:
     leads:
       exchange/any-order-of-adding: An infinite sum is a limit, so adding a table by rows or by columns is an exchange.
       function-limits/why-uniform-convergence-right-notion: Distance and convergence for the continuous functions on a closed interval.
-      function-limits/can-polynomials-imitate-every-function: Uniform limits of polynomials are continuous. The converse is a theorem of Weierstrass.
-      continuity/how-bad-can-function: What a merely pointwise limit of continuous functions can still not do.
+      function-limits/can-polynomials-imitate-every-function: Uniform limits of polynomials are continuous. On a closed bounded interval the converse is a theorem of Weierstrass.
       nearness/how-gaps-are-filled: The space of bounded functions is complete, and there every metric space finds room for its missing points.
     note: >-
       Begin with the table and only then define the two kinds of convergence, as the condition that the attempt to compare the two orders asks for. The heart is the order of the choices in [[ana.exchange.limits.proof]], first the late index, then the nearness of the point. Say that continuity of a uniform limit is an instance. The direct proof is
@@ -48,7 +47,7 @@ readings:
       Yes, if all finite parts have a bounded sum of absolute values. Then rows first, columns first and every other order give one total. And if one series with a finite sum bounds all rows of a table term by term, a limit of the rows may be taken in each term. Without a bound something can move
       away along the rows and be missing in the end.
     opening: >-
-      Write a debt of one coin beside each coin. In every row stand one coin and one debt, so every row is worth nothing. In every column but the first stand one debt and one coin, so these are worth nothing too. But the first column holds a coin and no debt. Is the whole table worth nothing, or one coin?
+      Lay a coin in row 1, column 1, another in row 2, column 2, and so on, and write a debt of one coin to the right of each. In every row stand one coin and one debt, so every row is worth nothing. In every column but the first stand one debt and one coin, so these are worth nothing too. But the first column holds a coin and no debt. Is the whole table worth nothing, or one coin?
     able:
       - find a table whose rows and columns have different totals
       - prove that a table with bounded finite sums of absolute values has one total
@@ -58,9 +57,10 @@ readings:
     needs:
       exchange/which-limit-first: The exchange of two limits, one of them uniform.
       nearness/what-is-complete: Absolutely convergent series of vectors in a complete space.
+      series/which-tests-decide: A series of positive numbers under a convergent one converges.
     helps:
       series/may-terms-moved: One series and its rearrangements, for numbers.
-    atoms: [ana.exchange.majorant, ana.exchange.termwise-limit, ana.exchange.double-sum]
+    atoms: [ana.exchange.double-sum, ana.exchange.majorant, ana.exchange.termwise-limit]
     shows:
       terms: [ana.exchange.uniform, ana.near.norm]
       proofs: [ana.exchange.double-sum.proof, ana.exchange.majorant.proof, ana.exchange.termwise-limit.proof]
@@ -79,10 +79,10 @@ readings:
     question: May one differentiate a limit?
     role: spine
     answer: >-
-      Not because the functions converge, however well. The slopes have to converge at one pace, and then the functions do so too if they converge at one point of a bounded interval. A bound for the slopes is a bound for all difference quotients, whatever the step is, and this makes one of the two limits uniform. An integral
-      may be differentiated with respect to a parameter if the slopes are continuous on a closed rectangle.
+      Not because the functions converge, however well. It is enough that the slopes converge at one pace. Then the functions do so too, if they converge at one point of a bounded interval. A bound for the slopes is a bound for all difference quotients, whatever the step is, and this makes one of the two limits uniform. An integral
+      may be differentiated with respect to a parameter if the function and its slopes in the direction of the parameter are continuous on a closed rectangle.
     opening: >-
-      Fold a strip of paper to a sharp corner. A smooth curve can follow the corner so closely that the eye sees no difference, and another curve more closely still. All these curves have slope 0 at the tip, and the corner has no slope there. The heights agree in the limit, and the slopes do not.
+      Fold a strip of paper to a sharp corner. A smooth curve can follow the corner so closely that the eye sees no difference, and another curve more closely still. Take curves that are symmetric, like the corner. Then all have slope 0 at the tip, and the corner has no slope there. The heights agree in the limit, and the slopes do not.
     able:
       - give smooth functions that converge uniformly to a function with a corner
       - prove that a limit may be differentiated if the derivatives converge uniformly, and say where the mean value inequality enters
@@ -91,20 +91,20 @@ readings:
     needs:
       exchange/which-limit-first: The exchange of two limits, one of them uniform.
       exchange/any-order-of-adding: A series of numbers that bounds a series of functions.
-      derivative-first/what-rules: Derivatives and their rules.
-      derivative-first/what-sign-say: The mean value theorem.
+      derivative-first/what-rules: Derivatives, their rules and the mean value theorem.
+      derivative-first/what-sign-say: A bound for the derivative bounds the growth, also for vectors as values.
       riemann-integral/why-area-slope-inverse-each: The integral, and how it undoes the derivative.
-    atoms: [ana.exchange.derivative, ana.exchange.parameter]
+    atoms: [ana.exchange.derivative, ana.exchange.termwise-derivative, ana.exchange.parameter]
     shows:
-      terms: [ana.exchange.uniform, ana.deriv.derivative]
-      proofs: [ana.exchange.derivative.proof, ana.exchange.parameter.proof, ana.integral.uniform-limit.proof]
+      terms: [ana.exchange.uniform, ana.deriv.derivative, ana.integral.riemann]
+      proofs: [ana.exchange.derivative.proof, ana.exchange.termwise-derivative.proof, ana.exchange.parameter.proof, ana.integral.uniform-limit.proof]
       examples: [ana.exchange.eg-corner]
       refutes: [ana.second-proofs.false-termwise]
     leads:
-      series/what-power-series-at-border: Inside its disc a power series converges at one pace on every smaller disc, and so do the series of the derivatives.
+      series/what-power-series-at-border: Inside the circle a series of numbers bounds the terms. At the border this bound can fail, and other arguments are needed.
       riemann-integral/what-can-calculated: The integral of $e^{-x^2}$ can be found by differentiating with respect to a parameter.
-      distributions/what-weak-derivative-worth: One can also change what a derivative means, so that every limit may be differentiated.
-      continuity/how-bad-can-function: Most continuous functions have a slope at no point, although each of them is a uniform limit of polynomials.
+      distributions/what-distribution: One can also change what a function, a limit and a derivative mean, so that every limit in the new sense may be differentiated.
+      continuity/how-bad-can-function: Most continuous functions have a slope at no point, although each of them is a uniform limit of polynomials on a closed bounded interval.
     note: >-
-      Integrals come first here, because they are easy: the integral of a difference is at most its largest value times the length. Then ask the same for slopes and show the corner. In the proof the mean value inequality is used for the difference $f_m-f_n$, and the reader should see why two members are compared and not one member with the limit, whose derivative is not known to exist. Say what the derivative of a function with vectors as values is, one component at a time
+      Integrals come first here, with [[ana.integral.uniform-limit]], because they are easy. For continuous functions the integral of a difference is at most its largest value times the length. Then ask the same for slopes and show the corner. In the proof the mean value inequality is used for the difference $f_m-f_n$, and the reader should see why two members are compared and not one member with the limit, whose derivative is not known to exist. Say what the derivative of a function with vectors as values is, one component at a time
       for the complex numbers. Uniform continuity on a closed bounded rectangle is quoted from [[ana.contract.compact]] and said in words. Problem: x.ana.exchange.logarithm. Pictures: the hyperbolas above the corner with their slopes below in a second picture, and a rectangle over which the slopes $\partial_tf$ form a surface.

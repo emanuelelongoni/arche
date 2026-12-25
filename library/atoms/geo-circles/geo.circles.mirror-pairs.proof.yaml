@@ -1,0 +1,45 @@
+id: geo.circles.mirror-pairs.proof
+kind: proof
+cluster: geo-circles
+status: draft
+title: Two maps that agree on a whole circle
+gist: Both sides are conjugation followed by a fractional linear map, and a fractional linear map with more than
+  two fixed points is the identity.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. It is enough to treat one inversion $f$, and then to repeat. Every inversion has the form $z\mapsto g(\bar z)$ with a fractional linear map $g$. The product of an even number of such maps is fractional linear. So $h=s_{f(K)}\circ f\circ s_K\circ f^{-1}$ is fractional linear. If $y=f(x)$ is a point of $f(K)$, then $x\in K$ and $f(s_K(f^{-1}(y)))=f(x)=y$, and $s_{f(K)}(y)=y$. So $h$ fixes every point of $f(K)$. These are more than two, so $h$ is the identity. This is the first claim, and applied to the point $f(z)$ it gives the second.
+
+  *Step 2.* Part (b) holds. The inversion in a circle with the centre $a$ exchanges $a$ and $\infty$, and the reflection in a line leaves $\infty$ fixed.
+
+  *Step 3.* Part (c) holds. Let $I$ be the inversion in the circle with the centre $z'$ and the radius $1$. By (a) and (b) the points $z$ and $z'$ are mirror images in $K$ exactly if $I(z)$ and $I(z')=\infty$ are mirror images in $I(K)$, that is, if $I(K)$ is a circle with the centre $I(z)$. By [[geo.inversion.circles]] we have for $x\in\mathbb C\setminus\{z'\}$
+  $$|I(x)-I(z)|=\frac{|x-z|}{|x-z'|\,|z-z'|}.$$
+  So the points $x\in\mathbb C$ for which $I(x)$ lies on the circle with the radius $\frac t{|z-z'|}$ around $I(z)$ are those with $|x-z|=t|x-z'|$. The point $z'$ is on neither side, as $z\ne z'$. For $x=\infty$ we have $I(x)=z'$ and $|z'-I(z)|=\frac1{|z-z'|}$. So $\infty$ belongs to $K$ exactly for $t=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.circles.mirror-pairs
+requires:
+- atom: geo.inversion.circles
+  capability: apply
+  reason: An inversion carries generalised circles to generalised circles, and the distance of two images is known.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: A fractional linear map with three fixed points is the identity.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A mirror is carried to a mirror
+- id: s2
+  output: Part (b) holds.
+  title: The centre
+- id: s3
+  output: Part (c) holds.
+  title: Two finite points
+  after:
+  - s1
+  - s2

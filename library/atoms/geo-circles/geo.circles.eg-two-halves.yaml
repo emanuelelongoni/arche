@@ -1,0 +1,45 @@
+id: geo.circles.eg-two-halves
+kind: example
+cluster: geo-circles
+status: draft
+title: A chain of circles with the radii one over n squared plus two
+gist: Two circles of radius one half lie in a unit circle, and the circles that follow each other in the gap have
+  radii that are given by a square.
+body: |-
+  *The circles*
+
+  Let $U$ be the unit circle, and let $L$ and $P_0$ be the circles of the radius $\frac12$ with the centres $-\frac12$ and $\frac12$. In the upper gap let $P_1$ touch $U$, $L$ and $P_0$, let $P_2\ne P_0$ touch $U$, $L$ and $P_1$, and so on. For $n\ge0$ the circle $P_n$ has the centre and the radius
+  $$\frac{1-n^2+2ni}{n^2+2},\qquad\rho_n=\frac1{n^2+2}.$$
+  The radii are $\frac12,\frac13,\frac16,\frac1{11},\frac1{18},\frac1{27},\dots$ The height of the centre of $P_n$ is $2n\rho_n$.
+
+  *Where this comes from*
+
+  The circles $U$ and $L$ touch at $-1$. The inversion in the circle of the radius $1$ around $-1$ turns them into the lines $\operatorname{Re}z=-\frac12$ and $\operatorname{Re}z=0$. Between them lies a stack of equal circles with the radius $\frac14$ and the centres $-\frac14+\frac n2i$. Seen from $-1$ the centre is $b=\frac34+\frac n2i$. By [[geo.inversion.circles]] the image of such a circle has the radius
+  $$\frac{1/4}{|b|^2-\frac1{16}}=\frac{1/4}{\frac12+\frac{n^2}4}=\frac1{n^2+2},$$
+  and seen from $-1$ its centre is $\frac{4b}{n^2+2}=\frac{3+2ni}{n^2+2}$. This is the solution of [[x.geo.inversion.arbelos]] in another scale.
+
+  *A check without inversion*
+
+  Let $a_n$ be the centre. From $(1-n^2)^2+4n^2=(1+n^2)^2$ we get $|a_n|=\frac{n^2+1}{n^2+2}=1-\rho_n$, so $P_n$ touches $U$ from inside. From $(4-n^2)^2+16n^2=(4+n^2)^2$ we get $|a_n+\frac12|=\frac{n^2+4}{2(n^2+2)}=\frac12+\rho_n$, so $P_n$ touches $L$ from outside. And $|a_{n+1}-a_n|=\rho_n+\rho_{n+1}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: x.geo.inversion.arbelos.solution
+  capability: apply
+  reason: It moves the common point of two circles to infinity and finds a stack of equal circles.
+- atom: geo.inversion.circles
+  capability: apply
+  reason: It gives the centre and the radius of the image of a circle.
+relations:
+- relation: illuminates
+  target: geo.inversion.circles
+  reason: Centres are not carried to centres, and still the image tells the size of every circle.
+parts:
+- id: the-circles
+  title: The circles
+- id: where-this-comes-from
+  title: Where this comes from
+- id: a-check-without-inversion
+  title: A check without inversion

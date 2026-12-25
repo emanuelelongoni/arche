@@ -1,0 +1,39 @@
+id: geo.circles.residues.proof
+kind: proof
+cluster: geo-circles
+status: draft
+title: Look modulo four and modulo three
+gist: Modulo four nothing ever changes, and modulo three only two patterns occur.
+body: |-
+  *The argument*
+
+  *Step 1.* Modulo $4$ the four numbers are always $3,2,2,3$, in this order. This holds at the beginning. If a number $3$ is replaced, the new one is $2(2+2+3)-3=11\equiv3$. If a number $2$ is replaced, the new one is $2(3+2+3)-2=14\equiv2$.
+
+  *Step 2.* Modulo $3$ the four numbers are, in some order, $2,2,2,0$ or $2,2,0,0$. At the beginning they are $2,2,2,0$. In this pattern the replacement of the $0$ gives $2\cdot6-0\equiv0$, and that of a $2$ gives $2(2+2+0)-2=6\equiv0$ and leads to the second pattern. In the second pattern the replacement of a $0$ gives $2(2+2+0)-0=8\equiv2$ and leads to the first, and that of a $2$ gives $2(2+0+0)-2=2$.
+
+  *Step 3.* So every number leaves the remainder $2$ or $3$ modulo $4$ and $0$ or $2$ modulo $3$. The four combinations are the remainders $6$, $2$, $3$ and $11$ modulo $12$. The claim on the circles follows, because by [[geo.inversion.descartes]] the curvature changes in this way in each exchange, and $4,5,7,8,9,10$ do not leave one of the four remainders. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.circles.residues
+requires:
+- atom: geo.inversion.descartes
+  capability: apply
+  reason: Exchanging a circle replaces its curvature by twice the sum of the others minus itself.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Modulo $4$ the four numbers are always $3,2,2,3$, in this order.
+  title: Modulo four
+- id: s2
+  output: Modulo $3$ the four numbers are, in some order, $2,2,2,0$ or $2,2,0,0$.
+  title: Modulo three
+- id: s3
+  output: So every number leaves the remainder $2$ or $3$ modulo $4$ and $0$ or $2$ modulo $3$.
+  title: Together
+  after:
+  - s1
+  - s2

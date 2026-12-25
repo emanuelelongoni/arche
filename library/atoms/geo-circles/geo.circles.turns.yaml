@@ -1,0 +1,29 @@
+id: geo.circles.turns
+kind: statement
+cluster: geo-circles
+status: draft
+title: Which fractional linear maps are turns of the sphere
+gist: Seen through the projection of the sphere the turns are the fractional linear maps with a matrix of a special
+  form, and they are recognised by their fixed points.
+body: |-
+  Let $\varphi\colon S\to\hat{\mathbb C}$ be the stereographic projection, let $f$ be a fractional linear map that is not the identity, and let $F=\varphi^{-1}\circ f\circ\varphi$. The following are equivalent.
+
+  (i) $F$ is a rotation of the sphere $S$ about an axis through its centre.
+
+  (ii) $f(z)=\dfrac{az+b}{-\bar bz+\bar a}$ with complex numbers $a,b$ and $|a|^2+|b|^2=1$.
+
+  (iii) There is a point $p\in\hat{\mathbb C}$ such that $f$ fixes $p$ and $-\frac1{\bar p}$, and $f$ is conjugate to $z\mapsto\kappa z$ with $|\kappa|=1$. Here $-\frac1{\bar p}$ stands for $\infty$ if $p=0$ and for $0$ if $p=\infty$.
+
+  Every rotation of $S$ about an axis through its centre is $F$ for exactly one fractional linear map $f$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.stereographic
+  capability: read
+  reason: It defines the projection and gives the distance of two points of the sphere.
+relations:
+- relation: strengthens
+  target: geo.inversion.moebius
+  reason: Among the elliptic maps it finds those that are turns of this sphere.

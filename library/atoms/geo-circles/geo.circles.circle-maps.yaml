@@ -1,0 +1,30 @@
+id: geo.circles.circle-maps
+kind: statement
+cluster: geo-circles
+status: draft
+title: Maps that keep all circles
+gist: A bijection of the plane with one point at infinity that carries circles and lines to circles and lines is
+  a fractional linear map, perhaps after a reflection.
+body: |-
+  Let $f\colon\hat{\mathbb C}\to\hat{\mathbb C}$ be a bijection such that the image of every generalised circle is a generalised circle.
+
+  (a) There is a fractional linear map $g$ with $f(z)=g(z)$ for all $z$, or $f(z)=g(\bar z)$ for all $z$, where $\bar\infty=\infty$.
+
+  (b) If $f'$ is another such map, and $f$ and $f'$ agree at three different points, then $f'=f$ or $f'=f\circ s_K$, where $s_K$ is the inversion in the generalised circle $K$ through the three points.
+
+  (c) The maps with this property are exactly the products of finitely many inversions.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.mobius-circles
+  capability: read
+  reason: It shows that fractional linear maps carry generalised circles to generalised circles.
+relations:
+- relation: strengthens
+  target: geo.projective.mobius-circles
+  reason: The converse, without any assumption of continuity.
+- relation: illuminates
+  target: geo.affine.lines
+  reason: Lines are the circles through one point, and so the theorem on lines gives the theorem on circles.

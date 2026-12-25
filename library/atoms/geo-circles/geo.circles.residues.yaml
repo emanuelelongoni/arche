@@ -1,0 +1,23 @@
+id: geo.circles.residues
+kind: statement
+cluster: geo-circles
+status: draft
+title: Radii that never occur
+gist: In the packing that begins with two half circles in a unit circle all curvatures leave one of four remainders
+  after division by twelve.
+body: |-
+  Begin with the four numbers $(-1,2,2,3)$. In a step one of the four numbers $k$ is replaced by twice the sum of the three others minus $k$. Every number that arises after finitely many steps leaves the remainder $2$, $3$, $6$ or $11$ after division by $12$.
+
+  So if one begins with the unit circle, two circles of the radius $\frac12$ in it and a circle of the radius $\frac13$ that touches all three, and always replaces one of four circles by the other circle that touches the three others, then no circle of the radius $\frac14$, $\frac15$, $\frac17$, $\frac18$, $\frac19$ or $\frac1{10}$ ever arises.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.descartes
+  capability: read
+  reason: Its last part says that all curvatures in the packing are integers.
+relations:
+- relation: illuminates
+  target: geo.inversion.descartes.example
+  reason: It says which integers cannot occur in this packing.

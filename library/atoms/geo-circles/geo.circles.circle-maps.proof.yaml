@@ -1,0 +1,69 @@
+id: geo.circles.circle-maps.proof
+kind: proof
+cluster: geo-circles
+status: draft
+title: Bring infinity home
+gist: If infinity stays in its place, circles through it are lines, so the map is affine, and an affine map that
+  keeps one circle round is a similarity.
+body: |-
+  *The argument*
+
+  *Step 1.* It is enough to prove (a) if $f(\infty)=\infty$. Choose a fractional linear map $h$ with $h(f(\infty))=\infty$. Then $h\circ f$ has the property too, and if (a) holds for $h\circ f$, it holds for $f$, because $h^{-1}$ is fractional linear.
+
+  *Step 2.* If $f(\infty)=\infty$, there are $\alpha,\beta,\gamma\in\mathbb C$ with $f(z)=\alpha z+\beta\bar z+\gamma$ for $z\in\mathbb C$. The lines, together with $\infty$, are the generalised circles that contain $\infty$. So $f$ gives a bijection of $\mathbb C$ that carries lines to lines. By [[geo.affine.lines]] it is a bijective affine map of the real plane $\mathbb C$, and every such map has this form.
+
+  *Step 3.* One of the numbers $\alpha$ and $\beta$ is $0$. The image $C$ of the unit circle does not contain $\infty$, so it is a circle. With $z$ also $-z$ is on the unit circle, so $C$ goes to itself under the half turn $w\mapsto2\gamma-w$. A half turn that carries a circle to itself fixes its centre, so the centre is $\gamma$. So for $|z|=1$ the number
+  $$|f(z)-\gamma|^2=|\alpha|^2+|\beta|^2+2\operatorname{Re}(\alpha\bar\beta z^2)$$
+  does not depend on $z$. But $\operatorname{Re}(\alpha\bar\beta z^2)$ takes the values $|\alpha\beta|$ and $-|\alpha\beta|$. So $\alpha\beta=0$. Since $f$ is a bijection, not both are $0$. So $f(z)=\alpha z+\gamma$ or $f(z)=\beta\bar z+\gamma$. This proves (a).
+
+  *Step 4.* Part (b) holds. The map $e=f^{-1}\circ f'$ has the property too and fixes the three points, and so does $e\circ s_K$. By (a) each of the two is fractional linear or fractional linear after conjugation. Since $s_K$ is conjugation followed by a fractional linear map, exactly one of the two is fractional linear. With three fixed points it is the identity. So $e$ is the identity or $e=s_K$.
+
+  *Step 5.* Part (c) holds. By [[geo.inversion.circles]] products of inversions have the property. Conversely conjugation is an inversion, so by (a) it is enough to write every fractional linear map as a product of inversions. Shifts, turns about $0$ and stretchings $z\mapsto tz$ with $t>0$ are products of two inversions: use two parallel lines, two lines through $0$, or the circles around $0$ with the radii $1$ and $\sqrt t$. So $z\mapsto az+b$ is a product of inversions. And $\frac1z$ is the inversion in the unit circle followed by conjugation. Every fractional linear map is $z\mapsto az+b$ or, for $c\ne0$,
+  $$\frac{az+b}{cz+d}=\frac ac+\frac{bc-ad}{c}\cdot\frac1{cz+d},$$
+  a product of such maps. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.circles.circle-maps
+requires:
+- atom: geo.projective.mobius-circles
+  capability: apply
+  reason: Fractional linear maps carry generalised circles to generalised circles.
+- atom: geo.affine.lines
+  capability: apply
+  reason: A bijection of the real plane that carries lines to lines is affine.
+- atom: geo.inversion.circles
+  capability: apply
+  reason: Inversions carry generalised circles to generalised circles.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: A fractional linear map with three fixed points is the identity.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to prove (a) if $f(\infty)=\infty$.
+  title: Infinity may be assumed fixed
+- id: s2
+  output: If $f(\infty)=\infty$, there are $\alpha,\beta,\gamma\in\mathbb C$ with $f(z)=\alpha z+\beta\bar z+\gamma$
+    for $z\in\mathbb C$.
+  title: The map is affine
+  after:
+  - s1
+- id: s3
+  output: One of the numbers $\alpha$ and $\beta$ is $0$.
+  title: One circle decides
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Three points
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Products of inversions
+  after:
+  - s3

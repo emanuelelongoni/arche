@@ -1,0 +1,60 @@
+id: geo.circles.closing-number.proof
+kind: proof
+cluster: geo-circles
+status: draft
+title: A number that no inversion changes
+gist: Up to its sign the number is an inner product of two vectors, so it can be computed after the circles have
+  been given one centre.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $g>1$, and $g$ does not change if an inversion carries $K$ and $L$ to two circles one of which lies inside the other. From $\delta+r<R$ we get $\delta^2<(R-r)^2$, and this says $g>1$. By [[geo.inversion.touching]] $g=\langle v,v'\rangle$ for the vectors $v,v'$ of $K$ and $L$ with positive curvatures. An inversion $I$ carries them to vectors of $I(K)$ and $I(L)$ with the same inner product. The vectors of $I(K)$ and $I(L)$ with positive curvatures are these or their negatives. So the new number is $g$ or $-g$, and it is larger than $1$ too.
+
+  *Step 2.* The claim holds for $\delta=0$. Let $\rho=\frac Rr$. Then $g=\frac12(\rho+\frac1\rho)$, so
+  $$\left(\frac{R-r}{R+r}\right)^2=\frac{\rho+\frac1\rho-2}{\rho+\frac1\rho+2}=\frac{g-1}{g+1}.$$
+  Let $0<\alpha<\frac\pi2$ with $\sin\alpha=\frac{R-r}{R+r}$. Then $\tan^2\alpha=\frac{\sin^2\alpha}{1-\sin^2\alpha}=\frac{g-1}2$. By [[geo.inversion.steiner]] $B_n=B_0$ holds exactly if $\alpha=\frac{\pi q}n$ for an integer $q$ with $0<q<\frac n2$. Since the tangent is injective and positive on this interval, this is the claim.
+
+  *Step 3.* The claim holds in general. Let $\delta>0$ and take the inversion $I$ of [[geo.circles.one-centre]] with its centre outside the closed disc of $K$. By Step 3 of [[geo.inversion.steiner.proof]] it carries the chains between $K$ and $L$ to the chains between $I(K)$ and $I(L)$, and the closed disc of $I(L)$ lies in the open disc of $I(K)$. By the first step $g$ is the same number for both pairs. Now use the second step. $\blacksquare$
+
+  *Remarks*
+
+  For $q=1$ the ring closes after one round. Three beads need $g=7$, four beads $g=3$ and six beads $g=\frac53$. For example the radii $15$ and $1$ with the distance $4$ give three beads, the radii $6$ and $1$ with the distance $1$ give four, and the radii $10$ and $3$ with the distance $3$ give six.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.circles.closing-number
+requires:
+- atom: geo.inversion.touching
+  capability: apply
+  reason: Inversions keep the inner product, which is this number.
+- atom: geo.circles.one-centre
+  capability: apply
+  reason: An inversion around a point outside the larger circle gives both circles one centre.
+- atom: geo.inversion.steiner
+  capability: apply
+  reason: It treats circles with one centre.
+- atom: geo.inversion.steiner.proof
+  capability: apply
+  reason: Such an inversion carries chains to chains.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $g>1$, and $g$ does not change if an inversion carries $K$ and $L$ to two circles one of which
+    lies inside the other.
+  title: The number is an inner product
+- id: s2
+  output: The claim holds for $\delta=0$.
+  title: Circles with one centre
+  after:
+  - s1
+- id: s3
+  output: The claim holds in general.
+  title: The general case
+  after:
+  - s1
+  - s2

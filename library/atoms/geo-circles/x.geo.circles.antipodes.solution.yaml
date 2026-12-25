@@ -1,0 +1,54 @@
+id: x.geo.circles.antipodes.solution
+kind: solution
+cluster: geo-circles
+status: draft
+title: No fixed point
+gist: Every inversion leaves a circle fixed, this map leaves nothing fixed, and the number of inversions must be
+  odd.
+body: |-
+  *The answer*
+
+  (b) Three.
+
+  *The argument*
+
+  *Step 1.* The map $a$ is the inversion in the unit circle followed by $w\mapsto-w$. So it carries generalised circles to generalised circles. If $a(z)=z$, then $z\bar z=-1$, which is impossible, and $0$ and $\infty$ are exchanged. So $a$ has no fixed point. An inversion fixes every point of its circle.
+
+  *Step 2.* Three inversions are enough. The half turn $w\mapsto-w$ is the product of the reflections in the real and in the imaginary line.
+
+  *Step 3.* One or two are not enough. One is not enough by the first step. The product of two inversions is a fractional linear map $g$. If $a=g$, then $\bar z\,g(z)=-1$ for all $z\in\mathbb C\setminus\{0\}$. For $|z|=1$ this says $g(z)=-z$. So $g$ and $z\mapsto-z$ agree at more than two points and are equal. But $-z\bar z=-1$ is false for $z=2$. $\blacksquare$
+
+  *Remarks*
+
+  On the sphere $a$ exchanges opposite points. The three mirrors are the three coordinate planes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.circles.antipodes
+requires:
+- atom: geo.circles.circle-maps
+  capability: apply
+  reason: Products of inversions are the maps that keep circles.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: A fractional linear map with three fixed points is the identity.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $a$ is the inversion in the unit circle followed by $w\mapsto-w$.
+  title: The map keeps circles
+- id: s2
+  output: Three inversions are enough.
+  title: Three inversions are enough
+  after:
+  - s1
+- id: s3
+  output: One or two are not enough.
+  title: Fewer are not enough

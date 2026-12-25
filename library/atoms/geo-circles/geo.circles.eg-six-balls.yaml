@@ -1,0 +1,43 @@
+id: geo.circles.eg-six-balls
+kind: example
+cluster: geo-circles
+status: draft
+title: Six balls with whole curvatures
+gist: Around two balls of radius one and a small ball between them lies a ring of six balls with the curvatures
+  24, 19, 9, 4, 9, 19.
+body: |-
+  *The three balls*
+
+  Let $A$ and $B$ have the radius $1$ and touch each other, and let $C$ have the radius $\frac1{12}$ and touch both. The curvatures are $1,1,12$ with the sum $14$. So opposite balls of a ring have the sum $28$.
+
+  *Two of the six*
+
+  The plane through the three centres cuts the three balls in three circles that touch each other. By [[geo.circles.fourth-circle]] two circles in this plane touch all three, with the curvatures $14\pm2\sqrt{1+12+12}=14\pm10$. So there are two balls with their centres in this plane and the curvatures $24$ and $4$ that touch $A$, $B$ and $C$ from outside. Let the ring begin with $S_0$ of the curvature $24$. Then the opposite ball has the curvature $28-24=4$.
+
+  *The other four*
+
+  In the notation of [[geo.circles.six-balls.proof]] we have $t_0=t_1+t_5$, because three vectors of the same length at $60^\circ$ from one to the next have this property. So the first entries $x_j$ of the vectors $t_j$ satisfy $x_0=x_1+x_5$. The reflection in the plane of the centres leaves $A,B,C$ and $S_0$ in place and exchanges $S_1$ and $S_5$. So $x_1=x_5=\frac12x_0=\frac12(24-14)=5$. The curvatures of $S_1$ and $S_5$ are $19$, and those of the balls opposite to them are $28-19=9$. All six numbers are positive, so all six vectors belong to balls, and the ring exists.
+
+  So the ring has the curvatures $24,19,9,4,9,19$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.circles.six-balls
+  capability: apply
+  reason: Opposite balls have the same sum of curvatures.
+- atom: geo.circles.fourth-circle
+  capability: apply
+  reason: In a plane two circles touch three given ones, and their curvatures are known.
+relations:
+- relation: illuminates
+  target: geo.circles.six-balls
+  reason: All balls of one ring are computed.
+parts:
+- id: the-three-balls
+  title: The three balls
+- id: two-of-the-six
+  title: Two of the six
+- id: the-other-four
+  title: The other four

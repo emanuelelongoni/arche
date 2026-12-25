@@ -1,0 +1,50 @@
+id: x.geo.circles.whole-rings.solution
+kind: solution
+cluster: geo-circles
+status: draft
+title: A cosine that is rational
+gist: The closing number gives the cosine of the angle from bead to bead, and only few whole parts of a full turn
+  have a rational cosine.
+body: |-
+  *The answer*
+
+  (a) Three and six.
+
+  *The argument*
+
+  *Step 1.* The numbers of [[geo.circles.closing-number]] are $g=\frac{225+1-16}{30}=7$ and $g=\frac{100+9-9}{60}=\frac53$. We have $7=1+2\tan^2\frac\pi3$ and $\frac53=1+2\tan^2\frac\pi6$. So the rings have three and six beads and go round once.
+
+  *Step 2.* If a ring with $n$ beads closes after one round, then $\cos\frac{2\pi}n=\frac{3-g}{1+g}$. By [[geo.circles.closing-number]] $n\ge3$ and $\tan^2\frac\pi n=\frac{g-1}2$. Now use $\cos2\alpha=\frac{1-\tan^2\alpha}{1+\tan^2\alpha}$.
+
+  *Step 3.* So $n$ is $3$, $4$ or $6$. If the radii and the distance are rational, then so are $g$ and $c=2\cos\frac{2\pi}n$. Let $\kappa=e^{2\pi i/n}$. The smallest exponent with $\kappa^m=1$ is $n$, and $\kappa+\frac1\kappa=c$ is rational. The third step of [[geo.circles.period.proof]] uses nothing else, and it shows that $n$ is $1$, $2$, $3$, $4$ or $6$. Since $n\ge3$, it is $3$, $4$ or $6$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.circles.whole-rings
+requires:
+- atom: geo.circles.closing-number
+  capability: apply
+  reason: The tangent of half the angle from bead to bead is known from the closing number.
+- atom: geo.circles.period.proof
+  capability: apply
+  reason: Its third step shows that few roots of one have a rational real part.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers of [[geo.circles.closing-number]] are $g=\frac{225+1-16}{30}=7$ and $g=\frac{100+9-9}{60}=\frac53$.
+  title: The examples
+- id: s2
+  output: If a ring with $n$ beads closes after one round, then $\cos\frac{2\pi}n=\frac{3-g}{1+g}$.
+  title: The cosine
+  after:
+  - s1
+- id: s3
+  output: So $n$ is $3$, $4$ or $6$.
+  title: Rational cosines
+  after:
+  - s2

@@ -1,0 +1,40 @@
+id: x.geo.circles.linkage.solution
+kind: solution
+cluster: geo-circles
+status: draft
+title: The rods calculate an inversion
+gist: The two free corners of the rhombus are mirror images in a fixed circle, so a circle through its centre is
+  carried to a line.
+body: |-
+  *The answer*
+
+  (a) $|OP|\cdot|OQ|=a^2-b^2$. (b) On a straight line perpendicular to $OO'$, or rather on a part of it.
+
+  *The argument*
+
+  *Step 1.* The points $O,P,Q$ are on one line, on one side of $O$, and $|OP|\cdot|OQ|=a^2-b^2$. Each of the three points has the same distance from $A$ and from $B$. So they lie on the line $\ell$ that is perpendicular to $AB$ in the midpoint $M$ of $AB$. Let $h=|AM|$. By the theorem of Pythagoras $|OM|^2=a^2-h^2$ and $|PM|^2=|QM|^2=b^2-h^2$. As $P\ne Q$, the point $M$ is the midpoint of $P$ and $Q$. Measure on $\ell$ from $O$, with $M$ at $m>0$ and $P,Q$ at $m\pm x$. The product of the two coordinates is $m^2-x^2=a^2-b^2$. This is positive, so $P$ and $Q$ are on one side of $O$.
+
+  *Step 2.* The point $Q$ moves on a line perpendicular to $OO'$. By the first step $Q$ is the image of $P$ under the inversion in the circle with the centre $O$ and the radius $\sqrt{a^2-b^2}$. The point $P$ moves on the circle around $O'$ through $O$. By [[geo.inversion.circles]] this circle goes to a line that misses $O$. The circle is symmetric in the line $OO'$, and so is the image. So the image is perpendicular to $OO'$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.circles.linkage
+requires:
+- atom: geo.inversion.circles
+  capability: apply
+  reason: A circle through the centre of inversion goes to a line that misses the centre.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The points $O,P,Q$ are on one line, on one side of $O$, and $|OP|\cdot|OQ|=a^2-b^2$.
+  title: One line and one product
+- id: s2
+  output: The point $Q$ moves on a line perpendicular to $OO'$.
+  title: The curve
+  after:
+  - s1

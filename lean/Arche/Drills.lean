@@ -7,6 +7,7 @@ import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
 import Arche.Drills.Claims.Dedekind
 import Arche.Drills.Claims.Dimensions
+import Arche.Drills.Claims.Duals
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
@@ -22,6 +23,7 @@ import Arche.Drills.Items.AllLampsOn
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
+import Arche.Drills.Items.BasketsAndPrices
 import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind

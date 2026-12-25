@@ -677,3 +677,22 @@ if reading("dev.lin.dual.transpose.all-lamps-on"):
         f.arrow(168, 188, 88, 148, cut=(5, 5)); f.text(128, 156, "_T_*", size=14)
         f.text(24, 166, "_V_*"); f.text(232, 166, "_Y_*")
         f.text(65, 151, "im _T_*", size=13); f.text(191, 141, "ker _T_*", size=13)
+
+if reading("dev.lin.dual.second.baskets-and-prices"):
+    def corners(f, names):
+        for (x, y), n in zip(((56, 26), (200, 26), (56, 128), (200, 128)), names):
+            f.text(x, y + 5, n)
+
+    with Fig("square", 158) as f:
+        corners(f, ("_V_", "_W_", "_V_**", "_W_**"))
+        f.arrow(56, 26, 200, 26, cut=(18, 18)); f.arrow(56, 128, 200, 128, cut=(22, 22))
+        f.arrow(56, 26, 56, 128, cut=(16, 16)); f.arrow(200, 26, 200, 128, cut=(16, 16))
+        f.text(128, 17, "_f_", size=14); f.text(128, 119, "_f_**", size=14)
+        f.text(34, 81, '_E_<tspan class="i" dy="3" style="font-size:10px">V</tspan>', size=14); f.text(222, 81, '_E_<tspan class="i" dy="3" style="font-size:10px">W</tspan>', size=14)
+
+    with Fig("round", 158) as f:
+        corners(f, ("_V_", "_W_", "_V_*", "_W_*"))
+        f.arrow(56, 26, 200, 26, cut=(18, 18)); f.arrow(200, 128, 56, 128, cut=(20, 20))
+        f.arrow(56, 26, 56, 128, cut=(16, 16)); f.arrow(200, 26, 200, 128, cut=(16, 16))
+        f.text(128, 17, "_f_", size=14); f.text(128, 119, "_f_*", size=14)
+        f.text(34, 81, '_\u03c6_<tspan class="i" dy="3" style="font-size:10px">V</tspan>', size=14); f.text(222, 81, '_\u03c6_<tspan class="i" dy="3" style="font-size:10px">W</tspan>', size=14)

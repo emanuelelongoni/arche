@@ -73,6 +73,64 @@ It means that a distance is small, and a distance is any function of two points 
    - *Leads to* [How close is almost everywhere to everywhere?](#limit-integral): The continuous functions with the integral as norm are completed there by functions one can describe.
    - *For the writer:* Two ideas are met here. The first is the universal property. A completion is known up to one isometry by the maps out of it, and [[ana.near.completion-arrows]] (b) says that for a distance-preserving map into a complete space this property forces the image to be dense. The second is that every step of the construction is a choice that does not matter in the end. The proof with functions embeds a space into bounded functions, which form a complete space, as its first step shows. Explain "dense" by sequences: every point is a limit of points of the subset. Words such as "category" are not needed. Say that the first proof assumes the real numbers, so it does not make them out of nothing. Problem: x.ana.near.one-point, which is also the opening. Picture: the points $1,\frac12,\frac13,\ldots$ on a line with an empty circle at 0, and a second line with the graph of a function that jumps at $\sqrt2$.
 
+<a id="exchange"></a>
+
+### When may two limits be exchanged?
+
+When one of them is reached at one pace, in a complete space. Many statements of analysis have this form, because continuity, derivatives, integrals and infinite sums are limits. For each of them the question is where the common pace comes from. For a sum it comes from one series of numbers that bounds the terms, for a derivative from a bound for the slopes, and for an integral with a parameter from a closed bounded rectangle.
+
+*What belongs here.* A reading belongs if its theorems exchange two limits by means of uniform convergence, or of one finite part that serves for all, for functions with values in a metric space or a Banach space. How rich the uniform limits of polynomials are, and how bad a limit can be, is asked in *What survives when functions converge, and what is lost?* What can be done with much less than uniform convergence, for the integral of Lebesgue, is asked in *When may a limit pass through an integral?*
+
+1. **Does it matter which limit is taken first?** 4 atoms.
+   - *Answer:* In general it does. It does not if one of the two limits is uniform, the other exists for each member of the sequence, and the values lie in a complete space. Then one member of the sequence, chosen late enough, stands for all later ones at all points together, and the other limit can be taken for this one member. So a uniform limit of continuous maps is continuous, and the bounded maps into a complete space form a complete space.
+   - *Opening:* Take a glass with one part of syrup and three parts of water. Pour in more and more water, and the share of syrup tends to 0. Pour in more and more syrup, and the share tends to 1. What is the share of syrup if there is infinitely much of both? With $m$ parts of syrup and $n$ parts of water the share is $\frac m{m+n}$, and this has no answer until one says which quantity grows first.
+   - *Afterwards the reader can* find both iterated limits of a table of numbers, and give a table where they differ
+   - *Afterwards the reader can* tell pointwise from uniform convergence, and refute uniform convergence with a moving point
+   - *Afterwards the reader can* prove the theorem on the exchange of two limits, with the choices in the right order
+   - *Afterwards the reader can* deduce that a uniform limit of continuous maps is continuous
+   - *Afterwards the reader can* prove that the bounded maps into a complete space form a complete space with the supremum distance
+   - *Needs* [What can be said with distances alone?](#nearness): Limits, Cauchy sequences and continuous maps in a metric space.
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Complete spaces and their closed subsets.
+   - *Leads to* [May one add infinitely many numbers in any order?](#exchange): An infinite sum is a limit, so adding a table by rows or by columns is an exchange.
+   - *Leads to* [Why is uniform convergence the right notion?](#function-limits): Distance and convergence for the continuous functions on a closed interval.
+   - *Leads to* [Can polynomials imitate every function?](#function-limits): Uniform limits of polynomials are continuous. On a closed bounded interval the converse is a theorem of Weierstrass.
+   - *Leads to* [Can what is missing be added?](#nearness): The space of bounded functions is complete, and there every metric space finds room for its missing points.
+   - *For the writer:* Begin with the table and only then define the two kinds of convergence, as the condition that the attempt to compare the two orders asks for. The heart is the order of the choices in [[ana.exchange.limits.proof]], first the late index, then the nearness of the point. Say that continuity of a uniform limit is an instance. The direct proof is shown because it does not need a complete target. The laws of the supremum should be recalled. Say in words that a point $a$ may be approached from $D$ if every ball around it meets $D$. The theorem of Dini is only quoted, for the reader who asks when pointwise convergence is enough. Problem: x.ana.exchange.table. Pictures: the strip around the graph of the limit, with a late graph inside it and the tent that always leaves it, and the table $\frac m{m+n}$ as a shaded square with the two edges in different colours.
+2. **May one add infinitely many numbers in any order?** 3 atoms.
+   - *Answer:* Yes, if all finite parts have a bounded sum of absolute values. Then rows first, columns first and every other order give one total. And if one series with a finite sum bounds all rows of a table term by term, a limit of the rows may be taken in each term. Without a bound something can move away along the rows and be missing in the end.
+   - *Opening:* Lay a coin in row 1, column 1, another in row 2, column 2, and so on, and write a debt of one coin to the right of each. In every row stand one coin and one debt, so every row is worth nothing. In every column but the first stand one debt and one coin, so these are worth nothing too. But the first column holds a coin and no debt. Is the whole table worth nothing, or one coin?
+   - *Afterwards the reader can* find a table whose rows and columns have different totals
+   - *Afterwards the reader can* prove that a table with bounded finite sums of absolute values has one total
+   - *Afterwards the reader can* bound the terms of a series of functions by numbers, and conclude that its sum is continuous
+   - *Afterwards the reader can* pass a limit into an infinite sum, and say which bound allows it
+   - *Afterwards the reader can* evaluate a double series by adding it in the other order
+   - *Needs* [Does it matter which limit is taken first?](#exchange): The exchange of two limits, one of them uniform.
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Absolutely convergent series of vectors in a complete space.
+   - *Needs* [Which tests decide?](#series): A series of positive numbers under a convergent one converges.
+   - *Helped by* [May the terms be moved?](#series): One series and its rearrangements, for numbers.
+   - *Leads to* [May one differentiate a limit?](#exchange): Series of functions are differentiated term by term.
+   - *Leads to* [What are the three theorems?](#limit-integral): One function with a finite integral bounds all others. This is the bound of this reading for integrals in the place of sums.
+   - *Leads to* [May one integrate in either order?](#limit-integral): The same question for integrals over a rectangle.
+   - *Leads to* [What does the zeta function know?](numbers.md#pnt): A sum over all whole numbers is added in another order, by their factorisations.
+   - *For the writer:* The three theorems have one idea. A finite part carries nearly everything, for all orders or for all rows at once. The proof of [[ana.exchange.termwise-limit]] reads the row number as the point $\frac1n$ that approaches $0$, and so it is the theorem of the first reading. The remark with the direct proof is the shorter way, and the page should let the reader see that both choose the same things in the same order. The example uses the binomial theorem and that $\sum\frac{r^k}{k!}$ converges. Do not call its sum $e^x$ before this has been said to be the definition or a known fact. Problem: x.ana.exchange.all-powers. Picture: the table of coins and debts, with squares of growing size drawn into it, each cutting off one debt.
+3. **May one differentiate a limit?** 3 atoms.
+   - *Answer:* Not because the functions converge, however well. It is enough that the slopes converge at one pace. Then the functions do so too, if they converge at one point of a bounded interval. A bound for the slopes is a bound for all difference quotients, whatever the step is, and this makes one of the two limits uniform. An integral may be differentiated with respect to a parameter if the function and its slopes in the direction of the parameter are continuous on a closed rectangle.
+   - *Opening:* Fold a strip of paper to a sharp corner. A smooth curve can follow the corner so closely that the eye sees no difference, and another curve more closely still. Take curves that are symmetric, like the corner. Then all have slope 0 at the tip, and the corner has no slope there. The heights agree in the limit, and the slopes do not.
+   - *Afterwards the reader can* give smooth functions that converge uniformly to a function with a corner
+   - *Afterwards the reader can* prove that a limit may be differentiated if the derivatives converge uniformly, and say where the mean value inequality enters
+   - *Afterwards the reader can* decide for a series of functions whether it may be differentiated term by term
+   - *Afterwards the reader can* differentiate an integral with respect to a parameter, and use it to find an integral
+   - *Needs* [Does it matter which limit is taken first?](#exchange): The exchange of two limits, one of them uniform.
+   - *Needs* [May one add infinitely many numbers in any order?](#exchange): A series of numbers that bounds a series of functions.
+   - *Needs* [What are the rules?](#derivative-first): Derivatives, their rules and the mean value theorem.
+   - *Needs* [What does its sign say?](#derivative-first): A bound for the derivative bounds the growth, also for vectors as values.
+   - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral, and how it undoes the derivative.
+   - *Leads to* [What does a power series do at its border?](#series): Inside the circle a series of numbers bounds the terms. At the border this bound can fail, and other arguments are needed.
+   - *Leads to* [What can be calculated?](#riemann-integral): The integral of $e^{-x^2}$ can be found by differentiating with respect to a parameter.
+   - *Leads to* [What is a distribution?](#distributions): One can also change what a function, a limit and a derivative mean, so that every limit in the new sense may be differentiated.
+   - *Leads to* [How bad can a function be?](#continuity): Most continuous functions have a slope at no point, although each of them is a uniform limit of polynomials on a closed bounded interval.
+   - *For the writer:* Integrals come first here, with [[ana.integral.uniform-limit]], because they are easy. For continuous functions the integral of a difference is at most its largest value times the length. Then ask the same for slopes and show the corner. In the proof the mean value inequality is used for the difference $f_m-f_n$, and the reader should see why two members are compared and not one member with the limit, whose derivative is not known to exist. Say what the derivative of a function with vectors as values is, one component at a time for the complex numbers. Uniform continuity on a closed bounded rectangle is quoted from [[ana.contract.compact]] and said in words. Problem: x.ana.exchange.logarithm. Pictures: the hyperbolas above the corner with their slopes below in a second picture, and a rectangle over which the slopes $\partial_tf$ form a surface.
+
 ## The line and its limits
 
 The source.

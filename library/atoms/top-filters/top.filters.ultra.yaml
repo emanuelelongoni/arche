@@ -1,0 +1,30 @@
+id: top.filters.ultra
+kind: statement
+cluster: top-filters
+status: draft
+title: Filters that decide everything
+gist: The largest proper filters are those that decide every set, and every proper filter is what the ultrafilters
+  above it have in common.
+body: |-
+  (a) Let $\mathcal U$ be a proper filter on a set $X$. The following are equivalent.
+
+  (i) $\mathcal U$ is an ultrafilter.
+
+  (ii) No proper filter on $X$ contains $\mathcal U$ and is different from $\mathcal U$.
+
+  (iii) If $A\cup B\in\mathcal U$, then $A\in\mathcal U$ or $B\in\mathcal U$.
+
+  (b) Every proper filter $\mathcal F$ is the intersection of the ultrafilters that contain it.
+
+  (c) Let $f:X\to Y$ be a function. If $\mathcal U$ is an ultrafilter on $X$, then $f_*\mathcal U$ is an ultrafilter on $Y$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.ultrafilter
+  capability: read
+  reason: Know ultrafilters and that every family without a finite contradiction lies in one.
+- atom: top.filters.base
+  capability: read
+  reason: Part (c) is about images of filters.

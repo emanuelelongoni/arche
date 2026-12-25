@@ -1,0 +1,33 @@
+id: x.top.filters.two-topologies
+kind: problem
+cluster: top-filters
+status: draft
+title: Can convergence tell two topologies apart?
+gist: Find out how much of a topology can be recovered from its convergent filters and from its convergent sequences.
+body: |-
+  Let $\sigma$ and $\tau$ be two topologies on a set $X$.
+
+  (a) Suppose that a proper filter converges to a point for $\sigma$ if and only if it converges to this point for $\tau$. Show that $\sigma=\tau$.
+
+  (b) Suppose the same for sequences instead of filters. Must $\sigma=\tau$?
+
+  (c) Suppose the same for sequences, and that both topologies come from metrics. Must $\sigma=\tau$?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.net.limits
+  capability: read
+  reason: Know when a filter converges.
+- atom: top.infinity.tail
+  capability: read
+  reason: Compare with the convergence of sequences.
+exercises:
+- atom: top.filters.first-countable
+  capability: apply
+- atom: top.net.limits
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

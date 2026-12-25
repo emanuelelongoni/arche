@@ -1,0 +1,50 @@
+id: top.filters.filters-suffice.proof
+kind: proof
+cluster: top-filters
+status: draft
+title: Take the neighbourhoods themselves
+gist: No choice of points is needed, because the neighbourhoods of a point already form a filter that converges
+  to it.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $x\in\overline A$. Each $N\in\mathcal N(x)$ meets $A$, and the sets $N\cap A$ form a filter base. The filter that it generates contains $A$ and all $N\in\mathcal N(x)$, so it converges to $x$. Conversely let $\mathcal F$ be a proper filter that contains $A$ and converges to $x$. For each open $U$ around $x$ we have $U\cap A\in\mathcal F$, so $U\cap A\ne\varnothing$.
+
+  *Step 2.* Part (b) holds. Let $f$ be continuous at $x$ and let $\mathcal F$ converge to $x$. For an open $V$ around $f(x)$ the set $f^{-1}(V)$ is a neighbourhood of $x$, so it belongs to $\mathcal F$, and $V\in f_*\mathcal F$. Conversely apply the condition to $\mathcal F=\mathcal N(x)$. For each open $V$ around $f(x)$ we get $V\in f_*\mathcal N(x)$. This says that $f^{-1}(V)$ is a neighbourhood of $x$.
+
+  *Step 3.* Part (c) holds. Let $X$ be a Hausdorff space and let $\mathcal F$ converge to $x$ and to $y\ne x$. There are disjoint open sets $U\ni x$ and $V\ni y$. Both belong to $\mathcal F$, and so does $U\cap V=\varnothing$. So $\mathcal F$ is not proper. Conversely, if $X$ is not a Hausdorff space, there are $x\ne y$ such that each open set around $x$ meets each open set around $y$. The intersections $U\cap V$ of such sets form a filter base. The filter that it generates converges to $x$ and to $y$.
+
+  *Step 4.* Part (d) holds. If $\mathcal F$ converges to $x$, its images converge by Step 2, because the $f_i$ are continuous. (Step 2 does not need that $\mathcal F$ is proper in this direction.) Conversely let all images converge. An open set around $x$ contains a finite intersection of sets $f_i^{-1}(U)$ that contain $x$, with $U\subseteq Y_i$ open. Each of these sets belongs to $\mathcal F$, because $U$ is an open set around $f_i(x)$. So their intersection belongs to $\mathcal F$, and so does the given open set. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.filters.filters-suffice
+requires:
+- atom: top.filters.bases
+  capability: apply
+  reason: Suitable intersections form filter bases.
+- atom: top.nearness.touching
+  capability: apply
+  reason: Each neighbourhood of a point of the closure meets the set.
+- atom: top.nearness.generated
+  capability: apply
+  reason: Finite intersections of the inverse images form a base of the initial topology.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Closure
+- id: s2
+  output: Part (b) holds.
+  title: Continuity
+- id: s3
+  output: Part (c) holds.
+  title: Uniqueness of limits
+- id: s4
+  output: Part (d) holds.
+  title: Initial topologies
+  after:
+  - s2

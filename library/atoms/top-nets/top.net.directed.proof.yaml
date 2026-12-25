@@ -2,27 +2,28 @@ id: top.net.directed.proof
 kind: proof
 cluster: top-nets
 status: draft
-body: Read inclusion backwards. Reflexivity and transitivity survive reversal. Enlarge any member
-  to X and mark a point of X. For two marked sets mark a point of their intersection, another member
-  by intersection closure. Both choices are possible because properness excludes an empty member.
-  Only local existence is used.
+title: Choose a point in the intersection
+gist: The intersection of two sets of a proper filter is in the filter and has a point.
+body: |-
+  The relation is reflexive and transitive, because inclusion is. A filter contains the whole set $X$. Since $\mathcal F$ is proper, $X$ is not empty, so there is a pair $(X,a)$ and $D$ is not empty.
+
+  Let $(A,a)$ and $(B,b)$ be two pairs. The set $A\cap B$ belongs to $\mathcal F$, so it is not empty. Let $c\in A\cap B$. Then $(A\cap B,c)$ is a pair with $(A,a)\le(A\cap B,c)$ and $(B,b)\le(A\cap B,c)$. $\blacksquare$
 source:
   path: library/sources/B.x3.5.json
   part: directed.proof
 references:
 - arche.net.bounds
+proves: top.net.directed
 requires:
 - atom: top.net.marks
   capability: apply
   reason: At compare reverse the inclusion chain. At bound attach a point to the intersection.
 - atom: top.net.filter
   capability: apply
-  reason: At start use nonemptiness and upward closure. At bound use binary intersection. Both stages
-    need properness.
+  reason: At start use nonemptiness and upward closure. At bound use binary intersection. Both stages need properness.
 - atom: top.net.stages
   capability: apply
   reason: At bound check both comparisons in the preorder.
-proves: top.net.directed
 steps:
 - id: compare
   output: A later patch is smaller.

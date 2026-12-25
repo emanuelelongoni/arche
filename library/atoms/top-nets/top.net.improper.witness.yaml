@@ -2,14 +2,17 @@ id: top.net.improper.witness
 kind: witness
 cluster: top-nets
 status: draft
-body: On the two-point set take the entire powerset. It is nonempty and contains every intersection
-  and enlargement. Both singletons have marks. A common upper bound would have its marked point
-  in both singletons. No point can be both off and on.
+title: Two disjoint sets of the filter
+gist: In a filter that is not proper two sets may have no common point, and then two stages have no common later one.
+body: Let $X=\{0,1\}$ and let $\mathcal F$ be the filter of all subsets of $X$. The pairs $(\{0\},0)$ and $(\{1\},1)$
+  are stages. A common later stage would be a pair $(A,a)$ with $a\in A\subseteq\{0\}$ and $A\subseteq\{1\}$. Then $a=0$
+  and $a=1$, which is impossible.
 source:
   path: library/sources/B.x3.5.json
   part: improper.witness
 references:
 - arche.net.switches
+refutes: top.net.improper
 requires:
 - atom: top.net.filter
   capability: apply
@@ -20,7 +23,6 @@ requires:
 - atom: top.net.stages
   capability: apply
   reason: Contradict existence of a common upper bound.
-refutes: top.net.improper
 steps:
 - id: list
   output: Both singleton patches occur.

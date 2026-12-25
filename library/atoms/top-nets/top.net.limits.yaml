@@ -2,8 +2,12 @@ id: top.net.limits
 kind: definition
 cluster: top-nets
 status: draft
-body: For a topology on X a filter F converges to x if every open containing x belongs to F. A net
-  converges to x when its record meets the same test.
+title: Convergence of filters and nets
+gist: A filter or a net converges to a point if every open set around the point is large for it.
+body: |-
+  Let $X$ be a topological space and $x\in X$. A filter $\mathcal F$ on $X$ *converges* to $x$ if every open set that contains $x$ belongs to $\mathcal F$.
+
+  A net $\eta:I\to X$ *converges* to $x$ if its record $E(\eta)$ converges to $x$. So for every open set $U$ that contains $x$ there is a stage $i$ with $\eta(j)\in U$ for all $j\ge i$. For sequences this is the usual convergence.
 source:
   path: library/sources/B.x3.5.json
   part: limits

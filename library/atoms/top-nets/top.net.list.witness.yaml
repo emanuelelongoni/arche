@@ -2,14 +2,18 @@ id: top.net.list.witness
 kind: witness
 cluster: top-nets
 status: draft
-body: List just the whole set X of infinite binary signals. It is nonempty by the all-off signal,
-  so this family is proper. Every sequence records its range from zero. The range is countable and
-  X is uncountable by the diagonal argument, so the record has a forbidden extra entry.
+title: A sequence has countably many values
+gist: The record of a sequence always contains a countable set, and some filters contain none.
+body: Let $X$ be the set of all infinite sequences of zeros and ones, and let $\mathcal F$ be the filter whose only member
+  is $X$. It is proper, since $X$ is not empty. Let $\eta:\mathbb N\to X$ be a sequence. The set $\{\eta(0),\eta(1),\dots\}$
+  of its values belongs to its record. This set is countable. By the diagonal argument $X$ is not countable. So the record
+  contains a set different from $X$, and it is not $\mathcal F$.
 source:
   path: library/sources/B.x3.5.json
   part: list.witness
 references:
 - arche.net.signals
+refutes: top.net.list
 requires:
 - atom: top.net.filter
   capability: apply
@@ -23,7 +27,6 @@ requires:
 - atom: top.base.many.proof
   capability: apply
   reason: At clash use the flipped diagonal to rule out enumeration of all signals.
-refutes: top.net.list
 steps:
 - id: whole
   output: List just X.
@@ -37,5 +40,4 @@ steps:
 lean:
   path: lean/Arche/Lessons/FilterNet.lean
   declaration: Arche.FilterNet.extra
-  scope: Every sequence has an unwanted promise. wholeProper applied to the all-off signal supplies
-    the antecedent.
+  scope: Every sequence has an unwanted promise. wholeProper applied to the all-off signal supplies the antecedent.

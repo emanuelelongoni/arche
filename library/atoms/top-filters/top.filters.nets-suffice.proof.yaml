@@ -1,0 +1,54 @@
+id: top.filters.nets-suffice.proof
+kind: proof
+cluster: top-filters
+status: draft
+title: Let the neighbourhoods count the stages
+gist: Where a sequence chooses a point at each number, a net chooses a point in each neighbourhood.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $D$ be the set of all open sets around $x$, and let $U\le V$ if $V\subseteq U$. This is a directed set, and if $x_U\in U$ for all $U\in D$, then the net $(x_U)$ converges to $x$. The relation is reflexive and transitive, $X\in D$, and $U\cap V$ is a common upper bound of $U$ and $V$. If $U\in D$ and $V\ge U$, then $x_V\in V\subseteq U$.
+
+  *Step 2.* Part (a) holds. If $x\in\overline A$, choose $x_U\in U\cap A$ for each $U\in D$. By Step 1 this net converges to $x$. Conversely, if a net of points of $A$ converges to $x$, each open set around $x$ contains a member of the net, so it meets $A$.
+
+  *Step 3.* Part (b) holds. Let $f$ be continuous at $x$ and $x_i\to x$. For an open $V$ around $f(x)$ the set $f^{-1}(V)$ is a neighbourhood of $x$. So $x_i\in f^{-1}(V)$ from some stage on. Conversely suppose that $f$ is not continuous at $x$. There is an open $V$ around $f(x)$ such that $f^{-1}(V)$ contains no $U\in D$. Choose $x_U\in U$ with $f(x_U)\notin V$. By Step 1 $x_U\to x$, but $f(x_U)$ does not converge to $f(x)$.
+
+  *Step 4.* Part (c) holds. Let a net converge to $x$ and to $y$, and let $U\ni x$ and $V\ni y$ be open. From some stage on the net is in $U$, from some stage on in $V$, and two stages have a common later one. So $U\cap V\ne\varnothing$. In a Hausdorff space this implies $x=y$. Conversely let $x\ne y$ be points such that all open sets $U\ni x$ and $V\ni y$ meet. Take the pairs $(U,V)$ as stages, with $(U,V)\le(U',V')$ if $U'\subseteq U$ and $V'\subseteq V$, and choose $x_{(U,V)}\in U\cap V$. As in Step 1 this net converges to $x$ and to $y$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.filters.nets-suffice
+requires:
+- atom: top.net.limits
+  capability: apply
+  reason: A net converges if it finally stays in each open set around the limit.
+- atom: top.nearness.touching
+  capability: apply
+  reason: Every open set around a point of the closure meets the set.
+relations:
+- relation: same-idea-as
+  target: top.filters.first-countable.proof
+  reason: The open sets around the point take the place of the numbers.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $D$ be the set of all open sets around $x$, and let $U\le V$ if $V\subseteq U$.
+  title: The stages
+- id: s2
+  output: Part (a) holds.
+  title: Closure
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Continuity
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Uniqueness of limits
+  after:
+  - s1

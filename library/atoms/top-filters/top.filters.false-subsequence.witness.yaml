@@ -1,0 +1,41 @@
+id: top.filters.false-subsequence.witness
+kind: witness
+cluster: top-filters
+status: draft
+title: One coordinate for every way to choose
+gist: In a product with a coordinate for each sequence of zeros and ones, some coordinate spoils any given subsequence.
+body: |-
+  Let $S$ be the set of all sequences $s=(s_1,s_2,\dots)$ of zeros and ones. Let $X$ be the product of copies of the discrete space $\{0,1\}$, one for each $s\in S$. By [[top.compact.tychonoff]] $X$ is compact. Its points are the functions $x:S\to\{0,1\}$. Let $x_n$ be the function $x_n(s)=s_n$.
+
+  Let $n_1<n_2<\cdots$ be any indices. Let $s\in S$ be the sequence with $s_{n_k}=0$ for even $k$, $s_{n_k}=1$ for odd $k$, and $s_n=0$ for all other $n$. The numbers $x_{n_k}(s)=s_{n_k}$ are $1,0,1,0,\dots$ They do not converge. So the subsequence $(x_{n_k})$ does not converge.
+
+  *Where the argument breaks*
+
+  On the line one finds a subsequence by halving intervals. Around a cluster point $x$ one would choose $x_{n_k}$ in the $k$-th neighbourhood of a countable local base. Here $x$ has no countable local base.
+
+  *What is true*
+
+  By [[top.filters.compact-tests]] every sequence in a compact space has a cluster point and a convergent subnet. In a compact first countable space and in a compact metric space it has a convergent subsequence.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.filters.false-subsequence
+requires:
+- atom: top.filters.false-subsequence
+  capability: read
+  reason: Find a compact space with many coordinates.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: A product of finite spaces is compact, whatever the number of factors.
+- atom: top.built.product-map
+  capability: apply
+  reason: A sequence in a product converges exactly if each coordinate does.
+- atom: top.filters.compact-tests
+  capability: state
+  reason: Know what a compact space gives for a sequence.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

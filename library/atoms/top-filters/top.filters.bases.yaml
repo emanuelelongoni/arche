@@ -1,0 +1,26 @@
+id: top.filters.bases
+kind: statement
+cluster: top-filters
+status: draft
+title: Calculating with filter bases
+gist: Convergence can be tested on a base, images of a base form a base, and a family of sets lies in a proper filter
+  if it has no finite contradiction.
+body: |-
+  (a) Let $\mathcal B$ be a filter base on a set $X$. The family $\mathcal F$ that it generates is a proper filter. It is contained in every filter that contains $\mathcal B$.
+
+  (b) If $X$ is a topological space and $x\in X$, then $\mathcal F$ converges to $x$ if and only if every neighbourhood of $x$ contains a member of $\mathcal B$. A filter converges to $x$ if and only if it contains $\mathcal N(x)$.
+
+  (c) Let $f:X\to Y$ be a function. The sets $f(B)$ with $B\in\mathcal B$ form a filter base on $Y$, and the filter that it generates is $f_*\mathcal F$. So the image of a proper filter is a proper filter.
+
+  (d) Let $X$ be nonempty. A family $\mathcal S$ of subsets of $X$ is contained in a proper filter if and only if any finitely many members of $\mathcal S$ have a common point.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.filters.base
+  capability: read
+  reason: Know filter bases and images.
+- atom: top.net.limits
+  capability: read
+  reason: Part (b) tests convergence of a filter.

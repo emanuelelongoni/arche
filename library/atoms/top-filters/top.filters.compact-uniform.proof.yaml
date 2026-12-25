@@ -1,0 +1,47 @@
+id: top.filters.compact-uniform.proof
+kind: proof
+cluster: top-filters
+status: draft
+title: Compare two points with a third
+gist: Two points that are close to each other are both close to one of finitely many centres.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $E$ be an entourage of $Y$. There is an entourage $D$ of $Y$ with $D=D^{-1}$ and $D\circ D\subseteq E$, and for each $x\in X$ there are entourages $A_x$ and $B_x$ of $X$ with $f(A_x[x])\subseteq D[f(x)]$ and $B_x\circ B_x\subseteq A_x$. If $D'\circ D'\subseteq E$, put $D=D'\cap D'^{-1}$. The set $D[f(x)]$ is a neighbourhood of $f(x)$, and $f$ is continuous. So its inverse image contains some $A_x[x]$. The third rule gives $B_x$.
+
+  *Step 2.* There are $x_1,\dots,x_n$ such that every point of $X$ lies in some $B_{x_k}[x_k]$. Each $B_x[x]$ contains an open set around $x$. These open sets cover $X$, and finitely many suffice.
+
+  *Step 3.* Let $B$ be the intersection of the sets $B_{x_k}$. If $(x,x')\in B$, then $(f(x),f(x'))\in E$. Let $x\in B_{x_k}[x_k]$. Since $(x_k,x)\in B_{x_k}$ and $(x,x')\in B_{x_k}$, we have $x'\in A_{x_k}[x_k]$. Also $x\in A_{x_k}[x_k]$, because $(x_k,x)$ and $(x,x)$ lie in $B_{x_k}$. So $f(x)$ and $f(x')$ lie in $D[f(x_k)]$. As $D=D^{-1}$, we get $(f(x),f(x_k))\in D$ and $(f(x_k),f(x'))\in D$, and so $(f(x),f(x'))\in D\circ D\subseteq E$. The set $B$ is an entourage as a finite intersection. Hence $f$ is uniformly continuous. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.filters.compact-uniform
+requires:
+- atom: top.filters.uniform-topology
+  capability: apply
+  reason: The sets E[x] are the neighbourhoods of x.
+- atom: top.compact.sequential
+  capability: apply
+  reason: Finitely many of the open sets around the points cover the space.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $E$ be an entourage of $Y$.
+  title: Choose degrees
+- id: s2
+  output: There are $x_1,\dots,x_n$ such that every point of $X$ lies in some $B_{x_k}[x_k]$.
+  title: Finitely many centres
+  after:
+  - s1
+- id: s3
+  output: Let $B$ be the intersection of the sets $B_{x_k}$.
+  title: Compare
+  after:
+  - s2
+hypotheses:
+- hypothesis: X is compact
+  used_in:
+  - s2

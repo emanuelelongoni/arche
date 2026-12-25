@@ -1,0 +1,49 @@
+id: top.filters.false-sequences-suffice.witness
+kind: witness
+cluster: top-filters
+status: draft
+title: Leave out countably many points
+gist: If one may remove countably many points from every open set, no sequence can come near a point without reaching
+  it.
+body: |-
+  On $\mathbb R$ call a set open if it is empty or its complement is countable. This is a topology, because an intersection of sets and a finite union of countable sets are countable if at least one, or all, of them are. Let $X$ be $\mathbb R$ with this topology, $Y$ the set $\mathbb R$ with the discrete topology and $f:X\to Y$ the identity.
+
+  *Sequences*
+
+  Let $x_n\to x$ in $X$. Remove from $\mathbb R$ all $x_n$ that are different from $x$. The remaining set $U$ is open and contains $x$. So $x_n\in U$ for all large $n$, and then $x_n=x$. So $x_n\to x$ in $Y$ as well.
+
+  *Continuity*
+
+  The set $\{0\}$ is open in $Y$. It is not open in $X$, because its complement is uncountable. So $f$ is not continuous.
+
+  *Where the argument breaks*
+
+  One would like to choose points $x_n$ that come closer and closer to $x$. This needs a countable local base at $x$. In $X$ every countable family of open sets around $x$ has an intersection that is still open and contains a smaller open set around $x$.
+
+  *What is true*
+
+  The claim holds if $X$ is first countable, by [[top.filters.first-countable]]. For arbitrary spaces it holds with filters or nets in place of sequences.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.filters.false-sequences-suffice
+requires:
+- atom: top.filters.false-sequences-suffice
+  capability: read
+  reason: Find a space with very few convergent sequences.
+- atom: top.filters.first-countable
+  capability: state
+  reason: Know the spaces in which the claim is true.
+- atom: top.trace.interval-uncountable
+  capability: recognise
+  reason: The real numbers are uncountable, since an interval is.
+parts:
+- id: sequences
+  title: Sequences
+- id: continuity
+  title: Continuity
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

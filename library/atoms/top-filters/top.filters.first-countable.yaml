@@ -1,0 +1,36 @@
+id: top.filters.first-countable
+kind: statement
+cluster: top-filters
+status: draft
+title: Where sequences suffice
+gist: If every point has a countable local base, sequences find the closure of a set and test the continuity of
+  a map.
+body: |-
+  Let $X$ be a first countable space.
+
+  (a) A point $x\in X$ lies in the closure of $A\subseteq X$ if and only if some sequence of points of $A$ converges to $x$.
+
+  (b) Let $Y$ be a topological space. A function $f:X\to Y$ is continuous at $x\in X$ if and only if $f(x_n)\to f(x)$ for every sequence $x_n\to x$ in $X$.
+
+  (c) A set $A\subseteq X$ is closed if and only if it contains every point of $X$ to which a sequence of points of $A$ converges.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.base.lists
+  capability: read
+  reason: Know spaces with a countable local base at each point.
+- atom: top.infinity.tail
+  capability: read
+  reason: Know when a sequence converges in a topological space.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: The first part describes the closure of a set.
+- atom: top.nearness.at-a-point
+  capability: read
+  reason: The second part is about continuity at one point.
+relations:
+- relation: generalises
+  target: ana.near.sequences
+  reason: There both spaces are metric spaces.

@@ -2,13 +2,18 @@ id: top.net.recover.proof
 kind: proof
 cluster: top-nets
 status: draft
-body: Compare membership one subset at a time. Mark a member to put it in the record. Test every
-  mark of a starting set to put a recorded set in F.
+title: Compare one set at a time
+gist: A set of the filter has a point, which gives a stage, and a stage has a set of the filter.
+body: |-
+  Let $U\in\mathcal F$. Since $\mathcal F$ is proper, there is a point $a\in U$. For all pairs $(B,b)\ge(U,a)$ we have $b\in B\subseteq U$. So $U\in E(\pi)$.
+
+  Conversely let $U\in E(\pi)$. There is a pair $(A,a)$ with $b\in U$ for all pairs $(B,b)\ge(A,a)$. For every $c\in A$ the pair $(A,c)$ satisfies $(A,c)\ge(A,a)$. So $c\in U$. Hence $A\subseteq U$, and $U\in\mathcal F$. $\blacksquare$
 source:
   path: library/sources/B.x3.5.json
   part: recover.proof
 references:
 - arche.net.recovery
+proves: top.net.recover
 requires:
 - atom: top.net.inward.proof
   capability: apply
@@ -16,7 +21,6 @@ requires:
 - atom: top.net.outward.proof
   capability: apply
   reason: Rule out any extra promise.
-proves: top.net.recover
 steps:
 - id: keep
   output: F is included in E(π).

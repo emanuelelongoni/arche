@@ -1,0 +1,40 @@
+id: top.filters.compact-tests
+kind: statement
+cluster: top-filters
+status: draft
+title: Compactness as the existence of limits
+gist: A space is compact exactly if every net has a convergent subnet, and exactly if every filter has a cluster
+  point.
+body: |-
+  For a topological space $X$ the following are equivalent.
+
+  (a) $X$ is compact.
+
+  (b) Every ultrafilter on $X$ converges to at least one point.
+
+  (c) Every proper filter on $X$ has a cluster point.
+
+  (d) Every net in $X$ has a cluster point.
+
+  (e) Every net in $X$ has a subnet that converges to a point of $X$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.sequential
+  capability: read
+  reason: Know what a compact space is.
+- atom: top.filters.cluster
+  capability: read
+  reason: Know cluster points of nets and filters.
+- atom: top.net.subnet
+  capability: read
+  reason: Know what a subnet is.
+- atom: top.compact.ultrafilter
+  capability: read
+  reason: One of the conditions is about ultrafilters.
+relations:
+- relation: generalises
+  target: top.compact.three-forms
+  reason: In metric spaces one can say this with sequences and subsequences.

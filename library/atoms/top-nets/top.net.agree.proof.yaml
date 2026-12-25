@@ -2,13 +2,17 @@ id: top.net.agree.proof
 kind: proof
 cluster: top-nets
 status: draft
-body: Keep x fixed. If π converges to x, each open containing x is recorded and so lies in F. Conversely
-  if F converges to x each such open belongs to F and so is recorded.
+title: The filter is the record
+gist: Convergence of a net is defined by its record, and the record of this net is the filter.
+body: By [[top.net.recover]] $E(\pi)=\mathcal F$. The net converges to $x$ if every open set that contains $x$ belongs
+  to $E(\pi)$, and the filter converges to $x$ if every such set belongs to $\mathcal F$. These two conditions are the
+  same. $\blacksquare$
 source:
   path: library/sources/B.x3.5.json
   part: agree.proof
 references:
 - arche.net.recovery
+proves: top.net.agree
 requires:
 - atom: top.net.limits
   capability: apply
@@ -19,7 +23,6 @@ requires:
 - atom: top.net.inward.proof
   capability: apply
   reason: From F convergence use F ⊆ E(π).
-proves: top.net.agree
 steps:
 - id: net
   output: Every open neighbourhood lies in F.

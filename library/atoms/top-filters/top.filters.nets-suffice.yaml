@@ -1,0 +1,35 @@
+id: top.filters.nets-suffice
+kind: statement
+cluster: top-filters
+status: draft
+title: Nets see the whole topology
+gist: What sequences do in metric spaces, nets do in every topological space, with nearly the same proofs.
+body: |-
+  Let $X$ and $Y$ be topological spaces.
+
+  (a) A point $x\in X$ lies in the closure of $A\subseteq X$ if and only if some net of points of $A$ converges to $x$.
+
+  (b) A function $f:X\to Y$ is continuous at $x$ if and only if for every net $(x_i)$ in $X$ that converges to $x$ the net $(f(x_i))$ converges to $f(x)$.
+
+  (c) $X$ is a Hausdorff space if and only if no net in $X$ converges to two different points.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.net.stages
+  capability: read
+  reason: Know directed sets and nets.
+- atom: top.net.limits
+  capability: read
+  reason: Know when a net converges.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: Part (a) describes the closure.
+- atom: top.sep.pairs
+  capability: read
+  reason: Know what a Hausdorff space is.
+relations:
+- relation: same-idea-as
+  target: top.filters.filters-suffice
+  reason: The same three facts are said there with filters, and nothing has to be chosen.

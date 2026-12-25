@@ -2,9 +2,13 @@ id: top.net.stages
 kind: definition
 cluster: top-nets
 status: draft
-body: A preorder has reflexive and transitive comparisons. For a directed set require a nonempty
-  preorder in which any two elements have a common upper bound. Antisymmetry is optional. A net
-  is a function η from such a set I to X.
+title: Directed sets and nets
+gist: A net is a family of points whose stages need not come one after the other, but any two stages have a common later
+  one.
+body: |-
+  A *preorder* on a set $I$ is a relation $i\le j$ that is reflexive and transitive. Different elements $i,j$ with $i\le j$ and $j\le i$ are allowed. A *directed set* is a nonempty set $I$ with a preorder such that for all $i,j\in I$ there is some $k\in I$ with $i\le k$ and $j\le k$.
+
+  Let $X$ be a set. A *net* in $X$ is a function $\eta:I\to X$ from a directed set $I$. The elements of $I$ are the *stages* of the net. One also writes $(x_i)_{i\in I}$ with $x_i=\eta(i)$. A sequence is a net whose stages are the natural numbers with their usual order.
 source:
   path: library/sources/B.x3.5.json
   part: stages

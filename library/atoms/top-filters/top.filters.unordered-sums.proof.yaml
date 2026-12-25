@@ -1,0 +1,58 @@
+id: top.filters.unordered-sums.proof
+kind: proof
+cluster: top-filters
+status: draft
+title: What is still to come is small
+gist: After a suitable finite part no further finite part can add much, and this bounds the positive and the negative
+  terms separately.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose the $s_E$ are bounded, and let $s$ be their least upper bound. For $\varepsilon>0$ there is $E_0$ with $s_{E_0}>s-\varepsilon$. For $E\supseteq E_0$ we have $s-\varepsilon<s_{E_0}\le s_E\le s$. So the net converges to $s$. Conversely let it converge to $s$. There is $E_0$ with $s_E<s+1$ for all $E\supseteq E_0$. For any finite $E$ we get $s_E\le s_{E\cup E_0}<s+1$.
+
+  *Step 2.* If the sums $\sum_{i\in E}|a_i|$ are bounded, the net converges. Let $a_i^+=\max(a_i,0)$ and $a_i^-=\max(-a_i,0)$. Both are at most $|a_i|$. By Step 1 the nets of the finite sums of $a_i^+$ and of $a_i^-$ converge. Since $a_i=a_i^+-a_i^-$, the net $(s_E)$ is their difference, and it converges.
+
+  *Step 3.* If the net converges, the sums $\sum_{i\in E}|a_i|$ are bounded. Let $s$ be the limit and $E_0$ a finite set with $|s_E-s|<1$ for all finite $E\supseteq E_0$. If $F$ is finite and disjoint from $E_0$, then $|s_F|=|s_{E_0\cup F}-s_{E_0}|<2$. Apply this to the set of those $i\in F$ with $a_i\ge0$ and to the set of those with $a_i<0$. It follows that $\sum_{i\in F}|a_i|<4$. For any finite $E$ we get $\sum_{i\in E}|a_i|\le\sum_{i\in E_0}|a_i|+4$. With Step 2 this proves (b).
+
+  *Step 4.* Part (c) holds. By Step 3 there is a number $M$ with $\sum_{i\in E}|a_i|\le M$ for all finite $E$. For each $n\ge1$ there are at most $nM$ indices with $|a_i|\ge\frac1n$. The set of all $i$ with $a_i\ne0$ is the union of these finite sets.
+
+  *Step 5.* Part (d) holds. Let the net converge to $s$. By Step 3 the partial sums of $\sum|a_n|$ are bounded, so the series converges absolutely. For $\varepsilon>0$ there is a finite $E_0$ with $|s_E-s|<\varepsilon$ for all finite $E\supseteq E_0$. The sets $\{1,\dots,n\}$ contain $E_0$ for all large $n$. So the series has the sum $s$. Conversely let the series converge absolutely with the sum $s$. By Step 2 the net converges to some $s'$. By what we have just shown the series has the sum $s'$, so $s'=s$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.filters.unordered-sums
+requires:
+- atom: top.net.limits
+  capability: apply
+  reason: Use a stage after which all sums are within distance 1 of the limit.
+- atom: top.filters.nets-suffice
+  capability: apply
+  reason: A difference of two convergent nets of numbers converges, because subtraction is continuous, and limits
+    are unique.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Terms without negative sign
+- id: s2
+  output: If the sums $\sum_{i\in E}|a_i|$ are bounded, the net converges.
+  title: Bounded absolute values give convergence
+  after:
+  - s1
+- id: s3
+  output: If the net converges, the sums $\sum_{i\in E}|a_i|$ are bounded.
+  title: Convergence bounds the absolute values
+- id: s4
+  output: Part (c) holds.
+  title: Countably many terms
+  after:
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: Series
+  after:
+  - s2
+  - s3

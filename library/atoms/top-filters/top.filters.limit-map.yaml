@@ -1,0 +1,33 @@
+id: top.filters.limit-map
+kind: statement
+cluster: top-filters
+status: draft
+title: Compact Hausdorff spaces are those with a limit for every ultrafilter
+gist: Existence of limits is compactness, uniqueness is separation, and a map is continuous if it commutes with
+  limits.
+body: |-
+  (a) A topological space $X$ is a Hausdorff space if and only if every ultrafilter on $X$ converges to at most one point. So $X$ is compact and a Hausdorff space if and only if every ultrafilter $\mathcal U$ on $X$ converges to exactly one point. This point is written $\lim\mathcal U$.
+
+  Now let $X$ and $Y$ be compact Hausdorff spaces.
+
+  (b) A point $x\in X$ lies in the closure of $A\subseteq X$ if and only if $x=\lim\mathcal U$ for some ultrafilter $\mathcal U$ that contains $A$.
+
+  (c) A function $f:X\to Y$ is continuous if and only if $f(\lim\mathcal U)=\lim f_*\mathcal U$ for every ultrafilter $\mathcal U$ on $X$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.filters.ultra
+  capability: read
+  reason: Ultrafilters have images that are ultrafilters.
+- atom: top.sep.pairs
+  capability: read
+  reason: Know what a Hausdorff space is.
+- atom: top.compact.ultrafilter
+  capability: read
+  reason: In a compact space every ultrafilter converges.
+relations:
+- relation: illuminates
+  target: cat.monads.compact
+  reason: That theorem says that the operation which takes limits of ultrafilters determines the topology.

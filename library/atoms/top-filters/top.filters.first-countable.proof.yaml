@@ -1,0 +1,56 @@
+id: top.filters.first-countable.proof
+kind: proof
+cluster: top-filters
+status: draft
+title: Choose a point at every step
+gist: A countable local base can be made decreasing, and then one point chosen from each member gives a convergent
+  sequence.
+body: |-
+  *The argument*
+
+  *Step 1.* The point $x$ has a local base $V_1\supseteq V_2\supseteq\cdots$, and if $x_n\in V_n$ for all $n$, then $x_n\to x$. Let $B_1,B_2,\dots$ be a countable local base at $x$, where a finite one is listed with repetitions. Put $V_n=B_1\cap\dots\cap B_n$. These sets are open and contain $x$, and $V_n\subseteq B_n$. Let $x_n\in V_n$ for all $n$, and let $U$ be open with $x\in U$. Some $B_N$ lies in $U$. For $n\ge N$ we have $x_n\in V_n\subseteq V_N\subseteq U$.
+
+  *Step 2.* Part (a) holds. If $x\in\overline A$, each $V_n$ meets $A$. Choose $x_n\in V_n\cap A$. By Step 1 $x_n\to x$. Conversely, if $x_n\to x$ with $x_n\in A$, every open set around $x$ contains some $x_n$, so it meets $A$.
+
+  *Step 3.* Part (b) holds. If $f$ is continuous at $x$ and $x_n\to x$, let $V$ be an open set around $f(x)$. Then $f^{-1}(V)$ is a neighbourhood of $x$, so it contains $x_n$ for all large $n$. Conversely suppose that $f$ is not continuous at $x$. There is an open set $V$ around $f(x)$ such that $f^{-1}(V)$ contains no $V_n$. Choose $x_n\in V_n$ with $f(x_n)\notin V$. By Step 1 $x_n\to x$, but $f(x_n)$ does not converge to $f(x)$.
+
+  *Step 4.* Part (c) holds. A set is closed exactly if it is equal to its closure. By Step 2 the closure consists of the limits of sequences of points of $A$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.filters.first-countable
+requires:
+- atom: top.base.lists
+  capability: apply
+  reason: Take a countable local base at the given point.
+- atom: top.nearness.touching
+  capability: apply
+  reason: A point lies in the closure exactly if each of its neighbourhoods meets the set.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The point $x$ has a local base $V_1\supseteq V_2\supseteq\cdots$, and if $x_n\in V_n$ for all $n$, then
+    $x_n\to x$.
+  title: A decreasing local base
+- id: s2
+  output: Part (a) holds.
+  title: Closure
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Continuity
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Closed sets
+  after:
+  - s2
+hypotheses:
+- hypothesis: X is first countable
+  used_in:
+  - s1

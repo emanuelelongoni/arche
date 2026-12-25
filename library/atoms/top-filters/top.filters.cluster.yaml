@@ -1,0 +1,28 @@
+id: top.filters.cluster
+kind: definition
+cluster: top-filters
+status: draft
+title: Cluster points
+gist: A point to which a family comes back again and again, without having to stay near it.
+body: |-
+  Let $X$ be a topological space and $x\in X$.
+
+  Let $(x_i)_{i\in I}$ be a net in $X$. The point $x$ is a *cluster point* of the net if for every neighbourhood $U$ of $x$ and every stage $i$ there is a stage $j\ge i$ with $x_j\in U$.
+
+  Let $\mathcal F$ be a filter on $X$. The point $x$ is a *cluster point* of the filter if every neighbourhood of $x$ meets every set of $\mathcal F$. In other words, $x$ lies in the closure of every set of $\mathcal F$.
+
+  If a net or a proper filter converges to $x$, then $x$ is a cluster point. The sequence $1,-1,1,-1,\dots$ has the two cluster points $1$ and $-1$ and does not converge.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.net.stages
+  capability: read
+  reason: Know nets and their stages.
+- atom: top.net.filter
+  capability: read
+  reason: The word is used for filters too.
+- atom: top.nearness.neighbourhood
+  capability: read
+  reason: Both descriptions use the neighbourhoods of the point.

@@ -1,0 +1,48 @@
+id: x.top.filters.factorials.solution
+kind: solution
+cluster: top-filters
+status: draft
+title: Compare with a large factorial
+gist: Late terms are divisible by any given number, but a limit would have to leave the remainder of the partial
+  sums for every divisor.
+body: |-
+  *The answer*
+
+  (c) No.
+
+  *The argument*
+
+  *Step 1.* The sets that contain some $E_n$ form a uniformity with the topology of the progressions. If $n$ and $m$ are given, $E_{nm}\subseteq E_n\cap E_m$. Each $E_n$ is an equivalence relation, so $E_n^{-1}=E_n$ and $E_n\circ E_n=E_n$. The set $E_n[a]$ is the progression of all integers that differ from $a$ by a multiple of $n$. These progressions are the local base at $a$ for the topology of the progressions.
+
+  *Step 2.* The sequence $(s_n)$ is a Cauchy sequence. Let $k\ge1$. For $m>n\ge k$ the number $s_m-s_n=(n+1)!+\dots+m!$ is divisible by $k$, because each term is.
+
+  *Step 3.* The sequence does not converge to an integer. Suppose that it converges to $L$. Let $k\ge3$. For all large $m$ the number $s_m-L$ is divisible by $k!$. Also $s_m-s_{k-1}=k!+\dots+m!$ is divisible by $k!$. So $L-s_{k-1}$ is divisible by $k!$. We have
+  $$0<s_{k-1}\le(k-1)\,(k-1)!=k!-(k-1)!.$$
+  If $L\ge0$, take $k$ with $L<k!$. Then $L$ and $s_{k-1}$ both lie between $0$ and $k!-1$, so $L=s_{k-1}$. This holds for all large $k$, but the numbers $s_{k-1}$ grow. If $L<0$, take $k$ with $-L<(k-1)!$. Then $0<s_{k-1}-L<k!$, so this number is not divisible by $k!$. Both cases lead to a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.top.filters.factorials
+requires:
+- atom: top.nearness.eg-progressions
+  capability: apply
+  reason: The progressions around a number form a local base.
+- atom: top.filters.uniformity
+  capability: apply
+  reason: Check the three rules.
+- atom: top.filters.complete
+  capability: apply
+  reason: Test the differences of late partial sums.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets that contain some $E_n$ form a uniformity with the topology of the progressions.
+- id: s2
+  output: The sequence $(s_n)$ is a Cauchy sequence.
+- id: s3
+  output: The sequence does not converge to an integer.

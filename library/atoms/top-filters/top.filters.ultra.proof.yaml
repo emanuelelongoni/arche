@@ -1,0 +1,46 @@
+id: top.filters.ultra.proof
+kind: proof
+cluster: top-filters
+status: draft
+title: Suppose that a set is as good as large
+gist: The sets that become large after adding A form a filter, and maximality says that it is not larger.
+body: |-
+  *The argument*
+
+  *Step 1.* (i) implies (ii). Let $\mathcal G$ be a filter that contains $\mathcal U$ and a set $A\notin\mathcal U$. Then $X\setminus A\in\mathcal U\subseteq\mathcal G$. So $\varnothing=A\cap(X\setminus A)\in\mathcal G$, and $\mathcal G$ is not proper.
+
+  *Step 2.* (ii) implies (iii). Let $A\cup B\in\mathcal U$ and $A\notin\mathcal U$. Let $\mathcal G$ be the family of all $C\subseteq X$ with $A\cup C\in\mathcal U$. It contains $\mathcal U$. With a set it contains all larger ones. It contains $C\cap C'$ with $C$ and $C'$, because $A\cup(C\cap C')=(A\cup C)\cap(A\cup C')$. Since $A\cup\varnothing=A\notin\mathcal U$, it is a proper filter. By (ii) $\mathcal G=\mathcal U$. As $B\in\mathcal G$, we have $B\in\mathcal U$.
+
+  *Step 3.* (iii) implies (i). A filter is not empty and contains all larger sets, so $X\in\mathcal U$. For $A\subseteq X$ we have $A\cup(X\setminus A)=X$. So $A$ or $X\setminus A$ belongs to $\mathcal U$, and not both, since their intersection is empty.
+
+  *Step 4.* Part (b) holds. Let $A\notin\mathcal F$. We look for an ultrafilter that contains $\mathcal F$ and not $A$. No $F\in\mathcal F$ lies in $A$. So $F\cap(X\setminus A)\ne\varnothing$ for all $F\in\mathcal F$, and any finitely many sets of $\mathcal F\cup\{X\setminus A\}$ have a common point. An ultrafilter that contains this family does not contain $A$.
+
+  *Step 5.* Part (c) holds. The image is a proper filter: $f^{-1}$ respects intersections and inclusions, $f^{-1}(Y)=X$ and $f^{-1}(\varnothing)=\varnothing$. For $B\subseteq Y$ we have $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$. So one of the sets $B$ and $Y\setminus B$ belongs to $f_*\mathcal U$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.filters.ultra
+requires:
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: A family in which finitely many sets always have a common point is contained in an ultrafilter.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (i) implies (ii).
+  title: An ultrafilter is maximal
+- id: s2
+  output: (ii) implies (iii).
+  title: A maximal filter splits unions
+- id: s3
+  output: (iii) implies (i).
+  title: Splitting unions decides every set
+- id: s4
+  output: Part (b) holds.
+  title: The intersection of ultrafilters
+- id: s5
+  output: Part (c) holds.
+  title: Images

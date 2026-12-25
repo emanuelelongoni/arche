@@ -1,0 +1,36 @@
+id: x.top.filters.countable-stages.solution
+kind: solution
+cluster: top-filters
+status: draft
+title: Collect countably many stages
+gist: Countably many stages of this directed set have a common later one, so all precisions can be reached at once.
+body: |-
+  *The argument*
+
+  *Step 1.* The net in (a) converges to the least upper bound $s$ of its values. For $\varepsilon>0$ there is a stage $i_0$ with $x_{i_0}>s-\varepsilon$. For $i\ge i_0$ we have $s-\varepsilon<x_{i_0}\le x_i\le s$.
+
+  *Step 2.* The set $I$ is directed. It contains $\varnothing$, inclusion is reflexive and transitive, and $C\cup C'$ is countable if $C$ and $C'$ are.
+
+  *Step 3.* If $(x_C)$ converges to $x$, then $x_C=x$ from some stage on. For each $n\ge1$ there is a stage $C_n$ with $|x_C-x|<\frac1n$ for all countable $C\supseteq C_n$. Let $C_\infty$ be the union of all $C_n$. It is countable, so it is a stage. For $C\supseteq C_\infty$ we have $|x_C-x|<\frac1n$ for all $n\ge1$. Hence $x_C=x$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.top.filters.countable-stages
+requires:
+- atom: top.net.limits
+  capability: apply
+  reason: Take a stage for every precision.
+- atom: top.net.stages
+  capability: apply
+  reason: A union of countably many countable sets is a stage again.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The net in (a) converges to the least upper bound $s$ of its values.
+- id: s2
+  output: The set $I$ is directed.
+- id: s3
+  output: If $(x_C)$ converges to $x$, then $x_C=x$ from some stage on.

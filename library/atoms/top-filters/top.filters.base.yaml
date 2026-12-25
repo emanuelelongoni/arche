@@ -1,0 +1,35 @@
+id: top.filters.base
+kind: definition
+cluster: top-filters
+status: draft
+title: Filter bases and images of filters
+gist: A few sets can describe a filter, and a function carries filters forward.
+body: |-
+  Let $X$ be a set. A *filter base* on $X$ is a nonempty family $\mathcal B$ of nonempty subsets of $X$ such that for all $B,B'\in\mathcal B$ some $B''\in\mathcal B$ lies in $B\cap B'$. The filter that it *generates* consists of all subsets of $X$ that contain a member of $\mathcal B$.
+
+  *What each phrase of calculus says*
+
+  - "Close to $x$": the open sets around $x$ in a topological space. They generate the filter $\mathcal N(x)$ of the neighbourhoods of $x$.
+  - "For $n\to\infty$": the sets $\{N,N+1,\dots\}$ of natural numbers. They generate the filter of all sets of natural numbers with a finite complement.
+  - "For $t\to\infty$": the sets $(r,\infty)$ of real numbers.
+  - "For $t\to x$ with $t\ne x$": the sets $(x-r,x+r)\setminus\{x\}$ of real numbers with $r>0$.
+
+  *Images*
+
+  Let $f:X\to Y$ be a function and $\mathcal F$ a filter on $X$. The *image* $f_*\mathcal F$ is the family of all $V\subseteq Y$ with $f^{-1}(V)\in\mathcal F$. If $\mathcal F$ is one of the filters above and $Y$ is a topological space, then $f_*\mathcal F$ converges to $y$ exactly if $f$ has the limit $y$ in the sense of the phrase. For instance, $a_n\to y$ says that the image of the second filter under $n\mapsto a_n$ converges to $y$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.net.filter
+  capability: read
+  reason: Know filters and proper filters.
+- atom: top.nearness.neighbourhood
+  capability: read
+  reason: The neighbourhoods of a point are the first example.
+parts:
+- id: what-each-phrase-of-calculus-says
+  title: What each phrase of calculus says
+- id: images
+  title: Images

@@ -1,0 +1,28 @@
+id: top.filters.extend
+kind: statement
+cluster: top-filters
+status: draft
+title: Extending a map from a dense part
+gist: A uniformly continuous map into a complete Hausdorff space is known as soon as it is known on a dense subset,
+  and every such map extends.
+body: Let $X$ be a uniform space, $D$ a dense subset of $X$, and $Z$ a complete uniform space that is a Hausdorff
+  space. Let $f:D\to Z$ be uniformly continuous. There is exactly one continuous map $F:X\to Z$ with $F(d)=f(d)$
+  for all $d\in D$. It is uniformly continuous.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.filters.complete
+  capability: read
+  reason: Know complete uniform spaces.
+- atom: top.base.dense
+  capability: read
+  reason: The map is given on a dense subset.
+- atom: top.sep.pairs
+  capability: read
+  reason: Limits in the target must be unique.
+relations:
+- relation: generalises
+  target: top.compact.extension
+  reason: There all spaces are metric spaces.

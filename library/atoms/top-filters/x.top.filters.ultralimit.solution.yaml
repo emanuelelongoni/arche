@@ -1,0 +1,50 @@
+id: x.top.filters.ultralimit.solution
+kind: solution
+cluster: top-filters
+status: draft
+title: Push the ultrafilter to a closed interval
+gist: The image of the ultrafilter in a closed interval converges to one point, and continuous operations respect
+  this.
+body: |-
+  *The answer*
+
+  (c) No. For $0,1,0,1,\dots$ the two limits are different.
+
+  *The argument*
+
+  *Step 1.* There is exactly one $L$. Let all $x_n$ lie in the interval $[-M,M]$. The image of $\mathcal U$ under $n\mapsto x_n$ is an ultrafilter on this compact Hausdorff space. So it converges to exactly one point $L$ of the interval. This says that $\{n:|x_n-L|<\varepsilon\}\in\mathcal U$ for all $\varepsilon>0$. A number outside the interval has a positive distance from it and does not have this property.
+
+  *Step 2.* If $x_n\to x$, then $\lim_{\mathcal U}x_n=x$. For $\varepsilon>0$ the set $\{n:|x_n-x|<\varepsilon\}$ has a finite complement. The complement is not in $\mathcal U$, so the set is.
+
+  *Step 3.* The limit respects sums and products. Let $x_n$ and $y_n$ lie in $[-M,M]$ with the limits $L$ and $L'$. Let $\varepsilon>0$. The set of all $n$ with $|x_n-L|<\varepsilon$ and $|y_n-L'|<\varepsilon$ belongs to $\mathcal U$. For these $n$ we have $|x_n+y_n-L-L'|<2\varepsilon$ and $|x_ny_n-LL'|\le|x_n||y_n-L'|+|L'||x_n-L|\le2M\varepsilon$. Since $\varepsilon$ is arbitrary and larger sets belong to $\mathcal U$ too, $L+L'$ and $LL'$ are the limits.
+
+  *Step 4.* For the sequence $0,1,0,1,\dots$ we have $x_n+x_{n+1}=1$ for all $n$. If both limits were equal to $L$, then $2L=1$ by Step 3. But $x_n^2=x_n$, so $L^2=L$ and $L$ is $0$ or $1$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.top.filters.ultralimit
+requires:
+- atom: top.filters.limit-map
+  capability: apply
+  reason: In a compact Hausdorff space every ultrafilter has exactly one limit, and continuous maps respect it.
+- atom: top.filters.ultra
+  capability: apply
+  reason: The image of an ultrafilter is an ultrafilter.
+- atom: ana.line.heine-borel
+  capability: apply
+  reason: A closed bounded interval is compact.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is exactly one $L$.
+- id: s2
+  output: If $x_n\to x$, then $\lim_{\mathcal U}x_n=x$.
+- id: s3
+  output: The limit respects sums and products.
+- id: s4
+  output: For the sequence $0,1,0,1,\dots$ we have $x_n+x_{n+1}=1$ for all $n$.

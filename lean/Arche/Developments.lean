@@ -5,6 +5,12 @@ import Arche.Developments.AllLampsOn.Claim4
 import Arche.Developments.AllLampsOn.Claim5
 import Arche.Developments.AllLampsOn.Claim6
 import Arche.Developments.AllLampsOn.Claim7
+import Arche.Developments.AllSignsPlus.Claim1
+import Arche.Developments.AllSignsPlus.Claim2
+import Arche.Developments.AllSignsPlus.Claim3
+import Arche.Developments.AllSignsPlus.Claim4
+import Arche.Developments.AllSignsPlus.Claim5
+import Arche.Developments.AllSignsPlus.Claim6
 import Arche.Developments.AlwaysABasis.Claim1
 import Arche.Developments.AlwaysABasis.Claim2
 import Arche.Developments.AlwaysABasis.Claim3

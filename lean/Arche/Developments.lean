@@ -1238,3 +1238,9 @@ import Arche.Developments.ImpossibleBrooch.Claim3
 import Arche.Developments.ImpossibleBrooch.Claim4
 import Arche.Developments.ImpossibleBrooch.Claim5
 import Arche.Developments.ImpossibleBrooch.Claim6
+import Arche.Developments.ThreePentagons.Claim1
+import Arche.Developments.ThreePentagons.Claim2
+import Arche.Developments.ThreePentagons.Claim3
+import Arche.Developments.ThreePentagons.Claim4
+import Arche.Developments.ThreePentagons.Claim5
+import Arche.Developments.ThreePentagons.Claim6

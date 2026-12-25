@@ -1209,3 +1209,151 @@ with Fig("two", 136) as f:
     for p in corner5:
         q = mix((1.88, c), (-.88, p))
         dashed(f, p, q)
+
+
+# ---------------------------------------------------------------- which regular solids are there?
+page("dev.geo.motions.solids.three-pentagons")
+GOLD = (1 + math.sqrt(5)) / 2
+
+
+def view(p, a=24, b=18):
+    """A point of space, seen from the front after a turn by a about the vertical axis and a tilt by b. Depth last."""
+    a, b = math.radians(a), math.radians(b)
+    x, y, z = p
+    x, y = math.cos(a) * x - math.sin(a) * y, math.sin(a) * x + math.cos(a) * y
+    return x, math.cos(b) * z + math.sin(b) * y, math.cos(b) * y - math.sin(b) * z
+
+
+def hull_faces(pts):
+    """The faces of the convex hull of some points: each a list of numbers of points, in order around the face."""
+    sub = lambda p, q: tuple(p[i] - q[i] for i in range(3))
+    x = lambda p, q: (p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0])
+    dot = lambda p, q: sum(s * t for s, t in zip(p, q))
+    faces = {}
+    n = len(pts)
+    for i in range(n):
+        for j in range(n):
+            for k in range(n):
+                if len({i, j, k}) < 3:
+                    continue
+                w = x(sub(pts[j], pts[i]), sub(pts[k], pts[i]))
+                h = [dot(w, sub(p, pts[i])) for p in pts]
+                if max(h) > 1e-9:
+                    continue
+                on = tuple(m for m in range(n) if h[m] > -1e-9)
+                c = tuple(sum(pts[m][t] for m in on) / len(on) for t in range(3))
+                u = sub(pts[on[0]], c); v = x(w, u)
+                size = math.sqrt(dot(u, u) / dot(v, v))
+                faces[on] = (sorted(on, key=lambda m: math.atan2(dot(sub(pts[m], c), v) * size, dot(sub(pts[m], c), u))), w)
+    return list(faces.values())
+
+
+def solid(f, pts, cx, cy, r, a=24, b=18):
+    """A convex solid with all its edges, the hidden ones dashed."""
+    size = max(math.sqrt(sum(t * t for t in p)) for p in pts)
+    see = [view(p, a, b) for p in pts]
+    at = [(cx + r / size * p[0], cy - r / size * p[1]) for p in see]
+    front, back = set(), set()
+    for around, _ in hull_faces(pts):
+        q = [at[m] for m in around]
+        area = sum(s[0] * t[1] - s[1] * t[0] for s, t in zip(q, q[1:] + q[:1]))
+        depth = sum(see[m][2] for m in around)
+        edges = {frozenset(e) for e in zip(around, around[1:] + around[:1])}
+        # the solid contains its middle, so a face is seen exactly if it faces the eye
+        c = [sum(pts[m][t] for m in around) / len(around) for t in range(3)]
+        if normal_depth(pts, around, c, a, b) < 0:
+            front |= edges
+            poly(f, q, "wash")
+        else:
+            back |= edges
+    for e in back - front:
+        dashed(f, *[at[m] for m in e])
+    for e in front:
+        i, j = e
+        f.line(*at[i], *at[j])
+    return at
+
+
+def normal_depth(pts, around, c, a, b):
+    """The depth of the outer normal of a face; negative if the face looks at the eye."""
+    p, q, r = (pts[m] for m in around[:3])
+    u, v = [q[t] - p[t] for t in range(3)], [r[t] - p[t] for t in range(3)]
+    w = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+    if sum(s * t for s, t in zip(w, c)) < 0:
+        w = tuple(-t for t in w)
+    return view(w, a, b)[2]
+
+
+CUBE = [(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+TETRA = [p for p in CUBE if p[0] * p[1] * p[2] == 1]
+OCTA = [(s, 0, 0) for s in (-1, 1)] + [(0, s, 0) for s in (-1, 1)] + [(0, 0, s) for s in (-1, 1)]
+ICOSA = [q for s in (-1, 1) for t in (-1, 1) for q in ((0, s, t * GOLD), (s, t * GOLD, 0), (t * GOLD, 0, s))]
+DODECA = [tuple(sum(ICOSA[m][t] for m in around) / 3 for t in range(3)) for around, _ in hull_faces(ICOSA)]
+assert [len(hull_faces(s)) for s in (TETRA, CUBE, OCTA, ICOSA, DODECA)] == [4, 6, 8, 20, 12]
+
+# Three regular pentagons around a point.
+with Fig("gap", 190) as f:
+    c, side = (128, 100), 58
+    for i in range(3):
+        start = 90 + 18 + 108 * i
+        q, p, way = [c], c, math.radians(start)
+        for _ in range(4):
+            p = (p[0] + side * math.cos(way), p[1] - side * math.sin(way))
+            q.append(p)
+            way += math.radians(72)
+        poly(f, q, "wash"); poly(f, q, "l")
+    f.dot(*c)
+    f.text(128, 36, "36°")
+
+# A square ring.
+with Fig("ring", 150) as f:
+    at = lambda p, z: (128 + 40 * (p[0] - p[1]), 58 + 20 * (p[0] + p[1]) - 40 * z)
+    out, inn = [(-1.3, -1.3), (1.3, -1.3), (1.3, 1.3), (-1.3, 1.3)], [(-.6, -.6), (.6, -.6), (.6, .6), (-.6, .6)]
+    top, hole = [at(p, 0) for p in out], [at(p, 0) for p in inn]
+    low, deep = [at(p, -.7) for p in out], [at(p, -.7) for p in inn]
+    d = lambda q: "M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in q) + "Z"
+    f.path(d(top) + d(hole), "wash", ' fill-rule="evenodd"')
+    for q in ((top[1], top[2], low[2], low[1]), (top[2], top[3], low[3], low[2])):
+        poly(f, q, "wash"); poly(f, q, "l")
+    poly(f, top, "l"); poly(f, hole, "l")
+    if deep[0][1] < hole[2][1]:
+        for i, j in ((1, 2), (3, 2)):              # the two inner walls that one can see
+            e = cross(deep[0], deep[i], hole[i], hole[j])
+            poly(f, (hole[0], hole[i], e, deep[0]), "wash"); poly(f, (hole[0], hole[i], e, deep[0]), "l")
+
+# Twelve corners on three golden rectangles.
+with Fig("gold", 214) as f:
+    see = lambda p: (128 + 52 * view(p, 28, 20)[0], 107 - 52 * view(p, 28, 20)[1])
+    for i in range(12):
+        for j in range(i):
+            if abs(math.dist(ICOSA[i], ICOSA[j]) - 2) < 1e-9:
+                f.line(*see(ICOSA[i]), *see(ICOSA[j]), "h")
+    quarters = []                                  # each rectangle in four parts, so that they can cross
+    for r in range(3):
+        for s in (-1, 1):
+            for t in (-1, 1):
+                q = [(0, 0, 0), (0, s, 0), (0, s, t * GOLD), (0, 0, t * GOLD)]
+                quarters.append([p[-r:] + p[:-r] if r else p for p in q])
+    a, b = math.radians(28), math.radians(20)
+    eye = (-math.cos(b) * math.sin(a), -math.cos(b) * math.cos(a), math.sin(b))
+    side = lambda q: tuple(round(sum(p[i] for p in q) * eye[i], 6) for i in range(3))
+    for q in sorted(quarters, key=lambda q: tuple((s > 0) - (s < 0) for s in side(q))):
+        o, a, b, c = map(see, q)
+        poly(f, (o, a, b, c), "wash")
+        f.line(*o, *a, "h"); f.line(*o, *c, "h")
+        f.line(*a, *b); f.line(*b, *c)
+    rank = lambda q: tuple((s > 0) - (s < 0) for s in side(q))
+    inside = lambda p, q: all((q[i][0] - q[i - 1][0]) * (p[1] - q[i - 1][1]) - (q[i][1] - q[i - 1][1]) * (p[0] - q[i - 1][0]) > 1e-6 for i in range(4))
+    for q in quarters:                             # a corner is hidden if a quarter in front of its own covers it
+        p = see(q[2])
+        covers = [list(map(see, r)) for r in quarters if rank(r) > rank(q)]
+        hidden = any(inside(p, r) or inside(p, r[::-1]) for r in covers)
+        f.dot(*p, "c" if hidden else "a", 3.2)
+
+# The five regular solids.
+with Fig("five", 206) as f:
+    solid(f, TETRA, 44, 56, 46, 20, 14)
+    solid(f, CUBE, 128, 52, 48, 24, 20)
+    solid(f, OCTA, 212, 52, 44, 24, 18)
+    solid(f, ICOSA, 80, 154, 48, 28, 20)
+    solid(f, DODECA, 182, 154, 48, 28, 20)

@@ -9,7 +9,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import proof_queue  # noqa: E402
 
-SIGNS = {"unexplained-exception", "several-cases", "technical-middle", "unrelated-proofs"}
+SIGNS = {
+    "several-cases", "by-contradiction", "tailor-made", "technical-middle",
+    "unexplained-exception", "unrelated-proofs", "towards-a-crown",
+}
 
 
 def atom(name, kind="statement", **fields):

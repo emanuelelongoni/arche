@@ -64,12 +64,12 @@ With the 91 readings, on 160 invented learners of each kind (`node scripts/simul
 | **The edge** | 93% | 72% | 80% | 53% |
 | The edge, as the page does it, with 14 to 16 questions | 94% | 85% | 82% | 58% |
 
-So choosing the questions makes the first proposal fit about twice as often as the same questions for everybody, for both kinds of learner. The edge and the most uncertain reading do equally well for the first kind. For the second the edge is ahead by nine points, which 160 learners suggest and do not prove. With all its questions, the page proposes first a reading for which the learner has everything needed in 94% and 79% of the cases. Some of these the learner has already, and that is why *I know this* stands beside each. These learners are invented, and real ones will do worse.
+So choosing the questions makes the first proposal fit 1.7 to 2.2 times as often as the same questions for everybody. The edge and the most uncertain reading do equally well for the first kind. For the second the edge is ahead by nine points, which 160 learners suggest and do not prove. With all its questions, the page proposes first a reading for which the learner has everything needed in 94% and 79% of the cases. Some of these the learner has already, and that is why *I know this* stands beside each. These learners are invented, and real ones will do worse.
 
 ## What comes next
 
 1. **Use it.** The owner tries it, and says where a proposal or a question was foolish.
-2. **Keep it in the account.** Now it is in one browser. The answers are a list that only grows, so two devices can be joined without loss.
+2. **Keep it in the account.** Done on 24 December 2026: for a reader who is signed in the answers are the same on all devices.
 3. **Two questions with every new reading.** It is now a rule for writers, and the page grows with the plan. Linear algebra and rings follow when they have readings enough. Then one placement crosses subjects: a reader without determinants is sent there first.
 4. **A day.** The desk opens with one reading, what comes back, and a problem, in the proportion the reader likes. This is stage 4 of the strategy.
 5. **Written proofs.** An answer that is only chosen shows little about proving. When the review of written answers is ready, a gap or an error that the reader accepts can already guide what to read. "No fault found" counts for nothing until the reviewer has been measured on answers with known faults.

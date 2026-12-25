@@ -24,6 +24,11 @@ import Arche.Developments.AnyValues.Claim4
 import Arche.Developments.AnyValues.Claim5
 import Arche.Developments.AnyValues.Claim6
 import Arche.Developments.AnyValues.Claim7
+import Arche.Developments.AtMostThree.Claim1
+import Arche.Developments.AtMostThree.Claim2
+import Arche.Developments.AtMostThree.Claim3
+import Arche.Developments.AtMostThree.Claim4
+import Arche.Developments.AtMostThree.Claim5
 import Arche.Developments.BasketsAndPrices.Claim1
 import Arche.Developments.BasketsAndPrices.Claim2
 import Arche.Developments.BasketsAndPrices.Claim3

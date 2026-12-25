@@ -1171,3 +1171,28 @@ if reading("dev.lin.nearest.form.perpendicular-to-itself"):
             f.path("M" + "L".join("{:.1f} {:.1f}".format(*Q(s * x / 20, s * 20 / x)) for x in range(7, 61)), "h")
             f.path("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*Q(-3, -s), *Q(3, s)), "l", ' stroke-dasharray="5 4"')
         f.dot(*Q(0, 0), "a", 4); f.text(*Q(3.0, 1.25), "(3, 1)", size=13); f.text(*Q(3.0, -1.5), "(3, \u22121)", size=13)
+
+if reading("dev.lin.nearest.length.at-most-three"):
+    # v = aw + r with r perpendicular to w.
+    with Fig("rest", 160) as f:
+        O, W, A, V = (30, 128), (232, 128), (150, 128), (150, 34)
+        f.arrow(*O, *W, k="h", cut=(0, 0)); f.arrow(*O, *A, cut=(0, 0)); f.arrow(*O, *V, cut=(0, 0)); f.arrow(*A, *V, cut=(0, 0))
+        f.path(f"M{A[0] - 11} {A[1]}v-11h11", "h")
+        f.text(78, 72, "_v_"); f.text(164, 86, "_r_"); f.text(92, 148, "_aw_"); f.text(228, 148, "_w_")
+
+    # A slanted parallelogram with its diagonals.
+    with Fig("diagonals", 170) as f:
+        a, b, c, d = (34, 138), (166, 138), (222, 30), (90, 30)
+        for p, q in ((a, b), (b, c), (c, d), (d, a)):
+            f.line(*p, *q)
+        f.line(*a, *c, "h"); f.line(*b, *d, "h")
+        f.text(100, 158, "_v_"); f.text(48, 80, "_w_"); f.text(172, 48, "_v_ + _w_", size=14); f.text(118, 124, "_v_ \u2212 _w_", size=14)
+
+    # The unit square, measured by the larger coordinate.
+    with Fig("square", 150) as f:
+        x, y, u = 74, 124, 100
+        for p, q in (((x, y), (x + u, y)), ((x + u, y), (x + u, y - u)), ((x + u, y - u), (x, y - u)), ((x, y - u), (x, y))):
+            f.line(*p, *q)
+        f.line(x, y, x + u, y - u, "h"); f.line(x + u, y, x, y - u, "h")
+        f.text(x + u / 2, y + 18, "1", size=13); f.text(x + u + 11, y - u / 2 + 4, "1", size=13)
+        f.text(x + 36, y - 20, "1", size=13); f.text(x + 64, y - 20, "1", size=13)

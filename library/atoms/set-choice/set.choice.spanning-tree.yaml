@@ -1,0 +1,23 @@
+id: set.choice.spanning-tree
+kind: statement
+cluster: set-choice
+status: draft
+title: Spanning trees and the axiom of choice
+gist: That every connected graph has a spanning tree is another form of the axiom of choice.
+body: |-
+  In this statement a graph may have infinitely many vertices. Walks, paths and cycles are still finite. The following two statements are equivalent, and this is proved without the axiom of choice.
+
+  (a) The axiom of choice.
+
+  (b) Every connected graph with at least one vertex has a spanning tree, that is, a connected graph without cycles that has the same vertices and some of the edges.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Paths, cycles, trees and connected graphs, there for finitely many vertices.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: One of the two statements.

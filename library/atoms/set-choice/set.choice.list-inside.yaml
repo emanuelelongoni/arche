@@ -1,0 +1,19 @@
+id: set.choice.list-inside
+kind: statement
+cluster: set-choice
+status: draft
+title: A list inside every infinite set
+gist: Countable choice is enough to find infinitely many different elements in a row.
+body: Assume the axiom of countable choice, and no other form of choice. Then for every infinite set $X$ there is
+  an injective map $\mathbb N\to X$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.dependent
+  capability: read
+  reason: Countable choice.
+- atom: set.size.countable-subset
+  capability: compare
+  reason: There the full axiom of choice is used.

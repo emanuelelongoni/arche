@@ -1535,7 +1535,7 @@ with Fig("rays", 172) as f:
 # The box with the two edges.
 with Fig("edges", 128) as f:
     f.box(66, 24, 124, 72, "h", r=0)
-    f.arrow(66, 96, 190, 96, cut=(4, 4)); f.arrow(190, 96, 190, 24, "x", cut=(4, 4))
+    f.arrow(66, 96, 190, 96, cut=(4, 4)); f.arrow(190, 96, 190, 24, cut=(4, 4))
     f.dot(66, 96, "a", 3); f.dot(190, 96, "a", 3); f.dot(190, 24, "a", 3)
     f.text(60, 116, "(_a_, _b_)", "middle", 12); f.text(128, 112, "_h_", "middle", 12); f.text(200, 64, "_k_", "start", 12)
     f.text(182, 16, "(_a_ + _h_, _b_ + _k_)", "middle", 12)

@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* The numbers of [[geo.circles.closing-number]] are $g=\frac{225+1-16}{30}=7$ and $g=\frac{100+9-9}{60}=\frac53$. We have $7=1+2\tan^2\frac\pi3$ and $\frac53=1+2\tan^2\frac\pi6$. So the rings have three and six beads and go round once.
 
-  *Step 2.* If a ring with $n$ beads closes after one round, then $\cos\frac{2\pi}n=\frac{3-g}{1+g}$. By [[geo.circles.closing-number]] $n\ge3$ and $\tan^2\frac\pi n=\frac{g-1}2$. Now use $\cos2\alpha=\frac{1-\tan^2\alpha}{1+\tan^2\alpha}$.
+  *Step 2.* If there is a ring with $n$ beads, then $\cos\frac{2\pi}n=\frac{3-g}{1+g}$. Give the two circles one centre by an inversion. Then the angles from bead to bead are equal, and they add up to one full turn, because no two beads overlap. This is the case $q=1$ of [[geo.circles.closing-number]], so $n\ge3$ and $\tan^2\frac\pi n=\frac{g-1}2$. Now use $\cos2\alpha=\frac{1-\tan^2\alpha}{1+\tan^2\alpha}$.
 
   *Step 3.* So $n$ is $3$, $4$ or $6$. If the radii and the distance are rational, then so are $g$ and $c=2\cos\frac{2\pi}n$. Let $\kappa=e^{2\pi i/n}$. The smallest exponent with $\kappa^m=1$ is $n$, and $\kappa+\frac1\kappa=c$ is rational. The third step of [[geo.circles.period.proof]] uses nothing else, and it shows that $n$ is $1$, $2$, $3$, $4$ or $6$. Since $n\ge3$, it is $3$, $4$ or $6$. $\blacksquare$
 source:
@@ -39,7 +39,7 @@ steps:
   output: The numbers of [[geo.circles.closing-number]] are $g=\frac{225+1-16}{30}=7$ and $g=\frac{100+9-9}{60}=\frac53$.
   title: The examples
 - id: s2
-  output: If a ring with $n$ beads closes after one round, then $\cos\frac{2\pi}n=\frac{3-g}{1+g}$.
+  output: If there is a ring with $n$ beads, then $\cos\frac{2\pi}n=\frac{3-g}{1+g}$.
   title: The cosine
   after:
   - s1
@@ -48,3 +48,11 @@ steps:
   title: Rational cosines
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Circles/WholeRings.lean
+  declaration: Arche.Lessons.Next.N10Circles.WholeRings.whole_rings
+  scope: 'Both parts. That a chain closes after one round with n beads is formalised as: B_n = B_0 and the open
+    discs of B_0, ..., B_{n-1} are pairwise disjoint; it is proved that this is the case q = 1 of geo.circles.closing-number
+    with n at least 3. In (a) every chain closes in one round with three and with six beads, and B_n = B_0 holds
+    exactly for the multiples of 3 and of 6. Part (b) follows Steps 2 and 3 of the prose, with the cosine formula
+    and the polynomials T_m of geo.circles.period.proof, whose argument is carried out here again.'

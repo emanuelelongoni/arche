@@ -16,7 +16,7 @@ body: |-
   $$|f(z)-\gamma|^2=|\alpha|^2+|\beta|^2+2\operatorname{Re}(\alpha\bar\beta z^2)$$
   does not depend on $z$. But $\operatorname{Re}(\alpha\bar\beta z^2)$ takes the values $|\alpha\beta|$ and $-|\alpha\beta|$. So $\alpha\beta=0$. Since $f$ is a bijection, not both are $0$. So $f(z)=\alpha z+\gamma$ or $f(z)=\beta\bar z+\gamma$. This proves (a).
 
-  *Step 4.* Part (b) holds. The map $e=f^{-1}\circ f'$ has the property too and fixes the three points, and so does $e\circ s_K$. By (a) each of the two is fractional linear or fractional linear after conjugation. Since $s_K$ is conjugation followed by a fractional linear map, exactly one of the two is fractional linear. With three fixed points it is the identity. So $e$ is the identity or $e=s_K$.
+  *Step 4.* Part (b) holds. By (a) $f^{-1}$ is fractional linear, or conjugation before or after a fractional linear map, so it has the property too. So $e=f^{-1}\circ f'$ has it, and $e$ fixes the three points, and so does $e\circ s_K$. By (a) each of the two is fractional linear or fractional linear after conjugation. Since $s_K$ is conjugation followed by a fractional linear map, exactly one of the two is fractional linear. With three fixed points it is the identity. So $e$ is the identity or $e=s_K$.
 
   *Step 5.* Part (c) holds. By [[geo.inversion.circles]] products of inversions have the property. Conversely conjugation is an inversion, so by (a) it is enough to write every fractional linear map as a product of inversions. Shifts, turns about $0$ and stretchings $z\mapsto tz$ with $t>0$ are products of two inversions: use two parallel lines, two lines through $0$, or the circles around $0$ with the radii $1$ and $\sqrt t$. So $z\mapsto az+b$ is a product of inversions. And $\frac1z$ is the inversion in the unit circle followed by conjugation. Every fractional linear map is $z\mapsto az+b$ or, for $c\ne0$,
   $$\frac{az+b}{cz+d}=\frac ac+\frac{bc-ad}{c}\cdot\frac1{cz+d},$$
@@ -67,3 +67,14 @@ steps:
   title: Products of inversions
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Next/N10Circles/CircleMaps.lean
+  declaration: Arche.Lessons.Next.N10Circles.CircleMaps.circle_maps
+  scope: 'All three parts, on the one-point compactification of the complex plane, with a fractional linear map
+    given as the action of an invertible 2 x 2 matrix. The five steps of the prose: infinity is moved home, the
+    finite part is affine over the real numbers by the certified geo.affine.lines, the unit circle shows that alpha
+    or beta is 0, three points, and the products of two inversions for shifts, turns and stretchings. That exactly
+    one generalised circle passes through three points is proved too. Where the prose says that the inverse of f
+    followed by f'' has the property, the Lean proof takes from part (a) for f and f'' that it is fractional linear,
+    or so after conjugation; and it uses that at least one of e and e after s_K is fractional linear, not that exactly
+    one is. The empty product is the identity.'

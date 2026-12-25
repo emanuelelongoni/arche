@@ -1,0 +1,316 @@
+owner: dev.geo.projective.order.one-picture-in-common
+piles:
+- name: count
+  title: Counting a plane
+  show: 2
+  place: after the statement on the order
+  note: '*Everything hangs on one number.* Find $n$ first, from whatever is given. A line has one point more than $n$, and
+    this one is easy to forget.'
+  items:
+  - id: dev.geo.projective.order.one-picture-in-common/ten-pictures
+    marks: {purpose: count-a-finite-plane, capability: apply, about: [geo.projective.order], needs: [], world: cards, load: 1,
+      belief: The number of cards is the square of the number of pictures on each.}
+    form: numbers
+    question: A deck of cards is made so that any two cards have exactly one picture in common, any two pictures are together
+      on exactly one card, and there are four pictures, no three of them on one card. Every card shows $10$ pictures. How
+      many cards are there, and on how many cards is each picture?
+    rows:
+    - number of cards
+    - cards with a given picture
+    answer:
+    - 91
+    - 10
+    explanation: Take a picture $p$ and a card $c$ without it. Among the cards through two of the four pictures there is
+      one. Each card with $p$ shares exactly one picture with $c$, and each picture of $c$ gives one card. So $p$ is on
+      $10$ cards. Each of these has $9$ other pictures, and every other picture is on exactly one of them. So there are
+      $1 + 10 \cdot 9 = 91$ pictures. As every card has $10$ pictures and every picture is on $10$ cards, there are as many
+      cards.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePicture.lean
+      declaration: Arche.Drills.Items.OnePicture.ten_pictures
+      scope: In every deck with the rules of the drill and 10 pictures on each card there are 91 cards and every picture
+        is on 10 cards; that the deck is finite is not assumed. The bijection between the cards with a picture and the pictures
+        of a card without it, and the 91 pictures, are proved too, and there is such a deck.
+  - id: dev.geo.projective.order.one-picture-in-common/impossible-numbers
+    marks: {purpose: count-a-finite-plane, capability: recognise, about: [geo.projective.order], needs: [], world: plane,
+      load: 2, belief: Every odd number is possible.}
+    form: choice
+    many: true
+    question: A projective plane consists of points and lines such that two points have exactly one line, two lines have
+      exactly one point, and there are four points, no three on a line. Suppose that it has only finitely many points. Which
+      of these numbers cannot be the number of its points, already because of the way in which the points are counted along
+      the lines?
+    options:
+    - $21$
+    - $50$
+    - $73$
+    - $100$
+    - $91$
+    notes:
+    - ''
+    - Is $n^2 + n + 1$ ever even?
+    - ''
+    - Is $n^2 + n + 1$ ever even?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The number of points is $n^2 + n + 1$ with $n + 1$ points on each line. For $n = 2, 3, 4, \dots$ this formula
+      has the values $7, 13, 21, 31, 43, 57, 73, 91, 111, \dots$, always an odd number. (Not each of them belongs to a plane.)
+      The numbers $50$ and $100$ are not among them. The numbers $21$, $73$ and $91$ belong to $n = 4$, $8$ and $9$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePicture.lean
+      declaration: Arche.Drills.Items.OnePicture.impossible_numbers
+      scope: A projective plane with finitely many points has n² + n + 1 points with n + 1 on each line, and this number
+        is odd, so 50 and 100 are impossible. Planes with 21, 73 and 91 points exist, so that no reason at all excludes
+        these numbers.
+- name: tables
+  title: Squares and cards
+  show: 3
+  place: after the paragraph on the thirty-six officers
+  note: '*Solve for the place.* Two entries are two equations for the row and the column. When you divide by a number, ask
+    whether this is allowed with the remainders at hand.'
+  items:
+  - id: dev.geo.projective.order.one-picture-in-common/find-the-place
+    marks: {purpose: use-orthogonal-squares, capability: apply, about: [comb.designs.latin], needs: [], world: remainders,
+      load: 1, belief: Two tables can have the same pair at several places.}
+    form: numbers
+    question: Two tables with $7$ rows and $7$ columns, numbered from $0$ to $6$, have in the row $x$ and the column $y$
+      the remainders of $2x + y$ and of $3x + y$ after division by $7$. At exactly one place the first table has the entry
+      $1$ and the second the entry $4$. Which row and which column is it?
+    rows:
+    - row $x$
+    - column $y$
+    answer:
+    - 3
+    - 2
+    explanation: 'The difference of the two entries leaves the same remainder as $x$ after division by $7$. Here it is $4
+      - 1 = 3$, so $x = 3$. Then $y$ has the same remainder as $1 - 2 \cdot 3 = -5$, that is $2$. Test: $6 + 2 = 8$ leaves
+      $1$, and $9 + 2 = 11$ leaves $4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePicture.lean
+      declaration: Arche.Drills.Items.OnePicture.find_the_place
+      scope: The two entries 1 and 4 stand together at the row 3 and the column 2 and at no other place. The difference
+        of the entries leaves the remainder of x, and every pair of entries stands at exactly one place.
+  - id: dev.geo.projective.order.one-picture-in-common/which-are-latin
+    marks: {purpose: use-orthogonal-squares, capability: recognise, about: [comb.designs.latin], needs: [], world: remainders,
+      load: 2, belief: The table is a Latin square only if n is a prime number.}
+    form: choice
+    many: true
+    question: A table with $n$ rows and $n$ columns, numbered from $0$ to $n - 1$, has in the row $x$ and the column $y$
+      the remainder of $mx + y$ after division by $n$. It is called a Latin square if every remainder occurs once in each
+      row and once in each column. For which numbers is it one?
+    options:
+    - $n = 6,\ m = 5$
+    - $n = 6,\ m = 2$
+    - $n = 9,\ m = 3$
+    - $n = 9,\ m = 4$
+    - $n = 8,\ m = 3$
+    notes:
+    - ''
+    - What stands in the column $y = 0$?
+    - What stands in the column $y = 0$?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: In a row $y$ runs through all remainders, and so does $mx + y$. In a column two entries are equal exactly
+      if $n$ divides $m(x - x')$. If $m$ and $n$ have no common divisor except $1$, then $n$ divides $x - x'$. As $x$ and
+      $x'$ lie between $0$ and $n - 1$, the rows are the same. So the $n$ entries are different, and every remainder occurs
+      once. If they have a common divisor $d > 1$, then the rows $0$ and $\frac nd$ give the same entry.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePicture.lean
+      declaration: Arche.Drills.Items.OnePicture.which_are_latin
+      scope: Each of the five tables is decided. For every n > 0 and every m the table is a Latin square exactly if m and
+        n have no common divisor except 1, and for a common divisor d > 1 the rows 0 and n/d are equal.
+  - id: dev.geo.projective.order.one-picture-in-common/from-squares-to-cards
+    marks: {purpose: use-orthogonal-squares, capability: apply, about: [comb.designs.latin], needs: [], world: cards, load: 2,
+      belief: Each square gives one card.}
+    form: numbers
+    question: In a Latin square every entry occurs once in each row and once in each column. There are four Latin squares
+      with $5$ rows and $5$ columns and the entries $0$ to $4$ such that, if one lays any two of them on each other, every
+      pair of entries occurs exactly once. The $25$ places are pictures, and a card shows the places of a row, of a column,
+      or of one entry in one of the squares. Then each of the classes of cards that have nothing in common gets a new picture,
+      printed on all its cards, and one more card shows all new pictures. How many cards are there, and how many pictures
+      does each show?
+    rows:
+    - cards
+    - pictures on each card
+    answer:
+    - 31
+    - 6
+    explanation: There are $2 + 4 = 6$ classes of $5$ cards, so $30$ cards, and the last one with the $6$ new pictures.
+      Each of the $30$ cards shows $5$ places and one new picture. This is a projective plane with $6$ points on each line,
+      and it has $25 + 5 + 1 = 31$ of them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePicture.lean
+      declaration: Arche.Drills.Items.OnePicture.from_squares_to_cards
+      scope: For any four Latin squares with 5 rows and columns, any two of them orthogonal, the finished deck has 31 cards
+        with 6 pictures each, and it is a projective plane with 31 pictures. The six classes of five cards with nothing
+        in common are proved, and that there are four such squares.
+- name: exclude
+  title: What the squares forbid
+  show: 3
+  place: after the paragraph on the order ten
+  note: '*Two questions in a row.* First the remainder after division by $4$: does the theorem say anything? Only then look
+    for the two squares, and do not forget that $0$ is a square.'
+  items:
+  - id: dev.geo.projective.order.one-picture-in-common/which-are-excluded
+    marks: {purpose: use-the-theorem-on-orders, capability: apply, about: [geo.projective.bruck-ryser], needs: [], world: plane,
+      load: 1, belief: 'If n is no sum of two squares, there is no plane.'}
+    form: choice
+    many: true
+    question: 'The theorem of Bruck and Ryser says: if there is a projective plane with $n + 1$ points on each line, and
+      $n$ leaves the remainder $1$ or $2$ after division by $4$, then $n$ is a sum of two squares of whole numbers. For
+      which of these $n$ does it show that there is no plane?'
+    options:
+    - $25$
+    - $12$
+    - $14$
+    - $18$
+    - $21$
+    notes:
+    - Is $25$ a sum of two squares, if $0$ is allowed?
+    - Which remainder does $12$ leave after division by $4$?
+    - ''
+    - Is $18$ a sum of two squares?
+    - ''
+    answer:
+    - 2
+    - 4
+    explanation: The numbers $14$ and $21$ leave the remainders $2$ and $1$ and are not sums of two squares. We have $25
+      = 25 + 0$ and $18 = 9 + 9$, so the condition is satisfied, and the theorem says nothing. The number $12$ leaves the
+      remainder $0$, and the theorem does not speak of it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePicture.lean
+      declaration: Arche.Drills.Items.OnePicture.which_are_excluded
+      scope: 'The theorem of Bruck and Ryser is proved as the drill quotes it, and each of the five numbers is decided:
+        14 and 21 satisfy its hypothesis on the remainder and are not sums of two squares, 25 and 18 are such sums, and
+        12 leaves the remainder 0. So there is no plane for n = 14 and n = 21.'
+  - id: dev.geo.projective.order.one-picture-in-common/two-pictures-count
+    marks: {purpose: add-squares-along-lines, capability: apply, about: [geo.projective.bruck-ryser], needs: [], world: plane,
+      load: 2, belief: One can add the squares of the numbers directly.}
+    form: numbers
+    question: In a projective plane with $13$ points and $13$ lines every line has $4$ points and every point is on $4$
+      lines. Any two points are on exactly one line. A point $p$ gets the number $2$, another point $q$ gets the number
+      $1$, and all others get $0$. On each line add up the numbers of its points. What is the sum of the squares of these
+      $13$ sums?
+    rows:
+    - sum of the squares
+    answer:
+    - 24
+    explanation: 'One line contains $p$ and $q$ and has the sum $3$. Three more lines contain $p$ and have the sum $2$,
+      and three more contain $q$ and have the sum $1$. The others have the sum $0$. This gives $9 + 3 \cdot 4 + 3 \cdot
+      1 = 24$. In a plane with $n + 1$ points on each line the result is $n$ times the sum of the squares of the numbers,
+      plus the square of their sum: $3 \cdot (4 + 1) + 3^2 = 24$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePicture.lean
+      declaration: Arche.Drills.Items.OnePicture.two_pictures_count
+      scope: In every projective plane with 13 points the sum of the squares is 24, with one line of sum 3, three of sum
+        2, three of sum 1 and six of sum 0. The general formula is proved for every plane with n + 1 points on each line
+        and all whole numbers, and there is a plane with 13 points.
+  - id: dev.geo.projective.order.one-picture-in-common/what-does-it-say
+    marks: {purpose: use-the-theorem-on-orders, capability: recognise, about: [geo.projective.bruck-ryser], needs: [], world: plane,
+      load: 2, belief: 'If n is a sum of two squares, there is a plane.'}
+    form: choice
+    question: 'The theorem of Bruck and Ryser says: if there is a projective plane with $n + 1$ points on each line, and
+      $n$ leaves the remainder $1$ or $2$ after division by $4$, then $n$ is a sum of two squares of whole numbers. What
+      follows from this theorem for $n = 26 = 25 + 1$?'
+    options:
+    - There is a plane with $27$ points on each line
+    - There is no plane with $27$ points on each line
+    - Nothing on whether there is such a plane
+    notes:
+    - In which direction does the theorem go?
+    - Which condition would have to fail?
+    - ''
+    answer: 2
+    explanation: The theorem gives a condition that every plane with $n + 1$ points on each line must satisfy. For $n =
+      26$ it is satisfied. That does not make a plane. The number $26$ is not a power of a prime, so no field helps either.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePicture.lean
+      declaration: Arche.Drills.Items.OnePicture.what_does_it_say
+      scope: For n = 26 the condition of the theorem is satisfied, and the statement of the theorem is compatible with a
+        plane with 27 points on each line and also with none, so neither follows from it. No field has 26 elements, and
+        no plane over a field has 27 points on each line. Whether there is any plane with 27 points on each line is not
+        decided.
+- name: numbers
+  title: With and without numbers
+  show: 2
+  place: after the table of orders
+  note: '*Separate what is counted from what is drawn.* Some statements follow from the rules on points and lines alone,
+    whatever the plane. Others need the figures of Desargues. Decide first to which kind a statement belongs.'
+  items:
+  - id: dev.geo.projective.order.one-picture-in-common/eighty-one-points
+    marks: {purpose: decide-whether-there-are-coordinates, capability: recognise, about: [geo.coordinates.theorem], needs: [],
+      world: plane, load: 2, belief: 'As 9 is a power of a prime, the plane comes from a field.'}
+    form: choice
+    many: true
+    question: An affine plane, given only by its points and lines, has $81$ points. (Two points are on exactly one line,
+      through a point outside a line there is exactly one parallel to it, and there are three points that are not on one
+      line.) What follows from this alone?
+    options:
+    - Every line has $9$ points
+    - The points can be named by pairs of elements of a field $K$, so that the lines are the sets $p + Kv$ with $v \neq
+      0$
+    - The theorem of Desargues holds
+    - If the theorem of Desargues holds, then the points can be named by pairs of elements of a field $K$ with $9$ elements,
+      so that the lines are the sets $p + Kv$ with $v \neq 0$
+    notes:
+    - ''
+    - Is there only one plane with $81$ points?
+    - Does it follow from the rules on points and lines?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: If each line has $n$ points, there are $n^2$ points, so $n = 9$. If the theorem of Desargues holds, the
+      plane has coordinates in a division ring with $9$ elements, and a finite division ring is a field. But there are affine
+      planes with $81$ points in which the theorem is false. They have no coordinates in a division ring.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePicture.lean
+      declaration: Arche.Drills.Items.OnePicture.eighty_one_points
+      scope: In every affine plane with 81 points each line has 9 points, and if the theorem of Desargues holds, there are
+        names from a field with 9 elements. A plane with 81 points is given in which the theorem of Desargues fails and
+        which has no names from any field or division ring. The theorem of Desargues is taken as both affine forms, with
+        three parallel lines and with three lines through a point.
+  - id: dev.geo.projective.order.one-picture-in-common/a-deck-without-numbers
+    marks: {purpose: decide-whether-there-are-coordinates, capability: apply, about: [geo.coordinates.theorem], needs: [],
+      world: plane, load: 2, belief: Every finite plane comes from a field.}
+    form: choice
+    question: Somebody shows you a finite projective plane with $n + 1$ points on each line, where $n$ is not a power of
+      a prime. (Nobody has ever seen one. In a projective plane two points are on exactly one line, two lines have exactly
+      one point in common, and there are four points, no three on a line.) What could you say about it at once?
+    options:
+    - Two of its lines do not meet
+    - In some figure of Desargues in it the three points in which corresponding sides meet are not on one line
+    - It does not have $n^2 + n + 1$ points
+    notes:
+    - What is a projective plane?
+    - ''
+    - Does one need coordinates to count the points?
+    answer: 1
+    explanation: If the theorem of Desargues held in the plane that is left when a line is taken away, this plane would
+      have coordinates in a finite division ring. This is a field, and it would have $n$ elements, so $n$ would be a power
+      of a prime. So the theorem fails in the plane that is left. Sides that are parallel there meet on the line that was
+      taken away, so a figure fails in the whole plane, too. The rules on points and lines are true in it, as in every projective
+      plane. And that there are $n^2 + n + 1$ points follows from these rules alone.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OnePicture.lean
+      declaration: Arche.Drills.Items.OnePicture.a_deck_without_numbers
+      scope: For every finite projective plane with n + 1 points on each line, where n is not a power of a prime, some figure
+        of Desargues does not close, any two lines meet, and there are n² + n + 1 points. The argument with the affine plane
+        that is left when a line is taken away is proved too. That nobody has found a finite plane whose n is not a power
+        of a prime is cited, not proved.

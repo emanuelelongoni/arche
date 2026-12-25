@@ -1155,3 +1155,9 @@ import Arche.Developments.HalfOfGlass.Claim5
 import Arche.Developments.HalfOfGlass.Claim6
 import Arche.Developments.HalfOfGlass.Claim7
 import Arche.Developments.HalfOfGlass.Claim8
+import Arche.Developments.OnePicture.Claim1
+import Arche.Developments.OnePicture.Claim2
+import Arche.Developments.OnePicture.Claim3
+import Arche.Developments.OnePicture.Claim4
+import Arche.Developments.OnePicture.Claim5
+import Arche.Developments.OnePicture.Claim6

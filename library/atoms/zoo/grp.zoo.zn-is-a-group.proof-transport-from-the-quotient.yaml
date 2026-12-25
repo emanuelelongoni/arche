@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof B that $\mathbb{Z}/n$ is a group: it is the quotient $\mathbb{Z}/n\mathbb{Z}$ in other clothes.**
+  **Proof that $\mathbb{Z}/n$ is a group: it is the quotient $\mathbb{Z}/n\mathbb{Z}$ in other clothes.**
 
   *Idea.* The quotient group $\mathbb{Z}/n\mathbb{Z}$ is already known to be a group. Each of its cosets contains exactly one of $0, \dots, n - 1$, and the operation on $\lbrace 0, \dots, n - 1 \rbrace$ is the coset operation read through that choice.
 
@@ -15,7 +15,7 @@ body: |-
 
   $$\rho(r_n(a + b)) = (a + b) + n\mathbb{Z} = \rho(a) + \rho(b).$$
 
-  So the operation $a + b := r_n(a + b)$ is exactly the operation obtained by carrying the group structure of $\mathbb{Z}/n\mathbb{Z}$ back along the bijection $\rho$: the "sum" of $a$ and $b$ is $\rho^{-1}(\rho(a) + \rho(b))$. A set with an operation that a bijection carries onto a group is itself a group, with identity, inverses and associativity carried back along the bijection; commutativity is carried back in the same way, and $\mathbb{Z}/n\mathbb{Z}$ is abelian because $(a + b) + n\mathbb{Z} = (b + a) + n\mathbb{Z}$, a quotient of the abelian group $\mathbb{Z}$. So $\mathbb{Z}/n$ is an abelian group and $\rho$ is an isomorphism. Its identity is $\rho^{-1}(n\mathbb{Z}) = 0$; the inverse of $k$ is $\rho^{-1}(-k + n\mathbb{Z})$, which is $0$ for $k = 0$ and $n - k$ for $1 \le k \le n - 1$, since $-k$ and $n - k$ differ by $n$. Composing the quotient map $\mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$ with $\rho^{-1}$ gives $\pi$, a surjective homomorphism with kernel $n\mathbb{Z}$, which is part 2; part 3 follows from part 2 as in Step 5 of Proof A. $\blacksquare$
+  So the operation $a + b := r_n(a + b)$ is exactly the operation obtained by carrying the group structure of $\mathbb{Z}/n\mathbb{Z}$ back along the bijection $\rho$: the "sum" of $a$ and $b$ is $\rho^{-1}(\rho(a) + \rho(b))$. A set with an operation that a bijection carries onto a group is itself a group, with identity, inverses and associativity carried back along the bijection; commutativity is carried back in the same way, and $\mathbb{Z}/n\mathbb{Z}$ is abelian because $(a + b) + n\mathbb{Z} = (b + a) + n\mathbb{Z}$, a quotient of the abelian group $\mathbb{Z}$. So $\mathbb{Z}/n$ is an abelian group and $\rho$ is an isomorphism. Its identity is $\rho^{-1}(n\mathbb{Z}) = 0$; the inverse of $k$ is $\rho^{-1}(-k + n\mathbb{Z})$, which is $0$ for $k = 0$ and $n - k$ for $1 \le k \le n - 1$, since $-k$ and $n - k$ differ by $n$. Composing the quotient map $\mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$ with $\rho^{-1}$ gives $\pi$, a surjective homomorphism with kernel $n\mathbb{Z}$, which is part 2; part 3 follows from part 2 as in Step 5 of the transport proof. $\blacksquare$
 source:
   path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
   first: 243

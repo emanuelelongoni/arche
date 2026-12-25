@@ -1,0 +1,103 @@
+id: grp.permutations.products-of-two-conjugate-involutions.proof-draw-two-matchings
+kind: proof
+cluster: permutations
+status: draft
+title: Draw the two involutions as edges of two colours
+gist: Two involutions drawn on the same points form paths and closed cycles, and the lengths of these give the order
+  of the product.
+body: |-
+  *The idea*
+
+  An element of order $2$ pairs some of the points. Draw the pairs of $x$ as red edges and the pairs of $y$ as blue edges. At each point there is at most one edge of each colour, so the drawing consists of paths and closed cycles in which the colours alternate. A long path or a long cycle makes the order of $xy$ large. So the question is how much room there is on $n$ points.
+
+  *The argument*
+
+  Permutations are composed from right to left: $xy$ means first $y$, then $x$.
+
+  *Step 1.* On a path with $m$ points $xy$ is one cycle of length $m$, and on a closed cycle with $2m$ points it is two cycles of length $m$. Here a point without edges is a path with one point, and two points joined by a red and a blue edge are a closed cycle with two points.
+
+  Take the closed cycle first. Each point has one red and one blue edge, and $xy$ goes along the blue edge and then along the red one. So $xy$ moves each point two places along the cycle, and it keeps going in the same direction. A neighbour starts with the blue edge on its other side, so it goes round in the opposite direction. The $2m$ points fall into two cycles of length $m$, each with every second point.
+
+  Now let $v_1, \dots, v_m$ be a path. Write its points round a circle with $2m$ places, first forwards and then backwards: $v_1, \dots, v_m, v_m, \dots, v_1$. Each point stands on two places, the places $i$ and $2m+1-i$, and one of these numbers is odd and the other even. Where the path ends, the missing edge joins the two places of the same point, which says that the point stays where it is. With these edges added the colours alternate round the circle. As before, two steps move the odd places two places on, all in one direction. So the $m$ odd places form one cycle, and each point of the path stands on exactly one of them.
+
+  *Step 2.* Part (a) holds. Two transpositions give two edges. They can be equal, which gives $xy = e$. They can have no point in common, which gives two paths with two points and the order $2$. Or they share one point, which gives a path with three points and the order $3$. The last case needs three points and is possible as soon as $n \ge 3$.
+
+  *Step 3.* If $k \ge 2$ and $n \ge 2k+1$, there are $x, y \in T_k$ such that $xy$ has order $5$. Draw a path with five points,
+
+  $$x = (1\,2)(3\,4) \cdots, \qquad y = (2\,3)(4\,5) \cdots ,$$
+
+  and give $x$ and $y$ the same $k-2$ further pairs, on $2k-4$ other points. This uses $5 + (2k-4) = 2k+1$ points. On the common pairs $xy$ does nothing, and on the path it is a cycle of length $5$ by Step 1.
+
+  *Step 4.* If $n = 2k$ and $k \ge 4$, there are $x, y \in T_k$ such that $xy$ has order $4$. No point is free now, so only closed cycles are possible. Draw one with eight points,
+
+  $$x = (1\,2)(3\,4)(5\,6)(7\,8) \cdots, \qquad y = (2\,3)(4\,5)(6\,7)(8\,1) \cdots ,$$
+
+  and give $x$ and $y$ the same pairs on the other $2k-8$ points. By Step 1 the product is two cycles of length $4$. With $2k \le n$, Steps 3 and 4 cover every pair with $k \ge 2$ except $n = 2k$ with $k = 2$ or $k = 3$. This is part (b).
+
+  *Step 5.* Part (c) holds. In both cases $n = 2k$, so the drawing consists of closed cycles with an even number of points. On four points these are two cycles with two points, or one with four. By Step 1 the orders are $1$ and $2$. On six points the numbers of points are $2, 2, 2$ or $2, 4$ or $6$. The orders are $1$, $2$ and $3$, and each drawing is possible. $\blacksquare$
+
+  *Remarks*
+
+  The number $6$ is seen here and not computed. A closed cycle that gives the order $4$ needs eight points, and six points without a free one have no room for it.
+
+  Step 1 describes any two permutations $x$ and $y$ with $x^2 = y^2 = e$, also when they pair different numbers of points.
+source:
+  path: docs/proposals/illuminating-proofs/README.md
+  original: true
+references: []
+proves: grp.permutations.products-of-two-conjugate-involutions
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Read the product from the drawing
+  output: On a path with $m$ points $xy$ is one cycle of length $m$, and on a closed cycle with $2m$ points it is
+    two cycles of length $m$.
+- id: s2
+  title: Two transpositions
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: A free point gives a path with five points
+  output: If $k \ge 2$ and $n \ge 2k+1$, there are $x, y \in T_k$ such that $xy$ has order $5$.
+  after:
+  - s1
+- id: s4
+  title: Eight points give a cycle
+  output: If $n = 2k$ and $k \ge 4$, there are $x, y \in T_k$ such that $xy$ has order $4$.
+  after:
+  - s1
+- id: s5
+  title: Four points and six points
+  output: Part (c) holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $(n, k)$ is neither $(4, 2)$ nor $(6, 3)$ in part (b)
+  used_in:
+  - s4
+  note: With no free point, a closed cycle with eight points is needed.
+- hypothesis: $k \ge 2$ in part (b)
+  used_in:
+  - s3
+  - s4
+  note: With one pair in each involution a path has at most three points.
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of the product is the least common multiple of the lengths found in the drawing.
+lean:
+  path: lean/Arche/Lessons/Permutations/ProductsOfInvolutions.lean
+  declaration: Arche.Lessons.Permutations.ProductsOfInvolutions.productsOfTwoConjugateInvolutions
+  scope: The route of the prose. Step 1 is proved for any two permutations with square the identity and any length
+    (path, closedCycle), the path by writing it forwards and backwards round a circle; the theorem drawing shows,
+    on finitely many points, that each point lies on a path or a closed cycle. Steps 2 to 5 read the orders from
+    it, for the path with five points and the closed cycles with four, six and eight; the common pairs are added
+    for general k and n. Finite checks by decide only confirm that the explicit pairs of involutions have the edges
+    and the types stated, not the orders of their products.

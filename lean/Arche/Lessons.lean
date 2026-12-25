@@ -2302,3 +2302,4 @@ import Arche.Lessons.Index.First_w9
 import Arche.Lessons.Index.First_l1
 import Arche.Lessons.Index.First_l2
 import Arche.Lessons.Index.First_g1
+import Arche.Lessons.Index.Illuminating

@@ -1,0 +1,47 @@
+id: grp.permutations.aut-of-sn.proof-transpositions-by-orders-of-products.comparison
+kind: comparison
+cluster: permutations
+status: draft
+title: Count a class, or multiply two of its members
+gist: Two proofs differ only in how an automorphism is kept from moving the transpositions, and both must fail in degree
+  6 because there it does move them.
+body: |-
+  *Where the proofs agree*
+
+  [[grp.permutations.aut-of-sn.proof-transpositions-by-class-size]] and [[grp.permutations.aut-of-sn.proof-transpositions-by-orders-of-products]] have the same plan. An automorphism carries the transpositions to some class of elements of order $2$; this must be the same class; and an automorphism that keeps the transpositions is a conjugation. Only the middle step is different.
+
+  *Two measurements of a class*
+
+  One proof asks how many elements the class has. The answer is $\frac{n!}{2^k\,k!\,(n-2k)!}$, and one shows that for $k \ge 2$ this equals $\frac{n(n-1)}2$ only if $n = 6$ and $k = 3$. The other proof asks which orders the products of two elements have. The answer is read from the longest path or closed cycle that one can draw, and this is short exactly if there is no room for a longer one.
+
+  The first measurement needs a comparison of factorials for all $n$ and $k$. The second needs one drawing with five points, one with eight, and a look at $S_4$, where the order $3$ is missing. The first gives more for later use: the same count tells the $3$-cycles from the other elements of order $3$, and for these there is no drawing with two colours.
+
+  *Why both stop at six*
+
+  Any property that an automorphism preserves has the same value on a class and on its image. In $S_6$ some automorphism carries the transpositions to the products of three disjoint transpositions. So no measurement of this kind can separate these two classes. The two classes have $15$ elements each, and in both of them a given element has a product of order $2$ with six others and a product of order $3$ with eight. That a proof breaks down at $n = 6$ is not a weakness of the proof.
+
+  What the second proof adds is a reason that can be seen. On six points all of which are paired, two involutions form at most a hexagon, and a hexagon gives the order $3$. An octagon would give the order $4$.
+source:
+  path: docs/proposals/illuminating-proofs/README.md
+  original: true
+references: []
+compares:
+- grp.permutations.aut-of-sn.proof-transpositions-by-class-size
+- grp.permutations.aut-of-sn.proof-transpositions-by-orders-of-products
+parts:
+- id: where-the-proofs-agree
+  title: Where the proofs agree
+- id: two-measurements-of-a-class
+  title: Two measurements of a class
+- id: why-both-stop-at-six
+  title: Why both stop at six
+requires:
+- atom: grp.permutations.aut-of-sn.proof-transpositions-by-class-size
+  capability: read
+  reason: One of the two proofs compared.
+- atom: grp.permutations.aut-of-sn.proof-transpositions-by-orders-of-products
+  capability: read
+  reason: The other proof compared.
+- atom: grp.permutations.outer-automorphism-of-s6
+  capability: read
+  reason: It gives the automorphism that exchanges the two classes in degree 6.

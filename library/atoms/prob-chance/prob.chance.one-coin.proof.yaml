@@ -1,0 +1,48 @@
+id: prob.chance.one-coin.proof
+kind: proof
+cluster: prob-chance
+status: draft
+title: One word of tosses for each possible end
+gist: The procedure stops at toss k for exactly one word, and the answers yes collect the binary digits.
+body: |-
+  *The argument*
+
+  *Step 1.* The procedure stops at toss $k$ with the probability $2^{-k}$. It does so for exactly one of the $2^k$ equally likely words of length $k$, namely for $b_1,\ldots,b_{k-1}$ followed by $1-b_k$. The numbers $2^{-k}$ have the sum $1$. So the numbers $k\ge1$ with these weights form a countable probability space, and no weight is left for a procedure without an end.
+
+  *Step 2.* The answer is yes with the probability $p$. If the procedure stops at toss $k$, the answer is yes exactly if $b_k=1$. So the probability is the sum of $2^{-k}$ over all $k$ with $b_k=1$, and this is $\sum_kb_k2^{-k}=p$.
+
+  *Step 3.* The expected number of tosses is $2$. The procedure needs at least $k$ tosses with the probability $2^{-k}+2^{-k-1}+\cdots=2^{-(k-1)}$. By [[prob.chance.tail-sum]] the mean is $1+\frac12+\frac14+\cdots=2$.
+
+  *Step 4.* Part (b) holds. Toss on until there are $n$ tosses in any case, without changing the answer. Now there are $2^n$ equally likely words, and each one determines the answer. If $a$ of them give yes, the probability is $\frac a{2^n}$. From $\frac a{2^n}=\frac13$ we would get $3a=2^n$, but $3$ does not divide a power of $2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.chance.one-coin
+requires:
+- atom: prob.chance.discrete
+  capability: apply
+  reason: The numbers of tosses form a countable probability space with weights from the powers of a half.
+- atom: prob.chance.tail-sum
+  capability: apply
+  reason: It gives the mean number of tosses.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The procedure stops at toss $k$ with the probability $2^{-k}$.
+  title: Where it stops
+- id: s2
+  output: The answer is yes with the probability $p$.
+  title: The chance of yes
+  after:
+  - s1
+- id: s3
+  output: The expected number of tosses is $2$.
+  title: The mean
+  after:
+  - s1
+- id: s4
+  output: Part (b) holds.
+  title: A bounded number of tosses

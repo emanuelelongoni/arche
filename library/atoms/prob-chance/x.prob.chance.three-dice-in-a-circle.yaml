@@ -1,0 +1,32 @@
+id: x.prob.chance.three-dice-in-a-circle
+kind: problem
+cluster: prob-chance
+status: draft
+title: Which of these dice is the best?
+gist: Three dice with unusual numbers are compared in pairs.
+body: |-
+  Three dice carry the numbers
+  $$A:\ 2,2,4,4,9,9,\qquad B:\ 1,1,6,6,8,8,\qquad C:\ 3,3,5,5,7,7.$$
+  You may choose a die, and then I choose another one. Both are thrown, where each of the $36$ pairs of sides is equally likely, and the higher number wins.
+
+  (a) Which die would you choose?
+
+  (b) Calculate the expectation of the number thrown with each die. What does it say about the game?
+
+  (c) Can one give each die a real number as its strength, such that in each of the three duels the die with the greater strength wins with a chance of more than $\frac12$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: Each pair of sides of two dice is an equally likely outcome.
+exercises:
+- atom: prob.chance.law
+  capability: apply
+- atom: prob.chance.transport
+  capability: explain
+cue: unnamed
+difficulty:
+- idea

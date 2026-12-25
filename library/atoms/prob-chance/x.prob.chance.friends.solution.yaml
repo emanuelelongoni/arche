@@ -1,0 +1,48 @@
+id: x.prob.chance.friends.solution
+kind: solution
+cluster: prob-chance
+status: draft
+title: On average yes, but not for most people
+gist: Both averages are at least the ordinary one, by a variance and by the inequality between a number and its
+  reciprocal.
+body: |-
+  *The answer*
+
+  (a) Equality holds exactly if all have the same number of friends. (b) Equality holds exactly if any two friends have the same number of friends. (c) No.
+
+  *The argument*
+
+  Let there be $n$ persons and $m\ge1$ friendships, so $\mu=\frac{2m}n>0$ by [[comb.count.handshake]].
+
+  *Step 1.* In (a) the expectation is at least $\mu$, with equality exactly if $d$ is constant. There are $2m$ pairs of a friendship and one of its persons, each with the chance $\frac1{2m}$. The person $v$ occurs in $d(v)$ of them. So $v$ is chosen with the chance $\frac{d(v)}{2m}=\frac{d(v)}{n\mu}$. These are the new weights of [[prob.chance.asking-inside]] for the uniform choice of a person and $N=d$.
+
+  *Step 2.* In (b) the mean of $f$ is at least $\mu$, with equality exactly if $d(u)=d(v)$ for any two friends $u,v$. The sum of all $f(v)$ is the sum of $\frac{d(u)}{d(v)}$ over all ordered pairs of friends $(v,u)$. Each friendship between $u$ and $v$ contributes $\frac{d(u)}{d(v)}+\frac{d(v)}{d(u)}$. For numbers $x,y>0$ we have $\frac xy+\frac yx-2=\frac{(x-y)^2}{xy}\ge0$, with equality only for $x=y$. So the sum is at least $2m$. Divide by $n$.
+
+  *Step 3.* The answer to (c) is no. Take five persons, and let any two of them be friends except for $x$ and $y$. Then $x$ and $y$ have $3$ friends, and the other three persons have $4$. All friends of $x$ and of $y$ have $4$ friends, so $f(x)=f(y)=4>3$. Each of the other three has the friends $x$, $y$ and two persons with $4$ friends, so $f=\frac{3+3+4+4}4=\frac72<4$. So two persons have $f>d$, and three persons have $f<d$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.chance.friends
+requires:
+- atom: prob.chance.asking-inside
+  capability: apply
+  reason: It gives the first inequality and the case of equality.
+- atom: comb.count.handshake
+  capability: apply
+  reason: Each person has $d(v)$ among the ends of all friendships.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) the expectation is at least $\mu$, with equality exactly if $d$ is constant.
+  title: One end of a friendship
+- id: s2
+  output: In (b) the mean of $f$ is at least $\mu$, with equality exactly if $d(u)=d(v)$ for any two friends $u,v$.
+  title: A friend of each person
+- id: s3
+  output: The answer to (c) is no.
+  title: Most people

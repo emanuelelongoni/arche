@@ -1,0 +1,29 @@
+id: prob.chance.false-same-law.witness
+kind: witness
+cluster: prob-chance
+status: draft
+title: The top and the bottom of a die
+gist: The numbers on the top and on the bottom have the same law, are never equal, and always add up to seven.
+body: |-
+  Throw an ordinary die. Let $X$ be the number on the top and $Y$ the number on the bottom. Opposite sides add up to seven, so $Y=7-X$. Both variables take each of the values $1,\ldots,6$ with the probability $\frac16$. So they have the same law. They are never equal, because $7$ is odd.
+
+  Take $Z=X$. Then $X+Z=2X$ takes the values $2,4,\ldots,12$, each with the probability $\frac16$. But $Y+Z=7$ for every outcome.
+
+  *What is true*
+
+  The law of $X$ determines the law of every function $g(X)$ of this one variable [[prob.chance.transport]]. For the sum of two variables one needs the law of the pair $(X,Z)$, and this contains more than the laws of $X$ and $Z$. The tempting argument replaces $X$ by $Y$ in the first place and does not notice that $Z$ still belongs to $X$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.chance.false-same-law
+requires:
+- atom: prob.chance.false-same-law
+  capability: read
+  reason: It speaks of any third variable, and here the third one is one of the first two.
+- atom: prob.chance.transport
+  capability: recognise
+  reason: It says what the law does determine, namely the laws of functions of the one variable.
+parts:
+- id: what-is-true
+  title: What is true

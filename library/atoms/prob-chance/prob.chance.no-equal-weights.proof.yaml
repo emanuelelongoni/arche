@@ -1,0 +1,41 @@
+id: prob.chance.no-equal-weights.proof
+kind: proof
+cluster: prob-chance
+status: draft
+title: Zero is too little and anything else is too much
+gist: An infinite orbit would need the same weight at infinitely many places, and no weight has a finite sum other
+  than zero.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. First, $P(\varnothing)=0$, since $P(\varnothing)=P(\varnothing)+P(\varnothing)+\cdots$ is a real number. A set $A$ is the union of the disjoint sets $\{\omega\}$ with $\omega\in A$, which form a sequence if one adds empty sets where they are needed. This gives $P(A)=\sum_{\omega\in A}P(\{\omega\})$, and for $A=\Omega$ the sum is $1$. Conversely, let weights be given. If $A$ is the union of the disjoint sets $A_1,A_2,\ldots$, then the sum over $A$ may be taken in groups, first over each $A_i$ and then over $i$, because no term is negative.
+
+  *Step 2.* Part (c) holds. Suppose that $P(gA)=P(A)$ always. Then all outcomes of one orbit have the same weight $c$. An orbit is infinite. If $c>0$, then finitely many of its outcomes have together a weight above $1$, which is impossible. So $c=0$ for each orbit, and all weights are $0$. By the first step their sum is $1$, a contradiction.
+
+  *Step 3.* Part (b) holds. If all weights were equal to $c$, then $c>0$ would give a sum above $1$ for finitely many outcomes, and $c=0$ would give the sum $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.chance.no-equal-weights
+requires:
+- atom: prob.chance.discrete
+  capability: apply
+  reason: Sums of countably many numbers from zero upwards may be taken in any order and in groups.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Weights
+- id: s2
+  output: Part (c) holds.
+  title: Infinite orbits
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: All weights equal
+  after:
+  - s1

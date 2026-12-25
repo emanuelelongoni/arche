@@ -1,0 +1,41 @@
+id: prob.chance.symmetry.proof
+kind: proof
+cluster: prob-chance
+status: draft
+title: Weights are constant on orbits
+gist: A symmetry carries an outcome to another one without changing its weight, so an orbit shares its chance equally.
+body: |-
+  *The argument*
+
+  *Step 1.* A probability $P$ on $\Omega$ is invariant if and only if $P(\omega)=P(\omega')$ for any two outcomes in the same orbit. If $P$ is invariant and $\omega'=g\omega$, apply $P(gA)=P(A)$ to $A=\{\omega\}$. Conversely let the weights be constant on orbits. The map $\omega\mapsto g\omega$ is a bijection from $A$ to $gA$, and $\omega$ and $g\omega$ have the same weight. So the sums $P(A)$ and $P(gA)$ are equal.
+
+  *Step 2.* Part (a) holds. If $P$ is invariant with $P(\Omega_i)=w_i$, then by the first step the $n_i$ outcomes of $\Omega_i$ share $w_i$ equally, and each has the weight $\frac{w_i}{n_i}$. So there is at most one such $P$. These weights are indeed at least $0$, their sum is $w_1+\cdots+w_k=1$, and they are constant on orbits. So they give an invariant probability. If any invariant probability is given, the numbers $w_i=P(\Omega_i)$ are at least $0$ and have the sum $1$, because the orbits are disjoint and their union is $\Omega$.
+
+  *Step 3.* Part (b) holds. If there is only one orbit, then $w_1=1$ is the only choice, and each weight is $\frac1{|\Omega|}$. If there are $k\ge2$ orbits, then $w_1$ can be any number from $0$ to $1$, with $w_2=1-w_1$ and $w_i=0$ for $i>2$. So there are infinitely many invariant probabilities. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.chance.symmetry
+requires:
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Each outcome lies in exactly one orbit, so weights may be chosen for each orbit separately.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A probability $P$ on $\Omega$ is invariant if and only if $P(\omega)=P(\omega')$ for any two outcomes
+    in the same orbit.
+  title: Constant on orbits
+- id: s2
+  output: Part (a) holds.
+  title: One choice for each orbit
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: One orbit or more
+  after:
+  - s2

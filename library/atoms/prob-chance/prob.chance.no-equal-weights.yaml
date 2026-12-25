@@ -1,0 +1,28 @@
+id: prob.chance.no-equal-weights
+kind: statement
+cluster: prob-chance
+status: draft
+title: No fair choice from all whole numbers
+gist: Chances that add up over sequences of events are given by weights on a countable set, and then infinitely
+  many outcomes are never equally likely.
+body: |-
+  Let $\Omega$ be a countable set. Let $P$ assign to each subset of $\Omega$ a real number $\ge0$, such that $P(\Omega)=1$ and
+  $$P(A_1\cup A_2\cup\cdots)=P(A_1)+P(A_2)+\cdots$$
+  for every sequence of pairwise disjoint subsets.
+
+  (a) The numbers $P(\{\omega\})$ have the sum $1$, and $P(A)=\sum_{\omega\in A}P(\{\omega\})$ for every $A\subseteq\Omega$. Conversely, all weights $\ge0$ with the sum $1$ give such a $P$.
+
+  (b) If $\Omega$ is infinite, the numbers $P(\{\omega\})$ are not all equal.
+
+  (c) If a group acts on $\Omega$ such that every orbit is infinite, then $P(gA)\ne P(A)$ for some element $g$ of the group and some $A\subseteq\Omega$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.discrete
+  capability: read
+  reason: Its weights are what the additive functions turn out to be.
+- atom: grp.actions.action
+  capability: recognise
+  reason: Part (c) speaks about chances that a group of moves does not change.

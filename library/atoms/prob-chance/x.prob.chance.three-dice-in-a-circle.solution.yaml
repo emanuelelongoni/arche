@@ -1,0 +1,45 @@
+id: x.prob.chance.three-dice-in-a-circle.solution
+kind: solution
+cluster: prob-chance
+status: draft
+title: None is the best
+gist: Each die loses to another one, and the averages do not see it.
+body: |-
+  *The answer*
+
+  (a) None is a good choice: $A$ usually beats $B$, $B$ usually beats $C$, and $C$ usually beats $A$, each with the chance $\frac59$. It is better to choose second. (b) The expectation is $5$ for all three, and it does not decide the game. (c) No.
+
+  *The argument*
+
+  *Step 1.* Each of the three duels is won with the chance $\frac59$, by $A$ against $B$, by $B$ against $C$ and by $C$ against $A$. Each number stands on two sides, so we may count the $9$ pairs of numbers, each of which has the chance $\frac19$. No number stands on two dice, so there is never a draw. $A$ wins against $B$ for the pairs $(2,1)$, $(4,1)$, $(9,1)$, $(9,6)$, $(9,8)$. $B$ wins against $C$ for $(6,3)$, $(6,5)$, $(8,3)$, $(8,5)$, $(8,7)$. $C$ wins against $A$ for $(3,2)$, $(5,2)$, $(5,4)$, $(7,2)$, $(7,4)$. These are five pairs each time.
+
+  *Step 2.* The three expectations are $\frac{2+4+9}3=\frac{1+6+8}3=\frac{3+5+7}3=5$. So the expectation of the difference of two numbers is $0$ in each duel, and still one die wins more often. It wins often by a little and loses seldom by much.
+
+  *Step 3.* There are no such strengths. Let $a,b,c$ be the strengths of $A,B,C$. In each duel the winner with a chance above $\frac12$ is known from the first step. So $a>b$, $b>c$ and $c>a$, and together this gives $a>a$, which is impossible. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.chance.three-dice-in-a-circle
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: Chances and expectations are counted over pairs of sides.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each of the three duels is won with the chance $\frac59$, by $A$ against $B$, by $B$ against $C$ and by
+    $C$ against $A$.
+  title: The three duels
+- id: s2
+  output: The three expectations are $\frac{2+4+9}3=\frac{1+6+8}3=\frac{3+5+7}3=5$.
+  title: The averages
+- id: s3
+  output: There are no such strengths.
+  title: No ranking
+  after:
+  - s1

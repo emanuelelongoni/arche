@@ -1,0 +1,27 @@
+id: prob.chance.false-zero.witness
+kind: witness
+cluster: prob-chance
+status: draft
+title: Each endless sequence of tosses
+gist: Each endless sequence of tosses has the chance zero, and one of them is the result.
+body: |-
+  Take the space $C$ of all endless sequences of zeros and ones with the probability of [[prob.chance.endless]]. Each single sequence has the probability $0$. So $N=C$, and the only event that contains $N$ is $C$ itself, with the probability $1$.
+
+  *What is true*
+
+  If $\Omega$ is countable, then $N$ is countable, and its probability is a sum of countably many zeros. So the claim holds for every countable probability space. In general it holds for each countable part of $N$. The tempting argument adds the zeros of all outcomes in $N$. Chances add over sequences of disjoint events, and the outcomes in $C$ do not form a sequence. So this argument also shows once more that $C$ is not countable.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.chance.false-zero
+requires:
+- atom: prob.chance.false-zero
+  capability: read
+  reason: The set of all outcomes of weight zero is calculated for endless tossing.
+- atom: prob.chance.endless
+  capability: apply
+  reason: It gives the chances of endless tossing, and zero for each single sequence.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,42 @@
+id: prob.chance.tail-sum.proof
+kind: proof
+cluster: prob-chance
+status: draft
+title: A staircase, read by columns and by rows
+gist: Each whole number is a column of ones, and the ones can be added row by row.
+body: |-
+  *The idea*
+
+  Draw a column of height $N(\omega)$ and width $P(\omega)$ for each outcome $\omega$. The area of the staircase is $E(N)$. The row at the height between $n-1$ and $n$ meets the columns of height at least $n$. Its length is $P(N\ge n)$.
+
+  *The argument*
+
+  *Step 1.* For each outcome $\omega$ the number $N(\omega)$ is the sum over $n\ge1$ of the numbers $c_n(\omega)$, where $c_n(\omega)=1$ if $N(\omega)\ge n$ and $c_n(\omega)=0$ otherwise. Exactly the numbers $n=1,\ldots,N(\omega)$ contribute.
+
+  *Step 2.* The formula holds. We have
+  $$E(N)=\sum_\omega\sum_{n\ge1}c_n(\omega)P(\omega)=\sum_{n\ge1}\sum_\omega c_n(\omega)P(\omega)=\sum_{n\ge1}P(N\ge n).$$
+  All terms are at least $0$, so the order of the two sums does not matter, also if the result is $\infty$. Finally $N\ge n$ means the same as $N>n-1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.chance.tail-sum
+requires:
+- atom: prob.chance.discrete
+  capability: apply
+  reason: Sums of numbers from zero upwards may be taken in any order and in groups.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each outcome $\omega$ the number $N(\omega)$ is the sum over $n\ge1$ of the numbers $c_n(\omega)$,
+    where $c_n(\omega)=1$ if $N(\omega)\ge n$ and $c_n(\omega)=0$ otherwise.
+  title: One number as a sum
+- id: s2
+  output: The formula holds.
+  title: Exchange the sums
+  after:
+  - s1

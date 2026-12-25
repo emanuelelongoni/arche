@@ -1,0 +1,25 @@
+id: prob.chance.eg-two-buses
+kind: example
+cluster: prob-chance
+status: draft
+title: Two buses
+gist: The average load of two buses is fifty for the company and eighty-two for the children.
+body: |-
+  One bus carries $10$ children and another one $90$. The company says that a bus carries $50$ children on average. Now ask each child how many children are on the bus. The answer is $10$ for $10$ children and $90$ for $90$ children. The average answer is
+  $$\frac{10\cdot10+90\cdot90}{100}=82.$$
+
+  Both sides have calculated correctly. The outcomes are the same two buses. The company gives each the weight $\frac12$, and the children give them the weights $\frac1{10}$ and $\frac9{10}$. The variance for the company is $\frac{(10-50)^2+(90-50)^2}2=1600$, and $50+\frac{1600}{50}=82$, as [[prob.chance.asking-inside]] says.
+
+  If both buses carried $50$ children, the two averages would agree. So from the two numbers $50$ and $82$ one can calculate how unequal the buses are, and nobody has to count a single bus.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.asking-inside
+  capability: apply
+  reason: The two averages differ by the variance divided by the mean.
+relations:
+- relation: example-of
+  target: prob.chance.asking-inside
+  reason: There are two groups, and their members are children.

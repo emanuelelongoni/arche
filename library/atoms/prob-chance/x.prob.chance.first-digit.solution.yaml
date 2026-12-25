@@ -1,0 +1,46 @@
+id: x.prob.chance.first-digit.solution
+kind: solution
+cluster: prob-chance
+status: draft
+title: The share swings for ever
+gist: Among the first numbers the part swings between a ninth and five ninths, and a clever choice hides this swing
+  in one half of a set.
+body: |-
+  *The answer*
+
+  (a) At $n=10^k-1$ the part is $\frac19$, and at $n=2\cdot10^k-1$ it tends to $\frac59$. (b) For $i\ge1$ put $2i$ into $B$ if $2i$ begins with $1$, and put $2i-1$ into $B$ otherwise. (c) The event "$A$ and $B$" would have no probability, so these sets are not enough even for the simplest calculations.
+
+  *The argument*
+
+  *Step 1.* The set $D$ has no share. For $j\ge0$ exactly $10^j$ numbers with $j+1$ digits begin with $1$, namely $10^j,\ldots,2\cdot10^j-1$. So there are $1+10+\cdots+10^{k-1}=\frac{10^k-1}9$ elements of $D$ up to $10^k-1$, and their part is $\frac19$. Up to $2\cdot10^k-1$ there are $\frac{10^{k+1}-1}9$ elements, and
+  $$\frac{10^{k+1}-1}{9\,(2\cdot10^k-1)}\to\frac59\qquad(k\to\infty).$$
+
+  *Step 2.* The set $B$ of the answer has the share $\frac12$, and $A\cap B$ has no share. The set $B$ contains exactly one of the numbers $2i-1$ and $2i$, for each $i\ge1$. So among $1,\ldots,n$ it has between $\frac{n-1}2$ and $\frac{n+1}2$ elements. The set $A\cap B$ consists of the even numbers that begin with $1$. For $j\ge1$ there are $5\cdot10^{j-1}$ of them with $j+1$ digits, and there is none with one digit. Up to $10^k-1$ there are $5\cdot\frac{10^{k-1}-1}9$, and their part tends to $\frac1{18}$. Up to $2\cdot10^k-1$ there are $5\cdot\frac{10^k-1}9$, and their part tends to $\frac5{18}$.
+
+  *Step 3.* If $A$ and $B$ are events, one also wants to ask for the chance that both happen. By the second step the sets with a share do not allow this. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.chance.first-digit
+requires:
+- atom: prob.chance.false-frequency
+  capability: apply
+  reason: Shares are limits, so two different limits along two sequences exclude them.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $D$ has no share.
+  title: The part swings
+- id: s2
+  output: The set $B$ of the answer has the share $\frac12$, and $A\cap B$ has no share.
+  title: Hide it in one half
+  after:
+  - s1
+- id: s3
+  output: If $A$ and $B$ are events, one also wants to ask for the chance that both happen.
+  title: Events

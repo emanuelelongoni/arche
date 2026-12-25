@@ -1,0 +1,29 @@
+id: prob.chance.false-equal-cases.witness
+kind: witness
+cluster: prob-chance
+status: draft
+title: No head, one head, two heads
+gist: Two tosses of a coin give three possible numbers of heads, and the middle one is twice as likely as the others.
+body: |-
+  Toss a coin twice. The outcomes are $HH$, $HT$, $TH$, $TT$. We assume that nothing changes if heads and tails are exchanged in the first toss, or in the second toss. These symmetries carry each outcome to every other. So each has the probability $\frac14$ by [[prob.chance.symmetry]].
+
+  Let $X$ be the number of heads. It takes the three values $0,1,2$ with the probabilities $\frac14,\frac12,\frac14$, and none of these is $\frac13$.
+
+  *What is true*
+
+  Results are equally likely if symmetries that leave the chances unchanged carry each result to every other. No symmetry of the two tosses carries "one head" to "two heads", because one of these events consists of two outcomes and the other of one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.chance.false-equal-cases
+requires:
+- atom: prob.chance.false-equal-cases
+  capability: read
+  reason: The number of heads in two tosses is tested against this claim.
+- atom: prob.chance.symmetry
+  capability: apply
+  reason: Turning over one coin of the two carries each of the four outcomes to every other.
+parts:
+- id: what-is-true
+  title: What is true

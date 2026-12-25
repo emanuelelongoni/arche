@@ -1,0 +1,39 @@
+id: prob.chance.functional.proof
+kind: proof
+cluster: prob-chance
+status: draft
+title: Ask the rule about one outcome at a time
+gist: Every function is a combination of functions that see only one outcome, so a linear rule is known from its
+  answers there.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The expectation $E(X)=\sum_\omega X(\omega)P(\omega)$ is linear in $X$. For the constant function $1$ it is the sum of the weights, which is $1$. If all $X(\omega)\ge0$, then no term is negative. For $X=1_A$ the sum contains the weights of the outcomes in $A$, and so it is $P(A)$.
+
+  *Step 2.* Part (b) holds. If $P$ has the expectation $L$, then $P(\omega)=L(1_{\{\omega\}})$ by part (a). So there is at most one $P$. Now define $P$ in this way. The function $1_{\{\omega\}}$ is nowhere negative, so $P(\omega)\ge0$. The sum of these functions is the constant $1$, so linearity gives $\sum_\omega P(\omega)=L(1_\Omega)=1$. Finally $X=\sum_\omega X(\omega)1_{\{\omega\}}$ for every $X$, and by linearity $L(X)=\sum_\omega X(\omega)P(\omega)=E(X)$.
+
+  *Step 3.* Part (c) holds. Since the weights have the sum $1$, we have $\sum_\omega(X(\omega)-m)P(\omega)=E(X)-m$, and this is $0$ exactly for $m=E(X)$. The function $X-\min X$ is nowhere negative, so $E(X)-\min X\ge0$ by part (a). In the same way $\max X-E(X)\ge0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.chance.functional
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The expectation is the sum of the values times the weights.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: From weights to a rule
+- id: s2
+  output: Part (b) holds.
+  title: From a rule to weights
+- id: s3
+  output: Part (c) holds.
+  title: The balance
+  after:
+  - s1

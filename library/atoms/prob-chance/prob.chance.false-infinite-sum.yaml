@@ -1,0 +1,20 @@
+id: prob.chance.false-infinite-sum
+kind: refuted-claim
+cluster: prob-chance
+status: draft
+title: Do infinitely many fair bets make a fair game?
+gist: If each bet has the expectation zero, then their sum seems to have it too.
+body: Let $X_1,X_2,\ldots$ be real random variables on a countable probability space, each with an expectation,
+  and $E(X_n)=0$ for all $n$. Suppose that for each outcome $\omega$ only finitely many of the numbers $X_n(\omega)$
+  are different from $0$, and that the sum $S=X_1+X_2+\cdots$ has an expectation. Then $E(S)=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.discrete
+  capability: read
+  reason: Expectations of variables on a countable space.
+- atom: prob.finite.expectation
+  capability: recognise
+  reason: For finitely many bets the claim is true by adding expectations.

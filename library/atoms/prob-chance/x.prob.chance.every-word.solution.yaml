@@ -1,0 +1,49 @@
+id: x.prob.chance.every-word.solution
+kind: solution
+cluster: prob-chance
+status: draft
+title: Blocks that all fail
+gist: Cut the sequence into blocks. That none of the first blocks is the given word has a chance that tends to zero.
+body: |-
+  *The answer*
+
+  (d) In countably infinitely many: the sequences $0\ldots0111\ldots$ with $j\ge0$ zeros, and the sequence of zeros only.
+
+  *The argument*
+
+  *Step 1.* The event in (a) has the chance $0$. Whether $w$ begins at a given place depends on finitely many tosses, so this is an event, and so is the set in question. Cut the first $mk$ tosses into $m$ blocks of length $k$. If $w$ does not occur, none of the $m$ blocks is $w$. Exactly $(2^k-1)^m$ of the $2^{mk}$ words of length $mk$ have this property. So the chance is at most $(1-2^{-k})^m$ for every $m$, and this tends to $0$.
+
+  *Step 2.* With the chance $1$ every nonempty word occurs infinitely often. If the word $w$ occurs only finitely often, then for some $r$ the word $w\ldots w$, which repeats $w$ exactly $r$ times, does not occur. Indeed this word contains $w$ at $r$ different places. So the exceptions are contained in the union of the events that some word does not occur. There are countably many finite words. By the first step this is a countable union of events of chance $0$, and so it has the chance $0$.
+
+  *Step 3.* There are uncountably many sequences without the word $11$. Put $0$ at all places with an even number, and choose the other places freely. No two neighbouring places are then both $1$. These sequences correspond to all sequences of zeros and ones, and there are uncountably many of these.
+
+  *Step 4.* The word $10$ does not occur exactly if no $1$ is followed by $0$. So after the first $1$ only ones can follow. If the first $1$ is preceded by $j\ge0$ zeros, this determines the sequence. The only other possibility is that there is no $1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.chance.every-word
+requires:
+- atom: prob.chance.endless
+  capability: apply
+  reason: A set of beginnings has the chance that one gets by counting words.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The event in (a) has the chance $0$.
+  title: One word
+- id: s2
+  output: With the chance $1$ every nonempty word occurs infinitely often.
+  title: All words
+  after:
+  - s1
+- id: s3
+  output: There are uncountably many sequences without the word $11$.
+  title: Without two ones in a row
+- id: s4
+  output: The word $10$ does not occur exactly if no $1$ is followed by $0$.
+  title: Without a one before a zero

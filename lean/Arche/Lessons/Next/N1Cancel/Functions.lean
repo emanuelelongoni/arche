@@ -250,6 +250,26 @@ theorem connected_iff : ConnectedSpace X ↔
     · rw [h0] at hx; exact hx
     · rw [hVU, h1] at hy; exact hy (Set.mem_univ y)
 
+/-- Connected, as the problem defines it: not empty, and not the union of two disjoint nonempty open
+subsets. -/
+def Connected (X : Type*) [TopologicalSpace X] : Prop :=
+  Nonempty X ∧ ¬ ∃ U V : Set X, IsOpen U ∧ IsOpen V ∧ U.Nonempty ∧ V.Nonempty ∧ Disjoint U V ∧
+    U ∪ V = Set.univ
+
+/-- The definition of the problem agrees with the one of Mathlib. -/
+theorem connected_def : Connected X ↔ ConnectedSpace X := by
+  rw [connected_iff]
+  refine and_congr_right fun _ => ⟨fun h U hU => ?_, ?_⟩
+  · by_contra hne
+    push Not at hne
+    exact h ⟨U, Uᶜ, hU.isOpen, hU.compl.isOpen, by simpa using hne.1,
+      by simpa [Set.nonempty_compl] using hne.2, disjoint_compl_right, Set.union_compl_self U⟩
+  · rintro h ⟨U, V, hU, hV, hUn, hVn, hd, hu⟩
+    have hVU : V = Uᶜ := (IsCompl.of_eq hd.eq_bot hu).compl_eq.symm
+    rcases h U ⟨⟨hVU ▸ hV⟩, hU⟩ with h0 | h1
+    · exact hUn.ne_empty h0
+    · exact hVn.ne_empty (by rw [hVU, h1, Set.compl_univ])
+
 /-- Step 2: `X` is connected exactly if two subsets are open and closed. -/
 theorem connected_iff_two : ConnectedSpace X ↔ {U : Set X | IsClopen U}.ncard = 2 := by
   rw [connected_iff]
@@ -327,22 +347,23 @@ end Pieces
 /-- `x.ring.cancel.connected.solution`. (a) If `f² = 1` then `U = {f = 1}` is open and closed, `f` is
 `-1` outside, and each open and closed `U` comes from exactly one solution. (b) `X` is connected
 exactly if there are exactly two solutions; the solutions `1` and `-1` belong to `X` and `∅`.
-(c) If `X` is the union of `k` disjoint open connected subsets, there are `2^k` solutions. -/
+(c) If `X` is the union of `k` disjoint open connected subsets, there are `2^k` solutions.
+`Connected` is the definition of the problem, for a subset as a space of its own. -/
 theorem connectedPieces (X : Type*) [TopologicalSpace X] :
     ((∀ f : C(X, ℝ), f ^ 2 = 1 →
         IsOpen {x | f x = 1} ∧ IsClosed {x | f x = 1} ∧ ∀ x, f x ≠ 1 → f x = -1) ∧
       ∀ U : Set X, IsOpen U → IsClosed U → ∃! f : C(X, ℝ), f ^ 2 = 1 ∧ {x | f x = 1} = U) ∧
-    ((ConnectedSpace X ↔ {f : C(X, ℝ) | f ^ 2 = 1}.ncard = 2) ∧
+    ((Connected X ↔ {f : C(X, ℝ) | f ^ 2 = 1}.ncard = 2) ∧
       ((1 : C(X, ℝ)) ^ 2 = 1 ∧ {x | (1 : C(X, ℝ)) x = 1} = Set.univ) ∧
       ((-1 : C(X, ℝ)) ^ 2 = 1 ∧ {x | (-1 : C(X, ℝ)) x = 1} = ∅)) ∧
-    (∀ (k : ℕ) (P : Fin k → Set X), (∀ i, IsOpen (P i)) → (∀ i, IsConnected (P i)) →
+    (∀ (k : ℕ) (P : Fin k → Set X), (∀ i, IsOpen (P i)) → (∀ i, Connected (P i)) →
       (∀ i j, i ≠ j → Disjoint (P i) (P j)) → ⋃ i, P i = Set.univ →
       {f : C(X, ℝ) | f ^ 2 = 1}.ncard = 2 ^ k) := by
   refine ⟨⟨fun f hf => ⟨(isClopen_one hf).isOpen, (isClopen_one hf).isClosed,
     fun x hx => (values hf x).resolve_left hx⟩, fun U ho hc => ?_⟩, ⟨?_, ⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
   · exact ⟨sign U ⟨hc, ho⟩, ⟨sign_sq U _, sign_one U _⟩, fun g hg =>
       known hg.1 (sign_sq U _) (hg.2.trans (sign_one U _).symm)⟩
-  · rw [ncard_solutions]; exact connected_iff_two
+  · rw [ncard_solutions, connected_def]; exact connected_iff_two
   · exact one_pow 2
   · ext x; simp
   · exact neg_one_sq
@@ -350,6 +371,8 @@ theorem connectedPieces (X : Type*) [TopologicalSpace X] :
     change (-1 : ℝ) = 1 ↔ False
     norm_num
   · intro k P ho hc hd hu
-    rw [ncard_solutions]; exact ncard_pieces P ho hc hd hu
+    rw [ncard_solutions]
+    exact ncard_pieces P ho (fun i => isConnected_iff_connectedSpace.mpr (connected_def.mp (hc i)))
+      hd hu
 
 end Arche.Lessons.Next.N1Cancel.Functions

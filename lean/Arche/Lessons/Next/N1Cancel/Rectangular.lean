@@ -147,10 +147,29 @@ theorem unbounded (n : ℕ) (hn : 2 ≤ n) (B : ℚ) :
   have h5 : B * (n + 1) < |∑ k ∈ range K, (-(n : ℚ)) ^ k| * (n + 1) := by linarith
   exact lt_of_mul_lt_mul_right h5 (by linarith)
 
+/-- For `n ≥ 2` the partial sums change their sign at each step. -/
+theorem changing_signs (n : ℕ) (hn : 2 ≤ n) (m : ℕ) :
+    0 < ∑ k ∈ range (2 * m + 1), (-(n : ℚ)) ^ k ∧
+    ∑ k ∈ range (2 * m + 2), (-(n : ℚ)) ^ k < 0 := by
+  have hn' : (2 : ℚ) ≤ n := by exact_mod_cast hn
+  have h (K : ℕ) : (∑ k ∈ range K, (-(n : ℚ)) ^ k) * (n + 1) = 1 - (-(n : ℚ)) ^ K := by
+    have := geom_sum_mul (-(n : ℚ)) K
+    linarith
+  have hpos : (0 : ℚ) < (n : ℚ) + 1 := by linarith
+  constructor
+  · refine pos_of_mul_pos_left (b := (n : ℚ) + 1) ?_ hpos.le
+    rw [h, Odd.neg_pow ⟨m, rfl⟩]
+    have : (0 : ℚ) < (n : ℚ) ^ (2 * m + 1) := by positivity
+    linarith
+  · refine neg_of_mul_neg_left (b := (n : ℚ) + 1) ?_ hpos.le
+    rw [h, Even.neg_pow ⟨m + 1, by ring⟩]
+    have : (1 : ℚ) < (n : ℚ) ^ (2 * m + 2) := one_lt_pow₀ (by linarith) (by omega)
+    linarith
+
 /-- `ring.cancel.eg-hundred`. The matrix `M = 1 + J` is `1 - uv` for the column `u` of ones and the
 row `v` of entries `-1`, `vu` is the `1 × 1` matrix `-n`, the inverse of `1 - vu` is `1/(n+1)`, and
 the exchange gives the two-sided inverse `1 - J/(n+1)` of `M`; its entries for `n = 100`; the test
-with `J² = nJ`; the partial sums of the series and their growth for `n ≥ 2`; and the value
+with `J² = nJ`; the partial sums of the series and their growth and changing signs for `n ≥ 2`; and the value
 `1/(1 - x)` at `x = -n`. -/
 theorem hundred (n : ℕ) (_hn : 1 ≤ n) :
     (M n = 1 + J n ∧ u n * v n = -J n ∧ M n = 1 - u n * v n ∧
@@ -164,13 +183,15 @@ theorem hundred (n : ℕ) (_hn : 1 ≤ n) :
     (J n * J n = (n : ℚ) • J n ∧ (1 + J n) * (1 - (1 / ((n : ℚ) + 1)) • J n) = 1) ∧
     (∀ K, ∑ k ∈ range (K + 1), (-J n) ^ k = 1 - (∑ k ∈ range K, (-(n : ℚ)) ^ k) • J n) ∧
     (2 ≤ n → ∀ B : ℚ, ∃ K₀, ∀ K ≥ K₀, B < |∑ k ∈ range K, (-(n : ℚ)) ^ k|) ∧
+    (2 ≤ n → ∀ m, 0 < ∑ k ∈ range (2 * m + 1), (-(n : ℚ)) ^ k ∧
+      ∑ k ∈ range (2 * m + 2), (-(n : ℚ)) ^ k < 0) ∧
     1 / (1 - (-(n : ℚ))) = 1 / ((n : ℚ) + 1) := by
   have hM : M n = 1 - u n * v n := by rw [uv, sub_neg_eq_add, M_eq]
   obtain ⟨s1, s2⟩ := small n
   obtain ⟨p, q⟩ := (rectangular (u n) (v n)).1 _ s1 s2
   rw [formula, ← hM] at p q
   refine ⟨⟨M_eq n, uv n, hM, vu n⟩, ⟨s1, s2⟩, formula n, ⟨p, q⟩, ?_, ⟨J_sq n, ?_⟩,
-    partial_sum n, unbounded n, by rw [sub_neg_eq_add, add_comm]⟩
+    partial_sum n, unbounded n, changing_signs n, by rw [sub_neg_eq_add, add_comm]⟩
   · intro i j
     by_cases h : i = j
     · subst h; norm_num [J]

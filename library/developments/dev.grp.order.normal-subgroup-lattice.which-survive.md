@@ -82,7 +82,7 @@ All this goes on to three, four, and any finite number of subgroups. For infinit
 For each prime $p$ the multiples of $p$ have index $p$ in $\mathbb{Z}$. The intersection of all these subgroups is $\lbrace 0 \rbrace$, and its index is infinite.
 :::
 
-For an integer other than $0$ has only finitely many prime divisors.
+The intersection is so small because an integer other than $0$ has only finitely many prime divisors.
 
 A subgroup of finite index need not be normal. In the group $S_3$ of the permutations of three things, the exchange of two of them generates such a subgroup. But there is always a normal one of finite index inside it. Let $H$ have $n$ left cosets. Each $g$ in $G$ permutes them, by $xH \mapsto gxH$. Sending $g$ to this permutation is a homomorphism from $G$ to the group of permutations of $n$ things.
 

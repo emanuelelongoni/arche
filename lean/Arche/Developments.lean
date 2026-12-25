@@ -1149,3 +1149,11 @@ import Arche.Developments.HalfOfGlass.Claim5
 import Arche.Developments.HalfOfGlass.Claim6
 import Arche.Developments.HalfOfGlass.Claim7
 import Arche.Developments.HalfOfGlass.Claim8
+import Arche.Developments.HairsBreadth.Claim1
+import Arche.Developments.HairsBreadth.Claim2
+import Arche.Developments.HairsBreadth.Claim3
+import Arche.Developments.HairsBreadth.Claim4
+import Arche.Developments.HairsBreadth.Claim5
+import Arche.Developments.HairsBreadth.Claim6
+import Arche.Developments.HairsBreadth.Claim7
+import Arche.Developments.HairsBreadth.Claim8

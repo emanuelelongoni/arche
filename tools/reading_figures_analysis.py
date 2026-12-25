@@ -868,7 +868,7 @@ with Fig("flat", 160) as f:
     curve(f, lambda x: g(x) - 1.1 * x ** 14 / 14, X, Y, 0, 1, "l", 200)
     f.line(X(.93), Y(g(1) - 1.1 / 14), X(1.04), Y(g(1) - 1.1 / 14), "h")
 
-# x = (2.4, 1.2) and a quarter of it; their images under the matrix (0.4 1.1; -0.9 0.5), drawn at the same scale.
+# x = (2.4, 1.2) and a quarter of it; their images under the matrix (0.4 1.1; 0.9 -0.5), drawn at the same scale.
 with Fig("shrink", 150) as f:
     u = 30
     for ox, (a, b), name in ((40, (2.4, 1.2), "_x_"), (150, (.4 * 2.4 + 1.1 * 1.2, .9 * 2.4 - .5 * 1.2), "_Tx_")):

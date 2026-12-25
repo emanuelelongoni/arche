@@ -8,27 +8,36 @@ piles:
     left, and the right sides must be combined in the same way.'
   items:
   - id: dev.lin.systems.obstruction.no-solution/combine-three-equations
-    marks: {purpose: find-a-combination, capability: apply, about: [lin.systems.obstruction], needs: [], world: matrices,
-      load: 2, belief: 'If any two of the equations can be solved together, all three can.'}
+    marks:
+      purpose: find-a-combination
+      capability: apply
+      about:
+      - lin.systems.obstruction
+      needs: []
+      world: matrices
+      load: 2
+      belief: If any two of the equations can be solved together, all three can.
     form: numbers
-    question: Combine the three equations $x + y + z = 2$, $\ x - y = 1$, $\ 2x + z = 4$ so that all unknowns cancel. Take
-      the first equation once. Find these numbers.
+    question: Multiply the three equations $x_1 + x_2 + x_3 = 2$, $\ x_1 - x_2 = 1$, $\ 2x_1 + x_3 = 4$ by numbers and add
+      them up so that all unknowns cancel. Take the first equation once. Find these numbers. They may be negative.
     rows:
-    - how often the second equation is taken
-    - how often the third equation is taken
+    - the factor of the second equation
+    - the factor of the third equation
     - the number that then stands on the right
     answer:
     - 1
     - -1
     - -1
-    explanation: The unknown $y$ occurs in the first equation once and in the second with a minus sign. So the second is
-      taken once. The sum is $2x + z = 3$. Take away the third equation. On the left nothing remains, and on the right $2
-      + 1 - 4 = -1$. So the system has no solution.
+    explanation: The unknown $x_2$ occurs in the first equation once, in the second with a minus sign, and in the third
+      not at all. So the second is taken once. The sum is $2x_1 + x_3 = 3$. Take away the third equation. On the left nothing
+      remains, and on the right $2 + 1 - 4 = -1$. So the system has no solution.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoSolution.lean
       declaration: Arche.Drills.Items.NoSolution.combine_three_equations
-      scope: To be written.
+      scope: 'The three numbers 1, -1, -1, over every field: with the first equation taken once, the unknowns cancel only
+        for these two numbers. The sum of the first two equations is 2x + z = 3, and the system has no solution. Also that
+        any two of the three equations have a common solution.'
 - name: record
   title: How many tests
   show: 1
@@ -37,11 +46,19 @@ piles:
     depends on the matrix, and not on the right side.'
   items:
   - id: dev.lin.systems.obstruction.no-solution/number-of-tests
-    marks: {purpose: count-the-conditions, capability: apply, about: [lin.systems.obstruction], needs: [], world: any, load: 1,
-      belief: There are as many conditions as equations.}
+    marks:
+      purpose: count-the-conditions
+      capability: apply
+      about:
+      - lin.systems.obstruction
+      needs: []
+      world: any
+      load: 1
+      belief: There are as many conditions as equations.
     form: numbers
-    question: A matrix $A$ over a field is brought to reduced form. Each zero row of the reduced matrix gives one condition
-      on $b$, and $Av = b$ has a solution exactly when all these conditions hold. How many conditions are there?
+    question: 'A matrix $A$ over a field is brought to reduced form by row operations, and the same operations are applied
+      to $b$. Each zero row of the reduced matrix gives one condition on $b$: the entry beside it must be $0$. The system
+      $Av = b$ has a solution exactly when all these conditions hold. How many conditions are there?'
     rows:
     - $5$ equations, $3$ unknowns, rank $2$
     - $3$ equations, $5$ unknowns, rank $3$
@@ -51,13 +68,15 @@ piles:
     - 0
     - 1
     explanation: The number of nonzero rows is the rank, so the number of zero rows is the number of equations minus the
-      rank. This gives $5 - 2 = 3$, $3 - 3 = 0$ and $4 - 3 = 1$. In the second case every right side has a solution. The
-      number of unknowns plays no role.
+      rank. This gives $5 - 2 = 3$, $3 - 3 = 0$ and $4 - 3 = 1$. In the second case every right side has a solution. Once
+      the rank is known, the number of unknowns plays no role.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoSolution.lean
       declaration: Arche.Drills.Items.NoSolution.number_of_tests
-      scope: To be written.
+      scope: 'For every matrix over every field and each of its reduced forms PA: Av = b has a solution exactly when the
+        conditions from the zero rows hold, and their number is the number of equations minus the rank. So 3, 0 and 1 in
+        the three cases, and such matrices exist. In the second case every right side has a solution.'
 - name: separate
   title: A function that is zero on a space
   show: 1
@@ -66,8 +85,15 @@ piles:
     the point outside it must not be zero.'
   items:
   - id: dev.lin.systems.obstruction.no-solution/separating-rows
-    marks: {purpose: separate-by-a-function, capability: apply, about: [lin.systems.obstruction], needs: [], world: plane
-        in space, load: 2, belief: It is enough that the function is not zero at the point outside.}
+    marks:
+      purpose: separate-by-a-function
+      capability: apply
+      about:
+      - lin.systems.obstruction
+      needs: []
+      world: plane in space
+      load: 2
+      belief: It is enough that the function is not zero at the point outside.
     form: choice
     many: true
     question: In $\mathbb{Q}^3$ let $U$ be the space spanned by the columns with the entries $1, 1, 0$ and $0, 1, 1$, and
@@ -92,20 +118,28 @@ piles:
       $y$ is a multiple of $(1, -1, 1)$. At $b$ the row $(1, -1, 1)$ has the value $1 - 2 + 3 = 2$, and $(2, -2, 2)$ has
       the value $4$. So $b$ does not lie in $U$. The zero row is $0$ everywhere and separates nothing.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoSolution.lean
       declaration: Arche.Drills.Items.NoSolution.separating_rows
-      scope: To be written.
+      scope: The first and third rows are 0 on all of U and not at b, with the values 2 and 4, and each of the other three
+        rows fails. The rows that are 0 on U are exactly the multiples of (1, -1, 1), and b does not lie in U.
 - name: two-ranks
   title: Two ranks and the unknowns
   show: 1
   place: after the value of the rank that suffices
   note: '*Compare twice.* First compare the two ranks with each other. Then compare the rank with the number of unknowns.
-    The first tells whether there is a solution, and the second how many there are.'
+    The first tells whether there is a solution, and the second whether there can be more than one.'
   items:
   - id: dev.lin.systems.obstruction.no-solution/exactly-one
-    marks: {purpose: ranks-and-solutions, capability: recognise, about: [lin.systems.rank-criterion], needs: [], world: any,
-      load: 2, belief: 'If the rank of $A$ is the number of unknowns, there is a solution.'}
+    marks:
+      purpose: ranks-and-solutions
+      capability: recognise
+      about:
+      - lin.systems.rank-criterion
+      needs: []
+      world: any
+      load: 2
+      belief: If the rank of $A$ is the number of unknowns, there is a solution.
     form: choice
     question: A system $Av = b$ over the rational numbers has $4$ equations and $3$ unknowns. Here $(A \mid b)$ is the matrix
       $A$ with $b$ as a further column. In which case does the system have exactly one solution?
@@ -124,20 +158,29 @@ piles:
       they are the same, the solutions form a space of dimension $3 - r$ moved to one solution, where $r$ is the rank of
       $A$. For $r = 3$ there is only one. For $r = 2$ one unknown is free, and there are infinitely many.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoSolution.lean
       declaration: Arche.Drills.Items.NoSolution.exactly_one
-      scope: To be written.
+      scope: 'For all rational systems with 4 equations and 3 unknowns: exactly one solution with the ranks 3 and 3, none
+        with 3 and 4 or with 2 and 3, infinitely many and one free unknown with 2 and 2. Each case occurs. There is a solution
+        exactly when the ranks are the same, and then the solutions are one of them plus a space of dimension 3 - r.'
 - name: larger-field
   title: Look for more numbers
   show: 1
   place: at the end of the section on fields
-  note: '*Use the theorem twice.* A contradiction that has been found with some numbers remains a contradiction if more
-    numbers are allowed. What does this say about a system that can be solved with the larger supply?'
+  note: '*Use the theorem twice.* Suppose that a contradiction has been found with some numbers. Is it still a contradiction
+    if more numbers are allowed? Compare this with what you expect of solutions.'
   items:
   - id: dev.lin.systems.obstruction.no-solution/real-and-rational
-    marks: {purpose: solutions-in-a-larger-field, capability: apply, about: [lin.systems.obstruction], needs: [], world: Q
-        and R, load: 2, belief: With more numbers more systems of linear equations can be solved.}
+    marks:
+      purpose: solutions-in-a-larger-field
+      capability: apply
+      about:
+      - lin.systems.obstruction
+      needs: []
+      world: Q and R
+      load: 2
+      belief: With more numbers more systems of linear equations can be solved.
     form: yesno
     question: A system of linear equations has rational coefficients and rational right sides, and it has a solution in
       real numbers. Must it have a solution in rational numbers?
@@ -147,7 +190,10 @@ piles:
       $x^2 = 2$ has a real solution and no rational one. And for integers in place of rational numbers it fails as well,
       as $2x = 1$ shows.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoSolution.lean
       declaration: Arche.Drills.Items.NoSolution.real_and_rational
-      scope: To be written.
+      scope: 'Every system with rational coefficients and right sides that has a real solution has a rational one, also
+        with infinitely many equations or unknowns, if each equation has finitely many unknowns. For finite systems the
+        reason is proved too: without a rational solution some rational combination says 0 = 1, and it excludes every real
+        solution. Also the two examples x² = 2 and 2x = 1.'

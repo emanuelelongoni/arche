@@ -22,14 +22,14 @@ Choose $z = 0$, then $z = 1$, then $z = 2$. Which solutions $(x, y, z)$ do you f
 The second equation says $y = z$, and then the first gives $x = 3 - 2z$. So one finds $(3, 0, 0)$, $(1, 1, 1)$ and $(-1, 2, 2)$. The third equation holds as well, since $(3 - 2z) + 2z = 3$.
 :::
 
-There is a solution for every value of $z$, and one goes from each to the next by $(-2, 1, 1)$. How is it possible that three equations leave so much freedom? Add the first two. You get $x + 2y = 3$, and that is the third. It tells us nothing new.
+There is a solution for every value of $z$, and if $z$ grows by $1$, the solution changes by $(-2, 1, 1)$. How is it possible that three equations leave so much freedom? Add the first two. You get $x + 2y = 3$, and that is the third. It tells us nothing new.
 
 Now change one number: let the third equation say $x + 2y = 4$. The first two still give $x + 2y = 3$. So there is no solution at all.
 
 In space each equation describes a plane, and [the picture explains both cases][^planes].
 
 [^planes]: ![planes]
-  Three planes, seen along the direction $(-2, 1, 1)$, so that each looks like a line. On the left they have a line in common. On the right any two of them meet, in three parallel lines, and no point lies on all three.
+  Three planes, seen along the direction $(-2, 1, 1)$, so that each looks like a line, and a line in this direction looks like a dot. On the left they have a line in common. On the right any two of them meet, in three parallel lines, and no point lies on all three.
 
 :::pause
 We changed only a right side, and went from infinitely many solutions to none. Is there a right side for which this system has exactly one solution?
@@ -57,7 +57,7 @@ A system therefore has no solution, or as many as $N$ has elements. The set $N$ 
 
 :::note
 ![shift]
-The solutions of $x - 2y = 0$ are a line $N$ through $0$. The solutions of $x - 2y = 3$ are the same line, moved by one of them, $v$.
+The solutions of $x - 2y = 0$ are a line $N$ through $0$. The solutions of $x - 2y = 3$ are the same line, moved by one of them, $v$. Each arrow is a copy of $v$.
 :::
 
 ::drills one-solution
@@ -70,16 +70,15 @@ Let $u$ and $v$ be two different solutions. Then $v - u$ is in $N$, and so is ev
 Let $u \neq v$ be solutions of one system over $K$. Then $u + t(v - u)$ is a solution for every $t$ in $K$, and different $t$ give different solutions.
 :::
 
+The second part holds since $(t - t')(v - u)$ is not $0$ if $t \neq t'$ and $v \neq u$.
+
 Over the rational numbers there are infinitely many $t$. So a system there has no solution, or one, or infinitely many. Exactly two is impossible.
 
 :::recall guess
 Did you exclude two? What was your reason, and where does it use that the numbers are rational?
 :::
 
-But there are finite fields. If $p$ is a prime number, the remainders modulo $p$ form [a field with $p$ elements](/atom/ring.residues.prime-field), written $\mathbb{F}_p$. Over $\mathbb{F}_p$ there are only $p$ numbers $t$, and so [a line has only $p$ points][^line].
-
-[^line]: ![line]
-  All pairs $(x, y)$ over $\mathbb{F}_5$. The five green ones solve $x + 2y = 1$.
+But there are finite fields. If $p$ is a prime number, the remainders modulo $p$ form [a field with $p$ elements](/atom/ring.residues.prime-field), written $\mathbb{F}_p$. Over $\mathbb{F}_p$ there are only $p$ numbers $t$.
 
 :::pause
 Take the equations $x + y + z = 0$, $\ y - z = 1$, $\ x + 2y = 1$ over $\mathbb{F}_p$. How many solutions are there?
@@ -87,7 +86,12 @@ Take the equations $x + y + z = 0$, $\ y - z = 1$, $\ x + 2y = 1$ over $\mathbb{
 There are $p$. The third equation is the sum of the first two. The second gives $y = z + 1$, and then the first gives $x = -2z - 1$. So there is one solution for each $z$ in $\mathbb{F}_p$. For $p = 2$ they are $(1, 1, 0)$ and $(1, 0, 1)$.
 :::
 
-So exactly two is possible after all. It happens where a line has only two points.
+Here the solutions are a line, and over $\mathbb{F}_p$ [a line has only $p$ points][^line].
+
+[^line]: ![line]
+  All pairs $(x, y)$ over $\mathbb{F}_5$. The five filled ones solve $x + 2y = 1$.
+
+So exactly two is possible after all. It happens when the solutions form a line, and the line has only two points.
 
 ## Making the equations simple
 
@@ -104,6 +108,8 @@ In terms of matrices, each such change multiplies $A$ and $b$ from the left by [
 :::atom lin.systems.same-solutions | Changes that can be undone
 Let $P$ be an invertible $m$ by $m$ matrix. Then $Av = b$ and $(PA)v = Pb$ have the same solutions.
 :::
+
+For one gets from the first equation to the second by multiplying with $P$ from the left, and back by multiplying with $P^{-1}$.
 
 Now take the three equations from the beginning, with any right sides.
 
@@ -172,7 +178,7 @@ Let $K$ have $q$ elements, and let $A$ have $m$ rows, $n$ columns and rank $r$. 
 [Sort the $q^n$ columns $v$ by the value of $Av$][^sort]. There are $q^r$ piles of $q^{n-r}$ columns each, and this is the equation $q^n = q^r \cdot q^{n-r}$.
 
 [^sort]: ![piles]
-  The three equations over $\mathbb{F}_2$. Below are the eight right sides $b_1 b_2 b_3$, and above each its solutions. Four are reached, by two columns each.
+  The three equations over $\mathbb{F}_2$. Below are the eight right sides $b_1 b_2 b_3$, and above each its solutions. Four are reached, each by two columns $v$, which are drawn as the two dots above it.
 
 :::pause
 Take any matrix over a field with $q$ elements, and choose the right side at random. How many solutions are there on average?
@@ -191,10 +197,10 @@ Take the first example, with $4$ on the right of the third equation. Add the fir
 How often each equation is taken can be written as a row, here $\ell = (1, 1, -1)$. Then $\ell A$ is the combination of the left sides, and $\ell b$ is the same combination of the right sides. We found $\ell A = 0$ and $\ell b = -1$. Does every system without solutions give itself away like this?
 
 :::atom lin.systems.obstruction | Without a solution there is a contradiction
-The system $Av = b$ has no solution exactly when there is a row $\ell$ with $\ell A = 0$ and $\ell b \neq 0$.
+The system $Av = b$ has no solution exactly when there is a row $\ell$ of $m$ numbers of $K$ with $\ell A = 0$ and $\ell b \neq 0$.
 :::
 
-If there is such a row, divide it by the number $\ell b$: now the equations add up to $0 = 1$, and there is no solution. Conversely, suppose that there is none. Make the matrix reduced. Then one of the zero rows has a right side that is not $0$. And [the changes that led to it][^record] tell us which combination of the first equations it is.
+If there is such a row, divide it by the number $\ell b$: now the equations add up to $0 = 1$, and there is no solution. Conversely, suppose that there is none. Make the matrix reduced. Then one of the zero rows has a right side that is not $0$. And [the changes that led to it][^record] tell us which combination of the original equations it is.
 
 [^record]: In $R = PA$ each row of $R$ is a combination of the rows of $A$. Its coefficients stand in the same row of $P$.
 
@@ -208,7 +214,7 @@ One often hears that a system with as many equations as unknowns has exactly one
 The system $x + y = 0$, $x + y = 1$ has no solution. The system $x + y = 0$, $x + y = 0$ has more than one, for example $(0, 0)$ and $(1, -1)$.
 :::
 
-But something is true.
+But for such systems, one of the two properties gives the other.
 
 ::drills square
 
@@ -216,9 +222,9 @@ Everything depends on the rank. The set $N$ is $\lbrace 0 \rbrace$ exactly when 
 
 ## What did we use?
 
-To subtract two solutions we used only that $A(u + k) = Au + Ak$. So this part holds in other places too. Modulo $12$ the equation $4x = 4$ has the solutions $1, 4, 7, 10$. They arise from the solution $1$ by adding $0, 3, 6, 9$, which are the solutions of $4x = 0$. It is [the same with every homomorphism](/atom/grp.homs.fibres-of-homomorphism).
+To subtract two solutions we used only that $A(u + k) = Au + Ak$. So this part holds in other places too. Modulo $12$ the equation $4x = 4$ has the solutions $1, 4, 7, 10$. They arise from the solution $1$ by adding $0, 3, 6, 9$, which are the solutions of $4x = 0$. It is the same with every map $f$ for which $f(u + k) = f(u) + f(k)$, that is, with [every homomorphism](/atom/grp.homs.fibres-of-homomorphism).
 
-Division came in when we made a pivot equal to $1$. Modulo $12$ one cannot divide by $4$, and the count of solutions is not what we found for fields. There it would be a power of the number of elements, and $4$ is not a power of $12$. Among the integers it is worse. The equation $2x = 0$ has only the solution $0$, and still $2x = 1$, one equation for one unknown, has none.
+Division came in when we made the equations simple, and a pivot equal to $1$. Modulo $12$ one cannot divide by $4$, and the count of solutions is not what we found for fields. There it would be a power of the number of elements, and $4$ is not a power of $12$. Among the integers it is worse. The equation $2x = 0$ has only the solution $0$, and still $2x = 1$, one equation for one unknown, has none.
 
 ## What to take with you
 
@@ -226,7 +232,7 @@ Division came in when we made a pivot equal to $1$. Modulo $12$ one cannot divid
 - Count pivots, not equations.
 - To show that there is no solution, look for a combination of the equations that says $0 = 1$.
 
-:::write whole-proof proof | Two counts, with nothing in front of you
+:::write whole-proof proof | Two proofs, with nothing in front of you
 Let $A$ be a matrix with $m$ rows and $n$ columns over a field $K$, and let $N$ be the set of all $k$ with $Ak = 0$.
 
 (a) Let $v_0$ be a solution of $Av = b$. Prove that the solutions of $Av = b$ are exactly the columns $v_0 + k$ with $k$ in $N$.
@@ -242,7 +248,7 @@ In (a) subtract two solutions. In (b) do not ask how many solutions one $b$ has.
 
 ## Problems
 
-Two people may simplify the same system in different ways. The first problem asks whether they must arrive at the same matrix.
+Two people may simplify the same system in different ways. The first problem asks whether they must arrive at the same matrix. If both began with $A$, they hold $PA$ and $QA$ with invertible $P$ and $Q$, so the rows of each matrix are combinations of the rows of the other.
 
 ::problem x.lin.pivot.unique
 

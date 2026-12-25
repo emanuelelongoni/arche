@@ -110,3 +110,7 @@ import Arche.Drills.Items.OneChoice
 import Arche.Drills.Items.CountComplements
 import Arche.Drills.Items.NoCopyInside
 import Arche.Drills.Items.SameTwist
+import Arche.Drills.Items.HowManySolutions
+import Arche.Drills.Items.NoSolution
+import Arche.Drills.Items.SameForm
+import Arche.Drills.Items.Factorisation

@@ -3,6 +3,7 @@
 # Atoms still to be written
 
 96 atoms that the proposed readings need and the library does not hold: 68 statement, 14 definition, 4 example, 6 proof, 1 construction, 1 refuted-claim, 2 comparison.
+89 atoms that the proposed readings need and the library does not hold: 65 statement, 12 definition, 1 example, 7 proof, 1 construction, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -32,7 +33,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 4: The first treatises
 
-9 atoms.
+5 atoms.
 
 ### Groups in iteration 4
 
@@ -45,12 +46,8 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| comparison | The Baer sum of module extensions and the sum of cocycles for group extensions: the same diagonal and codiagonal, with the place where commutativity of the kernel is used | What is common to extensions of modules and of groups? | The bridge's whole content. |
-| definition | The derived category of an abelian category, with triangles from cones | What remains of complexes when only their homology counts? | The question's answer. The library has cones of two-term complexes and localisation at a Serre subcategory. |
-| statement | Derived functors by acyclic resolutions agree | What remains of complexes when only their homology counts? | Lets sheaf cohomology and Ext be computed by whatever is at hand. |
-| definition | The spectral sequence of a filtered complex, with its pages and convergence for bounded filtrations | What does a filtered complex converge to? | The atlas inquiry has one worked example and no general atom. |
-| statement | The two spectral sequences of a double complex, and the balance of Tor from them | What does a filtered complex converge to? | First use, and a second proof of a theorem already held. |
-| statement | The Lyndon–Hochschild–Serre spectral sequence in low degrees (inflation–restriction with five terms) | What does a filtered complex converge to? | Joins it to group extensions. |
+| comparison | The Baer sum of module extensions beside that of group extensions (grp.cohomology.baer-sum, which is held): one construction, with the place where commutativity of the kernel is used | What is common to extensions of modules and of groups? | The bridge's whole content. |
+| statement | The balance of Tor read from the two spectral sequences of a double complex (mod.spectral.double, which is held) | What does a filtered complex converge to? | First use, and a second proof of a theorem already held. |
 
 ### Category theory in iteration 4
 
@@ -61,6 +58,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 ## Later
 
 81 atoms.
+78 atoms.
 
 ### Groups
 
@@ -101,25 +99,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The principal series and cuspidal pattern for $\mathrm{GL}_n(\mathbb{F}_q)$: every irreducible lies in the induction of a cuspidal of a Levi subgroup | Which do not? | Says what of the $2\times2$ case is general. |
 | definition | Blocks of a group algebra and the defect group | How do the modules fall into blocks? | The last step of the inquiry: how the modules are linked. |
 | statement | Brauer's first main theorem | How do the modules fall into blocks? | What the defect groups are for. |
-
-### Algebras
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| example | The Kronecker quiver: a one-parameter family of indecomposable modules, listed | What does the first infinite list of pictures look like? | What survives when the diagram is no longer of finite type. |
-| refuted-claim | Decompositions into indecomposable modules are unique over every ring (witness over $\mathbb{Z}[\sqrt{-5}]$) | Why are local endomorphism rings enough? | Shows what fails without finite length. ring-valuations/7 (Steinitz) contains the computation. |
-| statement | Morita's theorem: rings with equivalent module categories are exactly endomorphism rings of progenerators | Why do matrices have the modules of their entries? | An inquiry of two trees with no atom. |
-| statement | The centre is a Morita invariant, and commutative Morita equivalent rings are isomorphic | Why do matrices have the modules of their entries? | First thing one asks. |
-| statement | The theorem of Jacobson and Morozov: every nilpotent element of a semisimple Lie algebra lies in a copy of $\mathfrak{sl}_2$ | Where does it appear without being invited? | The question "why so much?" is answered by this. |
-| example | The hard Lefschetz pattern: $\mathfrak{sl}_2$ acting on the subsets of a finite set, and a proof of Sperner's theorem from it | Where does it appear without being invited? | Bridge to combinatorics with a new proof of a theorem already held. |
-| statement | The root space decomposition of a semisimple Lie algebra over $\mathbb{C}$, and that its roots form a root system | How does a Lie algebra become a set of roots, and come back? | The library has both ends (Cartan's criterion, root systems) and not the passage. |
-| statement | Serre's relations: a semisimple Lie algebra from its Cartan matrix | How does a Lie algebra become a set of roots, and come back? | The passage back. |
-| statement | The theorem of the highest weight for semisimple Lie algebras | What happens for three by three matrices? | The library proves it for $\mathfrak{sl}_3$. |
-| statement | Weyl's character formula, with the case of $\mathfrak{sl}_n$ from Schur polynomials | What happens for three by three matrices? | Joins weights to tableaux. |
-| statement | The theorem of Tannaka for finite groups: a group is the group of tensor automorphisms of the forgetful functor on its representations | Is every Hopf algebra a group in disguise? | The atlas question "can a group be recovered from its representations?" sits in two trees with no atom. |
-| example | The quantum group $U_q(\mathfrak{sl}_2)$, its two-dimensional module and its $R$-matrix | How does a knot get a polynomial? | The link between Hopf algebras and the bracket polynomial; both ends are held. |
-| statement | Birkhoff's theorem: varieties are the classes closed under homomorphic images, subalgebras and products | Why do the isomorphism theorems hold everywhere? | The inquiry has no theorem. |
-| statement | Mal'cev's condition for permuting congruences | Why do the isomorphism theorems hold everywhere? | The atlas asks what commuting congruences mean; groups are the example held. |
 
 ### Category theory
 

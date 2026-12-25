@@ -542,7 +542,7 @@ Modules, first over good rings and then over all.
 ### What can a ring act on, and what do its actions say about it?
 
 1. **What do all modules together know of their ring?** *(bridge)* 5 atoms.
-   - *Needs, traced:* [What does chasing a diagram really prove?](algebra.md#exact) · [Which projective modules are not free?](#k0) · [What does a tensor product keep, and what does it destroy?](#modules-first) · [What can one element generate?](#ring-actions)
+   - *Needs, traced:* [What does chasing a diagram really prove?](algebra.md#exact) · [Which projective modules are not free?](#k0) · [What does a tensor product keep, and what does it destroy?](#modules-first) · [Why do matrices have the modules of their entries?](algebra.md#morita) · [What can one element generate?](#ring-actions)
    - Joins: [What is a ring, seen through what it acts on?](#ring-actions) · [When do two different rings have the same modules?](algebra.md#morita) · [When is a map a quotient followed by an inclusion?](categories.md#factorise)
 2. **What does a tensor product keep, and what does it destroy?** 10 atoms.
 

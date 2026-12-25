@@ -1,0 +1,17 @@
+id: ana.exchange.termwise-limit
+kind: statement
+cluster: ana-exchange
+status: draft
+title: Taking a limit inside an infinite sum
+gist: A limit may be taken term by term if one series with a finite sum bounds the terms for every index.
+body: |-
+  (Tannery) Let $V$ be a Banach space. For $n,k\ge1$ let $a_{nk}\in V$, and let $M_1,M_2,\ldots\ge0$ be numbers with $\|a_{nk}\|\le M_k$ for all $n$ and $k$, and with $\sum M_k<\infty$. Suppose that $a_{nk}\to a_k$ for $n\to\infty$, for each $k$. Then $\sum_ka_k$ converges absolutely, and
+  $$\lim_{n\to\infty}\sum_{k=1}^\infty a_{nk}=\sum_{k=1}^\infty a_k.$$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.absolute-series
+  capability: read
+  reason: Series of vectors in a Banach space.

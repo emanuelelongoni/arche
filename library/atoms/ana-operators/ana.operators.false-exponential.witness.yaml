@@ -1,0 +1,48 @@
+id: ana.operators.false-exponential.witness
+kind: witness
+cluster: ana-operators
+status: draft
+title: Two shears in different directions
+gist: Shearing first one way and then the other is not the same as in the opposite order, but a sum does not know
+  an order.
+body: |-
+  Let $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$. Then $A^2=0$ and $B^2=0$, so $\exp(A)=1+A$ and $\exp(B)=1+B$. We get
+  $$\exp(A)\exp(B)=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad\exp(B)\exp(A)=\begin{pmatrix}1&1\\1&2\end{pmatrix}.$$
+  If the rule held for all matrices, both would be equal to $\exp(A+B)=\exp(B+A)$. But they are different.
+
+  *Where the argument breaks*
+
+  The binomial theorem collects $AB$ and $BA$ into $2AB$. Here $(A+B)^2=AB+BA=1$, and $2AB=\begin{pmatrix}2&0\\0&0\end{pmatrix}$.
+
+  *What is true*
+
+  The rule holds if $AB=BA$. In particular $\exp(sA)\exp(tA)=\exp((s+t)A)$ for all real $s$ and $t$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.operators.false-exponential
+requires:
+- atom: ana.operators.false-exponential
+  capability: read
+  reason: Find two matrices for which the product rule fails.
+- atom: ana.operators.exponential
+  capability: apply
+  reason: Compute the exponential from its series.
+relations:
+- relation: contrasts-with
+  target: ana.operators.exponential
+  reason: If the two maps commute, the rule holds.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/FalseExponential.lean
+  declaration: Arche.Lessons.First.W5Operators.FalseExponential.witness
+  scope: 'The claim is stated for real 2 by 2 matrices with the exponential of Mathlib, the sum of the series ΣAᵏ/k!,
+    and refuted by the two shears: A² = B² = 0 gives 1 + A and 1 + B, and the two products are computed in exp_A_mul_exp_B
+    and exp_B_mul_exp_A. The values of (A+B)² and 2AB are in break_point. The rule for commuting matrices, and for
+    sA and tA with any matrix A, is in exp_add_of_commute and exp_smul_mul_exp_smul; it is taken from the certificate
+    of ana.operators.exponential, whose exponential of a linear map is shown to agree with that of the matrix (exp_toMap).'

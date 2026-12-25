@@ -1,0 +1,68 @@
+id: ana.exchange.limits.proof
+kind: proof
+cluster: ana-exchange
+status: draft
+title: One late map stands for all
+gist: Choose one late map that is close to the limit everywhere, and then let the point approach.
+body: |-
+  *The idea*
+
+  To compare $f(x)$ with $L$, go through a late map: from $f(x)$ to $f_n(x)$, from there to $L_n$, and from there to $L$. The two outer steps are short for a late $n$, whatever $x$ is. Only then is $x$ moved towards $a$ to make the middle step short.
+
+  *The argument*
+
+  *Step 1.* The $L_n$ form a Cauchy sequence, so they converge to some $L\in Y$. Let $\varepsilon>0$, and choose $N$ with $d(f_n(x),f(x))<\varepsilon$ for all $n\ge N$ and $x\in D$. For $m,n\ge N$ we have $d(f_m(x),f_n(x))<2\varepsilon$ for all $x\in D$. For a point $x\in D$ close enough to $a$ also $d(f_m(x),L_m)<\varepsilon$ and $d(f_n(x),L_n)<\varepsilon$. So $d(L_m,L_n)<4\varepsilon$.
+
+  *Step 2.* We have $\lim_{x\to a}f(x)=L$. Let $\varepsilon>0$. Choose $n$ so large that $d(f_n(x),f(x))<\varepsilon$ for all $x\in D$, and $d(L_n,L)<\varepsilon$. For this $n$ choose $\delta>0$ with $d(f_n(x),L_n)<\varepsilon$ for all $x\in D$ with $d(x,a)<\delta$. For these $x$
+  $$d(f(x),L)\le d(f(x),f_n(x))+d(f_n(x),L_n)+d(L_n,L)<3\varepsilon.$$
+  So $f(x)$ is as close to $L$ as one likes for all $x\in D$ close enough to $a$. $\blacksquare$
+
+  *Remarks*
+
+  The order of the choices matters. If $n$ depended on $x$, one would have to choose $\delta$ after $n$, and $n$ after $x$, and $x$ after $\delta$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.exchange.limits
+requires:
+- atom: ana.near.limits
+  capability: apply
+  reason: Distances pass to the limit, and limits are unique.
+- atom: ana.exchange.uniform
+  capability: apply
+  reason: One index serves for all points of the domain.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The $L_n$ form a Cauchy sequence, so they converge to some $L\in Y$.
+  title: The limits of the maps settle
+- id: s2
+  output: We have $\lim_{x\to a}f(x)=L$.
+  title: The limit map has the limit of the limits
+  after:
+  - s1
+hypotheses:
+- hypothesis: The convergence is uniform on $D$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $Y$ is complete
+  used_in:
+  - s1
+- hypothesis: Every ball around $a$ contains a point of $D$
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W5Exchange/Limits.lean
+  declaration: Arche.Lessons.First.W5Exchange.Limits.limits
+  scope: 'For a map on a subset D, with every ball around a meeting D: the limit at a is unique, and for uniform
+    convergence and complete Y the Lₙ converge to some L with lim f(x) = L, by the two steps of the prose with 4ε
+    and 3ε. The double sequence is derived from this for D = {1, 1/2, 1/3, …} and a = 0, with values in any complete
+    space. Sequences are indexed from 0; the remark on the order of the choices is not formalised.'

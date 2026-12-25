@@ -1,0 +1,23 @@
+id: ana.exchange.along-sequences
+kind: statement
+cluster: ana-exchange
+status: draft
+title: Uniform convergence along moving points
+gist: Uniform convergence means that the error tends to zero even if the point changes with the index.
+body: |-
+  Let $S$ be a set, $Y$ a metric space, and let $f_1,f_2,\ldots$ and $f$ be maps from $S$ to $Y$.
+
+  (a) The $f_n$ converge uniformly to $f$ if and only if $d(f_n(s_n),f(s_n))\to0$ for every sequence $s_1,s_2,\ldots$ in $S$.
+
+  (b) Let $S$ be a metric space, let the $f_n$ converge uniformly to $f$, and let $f$ be continuous at $s$. If $s_n\to s$, then $f_n(s_n)\to f(s)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.exchange.uniform
+  capability: read
+  reason: Compare the two kinds of convergence.
+- atom: ana.near.maps
+  capability: read
+  reason: Continuity of a map between metric spaces.

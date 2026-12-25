@@ -1,0 +1,29 @@
+id: ana.linearise.product
+kind: statement
+cluster: ana-linearise
+status: draft
+title: The derivative of a product
+gist: A product of two things changes by the change of the first times the second, plus the first times the change
+  of the second, for every bilinear product that is bounded.
+body: |-
+  Let $V,V_1,V_2,W$ be normed spaces over $K=\mathbb R$ or $\mathbb C$. A *bounded bilinear map* is a map $\beta:V_1\times V_2\to W$ that is linear in each argument and has a number $C$ with $\|\beta(x,y)\|\le C\|x\|\|y\|$ for all $x$ and $y$. Examples are the product of numbers, an inner product on a real space ([[lin.rail.inner]]), the product of matrices, the composition of bounded linear maps, and $(T,x)\mapsto Tx$ for $T\in L(V_1,W)$ and $x\in V_1$.
+
+  Let $U\subseteq V$ be open, and let $f:U\to V_1$ and $g:U\to V_2$ be differentiable at $a\in U$. Then $p(x)=\beta(f(x),g(x))$ is differentiable at $a$, and
+  $$Dp(a)h=\beta(Df(a)h,\,g(a))+\beta(f(a),\,Dg(a)h)\qquad(h\in V).$$
+
+  If the product is not commutative, the order of the factors must be kept.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.linearise.derivative
+  capability: read
+  reason: The derivative between normed spaces.
+- atom: lin.rail.inner
+  capability: read
+  reason: The inner product of a real vector space, as an example.
+relations:
+- relation: generalises
+  target: ana.deriv.leibniz
+  reason: The first derivative of a product of functions of one variable.

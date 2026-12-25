@@ -1,0 +1,41 @@
+id: ana.exchange.false-termwise-limit.witness
+kind: witness
+cluster: ana-exchange
+status: draft
+title: A coin passed along a row
+gist: One coin moves from place to place for ever, and in the end no place has it.
+body: |-
+  Let $a_{nk}=1$ for $k=n$ and $a_{nk}=0$ for $k\ne n$. Each row has the sum $1$. In each column all entries after the $k$-th are $0$, so $a_k=0$ and $\sum_ka_k=0$. But $1$ does not tend to $0$.
+
+  *Where the argument breaks*
+
+  For finitely many terms the limit of a sum is the sum of the limits. Here one would need the first $N$ terms to give nearly the whole sum for all rows at once. For the row $n=N+1$ they give $0$.
+
+  *What a bound would need*
+
+  A bound $M_k$ for all rows has $M_k\ge a_{kk}=1$ for each $k$, so $\sum M_k=\infty$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.exchange.false-termwise-limit
+requires:
+- atom: ana.exchange.false-termwise-limit
+  capability: read
+  reason: Find a table in which something is lost at infinity.
+relations:
+- relation: contrasts-with
+  target: ana.exchange.termwise-limit
+  reason: One series that bounds all rows prevents the loss.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-a-bound-would-need
+  title: What a bound would need
+lean:
+  path: lean/Arche/Lessons/First/W5Exchange/FalseSums.lean
+  declaration: Arche.Lessons.First.W5Exchange.FalseSums.termwise_limit_fails
+  scope: The claim is stated as a proposition, with sums as limits of partial sums from the index 1, and refuted
+    by the coin. termwise_break has the exchange for finitely many terms and the sum 0 of the first N terms of the
+    row N + 1; bound_diverges shows that every bound for all rows is at least 1 at each place and has unbounded
+    partial sums.

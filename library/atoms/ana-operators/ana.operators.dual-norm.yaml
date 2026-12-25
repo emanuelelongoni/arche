@@ -1,0 +1,29 @@
+id: ana.operators.dual-norm
+kind: statement
+cluster: ana-operators
+status: draft
+title: Bounded measurements see the length of a vector
+gist: For every nonzero vector there is a measurement of norm one that shows its full length, and so a space sits
+  inside its second dual without distortion.
+body: |-
+  Let $V$ be a normed space over $K=\mathbb R$ or $\mathbb C$.
+
+  (a) For every $x\ne0$ in $V$ there is $f\in V^*$ with $\|f\|=1$ and $f(x)=\|x\|$.
+
+  (b) For every $x\in V$ we have $\|x\|=\max\{|f(x)|:f\in V^*,\ \|f\|\le1\}$. In particular, if $f(x)=f(y)$ for all $f\in V^*$, then $x=y$.
+
+  (c) Let $V^{**}$ be the dual space of $V^*$. For $x\in V$ let $J(x)\in V^{**}$ be the functional $f\mapsto f(x)$. The map $J:V\to V^{**}$ is linear, and $\|J(x)\|=\|x\|$. The closure of $J(V)$ in $V^{**}$ is a completion of $V$ in the sense of [[top.compact.completion]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.bounded
+  capability: read
+  reason: The dual space and the norm of a functional.
+- atom: ana.operators.space
+  capability: read
+  reason: Dual spaces are Banach spaces.
+- atom: top.compact.completion
+  capability: read
+  reason: A complete space in which the given one lies densely.

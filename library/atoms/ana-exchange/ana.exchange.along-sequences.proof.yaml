@@ -1,0 +1,60 @@
+id: ana.exchange.along-sequences.proof
+kind: proof
+cluster: ana-exchange
+status: draft
+title: Collect the points with a large error
+gist: If the convergence is not uniform, there are infinitely many indices with a point where the error is large.
+body: |-
+  *The idea*
+
+  A sequence $s_1,s_2,\ldots$ may choose for each $n$ a point where the error of $f_n$ is large. If the error tends to $0$ even then, it does so at one pace.
+
+  *The argument*
+
+  *Step 1.* If $f_n\to f$ uniformly, then $d(f_n(s_n),f(s_n))\to0$ for every sequence $(s_n)$. For $\varepsilon>0$ the $N$ of the definition serves for all points, and so for the point $s_n$.
+
+  *Step 2.* If the convergence is not uniform, there is a sequence $(s_n)$ for which $d(f_n(s_n),f(s_n))$ does not tend to $0$. There is $\varepsilon>0$ for which no $N$ is good enough. So there are infinitely many $n$ for which some point $s$ has $d(f_n(s),f(s))\ge\varepsilon$. For these $n$ let $s_n$ be such a point, and for the other $n$ let $s_n$ be any point of $S$, which is not empty. Then $d(f_n(s_n),f(s_n))\ge\varepsilon$ for infinitely many $n$. This proves (a).
+
+  *Step 3.* In (b) we have $f_n(s_n)\to f(s)$. The triangle inequality gives $d(f_n(s_n),f(s))\le d(f_n(s_n),f(s_n))+d(f(s_n),f(s))$. The first number tends to $0$ by Step 1, and the second because $f$ is continuous at $s$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.exchange.along-sequences
+requires:
+- atom: ana.exchange.uniform
+  capability: apply
+  reason: Write out what it means that the convergence is not uniform.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f_n\to f$ uniformly, then $d(f_n(s_n),f(s_n))\to0$ for every sequence $(s_n)$.
+  title: One pace serves every sequence
+- id: s2
+  output: If the convergence is not uniform, there is a sequence $(s_n)$ for which $d(f_n(s_n),f(s_n))$ does not
+    tend to $0$.
+  title: One bad sequence
+- id: s3
+  output: In (b) we have $f_n(s_n)\to f(s)$.
+  title: The point moves and the map changes
+  after:
+  - s1
+hypotheses:
+- hypothesis: The convergence is uniform, in one direction of (a) and in (b)
+  used_in:
+  - s1
+  - s3
+- hypothesis: $f$ is continuous at $s$, in (b)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W5Exchange/AlongSequences.lean
+  declaration: Arche.Lessons.First.W5Exchange.AlongSequences.along_sequences
+  scope: Parts (a) and (b) for maps from an arbitrary set, or metric space in (b), to an arbitrary metric space,
+    with uniform convergence written out with ε and N. As in the prose, a failure of uniform convergence gives points
+    with an error at least ε for infinitely many n and any point of S for the other n, and (b) goes through f(sₙ).
+    Sequences are indexed from 0.

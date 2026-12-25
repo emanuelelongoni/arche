@@ -1,0 +1,44 @@
+id: x.ana.linearise.lengths.solution
+kind: solution
+cluster: ana-linearise
+status: draft
+title: 'Solution: smooth away from the edges of the unit ball'
+gist: The derivative exists where the unit ball has one tangent, and it is missing at the corners.
+body: |-
+  *The answer*
+
+  (b) $h\mapsto\dfrac{\langle a,h\rangle}{|a|}$. (c) Exactly at the points with $|x|\ne|y|$.
+
+  *The argument*
+
+  (a) Let $v\ne0$. The quotient $\frac{\|tv\|}t$ is $\|v\|$ for $t>0$ and $-\|v\|$ for $t<0$. So it has no limit for $t\to0$. By [[ana.linearise.first-properties]] (c) there is no derivative.
+
+  (b) The inner product is a bounded bilinear map by the inequality of Cauchy and Schwarz. So $x\mapsto\langle x,x\rangle$ has the derivative $h\mapsto\langle h,a\rangle+\langle a,h\rangle=2\langle a,h\rangle$ at $a$. The square root has the derivative $\frac1{2\sqrt s}$ at $s>0$. By the chain rule the derivative is $h\mapsto\frac{2\langle a,h\rangle}{2|a|}$.
+
+  (c) If $|x|>|y|$, then in a ball around $(x,y)$ the norm is the function $|x|$ with $x\ne0$, whose derivative is $(h,k)\mapsto\pm h$, with the sign of $x$. In the same way it is $(h,k)\mapsto\pm k$ for $|y|>|x|$. Now let $|x|=|y|$. For $x=y=0$ use (a). For $x\ne0$ let $\sigma=\pm1$ be the sign of $x$, and move along $v=(\sigma,0)$. For small $t>0$ the norm grows to $|x|+t$. For small $t<0$ it stays $|y|=|x|$. So the quotients tend to $1$ from the right and to $0$ from the left, and there is no derivative. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.ana.linearise.lengths
+requires:
+- atom: ana.linearise.first-properties
+  capability: apply
+  reason: Compute the derivative along a line, from both sides.
+- atom: ana.linearise.product
+  capability: apply
+  reason: Differentiate the inner product of a vector with itself.
+- atom: ana.linearise.chain
+  capability: apply
+  reason: Differentiate the square root of a function.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Lengths.lean
+  declaration: Arche.Lessons.First.W5Linearise.Lengths.lengths
+  scope: All three parts, by the difference quotients from both sides in (a) and on the diagonals in (c), and by
+    the product rule and the chain rule in (b). The derivatives ±h and ±k in the two regions of (c) are the theorems
+    first_region and second_region of the same file. The derivative is Mathlib's HasFDerivAt.

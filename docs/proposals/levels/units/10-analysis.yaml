@@ -8,6 +8,9 @@ treatises:
     about: Distances, limits and linear approximation, from their definitions.
     inquiries:
       - id: nearness
+      - id: exchange
+      - id: operators
+      - id: best-linear
   - id: line
     title: The line and its limits
     about: The source.
@@ -413,6 +416,20 @@ treatises:
               - ana.complex.eg-fourier-integral
               - ana.complex.eg-keyhole
               - ana.complex.eg-integer-sum
+          - id: why-integral-only-whole-numbers
+            question: How can an integral take only whole numbers as values?
+            role: bridge
+            joins:
+              - loops-first
+              - cohomology
+              - compact-operators
+            atoms:
+              - top.loops.circle
+              - top.loops.winding
+              - ana.forms.winding
+              - ana.complex.argument
+              - ana.complex.rouche
+              - ana.fredholm.toeplitz
       - id: continuation
         question: How far can a function be continued beyond its power series?
         readings:
@@ -887,6 +904,21 @@ treatises:
               - ana.unbounded.resolvent
             nearby:
               - ana.hilbert.von-neumann
+          - id: where-can-one-take-limits
+            question: In which fields can one measure size, take limits and solve all equations?
+            role: bridge
+            joins:
+              - nearness
+              - hasse
+              - adjoin
+            atoms:
+              - nt.padic.ostrowski
+              - nt.padic.numbers
+              - nt.padic-analysis.extension
+              - nt.padic-analysis.not-complete
+              - ana.complex.fundamental-algebra
+              - ring.noncomm.frobenius
+              - ana.banach-algebras.gelfand-mazur
       - id: operator-algebras
         question: When does an algebra of operators come from a space?
         readings:

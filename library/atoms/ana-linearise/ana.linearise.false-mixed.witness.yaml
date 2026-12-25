@@ -1,0 +1,54 @@
+id: ana.linearise.false-mixed.witness
+kind: witness
+cluster: ana-linearise
+status: draft
+title: Two slopes of opposite sign
+gist: Along one axis the slope across it is minus the coordinate, and along the other axis it is plus the coordinate.
+body: |-
+  Let $f(x,y)=xy\,\dfrac{x^2-y^2}{x^2+y^2}$ for $(x,y)\ne(0,0)$ and $f(0,0)=0$.
+
+  *The first partial derivatives*
+
+  Away from the origin
+  $$\partial_xf=\frac{y(x^4+4x^2y^2-y^4)}{(x^2+y^2)^2},\qquad\partial_yf=\frac{x(x^4-4x^2y^2-y^4)}{(x^2+y^2)^2}.$$
+  Both are $0$ at the origin, since $f$ is $0$ on the axes. With $r^2=x^2+y^2$ both numerators are at most $6r^5$ in absolute value. So $|\partial_xf|,|\partial_yf|\le6r$, and both are continuous at the origin too. By [[ana.linearise.partials]] the function $f$ is continuously differentiable.
+
+  *The second ones at the origin*
+
+  We have $\partial_xf(0,y)=-y$ for all $y$ and $\partial_yf(x,0)=x$ for all $x$. So $\partial_y\partial_xf(0,0)=-1$ and $\partial_x\partial_yf(0,0)=1$. Away from the origin $f$ is a quotient of polynomials, and all partial derivatives exist.
+
+  *Where the argument breaks*
+
+  The alternating sum over the corners of a rectangle with the sides $h$ and $k$ at the origin is $f(h,k)$, because the other three values are $0$. Divided by $hk$ it is $\frac{h^2-k^2}{h^2+k^2}$. If $h$ goes to $0$ first, this tends to $-1$, and if $k$ goes first, to $1$. The two orders of differentiation are two iterated limits, and here they differ.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.linearise.false-mixed
+requires:
+- atom: ana.linearise.false-mixed
+  capability: read
+  reason: Find a function whose mixed partial derivatives differ at a point.
+- atom: ana.linearise.partials
+  capability: apply
+  reason: Continuous partial derivatives give a continuously differentiable function.
+relations:
+- relation: contrasts-with
+  target: ana.linearise.symmetric
+  reason: There the derivative is itself differentiable at the point.
+parts:
+- id: the-first-partial-derivatives
+  title: The first partial derivatives
+- id: the-second-ones-at-the-origin
+  title: The second ones at the origin
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/FalseMixed.lean
+  declaration: Arche.Lessons.First.W5Linearise.FalseMixed.witness
+  scope: 'The claim is a proposition about all continuously differentiable functions on ℝ² whose two mixed derivatives
+    exist everywhere, and its negation is proved with the function of the prose. Also certified: the formulas for
+    both first partial derivatives, the bound 6r (from the bound 6r⁵ for the numerators), continuous differentiability
+    from Mathlib''s theorem on continuous partial derivatives, the values -1 and 1 at the origin, smoothness elsewhere,
+    and the alternating sum with its limits -1 and 1. That the inner limits are the difference quotients of ∂ₓf
+    and ∂ᵧf along the other axis is the theorem inner_limits of the same file.'

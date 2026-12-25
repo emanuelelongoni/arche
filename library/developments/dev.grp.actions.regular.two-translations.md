@@ -91,7 +91,7 @@ Let $G$ act transitively on $X$, and let $x$ be a point. The following say the s
 If $G$ is finite, they also say the same as $|G| = |X|$.
 :::
 
-Here is the reason. We have $g \cdot x = h \cdot x$ exactly when $h^{-1}g$ leaves $x$ in its place. So the map in the third line is injective exactly when only $e$ does this, and it reaches all points because the action is transitive.
+Here is the reason. We have $g \cdot x = h \cdot x$ exactly when $h^{-1}g$ leaves $x$ in its place. So the map in the third line is injective exactly when only $e$ does this, and it reaches all points because the action is transitive. If $G$ is finite, a map from $G$ onto $X$ is a bijection exactly when $|G| = |X|$. The count can also replace the other condition: if only $e$ leaves any point in its place, the map is injective, and if also $|X| = |G|$ is finite, it reaches all points.
 
 The word *transitive* must not be forgotten.
 

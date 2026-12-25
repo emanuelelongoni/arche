@@ -184,8 +184,8 @@ Counting settles single orders, and some families such as $pq$. The characters s
 ## What to take with you
 
 - Every group of order $p^aq^b$, with primes $p$ and $q$, is solvable. So a simple group that is not abelian has at least three different primes in its order, if it is finite.
-- To prove something about all groups of a certain kind of order, take a counterexample of least order. If the property passes from $N$ and $G/N$ to $G$, the counterexample is simple, and that is a great deal of information.
-- To find a normal subgroup, look for a representation that is not trivial, and for an element outside the centre that acts in it as a scalar.
+- To prove something about all groups of a certain kind of order, take a counterexample of least order. Suppose that every divisor of such an order is again of this kind, and that the property passes from $N$ and $G/N$ to $G$. Then a smallest counterexample with more than one element is simple, and that is a great deal of information.
+- To find a normal subgroup, look for an irreducible representation that is not trivial, and for an element outside the centre that acts in it as a scalar.
 - If an average of roots of unity is an algebraic integer, it is $0$, or the roots of unity are all equal.
 - To find an object with a good property, assume that none of them has it, and add up.
 

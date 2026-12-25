@@ -5,7 +5,7 @@ status: draft
 commission: pieces in docs/proposals/levels/designs/order-of-element.yaml
 purpose: >-
   For a reader who knows the order of a product of commuting elements: why every element of finite order is in one way
-  only a product of commuting elements of prime power order, how to find these pieces as powers of it, and why they
+  only a product of commuting elements whose orders are powers of different primes, how to find these pieces as powers of it, and why they
   must commute.
 assumes:
   - {atom: grp.foundations.commuting-coprime-orders, capability: apply}
@@ -120,7 +120,7 @@ Let $g$ have order $4$, and take $m = n = 2$. If $x$ and $y$ commute and have or
 
 To *cut* an element is to write it as a product of two commuting elements of smaller orders. So an element of order $4$ cannot be cut into pieces of orders $2$ and $2$. The same holds in general. If $x$ and $y$ commute and have the orders $m$ and $n$, the order of $xy$ divides $\operatorname{lcm}(m, n)$. If $m$ and $n$ have a common divisor greater than $1$, this is less than $mn$.
 
-So one can cut $g$ between different primes, but not within the powers of one prime.
+So one can cut $g$ between different primes. But if $|g|$ is a power of one prime, one cannot cut $g$ at all. For if $g = xy$ with commuting $x$ and $y$ of orders $m$ and $n$, then $|g|$ divides $\operatorname{lcm}(m, n)$. As $|g|$ is a power of a prime, it divides $m$ or $n$. So one of the two orders is not smaller.
 
 :::pause no
 Can an element of order $8$ be a product of two commuting elements of orders $2$ and $4$?
@@ -180,7 +180,7 @@ So such questions can be asked for one prime at a time. This is similar to the f
 ## What to take with you
 
 - To show that something is unique, suppose that you have it, and calculate it from what is given. Often this also shows how to find it.
-- To pick one piece from a product of commuting elements whose orders are coprime, choose an exponent that is $0$ for the others and $1$ for this one, modulo the orders.
+- To pick one piece from a product of commuting elements, where no two of the orders have a common divisor greater than $1$, choose an exponent that is $0$ for the others and $1$ for this one, modulo the orders.
 - Different primes can be separated. Powers of the same prime cannot be separated in this way.
 - If a proof uses that two elements commute, look for an example without it. You will see what the assumption is for.
 

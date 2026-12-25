@@ -2345,7 +2345,7 @@ A group as a space: trees, growth, negative curvature, averages.
 
 1. **How can a ball be cut into two balls?** 5 atoms.
 2. **Which groups allow a mean?** 4 atoms.
-   - *Needs, traced:* [How can a ball be cut into two balls?](#amenable) · [Why are products of compact spaces compact?](topology.md#compact) · [What prevents a matching?](combinatorics.md#matching-c)
+   - *Needs, traced:* [How can a ball be cut into two balls?](#amenable) · [If any finitely many wishes can be granted, can all?](topology.md#compact) · [What does it cost that every product of compact spaces is compact?](topology.md#compact)
 3. **What does a random walk know about amenability?** 1 atoms.
 4. **Can a group be amenable without being built from the obvious ones?** 2 atoms.
    - *Needs, traced:* [Which groups allow a mean?](#amenable)

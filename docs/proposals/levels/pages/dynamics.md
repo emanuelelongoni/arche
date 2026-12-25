@@ -321,9 +321,9 @@ Measure and time.
 1. **Why does almost every point return?** 4 atoms.
    - *Needs, traced:* [What does it look like backwards?](probability.md#chains) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [When does a chain settle?](linear.md#positive-matrices)
 2. **When must patterns repeat?** 4 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [Which patterns survive every colouring?](combinatorics.md#ramsey) · [Why does almost every point return?](#return)
+   - *Needs, traced:* [Is there one margin for all points?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [Which patterns survive every colouring?](combinatorics.md#ramsey) · [Why does almost every point return?](#return)
 3. **What does Furstenberg's idea say about numbers?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [When must patterns repeat?](#return) · [Why does almost every point return?](#return) · [What does every large graph look like from afar?](combinatorics.md#turan)
+   - *Needs, traced:* [Is there one margin for all points?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [When must patterns repeat?](#return) · [Why does almost every point return?](#return) · [What does every large graph look like from afar?](combinatorics.md#turan)
    - Joins: [What must a dense set contain?](numbers.md#additive)
    - *Missing, statement:* Furstenberg's correspondence principle. The bridge between dense sets of integers and measure-preserving systems.
 
@@ -355,7 +355,7 @@ Symbols, entropy, stretching.
 ### How is disorder measured?
 
 1. **How fast do orbits separate?** 3 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [How do local facts become finite ones?](topology.md#compact) · [How is uncertainty measured?](probability.md#entropy) · [Why is there one dominant direction?](linear.md#positive-matrices)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [Is there one margin for all points?](topology.md#compact) · [How is uncertainty measured?](probability.md#entropy) · [Why is there one dominant direction?](linear.md#positive-matrices)
    - *Missing, statement:* The variational principle: topological entropy is the supremum of the measure entropies. Both entropies are held and never compared.
 
 <a id="hyperbolic-dyn"></a>

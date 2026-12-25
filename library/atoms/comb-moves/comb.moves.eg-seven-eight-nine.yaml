@@ -29,7 +29,7 @@ body: |-
 
   *The better rule*
 
-  Draw the terms as rows of dots, the largest on top. One may take the smallest row away and lay its dots along the slope at the right end, one dot in each of the upper rows, or go the other way. This is the map in [[comb.partitions.pentagonal.proof-by-an-involution]]. By the theorem the numbers of even and of odd sums of $n$ differ by at most one, and they differ only for $n=1,2,5,7,12,15,22,26,\ldots$ and in the empty case $n=0$.
+  Draw the terms as rows of dots, the largest on top. The dots at the right ends of the first rows form a slope as long as each row is shorter by exactly one than the row before. If the smallest row is not longer than the slope, take it away and add one dot to each of the topmost rows, as many rows as it had dots. If it is longer, take the slope away and lay it below as a new row. This is the map in [[comb.partitions.pentagonal.proof-by-an-involution]]. By the theorem the numbers of even and of odd sums of $n$ differ by at most one, and they differ only for $n=1,2,5,7,12,15,22,26,\ldots$ and in the empty case $n=0$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -37,7 +37,7 @@ references: []
 requires:
 - atom: comb.moves.cancel
   capability: apply
-  reason: The signed count is the count of what the map leaves alone.
+  reason: The signed count is the signed count of what the map leaves alone.
 - atom: comb.partitions.pentagonal
   capability: compare
   reason: The example leads to the rule by which the general theorem is proved.

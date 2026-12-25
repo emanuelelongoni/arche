@@ -9,8 +9,15 @@
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim1.lean
     declaration: Arche.Developments.DoublingForEver.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, over every field of characteristic 0, so for the real and for the complex numbers, by
+      the calculations of the text. Beyond the claim: there is also a method that gives numbers to 1, -1, 1, ... and 1,
+      -2, 3, -4, ....'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: The opening, eight digits
   claim: >
@@ -19,8 +26,14 @@
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim2.lean
     declaration: Arche.Developments.DoublingForEver.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: 'Both parts of the claim, the second for all n in the integers. Beyond the claim: eight binary digits that are
+      all 1, read as a number with a sign (two''s complement), are -1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: Exercise 'What the rules decide'
   claim: >
@@ -29,8 +42,14 @@
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim3.lean
     declaration: Arche.Developments.DoublingForEver.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, over every field of characteristic 0, for every method as in m1, by the calculations
+      of the solution. Beyond the claim: for each of the series there is a method that gives it a number.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '''Weights that keep every limit'''
   claim: >
@@ -41,8 +60,16 @@
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim4.lean
     declaration: Arche.Developments.DoublingForEver.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for real and for complex weights and sequences, by the argument of the text; the sums
+      y_n even converge absolutely. The sizes of the weights add up to 2n - 1 for n >= 1. Beyond the claim: in the example
+      every place fades, the weights add up to 1, and y_n has no limit. That the third condition cannot be spared in general
+      is not part of this claim.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '''Averages and powers'', the two methods'
   claim: >
@@ -51,8 +78,15 @@
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim5.lean
     declaration: Arche.Developments.DoublingForEver.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for real and for complex terms. There are two methods in the sense of claim 1. One gives
+      s to a series exactly if the averages (s_0 + ... + s_(n-1))/n go to s, the other exactly if a_0 + a_1 x + a_2 x^2
+      + ... converges for 0 <= x < 1 and goes to s for x to 1 from below. Both give every convergent series its value.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''Averages and powers'', Frobenius'
   claim: >
@@ -62,8 +96,15 @@
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim6.lean
     declaration: Arche.Developments.DoublingForEver.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for real and for complex terms and real x, by the calculation of the text and the theorem
+      on fading weights. Both power series converge absolutely. For 1 - 2 + 3 - 4 + ... the averages are 0 and (m+1)/(2m+1)
+      in turn. The limit for x to 1 is the one from below.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''To the other side'''
   claim: >
@@ -74,8 +115,15 @@
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim7.lean
     declaration: Arche.Developments.DoublingForEver.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for real z. For z > 1 the averages pass every bound. It is also proved that 1 - 2x +
+      4x^2 - ... has the value 1/(1 + 2x) for 0 <= x < 1/2. Complex z, which only a margin note of the text mentions, is
+      not treated here.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: '''To the other side'', what averages cannot do'
   claim: >
@@ -84,8 +132,14 @@
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim8.lean
     declaration: Arche.Developments.DoublingForEver.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: Both parts of the claim, for averages that are numbered in any way (by n, by t to infinity, by x to 1). That
+      the averages exist is a hypothesis, as in the claim. It follows that they do not go to -1 or to any other number.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'Endless to the left'
   claim: >
@@ -95,8 +149,15 @@
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim9.lean
     declaration: Arche.Developments.DoublingForEver.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim: the two formulas for every n, the congruences modulo 10^n, and the two sums in the 10-adic
+      integers, which are built as the systems of numbers modulo 10^n that fit together. There 1 + 10 + 100 + ... converges
+      to the only v with 9v + 1 = 0. The addition digit by digit is not modelled.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
   place: Problem 'What averages can never reach'
   claim: >
@@ -106,8 +167,14 @@
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim10.lean
     declaration: Arche.Developments.DoublingForEver.Claim10.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for real and for complex terms, with the formulas for n >= 1. For 1 - 2 + 3 - ... the
+      quotient a_n/(n+1) is 1 or -1, so the averages have no limit; for 1 + 1 + 1 + ... the averages are (n+2)/2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m11
   place: '''To the other side'', the table made to measure'
   claim: >
@@ -117,8 +184,15 @@
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim11.lean
     declaration: Arche.Developments.DoublingForEver.Claim11.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for real and for complex numbers. The method of the rule gives s to a series exactly
+      if 2 s_n - s_(n+1) goes to s; it gives -1 to 1 + 2 + 4 + ... and every convergent series its value. Beyond the claim:
+      the weights add up to 1, their sizes to 3, and each place fades.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m12
   place: '''To the other side'', the method of Borel is not the next ring'
   claim: >
@@ -129,5 +203,13 @@
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim12.lean
     declaration: Arche.Developments.DoublingForEver.Claim12.certificate
-    scope: To be written.
-    status: open
+    scope: 'Both parts of the claim, by examples with real terms. In the first the sum of s_n t^n/n! is sin(e^t) for every
+      t; the limit is 0, and without the first term there is none. In the second s_n = 1 for N <= n <= N + sqrt N with N
+      = 1, 4, 16, ... and 0 otherwise: the averages go to 0, but the average with the weights e^(-t) t^n/n! is at least
+      1/e^2 for t = N and at most 16/t for t = 2N, N >= 4. All sums converge for t >= 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

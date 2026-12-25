@@ -337,3 +337,4 @@ import Arche.Drills.Items.FourCards
 import Arche.Drills.Items.Postman
 import Arche.Drills.Items.CoinsAndDebts
 import Arche.Drills.Items.FadingWeights
+import Arche.Drills.Items.DoublingForEver

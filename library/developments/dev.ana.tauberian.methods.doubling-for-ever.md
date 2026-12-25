@@ -42,7 +42,7 @@ Let $h$ be the second. Without the first term it is $-2 + 3 - 4 + \cdots$ Add th
 
 [We know these two numbers][^lamp]. Averages gave the first one and power series gave both. Now we see that they had no choice.
 
-[^lamp]: [What does a power series do at its border?](/read/dev.ana.series.abel.fading-weights) There $\frac12$ was the share of the steps at which a lamp is on, if it is switched on and off at every step.
+[^lamp]: [What does a power series do at its border?](/read/dev.ana.series.abel.fading-weights) There $\frac12$ was the share of the steps at which a lamp is on, if the switch is pressed once at every step.
 
 And some series get no number from any method that follows the rules.
 
@@ -104,7 +104,7 @@ Take $x_n = \frac{(-1)^n}{\sqrt n}$ for $n \ge 1$. The two parts of $y_n$ have t
 
 ## Averages and powers
 
-So we have two methods. *Averages:* the limit of $\frac{s_0 + s_1 + \cdots + s_{n - 1}}n$. *Powers:* the limit of $a_0 + a_1x + a_2x^2 + \cdots$ for $x \to 1$ from below, if these series converge for $0 \le x < 1$. Both follow the two rules: if one takes away the first term $a_0$, the averages and the power series change by something that goes to $a_0$. And both keep old values. Which one reaches farther?
+So we have two methods. *Averages:* the limit of $\frac{s_0 + s_1 + \cdots + s_{n - 1}}n$. *Powers:* the limit of $a_0 + a_1x + a_2x^2 + \cdots$ for $x \to 1$ from below, if these series converge for $0 \le x < 1$. Both follow the two rules. For the third line of our list: if a series gets a number, then without its first term $a_0$ the averages, or the power series, become smaller by something that goes to $a_0$. And both keep old values. Which one reaches farther?
 
 The series $1 - 2 + 3 - 4 + \cdots$ speaks for the powers. Every second average is $0$, and the others go to $\frac12$. But its power series $\frac1{(1 + x)^2}$ goes to $\frac14$.
 

@@ -1447,3 +1447,15 @@ import Arche.Developments.FadingWeights.Claim6
 import Arche.Developments.FadingWeights.Claim7
 import Arche.Developments.FadingWeights.Claim8
 import Arche.Developments.FadingWeights.Claim9
+import Arche.Developments.DoublingForEver.Claim1
+import Arche.Developments.DoublingForEver.Claim2
+import Arche.Developments.DoublingForEver.Claim3
+import Arche.Developments.DoublingForEver.Claim4
+import Arche.Developments.DoublingForEver.Claim5
+import Arche.Developments.DoublingForEver.Claim6
+import Arche.Developments.DoublingForEver.Claim7
+import Arche.Developments.DoublingForEver.Claim8
+import Arche.Developments.DoublingForEver.Claim9
+import Arche.Developments.DoublingForEver.Claim10
+import Arche.Developments.DoublingForEver.Claim11
+import Arche.Developments.DoublingForEver.Claim12

@@ -57,7 +57,7 @@ In a finite set every point walks a tail once and then a cycle for ever. In a co
    - *Needs* [What can be said with distances alone?](analysis.md#nearness): Distance, convergence and continuous maps.
    - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](analysis.md#nearness): Closed sets.
    - *Needs* [What is missing between the fractions?](analysis.md#line-gaps): A sequence of numbers that falls and stays above a bound has a limit.
-   - *Needs* [What does compactness mean for a distance?](topology.md#compact): In a compact metric space every sequence has a convergent subsequence.
+   - *Needs* [Which spaces are small, if one can measure?](topology.md#compact): In a compact metric space every sequence has a convergent subsequence.
    - *Helped by* [When does repeating a step lead to a solution?](analysis.md#contraction): There every orbit converges, because the steps shrink like a geometric series.
    - *Helped by* [How can one see whether an infinite sum has a value?](analysis.md#series): Why $1+\frac12+\frac13+\cdots$ grows beyond every bound.
    - *Leads to* [How can one know the end without following the way?](#first-orbits): The limit set exists, but how does one find it?
@@ -176,9 +176,9 @@ Measure and time.
 1. **Why does almost every point return?** 4 atoms.
    - *Needs, traced:* [What does it look like backwards?](probability.md#chains) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [When does a chain settle?](linear.md#positive-matrices)
 2. **When must patterns repeat?** 4 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [Which patterns survive every colouring?](combinatorics.md#ramsey) · [Why does almost every point return?](#return)
+   - *Needs, traced:* [Is there one margin for all points?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [Which patterns survive every colouring?](combinatorics.md#ramsey) · [Why does almost every point return?](#return)
 3. **What does Furstenberg's idea say about numbers?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [When must patterns repeat?](#return) · [Why does almost every point return?](#return) · [What does every large graph look like from afar?](combinatorics.md#turan)
+   - *Needs, traced:* [Is there one margin for all points?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [When must patterns repeat?](#return) · [Why does almost every point return?](#return) · [What does every large graph look like from afar?](combinatorics.md#turan)
    - Joins: [What must a dense set contain?](numbers.md#additive)
    - *Missing, statement:* Furstenberg's correspondence principle. The bridge between dense sets of integers and measure-preserving systems.
 
@@ -210,7 +210,7 @@ Symbols, entropy, stretching.
 ### How is disorder measured?
 
 1. **How fast do orbits separate?** 3 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [How do local facts become finite ones?](topology.md#compact) · [How is uncertainty measured?](probability.md#entropy) · [Why is there one dominant direction?](linear.md#positive-matrices)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [Is there one margin for all points?](topology.md#compact) · [How is uncertainty measured?](probability.md#entropy) · [Why is there one dominant direction?](linear.md#positive-matrices)
    - *Missing, statement:* The variational principle: topological entropy is the supremum of the measure entropies. Both entropies are held and never compared.
 
 <a id="hyperbolic-dyn"></a>
@@ -239,7 +239,7 @@ Symbols, entropy, stretching.
 
 1. **How are boxes counted?** 3 atoms.
 2. **What does self-similarity give?** 4 atoms.
-   - *Needs, traced:* [What does compactness mean for a distance?](topology.md#compact) · [How are boxes counted?](#fractals) · [What is length for a complicated set?](analysis.md#measure)
+   - *Needs, traced:* [Which spaces are small, if one can measure?](topology.md#compact) · [How are boxes counted?](#fractals) · [What is length for a complicated set?](analysis.md#measure)
 
 <a id="lattices-flow"></a>
 

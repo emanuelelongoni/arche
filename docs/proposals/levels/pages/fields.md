@@ -297,7 +297,7 @@ Where one automorphism generates everything, and what continuity adds.
 2. **What are all automorphisms of the algebraic closure of a finite field?** 15 atoms.
    - *Needs, traced:* [Which contains which?](#finite-fields)
 3. **What is a profinite group?** 2 atoms.
-   - *Needs, traced:* [Why are products of compact spaces compact?](topology.md#compact) · [How many characters has a finite abelian group?](groups.md#duality-ab)
+   - *Needs, traced:* [Why is a product of compact spaces compact, and what does it cost?](topology.md#compact) · [How many characters has a finite abelian group?](groups.md#duality-ab)
 4. **Which fields are almost algebraically closed?** *(tangent)* 2 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points) · [Why is nothing lost in either direction?](#galois) · [Which polynomials survive every permutation?](rings.md#invariants) · [How many subgroups of each order are there?](groups.md#p-groups) · [What does a radical step look like in the group?](#radicals) · [When are there as many symmetries as the degree?](#symmetric-extension)
 

@@ -121,7 +121,7 @@ A set together with a rule, subject to a few conditions, that says which sets li
    - *Needs* [Which sets lie all around a point?](#without-distance): Continuity, and distances with the same open sets.
    - *Helped by* [What does an isomorphism keep?](groups.md#homs): The same question for groups, where a bijective homomorphism always has an inverse homomorphism.
    - *Helped by* [Which points does a set touch?](#without-distance): Closed sets and continuity.
-   - *Leads to* [What can be added to a space to make it compact?](#compact): From a compact space to a Hausdorff space a continuous bijection is always a homeomorphism.
+   - *Leads to* [Where do the points go that run away?](#compact): From a compact space to a Hausdorff space a continuous bijection is always a homeomorphism.
    - *Leads to* [What does a map to two colours detect?](#connected): A property that open sets can see is a way to prove that two spaces are different.
    - *Leads to* [Is every transitive action an action on cosets?](groups.md#coset-actions): A nonempty space in which all points look alike corresponds, as a set, to the group of its homeomorphisms modulo the stabiliser of a point.
    - *For the writer:* Orbits of a group action are recalled in the margin. The word complete is the only one needed from top.compact.sequential. That the interval with its ends differs from the line is shown by the problem on moving points, one orbit against two. Leave out the paragraph on products in top.tube.closed-map and the one on homeomorphisms over $X$. The words compact and Hausdorff belong to the lead and not to the page. The interval $[0,1)$ and the circle carry the usual distances. The page should end with the plan for proving that two spaces are different, find a property that open sets can see. The example top.compact.eg-circle mentions compactness, so show only its first paragraph. The picture for the opening is the line above the interval with the points $0,1,2,3$ joined to their images. The problem x.top.nearness.moving-points closes the page.
@@ -172,8 +172,8 @@ By taking a part, by taking lists of points, by putting spaces side by side and 
    - *Helped by* [What does a product know of its factors?](categories.md#uniqueness): The same property, that maps into a product are pairs of maps, in any category.
    - *Helped by* [What does a product receive, and what does it send?](groups.md#direct): The same for groups.
    - *Leads to* [What does a product look like in twelve places?](categories.md#uniqueness): Products of groups, rings, spaces and orders have one description by the maps into them. For spaces this is a theorem, [[cat.families.rings-and-spaces]].
-   - *Leads to* [Why are products of compact spaces compact?](#compact): With this topology every product of compact spaces is compact. With all products of open sets this fails.
-   - *Leads to* [What does compactness mean for a distance?](#compact): The projection along a compact factor is a closed map, and this property characterises compact spaces.
+   - *Leads to* [Why is a product of compact spaces compact, and what does it cost?](#compact): With this topology every product of compact spaces is compact. With all products of open sets this fails.
+   - *Leads to* [Is a limit of solvable problems solvable?](#compact): The projection along a compact factor is a closed map, and this property characterises compact spaces.
    - *Leads to* [What is the Cantor space?](#recognise): The product of a countably infinite family of discrete spaces with two points.
    - *For the writer:* The words *universal property* belong here. The page calls the test for maps by this name and says that part (c) is the reason for the definition. A reader who knows products from a category meets them again and nothing is defined twice. The picture for the opening shows bars of length $1,\frac12,\frac13,\dots$ above the numbers $1,2,3,\dots$ and one horizontal line that has to fit into all of them. Draw also the function $xy/(x^2+y^2)$ by its values on lines through the origin. The part on sequences needs [[top.infinity.tail]]. Compactness is named only in the leads. Recall that in a Hausdorff space two different points have disjoint open sets around them, and quote that $(x,y)\mapsto xy$ is continuous on the plane. In the witness on closed projections leave out its last paragraph or mark it as a look ahead. The problems x.top.built.graph and x.top.built.diagonal close the page. The third part of the second one shows that the condition cannot be left out.
 3. **How are points glued?** **Exists:** `dev.top.built.quotient-map.the-superfluous-point`. 3 atoms.
@@ -256,7 +256,7 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Needs* [How many coordinates may an open set restrict?](#gluing-spaces): The example lies in a product, and sequences in a product converge in each coordinate.
    - *Needs* [What do countable lists buy?](#opens): Countable local bases.
    - *Leads to* [What can be said with distances alone?](analysis.md#nearness): In metric spaces sequences also test whether a map is uniformly continuous, [[ana.near.sequences]].
-   - *Leads to* [What can be added to a space to make it compact?](#compact): There is an infinite compact Hausdorff space with a countable dense set in which only the sequences that finally stand still converge.
+   - *Leads to* [How many new points give every bounded sequence a limit?](#compact): There is an infinite compact Hausdorff space with a countable dense set in which only the sequences that finally stand still converge.
    - *For the writer:* The proof has one idea, to choose one point from each set of a decreasing local base. The next reading but one repeats it with other stages, so set it out in steps that can be reused. Say in the margin that a union of countably many countable sets is countable and that the real numbers are not, [[top.trace.interval-uncountable]]. The picture shows the functions as rows of dots with finitely many places marked. Countable local bases are sufficient and not necessary, so say that a space without them may still be fine. The remark on filters and nets in the witness is a look ahead. The problem x.top.filters.two-topologies belongs after the reading on filters, because its first part needs them.
 2. **What does a limit remember of a family?** **Exists:** `dev.top.filters.filters-suffice.close-enough`. 2 atoms.
    - *Answer:* Only which sets contain all values from some moment on, or all values close enough to a point. These sets form a filter, and all limits of calculus with a finite value are limits along suitable filters. Filters see the whole topology. A point lies in the closure of a set exactly if a proper filter that contains the set converges to it, a map is continuous exactly if it carries convergent filters to convergent ones with the right limits, and every proper filter has at most one limit exactly if the space is a Hausdorff space.
@@ -307,10 +307,10 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Needs* [What does a limit remember of a family?](#convergence): Filters, their images and their limits.
    - *Needs* [How does one converge without counting?](#convergence): Nets, subnets and cluster points.
    - *Needs* [How many coordinates may an open set restrict?](#gluing-spaces): The example is a product.
-   - *Helped by* [Why are products of compact spaces compact?](#compact): Tychonoff's theorem, with one proof by ultrafilters.
+   - *Helped by* [Why is a product of compact spaces compact, and what does it cost?](#compact): Tychonoff's theorem, with one proof by ultrafilters.
    - *Leads to* [How does an ultraproduct prove it again?](logic.md#compactness): An ultrafilter also decides which statements are true for most factors of a product of structures.
    - *Leads to* [How does one calculate with them?](logic.md#nonstandard): There a bounded sequence is itself a number, and its limit along the ultrafilter is the real number infinitely close to it.
-   - *Leads to* [What can be added to a space to make it compact?](#compact): The ultrafilters on a set form a compact Hausdorff space themselves.
+   - *Leads to* [How many new points give every bounded sequence a limit?](#compact): The ultrafilters on a set form a compact Hausdorff space themselves.
    - *For the writer:* Existence of ultrafilters uses Zorn's lemma, which is recalled in the margin with a link, [[grp.order.zorn]]. Tychonoff's theorem is quoted in the witness, and proved in the inquiry on compactness. The proof that a maximal filter splits unions is worth a comparison with the proof that a maximal ideal is prime. In [[top.filters.limit-map]] compactness and separation are existence and uniqueness of limits. Say in one sentence that the topology is determined by the operation that gives each ultrafilter its limit, with a link to [[cat.monads.compact]]. The problem x.top.filters.ultralimit closes the page and answers the opening.
 6. **What does "equally close everywhere" mean without a distance?** *(tangent)* **Exists:** `dev.top.filters.extend.settling-down`. 4 atoms.
    - *Answer:* It means that sets of pairs are given, one for each degree of closeness, with three rules in place of the rules for a distance. With such a uniformity one can speak of uniformly continuous maps and of Cauchy filters. Each topological group has one, because two elements $x$ and $y$ can be compared by $x^{-1}y$. On a compact space every continuous map is uniformly continuous. A uniformly continuous map into a complete Hausdorff space extends from a dense part to the whole.
@@ -333,13 +333,132 @@ A net, which is a family of points whose stages are compared and not counted, or
 
 ### What does compactness let one do?
 
-1. **How do local facts become finite ones?** 9 atoms.
-2. **Why are products of compact spaces compact?** 7 atoms.
-   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice)
-3. **What does compactness mean for a distance?** 5 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](#compact)
-4. **What can be added to a space to make it compact?** 9 atoms.
-5. **What do sequences do on their way to infinity?** *(tangent)* 9 atoms.
+Two things, and they are the same thing seen from two sides. What is known near each point becomes known for the whole space with one bound for all points. And closed conditions of which any finitely many can be met can all be met by one point, even if nobody can say which. In a space with a distance compactness means that nothing is missing and that finitely many balls of any given radius are enough. A space without it can sometimes be completed by new points, by a single one or by as many as there are ultrafilters.
+
+*What belongs here.* A reading belongs if it uses the finite choice from a covering, or asks where a point goes that leaves every compact set. That limits of ultrafilters describe compact spaces is told in *Convergence without counting*. Compact sets of functions belong to the maps between two spaces, and the extension of functions from closed subsets belongs to the question whether there are enough functions.
+
+1. **Is there one margin for all points?** 3 atoms.
+   - *Answer:* In a compact space, yes. If a property holds for the empty set, passes to subsets and to unions of two sets, and holds for some open set around every point, then it holds for the whole space. This is an induction on the space, and only compact spaces have it. With a distance it gives one radius that serves at every point.
+   - *Opening:* Give every $x>0$ in $[0,1]$ the numbers between $0$ and $2x$, and give $0$ the numbers below $\frac1{10}$. In its own set the point $\frac1{1000}$ has a margin of only $\frac1{1000}$, and the point $\frac1{1000000}$ has still less. No margin seems to be good for all points. Yet everything closer than $\frac1{20}$ to any point you like lies together in one of the given sets. Where did the small margins go?
+   - *Afterwards the reader can* turn a statement of the form "every point has some" into "one is good for all", or say why this fails
+   - *Afterwards the reader can* decide which properties of sets pass to subsets and to unions of two sets
+   - *Afterwards the reader can* find the best margin for a covering of an interval
+   - *Afterwards the reader can* prove that an infinite subset of a compact space accumulates somewhere
+   - *Needs* [What if a filter decides about every set?](#convergence): The word compact in its general sense, for spaces with and without a distance.
+   - *Needs* [What can be said with distances alone?](analysis.md#nearness): Balls, and what uniformly continuous means.
+   - *Helped by* [What does a limit remember of a family?](#convergence): A family of sets that is closed under supersets and intersections. Here all is turned upside down.
+   - *Leads to* [Is a limit of solvable problems solvable?](#compact): The same induction proves that a closed condition with a compact unknown gives a closed condition on the parameter.
+   - *Leads to* [Can an element be put together from fractions?](rings.md#spectrum): The prime ideals of a commutative ring with $1$ always form a compact space, by a theorem, ring.primary.spectrum-topology. There the reason is that a sum equal to $1$ has only finitely many terms.
+   - *Leads to* [Why are area and slope inverse to each other?](analysis.md#riemann-integral): The sums over thinner and thinner strips come close to the area because one $\delta$ serves for the whole interval. That is the theorem on uniform continuity of this page.
+   - *Leads to* [When is there a smallest closed set around every set?](algebra.md#two-orders): Induction on the natural numbers also says that a set with certain closure properties is everything. The two inductions are only alike.
+   - *For the writer:* Two wrong turns. The first is to take the least of all margins. They are infinitely many, and here their greatest lower bound is $0$. The second is better and still wrong. Choose finitely many of the sets that cover $[0,1]$, namely $U_0$ and $U_1$, and take the smaller of the margins $\frac1{10}$ and $1$ of the points $0$ and $1$. The number $\frac1{10}$ fails at $\frac1{20}$. A point near the end of a set is covered and has little room. The repair is to halve each ball, and this is Step 2 of the proof. Say that the family of good sets is called an ideal of subsets, and that this is a likeness to ideals of rings that a theorem makes exact for the ring of all subsets of a set; the word is not needed later. Recall that a subset is compact as a space of its own. Separation of a point from a compact set in a Hausdorff space, known from *Open sets*, is a good second use, and the reader can write it again as an induction. The theorem on uniform continuity takes two lines after the theorem on margins. Picture, the unit interval with the triangle of the sets $U_x$ drawn above it, and a ribbon of width $\frac1{20}$ to each side. The problem x.top.finite.crowded closes the page, and part (b) of it is used again on the page about distances.
+2. **Is a limit of solvable problems solvable?** 4 atoms.
+   - *Answer:* If the unknown ranges over a compact space and the condition is closed, yes. The parameters for which a solution exists then form a closed set. If the unknown can run away, a limit of solvable problems may have no solution. Compact spaces are exactly the spaces of unknowns for which this never happens, whatever the space of parameters is.
+   - *Opening:* The equation $ax=1$ can be solved for $a=\frac1{10}$, for $\frac1{100}$, for $\frac1{1000}$ and so on, but not for the limit $0$. Now allow only solutions between $-10$ and $10$. The set of all good $a$ has become smaller, and it now contains all its limits. How can a prohibition bring about that nothing is lost at the limit?
+   - *Afterwards the reader can* decide whether the parameters for which something exists form a closed set
+   - *Afterwards the reader can* find what runs away when they do not
+   - *Afterwards the reader can* prove that a strict inequality which holds for all points of a compact space survives a small change of the parameter
+   - *Afterwards the reader can* show that the greatest value depends continuously on a parameter
+   - *Needs* [Is there one margin for all points?](#compact): The induction on a compact space, which proves the tube lemma.
+   - *Needs* [How many coordinates may an open set restrict?](#gluing-spaces): The topology of a product, and that projections need not carry closed sets to closed sets.
+   - *Leads to* [Why is a product of compact spaces compact, and what does it cost?](#compact): The second half of the page puts compactness into closed sets. In this form it chooses points.
+   - *Leads to* [What do fibres and projections do?](geometry.md#varieties-dict): For equations with polynomials over an algebraically closed field projective space plays the part of the compact space, by a theorem, geo.varieties.complete. The two theorems are alike and neither follows from the other, since the closed sets are different.
+   - *Leads to* [Is there a best one at all?](analysis.md#best-function): A best answer among functions need not exist, because the space of functions is rarely compact.
+   - *Leads to* [When does a law of change fix the future?](analysis.md#contraction): There too a solution depends continuously on the data, for another reason.
+   - *For the writer:* The wrong turn is to say that a shadow of a closed set is closed because the projection is continuous. Continuity pulls closed sets back and does not push them forward. The attempted proof breaks where one takes for each value of the unknown a rectangle around it and then intersects infinitely many second sides. The tube lemma is that place. The page has four short theorems and one idea. Say the form with closed sets, top.tube.fip, by taking complements in the definition, and only for the whole space, since the atom is stated for a subset. The proof that teaches most is the converse in top.compact.closed-projection. To test $X$, one builds a space of parameters from the difficulty, $X$ with one more point that is approached exactly along the given closed sets. It is the first new point at infinity of this inquiry. In that proof write the closed set in the plane $X\times Y$, and draw it. The notes top.family.tube, top.tube.projection and top.tube.fip are short; the page says them in full sentences. The picture is the hyperbola with light from above, and its shadow with a hole at $0$, beside the same curve cut off at the heights $10$ and $-10$. In x.top.finite.best-answer, which closes the page, the greatest value moves gently and the place where it is attained jumps.
+3. **Why is a product of compact spaces compact, and what does it cost?** 4 atoms.
+   - *Answer:* Because only coverings by sets that look at one coordinate have to be tested, and for these each coordinate can be treated by itself. That this is enough is a lemma of Alexander, which holds for every space. At the end one has to choose a point in each factor. This cannot be avoided, since the theorem for all products implies the axiom of choice.
+   - *Opening:* Infinitely many nonempty sets are given, and nobody says how to pick an element from each. Put into every set one additional point that has a name. Now at least one list can be written down, the list of all the additional points. Use nothing but the theorem that products of compact spaces are compact, and you get a list of elements of the old sets. How can a theorem about open sets choose?
+   - *Afterwards the reader can* test compactness on a subbase
+   - *Afterwards the reader can* decide which ordered sets are compact
+   - *Afterwards the reader can* say where the proof of Tychonoff's theorem uses the axiom of choice, and why it must
+   - *Afterwards the reader can* explain why the theorem fails if every product of open sets is called open
+   - *Needs* [Is a limit of solvable problems solvable?](#compact): Closed sets of which any finitely many have a common point.
+   - *Needs* [How many coordinates may an open set restrict?](#gluing-spaces): The product topology and its subbase.
+   - *Needs* [How few open sets does one have to name?](#without-distance): What it means that a family of sets generates a topology.
+   - *Helped by* [What if a filter decides about every set?](#convergence): The last problem there proves the theorem with ultrafilters, and the two proofs can be laid side by side.
+   - *Leads to* [If any finitely many wishes can be granted, can all?](#compact): What does one win if one has a compact space of all attempts?
+   - *Leads to* [Which theorems of other fields are choice in disguise?](logic.md#choice): That every vector space has a basis also needs the axiom of choice. The theorem of this page is another statement of the same strength.
+   - *Leads to* [What is a profinite group?](fields.md#infinite-galois): The automorphisms of an infinite extension form a closed subset of a product of finite sets, so they form a compact space, by this theorem.
+   - *Leads to* [Why do finiteness theorems become compactness?](numbers.md#adeles): A product of infinitely many spaces that are only locally compact is a different matter, and one has to restrict almost all coordinates.
+   - *For the writer:* The wrong turn is to replace every open set of a covering by one of the sets that look at one coordinate and contain it. These are larger, and a finite part of the new covering says nothing about the old one. Alexander's lemma repairs this with a covering that is as large as it can be without a finite part. Zorn's lemma is recalled in the margin. The ordered sets are the first use of the lemma, before products, because there one sees two rays do the whole work. They also give the compactness of $[a,b]$ once more. Then the proof for products has four lines. For the price, Kelley's proof is retold with the picture of the opening. The empty product and an empty factor are allowed in Tychonoff's theorem. The space of all pairs of closed conditions is not needed. Say without proof, or leave out, that for factors that are Hausdorff spaces less than the full axiom suffices. Drill, with all products of open sets as open sets the set of all sequences of zeros and ones is an infinite space in which every set is open, and such a space is not compact. Picture, a row of columns, each with the old set as a cloud and the additional point above it, and a path along the upper points that dips into finitely many clouds. The rational numbers between $0$ and $1$ in top.finite.order make a good last question, which subset lacks a least upper bound.
+4. **If any finitely many wishes can be granted, can all?** 3 atoms.
+   - *Answer:* Yes, if the wishes are closed sets in a compact space. The art is to find this space. Often it is the space of all attempts, right or wrong, and each wish looks at finitely many places of an attempt. So an infinite graph can be coloured with $k$ colours if its finite parts can, and a plane can be tiled if large squares can. In the other direction, what is impossible is already impossible for finitely many reasons.
+   - *Opening:* Colour the points of the plane so that two points at distance exactly $1$ never have the same colour. Three colours are not enough, and seven points show it. In 2018 a set of $1581$ points was found that shows that four are not enough either. Was it luck that a finite set does it? Could it have been that every finite set of points can be coloured with four colours and only the plane as a whole cannot?
+   - *Afterwards the reader can* pass from every finite part to the whole by choosing a compact space of attempts
+   - *Afterwards the reader can* read the same theorem backwards and find that an impossibility has a finite reason
+   - *Afterwards the reader can* check that a wish is a closed set by naming the places it looks at
+   - *Afterwards the reader can* show with an example what goes wrong with infinitely many colours or infinitely many kinds of tiles
+   - *Needs* [Is a limit of solvable problems solvable?](#compact): Compactness said with closed sets.
+   - *Needs* [Why is a product of compact spaces compact, and what does it cost?](#compact): The space of all attempts is a product of finite sets.
+   - *Needs* [How few colours keep neighbours apart?](combinatorics.md#graph-means): What it means to colour a graph.
+   - *Leads to* [What is compactness, and what does it build?](logic.md#compactness): A set of sentences has a model if every finite part has one. The colouring theorem follows from this too, and the space of all complete theories is compact.
+   - *Leads to* [What happens in infinite sets?](combinatorics.md#ramsey): From infinite sets back to finite ones, by the same kind of argument.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): A polynomial with whole coefficients that has a zero modulo every power of a prime $p$ has a zero in the $p$-adic integers, because these form a compact space.
+   - *Leads to* [How does one unsolvable question make others?](computation.md#no-procedure): That a finite set of tiles cannot tile the plane is seen on some square. But no procedure decides for every set of tiles whether it can.
+   - *For the writer:* The wrong turn is to colour point after point, each time with a colour that is still allowed. An early choice can be wrong and show it only much later, and a good colouring of one finite set need not continue to a larger one. The smaller wrong turn is to forget compactness. Any finitely many of the wishes "larger than $n$" can be granted by a natural number, and all together cannot. The opening needs seven points and eleven segments, drawn as two pairs of triangles with a common corner. The proof that every finite set decides is the colouring theorem, and the finiteness of the number of colours is used at one place only, the compactness of the factors. The history has moved since 2018. In October 2026 a proof was announced that five colours are not enough either, so that only six and seven would remain. Look up its state before writing and say only what is confirmed. Hall's theorem for finite sets is quoted from comb.order.hall in one sentence, that finitely many people with lists of candidates can all get different ones if any $m$ of them have at least $m$ candidates together. König's lemma, comb.ramsey.konig, is the case of a list and fits in the margin. That no procedure decides about tiles is quoted (Berger 1966). Picture, the seven points, and beside it a box of all colourings from which each edge cuts a piece. The problem x.top.finite.tiles closes the page.
+5. **Which spaces are small, if one can measure?** 3 atoms.
+   - *Answer:* Those that are complete and, for every radius, a union of finitely many balls of this radius. This is the same as compactness, and the same as the existence of a convergent subsequence for every sequence. For subsets of a space of vectors of finite dimension it means closed and bounded. A normed space has a compact unit ball only if its dimension is finite.
+   - *Opening:* How many balls of radius $1$ that do not overlap fit into a ball of radius $2.5$? In our space fewer than sixteen, because $2.5^3$ is less than $16$. Now take the space of all sequences with a finite sum of squares. There infinitely many of them fit. Put one centre on every axis, at distance $\sqrt2$ from the middle. Any two centres are at distance $2$, and $\sqrt2+1$ is less than $2.5$.
+   - *Afterwards the reader can* pass between coverings, subsequences and finite nets of points
+   - *Afterwards the reader can* decide whether a subset of $\mathbb R^n$ or of the space of sequences is compact
+   - *Afterwards the reader can* explain why closed and bounded is enough in finite dimension and not in general
+   - *Afterwards the reader can* prove that a compact space with a distance contains no smaller copy of itself
+   - *Needs* [Is there one margin for all points?](#compact): Coverings, and points where an infinite set accumulates.
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](analysis.md#nearness): Completeness, and the closed subsets of a complete space.
+   - *Needs* [When does a distance come from a length?](analysis.md#nearness): Norms, and that in finite dimension they all give the same limits.
+   - *Leads to* [When must a sequence of functions have a convergent subsequence?](#function-spaces): Which sets of functions are small in this sense? A new condition is needed besides boundedness.
+   - *Leads to* [Which operators are almost finite?](analysis.md#compact-operators): If the unit ball is not compact, one looks for linear maps that send it into a compact set.
+   - *Leads to* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral): The direction in which a symmetric matrix stretches most exists because the unit sphere of $\mathbb R^n$ is compact.
+   - *Leads to* [How is a packing bounded from above?](geometry.md#packing): In finite dimension volume bounds the number of disjoint balls. How good is this bound?
+   - *Leads to* [What is a straight path, and when is it shortest?](geometry.md#inside-surface): On a complete surface closed bounded sets are compact again, by a theorem of Hopf and Rinow, geo.riemannian.hopf-rinow, and shortest paths exist.
+   - *For the writer:* The wrong turn is the rule from school that closed and bounded is enough. Try to choose a convergent subsequence from the centres of the opening. Each coordinate converges to $0$, and the centres keep their distance $2$ from each other. A second try is to demand that the directions become thinner. This is not enough either, as the box with edges $\frac1{\sqrt n}$ shows, while the box with edges $\frac1n$ is compact. The main proof is Step 3 of the first theorem, in which bad balls shrink to a point. The proof that teaches most is part (c) of the theorem on the unit ball. A finite net for one radius is by scaling a net for every radius. Parts (a) and (b) of it follow at once from ana.near.finite-dimension and ana.near.closed, so do not prove them again. That the space of sequences is complete is quoted. The volume of a ball of radius $r$ in space is $r^3$ times that of a ball of radius $1$. Picture, the large ball with small balls on three axes and a row of dots, and the box as bars of falling height. The problem x.top.compact.isometry closes the page, and x.top.compact.distance is a drill, with the hyperbola of an earlier page.
+6. **Can yes and no reach every point?** *(tangent)* 3 atoms.
+   - *Answer:* Yes, one endless list of answers names each point of a nonempty compact space with a distance, and close lists name close points. So every such space is a continuous image of one single space, that of all sequences of zeros and ones. If the lists are laid into an interval of time and the gaps are crossed in a straight line, one gets a curve that passes through every point of a square.
+   - *Opening:* Write a time between $0$ and $1$ in base three, for example $\frac34=0.202020\dots$ If only the digits $0$ and $2$ occur, halve them and deal them out in turn, to $x$ and to $y$, and read both in base two. At the time $\frac34$ one is at $x=0.111\dots=1$ and $y=0$. At $\frac14=0.020202\dots$ one is at the opposite corner. Between $\frac13$ and $\frac23$ there is no such time, so one walks straight on. This walk has no jump and leaves out no point of the square.
+   - *Afterwards the reader can* compute the place from the time, and a time from the place
+   - *Afterwards the reader can* name the points of a compact metric space by lists of zeros and ones
+   - *Afterwards the reader can* extend a continuous map from a closed set of times to the whole interval
+   - *Afterwards the reader can* explain why the curve must pass through some points more than once
+   - *Needs* [Which spaces are small, if one can measure?](#compact): Finitely many small sets cover the space, at every scale.
+   - *Needs* [Is a limit of solvable problems solvable?](#compact): Shrinking closed sets have a common point.
+   - *Needs* [What happens if the digits go on to the left?](numbers.md#approximations): Numbers as lists of digits, here in base two and three and to the right.
+   - *Leads to* [What is the Cantor space?](#recognise): The space of all lists of zeros and ones can be recognised by a few properties.
+   - *Leads to* [What does self-similarity give?](dynamics.md#fractals): A compact set made of smaller copies of itself has addresses in as many letters as there are copies. The two constructions are alike. There the pieces are given and here they have to be found.
+   - *Leads to* [What does a map to two colours detect?](#connected): The curve cannot be one to one. A square stays in one piece if a point is removed, and an interval does not.
+   - *Leads to* [What is a subshift?](dynamics.md#symbols): Naming points by lists turns a map into the shift of the list by one place.
+   - *For the writer:* The wrong turn is to think that points and lists are the same. The lists $1,0,0,0,\dots$ and $0,1,1,1,\dots$ give the same number $\frac12$. This has to be so. If the names were unique, the map from lists to points would be a continuous bijection from a compact space to a Hausdorff space, so a homeomorphism, and an interval would fall into two closed pieces like the space of lists. Quote this theorem, top.infinity.bijection, which the next page proves. For countable products only the proof by the diagonal sequence is new. With Tychonoff's theorem part (b) would need no proof, but here no axiom of choice for uncountable families is used. In top.compact.cantor the first step takes a drawing, a square cut into four, each piece into four again, with the pieces named by two, then four digits. The proof that teaches most is the last one, that short gaps give short walks. The old proof with Tietze's theorem waits for the inquiry on functions. Picture, the first two stages of the walk with the times $0,\frac14,\frac13,\frac23,\frac34,1$ at their points $(0,0),(0,1),(\frac12,1),(\frac12,0),(1,0),(1,1)$. A drill asks for the place at the time $\frac1{13}$, which in base three is $0.002002\dots$ The halved digits are $0,0,1,0,0,1,\dots$ Dealt out in turn they give $x=0.010010\dots=\frac27$ and $y=0.001001\dots=\frac17$.
+7. **Where do the points go that run away?** 3 atoms.
+   - *Answer:* To one new point, if one wants no more than one. Its neighbourhoods are forced. If the result is to be a compact Hausdorff space, they must be the sets that leave out only a compact part of the old space. This works exactly if every old point has a compact neighbourhood. A line becomes a circle, a plane becomes a sphere.
+   - *Opening:* Solve $\varepsilon x^2-x+1=0$ for small $\varepsilon$. For $\varepsilon=0.01$ the solutions are about $1.01$ and $98.99$, for $\varepsilon=-0.01$ they are about $0.99$ and $-100.99$. The first one walks quietly through $1$. The second one jumps from the far right to the far left, and at $\varepsilon=0$ it is missing. Bend the line to a circle and add one point. Now it does not jump at all.
+   - *Afterwards the reader can* find the space that arises from a given one by one new point
+   - *Afterwards the reader can* decide whether a sequence tends to the new point, and which functions extend to it
+   - *Afterwards the reader can* show that the new space has no other topology that is compact and Hausdorff
+   - *Afterwards the reader can* use that a continuous bijection from a compact space to a Hausdorff space is a homeomorphism
+   - *Needs* [Is there one margin for all points?](#compact): The definition of compactness, and coverings.
+   - *Needs* [When are there enough opens to tell points apart?](#opens): Hausdorff spaces, and that their compact subsets are closed.
+   - *Needs* [When are two spaces the same?](#without-distance): Homeomorphisms, and continuous bijections that are none.
+   - *Helped by* [Is a limit of solvable problems solvable?](#compact): There a point at infinity was added in order to test a space.
+   - *Helped by* [What is a point at infinity?](geometry.md#projective): In geometry the plane gets a whole line of new points, one for each direction.
+   - *Leads to* [How many new points give every bounded sequence a limit?](#compact): Only functions with a limit extend to the new point. How many points does one need for the others?
+   - *Leads to* [Can a part of a ring have a one of its own?](rings.md#first-rings): The continuous functions on the numbers $1,2,3,\dots$ with one new point are the convergent sequences, by part (e) of the theorem. Those with limit $0$ form a ring without a one.
+   - *Leads to* [What does one complex coordinate force on a surface?](geometry.md#riemann-surfaces): The plane of complex numbers with one new point is the first compact surface on which one can calculate with one complex coordinate.
+   - *Leads to* [How are points glued?](#gluing-spaces): A disc whose whole boundary is glued to one point is a sphere. The disc without its boundary, with one new point, is the same space.
+   - *For the writer:* Find the definition before giving it. Suppose that the line lies in a compact Hausdorff space with one more point, and ask what an open set around this point must look like. Its complement is closed in a compact space, so it is compact. This is part (d) of the theorem, read as a discovery, and it teaches most. The first wrong turn is to add one point to the rational numbers. The space is compact, and the new point cannot be separated from any old one, since no interval of rational numbers lies in a compact set of rational numbers. The proof breaks where a compact neighbourhood of an old point is needed. The second wrong turn is that a sequence without a limit must tend to the new point. The sequence $0,1,0,3,0,5,\dots$ does not. The page on gluing quotes the theorem on bijections, and here it is proved. Of the theorem on the sphere show parts (a) and (b), with the distance of the image of $1000$ from the pole, about $0.002$. Quote that the formula and its inverse are continuous. Picture, the line rolled up to a circle, with the second solution for $\varepsilon=\pm0.01$ on both sides of the top. The problem x.top.finite.what-becomes closes the page.
+8. **How many new points give every bounded sequence a limit?** *(tangent)* 3 atoms.
+   - *Answer:* At least as many as there are real numbers, and there is one largest way to add them. Around $1,2,3,\dots$ the largest compact Hausdorff space in which the numbers are dense is the space of all ultrafilters, and every bounded sequence extends to it. The space with one new point is the smallest. All others lie between the two. In the largest one a sequence converges only if it finally stands still.
+   - *Opening:* Put one new point behind the numbers $1,2,3,\dots$ Then every convergent sequence of reals gets its limit as its value there. The sequence $0,1,0,1,\dots$ needs two new points, one behind the odd places and one behind the even ones. The last three digits of the number of the place need a thousand. Is there a space in which every bounded sequence has room? And can one still walk to its new points by a sequence of numbers?
+   - *Afterwards the reader can* describe the neighbourhoods of an ultrafilter in the space of all ultrafilters
+   - *Afterwards the reader can* extend a map from a discrete space to all ultrafilters by taking limits
+   - *Afterwards the reader can* compare two compact spaces around the same dense discrete space by a map between them
+   - *Afterwards the reader can* show that a compact space can lack convergent sequences
+   - *Needs* [Where do the points go that run away?](#compact): The space with one new point.
+   - *Needs* [What if a filter decides about every set?](#convergence): Ultrafilters, and their limits in compact Hausdorff spaces.
+   - *Leads to* [When does a function extend?](#functions-enough): For spaces that are not discrete one first has to know that there are enough continuous functions.
+   - *Leads to* [How does one calculate with them?](logic.md#nonstandard): There a sequence itself becomes a number, and for a bounded sequence of reals the limit along the ultrafilter is the real number infinitely close to it.
+   - *Leads to* [What does a product know of its factors?](categories.md#uniqueness): The largest space is known by the maps out of it, as a product is known by the maps into it. For all compact Hausdorff spaces together this is the theorem cat.monads.compact.
+   - *Leads to* [What is always larger?](logic.md#sizes): How many ultrafilters are there exactly? More than there are real numbers, but the proof here gives only as many.
+   - *For the writer:* The wrong turn is to add for each bounded sequence the points that it needs, one sequence after the other. The points added for one sequence must be split for the next, and this comes to no end on any list of sequences. Ask then what a new point is after all splitting has been done. It is a decision about every set of places, and the reader has met such decisions. In the opening, that the places are counted from $1$ matters for the words odd and even. With three digits there are a thousand remainders, and each occurs infinitely often. Proof that teaches most, Steps 3 and 4 of the extension theorem. A map carries an ultrafilter to an ultrafilter, and compactness and separation give it exactly one limit. In top.finite.standing-still the new points are allowed as terms, and the pattern is to unite every second set. That there are more ultrafilters than real numbers is quoted, if it is said at all (Pospíšil 1937, as many as families of sets of numbers). Picture, three stages, the numbers with one point behind them, with two, with four, and arrows back from each stage to the one before. The problem x.top.finite.how-many closes the page.
 
 <a id="connected"></a>
 
@@ -359,7 +478,7 @@ A net, which is a family of points whose stages are compared and not counted, or
 
 1. **How is a function made from open sets only?** 7 atoms.
 2. **When does a function extend?** 3 atoms.
-   - *Needs, traced:* [Why are products of compact spaces compact?](#compact) · [How is a function made from open sets only?](#functions-enough) · [When are there enough opens to tell points apart?](#opens)
+   - *Needs, traced:* [Why is a product of compact spaces compact, and what does it cost?](#compact) · [How is a function made from open sets only?](#functions-enough) · [When are there enough opens to tell points apart?](#opens)
 3. **How are local functions added up?** 7 atoms.
 4. **When does a topology come from a distance?** 4 atoms.
    - *Needs, traced:* [How is a function made from open sets only?](#functions-enough) · [How are local functions added up?](#functions-enough) · [What do countable lists buy?](#opens)
@@ -386,7 +505,7 @@ A net, which is a family of points whose stages are compared and not counted, or
 ### How is a familiar space recognised among strangers?
 
 1. **What is the Cantor space?** 5 atoms.
-   - *Needs, traced:* [What does compactness mean for a distance?](#compact)
+   - *Needs, traced:* [Which spaces are small, if one can measure?](#compact)
 2. **What are the interval, the line and the rationals?** 4 atoms.
    - *Needs, traced:* [How does one go back and forth?](logic.md#categorical) · [What is the Cantor space?](#recognise) · [How are two injections turned into a bijection?](logic.md#sizes)
 3. **How strange can a continuum be?** *(tangent)* 5 atoms.
@@ -397,13 +516,13 @@ A net, which is a family of points whose stages are compared and not counted, or
 ### What is the dimension of a space?
 
 1. **Why is a cube not a square?** 4 atoms.
-   - *Needs, traced:* [What does compactness mean for a distance?](#compact) · [Do all definitions agree?](#dimension-top) · [What follows from the bare fact that a sphere cannot be shrunk to a point?](#homology)
+   - *Needs, traced:* [Which spaces are small, if one can measure?](#compact) · [Do all definitions agree?](#dimension-top) · [What follows from the bare fact that a sphere cannot be shrunk to a point?](#homology)
 2. **Do all definitions agree?** 5 atoms.
    - *Needs, traced:* [How is a function made from open sets only?](#functions-enough) · [What do countable lists buy?](#opens)
 3. **How does dimension add?** 4 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](#compact) · [Do all definitions agree?](#dimension-top) · [Why is a cube not a square?](#dimension-top) · [What do countable lists buy?](#opens)
+   - *Needs, traced:* [Is there one margin for all points?](#compact) · [Do all definitions agree?](#dimension-top) · [Why is a cube not a square?](#dimension-top) · [What do countable lists buy?](#opens)
 4. **Where does a space of dimension $n$ fit?** 2 atoms.
-   - *Needs, traced:* [Why can small sets not fill a complete space?](#baire) · [What does compactness mean for a distance?](#compact) · [How are local functions added up?](#functions-enough) · [What is true of almost every value?](#manifolds)
+   - *Needs, traced:* [Why can small sets not fill a complete space?](#baire) · [Where do the points go that run away?](#compact) · [Which spaces are small, if one can measure?](#compact) · [How are local functions added up?](#functions-enough) · [What is true of almost every value?](#manifolds)
 
 ## Loops and coverings
 
@@ -415,7 +534,7 @@ One-dimensional probes.
 
 1. **Why do loops form a group?** 5 atoms.
 2. **How does one measure the angle along a path?** 5 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](#compact)
+   - *Needs, traced:* [Is there one margin for all points?](#compact)
 3. **What can a turning number prove?** 7 atoms.
    - *Needs, traced:* [How does one measure the angle along a path?](#loops-first)
 
@@ -537,7 +656,7 @@ Surfaces, manifolds, knots and bundles.
 ### What do the critical points of a function say about its domain?
 
 1. **What does a pass look like?** 4 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](#compact) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [Is there one margin for all points?](#compact) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 2. **How many critical points must there be?** 4 atoms.
    - *Needs, traced:* [Why does the count not depend on the cutting?](#euler) · [Why has a boundary no boundary?](#homology)
 3. **What happens to the shape when a critical height is passed?** 1 atoms.
@@ -560,7 +679,7 @@ Surfaces, manifolds, knots and bundles.
 ### How twisted can a family of vector spaces be?
 
 1. **What does a clutching map glue?** 4 atoms.
-   - *Needs, traced:* [Where do all bundles come from?](#bundles) · [What does compactness mean for a distance?](#compact) · [Why is no value skipped?](analysis.md#continuity) · [How often does a map cover a sphere?](#degree)
+   - *Needs, traced:* [Where do all bundles come from?](#bundles) · [Is a limit of solvable problems solvable?](#compact) · [Why is no value skipped?](analysis.md#continuity) · [How often does a map cover a sphere?](#degree)
 2. **Where do all bundles come from?** 5 atoms.
 3. **How is a twist measured?** 4 atoms.
    - *Needs, traced:* [What does a clutching map glue?](#bundles) · [Where do all bundles come from?](#bundles) · [What does chasing a diagram really prove?](algebra.md#exact) · [Why does the count not depend on the triangles?](#homology)

@@ -463,7 +463,7 @@ Ideals, units and the way primes behave.
 1. **What is an adele?** 5 atoms.
    - *Needs, traced:* [Which rings have this property?](rings.md#dedekind) · [How does one know that no whole number is missing?](#whole-numbers)
 2. **Why do finiteness theorems become compactness?** 3 atoms.
-   - *Needs, traced:* [What is an adele?](#adeles) · [Why are products of compact spaces compact?](topology.md#compact) · [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What does volume force?](geometry.md#lattice-points) · [What do many coprime ideals give?](rings.md#split-ring) · [How does one know that no whole number is missing?](#whole-numbers)
+   - *Needs, traced:* [What is an adele?](#adeles) · [Why is a product of compact spaces compact, and what does it cost?](topology.md#compact) · [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What does volume force?](geometry.md#lattice-points) · [What do many coprime ideals give?](rings.md#split-ring) · [How does one know that no whole number is missing?](#whole-numbers)
 3. **What are the characters of the adeles?** *(tangent)* 5 atoms.
 
 <a id="padic-analysis"></a>

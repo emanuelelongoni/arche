@@ -355,3 +355,8 @@ import Arche.Drills.Items.CoinsAndDebts
 import Arche.Drills.Items.SameStep
 import Arche.Drills.Items.NobodyInTheMiddle
 import Arche.Drills.Items.FadingWeights
+import Arche.Drills.Items.TwiceOnFourHours
+import Arche.Drills.Items.LockAndCounter
+import Arche.Drills.Items.TwoSmallClocks
+import Arche.Drills.Items.NotYetRight
+import Arche.Drills.Items.NineJunctions

@@ -1,0 +1,80 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    The map from Z/12 to Z/4 x Z/3 by remainders is a bijection, and 11 goes to (3,2). The map from Z/8 to Z/4 x Z/2 by remainders is not injective. In Z/12 each
+    element is in exactly one way the sum of an element of {0,3,6,9} and one of {0,4,8}. In Z/8 the only b with 2b = 0 are 0 and 4.
+  lean:
+    path: lean/Arche/Developments/TwoSmallClocks/Claim1.lean
+    declaration: Arche.Developments.TwoSmallClocks.Claim1.certificate
+    scope: 'All parts of the claim. Also proved: no hour except 11 goes to (3, 2), and whenever the clock with four hours shows 1, the one with two hours shows 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"When a sequence splits"'
+  claim: >-
+    Let 0 -> A -f-> B -g-> C -> 0 be a short exact sequence of modules. The following are equivalent: there is a linear s with g s = id; there is a linear r with
+    r f = id; there is a linear isomorphism from B to A + C (pairs) that sends f(a) to (a,0) and whose second component is g. If s is a section, there is a retraction
+    r with f(r(b)) = b - s(g(b)), and b -> (r(b), g(b)) is a bijection.
+  lean:
+    path: lean/Arche/Developments/TwoSmallClocks/Claim2.lean
+    declaration: Arche.Developments.TwoSmallClocks.Claim2.certificate
+    scope: 'All parts of the claim, for modules over any ring, by the argument of the page. Also proved: b = f(r(b)) + s(g(b)).'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"When a clock comes apart"'
+  claim: >-
+    For m, n >= 1 the sequence 0 -> Z/m -> Z/mn -> Z/n -> 0, with a -> na and the remainder modulo n, is exact, and it splits if and only if gcd(m,n) = 1.
+  lean:
+    path: lean/Arche/Developments/TwoSmallClocks/Claim3.lean
+    declaration: Arche.Developments.TwoSmallClocks.Claim3.certificate
+    scope: All parts of the claim, for all positive m and n. That it splits means that there is a linear map s with g(s(c)) = c for all c.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"All sections from one"'
+  claim: >-
+    Let 0 -> A -f-> B -g-> C -> 0 be a short exact sequence of modules. If s is a section, h -> s + f h is a bijection from the linear maps C -> A to the sections.
+    If C has a basis, there is a section. So every short exact sequence of vector spaces splits. For the projection (x,y) -> x of the plane the sections are the maps
+    x -> (x, tx) with a real number t.
+  lean:
+    path: lean/Arche/Developments/TwoSmallClocks/Claim4.lean
+    declaration: Arche.Developments.TwoSmallClocks.Claim4.certificate
+    scope: 'All parts of the claim, the first two for modules over any ring and the third over any field. Also proved: if C has a basis, there is a section with any
+      chosen elements over the basis.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "A way back from the derivative"
+  claim: >-
+    Let S be the real vector space of smooth functions R -> R and D the derivative. u -> (x -> integral from 0 to x of u) is a linear section of D, and u - s(Du)
+    is the constant u(0). s(u) + u'(0) is a section, and for u(x) = x its value is x^2/2 + 1, which has no zero, so it is not of the form integral from c to x for
+    a fixed c. There is no linear section of D that commutes with all shifts u -> u(. + a).
+  lean:
+    path: lean/Arche/Developments/TwoSmallClocks/Claim5.lean
+    declaration: Arche.Developments.TwoSmallClocks.Claim5.certificate
+    scope: 'All parts of the claim. Also proved: the sequence with the constant functions is exact, the derivative respects the shifts, every section is s + h for
+      exactly one linear h from S to the real numbers, and the integral from c is s(u) minus the integral of u from 0 to c.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

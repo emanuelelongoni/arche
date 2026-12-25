@@ -48,6 +48,7 @@ import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.MissedPoints
 import Arche.Drills.Items.MoveTheList
 import Arche.Drills.Items.OneAndAll
+import Arche.Drills.Items.OneEntryForEach
 import Arche.Drills.Items.OneInFive
 import Arche.Drills.Items.OneMoreThanItself
 import Arche.Drills.Items.OneName
@@ -406,3 +407,5 @@ import Arche.Drills.Items.StrokesAndDigits
 import Arche.Drills.Items.WanderingCentre
 import Arche.Drills.Items.PackOfCards
 import Arche.Drills.Items.StairsAndDiagonal
+import Arche.Drills.Items.Carousel
+import Arche.Drills.Items.StickInTheDark

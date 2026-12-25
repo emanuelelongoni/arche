@@ -8,8 +8,16 @@
   lean:
     path: lean/Arche/Developments/TheHeadStart/Claim1.lean
     declaration: Arche.Developments.TheHeadStart.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for every sequence of real numbers that does not rise and goes to 0: the partial sums
+      with an odd number of terms do not rise, those with an even number do not fall, both converge to one number S, which
+      is the value of the sum, S lies between any two neighbours (the ends allowed), and |S - S_n| is at most b_(n+1), for
+      n = 0 too. For b_n = 1/n the value is ln 2, and it lies strictly between 1/2 and 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''The head start'', the bounds'
   claim: >
@@ -19,8 +27,16 @@
   lean:
     path: lean/Arche/Developments/TheHeadStart/Claim2.lean
     declaration: Arche.Developments.TheHeadStart.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The new order is given by a formula for the term at each place and by the number this
+      term has in the old order; this numbering is a bijection of the positive integers. For every n the head start is the
+      sum of the n terms 1/(2n+1), 1/(2n+3), ..., 1/(4n-1), and for n ≥ 1 it is more than 1/4 and less than 1/2, because
+      each term is more than 1/(4n) and at most 1/(2n+1).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '''The head start'', the exact value'
   claim: >
@@ -29,8 +45,16 @@
   lean:
     path: lean/Arche/Developments/TheHeadStart/Claim3.lean
     declaration: Arche.Developments.TheHeadStart.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every n, with what the friend was given and gave back computed separately as in the
+      prose. Both orders have a value for the whole sequence of partial sums, not only for full rounds, and that of the
+      new order is 3/2 of the old one. The old value is more than 1/2, so the two values differ. That the new order has
+      the same terms is the claim m2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '''When no head start counts'''
   claim: >
@@ -41,8 +65,16 @@
   lean:
     path: lean/Arche/Developments/TheHeadStart/Claim4.lean
     declaration: Arche.Developments.TheHeadStart.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every sequence of real numbers whose sizes have a finite sum and every bijection
+      of the positive integers. Such an N exists for every ε > 0; for every such N there is an M as described, and for every
+      such M the estimate holds for all m ≥ M and l ≥ N. That both sums have a value, and the same one, is derived from
+      the estimate.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '''Any amount you like'''
   claim: >
@@ -54,8 +86,16 @@
   lean:
     path: lean/Arche/Developments/TheHeadStart/Claim5.lean
     declaration: Arche.Developments.TheHeadStart.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The supplies and the choice between one value and every value are proved for every sequence
+      of real numbers. The rule is written as a condition on the order; exactly one order satisfies it, and it takes eight
+      positive terms, one negative one and then a positive one again. The steering argument is taken from the certificate
+      of ana.second-proofs.rearrangement.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: The margin note on the plane
   claim: >
@@ -65,8 +105,16 @@
   lean:
     path: lean/Arche/Developments/TheHeadStart/Claim6.lean
     declaration: Arche.Developments.TheHeadStart.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for the sequence that begins with (1, 0), (0, 1/2), (-1/2, 0), (0, 1/4). That the values
+      of all orders fill the point, line or plane orthogonal to the directions of absolute convergence is taken from the
+      certificate of ana.second-proofs.levy-steinitz. The general sentence of the note (one point, one line or the whole
+      plane) is not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''Two sums multiplied'''
   claim: >
@@ -76,8 +124,15 @@
   lean:
     path: lean/Arche/Developments/TheHeadStart/Claim7.lean
     declaration: Arche.Developments.TheHeadStart.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for real and for complex numbers; the example with the roots is real. That the triangle
+      tends to AB is taken from the certificate of ana.series.cauchy-product. The formula for the powers of q is derived
+      from it, and the bound for the c_n from the mean of the two factors, as in the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Exercise 'Another rhythm'
   claim: >
@@ -87,8 +142,14 @@
   lean:
     path: lean/Arche/Developments/TheHeadStart/Claim8.lean
     declaration: Arche.Developments.TheHeadStart.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, by the argument of the text, for every sequence of real numbers s_n with bounded sums,
+      so not only for signs. The sums of + + - - are shown to be 1, 2, 1, 0 again and again, and those of + + - to be unbounded.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'One forward, four back'
   claim: >
@@ -99,8 +160,16 @@
   lean:
     path: lean/Arche/Developments/TheHeadStart/Claim9.lean
     declaration: Arche.Developments.TheHeadStart.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, with S = ln 2, and also the value ln 2 + (1/2) ln(p/q) for all p and q. The sum after
+      n rounds and the values are taken from the certificate of x.ana.second-proofs.p-and-q-signs, which finds the limit
+      with the logarithm; the regrouping into brackets H_(2k) - H_k in the text is another way and is not followed, but
+      that these brackets go to S is proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
   place: Problem 'Everybody may move a little'
   claim: >
@@ -110,5 +179,12 @@
   lean:
     path: lean/Arche/Developments/TheHeadStart/Claim10.lean
     declaration: Arche.Developments.TheHeadStart.Claim10.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The first is proved by counting the new and the missing terms, as in the text. That reversing
+      the blocks keeps the value is proved for every sum of real numbers that has a value, by comparing three partial sums,
+      and not by the alternating signs that the text uses.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

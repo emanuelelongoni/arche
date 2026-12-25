@@ -302,3 +302,4 @@ import Arche.Drills.Items.FreeRides
 import Arche.Drills.Items.ImpossibleBrooch
 import Arche.Drills.Items.OverTheEdge
 import Arche.Drills.Items.ThreePentagons
+import Arche.Drills.Items.TheHeadStart

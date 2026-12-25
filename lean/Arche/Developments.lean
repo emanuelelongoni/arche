@@ -1255,3 +1255,13 @@ import Arche.Developments.ThreePentagons.Claim3
 import Arche.Developments.ThreePentagons.Claim4
 import Arche.Developments.ThreePentagons.Claim5
 import Arche.Developments.ThreePentagons.Claim6
+import Arche.Developments.TheHeadStart.Claim1
+import Arche.Developments.TheHeadStart.Claim2
+import Arche.Developments.TheHeadStart.Claim3
+import Arche.Developments.TheHeadStart.Claim4
+import Arche.Developments.TheHeadStart.Claim5
+import Arche.Developments.TheHeadStart.Claim6
+import Arche.Developments.TheHeadStart.Claim7
+import Arche.Developments.TheHeadStart.Claim8
+import Arche.Developments.TheHeadStart.Claim9
+import Arche.Developments.TheHeadStart.Claim10

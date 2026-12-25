@@ -1,0 +1,172 @@
+title: The law behind the sample
+question: What does a sample say about the law it came from?
+answer: >-
+  Several laws could have produced it, and it favours some of them more than others. A rule that turns data into an answer is judged by how it would do under each of these laws, before the data are seen. So the chances of statistics are chances of the method.
+  A chance for the law itself, given the data, can be had too, but only if one puts chances on the laws beforehand. If observations are added without end, both ways lead to the truth in the cases treated here, and one number, the information, says how fast.
+belongs: >-
+  A reading belongs if it judges a rule that turns data into a statement about an unknown law. The special case in which the unknown means lie in a subspace belongs to a line through a cloud of points. Models that answer with a chance belong to the inquiry on chances as answers. Choosing among very many rules by examples belongs to learning.
+readings:
+  - id: how-well-can-parameter-estimated
+    question: How well can a parameter be estimated?
+    role: spine
+    answer: >-
+      Two different rules can both be right on average and still be very differently good. What counts is the average square of the error, and it is the variance plus the square of the bias. One improves a rule by averaging it over all samples that say the same about the unknown law. If the chances change smoothly with the parameter, there is a limit for unbiased rules, and it is the reciprocal of the information.
+    opening: >-
+      A box contains tickets with the numbers $1,2,3,\ldots$ up to a last number $N$, one of each. You draw four of them at random without putting any back, and get $1$, $2$, $3$ and $30$. How large is $N$? The mean of all numbers in the box is $\frac{N+1}2$, and the mean of yours is $9$. So a reasonable person says $17$. But you hold the ticket with the number $30$ in your hand.
+    able:
+      - calculate the bias, the variance and the mean square error of a simple estimator, and compare two estimators for all parameters at once
+      - find out which part of the data can be thrown away, and improve an estimator by averaging over it
+      - find the information of a model with one parameter, and say when the bound of Cramér and Rao does not apply
+    needs:
+      chance-means/whose-average: Expectation and variance on countably many outcomes.
+      independence/what-new-information-chance: Conditional chances, for averaging over all samples with the same largest number.
+      independence/when-does-one-say-nothing: The mean of a product of independent variables. It makes the information of several observations a sum.
+    helps:
+      nearest/how-shadow-vector-computed: The averaged estimator is the shadow of the old one, and the error splits by Pythagoras.
+    atoms: [prob.statistics.sufficient, prob.statistics.rao-blackwell, prob.statistics.cramer-rao]
+    shows:
+      terms: [prob.statistics.model]
+      proofs: [prob.statistics.rao-blackwell.proof, prob.statistics.cramer-rao.proof]
+      examples: [prob.statistics.false-rate.witness]
+      refutes: [prob.statistics.false-unbiased, prob.statistics.false-rate]
+    leads:
+      nearest/how-shadow-vector-computed: Random variables with finite variance form a space with an inner product, the mean of the product. The functions of the summary form a subspace, and averaging is the projection onto it. So the theorem of Rao and Blackwell is an instance of the theorem on nearest points, for a subspace that may have infinite dimension.
+      straight-line/why-least-squares: If the unknown means lie in a subspace, the best rule among the linear ones can be drawn, and for normal errors it is the best of all unbiased ones.
+    note: >-
+      The box leads through this page and the next three. The wrong turn is the average, doubled. It is right on average, for every $N$, and it breaks on the sample in the opening, where it says something impossible. For $N=40$ this happens in about one of six draws. Let the reader ask which tickets still matter once the largest is known. Given $M=30$, the other three are a random choice from $1,\ldots,29$, whatever $N$ is. This is the meaning of sufficient. Do x.prob.evidence.numbered-tickets in the text, and state Rao and Blackwell after it.
+      The information comes second and with a coin. The score of one toss has the mean zero, and the bound is the inequality of Cauchy and Schwarz. Give the tickets back at the end: there no such bound holds, because one ticket can exclude a value of $N$ with certainty. The uniform laws on $[0,\theta]$ show the same in a model with densities, with a variance of the order $\frac1{n^2}$. The refuted claim on unbiased estimators comes last, as a warning against the word unbiased. The picture is a row of numbered tickets with the gaps marked.
+
+  - id: when-evidence-count-against-hypothesis
+    question: When does evidence count against a hypothesis?
+    role: spine
+    answer: >-
+      When it would be much less surprising if something else were true. For two given laws the best test compares the chances that they give to the data. A p-value looks at one law only and asks how rare a result at least as extreme would be. It is no chance that the hypothesis is true, and it keeps its promise only if the plan was fixed before the data came. A quotient of likelihoods may be watched as long as one likes.
+    opening: >-
+      Somebody claims that the box holds $100$ tickets. You have drawn four, and the largest is $30$. If the claim is true, this or a still smaller largest number comes up in seven of a thousand draws. So is the claim true with the chance $0.007$?
+    able:
+      - calculate the size and the power of a test, and find the best test between two laws
+      - calculate a p-value, and name three things that it does not say
+      - find the share of false alarms among the discoveries from the size, the power and the share of true hypotheses
+      - explain why a test may not be repeated until it succeeds, and give a kind of evidence for which this does no harm
+    needs:
+      statistics/how-well-can-parameter-estimated: Models, and rules that are judged under each law.
+      independence/what-new-information-chance: The rule of Bayes, for the share of true hypotheses among those rejected.
+    helps:
+      averages-settle/which-events-far-future-certain: A statement about the far future of independent observations has the chance zero or one. The page quotes this.
+    atoms: [prob.statistics.neyman-pearson, prob.evidence.p-value, prob.evidence.looking]
+    shows:
+      terms: [prob.evidence.confidence]
+      proofs: [prob.statistics.neyman-pearson.proof, prob.evidence.p-value.proof, prob.evidence.looking.proof]
+      examples: [prob.evidence.false-p-value.witness]
+      refutes: [prob.evidence.false-p-value]
+    leads:
+      fair-games/what-martingale: If the hypothesis is true, the quotient of the likelihoods is the fortune in a fair game. That it rarely becomes large is a theorem about all fair games in which one cannot get into debt.
+    note: >-
+      The wrong turn is the last sentence of the opening. It breaks with the thousand questions of prob.evidence.false-p-value, which the reader fills into a table with two rows and two columns before any formula. The proof that teaches most is step one of Neyman and Pearson: a product of two factors with equal signs. Draw it as shopping with a limited budget. Every possible observation has a price, its chance under the hypothesis, and a worth, its chance under the rival. One buys what is worth most for its price.
+      For p-values prove the case of a discrete law, and remark that equality needs a law without jumps. For looking again and again show part (b) in full, since it is five lines, and quote for (a) the central limit theorem and the law of zero or one. Give a drill with the coin of x.prob.evidence.two-plans, and x.prob.evidence.twenty-questions as the closing problem. Say plainly that the numbers $0.05$ and $1.96$ are habits.
+
+  - id: what-does-level-promise
+    question: What does ninety-five per cent refer to?
+    role: spine
+    answer: >-
+      To the method, before the data are seen. A confidence set is the list of all parameters that a test would not reject. Whatever the true parameter is, this list contains it with at least the promised chance. Once the data are there, the list contains the truth or it does not, and it can even be plain from the data that the promised chance is not the one that fits.
+    opening: >-
+      Two coins are tossed for you behind a curtain. To a number that you do not know each of them adds $1$ for heads and subtracts $1$ for tails, and you are told the two results. If they are $7$ and $9$, the number is $8$. If they are $9$ and $9$, it is $8$ or $10$, and you guess $8$. This way to answer is right in three of four cases, whatever the number is. You have just heard $7$ and $9$. How sure are you?
+    able:
+      - make a confidence set from a family of tests, and a test from a confidence set
+      - find an upper bound for the chance of an event that was never observed
+      - decide for a sentence about an interval whether it follows from the level
+    needs:
+      statistics/when-evidence-count-against-hypothesis: Tests and p-values. A confidence set collects the parameters that are not rejected.
+    atoms: [prob.evidence.duality]
+    shows:
+      terms: [prob.evidence.confidence]
+      proofs: [prob.evidence.duality.proof]
+      examples: [prob.evidence.eg-nothing-happened, prob.evidence.false-ninety-five.witness]
+      refutes: [prob.evidence.false-ninety-five]
+    leads:
+      order-laws/what-every-closed-family-sets: A relation between observations and parameters can be read by rows or by columns. The same step, from a relation to two maps between subsets, gives a Galois connection, and there it is asked which sets come back. Here only the single rows and columns are used.
+      straight-line/how-noise-is-measured: For a line through points the interval can be calculated although the size of the noise is not known.
+    note: >-
+      The page has one picture, the table of the box with $N$ upwards and the largest ticket to the right. For each $N$ a row of allowed results is marked, and for the observed $30$ one reads the column. With the level $0.95$ it holds the numbers $N$ from $30$ to $61$, since for $N=62$ a largest number of at most $30$ has a chance below $0.05$. The wrong turn is that the true $N$ now lies between $30$ and $61$ with the chance $0.95$. The opening breaks it before it is made, and the reader meets it again here. Do not call the sentence meaningless. It is a claim about a chance for $N$, and the model has none. The next page but one gives it one.
+      The hundred trials without a failure come after the table, as a rule for the head. Drills: six sentences of a newspaper kind, of which the reader picks those that follow from the level. The coins behind the curtain are the example of Berger and Wolpert in the form of the atom.
+
+  - id: what-many-observations-tell
+    question: What do very many observations tell?
+    role: spine
+    answer: >-
+      In the end everything that a single observation could reveal. The proportions in the sample converge to the chances, for all thresholds at once. Among finitely many laws the wrong ones lose their duel with the true one exponentially fast. In a smooth family the best explanation of the data misses the truth by about one divided by the square root of the information. The data even contain a picture of their own error, since one can draw again from them.
+    opening: >-
+      Draw a staircase from your data: at each number $t$ let its height be the share of the observations that are at most $t$. With ten observations it is coarse. With ten thousand it can hardly be told from the true curve, at any place. But for a single place $t$ this is the law of large numbers, and there are infinitely many places. Why does none of them lag behind?
+    able:
+      - explain why countably many places are enough for the whole curve, and find a family of sets for which this fails
+      - bound the chance that a wrong law explains the data better than the true one
+      - write down an approximate interval from the likelihood, and check the conditions
+      - say what a bootstrap can do for a mean, and why it fails for a largest value
+    needs:
+      statistics/how-well-can-parameter-estimated: The information, and likelihoods.
+      averages-settle/why-average-coins-converge: The law of large numbers.
+      bell/how-many-proofs-has-central: The central limit theorem.
+    atoms: [prob.statistics.glivenko, prob.statistics.uniform, prob.statistics.affinity, prob.statistics.maximum, prob.evidence.likelihood-limit, prob.statistics.bootstrap]
+    shows:
+      proofs: [prob.statistics.glivenko.proof, prob.statistics.affinity.proof, prob.statistics.maximum.proof, prob.evidence.likelihood-limit.proof]
+      refutes: [prob.statistics.false-all-sets, prob.statistics.false-bootstrap]
+    leads:
+      learning/what-class-finite-dimension-allow: For which families of sets do the proportions converge for all sets at once? Rays do, all Borel sets do not. A number that counts how richly a family can cut finite sets gives a sufficient condition.
+      derivative-first/how-well-polynomial-follow-function: The error of the estimator is found from Taylor's formula for the derivative of the likelihood. The linear part decides, and the rest has to be bounded.
+    note: >-
+      The page has three parts, for all laws, for finitely many laws and for smooth families, and a writer may make two pages of it. The staircase is the picture. The wrong turn is that the law of large numbers holds for each of infinitely many places and therefore for all at once. It breaks on the set of the observations itself, prob.statistics.false-all-sets. Then countably many well chosen places are enough, because the staircase only climbs. Of the affinity show the trick with the square root. For the smooth family show the picture of a line that is almost straight near the truth, with a sure slope and a height that trembles, and fold the estimates. State that the theorem does not promise that the root is found or that there is only one.
+      Of the bootstrap show what it means and the failure for the largest value, which is the box with the tickets once more, now with a continuous scale. Fold its proof.
+
+  - id: what-should-one-believe-after
+    question: What should one believe after seeing the data?
+    role: spine
+    answer: >-
+      What one believed before, with each possible law weighed again by how well it explains the data. This is the rule of Bayes. It gives true chances for the parameter, at the price of weights that were there before. With finitely many different laws every start that does not exclude the truth ends at the truth. And if one only believes that the order of the observations tells nothing, then one already believes in a hidden coin with weights on its chances.
+    opening: >-
+      Once more four tickets, the largest is $30$. Suppose you know that a printer makes boxes with $30$ up to $100$ tickets, and that all these sizes are equally common. Now the question that was forbidden has an answer: how likely is it that $N$ lies between $30$ and $61$? And how does the answer change if small boxes are more common?
+    able:
+      - calculate the posterior for finitely many laws, and for a coin with a Beta law as the prior
+      - say what in a posterior comes from the data and what from the prior, and how the share changes with more data
+      - find out whether two plans of an experiment lead to the same posterior or the same p-value
+      - explain what the theorem of de Finetti says about somebody who does not believe in unknown parameters
+    needs:
+      independence/what-new-information-chance: The rule of Bayes for events.
+      statistics/how-well-can-parameter-estimated: The likelihood of the box and of the coin.
+    helps:
+      statistics/what-does-level-promise: The other meaning of ninety-five per cent, to compare with.
+      chance-means/how-can-chance-zero-happen: Weights that are spread over an interval, for priors with a density.
+    atoms: [prob.statistics.bayes, prob.statistics.bayes-consistent, prob.statistics.de-finetti]
+    shows:
+      proofs: [prob.statistics.bayes.proof, prob.statistics.bayes-consistent.proof, prob.statistics.de-finetti.proof-by-frequencies]
+      examples: [prob.statistics.false-finite.witness]
+      refutes: [prob.statistics.false-finite]
+    leads:
+      entropy/how-uncertainty-measured: Each wrong law loses the duel with the true one. How fast it loses can be measured by a kind of distance between laws, the divergence, which is the expected logarithm of the quotient of the chances.
+      chance-as-answer/wrong-proportions: If the possible laws are two classes, the posterior is a curve in the shape of an S, and for many common laws one knows its form in advance.
+    note: >-
+      The wrong turn is that a flat prior means that nothing is assumed. It breaks when one asks for $N^2$ in place of $N$, or lets the sizes run to $1000$: with sizes from $30$ to $100$ the mean of the posterior is $41$, and with sizes from $30$ to $1000$ it is $43.5$. For all sizes from $30$ on there is no flat prior at all, as the reader knows from chances for whole numbers. With the prior of the opening the chance that $N\le61$ has to be calculated by the reader; it is not $0.95$, and it need not be.
+      The proof that teaches most is the duel of each wrong law with the true one. The proof by frequencies shows de Finetti's theorem as a discovery: the hidden chance is the limit of the proportions. Say that it needs an infinite sequence, and show the urn with two balls. Close with x.prob.evidence.two-plans.
+
+  - id: can-three-unrelated-guesses-help
+    question: Can three unrelated guesses help each other?
+    role: tangent
+    answer: >-
+      Yes, if one judges them together. For three or more normal means with the same known variance, pulling all observations towards a common point, by an amount that the data themselves determine, gives a smaller total square error than leaving them as they are, whatever the true means are. For each single mean this is no longer true for all parameters. The reason is geometry in three or more dimensions: the vector of the observations is too long on average.
+    opening: >-
+      Three numbers have nothing to do with each other: the weight of a cat, the length of a bridge and the price of a book. Each is measured once, in units in which the error has the variance $1$. Surely the best that one can do is to report the three measurements.
+    able:
+      - calculate the mean squared length of a vector of observations, and say why it is too long
+      - explain for which kind of judgement the shrunken estimate is better, and for which it is not
+      - use the integration by parts for normal variables to find an expectation that contains the unknown mean
+    needs:
+      statistics/how-well-can-parameter-estimated: The mean square error, and that a bias can be worth its price.
+      derivative-first/what-rules: Partial derivatives are found by the rules for one variable. The page needs the derivative of $\frac{x_1}{x_1^2+\cdots+x_d^2}$ for $x_1$.
+    atoms: [prob.statistics.stein-lemma, prob.statistics.stein-paradox]
+    shows:
+      proofs: [prob.statistics.stein-lemma.proof, prob.statistics.stein-paradox.proof]
+    leads:
+      walks/depend-on-dimension: Three is also the first dimension in which a simple walk on a grid may never return. The two facts are related by a theorem of Lawrence Brown, which the page only mentions.
+      straight-line/which-terms-needed: Leaving out a true term of a model is another way to win by being a little wrong.
+    note: >-
+      It leaves the spine after the first page and returns to it at the page on terms of a model. The wrong turn is the opening. It breaks with a small calculation: the squared length of the observations is on average larger than that of the true means, by the number of dimensions. The reader should object that the units are arbitrary, and the page should answer that this is right, and that the total error in these units has no meaning for a cat and a bridge. The theorem is true all the same. The case $d=2$ is a good drill: where does the proof use $d\ge3$?

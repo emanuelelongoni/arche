@@ -51,7 +51,7 @@ $$p = qg + r$$
 in which $r$ has smaller degree than $g$, or is $0$.
 :::
 
-To find them, subtract multiples of $g$ from $p$ that remove the leading term, until the degree is smaller than that of $g$. And if $qg + r = q'g + r'$, then $r - r'$ is a multiple of $g$. As the leading coefficient of $g$ has an inverse, a multiple of $g$ other than $0$ has at least the degree of $g$. So $r - r' = 0$.
+To find them, subtract multiples of $g$ from $p$ that remove the leading term, until the degree is smaller than that of $g$. And if $qg + r = q'g + r'$, then $r - r'$ is a multiple of $g$. As the leading coefficient of $g$ has an inverse, a multiple of $g$ other than $0$ has at least the degree of $g$. So $r - r' = 0$, and then $(q - q')g = 0$. If $q - q'$ were not $0$, this product would not be $0$ either. So $q = q'$ too.
 
 For a polynomial of degree two this gives:
 

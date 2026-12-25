@@ -1,0 +1,18 @@
+# The mathematics that the reading states in its own prose and that no atom shown on it holds, with its certificate (R16).
+- id: m1
+  place: 'The question whether a complement exists if every coset passes the order test'
+  claim: >-
+    The triples (a, b, c) of residues modulo 3 with the product (a, b, c)(a', b', c') = (a + a', b + b', c + c' + ab')
+    form a group that is not abelian. The triples (0, 0, c) commute with everything and form a normal subgroup N. Every
+    third power is the identity. Every coset of N contains an element of the same order as the coset. N has no complement.
+  lean:
+    path: lean/Arche/Developments/ProductsComplementHomomorphicSection/Claim1.lean
+    declaration: Arche.Developments.ProductsComplementHomomorphicSection.Claim1.certificate
+    scope: >-
+      Builds the group of triples of residues modulo 3 with the stated product and shows by the two products on the page
+      that it is not abelian. Proves that the triples (0, 0, c) form a central normal subgroup N, that every third power is
+      the identity, that every coset other than N has order 3, as have all its elements, that every coset contains an
+      element of its own order, and that no subgroup H satisfies H ⊓ N = ⊥ and N ⊔ H = ⊤.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

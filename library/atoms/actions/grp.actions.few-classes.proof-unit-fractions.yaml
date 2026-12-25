@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A of the theorem on few classes: solve the class equation divided by $|G|$.**
+  **Proof of the theorem on few classes: solve the class equation divided by $|G|$.**
 
   *Idea.* The class sizes are $|G|$ divided by the orders of centralisers, and they add up to $|G|$. Dividing by $|G|$ writes $1$ as a sum of $k$ unit fractions, one of which is $1/|G|$. For $k \le 3$ the solutions can be listed, and each candidate is then identified or ruled out.
 
@@ -65,10 +65,10 @@ annotations:
   - '[[grp.actions.class-size-is-centraliser-index]], [[grp.actions.class-equation]], [[grp.cosets.quotient-by-centre-cyclic]],
     [[grp.actions.permutation-representation]], [[grp.actions.normal-subgroup-is-union-of-classes]], [[grp.cosets.lagrange]].'
   packaging:
-  - 'Direct: a finite case analysis on the arithmetic, then on the groups. The case $n = 4$ rules out
-    a cyclic quotient by the centre ([[tech.rule-out-cyclic-central-quotient]]); the case $n = 6$ finds
-    the kernel $M$ among the unions of classes ([[tech.build-normal-subgroups-from-classes]]) and then
-    identifies $G$ by its faithful action on $K$ and its order ([[tech.identify-by-a-faithful-action-and-order]]).'
+  - 'Direct: a finite case analysis on the arithmetic, then on the groups. The case $n = 4$ rules out a cyclic quotient
+    by the centre ([[tech.rule-out-cyclic-central-quotient]]); the case $n = 6$ finds the kernel $M$ among the unions
+    of classes ([[tech.build-normal-subgroups-from-classes]]) and then identifies $G$ by its faithful action on
+    $K$ and its order ([[tech.identify-by-a-faithful-action-and-order]]).'
 requires:
 - atom: grp.actions.class-equation
   capability: apply
@@ -94,3 +94,11 @@ requires:
 - atom: grp.zoo.s3-classes-and-centre
   capability: apply
   reason: Verify that the identified S_3 has the three required conjugacy classes.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/FewConjugacyClasses.lean
+  declaration: Arche.Lessons.Catalogue.Actions.FewConjugacyClasses.few_classes
+  scope: 'All four statements for finite groups, with the symmetric group on three points as S₃. The argument is
+    that of the prose: class sizes as indices of centralisers, the solution of the class equation in unit fractions
+    (with the denominators multiplied out), the exclusion of order 4 through the quotient by the centre, and for
+    order 6 the faithful action on the class of three elements. For two classes the size of the second class is
+    used in place of the order of the centraliser. That S₃ has three classes is a finite check.'

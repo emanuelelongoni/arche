@@ -33,7 +33,7 @@ readings:
       affine/flats: The sets that contain all averages of their points.
       affine/three-points: Averages as names of points, and a map known from three images.
       affine/numbers-from-parallels: One begins with points and lines and asks where the numbers come from.
-      contraction/why-has-contraction-fixed-point: Halving the distance to a point is an average with that point.
+      contraction/why-has-contraction-fixed-point: Replace each point by the midpoint between it and a fixed point $C$. This step halves the distance between any two points. If it is repeated, it leads from every starting point as close to $C$ as one likes, and only $C$ stays.
 
   - id: flats
     question: When do two flat pieces of a space meet?
@@ -54,7 +54,7 @@ readings:
     needs:
       affine/averages-need-no-origin: Points, shifts and averages.
     helps:
-      elimination/how-many-solutions: Systems of linear equations are where most flats are met.
+      elimination/how-many-solutions: 'If a system of linear equations has a solution, all its solutions form a flat: one solution, shifted by all solutions of the system with right side zero. Conversely every flat in $K^n$ is the set of solutions of such a system.'
       fibres/equal-cosets: A flat can be named by any of its points, and for the same reason a coset by any of its elements.
     atoms: [geo.affine.flat-averages, geo.affine.meet, geo.affine.equations]
     shows:
@@ -63,7 +63,7 @@ readings:
       examples: [geo.affine.false-disjoint-parallel.witness, geo.affine.false-two-elements.witness]
       refutes: [geo.affine.false-disjoint-parallel, geo.affine.false-two-elements]
     leads:
-      split-ring/which-remainders-occur: The same test, with multiples of numbers in place of subspaces, tells which remainders occur together.
+      split-ring/which-remainders-occur: The flats $P+U$ and $Q+W$ have a common point exactly when $Q-P$ lies in $U+W$. In the same way the remainders $r$ modulo $I$ and $s$ modulo $J$ occur together exactly when $r-s$ lies in $I+J$.
       projective/what-point-at-infinity: The formula for the dimension has two cases. When points at infinity are added, one is left.
       positive-weights/what-lies-between: Only the averages with weights from 0 to 1 are kept, and the sets become much richer.
     note: >-
@@ -98,8 +98,8 @@ readings:
       examples: [geo.affine.eg-three-images]
     leads:
       plane-motions/which-maps-keep-distances: The maps among these that also keep lengths.
-      complements/twist: The affine group is the first group that is put together from two others with a twist.
-      contraction/why-has-contraction-fixed-point: A fixed point found by repetition instead of by an equation.
+      complements/twist: Choose a point $O$ of the plane. Every invertible affine map is then an invertible linear map about $O$ followed by a shift, in exactly one way. The linear maps act on the shifts, and so the affine group is a semidirect product.
+      contraction/why-has-contraction-fixed-point: A smaller plan of a hall lies on its floor. Exactly one point of the hall lies under its own picture. A linear equation gives this point, and so does repeating the step from a point to the place of its picture.
     note: >-
       Picture: two triangles with the same net of parallels drawn into them, and one point marked in both. The torsor is met here for the second time in this inquiry: first
       the points under the shifts, now the frames under the affine group. Tools from elsewhere: bases, and a linear map given on a basis. The opening needs a sentence on why the photograph
@@ -214,7 +214,7 @@ readings:
       refutes: [geo.affine.false-lines, geo.affine.false-eight]
     leads:
       projective/how-much-must-one-know: The same question for maps that may send a point to infinity.
-      transcendence/what-all-algebraically-closed-fields: Automorphisms of fields, met here as the only freedom that is left.
+      transcendence/what-all-algebraically-closed-fields: The real numbers have only one automorphism, and so every bijection of the real plane that sends lines to lines is affine. The complex numbers have very many. Each of them, applied to both coordinates, gives a bijection of $\mathbb{C}^2$ that sends lines to lines.
     note: >-
       Picture: the plane of two crossing lines, with a third point caught on a line through both; this is the step that needs a third number. Tools from elsewhere: what an
       automorphism of a field is, with conjugation as the example, and that between two real numbers lies a rational one. The proof is long. Divide it as the

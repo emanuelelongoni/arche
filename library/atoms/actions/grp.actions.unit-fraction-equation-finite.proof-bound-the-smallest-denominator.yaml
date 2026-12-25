@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A of the lemma: bound the smallest denominator, and induct on $k$ for all $q$ at once.**
+  **Proof of the lemma: bound the smallest denominator, and induct on $k$ for all $q$ at once.**
 
   *Idea.* The largest of $k$ terms is at least the average, so the smallest denominator is at most $k/q$. Fixing it leaves an equation with one term fewer, but with a different left side; so the statement is proved for every positive rational $q$, not only for $1$.
 
@@ -36,3 +36,9 @@ requires:
 - atom: tech.choose-an-extremal-object
   capability: apply
   reason: Choose the smallest denominator so its reciprocal bounds the other terms and hence the sum.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/UnitFractions.lean
+  declaration: Arche.Lessons.Catalogue.Actions.UnitFractions.by_smallest_denominator
+  scope: 'For every positive rational q and every k at least 1 the equation has finitely many solutions in positive
+    integers, and for q = 1 a largest integer occurs in a solution. It follows the prose: the bound k/q for the
+    least entry, and induction on k for all q at once.'

@@ -1,0 +1,29 @@
+id: x.top.fixed.every-second-step
+kind: problem
+cluster: top-fixed
+status: draft
+title: Looking only at every second step
+gist: For a map that is continuous at the fixed point one may watch the point with a slower film, and without continuity
+  one may be deceived.
+body: |-
+  Let $X$ be a metric space, $T:X\to X$ a map and $p$ a fixed point of $T$. You see only every second point of each orbit, so you see the orbits of $T^2$.
+
+  (a) Let $T$ be continuous at $p$. Show that $p$ is attracting for $T$ exactly if it is attracting for $T^2$.
+
+  (b) Let $T$ be continuous at $p$. Show that $p$ is stable for $T$ exactly if it is stable for $T^2$.
+
+  (c) Find a map $T:\mathbb R\to\mathbb R$ with $T(0)=0$ for which $0$ is stable and attracting for $T^2$, but neither stable nor attracting for $T$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.words
+  capability: apply
+  reason: Compare the words for a map and for its square.
+exercises:
+- atom: top.fixed.words
+  capability: apply
+cue: named
+difficulty:
+- notation

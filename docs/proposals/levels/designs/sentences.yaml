@@ -61,7 +61,7 @@ readings:
       - insert a term into a formula without changing what is said
     needs:
       sentences/true-or-false: Formulas are combined with the same signs, by the same tables.
-      numbers/least: Proofs about all formulas are strong inductions on the number of steps.
+      numbers/least: A formula is built from simpler ones in finitely many steps. A claim about all formulas is proved by strong induction on the number of steps. For each formula one may use that the claim holds for its parts.
     atoms: [logic.sentences.free-variables, logic.sentences.substitution]
     shows:
       terms: [logic.sentences.language, logic.sentences.truth]
@@ -100,7 +100,7 @@ readings:
       proofs: [logic.sentences.quantifiers.proof]
       refutes: [logic.sentences.false-swap]
     leads:
-      contraction/why-has-contraction-fixed-point: Uniform statements are what makes limits behave. There a single factor less than one serves for all points.
+      contraction/why-has-contraction-fixed-point: If one factor $q<1$ shortens the distances of all pairs of points, repeating the step leads to a fixed point in every nonempty complete space. If each pair only has its own factor, there may be none, as $x+\frac1x$ for $x\ge1$ shows.
     note: >-
       Problem to use: `x.logic.sentences.orders`, whose sentences return in the next reading. The picture for the two
       sentences is a table of zeros and ones: in every column there is a one, or there is a row that has only ones. The
@@ -138,9 +138,7 @@ readings:
       compactness/what-compactness-what-build: >-
         The converse fails. There are structures with the same true sentences as the natural numbers that are not
         isomorphic to them.
-      fibres/origin: >-
-        A point that no symmetry can move is special, and where a symmetry moves every point none is. The affine line
-        has no origin for the same reason as the ordered integers have no zero.
+      fibres/origin: A point that a symmetry moves cannot be singled out by a description. Shifts move every integer, so the order alone does not name a zero. Take a group with more than one element and remember only how it moves its own elements. Then no element can be singled out as the origin.
     note: >-
       Answer the telephone question with complex conjugation. The complex numbers may be used here as pairs of real
       numbers with the usual product. If the reader has not met them, take the ordered integers and ask for the number

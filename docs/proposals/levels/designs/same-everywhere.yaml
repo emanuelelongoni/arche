@@ -43,7 +43,7 @@ readings:
       cat.forget.routes: A table for one small example.
     leads:
       same-everywhere/what-spaces-lose: A round trip of spaces becomes a round trip of groups. If the second is impossible, so is the first.
-      solvable/what-commutators-measure: The largest abelian quotient, with what it measures.
+      solvable/what-commutators-measure: The largest commutative quotient of a group $G$ is $G/G'$, where the commutators $xyx^{-1}y^{-1}$ generate $G'$. A homomorphism sends commutators to commutators. This is why the construction works for maps too.
     note: >-
       Begin with the functor from groups to sets, cat.forget.underlying. Of the statement on abelian quotients show parts (a) and (b) here. Part (c) is about natural maps and waits for the next
       reading. Say what a functor is good for: if $F(A)$ and $F(B)$ are not isomorphic, then $A$ and $B$ are not, and it says something about maps that are not isomorphisms as well. With isomorphisms as the only arrows, the centre is a functor. The picture: two rows, a triangle of arrows above and its image below. The tempting argument for the centre breaks where a homomorphism
@@ -77,9 +77,9 @@ readings:
       examples: [cat.natural.false-pointwise.witness]
       refutes: [cat.natural.false-pointwise]
     leads:
-      dual/why-only-second-dual-come: The first example in history. A vector space of finite dimension is naturally isomorphic to its second dual, and not to its first.
+      dual/why-only-second-dual-come: For spaces of finite dimension, evaluation gives isomorphisms with the second dual that agree with all linear maps. Each space is isomorphic to its first dual too, but no choice of these isomorphisms agrees with all linear maps.
       arrows-first/why-knowing-all-maps-out: The integers give all elements of all groups. In place of the second functor any functor to sets may stand. This is Yoneda's lemma.
-      generating/what-species: Constructions on finite sets that agree with bijections, counted. Linear orders and rearrangements are the first pair with equal numbers.
+      generating/what-species: A species gives each finite set a finite set of structures and carries them along bijections. For linear orders and for rearrangements there are $n!$ structures on $n$ elements, and still the two species are not naturally isomorphic.
     note: >-
       Say what naturality is and what it is not. It is a test that can be carried out: the family agrees with every arrow. A choice made separately for each object usually fails it, but not always, as the next reading shows with a connected groupoid. And a rule without any choice may fail it: send $x$ to $x$ in abelian groups and to $e$ in all others. Define linear order in the text: any two elements can be compared. The linear orders of a finite set are a torsor under its rearrangements, and a rearrangement of a set to itself has the origin that an order lacks. The Heisenberg group in the last step of the proof is given by its
       multiplication and needs no knowledge. The definitions cat.bidual.in (isomorphic naturally in $X$) and cat.bidual.functors (the category of functors) may be mentioned in the text. The page may leave out that step and quote part (c). From grp.actions.equivariant-map only the first paragraph is needed. The picture: a square with the two ways round it. The tempting argument for the refuted claim breaks where one isomorphism is chosen for each set: the chosen ones do not have to
@@ -105,7 +105,6 @@ readings:
       through-maps/group-category: Groupoids and automorphism groups.
     helps:
       through-maps/what-can-cancelled: Monic and epic arrows and the opposite category.
-      dual/which-basis-measures-basis: Vector spaces, linear maps and bases, for one example.
     atoms: [cat.adjunction.equivalence, cat.adjunction.skeleton, cat.natural.connected-groupoid, cat.natural.equivalence-keeps]
     shows:
       terms: [cat.bidual.equivalence, cat.maps.groupoid, cat.square.opposite, cat.cancel.initial]
@@ -114,8 +113,8 @@ readings:
       refutes: [cat.natural.false-opposite, cat.adjunction.false-isomorphic]
     leads:
       forgetting/what-turning-all-arrows-round: Sets are not equivalent to their mirror image, although every theorem about all categories has a mirror image.
-      coverings/how-coverings-match-subgroups: For a connected space that is simple enough near each point, the coverings and the actions of the fundamental group are equivalent categories.
-      dual/which-basis-measures-basis: Vector spaces of finite dimension are equivalent to their own mirror image, by the dual.
+      coverings/how-coverings-match-subgroups: Over a connected space that is simple enough near each point, the connected coverings correspond, up to isomorphism, to the subgroups of the fundamental group up to conjugation. Behind this is an equivalence between all coverings and all sets on which this group acts.
+      dual/which-basis-measures-basis: 'Send a space of finite dimension to its dual space, and a linear map $T : V \to W$ to the map $f \mapsto f \circ T$ from $W^*$ to $V^*$. This is an equivalence with the category in which all arrows are turned round.'
     note: >-
       The proof that a full, faithful and essentially surjective functor is an equivalence uses adjoints in the library. The page shows only the first two conditions, says that they are the definition by two functors, and gives the short argument: choose for each object $B$ an object $G(B)$ and an isomorphism $F(G(B))\to B$. Fullness and faithfulness say
       what $G$ must do to arrows. That a choice is needed for every object belongs in the text, with one sentence on collections too large to be a set. Define skeleton and full subcategory where they are used. Take real numbers as the field. The picture: islands of isomorphic objects, each drawn as a cloud, and beside it one dot for each cloud. The tempting argument for the mirror image breaks between two sentences: every theorem about all

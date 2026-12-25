@@ -1,0 +1,50 @@
+id: logic.finite.two-way-ends.proof
+kind: proof
+cluster: logic-finite
+status: draft
+title: The walls are only letters
+gist: Words with walls form a regular language over the larger alphabet, and futures carry this over to the words
+  between the walls.
+body: |-
+  *The argument*
+
+  Let $K$ be the language of the nonempty words over $\Sigma\cup\{\vdash,\dashv\}$ that the automaton accepts, and $L=\{w\in\Sigma^*:\vdash w\dashv\in K\}$.
+
+  *Step 1.* If $(\vdash u)^{-1}K=(\vdash v)^{-1}K$ for $u,v\in\Sigma^*$, then $u^{-1}L=v^{-1}L$. A word $w\in\Sigma^*$ is in $u^{-1}L$ if and only if $\vdash uw\dashv\in K$, that is, if and only if $w\dashv$ is in $(\vdash u)^{-1}K$. The same holds for $v$.
+
+  *Step 2.* There are only finitely many languages $u^{-1}L$, so $L$ is regular. By [[logic.automata.two-way]] $K$ is regular, so by [[logic.automata.myhill-nerode]] there are only finitely many languages $(\vdash u)^{-1}K$. By Step 1 there are not more languages $u^{-1}L$. Use [[logic.automata.myhill-nerode]] again. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.finite.two-way-ends
+requires:
+- atom: logic.automata.two-way
+  capability: apply
+  reason: The words that the automaton accepts form a regular language over the larger alphabet.
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: Regular means that there are finitely many futures.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $(\vdash u)^{-1}K=(\vdash v)^{-1}K$ for $u,v\in\Sigma^*$, then $u^{-1}L=v^{-1}L$.
+  title: Futures between walls
+- id: s2
+  output: There are only finitely many languages $u^{-1}L$, so $L$ is regular.
+  title: Finitely many
+  after:
+  - s1
+hypotheses:
+- hypothesis: The automaton is a two-way automaton over the larger alphabet
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/TwoWayEnds.lean
+  declaration: Arche.Lessons.Next.N13Memory.TwoWayEnds.two_way_ends
+  scope: For a finite alphabet with two further letters and every two-way automaton over it with finitely many states,
+    the words w for which it accepts ⊢w⊣ form a regular language. Step 1 is the lemma futures and Step 2 the lemma
+    regular_between, with the certified theorems on two-way automata and of Myhill and Nerode used as in the prose.
+    The automaton begins at ⊢ and accepts by leaving the word at the right end in an accepting state.

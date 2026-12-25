@@ -3,7 +3,7 @@ kind: solution
 cluster: free
 status: draft
 body: |-
-  Let $x_1, \dots, x_n$ be the free basis and let $V = F_n / \mathrm{Sq}$, with quotient map $q$. By Proof B of [[grp.free.rank]] ([[grp.free.rank.proof-quotient-by-squares-is-a-vector-space]]), $\mathrm{Sq}$ is normal, $V$ is a vector space over $\mathbb{F}_2$, and the images $q(x_1), \dots, q(x_n)$ are a basis of $V$. A vector space of dimension $n$ over $\mathbb{F}_2$ is isomorphic, as a group, to $C_2^n$, by taking coordinates in a basis; so $F_n / \mathrm{Sq} \cong C_2^n$ and $[F_n : \mathrm{Sq}] = \lvert V \rvert = 2^n$.
+  Let $x_1, \dots, x_n$ be the free basis and let $V = F_n / \mathrm{Sq}$, with quotient map $q$. By the squares-quotient proof of [[grp.free.rank]] ([[grp.free.rank.proof-quotient-by-squares-is-a-vector-space]]), $\mathrm{Sq}$ is normal, $V$ is a vector space over $\mathbb{F}_2$, and the images $q(x_1), \dots, q(x_n)$ are a basis of $V$. A vector space of dimension $n$ over $\mathbb{F}_2$ is isomorphic, as a group, to $C_2^n$, by taking coordinates in a basis; so $F_n / \mathrm{Sq} \cong C_2^n$ and $[F_n : \mathrm{Sq}] = \lvert V \rvert = 2^n$.
 
   Let $K$ be the intersection of all subgroups of index $2$. Each subgroup of index $2$ contains every square ([[grp.cosets.index-two-contains-squares]]), hence contains $\mathrm{Sq}$; so $\mathrm{Sq} \subseteq K$.
 
@@ -36,5 +36,5 @@ annotations:
   - For a finite $2$-group, the intersection of the maximal subgroups is the Frattini subgroup, generated
     by the squares and the commutators, and the quotient by it is elementary abelian ([[grp.pgroups.burnside-basis]],
     [[grp.pgroups.frattini-of-p-group]]); in $F_n$ the commutators lie in $\mathrm{Sq}$, since $V$ is
-    abelian. Proof B of [[grp.free.free-group-needs-rank-generators]] also works with the homomorphisms
+    abelian. The homomorphism-counting proof of [[grp.free.free-group-needs-rank-generators]] also works with the homomorphisms
     $F_n \to C_2$, the functionals on $V$, but counts them instead of using one to separate a vector.

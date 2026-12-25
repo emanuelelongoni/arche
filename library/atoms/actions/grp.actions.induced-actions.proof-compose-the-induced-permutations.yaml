@@ -2,9 +2,9 @@ id: grp.actions.induced-actions.proof-compose-the-induced-permutations
 kind: proof
 cluster: actions
 status: draft
-body: Every g acts bijectively and therefore preserves subset size. Acting first by h and then by g sends
-  each subset member or tuple entry x to g(hx)=(gh)x; the identity fixes each entry. For functions, applying
-  g after h evaluates f at h⁻¹(g⁻¹x)=(gh)⁻¹x. Precomposing with the identity changes nothing.
+body: Every g acts bijectively and therefore preserves subset size. Acting first by h and then by g sends each subset
+  member or tuple entry x to g(hx)=(gh)x; the identity fixes each entry. For functions, applying g after h evaluates
+  f at h⁻¹(g⁻¹x)=(gh)⁻¹x. Precomposing with the identity changes nothing.
 source:
   path: migration/source/blueprint/grp.actions.yaml
 references: []
@@ -17,3 +17,9 @@ requires:
   capability: apply
 proves: grp.actions.induced-actions
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/InducedActions.lean
+  declaration: Arche.Lessons.Catalogue.Actions.InducedActions.induced_actions
+  scope: The rules on subsets, on subsets with k elements, on k-tuples and on functions, the last by f(g⁻¹x), each
+    satisfy the two axioms of a left action, for any group and any set; translation preserves the size of a subset.
+    The axioms are checked entry by entry as in the prose.

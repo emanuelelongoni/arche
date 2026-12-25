@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the theorem on order $pqr$: count, then pass to a quotient.**
+  **Proof of the theorem on order $pqr$: count, then pass to a quotient.**
 
   *Idea.* If no Sylow subgroup were normal, the elements of orders $p$, $q$ and $r$ would not fit. Once one Sylow subgroup is normal, the quotient and a subgroup of order two primes make the Sylow $r$-subgroup characteristic in a normal subgroup.
 
@@ -38,36 +38,28 @@ source:
 cited_uses:
 - atom: grp.actions.smallest-prime-index
   citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
-    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
-    [[grp.sylow.normal-iff-unique]].'
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.cosets.product-formula
   citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
-    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
-    [[grp.sylow.normal-iff-unique]].'
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.cosets.product-is-subgroup
   citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
-    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
-    [[grp.sylow.normal-iff-unique]].'
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.homs.correspondence
   citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
-    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
-    [[grp.sylow.normal-iff-unique]].'
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.sylow.counting
   citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
-    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
-    [[grp.sylow.normal-iff-unique]].'
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.sylow.elements-of-order-p
   citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
-    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
-    [[grp.sylow.normal-iff-unique]].'
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.sylow.normal-iff-unique
   citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
-    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
-    [[grp.sylow.normal-iff-unique]].'
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.sylow.normal-sylow-of-normal-subgroup
   citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
-    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
-    [[grp.sylow.normal-iff-unique]].'
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
 proves: grp.sylow.order-pqr
 scope_review: reconciled
 references:
@@ -82,26 +74,24 @@ references:
 annotations:
   uses_note:
   - '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
-    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
-    [[grp.sylow.normal-iff-unique]].'
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
   packaging:
   - Step 2 by contradiction; Steps 3 and 4 direct.
 requires:
 - atom: grp.sylow.counting
   capability: apply
-  reason: The divisor and congruence conditions bound each count and single out the largest prime in the
-    quotient and preimage.
+  reason: The divisor and congruence conditions bound each count and single out the largest prime in the quotient
+    and preimage.
 - atom: grp.sylow.elements-of-order-p
   capability: apply
-  reason: If none of the Sylow subgroups is unique, the distinct elements of the three prime orders exceed
-    the group order.
+  reason: If none of the Sylow subgroups is unique, the distinct elements of the three prime orders exceed the group
+    order.
 - atom: grp.sylow.normal-iff-unique
   capability: apply
   reason: Uniqueness gives normality of the Sylow subgroup selected by counting.
 - atom: grp.homs.correspondence
   capability: apply
-  reason: The preimage of the normal largest-prime subgroup of the quotient is normal of the required
-    order.
+  reason: The preimage of the normal largest-prime subgroup of the quotient is normal of the required order.
 - atom: grp.sylow.normal-sylow-of-normal-subgroup
   capability: apply
   reason: The unique Sylow r-subgroup of the preimage is characteristic there and normal in G.
@@ -114,3 +104,11 @@ requires:
 - atom: grp.actions.smallest-prime-index
   capability: apply
   reason: The product QR has the smallest prime index and is normal.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPQR.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPQR.byCounting
+  scope: 'For primes p < q < r and a group of order pqr: there is one Sylow r-subgroup R and it is normal, the set
+    QR is a normal subgroup of order qr for every Sylow q-subgroup Q, and the group is not simple. The proof follows
+    the prose: the count of elements of prime order, the passage to the quotient and back to the full preimage,
+    and the smallest prime index. The remarks of the statement that refer to counterexamples and to an exercise
+    are not part of the theorem.'

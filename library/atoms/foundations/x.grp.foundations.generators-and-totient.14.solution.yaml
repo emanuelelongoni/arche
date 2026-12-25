@@ -13,7 +13,7 @@ body: |-
 
   *$n = 12$.* The values $\gcd(k, 12)$ for $k = 1, \dots, 12$ are $1, 2, 3, 4, 1, 6, 1, 4, 3, 2, 1, 12$, with sum $40$. On the right, for $d = 1, 2, 3, 4, 6, 12$: $1 \cdot 4 + 2 \cdot 2 + 3 \cdot 2 + 4 \cdot 2 + 6 \cdot 1 + 12 \cdot 1 = 4 + 4 + 6 + 8 + 6 + 12 = 40$.
 
-  *The totient identity.* Counting the partition without weights, $n = \sum_{d \mid n} |A_d| = \sum_{d \mid n} \varphi(n/d)$. As $d$ runs over the divisors of $n$, so does $n/d$, each once; so this is $\sum_{e \mid n} \varphi(e) = n$. The class $A_d$ consists of the $k$ for which $k/n$ has denominator $n/d$ in lowest terms, so this is Proof B of [[grp.foundations.totient-sum]] once more.
+  *The totient identity.* Counting the partition without weights, $n = \sum_{d \mid n} |A_d| = \sum_{d \mid n} \varphi(n/d)$. As $d$ runs over the divisors of $n$, so does $n/d$, each once; so this is $\sum_{e \mid n} \varphi(e) = n$. The class $A_d$ consists of the $k$ for which $k/n$ has denominator $n/d$ in lowest terms, so this is the fraction proof of [[grp.foundations.totient-sum]] once more.
 source:
   path: lessons/groups/foundations/12-generators-and-totient.md
   first: 770
@@ -32,5 +32,5 @@ annotations:
   - '[[tech.count-two-ways]]: the sum is taken once term by term and once grouped by the value of $\gcd(k,
     n)$.'
   related_uses:
-  - Proof B of [[grp.foundations.totient-sum]]; Exercise 9; [[grp.actions.orbit-counting]], where the
+  - The fraction proof of [[grp.foundations.totient-sum]]; Exercise 9; [[grp.actions.orbit-counting]], where the
     number of orbits of the rotations of a necklace is computed by a sum of the same shape.

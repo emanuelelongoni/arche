@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of coprime splitting, for finite $A$: count a kernel and an image.**
+  **Proof of coprime splitting, for finite $A$: count a kernel and an image.**
 
   *Idea.* The $m$-th power map has kernel $A[m]$ and lands in $A[n]$. The first isomorphism theorem then makes $A[m] \cdot A[n]$ at least as large as $A$. No Bezout identity is used.
 
@@ -49,3 +49,11 @@ requires:
 - atom: grp.abelian.order-divides-power-of-exponent
   capability: apply
   reason: The exponent bounds which primes can divide the size of each factor.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/CoprimeSplitting.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.CoprimeSplitting.by_counting
+  scope: 'The finite statement grp.abelian.coprime-splitting-finite: for a finite CommGroup A and coprime positive
+    m, n with a^(mn) = 1 for all a, A is the internal direct product of A[m] and A[n], A[m] = A^n, A[n] = A^m, and
+    |A| = mn implies |A[m]| = m and |A[n]| = n. Follows the atom: trivial intersection by orders, injective multiplication
+    map, |A| = |A[m]| |A^m| from the first isomorphism theorem, squeeze of the inequalities, exchange of m and n,
+    and sizes from the divisibility of the order by a power of the exponent. No Bezout identity is used in the splitting.'

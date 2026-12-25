@@ -1,0 +1,24 @@
+id: grp.invertible.share
+kind: statement
+cluster: grp-invertible
+status: draft
+title: Which share of all square matrices is invertible
+gist: Among all matrices of size n over a field with q elements the share of the invertible ones falls as n grows,
+  but stays above a positive bound that depends only on q.
+body: |-
+  Let $F$ be a finite field with $q$ elements. For $n\ge1$ let $P_n(q)$ be the number of invertible $n\times n$ matrices over $F$ divided by the number $q^{n^2}$ of all $n\times n$ matrices over $F$.
+
+  (a) $P_n(q)=\prod_{j=1}^{n}\bigl(1-q^{-j}\bigr)$.
+
+  (b) The numbers $P_1(q),P_2(q),\dots$ decrease strictly, and they have a limit $P_\infty(q)$ with
+  $$1-\frac1q-\frac1{q^2}<P_\infty(q)<\Bigl(1-\frac1q\Bigr)\Bigl(1-\frac1{q^2}\Bigr).$$
+
+  For $q=2$ the bounds are $\frac14$ and $\frac38$. So over the field with two elements more than one square matrix in four is invertible, however large the matrices are.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.order-of-gl
+  capability: read
+  reason: The number of invertible matrices is divided by the number of all matrices.

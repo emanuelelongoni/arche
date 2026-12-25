@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A: there is no room in $N$ for a class of size at least $p$.**
+  **Proof: there is no room in $N$ for a class of size at least $p$.**
 
   *Idea.* Write the class equation of $G$ acting on $N$. Any non-central class in $N$ has at least $p$ elements, and $N$ has only $p$ elements, one of which is $e$.
 
@@ -31,5 +31,11 @@ annotations:
 requires:
 - atom: grp.actions.normal-subgroup-is-union-of-classes
   capability: apply
-  reason: Use the class equation restricted to the subgroup and the bound of p on each nontrivial class
-    size.
+  reason: Use the class equation restricted to the subgroup and the bound of p on each nontrivial class size.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/NormalOfSmallestPrimeOrder.lean
+  declaration: Arche.Lessons.Catalogue.Actions.NormalOfSmallestPrimeOrder.byClasses
+  scope: For a finite group whose order has smallest prime divisor p, every normal subgroup of order p lies in the
+    centre. The argument is that of the prose, a class of at least p elements beside the identity does not fit into
+    p elements, but it is applied to a single non-central class, without writing out the class equation of the subgroup.
+    The remark in the statement that both hypotheses are needed is not part of the theorem.

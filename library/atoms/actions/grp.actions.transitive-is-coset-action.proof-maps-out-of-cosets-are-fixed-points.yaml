@@ -14,17 +14,17 @@ source:
   last: 353
 cited_uses:
 - atom: grp.actions.coset-action
-  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
-    [[grp.actions.coset-action]], [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]],
+    [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.actions.maps-between-coset-spaces
-  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
-    [[grp.actions.coset-action]], [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]],
+    [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.actions.stabilisers-conjugate
-  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
-    [[grp.actions.coset-action]], [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]],
+    [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.actions.stabilisers-under-equivariant-maps
-  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
-    [[grp.actions.coset-action]], [[grp.actions.stabilisers-conjugate]].'
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]],
+    [[grp.actions.stabilisers-conjugate]].'
 proves: grp.actions.transitive-is-coset-action
 scope_review: reconciled
 references:
@@ -39,8 +39,8 @@ annotations:
   - '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]],
     [[grp.actions.stabilisers-conjugate]].'
   packaging:
-  - Direct; injectivity by the general fact that an equivariant map out of a transitive action with $G_p
-    = G_{\varphi(p)}$ for every $p$ is injective ([[x.grp.actions.actions-on-cosets.06]], part (b)).
+  - Direct; injectivity by the general fact that an equivariant map out of a transitive action with $G_p = G_{\varphi(p)}$
+    for every $p$ is injective ([[x.grp.actions.actions-on-cosets.06]], part (b)).
 requires:
 - atom: grp.actions.maps-between-coset-spaces
   capability: apply
@@ -54,3 +54,10 @@ requires:
 - atom: grp.actions.stabilisers-conjugate
   capability: apply
   reason: Identify the stabiliser of the target point with the same conjugate of G_x.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/PointStabilisers.lean
+  declaration: Arche.Lessons.Catalogue.Actions.PointStabilisers.transitiveIsCosetAction
+  scope: 'The rule is a well defined equivariant injective map from the cosets of the stabiliser with image the
+    orbit, a bijection when the action is transitive; every coset space is transitive with stabiliser H at the point
+    H. The route is that of the prose: a map built from a fixed point, then equality of the stabilisers of a point
+    and its image gives injectivity. That the image is the orbit is read directly from the formula.'

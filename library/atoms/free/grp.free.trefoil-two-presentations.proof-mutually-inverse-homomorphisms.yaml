@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of statement 1 (two homomorphisms that undo each other).**
+  **Proof of statement 1 (two homomorphisms that undo each other).**
 
   *Idea.* The substitutions of the pair define homomorphisms in both directions by von Dyck's theorem, and the composites fix the generators.
 
@@ -14,7 +14,7 @@ body: |-
   *The composites.* $\eta\theta(\bar x) = (\bar x \bar y)^{-1}(\bar x\bar y\bar x) = \bar x$ and $\eta\theta(\bar y) = (\bar x\bar y\bar x)^{-1}(\bar x \bar y)^2 = \bar y$. $\theta\eta(\bar b) = \theta(\bar x)\theta(\bar y) = \bar b$ and $\theta\eta(\bar a) = \theta(\bar x)\theta(\bar y)\theta(\bar x) = \bar a$, both computed above. Both composites fix the generators, so they are identity maps ([[grp.foundations.check-on-generators]]), and $\theta$ is an isomorphism with inverse $\eta$. That the presentations are then joined by moves follows from [[grp.free.tietze]]. $\blacksquare$
 
 
-  **The two proofs compared.** They make the same four computations: $a^2 = b^3$ from the braid relation, the braid relation from $a^2 = b^3$, and the two recoveries of the generators. Proof A files them as moves, and its table is what the proof of Tietze's theorem produces from the isomorphism of Proof B, tidied. Proof B is shorter and needs no bookkeeping. Proof A is the one to imitate when the second presentation is not known in advance: one adds names for promising words and watches what the relations become. As with generator elimination, this is one idea in two packagings.
+  **The two proofs compared.** They make the same four computations: $a^2 = b^3$ from the braid relation, the braid relation from $a^2 = b^3$, and the two recoveries of the generators. The Tietze proof files them as moves, and its table is what the proof of Tietze's theorem produces from the isomorphism of the two-homomorphisms proof, tidied. The two-homomorphisms proof is shorter and needs no bookkeeping. The Tietze proof is the one to imitate when the second presentation is not known in advance: one adds names for promising words and watches what the relations become. As with generator elimination, this is one idea in two packagings.
 source:
   path: lessons/groups/free/10-tietze.md
   first: 428

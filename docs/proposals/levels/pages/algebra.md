@@ -428,7 +428,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
 ### What labels the representations of a simple Lie algebra?
 
 1. **What happens for three by three matrices?** 4 atoms.
-   - *Needs, traced:* [Does the bracket determine the product?](#bracket) · [How does a Lie algebra become a set of roots, and come back?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [Which mirrors can meet?](groups.md#reflections) · [What are its representations?](#sl2) · [Where does it appear without being invited?](#sl2) · [How many tableaux are there?](combinatorics.md#tableaux)
+   - *Needs, traced:* [Does the bracket determine the product?](#bracket) · [How does a Lie algebra become a set of roots, and come back?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [What does one room between the mirrors know of all the others?](groups.md#reflections) · [Which mirrors can meet if whole numbers must stay whole?](groups.md#reflections) · [What are its representations?](#sl2) · [Where does it appear without being invited?](#sl2) · [How many tableaux are there?](combinatorics.md#tableaux)
 
 ## Multiplications with symmetry
 

@@ -246,7 +246,7 @@ Reversal: small group, large field.
 1. **What does a radical step look like in the group?** 5 atoms.
    - *Needs, traced:* [Why is nothing lost in either direction?](#galois) · [Which subgroups are kernels?](groups.md#homs) · [What does an extension look like from inside itself?](#symmetric-extension)
 2. **Why does the fifth degree fail?** 3 atoms.
-   - *Needs, traced:* [Why is no value skipped?](analysis.md#continuity) · [What are the rules?](analysis.md#derivative-first) · [Why is nothing lost in either direction?](#galois) · [How small must a primitive group be?](groups.md#primitive) · [What does a radical step look like in the group?](#radicals) · [What do commutators measure?](groups.md#solvable) · [Which groups are built from abelian layers?](groups.md#solvable) · [When are there as many symmetries as the degree?](#symmetric-extension)
+   - *Needs, traced:* [Why is no value skipped?](analysis.md#continuity) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [Why is nothing lost in either direction?](#galois) · [How small must a primitive group be?](groups.md#primitive) · [What does a radical step look like in the group?](#radicals) · [What do commutators measure?](groups.md#solvable) · [Which groups are built from abelian layers?](groups.md#solvable) · [When are there as many symmetries as the degree?](#symmetric-extension)
 3. **Why must cubic equations with real roots pass through complex numbers?** *(tangent)* 4 atoms.
    - *Needs, traced:* [What does the cubic show?](#group-of-equation) · [When are there as many symmetries as the degree?](#symmetric-extension)
 4. **Which equations of prime degree can be solved?** *(tangent)* 2 atoms.

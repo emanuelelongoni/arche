@@ -125,8 +125,8 @@ When one of them is reached at one pace, in a complete space. Many statements of
    - *Afterwards the reader can* differentiate an integral with respect to a parameter, and use it to find an integral
    - *Needs* [Does it matter which limit is taken first?](#exchange): The exchange of two limits, one of them uniform.
    - *Needs* [May one add infinitely many numbers in any order?](#exchange): A series of numbers that bounds a series of functions.
-   - *Needs* [What are the rules?](#derivative-first): Derivatives, their rules and the mean value theorem.
-   - *Needs* [What does its sign say?](#derivative-first): A bound for the derivative bounds the growth, also for vectors as values.
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): Derivatives, their rules and the mean value theorem.
+   - *Needs* [What does the sign of a slope say?](#derivative-first): A bound for the derivative bounds the growth, also for vectors as values.
    - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral, and how it undoes the derivative.
    - *Leads to* [What does a power series do at its border?](#series): Inside the circle a series of numbers bounds the terms. At the border this bound can fail, and other arguments are needed.
    - *Leads to* [What can be calculated?](#riemann-integral): The integral of $e^{-x^2}$ can be found by differentiating with respect to a parameter.
@@ -223,7 +223,7 @@ It is the linear map that a map follows near a point, with an error that is smal
    - *Afterwards the reader can* differentiate powers and inverses of matrices
    - *Needs* [When is a linear map continuous?](#operators): Bounded linear maps and their norm.
    - *Needs* [What can one do in a space whose points are maps?](#operators): Bounded linear maps can be composed, and they form a normed space.
-   - *Needs* [What are the rules?](#derivative-first): The derivative in one variable.
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): The derivative in one variable.
    - *Helped by* [What can one do with points when none of them is zero?](geometry.md#affine): Points and shifts. A map takes points to points, and its derivative takes shifts to shifts.
    - *Leads to* [How far apart can two maps with the same derivative be?](#best-linear): What a derivative on a whole set says about the map.
    - *Leads to* [Is it enough to know how a map changes along the axes?](#best-linear): How one recognises a differentiable map from formulas.
@@ -239,7 +239,7 @@ It is the linear map that a map follows near a point, with an error that is smal
    - *Afterwards the reader can* describe all antiderivatives when one is known, and explain the constant of integration as a choice of origin
    - *Afterwards the reader can* find the mistake in "all antiderivatives of $\frac1x$ are $\ln|x|+c$"
    - *Needs* [What takes the place of the slope?](#best-linear): The derivative between normed spaces and the chain rule.
-   - *Needs* [What does its sign say?](#derivative-first): A bound for the speed bounds the distance, also for vector values.
+   - *Needs* [What does the sign of a slope say?](#derivative-first): A bound for the speed bounds the distance, also for vector values.
    - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral gives an antiderivative.
    - *Needs* [What can one do with points when none of them is zero?](geometry.md#affine): Affine spaces, where points have differences and no zero.
    - *Helped by* [What does one solution of a linear equation tell about all the others?](linear.md#adding-scaling): The solutions of a linear equation are one solution plus the solutions for zero.
@@ -501,8 +501,8 @@ At one point it knows the best straight line. Knowing the slope at every point o
 
 *What belongs here.* A reading belongs if it draws a conclusion about a function of one real variable from its derivatives, or finds derivatives by rules. Derivatives between spaces with a length stand in *The best linear map*. Equations that contain the derivative stand in *Repeating a step*, and areas in *Adding up what changes*
 
-1. **What are the rules?** 5 atoms.
-   - *Answer:* A function has the slope $c$ at a point if it is $c$ times the step, up to an error that is small compared with the step. If one calculates with such errors, the rules for products, composites and inverses come out in one line each. That is why the slope of a composite is a product: two enlargements, one after the other. The rule that leads from single points to a whole interval is of another kind. A smooth path that returns to its height is level somewhere on the way, and so on every way the average slope is the slope at some moment.
+1. **How does one calculate with slopes, and what do they force?** **Exists:** `dev.ana.deriv.mean-value.two-cameras`. 5 atoms.
+   - *Answer:* A function has the slope $c$ at a point if its change is $c$ times the step, up to an error that is small compared with the step. If one calculates with such errors, the rules for products and composites come out in one line each. That is why the slope of a composite is a product: two enlargements, one after the other. The rule that leads from single points to a whole interval is of another kind. A smooth path that returns to its height is level somewhere on the way, and so on every way the average slope is the slope at some moment.
    - *Opening:* Two cameras hang over a motorway, ten kilometres apart. A car passes the first at noon and the second four minutes later. Nobody has measured its speed at any moment. The driver is fined for 150 kilometres an hour all the same. Must the needle have stood at 150 at some moment, exactly? And would the same proof work for two hikers, or for a train of thought?
    - *Afterwards the reader can* find the slope of a function at a point by writing down the error
    - *Afterwards the reader can* derive the rules for products, composites and inverses from calculations with small errors
@@ -511,44 +511,44 @@ At one point it knows the best straight line. Knowing the slope at every point o
    - *Afterwards the reader can* use the mean value theorem to bound a difference or to count the solutions of an equation
    - *Needs* [What is missing between the fractions?](#line-gaps): Least upper bounds. The page recalls that a continuous function on a closed interval has a highest point.
    - *Helped by* [How does Newton's method find a root?](#contraction): There the tangent is used before the rules are known.
-   - *Leads to* [What does its sign say?](#derivative-first): If the slope is known everywhere, what is known about the function?
+   - *Leads to* [What does the sign of a slope say?](#derivative-first): If the slope is known everywhere, what is known about the function?
    - *Leads to* [What takes the place of the slope?](#best-linear): A step in a space has many directions. Then the slope is no longer a number but a linear map.
    - *Leads to* [Why are area and slope inverse to each other?](#riemann-integral): The average speed becomes the height of a rectangle.
    - *Leads to* [May one differentiate a limit?](#exchange): May one take the slope of an infinite sum term by term?
-   - *Leads to* [What does the derivative detect?](fields.md#separable): The product rule alone defines a derivative for polynomials over any field, without a limit.
-   - *For the writer:* Two halves: calculating at a point, and passing from points to an interval. Say at the turn that nothing in the first half can give the second. The error is written $r(h)$ with $\frac{r(h)}h\to0$, and *small compared with the step* is the phrase of the page. The chain rule is found by putting one approximation into the other. Then show the short proof with its zero in the denominator, with $h^2\sin\frac\pi h$. Leibniz' rule for higher derivatives is an exercise: the same rule of counting as for $(a+b)^n$. The mean value theorem for two functions is the first exercise after the theorem, a path in the plane whose direction is somewhere parallel to its chord. Problem: x.ana.deriv.exponential-and-polynomial. Pictures: magnified pieces of a graph that become straight; the road with its chord and the parallel tangent. Map: rules on the left, highest point, Rolle and mean value on the right, both resting on the approximation.
-2. **What does its sign say?** 5 atoms.
+   - *Leads to* [What does the derivative detect?](fields.md#separable): The formula for the slope of a polynomial makes sense over any field, without a limit.
+   - *For the writer:* Two halves: calculating at a point, and passing from points to an interval. Say at the turn that the rules alone do not give the second half. The error is written $r(h)$ with $\frac{r(h)}h\to0$, and *small compared with the step* is the phrase of the page. The chain rule is found by putting one approximation into the other. Then show the short proof with its zero in the denominator, with $h^2\sin\frac\pi h$. Leibniz' rule for higher derivatives is an exercise: the same rule of counting as for $(a+b)^n$. The mean value theorem for two functions is the first exercise after the theorem, a path in the plane whose velocity is somewhere parallel to its chord, or zero. Problem: x.ana.deriv.exponential-and-polynomial. Pictures: magnified pieces of a graph that become straight; the road with its chord and the parallel tangent. Map: rules on the left, highest point, Rolle and mean value on the right, the rules resting on the approximation, the others on it and on the highest point.
+2. **What does the sign of a slope say?** 5 atoms.
    - *Answer:* If the slope is nowhere negative on an interval, the function never falls, and if it is 0 everywhere, the function is constant. At a single point the sign says much less: a function can have the slope 1 at a point and still go up and down as near to it as one likes. The slope of the slope says how the graph bends. A slope need not change continuously, but it cannot skip a value. If the values are vectors, there may be no moment with the average velocity, but a bound for the speed still bounds the distance.
-   - *Opening:* You walk on a hilly path and at every moment you know only whether it goes up or down under your feet. In the end, do you know whether you are higher than at the start? If it never went down, surely. But why? At each single moment you know something only about this moment.
+   - *Opening:* You walk on a hilly path and at every moment you know only whether it goes up or down under your feet. In the end, do you know whether you are higher or lower than at the start? If it never went down, you are surely not lower. But why? At each single moment you know something only about this moment.
    - *Afterwards the reader can* prove that a function whose slope is 0 on an interval is constant, and say why the word interval is needed
    - *Afterwards the reader can* find the functions that are their own slope
    - *Afterwards the reader can* prove inequalities by comparing slopes, and recognise a convex function in four ways
    - *Afterwards the reader can* give a function with a positive slope at a point that does not rise around this point
    - *Afterwards the reader can* bound the way by the speed, also for a motion in the plane
-   - *Needs* [What are the rules?](#derivative-first): The rules and the mean value theorem.
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): The rules and the mean value theorem.
    - *Helped by* [What lies between two points, and between many?](geometry.md#positive-weights): Averages with weights that are not negative.
    - *Helped by* [In how many ways can one say that the line has no gaps?](#line-gaps): A proof that creeps from the left end of an interval to the right.
    - *Leads to* [How well does a polynomial follow a function?](#derivative-first): The bound for the error of a straight line, repeated.
    - *Leads to* [How far apart can two maps with the same derivative be?](#best-linear): On an interval two functions with the same slope differ by a constant. On a set with holes this is another question.
    - *Leads to* [May one differentiate a limit?](#exchange): The bound for the growth is what makes the exchange possible.
    - *Leads to* [When does a law of change fix the future?](#contraction): The function that is its own slope is the first example.
-   - *For the writer:* Begin with why. The theorem needs a line without gaps: on the fractions a function can have the slope 0 at every point and still jump, 0 below the square root of 2 and 1 above. This example is not an atom and is a claim of the page with a certificate. Then the four uses. The motion on a circle returns to its start with constant speed, so there is no moment with average velocity 0. For vectors give the proof of [[ana.deriv.mean-inequality]] that creeps along with a little extra speed, and say that it is the first proof again without order. Problem: x.ana.deriv.own-derivative. Pictures: the function $x+2x^2\sin\frac1x$ between two parabolas; the chord that turns from one tangent into the other.
+   - *For the writer:* Begin with why. The theorem needs a line without gaps: on the fractions a function can have the slope 0 at every point and still jump, 0 below the square root of 2 and 1 above. This example is not an atom and is a claim of the page with a certificate. Then the four uses. The motion on a circle returns to its start with constant speed, so there is no moment with average velocity 0. For vectors give the proof of [[ana.deriv.mean-inequality]] that creeps along with a little extra speed, and say that it is another proof, which needs no order among the values. Problem: x.ana.deriv.own-derivative. Pictures: the function $x+2x^2\sin\frac1x$ between two parabolas; the chord that turns from one tangent into the other.
 3. **How well does a polynomial follow a function?** 3 atoms.
-   - *Answer:* The polynomial of degree at most $n$ that has the same value and the same first $n$ derivatives at a point is the best one near this point. Its error is small compared with the $n$-th power of the distance, and it has the form of the next term, taken at a point in between, or of an integral over all points in between. For a fixed point and growing $n$ the error need not go to 0. There is a function that is not 0 and whose derivatives at a point are all 0. If no derivative of a function is ever negative, this cannot happen.
+   - *Answer:* The polynomial of degree at most $n$ that has the same value and the same first $n$ derivatives at a point is the best one near this point. Its error is small compared with the $n$-th power of the distance, and it has the form of the next term, taken at a point in between, or of an integral over all points in between. For a fixed point and growing $n$ the error need not go to 0. There is a function that is not 0 and whose derivatives at a point are all 0. If on an open interval no derivative is negative at any point, the series at each of its points gives the function near this point.
    - *Opening:* Take a calculator that can only add, subtract, multiply and divide. How does it find the sine of one tenth? It writes $0.1-\frac{0.001}6$ and has nine correct digits after one more term. What must one know about the sine at the single point 0 to calculate it elsewhere, and how does one know which digits are right?
    - *Afterwards the reader can* find the polynomial of a function at a point, and explain why it has to have these coefficients
    - *Afterwards the reader can* give a bound for its error, and so calculate values with a guarantee
    - *Afterwards the reader can* prove the formula for the error with the mean value theorem, and with an integral
    - *Afterwards the reader can* give a function that differs from the sum of its Taylor series
    - *Afterwards the reader can* say which condition on the derivatives makes the series equal to the function
-   - *Needs* [What are the rules?](#derivative-first): The mean value theorem for two functions.
-   - *Needs* [What does its sign say?](#derivative-first): A bound for the slope bounds the growth.
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): The mean value theorem for two functions.
+   - *Needs* [What does the sign of a slope say?](#derivative-first): A bound for the slope bounds the growth.
    - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The change of a function is the integral of its slope.
    - *Needs* [What can be calculated?](#riemann-integral): Integration by parts.
    - *Needs* [How can one see whether an infinite sum has a value?](#series): A geometric series and series under it.
    - *Helped by* [What does a power series do at its border?](#series): The circle in which a power series has a value.
    - *Leads to* [How is a sum compared with an integral?](#riemann-integral): The same integration by parts, done with sums.
-   - *Leads to* [What does a circle know about its inside?](#holomorphic): For functions of a complex variable the series always gives back the function near the point.
+   - *Leads to* [What does a circle know about its inside?](#holomorphic): For functions of a complex variable that have a slope at every point near by, the series always gives back the function near the point.
    - *Leads to* [What changes when the objects have names?](combinatorics.md#series-memory): The derivatives at one point can also be the answers to a question of counting.
    - *For the writer:* Move the centre: keep $x$ and let the centre $t$ walk from $a$ to $x$. The error as a function of $t$ has a derivative that collapses to one term. This one observation gives both forms of the error, by the mean value theorem and by the integral, and the map shows them side by side. Do not present them as two theorems. Then the function $e^{-1/x^2}$. Bernstein's theorem is the surprise at the end: signs alone decide. Pictures: the sine with its first four polynomials; the centre that walks and the error that shrinks.
 
@@ -557,7 +557,7 @@ At one point it knows the best straight line. Knowing the slope at every point o
 ### When can an equation be solved for some of its variables?
 
 1. **What does an invertible derivative give?** 4 atoms.
-   - *Needs, traced:* [Why is no value skipped?](#continuity) · [When does repeating a step lead to a solution?](#contraction) · [What are the rules?](#derivative-first)
+   - *Needs, traced:* [Why is no value skipped?](#continuity) · [When does repeating a step lead to a solution?](#contraction) · [How does one calculate with slopes, and what do they force?](#derivative-first)
 2. **What is a best point on a surface?** 2 atoms.
    - *Needs, traced:* [When can a wall be put between?](geometry.md#helly) · [What does an invertible derivative give?](#implicit) · [What does the slope promise?](#optimise)
 
@@ -566,7 +566,7 @@ At one point it knows the best straight line. Knowing the slope at every point o
 ### Which inequalities are worth knowing by heart?
 
 1. **What does convexity give for nothing?** 7 atoms.
-   - *Needs, traced:* [What does its sign say?](#derivative-first) · [What is $e$?](#series)
+   - *Needs, traced:* [What does the sign of a slope say?](#derivative-first) · [What is $e$?](#series)
 2. **How is a product of sums bounded?** 8 atoms.
    - *Needs, traced:* [What does convexity give for nothing?](#inequalities-ana)
 3. **What does a derivative control?** *(tangent)* 8 atoms.
@@ -582,31 +582,31 @@ The second channel.
 
 ### What does an integral add up?
 
-Values, each counted as long as it lasts. If a quantity changes all the time, one cuts the time into pieces and encloses the total between a sum that is too small and one that is too large. If the two can be brought as close as one likes, the number between them is the integral. The total, seen as a function of its end, has as its slope the quantity itself. So an area can be found by guessing a function with a given slope. The rules for slopes, read backwards, become rules for areas, and a sum over whole numbers can be compared with an integral, with corrections that come only from the two ends.
+Values, each counted as long as it lasts. If a quantity changes all the time, one cuts the time into pieces and encloses the total between a sum that is too small and one that is too large. If the two can be brought as close as one likes, the number between them is the integral. The total, seen as a function of its end, has as its slope the quantity itself, wherever this is continuous. So an area can be found by guessing a function with a given slope. The rules for slopes, read backwards, become rules for areas, and a sum over whole numbers can be compared with an integral, with corrections that come only from the two ends, and a small rest.
 
 *What belongs here.* A reading belongs if it encloses, calculates or uses the integral of a function on a closed interval of real numbers, or a limit of such integrals. Sets that are no intervals, and limits under the integral in general, belong to *What can be measured, and what cannot?* and the inquiry after it. Integrals along paths in the plane belong to the functions of a complex variable.
 
 1. **Why are area and slope inverse to each other?** 6 atoms.
    - *Answer:* Let the right end of a region under a graph move. In a short step the area grows by a strip, and this strip is about as high as the graph at this place. So the slope of the area is the height. The other direction adds up small changes: the change of a function on a short piece is its slope somewhere on the piece, times the length of the piece. The first needs a graph without a jump at this place, the second a slope that can be integrated. So every continuous function is the slope of another one, and two such functions differ by a constant.
-   - *Opening:* The milometer of a car is broken, but the needle for the speed works. A passenger writes down the speed every minute. At the end of the trip, do they know how far they have come? Not exactly. But they can say a number that is surely too small, and one that is surely too large. Now they look every second.
+   - *Opening:* The milometer of a car is broken, but the needle for the speed works. A passenger writes down the lowest and the highest speed of every minute. At the end of the trip, do they know how far they have come? Not exactly. But they can say a number that is surely not too large, and one that is surely not too small. Now they do it for every second.
    - *Afterwards the reader can* enclose an area between lower and upper sums and make the difference small
    - *Afterwards the reader can* give a bounded function that has no integral, and one with infinitely many jumps that has one
    - *Afterwards the reader can* prove both halves of the theorem that joins area and slope, and say what each of them assumes
    - *Afterwards the reader can* find an antiderivative of any continuous function, and say which of them has a given value at a given point
    - *Afterwards the reader can* estimate an integral without calculating it
-   - *Needs* [What are the rules?](#derivative-first): The derivative as a best line, and the mean value theorem.
-   - *Needs* [What does its sign say?](#derivative-first): A function with the slope 0 on an interval is constant.
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): The derivative as a best line, and the mean value theorem.
+   - *Needs* [What does the sign of a slope say?](#derivative-first): A function with the slope 0 on an interval is constant.
    - *Needs* [What is missing between the fractions?](#line-gaps): Least upper and greatest lower bounds.
    - *Helped by* [In how many ways can one say that the line has no gaps?](#line-gaps): On a closed interval a continuous function varies little on all short pieces at once.
    - *Leads to* [What can be calculated?](#riemann-integral): The rules for slopes, read backwards.
    - *Leads to* [How well does a polynomial follow a function?](#derivative-first): Repeat the theorem on the slope of the slope, and so on.
    - *Leads to* [May one differentiate a limit?](#exchange): May a limit be taken under the integral?
    - *Leads to* [How far apart can two maps with the same derivative be?](#best-linear): All functions with one slope form a set without a preferred member.
-   - *Leads to* [When does a law of change fix the future?](#contraction): A law of change is written as an integral, and then it is a contraction.
+   - *Leads to* [When does a law of change fix the future?](#contraction): A law of change is written as an integral, and then it is a contraction on a short time, if the law is tame enough.
    - *Leads to* [What is length for a complicated set?](#measure): The function that is 1 on the fractions has no integral here. With another idea of length it has one.
    - *For the writer:* Lower and upper sums are the two numbers of the passenger. Show that a further point in the partition never makes the lower sum smaller, because any lower sum lies below any upper sum for this reason only. For a rising function the gap is one stack of boxes, height of the whole rise times one width: the picture that carries the proof, and it needs no theorem on continuity. The two halves of the main theorem are two readings of one picture, the strip. The map shows which of the two needs the mean value theorem and which does not. Say that a function that grows by its slope needs an integrable slope, and that slopes exist that are not. Pictures: the stack of boxes; the strip. The meeting of area, slope and border in higher dimensions is only named.
 2. **What can be calculated?** 4 atoms.
-   - *Answer:* Everything whose antiderivative one can guess, and more. The product rule and the chain rule, read backwards, turn one integral into another. An area that is symmetric can be known without an antiderivative. A volume can be cut in two directions, and the two results agree. In this way even the area under the bell curve is found, which is the square root of $\pi$, although its antiderivative has no formula. Often a comparison is enough: a sum of falling terms has a value exactly if the area under the curve has a bound.
+   - *Answer:* Everything whose antiderivative one can guess, and more. The product rule and the chain rule, read backwards, turn one integral into another. An area that is symmetric can be known without an antiderivative. A volume can be cut in two directions, and the two results agree. In this way even the area under the bell curve is found, which is the square root of $\pi$, although its antiderivative has no formula. Often a comparison is enough: a sum of falling terms that are not negative has a value exactly if the area under the curve has a bound.
    - *Opening:* Archimedes was proud of a bound: the number $\pi$ is a little less than twenty-two sevenths. He needed polygons with ninety-six sides. Here is a proof in one line. The function $\frac{x^4(1-x)^4}{1+x^2}$ is positive between 0 and 1. Its area is exactly $\frac{22}7-\pi$.
    - *Afterwards the reader can* turn an integral into a simpler one by parts or by a change of the variable
    - *Afterwards the reader can* find an integral from a symmetry
@@ -614,7 +614,7 @@ Values, each counted as long as it lasts. If a quantity changes all the time, on
    - *Afterwards the reader can* find the area under the bell curve in two ways and compare the ideas
    - *Afterwards the reader can* decide with an area whether a sum has a value
    - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral, and how it is found from an antiderivative.
-   - *Needs* [What are the rules?](#derivative-first): The product rule and the chain rule.
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): The product rule and the chain rule.
    - *Needs* [How can one see whether an infinite sum has a value?](#series): Sums and blocks.
    - *Helped by* [Does it matter which limit is taken first?](#exchange): Two limits may change places if one of them is uniform.
    - *Leads to* [How is a sum compared with an integral?](#riemann-integral): The sum and the area differ by a number that settles down. How can the difference be calculated?
@@ -631,10 +631,10 @@ Values, each counted as long as it lasts. If a quantity changes all the time, on
    - *Needs* [What can be calculated?](#riemann-integral): Integration by parts, and the integral test.
    - *Needs* [How well does a polynomial follow a function?](#derivative-first): Errors that have the form of an integral.
    - *Needs* [What is $e$?](#series): The number $e$ as a limit.
-   - *Leads to* [What is the Gamma function?](#continuation): A function that has the value $n!$ at the whole numbers.
+   - *Leads to* [What is the Gamma function?](#continuation): A function that has the value $n!$ at $n+1$.
    - *Leads to* [How does analysis return to counting?](numbers.md#pnt): Sums over primes are compared with integrals in the same way.
    - *Leads to* [Does it depend on the dimension?](probability.md#walks): How often is a random walk back at its start? The formula for $n!$ decides it.
-   - *For the writer:* Begin with the saw: $\{x\}-\frac12$ is an antiderivative of 1 on each piece, chosen with mean 0. Choose the next antiderivative again with mean 0, and so on. So the polynomials of Bernoulli are found and not defined first. The series of corrections does not converge in general: say that one stops where the terms are smallest. The proof of Stirling's formula by the falling quotients uses no Bernoulli number; the other one does. The map has both ways, and Wallis at the end of both. Check that the page asks for the constant before it gives it. Problem: x.ana.gamma.raabe. Pictures: the saw and its smooth relatives; the gap between the staircase and the curve, pushed together into one box.
+   - *For the writer:* Begin with the saw: $\{x\}-\frac12$ is an antiderivative of 1 on each piece, chosen with mean 0. Choose the next antiderivative again with mean 0, and so on. So the polynomials of Bernoulli are found and not defined first. The series of corrections does not converge in general: say that one stops where the terms are smallest. The proof of Stirling's formula by the falling quotients uses no Bernoulli number and finds the constant with Wallis. The proof in the cluster of the Gamma function ends with the bell curve. The map has both ways. Check that the page asks for the constant before it gives it. Problem: x.ana.gamma.raabe. Pictures: the saw and its smooth relatives; the gap between the staircase and the curve, pushed together into one box.
 
 <a id="measure"></a>
 

@@ -1,0 +1,23 @@
+id: top.orbits.step-of-a-flow
+kind: statement
+cluster: top-orbits
+status: draft
+title: What a step owes to a flow
+gist: If a step belongs to a flow, it has roots of every order, and its cycles never come alone.
+body: |-
+  Let $\varphi$ be a flow on a Hausdorff space $X$, and let $T=\varphi_1$.
+
+  (a) For every $m\ge1$ there is a homeomorphism $S:X\to X$ with $S^m=T$ and $S\circ T=T\circ S$.
+
+  (b) Let $x$ be a periodic point of $T$ with the least period $n\ge2$. Then every point of the orbit of $x$ under $\varphi$ has the least period $n$ under $T$, and this orbit is homeomorphic to a circle. So $T$ has infinitely many points of the least period $n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.flow
+  capability: read
+  reason: Know flows.
+- atom: top.orbits.system
+  capability: read
+  reason: Know least periods.

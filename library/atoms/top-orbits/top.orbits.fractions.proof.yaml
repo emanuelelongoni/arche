@@ -1,0 +1,68 @@
+id: top.orbits.fractions.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: When do two moments agree
+gist: Two moments show the same point when the denominator divides a difference of two powers of two.
+body: |-
+  *The argument*
+
+  *Step 1.* For $0\le i<j$ we have $D^i(x)=D^j(x)$ if and only if $2^i(2^{j-i}-1)x$ is an integer. This number is $2^jx-2^ix$, and two real numbers are the same point if they differ by an integer.
+
+  *Step 2.* If $x$ is eventually periodic, then $x$ is rational. By [[top.orbits.tail-and-cycle]] there are $i<j$ as in Step 1, and $2^i(2^{j-i}-1)$ is an integer other than $0$.
+
+  *Step 3.* Let $x=\frac km$ as in (b). Then $D^i(x)=D^j(x)$ if and only if $i\ge s$ and $q\mid2^{j-i}-1$. By Step 1 the condition is that $m$ divides $2^i(2^{j-i}-1)k$. As $k$ and $m$ have no common factor, it says that $m$ divides $2^i(2^{j-i}-1)$. As $2^s$ and $q$ have no common factor, it says that both divide this number. The number $2^{j-i}-1$ is odd, so $2^s$ divides the product exactly if $i\ge s$. The number $q$ is odd, so it divides the product exactly if it divides $2^{j-i}-1$.
+
+  *Step 4.* There is $n\ge1$ with $q\mid2^n-1$, and if $p$ is the least such number, then $q\mid2^n-1$ holds for $n\ge1$ exactly if $p\mid n$. Among $2^0,2^1,\ldots,2^q$ two numbers $2^a$ and $2^b$ with $a<b$ have the same remainder modulo $q$. So $q$ divides $2^a(2^{b-a}-1)$, and as $q$ is odd, it divides $2^{b-a}-1$. Let $n=cp+r$ with $0\le r<p$. Modulo $q$ we have $2^n\equiv(2^p)^c2^r\equiv2^r$. So $q\mid2^n-1$ exactly if $q\mid2^r-1$, and by the choice of $p$ this means $r=0$.
+
+  *Step 5.* A rational $x$ is eventually periodic, with a tail of the length $s$ and a cycle of the length $p$. By Steps 3 and 4 the times $i<j$ show the same point exactly if $i\ge s$ and $p\mid j-i$. This is the description in [[top.orbits.tail-and-cycle]] (b). $\blacksquare$
+
+  *Remarks*
+
+  Every rational number has a form as in (b), so (a) and (b) are both proved. With $10$ in place of $2$ the same argument explains the decimal digits of a fraction. The digits before the repeating block come from the factors $2$ and $5$ of the denominator.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.fractions
+requires:
+- atom: top.orbits.tail-and-cycle
+  capability: apply
+  reason: The two lengths are determined by the times that show the same point.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $0\le i<j$ we have $D^i(x)=D^j(x)$ if and only if $2^i(2^{j-i}-1)x$ is an integer.
+  title: The equation between two times
+- id: s2
+  output: If $x$ is eventually periodic, then $x$ is rational.
+  title: Irrational numbers
+  after:
+  - s1
+- id: s3
+  output: Let $x=\frac km$ as in (b).
+  title: Splitting the denominator
+  after:
+  - s1
+- id: s4
+  output: There is $n\ge1$ with $q\mid2^n-1$, and if $p$ is the least such number, then $q\mid2^n-1$ holds for $n\ge1$
+    exactly if $p\mid n$.
+  title: The least exponent
+- id: s5
+  output: A rational $x$ is eventually periodic, with a tail of the length $s$ and a cycle of the length $p$.
+  title: Reading off the lengths
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $\frac km$ is in lowest terms
+  used_in:
+  - s3
+- hypothesis: $q$ is odd
+  used_in:
+  - s3
+  - s4

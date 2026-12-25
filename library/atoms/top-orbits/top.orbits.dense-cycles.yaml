@@ -1,0 +1,26 @@
+id: top.orbits.dense-cycles
+kind: statement
+cluster: top-orbits
+status: draft
+title: Order everywhere makes prediction impossible
+gist: If one can get from every region to every other and there are cycles in every region, then the map depends
+  sensitively on the start.
+body: |-
+  (Banks, Brooks, Cairns, Davis and Stacey) Let $X$ be a metric space with infinitely many points and $T:X\to X$ continuous. Suppose that
+
+  (a) for all nonempty open sets $U,V\subseteq X$ there is $n\ge0$ such that $T^n$ sends some point of $U$ into $V$, and
+
+  (b) every nonempty open set contains a periodic point.
+
+  Then $T$ depends sensitively on the start.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.sensitive
+  capability: read
+  reason: Know sensitive dependence.
+- atom: top.orbits.one-orbit-everywhere
+  capability: read
+  reason: Know topologically transitive maps.

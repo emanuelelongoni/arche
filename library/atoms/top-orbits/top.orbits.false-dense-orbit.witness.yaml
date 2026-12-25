@@ -1,0 +1,34 @@
+id: top.orbits.false-dense-orbit.witness
+kind: witness
+cluster: top-orbits
+status: draft
+title: Two points and one arrow
+gist: An orbit that has left a point for ever may still have visited everything.
+body: |-
+  *The example*
+
+  Let $X=\lbrace a,b\rbrace$ with $d(a,b)=1$, and let $T(a)=b$, $T(b)=b$.
+
+  *Why it refutes the claim*
+
+  The orbit of $a$ is $X$. The sets $U=\lbrace b\rbrace$ and $V=\lbrace a\rbrace$ are open, and $T^n(b)=b$ for all $n$.
+
+  *Where the argument breaks*
+
+  One follows the dense orbit to $U$ and waits until it comes to $V$. But it may have been in $V$ only before it came to $U$. In a space without isolated points $V$ contains infinitely many points, and after finitely many steps some of them are still to be approached.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.orbits.false-dense-orbit
+requires:
+- atom: top.orbits.one-orbit-everywhere
+  capability: read
+  reason: Compare with the hypothesis on isolated points.
+parts:
+- id: the-example
+  title: The example
+- id: why-it-refutes-the-claim
+  title: Why it refutes the claim
+- id: where-the-argument-breaks
+  title: Where the argument breaks

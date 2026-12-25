@@ -1,0 +1,84 @@
+id: top.orbits.tail-and-cycle.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: The present decides the future
+gist: After the first repetition everything repeats, and the least repetition divides all others.
+body: |-
+  *The idea*
+
+  The next point depends only on the present one. So if two moments show the same point, all later moments agree as well.
+
+  *The argument*
+
+  *Step 1.* If $T^i(x)=T^j(x)$, then $T^{i+k}(x)=T^{j+k}(x)$ for all $k\ge0$. One applies $T^k$ to both sides.
+
+  *Step 2.* If (a) is false, there are $t\ge0$ and $p\ge1$ with $T^i(x)=T^{i+kp}(x)$ for all $i\ge t$ and $k\ge0$. Let $t$ be the least $i$ for which there is $j>i$ with $T^i(x)=T^j(x)$. Let $p\ge1$ be the least number with $T^t(x)=T^{t+p}(x)$. By Step 1 $T^i(x)=T^{i+p}(x)$ for all $i\ge t$, and one repeats this $k$ times.
+
+  *Step 3.* If $i<j$ and $T^i(x)=T^j(x)$, then $i\ge t$ and $p\mid j-i$. The first claim holds by the choice of $t$. Let $k$ be so large that $t+kp\ge i$. By Step 1, applied with $t+kp-i$ more steps, and by Step 2
+  $$T^t(x)=T^{t+kp}(x)=T^{t+kp+(j-i)}(x)=T^{t+(j-i)}(x).$$
+  Write $j-i=ap+r$ with $0\le r<p$. By Step 2 the last point is $T^{t+r}(x)$. So $T^t(x)=T^{t+r}(x)$, and $r=0$, because $p$ was the least number of this kind.
+
+  *Step 4.* In case (b) the numbers $t$ and $p$ are determined, and the orbit has exactly $t+p$ points. The number $t$ is the least $i$ that has a $j>i$ with the same point, and $p$ is the least difference $j-i$ of two such times. For $0\le i<j<t+p$ the points $T^i(x)$ and $T^j(x)$ are different, since otherwise $i\ge t$ and $0<j-i<p$. For $n\ge t+p$ subtract from $n$ a multiple of $p$, so that the result $m$ satisfies $t\le m<t+p$. Then $T^n(x)=T^m(x)$. So the $t+p$ points with $0\le i<t+p$ are the orbit. Cases (a) and (b) exclude each other, since in (b) the times $t$ and $t+p$ show the same point.
+
+  *Step 5.* The point $x$ is eventually periodic exactly in case (b), and it is periodic exactly if also $t=0$, with the least period $p$. If $T^i(x)$ is periodic with $T^n(T^i(x))=T^i(x)$, the times $i$ and $i+n$ show the same point, so (a) is false. In case (b) $T^t(x)$ is periodic. We have $T^n(x)=x$ with $n\ge1$ exactly if $0\ge t$ and $p\mid n$.
+
+  *Step 6.* If $X$ has $N$ points, then (b) holds with $t+p\le N$. Among the $N+1$ points $x,T(x),\ldots,T^N(x)$ two are equal, so (a) is false. The orbit has $t+p$ points and lies in $X$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.tail-and-cycle
+requires:
+- atom: top.orbits.system
+  capability: read
+  reason: Use iterates and the definition of a periodic point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $T^i(x)=T^j(x)$, then $T^{i+k}(x)=T^{j+k}(x)$ for all $k\ge0$.
+  title: Equal once, equal for ever
+- id: s2
+  output: If (a) is false, there are $t\ge0$ and $p\ge1$ with $T^i(x)=T^{i+kp}(x)$ for all $i\ge t$ and $k\ge0$.
+  title: The cycle
+  after:
+  - s1
+- id: s3
+  output: If $i<j$ and $T^i(x)=T^j(x)$, then $i\ge t$ and $p\mid j-i$.
+  title: Nothing else is equal
+  after:
+  - s1
+  - s2
+- id: s4
+  output: In case (b) the numbers $t$ and $p$ are determined, and the orbit has exactly $t+p$ points.
+  title: The numbers and the count
+  after:
+  - s3
+- id: s5
+  output: The point $x$ is eventually periodic exactly in case (b), and it is periodic exactly if also $t=0$, with
+    the least period $p$.
+  title: The words
+  after:
+  - s3
+  - s4
+- id: s6
+  output: If $X$ has $N$ points, then (b) holds with $t+p\le N$.
+  title: Finitely many points
+  after:
+  - s4
+hypotheses:
+- hypothesis: $T$ is a map from $X$ to itself
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+- hypothesis: $X$ is finite
+  used_in:
+  - s6

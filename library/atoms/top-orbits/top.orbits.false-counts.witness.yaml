@@ -1,0 +1,34 @@
+id: top.orbits.false-counts.witness
+kind: witness
+cluster: top-orbits
+status: draft
+title: A long tail and two short ones
+gist: Three points can fall into one resting point one after the other or side by side.
+body: |-
+  *The example*
+
+  Let $X=Y=\lbrace a,b,c\rbrace$. Let $T(a)=b$, $T(b)=c$, $T(c)=c$, and let $S(a)=S(b)=S(c)=c$.
+
+  *Why it refutes the claim*
+
+  In both systems $c$ is the only point that is back after $n$ steps, for every $n\ge1$. But the tail of $a$ under $T$ has the length $2$, and under $S$ no tail is longer than $1$. By [[top.orbits.what-maps-keep]] (c) the systems are not conjugate.
+
+  *Where the argument breaks*
+
+  The numbers of returns see only the cycles. In a finite system without tails every point lies on a cycle, and nothing is overlooked. Here two of the three points are on no cycle, and the numbers do not say how they fall into one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.orbits.false-counts
+requires:
+- atom: top.orbits.what-maps-keep
+  capability: apply
+  reason: A conjugacy keeps the length of the tail.
+parts:
+- id: the-example
+  title: The example
+- id: why-it-refutes-the-claim
+  title: Why it refutes the claim
+- id: where-the-argument-breaks
+  title: Where the argument breaks

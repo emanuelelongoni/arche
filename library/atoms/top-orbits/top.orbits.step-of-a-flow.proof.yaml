@@ -1,0 +1,44 @@
+id: top.orbits.step-of-a-flow.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: Look between the pictures
+gist: Between two moments of the step the flow offers the root, and between two points of a cycle it offers a whole
+  circle.
+body: |-
+  *The argument*
+
+  *Step 1.* For $S=\varphi_{1/m}$ we have $S^m=T$ and $S\circ T=T\circ S$. Both follow from $\varphi_s\circ\varphi_t=\varphi_{s+t}$, and $\varphi_{-1/m}$ is the continuous inverse of $S$.
+
+  *Step 2.* If $x$ has the least period $n\ge2$ under $T$, then its orbit under $\varphi$ is homeomorphic to a circle, and all its points have the least period $n$ under $T$. We have $\varphi_n(x)=x$ and $\varphi_1(x)\ne x$. So $x$ is not in the cases (a) and (c) of [[top.orbits.three-orbits]], and the orbit is a circle by (b). All its points are back at the same times as $x$. For a point $y$ of the orbit and an integer $k\ge1$ this means that $T^k(y)=y$ exactly if $T^k(x)=x$. A circle has infinitely many points. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.step-of-a-flow
+requires:
+- atom: top.orbits.three-orbits
+  capability: apply
+  reason: An orbit that is not a point and closes up is a circle, and all its points return at the same times.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $S=\varphi_{1/m}$ we have $S^m=T$ and $S\circ T=T\circ S$.
+  title: The roots
+- id: s2
+  output: If $x$ has the least period $n\ge2$ under $T$, then its orbit under $\varphi$ is homeomorphic to a circle,
+    and all its points have the least period $n$ under $T$.
+  title: The circle
+  after:
+  - s1
+hypotheses:
+- hypothesis: $T=\varphi_1$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $n\ge2$
+  used_in:
+  - s2
+  note: A point with $T(x)=x$ may be fixed by the whole flow.

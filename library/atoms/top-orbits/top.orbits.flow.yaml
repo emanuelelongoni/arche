@@ -1,0 +1,41 @@
+id: top.orbits.flow
+kind: definition
+cluster: top-orbits
+status: draft
+title: Flows
+gist: A flow is a motion in continuous time in which waiting twice is the same as waiting once for the sum of the
+  times.
+body: |-
+  Let $X$ be a topological space. A *flow* on $X$ is a continuous map $\varphi:\mathbb R\times X\to X$, written $\varphi(t,x)=\varphi_t(x)$, with
+  $$\varphi_0(x)=x\qquad\text{and}\qquad\varphi_s(\varphi_t(x))=\varphi_{s+t}(x)\qquad\text{for all }s,t\in\mathbb R,\ x\in X.$$
+  In other words, it is a continuous action of the additive group $\mathbb R$ on $X$. Each $\varphi_t$ is a homeomorphism, with the inverse $\varphi_{-t}$.
+
+  *Words*
+
+  The *orbit* of $x$ is the set of all $\varphi_t(x)$ with $t\in\mathbb R$. The point $x$ is *fixed* if $\varphi_t(x)=x$ for all $t$. It is *periodic* if it is not fixed and $\varphi_p(x)=x$ for some $p>0$.
+
+  *From a flow to a step*
+
+  For a fixed time $a>0$ the map $T=\varphi_a$ is a system in discrete time, with $T^n=\varphi_{na}$. It shows the flow as a film does, one picture after each time $a$. Two points of one orbit of the flow may lie on different orbits of $T$.
+
+  *Examples*
+
+  On $\mathbb R/\mathbb Z$ let $\varphi_t(x)=x+t$. All points move round the circle, and each is back after the time $1$. On $\mathbb R$ let $\varphi_t(x)=e^tx$. The point $0$ is fixed, and all others leave it for ever.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: A flow is an action of the additive group of real numbers.
+- atom: top.orbits.system
+  capability: read
+  reason: A step that is repeated is the same in discrete time.
+parts:
+- id: words
+  title: Words
+- id: from-a-flow-to-a-step
+  title: From a flow to a step
+- id: examples
+  title: Examples

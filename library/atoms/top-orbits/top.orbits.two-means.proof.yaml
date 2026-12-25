@@ -1,0 +1,79 @@
+id: top.orbits.two-means.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: The product stays and the difference falls
+gist: What is kept chooses the limit, and what falls proves that there is one.
+body: |-
+  *The idea*
+
+  The product tells which point of the line $a=b$ is the limit. The difference tells that the line is approached. No formula for $a_n$ is needed.
+
+  *The argument*
+
+  *Step 1.* All $a_n$ and $b_n$ are positive, and $a_{n+1}b_{n+1}=a_nb_n$. The sum $a_n+b_n$ cancels in the product of the two means.
+
+  *Step 2.* We have $a_{n+1}-b_{n+1}=\frac{(a_n-b_n)^2}{2(a_n+b_n)}$. The left side is $\frac{(a_n+b_n)^2-4a_nb_n}{2(a_n+b_n)}$.
+
+  *Step 3.* Let $P=a_0b_0$, let $m$ and $M$ be the smaller and the greater of $a_0$ and $b_0$, and let $X$ be the set of all $(u,v)\in[m,M]\times[m,M]$ with $uv=P$. Then $X$ is compact, and $T(u,v)=\bigl(\frac{u+v}2,\frac{2uv}{u+v}\bigr)$ is a continuous map of $X$ to itself. The set is closed and bounded in the plane. For $u,v\in[m,M]$ both means lie between $u$ and $v$, so they are in $[m,M]$. For the harmonic mean one uses that its reciprocal is the arithmetic mean of the reciprocals. The product is kept as in Step 1.
+
+  *Step 4.* Both sequences converge to $\sqrt P$. Let $V(u,v)=(u-v)^2$. For $u\ne v$ the calculation in Step 2 gives $V(T(u,v))=\frac{(u-v)^4}{4(u+v)^2}<V(u,v)$, since $|u-v|<u+v$. If $u=v$, then $(u,v)$ is a fixed point, and in $X$ there is only one point of this kind, $(\sqrt P,\sqrt P)$. By [[top.orbits.watched-quantity]] (b) the orbit of $(a_0,b_0)$ converges to it.
+
+  *Step 5.* The number $\sqrt P$ lies between $a_n$ and $b_n$, and the inequality in (b) holds. If both numbers were greater than $\sqrt P$, or both smaller, their product would not be $P$. So $\sqrt P$ lies between them. Moreover $a_n+b_n\ge2\sqrt{a_nb_n}=2\sqrt P$, because $(\sqrt{a_n}-\sqrt{b_n})^2\ge0$. Put this into the formula of Step 2. $\blacksquare$
+
+  *Remarks*
+
+  As $b_n=\frac P{a_n}$, the first sequence satisfies $a_{n+1}=\frac12\bigl(a_n+\frac P{a_n}\bigr)$, the rule for square roots that also comes from Newton's method. By (b) the error is roughly squared in each step. From $1$ and $2$ one gets $\frac32,\frac43$, then $\frac{17}{12},\frac{24}{17}$, then $\frac{577}{408},\frac{816}{577}$, and the product is always $2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.two-means
+requires:
+- atom: top.orbits.watched-quantity
+  capability: apply
+  reason: An orbit in a compact set on which a quantity falls, except at one fixed point, converges to this point.
+- atom: top.compact.sequential
+  capability: read
+  reason: Know compact sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: All $a_n$ and $b_n$ are positive, and $a_{n+1}b_{n+1}=a_nb_n$.
+  title: What is kept
+- id: s2
+  output: We have $a_{n+1}-b_{n+1}=\frac{(a_n-b_n)^2}{2(a_n+b_n)}$.
+  title: The difference
+- id: s3
+  output: Let $P=a_0b_0$, let $m$ and $M$ be the smaller and the greater of $a_0$ and $b_0$, and let $X$ be the
+    set of all $(u,v)\in[m,M]\times[m,M]$ with $uv=P$.
+  title: A compact set for the orbit
+  after:
+  - s1
+- id: s4
+  output: Both sequences converge to $\sqrt P$.
+  title: The limit
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The number $\sqrt P$ lies between $a_n$ and $b_n$, and the inequality in (b) holds.
+  title: The bound
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $a_0$ and $b_0$ are positive
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5

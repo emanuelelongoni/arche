@@ -1,0 +1,55 @@
+id: top.orbits.no-tail.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: Walk back along the orbit
+gist: An injective map can be cancelled from an equation between two moments.
+body: |-
+  *The argument*
+
+  *Step 1.* If $T$ is injective and $T^i(x)=T^{i+n}(x)$ with $n\ge1$, then $x=T^n(x)$. The map $T^i$ is injective as a composite of injective maps, and $T^{i+n}(x)=T^i(T^n(x))$. This proves (a).
+
+  *Step 2.* If every point is periodic, then $T$ is bijective. For $x\in X$ let $T^n(x)=x$ with $n\ge1$. Then $x=T(T^{n-1}(x))$, so $T$ is surjective. Let $T(x)=T(y)$, and let $T^m(x)=x$ and $T^n(y)=y$ with $m,n\ge1$. Then $T^{mn}(x)=x$ and $T^{mn}(y)=y$. As $mn\ge1$, the equation $T(x)=T(y)$ gives $T^{mn}(x)=T^{mn}(y)$, so $x=y$.
+
+  *Step 3.* For a finite set $X$ the three properties in (c) are equivalent. Different points have different images under an injective map, so the image has as many points as $X$ and is $X$. If $T$ is not injective, the image has fewer points than $X$, and $T$ is not surjective. So $T$ is injective exactly if it is surjective. If $T$ is injective, every point is eventually periodic by [[top.orbits.tail-and-cycle]] (c), and therefore periodic by Step 1. If every point is periodic, $T$ is injective by Step 2. $\blacksquare$
+
+  *Remarks*
+
+  On an infinite set (a) still holds, but nothing need be periodic. The map $n\mapsto n+1$ of the integers is bijective and has no periodic point. The map $n\mapsto n+1$ of the natural numbers is injective and not surjective.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.no-tail
+requires:
+- atom: top.orbits.tail-and-cycle
+  capability: apply
+  reason: Every point of a finite set is eventually periodic.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $T$ is injective and $T^i(x)=T^{i+n}(x)$ with $n\ge1$, then $x=T^n(x)$.
+  title: Cancel the common steps
+- id: s2
+  output: If every point is periodic, then $T$ is bijective.
+  title: The way back is a power
+- id: s3
+  output: For a finite set $X$ the three properties in (c) are equivalent.
+  title: Finite sets
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $T$ is a map from $X$ to itself
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $X$ is finite
+  used_in:
+  - s3
+  note: Used only for (c).

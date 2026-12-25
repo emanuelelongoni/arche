@@ -1,0 +1,55 @@
+id: top.orbits.orbit-as-map.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: One value decides all
+gist: The image of zero determines a map from the clock, and a cycle asks for nothing but a return.
+body: |-
+  *The argument*
+
+  *Step 1.* A map $h:N\to X$ is a map of systems with $h(0)=x$ if and only if $h(n)=T^n(x)$ for all $n\ge0$. If $h$ is one, then $h(n+1)=T(h(n))$, and the formula follows by induction. Conversely the formula gives $h(0)=x$ and $h(n+1)=T(T^n(x))=T(h(n))$.
+
+  *Step 2.* For $x\in X$ there is a map of systems $h:C_p\to X$ with $h(0)=x$ exactly if $T^p(x)=x$, and then there is only one. If $h$ is one, then $n\mapsto h(n\bmod p)$ is a map of systems on $N$. So $h(n\bmod p)=T^n(x)$ by Step 1. For $n=p$ this says $x=T^p(x)$, and all values of $h$ are determined. Conversely let $T^p(x)=x$. Then $T^{n+p}(x)=T^n(x)$ for all $n\ge0$, so $h(n\bmod p)=T^n(x)$ defines a map, and it respects the steps. This is (b), since each $h$ belongs to the one point $h(0)$.
+
+  *Step 3.* The map $h$ is injective exactly if $p$ is the least period of $x$. It is injective exactly if $x,T(x),\ldots,T^{p-1}(x)$ are different. If the least period $p'$ is less than $p$, then $x=T^{p'}(x)$ is among them twice. If it is $p$, then by [[top.orbits.tail-and-cycle]] two times that show the same point differ by a multiple of $p$, and here they differ by less. The least period cannot be greater than $p$, since $T^p(x)=x$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.orbit-as-map
+requires:
+- atom: top.orbits.map-of-systems
+  capability: read
+  reason: Use the equation that defines a map of systems.
+- atom: top.orbits.tail-and-cycle
+  capability: apply
+  reason: For a point of least period $p$ two times show the same point exactly if they differ by a multiple of
+    $p$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A map $h:N\to X$ is a map of systems with $h(0)=x$ if and only if $h(n)=T^n(x)$ for all $n\ge0$.
+  title: Counting
+- id: s2
+  output: For $x\in X$ there is a map of systems $h:C_p\to X$ with $h(0)=x$ exactly if $T^p(x)=x$, and then there
+    is only one.
+  title: Cycles
+  after:
+  - s1
+- id: s3
+  output: The map $h$ is injective exactly if $p$ is the least period of $x$.
+  title: Injective maps
+  after:
+  - s2
+hypotheses:
+- hypothesis: $T$ is a map from $X$ to itself
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $p\ge1$
+  used_in:
+  - s2
+  - s3

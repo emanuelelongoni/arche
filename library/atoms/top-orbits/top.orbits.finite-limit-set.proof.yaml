@@ -1,0 +1,65 @@
+id: top.orbits.finite-limit-set.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: Which point is the orbit near
+gist: Late in time the orbit is near exactly one of finitely many points, and continuity tells which one comes next.
+body: |-
+  *The argument*
+
+  *Step 1.* There are $r\ge\delta>0$ such that different points of $\omega(x)$ have a distance of at least $2r$, and such that $d(y,q)<\delta$ implies $d(T(y),T(q))<r$ for all $q\in\omega(x)$ and $y\in X$. By [[top.orbits.limit-set-basics]] the limit set is not empty. It is finite, so $r$ exists. For each of the finitely many points $q$ continuity gives a $\delta$, and one takes the least of these and of $r$.
+
+  *Step 2.* There are $N$ and points $q_n\in\omega(x)$ for $n\ge N$ with $d(T^n(x),q_n)<\delta$ and $T(q_n)=q_{n+1}$. By [[top.orbits.limit-set-basics]] (c) there is $N$ such that for each $n\ge N$ a point $q_n\in\omega(x)$ has a distance less than $\delta$ from $T^n(x)$. Then $T^{n+1}(x)$ has a distance less than $r$ from $T(q_n)$, and a distance less than $\delta\le r$ from $q_{n+1}$. Both points lie in $\omega(x)$ and their distance is less than $2r$. So they are equal.
+
+  *Step 3.* $\omega(x)$ is the orbit of $q_N$, and it is a cycle. Let $q\in\omega(x)$. For infinitely many $n\ge N$ we have $d(T^n(x),q)<\delta$, and then $q_n=q$, since $d(q_n,q)<2r$. So every point of $\omega(x)$ occurs infinitely often among $q_N,q_{N+1},\ldots$, and this is the orbit of $q_N$ by Step 2. In particular $q_N$ itself occurs again, so $q_N$ is periodic, and its orbit is a cycle with $p$ points.
+
+  *Step 4.* There is $q\in\omega(x)$ with $d(T^n(x),T^n(q))\to0$. By Step 3 the map $T$ permutes the points of $\omega(x)$, so there is $q\in\omega(x)$ with $T^N(q)=q_N$. Then $T^n(q)=q_n$ for all $n\ge N$. Let $0<\varepsilon\le r$. By [[top.orbits.limit-set-basics]] (c) for all large $n$ some $q'\in\omega(x)$ satisfies $d(T^n(x),q')<\varepsilon$. As $d(T^n(x),q_n)<r$, the points $q'$ and $q_n$ are equal. So $d(T^n(x),T^n(q))<\varepsilon$ for all large $n$. If $\omega(x)=\lbrace q\rbrace$, then $T^n(q)=q$ for all $n$, and the orbit converges to $q$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.finite-limit-set
+requires:
+- atom: top.orbits.limit-set-basics
+  capability: apply
+  reason: The orbit approaches its limit set, and the limit set is invariant.
+- atom: top.orbits.tail-and-cycle
+  capability: apply
+  reason: An orbit inside a finite set ends in a cycle.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $r\ge\delta>0$ such that different points of $\omega(x)$ have a distance of at least $2r$, and
+    such that $d(y,q)<\delta$ implies $d(T(y),T(q))<r$ for all $q\in\omega(x)$ and $y\in X$.
+  title: Two distances
+- id: s2
+  output: There are $N$ and points $q_n\in\omega(x)$ for $n\ge N$ with $d(T^n(x),q_n)<\delta$ and $T(q_n)=q_{n+1}$.
+  title: The nearest point follows the map
+  after:
+  - s1
+- id: s3
+  output: $\omega(x)$ is the orbit of $q_N$, and it is a cycle.
+  title: All points lie on one cycle
+  after:
+  - s2
+- id: s4
+  output: There is $q\in\omega(x)$ with $d(T^n(x),T^n(q))\to0$.
+  title: The right starting point
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $\omega(x)$ is finite
+  used_in:
+  - s1
+  - s3
+- hypothesis: $X$ is compact
+  used_in:
+  - s1
+  - s2
+  note: It gives that the limit set is not empty and that the orbit approaches it.
+- hypothesis: $T$ is continuous
+  used_in:
+  - s1

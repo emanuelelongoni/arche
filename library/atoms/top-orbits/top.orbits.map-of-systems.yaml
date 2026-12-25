@@ -1,0 +1,34 @@
+id: top.orbits.map-of-systems
+kind: definition
+cluster: top-orbits
+status: draft
+title: Maps between systems
+gist: A map between systems is one for which it does not matter whether one first steps and then translates, or
+  the other way round.
+body: |-
+  Let $(X,T)$ and $(Y,S)$ be systems, that is, sets with a map to themselves. A *map of systems* from $(X,T)$ to $(Y,S)$ is a map $h:X\to Y$ with
+  $$h(T(x))=S(h(x))\qquad\text{for all }x\in X.$$
+  Then $h(T^n(x))=S^n(h(x))$ for all $n\ge0$. If $h$ is surjective, $(Y,S)$ is called a *factor* of $(X,T)$.
+
+  If $h$ is bijective, the inverse map is also a map of systems, since $h^{-1}(S(h(x)))=h^{-1}(h(T(x)))=T(x)$. The systems are then called *conjugate*, and $h$ a *conjugacy*. Conjugate systems are the same system with other names for the points.
+
+  *In the presence of distances*
+
+  If $X$ and $Y$ are spaces and $T$ and $S$ are continuous, one asks that maps of systems are continuous too. A conjugacy is then a homeomorphism, and the systems are called *topologically conjugate*. Two systems can be conjugate as sets and not topologically.
+
+  *An example*
+
+  Let $D(x)=2x$ on $\mathbb R/\mathbb Z$, and let $S(y)=-y$ on the set $\lbrace1,-1\rbrace$. A map of systems from the second to the first is $1\mapsto\frac13$, $-1\mapsto\frac23$. In the other direction there is none, since $0$ is fixed by $D$ and would have to go to a fixed point of $S$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.system
+  capability: read
+  reason: Know what a system is.
+parts:
+- id: in-the-presence-of-distances
+  title: In the presence of distances
+- id: an-example
+  title: An example

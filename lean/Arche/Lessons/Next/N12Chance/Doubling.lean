@@ -134,6 +134,63 @@ theorem finite_sum {ι : Type} (s : Finset ι) (X : ι → Ω → ℝ) (h : ∀ 
   simp only [E, sum_mul]
   exact Summable.tsum_finsetSum fun n hn => summable_of_hasMean p (h n hn)
 
+/-- The player who has to stop after `k` bets wins `1` if the first head comes in time. -/
+theorem stopped_win {k j : ℕ} (h : j < k) : ∑ n ∈ range k, bet n j = 1 := by
+  rw [← total_win j, tsum_eq_sum (only_first j)]
+  exact (sum_subset (range_subset_range.mpr h) fun n _ hn => only_first j n hn).symm
+
+/-- Otherwise all `k` bets are lost. -/
+theorem stopped_loss {k j : ℕ} (h : k ≤ j) : ∑ n ∈ range k, bet n j = -(2 ^ k - 1) := by
+  rw [← lost k, sum_neg_distrib, neg_neg]
+  refine sum_congr rfl fun n hn => ?_
+  have hk := mem_range.mp hn
+  have hj := hk.trans_le h
+  simp [bet, hk, hk.ne', hj, hj.ne']
+
+theorem loss_ne_win (k : ℕ) : -((2 : ℝ) ^ k - 1) ≠ 1 := by
+  have : (0 : ℝ) < 2 ^ k := by positivity
+  intro h
+  linarith
+
+/-- No head in the first `k` tosses. -/
+theorem no_head (k : ℕ) : P firstHead {j | k ≤ j} = 2⁻¹ ^ k := by
+  rw [← halves k, ← sum_from (fun j => 2⁻¹ ^ (j + 1)) k]
+  exact tsum_congr fun j => by simp [Set.indicator_apply, firstHead]
+
+/-- The player who has to stop after `k` bets plays a fair game. -/
+theorem stopped (k : ℕ) :
+    P firstHead {j | ∑ n ∈ range k, bet n j = 1} = 1 - 2⁻¹ ^ k ∧
+    P firstHead {j | ∑ n ∈ range k, bet n j = -(2 ^ k - 1)} = 2⁻¹ ^ k ∧
+    HasMean firstHead (fun j => ∑ n ∈ range k, bet n j) ∧
+    E firstHead (fun j => ∑ n ∈ range k, bet n j) = 0 := by
+  have means (n) : HasMean firstHead (bet n) := by
+    rw [HasMean, bet_size]; exact ENNReal.one_lt_top
+  have win : {j | ∑ n ∈ range k, bet n j = 1} = {j | k ≤ j}ᶜ := by
+    ext j
+    rcases lt_or_ge j k with h | h
+    · simp [stopped_win h, h]
+    · simp [stopped_loss h, h]
+  have loss : {j | ∑ n ∈ range k, bet n j = -(2 ^ k - 1)} = {j | k ≤ j} := by
+    ext j
+    rcases lt_or_ge j k with h | h
+    · exact iff_of_false (fun e => loss_ne_win k ((stopped_win h).symm.trans e).symm) h.not_ge
+    · simp [stopped_loss h, h]
+  have both : P firstHead {j | k ≤ j}ᶜ + P firstHead {j | k ≤ j} = 1 := by
+    rw [P, P, ← tsum_add, ← firstHead.total]
+    exact tsum_congr fun j => Set.indicator_compl_add_self_apply _ _ j
+  refine ⟨?_, by rw [loss, no_head], ?_, ?_⟩
+  · rw [win, ← no_head k]
+    exact ENNReal.eq_sub_of_add_eq (P_ne_top firstHead _) both
+  · refine lt_of_le_of_lt (b := ∑ n ∈ range k, mean firstHead
+      (fun j => ENNReal.ofReal |bet n j|)) ?_ (ENNReal.sum_lt_top.mpr fun n _ => means n)
+    unfold mean
+    rw [← Summable.tsum_finsetSum fun n _ => CompleteLattice.summable]
+    refine tsum_le_tsum fun j => ?_
+    rw [← sum_mul, ← ENNReal.ofReal_sum_of_nonneg fun n _ => abs_nonneg _]
+    exact mul_le_mul_left (ENNReal.ofReal_le_ofReal (abs_sum_le_sum_abs _ _)) _
+  · rw [finite_sum firstHead (range k) bet fun n _ => means n]
+    exact sum_eq_zero fun n _ => bet_fair n
+
 /-- Infinitely many bets whose mean sizes have a finite sum. -/
 theorem infinite_sum (X : ℕ → Ω → ℝ)
     (h : ∑' n, mean p (fun i => ENNReal.ofReal |X n i|) < ∞) :
@@ -160,7 +217,9 @@ theorem infinite_sum (X : ℕ → Ω → ℝ)
 
 /-- `prob.chance.false-infinite-sum.witness`. The bets satisfy all hypotheses of the claim, their
 sum is `1` for every outcome, and `E(S) = 1`. The mean sizes are `1`, so that their sum is `∞`, and
-the loss before the win, `2 ^ k - 1`, has the mean `∞`. -/
+the loss before the win, `2 ^ k - 1`, has the mean `∞`. The player who has to stop after `k` bets
+wins `1` with the probability `1 - 2 ^ (-k)`, loses `2 ^ k - 1` with the probability `2 ^ (-k)`, and
+has the expectation `0`. -/
 theorem doubling :
     ¬ (∀ (Ω : Type) (_ : Countable Ω) (p : Space Ω) (X : ℕ → Ω → ℝ), Claim p X) ∧
     (∀ n, HasMean firstHead (bet n) ∧ E firstHead (bet n) = 0) ∧
@@ -169,7 +228,11 @@ theorem doubling :
     (∀ n, mean firstHead (fun k => ENNReal.ofReal |bet n k|) = 1) ∧
     ∑' n, mean firstHead (fun k => ENNReal.ofReal |bet n k|) = ∞ ∧
     (∀ k, ∑ n ∈ range k, -bet n k = 2 ^ k - 1) ∧
-    mean firstHead (fun k => ENNReal.ofReal (∑ n ∈ range k, -bet n k)) = ∞ := by
+    mean firstHead (fun k => ENNReal.ofReal (∑ n ∈ range k, -bet n k)) = ∞ ∧
+    (∀ k : ℕ, P firstHead {j | ∑ n ∈ range k, bet n j = 1} = 1 - 2⁻¹ ^ k ∧
+      P firstHead {j | ∑ n ∈ range k, bet n j = -(2 ^ k - 1)} = 2⁻¹ ^ k ∧
+      HasMean firstHead (fun j => ∑ n ∈ range k, bet n j) ∧
+      E firstHead (fun j => ∑ n ∈ range k, bet n j) = 0) := by
   have means (n) : HasMean firstHead (bet n) := by
     rw [HasMean, bet_size]; exact ENNReal.one_lt_top
   have fin (k) : {n | bet n k ≠ 0}.Finite :=
@@ -182,7 +245,7 @@ theorem doubling :
     simp only [E, total_win, one_mul]
     rw [← ENNReal.tsum_toReal_eq (w_ne_top firstHead), firstHead.total, ENNReal.toReal_one]
   refine ⟨fun claim => ?_, fun n => ⟨means n, bet_fair n⟩, fun k => ⟨fin k, total_win k⟩,
-    sumMean, sumE, bet_size, ?_, lost, lost_mean⟩
+    sumMean, sumE, bet_size, ?_, lost, lost_mean, stopped⟩
   · have := claim ℕ inferInstance firstHead bet means bet_fair fin sumMean
     rw [sumE] at this
     exact one_ne_zero this

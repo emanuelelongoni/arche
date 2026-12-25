@@ -5,6 +5,7 @@ import Arche.Lessons.Next.N12Chance.Dice
 import Arche.Lessons.Next.N12Chance.DieFromCoin
 import Arche.Lessons.Next.N12Chance.Doubling
 import Arche.Lessons.Next.N12Chance.Endless
+import Arche.Lessons.Next.N12Chance.EqualPairs
 import Arche.Lessons.Next.N12Chance.EveryWord
 import Arche.Lessons.Next.N12Chance.FairFromUnfair
 import Arche.Lessons.Next.N12Chance.FirstDigit

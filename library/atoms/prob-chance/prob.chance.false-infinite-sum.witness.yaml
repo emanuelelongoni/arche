@@ -20,7 +20,7 @@ body: |-
 
   *What is true*
 
-  For finitely many variables with expectations the expectation of the sum is the sum of the expectations [[prob.finite.expectation]]. In the setting of the claim it also holds for infinitely many if $\sum_nE(|X_n|)<\infty$, by [[ana.exchange.double-sum]]. Here $E(|X_n|)=1$ for each $n$, and the sum is $\infty$. The step that breaks is the exchange of the sum over the bets with the sum over the outcomes. The player pays for it with the loss before the win, $2^{N-1}-1$ coins, whose expectation is $\infty$.
+  For finitely many variables with expectations the expectation of the sum is the sum of the expectations [[prob.chance.discrete]]. So the player who has to stop after $k\ge1$ bets plays a fair game: this player wins $1$ coin with the probability $1-2^{-k}$ and loses $2^k-1$ coins with the probability $2^{-k}$. In the setting of the claim it also holds for infinitely many if $\sum_nE(|X_n|)<\infty$, by [[ana.exchange.double-sum]]. Here $E(|X_n|)=1$ for each $n$, and the sum is $\infty$. The step that breaks is the exchange of the sum over the bets with the sum over the outcomes. The player pays for it with the loss before the win, $2^{N-1}-1$ coins, whose expectation is $\infty$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -47,4 +47,6 @@ lean:
     S = 1 for every outcome, E(S) = 1, E|X_n| = 1 with infinite sum, and the loss 2^(N-1)-1 has infinite mean. The
     weights 2^-n are taken from prob.chance.discrete. The two true rules of the last part, for finitely many bets
     and for a finite sum of the mean sizes, are proved beside it as finite_sum and infinite_sum; at outcomes where
-    the series of bets diverges, which then have weight 0, its sum is read as 0.'
+    the series of bets diverges, which then have weight 0, its sum is read as 0. The player who must stop after
+    k bets is part of the theorem: this player wins 1 with probability 1-2^-k, loses 2^k-1 with probability 2^-k,
+    and has expectation 0, which follows from the rule for finitely many bets; it is proved for every k>=0.'

@@ -1,0 +1,68 @@
+id: x.lin.spectral.squares.solution
+kind: solution
+cluster: lin-spectral
+status: draft
+title: The sum of squares does not see the basis
+gist: A unitary change of basis keeps the sum of the squares of the entries, and a triangular matrix shows its eigenvalues.
+body: |-
+  *The answer*
+
+  (c) $N=0$.
+
+  *The argument*
+
+  *Step 1.* There is a unitary matrix $U$ for which $B=U^*AU$ is upper triangular, and $\sum|b_{ij}|^2=\sum|a_{ij}|^2$. By [[lin.spectral.schur]] there is an orthonormal basis in which the operator of $A$ has an upper triangular matrix. Let $U$ have its vectors as columns. The sum of the squares of the absolute values of the entries of $A$ is the trace of $A^*A$. Now $B^*B=U^*A^*UU^*AU=U^*(A^*A)U$, which has the same trace as $A^*A$.
+
+  *Step 2.* The inequality in (a) holds. The matrices $A$ and $B$ have the same characteristic polynomial. For the triangular matrix $B$ it is the product of the factors $t-b_{ii}$. So the numbers $b_{ii}$ are the $\lambda_i$ in some order, and $\sum_i|b_{ii}|^2\le\sum_{i,j}|b_{ij}|^2=\sum_{i,j}|a_{ij}|^2$.
+
+  *Step 3.* Equality holds if and only if $A$ is normal. Equality says that all entries of $B$ outside the diagonal are $0$. Then the columns of $U$ are an orthonormal basis of eigenvectors, and $A$ is normal by [[lin.spectral.normal]]. Conversely, if $A$ is normal, then by the same theorem the triangular matrix $B$ is diagonal, and equality holds.
+
+  *Step 4.* A normal matrix $N$ with $N^k=0$ is $0$. If $Nv=\lambda v$ with $v\ne0$, then $0=N^kv=\lambda^kv$, so $\lambda=0$. An orthonormal basis of eigenvectors then lies in the kernel. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.spectral.squares
+requires:
+- atom: lin.spectral.schur
+  capability: apply
+  reason: Find a unitary matrix that makes the given one upper triangular.
+- atom: lin.spectral.normal
+  capability: apply
+  reason: Pass from normal to diagonal and back.
+- atom: lin.spectral.unitary
+  capability: apply
+  reason: Cancel a unitary matrix against its conjugate transpose.
+- atom: lin.invariant.roots
+  capability: read
+  reason: Know the characteristic polynomial, and that it does not depend on the basis.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a unitary matrix $U$ for which $B=U^*AU$ is upper triangular, and $\sum|b_{ij}|^2=\sum|a_{ij}|^2$.
+  title: A unitary change of basis
+- id: s2
+  output: The inequality in (a) holds.
+  title: The inequality
+  after:
+  - s1
+- id: s3
+  output: Equality holds if and only if $A$ is normal.
+  title: Equality
+  after:
+  - s2
+- id: s4
+  output: A normal matrix $N$ with $N^k=0$ is $0$.
+  title: Normal and nilpotent
+lean:
+  path: lean/Arche/Lessons/First/L2Spectral/Squares.lean
+  declaration: Arche.Lessons.First.L2Spectral.Squares.squares
+  scope: Parts (a), (b) in both directions, and (c), for complex n by n matrices, n = 0 included; the λ_i are the
+    roots of the characteristic polynomial as a multiset, which is shown to have n elements. The proof follows the
+    four steps. Schur's triangular form is taken from the certificate of lin.spectral.schur.proof. That a normal
+    upper triangular matrix is diagonal is imported from the certificate of lin.spectral.normal.proof; the converse,
+    that equality makes A normal, is derived here because diagonal matrices commute.

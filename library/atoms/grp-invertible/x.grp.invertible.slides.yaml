@@ -1,0 +1,29 @@
+id: x.grp.invertible.slides
+kind: problem
+cluster: grp-invertible
+status: draft
+title: Turning a frame by slides
+gist: Adding multiples of one vector of a basis to another is the only move allowed, and one asks which bases can
+  be reached.
+body: |-
+  Let $F$ be a field and $n\ge2$. A *slide* changes an ordered basis $(v_1,\dots,v_n)$ of $F^n$ by adding a multiple $cv_i$ of one of the vectors to another one, $v_j$, with $j\ne i$. All other vectors stay as they are.
+
+  (a) Let $n=2$. Go from $(u,v)$ to $(v,-u)$ by three slides.
+
+  (b) Let $n=2$. For which fields $F$ can one go from $(u,v)$ to $(v,u)$ by slides?
+
+  (c) Given two ordered bases of $F^n$, how does one decide whether slides lead from the first to the second?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: The products of slides are the matrices of determinant one.
+exercises:
+- atom: grp.linear.transvections-generate
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

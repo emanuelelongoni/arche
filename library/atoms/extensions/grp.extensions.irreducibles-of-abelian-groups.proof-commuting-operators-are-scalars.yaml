@@ -3,7 +3,7 @@ kind: proof
 cluster: extensions
 status: draft
 body: |-
-  **Proof A of the theorem on abelian groups: commuting operators are scalars.**
+  **Proof of the theorem on abelian groups: commuting operators are scalars.**
 
   *Idea.* In an abelian group each $\rho(g)$ commutes with the whole action, so Schur's lemma makes it a scalar; then every subspace is invariant. For the converse, let the group act on its own regular representation, which is faithful and falls apart into lines.
 
@@ -18,38 +18,38 @@ cited_uses:
 - atom: grp.extensions.complete-reducibility
   citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
     [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
-    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
-    and the action is faithful).'
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements, and
+    the action is faithful).'
 - atom: grp.extensions.linear-representation
   citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
     [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
-    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
-    and the action is faithful).'
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements, and
+    the action is faithful).'
 - atom: grp.extensions.schur-lemma
   citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
     [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
-    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
-    and the action is faithful).'
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements, and
+    the action is faithful).'
 - atom: grp.permutations.cayley
   citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
     [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
-    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
-    and the action is faithful).'
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements, and
+    the action is faithful).'
 - atom: tech.act-on-itself-by-translation
   citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
     [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
-    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
-    and the action is faithful).'
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements, and
+    the action is faithful).'
 - atom: tech.commute-with-an-irreducible-action
   citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
     [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
-    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
-    and the action is faithful).'
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements, and
+    the action is faithful).'
 - atom: tech.let-the-group-act
   citation: '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
     [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
-    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
-    and the action is faithful).'
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements, and
+    the action is faithful).'
 proves: grp.extensions.irreducibles-of-abelian-groups
 scope_review: reconciled
 references:
@@ -64,8 +64,8 @@ annotations:
   uses_note:
   - '[[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]],
     [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]]
-    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements,
-    and the action is faithful).'
+    and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements, and
+    the action is faithful).'
   packaging:
   - Part 1 direct, with a contradiction for the dimension; part 2 direct.
 requires:
@@ -79,3 +79,12 @@ requires:
 - atom: grp.extensions.complete-reducibility
   capability: apply
   reason: Decompose the faithful regular action into invariant lines for the converse.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters2/AbelianScalars.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters2.AbelianScalars.abelian_iff_lines
+  scope: 'Both parts of the theorem for finite groups, the bound of the dimension by the order of the group over
+    any field, and part 1 for any abelian group and any algebraically closed field in finite dimension. The proof
+    follows the text: Schur''s lemma (Mathlib''s) makes each operator a scalar; for the converse the regular representation
+    is a direct sum of lines, its operators are diagonal in one basis, and it is faithful. In part 2 the hypothesis
+    is asked only of representations on the coordinate spaces of column vectors, which is enough; the remark that
+    part 1 fails over the real numbers is not formalised.'

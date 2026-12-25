@@ -1,0 +1,85 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"An exact question"'
+  claim: For every n >= 1 the imaginary part of (2 + i)^n is congruent to 1 (n odd) or to 4 (n even) modulo 5. So (2 + i)^n is never real.
+  lean:
+    path: lean/Arche/Developments/NeverAgain/Claim1.lean
+    declaration: Arche.Developments.NeverAgain.Claim1.certificate
+    scope: Both congruences are proved for every n >= 1, for the powers computed among the Gaussian integers. The complex number (2 + i)^n has the same
+      imaginary part, and it is not real.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause on coming near
+  claim: For every real angle t (in turns) and every N >= 1 there is an n with 1 <= n <= N such that the distance of n t from the nearest integer is less
+    than 1/N.
+  lean:
+    path: lean/Arche/Developments/NeverAgain/Claim2.lean
+    declaration: Arche.Developments.NeverAgain.Claim2.certificate
+    scope: Proved for every real t and every N >= 1. The distance is the one from the integer round(n t), and it is proved that no integer is nearer.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Two angles at once" and the proof from memory'
+  claim: (2 + i)(3 + i) = 5 + 5i. For integers m, n that are not both 0 the complex number (2 + i)^m (3 + 2i)^n is not real.
+  lean:
+    path: lean/Arche/Developments/NeverAgain/Claim3.lean
+    declaration: Arche.Developments.NeverAgain.Claim3.certificate
+    scope: All parts are proved, for all integers m and n that are not both 0, negative ones included. The proof uses the certificate of ring.gauss.directions,
+      that the exponents of a direction are unique, and not the direct comparison of factors on the page.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"An angle for each prime"'
+  claim: Let a, b be integers, not both 0. Some power (a + bi)^n with n >= 1 is real and positive if and only if a = 0 or b = 0 or a = b or a = -b.
+  lean:
+    path: lean/Arche/Developments/NeverAgain/Claim4.lean
+    declaration: Arche.Developments.NeverAgain.Claim4.certificate
+    scope: Both directions are proved for all integers a, b that are not both 0. The proof uses the certificate of ring.gauss.directions.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Triangles that can be multiplied"'
+  claim: If u, v, x, y are rational with u^2 + v^2 = 1 and x^2 + y^2 = 1, then the product (u + vi)(x + yi) has rational coordinates with sum of squares
+    1. (3 + 4i)(5 + 12i) = -33 + 56i with 33^2 + 56^2 = 65^2, (3 + 4i)^2 = -7 + 24i, (3 + 4i)(4 + 3i) = 25i, and (2 + i)/(2 - i) = (3 + 4i)/5.
+  lean:
+    path: lean/Arche/Developments/NeverAgain/Claim5.lean
+    declaration: Arche.Developments.NeverAgain.Claim5.certificate
+    scope: All parts are proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem on polygons
+  claim: Let u, v be Gaussian integers, u not 0, and n >= 3 an integer with v = u exp(2 pi i / n) as complex numbers. Then n = 4.
+  lean:
+    path: lean/Arche/Developments/NeverAgain/Claim6.lean
+    declaration: Arche.Developments.NeverAgain.Claim6.certificate
+    scope: The claim is proved, and also that n = 4 occurs, for u = 1 and v = i. The proof uses Niven's theorem on rational cosines and not the argument
+      of the page. That neighbouring sides of a regular polygon satisfy v = u exp(2 pi i / n), and that a regular polygon with four corners is a square,
+      is not formalised.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of the double dual: through a decomposition.**
+  **Proof of the double dual: through a decomposition.**
 
   *Idea.* Obtain the separation of points from a decomposition of $G$ into cyclic groups instead of from the extension theorem; the count is then made in the same way.
 
@@ -14,21 +14,21 @@ source:
   last: 473
 cited_uses:
 - atom: grp.abelian.dual-of-cyclic
-  citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.products.internal-product-of-many]]
-    (existence of the expression only), [[grp.abelian.dual-of-cyclic]], [[grp.abelian.dual-of-product]]
-    (in its explicit form for $s$ factors), (R).'
+  citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.products.internal-product-of-many]] (existence
+    of the expression only), [[grp.abelian.dual-of-cyclic]], [[grp.abelian.dual-of-product]] (in its explicit form
+    for $s$ factors), (R).'
 - atom: grp.abelian.dual-of-product
-  citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.products.internal-product-of-many]]
-    (existence of the expression only), [[grp.abelian.dual-of-cyclic]], [[grp.abelian.dual-of-product]]
-    (in its explicit form for $s$ factors), (R).'
+  citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.products.internal-product-of-many]] (existence
+    of the expression only), [[grp.abelian.dual-of-cyclic]], [[grp.abelian.dual-of-product]] (in its explicit form
+    for $s$ factors), (R).'
 - atom: grp.abelian.p-group-product-of-cyclics
-  citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.products.internal-product-of-many]]
-    (existence of the expression only), [[grp.abelian.dual-of-cyclic]], [[grp.abelian.dual-of-product]]
-    (in its explicit form for $s$ factors), (R).'
+  citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.products.internal-product-of-many]] (existence
+    of the expression only), [[grp.abelian.dual-of-cyclic]], [[grp.abelian.dual-of-product]] (in its explicit form
+    for $s$ factors), (R).'
 - atom: grp.products.internal-product-of-many
-  citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.products.internal-product-of-many]]
-    (existence of the expression only), [[grp.abelian.dual-of-cyclic]], [[grp.abelian.dual-of-product]]
-    (in its explicit form for $s$ factors), (R).'
+  citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.products.internal-product-of-many]] (existence
+    of the expression only), [[grp.abelian.dual-of-cyclic]], [[grp.abelian.dual-of-product]] (in its explicit form
+    for $s$ factors), (R).'
 proves: grp.abelian.double-dual
 scope_review: reconciled
 references:
@@ -39,9 +39,9 @@ references:
 - grp.products.internal-product-of-many
 annotations:
   uses_note:
-  - '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.products.internal-product-of-many]] (existence
-    of the expression only), [[grp.abelian.dual-of-cyclic]], [[grp.abelian.dual-of-product]] (in its explicit
-    form for $s$ factors), (R).'
+  - '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.products.internal-product-of-many]] (existence of
+    the expression only), [[grp.abelian.dual-of-cyclic]], [[grp.abelian.dual-of-product]] (in its explicit form
+    for $s$ factors), (R).'
   packaging:
   - Direct.
 requires:
@@ -53,12 +53,19 @@ requires:
   reason: The group decomposes into cyclic factors, allowing a nonidentity component to be detected separately.
 - atom: grp.abelian.dual-of-cyclic
   capability: apply
-  reason: The detecting character on the nontrivial cyclic factor sends its generator to a primitive root
-    of unity.
+  reason: The detecting character on the nontrivial cyclic factor sends its generator to a primitive root of unity.
 - atom: grp.abelian.dual-of-product
   capability: apply
-  reason: Combining a character on one factor with trivial characters on the others gives a character
-    of the whole group and counts its dual.
+  reason: Combining a character on one factor with trivial characters on the others gives a character of the whole
+    group and counts its dual.
 - atom: grp.products.internal-product-of-many
   capability: apply
   reason: The factorisation gives a product expression for every element.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/DoubleDualCyclic.lean
+  declaration: Arche.Lessons.CertFour.AbDual.DoubleDualCyclic.doubleDual
+  scope: 'The same statement as for the other proof of the double dual. As in the atom: g ≠ 1 is written as a product
+    of powers u_l^(k_l) in a decomposition into cyclic factors, some k_l ≠ 0, and the character of that factor sending
+    u_l to ζ, extended by the trivial character on the other factors, is not 1 at g; the sizes come from the product
+    formula and the cyclic factors. The extension theorem is not used. Mathlib''s structure theorem supplies the
+    decomposition. The remarks on naturality are left out.'

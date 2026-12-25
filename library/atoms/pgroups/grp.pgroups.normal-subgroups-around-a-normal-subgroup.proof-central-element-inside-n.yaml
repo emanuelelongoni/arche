@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the theorem on normal subgroups around $N$.**
 
-  *Idea.* For part 1, do Proof A, but take the central element of order $p$ inside $N$; normal subgroups always meet the centre, so there is one. For part 2, work in $G/N$. For part 3, apply parts 1 and 2 repeatedly, and get centrality for free.
+  *Idea.* For part 1, do the central-subgroup proof, but take the central element of order $p$ inside $N$; normal subgroups always meet the centre, so there is one. For part 2, work in $G/N$. For part 3, apply parts 1 and 2 repeatedly, and get centrality for free.
 
   *Part 1.* We prove, by induction on $n$, that for every group $G$ of order $p^n$, every normal subgroup $N$ of order $p^k$ and every $0 \le j \le k$, there is a normal subgroup $M$ of $G$ with $M \subseteq N$ and $|M| = p^j$. If $j = 0$, take $M = \lbrace e \rbrace$; this covers $n = 0$. Let $j \ge 1$; then $k \ge 1$, so $N$ is a non-trivial normal subgroup and $n \ge 1$. By [[grp.pgroups.normal-meets-centre]], $N \cap Z(G)$ is not trivial. It is a subgroup, so a power of one of its non-identity elements is an element $z \in N \cap Z(G)$ of order $p$ ([[grp.foundations.order-of-power]]). The subgroup $Z = \langle z \rangle$ has order $p$, is normal in $G$ because $z$ is central, and lies in $N$.
 

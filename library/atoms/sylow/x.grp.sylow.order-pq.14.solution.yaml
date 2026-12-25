@@ -18,7 +18,7 @@ body: |-
 
   *Proof of the formula.* Write $G = G(m, n, t)$ and $d = \gcd(m, t^n - 1)$, with the convention $\gcd(m, 0) = m$.
 
-  *Step 1: $a^d = e$ in $G$.* As in Step 1 of Proof A of the theorem on the presented groups, $b a b^{-1} = a^t$ gives $b^j a b^{-j} = a^{t^j}$ for $j \ge 0$. With $j = n$ and $b^n = e$: $a^{t^n - 1} = e$. Write $d = um + v(t^n - 1)$ with integers $u, v$; then $a^d = (a^m)^u (a^{t^n - 1})^v = e$.
+  *Step 1: $a^d = e$ in $G$.* As in Step 1 of the normal-form proof of the theorem on the presented groups, $b a b^{-1} = a^t$ gives $b^j a b^{-j} = a^{t^j}$ for $j \ge 0$. With $j = n$ and $b^n = e$: $a^{t^n - 1} = e$. Write $d = um + v(t^n - 1)$ with integers $u, v$; then $a^d = (a^m)^u (a^{t^n - 1})^v = e$.
 
   *Step 2: $|G| \le nd$.* Because $a^d = e$ and $b^n = e$, the element $a^i b^j$ depends only on $i$ modulo $d$ and $j$ modulo $n$. The set $S$ of these elements has at most $nd$ members, contains $e$, and satisfies $aS \subseteq S$ and $bS \subseteq S$, since $a \cdot a^i b^j = a^{i+1} b^j$ and $b \cdot a^i b^j = a^{ti} b^{j+1}$; it is also closed under multiplication by $a^{-1} = a^{d-1}$ and $b^{-1} = b^{n-1}$. So $S = G$.
 
@@ -28,7 +28,7 @@ body: |-
 
   (d) $n \cdot \gcd(m, t^n - 1) = nm$ exactly when $m$ divides $t^n - 1$.
 
-  *What else a reader might find.* For $m = q$ prime the order is $nq$ or $n$, according as $t^n \equiv 1 \pmod q$ or not; this is part 2 of [[grp.sylow.order-pq-presentation]] together with [[grp.sylow.false-presentation-with-any-t]]. The formula also covers $t = 0$, where $a = e$ and the order is $n = n \cdot \gcd(m, -1)$. If $m \mid t^n - 1$ and $k$ is coprime to $n$, the argument of Step 4 of Proof A shows $G(m, n, t^k) \cong G(m, n, t)$. Whether two values of $t$ that are not related in this way give isomorphic groups is a different and harder question; the two false statements on composite exponent and composite modulus show that the answer can be no.
+  *What else a reader might find.* For $m = q$ prime the order is $nq$ or $n$, according as $t^n \equiv 1 \pmod q$ or not; this is part 2 of [[grp.sylow.order-pq-presentation]] together with [[grp.sylow.false-presentation-with-any-t]]. The formula also covers $t = 0$, where $a = e$ and the order is $n = n \cdot \gcd(m, -1)$. If $m \mid t^n - 1$ and $k$ is coprime to $n$, the argument of Step 4 of the normal-form proof shows $G(m, n, t^k) \cong G(m, n, t)$. Whether two values of $t$ that are not related in this way give isomorphic groups is a different and harder question; the two false statements on composite exponent and composite modulus show that the answer can be no.
 source:
   path: lessons/groups/sylow/06-order-pq.md
   first: 891

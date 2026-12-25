@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of the theorem on determinants: one prime at a time, then column operations.**
+  **Proof of the theorem on determinants: one prime at a time, then column operations.**
 
   *Idea.* A basis of $\mathbb{Z}^n$ stays a spanning set after reduction modulo any prime $p$, so $p$ cannot divide the determinant. Conversely, Euclid's algorithm run on the columns brings $M$ to triangular form without changing the subgroup the columns generate, and the columns of a triangular integer matrix of determinant $\pm 1$ produce every $e_j$ by back-substitution.
 
@@ -15,7 +15,7 @@ body: |-
 
   Now $t_n = \pm e_n$, so $e_n \in L$. Suppose $e_{j+1}, \dots, e_n \in L$. Then $t_j = \pm e_j + \sum_{i > j} T_{ij} e_i$, so $e_j = \pm \bigl(t_j - \sum_{i > j} T_{ij} e_i\bigr) \in L$. By downward induction every $e_j$ lies in $L$, so $L = \mathbb{Z}^n$ and the $v_j$ generate. They are independent because $\det M \ne 0$: the columns of a matrix with non-zero determinant are linearly independent over $\mathbb{Q}$, so in particular no integer combination of them with coefficients not all $0$ vanishes. $\blacksquare$
 
-  *An instance.* For $v_1 = (3, 5)$ and $v_2 = (1, 2)$, of determinant $1$: replacing $v_1$ by $v_1 - 3v_2 = (0, -1)$ clears the first row, and after a swap the columns are $(1, 2)$ and $(0, -1)$, lower triangular with diagonal $1, -1$. So $e_2 = -(v_1 - 3v_2) = -v_1 + 3v_2$ and $e_1 = v_2 - 2e_2 = 2v_1 - 5v_2$. Proof A gives the same coefficients as the columns of $M^{-1} = \operatorname{adj} M = \begin{pmatrix} 2 & -1 \\ -5 & 3 \end{pmatrix}$.
+  *An instance.* For $v_1 = (3, 5)$ and $v_2 = (1, 2)$, of determinant $1$: replacing $v_1$ by $v_1 - 3v_2 = (0, -1)$ clears the first row, and after a swap the columns are $(1, 2)$ and $(0, -1)$, lower triangular with diagonal $1, -1$. So $e_2 = -(v_1 - 3v_2) = -v_1 + 3v_2$ and $e_1 = v_2 - 2e_2 = 2v_1 - 5v_2$. The integer-inverse proof gives the same coefficients as the columns of $M^{-1} = \operatorname{adj} M = \begin{pmatrix} 2 & -1 \\ -5 & 3 \end{pmatrix}$.
 source:
   path: lessons/groups/abelian/09-free-abelian.md
   first: 259

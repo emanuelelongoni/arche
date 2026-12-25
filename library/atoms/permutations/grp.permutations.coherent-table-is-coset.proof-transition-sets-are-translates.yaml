@@ -49,8 +49,7 @@ annotations:
 requires:
 - atom: grp.permutations.coherent-table
   capability: apply
-  reason: Start with the definition of a transition as the composition of one arrangement with the inverse
-    of another.
+  reason: Start with the definition of a transition as the composition of one arrangement with the inverse of another.
 - atom: grp.foundations.finite-subgroup-test
   capability: apply
   reason: Turn closure under products and nonemptiness of the common finite set into the subgroup property.
@@ -63,3 +62,13 @@ requires:
 - atom: grp.permutations.sym-depends-only-on-cardinality
   capability: apply
   reason: Evaluate the size of the symmetric group on the underlying set.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Tables.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Tables.coherentTableIsCoset
+  scope: 'An arrangement is a bijection Fin k ≃ X and a table an injective list of n > 0 rows. States the equivalence
+    of (a) to (d); that under (d) every transition set equals H, n = card(H) and n divides k!; that for each H and
+    r the arrangements h r can be listed as a table and every such table is coherent with transition set H; and
+    that r ↦ r r₀⁻¹ is a bijection onto Sym(X) under which (d) says that the rows are the right coset H(r₁r₀⁻¹).
+    Follows the atom: (a)⇒(b) by closure under products and the finite subgroup test, (b)⇒(d), (d)⇒(c) and (a),
+    (c)⇒(b), then the count by h ↦ h r₁ and Mathlib''s Lagrange theorem. The assumption k ≥ 1 is not needed and
+    is dropped.'

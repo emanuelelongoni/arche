@@ -1318,6 +1318,7 @@ if reading("dev.lin.tensors.rank.tables-for-adding"):
             for i in range(1, 4):
                 for j in range(1, 4):
                     f.text(x0 + 20 * j - 10, 20 * i + 6, str(entry(i, j)))
-            f.line(x0 - 2, 10, x0 - 2, 72, "h"); f.line(x0 + 62, 10, x0 + 62, 72, "h")
+            f.path(f"M{x0 + 3} 8Q{x0 - 6} 41 {x0 + 3} 74", "h")
+            f.path(f"M{x0 + 57} 8Q{x0 + 66} 41 {x0 + 57} 74", "h")
             if sign:
                 f.text(x0 + 77, 46, sign)

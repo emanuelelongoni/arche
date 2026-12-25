@@ -823,7 +823,7 @@ A linear map on a new space, the tensor product, whose elements are sums of prod
    - *Needs* [What may a linear map do on a basis?](#basis): Linear maps can be given on a basis.
    - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): Products are also determined by the maps they are for. The argument for uniqueness is the same, and a theorem covers both.
    - *For the writer:* The picture shows a triangle of three maps: from the pairs to the tensors, from the tensors to a space, and the bilinear map as the way around. The idea of a universal property is met here in linear algebra. The construction comes right after the definition, before the statement that products span. The page says once that $1$ stands for the identity map. It says that the sign $\otimes$ and the word product do not mean that two tensors are multiplied.
-2. **How many products does a tensor need?** 2 atoms.
+2. **How many products does a tensor need?** **Exists:** `dev.lin.tensors.rank.tables-for-adding`. 2 atoms.
    - *Answer:* As many as the rank of its matrix. In bases of the two spaces a tensor is a table of numbers, and products of two vectors are the tables of rank at most one. If both spaces have dimension at least two, some tensors are not products. A shortest sum is recognised by independent vectors on both sides.
    - *Opening:* A table with two rows and two columns holds the numbers $3,6$ and $5,10$. It is enough to write down $3,5$ and $1,2$ and to multiply. For which tables is this possible, and what is to be done with the others?
    - *Afterwards the reader can* compute the dimension of a tensor product and find a basis

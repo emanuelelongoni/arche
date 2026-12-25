@@ -266,6 +266,11 @@ import Arche.Developments.StickAndTable.Claim2
 import Arche.Developments.StickAndTable.Claim3
 import Arche.Developments.StickAndTable.Claim4
 import Arche.Developments.StickAndTable.Claim5
+import Arche.Developments.TablesForAdding.Claim1
+import Arche.Developments.TablesForAdding.Claim2
+import Arche.Developments.TablesForAdding.Claim3
+import Arche.Developments.TablesForAdding.Claim4
+import Arche.Developments.TablesForAdding.Claim5
 import Arche.Developments.TenTimes.Claim1
 import Arche.Developments.TenTimes.Claim2
 import Arche.Developments.TenTimes.Claim3

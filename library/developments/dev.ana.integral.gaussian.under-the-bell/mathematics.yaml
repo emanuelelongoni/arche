@@ -108,21 +108,21 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''When adding is too much work'', the pile of books'
-  claim: >
-    The smallest n with (1/2)(1 + 1/2 + ... + 1/n) >= 10 is n = 272400600. (If a complete proof is out of reach, prove as
-    much as possible and say so.)
+  claim: >-
+    The smallest n with (1/2)(1 + 1/2 + ... + 1/n) >= 10 is n = 272400600. For every n >= 1 the number 1 + 1/2 + ... + 1/n - ln n - gamma, with Euler's
+    constant gamma, lies between 1/(2n) - 1/(12n^2) and 1/(2n) - 1/(12n^2) + 1/(120n^4).
   lean:
     path: lean/Arche/Developments/UnderTheBell/Claim7.lean
     declaration: Arche.Developments.UnderTheBell.Claim7.certificate
-    scope: 'The whole claim: 272400600 is the smallest n with (1/2)(1 + 1/2 + ... + 1/n) >= 10. The sum is not added up:
-      it is enclosed between ln n and three correction terms, starting from the exact fraction for n = 100, and one logarithm
-      is calculated with proved bounds. Beyond the claim: Euler''s constant lies between 0.5772 and 0.5773, and e^(20 -
-      Euler''s constant) differs from 272400600 by less than 1/2. That n books reach this far is not part of this claim.'
+    scope: 'The whole claim. 272400600 is the smallest n with (1/2)(1 + 1/2 + ... + 1/n) >= 10. The sum is not added up: it is enclosed between ln n and
+      three correction terms, starting from the exact fraction for n = 100, and one logarithm is calculated with proved bounds. The bounds for the difference
+      to ln n + gamma are proved for every n >= 1, with ''at least'' and ''at most''. Beyond the claim: Euler''s constant lies between 0.5772 and 0.5773,
+      and e^(20 - Euler''s constant) differs from 272400600 by less than 1/2. That n books reach this far is not part of this claim.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'In the mirror'
@@ -142,20 +142,22 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'On the edge'
-  claim: >
-    (1) For p > 0 the sum over n >= 2 of 1/(n (ln n)^p) converges if and only if p > 1. (2) There is a continuous f >= 0
-    with f(n) = 1 for n = 1, 2, 3, ... whose integrals from 1 to n all stay below 1.
+  claim: >-
+    (1) For p > 0 the sum over n >= 2 of 1/(n (ln n)^p) converges if and only if p > 1. (2) There is a continuous f >= 0 with f(n) = 1 for n = 1, 2, 3,
+    ... whose integrals from 1 to n all stay below 1. Such a function is the sum f of the triangles of height 1 with n in the middle of the base, which
+    has the width 2^(-n), for n = 1, 2, 3, ...: the triangle at n has the area (1/2) 2^(-n), all these areas together are 1/2, f is continuous, f >= 0,
+    f(n) = 1 for n = 1, 2, 3, ..., the integral of f from 1 to b is less than 1 for every real b >= 1, and f(1) + f(2) + ... has no value.
   lean:
     path: lean/Arche/Developments/UnderTheBell/Claim9.lean
     declaration: Arche.Developments.UnderTheBell.Claim9.certificate
-    scope: 'Both parts, for every real p > 0. (1) By the areas of the solution: the function falls from 2 on; for p > 1
-      the areas are less than (ln 2)^(1-p)/(p-1); for p = 1 they are ln(ln n) - ln(ln 2) and pass every bound; for p < 1
-      the terms with n >= 3 are larger than for p = 1. (2) By the function of the solution, a triangle of height 1 and base
-      2^(-n) at each n: it is continuous and not negative, has the value 1 at 1, 2, 3, ..., and its integral from 1 to b
-      is less than 1 for every real b >= 1.'
+    scope: 'Both parts, for every real p > 0. (1) By the areas of the solution: the function falls from 2 on; for p > 1 the areas are less than (ln 2)^(1-p)/(p-1);
+      for p = 1 they are ln(ln n) - ln(ln 2) and pass every bound; for p < 1 the terms with n >= 3 are larger than for p = 1. (2) By the function of the
+      solution, a triangle of height 1 and base 2^(-n) at each n: it is continuous and not negative, has the value 1 at 1, 2, 3, ..., and its integral from
+      1 to b is less than 1 for every real b >= 1. This is stated for that function itself, beside the existence, with the shape and the area of each triangle,
+      the sum 1/2 of all these areas, and the fact that 1 + 1 + 1 + ... has no value.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

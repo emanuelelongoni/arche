@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A of the subgroup count: count independent tuples.**
+  **Proof of the subgroup count: count independent tuples.**
 
   *Idea.* Count the pairs (a subspace of dimension $k$, an ordered basis of it) in two ways.
 
@@ -15,7 +15,9 @@ body: |-
 
   Each tuple in $T$ spans exactly one subspace of dimension $k$, and is an ordered basis of it. Each subspace $W$ of dimension $k$ is isomorphic to $\mathbb{F}_p^k$, so it has $(p^k - 1)(p^k - p) \cdots (p^k - p^{k-1})$ ordered bases. Counting $T$ by the subspace each tuple spans,
 
-  $$|T| = N \cdot \prod_{i=0}^{k-1} (p^k - p^i), \qquad N = \prod_{i=0}^{k-1} \frac{p^n - p^i}{p^k - p^i} = \prod_{i=0}^{k-1} \frac{p^i (p^{n-i} - 1)}{p^i (p^{k-i} - 1)} = \prod_{i=0}^{k-1} \frac{p^{n-i} - 1}{p^{k-i} - 1} . \qquad \blacksquare$$
+  $$|T| = N \cdot \prod_{i=0}^{k-1} (p^k - p^i), \qquad N = \prod_{i=0}^{k-1} \frac{p^n - p^i}{p^k - p^i} = \prod_{i=0}^{k-1} \frac{p^i (p^{n-i} - 1)}{p^i (p^{k-i} - 1)} = \prod_{i=0}^{k-1} \frac{p^{n-i} - 1}{p^{k-i} - 1} .$$
+
+  For $0 \le i < k$ the exponents $n-i$ and $k-i$ are at least $1$, so every factor $p^{n-i}-1$ and $p^{k-i}-1$ is $-1$ modulo $p$. Hence $N \cdot \prod_{i=0}^{k-1}(p^{k-i}-1) = \prod_{i=0}^{k-1}(p^{n-i}-1)$ reads $N \cdot (-1)^k \equiv (-1)^k \pmod p$, and $N \equiv 1 \pmod p$. For $k = 1$ the formula is $(p^n-1)/(p-1)$. $\blacksquare$
 source:
   path: lessons/groups/pgroups/06-elementary-abelian.md
   first: 299

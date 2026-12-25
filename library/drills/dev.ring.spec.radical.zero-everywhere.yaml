@@ -1,0 +1,176 @@
+owner: dev.ring.spec.radical.zero-everywhere
+piles:
+- name: blur
+  title: Which elements have a power that is zero?
+  show: 2
+  place: before "Looking for a point"
+  note: '*Look at the prime divisors.* For a remainder it is not its size that decides, and not whether it has a common
+    factor with the modulus. Ask what every one of its powers keeps.'
+  items:
+  - id: dev.ring.spec.radical.zero-everywhere/count-nilpotents
+    marks: {purpose: nilpotent-remainders, capability: apply, about: [ring.spec.radical], needs: [], world: Z/n, load: 1,
+      belief: Every zero divisor is nilpotent.}
+    form: numbers
+    question: An element $a$ of a ring is nilpotent if $a^n = 0$ for some $n \ge 1$. How many nilpotent elements do these
+      rings have, $0$ included?
+    rows:
+    - $\mathbb{Z}/72$
+    - $\mathbb{Z}/30$
+    - $\mathbb{Z}/16$
+    answer:
+    - 12
+    - 1
+    - 8
+    explanation: Some power of $a$ is divisible by the modulus exactly if every prime divisor of the modulus divides $a$.
+      For $72 = 2^3 \cdot 3^2$ these are the multiples of $6$, and there are $12$. For $30 = 2 \cdot 3 \cdot 5$ only the
+      multiples of $30$ remain, and there is one. For $16$ these are the $8$ even numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ZeroEverywhere.lean
+      declaration: Arche.Drills.Items.ZeroEverywhere.count_nilpotents
+      scope: The three rings have 12, 1 and 8 nilpotent elements. For every modulus n ≥ 1 it is proved that some power of
+        a is divisible by n exactly if every prime divisor of n divides a, and in the three rings the nilpotent elements
+        are the multiples of 6, only 0, and the multiples of 2.
+  - id: dev.ring.spec.radical.zero-everywhere/which-powers-vanish
+    marks: {purpose: nilpotent-remainders, capability: recognise, about: [ring.spec.radical], needs: [], world: mixed, load: 2,
+      belief: 'If a times something other than zero is zero, then a power of a is zero.'}
+    form: choice
+    many: true
+    question: For which of these elements $a$ is some power $a^n$ with $n \ge 1$ equal to $0$?
+    options:
+    - $30$ in $\mathbb{Z}/100$
+    - $18$ in $\mathbb{Z}/90$
+    - $(1, 0)$ in $\mathbb{Z} \times \mathbb{Z}$
+    - $X$ in $\mathbb{Q}[X]/(X^3)$
+    - $X$ in $\mathbb{Q}[X]/(X^2 - X)$
+    answer:
+    - 0
+    - 3
+    explanation: In the first case $30^2 = 900 = 9 \cdot 100$. In the second $18$ is divisible by $2$ and $3$, but not by
+      $5$, so no power is divisible by $90$. In the third $(a, b)^n = (a^n, b^n)$, and the first entry stays $1$. In the
+      fourth $X^3$ is $0$. In the last ring $X^2 = X$, so all powers are $X$, and $X$ is not a multiple of $X^2 - X$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ZeroEverywhere.lean
+      declaration: Arche.Drills.Items.ZeroEverywhere.which_powers_vanish
+      scope: 'Some power with n ≥ 1 is 0 for 30 in Z/100 and for X in Q[X]/(X^3), and no such power is 0 for the other three
+        elements. The reasons of the explanation are proved too: 90 divides no power of 18, powers of pairs are taken entry
+        by entry, and in Q[X]/(X^2 - X) all powers of X are X, which is not 0.'
+- name: avoid
+  title: As large as possible, without what?
+  show: 2
+  place: before "What the points do not see"
+  note: '*Name the set.* The method gives a prime ideal without certain elements, provided that $1$ and all products of
+    these elements are among them. Check this first, and then ask which ideal comes out.'
+  items:
+  - id: dev.ring.spec.radical.zero-everywhere/which-set-is-good
+    marks: {purpose: avoid-a-multiplicative-set, capability: explain, about: [ring.spec.separation], needs: [], world: integers,
+      load: 2, belief: An ideal that is as large as possible among those that avoid some set is always prime.}
+    form: choice
+    many: true
+    question: Let $X$ be a set of integers. Someone takes an ideal of $\mathbb{Z}$ that contains no element of $X$ and that
+      is not contained in a larger ideal without elements of $X$. For which sets $X$ is every such ideal a prime ideal?
+    options:
+    - $\lbrace 1 \rbrace$
+    - $1, 10, 100, 1000, \dots$
+    - $\lbrace 2, 3 \rbrace$
+    - all odd numbers
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'The first two sets and the fourth contain $1$ and all products of their elements, so the ideal is prime.
+      For the powers of $10$ it is $(p)$ for a prime $p$ other than $2$ and $5$, since the powers of $10$ meet $(n)$ exactly
+      if $n$ has no prime divisor other than $2$ and $5$. For the third set take the ideal $(4)$: it does not contain $2$
+      or $3$, and the only larger ideals are $(2)$ and $(1)$, which contain $2$. But $(4)$ is not prime.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ZeroEverywhere.lean
+      declaration: Arche.Drills.Items.ZeroEverywhere.which_set_is_good
+      scope: Every ideal of Z that is as large as possible without elements of X is prime for {1}, for the powers of 10
+        and for the odd numbers, and not for {2, 3}, where (4) is such an ideal and is not prime. For the powers of 10 these
+        ideals are exactly the (p) with a prime p other than 2 and 5. In every commutative ring the statement is proved
+        for each non-empty set that contains all products of its elements; for the empty set it fails.
+  - id: dev.ring.spec.radical.zero-everywhere/first-false-line
+    marks: {purpose: avoid-a-multiplicative-set, capability: explain, about: [ring.spec.separation], needs: [], world: any
+        commutative ring, load: 2, belief: For every element other than zero there is a maximal ideal that does not contain
+        it.}
+    form: fault
+    question: Let $a$ be an element of a commutative ring $R$ such that no power of $a$ is $0$. Somebody wants to find a
+      prime ideal without $a$ and writes the following. Which is the first line that does not follow?
+    lines:
+    - Since $a \ne 0$, the ideal $(0)$ does not contain $a$.
+    - The ideal $(0)$ is not $R$, so it lies in a maximal ideal.
+    - So some maximal ideal does not contain $a$.
+    - Maximal ideals are prime, so this is a prime ideal without $a$.
+    answer: 2
+    explanation: That $a$ is not in $(0)$ says only that there are ideals without $a$. It need not follow that a *maximal*
+      ideal is among them. In the ring of the fractions whose denominator in lowest terms is not divisible by $5$, no power
+      of $5$ is $0$, and the only maximal ideal consists of the multiples of $5$. The last line is right for every maximal
+      ideal without $a$, if there is one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ZeroEverywhere.lean
+      declaration: Arche.Drills.Items.ZeroEverywhere.first_false_line
+      scope: 'In every commutative ring, if no power of a is 0, the first two lines follow, and the last line is right for
+        every maximal ideal without a. The third line does not follow: in the ring of the fractions whose denominator in
+        lowest terms is not divisible by 5, no power of 5 is 0 and the only maximal ideal consists of the multiples of 5.
+        It is also proved that a prime ideal without a always exists.'
+- name: inverses
+  title: Polynomials with an inverse
+  show: 2
+  place: before "A second proof, with one more letter"
+  note: '*Two conditions, and no calculation.* Look at the constant term first, and then at each of the others alone. Only
+    when you have decided, try to find an inverse.'
+  items:
+  - id: dev.ring.spec.radical.zero-everywhere/which-have-an-inverse
+    marks: {purpose: units-among-polynomials, capability: apply, about: [ring.spec.polynomial-units], needs: [], world: polynomials
+        over Z/12, load: 1, belief: 'If two is not invertible, then multiples of it do no harm as coefficients.'}
+    form: choice
+    many: true
+    question: The coefficients are taken modulo $12$. Which of these polynomials have an inverse that is a polynomial with
+      coefficients modulo $12$?
+    options:
+    - $5 + 6X$
+    - $1 + 4X$
+    - $3 + 6X$
+    - $7 + 6X^2$
+    - $1 + 6X + 3X^2$
+    answer:
+    - 0
+    - 3
+    explanation: 'The numbers with an inverse modulo $12$ are $1, 5, 7, 11$, and the only nilpotent ones are $0$ and $6$.
+      The constant term must be one of the first, and the other coefficients must be nilpotent. So the first and the fourth
+      have an inverse: $(5 + 6X)^2 = 25 + 60X + 36X^2 = 1$ and $(7 + 6X^2)^2 = 49 + 84X^2 + 36X^4 = 1$. In the second $4$
+      is not nilpotent, since its powers are all $4$. In the third $3$ has no inverse. In the last $3$ is not nilpotent.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ZeroEverywhere.lean
+      declaration: Arche.Drills.Items.ZeroEverywhere.which_have_an_inverse
+      scope: The first and the fourth polynomial have an inverse, and the other three have none. The rule for the coefficients
+        is proved for every commutative ring, together with the list of the numbers with an inverse and of the nilpotent
+        numbers modulo 12, the two squares, and the coefficients that exclude the other three.
+  - id: dev.ring.spec.radical.zero-everywhere/count-the-inverses
+    marks: {purpose: units-among-polynomials, capability: apply, about: [ring.spec.polynomial-units], needs: [], world: polynomials
+        over Z/n, load: 2, belief: Only constants can have an inverse.}
+    form: numbers
+    question: How many of the polynomials $a_0 + a_1X + a_2X^2$ with coefficients modulo $n$ have an inverse that is again
+      a polynomial, of any degree, with coefficients modulo $n$?
+    rows:
+    - $n = 4$
+    - $n = 9$
+    - $n = 5$
+    answer:
+    - 8
+    - 54
+    - 4
+    explanation: The constant term must have an inverse, and the two other coefficients must be nilpotent. Modulo $4$ there
+      are $2$ numbers with an inverse and $2$ nilpotent ones, so $2 \cdot 2 \cdot 2 = 8$. Modulo $9$ there are $6$ and $3$,
+      so $6 \cdot 3 \cdot 3 = 54$. Modulo $5$ only $0$ is nilpotent, so only the $4$ constants other than $0$ remain.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ZeroEverywhere.lean
+      declaration: Arche.Drills.Items.ZeroEverywhere.count_the_inverses
+      scope: There are 8, 54 and 4 such polynomials, where the inverse may have any degree. The condition on the three coefficients
+        is proved for every commutative ring, and the numbers of constants with an inverse and of nilpotent constants are
+        2 and 2 modulo 4, 6 and 3 modulo 9, 4 and 1 modulo 5.

@@ -1,0 +1,19 @@
+id: ana.plane.roots-of-unity
+kind: statement
+cluster: ana-plane
+status: draft
+title: A few points on a circle know a polynomial
+gist: The values at the corners of a regular polygon give all values of a polynomial of small degree, by a weighted
+  average.
+body: |-
+  Let $n\ge1$, let $p$ be a polynomial with complex coefficients and degree less than $n$, and let $\Omega$ be the set of the $n$ complex numbers $\omega$ with $\omega^n=1$. For all $z\in\mathbb C$
+  $$p(z)=\frac1n\sum_{\omega\in\Omega}p(\omega)\bigl(1+z\bar\omega+(z\bar\omega)^2+\cdots+(z\bar\omega)^{n-1}\bigr).$$
+  In particular $p(0)$ is the average of the $n$ values $p(\omega)$. If $z\notin\Omega$, the bracket is $\dfrac{1-z^n}{1-z\bar\omega}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.complex-nth-roots-form-cyclic-group
+  capability: read
+  reason: The $n$ solutions of $\omega^n=1$ are the powers of one of them.

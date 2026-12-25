@@ -11,86 +11,6 @@ treatises:
       - id: gluing-spaces
       - id: convergence
       - id: compact
-        question: What does compactness let one do?
-        readings:
-          - id: how-local-facts-become-finite
-            question: How do local facts become finite ones?
-            role: spine
-            atoms:
-              - top.tube.fip
-              - top.tube.projection
-              - top.sep.compact
-              - top.sep.teams
-              - top.sep.zones-result
-              - top.compact.heine-cantor
-              - top.compact.lebesgue-number
-              - top.compact.dini
-              - top.family.tube
-            nearby:
-              - top.family.background
-          - id: why-products-compact-spaces-compact
-            question: Why are products of compact spaces compact?
-            role: spine
-            atoms:
-              - top.compact.tychonoff
-              - top.compact.subbase
-              - top.compact.tychonoff-choice
-              - top.compact.ultrafilter
-              - top.tube.assemble
-              - top.tube.basis
-              - top.tube.choice
-            nearby:
-              - top.weights.labels
-          - id: what-compactness-mean-for-distance
-            question: What does compactness mean for a distance?
-            role: spine
-            atoms:
-              - top.compact.three-forms
-              - top.compact.riesz-ball
-              - top.compact.closed-projection
-              - top.compact.countable-product
-              - top.compact.cantor
-            nearby:
-              - top.compact.peano-curve
-          - id: what-can-added-space-make
-            question: What can be added to a space to make it compact?
-            role: spine
-            atoms:
-              - top.infinity.around
-              - top.infinity.cover
-              - top.infinity.criterion
-              - top.infinity.density
-              - top.infinity.forced
-              - top.infinity.separate
-              - top.infinity.unique
-              - top.metrisation.stone-cech
-              - top.metrisation.ultrafilters
-            nearby:
-              - top.infinity.bijection
-              - top.infinity.copy
-              - top.infinity.discrete
-              - top.infinity.panel
-              - top.infinity.recover
-              - top.infinity.transport
-              - top.infinity.valid
-          - id: what-sequences-on-their-way
-            question: What do sequences do on their way to infinity?
-            role: tangent
-            atoms:
-              - top.infinity.escape
-              - top.infinity.finite
-              - top.infinity.moving
-              - top.infinity.old-limits
-              - top.infinity.ordinary
-              - top.infinity.singletons
-              - top.infinity.stays
-              - top.infinity.unite
-              - top.infinity.compact-laws
-            nearby:
-              - top.infinity.beyond
-              - top.infinity.bounds
-              - top.infinity.collision
-              - top.infinity.dark
       - id: connected
         question: When is a space in one piece, and when can one walk across it?
         readings:
@@ -864,3 +784,65 @@ treatises:
               - grp.free.trefoil-presentation-isomorphism
               - grp.free.trefoil-quotients-and-abelianisation
               - grp.free.trefoil-two-presentations
+  - id: more-spaces
+    title: Shapes in data, in dimension three, and after suspending
+    about: Three subjects of a master's course that begin with homology.
+    inquiries:
+      - id: persist
+        question: Which holes in a cloud of points are real?
+        readings:
+          - id: what-lasts
+            question: What does it mean that a hole lasts?
+            role: spine
+            atoms:
+              - mod.pid.structure
+              - top.simplicial.nerve
+            missing:
+              - kind: statement
+                what: A filtered finite complex has, over a field, a homology that splits into intervals in one way
+                why: The structure theorem over a principal ideal domain, read as a bar code.
+              - kind: statement
+                what: The bar codes of two functions on a finite complex are no further apart than the functions
+                why: Stability makes the picture usable for data with errors.
+      - id: three-dim
+        question: Along which surfaces does a three-dimensional space come apart?
+        readings:
+          - id: two-handlebodies
+            question: Why can every closed three-dimensional space be cut into two simple halves?
+            role: spine
+            atoms:
+              - top.morse.handle
+            missing:
+              - kind: statement
+                what: Every closed orientable triangulated three-manifold has a Heegaard splitting
+                why: The first general statement about three-manifolds.
+          - id: along-spheres
+            question: What are the prime pieces?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Every closed orientable three-manifold is a connected sum of finitely many prime ones (Kneser), in one
+                  way up to order (Milnor)
+                why: May have to be quoted in part.
+      - id: suspend-for-ever
+        question: What remains after suspending for ever?
+        readings:
+          - id: stable-groups
+            question: When do homotopy groups stop changing?
+            role: spine
+            atoms:
+              - top.cells.hurewicz
+            missing:
+              - kind: statement
+                what: Freudenthal's suspension theorem
+                why: It makes the stable groups possible.
+          - id: operations
+            question: What does cohomology know beyond its product?
+            role: spine
+            atoms:
+              - top.cohomology.cup
+            missing:
+              - kind: statement
+                what: 'The Steenrod squares: existence and the rules that determine them'
+                why: They show that some maps of spheres are essential after every suspension.

@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of statement 1 of the conjugacy theorem: conjugation moves the axis.**
+  **Proof of statement 1 of the conjugacy theorem: conjugation moves the axis.**
 
   *Idea.* A cyclically reduced word $c$ is recognised in the tree by the line along which it moves vertices the least. If $g c g^{-1} = d$, then $g$ carries that line for $c$ onto the line for $d$; in particular $g$, the image of $e$, lies on the axis of $d$, and that pins $g$ down.
 
@@ -43,18 +43,23 @@ annotations:
 relations:
 - relation: same-idea-as
   target: grp.free.commuting-elements.proof-common-axis-in-the-tree
-  reason: Both use that if g c g^-1 = d then left multiplication by g carries the axis of c onto the axis
-    of d; for commuting elements d = c, so g preserves the axis of c.
+  reason: Both use that if g c g^-1 = d then left multiplication by g carries the axis of c onto the axis of d;
+    for commuting elements d = c, so g preserves the axis of c.
 requires:
 - atom: grp.free.paths-in-the-tree
   capability: apply
-  reason: Compare displacements before and after conjugation using the invariance of distance under left
-    multiplication.
+  reason: Compare displacements before and after conjugation using the invariance of distance under left multiplication.
 - atom: grp.free.axis-of-a-cyclically-reduced-word
   capability: apply
-  reason: Identify and transport the minimum-displacement loci and place the conjugator on the target
-    axis.
+  reason: Identify and transport the minimum-displacement loci and place the conjugator on the target axis.
 - atom: grp.free.cyclic-reduction-properties
   capability: apply
-  reason: Ensure the rotated representative is reduced, so equality in the group is equality of these
-    words.
+  reason: Ensure the rotated representative is reduced, so equality in the group is equality of these words.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords1/AxisConjugacy.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords1.AxisConjugacy.conjugators_by_axis
+  scope: 'The description of the conjugators between non-empty cyclically reduced words, with the consequences on
+    rotations and lengths, and the identity conjugate only to itself. The proof follows the text and uses the certified
+    lemma on the axis: g carries the vertices of least displacement for c onto those for d, so the lengths agree
+    and g lies on the axis of d, which gives p, q and k. It does not use the certificate of the proof by peeling
+    the conjugator.'

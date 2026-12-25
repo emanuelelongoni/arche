@@ -40,7 +40,7 @@ $$\operatorname{eqv} : (A = B) \to (A \simeq B)$$
 is itself an equivalence.
 :::
 
-Let us take this one piece at a time. The first piece is the dictionary. (Why two functions $g$ and $h$? They agree anyhow, for $g \, b = g(f(h \, b)) = h \, b$. But if one asks for one function with both properties, there can be several proofs that the same $f$ is an equivalence, and the third piece would go wrong. With two there is essentially one. We only quote this.)
+Let us take this one piece at a time. The first piece is the dictionary. (Why two functions $g$ and $h$? They agree anyhow, for $g \, b = g(f(h \, b)) = h \, b$. But if one asks for one function with both properties, there can be several proofs that the same $f$ is an equivalence, and the third piece would go wrong. With two there is essentially one, if functions with the same values are equal. We only quote this.)
 
 The second piece is new. In [a universe](/read/dev.logic.objects.universes.bound-into-itself) types are elements, and so one can write $A = B$ and ask for proofs. Whoever has such a proof has a dictionary for nothing. If $A$ is equal to $B$, one can carry each element of $A$ over to $B$, and back.
 
@@ -85,7 +85,7 @@ Prove the second part for every $p : A = B$, with $p_*$ in the place of $f$, fir
 By the rule J it is enough to look at $\operatorname{refl}_A$. There $B$ is $A$, nothing is carried anywhere, $p_*$ does nothing, and $m'$ is $m$. So the formula says $m(a, a') = m(a, a')$. And the law for $m'$ is the law for $m$.
 :::
 
-Compare this with what we did by hand. There we translated, step by step, and each law needed its own calculation. Here *there is nothing to translate*, since one only has to look at the case in which both types are the same. And we have not used which law it was! In the place of "the brackets do not matter" there could stand *anything* that can be said about a type with an operation:
+Compare this with what we did by hand. There we translated, step by step, and each law needed its own calculation. Here *there is nothing to translate*, since one only has to look at $\operatorname{refl}_A$, where both types are the same and nothing moves. And we have not used which law it was! In the place of "the brackets do not matter" there could stand *anything* that can be said about a type with an operation:
 
 > **Theorem.** Let $\mathsf{U}$ be univalent, and let $C(X, m)$ be a type for each $X : \mathsf{U}$ and each operation $m$ on $X$. If $f : A \to B$ is an equivalence, $p$ the equation that belongs to it, and $m$ is carried to $m'$ along $p$, then from an element of $C(A, m)$ one gets one of $C(B, m')$.
 
@@ -144,7 +144,7 @@ Is it *true* that universes are univalent? One has to be careful to keep three t
 
 - *What "univalent" means* is a definition. It costs nothing.
 - *That the universes are univalent* is an axiom, due to Vladimir Voevodsky. It does not follow from the rules that we have. Here one has to add it.
-- *That one may add it* without getting a contradiction is a theorem of Voevodsky. (We only quote it. It assumes that set theory with certain very large sets is free of contradiction.)
+- *That one may add it* without getting a contradiction is [a theorem of Voevodsky](https://arxiv.org/abs/1211.2851). (We only quote it. It assumes that set theory with certain very large sets is free of contradiction.)
 
 Why does the axiom not follow? Because there is a reading of the rules in which it is false, and it is the most usual one.
 

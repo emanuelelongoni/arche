@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the theorem on the presented groups: normal forms, an action on them, and a new generator.**
+  **Proof of the theorem on the presented groups: normal forms, an action on them, and a new generator.**
 
   *Idea.* The relations push every word into the shape $a^i b^j$, so there are at most $pq$ elements. To see that there are no fewer, let the generators act on the set of $pq$ shapes. Two presentations with different $t$ are matched by replacing $b$ with a power of $b$, and a given group is matched with a presentation by mapping the presented group onto it and comparing orders.
 
@@ -85,8 +85,8 @@ annotations:
   - '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.sylow.roots-of-one-mod-q]], [[grp.sylow.order-pq-relation]],
     [[grp.sylow.order-pq-structure]], [[grp.foundations.commuting-coprime-orders]].'
   packaging:
-  - 'Direct. Each of Steps 3, 4 and 5 has the same shape: a homomorphism defined on generators, then a
-    comparison of orders.'
+  - 'Direct. Each of Steps 3, 4 and 5 has the same shape: a homomorphism defined on generators, then a comparison
+    of orders.'
 requires:
 - atom: grp.free.presentation
   capability: apply
@@ -106,3 +106,11 @@ requires:
 - atom: grp.sylow.roots-of-one-mod-q
   capability: apply
   reason: Residues of order p are powers of one another, enabling the generator change.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPQPresentation.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPQPresentation.by_normal_forms
+  scope: 'All four parts for the group given by the three relators, and that the relators for t and t + q have the
+    same normal closure, by the five steps of the prose: rewriting to the normal form, the action on pairs of residues,
+    the new generator b^k, and the map of the presented group onto a given one with a comparison of orders. The
+    remarks after the theorem on where the hypotheses are used and on composite exponents or moduli are not part
+    of it.'

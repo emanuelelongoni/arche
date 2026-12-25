@@ -1,0 +1,72 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: table
+  place: the table, and the pictures beside it
+  claim: 'At every real x the functions 5x², x², πx², (4/3)πx³ have the derivatives 10x, 2x, 2πx, 4πx². The sine has the
+    derivative 1 at 0. |x| has no derivative at 0; its quotients (|h| − |0|)/h are −1 for h < 0 and 1 for h > 0. For all
+    r, h: π(r+h)² = πr² + 2πr·h + πh², and πh²/h → 0 for h → 0. The ring between the radii r and r + h has the area of a
+    trapezium of width h with parallel sides 2πr and 2π(r+h).'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DerivativeOfAFunction.lean
+    declaration: Arche.Drills.Claims.DerivativeOfAFunction.table
+    scope: The whole claim. The area of the ring is its area in the plane, for all r ≥ 0 and h ≥ 0, and is shown to be half
+      the sum of the parallel sides times the width; that this is the area of a trapezium is taken as the school formula.
+- id: move
+  place: The move it allows
+  claim: If f and g have the derivatives f′ and g′ at x, then fg has the derivative f′g + fg′ at x. The root has the derivative
+    1/(2√x) at every x > 0, which is 1/20 at 100, and 10.04987 < √101 < 10.04988. If f has a derivative at a point x of
+    an open interval on which f(x) is the smallest value, the derivative is 0; if f′(x) > 0, then f(z) < f(x) for all z
+    shortly before x and f(z) > f(x) for all z shortly after.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DerivativeOfAFunction.lean
+    declaration: Arche.Drills.Claims.DerivativeOfAFunction.move
+    scope: The whole claim. The derivative is defined by the words of the page, with f(x + h) = f(x) + ch + r(h) and r(h)/h
+      → 0, and shown to be that of Mathlib. The product rule is proved for functions on any set of real numbers, so also
+      at the end of an interval. The open intervals have finite ends.
+- id: best
+  place: The best line, and the border between overtaking and being overtaken
+  claim: 'Let f be a real function on an open interval containing x and c a real number. Equivalent: (a) f′(x) = c; (b)
+    for each b ≠ c there is δ > 0 with |f(x+h) − f(x) − ch| ≤ |f(x+h) − f(x) − bh| for all |h| < δ; (c) for each b > c there
+    is δ > 0 with f(x+h) < f(x) + bh for 0 < h < δ and f(x+h) > f(x) + bh for −δ < h < 0, and for each b < c there is δ
+    > 0 with the opposite inequalities.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DerivativeOfAFunction.lean
+    declaration: Arche.Drills.Claims.DerivativeOfAFunction.best
+    scope: 'The whole claim, for every open interval with finite ends that contains x. The function is written as one on
+      the whole line, but only its values on the interval are used: every inequality is asked only for x + h in the interval.'
+- id: rivals
+  place: the second table
+  claim: If f is continuous at x, then f(x+h) − f(x) − ch → 0 for every c. For f(x) = x·√|x| the derivative at 0 is 0, and
+    there are no K and δ > 0 with |f(h)| ≤ K h² for all |h| < δ. The tangent of x³ at 1 is 3x − 2, and x³ = 3x − 2 exactly
+    for x = 1 and x = −2. A vertical line meets the graph of x² in exactly one point. For f(x) = x·sin(π/x), f(0) = 0, f(1/n)/(1/n)
+    = 0 for n = 1, 2, 3, …, and for every δ > 0 there is h with 0 < h < δ and f(h)/h = 1; f has no derivative at 0.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DerivativeOfAFunction.lean
+    declaration: Arche.Drills.Claims.DerivativeOfAFunction.rivals
+    scope: The whole claim. The function x·sin(π/x) is any f with f(0) = 0 and these values at x ≠ 0, and each vertical
+      line is shown to meet the graph of x² in exactly one point.
+- id: neighbours
+  place: Its neighbours
+  claim: f has the derivative c at x exactly if there is q, continuous at 0, with f(x+h) = f(x) + q(h)·h for all h and q(0)
+    = c (for f on the whole line). f(x) = ax + b has the derivative a everywhere. In a commutative ring with an element
+    ε, ε² = 0, every polynomial satisfies f(x + ε) = f(x) + f′(x)ε with the formal derivative f′. If f′(x) = c, then (f(x+h)
+    − f(x−h))/(2h) → c; for |x| at 0 this quotient is 0 for all h ≠ 0. A function that has a derivative at x is continuous
+    at x. The derivative is additive and satisfies the product rule on the functions that are differentiable everywhere.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DerivativeOfAFunction.lean
+    declaration: Arche.Drills.Claims.DerivativeOfAFunction.neighbours
+    scope: The whole claim. The polynomials may have their coefficients in any commutative ring that acts on the commutative
+      ring with ε. Continuity at x is proved on every set of real numbers on which f has a derivative at x.
+- id: problems
+  place: Problems
+  claim: (1) If |f(y) − f(x)| ≤ (y − x)² for all real x, y, then f′(x) = 0 for all x and f is constant. (2) If f has a derivative
+    at x and f(x) ≠ 0, then 1/f has the derivative −f′(x)/f(x)² at x.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/DerivativeOfAFunction.lean
+    declaration: Arche.Drills.Claims.DerivativeOfAFunction.problems
+    scope: The whole claim. Part 2 is proved for functions on any set of real numbers, so also at the end of an interval.

@@ -3,11 +3,11 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the automorphism theorem: an injection, and a bound from generator images.**
+  **Proof of the automorphism theorem: an injection, and a bound from generator images.**
 
   *Idea.* Conjugation by $S_4$ gives 24 different automorphisms of $A_4$; an automorphism is fixed by where it sends $x$ and $y$, and there are only $8 \cdot 3 = 24$ possible places.
 
-  *$\gamma$ is an injective homomorphism.* $\gamma_{gh}(k) = gh k h^{-1} g^{-1} = \gamma_g(\gamma_h(k))$, so $g \mapsto \gamma_g$ is a homomorphism $S_4 \to \mathrm{Aut}(A_4)$. Its kernel is the set of $g \in S_4$ commuting with every element of $A_4$. Such a $g$ commutes with $(1\,2\,3)$ and with $(1\,2\,4)$. In Proof A of [[grp.zoo.a4-elements-and-classes]] the centraliser in $S_4$ of a 3-cycle $t$ was found to be $\langle t \rangle$. So $g \in \langle (1\,2\,3) \rangle \cap \langle (1\,2\,4) \rangle$, and these two subgroups of order 3 are different, so they meet only in $e$. The kernel is trivial.
+  *$\gamma$ is an injective homomorphism.* $\gamma_{gh}(k) = gh k h^{-1} g^{-1} = \gamma_g(\gamma_h(k))$, so $g \mapsto \gamma_g$ is a homomorphism $S_4 \to \mathrm{Aut}(A_4)$. Its kernel is the set of $g \in S_4$ commuting with every element of $A_4$. Such a $g$ commutes with $(1\,2\,3)$ and with $(1\,2\,4)$. In the centraliser proof of [[grp.zoo.a4-elements-and-classes]] the centraliser in $S_4$ of a 3-cycle $t$ was found to be $\langle t \rangle$. So $g \in \langle (1\,2\,3) \rangle \cap \langle (1\,2\,4) \rangle$, and these two subgroups of order 3 are different, so they meet only in $e$. The kernel is trivial.
 
   *At most 24 automorphisms.* By [[grp.zoo.a4-generators-and-presentation]], $x$ and $y$ generate $A_4$, so an automorphism $\varphi$ is determined by $\varphi(x)$ and $\varphi(y)$ ([[tech.pin-down-a-map-by-generator-images]]). An automorphism preserves orders, so $\varphi(x)$ is one of the eight elements of order 3 and $\varphi(y)$ one of the three of order 2. That allows at most $24$ automorphisms.
 

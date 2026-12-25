@@ -1,0 +1,25 @@
+id: logic.machines.simulation
+kind: statement
+cluster: logic-machines
+status: draft
+title: One machine does the work of another
+gist: If each step of one system becomes at least one step of another, and ends become runs that stop, then the
+  second stops exactly when the first does.
+body: |-
+  Let $(C,s)$ and $(D,s')$ be systems and $r:C\to D$ a map with two properties.
+
+  (a) If $s(c)=c'$, then the run from $r(c)$ reaches $r(c')$ after at least one step.
+
+  (b) If $c$ is final, then the run from $r(c)$ stops.
+
+  Then for every $c\in C$ the run from $c$ stops if and only if the run from $r(c)$ stops. If the run from $c$ stops in $c^*$, then the run from $r(c)$ stops in the same configuration as the run from $r(c^*)$.
+
+  We say then that $(D,s')$ *simulates* $(C,s)$ by $r$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.machines.system
+  capability: read
+  reason: Know systems, runs and final configurations.

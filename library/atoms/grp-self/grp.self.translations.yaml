@@ -1,0 +1,30 @@
+id: grp.self.translations
+kind: statement
+cluster: grp-self
+status: draft
+title: Every automorphism is a conjugation in a larger group
+gist: In the group of all permutations of the set G an automorphism conjugates left multiplication by g into left
+  multiplication by the image of g, and the permutations that fix e and carry left multiplications to left multiplications
+  are exactly the automorphisms.
+body: |-
+  Let $G$ be a group. For $g\in G$ let $\lambda_g$ be the permutation $x\mapsto gx$ of the set $G$, and let $\lambda(G)$ be the group of all $\lambda_g$, which is a copy of $G$. Let $f$ be a permutation of the set $G$ with $f(e)=e$. The following are equivalent.
+
+  (a) $f$ is an automorphism of the group $G$.
+
+  (b) $f\lambda(G)f^{-1}=\lambda(G)$.
+
+  In this case $f\lambda_gf^{-1}=\lambda_{f(g)}$ for all $g\in G$.
+
+  So let $N$ be the group of all permutations $\pi$ of the set $G$ with $\pi\lambda(G)\pi^{-1}=\lambda(G)$. Then $\lambda(G)$ is normal in $N$, and every automorphism of $\lambda(G)$ is conjugation by an element of $N$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The larger group consists of all permutations of the set G.
+relations:
+- relation: illuminates
+  target: grp.products.holomorph-as-normaliser
+  reason: The same calculation, before the holomorph is named.

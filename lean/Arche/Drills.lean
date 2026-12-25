@@ -40,6 +40,7 @@ import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition
+import Arche.Drills.Items.PlaceForPairs
 import Arche.Drills.Items.PlacementLaws
 import Arche.Drills.Items.PlacementQuotients
 import Arche.Drills.Items.Practise
@@ -285,5 +286,6 @@ import Arche.Drills.Items.TheHorizon
 import Arche.Drills.Items.SevenTrees
 import Arche.Drills.Items.OffThePaper
 import Arche.Drills.Items.SquaredPaper
+import Arche.Drills.Items.SyrupAndWater
 import Arche.Drills.Items.HalfOfGlass
 import Arche.Drills.Items.OnePicture

@@ -814,7 +814,7 @@ A linear map on a new space, the tensor product, whose elements are sums of prod
 
 *What belongs here.* A reading belongs if it is about the tensor product of two spaces, or of two modules, and about the maps on it. Alternating products belong with grassmann, and permutations of many factors with tensor-symmetry. Which exact sequences survive a tensor product belongs with modules-first.
 
-1. **What is a tensor?** 4 atoms.
+1. **What is a tensor?** **Exists:** `dev.lin.tensors.universal.place-for-pairs`. 4 atoms.
    - *Answer:* An element of a space made for one purpose: every bilinear map on two spaces becomes a linear map on it, in exactly one way. The space is built from formal sums of pairs by setting equal what bilinearity requires to be equal. How it is built can then be forgotten, because any two spaces that serve the purpose are matched by exactly one isomorphism that sends the product of $u$ and $v$ in one to their product in the other.
    - *Opening:* The area of a rectangle is its length times its width. Double the length and the area doubles. Double both and it is four times as large. So the area is not a linear function of the pair. Is there a space in which the pair has a place and the area is linear?
    - *Afterwards the reader can* decide whether a map of two arguments is linear, bilinear or neither

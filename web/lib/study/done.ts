@@ -27,10 +27,14 @@ const isTime = (x: unknown): x is number => typeof x === "number" && x >= 0 && x
 const isLogged = (x: unknown): x is Logged => isRaw(x) && typeof x.drill === "string" && isTime(x.at) && RESULTS.includes(x.result);
 const nameOf = (l: Logged) => `${l.at} ${l.drill}${l.case ? `#${l.case}` : ""}`;
 
-type Field = "from" | "lacks" | "began" | "ended" | "goal";
-const FIELDS: Field[] = ["from", "lacks", "began", "ended", "goal"];
+type Field = "from" | "far" | "focus" | "scope" | "lacks" | "began" | "ended" | "goal";
+const FIELDS: Field[] = ["from", "far", "focus", "scope", "lacks", "began", "ended", "goal"];
+const isPart = (x: unknown) => typeof x === "number" && x >= 0 && x <= 1;
 const fits: Record<Field, (x: unknown) => boolean> = {
-  from: (x) => x === null || (typeof x === "number" && x >= 0 && x <= 1),
+  from: (x) => x === null || isPart(x),
+  far: (x) => x === null || (isRaw(x) && Object.values(x).every(isPart)),
+  focus: isTexts,
+  scope: (x) => x === null || typeof x === "string",
   lacks: isTexts,
   began: (x) => x === null || isTime(x),
   ended: (x) => x === null || isTime(x),
@@ -51,7 +55,7 @@ export function joinDone(here: Done, papers: Paper[], form: number): Done & { st
   // Which cases a page has drawn is not worth a record: that happens to whoever only reads. Those answered elsewhere count as met.
   const met = Object.fromEntries(Object.entries(here.kept.met).map(([k, v]) => [k, [...v]]));
   const oldest = log.size ? Math.min(...[...log.values()].map((l) => l.at)) : 0;
-  const said: Said = { v: 1, from: null, lacks: [], began: null, ended: null, goal: null, ...here.said, says: { ...here.said?.says }, later: { ...here.said?.later }, set: { ...here.said?.set } };
+  const said: Said = { v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, goal: null, ...here.said, says: { ...here.said?.says }, later: { ...here.said?.later }, set: { ...here.said?.set } };
 
   for (const p of papers)
     for (const t of p.things) {

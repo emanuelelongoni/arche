@@ -1,0 +1,46 @@
+id: grp.linear.finite-subgroups-of-so3.comparison
+kind: comparison
+cluster: linear
+status: draft
+title: Three constructions, or two averages
+gist: One proof builds a solid in each case with its own means, and the other uses the same two equations in all three.
+body: |-
+  *What each proof does*
+
+  [[grp.linear.finite-subgroups-of-so3.proof-build-the-solid-from-an-orbit-of-poles]] treats every row of the table of poles by itself. For the tetrahedron, the octahedron and the icosahedron it finds the distances in the orbit by three different arguments. It proves the whole classification.
+
+  [[grp.linear.orbit-of-corners.proof]] uses one argument for all three. The older proof already contains both averages: the sum for the tetrahedron, and the sum of squares for the icosahedron. Here both are used in every row. A group without an invariant line spreads an orbit evenly, and two equations then give the heights $-\frac13$, $0$ and $\pm\frac1{\sqrt5}$. So one learns what the three solids have in common. It says nothing about the rows with an axis, the cyclic and the dihedral groups, and these need their own short argument.
+
+  To finish the classification one needs an example in each row: the rotation groups of the solids [[grp.linear.rotation-groups-of-the-solids]]. The group with $N=12$, $24$ or $60$ elements belongs to the row $(2,3,m)$, because in the other rows with $N$ elements there would be an element of order $N$ or $\frac N2$.
+
+  *How far it reaches*
+
+  The second step holds in every dimension $n\ge2$, with $\frac{|O|}n$ in place of $\frac{|O|}3$. A finite group of orthogonal maps that carries no proper subspace except $0$ to itself spreads each orbit of unit vectors in this way. Finite sets of points on a sphere with these two averages are called *spherical $2$-designs*. With averages of higher powers one computes in the same way how many of the shortest vectors of the lattice $E_8$, or of the Leech lattice, form each possible angle with a given one. The symmetry group of the Leech lattice leads to several of the sporadic simple groups.
+
+  *Where it stops*
+
+  Two equations determine at most two unknown heights. Here there are never more than two. In a larger orbit, such as the $20$ corners of the dodecahedron or the $30$ poles of half turns, there are more heights, and one needs averages of higher powers. These have to be proved separately, because having no invariant subspace is not enough for them.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+compares:
+- grp.linear.finite-subgroups-of-so3.proof-build-the-solid-from-an-orbit-of-poles
+- grp.linear.orbit-of-corners.proof
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+requires:
+- atom: grp.linear.finite-subgroups-of-so3.proof-build-the-solid-from-an-orbit-of-poles
+  capability: read
+  reason: The proof that builds the solids.
+- atom: grp.linear.orbit-of-corners.proof
+  capability: read
+  reason: The argument with two averages.
+- atom: grp.linear.rotation-groups-of-the-solids
+  capability: read
+  reason: That the three rows occur.

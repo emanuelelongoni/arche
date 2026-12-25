@@ -101,6 +101,7 @@ import Arche.Drills.Items.TwoSquares
 import Arche.Drills.Items.TwoTables
 import Arche.Drills.Items.TwoTurns
 import Arche.Drills.Items.Uniform
+import Arche.Drills.Items.WhichSignIsWrong
 import Arche.Drills.Json
 import Arche.Drills.Members
 import Arche.Drills.Missed

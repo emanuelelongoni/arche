@@ -1,0 +1,22 @@
+id: comb.heights.paving
+kind: statement
+cluster: comb-heights
+status: draft
+title: A paved yard, and a yard with one stone missing
+gist: Right around every stone is right everywhere, but around one missing stone a single number can remain.
+body: |-
+  Let $a,b\ge1$ be integers. The vertices of the *grid* are the pairs $(i,j)$ of integers with $0\le i\le a$ and $0\le j\le b$. Two are neighbours if they agree in one place and differ by $1$ in the other. The grid has $ab$ squares. The sum *around* the square with the lower left corner $(i,j)$ is the sum along $(i,j),\ (i+1,j),\ (i+1,j+1),\ (i,j+1),\ (i,j)$. Let $d$ be differences on the grid with values in an abelian group $A$.
+
+  (a) If the sum of $d$ around every square is $0$, then $d$ comes from heights.
+
+  (b) Let $Q$ be one of the squares, and for every closed walk $W$ let $w(W)$ be the integer that is defined as follows. Draw a line from the middle of $Q$ to the right, out of the grid. Count how often $W$ crosses it upwards, minus how often it crosses it downwards. If the sum of $d$ around every square other than $Q$ is $0$, and the sum around $Q$ is $s$, then the sum along $W$ is $w(W)\,s$. So $d$ comes from heights if and only if $s=0$.
+
+  (c) Every $s\in A$ occurs in (b).
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+requires:
+- atom: comb.heights.differences
+  capability: read
+  reason: The sums are taken around the squares of a grid.

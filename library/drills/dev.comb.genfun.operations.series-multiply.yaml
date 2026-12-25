@@ -1,0 +1,189 @@
+owner: dev.comb.genfun.operations.series-multiply
+piles:
+- name: read-a-product
+  title: What does the product say?
+  show: 2
+  place: after the section on dice as polynomials
+  note: '*From things to brackets.* What is chosen independently of what? Each such choice is a bracket, and each possibility
+    in it a term.'
+  items:
+  - id: dev.comb.genfun.operations.series-multiply/two-spinners
+    marks: {purpose: multiply-means-pairs, capability: apply, about: [comb.genfun.ordinary, comb.genfun.operations], needs: [],
+      world: wheels, load: 2, belief: With two wheels the middle sums are always more frequent.}
+    form: numbers
+    question: One wheel stops at $1$, $2$ or $3$, another at $0$, $3$ or $6$. All nine cases are possible, and the two numbers
+      are added.
+    rows:
+    - In how many cases is the sum $5$?
+    - How many different sums are possible?
+    answer:
+    - 1
+    - 9
+    explanation: $(X + X^2 + X^3)(1 + X^3 + X^6) = X + X^2 + \dots + X^9$. Every sum from $1$ to $9$ occurs exactly once.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeriesMultiply.lean
+      declaration: Arche.Drills.Items.SeriesMultiply.two_spinners
+      scope: Both numbers, counted over the nine cases. Each sum from 1 to 9 occurs exactly once and no other sum occurs.
+        The product of the two polynomials is the one of the explanation, and its coefficients count the cases.
+  - id: dev.comb.genfun.operations.series-multiply/sums-of-subsets
+    marks: {purpose: multiply-means-pairs, capability: select, about: [comb.genfun.ordinary, comb.genfun.operations], needs: [],
+      world: subsets, load: 2, belief: Subsets always belong to a power of $1 + X$.}
+    form: choice
+    question: For each of the $16$ subsets of $\lbrace 1, 2, 3, 4 \rbrace$ add up its elements. (The empty set has the sum
+      $0$.) In which polynomial is the coefficient of $X^s$ the number of the subsets with the sum $s$?
+    options:
+    - $(1 + X)^4$
+    - $(1 + X)(1 + X^2)(1 + X^3)(1 + X^4)$
+    - $X + X^2 + X^3 + X^4$
+    - $X \cdot X^2 \cdot X^3 \cdot X^4$
+    notes:
+    - What does this polynomial count? Try the set $\lbrace 4 \rbrace$.
+    - ''
+    - Here exactly one element is chosen.
+    - Here all four elements are chosen.
+    answer: 1
+    explanation: Each element $z$ stays out or comes in, and then adds $z$ to the sum. So it contributes $1 + X^z$, and
+      the choices for the four elements are independent.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeriesMultiply.lean
+      declaration: Arche.Drills.Items.SeriesMultiply.sums_of_subsets
+      scope: Only the second option has the numbers of subsets with a given sum as its coefficients, and the corresponding
+        product does so for every finite set of whole numbers. The first option counts the subsets by the number of their
+        elements, the third only those with one element, the fourth only the subset with all four.
+- name: translate
+  title: How is it built?
+  show: 2
+  place: after the pause on objects of size zero
+  note: '*Either, both, any number.* Find a way of taking the objects apart that works for each of them in exactly one way.'
+  items:
+  - id: dev.comb.genfun.operations.series-multiply/ordered-sums
+    marks: {purpose: any-number-means-inverse, capability: apply, about: [comb.genfun.operations, comb.genfun.invertible],
+      needs: [], world: sums, load: 3, belief: A sequence of any length needs one series for each length.}
+    form: numbers
+    question: In how many ways can $6$ be written as a sum of whole numbers $\ge 1$, if the order matters? (So $1 + 5$ and
+      $5 + 1$ are different, and $6$ alone counts too.)
+    rows:
+    - if all whole numbers $\ge 1$ are allowed
+    - if only $1$ and $2$ are allowed
+    answer:
+    - 32
+    - 13
+    explanation: 'If all numbers are allowed, one object of each size $\ge 1$ is there: $A = X + X^2 + \dots = \frac X{1
+      - X}$, and $\frac1{1 - A} = \frac{1 - X}{1 - 2X}$. The coefficient at $X^n$ is $2^n - 2^{n-1} = 2^{n-1}$ for $n \ge
+      1$, here $32$. With $1$ and $2$ alone the series $A$ with $(1 - X - X^2)A = 1$ is wanted. So each coefficient from
+      $X^2$ on is the sum of the two before it: $1, 1, 2, 3, 5, 8, 13$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeriesMultiply.lean
+      declaration: Arche.Drills.Items.SeriesMultiply.ordered_sums
+      scope: Both numbers, where a way is a list of numbers with the sum 6. The series of the ways is shown to be the inverse
+        of 1 - A, from the theorem on sequences, for all whole numbers at least 1 and for 1 and 2 alone. The formula 2^(n-1)
+        for every n >= 1 and the seven coefficients of the explanation are proved.
+  - id: dev.comb.genfun.operations.series-multiply/no-two-b
+    marks: {purpose: any-number-means-inverse, capability: select, about: [comb.genfun.operations], needs: [], world: words,
+      load: 3, belief: Each condition on neighbours needs a new method.}
+    form: choice
+    question: Look at all words with the letters $a$ and $b$ in which no two $b$ stand next to each other, the empty word
+      included. Their size is their length. Which is their series?
+    options:
+    - $\dfrac1{1 - 2X}$
+    - $\dfrac1{1 - X - X^2}$
+    - $\dfrac{1 + X}{1 - X - X^2}$
+    - $\dfrac{1 + X}{1 - 2X}$
+    notes:
+    - This counts all words.
+    - How many words with one letter are there?
+    - ''
+    - How many words with two letters are there?
+    answer: 2
+    explanation: 'Cut the word after each $a$. Since no two $b$ stand next to each other, each piece is $a$ or $ba$, and
+      at the end a single $b$ may be left over. The pieces have the series $X + X^2$, the end $1 + X$. Test: there are $1,
+      2, 3$ words with $0, 1, 2$ letters.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeriesMultiply.lean
+      declaration: Arche.Drills.Items.SeriesMultiply.no_two_b
+      scope: The words themselves are counted by length, and their series is the third option and no other one. It is proved
+        that they come apart in exactly one way into pieces a and ba with an empty end or a single b. The first option counts
+        all words. The second and the fourth have a wrong coefficient at X and at X^2.
+- name: inverses
+  title: Can it be inverted?
+  show: 2
+  place: after the rows of coins
+  note: '*One peg after another.* The equation $AB = 1$ is a list of equations. Solve the first, then the second.'
+  items:
+  - id: dev.comb.genfun.operations.series-multiply/which-have-inverses
+    marks: {purpose: solve-peg-by-peg, capability: recognise, about: [comb.genfun.invertible], needs: [], world: power series,
+      load: 1, belief: Only series that begin with $1$ can be inverted.}
+    form: choice
+    many: true
+    question: Which of these series have an inverse whose coefficients are whole numbers?
+    options:
+    - $1 + X + X^2$
+    - $2 + X$
+    - $X + X^2$
+    - $-1 + 5X$
+    notes:
+    - ''
+    - What must $b_0$ satisfy?
+    - What is the first coefficient?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Among the whole numbers only $1$ and $-1$ have an inverse, so the first coefficient must be one of these.
+      For $2 + X$ one would need $2b_0 = 1$. In $X + X^2$ the first coefficient is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeriesMultiply.lean
+      declaration: Arche.Drills.Items.SeriesMultiply.which_have_inverses
+      scope: All four options, with inverses that have whole numbers as coefficients. In general such a series has an inverse
+        exactly if its first coefficient is 1 or -1.
+  - id: dev.comb.genfun.operations.series-multiply/two-coefficients
+    marks: {purpose: solve-peg-by-peg, capability: apply, about: [comb.genfun.invertible], needs: [], world: power series,
+      load: 2, belief: One must multiply out all powers of $3X - 2X^2$.}
+    form: numbers
+    question: In the series $\dfrac1{1 - 3X + 2X^2}$, what is the coefficient
+    rows:
+    - of $X^2$?
+    - of $X^3$?
+    answer:
+    - 7
+    - 15
+    explanation: 'Multiply by the denominator: $b_0 = 1$, $b_1 = 3b_0 = 3$, and then $b_n = 3b_{n-1} - 2b_{n-2}$. So $b_2
+      = 9 - 2 = 7$ and $b_3 = 21 - 6 = 15$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeriesMultiply.lean
+      declaration: Arche.Drills.Items.SeriesMultiply.two_coefficients
+      scope: Both numbers, for the only series that gives 1 when multiplied by 1 - 3X + 2X^2. The first two coefficients
+        and the recursion of the explanation are proved too.
+- name: dice
+  title: Share out the factors
+  show: 1
+  place: after the return to the dice
+  note: '*What must each part have?* Write both dice as polynomials. The product is known, and so is one factor.'
+  items:
+  - id: dev.comb.genfun.operations.series-multiply/the-other-die
+    marks: {purpose: multiply-means-pairs, capability: apply, about: [comb.genfun.sicherman, comb.genfun.operations], needs: [],
+      world: dice with four faces, load: 3, belief: Only dice with six faces have such a strange pair.}
+    form: numbers
+    question: Two dice with four faces each have the same sums, equally often, as two ordinary ones with the numbers $1,
+      2, 3, 4$. One of them carries $1, 2, 2, 3$. What does the other carry?
+    rows:
+    - Its largest number
+    - The number of its faces with a $3$
+    answer:
+    - 5
+    - 2
+    explanation: $X + X^2 + X^3 + X^4 = X(1 + X)(1 + X^2)$. The given die is $X + 2X^2 + X^3 = X(1 + X)^2$. For the other
+      $X(1 + X^2)^2 = X + 2X^3 + X^5$ is left, so it carries $1, 3, 3, 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeriesMultiply.lean
+      declaration: Arche.Drills.Items.SeriesMultiply.the_other_die
+      scope: For a die with 1, 2, 2, 3 and any die with whole numbers at least 0 on its four faces, the sums occur as often
+        as with two ordinary dice exactly if the second die carries 1, 3, 3, 5. Its largest number is 5, and two faces carry
+        a 3. The factorisations of the explanation are checked.

@@ -1,0 +1,59 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening and "Good coordinates"'
+  claim: >-
+    With phi = (1+sqrt 5)/2 and psi = (1-sqrt 5)/2: F_n = (phi^n - psi^n)/sqrt 5 for all n >= 0, and |F_n - phi^n/sqrt 5| < 1/2. The values phi^n/sqrt 5 for n = 10, 9, 8 lie between 55.0036 and 55.0037, 33.994 and 33.995, 21.009 and 21.010. A real number lambda other than 0 satisfies lambda^n = lambda^(n-1) + lambda^(n-2) for all n >= 2 exactly if it is phi or psi. Every pair of real numbers is u(1, phi) + v(1, psi) for exactly one pair (u, v).
+  lean:
+    path: lean/Arche/Developments/RecurrenceKnows/Claim1.lean
+    declaration: Arche.Developments.RecurrenceKnows.Claim1.certificate
+    scope: "The whole claim. The Fibonacci numbers are those of Mathlib, and their recurrence is included. The formula is taken from Mathlib; the bound 1/2, the three pairs of decimal bounds, the two ratios and the unique coordinates are proved here."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A push at every step"'
+  claim: >-
+    The sequences with a_n = 2 a_(n-1) + 1 for n >= 1 are exactly the sequences -1 + u 2^n with a number u, and for a_0 = 0 it is 2^n - 1. The sequences with a_n = a_(n-1) + 1 are exactly a_0 + n, and no constant sequence is among them.
+    The least number of moves for the tower of n discs with three pegs, moving one disc at a time and never placing a disc on a smaller one, is 2^n - 1.
+  lean:
+    path: lean/Arche/Developments/RecurrenceKnows/Claim2.lean
+    declaration: Arche.Developments.RecurrenceKnows.Claim2.certificate
+    scope: "The whole claim. The recurrences are treated over every commutative ring in which 1 is not 0. A position of the tower says on which of three pegs each disc lies; a move takes the smallest disc of a peg to another peg on which all discs are larger. For every n and any two different pegs it is proved that 2^n - 1 moves suffice and that fewer never do."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"When two roots become one"'
+  claim: >-
+    The sequences with a_n = 2 a_(n-1) - a_(n-2) for n >= 2 are exactly u + v n. For h other than 0 the sequence ((1+h)^n - 1)/h satisfies the recurrence with the characteristic polynomial (T-1)(T-1-h), and for h to 0 it tends to n, for each n.
+    The power series 1/(1-X)^m has the coefficients binom(n+m-1, m-1) for m >= 1. If lambda is a double root of T^2 - cT - d, then n lambda^(n-1) (0 for n = 0) is a solution of a_n = c a_(n-1) + d a_(n-2).
+  lean:
+    path: lean/Arche/Developments/RecurrenceKnows/Claim3.lean
+    declaration: Arche.Developments.RecurrenceKnows.Claim3.certificate
+    scope: "The whole claim. The solutions u + v n, the coefficients of 1/(1-X)^m and the double root are treated over every commutative ring, the sequence ((1+h)^n - 1)/h and its limit over the real and the complex numbers. That 1/(1-X)^m has these coefficients is stated as: the series with these coefficients, multiplied by (1-X)^m, is 1."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'The problems "A zero comes back" and "Back after six steps"'
+  claim: >-
+    For every m >= 1 there is an n >= 1 such that m divides F_n. For m = 10 the least one is 15, and F_15 = 610.
+    Every sequence of complex numbers with a_n = a_(n-1) - a_(n-2) for n >= 2 satisfies a_(n+3) = -a_n and a_(n+6) = a_n. The roots of T^2 - T + 1 are two different complex numbers of absolute value 1 with lambda^3 = -1, namely exp(i pi/3) and exp(-i pi/3).
+  lean:
+    path: lean/Arche/Developments/RecurrenceKnows/Claim4.lean
+    declaration: Arche.Developments.RecurrenceKnows.Claim4.certificate
+    scope: "The whole claim. That a zero comes back is proved as in the reading, with two equal pairs of remainders and going back from both. The rule a_n = a_(n-1) - a_(n-2) is treated in every commutative group, which includes the complex numbers, and directly from the rule, not by the roots as in the reading."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'The problem "Whole numbers near the root of two"'
+  claim: >-
+    Let x_0 = 1, y_0 = 0 and x_(n+1) = x_n + 2 y_n, y_(n+1) = x_n + y_n. Then (1 + sqrt 2)^n = x_n + y_n sqrt 2 and (1 - sqrt 2)^n = x_n - y_n sqrt 2, these are the only integers with the first property, both sequences satisfy a_n = 2 a_(n-1) + a_(n-2), and x_n^2 - 2 y_n^2 = (-1)^n. For n >= 1 the square of x_n / y_n differs from 2 by 1/y_n^2.
+  lean:
+    path: lean/Arche/Developments/RecurrenceKnows/Claim5.lean
+    declaration: Arche.Developments.RecurrenceKnows.Claim5.certificate
+    scope: "The whole claim, with the two sequences given by their common recursion. That y_n is not 0 for n >= 1 is included. The recurrence of order two is derived from the common recursion, not from the two geometric solutions as in the reading."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

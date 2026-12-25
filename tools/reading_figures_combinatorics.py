@@ -307,3 +307,258 @@ with Fig("settle", 170) as f:
             f.line(X(n), Y(v), X(n + 1), Y(chance[n]), "h")
     for n, v in enumerate(chance, 1):
         f.dot(X(n), Y(v), "a", 4.6); f.text(X(n), 160, str(n), size=12)
+
+# ---------------------------------------------------------------- what happens to objects when their series are multiplied
+page("dev.comb.genfun.operations.series-multiply")
+
+# The 36 sums of the strange dice, and how often each sum occurs.
+with Fig("strange", 296) as f:
+    one, two = [1, 2, 2, 3, 3, 4], [1, 3, 4, 5, 6, 8]
+    x0, y0, w, h = 50, 30, 30, 24
+    grid(f, x0, y0, w, h, 6, 6)
+    sums = [a + b for a in one for b in two]
+    assert sorted(sums) == sorted(a + b for a in range(1, 7) for b in range(1, 7))
+    for r, a in enumerate(one):
+        f.text(x0 - 18, y0 + (r + .5) * h + 5, str(a), size=15)
+        for c, b in enumerate(two):
+            if a + b == 7:
+                f.box(x0 + c * w, y0 + r * h, w, h, "wash", r=3)
+            f.text(x0 + (c + .5) * w, y0 + (r + .5) * h + 4, str(a + b), size=12)
+    for c, b in enumerate(two):
+        f.text(x0 + (c + .5) * w, y0 - 10, str(b), size=15)
+    for s in range(2, 13):
+        x = 28 + 20 * (s - 2)
+        for j in range(sums.count(s)):
+            f.dot(x, 266 - 11 * j, "b" if s == 7 else "a", 4)
+        f.text(x, 288, str(s), size=12)
+    f.path("M16 273H240", "h")
+
+# Two coins and the product of two short polynomials.
+with Fig("four", 132) as f:
+    x0, y0, w, h = 86, 34, 74, 42
+    grid(f, x0, y0, w, h, 2, 2)
+    X = lambda x, y, e, size=16: (f.text(x, y, "_X_", size=size), e > 1 and f.text(x + 10, y - 8, str(e), size=11))
+    for r, a in enumerate((1, 2)):
+        X(x0 - 28, y0 + (r + .5) * h + 6, a)
+        for c, b in enumerate((1, 3)):
+            X(x0 + (c + .5) * w - 3, y0 + (r + .5) * h + 6, a + b)
+    for c, b in enumerate((1, 3)):
+        X(x0 + (c + .5) * w - 3, y0 - 12, b)
+
+# The rows of coins worth 4.
+with Fig("rows", 178) as f:
+    rows = [r for k in range(5) for r in it.product((1, 2), repeat=k) if sum(r) == 4]
+    assert len(rows) == 5
+    for i, r in enumerate(sorted(rows, key=lambda r: (len(r), r))):
+        y, x = 22 + 34 * i, 56
+        for c in r:
+            rad = 9 if c == 1 else 14
+            f.dot(x + 18 * c, y, "b" if c == 2 else "c", rad); f.text(x + 18 * c, y + 4, str(c), size=12)
+            x += 36 * c
+
+# ---------------------------------------------------------------- what does a recurrence know about its solutions
+page("dev.comb.genfun.solutions.recurrence-knows")
+PHI, PSI = (1 + math.sqrt(5)) / 2, (1 - math.sqrt(5)) / 2
+
+# The error psi^n / sqrt 5 of the rounded powers.
+with Fig("error", 184) as f:
+    X, Y = lambda n: 24 + 21 * n, lambda v: 86 - 150 * v
+    f.path(f"M12 {Y(0):.1f}H246", "h")
+    for v in (.5, -.5):
+        f.path(f"M12 {Y(v):.1f}H246", "h")
+    for n in range(11):
+        v = PSI ** n / math.sqrt(5)
+        f.line(X(n), Y(0), X(n), Y(v), "h"); f.dot(X(n), Y(v), "a", 4.4)
+        f.text(X(n), 178, str(n), size=12)
+
+# The plane of the initial values with the two geometric directions and (0, 1).
+with Fig("plane", 196) as f:
+    s, cx, cy = 42, 104, 112
+    P = lambda x, y: (cx + s * x, cy - s * y)
+    f.path(f"M10 {cy}H246", "h"); f.path(f"M{cx} 8V188", "h")
+    for d, lo, hi in ((PHI, -1.05, 1.5), (PSI, -2.1, 3.1)):
+        f.line(*P(lo, d * lo), *P(hi, d * hi), "l")
+    u = 1 / math.sqrt(5)
+    p, q, o = P(u, u * PHI), P(-u, -u * PSI), P(0, 1)
+    f.line(*p, *o, "x"); f.line(*q, *o, "x")
+    f.dot(*p, "b", 5); f.dot(*q, "b", 5); f.dot(*o, "a", 6)
+    f.text(o[0] - 26, o[1] - 6, "(0, 1)", size=13)
+    f.text(238, cy - 8, "_a_₀", size=14); f.text(cx + 16, 18, "_a_₁", size=14)
+
+# Five solutions of a_n = 2 a_(n-1) + 1.
+with Fig("origin", 186) as f:
+    X, Y = lambda n: 40 + 56 * n, lambda v: 84 - 9 * (v + 1)
+    for b in (-2, -1.5, -1, -.5, 0):
+        a = [b]
+        while len(a) < 4: a.append(2 * a[-1] + 1)
+        for n in range(3):
+            f.line(X(n), Y(a[n]), X(n + 1), Y(a[n + 1]), "x" if b == -1 else "h")
+        for n in range(4):
+            f.dot(X(n), Y(a[n]), "a", 3.6)
+    f.text(232, Y(-1) + 5, "−1", size=14); f.text(232, Y(7) + 5, "7", size=14)
+    for n in range(4):
+        f.text(X(n), 182, str(n), size=12)
+
+# ---------------------------------------------------------------- what changes when the objects have names
+page("dev.comb.genfun.labelled.names-change")
+
+# The triangle of the Bell numbers.
+bell = [[1]]
+while len(bell) < 5:
+    new = [bell[-1][-1]]
+    for above in bell[-1]:
+        new.append(new[-1] + above)
+    bell.append(new)
+assert [r[0] for r in bell] == [1, 1, 2, 5, 15]
+with Fig("triangle", 172) as f:
+    for r, row in enumerate(bell):
+        for c, v in enumerate(row):
+            if r == 3 and c in (0, 1) or r == 2 and c == 0:
+                f.box(24 + 48 * c, 10 + 32 * r, 32, 26, "wash", r=5)
+            f.text(40 + 48 * c, 28 + 32 * r, str(v))
+
+# Three people in two rooms, sorted by the number of people in the first.
+with Fig("rooms", 190) as f:
+    for k in range(4):
+        for j, s in enumerate(it.combinations("abc", k)):
+            x, y = 14 + 80 * j, 10 + 45 * k
+            f.box(x, y, 34, 32, "wash", r=5); f.box(x + 35, y, 34, 32, "l", r=5)
+            rest = "".join(c for c in "abc" if c not in s)
+            if s: f.text(x + 17, y + 21, "_" + "".join(s) + "_", size=14)
+            if rest: f.text(x + 52, y + 21, "_" + rest + "_", size=14)
+
+
+def partitions(xs):
+    if not xs:
+        yield []
+        return
+    for p in partitions(xs[1:]):
+        yield [[xs[0]], *p]
+        for i in range(len(p)):
+            yield p[:i] + [[xs[0], *p[i]]] + p[i + 1:]
+
+
+# The fifteen partitions of four people, sorted by how many do not sit with the dark one.
+with Fig("fifteen", 178) as f:
+    spot = {0: (0, 0), 1: (16, 0), 2: (0, 16), 3: (16, 16)}
+    rows = {k: [] for k in range(4)}
+    for p in partitions([0, 1, 2, 3]):
+        rows[4 - len(next(b for b in p if 3 in b))].append(p)
+    assert [len(rows[k]) for k in range(4)] == [1, 3, 6, 5]
+    for k in range(4):
+        for j, p in enumerate(sorted(rows[k], key=lambda p: (len(p), p))):
+            x, y = 10 + 44 * j, 12 + 45 * k
+            for b in p:
+                for u, v in it.combinations(b, 2):
+                    f.line(x + spot[u][0], y + spot[u][1], x + spot[v][0], y + spot[v][1], "l")
+            for q, (dx, dy) in spot.items():
+                f.dot(x + dx, y + dy, "a" if q == 3 else "c", 4)
+
+# ---------------------------------------------------------------- why brackets, trees and polygons have the same numbers
+page("dev.comb.paths.objects.same-cut")
+
+
+def bracketings(i, j):
+    """All binary trees with the leaves i, ..., j. A leaf is its number, a node the pair of its parts."""
+    if i == j:
+        return [i]
+    return [(a, b) for k in range(i, j) for a in bracketings(i, k) for b in bracketings(k + 1, j)]
+
+
+def span(t):
+    return (t, t) if isinstance(t, int) else (span(t[0])[0], span(t[1])[1])
+
+
+def nodes(t):
+    return [] if isinstance(t, int) else [t, *nodes(t[0]), *nodes(t[1])]
+
+
+def diagonals(t, n):
+    """The leaf i is the side from the corner i to i + 1. The product of i, ..., j is the segment from i to j + 1."""
+    return {(a, b + 1) for a, b in map(span, nodes(t)) if (a, b) != (0, n - 1)}
+
+
+def written(t, top=True):
+    s = "abcdef"[t] if isinstance(t, int) else written(t[0], False) + written(t[1], False)
+    return s if top or isinstance(t, int) else f"({s})"
+
+
+def corners(m, cx, cy, r):
+    """The corners 0, ..., m - 1 from the lower left clockwise to the lower right, the bottom side level."""
+    return [(cx + r * math.cos(math.pi * (1.5 - 1 / m - 2 * k / m)), cy - r * math.sin(math.pi * (1.5 - 1 / m - 2 * k / m)))
+            for k in range(m)]
+
+
+FIVE = bracketings(0, 3)
+assert len(FIVE) == 5 and len(bracketings(0, 4)) == 14
+
+
+def polygon(f, m, cx, cy, r, cuts, k="l"):
+    P = corners(m, cx, cy, r)
+    for a, b in sorted(cuts):
+        f.line(*P[a], *P[b], k)
+    for a in range(m):
+        f.line(*P[a], *P[(a + 1) % m], "l")
+    return P
+
+
+# The five cuts of the pentagon, each turned by one step from the one before.
+with Fig("turn", 128) as f:
+    cuts = {frozenset(diagonals(t, 4)) for t in FIVE}
+    now, seen = frozenset({(0, 2), (0, 3)}), []
+    for i in range(5):
+        assert now in cuts
+        seen.append(now)
+        cx, cy = ((44, 34), (128, 34), (212, 34), (86, 98), (170, 98))[i]
+        polygon(f, 5, cx, cy, 27, now, "x")
+        now = frozenset(tuple(sorted(((a + 1) % 5, (b + 1) % 5))) for a, b in now)
+    assert set(seen) == cuts and now == seen[0]
+
+# The triangle at the bottom side of a heptagon.
+with Fig("bottom", 172) as f:
+    P = corners(7, 128, 88, 76)
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (P[0], P[3], P[6])) + "Z", "wash")
+    polygon(f, 7, 128, 88, 76, {(0, 3), (3, 6)}, "x")
+    f.dot(*P[3], "a", 5)
+
+# Brackets, trees and pentagons, matched by the cut.
+with Fig("same", 366) as f:
+    for i, t in enumerate(FIVE):
+        y = 38 + 72 * i
+        f.text(46, y + 5, "_" + written(t) + "_", size=16)
+        order = {v: span(v[0])[1] for v in nodes(t)}
+
+        def draw(v, d):
+            x0, y0 = 118 + 20 * order[v], y - 20 + 20 * d
+            for w in v:
+                if not isinstance(w, int):
+                    f.line(x0, y0, 118 + 20 * order[w], y0 + 20, "l")
+                    draw(w, d + 1)
+            f.dot(x0, y0, "a", 4)
+        draw(t, 0)
+        P = polygon(f, 5, 214, y + 1, 28, diagonals(t, 4), "x")
+        if i == 0:
+            for a, c in enumerate("abcd"):
+                mx, my = (P[a][0] + P[a + 1][0]) / 2 - 214, (P[a][1] + P[a + 1][1]) / 2 - y - 1
+                f.text(214 + 1.42 * mx, y + 6 + 1.42 * my, f"_{c}_", size=13)
+
+# The path of ())(() and its reflection up to the first visit of the height -1.
+with Fig("mirror", 150) as f:
+    word = "())(()"
+    h = [0]
+    for c in word:
+        h.append(h[-1] + (1 if c == "(" else -1))
+    first = h.index(-1)
+    assert first == 3 and h[-1] == 0
+    X, Y = lambda k: 38 + 34 * k, lambda v: 48 - 30 * v
+    f.path(f"M26 {Y(0)}H250", "h"); f.path(f"M26 {Y(-1)}H250", "x")
+    for k in range(first):
+        f.line(X(k), Y(-2 - h[k]), X(k + 1), Y(-2 - h[k + 1]), "h")
+    for k in range(len(word)):
+        f.line(X(k), Y(h[k]), X(k + 1), Y(h[k + 1]), "l")
+    for k in range(first):
+        f.dot(X(k), Y(-2 - h[k]), "c", 4)
+    for k, v in enumerate(h):
+        f.dot(X(k), Y(v), "a", 4)
+    for v, s in ((0, "0"), (-1, "−1"), (-2, "−2")):
+        f.text(14, Y(v) + 5, s, size=13)

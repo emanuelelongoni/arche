@@ -334,3 +334,60 @@ with Fig("strip", 152) as f:
             x += w
         assert x == 14 + 3 * 48
         f.text(206, y + 25, total)
+
+
+# ------------------------------------------------- how can every number be given a name in whole numbers?
+into("dev.nt.approx.convergents.name-for-every-number")
+ROOT2 = math.sqrt(2)
+
+with Fig("forever", 190) as f:
+    x, y, w, h, i = 5.0, 8.0, 240.0, 240 / ROOT2, 0
+    while min(w, h) > 1.2:
+        side = min(w, h)
+        for j in range(1 if i == 0 else 2):
+            u, v = (x + j * side, y) if w >= h else (x, y + j * side)
+            f.raw(f'<rect class="{"wash" if i % 2 == 0 else "h"}" x="{n1(u)}" y="{n1(v)}" width="{n1(side)}" height="{n1(side)}"/>')
+            f.raw(f'<rect class="l" fill="none" x="{n1(u)}" y="{n1(v)}" width="{n1(side)}" height="{n1(side)}"/>')
+        n = 1 if i == 0 else 2
+        x, y, w, h = (x + n * side, y, w - n * side, h) if w >= h else (x, y + n * side, w, h - n * side)
+        i += 1
+
+with Fig("sides", 178) as f:
+    X = lambda t: 14 + (t - 1) * 440
+    rows = [((1, 1), (3, 2)), ((7, 5), (3, 2)), ((7, 5), (17, 12))]
+    f.raw(f'<path class="l" fill="none" stroke-dasharray="4 4" d="M{n1(X(ROOT2))} 8V168"/>')
+    for i, (lo, hi) in enumerate(rows):
+        y = 34 + 52 * i
+        assert lo[0] / lo[1] < ROOT2 < hi[0] / hi[1]
+        f.line(X(lo[0] / lo[1]), y, X(hi[0] / hi[1]), y, "l")
+        for (p, q), new in ((lo, i != 2), (hi, i != 1)):
+            f.dot(X(p / q), y, "a" if new else "c")
+        f.text(X(lo[0] / lo[1]) + (0 if i == 0 else -20), y + (24 if i == 0 else 5), f"{lo[0]}/{lo[1]}", size=13)
+        if i != 1:
+            f.text(X(hi[0] / hi[1]) + (0 if i == 0 else 26), y + (24 if i == 0 else 5), f"{hi[0]}/{hi[1]}", size=13)
+
+with Fig("grid", 262) as f:
+    P = lambda q, p: (30 + 33 * q, 246 - 33 * p)
+    for q in range(0, 7):
+        for p in range(0, 8):
+            f.dot(*P(q, p), "a" if (q, p) in ((1, 1), (2, 3), (5, 7)) else "c", 4.6 if (q, p) in ((1, 1), (2, 3), (5, 7)) else 2.4)
+    f.line(*P(0, 0), *P(5.15, 5.15 * ROOT2), "l")
+    f.text(P(1, 1)[0] + 17, P(1, 1)[1] + 14, "1/1", size=13)
+    f.text(P(2, 3)[0] - 17, P(2, 3)[1] - 6, "3/2", size=13)
+    f.text(P(5, 7)[0] + 19, P(5, 7)[1] + 15, "7/5", size=13)
+
+with Fig("order", 176) as f:
+    def ruler(y, lo, hi, cuts, names, note):
+        Z = lambda t: 10 + (t - lo) / (hi - lo) * 230
+        f.line(10, y, 240, y, "l")
+        for c in cuts:
+            f.line(Z(c), y - 6, Z(c), y + 6, "l")
+        for (a, b), s in names:
+            f.text((Z(a) + Z(b)) / 2, y - 9, s, size=14)
+        f.text(10, y + 20, note[0], "start", 11.5)
+        f.text(240, y + 20, note[1], "end", 11.5)
+    ruler(28, 1, 3, (1, 2, 3), (((1, 2), "1"), ((2, 3), "2")), ("1", "3"))
+    ruler(86, 1, 2, (1, 1.25, 4 / 3, 1.5, 2), (((1.5, 2), "1"), ((4 / 3, 1.5), "2"), ((1.25, 4 / 3), "3"), ((1, 1.25), "...")), ("1", "2"))
+    third = [1 + 1 / (2 + 1 / c) for c in (1, 2, 3, 4)]
+    assert third == sorted(third)
+    ruler(144, 4 / 3, 1.5, (*third, 1.5), tuple(((a, b), str(i + 1)) for i, (a, b) in enumerate(zip(third, third[1:]))) + (((third[-1], 1.5), "..."),), ("4/3", "3/2"))

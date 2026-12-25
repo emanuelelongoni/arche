@@ -112,13 +112,24 @@ Opus 5.6 read all other faults that the program could not place, and all that ha
 | A proof was asked for, and not a word said of its being false | 6 |
 | Mended as a slip | 1 |
 
-The change helped and is not enough. Our guess at the reason: the learner says that the fact is not proved, the reviewer agrees, and the remark about the gap takes the place of the check. The invented false facts were not of this kind. Three that are now stand in `slips.yaml` (`hidden-…`).
+The change helped and was not enough. Our guess was that the learner's own word that the fact is not proved hides that it is false. Three invented false facts of that kind were added to `slips.yaml` (`hidden-…`), and a new way of asking was tried: the model first lists everything that is only stated, tests each entry and says whether it holds; then it writes the remarks. The program makes an error of each fact that the model found false and did not mention.
 
-**To be measured next, and not on the site yet:** with `--facts` the model first lists everything that is only stated, tests each entry and says whether it holds; then it writes the remarks. The program makes an error of each fact that the model found false and did not report as one. More effort and Opus 5.6 are tried on the same four answers.
+## Stated facts checked first, 25 December 2026
 
-```sh
-node scripts/eval-review.mjs --compare --go
-```
+314 reviews, 3.06 dollars. How often the false fact was called an error, in five runs:
+
+| Way of asking | C₂ in the answer from real study | The three invented ones | Cents a review |
+|---|---|---|---|
+| Sonnet 5.6, rules as before | 1 of 5 | 15 of 15 | 0.81 |
+| **Sonnet 5.6, facts first** | 5 of 5 | 15 of 15 | 1.25 |
+| Sonnet 5.6, effort high | 4 of 5 | 15 of 15 | 1.15 |
+| Opus 5.6 | 4 of 5 | 15 of 15 | 1.48 |
+
+So the guess was wrong: being said to be unproved does not hide a falsehood. What was hard is this one, perhaps because "C₂ and C₂ × C₂" looks so much like the familiar list.
+
+Facts first, on all 117 answers, twice: 0 of 73 faults missed as the program counts, 1 and 1 of 44 sound answers objected to, 0.91 cents a review. The objection was the program's own doing: a missing prime ("uf + vf = 1") is false as it stands, and so it was made an error although it is a slip.
+
+**On the site now:** facts first, with one change after the run: where the model mends a passage as a slip, that stands, and the page asks whether it was only a slip. This has not been run again. C₂ was one of the answers that the rules were changed for, so its 5 of 5 (7 of 7 with the full set) says little about other false facts.
 
 ## What such a set can and cannot show
 

@@ -125,13 +125,14 @@ test("a slip mended in the mathematics is told from one in the language", () => 
   assert.ok(!slip("must be be $1$", "must be $1$"));
 });
 
-test("a fact that the model found false is told as an error, once, and is not mended as a slip", () => {
+test("a fact that the model found false is told as an error, unless it was told or mended already", () => {
   const source = "There are two groups of order 4, namely C_2 and C_2 × C_2.";
   const fact = { quote: "namely C_2", test: "It has two elements.", holds: false };
   const gap = { kind: "gap" as const, quote: "There are two groups of order 4, namely C_2 and C_2 × C_2", text: "Why?" };
   const error = { kind: "error" as const, quote: "namely C_2", text: "It has two elements." };
   assert.deepEqual(withFacts(source, [fact], [gap]), [error, gap]);
-  assert.deepEqual(withFacts(source, [fact], [{ kind: "slip", quote: "namely C_2 and", text: "", fix: "namely C_4 and" }]), [error]);
+  const slip = { kind: "slip" as const, quote: "namely C_2 and", text: "", fix: "namely C_4 and" };
+  assert.deepEqual(withFacts(source, [fact], [slip]), [slip]);
   const told = { kind: "error" as const, quote: "C_2 and C_2 × C_2", text: "Count." };
   assert.deepEqual(withFacts(source, [fact], [told]), [told]);
   assert.deepEqual(withFacts(source, [{ ...fact, holds: true }, { ...fact, quote: "not there" }], [gap]), [gap]);

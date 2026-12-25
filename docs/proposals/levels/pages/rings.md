@@ -69,7 +69,7 @@ A ring is a collection of additive maps that is closed under sums, negatives and
    - *Needs* [How is one basis exchanged for another?](linear.md#dimension): The dimension of a vector space, and of a quotient of it.
    - *Helped by* [How do prime ideals treat products and unions?](#spectrum): Prime and maximal ideals of a commutative ring.
    - *Leads to* [What does one isometry generate?](analysis.md#operator-algebras): The even and odd halves return as isometries of a Hilbert space. The relations are of the same kind, and no theorem is shared here.
-   - *Leads to* [Why do matrices have the modules of their entries?](algebra.md#morita): What else a ring and its matrices share, and why the size of a basis is not among it.
+   - *Leads to* [Why do matrices have the modules of their entries?](algebra.md#morita): What else a ring and its matrices share, and why the size of a basis is not among these things.
    - *Leads to* [What measures the failure to be free?](#k0): Counting modules when there is no basis to count.
    - *For the writer:* The field $R/P$ shows one aspect of the ring at a time. Passing to such fields returns as the passage from local to global, and the page can say so. The two theorems on maximal ideals and the theorem on surjective maps are shown as statements, with links to their proofs. The first proof uses Zorn's lemma for a general ring, and the second does not. Say what the lemma does, namely choose a largest member of a family of ideals. The picture is a row of basis vectors, coloured by even and odd, folded onto itself twice.
 

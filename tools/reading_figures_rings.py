@@ -593,6 +593,7 @@ with Fig("hotel", 150) as f:
         f.text(room(n), 13, str(n), size=11); f.text(room(n), 147, str(n), size=11)
     for n in range(8):
         f.dot(room(n), 75, "a" if n % 2 == 0 else "b", 5)
+        f.text(room(n), 66 if n % 2 else 91, str(n), size=11)
     for y, n in ((22, 4), (128, 4)):
         f.text(room(n), y + 3, "…")
 

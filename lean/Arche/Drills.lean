@@ -192,6 +192,7 @@ import Arche.Drills.Items.InsteadOfExponents
 import Arche.Drills.Items.WhatIsAValue
 import Arche.Drills.Items.InADenominator
 import Arche.Drills.Items.AroundAPrime
+import Arche.Drills.Items.HowMany
 import Arche.Drills.Items.EnoughOpens
 import Arche.Drills.Items.Stages
 import Arche.Drills.Items.TwoPointMaps

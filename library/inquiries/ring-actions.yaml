@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: rings-of-a-group
+  title: All the rings that can act
+  question: |-
+    To an abelian group $A$ belongs the ring of all its additive maps to itself. A ring acts on $A$ if it has a homomorphism into this one.
+
+    1. Describe the ring of additive maps for $\mathbb{Z}$, for $\mathbb{Z}/n$, for $\mathbb{Z}^2$, for $\mathbb{Q}$ and for $\mathbb{Z}/2 \times \mathbb{Z}/4$. How many elements does the last one have? Does it commute?
+    2. For which of these groups is there an action of the complex numbers of the form $a + bi$ with integers $a$ and $b$? And of the field with four elements?
+    3. Which abelian groups can be a vector space over some field? Say what you can read off from the group alone, and whether the field is determined by the group.
+    4. Find two abelian groups that are not isomorphic and have isomorphic rings of additive maps, or explain why your attempts fail.
+  good:
+    - "The rings are described so that one can calculate in them, for instance by matrices whose entries may be of different kinds."
+    - "Where an action does not exist, one equation that cannot be satisfied is named."
+    - "The answer to the third part separates what is necessary from what is enough."
+  why: |-
+    *Look at what acts on it.* An object is known better when one knows all that can be done to it. For groups acting on sets one asks the same.
+- id: without-division
+  title: Linear algebra without division
+  question: |-
+    Take these sentences about a vector space with a finite basis, and read them for $\mathbb{Z}^n$ in place of the vector space.
+
+    - Every finite family that generates contains a basis.
+    - Every linearly independent family can be completed to a basis.
+    - A linearly independent family with $n$ elements is a basis.
+    - A family of $n$ elements that generates is a basis.
+    - Every submodule has a basis.
+    - For every submodule there is a second one, such that each element is in exactly one way a sum of an element of the first and one of the second.
+
+    1. Decide which of them remain true. For $n = 1$ all of them can be decided by hand.
+    2. For each sentence that fails, find where a proof for vector spaces divides. Can you add a condition on the family or on the submodule with which it becomes true again?
+    3. Do the same over $\mathbb{Z}/6$, and over the polynomials in one variable with coefficients in a field. Which of the two behaves like $\mathbb{Z}$?
+    4. Choose one more sentence about vector spaces that you know, and add it to your list.
+  good:
+    - "Each sentence that fails has a counterexample, as small as possible."
+    - "The step that divides is named in a proof that is written out."
+    - "Where a sentence is only believed to be true, this is said."
+  why: |-
+    *Which hypothesis does the work?* One takes a theorem into a poorer world and sees what breaks. What does not break had a better proof than one knew.
+- id: hotel-with-three
+  title: A hotel for three
+  question: |-
+    Let $V$ be a vector space over a field $K$ with the basis $e_0, e_1, e_2, \dots$. Divide the rooms $0, 1, 2, \dots$ into three rows instead of two.
+
+    1. Write down three linear maps $s_0, s_1, s_2$ from $V$ to $V$ that move everybody into one of the rows, and three maps $p_0, p_1, p_2$ that bring them back. Which equations do they satisfy?
+    2. Let $L$ consist of all sums of products of these six maps, with coefficients from $K$. Show that $L$ is a ring and has, as a module over itself, a basis with one element and a basis with three.
+    3. For which other numbers $n$ can you find a basis of $L$ with $n$ elements? Is there a pattern?
+    4. Try to find a basis with two elements. If you do not succeed, look for something that could be counted and that stands in the way. Write down how far you come.
+  good:
+    - "The equations are proved for every basis vector, not only for the first few."
+    - "It says why the ring of all linear maps is no help for the last part."
+    - "The last part reports honestly: what was tried, what was proved, and which question is left."
+  note: |-
+    There is no basis with two elements. This is a theorem of Leavitt, published in 1962, that we quote and do not prove. A proof takes ideas that come later. The aim here is to look for the obstacle.
+  why: |-
+    *Change the example a little.* The hotel for two seemed to say that then every number is possible. The hotel for three says that this was particular to two.

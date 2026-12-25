@@ -7,15 +7,13 @@ gist: The remainder zero is an orbit of its own and belongs to the factor X−1.
 body: |-
   *Answer*
 
-  (b) For $l=3,5,11,13,19$, and not for $7$ and $17$. For $l=2$ the question does not arise here, since $l\ne p$. (c) Into two factors of degree $11$.
+  (b) For $l=3,5,11,13,19$, and not for $7$ and $17$. (c) Into two factors of degree $11$.
 
   *The argument*
 
-  *Step 1.* We have $X^l-1=(X-1)S_l$. By [[ring.factoring.roots-of-unity]] the number of irreducible factors of $X^l-1$ is the number of orbits of $i\mapsto pi$ on $\mathbb Z/l$. One orbit is $\{0\}$. The others all have as many elements as the order $o$ of $p$ in $(\mathbb Z/l)^\times$, so there are $\frac{l-1}o$ of them, and this is the number of irreducible factors of $S_l$. It is $1$ exactly if $o=l-1$.
+  *Step 1.* We have $X^l-1=(X-1)S_l$. By [[ring.factoring.roots-of-unity]] the irreducible factors of $X^l-1$ correspond in number and degree to the orbits of $i\mapsto pi$ on $\mathbb Z/l$. One orbit is $\{0\}$, and it belongs to the factor $X-1$ of degree $1$. The others all have $o$ elements, where $o\ge1$ is the least number with $p^o=1$ modulo $l$. So $S_l$ has $\frac{l-1}o$ irreducible factors, all of degree $o$. It is irreducible exactly if $o=l-1$, that is, if the powers of $p$ give all $l-1$ remainders other than $0$.
 
-  *Step 2.* The order of $2$ modulo $3,5,7,11,13,17,19$ is $2,4,3,10,12,8,18$. So it is $l-1$ exactly for $3,5,11,13,19$.
-
-  *Step 3.* Modulo $23$ the order of $2$ is $11$, since $2^{11}=2048=89\cdot23+1$, and $11$ is prime. So $S_{23}$ has two irreducible factors. Each has the degree $11$. Let $g$ be one of them, of degree $e$, and let $x$ be the class of $X$ in the field $E=\mathbb F_2[X]/(g)$ [[ring.splitting.quotient]], which has $2^e$ elements. Then $x^{23}=1$, and $x\ne1$, since $S_{23}(1)=23\ne0$ modulo $2$. The group of $E$ has $2^e-1$ elements, so $23$ divides $2^e-1$ and $11$ divides $e$. As the two degrees are positive and have the sum $22$, both are $11$. $\blacksquare$
+  *Step 2.* For $p=2$ and $l=3,5,7,11,13,17,19$ the number $o$ is $2,4,3,10,12,8,18$. So it is $l-1$ exactly for $3,5,11,13,19$. For $l=23$ we have $2^{11}=2048=89\cdot23+1$. So $o$ divides $11$, and it is not $1$. Hence $o=11$, and $S_{23}$ has two irreducible factors of degree $11$. $\blacksquare$
 
   *Remark.* Whether $S_l$ is irreducible modulo $2$ for infinitely many primes $l$ is not known. This is a case of Artin's conjecture on primitive roots.
 source:
@@ -26,13 +24,7 @@ solves: x.ring.factoring.one-piece
 requires:
 - atom: ring.factoring.roots-of-unity
   capability: apply
-  reason: Factors are counted by orbits.
-- atom: ring.splitting.quotient
-  capability: apply
-  reason: Remainders modulo an irreducible polynomial form a field.
-- atom: ring.characteristic.additive-power
-  capability: apply
-  reason: Raising to a power of p respects sums.
+  reason: Factors are counted by orbits, and their degrees are the sizes of the orbits.
 parts:
 - id: answer
   title: Answer
@@ -43,12 +35,7 @@ steps:
   output: We have $X^l-1=(X-1)S_l$.
   title: Count the orbits
 - id: s2
-  output: The order of $2$ modulo $3,5,7,11,13,17,19$ is $2,4,3,10,12,8,18$.
-  title: Orders modulo small primes
-  after:
-  - s1
-- id: s3
-  output: Modulo $23$ the order of $2$ is $11$, since $2^{11}=2048=89\cdot23+1$, and $11$ is prime.
-  title: Twenty-three
+  output: For $p=2$ and $l=3,5,7,11,13,17,19$ the number $o$ is $2,4,3,10,12,8,18$.
+  title: Powers of two
   after:
   - s1

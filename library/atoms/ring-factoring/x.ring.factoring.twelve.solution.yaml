@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* $f$ is irreducible in $\mathbb Z[X]$. In a factorisation into nonunits the leading coefficients are both $1$ or both $-1$, so we may take them as $1$, and both factors have positive degree. A linear factor gives a whole number $r$ with $r^2(r^2-1)=-1$. But the left side is at least $0$. Let $f=(X^2+uX+v)(X^2-uX+w)$, where the coefficient of $X^3$ has already been used. Then $vw=1$, so $v=w=\pm1$, and $v+w-u^2=-1$ gives $u^2=3$ or $u^2=-1$. Both are impossible.
 
-  *Step 2.* Let $p\ge5$ be a prime, $g$ an irreducible factor of $f$ in $\mathbb F_p[X]$ of degree $d$, and $x$ the class of $X$ in the field $E=\mathbb F_p[X]/(g)$ [[ring.splitting.quotient]]. Then $(x^2+1)(x^4-x^2+1)=x^6+1=0$, so $x^6=-1$ and $x^{12}=1$. The number $p$ is prime to $12$. So $p^2-1=(p-1)(p+1)$ is divisible by $8$ and by $3$, hence by $12$, and $x^{p^2}=x$. The elements $a\in E$ with $a^{p^2}=a$ are closed under sums [[ring.characteristic.additive-power]] and products and contain $\mathbb F_p$ and $x$. So all $p^d$ elements of $E$ satisfy this equation, and $p^d\le p^2$ by [[ring.poly.root-bound]]. All irreducible factors have the degree $1$ or $2$, and the sum of the degrees is $4$, so they can be grouped into two factors of degree $2$.
+  *Step 2.* Let $p\ge5$ be a prime, $g$ an irreducible factor of $f$ in $\mathbb F_p[X]$ of degree $d$, and $x$ the class of $X$ in the field $E=\mathbb F_p[X]/(g)$ [[ring.splitting.quotient]]. Then $(x^2+1)(x^4-x^2+1)=x^6+1=0$, so $x^6=-1$ and $x^{12}=1$. The number $p$ is prime to $12$. So $p^2-1=(p-1)(p+1)$ is divisible by $8$ and by $3$, hence by $12$, and $x^{p^2}=x$. The elements $a\in E$ with $a^{p^2}=a$ are closed under sums [[ring.characteristic.additive-power]] and products and contain $\mathbb F_p$ [[fld.finite.quoted-power-identity]] and $x$. So all elements of $E$, and there are $p^d$ of them [[ring.poly.division]], satisfy this equation, and $p^d\le p^2$ by [[ring.poly.root-bound]]. All irreducible factors have the degree $1$ or $2$, and the sum of the degrees is $4$, so they can be grouped into two factors of degree $2$.
 
   *Step 3.* Modulo $2$ we have $(X^2+X+1)^2=X^4+X^2+1=f$, and modulo $3$ we have $(X^2+1)^2=X^4+2X^2+1=f$. $\blacksquare$
 source:
@@ -32,6 +32,12 @@ requires:
 - atom: ring.poly.root-bound
   capability: apply
   reason: An equation has at most as many solutions as its degree.
+- atom: ring.poly.division
+  capability: apply
+  reason: Remainders modulo a polynomial of degree d have d coefficients.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Every remainder modulo p is its own p-th power.
 parts:
 - id: answer
   title: Answer

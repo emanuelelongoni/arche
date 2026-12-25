@@ -14,7 +14,7 @@ body: |-
 
   *Step 2.* Every complex root $\alpha$ of $f$ satisfies $|b-\alpha|>1$. If the real part of $\alpha$ is not positive, the distance from $b$ is at least $b$. Otherwise it is enough to show that $\rho=|\alpha|<b-1$. This is clear for $\rho\le1$. For $\rho\ge b-1$ we would have $\rho(\rho-1)\ge(b-1)(b-2)\ge b-1$, because $b\ge3$. This contradicts the first step.
 
-  *Step 3.* Suppose $f=gh$ in $\mathbb Z[X]$ and neither factor is $\pm1$. If $g$ is constant, it divides $f(b)=r$, so $g=\pm r$. It also divides $a_n$, which is impossible as $0<a_n<b\le r$. The same holds for $h$. So both have positive degree. By [[ana.complex.fundamental-algebra]] $g$ is its leading coefficient, a whole number other than $0$, times the product of the $X-\alpha$ for some of the roots $\alpha$ of $f$. By the second step $|g(b)|>1$, and in the same way $|h(b)|>1$. But $g(b)h(b)=r$ is prime, a contradiction.
+  *Step 3.* Suppose $f=gh$ in $\mathbb Z[X]$ and neither factor is $\pm1$. If $g$ is constant, it divides $f(b)=r$, so $g=\pm r$, as $g\ne\pm1$. It also divides $a_n$, which is impossible as $0<a_n<b\le r$. The same holds for $h$. So both have positive degree. By [[ana.complex.fundamental-algebra]] and [[ring.poly.remainder]], used repeatedly, $g$ is its leading coefficient, a whole number other than $0$, times the product of the $X-\alpha$ for some of the roots $\alpha$ of $f$. By the second step $|g(b)|>1$, and in the same way $|h(b)|>1$. But $g(b)h(b)=r$ is prime, a contradiction.
 
   The polynomial $X^3+3$ is irreducible by [[ring.factoring.one-edge]] with the prime $3$. $\blacksquare$
 source:
@@ -25,7 +25,10 @@ proves: ring.factoring.prime-digits
 requires:
 - atom: ana.complex.fundamental-algebra
   capability: apply
-  reason: A polynomial is its leading coefficient times the product of the differences from its roots.
+  reason: Every complex polynomial that is not constant has a root.
+- atom: ring.poly.remainder
+  capability: apply
+  reason: A root splits off a linear factor.
 - atom: ring.factoring.one-edge
   capability: apply
   reason: It shows that the polynomial in the last example is irreducible.

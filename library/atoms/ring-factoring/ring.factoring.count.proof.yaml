@@ -13,11 +13,11 @@ body: |-
 
   *Step 3.* Part (b) holds. In $F[X]$ we have $T^q-T=\prod_{c\in F}(T-c)$, since the right side divides the left one, and degrees and leading coefficients agree. So $f$ divides $h^q-h=\prod_c(h-c)$. The factors $h-c$ are coprime in pairs, since their differences are constants other than $0$. So each irreducible factor of $f$ divides exactly one of them. As these factors are different, $f$ is the product of the $\gcd(f,h-c)$. If $1\le\deg h<n$, then $h-c\ne0$ has a smaller degree than $f$, and $f$ does not divide it.
 
-  *Step 4.* The examples are correct. Let $x$ be the class of $X$. For $f=X^5+X+1$ we have $x^5=x+1$, so $x^6=x^2+x$ and $x^8=x^4+x^3$. An element $a=c_0+c_1x+c_2x^2+c_3x^3+c_4x^4$ has the square
+  *Step 4.* The examples are correct. For $f=X^5+X+1$ the derivative is $X^4+1=(X+1)^4$ and $f(1)=1$, and for $f=X^5+X^2+1$ it is $X^4$ and $f(0)=1$. So neither polynomial has a common factor with its derivative, and neither has a repeated factor. Let $x$ be the class of $X$. For $f=X^5+X+1$ we have $x^5=x+1$, so $x^6=x^2+x$ and $x^8=x^4+x^3$. An element $a=c_0+c_1x+c_2x^2+c_3x^3+c_4x^4$ has the square
   $$c_0+c_1x^2+c_2x^4+c_3(x^2+x)+c_4(x^4+x^3).$$
   It equals $a$ exactly if $c_1=c_3$, $c_2=c_1+c_3$, $c_3=c_4$ and $c_4=c_2+c_4$, that is, $c_2=0$ and $c_1=c_3=c_4$. This gives the basis. The two polynomials of the statement have the product $f$, both are irreducible because they have no root in $\mathbb F_2$, and
   $$h=X(X^3+X^2+1),\qquad h+1=(X^2+X+1)(X^2+1).$$
-  For $f=X^5+X^2+1$ we have $x^5=x^2+1$, $x^6=x^3+x$ and $x^8=x^5+x^3=x^3+x^2+1$. The conditions are $c_4=0$ for the constant term, $c_1=c_3$, $c_2=c_1+c_4$, $c_3=c_3+c_4$ and $c_4=c_2$. So $c_4=c_2=c_1=c_3=0$, and $B$ consists of the constants. $\blacksquare$
+  For $f=X^5+X^2+1$ we have $x^5=x^2+1$, $x^6=x^3+x$ and $x^8=x^5+x^3=x^3+x^2+1$. The conditions are $c_4=0$ for the constant term, $c_1=c_3$, $c_2=c_1+c_4$, $c_3=c_3+c_4$ and $c_4=c_2$. So $c_4=c_2=c_1=c_3=0$, and $B$ consists of the constants. By (a) $f$ has one irreducible factor. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true

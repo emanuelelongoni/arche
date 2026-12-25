@@ -2,7 +2,7 @@ title: Does it factor?
 question: How does one tell whether a polynomial factors?
 answer: >-
   One rarely has to find the factors. A factor is a choice of roots that belong together, and it leaves traces in every place where the polynomial can be looked at. One can look at it modulo a prime, by the powers of a prime in its coefficients, by its values at whole numbers, or beside a second polynomial.
-  Each trace can exclude factors and none is enough for all polynomials. $X^4+1$ factors modulo every prime and does not factor over the rational numbers. But over a finite field linear algebra counts the factors exactly, and over any field one can say when $X^n-a$ factors.
+  Remainders modulo primes are not enough for all polynomials, since $X^4+1$ factors modulo every prime and does not factor over the rational numbers. The values at whole numbers always decide in the end, but by a long search. Over a finite field linear algebra counts the factors exactly, and over any field one can say when $X^n-a$ factors.
 belongs: >-
   A reading belongs if it asks what can be known about the factors of a polynomial from its coefficients. How to make a field with a root belongs with quotients and field extensions, where real roots lie belongs with real roots, and the symmetries of the roots belong with Galois theory.
 readings:
@@ -10,18 +10,16 @@ readings:
     question: Which roots belong together?
     role: spine
     answer: >-
-      Over the complex numbers a polynomial is a product of lines, one for each root. A factor over a smaller field is a set of roots whose product of lines has its coefficients there. For $X^4+c$ there are only two ways to do it, so one can decide the question over every field.
+      Over the complex numbers a polynomial is a constant times a product of lines, one for each root, and a root may be repeated. A factor with rational coefficients is a choice of some of these lines whose product has rational coefficients. For $X^4+c$ one can compare coefficients. Over every field only two cases allow a factorisation.
     opening: >-
-      $X^4+4$ has no real root, and yet it is $(X^2-2X+2)(X^2+2X+2)$. Does $X^4+1$ split in the same way?
+      $X^4+4$ has no real root, and yet it is $(X^2-2X+2)(X^2+2X+2)$. Does $X^4+1$ split over the rational numbers, too?
     able:
-      - find all factors of $X^4+c$ over a given field
+      - decide over a given field whether $X^4+c$ factors, and give a factorisation
       - say why a missing root proves irreducibility in degree two and three and not in degree four
       - read a factorisation as a grouping of the roots
     needs:
       kill/adjoin-root: Larger fields, and that a root splits off a line.
-      unique-factorisation/what-prime-what-only-irreducible: Irreducible means that it cannot be split into two nonunits.
-    helps:
-      unique-factorisation/what-stands-for-missing-divisor: There a function on the circle was given by its zeros, and factors were pairs of zeros.
+      unique-factorisation/what-prime-what-only-irreducible: Irreducible means that it cannot be split into two nonunits. A function on the circle was split there by pairing its zeros.
     atoms: [ring.factoring.quartic, ring.reduction.quadratic, ring.reduction.cubic]
     shows:
       proofs: [ring.factoring.quartic.proof, ring.reduction.cubic.proof]
@@ -32,7 +30,7 @@ readings:
       polynomials/what-content-polynomial-carry: The factors of $X^4+4$ have whole coefficients. Was that luck?
       galois/what-all-eighth-roots-unity: The groupings of the roots of $X^4+1$ are the subgroups of a group.
     note: >-
-      The wrong turn is "no root, so no factor". Let the reader draw the roots of $X^4+4$ and of $X^4+1$, two squares, and join them in pairs in three ways. For $X^4+1$ the pairings need $\sqrt2$, $\sqrt{-2}$ and $\sqrt{-1}$. For $X^4+4$ one of them needs nothing. That these are the only cases is the proof to write out. Say that a complex polynomial is a product of lines and that this is used, not proved.
+      The wrong turn is "no root, so no factor". Let the reader draw the roots of $X^4+4$ and of $X^4+1$, two squares, and join them in pairs in three ways. For $X^4+1$ the pairings need $\sqrt2$, $\sqrt{-2}$ and $\sqrt{-1}$. For $X^4+4$ one of them needs nothing. That these are the only cases is the proof to write out. Say that a complex polynomial is a product of lines and that this is used, not proved. End with the question which coefficients one admits.
 
   - id: what-content-polynomial-carry
     question: Can fractions help to factor an integer polynomial?
@@ -40,7 +38,7 @@ readings:
     answer: >-
       No. If a polynomial with whole coefficients is a product of two with rational coefficients, one can move a rational number from one factor to the other, and then both have whole coefficients. The reason is Gauss's lemma. It holds over every ring with unique factorisation, and if elements can be split into irreducible ones at all, it holds only there.
     opening: >-
-      Choose a rational polynomial whose product with $\frac X2+\frac13$ has whole coefficients. Whatever you chose, its own coefficients are whole numbers and all are divisible by $6$. How can one know that?
+      Choose a rational polynomial whose product with $\frac X2+\frac13$ has whole coefficients. Whatever you chose, its own coefficients are whole numbers and all are divisible by $6$. How can one know that? And what does it say about factors?
     able:
       - turn a rational factorisation into one with whole coefficients
       - show that a rational root of an integer polynomial with leading coefficient $1$ is a whole number
@@ -60,19 +58,19 @@ readings:
       ring.content.homogeneity: Constants can be taken out. A line.
       ring.content.multiply: The content of a product, a problem.
       ring.content.membership: When the content is in the ring. Not needed.
-      ring.content.ufd: Exponents of primes in fractions, used on the page about slopes in a sentence.
+      ring.content.ufd: Irreducible and prime elements are the same if factorisation is unique. Known.
       ring.content.twice-line: $2X+4$ factors over the integers and not over the rational numbers. A sentence.
     leads:
       polynomials/why-unique-factorisation-pass-polynomials: With Gauss's lemma one can see all primes among the polynomials.
       integral/what-integral-element: Which numbers are roots of integer polynomials with leading coefficient $1$?
     note: >-
-      The wrong turn is "clear the denominators and divide them out again". One gets $Nf=gh$, and a prime factor of $N$ might divide the product and neither factor. Among the numbers $a+b\sqrt{-5}$ this happens. The picture is the table of the products $b_ic_j$ of coefficients. The first ones not divisible by $p$ meet in a cell, and its diagonal has only this one entry that $p$ does not divide. The page on slopes tilts this table.
+      The wrong turn is "clear the denominators and divide them out again". One gets $Nf=gh$, and a prime factor of $N$ might divide the product and neither factor. Among the numbers $a+b\sqrt{-5}$ this happens, with the numbers that break unique factorisation there. The proof looks at the coefficients modulo $p$. They form a ring without zero divisors, so a product is $0$ only if a factor is. Define the words content and primitive on this page.
 
   - id: why-unique-factorisation-pass-polynomials
     question: Why does unique factorisation survive one more variable?
     role: spine
     answer: >-
-      Because there are only two kinds of primes. A prime element of $R$ stays prime in $R[X]$ by Gauss's lemma. A primitive polynomial that does not factor over the field of fractions is prime, because over a field there is division with remainder. So the field does the work, and Gauss's lemma brings the result back.
+      Because there are only two kinds of primes. A prime element of $R$ stays prime in $R[X]$ by Gauss's lemma. A primitive polynomial of positive degree that does not factor over the field of fractions is prime, because over a field there is division with remainder. So the field does the work, and Gauss's lemma brings the result back.
     opening: >-
       $2$ and $X$ have no common factor among the polynomials with whole coefficients. But $2f+Xg=1$ is impossible, since the constant term on the left is even. So the usual proof of unique factorisation fails. Does the theorem?
     able:
@@ -81,15 +79,15 @@ readings:
       - say where the proof uses the field of fractions
     needs:
       polynomials/what-content-polynomial-carry: Gauss's lemma, and that a primitive factor leaves a quotient with coefficients in the ring.
-      unique-factorisation/how-division-with-remainder-make: Over a field, polynomials have division with remainder and factor in one way.
-      unique-factorisation/why-principal-ideal-domains-factorial: Existence, and irreducible elements that are prime, give unique factorisation.
+      kill/adjoin-root: Over a field, polynomials have division with remainder.
+      unique-factorisation/why-principal-ideal-domains-factorial: One generator for every ideal gives unique factorisation, so polynomials over a field factor in one way.
     helps:
       unique-factorisation/when-greatest-common-divisor-exist: Two elements can be without a common factor although no combination of them is $1$.
     atoms: [ring.poly.integer-failure, ring.content.prime-constant, ring.content.criterion, ring.content.prime-polynomial, ring.content.inheritance]
     shows:
       proofs: [ring.content.prime-constant.proof, ring.content.prime-polynomial.proof, ring.content.inheritance.proof]
     leaves:
-      ring.content.irreducibles: The list of all irreducible polynomials, said in the answer.
+      ring.content.irreducibles: That a factorisation exists. Contained in the last theorem of the page.
       ring.content.fraction-degree: The same with factors of smaller degree only. Not needed.
       ring.poly.field-failure: Two letters over a field, in the place of $2$ and $X$. A sentence.
     leads:
@@ -97,6 +95,190 @@ readings:
       bezout/how-one-count-meeting-point: A curve falls into pieces because its equation factors in one way.
     note: >-
       The wrong turn is to repeat the proof for the integers with "divide by the leading coefficient", which stops at $X$ divided by $2$. Working over the rational numbers instead loses the primes $2$ and $3$ in $6X^2+30X+36=2\cdot3\,(X+2)(X+3)$. Use this polynomial throughout. Draw the primes as vertical lines and the primitive irreducible polynomials as horizontal curves.
+
+  - id: how-integer-polynomial-factored-by
+    question: Can the values at a few whole numbers decide?
+    role: spine
+    answer: >-
+      Yes. The value of a factor divides the value of the polynomial, and few values determine a factor, so a finite search decides. Often much less is enough. More than $2n$ prime values prove that a polynomial of degree $n$ is irreducible, and one prime value does it if all roots are far away from the place.
+    opening: >-
+      Take any prime number with at least two digits, say $2027$, and read the digits as coefficients, $2X^3+2X+7$. It does not factor over the integers, whichever prime you took.
+    able:
+      - prove that $X^2+X+41$ is irreducible from five values
+      - carry out the finite search for a polynomial of degree four
+      - say why a prime value alone proves nothing, and why the digits of a prime do
+    needs:
+      polynomial-choices/when-do-values-decide: A polynomial of degree at most $d$ is determined by $d+1$ values.
+      polynomials/what-content-polynomial-carry: It is enough to look for factors with whole coefficients.
+      polynomials/which-roots-belong-together: A factor is a constant times a product of lines, for some of the complex roots.
+    atoms: [ring.factoring.prime-values, ring.factoring.prime-digits, ring.reduction.divisor-values]
+    shows:
+      proofs: [ring.factoring.prime-values.proof, ring.factoring.prime-digits.proof, ring.reduction.divisor-values.proof]
+      refutes: [ring.factoring.false-one-prime]
+    leaves:
+      ring.reduction.small-factor: Of two factors one has at most half the degree. A line.
+      ring.interpolation.lagrange: The formula for the polynomial with given values. Used in an example.
+      ring.reduction.kronecker: The search written as a procedure. The page shows it on an example and says that it always ends.
+    leads:
+      primes-first/which-classes-contain-infinitely-many: The polynomial $aX+b$ has infinitely many prime values if $a$ and $b$ are coprime. For $X^2+1$ nobody knows.
+      polynomials/what-reduction-modulo-prime-prove: The search is long. Is there a faster way for most polynomials?
+    note: >-
+      The wrong turn is "a prime value cannot come from a product". $(X-1)(X-5)$ has the values $5,-3,-3,5$ at $0,2,4,6$. A factor may be $\pm1$ just there, and the question becomes how often this can happen. The picture is the complex plane with the left half, a disc of radius less than $4$ and the number $10$ far outside. The page does base $10$ only, where every root that is not in the left half has $|\alpha|<4$. The finite search comes last, for $X^4-X^2+1$. Its values at $-1,0,1$ are all $1$, so up to the sign there are only four candidates. Any whole numbers may be used. Say that the search always ends and is hopeless for large degrees. The problem x.ring.factoring.values belongs here.
+
+  - id: what-reduction-modulo-prime-prove
+    question: What do the remainders of a polynomial say about its factors?
+    role: spine
+    answer: >-
+      If a prime does not divide the leading coefficient, every factor leaves a factor of the same degree modulo the prime. So each prime allows some degrees and forbids others, and several primes together can forbid all. But a prime never proves that a factor exists, and for $X^4+1$ all primes together forbid nothing that matters.
+    opening: >-
+      Modulo $2$ the polynomial $X^4+X^3+X+2$ is $X$ times an irreducible cubic. Modulo $3$ it is a product of two irreducible quadratics. It factors both times, and just for this reason it does not factor over the rational numbers. How?
+    able:
+      - prove irreducibility from the factorisations modulo two primes
+      - say what goes wrong if the prime divides the leading coefficient
+      - show that $X^4+1$ and $X^4-X^2+1$ factor modulo every prime
+    needs:
+      polynomials/what-content-polynomial-carry: A rational factor can be taken with whole coefficients.
+      polynomials/which-roots-belong-together: The three pairings of the roots of $X^4+1$, and that it does not factor over the rational numbers.
+      kill/adjoin-root: The remainders modulo an irreducible polynomial form a field.
+      first-rings/wrong-formula: In characteristic $p$ the $p$th power of a sum is the sum of the $p$th powers.
+      polynomial-choices/when-do-values-decide: A polynomial over a field has at most as many roots as its degree.
+      unique-factorisation/why-principal-ideal-domains-factorial: Polynomials over a field factor in one way.
+    atoms: [ring.factoring.degree-patterns, ring.reduction.everywhere-split]
+    shows:
+      proofs: [ring.factoring.degree-patterns.proof, ring.reduction.everywhere-split.proof-odd-squares]
+    leaves:
+      ring.reduction.monic-lift: One prime with an irreducible remainder, the simplest case of the page.
+      ring.reduction.map-degree: The general form for a map of rings. The page needs the integers and a prime.
+      ring.reduction.prime-degree: The same for a prime element of a domain.
+      ring.reduction.mod-three: A cubic tested modulo $3$, a problem.
+      ring.reduction.test: One prime with an irreducible remainder, for primitive polynomials.
+    leads:
+      polynomials/slopes: And if the prime divides nearly all coefficients?
+      frobenius/what-galois-group-know-modulo-p: If no factor is repeated modulo the prime, the degrees are the lengths of the cycles of a permutation of the roots.
+      polynomials/count-without-finding: How does one find the factors modulo a prime?
+    note: >-
+      The wrong turn is "with enough primes every polynomial can be settled". Draw a row for each prime with the degrees $0$ to $4$ and fill the allowed ones. The columns that are filled in every row remain. For $X^4+1$ the column $2$ stays filled for ever. The polynomial of the opening is irreducible modulo $11$, so one prime would do. For $X^4+8X+12$ no prime does it alone, by a theorem on its group, and the primes $5$ and $17$ do it together. Show with $(2X+1)(X+1)$ modulo $2$ what happens if the prime divides the leading coefficient. The proof that teaches most has one reason for all odd primes: every odd square is one more than a multiple of $8$. The first page then gives that one of $-1$, $2$, $-2$ is always a square. The problem x.ring.factoring.twelve belongs here.
+
+  - id: slopes
+    question: What if a prime divides almost all coefficients?
+    role: spine
+    answer: >-
+      Then the remainder modulo the prime says little, but the powers of the prime in the coefficients still speak. Draw them as heights over the places $0,\dots,n$. Let the constant term not be $0$. If no height lies below the line from the first to the last, and the line meets no whole point between its ends, the polynomial does not factor over the rational numbers.
+    opening: >-
+      $X^4+4$ factors, but $X^3+4$, $X^5+4$ and $X^7+4$ do not. The prime $2$ knows it, although modulo $2$ all of them are only powers of $X$. What does it know?
+    able:
+      - find a prime for which the drawing proves that a polynomial does not factor
+      - write down irreducible polynomials of every degree
+      - prove that the polynomial $X^n-Y^m$ is irreducible over a field exactly if $m$ and $n$ are coprime
+    needs:
+      polynomials/what-content-polynomial-carry: Gauss's lemma for one prime, which this page tilts.
+      polynomials/what-reduction-modulo-prime-prove: What a prime says if it does not divide the leading coefficient.
+      first-rings/wrong-formula: A prime $p$ divides the binomial coefficients between the first and the last in its row.
+    atoms: [ring.factoring.weights, ring.factoring.one-edge, ring.reduction.element, ring.reduction.prime-sum]
+    shows:
+      terms: [ring.content.exponent]
+      proofs: [ring.factoring.weights.proof, ring.factoring.one-edge.proof, ring.reduction.prime-sum.proof]
+    leaves:
+      ring.reduction.eisenstein: The criterion for a prime ideal of any commutative ring.
+      ring.reduction.binomial-prime: $X^n-p$. It is a case of the page.
+      ring.reduction.shift: Replacing $X$ by $X+1$ changes the drawing and does not change whether the polynomial factors. A line.
+      ring.reduction.reverse-irreducible: The coefficients read backwards. The drawing in a mirror.
+      ring.reduction.two-variable: A polynomial in two letters, a problem.
+    leads:
+      polynomials/power-minus-number: For which $n$ and $a$ does $X^n-a$ factor?
+      padic-analysis/where-zeros: The slopes are the sizes of the roots, for a size that counts the powers of a prime.
+    note: >-
+      The wrong turn is "a whole point on the line means a factor". $X^6-4$ and $X^6+4$ have the same drawing, and only the first factors. A whole point only leaves room. $X^6+4$ is irreducible, since the drawing leaves only two cubics, and a real cubic has a root. Prove Eisenstein's criterion for whole numbers first, by reduction, where $gh=aX^n$ forces both constant terms to be divisible by $p$. It says nothing about $X^3+4$. Then let the reader draw the heights and push a line up from below until it touches. Draw also the two factors of $X^4+4$. Each takes half of the line. Write the table of the products $b_ic_j$, first for a flat line, and then tilt it. Call the exponent of $p$ a height and speak of $\mathbb Q$. The general field stays behind a link, and only the exponent of $Y$ is used once more. The sum $1+X+\dots+X^{p-1}$ comes last, as a drawing that says nothing until one moves it. The problem x.ring.factoring.exponential belongs here.
+
+  - id: power-minus-number
+    question: When does a power minus a number factor?
+    role: tangent
+    answer: >-
+      For two reasons that one can see, and for no other. Either $a$ is a $q$th power for a prime $q$ that divides $n$, or $4$ divides $n$ and $a$ is $-4$ times a fourth power. This holds over every field.
+    opening: >-
+      Among the polynomials $X+4$, $X^2+4$, $X^3+4$ and so on, exactly each fourth one factors over the rational numbers. The identity that splits $X^4+4$ splits them all.
+    able:
+      - decide for which $n$ the polynomials $X^n-64$ and $X^n+64$ factor
+      - say where the number $-4$ comes from
+      - prove for an odd prime $q$ that a root of $X^q-a$ is no $q$th power in the field that it generates, if $a$ is none in the given field
+    needs:
+      polynomials/which-roots-belong-together: The identity for the fourth power.
+      kill/adjoin-root: The field that a root generates, with its basis.
+      dimension/how-one-basis-exchanged-for: Bases of vector spaces.
+      determinant/what-map-do-to-volume: The determinant of a product is the product of the determinants.
+    helps:
+      polynomials/slopes: Many cases follow from the drawing alone.
+    atoms: [ring.factoring.capelli]
+    shows:
+      proofs: [ring.factoring.capelli.proof]
+    leads:
+      kummer/which-extensions-made-nth-roots: Which fields come from adjoining an $n$th root?
+      adjoin/how-degrees-multiply: The table of the products of powers at the end of the proof is a general rule about degrees.
+    note: >-
+      The exponent $4$ is settled by the first page, and so is the wrong turn "check that $a$ is not a power". So begin with $X^9-2$ and take the root in two steps, $\beta^3=2$ and then $\alpha^3=\beta$. The new wrong turn is "if $a$ is no power, its root is none in the larger field". But $2i=(1+i)^2$, with $a=-4$. If the square root $\beta$ of $a$ is a square $(x+y\beta)^2$, then $a=-4x^4$, and so $-4$ is found and not guessed. For odd primes the determinant of the multiplication by $\beta$ decides. Say early that the theorem has to be proved for all fields at once, because the proof changes the field. This is the hardest page of the inquiry. The problem x.ring.factoring.sixty-four belongs here, and also the question why $\sqrt[3]4$ is a square in the field that it generates.
+
+  - id: when-two-polynomials-share-root
+    question: Do two polynomials share a root, if nobody can find the roots?
+    role: spine
+    answer: >-
+      Division with remainder tells. It finds the greatest common divisor with the given coefficients, and this does not change in any larger field. For two polynomials with whole coefficients one number, the resultant, says modulo which primes they meet, apart from the primes that divide a leading coefficient.
+    opening: >-
+      Let $r$ be the real number with $r^3=r+1$, about $1.3247$. Then also $r^5=r^4+1$. The equation $X^3=X+1$ has two more roots, which are not real. They satisfy the second equation too, and nobody has to test it.
+    able:
+      - find a common factor without finding a root
+      - show that all roots of an irreducible polynomial satisfy the same equations over the given field
+      - find all primes $p$ for which two given polynomials with leading coefficient $1$ have a common root in some field that contains $\mathbb F_p$
+    needs:
+      kill/adjoin-root: Division with remainder, two polynomials without a common factor have a combination equal to $1$, and every polynomial of positive degree has a root in some larger field.
+      determinant/what-without-division: A matrix times its adjugate is the determinant times the unit matrix.
+    helps:
+      polynomials/what-reduction-modulo-prime-prove: Reducing coefficients modulo a prime.
+    atoms: [ring.poly.monic-gcd, ring.poly.field-independent, ring.splitting.irreducible, ring.splitting.common, ring.roots.resultant, ring.factoring.meeting-primes]
+    shows:
+      proofs: [ring.poly.field-independent.proof, ring.splitting.irreducible.proof, ring.roots.resultant.proof, ring.factoring.meeting-primes.proof]
+    leaves:
+      ring.poly.bezout: The combination that gives $1$. It is contained in the greatest common divisor.
+      ring.poly.gcd-one: Three words for having no common factor. A line.
+      ring.poly.common-factor: Common factors in a larger field. Contained in the page.
+      ring.poly.successive: Repeated division carried out on one pair. A drill.
+      ring.poly.smallest-field: The coefficients of the common divisor lie in the field of the given ones. A sentence.
+    leads:
+      bezout/how-one-count-meeting-point: With polynomials in $Y$ as coefficients the resultant finds the points where two curves meet.
+      separable/what-derivative-detect: What do a polynomial and its derivative have in common?
+    note: >-
+      The wrong turn is "in a larger field the two may get a new common factor". They get new factors, but the equation $uf+vg=1$ stays true wherever one goes. Over the integers there may be another number in the place of $1$. For $X^2+1$ and $X^3-X-1$ it is $5$, and modulo $5$ both have the root $2$. Say why a second method is needed at all: repeated division answers for one field at a time, and the determinant for all primes at once. Show the matrix of $(u,v)\mapsto uf+vg$ once with whole numbers and once modulo $5$, where its rank drops.
+
+  - id: how-repeated-factors-removed
+    question: Can one see that a factor occurs twice without finding it?
+    role: spine
+    answer: >-
+      Yes. Compare the polynomial with its derivative. A factor that occurs twice divides both. In characteristic $0$ the quotient by the greatest common divisor contains each irreducible factor once. Over a finite field some factors can disappear, but then one sees a $p$th power and can take the root.
+    opening: >-
+      For $X^5-X^4-3X^3+X^2+3X+1$ repeated division with remainder, begun with the polynomial and its derivative, finds $X^2-X-1$. So the golden ratio is a double root, and nobody has looked for a root. For whole numbers no fast way to find a square factor is known.
+    able:
+      - make a polynomial free of repeated factors over the rational numbers and over a finite field
+      - find for which $q$ the polynomial $X^3-3X+q$ has a double root
+      - give a field and an irreducible polynomial over it that has a double root in a larger field
+    needs:
+      polynomials/when-two-polynomials-share-root: A common divisor can be found without roots, and does not change in larger fields.
+      first-rings/wrong-formula: In characteristic $p$ the $p$th power of a sum is the sum of the $p$th powers.
+    atoms: [ring.multiple.product, ring.multiple.coprime, ring.multiple.remove, ring.factoring.zero-derivative, ring.multiple.double, ring.roots.discriminant]
+    shows:
+      terms: [ring.multiple.derivative, ring.multiple.simple]
+      proofs: [ring.multiple.coprime.proof, ring.multiple.remove.proof, ring.factoring.zero-derivative.proof, ring.roots.discriminant.proof]
+    leaves:
+      ring.multiple.split-test: One field with all roots is enough. Used in a line.
+      ring.multiple.descent: An irreducible polynomial with derivative $0$ is a polynomial in $X^p$. It belongs with separable extensions.
+      ring.multiple.order: How often a root of an irreducible polynomial is repeated. It belongs with separable extensions.
+      ring.multiple.largest: The largest power of $p$ that can be taken out of all exponents. It belongs there, too.
+      ring.multiple.powers: The $p$th root in a finite field, used in a line.
+      ring.multiple.cubic: $X^3-X^2$ freed from its repeated factor. An example.
+    leads:
+      separable/what-derivative-detect: What happens over fields in which not every element is a $p$th power?
+      real-roots/why-fermat-s-equation-easy: Counting what $f$ and $f'$ have in common proves Fermat's theorem for polynomials.
+      polynomials/count-without-finding: Without repeated factors one can count the factors.
+    note: >-
+      The wrong turn is "only constants have the derivative $0$, so dividing by the common divisor always works". For $X^2+1$ over $\mathbb F_2$ the common divisor is everything, and what remains is $1$. The place where it fails is the factor $m$ in $m(X-a)^{m-1}$. The derivative is defined by its rule here, without limits. The picture is a real graph that touches the axis. State the characteristic in each sentence of this page.
 
   - id: x-itself
     question: Can X itself be a product?
@@ -120,204 +302,24 @@ readings:
     note: >-
       The wrong turn is "one plus one is not one, so compare degrees". It fails at the product of the leading coefficients, $3\cdot4=0$. The second wrong turn is "then all is well if the ring does not split". Modulo $4$ one has $X^2=(X+2)^2$, so factorisation is not unique there. Draw two sheets, modulo $2$ and modulo $3$. On each sheet one of the factors is $X$ and the other is $1$.
 
-  - id: what-reduction-modulo-prime-prove
-    question: What do the remainders of a polynomial say about its factors?
-    role: spine
-    answer: >-
-      If a prime does not divide the leading coefficient, every factor leaves a factor of the same degree modulo the prime. So each prime allows some degrees and forbids others, and several primes together can forbid all. But a prime never proves that a factor exists, and for $X^4+1$ all primes together forbid nothing that matters.
-    opening: >-
-      $X^4+X^3+X+2$ factors modulo $2$, and it factors modulo $3$. And from these two facts it follows that it does not factor over the rational numbers. How?
-    able:
-      - prove irreducibility from the factorisations modulo two primes
-      - say what goes wrong if the prime divides the leading coefficient
-      - show that $X^4+1$ and $X^4-X^2+1$ factor modulo every prime
-    needs:
-      polynomials/what-content-polynomial-carry: A rational factor can be taken with whole coefficients.
-      polynomials/which-roots-belong-together: The two ways in which $X^4+1$ can factor.
-      kill/adjoin-root: The remainders modulo an irreducible polynomial form a field.
-    helps:
-      first-rings/wrong-formula: In characteristic $p$ the $p$th power of a sum is the sum of the $p$th powers.
-    atoms: [ring.factoring.degree-patterns, ring.reduction.monic-lift, ring.reduction.everywhere-split]
-    shows:
-      proofs: [ring.factoring.degree-patterns.proof, ring.reduction.everywhere-split.proof-odd-squares]
-      refutes: [ring.reduction.converse]
-    leaves:
-      ring.reduction.map-degree: The general form for a map of rings. The page needs the integers and a prime.
-      ring.reduction.prime-degree: The same for a prime element of a domain.
-      ring.reduction.mod-three: A cubic tested modulo $3$, a problem.
-      ring.reduction.test: Reduction to a ring in which one can factor, said in the answer.
-    leads:
-      polynomials/slopes: And if the prime divides nearly all coefficients?
-      frobenius/what-galois-group-know-modulo-p: The degrees modulo a prime are the lengths of the cycles of a permutation of the roots.
-      polynomials/count-without-finding: How does one find the factors modulo a prime?
-    note: >-
-      The wrong turn is "with enough primes every polynomial can be settled". Draw a row for each prime with the degrees $0$ to $4$ and fill the allowed ones. The columns that are filled in every row remain. For $X^4+1$ the column $2$ stays filled for ever. The proof that teaches most has one reason for all odd primes: every odd square is one more than a multiple of $8$. The other proof, with one of $-1,2,-2$ a square, follows from the first page. The problem x.ring.factoring.twelve belongs here.
-
-  - id: slopes
-    question: What if a prime divides almost all coefficients?
-    role: spine
-    answer: >-
-      Then the remainder modulo the prime says little, but the powers of the prime in the coefficients still speak. Draw them as heights over the places $0,\dots,n$. If no height lies below the line from the first to the last, and the line meets no whole point on its way, the polynomial does not factor over the rational numbers.
-    opening: >-
-      $X^4+4$ factors. But $X^3+4$, $X^5+4$ and $X^7+4$ do not, and one can see it without any calculation from a line that descends by $2$.
-    able:
-      - find a prime for which the drawing proves that a polynomial does not factor
-      - write down irreducible polynomials of every degree
-      - prove that the curve $X^n=Y^m$ is in one piece exactly if $m$ and $n$ are coprime
-    needs:
-      polynomials/what-content-polynomial-carry: The first coefficients not divisible by a prime meet in one cell.
-      polynomials/what-reduction-modulo-prime-prove: What a prime says if it does not divide too much.
-    atoms: [ring.factoring.weights, ring.factoring.one-edge, ring.reduction.element, ring.reduction.prime-sum]
-    shows:
-      proofs: [ring.factoring.weights.proof, ring.factoring.one-edge.proof, ring.reduction.prime-sum.proof]
-    leaves:
-      ring.reduction.eisenstein: The criterion for a prime ideal of any commutative ring.
-      ring.reduction.binomial-prime: $X^n-p$. It is a case of the page.
-      ring.reduction.shift: Replacing $X$ by $X+1$ changes nothing. A line.
-      ring.reduction.reverse-irreducible: The coefficients read backwards. The drawing in a mirror.
-      ring.reduction.two-variable: A polynomial in two letters, a problem.
-    leads:
-      polynomials/power-minus-number: For which $n$ and $a$ does $X^n-a$ factor?
-      completion/what-power-series-look-like: The slopes are the sizes of the roots, for a size that counts the powers of a prime.
-    note: >-
-      The wrong turn is "a whole point on the line means a factor". $X^6-4$ and $X^6+4$ have the same drawing, and only the first factors. A whole point only leaves room. Let the reader draw before any formula is written: points over $0,\dots,n$ and a line pushed up from below until it touches. Prove Eisenstein's criterion first by reduction, where $gh=aX^n$ forces both constant terms to be divisible by $p$, and tilt afterwards. The proof that teaches most is ring.factoring.one-edge, because the least weight is reached at both ends of each factor. The problem x.ring.factoring.exponential belongs here.
-
-  - id: power-minus-number
-    question: When does a power minus a number factor?
-    role: tangent
-    answer: >-
-      For two reasons that one can see, and for no other. Either $a$ is a $q$th power for a prime $q$ that divides $n$, or $4$ divides $n$ and $a$ is $-4$ times a fourth power. This holds over every field.
-    opening: >-
-      Among the polynomials $X+4$, $X^2+4$, $X^3+4$ and so on, exactly each fourth one factors over the rational numbers. The identity that splits $X^4+4$ splits them all.
-    able:
-      - decide for which $n$ the polynomials $X^n-64$ and $X^n+64$ factor
-      - say where the number $-4$ comes from
-      - prove that a root is no power in the field that it generates
-    needs:
-      polynomials/which-roots-belong-together: The identity for the fourth power.
-      kill/adjoin-root: The field that a root generates, with its basis.
-      dimension/what-equal-dimension-buy: Dimensions of vector spaces.
-    helps:
-      determinant/why-there-only-one-alternating: The determinant of a product is the product of the determinants.
-      polynomials/slopes: Many cases follow from the drawing alone.
-    atoms: [ring.factoring.capelli, fld.tower.degree]
-    shows:
-      proofs: [ring.factoring.capelli.proof]
-    leads:
-      kummer/which-extensions-made-nth-roots: Which fields come from adjoining an $n$th root?
-      adjoin/how-degrees-multiply: The degrees of two steps are multiplied. The page uses it, with its short proof.
-    note: >-
-      The wrong turn is "check that $a$ is not a power". Over the rational numbers $-4$ is not a power with an exponent greater than $1$ that divides $4$, and $X^4+4$ factors all the same. The reason appears in one line. If the square root $\beta$ of $a$ is a square $(x+y\beta)^2$ in the new field, then $a=-4x^4$. For odd primes the determinant of the multiplication by $\beta$ decides. The proof is longer than the others, so write the case $n=4$ first. The problem x.ring.factoring.sixty-four belongs here.
-
-  - id: how-integer-polynomial-factored-by
-    question: Can the values at a few whole numbers decide?
-    role: spine
-    answer: >-
-      Yes. The value of a factor divides the value of the polynomial, and few values determine a factor, so a finite search decides. Often much less is enough. More than $2n$ prime values prove that a polynomial of degree $n$ is irreducible, and one prime value does it if all roots are far away from the place.
-    opening: >-
-      Take any prime number with at least two digits, say $2027$, and read the digits as coefficients, $2X^3+2X+7$. It does not factor over the integers, whichever prime you took.
-    able:
-      - prove that $X^2+X+41$ is irreducible from five values
-      - carry out the finite search for a polynomial of degree four
-      - say why a prime value alone proves nothing, and why the digits of a prime do
-    needs:
-      polynomial-choices/when-do-values-decide: A polynomial of degree at most $d$ is determined by $d+1$ values.
-      polynomials/what-content-polynomial-carry: It is enough to look for factors with whole coefficients.
-    helps:
-      polynomials/which-roots-belong-together: A factor is a set of roots.
-    atoms: [ring.reduction.divisor-values, ring.reduction.kronecker, ring.factoring.prime-values, ring.factoring.prime-digits]
-    shows:
-      proofs: [ring.reduction.divisor-values.proof, ring.factoring.prime-values.proof, ring.factoring.prime-digits.proof]
-      refutes: [ring.factoring.false-one-prime]
-    leaves:
-      ring.reduction.small-factor: Of two factors one has at most half the degree. A line.
-      ring.interpolation.lagrange: The formula for the polynomial with given values. Used in an example.
-    leads:
-      primes-first/which-classes-contain-infinitely-many: Does an irreducible polynomial have infinitely many prime values? For $X^2+1$ nobody knows.
-      polynomials/when-two-polynomials-share-root: What can be decided about two polynomials without finding a root?
-    note: >-
-      The wrong turn is "a prime value cannot come from a product". $(X-1)(X-5)$ has the values $5,-3,-3,5$ at $0,2,4,6$. A factor may be $\pm1$ just there, and the question becomes how often this can happen. The picture is the complex plane with the left half, a disc of radius less than $4$ and the number $10$ far outside. Say that the finite search is hopeless for large degrees. The problem x.ring.factoring.values belongs here.
-
-  - id: when-two-polynomials-share-root
-    question: Do two polynomials share a root, if nobody can find the roots?
-    role: spine
-    answer: >-
-      Division with remainder tells. It finds the greatest common divisor with the given coefficients, and this does not change in any larger field. For two polynomials with whole coefficients one number, the resultant, says modulo which primes they meet.
-    opening: >-
-      Let $r$ be the real number with $r^3=r+1$, about $1.3247$. Then also $r^5=r^4+1$. The equation $X^3=X+1$ has two more roots, which are not real. They satisfy the second equation too, and nobody has to test it.
-    able:
-      - find a common factor without finding a root
-      - show that all roots of an irreducible polynomial satisfy the same equations over the given field
-      - find all primes modulo which two given polynomials have a common root
-    needs:
-      unique-factorisation/how-division-with-remainder-make: The greatest common divisor is a combination of the two polynomials.
-      kill/adjoin-root: Every polynomial of positive degree has a root in some larger field.
-      determinant/what-without-division: A matrix times its adjugate is the determinant times the unit matrix.
-    helps:
-      polynomials/what-reduction-modulo-prime-prove: Reducing coefficients modulo a prime.
-    atoms: [ring.poly.monic-gcd, ring.poly.field-independent, ring.splitting.irreducible, ring.splitting.common, ring.roots.resultant, ring.factoring.meeting-primes]
-    shows:
-      proofs: [ring.poly.field-independent.proof, ring.splitting.irreducible.proof, ring.roots.resultant.proof, ring.factoring.meeting-primes.proof]
-    leaves:
-      ring.poly.bezout: The combination that gives $1$. It is contained in the greatest common divisor.
-      ring.poly.gcd-one: Three words for having no common factor. A line.
-      ring.poly.common-factor: Common factors in a larger field. Contained in the page.
-      ring.poly.successive: The greatest common divisor of several polynomials, one after the other.
-      ring.poly.smallest-field: The coefficients of the common divisor lie in the field of the given ones. A sentence.
-    leads:
-      bezout/how-one-count-meeting-point: With polynomials in $Y$ as coefficients the resultant finds the points where two curves meet.
-      separable/what-derivative-detect: What do a polynomial and its derivative have in common?
-    note: >-
-      The wrong turn is "in a larger field the two may get a new common factor". They get new factors, but the equation $uf+vg=1$ stays true wherever one goes. Over the integers there may be another number in the place of $1$. For $X^2+1$ and $X^3-X-1$ it is $5$, and modulo $5$ both have the root $2$. Show the matrix of $(u,v)\mapsto uf+vg$ once with whole numbers and once modulo $5$, where its rank drops.
-
-  - id: how-repeated-factors-removed
-    question: Can one see that a factor occurs twice without finding it?
-    role: spine
-    answer: >-
-      Yes. Compare the polynomial with its derivative. A factor that occurs twice divides both. In characteristic $0$ the quotient by the greatest common divisor contains each irreducible factor once. Over a finite field some factors can disappear, but then one sees a $p$th power and can take the root.
-    opening: >-
-      For $X^5-X^4-3X^3+X^2+3X+1$ division with remainder by the derivative finds $X^2-X-1$. So the golden ratio is a double root, and nobody has looked for a root. For whole numbers no fast way to find a square factor is known.
-    able:
-      - make a polynomial free of repeated factors over the rational numbers and over a finite field
-      - find for which $q$ the polynomial $X^3-3X+q$ has a double root
-      - give a field in which an irreducible polynomial has a double root
-    needs:
-      polynomials/when-two-polynomials-share-root: A common divisor can be found without roots, and does not change in larger fields.
-      first-rings/wrong-formula: In characteristic $p$ the $p$th power of a sum is the sum of the $p$th powers.
-    atoms: [ring.multiple.product, ring.multiple.coprime, ring.multiple.remove, ring.factoring.zero-derivative, ring.multiple.double, ring.roots.discriminant]
-    shows:
-      terms: [ring.multiple.derivative, ring.multiple.simple]
-      proofs: [ring.multiple.coprime.proof, ring.multiple.remove.proof, ring.factoring.zero-derivative.proof, ring.roots.discriminant.proof]
-    leaves:
-      ring.multiple.split-test: One field with all roots is enough. Used in a line.
-      ring.multiple.descent: Which polynomials have derivative $0$, over any field of characteristic $p$. It belongs with separable extensions.
-      ring.multiple.order: The order of a root. Contained in the proof.
-      ring.multiple.largest: The largest separable factor.
-      ring.multiple.powers: The $p$th root in a finite field, used in a line.
-      ring.multiple.cubic: The discriminant of a cubic, an example of the general one.
-    leads:
-      separable/what-derivative-detect: What happens over fields in which not every element is a $p$th power?
-      real-roots/why-fermat-s-equation-easy: Counting what $f$ and $f'$ have in common proves Fermat's theorem for polynomials.
-      polynomials/count-without-finding: Without repeated factors one can count the factors.
-    note: >-
-      The wrong turn is "only constants have the derivative $0$, so dividing by the common divisor always works". For $X^2+1$ over $\mathbb F_2$ the common divisor is everything, and what remains is $1$. The place where it fails is the factor $m$ in $m(X-a)^{m-1}$. The picture is a real graph that touches the axis. State the characteristic in each sentence of this page.
-
   - id: count-without-finding
     question: Can one count the factors modulo a prime before finding any?
     role: spine
     answer: >-
       Yes, if no factor is repeated. The remainders modulo $f$ form a vector space, and those with $a^p=a$ form a subspace whose dimension is the number of irreducible factors. An element of it that is not constant splits $f$. For $X^n-1$ one only has to count the orbits of a multiplication.
     opening: >-
-      Neither $X^5+X^2+1$ nor $X^5+X+1$ has a root modulo $2$. One of them is irreducible and the other is a product, and five linear equations tell which.
+      Neither $X^5+X^2+1$ nor $X^5+X+1$ has a root modulo $2$. One of them is irreducible and the other is a product. Five linear equations with five unknowns tell which, and for degree $50$ there are only fifty.
     able:
-      - decide by the rank of a matrix whether a polynomial over a small finite field is irreducible
+      - decide by the derivative and by the rank of a matrix whether a polynomial over $\mathbb F_p$ is irreducible
       - split a polynomial with an element that satisfies $a^p=a$
-      - count the irreducible factors of $X^n-1$ over a finite field
+      - find the number and the degrees of the irreducible factors of $X^n-1$ over $\mathbb F_p$
     needs:
       polynomials/how-repeated-factors-removed: How to get rid of repeated factors, and why $X^n-1$ has none if $p$ does not divide $n$.
       split-ring/many-ideals: Coprime factors make the ring of remainders a product.
       dimension/what-equal-dimension-buy: The dimension of the solutions of linear equations.
       kill/adjoin-root: The remainders modulo an irreducible polynomial form a field.
+      first-rings/wrong-formula: In characteristic $p$ the $p$th power of a sum is the sum of the $p$th powers.
+      polynomial-choices/when-do-values-decide: The equation $a^p=a$ has at most $p$ solutions in a field.
     helps:
       polynomials/what-reduction-modulo-prime-prove: Factorisations modulo several primes are what one needs there.
     atoms: [ring.crt.family-product, ring.factoring.count, ring.factoring.roots-of-unity]
@@ -325,18 +327,18 @@ readings:
       proofs: [ring.factoring.count.proof, ring.factoring.roots-of-unity.proof]
     leads:
       finite-fields/what-orbits-frobenius-count: What else do the orbits of the $q$th power count?
-      completion/when-factorisation-lift: From a factorisation modulo $p$ one gets one modulo every power of $p$.
-      dimension-subgroups/how-code-correct-error: The two factors of degree $11$ of $X^{23}-1$ modulo $2$ give a famous code.
+      completion/when-factorisation-lift: From a factorisation into coprime factors modulo $p$ one gets one modulo every power of $p$. This is how factors over the integers are found in practice.
+      dimension-subgroups/how-code-correct-error: The multiples of $X^3+X+1$ among the remainders modulo $X^7-1$ form a code that corrects one error.
     note: >-
-      The wrong turn is "$a^p=a$ holds for all $a$, by Fermat". It holds for the remainders modulo $p$. In a larger field the equation still has only $p$ solutions, and this is what counts. Draw the ring as boxes of different sizes with the same small line in each. Work through both polynomials of the opening. For $X^7-1$ modulo $2$ let the reader follow $1,2,4$ and $3,6,5$ with a finger before the theorem is stated. The problem x.ring.factoring.one-piece belongs here, and it ends at an open question.
+      The wrong turn is "$a^p=a$ holds for all $a$, by Fermat". It holds for the remainders modulo $p$. In a larger field the equation still has only $p$ solutions, and this is what counts. Write the page for $\mathbb F_p$ and leave larger finite fields to the atom. Say that for degree five one trial division would do, and that trials grow fast with the degree. Draw the ring as boxes of different sizes with the same small line in each. Work through both polynomials of the opening, and look at the derivative first, since $X^2$ modulo $2$ would be counted as one factor. For $X^7-1$ modulo $2$ let the reader follow $1,2,4$ and $3,6,5$ with a finger before the theorem is stated. The problem x.ring.factoring.one-piece belongs here, and it ends at an open question.
 
   - id: which-values-determine-polynomial
     question: How does one check a factorisation in many variables without multiplying out?
     role: tangent
     answer: >-
-      One puts in random numbers. A polynomial of total degree $d$ that is not $0$ has at most $d|S|^{n-1}$ zeros in a grid $S^n$. So an error stays hidden with probability at most $d/|S|$. If $S$ is infinite and a polynomial vanishes on all of $S^n$, it is $0$.
+      One puts in random numbers. Over a field a polynomial of total degree $d$ that is not $0$ has at most $d|S|^{n-1}$ zeros in a grid $S^n$. So an error stays hidden with probability at most $d/|S|$. If $S$ is infinite and a polynomial vanishes on all of $S^n$, it is $0$.
     opening: >-
-      Somebody claims that $F=GH$, for polynomials in three variables with thousands of terms and total degree at most $100$. Choose three random whole numbers from $1$ to $10000$ and calculate once. If the claim is false, this shows it with probability at least $0.99$.
+      Somebody claims that $F=GH$, for polynomials in three variables with rational coefficients, given by long formulas full of brackets. $F$ and $GH$ have total degree at most $100$. Choose three independent random whole numbers from $1$ to $10000$ and calculate once. If the claim is false, this shows it with probability at least $0.99$.
     able:
       - bound the probability that a false identity passes a random test
       - prove an identity between polynomials from its values on an infinite grid
@@ -351,10 +353,10 @@ readings:
       refutes: [ring.poly.false-infinite]
     leaves:
       ring.interpolation.unique: The case of one variable, known from the page on polynomials as choices.
-      ring.interpolation.value: Calculating a value from given values, a problem.
+      ring.interpolation.value: A value is the remainder of a division. Known.
       ring.poly.too-many: Too many roots in one variable. Known.
       ring.poly.subfield: Values in a small field, for a polynomial with coefficients in a larger one. A problem.
     leads:
-      coins-help/how-can-one-test-with: Is chance necessary here? Nobody knows a fast method without it.
+      coins-help/how-can-one-test-with: Is chance necessary here? For polynomials given by formulas nobody knows a fast method without it.
     note: >-
-      The wrong turn is "infinitely many zeros are enough, as in one variable". $XY$ vanishes on two lines. What is needed is a grid. Over $\mathbb F_p$ even all points are not enough, as $X^p-X$ shows. The proof goes one variable at a time and is short. End with a use inside mathematics: $\det(AB)=\det A\det B$ holds over every commutative ring if it holds for whole numbers, because it is one identity between polynomials with whole coefficients.
+      The wrong turn is "infinitely many zeros are enough, as in one variable". $XY$ vanishes on two lines. What is needed is a grid. Over $\mathbb F_p$ even all points are not enough, as $X^p-X$ shows. The proof goes one variable at a time and is short. End with a use inside mathematics: $\det(AB)=\det A\det B$ holds over every commutative ring if it holds for matrices of whole numbers, because it is one identity between polynomials with whole coefficients.

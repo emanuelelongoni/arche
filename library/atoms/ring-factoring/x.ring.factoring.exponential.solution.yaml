@@ -2,21 +2,23 @@ id: x.ring.factoring.exponential.solution
 kind: solution
 cluster: ring-factoring
 status: draft
-title: The digits of a number below a prime power
-gist: Legendre's formula turns the condition on the line into the remark that the sum of the digits of a positive
-  number is at least one.
+title: Count multiples without rounding down
+gist: The number of multiples of a power of p up to i is at most i divided by that power, and this is exactly the
+  condition on the line.
 body: |-
   *Answer*
 
-  Both follow from the criterion with the exponent $v$ of $p$. The slope is $\frac mn$ with $m=\frac{p^k-1}{p-1}$, and it is enough to know that the digit sum of $i$ is at least $1$ for $i\ge1$.
+  Both follow from the criterion with the exponent $v$ of $p$. The slope is $\frac mn$ with $m=1+p+\cdots+p^{k-1}$.
 
   *The argument*
 
   Part (a) is the case $k=1$ of (b).
 
-  *Step 1.* Let $n=p^k$. The coefficients are $a_i=\frac1{i!}$, so $v(a_0)=0$ and $v(a_n)=-v(n!)$, and $m=v(n!)$. The digits of $n$ in base $p$ have the sum $1$. By [[nt.primes.legendre]] $m=\frac{p^k-1}{p-1}=1+p+\cdots+p^{k-1}$. This number is not divisible by $p$, so $m$ and $n$ have no common divisor greater than $1$.
+  *Step 1.* Let $n=p^k$. By [[nt.primes.legendre]] (a) $v(i!)=\sum_{j\ge1}\lfloor i/p^j\rfloor$. The coefficients are $a_i=\frac1{i!}$, so $v(a_0)=0$ and $v(a_n)=-v(n!)$. So $m=v(n!)=p^{k-1}+\cdots+p+1$. This number is not divisible by $p$, so $m$ and $n$ have no common divisor greater than $1$.
 
-  *Step 2.* The condition $v(a_i)\ge v(a_n)+\frac{m(n-i)}n$ says $-v(i!)\ge-m+m-\frac{mi}n$, that is, $v(i!)\le\frac{mi}n$. For $i=0$ both sides are $0$. For $1\le i\le n$ let $s(i)$ be the sum of the digits of $i$ in base $p$. Multiply by $p-1$. The left side becomes $i-s(i)$ by [[nt.primes.legendre]], and the right side $i\cdot\frac{p^k-1}{p^k}=i-\frac i{p^k}$. As $s(i)\ge1\ge\frac i{p^k}$, the condition holds, and $E_n$ is irreducible by [[ring.factoring.one-edge]]. $\blacksquare$
+  *Step 2.* The condition $v(a_i)\ge v(a_n)+\frac{m(n-i)}n$ says $-v(i!)\ge-\frac{mi}n$, that is, $v(i!)\le\frac{mi}n$. For $0\le i\le n$ the terms with $j>k$ are $0$, since $p^j>n\ge i$. So
+  $$v(i!)=\sum_{j=1}^k\Bigl\lfloor\frac i{p^j}\Bigr\rfloor\le i\sum_{j=1}^k\frac1{p^j}=\frac{i\,(p^{k-1}+\cdots+1)}{p^k}=\frac{mi}n.$$
+  So the condition holds, and $E_n$ is irreducible by [[ring.factoring.one-edge]]. $\blacksquare$
 
   *Remark.* Schur proved that $E_n$ is irreducible for every $n\ge1$.
 source:
@@ -30,7 +32,7 @@ requires:
   reason: The criterion with the line.
 - atom: nt.primes.legendre
   capability: apply
-  reason: The exponent of a prime in a factorial is given by the sum of the digits.
+  reason: The exponent of a prime in a factorial is found by counting multiples.
 parts:
 - id: answer
   title: Answer
@@ -41,7 +43,7 @@ steps:
   output: Let $n=p^k$.
   title: The slope
 - id: s2
-  output: The condition $v(a_i)\ge v(a_n)+\frac{m(n-i)}n$ says $-v(i!)\ge-m+m-\frac{mi}n$, that is, $v(i!)\le\frac{mi}n$.
+  output: The condition $v(a_i)\ge v(a_n)+\frac{m(n-i)}n$ says $-v(i!)\ge-\frac{mi}n$, that is, $v(i!)\le\frac{mi}n$.
   title: No point below the line
   after:
   - s1

@@ -12,7 +12,7 @@ body: |-
 
   (a) If $p$ is a prime, $p\nmid a_n$, $p\mid a_i$ for $i<n$ and $p^2\nmid a_0$ for whole numbers $a_i$, then $f$ is irreducible in $\mathbb Q[X]$. This is Eisenstein's criterion.
 
-  (b) If $c\in K$ and $v(c)$ is prime to $n$, then $X^n+c$ is irreducible in $K[X]$. For example $X^n+4$ is irreducible in $\mathbb Q[X]$ for all odd $n$.
+  (b) If $c\ne0$ in $K$ and $v(c)$ is prime to $n$, then $X^n+c$ is irreducible in $K[X]$. For example $X^n+4$ is irreducible in $\mathbb Q[X]$ for all odd $n$.
 
   (c) Let $k$ be a field and $m,n\ge1$. The polynomial $X^n-Y^m$ is irreducible in $k[X,Y]$ if and only if $m$ and $n$ have no common divisor greater than $1$.
 source:
@@ -24,9 +24,9 @@ requires:
   capability: read
   reason: Valuations with whole values and weights are explained there.
 relations:
-- relation: generalises
+- relation: illuminates
   target: ring.reduction.element
-  reason: Eisenstein's criterion is the case of a line that descends by one.
-- relation: specialises
+  reason: For whole numbers and a prime, Eisenstein's criterion is the case of a line that descends by one.
+- relation: illuminates
   target: nt.padic-analysis.newton-polygon
-  reason: There each edge of the polygon belongs to roots of one size.
+  reason: Over a larger field in which the polynomial splits, one edge means that all roots have the same size.

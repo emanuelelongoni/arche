@@ -12,7 +12,13 @@ body: |-
 
   *Step 2.* The number of irreducible factors is the number of orbits. Let $x$ be the class of $X$ in $A=F[X]/(f)$. The elements $x^i$ with $i\in\mathbb Z/n$ form a basis of $A$, since $x^n=1$. By [[ring.factoring.count]] (a) the map $a\mapsto a^q$ is linear, so it sends $\sum c_ix^i$ to $\sum c_ix^{qi}$. As $q$ is prime to $n$, $i\mapsto qi$ is a permutation. So $\sum c_ix^i$ is fixed exactly if $c_{qi}=c_i$ for all $i$, that is, if the coefficients are constant on each orbit. Hence the dimension of the space of fixed elements is the number of orbits, and [[ring.factoring.count]] gives the claim.
 
-  *Step 3.* The formula holds. For $d\mid n$ the elements $i\in\mathbb Z/n$ of additive order $d$ are the multiples $j\frac nd$ with $j\in(\mathbb Z/d)^\times$, and there are $\varphi(d)$ of them. The permutation acts on them as multiplication of $j$ by $q$, so each orbit has $\operatorname{ord}_d(q)$ elements. $\blacksquare$
+  *Step 3.* For each $d\mid n$ there are $\frac{\varphi(d)}{\operatorname{ord}_d(q)}$ orbits whose elements have the additive order $d$ in $\mathbb Z/n$, and each has $\operatorname{ord}_d(q)$ elements. The elements of additive order $d$ are the $j\frac nd$ with $j$ prime to $d$, and $j$ matters modulo $d$. There are $\varphi(d)$ of them. The permutation multiplies $j$ by $q$, and $q^kj=j$ modulo $d$ exactly if $d$ divides $q^k-1$. The sum over $d$ is the formula in (a).
+
+  *Step 4.* Let $g$ be an irreducible factor of $X^n-1$ of degree $m$, and let $d\ge1$ be the least number for which $g$ divides $X^d-1$. Then $d\mid n$ and $m=\operatorname{ord}_d(q)$. Let $x$ be the class of $X$ in the field $E=F[X]/(g)$ [[ring.splitting.quotient]], which has $q^m$ elements. Then $x^i=1$ exactly if $g$ divides $X^i-1$, so $d$ is the order of $x$, and $d\mid n$. Put $k=\operatorname{ord}_d(q)$. The elements $x,x^q,\dots,x^{q^{k-1}}$ are different. They are roots of $g$ in $E$, because $g(y^q)=g(y)^q$ for all $y\in E$, as raising to the power $q$ respects sums and products [[ring.characteristic.additive-power]] and fixes the coefficients [[fld.finite.quoted-power-identity]]. So $m\ge k$ by [[ring.poly.root-bound]]. On the other hand $x^{q^k}=x$. The elements $y\in E$ with $y^{q^k}=y$ are closed under sums and products and contain $F$ and $x$, so they are all of $E$. By [[ring.poly.root-bound]] $q^m\le q^k$, and $m\le k$.
+
+  *Step 5.* For $d\mid n$ let $a_d$ be the number of irreducible factors for which $d$ is the least number in the fourth step. Then $a_d=\frac{\varphi(d)}{\operatorname{ord}_d(q)}$. The irreducible factors of $X^d-1$ are those of $X^n-1$ whose least number $e$ divides $d$. So the first three steps, for $d$ in the place of $n$, give
+  $$\sum_{e\mid d}a_e=\sum_{e\mid d}\frac{\varphi(e)}{\operatorname{ord}_e(q)}$$
+  for every $d\mid n$. By induction on $d$ the terms with $e<d$ agree, so the terms for $d$ agree, too. With the third and the fourth step this is (b). $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -25,6 +31,18 @@ requires:
 - atom: ring.multiple.product
   capability: apply
   reason: A repeated factor divides the derivative.
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: Remainders modulo an irreducible polynomial form a field.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: Raising to a power of the characteristic respects sums.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: A polynomial has at most as many roots as its degree.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Every element of F is its own q-th power.
 parts:
 - id: argument
   title: The argument
@@ -38,8 +56,21 @@ steps:
   after:
   - s1
 - id: s3
-  output: The formula holds.
-  title: The number of orbits
+  output: For each $d\mid n$ there are $\frac{\varphi(d)}{\operatorname{ord}_d(q)}$ orbits whose elements have the
+    additive order $d$ in $\mathbb Z/n$, and each has $\operatorname{ord}_d(q)$ elements.
+  title: The sizes of the orbits
+- id: s4
+  output: Let $g$ be an irreducible factor of $X^n-1$ of degree $m$, and let $d\ge1$ be the least number for which
+    $g$ divides $X^d-1$.
+  title: The degree of a factor
+- id: s5
+  output: For $d\mid n$ let $a_d$ be the number of irreducible factors for which $d$ is the least number in the
+    fourth step.
+  title: How many factors of each kind
+  after:
+  - s2
+  - s3
+  - s4
 hypotheses:
 - hypothesis: $n$ is prime to $q$.
   used_in:

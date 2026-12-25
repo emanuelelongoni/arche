@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* $X^4+1$ is irreducible in $\mathbb Z[X]$. By [[ring.factoring.quartic]] it does not factor over $\mathbb Q$, and as its leading coefficient is $1$, it has no constant factor other than $\pm1$.
 
-  *Step 2.* Let $p$ be odd and let $g$ be an irreducible factor of $X^4+1$ in $\mathbb F_p[X]$, of degree $d$. Then $d\le2$. The ring $E=\mathbb F_p[X]/(g)$ is a field [[ring.splitting.quotient]] with $p^d$ elements. Let $x$ be the class of $X$. Then $x^4=-1$ and $x^8=1$. As $p$ is odd, $p^2-1=(p-1)(p+1)$ is a product of two consecutive even numbers, so $8$ divides it, and $x^{p^2}=x$. The elements $a\in E$ with $a^{p^2}=a$ are closed under products, and under sums by [[ring.characteristic.additive-power]]. The $p$ elements of $\mathbb F_p$ are among them, since $c^p=c$ there, and so is $x$. As every element of $E$ is a sum of products of these, $a^{p^2}=a$ for all $a\in E$. By [[ring.poly.root-bound]] $E$ has at most $p^2$ elements, and $d\le2$.
+  *Step 2.* Let $p$ be odd and let $g$ be an irreducible factor of $X^4+1$ in $\mathbb F_p[X]$, of degree $d$. Then $d\le2$. The ring $E=\mathbb F_p[X]/(g)$ is a field [[ring.splitting.quotient]]. It has $p^d$ elements, one for each remainder of degree less than $d$ [[ring.poly.division]]. Let $x$ be the class of $X$. Then $x^4=-1$ and $x^8=1$. As $p$ is odd, $p^2-1=(p-1)(p+1)$ is a product of two consecutive even numbers, so $8$ divides it, and $x^{p^2}=x$. The elements $a\in E$ with $a^{p^2}=a$ are closed under products, and under sums by [[ring.characteristic.additive-power]]. The $p$ elements of $\mathbb F_p$ are among them [[fld.finite.quoted-power-identity]], and so is $x$. As every element of $E$ is a sum of products of these, $a^{p^2}=a$ for all $a\in E$. By [[ring.poly.root-bound]] $E$ has at most $p^2$ elements, and $d\le2$.
 
   *Step 3.* For odd $p$ the irreducible factors have the degrees $1$ or $2$ and the sum of the degrees is $4$. So they can be grouped into two factors of degree $2$. By [[ring.factoring.quartic]] one of $-1$, $2$, $-2$ is then a square in $\mathbb F_p$. For $p=2$ we have $X^4+1=(X^2+1)^2$. $\blacksquare$
 source:
@@ -34,6 +34,12 @@ requires:
 - atom: ring.poly.root-bound
   capability: apply
   reason: A polynomial has at most as many roots as its degree.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Every remainder modulo p is its own p-th power.
+- atom: ring.poly.division
+  capability: apply
+  reason: Remainders modulo a polynomial of degree d have d coefficients.
 parts:
 - id: idea
   title: The idea

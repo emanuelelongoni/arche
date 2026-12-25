@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the form of cases.yaml and harder.yaml: the exercises exist, ids are unique, each fault is quoted from its answer."""
+"""Checks the form of cases.yaml, harder.yaml and slips.yaml: the exercises exist, ids are unique, each fault is quoted from its answer."""
 import pathlib, re, sys
 from collections import Counter
 
@@ -23,7 +23,7 @@ def exists(exercise: str) -> bool:
 def main() -> int:
     bad, seen, labels = [], set(), Counter()
     first = yaml.safe_load((HERE / "cases.yaml").read_text())
-    cases = first + yaml.safe_load((HERE / "harder.yaml").read_text())
+    cases = first + yaml.safe_load((HERE / "harder.yaml").read_text()) + yaml.safe_load((HERE / "slips.yaml").read_text())
     rubrics = {}
     for f in sorted((ROOT / "library/rubrics").glob("*.yaml")):
         rubrics.update(yaml.safe_load(f.read_text()))
@@ -37,13 +37,16 @@ def main() -> int:
             bad.append(f"{c['exercise']}: no such exercise")
         # The harder answers are to exercises without a rubric, on purpose: most exercises have none.
         if (c["exercise"] in rubrics) != (c in first):
-            bad.append(f"{c['exercise']}: cases.yaml needs a rubric, harder.yaml must have none")
+            bad.append(f"{c['exercise']}: cases.yaml needs a rubric, the others must have none")
         for a in c["answers"]:
             labels[a["label"]] += 1
             if a["id"] in seen:
                 bad.append(f"{a['id']}: twice")
             seen.add(a["id"])
             fault = a.get("fault")
+            for s in a.get("slips", []):
+                if a["text"].count(s) != 1:
+                    bad.append(f"{a['id']}: the slip “{s}” is not in the answer exactly once")
             if a["label"] not in ("sound", "gap", "error") or (a["label"] == "sound") != (fault is None):
                 bad.append(f"{a['id']}: label and fault do not agree")
             if fault and ("quote" in fault) == ("missing" in fault):

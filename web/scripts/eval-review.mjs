@@ -1,7 +1,7 @@
 // Runs the reviewer on the answers with known faults in docs/proposals/ai-review.
 //   node scripts/eval-review.mjs                      says what would be sent and what it may cost; asks no model
 //   node scripts/eval-review.mjs --go                 asks Claude, with ANTHROPIC_API_KEY or the sign-in of `ant auth login`
-//     --set cases|harder|all  --only <exercise or answer>  --runs 3
+//     --set cases|harder|slips|all  --only <exercise or answer>  --runs 3
 //     --model claude-haiku-5-5  --effort low|medium|high  --repair  --context
 //     --most 5 (dollars: nothing new is asked once that is spent)
 //   node scripts/eval-review.mjs --compare --go       the ways of asking in WAYS, one after the other, two runs each, stops at $30
@@ -12,7 +12,7 @@ import { parseArgs } from "node:util";
 import { parse } from "yaml";
 import { exercise } from "../lib/review/exercise.ts";
 import { askFor, judge, MODEL } from "../lib/review/judge.ts";
-import { compared, countOf, foundBy, PRICES, report } from "../lib/review/measure.ts";
+import { compared, countOf, dollars, foundBy, PRICES, report, slipsIn } from "../lib/review/measure.ts";
 
 const web = path.join(import.meta.dirname, "..");
 process.chdir(web);
@@ -25,12 +25,13 @@ const { values: o } = parseArgs({
 });
 const runs = Number(o.runs ?? (o.compare ? 2 : 3));
 const most = Number(o.most ?? (o.compare ? 30 : 5));
-if (!(Number.isInteger(runs) && runs > 0 && most > 0 && ["low", "medium", "high"].includes(o.effort) && ["cases", "harder", "all"].includes(o.set))) throw new Error("--runs, --most, --effort or --set makes no sense");
+if (!(Number.isInteger(runs) && runs > 0 && most > 0 && ["low", "medium", "high"].includes(o.effort) && ["cases", "harder", "slips", "all"].includes(o.set))) throw new Error("--runs, --most, --effort or --set makes no sense");
 
 /** What --compare tries, on the harder answers unless it says otherwise. The first is what the site does now. */
 const WAYS = [
   { name: "as on the site now" },
   { name: "as on the site now, the easier answers", set: "cases" },
+  { name: "as on the site now, slips of the pen", set: "slips" },
   { name: "always with the text before the exercise", context: true },
   { name: "asked to repair", repair: true },
   { name: "effort low", effort: "low" },
@@ -39,19 +40,18 @@ const WAYS = [
 const ways = (o.compare ? WAYS.map((w) => ({ set: "harder", ...w })) : [{ name: "", set: o.set, repair: o.repair, context: o.context, model: o.model, effort: o.effort }]).map((w) => ({ model: MODEL, effort: "medium", ...w }));
 
 const read = (set) => parse(readFileSync(`../docs/proposals/ai-review/${set}.yaml`, "utf8")).flatMap((c) => c.answers.map((a) => ({ ...a, exercise: c.exercise })));
-const sets = { cases: read("cases"), harder: read("harder") };
-sets.all = [...sets.cases, ...sets.harder];
+const sets = { cases: read("cases"), harder: read("harder"), slips: read("slips") };
+sets.all = [...sets.cases, ...sets.harder, ...sets.slips];
 const library = new Map(sets.all.map((a) => [a.exercise, exercise(a.exercise)]));
 for (const [id, x] of library) if (!x) throw new Error(`${id} is not in the library`);
 
-const dollars = (model, input, output) => (input * PRICES[model][0] + output * PRICES[model][1]) / 1e6;
 for (const w of ways) {
   if (!PRICES[w.model]) throw new Error(`No price is known for ${w.model}, so the limit on spending could not be kept. Add it to lib/review/measure.ts.`);
   const answers = sets[w.set].filter((a) => !o.only || [a.id, a.exercise].includes(o.only));
   w.jobs = Array.from({ length: runs }, (_, run) => answers.map((a) => ({ ...a, run: run + 1, x: library.get(a.exercise) }))).flat();
   // Four characters to a token is rough. The easy answers took about 500 tokens for each reply; harder ones and more effort take more.
   const reply = w.effort === "high" ? 3000 : 1500;
-  w.guess = dollars(w.model, w.jobs.reduce((n, j) => n + askFor(j.x, j.text, w.context).length / 4 + 1500, 0), w.jobs.length * reply);
+  w.guess = dollars(w.model, { input: w.jobs.reduce((n, j) => n + askFor(j.x, j.text, w.context).length / 4 + 2000, 0), output: w.jobs.length * reply });
 }
 const all = ways.flatMap((w) => w.jobs);
 if (!all.length) throw new Error("There is no such answer.");
@@ -79,8 +79,8 @@ async function run(w) {
       const from = Date.now();
       try {
         const said = await judge(client, j.x, j.text, w);
-        spent += dollars(w.model, said.used.input, said.used.output);
-        results.push({ id: j.id, exercise: j.exercise, run: j.run, label: j.label, fault: j.fault, either: j.either, said, found: foundBy(j, said), seconds: (Date.now() - from) / 1000 });
+        spent += dollars(w.model, said.used);
+        results.push({ id: j.id, exercise: j.exercise, run: j.run, label: j.label, fault: j.fault, either: j.either, said, found: foundBy(j, said), slips: slipsIn(j, said), seconds: (Date.now() - from) / 1000 });
         console.log(`${j.id} ${j.run}: ${results.at(-1).found}`);
       } catch (e) {
         // A wrong key or request will not get better. Anything else may pass, but not for ever.

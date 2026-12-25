@@ -44,8 +44,11 @@ test("a review stands under the answer, does no harm, and is there again later",
   await ask(page);
   const review = place(page).getByLabel("Review", { exact: true });
   await expect(review).toContainText("Something seems to be wrong.");
-  await expect(review.locator("blockquote")).toContainText("every element has order");
-  await expect(review.locator(".review__remark")).toHaveCount(1);
+  await expect(review.locator(".paper")).toContainText("so it is commutative.");
+  await expect(review.locator(".mark--error")).toHaveText(/^every element has order/);
+  await expect(review.getByRole("note")).toHaveCount(1);
+  await expect(review.locator(".slip del")).toHaveText("4");
+  await expect(review.locator(".slip ins")).toHaveText("four");
   await expect(review.locator("img, a, script")).toHaveCount(0);
   expect(await page.evaluate(() => (window as { broken?: number }).broken)).toBeUndefined();
   await review.getByRole("button", { name: "I disagree" }).click();

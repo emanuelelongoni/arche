@@ -624,6 +624,12 @@ import Arche.Developments.AddingAndScaling.Claim5
 import Arche.Developments.AddingAndScaling.Claim6
 import Arche.Developments.AddingAndScaling.Claim7
 import Arche.Developments.AddingAndScaling.Claim8
+import Arche.Developments.TwentyFiveExchanges.Claim1
+import Arche.Developments.TwentyFiveExchanges.Claim2
+import Arche.Developments.TwentyFiveExchanges.Claim3
+import Arche.Developments.TwentyFiveExchanges.Claim4
+import Arche.Developments.TwentyFiveExchanges.Claim5
+import Arche.Developments.TwentyFiveExchanges.Claim6
 import Arche.Developments.TwentySevenTerms.Claim1
 import Arche.Developments.TwentySevenTerms.Claim2
 import Arche.Developments.TwentySevenTerms.Claim3

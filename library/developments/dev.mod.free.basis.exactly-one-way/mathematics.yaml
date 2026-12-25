@@ -3,37 +3,100 @@
   place: 'The opening'
   claim: >-
     In Z the family 2, 3 generates everything, neither 2 alone nor 3 alone does, and 3*2 = 2*3 = 6 are two combinations with the same value. The family 2 is independent, every family 2, x with x in Z is dependent, and 2 does not generate Z.
+  lean:
+    path: lean/Arche/Developments/ExactlyOneWay/Claim1.lean
+    declaration: Arche.Developments.ExactlyOneWay.Claim1.certificate
+    scope: "The family 2, 3 generates ℤ, and neither 2 alone nor 3 alone does. The coefficients 3, 0 and the coefficients 0, 2 both give 6. The family 2 is independent, and the family 2, x is dependent for every integer x, 0 and 2 included."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Exactly one way", the examples'
   claim: >-
     1, i is a basis of Z[i] over Z. For every ring R the powers 1, X, X^2, ... are a basis of R[X] as a left R-module. The pairs (1, 1), (0, 1) are a basis of Z^2, and (1, 1), (-1, 1) are independent and do not generate Z^2.
+  lean:
+    path: lean/Arche/Developments/ExactlyOneWay/Claim2.lean
+    declaration: Arche.Developments.ExactlyOneWay.Claim2.certificate
+    scope: "1, i is a basis of ℤ[i] over ℤ. For every ring R, commutative or not, the powers of X are a basis of the left R-module R[X]. The pairs (1, 1), (0, 1) are a basis of ℤ². The pairs (1, 1), (-1, 1) are independent and do not generate ℤ²."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"The step that divides"'
   claim: >-
     Let V be a module over a field (or over any ring in which every nonzero element has an inverse), and let a family generate V such that no family obtained by leaving out one member does. Then the family is independent.
+  lean:
+    path: lean/Arche/Developments/ExactlyOneWay/Claim3.lean
+    declaration: Arche.Developments.ExactlyOneWay.Claim3.certificate
+    scope: "For every module over a ring in which each a ≠ 0 has a left inverse, commutative or not, and for every family, finite or infinite: if the family generates and no family obtained by leaving out one member does, it is independent. The case of a field is stated separately."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"A basis leaves maps free", the note on sums and products'
   claim: >-
     For R-modules M and N, the pairs M x N with the projections are a product, and with the maps m -> (m, 0) and n -> (0, n) every two linear maps M -> P and N -> P extend to exactly one linear map M x N -> P. For sets with 2 and 3 elements the product has 6 and the disjoint union 5 elements.
+  lean:
+    path: lean/Arche/Developments/ExactlyOneWay/Claim4.lean
+    declaration: Arche.Developments.ExactlyOneWay.Claim4.certificate
+    scope: "For left modules M, N, P over every ring: two linear maps P → M and P → N are the entries of exactly one linear map P → M × N, the maps m ↦ (m, 0) and n ↦ (0, n) are linear, and two linear maps M → P and N → P extend along them to exactly one linear map M × N → P. Sets with 2 and 3 elements have a product with 6 and a disjoint union with 5 elements."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"When there are too many names"'
   claim: >-
     The map (a, b) -> 2a + 3b from Z^2 to Z is onto, and its kernel is the set of all multiples of (3, -2). For an abelian group N and u, v in N there is an additive map f from Z to N with f(2) = u and f(3) = v if and only if 3u = 2v.
+  lean:
+    path: lean/Arche/Developments/ExactlyOneWay/Claim5.lean
+    declaration: Arche.Developments.ExactlyOneWay.Claim5.certificate
+    scope: "The map (a, b) ↦ 2a + 3b is linear and onto, and its kernel is the set of integer multiples of (3, -2). For every abelian group N and all u, v in N there is an additive map f from ℤ to N with f(2) = u and f(3) = v if and only if 3u = 2v."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '"When there are too many names", the pause'
   claim: >-
     Let M be Z^2 divided by the multiples of (2, -3), with x and y the cosets of (1, 0) and (0, 1). With t = x - y one has 3t = x and 2t = y, there is a linear map from M to Z with x -> 3 and y -> 2, it is an isomorphism, and it sends t to 1.
+  lean:
+    path: lean/Arche/Developments/ExactlyOneWay/Claim6.lean
+    declaration: Arche.Developments.ExactlyOneWay.Claim6.certificate
+    scope: "In ℤ² divided by the multiples of (2, -3), with t = x - y: 2x = 3y, 3t = x and 2t = y. There is a linear map to ℤ with x ↦ 3 and y ↦ 2, and every such map is one to one and onto and sends t to 1."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '"Which rings give every module a basis?"'
   claim: >-
     Let R be a commutative ring and a in R, a != 0, without an inverse. Then R/Ra is not 0, it is killed by a, and it has no basis. Over any ring, if (b_i) is independent and c b_i = 0 for some i, then c = 0. A Z-module that has a basis contains no x != 0 with cx = 0 for some c != 0.
     Z/5 has no basis over Z, and {0, 2} in Z/4 has none over Z/4.
+  lean:
+    path: lean/Arche/Developments/ExactlyOneWay/Claim7.lean
+    declaration: Arche.Developments.ExactlyOneWay.Claim7.certificate
+    scope: "For every commutative ring R and every a ≠ 0 without an inverse, R/Ra is not 0, a kills it, and no family, with any set of indices, is a basis of it. Over every ring only 0 kills a member of an independent family. A ℤ-module with a basis has no x ≠ 0 killed by some c ≠ 0. No family is a basis of ℤ/5 over ℤ or of {0, 2} over ℤ/4."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: 'Problem "Which two coins?"'
   claim: >-
     For integers a, b, c, d the pairs (a, c), (b, d) are a basis of Z^2 if and only if ad - bc is 1 or -1. They generate Z^2 if and only if ad - bc is 1 or -1. If (1, 0) = p(a, c) + q(b, d) and (0, 1) = r(a, c) + s(b, d), then (ps - qr)(ad - bc) = 1.
+  lean:
+    path: lean/Arche/Developments/ExactlyOneWay/Claim8.lean
+    declaration: Arche.Developments.ExactlyOneWay.Claim8.certificate
+    scope: "For all integers a, b, c, d: the pairs (a, c), (b, d) are a basis of ℤ² if and only if ad - bc is 1 or -1, they generate ℤ² if and only if ad - bc is 1 or -1, and the coefficients p, q, r, s of (1, 0) and (0, 1) satisfy (ps - qr)(ad - bc) = 1. The area of the parallelogram is not treated."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: 'Problem "A linear map is a list of numbers"'
   claim: >-
     (a) The integral from 0 to 1 is the only linear map from the real polynomials to R that sends X^n to 1/(n + 1) for every n >= 0. (b) The linear maps f with f(Xp) = c f(p) for all p are the maps p -> s p(c) with s real.
     (c) The derivative is the only linear map D from the real polynomials to themselves with D(1) = 0 and D(Xp) = p + X D(p) for all p.
+  lean:
+    path: lean/Arche/Developments/ExactlyOneWay/Claim9.lean
+    declaration: Arche.Developments.ExactlyOneWay.Claim9.certificate
+    scope: "(a) The integral from 0 to 1 is linear on the real polynomials and is the only linear map that sends Xⁿ to 1/(n + 1) for all n ≥ 0. (b) For every real c, the linear maps f with f(Xp) = c f(p) for all p are exactly the maps p ↦ s p(c) with s real. (c) The derivative, which agrees with the derivative of calculus at every point, is the only linear map D with D(1) = 0 and D(Xp) = p + X D(p) for all p."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

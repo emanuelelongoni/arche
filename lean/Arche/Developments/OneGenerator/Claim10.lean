@@ -30,11 +30,14 @@ theorem certificate :
     (∀ (p : ℕ) [Fact p.Prime] (M : Type*) [AddCommGroup M], (∀ a : M, p • a = 0) →
       ∃ m : Module (ZMod p) M, ∀ m' : Module (ZMod p) M, m' = m) ∧
     -- and `p` kills `M/pM` for every abelian group `M`, where `pM` is the set of all `pa`
-    ∀ (p : ℕ), p.Prime → ∀ (M : Type*) [AddCommGroup M],
+    (∀ (p : ℕ), p.Prime → ∀ (M : Type*) [AddCommGroup M],
       (∀ b : M, b ∈ (nsmulAddMonoidHom (α := M) p).range ↔ ∃ a : M, p • a = b) ∧
-      ∀ a : M ⧸ (nsmulAddMonoidHom (α := M) p).range, p • a = 0 := by
+      ∀ a : M ⧸ (nsmulAddMonoidHom (α := M) p).range, p • a = 0) ∧
+    -- and `ℚ/pℚ` has only the element `0`
+    ∀ (p : ℕ), p.Prime → ∀ a : ℚ ⧸ (nsmulAddMonoidHom (α := ℚ) p).range, a = 0 := by
   refine ⟨fun R _ I => ⟨fun h a ha s => ?_, fun h r r' s s' hr hs => ?_⟩, fun p hp => ?_,
-    fun p _ M _ h => ?_, fun p _ M _ => ⟨fun b => Iff.rfl, fun a => ?_⟩⟩
+    fun p _ M _ h => ?_, fun p _ M _ => ⟨fun b => Iff.rfl, fun a => ?_⟩,
+    fun p hp a => ?_⟩
   · have := h a 0 s s (by rwa [Submodule.Quotient.eq, sub_zero]) rfl
     rwa [zero_mul, Submodule.Quotient.eq, sub_zero] at this
   · rw [Submodule.Quotient.eq] at hr hs ⊢
@@ -48,5 +51,11 @@ theorem certificate :
   · obtain ⟨b, rfl⟩ := QuotientAddGroup.mk_surjective a
     rw [← QuotientAddGroup.mk_nsmul]
     exact (QuotientAddGroup.eq_zero_iff _).2 ⟨b, rfl⟩
+  · -- every fraction `b` is `p` times `b/p`
+    obtain ⟨b, rfl⟩ := QuotientAddGroup.mk_surjective a
+    have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
+    refine (QuotientAddGroup.eq_zero_iff _).2 ⟨b / p, ?_⟩
+    change p • (b / p) = b
+    rw [nsmul_eq_mul, mul_div_cancel₀ _ hp0]
 
 end Arche.Developments.OneGenerator.Claim10

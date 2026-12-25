@@ -96,11 +96,11 @@ theorem no_generator {A : Type*} [AddCommGroup A] [Finite A] (N : ℕ) (hN : 0 <
 
 /-- Drill `dev.mod.first.cyclic.one-element/one-pair-for-all`. On clocks with `4` and `9`, and with `5`
 and `6` hours, one pair has all pairs as its integer multiples, and `(1, 1)` is such a pair. With `4` and
-`6`, and with `3` and `3` hours, no pair does. The other conjuncts are the steps of the explanation. -/
+`6`, and with `6` and `9` hours, no pair does. The other conjuncts are the steps of the explanation. -/
 theorem one_pair_for_all :
     ((∃ p : ZMod 4 × ZMod 9, ∀ q, ∃ k : ℤ, k • p = q) ∧
       (¬ ∃ p : ZMod 4 × ZMod 6, ∀ q, ∃ k : ℤ, k • p = q) ∧
-      (¬ ∃ p : ZMod 3 × ZMod 3, ∀ q, ∃ k : ℤ, k • p = q) ∧
+      (¬ ∃ p : ZMod 6 × ZMod 9, ∀ q, ∃ k : ℤ, k • p = q) ∧
       ∃ p : ZMod 5 × ZMod 6, ∀ q, ∃ k : ℤ, k • p = q) ∧
     ((∀ k : ℤ, k • ((1, 1) : ZMod 4 × ZMod 9) = 0 ↔ 4 ∣ k ∧ 9 ∣ k) ∧
       (∀ k : ℤ, 4 ∣ k ∧ 9 ∣ k ↔ 36 ∣ k) ∧ Nat.card (ZMod 4 × ZMod 9) = 36 ∧
@@ -108,7 +108,7 @@ theorem one_pair_for_all :
     ((∀ k : ℤ, k • ((1, 1) : ZMod 5 × ZMod 6) = 0 ↔ 30 ∣ k) ∧ Nat.card (ZMod 5 × ZMod 6) = 30 ∧
       ∀ q : ZMod 5 × ZMod 6, ∃ k : ℤ, k • ((1, 1) : ZMod 5 × ZMod 6) = q) ∧
     ((∀ q : ZMod 4 × ZMod 6, 12 • q = 0) ∧ Nat.card (ZMod 4 × ZMod 6) = 24) ∧
-    ((∀ q : ZMod 3 × ZMod 3, 3 • q = 0) ∧ Nat.card (ZMod 3 × ZMod 3) = 9) := by
+    ((∀ q : ZMod 6 × ZMod 9, 18 • q = 0) ∧ Nat.card (ZMod 6 × ZMod 9) = 54) := by
   have a49 : ∀ q : ZMod 4 × ZMod 9, ∃ k : ℤ, k • ((1, 1) : ZMod 4 × ZMod 9) = q := by
     have : ∀ q : ZMod 4 × ZMod 9, ∃ k : Fin 36, (k : ℕ) • ((1, 1) : ZMod 4 × ZMod 9) = q := by
       decide +kernel
@@ -122,14 +122,14 @@ theorem one_pair_for_all :
     obtain ⟨k, hk⟩ := this q
     exact ⟨(k : ℕ), by rw [natCast_zsmul, hk]⟩
   have k46 : ∀ q : ZMod 4 × ZMod 6, 12 • q = 0 := by decide +kernel
-  have k33 : ∀ q : ZMod 3 × ZMod 3, 3 • q = 0 := by decide +kernel
+  have k69 : ∀ q : ZMod 6 × ZMod 9, 18 • q = 0 := by decide +kernel
   have c46 : Nat.card (ZMod 4 × ZMod 6) = 24 := by simp
-  have c33 : Nat.card (ZMod 3 × ZMod 3) = 9 := by simp
+  have c69 : Nat.card (ZMod 6 × ZMod 9) = 54 := by simp
   refine ⟨⟨⟨_, a49⟩, no_generator 12 (by norm_num) k46 (by rw [c46]; norm_num),
-      no_generator 3 (by norm_num) k33 (by rw [c33]; norm_num), ⟨_, a56⟩⟩,
+      no_generator 18 (by norm_num) k69 (by rw [c69]; norm_num), ⟨_, a56⟩⟩,
     ⟨zsmul_one_one 4 9, fun k => by omega, by simp, a49⟩,
     ⟨fun k => (zsmul_one_one 5 6 k).trans (by push_cast; omega), by simp, a56⟩,
-    ⟨k46, c46⟩, k33, c33⟩
+    ⟨k46, c46⟩, k69, c69⟩
 
 /-! ### What kills it? -/
 

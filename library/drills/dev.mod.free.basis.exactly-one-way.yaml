@@ -3,7 +3,7 @@ piles:
 - name: which-bases
   title: At least one, at most one
   show: 2
-  place: after "on the right it misses some"
+  place: after "other pairs do as well"
   note: '*Two separate tests.* Can everything be reached? Is only the obvious combination equal to $0$? To reach all pairs
     it is enough to reach $(1, 0)$ and $(0, 1)$.'
   items:
@@ -32,10 +32,13 @@ piles:
       neither pair is a rational multiple of the other, so only the zero coefficients give $(0, 0)$. The second family reaches
       only pairs with an even second entry. In the last, $(1, 0) + (0, 1) - (1, 1) = (0, 0)$, so there are several ways.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean
       declaration: Arche.Drills.Items.ExactlyOneWay.bases_of_pairs
-      scope: To be written.
+      scope: 'The first and the third family give every pair of integers in exactly one way, the second and the fourth do
+        not, and this property is the same as being a basis. Also proved: the combinations of the explanation, that two
+        pairs are independent if neither is a rational multiple of the other, and that the second family reaches exactly
+        the pairs with an even second entry.'
   - id: dev.mod.free.basis.exactly-one-way/coordinates-in-a-new-basis
     marks: {purpose: coordinates, capability: apply, about: [mod.free.coordinates], needs: [], world: plane lattice, load: 1,
       belief: Coordinates are the entries.}
@@ -53,19 +56,20 @@ piles:
     - -1
     - 2
     explanation: 'The first entries give $2a + b = 5$ and the second $a + b = 1$. Subtract: $a = 4$, and so $b = -3$. In
-      the same way $2c + d = 0$ and $c + d = 1$ give $c = -1$ and $d = 2$. A basis consists of simple elements, but coordinates
-      may be negative even for a pair of positive numbers.'
+      the same way $2c + d = 0$ and $c + d = 1$ give $c = -1$ and $d = 2$. So coordinates may be negative even if all entries
+      are positive.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean
       declaration: Arche.Drills.Items.ExactlyOneWay.coordinates_in_a_new_basis
-      scope: To be written.
+      scope: u and v are a basis of ℤ². The equation (5, 1) = au + bv holds for integers a and b exactly when a = 4 and
+        b = -3, and (0, 1) = cu + dv exactly when c = -1 and d = 2.
 - name: find-the-division
   title: Where does the proof stop?
   show: 1
-  place: after "where the integers differ"
-  note: '*Now the other country.* The proof below is a good proof for vector spaces. Here it speaks of integers. Go through
-    it line by line, and do not judge a line by the conclusion.'
+  place: after "So the family is independent"
+  note: '*The country with the coin $2$.* The proof below is a good proof for vector spaces. Here it speaks of integers.
+    Go through it line by line, and do not judge a line by the conclusion.'
   items:
   - id: dev.mod.free.basis.exactly-one-way/largest-independent
     marks: {purpose: find-the-division-by-a-scalar, capability: explain, about: [mod.first.false-independent], needs: [],
@@ -82,19 +86,22 @@ piles:
     answer: 2
     explanation: 'The first two lines are correct: for $x \ne 2$ one can take $a = x$ and $b = -2$. The third line divides
       by $b$. The quotient $-a/b$ is a fraction, and it need not be an integer. For $x = 3$ one has $3 \cdot 2 - 2 \cdot
-      3 = 0$, and $3$ is not an integer multiple of $2$. In a vector space the coefficient $-a/b$ is allowed, and the proof
-      is complete.'
+      3 = 0$, and $3$ is not an integer multiple of $2$. In a vector space the coefficient $-a/b$ is allowed. There the
+      proof is complete, and an independent family that cannot be enlarged is a basis.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean
       declaration: Arche.Drills.Items.ExactlyOneWay.largest_independent
-      scope: To be written.
+      scope: 'The first two lines are true for all integers. The third does not follow: x = 3, a = 3, b = -2 satisfy what
+        was said before, and 3 is not an integer multiple of 2. The fourth line follows from the third. The element 2 is
+        independent and does not generate ℤ. The corresponding claim for a vector b ≠ 0 is proved for every vector space
+        over every field.'
 - name: free-to-choose
   title: Two values decide
   show: 2
   place: after "the pairs do both jobs at once"
-  note: '*First express, then map.* Whatever is known about the values at a basis carries over to every combination. In
-    the second question look for an element that cannot be written with finitely many terms.'
+  note: '*First express, then map.* The values at a basis determine all others, so begin by writing each element as a combination.
+    In the second question remember that a combination has finitely many terms, even if the family is infinite.'
   items:
   - id: dev.mod.free.basis.exactly-one-way/known-on-a-basis
     marks: {purpose: map-known-on-a-basis, capability: apply, about: [mod.free.extension], needs: [], world: plane lattice,
@@ -115,10 +122,11 @@ piles:
     explanation: $(1, 0) = (2, 1) - (1, 1)$, so $f(1, 0) = 2$. Then $f(0, 1) = f(1, 1) - f(1, 0) = 1$. So $f(x, y) = 2x
       + y$. This gives $f(-1, 1) = -1$ and $f(3, -6) = 0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean
       declaration: Arche.Drills.Items.ExactlyOneWay.known_on_a_basis
-      scope: To be written.
+      scope: Every additive f from ℤ² to ℤ with f(2, 1) = 5 and f(1, 1) = 3 is f(x, y) = 2x + y and has the values 2, 1,
+        -1 and 0. This f has the stated properties.
   - id: dev.mod.free.basis.exactly-one-way/all-sequences
     marks: {purpose: finite-sums-only, capability: recognise, about: [mod.first.sum], needs: [], world: sequences, load: 2,
       belief: An infinite basis allows infinite sums.}
@@ -142,10 +150,13 @@ piles:
       So the family is independent. It is a basis of the smaller group of all sequences with only finitely many entries
       different from $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean
       declaration: Arche.Drills.Items.ExactlyOneWay.all_sequences
-      scope: To be written.
+      scope: In the group of all integer sequences the family of the e_n is independent and does not generate, so the other
+        three options are wrong. The entries of a combination are its coefficients, each combination is 0 from some place
+        on, and 1, 1, 1, … is not a combination. The family is a basis of the group of sequences with only finitely many
+        entries different from 0.
 - name: relations
   title: What do the relations leave?
   show: 2
@@ -175,10 +186,14 @@ piles:
       group. That $x$ is not killed by a smaller number is seen with remainders on division by $3$ or $4$, where $x = 1$
       and $y = -1$, or $y = 2$, satisfy the relations.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean
       declaration: Arche.Drills.Items.ExactlyOneWay.count_from_relations
-      scope: To be written.
+      scope: 'The group with the given generators and relations is ℤ² divided by the subgroup that the two relations generate.
+        It has 6, 3, 4 and 3 elements. In the first group each element is ax + by for exactly one a in 0, 1 and b in 0,
+        1, 2. In the others x generates, y is -x, 2x and 2x, and kx = 0 exactly when 3, 4 and 3 divides k. Also proved:
+        wherever the relations hold in an abelian group there is exactly one additive map to it with the given images of
+        x and y.'
   - id: dev.mod.free.basis.exactly-one-way/test-the-relation
     marks: {purpose: test-the-relations, capability: apply, about: [mod.first.presented], needs: [], world: integers, load: 3,
       belief: 'If the relations hold, there is a map, whether the elements generate or not.'}
@@ -205,16 +220,18 @@ piles:
       integers. The numbers $4$ and $6$ do not generate $1$, and so the test of the relation is not enough. The first is
       $f(a) = 5a$. The last is $f(a) = a$, since $6$ leaves $1$ on division by $5$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean
       declaration: Arche.Drills.Items.ExactlyOneWay.test_the_relation
-      scope: To be written.
+      scope: Additive maps with the given values exist in the first and the last case, and they are f(a) = 5a and f(a) =
+        a. In the second and the third case there is none. For every additive map from ℤ to an abelian group f(a) = a f(1)
+        and 3f(4) = 2f(6). The combinations of 4 and 6 are exactly the even integers.
 - name: has-it-a-basis
   title: Is there a basis?
   show: 2
   place: after "A subspace of a vector space always has one"
-  note: '*Two ways to say no.* An element that is killed by a scalar other than $0$ is one. In the first question there
-    is a group in which no such element exists, and still there is no basis.'
+  note: '*To say yes, show a basis. To say no, give a reason.* Look first for a scalar other than $0$ that kills the whole
+    module. If there is none, ask how many elements a basis could have.'
   items:
   - id: dev.mod.free.basis.exactly-one-way/groups-with-a-basis
     marks: {purpose: has-it-a-basis, capability: recognise, about: [mod.first.all-free], needs: [], world: abelian groups,
@@ -237,22 +254,26 @@ piles:
     - 0
     - 3
     explanation: 'The even integers have the basis $2$. For the pairs with $x + y$ even take $(1, 1)$ and $(1, -1)$: then
-      $(x, y) = \tfrac{x + y}2 (1, 1) + \tfrac{x - y}2 (1, -1)$, and the two coefficients are integers. In $\mathbb{Z}/6$
-      everything is killed by $6$. Among the fractions any two are dependent, since $\tfrac ab$ and $\tfrac cd$ have a common
-      multiple or one of them is $0$. So a basis would have one element $b$, but $\tfrac b2$ is not an integer multiple
-      of it.'
+      $(x, y) = \tfrac{x + y}2 (1, 1) + \tfrac{x - y}2 (1, -1)$, and the two coefficients are integers. No others are possible,
+      for their sum must be $x$ and their difference $y$. In $\mathbb{Z}/6$ everything is killed by $6$. Among the fractions
+      any two are dependent, since they have a common multiple other than $0$, or one of them is $0$. So a basis would have
+      at most one element. The empty family does not generate the fractions. A single $b \ne 0$ does not either, because
+      $\tfrac b2$ is not an integer multiple of it.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean
       declaration: Arche.Drills.Items.ExactlyOneWay.groups_with_a_basis
-      scope: To be written.
+      scope: '2 is a basis of the even integers, and (1, 1), (1, -1) is a basis of the pairs with x + y even. ℤ/6 and ℚ
+        have no basis over ℤ, whatever the index set. Also proved: 6 kills all of ℤ/6, any two fractions are dependent,
+        b/2 is not an integer multiple of b for a fraction b ≠ 0, and the empty family is a basis of every group with the
+        one element 0.'
   - id: dev.mod.free.basis.exactly-one-way/sizes-of-free-modules
     marks: {purpose: has-it-a-basis, capability: apply, about: [mod.free.coordinates], needs: [], world: Z/6, load: 2, belief: Every
         module over a finite ring has a basis.}
     form: choice
     many: true
-    question: Let $R$ be the ring $\mathbb{Z}/6$ of the integers modulo $6$. A finite $R$-module has a basis. How many elements
-      can it have?
+    question: Let $R$ be the ring $\mathbb{Z}/6$ of the integers modulo $6$. Suppose that a finite $R$-module has a basis.
+      How many elements can it have?
     options:
     - $1$
     - $2$
@@ -271,9 +292,11 @@ piles:
     - 4
     explanation: 'With a basis of $n$ elements each element of the module belongs to one list of $n$ coefficients from $R$.
       So there are $6^n$ elements: $1$ for the empty basis, then $6$, $36$ and so on. A module with $2$ or $12$ elements
-      may exist, such as $\lbrace 0, 3 \rbrace$ inside $R$, but it has no basis.'
+      does exist, such as $\lbrace 0, 3 \rbrace$ inside $R$ for $2$, but it has no basis.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean
       declaration: Arche.Drills.Items.ExactlyOneWay.sizes_of_free_modules
-      scope: To be written.
+      scope: The numbers of elements of finite modules over ℤ/6 with a basis are exactly the powers 6ⁿ with n ≥ 0, where
+        n is the size of the basis. So 1, 6 and 36 are possible, and 2 and 12 are not. The module {0, 3} inside ℤ/6 has
+        2 elements, a module with 12 elements is given, and neither has a basis.

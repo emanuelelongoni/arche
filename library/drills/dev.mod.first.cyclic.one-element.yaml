@@ -45,27 +45,27 @@ piles:
     options:
     - $4$ and $9$ hours
     - $4$ and $6$ hours
-    - $3$ and $3$ hours
+    - $6$ and $9$ hours
     - $5$ and $6$ hours
     notes:
     - ''
     - What happens to each pair after $12$ steps?
-    - What happens to each pair after $3$ steps?
+    - What happens to each pair after $18$ steps?
     - ''
     answer:
     - 0
     - 3
     explanation: With $4$ and $9$ hours, $k$ times $(1, 1)$ is $(0, 0)$ only if $4$ and $9$ divide $k$, so only if $36$
       does. So there are $36$ different multiples, and this is all. The same holds for $5$ and $6$. With $4$ and $6$ hours
-      every pair becomes $(0, 0)$ after $12$ steps, but there are $24$ pairs. With $3$ and $3$ hours it does so after $3$
-      steps, and there are $9$ pairs.
+      every pair becomes $(0, 0)$ after $12$ steps, but there are $24$ pairs. With $6$ and $9$ hours it does so after $18$
+      steps, and there are $54$ pairs.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/OneGenerator.lean
       declaration: Arche.Drills.Items.OneGenerator.one_pair_for_all
       scope: 'On clocks with 4 and 9, and with 5 and 6 hours, the integer multiples of (1, 1) are all pairs. With 4 and
-        6, and with 3 and 3 hours, no pair has this property. Also proved: which integers send (1, 1) to (0, 0), that 12
-        and 3 steps lead every pair back to (0, 0) on the other clocks, and the numbers of pairs 36, 30, 24 and 9.'
+        6, and with 6 and 9 hours, no pair has this property. Also proved: which integers send (1, 1) to (0, 0), that 12
+        and 18 steps lead every pair back to (0, 0) on the other clocks, and the numbers of pairs 36, 30, 24 and 54.'
 - name: annihilators
   title: What kills it?
   show: 2
@@ -130,7 +130,7 @@ piles:
 - name: maps
   title: Maps out of a clock
   show: 2
-  place: after "the elements of $M$ that $I$ kills"
+  place: after "which means that every $r$ in $I$ does"
   note: '*Where may $1$ go?* One image decides the whole map. Before you count, say which condition this image has to satisfy.'
   items:
   - id: dev.mod.first.cyclic.one-element/count-the-maps

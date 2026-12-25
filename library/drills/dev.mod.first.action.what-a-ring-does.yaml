@@ -3,7 +3,7 @@ piles:
 - name: brackets
   title: Multiply out
   show: 3
-  place: after "This is who allowed us to multiply out the bracket"
+  place: after "This is what allows us to multiply out the bracket"
   note: '*Calculate, do not turn.* No point has to be moved in the first question. In the next two, ask of each step which
     law it needs, and whether this law is on the list.'
   items:
@@ -27,44 +27,46 @@ piles:
     explanation: $(2 + T)(2 - T) = 4 - 2T + 2T - T^2 = 5$. In the same way $(1 + T)(1 - T) = 1 - T^2 = 2$. Next, $(1 + T)^2
       = 1 + 2T + T^2 = 2T$, and $T^6 = (T^2)^3 = (-1)^3 = -1$. So $(1 + T)^{12} = (2T)^6 = 64T^6 = -64$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatARingDoes.lean
       declaration: Arche.Drills.Items.WhatARingDoes.turns_to_numbers
-      scope: To be written.
+      scope: In the ring of additive maps of ℤ² with T² = -1 the four maps multiply every point by 5, 2, -64 and -1, and
+        by no other integer. The steps of the explanation are proved as equations between maps, among them (1 + T)¹² = (2T)⁶
+        = 64T⁶.
   - id: dev.mod.first.action.what-a-ring-does/laws-for-all-maps
     marks: {purpose: which-law-needs-additive-maps, capability: recognise, about: [ring.seq.endomorphisms], needs: [], world: integers,
-      load: 2, belief: The two distributive laws are equally easy.}
+      load: 2, belief: A sign or a zero can be moved through every map.}
     form: choice
     many: true
-    question: Let $f, g, h$ be *any* maps from the integers to the integers, additive or not. Let $f + g$ be the map $n
-      \mapsto f(n) + g(n)$, let $fg$ be the map $n \mapsto f(g(n))$, and let $0$ be the map that sends everything to $0$.
-      Which laws are sure to hold?
+    question: Let $f, g, h$ be *any* maps from the integers to the integers, additive or not. Let $-f$ be the map $n \mapsto
+      -f(n)$, let $fg$ be the map $n \mapsto f(g(n))$, and let $0$ be the map that sends everything to $0$. Which laws are
+      sure to hold?
     options:
-    - $(f + g)h = fh + gh$
+    - $(-f)g = -(fg)$
     - $(fg)h = f(gh)$
-    - $f(g + h) = fg + fh$
+    - $f(-g) = -(fg)$
     - $0f = 0$
     - $f0 = 0$
     notes:
     - ''
     - ''
-    - Let $f(n) = n + 1$, and let $g$ and $h$ send $n$ to $n$.
+    - Let $f(n) = n + 1$, and let $g$ send $n$ to $n$.
     - ''
     - Let $f(n) = n + 1$.
     answer:
     - 0
     - 1
     - 3
-    explanation: The sum and the composite are read off at each $n$. In the first law both sides are $f(h(n)) + g(h(n))$,
-      in the second both are $f(g(h(n)))$, and in the fourth both are $0$. The third law needs that $f$ respects sums. The
-      last needs $f(0) = 0$. For additive maps all five hold.
+    explanation: All of this is read off at each $n$. In the first law both sides are $-f(g(n))$, in the second both are
+      $f(g(h(n)))$, and in the fourth both are $0$. The third says $f(-g(n)) = -f(g(n))$, and the last says $f(0) = 0$.
+      For additive maps all five hold.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhatARingDoes.lean
       declaration: Arche.Drills.Items.WhatARingDoes.laws_for_all_maps
       scope: 'For arbitrary maps from ℤ to ℤ the first, second and fourth laws hold. The third and the fifth fail for f(n)
-        = n + 1, the third with g(n) = h(n) = n. Also proved: the third holds for all g and h exactly when f respects sums,
-        the fifth exactly when f(0) = 0, and for additive maps all five hold.'
+        = n + 1, the third with g(n) = n. Also proved: the third holds for all g exactly when f(-u) = -f(u) for all u, the
+        fifth exactly when f(0) = 0, and for additive maps all five hold.'
   - id: dev.mod.first.action.what-a-ring-does/square-of-a-sum
     marks: {purpose: keep-the-order, capability: apply, about: [ring.divisors.ring], needs: [], world: any, load: 2, belief: Laws
         known from numbers hold in every ring.}
@@ -180,10 +182,11 @@ piles:
       these differ for $a \ne 0$. In the last $(1 + (-1)) * a = 0$, but $1 * a + (-1) * a = 2a$. In all three only the second
       law fails.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatARingDoes.lean
       declaration: Arche.Drills.Items.WhatARingDoes.which_rule_is_an_action
-      scope: To be written.
+      scope: Of the four rules only r * a = ra obeys the four laws. For each of the other three the law (r + s) * a = r
+        * a + s * a fails for every a ≠ 0, with the values of the explanation, and the other three laws hold.
   - id: dev.mod.first.action.what-a-ring-does/which-law-fails
     marks: {purpose: laws-of-a-module, capability: explain, about: [mod.first.action], needs: [], world: Gaussian integers,
       load: 2, belief: It is enough that sums are respected and that $1$ does nothing.}
@@ -202,17 +205,18 @@ piles:
     - What is the real part of $1$?
     answer: 2
     explanation: We have $i * n = 0$ for every $n$, so $i * (i * n) = 0$. But $i \cdot i = -1$, and $(-1) * n = -n$. The
-      other laws hold, because the rule respects sums in both places and $1 * n = n$. It is no accident that the attempt
-      fails. An action would need an integer $c$ with $c^2 = -1$ for the action of $i$.
+      other laws hold, because the rule respects sums in both places and $1 * n = n$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatARingDoes.lean
       declaration: Arche.Drills.Items.WhatARingDoes.which_law_fails
-      scope: To be written.
+      scope: 'For the rule (a + bi) * n = an the first, second and fourth laws hold and the third fails, for every n ≠ 0
+        with r = s = i. Also proved: in every action of the Gaussian integers on ℤ, i would act as multiplication by an
+        integer c with c² = -1, and there is no such c and so no such action.'
 - name: ways
   title: Count the ways
   show: 2
-  place: after "and $T$ is one of them"
+  place: after "For smaller groups one can count"
   note: '*What must the image of $i$ satisfy?* On a clock every additive map is multiplication by one of its numbers. So
     the question about maps becomes a question about squares.'
   items:
@@ -263,7 +267,7 @@ piles:
 - name: sees
   title: Closed under a turn
   show: 2
-  place: after "commutes with the quarter turn"
+  place: after "it says that $fT = Tf$"
   note: '*Turn first, then look.* For a subset, take a typical element and see where the turn sends it. For a map, compare
     "turn, then map" with "map, then turn".'
   items:
@@ -292,17 +296,19 @@ piles:
       lies in the fourth and is turned to $(-1, 1)$, which does not. The two that are kept are submodules when the Gaussian
       integers act with $i$ as the quarter turn.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatARingDoes.lean
       declaration: Arche.Drills.Items.WhatARingDoes.kept_by_the_turn
-      scope: To be written.
+      scope: All four sets are subgroups. The quarter turn maps the first and the third into themselves, and not the second,
+        as (1, 0) shows, nor the fourth, as (1, 1) shows. A subgroup is kept by the turn if and only if it is a submodule
+        for the Gaussian integers with i as the quarter turn, so the first and the third are submodules.
   - id: dev.mod.first.action.what-a-ring-does/commutes-with-the-turn
     marks: {purpose: linear-for-a-larger-ring, capability: recognise, about: [mod.balance.linear], needs: [], world: plane
         lattice, load: 2, belief: An additive map is linear for every ring that acts.}
     form: choice
     many: true
-    question: The quarter turn sends $(x, y)$ to $(-y, x)$. Which of these additive maps from pairs of integers to pairs
-      of integers give the same result before the turn as after it?
+    question: The quarter turn sends $(x, y)$ to $(-y, x)$. For which of these additive maps from pairs of integers to pairs
+      of integers is "first the map, then the turn" the same as "first the turn, then the map"?
     options:
     - $(x, y) \mapsto (y, x)$
     - $(x, y) \mapsto (x - y,\ x + y)$
@@ -358,10 +364,11 @@ piles:
       and $1 + 2i$. For the first, $f(i) = 1$, but $i \cdot i = -1$. For the third, $f(i) = 0$ and not $i$. The other two
       pass: $i(x + yi) = -y + xi$ and $(1 + 2i)(x + yi) = (x - 2y) + (2x + y)i$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatARingDoes.lean
       declaration: Arche.Drills.Items.WhatARingDoes.which_multiplication
-      scope: To be written.
+      scope: The second map is multiplication by i and the fourth by 1 + 2i. The first and the third are not multiplication
+        by any Gaussian integer, as their values at 1 and i show. In every ring f(z) = rz for all z implies r = f(1).
   - id: dev.mod.first.action.what-a-ring-does/without-an-identity
     marks: {purpose: found-by-the-value-at-one, capability: explain, about: [mod.first.cayley], needs: [], world: Z/8, load: 2,
       belief: The identity is only a convenience.}

@@ -343,3 +343,12 @@ import Arche.Developments.OneGenerator.Claim10
 import Arche.Developments.OneGenerator.Claim11
 import Arche.Developments.OneGenerator.Claim12
 import Arche.Developments.OneGenerator.Claim13
+import Arche.Developments.ExactlyOneWay.Claim1
+import Arche.Developments.ExactlyOneWay.Claim2
+import Arche.Developments.ExactlyOneWay.Claim3
+import Arche.Developments.ExactlyOneWay.Claim4
+import Arche.Developments.ExactlyOneWay.Claim5
+import Arche.Developments.ExactlyOneWay.Claim6
+import Arche.Developments.ExactlyOneWay.Claim7
+import Arche.Developments.ExactlyOneWay.Claim8
+import Arche.Developments.ExactlyOneWay.Claim9

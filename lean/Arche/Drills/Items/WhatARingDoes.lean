@@ -42,17 +42,17 @@ theorem multiplies_iff {f : AddMonoid.End (ℤ × ℤ)} {n : ℤ}
     rfl
 
 /-- Drill `dev.mod.first.action.what-a-ring-does/turns-to-numbers`. The maps `(2 + T)(2 - T)`,
-`(1 + T)(1 - T)`, `(1 + T)⁴` and `T⁶` multiply all points by `5`, `2`, `-4` and `-1`, and by no other
+`(1 + T)(1 - T)`, `(1 + T)¹²` and `T⁶` multiply all points by `5`, `2`, `-64` and `-1`, and by no other
 integer. The steps of the explanation are equations between maps. -/
 theorem turns_to_numbers :
     ((∀ x y : ℤ, T (x, y) = (-y, x)) ∧ T ^ 2 = -1) ∧
     ((∀ k : ℤ, (∀ v, ((2 + T) * (2 - T)) v = k • v) ↔ k = 5) ∧
       (∀ k : ℤ, (∀ v, ((1 + T) * (1 - T)) v = k • v) ↔ k = 2) ∧
-      (∀ k : ℤ, (∀ v, ((1 + T) ^ 4 : AddMonoid.End (ℤ × ℤ)) v = k • v) ↔ k = -4) ∧
+      (∀ k : ℤ, (∀ v, ((1 + T) ^ 12 : AddMonoid.End (ℤ × ℤ)) v = k • v) ↔ k = -64) ∧
       (∀ k : ℤ, (∀ v, (T ^ 6) v = k • v) ↔ k = -1)) ∧
     ((2 + T) * (2 - T) = 4 - 2 * T + 2 * T - T ^ 2 ∧ (1 + T) * (1 - T) = 1 - T ^ 2 ∧
-      (1 + T) ^ 2 = 1 + 2 * T + T ^ 2 ∧ (1 + T) ^ 2 = 2 * T ∧ (1 + T) ^ 4 = 4 * T ^ 2 ∧
-      T ^ 6 = (T ^ 2) ^ 3) := by
+      (1 + T) ^ 2 = 1 + 2 * T + T ^ 2 ∧ (1 + T) ^ 2 = 2 * T ∧
+      T ^ 6 = (T ^ 2) ^ 3 ∧ (1 + T) ^ 12 = (2 * T) ^ 6 ∧ (2 * T) ^ 6 = 64 * T ^ 6) := by
   have e1 : (2 + T) * (2 - T) = 4 - 2 * T + 2 * T - T ^ 2 := by
     have h : T * 2 = 2 * T := (Commute.ofNat_right T 2).eq
     have h4 : (2 * 2 : AddMonoid.End (ℤ × ℤ)) = 4 := by norm_num
@@ -61,43 +61,41 @@ theorem turns_to_numbers :
     rw [mul_sub, mul_one, add_mul, one_mul, pow_two]; abel
   have e3 : (1 + T) ^ 2 = 1 + 2 * T + T ^ 2 := by noncomm_ring
   have e4 : (1 + T) ^ 2 = 2 * T := by rw [e3, T_sq]; abel
-  have e5 : (1 + T) ^ 4 = 4 * T ^ 2 := by
-    have h : (1 + T) ^ 4 = ((1 + T) ^ 2) ^ 2 := by rw [← pow_mul]
-    rw [h, e4]; noncomm_ring
-  have e6 : T ^ 6 = (T ^ 2) ^ 3 := by rw [← pow_mul]
+  have e5 : T ^ 6 = (T ^ 2) ^ 3 := by rw [← pow_mul]
+  have e6 : (1 + T) ^ 12 = (2 * T) ^ 6 := by rw [← e4, ← pow_mul]
+  have e7 : (2 * T) ^ 6 = 64 * T ^ 6 := by
+    rw [(Commute.ofNat_left 2 T).mul_pow]; norm_num
   refine ⟨⟨fun _ _ => rfl, T_sq⟩, ⟨multiplies_iff ?_, multiplies_iff ?_, multiplies_iff ?_,
-    multiplies_iff ?_⟩, e1, e2, e3, e4, e5, e6⟩
+    multiplies_iff ?_⟩, e1, e2, e3, e4, e5, e6, e7⟩
   · rw [e1, T_sq, sub_add_cancel]; norm_num
   · rw [e2, T_sq]; norm_num
+  · rw [e6, e7, e5, T_sq]; norm_num
   · rw [e5, T_sq]; norm_num
-  · rw [e6, T_sq]; norm_num
 
 /-- Drill `dev.mod.first.action.what-a-ring-does/laws-for-all-maps`. For arbitrary maps of `ℤ` the laws
-`(f + g)h = fh + gh`, `(fg)h = f(gh)` and `0f = 0` hold. The laws `f(g + h) = fg + fh` and `f0 = 0` fail
-for `f(n) = n + 1`, the first with `g(n) = h(n) = n`. The one holds for all `g` and `h` exactly when `f`
-respects sums, the other exactly when `f(0) = 0`. For additive maps all five hold. -/
+`(-f)g = -(fg)`, `(fg)h = f(gh)` and `0f = 0` hold. The laws `f(-g) = -(fg)` and `f0 = 0` fail for
+`f(n) = n + 1`, the first with `g(n) = n`. The one holds for all `g` exactly when `f(-u) = -f(u)` for all
+`u`, the other exactly when `f(0) = 0`. For additive maps all five hold. -/
 theorem laws_for_all_maps :
-    ((∀ f g h : ℤ → ℤ, (f + g) ∘ h = f ∘ h + g ∘ h) ∧
+    ((∀ f g : ℤ → ℤ, (-f) ∘ g = -(f ∘ g)) ∧
       (∀ f g h : ℤ → ℤ, (f ∘ g) ∘ h = f ∘ (g ∘ h)) ∧
-      (¬ ∀ f g h : ℤ → ℤ, f ∘ (g + h) = f ∘ g + f ∘ h) ∧
+      (¬ ∀ f g : ℤ → ℤ, f ∘ (-g) = -(f ∘ g)) ∧
       (∀ f : ℤ → ℤ, (0 : ℤ → ℤ) ∘ f = 0) ∧
       ¬ ∀ f : ℤ → ℤ, f ∘ (0 : ℤ → ℤ) = 0) ∧
     (let s : ℤ → ℤ := fun n => n + 1
-     s ∘ (id + id) ≠ s ∘ id + s ∘ id ∧ s ∘ (0 : ℤ → ℤ) ≠ 0) ∧
-    (∀ f : ℤ → ℤ, (∀ g h : ℤ → ℤ, f ∘ (g + h) = f ∘ g + f ∘ h) ↔ ∀ u v, f (u + v) = f u + f v) ∧
+     s ∘ (-id) ≠ -(s ∘ id) ∧ s ∘ (0 : ℤ → ℤ) ≠ 0) ∧
+    (∀ f : ℤ → ℤ, (∀ g : ℤ → ℤ, f ∘ (-g) = -(f ∘ g)) ↔ ∀ u, f (-u) = -f u) ∧
     (∀ f : ℤ → ℤ, f ∘ (0 : ℤ → ℤ) = 0 ↔ f 0 = 0) ∧
-    (∀ f g h : AddMonoid.End ℤ, (f + g) * h = f * h + g * h ∧ (f * g) * h = f * (g * h) ∧
-      f * (g + h) = f * g + f * h ∧ 0 * f = 0 ∧ f * 0 = 0) := by
-  have h3 : (fun n : ℤ => n + 1) ∘ (id + id) ≠
-      (fun n : ℤ => n + 1) ∘ id + (fun n : ℤ => n + 1) ∘ id := fun h =>
+    (∀ f g h : AddMonoid.End ℤ, (-f) * g = -(f * g) ∧ (f * g) * h = f * (g * h) ∧
+      f * (-g) = -(f * g) ∧ 0 * f = 0 ∧ f * 0 = 0) := by
+  have h3 : (fun n : ℤ => n + 1) ∘ (-id) ≠ -((fun n : ℤ => n + 1) ∘ id) := fun h =>
     absurd (congrFun h 0) (by decide)
   have h5 : (fun n : ℤ => n + 1) ∘ (0 : ℤ → ℤ) ≠ 0 := fun h => absurd (congrFun h 0) (by decide)
-  exact ⟨⟨fun _ _ _ => rfl, fun _ _ _ => rfl, fun h => h3 (h _ _ _), fun _ => rfl,
+  exact ⟨⟨fun _ _ => rfl, fun _ _ _ => rfl, fun h => h3 (h _ _), fun _ => rfl,
       fun h => h5 (h _)⟩, ⟨h3, h5⟩,
-    fun f => ⟨fun H u v => congrFun (H (fun _ => u) (fun _ => v)) 0,
-      fun H g h => funext fun n => H (g n) (h n)⟩,
+    fun f => ⟨fun H u => congrFun (H (fun _ => u)) 0, fun H g => funext fun n => H (g n)⟩,
     fun f => ⟨fun h => congrFun h 0, fun h => funext fun _ => h⟩,
-    fun f g h => ⟨add_mul f g h, mul_assoc f g h, mul_add f g h, zero_mul f, mul_zero f⟩⟩
+    fun f g h => ⟨neg_mul f g, mul_assoc f g h, mul_neg f g, zero_mul f, mul_zero f⟩⟩
 
 /-- The square of a sum in any ring. -/
 theorem square_iff {R : Type*} [Ring R] (a b : R) :
@@ -243,60 +241,81 @@ def FourLaws (m : ℤ → ℤ → ℤ) : Prop :=
     (∀ r s a, m (r * s) a = m r (m s a)) ∧ ∀ a, m 1 a = a
 
 /-- Drill `dev.mod.first.action.what-a-ring-does/which-rule-is-an-action`. Of the four rules only
-`r * a = ra` obeys the four laws. For `r * a = a` and `r * a = r²a` the law `(r + s) * a = r * a + s * a`
-fails, already for `r = s = 1` and every `a ≠ 0`, where the two sides are `a` and `2a`, and `4a` and `2a`;
-the other three laws hold. For `r * a = 0` the first three laws hold, and `1 * a = a` fails for every
-`a ≠ 0`. -/
+`r * a = ra` obeys the four laws. For `r * a = a`, `r * a = r²a` and `r * a = |r|a` the law
+`(r + s) * a = r * a + s * a` fails, for every `a ≠ 0`: the two sides are `a` and `2a` for all `r` and `s`,
+then `4a` and `2a` for `r = s = 1`, then `0` and `2a` for `r = 1` and `s = -1`. The other three laws hold for
+these three rules. -/
 theorem which_rule_is_an_action :
     (¬ FourLaws (fun _ a => a) ∧ FourLaws (fun r a => r * a) ∧
-      ¬ FourLaws (fun r a => r ^ 2 * a) ∧ ¬ FourLaws (fun _ _ => 0)) ∧
+      ¬ FourLaws (fun r a => r ^ 2 * a) ∧ ¬ FourLaws (fun r a => |r| * a)) ∧
     (let t : ℤ → ℤ → ℤ := fun _ a => a
-     (∀ r s a, t r a + t s a = 2 * a) ∧ (∀ r s a, a ≠ 0 → t (r + s) a ≠ t r a + t s a) ∧
+     (∀ r s a, t (r + s) a = a ∧ t r a + t s a = 2 * a) ∧
+      (∀ r s a, a ≠ 0 → t (r + s) a ≠ t r a + t s a) ∧
       (∀ r a b, t r (a + b) = t r a + t r b) ∧ (∀ r s a, t (r * s) a = t r (t s a)) ∧
       ∀ a, t 1 a = a) ∧
-    ((∀ a : ℤ, (1 + 1) ^ 2 * a = 4 * a ∧ 1 ^ 2 * a + 1 ^ 2 * a = 2 * a) ∧
-      (∀ a : ℤ, a ≠ 0 → 4 * a ≠ 2 * a) ∧
-      (∀ r a b : ℤ, r ^ 2 * (a + b) = r ^ 2 * a + r ^ 2 * b) ∧
-      (∀ r s a : ℤ, (r * s) ^ 2 * a = r ^ 2 * (s ^ 2 * a)) ∧ ∀ a : ℤ, 1 ^ 2 * a = a) ∧
-    (let z : ℤ → ℤ → ℤ := fun _ _ => 0
-     (∀ r a b, z r (a + b) = z r a + z r b) ∧ (∀ r s a, z (r + s) a = z r a + z s a) ∧
-      (∀ r s a, z (r * s) a = z r (z s a)) ∧ ∀ a, a ≠ 0 → z 1 a ≠ a) := by
+    (let q : ℤ → ℤ → ℤ := fun r a => r ^ 2 * a
+     (∀ a, q (1 + 1) a = 4 * a ∧ q 1 a + q 1 a = 2 * a) ∧
+      (∀ a, a ≠ 0 → q (1 + 1) a ≠ q 1 a + q 1 a) ∧
+      (∀ r a b, q r (a + b) = q r a + q r b) ∧ (∀ r s a, q (r * s) a = q r (q s a)) ∧
+      ∀ a, q 1 a = a) ∧
+    (let v : ℤ → ℤ → ℤ := fun r a => |r| * a
+     (∀ a, v (1 + -1) a = 0 ∧ v 1 a + v (-1) a = 2 * a) ∧
+      (∀ a, a ≠ 0 → v (1 + -1) a ≠ v 1 a + v (-1) a) ∧
+      (∀ r a b, v r (a + b) = v r a + v r b) ∧ (∀ r s a, v (r * s) a = v r (v s a)) ∧
+      ∀ a, v 1 a = a) := by
+  have q1 : ∀ a : ℤ, (1 + 1) ^ 2 * a = 4 * a ∧ 1 ^ 2 * a + 1 ^ 2 * a = 2 * a :=
+    fun a => ⟨by ring, by ring⟩
+  have v1 : ∀ a : ℤ, |(1 + -1 : ℤ)| * a = 0 ∧ |(1 : ℤ)| * a + |(-1 : ℤ)| * a = 2 * a :=
+    fun a => ⟨by simp, by rw [abs_neg, abs_one]; ring⟩
   refine ⟨⟨fun h => ?_, ⟨mul_add, add_mul, mul_assoc, one_mul⟩, fun h => ?_, fun h => ?_⟩,
-    ⟨fun _ _ a => (two_mul a).symm, fun _ _ a ha h => ha (left_eq_add.1 h), fun _ _ _ => rfl,
-      fun _ _ _ => rfl, fun _ => rfl⟩,
-    ⟨fun a => ⟨by ring, by ring⟩, fun a ha h => ha (by omega), fun r a b => by ring,
-      fun r s a => by ring, fun a => by ring⟩,
-    fun _ _ _ => rfl, fun _ _ _ => rfl, fun _ _ _ => rfl, fun a ha h => ha h.symm⟩
+    ⟨fun _ _ a => ⟨rfl, (two_mul a).symm⟩, fun _ _ a ha h => ha (left_eq_add.1 h),
+      fun _ _ _ => rfl, fun _ _ _ => rfl, fun _ => rfl⟩,
+    ⟨q1, fun a ha h => ha ?_, fun r a b => mul_add _ a b,
+      fun r s a => by change (r * s) ^ 2 * a = r ^ 2 * (s ^ 2 * a); ring,
+      fun a => by change 1 ^ 2 * a = a; ring⟩,
+    v1, fun a ha h => ha ?_, fun r a b => mul_add _ a b,
+    fun r s a => by change |r * s| * a = |r| * (|s| * a); rw [abs_mul, mul_assoc],
+    fun a => by change |(1 : ℤ)| * a = a; rw [abs_one, one_mul]⟩
   · exact absurd (h.2.1 1 1 1) (by decide)
   · exact absurd (h.2.1 1 1 1) (by decide)
-  · exact absurd (h.2.2.2 1) (by decide)
+  · exact absurd (h.2.1 1 (-1) 1) (by decide)
+  · have := (q1 a).1.symm.trans (h.trans (q1 a).2)
+    omega
+  · have := (v1 a).1.symm.trans (h.trans (v1 a).2)
+    omega
 
-/-- Drill `dev.mod.first.action.what-a-ring-does/law-and-sentence`. Let `act r a = ra` be any product of the
-elements of a ring `R` with those of an abelian group `A`, and `λ_r` the map `a ↦ ra`. The law
-`(rs)a = r(sa)` says that `λ_{rs}` is first `λ_s`, then `λ_r`. The other laws say that each `λ_r` is additive,
-that `λ_{r+s} = λ_r + λ_s`, and that `λ_1` changes nothing. These three together do not imply that `λ_{rs}` is
-first `λ_s`, then `λ_r`: they hold and this fails when `(a, b)` in `ℤ × ℤ` acts on `ℤ` as `2a - b`. -/
-theorem law_and_sentence :
-    (∀ (R A : Type*) [Ring R] [AddCommGroup A] (act : R → A → A),
-      ((∀ r s a, act (r * s) a = act r (act s a)) ↔ ∀ r s, act (r * s) = act r ∘ act s) ∧
-      ((∀ r a b, act r (a + b) = act r a + act r b) ↔ ∀ r, ∃ l : A →+ A, ⇑l = act r) ∧
-      ((∀ r s a, act (r + s) a = act r a + act s a) ↔ ∀ r s, act (r + s) = act r + act s) ∧
-      ((∀ a, act 1 a = a) ↔ act 1 = id)) ∧
-    (let act : ℤ × ℤ → ℤ → ℤ := fun r a => (2 * r.1 - r.2) * a
-     (∀ r a b, act r (a + b) = act r a + act r b) ∧
-     (∀ r s a, act (r + s) a = act r a + act s a) ∧ (∀ a, act 1 a = a) ∧
-     ¬ ∀ r s, act (r * s) = act r ∘ act s) := by
-  refine ⟨fun R A _ _ act => ⟨⟨fun h r s => funext (h r s), fun h r s => congrFun (h r s)⟩,
-    ⟨fun h r => ⟨AddMonoidHom.mk' (act r) (h r), rfl⟩, fun h r a b => ?_⟩,
-    ⟨fun h r s => funext (h r s), fun h r s => congrFun (h r s)⟩, ⟨funext, congrFun⟩⟩,
-    fun r a b => mul_add _ a b, fun r s a => ?_, fun a => ?_, fun h => ?_⟩
-  · obtain ⟨l, hl⟩ := h r
-    rw [← hl, map_add]
-  · change (2 * (r.1 + s.1) - (r.2 + s.2)) * a = _
-    ring
-  · change (2 * 1 - 1) * a = a
-    ring
-  · exact absurd (congrFun (h (1, 0) (1, 0)) 1) (by decide)
+/-- Drill `dev.mod.first.action.what-a-ring-does/which-law-fails`. For the rule `(a + bi) * n = an` the first,
+the second and the fourth law of a module hold, and the third fails: `i * (i * n) = 0`, but `i · i = -1` and
+`(-1) * n = -n`, which differ for every `n ≠ 0`. In every action of the Gaussian integers on the group of
+integers `i` would act as multiplication by an integer `c` with `c² = -1`. There is no such `c`, and so there is
+no such action. -/
+theorem which_law_fails :
+    let p : GaussianInt → ℤ → ℤ := fun r n => r.re * n
+    (∀ a b n : ℤ, p ⟨a, b⟩ n = a * n) ∧
+    ((∀ r m n, p r (m + n) = p r m + p r n) ∧ (∀ r s n, p (r + s) n = p r n + p s n) ∧
+      (¬ ∀ r s n, p (r * s) n = p r (p s n)) ∧ ∀ n, p 1 n = n) ∧
+    ((∀ n, p ⟨0, 1⟩ n = 0 ∧ p ⟨0, 1⟩ (p ⟨0, 1⟩ n) = 0) ∧
+      (⟨0, 1⟩ * ⟨0, 1⟩ : GaussianInt) = -1 ∧ (∀ n, p (-1) n = -n) ∧
+      ∀ n, n ≠ 0 → p (⟨0, 1⟩ * ⟨0, 1⟩) n ≠ p ⟨0, 1⟩ (p ⟨0, 1⟩ n)) ∧
+    ((∀ m : Module GaussianInt ℤ, ∃ c : ℤ, c ^ 2 = -1 ∧ ∀ n, act m ⟨0, 1⟩ n = c * n) ∧
+      (¬ ∃ c : ℤ, c ^ 2 = -1) ∧ IsEmpty (Module GaussianInt ℤ)) := by
+  intro p
+  have i0 : ∀ n, p ⟨0, 1⟩ n = 0 := fun n => zero_mul n
+  have ii : (⟨0, 1⟩ * ⟨0, 1⟩ : GaussianInt) = -1 := by decide
+  have neg : ∀ n, p (-1) n = -n := fun n => neg_one_mul n
+  have ne : ∀ n, n ≠ 0 → p (⟨0, 1⟩ * ⟨0, 1⟩) n ≠ p ⟨0, 1⟩ (p ⟨0, 1⟩ n) := fun n hn h => by
+    rw [ii, neg, i0] at h
+    exact hn (neg_eq_zero.1 h)
+  have root : ∀ m : Module GaussianInt ℤ, ∃ c : ℤ, c ^ 2 = -1 ∧ ∀ n, act m ⟨0, 1⟩ n = c * n := by
+    intro m
+    have hs : Function.Surjective (Int.cast : ℤ → ℤ) := fun k => ⟨k, rfl⟩
+    have h := (turnEquiv hs (gaussEquiv ℤ m)).2
+    exact ⟨_, (pow_two _).trans h, eq_mul_at_one hs (gaussEquiv ℤ m).1⟩
+  have none : ¬ ∃ c : ℤ, c ^ 2 = -1 := fun ⟨c, hc⟩ => by nlinarith [sq_nonneg c]
+  exact ⟨fun _ _ _ => rfl, ⟨fun r => mul_add r.re, fun r s => add_mul r.re s.re,
+      fun h => ne 1 one_ne_zero (h _ _ _), one_mul⟩,
+    ⟨fun n => ⟨i0 n, i0 _⟩, ii, neg, ne⟩, root, none,
+    ⟨fun m => none ((root m).imp fun _ h => h.1)⟩⟩
 
 /-! ### Count the ways -/
 
@@ -355,6 +374,27 @@ theorem finite_group_and_fractions :
 /-- The quarter turn on `Col`, where the pair `(x, y)` is `![x, y]`. -/
 def turn (v : Col) : Col := ![-v 1, v 0]
 
+/-- The subgroup of all `(x, y)` with `x` and `y` divisible by `3`. -/
+def bothThree : AddSubgroup Col where
+  carrier := {v | 3 ∣ v 0 ∧ 3 ∣ v 1}
+  zero_mem' := ⟨dvd_zero 3, dvd_zero 3⟩
+  add_mem' hv hw := ⟨dvd_add hv.1 hw.1, dvd_add hv.2 hw.2⟩
+  neg_mem' hv := ⟨(dvd_neg).2 hv.1, (dvd_neg).2 hv.2⟩
+
+/-- The subgroup of all `(x, y)` with `x - y` divisible by `3`. -/
+def differenceThree : AddSubgroup Col where
+  carrier := {v | 3 ∣ v 0 - v 1}
+  zero_mem' := by simp
+  add_mem' {v w} hv hw := by
+    change 3 ∣ (v 0 + w 0) - (v 1 + w 1)
+    have h1 : 3 ∣ v 0 - v 1 := hv
+    have h2 : 3 ∣ w 0 - w 1 := hw
+    omega
+  neg_mem' {v} hv := by
+    change 3 ∣ -v 0 - -v 1
+    have h1 : 3 ∣ v 0 - v 1 := hv
+    omega
+
 /-- The subgroup of all `(x, y)` with `y` even. -/
 def secondEven : AddSubgroup Col where
   carrier := {v | Even (v 1)}
@@ -377,35 +417,42 @@ def byFive : AddSubgroup Col where
     omega
 
 /-- Drill `dev.mod.first.action.what-a-ring-does/kept-by-the-turn`. All four sets are subgroups. The quarter
-turn maps the first and the third into themselves, and not the second and the fourth, which contain `(1, 0)`
-but not `(0, 1)`. A subgroup is kept by the turn exactly when it is a submodule for the action of the
-Gaussian integers with `i` as the quarter turn, so the first and the third are submodules. -/
+turn maps the first and the third into themselves. It does not do so with the second, which contains `(1, 0)` but
+not `(0, 1)`, nor with the fourth, which contains `(1, 1)` but not `(-1, 1)`. A subgroup is kept by the turn
+exactly when it is a submodule for the action of the Gaussian integers with `i` as the quarter turn, so the first
+and the third are submodules. -/
 theorem kept_by_the_turn :
-    ((∀ x y : ℤ, ![x, y] ∈ evenSum ↔ Even (x + y)) ∧ (∀ x y : ℤ, ![x, y] ∈ secondEven ↔ Even y) ∧
-      (∀ x y : ℤ, ![x, y] ∈ byFive ↔ 5 ∣ x + 2 * y) ∧ (∀ x y : ℤ, ![x, y] ∈ axis ↔ y = 0) ∧
+    ((∀ x y : ℤ, ![x, y] ∈ bothThree ↔ 3 ∣ x ∧ 3 ∣ y) ∧
+      (∀ x y : ℤ, ![x, y] ∈ secondEven ↔ Even y) ∧
+      (∀ x y : ℤ, ![x, y] ∈ byFive ↔ 5 ∣ x + 2 * y) ∧
+      (∀ x y : ℤ, ![x, y] ∈ differenceThree ↔ 3 ∣ x - y) ∧
       ∀ x y : ℤ, turn ![x, y] = ![-y, x]) ∧
-    (Set.MapsTo turn evenSum evenSum ∧ ¬ Set.MapsTo turn secondEven secondEven ∧
-      Set.MapsTo turn byFive byFive ∧ ¬ Set.MapsTo turn axis axis) ∧
-    ((∀ x y : ℤ, -y + x = (x + y) - 2 * y) ∧
-      (∀ x y : ℤ, -y + 2 * x = 2 * (x + 2 * y) - 5 * y) ∧ turn ![1, 0] = ![0, 1] ∧
-      ![1, 0] ∈ secondEven ∧ ![0, 1] ∉ secondEven ∧ ![1, 0] ∈ axis ∧ ![0, 1] ∉ axis) ∧
+    (Set.MapsTo turn bothThree bothThree ∧ ¬ Set.MapsTo turn secondEven secondEven ∧
+      Set.MapsTo turn byFive byFive ∧ ¬ Set.MapsTo turn differenceThree differenceThree) ∧
+    ((∀ x y : ℤ, 3 ∣ x ∧ 3 ∣ y → 3 ∣ -y ∧ 3 ∣ x) ∧
+      (∀ x y : ℤ, -y + 2 * x = 2 * (x + 2 * y) - 5 * y) ∧
+      (turn ![1, 0] = ![0, 1] ∧ ![1, 0] ∈ secondEven ∧ ![0, 1] ∉ secondEven) ∧
+      turn ![1, 1] = ![-1, 1] ∧ ![1, 1] ∈ differenceThree ∧ ![-1, 1] ∉ differenceThree) ∧
     ((∀ v, act gauss ⟨0, 1⟩ v = turn v) ∧
       (∀ H : AddSubgroup Col, IsSub gauss (H : Set Col) ↔ Set.MapsTo turn H H) ∧
-      IsSub gauss (evenSum : Set Col) ∧ IsSub gauss (byFive : Set Col)) := by
+      IsSub gauss (bothThree : Set Col) ∧ IsSub gauss (byFive : Set Col)) := by
   have t : turn ![1, 0] = ![0, 1] := by decide
+  have u : turn ![1, 1] = ![-1, 1] := by decide
   have a1 : ![1, 0] ∈ secondEven := ⟨0, rfl⟩
   have a2 : ![0, 1] ∉ secondEven := fun h => absurd (show Even (1 : ℤ) from h) (by decide)
-  have b1 : ![1, 0] ∈ axis := rfl
-  have b2 : ![0, 1] ∉ axis := fun h => absurd (show (1 : ℤ) = 0 from h) (by decide)
+  have b1 : ![1, 1] ∈ differenceThree := dvd_zero 3
+  have b2 : ![-1, 1] ∉ differenceThree := fun h =>
+    absurd (show (3 : ℤ) ∣ -1 - 1 from h) (by decide)
+  have three : Set.MapsTo turn bothThree bothThree := fun v hv => ⟨(dvd_neg).2 hv.2, hv.1⟩
   have five : Set.MapsTo turn byFive byFive := fun v hv => by
     change 5 ∣ -v 1 + 2 * v 0
     have h1 : 5 ∣ v 0 + 2 * v 1 := hv
     omega
   refine ⟨⟨fun _ _ => Iff.rfl, fun _ _ => Iff.rfl, fun _ _ => Iff.rfl, fun _ _ => Iff.rfl,
       fun _ _ => rfl⟩,
-    ⟨(gauss_sub evenSum).1 gauss_even, fun h => a2 (t ▸ h a1), five, fun h => b2 (t ▸ h b1)⟩,
-    ⟨fun x y => by ring, fun x y => by ring, t, a1, a2, b1, b2⟩,
-    fun v => ?_, gauss_sub, gauss_even, (gauss_sub byFive).2 five⟩
+    ⟨three, fun h => a2 (t ▸ h a1), five, fun h => b2 (u ▸ h b1)⟩,
+    ⟨fun x y h => ⟨(dvd_neg).2 h.2, h.1⟩, fun x y => by ring, ⟨t, a1, a2⟩, u, b1, b2⟩,
+    fun v => ?_, gauss_sub, (gauss_sub bothThree).2 three, (gauss_sub byFive).2 five⟩
   rw [act_gaussCol]
   ext i; fin_cases i <;> simp [turn]
 
@@ -476,26 +523,26 @@ theorem commutes_with_the_turn :
 /-! ### Look at `1` -/
 
 /-- Drill `dev.mod.first.action.what-a-ring-does/which-multiplication`. The second map is multiplication by `i`
-and the fourth by `1 + 2i`. The first and the third are not multiplication by any Gaussian integer: they send `1`
-to `1`, so this could only be `1`, but they send `i` to `-i` and to `0`. In every ring, if `f(z) = rz` for all
+and the fourth by `1 + 2i`. The first and the third are not multiplication by any Gaussian integer. The first sends
+`1` to `i`, so this could only be `i`, but it sends `i` to `1`, and `i · i = -1`. The third sends `1` to `1`, so this
+could only be `1`, but it sends `i` to `0`. In every ring, if `f(z) = rz` for all
 `z`, then `r = f(1)`. -/
 theorem which_multiplication :
-    let f₀ : GaussianInt → GaussianInt := fun z => ⟨z.re, -z.im⟩
+    let f₀ : GaussianInt → GaussianInt := fun z => ⟨z.im, z.re⟩
     let f₁ : GaussianInt → GaussianInt := fun z => ⟨-z.im, z.re⟩
     let f₂ : GaussianInt → GaussianInt := fun z => ⟨z.re, 0⟩
     let f₃ : GaussianInt → GaussianInt := fun z => ⟨z.re - 2 * z.im, 2 * z.re + z.im⟩
     ((¬ ∃ r, ∀ z, f₀ z = r * z) ∧ (∃ r, ∀ z, f₁ z = r * z) ∧ (¬ ∃ r, ∀ z, f₂ z = r * z) ∧
       ∃ r, ∀ z, f₃ z = r * z) ∧
     (∀ (R : Type*) [Ring R] (f : R → R) (r : R), (∀ z, f z = r * z) → r = f 1) ∧
-    (f₀ 1 = 1 ∧ f₁ 1 = ⟨0, 1⟩ ∧ f₂ 1 = 1 ∧ f₃ 1 = ⟨1, 2⟩) ∧
-    (f₀ ⟨0, 1⟩ = -⟨0, 1⟩ ∧ f₀ ⟨0, 1⟩ ≠ ⟨0, 1⟩ ∧ f₂ ⟨0, 1⟩ = 0) ∧
+    (f₀ 1 = ⟨0, 1⟩ ∧ f₁ 1 = ⟨0, 1⟩ ∧ f₂ 1 = 1 ∧ f₃ 1 = ⟨1, 2⟩) ∧
+    (f₀ ⟨0, 1⟩ = 1 ∧ (⟨0, 1⟩ * ⟨0, 1⟩ : GaussianInt) = -1 ∧ f₂ ⟨0, 1⟩ = 0) ∧
     ((∀ z, f₁ z = ⟨0, 1⟩ * z) ∧ ∀ z, f₃ z = ⟨1, 2⟩ * z) := by
   intro f₀ f₁ f₂ f₃
-  have at1 : ∀ (f : GaussianInt → GaussianInt), f 1 = 1 → f ⟨0, 1⟩ ≠ ⟨0, 1⟩ →
+  have test : ∀ (f : GaussianInt → GaussianInt), f ⟨0, 1⟩ ≠ f 1 * ⟨0, 1⟩ →
       ¬ ∃ r, ∀ z, f z = r * z := by
-    rintro f h1 hi ⟨r, hr⟩
-    have hr1 : r = 1 := by rw [← mul_one r, ← hr, h1]
-    exact hi (by rw [hr, hr1, one_mul])
+    rintro f hi ⟨r, hr⟩
+    exact hi (by rw [hr 1, mul_one, hr])
   have m1 : ∀ z, f₁ z = ⟨0, 1⟩ * z := fun z => by
     ext
     · change -z.im = 0 * z.re + -1 * 1 * z.im
@@ -508,7 +555,7 @@ theorem which_multiplication :
       ring
     · change 2 * z.re + z.im = 1 * z.im + 2 * z.re
       ring
-  exact ⟨⟨at1 f₀ (by decide) (by decide), ⟨_, m1⟩, at1 f₂ (by decide) (by decide), ⟨_, m3⟩⟩,
+  exact ⟨⟨test f₀ (by decide), ⟨_, m1⟩, test f₂ (by decide), ⟨_, m3⟩⟩,
     fun R _ f r h => by rw [h, mul_one], by decide, by decide, m1, m3⟩
 
 /-- The set `{0, 4}` on the clock with eight hours. It is closed under sums, negatives and products, and so it

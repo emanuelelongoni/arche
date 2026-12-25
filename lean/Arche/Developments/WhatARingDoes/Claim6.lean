@@ -89,10 +89,13 @@ theorem certificate :
       (∀ c a, times c a = c * a) ∧
       {J : AddMonoid.End (ZMod 5) | J ^ 2 = -1}.ncard = 2 ∧
       Nat.card (Module GaussianInt (ZMod 5)) = 2) ∧
-    -- on `ℤ²` there are infinitely many, and the quarter turn is one of them
+    -- on `ℤ²` there are infinitely many: `root k` is one for each integer `k`, different `k` give
+    -- different maps, and `k = 0` gives the quarter turn
     ({J : AddMonoid.End (ℤ × ℤ) | J ^ 2 = -1}.Infinite ∧
       Infinite (Module GaussianInt (ℤ × ℤ)) ∧
-      (∀ x y : ℤ, T (x, y) = (-y, x)) ∧ T ^ 2 = -1) := by
+      (∀ k x y : ℤ, root k (x, y) = (k * x - (k ^ 2 + 1) * y, x - k * y)) ∧
+      (∀ k : ℤ, root k ^ 2 = -1) ∧ Function.Injective root ∧
+      (∀ x y : ℤ, T (x, y) = (-y, x)) ∧ T ^ 2 = -1 ∧ root 0 = T) := by
   have h5 : {J : AddMonoid.End (ZMod 5) | J ^ 2 = -1} = {times 2, times 3} :=
     Set.ext five_iff
   have c5 : {J : AddMonoid.End (ZMod 5) | J ^ 2 = -1}.ncard = 2 := by
@@ -100,7 +103,8 @@ theorem certificate :
   have inf : {J : AddMonoid.End (ℤ × ℤ) | J ^ 2 = -1}.Infinite :=
     Set.infinite_of_injective_forall_mem root_injective root_sq
   refine ⟨fun A _ => ⟨structures A, fun _ _ => rfl, fun _ _ _ _ => rfl⟩, ?_,
-    ⟨h5, times_apply, c5, ?_⟩, inf, ?_, fun _ _ => rfl, (sq_iff T).1 fun v => rfl⟩
+    ⟨h5, times_apply, c5, ?_⟩, inf, ?_, fun _ _ _ => rfl,
+    root_sq, root_injective, fun _ _ => rfl, (sq_iff T).1 fun v => rfl, ?_⟩
   · rintro ⟨J, hJ⟩
     have h := (sq_iff J).2 hJ 1
     rw [eq_mul_at_one (R := ℤ) (fun k => ⟨k, rfl⟩) J (J 1)] at h
@@ -109,5 +113,9 @@ theorem certificate :
     exact c5
   · have := inf.to_subtype
     exact (structures (ℤ × ℤ)).symm.infinite_iff.1 this
+  · refine DFunLike.ext _ _ ?_
+    rintro ⟨x, y⟩
+    change (0 * x - (0 ^ 2 + 1) * y, x - 0 * y) = (-y, x)
+    ext <;> ring
 
 end Arche.Developments.WhatARingDoes.Claim6

@@ -20,7 +20,7 @@ $$(1 + T)(1 + T) = 1 + 2T + T^2 = 2T .$$
 
 Indeed two quarter turns take every point to its negative, so $T^2 = -1$. Four steps are then $2T \cdot 2T = 4T^2 = -4$, and eight are $(-4)(-4) = 16$.
 
-This was a calculation with *things one can do*, as if they were numbers. We multiplied out a bracket. We even used a square root of $-1$, and nobody had to invent it. Who allowed us to do that? With which maps can one calculate like this, and which rules may one use?
+This was a calculation with *things one can do*, as if they were numbers. We multiplied out a bracket. We even used a square root of $-1$, and nobody had to invent it. What allows us to do that? With which maps can one calculate like this, and which rules may one use?
 
 ## Adding maps, and doing one after the other
 
@@ -79,7 +79,7 @@ and such that there is an element $1$ with $1a = a = a1$ for all $a$.
 
 Look at what the list leaves out. It does not say that $ab = ba$. A ring in which this always holds is called [*commutative*](/atom/ring.commutative). It does not say that one can divide. A commutative ring with $1 \ne 0$ in which every $a \ne 0$ has an inverse, a $b$ with $ab = 1$, is a [*field*](/atom/ring.witt.field). It does not even say that $1 \ne 0$. If $A$ has only the element $0$, then there is only one map from $A$ to $A$, and it is both $0$ and $1$.
 
-The integers form a commutative ring, and the fractions form a field. And $\operatorname{End}(\mathbb{Z}^2)$ is a ring that contains $T$. This is who allowed us to multiply out the bracket.
+The integers form a commutative ring, and the fractions form a field. And $\operatorname{End}(\mathbb{Z}^2)$ is a ring that contains $T$. This is what allows us to multiply out the bracket.
 
 ::drills brackets
 
@@ -103,7 +103,7 @@ $$\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 4 \\ 2 & 3 \
 because the quarter turn takes $(1, 2)$ to $(-2, 1)$ and $(4, 3)$ to $(-3, 4)$. If one writes this out with letters, one gets the rule by which matrices are multiplied everywhere: the entry in row $i$ and column $j$ comes from row $i$ of the first and column $j$ of the second. Nobody had to make it up, for it is what composition does. And it makes sense for entries from any ring.
 
 :::atom ring.divisors.matrices | Matrices over a ring
-Let $R$ be a ring and $n \ge 1$. The $n \times n$ matrices with entries in $R$ form a ring $M_n(R)$. Sums are taken place by place. If $a_1, \dots, a_n$ is row $i$ of $A$ and $b_1, \dots, b_n$ is column $j$ of $B$, then the entry of $AB$ in row $i$ and column $j$ is $a_1b_1 + \cdots + a_nb_n$. The identity has $1$ on the diagonal and $0$ elsewhere. If $n \ge 2$ and $1 \ne 0$ in $R$, this ring is not commutative.
+Let $R$ be a ring and $n \ge 1$. The $n \times n$ matrices with entries in $R$ form a ring $M_n(R)$. Sums are taken place by place. If $a_1, \dots, a_n$ is row $i$ of $A$ and $b_1, \dots, b_n$ is column $j$ of $B$, then the entry of $AB$ in row $i$ and column $j$ is $a_1b_1 + \cdots + a_nb_n$. The $1$ of this ring has $1$ on the diagonal, from the top left to the bottom right, and $0$ elsewhere. If $n \ge 2$ and $1 \ne 0$ in $R$, this ring is not commutative.
 :::
 
 [Why this is so for every $R$ and $n$](/atom/ring.divisors.matrices) is a calculation of the same kind. Up to names, $\operatorname{End}(\mathbb{Z}^2)$ is $M_2(\mathbb{Z})$, and here two maps show that the order matters. Let $p(x, y) = (x, 0)$ and $w(x, y) = (y, x)$. First exchange and then erase, and $(1, 0)$ goes to $(0, 0)$. First erase and then exchange, [and it goes to $(0, 1)$][^order]. So $pw \ne wp$.
@@ -191,7 +191,7 @@ This was your guess. Which ring surprised you?
 
 ## What the ring sees
 
-Let a ring act on $A$. Which parts of $A$ does it leave whole? A *submodule* of a module is a subset that contains $0$ and is closed under addition and under everything the ring does. If $a$ and $b$ lie in it, so do $a + b$ and all $ra$. (Then $-a$ lies in it too, for it is $(-1)a$, because $a + (-1)a = (1 - 1)a = 0$.)
+Let a ring act on $A$. Which parts of $A$ does it leave whole? A *submodule* of a module is a subset that contains $0$ and is closed under addition and under everything the ring does. If $a$ and $b$ lie in it, so do $a + b$ and all $ra$. (Then $-a$ lies in it too, for it is $(-1)a$, because $a + (-1)a = (1 - 1)a = 0a$, and $0a = 0$ since $0a = (0 + 0)a = 0a + 0a$.)
 
 Let four rings act on the same group $\mathbb{Z}^2$: the integers by multiples, the Gaussian integers with $T$ for $i$, the pairs of integers, added and multiplied place by place, by $(a, b)(x, y) = (ax, by)$, and all matrices. And look at [four subsets][^four]: the line $L$ of all $(x, 0)$, the diagonal $D$ of all $(x, x)$, the set $C$ of all $(x, y)$ with $x + y$ even, and the set $E$ in which both $x$ and $y$ are even.
 
@@ -250,7 +250,7 @@ For the second part, $\lambda_r(xs) = rxs = \lambda_r(x)s$. And if $f(xs) = f(x)
   Multiplying by an element other than $0$ keeps the sense in which the corners follow one another. The mirror turns it round: $0$, $1$, $1 + i$, $i$ go to the left about, and their images to the right about.
 
 :::note
-*The same idea for groups.* Each element of a group moves the elements of the group by multiplication, and one recognises it by where it sends the identity. So every group is, up to the names of its elements, a group of permutations. This is [Cayley's theorem](/atom/grp.permutations.cayley). For a ring there is more to check, since sums have to be respected too.
+*If you know groups:* the same idea works there. Each element of a group moves the elements of the group by multiplication, and one recognises it by where it sends the identity. So every group is, up to the names of its elements, a group of permutations. This is [Cayley's theorem](/atom/grp.permutations.cayley). For a ring there is more to check, since sums have to be respected too.
 :::
 
 So the answer to our first question is complete. The rules of a ring are exactly the rules for calculating with additive maps: they hold for all such maps, and every system in which they hold consists, up to names, of such maps.

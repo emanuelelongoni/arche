@@ -299,5 +299,5 @@ with Fig("anywhere", 126) as f:
             f.dot(*at(*p), "b", 2.8)
         x = at(2, 1); f.dot(*x, "a", 4.6)
         f.arrow(*at(0, 0), *at(1, 0), cut=(0, 3)); f.arrow(*at(0, 0), *at(0, 1), cut=(0, 3))
-    f.text(26, 118, "_b_₁"); f.text(5, 92, "_b_₂"); f.text(156, 122, "_w_₁"); f.text(140, 90, "_w_₂")
+    f.text(26, 118, "_b_₁"); f.text(5, 92, "_b_₂"); f.text(156, 122, "_w_₁"); f.text(133, 80, "_w_₂")
     f.arrow(92, 62, 132, 62, cut=(4, 4)); f.text(112, 54, "_T_")

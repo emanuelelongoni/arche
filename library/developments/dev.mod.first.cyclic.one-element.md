@@ -89,7 +89,7 @@ So everything depends on the *scalars*, the elements of $R$, that lead back to $
 
 $$\operatorname{ann}(x) = \lbrace r \in R : rx = 0 \rbrace .$$
 
-It is a left ideal of $R$: if $rx = 0$ and $sx = 0$, then $(r + s)x = 0$, and $(tr)x = t(rx) = 0$ for every $t$ in $R$.
+It is a left ideal of $R$: $0x = 0$, and if $rx = 0$ and $sx = 0$, then $(r + s)x = 0$, and $(tr)x = t(rx) = 0$ for every $t$ in $R$.
 
 For $8$ on the clock with twelve hours the annihilator consists of the numbers $r$ for which $12$ divides $8r$. These are the multiples of $3$. For $40$ on the clock with sixty minutes they are the multiples of $3$ again. Two numbers of steps lead to the same place if and only if [they differ by a multiple of $3$][^fold], on both clocks. This is why nobody can tell the walks apart.
 
@@ -148,13 +148,13 @@ This answers our question. Tell me which scalars kill $x$, and I can calculate w
 This is what you wanted to tell me about $x$. Is it enough?
 :::
 
-For $R = \mathbb{Z}$ the annihilator is some $n\mathbb{Z}$, so one number is enough, the least $n \ge 1$ with $nx = 0$, or $0$ if there is none. On the clock with $n$ hours $1$ generates everything, and its annihilator is $n\mathbb{Z}$. So every cyclic abelian group is, up to names, a clock or $\mathbb{Z}$ itself. Here it would even be enough to tell me how many multiples $x$ has. For other rings that is not enough, as we shall see.
+For $R = \mathbb{Z}$ the annihilator is some $n\mathbb{Z}$, so one number is enough, the least $n \ge 1$ with $nx = 0$, or $0$ if there is none. On the clock with $n$ hours $1$ generates everything, and its annihilator is $n\mathbb{Z}$. So every cyclic abelian group is, up to names, a clock or $\mathbb{Z}$ itself. Here it would even be enough to tell me how many multiples $x$ has. For other rings it may not be enough, as we shall see.
 
 Over a [field][^field] this question hardly comes up. If $r \ne 0$ and $rx = 0$, then $x = r^{-1}(rx) = 0$. So an $x \ne 0$ is killed by $0$ only, and any two of them generate modules that look alike. Over other rings two elements that are not $0$ may behave differently, as $8$ and $9$ do on the clock with twelve hours.
 
 Here is a case with another ring. [Let the Gaussian integers act on the clock with five hours][^gauss], with $i$ as multiplication by $2$. Then $a + bi$ sends $1$ to $a + 2b$. So $1$ generates everything, and its annihilator $I$ consists of the $a + bi$ for which $5$ divides $a + 2b$. The theorem says that $\mathbb{Z}[i]/I$ is this clock.
 
-If $i$ acts as multiplication by $3$ instead, which also has the square $-1$ on this clock, then $1$ is killed by the $a + bi$ for which $5$ divides $a + 3b$. The number $2 - i$ lies in the first ideal and not in the second. Both modules have five elements, and they are different modules.
+If $i$ acts as multiplication by $3$ instead, which also has the square $-1$ on this clock, then $1$ is killed by the $a + bi$ for which $5$ divides $a + 3b$. The number $2 - i$ sends every hour to $0$ in the first module. In the second it acts as multiplication by $2 - 3 = -1$. So no linear bijection leads from one to the other, though both have five elements.
 
 [^field]: A commutative ring with $1 \ne 0$ in which every $r \ne 0$ has an inverse $r^{-1}$. A module over a field is called a *vector space*.
 
@@ -169,7 +169,7 @@ If $i$ acts as multiplication by $3$ instead, which also has the square $-1$ on 
 
 ## Any linear map
 
-That the multiples of $x$ correspond to cosets had little to do with $x$. Let $f : M \to P$ be any linear map, and let $K$ be its *kernel*, the set of all $m$ with $f(m) = 0$. It is a submodule: if $f$ sends $m$ and $m'$ to $0$, then also $m + m'$ and $rm$. Then $f(m) = f(m')$ exactly when $m - m'$ lies in $K$. So the values of $f$ correspond to the cosets of $K$.
+That the multiples of $x$ correspond to cosets had little to do with $x$. Let $f : M \to P$ be any linear map, and let $K$ be its *kernel*, the set of all $m$ with $f(m) = 0$. It is a submodule: $f(0) = 0$, and if $f$ sends $m$ and $m'$ to $0$, then also $m + m'$ and $rm$. Then $f(m) = f(m')$ exactly when $m - m'$ lies in $K$. So the values of $f$ correspond to the cosets of $K$.
 
 :::atom mod.kernel.image | A linear map through its kernel
 Let $f : M \to P$ be a linear map with kernel $K$. The map

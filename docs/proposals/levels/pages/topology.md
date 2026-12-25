@@ -670,7 +670,7 @@ Algebra from pieces.
 ### What does an alternating sum know about a space?
 
 1. **Why does the count not depend on the cutting?** 4 atoms.
-   - *Needs, traced:* [What does inclusion and exclusion undo?](combinatorics.md#count-first) · [What is the sign of a permutation?](groups.md#cycles) · [What is a face?](geometry.md#polytopes)
+   - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles) · [What is a face?](geometry.md#polytopes)
 2. **When must a map have a fixed point?** 4 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [Why does the count not depend on the cutting?](#euler) · [What do few points decide?](geometry.md#helly) · [What follows from the bare fact that a sphere cannot be shrunk to a point?](#homology)
 3. **Why does a trace count fixed points?** *(bridge)* 6 atoms.

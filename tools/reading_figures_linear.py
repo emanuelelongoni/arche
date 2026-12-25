@@ -591,3 +591,46 @@ if reading("dev.lin.rank.factor.from-what-you-know"):
         for ox, flip in ((20, False), (150, True)):
             triangle(f, ox, 22, 84, flip)
             f.text(ox + 42, 14, "_T_", size=13); f.text(ox + 33, 68, "_S_", size=13); f.text(ox + 96, 61, "_R_", size=13)
+
+if reading("dev.lin.dual.annihilator.equations-of-a-subspace"):
+    # W is the line through (3, 1); f(x, y) = c (x - 3 y), scaled so that f(v) = 1.
+    with Fig("outside", 176) as f:
+        d, v, u = (3, 1), (-.6, 1.15), 32
+        g = lambda p: (p[0] * d[1] - p[1] * d[0]) / (v[0] * d[1] - v[1] * d[0])
+        assert g(d) == 0 and g(v) == 1
+        Q = lambda x, y: (112 + u * x, 146 - u * y)
+        for c in (0, 1, 2):
+            p = (c * v[0], c * v[1])
+            assert abs(g(p) - c) < 1e-9
+            a, b = (-2.7 - p[0]) / d[0], (3.3 - p[0]) / d[0]
+            f.line(*Q(p[0] + a * d[0], p[1] + a * d[1]), *Q(p[0] + b * d[0], p[1] + b * d[1]), "l" if c == 0 else "h")
+            x, y = Q(p[0] + b * d[0], p[1] + b * d[1]); f.text(x + 11, y + 4, str(c), size=13)
+        f.arrow(*Q(0, 0), *Q(*v), cut=(0, 0)); f.dot(*Q(0, 0), "a", 4)
+        f.text(Q(*v)[0] - 10, Q(*v)[1] - 6, "_v_"); f.text(Q(1.7, .3)[0], Q(1.7, .3)[1] + 10, "_W_")
+
+    # A chain in a space of dimension 3 and the annihilators; dim U + dim U^0 = 3.
+    with Fig("ladders", 212) as f:
+        Y = lambda k: 180 - 50 * k
+        L, R = 62, 194
+        for k, (n, m) in enumerate((("0", "_V_*"), ("_P_", "_P_\u2070"), ("_L_", "_L_\u2070"), ("_V_", "0"))):
+            f.line(L, Y(k), R, Y(3 - k), "h")
+            f.dot(L, Y(k), "b", 4.4); f.dot(R, Y(3 - k), "b", 4.4)
+            f.text(L - 20, Y(k) + 5, n); f.text(R + 22, Y(3 - k) + 5, m)
+            if k:
+                f.line(L, Y(k - 1) - 6, L, Y(k) + 6); f.line(R, Y(k - 1) - 6, R, Y(k) + 6)
+
+    # The seven points are the vectors of F_2^3 other than 0; three lie on a line if their sum is 0.
+    with Fig("seven", 214) as f:
+        c, r = (128, 124), 98
+        A = [(c[0] + r * math.cos(t), c[1] - r * math.sin(t)) for t in (math.pi / 2, math.pi * 7 / 6, math.pi * 11 / 6)]
+        mid = lambda p, q: ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+        pos = {1: A[0], 2: A[1], 4: A[2], 3: mid(A[0], A[1]), 6: mid(A[1], A[2]), 5: mid(A[0], A[2]), 7: c}
+        lines = [t for t in it.combinations(pos, 3) if t[0] ^ t[1] ^ t[2] == 0]
+        assert len(lines) == 7
+        f.raw(f'<circle class="l" cx="{c[0]}" cy="{c[1]}" r="{r / 2}"/>')
+        for t in lines:
+            if set(t) != {3, 5, 6}:
+                p, q = max(it.combinations([pos[i] for i in t], 2), key=lambda e: math.dist(*e))
+                f.line(*p, *q)
+        for p in pos.values():
+            f.dot(*p, "a", 5)

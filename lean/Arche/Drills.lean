@@ -225,6 +225,7 @@ import Arche.Drills.Items.AllCoordinates
 import Arche.Drills.Items.NinePlayers
 import Arche.Drills.Items.OneFuture
 import Arche.Drills.Items.EuclidWritesDown
+import Arche.Drills.Items.OneProof
 import Arche.Drills.Items.SuperfluousPoint
 import Arche.Drills.Items.OrbitsApart
 import Arche.Drills.Items.WhereDidItGo

@@ -27,10 +27,12 @@ piles:
       and $HA = \begin{pmatrix}0 & 0\\1 & 2\end{pmatrix}$. The sum is $\begin{pmatrix}2 & 0\\4 & 2\end{pmatrix}$, and not
       $2AH$ or $2HA$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StepThatVanished.lean
       declaration: Arche.Drills.Items.StepThatVanished.square_a_matrix
-      scope: To be written.
+      scope: For real or complex entries and every norm on the matrices, the derivative of the square at every A takes H
+        to AH + HA. For the given A and H this is the matrix with the rows (2, 0) and (4, 2), and it is neither 2AH nor
+        2HA. The two products and the expansion of (A + H)² are those in the explanation.
   - id: dev.ana.linearise.derivative.step-that-vanished/an-area
     marks: {purpose: say-what-kind-of-thing-a-derivative-is, capability: recognise, about: [ana.linearise.derivative], needs: [],
       world: numbers, load: 2, belief: A derivative is always a number.}
@@ -51,10 +53,12 @@ piles:
     explanation: $(2 + h)(5 + k) = 10 + 5h + 2k + hk$. The last term is small in comparison with the step $(h, k)$. So the
       derivative takes the step $(h, k)$ to $5h + 2k$. It is a linear map, and not one number.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StepThatVanished.lean
       declaration: Arche.Drills.Items.StepThatVanished.an_area
-      scope: To be written.
+      scope: A linear map is the derivative of xy at (2, 5) exactly if it takes (h, k) to 5h + 2k, and there is such a map.
+        10 is the value there and no single number is the derivative; the map to 2h + 5k is not the derivative, and the
+        map to hk is not linear. The expansion is right, and hk is small in comparison with the step.
 - name: lines
   title: Along lines
   show: 2
@@ -78,10 +82,12 @@ piles:
     explanation: The derivative is linear. So it takes $(2, 5) = 2(1, 0) + 5(0, 1)$ to $2 \cdot 3 + 5 \cdot (-1) = 1$, and
       $(-1, 0)$ to $-3$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StepThatVanished.lean
       declaration: Arche.Drills.Items.StepThatVanished.from_two_slopes
-      scope: To be written.
+      scope: For every function on the plane that is differentiable at a and has the slopes 3 along (1, 0) and -1 along
+        (0, 1), the limit along (2, 5) is 1 and along (-1, 0) it is -3. In general it is 3p - q along (p, q). For every
+        a there is such a function.
   - id: dev.ana.linearise.derivative.step-that-vanished/slopes-that-do-not-fit
     marks: {purpose: test-whether-slopes-fit, capability: explain, about: [ana.linearise.first-properties, ana.linearise.derivative],
       needs: [], world: numbers, load: 2, belief: A function with a slope in every direction is differentiable.}
@@ -93,10 +99,12 @@ piles:
       But $0 + 0 \ne 1$. Such functions exist, for example $\frac{2x^2y}{x^2 + y^2}$ with the value $0$ at $0$. It has a
       slope in every direction.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StepThatVanished.lean
       declaration: Arche.Drills.Items.StepThatVanished.slopes_that_do_not_fit
-      scope: To be written.
+      scope: No function on the plane with the slopes 0, 0 and 1 at 0 along (1, 0), (0, 1) and (1, 1) is differentiable
+        at 0, because for a differentiable function the third slope is the sum of the other two. The function 2x²y/(x² +
+        y²) with the value 0 at 0 has these three slopes and a slope in every direction, and is not differentiable at 0.
 - name: rules
   title: Chains and products
   show: 4
@@ -122,10 +130,12 @@ piles:
     explanation: The velocity is $(2t, 3t^2)$, at the time $1$ it is $(2, 3)$. A short time $s$ becomes the step $s \cdot
       (2, 3)$, up to a small error, and this becomes the change $s\,(4 \cdot 2 - 3) = 5s$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StepThatVanished.lean
       declaration: Arche.Drills.Items.StepThatVanished.through_two_machines
-      scope: To be written.
+      scope: The velocity of (t², t³) is (2t, 3t²) at every time, and (2, 3) at the time 1, when the point is at (1, 1).
+        For every temperature whose derivative at (1, 1) takes (h, k) to 4h - k, the temperature at the moving point changes
+        at the time 1 at the rate 5. There is such a temperature.
   - id: dev.ana.linearise.derivative.step-that-vanished/the-cube
     marks: {purpose: keep-the-order-in-a-product, capability: apply, about: [ana.linearise.product, ana.linearise.eg-square],
       needs: [], world: numbers, load: 3, belief: For matrices the rule for the slope of a cube is the same as for numbers.}
@@ -146,10 +156,13 @@ piles:
       $AHA$ the entry $2$ and $AAH$ the entry $1$. That is $7$. On the diagonal all three have the entry $0$. In the second
       row and first column it is $1 + 2 + 4 = 7$, too. The rule $3A^2H$ would give $3$ in one place and $12$ in the other.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StepThatVanished.lean
       declaration: Arche.Drills.Items.StepThatVanished.the_cube
-      scope: To be written.
+      scope: For real or complex entries and every norm on the matrices with two rows and two columns, the derivative of
+        the cube at every A takes H to HAA + AHA + AAH. For the given A and H this is the matrix with the rows (0, 7) and
+        (7, 0). The three products are those in the explanation, and 3A²H has the rows (0, 3) and (12, 0), so it is a different
+        matrix.
   - id: dev.ana.linearise.derivative.step-that-vanished/the-inverse
     marks: {purpose: differentiate-an-inverse, capability: apply, about: [ana.linearise.eg-inverse], needs: [], world: numbers,
       load: 3, belief: 'The derivative of the inverse is minus the step, divided by the square, and the sides do not matter.'}
@@ -170,10 +183,12 @@ piles:
       left halves the first row of $H$, the one on the right halves the first column. So the entries are $-\frac44$, $-\frac42$,
       $0$ and $-3$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StepThatVanished.lean
       declaration: Arche.Drills.Items.StepThatVanished.the_inverse
-      scope: To be written.
+      scope: For real or complex entries and every norm on the matrices, the derivative of the inverse at every invertible
+        A takes H to -A⁻¹HA⁻¹. For the given A and H this is the matrix with the rows (-1, -2) and (0, -3). The inverse
+        of the given A is the one in the explanation; on the left it halves the first row, on the right the first column.
   - id: dev.ana.linearise.derivative.step-that-vanished/when-twice
     marks: {purpose: when-the-old-rule-returns, capability: apply, about: [ana.linearise.eg-square], needs: [], world: numbers,
       load: 2, belief: The rule 2AH holds for all diagonal matrices.}
@@ -197,7 +212,9 @@ piles:
       & 0\\0 & 2\end{pmatrix}$ does not commute with $\begin{pmatrix}0 & 1\\0 & 0\end{pmatrix}$, and neither does $\begin{pmatrix}0
       & 1\\1 & 0\end{pmatrix}$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StepThatVanished.lean
       declaration: Arche.Drills.Items.StepThatVanished.when_twice
-      scope: To be written.
+      scope: For real or complex entries, AH + HA = 2AH holds for every H for the first two matrices and not for the last
+        two, where it fails for the H in the notes. It says that HA = AH for every H, and the matrices A for which this
+        is so are exactly the multiples of 1.

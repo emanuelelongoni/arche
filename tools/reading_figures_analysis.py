@@ -1516,3 +1516,26 @@ with Fig("shifts", 150) as f:
     for c, d, k in ((0.0, 1.3, "x"), (1.3, 0.2, "l")):
         curve(f, lambda x: math.log(-x) + c, X, Y, -2.6, -0.12, k)
         curve(f, lambda x: math.log(x) + d, X, Y, 0.12, 2.6, k)
+
+
+# ---------------------------------------------------------------- Is it enough to know how a map changes along the axes?
+reading("dev.ana.linearise.partials.fog-on-the-mountain")
+
+# Level lines of xy/(x^2 + y^2): rays through 0, with their heights.
+with Fig("rays", 172) as f:
+    cx, cy, r = 130, 86, 64
+    for k in range(24):
+        t = math.radians(15 * k); v = math.sin(2 * t)
+        f.line(cx + 5 * math.cos(t), cy - 5 * math.sin(t), cx + r * math.cos(t), cy - r * math.sin(t), "h" if abs(v) < 0.01 else "l" if v > 0 else "x")
+    for t, s in ((0, "0"), (45, "½"), (90, "0"), (135, "−½"), (180, "0"), (225, "½"), (270, "0"), (315, "−½")):
+        a = math.radians(t)
+        f.text(cx + (r + 13) * math.cos(a), cy - (r + 13) * math.sin(a) + 4, s, "middle", 12)
+    f.dot(cx, cy, "a", 3)
+
+# The box with the two edges.
+with Fig("edges", 128) as f:
+    f.box(66, 24, 124, 72, "h", r=0)
+    f.arrow(66, 96, 190, 96, cut=(4, 4)); f.arrow(190, 96, 190, 24, "x", cut=(4, 4))
+    f.dot(66, 96, "a", 3); f.dot(190, 96, "a", 3); f.dot(190, 24, "a", 3)
+    f.text(60, 116, "(_a_, _b_)", "middle", 12); f.text(128, 112, "_h_", "middle", 12); f.text(200, 64, "_k_", "start", 12)
+    f.text(182, 16, "(_a_ + _h_, _b_ + _k_)", "middle", 12)

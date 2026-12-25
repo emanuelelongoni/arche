@@ -24,10 +24,12 @@ piles:
       a function that rises, or falls, at the pace $3$ in the direction from $(0, 0)$ to $(3, 4)$ does it: $2 + 3 \cdot
       \frac{3x + 4y}5$ for the largest value, and $2 - 3 \cdot \frac{3x + 4y}5$ for the smallest.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoAltimeters.lean
       declaration: Arche.Drills.Items.TwoAltimeters.how_far
-      scope: To be written.
+      scope: Among all functions with the conditions of the drill the largest value at (3, 4) is 17 and the smallest is
+        -13, and both occur. The distance 5, the bound 15 for the difference and the two functions that rise and fall at
+        the pace 3 towards (3, 4) are proved too.
   - id: dev.ana.linearise.antiderivatives.two-altimeters/which-sets
     marks: {purpose: see-where-the-segment-is-needed, capability: explain, about: [ana.linearise.growth, ana.linearise.false-zero],
       needs: [], world: numbers, load: 2, belief: The bound for the derivative gives the bound for the values on every open
@@ -56,10 +58,13 @@ piles:
       cut the angles differ by nearly $2\pi$, for points as close to each other as we like. In the fourth set let $f$ be
       $0$ on one disc, and on the other a number larger than the distance between the two centres.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoAltimeters.lean
       declaration: Arche.Drills.Items.TwoAltimeters.which_sets
-      scope: To be written.
+      scope: The statement is true for the disc and the half plane, and false for the third set and for any two open discs
+        without a common point. The derivative of the angle has the norm 1/r, and near the cut the angles differ by as nearly
+        2π as one likes. On two discs the counterexample is 0 on one and K on the other, for any K greater than the distance
+        of the centres.
 - name: pieces
   title: How many constants?
   show: 2
@@ -83,10 +88,12 @@ piles:
     explanation: 'One value for each piece is necessary, and it is enough. The line without three points has four pieces.
       The plane without the two circle lines has three: the inner disc, the ring between the circles, and everything outside.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoAltimeters.lean
       declaration: Arche.Drills.Items.TwoAltimeters.count_the_pieces
-      scope: To be written.
+      scope: For every function f that is differentiable on U, the least number of points is 4 for the line without three
+        points and 3 for the plane without two circles. The values at the points of a set determine f exactly when the set
+        has a point in each piece, and the four and three pieces are given.
   - id: dev.ana.linearise.antiderivatives.two-altimeters/two-sides
     marks: {purpose: choose-a-constant-on-each-piece, capability: apply, about: [ana.linearise.false-zero, ana.linearise.antiderivatives],
       needs: [], world: numbers, load: 2, belief: All functions with the slope of 1/x are 1/x plus one constant.}
@@ -102,10 +109,11 @@ piles:
     explanation: $\frac1x$ has this slope. So $f(x) = \frac1x + c$ for $x > 0$ and $f(x) = \frac1x + d$ for $x < 0$. From
       $1 + c = 5$ and $-1 + d = 5$ we get $c = 4$ and $d = 6$. So the values are $2 + 4 = 6$ and $-2 + 6 = 4$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoAltimeters.lean
       declaration: Arche.Drills.Items.TwoAltimeters.two_sides
-      scope: To be written.
+      scope: Every function with the conditions of the drill has the values 6 and 4, for it is 1/x + 4 for x > 0 and 1/x
+        + 6 for x < 0. Such a function exists.
 - name: origin
   title: What does not depend on the choice
   show: 3
@@ -137,10 +145,12 @@ piles:
       it appears $1 - 2 + 1 = 0$ times. In $f(3) + f(1)$ it appears twice. In $f(1) \cdot f(3)$ it does not cancel either:
       for $g = 0$ all constant functions are antiderivatives, with the products $c^2$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoAltimeters.lean
       declaration: Arche.Drills.Items.TwoAltimeters.same_for_all
-      scope: To be written.
+      scope: The first and the third number are the same for all antiderivatives of any continuous g, the second and the
+        fourth are not. The antiderivatives of g are the functions f + c, each continuous g has one, and for g = 0 the fourth
+        number is c².
   - id: dev.ana.linearise.antiderivatives.two-altimeters/find-it
     marks: {purpose: find-an-antiderivative, capability: apply, about: [ana.linearise.antiderivatives, ana.linearise.first-properties],
       needs: [], world: numbers, load: 2, belief: Without a value of f one cannot say anything about f.}
@@ -156,10 +166,11 @@ piles:
     explanation: $x^2 + 3y$ has this derivative, and the plane is one piece. So $f(x, y) = x^2 + 3y + c$. The difference
       is $4 + 3 = 7$, for every $c$. From $1 + 3 + c = 10$ we get $c = 6$, and this is $f(0, 0)$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoAltimeters.lean
       declaration: Arche.Drills.Items.TwoAltimeters.find_it
-      scope: To be written.
+      scope: Every function with this derivative is x² + 3y + c, has the difference 7, and has the value 6 at (0, 0) if
+        its value at (1, 1) is 10. All these functions have the derivative, so the conditions can be met.
   - id: dev.ana.linearise.antiderivatives.two-altimeters/is-it-a-derivative
     marks: {purpose: test-a-derivative-on-two-ways, capability: explain, about: [ana.linearise.antiderivatives, ana.linearise.first-properties],
       needs: [], world: numbers, load: 3, belief: Every continuous rule is the derivative of a function.}
@@ -185,7 +196,9 @@ piles:
       route and $1$ on the second. For $2yh + xk$ one gains $1$ and $2$. A function has only one difference $f(1, 1) - f(0,
       0)$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TwoAltimeters.lean
       declaration: Arche.Drills.Items.TwoAltimeters.is_it_a_derivative
-      scope: To be written.
+      scope: The first and the third rule are the derivatives of xy and of x²/2 + y²/2, the second and the fourth are not
+        the derivative of any function. The gains on the two ways from (0, 0) to (1, 1) are 0 and 1, and 1 and 2, and for
+        a derivative with continuous coefficients both gains are f(1, 1) - f(0, 0).

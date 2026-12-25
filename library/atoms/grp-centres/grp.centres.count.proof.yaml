@@ -10,7 +10,7 @@ body: |-
 
   *Step 1.* Each element $(A,a)$ of $\Gamma$ with $A\ne1$ fixes exactly one point, and a shift other than the identity fixes none. A rotation $A\ne1$ fixes only the vector $0$, so $1-A$ is invertible. The equation $Ap+a=p$ has the solution $p=(1-A)^{-1}a$ and no other. So an element of the stabiliser $\Gamma_p$ is known from its linear part, and $\Gamma_p$ is isomorphic to its image $P_p$ in $P$.
 
-  *Step 2.* Let $A\in P$ with $A\ne1$. The fixed points of the elements with the linear part $A$ form exactly $2-\operatorname{tr}A$ classes modulo $L$. Let $(A,a)$ be one such element. The others are $(A,a+b)$ with $b\in L$. Their fixed points are $(1-A)^{-1}(a+b)$, and two of them, for $b$ and $b'$, differ by a vector of $L$ exactly if $b-b'\in(1-A)L$. So the number of classes is the index of $(1-A)L$ in $L$. In a basis of $L$ the map $1-A$ is an integer matrix, and the index of its image is the absolute value of its determinant. For a $2\times2$ matrix $A$ of determinant $1$ we have $\det(1-A)=1-\operatorname{tr}A+1=2-\operatorname{tr}A$. This is positive, because the trace of a rotation other than the identity is less than $2$.
+  *Step 2.* Let $A\in P$ with $A\ne1$. The fixed points of the elements with the linear part $A$ form exactly $2-\operatorname{tr}A$ classes modulo $L$. Let $(A,a)$ be one such element. The others are $(A,a+b)$ with $b\in L$. Their fixed points are $(1-A)^{-1}(a+b)$, and two of them, for $b$ and $b'$, differ by a vector of $L$ exactly if $b-b'\in(1-A)L$. So the number of classes is the index of $(1-A)L$ in $L$. In a basis of $L$ the map $1-A$ is an integer matrix, and the index of its image is the absolute value of its determinant ([[grp.abelian.index-is-determinant]]). For a $2\times2$ matrix $A$ of determinant $1$ we have $\det(1-A)=1-\operatorname{tr}A+1=2-\operatorname{tr}A$. This is positive, because the trace of a rotation other than the identity is less than $2$.
 
   *Step 3.* The numbers $2-\operatorname{tr}A$ for $A\in P$, $A\ne1$, have the sum $2n$. Let $S$ be the sum of all matrices in $P$. If $B\in P$ and $B\ne1$, then $BS=S$, so $(1-B)S=0$ and $S=0$. Hence the traces of all elements of $P$ add up to $0$. For $A=1$ the number $2-\operatorname{tr}A$ is $0$. So the sum over $A\ne1$ is the sum over all of $P$, and this is $2n-0$.
 
@@ -31,6 +31,9 @@ requires:
 - atom: grp.actions.orbit-stabiliser-bijection
   capability: apply
   reason: The size of an orbit is the index of a stabiliser.
+- atom: grp.abelian.index-is-determinant
+  capability: apply
+  reason: The index of the image of an integer matrix is the absolute value of its determinant.
 steps:
 - id: s1
   output: Each element $(A,a)$ of $\Gamma$ with $A\ne1$ fixes exactly one point, and a shift other than the identity
@@ -67,3 +70,12 @@ hypotheses:
   used_in:
   - s3
   - s5
+lean:
+  path: lean/Arche/Lessons/Next/N11Centres/Count.lean
+  declaration: Arche.Lessons.Next.N11Centres.Count.count
+  scope: 'All three parts, for the crystallographic groups (discrete and cocompact groups of motions) of the certificate
+    of Bieberbach''s theorem. The orbits are the quotient of the set of centres by the action of Γ; for every list
+    of the orbits with weakly decreasing orders the sum is 2, the orders are one of the four lists, the first is
+    n, and such a list exists. The five steps are those of the prose: the unique fixed point, the index of (1-A)L
+    in L as the determinant 2 - tr A, the sum 2n of these numbers, the double count over the classes modulo L with
+    the action of P on them, and the arithmetic. The remark on the sphere is not formalised.'

@@ -275,7 +275,7 @@ Equations of degree two and what follows.
 
 1. **When is a prime a sum of two squares?** 6 atoms.
 2. **Why do four squares suffice?** 4 atoms.
-   - *Needs, traced:* [Which are there over the real numbers?](fields.md#brauer) · [What does a determinant say where one cannot divide?](linear.md#determinant)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 3. **What about three?** 3 atoms.
    - *Needs, traced:* [Do local solutions fit together?](#hasse) · [What do all places together know?](#hasse) · [When does an approximate root become a root?](#hasse)
 4. **In how many ways?** *(tangent)* 2 atoms.

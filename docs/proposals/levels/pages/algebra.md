@@ -443,7 +443,7 @@ Clifford algebras, Hopf algebras and knots.
 2. **Why does the table repeat after eight steps?** 3 atoms.
    - *Needs, traced:* [What is a central simple algebra?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [What is the group algebra?](groups.md#complete-reducibility)
 3. **How many fields of directions has a sphere?** 3 atoms.
-   - *Needs, traced:* [Which are there over the real numbers?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [Why does the table repeat after eight steps?](#clifford)
+   - *Needs, traced:* [How does a sign rule make rotations?](#clifford) · [Why does the table repeat after eight steps?](#clifford) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 4. **What is the square root of the Laplace operator?** *(bridge)* 1 atoms.
 
 <a id="hopf-algebras"></a>

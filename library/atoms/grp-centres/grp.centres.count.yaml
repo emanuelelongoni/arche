@@ -3,8 +3,8 @@ kind: statement
 cluster: grp-centres
 status: draft
 title: Counting the centres of a pattern
-gist: In a plane pattern without mirrors or glides the orders of the turns at the different kinds of centres satisfy
-  one equation, and it has four solutions.
+gist: In a plane pattern with turns but without mirrors or glides the orders of the turns at the different kinds
+  of centres satisfy one equation, and it has four solutions.
 body: |-
   Let $\Gamma$ be a crystallographic group of the plane ([[grp.crystal.group]]). Suppose that its point group $P$ consists of $n\ge2$ rotations and contains no reflection. Call a point of the plane a *centre* of $\Gamma$ if an element of $\Gamma$ other than the identity fixes it. The *order* of a centre is the number of elements of $\Gamma$ that fix it.
 
@@ -27,3 +27,7 @@ requires:
 - atom: grp.actions.stabiliser
   capability: read
   reason: The order of a centre is the order of its stabiliser.
+relations:
+- relation: same-idea-as
+  target: grp.linear.pole-counting-equation
+  reason: The same sum over the orbits of poles of a finite group of rotations of the sphere is 2 - 2/N.

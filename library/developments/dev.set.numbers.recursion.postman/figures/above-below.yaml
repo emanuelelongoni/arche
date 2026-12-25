@@ -1,0 +1,35 @@
+# Two proofs of the recursion theorem. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: there is exactly one map that carries out the order. The ground: no way back, no meeting, nothing left over. Left stem, from
+  above: in the smallest closed set of pairs every number has a value, and only one, because what is not required can be struck out. Right stem, from below: for
+  every number there is a correct list that reaches as far, and two correct lists agree where both say something; so they can be glued.
+caption: 'Both stems need all three postulates. "Nothing left over" brings a value to every door. The other two see to it that no door is asked for two values. On the left a second value is a pair that can be struck out. On the right they are needed to begin a list and to make it longer by one door.'
+height: {wide: 556, narrow: 616}
+ground: {wide: 418, narrow: 474}
+rooms:
+  goal:
+    text: 'Exactly one map<br>carries out the order'
+    wide: [50, 50, 50, 82]
+    narrow: [50, 50, 84, 82]
+    tone: goal
+  smallest:
+    text: 'In the smallest closed set<br>of pairs every number<br>has exactly one value'
+    wide: [24, 240, 40, 112]
+    narrow: [25, 250, 48, 134]
+  lists:
+    text: 'Correct lists reach as far<br>as one likes, and agree<br>where they overlap'
+    wide: [76, 240, 40, 112]
+    narrow: [75, 250, 48, 134]
+  postulates:
+    text: 'No way back,<br>no meeting,<br>nothing left over'
+    wide: [50, 482, 56, 112]
+    narrow: [50, 542, 84, 112]
+    tone: ground
+struts:
+  - [smallest, goal, 14, -20]
+  - [lists, goal, 14, 20]
+  - [postulates, smallest, 14, -20]
+  - [postulates, lists, 14, 20]
+routes:
+  - {text: from above, wide: [18, 136], narrow: [14, 142]}
+  - {text: from below, wide: [82, 136], narrow: [86, 142]}

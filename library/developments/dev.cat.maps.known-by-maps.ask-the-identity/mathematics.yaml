@@ -1,0 +1,115 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: The numbers of elements x with xx = 1 in the cyclic group with eight elements, in C4 x C2, in C2 x C2 x C2, in
+    the group of symmetries of a square and in the quaternion group are 2, 4, 8, 6 and 2. For every group G the homomorphisms
+    from the integers to G match the elements of G by f -> f(1), and the homomorphisms from the group with two elements
+    match the elements x with xx = 1.
+  lean:
+    path: lean/Arche/Developments/AskTheIdentity/Claim1.lean
+    declaration: Arche.Developments.AskTheIdentity.Claim1.certificate
+    scope: The five numbers 2, 4, 8, 6, 2 are computed, and each of the five groups has eight elements. For every group
+      G, infinite ones included, f -> f(1) is a bijection from the homomorphisms from the integers to G, and for every group
+      with two elements the image of the element other than 1 gives a bijection to the x with xx = 1. That these are all
+      groups with eight elements is not part of the claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"An endless list with one important line"'
+  claim: 'Let A and B be objects of a category and let tau_X, for every object X, be a map from the arrows X -> A to the
+    arrows X -> B with tau_Y(x o h) = tau_X(x) o h for all h : Y -> X. Then tau_X(x) = tau_A(1_A) o x for all x. If moreover
+    every tau_X is one-to-one and reaches everything, then tau_A(1_A) is an isomorphism, and it is the only arrow j with
+    tau_X(x) = j o x for all X and x.'
+  lean:
+    path: lean/Arche/Developments/AskTheIdentity/Claim2.lean
+    declaration: Arche.Developments.AskTheIdentity.Claim2.certificate
+    scope: The whole claim, for every category. The first part asks only that the maps respect composition, not that they
+      are one-to-one or reach everything.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pause on products
+  claim: 'Two products of the same two objects of a category, in the sense that for every X the arrows x : X -> P match
+    the pairs of arrows X -> Y and X -> Z by x -> (p o x, q o x), are isomorphic.'
+  lean:
+    path: lean/Arche/Developments/AskTheIdentity/Claim3.lean
+    declaration: Arche.Developments.AskTheIdentity.Claim3.certificate
+    scope: 'The whole claim, for every category, by the argument of the text: the two matchings with the pairs are put together,
+      they respect composition, and claim m2 gives the isomorphism.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Is it enough to count?"'
+  claim: There is a category with exactly two objects A and B, whose arrows are the maps of {0,1,2} named in the text (identities
+    and constants from an object to itself, s and constants between the two objects, with s(0) = s(1) = 0 and s(2) = 1),
+    composed as maps. From every object there are exactly four arrows to every object, and A and B are not isomorphic.
+  lean:
+    path: lean/Arche/Developments/AskTheIdentity/Claim4.lean
+    declaration: Arche.Developments.AskTheIdentity.Claim4.certificate
+    scope: 'The whole claim: the two objects, the allowed maps as the text lists them, the category in which they are composed
+      as maps, four arrows from every object to every object, and that A and B are not isomorphic. Also no arrow from A
+      to B is one-to-one.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The answer to "The matchings of a group with itself"
+  claim: Let G be a group. The bijections t of G with t(gh) = t(g)h for all g and h are exactly the maps g -> cg, with exactly
+    one c for each t. If G has three elements, there are exactly 3 of them among the 6 bijections.
+  lean:
+    path: lean/Arche/Developments/AskTheIdentity/Claim5.lean
+    declaration: Arche.Developments.AskTheIdentity.Claim5.certificate
+    scope: The whole claim, for every group, infinite ones included. For every group with three elements there are 3 such
+      bijections among the 6.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The answer to "What the pairs of integers see"
+  claim: For every group G the homomorphisms from the group of pairs of integers to G match the pairs (a, b) of elements
+    with ab = ba, by f -> (f(1,0), f(0,1)). For the group of all permutations of three things there are 18.
+  lean:
+    path: lean/Arche/Developments/AskTheIdentity/Claim6.lean
+    declaration: Arche.Developments.AskTheIdentity.Claim6.certificate
+    scope: For every group G the map f -> (f(1,0), f(0,1)) is a bijection from the homomorphisms to the pairs with ab =
+      ba, and f(m,n) = a^m b^n. For the group of all permutations of three things the number of homomorphisms is 18.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The answer to "Maps out of a thing"
+  claim: 'Let A and B be objects of a category and let sigma_X, for every X, be a bijection from the arrows A -> X to the
+    arrows B -> X with sigma_Y(h o x) = h o sigma_X(x) for all x : A -> X and h : X -> Y. Then sigma_A(1_A) : B -> A is
+    an isomorphism and the only arrow j with sigma_X(x) = x o j for all X and x. In a partially ordered set, if a <= x holds
+    for the same x as b <= x, then a = b.'
+  lean:
+    path: lean/Arche/Developments/AskTheIdentity/Claim7.lean
+    declaration: Arche.Developments.AskTheIdentity.Claim7.certificate
+    scope: The whole claim, for every category and every partially ordered set.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

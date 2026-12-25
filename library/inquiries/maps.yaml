@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+# The certificates for what the questions and notes assert are in lean/Arche/Drills/Claims/Maps.lean.
+- id: borders
+  title: Too close to tell apart
+  question: |-
+    Somebody mixes white into red, one drop at a time. You cannot see the difference between one glass and the next. But the last glass is pink.
+
+    1. For real numbers let $x \approx y$ mean that $|x - y| \le 1$. Which of the three laws of an equivalence relation hold? Find the smallest equivalence relation that relates $x$ and $y$ whenever $x \approx y$.
+    2. Let $f$ be a map from the real numbers to any set, with $f(x) = f(y)$ whenever $x \approx y$. What can you say about $f$?
+    3. People round all the same: to whole numbers, to size $38$ and size $39$, to "adult" and "child". Show that for every distance, however small, a rounding that does not make everything the same separates two numbers that are closer than this. Say what "rounding" is to mean and which numbers are rounded, and find the hypothesis that you really use.
+    4. Find a border of this kind in something that you know well: a law, a map of the country, a school mark, the word "species". Who has drawn it, who is just on one side, and what is lost if one leaves it out? Is there a way of describing the thing without borders?
+  good:
+    - "The first two parts are proved, and the second is short because the first has done the work."
+    - "The third part says for which kind of set of numbers it is true. It is false for some."
+    - "The example of the last part has two cases that hardly differ and are treated differently, and they are named."
+  note: |-
+    If your proof of the third part would also work for the whole numbers, there is a mistake in it. A map on the whole numbers may separate some of them, and no two different ones are closer than $1$.
+  why: |-
+    *Transitivity is a strong wish.* "Looks the same" is not an equivalence relation, and "is treated the same" has to be one. Much quarrelling happens between the two. In [topology](/read/dev.top.limits.continuity.open-sets-only) one keeps the closeness and gives up the classes.
+- id: without-elements
+  title: Say it without elements
+  question: |-
+    We have defined "injective" and "surjective" by looking at elements. Try to say everything with maps and their composites only.
+
+    1. Show that $f : X \to Y$ is injective exactly if, for all sets $S$ and all maps $u, v : S \to X$, from $f \circ u = f \circ v$ follows $u = v$. Find a sentence of the same kind for "surjective", and prove it.
+    2. A map $f : X \to Y$ gives a map from the subsets of $X$ to the subsets of $Y$, by $A \mapsto f(A)$, and one back, by $B \mapsto f^{-1}(B)$. For each of the two, find out when it is injective and when it is surjective. Put everything into one table.
+    3. Go through the inquiry and collect the definitions and theorems that can be said without elements. Turn all arrows round in each. Which definition does each definition become? Which theorems become true sentences that you know, which become true sentences that are new to you, and which become false?
+    4. Now let the sets carry something: sets with an order, whole numbers with addition, or the points of a line with their distances. Say which maps you allow. Do your sentences without elements still say "injective" and "surjective"?
+  good:
+    - "In the first part there is a set $S$, chosen as small as possible, that shows the direction from the right to the left."
+    - "The table has a reason for each entry, and the reader can see which entries are the same argument."
+    - "At least one theorem of the third part becomes false when the arrows are turned, with an example."
+  note: |-
+    For the table: the map $A \mapsto f(A)$ is injective exactly if $f$ is injective, and $B \mapsto f^{-1}(B)$ is surjective under the same condition. If your table has more than two different conditions, look again.
+  why: |-
+    *Two subjects at once.* A sentence that speaks only of arrows can be carried to groups, to spaces and to orders. There it may turn out to mean something else, and this is how one finds out what one really wanted to say.
+- id: representative
+  title: It does not matter which one you take
+  question: |-
+    Write one page for somebody who has never heard of classes. After reading it they should be able to tell a rule that depends on the representative from one that does not.
+
+    Begin with something in which the mistake really happens: percentages of percentages, the average of two speeds, the day "in one month", the direction "left". Let the reader make the mistake before you name it. Then give them two rules of which you do not say which is good.
+
+    At the end write three lines to yourself. What did you leave out? Which example carried the page? What would a doubter still ask?
+  good:
+    - "The mistake is made by the reader and not only reported."
+    - "It is clear what the class is, what a representative is, and what is done with it, without these words if possible."
+    - "The two rules at the end look alike, and only one of them gives the same result whichever representative is taken."
+  note: |-
+    If you use the average of two speeds, separate two questions. The average speed of a whole journey does not depend on the two speeds alone. One must also know the times.
+  why: |-
+    *The most common gap.* In almost every subject one says "take any" and forgets to ask whether another one would have done the same. Whoever has explained this once sees it everywhere.

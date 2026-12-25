@@ -1,0 +1,49 @@
+# One argument in two subjects. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one ground to one goal, all solutions are multiples of a smallest one. The ground is division with remainder. Left stem, for an element g of finite order in a group: g^k = 1 and k = qn + r give g^r = 1,
+  so r = 0, because n was the smallest exponent. Right stem, for an operator T that satisfies an equation: h(T) = 0 and h = q mu + r give r(T) = 0, so r = 0, because mu had the smallest degree.
+caption: 'Read both proofs from the bottom at the same time. On the left $n$ is the smallest exponent $\ge 1$ with $g^n = 1$. On the right $\mu \ne 0$ has the smallest degree with $\mu(T) = 0$.'
+height: {wide: 580, narrow: 660}
+ground: {wide: 424, narrow: 492}
+rooms:
+  goal:
+    text: 'All solutions are multiples<br>of a smallest one'
+    wide: [50, 46, 46, 72]
+    narrow: [50, 44, 80, 84]
+    tone: goal
+  order:
+    text: '$g^r = 1$ and $r < n$, so<br>$r = 0$: $n$ divides $k$'
+    wide: [22, 196, 40, 84]
+    narrow: [25, 190, 48, 104]
+  minimal:
+    text: '$r(T) = 0$ and $\mu$ is smallest,<br>so $r = 0$: $\mu$ divides $h$'
+    wide: [78, 196, 40, 84]
+    narrow: [75, 190, 48, 104]
+  power:
+    text: '$g^k = 1$ and $k = qn + r$<br>give $g^r = 1$'
+    wide: [22, 344, 40, 84]
+    narrow: [25, 364, 48, 104]
+  value:
+    text: '$h(T) = 0$ and $h = q\mu + r$<br>give $r(T) = 0$'
+    wide: [78, 344, 40, 84]
+    narrow: [75, 364, 48, 104]
+  whole:
+    text: 'Whole numbers:<br>$0 \le r < n$'
+    wide: [22, 506, 40, 84]
+    narrow: [25, 578, 48, 104]
+    tone: ground
+  poly:
+    text: 'Polynomials: $r = 0$ or<br>$\deg r < \deg\mu$'
+    wide: [78, 506, 40, 84]
+    narrow: [75, 578, 48, 104]
+    tone: ground
+struts:
+  - [order, goal, 15, -30]
+  - [minimal, goal, 15, 30]
+  - [power, order, 14, 0]
+  - [value, minimal, 14, 0]
+  - [whole, power, 14, 0]
+  - [poly, value, 14, 0]
+routes:
+  - {text: an element, wide: [9, 270], narrow: [16, 278]}
+  - {text: an operator, wide: [92, 270], narrow: [86, 278]}

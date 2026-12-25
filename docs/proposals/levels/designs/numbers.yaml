@@ -14,6 +14,7 @@ readings:
   - id: counting-on
     question: What are the natural numbers, if all we know is what comes next?
     role: spine
+    exists: dev.set.numbers.recursion.postman
     answer: >-
       A first element, a successor for each element, no return and nothing left over. These few postulates fix the
       natural numbers up to the names of the elements. They also allow to define a sequence by its first value and a
@@ -37,7 +38,7 @@ readings:
       refutes: [set.numbers.false-induction-suffices]
     leads:
       uniqueness/why-products-unique-what-sense: >-
-        The numbers are the sequence that maps to every other sequence in exactly one way. A theorem carries across:
+        The numbers have exactly one map to every set with a first element and a rule for the next. A theorem carries across:
         whatever is described in this manner is unique up to names.
       sizes/what-fits-into-list: A set that matches a proper part of itself is infinite. There the sizes of such sets are compared.
     note: >-

@@ -262,3 +262,169 @@ with Fig("table", 164) as f:
             f.text(X(b), Y(a), str(a * b))
     f.line(54, 10, 54, 156, "h"); f.line(24, 31, 222, 31, "h")
     f.text(30, 24, "_a_", size=13); f.text(46, 14, "_b_", size=13)
+
+
+# ------------------------------------------------- what does a choice function give?
+into("dev.set.maps.choice.hats-in-a-line")
+
+
+def hat(f, x, y, black):
+    f.path(f"M{n1(x - 8)} {n1(y)}H{n1(x + 8)}M{n1(x - 5)} {n1(y)}V{n1(y - 9)}H{n1(x + 5)}V{n1(y)}")
+    if black:
+        f.out.append(f'<rect class="a" x="{n1(x - 5)}" y="{n1(y - 9)}" width="10" height="9"/>')
+
+
+with Fig("line", 118) as f:
+    X = lambda n: 24 + 34 * n
+    hats = [1, 0, 0, 1, 1, 0]
+    for n, h in enumerate(hats):
+        hat(f, X(n), 52, h); f.dot(X(n), 64, "b", 7); f.text(X(n), 94, str(n), size=13)
+    f.text(X(6) + 4, 68, "…")
+    f.arrow(X(2), 32, X(6) + 8, 32, -22, cut=(0, 0))
+    f.text(X(4) + 4, 12, "sees", size=13)
+
+with Fig("one", 164) as f:
+    size, pick = [2, 4, 1, 3, 3], [1, 2, 0, 0, 1]
+    X, Y = lambda i: 44 + 42 * i, lambda k: 104 - 25 * k
+    assert all(0 <= p < s for p, s in zip(pick, size))
+    for i, n in enumerate(size):
+        f.box(X(i) - 12, Y(n - 1) - 12, 24, 25 * (n - 1) + 24, r=12)
+    for i, n in enumerate(size):
+        for k in range(n):
+            f.dot(X(i), Y(k), "a" if k == pick[i] else "c")
+        f.arrow(X(i), 118, X(i), 146, cut=(0, 5), head=3.6); f.dot(X(i), 150, "b")
+    f.line(28, 150, 228, 150, "h")
+
+with Fig("plan", 104) as f:
+    u, t = [1, 0, 0, 1, 1, 0, 1, 0], [0, 0, 1, 1, 1, 0, 1, 0]
+    X = lambda n: 36 + 26 * n
+    differ = [n for n in range(8) if u[n] != t[n]]; assert differ == [0, 2]
+    for n in differ:
+        f.box(X(n) - 12, 10, 24, 84, r=12)
+    for n in range(8):
+        hat(f, X(n), 40, u[n]); f.text(X(n), 82, str(t[n]))
+    f.text(8, 38, "_u_"); f.text(8, 82, "_t_"); f.text(248, 38, "…"); f.text(248, 82, "…")
+
+
+# ------------------------------------------------- what do "and", "or", "if" and "not" mean?
+into("dev.logic.sentences.values.four-cards")
+
+with Fig("cards", 92) as f:
+    for i, s in enumerate("EK47"):
+        f.box(14 + 60 * i, 10, 46, 66, r=8); f.box(14 + 60 * i, 10, 46, 66, "l", 8)
+        f.text(37 + 60 * i, 49, s, size=19)
+
+with Fig("square", 186) as f:
+    allowed = {(p, q): not p or bool(q) for p in (1, 0) for q in (1, 0)}
+    assert [k for k, v in allowed.items() if not v] == [(1, 0)]
+    X, Y = lambda q: 92 + 66 * (1 - q), lambda p: 40 + 66 * (1 - p)
+    for (p, q), ok in allowed.items():
+        if ok:
+            f.box(X(q), Y(p), 60, 60, r=8)
+        f.box(X(q), Y(p), 60, 60, "l", 8)
+    f.text(X(1) + 30, 14, "even", size=13); f.text(X(0) + 30, 14, "odd", size=13)
+    f.text(X(1) + 30, 32, "4"); f.text(X(0) + 30, 32, "7")
+    f.text(40, Y(1) + 35, "vowel", size=13); f.text(40, Y(0) + 35, "no vowel", size=13)
+    f.text(78, Y(1) + 35, "E"); f.text(78, Y(0) + 35, "K")
+    f.text(X(0) + 30, Y(1) + 35, "no", size=13)
+
+with Fig("inside", 170) as f:
+    f.box(14, 10, 228, 104, "h", 40); f.box(26, 22, 128, 80, "wash", 34)
+    f.text(38, 88, "_P_", size=13); f.text(226, 100, "_Q_", size=13)
+    inner, middle = [4, 8, 12], [2, 6, 10]
+    assert inner == [n for n in range(1, 13) if n % 4 == 0] and middle == [n for n in range(1, 13) if n % 2 == 0 and n % 4]
+    for n, (x, y) in zip(inner, [(58, 58), (92, 82), (124, 54)]):
+        f.text(x, y, str(n))
+    for n, (x, y) in zip(middle, [(180, 44), (214, 66), (180, 92)]):
+        f.text(x, y, str(n))
+    for i, n in enumerate(n for n in range(1, 13) if n % 2):
+        f.text(30 + 39 * i, 150, str(n))
+
+with Fig("sixteen", 236) as f:
+    tables = sorted(range(16), key=lambda t: (bin(t).count("1"), -t))
+    assert len(tables) == 16
+    rows = [[t for t in tables if bin(t).count("1") == k] for k in range(5)]
+    assert [len(r) for r in rows] == [1, 4, 6, 4, 1]
+    for k, row in enumerate(rows):
+        for i, t in enumerate(row):
+            x0, y0 = 128 + 40 * (i - (len(row) - 1) / 2) - 13, 8 + 46 * k
+            for j, (p, q) in enumerate(((1, 1), (1, 0), (0, 1), (0, 0))):
+                x, y = x0 + 13 * (1 - q), y0 + 13 * (1 - p)
+                if t >> (3 - j) & 1:
+                    f.raw(f'<rect class="a" x="{n1(x)}" y="{n1(y)}" width="13" height="13"/>')
+                f.raw(f'<rect class="l" x="{n1(x)}" y="{n1(y)}" width="13" height="13"/>')
+
+
+# ------------------------------------------------- what are the natural numbers, if all we know is what comes next?
+into("dev.set.numbers.recursion.postman")
+
+
+def closure(start, sign):
+    seen = [start]
+    while sign[seen[-1]] not in seen:
+        seen.append(sign[seen[-1]])
+    return seen
+
+
+def house(f, x, y, k="b"):
+    f.path(f"M{n1(x - 9)} {n1(y - 1)}L{n1(x)} {n1(y - 10)}L{n1(x + 9)} {n1(y - 1)}")
+    f.raw(f'<rect class="{k}" x="{n1(x - 7)}" y="{n1(y - 1)}" width="14" height="12"/>')
+
+
+with Fig("street", 84) as f:
+    X = lambda n: 20 + 45 * n
+    for n in range(5):
+        house(f, X(n), 32, "a" if n == 0 else "b"); f.text(X(n), 70, str(2 ** n))
+        f.arrow(X(n) + 4, 32, X(n + 1) - 4, 32)
+    f.text(X(5) - 4, 38, "…")
+
+with Fig("faults", 262) as f:
+    ring = {0: 1, 1: 2, 2: 0}
+    assert 0 in ring.values() and len(set(ring.values())) == 3 and len(closure(0, ring)) == 3
+    P = [(60, 40), (128, 40), (196, 40)]
+    for k, (x, y) in enumerate(P):
+        house(f, x, y, "a" if k == 0 else "b"); f.text(x, y + 30, str(2 ** k), size=13)
+    f.arrow(64, 40, 124, 40); f.arrow(132, 40, 192, 40); f.arrow(196, 28, 60, 28, 34, cut=(6, 6))
+    rho = {0: 1, 1: 2, 2: 3, 3: 4, 4: 2}
+    assert 0 not in rho.values() and len(set(rho.values())) < len(rho) and len(closure(0, rho)) == 5
+    P = [(24, 130), (76, 130), (128, 130), (180, 130), (232, 130)]
+    for k, (x, y) in enumerate(P):
+        house(f, x, y, "a" if k == 0 else "b"); f.text(x, y + 30, str(2 ** k), size=13)
+        if k < 4:
+            f.arrow(x + 4, y, P[k + 1][0] - 4, y)
+    f.arrow(232, 118, 128, 118, 26, cut=(6, 6))
+    P = [(24, 226), (76, 226), (128, 226)]
+    for k, (x, y) in enumerate(P):
+        house(f, x, y, "a" if k == 0 else "b"); f.text(x, y + 30, str(2 ** k), size=13); f.arrow(x + 4, y, x + 48, y)
+    f.text(178, 232, "…"); house(f, 226, 226, "c"); f.loop(226, 224)
+
+with Fig("pairs", 208) as f:
+    X, Y = lambda n: 62 + 50 * n, lambda y: 172 - 17.5 * y
+    R = {(0, 1)}
+    while max(n for n, _ in R) < 3:
+        R |= {(n + 1, 2 * y) for n, y in R}
+    assert R == {(0, 1), (1, 2), (2, 4), (3, 8)}
+    for n in range(4):
+        for y in range(9):
+            f.dot(X(n), Y(y), "a" if (n, y) in R else "c", 4.6 if (n, y) in R else 2.2)
+        f.text(X(n), 200, str(n), size=13)
+    for n in range(3):
+        f.arrow(X(n), Y(2 ** n), X(n + 1), Y(2 ** (n + 1)))
+    for y in (1, 2, 4, 8):
+        f.text(30, Y(y) + 5, str(y), size=13)
+
+with Fig("follow", 170) as f:
+    sign = {0: 1, 1: 2, 2: 3, 3: 4, 4: 2}
+    X = lambda n: 14 + 30 * n
+    spot = {0: (28, 134), 1: (84, 134), 2: (140, 134), 3: (208, 112), 4: (208, 156)}
+    at = 0
+    for n in range(8):
+        f.line(X(n), 26, *spot[at], "h"); f.dot(X(n), 26, "a" if n == 0 else "b"); f.text(X(n), 12, str(n), size=13)
+        if n < 7:
+            f.arrow(X(n), 26, X(n + 1), 26, cut=(6, 6), head=3.4)
+        at = sign[at]
+    f.text(X(7) + 20, 30, "…")
+    for a, b in sign.items():
+        f.arrow(*spot[a], *spot[b], {3: 0, 4: 0}.get(a, 0))
+    for k, p in spot.items():
+        f.dot(*p, "a" if k == 0 else "b")

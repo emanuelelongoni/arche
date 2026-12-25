@@ -1,0 +1,235 @@
+owner: dev.lin.invariant.field.quarter-turn
+piles:
+- name: fields
+  title: One matrix, several fields
+  show: 2
+  place: before "Where there is always one"
+  note: '*The polynomial stays, the roots may change.* Write down the characteristic polynomial once. Then look for its
+    roots in each field by itself. In a finite field you can simply try all numbers.'
+  items:
+  - id: dev.lin.invariant.field.quarter-turn/which-fields
+    marks: {purpose: reading-over-a-field, capability: apply, about: [lin.turn.extension, lin.turn.spectrum], needs: [],
+      world: the quarter turn, load: 2, belief: Without complex numbers this matrix has no eigenvalue.}
+    form: choice
+    many: true
+    question: The matrix $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ can be read over every field. Over which of these
+      does it have an eigenvalue in the field?
+    options:
+    - the real numbers
+    - the complex numbers
+    - the numbers modulo $2$
+    - the numbers modulo $7$
+    - the numbers modulo $5$
+    - the rational numbers
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: An eigenvalue is a root of $t^2 + 1$. In $\mathbb{C}$ there are $i$ and $-i$. Modulo $2$ there is $1$,
+      since $1 + 1 = 0$. Modulo $5$ there are $2$ and $3$, since $4 + 1$ and $9 + 1$ are divisible by $5$. A rational or
+      real square is not $-1$. Modulo $7$ the squares are $0, 1, 2, 4$, and $-1 = 6$ is not among them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuarterTurn.lean
+      declaration: Arche.Drills.Items.QuarterTurn.which_fields
+      scope: 'Over every field the characteristic polynomial is t^2 + 1 and the eigenvalues are its zeros. All six options
+        are decided by the full sets of eigenvalues: none over the real and the rational numbers and modulo 7, i and -i
+        over the complex numbers, 1 modulo 2, 2 and 3 modulo 5. The squares modulo 7 are exactly 0, 1, 2, 4.'
+  - id: dev.lin.invariant.field.quarter-turn/three-in-a-circle
+    marks: {purpose: reading-over-a-field, capability: apply, about: [lin.turn.extension], needs: [], world: three coordinates,
+      load: 2}
+    form: numbers
+    question: Let $P(x, y, z) = (z, x, y)$. Its characteristic polynomial is $t^3 - 1$. How many different eigenvalues does
+      $P$ have over each field?
+    rows:
+    - the real numbers
+    - the complex numbers
+    - the numbers modulo $7$
+    - the numbers modulo $3$
+    answer:
+    - 1
+    - 3
+    - 3
+    - 1
+    explanation: $t^3 - 1 = (t - 1)(t^2 + t + 1)$. The second factor has no real root and two complex ones. Modulo $7$ it
+      has the roots $2$ and $4$, since $7$ and $21$ are divisible by $7$. Modulo $3$ one has $t^3 - 1 = (t - 1)^3$, so there
+      is only $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuarterTurn.lean
+      declaration: Arche.Drills.Items.QuarterTurn.three_in_a_circle
+      scope: Over every field P has the characteristic polynomial t^3 - 1 = (t - 1)(t^2 + t + 1). The numbers of eigenvalues
+        are 1, 3, 3, 1. The zeros of the second factor over the real and the complex numbers and modulo 7, and t^3 - 1 =
+        (t - 1)^3 modulo 3, are proved too.
+- name: always
+  title: Is there always one?
+  show: 2
+  place: before "What a real operator keeps"
+  note: '*Look for an operator that keeps no line.* Turns and shifts are good candidates. If you do not find one, ask what
+    the images $v, Tv, T^2v, \dots$ of one vector must satisfy.'
+  items:
+  - id: dev.lin.invariant.field.quarter-turn/must-there-be-one
+    marks: {purpose: when-one-must-exist, capability: apply, about: [grp.linear.eigenvalue-over-algebraically-closed-field,
+        lin.invariant.false-everywhere], needs: [], world: spaces, load: 2, belief: 'Over the complex numbers there is always
+        an eigenvalue, whatever the dimension.'}
+    form: choice
+    many: true
+    question: An operator is a linear map from a vector space to itself. It keeps a line if there are a vector $v \ne 0$
+      and a number $\lambda$ of the field with $Tv = \lambda v$. Then $\lambda$ is called an eigenvalue. On which of these
+      spaces must every operator have an eigenvalue? (Spaces of complex columns or complex polynomials are taken over $\mathbb{C}$.)
+    options:
+    - $\mathbb{C}^5$
+    - all polynomials with complex coefficients
+    - $\mathbb{R}^4$
+    - the polynomials with complex coefficients of degree at most $10$
+    - the complex space $\{0\}$
+    answer:
+    - 0
+    - 3
+    explanation: The complex columns with five entries and the complex polynomials of degree at most $10$ are nonzero complex
+      spaces of finite dimension. There the characteristic polynomial has a root. On all complex polynomials multiplication
+      by $t$ has no eigenvalue. On $\mathbb{R}^4$ turn the first two and the last two coordinates by a right angle. On the
+      zero space there is no vector $v \ne 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuarterTurn.lean
+      declaration: Arche.Drills.Items.QuarterTurn.must_there_be_one
+      scope: All five options are decided, the first, second and fourth as spaces over the complex numbers. Every operator
+        on a nonzero complex space of finite dimension has an eigenvalue. Multiplication by t on all complex polynomials
+        and the turn of two pairs of coordinates on R^4 have none, and on a zero space no operator has one.
+  - id: dev.lin.invariant.field.quarter-turn/first-relation
+    marks: {purpose: relation-to-eigenvalue, capability: apply, about: [grp.linear.eigenvalue-over-algebraically-closed-field],
+      needs: [], world: the plane, load: 1}
+    form: numbers
+    question: Let $T(x, y) = (3x - 2y,\, x + y)$ on the real plane, and $v = (1, 0)$. Find the numbers $p$ and $q$ with
+      $T^2v = p\,Tv + q\,v$.
+    rows:
+    - $p$
+    - $q$
+    answer:
+    - 4
+    - -5
+    explanation: $Tv = (3, 1)$ and $T^2v = (7, 4)$. The second coordinate gives $p = 4$, and then $7 = 12 + q$. So $(T^2
+      - 4T + 5)v = 0$. Since $v$ and $Tv$ are independent, $t^2 - 4t + 5$ is the characteristic polynomial. Its roots $2
+      + i$ and $2 - i$ are the eigenvalues over $\mathbb{C}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuarterTurn.lean
+      declaration: Arche.Drills.Items.QuarterTurn.first_relation
+      scope: On the real plane p = 4 and q = -5 are the only numbers with T^2 v = p Tv + q v, and (T^2 - 4T + 5)v = 0. The
+        complex zeros of t^2 - 4t + 5 are exactly 2 + i and 2 - i, and these are exactly the eigenvalues of T over the complex
+        numbers.
+- name: real
+  title: Real operators
+  show: 2
+  place: before "Two products"
+  note: '*Real and imaginary parts.* Two complex columns are equal if their real parts are equal and their imaginary parts
+    too. And try small dimensions first: which turns do you know there?'
+  items:
+  - id: dev.lin.invariant.field.quarter-turn/from-complex-to-real
+    marks: {purpose: complex-eigenvector-to-plane, capability: apply, about: [lin.invariant.real], needs: [], world: real
+        matrices, load: 2}
+    form: numbers
+    question: Let $A$ be a real square matrix, and let $u, w$ be real columns, not both $0$, with $A(u + iw) = (3 + 2i)(u
+      + iw)$. Then $Au = p\,u + q\,w$ and $Aw = r\,u + s\,w$ with real numbers. Find them.
+    rows:
+    - $p$
+    - $q$
+    - $r$
+    - $s$
+    answer:
+    - 3
+    - -2
+    - 2
+    - 3
+    explanation: $(3 + 2i)(u + iw) = (3u - 2w) + i\,(2u + 3w)$. The real part is $Au$ and the imaginary part is $Aw$. The
+      columns $u$ and $w$ are independent, so there are no other such numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuarterTurn.lean
+      declaration: Arche.Drills.Items.QuarterTurn.from_complex_to_real
+      scope: For real square matrices of every size Au = 3u - 2w and Aw = 2u + 3w, and A maps the real span of u and w into
+        itself. If u + iw is not 0, then u and w are independent and the four numbers are the only ones. For u = w = 0 the
+        equation holds and the numbers are not determined.
+  - id: dev.lin.invariant.field.quarter-turn/which-dimensions
+    marks: {purpose: real-dimensions, capability: apply, about: [lin.invariant.real, lin.turn.spectrum], needs: [], world: real
+        spaces, load: 1, belief: From dimension 3 on there is enough room for a line that is kept.}
+    form: choice
+    many: true
+    question: An operator is a linear map from a vector space to itself. It keeps a line if there are a vector $v \ne 0$
+      and a number $\lambda$ of the field with $Tv = \lambda v$. Then $\lambda$ is called an eigenvalue. For which $n$ does
+      every operator on $\mathbb{R}^n$ keep a line?
+    options:
+    - $n = 1$
+    - $n = 2$
+    - $n = 3$
+    - $n = 4$
+    - $n = 5$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: If $n$ is odd, the characteristic polynomial has odd degree, and so it has a real root. If $n$ is even
+      and not $0$, turn the coordinates in pairs by a right angle. This keeps no line.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuarterTurn.lean
+      declaration: Arche.Drills.Items.QuarterTurn.which_dimensions
+      scope: Every operator on R^n has an eigenvalue exactly when n is odd, for every n, which decides all five options.
+        The odd degree, the real zero of a real polynomial of odd degree, and the turn of the coordinates in pairs are proved
+        as in the explanation.
+- name: products
+  title: Two products
+  show: 2
+  place: before the proof from memory
+  note: '*Test it on small matrices.* Matrices with a single entry $1$ show most of what can go wrong. Then ask what an
+    invertible factor would change.'
+  items:
+  - id: dev.lin.invariant.field.quarter-turn/from-one-to-the-other
+    marks: {purpose: comparing-products, capability: apply, about: [lin.charpoly.ab-ba], needs: [], world: real matrices,
+      load: 1}
+    form: numbers
+    question: 'Let $A$ and $B$ be real $3$ by $3$ matrices. The characteristic polynomial of $AB$ is $t\,(t - 1)(t - 4)$.
+      Find for the matrix $BA$:'
+    rows:
+    - the largest eigenvalue
+    - the trace
+    - the determinant
+    answer:
+    - 4
+    - 5
+    - 0
+    explanation: $BA$ has the same characteristic polynomial. So its eigenvalues are $0, 1, 4$. The polynomial is $t^3 -
+      5t^2 + 4t$, so the trace is $5$ and the determinant is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuarterTurn.lean
+      declaration: Arche.Drills.Items.QuarterTurn.from_one_to_the_other
+      scope: For all real 3 by 3 matrices A and B with the given polynomial, BA has the same one, which is t^3 - 5t^2 +
+        4t. Its eigenvalues are exactly 0, 1, 4, with the largest 4, the trace is 5 and the determinant is 0. Such matrices
+        exist.
+  - id: dev.lin.invariant.field.quarter-turn/what-is-shared
+    marks: {purpose: comparing-products, capability: apply, about: [lin.charpoly.ab-ba], needs: [], world: matrices over
+        a field, load: 2, belief: Two matrices with the same characteristic polynomial are similar.}
+    form: choice
+    many: true
+    question: Let $A$ and $B$ be square matrices of the same size over a field. What is always true?
+    options:
+    - $AB$ and $BA$ have the same eigenvalues.
+    - If $BA = 0$, then $AB = 0$.
+    - If $A$ is invertible, there is an invertible $P$ with $BA = P^{-1}(AB)P$.
+    - $AB$ and $BA$ have the same eigenvectors.
+    answer:
+    - 0
+    - 2
+    explanation: $AB$ and $BA$ have the same characteristic polynomial, and so the same eigenvalues. If $A$ is invertible,
+      $BA = A^{-1}(AB)A$. With $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 1 \\ 0 &
+      0 \end{pmatrix}$ one has $BA = 0$, but $AB = B \ne 0$. Then every nonzero column is an eigenvector of $BA$, but $(0,
+      1)$ is not one of $AB$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/QuarterTurn.lean
+      declaration: Arche.Drills.Items.QuarterTurn.what_is_shared
+      scope: Over every field and for every size AB and BA have the same characteristic polynomial and the same eigenvalues,
+        and BA = A^(-1)(AB)A if A is invertible. Over every field the two matrices of the explanation refute the other two
+        options. For them the characteristic polynomials agree, but AB and BA are not similar.

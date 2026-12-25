@@ -1012,3 +1012,105 @@ if reading("dev.lin.invariant.lines.ten-times"):
         f.arrow(*Q((0, 0)), *Q((4, 2)), cut=(0, 3)); f.arrow(*Q((0, 0)), *Q((1, 0)), cut=(0, 3))
         for p in (a, b, A, B): f.dot(*Q(p), r=3)
         f.text(Q((1, 0))[0] + 22, Q((1, 0))[1] - 6, "(1, 0)", size=12); f.text(Q((4, 2))[0] + 12, Q((4, 2))[1] + 16, "(4, 2)", size=12)
+
+if reading("dev.lin.invariant.field.quarter-turn"):
+    # The plane over the field with five elements, and the four points that the quarter turn leads around.
+    with Fig("five", 214) as f:
+        P = lambda p: (40 + 38 * p[0], 188 - 38 * p[1])
+        turn = lambda p: (p[1] % 5, -p[0] % 5)
+        line = [(x, 2 * x % 5) for x in range(5)]
+        assert all(turn(p) in line for p in line)
+        for x in range(5):
+            for y in range(5):
+                f.dot(*P((x, y)), r=5 if (x, y) in line else 1.6)
+        p = (1, 2)
+        for _ in range(4):
+            q = turn(p)
+            f.arrow(*P(p), *P(q), cut=(9, 9))
+            p = q
+        assert p == (1, 2)
+    # The three axes, seen along (1, 1, 1), and P that sends each to the next.
+    with Fig("third", 200) as f:
+        import math
+        c = (116, 112)
+        S = lambda d, r: (c[0] + r * math.cos(math.radians(d)), c[1] - r * math.sin(math.radians(d)))
+        for d, n in ((210, "x"), (330, "y"), (90, "z")):
+            f.arrow(*c, *S(d, 76), cut=(3, 0)); f.text(*S(d, 90), n, size=13)
+            f.arrow(*S(d + 14, 60), *S(d + 106, 60), cut=(0, 0))
+        f.dot(*c, r=3)
+
+if reading("dev.lin.invariant.blocks.deck-of-cards"):
+    # A deck of cards from the side, before and after the shear (x, y) -> (x + y, y).
+    with Fig("cards", 128) as f:
+        w, n, step = 78, 9, 9
+        for i in range(n):
+            y = 112 - step * i
+            f.line(14, y, 14 + w, y, "h")
+            f.line(14 + step * i, y, 14 + step * i + w, y)
+            if i == n - 1: f.arrow(14, y - 10, 14 + step * i, y - 10, cut=(0, 0))
+    # The four blocks, and beside them the subspace U with its parallels.
+    with Fig("blocks", 132) as f:
+        x, y, s, k = 16, 18, 92, 40
+        f.line(x, y, x + s, y); f.line(x + s, y, x + s, y + s); f.line(x + s, y + s, x, y + s); f.line(x, y + s, x, y)
+        f.line(x + k, y, x + k, y + s, "h"); f.line(x, y + k, x + s, y + k, "h")
+        for tx, ty, l in ((x + k / 2, y + k / 2 + 5, "A"), (x + (k + s) / 2, y + k / 2 + 5, "C"), (x + k / 2, y + (k + s) / 2 + 5, "0"), (x + (k + s) / 2, y + (k + s) / 2 + 5, "D")):
+            f.text(tx, ty, l, size=14)
+        for i in range(-2, 3):
+            f.line(134, 64 - 18 * i, 212, 64 - 18 * i, None if i == 0 else "h") if i else f.line(134, 64, 212, 64)
+        f.text(222, 69, "U", size=13)
+        f.arrow(150, 64, 184, 64, cut=(0, 0)); f.text(167, 58, "A", size=12)
+        f.arrow(200, 46, 200, 28, cut=(0, 0)); f.text(210, 41, "D", size=12)
+
+if reading("dev.lin.invariant.diagonal.twice-is-nothing"):
+    # A table of three by three and its mirror image: which entries are exchanged.
+    with Fig("mirror", 168) as f:
+        P = lambda i, j: (56 + 58 * j, 26 + 56 * i)
+        f.line(P(0, 0)[0] - 18, P(0, 0)[1] - 17, P(2, 2)[0] + 18, P(2, 2)[1] + 17, "h")
+        for i in range(3):
+            for j in range(3):
+                f.dot(*P(i, j), r=4 if i != j else 2.5)
+                if i < j:
+                    f.arrow(*P(i, j), *P(j, i), cut=(8, 8)); f.arrow(*P(j, i), *P(i, j), cut=(8, 8))
+    # The three polynomials with the value 1 at one of 0, 1, 2 and 0 at the other two.
+    with Fig("parts", 176) as f:
+        L = [lambda t: (t - 1) * (t - 2) / 2, lambda t: -t * (t - 2), lambda t: t * (t - 1) / 2]
+        Q = lambda t, y: (48 + 66 * t, 128 - 84 * y)
+        ts = [-0.3 + 0.1 * k for k in range(27)]
+        assert all(abs(sum(l(t) for l in L) - 1) < 1e-9 for t in ts)
+        f.line(*Q(-0.45, 0), *Q(2.45, 0), "h"); f.line(*Q(-0.45, 1), *Q(2.45, 1), "h")
+        for l in L:
+            for s, t in zip(ts, ts[1:]):
+                if max(l(s), l(t)) < 1.45 and min(l(s), l(t)) > -0.5:
+                    f.line(*Q(s, l(s)), *Q(t, l(t)))
+        for k in range(3):
+            f.dot(*Q(k, 1), r=3.2); f.dot(*Q(k, 0), r=2.4); f.text(Q(k, 0)[0], Q(k, 0)[1] + 34, str(k), size=12)
+        f.text(Q(-0.45, 1)[0] - 9, Q(0, 1)[1] + 4, "1", size=12)
+
+if reading("dev.lin.invariant.flag.point-line-plane"):
+    # A point on a line on a plane, and one step out of the plane.
+    with Fig("flag", 150) as f:
+        a, b, c, d = (20, 126), (150, 126), (206, 66), (76, 66)
+        for p, q in ((a, b), (b, c), (c, d), (d, a)):
+            f.line(*p, *q, "h")
+        o = (113, 96)
+        f.line(48, 96 + 65 * 0.3, 178, 96 - 65 * 0.3)
+        f.dot(*o, r=4)
+        f.arrow(*o, 113, 20, cut=(4, 0))
+        f.text(104, 112, "0", size=12)
+
+if reading("dev.lin.annihilate.equation.one-more-than-itself"):
+    # A projection of the plane onto one line along another, with a vector and its two parts.
+    with Fig("projection", 176) as f:
+        o = (70, 126)
+        im, ke = (1.0, -0.18), (0.35, -1.0)          # directions of the image and of the kernel, on the screen
+        P = lambda a, b: (o[0] + a * im[0] + b * ke[0], o[1] + a * im[1] + b * ke[1])
+        f.line(*P(-50, 0), *P(142, 0)); f.line(*P(0, -36), *P(0, 104))
+        a, b = 88, 66
+        f.line(*P(a, 0), *P(a, b), "h"); f.line(*P(0, b), *P(a, b), "h")
+        f.arrow(*o, *P(a, b), cut=(0, 0)); f.arrow(*o, *P(a, 0), cut=(0, 0)); f.arrow(*o, *P(0, b), cut=(0, 0))
+        f.dot(*o, r=3)
+        x, y = P(a, b); f.text(x + 10, y - 2, "v", size=13)
+        x, y = P(a, 0); f.text(x + 4, y + 18, "Pv", size=13)
+        x, y = P(0, b); f.text(x - 26, y + 2, "v − Pv", size=13)
+        x, y = P(142, 0); f.text(x - 6, y + 20, "image", size=12)
+        x, y = P(0, 104); f.text(x + 28, y + 8, "kernel", size=12)

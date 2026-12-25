@@ -1,0 +1,63 @@
+# Three theorems about kept lines and planes, and what they rest on. Every strut is a true dependence.
+alt: >-
+  Three goals above, two stems below. The left stem begins with n+1 vectors in dimension n, which are dependent, so f(T)v = 0 for a polynomial f. It splits: over the complex numbers f has factors
+  of degree 1 and there is a kept line; over the real numbers it has factors of degree 1 or 2 and there is a kept line or plane. The right stem begins with the determinant: the characteristic
+  polynomial has odd degree if n is odd, so it has a real root, and there is a kept line.
+caption: 'Read each proof from the bottom. The left one is the same for both fields, up to the point where the polynomial is taken apart. The right one needs a determinant and an odd dimension.'
+height: {wide: 580, narrow: 660}
+ground: {wide: 424, narrow: 492}
+rooms:
+  lineC:
+    text: 'Over $\mathbb{C}$:<br>a line'
+    wide: [17, 46, 29, 72]
+    narrow: [17, 44, 32, 84]
+    tone: goal
+  planeR:
+    text: 'Over $\mathbb{R}$:<br>a line or a plane'
+    wide: [50, 46, 29, 72]
+    narrow: [50, 44, 32, 84]
+    tone: goal
+  odd:
+    text: 'Over $\mathbb{R}$, $n$ odd:<br>a line'
+    wide: [83, 46, 29, 72]
+    narrow: [83, 44, 32, 84]
+    tone: goal
+  facC:
+    text: 'Factors of<br>degree $1$'
+    wide: [17, 196, 29, 84]
+    narrow: [17, 190, 32, 104]
+  facR:
+    text: 'Factors of<br>degree $1$ or $2$'
+    wide: [50, 196, 29, 84]
+    narrow: [50, 190, 32, 104]
+  root:
+    text: '$\chi_T$ has<br>a real root'
+    wide: [83, 196, 29, 84]
+    narrow: [83, 190, 32, 104]
+  rel:
+    text: '$f(T)v = 0$ for a<br>polynomial $f \ne 0$'
+    wide: [33, 344, 34, 84]
+    narrow: [33, 364, 48, 104]
+  degree:
+    text: '$\chi_T$ has<br>odd degree'
+    wide: [83, 344, 29, 84]
+    narrow: [83, 364, 32, 104]
+  many:
+    text: '$v, Tv, \dots, T^nv$<br>are dependent'
+    wide: [33, 506, 34, 84]
+    narrow: [33, 578, 48, 104]
+    tone: ground
+  det:
+    text: '$\chi_T$ is a<br>determinant'
+    wide: [83, 506, 29, 84]
+    narrow: [83, 578, 32, 104]
+    tone: ground
+struts:
+  - [facC, lineC, 14, 0]
+  - [facR, planeR, 14, 0]
+  - [root, odd, 14, 0]
+  - [rel, facC, 14, -20]
+  - [rel, facR, 14, 20]
+  - [degree, root, 14, 0]
+  - [many, rel, 14, 0]
+  - [det, degree, 14, 0]

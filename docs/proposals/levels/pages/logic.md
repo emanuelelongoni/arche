@@ -62,7 +62,7 @@ A map between sets with elements can be undone afterwards if it never gives a va
    - *Leads to* [What is a sheaf?](topology.md#sheaves): On open pieces, continuous and differentiable functions can be glued like maps, and bounded functions cannot. The statement for sets is the model of the definition of a sheaf.
    - *Leads to* [What do maps to two points say?](topology.md#opens): Products and disjoint unions of spaces are found by asking for the same two properties.
    - *For the writer:* Three ideas should be named here. The universal property was met in the last reading and returns twice. Duality: turn every arrow round and a product becomes a disjoint union. From places to the whole: what is known on pieces and agrees on overlaps is known everywhere. The picture for families is a set $E$ drawn above a line $I$, with a column above each point. A section picks one point in each column. Do the empty family with care, because it is where the two statements look least alike: an empty product has one element, an empty disjoint union none. The argument that injectivity can be checked on pieces breaks for two points in different pieces, since no piece sees both. That a map of two variables is a map to a set of maps is best seen in a table: a table is a list of rows, and each row is a list. It is used whenever one variable is held fixed, first when a group acts on a set. Problem to use: `x.set.maps.constant-on-pieces`. Constancy too is checked on two points at once, and the problem shows what hangs together must mean for it to be checked on pieces.
-5. **What does a choice function give?** 2 atoms.
+5. **What does a choice function give?** **Exists:** `dev.set.maps.choice.hats-in-a-line`. 2 atoms.
    - *Answer:* It gives one element from every set of a family. For finitely many sets it can always be found, one step after the other. For infinitely many sets a rule may do it. If there is no rule, that a choice function exists is an axiom. The same axiom says that every surjective map can be undone beforehand, and that one representative can be taken from every class.
    - *Opening:* From infinitely many pairs of shoes, take one shoe of each pair. Say "the left one" and you are done. Now do it with infinitely many pairs of socks.
    - *Afterwards the reader can* say whether an argument uses the axiom of choice, finitely many choices, or a rule
@@ -71,9 +71,9 @@ A map between sets with elements can be undone afterwards if it never gives a va
    - *Needs* [When can a map be undone?](#maps): A right inverse of a surjective map is a choice of one element over every value.
    - *Needs* [What does a map forget?](#maps): A set of representatives takes one element from each class.
    - *Needs* [How is a map known by its parts?](#maps): An element of a product is a choice, and a section is the same thing.
-   - *Leads to* [In how many forms does choice appear?](#choice): The same axiom orders every set and gives largest elements.
+   - *Leads to* [In how many forms does choice appear?](#choice): From the same axiom follows that every set can be put in an order in which each non-empty subset has a least element.
    - *Leads to* [Which theorems of other fields are choice in disguise?](#choice): That every vector space has a basis, and that a product of compact spaces is compact, are theorems equivalent to the axiom.
-   - *Leads to* [What does one gain by choosing a point in every coset?](groups.md#fibres): One representative from each coset turns a group into pairs.
+   - *Leads to* [What does one gain by choosing a point in every coset?](groups.md#fibres): With one representative from each coset, an element of a group becomes a pair of a representative and an element of the subgroup.
    - *For the writer:* This reading returns to the first one and to the gap left there. Leave out the parts on groups in the definition of a transversal and in the example of choices by a rule. Problem to use: `x.set.maps.pairs-of-socks`. Say that the other axioms for sets only state which sets there are, such as unions, sets of subsets and images, and that a proof "without choice" uses those. That the axiom cannot be proved from the others is quoted, not proved. The induction in the false claim is sound for every finite number of factors. It breaks at the words "and so on": the infinite product is not one of the cases that were reached. For the picture take the columns above a line from the reading before, and a line that crosses every column once. Say that most readers have already used the axiom without noticing, in the proof that a surjective map has a right inverse.
 
 <a id="numbers"></a>
@@ -84,7 +84,7 @@ From counting. A first element, a next one for each, and no way back: this descr
 
 *What belongs here.* A reading belongs if it makes a number system or shows what a proof by induction may do. What the integers have to say about divisibility belongs to the numbers, and what follows from the absence of gaps to the inquiry on the line.
 
-1. **What are the natural numbers, if all we know is what comes next?** 3 atoms.
+1. **What are the natural numbers, if all we know is what comes next?** **Exists:** `dev.set.numbers.recursion.postman`. 3 atoms.
    - *Answer:* A first element, a successor for each element, no return and nothing left over. These few postulates fix the natural numbers up to the names of the elements. They also allow to define a sequence by its first value and a rule for the next. This is less obvious than it looks: on a circle, induction holds and such a definition can contradict itself.
    - *Opening:* Put $1\cdot2\cdot3\cdots n$ into words without the three dots. You will say "multiply on, one number after the other". Is this a definition, and for which $n$ have you finished?
    - *Afterwards the reader can* check the postulates for a set with a first element and a successor, and name the one that fails
@@ -92,7 +92,7 @@ From counting. A first element, a next one for each, and no way back: this descr
    - *Afterwards the reader can* explain in what sense there is only one system of natural numbers
    - *Needs* [When can a map be undone?](#maps): The postulates speak of an injective map that misses an element.
    - *Helped by* [What does a map do to the subsets of a set?](#maps): Induction is a statement about subsets that a map sends into themselves.
-   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The numbers are the sequence that maps to every other sequence in exactly one way. A theorem carries across: whatever is described in this manner is unique up to names.
+   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The numbers have exactly one map to every set with a first element and a rule for the next. A theorem carries across: whatever is described in this manner is unique up to names.
    - *Leads to* [What fits into a list?](#sizes): A set that matches a proper part of itself is infinite. There the sizes of such sets are compared.
    - *For the writer:* The picture is a row of points with arrows, then the three pictures in which one postulate fails: a circle, a path that runs into a circle, a row with a stray point. The postulates are for getting rid of the three dots. Follow the proof of the recursion theorem on the factorial: collect the pairs that must belong to it. State with the uniqueness theorem the idea of structure up to renaming, which the whole library uses. The axiom of infinity is named and not discussed. The tempting argument in the false claim proves that every number gets a value. It breaks at the word "one": it does not prove that no number gets two.
 2. **Why is $m + n = n + m$?** 1 atoms.
@@ -156,7 +156,7 @@ A sentence is built from fixed symbols by fixed rules, and it says nothing until
 
 *What belongs here.* A reading belongs if it says what formulas, truth or proofs are, or what follows directly from these definitions. That every sentence without a counterexample has a proof belongs to the inquiry on truth and provability, and what can be built from the finiteness of proofs to the one on compactness.
 
-1. **What do "and", "or", "if" and "not" mean?** 1 atoms.
+1. **What do "and", "or", "if" and "not" mean?** **Exists:** `dev.logic.sentences.values.four-cards`. 1 atoms.
    - *Answer:* Each is a table. The value of a combined statement depends only on the values of its parts. An implication is false only if its first part is true and its second false, and so it is not the same as its converse. Whatever table one writes down, "and", "or" and "not" are enough to express it, and even a single sign is.
    - *Opening:* Four cards lie on the table: E, K, 4, 7. Each has a letter on one side and a number on the other. Someone says "if there is a vowel on one side, there is an even number on the other". Which cards must be turned to check this?
    - *Afterwards the reader can* compute the value of a formula, and show by a table that two formulas are equivalent

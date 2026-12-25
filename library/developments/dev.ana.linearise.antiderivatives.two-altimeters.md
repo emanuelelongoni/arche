@@ -46,7 +46,7 @@ Let $U$ be an open part of a normed space $V$, and let $f$ be a map from $U$ to 
 
 [^connected]: One piece: $U$ is not made of two non-empty open parts without a common point.
 
-The second point is the first one, used for the map $f(x) - Ax$. It says: where the derivative is close to $A$ all along the way, the change of $f$ is close to $A(b - a)$.
+The second point is the first one, used for the map $f(x) - Ax$. It says: where the derivative is close to $A$ all along the way, the change of $f$ is close to $A(b - a)$, in comparison with the length of the way.
 
 Is the segment really needed? Think of [the ramp of a car park][^ramp]. Two cars stand one above the other, three metres apart. By road it is a whole round.
 
@@ -87,9 +87,9 @@ In a ball the segment from the centre to any other point lies in the ball.
 4. The numbers except $0$ are two pieces. On each piece one may choose a constant of its own: $\ln x + c$ for $x > 0$ and $\ln(-x) + d$ for $x < 0$. The formula from school forgets all those with $c \ne d$.
 :::
 
-So two maps with the same derivative differ by a constant [*on each piece*][^pieces]. How large this constant is, nobody can say. But it is the same everywhere on the piece. For $f_1 - f_2$ has the derivative $0$.
+So two maps with the same derivative differ by a constant [*on each piece*][^pieces]. The derivative does not tell how large this constant is. But it is the same everywhere on the piece. For $f_1 - f_2$ has the derivative $0$.
 
-[^pieces]: A *piece* of $U$ is a connected part of $U$ that is not contained in a larger one. In a normed space the pieces of an open set are open.
+[^pieces]: A *piece* of an open $U$ is an open and connected part of $U$, not empty, that is not contained in a larger one of this kind. Each point of $U$ lies in exactly one piece.
 
 ::drills pieces
 
@@ -108,11 +108,11 @@ Let $U$ be an open and connected part of a normed space $V$, not empty, and let 
 - The difference $f(y) - f(x)$ is the same for all of them.
 :::
 
-We have met this form before. [Temperatures][^torsor] have differences, but none of them is zero by nature: Celsius and Fahrenheit chose differently. The antiderivatives of $g$ have differences, too, namely vectors of $W$, and none of them is the first. The letter $c$ in $f + c$ is not a carelessness. It says that an origin is still to be chosen.
+We have met this form before. [The points of a plane][^torsor] have differences, but none of them is zero by nature. The antiderivatives of $g$ have differences, too, namely vectors of $W$, and none of them is the first. The letter $c$ in $f + c$ is not a carelessness. It says that an origin is still to be chosen.
 
-[^torsor]: Points without an origin: [What is a set of points that knows only differences?](/read/dev.grp.actions.torsor.points-without-origin) The two altimeters are such points. Their difference is the $40$ metres by which they disagree, the same at every place.
+[^torsor]: Points without an origin: [What is a set of points that knows only differences?](/read/dev.grp.actions.torsor.points-without-origin) The two altimeters are such points. In the mountains their difference is $40$ metres, the same at every place.
 
-And what everybody agrees on, whichever origin they have chosen, are the climbs $f(y) - f(x)$. Let $g$ be continuous on an interval, with numbers as values. Then for $x \le y$ the climb [is the integral][^number]:
+And what everybody agrees on, whichever origin they have chosen, are the climbs $f(y) - f(x)$. Let $g$ be continuous on an open interval, with numbers as values. Then for $x \le y$ the climb [is the integral][^number]:
 
 $$\int_x^yg(t)\,dt = f(y) - f(x) .$$
 

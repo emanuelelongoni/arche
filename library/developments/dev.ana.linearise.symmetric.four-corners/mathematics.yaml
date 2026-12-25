@@ -1,0 +1,80 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening and 'Four corners'
+  claim: >
+    For a map f from a commutative group to a commutative group, D(h, k) = f(a+h+k) - f(a+h) - f(a+k) + f(a) equals (f(a+h+k)
+    - f(a+h)) - (f(a+k) - f(a)) and D(h, k) = D(k, h). For the table 2, 5 / 3, 9 both ways give 3.
+  lean:
+    path: lean/Arche/Developments/FourCorners/Claim1.lean
+    declaration: Arche.Developments.FourCorners.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''Four corners'', the function xy(x^2 - y^2)/(x^2 + y^2)'
+  claim: >
+    With f(0,0) = 0: the partial derivative in x at (0, y) is -y and the one in y at (x, 0) is x, for all y and x; so dy
+    dx f(0,0) = -1 and dx dy f(0,0) = 1. Both first partial derivatives exist everywhere, are continuous, and have at most
+    the size 6r; both mixed second ones exist everywhere. So the statement of the block is false. For h, k not 0 the sum
+    over the corners of (0,0), h, k is f(h, k), and f(h, k)/(hk) = (h^2 - k^2)/(h^2 + k^2), with the limit -1 for h -> 0
+    (k fixed) and 1 for k -> 0 (h fixed).
+  lean:
+    path: lean/Arche/Developments/FourCorners/Claim2.lean
+    declaration: Arche.Developments.FourCorners.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: Exercise 'One sum, seen from two sides'
+  claim: >
+    V, W real normed spaces, f : U -> W differentiable on the open U, Df differentiable at a, B(h, k) = (D(Df)(a) h) k.
+    For every e > 0 and all small t: |D(th, tk) - t^2 B(h, k)| <= 2 e t^2 (|h| + |k|)|k|, with u and u' as in the text.
+    So D(th, tk)/t^2 -> B(h, k), and B(h, k) = B(k, h). In particular Df is not differentiable at (0,0) for the function
+    of the claim before.
+  lean:
+    path: lean/Arche/Developments/FourCorners/Claim3.lean
+    declaration: Arche.Developments.FourCorners.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Margin note on f(A) = A^2
+  claim: >
+    For f(A) = A^2 on real square matrices D^2 f(A)(H, K) = HK + KH at every A, and (A+H+K)^2 - (A+H)^2 - (A+K)^2 + A^2
+    = HK + KH.
+  lean:
+    path: lean/Arche/Developments/FourCorners/Claim4.lean
+    declaration: Arche.Developments.FourCorners.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''A test for prescribed slopes'''
+  claim: >
+    On an open part of the plane let g = p h + q k with p and q real functions with continuous partial derivatives. If g
+    is the derivative of a function, then dp/dy = dq/dx. For p = -y, q = x these are -1 and 1, so on no disc is -y h + x
+    k the derivative of a function.
+  lean:
+    path: lean/Arche/Developments/FourCorners/Claim5.lean
+    declaration: Arche.Developments.FourCorners.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem 'Once round the hole'
+  claim: >
+    p = -y/(x^2+y^2), q = x/(x^2+y^2) on the plane without (0,0): dp/dy = dq/dx = (y^2 - x^2)/(x^2 + y^2)^2. If f had the
+    derivative p h + q k there, u(t) = f(cos t, sin t) would have the velocity 1 and u(2 pi) - u(0) = 2 pi, although the
+    two points are equal. So there is no such f. On the plane without the points (x, 0), x <= 0, the angle in (-pi, pi)
+    has this derivative.
+  lean:
+    path: lean/Arche/Developments/FourCorners/Claim6.lean
+    declaration: Arche.Developments.FourCorners.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem 'The diagonal knows everything'
+  claim: >
+    For a symmetric bilinear B on a real vector space B(h, k) = (B(h+k, h+k) - B(h, h) - B(k, k))/2; for any bilinear B
+    the right side is (B(h, k) + B(k, h))/2; h1 k2 - h2 k1 is 0 on the diagonal and not 0. Under the assumptions of the
+    theorem u(t) = f(a + tv) has u''(0) = D^2 f(a)(v, v).
+  lean:
+    path: lean/Arche/Developments/FourCorners/Claim7.lean
+    declaration: Arche.Developments.FourCorners.Claim7.certificate
+    scope: To be written.
+    status: open

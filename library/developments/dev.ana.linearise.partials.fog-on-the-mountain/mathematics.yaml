@@ -8,8 +8,15 @@
   lean:
     path: lean/Arche/Developments/FogOnTheMountain/Claim1.lean
     declaration: Arche.Developments.FogOnTheMountain.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for the height xy/(x^2 + y^2) on the whole plane and every angle, together with the fact
+      that there is no derivative at (0,0). That the height keeps its value on a ray right up to the tent is contained in
+      the formula for every r > 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''Two walks and a landscape'', the formula'
   claim: >
@@ -18,8 +25,14 @@
   lean:
     path: lean/Arche/Developments/FogOnTheMountain/Claim2.lean
     declaration: Arche.Developments.FogOnTheMountain.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for values in any real normed space. The derivative at a point of an open set does not
+      depend on the values outside the set, so the map is taken on the whole plane.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: Exercise 'Two edges, two errors'
   claim: >
@@ -29,8 +42,15 @@
   lean:
     path: lean/Arche/Developments/FogOnTheMountain/Claim3.lean
     declaration: Arche.Developments.FogOnTheMountain.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every open set U of the plane and values in any real normed space, by the two edges
+      of the text. Included are that the two edges lie in U for small h and k, and the bound e(|h| + |k|) for the sum of
+      the two errors.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '''Along the edges'', the tent again'
   claim: >
@@ -39,8 +59,15 @@
   lean:
     path: lean/Arche/Developments/FogOnTheMountain/Claim4.lean
     declaration: Arche.Developments.FogOnTheMountain.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, with the difference quotient y/(t^2 + y^2) of the text. The partial derivative in x is
+      taken as a function on the whole plane; it passes every bound in every disc around (0,0), and it is not continuous
+      there. The partial derivative in y is not part of the claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: Margin note on the sine
   claim: >
@@ -49,8 +76,14 @@
   lean:
     path: lean/Arche/Developments/FogOnTheMountain/Claim5.lean
     declaration: Arche.Developments.FogOnTheMountain.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, together with the conclusion that the slope is not continuous at 0. That there is no
+      limit is proved along two sequences of points on which the slope is -1 and 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: Problem 'How much may one forget?'
   claim: >
@@ -60,8 +93,15 @@
   lean:
     path: lean/Arche/Developments/FogOnTheMountain/Claim6.lean
     declaration: Arche.Developments.FogOnTheMountain.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for values in any real normed space, with the formula for the derivative. In R^n any
+      one of the n coordinates may be the exceptional one, and the way begins with its edge. Part 3 of the problem is included:
+      for the tent both partial derivatives exist everywhere and there is no continuity and no derivative at (0,0).'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Problem 'Which tents are smooth at the tip?'
   claim: >
@@ -71,5 +111,12 @@
   lean:
     path: lean/Arche/Developments/FogOnTheMountain/Claim7.lean
     declaration: Arche.Developments.FogOnTheMountain.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for all real normed spaces V and W, of infinite dimension too. Differentiable means with
+      a bounded linear map as derivative, as in the definition of the library. For the example the bound |f(x, y)| <= |x|
+      and the failure of additivity at (1,0) and (0,1) are included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

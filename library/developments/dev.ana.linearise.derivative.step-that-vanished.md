@@ -75,7 +75,7 @@ $$Df(a)v = \lim_{t \to 0}\frac{f(a + tv) - f(a)}t .$$
 
 [^error]: For $v \ne 0$ the length of $\frac{r(tv)}t$ is $\|v\| \cdot \frac{\|r(tv)\|}{\|tv\|}$, and this goes to $0$. For $v = 0$ both sides are $0$.
 
-[The error has disappeared][^error]. This says two things. First, there is only one derivative, for the right side does not mention it. Second, one can find it with slopes of the old kind, along lines.
+[The error has disappeared][^error]. The formula says two things. First, there is only one derivative, for the right side does not mention it. Second, one can find it with slopes of the old kind, along lines.
 
 :::atom ana.linearise.false-directions | Do the lines decide?
 Let $f$ be a function on the plane with numbers as values, and let $A$ be a linear map from the plane to the numbers. Suppose that along every line through $0$ the slope is the right one: $\frac{f(tv) - f(0)}t \to Av$ as $t \to 0$, for every $v$. Then $f$ is differentiable at $0$, and $Df(0) = A$.

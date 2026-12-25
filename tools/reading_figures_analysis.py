@@ -1539,3 +1539,18 @@ with Fig("edges", 128) as f:
     f.dot(66, 96, "a", 3); f.dot(190, 96, "a", 3); f.dot(190, 24, "a", 3)
     f.text(60, 116, "(_a_, _b_)", "middle", 12); f.text(128, 112, "_h_", "middle", 12); f.text(200, 64, "_k_", "start", 12)
     f.text(182, 16, "(_a_ + _h_, _b_ + _k_)", "middle", 12)
+
+
+# ---------------------------------------------------------------- Does it matter in which direction one differentiates first?
+reading("dev.ana.linearise.symmetric.four-corners")
+
+# A parallelogram twice, with the signs at its corners; in red the sides along which one subtracts first.
+with Fig("corners", 122) as f:
+    for i in (0, 1):
+        ox, oy = 26 + 126 * i, 92
+        P = [(ox, oy), (ox + 58, oy - 8), (ox + 20, oy - 62), (ox + 78, oy - 70)]
+        for a, b, along in ((0, 1, 0), (2, 3, 0), (0, 2, 1), (1, 3, 1)):
+            f.line(*P[a], *P[b], "x" if along == i else "h")
+        for (x, y), s, dy in zip(P, "+−−+", (18, 18, -10, -10)):
+            f.dot(x, y, "a", 3); f.text(x, y + dy, s, "middle", 15)
+    f.text(20, 95, "_a_", "end", 12); f.text(146, 95, "_a_", "end", 12)

@@ -258,7 +258,7 @@ It is the linear map that a map follows near a point, with an error that is smal
    - *Leads to* [Does it matter in which direction one differentiates first?](#best-linear): Differentiate twice, along two axes.
    - *Leads to* [What does complex differentiability say about directions?](#holomorphic): Four partial derivatives and two equations between them.
    - *For the writer:* Compare with the ridge over the parabola from the first reading. There all lines were not enough, here two are not. Let the reader find where the continuity of the partial derivatives enters, namely on the second edge, which does not begin at $a$. Picture: the box from $a$ to $a+h$ with the path along its edges, and the level lines of $\frac{xy}{x^2+y^2}$, which are rays.
-4. **Does it matter in which direction one differentiates first?** 1 atoms.
+4. **Does it matter in which direction one differentiates first?** **Exists:** `dev.ana.linearise.symmetric.four-corners`. 1 atoms.
    - *Answer:* Not at a point where the derivative is itself differentiable. Then the second derivative is a symmetric bilinear map. It can be read off from the values at the four corners of a small parallelogram, and the corners do not know which side came first. If only the two mixed partial derivatives exist, they may differ.
    - *Opening:* The change of a change. Walk east and see how the height of the ground changes, then ask how this change itself changes if you begin a little farther north. Now do it the other way round. Both questions compare the same four points. So must the answers agree?
    - *Afterwards the reader can* read the second derivative as a bilinear map

@@ -1894,3 +1894,10 @@ import Arche.Developments.TwoAltimeters.Claim5
 import Arche.Developments.TwoAltimeters.Claim6
 import Arche.Developments.TwoAltimeters.Claim7
 import Arche.Developments.TwoAltimeters.Claim8
+import Arche.Developments.FogOnTheMountain.Claim1
+import Arche.Developments.FogOnTheMountain.Claim2
+import Arche.Developments.FogOnTheMountain.Claim3
+import Arche.Developments.FogOnTheMountain.Claim4
+import Arche.Developments.FogOnTheMountain.Claim5
+import Arche.Developments.FogOnTheMountain.Claim6
+import Arche.Developments.FogOnTheMountain.Claim7

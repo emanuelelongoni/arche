@@ -1,0 +1,146 @@
+owner: dev.ana.linearise.symmetric.four-corners
+piles:
+- name: corners
+  title: Two steps, two orders
+  show: 3
+  place: after "But [two limits do][^syrup]."
+  note: '*Say in words what is held fixed.* First one difference or one slope, with the other variable at rest. Then ask
+    how this result changes, if the other variable moves.'
+  items:
+  - id: dev.ana.linearise.symmetric.four-corners/sum-over-corners
+    marks: {purpose: compute-a-change-of-a-change, capability: apply, about: [ana.linearise.symmetric], needs: [], world: numbers,
+      load: 2, belief: The change of a change depends on the order of the two steps.}
+    form: numbers
+    question: Let $f(x, y) = x^2y$. Calculate $f(3, 5) - f(3, 2) - f(1, 5) + f(1, 2)$. How much does $f(3, y) - f(1, y)$
+      grow, if $y$ goes from $2$ to $5$?
+    rows:
+    - sum over four corners
+    - growth of the difference
+    answer:
+    - 24
+    - 24
+    explanation: 'The four values are $45$, $18$, $5$ and $2$, and $45 - 18 - 5 + 2 = 24$. The difference $f(3, y) - f(1,
+      y) = 8y$ grows from $16$ to $40$, that is by $24$, too. It is the same sum with other brackets: $(45 - 5) - (18 -
+      2)$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCorners.lean
+      declaration: Arche.Drills.Items.FourCorners.sum_over_corners
+      scope: To be written.
+  - id: dev.ana.linearise.symmetric.four-corners/always-zero
+    marks: {purpose: recognise-functions-without-interaction, capability: recognise, about: [ana.linearise.symmetric], needs: [],
+      world: numbers, load: 2, belief: The change of a change is always zero.}
+    form: choice
+    many: true
+    question: Let $S = f(b, d) - f(b, c) - f(a, d) + f(a, c)$ be the sum over the corners of a rectangle. For which of these
+      functions is $S = 0$ for *all* numbers $a$, $b$, $c$ and $d$?
+    options:
+    - $x^2 + \sin y$
+    - $xy$
+    - $3x - 2y + 5$
+    - $e^{x + y}$
+    notes:
+    - ''
+    - Try the square with the corners $(0, 0)$ and $(1, 1)$.
+    - ''
+    - Try the square with the corners $(0, 0)$ and $(1, 1)$.
+    answer:
+    - 0
+    - 2
+    explanation: If $f(x, y) = p(x) + q(y)$, the change along $x$ does not depend on $y$, and everything cancels. This holds
+      for $x^2 + \sin y$ and for $3x - 2y + 5$. For $xy$ we get $(b - a)(d - c)$, and for $e^{x + y}$ we get $(e^b - e^a)(e^d
+      - e^c)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCorners.lean
+      declaration: Arche.Drills.Items.FourCorners.always_zero
+      scope: To be written.
+  - id: dev.ana.linearise.symmetric.four-corners/slopes-of-slopes
+    marks: {purpose: compute-second-partial-derivatives, capability: apply, about: [ana.linearise.symmetric, ana.linearise.partials],
+      needs: [], world: numbers, load: 2, belief: The two mixed second derivatives are always different.}
+    form: numbers
+    question: Let $f(x, y) = x^3y^2 + 5x$. Write $\partial_x$ for the slope with $y$ fixed, and $\partial_y$ for the slope
+      with $x$ fixed. Find at the point $(1, 2)$ the numbers $\partial_y\partial_xf$ (first $\partial_x$, then $\partial_y$),
+      $\partial_x\partial_yf$ and $\partial_x\partial_xf$.
+    rows:
+    - $\partial_y\partial_xf$
+    - $\partial_x\partial_yf$
+    - $\partial_x\partial_xf$
+    answer:
+    - 12
+    - 12
+    - 24
+    explanation: $\partial_xf = 3x^2y^2 + 5$ and $\partial_yf = 2x^3y$. So $\partial_y\partial_xf = 6x^2y$ and $\partial_x\partial_yf
+      = 6x^2y$, at $(1, 2)$ both are $12$. And $\partial_x\partial_xf = 6xy^2$, which is $24$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCorners.lean
+      declaration: Arche.Drills.Items.FourCorners.slopes_of_slopes
+      scope: To be written.
+- name: test
+  title: When the order does not matter
+  show: 3
+  place: after "So $-yh + xk$ is no derivative, not even in the smallest disc."
+  note: '*Which assumption do you have?* The two mixed slopes agree at a point if the first derivative is itself differentiable
+    there. For a prescribed rule this gives a quick test, which can only say no.'
+  items:
+  - id: dev.ana.linearise.symmetric.four-corners/second-of-square
+    marks: {purpose: second-derivative-of-a-square, capability: apply, about: [ana.linearise.symmetric, ana.linearise.eg-square],
+      needs: [], world: numbers, load: 2, belief: 'Since matrices do not commute, the second derivative of the square is
+        not symmetric.'}
+    form: numbers
+    question: Let $f(A) = A^2$ for matrices with two rows and two columns. The change of $f$ over four corners is $(A +
+      H + K)^2 - (A + H)^2 - (A + K)^2 + A^2$. Find this matrix for $H = \begin{pmatrix}0 & 1\\0 & 0\end{pmatrix}$ and $K
+      = \begin{pmatrix}0 & 0\\1 & 0\end{pmatrix}$. It is the same for every $A$.
+    rows:
+    - first row, first entry
+    - first row, second entry
+    - second row, first entry
+    - second row, second entry
+    answer:
+    - 1
+    - 0
+    - 0
+    - 1
+    explanation: 'Multiply out: everything cancels except $HK + KH$. Here $HK = \begin{pmatrix}1 & 0\\0 & 0\end{pmatrix}$
+      and $KH = \begin{pmatrix}0 & 0\\0 & 1\end{pmatrix}$. $HK$ and $KH$ are different, but their sum does not mind the
+      order.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCorners.lean
+      declaration: Arche.Drills.Items.FourCorners.second_of_square
+      scope: To be written.
+  - id: dev.ana.linearise.symmetric.four-corners/make-it-fit
+    marks: {purpose: use-the-symmetry-as-a-test, capability: apply, about: [ana.linearise.symmetric, ana.linearise.antiderivatives],
+      needs: [], world: numbers, load: 2, belief: Any two continuous functions are the partial derivatives of some function.}
+    form: numbers
+    question: For one number $c$ there is a function $f$ on the plane whose derivative at every $(x, y)$ takes the step
+      $(h, k)$ to $(3x^2 + cy)\,h + (4x + 2y)\,k$. Find $c$. How large is then $f(1, 1) - f(0, 0)$?
+    rows:
+    - $c$
+    - $f(1, 1) - f(0, 0)$
+    answer:
+    - 4
+    - 6
+    explanation: The slope of $3x^2 + cy$ along $y$ is $c$, and the slope of $4x + 2y$ along $x$ is $4$. They must agree,
+      so $c = 4$. The function $x^3 + 4xy + y^2$ has this derivative, and it grows by $1 + 4 + 1 = 6$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCorners.lean
+      declaration: Arche.Drills.Items.FourCorners.make_it_fit
+      scope: To be written.
+  - id: dev.ana.linearise.symmetric.four-corners/two-numbers
+    marks: {purpose: conclude-from-different-mixed-slopes, capability: explain, about: [ana.linearise.symmetric, ana.linearise.false-mixed],
+      needs: [], world: numbers, load: 2, belief: 'If all second partial derivatives exist, the first derivative is differentiable.'}
+    form: yesno
+    question: A function $f$ on the plane, with numbers as values, is differentiable at every point. At $(0, 0)$ the slope
+      of $\partial_xf$ in the direction of $y$ is $-1$, and the slope of $\partial_yf$ in the direction of $x$ is $1$. Can
+      the map $Df$, which takes each point to the derivative there, be differentiable at $(0, 0)$?
+    answer: false
+    explanation: If it were, the second derivative at $(0, 0)$ would be symmetric, and the two numbers would be equal. Such
+      functions exist, for example $xy\,\frac{x^2 - y^2}{x^2 + y^2}$ with the value $0$ at $(0, 0)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCorners.lean
+      declaration: Arche.Drills.Items.FourCorners.two_numbers
+      scope: To be written.

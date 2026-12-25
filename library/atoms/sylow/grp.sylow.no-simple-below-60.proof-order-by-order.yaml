@@ -112,11 +112,18 @@ requires:
   reason: A Sylow count of one produces a proper normal subgroup.
 - atom: grp.sylow.sylow-count-factorial
   capability: apply
-  reason: For the remaining possible counts at those orders, the permutation representation must have
-    nontrivial kernel.
+  reason: For the remaining possible counts at those orders, the permutation representation must have nontrivial
+    kernel.
 - atom: grp.sylow.order-30
   capability: apply
   reason: The order-thirty theorem supplies a normal subgroup of order three.
 - atom: grp.sylow.mersenne-order
   capability: apply
   reason: The case k=3 supplies a normal Sylow subgroup in order fifty-six.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/NoSimpleGroupBelowSixty.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.NoSimpleGroupBelowSixty.order_by_order
+  scope: 'A finite simple group of order below 60 has prime order, is cyclic and is abelian. The proof follows steps
+    (a) to (f): prime powers by the centre and Cauchy''s theorem, forced orders, the action on the Sylow subgroups
+    at 12, 24, 48 and 36, a normal subgroup of order 3 at 30, a count of elements at 56. The cited theorem on order
+    30 is proved through a normal subgroup of order 15, which comes from Burnside''s transfer theorem in Mathlib.'

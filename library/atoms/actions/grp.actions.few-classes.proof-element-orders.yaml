@@ -40,8 +40,7 @@ references:
 - grp.foundations.exponent-two-abelian
 annotations:
   uses_note:
-  - '[[grp.actions.conjugacy-class]], [[grp.actions.cauchy]], [[grp.foundations.exponent-two-abelian]],
-    [[grp.actions.self-inverse-classes]].'
+  - '[[grp.actions.conjugacy-class]], [[grp.actions.cauchy]], [[grp.foundations.exponent-two-abelian]], [[grp.actions.self-inverse-classes]].'
   packaging:
   - Direct, with the case of odd $p$ by contradiction.
 requires:
@@ -56,8 +55,15 @@ requires:
   reason: Conclude that the group is abelian if all nonidentity elements have order two.
 - atom: grp.actions.odd-element-orders-no-nontrivial-self-inverse-class
   capability: apply
-  reason: Contradict the assertion that one nonidentity class contains an element and its inverse when
-    the common order is odd.
+  reason: Contradict the assertion that one nonidentity class contains an element and its inverse when the common
+    order is odd.
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: Give the converse because a group of order two is cyclic.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/FewConjugacyClasses.lean
+  declaration: Arche.Lessons.Catalogue.Actions.FewConjugacyClasses.two_classes_by_orders
+  scope: 'A finite group has exactly two conjugacy classes if and only if its order is two. The argument is that
+    of the prose: all elements other than the identity have one prime order, for the prime 2 the group is commutative,
+    and for an odd prime an element would be conjugate to its inverse in a group of odd order, which is excluded
+    by a lemma proved in the same file.'

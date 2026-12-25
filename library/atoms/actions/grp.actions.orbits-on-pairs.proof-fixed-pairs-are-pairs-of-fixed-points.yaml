@@ -54,8 +54,7 @@ requires:
   reason: Recognise the elements that fix the first coordinate as the group acting on the second coordinate.
 - atom: grp.actions.two-forms-agree
   capability: apply
-  reason: Use that the acting elements give bijections when proving the complement of the diagonal is
-    preserved.
+  reason: Use that the acting elements give bijections when proving the complement of the diagonal is preserved.
 steps:
 - id: fixed-pairs
   output: g fixes the pair (x, y) exactly when it fixes x and y, so it fixes |Fix(g)|² pairs.
@@ -70,11 +69,19 @@ steps:
   inputs:
   - G transitive
   - a point x of X
-  output: Sending an orbit Q of Gₓ on X to the orbit of the pairs (x, y) with y in Q is a bijection onto
-    the orbits of G on X × X.
+  output: Sending an orbit Q of Gₓ on X to the orbit of the pairs (x, y) with y in Q is a bijection onto the orbits
+    of G on X × X.
 - id: two-orbits
   inputs:
   - G transitive
   - '|X| ≥ 2'
-  output: The diagonal is one orbit and its complement is a non-empty union of orbits. So there are at
-    least 2 orbits on pairs, and exactly 2 when G is transitive on the pairs of distinct points.
+  output: The diagonal is one orbit and its complement is a non-empty union of orbits. So there are at least 2 orbits
+    on pairs, and exactly 2 when G is transitive on the pairs of distinct points.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/OrbitsAndPairs.lean
+  declaration: Arche.Lessons.Catalogue.Actions.OrbitsAndPairs.orbitsOnPairs
+  scope: 'All three parts for a finite group acting on a finite set, by the steps of the prose: fixed pairs are
+    pairs of fixed points, an explicit bijection with the orbits of a point stabiliser, and the diagonal as one
+    orbit. The orbit counting theorem is taken from Mathlib. The closing remark of the statement, that for a transitive
+    action on a non-empty set the number of fixed points has average 1 and variance r - 1, is proved as well, although
+    the prose proof does not treat it.'

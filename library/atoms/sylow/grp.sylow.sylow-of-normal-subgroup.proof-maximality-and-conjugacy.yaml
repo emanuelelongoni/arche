@@ -26,17 +26,17 @@ source:
   last: 368
 cited_uses:
 - atom: grp.cosets.normal-subgroup
-  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
-    for (c), [[grp.sylow.frattini-argument]].'
+  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for
+    (c), [[grp.sylow.frattini-argument]].'
 - atom: grp.sylow.conjugacy
-  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
-    for (c), [[grp.sylow.frattini-argument]].'
+  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for
+    (c), [[grp.sylow.frattini-argument]].'
 - atom: grp.sylow.first-facts
-  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
-    for (c), [[grp.sylow.frattini-argument]].'
+  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for
+    (c), [[grp.sylow.frattini-argument]].'
 - atom: grp.sylow.frattini-argument
-  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
-    for (c), [[grp.sylow.frattini-argument]].'
+  citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for
+    (c), [[grp.sylow.frattini-argument]].'
 proves: grp.sylow.sylow-of-normal-subgroup
 scope_review: reconciled
 references:
@@ -46,15 +46,13 @@ references:
 - grp.sylow.frattini-argument
 annotations:
   uses_note:
-  - '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for
-    (c), [[grp.sylow.frattini-argument]].'
+  - '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]]; for (c), [[grp.sylow.frattini-argument]].'
   packaging:
   - Direct.
 requires:
 - atom: grp.sylow.first-facts
   capability: apply
-  reason: A Sylow subgroup of N can be enlarged to a maximal p-subgroup of G, and automorphisms of N preserve
-    them.
+  reason: A Sylow subgroup of N can be enlarged to a maximal p-subgroup of G, and automorphisms of N preserve them.
 - atom: grp.sylow.conjugacy
   capability: apply
   reason: Every Sylow subgroup of G is conjugate to one whose intersection with N is Sylow in N.
@@ -63,8 +61,13 @@ requires:
   reason: The orbit of the intersection in G consists of all Sylow subgroups of N.
 - atom: grp.sylow.counting
   capability: apply
-  reason: The orbit of P counts all Sylow subgroups of G, so the inclusion of normalisers proves the stated
-    ratio.
+  reason: The orbit of P counts all Sylow subgroups of G, so the inclusion of normalisers proves the stated ratio.
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: The factorisation through the two normalisers gives the quotient of their orbit sizes.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/NormalSubgroupInheritance.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.NormalSubgroupInheritance.by_maximality
+  scope: 'Parts (a), (b) and (c), by the route of the prose: (b) by maximality alone (proved for an arbitrary subgroup
+    N), then (a) by conjugacy in G and the automorphism of N given by conjugation, then (c) from the Frattini argument.
+    The closing comparison of the two proofs, with its remark on Hall subgroups, is not included.'

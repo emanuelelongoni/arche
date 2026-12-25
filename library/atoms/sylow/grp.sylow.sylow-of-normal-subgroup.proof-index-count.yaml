@@ -54,8 +54,8 @@ references:
 - grp.sylow.frattini-argument
 annotations:
   uses_note:
-  - '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
-    [[grp.sylow.first-facts]] (a) and (c), [[grp.sylow.frattini-argument]], [[grp.sylow.counting]].'
+  - '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]], [[grp.sylow.first-facts]]
+    (a) and (c), [[grp.sylow.frattini-argument]], [[grp.sylow.counting]].'
   packaging:
   - Direct.
 requires:
@@ -80,3 +80,10 @@ requires:
 - atom: grp.sylow.counting
   capability: apply
   reason: The index of the normaliser of P counts Sylow subgroups of G, giving the ratio for the two counts.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/NormalSubgroupInheritance.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.NormalSubgroupInheritance.by_index
+  scope: 'Parts (a), (b) and (c) for a normal subgroup N of a finite group, by the route of the prose: [N : P ∩
+    N] = [PN : P] from the product formula, this divides [G : P], equal orders give (b), and the Frattini argument
+    with the counting theorem gives (c). The closing remarks of the statement, which send the reader to counterexamples
+    in other atoms, are not included.'

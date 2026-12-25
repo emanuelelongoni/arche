@@ -86,8 +86,8 @@ requires:
   reason: The subgroup of order q has the smallest possible prime index and is therefore normal.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: The prime subgroup sizes and the possible element orders give the trivial intersections and
-    the element count.
+  reason: The prime subgroup sizes and the possible element orders give the trivial intersections and the element
+    count.
 - atom: grp.cosets.product-formula
   capability: apply
   reason: The two complementary subgroups multiply to the entire group and give unique forms.
@@ -100,3 +100,10 @@ requires:
 - atom: grp.homs.aut-of-cyclic
   capability: apply
   reason: A nontrivial action of the subgroup of order p embeds it in a group of order q-1.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPQ.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPQ.by_smallest_prime
+  scope: 'The same four parts by the second route: Cauchy''s theorem, normality of a subgroup of smallest prime
+    index, the count of the elements of order p outside Q in the non-cyclic case, and the embedding of a subgroup
+    of order p in the automorphism group of Q, whose order q - 1 is taken from Mathlib. No Sylow theorem is used.
+    The remarks after the theorem that refer to other atoms are not part of it.'

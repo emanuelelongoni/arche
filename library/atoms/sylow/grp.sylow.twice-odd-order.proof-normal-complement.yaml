@@ -44,5 +44,13 @@ requires:
   reason: The two complementary subgroups have product order 2k, so the normal complement has order k.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: An odd-order element has trivial image modulo the complement and every element inside the complement
-    has odd order.
+  reason: An odd-order element has trivial image modulo the complement and every element inside the complement has
+    odd order.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderTwiceOdd.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderTwiceOdd.by_normal_complement
+  scope: 'A group of order 2k, k odd, has exactly one subgroup of index 2; it is normal, its elements are those
+    of odd order, and for k > 1 the group is not simple. It follows the prose: a Sylow 2-subgroup is central in
+    its normaliser, and Burnside''s normal complement theorem, taken from Mathlib, gives the subgroup. The index
+    2 is read off from the complement directly instead of from the order k. The remark that k must be odd is not
+    included.'

@@ -14,14 +14,14 @@ source:
   last: 222
 cited_uses:
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]],
-    and Proof A for faithfulness.'
+  citation: '[[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]], and Proof
+    A for faithfulness.'
 - atom: grp.permutations.sign
-  citation: '[[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]],
-    and Proof A for faithfulness.'
+  citation: '[[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]], and Proof
+    A for faithfulness.'
 - atom: grp.solvable.derived-subgroup
-  citation: '[[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]],
-    and Proof A for faithfulness.'
+  citation: '[[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]], and Proof
+    A for faithfulness.'
 proves: grp.sylow.simple-embeds-in-alternating
 scope_review: reconciled
 references:
@@ -30,8 +30,8 @@ references:
 - grp.solvable.derived-subgroup
 annotations:
   uses_note:
-  - '[[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]], and
-    Proof A for faithfulness.'
+  - '[[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]], and Proof A for
+    faithfulness.'
   packaging:
   - Direct.
 requires:
@@ -43,8 +43,8 @@ requires:
   reason: The Sylow action has proper normal kernel and is faithful by simplicity.
 - atom: grp.solvable.derived-subgroup
   capability: apply
-  reason: The derived subgroup is the least normal subgroup with abelian quotient, so it equals the nonabelian
-    simple group.
+  reason: The derived subgroup is the least normal subgroup with abelian quotient, so it equals the nonabelian simple
+    group.
 - atom: grp.permutations.sign
   capability: apply
   reason: Composing with sign gives a homomorphism to an abelian group.
@@ -57,3 +57,9 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The order of the faithful image must divide the alternating group order.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/SimpleInAlternating.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.SimpleInAlternating.perfectGroup
+  scope: 'The same full statement as for the proof by the sign, on the second route: the derived subgroup is not
+    trivial, so it is G, and it lies in the kernel of every homomorphism to the abelian group {1, -1}. The faithfulness
+    of the two actions is shared with the other proof, as in the prose.'

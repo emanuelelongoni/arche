@@ -14,11 +14,11 @@ source:
   last: 309
 cited_uses:
 - atom: grp.actions.class-size-is-centraliser-index
-  citation: '[[grp.cosets.product-formula]], [[grp.actions.class-size-is-centraliser-index]], and Step
-    1 and Part 1 of Proof A.'
+  citation: '[[grp.cosets.product-formula]], [[grp.actions.class-size-is-centraliser-index]], and Step 1 and Part
+    1 of Proof A.'
 - atom: grp.cosets.product-formula
-  citation: '[[grp.cosets.product-formula]], [[grp.actions.class-size-is-centraliser-index]], and Step
-    1 and Part 1 of Proof A.'
+  citation: '[[grp.cosets.product-formula]], [[grp.actions.class-size-is-centraliser-index]], and Step 1 and Part
+    1 of Proof A.'
 proves: grp.actions.index-two-complement-class-from-centralisers
 scope_review: reconciled
 references:
@@ -27,8 +27,8 @@ references:
 - tech.compare-sizes-to-force-equality
 annotations:
   uses_note:
-  - '[[grp.cosets.product-formula]], [[grp.actions.class-size-is-centraliser-index]], and Step 1 and Part
-    1 of Proof A.'
+  - '[[grp.cosets.product-formula]], [[grp.actions.class-size-is-centraliser-index]], and Step 1 and Part 1 of Proof
+    A.'
   packaging:
   - Direct; the end is an inclusion between finite sets, the smaller at least as large as the larger ([[tech.compare-sizes-to-force-equality]]).
 requires:
@@ -47,3 +47,11 @@ requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Convert a centraliser of size at most two into a class of size at least half the group.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/ComplementOfIndexTwo.lean
+  declaration: Arche.Lessons.Catalogue.Actions.ComplementOfIndexTwo.certificateByCentraliser
+  scope: 'For a finite group and a subgroup H of index 2 that contains the centraliser of each of its elements other
+    than e, the complement of H is one conjugacy class. It follows the prose: the centraliser of an outside element
+    meets H trivially, so it has at most two elements and the class is at least half of the group. In place of the
+    product formula, the products of an element of the centraliser and an element of H are shown to be distinct
+    and are counted.'

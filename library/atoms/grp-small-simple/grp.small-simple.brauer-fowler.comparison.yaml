@@ -1,0 +1,47 @@
+id: grp.small-simple.brauer-fowler.comparison
+kind: comparison
+cluster: grp-small-simple
+status: draft
+title: A bound, or the exact order
+gist: Counting products of two involutions gives a bound for one class and the exact order for two classes.
+body: |-
+  *What each proof does*
+
+  [[grp.small-simple.brauer-fowler.proof]] multiplies two involutions of one conjugacy class. There are so many products that some element is such a product very often, and then its centraliser is large.
+
+  [[grp.small-simple.order-formula.proof]] multiplies two involutions of different classes. Now every product has an involution among its powers, and one can sort the pairs by it.
+
+  *How they are related*
+
+  Both rest on one fact: an involution $u$ carries $uv$ to its inverse. So two involutions always generate a group that one knows completely, a dihedral group. The first proof uses this to bound a number of pairs, and the second one to sort them. The first works for every involution that is not central and needs no second class. The second gives the exact order.
+
+  *How far it reaches*
+
+  It is a first sketch of how the classification of the finite simple groups begins. By the theorem of Feit and Thompson a finite simple group that is not cyclic contains involutions. The theorem of Brauer and Fowler says that the centraliser of one of them leaves only finitely many possibilities for the simple group, up to isomorphism. The bound is useless in practice, for $A_5$ it is $31!$. With two classes of involutions the formula gives the order itself.
+
+  *Where it stops*
+
+  The order is not yet the group. To go from the centraliser to the group one needs a different idea for almost every family, and showing that the list of possible centralisers is complete fills most of the classification. The formula also says nothing if all involutions are conjugate, as in $A_5$. The library's proofs that a simple group of order $60$ or $168$ is unique start from the order and use the Sylow subgroups. Neither argument here replaces them.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+compares:
+- grp.small-simple.brauer-fowler.proof
+- grp.small-simple.order-formula.proof
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: how-they-are-related
+  title: How they are related
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+requires:
+- atom: grp.small-simple.brauer-fowler.proof
+  capability: read
+  reason: The proof in which products of two conjugate involutions are counted.
+- atom: grp.small-simple.order-formula.proof
+  capability: read
+  reason: The proof “Two involutions that are not conjugate have a third one between them”, compared here.

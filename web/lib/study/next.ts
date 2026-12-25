@@ -1,7 +1,7 @@
 // What this browser knows about the reader for the page `/next`, and what follows from it. The answers are in the
 // log of the drills (drilled.ts), so that everything a reader answers anywhere counts; here is only what they said.
 import { drilled, saidAt, toldKept, type Logged } from "./drilled.ts";
-import { believe, comeBack, DAY, proposals, type Answer, type Belief, type Evidence } from "./known.ts";
+import { believe, comeBack, DAY, FEWEST, proposals, type Answer, type Belief, type Evidence } from "./known.ts";
 import type { Reader } from "./reader";
 
 export interface NextReading {
@@ -129,7 +129,7 @@ export function evidence(d: Placing, log: Logged[], s: Said): Evidence[] {
   return out;
 }
 
-export const beliefOf = (d: Placing, log: Logged[], s: Said, many?: number): Belief => believe(d.readings, s.from ?? 0, evidence(d, log, s), many);
+export const beliefOf = (d: Placing, log: Logged[], s: Said): Belief => believe(d.readings, s.from ?? 0, evidence(d, log, s));
 
 /** The readings on the way to an inquiry, itself included. */
 export function wayTo(d: NextData, goal: string): Set<number> {
@@ -160,12 +160,39 @@ export function choose(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
 
 /** So much must speak for a reading before something is built on it that is not on the way through the plan. */
 const FIRM = 0.7;
-/** Whether the reader firmly has all of these readings together. */
-export function hasAll(b: Belief, needs: number[]): boolean {
+/** What a proof stands on: places of readings, and the number of statements that no placed reading shows. */
+export interface Rests {
+  on: number[];
+  unseen: number;
+}
+/**
+ * What is believed about a reader, or null while too little is known to arrange a page for them. Enough is an assessment
+ * that was not broken off at once, or 8 answers about 4 readings; what they say of a reading counts as an answer.
+ */
+export function knows(d: Placing, log: Logged[], s: Said, many?: number): Belief | null {
+  const assessed = s.began !== null && s.ended !== null && log.filter((l) => l.by === "next" && l.at >= s.began! && l.at <= s.ended!).length >= FEWEST;
+  const e = evidence(d, log, s);
+  return assessed || (e.length >= 8 && new Set(e.map((x) => x.of)).size >= 4) ? believe(d.readings, s.from ?? 0, e, many) : null;
+}
+/**
+ * Proofs in the order in which this reader can follow them. First those of which they firmly have everything, all
+ * together. Then the fewer things are probably lacking the better; of a statement that no reading shows nobody knows,
+ * so it counts one half. Proofs that are nearly alike in this keep their order. If nothing is known of one of them,
+ * those that are not ready cannot be compared and keep their order too.
+ */
+export function arrange(b: Belief, proofs: { id: string; needs: Rests | null }[]): { id: string; ready: boolean }[] {
   const N = b.nodes.length;
-  let n = 0;
-  for (let s = 0; s < b.many; s++) if (needs.every((i) => b.sets[s * N + i])) n++;
-  return n >= FIRM * b.many;
+  const all = (on: number[]) => {
+    let n = 0;
+    for (let s = 0; s < b.many; s++) if (on.every((i) => b.sets[s * N + i])) n++;
+    return n >= FIRM * b.many;
+  };
+  const blind = proofs.some((p) => !p.needs);
+  const lacks = (r: Rests | null) => (blind || !r ? 0 : Math.round(2 * (r.on.reduce((sum, i) => sum + 1 - b.held[i], 0) + r.unseen / 2)));
+  return proofs
+    .map(({ id, needs }) => ({ id, ready: !!needs && !needs.unseen && all(needs.on), lacks: lacks(needs) }))
+    .sort((x, y) => Number(y.ready) - Number(x.ready) || x.lacks - y.lacks)
+    .map(({ id, ready }) => ({ id, ready }));
 }
 /** A number from 0 to 1 that stays the same for a day, so that a proposal does not change while one looks at it. */
 function lot(id: string, day: number) {

@@ -1,0 +1,112 @@
+id: grp.pgroups.order-16-without-element-of-order-8.proof-by-three-squares
+kind: proof
+cluster: pgroups
+status: draft
+title: Three squares whose product is fixed
+gist: The group is determined by the squares of three elements, whose product is the commutator, and this can be
+  written down in one way or in four ways.
+body: |-
+  *The idea*
+
+  The centre $Z$ has four elements, and $G/Z$ is a Klein four-group with three nontrivial classes. Up to elements of $Z$ a group of this kind is known as soon as one knows three squares, one for each class. If $Z$ is itself a Klein four-group, the squares do not depend on the choice in the class, and their product is always the commutator $z$. So the list of groups is the list of ways to write $z$ as a product of three elements of a Klein four-group.
+
+  *The argument*
+
+  Let $e$ be the identity.
+
+  *Step 1.* $|Z|=4$. By [[grp.pgroups.order-p-fourth-abelian-subgroup]] $G$ has an abelian subgroup $A$ of order $8$, and it is normal. Let $t\notin A$ and $\tau(a)=tat^{-1}$ for $a\in A$. As $G$ is not abelian, $Z\subseteq A$, and $Z$ consists of the $a$ with $\tau(a)=a$. We have $\tau^2=1$ because $t^2\in A$. The order of $Z$ is not $1$ [[grp.pgroups.centre-nontrivial]] and not $8$. Suppose it is $2$. The group $A$ is not cyclic, since $G$ has no element of order $8$. So it is $C_2\times C_2\times C_2$ or $C_4\times C_2$ [[grp.pgroups.abelian-order-p-cubed]].
+
+  If $a^2=e$ for all $a\in A$, the homomorphism $\delta(a)=\tau(a)a$ from $A$ to $A$ has the kernel $Z$ and satisfies $\delta\delta(a)=e$. So its image, which has $4$ elements, would lie in $Z$. Otherwise $A$ has exactly the four elements $a,a^{-1},c,c^{-1}$ of order $4$, where $a^2=c^2$ and $ac$ has the order $2$. The element $a^2$ is fixed, so $Z=\{e,a^2\}$, and $\tau$ fixes none of the four. If $\tau(a)=a^{-1}$, then also $\tau(c)=c^{-1}$, and $\tau$ fixes $ac$. If $\tau(a)=c$ or $c^{-1}$, then $\tau$ fixes $a\tau(a)$, which has the order $2$ and is not $a^2$. Both contradict $|Z|=2$.
+
+  *Step 2.* Let $x,y\in G$ represent two different nontrivial classes of $G/Z$, and let $z=xyx^{-1}y^{-1}$. Then $x^2,y^2,z\in Z$, $z$ has the order $2$ and does not depend on $x$ and $y$, and
+  $$(xy)^2=x^2y^2z.$$
+  The group $G$ is determined up to isomorphism by $Z$ and the elements $x^2,y^2,z$ of $Z$. The group $G/Z$ has order $4$, and it is not cyclic, because otherwise $G$ would be abelian. So all squares lie in $Z$. As $G/Z$ is abelian, $z\in Z$. Then $xy=zyx$, and from $x^2y=yx^2$ we get $z^2=e$. As $x$ and $y$ generate $G$ together with $Z$, they do not commute. So $z\ne e$. Any two elements commute or have the commutator $z$: elements $cx^iy^j$ and $c'x^ky^l$ with $c,c'\in Z$ have the commutator $z^{il-jk}$. Next $xyxy=x(z^{-1}xy)y=x^2y^2z$. Every element of $G$ is $cx^iy^j$ with exactly one $c\in Z$ and $i,j\in\{0,1\}$, and products are computed from $x^2$, $y^2$, $z$ and the multiplication in $Z$.
+
+  *Step 3.* If $Z$ is cyclic, there is one group. Let $w$ generate $Z$. Then $z=w^2$. An element of order $16$ would have a square of order $8$, so no element has an order above $4$. Since $x^4=e$, we have $x^2\in\{e,w^2\}$. If $x^2=w^2$, replace $x$ by $xw$, whose square is $x^2w^2=e$. Do the same with $y$. So $x^2=y^2=e$ and $z=w^2$, and everything is determined.
+
+  *Step 4.* If $Z$ is not cyclic, there are at most four groups. Now $c^2=e$ for $c\in Z$, so $(xc)^2=x^2$, and the square depends only on the class. Let $p,q,r$ be the squares of the three nontrivial classes. By the second step $pqr=z$. Let $u$ and $uz$ be the other two elements of $Z$. The ways to write $z$ as such a product are, up to the order of the factors and up to exchanging $u$ and $uz$,
+  $$z\cdot e\cdot e,\qquad z\cdot z\cdot z,\qquad z\cdot u\cdot u,\qquad u\cdot uz\cdot e.$$
+  For $p=e$ the other two are $e,z$ or $u,uz$. For $p=z$ they are equal. For $p=u$ they are $u,z$ or $uz,e$. Exchanging $u$ and $uz$ is an automorphism of $Z$ that fixes $z$, and the three classes may be named in any order. So by the second step each line gives at most one group.
+
+  *Step 5.* The five groups are the five in the theorem, and no two are isomorphic. In $C_4\circ D_4$ the centre is cyclic. The other four have the centre $C_2\times C_2$, and their squares are, with the letters of [[grp.pgroups.order-16-invariants]]:
+
+  | group | $z$ | the three squares |
+  |---|---|---|
+  | $C_2\times D_4$ | $r^2$ | $r^2,\ s^2=e,\ (rs)^2=e$ |
+  | $C_2\times Q_8$ | $A^2$ | $A^2,\ B^2=A^2,\ (AB)^2=A^2$ |
+  | $C_4\rtimes C_4$ | $a^2$ | $a^2,\ b^2,\ (ab)^2=b^2$ |
+  | $(C_4\times C_2)\rtimes C_2$ | $c$ | $a^2,\ d^2=e,\ (ad)^2=a^2c$ |
+
+  These are the four lines of the fourth step. An isomorphism carries the centre to the centre, $z$ to $z$ and the squares to the squares, and the four lines differ in the number of factors that are $z$ and $e$. So the groups are not isomorphic. By [[grp.pgroups.order-16-invariants]] they are nonabelian and have no element of order $8$. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: grp.pgroups.order-16-without-element-of-order-8
+steps:
+- id: s1
+  title: The centre
+  output: $|Z|=4$.
+- id: s2
+  title: Three squares
+  output: $G$ is determined by $Z$, $x^2$, $y^2$ and $z$, and $(xy)^2=x^2y^2z$.
+  after:
+  - s1
+- id: s3
+  title: Cyclic centre
+  output: There is one group with cyclic centre.
+  after:
+  - s2
+- id: s4
+  title: Klein four-group as centre
+  output: There are at most four groups with a centre that is not cyclic.
+  after:
+  - s2
+- id: s5
+  title: The five groups
+  output: The five groups occur and are different.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $|G|=16$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $G$ is not abelian.
+  used_in:
+  - s1
+  - s2
+- hypothesis: No element has order $8$.
+  used_in:
+  - s1
+  - s3
+requires:
+- atom: grp.pgroups.abelian-order-p-cubed
+  capability: apply
+  reason: Know the abelian groups of order 8.
+- atom: grp.pgroups.order-p-fourth-abelian-subgroup
+  capability: apply
+  reason: Find an abelian subgroup of index 2.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The centre of a group of order 16 is not trivial.
+- atom: grp.pgroups.order-16-invariants
+  capability: apply
+  reason: Know the five models and their centres.
+lean:
+  path: lean/Arche/Lessons/PGroups/ThreeSquares.lean
+  declaration: Arche.Lessons.PGroups.ThreeSquares.byThreeSquares
+  scope: 'The classification and its converse: a non-abelian group of order 16 without elements of order 8 is isomorphic
+    to exactly one of the five models (b) to (e) of Order16Models.lean, and each of the five is such a group. The
+    route of the prose: centreFour (order of the centre), someData and determined (the centre with x², y² and z
+    determines the group), cyclicForm, fourLines, and separated, which counts the elements outside the centre whose
+    square is e or a commutator other than e, four for each class. Taken from earlier certificates: the abelian
+    subgroup of order 8 and its shape, the centres of the models, and their exponents. The criterion with fourth
+    powers in the statement is not repeated here; it is in the certificate of the statement. The groups are in the
+    universe Type.'

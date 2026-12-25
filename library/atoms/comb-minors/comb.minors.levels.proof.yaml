@@ -1,0 +1,60 @@
+id: comb.minors.levels.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: Everything nearer is one more vertex
+gist: In the set of vertices at one distance from a given vertex the smaller complete graph cannot be a minor, because
+  everything nearer can be contracted to one vertex.
+body: |-
+  *The idea*
+
+  Choose a vertex and sort the others by their distance from it. All that is nearer than a certain distance hangs together, and it touches every vertex at this distance. So it can serve as one more vertex of a complete graph.
+
+  *The argument*
+
+  Use induction on $m$. If $K_2$ is not a minor of $G$, then $G$ has no edges, and one colour is enough. Let the theorem hold for $m\ge2$, and let $K_{m+1}$ not be a minor of $G$. We may colour the components of $G$ separately, so let $G$ be connected and not empty. Choose a vertex $v$, and let $L_i$ be the set of vertices at the distance $i$ from $v$.
+
+  *Step 1.* The graph $K_m$ is not a minor of the graph induced by $G$ on $L_i$. For $i=0$ this graph has one vertex, and $m\ge2$. Let $i\ge1$, and suppose that $B_1,\ldots,B_m\subseteq L_i$ are branch sets of $K_m$. Let $B_0$ be the set of all vertices at a distance less than $i$ from $v$. It is connected, since a shortest path from $v$ to one of its vertices stays in $B_0$. Every vertex of $L_i$ has a neighbour in $L_{i-1}\subseteq B_0$. So $B_0,B_1,\ldots,B_m$ are branch sets of $K_{m+1}$ in $G$, a contradiction.
+
+  *Step 2.* The graph $G$ can be coloured with $2^{m-1}$ colours. By the first step and the induction hypothesis each $L_i$ can be coloured with $2^{m-2}$ colours. Use one set of $2^{m-2}$ colours for all even $i$ and another one for all odd $i$. The distances of two neighbours from $v$ differ by at most $1$. So neighbours lie in the same $L_i$, or in two that have no colour in common. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: comb.minors.levels
+steps:
+- id: s1
+  title: One more vertex
+  output: $K_m$ is not a minor of the graph on the vertices at one distance.
+- id: s2
+  title: Two sets of colours
+  output: $G$ can be coloured with $2^{m-1}$ colours.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $K_m$ is not a minor of $G$ (in the induction step $K_{m+1}$).
+  used_in:
+  - s1
+- hypothesis: $m\ge2$
+  used_in:
+  - s1
+  - s2
+requires:
+- atom: comb.minors.minor
+  capability: apply
+  reason: Find branch sets of a complete graph.
+lean:
+  path: lean/Arche/Lessons/GraphMinors/Levels.lean
+  declaration: Arche.Lessons.GraphMinors.Levels.levels
+  scope: 'The full statement for finite graphs and every m at least 2, with minors defined by branch sets as in
+    comb.minors.minor. The route of the prose: induction on m, the components coloured separately, the set of all
+    nearer vertices as one more branch set, and two sets of colours for even and odd distances. The remarks are
+    included: for m = 2 and m = 3 a graph with one or two vertices needs 1 or 2 colours; for m = 4 three colours
+    are enough, by the certificate of comb.minors.hadwiger-four; a planar graph does not have the minor K5, by the
+    certificate of comb.minors.wagner, and gets 8 colours. Planar means that the graph has a flat rotation, as in
+    comb.minors.planar. That 4 colours are enough for planar graphs is not formalised.'

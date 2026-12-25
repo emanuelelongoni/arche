@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import { AtomBlock, AtomRows, Lean } from "../../../components/Atom";
 import { Compass } from "../../../components/Compass";
 import { Html } from "../../../components/Html";
@@ -15,6 +16,7 @@ import { developments, shownIn } from "../../../lib/developments";
 import { gathered } from "../../../lib/inquiries";
 import { restsOn } from "../../../lib/next";
 import { pageOf } from "../../../lib/pages";
+import { REACH, splitReach } from "../../../lib/reach";
 import { atomBody, bodyUnderTitle, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
 import { hasAtom, incoming, kindName, loadAtom } from "../../../lib/repo";
 import { familyTitle } from "../../../lib/subjects";
@@ -59,6 +61,17 @@ function Proof({ p, open, named }: { p: ProofView; open: boolean; named: boolean
       <summary>
         <b dangerouslySetInnerHTML={{ __html: p.title || (named ? "Another proof" : "The proof") }} />
         {p.gist && <span dangerouslySetInnerHTML={{ __html: p.gist }} />}
+        {p.needs.length > 0 && (
+          <small className="route__needs">
+            To follow it you need{" "}
+            {p.needs.map((n, i) => (
+              <Fragment key={n.id}>
+                {i > 0 && "; "}
+                <Link href={`/atom/${n.id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: n.title }} />
+              </Fragment>
+            ))}
+          </small>
+        )}
         {named && <Ready id={p.id} />}
       </summary>
       <div className="route__in">
@@ -132,6 +145,9 @@ export default async function AtomPage({ params, searchParams }: Props) {
   }
   const proofs = near.proofs.map(proofView);
   const comparisons = near.proofs.flatMap((p) => incoming(p).comparisons).filter((c, i, all) => all.indexOf(c) === i);
+  const compared = comparisons.map((c) => ({ id: c, ...splitReach(loadAtom(c)?.body ?? "") }));
+  const differ = compared.filter((c) => c.differ);
+  const reach = compared.filter((c) => c.reach);
   const problems = problemsOf(id).filter((p) => !page?.named.has(p.id));
   const uses = usesOf(id);
   const back = reading ? `/read/${reading.id}#${id}` : inPlant ? `/?at=${id}` : "/";
@@ -149,6 +165,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const parts = [
     ...(page?.sections ?? []),
     proofs.length && { id: "proofs", html: page ? `The proof${proofs.length > 1 ? "s" : ""}, step by step` : proofs.length > 1 ? "Proofs" : "The proof" },
+    reach.length && { id: "reach", html: REACH },
     ties.stronger.length + ties.weaker.length + ties.same.length + ties.apart.length + ties.light.length && { id: "neighbours", html: page ? "Other neighbours" : "Its neighbours" },
     near.examples.length && { id: "examples", html: "Examples" },
     near.falseClaims.length && { id: "false", html: "False claims nearby" },
@@ -225,14 +242,23 @@ export default async function AtomPage({ params, searchParams }: Props) {
           <section className="folio__part" id="proofs">
             <h2>{page ? `The proof${proofs.length > 1 ? "s" : ""}, step by step` : proofs.length > 1 ? `${["Two", "Three", "Four", "Five", "Six"][proofs.length - 2] ?? proofs.length} proofs` : "The proof"}</h2>
             <Routes proofs={proofs.map((p) => ({ id: p.id, needs: proofs.length > 1 ? restsOn(p.id) : null, view: <Proof p={p} open={proofs.length === 1 && !page} named={proofs.length > 1} /> }))} />
-            {comparisons.length > 0 && (
+            {differ.length > 0 && (
               <details className="apart">
                 <summary>{proofs.length > 1 ? "How they differ" : "Compared with other proofs"}</summary>
-                {comparisons.map((c) => (
-                  <Html key={c} className="atom__body" html={atomBody(loadAtom(c)?.body ?? "")} />
+                {differ.map((c) => (
+                  <Html key={c.id} className="atom__body" html={atomBody(c.differ)} />
                 ))}
               </details>
             )}
+          </section>
+        )}
+
+        {reach.length > 0 && (
+          <section className="folio__part" id="reach">
+            <h2>{REACH}</h2>
+            {reach.map((c) => (
+              <Html key={c.id} className="atom__body" html={atomBody(c.reach)} />
+            ))}
           </section>
         )}
 

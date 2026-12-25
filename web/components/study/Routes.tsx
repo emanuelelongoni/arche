@@ -3,12 +3,13 @@
 import { createContext, Fragment, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { onDone } from "../../lib/study/drilled";
 import type { Belief } from "../../lib/study/known";
-import { answers, beliefOf, hasAll, said, type Placing } from "../../lib/study/next";
+import { answers, arrange, knows, said, type Placing, type Rests } from "../../lib/study/next";
+import { reader } from "../../lib/study/reader";
 
 const Fit = createContext<Set<string>>(new Set());
 
 let fetched: Promise<Placing> | null = null;
-/** Fetched once, and only for somebody who has told `/next` something. A failure is forgotten. */
+/** Fetched once, and only for somebody signed in who has answered something. A failure is forgotten. */
 const placing = () => {
   fetched ??= fetch("/next/known").then((x) => {
     if (!x.ok) throw new Error(`${x.status}`);
@@ -20,34 +21,34 @@ const placing = () => {
 
 /** Fewer sets than `/next` draws: here nothing is to be read before this is worked out, and a rough answer will do. */
 const ROUGH = 300;
-let latest: { of: string; belief: Belief } | null = null;
+let latest: { of: string; belief: Belief | null } | null = null;
 /** The belief about this reader, worked out again only when they have answered or said something. */
-function belief(d: Placing): Belief {
+function belief(d: Placing): Belief | null {
   const s = said();
   const log = answers();
   const of = JSON.stringify([s, log.length, log.at(-1)?.at]);
-  if (latest?.of !== of) latest = { of, belief: beliefOf(d, log, s, ROUGH) };
+  if (latest?.of !== of) latest = { of, belief: knows(d, log, s, ROUGH) };
   return latest.belief;
 }
 
 /**
- * The proofs of a theorem. Those that this reader seems ready for are marked and come first; the others keep their
- * order. Whoever has not been at `/next` sees them as they are listed.
+ * The proofs of a theorem. Somebody who is signed in, and of whom enough is known, gets them in the order in which
+ * they can follow them, and those that they seem ready for are marked. Everybody else sees them as they are listed.
  */
-export function Routes({ proofs }: { proofs: { id: string; /** Places of the readings it needs, or null if that is not known. */ needs: number[] | null; view: ReactNode }[] }) {
-  const [fit, set] = useState<Set<string>>(new Set());
+export function Routes({ proofs }: { proofs: { id: string; needs: Rests | null; view: ReactNode }[] }) {
+  const [own, set] = useState<{ id: string; ready: boolean }[] | null>(null);
   const box = useRef<HTMLDivElement>(null);
-  const placed = JSON.stringify(proofs.map((p) => [p.id, p.needs]));
+  const listed = JSON.stringify(proofs.map(({ id, needs }) => ({ id, needs })));
   useEffect(() => {
     let gone = false;
-    const list = JSON.parse(placed) as [string, number[] | null][];
+    const list = JSON.parse(listed) as { id: string; needs: Rests | null }[];
     const look = async () => {
-      if (said().from === null || !list.some(([, needs]) => needs)) return set(new Set());
+      if (!reader || !list.some((p) => p.needs) || (!answers().length && said().from === null)) return;
       const d = await placing().catch(() => null);
       // Nothing moves under somebody who reads a proof, or who was sent to one.
-      if (!d || gone || box.current?.querySelector("details.route[open]") || list.some(([id]) => location.hash === `#${id}`)) return;
+      if (!d || gone || box.current?.querySelector("details.route[open]") || list.some((p) => location.hash === `#${p.id}`)) return;
       const b = belief(d);
-      set(new Set(list.flatMap(([id, needs]) => (needs && hasAll(b, needs) ? [id] : []))));
+      set(b && arrange(b, list));
     };
     look();
     const off = onDone(look);
@@ -55,12 +56,13 @@ export function Routes({ proofs }: { proofs: { id: string; /** Places of the rea
       gone = true;
       off();
     };
-  }, [placed]);
+  }, [listed]);
+  const view = new Map(proofs.map((p) => [p.id, p.view]));
   return (
-    <Fit value={fit}>
+    <Fit value={new Set(own?.filter((p) => p.ready).map((p) => p.id))}>
       <div className="routes" ref={box}>
-        {[...proofs.filter((p) => fit.has(p.id)), ...proofs.filter((p) => !fit.has(p.id))].map((p) => (
-          <Fragment key={p.id}>{p.view}</Fragment>
+        {(own ?? proofs).map(({ id }) => (
+          <Fragment key={id}>{view.get(id)}</Fragment>
         ))}
       </div>
     </Fit>

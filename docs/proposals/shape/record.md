@@ -24,7 +24,9 @@ Today's order is an accident: `web/lib/repo.ts` sorts the ids, so the proofs of 
 
 **Proposal for the site.** Where a theorem has several proofs, mark those whose needs the reader has, and put one of them first. Everyone still sees all of them. A reader about whom nothing is known sees today's page.
 
-**Built the same evening, for the owner to judge.** `web/components/study/Routes.tsx` marks the ready proofs and puts them first. It uses what `/next` knows, and that covers 91 readings on groups. So it can speak about 94 of the 613 theorems with several proofs; of the others at least one need lies outside those readings, or no need is recorded. For an invented reader who has the first 30 of the 91 readings, 81 of the 94 have a marked proof, and in 34 another proof than today's comes first. It grows by itself when `/next` learns about more subjects.
+**Ruled on by the owner the same day: yes, for the pages of theorems.** Visitors see a page that is the same for everybody, with a list before each proof of what one needs to follow it. Somebody who is signed in, and of whom enough is known, gets the proofs in the order in which they can follow them. Nobody ticks anything. It is built so (`web/components/study/Routes.tsx`; the rules are in `web/DESIGN.md`, "A theorem").
+
+The order uses what `/next` knows, on this day 91 readings on groups. 94 of the 613 theorems with several proofs have a proof all of whose needs lie in those readings. For an invented reader who has the first 30 of the 91 readings, 81 of the 94 have a proof marked as ready, and in 34 it is not the one listed first. This grows by itself when `/next` learns about more subjects. The list before a proof stands on every theorem, in every subject, wherever the proof records something beyond the needs of its statement: in 5,795 of 7,510 proofs.
 
 ### 2. Can the circles between readings be cut?
 
@@ -76,5 +78,5 @@ The search was by words and by reading the atoms nearest to each entry, so "not 
 ### For the next run
 
 1. Which other theorems of the library say that two kinds of thing are the same (an equivalence or a full correspondence), and what does each carry across that has not been written? Against it: for three such theorems, nothing worth a statement appears.
-2. If the new order of proofs is adopted: do real readers open the proof that is marked? If not adopted, leave it.
+2. Do real readers open the proof that is marked? This needs a way to know it that the owner agrees to.
 3. Conventions other than commutators: the order of composition, whether $0$ is a natural number, the names of the dihedral groups. Against it: no atom requires another with a different choice.

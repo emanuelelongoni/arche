@@ -7,7 +7,7 @@ import { placed, steps, type Asked, type Placed } from "./placed";
 import { inline, md, plainText } from "./render";
 import { hasAtom, loadAtom, ROOT } from "./repo";
 import { opens } from "./study/known";
-import type { NextData, Placing } from "./study/next";
+import type { NextData, Placing, Rests } from "./study/next";
 
 const g = globalThis as typeof globalThis & { __archePlaced?: Placed[]; __archeShown?: Map<string, number> };
 const all = () => (g.__archePlaced ??= placed(ROOT, plan()));
@@ -88,20 +88,14 @@ function shown(): Map<string, number> {
   for (const list of ["atoms", "shows"] as const) all().forEach((r, i) => r.reading[list].forEach((a) => !out.has(a) && out.set(a, i)));
   return (g.__archeShown = out);
 }
-/**
- * The readings, by their place, that show everything a proof needs. Null if it names nothing it needs, or something
- * that no placed reading shows: then nobody can say whether a reader is ready for it.
- */
-export function restsOn(proof: string): number[] | null {
+/** What a proof needs: the places of the readings that show it, and how many statements no placed reading shows. Null without any of the first. */
+export function restsOn(proof: string): Rests | null {
   const a = loadAtom(proof);
-  const needs = new Set<string>();
-  for (const r of a?.requires ?? []) {
-    if (!r) continue;
-    const of = loadAtom(r.atom)?.proves ?? r.atom;
-    if (of !== a!.proves) needs.add(of);
-  }
+  const needs = new Set((a?.requires ?? []).flatMap((r) => (r ? [loadAtom(r.atom)?.proves ?? r.atom] : [])));
+  needs.delete(a?.proves ?? "");
   const at = [...needs].map((n) => shown().get(n));
-  return at.length && !at.includes(undefined) ? [...new Set(at as number[])] : null;
+  const on = [...new Set(at.filter((i) => i !== undefined))];
+  return on.length ? { on, unseen: at.filter((i) => i === undefined).length } : null;
 }
 
 /**

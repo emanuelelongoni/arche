@@ -440,7 +440,7 @@ Continuity is a promise about each point and its surroundings: a small enough st
    - *Needs* [In how many ways can one say that the line has no gaps?](#line-gaps): Bounded sequences have convergent subsequences, and finitely many out of a covering are enough.
    - *Needs* [Why is no value skipped?](#continuity): Continuous functions on the line.
    - *Helped by* [What can be said with distances alone?](#nearness): Uniformly continuous maps between any two spaces with a distance.
-   - *Leads to* [How do local facts become finite ones?](topology.md#compact): The proof of the largest value by a covering uses open sets only, and it holds wherever finitely many out of every covering are enough. The one tolerance for all points also needs a distance.
+   - *Leads to* [Is there one margin for all points?](topology.md#compact): The proof of the largest value by a covering uses open sets only, and it holds wherever finitely many out of every covering are enough. The one tolerance for all points also needs a distance.
    - *Leads to* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral): The unit vectors form a closed and bounded set. The vector at which a symmetric matrix gives the largest product is an eigenvector, and that there is one is the theorem of this page in more dimensions.
    - *Leads to* [How does one calculate with slopes, and what do they force?](#derivative-first): At a largest value inside the interval a derivative, if there is one, is zero. This begins the proof of the mean value theorem.
    - *Leads to* [Why are area and slope inverse to each other?](#riemann-integral): One tolerance for all points makes the sums of thin strips agree.

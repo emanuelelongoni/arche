@@ -1,0 +1,107 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening: the sum of the squares'
+  claim: For all natural numbers N and k the sum of binom(n, k) over n from 0 to N - 1 is binom(N, k + 1). For every n, n^2 = binom(n, 1) + 2 binom(n, 2).
+    So the sum of n^2 over n < N is binom(N, 2) + 2 binom(N, 3), and for N = 100 it is 4950 + 323400 = 328350.
+  lean:
+    path: lean/Arche/Developments/OneName/Claim1.lean
+    declaration: Arche.Developments.OneName.Claim1.certificate
+    scope: All parts of the claim, for all natural numbers N, k and n, and the numbers for N = 100.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What makes a name ambiguous?", with the margin and the pause'
+  claim: The family (1,0), (0,1), (0,2) in K^2 is dependent for every field K, and (1,0) is not a combination of the other two. Over the integers 2 * 3
+    - 3 * 2 = 0, and neither 2 nor 3 is an integer multiple of the other.
+  lean:
+    path: lean/Arche/Developments/OneName/Claim2.lean
+    declaration: Arche.Developments.OneName.Claim2.certificate
+    scope: All parts of the claim, for every field K, also with 1 + 1 = 0. The plane is the space of pairs over K. The relation 0, 2, -1 of the page is
+      also proved, with -1 not 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Names can be added": names and relations'
+  claim: 'Let the family (b_i) span V over a field K, and let S : K^(I) -> V be S(c) = sum c_i b_i. The names of v (the c with S(c) = v) are exactly one
+    of them plus the elements of the kernel of S, and K^(I)/ker S is isomorphic to V by the map that S gives.'
+  lean:
+    path: lean/Arche/Developments/OneName/Claim3.lean
+    declaration: Arche.Developments.OneName.Claim3.certificate
+    scope: All parts of the claim, for a family with any index set, also an infinite one, that spans a vector space over any field. It is also proved that
+      every vector has a name.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"One polynomial of each degree": differences and the left edge of the table'
+  claim: Over the rational numbers let binom(x, k) = x(x-1)...(x-k+1)/k! as a polynomial and (Delta p)(x) = p(x + 1) - p(x). Then Delta binom(x, k) = binom(x,
+    k - 1) for k >= 1 and Delta binom(x, 0) = 0. Every polynomial p of degree at most d is the sum of (Delta^k p)(0) binom(x, k) over k from 0 to d. If
+    Delta s = p, then p(0) + ... + p(N - 1) = s(N) - s(0).
+  lean:
+    path: lean/Arche/Developments/OneName/Claim4.lean
+    declaration: Arche.Developments.OneName.Claim4.certificate
+    scope: All parts of the claim, for polynomials with rational coefficients. The binomial polynomials and the differences are defined as polynomials,
+      and their values at every rational number are proved to be the usual ones. The polynomial 0 counts among those of degree at most d.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The pause on the derivative
+  claim: Over the rational numbers the polynomials q_k = x^k/k! are the only ones with q_0 = 1, q_k' = q_(k-1) and q_k(0) = 0 for k >= 1, and every polynomial
+    p of degree at most d is the sum of p^(k)(0) x^k/k! over k from 0 to d.
+  lean:
+    path: lean/Arche/Developments/OneName/Claim5.lean
+    declaration: Arche.Developments.OneName.Claim5.certificate
+    scope: 'All parts of the claim, for polynomials with rational coefficients: the list x^k/k! meets the conditions and no other list of polynomials does,
+      and every polynomial of degree at most d, the polynomial 0 included, is given by Taylor''s formula.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"A family that reaches less than it seems"'
+  claim: In the space of all sequences over a field K the sequences e_i are independent, their span consists exactly of the sequences that are 0 from some
+    place on, and the constant sequence 1 is not in it.
+  lean:
+    path: lean/Arche/Developments/OneName/Claim6.lean
+    declaration: Arche.Developments.OneName.Claim6.certificate
+    scope: All parts of the claim, for every field K. A sequence is a function on 0, 1, 2, ..., and the combinations are finite sums.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "How to share a secret"
+  claim: Let t1, t2, t3 be three different elements of a field K and P the polynomials of degree at most 2. The polynomials L_i with L_i(t_i) = 1 and L_i(t_j)
+    = 0 for j different from i are a basis of P, and the coordinates of p are p(t1), p(t2), p(t3). For any three values there is exactly one p in P with
+    these values at t1, t2, t3. If t1 and t2 are different and not 0, then for any two values y1, y2 and every s in K there is exactly one pair (b, c) such
+    that s + bx + cx^2 has the values y1 at t1 and y2 at t2.
+  lean:
+    path: lean/Arche/Developments/OneName/Claim7.lean
+    declaration: Arche.Developments.OneName.Claim7.certificate
+    scope: All parts of the claim, for every field K; the statements on three places say something only if K has three different elements. It is also proved
+      that the polynomials L_i exist and are the only ones with their values. That the numbers b and c are chosen at random is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,5 +1,6 @@
 import Arche.Drills.Apart
 import Arche.Drills.Claims.Actions
+import Arche.Drills.Claims.AddingAndScaling
 import Arche.Drills.Claims.AlternatingFour
 import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
@@ -23,6 +24,7 @@ import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.OneAndAll
+import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition
 import Arche.Drills.Items.PlacementLaws

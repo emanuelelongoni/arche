@@ -73,7 +73,7 @@ A basis gives every vector one list of coordinates, only finitely many of them n
 
 *What belongs here.* A reading belongs if it needs a basis or coordinates to say what it says. That all bases have the same number of vectors belongs with dimension, and what is true with other scalars belongs with modules.
 
-1. **When does a family give every vector exactly one name?** 4 atoms.
+1. **When does a family give every vector exactly one name?** **Exists:** `dev.lin.bases.basis.one-name`. 4 atoms.
    - *Answer:* When it spans, so that there is at least one name, and is independent, so that there is at most one. The name is the list of coefficients, and only finitely many of them are not zero. A family is dependent exactly if one of its vectors can be reached from the others. Taking coordinates is an isomorphism with a space of lists.
    - *Opening:* What is $0^2+1^2+2^2+\cdots+99^2$? For the numbers $\binom n2$ such a sum is easy: $\binom02+\binom12+\cdots+\binom{99}2=\binom{100}3$, as Pascal's triangle shows. Now $n^2=n+2\binom n2$. So the sum of the squares is $\binom{100}2+2\binom{100}3$. A square was given another name, and the work was done.
    - *Afterwards the reader can* decide whether a family is independent, spans, or is a basis, for columns, polynomials and sequences
@@ -82,7 +82,7 @@ A basis gives every vector one list of coordinates, only finitely many of them n
    - *Afterwards the reader can* choose a basis that suits a question
    - *Needs* [What can be reached from a few vectors?](#adding-scaling): Spans, and why they are made of finite sums.
    - *Needs* [What does one solution of a linear equation tell about all the others?](#adding-scaling): Linear maps, and the kernel as the test for injectivity.
-   - *Leads to* [When does a module have a basis?](rings.md#ring-actions): The definitions make sense with integers as scalars, but the first theorem fails. In $2\cdot3-3\cdot2=0$ neither of the numbers 2 and 3 is an integer multiple of the other.
+   - *Leads to* [When does a module have a basis?](rings.md#ring-actions): The definitions make sense with integers as scalars, but a dependent family need not contain a vector that is a combination of the others. In $2\cdot3-3\cdot2=0$ neither of the numbers 2 and 3 is an integer multiple of the other.
    - *Leads to* [Which measurements read off the coordinates?](#dual): Each coordinate is a linear map to the scalars, and one asks what these maps are among all such maps.
    - *For the writer:* What the definition is for: with a basis one can compute with numbers. Say early that a family may have infinitely many members and that each sum is finite. Settings are the word of the older atom for a list of coefficients with finitely many nonzero entries. The page may say "coefficients". Facts from elsewhere that the page may use: polynomials over a field and their degree, binomial coefficients, induction. The example on binomial polynomials answers the opening in general and explains it by differences. The page writes out that the differences $s(n+1)-s(n)$ add up to $s(100)-s(0)$, and gives the formulas for $\binom x2$ and $\binom x3$. Define dependent for families: not independent. Problem: x.lin.bases.geometric, the geometric sequences, which are independent for all ratios at once. It uses the shift of sequences, known from adding-scaling. Picture: the plane with two different lattices of coordinate lines, and one point with its two names.
 2. **Why is there always a basis?** 6 atoms.

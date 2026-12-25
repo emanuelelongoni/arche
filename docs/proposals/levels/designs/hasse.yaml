@@ -93,6 +93,7 @@ readings:
   - id: what-all-places-together-know
     question: Can such an equation fail at just one place?
     role: spine
+    exists: dev.nt.quadratic.product.never-alone
     answer: >-
       Not if it is $z^2=ax^2+by^2$ with rational $a,b\ne0$. The places at which such an equation has only the solution zero are finite and even in number. So whoever knows the answer at all places except one knows it there. This law is quadratic reciprocity, with its two additions, in one line. It is the only law: each finite even set of places occurs.
     opening: >-
@@ -103,8 +104,6 @@ readings:
       - build an equation that fails at two given places
     needs:
       hasse/when-such-equation-fail-at-prime: The symbol, its formulas, and that it is multiplicative.
-      reciprocity/which-numbers-squares: The rules for $-1$ and $2$.
-      reciprocity/how-one-see-law-quadratic: The law of quadratic reciprocity.
     atoms: [nt.quadratic.product, nt.places.even-sets]
     shows:
       proofs: [nt.quadratic.product.proof]
@@ -113,11 +112,12 @@ readings:
       cocycle/cyclic-quotient: Whether $z^2=ax^2+by^2$ has a solution other than zero is the question whether an extension of the group with two elements splits. The square of a lift is $b$ times a norm. This is a theorem.
     note: >-
       The wrong turn: build one that fails only at $3$, by changing the coefficients one after the other. The table to be filled: $(-1,-1)$ fails at $\infty,2$; $(-1,3)$ at $2,3$; $(-1,21)$ at $3,7$; $(3,5)$ at $3,5$; $(3,7)$ at $2,7$; $(-3,-5)$ at $\infty,5$. It breaks only after many tries, so the page must let the reader guess the law from the table before it is proved.
-      Reciprocity is used, not proved. If its readings do not exist yet, state the three laws in the margin as facts that the page assumes. The theorem on even sets needs primes in progressions; quote it at the end.
+      Reciprocity is used, not proved. The page states the three laws as facts and links their proofs, so its readings are not needed before it. The theorem on even sets needs primes in progressions; quote it at the end.
 
   - id: local-solutions-fit-together
     question: Is a solution at every place enough for three unknowns?
     role: spine
+    exists: dev.nt.quadratic.ternary.down-and-up
     answer: >-
       Yes. Let $a$ and $b$ be integers without square factors, as one may assume. If $z^2=ax^2+by^2$ has a nonzero solution at every place, then $a$ is a square modulo $b$. This replaces the larger coefficient by a much smaller one, and the new equation is again solvable at every place. After finitely many steps a solution can be seen, and it can be carried back.
     opening: >-

@@ -108,3 +108,36 @@ with Fig("tables", 328) as f:
             for j, b in enumerate(classes):
                 x, y = left + side * j + 1, top + side * i + 1
                 f.raw(f'<rect x="{x}" y="{y}" width="{side - 2}" height="{side - 2}" rx="2" class="{"a" if symbol(a, b, p) == -1 else "wash"}"/>')
+
+
+# ---------------------------------------------------------------- can such an equation fail at just one place
+page("dev.nt.quadratic.product.never-alone")
+
+with Fig("board", 214) as f:
+    places = ("∞", 2, 3, 5, 7)
+    for j, v in enumerate(places):
+        f.text(104 + 32 * j, 16, str(v), size=13)
+    for i, (a, b) in enumerate(((-1, -1), (-1, 3), (5, 3), (-7, 3), (-1, -3), (3, 7), (5, 7), (2, 7))):
+        y = 38 + 23 * i
+        f.text(66, y + 4, f"{a}, {b}".replace("-", "−"), "end", 12)
+        f.line(88, y, 248, y, "h")
+        dots = 0
+        for j, v in enumerate(places):
+            if (a < 0 and b < 0) if v == "∞" else symbol(a, b, v) == -1:
+                f.dot(104 + 32 * j, y, "a", 4.6); dots += 1
+        assert dots % 2 == 0
+
+# ---------------------------------------------------------------- is a solution at every place enough
+page("dev.nt.quadratic.ternary.down-and-up")
+
+with Fig("stairs", 226) as f:
+    pairs, steps = [(46, 59), (46, 6), (6, 3), (6, 1)], [(20, 46, 59, 6), (12, 6, 46, 3), (3, 6, 3, 1)]
+    for i, (a, b) in enumerate(pairs):
+        x, y = 8 + 38 * i, 26 + 58 * i
+        f.line(x, y + 9, x + 104, y + 9, "l")
+        f.text(x + 4, y, f"_z_² = {a}_x_² + {'' if b == 1 else b}_y_²", "start", 13)
+        if i < 3:
+            t, n, m, c = steps[i]
+            assert t * t - n == m * c
+            f.line(x + 104, y + 9, x + 104, y + 40, "h")
+            f.text(x + 110 if i < 2 else x + 98, y + 30, f"{t}² − {n} = {m} · {c}", "start" if i < 2 else "end", 11)

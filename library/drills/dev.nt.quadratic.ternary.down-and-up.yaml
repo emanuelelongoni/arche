@@ -1,0 +1,91 @@
+owner: dev.nt.quadratic.ternary.down-and-up
+piles:
+- name: first-step
+  title: The first step down
+  show: 1
+  place: after the estimate of the new number
+  note: '*A square root modulo the larger number.* One of the numbers $5 + 41$, $5 + 2 \cdot 41$, $5 + 3 \cdot 41$ and so
+    on has to be a square.'
+  items:
+  - id: dev.nt.quadratic.ternary.down-and-up/five-and-forty-one
+    marks: {purpose: one-step-down, capability: apply, about: [nt.quadratic.ternary], needs: [], world: equations of degree
+        two, load: 2, belief: One has to try all numbers up to 41.}
+    form: numbers
+    question: For the equation $z^2 = 5x^2 + 41y^2$ find an integer $t$ with $0 < t \le 20$ such that $41$ divides $t^2
+      - 5$, and the integer $b^\prime$ with $t^2 - 5 = 41\,b^\prime$.
+    rows:
+    - $t$
+    - $b^\prime$
+    answer:
+    - 13
+    - 4
+    explanation: We have $13^2 = 169 = 5 + 4 \cdot 41$. The other square root of $5$ modulo $41$ is $41 - 13 = 28$, which
+      is too large. So $41$ is replaced by $4$, a square, and the new equation has a solution at once.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DownAndUp.lean
+      declaration: Arche.Drills.Items.DownAndUp.five_and_forty_one
+      scope: To be written.
+- name: decide
+  title: Is there a solution?
+  show: 1
+  place: after the remark on the place that is not needed
+  note: '*Both ways are short.* Small solutions can be seen. If you see none, look at the real numbers and at the odd primes
+    that divide a coefficient.'
+  items:
+  - id: dev.nt.quadratic.ternary.down-and-up/which-have-solutions
+    marks: {purpose: decide-solvability, capability: apply, about: [nt.quadratic.ternary], needs: [], world: equations of
+        degree two, load: 2, belief: 'If a small search finds nothing, there may still be a large solution, so one can never
+        be sure.'}
+    form: choice
+    many: true
+    question: Which of these equations have a solution in integers that are not all $0$?
+    options:
+    - $z^2 = 2x^2 + 7y^2$
+    - $z^2 = 3x^2 + 5y^2$
+    - $z^2 = -x^2 + 13y^2$
+    - $z^2 = -2x^2 - 3y^2$
+    - $z^2 = 5x^2 + 11y^2$
+    - $z^2 = 3x^2 + 7y^2$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: We have $3^2 = 2 + 7$, $3^2 = -2^2 + 13$ and $4^2 = 5 + 11$. The equation $z^2 = 3x^2 + 5y^2$ has only
+      the solution zero in $\mathbb{Q}_3$, since $5$ is not a square modulo $3$. The equation $z^2 = -2x^2 - 3y^2$ has only
+      the solution zero in the real numbers. And $z^2 = 3x^2 + 7y^2$ has only the solution zero in $\mathbb{Q}_7$, since
+      $3$ is not a square modulo $7$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DownAndUp.lean
+      declaration: Arche.Drills.Items.DownAndUp.which_have_solutions
+      scope: To be written.
+- name: climb
+  title: One step up
+  show: 1
+  place: after the example at the bottom of the stairs
+  note: '*Put in and check.* The formulas give a solution in integers. If one of the three numbers comes out negative, its
+    sign does not matter for the equation.'
+  items:
+  - id: dev.nt.quadratic.ternary.down-and-up/climb-one-step
+    marks: {purpose: one-step-up, capability: apply, about: [nt.quadratic.ternary], needs: [], world: equations of degree
+        two, load: 1, belief: 'The same x, y and z solve the new equation.'}
+    form: numbers
+    question: If $t^2 - a = b\,b^\prime$ and $Z^2 = aX^2 + b^\prime Y^2$, then $z = tZ + aX$, $x = Z + tX$ and $y = b^\prime
+      Y$ satisfy $z^2 = ax^2 + by^2$. Use $5^2 - 3 = (-11)(-2)$ and the solution $X = Y = Z = 1$ of $Z^2 = 3X^2 - 2Y^2$.
+      Which solution of $z^2 = 3x^2 - 11y^2$ do you get?
+    rows:
+    - $x$
+    - $y$
+    - $z$
+    answer:
+    - 6
+    - -2
+    - 8
+    explanation: Here $a = 3$, $b = -11$, $b^\prime = -2$ and $t = 5$. So $z = 5 + 3 = 8$, $x = 1 + 5 = 6$ and $y = -2$.
+      Indeed $64 = 3 \cdot 36 - 11 \cdot 4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DownAndUp.lean
+      declaration: Arche.Drills.Items.DownAndUp.climb_one_step
+      scope: To be written.

@@ -1,0 +1,48 @@
+id: set.choice.eg-past-the-end
+kind: example
+cluster: set-choice
+status: draft
+title: A climb that goes on after infinitely many steps
+gist: First all even numbers are taken, and then the rule goes on with the odd ones.
+body: |-
+  *The rule*
+
+  For a set $A$ of natural numbers let $f(A)$ be the least even number that is not in $A$. If all even numbers are in $A$, let $f(A)$ be the least odd number that is not in $A$. At last let $f(\mathbb N)=0$.
+
+  *The climb*
+
+  It begins with $f(\varnothing)=0$, $f(\{0\})=2$, $f(\{0,2\})=4$. After all these steps the set $E$ of all even numbers is reached, and the rule goes on with $f(E)=1$, then $3$, then $5$. So $W=\mathbb N$ with the order
+  $$0,2,4,\ldots,\quad1,3,5,\ldots$$
+  Here $f(W)=0$ lies in $W$, and the climb ends.
+
+  *What it shows*
+
+  If one stops after the steps with the numbers $0,1,2,\ldots$, one has only $E$. "After all steps" is not the end, because the rule has an answer for the set of all that has been reached. The element $1$ comes directly after no single element. It comes directly after a set.
+
+  The two sets $\varnothing$ and $\mathbb N$ have the same value $0$. That some two different sets have the same value is no accident, as [[set.choice.two-sets]] says.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.climb
+  capability: apply
+  reason: It is followed here for one rule on the natural numbers.
+relations:
+- relation: illuminates
+  target: set.choice.climb
+  reason: After infinitely many steps the rule still names a next element.
+parts:
+- id: the-rule
+  title: The rule
+- id: the-climb
+  title: The climb
+- id: what-it-shows
+  title: What it shows
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/PastTheEnd.lean
+  declaration: Arche.Lessons.Next.N8Choice.PastTheEnd.past_the_end
+  scope: The rule, the values at ∅, {0}, {0,2}, E, E∪{1} and E∪{1,3}, and that the climb is ℕ with the order 0,
+    2, 4, …, 1, 3, 5, … and ends there. Also that the steps with the numbers 0, 1, 2, … give exactly the even numbers,
+    that 1 comes directly after the set E and directly after no single element, and that ∅ and ℕ have the same value
+    0.

@@ -1,0 +1,39 @@
+id: set.choice.two-sets.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Where the climb ends
+gist: At its end the rule names an element that it has already named before.
+body: |-
+  *The argument*
+
+  *Step 1.* The sets $B=W$ and $A=W_{<x}$ with $x=f(W)$ have the desired property, where $W$ is the set of [[set.choice.climb]]. By part (b) there $x\in W$. By part (a) $f(W_{<x})=x=f(W)$. The element $x$ lies in $W$ and not in $W_{<x}$. $\blacksquare$
+
+  *Remarks*
+
+  The diagonal proves this in another way. Let $D$ be the set of all $f(A)$ with $f(A)\notin A$, and let $d=f(D)$. If $d\notin D$, then $D$ is a set that does not contain its name $d$, so $d\in D$. So $d\in D$, and $d=f(A)$ for some $A$ with $d\notin A$. The two different sets $A$ and $D$ have the same name. Here $D$ is given by a rule, but of $A$ one only knows that it exists. The climb gives both.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.two-sets
+requires:
+- atom: set.choice.climb
+  capability: apply
+  reason: The set where the climb for f ends.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The sets $B=W$ and $A=W_{<x}$ with $x=f(W)$ have the desired property, where $W$ is the set of [[set.choice.climb]].
+  title: The two sets
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/Climb.lean
+  declaration: Arche.Lessons.Next.N8Choice.Climb.two_sets
+  scope: The pair B = W and A = W_{<x} with x = f(W), taken from the climb as in the prose, the existence of such
+    sets, and that no map from the subsets of X to X is injective. The diagonal argument of the remark is certified
+    in the separate theorem `two_sets_diagonal`. Lean's logic contains choice, so "without the axiom of choice"
+    is not certified.

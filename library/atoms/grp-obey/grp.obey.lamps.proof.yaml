@@ -1,0 +1,59 @@
+id: grp.obey.lamps.proof
+kind: proof
+cluster: grp-obey
+status: draft
+title: A false street with two special houses
+gist: A street with three things at each house, in which a exchanges two of them at two houses only, obeys all relations
+  except the one that belongs to the distance of the two houses.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $m\ge1$ be not in $S$. On the set $\mathbb Z\times\{1,2,3\}$ let $\tau$ be the permutation $(i,x)\mapsto(i+1,x)$. Let $\alpha$ act as follows. At the house $0$ it exchanges $1$ and $2$, at the house $m$ it exchanges $2$ and $3$, and all other points stay in place. Then $\alpha^2=\mathrm{id}$. For $k\ge1$ the permutation $\tau^k\alpha\tau^{-k}$ does at the house $i$ what $\alpha$ does at the house $i-k$. At a house where one of $\alpha$ and $\tau^k\alpha\tau^{-k}$ does nothing, the two commute. Both do something at the house $i$ only if $i$ and $i-k$ are both among $0$ and $m$, that is, if $i=m$ and $k=m$. So for $k\in S$ the two permutations commute. For $k=m$ they do not, because at the house $m$ the one exchanges $1$ and $2$ and the other $2$ and $3$. By [[grp.free.von-dyck]] there is a homomorphism from $G_S$ with $a\mapsto\alpha$, $t\mapsto\tau$. So $t^mat^{-m}$ and $a$ do not commute in $G_S$. This proves (a). The relation $a^2$ does not follow from the others either, since in $\mathbb Z$ all others hold with $a\mapsto1$, $t\mapsto0$.
+
+  *Step 2.* Let $S$ be infinite, and suppose that $G_S$ is isomorphic to a group given by finitely many generators and relations. By [[grp.free.finitely-presented-on-any-generators]] all relators of $G_S$ are consequences of finitely many of them. These belong to a finite set $S_0\subseteq S$, perhaps together with $a^2$. Choose $m\in S$ outside $S_0$. Then $t^mat^{-m}$ and $a$ commute in $G_{S_0}$, in contradiction to (a).
+
+  *Step 3.* Let $N_S$ be the kernel of the homomorphism from the free group on $a$ and $t$ to $G_S$. If $S\ne S'$, then some $m$ lies in one of the two sets and not in the other, and by (a) the relator for $m$ lies in one of $N_S$ and $N_{S'}$ and not in the other. So $N_S\ne N_{S'}$. Now fix one of these groups, $G$. If $G_S$ is isomorphic to $G$, then $N_S$ is the kernel of a homomorphism from the free group on $a$ and $t$ to $G$. Such a homomorphism is given by two elements of $G$, and $G$ is countable, so there are only countably many. So only countably many sets $S$ give a group isomorphic to $G$. If there were only countably many groups $G_S$ up to isomorphism, then by [[set.size.countable-union]] there would be only countably many sets $S$. But a list $S_1,S_2,\dots$ never contains all of them. The set of the $m\ge1$ with $m\notin S_m$ is missing. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.obey.lamps
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The permutations obey the relations and so give a homomorphism.
+- atom: grp.free.finitely-presented-on-any-generators
+  capability: apply
+  reason: If a finite list exists at all, then finitely many of the given relations suffice.
+- atom: set.size.countable-union
+  capability: apply
+  reason: A union of countably many countable sets is countable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $m\ge1$ be not in $S$.
+  title: One relation fails alone
+- id: s2
+  output: Let $S$ be infinite, and suppose that $G_S$ is isomorphic to a group given by finitely many generators
+    and relations.
+  title: No finite list
+- id: s3
+  output: Let $N_S$ be the kernel of the homomorphism from the free group on $a$ and $t$ to $G_S$.
+  title: Uncountably many groups
+hypotheses:
+- hypothesis: S is infinite
+  used_in:
+  - s2
+  note: So that a relation is left after finitely many are chosen.
+lean:
+  path: lean/Arche/Lessons/Next/N2Obey/Lamps.lean
+  declaration: Arche.Lessons.Next.N2Obey.Lamps.lamps
+  scope: All of (a), (b) and (c), for sets S of positive whole numbers, with G_S given by relator words. (a) is
+    proved by the street ℤ × {1,2,3} with the two odd houses 0 and m, and none of the relators, a² included (map
+    to ℤ), is a consequence of the others; (b) takes from the certificate of grp.free.finitely-presented-on-any-generators
+    that finitely many relators suffice; (c) gives an uncountable set of sets S with pairwise non-isomorphic groups,
+    by the kernels in the free group, the countably many pairs of elements of a countable group and the diagonal
+    argument. The remark of the statement that G_S is the lamplighter group if S contains all positive whole numbers
+    is not formalised.

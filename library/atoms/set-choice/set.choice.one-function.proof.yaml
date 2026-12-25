@@ -1,0 +1,46 @@
+id: set.choice.one-function.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Always go upwards
+gist: Take the chosen element above everything so far, and the climb can end only at a chain with nothing above
+  it.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $f(A)$ be the element that $c$ chooses from the set $A^+$ of all $y\in X$ with $y>a$ for every $a\in A$, if this set is not empty, and let $f(A)=c(X)$ otherwise; then the set $W$ of the climb is a non-empty chain. Every element of $X$ is larger than all elements of the empty set, so $f(\varnothing)=c(X)$. This is the first element of $W$. Any other $x\in W$ is different from $c(X)$. As $x=f(W_{<x})$, it was chosen from the set of all elements above $W_{<x}$. So each element of $W$ is larger, for the order $\le$, than all earlier ones.
+
+  *Step 2.* There is a maximal element. By assumption the chain $W$ has an upper bound $u$. Suppose that $u$ is not maximal, say $y>u$. Then $y>a$ for all $a\in W$. So $W^+$ is not empty, and $f(W)$ is larger than all elements of $W$. But $f(W)\in W$. $\blacksquare$
+
+  *Remarks*
+
+  It is not enough that every increasing sequence has an upper bound, since $W$ may be longer than every sequence. An example is in [[grp.order.false-zorn-with-sequences]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.one-function
+requires:
+- atom: set.choice.climb
+  capability: apply
+  reason: It can end only where the rule names an old element.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $f(A)$ be the element that $c$ chooses from the set $A^+$ of all $y\in X$ with $y>a$ for every $a\in
+    A$, if this set is not empty, and let $f(A)=c(X)$ otherwise; then the set $W$ of the climb is a non-empty chain.
+  title: Go upwards
+- id: s2
+  output: There is a maximal element.
+  title: The top
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/OneFunction.lean
+  declaration: Arche.Lessons.Next.N8Choice.OneFunction.one_function
+  scope: For every given choice function c on the non-empty subsets of a non-empty partially ordered set whose chains
+    are bounded, by the rule of the prose and the climb, without Mathlib's Zorn lemma; then Zorn's lemma with the
+    axiom of choice. That no other form of choice is used cannot be certified, since Lean's logic contains choice;
+    the remark on increasing sequences is not formalised.

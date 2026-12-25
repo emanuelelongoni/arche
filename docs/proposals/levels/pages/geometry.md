@@ -348,7 +348,7 @@ Three points of the plane are their mean plus the corners of two equilateral tri
 2. **How often can points and lines meet?** 4 atoms.
    - *Needs, traced:* [Why may expectations always be added?](probability.md#independence) · [How is a product of sums bounded?](analysis.md#inequalities-ana)
 3. **How much area does a lattice polygon have?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [How does a matrix describe an abelian group?](groups.md#fg-abelian) · [How many lattice points are there?](#lattice-points)
+   - *Needs, traced:* [What are the subgroups of $\mathbb Z^n$?](groups.md#fg-abelian) · [How many lattice points are there?](#lattice-points)
 
 ## Lines only
 

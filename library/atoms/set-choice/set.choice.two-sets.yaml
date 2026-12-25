@@ -1,0 +1,22 @@
+id: set.choice.two-sets
+kind: statement
+cluster: set-choice
+status: draft
+title: Two sets with the same name
+gist: If every subset of a set gets an element of the set as its name, two sets get the same name, and one can point
+  to them.
+body: |-
+  Let $X$ be a set, and let $f$ assign to every subset of $X$ an element of $X$. Then there are subsets $A\subsetneq B$ of $X$ with $f(A)=f(B)$ and $f(A)\in B\setminus A$.
+
+  So there is no injective map from the set of all subsets of $X$ to $X$. The axiom of choice is not used, and $A$ and $B$ are given by a rule.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.climb
+  capability: apply
+  reason: The climb ends at one of the two sets.
+- atom: set.match.missing-set
+  capability: compare
+  reason: The theorem of Cantor in the other direction, by a diagonal.

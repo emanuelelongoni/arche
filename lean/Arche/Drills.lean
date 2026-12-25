@@ -18,6 +18,7 @@ import Arche.Drills.Claims.Torsor
 import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
 import Arche.Drills.Count
+import Arche.Drills.Items.AllLampsOn
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
@@ -259,9 +260,13 @@ import Arche.Drills.Items.WhatOrdinaryIntegersKnow
 import Arche.Drills.Items.SequencesSee
 import Arche.Drills.Items.CloseEnough
 import Arche.Drills.Items.TheCar
+import Arche.Drills.Items.SixPromises
 import Arche.Drills.Items.ManyEarlyStages
 import Arche.Drills.Items.NoFirstTerm
 import Arche.Drills.Items.BoatInThePainting
 import Arche.Drills.Items.HaveWeFoundAll
+import Arche.Drills.Items.EverySetDecided
+import Arche.Drills.Items.SettlingDown
+import Arche.Drills.Items.TheDogIsHome
 import Arche.Drills.Items.WhenIIsAdmitted
 import Arche.Drills.Items.NoNumberToDivide

@@ -1,0 +1,110 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"First the map, then the measurement"'
+  claim: 'Let T : V -> Y be linear with matrix A in the bases b_1..b_n of V and c_1..c_m of Y. Then the matrix of the dual map T^*(g) = g o T in the dual
+    bases c_i^* and b_j^* is the transpose of A.'
+  lean:
+    path: lean/Arche/Developments/AllLampsOn/Claim1.lean
+    declaration: Arche.Developments.AllLampsOn.Claim1.certificate
+    scope: All parts of the claim, over any field and for bases with any finite index sets. It is also proved that the coefficient of the dual map of c_i^*
+      at b_j^* is a_ij, as the page says.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What the dual map loses"'
+  claim: 'Let T : V -> Y be a linear map between vector spaces over a field, of any dimension, and y in Y. Then T(v) = y has a solution if and only if g(y)
+    = 0 for every functional g on Y with g o T = 0. For a matrix A with m rows: A x = b has a solution if and only if y b = 0 for every row y with y A =
+    0.'
+  lean:
+    path: lean/Arche/Developments/AllLampsOn/Claim2.lean
+    declaration: Arche.Developments.AllLampsOn.Claim2.certificate
+    scope: 'All parts of the claim: for linear maps between vector spaces of any dimension over any field, and for matrices with finitely many rows and
+      columns over any field.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The lamps"'
+  claim: 'Let A be an n x n matrix over the field with two elements with a_ij = a_ji and a_ii = 1 for all i, j. Then A x = (1, ..., 1) has a solution. In
+    words: for every finite set of lamps with a symmetric relation of being neighbours, where a button switches its lamp and all neighbours, all lamps can
+    be switched on.'
+  lean:
+    path: lean/Arche/Developments/AllLampsOn/Claim3.lean
+    declaration: Arche.Developments.AllLampsOn.Claim3.certificate
+    scope: 'All parts of the claim, for every finite set of lamps, also the empty one. In words: for every symmetric relation of being neighbours there
+      is a list of buttons which, pressed one after the other from all lamps off, leads to all lamps on. The theorem gives no rule for finding the list.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The small arrangements
+  claim: For three lamps in a row the middle button switches all on, for four in a row the first and the last. For the square of nine lamps with neighbours
+    next to each other in a row or a column, the four corners and the middle switch all lamps on, and each lamp is switched once or three times. The middle
+    button switches five lamps.
+  lean:
+    path: lean/Arche/Developments/AllLampsOn/Claim4.lean
+    declaration: Arche.Developments.AllLampsOn.Claim4.certificate
+    scope: All parts of the claim, by going through the finitely many lamps. The buttons are pressed one after the other, beginning with all lamps off.
+      That there are other ways for the square is neither claimed nor excluded.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"What the dual map reaches"'
+  claim: 'Let T : V -> Y be linear between vector spaces over a field, of any dimension. The image of T^* is the set of the functionals on V that vanish
+    on ker T. T^* is surjective if and only if T is injective, and T^* is injective if and only if T is surjective. Every functional on a subspace W of
+    V is the restriction of a functional on V.'
+  lean:
+    path: lean/Arche/Developments/AllLampsOn/Claim5.lean
+    declaration: Arche.Developments.AllLampsOn.Claim5.certificate
+    scope: All parts of the claim, for vector spaces of any dimension over any field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Which patterns can be reached?"
+  claim: For n >= 3 let A be the matrix over the field with two elements for n lamps in a ring, each button switching its lamp and the two neighbours. A
+    pattern b is of the form A x if and only if sum y_i b_i = 0 for all y with y A = 0. If 3 does not divide n, only y = 0 satisfies y A = 0, and every
+    pattern can be reached. If 3 divides n, there are 4 such y, and exactly 2^(n-2) patterns can be reached.
+  lean:
+    path: lean/Arche/Developments/AllLampsOn/Claim6.lean
+    declaration: Arche.Developments.AllLampsOn.Claim6.certificate
+    scope: All parts of the claim, for every n >= 3. The lamps are the remainders modulo n, and it is proved that (A x)_i is the sum of the three entries
+      of x at i - 1, i and i + 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Heat on a ring"
+  claim: For n >= 3 and real lists t with indices modulo n let (L t)_i = 2 t_i - t_(i-1) - t_(i+1). Then L t = 0 if and only if t is constant. L t = h has
+    a solution if and only if the sum of the h_i is 0, and two solutions differ by a constant.
+  lean:
+    path: lean/Arche/Developments/AllLampsOn/Claim7.lean
+    declaration: Arche.Developments.AllLampsOn.Claim7.certificate
+    scope: All parts of the claim, for every n >= 1 and so for n >= 3. It is also proved that adding a constant to a solution gives a solution. The remark
+      of the page on the equation -t'' = h on a circle is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

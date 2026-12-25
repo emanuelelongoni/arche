@@ -1,0 +1,263 @@
+owner: dev.geo.between.hull.the-dog-is-home
+piles:
+- name: convex
+  title: Is every segment inside?
+  show: 2
+  place: after the intersection of convex sets
+  note: '*Look for a segment that leaves the set.* Try end points near a hole, or on two different arms. If you find none,
+    say why every segment must stay inside. One good reason is an intersection.'
+  items:
+  - id: dev.geo.between.hull.the-dog-is-home/which-are-convex
+    marks: {purpose: convex-or-not, capability: recognise, about: [geo.between.convex], needs: [], world: plane, load: 1,
+      belief: A set is convex if it is connected and has no hole.}
+    form: choice
+    many: true
+    question: A set is convex if it contains with any two of its points the whole segment between them. Which of these sets
+      of points $(x, y)$ of the real plane are convex?
+    options:
+    - All points with $y > 0$, and the point $(0, 0)$
+    - All points with $x^2 + y^2 \le 4$, except $(0, 0)$
+    - All points with $xy \ge 0$
+    - All points with $0 \le x \le 1$ and $y \ge x$
+    - The single point $(2, 5)$
+    notes:
+    - ''
+    - What is halfway between $(-1, 0)$ and $(1, 0)$?
+    - Try $(-1, 0)$ and $(0, 1)$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: 'An open half-plane together with one point of its border is convex: a segment from this point to a point
+      with $y > 0$ has only points with $y > 0$ after its beginning. The disc without its centre does not contain the middle
+      between $(-1, 0)$ and $(1, 0)$. The set with $xy \ge 0$ contains $(-1, 0)$ and $(0, 1)$, but not their midpoint. The
+      set with $0 \le x \le 1$ and $y \ge x$ is an intersection of three half-planes. A single point has only one segment,
+      the point itself.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheDogIsHome.lean
+      declaration: Arche.Drills.Items.TheDogIsHome.which_are_convex
+      scope: The first, the fourth and the fifth set of the real plane are convex and the other two are not. The middle
+        points of the explanation, the half-planes and the segment from (0, 0) are as stated.
+  - id: dev.geo.between.hull.the-dog-is-home/union-with-common-point
+    marks: {purpose: convex-or-not, capability: apply, about: [geo.between.convex], needs: [], world: plane, load: 1, belief: 'If
+        two convex sets touch each other, the union is convex.'}
+    form: yesno
+    question: Two convex sets of the real plane have a common point. Must their union be convex?
+    answer: false
+    explanation: Two segments that cross are a counterexample. The segment between an end of the one and an end of the other
+      is not in the union. For the intersection the answer would be yes.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheDogIsHome.lean
+      declaration: Arche.Drills.Items.TheDogIsHome.union_with_common_point
+      scope: There are two convex sets of the real plane with a common point whose union is not convex. For any two segments
+        that cross in a point that is an end of neither and that are not on one line, no segment from an end of the one
+        to an end of the other is contained in the union. The intersection of two convex sets is convex.
+- name: crossing
+  title: Which side?
+  show: 3
+  place: after the sentence on triangles
+  note: '*Use only the values.* Write down the value of the affine function at each point, or only its sign. The place of
+    a crossing and the number of crossings are both hidden in this list.'
+  items:
+  - id: dev.geo.between.hull.the-dog-is-home/place-of-the-crossing
+    marks: {purpose: sides-and-signs, capability: apply, about: [geo.between.crossing], needs: [], world: coordinates, load: 1,
+      belief: The zero is in the middle of the segment.}
+    form: numbers
+    question: An affine function $f$ on the real plane has the values $f(P) = -2$ and $f(Q) = 6$ at $P = (1, 1)$ and $Q
+      = (9, 5)$. At which point $(x, y)$ of the segment between $P$ and $Q$ is $f$ zero?
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 3
+    - 2
+    explanation: At the point $(1 - t)P + tQ$ the value is $(1 - t)(-2) + 6t = -2 + 8t$. It is $0$ for $t = \frac14$. This
+      is the point $\frac34 (1, 1) + \frac14 (9, 5) = (3, 2)$. It is three times as far from $Q$ as from $P$, just as $6$
+      is three times $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheDogIsHome.lean
+      declaration: Arche.Drills.Items.TheDogIsHome.place_of_the_crossing
+      scope: For every affine function on the real plane with the two given values, (3, 2) is the only zero on the segment,
+        for t = 1/4, and there is such a function. This point is three times as far from Q as from P.
+  - id: dev.geo.between.hull.the-dog-is-home/how-many-crossings
+    marks: {purpose: sides-and-signs, capability: apply, about: [geo.between.polygon], needs: [], world: plane, load: 2,
+      belief: A path with an odd number of pieces can cross an odd number of times.}
+    form: choice
+    many: true
+    question: A closed path in the real plane consists of $9$ straight pieces. It leads from corner to corner and back to
+      the first one. A straight line contains none of the $9$ corners. How many of the pieces can the line meet? Mark every
+      number that is possible.
+    options:
+    - $0$
+    - $3$
+    - $5$
+    - $8$
+    - $9$
+    - $10$
+    notes:
+    - ''
+    - On which side does the path end?
+    - On which side does the path end?
+    - ''
+    - On which side does the path end?
+    - How many pieces are there?
+    answer:
+    - 0
+    - 3
+    explanation: A piece meets the line exactly if its two ends are on different sides. At the end one is back on the first
+      side, so the number of changes is even. If the corners are alternately on the one and on the other side, except for
+      two neighbours on the same side, there are $8$ changes. With all corners on one side there is none. Nine pieces cannot
+      be met $10$ times.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheDogIsHome.lean
+      declaration: Arche.Drills.Items.TheDogIsHome.how_many_crossings
+      scope: For lines and closed paths of nine straight pieces in the real plane, with no corner on the line, the possible
+        numbers are exactly 0, 2, 4, 6 and 8, and each of them occurs with nine different corners. A piece meets the line
+        exactly if its ends are on different sides. There are 8 crossings if this holds for all pieces but one, and none
+        if all corners are on one side.
+  - id: dev.geo.between.hull.the-dog-is-home/from-side-to-side
+    marks: {purpose: sides-and-signs, capability: apply, about: [geo.between.crossing, geo.between.polygon], needs: [],
+      world: space, load: 2, belief: 'The number of crossings depends on the path, so nothing can be said.'}
+    form: yesno
+    question: A fly flies in the room in straight pieces, from one corner of its path to the next. Take the plane of the
+      open window, continued without end. The first corner is on one side of this plane and the last corner on the other,
+      and no corner is in the plane. Is the number of pieces that cross the plane always odd?
+    answer: true
+    explanation: Every crossing changes the side. After an even number of changes the fly would be on the side where it
+      began. One can also close the path with one more piece from the last corner to the first. This piece crosses the plane,
+      and the closed path has an even number of crossings.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheDogIsHome.lean
+      declaration: Arche.Drills.Items.TheDogIsHome.from_side_to_side
+      scope: In every real space of dimension 3, for every plane and every path of any number of straight pieces with no
+        corner in the plane, the number of pieces that meet the plane is odd if the first and the last corner are on different
+        sides, and even if they are on the same side. The closing piece meets the plane, and the closed path meets it an
+        even number of times.
+- name: hull
+  title: Weights that are not negative
+  show: 2
+  place: after the exercise on the hull
+  note: '*A point is in the hull if you find weights for it.* None of them may be negative, and the sum is one. To see that
+    a point is not in the hull, look for a line with this point on one side and all the others on the other.'
+  items:
+  - id: dev.geo.between.hull.the-dog-is-home/find-the-weights
+    marks: {purpose: hull-and-weights, capability: apply, about: [geo.between.hull], needs: [], world: coordinates, load: 1,
+      belief: The weights are the coordinates.}
+    form: numbers
+    question: The point $D = (2, 1)$ lies in the triangle with the corners $A = (0, 0)$, $B = (4, 0)$, $C = (0, 4)$. Write
+      it as $D = \alpha A + \beta B + \gamma C$ with $\alpha + \beta + \gamma = 1$. Enter $4\alpha$, $4\beta$ and $4\gamma$.
+    rows:
+    - $4\alpha$
+    - $4\beta$
+    - $4\gamma$
+    answer:
+    - 1
+    - 2
+    - 1
+    explanation: The coordinates give $4\beta = 2$ and $4\gamma = 1$. The sum of the weights is $1$, so $4\alpha = 4 - 2
+      - 1 = 1$. No weight is negative, and this is why $D$ lies in the triangle.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheDogIsHome.lean
+      declaration: Arche.Drills.Items.TheDogIsHome.find_the_weights
+      scope: Three numbers with the sum 1 are weights of D exactly if they are 1/4, 1/2 and 1/4, and D lies in the triangle.
+        A point lies in this triangle exactly if it has weights that are not negative.
+  - id: dev.geo.between.hull.the-dog-is-home/who-can-leave
+    marks: {purpose: hull-and-weights, capability: apply, about: [geo.between.hull], needs: [], world: plane, load: 2, belief: Only
+        the points with the largest coordinates matter for the hull.}
+    form: choice
+    many: true
+    question: Take the convex hull of the five points $(0,0)$, $(4,0)$, $(4,4)$, $(1,3)$, $(2,1)$ of the real plane. Which
+      of these points can one leave out, one at a time, so that the hull of the other four is still the same?
+    options:
+    - $(0,0)$
+    - $(4,0)$
+    - $(4,4)$
+    - $(1,3)$
+    - $(2,1)$
+    notes:
+    - Look at $x + y$.
+    - Look at $x - y$.
+    - Look at $x + y$.
+    - Look at $y - x$.
+    - ''
+    answer:
+    - 4
+    explanation: The point $(2, 1)$ is between $(0, 0)$ and $(4, 2)$, and $(4, 2)$ is between $(4, 0)$ and $(4, 4)$. So
+      it is in the hull of the others. None of the other four is in the hull of the rest. At $(0, 0)$ the sum $x + y$ is
+      $0$, and at the others at least $3$. At $(4, 0)$ the difference $x - y$ is $4$, and at the others at most $1$. At
+      $(4, 4)$ the sum is $8$, and at the others at most $4$. And $(1, 3)$ has $y > x$, but all others have $y \le x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheDogIsHome.lean
+      declaration: Arche.Drills.Items.TheDogIsHome.who_can_leave
+      scope: Without (2, 1) the convex hull of the five points is the same, and without any one of the other four it is
+        not. Each of these four is not in the hull of the remaining points, and (2, 1) is between the points that the explanation
+        names. Without (1, 3) all points of the hull have y at most x.
+- name: signs
+  title: Seven countries
+  show: 2
+  place: after the box on the countries around a triangle
+  note: '*Read the signs one by one.* The weight of a corner is zero on the opposite side, and positive where the corner
+    is. Then remember that all the weights together make one.'
+  items:
+  - id: dev.geo.between.hull.the-dog-is-home/where-is-it
+    marks: {purpose: signs-of-weights, capability: recognise, about: [geo.between.regions], needs: [], world: plane, load: 1,
+      belief: Two negative weights put the point behind a side.}
+    form: choice
+    question: Three points $A, B, C$ of the real plane are not on one line. A point is written as $\alpha A + \beta B +
+      \gamma C$ with $\alpha + \beta + \gamma = 1$. Suppose that $\alpha > 0$, $\beta < 0$ and $\gamma < 0$. Where is the
+      point?
+    options:
+    - Behind the side $BC$, seen from $A$
+    - Behind the corner $A$, seen from the triangle
+    - Inside of the triangle
+    - There is no such point
+    notes:
+    - Which sign has $\alpha$ there?
+    - ''
+    - Which signs do the weights have there?
+    - Try $3$, $-1$, $-1$.
+    answer: 1
+    explanation: 'The number $\alpha$ is positive, so the point is on the same side of the line $BC$ as $A$. The number
+      $\beta$ is negative, so the point is on the other side of the line $AC$ than $B$. In the same way it is on the other
+      side of the line $AB$ than $C$. So it is in the angle opposite to the angle of the triangle at $A$. For example, $3A
+      - B - C$ is such a point: seen from the midpoint of $B$ and $C$, it lies behind $A$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheDogIsHome.lean
+      declaration: Arche.Drills.Items.TheDogIsHome.where_is_it
+      scope: For any three points of a real vector space that are not on one line, every point with these signs is on the
+        other side of AC than B and of AB than C, in the angle opposite to the angle at A, and A is between it and a point
+        between B and C. It is on the same side of BC as A and not in the triangle. The point 3A - B - C is an example.
+        That "behind the corner A" names this place is read off from this.
+  - id: dev.geo.between.hull.the-dog-is-home/how-many-regions
+    marks: {purpose: signs-of-weights, capability: apply, about: [geo.between.regions], needs: [], world: space, load: 2,
+      belief: Each new wall doubles the number of regions.}
+    form: numbers
+    question: Take the planes through the four faces of a tetrahedron, continued without end. They divide the rest of space
+      into regions. In the plane take the lines through the three sides of a triangle. How many regions are there?
+    rows:
+    - Regions in space, for the four planes
+    - Regions in the plane, for the three lines
+    answer:
+    - 15
+    - 7
+    explanation: A region belongs to one list of signs of the weights, and all points with the same list form one region,
+      because they form a convex set. In space there are four weights, so there are $16$ lists of signs. The sum of the
+      weights is $1$, so they cannot all be negative, and all other lists occur. This leaves $15$. In the plane there are
+      $8 - 1 = 7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheDogIsHome.lean
+      declaration: Arche.Drills.Items.TheDogIsHome.how_many_regions
+      scope: For every tetrahedron in a real space of dimension 3 the rest of the space has 15 connected components, and
+        for every triangle in a real plane the rest has 7. Each region belongs to exactly one list of signs of the weights,
+        and all lists occur except the one with only negative signs.

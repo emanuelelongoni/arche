@@ -297,7 +297,7 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Leads to* [What are the three theorems?](analysis.md#limit-integral): An unordered sum of nonnegative numbers is an integral for the measure that counts points.
    - *Leads to* [Why does the average of coins converge?](probability.md#averages-settle): The probabilities of the single values of a random number have an unordered sum, so at most countably many of them are positive.
    - *For the writer:* The words series, absolutely convergent and rearrangement come from analysis and are recalled in the margin, with the facts that the harmonic series diverges and the alternating one converges. The picture shows the finite sets of indices as a branching order, with the path $\{1\},\{1,2\},\{1,2,3\},\dots$ that a series takes through it. For the integral the tags play no part in the order, so two different tagged partitions can each be later than the other. This is why antisymmetry is not demanded of stages.
-5. **What if a filter decides about every set?** 4 atoms.
+5. **What if a filter decides about every set?** **Exists:** `dev.top.filters.compact-tests.every-set-decided`. 4 atoms.
    - *Answer:* If it is a proper filter, then no larger proper filter exists, and it is called an ultrafilter. In a compact space every ultrafilter converges, and this is what compactness means. In a compact Hausdorff space each has exactly one limit, and a map between two such spaces is continuous exactly if it commutes with these limits. Instead of subsequences one has subnets, since a sequence in a compact space need not have a convergent subsequence.
    - *Opening:* Give every bounded sequence of real numbers a limit, also $0,1,0,1,\dots$ A sequence that converges must keep its usual limit, and limits must respect sums and products. Can this be done? It can. But the limit of $0,1,0,1,\dots$ is then $0$ or $1$, and the shifted sequence $1,0,1,0,\dots$ gets the other value.
    - *Afterwards the reader can* prove that a filter is an ultrafilter by any of three tests
@@ -312,7 +312,7 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Leads to* [How does one calculate with them?](logic.md#nonstandard): There a bounded sequence is itself a number, and its limit along the ultrafilter is the real number infinitely close to it.
    - *Leads to* [What can be added to a space to make it compact?](#compact): The ultrafilters on a set form a compact Hausdorff space themselves.
    - *For the writer:* Existence of ultrafilters uses Zorn's lemma, which is recalled in the margin with a link, [[grp.order.zorn]]. Tychonoff's theorem is quoted in the witness, and proved in the inquiry on compactness. The proof that a maximal filter splits unions is worth a comparison with the proof that a maximal ideal is prime. In [[top.filters.limit-map]] compactness and separation are existence and uniqueness of limits. Say in one sentence that the topology is determined by the operation that gives each ultrafilter its limit, with a link to [[cat.monads.compact]]. The problem x.top.filters.ultralimit closes the page and answers the opening.
-6. **What does "equally close everywhere" mean without a distance?** *(tangent)* 4 atoms.
+6. **What does "equally close everywhere" mean without a distance?** *(tangent)* **Exists:** `dev.top.filters.extend.settling-down`. 4 atoms.
    - *Answer:* It means that sets of pairs are given, one for each degree of closeness, with three rules in place of the rules for a distance. With such a uniformity one can speak of uniformly continuous maps and of Cauchy filters. Each topological group has one, because two elements $x$ and $y$ can be compared by $x^{-1}y$. On a compact space every continuous map is uniformly continuous. A uniformly continuous map into a complete Hausdorff space extends from a dense part to the whole.
    - *Opening:* Does the sum $1!+2!+3!+4!+\cdots$ settle down? For the usual distance certainly not. But call two integers the closer, the larger the $k$ for which their difference is divisible by all of $1,2,\dots,k$. Any given number divides all late terms, so the partial sums get closer and closer to each other. Still there is no integer to which they converge. Something is missing among the integers.
    - *Afterwards the reader can* check the rules for a uniformity, and find its topology
@@ -351,7 +351,7 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Needs, traced:* [What are the images of an interval?](#connected) · [When are there enough opens to tell points apart?](#opens)
 3. **What are the pieces of a space?** 8 atoms.
 4. **What are the images of an interval?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [What does a map to two colours detect?](#connected) · [In how many ways can one say it?](analysis.md#line-gaps)
+   - *Needs, traced:* [What does a map to two colours detect?](#connected) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps)
 
 <a id="functions-enough"></a>
 
@@ -371,7 +371,7 @@ A net, which is a family of points whose stages are compared and not counted, or
 1. **What does it mean for a family of maps to vary continuously?** 8 atoms.
    - *Needs, traced:* [Which spaces have function spaces?](categories.md#functions-objects)
 2. **When must a sequence of functions have a convergent subsequence?** 4 atoms.
-   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [In how many ways can one say it?](analysis.md#line-gaps)
+   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps)
 
 <a id="baire"></a>
 
@@ -379,7 +379,7 @@ A net, which is a family of points whose stages are compared and not counted, or
 
 1. **Why can small sets not fill a complete space?** 8 atoms.
 2. **What exists because most things are like it?** 3 atoms.
-   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [When must a sequence of functions have a convergent subsequence?](#function-spaces) · [In how many ways can one say it?](analysis.md#line-gaps) · [Which tests decide?](analysis.md#series)
+   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [When must a sequence of functions have a convergent subsequence?](#function-spaces) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps) · [Which tests decide?](analysis.md#series)
 
 <a id="recognise"></a>
 

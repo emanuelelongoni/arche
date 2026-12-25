@@ -1,0 +1,20 @@
+id: geo.triangles.false-exterior-bisectors
+kind: refuted-claim
+cluster: geo-triangles
+status: draft
+title: Do equal exterior bisectors make a triangle isosceles?
+gist: The theorem of Steiner and Lehmus is carried over from the angles of a triangle to its exterior angles.
+body: |-
+  Let $ABC$ be a triangle with the sides $a=|BC|$, $b=|CA|$ and $c=|AB|$, where $a\ne c$ and $b\ne c$. The bisector of the exterior angle at $A$ meets the line $BC$ in a point $D$, and the bisector of the exterior angle at $B$ meets the line $CA$ in a point $E$. If $|AD|=|BE|$, then $a=b$.
+source:
+  path: docs/proposals/illuminating-proofs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.steiner-lehmus
+  capability: read
+  reason: The claim is the theorem with exterior angles in the place of the angles of the triangle.
+relations:
+- relation: contrasts-with
+  target: geo.triangles.steiner-lehmus
+  reason: For the interior bisectors the same conclusion is true.

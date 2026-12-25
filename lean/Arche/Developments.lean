@@ -1370,3 +1370,9 @@ import Arche.Developments.TheGenerousBank.Claim6
 import Arche.Developments.TheGenerousBank.Claim7
 import Arche.Developments.TheGenerousBank.Claim8
 import Arche.Developments.TheGenerousBank.Claim9
+import Arche.Developments.HatsInALine.Claim1
+import Arche.Developments.HatsInALine.Claim2
+import Arche.Developments.HatsInALine.Claim3
+import Arche.Developments.HatsInALine.Claim4
+import Arche.Developments.HatsInALine.Claim5
+import Arche.Developments.HatsInALine.Claim6

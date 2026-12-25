@@ -5,6 +5,7 @@ import Arche.Drills.Claims.AlternatingFour
 import Arche.Drills.Claims.Bases
 import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
+import Arche.Drills.Claims.Determinants
 import Arche.Drills.Claims.Dedekind
 import Arche.Drills.Claims.Dimensions
 import Arche.Drills.Claims.Duals
@@ -50,6 +51,7 @@ import Arche.Drills.Items.ProductFormula
 import Arche.Drills.Items.ProductSubgroup
 import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
+import Arche.Drills.Items.RootInTheAnswer
 import Arche.Drills.Items.SameFactor
 import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SeventySevenYears

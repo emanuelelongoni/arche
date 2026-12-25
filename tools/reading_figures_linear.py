@@ -983,3 +983,16 @@ if reading("dev.lin.det.permanent.all-signs-plus"):
                     if (a + b) % 2 == 0: f.box(x + u * b, y + u * a, u, u, "wash", r=0)
             for (a, b), (c, d) in w:
                 f.box(x + u * b + 2, y + u * a + 2, u * (d - b + 1) - 4, u * (c - a + 1) - 4, "l", r=5)
+
+if reading("dev.lin.rank.minors.root-in-the-answer"):
+    # Rows 1 and 3 and columns 2 and 5 of a matrix with four rows and six columns; the crossings form a part.
+    with Fig("part", 126) as f:
+        u, x0, y0 = 28, 38, 8
+        for i in range(4):
+            for j in range(6):
+                on = (i in (0, 2)) + (j in (1, 4))
+                if on: f.box(x0 + u * j, y0 + u * i, u, u, "wash", r=0)
+        for i in range(4):
+            for j in range(6):
+                both = i in (0, 2) and j in (1, 4)
+                f.dot(x0 + u * j + 14, y0 + u * i + 14, "d" if both else "o", r=5 if both else 1.8)

@@ -1,0 +1,81 @@
+id: ana.length.extension.proof
+kind: proof
+cluster: ana-length
+status: draft
+title: Cover by simple sets
+gist: The cheapest covers by simple sets give an outer measure, and simple sets cut covers without waste.
+body: |-
+  *The idea*
+
+  Do for any simple sets what was done with boxes in $\mathbb R^n$. The price of a set is the greatest lower bound of the prices of its covers. A simple set cuts each cover into two covers, and nothing is lost.
+
+  *The argument*
+
+  For $T\subseteq X$ let $\mu^*(T)$ be the greatest lower bound of the sums $\sum_k\mu_0(A_k)$ over all sequences in $\mathcal A_0$ with $T\subseteq A_1\cup A_2\cup\cdots$. There are such sequences, because $X\in\mathcal A_0$.
+
+  *Step 1.* $\mu^*$ is an outer measure, and $\mu^*(A)=\mu_0(A)$ for $A\in\mathcal A_0$. If each set of a sequence is covered with an excess of at most $2^{-n}\varepsilon$, all covers together cover the union. This is the first claim. Clearly $\mu^*(A)\le\mu_0(A)$. Let $A\subseteq\bigcup A_k$. The sets $B_k=(A\cap A_k)\setminus(A_1\cup\cdots\cup A_{k-1})$ are in $\mathcal A_0$ and disjoint, and their union is $A$. As $\mu_0$ is additive and not negative, $\mu_0(B_k)\le\mu_0(A_k)$. So $\mu_0(A)=\sum\mu_0(B_k)\le\sum\mu_0(A_k)$.
+
+  *Step 2.* Every $A\in\mathcal A_0$ satisfies $\mu^*(T)=\mu^*(T\cap A)+\mu^*(T\setminus A)$ for all $T\subseteq X$. Only $\ge$ has to be shown. If the $A_k$ cover $T$, the $A_k\cap A$ cover $T\cap A$ and the $A_k\setminus A$ cover $T\setminus A$, and $\mu_0(A_k\cap A)+\mu_0(A_k\setminus A)=\mu_0(A_k)$.
+
+  *Step 3.* Part (a) holds. By [[ana.lebesgue.caratheodory]] the sets that satisfy the condition of the second step are closed under complements and countable unions, and $\mu^*$ is a measure on them. They contain $\mathcal A_0$, so they contain $\sigma(\mathcal A_0)$.
+
+  *Step 4.* Part (b) holds. We may assume $X_1\subseteq X_2\subseteq\cdots$, because finite unions of the $X_n$ are again in $\mathcal A_0$ and have finite values. Let $\mu$ and $\nu$ be two such measures. For each $n$ the measures $B\mapsto\mu(B\cap X_n)$ and $B\mapsto\nu(B\cap X_n)$ are finite and agree on $\mathcal A_0$, which contains $X$ and is closed under intersections. By [[ana.measure.generator]] they agree on $\sigma(\mathcal A_0)$. For $n\to\infty$ part (a) of [[ana.measure.continuity]] gives $\mu(B)=\nu(B)$. $\blacksquare$
+
+  *Remarks*
+
+  The only place that asks for a sequence of sets, and not only for finitely many, is the first step. In each application the work is there: one has to show that a simple set cannot be cut into countably many simple sets with a smaller total. For intervals and boxes this comes from compactness.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+proves: ana.length.extension
+requires:
+- atom: ana.length.extension
+  capability: read
+  reason: Know the assumptions on the simple sets.
+- atom: ana.lebesgue.caratheodory
+  capability: apply
+  reason: Turn the outer measure into a measure.
+- atom: ana.measure.generator
+  capability: apply
+  reason: Show that two extensions agree.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Pass from the parts of finite measure to the whole.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $\mu^*$ is an outer measure, and $\mu^*(A)=\mu_0(A)$ for $A\in\mathcal A_0$.
+  title: The price of a simple set
+- id: s2
+  output: Every $A\in\mathcal A_0$ satisfies $\mu^*(T)=\mu^*(T\cap A)+\mu^*(T\setminus A)$ for all $T\subseteq X$.
+  title: A simple set cuts without loss
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The extension exists
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The extension is unique
+hypotheses:
+- hypothesis: $\mu_0$ is additive for sequences whose union is again a simple set
+  used_in:
+  - s1
+- hypothesis: The simple sets are closed under complements and unions of two sets
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: X is a countable union of simple sets with finite values
+  used_in:
+  - s4

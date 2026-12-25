@@ -1,0 +1,52 @@
+id: x.ana.length.count-by-volume.solution
+kind: solution
+cluster: ana-length
+status: draft
+title: Two tiles for one pattern
+gist: Two sets whose translates by the lattice fill space once must have the same volume.
+body: |-
+  *The answer*
+
+  Both the box $A[0,1)^n$ and a union of unit cubes, one for each coset, fill the space once if they are moved by all elements of $L$. So they have the same volume.
+
+  *The argument*
+
+  Say that a Borel set $E\subseteq\mathbb R^n$ is a *tile* for $L$ if the sets $E+l$ with $l\in L$ are disjoint and their union is $\mathbb R^n$. Let $Q=[0,1)^n$.
+
+  *Step 1.* Two tiles $E$ and $E'$ for $L$ have the same volume. As $L$ is countable, and $\lambda$ does not change under translations,
+  $$\lambda(E)=\sum_{l\in L}\lambda\bigl(E\cap(E'+l)\bigr)=\sum_{l\in L}\lambda\bigl((E-l)\cap E'\bigr)=\lambda(E').$$
+
+  *Step 2.* $AQ$ is a tile for $L$ with the volume $|\det A|$. The cubes $Q+v$ with $v\in\mathbb Z^n$ are disjoint and fill $\mathbb R^n$. Apply the bijective map $A$. The volume is given by [[ana.lebesgue.linear]].
+
+  *Step 3.* Let $R\subseteq\mathbb Z^n$ contain exactly one element of each coset of $L$. Then $E=\bigcup_{r\in R}(Q+r)$ is a tile for $L$, and its volume is the number of cosets. Each $v\in\mathbb Z^n$ is $r+l$ with exactly one $r\in R$ and one $l\in L$. So the sets $Q+r+l$ are exactly the cubes $Q+v$, each once. By the first two steps the number of cosets is $|\det A|$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+solves: x.ana.length.count-by-volume
+requires:
+- atom: x.ana.length.count-by-volume
+  capability: read
+  reason: Know the question.
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: Compute the volume of the image of the cube.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two tiles $E$ and $E'$ for $L$ have the same volume.
+  title: Two tiles have one volume
+- id: s2
+  output: $AQ$ is a tile for $L$ with the volume $|\det A|$.
+  title: The first tile
+- id: s3
+  output: Let $R\subseteq\mathbb Z^n$ contain exactly one element of each coset of $L$. Then $E=\bigcup_{r\in R}(Q+r)$ is
+    a tile for $L$, and its volume is the number of cosets.
+  title: The second tile
+  after:
+  - s1
+  - s2

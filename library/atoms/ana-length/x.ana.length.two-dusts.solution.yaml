@@ -1,0 +1,49 @@
+id: x.ana.length.two-dusts.solution
+kind: solution
+cluster: ana-length
+status: draft
+title: Divide by two and share out the digits
+gist: Half of the number has digits zero, one and two, and each digit is a sum of two digits that are zero or one.
+body: |-
+  *The answer*
+
+  (c) The converse is false. The differences of the points of $C$ fill an interval around $0$, and the length of $C$ is $0$.
+
+  *The argument*
+
+  *Step 1.* Every $x\in[0,2]$ is a sum of two elements of $C$. The number $\frac x2$ lies in $[0,1]$, so $\frac x2=\sum t_k3^{-k}$ with $t_k\in\{0,1,2\}$. Write $t_k=u_k+v_k$ with $u_k,v_k\in\{0,1\}$. Then $x=\sum2u_k3^{-k}+\sum2v_k3^{-k}$, and both sums are in $C$.
+
+  *Step 2.* Every $y\in[-1,1]$ is a difference of two elements of $C$. If $c\in C$, then $1-c\in C$, because $1=\sum2\cdot3^{-k}$. By the first step $y+1=c+c'$ with $c,c'\in C$. So $y=c-(1-c')$.
+
+  *Step 3.* The converse of the theorem of Steinhaus is false. It would say that a Borel set $A$ whose differences fill an interval around $0$ has a positive length. By the second step $C$ is a counterexample, since $\lambda(C)=0$ by [[ana.measure.cantor-set]]. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+solves: x.ana.length.two-dusts
+requires:
+- atom: x.ana.length.two-dusts
+  capability: read
+  reason: Know the question.
+- atom: ana.measure.cantor-set
+  capability: apply
+  reason: The length of the Cantor set is zero.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $x\in[0,2]$ is a sum of two elements of $C$.
+  title: Sums
+- id: s2
+  output: Every $y\in[-1,1]$ is a difference of two elements of $C$.
+  title: Differences
+  after:
+  - s1
+- id: s3
+  output: The converse of the theorem of Steinhaus is false.
+  title: The converse
+  after:
+  - s2

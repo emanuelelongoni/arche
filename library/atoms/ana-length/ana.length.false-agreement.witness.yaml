@@ -1,0 +1,27 @@
+id: ana.length.false-agreement.witness
+kind: witness
+cluster: ana-length
+status: draft
+title: Four points and two pairs
+gist: Four weights that are equal and two weights on every second point give the same value to two overlapping pairs.
+body: |-
+  Let $X=\{1,2,3,4\}$ and let $\mathcal E$ consist of $X$, $A=\{1,2\}$ and $B=\{2,3\}$. Let $\mu$ give the weight $\frac14$ to each point. Let $\nu$ give the weight $\frac12$ to $2$ and to $4$, and $0$ to $1$ and $3$. Then $\mu(X)=\nu(X)=1$, $\mu(A)=\nu(A)=\frac12$ and $\mu(B)=\nu(B)=\frac12$. But $A\cap B=\{2\}$ is in $\sigma(\mathcal E)$, and $\mu(\{2\})=\frac14$, while $\nu(\{2\})=\frac12$.
+
+  *What is true*
+
+  The claim holds if $\mathcal E$ contains with two sets also their intersection. This is part (b) of [[ana.measure.generator]].
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+refutes: ana.length.false-agreement
+requires:
+- atom: ana.length.false-agreement
+  capability: read
+  reason: Test the claim on four points.
+- atom: ana.measure.generator
+  capability: read
+  reason: See which assumption is missing.
+parts:
+- id: what-is-true
+  title: What is true

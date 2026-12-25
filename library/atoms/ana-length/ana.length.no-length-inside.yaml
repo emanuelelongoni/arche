@@ -1,0 +1,19 @@
+id: ana.length.no-length-inside
+kind: statement
+cluster: ana-length
+status: draft
+title: Every set of positive measure hides a set without length
+gist: Sets that are not measurable occur inside every set on the line that is not negligible.
+body: Let $\lambda^*$ be the outer Lebesgue measure on $\mathbb R$, and let $A\subseteq\mathbb R$ with $\lambda^*(A)>0$.
+  Then $A$ has a subset that is not measurable for $\lambda^*$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: Know the outer Lebesgue measure.
+- atom: ana.lebesgue.caratheodory
+  capability: read
+  reason: Know when a set is measurable for an outer measure.

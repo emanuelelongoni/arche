@@ -1,0 +1,42 @@
+id: x.ana.length.independent-systems.solution
+kind: solution
+cluster: ana-length
+status: draft
+title: Fix one set and compare two measures
+gist: For a fixed event both sides of the equation are measures in the other event.
+body: |-
+  *The answer*
+
+  Use the theorem on two measures that agree on a generator twice, first with a fixed simple $F$ and then with a fixed $E\in\sigma(\mathcal E)$.
+
+  *The argument*
+
+  *Step 1.* The equation holds for $E\in\sigma(\mathcal E)$ and $F\in\mathcal F$. Fix $F$. The maps $E\mapsto P(E\cap F)$ and $E\mapsto P(E)P(F)$ are finite measures on $\sigma(\mathcal E)$. They agree on $\mathcal E$. By part (b) of [[ana.measure.generator]] they are equal.
+
+  *Step 2.* The equation holds for $E\in\sigma(\mathcal E)$ and $F\in\sigma(\mathcal F)$. Fix $E\in\sigma(\mathcal E)$. The maps $F\mapsto P(E\cap F)$ and $F\mapsto P(E)P(F)$ are finite measures on $\sigma(\mathcal F)$, and by the first step they agree on $\mathcal F$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+solves: x.ana.length.independent-systems
+requires:
+- atom: x.ana.length.independent-systems
+  capability: read
+  reason: Know the question.
+- atom: ana.measure.generator
+  capability: apply
+  reason: Conclude that two finite measures are equal.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The equation holds for $E\in\sigma(\mathcal E)$ and $F\in\mathcal F$.
+  title: One side general
+- id: s2
+  output: The equation holds for $E\in\sigma(\mathcal E)$ and $F\in\sigma(\mathcal F)$.
+  title: Both sides general
+  after:
+  - s1

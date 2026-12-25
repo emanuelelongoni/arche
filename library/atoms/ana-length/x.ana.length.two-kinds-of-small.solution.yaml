@@ -1,0 +1,46 @@
+id: x.ana.length.two-kinds-of-small.solution
+kind: solution
+cluster: ana-length
+status: draft
+title: Umbrellas over the fractions
+gist: Smaller and smaller intervals around the rational numbers leave out sets without inner points.
+body: |-
+  *The answer*
+
+  (a) Let $q_1,q_2,\ldots$ be all rational numbers. Take the union of the open intervals around $q_k$ of length $2^{-k}\varepsilon$.
+
+  (b) Take these sets for $\varepsilon=1,\frac12,\frac13,\ldots$ Let $N$ be their intersection, and $M$ its complement.
+
+  *The argument*
+
+  For $\varepsilon>0$ let $O_\varepsilon$ be the union of the intervals $\bigl(q_k-2^{-k-1}\varepsilon,\,q_k+2^{-k-1}\varepsilon\bigr)$ for $k\ge1$.
+
+  *Step 1.* $O_\varepsilon$ is open and dense, and $\lambda(O_\varepsilon)\le\varepsilon$. It contains all rational numbers. By part (c) of [[ana.measure.continuity]] its measure is at most $\sum2^{-k}\varepsilon=\varepsilon$.
+
+  *Step 2.* Let $N=\bigcap_{m\ge1}O_{1/m}$ and $M=\mathbb R\setminus N$. These sets have the desired properties. We have $\lambda(N)\le\frac1m$ for every $m$, so $\lambda(N)=0$. The set $M$ is the union of the closed sets $\mathbb R\setminus O_{1/m}$. An interval of positive length contains a rational number, so it is not contained in $\mathbb R\setminus O_{1/m}$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+solves: x.ana.length.two-kinds-of-small
+requires:
+- atom: x.ana.length.two-kinds-of-small
+  capability: read
+  reason: Know the question.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Bound the measure of a union by the sum.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $O_\varepsilon$ is open and dense, and $\lambda(O_\varepsilon)\le\varepsilon$.
+  title: A dense open set of small length
+- id: s2
+  output: Let $N=\bigcap_{m\ge1}O_{1/m}$ and $M=\mathbb R\setminus N$.
+  title: Divide the line
+  after:
+  - s1

@@ -55,7 +55,7 @@ $$f(v_{\sigma(1)}, \dots, v_{\sigma(k)}) = \operatorname{sgn}(\sigma)\, f(v_1, \
 
 Here [$\operatorname{sgn}(\sigma)$][^sign] is $1$ if $\sigma$ is made of an even number of exchanges, and $-1$ if it is made of an odd number. Each exchange of two arguments gives a factor $-1$, and this is (b).
 
-[^sign]: Every permutation is a product of exchanges of two things, in many ways. But the number of exchanges is always even or always odd. This is [a theorem on permutations](/atom/grp.permutations.sign), and we use it here.
+[^sign]: Every permutation is a product of exchanges of two things, in many ways. But the number of exchanges is always even or always odd. This is [a theorem on permutations](/read/dev.grp.permutations.sign.twenty-five-exchanges), and we use it here.
 
 :::pause
 Prove (a). Let $f$ be $0$ for equal neighbours, and let two equal arguments stand far apart.

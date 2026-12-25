@@ -82,6 +82,10 @@ And one of them alone? Is a graph with $n$ vertices and $n - 1$ edges a tree?
 *If you know linear algebra.* Give each vertex its own basis vector, and each edge $xy$ the vector $e_x - e_y$. A set of edges contains no cycle exactly if its vectors are linearly independent, and the spanning trees of a connected graph are the [bases](/read/dev.lin.bases.existence.always-a-basis), chosen among these vectors, of the space that they span. That all spanning trees have the same number of edges is then a case of the theorem that all bases of a space have the same number of elements.
 :::
 
+:::note
+*If you know groups.* Let each edge $xy$ stand for the exchange of $x$ and $y$. Doing such exchanges one after another gives every permutation of the vertices [exactly if the graph is connected](/read/dev.grp.permutations.transposition-graph.five-chairs). So a set of exchanges that is just enough for this, and of which none can be spared, is a tree.
+:::
+
 ::drills count
 
 ## Only one way

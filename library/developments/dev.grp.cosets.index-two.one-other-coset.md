@@ -85,7 +85,7 @@ In other words, the map that sends $H$ to $1$ and all the rest to $-1$ respects 
 :::atom grp.cosets.eg-standard-index-two | Signs in many groups
 Each of these subgroups consists of the elements that a map onto $\lbrace 1, -1 \rbrace$ sends to $1$, and the map respects products. So it has index $2$, and it is normal.
 
-- $A_n$ in $S_n$ for $n \ge 2$, by the sign of a permutation.
+- $A_n$ in $S_n$ for $n \ge 2$, by the [sign of a permutation](/read/dev.grp.permutations.sign.twenty-five-exchanges).
 - The rotations among the $2n$ symmetries of a regular $n$-gon with $n \ge 3$, by whether the polygon is turned over.
 - The matrices with positive determinant among all invertible real $n \times n$ matrices, for $n \ge 1$, by the sign of the determinant.
 - The even integers in $\mathbb{Z}$, by $k \mapsto (-1)^k$.

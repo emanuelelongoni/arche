@@ -40,6 +40,8 @@ export function Search() {
   const list = useRef<HTMLUListElement>(null);
   /** Enter was pressed before the answer to these words was there. */
   const hurry = useRef(false);
+  /** Writes the words into the address at once. A page that is being opened is lost if the address changes after the click. */
+  const keepNow = useRef<(() => void) | null>(null);
   const { found, failed } = useFound(q?.trim() ? q : null, { n: MOST, kind });
   const asked = q?.trim() ?? "";
   const answer = asked ? found : null;
@@ -55,8 +57,16 @@ export function Search() {
   }, []);
   useEffect(() => {
     if (q === null || location.pathname !== "/find") return;
-    const wait = setTimeout(() => window.history.replaceState(null, "", asked ? `/find?${new URLSearchParams({ q: asked, ...(kind && { kind }) })}` : "/find"), 250);
-    return () => clearTimeout(wait);
+    const keep = () => {
+      clearTimeout(wait);
+      window.history.replaceState(null, "", asked ? `/find?${new URLSearchParams({ q: asked, ...(kind && { kind }) })}` : "/find");
+    };
+    const wait = setTimeout(keep, 250);
+    keepNow.current = keep;
+    return () => {
+      clearTimeout(wait);
+      keepNow.current = null;
+    };
   }, [q, asked, kind]);
   const links = () => [...(list.current?.querySelectorAll<HTMLAnchorElement>("li > a") ?? [])];
   useEffect(() => {
@@ -118,7 +128,7 @@ export function Search() {
         {told}
       </p>
       {places.length > 0 && (
-        <ul className="search__list" ref={list} aria-label="Answers">
+        <ul className="search__list" ref={list} aria-label="Answers" onClickCapture={() => keepNow.current?.()}>
           {places.map((p) => (
             <li key={p.href}>
               <Link href={p.href} prefetch={false}>
